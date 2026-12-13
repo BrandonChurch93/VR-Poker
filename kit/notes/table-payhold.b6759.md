@@ -4317,3 +4317,24 @@ A START THAT WOULD READ IT, not made, the lead's to grant: by the Dec 11 dump th
 "fold" on 0743e0b4 is seed 8, first tick 5,706, variant 1, "fold" since 5,708 to 5,756, cards 7, 21, 37, 47, 48. The
 probe to tick 5,800 on 0743e0b4: about 22 s by sum (5 s to begin and 2.87 ms a tick, from 45.59's 67.98 s of test
 for 23,721 ticks); bound 27 s.
+
+### 45.61 (B7268 (3)): FORECAST for the one start granted, pushed before it: a fold stamped "fold" as drawn on 0743e0b4
+B7268 received 5:41 PM MT. ONE start: `bash /dev/shm/b7207/p3.sh 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 27 8
+card.7,card.21,card.37,card.47,card.48 5700-5800 5800 s8`. night.first, seed 8, the sound's list read, rough, every
+thing drawn each tick, ended after tick 5,800. Probe zz_listmen sha256 9181fbc6..., the same as in 45.59.
+SECONDS: about 22 s by sum (45.60); bound 27 s by timeout (27 = 1.23 x 22).
+FORECAST (by the Dec 11 dump for the stamp; by 45.59's print of seed 10's fold on fe5aba7b for the rest: the same
+variant, 1):
+(a) exit 0 inside 27 s; 1 passed; a ZZE line at tick 5,800 or 5,801; 505 ZZP and 505 ZZH rows (5 x 101); status 0.
+    7 in 10: the seconds are a sum, never run to this tick.
+(b) the stamp of each of the five: Sal fold, first 5,706, known 5,708, "fold" since 5,708, cut 5,756.
+(c) the steps: touch 5,724, let go 5,752 (16 and 44 ticks after the action begins, as in seed 10). 7 in 10.
+(d) parts: stands to 5,723, rides 5,724 to 5,752, goes from 5,753.
+(e) rows with drawn y under 740.0: 100 to 150 over the five cards. 6 in 10.
+(f) least drawn y: 700.0 to 703.0 mm. 6 in 10.
+(g) to his drawn L hold at the touch: 350 to 480 mm for each card; at the let go: 360 to 490 mm. 5 in 10: where his
+    cards lie on the felt in seed 8 against seed 10 is not read.
+(h) no step over 60.0 mm.
+(i) disk: / free 1,920 MB or over at the end.
+STOP: a start ended by its bound, or one that does not exit 0, stops me and is mailed at once; no second try.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
