@@ -1,0 +1,4 @@
+capped: root 2169 MB, /dev/shm 3278 MB, memory 6467 MB free, 10:49:10 PM
+/dev/shm/join1/gt18_three.py: names read 190, names bound in the file 172; names read and bound NOWHERE: 0
+ended in 0.01 s (the bound 5 s); nothing written, nothing of the file run
+capped: exit 0
