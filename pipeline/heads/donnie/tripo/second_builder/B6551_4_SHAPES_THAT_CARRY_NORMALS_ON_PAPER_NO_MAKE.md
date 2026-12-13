@@ -19388,3 +19388,31 @@ leaves a faint rim at the laugh. The scratch heads are NOT
 placed. Nothing chosen. No test run: mouth-tone and skin.grade
 NOT JUDGED.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### Item 346 (B7772): his measure, why the forecast fell, a second repaint on paper, written 12:22 PM MT Dec 13: item 346
+Item 346 (B7772): HIS MEASURE ON MY EIGHT CELLS, WHY MY
+FORECAST FELL, A SECOND REPAINT ON PAPER. No start. Ruling
+verbatim at bbd6106bd; rules at 1c5538028 before the sum; tool
+b7772.sum.py mended once at 5069c7d84 before its second run
+(output b7772_sum.reads.json); paper B7772_1_HIS_MEASURE_ON_MY
+_EIGHT_CELLS_WHY_THE_FORECAST_FELL_A_SECOND_REPAINT_ON_PAPER.m
+d at 239011fa2 (one wide line mended after). The copy NOT
+opened.
+MISSES, first: the tool's first run stopped (import math left
+out), no json written. Box C's rule was not met at any row (31
+px of 1,150 left out) and C lies at the jaw (rest y -0.132) on
+pale paint (0.83 K). My forecast, not the repaint, was wrong
+at the laugh and on rough.
+FOUND: his measure on my boxes, drawn, as it stood to with the
+repaint: film rest 1.1965 to 1.1129, film laugh 1.1464 to
+1.1081, rough laugh 1.1561 to 1.1309, rough rest 1.1969 to
+1.1329 (his bars are his, on his boxes, NOT RULED). Rough at
+rest PROVEN BY SUM: with rough's own paint the forecast is
+1.565, measured 1.562. At the laugh only 0.576 (film) and
+0.419 (rough) of the ridden box's px are reached by the
+repaint: the skin slides under the box. No second repaint
+brings all four cells to my forecast (one paint serves rest
+and laugh); under K it would leave a pale patch and move away
+from the copy, whose cheek is redder than its face. Nothing
+chosen.
+- Tally: 816 cells, 185 not held, 5 not judged.

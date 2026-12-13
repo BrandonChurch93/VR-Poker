@@ -8454,3 +8454,7 @@ Not granted: any start; a head file placed; a state chosen or named; a test of r
 Nothing named, offered or laid. No bar MET.
 Mail by 12:49 PM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## Item 346 (B7772): his measure, why the forecast fell, a second repaint on paper, 12:22 PM MT Dec 13 (B7772; item 346)
+
+See B6356_4's item 346 and B7772_1. No start; the copy not opened; the scratch heads stay in /dev/shm/s1/b7764, NOT placed.

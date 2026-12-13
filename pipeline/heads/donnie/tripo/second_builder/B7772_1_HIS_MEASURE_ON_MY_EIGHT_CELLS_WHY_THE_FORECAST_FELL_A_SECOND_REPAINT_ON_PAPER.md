@@ -55,7 +55,7 @@ Weak: rough laugh rides 12 marks moving as one; film laugh 49.
 Px by px, q = the new still's red over green over the old's, in the
 blotch's box. Px the repaint did not reach read q = 1.000 exactly.
 
-| cell | px reached (q under 0.97) | share | q, the reached | forecast took |
+| cell | px reached, q under 0.97 | share | q, reached | forecast took |
 |---|---|---|---|---|
 | film rest | 1,367 of 1,472 | 0.929 | 0.832 | px by px |
 | film laugh | 814 of 1,412 | 0.576 | 0.847 | all at 0.893 |
