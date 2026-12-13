@@ -79,3 +79,24 @@ ROUND 3 NAMED at 7:23:41 AM MT, nothing of it made yet.
  b. my /tmp/b7674.py read whole and the ticks print's first 4
     lines, each cut at 300 letters (the form of its rows, for the
     rule of W1 and W2 by rising, which is pushed before it is run).
+
+ROUND 3 MADE by 7:23:45 AM MT.
+ a. F3 STOOD: on 52,499 the wide print writes both heights whole as
+    0.8270000000000001 (Vince.2, list 107, at rest; Donnie.18, list
+    145, awake), and the top under Donnie.18 is 830.0000 mm on
+    52,499 and 824.0000 on 52,498. On 52,500 Donnie.18 is at
+    0.8390000000000001 with 842.0000 under it; on 52,501 at
+    0.8510000000000001 with 848.0000 under it (its own underside).
+    Outcome S1: F3 and F4 stand.
+ b. my b7674.py and the ticks print's 4 first lines read. The ticks
+    print's rows: tick, id, nth, world mm, drawn mm, step mm, path,
+    stamp, alone, mvCut, where, heldBy, yaw, toYaw, end, list,
+    ahead mm; a block for each pot's push.
+
+ROUND 4 NAMED at 7:25:12 AM MT, nothing of it made yet.
+ a. /tmp/b7679.py (pushed with this line as b7679.py.txt; parsed by
+    python3's ast, not run): its RULE and its FORECAST Z1 to Z4 are
+    in its head. Run in /home/user/prints:
+    python3 /tmp/b7679.py b7679.potcast.07307998.s2.rise.txt \
+      b7679.potcast.07307998.s2.ticks.txt > b7679.read.raw.txt
+    and its print read whole (28 lines forecast).
