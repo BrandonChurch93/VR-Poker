@@ -8298,3 +8298,29 @@ READS NAMED NOW for B7763 5 (after the mail), reading only: my own sums; and to 
 ## 45.228 (11:56:40 AM MT, Dec 13) the ONE mail of B7763 5 SENT 11:56:16 AM, delivered; the clock read alone in its own block before the send
 The mail as sent: kit/notes/b7763/mail.1156.txt (3,941 characters by wc -m). No answer waited on. Next, no start: B7763 5's sum of the night's fill of 34, the reads as named in 45.227.
 Nothing named, offered or laid. No bar MET.
+
+## 45.229 (11:58:48 AM MT, Dec 13) B7763 5 BY SUM: the fill of 34 with four on one count under the reading of 3 (i), beside today's rule and the lowest free place. No start; no line of the repo run; nothing typed
+THE SUM: kit/notes/b7763/sum10.py.txt (sha256 c3806e85b2026a7655382bf6554b9c767d16a3124537081340d545d8d4b9ba1e), its print sum10.out.txt (ddfaf064bdd051e5589ba619a1c27b395e6df439301c9a0fc0a02d6efb68d6f8). The functions are sum9's.
+READ BY FILE (named at 45.227): pushToPot is called at src/scenes/table/index.ts l.108 and l.113 and warm.ts l.71; toPot at money.ts l.155 (delay n * 3 counts) and index.ts l.176 (the keys). The night's sends, their sizes, their order and the counts between them: UNKNOWN to me (not read, no run).
+ASSUMED in the sum, NOT the night: 34 stacks, seed 1987, 8 sends of 4 and one of 2; each send finds every earlier send lain; n is the piece's number in the fill; inside a send the ends come either "A" in the order sent or "B" turned round (the last sent ends first). The fall-back is today's.
+BY SUM. Levels, mm | pairs at one level as they come to lie / after all lie | on the felt | with no place | highest place:
+  bound 125 mm (as it is)
+    today's rule, A:   11, 66 mm  | 32 / 32 | 1 | 0 | 42
+    today's rule, B:   12, 72 mm  | 28 / 28 | 1 | 0 | 42
+    (i) first free, A: 20, 120 mm | 0 / 0   | 1 | 0 | 68
+    (i) first free, B: 19, 114 mm | 1 / 1   | 3 | 1 | 77
+    lowest free, A:    15, 90 mm  | 0 / 0   | 3 | 0 | 124
+    lowest free, B:    12, 72 mm  | 1 / 1   | 3 | 1 | 111
+  bound 145 mm
+    today's rule, A 11, 66 mm, 29 / 29, 1, 0; B 12, 72 mm, 26 / 26, 1, 0
+    (i) first free, A 17, 102 mm, 0 / 0, 3, 0; B 15, 90 mm, 4 / 4, 4, 3
+    lowest free, A 11, 66 mm, 0 / 0, 4, 0; B 13, 78 mm, 0 / 0, 4, 0
+  bound 165 mm
+    today's rule, A 11, 66 mm, 29 / 29, 1, 0; B 12, 72 mm, 26 / 26, 1, 0
+    (i) first free, A 19, 114 mm, 0 / 0, 3, 0; B 16, 96 mm, 3 / 3, 4, 2
+    lowest free, A 12, 72 mm, 0 / 0, 4, 0; B 9, 54 mm, 6 / 6, 4, 4
+FOUND BY SUM: (a) with the ends in the order sent, four on one count gives the same rows as one on a count (each piece ends after all sent before it), 0 pairs, no piece without a place, at each bound. (b) with the ends turned round, some pieces find none of 97 places free under the reading (1, 3, 2 with first free; 1, 0, 4 with lowest free) and go by today's fall-back; every pair counted is in those rows (1, 4, 3; 1, 0, 6). (c) the reading alone is 20 levels, 120 mm at the bound as it is; the lowest free 15 levels, 90 mm; today's rule 11 levels, 66 mm with 32 pairs.
+ANOTHER ROAD in the same sum: the pairs after all lie counted a second time by the area one outline cuts from the other: the same in all 27 rows. One on a count, today's rule, is sum3's own report (11 levels, 32, 29, 29 pairs, highest place 42), run again now.
+SLIP SAID, a number of mine: 45.220 and my mail of 11:40:00 AM give for today's rule "pairs 35, 32, 32". Those count a stack crossing an earlier one at its level OR HIGHER (sum3's check, l.143). At ONE level alone they are 32, 29, 29. Likewise 45.220's "first free" rows (22, 25, 33 levels) are the form as typed on bad9bef0 (a place is not free where the piece crosses a stack at its level or higher); under 3 (i)'s reading (one level alone) they are 20, 17, 19 levels. The "lowest free" rows at 125 and 145 are the same in both (15 and 11 levels); at 165 the highest place is 117 here, 97 there.
+NOT CAST: the night's own sends; ends in any order but A and B; a send that finds an earlier one still on its way; the keys; his stack in the ring; 37 stacks.
+A sum calls no bar MET. Nothing named, offered or laid.

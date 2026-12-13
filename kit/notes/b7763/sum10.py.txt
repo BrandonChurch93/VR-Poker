@@ -1,0 +1,54 @@
+# B7763 5: a sum of my own, no engine, no vitest, no line of the repo run. The functions are sum9's (kit/notes/b7763/sum9.py.txt).
+# ONE FILL of 34, seed 1987, the stacks sent FOUR ON ONE COUNT (8 sends of 4 and one of 2; "1" = one on a count).
+# ASSUMED, not read from the night: each send finds every earlier send lain; n is the piece's number in the fill;
+# inside a send the ends come "A" in the order sent, or "B" in the order turned round (the last sent ends first).
+# RULES: "today" the first place not held and 3 mm off the two cards; "(i)" the reading of 3 (i): the piece and the stacks of its
+# send that end after it are levelled in the order of their ends on what lies and what ends before, and the place is free only
+# where none of them crosses an earlier one at one level; "low" of the places free under (i) the one where the piece rests lowest
+# (ties to the earliest). The fall-back is today's (first not held, off the cards): "no place".
+import io,contextlib,sys
+g={}
+with contextlib.redirect_stdout(io.StringIO()): exec(open('/dev/shm/b7760/sum9.py').read().split('# B7763 3 (i)')[0],g)
+place,corners,holds,sat,offcards,clip=(g[k] for k in ('place','corners','holds','sat','offcards','clip'))
+SEED=1987
+def top(heap,x,z): return 1+max([lv for (q,qo,lv) in heap if holds(q,x,z)],default=0)
+def fill(N,rule,ends,group):
+    at={}; lain=[]; held=set(); none=0; came=0; order=[]
+    for s in range(0,N,group):
+        send=list(range(s,min(N,s+group)))
+        key=(lambda j:j) if ends=="A" else (lambda j:-j)
+        for j in send:
+            coming=[c for c in send if c<j]; best=None
+            for k in range(j,j+97):
+                if k in held: continue
+                pg=place(SEED,k); po=corners(*pg)
+                if not offcards(po): continue
+                if rule=="today": best=(0,k); break
+                heap=lain[:]; cross=False; mine=None
+                for m in sorted(coming+[j],key=key):
+                    mg,mo=(pg,po) if m==j else at[m][1:]
+                    lv=top(heap,mg[0],mg[1])
+                    if m==j: mine=lv
+                    if mine is not None and any(l2==lv and sat(mo,qo) for (q,qo,l2) in heap): cross=True; break
+                    heap.append((mg,mo,lv))
+                if cross: continue
+                if rule=="(i)": best=(mine,k); break
+                if best is None or mine<best[0]: best=(mine,k)
+            if best is None:
+                none+=1; k=next(k for k in range(j,j+97) if k not in held and offcards(corners(*place(SEED,k))))
+            else: k=best[1]
+            held.add(k); pg=place(SEED,k); at[j]=(k,pg,corners(*pg))
+        for m in sorted(send,key=key):
+            k,mg,mo=at[m]; lv=top(lain,mg[0],mg[1])
+            came+=sum(1 for (q,qo,l2) in lain if l2==lv and sat(mo,qo)); lain.append((mg,mo,lv))
+    L=[x[2] for x in lain]
+    after=sum(1 for i in range(N) for j in range(i) if L[i]==L[j] and sat(lain[i][1],lain[j][1]))
+    cut=sum(1 for i in range(N) for j in range(i) if L[i]==L[j] and clip(lain[i][1],lain[j][1])>1e-12)
+    return max(L),came,after,cut,L.count(1),none,max(v[0] for v in at.values())
+for disc in (0.125,0.145,0.165):
+    g['DISC']=disc
+    print(f"BOUND {disc*1000:.0f} mm, 34 stacks: levels, mm | pairs at one level as they come to lie / after all lie (by cut) | on the felt | no place | highest place")
+    for group,ends in ((1,"A"),(4,"A"),(4,"B")):
+        for rule in ("today","(i)","low"):
+            lv,came,after,cut,felt,none,hi=fill(34,rule,ends,group)
+            print(f"  {group} on a count, ends {ends}, {rule:5}: {lv:2}, {lv*6:3} mm | {came:2} / {after:2} ({cut:2}) | {felt} | {none} | {hi}")

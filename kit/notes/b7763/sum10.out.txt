@@ -1,0 +1,30 @@
+BOUND 125 mm, 34 stacks: levels, mm | pairs at one level as they come to lie / after all lie (by cut) | on the felt | no place | highest place
+  1 on a count, ends A, today: 11,  66 mm | 32 / 32 (32) | 1 | 0 | 42
+  1 on a count, ends A, (i)  : 20, 120 mm |  0 /  0 ( 0) | 1 | 0 | 68
+  1 on a count, ends A, low  : 15,  90 mm |  0 /  0 ( 0) | 3 | 0 | 124
+  4 on a count, ends A, today: 11,  66 mm | 32 / 32 (32) | 1 | 0 | 42
+  4 on a count, ends A, (i)  : 20, 120 mm |  0 /  0 ( 0) | 1 | 0 | 68
+  4 on a count, ends A, low  : 15,  90 mm |  0 /  0 ( 0) | 3 | 0 | 124
+  4 on a count, ends B, today: 12,  72 mm | 28 / 28 (28) | 1 | 0 | 42
+  4 on a count, ends B, (i)  : 19, 114 mm |  1 /  1 ( 1) | 3 | 1 | 77
+  4 on a count, ends B, low  : 12,  72 mm |  1 /  1 ( 1) | 3 | 1 | 111
+BOUND 145 mm, 34 stacks: levels, mm | pairs at one level as they come to lie / after all lie (by cut) | on the felt | no place | highest place
+  1 on a count, ends A, today: 11,  66 mm | 29 / 29 (29) | 1 | 0 | 42
+  1 on a count, ends A, (i)  : 17, 102 mm |  0 /  0 ( 0) | 3 | 0 | 68
+  1 on a count, ends A, low  : 11,  66 mm |  0 /  0 ( 0) | 4 | 0 | 104
+  4 on a count, ends A, today: 11,  66 mm | 29 / 29 (29) | 1 | 0 | 42
+  4 on a count, ends A, (i)  : 17, 102 mm |  0 /  0 ( 0) | 3 | 0 | 68
+  4 on a count, ends A, low  : 11,  66 mm |  0 /  0 ( 0) | 4 | 0 | 104
+  4 on a count, ends B, today: 12,  72 mm | 26 / 26 (26) | 1 | 0 | 42
+  4 on a count, ends B, (i)  : 15,  90 mm |  4 /  4 ( 4) | 4 | 3 | 89
+  4 on a count, ends B, low  : 13,  78 mm |  0 /  0 ( 0) | 4 | 0 | 94
+BOUND 165 mm, 34 stacks: levels, mm | pairs at one level as they come to lie / after all lie (by cut) | on the felt | no place | highest place
+  1 on a count, ends A, today: 11,  66 mm | 29 / 29 (29) | 1 | 0 | 42
+  1 on a count, ends A, (i)  : 19, 114 mm |  0 /  0 ( 0) | 3 | 0 | 106
+  1 on a count, ends A, low  : 12,  72 mm |  0 /  0 ( 0) | 4 | 0 | 117
+  4 on a count, ends A, today: 11,  66 mm | 29 / 29 (29) | 1 | 0 | 42
+  4 on a count, ends A, (i)  : 19, 114 mm |  0 /  0 ( 0) | 3 | 0 | 106
+  4 on a count, ends A, low  : 12,  72 mm |  0 /  0 ( 0) | 4 | 0 | 117
+  4 on a count, ends B, today: 12,  72 mm | 26 / 26 (26) | 1 | 0 | 42
+  4 on a count, ends B, (i)  : 16,  96 mm |  3 /  3 ( 3) | 4 | 2 | 109
+  4 on a count, ends B, low  :  9,  54 mm |  6 /  6 ( 6) | 4 | 4 | 127
