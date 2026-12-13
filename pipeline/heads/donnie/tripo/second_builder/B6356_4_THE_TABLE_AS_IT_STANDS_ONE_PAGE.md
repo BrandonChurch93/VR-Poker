@@ -8373,6 +8373,106 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   No file of the lights' is changed. Nothing mended, named,
   offered or laid.
 - Tally: 816 cells, 185 not held, 5 not judged.
+291. Added 7:25 PM MT Dec 12: B7355 4 to 6: the one start of four runs; the two files.
+  MISSES first; MY MODEL FELL; 4 of 67 targets differ.
+  Item 291 (B7355 4 to 6): THE ONE START OF FOUR RUNS, EACH
+  WITH ONE LIGHT AT 0; THE TWO HEAD FILES TARGET BY TARGET.
+  MISSES, first:
+  M1. MY MODEL OF ITEM 290 FELL. Three of my five forecast
+  lines fell (below). The fill is not what carries the red.
+  M2. My rule before the start named the wrong ticks ("from
+  0, last 400"); corrected on paper before the start (100,
+  600, hold 60, as the three-run start).
+  M3. CORRECTION to item 289 and my mail of 6:55 PM: "no
+  mouth" was the commit 708fd2123's own word. Both head
+  files list meshes gums, teeth_lower and teeth_upper. It
+  stands only as: no build of the second mouth's.
+  M4. Three listings ran long (agents; branches; a record).
+  M5. The files' own lists were read while the tool was
+  written, before its rule was pushed; one more read on the
+  stills had no forecast before the start (its rule was
+  pushed before it).
+  M6. Memory's least was 2,189 MB, 111 MB under my "about
+  2,300"; over the 1,600 MB stop by 589 MB.
+  
+  THE START (7:15:59 to 7:23:25 PM): exit 0, 445.7 s (bound
+  600); no stop rule. Each run found its ONE text once and
+  replaced it in the one answer; the film head answered
+  was db9ba1f1 in all four; all four stills at tick 190,
+  at rest as named. Runs by my subtraction: T 111.1 s, F
+  110.2, H 110.2, N 109.2 (bound 150). Memory's least: T
+  2,412, F 2,418, H 2,226, N 2,189 MB. Root's least 2,186
+  MB (7 MB down).
+  THE FOUR COUNTS, first box 940,1040,520,590 (7,171 px),
+  deep red R - G >= 60, G < 100.0; wider box after the
+  stroke. Still A read again by the same measure: 2,144 /
+  4,381, as before.
+    run  light at 0        count   forecast       line
+    A    none              2,144 / 4,381
+    T    man-top-donnie    2,310 / 4,681  over 2,144  HELD
+    F    man-fill-donnie   2,247 / 4,892  1,844-2,444 HELD
+    H    fill              2,283 / 4,710  under 700   FELL
+    N    lamp-bounce       1,992 / 4,486  over 2,144  FELL
+  "H the least of the four": FELL (N is). "My model falls
+  if H reads 1,400 or more": it reads 2,283: FELL.
+  No one light at 0 moves the count by more than 166 px
+  (under 8 percent).
+  THE SAME PX, RUN BY RUN (the read added after the start):
+  of A's 2,144 deep red px, still deep red: T 2,069; F
+  2,136; H 1,755; N 281. Median R, G, B of those px: A
+  162, 90, 62; T 161, 90, 62; F 161, 89, 62; H 147, 80.5,
+  55; N 45, 17, 9. Median linear red over green: A 3.422;
+  T 3.422; F 3.424; H 3.526; N 4.845.
+  WHAT THAT SAYS, MEASURED: the top light and the man-fill
+  do not light those px (their colour does not move with
+  either at 0). The fill gives a small part and is LESS
+  red than the rest (the ratio rises without it). THE
+  LAMP-BOUNCE CARRIES NEARLY ALL THE LIGHT ON THEM: at 0
+  they go near black (45, 17, 9) and 1,863 of the 2,144
+  leave as too dark, while 1,711 other px of the box darken
+  into the red line; so N's count hides a full change of
+  which px.
+  WHAT STAYS UNKNOWN: why skin lit by the lamp-bounce
+  (#ffe6c2, linear red over green 1.264) reads 3.42 there
+  when my multiply gave 2.51: the skin's own code (grade,
+  shadowHi, shadowLo, downCap) or the picture's curve. NOT
+  READ. No light's number is changed in any commit; nothing
+  is offered. Stills: T 5fc2a96e, F ab8ccf6c, H 8093b0ab,
+  N 7603e4ee, in /dev/shm/s1/b7355/ (not committed).
+  Records: b7355_four_runs_one_light_at_0_each.record.json
+  and .reads.json.
+  
+  (6) fca90539 AGAINST 54b92e77, TARGET BY TARGET. The
+  second mouth's builder pushed his count first (5833a9111,
+  7:08 PM, branch scratch/mouth_builder_second-tools, file
+  kit/notes/second-mouth-scratch/dec9-morning/b7348/
+  c291py.q1.full.txt); HIS IS TAKEN: 4 of 67 targets
+  differ: jawOpen, greatest 41.3349 mm; viseme_aa 34.5547;
+  mouthLowerDownLeft 6.7833; mouthLowerDownRight 6.6403.
+  MINE, pushed 7:14 PM (079bc99af, two_head_files_target_
+  by_target.tool.py; record b7355_two_head_files_target_
+  by_target.record.json, dff7c03b), AGREES: the same 4
+  targets and the same four greatest; 63 targets the same;
+  the rest shape the same at every paired point (0.0 mm).
+  Points 15,756 against 15,723; 15,723 paired by their
+  place in the colour picture; the later file's 33 more
+  lie at places the older also holds. On the 10,540 points
+  whose place one point alone holds in both files the same
+  4 differ (jawOpen 39.2952 mm there). Points that differ
+  by my pairing: jawOpen 1,166; viseme_aa 1,303; the two
+  lower-lip targets 283 and 267 (his: 1,162 to 1,170;
+  1,299 to 1,307; 259 to 304; 250 to 284).
+  WHERE: jawOpen and viseme_aa most under and behind the
+  chin (rest point 13.5, -124.1, -16.9 mm), where the later
+  head moves 37.9 mm down with the jaw and the older 12.1:
+  the rows under the chin's skin (675c7a583). The two
+  lower-lip targets at the lower lip (x 20.7 and -20.4, y
+  -85, z 31 to 33): the later moves 6.9 mm down, the older 0.1.
+  NOT READ: gums, teeth, hair and eyeball meshes; normals;
+  paint; weights. Nothing sent to him: his stood first.
+  No head file changed. Nothing mended, named, offered or
+  laid.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
