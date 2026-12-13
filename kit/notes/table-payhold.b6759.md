@@ -5980,3 +5980,85 @@ What it shows, and no more:
 
 Mended in the commit after e96e89fd: two of the four reckoned numbers (27.3 and 33.2, not 27.4 and 33.3).
 Mended in the commit after c20a61e7: the counts the four are drawn lying in pile 0 are 1, 4, 7 and 10 (counted on the print), not 3, 6 and 9 for three of them as 45.91 forecast and 45.92 first said: outside the forecast, a third point.
+
+## 45.93 B7516 (6), by paper alone: the hold and the stamp for Donnie by file and owner; the nine test files; the one start I would name (zero starts, nothing typed)
+
+Written at 12:06:53 AM MT (clock read by the command that wrote this line). / free 1910 MB, memory available 7366 MB (MEASURED).
+
+### (a) What the hold and the stamp for Donnie would need typed, by file and name, and whose each file is
+
+| file (owner) | name | state | what is still to type |
+|---|---|---|---|
+| src/scenes/table/money.ts (the table's, mine) | `TOPUP_TRIAL`, `holdStack`, `waitingTopUp`, `stepHeldStacks`, the take's order and the hold in `pushToPot` | on scratch 796aa9b7 | c1b279ea's 10 lines carried into that `pushToPot` (the held payment laid on pile 0 before `toPot`); and the numbers for Donnie, below |
+| src/scenes/table/handsteps.ts (mine) | `restampFor` (l.448 on 796aa9b7) | on scratch | nothing |
+| src/scenes/table/cards.ts (mine) | `dropStackHold` | on scratch | nothing |
+| src/scenes/table/index.ts (mine) | the call of `stepHeldStacks` each tick | on scratch | nothing |
+| src/scenes/table/onmove.ts (mine) | (b) 2: the reader's line at l.158 | NOT TYPED, not granted | 1 or 2 lines, or none: see the choice below |
+| src/scenes/table/draw.ts, layout.ts (mine) | l.1957 to l.1961 obey the reader | as they are | nothing |
+| src/scenes/men/reach.ts (the men's builder's) | l.724 (which stamp is this action's), l.762 (`late` from `lateOn` of the top when a stack is on the move, else from `afterTopUp`, l.871) | READ, not mine | nothing by me; his to say what his reach draws |
+| src/scenes/men/latestep.ts (the men's builder's) | `lateAfterTopUp` l.90, `lateStepAfterTopUp` l.100 | names READ, bodies NOT READ | nothing by me |
+| src/game/game.ts (the game's, not mine) | `pay`, l.1202 to l.1209 | READ | nothing: the pot's worth holds the payment from its tick |
+| tests/table.topuphold.test.ts (mine, scratch) | 7 tests with Vince's numbers | on scratch 796aa9b7, 7 of 7 green there (45.87) | a row for Donnie would be new; into vite.config.ts by the joiner, not by me |
+
+The numbers for Donnie (`TOPUP_TRIAL.Donnie`), none of them in any file today:
+- `at`, `step`: where his top up's stacks are made. With the point of today (0.497, 0.940, 0.000) and step 0 the place does not change.
+- `letGo`: by the key action, dot, variant. By my prints his are "top up.0" and "call.0" (the push begins 24 counts after the
+  top up). His other pushes' names: NOT READ. The call's let go by the men's print is count 80, so 56 from the push's start
+  (RECKONED). The top up's: NOT READ; D1 to D3 turn on it and none is chosen.
+- `waitMost`: over 24 and the let go, so over 80 (45.87 said 84).
+- A road with no number typed: the table's own `handStepsOf(moveOf(t, to))` (handsteps.ts l.219, l.476) asks the giver his
+  reach registered (l.120) for the touch and the let go of the stamped move. Whether the giver answers for a move stamped anew
+  on the push's first tick: NOT READ (his file).
+
+What his reach would do with it, by file, read only (reach.ts l.724, l.762): today the push after a top up has no stack on its
+move (the payment's stamp is the top up's), so the hand's way is the form of `afterTopUp`; tests/men.reach-aftertopup.test.ts
+says so in its head (l.4 to l.6). With the stamp written anew as the push's, the push HAS a stack on its move and the form is
+`lateOn` of the top's place: with c1b279ea's lines that is the top of pile 0. How the wrist moves at that change: NOT READ; his.
+
+A choice on paper, none made: after the lines above the held payment lies in pile 0 from count 1.
+- If it stays the hand's ("man", as c1b279ea has it) and the reader is not changed: drawn lying there, not hidden, on counts 1
+  to 23 (its stamp is the top up's, the reader has no steps), then hidden from the push's first count to the touch.
+- With (b) 2: hidden from count 1 to the touch; it is first drawn under his hand at the touch.
+- If it is the table's ("table", one line less): drawn lying in pile 0 from count 1 on, with no hand having laid it.
+
+### (b) The nine test files on c1b279ea, read by file (none run)
+
+A miss of mine first: "six" was a narrow grep. A wider one (top up, man_tops_up, bringStacks) finds 20 test files. The nine
+below are read; of the other 14 I read the head of tests/men.reach-aftertopup.test.ts alone (clips and a reach; no table money).
+
+The 10 lines act only on a payment's stack that is "man", on a way and of spot "pile": one made in the air on that very tick.
+| file | what it reads (lines) | forecast on c1b279ea | why |
+|---|---|---|---|
+| scene.men.holds | the men's clips by action name (l.236) | green | no table money |
+| scene.sal.ended-pace | a made man's state, the top up's clip at 24 ticks (l.36 to l.70) | green | no table money |
+| scene.sal.money-top-landing | eight stacks written in the file itself (l.21 to l.31), src/scenes/sal/built/moneyway | green | money.ts is not called |
+| scene.vince.body | Vince's clips' names and steps (l.127 to l.146) | green | no table money |
+| scene.sal.handsteps | l.109 a move written in the file: green. l.186 on: three whole hands (seeds 2, 5, 9), Sal's moves: 0 without steps, 0 left early, 0 steps over 60 mm | green if Sal tops up in none of the three; whether he does NOT READ | a payment after a top up would lie at pile 0 from its first tick (no step seen) and go as the world has it; the step's size on that way NOT READ |
+| table.dynamics | a top up of 3 stacks alone on a step, 90 ticks stepped after (l.464 to l.476) | green | the stacks have landed before a payment; UNKNOWN if a man is short later in the script |
+| table.answertaken | l.82: each man pushes 3 | green | he has them: no stack is made in the air; if he were short, UNKNOWN |
+| table.cards | l.383: each man's ante | green | the same |
+| table.potfree | l.51: each man pushes 5 | green | the same |
+How many stacks each of the last three gives a man: NOT READ (no `makeMoney` by grep in those files; the maker's file not opened).
+tests/table.twonights.test.ts (not of the nine): the four are "as-the-world" (the reader gives null), which its l.90 passes over,
+and its `mvFromHand` count stands inside a move with steps; forecast green, UNKNOWN for any number of record that reads a
+landing count (stacks 21 and 22 landed 1 and 4 counts earlier).
+
+### (c) The ONE start I would name next (named, NOT started; it needs lines that are not granted)
+
+- On: a scratch that is 796aa9b7 with c1b279ea's 10 lines carried into its `pushToPot` (NOT TYPED), 0 changes but the one probe.
+- The probe: zz_holdread as it is, with ONE line added that writes Donnie's numbers into `TOPUP_TRIAL` (the point of today,
+  step 0, "top up.0" 0, "call.0" 56, waitMost 90): numbers in the probe, none under src.
+- The command: `ZZ_SEED=1987 ZZ_MAN=Donnie ZZ_FROM=38860 ZZ_TO=38980 NO_COLOR=1 timeout 82 npx vitest run tests/zz_holdread.test.ts`.
+  ONE start of ONE process. Forecast 55 s, low 48, high 66, bound 82 (54.63 s and 54.79 s MEASURED with this probe on this night).
+- What it reads, a tick: Donnie's action, the clip and step drawn, the bone hand_R and its step from the tick before (so the
+  change of form at the new stamp, in millimetres); for stack.Donnie.20 to 23: the stamp (kind, action, since), the from,
+  the part drawn and hidden or not, the steps (touch, let go) and the giver's hold against the drawn stack.
+- What it would answer: on which count the held payment leaves pile 0 (forecast: the call's let go, count 80, and 3 a stack);
+  whether the steps are his push's; how the four are drawn on counts 1 to 23 and 24 to 60; whether the bone jumps on count 24.
+- What it does not read: the pads against the stack (the men's print); the 16 others (the probe prints push stamps alone).
+- Its forecast by line goes in a paper before it, as before.
+
+### Guard
+
+B7516 5 names a standing word of mine to the second table, "mail me each tip". I find no such word in the papers and mails I have
+at hand; whether I gave one earlier is UNKNOWN to me. I send him nothing and ask nothing of him. No hash, count or name differs.
