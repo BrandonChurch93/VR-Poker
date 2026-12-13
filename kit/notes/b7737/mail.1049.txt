@@ -1,0 +1,32 @@
+DISK 1,886 MB free on / (MEASURED, df -m /). Clock @@@@@@@@@@@ MT.
+ASKED (B7737 3, 4): which call makes the 1 and the 4; the form forecast by line; the form with the bound grown; then the form typed and ONE start.
+FOUND: my 1 to 73 and 1 to 61 FALL, the men's 5 to 77 and 17 to 77 stand by the file. The form is typed on scratch bad9bef0. NO START: the limit passes 600 s. By sum a wider bound makes the form's heap TALLER.
+PAPER: agent/blender-table-trial-payhold0743 ad5306635dcb8391096d62b7563af870fc5ebbb1: kit/notes/b7737/PAGE.i.md, PAGE.ii-iii.md, sum2.py.txt, sum2.out.txt, form.diff.txt.
+GUARD: no difference in B7737.
+
+3 (i) BY FILE: the 1 and the 4 are made by the top up's own bringStacks (index.ts l.122), with delay 1 + 4 n over ALL 20 it makes (money.ts l.125). The payment on that count (pushToPot l.149) finds no shortfall (moneyOf l.29 counts waiting stacks), so l.152 does not run; l.154 takes the highest, ties by id: the waiting stacks, 200 mm up: .20 for Vince, .20 to .23 for Donnie. They go by toPot (l.155) with delay 3 n: 0; 0, 3, 6, 9.
+- So n 1 to 19 leave on 5 to 77, n 4 to 19 on 17 to 77: the men's counts. I took 19 and 16 to be all that was made. My guard of 10:07 AM is withdrawn.
+- MENDED: with the men's 64 and 60 at l.125 the last leaves at 140 (Vince) and 136 (Donnie), today 77. My 136 and 120 fall.
+- NOT READ: that the top up's event comes before the payment's on that count.
+
+3 (ii) FORECAST under the form, by file and sum:
+- RED: tests/table.potfree.test.ts l.91. The row reckons the heap's order for itself (l.84 to l.90) and asks each of 15 pieces at it; by sum 13 of 15 go elsewhere (seed 7), first piece 2. It HOLDS A RULE (B1829 (1)); pins no found fault.
+- NOT RED: potfree's other lines; cards l.386 to l.391; dynamics l.525; slideback l.449, l.118; rideover l.643, l.644; layout l.243; sim l.159; tier-and-engine l.543, l.639. WEAK: twonights l.181; namedplace l.376 (the ante's four go to places 0, 1, 3, 5 by sum); answertaken l.124, l.154.
+
+3 (iii) BY SUM, config seed 1987, one fill of 34:
+- Today: 11 levels, 66 mm; felt hidden on the line x 0 to z -0.330; the deck's middle seen.
+- H: 21 levels, 126 mm; to z -0.525; the deck's middle hidden.
+- The form, bound 125 mm: 22 levels, 132 mm; to z -0.395; hidden.
+- Bound 145 mm: 25 levels, 150 mm; to z -0.525; hidden.
+- Bound 165 mm: 33 levels, 198 mm; to z -0.855 (Sal's seat is at -0.859); hidden.
+- Why: the bound moves only places past the 27th (money.ts l.111); a place farther out still crosses a 134 mm stack below, so the search goes on to a place on top.
+
+4. THE FORM TYPED: scratch tree bad9bef0d00b440633fa4e9b9d23d6988ac245a7 (agent/blender-table-trial-form1048), off 07307998; money.ts alone, 19 lines in, 2 out, in freePotPlace. Not run; no tsc; no build.
+- NO START: kept seconds on my papers for 4 of the 12 files alone are 525.041 s (fansteps 289.777, twonights 197.480, turnshort 33.647, answertaken 4.137); plus a quarter 656.30 s, over 600. The other eight: no kept seconds, UNKNOWN. Said on paper (40261000) before typing. Processes: 0.
+- So no forecast STOOD or FELL.
+- ASK: one start of the files that read the heap: potfree, slideback, cards, dynamics, answertaken, twonights, namedplace. Kept seconds of six: 262.754 s; namedplace UNKNOWN. A bound of 400 s; one vitest, one worker, 1 process.
+
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE 1. agent/blender-table 9b6eac12 not moved. 2. Thirteen scratch trees; 13599457 not moved; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat ad5306635dcb8391096d62b7563af870fc5ebbb1 on the paper branch, by hand, 10:48:59 AM; the loop's own beat has not gone again; next by 11:08 AM. 5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: ad530663, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
