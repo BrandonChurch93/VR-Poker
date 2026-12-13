@@ -1,0 +1,35 @@
+RED ROWS BY NAME ON THE JOINED TOP 07307998cb2eca1b0b812caa47e09c7a6c1c002a (Z133), agent/whole-game-upper since 5:42 PM MT, Dec 12, 2026.
+Written by the joiner after a clock read of 5:44:13 PM MT, Dec 12, 2026; root 1,722 MB free. Nothing here goes to main. Nothing here is called MET.
+
+THE MOVE (MEASURED): on the lead's word B7258 (5:41 PM) naming this hash, after the third reader's END mail (5:04 PM). One push between my clock reads of 5:42:47 and 5:43:05 PM, fast-forward, no force, no new commit:
+  `0743e0b4e..07307998c  07307998cb2eca1b0b812caa47e09c7a6c1c002a -> agent/whole-game-upper`, exit 0.
+  ls-remote before: agent/whole-game-upper 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; agent/whole-game-upper-unread-2 07307998cb2eca1b0b812caa47e09c7a6c1c002a. After: both 07307998cb2eca1b0b812caa47e09c7a6c1c002a.
+THE LINK: Z133 = my merge (--no-ff) of the engine's owner's a5da067f6ffddb0e0ae8cff9c52a38772e6d29ad on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5: 1 file, src/main.ts +2 −0. Trees: 36aa81c505329e71c858dbc49d3a837008148d23 before, 8a30ecca03149c1a5d13f8ce0495049f1109502e now. a5da067f6's subject reads "B6920 (1) scratch trial: mount page before 3D prefetches in live mode (not offered)"; it stands as written (B7211); it is laid now by B7258.
+
+THE COUNT: 33 against 36 by value, unchanged. 24 unit rows and 9 browser rows, by name the same 33 as on 0743e0b4 (red_rows.0743e0b4.print.txt, rows 1 to 33 with each owner, lines 13 to 50). No row left the list and none came onto it. No bar was moved.
+
+THE 24 UNIT ROWS, in 8 files (the rows by full name and message on this hash: b6986/unit_whole.07307998.print.txt):
+  tests/faces.head.vince.test.ts 10 (rows 14 to 23); tests/scene.sal.idle-sipcut.test.ts 4 (rows 30 to 33); tests/head.sal-b4038-laugh-lower-row.test.ts 2 (rows 4, 5); tests/men.pacestep.test.ts 2 (rows 24, 25); tests/pipeline.mouth.bytes.test.ts 2 (rows 10, 11); tests/scene.sal.rough-lid-dots-and-crease.test.ts 2 (rows 2, 3); tests/scene.donnie.mouth-inside.test.ts 1 (row 13); tests/scene.sal.lip-rim.test.ts 1 (row 1).
+  - MEASURED by me: `npx vitest run --project unit` in one run on this hash, 9:16:02 AM to 1:25:13 PM, 14,951.16 s, exit 1: 728 files (9 failed, 716 passed, 3 skipped); 6,329 rows (25 failed, 6,221 passed, 56 expected fail, 27 skipped). The 25 are these 24 and the tools.media clip row ("Only 1.7 GB of disk is free; work.freeDiskGb asks for 5": my root; not among the 33). Against my unit whole on 0743e0b4: 0 rows differ in state.
+  - STATED by the third reader: 728 files each alone, 12:13:51 to 4:46:45 PM: 6,329 rows, 6,274 passed, 31 skipped, 24 failed in the same 8 files, the same 24 by name; 0 rows differ in state from his read of 0743e0b4.
+
+THE 9 BROWSER ROWS, in 7 files (rows 6, 7, 8, 9, 12, 26, 27, 28, 29):
+  tests/scene.sal.lid-rim.browser.test.ts 1; tests/scene.sal.lower-lip-step.browser.test.ts 1; tests/scene.sal.b2701-iris-lower-arc.browser.test.ts 2; tests/faces.sal-laugh-eye-arch.test.ts 1; tests/world.donnie.eyewhite.test.ts 2; tests/shop.flareglow.browser.test.ts 1; tests/page.b3635-reload.test.ts 1 (film).
+  - STATED by the third reader: the browser group whole, 8:04:46 to 11:08:42 AM: 83 files (7 with red rows), 347 rows: 9 failed, 323 passed, 15 expected fail; the same 9 by name as on 0743e0b4; the film reload row at 63.531. The 6 files but the reload file read again alone, 4:47:00 to 4:58:12 PM: every row the state it had in the whole.
+  - NOT READ by me on this hash: the browser group whole. MEASURED by me of it: the reload file alone once, 6:34:51 to 6:43:23 AM, 4 of 5, the film row red at 61.177 s against 5.
+
+THE NIGHTS: 0 red in the list.
+  - MEASURED by me, five starts: 30 files, 215 rows, 214 passed, 1 failed, the placer row of seed 2 in start 1 (see RED BY TURNS).
+  - STATED by the third reader: 30 files each alone, 11:08:55 AM to 12:13:51 PM, 215 of 215.
+
+THE THIRD READER'S SUM (STATED, his END mail of 5:04 PM): 841 files, 15 with red rows, 33 red rows (browser 9, nights 0, unit 24); no row fell on time; no worker stopped.
+
+RED BY TURNS, CAUSE UNKNOWN (B5973 (2)): a class of its own, not inside the 33, none called MET. Readings on this hash:
+  A. tests/engine.headset.test.ts, rows A and B: mine once alone this morning, 8 of 8 green (MEASURED). The third reader's (STATED): green 6 of 6 (two turns alone 7:34 to 8:04 AM, the whole, turns 3, 4, 5 by 5:42 PM).
+  B. tests/page.b3635-reload.test.ts, B4478 (2), B4561 (2), rough: mine once alone, 6:34:51 to 6:43:23 AM, all three green (rough 4.79 s; MEASURED). The third reader's (STATED): B4478 and B4561 green 6 of 6; rough green 6 of 6 (prints alone 4.08, 4.66, 4.86, 4.54, 4.42); the film row red 6 of 6 (62.22, 62.10, 63.531 in the whole, 63.60, 64.74, 63.86), on the list by name (row 29).
+  C. tests/ui.placer-budget.test.ts, seed 2: mine, three readings alone: green 7:21 AM; RED 7:31:51 AM (4.311 ms against 2.0); green 8:38:59 AM (least 1.55 ms). The third reader's (STATED): green in his nights.
+
+OTHER READS ON THIS HASH, MEASURED by me this morning: tsc exit 0; the three of B446 alone, green; build exit 0; hostcheck PASS 13 of 13; context loss 3 of 3; the draws on rough the same bytes.
+MADE FILES: 17 of 17 commands rc 0 and no made file moved, read 6:45:08 to 6:53:36 AM on this hash (MEASURED).
+
+THE STANDING TREE after the move (MEASURED 5:43 PM): /home/user/workspace/VR-Poker detached at 07307998, status 0; dist 3,915 files, index 20930ce12761110f, stamp commit 07307998 with changes "" (the build of 6:34 AM, not built again); approved 0 lines, 15 OK. The dist of 0743e0b4 (3,913 files, index 2ae10cca45f9e000) kept at /dev/shm/b6986/dist_0743e0b4 with its stamp, for a taking back.
