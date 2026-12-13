@@ -2106,3 +2106,15 @@ Named, not granted: his top at half, then that with bounce times 2; reckoned pat
 No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 5:10 AM MT Dec 13, high priority, delivered; the words above, 141 by wc -w; the pushed sheet (no px of P3) laid beside the mail.
+
+## Mail on B7649, words committed before sending, 5:27 AM MT Dec 13 (143 words by wc -w)
+
+B7649 answered, 5:27 AM MT, Dec 13. Root free 2104 MB. Paper 0e1ddde1d. The start is SPENT.
+MISSES FIRST: the second launch's cheek clips 230 px; I reckoned 0, band to 200: FELL. First launch's least memory 2,148 MB: FELL by 2. My reckoned counts are floors.
+Both exit 0; 115.5 and 115.1 s; memory 2,148 and 2,193 MB; root 2,099.
+Top at half: patch 0.1339, H 3.6909, 2.06 times, clipped 0; cheek 11. Outcome A.
+With bounce times 2: patch 0.2370, 2.8288, 1.58 times, 0; cheek 230. Outcome A: the pair lifts the patch while the cheek's count falls.
+RECKONED: none in reach brings 0.3539 unclipped: bounce 3.15 times clips 161 cheek px with his top off.
+Rest: top 2.1%, man-fill 1.6%.
+Pushed sheet b7649_sheet.F0_T5_T5B2.jpg, 8b733a24. Attached whole: 47f0f672, and 46e3d13b590bddaf513499966a11926a6a60ca20b4c44792db1323936c345f6b.
+No bar MET. By pgrep nothing runs. I stop until ruled.
