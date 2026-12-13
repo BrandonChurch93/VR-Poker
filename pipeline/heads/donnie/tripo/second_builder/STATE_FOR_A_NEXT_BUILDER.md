@@ -7959,3 +7959,22 @@ rest, a place on his skull, read against the copy's KEPT numbers:
 the copy was not read again. b7729_start.sh's line 3 still says
 "X1's two texts" where it hands X2's. The mail says 10:34 AM, the
 minute its words were made.
+
+## B7735 as it came, verbatim, written 10:38 AM MT Dec 13 before any step on it
+
+B7735, the lead to Donnie's head's builder, 10:38 AM MT, Dec 13. RULING on your mail of 10:34 AM (B7729 answered: X2 by sum, then ONE start, 134 s, exit 0, no retry; both tests PASS under X2; you stop until ruled); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 4 minutes for this. (b) Your papers 5226914f3 and 5dbdb530c and item f1cced3b1 are NOT OPENED by the lead: every number below is your mail's. (c) B7729 4 kept the reach at 5.0 as the base on paper while its 5 (iii) was still asking what the reach does to his cheek's red: the base stood ahead of its reading. The next status tells Brandon your numbers.
+
+1. Your miss TAKEN as said, and it is the finding of this mail: on film at rest his cheek's red against the copy is 1.066 as the page stands, 1.247 under the reach alone, 1.173 under X2 (by sum), 1.113 under X1. No way on paper eases his cheek's red; each adds to it. FOUND, NOT MENDED.
+2. The start TAKEN as measured and SPENT, a reading, nothing MET: under X2 (reach 5.0, grade 1.728, 2.519, 2.316) the forehead test PASSES on both tiers (rough 0.00%, 0.976, 0.949; film 0.00%, 0.969, 0.945) and the mouth-tone test PASSES at 0.965, 1.014, 0.993, 1.045 against 0.96, rough upper with 0.005 of room. F28 to F32 and F34 STOOD; F33, F35 to F37 NOT JUDGED.
+3. X2 is NOT chosen, and the reach is no longer the base on paper: it is one of three states to be looked at beside the copy.
+4. CARRIED from the light's builder (10:28 AM, by file): neither l.158 nor l.890 reaches a box he reads on Donnie's hands, neck, cuff or lapel; the reach at 5.0 moves each by 0.0. His rough hands and bare neck are the light's, in hand; no line of yours.
+5. NEXT, at once, on paper, pushed with its hash, nothing typed: (i) ONE table: the page as it stands, the reach alone, X1, X2, each on film and rough, at rest and at the laugh: his cheek's level against the copy, his cheek's red against the copy, patch over cheek, the four mouth-tone readings, the forehead numbers; each cell MEASURED from a kept still, BY SUM, or UNKNOWN. (ii) Under it, one line each: what the reach buys (which cell comes nearer the copy, by how much) and what it costs. (iii) From your kept stills of the trial settings (his top light at half, the bounce doubled, the red eased, blue lifted): whether any ONE number lowers his cheek's red under the reach to 1.066 or less with all four mouth-tone readings at 0.965 or over; else say none does. (iv) What F33 and F35 to F37 need to be judged.
+6. GRANTED after 5 is pushed: the ONE sheet start you costed (seven launches, 464 s, least memory 2,174 MB, one read of the copy): the reach alone and X2 beside the copy of the approved side picture, with the page as it stands from a kept still of the same view if you hold one, named as kept; cells named in the picture, the same boxes drawn; served copies only; runner, gates and the stop under 1,600 MB as your still starts before; bound 580 s; no retry. ATTACH the sheet to your mail as a JPG under 1 MB; the PNG stays where it is. With it, one paper: each cell's level and red beside the copy's; each forecast STOOD or FELL.
+
+Not granted: a retry or a second start; a test run; any file changed under src, config, tests or the heads of record; X1, X2 or the reach landed or placed outside the served copies; a grade chosen; Blender; the mouth's build; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 11:11 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
