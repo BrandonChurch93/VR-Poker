@@ -4788,3 +4788,34 @@ floor (f4ea5788) is in the same file, handsteps.ts, at other lines (285 to 308; 
 (A first writing of this paragraph said handsteps.ts had moved since b9900872: WRONG, mended in this commit.)
 SEEN BESIDE THEN, not mended by the trial: Sal standing idle while the pot goes; the push through the ashtray and
 the player's roll (seed 2: 13 pieces in the ashtray, 17 in the roll on the trial); the heap's height.
+
+### 45.73 (B7347 (4)): FORECAST before the eye's strip of seed 1's fold, pushed first
+GUARD, SAID FIRST: the ruling says ONE start. By my paper 45.69 (5a) it cannot be one: each row is drawn from one
+clean tree. FOUR STARTS, one after another, nothing beside one: on each tree the takes (t4.sh, the probe zz_dealtake,
+sha256 37eab50a..., night.first, seed 1, the list read), then ONE page that draws the takes one after another (d4.sh,
+my still tool of 45.48, rough, 1,280 x 720). The strip is joined outside the game: no start.
+THE LOWER ROW STANDS ON f4ea57888530ae308c5bc308208d8468d27a2f03 (the floor on 0743e0b4, handsteps.ts alone): it
+differs from the upper row's tree, 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, by the floor alone. Not af45489e.
+THE STEPS: THREE of the 31 drawn steps the cards were under as it stood (10,125 to 10,155), not all: ticks 10,130
+(card.23 at 716.4 mm, riding), 10,136 (700.7 mm, the deepest), 10,146 (725.1 mm, on the go). WHY THREE: the ruling's
+limit (no start if the forecast's top is over 240 s); a fourth step puts the top at 246 s. All 31 would be about
+890 s at the top.
+THE CAMERA, AS NUMBERS: the head at the seat's own eye place, p (0, 1.2, 0.898) m, turned to the felt's middle,
+q (-0.234495, 0, 0, 0.972117), as in 45.48; the page's own camera is read back and written beside each still.
+SECONDS (forecast; top; bound = 1.25 times the top):
+ a take start (three takes): about 12 s; top 32 s (the list probe's pace to tick 10,146); bound 40 s. Never timed by
+   me for night.first with the list read.
+ a draw start (one page, three stills): about 59 s; top 79 s (page open 31, first still 20, two more 12 each, 4 more);
+   bound 98 s. Rough at 1,280 x 720 was NEVER TIMED on this machine: the page opened in 25.0 and 30.7 s at film
+   today; rough stills on another day and machine: 20 s the first, 11.5 to 13 s after, at 2,720 x 1,530.
+ TOGETHER: about 142 s; top 222 s (under 240); bounds 276 s (under 300).
+ROOT AND MEMORY: / free at or over 1,900 MB before each start and never under 1,880 MB in a draw (the stills go to
+/dev/shm); memory available at or over 6,000 MB before each start.
+WHAT THE PAGE WILL DRAW (to be set beside the probe's rows of 45.71, another road):
+ J1 card.23 as the page draws it: on 0743e0b4 at (-200.8, 716.4, -126.5), (-217.8, 700.7, -29.2), (-1.1, 725.1,
+    -150.1) mm at the three ticks; on f4ea5788 the same x and z with the height 740.1 mm.
+ J2 A GUESS: the takes of one tick are the same bytes on the two trees (the floor is in the drawing reader alone).
+ J3 each start exit 0 inside its bound; each record names its full commit with changes 0.
+WHAT I DO NOT FORECAST: what an eye sees in the cut. Whether the cards under the top are hidden by the felt as it
+stood is what the strip is for. The frames hold Sal's head: they go to my stills branch, on no code branch; nothing
+is drawn in but the tick over each column. Nothing is named, offered or laid; no bar is called MET.
