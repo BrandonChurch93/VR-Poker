@@ -90,3 +90,25 @@ ROUND 4, named before it is made (in /home/user/prints):
  wc -l of both ticks prints.
  Forecast H1: no line holds CAPPED. H2: each of the 2 has more
  rows in b7655 than in b7611 and ends drawn = world within 1 mm.
+
+ROUND 4 MADE (5:43:59 AM MT).
+H1 (no line holds CAPPED): STOOD, 0 lines. The line ZZPOT AHEAD
+ reads: the laying ahead threw nothing.
+H2: STOOD, with this said: my first count was by name over all
+ pots (189 against 155, 81 against 44); made again by pot:
+ Sal.10 of 25,057: b7655 75 rows to tick 25,132, drawn = world
+  (-231.78,779.00,-261.68); b7611 41 rows to 25,098, drawn
+  (-54.27,768.94,-2.69) against the same world place.
+ Sal.47 of 104,125: b7655 81 rows to 104,206, drawn = world
+  (-279.88,761.00,-323.59); b7611 44 rows to 104,169, drawn
+  (-38.83,780.94,-71.68) against the same world place.
+ lines: b7655 27,588; b7611 27,517.
+The sum file, read whole (the probe's own rows, NOT CAST, no bar):
+ [alone] 9 pots, 162 pieces; (1) 144; (2) 34; (3) 0; largest
+  drawn step 48.73 mm; steps over 50 mm 0.
+ [hand] 14 pots, 226 pieces; (1) 155; (2) 36; (3) 10; largest
+  drawn step 48.56 mm; steps over 50 mm 0.
+ [mixed] 0 pots.
+ Raw lines by first two words: (1) 299, (3) 10, PUSH 23,
+  largest 23, drawn 23, TOTAL 3, AHEAD 1, seed 1.
+No forecast fell in round 4. No further read is named.

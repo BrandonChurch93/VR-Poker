@@ -1,0 +1,60 @@
+B7655, the second table builder's paper, written 5:44:16 AM MT
+NOT CAST by the first table. Headset: UNKNOWN. Nothing MET.
+Nothing chosen. Nothing offered. No file of record changed.
+
+MY MISSES FIRST
+ 1. print5 was not parsed or run before the one start (the risk
+    was said in the before-paper, 6f39cb45).
+ 2. One check of my own runner's lines and one count of names were
+    made with no pushed line naming them first.
+ 3. After the start, git status, ls tests/zz_* and pgrep were run
+    in the command that wrote their naming line, before its push.
+ 4. H2's first count was by name over all pots; made again by pot.
+GUARD: nothing in B7655 found to differ from my papers.
+
+(4) THE ONE START (seed 1987, 07307998 detached, no line of mine
+ under src, ZZ_ALL=1, one process, probe print5, sha256 ab763dc1)
+ MEASURED by /tmp/b7655.sh (b7655.sh.txt; lines in b7655.run.txt):
+ EXIT 0; 364 s by the wall of 590; 1 test passed; no retry.
+ before 7,168 MB available column, 7,957 MB on /, running 0;
+ least 6,619 MB available column, least 7,929 MB on /;
+ after 7,165 MB available column, 7,953 MB on /, running 0.
+ Home 7a5b884d, probe out, git status 0 lines, tests/zz_* 0.
+ Not D. Outcome by its name as mailed: P1.
+ MEASURED by python3 /tmp/b7655.py (b7655.py.txt) on the print and
+ kept b7611 of cea4e0a2, output whole in b7655.read.raw.txt:
+ G1 EXIT 0 in 340 to 470 s: STOOD (364 s).
+ G2 STOOD: 23 pots, 388 pieces; of 27,494 rows both prints hold,
+    0 have another world place.
+ G3 STOOD: 0 pieces whose world height changes after their way.
+ G4 STOOD: the height laid ahead on T is the world's last height
+    on 388 of 388, and the last drawn height on 388 of 388.
+ G5 STOOD: 0 pieces end drawn off the world's place (over 1 mm).
+ Pieces not so on G4: none. The 2 that print4 cut (Sal.10 of
+ 25,057, Sal.47 of 104,125) run on in print5 to drawn = world
+ (75 rows against 41; 81 against 44).
+ What this start does not reach: seed 1987 holds 0 moves after a
+ rest, so the height laid ahead on T is not tried against one.
+ Also in the probe's sum on 07307998 (no bar): (1) 299 of 388;
+ (3) 10 pairs; largest drawn step 48.73 mm; over 50 mm: 0.
+
+(5) BY READING, no start (git diff 07307998 1679c4e3 -- the two)
+ money.ts 2 in, 2 out: l.312 puts POT_APART_TICKS for the written
+ 3, l.16 brings it in; handsteps.ts l.87 sets it to 3. Same number.
+ handsteps.ts 14 in, 2 out: the rest is in aloneSteps (l.459-467).
+ By name search on 1679c4e3 under src, aloneSteps is used in
+ handsteps.ts and onmove.ts alone; onmove.ts is the drawing.
+ So: NEITHER can cause or shift a piece's move after its rest.
+ MEASURED ground: world place differs on 0 of 2,995 rows (seed 2,
+ 07307998 against cea4e0a2, one pot) and 0 of 27,494 (seed 1987).
+ RECKONED, not run, for seed 2 on 07307998: the same 3 moves,
+ Sal.9 at 52,503-52,504 (845 to 839 mm), Sal.13 at 52,504-52,506
+ (857 to 851 mm), Donnie.18 at 62,157 (821 to 827 mm).
+ A watcher from the seat, RECKONED from rows, by a look UNKNOWN:
+ a stack lying in the pot jumps up 6 mm in one tick as a
+ neighbour lands at its height, or sinks 6 mm over two ticks with
+ the stack on it following over the next two.
+
+STANDING: N, C and OLD stay scratch. Seed 2 on the joined top:
+ not run, UNKNOWN. The line that writes 827: UNKNOWN.
+MY DEFAULT: I hold.
