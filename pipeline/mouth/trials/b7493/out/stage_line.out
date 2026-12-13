@@ -1,0 +1,10 @@
+kept aside: /dev/shm/mi/b7493/lights.ts.b7419_kept, sha256 042b23e8d7dc50d7, 1816 lines (b7419's own file, its line 1068 changed)
+the pair's lights.ts by number: blob 100e9233f64047534d45888269ca2980d3b27735, 1816 lines
+the pair's lights.ts: 1817 lines, sha256 c88f4c34d0bfc055; line 1494 changed alone; written /tmp/b7419/src/world/lights.ts, sha256 56106775182739bf
+line_b7493.py: exit 0
+the copy's lights.ts against the pair's (cut at 420):
+1494c1494
+<               ? `\n  {\n    float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.directSpecular *= vmScale;\n    reflectedLight.indirectSpecular *= vmScale;\n  }`
+---
+>               ? `\n  {\n    float vmScale = mix(1.0, ${(globalThis as unknown as { __b7493one?: boolean }).__b7493one === true ? "1.0" : "0.11"}, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.directSpecular *= vmScale;\n    reflectedLight.indirectSpecular *= vmScale;\n  }`
+lines that differ: 1; at: 1494c1494 
