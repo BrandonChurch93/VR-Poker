@@ -8370,3 +8370,7 @@ Not granted: any start beyond item 4; a state chosen or named; a head file place
 Nothing named, offered or laid. No bar MET.
 Mail by 12:22 PM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## Item 345 (B7764): the blotch in the paint, the least repaint, one start spent, 12:09 PM MT Dec 13 (B7764; item 345)
+
+See B6356_4's item 345 and B7764_3, B7764_4. The scratch heads lie in /dev/shm/s1/b7764 and are NOT placed. Item 5's papers (no start) are owed after the mail.

@@ -19360,3 +19360,31 @@ the rest position, y -0.145 to -0.165, and one tag); at full
 weight it overshoots the carried OUT by sum. Nothing is
 chosen, named, typed, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### Item 345 (B7764): the blotch in the paint, the least repaint, one start, written 12:09 PM MT Dec 13: item 345
+Item 345 (B7764): THE BLOTCH IN THE PAINT, A BOX ON IT, THE
+LEAST REPAINT ON A SCRATCH COPY, ONE START SPENT. Reads named
+at 9e75e3236; tool b7764.blotch.py at 8655223c0 before it ran;
+paper B7764_3_THE_BLOTCH_IN_THE_PAINT_ITS_BOX_THE_LEAST_REPAIN
+T_FORECASTS_BEFORE_THE_START.md with the start's tools at
+7a6318c41, before the start; after-script and sheet tool at
+3c8c0ae56 before they ran;
+B7764_4_AFTER_THE_START_EACH_FORECAST_STOOD_OR_FELL.md at
+25d3da25d.
+MISSES, first: three of four forecasts of the box's red FELL
+(film laugh 1.352 against 1.262, rough laugh 1.422 against
+1.283, rough rest 1.562 against 1.480; film rest 1.497 against
+1.487 STOOD; every level within bound). B7764_3 holds seven
+table lines over 76 cols. The start's wrapper was stopped by
+the shell (my & outside the brackets); the start ran whole,
+275 s, four stills, each exit 0.
+FOUND: the blotch stands in Brandon's file as it came (his
+points in the blotch's box read 1.289 and 1.178 over his K;
+pictures' bytes the same as came); no step of the head's adds
+it. The least repaint (red to K on the blotch's texels,
+luminance held: film 243,483 texels, mean -10 steps of red;
+rough 33,571) takes the pink patch off at rest by my look and
+leaves a faint rim at the laugh. The scratch heads are NOT
+placed. Nothing chosen. No test run: mouth-tone and skin.grade
+NOT JUDGED.
+- Tally: 816 cells, 185 not held, 5 not judged.
