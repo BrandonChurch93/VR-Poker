@@ -4510,3 +4510,28 @@ The distance stays a found fault, not mended.
 NOT READ: the other five of the ten cards (seed 10's); by file their landing ticks do not move, lines 303 and 315
 being as they were. The other 134 folds. The seat's px. Any check of record; none of the 13 test files was run.
 No type check, no build. A read on scratch calls no bar MET. f4ea5788 is not named, not offered, not laid.
+
+45.66 B7301 (6:16 PM MT, Dec 12): THE SECOND MAKE, AND THE FORECAST BEFORE THE ONE START. Written before any start.
+THE MAKE (granted, B7301 5): af45489edac4d1c3c2023ef4780271ee14f8794e on agent/blender-table-trial-foldfloorstamp, parent
+fe5aba7bfb35c168a4a0bf6d336a1036f55a5bb9. Made by commit-tree: fe5aba7b's src/scenes/table/handsteps.ts with the three
+changes of f4ea5788 (the helper and its two calls), that file alone, 10 in, 2 out; blob 220629a85a2ef1d4b0136288d40544e6c3831394;
+it differs from f4ea5788's file in the stamp's 2 lines alone. Tests tree 165857a1... as fe5aba7b's. Scratch: not named, not
+offered, not laid. No type check, no build.
+WHY CARD.48 MISSED IN 45.65, BY FILE (onmove.ts line 31, landingOf): move.to is the END OF THE CARD'S PATH as the world
+has it on that tick, and its y rises as the pile it lands on grows. In seed 8's new print card.48's reader y is 740.4
+to tick 5,744 and 741.0 from 5,746. So the floor is not one number per card, and the old print does not hold it.
+FORECAST for the one start (probe zz_listmen, sha256 9181fbc6..., seed 10, ids stack.Sal.9, card.38, card.46, card.7,
+card.8, card.49, windows 10,740 to 10,830 and 23,630 to 23,720, to tick 23,720: the command of 45.58, on af45489e clean):
+ F1 exit 0 in about 73 s (73.358 s MEASURED on fe5aba7b in 45.59); bound 90 s (1.23 times). Gates as before.
+ F2 rows of the five cards drawn under 740.0 on the way: 0 (as it stood 131: 25, 26, 26, 26, 28).
+ F3 least drawn y on the way, cards 38, 46, 7, 8, 49. BY SUM (clip2.py, kit/notes/b7289/facts/clip2.s10.forecast.out.txt):
+    740.7, 741.0, 741.3, 741.6, 740.1 mm. By the finding above a card's floor may be lower early in its ride than the
+    sum has it. So the forecast is a BAND: each card's least at or over 740.1 and no more than 0.2 over the sum's
+    number. A read under 740.1 or more than 0.2 over the sum is a miss. (As it stood 701.3, 701.6, 701.9, 702.2, 700.7.)
+ F4 at rest from tick 23,697, 23,699, 23,699, 23,699, 23,702: the ticks as it stood. If one moves I stop and say both.
+ F5 greatest step going on 45.1, 47.4, 45.0, 46.3, 45.9 mm within 0.3 (as it stood 45.4, 47.6, 45.3, 46.5, 46.1);
+    riding 34.4 within 0.3 (34.7); none over 60.0.
+ F6 x and z of every row of the five cards as in 45.59's print within 0.1 mm; no row's part differs.
+ F7 the steps and stamp text of every row as in 45.59's print; stack.Sal.9's rows (an ante, not a fold) the same in full.
+A miss on any point is said as a miss with its number. A start ended by its bound or not exit 0: I stop and mail.
+The start reads no check of record and not the seat's px.
