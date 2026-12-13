@@ -6351,3 +6351,17 @@ that section's lines printed ONCE. No other line of his paper is
 printed; no other file of his is opened; nothing of his is copied into
 a file of mine but his one line, quoted as his, in my paper. If the
 commit on the branch is not dee6f4d7, I say which and read nothing.
+
+## B7610 6: rule and forecast before the reckoning, written 3:47 AM MT Dec 13
+
+The ONE read of B7610 5 is made (lines 46 to 52 of his paper at
+dee6f4d74, printed once; his headings' places found by line numbers and
+14 letters each). His line differs from the shipped 1511 in two places:
+"HEAD_WRAP_W" becomes "0.20" and the divisor "( 1.0 + hw ) * ( 1.0 + hw
+)" becomes "( 1.0 + hw ) * 1.05". Next: a reckoning, zero starts, by my
+new tool b7610.driver.py (compiled once) from kept stills A, W (B7591),
+T, F (B7355) and the fit; no approved copy opened. Its model is one
+direct light per px; it is in the tool's head. Forecast of the
+reckoning at reach 0.20, before it is run: the cheek's clipped px 600
+to 900 (green rule); the patch's level 0.19 to 0.24. Its check (W
+reckoned back against W drawn) I expect within 5 percent on level.
