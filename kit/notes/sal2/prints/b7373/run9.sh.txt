@@ -1,0 +1,29 @@
+#!/bin/bash
+# B7373 (5): ONE start, two rough pages one after the other (as it stood, then way A).   bash run9.sh <ticks> <bound a page, s> <bound the start, s> No start under 1,640 MB (root, memory); stopped under 1,600.
+TICKS=$1; PB=$2; SB=$3; cd /home/user/workspace/vr; S=/tmp/k/b6013/state; O=/dev/shm/b7373/D; mkdir -p $O
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+disk() { df -m / | tail -1 | awk '{print $4}'; }
+mem() { awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo; }
+st() { echo "$* | status $(git status --short | wc -l) disk $(disk) $(now)" >> $S; }
+REST=ff16c96a485b0334fda4c5d30cebbd7f64983f07; TRIAL=164a8e49a35af08792d499d19342ddb789588874; F=src/scenes/sal/built/man.ts
+[ -z "$(git status --short)" ] && [ "$(git rev-parse HEAD)" = $REST ] || { st "B7373 TREE NOT AT REST, no start"; echo NOSTART > $O/done; exit 1; }
+[ "$(pgrep -fc 'vitest|chrome|chromium|vite')" = 0 ] || { st "B7373 ANOTHER PROCESS RUNS, no start"; echo NOSTART > $O/done; exit 1; }
+[ "$(disk)" -lt 1640 ] || [ "$(mem)" -lt 1640 ] && { st "B7373 NO START: floor"; echo NOSTART > $O/done; exit 1; }
+T0=$(date +%s); b=$(disk); echo $b > $O/wlow; mem > $O/wmlow
+( while :; do d=$(disk); m=$(mem); [ "$d" -lt "$(cat $O/wlow)" ] && echo $d > $O/wlow; [ "$m" -lt "$(cat $O/wmlow)" ] && echo $m > $O/wmlow; { [ "$d" -lt 1600 ] || [ "$m" -lt 1600 ]; } && { pkill -f draw5.mjs; echo FLOOR > $O/floor; }; /bin/sleep 1; done ) & W=$!
+git checkout -q agent/sal2-laugh-ease-a-trial; [ "$(git rev-parse HEAD)" = $TRIAL ] || { st "B7373 checkout failed"; kill $W; echo NOSTART > $O/done; exit 1; }
+st "B7373 START on $(git rev-parse HEAD)"
+cp /dev/shm/b7223/f/man.0743.ts $F; echo "page 1 man.ts sha $(sha256sum $F | cut -c1-12); 0743e0b4's $(git show 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5:$F | sha256sum | cut -c1-12)" > $O/sha.txt
+t0=$(date +%s); timeout $PB node /dev/shm/b7373/draw5.mjs $O/stood $TICKS > $O/stood.log 2>&1; e1=$?; pkill -f "vite --port 4196" 2>/dev/null; [ $e1 = 124 ] && pkill -f chrom 2>/dev/null
+git checkout -q -- $F; st "B7373 page 1 (0743e0b4's man.ts) EXIT $e1, $(( $(date +%s) - t0 )) s, low $(cat $O/wlow) mem low $(cat $O/wmlow)"
+e2=none
+if [ -z "$(git status --short)" ] && [ ! -f $O/floor ] && [ $e1 = 0 ]; then
+  echo "page 2 man.ts sha $(sha256sum $F | cut -c1-12); 164a8e49 way A's $(git show $TRIAL:$F | sha256sum | cut -c1-12)" >> $O/sha.txt
+  /bin/sleep 2; t0=$(date +%s); B=$(( SB - 4 - (t0 - T0) )); [ $B -gt $PB ] && B=$PB; timeout $B node /dev/shm/b7373/draw5.mjs $O/wayA $TICKS > $O/wayA.log 2>&1; e2=$?; pkill -f "vite --port 4196" 2>/dev/null; [ $e2 = 124 ] && pkill -f chrom 2>/dev/null
+  st "B7373 page 2 (164a8e49 way A) EXIT $e2, $(( $(date +%s) - t0 )) s, low $(cat $O/wlow) mem low $(cat $O/wmlow)"
+fi
+kill $W 2>/dev/null
+git checkout -q agent/sal2-wrist-trial
+st "B7373 run ends: exits $e1 $e2, $(( $(date +%s) - T0 )) s, disk before $b low $(cat $O/wlow), memory low $(cat $O/wmlow), HEAD $(git rev-parse HEAD | cut -c1-8)"
+echo "DONE $e1 $e2 $(( $(date +%s) - T0 )) s" > $O/done

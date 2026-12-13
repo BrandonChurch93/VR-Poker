@@ -1,0 +1,51 @@
+# B7373 (5): from the stills of the ONE start: px reads; frames; ONE clip at the game's rate (60 a second, a frame a tick) and the same at a quarter (15).
+# python3 clip.py <first tick> <last tick>     as it stood left, way A right, the box 440,230 to 880,600 at drawn size, the tick above; names under the cells, no word in a cell.
+import sys, os, json, math, subprocess, time, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+t0=time.time(); D='/dev/shm/b7373/D'; A,B=int(sys.argv[1]),int(sys.argv[2]); BOX=(440,230,880,600); gap=8; TM=34; BM=30
+P=lambda s: print('K7373 '+s)
+have={w:sorted(int(f[1:-4]) for f in os.listdir(f'{D}/{w}') if f.startswith('t') and f.endswith('.png')) for w in ('stood','wayA')}
+P('stills kept: as it stood %d, way A %d; ticks %s'%(len(have['stood']),len(have['wayA']),' '.join(map(str,have['stood']))))
+assert have['stood']==have['wayA']
+im={w:{t:np.asarray(Image.open(f'{D}/{w}/t{t}.png').convert('RGB')) for t in have[w]} for w in have}
+R={w:{r['tick']:r for r in json.load(open(f'{D}/{w}/rows.json'))} for w in have}
+ang=lambda a,b: 2*math.degrees(math.acos(min(1,abs(sum(x*y for x,y in zip(a,b))))))
+T=have['stood']
+for t in T:
+    d=np.abs(im['stood'][t].astype(int)-im['wayA'][t].astype(int)).max(axis=2)>0
+    P('BETWEEN THE SIDES tick %d: px differing %d; in the box %d; head bone %.2f deg'%(t,d.sum(),d[BOX[1]:BOX[3],BOX[0]:BOX[2]].sum(),ang(R['stood'][t]['q']['head'],R['wayA'][t]['q']['head'])))
+for w,nm in (('stood','as it stood'),('wayA','way A')):
+    for i in range(1,len(T)):
+        d=np.abs(im[w][T[i]].astype(int)-im[w][T[i-1]].astype(int)).max(axis=2)>0
+        P('%s, tick %d against %d: px differing in the whole still %d; in the box %d; head bone %.2f deg, chest %.2f'%(nm,T[i],T[i-1],d.sum(),d[BOX[1]:BOX[3],BOX[0]:BOX[2]].sum(),ang(R[w][T[i]]['q']['head'],R[w][T[i-1]]['q']['head']),ang(R[w][T[i]]['q']['chest'],R[w][T[i-1]]['q']['chest'])))
+for w,nm in (('stood','as it stood'),('wayA','way A')):
+    for t in (92381,92382,92383):
+        if t not in im[w]: continue
+        d=np.abs(im[w][t].astype(int)-im[w][92380].astype(int)).max(axis=2)>0; b=d[BOX[1]:BOX[3],BOX[0]:BOX[2]]
+        ys,xs=np.nonzero(b); where='none' if not b.sum() else 'x %d to %d, y %d to %d of the still'%(xs.min()+BOX[0],xs.max()+BOX[0],ys.min()+BOX[1],ys.max()+BOX[1])
+        P('F4 %s, tick %d against 92380: px differing in the box %d (where: %s); in the whole still %d; largest channel step %d'%(nm,t,b.sum(),where,d.sum(),np.abs(im[w][t].astype(int)-im[w][92380].astype(int)).max()))
+        if b.sum(): Image.fromarray((d*255).astype('uint8')).crop(BOX).save('/dev/shm/b7373/f4.%s.%d.mask.png'%(w,t))
+for w,nm in (('stood','as it stood'),('wayA','way A')):
+    o=[t for t in T if os.path.exists(f'/dev/shm/b7361/D/{w}/t{t}.png')]
+    P('M7 %s against B7361 kept stills, ticks %s: px differing %s'%(nm,' '.join(map(str,o)),' '.join(str(int((np.abs(np.asarray(Image.open(f'/dev/shm/b7361/D/{w}/t{t}.png').convert('RGB')).astype(int)-im[w][t].astype(int)).max(axis=2)>0).sum())) for t in o)))
+cw=BOX[2]-BOX[0]; ch=BOX[3]-BOX[1]; W=2*cw+gap; H=TM+ch+BM
+f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',20)
+os.makedirs('/dev/shm/b7373/frames',exist_ok=True); n=0; held=0
+for t in range(A,B+1):
+    src=t-t%4   # B7375 (5)(b): each step held four counts; the stills of the counts between are not in the clip
+    held+= src!=t
+    S=Image.new('RGB',(W,H),(255,255,255)); dr=ImageDraw.Draw(S)
+    dr.text((W//2-34,6),str(t),fill=(0,0,0),font=f)
+    S.paste(Image.fromarray(im['stood'][src]).crop(BOX),(0,TM)); S.paste(Image.fromarray(im['wayA'][src]).crop(BOX),(cw+gap,TM))
+    dr.text((cw//2-52,TM+ch+4),'as it stood',fill=(0,0,0),font=f); dr.text((cw+gap+cw//2-28,TM+ch+4),'way A',fill=(0,0,0),font=f)
+    S.save('/dev/shm/b7373/frames/f%03d.png'%n); n+=1
+P('frames %d, ticks %d to %d, %d x %d px; %d of them hold the still of the body step they stand in'%(n,A,B,W,H,held))
+for fps,name in ((60,'clip.b7373.rough.92380.game-rate.60.mp4'),(15,'clip.b7373.rough.92380.quarter-rate.15.mp4')):
+    r=subprocess.run(['ffmpeg','-y','-loglevel','error','-framerate',str(fps),'-i','/dev/shm/b7373/frames/f%03d.png','-c:v','libx264','-crf','10','-preset','slow','-pix_fmt','yuv420p','-r',str(fps),'/dev/shm/b7373/'+name],capture_output=True,text=True)
+    pr=subprocess.run(['ffprobe','-v','error','-count_frames','-select_streams','v:0','-show_entries','stream=nb_read_frames,r_frame_rate,width,height,duration','-of','csv=p=0','/dev/shm/b7373/'+name],capture_output=True,text=True)
+    P('CLIP %s: ffmpeg exit %d %s; ffprobe (width,height,rate,seconds,frames) %s; %d bytes'%(name,r.returncode,r.stderr.strip()[:200],pr.stdout.strip(),os.path.getsize('/dev/shm/b7373/'+name) if os.path.exists('/dev/shm/b7373/'+name) else 0))
+# a sheet of the clip's frames, so the clip can be read where an mp4 cannot be played
+st=[i for i in range(n) if (A+i)%4==0]; cols=5; rows_=math.ceil(len(st)/cols); SH=Image.new('RGB',(cols*(W+gap)-gap,rows_*(H+gap)-gap),(255,255,255))
+for k,i in enumerate(st): SH.paste(Image.open('/dev/shm/b7373/frames/f%03d.png'%i),((k%cols)*(W+gap),(k//cols)*(H+gap)))
+SH.save('/dev/shm/b7373/sheet.b7373.rough.92380.frames.png',optimize=True)
+P('SHEET sheet.b7373.rough.92380.frames.png %s: the clip\'s %d steps in order, left to right, top to bottom, each cell as it stood left and way A right; %.1f s in all'%(SH.size,len(st),time.time()-t0))
