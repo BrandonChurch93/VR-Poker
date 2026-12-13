@@ -7374,3 +7374,9 @@ Not granted: any start; any file changed under src, config, tests or the heads o
 Nothing named, offered or laid. No bar MET.
 Mail by 8:20 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7692 4: by parts, the roads, the start I would ask; NO START, reading only, 7:57 AM MT Dec 13 (B7692; item 333)
+
+Paper B7692_4_BY_PARTS_THE_ROADS_AND_THE_NEXT_START.md (f58da9fc7). The
+words are in B6356 item 333. No start begun; none stands granted.
+Nothing chosen. No read of the copy. No bar MET.

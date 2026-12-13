@@ -10263,6 +10263,60 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing is chosen, offered, laid, landed or placed. The copy
   was not opened. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+333. Added 7:57 AM MT Dec 13: B7692 4: by parts, the four roads, the one start I would ask; reading only, NO START;
+  the patch is the side plane: it lives on the bounce; the top's shadow on it UNKNOWN.
+  Item 333 (B7692 4): BY PARTS, THE FOUR ROADS, AND THE ONE
+  START I WOULD ASK; READING ONLY, NO START. Paper
+  B7692_4_BY_PARTS_THE_ROADS_AND_THE_NEXT_START.md (f58da9fc7);
+  tool b7692_parts.reckon.py (cf76229ef, pushed before its run),
+  reads b7692_parts.reckon.json.
+  MISSES, first: my tool's line 'X1 less T' is NOT the top's
+  part alone under X1: the reach (lights.ts 889-891, 1508-1511)
+  wraps EVERY direct light on the face material, and X1 carries
+  R1's grade; mended by hand sums. G1 was read in A with his top
+  ON. The hand sums were made after the tool's run and are not
+  in the pushed tool. Not in: the bulb's swing at tick 190, the
+  normal picture's tilt; the cone is my reading of three.js.
+  CHEEK parts on the page as it stands are FLOORS (466 px
+  clipped). Parts under X1 were not measured one light at a
+  time.
+  RECKONED: the patch is the SIDE plane of his face (normal
+  0.915 to his left, -0.145, 0.171 out; cheek 0.642, 0.226,
+  0.625). As the page stands (A: patch 0.1353, cheek 0.5597, P/C
+  0.242) the PATCH is bounce 0.762, room's fill 0.138, felt
+  0.061, top 0.021, his fill 0.016, what is left 0.001; the
+  CHEEK is top 0.567, bounce 0.268, what is left (lamp, rest)
+  0.094, room's fill 0.045, fill 0.018, felt 0.008. Of the gap
+  0.4244 the top is 0.742. Top n.l PATCH -0.253 (4.6 px in 100
+  face it), CHEEK 0.150; lamp -0.004 and 0.613; his fill's cone
+  hardly reaches the head (share 0.04, 0.055). The bounce parts
+  them by the normal's y alone (weights 0.4275, 0.613, ratio
+  0.697 against measured 0.687). The grade does not part them
+  (P/C 0.230 with it off). At reach 5.0 the top's wrap is 0.1319
+  and 0.1430 (0.922). G1 to G4 STOOD.
+  UNKNOWN: the top's cast shadow on the patch (by two hand sums
+  the patch gets 0.69 to 0.74 of the cheek's top under X1
+  against 0.922 by angle; lean: the wrap lights a plane the
+  shadow map still calls shaded; cheapest read: one launch, X1
+  with line 1074 false); the lamp's cast shadow (0.0002 against
+  0.0092 by angle; one launch, X1 with line 908 false); the
+  sheen (one launch, sheen off).
+  ROADS: 1 X1's reach alone (lights.ts 890, quality team's): P/C
+  0.707 with R1's grade, 0.714 of the way to 0.893; 2 a light
+  for the jaw side (look.json, lights.ts): from his left, low
+  and behind, patch 0.572, cheek 0, add 0.0727; from his left,
+  level, the cheek goes to 0.534; 3 the normals of my pair: a
+  make, P/C 0.842 under X1 by hand sum, bends a form the fit
+  holds within 1.95 mm; 4 leave: P/C 0.242, cheek 1.412 of P3's,
+  466 px clipped. I would take road 1 as the base and not road
+  3; the choice is the lead's and is NOT made.
+  THE START I WOULD ASK, NOT GRANTED: two launches, S1 (X1 and
+  the top's shadow off), S2 (X1 and the lamp's shadow off); F1
+  S1 patch 0.30 to 0.36; bound 246.84 s; memory not under 2,000
+  MB by launch; env and start script's copy NOT written.
+  Nothing is chosen, offered, laid, landed or placed. The copy
+  was not opened. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
