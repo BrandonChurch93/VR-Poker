@@ -1,0 +1,16 @@
+import json, math
+P=lambda s: print(s)
+ang=lambda a,b: 2*math.degrees(math.acos(min(1,abs(sum(x*y for x,y in zip(a,b))))))
+L={r['t']:r for r in json.load(open('/dev/shm/b7413/rows.laid13.wayA.json')) if r['lay']==0}
+G={r['tick']:r for r in json.load(open('/dev/shm/b7373/D/wayA/rows.json'))}
+U={r['t']:r for r in json.load(open('/dev/shm/b7389/rows.wayA.json'))}
+P('count | laid on the 13 against the PAGE, deg apart: head, neck, chest | laid on the 13 against the EVERY-COUNT unit: head, neck, chest')
+over=0; mu=0
+for t in sorted(L):
+    a=[ang(L[t]['q'][b],G[t]['q'][b]) for b in ('head','neck','chest')] if t in G else None
+    u=[ang(L[t]['q'][b],U[t]['q'][b]) for b in ('head','neck','chest')] if t in U else None
+    if a and (a[0]>0.05 or a[1]>0.05): over+=1
+    if u: mu=max(mu,*u)
+    P('%d | %s | %s'%(t,'%.2f %.2f %.4f'%tuple(a) if a else 'page holds no such count','%.4f %.4f %.4f'%tuple(u) if u else 'not held (the every-count read is 92371 to 92400)'))
+P('counts of the 13 over 0.05 deg on head or neck against the page: %d of %d the page holds'%(over,sum(1 for t in L if t in G)))
+P('greatest apart from the every-count unit, any of head, neck, chest, on the counts both hold: %.4f deg'%mu)

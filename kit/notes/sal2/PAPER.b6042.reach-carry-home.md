@@ -7811,6 +7811,92 @@ cmp.txt, man.wayA.ts and faces.sal-laugh-pitch-ease.test.ts.txt, copies for read
 As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed; B1 NOT MET; no film still; nothing called MET.
 Nothing named, offered or laid. No code, no page, no draw.
 
+## 113. B7413: the parting unit read, the puppet laid on the page's 13 counts alone (ONE start, 29 s of 50, exit 0): it is NOT the counts laid; by file the page and the game lay Sal's face smooth, my unit reads laid it in steps (9:47 PM MT, Dec 12, 2026)
+
+Forecast first: WORDS.b7413-parting-read-forecast.md at 9ebb3853b25b0800e7cc3b3debcbc96eb9c1d3a6 (read back SAME).
+Prints: prints/b7413/unit.b7413.txt, cmp.b7413.txt, cmp.py.txt, the scratch file, run11.sh.
+
+THE START (MEASURED: bash /dev/shm/b7413/run11.sh). 9:44:53 to 9:45:22 PM, 29 s of 50 (the file 27 s), exit 0, 1 passed
+of 1 (a scratch file, no row of record). ONE side: way A (164a8e49, man.ts c42eee386727). The puppet laid 19 times in
+all: once on each of the 13 counts, none before, then six more on 92404. Root before 2,097 MB, least 2,084, after
+2,097; memory least 6,011 MB. Tree at rest on ff16c96a, status 0, no process.
+
+MISSES, FIRST.
+(1) It is NOT the counts laid. Laid on the 13 alone, the unit's head, neck and chest are the every-count unit's
+    (B7389) to 0.0070 deg on every count both hold (92372 to 92400). Against the page 12 of the 13 counts are over
+    0.05 deg on head or neck. What I named in section 112 as the thing that differs is not the cause.
+(2) Section 112 and my mail of 8:07 PM said "the page laid it on its 13 still counts alone": said too strongly. By
+    file (src/capture/api.ts 491 to 599, 817 to 818) the page's one loop draws on every window frame at the count it
+    stands on once step() was called; said in the forecast before this start.
+(3) My RECKONED of section 112, "nearer the unit's", FALLS by file (below): the game and the film lay Sal's face as the
+    page does (smooth); my unit reads of B7326, B7343, B7389 and this one laid it in steps.
+
+THE TABLE (MEASURED), way A, deg apart on the same count: head, neck, chest.
+  count  | laid on the 13 against the PAGE | laid on the 13 against the every-count unit
+  92368  | 26.65, 10.66, 0.0000 | not held there
+  92372  | 16.00, 6.40, 0.0000  | 0.0041, 0.0002, 0.0000
+  92376  | 5.00, 2.00, 0.0001   | 0.0066, 0.0004, 0.0001
+  92380  | 0.53, 0.21, 0.0000   | 0.0022, 0.0005, 0.0000
+  92381  | 0.13, 0.05, 0.0000   | 0.0022, 0.0005, 0.0000
+  92382  | 0.02, 0.01, 0.0000   | 0.0022, 0.0005, 0.0000   (the one count within 0.05)
+  92383  | 0.17, 0.07, 0.0000   | 0.0022, 0.0005, 0.0000
+  92384  | 5.01, 2.01, 0.0000   | 0.0000, 0.0006, 0.0000
+  92388  | 14.32, 5.74, 0.0000  | 0.0000, 0.0004, 0.0000
+  92392  | 16.86, 6.76, 0.0000  | 0.0070, 0.0000, 0.0000
+  92396  | 20.69, 8.29, 0.0000  | 0.0034, 0.0000, 0.0000
+  92400  | 24.91, 9.97, 0.0000  | 0.0012, 0.0000, 0.0000
+  92404  | 29.19, 11.68, 0.0000 | not held there
+THE TAIL: six more lays on 92404 with no count between: head 0.0000, neck 0.0002, chest 0.0000, body.mount 0.0000 deg
+from the first lay, each of the six. In the unit a lay does not turn the head.
+So: I do NOT say it is the counts laid. What is left is marked below.
+
+FORECAST, line by line.
+P1 (the bar, every count within 0.05): NOT held, 12 of 13 over; my forecast that it falls HELD (I named 92368 and
+   92372: both over; "at least three": twelve).
+P2 FELL: the counts laid do not change the unit's head (0.0070 deg at the most; I forecast over 1.0, about 3 in 4).
+P3 HELD: chest 0.0000 to 0.0001 apart from the page on all 13.
+P4 FELL: no lay on the same count turns the head (0.0000; I forecast over 0.01, about 2 in 3).
+P5 HELD: exit 0; 29 s. P6 HELD: root's least 2,084 (13 under before); memory's least 6,011.
+
+B7413 (7), BY FILE ALONE, zero starts (MEASURED: sed and rg of the tree at rest; the four files read are the same in
+164a8e49, git diff 0 lines), five lines:
+1. THE GAME'S LOOP (src/capture/api.ts 491 to 599): one loop on the window's or the headset's frames; live play follows
+   real time in whole counts (520 to 522), then draws the count it stands on, once a frame (539, 555, 565). So the
+   puppet is laid once a drawn frame, not once a count: a count can be passed over or laid twice.
+2. THE FILM'S RECORDER (api.ts 768 to 782): frame(index) draws the count of that frame, once a frame; 30 frames a
+   second over 60 counts (config/showcase.json 640 to 643) is every second count, each puppet step among them; a tier
+   with more samples than one lays the scene again for each sample at the same count (384 to 390).
+3. EVERY SUCH DRAW reaches Sal by src/scenes/sal/built/index.ts 94 to 97: man.stepped = stepped; man.drawAt(world,
+   frame.tick), no options. "stepped" is false (line 46: "true, the face in steps of faces.stepHz; false, smooth. The
+   body's pose stays on the puppet step either way", line 47); setStepped (48) has NO caller in src or tools
+   (src/core/HANDOVER.md 1427: "setStepped: NO call"); src/scenes/sal/index.ts 21 builds with no options. So the
+   game, the page and the film lay Sal's FACE SMOOTH.
+4. MY UNIT READS seat him by joinFromDisk with no "stepped" (built/testing.ts 57, 71), so man.stepped is true
+   (man.ts 2738): the FACE IN STEPS. That is a difference by file between every unit print of mine and the page.
+   Whether it is the whole of the gap of sections 112 and 113: NOT READ (no unit read with the face smooth is made).
+5. WHERE MY READ STOPS: man.ts 2021, faceBodyOf(s, tick, seed, SAL, c, man.stepped), and the calls like it: what the
+   smooth face and the stepped face give the head is the faces' side, not opened.
+So the RECKONED "nearer the unit's" is not turned into MEASURED: it FALLS. By file the head the seat sees is laid as
+the page laid it (the face smooth); RECKONED now nearer the page's; MEASURED by no run. The strips, the sheet and the
+clip carry a head laid the game's way by file; the 17.06 | 8.14 and the table of section 112 are of a face in steps,
+which by file the game does not lay.
+ALSO FOUND, by rg, not run: of the four test files of the 0.30 rad, tests/faces.sal-laugh-pitch-ease.test.ts and
+tests/men.laughover.test.ts do not name "stepped" at all; the other two name it once each (how: NOT READ).
+
+THE ONE START THAT WOULD READ WHAT IS LEFT, named, not started: this unit read once more with the face smooth
+(joinFromDisk("rough", { stepped: false }), a scratch file in no tree), way A, laid on the page's 13 counts; if head
+and neck are then the page's within 0.05 deg on all 13 the gap is the smooth face. Low 28 s, high 40 s. If it holds,
+the table of section 112 would be read again with the face smooth on every count 92371 to 92400, both sides: low
+50 s, high 75 s. Neither is started.
+
+CARRIED, B7415 (STATED, the faces' owner by the lead): his two rows are in tests/faces.sal-laugh-pitch-ease.test.ts
+on agent/tripo-heads-in-game at c6afede2 and on 0743e0b4; no row holds 5.00 or 11.00; neither reads a cut's count;
+the count of 14 is not his. It sits with my read of section 112.
+
+KEPT: /dev/shm/b7413 (the scratch file, run11.sh, t.laid13.log, rows.laid13.wayA.json, cmp.py, cmp.txt), /dev/shm/b7389
+and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed; B1 NOT MET; no film
+still; nothing called MET. Nothing named, offered or laid. No code in a tree, no page, no draw.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8158,3 +8244,5 @@ ADDED with section 110 (B7375): the motion over the cut on 92380 on rough, ONE s
 ADDED with section 111 (B7380): by the kept print the head bone's greatest turn over four counts is 12.91 deg as it stood (92380, the cut) and 10.57 deg way A (92392, the clip's beat); in one count the print holds 92381 to 92384 alone (0.41 and 3.40 on 92384). A limit for a puppet step there is (0.30 rad of body.mount; as it stood under it by 0.13 deg); for one count none found. The 30 and 386 px are the chin's edge and the neck in the collar's opening. Way A's next step is on paper only. Nothing called MET.
 
 ADDED with section 112 (B7389): a unit read on every count (57 s, exits 0 0). In the unit the head turns only on the puppet's steps: on the cut 17.06 deg as it stood and 8.14 way A (neck 13.96 and 4.65); way A's greatest from the cut on is 9.73 on 92392. FOUND: the unit's head and neck are not the page's (up to 24.91 deg apart on the same count, chest 0.00 apart); the page had laid the puppet on 13 counts alone; cause NOT READ; which the seat sees UNKNOWN. No faces' row in my tree holds 5.00 on the pitch. Nothing called MET.
+
+ADDED with section 113 (B7413): the parting unit read (29 s, exit 0): laid on the page's 13 counts alone the unit's head is the every-count unit's to 0.0070 deg and is over 0.05 deg from the page on 12 of 13 counts: it is NOT the counts laid. By file the game, the page and the film lay Sal's face smooth (built/index.ts 46, 96; setStepped has no caller); my unit reads laid it in steps (testing.ts 57, man.ts 2738). Whether that is the whole gap: NOT READ. My "nearer the unit's" falls. Nothing called MET.
