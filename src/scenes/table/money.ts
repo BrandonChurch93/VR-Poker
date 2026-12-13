@@ -12,7 +12,7 @@ import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layou
 import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying } from "./kinds";
 import { footprintHolds, isLow, layAt, makeThing } from "./things";
-import { holdPointOf, startPath } from "./cards";
+import { holdPointOf, pathEnd, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
 
@@ -226,14 +226,18 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
   // a place is free only where the piece's outline crosses no stack of the heap at its resting level or higher.
   const heap: { g: Thing; o: Flat[]; lv: number }[] = [];
   const levelAt = (x: number, z: number): number => 1 + heap.reduce((m, h) => (footprintHolds(h.g, x, z) ? Math.max(m, h.lv) : m), 0);
+  const coming: Thing[] = [];
   for (const g of things.list) {
     if (!g || g === t || g.kind !== "stack" || g.heldBy !== null || moneySpotOf(g) !== "pot") continue;
     const onWay = g.data.path === true;
     if (!onWay && g.where !== "table") continue;
     const at: Thing = onWay ? { ...g, p: [Number(g.data.toX), g.p[1], Number(g.data.toZ)], q: qLying(Number(g.data.toYaw) || 0) } : g;
     if (!Number.isFinite(at.p[0]) || !Number.isFinite(at.p[2])) continue;
-    heap.push({ g: at, o: footprintOf(at), lv: onWay ? levelAt(at.p[0], at.p[2]) : Math.round((g.p[1] - TABLE.feltY) / STACK.size[1] + 0.5) });
+    if (onWay) coming.push(at);
+    else heap.push({ g: at, o: footprintOf(at), lv: Math.round((g.p[1] - TABLE.feltY) / STACK.size[1] + 0.5) });
   }
+  coming.sort((a, b) => pathEnd(a) - pathEnd(b));
+  for (const at of coming) heap.push({ g: at, o: footprintOf(at), lv: levelAt(at.p[0], at.p[2]) });
   const crossesAtItsLevel = (place: { at: Flat; yaw: number }, outline: Flat[]): boolean => {
     const lv = levelAt(place.at[0], place.at[1]);
     return heap.some((h) => h.lv >= lv && gapBetween(outline, h.o) <= 0);
