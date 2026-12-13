@@ -1,0 +1,19 @@
+B7734: READS, TOOLS AND LOOKS OF THE SECOND TABLE'S BUILDER, EACH
+NAMED HERE AND PUSHED BEFORE IT IS MADE. No start is made in B7734.
+Source is read at 07307998 by git show 07307998:<path> | sed -n.
+Searches print the name and its line number alone and leave out
+names with KEY.
+
+ROUND 1, named at 10:38:42 AM MT, not yet made
+ 1a. src/scenes/table/money.ts l.96 to 125 (potPlace and the seed
+     at l.110) and l.155 to 240 (freePotPlace whole, with l.193 to
+     235 of B7734 6 (i)).
+ 1b. src/scenes/table/things.ts l.660 to 720 (how a lander's
+     height is set on 07307998; l.693 is the lead's carried line).
+ 1c. a search at 07307998 under src, names and line numbers alone:
+     footprintHolds, outlinesCross, freePotPlace, potPlace.
+ 1d. my own tools read whole: /tmp/b7728b.py, /tmp/b7715.py (the
+     sum of 6 (ii) is to be built on them); and of my kept rows
+     the first 4 lines and wc -l of b7715.s2.cross.raw.txt,
+     b7715.s1987.cross.raw.txt and
+     b7715.potcast.07307998.s2.land.txt (their form only).
