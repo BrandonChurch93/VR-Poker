@@ -1,0 +1,18 @@
+B7679, READS AND CHECKS OF THE SECOND TABLE BUILDER, named before
+they are made. Dec 13, Mountain Time. NOT CAST by the first table.
+
+ROUND 1 NAMED at 7:18:13 AM MT, nothing of it made yet.
+ a. my runner /tmp/b7670.sh read whole; /tmp/b7679.sh made of it by
+    sed (the probe's path and sha256 to the seventh print's, the
+    names b7670 to b7679, ZZ_RISE_OUT added); the new one read
+    whole, parsed by bash -n, and diffed against the old.
+ b. my /home/user/prints/b7674.probe.diff.txt read whole (the form
+    of the seventh print's new rows).
+ c. the two lines of (7), on 07307998, by
+    git show 07307998:<file> | awk 'NR>=a&&NR<=b':
+    tests/table.steady-alloc.test.ts l.146 to 166
+    tests/table.throwman.test.ts l.279 to 297
+    G1 neither l.160 nor l.291 holds a height read off a night of a
+    kept print; each is a bound or a place written by hand.
+ d. the start is not in this round; it is named in round 2 after
+    a. to c. are made, with what is read of its prints.
