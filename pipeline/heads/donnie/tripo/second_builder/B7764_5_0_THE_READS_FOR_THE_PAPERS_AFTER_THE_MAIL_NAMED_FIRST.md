@@ -17,6 +17,12 @@ neck under the chin), on paper only. Reads, each in place, "r" only:
    b7764_after.reads.json) and my kept stills and masks in /dev/shm/s1.
 4. NOT read: anything inside references/approved; my copy is not
    opened again.
+5. Added before it is run: b7764.blotch.nocopy.py (the blotch tool
+   with the copy's two numbers carried, the copy NOT opened) rides
+   the blotch's box to my held stills of the reach alone: W (film
+   rest, b7704), WL (film laugh), WRL (rough laugh), WR (rough rest;
+   b7743). It writes scratch heads again into /dev/shm/s1/b7764/w:
+   not placed.
 
 Rules before the reads.
 - "Which term washes out": the term whose share of the cheek's level
