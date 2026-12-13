@@ -1,0 +1,15 @@
+#!/bin/bash
+# /dev/shm/b7760/tc.sh: B7760 4, ONE typecheck of the scratch tree 944c0163dcbc9c8f228ad8a20e1ec834005c8366, clean; npx tsc --noEmit (package.json l.69); 1 process; bound 120 s; no retry.
+cd /home/user/wt
+D=/dev/shm/b7760; out=$D/tc.out.txt; rm -f $D/tc.done
+free=$(df -m / | tail -1 | awk '{print $4}'); mem=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
+alive=$(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit|[v]ite build|[p]laywright" | wc -l)
+echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $mem MB; processes before $alive" > $out
+if [ "$(git rev-parse HEAD)" != 944c0163dcbc9c8f228ad8a20e1ec834005c8366 ] || [ -n "$(git status --short)" ]; then echo "NOT STARTED not the scratch tree clean" >> $out
+elif [ "$alive" != 0 ]; then echo "NOT STARTED a run is alive" >> $out
+elif [ "$free" -lt 1640 ] || [ "$mem" -lt 5000 ]; then echo "NOT STARTED under 1640 on / or 5000 of memory" >> $out
+else
+  s=$(date +%s.%N); timeout 120 env NO_COLOR=1 npx tsc --noEmit >> $out 2>&1; x=$?; e=$(date +%s.%N)
+  echo "exit $x seconds $(echo "$e - $s" | bc | cut -c1-7); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p')" >> $out
+fi
+echo "status $(git status --short | wc -l)" > $D/tc.done
