@@ -8166,6 +8166,61 @@ KEPT: /dev/shm/b7448 (WORDS, the scratch file, run14.sh, t.sound13.stood.log, ro
 print, unit.b7448.txt) and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed;
 B1 NOT MET; nothing called MET. Nothing named, offered or laid; no word to another builder.
 
+## 118. B7458: way A's three bars with the rows' sound, both sides in ONE process (31 s of 55, exit 0, 4 passed): the sizes are the same as with the sound null; which of my numbers I withdraw (10:54 PM MT, Dec 12, 2026)
+
+ONE start, ONE process: 10:53:05 to 10:53:36 PM MT, 31 s of 55 (the file 30 s), exit 0, 4 tests passed (the three bars
+as worded in B7343, on way A, and one scratch reading of bar 3 against as it stood with the sound). Forecast first at
+ffaf40ca (low 30, high 44). Tree: 164a8e49's, man.ts c42eee386727 before and after, status 0; as it stood was 0743e0b4's
+man.ts copied to tests/ (27 import lines pointed at src, no other line changed; sha fcc19e79afc5), removed after. Both
+puppets drawn from the one world, 2,790 draws. Rows asked, the same on both sides: B2.r01, D1.r03, D2.r02 SOUND LAID;
+B2.12, A1.01, A1.10, A3.02, B1.04 are not rows the loader gives a sound. Root before 2,095 MB, least 2,080, after 2,094;
+memory least 5,925. Tree back at rest on ff16c96a, status 0, no scratch file in tests/. No line under src.
+
+MISSES AND SLIPS FIRST
+(a) Forecast: none fell. L1, L2, L3, L4, L5 HELD.
+(b) SLIP before the start, caught by a file check and no start spent: my first copy of as it stood had its import
+    lines rewritten twice over (a chain of sed rules); every path was missing; remade by python, each path checked
+    against 164a8e49's tree. The forecast's "27 import lines" holds.
+(c) NOT FORECAST, a reading and no red row: with the sound, on BOTH sides alike, the head bone's turn is 12.97 deg on
+    18920 (the step before the cut at 18924; chest 11.95) and 11.03 deg on 92408 (chest 11.89). Not way A's: as it
+    stood has the same. Found, not mended, not chased.
+(d) The comment in way A's man.ts (164a8e49, lines 2620 to 2621: "his head went down 15.11 degrees, 10.11 of them the
+    laugh laid over") quotes readings made with no sound. No line is changed; it is said here.
+
+THE THREE BARS (MEASURED: python3 on /dev/shm/b7458/rows.sound.bars.json; print cmp.b7458.txt beside this paper)
+Size laid from the cut, 11 drawn steps: WITH SOUND | sound null (kept prints of B7326, B7343); apart 0.000000 everywhere
+Bar 1 (cut 92380, to 92420)
+  way A:       0.5000 0.6584 0.7999 0.9098 0.9778 1.0000 x 6 | the same.   GREEN with the sound.
+  as it stood: 1.0000 x 11 | the same.
+Bar 2 (cut 92380: never under 0.3416; 0.16 or less over it on the cut)
+  way A:       least 0.5000; 0.1584 over on the cut | the same.            GREEN with the sound.
+  as it stood: least 1.0000; 0.6584 over on the cut | the same (the pin is way A's own, not asked of as it stood).
+Bar 3 (cuts 18924 and 19784: within 0.0005 of 0743e0b4's)
+  18924, both sides: 1.0000 0.7500 0.5000 0.2500 0.0000 x 7 | the same.
+  19784, both sides: 1.0000 0.9365 0.8730 0.8095 0.7460 0.6825 0.6190 0.5556 0.4921 0.4286 0.3651 | the same.
+  Way A with sound against 0743e0b4's print (null): GREEN; against as it stood with sound, this process: 0.000000 apart.
+The bars are pins of way A's own curve; none says the head is right.
+
+THE HEAD, with the sound | sound null (these are what moved)
+  the cut at 92380, head bone's turn: as it stood 12.91 | 17.06;  way A 4.76 | 8.14
+  the cut at 92380, pitch's step:     as it stood -10.05 | -15.11;  way A -2.21 | -7.22
+  18920 (before the cut at 18924), both sides: 12.97 | 13.11
+  92392: as it stood 11.94, way A 10.57 | 11.6, 9.73;   92408: both 11.03 | 11.5 (way A 11.51)
+  L4: on 92376 and 92380 as it stood reads -2.00, -12.05 and way A -2.00, -4.21: the page's, with every tick drawn.
+
+WHAT I WITHDRAW as measures of the page (each stays a true reading of the unit with no sound and no more):
+  17.06 and 8.14 (the head's turn on the cut); -15.11 as MY measure, -7.22, and the "10.11 of them the laugh laid
+  over" (the faces' owner's 15.11 is his and is not mine to withdraw); 13.11 on 18920; 11.6, 11.5 and 11.9 as "the
+  largest uncut step" (sections 105 to 109); a6f3a7a2's 5.95 and -4.97 and the two pins of B7326 as readings (the
+  pins stay scratch, as worded); and with them every number in my proposal on a cut's step (not ruled): it rested on
+  11.9 and 13.11. NOT withdrawn: the three bars' sizes, 0.3416, and every page print.
+NOT READ: 92424 with the sound (11.9 as it stood, null); any other night or row; a6f3a7a2 with the sound; the film; the
+headset.
+
+KEPT: /dev/shm/b7458 (WORDS, the scratch file, the copy, run15.sh, t.sound.bars.log, rows.sound.bars.json, cmp and unit
+prints, man.wayA.ts) and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed;
+B1 NOT MET; nothing called MET. Nothing named, offered or laid; no word to another builder.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8525,3 +8580,5 @@ ADDED with section 116 (B7442): ONE start (28 s of 50, exit 0): with the row's s
 CORRECTION to section 116 and its ADDED line (10:32 PM MT, Dec 12): "0.0081 deg" was written before it was read. MEASURED (python3 on /dev/shm/b7442/rows.sound13.wayA.json against the page): the greatest is 0.0053 deg (head, 92376). The sections are left as written; this line stands over them.
 
 ADDED with section 117 (B7448): ONE start (28 s of 50, exit 0): as it stood, with the row's sound, the unit is the page as it stood on all 13 counts (0.0075 deg at the most). With the sound the head's turn on the cut is 12.91 deg as it stood and 4.76 with way A, the pages' own numbers; the greatest step after it, on 92392, is 11.94 and 10.57, nearly all the chest's. The unit's 17.06 and 8.14 were read with no sound and are not the page's. Bar 3, the 13.11 and the pins with the sound: NOT READ. Nothing called MET.
+
+ADDED with section 118 (B7458): ONE start (31 s of 55, exit 0, 4 passed), both sides in one process with the rows' sound: way A's three bars are green with the sound and every size is the same as with the sound null (0.000000 apart, both sides, all three cuts). What moved with the sound is the head: on the cut 12.91 | 4.76 (null 17.06 | 8.14). Withdrawn as measures of the page: 17.06, 8.14, my -15.11, -7.22, 10.11, 13.11, 11.6, 11.5, 11.9, a6f3a7a2's 5.95 and -4.97, and my cut-step proposal's numbers. Found with the sound on both sides alike, not chased: 12.97 deg on 18920, 11.03 on 92408. Nothing called MET.
