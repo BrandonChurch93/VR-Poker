@@ -6143,3 +6143,11 @@ line for C; both set right in the next commit before the item and the
 mail; the paper's percentages (76, 14, 6) were printed before written,
 its "3.05, 3.53, 2.14, 1.98" times P3's were read off the read's print;
 the short last line.
+
+Added 2:47 AM MT Dec 13, after the end note: the end note's commit step printed
+"stopped background processes this command left running". Which process
+it was is NOT KNOWN. Checked after: gc.auto is 0, no gc.pid, no gc.log,
+no git process by pgrep; a connectivity check of the repo printed
+nothing; my tip and the remote's are both 0c92d14e4 at that check. That
+check ran about a minute in the foreground: a long listing-free read I
+did not need to make so wide.
