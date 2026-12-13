@@ -1,0 +1,25 @@
+b7286 words, the second mouth's builder, before the start and the reads of B7286. Pushed before the runs.
+THE GRANTS (B7286): (5) ONE start of the scratch check on db9ba1f1 in the tree my count ran in (bcbbbe7c in /tmp/wtJ), bound 300 s, forecast
+pushed first; if it prints other counts than my tool's (right 38, left 43), stop and say both; if my forecast is over 300 s, say so and wait.
+ASK 2: by file only, no start: why db9ba1f1's lip loop is 92 points and the standing film's 80, where the two heads differ at the left corner
+(point 2111 against 1705), and which commit brought the 12 points if the files tell it. ASK 3: nobody lays the check yet. ASK 4: the scratch
+check and its title stay on scratch. Not asked now: the rough tier of db9ba1f1; rows 7 and 8; the hold's first check; ASK 2 of Mail 575.
+ONE PROCESS AT A TIME: the start first, then the by-file reads.
+THE START (c282.sh, made from c213.sh by c282.sed; c282_chain.sh, made from my chain c165_chain.sh by c282c.sed):
+ the scratch check (b7261/world.donnie.mouthpage.test.ts, baac098d2c43) is copied to /tmp/lay/tests, the chain checks out bcbbbe7c in /tmp/wtJ,
+ lays it, runs the browser project on tests/world.donnie.mouthpage with -t "film, the hold" and DONNIE_MOUTHPAGE_FILM = the file
+ /tmp/l99/rh4/public__assets__men__donnie-head.film.glb (db9ba1f1), npm_config_logs_max=1000, and puts the tree back at 4afd7ee6. /tmp/lay is
+ then moved to /tmp/l99/c282play/laid.after (a move). The under-tools /tmp/don/cap.sh and onec.sh are as they stood on c213's draws: they take
+ out of the run tree only what they laid and brought. c282_chain.sh itself removes nothing. Gates and stops as my paper has them: no start
+ under 1,640 MB memory or 3,250 MB disk; the watcher ends the draw under 1,600 MB or 3,050 MB.
+ THE BOUND: 300 s, the lead's; it stands in line 21 of c282_chain.sh; past it the watcher ends the draw from outside and I say so.
+ FORECAST OF TIME: 215 to 240 s (c213's three draws of these two rows took 218, 218 and 225 s). Under 300 s, so I start.
+ FORECAST OF THE ROWS: 2 rows with a mark, 29 skipped. The corners' row RED: it prints right 38 and left 43, my tool's counts, over 37 and 36.
+ The other row (the line above the tooth tops): UNKNOWN on this head. I call nothing MET.
+ WHAT MAY FAIL: the scratch check is the check as f0e620d0 holds it (4 lines changed); the tree it is laid in is bcbbbe7c's. It differs from
+ the test I laid there before (ff1c142afa0f) in 68 lines. If it does not load there (a file missing, a name not found), I stop and say which.
+A MISS OF MINE FOUND BEFORE THIS START, to stand first in the mail: my own t16.prog names a film page draw of film db9ba1f1 (2:01:46 AM). So
+ the line of Mail 580 "db9ba1f1 is no head I have drawn, by my papers" was wrong: I drew it before, by that print.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.
