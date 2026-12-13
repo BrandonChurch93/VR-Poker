@@ -8236,3 +8236,12 @@ Not granted: any start beyond B7753's one; a state chosen or named; a test of re
 Nothing named, offered or laid. No bar MET.
 Mail by 12:00 PM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7753 2 to 4: the ONE start SPENT, 11:40 AM MT Dec 13 (B7753; item 343)
+
+Papers at e524383e6, 911a21546, 2af93a1b2, 2b81ec4d8. The ONE start of
+B7753 3 is SPENT: 260 s, three stills in /dev/shm/s1/b7753/ (QF,
+QL, QRL), tree 0. Every forecast judged STOOD; by my look the one
+setting (reach 5.0, grade 1.2, 2.579, 2.371) is WORSE: olive skin,
+the pink blotch still on the cheek. The blotch is the paint's, not
+the grade's. The cheek box's red does not guard his skin's colour.

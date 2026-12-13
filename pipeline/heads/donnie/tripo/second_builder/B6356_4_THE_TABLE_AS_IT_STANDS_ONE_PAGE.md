@@ -10741,6 +10741,57 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   is cast.
   Nothing is chosen, named, typed, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+343. Added 11:40 AM MT Dec 13: a parting; the laugh's red; one setting drawn
+  B7753 2 to 4: every forecast judged STOOD; worse by eye
+  Item 343 (B7753 2 to 4): A PARTING OF NECK FROM CHIN; WHAT
+  RAISES THE RED AT THE LAUGH; ONE SETTING FORECAST AND DRAWN.
+  Papers B7753_2i_ii_A_PARTING_OF_NECK_FROM_CHIN_AND_THE_MULTIPL
+  IER_BY_SUM.md (e524383e6), B7753_2iii_WHAT_RAISES_THE_CHEEKS_R
+  ED_FROM_REST_TO_THE_LAUGH.md (911a21546),
+  B7753_2iv_A_FORECAST_ONE_SETTING_FOR_REST_AND_THE_LAUGH.md
+  (2af93a1b2, before the start), B7753_4_AFTER_THE_START_THE_ONE
+  _SETTING_EACH_FORECAST_STOOD_OR_FELL.md (2b81ec4d8). Tool and
+  rule b7753.sum.py (12fb3b155) before it ran.
+  MISSES, first: my rule's score was built on the cheek box's
+  red, and the box sits on the blotch; the rule led to a setting
+  that meets the reading and is plainly the wrong colour by my
+  look (olive skin, the pink blotch still there). The rule's
+  least lay on the grid's edge in red. In 2 (iii) I did not
+  decode which shapes F1.34 drives, nor read what hfShadow is
+  taken from.
+  (i), (ii): three partings. B (jawOpen's own move as the
+  weight, times the y band) holds 0 of the test's chin points at
+  rest and at the laugh whichever position is read, takes every
+  neck point (158 rough, 226 film) and 9 and 12 jaw points; the
+  shader holds no such number per point today. D (a lower plane,
+  y -0.145 to -0.165) and A (a plane cut 0.001 under the test's
+  points) hold 0 only if read on the rest position (l.1388);
+  read on the dropped position both take the chin. M at full
+  weight on the carried means falls 49.9, 54.3, 51.5 on rough by
+  my sum, further than the carried OUT by 8.3, 14.6, 13.0. Under
+  each that holds 0, lines 29 and 31 keep their margins and are
+  true of the chin drawn.
+  (iii): by sum six to eight tenths of the red's rise from rest
+  to the laugh is the picture's tone on a darker cheek (rest px
+  scaled to the laugh's level and toned: the page film 1.268 of
+  the laugh's 1.324; the reach 1.386 of 1.437; X2 1.288 of
+  1.348); the rest is a redder light before tone (red over green
+  before tone, the page film 2.562 to 2.836). A grade moves both
+  and cannot close the gap.
+  (iv), 3, 4: THE ONE by the rule: the reach 5.0, the grade 1.2,
+  2.579, 2.371. ONE start, 260 s, three launches at 0 (film
+  rest, film laugh, rough laugh), rough at rest NOT LAUNCHED (38
+  s left, it wants 43), least memory 2,160 MB, tree 0. MEASURED
+  (level, red, patch over cheek): film rest 0.883, 0.937, 0.699;
+  film laugh 0.710, 1.073, 0.956; rough laugh 0.701, 1.080,
+  0.967; no px clipped. F43, F44, F45 (each number), F47, F48,
+  F49 STOOD; F46 NOT JUDGED.
+  FOUND, NOT MENDED: the blotch is not the grade's: it kept its
+  place and shape when the grade's red fell from 1.92 to 1.2. It
+  is in the head's own paint. The cheek box's red does not guard
+  the colour of his skin. Nothing is chosen, named, typed,
+  offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
