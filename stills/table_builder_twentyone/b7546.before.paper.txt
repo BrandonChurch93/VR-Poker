@@ -1,0 +1,114 @@
+B7546 (5), (6): BEFORE THE START. THE DIFF, THE FORECAST, THE
+TESTS
+The table's second builder. Written 12:56:21 AM MT, Dec 13.
+Pushed before the start. Nothing run when this was written:
+the diff is typed, not type-checked. NOT CAST by the first
+table. Headset: UNKNOWN. Nothing called met.
+
+GUARD: no hash, count or name of B7546 differs from my paper.
+
+1. THE DIFF AS TYPED (whole: b7546.orderc.diff.txt, 96 lines)
+ Scratch commit 2496666c380ff8c0d04d80aee21d116714f63caf on
+ cea4e0a2, branch twentyone/scratch-orderc-b7546-on-cea4. Two
+ files, 43 lines in, 3 out. Not offered. No other line.
+ src/scenes/table/handsteps.ts (13 in, 2 out)
+  l.64 to 69   HandMove gets one field that may be absent,
+     endNoSooner: the tick the slide ends no sooner than.
+  l.277 to 279 a new reader, noSooner: the slide's ticks,
+     raised to endNoSooner less the tick it leaves.
+  l.317 (was l.308) placeOnMove: the slide's ticks go
+     through noSooner.
+  l.328 (was l.319) landingTickOf: the same.
+ src/scenes/table/onmove.ts (33 in, 1 out)
+  l.77  stepsOnMove as it was is now ownStepsOnMove, not
+     exported, its lines unchanged.
+  l.93 lowerEndOf: over the stacks of the same stamp
+     (seat, first tick, "pot") whose landing place is within
+     25 mm flat of this one's and lower, the latest tick one
+     is drawn at its end by its own steps (one with no steps:
+     its way's end in the world).
+  l.111 stepsOnMove, exported as before: for a stack of a
+     pot with steps, endNoSooner is set to that tick when it
+     is later than the stack's own end; else as before.
+ What it does not touch: the touch, the let go, the leave of
+ a piece that goes alone, the world, a piece drawn where the
+ world has it, any move that is not a stack of a pot.
+
+2. THE START (the lead's, smaller than the one I named)
+ Tree 2496666c detached, unchanged; then home. p1
+ node_modules/.bin/tsc --noEmit; then p3 the probe's second
+ print (blob 53e81c37) ZZ_ALL=1 ZZ_SEED=2, untracked, taken
+ out at once. One at a time; p3 not started if p1 is not 0.
+ Low 200 s, high 255 s; bound 318 s over the two. Before it:
+ / 2,000 MB or more and memory 5,000 MB or more on the
+ available column, read and said. No retry. Runner:
+ /tmp/b7546.sh (pushed as b7546.sh.txt).
+
+3. THE FORECAST, AND THE PRINT THAT WOULD MAKE EACH FALL
+ o1 p1 exit 0.
+    Falls by: b7546.p1.tsc.2496666c.raw.txt, EXIT other than 0.
+ o2 p2 is not in this start: no forecast.
+ o3 p3 exit 0; 12 pots, 200 pieces, the pots' first ticks as
+    in B7474's print.
+    Falls by: b7546.p3.potcast.2496666c.s2.raw.txt (EXIT) and
+    the ticks file (its PUSH lines, its pieces).
+ o4 pairs of one pile with the higher at its end first: 0 on
+    each of the 12 pots (B7474: 75). Held weakly: the lower
+    stacks are found by landing places as they stand on the
+    tick, and 3 of Sal's pieces did not fit one let go.
+    Falls by: my script of B7506 on the new ticks file, one
+    pair or more on any pot.
+ o5 pieces first drawn at their end later than in B7474's
+    rows: 36, by 90 ticks in sum, 6 at the most; none sooner.
+    Held weakly: fewer or more if an end moves by a tick.
+    Falls by: the two ticks files, piece by piece.
+ o6 the 5 pots with no pair (8,548; 33,632; 52,447; 62,095;
+    69,812): every piece first off and at its end on the
+    ticks of B7474's rows.
+    Falls by: the two ticks files, one piece that differs.
+ o7 drawn steps over 50 mm among the pieces' rows: no more
+    than in B7474's rows, and the longest no longer.
+    Falls by: the step column of the two ticks files.
+ o8 the 9 steps down of 6.000 mm: NO FORECAST (UNKNOWN).
+ Beside the forecast, by form: the first step of a slide of T
+ ticks made T + w ticks is about 50 mm x T / (T + w); on
+ Sal's three pots T is 5 to 16 and w 1 to 6.
+
+4. B7546 (6): DOES A TEST PIN THE SLIDE'S TICKS? (by file,
+ lines of cea4e0a2)
+ NO TEST FOUND that holds a count of ticks for the slide of
+ a piece of Sal's pot, or of any pot. What stands about it:
+  tests/scene.sal.handsteps.test.ts
+   l.89 to 92  pot moves MADE BY HAND (one stack, nth 0),
+     read through placeOnMove and landingTickOf (l.44 to 53);
+   l.114 not off before the touch; l.115 longest step 60 mm
+     or less; l.116 on: its length in seconds against a gap
+     (NOT READ past l.116). A move made by hand carries no
+     endNoSooner: order C does not reach these rows.
+  tests/scene.sal.b720-hand-rule.test.ts (whole nights)
+   l.105 to 123 each moving tick of a move with steps rides
+     his hand or is the going of a named toss clip; l.128, 0
+     ticks otherwise; l.129, 0 going steps over 60 mm. No
+     count of a slide's ticks. Whether pot moves are among
+     those it reads, and whether the pot's clip is a toss
+     clip: NOT READ.
+  tests/table.twonights.test.ts (whole nights)
+   l.174 to 179 night two after night one has the steps and
+     the drawn places of night two alone: two plays alike,
+     no count of a slide's ticks.
+  tests/men.moneyhand.test.ts
+   l.384 to 408 stacks with a touch the men's scene names;
+     reach.ts l.1101 names none for a pot.
+  tests/table.potfree.test.ts: the world's places of the
+     heap; no drawn slide in the lines grepped.
+  tests/scene.sal.b931-gather.test.ts: the gather's cards.
+ LIMIT: these six files were read by grep and at the lines
+ named, not whole. p2 is not in the start, so no row of
+ record says anything about order C tonight.
+
+AS THEY STAND
+ Order C typed on ONE scratch commit for one trial: not
+ chosen, not offered. Order B not typed. cea4e0a2 scratch and
+ closed. The 9 steps down FOUND, NOT MENDED. No file of
+ record changed. Nothing sent to any builder, reader or the
+ clerk.
