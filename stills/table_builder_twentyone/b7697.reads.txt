@@ -107,3 +107,21 @@ ROUND 4 NAMED at 9:17:18 AM MT, nothing of it made yet. No start.
     size over 07307998:src/scenes/table/kinds.ts, name and line
     alone (60 lines at most), to learn where a stack's outline is
     sized; its lines are named in the next round before the read.
+
+ROUND 4 MADE by 9:17:22 AM MT.
+ a. K1 STOOD: lander the earlier of the list and a rising, 19;
+    lander the later and no rising, 18; no other pair. K2 STOOD:
+    a1 at 10 places, at 7 of them every landing: 10.72,29.28 12
+    of 12; 64.44,-7.72 8 of 8; -70.42,-23.44 5 of 5; 81.14,14.84
+    4 of 4; 91.74,2.71 2 of 2; 86.17,36.28 1 of 1; -92.20,-15.56
+    1 of 1; 22.64,-65.93 2 of 6; -84.40,2.23 1 of 4; 21.41,-91.01
+    1 of 2. By "pot lying now": 4: 12; 13: 7; 14: 1; 15: 2; 16:
+    5; 19: 4; 20: 1; 23: 2; 25: 1; 29: 1; 31: 1.
+ b. kinds.ts: shape l.1, 10, 31, 32, 67; size l.11, 12, 31, 32,
+    111; stack l.38, 39, 41.
+
+ROUND 5 NAMED at 9:17:41 AM MT, nothing of it made yet. No start.
+ a. 07307998:src/scenes/table/kinds.ts l.1 to l.45, by git show:
+    the form and size of a kind's outline (B7697 5 iv).
+ b. the paper b7697.paper.txt is written of my b7697.read.raw.txt
+    and of the lines above; no new reading.
