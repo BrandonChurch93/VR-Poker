@@ -74,7 +74,7 @@ const landingOf = (list: readonly Thing[], t: Thing): Vec3 => {
  * were given. A move with no steps whose man's action was written late, at a seat with a giver, goes alone
  * (`aloneSteps`): `alone` says so.
  */
-export const stepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove; steps: HandSteps; alone?: true } | null => {
+const ownStepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove; steps: HandSteps; alone?: true } | null => {
   if (!t.data || typeof t.data.mvSeat !== "string" || t.heldBy !== null) return null;
   const move = moveOf(t, landingOf(list, t));
   if (!move) return null;
@@ -82,6 +82,37 @@ export const stepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove;
   if (steps) return { move, steps };
   const alone = hasGiver(move.seat) ? aloneSteps(move, Number(t.data.mvKnown)) : null;
   return alone ? { ...alone, alone: true } : null;
+};
+
+/**
+ * SCRATCH (the lead's B7546 (5), order C): typed for one trial, not offered. The latest tick on which a LOWER
+ * stack of this stack's pile, of the same pot, is drawn at its end by its own steps: a stack of the same stamp
+ * (seat, first tick, "pot") whose landing place is within 25 mm flat of `to` and lower than it. One with no
+ * steps is drawn where the world has it: its way's end. None: -Infinity.
+ */
+const lowerEndOf = (list: readonly Thing[], t: Thing, to: Vec3): number => {
+  let most = -Infinity;
+  for (const g of list) {
+    if (!g || g === t || g.kind !== "stack" || !g.data || g.heldBy !== null) continue;
+    if (g.data.mvKind !== "pot" || g.data.mvSeat !== t.data.mvSeat || g.data.mvFirst !== t.data.mvFirst) continue;
+    const on = ownStepsOnMove(list, g);
+    const gTo = on ? on.move.to : landingOf(list, g);
+    if (!(gTo[1] < to[1] - 1e-6) || Math.hypot(gTo[0] - to[0], gTo[2] - to[2]) > 0.025) continue;
+    const ends = on ? landingTickOf(on.move, on.steps, config.clock.tickHz) : g.data.path ? pathEnd(g) : -Infinity;
+    if (ends > most) most = ends;
+  }
+  return most;
+};
+
+/**
+ * SCRATCH (B7546 (5), order C): `ownStepsOnMove`, and for a stack of a pot the tick its slide ends no sooner
+ * than (`HandMove.endNoSooner`): the end of the latest lower stack of its pile, when that is later than its own.
+ */
+export const stepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove; steps: HandSteps; alone?: true } | null => {
+  const on = ownStepsOnMove(list, t);
+  if (!on || t.kind !== "stack" || on.move.kind !== "pot") return on;
+  const lower = lowerEndOf(list, t, on.move.to);
+  return lower > landingTickOf(on.move, on.steps, config.clock.tickHz) ? { ...on, move: { ...on.move, endNoSooner: lower } } : on;
 };
 
 const isPlace = (v: Vec3 | undefined): boolean => !!v && v.length === 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);

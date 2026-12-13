@@ -61,6 +61,12 @@ export interface HandMove {
   actionSince: number;
   /** The first tick on which he was doing another action than that one, or null: his action was cut there. Written by the table. */
   cutAt: number | null;
+  /**
+   * SCRATCH (the lead's B7546 (5), order C): typed for one trial, not offered. The tick the thing's slide to its
+   * landing place ends no sooner than: the slide takes more ticks so that it does (onmove.ts, `stepsOnMove`: a
+   * stack of a pot is at its end no sooner than each lower stack of its pile). Absent: the slide's own length.
+   */
+  endNoSooner?: number;
 }
 
 /** A hand's steps for one move. Ticks are the world's. */
@@ -268,6 +274,9 @@ const goTicksBy = (a: Vec3, b: Vec3, least: number, firstStepM: number, leaves: 
   if (arriveBy === undefined || !(arriveBy - leaves < own)) return own;
   return Math.max(1, Math.max(arriveBy - leaves, Math.ceil(own * STEPS.lateLeastShare)));
 };
+/** SCRATCH (B7546 (5), order C): the slide's ticks, raised so that it ends no sooner than `move.endNoSooner`. */
+const noSooner = (move: Readonly<HandMove>, leaves: number, ticks: number): number =>
+  typeof move.endNoSooner === "number" && Number.isFinite(move.endNoSooner) ? Math.max(ticks, move.endNoSooner - leaves) : ticks;
 /**
  * The power of the slowing of a slide of `ticks` ticks whose own length is longer: the one that makes its
  * first step `firstStepM`, (1 - 1/ticks)^power = 1 - firstStepM / way, between 1 (an even pace) and 2 (the
@@ -305,7 +314,7 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
   const firstStepM = firstStepOf(move, steps, leaves);
-  const ticks = goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepM, leaves, cut === null ? steps.arriveBy : undefined);
+  const ticks = noSooner(move, leaves, goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepM, leaves, cut === null ? steps.arriveBy : undefined));
   const n = tick - leaves;
   if (n >= ticks) return { p: [move.to[0], move.to[1], move.to[2]], part: "landed" };
   return { p: goAt(at, move.to, n, ticks, cut === null && steps.arriveBy !== undefined ? goPower(at, move.to, ticks, firstStepM) : 2), part: "goes" };
@@ -316,7 +325,7 @@ export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz
   const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
-  return leaves + goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves), leaves, cut === null ? steps.arriveBy : undefined);
+  return leaves + noSooner(move, leaves, goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepOf(move, steps, leaves), leaves, cut === null ? steps.arriveBy : undefined));
 };
 
 // ---- the stamp: what the world keeps of a move, on the thing itself (world.things is the table's) ----
