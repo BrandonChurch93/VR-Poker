@@ -1,0 +1,1036 @@
+{
+ "asked": {
+  "preset": "night.first",
+  "line": "C6.21",
+  "lastFrameAsked": 52,
+  "man": "Vince",
+  "tier": "rough",
+  "seed": 1987,
+  "width": 1080,
+  "height": 1080,
+  "seatEye": [
+   0,
+   1.2,
+   0.9
+  ],
+  "drawsEye": [
+   0,
+   1.25,
+   0.898
+  ],
+  "closeFovDegrees": 13.313,
+  "headGiven": {
+   "file": "/dev/shm/mi/b6374/draw/vince_tip.rough.glb",
+   "bytes": 3539896,
+   "sha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+  }
+ },
+ "cells": [
+  {
+   "key": "1 as it stands",
+   "frame": 46,
+   "what": "the seat's own eye (0, 1.20, 0.90), 70 degrees",
+   "eye": [
+    0,
+    1.2,
+    0.9
+   ],
+   "fovDegrees": 70,
+   "file": "/dev/shm/mi/b7543/draw/rough_f46_c1_seat.plain.png",
+   "sha256": "9da0ca59754e210afed7c0c411daaa2733a1794e05a5880fac7627c6e388ab18",
+   "counts": {
+    "draws": 66,
+    "triangles": 161008,
+    "drawsNotOfTriangles": 0,
+    "inTheShadowPasses": {
+     "draws": 6,
+     "triangles": 26450,
+     "notOfTriangles": 0
+    },
+    "outsideTheShadowPasses": {
+     "draws": 60,
+     "triangles": 134558
+    },
+    "shadowPasses": [
+     {
+      "lightsGiven": 1,
+      "names": [
+       "world.light.lamp"
+      ],
+      "draws": 6,
+      "triangles": 26450
+     },
+     {
+      "lightsGiven": 0,
+      "names": [],
+      "draws": 0,
+      "triangles": 0
+     }
+    ],
+    "drawsOfTheScene": 2,
+    "theRenderersOwn": {
+     "calls": 66,
+     "triangles": 161008,
+     "points": 0,
+     "lines": 0,
+     "autoReset": false
+    },
+    "held": {
+     "geometries": 72,
+     "textures": 122,
+     "programs": 60
+    },
+    "thePagesOwn": {}
+   },
+   "countBegun": {
+    "autoReset": false,
+    "theRenderersOwnBefore": {
+     "calls": 73,
+     "triangles": 177042
+    }
+   },
+   "after": {
+    "mark": false,
+    "lights": [
+     {
+      "name": "world.light.lamp",
+      "casts": true,
+      "strength": 4.1074,
+      "mapDrawn": true
+     },
+     {
+      "name": "world.light.man-top-sal",
+      "casts": false,
+      "strength": 6.2,
+      "mapDrawn": false
+     },
+     {
+      "name": "world.light.man-top-vince",
+      "casts": false,
+      "strength": 6.2,
+      "mapDrawn": false
+     },
+     {
+      "name": "world.light.man-top-donnie",
+      "casts": false,
+      "strength": 6.2,
+      "mapDrawn": false
+     }
+    ],
+    "headsAndEyeballs": {
+     "head casts false, its own word false": 3,
+     "eyeball_L casts false, its own word false": 3,
+     "eyeball_R casts false, its own word false": 3
+    }
+   },
+   "program": {
+    "label": "1 as it stands",
+    "mark": false,
+    "headFeltTagMs": 0.5,
+    "rendererHanded": 4,
+    "materialsOfTheHead": 1,
+    "materials": [
+     {
+      "name": "clay_head",
+      "type": "MeshStandardMaterial",
+      "version": 1,
+      "ownKey": true,
+      "keyLetters": 13056,
+      "keyNamesHeadSkinV3Vince": true,
+      "key": "(e,t)=>{j?.(e,t),e.uniforms.uHeadFeltLamp=g,h&&(e.uniforms.uSalRimColor=_),n===`sal`&&(e.uniforms.uSalBrowBandStrength=v),n===`donnie`&&(e.uniforms.uDonnieLowerLidGain=y),C>0&&(e.uniforms.uHeadWrapScale=R),T&&(e.uniforms.uDonnieHairGain=z);let p=[`varying vec3 vHeadFeltWorldPos;`,`varying vec3 vHead",
+      "ownCompile": true,
+      "program": {
+       "id": 10,
+       "usedTimes": 1,
+       "programsHeldByTheMaterial": 1,
+       "programsOfTheRenderer": 60,
+       "cacheKeyLetters": 13298,
+       "cacheKeyNamesHeadSkinV3Vince": true,
+       "fragmentLetters": 85820,
+       "holdsTheBlocksMark": true,
+       "holdsVmScale": true,
+       "numberInTheMix": "0.11",
+       "timesVmScaleMultiplies": 4,
+       "holdsLightsFragmentEndsOwnWords": true,
+       "vertexLetters": 20788,
+       "vertexHoldsThePartsTest": true
+      }
+     }
+    ]
+   },
+   "weights": {
+    "eyeBlinkLeft": 0.1374,
+    "eyeLookOutLeft": 0.7031,
+    "eyeLookUpLeft": 0.1559,
+    "eyeSquintLeft": 0.5674,
+    "eyeBlinkRight": 0.1374,
+    "eyeLookInRight": 0.63,
+    "eyeLookUpRight": 0.1559,
+    "eyeSquintRight": 0.5674,
+    "jawOpen": 0.3554,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.1974,
+    "mouthLowerDownRight": 0.1974,
+    "mouthUpperUpLeft": 0.1382,
+    "mouthUpperUpRight": 0.1382,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.4977,
+    "cheekSquintRight": 0.4977,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "at": {
+    "infoPreset": "night.first",
+    "worldPreset": "night.first",
+    "tier": "rough",
+    "sceneTier": "rough",
+    "assets": "rough",
+    "worldTick": 92,
+    "action": "laugh",
+    "variant": 1,
+    "actionSince": 4,
+    "actionUntil": 104,
+    "lineId": "C6.21",
+    "lastLineId": "C6.21",
+    "speaking": [
+     {
+      "lineId": "C6.21",
+      "speaker": "Vince",
+      "startTick": 0,
+      "endTick": 235
+     }
+    ]
+   }
+  },
+  {
+   "key": "2 the shadow",
+   "frame": 46,
+   "what": "the seat's own eye (0, 1.20, 0.90), 70 degrees",
+   "eye": [
+    0,
+    1.2,
+    0.9
+   ],
+   "fovDegrees": 70,
+   "file": "/dev/shm/mi/b7543/draw/rough_f46_c1_seat.shadow.png",
+   "sha256": "88500a4f796997e16b4c5c783c480cc07770c38e42658e1bab9c0c111b0d6bd8",
+   "counts": {
+    "draws": 81,
+    "triangles": 216314,
+    "drawsNotOfTriangles": 0,
+    "inTheShadowPasses": {
+     "draws": 21,
+     "triangles": 81756,
+     "notOfTriangles": 0
+    },
+    "outsideTheShadowPasses": {
+     "draws": 60,
+     "triangles": 134558
+    },
+    "shadowPasses": [
+     {
+      "lightsGiven": 4,
+      "names": [
+       "world.light.man-top-sal",
+       "world.light.man-top-vince",
+       "world.light.man-top-donnie",
+       "world.light.lamp"
+      ],
+      "draws": 21,
+      "triangles": 81756
+     },
+     {
+      "lightsGiven": 0,
+      "names": [],
+      "draws": 0,
+      "triangles": 0
+     }
+    ],
+    "drawsOfTheScene": 2,
+    "theRenderersOwn": {
+     "calls": 81,
+     "triangles": 216314,
+     "points": 0,
+     "lines": 0,
+     "autoReset": false
+    },
+    "held": {
+     "geometries": 74,
+     "textures": 128,
+     "programs": 116
+    },
+    "thePagesOwn": {}
+   },
+   "countBegun": {
+    "autoReset": false,
+    "theRenderersOwnBefore": {
+     "calls": 81,
+     "triangles": 216314
+    }
+   },
+   "after": {
+    "mark": true,
+    "lights": [
+     {
+      "name": "world.light.lamp",
+      "casts": true,
+      "strength": 4.1074,
+      "mapDrawn": true
+     },
+     {
+      "name": "world.light.man-top-sal",
+      "casts": true,
+      "strength": 6.2,
+      "mapDrawn": true
+     },
+     {
+      "name": "world.light.man-top-vince",
+      "casts": true,
+      "strength": 6.2,
+      "mapDrawn": true
+     },
+     {
+      "name": "world.light.man-top-donnie",
+      "casts": true,
+      "strength": 6.2,
+      "mapDrawn": true
+     }
+    ],
+    "headsAndEyeballs": {
+     "head casts true, its own word undefined": 3,
+     "eyeball_L casts true, its own word undefined": 3,
+     "eyeball_R casts true, its own word undefined": 3
+    }
+   },
+   "program": {
+    "label": "2 the shadow",
+    "mark": false,
+    "headFeltTagMs": 0.5,
+    "rendererHanded": 8,
+    "materialsOfTheHead": 1,
+    "materials": [
+     {
+      "name": "clay_head",
+      "type": "MeshStandardMaterial",
+      "version": 1,
+      "ownKey": true,
+      "keyLetters": 13056,
+      "keyNamesHeadSkinV3Vince": true,
+      "key": "(e,t)=>{j?.(e,t),e.uniforms.uHeadFeltLamp=g,h&&(e.uniforms.uSalRimColor=_),n===`sal`&&(e.uniforms.uSalBrowBandStrength=v),n===`donnie`&&(e.uniforms.uDonnieLowerLidGain=y),C>0&&(e.uniforms.uHeadWrapScale=R),T&&(e.uniforms.uDonnieHairGain=z);let p=[`varying vec3 vHeadFeltWorldPos;`,`varying vec3 vHead",
+      "ownCompile": true,
+      "program": {
+       "id": 70,
+       "usedTimes": 1,
+       "programsHeldByTheMaterial": 2,
+       "programsOfTheRenderer": 116,
+       "cacheKeyLetters": 13298,
+       "cacheKeyNamesHeadSkinV3Vince": true,
+       "fragmentLetters": 85820,
+       "holdsTheBlocksMark": true,
+       "holdsVmScale": true,
+       "numberInTheMix": "0.11",
+       "timesVmScaleMultiplies": 4,
+       "holdsLightsFragmentEndsOwnWords": true,
+       "vertexLetters": 21547,
+       "vertexHoldsThePartsTest": true
+      }
+     }
+    ]
+   },
+   "weights": {
+    "eyeBlinkLeft": 0.1374,
+    "eyeLookOutLeft": 0.7031,
+    "eyeLookUpLeft": 0.1559,
+    "eyeSquintLeft": 0.5674,
+    "eyeBlinkRight": 0.1374,
+    "eyeLookInRight": 0.63,
+    "eyeLookUpRight": 0.1559,
+    "eyeSquintRight": 0.5674,
+    "jawOpen": 0.3554,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.1974,
+    "mouthLowerDownRight": 0.1974,
+    "mouthUpperUpLeft": 0.1382,
+    "mouthUpperUpRight": 0.1382,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.4977,
+    "cheekSquintRight": 0.4977,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "at": {
+    "infoPreset": "night.first",
+    "worldPreset": "night.first",
+    "tier": "rough",
+    "sceneTier": "rough",
+    "assets": "rough",
+    "worldTick": 92,
+    "action": "laugh",
+    "variant": 1,
+    "actionSince": 4,
+    "actionUntil": 104,
+    "lineId": "C6.21",
+    "lastLineId": "C6.21",
+    "speaking": [
+     {
+      "lineId": "C6.21",
+      "speaker": "Vince",
+      "startTick": 0,
+      "endTick": 235
+     }
+    ]
+   }
+  },
+  {
+   "key": "3 back",
+   "frame": 46,
+   "what": "the seat's own eye (0, 1.20, 0.90), 70 degrees",
+   "eye": [
+    0,
+    1.2,
+    0.9
+   ],
+   "fovDegrees": 70,
+   "file": "/dev/shm/mi/b7543/draw/rough_f46_c1_seat.plain_again.png",
+   "sha256": "9da0ca59754e210afed7c0c411daaa2733a1794e05a5880fac7627c6e388ab18",
+   "counts": {
+    "draws": 66,
+    "triangles": 161008,
+    "drawsNotOfTriangles": 0,
+    "inTheShadowPasses": {
+     "draws": 6,
+     "triangles": 26450,
+     "notOfTriangles": 0
+    },
+    "outsideTheShadowPasses": {
+     "draws": 60,
+     "triangles": 134558
+    },
+    "shadowPasses": [
+     {
+      "lightsGiven": 1,
+      "names": [
+       "world.light.lamp"
+      ],
+      "draws": 6,
+      "triangles": 26450
+     },
+     {
+      "lightsGiven": 0,
+      "names": [],
+      "draws": 0,
+      "triangles": 0
+     }
+    ],
+    "drawsOfTheScene": 2,
+    "theRenderersOwn": {
+     "calls": 66,
+     "triangles": 161008,
+     "points": 0,
+     "lines": 0,
+     "autoReset": false
+    },
+    "held": {
+     "geometries": 74,
+     "textures": 128,
+     "programs": 116
+    },
+    "thePagesOwn": {}
+   },
+   "countBegun": {
+    "autoReset": false,
+    "theRenderersOwnBefore": {
+     "calls": 66,
+     "triangles": 161008
+    }
+   },
+   "after": {
+    "mark": false,
+    "lights": [
+     {
+      "name": "world.light.lamp",
+      "casts": true,
+      "strength": 4.1074,
+      "mapDrawn": true
+     },
+     {
+      "name": "world.light.man-top-sal",
+      "casts": false,
+      "strength": 6.2,
+      "mapDrawn": true
+     },
+     {
+      "name": "world.light.man-top-vince",
+      "casts": false,
+      "strength": 6.2,
+      "mapDrawn": true
+     },
+     {
+      "name": "world.light.man-top-donnie",
+      "casts": false,
+      "strength": 6.2,
+      "mapDrawn": true
+     }
+    ],
+    "headsAndEyeballs": {
+     "head casts false, its own word false": 3,
+     "eyeball_L casts false, its own word false": 3,
+     "eyeball_R casts false, its own word false": 3
+    }
+   },
+   "program": {
+    "label": "3 back",
+    "mark": false,
+    "headFeltTagMs": 0.5,
+    "rendererHanded": 12,
+    "materialsOfTheHead": 1,
+    "materials": [
+     {
+      "name": "clay_head",
+      "type": "MeshStandardMaterial",
+      "version": 1,
+      "ownKey": true,
+      "keyLetters": 13056,
+      "keyNamesHeadSkinV3Vince": true,
+      "key": "(e,t)=>{j?.(e,t),e.uniforms.uHeadFeltLamp=g,h&&(e.uniforms.uSalRimColor=_),n===`sal`&&(e.uniforms.uSalBrowBandStrength=v),n===`donnie`&&(e.uniforms.uDonnieLowerLidGain=y),C>0&&(e.uniforms.uHeadWrapScale=R),T&&(e.uniforms.uDonnieHairGain=z);let p=[`varying vec3 vHeadFeltWorldPos;`,`varying vec3 vHead",
+      "ownCompile": true,
+      "program": {
+       "id": 10,
+       "usedTimes": 1,
+       "programsHeldByTheMaterial": 2,
+       "programsOfTheRenderer": 116,
+       "cacheKeyLetters": 13298,
+       "cacheKeyNamesHeadSkinV3Vince": true,
+       "fragmentLetters": 85820,
+       "holdsTheBlocksMark": true,
+       "holdsVmScale": true,
+       "numberInTheMix": "0.11",
+       "timesVmScaleMultiplies": 4,
+       "holdsLightsFragmentEndsOwnWords": true,
+       "vertexLetters": 20788,
+       "vertexHoldsThePartsTest": true
+      }
+     }
+    ]
+   },
+   "weights": {
+    "eyeBlinkLeft": 0.1374,
+    "eyeLookOutLeft": 0.7031,
+    "eyeLookUpLeft": 0.1559,
+    "eyeSquintLeft": 0.5674,
+    "eyeBlinkRight": 0.1374,
+    "eyeLookInRight": 0.63,
+    "eyeLookUpRight": 0.1559,
+    "eyeSquintRight": 0.5674,
+    "jawOpen": 0.3554,
+    "mouthSmileLeft": 1,
+    "mouthSmileRight": 1,
+    "mouthStretchLeft": 0.45,
+    "mouthStretchRight": 0.45,
+    "mouthLowerDownLeft": 0.1974,
+    "mouthLowerDownRight": 0.1974,
+    "mouthUpperUpLeft": 0.1382,
+    "mouthUpperUpRight": 0.1382,
+    "browInnerUp": 0.9,
+    "cheekSquintLeft": 0.4977,
+    "cheekSquintRight": 0.4977,
+    "noseSneerLeft": 0.11,
+    "noseSneerRight": 0.11
+   },
+   "at": {
+    "infoPreset": "night.first",
+    "worldPreset": "night.first",
+    "tier": "rough",
+    "sceneTier": "rough",
+    "assets": "rough",
+    "worldTick": 92,
+    "action": "laugh",
+    "variant": 1,
+    "actionSince": 4,
+    "actionUntil": 104,
+    "lineId": "C6.21",
+    "lastLineId": "C6.21",
+    "speaking": [
+     {
+      "lineId": "C6.21",
+      "speaker": "Vince",
+      "startTick": 0,
+      "endTick": 235
+     }
+    ]
+   }
+  }
+ ],
+ "take": {
+  "sha256": "ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40",
+  "ticks": 1200,
+  "loaded": {
+   "preset": "night.first",
+   "seed": 1987,
+   "ticks": 1200,
+   "frames": 601
+  }
+ },
+ "head": {
+  "mesh": "head",
+  "headMeshesUnderTheMount": 1,
+  "skinned": false,
+  "shapes": 68,
+  "points": 7439,
+  "holdsJawOpen": true,
+  "material": "MeshStandardMaterial"
+ },
+ "frame": {
+  "index": 46,
+  "tick": 92
+ },
+ "at": {
+  "infoPreset": "night.first",
+  "worldPreset": "night.first",
+  "tier": "rough",
+  "sceneTier": "rough",
+  "assets": "rough",
+  "worldTick": 92,
+  "action": "laugh",
+  "variant": 1,
+  "actionSince": 4,
+  "actionUntil": 104,
+  "lineId": "C6.21",
+  "lastLineId": "C6.21",
+  "speaking": [
+   {
+    "lineId": "C6.21",
+    "speaker": "Vince",
+    "startTick": 0,
+    "endTick": 235
+   }
+  ]
+ },
+ "jawAt46": 0.35537,
+ "setup": {
+  "partsFrom": "the page's own attribute _part",
+  "rowsAPart": {
+   "0": 4203,
+   "1": 441,
+   "2": 441,
+   "3": 57,
+   "4": 322,
+   "5": 419,
+   "6": 1496,
+   "7": 60
+  },
+  "trianglesOfTheHead": 12646,
+  "trianglesAPart": {
+   "0": 6795,
+   "1": 818,
+   "2": 818,
+   "3": 62,
+   "4": 525,
+   "5": 804,
+   "6": 2314,
+   "7": 59
+  },
+  "trianglesOfMixedParts": 451,
+  "ofThoseWithARowOfParts1To5": 165,
+  "painted": {
+   "1": 818,
+   "2": 818,
+   "3": 62,
+   "4": 525,
+   "5": 804
+  },
+  "material": "a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped, no polygon offset, the head's own side",
+  "headSide": 0,
+  "depthTest": true,
+  "middleOfParts1And2AtRestInTheHeadsFrame": [
+   -0.001,
+   -0.1071,
+   0.00164
+  ],
+  "aim": [
+   -0.7625,
+   1.225,
+   0.072
+  ],
+  "headScaleInTheRoom": 1,
+  "headForward": {
+   "vector": [
+    0.7972,
+    -0.0277,
+    0.6031
+   ],
+   "turnDegrees": 52.89,
+   "pitchDegrees": -1.59
+  }
+ },
+ "seatRight": [
+  0.7356,
+  0,
+  -0.6774
+ ],
+ "hook": {
+  "hungOn": [
+   "the head's own call before it is drawn",
+   "the scene's own call before it is drawn"
+  ],
+  "rootIsScene": true
+ },
+ "handed": {
+  "frame": {
+   "index": 46,
+   "tick": 92
+  },
+  "rendererHanded": 2,
+  "renderer": true
+ },
+ "nine": {
+  "meshesInTheScene": 145,
+  "meshesThatCast": 19,
+  "the9": [
+   {
+    "name": "head",
+    "of": "sal.built",
+    "triangles": 11709,
+    "points": 6525,
+    "drawRange": [
+     0,
+     "all"
+    ],
+    "casts": false,
+    "culled": false,
+    "skinned": false,
+    "shapes": 70
+   },
+   {
+    "name": "eyeball_L",
+    "of": "sal.built",
+    "triangles": 428,
+    "points": 302,
+    "drawRange": [
+     0,
+     "all"
+    ],
+    "casts": false,
+    "culled": true,
+    "skinned": false,
+    "shapes": 0
+   },
+   {
+    "name": "eyeball_R",
+    "of": "sal.built",
+    "triangles": 428,
+    "points": 302,
+    "drawRange": [
+     0,
+     "all"
+    ],
+    "casts": false,
+    "culled": true,
+    "skinned": false,
+    "shapes": 0
+   },
+   {
+    "name": "head",
+    "of": "vince.built",
+    "triangles": 12646,
+    "points": 7439,
+    "drawRange": [
+     0,
+     "all"
+    ],
+    "casts": false,
+    "culled": true,
+    "skinned": false,
+    "shapes": 68
+   },
+   {
+    "name": "eyeball_L",
+    "of": "vince.built",
+    "triangles": 408,
+    "points": 241,
+    "drawRange": [
+     0,
+     "all"
+    ],
+    "casts": false,
+    "culled": true,
+    "skinned": false,
+    "shapes": 0
+   },
+   {
+    "name": "eyeball_R",
+    "of": "vince.built",
+    "triangles": 408,
+    "points": 241,
+    "drawRange": [
+     0,
+     "all"
+    ],
+    "casts": false,
+    "culled": true,
+    "skinned": false,
+    "shapes": 0
+   },
+   {
+    "name": "eyeball_L",
+    "of": "donnie.built",
+    "triangles": 216,
+    "points": 110,
+    "drawRange": [
+     0,
+     "all"
+    ],
+    "casts": false,
+    "culled": true,
+    "skinned": false,
+    "shapes": 0
+   },
+   {
+    "name": "eyeball_R",
+    "of": "donnie.built",
+    "triangles": 216,
+    "points": 110,
+    "drawRange": [
+     0,
+     "all"
+    ],
+    "casts": false,
+    "culled": true,
+    "skinned": false,
+    "shapes": 0
+   },
+   {
+    "name": "head",
+    "of": "donnie.built",
+    "triangles": 11840,
+    "points": 6785,
+    "drawRange": [
+     0,
+     "all"
+    ],
+    "casts": false,
+    "culled": true,
+    "skinned": false,
+    "shapes": 57
+   }
+  ],
+  "trianglesOfThe9": 38299
+ },
+ "shadowOn": {
+  "meshes": 9,
+  "frame": {
+   "index": 46,
+   "tick": 92
+  }
+ },
+ "shadowOff": {
+  "meshes": 9,
+  "frame": {
+   "index": 46,
+   "tick": 92
+  }
+ },
+ "same": {
+  "still2AsStill1": false,
+  "still3AsStill1": true
+ },
+ "atTheEnd": {
+  "infoPreset": "night.first",
+  "worldPreset": "night.first",
+  "tier": "rough",
+  "sceneTier": "rough",
+  "assets": "rough",
+  "worldTick": 92,
+  "action": "laugh",
+  "variant": 1,
+  "actionSince": 4,
+  "actionUntil": 104,
+  "lineId": "C6.21",
+  "lastLineId": "C6.21",
+  "speaking": [
+   {
+    "lineId": "C6.21",
+    "speaker": "Vince",
+    "startTick": 0,
+    "endTick": 235
+   }
+  ]
+ },
+ "headAsks": [
+  "/assets/men/vince-head.rough.glb"
+ ],
+ "sound": [
+  {
+   "path": "/audio/opus/voice/B2.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r03.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r02.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/D2.106.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.01.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.02.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.03.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.04.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.05.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.06.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.08.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/F1.16.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  },
+  {
+   "path": "/audio/opus/voice/G5.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C6.21.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C8.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D2.r04.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.18.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.19.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.20.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.22.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.23.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.24.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.25.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.26.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.27.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.29.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/G5.r02.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/B6.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/C10.r01.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/D1.r02.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.31.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.32.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.33.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.34.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.35.json",
+   "answered": "the tip's bytes, from the root clone's file"
+  },
+  {
+   "path": "/audio/opus/voice/F1.45.json",
+   "answered": "the tip's bytes, from shared memory (read from the tip by git show)"
+  }
+ ],
+ "notes": [],
+ "seconds": 58,
+ "checks": {
+  "headAsks": 1,
+  "headSha256": "cf2fda54cd2315dc",
+  "cells": 3,
+  "same": {
+   "still2AsStill1": false,
+   "still3AsStill1": true
+  },
+  "soundAsks": 38,
+  "soundWithTheTipsBytes": 38,
+  "notesThatAreErrors": 0
+ }
+}
