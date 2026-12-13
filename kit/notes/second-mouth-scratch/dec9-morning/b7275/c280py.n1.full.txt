@@ -1,0 +1,12 @@
+FILE /tmp/s113/base.film.glb: sha256 1b847a62d9b9, 7732964 bytes; the head (head) 12499 points. Rows that share x and y with another row: 3079.
+   rows standing 0.002 to 0.5 mm behind another row at their x and y: 141: 8528, 8534, 8536, 8540, 8541, 8544, 8546, 8550, 8551, 8555, 8574, 8575, and 129 more
+   rows standing 0.5 to 1.998 mm behind another row at their x and y: 879: 8527, 8528, 8550, 8551, 8556, 8575, 8576, 8584, 8589, 8590, 8591, 8594, and 867 more
+   rows standing 1.998 to 2.002 mm behind another row at their x and y: 8: 9312, 9355, 12493, 12494, 12495, 12496, 12497, 12498
+   rows standing 2.002 to 5 mm behind another row at their x and y: 805: 8701, 8702, 8708, 8709, 8716, 8717, 8720, 8744, 8745, 8752, 8753, 8761, and 793 more
+FILE /tmp/l99/rh4/public__assets__men__donnie-head.film.glb: sha256 db9ba1f1825a, 7731296 bytes; the head (head) 12499 points. Rows that share x and y with another row: 3079.
+   rows standing 0.002 to 0.5 mm behind another row at their x and y: 141: 8528, 8534, 8536, 8540, 8541, 8544, 8546, 8550, 8551, 8555, 8574, 8575, and 129 more
+   rows standing 0.5 to 1.998 mm behind another row at their x and y: 879: 8527, 8528, 8550, 8551, 8556, 8575, 8576, 8584, 8589, 8590, 8591, 8594, and 867 more
+   rows standing 1.998 to 2.002 mm behind another row at their x and y: 2: 9312, 9355
+   rows standing 2.002 to 5 mm behind another row at their x and y: 805: 8701, 8702, 8708, 8709, 8716, 8717, 8720, 8744, 8745, 8752, 8753, 8761, and 793 more
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

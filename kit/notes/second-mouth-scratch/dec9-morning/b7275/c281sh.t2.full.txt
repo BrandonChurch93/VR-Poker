@@ -1,0 +1,10 @@
+c281.sh: label t2. BEFORE at 5:59:48 PM: memory 7172 MB free; root 3566 MB free.
+the three files: scratch baac098d2c43, as f0e620d0 holds it c030376fbaa1, control = scratch and line 1128; tsc Version 7.0.2
+THE COMPILE WITH THE CONTROL: exit 1, 308 ms (bound 170 s). Error lines: 1. Files tsc lists as read: 214.
+   errors that name the control: 1, of them on its added line 1128: 1; that name the scratch check: 0; the check as it was: 0; another file: 0
+   listed as read: the scratch check 1, the check as it was 1, the control 1; files of vitest 13; tools/lib/page 0; files under src 0
+   the error lines, the first 6:
+      tests/world.donnie.mouthpage.control.test.ts(1128,14): error TS2322: Type 'string' is not assignable to type 'number'.
+AFTER at 5:59:49 PM: memory 7179 MB free; root 3566 MB free; processes of tsc left: 0.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+A compile alone: nothing drawn, no page, nothing laid in a tree, nothing deleted. It calls nothing MET.

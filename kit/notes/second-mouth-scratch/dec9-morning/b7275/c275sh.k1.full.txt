@@ -1,0 +1,5 @@
+sha 07307998cb2eca1b0b812caa47e09c7a6c1c002a
+author Brandon Church 2026-12-12T13:26:31Z
+parents 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 a5da067f6ffddb0e0ae8cff9c52a38772e6d29ad
+message Z133: merge the engine's owner's a5da067f6 (scratch/engine-firstload-mount-first): in live mode the page is mounted before the 3D prefetches begin (src/main.ts)
+branches whose top it is: agent/whole-game-local-not-offered-3, agent/whole-game-upper, agent/whole-game-upper-unread-2

@@ -1,0 +1,13 @@
+FOLDER public/assets/men at 07307998cb2eca1b0b812caa47e09c7a6c1c002a:
+   public/assets/men/donnie-body.film.glb blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555 bytes 2760148
+   public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e bytes 1644264
+   public/assets/men/donnie-head.film.glb blob 402b828690d96d0d546b286cb39d9f9613a9eca1 bytes 7731296
+   public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f bytes 3489212
+   public/assets/men/sal-body.film.glb blob 6677ab79ec050b6ec5f2879f6bb0320cc1967659 bytes 6702452
+   public/assets/men/sal-body.rough.glb blob b0e8492d3daf48e93a7a797ca216e535fb0501ab bytes 4391100
+   public/assets/men/sal-head.film.glb blob b069756197ec8d64b9c097c6580904c717657c3b bytes 5451236
+   public/assets/men/sal-head.rough.glb blob f7e0655d1d6983b9ea745dc621edba57651bef6f bytes 3397200
+   public/assets/men/vince-body.film.glb blob e6fdb2a63424cd57b013f6b403be5fbf3333b530 bytes 1949620
+   public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53 bytes 1365800
+   public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 bytes 9989532
+   public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc bytes 3539896

@@ -1,0 +1,9 @@
+c279.sh: label t1. BEFORE at 5:58:57 PM: memory 7174 MB free; root 3566 MB free.
+the two files: scratch baac098d2c43, as f0e620d0 holds it c030376fbaa1; tsc Version 7.0.2; the clone's tsconfig.json 26542583f40e
+THE COMPILE: exit 0, 0 s (bound 170 s; exit 124 would be the bound). Lines said by tsc: 0.
+   errors that name the scratch check: 0; that name the check as it was: 0; that name another file: 0
+   on lines 926, 934, 1112, 1117 of the scratch check: 0
+   the first 12 lines tsc said:
+AFTER at 5:58:57 PM: memory 7173 MB free; root 3566 MB free; processes of tsc left: 0.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+A compile alone: nothing drawn, no page, nothing laid in a tree, nothing deleted. It calls nothing MET.

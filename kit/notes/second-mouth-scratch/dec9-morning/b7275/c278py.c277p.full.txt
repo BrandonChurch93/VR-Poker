@@ -1,0 +1,9 @@
+c278.py: label c277p. Dark is Lum under 40. The page as it stands (every shadow on) for both. The check's number is the dark px of the mouth's piece in the box. The limit of record: right 37, left 36.
+the standing film (1b847a62): loop points 80; shapes set 17.
+   the picture's right: point 2342 at px [912.1, 540.5]; box x 906 to 915, y 540 to 545 (60 px read). THE CHECK'S NUMBER 38 (the tool's own darkPiece 38); limit of record 37: over by 1. Px of the piece in the box 38; hollow px 38, Lum 7.5 to 28.0; dark px of the box by part: hollow 38, skin 2; least Lum of the box 7.5.
+   the picture's left: point 1705 at px [762.1, 545.9]; box x 759 to 768, y 545 to 550 (60 px read). THE CHECK'S NUMBER 27 (the tool's own darkPiece 27); limit of record 36: not over. Px of the piece in the box 27; hollow px 27, Lum 15.6 to 26.7; dark px of the box by part: hollow 27; least Lum of the box 15.6.
+the film head of 0743e0b4 (db9ba1f1): loop points 92; shapes set 17.
+   the picture's right: point 2342 at px [912.1, 540.5]; box x 906 to 915, y 540 to 545 (60 px read). THE CHECK'S NUMBER 38 (the tool's own darkPiece 38); limit of record 37: over by 1. Px of the piece in the box 38; hollow px 38, Lum 5.7 to 22.7; dark px of the box by part: hollow 38, skin 2; least Lum of the box 5.7.
+   the picture's left: point 2111 at px [760.1, 542.7]; box x 757 to 766, y 542 to 547 (60 px read). THE CHECK'S NUMBER 43 (the tool's own darkPiece 43); limit of record 36: over by 7. Px of the piece in the box 43; hollow px 43, Lum 10.9 to 22.4; dark px of the box by part: hollow 43; least Lum of the box 10.9.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. Nothing started. Nothing deleted. No test, no bar, no list changes. It calls nothing MET.
