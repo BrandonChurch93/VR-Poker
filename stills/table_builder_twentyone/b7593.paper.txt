@@ -1,0 +1,156 @@
+B7593 (8): BY FILE, ZERO STARTS. WHICH LINES SET 821.00 AND
+827.00; THE ONE CHANGE IN WORDS; THE ONE START THAT WOULD READ IT
+The table's second builder. Written 3:00:24 AM MT, Dec 13, 2026.
+NOT CAST by the first table. Headset: UNKNOWN. Nothing called met.
+Nothing typed under src, config or tests. No start made.
+
+MY MISSES FIRST
+ m1. My mail of 2:48 AM said stack.Donnie.18 "flies toward
+     833.00". 833.00 is no height of the world's way. It is the
+     landing place the DRAW is given (onmove.ts l.69: pathAt's
+     end + underYet). The world's way is aimed at pathAt's end
+     alone: 797.00 on 62,119, 803 from 62,129, 809 from 62,132,
+     815 from 62,135, 821.00 from 62,141 (the print, column 12).
+     So (8)(i) as asked rests on my wrong word; answered below
+     for both heights.
+ m2. The reads were named in three pushed rounds, not one
+     (af7fb607, 529b5726, 5bef6a0b): rounds 2 and 3 were named
+     after round 1 had shown where the names stand. Of round 2,
+     not made: cards.ts l.160 to 232, things.ts l.628 to 671 and
+     l.2,555 to 2,617, the diff of onmove.ts.
+ m3. Round 1's search printed whole lines (96, cut at 130
+     letters), so words beside the names were seen in glass.ts,
+     letgo.ts, money.ts, queries.ts, setup.ts, warm.ts.
+ m4. Of my own papers, lines 95 to 130 of b7546.paper.txt and
+     64 to 80 of b7553.paper.txt were printed: more than the
+     search for "steps down" that rounds 2 and 3 named.
+
+GUARD: no hash, count or name of B7593 differs from my paper.
+
+(i) THE LINES, on 2496666c (things.ts a6d062d8, cards.ts
+    f5ad1714; onmove.ts as on that tree)
+ A. AT REST AT 821.00. cards.ts l.363 to 365: stepPaths asks
+    pathAt for the tick and, when it says done, calls layAt.
+    things.ts l.1,180 sets its height to 1e9 and l.1,191 writes
+    it: ground + pileUnder + half. pileUnder (l.420, the walk
+    l.609 to 626) is the top of the highest lying flat thing
+    that holds its middle: "the highest top, not a sum" (l.416
+    to 418). The print: 740.00 + 78.00 + 3.00 = 821.00.
+ B. THE 833.00. onmove.ts l.66 to 70, landingOf: l.68 is
+    pathAt's end (797.00 on 62,119), l.69 adds underYet (36.00).
+    underYet (l.40 to 58) adds one thickness for each stack
+    with a sooner end whose foot at its end holds the place:
+    l.55, a sum. By the file's own head (l.3 to 7) the world's
+    way does not change by it; l.148: "nothing is written".
+    Whether any file of the world brings onmove.ts in: NOT READ.
+ C. WHY THE TWO PART BY 12.00 mm. Of the six stacks underYet
+    counted, the print has pileAt under the place rise four
+    times (54.00 to 78.00: on 62,129, 62,132, 62,135, 62,141)
+    and two leave the count with no rise: stack.Donnie.38
+    (rest at 791.00, its top no higher than stack.Donnie.39's)
+    on 62,126 and stack.Donnie.21 (rest at 797.00, 69.95 mm
+    away) on 62,138. A sum on one side, a highest top on the
+    other. Rows 8 and 9 of the 9 steps down are these: the
+    landing of stack.Donnie.18 827 to 821 on 62,138, and of
+    stack.You.2 803.00 to 797.00 on 62,126 (the print).
+ D. AT 827.00 FROM 62,157. stack.Vince.6 (list index 111, its
+    place 71.95 mm flat away) is laid on 62,156 at 821.00 by
+    l.1,191: its own middle has 78.00 under it, the same as
+    stack.Donnie.18's had. Its foot holds stack.Donnie.18's
+    middle; the two are at the very same height. Then:
+    things.ts l.622: of two at the same height "the earlier of
+      the list is the lower"; 111 is before 145, so pileUnder
+      of stack.Donnie.18 now gives stack.Vince.6's top, 84.00
+      (the print: pileAt 84.00 on 62,156).
+    things.ts l.2,691: a sleeper near a change whose underside
+      is not at restOf is woken (wake, l.1,080; its body NOT
+      READ).
+    things.ts l.2,333 to 2,336, stepOne: top = restOf; a thing
+      with its underside at or under top is set to top + half:
+      824.00 + 3.00 = 827.00. THIS LINE (l.2,336) WRITES IT.
+    things.ts l.2,648 writes the same number again when it
+      sleeps (restTicks 6, l.33).
+    The order of stepPaths and the step of things inside one
+    tick: NOT READ. The rows have 821.00 on 62,156 and 827.00
+    on 62,157.
+    So a stack that ended LATER (62,155 against 62,149) lies
+    LOWER from 62,157, and stack.Vince.4 (pathEnd 62,158) is
+    then laid at 833.00, on pileAt 90.00.
+
+(ii) THE ONE CHANGE, IN WORDS (nothing typed)
+ WHAT: in lowerEndOf, a stack g that is still on a way of the
+  clock is passed by when its way ends after this stack's:
+  a later pathEnd, or the same pathEnd and later in the list.
+  That is the order underYet already uses (onmove.ts l.51),
+  turned round. One condition beside those of l.96 to 100.
+ WHY BY THE FILES AND THE PRINT: lowerEndOf (l.93 to 105) calls
+  g lower by its landing height alone (l.100). On 62,119 to
+  62,125 stack.Vince.4 reads 827.00 against 833.00 and is 3.03
+  mm away, so it is taken as lower; yet its own underYet counts
+  stack.Donnie.18 as one it will lie ON (the print), and its
+  way ends 9 ticks later. The two heights are made at two
+  places with two piles (48.00 and 54.00) and two counts.
+ IN WHOSE FILE: src/scenes/table/onmove.ts, l.93 to 105: the
+  first table's builder's. From me only as a request through
+  the lead. Order C itself is my scratch 2496666c, not offered.
+ THE 67.22 mm: by the print stack.Vince.4 is the one stack
+  within 25 mm, lower, with a later pathEnd on those ticks; it
+  would be passed by. Five more are lower within 25 mm on
+  62,125, all with a sooner pathEnd (You.2, You.5, Donnie.20,
+  Donnie.38, Vince.7); the change leaves them in. Their drawn
+  ends are not in the print. The same five stand on 62,126,
+  where NEW and OLD draw the same place (0.00 mm): STATED from
+  that, they give no later end. If so, NEW draws as OLD on
+  62,121 to 62,125 and the 67.22 mm is not built.
+ THE 30.62 mm: left as it is. It is the step OLD draws, and
+  OLD has no lowerEndOf (by the stat of the diff, onmove.ts 33
+  lines and handsteps.ts 13, and the heads of l.87 and l.107;
+  the diff of onmove.ts itself not printed). How much of it is
+  the fall of the landing from 833 to 827: UNKNOWN, as before.
+ THE 9 STEPS DOWN: left as they are. The same 9 stand in OLD
+  and NEW (b7546); the change touches no line of underYet.
+ WHERE THE CHANGE IS WEAK:
+  1. It takes the order of ends for the order of heights. D
+     above is a pair where that is not so (stack.Vince.6 ends
+     later and lies lower). That pair is 71.95 mm apart,
+     outside lowerEndOf's 25 mm. Whether any pair inside 25 mm
+     does the same on another pot: UNKNOWN.
+  2. It mends the reading of one pair, not the heights. The
+     term C stays: a sum against a highest top.
+  3. Whether stack.Vince.14 of 48,545 (21 ticks in NEW, 17 in
+     OLD, by stack.Donnie.17) is passed by too: UNKNOWN; the
+     print has no row of that pot.
+ BESIDE IT, NOT THE ONE, NOT OFFERED: the term C is in
+  underYet (l.55). A second change there would be the one that
+  touches the 9 steps down and the 30.62 mm. What it would do
+  to either, in mm: UNKNOWN by the files.
+
+(iii) THE ONE START THAT WOULD READ (ii). NOT GRANTED; NOT MADE.
+ Tree: 2496666c with the one condition typed in lowerEndOf, on
+  a scratch commit of mine, pushed before the start. That is a
+  line under src in the first table's builder's file, on
+  scratch only: it needs the lead's word.
+ Then as B7584 (4): seed 2; tsc; the one untracked probe
+  zz_potcast.print3.test.ts (sha256 50a99040...e75f), taken
+  out after. Alone, no retry.
+ Low 215 s, high 300 s (the last: 226 s; MEASURED, b7584.run.txt).
+  Bound 375 s by the standing rule. Headset: UNKNOWN.
+ THE FORECAST:
+  G1. The terms file is byte for byte this start's (sha256
+      fdeb696e372165f26e0d94599fd72aaedb69e508d4cb286278b15284
+      982d84b0): the world is not touched.
+  G2. stack.Donnie.18 on 62,121 to 62,125: 0.00 mm from OLD's
+      rows (b7474 ticks file), where it is 17.44 to 67.22 now.
+  G3. Its step on 62,126: 30.62 mm (flat 30.54, height +2.24).
+  G4. The 9 steps down: the same 9, piece, tick and heights.
+  NO FORECAST: how many rows of the other pots change
+  (stack.Vince.14 of 48,545 among them).
+  WHAT WOULD MAKE G2 FALL: one of the five lower stacks giving
+  a later drawn end once stack.Vince.4 is passed by.
+
+STANDING
+ The step of 97.68 mm and the 9 steps down: FOUND, NOT MENDED.
+ 2496666c and cea4e0a2 scratch. Order C as typed not chosen,
+ not offered. Order B not typed. onmove.ts and handsteps.ts are
+ the first table's builder's. No file of record changed.
+ Nothing sent to any builder, reader or clerk.

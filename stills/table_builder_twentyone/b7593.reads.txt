@@ -50,3 +50,9 @@ ROUND 3, written 2:57:18 AM MT: on 2496666c
             endNoSooner does), and the lines that hold
             "endNoSooner" (a search)
  my papers b7546, b7553, b7563 for "steps down", as in round 2.
+
+ROUND 3 MADE: things.ts l.2,296 to 2,345; the lines of wake,
+ restTicks, restSpeed (8 lines); the diff of handsteps.ts and the
+ 3 lines that hold endNoSooner; my papers (b7546.paper.txt l.95
+ to 130, b7553.paper.txt l.64 to 80, printed beyond the search).
+ No further read after this line. Closed 2:59:52 AM MT.
