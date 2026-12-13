@@ -6,6 +6,8 @@ cut at 1), then draws that paint with another grade. The prints are MEDIANS over
 standing for them is an ASSUMPTION; the band in the paper is set wider than the sum for it.
   python3 -B b7724_sum.py            the page's grade
   python3 -B b7724_sum.py least      also: the least change of X1's grade that by this sum holds 0.96 on rough upper
+  python3 -B b7724_sum.py norm       also: the least change by the root of the summed squares, green and blue lowered
+                                     together in steps of 0.001 (red is cut at 1 and moves nothing down to 1.397)
 """
 import sys
 import numpy as np
@@ -63,3 +65,23 @@ if len(sys.argv) > 1 and sys.argv[1] == "least":
             if piclum(p, g) <= need:
                 hit = (v, g); break
         print(f"{name} alone lowered from {X1[k]}: " + (f"holds at {hit[0]:.3f}: {hit[1].round(3).tolist()}" if hit else "does not hold down to 0.5"))
+if len(sys.argv) > 1 and sys.argv[1] == "norm":
+    p = out["rough"]; need = PRINTS["rough"]["upper"] / 0.96; best = None
+    for dg in np.arange(0, 0.2, 0.001):
+        for db in np.arange(0, 0.4, 0.001):
+            g = X1 - np.array([0, dg, db])
+            if piclum(p, g) <= need:
+                n = (dg * dg + db * db) ** 0.5
+                if best is None or n < best[0]:
+                    best = (n, g)
+                break
+    n, g = best
+    print(f"least by the root of summed squares: {g.round(3).tolist()}, change {n:.3f}; chin {piclum(p, g):.2f}; rough upper {PRINTS['rough']['upper']/piclum(p, g):.4f}")
+    for tier in ("rough", "film"):
+        for row in ("upper", "lower"):
+            print(f"  {tier} {row} under it {PRINTS[tier][row]/piclum(out[tier], g):.3f}")
+    g = X1.copy(); g[1] = 2.546
+    for tier in ("rough", "film"):
+        for row in ("upper", "lower"):
+            print(f"  green alone 2.546: {tier} {row} {PRINTS[tier][row]/piclum(out[tier], g):.4f}")
+    print(f"red is cut at 1 on rough down to a grade of {1/p[0]:.3f}")
