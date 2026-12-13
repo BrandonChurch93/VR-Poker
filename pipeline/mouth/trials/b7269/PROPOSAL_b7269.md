@@ -77,3 +77,9 @@ the pair, on scratch; the two places and the 4 records in ONE commit by whoever 
 colour on Vince at C6.21 (LEAVE; the lift not placed); the test's 2 red rows of 7. N2, N3, C6 CLOSED unread, not met. The
 lower set parked; proposals 2, 3, 4 not taken. Sheet 20 (ae8088be9021070beea81ca49584e407fa19adfb) goes to no one until the
 lead rules; its key unread. Nothing called MET on scratch. Nothing named, placed, offered or laid.
+
+## Addition, 5:47 PM MT (one fault more, said, not mended)
+
+The line on (P1) above, "none read here holds 10, 2, 2", was written BEFORE I had searched those files for it. Read after the
+paper (out/reads_10.out): 0 lines under src, tests and tools at the tip hold 10, 2, 2 of 255 or 0.039 with 0.007 or 0.008. The
+line holds; its order was wrong.
