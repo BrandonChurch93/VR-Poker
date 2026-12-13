@@ -14,10 +14,14 @@
 //   5. with numbers and a man who begins nothing, every held stack goes on today's clock at the bound;
 //   6. Sal, who has no numbers, tops up as before: at the table's point, on today's ticks, nothing held;
 //   7. a new way (a stack taken back out of the pot) takes the hold off.
+//   8. (the lead's B7447 (5)) the payment's stamp, which the table writes on the payment's tick with the action he
+//      does then (the top up), is written anew as the push's on the tick his push is seen begun; the top up's
+//      own stacks keep the top up's stamp; a man who begins nothing leaves the payment's stamp as it was.
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { emptyWorld, type Thing, type Vec3, type World } from "../src/core/world";
 import { holdPointOf, stepPaths } from "../src/scenes/table/cards";
+import { moveOf, stampMen } from "../src/scenes/table/handsteps";
 import { TOPUP_TRIAL, bringStacks, makeMoney, potTo, pushToPot, stepHeldStacks } from "../src/scenes/table/money";
 
 const clock = clockNumbers(config);
@@ -165,5 +169,57 @@ describe("SCRATCH, made-up numbers, the table's lines and not a man's hand: a to
     expect(went).toBe(1);
     expect("heldSince" in paid[0]!.data, "the hold is off").toBe(false);
     expect(paid[0]!.data.spot).toBe("pile");
+  });
+
+  it("8: the payment's stamp is written anew as the push's when his push is seen begun; the top up's stacks keep the top up's", () => {
+    numbersFor("Vince");
+    const { world, topUp, paid } = make("Vince", true);
+    const pay = paid[0]!;
+    const others = topUp.slice(1);
+    const waitTicks = clock.tickHz / clock.puppetStepHz;
+    /** One tick as the table's step orders it: the held stacks, the stamps, the paths (index.ts). */
+    const stepStamped = (w: World, tick: number) => {
+      stepHeldStacks(w.things, w.men, tick);
+      stampMen(w.things.list, w.men, tick, clock.tickHz, waitTicks);
+      stepPaths(w.things, tick);
+    };
+    expect(pay.data.mvKind, "the payment carries the payment's stamp from the game's tick").toBe("ante");
+    expect(pay.data.mvFirst).toBe(T0);
+    for (let tick = T0; tick <= PUSH_BEGINS + PUSH_LET_GO; tick++) {
+      if (tick === TOP_UP_BEGINS) begins(world, "Vince", "top up", 0, tick);
+      if (tick === PUSH_BEGINS) begins(world, "Vince", "push a bet", 3, tick);
+      stepStamped(world, tick);
+      if (tick === PUSH_BEGINS - 1) {
+        expect(pay.data.mvAction, "before his push is seen begun the payment's stamp has his top up, as the table writes it today").toBe("top up");
+        expect(pay.data.mvSince).toBe(TOP_UP_BEGINS);
+        expect(pay.data.mvFirst).toBe(T0);
+      }
+      if (tick >= PUSH_BEGINS) {
+        expect(pay.data.mvAction, `tick ${tick}: the payment's stamp has his push`).toBe("push a bet");
+        expect(pay.data.mvVariant, `tick ${tick}`).toBe(3);
+        expect(pay.data.mvSince, `tick ${tick}`).toBe(PUSH_BEGINS);
+        expect(pay.data.mvFirst, `tick ${tick}: its first tick is the tick the push was seen begun`).toBe(PUSH_BEGINS);
+        expect(pay.data.mvKnown, `tick ${tick}`).toBe(PUSH_BEGINS);
+        expect(pay.data.mvCut, `tick ${tick}: not cut`).toBe(null);
+      }
+    }
+    const move = moveOf(pay, [0, 0, 0]);
+    expect(move?.action, "what a reader of the stamp is given").toBe("push a bet");
+    expect(move?.actionSince).toBe(PUSH_BEGINS);
+    expect(move?.kind).toBe("ante");
+    expect(farFrom(move?.from ?? [0, 0, 0], madeAt(0)), "from where the top up made it").toBe(0);
+    others.forEach((t, k) => {
+      expect(t.data.mvKind, `stack ${k + 1}: the top up's stamp`).toBe("top_up");
+      expect(t.data.mvAction, `stack ${k + 1}`).toBe("top up");
+      expect(t.data.mvSince, `stack ${k + 1}`).toBe(TOP_UP_BEGINS);
+      expect(t.data.mvFirst, `stack ${k + 1}: not written anew`).toBe(T0);
+      expect(t.data.mvCut, `stack ${k + 1}: cut when he began the push, as today`).toBe(PUSH_BEGINS);
+    });
+    // A man who begins nothing: the payment goes on today's clock at the bound and its stamp is as it was written.
+    const idle = make("Vince", true);
+    for (let tick = T0; tick <= T0 + WAIT_MOST; tick++) stepStamped(idle.world, tick);
+    expect(idle.paid[0]!.data.mvFirst, "a man who begins nothing: the stamp's first tick is the payment's").toBe(T0);
+    expect(idle.paid[0]!.data.mvAction).toBe("rest");
+    expect(idle.paid[0]!.data.mvKnown).toBe(T0 + waitTicks);
   });
 });

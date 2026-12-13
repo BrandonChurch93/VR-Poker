@@ -13,7 +13,7 @@ import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying } from "./kinds";
 import { isLow, layAt, makeThing } from "./things";
 import { dropStackHold, holdPointOf, startPath } from "./cards";
-import { stampTop, type MoveBy } from "./handsteps";
+import { restampFor, stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
 
 const game = config.game;
@@ -161,6 +161,9 @@ export const stepHeldStacks = (things: ThingsSlice, men: Readonly<Partial<Record
     const letGo = numbers.letGo[`${man.action}.${man.variant}`];
     const his = man.actionSince >= since - 1 && typeof letGo === "number" && (t.data.heldFor === "top_up") === (man.action === TOP_UP_ACTION);
     if (his) {
+      // SCRATCH TRIAL (B7447 (5)): the payment's stamp was written on the payment's tick with the action he did then
+      // (his top up: handsteps.ts, `stampMen`); it is written anew as the push's on the tick the push is seen begun.
+      if (t.data.heldFor === "push") restampFor(t, man, tick);
       t.data.pathT0 = Math.max(tick, man.actionSince + letGo) + delay;
       dropStackHold(t);
     } else if (tick - since >= numbers.waitMost) {

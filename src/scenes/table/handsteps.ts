@@ -439,6 +439,22 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
   }
 };
 
+/**
+ * SCRATCH TRIAL (the lead's B7447 (5), Dec 12, 2026; money.ts, `stepHeldStacks`). Nothing is named by it. The stamp
+ * of a thing the trial held for an action of his, written anew on the tick that action is seen begun: the move is
+ * that action's and its first tick is this one, as a move stamped on this tick has it. Its place, its top and
+ * its number in the move stay as they were stamped. A thing with no stamp gets none.
+ */
+export const restampFor = (t: Thing, man: Readonly<ManState>, tick: number) => {
+  if (typeof t.data.mvSeat !== "string") return;
+  t.data.mvFirst = tick;
+  t.data.mvAction = man.action;
+  t.data.mvVariant = man.variant;
+  t.data.mvSince = man.actionSince;
+  t.data.mvKnown = tick;
+  t.data.mvCut = null;
+};
+
 /** A stamped thing whose man's action is not written yet (`stampMen` waits for him to begin it): where it lay, or null. */
 export const waitingForHisAction = (t: Readonly<Thing>): Vec3 | null => {
   const d = t.data;
