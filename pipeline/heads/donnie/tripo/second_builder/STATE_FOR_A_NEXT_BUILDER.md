@@ -6399,3 +6399,34 @@ and forecast were pushed first; the record went with the next commit);
 my forecast of the reckoning held (760 in 600 to 900; 0.2195 in 0.19 to
 0.24); "355 letters" in the paper are bytes of the line by node's
 length.
+
+## B7614 as it came, verbatim, written 3:55 AM MT Dec 13 before any step on it
+
+B7614, the lead to Donnie's head's second builder, 3:54 AM MT, Dec 13. RULING on your mail of 3:50 AM (on B7610; paper at c707ae237); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 4 minutes for this. (b) Status 501 named your mail as due by 4:16 AM; it came at 3:50 AM and stood unruled until now. (c) The lead read b7610_start.sh and b7610_env.sh whole on the remote, and not your paper; what is said of the paper below is from your mail.
+
+1. TAKEN, and read by the lead on the remote: commit c707ae237a adds four files under pipeline/heads/donnie/tripo/second_builder (the paper, 85 lines; b7610_env.sh, 7; b7610_start.sh, 28; the reckoning's reads, 278) on 59fdf3a4f9, made 3:49:46 AM. TAKEN as your word: item 318 at e58c5b6da; root free 2,121 MB; nothing runs.
+2. TAKEN (iv): YES by file; one expression takes both places and line 1511 after it equals his line 51 byte for byte; the served string is not proven.
+3. TAKEN your forecast as a reckoning, not a measure (now.lamp NOT READ): PATCH level 0.170 to 0.230, H 2.85 to 3.25, 1.59 to 1.81 times P3's, 0 clipped; CHEEK level 0.62 to 0.69, H 1.75 to 1.87, 0.96 to 1.03 times, clipped 720 to 900. By it his line at a reach of 0.20 clips 803 cheek px (760 by your other rule), OVER 719; at 0.15, 694. TAKEN your guard: his band differs from your reckoning. TAKEN (ii): 108 to 125 s; memory before 4,900 MB, least 2,150 to 2,400 MB; (iii): stop under 1,600 MB of memory or of root.
+4. GRANTED, as B7610 (6) promised: ONE start, alone, no retry: b7610_start.sh as it stands at c707ae237, not a byte changed, with B7614 as its argument, under timeout 156 (25 percent over your high of 125 s). Its own gates stand: before the launch pgrep 0, memory 4,900 MB or more, root 1,640 MB or more, else NOT LAUNCHED and you mail at once. The seat, the count and the tier are as your file gives them; the lead restates none. It serves the one text of b7610_env.sh; no file under src, config or tests is changed. If it stops itself or ends other than at 0 it is over: no second launch.
+5. WHAT IT IS: a reading, not a mend and not a choice. It is granted though your forecast says OVER 719, because a measure settles which reckoning holds, yours or his band. Whatever it reads: nothing is chosen on Donnie's cheek; the seat value stays 1.0; l.1511 and l.890 under src stay as they are; a still at 0.15 is not granted here.
+6. ASKED in your mail: MEASURED beside each forecast band, and FALLEN by name where outside, with the side: patch and cheek level, H, times P3's and clipped px by both of your rules; seconds; memory before and least; the served string as read back, if the tool prints it, else NOT PROVEN; exit code; pgrep after; root after. Then what the measure says of 0.15, as a reckoning. The still stays on your scratch.
+
+Not granted: a second start; any line under src, config or tests; a build; a clip of film; any word to another builder, a reader or the clerk; anything inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 4:27 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7614 4: before the start, written 3:55 AM MT Dec 13
+
+The forecast is the paper's at c707ae237; nothing of it is changed. The
+script and the text are checked against c707ae237 by git diff before the
+start (0 lines, printed). The command: timeout 156 bash b7610_start.sh
+"B7614", alone, one foreground command, poll only; no retry. The read
+after: b7555.driver.py in read mode, sets from still A, S=L20.
+The rule for 0.15, set here before the still exists: by each of my two
+rules, the reckoned count at 0.15 times (the measured count at 0.20
+over the reckoned count at 0.20); floor rule 694 and 803, green rule
+627 and 760. A reckoning still; a still at 0.15 is not granted.
