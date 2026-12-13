@@ -52,6 +52,25 @@ export const wornAs = (name: string): { as: "WORN"; world: MaterialName } | { as
   if (world) return { as: "WORN", world };
   return KEPT.includes(plain) ? { as: "KEPT" } : { as: "NEITHER" };
 };
+/** Donnie's painted rough material: its sheen times `cloth` on cloth and `skin` on skin, told by the corner's stored colour. */
+export const PAINTED_SHEEN = { skin: 1, cloth: 1 } as const;
+const sheenBySkin = (m: THREE.Material): void => {
+  if (plainName(m.name) !== "donnie_painted" || m.userData.sheenBySkin) return;
+  m.userData.sheenBySkin = true;
+  const before = m.onBeforeCompile;
+  const keyBefore = m.customProgramCacheKey.bind(m);
+  m.customProgramCacheKey = () => `${keyBefore()}|donnie.sheenBySkin.1:${PAINTED_SHEEN.skin}:${PAINTED_SHEEN.cloth}`;
+  m.onBeforeCompile = (shader, renderer) => {
+    before.call(m, shader, renderer);
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <lights_physical_fragment>",
+      `#include <lights_physical_fragment>
+#if defined( USE_SHEEN ) && ( defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) )
+  material.sheenColor *= mix(${PAINTED_SHEEN.cloth.toFixed(4)}, ${PAINTED_SHEEN.skin.toFixed(4)}, smoothstep(0.54, 0.60, vColor.r) * smoothstep(0.20, 0.25, vColor.r - vColor.g) * smoothstep(0.30, 0.36, vColor.r - vColor.b));
+#endif`,
+    );
+  };
+};
 
 export interface Wear {
   worn: Record<string, MaterialName>;
@@ -71,6 +90,7 @@ export const wearWorld = (
     const how = wornAs(m.name);
     if (how.as === "KEPT") {
       if (!out.kept.includes(m.name)) out.kept.push(m.name);
+      sheenBySkin(m);
       return m;
     }
     if (how.as === "NEITHER") {
