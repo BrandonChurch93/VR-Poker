@@ -1,0 +1,14 @@
+gt10_paper_note1.txt -- A DATED NOTE beside gt10_paper.txt (commit 909ad882, not written again) and beside my Report 458.
+Clock read 7:45:19 PM MT, Dec 12, 2026, before writing. By Vince's head's second builder. The film file, 9,989,532 B (spare 10,468 B),
+is read only by this note.
+A MISS OF MINE: gt10_paper.txt (b) and Report 458 say of the drawing back of 8.0 mm "inside the window 7.00 to 9.28 mm ... by SUM
+(row540_rest.print.txt)". That window is line3_stick.print.txt's, and my own dated note of Dec 12, 1:06 AM
+(line3_stick_print_note1.txt) says it DOES NOT STAND. row540_rest.print.txt reads: with the rest cell at no shape, as the kept log:
+6.20 to 8.22 mm; with the rest cell at the page's rest still's shapes and at FACES.rest: 4.11 to 8.22 mm. The low end is set by
+rough rest, the high end by film scowl.
+WHAT STANDS OF THE 8.0 mm: it lies inside both windows that stand, 0.22 mm under the high end. A margin, said as a margin: by sum the
+film scowl's length outside would read about 0.410 against the row's low limit 0.408.
+WHAT DOES NOT STAND: "from the seat the stick 6.37 mm = 2.96 px shorter". It was scaled from line3_stick.print.txt's 5.57 mm across
+at 7.00 mm along, the flat share that fell. By row540_rest.print.txt's rough rest cell (5.53 mm across the picture for 6.20 mm
+along) 8.0 mm along is about 7.14 mm across = 3.32 px: a SUM of mine, no measure.
+Nothing else of gt10_paper.txt is touched by this note. Nothing is placed, named, offered or laid.
