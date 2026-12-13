@@ -5826,8 +5826,8 @@ SAME blobs there as on 0743e0b4 (MEASURED, by the blobs' hashes). So every line 
   sent to its pile after 1 + 4n ticks (l.125).
 - The payment: index.ts l.113 (a call; l.108 the other pushes) calls `pushToPot` (money.ts l.149). It takes "the highest
   first" by the things' height, then by name (l.153, l.154). The stacks just made stand at 0.940, over every pile, so THEY are
-  taken, and `toPot` (l.252 to l.259) starts their way from where they are (cards.ts l.287: the way's from is the thing's
-  place): the table's point. The stamp's from is the same place (handsteps.ts l.354 to l.356), and such a stack is marked as
+  taken, and `toPot` (l.252 to l.259) starts their way from where they are (cards.ts, `startPath`, l.120, l.121 and l.138 to l.140: the way's from is the
+  thing's place): the table's point. The stamp's from is the same place (handsteps.ts l.354 to l.356), and such a stack is marked as
   coming from his hand (l.360), which is what hides it while it "stands" (onmove.ts l.157, l.162, l.184).
 - So: YES by file, on 0743e0b4 and on de06a74e. After a top up on the same tick, a payment's stack leaves from the table's
   point, 200 mm over the felt, and from neither pile. My kept print agrees (kit/notes/b6759/j.0743e0b4.s1987.Donnie.txt:
@@ -5875,3 +5875,4 @@ What else it changes, by file:
 B7487 3 (b) (stack.Vince.20 from the table's point) matches my read. Nothing in B7487 differs from my papers in a hash, count or name.
 
 Mended in the commit after 9f7ae6ff: one line of (b) (the others LEAVE the point on 17 to 77; they land later).
+Mended in the commit after bd6212ea: one line number of (a) was of another function (cards.ts l.287 is `startHomeWay`); the lines of `startPath` are l.120, l.121, l.138 to l.140, read.
