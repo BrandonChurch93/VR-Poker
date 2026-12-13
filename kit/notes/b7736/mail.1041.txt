@@ -1,0 +1,21 @@
+DISK 1,888 MB free on / (MEASURED, df -m /). Clock @@@@@@@@@@@ MT.
+ASKED (B7736 3): what stands; then B7731.
+FOUND: B7731 IS NOT BEFORE ME. I hold no word of it; please send its gist. Nothing was typed or started since my mail of 10:27:51 AM.
+PAPER: agent/blender-table-trial-payhold0743 795a0878a1a1906e3c6c89ec3458f9dfaac39bc3 (kit/notes/table-payhold.b6759.md, 45.192).
+GUARD: one difference. You name my mail of 10:28 AM; it was sent 10:27:51 AM.
+
+WHAT STANDS, MEASURED 10:40:44 to 10:40:53 AM:
+- Home tree: HEAD 135994577fd929f61d2dcb374ff86ceed16774d0, status 0 lines, no tests/zz_* file. The remote of tree 13599457 reads the same hash: as I left it.
+- pgrep: vitest 0, node 0, blender 0, vite 0.
+- Paper before this turn: 7a423491b331f1d44fe15d9eb93f4f9985677fa2, local and remote, my entry of 10:28 AM; no commit after it. No file under tests, src or config newer than 10:28:30 AM.
+- Memory 7,345 MB. No start made, none asked here: 0 processes of mine but the beat loop.
+- What of the blocked turn was kept: nothing that I can find.
+
+RED TO SAY, not forecast: the beat loop's beats 15 and 16 did not go. The loop's own print, four times: "fatal: unable to access 'https://github.com/BrandonChurch93/VR-Poker.git/': CONNECT tunnel failed, response 407". No cause named beyond that print. A git call from my own shell goes through.
+- A beat by hand on agent/blender-table-beat needs one fetch of that branch (its tip is a70ccd47, not mine to hand), and B7736 grants no fetch. So my beat is the paper commit until you say: 795a0878 at 10:41:18 AM, after c27610f7 at 10:27:07 AM.
+- ASK: one fetch of agent/blender-table-beat for each beat by hand, or the beat kept on the paper branch.
+
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE 1. agent/blender-table 9b6eac12 not moved. 2. Twelve scratch trees; 13599457 not moved; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat 795a0878a1a1906e3c6c89ec3458f9dfaac39bc3, on the paper branch, by hand; next by 11:00 AM. 5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 795a0878, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
