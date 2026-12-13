@@ -1,0 +1,11 @@
+B7655, THE READS OF THE SECOND TABLE BUILDER, begun 5:34:05 AM MT
+Each read is named here in a pushed line before it is made.
+NOT CAST by the first table. Headset: UNKNOWN.
+ROUND 1, named before it is made:
+ (a) /tmp/b7640.sh whole (my runner, to make b7655.sh of it).
+ (b) /home/user/probes/zz_potcast.print4.test.ts l.1 to 40
+   (its imports and what it reads of a tree) and l.226 to
+   250, each line cut at its 230th letter.
+ (c) by git: git diff 07307998 1679c4e3 -- handsteps.ts
+   money.ts (under src/scenes/table) whole, each line cut at
+   its 220th letter; and git rev-parse 07307998.
