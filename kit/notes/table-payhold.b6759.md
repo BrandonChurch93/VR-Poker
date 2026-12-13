@@ -4217,3 +4217,27 @@ FORECAST:
 (h) disk: / free 1,925 MB or over at the end.
 STOP: a start ended by its bound, or one that does not exit 0, stops me and is mailed at once; no second try.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.58 (B7252 (3)): the first start's print STANDS (read in full in 45.59); FORECAST for the second start, on 0743e0b4
+START 1, MEASURED: commit fe5aba7b, exit 0, 73.358 s (bound 93), 1 passed, ZZE "ended by ZZ_TO at tick 23721",
+1,092 ZZP and 1,092 ZZH rows (6 things x 182 ticks), the probe taken out, status 0; / free 1,946 MB before and
+after. Print: kit/notes/b7252/facts/p.s10.fe5aba7b.out.txt; its reading by kit/notes/b7252/tools/rd.py.txt in
+kit/notes/b7252/facts/rd.fe5aba7b.txt. Forecast 45.57: (a), (b), (c), (f), (g), (h) held; (d) missed in part and
+(e) missed (the numbers in 45.59).
+START 2 of 2: the same command on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5:
+`bash /dev/shm/b7207/p3.sh 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 93 10
+stack.Sal.9,card.38,card.46,card.7,card.8,card.49 10740-10830,23630-23720 23720 s10`.
+SECONDS: about 75 s (start 1 took 73.4 s); bound 93 s by timeout.
+FORECAST:
+(a) exit 0 inside 93 s; 1 passed; ZZE at tick 23,721; 1,092 ZZP and 1,092 ZZH rows; status 0. 9 in 10.
+(b) the stamps: stack.Sal.9 first 10,745 with action "puff his cigar" since 10,744, cut 10,748; the five cards
+    first 23,637 with action "idle" since 23,636, cut 23,640. (My Dec 11 dump.) 8 in 10.
+(c) the steps printed for these two moves: null, or with no touch and no letGo. No "rides" part for any of the six
+    in the two spans. 7 in 10 (45.53, by code).
+(d) the five cards leave the fan from 23,638 at 23.6 to 24.7 mm a tick as on fe5aba7b, and are at their lying place
+    (drawn to world under 2.0 mm) before tick 23,697, the tick card.38 lies on fe5aba7b. 5 in 10.
+(e) the stack: drawn off its first place (-229.0, 767.0, -260.7) before tick 10,768. 6 in 10.
+(f) no step of the six things in the two spans over 60.0 mm. 5 in 10: I hold no number for this tree.
+(g) disk: / free 1,925 MB or over at the end.
+STOP: a start ended by its bound, or one that does not exit 0, stops me and is mailed at once; no second try.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
