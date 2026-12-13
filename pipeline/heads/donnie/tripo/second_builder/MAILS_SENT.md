@@ -2148,3 +2148,5 @@ Q2, bounce doubled: 0.87, 1.43; 232. Speaks to the bounce's amount, not its grou
 None speaks to the shape. Forecast levels STOOD.
 Pushed sheet b7659_sheet.A_T5_Q1_Q2.jpg, 62de2fce.
 No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 6:24 AM MT Dec 13, high priority, delivered; the words above, 147 by wc -w; the whole sheet (with P3's cut, git-ignored) attached.

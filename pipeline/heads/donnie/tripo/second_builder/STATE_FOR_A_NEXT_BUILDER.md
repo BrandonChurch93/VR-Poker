@@ -7009,3 +7009,33 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7659 4 and 5: the one start, SPENT; Q1 and Q2 read; the sheet, 6:22 AM MT Dec 13 (B7659; item 327)
 
 Papers B7659_4_BEFORE_THE_START.md (e5b80d317) and B7659_5_AFTER_THE_START.md (4b50a86ae). Q1 PATCH 0.2054, cheek 3 clipped; Q2 PATCH 0.3084, cheek 232. The start is SPENT. Pushed sheet b7659_sheet.A_T5_Q1_Q2.jpg (no px of P3).
+
+## End of turn, 6:24 AM MT Dec 13 (B7659 answered; its one start is spent)
+
+By pgrep 0 run. Root free 2099 MB; memory available 5027 MB; /dev/shm
+used 2134 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers e5b80d317 (before the start) and 4b50a86ae (after); item 327
+at ff64253a7; mail's words at d66087398 (147 by wc -w), sent high
+priority, delivered, with the WHOLE sheet attached:
+deliver/b7659/b7659_sheet.A_T5_Q1_Q2_P3.jpg (4cba9739...), at the
+repository's root, git-ignored, never in a commit. Pushed sheet, no px
+of P3: b7659_sheet.A_T5_Q1_Q2.jpg (62de2fce...).
+NO start and NO read stands granted now. B7659 4's one start is SPENT:
+stills /dev/shm/s1/b7659/Q1.Q1.film.night.later.s3.t190.png (a2f3b212)
+and Q2.Q2.film.night.later.s3.t190.png (d576ba95), scratch only. The
+read of P3's copy for the whole sheet is MADE, once.
+Misses in the papers and not in the mail: the before paper's line for
+A at Q2 was muddled (0.29, 0.30); the sheet tool's trial ran before
+its paper; the lead's "three causes" are my three WAYS; NOT READ: the
+room and the other two men under bounce times 2, his eyes' glint at
+reach 0.5, the rough tier, the laugh; one view, one tick, one seed;
+P3 is another view and its boxes are mine, not a bar; Q2's floor of
+230 stood by 2 px only.
+Misses in no paper until this line: two drafts of the mail (158 and
+150 words) failed the gate and were not committed; the mail is 147
+words, over my own draft mark of 143. The mail gives no least memory
+or root (2,214 and 2,173 MB; 2,094 MB: in the paper). The trial files
+/dev/shm/s1/b7659try (two sheets with a flat grey tile, one json; no
+px of P3) still lie in scratch. Why the reach dims the cheek's
+brightest px is RECKONED from its text, not measured by a still of
+the reach alone at his top at half.
