@@ -1,0 +1,47 @@
+gt14_words.txt -- the words, forecasts and bounds of the reads by file ordered by the lead's B7416 (9:49 PM MT, Dec 12), written by
+/root/vince_head_second after the clock read 9:50:59 PM MT, BEFORE any tool of them exists. No start, no make, no draw; each tool
+writes its print alone; one process at a time, each through the guard; no run with root or memory under 1,640 MB.
+
+PART 3 (gt14_fold.py, bound 75 s): on the placed rough (sha256 cf2fda54..., as rough_fold_swap.sums.print.txt of Dec 9 names it), with
+the shapes of pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json (the laugh's still of that sum), the band and the sides as
+rough_fold_swap.py reads them (its lines carried: band, sides, cross, ang, lay; at_still.parts, lip_teeth_row.load).
+ THE CONTROL FIRST: "32 sides; over 90 degrees 0 at rest, 1 at the laugh; the greatest at the laugh 167.0 between triangles 4022
+ and 4023". If it does not read so, the tool stops there (exit 4) and I mail.
+ THEN, for each of the four points of the two triangles (1689, 1776, 1767, 1870), ONE point moved at a time with every point that
+ shares its place, the others still, at the laugh: the LEAST move in mm that brings the side between 4022 and 4023 under 90
+ degrees, searched over 20,000 ways spread evenly on a ball, by steps of 0.005 mm out to 15 mm (so: least to that grid, not exact);
+ its way (x his left, y up, z front); and with that move laid: the band's count of sides over 90 and its greatest side, at the
+ laugh and at rest (the band's points kept as the placed's; the move laid on the rest place, no shape's row changed).
+ Beside, not asked: the same least move for "under 45 degrees" (the swap's greatest at the laugh read 44.9).
+ A9 (c)'s count beside it as it stands: the line of rough_fold_point.px.print.txt (Dec 9), printed whole, not read again.
+ FORECAST:
+  F1 the control reads as above; the two triangles are [1689, 1776, 1767] and [1689, 1767, 1870].
+  F2 the least move of the four is at point 1776 (the corner of the thin triangle; 4022 is 1.718 mm2 at rest) and is 0.05 to 1.0 mm.
+  F3 point 1870 needs over 1.0 mm; 1689 and 1767 each need at least what 1776 needs.
+  F4 with 1776's least move laid, the band at the laugh holds 0 sides over 90 and at rest 0. This line I trust least.
+  F5 exit 0 in 3 to 60 s; peak under 600 MB; root 0 MB.
+ WHAT IT WILL NOT SAY: what a moved point does in a still, to row B (the stored normals), to the lips' line, to A9 (c) or to any
+ test row; whether a move of a shape's row alone would serve; nothing is made.
+
+PART 2 (gt14_rings.py, bound 50 s): on the eight kept stills of /dev/shm/join1/gt13_stills, for each CLOSE pair (rest, laugh), placed
+against made: the box of all px that differ; and the px that differ counted by rings of 40 px out from the box of those over 8
+(ring 0 the box itself, then 0 to 40, 40 to 80, and on until the still's edge is passed on every side), with the greatest step in
+each ring. No picture.
+ FORECAST:
+  R1 the controls: (a) 1,874 and 1,802; (b) 500 and 454; boxes x 751..786, y 519..546 and x 721..755, y 562..588; the rings beyond
+     0 to 40 sum to 602 and 599.
+  R2 over half of the 602 and of the 599 lie in the ring 40 to 80 and the ring 80 to 120 together.
+  R3 no ring beyond 0 to 40 holds a step over 8 (by the count's own rule); the greatest step beyond 0 to 40 is 1 to 8.
+  R4 the box of all px that differ is under 400 px wide and under 400 px high in each pair. This line I trust least.
+  R5 exit 0 in 1 to 20 s; peak under 300 MB.
+ What they are stays NOT READ unless the rings say it.
+
+PART 1 (gt14_f2src.sh, bound 15 s, no python): by the helper's own lines the path it reads for F2; whether that path is a tracked
+file of the checkout /tmp/vh/game with nothing changed (git ls-files, git status, and its sha256 against the line of the clone's
+MANIFEST.sha256 for that name, the manifest read as text; no file inside the clone's references/approved is opened); and the
+paths, sizes and sha256 of the two old copies of B7256 (4), found by my own papers' words if they name them, else by a search
+under /tmp/vh/game/references for files that are not tracked or are dated Dec 9.
+ FORECAST:
+  S1 the helper reads /tmp/vh/game/references/approved/VR Poker - R4 F2 - 2400x1792.png.
+  S2 that path is tracked in the checkout, git status prints nothing for it, and its sha256 is the manifest's line for that name.
+  S3 the two old copies are found and are NOT that path. This line I trust least: I do not hold their paths in mind.
