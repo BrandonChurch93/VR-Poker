@@ -8331,3 +8331,9 @@ RECEIVED: B7766: 1cf87805 stays scratch; l.91's and l.180's words stay. 3 on pap
 GUARD: no hash, count or name in B7766 differs from my paper.
 READS NAMED NOW, reading only, on 1cf87805: src/scenes/table/money.ts (potPlace, notTheHeaps, freePotPlace, toPot, pushToPot); src/scenes/table/things.ts and kinds.ts for the keys' footprint and where the keys lie when staked (grep of "keys" lines); tests/table.potfree.test.ts (the rows' set-up, l.85 to l.91, the keys' row, l.150 to l.185; read, not changed); tests/table.potpairs.test.ts (mine); src/scenes/table/layout.ts for the pot's bound and the ring; my own sums (sum9, sum10).
 Nothing named, offered or laid. No bar MET.
+
+## 45.231 (12:00:39 PM MT, Dec 13) one more read named before it is made; a slip said
+SLIP SAID: a grep for "footprintOf" over src/scenes/table/*.ts printed line numbers of landing.ts (l.318, l.393) and draw.ts (l.1205) before those files were named; nothing more of them was read.
+READ NAMED NOW, reading only, on 1cf87805: src/scenes/table/landing.ts footprintOf (l.318 on) and roundPoly, for the outline of the keys (kinds.ts l.51: a disc, 0.09 by 0.008 by 0.09).
+FOUND BY FILE so far (tests/table.potfree.test.ts, read, not changed): l.181 reads the heap's places 0 to 139 alone and l.183 asks that each piece "was sent to a place of the heap" among those 140; so a piece sent to a place past 139 would be RED at l.183 in l.180's rows.
+Nothing named, offered or laid. No bar MET.
