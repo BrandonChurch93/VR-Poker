@@ -15,8 +15,8 @@ another's changed, no approved copy opened. Nothing here is MET.
    1,592 MB. So what I change below does not prove memory will hold.
 3. The grey's text at four times was NEVER SERVED: the start stopped
    before G4. (ii) is answered from my env file, not from a served text.
-4. My stop rule left B2 with no still 27.6 s after it was ready; a first
-   run's least comes 12 to 22 s after ready, so B2 was also SLOW.
+4. My stop rule left B2 with no still 27.6 s after it was ready; in seven
+   other runs the least came 12 to 22 s after ready, so B2 was SLOW too.
 
 ## (i) Memory available, from the record (b7591_one_start.record.json)
 
