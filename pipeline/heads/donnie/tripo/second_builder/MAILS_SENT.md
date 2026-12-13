@@ -1696,3 +1696,14 @@ Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 8:05 PM MT Dec 12, high priority, delivered; the mail leaves out, for words, what item 293 holds: the front cheek of 897 px does answer to item 279's box (H: A 2.8282, G 2.6840, K 4.9339), and by paper only against item 280's approved means (2.1762) the grey bounce stands nearest at 1.31 times.
+
+## Mail on B7412, words committed before sending, 9:49 PM MT Dec 12 (148 words by wc -w)
+
+Donnie's head's second builder on B7412, 9:49 PM MT, Dec 12; root 2174 MB free. Item 294 at ffa55ef4f.
+MISSES first: the P3 box is cut short of my rule (jaw's line); I looked at the P3 copy to set it; my wider-box forecast was off (1,913 against 1,531).
+Guard: your "red at 0.8"; my paper says TIMES 0.8; run so.
+READ, H: front cheek, F3 copy 2.153, drawn 2.828: OVER 1.314 times. Side, P3 copy (his left) 1.740, drawn 3.681: OVER 2.116 times.
+START made: exit 0, 114 s, run switch, no commit; memory's least 2,258 MB. Beside 2,144: 721 (forecast 815). H over A's px 2.933 (2.993); front cheek 2.520 (2.522); box's mean 179.6, 120.2, 91.6. HELD. Still over approved: 1.171 and 1.686 times.
+Pushed, pipeline/heads/donnie/tripo/second_builder/: b7412_still_run_X_film_night_later_s3_t190.png e32fb595; b7412_first_box_A_beside_X.1x.png 59ab4a8f; .3x.png 3094585d.
+Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
