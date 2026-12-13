@@ -1,0 +1,66 @@
+B7622 (5) AND (7): THE ONE START ON N, ITS COMMAND, ROOT AND
+MEMORY AS READ; THE READS OF (7) NAMED BEFORE THEY ARE MADE
+The table's second builder. Written 4:14:23 AM MT, Dec 13, 2026.
+Nothing is started when this is pushed. NOT CAST by the first
+table. Headset: UNKNOWN against every second and tick here.
+Nothing named, offered or laid. cea4e0a2 (OLD), 2496666c (C)
+and 5a950737 (N) are scratch.
+
+MY MISSES: none since the mail of 4:07 AM that I know.
+GUARD: no hash, count or name of B7622 differs from my papers.
+
+ROOT AND MEMORY AS READ at 4:14:23 AM (MEASURED): 7181 MB on the
+available column (free -m | awk 'NR==2{print $7}'), floor
+1,640; 8030 MB free on / (df -m / | tail -1 | awk '{print
+$4}'), floor 2,000. Home twentyone/local-fan-fourth 7a5b884d,
+changes 0, zz 0, nothing running. The runner reads both again
+as it starts and each second.
+
+THE COMMAND (one start, one process, alone):
+ bash /tmp/b7622.sh   (pushed here as b7622.sh.txt, 64 lines:
+ it is b7611.sh with the list of trees, the bound and the file
+ names changed, 13 lines of 64). On 5a950737, detached,
+ unchanged:
+  ZZ_ALL=1 ZZ_SEED=1987 ZZ_OUT=... ZZ_SUM=... NO_COLOR=1 npx
+  vitest run --project unit tests/zz_potcast.test.ts
+ the probe: /home/user/probes/zz_potcast.print2.test.ts, sha256
+ f84db5f25df5f1918153790b8285d0fb6e9bbf1e0abf0ffa98640293c76a
+ bbd0, laid untracked, taken out after the process.
+ Low 370 s, high 450 s; bound 560 s, then stop. No retry. If it
+ stops or ends other than at 0 it is over: N NOT REPORTED.
+ Files: /home/user/prints/b7622.potcast.5a950737.s1987.
+ {ticks,sum,raw}.txt.
+
+THE READ AFTER (b7611.py.txt as pushed in 5a503544, no line
+changed), in /home/user/prints:
+ r1. python3 /tmp/b7611.py N.ticks OLD.ticks
+     (OLD = b7611.potcast.cea4e0a2.s1987.ticks.txt, sha256
+     ff314387...c532)
+ r2. python3 /tmp/b7611.py N.ticks C.ticks
+     (C = b7611.potcast.2496666c.s1987.ticks.txt, sha256
+     7e321884...9c57)
+ FORECAST: J1 to J5 as pushed in 5a503544, no word changed.
+ J1 and J4 are read over r1, r2 and the r3 already made.
+
+(7) THE READS, ROUND 1, made after the start has ended (nothing
+ is read beside it). Searches print a name and its line number
+ alone (git grep -n -o -w).
+ (i) git log -1 --format of cea4e0a2, 2496666c, 5a950737 and of
+   each parent down to the joined top 07307998 (hash, parent,
+   title); git merge-base of each with 07307998 and 0743e0b4;
+   the name underYet in src/scenes/table/onmove.ts on 0743e0b4,
+   07307998, 1679c4e3, 4b34fd8d, cea4e0a2.
+   Of my prints: the names that hold ".s2.ticks" (names only,
+   names with KEY left out), and the first line of each.
+ (ii) on 5a950737:
+   onmove.ts  l.84 to 135 and l.157 to 183;
+              the names arriveBy, WeakMap, heldBy, pileAt,
+              pileUnder, footprintHolds;
+   things.ts  l.405 to 425, l.612 to 628, l.655 to 670,
+              l.1,183 to 1,195;
+              the names PILE_TALLY, pileUnder, footprintHolds;
+   cards.ts   the names PILE_TALLY, pileAt, pileUnder.
+   on 07307998 (his line numbers): onmove.ts l.74 to 80,
+              l.94 to 100, l.163 to 169; things.ts l.660 to
+              668 and l.1,188 to 1,193.
+ A read beyond these is pushed as ROUND 2 before it is made.
