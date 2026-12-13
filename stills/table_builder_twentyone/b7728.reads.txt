@@ -174,3 +174,26 @@ ROUND 4, named at 10:25:13 AM MT, none made yet
      .test.ts and /home/user/probes/still-strip-pot.mjs, the lines
      themselves cut to 170 letters, at most 16 lines each.
      FORECAST: both split their list on commas and take a list of 1.
+
+ROUND 4 as read, written at 10:26:14 AM MT
+ 4a: potDiscRadius at 4 lines (draw.ts 1205; landing.ts 393;
+  layout.ts 54; money.ts 111); layout.ts l.54 "potDiscRadius:
+  0.125,". FORECAST 0.125 m: STOOD; the bound for a middle is 93.50
+  mm. "0 places and 0 landers beyond it": FELL as my script asks it
+  (farther than 93.5 + 1e-9): places 9 (seed 2) and 27 (1987);
+  landers today 1 and 3. My rows hold places to 0.01 mm, and the
+  most of each is 93.50 as printed: so these may lie ON the bound
+  and read over it by the rows' rounding. Asked again in 4c.
+ 4b: FORECAST STOOD: the takes probe splits ZZ_TICKS on commas
+  (l.20); the page splits --takes on commas (l.23) and walks the
+  list (l.37); a list of 1 is taken.
+
+ROUND 4c, named at 10:26:14 AM MT, not yet made
+ python3 /tmp/b7728b.py 93.51 (the same script, the bound 0.01 mm
+ wider: the rows' own rounding). FORECAST: 0 places and 0 landers
+ today beyond it, on both nights.
+ Also going up now, parsed, not run: b7728still.sh.txt (the runner
+ of the ONE still start, made from b7720still.sh), b7728cut.py.txt
+ (the cut, made from b7720cut.py), b7728jpg.py.txt (JPG copies for
+ B7728 6; no start). Their forecasts and the ONE count go in the
+ paper b7728.paper.txt, pushed before the start.

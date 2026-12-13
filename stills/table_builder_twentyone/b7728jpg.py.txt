@@ -1,0 +1,23 @@
+# b7728jpg.py: JPG copies (a lossy re-coding; the PNGs stay) of nine
+# pictures for the lead's B7728 6, each under 1,000,000 bytes: the
+# quality goes down from 90 by 5 until the file is under it. Written
+# into /home/user/stills/b7728/jpg/. No draw, no start, nothing pushed.
+import os, hashlib
+from PIL import Image
+S = "/home/user/stills"; O = S + "/b7728/jpg"; os.makedirs(O, exist_ok=True)
+L = [("b7720/pots3.t14316.s2.13599457.beside.07307998.rough.marked.png", "1_b7720_sheet_marked_count14316.jpg"),
+     ("b7720/pots3.t14320.s2.13599457.beside.07307998.rough.marked.png", "2_b7720_sheet_marked_count14320.jpg"),
+     ("b7728/pot3.t14900.s2.13599457.rough.plain.png", "3_b7728_pot_plain_count14900_Htree13599457.jpg"),
+     ("b7728/pot3.t14900.s2.07307998.rough.plain.png", "4_b7728_pot_plain_count14900_07307998.jpg"),
+     ("b7728/pots3.t14900.s2.13599457.beside.07307998.rough.marked.png", "5_b7728_sheet_marked_count14900.jpg"),
+     ("b7705/strip.t13340.s2.07307998.rough.png", "6_b7705_whole_plain_count13340.jpg"),
+     ("b7705/whole.t13340.s2.07307998.rough.marked.png", "7_b7705_whole_marked_count13340.jpg"),
+     ("b7705/pot3.t13340.s2.07307998.rough.plain.png", "8_b7705_pot_plain_count13340.jpg"),
+     ("b7705/pot3.t13340.s2.07307998.rough.marked.png", "9_b7705_pot_marked_count13340.jpg")]
+for src, dst in L:
+    im = Image.open(S + "/" + src).convert("RGB"); q = 90
+    while True:
+        f = O + "/" + dst; im.save(f, "JPEG", quality=q)
+        if os.path.getsize(f) < 1000000 or q <= 30: break
+        q -= 5
+    print("%s %dx%d %d bytes quality %d sha256 %s  FROM %s sha256 %s" % (f, im.size[0], im.size[1], os.path.getsize(f), q, hashlib.sha256(open(f, "rb").read()).hexdigest(), src, hashlib.sha256(open(S + "/" + src, "rb").read()).hexdigest()))

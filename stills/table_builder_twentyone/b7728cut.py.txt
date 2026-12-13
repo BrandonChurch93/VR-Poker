@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+# B7728 5 and 6, no start (made from /tmp/b7720cut.py; the ONE count
+# 14900; it also counts the pot stacks drawn at their take p): from the pictures the page wrote on the two
+# trees (2720x1530, rough, from the seat) and the page's own prints:
+# the pot at three times on each tree, plain; and ONE picture of the
+# two side by side with each cell NAMED in a band above it (the lead's
+# B7720 5) and the lander stack.Vince.4 marked.
+#   python3 /tmp/b7720cut.py [count]   (a count by word is used if the
+#   same check holds there; added after the first cut, round 11)
+# THE COUNT: 14316 if on both trees the take there has stack.Vince.4
+# with where table, spot pot, at 863.00 (H) and 797.00 (07307998);
+# else 14320 by the same check; else it stops.
+# THE BOX IS RECKONED: the stacks the take calls where table spot pot:
+# the bounds of where the page says they fall in the picture (px) on
+# both trees, PAD px more on every side; the same box on both trees.
+# Three times: each pixel made 3 by 3 (nearest).
+# THE MARK (in the side-by-side alone): a magenta line that begins
+# GAP px (at one time) from the lander's middle and runs LEN px
+# straight up the picture, a small square at its far end.
+# THE NAMES: a black band 96 px high above each cell, white letters;
+# no letter lies on a pixel of the picture itself.
+import re, sys, math, hashlib
+from PIL import Image, ImageDraw, ImageFont
+PR = "/home/user/prints/b7728.page.%s.raw.txt"; D = "/home/user/stills/b7728"
+TREES = (("13599457", "H tree 13599457", 863.0), ("07307998", "joined top 07307998", 797.0))
+LANDER = "stack.Vince.4"; PAD = 90; GAP = 45; LEN = 50; SIZE = (2720, 1530); BAND = 96
+v4 = lambda l: "(%.2f, %.2f, %.2f)" % l[4]
+sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
+TAKE = re.compile(r"^TAKE \d+ tick (\d+): (\S+) sha256 (\w+); .* -> (\S+) \d+ bytes sha256 (\w+)")
+STACK = re.compile(r"^  STACK (\S+) tick (\d+): drawn at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm \| take p \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm where (\S+) spot (\S+) .* \| px \(([-\d.]+), ([-\d.]+)\)")
+pics = {}; rows = {}
+for s, name, want in TREES:
+    for l in open(PR % s):
+        m = TAKE.match(l)
+        if m: pics[(s, int(m.group(1)))] = (m.group(4), m.group(5))
+        m = STACK.match(l)
+        if m: rows.setdefault((s, int(m.group(2))), {})[m.group(1)] = (tuple(float(m.group(i)) for i in (6, 7, 8)), m.group(9), m.group(10), (float(m.group(11)), float(m.group(12))), tuple(float(m.group(i)) for i in (3, 4, 5)))
+def pot(s, t): return {k: v for k, v in rows.get((s, t), {}).items() if v[1] == "table" and v[2] == "pot"}
+for s, name, want in TREES:
+    for t in (14900,):
+        p = pot(s, t); hs = sorted(set(round(v[0][1], 2) for v in p.values()))
+        l = p.get(LANDER); lying = sum(1 for v in p.values() if max(abs(a - b) for a, b in zip(v[4], v[0])) <= 0.01); print(f"{s} count {t}: pot stacks drawn within 0.01 mm of their take p: {lying} of {len(p)}; {LANDER} drawn at {v4(l) if l else None}")
+        print(f"{s} count {t}: stack rows {len(rows.get((s, t), {}))}; pot stacks {len(p)}; levels {len(hs)}; highest {max(hs) if hs else None}; {LANDER} " + (f"take p ({l[0][0]:.2f}, {l[0][1]:.2f}, {l[0][2]:.2f}) mm px ({l[3][0]:.1f}, {l[3][1]:.1f})" if l else "not a pot stack here"))
+T = None
+for t in ((int(sys.argv[1]),) if len(sys.argv) > 1 else (14900,)):
+    if all(LANDER in pot(s, t) and abs(pot(s, t)[LANDER][0][1] - want) < 0.01 for s, name, want in TREES): T = t; break
+if T is None: sys.exit("neither count has the lander lying at its height on both trees")
+print(f"THE COUNT USED: {T}")
+xs = []; ys = []
+for s, name, want in TREES:
+    if sha(pics[(s, T)][0]) != pics[(s, T)][1]: sys.exit(f"{s}: the picture is not the one the page printed (sha256)")
+    xs += [v[3][0] for v in pot(s, T).values()]; ys += [v[3][1] for v in pot(s, T).values()]
+x0 = max(0, int(math.floor(min(xs))) - PAD); x1 = min(SIZE[0], int(math.ceil(max(xs))) + PAD); y0 = max(0, int(math.floor(min(ys))) - PAD); y1 = min(SIZE[1], int(math.ceil(max(ys))) + PAD)
+print(f"THE BOX (px, the same on both trees): x {x0}..{x1}, y {y0}..{y1}: {x1 - x0} by {y1 - y0}; at three times {3 * (x1 - x0)} by {3 * (y1 - y0)}")
+try: font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 44); fname = "DejaVuSans 44"
+except Exception: font = ImageFont.load_default(); fname = "the default"
+print("letters:", fname)
+W = 3 * (x1 - x0); H = 3 * (y1 - y0); SEAM = 12
+both = Image.new("RGB", (2 * W + SEAM, H + BAND), (0, 0, 0)); d = ImageDraw.Draw(both)
+for i, (s, name, want) in enumerate(TREES):
+    im = Image.open(pics[(s, T)][0]).convert("RGB")
+    if im.size != SIZE: sys.exit(f"{s}: the picture is {im.size}")
+    cut = im.crop((x0, y0, x1, y1)).resize((W, H), Image.NEAREST)
+    f = f"{D}/pot3.t{T}.s2.{s}.rough.plain.png"; cut.save(f); print(f"WROTE {f} {cut.size[0]}x{cut.size[1]} sha256 {sha(f)}")
+    print(f"PLAIN WHOLE {pics[(s, T)][0]} {im.size[0]}x{im.size[1]} sha256 {pics[(s, T)][1]}")
+    ox = i * (W + SEAM); both.paste(cut, (ox, BAND))
+    words = f"{name}  seed 2  count {T}  from the seat"
+    d.text((ox + 24, 22), words, fill=(255, 255, 255), font=font); print(f"CELL {i + 1} NAMED: {words}; its letters {d.textlength(words, font=font):.0f} px wide of {W}")
+    a = pot(s, T)[LANDER][3]; ax = ox + (a[0] - x0) * 3; ay = BAND + (a[1] - y0) * 3
+    p = (ax, ay - GAP * 3); q = (ax, ay - (GAP + LEN) * 3)
+    d.line([p, q], fill=(255, 0, 255), width=6); d.rectangle([q[0] - 12, q[1] - 12, q[0] + 12, q[1] + 12], fill=(255, 0, 255))
+    print(f"MARK cell {i + 1}: {LANDER} middle at ({ax:.0f}, {ay:.0f}) px of the side-by-side; the line from y {p[1]:.0f} to y {q[1]:.0f}" + ("; IT LEAVES THE CELL AT THE TOP" if q[1] - 12 < BAND else ""))
+f = f"{D}/pots3.t{T}.s2.13599457.beside.07307998.rough.marked.png"; both.save(f); print(f"WROTE {f} {both.size[0]}x{both.size[1]} sha256 {sha(f)}")
+la = pot("13599457", T)[LANDER][3]; lb = pot("07307998", T)[LANDER][3]
+print(f"{LANDER} in the whole picture: H px ({la[0]:.1f}, {la[1]:.1f}); 07307998 px ({lb[0]:.1f}, {lb[1]:.1f}); H higher up the picture by {lb[1] - la[1]:.1f} px, to the side by {la[0] - lb[0]:.1f} px")
