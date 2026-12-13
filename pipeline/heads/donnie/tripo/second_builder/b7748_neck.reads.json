@@ -1,0 +1,448 @@
+{
+ "what": "B7748 1 (ii), (iii): sums by file; nothing drawn, no test run",
+ "tiers": {
+  "rough": {
+   "nodes with a mesh": [
+    "eyeball_L",
+    "eyeball_R",
+    "head",
+    "teeth_upper",
+    "teeth_lower"
+   ],
+   "the node head's material": "donnie_clay_face",
+   "its points": 6785,
+   "its y, least and most": [
+    -0.22,
+    0.177
+   ],
+   "parts (_PART: count)": {
+    "0": 4955,
+    "3": 62,
+    "4": 104,
+    "5": 78,
+    "6": 1586
+   },
+   "teeth picture lum (upper, lower)": {
+    "upper": 225.6,
+    "lower": 237.0
+   },
+   "the test's chin points": {
+    "points": 16,
+    "y least, most": [
+     -0.134,
+     -0.1202
+    ],
+    "the grade's share (median of the mask)": 1.0,
+    "w on them: least, median, most": [
+     0.507,
+     0.83,
+     0.938
+    ]
+   },
+   "grades": {
+    "the page and the reach (1.92, 2.48, 2.28)": {
+     "chin's picture lum": 232.5,
+     "upper over chin": 0.97,
+     "lower over chin": 1.019,
+     "margin to 0.96, upper": 0.01,
+     "margin to 0.96, lower": 0.059,
+     "with M laid on the chin's points (the test's file knows no M)": {
+      "chin's picture lum": 181.6,
+      "upper over chin": 1.242,
+      "lower over chin": 1.305
+     }
+    },
+    "X2 (1.728, 2.519, 2.316)": {
+     "chin's picture lum": 233.8,
+     "upper over chin": 0.965,
+     "lower over chin": 1.014,
+     "margin to 0.96, upper": 0.005,
+     "margin to 0.96, lower": 0.054,
+     "with M laid on the chin's points (the test's file knows no M)": {
+      "chin's picture lum": 180.2,
+      "upper over chin": 1.252,
+      "lower over chin": 1.315
+     }
+    },
+    "X1 (1.728, 2.678, 2.462)": {
+     "chin's picture lum": 238.7,
+     "upper over chin": 0.945,
+     "lower over chin": 0.993,
+     "margin to 0.96, upper": -0.015,
+     "margin to 0.96, lower": 0.033,
+     "with M laid on the chin's points (the test's file knows no M)": {
+      "chin's picture lum": 183.9,
+      "upper over chin": 1.227,
+      "lower over chin": 1.289
+     }
+    },
+    "the red at 1.401 (1.401, 2.48, 2.28)": {
+     "chin's picture lum": 232.5,
+     "upper over chin": 0.97,
+     "lower over chin": 1.019,
+     "margin to 0.96, upper": 0.01,
+     "margin to 0.96, lower": 0.059,
+     "with M laid on the chin's points (the test's file knows no M)": {
+      "chin's picture lum": 175.0,
+      "upper over chin": 1.289,
+      "lower over chin": 1.354
+     }
+    }
+   },
+   "skin points by rest y": {
+    "over -0.10 (w = 0)": {
+     "points": 4314,
+     "facing down (normal y under -0.5)": 688,
+     "facing front (normal z over 0.5)": 1680,
+     "other": 2205,
+     "z least, most": [
+      -0.2433,
+      0.0575
+     ]
+    },
+    "from -0.10 to -0.14 (w from 0 to 1)": {
+     "points": 317,
+     "facing down (normal y under -0.5)": 27,
+     "facing front (normal z over 0.5)": 153,
+     "other": 150,
+     "z least, most": [
+      -0.1896,
+      0.0334
+     ]
+    },
+    "under -0.14 (w = 1)": {
+     "points": 324,
+     "facing down (normal y under -0.5)": 105,
+     "facing front (normal z over 0.5)": 84,
+     "other": 160,
+     "z least, most": [
+      -0.1877,
+      0.0261
+     ]
+    }
+   },
+   "jawOpen at 1": {
+    "the chin points' drop in y: least, median, most": [
+     -0.0385,
+     -0.0358,
+     -0.0325
+    ],
+    "skin points under -0.14: moved over 0.001": 166,
+    "of": 324,
+    "skin points over -0.10 that drop under -0.10": 317,
+    "w on the chin points if read on the DROPPED y: least, median, most": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "film": {
+   "nodes with a mesh": [
+    "eyeball_L",
+    "eyeball_R",
+    "hair",
+    "head",
+    "teeth_upper",
+    "teeth_lower"
+   ],
+   "the node head's material": "donnie_clay_face",
+   "its points": 12499,
+   "its y, least and most": [
+    -0.22,
+    0.1711
+   ],
+   "parts (_PART: count)": {
+    "0": 11731,
+    "3": 122,
+    "4": 324,
+    "5": 322
+   },
+   "teeth picture lum (upper, lower)": {
+    "upper": 232.2,
+    "lower": 244.3
+   },
+   "the test's chin points": {
+    "points": 77,
+    "y least, most": [
+     -0.1396,
+     -0.1182
+    ],
+    "the grade's share (median of the mask)": 1.0,
+    "w on them: least, median, most": [
+     0.431,
+     0.936,
+     1.0
+    ]
+   },
+   "grades": {
+    "the page and the reach (1.92, 2.48, 2.28)": {
+     "chin's picture lum": 232.5,
+     "upper over chin": 0.999,
+     "lower over chin": 1.051,
+     "margin to 0.96, upper": 0.039,
+     "margin to 0.96, lower": 0.091,
+     "with M laid on the chin's points (the test's file knows no M)": {
+      "chin's picture lum": 173.7,
+      "upper over chin": 1.337,
+      "lower over chin": 1.406
+     }
+    },
+    "X2 (1.728, 2.519, 2.316)": {
+     "chin's picture lum": 233.8,
+     "upper over chin": 0.993,
+     "lower over chin": 1.045,
+     "margin to 0.96, upper": 0.033,
+     "margin to 0.96, lower": 0.085,
+     "with M laid on the chin's points (the test's file knows no M)": {
+      "chin's picture lum": 172.4,
+      "upper over chin": 1.347,
+      "lower over chin": 1.417
+     }
+    },
+    "X1 (1.728, 2.678, 2.462)": {
+     "chin's picture lum": 238.7,
+     "upper over chin": 0.973,
+     "lower over chin": 1.023,
+     "margin to 0.96, upper": 0.013,
+     "margin to 0.96, lower": 0.063,
+     "with M laid on the chin's points (the test's file knows no M)": {
+      "chin's picture lum": 175.9,
+      "upper over chin": 1.32,
+      "lower over chin": 1.389
+     }
+    },
+    "the red at 1.401 (1.401, 2.48, 2.28)": {
+     "chin's picture lum": 232.3,
+     "upper over chin": 1.0,
+     "lower over chin": 1.052,
+     "margin to 0.96, upper": 0.04,
+     "margin to 0.96, lower": 0.092,
+     "with M laid on the chin's points (the test's file knows no M)": {
+      "chin's picture lum": 167.3,
+      "upper over chin": 1.388,
+      "lower over chin": 1.46
+     }
+    }
+   },
+   "skin points by rest y": {
+    "over -0.10 (w = 0)": {
+     "points": 10341,
+     "facing down (normal y under -0.5)": 1930,
+     "facing front (normal z over 0.5)": 4675,
+     "other": 4470,
+     "z least, most": [
+      -0.2455,
+      0.0579
+     ]
+    },
+    "from -0.10 to -0.14 (w from 0 to 1)": {
+     "points": 794,
+     "facing down (normal y under -0.5)": 71,
+     "facing front (normal z over 0.5)": 474,
+     "other": 284,
+     "z least, most": [
+      -0.185,
+      0.0341
+     ]
+    },
+    "under -0.14 (w = 1)": {
+     "points": 596,
+     "facing down (normal y under -0.5)": 189,
+     "facing front (normal z over 0.5)": 176,
+     "other": 275,
+     "z least, most": [
+      -0.1839,
+      0.0266
+     ]
+    }
+   },
+   "jawOpen at 1": {
+    "the chin points' drop in y: least, median, most": [
+     -0.0405,
+     -0.0383,
+     -0.0348
+    ],
+    "skin points under -0.14: moved over 0.001": 370,
+    "of": 596,
+    "skin points over -0.10 that drop under -0.10": 395,
+    "w on the chin points if read on the DROPPED y: least, median, most": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "my boxes, film at rest": {
+  "page": {
+   "PATCH": {
+    "px": 2011,
+    "px with a fitted rest y": 2011,
+    "rest y least, median, most": [
+     -0.1197,
+     -0.0649,
+     -0.0059
+    ],
+    "px with w over 0": 279,
+    "px with w at 0.5 or over": 0,
+    "level, red over the copy's by this sum, no M": [
+     0.382,
+     2.062
+    ],
+    "with M": [
+     0.379,
+     2.076
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "px with a fitted rest y": 1527,
+    "rest y least, median, most": [
+     -0.117,
+     -0.0233,
+     -0.0058
+    ],
+    "px with w over 0": 177,
+    "px with w at 0.5 or over": 0,
+    "level, red over the copy's by this sum, no M": [
+     1.412,
+     1.066
+    ],
+    "with M": [
+     1.402,
+     1.071
+    ]
+   }
+  },
+  "reach": {
+   "PATCH": {
+    "px": 2011,
+    "px with a fitted rest y": 2011,
+    "rest y least, median, most": [
+     -0.1197,
+     -0.0649,
+     -0.0059
+    ],
+    "px with w over 0": 279,
+    "px with w at 0.5 or over": 0,
+    "level, red over the copy's by this sum, no M": [
+     0.792,
+     1.442
+    ],
+    "with M": [
+     0.785,
+     1.451
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "px with a fitted rest y": 1527,
+    "rest y least, median, most": [
+     -0.117,
+     -0.0233,
+     -0.0058
+    ],
+    "px with w over 0": 177,
+    "px with w at 0.5 or over": 0,
+    "level, red over the copy's by this sum, no M": [
+     0.998,
+     1.247
+    ],
+    "with M": [
+     0.987,
+     1.257
+    ]
+   }
+  },
+  "X2": {
+   "PATCH": {
+    "px": 2011,
+    "px with a fitted rest y": 2011,
+    "rest y least, median, most": [
+     -0.1197,
+     -0.0649,
+     -0.0059
+    ],
+    "px with w over 0": 279,
+    "px with w at 0.5 or over": 0,
+    "level, red over the copy's by this sum, no M": [
+     0.767,
+     1.332
+    ],
+    "with M": [
+     0.76,
+     1.339
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "px with a fitted rest y": 1527,
+    "rest y least, median, most": [
+     -0.117,
+     -0.0233,
+     -0.0058
+    ],
+    "px with w over 0": 177,
+    "px with w at 0.5 or over": 0,
+    "level, red over the copy's by this sum, no M": [
+     0.972,
+     1.172
+    ],
+    "with M": [
+     0.96,
+     1.18
+    ]
+   }
+  },
+  "X1": {
+   "PATCH": {
+    "px": 2011,
+    "px with a fitted rest y": 2011,
+    "rest y least, median, most": [
+     -0.1197,
+     -0.0649,
+     -0.0059
+    ],
+    "px with w over 0": 279,
+    "px with w at 0.5 or over": 0,
+    "level, red over the copy's by this sum, no M": [
+     0.796,
+     1.25
+    ],
+    "with M": [
+     0.789,
+     1.257
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "px with a fitted rest y": 1527,
+    "rest y least, median, most": [
+     -0.117,
+     -0.0233,
+     -0.0058
+    ],
+    "px with w over 0": 177,
+    "px with w at 0.5 or over": 0,
+    "level, red over the copy's by this sum, no M": [
+     1.005,
+     1.113
+    ],
+    "with M": [
+     0.993,
+     1.121
+    ]
+   }
+  }
+ },
+ "the face's skin px from the seat, film at rest (the fit's)": {
+  "px": 19720,
+  "with rest y from -0.10 to -0.14": 2876,
+  "with rest y under -0.14": 2771,
+  "rest y least, most": [
+   -0.22,
+   0.1652
+  ]
+ }
+}
