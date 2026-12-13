@@ -1,0 +1,66 @@
+#!/bin/bash
+# /tmp/b7417.sh   UNDER THE LEAD'S B7417 (3): ONE start of TWO processes, one at a time, never beside: strip S2.
+# night.first, seed 2, ticks 15675 and each 9th after it to 15792, from the seat, rough, the men built. The scratch
+# 1679c4e3 ALONE (07307998 + the mend's two files): the takes (zz_donnietake, untracked probe, taken out
+# again; bound 50 s) and then the page of 14 (still-strip-pot.mjs, bound 285 s). BOTH inside 270 s: a process's
+# bound is the smaller of its own and what is left of the 270. If a process exits other than 0 the rest do not run.
+# No start under 1,640 MB available or under 2,000 MB free on /; stopped under 1,600 MB available and at its bound;
+# a run cut is NOT REPORTED, not run again. git only before and after a process. No retry.
+cd /home/user/workspace/VR-Poker || exit 9
+P=/home/user/prints
+D=/home/user/stills/b7417
+ALL=270
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+bounded() { # <tag> <raw> <limit s> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3; shift 3
+  local LEFT=$(( ALL - ( $(date +%s) - T_ALL ) ))
+  [ "$LEFT" -lt "$LIMIT" ] && LIMIT=$LEFT
+  local A0=$(av) D0=$(dk) T0 LEAST WHY="" PID X A E
+  { echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"; echo "COMMAND $*"; echo "BOUNDS stopped after $LIMIT s ($LEFT s left of the $ALL); stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /"; echo "START $(now) available $A0 MB (the available column), disk $D0 MB free on /"; } > $RAW
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ]; then echo "NOT STARTED: under a floor" >> $RAW; echo "$TAG NOT STARTED (floor)"; return 3; fi
+  if [ "$LIMIT" -lt 5 ]; then echo "NOT STARTED: the $ALL s are spent" >> $RAW; echo "$TAG NOT STARTED (the $ALL s are spent)"; return 3; fi
+  T0=$(date +%s); LEAST=$A0
+  setsid env "$@" >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    E=$(( $(date +%s) - T0 ))
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s): NOT REPORTED"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  [ -n "$WHY" ] && [ "$X" = 0 ] && X=99
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"; echo "END $(now), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk $(dk) MB free on /"; echo "Headset: UNKNOWN"; } >> $RAW
+  echo "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW | cut -c1-100)"
+  return $X
+}
+T14=15675,15684,15693,15702,15711,15720,15729,15738,15747,15756,15765,15774,15783,15792
+one() { # <commit>
+  local H=$1 S=$(echo $1 | cut -c1-8) X
+  [ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; return 7; }
+  git checkout -q --detach $H || return 8; echo "TREE $(git rev-parse HEAD) at $(now), changes $(git status --short | wc -l)"
+  cp /home/user/probes/zz_donnietake.test.ts tests/zz_donnietake.test.ts
+  bounded "takes on $S" $P/b7417.takes.$S.raw.txt 50 ZZ_TICKS=$T14 ZZ_CUT=15762 ZZ_OUTDIR=$D ZZ_TAG=$S NO_COLOR=1 npx vitest run --project unit tests/zz_donnietake.test.ts; X=$?
+  rm -f tests/zz_donnietake.test.ts
+  echo "PROBE /home/user/probes/zz_donnietake.test.ts sha256 $(sha256sum /home/user/probes/zz_donnietake.test.ts | cut -c1-64); after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)" >> $P/b7417.takes.$S.raw.txt
+  [ "$X" = 0 ] || return $X
+  local TAKES=$(echo $T14 | tr , '\n' | sed "s|^|$D/first.t|; s|\$|.$S.take.json|" | paste -sd,)
+  bounded "page of 14 on $S" $P/b7417.page.$S.raw.txt 285 VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-strip-pot.mjs --takes $TAKES --tier rough --format seatStill --outdir $D --tag s2.$S; X=$?
+  echo "PROBE /home/user/probes/still-strip-pot.mjs sha256 $(sha256sum /home/user/probes/still-strip-pot.mjs | cut -c1-64); after: changes $(git status --short | wc -l), running $(pgrep -fc 'chrome|still-strip')" >> $P/b7417.page.$S.raw.txt
+  return $X
+}
+[ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; exit 7; }
+[ "$(pgrep -fc 'still-file|still-strip|flat-file|chrome|vitest|tsc')" = 0 ] || { echo "NOT STARTED: something runs"; exit 6; }
+LINE=07307998cb2eca1b0b812caa47e09c7a6c1c002a; MEND=1679c4e3fd34e71cf96f8d71d0fc7d403cced40a
+[ "$(git rev-parse $MEND^)" = $LINE ] && [ "$(git diff --name-only $LINE $MEND | wc -l)" = 2 ] || { echo "NOT STARTED: the scratch commit is not the two files over the line"; exit 5; }
+mkdir -p $D
+T_ALL=$(date +%s); echo "ALL START $(now)"
+one $MEND; X=$?
+git checkout -q twentyone/local-fan-fourth
+echo "ALL END $(now), $(( $(date +%s) - T_ALL )) s by the wall for all, last exit $X"
+echo "HOME $(git rev-parse HEAD) on $(git rev-parse --abbrev-ref HEAD) at $(now), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|tsc|chrome|still-strip')"
+echo ALL DONE

@@ -1,0 +1,72 @@
+# B7417 (2) and (3): by file, no start. The kept files only.
+import json,re,math,numpy as np
+D='/home/user/stills/b7369'; P='/home/user/prints'
+T=list(range(15662,15676))
+print('== Sal in the takes of B7369 (the scratch), the world\'s own men slice')
+for t in T:
+    s=json.load(open(f'{D}/first.t{t}.1679c4e3.take.json'))['slices']['men'][0][1]['Sal']
+    print(t,'action',repr(s.get('action')),'since',s.get('actionSince'),'until',s.get('actionUntil'),'handL',[round(v*1000,1) for v in s['handL']],'handR',[round(v*1000,1) for v in s['handR']])
+# the picture's projection, fitted on the rows the page printed (mm -> px)
+rx=re.compile(r'^  STACK (\S+) tick (\d+): drawn at \(([^)]*)\) mm .*\| px \(([^)]*)\)')
+X=[];U=[]
+for l in open(f'{P}/b7369.page.1679c4e3.raw.txt'):
+    m=rx.match(l)
+    if m:
+        X.append([float(v) for v in m.group(3).split(',')]); U.append([float(v) for v in m.group(4).split(',')])
+X=np.array(X);U=np.array(U)
+_,ix=np.unique(np.round(X,2),axis=0,return_index=True); X=X[ix];U=U[ix]
+A=[]
+for (x,y,z),(u,v) in zip(X,U):
+    A.append([x,y,z,1,0,0,0,0,-u*x,-u*y,-u*z,-u]); A.append([0,0,0,0,x,y,z,1,-v*x,-v*y,-v*z,-v])
+A=np.array(A); A=A/np.abs(A).max(axis=0)
+sc=np.abs(np.array([[x,y,z,1,0,0,0,0,-u*x,-u*y,-u*z,-u] for (x,y,z),(u,v) in zip(X,U)]+[[0,0,0,0,x,y,z,1,-v*x,-v*y,-v*z,-v] for (x,y,z),(u,v) in zip(X,U)])).max(axis=0)
+_,_,Vt=np.linalg.svd(A); Pm=(Vt[-1]/sc).reshape(3,4)
+def pr(p):
+    h=Pm@np.array([p[0],p[1],p[2],1.0]); return h[0]/h[2],h[1]/h[2]
+err=max(math.hypot(pr(x)[0]-u[0],pr(x)[1]-u[1]) for x,u in zip(X,U))
+print(f'== projection fitted on {len(X)} places the page printed; its largest miss on them {err:.2f} px')
+rows={}
+for l in open(f'{P}/b7363.1.potcast.1679c4e3.s2.ticks.txt'):
+    c=l.rstrip('\n').split('\t')
+    if not c[0].isdigit(): continue
+    rows.setdefault(c[1],[]).append((int(c[0]),int(c[2]),tuple(float(v) for v in c[4].split(',')),tuple(float(v) for v in c[3].split(','))))
+ends=[]
+for i,rs in rows.items():
+    rs.sort(); ends.append((rs[0][1],i,rs[-1][2]))
+ends.sort()
+px=[pr(e[2]) for e in ends]
+ins=sum(1 for u,v in px if 0<=u<2720 and 0<=v<1530)
+print('== the 34 end places as drawn, in the picture from the seat (2720 x 1530):',ins,'of 34 inside; box px x %.0f to %.0f, y %.0f to %.0f'%(min(u for u,v in px),max(u for u,v in px),min(v for u,v in px),max(v for u,v in px)))
+print('   end places mm: x %.1f to %.1f, y %.1f to %.1f, z %.1f to %.1f'%tuple(f(e[2][k] for e in ends) for k in range(3) for f in (min,max)))
+piles={}
+for n,i,p in ends: piles.setdefault((p[0],p[2]),[]).append((p[1],n))
+print('   piles at the end (x,z): pieces by height (y mm, nth):')
+for k,v in sorted(piles.items()): print('    ',k,sorted(v))
+# for the S2 ticks: pieces off, pieces moving, box of the pieces px
+S2=[15675+9*k for k in range(14)]
+d=lambda a,b: sum((x-y)**2 for x,y in zip(a,b))**.5
+print('== S2 by this file: tick, off their place, moving on that tick, px box of the 34 as drawn')
+for t in S2:
+    off=mov=0; q=[]
+    for i,rs in rows.items():
+        m={r[0]:r for r in rs}; r=m.get(t,rs[-1]); rb=m.get(t-1,rs[-1])
+        if d(r[2],rs[0][2])>0.005: off+=1
+        if d(r[2],rb[2])>0.005: mov+=1
+        q.append(pr(r[2]))
+    print(t,off,mov,'x %.0f to %.0f, y %.0f to %.0f'%(min(u for u,v in q),max(u for u,v in q),min(v for u,v in q),max(v for u,v in q)))
+# (2): the first step and the 6.000 mm steps
+print('== (2) the first step by the form of handsteps.ts: ticks = max(12, ceil(2 way / 50 mm)); first = way (1 - (1 - 1/ticks)^2)')
+worst=0; up=[]; lands={}
+for i,rs in rows.items():
+    steps=[(rs[k][0],rs[k][2],rs[k-1][2]) for k in range(1,len(rs)) if d(rs[k][2],rs[k-1][2])>0.005]
+    slide=[s for s in steps if abs(s[1][0]-s[2][0])>0.005 or abs(s[1][2]-s[2][2])>0.005]
+    rise=[s for s in steps if s not in slide]
+    a=rs[0][2]; b=slide[-1][1]; way=d(a,b); tk=max(12,math.ceil(2*way/50)); first=way*(1-(1-1/tk)**2)
+    got=d(slide[0][1],slide[0][2]); worst=max(worst,abs(got-first))
+    for s in rise: up.append((s[0],i,round(s[1][1]-s[2][1],3)))
+    wl=max((rs[k][0] for k in range(1,len(rs)) if d(rs[k][3],rs[k-1][3])>0.005),default=None); lands[wl]=lands.get(wl,[])+[rs[0][1]]
+print('   largest difference between the form\'s first step and the file\'s, over the 34: %.3f mm'%worst)
+print('   steps as drawn with no change over the felt (straight up or down):',len(up),'; sizes',sorted({u[2] for u in up}),'; pieces with one or more',len({u[1] for u in up}))
+hit=sum(1 for t,i,s in up if t in lands)
+print('   of them on a tick on which another piece comes to rest in the world:',hit,'of',len(up))
+for t,i,s in sorted(up)[-6:]: print('    ',t,i,s,'| the world\'s piece(s) at rest on that tick, nth:',lands.get(t))

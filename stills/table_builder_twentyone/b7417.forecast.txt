@@ -1,0 +1,61 @@
+B7417 (3): FORECAST ADDED, PUSHED BEFORE THE ONE START OF TWO
+The table's second builder, 9:54 PM MT, Dec 12, 2026 (clock read).
+Written before the start; nothing has run. NOT CAST by the
+first table. Headset: UNKNOWN against every number. Nothing is
+called MET; no test of record changes; nothing named, offered
+or laid. To no reader.
+
+GUARD: B7417's "counts" are my ticks. Nothing else differs.
+
+THE START (one, of two processes, one at a time, no retry)
+ bash /tmp/b7417.sh      (the runner: b7417.sh.txt; it is
+ b7369.sh with the tree, the ticks, the bound and the names
+ changed)
+ The scratch 1679c4e3 alone; night.first, seed 2, from the
+ seat, rough, the men built; ticks 15,675 and each 9th after
+ it to 15,792. The takes (zz_donnietake, unchanged, sha256
+ 282b5db8...0145, untracked, taken out again; bound 50 s),
+ then one page of 14 (still-strip-pot.mjs, unchanged since
+ B7369, sha256 ff7cfcaa...0f6d; bound 285 s). Both inside
+ 270 s. If the takes exit other than 0 the page does not run.
+ No start under 1,640 MB on the available column or under
+ 2,000 MB free on /.
+
+WHAT STANDS AS PUSHED (68178aac, b7396.paper.txt)
+ s1. Low 190 s, high 215 s, all of it; bound 270 s.
+ s2. Pieces off their place per picture, of 34:
+     5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 34, 34, 34, 34.
+
+ADDED NOW, by file, no start (the read: b7417_read.py.txt and
+its print b7417.read.raw.txt, beside this paper)
+ s3. THE END PLACE: all 34 end places lie INSIDE the picture
+     from the seat. By a projection fitted on 92 places the
+     page printed in B7369 (its largest miss on them 0.08 px)
+     and the end places of the 7:18 PM night's file: px x 853
+     to 932, y 813 to 987, of 2,720 x 1,530. So in the picture
+     of 15,792 the page's own print puts 34 of 34 middles
+     inside that box to 1 px. Whether a thing stands in front
+     of them there: NOT KNOWN before the start.
+ s4. SAL'S HAND: no hand of Sal's comes to the pieces. In the
+     14 takes of B7369 (15,662 to 15,675) the world's own men
+     slice has Sal's action idle (since 15,248) and his hands
+     at rest at (168.9, 790.0, -550.4) and (-171.1, 790.0,
+     -549.6) mm, the far side of the felt from the end place
+     (z 295 to 348 mm). FORECAST: on all 14 takes of S2 his
+     action reads idle and both hands are at those places to
+     0.1 mm. THE LINE MOST LIKELY TO FALL: nothing I have read
+     says his action stays idle to 15,792. What his body is
+     drawn doing is a look, not in the takes.
+ s5. Pieces that move on the picture's own tick, by the file:
+     5, 8, 6, 7, 7, 6, 6, 7, 9, 9, 5, 3, 0, 0.
+ s6. Each of the 34 pieces' drawn place in the page is the
+     7:18 PM night's to 0.01 mm on each of the 14 ticks.
+ s7. Both processes EXIT 0; the takes 8 to 10 s; the page 180
+     to 200 s; 14 pictures of 2,720 x 1,530 px; free on / less
+     by 85 to 95 MB; least on the available column 5,300 MB or
+     more.
+
+AFTER IT: the count's table by the page's own rows; the cuts
+at drawn size by the box (656, 578) to (1542, 1139) px laid as
+one strip of 14, no label drawn in; the strip pushed with size
+and sha256; the 14 whole pictures kept local, not pushed.

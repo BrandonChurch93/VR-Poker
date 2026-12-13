@@ -1,0 +1,78 @@
+== Sal in the takes of B7369 (the scratch), the world's own men slice
+15662 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15663 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15664 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15665 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15666 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15667 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15668 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15669 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15670 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15671 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15672 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15673 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15674 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+15675 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+== projection fitted on 92 places the page printed; its largest miss on them 0.08 px
+== the 34 end places as drawn, in the picture from the seat (2720 x 1530): 34 of 34 inside; box px x 853 to 932, y 813 to 987
+   end places mm: x -322.9 to -266.9, y 755.0 to 857.0, z 295.0 to 347.9
+   piles at the end (x,z): pieces by height (y mm, nth):
+     (-322.92, 295.32) [(851.0, 27)]
+     (-322.8, 301.19) [(761.0, 2)]
+     (-322.32, 295.53) [(773.0, 4)]
+     (-321.58, 296.12) [(833.0, 24)]
+     (-321.55, 295.98) [(815.0, 15)]
+     (-321.43, 297.05) [(797.0, 9)]
+     (-321.01, 295.45) [(839.0, 25)]
+     (-320.64, 295.0) [(857.0, 28)]
+     (-320.21, 296.32) [(803.0, 11)]
+     (-319.3, 301.86) [(767.0, 3)]
+     (-319.04, 297.36) [(779.0, 6)]
+     (-318.24, 296.37) [(821.0, 21)]
+     (-317.84, 295.72) [(809.0, 13)]
+     (-317.48, 295.62) [(845.0, 26)]
+     (-317.16, 301.22) [(785.0, 7)]
+     (-316.63, 301.91) [(827.0, 23)]
+     (-316.27, 295.88) [(791.0, 8)]
+     (-316.04, 297.47) [(755.0, 1)]
+     (-273.79, 347.03) [(779.0, 12)]
+     (-273.48, 345.67) [(767.0, 5)]
+     (-273.2, 344.27) [(845.0, 32)]
+     (-273.17, 344.73) [(797.0, 17)]
+     (-272.97, 347.37) [(803.0, 18)]
+     (-272.92, 345.66) [(815.0, 20)]
+     (-272.04, 343.34) [(809.0, 19)]
+     (-271.78, 342.32) [(839.0, 31)]
+     (-271.76, 341.44) [(773.0, 10)]
+     (-271.21, 341.58) [(791.0, 16)]
+     (-270.91, 343.06) [(833.0, 30)]
+     (-270.27, 347.86) [(761.0, 0)]
+     (-268.13, 342.48) [(827.0, 29)]
+     (-267.99, 340.55) [(851.0, 33)]
+     (-267.6, 343.23) [(785.0, 14)]
+     (-266.92, 344.73) [(821.0, 22)]
+== S2 by this file: tick, off their place, moving on that tick, px box of the 34 as drawn
+15675 5 5 x 1038 to 1462, y 670 to 879
+15684 8 8 x 893 to 1462, y 678 to 983
+15693 11 6 x 880 to 1462, y 679 to 987
+15702 14 7 x 878 to 1459, y 679 to 987
+15711 17 7 x 877 to 1451, y 690 to 987
+15720 20 6 x 871 to 1431, y 698 to 987
+15729 23 6 x 868 to 1412, y 698 to 987
+15738 26 7 x 866 to 1398, y 712 to 987
+15747 29 9 x 866 to 1398, y 730 to 987
+15756 32 9 x 862 to 1372, y 750 to 987
+15765 34 5 x 857 to 1227, y 801 to 987
+15774 34 3 x 853 to 970, y 813 to 987
+15783 34 0 x 853 to 932, y 813 to 987
+15792 34 0 x 853 to 932, y 813 to 987
+== (2) the first step by the form of handsteps.ts: ticks = max(12, ceil(2 way / 50 mm)); first = way (1 - (1 - 1/ticks)^2)
+   largest difference between the form's first step and the file's, over the 34: 2.516 mm
+   steps as drawn with no change over the felt (straight up or down): 61 ; sizes [6.0] ; pieces with one or more 29
+   of them on a tick on which another piece comes to rest in the world: 61 of 61
+     15782 stack.Donnie.12 6.0 | the world's piece(s) at rest on that tick, nth: [30]
+     15782 stack.Donnie.14 6.0 | the world's piece(s) at rest on that tick, nth: [30]
+     15782 stack.You.12 6.0 | the world's piece(s) at rest on that tick, nth: [30]
+     15785 stack.Donnie.12 6.0 | the world's piece(s) at rest on that tick, nth: [31]
+     15785 stack.You.12 6.0 | the world's piece(s) at rest on that tick, nth: [31]
+     15788 stack.Donnie.12 6.0 | the world's piece(s) at rest on that tick, nth: [32]
