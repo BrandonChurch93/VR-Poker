@@ -19098,3 +19098,50 @@ X1 stays the lead's base on paper, typed by no one. Nothing is
 chosen, offered, laid, landed or placed. The copy was not
 opened. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7729 7: two tests under X2, written 10:33 AM MT Dec 13: item 339
+Item 339 (B7729 5 to 7): X2 BY SUM, AND THE TWO TESTS UNDER
+IT: ONE START, NO RETRY. Papers
+B7729_5_X2_BY_SUM_FORECASTS_HUE_AND_THE_RUNNER.md (5226914f3,
+with the sum's reads, the preload and the runner, pushed
+before the start; the sum's tool at 09eba63d2 before it was
+run) and B7729_7_THE_TWO_TESTS_UNDER_X2.md (5dbdb530c). X2:
+the reach 5.0 at l.890 with the grade 1.728, 2.519, 2.316 at
+l.158 (red X1's; green and blue 0.801 of the way back to the
+page's). Handed to the readers of lights.ts by a preload; the
+file's sha256 the same after; the home tree's status 0 lines;
+nothing typed.
+MISSES, first: X2's rule is mine and other grades between the
+two were not searched. Rough upper teeth over chin stands AT
+0.965: 0.005 over the test's limit, nothing over the 0.965
+asked. X2 dims his skin (his cheek's level 0.965 of the copy's
+by sum; X1 1.005). ON HIS CHEEK THE PAGE AS IT STANDS IS LESS
+RED AGAINST THE COPY (red over green over the copy's 1.066)
+THAN ANY TRIAL WITH THE REACH AT 5.0 (the reach alone 1.247,
+X2 1.173 by sum, X1 1.113); no paper of mine had said so. The
+hue is film at rest alone. The forehead test as the page
+stands is still UNKNOWN. An older X2 of B7678 is another
+trial.
+MEASURED under X2 by the tests' own prints. Forehead test:
+rough R>=240 0.00%, mf/fh 0.976, ck/fh 0.949; film 0.00%,
+0.969, 0.945; PASS, PASS (limits 2.0%, 0.80, 0.65). Mouth-tone
+test, limit 0.96: rough upper 0.965, rough lower 1.014, film
+upper 0.993, film lower 1.045; 4 of 4 PASS; the chin's picture
+lum 233.8. 134 s; exit 0; least memory 2,139 MB; reads handed
+X2 2, not replaced 0. F28 to F32 and F34 STOOD; F33 (patch
+over cheek under X2) and F35 to F37 (the reach alone) NOT
+JUDGED.
+HUE, film at rest, kept stills and the sum (CHEEK then PATCH,
+red over green over the copy's): the page 1.066, 2.062; the
+reach alone 1.247, 1.442; X2 by sum 1.173, 1.330; X1 1.113,
+1.250. Step to the copy in Lab: 9.2, 29.9; 12.0, 15.2; 9.7,
+12.8; 8.2, 10.8. Patch over cheek 0.242, 0.708, 0.709 by sum,
+0.707. The sum's check on X1 lands within 0.002 in red.
+A SHEET of the reach alone and X2 beside the copy would take
+seven launches, 422.1 s by kept times (and a tenth 464.3 s),
+least memory about 2,174 MB by kept starts, and one read of
+the copy: NOT granted, not run.
+X2 is a trial by sum on paper. Nothing is chosen, typed,
+offered, laid, landed or placed. The copy was not opened. No
+bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

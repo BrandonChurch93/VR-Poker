@@ -7908,3 +7908,11 @@ Not granted: a retry or a second start; a third test or a still; any file change
 Nothing named, offered or laid. No bar MET.
 Mail by 10:58 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7729 7: the two tests under X2, 10:33 AM MT Dec 13 (B7729; item 339)
+
+The words are in B6356 item 339. The ONE start of B7729 6 is
+run: 134 s, exit 0, least memory 2,139 MB, no retry. X2 by sum is
+the reach 5.0 with the grade 1.728, 2.519, 2.316. Under it both
+tests pass on both tiers; rough upper teeth over chin 0.965.
+Papers 5226914f3 and 5dbdb530c.
