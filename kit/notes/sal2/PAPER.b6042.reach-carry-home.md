@@ -7967,6 +7967,106 @@ KEPT: /dev/shm/b7422 (the scratch file, run12.sh, t.smooth13.log, rows.smooth13.
 B1 NOT MET; no film still; nothing called MET. Nothing named, offered or laid. No line under src, no test of record
 changed, no page, no draw.
 
+## 115. B7427: the gap by axis from the kept prints; what turns Sal's head on the page's way, by file; ONE start on paper (zero starts) (10:14 PM MT, Dec 12, 2026)
+
+Zero starts: two python reads of kept prints (said first at b14818ce and 75d94a82; each under 1 s of 60) and reading by
+file on 164a8e49 (git show into /dev/shm/b7427/f; the tree at rest on ff16c96a). No page, no draw, no test run, no line
+under src, no test of record changed. Root 2,096 MB, memory 6,503 MB.
+
+MISSES AND SLIPS FIRST
+(a) G3 FELL: the page's head pitch against the chest spans 9.77 deg over the 13 (I forecast under 8); the unit's 20.78 (I
+    wrote "over 25").
+(b) G4 FELL by its own word: lookAt changes Donnie to pot on 92380, the count where the gap's run turns (0.00 on pitch).
+    The line is D2.r02 on all 13. I do not say the look carries the gap: see the reckoning below.
+(c) G5 FELL: the page's head stands at -2.00 deg against the room on 2 of the 13 (92372, 92376), not on 10 or more.
+(d) SLIP OF MINE, six rulings old: every unit read of mine of this laugh (sections 104 to 114) joined Sal by
+    joinFromDisk, whose rows come from public/faces/<row>.json alone. I never asked what else the page lays on a row.
+(e) The lead's "page's print of 9:45 PM": by my paper the page's print is 7:38 PM (B7373, draw5.mjs); 9:45 PM is the
+    unit start of B7413. My paper stands.
+G1 HELD (both prints hold world quaternions of head, neck, chest on all 13). G2 HELD. G6 HELD (unit at -2.00 on 0 of 13).
+
+(1) BY AXIS (MEASURED: python3 cmp.b7427.py and cmp2.b7427.py; prints beside this paper)
+Pitch carries it: of 29.19 (92404) pitch is 29.16, yaw -1.24, roll 0.21; of 26.65 (92368) pitch 26.63, yaw -0.90,
+roll 0.17. Yaw is within 1.24 deg and roll within 0.21 on all 13.
+Head's pitch against the ROOM, deg (positive is DOWN): count | page | unit, face smooth | gap on pitch
+ 92368 |  -1.64 | 25.00 | 26.63        92384 |  -7.14 | -2.14 |  5.00
+ 92372 |  -2.00 | 14.00 | 16.00        92388 |  -9.99 |  4.26 | 14.32
+ 92376 |  -2.00 |  3.00 |  5.00        92392 | -15.24 |  1.61 | 16.83
+ 92380 |  -4.21 | -4.22 |  0.00 (cut)  92396 | -17.16 |  3.49 | 20.69
+ 92381 |  -4.22 | -3.86 |  0.36        92400 | -18.41 |  6.47 | 24.89
+ 92382 |  -4.22 | -2.84 |  1.38        92404 | -19.11 | 10.04 | 29.16
+ 92383 |  -4.22 | -1.27 |  2.95
+STATE the page's print names: action laugh on 92368 to 92376, call with cut true (cutOf laugh, since 92364) from 92380;
+lookAt Donnie (since 92356) then pot (since 92380); line and face's line D2.r02, since 92353 until 92457, on all 13;
+homing, startled, player moved: none. Who else speaks: NOT CARRIED (the print holds Sal's own state alone).
+The gap goes with the laugh and its cut: it falls 11.00 a step to 0.00 on the cut's count and rises after; before the
+cut the page's head stands at -2.00, the number src/faces/live.ts 401 names as Sal's cap in a laugh.
+
+(2) BY FILE, the page's way from the puppet's pose to the draw (164a8e49; names and lines; nothing changed)
+ 1. the body's performance writes every bone, neck and head too (man.ts 5 to 6): READ at the header. Unit: runs it;
+    fed by world.men.Sal, the seed, the count.
+ 2. man.ts 1922, a 0.004 rad turn laid on the head bone: NOT READ past the line.
+ 3. the lean of a serve and of a take-off (man.ts 1975 to 1980): NOT READ past the lines. Unit: the same code.
+ 4. the laugh overlay on the body (man.ts 2605 to 2640; src/scenes/men/laughover.ts): READ (sections 104 to 106).
+    Unit: runs it; chest the same to 0.0001 deg.
+ 5. faceAt (src/faces/face.ts 168 to 307) makes face.head:
+    a. the look, lookAtTick (src/faces/live.ts 580 to 708): READ by name and lines. Unit: runs it; fed by the world's
+       state of Sal, the seed, the count and his own seat (eyes, the head bone's facing).
+    b. addsAt (live.ts 1096 to 1224): the listening's yaw; the laugh's shake on pitch, 3.5 deg times the sound's shake
+       (1139), only when the row has a SOUND (face.ts 169: performance.sound) and world.talk.speaking holds his row.
+       READ. PAGE: the loader lays the sound on the row (src/faces/store.ts 262 to 281: for a row with no words or
+       ".r" in its name, from the audio manifest and the piece's sidecar; here public/audio/<set>/voice/D2.r02.json,
+       which holds bursts and level30; the two sets' files are one, sha256 9d4fc6273fcd...). UNIT: fed NOTHING:
+       joinFromDisk's rows are lineOnDisk (src/scenes/sal/built/testing.ts 52 to 55), public/faces/D2.r02.json
+       alone, whose "sound" is null (MEASURED: git show 164a8e49:public/faces/D2.r02.json).
+    c. the line's nods and lifts (face.ts 226 to 235): READ; D2.r02's five accents are all "beat", neither. Same.
+    d. the cap on the whole downward pitch (face.ts 237 to 262; laughCapAt 32 to 60; live.ts 393 to 420): eased from
+       30.0 to -2.0 deg over 16 counts from the window's start: the action's since, or, WITH A SOUND, the speaking
+       row's start if earlier. READ. PAGE: with the sound. UNIT: without.
+ 6. with the face smooth only: head and neck held on the body's whole step, and the look's scaling (man.ts 2167 to
+    2269): READ at 2167, 2193 to 2200, 2262 to 2269; the rest NOT READ. Unit (B7422): runs it.
+ 7. applyBody (src/faces/body.ts 100 to 113): the head by face.head, the neck by neckShare of it (the 0.39 to 0.40
+    MEASURED in section 114). READ. Unit: runs it.
+ 8. after applyBody (man.ts 2310 to 2460: shoulders, breath, the eyes' second aim, applyFace again): NOT READ for
+    the head. 9. the page's own stage after the drawer (src/capture/api.ts): NOT READ past section 113's lines.
+
+WHAT (1) AND (2) POINT AT: ONE, the row's laugh sound, laid on the page and not in my unit. RECKONED, not read:
+the cap's ease by file (smoothstep, 30.0 to -2.0, 16 counts) begun on 92364 (the action's since) gives 25.00, 14.00,
+3.00 on 92368, 92372, 92376: the unit's own MEASURED 25.00, 14.00, 3.00. Begun on 92353 (the row's since in the
+page's print) it gives -1.64, -2.00, -2.00: the page's own MEASURED -1.64, -2.00, -2.00. After the cut the gap is
+NOT RECKONED (the page's head rises to -19.11, the unit's falls to 10.04): NOT READ. Whether the unit's world holds
+his row in talk.speaking and from which count: UNKNOWN (the unit's print does not carry it).
+IF IT HOLDS, what it touches (not claimed now): every unit number of mine on this laugh was read with no sound on the
+row: the 17.06 and 8.14, the 13.11, the tables of sections 112 to 114, the pins of B7326, way A's three bars. And
+every test that seats Sal by joinFromDisk and does not lay a sound itself reads a laugh with no sound; whether the
+four files of 0.30 rad lay one: NOT READ (git grep finds readLaughSound in none of the four).
+
+(3) BY PAPER, THE ONE START I WOULD NAME (not granted, not started)
+The unit read of B7422 again (way A, 164a8e49; the face smooth; laid on the page's 13 counts alone), with ONE change
+in the scratch file and none under src: each row's performance takes its sound as the page's loader gives it
+(readLaughSound of the sidecar on disk named by public/audio/manifest.json). In no tree; one process.
+It prints: head, neck, chest against the page on each count; whether the row has a sound; whether the unit's
+world.talk.speaking holds Sal's row on each count, and its start.
+Forecast: on the three counts before the cut, 3 of 3 within 0.05 deg (about 3 in 4). All 13 within 0.05: about 1 in 3.
+What makes it fall: the unit's world does not hold his row in talk.speaking or holds it from another count; or a
+second feed parts them after the cut (not reckoned). Seconds: low 26, high 40; bound 50.
+
+(5) MY PICTURES OF THIS CUT, by my own record (READ: the run scripts and draw files kept)
+ - the strip of a6f3a7a2 (B7312; /dev/shm/b7312, draw3.mjs, run4.sh): drawn by the PAGE (rough, capture, the seat's
+   eye), a6f3a7a2 beside 0743e0b4's man.ts. How many steps it shows: NOT READ now.
+ - the strip of eleven steps 92388 to 92428 (B7361, section 108; draw4.mjs, run8.sh): the PAGE; as it stood above,
+   way A below. On my paper the eleven-step strip is this one, of way A, not of a6f3a7a2.
+ - the strip of three counts 92376, 92380, 92384 (B7370, section 109): the PAGE's kept stills of B7361, cut by python.
+ - the sheet of ten steps four counts apart and the clip at a quarter rate (B7375, section 110; draw5.mjs): the PAGE's
+   stills of B7373; the clip holds each step four counts (it is not the page's motion between steps).
+ None of the four was drawn by a unit. The NUMBERS beside them were of two kinds: bone turns from the pages' own
+ prints (12.91 and 4.76; the 0.40, 0.15, 0.14) are the page's; the 17.06 and 8.14 and all of sections 112 to 114 are
+ the unit's. The page is the rough tier in capture: not the film, not the headset.
+
+KEPT: /dev/shm/b7427 (WORDS, cmp.b7427.py, cmp2.b7427.py, their prints, f/ with ten files of 164a8e49 read) and all
+before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed; B1 NOT MET; nothing called
+MET. Nothing named, offered or laid; no word to another builder; the faces' files read, none changed.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8318,3 +8418,5 @@ ADDED with section 112 (B7389): a unit read on every count (57 s, exits 0 0). In
 ADDED with section 113 (B7413): the parting unit read (29 s, exit 0): laid on the page's 13 counts alone the unit's head is the every-count unit's to 0.0070 deg and is over 0.05 deg from the page on 12 of 13 counts: it is NOT the counts laid. By file the game, the page and the film lay Sal's face smooth (built/index.ts 46, 96; setStepped has no caller); my unit reads laid it in steps (testing.ts 57, man.ts 2738). Whether that is the whole gap: NOT READ. My "nearer the unit's" falls. Nothing called MET.
 
 ADDED with section 114 (B7422): the unit read with the face smooth on the page's 13 counts (28 s, exit 0): 0 of 13 within 0.05 deg of the page (29.19 deg at the most); on the puppet's steps the smooth face gives the same head as the face in steps (0.0070 deg), on the counts between it does not (0.36, 1.02, 1.58 deg a count). The gap to the page is not the counts laid and not the smooth face; no cause named; NOT READ. 68 of 73 test files that seat Sal never name stepped: false. Nothing called MET.
+
+ADDED with section 115 (B7427): zero starts. From the kept prints the gap between the page's head and the unit's is on pitch (29.16 of 29.19 deg); before the cut the page's head stands at -2.00 deg against the room where the unit's stands at 25.00, 14.00, 3.00. By file the page's loader lays the laugh's sound on the row (src/faces/store.ts 262 to 281) and joinFromDisk does not; RECKONED, the cap's ease begun at the row's start gives the page's three numbers and begun at the action's since the unit's three. After the cut NOT READ. One start named on paper, not granted. All four pictures of the cut were the page's. Nothing called MET.
