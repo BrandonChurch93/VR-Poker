@@ -393,3 +393,14 @@ ROUND 12, named at 10:14:57 AM MT before any of it is made
  12b. ls of /home/user/stills/b7720 (names with KEY left out) and
       sha256sum of the pictures there (*.png).
  12c. sha256sum and wc -l of my own paper once written.
+
+ROUND 12 as read, written at 10:15:18 AM MT
+ 12a: 6 lines of the tenth print hold the word card. FORECAST 0:
+  FELL. What the 6 lines do is not yet read.
+ 12b: /home/user/stills/b7720 holds 10 pictures and 4 take files; the
+  sha256 of each picture goes in the paper.
+ROUND 13, named at 10:15:18 AM MT before it is made
+ 13a. grep -n -i 'card' /home/user/probes/zz_potcast.print10.test.ts
+      cut to 220 letters (the 6 lines themselves). FORECAST: none of
+      them writes a column of a row of the land, cross or crossland
+      prints; no card's place is asked against a stack's outline.
