@@ -2011,3 +2011,12 @@ All other forecast parts INSIDE. Both burn the cheek: readings, not mends.
 Paper 793114c4d; item 317 96c9a353e. Before: memory 5,078 MB, root 2,125. Root free 2124 MB. Guard: nothing differs. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 3:16 AM MT Dec 13, high priority, delivered; the words above, 142 by wc -w.
+
+## Mail on B7610, words committed before sending, 3:50 AM MT Dec 13 (147 words by wc -w)
+
+B7610 answered, the second builder, 3:50 AM MT Dec 13. MISSES FIRST: by my reckoning his line at 0.20 clips 803 cheek px (760 by my other rule), OVER 719; at 0.15, 694. A reckoning, not a measure. now.lamp NOT READ.
+(iv) YES by file: one expression takes both places; line 1511 after it equals his line 51 byte for byte. Not proven: the served string.
+(i) PATCH: level 0.170 to 0.230; H 2.85 to 3.25; 1.59 to 1.81 times P3's; 0 clipped. CHEEK: 0.62 to 0.69; 1.75 to 1.87; 0.96 to 1.03; clipped 720 to 900.
+(ii) 108 to 125 s, bound 156; memory before 4,900 MB; least 2,150 to 2,400.
+(iii) Stop under 1,600 MB, memory or root.
+Paper c707ae237; item 318 e58c5b6da. Root free 2121 MB. Guard: his band differs from my reckoning. No bar MET. By pgrep nothing runs. I stop until ruled.
