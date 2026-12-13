@@ -8292,3 +8292,60 @@ reasoning from one look, not a reading.
 Papers at 3a85f23c3, 9fa1d1d07, abcf3bd70. The blotch is in the head's own
 paint; my CHEEK box sits ABOVE it (my miss in B7753_4 and its
 mail). No start stands granted.
+
+## End of turn, 11:48 AM MT Dec 13 (B7753 and B7756 answered; I stop until ruled)
+
+By pgrep 0 run. Root free 2032 MB; memory available 4955 MB; /dev/shm
+used 2214 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines,
+diff 0 bytes.
+B7756's papers: the reads and the rule at f6d67c2fa (before any
+read); tool b7756.paint.py at 5e20e6d9b (before it ran; output
+b7756_paint.reads.json); B7756_1 (the blotch is in the paint) at
+3a85f23c3; B7756_2 (washed out at rest) at 9fa1d1d07; B7756_3 (the
+neck under the chin) at abcf3bd70. Item 344 at b8d5e6213. Mail's
+words at de503f768 (149 by wc -w), sent high priority, delivered, no
+attachment. B7753's hashes stand in the note above this one.
+NO start stands granted (B7753's ONE is SPENT). NO read of the copy
+stands granted; the copy was NOT opened. No test was run. Nothing
+typed; no file changed under src, config, tests or the heads of
+record. Nothing chosen or named. Strength 0.14, the reach 0.05 and
+the grade 1.92, 2.48, 2.28 stand in the files.
+THE FINDINGS TO CARRY: (a) the pink blotch on his cheek is in the
+head's own paint (the picture inside donnie-head.film.glb): no
+grade takes it, since the grade's mask is 1 on blotch and skin
+alike. (b) My CHEEK box sits on the cheekbone ABOVE the blotch
+(median rest y -0.023 against the blotch's -0.049): every "cheek's
+red" in my papers is of the cheekbone and the blotch's rim. A box
+on the blotch itself is still to be made. (c) /dev/shm/s1/b7756/
+look.jpg (not pushed) sets the paint's red over green beside the
+still.
+OWED, by no grant: the list of B7756 holds three; I hold more that
+are not written: the red's rise at the laugh (tone on a darker
+cheek; no mend on the head counted), that no test of record guards
+the cheek's red or looks under the chin, and that he dims at the
+laugh (named in B7756_2, no mend named for it). F46, F35 and F36
+NOT JUDGED. The forehead test is UNKNOWN under every mend listed.
+Misses in the papers and not in the mail: the paint's red over
+green goes with the still's only weakly (r 0.319); on the page's
+still at rest the picture is reddest under PATCH (1.768), not under
+CHEEK (1.353, where it clips); the points' colour is not laid on
+the px; the cap's number in B7756_1 is NOT RECKONED; the 13 and the
+4 lines are counted by the pattern of blocks that stand, not from
+lines written; the multiplier at full weight overshoots the carried
+OUT by sum; the neck's box is NOT HELD.
+Misses in no paper until this line: (1) the rule's 1.068 was read
+under a box that I then found lies mostly off the blotch, so "IN
+THE PAINT" rests more on my look at the paint beside the still than
+on that number; the blotch's heart against his other skin is NOT
+RECKONED. (2) The tool's skin px take in the lips (the mouth's keep
+is left out), and the reddest tenth takes in the lips: the box
+written in B7756_1 for a mend (rest x from 0.004) is therefore too
+wide; a box of the blotch alone is NOT RECKONED. (3) Only film's
+paint was read, and only the cheek turned to the seat; rough's
+paint and his other cheek are NOT READ. (4) I held the numbers
+before I looked, so "by my look first" orders the list but was not
+a look made blind to them. (5) The way v runs was taken on r 0.502
+against 0.049: fair, not strong. (6) B7756_3's "at the laugh the
+same" is a weaker look than at rest. (7) The mail's "dims a third"
+is the page's level 1.412 to 0.937, on the cheekbone, by hand.
+(8) The mail gives 11:48 AM, the minute its words were made.
