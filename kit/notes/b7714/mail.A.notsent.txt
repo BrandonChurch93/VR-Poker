@@ -1,0 +1,27 @@
+DISK 1,892 MB free on / (MEASURED, df -m /). Clock @@@@@@@@@@ MT.
+ASKED (B7714 6): for (A), a hand carries a top up's stacks: (i) the lines in money.ts; (ii) each row of record it turns red by its own words.
+FOUND: two lines in money.ts (l.118 the point, l.125 the count each leaves on); no row found that pins either; one row red if the men's giver answers for a top up.
+PAPER: agent/blender-table-trial-payhold0743 a46702e22b715da43ac8d439daaa0389373d6d11, kit/notes/b7714/PAGE.A.md. FORECAST by file on 07307998; nothing typed, nothing run for it.
+GUARD: nothing in B7714 differs from my paper.
+
+WHAT STANDS: index.ts l.121-122 calls bringStacks (money.ts l.116-130). l.118 asks holdPointOf(from) (cards.ts l.546; layout.ts l.399: 0.36 m from the seat, 0.2 m over the felt). l.119-127 make every stack on one tick at that one point. l.125 starts each way after 1 + 4 n ticks, waitsWith "man"; a waiting stack stays where it was made (cards.ts l.166). Nothing moves a waiting stack with a hand.
+(i) LINES:
+- l.118, the point: (a) a point of the top up's own for each man at a pose of his clip: one line, and one constant beside MAN_HOLD (layout.ts l.399); the number is the men's to give. Or (b) the hand's own place: money.ts has no reader of it; the men's giver answers null for a top up today.
+- l.125, the count each leaves on: the first must not leave before the hand is at the point; the touch's count is the men's number. One line.
+- l.124 unchanged in form.
+- NOT in money.ts, and needed if the hand MOVES while they wait: a waiting stack's place is not stepped; that is draw.ts l.1,961 (D) or the things step (index.ts l.351). With (a) and a hand still at the pose, not needed; whether the clip holds still: UNKNOWN.
+- holdPointOf itself is not a line for A: it is also the fan's hold and a card's way back (queries.ts l.923).
+(ii) ROWS, for (a):
+- None found that pins a top up's point or its 1 + 4 n, by one grep in tests/table.*, tests/men.* and tests/scene.sal.handsteps (18 lines in 8 files).
+- table.cards l.446, table.hands l.78, l.219, men.test l.247 read holdPointOf itself: not changed, not red.
+- scene.sal.handsteps l.186 (Sal's top_up: 0 noSteps, 0 leftEarly, 0 over60): bringStacks is one function for every seat; if the lines change for Sal too: UNKNOWN; for Vince and Donnie alone: not touched.
+- scene.sal.money-top-landing l.48-50 lays its own numbers (T0 + 4 i, 30 ticks): not red; its title names seed 1987's top up, whose counts would then differ.
+- For (b) by the men's giver: tests/men.reach.test.ts l.218, toBeNull() for a top_up: RED by its words.
+- Rows that keep a night's own numbers: not searched, UNKNOWN; a changed count at l.125 moves every later tick of a night where a man tops up.
+
+THE START OF H stands as mailed 9:54:54 AM (paper 0acffb43): slideback l.449 red as forecast, l.118 red not forecast; 44 of 45 not red. Scratch tree 135994577fd929f61d2dcb374ff86ceed16774d0 not moved.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE 1. agent/blender-table 9b6eac12 not moved. 2. Twelve scratch trees; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat 686b32b89a2eaeec75c0ae20fe5e5621e34d8376 9:55:17 AM, the loop's; next by 10:10:17. The 86f0170e I read on the beat branch at 9:54 AM: UNKNOWN what it was, not fetched. 5. No test of record changed, no build, no second start, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: a46702e2, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+Next: I stand on your word.

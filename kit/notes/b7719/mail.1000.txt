@@ -1,0 +1,19 @@
+DISK 1,891 MB free on / (MEASURED, df -m /). Clock @@@@@@@@@@ MT.
+ASKED (B7719 6, 7): the stack in the card at slideback l.118; (A)'s lines in money.ts and its red rows.
+FOUND: the pair of l.118 is the row's own START lay (my sum 25.71 mm, the print 25.71 mm); no line of H acts on a card. (A): two lines in money.ts; no row found that pins either.
+PAPER: agent/blender-table-trial-payhold0743 24a16a24e0253a1fc2231724e1ef3e752fa7f956: kit/notes/b7719/PAGE.card.md, kit/notes/b7714/PAGE.A.md. Nothing typed, no start.
+GUARD: B7719 differs from my paper in nothing.
+
+6 (i) The row lays the pair itself: slideback l.431 stack.Donnie.14 on the felt; l.441-442 card.11 by layAt "with its edge over a pile's", on the felt (l.450). They share 0.3 mm of height. RECKONED outside the tree (python, the file's overlapOf rule, sizes of kinds.ts l.37, l.39): the card at its START lay lies in stack.Donnie.14 by 25.71 mm. On 07307998 the same pair is there at the row's start by the same sum; at its END there, not red: STATED (test of record), no kept run of mine before today. Does it come with H: by file no; the print fits the row throwing at l.449, the card never asked back, and the afterEach reading the start lay. FORECAST, not proven by a run.
+H's places: l.603 and l.668 as they were act only where both are pot stacks, never on a card. FAR 0.13 to 0.15 widens five reaches: a card's answer is unchanged (its corner is 54.7 mm out); whether a sleeper wakes that today sleeps on: UNKNOWN. H asks nothing new of a card under a lander.
+6 (ii) After l.449 the row asks (each line on the page): l.450, l.452 the card on the felt, its edge over stack.Sal.14's; l.456-461 a slide back that does not arrive, stopped by a stack of the pile; l.471-477 it comes to lie asleep, never over 0.01 mm, where the call said; l.483, l.485 no stack moved; l.488 card set by hand; l.491-500 it stays on the felt, a second slide stopped by "stack.Sal.14". Under H Sal.14 lies at 18 to 24 mm: which go red UNKNOWN.
+6 (iii) In part: that the pair is the start lay, yes, RECKONED. Whether the later lines run clean under H needs a start. ASKED, NOT GRANTED: tree 13599457; ONE untracked throwaway tests/zz_h_slideback.test.ts, a copy of the file with l.449's toEqual alone turned into a print, sha256 named before, taken out after, test of record not changed; ONE start, ONE process (one vitest, one worker), the one row by -t; file 2.611 s today; bound 60 s.
+6 (iv) H changes no flat place: by forecast it makes no stack-in-card pair. A night's count for playing cards: UNKNOWN. For the ranking and house card: potfree l.114, l.124 and rideover l.570 hold none: STATED, not run today. From the seat: whether it shows: UNKNOWN, no picture.
+
+7 (A), money.ts: l.118 the point (a top up's own point per man at a pose, one constant beside MAN_HOLD, layout.ts l.399, the number the men's; or the hand's place, which money.ts cannot read); l.125 the count each leaves on (1 + 4 n today; the touch's count is the men's). If the hand MOVES while they wait: draw.ts l.1,961 or index.ts l.351, not money.ts.
+Rows: none found pinning the point or 1 + 4 n, by one grep (18 lines in 8 files). scene.sal.handsteps l.186 (Sal's top_up): UNKNOWN if the lines change for Sal too. If the men's giver answers for a top_up: tests/men.reach.test.ts l.218 toBeNull() RED by its words.
+
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE 1. agent/blender-table 9b6eac12 not moved. 2. Twelve scratch trees; 13599457 not moved; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat 686b32b89a2eaeec75c0ae20fe5e5621e34d8376 9:55:17 AM, the loop's; next by 10:10:17. 5. No test of record changed, no build, no second start, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 24a16a24, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
