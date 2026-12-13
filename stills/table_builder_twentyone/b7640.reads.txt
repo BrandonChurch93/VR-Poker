@@ -1,0 +1,13 @@
+B7640: THE READS, each named here before it is made.
+The second table builder. ONE start granted (B7640 (5)).
+NOT CAST by the first table.
+ROUND 1, written 4:58:23 AM MT, all of my own files:
+ /home/user/probes/zz_potcast.print2.test.ts whole (my probe);
+ the names of /tmp/*.sh and of /home/user/probes/* (no KEY
+ name); /tmp/b7622.sh whole (my runner of the last start);
+ the lines of b7474.run.txt or b7494.run.txt in
+ /home/user/prints that hold seconds or memory (seed 2).
+ By git alone: git diff --numstat cea4e0a2 07307998 --
+ src/scenes/table/cards.ts src/scenes/table/things.ts
+ src/scenes/table/onmove.ts (B7640 (7)); the same between
+ cea4e0a2 and 1679c4e3.
