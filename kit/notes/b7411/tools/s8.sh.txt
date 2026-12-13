@@ -1,0 +1,15 @@
+#!/bin/bash
+# /dev/shm/b7411/s8.sh: B7411 (6), the ONE start: eight processes one after another, nothing beside: on each of the two trees a take of seed 14 (ticks 6,040 and
+# 11,728), a take of seed 19 (tick 13,828), a draw of seed 14's two takes in one page, a draw of seed 19's take in one page. It ends at the first part that does not exit 0.
+D=/dev/shm/b7411; cd /home/user/wt || exit 9
+I14=card.10,card.13,card.19,card.39,card.48,card.3,card.25,card.28,card.40,card.44; I19=card.7,card.17,card.22,card.36,card.45
+S=$(date +%s.%N); echo "START $(TZ=America/Denver date '+%-I:%M:%S %p')" > $D/s8.out.txt
+for R in 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e; do
+  H=${R:0:8}
+  git checkout -q --detach $R </dev/null || { echo "checkout $H failed" >> $D/s8.out.txt; break; }
+  bash $D/t5.sh $R 13 14 6040,11728 $I14; x=$?; echo "take seed 14 on $H: $(grep -E '^exit|NOT STARTED' $D/t.$H.s14.out.txt)" >> $D/s8.out.txt; [ $x = 0 ] || break
+  bash $D/t5.sh $R 15 19 13828 $I19; x=$?; echo "take seed 19 on $H: $(grep -E '^exit|NOT STARTED' $D/t.$H.s19.out.txt)" >> $D/s8.out.txt; [ $x = 0 ] || break
+  bash $D/d5.sh $R 47 14 $D/pay.tick6040.$H.take.json,$D/pay.tick11728.$H.take.json $I14; x=$?; echo "draw seed 14 on $H: $(grep -E '^exit|NOT STARTED|STOPPED' $D/d.$H.s14.out.txt)" >> $D/s8.out.txt; [ $x = 0 ] || break
+  bash $D/d5.sh $R 42 19 $D/pay.tick13828.$H.take.json $I19; x=$?; echo "draw seed 19 on $H: $(grep -E '^exit|NOT STARTED|STOPPED' $D/d.$H.s19.out.txt)" >> $D/s8.out.txt; [ $x = 0 ] || break
+done
+echo "END $(TZ=America/Denver date '+%-I:%M:%S %p') whole seconds $(echo "$(date +%s.%N) - $S" | bc | cut -c1-7) last exit $x; tree $(git rev-parse HEAD) changes $(git status --short | wc -l)" >> $D/s8.out.txt

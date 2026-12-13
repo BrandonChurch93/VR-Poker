@@ -1,0 +1,17 @@
+# B7411 (6), before the start: from the prints of 45.77 (cuts of folds A, B, D on both trees) and the camera of B7347's stills
+# (the same head: the seat's eye turned to the felt's middle), where the five cards of each fold are drawn at the three ticks, in mm and in px.
+import re,json
+cam=json.load(open('/dev/shm/b7347/pay.tick10136.0743e0b4.rough.png.camera.json')); W,H=1280,720
+def mul(m,v): return [sum(m[c*4+r]*v[c] for c in range(4)) for r in range(4)]
+def px(p):
+    e=mul(cam['inv'],[p[0],p[1],p[2],1]); c=mul(cam['proj'],e); return ((c[0]/c[3]*0.5+0.5)*W,(1-(c[1]/c[3]*0.5+0.5))*H)
+for name,tick in (('A',6040),('B',11728),('D',13828)):
+    for tree,tag in (('a','as it stood'),('b','with the floor')):
+        rows=[]
+        for l in open(f'/dev/shm/b7367/cut.{name}.{tree}.txt'):
+            m=re.match(r"ZZP (\S+) tick (\d+): step [\d.]+ mm; drawn \(([-\d.]+), ([-\d.]+), ([-\d.]+)\).*?onmove (\w+)",l)
+            if m and int(m[2])==tick:
+                p=[float(m[3])/1000,float(m[4])/1000,float(m[5])/1000]; q=px(p); rows.append(f"{m[1]} ({m[3]}, {m[4]}, {m[5]}) {m[6]} px ({q[0]:.0f}, {q[1]:.0f})")
+            h=re.match(r"ZZH (\S+) tick (\d+): .*?R hold ([\d.]+) mm, to his L hold ([\d.]+) mm",l)
+            if h and int(h[2])==tick: rows.append(f"   {h[1]} to R hold {h[3]} L hold {h[4]}")
+        print(name,tick,tag,'|',' ; '.join(rows))

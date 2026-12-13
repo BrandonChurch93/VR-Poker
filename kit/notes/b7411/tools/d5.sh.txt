@@ -1,0 +1,22 @@
+#!/bin/bash
+# /dev/shm/b7411/d5.sh <commit> <bound> <seed> <takes, comma separated> <ids>: B7411 (6), d4.sh with the tool still-file.b7411.mjs: one page a seed, the takes drawn one
+# after another at rough, 1,280 x 720, on the commit checked out, the tree clean. While it runs, / free is read each second; under 1,600 MB it is stopped.
+cd /home/user/wt || exit 9
+R=$1; H=${R:0:8}; D=/dev/shm/b7411; out=$D/d.$H.s$3.out.txt
+free=$(df -m / | tail -1 | awk '{print $4}'); mem=$(free -m | awk '/Mem/{print $7}')
+echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l); / free $free MB; memory available $mem MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); tool sha256 $(sha256sum $D/still-file.b7411.mjs | cut -c1-64)" > $out
+echo "COMMAND VRPOKER_AGENT=table_builder_twenty timeout $2 node $D/still-file.b7411.mjs --takes $4 --tier rough --format 1280x720 --outdir $D --tag $H --again 0 --id $5" >> $out
+x=90
+if [ "$(git rev-parse HEAD)" != $R ] || [ "$(git status --short | wc -l)" != 0 ]; then echo "NOT STARTED not the named commit, clean" >> $out
+elif [ "$(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out
+elif [ "$free" -lt 1640 ] || [ "$mem" -lt 1640 ]; then echo "NOT STARTED under 1640" >> $out
+else
+  s=$(date +%s.%N)
+  VRPOKER_AGENT=table_builder_twenty timeout $2 node $D/still-file.b7411.mjs --takes $4 --tier rough --format 1280x720 --outdir $D --tag $H --again 0 --id $5 >> $out 2>&1 &
+  p=$!; least=$free
+  while kill -0 $p 2>/dev/null; do f=$(df -m / | tail -1 | awk '{print $4}'); [ "$f" -lt "$least" ] && least=$f; if [ "$f" -lt 1600 ]; then kill $p; echo "STOPPED under 1600" >> $out; fi; sleep 1; done
+  wait $p; x=$?
+  echo "exit $x seconds $(echo "$(date +%s.%N) - $s" | bc | cut -c1-6); / free least $least MB, after $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p')" >> $out
+fi
+echo "status $(git status --short | wc -l)" >> $out
+exit $x
