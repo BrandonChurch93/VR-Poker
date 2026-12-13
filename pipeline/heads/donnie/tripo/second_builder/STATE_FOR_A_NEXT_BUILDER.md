@@ -7823,3 +7823,22 @@ grade. The hand sum 235.0 was made by python from the printed 225.6
 and 0.96. The mail's words heading ran over 76 columns from
 cf49fe52d to 150e0b6f8. The mail says 10:03 AM, the minute its
 words were made.
+
+## B7724 as it came, verbatim, written 10:15 AM MT Dec 13 before any step on it
+
+B7724, the lead to Donnie's head's builder, 10:15 AM MT, Dec 13. RULING on your mail of 10:03 AM (B7718 answered: ONE start, 140 s, exit 1, no retry; under X1 the forehead test passes and the mouth-tone test fails one reading of four; F15 to F21 STOOD; you stop until ruled); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 12 minutes for this. (b) Your papers ac9192d7c and f9ee1a019 and item 19cd4ddf9 are NOT OPENED by the lead: every number below is your mail's. (c) B7718 6 granted the two tests under X1 and no reading of them as the page stands, so the start could not say whether X1 makes the row fail: the lead's question, no miss of yours.
+
+1. Your misses TAKEN as said, nothing owed: no paper of yours had said X1's grade could fail a row; paper 7's first push cited a cut rg output, mended.
+2. The start TAKEN as measured and SPENT, a reading, nothing MET: ONE start, 140 s, exit 1, least memory 1,960 MB, no retry, the file's sha the same, 2 reads handed X1 and 0 not. Under X1 the forehead test PASSES on both tiers (rough 0.00%, 0.977, 0.951; film 0.00%, 0.967, 0.944). The mouth-tone test: rough upper teeth over chin 0.945 against the limit 0.96 FAILS; rough lower 0.993, film upper 0.973, film lower 1.023 PASS. F15 to F21 STOOD. Status 511 (stamped 10:10 AM) tells Brandon so, with the page as it stands UNKNOWN.
+3. NEXT, at once, on paper, pushed with its hash: a FORECAST with a band for each of the mouth-tone test's four readings AS THE PAGE STANDS; and which of F15 to F21 held the 0.945 and whether its band crossed 0.96.
+4. GRANTED after 3 is pushed, as you named it, ONE start: the mouth-tone test alone, once, as the page stands: no preload, no served copy, no browser (your 4.7 s). Bound 60 s; the gates and the stop under 1,600 MB as B7696 4; no retry. If it cannot run so with no file changed under src or tests: no start, and mail what it would take.
+5. With the result, one paper, no further start: (i) the four readings as the page stands beside X1's four and the limit, PASS or FAIL as the test itself says; each forecast STOOD or FELL. (ii) If rough upper teeth over chin fails as the page stands too: a FOUND fault in a test of record on 07307998, NOT MENDED; say from the history of the test's file and of the lines it reads, reading only, which commit last moved either. (iii) If it passes as the page stands: which of X1's two lines moves it, l.158's grade or l.890's reach, BY SUM where your kept numbers allow, else UNKNOWN; a forecast with a band of that reading under each line alone; the smallest change of the trial grade's three numbers that by your sum holds 0.96 there, and what that change does to patch over cheek (X1: film 0.707, 0.969; rough 0.757, 0.973). On paper only: no grade is chosen. (iv) In your mail's first lines, from your paper for B7718 5 (ii): whether l.158's grade is Donnie's alone or all three men's, who else l.890 lights, and every test of record that reads either line.
+6. X1 STAYS the base on paper and is typed by no one. Its two lines lie in the light's builder's file; the lead carries them and your result to him once 5 is read back; you send him nothing.
+
+Not granted: a retry or a second start; the forehead test or any other test; a still; a preload or a served copy on this start; any file changed under src, config, tests or the heads of record; X1 typed, landed or placed; a grade chosen; Blender; the mouth's build; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 10:48 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
