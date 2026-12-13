@@ -47,3 +47,17 @@ ROUND 2 (a) MADE, written 5:22:50 AM MT, before any further read.
    piece may still be drawn on its arc; the measure is mine
    and a poor one.)
  Round 2 (b) and (c) follow as named.
+
+ROUND 2 (b), (c) MADE, written 5:23:38 AM MT. The kept print of
+ 07307998 holds one pot (Sal's at 15,661, ticks 15,662 to
+ 15,798) and no row of the pieces asked.
+ROUND 3, named before it is made:
+ (a) of b7640.potcast.cea4e0a2.s2.ticks.txt: for the 3 pieces
+   the first tick on which the world's place is not the drawn
+   place; and for stack.Vince.12 of the pot at 28,736 the
+   first row and each row on which the drawn place, path
+   word, where or heldBy is not that of the row before.
+ (b) on cea4e0a2: src/scenes/table/onmove.ts whole (its count
+   of lines first), each line cut at its 170th letter; and
+   src/scenes/table/draw.ts l.1,838 to 1,856 and l.1,952 to
+   1,966, cut alike.
