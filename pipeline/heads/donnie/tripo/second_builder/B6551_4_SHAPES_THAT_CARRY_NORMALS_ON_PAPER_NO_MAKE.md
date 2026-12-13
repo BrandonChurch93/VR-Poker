@@ -18293,3 +18293,22 @@ launch (b7610_start.sh, parsed only): 108 to 125 s, bound 156;
 memory before 4,900 MB or more; least 2,150 to 2,400 MB; stop
 under 1,600 MB. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7614 4: his line at 0.20 measured, written 3:58 AM MT Dec 13: item 319
+B7614 4, the ONE start (paper B7614_6_ONE_SHORT_PAPER.md at
+2af5a2d88): the light's builder's line for lights.ts 1511 at a
+reach of 0.20, peak held, 890 left at 0.05, as ONE served text
+(found 1, replaced, 15 bytes fewer; the string itself not
+printed). Exit 0; 116 s; memory before 5,044 MB, least 2,189
+MB; pgrep after 0.
+MEASURED, sets from still A. PATCH level 0.1604, H 3.3806,
+1.8863 times P3's, 0 clipped: my forecast FELL in three parts
+(level low; H and times high): the patch moves less than I
+said. CHEEK level 0.6473, H 1.8129, 0.9958 times, clipped 828:
+all inside; OVER the wrap at 0.5's 719 and 362 over as it
+stands (466). My reckoned counts ran under (803; 760).
+Of 0.15, a reckoning, no still: cheek clipped 716 (floor rule)
+and 683 (green rule), too near 719 to call; the patch about
+1.94 to 1.96 times P3's. A reading, not a mend and not a
+choice. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

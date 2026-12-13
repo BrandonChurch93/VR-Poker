@@ -6430,3 +6430,7 @@ The rule for 0.15, set here before the still exists: by each of my two
 rules, the reckoned count at 0.15 times (the measured count at 0.20
 over the reckoned count at 0.20); floor rule 694 and 803, green rule
 627 and 760. A reckoning still; a still at 0.15 is not granted.
+
+## B7614 4: the one start as it went, 3:58 AM MT Dec 13 (B7614; item 319)
+
+Paper B7614_6_ONE_SHORT_PAPER.md at 2af5a2d88; records b7614_one_start.L20.record.json, b7614_one_start.watch.log, b7614_one_read.reads.json. Still L20 c71e6b55 in /dev/shm/s1/b7610 (scratch). The grant is SPENT; no start stands granted now.
