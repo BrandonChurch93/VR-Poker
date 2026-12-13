@@ -6971,10 +6971,12 @@ WHAT I HOLD, 7 in 10, NOT READ: the way is measured from the home pose, and on t
 (the top up was cut under it), so the steps are too few for the way it has. UNKNOWN: where the home wrist is; I have not printed it.
 THE ONE READ: the same command on the same commit (d8ea58d1 or c3d3f898; the wrist's lines are the same on both), ONE process,
 with the probe printing three things more, once: the reach's `homeWrist` for Vince (reach.ts l.1187), `lateOf` of his clip
-push-a-bet.2 with the stamp's top (its late and its wayM, l.1128), and the wrist on 28,647. Forecast 44 s, low 37, high 52, bound 65.
+push-a-bet.2 with the stamp's top (its late and its wayM, l.1122), and the wrist on 28,647. Forecast 44 s, low 37, high 52, bound 65.
 - HOLDS if late is 0, wayM is 205 mm or less, and the wrist on 28,647 lies 80 mm or more from the home wrist.
 - FALLS if the wrist on 28,647 is within 20 mm of the home wrist (then the cause is not the start's place), or late is not 0.
 The probe would be changed (three prints more); that is a new probe and is said as such. It touches no line under src.
 
 NOT DONE: any second start; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1.
 The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED, cause UNKNOWN. No bar MET.
+
+Mended once after the push of cdbb9238: reach.ts l.1122 (lateOf) where I wrote l.1128. Nothing else changed.
