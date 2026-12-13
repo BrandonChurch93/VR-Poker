@@ -54,3 +54,7 @@ Part 4 as the name of c4's px's part is from my head, not from a print: the pape
 ## 5. Standing
 
 4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading, no mend, no cause named past the lines, no cost in time MEASURED, nothing MET. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Half A closed as a reading; half B a road held. Limit of 32 not changed. Neither ON nor HEADS ALONE typed; no test of record changed. No start; T6 and T7 are on paper, not asked as granted. No line under src. No head's file opened or changed. No film. No process stopped; /tmp/wt26 and its vite stay as they are; no tool of mine asks port 4607. No word to another builder, a reader or the clerk. Found, not mended: the list of PAPER_b7445.md; /tmp/b7419's 18 links and its want of a .git; the vite of /tmp/wt26; FOUND, NOT RULED: Sal's loader's line beside the other two (B7576 (3)). Nothing called MET on scratch. Nothing named, placed, offered or laid. I wait on the lead's word.
+
+## Added at 2:21 AM MT (the lines above are left as they stand)
+
+Fault, mine, said and set right here: the table's row for (D6) c4 says "of part 4's lower row". That is wrong as worded. My papers name that px's part "lower teeth" (RESULT_b6374.md 71), and by PAPER_b7445.md 93 to 94 part 4 is another part, whose colour was closed by paper. Read the row as: ONE face named there, of the lower teeth's part; that part's number NOT READ. The forecast and its trust (6 in 10) stand as they are.
