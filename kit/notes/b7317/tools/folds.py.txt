@@ -1,0 +1,37 @@
+# BY FILE, no start (B7317 5b): Sal's folds stamped "fold" on 0743e0b4 in my Dec 11 dump of the stamps (seeds 1 to 24, night.first,
+# the list read), and what a probe of each would cost by the two measures of today (18.561 s to tick 5,800; 73.690 s to 23,720).
+import json,collections,sys
+rows=[json.loads(l) for l in open(sys.argv[1])]
+F=collections.OrderedDict()
+for r in rows:
+    if r['seat']=='Sal' and r['kind']=='fold': F.setdefault((r['seed'],r['first']),[]).append(r)
+per=(73.690-18.561)/(23720-5800); base=18.561-per*5800
+cost=lambda t: base+per*t
+print(f"seconds by sum: {base:.2f} + {per*1000:.3f} ms a tick")
+moves=list(F.items()); print('fold moves of Sal',len(moves),'cards',sum(len(v) for k,v in moves))
+st=[(k,v) for k,v in moves if all(c['action']=='fold' for c in v)]; print('stamped "fold" in full',len(st),'; not',[(k,sorted(set(c['action'] for c in v))) for k,v in moves if (k,v) not in st])
+print('by variant',dict(collections.Counter(v[0]['variant'] for k,v in st)),'; by cards in the move',dict(collections.Counter(len(v) for k,v in st)))
+print('by since - first',dict(sorted(collections.Counter(v[0]['since']-k[1] for k,v in st).items())))
+seeds=collections.defaultdict(list)
+for (s,t),v in st: seeds[s].append(t)
+tot=0
+for s in sorted(seeds):
+    last=max(seeds[s])+100; tot+=cost(last)
+print('seeds with such a fold',len(seeds),'; one start a seed to its last fold + 100 ticks: by sum',round(tot),'s; last ticks',min(max(v) for v in seeds.values()),'to',max(max(v) for v in seeds.values()))
+print('read today: seed 8 first',[k for k,v in st if k[0]==8][:3],'seed 10',[k for k,v in st if k[0]==10])
+# a sample: for each variant the earliest fold in any seed, and the latest in any seed
+for var in sorted(set(v[0]['variant'] for k,v in st)):
+    c=sorted([(k[1],k[0]) for k,v in st if v[0]['variant']==var])
+    print(f" variant {var}: {len(c)} folds; earliest tick {c[0][0]} (seed {c[0][1]}), about {cost(c[0][0]+100):.0f} s; latest tick {c[-1][0]} (seed {c[-1][1]}), about {cost(c[-1][0]+100):.0f} s")
+# the sample: the earliest fold of each cell (variant x since - first), one start a seed to the last tick needed + 100
+cells={}
+for (s,t),v in st:
+    k=(v[0]['variant'],v[0]['since']-t)
+    if k not in cells or t<cells[k][0]: cells[k]=(t,s)
+need=collections.defaultdict(list)
+for k,(t,s) in sorted(cells.items()): need[s].append((t,k))
+tot=0
+for s in sorted(need):
+    c=cost(max(t for t,k in need[s])+100); tot+=c
+    print(f" sample: seed {s}: folds at {[(t,'variant %d, since - first %d'%k) for t,k in need[s]]}; about {c:.0f} s")
+print(f"the sample: {len(cells)} cells of {3*4}, {len(need)} starts, by sum {tot:.0f} s; the longest {max(cost(max(t for t,k in v)+100) for v in need.values()):.0f} s")
