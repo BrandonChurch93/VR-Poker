@@ -64,3 +64,12 @@ ROUND 5, written 3:18:20 AM MT: on 5a950737
  onmove.ts l.38 to 82 (underYet, landingOf, the call at l.79)
            l.150 to 156 (the call at l.154)
  Read before in B7593; printed again to word (7)(ii).
+
+ROUND 5 MADE: onmove.ts l.38 to 82 and l.150 to 156.
+A SECOND MISS OF THE SAME KIND, said here and in the paper:
+ after round 5 I searched b7584.before.paper.txt,
+ b7584.paper.txt and b7593.paper.txt (my own papers) for two
+ ids, and onmove.ts on 5a950737 for the name lowerEndOf (name
+ and line number), with no line pushed before it.
+ROUND 6, written 3:20:11 AM MT: of my own prints, b7584.paper.txt
+ l.56 to 106, and the last 8 lines of b7606.raw.txt.
