@@ -1,0 +1,32 @@
+B7705, READS AND CHECKS OF THE TABLE'S SECOND BUILDER, each named
+here in a pushed line before it is made. Dec 13. NOT CAST by the
+first table. Headset: UNKNOWN.
+
+ROUND 1 NAMED at 9:31:38 AM MT. Made already, each a making and no read
+of a file of record: /tmp/b7705.sh, of /tmp/b7697.sh by sed (the
+names, seed 1987; bash -n exit 0; 5 lines differ; the probe's
+sha256 kept); /tmp/b7705.py with its RULE and its FORECAST N1 to
+N5 and M1 to M8 (python3's ast parse ok). Both pushed here as
+.txt. Nothing below is made yet.
+ a. THE ONE START of B7705 (5): bash /tmp/b7705.sh: the ninth
+    print as it stands (sha256 2755de5f...05f8), seed 1987, on
+    07307998 detached, one process, the probe in tests for the
+    run alone; bound 590 s; not under 5,000 MB on the available
+    column or 2,000 MB on /; pgrep 0 before and after; no retry.
+    Nothing beside it.
+ b. after it: the runner's lines; sha256sum of its six prints and
+    of the first 7 columns of its rise print (cut -f1-7); the
+    lines ZZPOT LANDS, RISES, COST of its sum print; the land
+    print's count of lines.
+ c. python3 /tmp/b7697.py (as it stands) on the 1987 night's
+    land and rise prints: B7697 5 (i) to (iii) for that night;
+    output to b7705.s1987.read.raw.txt, read whole.
+ d. python3 /tmp/b7705.py on seed 2 (b7697.potcast.07307998.s2)
+    and on 1987 (b7705.potcast.07307998.s1987): outputs to
+    b7705.s2.turns.raw.txt and b7705.s1987.turns.raw.txt, read.
+ e. B7705 4 (iv): git grep -n -o -w over 07307998, paths src,
+    tests and scripts (names with KEY left out), for PILE_TALLY,
+    and for the words holds and turns: name and line alone.
+ f. for B7705 (6): the names alone, by ls, in /tmp, /home/user
+    and the home tree's scripts, tools and tests that hold
+    "still" or "flat" (names with KEY left out).
