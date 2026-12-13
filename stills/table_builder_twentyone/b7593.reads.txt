@@ -10,3 +10,26 @@ ROUND 1, a search for where names stand (the lines that hold them):
  It prints the lines that hold those names and no others.
 ROUND 2, the line ranges, is pushed under this before a range is
  printed.
+
+ROUND 1 MADE: 96 lines printed (b7593.round1.txt), in cards.ts 12,
+ glass.ts 1, letgo.ts 5, money.ts 2, onmove.ts 15, queries.ts 2,
+ setup.ts 5, things.ts 52, warm.ts 2; the names of the files of
+ src/scenes/table were listed too (git ls-tree --name-only).
+
+ROUND 2, written 2:56:08 AM MT: the line ranges, on 2496666c
+ onmove.ts  l.1 to 160 (underYet, landingOf, lowerEndOf and where
+            each is called), and what order C typed:
+            git diff --stat cea4e0a2 2496666c -- src, then
+            git diff cea4e0a2 2496666c -- src/scenes/table/onmove.ts
+ cards.ts   l.160 to 232 (pathEnd, pathAt); l.320 to 372 (where a
+            way ends and layAt is called)
+ things.ts  l.405 to 445 (pileUnder, upOf, baseY);
+            l.590 to 690 (pileUnderAt, pileAt, settlePiles,
+            restOf, supportOf);
+            l.1,160 to 1,195 (layAt);
+            l.2,555 to 2,700 (the flags, the step of lying
+            things, wake)
+ Not src: my own papers b7546, b7553 and b7563 in
+            /home/user/prints, searched for "steps down", names
+            with KEY left out.
+ A range beyond these is pushed as ROUND 3 before it is printed.

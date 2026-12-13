@@ -1,0 +1,96 @@
+cards.ts:14:import { type HeadsSaid, HELD_ROUND, clampInRoom, groundAt, halfOf, heldRound, keepOut, layAt, makeThing, pileAt, pileUnder, thingById, wa
+cards.ts:171:export const pathEnd = (t: Thing): number => Number(t.data.pathT0) + Number(t.data.pathFly) + Number(t.data.pathSlide);
+cards.ts:199:  // `layAt` lays it on the tick it arrives. Before, the way ran at the height of the felt to the end and the
+cards.ts:341:    layAt(things, t, at[0], at[1], q);
+cards.ts:365:      layAt(things, t, at.p[0], at.p[2], at.q);
+cards.ts:399:  things.happened.push({ what: "dealt", id: t.id, at: clampInRoom([to[0], ground.y + halfOf(t), to[1]]), speed: 0, on: ground.name, seat,
+cards.ts:467:      last = Math.max(last, pathEnd(t));
+cards.ts:1160:  const most = Math.max(1, pathEnd(t) - (Number.isFinite(tick) ? tick : 0) - 2);
+cards.ts:1183:  layAt(things, t, at[0], at[1], t.q);
+cards.ts:1287:    layAt(things, t, at[0], at[1], qLying(ROWS[seat].yaw, t.data.faceUp === true));
+cards.ts:1353:    layAt(things, t, at[0], at[1], qLying(ROWS[seat].yaw, faceUp));
+cards.ts:1403:void pileUnder;
+glass.ts:111: * so settle overshoot near return never dips into the felt.
+letgo.ts:49:import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, stepAloneInAir, topsBegin, clampVelocity, clea
+letgo.ts:111: * How often a fall was played ahead (the lead's B1908 (2), Dec 6, 2026: "0 calls of restOf fall inside any
+letgo.ts:390:  // A flat thing (a card of words) holds up what lies over it (things.ts, pileUnder: by its lying outline,
+letgo.ts:628:      layAt(things, t, t.p[0], t.p[2], qUnit(t.q));
+letgo.ts:646:    layAt(things, t, at[0], at[2], endQ);
+money.ts:14:import { isLow, layAt, makeThing } from "./things";
+money.ts:94:    layAt(things, t, spot.at[0], spot.at[1], qLying(spot.yaw));
+onmove.ts:12:import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
+onmove.ts:38:/** A way stepped by its own count and not by the clock's tick (cards.ts, stepPaths: a home way, a go way, a way in Sal's hand): its `pat
+onmove.ts:40:const underYet = (list: readonly Thing[], t: Thing): number => {
+onmove.ts:42:  const end = pathEnd(t);
+onmove.ts:50:    const gEnd = pathEnd(g);
+onmove.ts:62: * landed. A stack's end is raised by what is still on its way to lie under it (`underYet`), so one drawn at its
+onmove.ts:66:const landingOf = (list: readonly Thing[], t: Thing): Vec3 => {
+onmove.ts:68:  const p = pathAt(list, t, pathEnd(t)).p;
+onmove.ts:69:  return [p[0], p[1] + underYet(list, t), p[2]];
+onmove.ts:79:  const move = moveOf(t, landingOf(list, t));
+onmove.ts:93:const lowerEndOf = (list: readonly Thing[], t: Thing, to: Vec3): number => {
+onmove.ts:99:    const gTo = on ? on.move.to : landingOf(list, g);
+onmove.ts:101:    const ends = on ? landingTickOf(on.move, on.steps, config.clock.tickHz) : g.data.path ? pathEnd(g) : -Infinity;
+onmove.ts:114:  const lower = lowerEndOf(list, t, on.move.to);
+onmove.ts:152:  const move = on ? on.move : moveOf(t, landingOf(world.things.list, t));
+queries.ts:14:import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, st
+queries.ts:926:  const takes = pathEnd(t) - tick;
+setup.ts:9:import { layAt, makeThing, settlePiles } from "./things";
+setup.ts:31:      layAt(things, t, part.at[0], part.at[1], qLying(part.yaw));
+setup.ts:55:      layAt(things, t, at[0], at[1], qLying(ROWS[seat].yaw, false));
+setup.ts:63:    layAt(things, t, part.at[0], part.at[1], qLying(part.yaw, false));
+setup.ts:73:      layAt(things, t, place.at[0], place.at[1], qLying(place.yaw));
+things.ts:420:export const pileUnder = (list: readonly Thing[], self: Thing): number => pileUnderAt(list, self, self.p[0], baseY(self), self.p[2]);
+things.ts:433:/** How far the ranking card under a thing, or under what it lies on, holds it up now (`liftOverCard`); 0 for most. */
+things.ts:438:/** The height of a thing's middle with what the card raised it by taken off: the very number it had (`upFrom`). */
+things.ts:439:const baseY = (t: Thing): number => (upOf(t) > 0 && typeof t.data.upFrom === "number" ? t.data.upFrom : t.p[1]);
+things.ts:441:let pileThing: Thing | undefined;
+things.ts:444: * were laid there now (a thing on its way lands on the pile, `pathAt`). `layAt` asks the same of where it lays.
+things.ts:611:  pileThing = undefined;
+things.ts:624:    pileThing = g;
+things.ts:635:  pileThing = undefined;
+things.ts:644:    // lift in it (`liftOverCard` adds the lift after the step): what slides over the card goes as it would
+things.ts:668:    if (footprintHolds(g, x, z, kind)) { top = gTop; pileThing = g; }
+things.ts:678:      const y = restOf(things.list, t) + halfOf(t);
+things.ts:679:      if (Math.abs(y + upOf(t) - t.p[1]) > 1e-9) { dropUp(t); t.p[1] = y; liftOverCard(things.list, [t]); moved = true; }
+things.ts:685:const restOf = (list: readonly Thing[], t: Thing): number => groundYAt(t.p[0], t.p[2]) + pileUnder(list, t);
+things.ts:686:/** The height a thing's underside rests at, where it is now: with what a low card under it holds it up by (`liftOverCard`). */
+things.ts:687:export const supportOf = (list: readonly Thing[], t: Thing): number => restOf(list, t) + upOf(t);
+things.ts:1163:export const layAt = (things: ThingsSlice, t: Thing, x: number, z: number, q: Quat) => {
+things.ts:1190:  dropUp(t);
+things.ts:1191:  t.p[1] = Math.min(ROOM.ceiling - halfOf(t), ground.y + pileUnder(things.list, t) + halfOf(t));
+things.ts:1192:  liftOverCard(things.list, [t]);
+things.ts:1383:  top += pileUnder(things.list, t);
+things.ts:1877: * the height it was raised to, and `upFrom`, the height it had) and taken off again before its next step
+things.ts:1878: * (`dropUp`). A height that another hand has set since is left as set.
+things.ts:1880:const dropUp = (t: Thing): void => {
+things.ts:1883:  if (d.upY === t.p[1] && typeof d.upFrom === "number") t.p[1] = d.upFrom;
+things.ts:1886:  delete d.upFrom;
+things.ts:1889:const liftBy = (cards: readonly Thing[], t: Thing, under: number): number => {
+things.ts:1910:const heldUpStill = (list: readonly Thing[], t: Thing): boolean => {
+things.ts:1914:  let now = liftBy(lyingCards(list), t, under);
+things.ts:1916:    const pile = pileUnder(list, t);
+things.ts:1917:    const g = pileThing;
+things.ts:1922:const liftOverCard = (list: readonly Thing[], stepped: readonly Thing[]): void => {
+things.ts:1925:  const own = (t: Thing): number => liftBy(cards, t, t.p[1] - halfOf(t));
+things.ts:1932:      const pile = pileUnder(list, t);
+things.ts:1933:      const g = pileThing;
+things.ts:1946:    t.data.upFrom = t.p[1];
+things.ts:1953:const clearAt = (list: readonly Thing[], t: Thing, kind: Kind, card: Thing, x: number, z: number): boolean => {
+things.ts:2125:  // Clear by `clearM`: a card of every thing by its sides (clearAt); another thing of both cards, outline to
+things.ts:2128:    self ? clearAt(list, t, kind, t, x, z) : cards.every((c) => clearOfCard(c, c.p[0], c.p[2], t, kind, x, z) || gapToCard(c, t, kind, 
+things.ts:2132:  if (!card || (self && clearAt(list, t, kind, t, t.p[0], t.p[2]))) return null;
+things.ts:2247:  if (!clearAt(list, t, kind, t, t.p[0], t.p[2]) || clearAt(list, t, kind, t, t.p[0] + t.v[0] * h, t.p[2] + t.v[2] * h)) return;
+things.ts:2252:    if (clearAt(list, t, kind, t, t.p[0] + t.v[0] * h * mid, t.p[2] + t.v[2] * h * mid)) lo = mid;
+things.ts:2315:  // What the card raised it by after its last step comes off first (liftOverCard): the step is the same with no card.
+things.ts:2316:  dropUp(t);
+things.ts:2333:  const top = restOf(things.list, t);
+things.ts:2559:    // with a man, put away: pileUnder passes each of these by), and is not itself a free sleeper now, changes
+things.ts:2571:/** By its flags (flagsOf): held, on a path, or anywhere but on the table or the floor. pileUnder's own three reasons. */
+things.ts:2633:      const on = undersideOf(t) <= restOf(list, t) + SIM.eps;
+things.ts:2648:        t.p[1] = Math.min(ROOM.ceiling - halfOf(t), restOf(list, t) + halfOf(t));
+things.ts:2669:    liftOverCard(list, stepped);
+things.ts:2673:  // its middle (pileUnder), so only the sleepers that changed, or lie that near a change, are looked at.
+things.ts:2691:      if (Math.abs(baseY(t) - halfOf(t) - restOf(list, t)) > 1e-6 || !heldUpStill(list, t)) wake(t);
+warm.ts:28:import { cardOfThing, dealHands, deckCards, pathEnd, stepPaths } from "./cards";
+warm.ts:71:    for (const t of pushToPot(own, seat, POT_STACKS_A_MAN, 0, clock)) last = Math.max(last, pathEnd(t));
