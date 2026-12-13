@@ -1,0 +1,15 @@
+#!/bin/bash
+# Keeps the beat while the first table's builder stands (B7059 (2)). Nine more beats at most, after the first loop ends, 15 minutes apart; never forced; one named branch fetched.
+cd /home/user/wt
+export GIT_AUTHOR_NAME="Brandon Church" GIT_AUTHOR_EMAIL="200545962+BrandonChurch93@users.noreply.github.com" GIT_COMMITTER_NAME="Brandon Church" GIT_COMMITTER_EMAIL="200545962+BrandonChurch93@users.noreply.github.com"
+while pgrep -f /dev/shm/b7657/beat.sh >/dev/null; do sleep 5; done
+for n in 10 11 12 13 14 15 16 17 18; do
+  [ -e /dev/shm/b7657/beat.stop ] && exit 0
+  for i in 1 2; do
+    git -c gc.auto=0 fetch -q --filter=blob:none origin agent/blender-table-beat </dev/null || continue
+    q=$(git rev-parse FETCH_HEAD); now=$(TZ=America/Denver date '+%-I:%M:%S %p')
+    hb=$(git commit-tree "$(git rev-parse "$q^{tree}")" -p "$q" -m "Heartbeat: first table's builder, $now MT; standing after my 8:03:07 AM mail (paper 45.162 at 5edd7ee9); beat $n of 18 by a second loop on my machine, no work in hand, no start" -m "Co-authored-by: Perplexity <noreply@perplexity.ai>")
+    if git push -q origin "$hb:refs/heads/agent/blender-table-beat" </dev/null 2>/dev/null; then echo "$n $hb $now" >> /dev/shm/b7657/beat.log; break; fi
+  done
+  sleep 900
+done
