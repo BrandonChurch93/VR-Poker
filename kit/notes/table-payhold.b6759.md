@@ -6342,3 +6342,62 @@ WHICH PRINT WOULD MAKE IT FALL: a leave count other than 70, 73, 76, 79; a most-
 table (the print rounds to 0.1 mm) or on another count; a drawn part of the four on another count than above; any of
 Donnie's own lines or of the other stacks' lines differing from m; a line count other than 818, 694, 694.
 It is a read on scratch: no bar MET whatever it prints. It cannot show drawn and world together; I forecast they are not.
+
+## 45.100 B7545 5 and 6: the ONE start of C1 by the number against the forecast of 45.99 (ebcf7f65); then C1, C2, C3 by what the player sees
+
+Written at 12:55:21 AM MT (clock read by the command that wrote this line). / free 1907 MB, memory available 7356 MB (MEASURED).
+
+THE START (MEASURED): pgrep 0 before it; one read: / free 1,923 MB, memory 7,360 MB. ONE start of ONE process on
+9bb19190b35a0f4f191993523e1413cd3897c5dd, no line under src, the probe with "call.0" 44 (taken out after; tree clean).
+START 12:52:31 AM, END 12:53:26 AM (the script's clock), exit 0, 1 passed, 55.08 s (forecast 55, low 48, high 66).
+/ free 1,923 MB after, memory 7,356 MB. Print: kit/notes/b7545/n.9bb19190.c44.s1987.Donnie.txt. No bar MET, nothing named.
+
+### The print against the forecast
+
+ONE FALL: the last count on which drawn is over 1 mm off the world: 96, 99, 102, 105; forecast 96, 100, 103, 106. Three of
+the four are one count out (the count before the world rests, not the count it rests).
+
+HELD (print, forecast):
+| stack | world leaves pile 0 | world at rest from | most apart in the ride | most apart after the let go |
+|---|---|---|---|---|
+| 20 | 70, 70 | 99, 99 | 45.6 on 67, 45.6 on 67 | 154.6 on 75, 154.5 on 75 |
+| 21 | 73, 73 | 102, 102 | 42.7 on 67, 42.6 on 67 | 211.5 on 76, 211.5 on 76 |
+| 22 | 76, 76 | 105, 105 | 42.7 on 67, 42.7 on 67 | 281.0 on 75, 281.0 on 75 |
+| 23 | 79, 79 | 108, 108 | 40.4 on 67, 40.4 on 67 | 259.4 on 78, 259.5 on 78 |
+(All inside the 0.3 mm I named.) Not drawn: count 0 and 25 to 43. Drawn parts on the counts forecast (as-the-world 1 to
+24; rides 44 to 68; goes from 69; landed from 78, 82, 86, 78; as-the-world from 99, 102, 105, 108). Steps "touch 38912
+letGo 38936 alone false". Donnie's own 121 lines: 0 differ from m. hand_R on 38893: 55.2 mm. The other stacks' lines: 0
+differ from m (726 by this count, which leaves the list's line out; 45.99 said 727). ZZW 818, ZZD 694, ZZH 694.
+
+### What the player sees (the drawn), by change; none typed
+
+MEASURED on this print against m: C1 changes NOTHING that is drawn. Of the four's 452 drawn lines, the place and whether it
+is hidden differ on 0; Donnie's lines differ on 0. C1 moves the world's count alone (leave 82 to 91 becomes 70 to 79; the
+most apart 440.9 becomes 281.0 mm).
+
+What is drawn on 9bb19190 with either number (MEASURED): count 0 not drawn; on count 1 the four are on pile 0, all at once,
+his wrist 301.5 mm from the top one; they lie there to count 24; counts 25 to 43 not drawn; 44 to 68 at his hold; from 69
+on the go; landed from 78, 82, 86, 78. hand_R steps 55.2 mm on count 25.
+
+| change | what the player would see changed (RECKONED by file, no start) | what stays |
+|---|---|---|
+| C1 | nothing (MEASURED) | all of the above |
+| C2 | the four are drawn on count 0 and on 25 to 43: lying on pile 0 from count 0 to 43 with no gap | they show all at once with his wrist 301.5 mm away; hand_R 55.2 mm on 25 |
+| C3 | they lie on pile 0 until the world's leave (70 to 79 with 44), then go by the world's way, about 29 counts, with no ride at his hold; his hand comes to the pile by the stamp and goes on with nothing in it | the same two |
+
+WHICH I WOULD NAME FOR A TRIAL: the pair C2 with C1's number. C2 is the only one of the three that changes the drawn, and
+it takes the 19 counts away; C1 costs no line and is MEASURED. Not C3: it takes the ride away. What the pair would leave, seen:
+the four showing all at once on count 0 with no hand at them, and hand_R's step on 25.
+C2 by its lines (my "two lines" of 45.98 was one short): three lines of money.ts on 9bb19190: one added before the 10 (the
+set of the take that waits), the forEach's `waits` line changed to read it, the 10th line taken out. Its ONE start, NAMED, NOT
+GRANTED: the same print on that scratch with the probe at 44; 55 s, low 48, high 66, bound 82; count of processes 1.
+
+### The bone's line in reach.ts (by file; the men's file, read only)
+
+- 38893 on: `on` is not null (l.985), the way in is paced (l.1016): l.1026 `along = (now.step - came.step + 1) / (first -
+  came.step + 1)`, l.1027 `wrist.lerpVectors(cameWrist, wrist, along)`, l.1031 `solveArm(upper, fore, hand, wrist, t0)`,
+  which writes the arm's bones (l.327 to l.350). So on the first tick a stack is on his move the wrist is put one share
+  of the way in at once. The file's own comment at l.989 to l.994 tells of this step on the tick after an action's first.
+- 38892: `on` is null: l.987 `pushAfterTopUp` or l.999 (the wrist held). Which of the two drew it: NOT READ.
+
+NOT DONE: seeds 2 and 3; C2 and C3 typed; the 14 test files; a test of record; a build; film.
