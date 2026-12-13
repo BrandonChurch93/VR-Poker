@@ -1,0 +1,34 @@
+the print: seconds 58; cells 3; error None; handed {"frame": {"index": 46, "tick": 92}, "rendererHanded": 2, "renderer": true}; notes 0; head {"mesh": "head", "headMeshesUnderTheMount": 1, "skinned": false, "shapes": 68, "points": 7439, "holdsJawOpen": true, "material": "MeshStandardMaterial"}
+-- 1 as it stands: sha256 9da0ca59754e210a
+   draws 66, triangles 161008, draws not of triangles 0; in the shadow passes: {"draws": 6, "triangles": 26450, "notOfTriangles": 0}; outside them: {"draws": 60, "triangles": 134558}
+   shadow passes: [{"lightsGiven": 1, "names": ["world.light.lamp"], "draws": 6, "triangles": 26450}, {"lightsGiven": 0, "names": [], "draws": 0, "triangles": 0}]; draws of the scene inside the still: 2
+   the renderer's own after: {"calls": 66, "triangles": 161008, "points": 0, "lines": 0, "autoReset": false}; held: {"geometries": 72, "textures": 122, "programs": 60}; the page's own: {}; begun: {"autoReset": false, "theRenderersOwnBefore": {"calls": 73, "triangles": 177042}}
+-- 2 the shadow: sha256 88500a4f796997e1
+   draws 81, triangles 216314, draws not of triangles 0; in the shadow passes: {"draws": 21, "triangles": 81756, "notOfTriangles": 0}; outside them: {"draws": 60, "triangles": 134558}
+   shadow passes: [{"lightsGiven": 4, "names": ["world.light.man-top-sal", "world.light.man-top-vince", "world.light.man-top-donnie", "world.light.lamp"], "draws": 21, "triangles": 81756}, {"lightsGiven": 0, "names": [], "draws": 0, "triangles": 0}]; draws of the scene inside the still: 2
+   the renderer's own after: {"calls": 81, "triangles": 216314, "points": 0, "lines": 0, "autoReset": false}; held: {"geometries": 74, "textures": 128, "programs": 116}; the page's own: {}; begun: {"autoReset": false, "theRenderersOwnBefore": {"calls": 81, "triangles": 216314}}
+-- 3 back: sha256 9da0ca59754e210a
+   draws 66, triangles 161008, draws not of triangles 0; in the shadow passes: {"draws": 6, "triangles": 26450, "notOfTriangles": 0}; outside them: {"draws": 60, "triangles": 134558}
+   shadow passes: [{"lightsGiven": 1, "names": ["world.light.lamp"], "draws": 6, "triangles": 26450}, {"lightsGiven": 0, "names": [], "draws": 0, "triangles": 0}]; draws of the scene inside the still: 2
+   the renderer's own after: {"calls": 66, "triangles": 161008, "points": 0, "lines": 0, "autoReset": false}; held: {"geometries": 74, "textures": 128, "programs": 116}; the page's own: {}; begun: {"autoReset": false, "theRenderersOwnBefore": {"calls": 66, "triangles": 161008}}
+==== THE ROWS OF THE FORECAST
+(C1) HELD | forecast: OFF: draws 90 (55 to 140); triangles 165,000 (100,000 to 240,000) | came: draws 66; triangles 161,008
+(C2) HELD | forecast: ON: draws 116 (70 to 185); triangles 235,000 (130,000 to 370,000) | came: draws 81; triangles 216,314
+(C3) HELD | forecast: the paper's line: ON less OFF: draws 14 (8 to 30); triangles 45,000 (20,000 to 120,000) | came: draws +15; triangles +55,306
+(C3b) HELD | forecast: said again in the words: ON less OFF: draws 26 (10 to 45); triangles 70,000 (25,000 to 140,000) | came: draws +15; triangles +55,306
+(C5) HELD | forecast: all of the more draws lie in the shadow passes; outside them OFF and ON are the same | came: outside: OFF {"draws": 60, "triangles": 134558}, ON {"draws": 60, "triangles": 134558}; in the passes: OFF {"draws": 6, "triangles": 26450, "notOfTriangles": 0}, ON {"draws": 21, "triangles": 81756, "notOfTriangles": 0}
+(C4) HELD | forecast: BACK against OFF: the same draws and triangles, to the one | came: OFF 66 and 161,008; BACK 66 and 161,008
+the 9 meshes: meshes in the scene 145, that cast (before ON) 19
+      sal.built: head: triangles 11709, points 6525, draw range [0, 'all'], casts False, culled False, skinned False, shapes 70
+      sal.built: eyeball_L: triangles 428, points 302, draw range [0, 'all'], casts False, culled True, skinned False, shapes 0
+      sal.built: eyeball_R: triangles 428, points 302, draw range [0, 'all'], casts False, culled True, skinned False, shapes 0
+      vince.built: head: triangles 12646, points 7439, draw range [0, 'all'], casts False, culled True, skinned False, shapes 68
+      vince.built: eyeball_L: triangles 408, points 241, draw range [0, 'all'], casts False, culled True, skinned False, shapes 0
+      vince.built: eyeball_R: triangles 408, points 241, draw range [0, 'all'], casts False, culled True, skinned False, shapes 0
+      donnie.built: eyeball_L: triangles 216, points 110, draw range [0, 'all'], casts False, culled True, skinned False, shapes 0
+      donnie.built: eyeball_R: triangles 216, points 110, draw range [0, 'all'], casts False, culled True, skinned False, shapes 0
+      donnie.built: head: triangles 11840, points 6785, draw range [0, 'all'], casts False, culled True, skinned False, shapes 57
+(C6) HELD | forecast: the 9 meshes: Vince's head 12,646; all 9 together 40,000 (30,000 to 60,000) | came: meshes 9; Vince's head [12646]; together 38,299
+(C7) HELD | forecast: meshes made to cast 9; stills 9da0ca59754e210a, 88500a4f796997e1, 9da0ca59754e210a | came: meshes 9; stills ['9da0ca59754e210a', '88500a4f796997e1', '9da0ca59754e210a']
+(C8) HELD | forecast: draws of the scene inside one still: 1 (1 to 2) | came: [2, 2, 2]
+(C9) stands in the chain's print (seconds, exit, shell left, root, memory, /dev/shm), not here.
