@@ -25,3 +25,11 @@ FORECAST:
      commits lie between: no forecast. The commit that brought edgeBack is dated Dec 8 (the json's own note says Dec 8).
  Time: each read under 20 s; all sixteen under 3 minutes.
  A read that ends other than 0 (a blob not in the store, no fetch allowed) is NOT READ by name; I do not fetch.
+
+ADDED after g21 to g26 ran (12:10:40 to 12:10:41 AM, each rc 0), before any further read:
+ g21 shows two commits alone on bcbbbe7c's line for the two files: 708fd2123 ADDS both as the very blobs the top holds, and
+ bcbbbe7c changes both. So the nine reads by word (named above as g27 to g35) would each answer bcbbbe7c and are NOT RUN.
+ In their place two reads, c273.sh unchanged, same store, each once:
+ g27  log -4 --format='%h parents %p %ad %s' --date=iso bcbbbe7c     whether 708fd2123 has a parent in my store
+ g28  rev-parse --is-shallow-repository                               whether my store is cut short
+ FORECAST: 708fd2123 shows a parent's name; whether that parent's files are in my store, no forecast.
