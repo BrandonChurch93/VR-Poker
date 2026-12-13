@@ -7603,3 +7603,23 @@ Nothing named, offered or laid. No bar MET.
 Mail by 9:54 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
+
+## B7704 4: before the ONE start, 9:25 AM MT Dec 13
+
+Pushed at 2c8ab4b40 before any print or start: b7704_env.sh (the
+laugh's tick and why; bounds by launch; F6 to F9), b7704_start.sh,
+and the tool with a named tick (parsed; NOT trialled). The laugh's
+tick: 3671 of night.later seed 3 = line F1.34's lineSince 3603 (my
+kept walk, B7203: his first laugh that night) + 68 (jaw 1 and hold 1
+by the sound report, B7148). Patterns printed against the tree
+(b7704_patterns.print.json): XR, XL, XRL each ONCE in the file and
+ONCE in the served text (file lines 158, 890); W ONCE (line 890).
+Bounds 123.4, 123.4, 154.55, 154.55 s: 555.9 s, under 590 s: the four
+fit, (iv) is IN. Order XR, W, XL, XRL. The start: RUNS="XR W XL XRL"
+BOUND=555 timeout 555 bash b7704_start.sh "B7704". ONE start, no
+retry. While it runs: one foreground command, poll only.
+MISSES said before it: rough has no kept time by this tool (taken as
+film's); the named-tick part of the tool is not trialled; px changed
+outside his head is NOT COUNTABLE for XR, XL, XRL (no kept still as
+the page stands on rough or at the laugh); PATCH and CHEEK at the
+laugh and on rough are the REST's px of film.

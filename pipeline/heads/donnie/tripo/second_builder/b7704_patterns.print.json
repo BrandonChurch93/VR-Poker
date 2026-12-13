@@ -1,0 +1,83 @@
+{
+ "XR": {
+  "to": "$11.728$22.678$32.462$4 5.0",
+  "found in the tree's file": 1,
+  "found in the kept served text": 1,
+  "file lines it would change (not changed)": [
+   158,
+   890
+  ],
+  "served lines changed": [
+   137,
+   138,
+   139,
+   774
+  ],
+  "as changed": [
+   "1.728,",
+   "2.678,",
+   "2.462",
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 5.0 };"
+  ],
+  "line count kept": true
+ },
+ "XL": {
+  "to": "$11.728$22.678$32.462$4 5.0",
+  "found in the tree's file": 1,
+  "found in the kept served text": 1,
+  "file lines it would change (not changed)": [
+   158,
+   890
+  ],
+  "served lines changed": [
+   137,
+   138,
+   139,
+   774
+  ],
+  "as changed": [
+   "1.728,",
+   "2.678,",
+   "2.462",
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 5.0 };"
+  ],
+  "line count kept": true
+ },
+ "XRL": {
+  "to": "$11.728$22.678$32.462$4 5.0",
+  "found in the tree's file": 1,
+  "found in the kept served text": 1,
+  "file lines it would change (not changed)": [
+   158,
+   890
+  ],
+  "served lines changed": [
+   137,
+   138,
+   139,
+   774
+  ],
+  "as changed": [
+   "1.728,",
+   "2.678,",
+   "2.462",
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 5.0 };"
+  ],
+  "line count kept": true
+ },
+ "W": {
+  "to": "$1 5.0",
+  "found in the tree's file": 1,
+  "found in the kept served text": 1,
+  "file lines it would change (not changed)": [
+   890
+  ],
+  "served lines changed": [
+   774
+  ],
+  "as changed": [
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 5.0 };"
+  ],
+  "line count kept": true
+ }
+}
