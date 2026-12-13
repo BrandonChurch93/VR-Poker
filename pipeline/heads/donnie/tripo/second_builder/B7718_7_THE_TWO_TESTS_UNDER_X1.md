@@ -91,17 +91,28 @@ and the runner are at ac9192d7c, pushed before the start.
 - l.158 (grade), Donnie's alone: moves the mouth-tone test's input,
   and under it that test FAILS on rough upper (0.945). It moves no
   other man's grade and no hand or body.
-- The three tests that name MEN_SKIN_GRADE: world.skin.grade.test.ts
-  holds typed boxes for donnie_fh and donnie_chk (l.19-59); whether
-  it reckons them with the tree's grade was NOT READ, so whether X1
-  moves it is UNKNOWN. vince.sockets and sal.under-eye-color: not
-  re-read; UNKNOWN.
+- The three tests that name MEN_SKIN_GRADE (read after the start, in
+  the home tree, nothing run): world.skin.grade.test.ts weighs typed
+  boxes against typed boxes (l.114-127) and asks only that donnie's
+  crownSoftCap is 0 (l.108): X1 does not move its PASS, but its typed
+  "measured" boxes for donnie_fh and donnie_chk (l.30-31, 38-39,
+  50-51, 58-59) would no longer be the page's. vince.sockets reads
+  vince's entry only (l.14). sal.under-eye-color names it in a
+  comment only (l.7). None of the three was run.
 - l.890 (reach), Donnie's alone: moves his face's draw on both tiers.
   The forehead test is moved and PASSES (ck/fh 0.951, 0.944; the
   copy's 0.760 by the test's header). The other browser rows that
   name donnie (table.far, ui.words.pass5, livesound, sal.eye-glint)
   were NOT READ and NOT RUN: UNKNOWN.
-- No test types 1.92, 2.48, 2.28 or reach 0.05 (rg over tests/*.ts).
+- No test checks 1.92, 2.48, 2.28 as a value (rg over tests/*.ts, 13
+  lines: the mouth-tone test's own comment l.7-8 names them; the rest
+  are seconds, dB and mm of other things). That comment would be
+  stale under X1. No test names the reach; faces.strand-tile.test.ts
+  l.51 names the material donnie_clay_face only.
+- CORRECTED in this paper at its second push: its first push
+  (19bb90cf2) said "no test types" the three numbers from an rg
+  output I had cut at 20 lines, and called the three tests UNKNOWN.
+  Both are mended above from the full output. That is mine.
 
 ## What stands
 
