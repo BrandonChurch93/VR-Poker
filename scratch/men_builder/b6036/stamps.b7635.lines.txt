@@ -1,0 +1,72 @@
+# stamps.b7635.lines.txt: lines of /dev/shm/men_builder-b6106/b7272/stamps.b7635.txt (14,161 lines, 3,823,786 bytes, on my disk)
+## Donnie, count 68 (tick 38,936): every thing of the list stamped with his seat
+stack.Sal.14 stack pot table still | mv Donnie bet first 38050 since 38052 action push a bet cut 38148 alone undefined
+stack.Donnie.18 stack pot table still | mv Donnie bet first 38050 since 38052 action push a bet cut 38148 alone undefined
+stack.Donnie.20 stack pot table still | mv Donnie call first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.21 stack pot table still | mv Donnie call first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.22 stack pot table still | mv Donnie call first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.23 stack pot table still | mv Donnie call first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.24 stack pile table still | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.25 stack pile table still | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.26 stack pile table still | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.27 stack pile table still | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.28 stack pile table still | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.29 stack pile table still | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.30 stack pile air path | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.31 stack pile air path | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.32 stack pile air path | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.33 stack pile air path | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.34 stack pile air path | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.35 stack pile air path | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.36 stack pile air path | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.37 stack pile man path | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.38 stack pile man path | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.39 stack pile man path | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+## Vince, count 92 (tick 68,404): every thing of the list stamped with his seat
+stack.Vince.20 stack pot table still | mv Vince ante first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.21 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.22 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.23 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.24 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.25 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.26 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.27 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.28 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.29 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.30 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.31 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.32 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.33 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.34 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.35 stack pile table still | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.36 stack pile air path | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.37 stack pile air path | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.38 stack pile air path | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.39 stack pile air path | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+## every stamp on Donnie's MS lines, all counts, by lines
+    266 mv Donnie bet first 38050 since 38052 action push a bet cut 38148 alone undefined
+    432 mv Donnie call first 38868 since 38868 action top up cut 38892 alone undefined
+     96 mv Donnie call first 38868 since 38868 action top up cut null alone undefined
+      4 mv Donnie call first 38868 since undefined action undefined cut undefined alone undefined
+   1728 mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+    384 mv Donnie top_up first 38868 since 38868 action top up cut null alone undefined
+     16 mv Donnie top_up first 38868 since undefined action undefined cut undefined alone undefined
+## every stamp on Vince's MS lines, all counts, by lines
+    124 mv Vince ante first 68312 since 68312 action top up cut 68336 alone undefined
+     24 mv Vince ante first 68312 since 68312 action top up cut null alone undefined
+      1 mv Vince ante first 68312 since undefined action undefined cut undefined alone undefined
+   2356 mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+    456 mv Vince top_up first 68312 since 68312 action top up cut null alone undefined
+     19 mv Vince top_up first 68312 since undefined action undefined cut undefined alone undefined
+## counts
+MS lines: Donnie 2926, Vince 2980; NS lines 2760; carrying since 38892 or since 68336: 0 of MS, 0 of NS
+## the runner
+before root 1717 MB, memory 6859 MB; start 04:52:49
+exit 0; end 04:53:42; 52.803 s; lowest root 1703 MB, memory 6376 MB; after root 1717 MB, memory 6874 MB
+     ✓ rough, seed 1987, to tick 68,460: a read  48045ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:52:50
+   Duration  50.90s (transform 2.10s, setup 0ms, import 2.65s, tests 48.05s, environment 0ms)
+
