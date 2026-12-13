@@ -1,0 +1,29 @@
+WITH underYet (cea4e0a2)
+  pot at 22653 | stack.Donnie.5 | end tick 22707 | drawn height the tick before 796.72, on the end tick 797.00 | last drawn height 785.00 (+12.00 at the end tick) | world height on the last row 785.00 | world way ends 22723 | last row 22730
+      after the end: 22708: 797.00 to 791.00; 22711: 791.00 to 785.00; 22717: 785.00 to 791.00; 22720: 791.00 to 785.00
+  pot at 22653 | stack.Vince.5 | end tick 22705 | drawn height the tick before 790.81, on the end tick 785.00 | last drawn height 773.00 (+12.00 at the end tick) | world height on the last row 773.00 | world way ends 22720 | last row 22727
+      after the end: 22708: 785.00 to 779.00; 22711: 779.00 to 773.00
+  pot at 48545 | stack.Donnie.8 | end tick 48571 | drawn height the tick before 814.84, on the end tick 815.00 | last drawn height 809.00 (+6.00 at the end tick) | world height on the last row 809.00 | world way ends 48585 | last row 48592
+      after the end: 48582: 815.00 to 809.00
+  pot at 48545 | stack.Vince.14 | end tick 48575 | drawn height the tick before 820.83, on the end tick 821.00 | last drawn height 815.00 (+6.00 at the end tick) | world height on the last row 815.00 | world way ends 48588 | last row 48595
+      after the end: 48582: 821.00 to 815.00
+  pot at 62095 | stack.Donnie.18 | end tick 62135 | drawn height the tick before 826.71, on the end tick 827.00 | last drawn height 827.00 (+0.00 at the end tick) | world height on the last row 827.00 | world way ends 62150 | last row 62165
+      after the end: 62138: 827.00 to 821.00; 62157: 821.00 to 827.00
+  pot at 62095 | stack.You.2 | end tick 62115 | drawn height the tick before 802.91, on the end tick 803.00 | last drawn height 797.00 (+6.00 at the end tick) | world height on the last row 797.00 | world way ends 62129 | last row 62136
+      after the end: 62126: 803.00 to 797.00
+WITHOUT underYet (1679c4e3)
+  pot at 22653 | stack.Donnie.5 | end tick 22707 | drawn height the tick before 772.85, on the end tick 773.00 | last drawn height 785.00 (-12.00 at the end tick) | world height on the last row 785.00 | world way ends 22723 | last row 22730
+      after the end: 22717: 773.00 to 785.00
+  pot at 22653 | stack.Vince.5 | end tick 22705 | drawn height the tick before 772.89, on the end tick 773.00 | last drawn height 773.00 (+0.00 at the end tick) | world height on the last row 773.00 | world way ends 22720 | last row 22727
+      after the end: no change of drawn height
+  pot at 48545 | stack.Donnie.8 | end tick 48571 | drawn height the tick before 796.91, on the end tick 797.00 | last drawn height 809.00 (-12.00 at the end tick) | world height on the last row 809.00 | world way ends 48585 | last row 48592
+      after the end: 48576: 797.00 to 803.00; 48579: 803.00 to 809.00
+  pot at 48545 | stack.Vince.14 | end tick 48574 | drawn height the tick before 796.91, on the end tick 797.00 | last drawn height 815.00 (-18.00 at the end tick) | world height on the last row 815.00 | world way ends 48588 | last row 48595
+      after the end: 48576: 797.00 to 803.00; 48579: 803.00 to 809.00; 48585: 809.00 to 815.00
+  pot at 62095 | stack.Donnie.18 | end tick 62135 | drawn height the tick before 808.79, on the end tick 815.00 | last drawn height 827.00 (-12.00 at the end tick) | world height on the last row 827.00 | world way ends 62150 | last row 62165
+      after the end: 62141: 815.00 to 821.00; 62157: 821.00 to 827.00
+  pot at 62095 | stack.You.2 | end tick 62115 | drawn height the tick before 796.93, on the end tick 797.00 | last drawn height 797.00 (+0.00 at the end tick) | world height on the last row 797.00 | world way ends 62129 | last row 62136
+      after the end: no change of drawn height
+
+WITH | pieces 200 | drawn on the end tick above its last drawn height 6, at it 188, below it 6 | steps after the end of +6.000 mm 7, of -6.000 mm 9
+WITHOUT | pieces 200 | drawn on the end tick above its last drawn height 0, at it 108, below it 92 | steps after the end of +6.000 mm 185, of -6.000 mm 0
