@@ -35,8 +35,10 @@ const turnOnWay = (d: number, turns: number): number => (turns !== 0 || Math.abs
  * the list is the lower, as pileUnderAt has it). The world lays each on the pile's top as it arrives (cards.ts,
  * pathAt), so this is the height the pile gains before this one rests.
  */
+/** A way stepped by its own count and not by the clock's tick (cards.ts, stepPaths: a home way, a go way, a way in Sal's hand): its `pathEnd` is no tick to compare. */
+const offTheClock = (t: Thing): boolean => typeof t.data.homeN === "number" || typeof t.data.goN === "number" || typeof t.data.takeSince === "number";
 const underYet = (list: readonly Thing[], t: Thing): number => {
-  if (t.kind !== "stack" || !t.data.path) return 0;
+  if (t.kind !== "stack" || !t.data.path || offTheClock(t)) return 0;
   const end = pathEnd(t);
   const x = Number(t.data.toX);
   const z = Number(t.data.toZ);
@@ -44,7 +46,7 @@ const underYet = (list: readonly Thing[], t: Thing): number => {
   let add = 0;
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
-    if (!g || g === t || g.kind !== "stack" || !g.data?.path || g.heldBy !== null) continue;
+    if (!g || g === t || g.kind !== "stack" || !g.data?.path || g.heldBy !== null || offTheClock(g)) continue;
     const gEnd = pathEnd(g);
     if (!(gEnd < end || (gEnd === end && i < at))) continue;
     const gx = Number(g.data.toX);
