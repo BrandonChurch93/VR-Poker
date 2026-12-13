@@ -2614,9 +2614,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             )
           : null;
       // Round the cigar's take and through a sip the trunk is the clip's, as the head is (`look`): his hand is at his mouth where the clip has both.
-      // B7260 (3), (4): a laugh of this row that the game's action CUT is laid on over the going-over's own steps, by its
-      // own curve, not whole on the cut's step (STATED by the faces' owner: seed 9 of night.later, tick 92380, his head
-      // went down 15.11 degrees in that one step, 10.11 of them the laugh laid over). `laidOverOf`'s own rule for "the
+      // B7260 (3), (4), B7343: a laugh of this row that the game's action CUT is laid on by the going-in the laugh itself
+      // would have had on that step had it not been cut (an action's own going-over curve, counted from the laugh's
+      // begin), not whole on the cut's step: a laugh cut 4 drawn steps in stood at 0.3416 of the pose and went to 1 in
+      // that one step (seed 9 of night.later, tick 92380: his head went down 15.11 degrees, 10.11 of them the laugh laid
+      // over). A laugh 9 or more drawn steps old when cut is laid whole, as it was. `laidOverOf`'s own rule for "the
       // laugh he was in"; a laugh the row's beats stopped (no cut) is laid as it was.
       const easeIn =
         whole && o.laughEase !== false && s.cut === true && s.before?.action === "laugh" && s.before.since >= s.lineSince
