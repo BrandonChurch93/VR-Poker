@@ -37,3 +37,24 @@ ROUND 2, named at 11:33:57 AM MT, before any of it is made
      of tests/ for the file names that hold "pairs" or "cross"
      (git grep -l, names alone, KEY names left out).
  Nothing else is read in this round.
+
+ROUND 2 as made, written at 11:35:11 AM MT
+ 2a, 2b made as named. 2c made: layAt and pileUnderAt at things.ts
+  l.420, 440, 444, 446, 573, 577, 628, 1163, 1873. A MISS: the
+  search of tests/ for "pairs" or "cross" was far too wide (it
+  named some 280 files, faces, hands, shop and all); it told me
+  nothing and printed more names than a small search should.
+
+ROUND 3, named at 11:35:11 AM MT, before any of it is made
+ 3a. my own papers: b6883.way.paper.txt l.1 to 129. My prints whose
+     names begin b7441 or b7428 (names alone, KEY left out), and in
+     them the line numbers that hold "rise" or "6.000", then those
+     lines with 4 after each.
+ 3b. git, no fetch, numbers alone:
+     git diff --numstat 07307998 13599457 -- src tests config
+     git diff --numstat fb4b3b9c^ fb4b3b9c ; git log -1 of fb4b3b9c
+     (its hash and title).
+ 3c. on 07307998: git ls-tree --name-only of tests/, the names that
+     hold "pot", "land" or "heap" (KEY left out); in those files
+     the line numbers alone that hold "cross" or "through".
+ Nothing else is read in this round.
