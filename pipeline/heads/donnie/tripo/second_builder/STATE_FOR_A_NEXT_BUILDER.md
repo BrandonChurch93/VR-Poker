@@ -7324,3 +7324,36 @@ Paper B7686_5_THE_PAINT_AS_A_FORECAST_AND_NO_START.md (3594ea45b). The
 words are in B6356 item 332. No start begun; the grant of B7686 5
 (iii) is NOT used: my bound by launch is 617 s, over 600 s. Nothing
 is chosen. No bar MET.
+
+## End of turn, 7:44 AM MT Dec 13 (B7686 answered; NO start begun)
+
+By pgrep 0 run. Root free 2084 MB; memory available 5018 MB; /dev/shm
+used 2151 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Paper 3594ea45b (the paint as a forecast; no start); tool 20fb53de2;
+item 332 at cc6b336c0; mail's words at b0a91f1b6 (147 by wc -w), sent
+high priority, delivered, no attachment. The right word beside the
+sheet's json: b7678_sheet.reads.json.THE_RIGHT_WORD.txt (20fb53de2).
+The ONE start of B7686 5 (iii) was NOT begun: my bound by launch is
+617 s, over 600 s; by the ruling's own word that is no start and a
+mail naming the cells I would drop (the two laugh cells). Whether
+that grant still stands is the lead's to say: I treat it as NOT
+standing until ruled. NO read of the copy stands granted. The copy
+was NOT opened this turn. Nothing was made: no scratch picture, no
+scratch head, no tool for the start.
+Misses in the paper and not in the mail: CHEEK's texels lie inside
+PATCH's box, so the paint needs a shape, not a box; the rough's
+texels are by the nearest point, 193 only; which way v runs in the
+fit rests on a weak sign (0.417 against 0.114); the sheen's share is
+UNKNOWN (0.853 to 0.890 under X1); face and teeth share the picture,
+and whether teeth texels lie in the box is NOT READ; with hue NOT
+RECKONED; bake_tier.py would undo a paint too; fit_mouth.py read by
+one grep only; the other choice of cells (drop rough: 393 s).
+Misses in no paper until this line: one draft of the mail (159
+words) failed the gate and was not committed; to pass it the mail
+dropped "0.29 to" and the word that the lead's "pack" is my reading.
+The head file of record was opened "rb" by my tool in the join's
+tree: reading only, as the ruling's (i) asks; I name it here. The
+laugh's 140.5 s is from ONE kept record of Dec 12 (the seat's own
+view, memory then lower): thin. I did not look for a kept rough
+launch time beyond my own folders' names. Item 332's first line is
+over 76 columns, as item 331's is.

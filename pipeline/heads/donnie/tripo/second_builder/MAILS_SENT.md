@@ -2202,3 +2202,5 @@ tools/pack.mjs makes reviewer packs, opens no head file; the colour picture
 lies inside the head file, so the served scratch is a head file's copy.
 Right word written. Paper 3594ea45b; item cc6b336c0. Root 2084 MB. Nothing
 chosen or placed. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 7:44 AM MT Dec 13, high priority, delivered; the words above, 147 by wc -w; no attachment.
