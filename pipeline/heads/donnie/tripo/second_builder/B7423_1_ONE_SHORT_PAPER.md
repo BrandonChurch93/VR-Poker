@@ -16,7 +16,7 @@ pushed rule stands: 0.67. (3) Each run took 5 s; in my forecast.
 ## (a) The box's three means at the front cheek, one rule
 
 Rule: mean of the px levels over the box, red, green, blue.
-Third row of numbers: the same scaled so green is the copy's.
+The last two columns: the same scaled so green is the copy's.
 
 | what | red | green | blue | scaled red | scaled blue |
 |---|---|---|---|---|---|

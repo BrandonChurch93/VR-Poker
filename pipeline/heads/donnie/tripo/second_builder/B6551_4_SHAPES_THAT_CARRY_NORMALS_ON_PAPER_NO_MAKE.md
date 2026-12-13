@@ -17248,3 +17248,56 @@ Records: b7412_one_read.reads.json, b7412_one_run
 No head file, source or config line changed. No second
 start. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7423: the paper of (1) and the one start at red times 0.67, written 10:03 PM MT Dec 12: item 295
+MY MISSES FIRST. (1) The model's driver ran three times where
+my rule said once: unrounded px gave 2,203 for A's 2,144;
+then my target 2.1529 where my pushed rule says 2.153. The two
+name 0.66 and 0.67; the pushed rule stands: 0.67. (2) My count
+forecasts FELL: 392 (HELD 400 to 560), stay 332 (340 to 490).
+(3) The record's "what" line opens "B7412 (5)"; the tool's
+text is stale; the run is B7423 (2).
+GUARD: the lead's "721 stay": in my paper 721 is run X's
+COUNT; of A's 2,144 px 673 stay. My paper stands.
+(1) The paper: B7423_1_ONE_SHORT_PAPER.md, pushed at
+b923d72fb before the start. (a) front cheek's means: F3's
+copy 174.6, 122.4, 109.1; drawn 226.3, 137.9, 108.7; at 0.8
+212.4, 136.4, 107.5. (b) MODEL names red times 0.67, H
+2.2606, means 200.0, 135.0, 106.2. (c) the row colours only
+the mesh named head, both tiers; eyes, hair, teeth not; lips,
+lids, ears in texels NOT READ. (d) bounce grey times 0.949
+MEASURED; curve times 0.896 MODEL; grade off 4.9339
+MEASURED; skin's own colour NOT MEASURED at the cheek.
+(2) ONE start, red times 0.67 by the run switch, no commit:
+10:01:23 to 10:03:13 PM, exit 0, 110 s of 162 (forecast 105
+to 130), memory's least 2,244 MB at 25.1 s (forecast 2,100
+to 2,450), root's least 2,167 MB. Join's tree after: 0 lines.
+MEASURED on the still (77619e7d), forecast beside:
+- count beside 2,144: 392 (477) FELL; stay 332 (415) FELL;
+  the wider box 600 beside 4,381 (no forecast).
+- H over A's px 2.4148 (2.455) HELD.
+- H at the front cheek 2.2593 (2.257) HELD.
+- front cheek's means 200.6, 135.6, 106.8 (200.4, 135.4,
+  106.5) HELD.
+- first box's means 168.3, 119.8, 91.1 (169.0, 119.7, 90.9)
+  HELD.
+Beside the approved H: front cheek 2.2593 over F3's copy
+2.153, 1.0494 times, inside 5 percent. Side: 2.4148 over
+P3's copy 1.740, 1.388 times, on the box with its two marks.
+Scaled to the copy's green the cheek is 181.1 red (6.5 over
+the copy's) and 96.4 blue (12.7 under). The drawn cheek is
+also brighter: green 135.6 beside the copy's 122.4.
+BY EYE on the pair at three times: the patch is still seen,
+paler; the skin beside it has gone sallow, a yellow tan.
+This is a reading. No change is made or proposed here.
+(3) The side: I would not stand behind a box set blind; only
+one set by a script whose rule is pushed first and which
+prints the box and no mean.
+Pictures: b7423_still_run_X_red_times_0.67_film_night_later
+_s3_t190.png 77619e7d; b7423_first_box_A_beside_X_red_times
+_0.67.1x.png e24b54f5; the same .3x.png e8623af2.
+Records: b7423_model.reads.json, b7423_one_run.reads.json,
+b7423_one_run.record.json.
+No head file, source or config line changed. No second
+start. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

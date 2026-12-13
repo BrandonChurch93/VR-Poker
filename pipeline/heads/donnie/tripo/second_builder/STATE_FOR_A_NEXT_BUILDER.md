@@ -5037,3 +5037,7 @@ carried by its own miss at 0.8), HELD ranges beside each:
   within 1.5.
 - seconds: low 105, high 130; bound 162 by timeout. Memory's
   least: 2,100 to 2,450 MB; the tool stops under 1,600 MB.
+
+## B7423 answered: the paper of (1), the one start at red times 0.67, 10:03 PM MT Dec 12 (B7423; item 295)
+
+See item 295 in B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md and B7423_1_ONE_SHORT_PAPER.md. A reading; no change made; nothing MET.
