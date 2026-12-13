@@ -8167,3 +8167,11 @@ EACH FORECAST (45.208, not re-worded): G1 l.91 RED, piece 4, that number: STOOD,
 THE SUM AGAINST THE PRINT, another road: the print's 15 gaps of each of the four l.180 rows are the sum's VARIANT B lists to the 0.1 mm (60 of 60); the least 6.7, 6.7, 3.7, 3.7 mm.
 A read on scratch calls no bar MET. No retry, no second start. Nothing named, offered or laid.
 READS NAMED NOW for B7754 5 (i), (ii), reading only: tests/table.potfree.test.ts l.76 to l.95; src/scenes/table/money.ts on 7892833d (l.193 to l.270, freePotPlace; toPot); src/scenes/table/cards.ts (startPath: what a stack on its way holds of where it goes, toX, toZ, toYaw, and the height it comes to lie at); src/scenes/table/things.ts (pileUnderAt, restOf: the height a lander is given); my sums. For 6: the loop's own files /dev/shm/b7683/beat2.sh, beat2.out and /dev/shm/b7657/beat.log.
+
+## 45.214 (11:31:03 AM MT, Dec 13) B7754 5 (i), (ii), (iii) and 6 on paper: kit/notes/b7754/PAGE.5.md
+(i) l.91 reads x and z alone and gives all 15 places in the flat; the pass is never reached at piece 4 (the form's loop returns place 6 first); a laying that moves a piece for its level cannot keep it; one that gives the height alone keeps it by sum (0 pairs; 15: 12 levels, 72 mm; 34: 21 levels, 126 mm) but leaves 7 of 14 (21 of 33) with no stack one level under holding the middle; not typed, not a way.
+(ii) the second table's cause FOUND by file as he says (l.229, l.235, l.239), and the holder not counted can be a LAIN stack too; least change 6 in, 2 out in money.ts alone (lain first, then those on their way by pathEnd, cards.ts l.171); NOT typed; forecast l.91 RED still (piece 3 by sum, WEAK), l.180 NOT RED. My own fill of 34 in the order laid: 22 levels, 132 mm, 0 pairs (his 22, 132, 0); the night's 34 NOT CAST by me.
+(iii) item 8 stands at 45.211.
+6 the 407 was to the loop's fetch of agent/blender-table-beat (beat2.sh l.9); 8 lines, beats 15 to 18 twice each; the loop has ENDED by its own count, processes 0.
+SLIP SAID: none found in this entry's reads; each was named on 45.213 first.
+Nothing named, offered or laid. No bar MET.
