@@ -1,0 +1,15 @@
+cea4e0a2.s2 | pots 12, pieces 200 | rows both hold 14194, another world place 0 | drawn on E = last drawn 188 | drawn on T = last drawn 150 | drawn on T = world last 147 | no T 0 | last drawn = world last 197
+    last drawn place off the world's by more than 1 mm: 3: Donnie.14@28736, Sal.4@28736, Donnie.8@57687
+    world height changes after the way has ended: 3: Sal.9 52503: 845.00 to 839.00; Sal.13 52504: 857.00 to 851.00; Donnie.18 62157: 821.00 to 827.00
+1679c4e3.s2 | pots 12, pieces 200 | rows both hold 14194, another world place 0 | drawn on E = last drawn 108 | drawn on T = last drawn 70 | drawn on T = world last 67 | no T 0 | last drawn = world last 197
+    last drawn place off the world's by more than 1 mm: 3: Donnie.14@28736, Sal.4@28736, Donnie.8@57687
+    world height changes after the way has ended: 3: Sal.9 52503: 845.00 to 839.00; Sal.13 52504: 857.00 to 851.00; Donnie.18 62157: 821.00 to 827.00
+2496666c.s2 | pots 12, pieces 200 | rows both hold 14194, another world place 0 | drawn on E = last drawn 188 | drawn on T = last drawn 149 | drawn on T = world last 146 | no T 0 | last drawn = world last 197
+    last drawn place off the world's by more than 1 mm: 3: Donnie.14@28736, Sal.4@28736, Donnie.8@57687
+    world height changes after the way has ended: 3: Sal.9 52503: 845.00 to 839.00; Sal.13 52504: 857.00 to 851.00; Donnie.18 62157: 821.00 to 827.00
+5a950737.s2 | pots 12, pieces 200 | rows both hold 14194, another world place 0 | drawn on E = last drawn 188 | drawn on T = last drawn 149 | drawn on T = world last 146 | no T 0 | last drawn = world last 197
+    last drawn place off the world's by more than 1 mm: 3: Donnie.14@28736, Sal.4@28736, Donnie.8@57687
+    world height changes after the way has ended: 3: Sal.9 52503: 845.00 to 839.00; Sal.13 52504: 857.00 to 851.00; Donnie.18 62157: 821.00 to 827.00
+07307998.s2 | pots 1, pieces 34 | rows both hold 2995, another world place 0 | drawn on E = last drawn 2 | drawn on T = last drawn 2 | drawn on T = world last 2 | no T 0 | last drawn = world last 34
+    last drawn place off the world's by more than 1 mm: 0: none
+    world height changes after the way has ended: 0: none

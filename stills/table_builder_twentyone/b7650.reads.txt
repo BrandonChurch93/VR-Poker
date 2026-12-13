@@ -34,3 +34,16 @@ ROUND 2, named before it is made (no start):
    its count of rows by pot, and its rows of stack.Donnie.18,
    stack.Vince.6 (ticks 62,148 to 62,160) and stack.Sal.9,
    stack.Sal.13 (ticks 52,494 to 52,507).
+
+ROUND 2 (a) MADE, written 5:22:50 AM MT, before any further read.
+ V1 STOOD: 0 rows of another world place, each of the 4.
+ V2 STOOD for 1679c4e3, 2496666c and 5a950737: the same 3
+   pieces on the same ticks. The kept print of 07307998 holds
+   1 pot and 34 pieces, and none of the 3: it says nothing.
+ V3 STOOD: the same 3 pieces in each of the first four.
+ V4 STOOD: 188, 108, and 188 for 2496666c and for 5a950737.
+ V5 FELL: the drawn height on T is the world's last height
+   for 147 of 200 on cea4e0a2; I said 180 to 194. (On T a
+   piece may still be drawn on its arc; the measure is mine
+   and a poor one.)
+ Round 2 (b) and (c) follow as named.
