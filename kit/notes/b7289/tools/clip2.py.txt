@@ -1,0 +1,36 @@
+# BY SUM, no start (B7301 5): what the probe's rows become with the fold floor, from a print as it stood.
+# The reader with the floor gives out, while a given-up card rides or goes on, the old place with its height no lower
+# than the lower of move.from's y and move.to's y. From the print: move.from's y is the reader's p at the touch; move.to's
+# y is taken as the world's y of the card on that tick (the form that fits seed 8's two prints, 45.66). The drawn y
+# is the reader's y plus what the old print has between the two on that row.
+# usage: clip2.py <old print> <cards,comma> <touch> <letgo> <last> [<new print>]
+import re,math,sys
+def load(F):
+    P={}
+    for l in open(F):
+        m=re.match(r"ZZP (\S+) tick (\d+): step ([\d.]+) mm; drawn \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); world \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); onmove (\w+)(?: way \S+ p \(([-\d.]+), ([-\d.]+), ([-\d.]+)\))?",l)
+        if m: P.setdefault(m[1],{})[int(m[2])]=dict(step=float(m[3]),dr=tuple(map(float,m.groups()[3:6])),w=tuple(map(float,m.groups()[6:9])),part=m[10],p=tuple(map(float,m.groups()[10:13])) if m[11] else None)
+    return P
+A=load(sys.argv[1]); cards=sys.argv[2].split(','); touch,letgo,last=map(int,sys.argv[3:6]); B=load(sys.argv[6]) if len(sys.argv)>6 else None
+tot=[0,0,0]
+for c in cards:
+    R=A[c]; fy=R[touch]['p'][1]; new={}
+    for t in sorted(R):
+        d=R[t]['dr']
+        if R[t]['part'] in('rides','goes') and t>=touch:
+            fl=min(fy,R[t]['w'][1]); py=R[t]['p'][1]; new[t]=(d[0],round(max(py,fl)+(d[1]-py),1),d[2])
+        else: new[t]=d
+    onway=[t for t in sorted(R) if t>=touch and R[t]['part'] in('rides','goes')]
+    def st(rows,ts): return max(math.dist(rows[t],rows[t-1]) for t in ts if t-1 in rows)
+    old={t:R[t]['dr'] for t in R}
+    ride=[t for t in onway if R[t]['part']=='rides' and t>touch]; go=[t for t in onway if R[t]['part']=='goes']
+    u0=sum(1 for t in onway if old[t][1]<740.0); u1=sum(1 for t in onway if new[t][1]<740.0); tot[0]+=u0; tot[1]+=u1
+    lo=round(min(fy,min(R[t]['w'][1] for t in onway))+ (R[touch]['dr'][1]-fy),1); hi=min(old[touch][1],old[last][1])
+    print(f"{c}: BAND for the least drawn y with the floor: {lo} to {hi} (the lower of the reader's y at the touch and the world's least y on the way; to the lower of the drawn y at the touch and at rest)")
+    print(f"{c}: as it stood: least y {min(old[t][1] for t in onway)}, rows under 740.0 {u0}, greatest step riding {st(old,ride):.1f} going {st(old,go):.1f} mm, at rest from tick {max(onway)+1} | BY SUM with the floor: least y {min(new[t][1] for t in onway)}, rows under 740.0 {u1}, greatest step riding {st(new,ride):.1f} going {st(new,go):.1f} mm, at rest from tick {max(onway)+1}")
+    if B:
+        G=B[c]; ow=[t for t in sorted(G) if t>=touch and G[t]['part'] in('rides','goes')]
+        u2=sum(1 for t in ow if G[t]['dr'][1]<740.0); tot[2]+=u2
+        both=[t for t in new if t in G]
+        print(f"   READ on the new print: least y {min(G[t]['dr'][1] for t in ow)}, rows under 740.0 {u2}, greatest printed step riding {max(G[t]['step'] for t in ow if G[t]['part']=='rides' and t>touch):.1f} going {max(G[t]['step'] for t in ow if G[t]['part']=='goes'):.1f} mm, at rest from tick {max(ow)+1}; against the sum over {len(both)} rows: greatest difference x or z {max(max(abs(G[t]['dr'][0]-new[t][0]),abs(G[t]['dr'][2]-new[t][2])) for t in both):.2f} mm, y {max(abs(G[t]['dr'][1]-new[t][1]) for t in both):.2f} mm; rows whose part differs {sum(1 for t in both if G[t]['part']!=R[t]['part'])}")
+print(f"rows under 740.0, these cards: as it stood {tot[0]}, by sum with the floor {tot[1]}"+(f", read {tot[2]}" if B else ""))
