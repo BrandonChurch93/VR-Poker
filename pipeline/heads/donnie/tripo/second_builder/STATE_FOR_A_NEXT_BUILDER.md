@@ -6862,3 +6862,27 @@ The same tool reads my own scratch stills (A, F0, F10, T, N, H, B2, G4).
 ## B7645 5 and 6: on paper, no start, 5:10 AM MT Dec 13 (B7645; item 324)
 
 Paper B7645_5_ONE_SHORT_PAPER.md at 81003e819. No start. The lamp's bounce carries 76% of the patch (another's). A next start is NAMED, not granted: T5 then T5B2 (b7645_env.sh). The pushed sheet carries no px of P3; the whole sheet lies git-ignored at deliver/b7645/.
+
+## End of turn, 5:10 AM MT Dec 13 (B7645 answered on paper; no start)
+
+By pgrep 0 run. Root free 2106 MB; memory available 5053 MB; /dev/shm
+used 2123 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Paper 81003e819; item 324 at c1f183539; mail's words at dd3cf26ed
+(141 by wc -w), sent high priority, delivered, with the PUSHED sheet
+(F0 and F10, no px of P3) laid beside it for the lead alone.
+NO start and NO read stands granted now. B7645 6's one read of P3's
+copy is MADE. The whole sheet with P3's cut lies un-pushed at the
+repository's root, deliver/b7645/b7645_sheet.F0_P3_F10.jpg (sha256
+46e3d13b...), until the lead lifts B5986 (2) and B6164 (3) in words;
+it is NEVER added to a commit by me without that word.
+A next start is NAMED, not granted: T5 then T5B2 (b7645_env.sh;
+outcomes N1 to N6 in the paper). Its script is not yet written.
+Misses in the paper and not in the mail: my count from reckoned light
+runs under at the clip's edge (M4); the cuts are small, 1 to 1 (M5);
+his top 2% and man-fill 2% of the patch; outcomes N1 to N6 and the
+start's seconds and lows; O1 to O6 line by line.
+Misses in no paper until this line: I laid the pushed sheet beside
+the mail unasked (the lead asked for path and hash); the pushed
+sheet's middle frame is headed "P3 (a copy)" though it holds no px of
+P3 (the words inside the frame say so); the paper says the man-fill's
+share is 2% where the number is 1.6%.

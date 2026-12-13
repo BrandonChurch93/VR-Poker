@@ -2104,3 +2104,5 @@ The patch is set by the lamp's bounce, 76%: lights.ts 969, 1092; look.json 25 to
 Cheek: 466 and 509 clip in red alone; at 1.40 FARTHER from P3.
 Named, not granted: his top at half, then that with bounce times 2; reckoned patch 0.2370, cheek 0 clipped.
 No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 5:10 AM MT Dec 13, high priority, delivered; the words above, 141 by wc -w; the pushed sheet (no px of P3) laid beside the mail.
