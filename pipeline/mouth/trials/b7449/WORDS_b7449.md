@@ -48,3 +48,16 @@ nothing written into a head's file or beside it.
 No start. No line under src. No head's file changed; the two are read by search only, as granted. 4 (b) stays on
 paper, not granted. Half A closed as a reading; half B a road held; neither offered. (D6), (D7) NOT MET as worded.
 Nothing named, placed, offered or laid.
+
+## Added at 10:37 PM MT, after the search ran and before the hand read it names (old lines left)
+
+- The search's print is in out/search_1.txt, not yet read into a paper. It answers for the pair's two blobs.
+- One more hand read, by number only, no word searched and no byte shown: the blob number (git hash-object) of
+  my three scratch copies, so the paper can say whether the heads my stills of b7419 and b7430 drew are the
+  pair's own bytes: /dev/shm/mi/b6374/draw/vince_tip.rough.glb, /tmp/b7419/public/assets/men/vince-head.rough.glb,
+  /tmp/b7419/public/assets/men/vince-head.film.glb. Their sizes by name (read just now): 3,539,896, 3,539,896,
+  9,989,532 bytes, the same as the pair's two.
+- (W6) All three give the pair's blob numbers (b8de1b3f, b8de1b3f, 4bcaaff2). Trust 8 in 10. Falls if any
+  differs; then the answer stands for the pair's files only, and I say so first.
+- If the lead holds this read to be outside the ONE read granted, it is my fault to name, and the lines that
+  rest on it fall away; the two answers do not rest on it.
