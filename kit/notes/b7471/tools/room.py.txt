@@ -1,0 +1,28 @@
+import re,math
+D={};V={}
+for ln in open('hand.b7452.txt'):
+    m=re.match(r'B74\d\d (D|V|VT) tick (\d+) \| (?:top up \d+ )?count (\d+) \|(.*)',ln)
+    if not m: continue
+    p0=re.search(r'p0 ([\d.]+) flat ([\d.]+) near ([\d.]+) nearflat ([\d.]+)',m.group(4))
+    p1=re.search(r'p1 ([\d.]+) flat ([\d.]+) near ([\d.]+) nearflat ([\d.]+)',m.group(4))
+    (D if m.group(1)=='D' else V)[int(m.group(3))]=(float(p0.group(1)),float(p0.group(3)),float(p1.group(1)),float(p1.group(3)))
+def runs(T,idx,lim=30.0):
+    cs=sorted(c for c in T if T[c][idx]<=lim); out=[]
+    for c in cs:
+        if out and out[-1][1]==c-1: out[-1][1]=c
+        else: out.append([c,c])
+    return out
+for name,T in (('Donnie',D),('Vince',V)):
+    print(name,'counts read',min(T),'to',max(T))
+    for lab,idx in (('middle p0',0),('nearest p0',1),('middle p1',2),('nearest p1',3)):
+        r=runs(T,idx); print('  within 30:',lab,r,'counts',sum(b-a+1 for a,b in r),'least',min(T[c][idx] for c in T))
+def least(T,cs): return (round(30-max(T[c][1] for c in cs),1), round(30-max(T[c][3] for c in cs),1), round(30-min(T[c][0] for c in cs),1), round(30-min(T[c][2] for c in cs),1))
+print('room = 30 - nearest; (p0, p1, best by middle p0, best by middle p1)')
+for lab,cs in (('D1 16 others 62-77',range(62,78)),('D1 19 others 62-80',range(62,81)),('D2 16: 62-69',range(62,70)),('D2 19: 62-71',range(62,72)),('D3 61-63',range(61,64))):
+    print(' ',lab,least(D,cs))
+for lab,cs in (('V1 41-47',range(41,48)),('V1b 42-46',range(42,47)),('V2 42-47',range(42,48)),('V2 85-88',range(85,89)),('pile1 48-55',range(48,56)),('pile1 76-83',range(76,84)),('pile1 92-99',range(92,100))):
+    print(' ',lab,least(V,cs))
+print('by fours, Donnie 56-91:')
+for c in range(56,92,4): print('  ',c,c+3,D[c],'room',round(30-D[c][1],1),round(30-D[c][3],1))
+print("stack's own place over the spot: k, up, with full scatter")
+for k in range(0,10): print('  ',k,3+6*k,round(math.hypot(math.hypot(4,4),3+6*k),1))

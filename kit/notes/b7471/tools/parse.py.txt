@@ -1,0 +1,22 @@
+import re,sys
+rows={'D':[], 'V':[]}
+for ln in open('hand.b7452.txt'):
+    m=re.match(r'B74\d\d (D|V|VT) tick (\d+) \| (?:top up \d+ )?count (\d+) \|(.*)',ln)
+    if not m: continue
+    who='D' if m.group(1)=='D' else 'V'
+    rest=m.group(4)
+    now=re.search(r'now (\S+) step (\d+)',rest); dr=re.search(r'drawn (\S+) step (\d+)',rest)
+    p0=re.search(r'p0 ([\d.]+) flat ([\d.]+) near ([\d.]+) nearflat ([\d.]+)',rest)
+    p1=re.search(r'p1 ([\d.]+) flat ([\d.]+) near ([\d.]+) nearflat ([\d.]+)',rest)
+    low=re.search(r"low(?: over felt)? (-?[\d.]+)",rest)
+    key=(now.group(1).split('.')[-2]+'.'+now.group(1).split('.')[-1]+' s'+now.group(2), dr.group(1).split('.')[-2]+'.'+dr.group(1).split('.')[-1]+' s'+dr.group(2), p0.groups() if p0 else None, p1.groups() if p1 else None, low.group(1) if low else None)
+    rows[who].append((int(m.group(3)),m.group(1),key))
+for who in rows:
+    r=rows[who]; print(who,len(r))
+    i=0
+    while i<len(r):
+        j=i
+        while j+1<len(r) and r[j+1][2]==r[i][2] and r[j+1][0]==r[j][0]+1: j+=1
+        k=r[i][2]
+        print(f"{r[i][0]:>3}-{r[j][0]:<3} now {k[0]:<28} drawn {k[1]:<28} p0 {k[2]} p1 {k[3]} low {k[4]}")
+        i=j+1
