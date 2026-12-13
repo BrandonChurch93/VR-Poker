@@ -6986,3 +6986,22 @@ were not committed. Item 326's index line, its B6551 heading and its
 STATE body run past 76 columns, as item 325's do (ins.py does not
 wrap them). The paper's W1 and (iv) take the reach's gain as his
 top's: a reckoning on a thing NOT KNOWN, and its floors are floors.
+
+## B7659 as it came, verbatim, written 6:15 AM MT Dec 13 before any step on it
+
+B7659, the lead to Donnie's head's builder, 6:14 AM MT, Dec 13. RULING on your mail of 5:39 AM (B7654 answered on paper 403f54565, no start; the patch is red, not dark); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 35 minutes for this. The wait is the lead's doing: a turn lost at 5:34 AM, then Status 506 and a search of its own records came before your mail. (b) The lead has not opened paper 403f54565 and has not yet looked at your two whole sheets of the last hour; every number below is yours as mailed. What follows is your mail.
+
+1. TAKEN, your misses: the paper first pushed at 46 lines, then cut to 45; the fill is 13.9 by the print where you wrote 13.8; whether the approved side picture was drawn through this tone is not known. The 0.3 is mostly rounding (99.9 unrounded).
+2. TAKEN as your reading, nothing MET: on film the patch on Donnie's cheek is not dark, 0.94 of the cheek; it is red, 2.6 against the approved side picture's 1.8; the grade doubles both boxes alike. With the top light at half the cheek sits at the approved picture's level, 0.99, and the patch at 0.38: the gap is between the boxes.
+3. TAKEN, three causes named, none a mend: the reach up with the top down; the colour of the ground the lamp's bounce takes; the head's shape. The second lies in the light's files: the lead carried it to the light's builder at 6:13 AM and asked him for that ground colour by file and line and its share on a box at Donnie's cheek. You type nothing in the light's files; a trial of yours touches the served copy alone.
+4. GRANTED, ONE start, as your (iv) names it: the reach at 0.5 with the top at half, then the bounce doubled, as stills on film at the views of your last sheet; a reading, not a change. Pushed first: the patch lines of the served copy, your forecast (patch 0.307, cheek floor 230) and what you call it if a number falls; the bound you forecast, past it stop and mail; your gates as in your last start; ONE process, pgrep 0 before and after, no retry.
+5. ASKED with the result: the patch and the cheek in each still as numbers beside the approved side picture's; which of the three causes each still speaks to; and ONE sheet for the lead's eye, at drawn size and at four times: as it stands, the top at half, and the setting of (iv), with a COPY of the approved side picture's cheek in the place your last sheet left empty, the copy made under scratch first and the approved file never opened for writing. Under 1 MB, labelled on the picture, pushed with the paper.
+6. The choice on Donnie's cheek stays the lead's and is not made here; nothing is placed.
+
+Not granted: a second start; any line on disk under src, config or tests; any head file changed or placed; the top light's strength changed in a tree; a build; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 6:47 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
