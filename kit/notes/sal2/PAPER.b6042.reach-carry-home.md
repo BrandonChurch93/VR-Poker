@@ -8221,6 +8221,67 @@ KEPT: /dev/shm/b7458 (WORDS, the scratch file, the copy, run15.sh, t.sound.bars.
 prints, man.wayA.ts) and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed;
 B1 NOT MET; nothing called MET. Nothing named, offered or laid; no word to another builder.
 
+## 119. B7466: the two records' 0.30 rad head-step bars read four ways in ONE process (18 s of 42, exit 0, 5 passed): all 20 green; what lays the 12.97 and the 11.03; B1's wording against the with-sound numbers (11:01 PM MT, Dec 12, 2026)
+
+ONE start, ONE process: 10:59:15 to 10:59:33 PM MT, 18 s of 42 (my low 16, high 34), exit 0, 5 tests passed. Forecast
+first at bb85fa41. 164a8e49's tree, man.ts c42eee386727 before and after, status 0; the copy of as it stood under tests/
+(fcc19e79afc5) and the scratch file removed at once after. Rows asked on the sounded puppets: F1.04 and B2.r01 SOUND
+LAID; A1.10, A1.11 not rows the loader gives a sound. Root before 2,094 MB, least 2,080, after 2,094; memory least
+5,727. Tree at rest on ff16c96a. No line under src; no test of record changed or run; no page.
+
+MISSES AND SLIPS FIRST
+(a) M4 FELL: I forecast the sound would move the most by over 0.005 rad on 3 of 5 rows. It moves it on 2 of 5, by
+    0.0015 rad (F1.04 seed 3: 0.2055 to 0.2070), and on the other 3 by 0.0000. M1, M2, M3, M5 HELD.
+(b) MY RECKONING OF THE TIME WAS HIGH: I left 92424 out as not fitting under 60 s (high 61 with it); the start took
+    18 s, so with the night's 22 to 25 s it would have fitted. 92424 with the sound stays NOT READ. No second start.
+(c) Left out as said before: the records' second read (laughOver false; a print, no bar).
+
+THE BARS (MEASURED: /dev/shm/b7466/t.headstep.log; python3 on rows.headstep.json; prints beside this paper)
+The most of body.mount's turn a drawn step, rad: as it stood null | as it stood sound | way A null | way A sound
+  scene.sal.laugh-stop-headstep, F1.04
+    film 1987:   0.1869 | 0.1869 | 0.1869 | 0.1869   (row's tick 185, the stop's step)        GREEN x 4
+    film 3:      0.2055 | 0.2070 | 0.2055 | 0.2070   (null tick 57 laugh.3.11; sound tick 73 laugh.3.15)  GREEN x 4
+    rough 1987:  0.1869 | 0.1869 | 0.1869 | 0.1869                                             GREEN x 4
+    rough 3:     0.2055 | 0.2070 | 0.2055 | 0.2070                                             GREEN x 4
+  men.laughstop-headstep, B2.r01
+    rough 5:     0.2370 | 0.2370 | 0.2370 | 0.2370   (row's tick 65, the stop's step; 13.58 deg) GREEN x 4
+Way A against as it stood on every step of every row: 0.000000 rad apart, null and sound (no cut in these rows).
+Sound against null on any one step, the greatest: F1.04 0.0825 rad (4.73 deg) on the row's tick 201; B2.r01 0.0904 rad
+(5.18 deg) on tick 13. The stop's own step reads the same to 4 decimals with and without the sound on all five rows.
+So: the two records hold with the sound laid, and their greatest steps are steps the sound does not move.
+
+B7466 (5), BY FILE AND BY PRINT, ZERO STARTS: WHAT LAYS THE 12.97 AND THE 11.03
+MEASURED (python3 on B7458's and B7343's kept prints): the CHEST bone's turn reads the same with the sound and with
+the sound null on every drawn step of the three windows of night.later 9 (48 steps, way A): 0.0000 deg apart. The sound
+moves the head and neck only (up to 11.23 deg of body.mount on 92364).
+- 11.03 on 92408: the chest turns 11.89 of it. 92408 is the 11th drawn step of the laugh begun 92364, clip
+  sal.action.laugh.3 (section 101 (4)), laid over at size 1.0000. That clip's 11th step uncut at rest turns
+  body.mount 11.78 deg (this start: F1.04 seed 3, tick 57, laugh.3.11; its 15th 11.78; its 7th 10.10). TERM: the
+  laid-over laugh clip's own key (the rock, on the found list), carried by the trunk. Not the laugh's lift, not its
+  shake, not the row's own turn: those are the face's and turn head and neck (body.ts 100 to 113), and here they take
+  0.86 deg OFF the chest's 11.89.
+- 12.97 on 18920: the chest turns 11.95 of it, the same with and without the sound; the sound's part is 13.11 to
+  12.97. It is the 11th drawn step of the laugh he is in as his own action (not laid over, not cut yet). TERM: the
+  body's clip key on that step. WHICH CLIP: NOT READ (no print of mine holds that laugh's variant); the size is
+  laugh.3's 11th-step rock.
+- NOT READ by name: the clip's key by file in the glb for step 11 (section 105 read 14.2 by file for another step).
+
+B1'S WORDING AGAINST THE WITH-SOUND NUMBERS, for the lead to rule
+B1 as pushed (7d23c086, WORDS.b6429-collars-kept-bars-and-forecast.md line 18): "B1. On the action's first tick on
+nights 11, 14, 16, 27 the hold's step is 30 mm or less". NOT MET by its letter on nights 14 and 27 (32.3, 32.8 mm).
+- B1 reads the hold's step of his hand in mm. It names no head, no laugh and no sound. No with-sound number of
+  tonight (all are turns of head or chest in deg, on night.later 9 and two rows at rest) reads on B1's letter.
+- B1's own numbers (6.8, 32.3, 9.0, 32.8 mm) were read in the unit with the sound null, as every unit read of mine was.
+  Whether a sounded row plays on those four ticks, and the hold's step there with the sound laid: NOT READ.
+- RECKONED, not measured: no change. By file the sound enters at faceAt (head and neck); by print the chest does not
+  move with it (0.0000 deg on 48 steps); the hold is the hand's.
+- So B1 stays NOT MET in its words. On paper only, not asked: one unit read of the action's first tick on nights 14
+  and 27 with the sound laid would turn the RECKONED into MEASURED.
+
+KEPT: /dev/shm/b7466 (WORDS, the scratch file, the copy, run16.sh, t.headstep.log, rows.headstep.json, cmp and unit
+prints) and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed; B1 NOT MET;
+nothing called MET. Nothing named, offered or laid; no word to another builder.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8582,3 +8643,5 @@ CORRECTION to section 116 and its ADDED line (10:32 PM MT, Dec 12): "0.0081 deg"
 ADDED with section 117 (B7448): ONE start (28 s of 50, exit 0): as it stood, with the row's sound, the unit is the page as it stood on all 13 counts (0.0075 deg at the most). With the sound the head's turn on the cut is 12.91 deg as it stood and 4.76 with way A, the pages' own numbers; the greatest step after it, on 92392, is 11.94 and 10.57, nearly all the chest's. The unit's 17.06 and 8.14 were read with no sound and are not the page's. Bar 3, the 13.11 and the pins with the sound: NOT READ. Nothing called MET.
 
 ADDED with section 118 (B7458): ONE start (31 s of 55, exit 0, 4 passed), both sides in one process with the rows' sound: way A's three bars are green with the sound and every size is the same as with the sound null (0.000000 apart, both sides, all three cuts). What moved with the sound is the head: on the cut 12.91 | 4.76 (null 17.06 | 8.14). Withdrawn as measures of the page: 17.06, 8.14, my -15.11, -7.22, 10.11, 13.11, 11.6, 11.5, 11.9, a6f3a7a2's 5.95 and -4.97, and my cut-step proposal's numbers. Found with the sound on both sides alike, not chased: 12.97 deg on 18920, 11.03 on 92408. Nothing called MET.
+
+ADDED with section 119 (B7466): ONE start (18 s of 42, exit 0, 5 passed): the 0.30 rad bars of scene.sal.laugh-stop-headstep (F1.04) and men.laughstop-headstep (B2.r01), read as it stood and on way A, sound null and sound laid: 20 of 20 green; the most 0.1869, 0.2055 (0.2070 with sound), 0.2370 rad; way A is as it stood on every step. M4 fell (the sound moves the most by 0.0015 rad at the most). 92424 not read (my time reckoning was high). The 11.03 on 92408 is laugh.3's own rock on its 11th step laid over (chest 11.89); the 12.97 on 18920 is the body's clip key (chest 11.95), which clip NOT READ; the chest does not move with the sound (0.0000 deg on 48 steps). B1 names no head and no sound; its mm were read with the sound null; with the sound NOT READ. Nothing called MET.
