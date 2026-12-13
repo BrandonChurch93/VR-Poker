@@ -1,0 +1,66 @@
+gt10_paper.txt -- the paper asked by the lead's B7366 (5) and (6). Written after 7:38 PM MT, Dec 12 (clock read 7:38:26 PM). By paper
+and by file alone: zero starts, no draw, no make, no test. The film file, 9,989,532 B (spare 10,468 B), is read only. Nothing is
+placed, named, offered or laid. No row is reworded, no bar moved; nothing is called MET, a fault or a cure; no word on how a still
+reads to the eye. Every number is copied from a file of mine read tonight before this paper, named beside it. RECKONED = a sum or an
+order of my own, no measure.
+
+(a) THE PLACE AND THE ROW OF THE TOP LIGHT'S SHADOW.
+ The place on Vince: the opening of his laughing mouth from the seat (the game's own face code, the action laugh, line C6.21, tick 60;
+ 480 px by the map rule; my marked box columns 604 to 658, rows 366 to 377).
+ The NOT MET row: NONE. The two measures (px under luma 32 in the opening; the share under luma 32 in the marked box) were named by
+ the lead's B7256 and B7270 with no limit ("No limit is set by it"), and they are on no line of my NOT MET table. So no row moves
+ inside a limit at 0.35. What moved at 0.35 (MEASURED, gt7_px.print.txt 6f51f456): 242 to 203 px of 480; the box 31.7 to 26.1 of
+ 100. Beside it, not a limit (B7321 (7)): the approved copy's box 23.4 (seat size) and 24.6 (sheet size).
+
+(b) THE NOT MET LIST, WORST FIRST BY WHAT THE SEAT SHOWS. The order is RECKONED from the seat numbers of my table of Dec 10
+ (not_met_table.print.txt: a px COUNT in a still exists for lines 8 and 9 alone; the rest are SUMS at 0.465 px a mm on film, 0.470 on
+ rough) and from row540_rest.print.txt. No count of mine says what an eye gains. The table was read on 85a2bb58; not read again now.
+  1. Row 540 (line 3) with line 14: the stick's length outside the lips over F2's share. SUM: 2.8 to 5.0 px too long at the seat; out
+     of the bar in film laugh and rest, rough laugh, rest and sideEye. In the seat's picture in every face. PARKED.
+  2. P1: skin behind the lower lip over the rim at the laugh's peak. Film 27 of 134 points, highest 1.31 mm; SUM 7.6 px of area,
+     0.61 px high. Rough 3 of 27; 1.5 px.
+  3. Line 9 with A9 (c), rough alone: one side of the band at 167.0 degrees at the laugh. COUNT against the unplaced make: 13 px
+     differ at the laugh, 6 at rest, 5 spoken.
+  4. Line 8: stored normals under the lower lip. Film 25 of 81 over 20 degrees. COUNT against its make: 66 px differ at rest, 56 at
+     the laugh; two blind readers named no difference (sheet m514). Its make is closed.
+  5. Row 665 (line 1): the stick's inner end open to the seat. SUM 1.7 px. As worded NOT MET.
+  6. P2 with line 4 (row 585): the stick in the lower jaw's skin. SUM 1.2 px film, 1.4 px rough; line 4's own face is reached on no
+     row of 171.
+  7. Row 719 (line 2): the stick in the skin past the lips in the closed faces. SUM 0.6 px. As worded NOT MET.
+  8. Line 5 (row 596) and line 13: the stick's line through an upper tooth; the hold's bar. NOT COUNTED at the seat.
+  9. Lines 11 and 12: the close view's bars at rest (rough: 18 columns with none; share 0.484 against 0.51). NOT COUNTED at the seat;
+     a change lies in the light's file.
+ 10. Line 16: one point of film (5830) holds the unshaded colour. At the seat UNKNOWN; whether the page lays that face UNKNOWN.
+ 11. Lines 19 to 25: the faces' owner's eye, brow and lid rows. NOT COUNTED at the seat; no make of mine reads them.
+ 12. Line 10: the laugh's opening at jawOpen 0.50. NOT SEEN: the face is reached on no row of 171.
+ 13. Line 7 and line 17 (a)(b): a record in the joiner's tree; the light's builder's row. No picture of mine.
+ 14. E3, G1 to G4, H1, B1: of trials closed or not mine to mend; their seat numbers not read again for this paper.
+ K7: NOT RUN (see (c)).
+
+ FOR THE FIRST ALONE, THE ONE STEP I WOULD TAKE (not granted; the park of B6844, B6896, B6902 and B7074 stands; I ask no grant):
+  ONE make under /dev/shm, not committed: the two head files with the stick's outer end drawn back 8.0 mm along the stick, inside
+  the window 7.00 to 9.28 mm that leaves all eight cells of row 540 inside its limit by SUM (row540_rest.print.txt).
+  SECONDS: forecast 3 s; low 1 s, high 15 s; bound 60 s (RECKONED from gt2_make's 1.6 s for one film file and the sums' 0.7 and
+  1.9 s). No draw is in it; a draw to count it would be a film start of its own, 111 to 135 s a run of two stills as MEASURED.
+  FORECAST AS NUMBERS (SUMS, no measure): all eight cells of row 540 inside 0.06 of F2's share; from the seat the stick 6.37 mm
+  = 2.96 px shorter, of about 23.3 px outside the lips at the laugh (50.01 mm) and 21.8 px at rest (46.95 mm); both files keep
+  their bytes (9,989,532 B and 3,539,896 B: points moved, none added; the spare stays 10,468 B); rows 665, 719, 585, 596 and P2
+  read as on the placed pair (the inner end and the lips are not touched). UNKNOWN until made and read: all of it.
+
+(c) K7 IN ONE LINE. It reads six rows of the world's tests on the export (world.vince.mouthbox, crease-seam, left-balance,
+ mouth-inside, mouth-switch, world.skin.grade), each by its own limits and its own timeout (w5_words.txt l.31 to 35). Its seconds:
+ UNKNOWN, never sized by me; its disk cost UNKNOWN, and a test of the light's own runs only with that said first (B6037 (7)). NOT RUN
+ because its own order put it LAST, on a rung only if that rung read inside K1 to K6, lines 11 and 12 and B4816; no rung did, the
+ trial W5 closed, and it was not ordered since (B6065 (4)).
+
+(6) WHERE THE TWO HEAD FILES DIFFER AT THE LIPS, as my paper has it. My paper holds NO read of the mouth's opening in IOD at the
+ faces' owner's 19 rows, so why rough sits 0.028 under film there is UNKNOWN to me. What it does hold, each read on the placed pair:
+  - Row 873 (the laugh's opening near his left corner, from the seat): film 0.155 and 0.205, rough 0.158 and 0.208; row 865 (from
+    the front, jawOpen 0.50): film 0.105 and 0.143, rough 0.112 and 0.152. In these two rows rough does not read under film.
+  - The mouth's width from the seat at the laugh: film 132.66 mm, rough 131.16 mm; at rest 94.27 and 89.81 mm.
+  - Line 9: rough alone has a side of the band under the lower lip at 167.0 degrees at the laugh (triangles 4022, 4023).
+  - P1: skin behind the lower lip over the rim: film 27 of 134 points (1.31 mm), rough 3 of 27 (1.93 mm).
+  - Line 12, at rest: rough's lips line share 0.484 against 0.51; film UNKNOWN on 85a2bb58.
+  - The gums' seen points: depth 41.76 on rough, 31.62 on film (gt_read.print.txt, L6); a film gum point's nearest rough point lies
+    3.84 mm off in the middle. The upper teeth: 818 triangles on rough, 2,462 on film; place or form apart NOT READ.
+ A read that would tell it (not asked, not sized here): the two files' lip rims at the faces' own laugh weights, in mm, by file.
