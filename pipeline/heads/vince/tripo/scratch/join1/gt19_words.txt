@@ -1,0 +1,51 @@
+gt19_words.txt -- WORDS, FORECAST AND BOUND of the ONE make with its ONE read in ONE process granted by the lead's B7465 (4) (names
+check: B7468). Written after 10:58 PM MT, Dec 12 (clock read 10:58:40 PM), BEFORE the tool's file gt19_make.py exists. The film
+file, 9,989,532 B (spare 10,468 B), is not concerned. Nothing here is called MET. No vitest, no page, no browser.
+
+THE MAKE: under /dev/shm/join1/gt19/ ONE copy of the placed rough file (public/assets/men/vince-head.rough.glb, 3,539,896 B, opened
+for reading only) with 3.000 mm at weight 1 added to jawOpen's entry of point 1776 alone, along the way of gt17/gt18 (the across
+way of the side 4022 - 4023 at the fold's laugh, turned about; found again by the tool on the placed file). The 3.000 is my
+reckoning, not a measurement (B7465 (4)). The copy stays on /dev/shm, in no commit, placed nowhere; the tool does not write over a
+copy that is there. No file of record is written.
+BY FILE BEFORE THE TOOL (my read of the placed file's JSON chunk with jq, no python): jawOpen is target 17 of the head's one
+primitive; its accessor is SPARSE (3,469 entries; indices in view 53, values in view 54); its min and max are (-0.01019, -0.05497,
+-0.04432) and (0.01119, 0.00432, 0.00176) m, and 1776's entry today (0.0011906, -0.0503192, -0.0310623) is at neither. So the tool
+writes 12 bytes at 1776's place in view 54 and leaves the JSON chunk as it is. If 1776 is not among the sparse entries, or the
+entry with the amount would pass a min or max, the tool STOPS and writes nothing.
+
+THE READ, on the copy, the placed file beside as control:
+ (1) its size against 3,539,896 B; its sha256; the bytes that differ from the placed file and where.
+ (2) row A (the band's sides over 90) at the 13 faces of my list; the side 4022 - 4023 and the three greatest at each.
+ (3) the sums of the 68 shapes against the pin shape_pins.json (shape_pins.py's own sum).
+ (4) row of line 405 by my own lines after the test's lines 405 to 456 (points of the lower lip's fold within 36 mm, rim edges,
+     how many stand over 0.5 mm, the highest), on the placed and on the copy.
+ (5) rows of lines 585 and 719 by gt11_rows.py's own lines (rows_pair3.py's, as pushed), run once on the placed rough and once on
+     the copy, with its controls against the kept log of the placed pair. Those lines also sum rows 596, 665, 540 and P2; those
+     are NOT asked, and the tool prints nothing of them and says how many of gt11_rows.py's lines it withholds.
+
+THE FORECAST (each line FALLS as said; a line that falls is a stop and a mail, no second start):
+ M1 the controls on the placed file hold: 26 points, 32 sides, 0 over 90 at rest, 1 at the fold's laugh, 167.0 between 4022 and
+    4023; 1776 at -0.4721 and +0.7400 mm across; in memory with 3.000 mm the side reads 26.70 at the fold's laugh and 84.95 at
+    Dec 9's close spoken; the pin's sum is today's for 68 of 68. If one does not hold the tool stops BEFORE the make.
+ M2 the copy is 3,539,896 B, the placed size; from 1 to 12 bytes differ, none outside 1776's twelve in view 54. FALLS otherwise.
+ M3 the copy's own band is the placed file's (26 points, 32 sides, the same sides).
+ M4 row A on the copy: 0 sides over 90 at every one of the 13 faces. FALLS if any face reads 1 or more.
+ M5 the side 4022 - 4023 on the copy: 26.70 at the fold's laugh, 31.11 at presets' laugh, 61.87 at row 585's shapes, 84.95 at
+    Dec 9's close spoken, each within 0.03 either way (the file holds 4-byte floats). FALLS outside.
+ M6 the pin: 67 of 68 shapes the pin's; jawOpen alone not. FALLS otherwise.
+ M7 row of line 405: the same count of fold points and of rim edges on the copy as on the placed; the count standing over 0.5 mm
+    on the copy not greater than on the placed. FALLS otherwise. I forecast no number for the highest.
+ M8 row of line 585: on the placed file gt11_rows.py's control against the kept log holds (-2.46 mm at 10.0 mm). On the copy the
+    stick stands between -4.00 and -2.40 mm clear (1776 moves 1.500 mm at jawOpen 0.50); the row as worded reads red on both, as
+    it does today. FALLS outside -4.00 to -2.40 or if the placed control does not hold.
+ M9 row of line 719: its four closed faces carry no jawOpen; on the copy the control against the kept log holds as on the placed
+    and every number is the placed's to 0.01 mm. FALLS otherwise.
+ M10 exit 0 in 1.5 to 16 s (low and high); peak under 400 MB; root's free MB unchanged; /dev/shm less by 3 to 4 MB.
+THE BOUND: 20 s, 25 percent over my high of 16 s, for the whole process; the tool's own alarm. One process.
+
+WHAT THE MAKE AND ITS READ CANNOT GIVE: any test row as vitest runs it; the pins row's other lines; the rows from line 873 on
+(the opening near his left corner), which read LAUGH_AT_JAW_050 through the helper of line 745 and are NOT READ here; whether the
+page's loader reads the copy; a still; the film tier; row B; anything of a look.
+MY OWN MISS, said here: gt18_paper.txt D.4 says the rows of lines 405, 585 and 719 "use row 585's shapes". By the test file the
+readers of LAUGH_AT_JAW_050 are lines 425 (row 405), 588 and 589 (row 585) and 756 (the opening's helper); row 719 reads the four
+closed faces. The paper is not reworded; this is its dated correction.
