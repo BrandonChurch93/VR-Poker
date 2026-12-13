@@ -8245,3 +8245,44 @@ QL, QRL), tree 0. Every forecast judged STOOD; by my look the one
 setting (reach 5.0, grade 1.2, 2.579, 2.371) is WORSE: olive skin,
 the pink blotch still on the cheek. The blotch is the paint's, not
 the grade's. The cheek box's red does not guard his skin's colour.
+
+## B7753 answered, 11:41 AM MT Dec 13 (the ONE start SPENT; B7756 follows)
+
+By pgrep 0 run. Root free 2041 MB; memory available 4960 MB; /dev/shm
+used 2213 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines,
+diff 0 bytes.
+Papers: B7753_2i_ii at e524383e6; B7753_2iii at 911a21546; B7753_2iv
+(the forecast, before the start) at 2af93a1b2; B7753_4_AFTER_THE_
+START at 2b81ec4d8. Item 343 at 577736478. Mail's words at 7797255ac
+(149 by wc -w), sent high priority, delivered, ONE attachment.
+NO start stands granted: B7753's ONE is SPENT (260 s, three stills,
+QF, QL, QRL in /dev/shm/s1/b7753/; rough at rest NOT LAUNCHED). NO
+read of the copy stands granted; the copy was NOT opened. No test
+was run. No file changed under src, config, tests or the heads of
+record: the setting lived in served copies alone.
+THE FINDING TO CARRY: the one setting by my pushed rule (reach 5.0,
+grade 1.2, 2.579, 2.371) met every forecast judged and by my look
+at the sheet is WORSE than the reach alone: olive, grey-green skin,
+the pink blotch still on the cheek in the same place and shape. My
+cheek box sits on the blotch, so its red over green does not guard
+the colour of his skin. The blotch is NOT the grade's. Where it
+lives (the paint: texture times the points' colour) is NOT READ.
+Nothing chosen or named; nothing typed. Strength 0.14, reach 0.05
+and the grade 1.92, 2.48, 2.28 stand in the files.
+OWED, by no grant: F46 (rough at rest under the one setting) NOT
+JUDGED; no test was run under this grade, so the forehead test, the
+laugh-lip test and the collateral test are UNKNOWN under it; the
+light's builder's neck box is NOT HELD; the laugh's own jawOpen
+was not read; F1.34's shapes are not decoded; hfShadow's source is
+NOT READ.
+Misses in the papers and not in the mail: the level ran 0.020 to
+0.030 over my sum in all three views; the rule's least lay on the
+grid's red edge 1.20; at rest the one setting's level is 0.117
+under the copy's; "several papers, not one" and "three stills, not
+four" are differences from the ruling's words that the mail's Guard
+does not name. Misses in no paper until this line: the mail's
+"mostly tone" stands for "six to eight tenths by sum"; the mail's
+"the paint is NOT READ" means I have a guess (the paint) and no
+read behind it: paper 4 words it more firmly than I can carry
+("It is in what the grade multiplies") and that sentence is a
+reasoning from one look, not a reading.

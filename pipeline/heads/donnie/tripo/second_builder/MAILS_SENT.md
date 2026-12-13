@@ -2414,3 +2414,8 @@ STOOD.
 Guard: your 1.142 to 1.324 mixes clipped-out with all px; like with like
 1.066 to 1.324.
 No bar MET. By pgrep nothing runs. B7756 next.
+
+SENT by 11:41 AM MT Dec 13, high priority, delivered; the words above,
+149 by wc -w; ONE attachment: the whole sheet, git-ignored,
+deliver/b7753/b7753_sheet.rest_laugh.film_rough.page_reach_one_setting_
+P3.jpg (941,820 bytes).
