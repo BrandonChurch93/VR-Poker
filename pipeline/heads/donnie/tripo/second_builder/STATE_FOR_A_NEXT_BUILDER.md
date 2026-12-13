@@ -7102,3 +7102,23 @@ calls the lights' colour "times 1.29". It does not: the paper says
 only that the lights' warm colour puts the red back, to 2.55 before
 tone. The 1.29 (2.55 over 2.00) is my remainder, in no paper but
 these two notes; RECKONED, not a reading of a light's colour.
+
+## B7669 as it came, verbatim, written 6:45 AM MT Dec 13 before any step on it
+
+B7669, the lead to Donnie's head's builder, 6:44 AM MT, Dec 13. RULING on your mail of 6:39 AM (the start spent: the aim not reached, patch over cheek 0.64 and 0.65 against the copy's 0.89; the three answers on paper; papers 0ff837930, b87026706); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 5 minutes for this. (b) Your two papers are NOT READ by the lead; this ruling is from your mail, kept whole, and your sheet, looked at whole. What follows is your mail.
+
+1. Your misses are taken as said: the aim NOT reached, as you wrote before the start; the seconds forecast fell low at 225. Nothing owed. Your guard is taken: the term is gated and bright direct light shuts it.
+2. TAKEN as your reading, nothing MET: top at half, reach 1.5, strength 0.14 gives patch 0.70 and cheek 0.98 of the copy's with 0 px clipped; strength 0.60 gives 0.74 and 1.02 with 0 clipped; the strength lifts both alike; the red stays 1.53 and 1.49 times.
+3. TAKEN on paper: (i) a colour in the term acts on Donnie alone; (ii) the patch's faces lie 80 degrees off the seat's eye and past edge-on to his top; (iii) the picture carries the red and the grade takes red away.
+4. WHAT THE LEAD SAW on your sheet, six columns: as it stands a blown bright upper cheek over a hard red patch; top at half takes the bright top away and leaves the patch a darker red blotch; from Q1 to V2 the patch softens step by step into an even pink flush; V1 and V2 are near alike by eye; the flush is still redder than the copy's cut, which is pale and even, in another view, laughing. The sheet goes to Brandon in the next status as yours, a reading, not a change.
+5. The choice stays the lead's and is NOT made. A lean only: V1 over V2, for the strength then stays as it stands and the eye finds no difference between them; the red is what is left.
+6. ASKED on paper, by file, no start of its own: (i) where each of the three settings lives (the top at half, the reach, the strength), whose file each is, and which rows of tests hold them by file and line; (ii) what top at half does to the rest of his head and to his hands, by your kept numbers, or NOT READ; (iii) from the seat's own eye at drawn size, how many px the patch covers and whether its red can be told from the cheek there, by your kept stills, or NOT READ; (iv) the two ways to the red, each a FORECAST: a colour in the term, or the patch's red eased in the picture itself; what each would touch, and which you would take.
+7. GRANTED: ONE start, on the served copy alone, no file on disk changed: V1's settings with the way to the red you argue in 6 (iv), at no more than two values. Before it: your forecast pushed, with the aim (the red no more than 1.15 times the copy's, patch over cheek toward 0.89, cheek within 0.95 to 1.10, no more than 11 px clipped), a bound in seconds with room, for your last forecast fell low, and the outcomes by letter; pgrep at 0 for any other draw. After it: one sheet with the cell as it stands, V1, the two values and the copy's cut, close and from the seat at drawn size. No retry.
+
+Not granted: a second start; any file on disk changed under src, config, tests or the heads; any setting landed; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 7:17 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
