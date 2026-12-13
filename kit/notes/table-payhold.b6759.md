@@ -7204,3 +7204,48 @@ Zero starts; processes 0. Reads only, nothing typed under src, config or tests.
   handsteps.ts l.330 to l.460 (the stamps, restampFor); money.ts l.130 to l.170 and l.216 to l.252.
 - (iii) every print I hold of 0743e0b4 or 07307998 with Vince on seed 3 (kit/notes/b6759/ and any other under kit/notes, found
   by name): the ZZW hand lines of the same push by tick.
+
+## 45.121 B7620 (7): the three answers on paper, zero starts (reads named first at bed71001)
+
+Written at 4:15:24 AM MT (clock read by the command that wrote this line). / free 1897 MB, memory available 7356 MB (MEASURED).
+Processes 0. Nothing typed under src, config or tests. Nothing named, offered or laid. No bar MET.
+src/scenes/men is read only here; 0 lines of it differ between 0743e0b4 and d8ea58d1 (MEASURED: git diff --stat, that folder).
+
+### (i) At 28,647 on d8ea58d1: was a stack stamped with the ante's own since on its move
+NO on 28,647 and NO on 28,648; YES from 28,649. MEASURED on the kept prints (the one stack the prints show, stack.Vince.20):
+- 28,647 (his action is still "top up.0 since 28624"; the ante has no since yet) and 28,648 (the ante's first tick, "ante.1
+  since 28648 cut"): "ante nth 0 of 1 first 28623 since 28624 known 28624 by top up ... way true". The since is 28,624.
+- 28,649 on: "ante nth 0 of 1 first 28648 since 28648 known 28648 by ante ... way true". The since is the ante's own.
+- The same two stamps on c3d3f898 (kit/notes/b7574/c.c3d3f898.s3.Vince.txt). The men's builder's word is right as far as it goes:
+  my ZZR lateOf line is the closed form asked with a top after the run, and shows no stamp. The stamp lines above do.
+
+### (ii) Which count the drawn step took on that push, by file (reach.ts, read only), beside the print
+- 28,648: the stamp's since (28,624) is not the action's and is a number, so onMove passes the stack by (l.708, l.724) and `on`
+  is null; apply goes to pushAfterTopUp (l.986, l.987; l.947), whose count is from where he came (afterTopUp l.871 to l.881,
+  wayM from the file's pose of the step he came from, l.878). Print: 54.2 mm to -672.9 876.8 -20.7.
+- 28,649 to 28,660: `on` is not null; late is lateOn from HOME (l.1006; l.699, l.700) = 0; first = 3 + 0 (l.1007); the way in
+  is paced from where the hand was (l.1011 to l.1027): along = (step - came.step + 1) / (first - came.step + 1) (l.1026), "the
+  same length on every step": 4 shares of the straight way. My sum: 292.6 / 4 = 73.15 a share. Print: 74.6 from 28,647 to
+  28,649 (share 1; 54.2 of it already drawn on 28,648, 22.4 more), then 72.7 three times.
+- So: the count of steps is the HOME count (late 0, touch on step 3, 28,660) from 28,649 on; the count from where he came was
+  used on 28,648 alone. The men's 73.2 is the code's equal share (l.1026); the 72.7 is the same share after 28,649.
+- Does the 72.7 follow from the code as it stands, or from the trial: BOTH MEET. The men's lines are the same blob on 0743e0b4
+  and d8ea58d1. What differs is the stamp: on 0743e0b4 it stays "since 28624 ... by top up" through the whole push (print, (iii)),
+  no stack with the ante's since is on its move, and the count is from where he came. On c3d3f898 and d8ea58d1 the trial writes
+  the stamp anew to the ante on 28,649 (restampFor, handsteps.ts l.448, called at money.ts l.166; first typed in 796aa9b7), and
+  the home count answers late 0 while the hand is 258.3 mm from home. The laid place (money.ts l.240) sets the lengths (182.1
+  from home, 292.6 from 28,647).
+- UNKNOWN: whether the stamp written anew would give a step over 60 without the laying (796aa9b7 and 9bb19190 were not run on
+  seed 3); whether the code as it stands meets a like case on another push of the joined top. Not read.
+
+### (iii) The same push's hand_R steps by tick on 0743e0b4 (kit/notes/b6759/n.0743e0b4.s3.Vince.txt, ticks 28,600 to 28,700)
+- 28,648 54.2 (step 0, to -672.9 876.8 -20.7: the same place as on d8ea58d1); 28,652 52.1; 28,656 53.7; 28,660 52.5;
+  28,664 52.5 (step 4, to -480.2 852.1 59.1); then 4.5, 8.8, 23.7, 12.7, 9.6. No step on 28,649. The largest is 54.2.
+- So on 0743e0b4 this push has NO step over 60 by tick: MEASURED on the kept print. The stack there: "since 28624 ... by top
+  up" on every tick I read (28,647 to 28,664), from -499.0 940.0 0.0.
+- 07307998: I hold no print of it. UNKNOWN by print. By file it differs from 0743e0b4 in src/main.ts l.295, l.296 alone, which
+  45.110 read as not on the probe's way: reasoning, NOT A READ.
+- PLACED: the 72.7 mm is on the trial trees c3d3f898 and d8ea58d1 (three prints); not on 0743e0b4; the joined top UNKNOWN.
+
+NOT DONE: any start; any line; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1; 9bb19190 and
+796aa9b7 on seed 3; 07307998 on seed 3. The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED.
