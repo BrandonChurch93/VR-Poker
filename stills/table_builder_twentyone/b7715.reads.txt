@@ -81,3 +81,63 @@ ROUND 5 NAMED at 9:57:17 AM MT, nothing of it made yet. No start.
  b. my runner /tmp/b7705.sh, l.1 to its end (300 letters), to
     make the tenth's runner of it; and sha256sum of my kept seed
     2 prints of the ninth (land, rise, ticks).
+
+ROUND 5 MADE by 9:58:17 AM MT. B7720 came at 9:56 AM MT: taken;
+its starts come after this one.
+THE TENTH PRINT (B7715 5), WRITTEN, NOT RUN:
+/home/user/probes/zz_potcast.print10.test.ts, sha256
+a9989420c17f821197503cacf7f8058122cd2e88c1a25794d91188b9d96bed80,
+479 lines: the ninth with 84 lines added and 0 taken out or
+changed (counted by diff); made by /tmp/mk10.py (sha256
+6ee52130...556d); esbuild exit 0, node --check 0. (A first make,
+sha256 b53bdfcf...1d62, had no guard for a stack with no turn;
+made again with it; not run.) Pushed here as
+zz_potcast.print10.test.ts.txt and mk10.py.txt.
+ WHAT IT ADDS, the ninth's rows unchanged: on every tick, every
+ two stacks lying at rest in the pot at one height (as printed,
+ to 0.01 mm) whose outlines cross (gap at or under 0; a box of
+ 134 by 63 mm at its turn; no one of the four edge directions
+ parts them), in three kinds by the game's own footprintHolds:
+ BOTH (each holds the other's middle), ONE, NEITHER. THE CROSS
+ PRINT: one row a pair: tick begun, kind, whether a lander of
+ that tick is one of the two, the two, height, middles apart mm,
+ places, turns, who holds whose middle, heights the same to the
+ bit or not, rest-since of each, tick ended. THE CROSSLAND
+ PRINT: one row a landing in the pot: new pairs by kind with the
+ lander, new pairs with no lander, pairs standing now by kind,
+ the pot's heights (mm x stacks), and the lander's carriers (a
+ lying pot stack 6 mm under it whose outline holds its middle)
+ with the way from the carrier's middle to the lander's in mm,
+ or "felt". THE SUM LINE: the night's distinct pairs by kind,
+ with a lander and with none; the most at one tick by kind and
+ of all; pairs not ended; a check that a middle held means the
+ outlines cross; a check of the outline at 6 places.
+ The runner /tmp/b7715.sh [tree] is /tmp/b7697.sh with 8 lines
+ changed (counted by diff): the probe, its sha256, the prints'
+ names, the two new prints, the tree as its word. bash -n 0.
+ sha256 9a9ba5bd...83b3. Pushed as b7715.sh.txt.
+
+ROUND 6 NAMED at 9:58:50 AM MT: B7715 (6), THE ONE START: bash
+/tmp/b7715.sh (no word: 07307998), seed 2, detached, one
+process, the probe in tests for the run alone; bound 590 s;
+gates 5,000 MB on the available column, 2,000 MB on /, nothing
+running, 0 changes; no retry.
+ MY FORECASTS for seed 2 at 07307998 (Headset: UNKNOWN), from my
+ book's reckoning of round 3:
+ T1. EXIT 0 in 190 to 260 s by the wall (the ninth: 210 s).
+ T2. its land, rise and ticks prints are the ninth's, byte for
+     byte (sha256 d32e8931...9cf9, 69b7098d...38de,
+     465f9ca5...119c).
+ T3. the night's distinct pairs: BOTH 2, ONE 37, NEITHER 121; 160
+     in all.
+ T4. with a lander: ONE 37 of 37; NEITHER 119, with none 2; BOTH
+     with none 2.
+ T5. the most at one tick: of all 27, first at tick 14,316;
+     NEITHER 23 at 14,316; ONE 4 at 14,307; BOTH 1 at 3,807.
+ T6. a middle held but the outlines not crossing: 0; the outline
+     at 6 places: yes no yes no yes no; landing rows 200; heights
+     not the same to the bit: 0 in every kind.
+ T7. the pot's heights at the landing of tick 14,316 (34 lying):
+     NOT FORECAST. The lander's carriers: every lander above 743
+     mm has one or more; a lander at 743.00 has "felt".
+ T8. the available column never under 5,000 MB.

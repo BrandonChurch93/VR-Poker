@@ -1,0 +1,99 @@
+src = open('/home/user/probes/zz_potcast.print9.test.ts').read()
+def rep(a, b):
+    global src
+    assert src.count(a) == 1, (src.count(a), a[:60])
+    src = src.replace(a, b)
+rep(r'''      let potMostTick = -1;
+''', r'''      let potMostTick = -1;
+      // THE TENTH PRINT (the lead's B7715 (5)): the ninth, its rows unchanged, and on every tick every two stacks lying
+      // at rest in the pot at one height (as printed, to 0.01 mm) whose outlines cross (gap at or under 0; a stack's
+      // outline 134 by 63 mm at its turn), in three kinds: BOTH (each holds the other's middle, by footprintHolds), ONE,
+      // NEITHER. One row for each such pair, begun and ended; one row for each landing in the pot. Nothing of the world
+      // is written.
+      const crossNow = new Map<string, number>();
+      const crossRows: string[][] = [];
+      const crossLands: string[] = [];
+      const crossMost: Record<string, number> = { ALL: 0, BOTH: 0, ONE: 0, NEITHER: 0 };
+      const crossMostTick: Record<string, number> = { ALL: -1, BOTH: -1, ONE: -1, NEITHER: -1 };
+      let crossBad = 0;
+      let outlineCheck = "not made";
+      const BOX_X = 0.134;
+      const BOX_Z = 0.063;
+      const yawNum = (g: Thing): number => (Array.isArray(g.q) ? yawOf(g.q as never) : 0);
+      const crossOf = (a: Thing, b: Thing): boolean => {
+        const dx = b.p[0] - a.p[0];
+        const dz = b.p[2] - a.p[2];
+        const ya = yawNum(a);
+        const yb = yawNum(b);
+        const ax: [number, number][] = [[Math.cos(ya), -Math.sin(ya)], [Math.sin(ya), Math.cos(ya)], [Math.cos(yb), -Math.sin(yb)], [Math.sin(yb), Math.cos(yb)]];
+        for (const u of ax) {
+          const ra = (BOX_X / 2) * Math.abs(u[0] * ax[0]![0] + u[1] * ax[0]![1]) + (BOX_Z / 2) * Math.abs(u[0] * ax[1]![0] + u[1] * ax[1]![1]);
+          const rb = (BOX_X / 2) * Math.abs(u[0] * ax[2]![0] + u[1] * ax[2]![1]) + (BOX_Z / 2) * Math.abs(u[0] * ax[3]![0] + u[1] * ax[3]![1]);
+          if (Math.abs(dx * u[0] + dz * u[1]) > ra + rb) return false;
+        }
+        return true;
+      };
+''')
+rep(r'''            lands.push([tick, k, g.id, mm([g.p[0], g.p[1], g.p[2]]), turnOf(g), words(g), (halfOf(g) * 1000).toFixed(2), inPot.length, nearRows.join(" ; ") || "-"].join("\t"));
+          }
+''', r'''            lands.push([tick, k, g.id, mm([g.p[0], g.p[1], g.p[2]]), turnOf(g), words(g), (halfOf(g) * 1000).toFixed(2), inPot.length, nearRows.join(" ; ") || "-"].join("\t"));
+          }
+          {
+            const ys = inPot.map((o) => (o.p[1] * 1000).toFixed(2));
+            const freshIds = new Set(fresh.map(([g]) => g.id));
+            const seen = new Set<string>();
+            const count: Record<string, number> = { ALL: 0, BOTH: 0, ONE: 0, NEITHER: 0 };
+            const begun: [string, string, string][] = [];
+            for (let a = 0; a < inPot.length; a++) for (let b = a + 1; b < inPot.length; b++) {
+              if (ys[a] !== ys[b]) continue;
+              const A = inPot[a]!;
+              const B = inPot[b]!;
+              if (Math.abs(A.p[0] - B.p[0]) > 0.15 || Math.abs(A.p[2] - B.p[2]) > 0.15) continue;
+              if (!crossOf(A, B)) continue;
+              const key = `${A.id}|${B.id}|${ys[a]}`;
+              seen.add(key);
+              let row = crossNow.get(key);
+              if (row === undefined) {
+                const ha = footprintHolds(A, B.p[0], B.p[2]);
+                const hb = footprintHolds(B, A.p[0], A.p[2]);
+                const kind = ha && hb ? "BOTH" : ha || hb ? "ONE" : "NEITHER";
+                const how = freshIds.has(A.id) && freshIds.has(B.id) ? "two landers" : freshIds.has(A.id) ? `lander ${A.id}` : freshIds.has(B.id) ? `lander ${B.id}` : "no lander";
+                row = crossRows.length;
+                crossRows.push([String(tick), kind, how, A.id, B.id, ys[a]!, (Math.hypot(A.p[0] - B.p[0], A.p[2] - B.p[2]) * 1000).toFixed(2), mm([A.p[0], A.p[1], A.p[2]]), turnOf(A), mm([B.p[0], B.p[1], B.p[2]]), turnOf(B), ha ? "yes" : "no", hb ? "yes" : "no", A.p[1] === B.p[1] ? "to the bit" : "not to the bit", String(restSince.get(A.id) ?? "-"), String(restSince.get(B.id) ?? "-"), "-"]);
+                crossNow.set(key, row);
+                begun.push([kind, A.id, B.id]);
+              }
+              count.ALL! += 1;
+              count[crossRows[row]![1]!]! += 1;
+            }
+            for (const [key, row] of [...crossNow]) if (!seen.has(key)) { crossRows[row]![16] = String(tick); crossNow.delete(key); }
+            for (const kind of ["ALL", "BOTH", "ONE", "NEITHER"]) if (count[kind]! > crossMost[kind]!) { crossMost[kind] = count[kind]!; crossMostTick[kind] = tick; }
+            for (const [g] of fresh) {
+              if ((g.data as Record<string, unknown> | undefined)?.spot !== "pot") continue;
+              if (outlineCheck === "not made") {
+                const y = yawNum(g);
+                const c = Math.cos(y);
+                const s = Math.sin(y);
+                const at = (lx: number, lz: number): string => (footprintHolds(g, g.p[0] + lx * c + lz * s, g.p[2] - lx * s + lz * c) ? "yes" : "no");
+                outlineCheck = [at(0.0669, 0), at(0.0671, 0), at(0, 0.0314), at(0, 0.0316), at(0.0669, 0.0314), at(0.0671, 0.0314)].join(" ");
+              }
+              const gy = (g.p[1] * 1000).toFixed(2);
+              for (const o of inPot) if (o !== g && (o.p[1] * 1000).toFixed(2) === gy && (footprintHolds(g, o.p[0], o.p[2]) || footprintHolds(o, g.p[0], g.p[2])) && !crossOf(g, o)) crossBad += 1;
+              const mine = begun.filter((r) => r[1] === g.id || r[2] === g.id);
+              const rest = begun.filter((r) => !freshIds.has(r[1]) && !freshIds.has(r[2]));
+              const by = (rows: [string, string, string][]) => ["BOTH", "ONE", "NEITHER"].map((kind) => `${kind}=${rows.filter((r) => r[0] === kind).length}`).join(" ");
+              const heights = new Map<string, number>();
+              for (const y of ys) heights.set(y, (heights.get(y) ?? 0) + 1);
+              const carriers = inPot.filter((o) => o !== g && Math.abs(g.p[1] - o.p[1] - 0.006) < 5e-6 && footprintHolds(o, g.p[0], g.p[2]));
+              crossLands.push([tick, g.id, mm([g.p[0], g.p[1], g.p[2]]), by(mine), by(rest), `ALL=${count.ALL} BOTH=${count.BOTH} ONE=${count.ONE} NEITHER=${count.NEITHER}`, [...heights.entries()].sort((p, q) => Number(p[0]) - Number(q[0])).map(([y, c]) => `${y}x${c}`).join(" "), carriers.map((o) => `${o.id} way=${(Math.hypot(o.p[0] - g.p[0], o.p[2] - g.p[2]) * 1000).toFixed(2)}`).join(" ; ") || (gy === "743.00" ? "felt" : "-")].join("\t"));
+            }
+          }
+''')
+rep(r'''        if (process.env.ZZ_WIDE_OUT) writeFileSync(''', r'''        {
+          const of = (kind: string) => crossRows.filter((r) => r[1] === kind);
+          say(`ZZPOT CROSS: pairs of stacks lying in the pot at one height whose outlines cross, over ${ticks} ticks: distinct pairs ${crossRows.length}; ${["BOTH", "ONE", "NEITHER"].map((kind) => `${kind} ${of(kind).length} (with a lander ${of(kind).filter((r) => r[2] !== "no lander").length}, with none ${of(kind).filter((r) => r[2] === "no lander").length}; the most at one tick ${crossMost[kind]}, first at tick ${crossMostTick[kind]}; not to the bit ${of(kind).filter((r) => r[13] !== "to the bit").length})`).join("; ")}; of all kinds the most at one tick ${crossMost.ALL}, first at tick ${crossMostTick.ALL}; not ended when the night ends ${crossRows.filter((r) => r[16] === "-").length}; a middle held but the outlines not crossing ${crossBad} (should be 0); the outline asked at 6 places of the first lander (should be yes no yes no yes no): ${outlineCheck}; landing rows ${crossLands.length}`);
+        }
+        if (process.env.ZZ_CROSS_OUT) writeFileSync(process.env.ZZ_CROSS_OUT, "tick begun\tkind\thow\ta\tb\theight mm\tmiddles apart mm\ta at mm\ta turn deg\tb at mm\tb turn deg\ta holds b's middle\tb holds a's middle\theights\ta rest since\tb rest since\ttick ended\n" + crossRows.map((r) => r.join("\t")).join("\n") + "\n");
+        if (process.env.ZZ_CROSSLAND_OUT) writeFileSync(process.env.ZZ_CROSSLAND_OUT, "tick\tlander\tat mm\tnew pairs with the lander\tnew pairs with no lander\tpairs now\tthe pot's heights (mm x stacks)\tcarriers (6 mm under, holding its middle)\n" + crossLands.join("\n") + "\n");
+        if (process.env.ZZ_WIDE_OUT) writeFileSync(''')
+open('/home/user/probes/zz_potcast.print10.test.ts', 'w').write(src)
