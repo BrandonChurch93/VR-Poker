@@ -6614,3 +6614,54 @@ FORECAST, each with the print that makes it fall:
    since 47408 known 47408 by call" from the line of 47,409.
 7. Most apart in the ride: under 60 mm. After the let go: between 100 and 300 mm. hand_R's step on 47,409: over 30 mm.
    Each 6 in 10; the numbers themselves UNKNOWN before the print.
+
+## 45.106 B7562 5 and 6: the ONE start on the second play against the forecast of 45.105 (a0df9edf); the two files by git log
+
+Written at 1:27:50 AM MT (clock read by the command that wrote this line). / free 1903 MB, memory available 7358 MB (MEASURED).
+
+THE START (MEASURED): pgrep 0; one read: / free 1,921 MB, memory 7,354 MB. ONE start of ONE process on
+c3d3f898c1349a176f88651d7aa6dd4604c1ee09 with the one untracked probe (taken out after; tree clean), seed 2, Donnie,
+ticks 47,288 to 47,530. START 1:24:40 AM, END 1:25:49 AM (the script's clock), exit 0, 1 passed, 68.03 s (forecast 66,
+low 58, high 78). / free 1,921 MB after, memory 7,375 MB. Print: kit/notes/b7562/c.c3d3f898.s2.Donnie.txt (1,026, 780
+and 780 lines). No bar MET, nothing named. "Drawn" is the reader's place; no picture.
+
+### The print against the forecast
+
+ONE FALL: 5, the height. The two lie at 340.4 749.0 9.4 (.20) and 345.7 743.0 10.4 (.21); I forecast 761.0 and 755.0. The
+first and third numbers are as forecast. (On seed 1987 the lowest of the four lay at 755.0: 12.0 mm higher than here.)
+
+HELD:
+| forecast | print |
+|---|---|
+| 1. top up on 47,384 | "top up.0 since 47384", clip donnie.action.top-up-his-money.1 |
+| 2. call variant 2, since 47,408 | "call.2 since 47408", clip donnie.action.call.3; idle from 47,500 |
+| 3. stack.Donnie.20 and .21, call nth 0 and 1 of 2, first 47,384 | the same |
+| 4. "hidden true" on 0 lines; stands 0; as-the-world 1 to 24; stands 25 to 47; rides 48 to 72; goes from 73; then landed; then as-the-world; "touch 47432 letGo 47456 alone false" | 0 lines; the same counts; landed from 88 (.20) and 85 (.21); as-the-world from 103 and 108 |
+| 5. drawn 0.0 mm off the world on counts 0 to 47, one place each | 0.0 mm; one place each on all 48 counts |
+| 6. the world leaves pile 0 on 74 and 77; at rest from 103 and 106, within 6; the stamp "first 47408 since 47408 known 47408 by call" from the line of 47,409 | 74 and 77; 103 and 108; the stamp from the line of 47,409 |
+| 7. ride under 60 mm; after the let go 100 to 300 mm; hand_R on 47,409 over 30 mm | 38.4 and 38.8 mm on count 71; 140.2 and 209.1 mm on count 80; 51.3 mm (parts -38.8 -23.4 24.1) |
+More that the print has: his wrist is 307.1 mm from the top one on 47,384; his hold is 6.9 and 8.8 mm from the drawn
+stack at the touch; the last count drawn is over 1 mm off the world: 100 and 106. Two more stacks of an older move of his
+are in the print (stack.Donnie.16, .17, "bet"). hand_R on 47,408: 50.4 mm; every step of the span is under 60 mm.
+
+### B7562 6: who has typed in onmove.ts and handsteps.ts since 0743e0b4 (git log on the trees I hold; no start, no fetch)
+
+Every commit's author is Brandon Church by rule, so git log names no builder; I tell by the branch and the commit's own
+words. 107 refs here; 48 descend from 0743e0b4. None of the other builders' branches was fetched for this.
+- src/scenes/table/handsteps.ts, commits after 0743e0b4, all on scratch branches:
+  mine: fe5aba7b (+2 -2; on stamp0743 32281fc9, stampalone0743 741d931e, stampfirst 08915488); f4ea5788 (+10 -2; foldfloor0743,
+  its -test 7bbb89c1); af45489e (+12 -4; foldfloorstamp); 993a2475 (+13 -0; payhold0743 and its -tool, and the slip
+  payheld0743-x 032a64c6); 6416aa46 over it (+36 -2; came0885); 796aa9b7 (+16 -0; topuphold0743, and with it payheld0743
+  9bb19190 and payc20743 c3d3f898); 943759bc (+14 -2; inhand0743 12660568).
+  Sal's scene's: 65ae1d7d ("sal2 SCRATCH LAY anew", +3 -1), which lies under my flare91, keysa, keysask, keysplace, listorder.
+  the men's builder's scratch branches men_builder-b7000-corner 8ccf9448, -b7025-seed2 8e8ca908, -b7042-rise 6f4e741c hold
+  my 993a2475 and 6416aa46 for this file (+36 -2) and no other commit in either file.
+- src/scenes/table/onmove.ts, commits after 0743e0b4: three, mine: 3a8ff009, a5830b37, f381d2d7 (+57 -4; B5949 (2), a card
+  that waits for its man's action), on fanlate d0f5c5e3, fourth c911e947, seed21 8350a293, stampfirst 08915488,
+  fanwords-old 4e56a7c8, fanwords-old2 f2d6ef89. None of my payment trials changes onmove.ts.
+- WHICH OF MY BRANCHES HOLD CHANGES TO EITHER THAT ARE NOT ON THAT TOP (0743e0b4): all those named above; and
+  payfrom0743 c1b279ea, a99544fb and standing0743-tool fac582d7 hold none. agent/blender-table 9b6eac12 does not descend
+  from 0743e0b4 (their fork is c84e3f95): 0 commits of its own in either file since the fork; 0743e0b4 has 1 that it lacks.
+- NOT READ: any branch I do not hold here (the men's builder's later papers, Sal's scene's, the hands').
+
+NOT DONE: seed 3; C3; T1's line; the 14 test files; a test of record; a build; film.
