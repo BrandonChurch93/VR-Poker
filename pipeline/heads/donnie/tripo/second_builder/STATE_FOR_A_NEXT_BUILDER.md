@@ -6228,3 +6228,7 @@ Not granted: any start; any retry; any line under src, config or tests; any word
 Nothing named, offered or laid. No bar MET.
 Mail by 3:33 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7598 4: on paper, zero starts, 3:06 AM MT Dec 13 (B7598; item 316)
+
+Paper B7598_4_ONE_SHORT_PAPER.md at de83a57f0 (first pushed at 43c5c4962, one line set right after); script b7598_start.sh (parsed by bash -n only, NOT RUN; argument 1 is the ruling that grants it; run it under timeout 312). No start stands granted.

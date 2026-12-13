@@ -18227,3 +18227,26 @@ to 2,300 MB) FELL. W widens the wrap for every direct light on
 his head; C widens all three men's spots: neither names which
 light. Nothing mended; no bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7598 4: memory at the stop, the grey's text, the start asked, written 3:06 AM MT Dec 13: item 316
+B7598 4, on paper, zero starts (B7598_4_ONE_SHORT_PAPER.md at
+de83a57f0). (i) Memory available in B7591's start: start 5,074
+MB; W drawn 2,476; C drawn 2,500; B2 before its load 3,385,
+ready 2,481, the stop 1,599. B2's LOAD took 904 MB (C's 68;
+B7577's third and fourth 148 and 135). WHICH PROCESS held it
+the print does not say: UNKNOWN. A fresh browser is not borne
+out as the cause: b7305's first run, fresh, no text changed,
+was ready at 2,659 MB and stopped at 1,592 MB.
+(ii) The grey at four times is new THREE.Color(3.269948,
+3.269948, 3.269948), three numbers, not a hex string; that
+text was NEVER SERVED (the start stopped before G4). (iii) The
+start I would ask, NOT granted, not run: b7598_start.sh
+(parsed only): one command, two launches in turn, G4 first
+then B2, each in a fresh browser, memory 4,900 MB or more
+before each, a watch naming the three largest processes every
+2 s; seconds 222 to 250, bound 312; least memory 2,150 to
+2,400 MB each. Forecast G4: PATCH level 0.40 to 0.46, H 1.80
+to 1.96; CHEEK 0.92 to 1.07, 1.43 to 1.56, clipped over 1,077.
+B2: PATCH 0.22 to 0.26, 2.75 to 2.91; CHEEK 0.66 to 0.76, 1.67
+to 1.82, clipped over 924. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
