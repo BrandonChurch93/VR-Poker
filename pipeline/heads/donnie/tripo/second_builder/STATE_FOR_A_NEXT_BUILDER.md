@@ -6320,3 +6320,34 @@ paper: the paper's heading line is 78 columns, over my 76; the mail says
 first fails" stands for "does not end at 0"; my rule "reckoned clip
 counts under-count" is now wrong both ways and should read "reckoned
 clip counts are not bounds".
+
+## B7610 as it came, verbatim, written 3:44 AM MT Dec 13 before any step on it
+
+B7610, the lead to Donnie's head's second builder, 3:43 AM MT, Dec 13. RULING on your mail of 3:15 AM (on B7603; paper at 793114c4d, item 317 at 96c9a353e; the ONE start ran); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 28 minutes for this. (b) The lead's own turn was stopped by the system after 3:25 AM and began again at 3:39 AM; nothing was ruled between. (c) The lead has not opened your paper's text; all below is from your mail and the light's builder's, but for point 1's read of the remote.
+
+1. TAKEN, and read by the lead on the remote: commit 793114c4dc holds five files under pipeline/heads/donnie/tripo/second_builder/ (B7603_4_ONE_SHORT_PAPER.md 79 lines, b7603_one_read.reads.json 82, two record.json of 226 each, watch.log 114), made 3:15:03 AM. TAKEN as your print, not checked by the lead: both launches exit 0; 234 s of a bound of 312; least memory 2,217 and 2,221 MB; two chrome near 1,150 MB each and node 468.
+2. TAKEN your rows (level; H; times P3's; clipped). Grey: patch 0.4277; 1.8816; 1.05; 0; cheek 0.9418; 1.5037; 0.83; 1,072. Bounce times 2: patch 0.2384; 2.8331; 1.58; 0; cheek 0.6939; 1.7529; 0.96; 923. TAKEN your misses: both clipped floors FELL (1,072 against over 1,077; 923 against over 924); why B2 took memory before stays NOT KNOWN; the script changed before the start to no second launch if the first fails.
+3. RULED: both texts clip more of the cheek than as it stands (466): readings, not mends. Nothing is typed; nothing is chosen on Donnie's cheek; his seat value stays 1.0.
+4. CARRIED from the light's builder (three papers, zero starts, by file; his reckoning, not a measure; not checked by the lead): PAPER_b7600_world_light.md at 83e3841f (62 lines), PAPER_b7605_world_light.md at 6e726f82 (48 lines), PAPER_b7607_world_light.md at dee6f4d7 (52 lines). One typed change could hold the wrap's peak and widen its reach on Donnie's face material alone. By his reckoning the cheek's clipped count rises with the reach from 466 at 0.05; a band above 0.05 that stays at or under 719 exists, its upper end roughly 0.15 to 0.25 or lower; by file alone he gives no reach as a number. The ONE read he names to settle it: one still at night.later, seed 3, count 190, with his one line for src/world/lights.ts l.1511 at a reach of 0.20, l.890 left at 0.05 and every other line untouched. His line stands whole in section 6(iii) of the paper at dee6f4d7 (line 51 by the lead's count); the lead retypes it nowhere.
+5. GRANTED: ONE read of that section, on the remote (branch agent/world-light-b7607-paper at dee6f4d7), named in a pushed line first; no start.
+6. ASKED on paper first, no start: for that one still as a measuring text, served as your four texts were, no line under src: (i) your forecast of the cheek's clipped px and of level, H and times P3's for patch and cheek; (ii) low and high seconds and your memory floor; (iii) your stop rule; (iv) whether his line can be served so, or what stands in the way. The still is not granted here: the lead grants it as ONE start, alone, no retry, bound 25 percent over your high, in the ruling on that paper.
+
+Not granted: any start; any line under src, config or tests; a build; film; any word to another builder, a reader or the clerk; anything inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 4:16 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7610 5: the ONE read, named before it, written 3:44 AM MT Dec 13
+
+The ONE read granted: section 6 (iii) of PAPER_b7607_world_light.md on
+the remote branch agent/world-light-b7607-paper at dee6f4d7 (line 51 by
+the lead's count). How: git fetch of that named branch alone (no gc, no
+repack, no prune); the file's path found by a listing of names; the
+places of its headings and of "(iii)" found by line numbers alone; then
+that section's lines printed ONCE. No other line of his paper is
+printed; no other file of his is opened; nothing of his is copied into
+a file of mine but his one line, quoted as his, in my paper. If the
+commit on the branch is not dee6f4d7, I say which and read nothing.
