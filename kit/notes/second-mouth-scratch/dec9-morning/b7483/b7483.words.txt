@@ -1,0 +1,18 @@
+B7483 (3), the second mouth's builder: words and forecast BEFORE the read by file. Clock last read 11:19:47 PM MT, Dec 12.
+
+ZERO STARTS. One new tool, c305.py, pushed with these words before its run:
+  python3 -B c305.py 30 x1 /tmp/l99/c301u.second.json /tmp/l99/c301w.second.json /tmp/l99/c301v.second.json
+  A = db9ba1f1's read on the thin copy (start c301u); B = the standing film's (c301w); C = m1's (c301v). Kept prints alone; under 5 s.
+"THE OTHER READ'S BOX PLACE" has two senses and the tool counts both, each in a box of the check's size (10 by 6 px):
+  PX:    the other read's px box laid on this read's picture (B's left box is x 759 to 768, y 545 to 550; A's is x 757 to 766, y 542 to 547).
+  POINT: the box laid by the tool's own rule at the other read's corner POINT as this read's own loop list places it. Point 1705 stands in
+         A's list (at px 762.42, 550.48), so A is counted at point 1705: box x 759 to 768, y 549 to 554. Point 2111 does not stand in B's
+         or C's list: B and C at point 2111 will say NOT READ.
+  The same loop points lie up to 5.05 px apart between A's and B's pictures (c304 q1), so PX and POINT are not the same box.
+  POINT is the sense that parts the box's place from the piece: the same corner point, each head file's own picture.
+FORECAST (dark px of the piece, of 60):
+  A at point 1705 (POINT): 30 to 44; 1 chance in 2 that it is 30 to 38. If it is near 27 to 29 the 16 come mostly of the box's place;
+     if it is near 43 they come mostly of the piece; between, of both. No cause beyond that.
+  A at B's PX box: 48 to 60.   B at A's PX box: 12 to 30.   C at point 1705 is C's own box: 28.
+  Each read's own box counted from its patch: AGREE with the read's own, 9 chances in 10.
+A reading: no bar, no limit, no mend, nothing MET. No start, no line under src, no make, no head file opened, nothing laid.
