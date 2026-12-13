@@ -7186,3 +7186,13 @@ Not granted: any start; any file on disk changed under src, config, tests or the
 Nothing named, offered or laid. No bar MET.
 Mail by 7:33 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7673 6 (i): the tool and the ONE read named before either, 7:04 AM MT Dec 13
+
+Tool b7673.measure.py, pushed before it is run, parsed once. It will
+open my git-ignored COPY deliver/b7412/P3.copy.png ONCE, for reading
+only (B7673 6 i grants one read), and my kept stills A, T, T5, Q1,
+V1, R1, R2 on /dev/shm. No start; no browser; nothing under src,
+config, tests or the heads changed. Rule: P3's two boxes are those
+of b7501's reads, unchanged; they overlap, so the cheek is given
+both ways. The reach part is RECKONED from three points: a FORECAST.
