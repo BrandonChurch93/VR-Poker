@@ -1,0 +1,3 @@
+ZZP rows 1092 1092 ; rows whose steps and stamp text differ 0
+stack.Sal.9 ZZP rows 182 182 differ 0
+ZZH rows 1092 1092 differ 134 ticks 23669 to 23696 ; of stack.Sal.9 0

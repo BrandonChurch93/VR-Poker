@@ -4535,3 +4535,48 @@ card.8, card.49, windows 10,740 to 10,830 and 23,630 to 23,720, to tick 23,720: 
  F7 the steps and stamp text of every row as in 45.59's print; stack.Sal.9's rows (an ante, not a fold) the same in full.
 A miss on any point is said as a miss with its number. A start ended by its bound or not exit 0: I stop and mail.
 The start reads no check of record and not the seat's px.
+
+45.67 B7301: THE ONE START, READ; AND (6) BY PAPER. Forecast 45.66 was pushed first (8c2ac5aa922ad99915fbf4f2159cb7e7c20a7da8).
+The start: af45489edac4d1c3c2023ef4780271ee14f8794e checked out clean but for the one probe (sha256 9181fbc6...); / free
+1,944 MB, memory available 7,410 MB before; START 6:21:44 PM, exit 0 in 73.690 s (bound 90), END 6:22:58 PM; 1 test
+file, 1 passed; the tree clean after. Rough, night.first, seed 10, the list read, to tick 23,720. No second start.
+Print: kit/notes/b7289/facts/p.s10.af45489e.out.txt; side by side with 45.59's print: clip2.s10.read.out.txt,
+hold.s10.read.out.txt, rows.s10.out.txt.
+NO MISS. Every point of 45.66 held:
+ F1 exit 0, 73.690 s.
+ F2 rows of the five cards drawn under 740.0 on the way: 0 (as it stood 131).
+ F3 least drawn y, cards 38, 46, 7, 8, 49: 740.8, 741.1, 741.3, 741.6, 740.1 mm (sum 740.7, 741.0, 741.3, 741.6,
+    740.1; as it stood 701.3, 701.6, 701.9, 702.2, 700.7). Each in the band.
+ F4 at rest from tick 23,697, 23,699, 23,699, 23,699, 23,702: the same five ticks as it stood. No landing tick moved.
+ F5 greatest step going on 45.1, 47.5, 45.1, 46.3, 45.9 mm (as it stood 45.4, 47.6, 45.3, 46.5, 46.1); riding
+    34.3 (34.6 printed); none over 60.0.
+ F6 x and z of the five cards' 910 rows as in 45.59's print, greatest difference 0.00 mm; y against the sum 0.10 mm
+    at most; no row's part differs.
+ F7 the steps and stamp text of all 1,092 rows the same (0 differ); stack.Sal.9's 182 rows the same in full.
+NOT FORECAST, READ: 134 of the 1,092 rows' printed hold distances differ (ticks 23,669 to 23,696; none of the
+stack's). Riding, the least of the five cards to his R hold 275.6 mm as it stood and 275.6 with the floor; to his
+L hold 380.9 and 373.0. At the touch nothing differs (R 291.4 to 345.0, L 380.9 to 445.7 mm).
+So on the second fold too the floor mends the height alone; no hold of his is nearer than 275.6 mm. Not mended.
+TEN CARDS READ NOW, on two trees: seed 8's five on f4ea5788 (45.65) and seed 10's five on af45489e. Rows under
+740.0: 276 as it stood (145 + 131), 0 with the floor. Landing ticks: ten the same.
+
+(6) BY PAPER, NO START.
+(a) ONE start of the test files on f4ea5788. Of the 13 names of 45.63, men.reach.helpers is a helper, not a test
+file; 12 are test files. Seconds MEASURED today on fe5aba7b, each its own start (45.52 to 45.54): men.followhand
+8.0, men.moneyhand 479.6, scene.sal.b720-hand-rule 47.2, scene.sal.b931-gather 40.7, scene.sal.handsteps 79.0,
+table.handsteps 43.9, table.touchlate 103.6, table.touchtick 46.5, table.turnshort 35.5, table.twonights 201.2;
+table.fansteps 292.0 as vitest printed it inside the group start; scene.sal.body-wholestep NEVER TIMED by me.
+Sum of the eleven: 1,377.2 s. In one start vitest runs files side by side (the group start: 1,898 s of tests in
+671 s by the clock), and no start is shorter than its longest file, men.moneyhand's 479.6 s. FORECAST for one start
+of the 12: about 560 s; bound 700 s (1.25 times). The body-wholestep file's share is UNKNOWN and is inside that
+guess. With the helper's other user men.reach (328.6 s) added, 13 test files: about 600 s; bound 750 s.
+(b) A type check (npx tsc --noEmit): 5.64 s MEASURED on fe5aba7b; forecast about 5.6 s on f4ea5788; bound 7 s.
+(c) DOES A FOLD OF DONNIE'S RIDE LOWER THAN BOTH ITS ENDS? BY FILE, NO: it does not ride at all.
+src/scenes/men/reach.ts line 58: PUSH_KINDS is ante, bet, call, raise; line 1054: the men's giver answers null for
+any other kind. In src, registerHandSteps is called in two places only: reach.ts line 1,192 (Vince and Donnie) and
+Sal's scene (line 316). The namer (withNamedTouch, onmove.ts) is for stacks alone. So a fold of Donnie's or
+Vince's has no steps; its card goes alone from where it lay to where it lands (aloneSteps), each place between the
+two ends, and the floor does not reach it. So what 45.64 named as able to move (men.reach.helpers' users) is by
+file not able to move by the floor. NOT RUN.
+NOT READ: the other 134 folds less this one (133); the seat's px; any check of record; a type check; a build.
+A read on scratch calls no bar MET. af45489e, f4ea5788, fe5aba7b, 741d931e: scratch, not named, not offered, not laid.
