@@ -1,0 +1,44 @@
+the px: 34 of no part of 1 to 5 on rough (b7390's map); all 66 px of columns 544 to 549, rows 543 to 553; b7398's list: 34 px, the same px as the 34: True
+(6) the 34 px by triangle: {11413: 3, 11415: 8, 11929: 23}; on 11929: 23: [(547, 548), (546, 549), (547, 549), (548, 549), (549, 549), (546, 550), (547, 550), (548, 550), (549, 550), (545, 551), (546, 551), (547, 551), (548, 551), (549, 551), (544, 552), (545, 552), (546, 552), (547, 552), (548, 552), (549, 552), (544, 553), (545, 553), (546, 553)]; beside it: 11: [((549, 547), 11413), ((544, 548), 11415), ((545, 548), 11415), ((546, 548), 11415), ((548, 548), 11413), ((549, 548), 11413), ((544, 549), 11415), ((545, 549), 11415), ((544, 550), 11415), ((545, 550), 11415), ((544, 551), 11415)]
+film kept (b7325): sha256 cf80c7d9a17622e5; the 34 px: [64.6, 15.7, 11.5], Lum 25.8, under Lum 32: 32 of 34; all 66 px: [66.1, 15.7, 11.4], Lum 26.1, under Lum 32: 61 of 66; the 23 px of 11929: [67.1, 17.4, 12.7], Lum 27.6, under Lum 32: 21 of 23; the other 11 px: [59.3, 12.3, 9.0], Lum 22.0, under Lum 32: 11 of 11
+b7419 the control (shadow off): sha256 9da0ca59754e210a
+      the 34 px: [106.3, 34.5, 26.1], Lum 49.2, under Lum 32: 0 of 34; ROUGH OVER FILM [1.645, 2.194, 2.277]
+      all 66 px: [102.5, 31.2, 23.8], Lum 45.9, under Lum 32: 0 of 66; ROUGH OVER FILM [1.551, 1.994, 2.095]
+      the 23 px of 11929: [109.4, 37.3, 28.2], Lum 52.0, under Lum 32: 0 of 23; ROUGH OVER FILM [1.63, 2.145, 2.23]
+      the other 11 px: [99.6, 28.7, 21.7], Lum 43.3, under Lum 32: 0 of 11; ROUGH OVER FILM [1.681, 2.341, 2.414]
+b7419 the shadow (both on): sha256 88500a4f796997e1
+      the 34 px: [70.3, 19.1, 13.8], Lum 29.6, under Lum 32: 31 of 34; ROUGH OVER FILM [1.088, 1.217, 1.203]
+      all 66 px: [69.4, 17.6, 12.6], Lum 28.2, under Lum 32: 60 of 66; ROUGH OVER FILM [1.049, 1.122, 1.112]
+      the 23 px of 11929: [74.0, 21.6, 15.7], Lum 32.3, under Lum 32: 20 of 23; ROUGH OVER FILM [1.103, 1.24, 1.237]
+      the other 11 px: [62.5, 14.1, 9.9], Lum 24.1, under Lum 32: 11 of 11; ROUGH OVER FILM [1.054, 1.148, 1.101]
+1 the control: sha256 9da0ca59754e210a
+      the 34 px: [106.3, 34.5, 26.1], Lum 49.2, under Lum 32: 0 of 34; ROUGH OVER FILM [1.645, 2.194, 2.277]
+      all 66 px: [102.5, 31.2, 23.8], Lum 45.9, under Lum 32: 0 of 66; ROUGH OVER FILM [1.551, 1.994, 2.095]
+      the 23 px of 11929: [109.4, 37.3, 28.2], Lum 52.0, under Lum 32: 0 of 23; ROUGH OVER FILM [1.63, 2.145, 2.23]
+      the other 11 px: [99.6, 28.7, 21.7], Lum 43.3, under Lum 32: 0 of 11; ROUGH OVER FILM [1.681, 2.341, 2.414]
+2 half A, heads and eyeballs cast: sha256 9da0ca59754e210a
+      the 34 px: [106.3, 34.5, 26.1], Lum 49.2, under Lum 32: 0 of 34; ROUGH OVER FILM [1.645, 2.194, 2.277]
+      all 66 px: [102.5, 31.2, 23.8], Lum 45.9, under Lum 32: 0 of 66; ROUGH OVER FILM [1.551, 1.994, 2.095]
+      the 23 px of 11929: [109.4, 37.3, 28.2], Lum 52.0, under Lum 32: 0 of 23; ROUGH OVER FILM [1.63, 2.145, 2.23]
+      the other 11 px: [99.6, 28.7, 21.7], Lum 43.3, under Lum 32: 0 of 11; ROUGH OVER FILM [1.681, 2.341, 2.414]
+      px that differ from still 1: 0 of 1166400 in the whole still, 0 of 2075 in the box, 0 of the 34
+3 half B, top lights cast: sha256 95a79a043256a3f8
+      the 34 px: [106.3, 34.5, 26.1], Lum 49.2, under Lum 32: 0 of 34; ROUGH OVER FILM [1.645, 2.194, 2.277]
+      all 66 px: [102.5, 31.2, 23.8], Lum 45.9, under Lum 32: 0 of 66; ROUGH OVER FILM [1.551, 1.994, 2.095]
+      the 23 px of 11929: [109.4, 37.3, 28.2], Lum 52.0, under Lum 32: 0 of 23; ROUGH OVER FILM [1.63, 2.145, 2.23]
+      the other 11 px: [99.6, 28.7, 21.7], Lum 43.3, under Lum 32: 0 of 11; ROUGH OVER FILM [1.681, 2.341, 2.414]
+      px that differ from still 1: 953 of 1166400 in the whole still, 0 of 2075 in the box, 0 of the 34
+4 the control again: sha256 9da0ca59754e210a
+      the 34 px: [106.3, 34.5, 26.1], Lum 49.2, under Lum 32: 0 of 34; ROUGH OVER FILM [1.645, 2.194, 2.277]
+      all 66 px: [102.5, 31.2, 23.8], Lum 45.9, under Lum 32: 0 of 66; ROUGH OVER FILM [1.551, 1.994, 2.095]
+      the 23 px of 11929: [109.4, 37.3, 28.2], Lum 52.0, under Lum 32: 0 of 23; ROUGH OVER FILM [1.63, 2.145, 2.23]
+      the other 11 px: [99.6, 28.7, 21.7], Lum 43.3, under Lum 32: 0 of 11; ROUGH OVER FILM [1.681, 2.341, 2.414]
+      px that differ from still 1: 0 of 1166400 in the whole still, 0 of 2075 in the box, 0 of the 34
+==== THE ROWS OF THE FORECAST
+(H0) HELD | forecast: still 1 has the bytes 9da0ca59754e210a | came: 9da0ca59754e210a
+(H1) HELD | forecast: still 4 has still 1's bytes | came: 9da0ca59754e210a
+(H2) FELL | forecast: half A on the 34 px: R 1.40 (1.10 to 1.62), G 1.80 (1.25 to 2.15), B 1.85 (1.25 to 2.25) | came: [1.645, 2.194, 2.277]; moved by [0.0, 0.0, 0.0]
+(H3) HELD | forecast: half B on the 34 px: each ratio within 0.05 of the control (whether the lights cast and the heads do not is in the page's print, not here) | came: [1.645, 2.194, 2.277]; moved by [0.0, 0.0, 0.0]
+(H4) HELD | forecast: the two halves' moves sum to under 0.8 of b7419's whole move, each channel | came: the whole move [-0.557, -0.978, -1.074]; the halves' sum [0.0, 0.0, 0.0]; the sum over the whole [-0.0, -0.0, -0.0]
+(H5) HELD | forecast: shadow on: rough over film on the 23 px of 11929 not under that on the other 11, each channel; the 23 within 0.95 to 1.60 | came: the 23: [1.103, 1.24, 1.237]; the other 11: [1.054, 1.148, 1.101]; shadow off: the 23 [1.63, 2.145, 2.23], the other 11 [1.681, 2.341, 2.414]
+seconds 0.6
