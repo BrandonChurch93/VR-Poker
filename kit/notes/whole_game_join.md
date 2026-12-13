@@ -7600,3 +7600,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 
 ### Hold (clock read 8:51:45 PM MT Dec 12; root free 1,716 MB)
 - MEASURED 8:51 PM (`git ls-remote origin` with 5 names, 5 lines): agent/whole-game-upper and the unread line both 07307998; the three scratch tops unmoved (de06a74e, 72216020, ff16c96a). No mail since the third reader's 8:24 PM line; no word from the lead since B7258. Nothing of mine runs. I hold.
+
+### Hold: the third reader's 8:53 PM line (clock read 9:08:29 PM MT Dec 12; root free 1,716 MB)
+- STATED by the third reader (LOW, his clock 8:53:54 PM): turns 17 and 18 on 07307998: headset 8 of 8 each; reload 4 of 5 each, rough green 4.62 and 4.63, film red 60.33 and 61.48. So far on 07307998, his whole's reading counted in: rough 19 green of 19, film red 19 of 19, headset A and B, B4478, B4561 green 19 of 19. None called MET. His caution kept (the rough reds on 0743e0b4 fell in morning and midday hours). The film row is on the list; no red off the list; no answer owed.
+- MEASURED 9:08 PM (`git ls-remote origin` with 5 names, 5 lines): agent/whole-game-upper and the unread line both 07307998; the three scratch tops unmoved (de06a74e, 72216020, ff16c96a). No word from the lead since B7258. Nothing of mine runs. I hold.
