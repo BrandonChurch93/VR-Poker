@@ -1604,3 +1604,5 @@ Guard: one rr3 file my paper cites (c8d03b08) I moved to /dev/shm/s1, not remove
 NOT READ: C on the other 1,253 px; the patch's place in the colour picture.
 Item 287 pushed. Root 2,199 MB. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT 6:38 PM MT Dec 12, high priority, delivered; rr3 listed and removed; the three runs drawn; the counts beside the forecast (item 287).
