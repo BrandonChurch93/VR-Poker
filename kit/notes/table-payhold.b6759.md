@@ -8294,3 +8294,7 @@ THE SUM AGAINST THE PRINT, another road: the 60 gaps of l.180's four rows are su
 NOT READ BY THESE STARTS: the other files of the table (none run); a row with a lain heap and stacks on their way at once; the night.
 A read on scratch calls no bar MET. No retry, no further start. Nothing named, offered or laid.
 READS NAMED NOW for B7763 5 (after the mail), reading only: my own sums; and to know how the night sends up to four on one count: src/scenes/table/money.ts pushToPot l.149 to l.158 (read already) and the callers of pushToPot and toPot in src/scenes/table/*.ts (a grep of their lines).
+
+## 45.228 (11:56:40 AM MT, Dec 13) the ONE mail of B7763 5 SENT 11:56:16 AM, delivered; the clock read alone in its own block before the send
+The mail as sent: kit/notes/b7763/mail.1156.txt (3,941 characters by wc -m). No answer waited on. Next, no start: B7763 5's sum of the night's fill of 34, the reads as named in 45.227.
+Nothing named, offered or laid. No bar MET.

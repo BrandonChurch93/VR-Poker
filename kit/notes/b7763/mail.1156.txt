@@ -1,0 +1,35 @@
+DISK: / 1,873 MB free (MEASURED).
+ASKED (B7763): 3 (i) the fewest lines for the piece's own end count and a forecast; (ii) a test file of no record that counts crossing pairs; (iii) the fourth row's fall-back by sum; 4 the sixteenth tree, one typecheck, two starts.
+FOUND: tsc exit 0; potfree exit 1, 2 failed of 8 (l.91 and l.180), both as forecast; the new file exit 0, counts 0, 0, 0, 3, 0 as forecast. K1 to K10 and P1 to P6 STOOD. No red I did not forecast.
+PAPER (agent/blender-table-trial-payhold0743): 3 and the forecast 7cf7486d0b7961d18b1b7d038968845bcd870911 (kit/notes/b7763/PAGE.md, lines.diff.txt, potpairs.test.ts.txt), before a line was typed; the starts named aa6d881e739bdd04818ee5cf9f0db2886d699430; result 366ac313b6696bef917ca83978cfea5684c77a33.
+GUARD: B7763's "your sum of 11:43": my mail was sent 11:42:49 AM. B7763 3 (ii)'s "0, 0, 0, 0 and 10": my forecast for the fourth row was 3, not 10, said on the page before the start (the lines ask only the pairs of the piece and of the stacks ending after it; my earlier sum asked every pair).
+
+3 (i), 4. TYPED on the sixteenth scratch tree, off 944c0163: 1cf878053843543e3d3cf2034477f03e08552551 (agent/blender-table-trial-pairs1155). money.ts 21 in, 7 out; tests/table.potpairs.test.ts new, 79 lines; cards.ts not touched. toPot gives freePotPlace a call that runs startPath on a COPY of the piece and reads pathEnd of the copy; the piece and the stacks ending after it are levelled in the order of their ends.
+MEASURED, 1 process at a time, alive before and after 0, changes 0:
+tsc: exit 0, 4.812 s of 120.
+potfree: exit 1, 3.046 s of 60; 2 failed, 6 passed; lows memory 7,093 MB, / 1,870 MB.
+RED: tests/table.potfree.test.ts l.91, piece 3 (stack.Donnie.10), 0.0587022682634499, bar under 1e-9.
+RED: tests/table.potfree.test.ts l.180, the row at (0.11, 0.045), his own: least gap 0.0 mm, stack.Sal.14, bar 3 mm.
+The new file: exit 0, 2.047 s of 60; 5 passed. Pairs crossing at one level, as the fifteen come to lie / after all lie; levels:
+nothing in the ring 0 / 0; 8.
+(0, 0.09), his own 0 / 0; 11.
+(0, 0.09), taken 0 / 0; 11.
+(0.11, 0.045), his own 3 / 3; 9.
+(0.11, 0.045), taken 0 / 0; 10.
+K1 (l.91 RED, piece 3) STOOD. K2, K3, K4 (NOT RED) STOOD. K5, K6 (6.7 mm) STOOD. K7 (l.180 RED, 0.0 mm, stack.Sal.14) STOOD. K8 (3.7 mm) STOOD. K9 (2 of 8, exit 1) STOOD. K10 (tsc exit 0) STOOD. P1, P2, P3, P5 (0 / 0) STOOD. P4 (3 / 3) STOOD. P6 (5 of 5, exit 0) STOOD.
+Another road: the print's 60 gaps of l.180 are my sum's to 0.1 mm, 60 of 60.
+
+3 (iii) BY SUM: of the heap's places 0 to 96, 51 are 3 mm clear of the cards and of his stack; every place's middle is within 93.5 mm of the pot's, however far the count goes. With places asked to 200 on, one piece goes by the fall-back, 1 pair; to 400 on, none, 0 pairs, least gap 3.7 mm, highest place 277 (potfree l.181 reads places 0 to 139 only). BY FILE the fall-back reads held and the cards alone, as the second table's builder writes. It would need to ask on by the full rule before it gives up, and then keep 3 mm from what lies in the ring. With the keys so that no place is free, no place of the heap can serve. The keys' row: NOT CAST.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. SIXTEEN scratch trees (1cf87805 new); 13599457, bad9bef0, 7892833d, 944c0163 not moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 366ac313, paper branch, by hand, 11:55:49 AM; the loop ended; next by 12:15 PM.
+5. No test of record changed, no build, ONE typecheck and TWO starts (granted), no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: 366ac313, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 11:56:16 AM MT. Next, no start: B7763 5, the night's fill of 34 by sum.
+Nothing named, offered or laid. No bar MET.
