@@ -18447,3 +18447,35 @@ leaks at ten times: 43 more cheek px), O6 STOOD (plain adding:
 A reading, FOUND, NOT MENDED. Nothing is chosen, offered or
 laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7645 5 and 6: what sets the patch; the cheek's count; a next start named; one sheet, written 5:10 AM MT Dec 13: item 324
+Item 324 (B7645 5 and 6): WHAT SETS THE PATCH; THE CHEEK'S
+COUNT; A NEXT START NAMED; ONE SHEET. Paper
+B7645_5_ONE_SHORT_PAPER.md at 81003e819; records
+b7645_one_read.reads.json, b7645_pre_tone.reads.json,
+b7645_next_start.reckoned.json; texts b7645_env.sh; sheet
+b7645_sheet.F0_F10.jpg (sha256 f74f39e4).
+MISSES, first: the pushed sheet carries NO px of P3 (B5986 2
+and B6164 3 stand; the whole sheet with P3's cut lies git-
+ignored at the repository's root, deliver/b7645/, sha256
+46e3d13b, until the lead lifts the rule in words); guard:
+3,849 is of all 19,720 fitted skin px (3,220 outside both
+sets); F10's fall of drawn H is the tone pressing red near the
+clip (before tone red over green rises 2.54 to 2.67); my count
+from reckoned light runs under at the clip's edge.
+THE LEAD'S LINE HOLDS: strength 4.07 (29.1 times 0.14) for
+P3's level on a straight line; px clip at 1.40; the strength
+alone does not carry the patch.
+WHAT SETS THE PATCH: the lamp's bounce, 76% (lights.ts 969,
+1092; look.ts 62; look.json 25 to 28); the room's fill 14%;
+the felt 6%; his top 2%; his man-fill 2%. Another's every line
+(the quality team's). Nothing changed.
+THE CHEEK: 466 and 509 count px clipped in RED alone of 1,527;
+at 1.40 FARTHER from P3 by count and level (1.50 times; 1.41
+shipped).
+NAMED, NOT GRANTED: one start, T5 (his top at half) then T5B2
+(top at half and bounce times 2), both texts found once in the
+kept served text; reckoned T5B2 PATCH 0.2370, CHEEK 0 clipped;
+outcomes N1 to N6 in the paper.
+Nothing is chosen, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

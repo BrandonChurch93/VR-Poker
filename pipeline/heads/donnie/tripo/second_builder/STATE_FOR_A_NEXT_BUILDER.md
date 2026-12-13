@@ -6858,3 +6858,7 @@ named frame with its two numbers, no px of P3) and the whole sheet with
 P3's cut at the repository's root, deliver/b7645/ (git-ignored, not
 pushed), until the lead says in words that B7645 6 lifts that rule.
 The same tool reads my own scratch stills (A, F0, F10, T, N, H, B2, G4).
+
+## B7645 5 and 6: on paper, no start, 5:10 AM MT Dec 13 (B7645; item 324)
+
+Paper B7645_5_ONE_SHORT_PAPER.md at 81003e819. No start. The lamp's bounce carries 76% of the patch (another's). A next start is NAMED, not granted: T5 then T5B2 (b7645_env.sh). The pushed sheet carries no px of P3; the whole sheet lies git-ignored at deliver/b7645/.
