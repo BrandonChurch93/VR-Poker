@@ -1,0 +1,23 @@
+seconds by sum: 0.72 + 3.076 ms a tick
+fold moves of Sal 136 cards 680
+stamped "fold" in full 135 ; not [((10, 23637), ['idle'])]
+by variant {2: 43, 1: 53, 0: 39} ; by cards in the move {5: 135}
+by since - first {0: 35, 1: 29, 2: 43, 3: 28}
+seeds with such a fold 24 ; one start a seed to its last fold + 100 ticks: by sum 6062 s; last ticks 11688 to 137119
+read today: seed 8 first [(8, 5706), (8, 16130), (8, 38449)] seed 10 [(10, 18798), (10, 64850), (10, 71611), (10, 82582), (10, 98752)]
+ variant 0: 39 folds; earliest tick 6578 (seed 3), about 21 s; latest tick 120813 (seed 9), about 373 s
+ variant 1: 53 folds; earliest tick 5706 (seed 8), about 19 s; latest tick 137119 (seed 9), about 423 s
+ variant 2: 43 folds; earliest tick 10094 (seed 1), about 32 s; latest tick 123212 (seed 16), about 380 s
+ sample: seed 1: folds at [(10094, 'variant 2, since - first 2')]; about 32 s
+ sample: seed 2: folds at [(14409, 'variant 2, since - first 3')]; about 45 s
+ sample: seed 3: folds at [(6578, 'variant 0, since - first 2')]; about 21 s
+ sample: seed 4: folds at [(36071, 'variant 2, since - first 1')]; about 112 s
+ sample: seed 6: folds at [(17089, 'variant 0, since - first 3')]; about 54 s
+ sample: seed 8: folds at [(5706, 'variant 1, since - first 2')]; about 19 s
+ sample: seed 13: folds at [(9435, 'variant 1, since - first 1')]; about 30 s
+ sample: seed 14: folds at [(11688, 'variant 2, since - first 0')]; about 37 s
+ sample: seed 19: folds at [(8243, 'variant 0, since - first 1')]; about 26 s
+ sample: seed 20: folds at [(27932, 'variant 0, since - first 0')]; about 87 s
+ sample: seed 22: folds at [(11809, 'variant 1, since - first 3')]; about 37 s
+ sample: seed 23: folds at [(10696, 'variant 1, since - first 0')]; about 34 s
+the sample: 12 cells of 12, 12 starts, by sum 535 s; the longest 112 s

@@ -4604,3 +4604,81 @@ GUARD: B7317 says 710 s at most together. My bounds are 7 and 700, 707 together,
     whether the stamp or the floor does it, and I will say so.
  F5 by 45.64's read by file the floor turns no pinned number of these files red. That is the forecast being tried.
 A red is said as a red with its line and number. If the bound comes first I stop and say which files had ended.
+
+### 45.69 (B7317): READING. One start on scratch af45489e: the type check, then the 12 test files. No red.
+STARTED 6:32:53 PM, ENDED 6:42:51 PM MT. Commit af45489edac4d1c3c2023ef4780271ee14f8794e, changes 0. / free 1,943 MB
+before and after; memory available 7,402 MB before, 7,428 MB after. Print: kit/notes/b7317/facts/c.out.txt.gz (whole),
+c.summary.txt (the lines below). Tool: kit/notes/b7317/tools/c.sh.txt.
+TYPE CHECK (MEASURED): exit 0, 4.914 s (forecast about 5.6; bound 7). F1 HELD.
+THE 12 FILES (MEASURED), side by side as vitest runs them: ONE exit for the start: 0. 592.09 s by my clock around it
+(vitest's own: 590.98 s). Forecast about 560 s; bound 700 s. 32 s (5.7 %) over the forecast, under the bound. F2 HELD
+as to exit and bound. Test Files 12 passed (12); Tests 105 passed (105); none failed, none skipped.
+| file | mark | rows passed | failed | marked to fail | seconds (the file's tests, side by side) |
+| men.followhand | passed | 5 | 0 | 0 | 3.749 |
+| men.moneyhand | passed | 15 | 0 | 0 | 475.211 |
+| scene.sal.b720-hand-rule | passed | 5 | 0 | 0 | 45.596 |
+| scene.sal.b931-gather | passed | 6 | 0 | 0 | 38.051 |
+| scene.sal.handsteps | passed | 10 | 0 | 0 | 77.806 |
+| scene.sal.body-wholestep | passed | 27 | 0 | 0 | 393.853 |
+| table.fansteps | passed | 6 | 0 | 0 | 289.777 |
+| table.handsteps | passed | 16 | 0 | 0 | 41.005 |
+| table.touchlate | passed | 6 | 0 | 0 | 100.379 |
+| table.touchtick | passed | 5 | 0 | 0 | 44.691 |
+| table.turnshort | passed | 2 | 0 | 0 | 33.647 |
+| table.twonights | passed | 2 | 0 | 0 | 197.480 |
+vitest gives one exit for a start, not one a file; each file's own mark is its line "passed" in the print.
+F3 HELD: the 11 files 78 rows, each file's count as forecast, 0 failed. F5 HELD on these 12 files.
+F4, MY WRONG COUNT: I wrote scene.sal.body-wholestep "7 rows by count of `it(`". It ran 27. BY FILE: 9 rows (7 `it(`
+and 2 `(flag ? it.fails : it)(`, lines 755 and 766) in a loop over 3 nights (NIGHTS, lines 134 to 138: seeds 2, 1987,
+3). Both flags are false on all 3 nights, so 0 rows are marked to fail. It was never run by me before today, so I hold
+no seconds or rows of it on fe5aba7b or 0743e0b4 to set this beside.
+MARKED TO FAIL, BY FILE: `.fails` is written in none of the other 11 files.
+SECOND ROAD: the rows by file sum 5+15+5+6+10+27+6+16+6+5+2+2 = 105 = vitest's "Tests 105 passed (105)"; 78 + 27 =
+105. The seconds by file sum 1,741.245 = vitest's "tests 1741.25s".
+WHAT THIS DOES NOT SAY: af45489e stays scratch; not named, not offered, not laid; no bar is called MET. These are 12
+files of my choosing by file (45.67 (6)); the rest of the tests of record were not run, nor a build. men.reach was
+not run (B7317 (1)).
+GUARD: the lead's "710 s at most together"; my bounds 7 s and 700 s (1.25 times 5.6 and 560) stood. The lead's "the
+other 133 folds": 134 by (5b) below; the 133 was first my own wrong count in 45.67.
+
+(5) BY PAPER, NO START.
+(a) THE EYE'S STRIP. It cannot be ONE start: each picture is drawn from one clean tree, so "as it stood" (0743e0b4) and
+"with the floor" (f4ea5788) are drawn apart, then set one over the other by a tool outside the game (no start). The
+fold: seed 8's at tick 5,706; the tick where the least height is lowest is 5,748 (700.7 to 702.2 mm, 45.62). As in
+45.48 and 45.49 (the seat read of Sal's deal), FOUR STARTS, one at a time: on each tree the take of one tick, then one
+draw at 1,280 x 720 from the seat's eye. MEASURED there: a take 8.36 and 8.64 s (hand.whole, tick 7,392, the list not
+read); a film draw 132.34 and 112.80 s. Here the take is night.first with the list read to tick 5,748: by the
+probe's pace about 19 s, bound 24 s. A draw on rough was NEVER TIMED by me: forecast about 125 s, bound 156 s, as at
+film. Together about 290 s in four starts. One tick a draw: the ticks beside the lowest (5,737 where the cards go
+under, 5,760 on the go) would be a draw each, about 125 s more a tick and a tree. A frame of the seat's whole view
+holds Sal's head, so the pictures would go to my stills branch and not to a code branch; no name or hash is drawn in.
+WHETHER THE CARDS UNDER THE FELT'S TOP ARE SEEN FROM THE SEAT AS IT STOOD: NOT READ; the seat's px were never read. BY
+RECKONING only: a card lies flat, so once its height is under 740.0 the whole card is under the felt's top face; an eye
+over the table looks at it through that face; if the felt hides what is under it (not checked by file), each card is
+not seen for its 25 to 31 ticks under (0.42 to 0.52 s at 60 ticks a second) and comes up again at the pile.
+(b) THE OTHER FOLDS. BY FILE (folds.py on my Dec 11 dump of the stamps, seeds 1 to 24, night.first, the list read, on
+0743e0b4; kit/notes/b7317/facts/folds.out.txt): Sal has 136 fold moves of 5 cards; 135 are stamped "fold" on 0743e0b4;
+the 136th is seed 10's at 23,637, stamped "idle" there and "fold" on fe5aba7b. READ as drawn: 2 (seed 8's at 5,706;
+seed 10's at 23,637). NOT READ: 134. (My "133" of 45.67 was a wrong count; 134 stands.)
+BOTH FOLDS READ ARE OF VARIANT 1. The 135 are 39 of variant 0, 53 of variant 1, 43 of variant 2; each variant plays
+its own clip, so its own hold. Whether a fold of variant 0 or 2 goes under the felt's top at all is NOT READ.
+The probe's pace by the two measures of today: 0.72 s and 3.076 ms a tick.
+ - ALL of them: one start a seed to its last fold, 24 starts, by sum about 6,060 s (101 minutes); the longest about
+   423 s (seed 9 to tick 137,119). On one tree. Twice that to read them as they stand and with the floor.
+ - A SAMPLE, and how I would choose it: by what differs between folds by file: the clip (3 variants) and how many
+   ticks after the move's first tick his action began (0, 1, 2 or 3: where in the clip the cards are picked up). 12
+   cells; the earliest fold of each cell: 12 starts on one tree, by sum about 535 s, the longest about 112 s; one cell
+   (seed 8's) is read, so 11 starts, about 516 s.
+ - THE LEAST SAMPLE: the two variants not read, at their earliest folds: seed 3 at tick 6,578 (variant 0), about 21 s,
+   bound 26 s; seed 1 at tick 10,094 (variant 2), about 32 s, bound 40 s. Two starts on 0743e0b4, about 53 s; the same
+   two on f4ea5788 for the floor, about 53 s more.
+(c) ONE PARAGRAPH FOR A STATUS:
+When Sal gives up his hand, his five cards are carried along the way of his left hand, and that hand goes under the
+table's top. So the cards were drawn under the felt, by as much as 39.3 mm, for about half a second each. The floor is
+one small change in the table's own file (10 lines in, 2 out): a given-up card is never drawn lower than the lower of
+where it lay and where it comes to rest. With it, on the two folds read (ten cards, rough), no card is drawn under the
+felt's top (276 rows before, 0 after); where each card is across the table, the tick it lands, its sound's tick and
+every move that is not a fold are as they were. What it gives up: for the ticks the hand is under the top the card no
+longer follows the hand's height; it slides flat on the felt. What it does not mend: the cards still ride 275.6 mm or
+more from his nearer hand; that stays a found fault. Not read: the picture from the seat, the other 134 folds, and
+the two fold clips (variants 0 and 2) that neither read fold plays.

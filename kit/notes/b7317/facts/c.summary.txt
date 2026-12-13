@@ -1,0 +1,19 @@
+commit af45489edac4d1c3c2023ef4780271ee14f8794e changes 0; / free 1943 MB; memory available 7402 MB; START 6:32:53 PM
+TYPECHECK exit 0 seconds 4.9140; END 6:32:59 PM
+ ✓ |unit| tests/table.fansteps.test.ts (6 tests) 289777ms
+ ✓ |unit| tests/scene.sal.body-wholestep.test.ts (27 tests) 393853ms
+ ✓ |unit| tests/men.moneyhand.test.ts (15 tests) 475211ms
+ ✓ |unit| tests/table.twonights.test.ts (2 tests) 197480ms
+ ✓ |unit| tests/table.touchlate.test.ts (6 tests) 100379ms
+ ✓ |unit| tests/table.touchtick.test.ts (5 tests) 44691ms
+ ✓ |unit| tests/scene.sal.b720-hand-rule.test.ts (5 tests) 45596ms
+ ✓ |unit| tests/scene.sal.handsteps.test.ts (10 tests) 77806ms
+ ✓ |unit| tests/table.handsteps.test.ts (16 tests) 41005ms
+ ✓ |unit| tests/men.followhand.test.ts (5 tests) 3749ms
+ ✓ |unit| tests/scene.sal.b931-gather.test.ts (6 tests) 38051ms
+ ✓ |unit| tests/table.turnshort.test.ts (2 tests) 33647ms
+ Test Files  12 passed (12)
+      Tests  105 passed (105)
+   Start at  01:33:00
+   Duration  590.98s (transform 6.34s, setup 0ms, import 12.89s, tests 1741.25s, environment 1ms)
+TESTS exit 0 seconds 592.09; / free 1943 MB; memory available 7428 MB; END 6:42:51 PM
