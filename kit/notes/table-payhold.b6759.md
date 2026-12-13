@@ -5750,7 +5750,8 @@ felt (pile 0 at 0.343, 0.740, 0.007; pile 1 at 0.388, 0.740, 0.070). Room = 30 m
   (24 counts), never on a count where pile 0 is. By the pads' middle: pile 0 on 40 to 51 and 80 to 95 (28 counts); pile 1 never.
 - V1 (all on 41 to 47, 3 a count), V1b (42 to 46, 4 a count) and V2 (42 to 47, then 85 to 88, 2 a count): each holds for a stack
   whose own place is pile 0's, with 5.7 mm of room; for a stack of pile 1 none of them holds (34.9 mm on those counts).
-- Today a top up lays its stacks on the lower of the two piles in turn (money.ts l.54 to l.60, l.120): about half are pile 1's.
+- Today a top up lays its stacks on the lower of the two piles in turn (money.ts l.54 to l.60, l.120, on 0743e0b4): about half
+  are pile 1's.
 - What the print would allow, as arithmetic, NOT chosen and not asked: pile 1's stacks on 48 to 55 (2 a count fits 16), where his
   drawn hand is leaving the touch's place for the pot's side. Whether a hand going away is "under his hand" is the lead's to rule.
 - His second pile outside the 30 at both touches: found, not mended, his to say (the lead's 6).
@@ -5765,13 +5766,15 @@ felt (pile 0 at 0.343, 0.740, 0.007; pile 1 at 0.388, 0.740, 0.070). Room = 30 m
   drawn place and its distance from the world's place.
 - What it would show: the count of thing-ticks that are HELD by the world and NOT hidden. By file, with 796aa9b7 as it stands:
   each held stack on counts 1 or 2 to 23, either drawn away from the world's place (toward or in the pot) or drawn at the world's
-  place, 200 mm over the felt at (0.497, 0.940, 0.000). With the one line in stampMen: 0. Today's lines hold nothing, so the
-  count is 0 of 0 there. No number is forecast beyond that; the tool's own text among my kept tools is NOT CHECKED in this turn.
+  place, 200 mm over the felt at (0.497, 0.940, 0.000). With the one line in stampMen it would be 0 only if his reach leaves
+  the unwritten stamp alone through the top up (reach.ts l.724: his to say). Today's lines hold nothing, so the count is 0 of 0
+  there. No number is forecast beyond that; the tool's own text among my kept tools is NOT CHECKED in this turn.
 
 ### (d) The banded stack's size as drawn, and the 30 mm against it
 
-- Size: 134 mm long, 63 mm wide, 6 mm thick (src/scenes/table/kinds.ts l.38, l.39, `[0.134, 0.006, 0.063]`). Drawn on rough
-  as a box of that size (draw.ts l.1285, l.1286); layout.ts l.208 says "each stack 0.134 by 0.063 m as drawn". The built model's
+- Size: 134 mm long, 63 mm wide, 6 mm thick (src/scenes/table/kinds.ts l.38, l.39, `[0.134, 0.006, 0.063]`). Drawn as a
+  stand-in box of that size (draw.ts l.1285, l.1286; tests/table.draw.test.ts l.101, l.102 read the banded stacks as
+  stand-ins; on which tier is NOT READ); layout.ts l.208 says "each stack 0.134 by 0.063 m as drawn". The built model's
   own outline on film is NOT READ.
 - A stack's place is its MIDDLE. From its middle its long side is 31.5 mm away and its end 67 mm: a pad point resting on the
   rim of a stack can be more than 30 mm from that stack's own place.
@@ -5802,3 +5805,5 @@ felt (pile 0 at 0.343, 0.740, 0.007; pile 1 at 0.388, 0.740, 0.070). Room = 30 m
 
 B7471 3 (b) and 6 match the print as I read it. Nothing differs from my papers in a hash or a name. One count differs from my
 own paper 45.88 (19 others for Donnie): mine was the miss, said above.
+
+Mended in the commit after 9d15a079: three lines of this section (the 0 in (c) made to hang on his reach; the tier of the stand-in said NOT READ; the commit of a line number named).
