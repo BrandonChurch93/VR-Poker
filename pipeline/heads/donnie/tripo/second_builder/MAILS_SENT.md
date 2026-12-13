@@ -2278,3 +2278,17 @@ h.asitstands_X1_P3.jpg sha256
 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 9:51 AM MT Dec 13, high priority, delivered; the words above, 138 by wc -w; ONE attachment: the whole sheet (git-ignored).
+
+## Mail on B7718, words committed before sending, 10:03 AM MT Dec 13 (147 words by wc -w)
+
+B7718 answered, 10:03 AM MT, Dec 13. MISSES FIRST: under X1 the mouth-tone
+test FAILS: rough upper teeth over chin 0.945, limit 0.96; no paper of mine
+had said X1's grade could fail a row. Each number AS IT STANDS is UNKNOWN
+(no run kept), so I cannot say X1 makes it fail; that test alone, once, no
+preload (4.7 s, no browser) would tell; not granted. Paper 7's first push
+cited a cut rg output; mended. ONE start, 140 s, exit 1, least memory 1,960
+MB, no retry; file's sha same; 2 reads handed X1, 0 not. Under X1: forehead
+rough 0.00%, 0.977, 0.951; film 0.00%, 0.967, 0.944; PASS both. Mouth-tone:
+rough lower 0.993, film upper 0.973, film lower 1.023, PASS. F15 to F21
+STOOD. Papers ac9192d7c, f9ee1a019; item 19cd4ddf9. Root 2065 MB. Nothing
+chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
