@@ -7469,3 +7469,21 @@ B7637 (4) grants ONE start: 0743e0b4 with the probe of a32d2b38, seed 3, Vince, 
 2. the head of the kept print kit/notes/b6759/n.0743e0b4.s3.Vince.txt: which probe and command made it;
 3. / free by df -m /, memory by /proc/meminfo, processes by pgrep.
 After the start: the print itself (ZZR, ZZH, ZZW, ZZD lines), by grep and awk; against the kept prints of 0743e0b4 (28,600 to 28,700) and 796aa9b7 by a second road.
+
+## 45.129 B7637 (4): the reads of 45.128, and the FORECAST of the ONE start, written before it (4:55:31 AM MT)
+
+Reads made (MEASURED, by file, no start):
+- The probe opens ten files of the tree (l.14 to l.23). All ten stand on 0743e0b4. Nine are the same blobs as on d8ea58d1 (where this probe ended exit 0 tonight): worldtake.ts, config.ts, world.ts, faces/head.ts, donnie/built/man.ts, men/reach.ts, sal/built/testing.ts, vince/built/man.ts, sound/testing/listread.ts. The tenth, src/scenes/table/onmove.ts, is blob cbdfe46ec0, the same as on 796aa9b7 (where this probe ended exit 0 at 4:37 AM). src/scenes/men is one tree (b84acc158d) on both.
+- The kept print kit/notes/b6759/n.0743e0b4.s3.Vince.txt was made by ANOTHER probe (tests/zz_padpts.test.ts, 28,600 to 28,700, bound 55). This probe (zz_holdread) has not been run on 0743e0b4: whether it ends exit 0 there is UNKNOWN before the start.
+- / free 1894 MB, memory available 7355 MB, processes 0.
+
+FORECAST:
+- What: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 detached, the one untracked probe tests/zz_holdread.test.ts (sha256 a66220dc..., the probe of a32d2b38) copied in and taken out after; seed 3, Vince, 28,527 to 28,790. Script: kit/notes/b7637/run.sh.txt at 8a85ae01f0cfe8b37044cc32fcb5fb12826d954b.
+- Count of processes: 1 (one vitest run, alone). Beside it one shell loop reads /proc/meminfo and df -m / each second for the lows the lead asks (B7637 (7)); it is no run, no render, no node, and ends with the run. Processes 0 before and after.
+- Seconds: 43, low 37, high 52. Bound 65 (timeout 65): past it, stopped and mailed. No retry.
+- The lines that carry seconds: the script's own line "exit X seconds S" (the whole command by date), and vitest's "Duration" line (the second road).
+- Floors: ONE read before the start; under 5,000 MB of memory or 1,640 MB on /: not started, mailed.
+- Outcomes, as ruled in B7637 (5): A. no hand_R step over 60 and the stack as the world from 28,655 to the end: nothing beyond (ii)(b). B. a hand_R step over 60 after 28,700: a finding on 0743e0b4, tick and number. C. the stack drawn off the world after 28,700: the same. D. exit not 0 or the bound: mailed at once.
+- Not worded by a letter: a step over 60 at or before 28,700, or the stack off the world on 28,655 to 28,700. If printed, it is said as printed, by tick and number.
+- How it is read: hand_R steps from the man's lines ("| step S parts"), all 264; the stack from the ZZD lines ("off-world"). Second road: hand_R's places on 28,600 to 28,700 against the kept print of the other probe; steps reckoned again from the places.
+- Either way a read: nothing MET, nothing chosen, nothing named, offered or laid.
