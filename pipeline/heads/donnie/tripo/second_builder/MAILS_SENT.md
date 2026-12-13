@@ -2461,3 +2461,7 @@ than the copy.
 Mouth-tone, skin.grade NOT JUDGED: no test run.
 Guard: rough rest as it stands I HELD.
 Nothing chosen. No bar MET. By pgrep nothing runs. Item 5's papers follow.
+
+SENT by 12:11 PM MT Dec 13, high priority, delivered; the words above,
+148 by wc -w; ONE attachment: the whole sheet with the copy's cell
+(deliver/b7764/, git-ignored, ce858ee5).
