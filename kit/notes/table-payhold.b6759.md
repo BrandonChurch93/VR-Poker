@@ -7005,3 +7005,43 @@ THE FORECAST, against kit/notes/b7597/c.d8ea58d1.s3.Vince.txt:
     FALLS if within 20.0 mm. Between 20.0 and 80.0: neither held nor fallen, said as such.
  With C, D and E held, my 7 in 10 of 45.113 (the way is measured from home and the hand does not begin this ante at home) is READ
  as far as these three numbers go; it is a read of a cause, not a mend.
+
+## 45.115 B7604 5: the read of the wrist's cause on d8ea58d1, against the forecast of 45.114
+
+Written at 3:14:18 AM MT (clock read by the command that wrote this line). / free 1900 MB, memory available 7359 MB (MEASURED).
+THE START (MEASURED): commit d8ea58d1954d18f86c5b3f5d714d0c3cc4a5cd51, 1 change (the new probe, untracked, as pushed at 1d998ad3's
+parent). Floors read once before it: / 1,917 MB, memory 7,361 MB. ONE process, alone. START 3:12:44 AM, END 3:13:27 AM, exit 0,
+42.93 s (forecast 44, low 37, high 52, bound 65). 1 test passed of 1. No retry. The probe taken out after; tree clean.
+Print: kit/notes/b7604/c.d8ea58d1.s3.Vince.home.txt, against kit/notes/b7597/c.d8ea58d1.s3.Vince.txt.
+A read of a cause on scratch: not a mend, no bar MET, nothing named.
+
+The three lines:
+  ZZR homeWrist -634.4 810.0 188.7
+  ZZR lateOf vince.action.push-a-bet.2 top -397.6 743.0 28.4 | late 0 wayM 182.1 first 3 tail 2
+  ZZR wrist 28647 -721.8 883.3 -43.1 | to homeWrist 258.3
+
+| part | forecast | print | held or fallen |
+| A | 433 ZZW, 168 ZZD, 168 ZZH lines the same; the two lines of seconds not forecast | 433, 168 and 168 the same; the two lines of seconds read 0.7 s and 39.1 s (were 1.2 and 40.0) | HELD |
+| B | three ZZR lines, none of the three empty words | 3 lines, 0 such words | HELD |
+| C | late 0 | late 0 | HELD |
+| D | wayM 205.0 mm or less | 182.1 mm | HELD |
+| E | wrist on 28,647 at -721.8 883.3 -43.1, 80.0 mm or more from homeWrist | that place; 258.3 mm from homeWrist | HELD |
+
+Each number by a second road (my own sum from the printed places, not the probe's):
+- wrist on 28,647 to homeWrist: 87.4, 73.3, 231.8 apart by its parts: 258.3 mm. The same.
+- homeWrist to the wrist at the touch (ZZW 28660: -475.1 852.3 111.2): 182.1 mm. The same as wayM: so wayM is the way from home
+  to the wrist at the first touch, as reach.ts l.699 says.
+- wrist on 28,647 to the wrist at the touch: 292.6 mm (the same as 45.108).
+- By reach.ts l.700: (182.1 + 35) / 60 is 3.62, so 4 steps, less the clip's 3 + 1: late 0. With 292.6 for 182.1 the same line
+  would give 6 less 4: late 2. That second sum is mine; no line under src says it.
+
+WHAT THE READ SAYS: on this play the way the reach reckons its steps by is 182.1 mm, from the home pose; the hand began the
+ante 258.3 mm from home (the top up was cut under it) with 292.6 mm to go to the touch; it had the steps of 182.1 mm.
+My 7 in 10 of 45.113 is READ as far as these three numbers go.
+WHAT IT DOES NOT SAY: that a later touch would bring every step under the 60 (not run); what the same does on other plays or
+seeds, or for Donnie (not read); what it does on 0743e0b4 with no trial (there the steps of this ante are 52.1 to 53.7, kept print).
+WHERE THE LINES ARE: reach.ts l.689 to l.700 and l.1065, l.1066: src/scenes/men, not mine to change (B7585 6). I name no mend and
+type no line. What follows is the lead's to rule.
+
+NOT DONE: a second start; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1.
+The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED. No bar MET.
