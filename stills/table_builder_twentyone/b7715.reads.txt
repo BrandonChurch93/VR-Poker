@@ -27,3 +27,23 @@ ROUND 2 NAMED at 9:51:27 AM MT, nothing of it made yet. No start.
     ticks row of its id between the two landings (tick, place,
     path, where; 30 rows a stack at most), and the land rows
     whose count differs from the book's (tick, id, both counts).
+
+ROUND 2 MADE by 9:51:31 AM MT. a. my ninth print's lines read by
+number. b. THE TWO THAT LAND AGAIN on the 1987 night: each lands
+again at its own x,z and 6 mm lower (stack.Donnie.9 at
+-69.81,62.20: 803 mm since 18,452, then 797 mm at 18,841;
+stack.Vince.1 at -69.81,62.20: 797 mm since 61,115, then 791 mm
+at 61,443). No ticks row and no rise row of either between its
+two landings. The one land row whose count differs from my
+book's: tick 61,442 (stack.Donnie.11): the row 31, my book 32. So
+each left its rest and came to lie lower; the tick it left is
+not in my rows. FOUND, NOT MENDED; why it sinks is NOT READ.
+
+ROUND 3 NAMED at 9:54:12 AM MT, nothing of it made yet. No start.
+ python3 /tmp/b7715.py on each night's kept prints (run in
+ /home/user/prints), kept as b7715.s2.cross.raw.txt and
+ b7715.s1987.cross.raw.txt. Its rule and my forecasts Q1 to Q5
+ are at its head; pushed here as b7715.py.txt (sha256
+ 8e3a2a3f...6140, 217 lines; python3 -m py_compile gives 0).
+ Read of each raw: its lines before the rows of (ii), the
+ summary lines, and rows where a forecast falls.

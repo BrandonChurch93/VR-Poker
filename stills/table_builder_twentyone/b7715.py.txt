@@ -1,0 +1,217 @@
+# B7715 (3) (i) to (iii): a read over a night's kept land, rise and ticks prints; no start. Made from /tmp/b7705.py.
+# RULE, pushed before it is run. Run in /home/user/prints: python3 /tmp/b7715.py <the prints' name before .land.txt>
+# THE BOOK as in b7705.py (the stacks lying in the pot on a tick, from the rows alone), MENDED (3 (i)): a stack that
+#  has a land row while it is in the book ("lands again": on 1987 twice, each time at its own x,z and 6 mm lower)
+#  had left its rest before; the tick it left is not in the rows. THE MEND: it is taken out of the book on the tick
+#  after the last land row before its new landing whose "pot lying now" is the book's count with it in ("woke,
+#  RECKONED": the latest tick that makes every count agree is not known either; this is the earliest the rows allow
+#  after a row that counts it). The checks C1, C2, V2, H and V as in b7705.py.
+# THE CROSSING of two outlines: two boxes of 134 by 63 mm at their places and turns (the turn as footprintHolds
+#  takes it: local = (dx cos - dz sin, dx sin + dz cos)); they CROSS if no one of the four edge directions parts
+#  them (gap at or under 0: touching counts). "At one height": the heights as printed, to 0.01 mm, are the same.
+#  A box that holds another's middle crosses it (checked: "holds but does not cross" should be 0).
+# (ii) for each a1 landing (the lander's outline over a lying middle at its height), each TAKEN BY ITSELF:
+#  own: the lying stacks of the book at its height whose outlines cross the lander's as it landed;
+#  turn: the same count with the lander at its LEAST CLEAR TURN (the clear turn of b7705 (i) nearest its own; of
+#   two as near, the smaller); and whether ANY turn of the 1,800 leaves no crossing at its height;
+#  place: the same count with the lander at its NEAREST FREE CLEAR PLACE of b7705 (ii) (the height the pile's rule
+#   gives it there, the turn that place's landings have), against the book's stacks at that height; and the nearest
+#   free place where it would cross no stack at its height there, or NONE.
+# (iii) AS THE GAME STANDS, from the book alone (RECKONED): on every tick the book changes, every two stacks of it
+#  at one height whose outlines cross, in three kinds: BOTH (each holds the other's middle), ONE, NEITHER. A pair is
+#  two ids at one height; it is NEW on the tick it is first so and ENDS on the tick it is no longer so. Counted:
+#  the night's distinct pairs by kind, how each began (a landing of one of the two, a rise of one, other), the most
+#  at one tick, how long they last.
+# FORECAST, pushed before this is run on either night:
+#  Q1 1987 with the mend: C1, C2, V2, H 390 of 390; V 1,345 of 1,345 twice; a1 80; a clear turn 80 of 80; 29 pairs
+#     of b7705 (iii). Seed 2 as before (200 of 200; 680; 37; 37 of 37; 18).
+#  Q2 (ii) turn: at its least clear turn the lander still crosses a lying outline at its height on 37 of 37 (seed 2)
+#     and 80 of 80 (1987), and NO turn at all leaves no crossing, on every one (two boxes whose middles are under 63
+#     mm apart cross at every turn, and every a1 way printed is under 63 mm).
+#  Q3 (ii) place: at its nearest free clear place the lander crosses a stack at its height there on 25 or more of the
+#     37 and 54 or more of the 80; a free place with no crossing exists for fewer than half of each.
+#  Q4 (iii) seed 2: BOTH 0; ONE 37 or more; NEITHER 100 or more distinct pairs. 1987: BOTH 0; ONE 80 or more;
+#     NEITHER 250 or more.
+#  Q5 "holds but does not cross": 0 on both nights.
+import sys, math
+from collections import Counter, defaultdict
+N = sys.argv[1]
+AX, DZ, FAR = 134.0, 63.0, 130.0
+def holds(gx, gz, yawdeg, x, z):
+    dx = x - gx; dz = z - gz
+    if abs(dx) > FAR or abs(dz) > FAR: return False
+    d2 = dx * dx + dz * dz
+    least = min(AX, DZ) / 2
+    if d2 <= least * least: return True
+    if d2 > ((AX * AX + DZ * DZ) / 4) * (1 + 1e-9): return False
+    y = math.radians(yawdeg); c = math.cos(y); s = math.sin(y)
+    lx = dx * c - dz * s; lz = dx * s + dz * c
+    return abs(lx) <= AX / 2 and abs(lz) <= DZ / 2
+def axes(yawdeg):
+    y = math.radians(yawdeg); c = math.cos(y); s = math.sin(y)
+    return (c, -s), (s, c)   # the long edge's direction, the short edge's, in (x, z)
+def crosses(ax, az, ay, bx, bz, by):
+    dx = bx - ax; dz = bz - az
+    if dx * dx + dz * dz > (AX * AX + DZ * DZ) * (1 + 1e-9): return False
+    a1, a2 = axes(ay); b1, b2 = axes(by)
+    for u in (a1, a2, b1, b2):
+        ra = AX / 2 * abs(u[0] * a1[0] + u[1] * a1[1]) + DZ / 2 * abs(u[0] * a2[0] + u[1] * a2[1])
+        rb = AX / 2 * abs(u[0] * b1[0] + u[1] * b1[1]) + DZ / 2 * abs(u[0] * b2[0] + u[1] * b2[1])
+        if abs(dx * u[0] + dz * u[1]) > ra + rb: return False
+    return True
+def P3(s):
+    a = s.split(','); return float(a[0]), float(a[1]), float(a[2])
+lands = []
+for l in open(N + '.land.txt'):
+    c = l.rstrip('\n').split('\t')
+    if not c[0].isdigit(): continue
+    near = []
+    if len(c) > 8 and c[8] != '-':
+        for e in c[8].split(' ; '):
+            w = e.split(' '); f = dict(x.split('=', 1) for x in w[1:9])
+            x, y, z = P3(f['at'])
+            near.append(dict(id=w[0].split('@')[0], since=int(f['since']), at=f['at'], x=x, y=y, z=z, turn=float(f['turn']), way=f['way'], lh=f['landerHolds'], yh=f['lyingHolds'], same=f['sameH'], dy=float(f['dy'])))
+    x, y, z = P3(c[3]); a = c[3].split(',')
+    lands.append(dict(t=int(c[0]), id=c[2], at=c[3], x=x, y=y, z=z, ys=a[1], pl=a[0] + ',' + a[2], turn=float(c[4]), pot=int(c[7]), near=near))
+rises = defaultdict(list); rset = set()
+for l in open(N + '.rise.txt'):
+    c = l.rstrip('\n').split('\t')
+    if c[0].isdigit(): rises[int(c[0])].append((c[2], c[4])); rset.add((int(c[0]), c[2]))
+moves = defaultdict(list)
+for l in open(N + '.ticks.txt'):
+    c = l.rstrip('\n').split('\t')
+    if len(c) > 6 and c[0].isdigit(): moves[int(c[0])].append((c[1], c[3], c[6]))
+landAt = defaultdict(list)
+for L in lands: landAt[L['t']].append(L)
+def run(wakes, final):
+    book = {}; leave = defaultdict(list); n = Counter(); again = []; agree = {}
+    cur = {}; born = {}; pairs = []; most = Counter(); mostAt = {}; bad = 0
+    for t in sorted(set(landAt) | set(rises) | set(moves) | set(wakes)):
+        ch = False; rose = set(); landed = set()
+        for (i, isat) in rises.get(t, []):
+            if i in book:
+                x, y, z = P3(isat); book[i].update(at=isat, y=y, ys=isat.split(',')[1]); ch = True; rose.add(i)
+        for (i, w, pth) in moves.get(t, []):
+            if i in book and (pth == 'path' or w != book[i]['at']): del book[i]; leave[i].append(t); ch = True
+        for i in wakes.get(t, []):
+            if i in book: del book[i]; leave[i].append(t); n['woke, RECKONED'] += 1; ch = True
+        for L in landAt.get(t, []):
+            if L['id'] in book: n['landed again while in the book'] += 1; again.append((L['id'], t))
+            book[L['id']] = dict(id=L['id'], at=L['at'], x=L['x'], y=L['y'], z=L['z'], ys=L['ys'], pl=L['pl'], turn=L['turn'], since=t); ch = True; landed.add(L['id'])
+        for L in landAt.get(t, []):
+            n['rows'] += 1
+            oth = [dict(b) for b in book.values() if b['id'] != L['id']]
+            L['book'] = oth
+            agree[(t, L['id'])] = len(book) == L['pot']
+            if len(book) == L['pot']: n['C1'] += 1
+            ok = True
+            for f in L['near']:
+                n['near ones'] += 1
+                b = book.get(f['id'])
+                if not (b and b['at'] == f['at'] and b['since'] == f['since']): ok = False
+                if holds(L['x'], L['z'], L['turn'], f['x'], f['z']) == (f['lh'] == 'yes'): n['V lander'] += 1
+                if holds(f['x'], f['z'], f['turn'], L['x'], L['z']) == (f['yh'] == 'yes'): n['V lying'] += 1
+            if ok: n['C2'] += 1
+            mine = set(b['id'] for b in oth if holds(L['x'], L['z'], L['turn'], b['x'], b['z']) or holds(b['x'], b['z'], b['turn'], L['x'], L['z']))
+            if mine == set(f['id'] for f in L['near']): n['V2'] += 1
+            tops = [b['y'] + 3.0 for b in oth if holds(b['x'], b['z'], b['turn'], L['x'], L['z']) and b['y'] < L['y'] + 0.005]
+            yh = (max(tops) + 3.0) if tops else 743.0
+            if abs(yh - L['y']) < 0.005: n['H'] += 1
+        if final and ch:
+            now = {}; B = sorted(book.values(), key=lambda b: b['id'])
+            for i in range(len(B)):
+                for j in range(i + 1, len(B)):
+                    a, b = B[i], B[j]
+                    if a['ys'] != b['ys']: continue
+                    ha = holds(a['x'], a['z'], a['turn'], b['x'], b['z']); hb = holds(b['x'], b['z'], b['turn'], a['x'], a['z'])
+                    cr = crosses(a['x'], a['z'], a['turn'], b['x'], b['z'], b['turn'])
+                    if (ha or hb) and not cr: bad += 1
+                    if not cr: continue
+                    now[(a['id'], b['id'], a['ys'])] = 'BOTH' if (ha and hb) else ('ONE' if (ha or hb) else 'NEITHER')
+            for k in now:
+                if k not in cur:
+                    how = 'a landing of one' if (k[0] in landed or k[1] in landed) else ('a rise of one' if (k[0] in rose or k[1] in rose) else 'other')
+                    born[k] = (t, now[k], how, math.hypot(book[k[0]]['x'] - book[k[1]]['x'], book[k[0]]['z'] - book[k[1]]['z']))
+            for k in cur:
+                if k not in now: pairs.append((k, born[k], t)); del born[k]
+            cur = now
+            c = Counter(now.values()); c['ALL'] = len(now)
+            for kind in ('ALL', 'BOTH', 'ONE', 'NEITHER'):
+                if c[kind] > most[kind]: most[kind] = c[kind]; mostAt[kind] = t
+    for k in cur: pairs.append((k, born[k], None))
+    return n, again, agree, leave, pairs, most, mostAt, bad
+n, again, agree, leave, _, _, _, _ = run({}, False)
+wakes = defaultdict(list)
+for (i, T) in again:
+    E = [L for L in lands if L['t'] < T and agree[(L['t'], L['id'])]]
+    if E: wakes[max(L['t'] for L in E) + 1].append(i)
+print('NIGHT %s BEFORE THE MEND: land rows %d; C1 %d; landed again while in the book %d: %s' % (N, n['rows'], n['C1'], n['landed again while in the book'], ' ; '.join('%s at %d' % a for a in again) or '-'))
+print('THE MEND: woke, RECKONED: %s' % (' ; '.join('%s out of the book from tick %d' % (i, t) for t in sorted(wakes) for i in wakes[t]) or 'none'))
+n, again2, agree, leave, pairs, most, mostAt, bad = run(wakes, True)
+print('NIGHT %s MENDED: land rows %d; C1 %d; C2 %d; V2 %d; H %d; near ones %d, V lander %d, V lying %d; landed again while in the book %d; taken out as woke %d' % (N, n['rows'], n['C1'], n['C2'], n['V2'], n['H'], n['near ones'], n['V lander'], n['V lying'], n['landed again while in the book'], n['woke, RECKONED']))
+turnOfPlace = defaultdict(Counter)
+for L in lands: turnOfPlace[L['pl']][L['turn']] += 1
+def a1of(L): return [f for f in L['near'] if f['since'] < L['t'] and f['lh'] == 'yes' and f['same'] == 'yes']
+A = [L for L in lands if a1of(L)]
+tot = Counter(); out = []
+for L in A:
+    S = [b for b in L['book'] if b['ys'] == L['ys']]
+    am = L['turn'] % 180.0
+    clear = [not any(holds(L['x'], L['z'], i / 10.0, b['x'], b['z']) for b in S) for i in range(1800)]
+    own = [b for b in S if crosses(L['x'], L['z'], L['turn'], b['x'], b['z'], b['turn'])]
+    ownh = [b for b in S if holds(L['x'], L['z'], L['turn'], b['x'], b['z'])]
+    tot['a1 landings'] += 1; tot['own: crossing pairs'] += len(own); tot['own: pairs with a middle held'] += len(ownh)
+    if any(clear):
+        tot['with a clear turn'] += 1
+        ci = min((min(abs(i / 10.0 - am), 180.0 - abs(i / 10.0 - am)), i) for i in range(1800) if clear[i])[1]
+        tc = [b for b in S if crosses(L['x'], L['z'], ci / 10.0, b['x'], b['z'], b['turn'])]
+        tot['turn: crossing pairs left'] += len(tc)
+        if tc: tot['turn: landings that still cross'] += 1
+        tw = 'least clear turn %.1f: crosses %d (%s)' % (ci / 10.0, len(tc), ' '.join(b['id'].replace('stack.', '') for b in tc) or '-')
+    else: tw = 'no clear turn'
+    free0 = sum(1 for i in range(1800) if not any(crosses(L['x'], L['z'], i / 10.0, b['x'], b['z'], b['turn']) for b in S))
+    if free0: tot['turn: landings with a turn of no crossing'] += 1
+    cand = []; cand0 = []
+    for p in turnOfPlace:
+        if p == L['pl'] or any(b['pl'] == p for b in L['book']): continue
+        px, pz = float(p.split(',')[0]), float(p.split(',')[1]); tp = turnOfPlace[p].most_common(1)[0][0]
+        tops = [b['y'] + 3.0 for b in L['book'] if holds(b['x'], b['z'], b['turn'], px, pz)]
+        yh = (max(tops) + 3.0) if tops else 743.0
+        at = [b for b in L['book'] if abs(b['y'] - yh) < 0.005]
+        d = math.hypot(px - L['x'], pz - L['z'])
+        pc = [b for b in at if crosses(px, pz, tp, b['x'], b['z'], b['turn'])]
+        if not any(holds(px, pz, tp, b['x'], b['z']) for b in at): cand.append((d, p, yh, pc))
+        if not pc: cand0.append((d, p, yh))
+    cand.sort(key=lambda c: c[0]); cand0.sort()
+    if cand:
+        tot['with a free clear place'] += 1; d, p, yh, pc = cand[0]
+        tot['place: crossing pairs left'] += len(pc)
+        if pc: tot['place: landings that still cross'] += 1
+        pw = 'nearest free clear place %s (%.2f mm off, h %.2f): crosses %d (%s)' % (p, d, yh, len(pc), ' '.join(b['id'].replace('stack.', '') for b in pc) or '-')
+    else: pw = 'no free clear place'
+    if cand0: tot['place: landings with a free place of no crossing'] += 1
+    out.append('%d %s at %s h %s | own: crosses %d, holds the middle of %d | %s; turns of no crossing %d of 1800 | %s | nearest free place of no crossing: %s' % (L['t'], L['id'].replace('stack.', ''), L['pl'], L['ys'], len(own), len(ownh), tw, free0, pw, ('%s (%.2f mm off, h %.2f)' % (cand0[0][1], cand0[0][0], cand0[0][2])) if cand0 else 'NONE'))
+print('(ii) ' + '; '.join('%s %d' % (k, tot[k]) for k in ('a1 landings', 'with a clear turn', 'own: pairs with a middle held', 'own: crossing pairs', 'turn: landings that still cross', 'turn: crossing pairs left', 'turn: landings with a turn of no crossing', 'with a free clear place', 'place: landings that still cross', 'place: crossing pairs left', 'place: landings with a free place of no crossing')))
+for o in out: print(' ' + o)
+old = 0; ends = Counter(); lens = []
+for L in A:
+    for f in a1of(L):
+        if (L['t'] + 1, f['id']) in rset: continue
+        old += 1; t = L['t']; e = []
+        for i in (L['id'], f['id']):
+            e += [(r, 'rise') for (r, g) in rset if g == i and r > t]
+            e += [(r, 'taken out or woke') for r in leave[i] if r > t]
+            e += [(M['t'], 'lands again') for M in lands if M['id'] == i and M['t'] > t]
+        if e: ends[min(e)[1]] += 1; lens.append(min(e)[0] - t)
+        else: ends['no end in the kept prints'] += 1
+print('THE PAIRS OF b7705 (iii) AGAIN: %d; ends: %s; they lie so %s to %s ticks' % (old, dict(ends), min(lens) if lens else '-', max(lens) if lens else '-'))
+print('(iii) AS THE GAME STANDS, from the book: holds but does not cross (should be 0) %d' % bad)
+for kind in ('BOTH', 'ONE', 'NEITHER'):
+    P = [p for p in pairs if p[1][1] == kind]
+    how = Counter(p[1][2] for p in P); ln = sorted((p[2] - p[1][0]) for p in P if p[2] is not None)
+    ways = sorted(p[1][3] for p in P)
+    print(' %s: distinct pairs %d; began by: %s; the most at one tick %d (first at tick %s); last %s to %s ticks, the middle one %s; not ended in the prints %d; the middles %s to %s mm apart' % (kind, len(P), dict(how), most[kind], mostAt.get(kind, '-'), ln[0] if ln else '-', ln[-1] if ln else '-', ln[len(ln) // 2] if ln else '-', sum(1 for p in P if p[2] is None), ('%.2f' % ways[0]) if ways else '-', ('%.2f' % ways[-1]) if ways else '-'))
+print(' ALL KINDS: distinct pairs %d; the most at one tick %d (first at tick %s)' % (len(pairs), most['ALL'], mostAt.get('ALL', '-')))
+print('ROWS OF (iii): tick begun | kind | how | the two | height | middles apart mm | tick ended')
+for (k, b, e) in sorted(pairs, key=lambda p: (p[1][0], p[0])):
+    print(' %d | %s | %s | %s %s | %s | %.2f | %s' % (b[0], b[1], b[2], k[0].replace('stack.', ''), k[1].replace('stack.', ''), k[2], b[3], e if e is not None else 'not ended'))
