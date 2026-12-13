@@ -17,3 +17,22 @@ ROUND 1, named at 10:38:42 AM MT, not yet made
      the first 4 lines and wc -l of b7715.s2.cross.raw.txt,
      b7715.s1987.cross.raw.txt and
      b7715.potcast.07307998.s2.land.txt (their form only).
+
+ROUND 1 as made, written at 10:39:34 AM MT
+ 1a, 1b, 1c made as named. 1d: the form of the rows read; my two
+ tools not yet read (carried to 2d).
+ROUND 2, named at 10:39:34 AM MT, not yet made
+ 2a. money.ts l.240 to 262 (the end of freePotPlace and the place
+     where toPot asks it).
+ 2b. a search at 07307998 under src, names and line numbers
+     alone: 'valueAt', 'config.seed', 'seed:'; then the lines of
+     valueAt's making, at most 25 lines from the line found, and
+     at most 12 lines about each place where config's seed is set.
+ 2c. things.ts l.385 to 440 and l.596 to 672 (footprintHolds and
+     pileUnder whole); queries.ts l.880 to 905 (outlinesCross).
+ 2d. my own tools read whole: /tmp/b7728b.py, /tmp/b7715.py.
+ 2e. ls of /home/user/prints for names with 'land' or 's1987'
+     (names with KEY left out); then columns 1 to 5 of the first
+     40 lines of the land rows of each night on 07307998, and a
+     grep -n -i 'seed' of my probe zz_potcast.print10.test.ts,
+     the lines so found printed.
