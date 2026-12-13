@@ -7455,6 +7455,76 @@ AS THEY STAND: 164a8e49 is the top of the way A trial (ed2cf91d under it); a6f3a
 named to no one, not offered, not laid; pins and bars scratch, not reworded; laughs.ts and laughover.ts untouched; no
 bar, limit or test of record moved; nothing called MET. KEPT: /dev/shm/b7260, b7293, b7312, b7326, b7343, b7344.
 
+## 108. B7361: the two rough pages of 92380 for the eye, as it stood above and way A below (ONE start, 198 s of 250, exits 0 0); one strip (7:24 PM MT, Dec 12, 2026)
+
+MISSES AND SLIPS FIRST
+(a) E6 FELL in part: the head BONE's whole turn on the cut's step is 12.91 deg as it stood and 4.76 deg with way A. I
+    forecast one of two cases; the bone is in neither as written: it carries the trunk's part and more (the chest bone
+    11.97 and 2.49; the head bone 0.94 and 2.27 over it), and not the look (body.mount by the unit read 17.06 and 8.14).
+(b) E3 HELD IN PART: the rows differ on 92388, 92392, 92396 and not after (HELD); but "sits a little lower" is 0.5, 0.2
+    and 0.1 px of the head bone at drawn size (MEASURED), which my eye does not pick up; what my eye picks up on 92388
+    is a head turned otherwise (below). The pitch pairs in E4's brackets are the unit read's; the page prints bones, not
+    the pitch: NOT CHECKED against the page in this start.
+(c) The lead's steps for the strip are 92388 to 92428. Each page drew 14 stills, 92376 to 92428 (said in the forecast
+    0e249fb6 before the start), so that the print gives the cut's step. The stills of 92380 and 92384, where the rows
+    are furthest apart, are kept and are NOT on the strip.
+(d) The first strip I made cut the crown off in the head rows (box 570,280 to 720,450); it was made again with the box
+    550,234 to 740,424 before it went anywhere. On 92388 the cigar's tip leaves that box at the right, in both rows.
+
+THE START (MEASURED: bash /dev/shm/b7361/run8.sh, detached; the forecast 0e249fb6 pushed first)
+7:18:42 to 7:22:00 PM MT: 198 s of 250. Page 1, as it stood (164a8e49's tree with man.ts as 0743e0b4 has it, sha256
+c8e6dd980766; that is 0743e0b4's tree, file for file): exit 0, 97 s. Page 2, way A (164a8e49, man.ts c42eee386727):
+exit 0, 96 s. One page after the other. The cut is at tick 92380 on both. 14 stills a page in 73.6 and 73.8 s.
+Root 2,108 MB before, least 2,102, 2,108 after; memory's least 4,977 MB. The tree back on ff16c96a, status 0.
+
+FORECAST AGAINST READING
+E1 exits 0 0, cut at 92380 on both: HELD.
+E2 175 to 200 s: 198 s. HELD.
+E3 the eye: HELD IN PART, (b) above.
+E4 px differing between the pages: 92388 64,296; 92392 60,602; 92396 49,193; 92400 to 92428 0 each. HELD.
+   (Not on the strip: 92376 0; 92380 69,420; 92384 67,247.)
+E5 the as-it-stood stills against B7312's kept ones, 92376 to 92428: 0 px differing on each of the 14. HELD.
+E6 FELL in part, (a) above.
+E7 root's least 2,102 (not under 2,090): HELD. Memory's least 4,977 (not under 4,000): HELD.
+
+THE HEAD'S STEP AT THE CUT, EACH ROW (MEASURED, python3 /dev/shm/b7361/strip2.py, from the pages' rows.json: the
+world turn of the bone named head between the drawn steps 92376 and 92380; it is the BONE's, not body.mount's)
+  as it stood: head 12.91 deg, neck 12.19, chest 11.97; the head bone moved 6.8 px at drawn size.
+  way A:       head  4.76 deg, neck  3.02, chest  2.49; the head bone moved 1.5 px.
+The steps after it, head bone, 92384 to 92428:
+  as it stood: 0.83 0.80 11.94 2.28 2.57 3.16 11.03 2.43 0.93 0.26 11.82 2.64
+  way A:       3.44 3.37 10.57 2.95 2.76 3.16 11.03 2.43 0.93 0.26 11.82 2.64
+Between the rows on the same tick, head bone: 92380 9.48 deg; 92384 6.48; 92388 3.80; 92392 1.71; 92396 0.41; 92400 0.00
+(neck and chest the same numbers). Head bone apart at drawn size: 5 px on 92380, 2 px on 92388, under 1 px on 92392
+and 92396, 0 from 92400.
+
+THE STRIP: kit/notes/sal2/strips/strip.b7361.rough.92380.stood-over-wayA.png, 6480 x 1966 px, sha256 a5ab6004875f6249...
+Columns: the ticks 92388 to 92428, left to right, each named above its column. Rows 1 and 2: as it stood, way A, at
+drawn size (the box 440,230 to 880,600 of the 1280x960 still). Rows 3 and 4: the same two rows, the head (the box
+550,234 to 740,424) at three times, nearest px. Names in the margins; nothing is written into a cell. To no reader.
+
+MY EYE ON IT (no word of how it looks)
+92388: at three times the two heads are not the same picture. In the upper row the crown stands toward the picture's
+right and the ear sits about half way up the head's left edge; in the lower row the head is turned so that the ear
+sits lower and further out at the left and more of the side of the head shows. At drawn size I can see it when I look
+from one row to the other; it is small.
+92392 and 92396: at three times I can tell the rows apart by a few px at the head's edge and the collar; at drawn size
+I cannot tell them apart without going to and fro.
+92400 to 92428: the same pictures (0 px).
+The strip does not show the step on the cut itself: its first column is two drawn steps after the cut. Whether the
+eye sees the cut differ at the seat in motion: UNKNOWN.
+
+CARRIED, STATED, no answer asked (B7361 (7)): (a) the faces' owner: the 5.00 deg is the laugh pitch cap's own last ease
+step (32.0 by 0.15625), so a step at the cut of 5.00 deg or less means about 0 deg added by the body's overlay; not
+read by the lead, not read by me. (b) The men's builder, 7:13 PM: lines 168 to 176 of src/scenes/men/laughs.ts came in
+commit 7681c4931 of Dec 6 and are his by that commit's subject; reach.ts and holds.ts do not read them. I touch
+neither laughs.ts nor laughover.ts.
+
+AS THEY STAND: 164a8e49 over ed2cf91d scratch, named to no one, not offered, not laid; a6f3a7a2 closed as not offered;
+the pins and way A's three bars scratch, not reworded; B1 NOT MET by its letter on nights 14 and 27; row (i) green on
+nights 3 and 7 alone; row E MET by print on rough and no more than that; the clip's 13.11 deg step found, not mended.
+Film not drawn. Nothing called MET. KEPT: /dev/shm/b7260, b7293, b7312, b7326, b7343, b7344, b7361.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7792,3 +7862,5 @@ ADDED with section 105 (B7338): a6f3a7a2 is CLOSED AS NOT OFFERED by the lead (t
 ADDED with section 106 (B7343): way A is made on scratch (ed2cf91d, agent/sal2-laugh-ease-a-trial, one file, not offered) and read once, 28 s: at 92380 the size goes 0.5000 to 1.0000 in six steps, the pitch step on the cut is -7.22 deg, head 8.14, chest 2.49; the idle cuts at 18924 and 19784 are laid as they stood. tsc and the 11 files NOT RUN on it.
 
 ADDED with section 107 (B7344): on way A's top 164a8e49 (the comment set right over ed2cf91d; scratch, not offered) tsc exits 0 and the 11 files exit 0 with 102 tests passed, 432 s. Found, not mended: the laugh clip's uncut step on tick 18920 turns the head 13.11 deg in one drawn step (sal.action.laugh.3 by its keys).
+
+ADDED with section 108 (B7361): the two rough pages of 92380, as it stood and way A (164a8e49, scratch, not offered), ONE start, 198 s, exits 0 0. Head BONE turn on the cut 12.91 deg as it stood, 4.76 deg way A (the bone, not body.mount). The pages differ on 92380 to 92396 and by 0 px from 92400. One strip, 92388 to 92428, for the lead alone; how the cut reads at the seat in motion stays UNKNOWN. Nothing called MET.

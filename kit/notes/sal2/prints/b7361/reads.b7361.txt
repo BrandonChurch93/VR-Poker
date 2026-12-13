@@ -1,0 +1,54 @@
+K7361 stills {'stood': 14, 'wayA': 14} size (960, 1280, 3)
+K7361 as it stood: head BONE whole turn a drawn step, deg, ticks 92380..92428: 12.91 0.83 0.80 11.94 2.28 2.57 3.16 11.03 2.43 0.93 0.26 11.82 2.64; on the cut (92380) 12.91
+K7361 as it stood: neck BONE whole turn a drawn step, deg, ticks 92380..92428: 12.19 0.33 0.23 11.84 1.26 0.98 1.25 11.53 1.58 0.55 0.14 11.86 2.64; on the cut (92380) 12.19
+K7361 as it stood: chest BONE whole turn a drawn step, deg, ticks 92380..92428: 11.97 0.00 0.67 11.93 1.67 0.71 0.85 11.89 1.38 0.56 0.16 11.88 2.64; on the cut (92380) 11.97
+K7361 as it stood: head bone px moved a drawn step, ticks 92380..92428: 6.8 0.3 0.3 20.7 1.5 0.2 0.2 20.8 1.6 0.2 0.2 20.8 2.6
+K7361 way A: head BONE whole turn a drawn step, deg, ticks 92380..92428: 4.76 3.44 3.37 10.57 2.95 2.76 3.16 11.03 2.43 0.93 0.26 11.82 2.64; on the cut (92380) 4.76
+K7361 way A: neck BONE whole turn a drawn step, deg, ticks 92380..92428: 3.02 3.16 2.59 10.23 1.18 1.05 1.25 11.53 1.58 0.55 0.14 11.86 2.64; on the cut (92380) 3.02
+K7361 way A: chest BONE whole turn a drawn step, deg, ticks 92380..92428: 2.49 3.00 2.06 10.18 0.50 0.33 0.85 11.89 1.38 0.56 0.16 11.88 2.64; on the cut (92380) 2.49
+K7361 way A: head bone px moved a drawn step, ticks 92380..92428: 1.5 1.7 1.4 17.8 0.8 0.2 0.2 20.8 1.6 0.2 0.2 20.8 2.6
+K7361 DIFF the two pages, tick 92376: px differing 0; in the drawn-size box 0; in the head box 0
+K7361 DIFF the two pages, tick 92380: px differing 69420; in the drawn-size box 66149; in the head box 21749
+K7361 DIFF the two pages, tick 92384: px differing 67247; in the drawn-size box 64298; in the head box 21335
+K7361 DIFF the two pages, tick 92388: px differing 64296; in the drawn-size box 61896; in the head box 20837
+K7361 DIFF the two pages, tick 92392: px differing 60602; in the drawn-size box 58412; in the head box 19311
+K7361 DIFF the two pages, tick 92396: px differing 49193; in the drawn-size box 47678; in the head box 17266
+K7361 DIFF the two pages, tick 92400: px differing 0; in the drawn-size box 0; in the head box 0
+K7361 DIFF the two pages, tick 92404: px differing 0; in the drawn-size box 0; in the head box 0
+K7361 DIFF the two pages, tick 92408: px differing 0; in the drawn-size box 0; in the head box 0
+K7361 DIFF the two pages, tick 92412: px differing 0; in the drawn-size box 0; in the head box 0
+K7361 DIFF the two pages, tick 92416: px differing 0; in the drawn-size box 0; in the head box 0
+K7361 DIFF the two pages, tick 92420: px differing 0; in the drawn-size box 0; in the head box 0
+K7361 DIFF the two pages, tick 92424: px differing 0; in the drawn-size box 0; in the head box 0
+K7361 DIFF the two pages, tick 92428: px differing 0; in the drawn-size box 0; in the head box 0
+K7361 AGAINST B7312 as it stood, tick 92376: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92380: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92384: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92388: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92392: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92396: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92400: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92404: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92408: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92412: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92416: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92420: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92424: px differing 0
+K7361 AGAINST B7312 as it stood, tick 92428: px differing 0
+K7361 head bone px over both pages: x 629 to 651, y 428 to 430
+K7361 STRIP strip.b7361.rough.92380.png (6480, 1966): columns ticks 92388 to 92428 left to right; rows: as it stood (0743e0b4 man.ts), way A (164a8e49), drawn size box (440, 230, 880, 600); then the same two rows, the head box (550, 234, 740, 424) at 3 times, nearest px; names in the margins, nothing in a cell
+K7361 px keys ['chest', 'hand_L', 'hand_R', 'head', 'hips', 'neck', 'shoulder_L', 'shoulder_R', 'spine_1', 'upper_arm_L', 'upper_arm_R']
+K7361 BONE PX tick 92376: chest stood (640.9,489.2) way A (640.9,489.2) apart 0.0 px; hand_L stood (759.1,538.8) way A (759.1,538.8) apart 0.0 px; hand_R stood (536.4,505.7) way A (536.4,505.7) apart 0.0 px; head stood (643.3,430.0) way A (643.3,430.0) apart 0.0 px; hips stood (639.3,630.1) way A (639.3,630.1) apart 0.0 px; neck stood (643.5,425.9) way A (643.5,425.9) apart 0.0 px; shoulder_L stood (659.0,427.4) way A (659.0,427.4) apart 0.0 px; shoulder_R stood (627.6,426.2) way A (627.6,426.2) apart 0.0 px; spine_1 stood (639.3,616.1) way A (639.3,616.1) apart 0.0 px; upper_arm_L stood (773.4,437.2) way A (773.4,437.2) apart 0.0 px; upper_arm_R stood (512.1,427.4) way A (512.1,427.4) apart 0.0 px
+K7361 BONE PX tick 92380: chest stood (643.3,488.3) way A (641.4,489.3) apart 2.2 px; hand_L stood (759.8,539.5) way A (759.8,539.5) apart 0.0 px; hand_R stood (535.4,502.9) way A (535.4,502.9) apart 0.0 px; head stood (649.8,427.9) way A (644.7,429.6) apart 5.4 px; hips stood (639.3,630.1) way A (639.3,630.1) apart 0.0 px; neck stood (650.2,423.8) way A (644.9,425.5) apart 5.5 px; shoulder_L stood (664.9,428.1) way A (660.3,427.5) apart 4.6 px; shoulder_R stood (634.4,424.9) way A (629.1,425.9) apart 5.4 px; spine_1 stood (639.3,616.1) way A (639.3,616.1) apart 0.0 px; upper_arm_L stood (775.9,441.5) way A (774.0,438.1) apart 3.8 px; upper_arm_R stood (521.9,415.0) way A (514.0,424.8) apart 12.6 px
+K7361 BONE PX tick 92384: chest stood (643.3,488.6) way A (642.0,489.2) apart 1.5 px; hand_L stood (762.2,540.7) way A (762.2,540.7) apart 0.0 px; hand_R stood (533.7,504.8) way A (533.7,504.8) apart 0.0 px; head stood (649.8,428.1) way A (646.4,429.1) apart 3.6 px; hips stood (639.3,630.1) way A (639.3,630.1) apart 0.0 px; neck stood (650.2,424.1) way A (646.6,425.0) apart 3.7 px; shoulder_L stood (664.8,428.4) way A (661.8,427.8) apart 3.1 px; shoulder_R stood (634.4,425.2) way A (630.8,425.7) apart 3.6 px; spine_1 stood (639.3,616.1) way A (639.3,616.1) apart 0.0 px; upper_arm_L stood (775.9,441.7) way A (774.6,439.3) apart 2.8 px; upper_arm_R stood (521.9,415.3) way A (516.4,421.8) apart 8.5 px
+K7361 BONE PX tick 92388: chest stood (643.3,488.8) way A (642.5,489.2) apart 0.9 px; hand_L stood (766.1,542.5) way A (766.1,542.5) apart 0.0 px; hand_R stood (528.9,504.2) way A (528.9,504.2) apart 0.0 px; head stood (649.8,428.4) way A (647.8,428.9) apart 2.1 px; hips stood (639.3,630.1) way A (639.3,630.1) apart 0.0 px; neck stood (650.2,424.4) way A (648.1,424.8) apart 2.1 px; shoulder_L stood (664.9,428.6) way A (663.1,428.1) apart 1.8 px; shoulder_R stood (634.4,425.4) way A (632.3,425.6) apart 2.1 px; spine_1 stood (639.3,616.1) way A (639.3,616.1) apart 0.0 px; upper_arm_L stood (776.0,441.9) way A (775.3,440.4) apart 1.7 px; upper_arm_R stood (521.4,415.4) way A (518.2,419.2) apart 5.1 px
+K7361 BONE PX tick 92392: chest stood (635.5,489.0) way A (635.8,489.2) apart 0.4 px; hand_L stood (771.3,544.5) way A (771.3,544.5) apart 0.0 px; hand_R stood (522.7,496.1) way A (522.7,496.1) apart 0.0 px; head stood (629.1,428.7) way A (630.0,428.9) apart 0.9 px; hips stood (639.3,630.1) way A (639.3,630.1) apart 0.0 px; neck stood (628.7,424.7) way A (629.6,424.9) apart 0.9 px; shoulder_L stood (644.5,425.5) way A (645.5,425.6) apart 0.9 px; shoulder_R stood (614.0,428.6) way A (614.8,428.4) apart 0.8 px; spine_1 stood (639.3,616.1) way A (639.3,616.1) apart 0.0 px; upper_arm_L stood (757.4,415.8) way A (758.8,417.4) apart 2.2 px; upper_arm_R stood (501.4,441.9) way A (501.7,441.4) apart 0.6 px
+K7361 BONE PX tick 92396: chest stood (636.1,489.2) way A (636.1,489.2) apart 0.1 px; hand_L stood (777.2,546.4) way A (777.2,546.4) apart 0.0 px; hand_R stood (515.8,489.7) way A (515.8,489.7) apart 0.0 px; head stood (630.6,428.9) way A (630.8,429.0) apart 0.2 px; hips stood (639.3,630.1) way A (639.3,630.1) apart 0.0 px; neck stood (630.3,424.8) way A (630.5,424.9) apart 0.2 px; shoulder_L stood (646.1,425.7) way A (646.3,425.7) apart 0.2 px; shoulder_R stood (615.4,428.4) way A (615.5,428.3) apart 0.2 px; spine_1 stood (639.3,616.1) way A (639.3,616.1) apart 0.0 px; upper_arm_L stood (759.3,417.7) way A (759.6,418.1) apart 0.5 px; upper_arm_R stood (501.6,440.1) way A (501.7,440.1) apart 0.1 px
+K7361 BONE PX tick 92400: chest stood (636.1,489.3) way A (636.1,489.3) apart 0.0 px; hand_L stood (783.0,547.8) way A (783.0,547.8) apart 0.0 px; hand_R stood (512.8,494.9) way A (512.8,494.9) apart 0.0 px; head stood (630.6,429.1) way A (630.6,429.1) apart 0.0 px; hips stood (639.3,630.1) way A (639.3,630.1) apart 0.0 px; neck stood (630.3,425.0) way A (630.3,425.0) apart 0.0 px; shoulder_L stood (646.1,425.8) way A (646.1,425.8) apart 0.0 px; shoulder_R stood (615.3,428.4) way A (615.3,428.4) apart 0.0 px; spine_1 stood (639.3,616.1) way A (639.3,616.1) apart 0.0 px; upper_arm_L stood (759.4,417.8) way A (759.4,417.8) apart 0.0 px; upper_arm_R stood (501.2,440.4) way A (501.2,440.4) apart 0.0 px
+K7361 BETWEEN THE ROWS tick 92376: head bone 0.01 deg, neck 0.00, chest 0.00
+K7361 BETWEEN THE ROWS tick 92380: head bone 9.48 deg, neck 9.48, chest 9.48
+K7361 BETWEEN THE ROWS tick 92384: head bone 6.48 deg, neck 6.48, chest 6.48
+K7361 BETWEEN THE ROWS tick 92388: head bone 3.80 deg, neck 3.80, chest 3.80
+K7361 BETWEEN THE ROWS tick 92392: head bone 1.71 deg, neck 1.71, chest 1.71
+K7361 BETWEEN THE ROWS tick 92396: head bone 0.41 deg, neck 0.41, chest 0.41
+K7361 BETWEEN THE ROWS tick 92400: head bone 0.00 deg, neck 0.00, chest 0.00

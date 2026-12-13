@@ -1,0 +1,5 @@
+K7361 rough ready 6.7 s; patched 1
+K7361 autoplay true; walked to tick 92376 in 11.3 s (cap 60 s)
+K7361 stills 14 in 73.6 s; last tick 92428
+K7361 AT TICK 92380: Sal {"action":"call","variant":2,"actionSince":92380,"busyUntil":92432,"lookAt":"pot","lineId":"D2.r02","lineSince":92353,"temper":0,"actionUntil":92432,"cut":true,"cutOf":{"action":"laugh","variant":2,"since":92364,"line":"D2.r02","lineSince":92353},"lineAtStart":"D2.r02","lineSinceAtStart":92353,"before":{"action":"laugh","variant":2,"since":92364,"line":"D2.r02","lineSince":92353,"span":96},"idlePick":457637,"cards":"held","lineUntil":92457,"lookSince":92380,"lookUntil":92432,"lookVariant":1,"nextBusinessAt":92503,"playerMovedAt":null,"startledAt":null,"lastLineId":"D2.r02","faceLineId":"D2.r02","faceLineSince":92353,"faceLineUntil":92457,"homing":null}
+K7361 THE CUT IS AT TICK 92380 ON THIS PAGE

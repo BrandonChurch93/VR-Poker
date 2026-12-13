@@ -1,0 +1,47 @@
+# B7361 (5): reads of the stills of this start and of B7312's kept stills; ONE strip. Row names and ticks in the margins; nothing written into a cell.
+import json, math, numpy as np
+from PIL import Image, ImageDraw, ImageFont
+D='/dev/shm/b7361/D'; OLD='/dev/shm/b7312/D/stood'; T=list(range(92388,92432,4)); ALL=list(range(92376,92432,4))
+R={w:{r['tick']:r for r in json.load(open(f'{D}/{w}/rows.json'))} for w in ('stood','wayA')}
+im={w:{t:np.asarray(Image.open(f'{D}/{w}/t{t}.png').convert('RGB')) for t in ALL} for w in ('stood','wayA')}
+P=lambda s: print('K7361 '+s)
+P('stills %s size %s'%({w:len(im[w]) for w in im}, im['stood'][92388].shape))
+def ang(a,b):
+    d=abs(sum(x*y for x,y in zip(a,b))); return 2*math.degrees(math.acos(min(1,d)))
+for w,nm in (('stood','as it stood'),('wayA','way A')):
+    for b in ('head','neck','chest'):
+        q=[R[w][t]['q'].get(b) for t in ALL]
+        if any(x is None for x in q): P(f'{nm}: {b} bone: no turn kept'); continue
+        st=[ang(q[i-1],q[i]) for i in range(1,len(ALL))]
+        P(f'{nm}: {b} BONE whole turn a drawn step, deg, ticks 92380..92428: '+' '.join('%.2f'%x for x in st)+f'; on the cut (92380) {st[0]:.2f}')
+    px=[R[w][t]['px']['head'] for t in ALL]
+    P(f'{nm}: head bone px moved a drawn step, ticks 92380..92428: '+' '.join('%.1f'%math.hypot(px[i][0]-px[i-1][0],px[i][1]-px[i-1][1]) for i in range(1,len(ALL))))
+for t in ALL:
+    a=im['stood'][t].astype(int); b=im['wayA'][t].astype(int); d=np.abs(a-b).max(axis=2)>0
+    P('DIFF the two pages, tick %d: px differing %d; in the drawn-size box %d; in the head box %d'%(t,d.sum(),d[230:600,440:880].sum(),d[285:445,580:720].sum()))
+for t in ALL:
+    try: o=np.asarray(Image.open(f'{OLD}/t{t}.png').convert('RGB')).astype(int)
+    except Exception as e: P(f'B7312 as-it-stood still of {t}: not there'); continue
+    d=np.abs(o-im['stood'][t].astype(int)).max(axis=2)>0
+    P('AGAINST B7312 as it stood, tick %d: px differing %d'%(t,d.sum()))
+hx=[R[w][t]['px']['head'] for w in R for t in ALL]
+P('head bone px over both pages: x %.0f to %.0f, y %.0f to %.0f'%(min(p[0] for p in hx),max(p[0] for p in hx),min(p[1] for p in hx),max(p[1] for p in hx)))
+import sys
+HB=tuple(int(x) for x in sys.argv[1].split(',')) if len(sys.argv)>1 else (570,280,720,450)
+BOX=(440,230,880,600); gap=6; LM=150; TM=34
+cw=BOX[2]-BOX[0]; ch=BOX[3]-BOX[1]; hw=(HB[2]-HB[0])*3; hh=(HB[3]-HB[1])*3; col=max(cw,hw)
+W=LM+len(T)*col+(len(T)-1)*gap; H=TM+2*ch+2*hh+3*gap+TM
+S=Image.new('RGB',(W,H),(255,255,255)); dr=ImageDraw.Draw(S)
+try: f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',20)
+except Exception: f=ImageFont.load_default()
+ys=[TM, TM+ch+gap, TM+2*ch+2*gap+TM, TM+2*ch+3*gap+TM+hh]
+for c,t in enumerate(T):
+    x=LM+c*(col+gap)
+    dr.text((x+col//2-34,6),str(t),fill=(0,0,0),font=f); dr.text((x+col//2-34,ys[2]-TM+6),str(t),fill=(0,0,0),font=f)
+    for r,way in enumerate(('stood','wayA')):
+        S.paste(Image.fromarray(im[way][t]).crop(BOX),(x+(col-cw)//2,ys[r]))
+        S.paste(Image.fromarray(im[way][t]).crop(HB).resize((hw,hh),Image.NEAREST),(x+(col-hw)//2,ys[2+r]))
+for y,h,a,b in ((ys[0],ch,'as it stood','drawn size'),(ys[1],ch,'way A','drawn size'),(ys[2],hh,'as it stood','head, 3 times'),(ys[3],hh,'way A','head, 3 times')):
+    dr.text((8,y+h//2-24),a,fill=(0,0,0),font=f); dr.text((8,y+h//2+2),b,fill=(0,0,0),font=f)
+S.save('/dev/shm/b7361/strip.b7361.rough.92380.png',optimize=True)
+P('STRIP strip.b7361.rough.92380.png %s: columns ticks %d to %d left to right; rows: as it stood (0743e0b4 man.ts), way A (164a8e49), drawn size box %s; then the same two rows, the head box %s at 3 times, nearest px; names in the margins, nothing in a cell'%(S.size,T[0],T[-1],BOX,HB))
