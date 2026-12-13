@@ -100,3 +100,10 @@ ROUND 5, written 5:26:10 AM MT: the read b7650b.py ENDED WITH EXIT 1
  pushed; the mended text is pushed here before it is run
  again. Read from the run files: seed 1987 took 362, 405 and
  370 s (b7611) and 394 s (b7622), each MEASURED then.
+
+ROUND 5 MADE AGAIN, written 5:27:16 AM MT. One import line was cut
+ (import sys), not two; the other now stands twice. W1 STOOD
+ (388 pieces, 23 pots). W2 FELL: 0 pieces' world height
+ changes after the way has ended; I said 1 to 8. W3 STOOD
+ (2: Sal.10 of 25,057, Sal.47 of 104,125). W4 STOOD (379 of
+ 388). No further read is made for B7650.

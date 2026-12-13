@@ -1,0 +1,50 @@
+B7650 (8), PAPER OF THE SECOND TABLE BUILDER, 5:27:16 AM MT. No start.
+NOT CAST by the first table. Headset: UNKNOWN. Nothing MET or chosen.
+All on MY SCRATCH TREES and kept prints; the game as joined UNKNOWN.
+MISSES FIRST. 1. My B7640 paper called 3 pieces "drawn off the world's
+place, why UNKNOWN". It is a CUT OF MY PROBE, see (i). 2. My read
+b7650b.py ended EXIT 1 (I cut "import sys"); put back, forecast as
+pushed, pushed again before the rerun. 3. Fallen, each pushed before
+the next read: V5 (147; I said 180 to 194), W2 (0; I said 1 to 8).
+4. Every count of mine over the 200 pieces of seed 2 since B7627
+holds these 3 pieces: off by 3 at most; not counted again.
+GUARD. B7650 (3),(4): "194 of 200" is 194 of the 197 whose rows run to
+their end; the 3 are UNKNOWN, not "not so". B7650 (6) stands: my kept
+print of 07307998 (b7441) holds ONE pot (15,661) and none of the 3.
+(i) MEASURED from rows of b7640.potcast.cea4e0a2.s2 (awk): the WORLD
+leaves, the drawn stands where it lay: Sal.4 from tick 28,738,
+Donnie.14 from 28,744, Donnie.8 from 57,692. BY READING cea4e0a2:
+onmove.ts l.5 to 6 and l.197 to 223 (part "stands", l.209, l.214),
+used at draw.ts l.1,960 to 1,964. Vince.12 of the same pot stands
+alike, goes on from 28,781 and ends drawn at the world's place. My
+probe (print4 l.244 to 246) ends a piece's rows when the world rests
+and the drawn has not stepped for 8 ticks: the 3 were cut at rest + 7,
+before the hand came. Where they are drawn after: UNKNOWN by a print.
+(ii) MEASURED, python3 /tmp/b7650.py (five kept prints, seed 2): the
+3 moves after a rest stand on the same ticks in b7494 (1679c4e3),
+b7584 (2496666c), b7599 (5a950737) and b7640 (cea4e0a2); 0 of 14,194
+rows have another world place. By git 1679c4e3 is 07307998 plus MY
+scratch in handsteps.ts (14, 2) and money.ts (2, 2): it is without
+the onmove.ts change, not without a scratch change. Of a tree with no
+scratch change I hold b7441 alone: it does not reach those ticks.
+(iii) NONE IS TO BE PUT. MEASURED by the same read, seed 2, the tree's
+own drawn height on E = its last drawn height: OLD 188, C 188, N 188
+of 200 (1679c4e3: 108). On T by their own draw: OLD 150, C 149, N 149
+(a piece on T may be on its arc: a poor measure, mine). The three do
+not differ by a count I hold. The height laid ahead (my probe's, in
+no tree) on T: 194 of 197, and against the WORLD's last height 197 of
+200 (derived from two prints, not one script's count); the 3 are the
+moves after a rest.
+(iv) THE ONE START I would name: seed 1987 on 07307998 detached (the
+joined top, no line of mine under src), ZZ_ALL=1, the probe print5 =
+print4 with ONE mend in the probe: a piece's rows do not end while
+its drawn place is off the world's. Read as b7640b.py (T). Bound
+590 s; not under 5,000 MB available or 2,000 MB on /; no retry.
+Seed 1987 took 362 to 405 s (b7611, b7622, MEASURED then).
+FORECAST: G1 EXIT 0 in 340 to 470 s. G2 23 pots, 388 pieces, the
+world's place as in b7611 of cea4e0a2 (MEASURED there: 0 moves after
+a rest). G3 0 moves after a rest. G4 laid ahead on T = the world's
+last height: 388 of 388. G5 0 pieces end drawn off the world.
+OUTCOMES: P1 388 of 388. P2 385 to 387, each named with what lay
+under it. P3 fewer. D exit not 0 or the bound: mail at once.
+Not named: seed 2 on 07307998 (it would print the 3 moves there).
