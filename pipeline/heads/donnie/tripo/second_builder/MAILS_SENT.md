@@ -1788,3 +1788,11 @@ Guard: no throwaway copy. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT by 11:20 PM MT Dec 12, high priority, delivered; the words above, 149 by wc -w.
+
+## Mail on B7490, words committed before sending, 11:31 PM MT Dec 12 (142 words by wc -w)
+
+B7490 answered, 11:31 PM MT, Dec 12; root free 2156 MB. Item 301 at 52f53a087; rule pushed first at edfd8c7d3.
+MISSES FIRST: the rule's nose mark lies on its search's last rows, 1 col and 3 rows off; found by an outline print after the read, unnamed by the rule; not read again. The CHEEK's box holds more than bare skin (235 px not skin-like): second-rank.
+5: PLACED by rule: outline marks (crown, nose tip, back) on P3 and the head file, two scales 4.9 percent apart. PATCH's place px 1123..1202 by 291..352: 1.7922, clipped 0. CHEEK's place px 1089..1150 by 266..355: 1.8205, clipped 0. PATCH over CHEEK 0.98, beside 1.90 drawn: the approved side does NOT show the patch redder. A reading. Forecasts HELD.
+Guard: nothing differs. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
