@@ -1,0 +1,39 @@
+c298.py: /tmp/t073/vite.config.ts: sha256 a8b5294baf60, 362 lines; lines 5 to 40:
+    5: 
+    6: // Tells the page which of the files the config names exist, with the commit and the config's hash,
+    7: // so startup validation can fail on a missing approved picture without the page shipping the pictures.
+    8: const facts = (): Plugin => {
+    9:   const id = "virtual:vr-poker-facts";
+   10:   return {
+   11:     name: "vr-poker-facts",
+   12:     resolveId: (source) => (source === id ? "\0" + id : null),
+   13:     load: (loaded) => (loaded === "\0" + id ? `export default ${JSON.stringify(pageFacts())};` : null),
+   14:   };
+   15: };
+   16: 
+   17: // B3343 (2), B3361 (2): THE BUILT PAGE TAKES FROM config/showcase.json ONLY WHAT IT READS. The page's script took
+   18: // in the whole file, and with it two groups written for the people and the tools of the build, not for the page:
+   19: // `manager` (the address of a chat, his words) and `repo` (addresses, a note that names a file of the kit, limits
+   20: // on files). They stood in the script of the built folder for anyone who opens the page's source.
+   21: // Of those two groups the BUILD takes in only the keys named below; a group with nothing left is left out whole.
+   22: // config/showcase.json itself is unchanged: the tools and the tests read it from disk or outside a build and see
+   23: // all of it, and so does the build's first step (tools/build.mjs, "Config: valid with what is on disk"), which
+   24: // holds every key of src/core/required-keys.json before this runs.
+   25: // The startup check on the built page (src/core/validate.ts) reads that same list, so the list as the BUILD takes
+   26: // it in loses the keys of the two groups that were left out; no other line of it changes.
+   27: // A key goes on this list when a file of the page's script reads it, in the same commit. Two rows hold it:
+   28: // tests/page.b3361-unreadkeys.test.ts (a key not read is not carried; a key read is there) and
+   29: // tests/page.b3343-brandstrings.test.ts (no chat address, no kit file name).
+   30: const THE_PAGE_READS: Record<string, readonly string[]> = { manager: [], repo: ["hostedFileMaxMb"] };
+   31: // B3389 (a): THE WORDS OF THE OTHER GROUPS THAT THE PAGE DOES NOT READ. Notes, quoted words and names written for
+   32: // the people and the tools of the build, a group a line; each key below holds a string (or a list of strings) that
+   33: // no file of the page's script reads, by tests/page.b3389-unreadstrings.test.ts, which is red when one of them is
+   34: // read and when a string the page does not read is carried. `*` stands for every entry of a list. The key is
+   35: // left out; what it stood in stays, empty if it held nothing else. A number is never on this list.
+   36: const THE_PAGE_DOES_NOT_READ: Record<string, readonly string[]> = {
+   37:   slug: ["slug"],
+   38:   kind: ["kind"],
+   39:   plan: ["plan"],
+   40:   seedNote: ["seedNote"],
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. No start. No file changed. Nothing deleted. It names no value and calls nothing MET.

@@ -1,0 +1,18 @@
+c292.py, pattern sourceDir|faces\.method|14-FACES|audio/music|musicFiles|vr-poker-facts|diskFacts|pageFacts
+FILE /tmp/t073/src: not there: NOT READ.
+FILE /tmp/t073/vite.config.ts: sha256 a8b5294b, 362 lines, 5 lines hold the pattern.
+FILE /tmp/t073/tools/lib/facts.mjs: sha256 4ef62efe, 45 lines, 4 lines hold the pattern.
+FILE /tmp/t073/tools/build.mjs: sha256 7c5e81a3, 114 lines, 2 lines hold the pattern.
+   vite.config.ts:4: import { pageFacts } from "./tools/lib/facts.mjs";
+   vite.config.ts:9: const id = "virtual:vr-poker-facts";
+   vite.config.ts:11: name: "vr-poker-facts",
+   vite.config.ts:13: load: (loaded) => (loaded === "\0" + id ? `export default ${JSON.stringify(pageFacts())};` : null),
+   vite.config.ts:55: faces: ["faces.words", "faces.method", "faces.shapes.parts", "faces.expressions.note", "faces.expressions.order", "faces.templates.note", "faces.templates.candidates.*.id", "faces.templates.candidates.*.what", "faces.templates.can
+   facts.mjs:18: export const diskFacts = (cfg = config()) => {
+   facts.mjs:20: const musicDir = at(cfg.music.sourceDir);
+   facts.mjs:21: if (existsSync(musicDir)) facts.musicFiles = readdirSync(musicDir);
+   facts.mjs:38: export const pageFacts = (cfg = config()) => ({
+   build.mjs:11: import { diskFacts } from "./lib/facts.mjs";
+   build.mjs:29: assertConfig(cfg, diskFacts(cfg));
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

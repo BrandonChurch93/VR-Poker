@@ -1,0 +1,14 @@
+c298.py: /tmp/t073/src/core/validate.ts: sha256 a5e9672aa42c, 211 lines; lines 174 to 184:
+  174:   if (facts.musicFiles) {
+  175:     const have = new Set(facts.musicFiles);
+  176:     for (const piece of [...list(cfg, "music.radio"), get(cfg, "music.tape")]) {
+  177:       const file = String(get(piece, "file"));
+  178:       if (!have.has(file)) say(`config: music file ${file} is not in ${String(get(cfg, "music.sourceDir"))}`);
+  179:     }
+  180:   }
+  181: 
+  182:   // 4. The clock rule (clock.note).
+  183:   if (isDict(get(cfg, "clock")) && get(cfg, "faces.stepHz") !== undefined) {
+  184:     problems.push(
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. No start. No file changed. Nothing deleted. It names no value and calls nothing MET.

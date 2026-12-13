@@ -1,0 +1,24 @@
+c298.py: /tmp/t073/src/core/validate.ts: sha256 a5e9672aa42c, 211 lines; lines 14 to 34:
+   14: }
+   15: 
+   16: /** What validation is told about the files around the config. A fact that is not given is not checked. */
+   17: export interface ConfigFacts {
+   18:   /** Paths that exist, written as the config writes them: the approved pictures, the look file, the review set. */
+   19:   files?: readonly string[];
+   20:   /** File names inside music.sourceDir. */
+   21:   musicFiles?: readonly string[];
+   22:   lines?: readonly LineRow[];
+   23:   sounds?: readonly { id: string }[];
+   24:   reviewSet?: { pieces: readonly { key: string; ids: readonly string[] }[] };
+   25:   look?: unknown;
+   26:   /** parts/PARTS.json, made in Phase 2. A part that a hand holds names its grip. */
+   27:   parts?: { rows: readonly { id: string; unit?: string; state: string; grip?: string }[] };
+   28:   /** The grips that have been authored. */
+   29:   grips?: readonly string[];
+   30: }
+   31: 
+   32: /** The unit names of parts/PARTS.json that stand for the kit's "none": the row belongs to no unit (kit/03-METHOD.md, the parts table; src/core/CONTRACT.md, section F). */
+   33: export const NO_UNIT: readonly string[] = ["code", "sound"];
+   34: 
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. No start. No file changed. Nothing deleted. It names no value and calls nothing MET.

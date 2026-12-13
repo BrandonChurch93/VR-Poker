@@ -1,0 +1,22 @@
+c298.py: /tmp/t073/src/core/validate.ts: sha256 a5e9672aa42c, 211 lines; lines 158 to 176:
+  158:     if (typeof phase !== "number" || phase < 0 || phase > 8) say(`config: review stop ${String(get(stop, "id"))} names phase ${String(phase)}`);
+  159:     if (!get(stop, "holds")) say(`config: review stop ${String(get(stop, "id"))} does not say what it holds`);
+  160:   }
+  161: 
+  162:   // 3. A missing approved picture, and the other files the config names.
+  163:   if (facts.files) {
+  164:     const have = new Set(facts.files);
+  165:     for (const [k, v] of Object.entries(keys)) {
+  166:       const file = String(get(v, "file"));
+  167:       if (!have.has(file)) say(`config: the approved picture ${k} is missing (${file})`);
+  168:     }
+  169:     for (const path of ["look.file", "talk.reviewSet"]) {
+  170:       const file = get(cfg, path);
+  171:       if (typeof file === "string" && !have.has(file)) say(`config: ${path} names ${file}, which does not exist`);
+  172:     }
+  173:   }
+  174:   if (facts.musicFiles) {
+  175:     const have = new Set(facts.musicFiles);
+  176:     for (const piece of [...list(cfg, "music.radio"), get(cfg, "music.tape")]) {
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. No start. No file changed. Nothing deleted. It names no value and calls nothing MET.

@@ -1,0 +1,36 @@
+B7429 (4), the second mouth's builder: PART 4 BY FILE. Zero starts. Clock read 10:12 PM MT, Dec 12. Tool c303.py pushed at ed3b5dc6 before its run.
+Every line MEASURED by the command named; nothing here is called MET.
+
+1. WHAT THE PAGE'S STARTUP CHECK IS GIVEN (python3 -B c298.py t5 on /tmp/t073/vite.config.ts lines 5 to 40; t7 on tools/lib/facts.mjs lines 10 to 44):
+   vite.config.ts hands the page pageFacts() of tools/lib/facts.mjs: files (the config's keys.<k>.file, look.file, talk.reviewSet that exist on
+   disk), commit (git rev-parse --short HEAD, or the word no-commit), configSha256, lookSha256, sdk (node_modules/@iwsdk/core/package.json's version).
+   It hands the page NO musicFiles; musicFiles is given only by diskFacts(), which tools/build.mjs line 29 calls, not the page.
+2. WHAT THE CHECK DOES WITH EACH (c298.py t3, t4, t6 on src/core/validate.ts, sha256 a5e9672aa42c, lines 14 to 34, 158 to 184): it asks that each of
+   the 14 keys' files, look.file and talk.reviewSet is in files; that it stands, nothing more: no size, no sha256. Music is asked only if musicFiles is given.
+3. EACH PATH IN /tmp/t073 (python3 -B c303.py 44 p1 paths /tmp/t073; the whole print c303py.p1.full.txt):
+   the 14 pictures of keys (P1, P2, P3, F1, F2, F3, L, V1, V2, V3, T, H3, H4, H5), all under references/approved: MISSING, all 14.
+   look.file config/look.json: stands, 27,770 bytes, sha256 e592d9238f78.
+   talk.reviewSet script/review_set.json: stands, 2,703 bytes, sha256 180b2345171c.
+   music.sourceDir audio/music/source: MISSING (5 files, 32.8 MB by 07307998's list). The page's check is not given it (point 1).
+   faces.method names kit/14-FACES.md: MISSING. The check does not ask it; vite.config.ts line 55 names the key in a list (by my reading the
+     list begun at line 36, the words the page does not read; where that list ends NOT READ).
+   Two more strings begin with a folder's name and are notes, no paths (elevenlabs.checks.sameWords.note, look.note).
+4. WHO READS THE TWO IN THE PAGE'S SCRIPT (python3 -B c292.py r12 on the 365 script files of src by 07307998's list; r11 on vite.config.ts,
+   facts.mjs, build.mjs): sourceDir, audio/music, musicFiles stand in src only in validate.ts (the fact's own lines 20, 21 and the check of lines
+   174 to 178). kit/14-FACES.md stands in src only in notes (13 lines of 11 files). references/approved stands in src only in notes
+   (scenes/room/fit.ts line 11, scenes/sal/puppet/picture.ts line 2).
+5. WHAT THIS SAYS OF YOUR CONDITION (a): part 4 names MISSING, beside the 14 pictures, one folder (audio/music/source) and one file
+   (kit/14-FACES.md). By my reading of the files the page's check asks for neither, and the first start's error held 14, the 14 keys alone.
+   The condition's own words are "names nothing missing but the pictures". It does name two more. So by its letter (a) is NOT MET and I make no
+   start, no delete and no copy on my own reading, and ask.
+6. UNKNOWN: what else of the page's own run, after the check, asks a file the thin tree does not hold. The first start ended at the check, 4 s in;
+   nothing after the check has run in the thin tree.
+
+THE START'S FORECAST, pushed now so it stands before any start, and binding only if you grant it:
+   Deletes first, the four of b7429.words.txt (33.3 MB), each only if its git id is the remote's: root 3,300 to about 3,333 MB.
+   Copies, 14 pictures and the manifest, 73.5 MB by the list: root about 3,259 MB, over my start gate of 3,250 MB by 9. If under: no start.
+   Seconds 220 to 260, bound 325. Memory's low 4,200 to 4,500 MB. Root's low, reckoned anew: 3,259 less the 143 MB the earlier starts took = about
+   3,116 MB; if the page's packages are bundled again for the other vite.config.ts, 40 to 60 MB less, about 3,060 MB, 10 over my stop of 3,050 MB.
+   Chance it ends other than 0: 1 in 3. Left 43 (2 in 3 within 41 to 45). Right 38 (2 in 3 exactly 38, else 36 to 40).
+   WHAT ELSE COULD END IT OTHER THAN 0, one line: a stop at my root floor of 3,050 MB (1 in 6); a file the page asks after the check that the tree
+   does not hold (public/audio/mp3, pipeline's rest, kit, out, tests are not in it); git not there for the commit's name (the tool says no-commit).
