@@ -1,0 +1,3 @@
+walk A (startNight night.later seed 9 capture, the preset's own autoplay): began on tick 0, to 92640 in 14509 ms; cut laughs of Sal's under a row still said: 0; 
+walk B (autoplay true): began on tick 0, to 92640 in 26877 ms; cut laughs of Sal's under a row still said: 0; 
+NO CUT LAUGH FOUND in either walk: nothing read

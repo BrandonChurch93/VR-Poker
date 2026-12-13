@@ -6976,6 +6976,25 @@ So (1) names px seen from the seat that the standing file does not draw with the
 - WHOSE: src/scenes/sal/built/man.ts lines 2599 to 2631 at 0743e0b4 is Sal's scene's; it is mine to change only if the lead names me for it (B6418), and my branch ff16c96a already differs from 0743e0b4 in man.ts (145 lines in, 42 out), so a mend would be written on 0743e0b4. laughover.ts and laughs.ts stand in src/scenes/men (man.ts's own comment: "the men's builder's"): not mine. GUARD: B7250 (5) names them under src/scenes/sal/built; my tree holds them under src/scenes/men.
 - THE LEAST CHANGE (RECKONED, not tried): in man.ts alone, at the one line that makes `laid` (2614 at 0743e0b4: size = whole.size x min(1, look)): where the action before was this row's laugh, ease the size in from the step of the cut instead of 1.0 at once. laughs.ts:176 gives null while the action is the laugh and size 1 on the next step, which is the one-step flip his page names. Whether an ease meets his three bars, and which rows read the laid size whole: UNKNOWN until a unit read.
 
+## 99. B7260 (3), (4): the laugh laid over a cut laugh, eased in man.ts on scratch; the ONE start spent, the moment NOT FOUND by my walk (Dec 12, written 5:51 PM MT)
+
+Forecast pushed first: 7531511ea2466dfd55ae0d918efce589785ed971. Scratch commit: a6f3a7a206d30013f0420488254446321fbb1652 on agent/sal2-laugh-ease-trial, one commit over 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, one file (src/scenes/sal/built/man.ts, 11 lines in, 1 out; MEASURED: git diff --stat). Not offered, named to no one.
+
+MISSES FIRST
+- F2 FELL. The one start read nothing of the mend. MEASURED (bash /dev/shm/b7260/run.sh, prints/b7260/read.txt and w.txt): my walk of night.later seed 9 by startNight (capture), ticks 0 to 92,640, found 0 laughs of Sal's cut by a game's action under a row still said, with the preset's own autoplay (false; 14.5 s) and with autoplay true (26.9 s). So the faces' owner's moment (tick 92380, STATED by him) is not in the night as I start it. How he starts his night: UNKNOWN to me; his page names a take file under /tmp that is not on my disk.
+- MINE: the runner stopped at the red read, as I wrote it, so the 11 files of record of F10 were NOT RUN. Written the other way they would have run inside the same start.
+- MINE: the read counted nothing but cut laughs; it does not say whether Sal laughed at all in my walk. NOT READ.
+- F3 to F9: NOT READ. F10: NOT RUN, all 11 by name: scene.sal.laugh-stop-headstep, men.laughover, men.laughstop-headstep, faces.sal-laugh-pitch-ease, men.rowact, men.actlaugh, men.laughsaid, men.breathrow, scene.sal.joined, scene.sal.head-slice, men.laughbuild.
+
+HITS
+- F1: tsc exit 0 on a6f3a7a2 (5 s of 300).
+
+THE START: 5:49:21 PM, 50 s of its 1,380 s bound; root before 2,131 MB, low 2,118; memory low 5,573 MB. The scratch test file was copied into tests/ for the run and taken out by the runner (MEASURED after: ls tests/zz.* empty, status 0). In no commit.
+
+BY FILE (no start), why the drop is in three files and the size is given in mine: as in the forecast paper. B7260 (5) does not hold.
+
+AS IT STANDS: the change is on scratch, type-checked, NOT MEASURED against the drop. No second start made: B7260 (4) grants one.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7289,3 +7308,5 @@ ADDED Dec 12 (section 96, B7223): the gate's mend on scratch: ONE commit e28135b
 ADDED Dec 12 (section 97, B7237 (a)): one page start on the mended rough body of scratch commit e28135b1 (280 s of 420): mark px on the vest 0 and 0 at ticks 1010 and 1090 (standing 27 and 36); 251 and 272 px differ from standing, all inside the cut. By the print of where each piece draws: the short mark higher on each wing of the copy was the 18 (0 px on the mended file); the thin line by the tie is for about half its px the 42 themselves, turned with the wing. Found, new: above the knot the 18 now draw first in 32 and 30 px. Film at tick 1090 by the flat still: of 1,860 pale px in the cut sal_shirt 1,408, head 337 (the chin's highlight), so the pale patches at the chin's edge are the shirt's; found, not mended. On e28135b1 two rows are red by name (the sha rows of tests/scene.sal.collar.test.ts and tests/scene.sal.collar-cap.test.ts), not waived. One sheet by lot made, key in no commit. (b) on paper only: one key of each made file would change; the cap's 36 mm cannot go deeper, shallower is not shut out by file. Nothing offered, named or laid; the mend stays scratch.
 
 ADDED Dec 12 (section 98, B7250 (1)): from stills held, no start: the 18 are 18 small tan pieces between the wings from the knot up the collar's inner edge; under the mended travel they draw first above the knot in 32 and 30 px, of which 17 and 27 differ from the standing still (mean 35.4 and 48.0 of 255); the standing file draws other tan triangles there, not the 18. So px seen from the seat that the standing file does not draw with the 18: B7250 (3), no start on (b), the lead rules. (5) by file: the laugh overlay's block in man.ts is Sal's scene's; laughover.ts and laughs.ts stand in src/scenes/men, the men's.
+
+ADDED Dec 12 (section 99, B7260): the laugh laid over a cut laugh is eased in man.ts alone on scratch (a6f3a7a2, agent/sal2-laugh-ease-trial, not offered); tsc exit 0; the one start found no cut laugh of Sal's in night.later seed 9 as I start it (0 in 92,640 ticks, autoplay off and on), so the mend is NOT MEASURED against the drop and the 11 files of record were NOT RUN.

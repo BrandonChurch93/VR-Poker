@@ -1,0 +1,2 @@
+tsc exit 0, 5 s of 300, root before 2131 low 2131, lines 0
+scratch read exit 1, 45 s of 600, root before 2131 low 2118
