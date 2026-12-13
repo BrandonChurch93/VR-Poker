@@ -31,6 +31,7 @@ def irrt(y):
 rrt = lambda v: (v * (v + 0.0245786) - 0.000090537) / (v * (0.983729 * v + 0.4329510) + 0.238081)
 backl = lambda l: irrt(np.clip(l / GAIN, 0, 1) @ np.linalg.inv(Mout).T) @ np.linalg.inv(Min).T * 0.6
 fwd = lambda pre: np.clip(np.clip(rrt(np.clip(pre, 0, None) / 0.6 @ Min.T) @ Mout.T, 0, 1) * GAIN, 0, 1)
+Hl = lambda l: round(float(l.mean(0)[0] / l.mean(0)[1]), 4)
 T, F = rd(arg["T"]), rd(arg["F"]); rep = {"what": "B7577 3: reckoning of four seats from A, T, F", "px": {k: int(m.sum()) for k, m in sets.items()}, "by seat": {}}
 def bygreen(dirn, g):
     lo = np.zeros(len(g)); hi = np.full(len(g), 20.0)
