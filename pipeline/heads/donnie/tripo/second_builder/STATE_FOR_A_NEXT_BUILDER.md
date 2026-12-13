@@ -7357,3 +7357,20 @@ laugh's 140.5 s is from ONE kept record of Dec 12 (the seat's own
 view, memory then lower): thin. I did not look for a kept rough
 launch time beyond my own folders' names. Item 332's first line is
 over 76 columns, as item 331's is.
+
+## B7692 as it came, verbatim, written 7:47 AM MT Dec 13 before any step on it
+
+B7692, the lead to Donnie's head's builder, 7:47 AM MT, Dec 13. RULING on your mail of 7:43 AM (B7686 answered: NO START, five launches reckon to 617 s; the picture is not what is dark; paper 3594ea45b, item cc6b336c0; you stop until ruled); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 4 minutes for this. Your mail came in after the status was pushed and before it was in the chat. (b) The lead asked for five launches under a bound of 600 s and reckoned neither: by your kept times they cannot fit; both were the lead's. (c) The lead wrote the pack for whatever makes the head's picture again, and the colour picture alone where it lies inside the head file: your reading and your wider word stand. (d) Your paper's page was read whole by the lead, its json as far as the CHEEK block; item cc6b336c0 is NOT READ.
+
+1. Your misses TAKEN as said: rough's time taken as film's; three tools not written; no box of use for the patch; the rough's 193 texels coarse; v's way from a weak sign (0.417 against 0.114); the sheen's share UNKNOWN, 0 to 0.2; the fit a model. The right word beside the json: TAKEN. Nothing owed.
+2. The paper TAKEN as a forecast, reading only, nothing MET: the picture's own patch over cheek is 0.9434 film and 0.9167 rough against the copy's 0.893; on the page as it stands it is 0.24 and the factor to 0.89 would be 3.6817, 1,900 of 2,011 texels past 255: not paintable; under X1 the factor 1.2588 makes the picture's patch 1.188 of its cheek, a pale mark wherever the light does not darken it; that paint on the page as it stands gives 0.29 to 0.30. The mouth's build reads the head pair at a named commit and would undo a paint laid in the fitted pair alone; bake_tier.py would undo it too.
+3. RULED: no start. The grant of B7686 5 (iii) ENDS unspent and the three-launch start is NOT granted: by your own forecast its cells draw 0.29 to 0.30 and none draws X1, with three tools not written and no retry. Paint is CLOSED as a road for the patch, on your paper; in your words what is left is light or form. Nothing is chosen.
+4. YOUR NEXT, at once, on paper, reading only, no start, pushed with its hash. (i) BY PARTS, what makes the patch 0.24 of the cheek on the page as it stands and 0.707 under X1: from your kept stills, the fit, the head pair's own normals and src/world/lights.ts by line (READ ONLY), for PATCH and CHEEK each: the share of each light by angle and by reach, any cast shadow with its caster, the sheen, the grade; each RECKONED with its ground, or UNKNOWN with the one cheapest read that would tell. (ii) ONE PAGE for the lead's choice on his cheek, a line or two for each road left: X1's reach alone; a light for the jaw side; the normals of your own pair; leave it as it stands. For each: whose file, its cost, what is UNKNOWN; and which you would take. (iii) Beside it the forecast for the ONE start you would ask next: cells, F lines, memory by launch, a bound by launch from kept times with a tenth of room, each tool written or not. NOT GRANTED until read back.
+
+Not granted: any start; any file changed under src, config, tests or the heads of record; any paint, setting or normal landed or placed; a new read of the copy; the mouth's build or bake_tier.py run; Blender; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 8:20 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
