@@ -1,0 +1,58 @@
+B7369 (3): FORECAST, PUSHED BEFORE THE ONE START OF FOUR
+The table's second builder, 7:35 PM MT, Dec 12, 2026 (clock read).
+Written before the start; nothing has run. NOT CAST by the
+first table. Headset: UNKNOWN against every number. Nothing is
+called MET; no test of record changes; nothing named, offered
+or laid. To no reader.
+
+GUARD: B7369 says "counts" for my ticks. Nothing else differs.
+
+THE START (one, of four processes, one at a time, no retry)
+ bash /tmp/b7369.sh        (the runner: b7369.sh.txt)
+ night.first, seed 2, ticks 15,662 to 15,675, each tick; from
+ the seat, rough, the men built. First the line 07307998, then
+ the scratch 1679c4e3; on each: the takes (my probe
+ zz_donnietake, unchanged, sha256 282b5db8...0145, untracked,
+ taken out again; bound 50 s), then the page of 14 (bound
+ 285 s). All four inside 550 s: a process's bound is the
+ smaller of its own and what is left of the 550. If one exits
+ other than 0 the rest do not run. No start under 1,640 MB on
+ the available column or under 2,000 MB free on /.
+ A TOOL MADE FOR THIS, outside the tree: still-strip-pot.mjs
+ (sha256 ff7cfcaa...0f6d; beside this paper as a .txt). It is
+ this morning's still-strip-donnie.mjs with one read added, 34
+ lines: after each picture it prints every row of the mesh
+ "every stack" as drawn (mm, and px in the picture). The read
+ changes nothing of the picture and is in a try of its own. It
+ has not run before: this start is its first.
+ So the count of B7369 (4) is made by numbers from the page's
+ own rows, not by an eye: a piece is OFF ITS PLACE in a
+ picture when its drawn place is over 0.005 mm from its drawn
+ place in that tree's picture of 15,662.
+
+THE FORECAST
+ g1. All four processes EXIT 0.
+ g2. Seconds by the wall: each takes 9 to 21; each page 180 to
+     200; all four 380 to 440.
+ g3. The takes of a tick are the same bytes on both trees (the
+     mend is in the drawing alone). Likely; not proven.
+ g4. The stack rows are read on all 28 pictures.
+ g5. Pieces of Sal's pot off their place, of 34, ticks 15,662
+     to 15,675:
+      the line: 0, 0, 0, 0, then 34 on each of the other ten
+      the mend: 0, 0, 0, 0, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5
+ g6. On the mend's tree each piece's drawn place in the page
+     is the running night's of 7:18 PM (b7363 .ticks.txt) to
+     0.01 mm, on all 14 ticks. THE LINE MOST LIKELY TO FALL: a
+     take is of one tick; the page draws the 14 in order.
+ g7. 28 pictures of 2,720 x 1,530 px, 5.9 to 6.5 MB each; free
+     on / less by 165 to 185 MB; least on the available column
+     5,300 MB or more.
+ A FALL TO BE SAID AT ONCE: an exit other than 0; a count of
+ g5 that differs; g6.
+
+AFTER IT, by file: the count's table; the cuts at drawn size
+by the box of the pot's pieces in the pictures (their px, with
+a margin) laid as one strip, the line above and the mend
+below, no label drawn in; the strip pushed; the 28 whole
+pictures kept local or removed, not pushed.
