@@ -3,10 +3,11 @@
 #  each shape target in which A and B differ (over 0.0005 mm in some row), BY NAME: the rows that differ, by part (the file's _PART
 #  numbers; by my fit's lines 530, 568 and 1039 part 4 is the gums and part 5 the hollow; part 3 is not named by me), how many of
 #  them skin, the greatest difference in mm with its row and part, the greatest on skin, and the target's own greatest move in A and B.
-#  For each text file handed in: whether the file holds the target's name between quote marks (count), and the count inside the
-#  file's parts whose key holds "donnie" (if the file is JSON; if the file's own name holds donnie, the whole file is his).
+#  For each text file handed in: whether the file holds the target's name as a whole word (count), and the count inside Donnie's
+#  parts: the parts whose key holds "donnie" if the file is JSON; the blocks that open on a line "Donnie: {" if it is not; the
+#  whole file if its own name holds donnie. A name built in the file from pieces is not found by this read.
 # Nothing is written but the print. No file is changed. Nothing deleted. It calls nothing MET.
-import sys, json, struct, hashlib, os
+import sys, json, struct, hashlib, os, re
 import numpy as np
 LIM = int(sys.argv[1]); LAB = sys.argv[2]; FILES = sys.argv[5:]
 PN = {0: 'skin', 3: 'part 3', 4: 'part 4 (gums)', 5: 'part 5 (hollow)'}
@@ -65,14 +66,26 @@ for f in FILES:
         try:
             parts = donnie_parts(json.loads(t), [])
             don = '\n'.join(parts); how = 'JSON; %d parts under a key that holds donnie' % len(parts)
-        except Exception: pass
+        except Exception:
+            # not JSON (a .ts file): his parts are the blocks that open on a line `Donnie: {` or `Donnie: [`, to the bracket that closes them
+            L = t.split('\n'); parts = []
+            for i, ln in enumerate(L):
+                if re.match(r'^\s*Donnie:\s*[{\[]', ln):
+                    depth = 0; blk = []
+                    for j in range(i, len(L)):
+                        code = L[j].split('//')[0]
+                        depth += code.count('{') + code.count('[') - code.count('}') - code.count(']'); blk.append(L[j])
+                        if depth <= 0: break
+                    parts.append((i + 1, i + len(blk), '\n'.join(blk)))
+            don = '\n'.join(p[2] for p in parts); how = 'not JSON; %d blocks that open on a line Donnie: (lines %s)' % (len(parts), ', '.join('%d to %d' % (a, b) for a, b, _ in parts))
     texts.append((f, t, don))
     P('FILE %s: sha256 %s, %d bytes, %d lines; %s.' % (f, hashlib.sha256(open(f, 'rb').read()).hexdigest()[:12], len(t.encode('utf8')), t.count('\n'), how))
+def cnt(text, nm): return len(re.findall(r'(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])' % re.escape(nm), text))
 def named(nm):
     r = []
     for f, t, don in texts:
-        q = t.count('"%s"' % nm) + t.count("'%s'" % nm)
-        qd = None if don is None else don.count('"%s"' % nm) + don.count("'%s'" % nm)
+        q = cnt(t, nm)
+        qd = None if don is None else cnt(don, nm)
         r.append('%s: %s (%d in the file%s)' % (os.path.basename(f)[-44:], 'NAMED' if q else 'not named', q, '' if qd is None else '; %d in Donnie\'s part' % qd))
     return '; '.join(r) if r else 'no text file handed in'
 sa, pa, ra, ta, na = head_of(sys.argv[3]); sb, pb, rb, tb, nb = head_of(sys.argv[4])
@@ -92,9 +105,9 @@ else:
     for r in sorted(rows, key=lambda r: -r[0]): P('   ' + r[1])
     dn = set(r[2] for r in rows)
     for f, t, don in texts:
-        allq = [n for n in na if ('"%s"' % n) in t or ("'%s'" % n) in t]
-        dq = None if don is None else [n for n in na if ('"%s"' % n) in don or ("'%s'" % n) in don]
-        P('IN %s: of the head\'s %d target names the file holds %d between quote marks; of the %d that differ it holds %d (%s)%s.' % (f, len(na), len(allq), len(dn), len([n for n in allq if n in dn]),
+        allq = [n for n in na if cnt(t, n)]
+        dq = None if don is None else [n for n in na if cnt(don, n)]
+        P('IN %s: of the head\'s %d target names the file holds %d as a whole word; of the %d that differ it holds %d (%s)%s.' % (f, len(na), len(allq), len(dn), len([n for n in allq if n in dn]),
             ', '.join(n for n in allq if n in dn) or 'none', '' if dq is None else '; in Donnie\'s part: %d of all, %d of those that differ (%s)' % (len(dq), len([n for n in dq if n in dn]), ', '.join(n for n in dq if n in dn) or 'none')))
     P('THE TARGETS THAT DO NOT DIFFER: %d: %s' % (len(na) - len(dn), ', '.join(n for n in na if n not in dn)))
 P('COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base\'s; the trial\'s own not shown by a draw.')
