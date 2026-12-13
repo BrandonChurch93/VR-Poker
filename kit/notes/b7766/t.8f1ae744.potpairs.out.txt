@@ -1,0 +1,30 @@
+commit 8f1ae74424488a8ab1e6cb10cb2056ceaf8edd8b changes 0; / free 1871 MB; START 12:05:08 PM; available 7355 MB; processes before 0
+COMMAND timeout 60 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 tests/table.potpairs.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.potpairs.test.ts > SCRATCH, of no record: pairs crossing at one level in the pot's heap, the men's fifteen pushed on one tick > counts them with nothing in the ring
+[potpairs] nothing in the ring: pairs crossing at one level as the fifteen come to lie 0, after all lie 0; levels 8, 48 mm
+
+stdout | tests/table.potpairs.test.ts > SCRATCH, of no record: pairs crossing at one level in the pot's heap, the men's fifteen pushed on one tick > counts them with his stack at (0, 0.09), his own
+[potpairs] his stack at (0, 0.09), his own: pairs crossing at one level as the fifteen come to lie 0, after all lie 0; levels 11, 66 mm
+
+stdout | tests/table.potpairs.test.ts > SCRATCH, of no record: pairs crossing at one level in the pot's heap, the men's fifteen pushed on one tick > counts them with his stack at (0, 0.09), taken where it lies
+[potpairs] his stack at (0, 0.09), taken where it lies: pairs crossing at one level as the fifteen come to lie 0, after all lie 0; levels 11, 66 mm
+
+stdout | tests/table.potpairs.test.ts > SCRATCH, of no record: pairs crossing at one level in the pot's heap, the men's fifteen pushed on one tick > counts them with his stack at (0.11, 0.045), his own
+[potpairs] his stack at (0.11, 0.045), his own: pairs crossing at one level as the fifteen come to lie 0, after all lie 0; levels 11, 66 mm
+
+stdout | tests/table.potpairs.test.ts > SCRATCH, of no record: pairs crossing at one level in the pot's heap, the men's fifteen pushed on one tick > counts them with his stack at (0.11, 0.045), taken where it lies
+[potpairs] his stack at (0.11, 0.045), taken where it lies: pairs crossing at one level as the fifteen come to lie 0, after all lie 0; levels 10, 60 mm
+
+ ✓ |unit| tests/table.potpairs.test.ts (5 tests) 487ms
+     ✓ counts them with nothing in the ring  375ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  19:05:09
+   Duration  1.32s (transform 541ms, setup 0ms, import 663ms, tests 487ms, environment 0ms)
+
+exit 0 seconds 3.05966; / free 1871 MB; END 12:05:12 PM; available 7366 MB
+LOWS in 3 reads a second apart: memory available 7077 MB, / free 1868 MB, vitest processes at once the most 5

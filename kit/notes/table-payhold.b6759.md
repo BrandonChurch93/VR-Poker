@@ -8351,3 +8351,23 @@ THE FORECAST is J1 to J10 and Q1 to Q6 of 45.232 (bae3c9d32c2c9b9a1a98702d5d03ac
 3. THE NEW FILE ALONE: /dev/shm/b7766/run2.sh, sha256 0ab6061d87a7a8861ac16e5aa1c4beba1afe00d8cf21ec748b392355bfdaf9ec (kit/notes/b7766/run2.sh.txt): the same command with tests/table.potpairs.test.ts, the file as committed.
 The three scripts are those of 45.226 with the tree's hash, the folder and the ruling's number changed, nothing else. No probe, no throwaway. PROCESSES: 1 at a time, each ended before the next; alive now 0. FLOORS now: / 1,872 MB (1,640), memory 7,352 MB (5,000); each script reads them again or does not start. Bounds 120 s, 60 s, 60 s; if a bound ends one I stop and mail; no retry.
 Nothing named, offered or laid. No bar MET.
+
+## 45.234 (12:05:36 PM MT, Dec 13) THE TYPECHECK AND THE TWO STARTS OF B7766 4, MEASURED on 8f1ae744: tsc exit 0, 4.714 s; potfree exit 1, 3.077 s, 2 failed of 8 (l.91, l.184); the new file exit 0, 3.060 s, 5 of 5; J1 to J10 and Q1 to Q6 STOOD
+All three: commit 8f1ae74424488a8ab1e6cb10cb2056ceaf8edd8b changes 0; processes before and after 0; status 0 lines after.
+THE TYPECHECK (kit/notes/b7766/tc.8f1ae744.out.txt): 12:04:45 to 12:04:50 PM; exit 0, 4.714 s of the 120.
+POTFREE (kit/notes/b7766/t.8f1ae744.potfree.out.txt): 12:04:57 to 12:05:01 PM; exit 1, 3.077 s of the 60; Tests 2 failed, 6 passed (8). Lows: memory 7,096 MB, / 1,868 MB; "vitest" processes at once the most 5 (ONE start, one worker). The file's own time 834 ms (587 ms on 1cf87805); the keys' row 290 ms (182 ms).
+THE REDS, each with its line and number, no cause named beyond the print:
+  tests/table.potfree.test.ts l.91, row 1: piece 3 (stack.Donnie.10) from potPlace(3): 0.0587022682634499, the bar under 1e-9.
+  tests/table.potfree.test.ts l.184, row 7 (his stack at (0.11, 0.045), his own): "stack.Sal.14 was sent to a place of the heap: expected false to be true".
+NOT RED: rows 2 to 6 and 8; l.180 in row 7 (the print's least gap 3.7 mm). The print: 60 places least 5.5 mm; the keys, 45 stacks, 0 nearer than 3 mm to a card, least gap 6.4 mm (5.5 mm on 1cf87805); l.180's four rows least 6.7, 6.7, 3.7, 3.7 mm.
+THE NEW FILE (kit/notes/b7766/t.8f1ae744.potpairs.out.txt): 12:05:08 to 12:05:12 PM; exit 0, 3.060 s of the 60; Tests 5 passed (5). Lows: memory 7,077 MB, / 1,868 MB. The counts printed, as the fifteen come to lie / after all lie; levels:
+  nothing in the ring 0 / 0; 8 levels, 48 mm.
+  (0, 0.09), his own 0 / 0; 11 levels, 66 mm.
+  (0, 0.09), taken 0 / 0; 11 levels, 66 mm.
+  (0.11, 0.045), his own 0 / 0; 11 levels, 66 mm (3 / 3, 9 levels on 1cf87805).
+  (0.11, 0.045), taken 0 / 0; 10 levels, 60 mm.
+EACH FORECAST (45.232, not re-worded): J1 STOOD. J2 STOOD (5.5 mm). J3 STOOD. J4 STOOD (NOT RED). J5, J6 STOOD (6.7). J7 STOOD (NOT RED at l.180, 3.7 mm; RED at l.184, stack.Sal.14). J8 STOOD (3.7). J9 STOOD (2 of 8, exit 1, 3.077 s). J10 STOOD (exit 0, 4.714 s). Q1 STOOD. Q2 STOOD. Q3 STOOD. Q4 STOOD (0 / 0, 11 levels). Q5 STOOD. Q6 STOOD (5 of 5, exit 0, 3.060 s).
+THE SUM AGAINST THE PRINT, another road: the 60 gaps of l.180's four rows are sum11's at 400 to 0.1 mm, 60 of 60.
+NOT READ BY THESE STARTS: the fall-back's new line (no row reaches it, by sum); the keys' row's pairs, levels and gap to the keys (no row prints them; the sum's 35 levels, 210 mm stay a sum); the place stack.Sal.14 went to (the print does not say; 277 by sum); the other files of the table (none run); the night.
+A read on scratch calls no bar MET. No retry, no further start. Nothing named, offered or laid.
+READS NAMED NOW for B7766 5 (after the mail), reading only: tests/table.potfree.test.ts l.67 to l.95 (row 1 and its comment) and its header l.1 to l.25; src/scenes/table/money.ts potPlace and freePotPlace; my own papers and sums.
