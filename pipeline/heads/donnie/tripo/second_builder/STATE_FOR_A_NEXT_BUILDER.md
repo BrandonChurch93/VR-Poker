@@ -7916,3 +7916,46 @@ run: 134 s, exit 0, least memory 2,139 MB, no retry. X2 by sum is
 the reach 5.0 with the grade 1.728, 2.519, 2.316. Under it both
 tests pass on both tiers; rough upper teeth over chin 0.965.
 Papers 5226914f3 and 5dbdb530c.
+
+## End of turn, 10:34 AM MT Dec 13 (B7729 answered; its ONE start SPENT)
+
+By pgrep 0 run. Root free 2060 MB; memory available 5000 MB; /dev/shm
+used 2182 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers: B7729_5_X2_BY_SUM_FORECASTS_HUE_AND_THE_RUNNER.md at
+5226914f3 (before the start, with b7729_sum.reads.json, the preload
+b7729_x2_on_read.hook.cjs and b7729_start.sh; the sum's tool
+b7729_sum.py at 09eba63d2 before it was run);
+B7729_7_THE_TWO_TESTS_UNDER_X2.md at 5dbdb530c. Item 339 at
+f1cced3b1. Mail's words at 2fa7a7027 (149 by wc -w), sent high
+priority, delivered, no attachment.
+X2 BY SUM (a trial on paper; NOT chosen, NOT typed): the reach 5.0
+at l.890 with the grade 1.728, 2.519, 2.316 at l.158.
+The ONE start of B7729 6 is SPENT: the two tests once under X2 by
+the preload, 134 s, exit 0, least memory 2,139 MB, no retry; both
+tests PASS on both tiers; rough upper teeth over chin 0.965. NO
+start stands granted. NO read of the copy stands granted; the copy
+was NOT opened. Kept: /dev/shm/s1/b7729/ (vitest.log, watch.log,
+two hook logs, sum.json).
+Nothing chosen; nothing typed; no file changed under src, config,
+tests or the heads of record. X1's grade is CLOSED by B7729 4; the
+reach at 5.0 is the LEAD's base, on paper.
+Misses in the papers and not in the mail: other grades between the
+two were not searched; the hue of rough and of the laugh is not
+reckoned; the forehead forecasts' red leaned on px of another
+scene; an older X2 of B7678 is another trial of that name; the
+preload with X2's text was trialled on plain node only; the
+forehead test as the page stands is still UNKNOWN; X2 eases the
+cheek's red about half as far as X1 did against the reach alone;
+the patch as the page stands reads 2.062 in red and 0.382 in level.
+Misses in no paper until this line: the mail was drafted twice for
+its count (151, then 149 words); only the second was committed. The
+mail's "464 s" is the paper's 464.3 s and its "2,174 MB" the least
+of two kept starts (2,174 and 2,176 MB), a kept number and not a
+forecast. The mail says "film rest" once for all four hue numbers.
+In paper 5's table the sum's film lower under X1 is written 1.024
+(the sum's 1.0235; the run printed 1.023). The red reads of paper 5
+(1.066 and the rest) are of the px sets PATCH and CHEEK of film at
+rest, a place on his skull, read against the copy's KEPT numbers:
+the copy was not read again. b7729_start.sh's line 3 still says
+"X1's two texts" where it hands X2's. The mail says 10:34 AM, the
+minute its words were made.

@@ -2330,3 +2330,6 @@ PASS. Mouth-tone 0.965, 1.014, 0.993, 1.045; PASS. F28 to F32, F34 STOOD;
 F33, F35 to F37 NOT JUDGED. Sheet: seven launches, 464 s, 2,174 MB, one
 read of the copy. Papers 5226914f3, 5dbdb530c; item f1cced3b1. Root 2060
 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 10:34 AM MT Dec 13, high priority, delivered; the words above,
+149 by wc -w; no attachment.
