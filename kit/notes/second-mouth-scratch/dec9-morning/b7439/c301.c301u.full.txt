@@ -1,0 +1,22 @@
+c301 (made from c296.sh by c301_make.sh), THE ONE START of B7421 (2) in the thin tree /tmp/t073 of 07307998 (copies; node_modules a link to /tmp/wt26/node_modules), the head handed in (db9ba1f1825a), the page as it stands, my tool that reads the page at the hold on the film tier, the head handed in alone, no light switched, handed to the page, label c301u. BEFORE at 10:17:01 PM: memory 7160 MB free; /tmp 3259 MB free; root 3259 MB free; /dev/shm 1 MB in use
+   the checks: process 0, label unused, the made tool fcb838dbb508, no lay standing, run tree 4afd7ee6 with 0 status lines, my chain 584c93763383, npm's 49 logs as named, the two start gates:  all hold
+THE READ STARTS at 10:17:01 PM on tree thin-07307998 donnie film db9ba1f1825a rough 6d6ee6fb1cdd
+THE READ ENDED at 10:20:44 PM: rc 0, 223 s; status lines of the run tree at the draw's tree: 0
+the run tree was not touched: no checkout in this start
+ENDED FROM OUTSIDE: (none, if nothing stands before this bracket)
+NPM'S LOGS: 49 names before, 50 after. NAMES GONE: 0 
+   new 1: 05_17_02 exec -- vite --port 36441 --strictPort --b, logs-max 1000; 
+THE RUN TREE: HEAD 4afd7ee6; status lines 0
+PROCESSES LEFT of the draw's kind: 0
+THE WATCHER: lowest free disk 3253 MB at 10:18:32 PM; lowest free memory 4562 MB at 10:17:31 PM; highest use of /dev/shm 1 MB used at 10:17:01 PM; reads 207
+THE FILES KEPT: c301u.second.json 64829 bytes; 
+THE TOOL'S LINES (2 lines in the log; those that begin [c229], each cut at 700 letters):
+   [c229] second, film tier, the trial head /tmp/l99/rh4/public__assets__men__donnie-head.film.glb: read in 222142 ms; loop points 92; shapes set 17; the picture's right: point 2342 at px 912.1
+   , 540.5, box x 906 to 915, y 540 to 545; hollow 38, skin 22; dark px of the mouth's piece 38 | the picture's left: point 2111 at px 760.1, 542.7, box x 757 to 766, y 542 to 547; hollow 43, s
+   kin 17; dark px of the mouth's piece 43
+   other lines of the log, the first 4: 
+THE FILES AFTER: the standing film 1b847a62d9b9, trial 6a754a5a16ac, copy 561730da1fec, the third copy e7d3b2f24be6, the file handed in db9ba1f1825a
+AFTER at 10:20:46 PM: memory 7159 MB free; /tmp 3259 MB free; root 3259 MB free; /dev/shm 1 MB in use
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
