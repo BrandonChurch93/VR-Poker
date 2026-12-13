@@ -1,0 +1,28 @@
+the masks' maps as b7390's print has them: film: rows 534 to 558, 25 rows of {6} px; rough: rows 534 to 558, 25 rows of {6} px
+==== ROUGH: 3539896 B, sha256 cf2fda54cd2315dc; the head's draw holds the attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0', 'TEXCOORD_1', '_PART']
+   the colour: attribute COLOR_0, VEC4, unsigned bytes, normalised True, 7439 rows; printed as 0 to 255
+   THE FIVE ROWS:
+       row 3951: part 3; colour [144.0, 41.0, 37.0, 255.0] (Lum of the first three 62.6); at the laugh x -0.32, height under the eyes' middle -125.84, z 23.40 mm
+       row 3969: part 4; colour [115.0, 29.0, 29.0, 255.0] (Lum of the first three 47.3); at the laugh x 9.96, height under the eyes' middle -116.68, z -0.66 mm
+       row 3970: part 3; colour [144.0, 41.0, 37.0, 255.0] (Lum of the first three 62.6); at the laugh x 20.40, height under the eyes' middle -123.01, z 8.22 mm
+       row 3964: part 4; colour [115.0, 29.0, 29.0, 255.0] (Lum of the first three 47.3); at the laugh x 26.81, height under the eyes' middle -112.94, z -23.72 mm
+       row 3990: part 4; colour [115.0, 29.0, 29.0, 255.0] (Lum of the first three 47.3); at the laugh x -15.81, height under the eyes' middle -113.56, z -8.59 mm
+   THE 34 PX: px whose triangle is not of the five rows or is none: 0; the colour the rows give, the mean over 34 px: [128.7, 34.7, 32.8, 255.0]; least [116.5, 29.6, 29.4, 255.0]; greatest [141.7, 40.1, 36.4, 255.0]; each row's share of the 34 px: 3951: 0.320; 3964: 0.011; 3969: 0.504; 3970: 0.154; 3990: 0.011
+==== FILM: 9989532 B, sha256 29570caa9cfa7558; the head's draw holds the attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_PART']
+   the colour: attribute COLOR_0, VEC4, unsigned bytes, normalised True, 28273 rows; printed as 0 to 255
+   THE ROWS CHOSEN BY THE RULE (the triangles under px (546, 550), (547, 550), (546, 549), (547, 551); the first six different rows):
+       px (546, 550): triangle 45484, rows [16132, 16054, 16061], parts [4, 4, 4]
+       px (547, 550): triangle 45484, rows [16132, 16054, 16061], parts [4, 4, 4]
+       px (546, 549): triangle 45484, rows [16132, 16054, 16061], parts [4, 4, 4]
+       px (547, 551): triangle 45484, rows [16132, 16054, 16061], parts [4, 4, 4]
+       row 16132: part 4; colour [115.0, 29.0, 29.0, 255.0] (Lum of the first three 47.3); at the laugh x 8.05, height under the eyes' middle -117.70, z 1.16 mm
+       row 16054: part 4; colour [115.0, 29.0, 29.0, 255.0] (Lum of the first three 47.3); at the laugh x 5.06, height under the eyes' middle -122.68, z 13.69 mm
+       row 16061: part 4; colour [118.0, 30.0, 30.0, 255.0] (Lum of the first three 48.7); at the laugh x 15.02, height under the eyes' middle -120.16, z 4.29 mm
+==== BESIDE THEM, from Report 497's paper (not read again): the px of the 34 on rough 106.3, 34.5, 26.1; part 4's px on rough 97.5, 27.1, 21.0; part 4's px on film 63.4, 13.9, 10.1
+==== THE ROWS OF THE FORECAST
+(L1) HELD | forecast: rough rows 3969, 3964, 3990 (part 4): each R 115 to 133, G 29 to 36, B 29 to 34 | came: 3969: [115.0, 29.0, 29.0]; 3964: [115.0, 29.0, 29.0]; 3990: [115.0, 29.0, 29.0]
+(L2) HELD | forecast: rough rows 3951, 3970 (part 3): R 150 (115 to 200), G 45 (29 to 80), B 45 (29 to 80); each over Lum 47.3 | came: 3951: [144.0, 41.0, 37.0], Lum 62.6; 3970: [144.0, 41.0, 37.0], Lum 62.6
+(L4) HELD | forecast: the mean colour the rows give over the 34 px: R 130 (115 to 165), G 36 (29 to 55), B 36 (29 to 55); over 115, 29, 29: 1.13, 1.25, 1.25 | came: [128.7, 34.7, 32.8]; over 115, 29, 29: 1.12, 1.20, 1.13; the px of the 34 over part 4's px on rough: 1.09, 1.27, 1.24
+(L3) HELD | forecast: film's rows: all of part 4; 115, 29, 29 to the number on at least all but one | came: 3 rows; parts [4, 4, 4]; to the number on 2; 16132: [115.0, 29.0, 29.0]; 16054: [115.0, 29.0, 29.0]; 16061: [118.0, 30.0, 30.0]
+(L5) HELD | forecast: the colour is COLOR_0, 4 numbers a row, unsigned bytes, normalised, on both tiers | came: rough ('COLOR_0', 'VEC4', 5121, True); film ('COLOR_0', 'VEC4', 5121, True)
+seconds 0.3
