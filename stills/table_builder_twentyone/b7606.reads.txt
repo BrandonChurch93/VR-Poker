@@ -73,3 +73,8 @@ A SECOND MISS OF THE SAME KIND, said here and in the paper:
  and line number), with no line pushed before it.
 ROUND 6, written 3:20:11 AM MT: of my own prints, b7584.paper.txt
  l.56 to 106, and the last 8 lines of b7606.raw.txt.
+
+ROUND 6 MADE: b7584.paper.txt l.56 to 106; the last 8 lines of
+ b7606.raw.txt (it has 116 lines, not 112 as written above).
+ROUND 7, written 3:20:43 AM MT: of my own prints, b7593.paper.txt,
+ whole (for the 9 steps down as that paper lists them).
