@@ -1,0 +1,34 @@
+B7421 (2), the second mouth's builder: the forecast BEFORE THE ONE START, and what stands. Clock read 10:00 PM MT, Dec 12.
+
+MEASURED so far (c302.py a1 count, a2 make; c301_make.sh; c292.py r6 to r9 on the thin tree's own src):
+  /tmp/t073 made by copies: 1,635 files, 148.5 MB on disk, FAILED 0; root 3,495 to 3,347 MB. 1,633 files from my clone's object store by git id,
+  2 files of src read from the remote; each file's git id counted again from its bytes, as 07307998's list has it.
+  c301.gen.mjs fcb838dbb508: my page tool c229.gen.mjs with /tmp/wtJ made /tmp/t073 in 2 lines; node --check 0.
+  c301.sh 8511a4ca79e1: c296.sh with 11 lines other: no checkout before or after, cd /tmp/t073, wall 325 s, one check more.
+  The tree's src asks for files outside the folders copied: audio/FORMAT.json, pipeline/blender/sal/sal.json,
+  pipeline/heads/vince/presets.json (imports), and public/audio/manifest.json (the page's sound list).
+
+ONE MORE MAKE before the start (c302.py a3, the same pushed tool, other arguments): audio/FORMAT.json, pipeline/blender/sal/sal.json,
+  pipeline/heads/vince/presets.json, public/audio/manifest.json, public/audio/opus/. FORECAST: 1,585 files, 44 MB by the list, all from the
+  object store; root after 3,293 to 3,303 MB.
+NOT IN THE TREE, and why: public/audio/mp3 (48.8 MB): with it root would stand under my start gate of 3,250 MB. pipeline but the two files
+  named, audio but FORMAT.json, kit, out, tests, references. If the page asks for one of these at the hold, the start ends other than 0
+  or reads a page that lacks it; I say which the log shows.
+
+WHERE EACH KIND OF FILE COMES FROM, one line: every file of the thin tree is a copy written new under /tmp/t073, its bytes from the object
+  store of my clone where the store holds the git id 07307998's list names (all but 2), else from the remote by gh api; none is a link, none
+  is read from /tmp/wtJ's work tree, and /tmp/wtJ is not checked out or written in this start.
+NODE_MODULES, one line: /tmp/t073/node_modules is ONE symbolic link to /tmp/wt26/node_modules, as /tmp/wtJ's own is (package.json is the
+  same file by git id); vite's cache stands under it (node_modules/.vite) and may be rebuilt there, as in each draw of mine.
+THE HEAD: the tree's own public/assets/men/donnie-head.film.glb is db9ba1f1825a (checked before the start), and the same bytes are handed to
+  the page from my kept copy, as c296.sh hands a head in.
+
+THE START: bash /tmp/l99/c301.sh 40 c301t /tmp/l99/b7421.npmlogs.txt /tmp/l99/rh4/public__assets__men__donnie-head.film.glb db9ba1f1825a
+FORECAST, one line each:
+  seconds: 220 to 260. The watcher ends it from outside past 325 s (the lead's bound).
+  memory's low: 4,200 to 4,500 MB.
+  root's low: 3,120 to 3,200 MB (the earlier starts dipped 143 MB). Start gate 3,250, stop 3,050, floor 3,000.
+  ends other than 0: 1 chance in 3. I raise my 1 in 4: the tree holds what my reads found the page asks, not every file of 07307998.
+  left: 43; 2 chances in 3 within 41 to 45.
+  right: 38; 2 chances in 3 exactly 38, else 36 to 40.
+If it ends other than 0: no second start. Nothing is called MET. The limit 37, 36 is STATED by the lead, not a rule of the kit.

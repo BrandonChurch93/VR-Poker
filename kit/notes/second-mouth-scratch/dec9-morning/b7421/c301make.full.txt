@@ -1,0 +1,13 @@
+c301_make.sh: c301.gen.mjs fcb838dbb508, 300 lines; lines not as c229.gen.mjs: 2; /tmp/wtJ left in it: 0; node --check: 0
+c301.sh 8511a4ca79e1, 82 lines (c296.sh 81); lines not as c296.sh: 11; bash -n: 0; git checkout left in it: 0
+> D=/tmp/l99; O=$D/c301.$N.full.txt; NP=/home/user/.npm/_logs; G=$D/c301.gen.mjs; LG=$D/page_$N.log; C=bcbbbe7cec31e2bd19432646fd0917d77837c39b
+> PL(){ pgrep -f 'npx-cli|node_modules/.bin/vitest|node_modules/.bin/vite|wt26/node_modules/vitest|ms-playwright/chromium|vite --port|c165_chain|/tmp/don/|c229.gen.mjs|c301.gen.mjs' | wc -l; }
+> echo "c301 (made from c296.sh by c301_make.sh), THE ONE START of B7421 (2) in the thin tree /tmp/t073 of 07307998 (copies; node_modules a link to /tmp/wt26/node_modules), the head handed in ($SH), the page as it stands, my tool 
+> [ -s $G ] && [ "$(sha256sum $G | cut -c1-12)" = "$(cat $D/c301.gen.sha 2>/dev/null)" ] || F="$F; the made tool is not as its sha file says"
+> [ "$(sha256sum /tmp/t073/public/assets/men/donnie-head.film.glb 2>/dev/null | cut -c1-12)" = db9ba1f1825a ] || F="$F; the thin tree film head is not db9ba1f1825a"
+> echo "   the checks: process 0, label unused, the made tool $(cat $D/c301.gen.sha 2>/dev/null), no lay standing, run tree 4afd7ee6 with 0 status lines, my chain 584c93763383, npm's $(wc -l < $D/$N.npmlogs.start.txt) logs as name
+>      if [ $(( $(date +%s) - T0 )) -gt 325 ]; then echo "PAST THE WALL BOUND of 325 s at $(CK)" > $D/$N.wall; KILL; break; fi
+>  cd /tmp/t073
+>  if [ -s /tmp/t073/vite.config.ts ]; then
+>   echo "tree thin-07307998 donnie film $(sha256sum public/assets/men/donnie-head.film.glb | cut -c1-12) rough $(sha256sum public/assets/men/donnie-head.rough.glb | cut -c1-12)" > $LG
+>  echo "the run tree was not touched: no checkout in this start"

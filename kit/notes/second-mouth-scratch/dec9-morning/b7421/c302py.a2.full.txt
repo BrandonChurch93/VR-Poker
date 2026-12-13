@@ -1,0 +1,17 @@
+c302.py make, label a2: 1635 files of the list under . config/ tools/ src/ parts/ sound/ script/ scripts/ public/assets/ public/models/ public/baked/ public/faces/; 145.3 MB by the list. Root free 3495 MB before; floor 3260 MB.
+   .: 13 files, 0.2 MB; in the object store of /tmp/wtJ by git id 13, 0.2 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   config/: 2 files, 0.1 MB; in the object store of /tmp/wtJ by git id 2, 0.1 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   tools/: 430 files, 4.3 MB; in the object store of /tmp/wtJ by git id 430, 4.3 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   src/: 439 files, 9.2 MB; in the object store of /tmp/wtJ by git id 437, 9.1 MB; to read from the remote 2, 0.1 MB; links in the list (not made) 0
+   parts/: 2 files, 0.7 MB; in the object store of /tmp/wtJ by git id 2, 0.7 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   sound/: 3 files, 0.2 MB; in the object store of /tmp/wtJ by git id 3, 0.2 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   script/: 7 files, 0.8 MB; in the object store of /tmp/wtJ by git id 7, 0.8 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   scripts/: 6 files, 0.0 MB; in the object store of /tmp/wtJ by git id 6, 0.0 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   public/assets/: 16 files, 51.1 MB; in the object store of /tmp/wtJ by git id 16, 51.1 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   public/models/: 18 files, 51.8 MB; in the object store of /tmp/wtJ by git id 18, 51.8 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   public/baked/: 41 files, 23.9 MB; in the object store of /tmp/wtJ by git id 41, 23.9 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   public/faces/: 658 files, 3.1 MB; in the object store of /tmp/wtJ by git id 658, 3.1 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   LINK made: /tmp/t073/node_modules -> /tmp/wt26/node_modules (one symbolic link; no file of /tmp/wt26/node_modules written)
+   WRITTEN under /tmp/t073: from the object store 1633 files, 145.2 MB; from the remote 2 files, 0.1 MB; stood already 0; links of the list not made 0; FAILED 0
+   THE TREE NOW: 1635 files, 148.5 MB on disk. Every file written had its git id counted again from its bytes: as listed, or it is under FAILED.
+Root free 3346 MB after. Nothing deleted, nothing overwritten, no checkout, no fetch into a clone.
