@@ -4934,3 +4934,7 @@ RULE for item 293, pushed before the ONE read (B7387 6), no page start:
 ## B7387 6 to 8: the one read; the match does NOT stand (2 of 2,011), the copy not opened; H; one change by paper; memory, 8:04 PM MT Dec 12 (B7387; item 293)
 
 Item 293 in B6356 and B6551 holds it: misses first (my forecast of the match FELL: A's deep red px lie on the side of his face, x 0.0858 to 0.1037, outside item 279's mesh box; (a) NOT READ, (c) NOT ANSWERED by the rule); H on the front cheek (897 px) A 2.8282, G 2.6840, K 4.9339; on A's 2,144 px 3.6808, 3.0516, 6.3214; by paper only against item 280's approved means 2.1762: G nearest at 1.31 times; the one change by paper: Donnie's row of the grade, red times 0.8, the light's file (MODEL: 679 of 2,144 stay); memory: the least comes 12.5 to 21.1 s after ready, not at the still; 2,300 was a forecast, no floor. Record b7387_one_read.reads.json. Nothing MET.
+
+## End of turn, 8:05 PM MT Dec 12 (after the mail on B7387)
+
+By pgrep 0 run; root free 2188 MB; memory available 5119 MB; /dev/shm used 2059 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. Item 293 is the last item; the mail on B7387 is sent; I stop until the lead's ruling. The approved copy deliver/b7255/F3.copy.png was NOT opened in this turn. No page start is granted. Scratch: /dev/shm/s1/b7387 (read.json), /dev/shm/s1/b7372 (stills G a5081891, K 4c7a5019; not committed).
