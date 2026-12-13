@@ -88,3 +88,13 @@ commit under src. No head's file opened or changed (names, blobs and sizes only)
 word from me to another builder or reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Found, not
 mended: the list of PAPER_b7445.md; /tmp/b7419's 18 links. /tmp/b7419 and the stills stay as kept. Nothing
 called MET on scratch. Nothing named, placed, offered or laid.
+
+## 6. Added at 10:57 PM MT: three numbers of mine set right (the old lines left)
+
+- Section 4, first line: /tmp/b7419 has 26 names at its top now, not 25: 18 links and 8 of its own (src, tools,
+  config, out, and 4 single files). b7419's print of the copy said 25; the folder "out" is the one more. When
+  and by what it came: NOT READ.
+- Section 3: the lines opened by hand on the pair are 58, not 62 (6, 12, 17, 21 and 2); 63 with five lines of
+  my own drawer.
+- Section 4: "b7449: 3 files, 17 MB, under 1 s" was not timed by any print. The time to hash 734 files is a
+  forecast, not a measure: 5 s, low 1 s, high 30 s.
