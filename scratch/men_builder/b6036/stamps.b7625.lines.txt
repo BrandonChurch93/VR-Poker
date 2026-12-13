@@ -1,0 +1,53 @@
+# stamps.b7625.lines.txt: lines of /dev/shm/men_builder-b6106/b7272/stamps.b7625.txt (8,255 lines, on my disk), cut to the stack and the added words
+## Donnie, count 68 (tick 38,936), every line NS
+stack.Donnie.1 pot table | mv undefined undefined first undefined since undefined action undefined cut undefined alone undefined
+stack.Donnie.5 pot table | mv undefined undefined first undefined since undefined action undefined cut undefined alone undefined
+stack.Donnie.8 pot table | mv Vince raise first 38542 since 38544 action raise cut 38656 alone undefined
+stack.Donnie.11 pot table | mv undefined undefined first undefined since undefined action undefined cut undefined alone undefined
+stack.Donnie.13 pot table | mv undefined undefined first undefined since undefined action undefined cut undefined alone undefined
+stack.Donnie.14 pot table | mv undefined undefined first undefined since undefined action undefined cut undefined alone undefined
+stack.Donnie.15 pot table | mv undefined undefined first undefined since undefined action undefined cut undefined alone undefined
+stack.Donnie.18 pot table | mv Donnie bet first 38050 since 38052 action push a bet cut 38148 alone undefined
+stack.Donnie.20 pot table | mv Donnie call first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.21 pot table | mv Donnie call first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.22 pot table | mv Donnie call first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.23 pot table | mv Donnie call first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.30 pile air | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.31 pile air | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.32 pile air | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.33 pile air | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.34 pile air | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.35 pile air | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+stack.Donnie.36 pile air | mv Donnie top_up first 38868 since 38868 action top up cut 38892 alone undefined
+## Vince, count 92 (tick 68,404), every line NS
+stack.Vince.20 pot table | mv Vince ante first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.36 pile air | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.37 pile air | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.38 pile air | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+stack.Vince.39 pile air | mv Vince top_up first 68312 since 68312 action top up cut 68336 alone undefined
+## every stamp of Donnie's seat in the print, by lines
+    133 mv Donnie bet first 38050 since 38052 action push a bet cut 38148
+    432 mv Donnie call first 38868 since 38868 action top up cut 38892
+     96 mv Donnie call first 38868 since 38868 action top up cut null
+      4 mv Donnie call first 38868 since undefined action undefined cut undefined
+    456 mv Donnie top_up first 38868 since 38868 action top up cut 38892
+      8 mv Donnie top_up first 38868 since 38868 action top up cut null
+## every stamp of Vince's seat in Vince's lines NS, by lines
+    124 mv Vince ante first 68312 since 68312 action top up cut 68336
+     24 mv Vince ante first 68312 since 68312 action top up cut null
+      1 mv Vince ante first 68312 since undefined action undefined cut undefined
+    501 mv Vince top_up first 68312 since 68312 action top up cut 68336
+     50 mv Vince top_up first 68312 since 68312 action top up cut null
+## the two state lines
+B7409 D tick 38936 | top up 1 count 68 | call since 38892 | now donnie.action.call.1 step 11 | drawn donnie.action.call.1 step 7 | wrist 0.433, 0.829, -0.039 | mid 0.357, 0.749, 0.040 | H 240.1 | p0 37.3 flat 36.1 near 11.3 nearflat 8.9 wristflat 101.4 | p1 44.1 flat 43.1 near 17.2 nearflat 9.3 wristflat 118.2 | low 1.0 | stacks 19 waiting 3 onway 7
+B7409 V tick 68404 | count 92 | ante since 68336 | now vince.action.push-a-bet.3 step 17 | drawn vince.action.push-a-bet.3 step 17 | wrist -0.475, 0.849, 0.064 | mid -0.376, 0.754, 0.020 | p0 24.4 flat 19.7 near 31.6 nearflat 27.7 wristflat 88.3 | p1 74.5 flat 73.1 near 20.3 nearflat 8.4 wristflat 127.1 | pile stacks 39 waiting 0 onway 4 | not pile 1
+## the runner
+before root 1717 MB, memory 6877 MB; start 04:37:59
+exit 0; end 04:38:52; 52.842 s; lowest root 1703 MB, memory 6360 MB; after root 1718 MB, memory 6879 MB
+     ✓ rough, seed 1987, to tick 68,460: a read  47928ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  11:38:00
+   Duration  50.97s (transform 2.22s, setup 0ms, import 2.83s, tests 47.93s, environment 0ms)
+
