@@ -1,0 +1,18 @@
+B7752 3 (i) TO (iv): READS, CHECKS AND TOOLS, EACH NAMED BEFORE IT IS
+MADE. The second table. No start, no fetch, no picture, no line typed
+under src, config or tests. Files with KEY in the name are left out.
+
+ROUND 1, named at 11:27:08 AM MT, before any of it is made
+ 1a. my own tools, whole: /tmp/b7747night.py and /tmp/b7747seek.py
+     (to see what each takes as rule and as reading, for (i), (iv)).
+ 1b. my own papers, for the guard: a search of
+     /home/user/prints/b7740.paper.txt for the lines that hold
+     "72", "126", "ranking" or "house" (line numbers alone), then
+     those lines read by number.
+ 1c. BY FILE at bad9bef0, by git show and sed, for (ii), (iii), (iv):
+     src/scenes/table/money.ts l.200 to 276;
+     src/scenes/table/things.ts l.160 to 175, l.390 to 416, l.440 to
+     452, l.595 to 604;
+     src/scenes/table/cards.ts l.130 to 160, l.179 to 228.
+     tests/table.potfree.test.ts l.40 to 66, l.160 to 188.
+ Nothing else is read in this round.
