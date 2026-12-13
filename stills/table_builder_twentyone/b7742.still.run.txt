@@ -1,0 +1,7 @@
+ALL START 10:56:36 AM
+TREE bad9bef0d00b440633fa4e9b9d23d6988ac245a7 at 10:56:36 AM, changes 0
+takes on bad9bef0: EXIT 0; END 10:56:45 AM, 8 s by the wall; available at the least 6723 MB, now 7158 MB (the available column)
+page of 1 on bad9bef0: EXIT 0; END 10:57:15 AM, 30 s by the wall; available at the least 5436 MB, now 7196 MB (the available column
+ALL END 10:57:17 AM, 41 s by the wall for all, last exit 0
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 10:57:17 AM, changes 0, zz 0, running 0
+ALL DONE

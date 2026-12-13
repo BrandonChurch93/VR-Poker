@@ -223,3 +223,26 @@ ROUND 5a and 5b as made, and 5d named, at 10:56:31 AM MT
      does not parse the start is not made and I say so.
  5e. THE START, alone, once: bash /tmp/b7742still.sh >
      /home/user/prints/b7742.still.run.txt 2>&1
+
+ROUND 5d and 5e as made, written at 10:57:50 AM MT
+ 5d made: the three parsed. 5e THE ONE START made, 10:56:36 to
+ 10:57:17 AM MT, 41 s of the bound 214 s, run exit 0; before it
+ 7,163 MB in the available column, 7,729 MB free on /.
+ F1 STOOD: takes EXIT 0 in 8 s, page EXIT 0 in 30 s, all 41 s.
+ F2 STOOD: available at the least 5,436 MB (the available
+    column, read each second).
+ F7 STOOD by the run's print: home 7a5b884d, changes 0, zz 0,
+    running 0. Headset: UNKNOWN on every s here.
+ F3 to F6: not yet read.
+ROUND 6, named at 10:57:50 AM MT, not yet made (no start)
+ 6a. my own raws of the start read: b7742.takes.bad9bef0.raw.txt
+     and b7742.page.bad9bef0.raw.txt (headers, END lines and the
+     STACK and TAKE rows by count; lines cut to 300 letters).
+ 6b. my own tools read whole: /tmp/b7734hide.py and
+     /tmp/b7734hide2.py (for the FELT rule and the bounds L, R).
+ 6c. the three tools of 5c written, parsed, each run once:
+     python3 /tmp/b7742pairs.py > b7742.pairs.raw.txt
+     python3 /tmp/b7742hide.py > b7742.hide.raw.txt
+     python3 /tmp/b7742cut.py > b7742.cut.raw.txt
+ 6d. my own look at the sheet and the plain pot cut (the read
+     tool on the two local pictures), STATED, said in the paper.
