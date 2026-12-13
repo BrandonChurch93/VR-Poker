@@ -53,7 +53,8 @@ export const wornAs = (name: string): { as: "WORN"; world: MaterialName } | { as
   return KEPT.includes(plain) ? { as: "KEPT" } : { as: "NEITHER" };
 };
 /** Donnie's painted rough material: its sheen times `cloth` on cloth and `skin` on skin, told by the corner's stored colour. */
-export const PAINTED_SHEEN = { skin: 1, cloth: 1 } as const;
+const sheenAsk = (globalThis as { donnieSheen?: { skin?: number; cloth?: number } }).donnieSheen;
+export const PAINTED_SHEEN = { skin: sheenAsk?.skin ?? 1, cloth: sheenAsk?.cloth ?? 1 };
 const sheenBySkin = (m: THREE.Material): void => {
   if (plainName(m.name) !== "donnie_painted" || m.userData.sheenBySkin) return;
   m.userData.sheenBySkin = true;
