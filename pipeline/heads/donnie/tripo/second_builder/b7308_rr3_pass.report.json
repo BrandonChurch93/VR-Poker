@@ -1,0 +1,51 @@
+{
+ "folder": "/dev/shm/rr3",
+ "files": 1463,
+ "MB": 830.3,
+ "dirs": 141,
+ "notFilesNotListed": [],
+ "pictures": {
+  "files": 477,
+  "MB": 551.4
+ },
+ "notPictures": {
+  "files": 986,
+  "MB": 278.8
+ },
+ "byEnding": {
+  ".png": {
+   "files": 477,
+   "MB": 551.4
+  },
+  ".json": {
+   "files": 475,
+   "MB": 202.3
+  },
+  ".glb": {
+   "files": 13,
+   "MB": 68.3
+  },
+  ".log": {
+   "files": 449,
+   "MB": 8.1
+  },
+  ".f32": {
+   "files": 1,
+   "MB": 0.1
+  },
+  ".txt": {
+   "files": 45,
+   "MB": 0.0
+  },
+  ".sh": {
+   "files": 2,
+   "MB": 0.0
+  },
+  ".py": {
+   "files": 1,
+   "MB": 0.0
+  }
+ },
+ "listSha256": "6bba86cd",
+ "copied": null
+}
