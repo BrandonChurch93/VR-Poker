@@ -5973,7 +5973,9 @@ What it shows, and no more:
 - WHEN: as today. The world sends the four on counts 2, 5, 8 and 11 with no steps; his drawn touch is on count 60. Stacks 21 to
   23 are drawn lying in pile 0 for 3, 6 and 9 counts and all four go to the pot with no hand at them. On 0743e0b4 the same four
   are drawn in the air at the point on those counts. FOUND, NOT MENDED; the when needs the hold and the stamp (796aa9b7's kind).
-- RECKONED, not measured: from the spot the four middles are 15.4, 21.5, 27.4 and 33.3 mm. Against 45.89's room for Donnie at
+- RECKONED, not measured: from the spot the four middles are 15.4, 21.5, 27.3 and 33.2 mm (by a small script on the four from lines). Against 45.89's room for Donnie at
   the touch (19.8) the lowest alone is sure within 30 of his nearest pad point; the three above UNKNOWN. Not read on a hand here.
 - The hand against the stack is NOT read (B7500 7). The print carries the bone's distance as the probe always did; I read none of it.
 - c1b279ea is scratch; nothing is named, offered or laid; no bar MET.
+
+Mended in the commit after e96e89fd: two of the four reckoned numbers (27.3 and 33.2, not 27.4 and 33.3).
