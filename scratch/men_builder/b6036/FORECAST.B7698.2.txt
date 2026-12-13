@@ -1,0 +1,18 @@
+FORECAST.B7698.2, the men's builder, 9:12 AM MT, Dec 13. Pushed and read back before the ONE start of B7698 4.
+MISS said first, of my mail of 7:59 AM: it named 272 lines B7694 H, counts 0 to 135 for each man. My kept copies of Donnie's things end at tick 38,992, count 124. I do not widen the keeping. So Donnie's H lines are counts 0 to 124: 125 lines; Vince's 136; 261 in all, 11 fewer than named. Donnie's counts 125 to 135: NOT READ.
+Read before this line beyond FORECAST.B7698.1 K1, said: lines 145 to 147 and 160 to 166 of my own words file (what read gives back); run.sh's first 17 lines (my own runner).
+Made: out/work/men/b6036/zz_men.b7694.test.ts.txt, 1,092 lines = b7691's 936 + one block of 156 after l.901 (python3 once); esbuild parse from stdin exit 0. No line of the 936 changed. The block puts the bones back as it found them.
+THE START: cp of it to tests/zz_men.b7694.test.ts (throwaway, removed at once), run.sh 90 wide.b7694.txt npx vitest run tests/zz_men.b7694.test.ts. Prints only; seed 1987; rough; scratch de06a74e; my mix. One process, no retry.
+Gates: pgrep 0; root at or over 1,640 MB; memory at or over 6,300 MB before it (now root 1,715, memory 6,846). Stop under 1,600 MB of either. Bound 90 s.
+EVERY line beyond b7691's 10,506, which stay as they were (but the file's name on 2 lines and the start clock on 1):
+- B7694 A, 48 lines: man, S5 or S5h, count 12 to 23, pose; with no shift: pad points inside as it stands and raised by its own need (at rest, on its way, waiting); the least flat shift in whole mm to 200; the directions (of 16, degrees from +x toward +z) clear at it; the need there.
+- B7694 AE, 2 lines: per man, for S5 and S5h: a letter; per pose 0 to 5 its counts, the one least shift that clears every count it is drawn on, its direction, its rise, its wrist as mixed; the five wrist ways with them laid on; the largest. G every way at or under 58.0; H over 58.0, none over 60; J over 60 or no shift to 200 clears.
+- B7694 H, 261 lines: man, count, the hand held on posed step 0: his stacks by kind and number; pad points inside one at rest from before, a top up's at rest, on its way, waiting, a payment's; the least flat way to a top up's stack on the felt or at rest, with its id.
+- B7694 HE, 2 lines: per man a letter (G no count with a point inside; J any), the counts and most points by kind, the least flat way and its count.
+- If the block throws: one line "N | NOT READ" in place of the lines after it.
+FORECAST:
+- Exit 0; 1 row green; 0 red. 55 to 72 s. Lowest memory 6,230 to 6,420 MB; lowest root 1,701 MB. Print 10,819 lines, 3.68 to 3.76 MB.
+- Control: with no shift the cells equal B7691 F's on counts 12 to 23: Vince raised, on its way 6, 12, 1, 9 on counts 18, 19, 22, 23 (S5) and 25, 1, 9 on 18, 22, 23 (S5h), 0 elsewhere; Donnie raised 0 everywhere, and Donnie's five ways for S5 equal B7684's 51.7, 46.4, 44.8, 34.9, 28.5.
+- Page A: Vince's least shift by count 0 mm where the control reads 0, and 2 to 140 mm on the counts it does not; one shift a pose 10 to 140 mm on poses 4 and 5 (S5) and pose 5 (S5h). My mail said 60 to 140; today's lean is lower, 15 to 90, because few points are inside when raised. Letters for Vince: J 50 in 100, H 10, G 40. Donnie 0 mm, G for both.
+- Page B: Vince J (60 in 100), a first count inside between 19 and 45; if G, least flat way under 40 mm. Donnie G or J UNKNOWN (50 in 100); to count 23 no point inside a top up's stack.
+WORSE SIDE, stops and is mailed first: a red; exit other than 0; ended by the bound; a line N; the control not equal; memory under 1,600.
