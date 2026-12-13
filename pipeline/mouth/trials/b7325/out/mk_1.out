@@ -1,0 +1,5 @@
+== mk_1, 6:47 PM; the maker at cfa6452fe
+the source fdraw_b7311.mjs: 134 lines, sha256 917242a00824a1e1; kept as they stand 120 lines; the head new, 3 lines; the PARTS line new; the tail new, 14 lines
+written: /home/user/workspace/VR-Poker/pipeline/mouth/trials/b7325/pdraw_b7325.mjs, 138 lines, sha256 5120912a7cec9167
+the source chain_b7311.sh: sha256 eb6c7363221c1288; 8 clauses changed; written: /home/user/workspace/VR-Poker/pipeline/mouth/trials/b7325/chain_b7325.sh, sha256 dfffaf2452b8a491
+exit 0
