@@ -55,3 +55,44 @@ ROUND 3, named at 11:15:21 AM MT, not yet made (no start)
  3c. a search in cards.ts and things.ts for groundAt and
      restAt (name and line number alone), then 30 lines at
      most about the making of the one that gives a height.
+
+ROUND 3 as made, written at 11:17:59 AM MT
+ 3a made: cards.ts l.170 to 300. pathAt l.179 to 228: the end
+ height is restY(to) + pile, pile = pileAt(list, t, to) read
+ from the world EACH TICK (l.197 to 203, l.227).
+ 3b made: things.ts l.385 to 435, 596 to 612, 660 to 676, 1160
+ to 1176. footprintHolds l.393 to 414. l.600: a thing on a path
+ counts under a place only if standsYet says so.
+ 3c made: groundAt things.ts l.180; pileAt things.ts l.446;
+ none in cards.ts.
+ROUND 4, named at 11:17:59 AM MT, not yet made (no start)
+ 4a. at bad9bef0 things.ts l.436 to 480 (pileAt), and a search
+     for standsYet (line numbers alone), then 12 lines at most
+     about its making.
+ 4b. /tmp/b7747seek.py (no start), parsed, run once:
+     python3 /tmp/b7747seek.py > b7747.seek.raw.txt
+     On my take of the form at 14900 alone. For each pot stack
+     B, at the count it sought its place (its mvFirst; with no
+     mvFirst, its pathT0 less 3 for each stack of its seat
+     whose pathT0 runs 3 by 3 before it): the heap as his
+     l.229 to 236 build it, in the take's list order: a pot
+     stack sent before B lies (level from its height) if its
+     path had ended, else is on its way (at its to-place, with
+     the level l.235 gives it from the heap built so far). Then
+     his l.238, 239 for the place B took. Printed: for my 3
+     pairs each number; for the 34: how many were placed with
+     pot stacks on their way; how many on-way levels were read
+     lower than, equal to, higher than the level the stack came
+     to lie at; how many places his l.239 calls crossing; each
+     stack's place index k against its n; sending order
+     against landing order; rolls in the pot.
+     FORECASTS: R1 in each of the 3 pairs the earlier stack
+     was on its way when the later sought its place. R2 in
+     each of the 3 his l.239 as written says NOT crossing for
+     the place the later took (it came through free, not
+     through the fall-back of l.261 to 264). R3 in each of the
+     3 the earlier's level as l.235 reads it is lower than
+     the level it came to lie at. R4 20 or more of the 34 were
+     placed with one or more pot stacks on their way. R5 34 of
+     34 lie at a heap place of seed 1987, bound 93.50; no roll
+     in the pot.
