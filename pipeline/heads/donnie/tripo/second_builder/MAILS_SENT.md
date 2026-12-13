@@ -2044,3 +2044,14 @@ Guard: no reach of 1.0 on my paper: as it stands 0.05 (l.890); 1.0 is the seat v
 (iii) MEASURED: no shipped light moves the patch without the cheek's count. By file one gated term: Donnie's felt light, lights.ts 1504; reach UNKNOWN.
 (iv) Level held; the count ran under at the clip's edge.
 By pgrep nothing runs. I stop until ruled.
+
+## Mail on B7619, words committed before sending, 4:22 AM MT Dec 13 (149 words by wc -w); these replace the words above, which lacked "No bar MET." and were NOT sent
+
+B7619 answered, 4:22 AM MT, Dec 13. Root free 2116 MB. Paper 8f3f7965f; item 320 82a010c7f. Zero starts.
+MISSES FIRST: one forecast line of four FELL; my moved-edge check failed its rule, unused; one read ran T and F beyond its named line; now.lamp NOT READ.
+Guard: no reach of 1.0 on my paper: as it stands 0.05 (l.890); 1.0 is the seat value. No band for the patch is laid as a bar in any ruling I hold.
+(i) Served text: 15 characters agree by file; proof needs a start.
+(ii) Cheek 466, 828 MEASURED; 0.15 reckoned 683 to 719, NOT CALLED.
+(iii) MEASURED: no shipped light moves the patch without the cheek's count. By file one gated term: Donnie's felt light, lights.ts 1504; reach UNKNOWN.
+(iv) Level held; the count ran under at the clip's edge.
+No bar MET. By pgrep nothing runs. I stop until ruled.
