@@ -1,0 +1,15 @@
+b7407.words.txt, the second mouth's builder, words before the reads of B7407 (3). Clock read 9:29:02 PM MT Dec 12 (TZ=America/Boise date); memory free 7175 MB, root 3503 MB.
+
+WHAT IS ASKED (B7407 (3)): ONE item by file, zero starts, nothing run: (i) the forecast for a start of the scratch check in a tree of 07307998, pushed: its seconds, memory's low, how the tree of 07307998 is made in /tmp and its size in MB against my floor of 3,000 MB, the left count I expect, and for each outcome one line on what it would tell; (ii) two lines on what db9ba1f1 holds that m1 does not.
+NOT GRANTED: the start itself, a draw, a make, a tree made, a head mend, a src line, a delete, a reader. None is done.
+
+WHAT I KNOW BEFORE THE READ, MEASURED 9:28 PM:
+- My run tree /tmp/wtJ is a git worktree of my clone at 4afd7ee6e6d6 (Dec 7), 1,213 MB by du -sm, its node_modules a link to /tmp/wt26's. c282.sh lays a film and my scratch check into it for a start and takes them off after.
+- 07307998 is not in my clone (git cat-file: no object). A worktree of it would need a fetch of that line into my clone, which I do not do. So a tree of it in /tmp comes by gh api alone.
+
+WHAT I READ NOW, by file, zero starts: c275.sh (pushed, unchanged) with label k14, mode list, on 07307998: the folders src, src/world, tests and public/assets/men, each entry with its git id and bytes; beside it git ls-tree of my run tree's HEAD for the same folders (my own tree's list, nothing checked out). It tells which folders and files of the page's road are the same in the two trees, so that the size of what would have to be made anew and the count I expect can be forecast from the files and not guessed.
+
+FORECAST of this read, before it: src/world differs in some files (lights.ts or materials.ts among them, as the joined line moved on since Dec 7); tests differs; the film head public/assets/men/donnie-head.film.glb is db9ba1f1's blob 402b8286 on 07307998 and another blob in my run tree.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+The limit 37 and 36 is the lead's STATED one, not a rule of the kit. It names no value and calls nothing MET.
