@@ -6665,3 +6665,5 @@ words. 107 refs here; 48 descend from 0743e0b4. None of the other builders' bran
 - NOT READ: any branch I do not hold here (the men's builder's later papers, Sal's scene's, the hands').
 
 NOT DONE: seed 3; C3; T1's line; the 14 test files; a test of record; a build; film.
+Mended in the commit after f902097a (45.106, handsteps.ts, by a second read of git log): fe5aba7b is on stamp0743 32281fc9
+alone; stampalone0743's commit in the file is 741d931e itself (+2 -2); stampfirst 08915488's is 3370f4c6 (+2 -2). All mine.
