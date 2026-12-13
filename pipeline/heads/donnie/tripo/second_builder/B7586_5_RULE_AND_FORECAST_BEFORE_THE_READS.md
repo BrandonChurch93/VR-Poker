@@ -18,3 +18,10 @@ many lie in each place gate's box by the fit's x, y, z. Forecast: lower
 lid shade 100 to 226; lip knee 0 to 120; forehead knee, brow band and
 mouth box 0. Each FALLS outside. Second rank: the fit's frame against
 the shader's is not proven.
+
+Read 3 (b7586.driver.py), a reckoning for the start I would name, from
+kept stills A, N and G: the bounce times 1, 2, 4, as shipped and grey.
+Forecast: at times 1 it gives back the drawn PATCH (3.6954 and 3.0635)
+to 0.01; falls outside. The PATCH's H falls as the bounce rises, in both
+colours; falls if it does not. PATCH's H before tone in A: 2.5721 by
+item 299, to 0.01; falls outside.
