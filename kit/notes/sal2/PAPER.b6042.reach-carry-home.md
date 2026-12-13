@@ -7080,6 +7080,66 @@ SLIPS AND FALLEN FORECASTS FIRST
   cap has let go and the look aims lower than that. All of it is the faces'. Not opened for writing; nothing sent to him.
 - The second copy of the same lines: face.ts:381, 436-442.
 
+## 102. B7300 (4), (5), (6): what stands between a6f3a7a2 and an offer; the change in plain words; a strip's cost (6:19 PM MT, Dec 12, 2026; by paper, nothing started)
+
+MEASURED by git ls-tree and git grep on a6f3a7a2, the BROWSER_TESTS list of its vite.config.ts, and the rows of my last
+whole read (prints/b6681/rows.txt, read on ff957454). Lists: prints/b7260/b7300.direct-readers.txt, b7300.not-run.txt.
+
+SAID FIRST: the "106 files" of sections 53 and 90 counts two helper files (tests/scene.sal.head-form.helpers.ts,
+tests/world.sal.bodymask.helpers.ts). The test files named tests/scene.sal.* and tests/world.sal.* on a6f3a7a2 are 104
+(85 unit, 19 browser), as section 93 has it.
+
+(4) THE CHECKS, RUN AND NOT RUN ON a6f3a7a2
+| check | of record | RUN on a6f3a7a2 | NOT RUN |
+|---|---|---|---|
+| npx tsc --noEmit | 1 | exit 0 | 0 |
+| my rule before a commit is named: every tests/scene.sal.* and tests/world.sal.* | 104 (85 unit, 19 browser) | 3, each exit 0: scene.sal.laugh-stop-headstep 4 passed, scene.sal.joined 14, scene.sal.head-slice 25 | 101 (82 unit, 19 browser) |
+| files that name man.ts, laughover.ts or laughs.ts (git grep -l "sal/built/man|men/laughover|men/laughs") | 71 (69 unit, 2 browser): 49 of the 104 and 22 others | 11, each exit 0: the 3 above and men.laughover 9, men.laughstop-headstep 1, faces.sal-laugh-pitch-ease 2, men.rowact 2, men.actlaugh 2, men.laughsaid 12, men.breathrow 1, men.laughbuild 30 | 60: 46 of the 104 (44 unit; scene.sal.collar.browser, world.sal.bodymask) and 14 others |
+| the build (npm run build: node tools/build.mjs) | 1 | no | 1 |
+The 14 others NOT RUN: faces.card-eye-convergence, faces.eased-step, faces.laugh, livesound.listread, men, men.headdrawn,
+men.headturn, men.laughbeats, men.laughbeats-draw, men.lookhold, men.salglassbetween, men.salholdstands, shop.drawnhead,
+table.twonights (faces.eased-step and men.headturn stand in NIGHT_TESTS). Files that reach man.ts through another
+module without naming it: NOT COUNTED.
+ALSO BETWEEN IT AND AN OFFER, not runs:
+- No row of record holds the ease. My rule is a row first, seen failing, then the mend: the three reads were scratch
+  files, in no commit. A row (red on 0743e0b4, green on a6f3a7a2) is not written; it waits for the lead's word.
+- The look by eye (B7300 (6)): no picture kept.
+- The joined line's top is 07307998 (STATED by the lead, B7277 (7)); a6f3a7a2 stands over 0743e0b4. Whether man.ts
+  differs between the two: NOT READ.
+- Forecast for the 101: seven were red on ff957454 and on its base alike in my last whole reads (sections 62 and 66; STATED by
+  that paper, NOT READ on 0743e0b4 this session): scene.sal.idle-sipcut, scene.sal.lip-rim,
+  scene.sal.rough-lid-dots-and-crease, scene.sal.b2701-iris-lower-arc.browser, scene.sal.lid-rim.browser,
+  scene.sal.lower-lip-step.browser, world.sal.bodymask. A red file is run once more with 0743e0b4's man.ts laid in
+  the working tree and put back, and said "red on both" or "red by the change".
+COST OF ONE START for what is not run (one process, a file at a time, each file's own limits as they are):
+- the 101 files: 4,681 s by the same files' rows of the last whole read (unit 2,742 s, browser 1,939 s);
+- the red files once more: RECKONED 300 to 600 s;
+- the 14 others: seconds UNKNOWN (never run by me); the build: seconds UNKNOWN.
+- RECKONED in all 5,500 to 7,500 s (1 h 32 min to 2 h 5 min). Bound: 2,400 s a file as in the form of record; 10,800 s
+  the start. Root: 2,116 MB now; the last whole read took 28 MB at its lowest (1,714 to 1,686).
+- A lesser start, if the lead wants it: the 60 direct readers and the build alone: the 46 are 2,389 s by the same rows;
+  the 14 and the build UNKNOWN.
+
+(5) THE CHANGE IN PLAIN WORDS (for a status)
+a6f3a7a2 changes one file, src/scenes/sal/built/man.ts, 11 lines in and 1 out: a switch for the tests (laughEase,
+lines 271-272) and the rule itself (lines 2617-2625). BEFORE: when the game's next action cut one of Sal's laughs while
+the laugh's row was still sounding, the laugh's turns of the trunk and head were laid over the new action at full size
+on the very step of the cut; on night.later 9 at tick 92380 that threw the head up 15.11 degrees in one drawn step.
+NOW: on such a cut the laid-over laugh starts at almost nothing and grows by a smooth curve over ten drawn steps (0.02,
+0.09, 0.20, 0.34, 0.50, 0.66, 0.80, 0.91, 0.98, 1.00 of its size; whole 36 ticks, 0.6 s, after the cut): -4.97 degrees
+at that tick. A laugh that is not cut, or that the row's own beats stop, is laid as before. WHAT IT GIVES UP: for the
+first half second after a cut the body shows less of the laugh than the sound has; where the laugh's row ends within a
+few steps of the cut (the one case read: 2 steps) almost none of the laugh's end is drawn on the body. It does not
+touch the clip's own beats (11.9 degrees in a step), the row night.first 7 at tick 55272, or the faces' cap.
+
+(6) THE STRIP: no pictures kept (B7297 (4)). ONE start for a strip of both ways, RECKONED 180 to 330 s, bound 600 s:
+two rough pages of the game one after the other, never two at once (?mode=capture, preset night.later, seed 9, 1280x960,
+from the seat; the page reads the list itself, STATED by src/sound/testing/listread.ts lines 3-7), the first with
+0743e0b4's man.ts laid in the working tree and put back, the second a6f3a7a2; on each, first read Sal's action and cut
+at tick 92380 (not there: no strip, said so), then 11 stills, ticks 92388 to 92428; the strip cut by python at drawn
+size, as it stood above, with the change below. From: a still about 4.6 s (33 in 153.9 s, B7126), rough ready 6.3 s;
+the page's pace over 92,388 ticks UNKNOWN (Node: 22.9 s). Film is not in that sum.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
