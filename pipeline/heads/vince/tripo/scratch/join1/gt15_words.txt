@@ -1,0 +1,30 @@
+gt15_words.txt -- a DATED NOTE on the helper texel11_appr.sh, and the words, forecast and bound of the ONE run granted by the lead's
+B7426 (5)(a). Written after 10:06 PM MT, Dec 12 (clock read 10:06:13 PM), before the new helper's file exists. The film file,
+9,989,532 B (spare 10,468 B), is not concerned. No start of the page, no make.
+
+THE NOTE (the old helper is not written again; it lies as pushed and in /dev/shm/texel11 and is called by no tool from now on):
+ texel11_appr.sh reads the approved pictures from /tmp/vh/game/references/approved (its line 6, G=/tmp/vh/game; its line 11, cp).
+ gt14_f2src.print.txt (74550610) reads that path for F2 as a tracked file, nothing changed, of a linked worktree of the clone, and as
+ one of the two old copies my f2_note1.txt (23a6680e) names. By the letter the lead's B7256 (4) ("No tool reads from them after
+ that") was broken on each start that called the helper since texel 11 (the lead's B7426 (2); the count of those starts NOT READ).
+ This note lies in join1's folder and not in the old helper's own folder: my push goes into join1 alone.
+ FROM NOW (the lead's B7426 (1), way (ii)): the new helper gt15_appr.sh takes each picture as the BLOB of the clone's own commit
+ (git rev-parse HEAD of /home/user/workspace/VR-Poker at the making), by "git cat-file blob <commit>:references/approved/<name>",
+ written under /dev/shm. It opens no file inside references/approved of the clone or of any checkout, and nothing under /tmp/vh/game.
+ The manifest's line comes the same way (git show <commit>:references/approved/MANIFEST.sha256). At each making it prints the copy's
+ bytes and sha256 beside the manifest's line and STOPS, deleting what it made, if they differ or the manifest has no line for the
+ name. The copies are deleted at the end. No wrapper is changed now; a wrapper is changed when it is next used, as a new file under a
+ new name. /tmp/vh/game and the two old copies stay where they are.
+ Its three calls: begin (every name of the export's config/showcase.json, and the one link /tmp/vh/tip/references/approved, as the
+ old helper had it), end (the link and the copies deleted, what is left counted), one "<name>" (one picture copied, printed, deleted;
+ no link, nothing under /tmp).
+
+THE ONE RUN: timeout 15 bash /dev/shm/join1/gt15_appr.sh one "VR Poker - R4 F2 - 2400x1792.png"   (cwd = the clone; no python)
+ BOUND 15 s. No run with root or memory under 1,640 MB.
+ FORECAST:
+  H1 the copy is 5,576,583 B (git cat-file -s read that size at 10:06 PM).
+  H2 the copy's sha256 is the manifest's line for the name, 3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5 (copied by a command from
+     gt14_f2src.print.txt, not typed).
+  H3 after the run: 0 files left under the helper's folder in /dev/shm, the folder gone, and 0 lines of git status in the clone.
+  H4 exit 0 in under 5 s.
+ NOT said by this run: anything of gt13_sheet_f2's copy (its own sha256 at its making stays UNKNOWN), anything of a look.
