@@ -6956,3 +6956,7 @@ Not granted: a start; any change of strength, reach, top, bounce or fill in a fi
 Nothing named, offered or laid. No bar MET.
 Mail by 6:06 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7654 4: on paper alone, no start, 5:37 AM MT Dec 13 (B7654; item 326)
+
+Paper B7654_4_ONE_SHORT_PAPER.md at 403f54565 (45 lines). No start. The picture is not dark at the patch; the grade doubles both boxes alike; the gap is between the boxes. A start is NAMED, not granted: Q1 then Q2 (b7654_env.sh).

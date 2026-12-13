@@ -18512,3 +18512,35 @@ The rest of the patch's shares: his top 2.1%, his man-fill
 1.6%; 0.2% not named. A read; nothing is chosen, offered or
 laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7654 4: what beside the lights; why the cheek clips first; three ways, written 5:37 AM MT Dec 13: item 326
+Item 326 (B7654 4): WHAT BESIDE THE LIGHTS; WHY THE CHEEK
+CLIPS FIRST; THREE WAYS; A START NAMED. Paper
+B7654_4_ONE_SHORT_PAPER.md (45 lines; first pushed at 46 at
+7df012d23, my miss, then cut); texts b7654_env.sh; print
+b7654_patterns.print.json. No start.
+MISSES, first: the paper was pushed at 46 lines before I
+counted; (i)'s numbers are prints I held and had not laid
+beside the lights; NOT KNOWN: whether P3 was drawn through
+this page's tone, roughness or sheen changed, which direct
+light the reach's gain is, the patch's up-facing share.
+MEASURED on held prints: the head's colour picture is NOT dark
+at the patch (level 0.3418 against the cheek's 0.3622) and is
+RED (2.56, 2.63 against P3's drawn 1.79 to 1.82); the grade
+off (still K) gives PATCH 0.0637, CHEEK 0.2775: the grade
+doubles both boxes alike; the patch's faces turn from the seat
+(front share 0.17; cheek 0.63); at P3's cheek level (T5) the
+cheek's H is 1.26 times P3's. RECKONED: graded red is over
+white (1.23, 1.36); the tone's gain (red 1.13, others 0.93)
+clips red first.
+WHY: the cheek stands at P3's level (0.99) with his top at
+half while the patch stands at 0.38; the gap is between the
+boxes (drawn 0.24 to 0.44; P3 0.89).
+THREE WAYS, none a mend: reach up with top down; the bounce's
+ground colour; the head's shape at the patch. NAMED, not
+asked: Q1 reach 0.5 with top at half, Q2 that with bounce
+times 2 (RECKONED Q2 PATCH 0.307, CHEEK floor 230).
+The last 0.3 of the patch's shares is mostly rounding
+(unrounded they make 99.9). Nothing is chosen, offered or
+laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
