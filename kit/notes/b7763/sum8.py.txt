@@ -1,0 +1,221 @@
+# B7726 5: a sum of my own over numbers read from files (money.ts potPlace/freePotPlace, things.ts footprintHolds/outlinesCross,
+# kinds.ts stack/ranking_card/house_card, layout.ts potDiscRadius/REST_CLEAR_M, core/random.ts valueAt). No engine, no vitest.
+# ONE FILL of the pot, the stacks taken to land in the order they are sent. Not the night's order.
+import math,sys
+M=0xffffffff
+def imul(a,b): return (a*b)&M
+def valueAt(seed,*at):
+    h=(seed&M)^0x9e3779b9
+    for v in at:
+        h=imul(h^(v&M),0x85ebca6b); h^=h>>13; h=imul(h,0xc2b2ae35); h^=h>>16
+    h=imul(h^(h>>15),0x2c1b3c6d); h^=h>>12
+    return h/4294967296
+SX,SZ=0.134,0.063
+DISC=0.125
+def place(seed,n):
+    a=n*2.399963+valueAt(seed,n,11)*0.6
+    r=min(DISC-SZ/2,0.018*math.sqrt(n))
+    yaw=valueAt(seed,n,12)*math.pi*2
+    yaw=math.atan2(math.sin(yaw),math.cos(yaw))
+    return (math.cos(a)*r,math.sin(a)*r,yaw)
+def corners(x,z,yaw,sx=SX,sz=SZ):
+    c,s=math.cos(yaw),math.sin(yaw)
+    return [(x+lx*c+lz*s, z-lx*s+lz*c) for lx,lz in ((sx/2,sz/2),(-sx/2,sz/2),(-sx/2,-sz/2),(sx/2,-sz/2))]
+def holds(g,x,z):
+    dx,dz=x-g[0],z-g[1]; c,s=math.cos(g[2]),math.sin(g[2])
+    return abs(dx*c-dz*s)<=SX/2 and abs(dx*s+dz*c)<=SZ/2
+def sat(A,B):
+    for P in (A,B):
+        for i in range(len(P)):
+            ex,ez=P[(i+1)%len(P)][0]-P[i][0],P[(i+1)%len(P)][1]-P[i][1]
+            nx,nz=-ez,ex
+            a=[p[0]*nx+p[1]*nz for p in A]; b=[p[0]*nx+p[1]*nz for p in B]
+            if max(a)<min(b) or max(b)<min(a): return False
+    return True
+def segd(p,a,b):
+    vx,vz=b[0]-a[0],b[1]-a[1]; t=((p[0]-a[0])*vx+(p[1]-a[1])*vz)/(vx*vx+vz*vz); t=max(0,min(1,t))
+    return math.hypot(p[0]-a[0]-t*vx,p[1]-a[1]-t*vz)
+def gap(A,B):
+    if sat(A,B): return 0.0
+    d=1e9
+    for P,Q in ((A,B),(B,A)):
+        for p in P:
+            for i in range(len(Q)): d=min(d,segd(p,Q[i],Q[(i+1)%len(Q)]))
+    return d
+def clip(A,B):  # area of A cut by convex B (Sutherland-Hodgman)
+    out=A[:]
+    cx=sum(p[0] for p in B)/len(B); cz=sum(p[1] for p in B)/len(B)
+    for i in range(len(B)):
+        a,b=B[i],B[(i+1)%len(B)]
+        def side(p): return (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
+        sg=1 if side((cx,cz))>=0 else -1
+        inp,out=out,[]
+        for j in range(len(inp)):
+            p,q=inp[j],inp[(j+1)%len(inp)]; sp,sq=sg*side(p),sg*side(q)
+            if sp>=0: out.append(p)
+            if (sp>=0)!=(sq>=0):
+                t=sp/(sp-sq); out.append((p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])))
+        if not out: return 0.0
+    return abs(sum(out[i][0]*out[(i+1)%len(out)][1]-out[(i+1)%len(out)][0]*out[i][1] for i in range(len(out))))/2
+RANK=corners(0,0.161,math.pi/2,0.105,0.1454); HOUSE=corners(0.005,0.286,0,0.19,0.125)
+def offcards(o): return gap(o,RANK)>=0.003 and gap(o,HOUSE)>=0.003
+def fill(seed,N,rule):
+    laid=[]; held=set(); skipped=0; none=0
+    for m in range(N):
+        pick=None
+        for k in range(m,m+97):
+            if k in held: continue
+            g=place(seed,k); o=corners(*g)
+            if not offcards(o): continue
+            if rule=="H2":
+                lv=1+max([L for (q,qo,L,_) in laid if holds(q,g[0],g[1])],default=0)
+                if any(L>=lv and sat(o,qo) for (q,qo,L,_) in laid): continue
+            pick=k; break
+        if pick is None: none+=1; pick=next(k for k in range(m,m+97) if k not in held)
+        if pick!=m: skipped+=1
+        held.add(pick); g=place(seed,pick); o=corners(*g)
+        if rule=="H": lv=1+max([L for (q,qo,L,_) in laid if sat(o,qo)],default=0)
+        else: lv=1+max([L for (q,qo,L,_) in laid if holds(q,g[0],g[1])],default=0)
+        laid.append((g,o,lv,pick))
+    return laid,skipped,none
+def report(seed,N,rule):
+    laid,skipped,none=fill(seed,N,rule)
+    L=[x[2] for x in laid]; lev=sorted(set(L))
+    most=max(L.count(v) for v in lev)
+    pairs=sum(1 for i in range(N) for j in range(i) if laid[i][2]==laid[j][2] and sat(laid[i][1],laid[j][1]))
+    above=[x for x in laid if x[2]>1]; nohold=0; noany=0; ov=[]
+    for g,o,lv,_ in above:
+        under=[(q,qo) for (q,qo,l2,_) in laid if l2==lv-1]
+        if not any(holds(q,g[0],g[1]) for q,qo in under):
+            nohold+=1
+            ov.append(sum(clip(o,qo) for q,qo in under)/(SX*SZ))
+            if not any(holds(q,g[0],g[1]) for (q,qo,l2,_) in laid if l2<lv): noany+=1
+    ov.sort()
+    print(f"seed {seed} N {N} rule {rule}: levels {len(lev)} top {max(L)*6} mm over felt, middle {737+max(L)*6} mm; most at one level {most}; at level 1: {L.count(1)}; pairs at one level crossing {pairs}; places not the m-th {skipped}; none free {none}; highest place index {max(x[3] for x in laid)}")
+    if rule=="H" or rule=="old": print(f"   above level 1: {len(above)}; no stack one level under holds the middle: {nohold}; of those middle over no lower pot stack at all: {noany}; share of the lander's face over stacks one level under (sum, may count twice): least {ov[0]*100 if ov else 0:.1f}% median {ov[len(ov)//2]*100 if ov else 0:.1f}% most {ov[-1]*100 if ov else 0:.1f}%")
+
+# B7737 3 (ii), (iii): the form (rule "H2") with the pot's bound as it is and grown by 20 and 40 mm; what the heap hides from the player's eye.
+EYE=(0.0,0.46,0.898)  # over the felt: config/showcase.json l.624 to 626, layout.ts l.71
+def inside(o,x,z):
+    s=None
+    for i in range(4):
+        a,b=o[i],o[(i+1)%4]; c=(b[0]-a[0])*(z-a[1])-(b[1]-a[1])*(x-a[0])
+        if abs(c)<1e-15: continue
+        if s is None: s=c>0
+        elif (c>0)!=s: return False
+    return True
+def hidden(laid,xf,zf,yf=0.0):
+    for i in range(1,400):
+        s=i/400; x=EYE[0]+s*(xf-EYE[0]); z=EYE[2]+s*(zf-EYE[2]); y=EYE[1]+s*(yf-EYE[1])
+        if abs(x)>0.3 or abs(z)>0.3: continue
+        for (g,o,lv,_) in laid:
+            if lv*0.006>=y and inside(o,x,z): return True
+    return False
+def see(tag,seed,rule):
+    laid,sk,none=fill(seed,34,rule); L=[x[2] for x in laid]
+    far=[zf/1000 for zf in range(-100,-860,-5) if hidden(laid,0.0,zf/1000)]
+    deck=hidden(laid,-0.027,-0.367)
+    print(f"{tag} seed {seed} rule {rule} bound {DISC*1000:.0f} mm: levels {len(set(L))}, top {max(L)*6} mm, most at a level {max(L.count(v) for v in set(L))}, highest place {max(x[3] for x in laid)}, none free {none}; on the line x 0 the felt is hidden from z {max(far) if far else 0:.3f} to z {min(far) if far else 0:.3f} ({len(far)*5} mm of it); the deck's middle on the felt hidden: {deck}")
+
+# B7746 4 (i), (ii): the form AS TYPED on bad9bef0 (money.ts freePotPlace), by sum: the 15 pieces of tests/table.potfree's push,
+# all sent on one tick (each on its way when the next is sent), the heap's levels given in the world's LIST order (l.229 to l.236),
+# his stack in the ring (notTheHeaps, 3 mm), the two cards, the fall-back (l.260 to l.265). potPlace reads config.seed 1987.
+SEED=1987
+SENT=[("Donnie",i) for i in (14,12,13,10,11)]+[("Vince",i) for i in (14,12,13,10,11)]+[("Sal",i) for i in (14,12,13,10,11)]
+ORDER={"Donnie":0,"You":1,"Vince":2,"Sal":3}
+def listkey(s): return (ORDER[s[0]],s[1])
+def run(his=None,taken=False,form=True,levels="list",n0=None,tries=96,fallnot=False,today2=False,tell=None):
+    # his: (x,z,yaw) of the player's stack in the ring, or None
+    nots=[corners(*his)] if his else []
+    sentAt={}  # piece -> (place k, g, outline)
+    out=[]
+    n0=(1 if (his and taken) else 0) if n0 is None else n0
+    for j,pc in enumerate(SENT):
+        n=n0+j
+        heap=[]  # (g, outline, lv)
+        def levelAt(x,z): return 1+max([lv for (g,o,lv) in heap if holds(g,x,z)],default=0)
+        members=[("You",-1)] if (his and taken) else []
+        members+=list(sentAt.keys())
+        members.sort(key=listkey if levels=="list" else ((lambda s: (-1,0,0) if s[0]=="You" else (SENT.index(s)%5,ORDER[s[0]],s[1])) if levels=="end" else (lambda s: (-1 if s[0]=="You" else SENT.index(s)))))
+        for m in members:
+            if m[0]=="You": heap.append((his,corners(*his),1))
+            else:
+                k,g,o=sentAt[m]; heap.append((g,o,levelAt(g[0],g[1])))
+        heldk={sentAt[m][0] for m in sentAt}
+        def free(k,form=form):
+            g=place(SEED,k); o=corners(*g)
+            if form:
+                lv=levelAt(g[0],g[1])
+                if any(l2>=lv and gap(o,ho)<=0 for (hg,ho,l2) in heap): return False
+            if any(gap(o,x)<0.003 for x in nots): return False
+            return offcards(o)
+        pick=None; fell=False
+        for k in range(n,n+tries+1):
+            if k not in heldk and free(k): pick=k; break
+        if tell is not None and j==tell:
+            c=dict(held=0,cards=0,his=0,level=0,level_only=0)
+            for k in range(n,n+tries+1):
+                g=place(SEED,k); o=corners(*g); lv=levelAt(g[0],g[1])
+                a=k in heldk; b=not offcards(o); h=any(gap(o,x)<0.003 for x in nots); l=any(l2>=lv and gap(o,ho)<=0 for (hg,ho,l2) in heap)
+                c['held']+=a; c['cards']+=b; c['his']+=h; c['level']+=l; c['level_only']+=(l and not a and not b and not h)
+            print(f"   piece {j}, places {n} to {n+tries}: held {c['held']}, nearer than 3 mm to a card {c['cards']}, nearer than 3 mm to his stack {c['his']}, crossing a heap stack at its level or higher {c['level']} (that alone {c['level_only']}); heap levels {[lv for (_,_,lv) in heap]}")
+        if pick is None and today2:
+            for k in range(n,n+tries+1):
+                if k not in heldk and free(k,False): pick=k; fell="today"; break
+        if pick is None:
+            fell=True
+            for k in range(n,n+tries+1):
+                g=place(SEED,k); o=corners(*g)
+                if k in heldk or not offcards(o): continue
+                if fallnot and any(gap(o,x)<0.003 for x in nots): continue
+                pick=k; break
+            if pick is None: pick=n
+        g=place(SEED,pick); sentAt[pc]=(pick,g,corners(*g))
+        out.append((pc,pick,fell,(gap(corners(*g),nots[0])*1000 if nots else None),n))
+    return out
+def lie(out,his=None):
+    lain=[(his,corners(*his),1)] if his else []
+    for (pc,pick,fell,gp,n) in sorted(out,key=lambda o:(SENT.index(o[0])%5,ORDER[o[0][0]],o[0][1])):
+        g=place(SEED,pick); o=corners(*g)
+        lain.append((g,o,1+max([lv for (q,qo,lv) in lain if holds(q,g[0],g[1])],default=0)))
+    L=[x[2] for x in lain[(1 if his else 0):]]
+    pairs=sum(1 for i in range(len(lain)) for j in range(i) if lain[i][2]==lain[j][2] and sat(lain[i][1],lain[j][1]))
+    return f"levels {max(L)}, {max(L)*6} mm, pairs crossing at one level {pairs}"
+# B7760, after 5: the levels read TRUE AGAINST THE PIECE BEING PLACED. For each place asked, the heap's stacks and the piece itself are
+# levelled in the order they END (assumed: the n-th of each man, then the list; every fly the same count of ticks), and the place is free
+# only where no two of them at one level cross. Not typed; a sum.
+def akey(s): return (SENT.index(s)%5,ORDER[s[0]],s[1])
+def run2(his=None,taken=False,tries=96):
+    nots=[corners(*his)] if his else []
+    sentAt={}; out=[]; n0=1 if (his and taken) else 0
+    for j,pc in enumerate(SENT):
+        n=n0+j; heldk={sentAt[m][0] for m in sentAt}; pick=None; fell=False
+        for k in range(n,n+tries+1):
+            if k in heldk: continue
+            g=place(SEED,k); o=corners(*g)
+            if any(gap(o,x)<0.003 for x in nots) or not offcards(o): continue
+            lain=[(his,corners(*his),1)] if (his and taken) else []
+            for m in sorted(list(sentAt.keys())+[pc],key=akey):
+                mg,mo=(g,o) if m==pc else (sentAt[m][1],sentAt[m][2])
+                lain.append((mg,mo,1+max([lv for (q,qo,lv) in lain if holds(q,mg[0],mg[1])],default=0)))
+            if any(lain[a][2]==lain[b][2] and gap(lain[a][1],lain[b][1])<=0 for a in range(len(lain)) for b in range(a)): continue
+            pick=k; break
+        if pick is None:
+            fell=True
+            for k in range(n,n+tries+1):
+                g=place(SEED,k)
+                if k not in heldk and offcards(corners(*g)): pick=k; break
+        g=place(SEED,pick); sentAt[pc]=(pick,g,corners(*g))
+        out.append((pc,pick,fell,(gap(corners(*g),nots[0])*1000 if nots else None),n))
+    return out
+# B7763 3 (iii): the fourth row of l.180 (his stack at (0.11, 0.045), his own) under the reading of sum7: why the 97 run out, and what more places give.
+at=(0.11,0.045,0.0)
+for tries in (96,200,400,800):
+    o=run2(his=at,tries=tries)
+    print(f"tries {tries}: by the fall-back {[i for i,x in enumerate(o) if x[2]] or 'none'}; least gap {min(x[3] for x in o):.1f} mm; highest place {max(x[1] for x in o)}; as they come to lie: {lie(o,at)}")
+o=run2(his=at); print("gaps, mm (96):",", ".join(f"{x[0][0]}.{x[0][1]} {x[3]:.1f}" for x in o))
+# the farthest middle of a place from the heap's own middle, by count of places
+import math as _m
+for K in (97,200,400,800):
+    P=[place(SEED,k) for k in range(K)]
+    print(f"places 0 to {K-1}: farthest middle from (0, 0) {max(_m.hypot(p[0],p[1]) for p in P)*1000:.1f} mm; off the cards {sum(1 for p in P if offcards(corners(*p)))}; 3 mm clear of his stack too {sum(1 for p in P if offcards(corners(*p)) and gap(corners(*p),corners(*at))>=0.003)}")

@@ -1,0 +1,9 @@
+tries 96: by the fall-back [6, 7, 8, 9, 10, 11, 12, 13, 14]; least gap 0.0 mm; highest place 43; as they come to lie: levels 7, 42 mm, pairs crossing at one level 10
+tries 200: by the fall-back [10, 11, 12, 13, 14]; least gap 0.0 mm; highest place 114; as they come to lie: levels 8, 48 mm, pairs crossing at one level 10
+tries 400: by the fall-back none; least gap 3.7 mm; highest place 277; as they come to lie: levels 11, 66 mm, pairs crossing at one level 0
+tries 800: by the fall-back none; least gap 3.7 mm; highest place 277; as they come to lie: levels 11, 66 mm, pairs crossing at one level 0
+gaps, mm (96): Donnie.14 12.6, Donnie.12 11.8, Donnie.13 21.3, Donnie.10 36.7, Donnie.11 3.7, Vince.14 99.3, Vince.12 46.6, Vince.13 0.0, Vince.10 33.0, Vince.11 6.7, Sal.14 30.5, Sal.12 0.0, Sal.13 37.0, Sal.10 13.0, Sal.11 71.3
+places 0 to 96: farthest middle from (0, 0) 93.5 mm; off the cards 72; 3 mm clear of his stack too 51
+places 0 to 199: farthest middle from (0, 0) 93.5 mm; off the cards 141; 3 mm clear of his stack too 100
+places 0 to 399: farthest middle from (0, 0) 93.5 mm; off the cards 274; 3 mm clear of his stack too 200
+places 0 to 799: farthest middle from (0, 0) 93.5 mm; off the cards 551; 3 mm clear of his stack too 404

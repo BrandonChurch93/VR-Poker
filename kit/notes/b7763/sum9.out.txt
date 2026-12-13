@@ -1,0 +1,13 @@
+ROW 1: places: [0, 1, 2, 4, 6, 31, 43, 7, 9, 14, 47, 89, 28, 15, 18] | by the fall-back: none
+  11 of 15 differ from today's; the first is piece 3 (Donnie.10): place 4 for 3, 0.05870226826344990 m apart
+  AS THEY COME TO LIE: levels 8, 48 mm, pairs crossing at one level 0
+his stack at (0.0, 0.09), his own: least gap 6.7 mm; by the fall-back: none; highest place 67; as they come to lie: levels 11, 66 mm, pairs crossing at one level 0
+   gaps, mm: Donnie.14 20.3, Donnie.12 6.7, Donnie.13 44.9, Donnie.10 52.2, Donnie.11 89.1, Vince.14 28.9, Vince.12 81.4, Vince.13 88.1, Vince.10 58.0, Vince.11 50.4, Sal.14 17.4, Sal.12 88.7, Sal.13 52.2, Sal.10 54.8, Sal.11 68.2
+his stack at (0.0, 0.09) taken: least gap 6.7 mm; by the fall-back: none; highest place 67; as they come to lie: levels 11, 66 mm, pairs crossing at one level 0
+   gaps, mm: Donnie.14 20.3, Donnie.12 6.7, Donnie.13 44.9, Donnie.10 52.2, Donnie.11 89.1, Vince.14 28.9, Vince.12 81.4, Vince.13 88.1, Vince.10 58.0, Vince.11 50.4, Sal.14 17.4, Sal.12 88.7, Sal.13 52.2, Sal.10 54.8, Sal.11 68.2
+his stack at (0.11, 0.045), his own: least gap 0.0 mm; by the fall-back: [6, 10]; highest place 52; as they come to lie: levels 9, 54 mm, pairs crossing at one level 3
+   gaps, mm: Donnie.14 12.6, Donnie.12 11.8, Donnie.13 21.3, Donnie.10 36.7, Donnie.11 3.7, Vince.14 99.3, Vince.12 46.6, Vince.13 33.0, Vince.10 6.7, Vince.11 30.5, Sal.14 0.0, Sal.12 25.0, Sal.13 37.0, Sal.10 39.8, Sal.11 71.3
+his stack at (0.11, 0.045) taken: least gap 3.7 mm; by the fall-back: none; highest place 62; as they come to lie: levels 10, 60 mm, pairs crossing at one level 0
+   gaps, mm: Donnie.14 11.8, Donnie.12 21.3, Donnie.13 36.7, Donnie.10 3.7, Donnie.11 33.0, Vince.14 80.7, Vince.12 46.6, Vince.13 30.5, Vince.10 37.0, Vince.11 71.3, Sal.14 25.0, Sal.12 35.4, Sal.13 58.5, Sal.10 13.0, Sal.11 59.4
+the fourth row, tries 200: by the fall-back [10]; least gap 3.7 mm; highest place 114; as they come to lie: levels 11, 66 mm, pairs crossing at one level 1
+the fourth row, tries 400: by the fall-back none; least gap 3.7 mm; highest place 277; as they come to lie: levels 11, 66 mm, pairs crossing at one level 0
