@@ -2067,3 +2067,5 @@ Guard: the lead's hashes and counts match; 466 and 828 are 0.05 and 0.20.
 (ii) Three lines in the paper; 0.15 RECKONED, NOT CALLED.
 (iii) Forecast: two launches, strengths 0.00 and 1.40; 232 to 240 s; least memory 2,150 to 2,330 MB.
 No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 4:42 AM MT Dec 13, high priority, delivered; the words above, 134 by wc -w.

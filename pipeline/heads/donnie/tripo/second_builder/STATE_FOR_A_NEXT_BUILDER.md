@@ -6647,3 +6647,28 @@ the patch's level; over half of the PATCH px read R at or under 0.015
 ## B7626 5: the paper as it went, 4:41 AM MT Dec 13 (B7626; item 321)
 
 Paper B7626_5_ONE_SHORT_PAPER.md at 1480b312f; read b7626_one_read.reads.json; tool b7626.driver.py. Zero starts. No start and no read stands granted now.
+
+## End of turn, 4:42 AM MT Dec 13 (B7626 answered; mail delivered)
+
+By pgrep 0 run. Root free 2113 MB; memory available 5065 MB; /dev/shm used
+2117 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+NO start and NO read stands granted. Zero starts were made on B7626.
+Paper B7626_5_ONE_SHORT_PAPER.md at 1480b312f; item 321 at 50e41942e;
+mail words at 22a1724aa (134, first draft passed the gate). Read's
+record b7626_one_read.reads.json; tool b7626.driver.py.
+What stands read: Donnie's felt light (lights.ts 1504; strength 0.14
+at 160; gate 163, 164) is at most 10 percent of the patch's level as
+it stands (RECKONED from A, T, F, H, N); its shadow gate stands open
+on the patch and shut on all 466 clipped cheek px; its colour is the
+bounce's (#ffe6c2). A start of two launches (strength served at 0.00,
+then 1.40) is FORECAST in the paper, NOT granted, its tool lines NOT
+written; the regular expression for it is found once on the file:
+donnie:\s*\{\s*grade:\s*\[1\.92,\s*2\.48,\s*2\.28\],\s*roughMin:\s*0\.91,\s*feltStrength:\s*0\.14\b
+Nothing is chosen, offered or laid.
+Misses not in the mail (they are in the paper): the patch's own
+normals NOT READ; one listing ran long; the px numbers rest on my
+tone's model and plain adding; the print-back lines are not written.
+Misses in no paper: the paper's first draft held two slips set right
+before its commit (a forecast band that left out A's own 3.6954; a
+loose phrase for where the 0.94 comes from); blame was read on nine
+lines of the row (157 to 165), not all thirteen.
