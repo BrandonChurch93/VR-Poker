@@ -6925,3 +6925,56 @@ Written at 3:02:36 AM MT (clock read by the command that wrote this line).
   ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28527 ZZ_TO=28790 NO_COLOR=1 timeout 65 npx vitest run tests/zz_holdread.test.ts
   Script: kit/notes/b7597/run.sh.txt. Seconds: forecast 44, low 37, high 52, bound 65. Floors read before the start: / 1,640 MB,
   memory 5,000 MB; under either, no start. No retry, no second start.
+
+## 45.113 B7597 3 and 5: the print on d8ea58d1 against the forecast; one ground of mine taken back; the next read for the wrist
+
+Written at 3:05:47 AM MT (clock read by the command that wrote this line). / free 1901 MB, memory available 7362 MB (MEASURED).
+THE START (MEASURED): commit d8ea58d1954d18f86c5b3f5d714d0c3cc4a5cd51, 1 change (the probe, untracked, the same as pushed at 2d3ecf01).
+Floors read once before it: / 1,918 MB, memory 7,363 MB. ONE process, alone. START 3:02:46 AM, END 3:03:30 AM, exit 0,
+43.90 s (forecast 44, low 37, high 52, bound 65). 1 test passed of 1. No retry, no second start. The probe taken out after; tree clean.
+Print: kit/notes/b7597/c.d8ea58d1.s3.Vince.txt, against kit/notes/b7574/c.c3d3f898.s3.Vince.txt. Counts from tick 28,623.
+A read on scratch: no bar MET, nothing named.
+
+| part | forecast | print | held or fallen |
+| 1 | 435 ZZW lines the same; falls at one that differs | 433 the same, 2 differ: "ZZW SEATED after 1.2 s" (was 1.4) and "ZZW END tick 28790 after 40.0 s" (was 40.3) | FALLEN BY ITS LETTER. The 2 lines are the probe's own seconds; the 433 lines of the world, his action and hand_R are the same. MY SLIP in the forecast: I counted the two lines of seconds among the 435. |
+| 2 | drawn on counts 2 to 25 "as-the-world", -397.6 743.0 28.4, 0.0 off | 24 of 24 lines so (ZZD 28625 to 28648) | HELD |
+| 3 | drawn lines differ on counts 2 to 26 only, 25 of 168 | 25 differ: 28,625 to 28,649; 143 the same | HELD |
+| 4 | steps "none" on counts 2 to 25, 24 of 168 differ | 24 differ: 28,625 to 28,648, each "part as-the-world steps none" | HELD |
+| 5 | "hidden true", "alone true": 0 lines | 0 and 0 | HELD |
+| 6 | hand_R 72.7 on 28,652, 28,656, 28,660; 22.4 on 28,649; largest 72.7 | the same (54.2 on 28,648; 22.4 on 28,649; 72.7 on counts 29, 33, 37; largest 72.7) | HELD. Over the 60: the wrist stays FOUND, NOT MENDED. |
+| 7 | most off the world 0.0 on counts 0 to 36; 99.0 in the ride; 180.7 after the let go | 0.0 on 37 of 37 lines; 99.0 at count 85; 180.7 at count 95 | HELD |
+Beside the parts: stands on counts 0, 1; as-the-world 2 to 25; stands 26 to 36; rides 37 to 85; goes 86; landed 100; as-the-world
+123. The stack is not drawn going alone to the middle and back on this print. The stack still shows on his pile from count 0 with
+no hand at it (wrist to its top 289.0 mm on count 0): that part of the hold is as it was.
+
+### ONE GROUND OF 45.111 TAKEN BACK (my misread; found on this print)
+45.111 said: "on counts 2 to 25 the stack carries the top up's stamp", so its kind is not a push kind and reach.ts l.1101 answers null.
+WRONG. The print's line 28,625: "stack.Vince.20 ante nth 0 of 1 first 28623 since 28624 known 28624 by top up". The stamp's KIND
+is "ante" on every line; what is the top up's is its ACTION and its since (28,624). "ante" is in PUSH_KINDS (reach.ts l.58).
+So by file:
+- reach.ts l.1101 does NOT answer null for it by kind. The namer goes on and answers null at l.1115 where it holds no late steps
+  for the action that began on 28,624. By the print it named none (part 2: 24 of 24). By file alone that was NOT ruled out; my
+  8 in 10 of 45.110 was the honest state, and "RULED OUT by file" in 45.111 and in my mail of 2:57:39 AM is taken back.
+- reach.ts l.718 does NOT shut this stack out of the wrist's way by kind. l.724 does, on one tick: on 28,648 (the ante's first
+  tick) the stamp's since is 28,624, a number, not 28,648, so the stack is not this action's; from 28,649 (since 28,648) it is.
+  "The wrist's way takes no top up's stack" (B7597 2, 5, from my line) does not stand as I wrote it.
+
+### 5: the next ONE read for the wrist's cause, by file (not granted; cause UNKNOWN until read)
+What the files say (reach.ts, read only):
+- l.1065, l.1066: the giver's touch is the action's since + (the clip's touch step + late) x 4 ticks. The print: touch 28,660 =
+  28,648 + 12, and the clip's touch step is 3 (pushsteps.ts l.12). So late was 0.
+- l.689 to l.700 (and the words at l.37): late is reckoned from the way "from the wrist of the home pose to the wrist at the first
+  touch" and 35 mm more, at 60 mm a step. Late 0 says that way was 205 mm or less.
+- The print: the ante cut the top up after 24 ticks; on 28,647 the wrist was at -721.8 883.3 -43.1 and went 292.6 mm to where it
+  was at the touch. 292.6 + 35 at 60 a step is 6 steps; it had 3 clip steps and the two ticks 28,648, 28,649.
+WHAT I HOLD, 7 in 10, NOT READ: the way is measured from the home pose, and on this play the hand does not begin the ante at home
+(the top up was cut under it), so the steps are too few for the way it has. UNKNOWN: where the home wrist is; I have not printed it.
+THE ONE READ: the same command on the same commit (d8ea58d1 or c3d3f898; the wrist's lines are the same on both), ONE process,
+with the probe printing three things more, once: the reach's `homeWrist` for Vince (reach.ts l.1187), `lateOf` of his clip
+push-a-bet.2 with the stamp's top (its late and its wayM, l.1128), and the wrist on 28,647. Forecast 44 s, low 37, high 52, bound 65.
+- HOLDS if late is 0, wayM is 205 mm or less, and the wrist on 28,647 lies 80 mm or more from the home wrist.
+- FALLS if the wrist on 28,647 is within 20 mm of the home wrist (then the cause is not the start's place), or late is not 0.
+The probe would be changed (three prints more); that is a new probe and is said as such. It touches no line under src.
+
+NOT DONE: any second start; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1.
+The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED, cause UNKNOWN. No bar MET.
