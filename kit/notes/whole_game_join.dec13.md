@@ -1,0 +1,9 @@
+# Whole-game join: notes from Dec 13 (goes on from kit/notes/whole_game_join.md)
+
+Why a second file. MEASURED: `kit/notes/whole_game_join.md` is 1,542,707 bytes (7,641 lines, `wc -l`, 1 file); each notes commit wrote the whole file again as a new object and root fell about 1 MB per commit (1,722 MB at the lay, 1,710 MB now). From here the hold notes go in this small file, so root is spared (W1). The first file is left as it is; nothing in it is changed.
+
+State at the start of this file (MEASURED): JOINED TOP agent/whole-game-upper = 07307998cb2eca1b0b812caa47e09c7a6c1c002a; the unread line agent/whole-game-upper-unread-2 = the same; laid 5:42 to 5:43 PM Dec 12 on B7258. Plan of record for the next line (B7221): 72216020e0bc411bb94adf5055831f0e3708d7e1, then de06a74eb0de3a74bcb5018bb782707dc51cdf6b, then ff16c96a485b0334fda4c5d30cebbd7f64983f07 last and only after its owner carries it onto the joined top and names his gate; none is an offer; each waits for the lead's word. I hold.
+
+### Hold: the third reader's 12:48 AM line (clock read 12:48:41 AM MT Dec 13; root free 1,710 MB)
+- STATED by the third reader (LOW, his clock 12:48:26 AM): turns 33 and 34 on 07307998: headset 8 of 8 each; reload 4 of 5 each, rough green 4.61 and 4.72, film red 62.17 and 61.17; B4561 222.0 and 219.9 s. So far on 07307998, his whole's reading counted in: rough 35 green of 35, film red 35 of 35, headset A and B, B4478, B4561 green 35 of 35. None called MET. His caution kept. The film row is on the list; no red off the list; no answer owed.
+- MEASURED 12:48 AM (`git ls-remote origin` with 5 names, 5 lines): agent/whole-game-upper and the unread line both 07307998; the three scratch tops unmoved (de06a74e, 72216020, ff16c96a). No word from the lead since B7258. Nothing of mine runs. I hold.
