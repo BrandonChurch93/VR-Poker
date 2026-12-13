@@ -1,0 +1,15 @@
+B7747: THE SECOND TABLE'S READS, each named here and pushed before
+it is made. No start, no fetch, no picture, no line typed.
+A MISS OF MINE, first: my mail of 11:03 AM gave 7,188 MB in the
+available column "at 11:03 AM"; that was read at 11:02:59 AM;
+at 11:03:38 AM it was 7,180 MB.
+
+ROUND 1, named at 11:13:19 AM MT, not yet made
+ 1a. BY FILE, his lines: git diff -U12 07307998 bad9bef0 --
+     src/scenes/table/money.ts (bad9bef0 is here already; no
+     fetch).
+ 1b. at bad9bef0 src/scenes/table/money.ts l.150 to 300 (the
+     heap's numbers, freePotPlace whole and the lines after it
+     that call it and set n), lines cut to 230 letters.
+ 1c. at bad9bef0 tests/table.potfree.test.ts l.75 to 100 and
+     l.160 to 195 (the rows carried in B7747 1 (iii)).
