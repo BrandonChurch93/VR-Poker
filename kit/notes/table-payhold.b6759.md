@@ -8063,3 +8063,9 @@ FORECAST BY LINE (as worded in kit/notes/b7737/PAGE.ii-iii.md, not re-worded; li
 - F10 exit 1 (by F1), not 0.
 READS NAMED before they are made (item 1's NOT READ): src/scenes/table/index.ts; and ONE grep of names only, rg -l "man_tops_up" over src and tests, to find the file that sends the top up's event and the payment's; the files it finds are named in a pushed line before any is opened; no head's file is opened. Item 4: my own sum (kit/notes/b7737/sum2.py.txt) and money.ts, layout.ts as already named.
 Nothing named, offered or laid. No bar MET.
+
+## 45.201 (10:55:52 AM MT, Dec 13) the start made; the files of item 1's read named before any is opened
+THE START MADE: /dev/shm/b7741/run.sh, its head line: commit bad9bef0d00b440633fa4e9b9d23d6988ac245a7 changes 0; / free 1885 MB; START 10:55:37 AM; available 7345 MB; processes before 0. It runs; nothing else is started beside it.
+THE GREP MADE (names only, as named in 45.200): rg -l "man_tops_up" src tests finds 14 files: src/game/{referee.ts, transcript.ts, game.ts, events.ts}, src/talk/adapter.ts, src/scenes/sal/puppet/respond.ts, src/scenes/table/index.ts, and 7 files of tests.
+READS NAMED NOW, to be made after this line is pushed, reading only, no line touched: src/game/game.ts, src/game/referee.ts, src/game/events.ts (which sends man_tops_up and the payment's event, and in what order on one count); src/scenes/table/index.ts (how the events of one count reach l.108 and l.121). Not opened: src/talk, src/scenes/sal, src/hands, src/shop, any head's file.
+Nothing named, offered or laid. No bar MET.
