@@ -244,9 +244,9 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
     for (const other of lows) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
     return true;
   };
-  const free = (place: { at: Flat; yaw: number }): boolean => {
+  const free = (place: { at: Flat; yaw: number }, level = true): boolean => {
     const outline = outlineAt(place);
-    if (crossesAtItsLevel(place, outline)) return false;
+    if (level && crossesAtItsLevel(place, outline)) return false;
     for (const other of notTheHeaps) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
     return offTheCards(outline);
   };
@@ -256,6 +256,11 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
   for (let k = n + 1; k <= n + HEAP_TRIES; k++) {
     const place = potPlace(k);
     if (!held(place) && free(place)) return place;
+  }
+  // TRIAL (scratch, B7746 5; not laid): no place is free at its level: the first that is free by the rule before the form.
+  for (let k = n; k <= n + HEAP_TRIES; k++) {
+    const place = k === n ? first : potPlace(k);
+    if (!held(place) && free(place, false)) return place;
   }
   // None is free of what the heap did not lay: the first that no piece holds and that is clear of the two cards.
   for (let k = n; k <= n + HEAP_TRIES; k++) {
