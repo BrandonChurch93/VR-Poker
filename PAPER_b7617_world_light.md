@@ -1,2 +1,4 @@
 COMMANDS TO RUN: git -C /home/user/workspace/VR-Poker log --reverse -S "0.24, 0.04" --format="fuller" -- src/world/lights.ts; git -C /home/user/workspace/VR-Poker rev-list --count HEAD; git -C /dev/shm/work_bfa3d3fa ls-tree -r --name-only 07307998 src/scenes/sal/built/ src/scenes/vince/built/ src/scenes/donnie/built/ src/scenes/men/ src/hands/
 LINES TO READ: src/world/lights.ts:188-235,1200-1240,1595-1690; src/scenes/sal/built/arms.json; src/scenes/vince/built/arms.json; src/scenes/donnie/built/arms.json; tests/world.hand.skin.test.ts:1-60; tests/world.body.skin.test.ts:1-45 (all on 07307998).
+EXTRA COMMANDS TO RUN: git -C /home/user/workspace/VR-Poker log -G "smoothstep\(0\.24" --format="fuller" -- src/world/lights.ts; git -C /home/user/workspace/VR-Poker log -L 1641,1645:src/world/lights.ts -n 5 --no-patch
+EXTRA LINES TO READ: src/scenes/sal/built/places.json; src/scenes/men/drawn.ts:1-80; src/hands/poses.ts:1-120 (all on 07307998).
