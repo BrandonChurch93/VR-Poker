@@ -1644,3 +1644,14 @@ Root 2,196 MB. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 6:55 PM MT Dec 12, high priority, delivered; the two head files by file (item 289): the joined line holds my older head 54b92e77; fca90539 went out NOT TO LAY as 708fd2123; what differs at the seat NOT READ.
+
+## Mail on B7349, words committed before sending, 7:09 PM MT Dec 12 (148 words by wc -w)
+
+B7349, Donnie's head's second builder, 7:09 PM MT Dec 12. Item 290 (3791c07ba). No start.
+MISSES FIRST. (6) is a MODEL from written numbers, no draw; lamp's level, swing, flare, top's shadow NOT READ. One listing ran long.
+(4) STATED, worst first: rough brows 3,913 points; film brows 709; rough ears 659; rough hairline 29; film ears 20; rough lids; row 1. No mouth; B6402 stands. First: by file, fca90539 against 54b92e77, target by target.
+(6) Reach: man-top-donnie, fill, lamp-bounce YES; man-fill-donnie at its cone's edge; lamp, neon, others NO.
+FORECAST: 4 runs, 480 s, root under 20 MB, memory's least 2,300 MB. Fill at 0: falls most, under 700 of 2,144 (its ground colour alone passes the red line); top and bounce: rise; man-fill: within 300.
+Guard: B7349 3 taken.
+Root 2194 MB. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
