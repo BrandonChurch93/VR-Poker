@@ -24,3 +24,35 @@ ROUND 1, named before it is made
  e. kept print b7640.potcast.cea4e0a2.s2.ticks.txt: the rows of
     Donnie.18, Vince.6, Vince.4 on ticks 62,150 to 62,160 and of
     Sal.9, Sal.13 on ticks 52,498 to 52,508, and its first line.
+
+ROUND 1 MADE in part (6:17:27 AM MT): a, b, c, e. d is not yet made.
+ b. the probe takes ZZ_ALL (l.291), ZZ_OUT, ZZ_SEED (l.7),
+    ZZ_SUM (l.300), ZZ_TICKS (l.173).
+ c. THE PARSE: exit 0, 0 lines on its error side. F0 STOOD.
+ e. kept b7640 (cea4e0a2, seed 2): 12 pots, 14,206 lines. Rows:
+    Donnie.18 rests at 821.00 to 62,156 and is at 827.00 from
+    62,157; Vince.6 rests at 821.00 from 62,156; Vince.4 is on
+    its way to 62,158, laid ahead 827.00 to 62,156 and 833.00
+    from 62,157, rests at 833.00 from 62,159.
+    Sal.9 rests at 845.00 to 52,502, is at 842.99 in the air on
+    52,503 and at 839.00 from 52,504; Sal.13 rests at 857.00 on
+    52,502 and 52,503, is at 854.99 and 850.37 in the air on
+    52,504 and 52,505 and at 851.00 from 52,506.
+ The runner /tmp/b7660.sh is /tmp/b7655.sh by sed alone: b7655 to
+ b7660, s1987 to s2, ZZ_SEED=1987 to ZZ_SEED=2, seed 1987 to
+ seed 2. bash -n: 0. The read script is /tmp/b7655.py, not a
+ byte changed; its second print is kept b7640 of cea4e0a2, s2.
+
+ROUND 2, named before it is made: THE READ SCRIPT TRIED on the
+ kept print against itself (a read, not a start), since its G3
+ has not yet been run on a print that holds such a move:
+  python3 /tmp/b7655.py b7640.potcast.cea4e0a2.s2.ticks.txt \
+    b7640.potcast.cea4e0a2.s2.ticks.txt > b7660.try.raw.txt
+ and b7660.try.raw.txt whole; diff /tmp/b7655.sh /tmp/b7660.sh.
+ FORECAST: C1 pots 12, pieces 200, another world place 0.
+  C2 G3 names 3: Sal.9 at 52,503, Sal.13 at 52,504, Donnie.18
+     at 62,157.
+  C3 G4: a T on 200 of 200; the world's last height 197 of 200;
+     the last drawn height 194 of 200; not so: Sal.9, Sal.13,
+     Donnie.18. (My B7640 paper's names stand where they differ.)
+  C4 G5 names the 3 that print4 cut: Donnie.14, Sal.4, Donnie.8.
