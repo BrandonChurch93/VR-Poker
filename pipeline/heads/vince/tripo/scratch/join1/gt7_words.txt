@@ -1,0 +1,48 @@
+gt7_words.txt -- the words, the forecast and the bound of the ONE film start ruled by the lead's B7321 (2) (on my Report 453). Written
+after 6:33 PM MT, Dec 12 (clock read 6:33:38 PM), before any tool of it exists. The film file, 9,989,532 B (spare 10,468 B), is read
+only: the placed file, no copy, no file changed. config/look.json line 60 stays 0.55. Nothing is placed, named, offered or laid.
+
+THE START. ONE film start, three runs one after another, the same pose by its source: the game's own face code, the action laugh, the
+line C6.21, tick 60, preset hand.before-draw, 1280 by 720, the export /tmp/vh/tip my held stills were drawn on, the placed film file
+served by the drawer's --head. In each run ONLY Vince's own top light (world.light.man-top-vince) is named:
+ run 1  its shadow's strength 0.55, as it stands: the control.
+ run 2  its shadow's strength 0.35.
+ run 3  its shadow's strength 0.15.
+Two stills a run, in this order: (1) the view "head", in the place of the mouth's close view: the seat's eye 0,1.25,0.898, aim
+-0.87,1.315,0, angle 26 (a SUM of mine; its framing is UNKNOWN until drawn); (2) the seat: eye 0,1.25,0.898, aim -0.859,1.23,0, angle 70.
+THE SETTING: in the running page alone, after the page is ready and stepped and before any still, before every draw of the scene that
+holds vince_head: that ONE light's own shadow strength (three's light.shadow.intensity) is set to the number of the flag, where it is
+not that number already. No file, no mesh, no material, no cast flag is touched. READ BACK: after each still every light of the scene
+that casts is written with its name, its strength, its shadow's strength and its shadow picture's px to <out>/shade.jsonl; a run
+whose named light does not read the flag's number there ends in an error.
+THE CONTROL DECIDES (B7321 (3)): right after run 1 its seat still is compared with my held still of film as it stands,
+gt4_stills/film_placed/vince_film_seat_laugh_t60.png, 1248767 B, sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4;
+if it is not the same bytes the start ends there, no further run is drawn, and both sha256 are mailed.
+
+THE MEASURES, as before and no new one, from the seat still of each run:
+ (a) px under luma 32 in the opening by the map rule of openwho.py as gt5_px.py holds it (the opening 480 px on film), and by part;
+ (b) the share under luma 32 in my marked film box, columns 604 to 658, rows 366 to 377 (f2b_marks.txt, d907d365; no mark moved).
+ For what the rest of the face loses (B7321 (5)): the px OUTSIDE the opening that differ from the control at the seat and the greatest
+ difference of a channel, as 10,459 and 60 were read at strength 0. The same two numbers for the whole of the head view beside.
+ Whether the head view cuts his head: the points of the head's meshes that fall outside the picture, counted from the still's geo.json.
+ No limit is set by any of these; nothing is called MET, a fault or a cure. No strength is chosen by this start.
+THE SHEET (B7321 (6)), for the lead's eye, no proof, to no reader: one PNG of the six stills at drawn size, the three seat stills in
+one band and the three head stills in the other, each cell named with its strength, the opening of each seat still at eight times
+beside it. No copy of an approved picture is in it.
+
+FORECAST, written before any tool of this start exists (the two middle lines are my reader's, gt6_fore.print.txt 45c05a60: a sum from
+two stills made linear, no measure of film):
+ R1 run 1 (0.55): the seat still byte for byte the held still; so 242 under 32 in the opening and the box 31.7 of 100.
+ R2 run 2 (0.35): 195 under 32 in the opening (held if 175 to 215); the box 24.8 of 100 (held if 20.8 to 28.8).
+ R3 run 3 (0.15): 75 under 32 in the opening (held if 60 to 95); the box 6.8 of 100 (held if 4.8 to 9.8).
+ R4 read back in every still: Vince's top light the flag's number; Sal's and Donnie's 0.55; the lamp 1.
+ R5 ticks, action, line and weights of the three runs as in gt4's run 1; the map of kinds at the seat px for px that of gt4's run 1.
+ R6 each run 150 s or less (forecast 112 s a run, 336 s the start); memory's low 3,000 MB or more; root not more than 20 MB under.
+ The px outside the opening and the head view's framing: NOT forecast.
+
+BOUND. The start 600 s; each run stopped from outside at 190 s. No start with root or memory under 1,640 MB; a run is ended under
+1,600 MB of either. If a run ends by its bound or in an error: stop and mail; no second start. A forecast line that falls is said
+first in the mail, as numbers, with no mend.
+ORDER. This file; then the drawer (strength_draw.mjs: one_draw.mjs with ONE more flag, --vinceShade <number>), the wrapper
+(gt7_draw.sh) and the count tool (gt7_px.py, which also lays the sheet), each pushed before the start; the start alone; prints
+pushed; one end mail, misses first.
