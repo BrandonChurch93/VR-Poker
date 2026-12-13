@@ -1,0 +1,17 @@
+RECKONED from the kept prints of b7476 (d13ae142) and b7497 (the trial); python3 on the two rows.b1.json; no start. mm.
+night 14: the trial's hold less d13ae142's, by age: -1: 0.0; 0: 25.6; 4: 15.5; 8: 1.9; 12: 0.0
+  the kept part on the first tick: 25.6 mm; the angle between what is kept back and the hold's way: age 4 66 deg, age 8 65 deg, age 12 123 deg (0 = it lies straight along the way still to go)
+  the whole kept yaw's reach on the hold by age (the trial's difference over its share): 0: 25.6; 4: 17.7; 8: 2.5; 12: 0.0
+  d13ae142                                 step at age 0, 4, 8, 12:  32.3  74.5  57.5  32.0 ; the sum of the printed steps ages 0 to 14: 203.9
+  the trial                                step at age 0, 4, 8, 12:   7.1  79.0  64.5  31.1 ; the sum of the printed steps ages 0 to 14: 189.3
+  H: yaw kept whole to the touch           step at age 0, 4, 8, 12:   7.1  77.9  65.4  30.8 ; the sum of the printed steps ages 0 to 14: 188.9
+  K: the hold kept, laid on ages 12 to 28  step at age 0, 4, 8, 12:   7.1  74.5  57.5  29.6 ; the sum of the printed steps ages 0 to 14: 176.3
+  straight from the hold at age -1 to the hold at age 14: d13ae142 75.3 mm, the trial 75.3 mm
+night 27: the trial's hold less d13ae142's, by age: -1: 0.0; 0: 25.6; 4: 15.9; 8: 2.0; 12: 0.0
+  the kept part on the first tick: 25.6 mm; the angle between what is kept back and the hold's way: age 4 75 deg, age 8 68 deg, age 12 58 deg (0 = it lies straight along the way still to go)
+  the whole kept yaw's reach on the hold by age (the trial's difference over its share): 0: 25.6; 4: 18.2; 8: 2.7; 12: 0.0
+  d13ae142                                 step at age 0, 4, 8, 12:  32.8  82.4  47.7  15.1 ; the sum of the printed steps ages 0 to 14: 180.3
+  the trial                                step at age 0, 4, 8, 12:   7.7  85.7  54.7  16.2 ; the sum of the printed steps ages 0 to 14: 166.6
+  H: yaw kept whole to the touch           step at age 0, 4, 8, 12:   7.7  84.9  55.7  16.7 ; the sum of the printed steps ages 0 to 14: 167.2
+  K: the hold kept, laid on ages 12 to 28  step at age 0, 4, 8, 12:   7.7  82.4  47.7  18.3 ; the sum of the printed steps ages 0 to 14: 158.4
+  straight from the hold at age -1 to the hold at age 14: d13ae142 83.2 mm, the trial 83.1 mm

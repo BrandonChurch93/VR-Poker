@@ -8434,6 +8434,71 @@ KEPT: /dev/shm/b7497 (f/, man.wayB.ts, WORDS, run18.sh, t.b1.log, rows.b1.json, 
 all before. Nothing deleted. As they stand: 9041125b, 164a8e49, d13ae142 scratch, not offered; B1 NOT MET on the
 record, not reworded, the 30 not moved; nothing called MET.
 
+## 123. B7510 (6): by paper, zero starts: whether any way holds B1's tick under 30 without growing the steps at ages 4 and 8; what ONE start would read of the trial's unread part (11:55 PM MT, Dec 12, 2026)
+
+Zero starts. By file (git show on d13ae142, read only) and by my kept prints (rows.b1.json of b7476 and b7497; d.seed11,
+14, 16, 27 of Dec 11). The reckoning: python3 on the two kept rows.b1.json, print prints/b7510/reckon.b7510.txt. Every
+number of a way below is RECKONED, not MEASURED. No road is chosen; nothing is typed.
+
+MISSES OF MINE, FIRST
+(a) The trial's ease is CUT AT AGE 28 and my forecast and mail did not see it. I wrote "eases out over 8 whole steps
+    (to age 32)". By my kept prints of Dec 11 the action "take the keys" runs 28 ticks on all four nights (29472 to
+    29500; 29700 to 29728; 39824 to 39852; 133896 to 133924). The trial's reader stops with the action. So at age 28
+    the two eighths still kept (0.53 deg of 2.13 on night 14) fall on his chest in one step. NOT READ (the probe
+    printed to age 14); RECKONED from the lines I typed. It is a fault of the trial as typed.
+(b) My mail's "the kept yaw is moved onto the next steps" named the wrong carrier. It is not the trial's ease that
+    lays the 25.6 mm on ages 4 and 8; it is the arm's own blend (below). The numbers stand; the reason is set right.
+
+WHAT THE PRINTS AND THE FILE SHOW
+- The trial's hold less d13ae142's, mm, both nights alike: age -1: 0.0; age 0: 25.6; age 4: 15.5 (14), 15.9 (27);
+  age 8: 1.9, 2.0; age 12: 0.0. From age 12 the hold is in the same place on both trees.
+- By file: keys.ts 116, armWeight = smooth(age / KEYS_BLEND_TICKS), KEYS_BLEND_TICKS = 10: from age 0 to age 10 his
+  right arm goes from the pose's hold (which rides his chest) to the keys' own way, a place in the room. At age 10
+  the chest's yaw no longer moves the hold.
+- So whatever is kept back on his chest on the first tick is given up by the hold within 10 ticks, on the whole
+  steps at ages 4 and 8, by the arm's blend and not by the yaw's ease. The trial's eighths change little: with the
+  yaw kept WHOLE to the touch (way H below) the reckoning reads 77.9 and 65.4 mm (14), 84.9 and 55.7 (27) at ages 4
+  and 8, against the trial's 79.0 and 64.5, 85.7 and 54.7.
+- What is kept back lies 66 and 65 deg (14), 75 and 68 deg (27) off the hold's way at ages 4 and 8: mostly sideways.
+  Straight from age -1 to age 14 the hold goes 75.3 mm (14) and 83.2 (27) on both trees.
+
+(i) THE WAYS ON PAPER, EACH WITH ITS FORECAST
+- EVERY WAY THAT KEEPS HIS CHEST'S YAW BACK (the trial; Way B with a number in the state, if the engine carries one;
+  H, the yaw kept whole to the touch): NONE holds ages 4 and 8. RECKONED for each: B1's tick 7.1 and 7.7 mm; age 4:
+  78 to 79 (14), 85 to 86 (27); age 8: 64.5 to 65.4, 54.7 to 55.7. All grow, as the trial.
+- WAY K, THE HOLD KEPT AND NOT THE CHEST (on paper only; my scratch lines of the keys' part in man.ts on d13ae142
+  alone; no state, no line of the faces): his chest turns on the first tick as it does today; the hold does not
+  ride that turn: the keys' way is laid 25.6 mm aside (by what the look's yaw stepped on the first tick, read from
+  the state as the trial reads it) through age 11, and comes back onto the keys' way over the five whole steps 12 to
+  28, a fifth each. RECKONED: B1's tick 7.1 mm (14), 7.7 (27), low 5, high 10; age 4: 74.5 and 82.4, age 8: 57.5 and
+  47.7, AS THEY STAND, to 0.5 mm; age 12: 29.6 (from 32.0) and 18.3 (from 15.1), each give or take 2; ages 16 to
+  28: each within 5.1 mm of d13ae142's, their sizes NOT READ (no print of mine past age 14). About 1 in 2 that all
+  hold: the wrist's guard and the lift after the hand-over act after the place is set, and I have not reckoned them.
+- WHAT WAY K DOES NOT DO, said plainly: it answers B1's letter (the hold's step) and leaves what B1's red comes from
+  as it is. His chest still turns 2.14 and 2.39 deg and his head 2.99 and 3.09 deg on that tick; the elbow's step
+  there (28.2 and 29.1 mm today) UNKNOWN on K; his hold stands up to 25.6 mm off the keys' planned way for 12 ticks;
+  the 25.6 mm is not gone, it is laid on ages 12 to 28. Rows (c), (h), (i) on K: UNKNOWN.
+- NOT RECKONED: a longer blend (KEYS_BLEND_TICKS over 10). It moves every night's reach, nights 11 and 16 too.
+- So, in one line: of the ways that keep the chest back, NONE; one way on paper keeps the hold itself and by
+  reckoning leaves ages 4 and 8 as they stand, at the cost named.
+
+(ii) WHAT ONE START WOULD READ ON THE TRIAL 9041125b (not asked for; not started)
+- The probe of B7476 with its window widened to ages -4 to 88 (the keys' rest is at 84) and the sound's side left
+  out; nights 11, 14, 16, 27; both sides in the one process (the trial as the tree's man.ts; d13ae142's man.ts as a
+  copy under tests/ with its imports pointed at src, the way of B7458), each a fresh join. 8 reads. A scratch file
+  alone; no test of record changed; no page.
+- It would read: the hold's, the chest's and the head's step on every tick to age 88, both trees side by side; the
+  step at age 28 where the trial's ease is cut (miss (a)); nights 11 and 16, where the kept yaw is 0.00 by print.
+- FORECAST: nights 11 and 16: the trial the same as d13ae142 on every tick to 0.1 mm, B1's tick 6.8 and 9.0 (about
+  4 in 5). Nights 14 and 27: the hold the same from age 12 on to 0.1 mm (about 3 in 4); the chest's turn differs
+  on whole steps to age 28, at age 28 by 0.4 to 0.7 deg on night 14 (about 2 in 3); the same from age 32 on.
+- SECONDS: low 60, high 130, bound 162. The high is NOT over 300 s. Root's least 2,050 MB or over; memory's least
+  4,500 MB or over. If the copy cannot be joined by the probe as B7458's was: the trial alone, 4 reads, low 35,
+  high 70, bound 88, and d13ae142's side past age 14 stays NOT READ.
+
+KEPT: /dev/shm/b7497 (with reckon.b7510.txt) and all before. Nothing deleted. As they stand: 9041125b a reading of the
+second road, scratch, not offered; 164a8e49, d13ae142 scratch; B1 NOT MET; nothing called MET.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8803,3 +8868,5 @@ ADDED with section 120 (B7476): ONE start (33 s of 61, exit 0): B1's tick on its
 ADDED with section 121 (B7488 (6)): zero starts; laugh.1's keys by file: 5 deg or more on drawn steps 2 (16.5), 3 (7.3), 21 (11.3), 25 (10.8); step 7 0.2; step 11 no key. Three laugh clips in the glb and no more. The laugh cut at 18924 began 18876 (kept print), so 18904 and 18920 are steps 7 and 11: laugh.3 alone has keys there. MISSES OF MINE: section 107 held all this since B7344; my "NOT READ" lines of sections 119 and 120 were wrong against it; "not laugh.2 by print" withdrawn (those were head turns under a laid-over laugh), it stands by file. The clip's printed name on that tick and the picker's lines: NOT READ.
 
 ADDED with section 122 (B7497): Way B as one trial on scratch (9041125b over d13ae142, man.ts alone, NO kept number: the puppet holds no rig to write the drawn yaw; my default, less than the grant's letter). ONE start, 37 s of 150, exit 0, 5 passed: B1's tick 32.3 to 7.1 mm (night 14) and 32.8 to 7.7 (27); the steps after grow: age 4 74.5 to 79.0 and 82.4 to 85.7, age 8 57.5 to 64.5 and 47.7 to 54.7 (not forecast). slice-keys green. body-wholestep, the faces' tests, tsc NOT RUN; ages 15 to 32 NOT READ. Not offered; MET not said; B1 NOT MET on the record.
+
+ADDED with section 123 (B7510 (6)): zero starts, paper alone. MISSES OF MINE: the trial's ease is cut at age 28, where the action ends (two eighths, 0.53 deg, fall in one step; NOT READ); and the carrier of the growth at ages 4 and 8 is the arm's own blend (keys.ts 116, 10 ticks), not the yaw's ease. By print the trial's hold is 25.6 mm aside at age 0, 15.5 at 4, 1.9 at 8, 0.0 at 12. (i) Of the ways that keep his chest's yaw back, NONE holds ages 4 and 8 (RECKONED 78 to 79 and 64.5 to 65.4 on night 14). Way K, on paper only, keeps the hold and not the chest: RECKONED B1's tick 7.1 and 7.7, ages 4 and 8 as they stand, the 25.6 mm laid on ages 12 to 28; it answers B1's letter and leaves his chest's and head's step as they are. (ii) ONE start named, not started: 8 reads, low 60, high 130, bound 162.
