@@ -1,0 +1,29 @@
+FILE b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+PUSH seed 2 Donnie's pot at 22653 [hand] | steps in height after the end place: 6 on 2 pieces
+   stack.Donnie.5   at its end place from 22707 | tick 22708 | step -6.000 mm (797.00 to 791.00; last height 785.00) | flat step 0.00 mm | world height 773.00 | path path | where air held - (the tick before: air, -)
+   stack.Donnie.5   at its end place from 22707 | tick 22711 | step -6.000 mm (791.00 to 785.00; last height 785.00) | flat step 0.00 mm | world height 773.00 | path path | where air held - (the tick before: air, -)
+   stack.Donnie.5   at its end place from 22707 | tick 22717 | step +6.000 mm (785.00 to 791.00; last height 785.00) | flat step 0.00 mm | world height 773.00 | path path | where air held - (the tick before: air, -)
+   stack.Donnie.5   at its end place from 22707 | tick 22720 | step -6.000 mm (791.00 to 785.00; last height 785.00) | flat step 0.00 mm | world height 785.00 | path path | where air held - (the tick before: air, -)
+   stack.Vince.5    at its end place from 22705 | tick 22708 | step -6.000 mm (785.00 to 779.00; last height 773.00) | flat step 0.00 mm | world height 773.00 | path path | where air held - (the tick before: air, -)
+   stack.Vince.5    at its end place from 22705 | tick 22711 | step -6.000 mm (779.00 to 773.00; last height 773.00) | flat step 0.00 mm | world height 773.00 | path path | where air held - (the tick before: air, -)
+PUSH seed 2 Donnie's pot at 48545 [hand] | steps in height after the end place: 3 on 3 pieces
+   stack.Donnie.17  at its end place from 48579 | tick 48585 | step +6.000 mm (815.00 to 821.00; last height 821.00) | flat step 0.00 mm | world height 815.00 | path path | where air held - (the tick before: air, -)
+   stack.Donnie.8   at its end place from 48571 | tick 48582 | step -6.000 mm (815.00 to 809.00; last height 809.00) | flat step 0.00 mm | world height 809.00 | path path | where air held - (the tick before: air, -)
+   stack.Vince.14   at its end place from 48575 | tick 48582 | step -6.000 mm (821.00 to 815.00; last height 815.00) | flat step 0.00 mm | world height 809.00 | path path | where air held - (the tick before: air, -)
+PUSH seed 2 Vince's pot at 52447 [hand] | steps in height after the end place: 10 on 6 pieces
+   stack.Donnie.0   at its end place from 52478 | tick 52481 | step +12.000 mm (827.00 to 839.00; last height 839.00) | flat step 0.00 mm | world height 809.00 | path path | where air held - (the tick before: air, -)
+   stack.Donnie.18  at its end place from 52472 | tick 52478 | step +6.000 mm (821.00 to 827.00; last height 827.00) | flat step 0.00 mm | world height 821.00 | path path | where air held - (the tick before: air, -)
+   stack.Sal.13     at its end place from 52489 | tick 52501 | step +6.000 mm (851.00 to 857.00; last height 851.00) | flat step 0.00 mm | world height 851.00 | path path | where air held - (the tick before: air, -)
+   stack.Sal.13     at its end place from 52489 | tick 52504 | step -2.010 mm (857.00 to 854.99; last height 851.00) | flat step 0.00 mm | world height 854.99 | path rest | where air held - (the tick before: table, -)
+   stack.Sal.13     at its end place from 52489 | tick 52505 | step -4.620 mm (854.99 to 850.37; last height 851.00) | flat step 0.00 mm | world height 850.37 | path rest | where air held - (the tick before: air, -)
+   stack.Sal.13     at its end place from 52489 | tick 52506 | step +0.630 mm (850.37 to 851.00; last height 851.00) | flat step 0.00 mm | world height 851.00 | path rest | where table held - (the tick before: air, -)
+   stack.Sal.9      at its end place from 52484 | tick 52503 | step -2.010 mm (845.00 to 842.99; last height 839.00) | flat step 0.00 mm | world height 842.99 | path rest | where air held - (the tick before: table, -)
+   stack.Sal.9      at its end place from 52484 | tick 52504 | step -3.990 mm (842.99 to 839.00; last height 839.00) | flat step 0.00 mm | world height 839.00 | path rest | where table held - (the tick before: air, -)
+   stack.Vince.5    at its end place from 52465 | tick 52478 | step +6.000 mm (815.00 to 821.00; last height 821.00) | flat step 0.00 mm | world height 809.00 | path path | where air held - (the tick before: air, -)
+   stack.You.13     at its end place from 52475 | tick 52481 | step +12.000 mm (821.00 to 833.00; last height 833.00) | flat step 0.00 mm | world height 809.00 | path path | where air held - (the tick before: air, -)
+PUSH seed 2 Donnie's pot at 62095 [hand] | steps in height after the end place: 4 on 3 pieces
+   stack.Donnie.18  at its end place from 62135 | tick 62138 | step -6.000 mm (827.00 to 821.00; last height 827.00) | flat step 0.00 mm | world height 815.00 | path path | where air held - (the tick before: air, -)
+   stack.Donnie.18  at its end place from 62135 | tick 62157 | step +6.000 mm (821.00 to 827.00; last height 827.00) | flat step 0.00 mm | world height 827.00 | path rest | where table held - (the tick before: table, -)
+   stack.Vince.4    at its end place from 62144 | tick 62157 | step +6.000 mm (827.00 to 833.00; last height 833.00) | flat step 0.00 mm | world height 827.00 | path path | where air held - (the tick before: air, -)
+   stack.You.2      at its end place from 62115 | tick 62126 | step -6.000 mm (803.00 to 797.00; last height 797.00) | flat step 0.00 mm | world height 797.00 | path path | where air held - (the tick before: air, -)
+ALL POTS, the sizes and how many: -6.000 mm x 9, -4.620 mm x 1, -3.990 mm x 1, -2.010 mm x 2, +0.630 mm x 1, +6.000 mm x 7, +12.000 mm x 2

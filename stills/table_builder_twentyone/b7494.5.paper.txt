@@ -1,0 +1,83 @@
+B7494 (5): THE 23 STEPS IN HEIGHT AFTER THE END PLACE ON THE
+PROBE'S ROWS OF cea4e0a2, SEED 2. BY FILE, ZERO STARTS
+The table's second builder, 11:31 PM MT, Dec 12, 2026 (clock
+read). MEASURED by me: COMMAND timeout 120 python3
+/tmp/b7494_5.py /home/user/prints/b7474.p3.potcast.cea4e0a2.s2.
+ticks.txt (one path, split), EXIT 0; print b7494.5.raw.txt,
+script b7494_5.py.txt. NOT CAST by the first table. Headset:
+UNKNOWN. No cause claimed. FOUND, NOT MENDED, no bar named.
+
+MY MISS FIRST
+ m1. In B7474 I wrote "16 steps of another size" beside "7
+     steps of +6.000 mm" and let it stand as if they were
+     other rises. 9 of the 16 are steps DOWN of 6.000 mm.
+
+WHAT THE READ CALLS THE END PLACE (its limit)
+ The first tick a piece is drawn at the flat place (x and z)
+ of its last row in the file. A step is a change of drawn
+ height over 0.005 mm from one tick to the next after that.
+ All 23 steps have a flat step of 0.00 mm.
+
+THE SIZES, ALL FOUR POTS (23 steps on 14 pieces of a pot)
+ -6.000 mm x 9   +6.000 mm x 7   +12.000 mm x 2
+ -4.620 x 1   -3.990 x 1   -2.010 x 2   +0.630 x 1
+
+THE ROWS ("end" the tick from which it is at its end place;
+"last" its height on its last row; "world" the world's height
+on the step's row; "col" the row's path column; all mm)
+ Donnie's pot at 22,653
+  piece            end    tick    step    from     to   last
+  stack.Donnie.5  22,707 22,708  -6.000  797.00 791.00 785.00
+  stack.Donnie.5  22,707 22,711  -6.000  791.00 785.00 785.00
+  stack.Donnie.5  22,707 22,717  +6.000  785.00 791.00 785.00
+  stack.Donnie.5  22,707 22,720  -6.000  791.00 785.00 785.00
+  stack.Vince.5   22,705 22,708  -6.000  785.00 779.00 773.00
+  stack.Vince.5   22,705 22,711  -6.000  779.00 773.00 773.00
+  world 773.00 on five, 785.00 on 22,720; col path on all six.
+ Donnie's pot at 48,545
+  stack.Donnie.17 48,579 48,585  +6.000  815.00 821.00 821.00
+  stack.Donnie.8  48,571 48,582  -6.000  815.00 809.00 809.00
+  stack.Vince.14  48,575 48,582  -6.000  821.00 815.00 815.00
+  world 815.00, 809.00, 809.00; col path on all three.
+ Vince's pot at 52,447
+  stack.Donnie.0  52,478 52,481 +12.000  827.00 839.00 839.00
+  stack.Donnie.18 52,472 52,478  +6.000  821.00 827.00 827.00
+  stack.Sal.13    52,489 52,501  +6.000  851.00 857.00 851.00
+  stack.Sal.13    52,489 52,504  -2.010  857.00 854.99 851.00
+  stack.Sal.13    52,489 52,505  -4.620  854.99 850.37 851.00
+  stack.Sal.13    52,489 52,506  +0.630  850.37 851.00 851.00
+  stack.Sal.9     52,484 52,503  -2.010  845.00 842.99 839.00
+  stack.Sal.9     52,484 52,504  -3.990  842.99 839.00 839.00
+  stack.Vince.5   52,465 52,478  +6.000  815.00 821.00 821.00
+  stack.You.13    52,475 52,481 +12.000  821.00 833.00 833.00
+  world 809.00 on Donnie.0, Vince.5 and You.13; 821.00 on
+  Donnie.18; 851.00 on Sal.13 at 52,501. col path on those
+  five. The five steps of Sal.13 from 52,504 and of Sal.9:
+  col rest, and the drawn height is the world's on the row.
+ Donnie's pot at 62,095
+  stack.Donnie.18 62,135 62,138  -6.000  827.00 821.00 827.00
+  stack.Donnie.18 62,135 62,157  +6.000  821.00 827.00 827.00
+  stack.Vince.4   62,144 62,157  +6.000  827.00 833.00 833.00
+  stack.You.2     62,115 62,126  -6.000  803.00 797.00 797.00
+  world 815.00, 827.00, 827.00, 797.00; col path but
+  Donnie.18 at 62,157: col rest, drawn height the world's.
+
+COUNTED FROM THE ROWS ABOVE
+ - The 7 steps of +6.000 mm: stack.Donnie.5 (22,717),
+   stack.Donnie.17 (48,585), stack.Donnie.18 (52,478),
+   stack.Sal.13 (52,501), stack.Vince.5 (52,478),
+   stack.Donnie.18 (62,157), stack.Vince.4 (62,157).
+ - 6 of the 23 rows read "rest" in the path column (5 of the
+   small sizes and 1 of +6.000); on each the drawn height is
+   the world's height of that row. 17 read "path".
+ - The 9 steps of -6.000 mm are on 6 pieces, each first drawn
+   at its end place ABOVE its last height or put above it by
+   a step up: Donnie.5 and Vince.5 (12 mm above), Donnie.8,
+   Vince.14, You.2 (6 mm above), Donnie.18 at 62,095 (down
+   6 mm and up again 19 ticks later).
+ - 3 pieces stand off their last height after a step and come
+   back: Donnie.5 (22,717 to 22,720), Sal.13 (52,501 to
+   52,506), Donnie.18 (62,138 to 62,157).
+
+NOT READ: which line draws each step; whether any of them is
+there without the change (the start of B7494 (6) reads that).

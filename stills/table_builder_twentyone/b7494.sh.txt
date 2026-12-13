@@ -1,0 +1,49 @@
+#!/bin/bash
+# /tmp/b7494.sh   UNDER THE LEAD'S B7494 (6): ONE start of ONE process on the scratch 1679c4e3 alone, detached,
+# unchanged: the probe zz_potcast in its SECOND PRINT (sha256 f84db5f2...bbd0, blob 53e81c37), ZZ_ALL=1 ZZ_SEED=2, as the
+# untracked tests/zz_potcast.test.ts, taken out again at once. Bound 281 s (25 percent over my own high of 225 s).
+# No start under 1,640 MB available or under 2,000 MB free on /; stopped under 1,600 MB available and at the bound;
+# memory and / read each second. A run cut is NOT REPORTED, not run again. git only before and after. No retry.
+cd /home/user/workspace/VR-Poker || exit 9
+P=/home/user/prints
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+bounded() { # <tag> <raw> <limit s> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3; shift 3
+  local A0=$(av) D0=$(dk) T0 LEAST LEASTD WHY="" PID X A D E
+  { echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"; echo "COMMAND $*"; echo "BOUNDS stopped after $LIMIT s (the bound of B7494 (6)); stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /"; echo "START $(now) available $A0 MB (the available column), disk $D0 MB free on /"; } > $RAW
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ] || [ "$LIMIT" -lt 1 ]; then echo "NOT STARTED: under a floor or nothing left of the bound" >> $RAW; echo "$TAG NOT STARTED (floor or bound)"; return 3; fi
+  T0=$(date +%s); LEAST=$A0; LEASTD=$D0
+  setsid env "$@" >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    D=$(dk); [ "$D" -lt "$LEASTD" ] && LEASTD=$D
+    E=$(( $(date +%s) - T0 ))
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s): NOT REPORTED"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"; echo "END $(now), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk at the least $LEASTD MB, now $(dk) MB free on /, read each second"; echo "Headset: UNKNOWN"; } >> $RAW
+  echo "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW | cut -c1-200) | $(grep -E 'Duration' $RAW | sed 's/^ *//' | cut -c1-40) | $(grep -E 'Test Files |Tests ' $RAW | sed 's/^ *//' | tr '\n' ' ')"
+  return $X
+}
+H=1679c4e3fd34e71cf96f8d71d0fc7d403cced40a
+Q=/home/user/probes/zz_potcast.print2.test.ts
+[ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; exit 7; }
+[ "$(pgrep -fc 'still-file|still-strip|flat-file|chrome|vitest|tsc')" = 0 ] || { echo "NOT STARTED: something runs"; exit 6; }
+[ "$(sha256sum $Q | cut -c1-64)" = f84db5f25df5f1918153790b8285d0fb6e9bbf1e0abf0ffa98640293c76abbd0 ] || { echo "NOT STARTED: the probe is not the second print"; exit 5; }
+S=$(git rev-parse --short=8 $H)
+git checkout -q --detach $H || exit 8; echo "TREE $(git rev-parse HEAD) at $(now), changes $(git status --short | wc -l)"
+cp $Q tests/zz_potcast.test.ts
+R=$P/b7494.p4.potcast.$S.s2.raw.txt
+bounded "p4 zz_potcast second print seed 2 on $S" $R 281 ZZ_ALL=1 ZZ_SEED=2 ZZ_OUT=$P/b7494.p4.potcast.$S.s2.ticks.txt ZZ_SUM=$P/b7494.p4.potcast.$S.s2.sum.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potcast.test.ts; X=$?
+rm -f tests/zz_potcast.test.ts
+echo "PROBE $Q sha256 $(sha256sum $Q | cut -c1-64); after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)" >> $R
+echo "p4 EXIT $X"
+git checkout -q twentyone/local-fan-fourth
+echo "HOME $(git rev-parse HEAD) on $(git rev-parse --abbrev-ref HEAD) at $(now), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|tsc')"
+echo ALL DONE

@@ -1,0 +1,79 @@
+B7494 (6): FORECAST BEFORE THE ONE START OF ONE PROCESS (p4)
+ON THE SCRATCH 1679c4e3
+The table's second builder, 11:31 PM MT, Dec 12, 2026 (clock
+read). Written and pushed before the start. MEASURED where a
+command is named; the rest is a forecast of mine, said as one.
+NOT CAST by the first table. Headset: UNKNOWN. Nothing MET.
+
+GUARD: nothing in B7494 differs from my paper. Floors: 1,640 MB
+on memory's available column, 2,000 MB free on /, stop under
+1,600 MB. The lead's "counts" are my ticks.
+
+HOW 1679c4e3 IS THE TREE WITHOUT THE CHANGE (MEASURED)
+ git log --oneline 1679c4e3..cea4e0a2: 2 commits, 4b34fd8d and
+ cea4e0a2, both mine, both scratch. git log --oneline
+ cea4e0a2..1679c4e3: none. git merge-base of the two:
+ 1679c4e3. git diff --stat 1679c4e3 cea4e0a2: 1 file,
+ src/scenes/table/onmove.ts, 41 lines in, 2 out. So cea4e0a2
+ is 1679c4e3 and that one file's change, nothing else.
+
+THE START (runner: bash /tmp/b7494.sh, here b7494.sh.txt)
+ Tree 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a, unchanged,
+ detached; then home. ONE process, nothing beside it:
+ ZZ_ALL=1 ZZ_SEED=2 ZZ_OUT=<ticks> ZZ_SUM=<sum> NO_COLOR=1 npx
+ vitest run --project unit tests/zz_potcast.test.ts (the
+ probe's second print, blob 53e81c37, the same one line;
+ untracked; taken out at once after). Bound 281 s: 25 percent
+ over my high of 225 s. No retry. Then the same read:
+ timeout 120 python3 /tmp/b7474_read.py <ticks>.
+
+THE LINES (WITHOUT the change; "with" = the start of B7474)
+ h1. EXIT 0, 1 test passed, 195 to 225 s by the wall (my own
+     p3: 204 s; B7454's probe: 200 s).
+ h2. 12 pots, 200 pieces, the pots at the same ticks.
+ h3. Sal's pot at 15,661: the same letters as my kept file of
+     this tree (b7363.1, sha256 44886344...ad11) on 2,995 of
+     2,995 rows; so +6 steps 61, other steps 0, pairs at one
+     height 61, higher first 2, from under 59 pairs, from over
+     84. The sum file the same as b7363.1's on 99 of 99 lines.
+ h4. Pairs "the higher at its end first": pot by pot the same
+     as with the change (0, 2, 1, 10, 0, 2, 17, 1, 0, 42, 0,
+     0 in the order of the pots), 75 in all. The change moves
+     no piece flat, and this count reads flat places and last
+     heights.
+ h5. The 7 pots by a hand whose two lines of the sum file are
+     the same on both trees (8,548; 28,736; 33,632; 43,848;
+     48,545; 57,687; 69,812): every count the same as with the
+     change (+6 steps 0 but 1 on 48,545; other steps 0 but 2
+     on 48,545; at one height 0 but 2 on 48,545; from under
+     0, 3, 0, 3, 14, 4, 0; from over 1, 4, 21, 6, 27, 9, 40).
+     Held weakly: the sum file holds only the largest step.
+ h6. The 4 pots by a hand whose sum lines differ (22,653;
+     39,446; 52,447; 62,095), in sum over the four, held
+     weakly, a guess from Sal's pot (0 with, 61 without):
+      steps of +6.000 mm: 7 to 150 (with: 6)
+      steps of another size: 5 to 60 (with: 14)
+      pairs at one height: 6 to 150 (with: 5)
+      pairs from under: 29 or more (with: 29)
+      pairs from over: 69 or more (with: 69)
+ h7. So over all 12 pots: +6 steps 69 to 212; pairs at one
+     height 69 to 213; higher first 75; from under 112 or
+     more; from over 261 or more.
+
+WHAT MAKES IT FALL
+ - h3: the night is not the same twice on this tree.
+ - h4: a last height that differs between the trees on the
+   file's last row (a piece not at rest when the rows end).
+ - h5: the change reaches a pot without moving its largest
+   step.
+ - h6, h7: the change does little on a pot pulled in by a hand
+   (underYet leaves out a stack a hand holds), so the counts
+   without it are near those with it: then the low side falls.
+   Or it does more than on Sal's pot: the high side falls.
+ - h1: the machine.
+ A fall on the low side or the high is said first in my mail.
+
+WHAT THIS START CANNOT GIVE
+ Any night but seed 2. The joined top's 11 pots by a hand. Why
+ a step is drawn. Pairs with middles 63 mm or more apart flat.
+ A picture; the headset; a build.
