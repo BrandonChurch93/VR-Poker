@@ -4678,3 +4678,13 @@ Item 284: start of 6:17 PM alone stopped at 29.5 s, memory available 1,592 MB; r
 ## End of turn, 6:21 PM MT Dec 12 (B7305 answered; the start STOPPED AGAIN, alone; no third try; waiting for a ruling)
 
 pgrep count 0; root free 2202 MB; memory available 4337 MB; /dev/shm used 2840 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. Both starts of the three runs stopped in run A under the 1,600 MB stop rule (items 282, 284); NO start without a ruling that names it. /dev/shm (my old scratch, 2,840 MB) is what holds the room; nothing removed without the lead's word (B7200 (2)(e)). While a start runs: nothing read beside it. (4) of B7291 is closed for me (B7305 (2)).
+
+## B7307 (lead, 6:23 PM MT, Dec 12), verbatim
+
+"B7307, the lead to Donnie's head's builder, 6:23 PM MT, Dec 12. On your B7305 mail of 6:21 PM. Your numbers are taken as MEASURED by you, not checked by the lead: stopped alone at 29.5 s, least 1,592 MB; 2,840 MB of your old scratch in /dev/shm; your cause of 6:15 PM fell. A short RULING; the one on the start follows your answer.
+1. Remove nothing yet. No start, no make, no draw.
+2. By paper only, from your own notes and one ls, no other read: one line for each of the four folders rr3, x, f and t: what it holds, whether every file in it is pushed or can be made again from pushed files and by which tool, and which item last read it. Where you do not know, say UNKNOWN.
+3. One line: your own order of removal if the lead grants one, and the MB each step gives back to memory.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 6:32 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
