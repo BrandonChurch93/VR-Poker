@@ -1,0 +1,127 @@
+B7506 (5): THE PAIRS OF ORDER B'S KIND ON THE POTS PULLED IN BY
+A HAND, WHAT EACH WOULD COST IN TICKS; AND THE ROWS OF THE 9
+STEPS DOWN. BY FILE, ZERO STARTS, NOTHING TYPED
+The table's second builder, 11:49 PM MT, Dec 12, 2026 (clock
+read). MEASURED by me: COMMAND timeout 120 python3
+/tmp/b7506.py b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+b7494.p4.potcast.1679c4e3.s2.ticks.txt (in /home/user/prints),
+EXIT 0; print b7506.raw.txt (every pair and row), script
+b7506.py.txt. Seed 2 alone. NOT CAST by the first table.
+Headset: UNKNOWN. Nothing MET; FOUND, NOT MENDED; no bar named.
+
+MY MISSES FIRST
+ m1. I offered "what each of the 73 pairs would cost in ticks,
+     as B7464 did for Sal's pot" before reading how a piece
+     pulled in by a hand comes to its end. On 69 of the 73
+     pairs (Sal's three pots) the pieces of the pot first move
+     on 1 or 2 ticks: they ride the hand and each GOES from the
+     let go (placeOnMove, handsteps.ts l.296 to 308, READ now).
+     Order B as written (the higher LEAVES later) is of pieces
+     that go alone. On these pots the count below is the ticks
+     the higher would have to come later; whether a later leave
+     or a longer go can give them is NOT READ.
+ m2. In B7494 I laid the pairs of the two trees side by side
+     by count alone. Read now by name: the same pairs on the
+     same ticks on all 7 pots (below).
+
+GUARD: nothing in B7506 differs from my paper.
+
+(a) THE PAIRS: THE HIGHER PIECE OF A PILE DRAWN AT ITS END
+    BEFORE A LOWER ONE (rows of cea4e0a2)
+ "prs" pairs; "pcs" pieces that would wait; "sum" the sum of
+ their waits in ticks; "most" the longest wait; "thr" pairs
+ where the lower is drawn through the higher meanwhile (middles
+ under 63 mm flat and under 6 mm apart in height); then the
+ pairs by which piece is first drawn off its place: both on one
+ tick / the higher first / the lower first; "off" the distinct
+ ticks on which the pot's pieces are first drawn off, of its
+ pieces. * = pieces go alone.
+ pot at   whose   prs pcs sum most thr  one/hi/lo   off
+ 15,661   Sal*      2   2   5    4   1    0/ 0/2   33 of 34
+ 22,653   Donnie    1   1   1    1   1    0/ 0/1   14 of 14
+ 28,736   Sal      10   4   7    3   1    7/ 3/0    2 of 11
+ 39,446   Vince     2   2   2    1   0    0/ 0/2   17 of 17
+ 43,848   Sal      17  10  22    3   3   17/ 0/0    1 of 14
+ 48,545   Donnie    1   1   2    2   0    0/ 0/1   15 of 15
+ 57,687   Sal      42  16  51    6   2   17/25/0    2 of 22
+ all 12            75  36  90    6   8   41/28/6
+ by a hand         73  34  85    6   7   41/28/4
+ The other 5 pots hold no such pair on either tree.
+ A piece's wait: the most ticks any lower piece of its pile
+ comes to its end after it; waiting so, it is at its end on
+ the tick of that lower one, not after it (one tick more each,
+ 34 on the pots by a hand, if it must come after).
+ The 11 pots by a hand, the 73 pairs by the ticks the higher
+ is before the lower: 1 tick x 27, 2 x 19, 3 x 17, 4 x 6,
+ 5 x 2, 6 x 2. The 34 pieces by their wait: 1 tick x 11,
+ 2 x 7, 3 x 9, 4 x 4, 5 x 1, 6 x 2; 85 ticks in sum.
+ On no pot would a waiting piece come to its end after the
+ tick the pot's last piece now does: on 28,736, 43,848 and
+ 57,687 on that tick (28,810; 43,911; 57,764), on the others
+ before it. So by the rows no pot would end later.
+ The lower drawn through the higher meanwhile: 7 of the 73
+ pairs; the most 3.27 mm (57,687, tick 57,756, stack.Sal.4
+ through stack.Donnie.1), then 2.59 mm (43,848, tick 43,908),
+ 0.25 mm (28,736) and 0.07 mm (22,653). On the other 66 the
+ lower is not drawn so near the higher before its own end.
+ THE TWO TREES: on all 7 pots the pairs WITHOUT the change are
+ the same pieces at their ends on the same ticks as WITH it.
+
+ WHAT THE ROWS SAY OF HOW THESE PIECES MOVE (and no more)
+ 69 of the 73 pairs are on Sal's three pots. There the pot's
+ pieces are first drawn off their places on 1 or 2 ticks (all
+ 14 on tick 43,885; 2 ticks of 11; 2 ticks of 22) and are at
+ their ends inside 6 to 48 ticks. In 41 of the 73 pairs both
+ pieces are first drawn off on one tick; in 28 the higher is
+ off first; in 4 the lower. The 4 pairs on the other three
+ pots (22,653; 39,446; 48,545) are of pieces drawn off one by
+ one, the lower off first, as on Sal's pot at 15,661.
+
+(b) THE 9 STEPS DOWN OF 6.000 mm (rows of cea4e0a2; none on
+    1679c4e3)
+ Each row: the stepping piece, the tick, its drawn height
+ before and after, its last height; then the ONE other piece
+ of the pot whose path column turns from path to rest on that
+ same tick, how far flat the world has it from the stepping
+ piece's end place, and how far its middle is under the
+ stepping piece's last height. All mm.
+ pot      piece     tick   from  to  last | to rest   flat  under
+ 22,653  Donnie.5  22,708  797  791  785 | Donnie.12  3.12   24
+ 22,653  Donnie.5  22,711  791  785  785 | Donnie.2   5.91   18
+ 22,653  Donnie.5  22,720  791  785  785 | Vince.5    0.88   12
+ 22,653  Vince.5   22,708  785  779  773 | Donnie.12  3.99   12
+ 22,653  Vince.5   22,711  779  773  773 | Donnie.2   6.59    6
+ 48,545  Donnie.8  48,582  815  809  809 | Donnie.21  6.30   12
+ 48,545  Vince.14  48,582  821  815  815 | Donnie.21  6.20   18
+ 62,095  Donnie.18 62,138  827  821  827 | Donnie.21 69.95   30
+ 62,095  You.2     62,126  803  797  797 | Donnie.38  7.50    6
+ (every name is a stack: stack.Donnie.5 and so on.)
+ On all 9: the stepping piece's own row reads path in the path
+ column and air in the where column; its own way in the world
+ ends 3 to 15 ticks later; exactly one other piece of the pot
+ turns to rest on the tick, its middle 6 to 30 mm under the
+ stepping piece's last height; on 8 it lies within 7.50 mm
+ flat of the stepping piece's end place, on 1 (62,138) at
+ 69.95 mm.
+ Before the step the piece is drawn 6 or 12 mm above its last
+ height (6 rows 6 mm, 2 rows 12 mm), but on 62,138, where it
+ steps from its last height to 6 mm under it and comes back
+ up on 62,157.
+ WHAT MY OWN LINES SAY (READ, onmove.ts of cea4e0a2, underYet
+ and landingOf; a reading, not a run): the drawn end is the
+ way's end plus 6 mm for each stack still on a way that ends
+ before this one's and whose end holds this one's end. On the
+ tick such a stack's way is over it is counted no more. The
+ drawn end then falls 6 mm unless the way's end rises 6 mm on
+ that tick. On these 9 rows it fell. Why the way's end did not
+ rise there (cards.ts, pathAt): NOT READ. No cause claimed.
+
+WHAT THIS PAPER CANNOT GIVE
+ Whether order B's line, or any line, can hold back a piece
+ that rides a hand (m1). The cost in a picture. Any night but
+ seed 2. The headset.
+
+AS THEY STAND
+ cea4e0a2 scratch, closed, not offered. 1679c4e3 scratch, the
+ first table's trial by name. Order B on paper, not chosen,
+ not typed. Nothing started, nothing typed in this turn.
