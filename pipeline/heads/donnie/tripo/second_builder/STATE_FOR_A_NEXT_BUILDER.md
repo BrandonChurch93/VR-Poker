@@ -5914,3 +5914,19 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7550 answered: the ONE start SPENT, 1:07 AM MT Dec 13 (B7550; item 309)
 
 Paper B7550_5_ONE_SHORT_PAPER.md (8906ca792); forecast bf4816475; records b7550_one_start.record.json, b7550_one_read.reads.json; stills /dev/shm/s1/b7550 (not committed). Y's cheek forecast FELL (212 drawn, 400 to 800 forecast). NO start stands granted. Nothing MET.
+
+## End of turn, 1:08 AM MT Dec 13 (B7550 answered; mail delivered)
+
+By pgrep 0 run. Root free 2140 MB; memory available 5093 MB; /dev/shm used
+2087 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+The ONE start of B7550 is SPENT. NO start stands granted; no read of an
+approved copy; no draw. Stills of the start: /dev/shm/s1/b7550/rest.X
+(78e3f4c3: moved fill 0.8, top 0) and rest.Y (1d4a0640: top 0.5), not
+committed; B7536's stills stay in /dev/shm/s1/b7515.
+Misses not in the mail (they are in the paper): the second guard (the
+ruling's "any line committed outside scratch", read as no line under
+src); which channel clips, read late (red alone). Misses in no paper:
+the mail's last line is the short "I stop until ruled."; the reckoning
+ran before its forecast paper, on the tool's pushed header alone; the
+"1.19 to 1.20 times P3's" of the patch and "Donnie 2.15 m" are the
+file's note and my division, not a measure of distance by me.
