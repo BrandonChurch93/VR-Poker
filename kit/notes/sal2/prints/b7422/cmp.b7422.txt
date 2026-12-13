@@ -1,0 +1,16 @@
+count | laid on the 13 against the PAGE, deg apart: head, neck, chest | laid on the 13 against the EVERY-COUNT unit: head, neck, chest
+92368 | 26.65 10.66 0.0000 | not held (the every-count read is 92371 to 92400)
+92372 | 16.00 6.40 0.0000 | 0.0041 0.0002 0.0000
+92376 | 5.00 2.00 0.0001 | 0.0066 0.0004 0.0001
+92380 | 0.53 0.21 0.0000 | 0.0022 0.0005 0.0000
+92381 | 0.38 0.15 0.0000 | 0.3594 0.1441 0.0000
+92382 | 1.38 0.55 0.0000 | 1.3750 0.5512 0.0000
+92383 | 2.96 1.19 0.0000 | 2.9531 1.1838 0.0000
+92384 | 5.01 2.01 0.0000 | 0.0000 0.0006 0.0000
+92388 | 14.32 5.74 0.0000 | 0.0000 0.0004 0.0000
+92392 | 16.86 6.76 0.0000 | 0.0070 0.0000 0.0000
+92396 | 20.69 8.29 0.0000 | 0.0034 0.0000 0.0000
+92400 | 24.91 9.97 0.0000 | 0.0012 0.0000 0.0000
+92404 | 29.19 11.68 0.0000 | not held (the every-count read is 92371 to 92400)
+counts of the 13 over 0.05 deg on head or neck against the page: 13 of 13 the page holds
+greatest apart from the every-count unit, any of head, neck, chest, on the counts both hold: 2.9531 deg

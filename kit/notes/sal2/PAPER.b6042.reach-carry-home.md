@@ -7897,6 +7897,76 @@ KEPT: /dev/shm/b7413 (the scratch file, run11.sh, t.laid13.log, rows.laid13.wayA
 and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed; B1 NOT MET; no film
 still; nothing called MET. Nothing named, offered or laid. No code in a tree, no page, no draw.
 
+## 114. B7422: the unit read with the face smooth on the page's 13 counts (ONE start, 28 s of 50, exit 0): 0 of 13 hold; the gap to the page is NOT the smooth face; what is left NOT READ (9:58 PM MT, Dec 12, 2026)
+
+Forecast first: WORDS.b7422-smooth-face-read-forecast.md at a9179c061ac9896ee6e415fc7a29364c165ac27e (read back SAME).
+Prints: prints/b7422/unit.b7422.txt, cmp.b7422.txt, the scratch file, run12.sh, seat.stepped-only.txt, seat.some-smooth.txt.
+
+THE START (MEASURED: bash /dev/shm/b7422/run12.sh). 9:56:51 to 9:57:19 PM, 28 s of 50 (the file 26 s), exit 0, 1 passed of
+1 (a scratch file, no row of record). Way A (164a8e49, man.ts c42eee386727); Sal seated by joinFromDisk("rough",
+{ stepped: false }), the print says man.stepped false; the puppet laid 13 times, once on each of the 13 counts, none
+before; no tail. Root before 2,097 MB, least 2,083, after 2,097; memory least 6,016 MB. Tree at rest on ff16c96a,
+status 0, no process.
+
+MISS, FIRST. THE FORECAST LINE FELL: I forecast 13 of 13 within 0.05 deg and 0.02 at the most (about 2 in 3). MEASURED:
+0 of 13 hold; the greatest gap 29.19 deg (head, 92404). It fell by the forecast's (c) on the puppet's steps: there the
+gap reads as before. So the smooth face, which I found by file and gave as the difference in section 113, is NOT the
+gap. I name no cause (B7422 (2)). What is left: NOT READ.
+
+THE TABLE (MEASURED), way A, the face smooth, laid on the 13: deg apart from the PAGE on the same count: head, neck,
+chest; and from the every-count unit with the face in steps (B7389): head, neck.
+  92368  | 26.65, 10.66, 0.0000 | not held there
+  92372  | 16.00, 6.40, 0.0000  | 0.0041, 0.0002
+  92376  | 5.00, 2.00, 0.0001   | 0.0066, 0.0004
+  92380  | 0.53, 0.21, 0.0000   | 0.0022, 0.0005
+  92381  | 0.38, 0.15, 0.0000   | 0.3594, 0.1441
+  92382  | 1.38, 0.55, 0.0000   | 1.3750, 0.5512
+  92383  | 2.96, 1.19, 0.0000   | 2.9531, 1.1838
+  92384  | 5.01, 2.01, 0.0000   | 0.0000, 0.0006
+  92388  | 14.32, 5.74, 0.0000  | 0.0000, 0.0004
+  92392  | 16.86, 6.76, 0.0000  | 0.0070, 0.0000
+  92396  | 20.69, 8.29, 0.0000  | 0.0034, 0.0000
+  92400  | 24.91, 9.97, 0.0000  | 0.0012, 0.0000
+  92404  | 29.19, 11.68, 0.0000 | not held there
+WHAT THE START DOES SHOW (MEASURED):
+ - On the puppet's steps the smooth face and the face in steps give the same head and neck (0.0070 deg at the most on
+   the 8 steps both hold). They part on the counts between: with the face smooth the head turns 0.36, 1.02, 1.58 deg
+   and the neck 0.14, 0.41, 0.63 on 92381, 92382, 92383 (in steps: 0.00); on 92384 the head then turns 1.94, not 2.70.
+ - The page's own turns on those three counts were 0.40, 0.15, 0.14 (head): not the smooth unit's 0.36, 1.02, 1.58.
+ - The chest is the page's to 0.0001 on all 13, as before.
+ - The neck's gap is 0.39 to 0.40 of the head's on every one of the 13 (10.66 of 26.65 ... 11.68 of 29.19). The
+   faces' owner's neckShare is about 0.40 to 1 (STATED, B7413 (8)). RECKONED and no more: the gap lies in what the
+   face hands the head and neck, not in the body's pose. No cause is named.
+So, corrected against section 113: by file the game, the page and the film seat him with stepped false; by this run
+that does not make the unit's head the page's. Sections 108 to 113's unit numbers on the puppet's steps (17.06 | 8.14
+on the cut and the table of 112) are the same with the face smooth; they are still not the page's. Which head the seat
+sees: UNKNOWN; my RECKONED of 113 "nearer the page's" rests on file alone and this run does not carry it further.
+The second read (112's table again with the face smooth) is not asked: its condition, all 13 holding, is not met.
+
+B7422 (3), BY FILE, zero starts, names only (MEASURED: git grep on 164a8e49's tests/; rg of my kept scratch files).
+TESTS OF RECORD: 73 files seat Sal by joinFromDisk( or joinSal(. 5 name "stepped: false" somewhere: men.salglassbetween,
+men.salholdstands, scene.sal.body-wholestep, scene.sal.head-nod, scene.sal.head-slice. 68 never do (53 scene.sal.*,
+7 men.*, 4 faces.*, 3 table.*, 1 shop.*; the list is prints/b7422/seat.stepped-only.txt): he is seated with the face
+in steps there. Of the 68, the 16 whose names speak of the head, the laugh or the look:
+ - READ (seated by joinFromDisk with no "stepped"; the rows speak of the head "in any drawn step"): the four of the
+   0.30 rad: faces.sal-laugh-pitch-ease, men.laughover, men.laughstop-headstep, scene.sal.laugh-stop-headstep.
+ - NOT READ further than the name and the grep (whether the row is held against the page or the film): men.headturn,
+   men.laughbuild, men.lookhold, scene.sal.b1000-cigar-return, scene.sal.b1813-sip1-looks, scene.sal.b707-sip-look,
+   scene.sal.head-seat, scene.sal.head-serve, scene.sal.head-takeoff-calledoff, scene.sal.head-takeoff,
+   scene.sal.pitch30-clearance, shop.drawnhead. Also scene.sal.collar.browser (a browser file that names joinFromDisk).
+ By this run a row read on the puppet's steps alone is not turned by "stepped" (same head to 0.0070 deg, this cut,
+ this night); a row read on counts between is.
+KEPT READS OF MINE, the face in steps, set against the page in sections 108 to 113: READ: /dev/shm/b7260 (the three
+ scratch files), b7326, b7343, b7344 (a copy of b7343's file), b7389, b7413. With the face smooth: b7422 (this one).
+ The list of all 48 is prints/b7422/kept.seat.txt.
+ Older kept scratch files (b6135 to b7223, 39 files by rg): 35 with the face in steps, 4 smooth (b6380/t zz.b6474.f,
+ zz.b6495.g, zz.b6550.h; b6495/p6495 zz.b6495.g); which of them were set against a page or a film: NOT READ.
+
+KEPT: /dev/shm/b7422 (the scratch file, run12.sh, t.smooth13.log, rows.smooth13.wayA.json, cmp.py, cmp.txt, seat.*.txt),
+/dev/shm/b7413, b7389 and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed;
+B1 NOT MET; no film still; nothing called MET. Nothing named, offered or laid. No line under src, no test of record
+changed, no page, no draw.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8246,3 +8316,5 @@ ADDED with section 111 (B7380): by the kept print the head bone's greatest turn 
 ADDED with section 112 (B7389): a unit read on every count (57 s, exits 0 0). In the unit the head turns only on the puppet's steps: on the cut 17.06 deg as it stood and 8.14 way A (neck 13.96 and 4.65); way A's greatest from the cut on is 9.73 on 92392. FOUND: the unit's head and neck are not the page's (up to 24.91 deg apart on the same count, chest 0.00 apart); the page had laid the puppet on 13 counts alone; cause NOT READ; which the seat sees UNKNOWN. No faces' row in my tree holds 5.00 on the pitch. Nothing called MET.
 
 ADDED with section 113 (B7413): the parting unit read (29 s, exit 0): laid on the page's 13 counts alone the unit's head is the every-count unit's to 0.0070 deg and is over 0.05 deg from the page on 12 of 13 counts: it is NOT the counts laid. By file the game, the page and the film lay Sal's face smooth (built/index.ts 46, 96; setStepped has no caller); my unit reads laid it in steps (testing.ts 57, man.ts 2738). Whether that is the whole gap: NOT READ. My "nearer the unit's" falls. Nothing called MET.
+
+ADDED with section 114 (B7422): the unit read with the face smooth on the page's 13 counts (28 s, exit 0): 0 of 13 within 0.05 deg of the page (29.19 deg at the most); on the puppet's steps the smooth face gives the same head as the face in steps (0.0070 deg), on the counts between it does not (0.36, 1.02, 1.58 deg a count). The gap to the page is not the counts laid and not the smooth face; no cause named; NOT READ. 68 of 73 test files that seat Sal never name stepped: false. Nothing called MET.

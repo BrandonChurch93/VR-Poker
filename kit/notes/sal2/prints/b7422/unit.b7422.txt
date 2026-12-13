@@ -1,0 +1,16 @@
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+ONE night in part: night.later seed 9, capture, autoplay true, to tick 92404 in 21768 ms; whole nights walked 0; the face SMOOTH (man.stepped false); the puppet laid 13 times in all: once on each of 13 counts (92368 to 92404), none before
+count | action (* = cut of a laugh) | size laid | mount's pitch deg | turn since the lay before, deg: head bone, neck bone, chest bone, body.mount
+92368 | laugh | 0.0000 | 25.00 | - - - -
+92372 | laugh | 0.0000 | 14.00 | 11.82 6.34 2.85 11.82
+92376 | laugh | 0.0000 | 3.00 | 11.99 7.15 4.15 11.99
+92380 | call* | 0.5000 | -4.22 | 8.14 4.65 2.49 8.14
+92381 | call* | 0.5000 | -3.86 | 0.36 0.14 0.00 0.36
+92382 | call* | 0.5000 | -2.84 | 1.02 0.41 0.00 1.02
+92383 | call* | 0.5000 | -1.27 | 1.58 0.63 0.00 1.58
+92384 | call* | 0.6584 | -2.14 | 1.94 2.47 3.00 1.94
+92388 | call* | 0.7999 | 4.26 | 6.62 1.99 2.06 6.62
+92392 | call* | 0.9098 | 1.61 | 9.73 10.01 10.18 9.73
+92396 | call* | 0.9778 | 3.49 | 2.37 1.15 0.50 2.37
+92400 | call* | 1.0000 | 6.47 | 4.08 1.79 0.33 4.08
+92404 | call* | 1.0000 | 10.04 | 4.82 2.33 0.85 4.82
