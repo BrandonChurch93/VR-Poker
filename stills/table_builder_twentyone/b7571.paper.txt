@@ -1,0 +1,115 @@
+B7571 (5): WHAT pathAt GIVES AT A WAY'S END, BY FILE ON 2496666c
+The table's second builder. Zero starts; no line typed under src.
+Written 1:28:31 AM MT, Dec 13, 2026.
+NOT CAST by the first table. Headset: UNKNOWN. Nothing called met.
+
+MY MISSES FIRST
+ m1. A read not asked for: to find which cards.ts holds pathAt
+     I printed the names of what three files export
+     (src/game/cards.ts, src/ui/cards.ts, src/scenes/table/
+     cards.ts). pathAt is in src/scenes/table/cards.ts alone;
+     of the other two I read the names only. Not said before
+     the read.
+ m2. Reads beside pathAt in the same file, taken as inside (5)
+     because the end of a way is made of them: l.1 to 17 (the
+     imports), l.81 to 171 (PATH, startPath, pathEnd), l.354 to
+     375 (stepPaths, which acts on pathAt's "done"). And once
+     more onmove.ts l.30 to 70 of 2496666c (read under B7553).
+ m3. The answer stops at a line of another file. What pileAt,
+     groundAt and halfOf give is in src/scenes/table/things.ts
+     (cards.ts l.14 imports them): NOT READ, not asked.
+
+GUARD: no hash, count or name of B7571 differs from my paper.
+
+THE FILE (MEASURED: git rev-parse --short=8 <tree>:src/scenes/
+table/cards.ts)
+ 2496666c f5ad1714, 1,403 lines. The same blob on 07307998, on
+ 0743e0b4 and on cea4e0a2. My home tree 7a5b884d holds another
+ (52754635): not read for this.
+
+THE CALL
+ onmove.ts l.68: pathAt(list, t, pathEnd(t)).p
+ cards.ts l.171: pathEnd = pathT0 + pathFly + pathSlide.
+
+WHAT pathAt DOES WITH THAT TICK (cards.ts l.179 to 228)
+ l.181 to 183  t0, fly, slide are read from the thing's data
+               (fly and slide not under 0).
+ l.192         n = tick - t0. Asked at pathEnd, n = fly + slide.
+ l.193 to 196  n <= 0: the place it waits at, done false. At
+               pathEnd this is so only when fly + slide is 0.
+               startPath writes each count through l.128
+               (never under 1 tick; l.136 fly is 0 for a slide
+               alone, l.137 slide at least 1), so for a way
+               startPath made n is 1 or more. A way whose
+               numbers another function wrote (l.282,
+               startHomeWay): NOT READ.
+ l.204         n < fly: no.
+ l.215         n < fly + slide: no.
+ l.227         so the last line answers:
+               p = [toX, topY, toZ]
+               q = lying, at the yaw toYaw without the turns
+               done = true
+
+THE HEIGHT, topY (l.197, l.202, l.203)
+ l.197  restY(x, z) = groundAt(x, z).y + half
+        (half = halfOf(t), l.180)
+ l.202  pile = min( pileAt(list, t, toX, toZ), 1 )
+ l.203  topY = restY(toX, toZ) + pile
+ So at a way's end pathAt gives: the ground under the thing's
+ place, plus the thing's own half height, plus what pileAt
+ says of the LIST HANDED IN at that place (1 m at the most).
+
+WHAT FOLLOWS FROM THE LINES ALONE
+ 1. The tick asked does not enter topY. l.202 and l.203 read
+    the list and the thing's place and nothing of the tick. The
+    height pathAt gives "at the way's end" is made from the
+    list as it is when pathAt is called; onmove.ts l.68 hands
+    it the list of the tick it draws on. The file's comment
+    says the same (l.201): "The pile is read from the world
+    each tick."
+ 2. It is therefore the end height as the pile stands on the
+    tick of the call. Whether it is the height the thing rests
+    at depends on whether pileAt's answer changes between that
+    tick and the way's end: what pileAt counts (things lying
+    only, or things on their way too; how wide under the
+    place): things.ts, NOT READ: UNKNOWN by this file. The
+    comment at l.198 to 199 says "What lies under its place now
+    (the stacks of a pile, the cards of the deck)": STATED.
+ 3. The flat place is toX, toZ themselves (l.227), as startPath
+    wrote them (l.154 to 155, the place asked for, made finite
+    at l.119).
+ 4. The same topY is used before the end: a thing that flew
+    slides on at topY (l.224, fly > 0); a thing that only
+    slides climbs to it over the second half of its way
+    (l.224); a flight comes down to it (l.208, l.211).
+ 5. On the tick the world's own step reaches the end, stepPaths
+    (l.363 to 365) takes pathAt's flat place and turn and calls
+    layAt(things, t, x, z, q): the HEIGHT pathAt gave is not
+    handed on (l.365 passes at.p[0] and at.p[2] only). What
+    height layAt lays it at: things.ts, NOT READ: UNKNOWN.
+    l.198 to 199 say the two agree ("it lands on their top, as
+    layAt lays it on the tick it arrives"): STATED.
+
+WITH onmove.ts (2496666c), l.66 to 70
+ landingOf = pathAt's end place, its height raised by underYet
+ (l.40 to 58: twice the half height of each stack still on a
+ clock way whose end is sooner, or on the same tick and earlier
+ in the list, and whose foot at its own end holds this place).
+ So the height l.99 reads for the other piece is, by the lines:
+   ground + its half + min(pileAt of this tick's list, 1)
+   + underYet of this tick's list.
+ Whether pileAt already counts a piece that underYet also
+ counts on some tick: things.ts NOT READ: UNKNOWN.
+
+UNKNOWN, AND WHERE IT LIES
+ pileAt, groundAt, halfOf, layAt, footprintHolds:
+ src/scenes/table/things.ts. Not opened this turn. MY DEFAULT:
+ not read before the lead's word (B7525 (2)).
+
+STANDING
+ The step of 97.68 mm and the 9 steps down: FOUND, NOT MENDED.
+ 2496666c scratch, on no ref of my tree (pushed from a detached
+ head; it is on origin's twentyone/scratch-orderc-b7546-on-cea4
+ alone). Order C as typed not chosen, not offered. Order B not
+ typed. cea4e0a2 scratch and closed. No file of record changed.
+ Nothing sent to any builder, reader or the clerk.
