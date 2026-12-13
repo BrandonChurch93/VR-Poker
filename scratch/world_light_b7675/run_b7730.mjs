@@ -18,7 +18,7 @@ const NEW_NECK = "export const DONNIE_NECK_FILL_STRENGTH = 0.16;";
 
 const WORK = "/dev/shm/work_bfa3d3fa";
 const LIGHTS = path.join(WORK, "src/world/lights.ts");
-const SRC_GLB = path.join(WORK, "public/assets/donnie-body.rough.glb");
+const SRC_GLB = path.join(WORK, "public/assets/men/donnie-body.rough.glb");
 const MOD_GLB = "/tmp/donnie-body.rough.w028.glb";
 const OUT_DIR = "/dev/shm/b7730_out";
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -84,7 +84,7 @@ async function capturePair(browser, port, tag, modGlbBytes) {
     const ctx = await browser.newContext({ viewport: view, deviceScaleFactor: 1 });
     const page = await ctx.newPage();
     let intercepted = 0;
-    await page.route("**/assets/donnie-body.rough.glb*", async (route) => {
+    await page.route("**/assets/men/donnie-body.rough.glb*", async (route) => {
       intercepted++;
       await route.fulfill({
         status: 200,
