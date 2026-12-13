@@ -7821,6 +7821,59 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing mended, named, offered or laid. No head file of
   record, src line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+282. Added 6:14 PM MT Dec 12: B7291 (1): the ONE start STOPPED at 31.4 s under my stop rule (memory 1,583 MB); no still, no count; likely my own git reads beside it. (4) in part by file.
+  Nothing mended, named, offered or laid.
+  Item 282 (B7291 (1), (4)): THE ONE START STOPPED UNDER MY
+  STOP RULE; NO STILL, NO COUNT. pgrep 0 after.
+  MISSES, first:
+  M1. The start of 6:12 PM stopped at 31.4 s: memory
+  available 1,583 MB, under the 1,600 MB floor (root 2,202
+  MB). The tool's exit 3, 34.7 s in all. No still was
+  drawn in run A; runs B and C were never loaded. No deep
+  red px counted. F1, F2, F3, F5 of item 281 are NOT
+  TESTED; F4 (374 s, least 1,650 to 1,720 MB) FELL.
+  M2. MY FAULT, likely, not proven: while the start ran I
+  read git for (4) (a log of the film file on 07307998 and
+  two logs by blob, 402b8286). MEASURED after, nothing
+  running: those two logs' greatest memory is 96 MB (my
+  branch) and 370 MB (07307998). B7255's run alone stood
+  at 2,811 MB at ready and 1,683 MB least at 33.2 s; this
+  one 2,667 MB at ready (12.5 s) and 1,583 MB at 31.4 s:
+  144 MB and 100 MB lower. I did not show that the same
+  start alone holds 1,600 MB through three runs.
+  M3. Whether the felt's strength can be set at run time is
+  NOT SHOWN: run B never loaded.
+  WHAT STANDS from the 31.4 s (record b7291_three_runs_at_
+  rest.STOPPED.record.json): run A ready at 12.5 s; the head
+  answered /assets/men/donnie-head.film.glb, 7,731,296 B,
+  db9ba1f1; ticks 100 to 130 line E3.04, idle from 140,
+  tick 190 at rest 60 ticks: the same walk as item 277.
+  MY RULE FROM HERE: while a start of mine runs I read
+  nothing by git or Python; only the record's gauges.
+  (4) BY FILE, IN PART (no start):
+  R1. MEASURED: db9ba1f1 is blob 402b8286. On the joined
+  line (07307998) it is first made at 3022cca13, Dec 7
+  10:43 PM, "mouth: Donnie's second mouth for the join (the
+  files of ca0c64e49 of agent/mouth-inside on b9939e9f)",
+  from blob 54b92e77 (9,884,164 B, sha256 657a61c8), which
+  entered at dbbcddf7d, Dec 7 11:48 AM, "head (Donnie): the
+  two head files alone on the join's tip b8784816, for the
+  joiner". Six later commits of Dec 8 (496404416 to
+  34b2992a2) put 54b92e77 and 402b8286 in turn; the last
+  makes 402b8286 again from 54b92e77.
+  R2. MEASURED: no commit on my branch adds or removes blob
+  402b8286 (0 lines), 3022cca13 is not in my branch, and
+  my branch's top tree holds neither 402b8286 nor 54b92e77.
+  R3. NOT READ: the loop's points (92, 80) in any file, and
+  what changed at the left corner. No point was counted.
+  GUARD: B7291 (3) and (4) call db9ba1f1 "your film head"
+  and ask "which commit of yours": by R1 and R2 the commit
+  that made db9ba1f1 is 3022cca13, the second mouth's
+  files, not a commit of my branch. My paper stands there.
+  Nothing mended, named, offered or laid. No head file of
+  record, src line, test or limit is changed. The scratch
+  head stays under /dev/shm/s1/b7291, not committed.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
