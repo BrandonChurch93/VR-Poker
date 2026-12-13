@@ -5807,3 +5807,68 @@ B7471 3 (b) and 6 match the print as I read it. Nothing differs from my papers i
 own paper 45.88 (19 others for Donnie): mine was the miss, said above.
 
 Mended in the commit after 9d15a079: three lines of this section (the 0 in (c) made to hang on his reach; the tier of the stand-in said NOT READ; the commit of a line number named).
+
+## 45.90 B7487 (5), by file: what the table's point is, where a payment leaves from after a top up, and what "the payment stands in pile 0" would take (zero starts, no line typed)
+
+Written at 11:29:34 PM MT (clock read by the command that wrote this line). / free 1912 MB, memory available 7361 MB (MEASURED).
+Read on 0743e0b4. The joined top of the men's print is de06a74e (tip of scratch/men_builder-b7162-top, one fetch of that hash):
+the nine table files money.ts, index.ts, cards.ts, layout.ts, onmove.ts, handsteps.ts, draw.ts, queries.ts and kinds.ts are the
+SAME blobs there as on 0743e0b4 (MEASURED, by the blobs' hashes). So every line below holds on de06a74e too.
+
+### (a) The table's point, and where a payment's stack leaves from
+
+- The point is `holdPointOf(seat)`: cards.ts l.546 to l.549, "where a seat's hand holds the fan when the men's units have not
+  said: in front of his chest, over the rail" (l.545). It is the seat's place moved 0.36 m along the seat's facing, 0.2 m over
+  the felt (layout.ts l.399, `MAN_HOLD = { fromSeatM: 0.36, aboveFeltM: 0.2 }`, "stand-in numbers until the men's units give
+  their hands", l.398). The men's print's head has it at -0.499, 0.940, 0.000 for Vince and 0.497, 0.940, 0.000 for Donnie;
+  0.940 is the felt's 0.740 and 0.2 (second road for the height). The 0.499 from the seats' own numbers is NOT RECKONED.
+- A top up: index.ts l.122 calls `bringStacks`; each stack is MADE at that point, `where: "man"` (money.ts l.118, l.124), and
+  sent to its pile after 1 + 4n ticks (l.125).
+- The payment: index.ts l.113 (a call; l.108 the other pushes) calls `pushToPot` (money.ts l.149). It takes "the highest
+  first" by the things' height, then by name (l.153, l.154). The stacks just made stand at 0.940, over every pile, so THEY are
+  taken, and `toPot` (l.252 to l.259) starts their way from where they are (cards.ts l.287: the way's from is the thing's
+  place): the table's point. The stamp's from is the same place (handsteps.ts l.354 to l.356), and such a stack is marked as
+  coming from his hand (l.360), which is what hides it while it "stands" (onmove.ts l.157, l.162, l.184).
+- So: YES by file, on 0743e0b4 and on de06a74e. After a top up on the same tick, a payment's stack leaves from the table's
+  point, 200 mm over the felt, and from neither pile. My kept print agrees (kit/notes/b6759/j.0743e0b4.s1987.Donnie.txt:
+  stack.Donnie.20 to 23, "from 497.0 940.0 0.0" on tick 38868), and the men's print for stack.Vince.20 (fromX -0.499, fromY 0.94).
+- The same holds without a top up when he has too few loose stacks: l.152 brings the missing ones at the point and they are
+  the highest. A payment from stacks that already lie in his piles leaves from the pile (the highest of BOTH piles: l.154).
+- NOT READ: the order of the two events inside the tick in the game's own file; I read only that both are on tick 38868.
+
+### (b) What it would take, on the table's side, for a held payment's stacks to stand in pile 0 alone (a paper; NOT TYPED)
+
+| what | where it would go (0743e0b4 lines; trial 796aa9b7 has the hold) | how much |
+|---|---|---|
+| 1. The place: a payment taken from a top up that still waits is PUT at pile 0 before its way to the pot is started, so the way's from and the stamp's from are the pile's place | money.ts, in `pushToPot` before l.155; the place across the felt from `pileAt(seat, 0, n)` (l.78 to l.83), the height on what lies there | about 4 lines and one small helper for the height; which helper gives a height today is NOT READ |
+| 2. Hidden while held: the reader says "stands", hidden, for a thing the world holds, whatever its stamp says | onmove.ts at l.158, before l.161 | 1 or 2 lines. It replaces the one line in stampMen, which by the lead's 4 is no mend |
+| 3. The stamp written as the push's when the push is seen begun | handsteps.ts `restampFor`, as on 796aa9b7 | there already, on scratch |
+| 4. The others wait until the payment has left (D1, D2 or D3) | money.ts, the hold's delay | the trial's numbers; none chosen |
+
+What else it changes, by file:
+- Nothing in the split of the others: `toPot` makes the payment the pot's at once (spot "pot", pile -1, no owner: l.255 to
+  l.257), so `nextPile` (l.54 to l.60) does not count it. The pot's worth holds it from the payment's tick (45.88 (c)).
+- Which stacks are taken does not change if 1 is done after the choice of l.154. If instead "pile 0 first" became the rule of
+  l.154 for every push, every man's ordinary push would take other stacks than today: NOT proposed.
+- Height. A payment of 4 on an empty pile 0 has its middles 3, 9, 15 and 21 mm over the spot. By 45.89 the first three are
+  within 30 mm of Donnie's nearest pad point at the touch by the worst case (room 19.8); the 4th (21.7) and anything higher is
+  UNKNOWN. For Vince (room 5.7) not even the first is sure with its scatter (6.4); without the scatter of l.52 the first is 3.0.
+- What lies in pile 0 meanwhile. If the others do NOT wait (today's clock), pile 0's own share lands on counts 17 to 77, on the
+  place the hidden payment holds: either they lie on a thing that is not drawn (a gap under them), or the payment appears at the
+  touch inside them. Which of the two the lying rule gives is NOT READ (kinds.ts l.15 names the rule; its file not opened).
+  With 4 it does not arise: nothing lands before the payment has gone.
+- The giver. For a stack in pile 0 his print has the giver's hold 8.0 mm from the stack at the touch (his G line, a stack at
+  0.346, 0.761, 0.010): inside the reader's 30 mm. Today, for the stack at the table's point, the giver's hold is at the point
+  too (5.6 mm from it), 200 mm over the felt, while the drawn hand is at the pile.
+- `stampTop` gives every thing of one move the place of the highest of them (handsteps.ts, the note at l.363): with the payment
+  in pile 0 that place is the top stack in the pile, not the point in the air.
+- Other payments stay as they are: a push from stacks that lie in pile 1 (l.154 takes the highest of both piles) still leaves
+  from pile 1, where by the lead's 2 Vince's hand does not touch. Found, not mended; not the held payment's case.
+- Tests: six test files name a top up by grep (scene.men.holds, scene.sal.ended-pace, scene.sal.handsteps,
+  scene.sal.money-top-landing, scene.vince.body, table.dynamics). What each reads of the payment's from is NOT READ. The drawn
+  line of tests/table.twonights (l.89) would differ from today's on those ticks; whether a kept line of record is compared is NOT READ.
+- Shown by no start: all of (b).
+
+### Guard
+
+B7487 3 (b) (stack.Vince.20 from the table's point) matches my read. Nothing in B7487 differs from my papers in a hash, count or name.
