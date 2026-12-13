@@ -1,0 +1,106 @@
+{
+ "what": "B7735 6: the sheet; the copy's cell cut from my KEPT sheet /home/user/workspace/VR-Poker/deliver/b7669/b7669_sheet.A_V1_R1_R2_P3.jpg; the copy NOT opened",
+ "cells": [
+  {
+   "row": 0,
+   "col": 0,
+   "name": "FILM  THE PAGE AS IT STANDS, at rest. KEPT",
+   "still": "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
+   "sets": "asFilmRest"
+  },
+  {
+   "row": 0,
+   "col": 1,
+   "name": "FILM  THE REACH ALONE, at rest. KEPT",
+   "still": "/dev/shm/s1/b7704/W.W.film.night.later.s3.t190.png",
+   "sets": "x1FilmRest"
+  },
+  {
+   "row": 0,
+   "col": 2,
+   "name": "FILM  THE ONE SETTING, at rest. DRAWN NOW",
+   "still": "/dev/shm/s1/b7753/QF.QF.film.night.later.s3.t190.png",
+   "sets": "qFilmRest"
+  },
+  {
+   "row": 0,
+   "col": 3,
+   "name": "FILM  THE PAGE AS IT STANDS, at the laugh. KEPT",
+   "still": "/dev/shm/s1/b7709/SL.SL.film.night.later.s3.t3671.png",
+   "sets": "asFilmLaugh"
+  },
+  {
+   "row": 0,
+   "col": 4,
+   "name": "FILM  THE REACH ALONE, at the laugh. KEPT",
+   "still": "/dev/shm/s1/b7743/WL.WL.film.night.later.s3.t3671.png",
+   "sets": "wFilmLaugh"
+  },
+  {
+   "row": 0,
+   "col": 5,
+   "name": "FILM  THE ONE SETTING, at the laugh. DRAWN NOW",
+   "still": "/dev/shm/s1/b7753/QL.QL.film.night.later.s3.t3671.png",
+   "sets": "qFilmLaugh"
+  },
+  {
+   "row": 1,
+   "col": 0,
+   "name": "ROUGH  THE PAGE AS IT STANDS, at rest. KEPT",
+   "still": "/dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png",
+   "sets": "asRoughRest"
+  },
+  {
+   "row": 1,
+   "col": 1,
+   "name": "ROUGH  THE REACH ALONE, at rest. KEPT",
+   "still": "/dev/shm/s1/b7743/WR.WR.rough.night.later.s3.t190.png",
+   "sets": "wRoughRest"
+  },
+  {
+   "row": 1,
+   "col": 3,
+   "name": "ROUGH  THE PAGE AS IT STANDS, at the laugh. KEPT",
+   "still": "/dev/shm/s1/b7709/SRL.SRL.rough.night.later.s3.t3671.png",
+   "sets": "asRoughLaugh"
+  },
+  {
+   "row": 1,
+   "col": 4,
+   "name": "ROUGH  THE REACH ALONE, at the laugh. KEPT",
+   "still": "/dev/shm/s1/b7743/WRL.WRL.rough.night.later.s3.t3671.png",
+   "sets": "wRoughLaugh"
+  },
+  {
+   "row": 1,
+   "col": 5,
+   "name": "ROUGH  THE ONE SETTING, at the laugh. DRAWN NOW",
+   "still": "/dev/shm/s1/b7753/QRL.QRL.rough.night.later.s3.t3671.png",
+   "sets": "qRoughLaugh"
+  }
+ ],
+ "whole sheet, git-ignored": {
+  "path": "/home/user/workspace/VR-Poker/deliver/b7753/b7753_sheet.rest_laugh.film_rough.page_reach_one_setting_P3.jpg",
+  "bytes": 941820,
+  "jpeg quality": 75,
+  "under 1 MB": true,
+  "sha256": "52601e9e7b6925812018a3f6a6ea25bf4bbde7d5a155bef7e631c123194722b5",
+  "size": [
+   4332,
+   2119
+  ],
+  "holds px of P3": true
+ },
+ "sheet to push": {
+  "path": "b7753_sheet.rest_laugh.film_rough.page_reach_one_setting.no_px_of_the_copy.jpg",
+  "bytes": 933831,
+  "jpeg quality": 75,
+  "under 1 MB": true,
+  "sha256": "ee6992d506aebdefe784aed9307f848f4c6c2a481300a35ffbf108e9b9451dde",
+  "size": [
+   4332,
+   2119
+  ],
+  "holds px of P3": false
+ }
+}

@@ -1,0 +1,112 @@
+[
+[
+0,
+0,
+"FILM  THE PAGE AS IT STANDS, at rest. KEPT",
+"/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
+"asFilmRest",
+"the page",
+"film",
+"rest"
+],
+[
+0,
+1,
+"FILM  THE REACH ALONE, at rest. KEPT",
+"/dev/shm/s1/b7704/W.W.film.night.later.s3.t190.png",
+"x1FilmRest",
+"reach alone",
+"film",
+"rest"
+],
+[
+0,
+2,
+"FILM  THE ONE SETTING, at rest. DRAWN NOW",
+"/dev/shm/s1/b7753/QF.QF.film.night.later.s3.t190.png",
+"qFilmRest",
+"the one setting",
+"film",
+"rest"
+],
+[
+0,
+3,
+"FILM  THE PAGE AS IT STANDS, at the laugh. KEPT",
+"/dev/shm/s1/b7709/SL.SL.film.night.later.s3.t3671.png",
+"asFilmLaugh",
+"the page",
+"film",
+"laugh"
+],
+[
+0,
+4,
+"FILM  THE REACH ALONE, at the laugh. KEPT",
+"/dev/shm/s1/b7743/WL.WL.film.night.later.s3.t3671.png",
+"wFilmLaugh",
+"reach alone",
+"film",
+"laugh"
+],
+[
+0,
+5,
+"FILM  THE ONE SETTING, at the laugh. DRAWN NOW",
+"/dev/shm/s1/b7753/QL.QL.film.night.later.s3.t3671.png",
+"qFilmLaugh",
+"the one setting",
+"film",
+"laugh"
+],
+[
+1,
+0,
+"ROUGH  THE PAGE AS IT STANDS, at rest. KEPT",
+"/dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png",
+"asRoughRest",
+"the page",
+"rough",
+"rest"
+],
+[
+1,
+1,
+"ROUGH  THE REACH ALONE, at rest. KEPT",
+"/dev/shm/s1/b7743/WR.WR.rough.night.later.s3.t190.png",
+"wRoughRest",
+"reach alone",
+"rough",
+"rest"
+],
+[
+1,
+3,
+"ROUGH  THE PAGE AS IT STANDS, at the laugh. KEPT",
+"/dev/shm/s1/b7709/SRL.SRL.rough.night.later.s3.t3671.png",
+"asRoughLaugh",
+"the page",
+"rough",
+"laugh"
+],
+[
+1,
+4,
+"ROUGH  THE REACH ALONE, at the laugh. KEPT",
+"/dev/shm/s1/b7743/WRL.WRL.rough.night.later.s3.t3671.png",
+"wRoughLaugh",
+"reach alone",
+"rough",
+"laugh"
+],
+[
+1,
+5,
+"ROUGH  THE ONE SETTING, at the laugh. DRAWN NOW",
+"/dev/shm/s1/b7753/QRL.QRL.rough.night.later.s3.t3671.png",
+"qRoughLaugh",
+"the one setting",
+"rough",
+"laugh"
+]
+]

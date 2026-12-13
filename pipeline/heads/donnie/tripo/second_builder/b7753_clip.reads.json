@@ -1,0 +1,152 @@
+{
+ "what": "B7743 3 (ii): red and level over the copy's, all px and with the clipped px left out",
+ "cells": [
+  {
+   "name": "the one setting, film rest",
+   "still": "/dev/shm/s1/b7753/QF.QF.film.night.later.s3.t190.png",
+   "sets": "qFilmRest",
+   "PATCH": {
+    "px": 2011,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     0.998,
+     0.691
+    ],
+    "clipped left out: red, level": [
+     0.998,
+     0.691
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     0.998,
+     0.691
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     0.937,
+     0.883
+    ],
+    "clipped left out: red, level": [
+     0.937,
+     0.883
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     0.937,
+     0.883
+    ]
+   }
+  },
+  {
+   "name": "the one setting, film laugh",
+   "still": "/dev/shm/s1/b7753/QL.QL.film.night.later.s3.t3671.png",
+   "sets": "qFilmLaugh",
+   "PATCH": {
+    "px": 1939,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     0.951,
+     0.76
+    ],
+    "clipped left out: red, level": [
+     0.951,
+     0.76
+    ],
+    "px at 250 or over": 1,
+    "250 or over left out: red, level": [
+     0.952,
+     0.759
+    ]
+   },
+   "CHEEK": {
+    "px": 1469,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.073,
+     0.71
+    ],
+    "clipped left out: red, level": [
+     1.073,
+     0.71
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.073,
+     0.71
+    ]
+   }
+  },
+  {
+   "name": "the one setting, rough laugh",
+   "still": "/dev/shm/s1/b7753/QRL.QRL.rough.night.later.s3.t3671.png",
+   "sets": "qRoughLaugh",
+   "PATCH": {
+    "px": 1920,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     0.95,
+     0.759
+    ],
+    "clipped left out: red, level": [
+     0.95,
+     0.759
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     0.95,
+     0.759
+    ]
+   },
+   "CHEEK": {
+    "px": 1456,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.08,
+     0.701
+    ],
+    "clipped left out: red, level": [
+     1.08,
+     0.701
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.08,
+     0.701
+    ]
+   }
+  }
+ ]
+}
