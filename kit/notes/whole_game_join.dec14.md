@@ -667,3 +667,32 @@ scratch tops and page-built unmoved, not-offered-4 at 34accaf9fc99. Chain 26565 
   temp folders (a new tie); FILMING.md lines 305, 312 say 14/14 (would be 15 of 15); vercel.json runs no
   hostcheck; no workflow; gate has no phase 8.
 - Not granted, not asked beyond the naming: two checkouts, one run, one browser start, a second commit.
+
+## 3:55 PM MT, Dec 14 — reader's line of 3:53:58 PM; B7936 (interim on (1941)); the reads named before they are made
+
+Clock read 3:55:44 PM in its own step. / free 1,694 MB. Watch read 3:55:31 PM: both tops 07307998cb2e, the
+three scratch tops and page-built unmoved; chain alive; 0 test runs.
+
+- Third reader, LOW, 3:53:58 PM (STATED by him): 191 turns ended, turn 192 begun 3:53:58 PM. Film red 191 of
+  191; rough red 11 of 191 (turns 56, 63, 64, 90, 154, 156, 161, 166, 167, 169, 173; prints 5.004 to 5.298);
+  B754 headset row FELL ONCE (turn 107); B754 suite afterAll hook FELL ONCE (turn 122). With his whole:
+  rough 192 = 181 green, 11 red. No new red, no second fall: notes only, no answer owed. His next line about
+  4:24 PM; his next read of the tops about 5:09 PM.
+- B7936 (lead, 3:55 PM): (1941) TAKEN as paper; A's four, the second commit's place and all of B NOT YET
+  RULED; NO START granted. Next, on paper, each read forecast first: (i) vite 1382 and chain 26565 by file;
+  (ii) the form of the side file. One mail, at most 25 lines.
+- The reads I will make for (i), named here first. None starts anything; none writes outside /dev/shm; no
+  fetch; no git read that writes objects:
+  1. `/proc/1382/cmdline`, `/proc/1382/cwd`, its start time by `ps -o lstart,etimes`; `/proc/26565` the same.
+     Not its environ.
+  2. `vite.config.ts` by `rg -n`: its import lines; `root`, `server`, `watch`, `fs`, `cacheDir`, `publicDir`,
+     `plugins`, `configureServer`, `handleHotUpdate`, `hotUpdate`, `watcher`, `addWatchFile`.
+  3. The files that vite.config.ts imports (by its import lines), each by `rg -n` for the same words and
+     for `hostcheck` and `tools.hostignore`.
+  4. `rg -l` under `src/`, `public/`, `index.html` for `hostcheck` and `tools/hostcheck` (is the tool in the
+     page's modules).
+  5. vite's own code in `node_modules/vite/dist/node` by `rg -n`: the default `ignored` of its watcher, what
+     it does on a change of a file no module of the page holds, and on a change of a file the config
+     imports (its restart). `node_modules/vite/package.json` for the version.
+  6. `/tmp/n27_c.sh` by line (24 lines), `ls /tmp/n27_insert /tmp/n27_prio /tmp/n27_stop /tmp/n27_queue`.
+- For (ii): no read but `git cat-file -t` of two local objects and the papers I hold.
