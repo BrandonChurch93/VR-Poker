@@ -18,3 +18,39 @@ READS OF MY OWN, NAMED BEFORE THEY ARE MADE:
     at most 60 lines.
 No file of record, no source and no print of another
 is read here.
+
+READS MADE 3:04:26 PM MT and after (r1: the commit is
+ entry 12's, its paper b7841.5.12.paper.txt, its tool
+ /tmp/b7841z.py; r2: lines 1 to 70 of the paper; r3:
+ the tool whole, 49 lines); written 3:05:07 PM MT.
+ FOUND in them: the page's item 1 is entry 12's, by
+ tool z's rule (E: the first tick a place is within
+ 0.01 mm flat of its last row's flat place; L: the
+ first tick over 1 mm from its first row's). Paper 12
+ gives by pot, for the pot at 28,736, 0 | 12 | 12 and
+ for 57,687 94 | 99 | 82.
+A TOOL, /tmp/b7841aj.py (pushed beside this as b7841aj.
+ py.txt), parsed, not yet run: tool z's rule word for
+ word, run twice on each print in one run, once as it
+ was and once with the three pieces left out. Run as:
+ python3 /tmp/b7841aj.py > /home/user/prints/b7841aj.
+ raw.txt; one run; on the screen at most 44 lines.
+ FORECAST
+ J1 as it was, the numbers of paper 12 come out again
+    (at its end first, the drawn: 113 | 116 | 115;
+    summed 4,380 | 1,507 | 1,475).
+ J2 with the three out, the drawn is at its end first
+    on 113 | 113 | 112 pieces.
+ J3 with the three out, the pot at 28,736 gives 0 on
+    OLD and N, and OLD's sum lies from 1,485 to 1,495.
+ J4 with the three out, OLD's most stays 23 (stack.
+    You.10 of the pot at 57,687).
+ J5 with the three out, the drawn leaves first on 13
+    pieces on OLD, as before.
+ J6 the top's numbers are the same both ways but for
+    its 200 pieces being 197.
+ J7 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's by its later
+rule, OLD's and N's by its earlier); NOT CAST by the
+first table. Headset: UNKNOWN.
