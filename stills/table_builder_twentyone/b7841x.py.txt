@@ -1,0 +1,86 @@
+# B7841 5, entries 5 and 6: by sum on my own two prints, no start. /tmp/b7824s.py's load, ld and lay as they were
+# (rule R of B7810 6 laid on N in memory, its step D on the end tick spread over the way's last n ticks); the survey
+# here KEEPS each step over 6 mm (pot, piece, tick, mm) and each spread piece's step ONTO its end tick. n = -1 is N as
+# printed (nothing laid). Print only. BESIDE EVERY NUMBER: my probe gives a piece no further row after 8 still counts.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+OLD=P+'b7640.potcast.cea4e0a2.s2.ticks.txt'; N=P+'b7599.p3.potcast.5a950737.s2.ticks.txt'
+E=0.005
+def load(F):
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        a=None
+        if len(c)>16 and c[6]=='path':
+            try: a=float(c[16])
+            except ValueError: a=None
+        cur[c[1]][int(c[0])]=[d,c[6],a]
+    return pots,order
+po,oo=load(OLD); A={}
+for name in oo:
+    for i in po[name]:
+        for t,r in po[name][i].items():
+            if r[2] is not None: A[(name,t,i)]=r[2]
+def ld(r):
+    ts=sorted(r); fin=r[ts[-1]][0]
+    return ts,next(t for t in ts if abs(r[t][0][0]-fin[0])<E and abs(r[t][0][2]-fin[2])<E)
+def lay(pots,order,n):
+    sp={}
+    for name in order:
+        for i in pots[name]:
+            r=pots[name][i]; ts,Ld=ld(r); D=0.0
+            for t in ts:
+                if t<Ld or r[t][1]!='path': continue
+                a=A.get((name,t,i))
+                if a is None: continue
+                d=r[t][0]; dy=a-d[1]
+                if abs(dy)<E or abs(dy-6*round(dy/6))>=0.015: continue
+                r[t][0]=(d[0],a,d[2])
+                if t==Ld: D=dy
+            if D:
+                for k in range(1,n+1):
+                    t=Ld-k
+                    if t in r: d=r[t][0]; r[t][0]=(d[0],d[1]+D*(n+1-k)/(n+1),d[2])
+                sp[(name,i)]=(Ld,D)
+    return sp
+def survey(n):
+    pots,order=load(N); sp=lay(pots,order,n) if n>=0 else {}
+    S={}; onto={}
+    for name in order:
+        rows=pots[name]; pot=name.split(' pot at ')[1].split(' ')[0]
+        for a in sorted(rows):
+            r=rows[a]; ts,Ld=ld(r); p0=r[ts[0]][0]
+            off=next((t for t in ts if math.dist(r[t][0],p0)>E),None)
+            if off is None: continue
+            yp=None
+            for t in range(off,Ld+1):
+                pa=r[t][0] if t in r else (r[ts[-1]][0] if t>ts[-1] else r[ts[0]][0])
+                if yp is not None:
+                    s=pa[1]-yp
+                    if abs(s)>6+E: S[(pot,a,t)]=s
+                    if (name,a) in sp and t==Ld: onto[(pot,a,t)]=(s,sp[(name,a)][1])
+                yp=pa[1]
+    return S,onto,sp
+R={}
+for n in (-1,0,3,5,8):
+    R[n]=survey(n); print('n %d: steps over 6 mm on ways with the end tick %d; pieces spread %d'%(n,len(R[n][0]),len(R[n][2])))
+def diff(a,b,la,lb):
+    Sa,Sb=R[a][0],R[b][0]
+    only_a=sorted(set(Sa)-set(Sb)); only_b=sorted(set(Sb)-set(Sa))
+    print('STEPS OVER 6 mm: in %s and not in %s: %d; in %s and not in %s: %d'%(la,lb,len(only_a),lb,la,len(only_b)))
+    for k in only_a: print('   in %s alone: %s of %s, tick %s: %.2f mm (in %s that step is not over 6 mm)'%(la,k[1],k[0],k[2],Sa[k],lb))
+    for k in only_b: print('   in %s alone: %s of %s, tick %s: %.2f mm'%(lb,k[1],k[0],k[2],Sb[k]))
+diff(8,-1,'n 8','N as printed'); diff(8,3,'n 8','n 3')
+print('THE STEP ONTO THE END TICK of each spread piece (mm, signed; D is the difference R makes on the end tick):')
+keys=sorted(R[0][1])
+for k in keys:
+    print('   %s of %s, end tick %s: D %.2f | n 0: %.2f | n 3: %.2f | n 5: %.2f | n 8: %.2f'%(k[1],k[0],k[2],R[0][1][k][1],R[0][1][k][0],R[3][1][k][0],R[5][1][k][0],R[8][1][k][0]))
+for n in (0,3,5,8):
+    v=[abs(x[0]) for x in R[n][1].values()]
+    print('n %d: pieces with a step onto the end tick %d; the largest %.2f mm; over 6 mm: %d'%(n,len(v),max(v) if v else 0.0,sum(1 for x in v if x>6+E)))

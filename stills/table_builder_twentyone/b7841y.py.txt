@@ -1,0 +1,29 @@
+# B7841 5, entry 11: by sum on the joined top's print of B7715 (ticks), no start. stack.Donnie.0 and stack.Sal.9 of
+# the pot at 52,447, ticks 52,470 to 52,512: the world's place and the DRAWN place of each, a row a tick, and for the
+# pair: flat and height apart in the world and in the drawn. The 12 ticks of 2a1aed4b part 4 are marked *.
+# BESIDE EVERY NUMBER: my probe gives a piece no further row after 8 still counts (the later rule).
+import math
+F='/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'
+A='stack.Donnie.0'; B='stack.Sal.9'; MARK={52479,52480,52482,52483,52484,52485,52486,52487,52488,52489,52491,52492}
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+R={A:{},B:{}}; inpot=False
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'): inpot=' pot at 52447 ' in c[0]; continue
+    if inpot and c[0].isdigit() and c[1] in R: R[c[1]][int(c[0])]=(v3(c[3]),v3(c[4]),c[5],c[6])
+print('rows: %s %d (%d to %d); %s %d (%d to %d)'%(A,len(R[A]),min(R[A]),max(R[A]),B,len(R[B]),min(R[B]),max(R[B])))
+n=dict(dboth=0,dclose=0,wclose=0,same=0); 
+for t in range(52470,52513):
+    a=R[A].get(t); b=R[B].get(t)
+    def s(r): return 'no row' if r is None else 'w %s d %s %s' % (','.join('%.2f'%x for x in r[0]),','.join('%.2f'%x for x in r[1]) if r[1] else '-',r[3])
+    ex=''
+    if a and b and a[1] and b[1]:
+        wf=math.hypot(a[0][0]-b[0][0],a[0][2]-b[0][2]); wh=abs(a[0][1]-b[0][1]); df=math.hypot(a[1][0]-b[1][0],a[1][2]-b[1][2]); dh=abs(a[1][1]-b[1][1])
+        ex=' | world flat %.2f height %.2f | drawn flat %.2f height %.2f'%(wf,wh,df,dh)
+        if t in MARK:
+            n['dboth']+=1; n['dclose']+=(df<63 and dh<6-0.005); n['wclose']+=(wf<63 and wh<6-0.005); n['same']+=(math.dist(a[0],a[1])<0.01 and math.dist(b[0],b[1])<0.01)
+    print('%s%d | %s | %s%s'%('*' if t in MARK else ' ',t,s(a),s(b),ex))
+print('ON THE 12 MARKED TICKS: with a drawn row of both %d; drawn under 63 mm flat and under 6 mm in height %d; the world\'s so %d; the drawn of both within 0.01 mm of the world\'s %d'%(n['dboth'],n['dclose'],n['wclose'],n['same']))

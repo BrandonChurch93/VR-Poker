@@ -1,0 +1,39 @@
+B7841 (5), MY OWN LIST, ENTRIES 10 AND 11. The table's
+second builder. Written 2:07:29 PM MT, Monday December 14.
+On paper, by sum on my kept prints; no start.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts.
+
+ENTRY 10: WHICH ARE THE 3 STEPS OVER 6 mm MORE AT n 8
+(81652d22: 566 against 563 on N as printed). TOOL /tmp/
+b7841x.py (pushed beside this as b7841x.py.txt): /tmp/
+b7841n.py with its one line of comparisons replaced by
+"n 8 against N as printed" and "n 8 against n 3";
+parsed, not yet run; rule R and its spread in memory
+alone, as 81652d22. Run as: python3 /tmp/b7841x.py >
+/home/user/prints/b7841x.raw.txt; one run.
+ FORECAST
+ x1 3 steps in n 8 alone, 0 in N as printed alone.
+ x2 one is stack.Vince.5 of 22,653 onto its end tick
+    22,705 (7.14 mm down).
+ x3 the other two are within the spread (the 8 ticks
+    before an end tick) of pieces with D of 12 mm.
+
+ENTRY 11: WHAT IS DRAWN OF stack.Donnie.0 AND stack.
+Sal.9 OF THE POT AT 52,447 ON THE 12 TICKS OF 2a1aed4b
+PART 4 (52,479, 52,480, 52,482 to 52,489, 52,491,
+52,492), where the WORLD's rows of the two are at one
+height and 6.23 to 20.86 mm apart flat. TOOL /tmp/
+b7841y.py (b7841y.py.txt): from the top's ticks print
+of B7715, the two pieces' rows on ticks 52,470 to
+52,512: world's and drawn place, and for the pair flat
+and height apart in each; parsed, not yet run. Run as:
+python3 /tmp/b7841y.py > /home/user/prints/b7841y.raw.
+txt; one run.
+ FORECAST
+ y1 both have a drawn row on all 12 ticks.
+ y2 on at least 6 of the 12 the DRAWN places of the two
+    are under 63 mm apart flat and under 6 mm apart in
+    height.
+ y3 on none of the 12 is the drawn of BOTH within 0.01
+    mm of the world's.

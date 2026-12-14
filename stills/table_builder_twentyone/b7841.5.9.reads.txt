@@ -49,3 +49,12 @@ FALLEN, written before anything further:
  NAMED BEFORE IT IS MADE: grep -n -E '^   [0-9]+ \|' of
  the raw, the first 3 of each print, cut -c1-250 (the
  names my screen cut left out).
+
+A CORRECTION OF MY PAPER dfb46def (b7841.5.9.paper.txt),
+part 2, last paragraph. Written 2:07:29 PM MT. I wrote of
+the 28 pairs that end on the top "both at one pile's
+foot ... (the laying of 365340e2, seen from its other
+side)". That is not summed. MEASURED is only: 28 of the
+97 end, each by a stepping up 6 mm, after 9 to 20
+ticks; and the first three by name are at 755.00 under
+761.00 mm. Where the 28 lie in a pile: UNKNOWN. Mine.
