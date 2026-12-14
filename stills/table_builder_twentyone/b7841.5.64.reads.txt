@@ -1,0 +1,26 @@
+MY OWN DEFAULT, ENTRY 64 (set down here; a read by
+file, forecast first, said in my next mail): ON THE
+JOINED TOP 07307998, in the first table's files
+under src/scenes/table/ alone: (1) where takeSince
+is set and taken off, which entry 62's item 5 hangs
+on; (2) cards.ts about line 202 and after line 215,
+a NOT READ of the plain page. The table's second
+builder. Written 4:02:14 PM MT, Monday December 14.
+No start; no removal; nothing typed in any file of
+record. No file of the men's or the hands' is
+opened; a name found outside src/scenes/table/ is
+not searched for and stays NOT READ.
+SEARCH AND READ, NAMED BEFORE THEY ARE MADE
+ c1 git grep -n 'takeSince' 07307998 -- src/scenes/
+    table ':!*KEY*' | cut -d: -f2,3 : name and line
+    number alone, at most 40.
+ r1 src/scenes/table/cards.ts lines 196 to 253 on
+    the top (git show | awk by line), each cut at
+    200.
+ FORECAST
+ k1 takeSince stands in at most four files under
+    src/scenes/table/, things.ts one of them.
+ k2 cards.ts 202 asks pileAt for the height a thing
+    on its way will land at (pathAt or its end).
+ k3 lines 216 to 253 hold the end of a path (the
+    thing set down, data.path taken off).
