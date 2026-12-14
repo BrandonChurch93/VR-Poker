@@ -1,0 +1,115 @@
+B7824 (3)(iv) / B7830 (4), THE NINTH OF MY ORDER: THE OTHER
+TWO PIECES RULE R LEAVES, AND WHAT ELSE CHANGES ON THE TICKS
+On paper, by sum on my own kept prints, seed 2 alone. No
+start for it; nothing typed in the game's files. The
+table's second builder, written 12:43:52 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET.
+
+MY MISSES (1)
+ 1. Forecasts u1 and u3 FELL in part (below); written and
+    pushed before this paper.
+
+GUARD: nothing in B7834 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824u.py > b7824u.raw.txt, EXIT 0, 0 s, 26 lines;
+ rule and forecast pushed first (af9f0ab3). N = 5a950737
+ (B7599's print); OLD = cea4e0a2 (B7640's print), which
+ holds the height laid ahead on path rows. On every run
+ printed N's drawn height and OLD's are the same.
+
+1. stack.Sal.13 OF THE POT AT 52,447 (end tick 52,489; last
+ tick printed 52,514; last height 851.00)
+  ticks              N, mm    column 7   laid ahead in OLD
+  52,487             849.59   path       851.00
+  52,488             850.65   path       851.00
+  52,489 to 52,500   851.00   path       851.00
+  52,501             857.00   path       857.00
+  52,502 to 52,503   857.00   rest       none
+  52,504             854.99   rest       none
+  52,505             850.37   rest       none
+  52,506 to 52,514   851.00   rest       none
+ Up 6 mm in one tick on a path row, the height laid ahead
+ going with it; then down again at rest over two ticks
+ (2.01 and 4.62 mm) to 0.63 mm UNDER its last height, and
+ up 0.63 mm onto it.
+
+2. stack.Donnie.18 OF THE POT AT 62,095 (end tick 62,135;
+ last tick printed 62,165; last height 827.00)
+  ticks              N, mm    column 7   laid ahead in OLD
+  62,133             825.83   path       821.00
+  62,134             826.71   path       821.00
+  62,135 to 62,137   827.00   path       821.00
+  62,138 to 62,149   821.00   path       821.00
+  62,150 to 62,156   821.00   rest       none
+  62,157 to 62,165   827.00   rest       none
+ The way comes in at 827.00 while the height laid ahead is
+ 821.00 already 2 ticks before the end; 3 ticks after its
+ end it steps down 6 mm to it (the step R takes); 19 ticks
+ later, at REST, it steps up 6 mm in one tick to 827.00,
+ its last height.
+
+3. WHAT ELSE CHANGES ON THOSE TICKS (tick, mm, column 7)
+ The pot at 62,095, ticks 62,155 to 62,158: 3 of 12 pieces.
+  stack.Vince.6 (end tick 62,142): 821.00 on all four; path
+   on 62,155, rest from 62,156.
+  stack.Donnie.18: 821.00 rest, 821.00 rest, 827.00 rest,
+   827.00 rest.
+  stack.Vince.4: 827.00 path, 827.00 path, 833.00 path,
+   833.00 path; the height laid ahead the same as drawn.
+ So on tick 62,156 stack.Vince.6 comes to rest at 821.00,
+ the height at which stack.Donnie.18 rests; on the next
+ tick stack.Donnie.18 (at rest) and stack.Vince.4 (on its
+ way's end) both go up 6 mm. How far apart flat the three
+ lie: not summed; UNKNOWN.
+ The pot at 52,447, ticks 52,501 to 52,505: 3 of 11 pieces.
+  stack.Sal.9: 845.00, 845.00, 842.99, 839.00, 839.00, at
+   rest on all five.
+  stack.Sal.13: 857.00 path; 857.00, 857.00, 854.99, 850.37
+   at rest.
+  stack.You.14 (end tick 52,490): 833.00 on all five; path
+   to 52,504, rest on 52,505.
+ So stack.Sal.9 comes down 6 mm on ticks 52,503 and 52,504
+ and stack.Sal.13 comes down 6 mm one tick after it, on
+ 52,504 and 52,505, both at rest.
+
+4. WHAT IT SAYS, by sum
+ a. All four pieces of b66f7bfc move by one piece's height
+    AFTER their end tick, and at least once each at rest or
+    with the height laid ahead moving on the same tick. No
+    rule that lays the height laid ahead on path rows from
+    the end tick reaches those moves; rule R is such a
+    rule.
+ b. For stack.Donnie.18 of 62,095 rule R does what it is
+    made for (821.00 from the end tick) and the piece then
+    stands 6 mm under its last height for 22 ticks, until
+    the rest lifts it. Under R its step onto the end tick
+    is -5.71 mm and its step at rest +6.00 mm stays.
+ c. The moves at rest are steps of 6.00 mm in one tick (up)
+    or 2.01 and then 3.99 or 4.62 mm in two ticks (down),
+    one of them going 0.63 mm under.
+
+THE LEAST CHANGE, by sum: none new.
+
+THE FORECAST, LINE BY LINE (af9f0ab3)
+ u1 on its end tick N prints 827.00 and OLD holds 821.00:
+    STOOD; on a later path row the height laid ahead is
+    827.00: FELL (821.00 on every path row).
+ u2 stack.Sal.13 off its last height on rows at rest:
+    STOOD.
+ u3 2 to 6 pieces change, stack.Vince.4 among them: STOOD
+    (3); another with its end tick on 62,156 or 62,157:
+    FELL.
+ u4 2 to 6 pieces change, stack.Sal.9 among them: STOOD
+    (3).
+ u5 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:43:52 PM MT: available column 7183 MB; / 7666 MB;
+ the pgrep line 0; the tree 7a5b884d on
+ twentyone/local-fan-fourth, changes 0, zz 0.
