@@ -1,7 +1,7 @@
 ONE PAGE (B7901 4 b): WHAT THE JOINED TOP DRAWS OF A
 POT'S PIECES THAT MY SCRATCH TREE "OLD" DOES NOT. The
 table's second builder. First written 2:49:14 PM MT;
-this print, with three parts more, 3:35:37 PM MT, Monday
+this print, with five parts more, 3:46:54 PM MT, Monday
 December 14. For a reader who has not followed the
 entries.
 
@@ -90,6 +90,15 @@ to 111, 163; 90ee9145 and the paper of entry 48).
  still lies, 4,886 more a piece drawn at its end
  before its thing is; 295 neither. OLD there: 1,476;
  0; 384; 1,092.
+ THE TWO CHANGES APART (8107f0a0): my scratch tree
+ 1679c4e3 has the cut by nth and not OLD's raised
+ landing place. In the six pots: TOP 23,196, it 3,649,
+ OLD 1,476 pair-ticks; with it, as on OLD, no pair-tick
+ holds a piece drawn off while its thing still lies.
+ A SECOND SEED (1987, prints in hand; 9efbfec3): in 16
+ of its 23 pots TOP's pieces are drawn leaving on one
+ tick; there 61,726 | 4,288 pair-ticks, and 47,952 | 0
+ with a piece drawn off while its thing still lies.
 
 NOT READ: pileAt (whether it counts a piece still under
 way; "the same pile top" hangs on it); goTicksBy;
@@ -111,6 +120,6 @@ TOP's print has no such piece.
 EVERY NUMBER: MEASURED by my own tools on my probes'
 prints (e665e0cf, a93b3e8d, 4556138b, 7ba73ea6,
 83e4e662, b7905.3.paper.txt, and those named above;
-reads f9d5dee0, 327d437a); seed 2, one night; my
+reads f9d5dee0, 327d437a); seed 2 but where said; my
 probe gives a piece no further row after 8 still
 counts; NOT CAST by the first table. Headset: UNKNOWN.

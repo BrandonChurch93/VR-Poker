@@ -132,3 +132,8 @@ THE PLAIN PAGE, FOUR LINES MORE, written 3:35:37 PM MT:
  8107f0a0), by the numbers of those papers alone.
  FORECAST p1: the page has 116 lines and a part
  headed "THE CHANGE THAT MOVES THE TICK".
+ The read made 3:46:37 PM MT; p1 STOOD (116 lines;
+ the part is at lines 71 to 92). The edit made 3:46:54 PM
+ MT: nine lines after line 92 (the two changes apart;
+ a second seed), the head's time, and "seed 2, one
+ night" made "seed 2 but where said". 125 lines.
