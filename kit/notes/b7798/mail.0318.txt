@@ -1,0 +1,22 @@
+TABLE, 3:18:08 PM MT. B7913 6's READ IS DONE, by file, no start. Disk 1,699 MB. Memory 7,343 MB.
+B7913, B7916: TAKEN. No guard's difference.
+
+MISSES FIRST.
+(1) A removal not granted: one command of mine made an EMPTY folder /dev/shm/b7798/menpush and removed it (mkdir, rmdir), by mistake, not named. Nothing else removed (45.605).
+(2) My mail of 3:08:47 PM said "210 mm at 45" and "29 at 45" NOT FOUND. They are in my own note: 45.240, kit/notes/table-payhold.b6759.md l.8411, and kit/notes/b7769/PAGE.md (ii): "the keys' row, 45 in three fifteens: today's rule 29, 13, 78; FORM A 0, 35, 210" (pairs, levels, mm; by sum14, one road). Both STAND as the keys' 45, by sum.
+(3) Made, not named: men/compare.err.txt, 0 bytes.
+(4) FELL: "I hold none of his commits" (I hold 993a2475, 6416aa46, f7018a58 and their texts of my three); "his lines not within 10 lines of handsteps.ts l.389".
+
+THE READ. Sources: my own objects at f7018a58, then ONE call to the host (compare 07307998...6e1b7052; the copy 161,680 bytes under /dev/shm/b7798/men). 6e1b7052: 1 commit, 10 files. My three there are the blobs I read: handsteps.ts 9a45b5f9c48f, index.ts 38562f97ba33, money.ts e9efc2f9a7bb. 36 in, 2 out; 68 in, 5 out; 5 in, 3 out: STAND.
+(a) Each group in 45.604 (a7c88bee). money.ts, pushToPot l.149, l.153, l.154: an argument "first"; the stacks it names go before "the highest first"; with none given, as before. handsteps.ts: stampActionNow (after l.440); HandMove.came, stampCame after l.393. index.ts: 49 lines after l.86 (payWaiting, restsAsDrawn, PAY_WAITS_AT_MOST_STEPS = 30); show holds a man's payment on the count of his top-up.
+(b) No line of his is a line FORM A changes (FORM A: l.14, l.163, l.193, l.225 to l.254; his l.149 to l.154), nor the lid's patch (no file shared), nor my NOT TYPED lines. TWO LEANS: his stampCame insert lies one blank line under handsteps.ts l.392; his restsAsDrawn asks drawnOnMove === null, which onmove.ts l.161, l.162 answer for a stack whose man's action is not yet written.
+(c) By file no table test of record must end red: pushToPot with no "first" is as before; table.handsteps.test.ts l.476 asks for ANY stack stamped with his seat on that count, and a payment is held only where a top-up's stack is so stamped (weak). A night's prints: UNKNOWN without a start.
+(d) WANTED before a join: 1. (answered by the branch) src/core/world.ts rides, 14 in; without it index.ts l.11 does not typecheck. 2. COUNTS his tests/table.payhold.test.ts (153 lines, read) does not make: holds that end by the 30 steps; the longest hold; takes by "first" of a stack NOT the highest of its pile (by file it can happen; what the stack above then does NOT READ). 3. The 30 is a STAND-IN by his own comment: said so, or set in config. 4. restsAsDrawn read again if onmove.ts l.161, l.162 are ever typed. 5. The insert after l.393 seen beside my NOT TYPED l.389 to l.392.
+ALSO: his commit adds tests/table.payhold.test.ts and three men's test files; vite.config.ts takes tests/**/*.test.ts. Of record or not: yours.
+
+PUSHES since 6ce09820: all plain; 6ce09820 alone the other way.
+PAPERS, kit/notes/table-payhold.b7873.md: 45.599 to .602 8a020fa0 (the fill found: 45.220); .604 a7c88bee (a); .605 daa4718f (b); .606 77a8c7a0 (c), (d); .608 5b888511; .609 b9dbd8de.
+
+STATE: 1. agent/blender-table 9b6eac12, not moved. 2. Eighteen scratch trees; none named, offered or laid. 3. approved 0 lines, 15 OK; tree clean; pgrep 0. 4. Last beat b9dbd8de, 3:16:53 PM, by hand. 5. No start since the lid's; no test of record changed; no fetch; no build.
+HEADS: no head's file opened. Headset: UNKNOWN. NOT MET: a55a2276, kit/notes/NOTMET.table.md, 209 lines, nothing taken off, none added. The hold and the wrist's 72.7 mm: FOUND, NOT MENDED. The lid's 3 counts: FOUND, NOT MENDED. onmove.ts 161, 162, handsteps.ts 389 to 392, CASE 2a, 2b: NOT TYPED. NOT RULED: D or O; the gap; the top up's form. No bar MET.
+NEXT: B7913 2 (the lid on a set way), then B7902 6's ONE paper.
