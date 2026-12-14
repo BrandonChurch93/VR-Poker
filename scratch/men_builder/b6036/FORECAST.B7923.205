@@ -1,0 +1,9 @@
+FORECAST.B7923.205 (men_builder, 3:42 PM MT, Dec 14). A SECOND WIDENING for NEXT 1 (g) and (i), pushed before these reads. No start, no checkout, nothing written but my own paper.
+MISS FIRST: .204 did not name the lines that say which seats the game tops up, nor the lists the groups are made from. Named here before they are read.
+STOOD/FELL of .204: CJ6 STOOD IN PART and CJ5 of .203 FELL (handsteps.ts l.450 to 456, stampMen, writes the action of a stack pushed with no action on its stamp: at once when his action began on first - 1 or later, else after waitTicks with whatever he does then; index.ts l.133 writes it on the push's tick only when the hold ended ready). CJ7 STOOD for money.ts alone (toPot l.254 to 261 moves the taken stack; no line there touches a stack above it). CJ8 STOOD as a forecast only (kit note l.67 "30 to 60 s"; no measured line). CJ9 open. CJ4 of .203 STOOD (tests/men.heldpush.test.ts has one asking, l.250, the wrist bar; its rail lines are prints).
+READS on 6e1b7052:
+(18) vite.config.ts lines 335 to 365 (cap 31); lines holding NIGHT_TESTS, BROWSER_TESTS, namesNight or asksNights (cap 20); the 14 lines from "const NIGHT_TESTS" (cap 14).
+(19) src/game/game.ts lines 1188 to 1209 (cap 22); src/game/numbers.ts lines holding menInOrder (cap 5).
+(20) config/showcase.json by python3 from git show: the game group's keys holding men or TopUp, their values cut at 120 (cap 8).
+(21) lines holding "WRIST_PACE_M =" in tests/men.heldpush.test.ts and src/scenes/men/reach.ts (cap 4).
+FORECASTS: CJ10 Sal is in the game's men in order and the top up line is the same for him (6 in 10). CJ11 none of the three scratch tests is in NIGHT_TESTS by name, so each falls in unit as the lead read (7 in 10).
