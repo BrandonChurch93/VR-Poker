@@ -8475,3 +8475,7 @@ Reading only, no start, no line typed, no fetch:
  d. a grep of "cigar_box" over tests/table.*.ts (names and counts, then the lines that read its size, top or place).
 No file of the men's, the hands', the shop's or the heads' is opened. FOUND or not, NOT MENDED.
 Nothing named, offered or laid. No bar MET.
+
+## 45.250 (9:30:14 AM MT, Dec 14) B7777 5 ON PAPER: the cigar box by file: kit/notes/b7777/PAGE5.md, glbbox.out.txt. FOUND, NOT MENDED. No start; no line typed
+The lid stands open by its builder's lines (build_props.py l.1232, l.1257, l.1267, 102 degrees) and by the plan (layout.ts l.310). The body is the 50 mm of kinds.ts l.54; the lid is 145.5 mm more and leans 38.3 mm out behind. The rule reads the body alone (halfOf 25 mm, a circle of 71 mm, the top at 25 mm); no line read by me reads the lid.
+Nothing named, offered or laid. No bar MET.

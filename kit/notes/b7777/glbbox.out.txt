@@ -1,0 +1,6 @@
+table_props.rough.glb
+  node 8 table.thing.cigar-box T None R None S None children []
+    prim 0 prop.cbox.mat                      verts    660  x  -109.0 to   109.0  y   -25.0 to   170.5  z  -109.3 to    77.3 mm
+table_props.film.glb
+  node 8 table.thing.cigar-box T None R None S None children []
+    prim 0 prop.cbox.mat                      verts    804  x  -109.0 to   109.0  y   -25.0 to   170.5  z  -109.3 to    77.3 mm
