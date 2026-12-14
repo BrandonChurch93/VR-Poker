@@ -1,0 +1,60 @@
+MY DEFAULT AFTER THE LAST ITEM: DOES THE JOINED TOP
+(07307998) HOLD THE SAME LINES AS OLD (cea4e0a2, my
+scratch tree) IN THE READER OF A HAND'S STEPS AND
+ITS ASKER? The table's second builder. Written
+4:57:12 PM MT, Monday December 14. git diff, git
+grep and git show alone, two files under
+src/scenes/table (handsteps.ts, onmove.ts), each
+look named in a pushed line first
+(b7976.d.reads.txt, 76 lines). No start, no
+checkout, nothing typed in a file of record. A
+read; nothing is cast. Headset: UNKNOWN. OLD is
+scratch; nothing is offered.
+
+READ BY FILE
+ 1 The reader placeOnMove is the same on both: the
+   top's handsteps.ts 296 to 309 against OLD's 299
+   to 312; the diff has no hunk in it.
+ 2 The asker onMoveOf is the same on both: the
+   top's onmove.ts 158 to 170 against OLD's 197 to
+   209; the diff has no hunk in it. So on the top
+   too a thing is drawn where the world has it
+   only when the tick is at or past the drawn
+   way's landing and the world's path is over.
+ 3 The whole difference of the two files, from OLD
+   to the top: 4 lines added, 55 taken out, in 4
+   hunks (git diff --numstat and -U0):
+   a aloneSteps (handsteps.ts; the top 456 to 457,
+     OLD 459 to 469, with POT_APART_TICKS = 3 at
+     OLD 86 to 88). For a move that goes ALONE the
+     top gives every piece the same tick to go
+     from, "cutAt: known". OLD gives the nth piece
+     of a pot the later of that tick and move.first
+     + nth x 3 + 1. OLD's own words: "Before this
+     every piece of a pot that went alone was drawn
+     off its place on the one tick the action was
+     written."
+   b landingOf (onmove.ts; the top 30 to 31, OLD 31
+     to 70 with the import at 14). OLD raises a
+     stack's landing place by the stacks still on
+     their way to lie under it (underYet). OLD's
+     own words: "SCRATCH ... typed, not run, not
+     type-checked".
+
+WHAT THIS PAPER DOES NOT TELL
+ - Whether hunk a is the whole of the top's fault.
+   It speaks of a pot that goes ALONE. By my
+   earlier papers, not looked at again now: on one
+   night 16 pots of 23 with every piece drawn
+   leaving on one tick, and 9 of 23 stamped alone.
+   The two counts are not one, and which pots are
+   in both is NOT READ here.
+ - The other files under src/scenes/table: not
+   compared here.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
+
+FORECASTS
+ FELL: f9, f10, and the clause of f8. STOOD: f3,
+ f4, f8 in its lines.

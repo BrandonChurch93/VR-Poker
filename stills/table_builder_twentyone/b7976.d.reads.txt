@@ -43,3 +43,34 @@ cut at 200)
  f10 what OLD has and the top has not is the late
     let go: withNamedTouch, arriveBy,
     lateLeastShare.
+
+f5, f6 AND f7 MADE 4:56:34 PM MT; written 4:57:12 PM MT.
+ FELL, written before anything further: f9 (the
+ top's placeOnMove 296 to 309 holds arriveBy on 305
+ and 308 as OLD's 308 and 311 do; the diff has no
+ hunk in it) and f10 (the late let go is on both;
+ what OLD has and the top has not is other: below).
+ f8 STOOD in its lines and FELL in its clause "but
+ for the line before": the top's onmove.ts 163 to
+ 170 are OLD's 202 to 209 and the diff has no hunk
+ there.
+ f7, the whole diff (4 hunks; 4 added, 55 taken
+ out, the numstat's sum):
+  handsteps.ts OLD 86 to 88: POT_APART_TICKS = 3,
+   on OLD alone.
+  handsteps.ts OLD 459 to 469 against the top's 456
+   to 457, aloneSteps: the top gives every piece
+   "cutAt: known"; OLD gives a pot's piece of nth
+   over 0 "Math.max(known, move.first + move.nth *
+   POT_APART_TICKS + 1)". OLD's own words there:
+   "Before this every piece of a pot that went
+   alone was drawn off its place on the one tick
+   the action was written."
+  onmove.ts OLD 14: an import of footprintHolds and
+   halfOf, on OLD alone.
+  onmove.ts OLD 31 to 70 against the top's 30 to
+   31: OLD adds offTheClock and underYet and raises
+   landingOf by what is still on its way to lie
+   under a stack; OLD's own words there: "SCRATCH
+   ... typed, not run, not type-checked".
+NO READ MORE IS NAMED. The paper follows.
