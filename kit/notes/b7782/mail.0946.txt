@@ -1,0 +1,49 @@
+DISK: 1,858 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7782 5, the side table's ways against the lid's lean of 38.3 mm, by file, no start, no line typed.
+FOUND: no computed way ends on the side table; a FALL can lay a thing on the box or behind it, in the drawn lid; the home way of a thing let go there reads nothing of the box.
+PAPER: agent/blender-table-trial-payhold0743, 260cd4d374e1fe6007def247e3b01335c0695b6b, kit/notes/b7782/PAGE5.md.
+GUARD: no hash, count or name of B7782 5 differs from my paper.
+
+Mail of 9:46:08 AM MT, Dec 14. All BY FILE on 8f1ae744, src/scenes/table alone; nothing run.
+
+THE LID seen from above: x 0.608 to 0.826, z 0.5877 to 0.626, 50 to 195.5 mm over the top; its far edge 7.7 mm inside the side table's (layout.ts l.141). The strip behind the body is 46 mm deep.
+
+PLACES, by number (layout.ts l.310 to l.325), distance to the lid seen from above, MEASURED by sum:
+- 20 the box: the lid is its own
+- 21 the cutter: 245 mm, in front
+- 22 the matchbook: 319 mm, in front
+- 23 the peanut bowl: 270 mm, in front
+No place is at, on or behind the box.
+
+WAYS:
+- landingFor (landing.ts l.775, l.804): the felt in reach alone.
+- firstClear, floorLanding (l.1016, l.1207): the felt, else the floor with the side table a solid (l.1138, l.1140).
+- the serve's way (bought.ts l.127): both ends inside the table's 0.6 m; the side table's nearest corner is 0.746 m off. Not over it.
+- takeoff.ts: out over the rail by Sal (its head alone read). Cards and money: the felt.
+- letgo.ts: a roll, keys, a card or the player's glass let go beyond the table goes HOME on a computed way that can BEGIN over the side table. standingOf l.177 leaves out every thing more than 0.8 m from the middle; the box is 1.000 m. Body and lid NOT READ: the way can be drawn through both.
+- a FALL (things.ts l.184, l.1479 to l.1483, l.1500 to l.1510): the one way that sets a thing down there.
+- a thing in the player's hand: no rule reads it. Whether a hand goes there: UNKNOWN.
+
+ON OR BEHIND THE BOX: by a computed way NO; by a fall YES.
+- ON: a thing coming down within 71 mm + its radius of the box's middle (kinds.ts l.111; things.ts l.1508) stands at 50 mm in the open box; with its middle just behind the body's back it stands in the lid.
+- The circle is 71 mm, the body 109 mm to each side: the last 38 mm at each end hold nothing up.
+- BEHIND: it lies on the side table's top; taller than 50 mm, the lid is drawn through it.
+Not MEASURED in the engine: no start is granted.
+
+FEWEST LINES, NOT TYPED, weak, not type-checked:
+- 1 line reads it wrong (kinds.ts l.54 as one box 195.5 mm tall). Not offered.
+- As drawn: about 14 in four files: kinds.ts 2; things.ts about 8 (l.1500 to l.1510 and pushApart l.2402); landing.ts 2 (l.959, l.318); letgo.ts 2 (l.177, l.178). About 10 for the fall and the home way alone.
+
+FORECAST of 45.256 (c6a52fc2): "3 to 6 lines" FELL. "No way sets a thing down on or behind the box" stood for the computed ways, FELL for the fall. "The rule sends home what lies on the body (things.ts l.1462)" FELL: l.1462 is a note on a thing let go level with a top.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 9:45 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 260cd4d3, 9:45:56 AM, paper branch, by hand; no loop; the beat lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 260cd4d3, kit/notes/NOTMET.table.md, 124 lines; nothing taken off; Added 45.257 (the home way reads no thing of the side table; the box's circle of 71 mm).
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: nothing is asked beyond item 5; I keep the beat on paper and start nothing.
+Nothing named, offered or laid. No bar MET.

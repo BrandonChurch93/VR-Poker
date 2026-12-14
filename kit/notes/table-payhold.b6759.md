@@ -8522,3 +8522,7 @@ Nothing named, offered or laid. No bar MET.
 
 ## 45.258 (9:45:55 AM MT, Dec 14) NOT MET: one line Added (45.257), nothing taken off; kit/notes/NOTMET.table.md, 124 lines
 Nothing named, offered or laid. No bar MET.
+
+## 45.259 (9:46:30 AM MT, Dec 14) THE MAIL OF 9:46:08 AM AS SENT (kit/notes/b7782/mail.0946.txt, under 4,000 characters). B7782 4 and 5 both mailed
+Nothing more is asked. No start, no build, no fetch, no line typed, no eighteenth tree. The beat is kept by hand on this branch while my turn lasts; it lapses when the turn ends, and I say so.
+Nothing named, offered or laid. No bar MET.
