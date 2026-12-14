@@ -15,3 +15,10 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841ay.py
  FORECAST
  y1 the 8 pairs sum to 27 (TOP less A).
  y2 each of the 8 holds stack.Donnie.8.
+
+THE TOOL RUN 3:47:41 PM MT, exit 0, 20 lines; written
+ 3:47:59 PM MT. y1 and y2 STOOD.
+A MISS OF MINE: with the run I compared the first 9
+ lines of this raw with tool aw's raw (cmp; the
+ same) and had not named that compare first. No
+ number is changed by it.

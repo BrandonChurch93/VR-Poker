@@ -1,0 +1,50 @@
+MY OWN DEFAULT, ENTRY 56: THE 27 PAIR-TICKS BETWEEN THE TOP
+AND MY SCRATCH A IN THE POT AT 57,687 ALL HOLD ONE PIECE,
+stack.Donnie.8, WHICH A'S AND OLD'S PRINTS STOP EARLY. The
+table's second builder. Written 3:47:59 PM MT, Monday
+December 14. By sum on three prints in hand; no
+start; no removal; nothing typed in any file of
+record. One seed (2). The tool and the forecasts
+were pushed first (299253fd: b7841.5.56.reads.txt
+and b7841ay.py.txt).
+BESIDE EVERY NUMBER: my probe gives a piece no
+further row after 8 still counts (the top's by its
+later rule; A's and OLD's by its earlier: e9c5898a);
+cast by my probes' prints; NOT CAST by the first
+table. Headset: UNKNOWN. A (1679c4e3) and OLD
+(cea4e0a2) are my scratch trees; nothing is offered.
+
+MEASURED: python3 /tmp/b7841ay.py > /home/user/prints/
+ b7841ay.raw.txt, run once 3:47:41 PM MT, exit 0, 20
+ lines, sha256 242f4926fc50075dea1cdb0b55a5360c68e0e7
+ 9546b4e7c5d91996f7f61e7dab (the raw is not pushed).
+ The top differs from A in 8 pairs of that pot; the
+ top less A, summed: 27; each of the 8 holds
+ stack.Donnie.8 (TOP | A | OLD):
+  stack.Donnie.8 + stack.You.9      8 | 0 | 0
+  stack.Donnie.6 + stack.Donnie.8   6 | 0 | 0
+  stack.Donnie.8 + stack.You.6      4 | 0 | 0
+  stack.Donnie.8 + stack.Sal.3      3 | 0 | 0
+  stack.Donnie.8 + stack.Donnie.9   2 | 0 | 0
+  stack.Donnie.8 + stack.Sal.10     2 | 0 | 0
+  stack.Donnie.16 + stack.Donnie.8  1 | 0 | 0
+  stack.Donnie.8 + stack.You.12     1 | 0 | 0
+
+WHAT STANDS FROM THIS
+ Entry 54's item a is closed by count: the 27 lie
+ with the one piece of that pot that A's and OLD's
+ prints stop early (57,687, stack.Donnie.8:
+ e9c5898a). So in the pot at 57,687 no difference
+ between the top and A is found that is not my
+ probes' limit. Whether A and OLD draw those 27 is
+ NOT TOLD by their prints.
+
+FORECASTS
+ None fell (y1, y2).
+A MISS OF MINE: one compare of two raws of mine was
+ made before it was named (said in the reads).
+
+WHAT THIS PAPER DOES NOT TELL
+ What is seen from a seat. More than one seed. Any
+ bar. FOUND, NOT MENDED; nothing chosen, offered or
+ laid; A, N, C and OLD stay scratch.
