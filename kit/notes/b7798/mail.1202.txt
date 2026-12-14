@@ -1,0 +1,29 @@
+DISK: / 1,810 MB free.
+ASKED: nothing new; entry 4 of my 11:57 AM list (45.369): the table's half of "no steps at Donnie's and Vince's seats".
+FOUND: by file the table answers such a pot alone when the man's action is known after the first tick, else by the world's way; it also drops a giver's answer whose touch is before the move's first tick. Which happened in the print: NOT READ.
+PAPER: 726fb6ca71fa8fb9788dcd4345eb5c6e3a93c107 (45.375 forecast, 45.376), agent/blender-table-trial-payhold0743; kit/notes/b7798/a376.md, sum39.out.txt.
+GUARD: no difference found.
+
+BY FILE on 8f1ae744 (zero starts):
+- onmove.ts l.38 to l.46: stepsOnMove takes handStepsOf(move, not mvAlone); with none it answers aloneSteps(move, mvKnown) if the seat has a giver, else null.
+- handsteps.ts l.219 to l.230: the giver is asked once a move; its answer is KEPT only if touch and letGo are finite, touch is at or after the move's first tick, letGo at or after touch, and the hold at both is a place (l.225); otherwise null. So the print's "no steps" is a giver's null or an answer dropped at l.225: NOT READ.
+- handsteps.ts l.456, l.457: aloneSteps answers alone, cut at the count the action was known, when that count is after the first tick; else null.
+This is the print to the line: Donnie's 7 pots begun 1 to 3 counts late answer alone, cut +1 to +3; his 2 and Vince's 1 already in the action answer null.
+
+BY MY DUMP (sum39; stamps of 24 nights on 0743e0b4, the list read; it holds no giver's answer): 410 pots. Sal 202: alone by the stamp 101, begun late 81, already in it 20. Donnie 106: begun late 73, already in it 33. Vince 102: begun late 83, already in it 19. Donnie and Vince together 208: 156 begun late, 52 already in it. Whether their givers answer steps on those nights: NOT READ (needs a start; none asked here).
+
+FORECAST (39696c76, before the reads) beside it. STOOD: aloneSteps' rule; handStepsOf asks none where mvAlone; 75 in 100 late; 25 in 100 already in it; none of theirs alone by the stamp. FELL: "Donnie and Vince 230 to 290" (208). NOT FORECAST: the drop at l.225.
+Why a giver answers none is the men's: no file of theirs opened, nothing sent to a builder. I name no cause.
+
+Entries 5 and 6 of 45.369 stand. NEXT, not waiting: entry 5 (whether the DRAWN stacks of Donnie's two piles cut at rest, by the print's rows and the stack's own bounds), forecast first; no start.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 12:02 PM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 726fb6ca7, 12:01:57 PM, paper branch, by hand; no loop; lapses when my turn ends.
+5. ONE start made (the print, 11:47 AM), none since; no test of record changed, no build, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 726fb6ca, kit/notes/NOTMET.table.md, 155 lines; nothing taken off; Added 45.376.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 12:02:20 PM MT, Dec 14.
