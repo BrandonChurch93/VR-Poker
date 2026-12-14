@@ -144,3 +144,23 @@ ROUND 8, named at 9:55:56 AM MT: a read of the start's own print
 
 ROUND 8 as made, written at 9:57:12 AM MT
  40 lines printed and read. Nothing further is named.
+
+ROUND 9, named at 9:58:33 AM MT: for the table of B7787 (5), no start
+ In the home repository, listings only, no file opened:
+ a. git for-each-ref --format='%(objectname) %(refname:short)'
+    | grep -i twentyone | grep -v -i KEY
+ b. git ls-remote origin | grep -i twentyone | grep -v -i KEY
+ c. for each hash of a and b, and for 1679c4e3, cea4e0a2,
+    2496666c and fb4b3b9c:
+    git merge-base --is-ancestor <h> 07307998 (its exit);
+    git merge-base --is-ancestor 07307998 <h> (its exit);
+    git rev-list --count 07307998..<h>;
+    TZ=America/Boise git log -1 --date=format-local:'%b %-d
+     %-I:%M %p' --format='%h %an %ad %s' <h>;
+    git diff --numstat 07307998 <h> (names and counts alone),
+    printed whole for src, config and tests; for other paths the
+    count of files alone.
+ d. my own prints that hold one of those hashes, name and line
+    number alone:
+    grep -n -E '<the hashes, first 8>' /home/user/prints/*.txt
+    | grep -v -i KEY | cut -d: -f1,2 (counted by file).
