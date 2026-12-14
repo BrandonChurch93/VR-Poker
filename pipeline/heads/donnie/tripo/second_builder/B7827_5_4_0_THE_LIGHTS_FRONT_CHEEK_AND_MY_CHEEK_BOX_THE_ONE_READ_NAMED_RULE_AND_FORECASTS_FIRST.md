@@ -54,3 +54,25 @@ lies outside my box, or it cannot be brought to my frame.
 F231. The branch's head begins 23fd600644.
 
 No bar MET. Nothing named, offered or laid.
+
+## Added 12:46 PM MT, AFTER the one read and BEFORE the sum
+
+The read is made (one call; the paper's blob 035dd21f0056, 5,019 B,
+kept at /dev/shm/s1/b7827/light_paper.json, in no commit). His paper
+gives ONE point in the room for his front cheek: 0.72, 1.18, 0.05.
+It names no box, no still and no file for the place. So the sum is
+this, by b7827.frontcheek.py (pushed with this part, before it runs):
+
+- his point is brought to the head's rest position by the fit of
+  B7328 (still A: film, rest), and thrown onto still A by the seat's
+  camera; the seen skin under it and the seen skin nearest it are
+  set against my four boxes, flat (x, y) and in three dimensions.
+- SAME PLACE if the seen skin under his point lies inside my cheek
+  box. If not: metres to the box's middle and nearest edge.
+- The fit is a MODEL of ONE still at rest. The laugh's turn of the
+  head against a point fixed in the room is NOT SUMMED.
+
+F232, not blind to his paper, blind to the sum. By hand, the head
+at about 0.79, 1.25, 0 facing -x: his point is about 0.05 to his
+left, 0.07 down, 0.07 forward. It falls BELOW my cheek box, 0.01
+to 0.04 m from its nearest edge; it is NOT the same place.
