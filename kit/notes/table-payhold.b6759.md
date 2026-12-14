@@ -9833,3 +9833,8 @@ SO: 45.305's 0.35 mm (the drawn stack over its box), 45.316's and 45.340's diffe
 One thing seen in the body, not a red: a thing whose place is not finite is drawn at 0, 0, 0, the table's middle at the floor's height, not hidden. Whether a place can be not finite at the draw: NOT READ.
 FORECAST (45.417) beside it: "it changes no finite number": FELL in the letter (a finite number beyond 10,000 is held to 10,000), STOOD for every place on or about the table. "No lift, no fit, no scale": STOOD. "The differences stand at the draw": STOOD. NOT FORECAST: a place that is not finite is drawn at 0, 0, 0.
 Nothing named, offered or laid. No bar MET.
+
+## 45.420 (12:51:00 PM MT, Dec 14) roll-up sent 12:50:30 PM (mail.1250.txt; the first under B7834 3; the next about 1:25 PM); 3 (v) entry 9: NOT MET l.135's "the vertex program's own lines NOT READ": reads NAMED, FORECAST first
+READS named before they are made (8f1ae744; src/core is not my folder: read, not typed): rg -n "gl_Position" src/core src/scenes/table (the lines, cut at 200 characters, the first 12); then 10 lines by sed before each hit that stands in the program the instanced things are drawn by (the one src/core/instances.ts names, or draw.ts's own), to see what the place of a vertex is made of.
+FORECAST: one program serves the instanced things; a vertex's place is the view and projection times the instance's row times the mesh's own vertex, with nothing added to its height and no scale but the row's (ONE, 45.322). So the drawn bounds of 45.316 are what is drawn. If a line adds a lift, a wobble or a scale to the place, 45.316's differences change by that for the kinds it serves.
+Nothing named, offered or laid. No bar MET.
