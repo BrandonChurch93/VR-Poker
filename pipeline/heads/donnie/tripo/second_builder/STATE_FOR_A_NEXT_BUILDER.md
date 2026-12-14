@@ -10509,3 +10509,12 @@ I quote it under the sheet.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; no start granted; no removal granted; headset
 UNKNOWN, an emulator is not a headset.
+
+## B7937 5: the one read by the head's own faces is on paper and its tools are pushed and trialled by file only; not granted, not refused; no start, no head made, 4:14 PM MT Dec 14 (B7937; item 402)
+
+Item 402 in B6356_4 and B6551_4 has the hashes, the misses first, what was
+found and what is left open. The paper is B7937_5_0 (a17ab5b9c); the read's
+tool b7937.read.py was trialled on a made-up Z (NOT a reading) and its burnt
+count mended before any still of Z exists. The make ran DRY only;
+/dev/shm/s1/b7937 does not exist. The start script is NOT trialled. No start
+without the lead's word. No bar MET.

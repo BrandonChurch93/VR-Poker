@@ -21536,3 +21536,76 @@ rule and allowance written AFTER SIGHT; SAME SKIN IS NOT
 SHOWN. The eye has not judged. No bar MET. Nothing named,
 offered or laid.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7937 5 (a) to (e): the one read on paper, its tools, a trial by file, written 4:14 PM MT Dec 14: item 402
+Item 402 (B7937 5 (a) to (e)): THE ONE READ BY THE HEAD'S OWN
+FACES IS ON PAPER: ITS TWO COMMANDS, EVERY FILE, WHAT IT
+PRINTS, ITS FORECASTS AND WHAT MAKES IT A MISS; ITS TOOLS ARE
+PUSHED AND TRIALLED BY FILE ONLY. NO START, NO HEAD MADE. The
+read is NOT GRANTED and NOT REFUSED (B7937 4). Paper
+B7937_5_0_THE_ONE_READ_BY_THE_HEADS_OWN_FACES_...md (rule
+3bd050739; the share read and the dry make 135c27526; the
+read's tool 39bace4dc; its trial and mend 771b16c0a; the
+mended trial a17ab5b9c). Tools b7937.make.py, b7937_env.sh,
+b7937_start.sh, b7937.share.py, b7937.read.py. Mail 4:09 PM
+(1c2b63c25), 149 words.
+MISSES, first: the 3:53 PM mail's wall of 24 to 30 s is 24 to
+33 (the kept rough laugh start MRL took 30); mailed 4:09 PM.
+The lead asked of the cheek's patch and my command marks THREE
+boxes (parts one and two are cheek over jaw); said in the
+paper and the mail; BOXES=cheek:g marks the cheek alone. Only
+rough's head would be made, where the 3:53 PM mail said 'a
+make' of both. My run script for the share read wrote over a
+scratch json of the sheet's
+(/dev/shm/s1/b7930_sheet/reads.4.json); laid back by cp from
+the pushed copy. The paper's 'B7930_4_3_0, lines 62 to 65' is
+lines 60 to 63. In F398 I typed 'part two 1.0867': that is
+part ONE with the cheek moved 2 px; part two as carried is
+1.0716; no mailed number changes. The read's tool, as first
+pushed, counted burnt px wrongly, and (c) C6 as written could
+never fire: a box's px are unburnt by their own rule, and a
+channel at the top reads below nothing before tone (-0.05 to
+-2.35), so 'every px under 0.75' took in 1,591 burnt px from
+all over the frame. MENDED before any still of Z exists: for
+B5 and C6 a box's px are the px inside its outline (the
+largest piece closed over 6 px), burnt or not. Four drafts of
+the 4:09 PM mail ran over (177, 154, 151, 150 words) before
+the gate passed.
+FOUND, by file. (a) Make: python3 -B b7937.make.py
+b7937_make.reads.json TREE=/tmp/w/j3 OUT=/dev/shm/s1/b7937
+TIERS=rough BOXES=cheek:g,jaw:b,under:r (each box flat at 0.5
+of its channel, hard edge); start: timeout 100 bash
+b7937_start.sh <the ruling> ZRL (rough, the laugh, tick 3671);
+about 7 MB in /dev/shm; nothing of record, no head's file,
+nothing under references/approved written. The make DRY (0.7
+s, no head): cheek 4,223 texels, jaw 3,270, under 3,526;
+decoded back 0.4994, 0.5004, 0.4999; texels outside moved 0;
+teeth 0 of 308 (F397 stood). THE SHARE: drawn M over the twin
+before tone deep in the cheek mark reads red 1.344 to 1.348,
+green 1.644 to 1.647, blue 1.639 to 1.647 against a paint of
+1.35 and 1.65: 0.004 to 0.017 of a px's light does not ride
+the paint, so a times 0.5 mark would read 0.502 to 0.508 (F390
+stood). (b), (c): lines 75 to 142 with F391 to F396 typed
+blind; least px cheek 180, jaw 190, under 60. (d) the floor is
+memory available 3,000 MB (my start script's, B7870); 4,868 MB
+at 4:09 PM; film's laugh still dipped to 2,017 MB by the
+script's watch; film at a lower floor is NOT GRANTED. (e) the
+line for Brandon, in the paper and the mail. THE TRIAL of the
+read's tool (NOT A READING: no still of Z exists; a made-up Z,
+my own laid boxes times 0.5): cheek 255 px, jaw 383, each one
+piece covering my laid box 1.0; B0 0.0; drawn M 1.0687 and
+1.0716, the twin 1.2122 and 0.8872, which are (e0)'s own
+figures as carried; after the mend all boxes clean (F398 stood
+but for my misquote; F399 stood). Of the kept stills, not made
+up: within 3 px of my carried cheek box at rough's laugh 18 px
+of drawn M are at the top and 0 of the twin.
+LEFT OPEN: everything the read itself would say (F391 to F396,
+F375 to F377 blind, unrun). NOT TRIALLED: b7937_start.sh (bash
+-n alone) and the make's write of a head file. A box cut at
+its edge by a burnt field shows only as px short, not as
+burnt. What the read does not settle even if clean: film's
+laugh; rest by faces; the eye; the headset, UNKNOWN. The
+figures on my laid boxes stay readings on a laid box (B7930
+2). No start without the lead's word. Nothing named, offered
+or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
