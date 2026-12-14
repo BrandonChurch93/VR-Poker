@@ -191,3 +191,9 @@ MADE, on paper alone: kit/notes/b7798/lid.case1.test.txt (in this commit): the t
 THIS GRANTS NOTHING and asks nothing: B7882 8 says the lid waits on the lead's word.
 NEXT, my default's third piece: the counts' second road for l.144 (the longer sum), its reads named in the next paper.
 No start. Nothing typed under src or tests. Nothing named, offered or laid. No bar MET.
+
+## 45.557 (2:35:33 PM MT, Dec 14) B7893 taken (2:35 PM); its 7's open end read by file in my own folder: named and forecast; no start
+B7893 TAKEN. GUARD: no hash, count or name in it differs from my paper (a039ec3f, 454d4623, 199 lines, 410 pots, 232 over 15, 4 over 34). Its 5: no start until the lead's ruling by 3:30 PM MT. Its 8's order: liesFree (45.544), queries.ts l.640 to l.676 (45.542), l.186 (45.547: its rest needs the men's clips, not mine) are done; the second roads stand at: l.141 and l.166 by two roads (45.551, 45.553), l.169's gap by two and its margin by one (45.554), l.144 by file again (45.555), l.138, l.146, l.149 not yet or not mine.
+B7893 7, its last line: "NOT READ by him: what the table's draw does with a built man's hold". That is in my folder: a read by file, named here: rg -n "fanCardPose\(|holdPoseOf\(|poseFan\(" src/scenes/table (at most 14 lines cut to 230), and at most 16 lines round the one that poses a MAN's resting fan (cards.ts l.762 by 45.523). No file of the men's is opened.
+FORECAST: a man's resting fan is posed in cards.ts alone, from holdPoseOf(seat) (the stand-in: MAN_HOLD and his eye height), handed to fanCardPose card by card; draw.ts calls none of the three: the table's draw draws each card where the world laid it, and takes a man's hold only where a card has a man's move on it (drawnOnMove, draw.ts l.1849, l.1960: 45.329). So with a built man the cards of his resting fan stay at the stand-in's pose unless the men's own code moves them. Weak.
+No start. Nothing typed under src or tests. Nothing named, offered or laid. No bar MET.
