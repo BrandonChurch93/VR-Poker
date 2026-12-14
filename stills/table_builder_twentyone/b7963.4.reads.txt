@@ -1,0 +1,26 @@
+B7963 4: ON PAPER, AT MOST 20 LINES: THE ONE RUN
+THAT WOULD TELL WHAT A SCRATCH TREE DRAWS AFTER SUCH
+A PIECE'S LAST ROW. A forecast; the run is NOT
+GRANTED and none is made. The table's second
+builder. Written 4:42:37 PM MT, Monday December 14.
+LOOKS AT MY OWN RUNNERS AND RUN PRINTS, NAMED BEFORE
+THEY ARE MADE (to take the command, the seconds and
+the MB from starts already home)
+ S1 ls /home/user/prints | grep -v -i KEY | grep -E
+    'b7715|b7640|b7705' | grep -v ticks; ls /tmp |
+    grep -v -i KEY | grep -E 'b7715|b7640|b7705'
+ S2 wc -l /tmp/b7715.sh; cut -c1-220 /tmp/b7715.sh |
+    head -40
+ S3 cd /home/user/prints; ls | grep -v -i KEY | grep
+    -E '^b7715' | grep -v ticks | xargs grep -n -i
+    -E 'seconds|elapsed| MB|exit [0-9]|peak|RSS' |
+    cut -c1-150 | head -24
+ S4 free -m; df -m / (my own machine, raw lines)
+ FORECAST
+ h1 the runner makes a tree of the named hash under
+    /home/user, lays the probe in its tests, runs
+    vitest once under a bound in seconds, and takes
+    the probe out again.
+ h2 the tenth's start on the top took under 300
+    seconds.
+ h3 its run print gives a peak of memory in MB.
