@@ -53,7 +53,8 @@ that hold the three by the rule.
         0.9169                810              0         0.0066
         0.90                  804              0         0.0066
 
-- The setting of (b) itself FALLS at every factor under 1: at
+- The setting of (b) itself FALLS at each of the five factors
+  tried under 1 (0.98, 0.95, 0.938, 0.9169, 0.90): at
   0.938, (A) on part two by 0.0255 (film rest), (B) on three's
   lightness by 0.0027.
 - (A) A fall on the cheek box ALONE makes it worse: at 0.938 the
@@ -62,8 +63,8 @@ that hold the three by the rule.
   1.775 and over). At 0.90 none holds the three.
 - (B) A fall on all three boxes alike leaves it as it was: 0.0066
   against 0.0056; the three are held by as many as before.
-- AT NO FACTOR does any setting hold all four. The sixth is not
-  a matter of the burnt px.
+- AT NO FACTOR TRIED does any setting hold all four. The sixth
+  is not a matter of the burnt px.
 
 A NUMBER FOR THE LEAD TO CARRY: 0.938 on the sum of light at the
 cheek box (0.971 for the film rest alone). On the numbers carried
