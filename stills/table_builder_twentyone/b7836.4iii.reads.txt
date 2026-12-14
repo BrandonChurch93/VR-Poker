@@ -82,3 +82,26 @@ b7836b.raw.txt; one run, on prints, beside nothing.
     after both end ticks printed for both.
  y7 most pieces' last row is before their pot's last
     tick (over 150 of 200).
+
+THE TOOL RUN 12:59:17 PM MT: exit 0, 25 lines, raw pushed
+ beside this as b7836b.raw.txt. Written 12:59:40 PM MT.
+FALLEN, written before anything further:
+ y3 FELL: on N, pairs on carried rows alone: from under 1
+    of 51 (I wrote 10 to 30); from over 4 of 195 (I wrote
+    60 to 140).
+ y5 FELL: first drawn at its end under one already there:
+    0 of 2 pairs on carried rows alone on N (0 of 77 on
+    OLD, 0 of 1 on S_N); I wrote more than half.
+ y6 FELL: by last rows on N there is 1 pair under 6 mm
+    apart and under 63 mm flat (of 100 under 6 mm apart at
+    any distance); it HAS a tick at or after both end
+    ticks printed for both; on the last such tick it is
+    not such a pair.
+ STOOD: y1 (0 gaps on all three), y2 (51 and 195; 57 and
+ 190), y4 (0 of 443), y7 (183 of 200 on N, 186 on OLD).
+ A NUMBER OF MINE ALREADY MAILED IS CHANGED: "a piece's
+ rows end 21 to 30 ticks after its end tick" (a3eb6864 and
+ the roll-up of 12:54 PM) holds for the pieces that paper
+ read; over all 200 pieces the last row stands 8 to 30
+ ticks after the end tick, the middle one 17 (N; OLD 8,
+ 18, 30). Mailed at once under B7834 (2)(c).
