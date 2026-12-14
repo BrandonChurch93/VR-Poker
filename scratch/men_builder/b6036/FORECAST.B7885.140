@@ -1,0 +1,4 @@
+FORECAST.B7885.140 (men_builder, 02:21 PM MT, Dec 14): B7885 2, one widening, my own file. Pushed before the read. No start runs.
+OF .139: AQ3 FELL. AQ1 FELL in half and AQ2 stood in half: by the 40 lines, src/scenes/men/holds.ts DOES give the fan's frame for Vince and Donnie (fanHoldOf, 109: the left hold's pose with one fixed step and turn, FAN_IN_HOLD, 103), which the table's draw asks for and hands to its own fanCardPose; Sal is not among holds.ts's men, and src/scenes/sal/built holds no line that poses his fan (2 lines, both remarks).
+READ on 0743e0b4: src/scenes/men/holds.ts lines 1 to 12 and 56 to 116, cut at 260 characters: what the fixed turn is and what it was chosen to face.
+FORECAST: AR1. The fixed turn is the man's own old fan's tilt with one chosen change (B772, B799), a constant in the hand's frame: nothing in it reads an eye height, the table's or the head's. 7 in 10.
