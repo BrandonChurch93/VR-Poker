@@ -1,0 +1,9 @@
+FORECAST.B7833.12 (men_builder, 12:41 PM MT, Dec 14): stage 3 of (iv), Sal's look, variant 1. By file, on de06a74e, read only; pushed before the reads. No start. NOT TYPED.
+OF STAGE 2: K1 STOOD (seconds.json: look-at-his-cards .1 53 steps, .2 40, .3 53). K5 STOOD by the file's own words (played.ts 5 to 6: variant v plays number v + 1); its code is below line 70, not yet read. K6 NOT YET: salLaysCardsDown is in none of the files I named but headfit.ts 190. K7 STOOD: record.seated.film.json is one seated record (keys man, pose, level, ... actions); it holds the clip's NAME (actions/inTheFile/names 7), not its steps.
+READS, at most 260 lines, cut at 230 letters:
+- src/scenes/sal/built/played.ts 70-200 (131 lines): the clip and the step for an action.
+- rg -n "salLaysCardsDown" src tests -g '*.ts' (15 lines at most; headfit.ts's own lines among them are printed by rg, the file not otherwise opened), then 35 lines at its definition.
+- rg -l "look-at-his-cards.2" public pipeline kit (names only, 15 at most): where the clip's steps are.
+- rg -n "cards === .held.|cards = .held.|holdL" src/scenes/sal/puppet/system.ts (20 lines at most): when his cards become held.
+- A sum: P.beforeBetting from rg -n "beforeBetting" src/scenes/sal/puppet src/core config -g '*.ts' -g '*.json' (8 lines).
+FORECAST: K8. For "look at his cards" the built step is floor(ticks since the action began / 4), held at the last step (39) from tick 160 on; the action lasts longer than 160 ticks, so on the later counts he holds step 39. 6 in 10. K9. salLaysCardsDown is a rule of the built body (man.ts or cap.ts), true where the clip's hand does not lift the fan. K10. The clip's steps are in a .json or .bin under public/ made by pipeline/blender/sal; the left hand's place there needs a fourth forecast.
