@@ -8883,3 +8883,7 @@ Nothing named, offered or laid. No bar MET.
 Mail by 10:31 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
+
+## B7792 3 answered on paper, 10:03 AM MT Dec 14 (B7792; item 351)
+
+Paper B7792_1 at fd6fae7d9 (tool and forecasts first at d197bed94). The bar as a proposal: placed 0 of 4 inside, the repaint's two 2 of 4 (both laughs). Without the dead picture film 7,758,308 B, rough 3,512,636 B. One test would turn: tests/men.headdrawn.test.ts l.449. Nothing chosen. No bar MET.

@@ -11007,6 +11007,36 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   src/world/lights.ts, the light's file. Nothing offered. No bar
   MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+351. Added 10:03 AM MT Dec 14: B7792 3: the bar as I would write it; the 25 tests; the dead
+  picture; what else stands; on paper; nothing chosen.
+  Item 351 (B7792 3): THE BAR AS I WOULD WRITE IT; THE 25 TEST
+  FILES; THE DEAD PICTURE; WHAT ELSE STANDS BETWEEN THE TWO AND
+  AN OFFER. On paper, by file, no start, no test run, no line
+  typed, no head file made, no fetch. Reads, rules, forecasts
+  F76 to F79 and the tool b7792.tests.py at d197bed94 (output
+  b7792_tests.reads.json); paper B7792_1_THE_BAR_AS_I_WOULD_WRIT
+  E_IT_THE_25_TESTS_THE_DEAD_PICTURE_WHAT_ELSE_STANDS.md at
+  fd6fae7d9.
+  MISSES, first: two reads before they were named; my end script
+  of 9:54 AM ran a fetch; my mail of 9:53 AM gave +27,014 and
+  +23,428 where the sum gives +27,012 and +23,424; "rough's cap"
+  in it meant the cap on red, K, and read as a byte limit; the
+  tests are judged by reading, not by a run.
+  FOUND: (i) THE BAR, a proposal, NOT CHOSEN: the blotch box's
+  drawn red over green over the clean box's inside my front
+  copy's range moved 4 px (rest 1.073 to 1.108; laugh 1.027 to
+  1.093). Placed: 0 of 4 inside (over by 0.094 to 0.167). The
+  repaint's two: both laughs inside (1.0805, 1.0882); film rest
+  over by 0.030, rough rest by 0.054. (iii) Without the dead
+  picture: film 7,758,308 B, rough 3,512,636 B; my own tool
+  b7764.blotch.py would do it, NOT TYPED. (ii) Of the 25, ONE
+  would turn: tests/men.headdrawn.test.ts l.449, by head.json's
+  pin; mouth-tone reads the picture's px on no repainted texel;
+  scene.men.heads holds 10,000,000 B a head; 16 read points
+  only; 6 only name it. (iv) Fourteen lines of what else stands,
+  each with whose it is. All four forecasts STOOD. Nothing
+  chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
