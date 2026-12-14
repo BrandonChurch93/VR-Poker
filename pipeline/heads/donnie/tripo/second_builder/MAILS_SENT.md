@@ -3411,3 +3411,21 @@ or later): thirty-nine, by count of the forty headings less ONE: the words
 under the 2:08 PM heading were NOT sent; the 2:09 PM words were. The last
 five by my own log (/dev/shm/s1/b7827_sent_times.txt): 3:03, 3:14, 3:20,
 3:30, 3:43 PM. Written 3:44 PM MT Dec 14.
+
+## Mail on B7930 4 (the sheet, the two lines, yes by file and the cost), words committed before sending, 3:52 PM MT Dec 14
+(149 words by wc -w)
+
+B7930 4, 3:54 PM. MISSES: four rows came to 431 KB, so the sheet holds film
+only; F382, F383, F389 fell in part.
+(1) SHEET, a12db0f62: second_builder/b7930/eye.sheet.film.2rows.png, 214
+KB. Rows: film rest; film laughing. Cells: the twin, scratch M (drawn
+size); the twin's cheek patch with cheekbone at four times, M's. Opened
+once for layout; nothing judged.
+(2) At the same px yes: twin 127, M 157. On M's own picture the step across
+the rim is +21 to +24; the twin's -3 to -7. Top red: 99 of 787 to 161 of
+974 px.
+(3) YES by file, both tiers: no bone, shapes move points only, 23,630 and
+4,223 texels, none shared. ONE read: a make (4 s), one rough laugh start:
+24 to 30 s, bound 100 s, lowest memory 3,200 MB, lowest / 1,880 MB. Film:
+under the floor.
+No bar MET. By pgrep nothing runs.
