@@ -1,0 +1,10 @@
+FORECAST.B7826.15 (men_builder, 12:13 PM MT, Dec 14): a second WIDENING for (xii); pushed before these reads by file. No start. NOT TYPED. src/game is read and not touched.
+So far by .14 (about 115 lines of 120; played.ts 100-150 gave nothing on the question): N1 FELL: P is paceSeconds of src/game/gaps.ts (actions.ts 6: "The lengths are shares of the game's own pace (src/game/gaps.ts), so each action ends inside the time the game gives it"); the config has no such word. N2 STOOD: seconds.json's numbers are puppet steps at stepHz 15 (its lines 2-3): Vince's top up 26 steps, raise 35, 28, 28; Donnie's top up 21, raise 25, 23, 22. system.ts 734-739: a run of musts has its seconds multiplied by a "squeeze".
+READS, at most 80 lines, cut at 240 letters:
+- rg -n in src/game/gaps.ts for: manMove, paceSeconds, "low"; 14 lines at most; 16 lines of body about manMove.
+- src/scenes/sal/puppet/system.ts 730-760 (the run of musts and its squeeze; named in .13 as "40 lines of body"); 31 lines.
+- rg -n in src/scenes/sal/puppet/system.ts for: clipSteps; 12 lines at most.
+FORECAST
+- Q1. manMove is a pair of seconds the game waits for a man's move; its low end is near 1 s, so "top up" is about 0.9 s = 54 ticks and a raise about 57.
+- Q2. The squeeze fits the run of musts into the time the game gives the move: two musts (top up, then the push) share it, each shortened by the same share; that is where 24 ticks of a top up come from (and PUSH_LEAST_TICKS keeps the push drawable). M2 of .13 then FALLS in its word "cut": the top up is SQUEEZED short, not cut by the push.
+- Q3. clipSteps lets the built man's action last as long as its clip where it is alone; in a squeezed run it does not.
