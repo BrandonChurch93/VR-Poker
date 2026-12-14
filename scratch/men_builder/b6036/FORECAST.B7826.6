@@ -1,0 +1,9 @@
+FORECAST.B7826.6 (men_builder, 12:04 PM MT, Dec 14): a second WIDENING for B7826 4 (ix); pushed before these reads by file. No start. NOT TYPED.
+So far: P1 STOOD in its first half: PART_OF of Vince (src/scenes/vince/built/played.ts 14-40) and of Donnie (src/scenes/donnie/built/played.ts 14-40) carry no row for "take stacks back". stacks_returned is made in one place: src/game/game.ts 684-703, the player all in: "what a man put in beyond the player's amount in this round goes back to him".
+READS, at most 110 lines, cut at 220 letters:
+- rg -n in src/game/game.ts for: slidBack; 14 lines at most; and 20 lines of body around the line that makes it.
+- rg -n in src/scenes/vince/built, src/scenes/donnie/built and src/scenes/men (ts only, no tool files) for: PART_OF; 20 lines at most; and 25 lines of body around the line that reads an action with no row.
+- (named in .4, not yet done) rg -n in tests/men.test.ts, tests/table.handsteps.test.ts, tests/scene.sal.handsteps.test.ts, tests/scene.men.holds.test.ts for: take_back, "take stacks back"; 30 lines at most.
+FORECAST
+- S1. slidBack is made for the PLAYER's seat only (stacks he pushed past the line beyond what his move takes), so table/index.ts 109 never fires at a man's seat: by the rules a "slid back" at Donnie's or Vince's seat does not happen. If a man's move can make it, S1 FALLS and I say which move.
+- S2. An action with no row in PART_OF is drawn as his idle (no clip of its own). So on stacks_returned Donnie and Vince are drawn idling for the action's seconds while the stacks come back alone.
