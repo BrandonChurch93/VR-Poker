@@ -1,0 +1,37 @@
+PAPER.B7934.218 (men_builder, 4:00 PM MT, Dec 14). THE WALKERS' PAPER of B7934 2. Read by file at 07307998 (git show), by grep and by sum on my two copies in /dev/shm/men_builder-b6106/b7923 (wrist.old.ts sha256 a5aebb74f30b808f, the blob at 07307998, 10,251 bytes; wrist.new.ts sha256 76796f1e3a1fc7a7, 10,367 bytes; 227 lines both; numstat 6 in 6 out). No start, no fetch, no checkout. One python3 on a pipe (git show of config/showcase.json) and on my copies, nothing written. NOTHING IS MET by this paper.
+
+MISSES FIRST
+- Four forecasts where one was owed (.214, widened by .215, .216, .217): the page walker's ask ran through a helper I had not named.
+- This paper's number is 218, not 215 as my own note had it: the three widenings took 215 to 217.
+- CN1 FELL IN PART (below, 9).
+
+FORECASTS: CM1 STOOD. CM2 FELL: the page walker asks of whole texts in three places, a remark can reach them. CM3 STOOD. CN1 FELL IN PART. CN2 STOOD (0 and 0). CN3 STOOD.
+
+WHAT IS COMMON TO ALL TEN (MEASURED on the copies)
+- The lines that differ are 3 to 6 and 11 to 12, no other. All twelve (six old, six new) begin with "// " at the line's first letter. None of the twelve holds @, #, ///, //!, /*, */ or ${.
+- With the remark lines taken out as tests/men.test.ts 616 takes them out, and as tests/faces.shapes-left-out.test.ts 99 takes them out, the two copies have one sum (73eae2055ee7a85a, 185 lines each). So every code line is the same letter for letter, at the same line number.
+- The first line that is not a remark is 17 in both (import * as THREE from "three").
+
+A LINE A WALKER: the ask (lines at 07307998), the answer before, the answer after
+1. tests/men.test.ts. l.546 to 547: no file under src/scenes/sal calls standIn( (pattern (?<![A-Za-z0-9_$])standIn\( over the WHOLE text, remarks too). Before 0, after 0. l.611 to 618: no code line (lines beginning //, * or /* left out) of sal, vince, donnie holds Math.random, Date.now, performance.now, new Date(, setTimeout or setInterval. Before 0, after 0; code lines one sum. l.551 reads sal/index.ts alone; l.554 to 560 walk vince and donnie only. SAME.
+2. tests/faces.shapes-left-out.test.ts l.96 to 106: each face shape's whole name, and `eyeLook..${side}`, looked for in the code lines of every src .ts that is not a test (remark lines left out by /^\s*(\/\/|\*|\/\*)/). The list of names stands above the lines I read and was NOT READ; it is not needed: the code lines have one sum before and after. SAME.
+3. tests/men.secondturn.test.ts l.185 to 209: over the whole text of every file of src: paced: false written as an option (must be none); paced?: or .paced (must be the two men's man.ts, x2 each). Before 0 and 0, after 0 and 0. SAME.
+4. tests/shop.flags.test.ts l.65 to 73: no file of src holds standIn(" or ' or ` followed by one of the nine built parts' ids. The nine ids stand above the lines read, NOT READ, not needed: standIn( itself is in the file 0 times before, 0 after. SAME.
+5. tests/shop.onestill.test.ts l.105 to 121: which files hold "multiview" in any case, whole text. Before 0, after 0. SAME.
+6. tests/livesound.ranked.test.ts l.143 to 164: which files of src and tools hold "ranked.json", and which call useBook( . Before 0 and 0, after 0 and 0. SAME.
+7. tests/livesound.leastfade.test.ts l.214 to 246: every call renderMix({ under tools, src, pipeline. Before 0, after 0. SAME.
+8. tests/scene.sal.slerp-alias.test.ts l.19 to 121: every ".slerpQuaternions(" under src, its receiver and first two arguments. Before 0, after 0. SAME.
+9. tests/page.b3389-unreadstrings.test.ts (273 lines, read whole) and its helper tools/lib/configreads.mjs (243 lines, read whole). WHAT IT ASKS OF STRINGS, by line, and whether a remark can reach it:
+ a. l.52, 55 to 59: the strings are the string VALUES of config/showcase.json (564 on disk by my count), not strings of the code.
+ b. l.93 to 141: the repo's tsc three times over a copy of src with the config's keys taken out or renamed; the errors' file, line and words are read. A remark reaches tsc only as a directive (@ts-ignore, @ts-expect-error, @ts-nocheck, ///): none in the twelve lines; code lines one sum at the same line numbers. That tsc gives a plain // line no meaning is STATED (the language), not run. SAME by that.
+ c. l.156 to 160: a config path written in quotes in any file of the page ("path", 'path', `path`, `path.${, path.${), over the WHOLE text. A REMARK CAN REACH IT (the new lines hold `sal.action.deal.3` in quotes, as the old did). It feeds olderRules (l.172 to 177), which only a printed count uses (l.251 to 252), no expect. Of 751 dotted paths of the config: found in the old copy 0, in the new 0. SAME.
+ d. l.183 to 187: the page is built in memory; "files" are the build's own module list, "texts" what it makes. A remark changes no import (code lines one sum).
+ e. l.189 and configreads.mjs: TypeScript's own tree and checker. It takes file text in four places, each by a node's place, and a node's place begins where the token before it ended, so it can hold a remark that stands just before it: l.121 to 122 (a line number), l.130 and l.184 (a callee's text, tested by pattern), l.237 (a cast's type, printed), l.191 (a parameter's type as written). CN1 FELL IN PART by that. In wrist.ts the remark block l.1 to 16 stands before the import of l.17 in both copies, not before a call's callee, a cast's type or a parameter's type; and the line count is unchanged, so every line number it prints is the same. SAME.
+ f. l.229: no file of the page hands the whole config to Object.keys/values/entries(config|raw), JSON.stringify(config|raw or ...config|raw, over the WHOLE text. A REMARK CAN REACH IT. Before 0, after 0. SAME.
+ g. l.264 to 271: the first 40 letters of each config value left out of the build (24 letters or more) are looked for in each file's WHOLE text (l.268: a value a file writes itself is not looked for) and then in what the build makes. A REMARK CAN REACH IT. Of 241 values of 24 letters or more on disk (those left out are among them): first 40 found in the old copy 0, in the new 0. So whether or not a remark lives into what the build makes (NOT READ: vite.config.ts not read), the count is the same. SAME.
+ h. l.199 to 200: the startup check run on the config, no file's text. l.205 to 212: counts of the above.
+ Whether wrist.ts is one of the page's files at all is NOT READ (it would be a build, a start); I took it as one.
+10. tests/sound.headtrim.test.ts l.190 to 191: git grep -l -i untrimmed over src and index.html must print nothing. Before 0, after 0. SAME.
+
+ANSWER: every one of the ten walkers' answers is the same before and after the six lines, told by file, with ONE thing STATED and not run: that tsc and TypeScript's tree give a plain // line no meaning (9 b, e). I take that as told by file (the code lines' one sum and the grep for directives are the file's side of it) and I CUT, as B7934 2 has it. If the lead holds that 9 b is not told by file, the branch is one commit off 07307998 and nothing stands on it.
+NOT ASKED BY THIS PAPER: the ten are the ones PAPER.B7923.210 named; a walker that paper's grep did not find is UNKNOWN. tools/gate.mjs is the lead's read.
