@@ -1,0 +1,88 @@
+MY OWN LIST, ENTRY 18: WHICH OF MY COUNTS ON THE TOP
+CHANGE WITH THE ELEVENTH PRINT (B7883, b51f25ee), CUT
+TO THE TENTH'S WINDOWS. The table's second builder.
+Written 2:36:11 PM MT, Monday December 14. By sum on
+prints in hand; no start; nothing typed in any file of
+record. One seed (2), the joined top 07307998 alone.
+Every step was named in a pushed line first (b7841.5.
+18.reads.txt beside this: 425b8e52, 428eaa7d,
+886e2be7). BESIDE EVERY NUMBER: cast by my probes'
+prints (the tenth gives a piece no further row after 8
+still counts; the eleventh does); NOT CAST by the
+first table. Headset: UNKNOWN.
+
+1. THE CUT. MEASURED: python3 /tmp/b7841c.py, run once
+   2:34:34 PM MT, exit 0, 7 lines.
+   A row of a pot in the eleventh is kept when its tick
+   is at or before the pot's last row's tick in the
+   tenth. Rows: the tenth 14,302; the eleventh 16,001;
+   the cut 14,354; rows of the tenth not in the cut 0.
+   Rows more in the cut: 52, on 5 pieces of 2 pots:
+    pot 48,545 (window ends 48,625): stack.Donnie.19,
+     9 rows, 48,617 to 48,625; stack.You.10, 9 rows,
+     48,616 to 48,624.
+    pot 52,447 (window ends 52,515): stack.Donnie.0,
+     10 rows, 52,502 to 52,511; stack.Donnie.18, 14
+     rows, 52,500 to 52,513; stack.You.13, 10 rows,
+     52,501 to 52,510.
+   The other 1,647 rows more of the eleventh lie after
+   their pot's window in the tenth and are not in the
+   cut (1,699 less 52).
+
+2. MY SIX TOOLS RUN ON THE CUT, the top's file name
+   swapped by sed and nothing else (1 line changed in
+   each), each run once 2:35:02 PM MT, exit 0, set
+   against its earlier print by diff. MEASURED: for x
+   in w z q r h g: python3 /tmp/b7841${x}18.py >
+   b7841${x}18.raw.txt; diff with b7841${x}.raw.txt.
+   entry  9, tool w, dfb46def:  0 of 58 lines differ
+   entry 12, tool z, e665e0cf:  0 of 24
+   entry 14, tool q, fade558b:  0 of 12
+   entry 15, tool h, 614973ef:  0 of 21
+   entry 13, tool r, d0ee277b:  3 of 18
+   entry 16, tool g, 6fffb3fe:  4 of 15
+
+3. THE LINES THAT DIFFER, the tenth | the cut
+   Entry 13 (d0ee277b), the top:
+    pairs in one pile, one lower by last rows 909 | 910
+    the lower at its end flat AFTER the higher:
+     by the drawn             316 | 312
+     by the thing's place       0 |   5
+     by both                    0 |   0
+    by the drawn, by pot: 48,545: 23 | 21; 52,447:
+     8 | 6; the other ten pots as they were.
+   Entry 16 (6fffb3fe), the top:
+    pairs                                    316 | 312
+    ticks between the two end ticks, summed  768 | 757
+     (least 1, middle 2, most 7 on both)
+    on the lower's end tick the higher drawn
+     at one height                           244 | 240
+     6 mm or more above                       68 |  68
+     below by 6 mm or more                     4 |   4
+    higher pieces with a lower one later     104 | 102
+   Entry 17 (a93b3e8d) gave the tenth | the eleventh on
+   the tenth's windows itself, in its part 3.
+
+4. WHAT STANDS FROM THIS
+   Of the counts mailed for the top, those of entries
+   9, 12, 14 and 15 are the same on the cut. Those of
+   entries 13 and 16 move by the 5 pieces above: the
+   mailed 316 (drawn) | 0 (thing's place) is 312 | 5
+   on the cut, and 244 | 68 | 4 is 240 | 68 | 4. OLD's
+   and N's numbers are not touched (their prints are
+   by the earlier rule and no later print of them is
+   in hand).
+
+FORECASTS
+ FELL: y3 (two tools differ, not three or more).
+ STOOD: u1 to u5, y1, y2, y4, y5, g1.
+
+WHAT THIS PAPER DOES NOT TELL
+ The counts on the WHOLE eleventh print (not cut): a
+ piece's last row there may be in a later move, and my
+ tools take a piece's last row. How each tool takes
+ the gap between a piece's rows was not read beyond a
+ search for four words. Why tools w, z and h give the
+ same lines with 52 rows more: NOT READ. OLD and N by
+ the later rule. More than one seed. Any bar. FOUND,
+ NOT MENDED; nothing chosen, offered or laid.

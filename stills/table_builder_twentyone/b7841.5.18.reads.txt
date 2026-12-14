@@ -90,3 +90,17 @@ NAMED BEFORE IT IS MADE: the guard's check of B7892
  the line numbers alone (grep -n -o) of: 1 passed,
  1 test, 16,013, 16013, 6,575, 7,622, 213, 12 pots.
  FORECAST: g1 no hash, count or name differs.
+
+THE LINES THAT DIFFER READ AND THE GUARD'S CHECK MADE
+ 2:35:26 PM MT; written 2:35:50 PM MT.
+ No forecast fell: y5 STOOD (the lines that differ are
+ lines 3, 4 and 6 of r's print and 2 to 5 of g's, all
+ in the top's block; the swap touches the top's file
+ alone). g1 STOOD: B7892 differs from my papers in no
+ hash, count or name compared (6d42347d47 is my
+ 6d42347d479ea21482e7348519c5e422112949d2; 7a5b884dd1
+ is the home's; 213, 1 test passed, 6,575, 7,622 and
+ 16,013 are in b7883.3.paper.txt lines 23 to 39 and in
+ the run file lines 3 and 4). "12 pots" as a string is
+ in neither file; 12 is the count of windows my tool i
+ gives on that print (a93b3e8d).
