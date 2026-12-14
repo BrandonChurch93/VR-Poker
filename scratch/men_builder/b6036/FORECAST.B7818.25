@@ -1,0 +1,11 @@
+FORECAST.B7818.25 (men_builder, 11:54 AM MT, Dec 14): for B7818 (4)(vii), the first of my standing NOT READ names, in my own order: THE DRAWN LOOK OF THE RIDE; pushed before the reads by file. No start is granted, so no picture is drawn: the name stays NOT READ as a picture and the paper says what the files say. NOT TYPED. onmove.ts 161, 162 stay NOT TYPED.
+SUM ALREADY MADE on my own print: it holds no line of a ride (FT 0, FE 0; every PS line reads "move.ride undefined mvRide undefined").
+READS, at most 300 lines, cut at 230 letters:
+- src/scenes/table/onmove.ts 70-240.
+- rg -n in src/scenes/table/onmove.ts and handsteps.ts for: mvRide, ride, placeOnMove, holdAt; 35 lines at most; the body of placeOnMove, 40 lines at most.
+- src/scenes/men/reach.ts 1098-1135 (the giver's hold).
+FORECAST
+- R1. Between the touch and the let go a stamped stack is drawn AT the giver's holdAt(tick): a point, the pad over the pile, as the men's giver says it; the stack's own turn is kept or turned along its way by a share, not by the hand's turn.
+- R2. At the touch there is a step from where it lay to the hold unless the hold at the touch is where it lay (the giver's rule (a) makes the pad come to the stack): by file no jump at the touch for a push kind; at the let go it goes on to its landing over the counts that are left (51 to 111 after the first tick in my print).
+- R3. mvRide (move.ride) is an added way of the ride that is written only for some moves or by a trial (U1); on de06a74e's stamps it is undefined for every push of my print, so the ride there is the plain one. What U1 would add stays NOT TYPED and I do not read it into the file.
+- R4. Lines 161, 162 are the place where the ride's hold is taken; I say what they do today and nothing of what a typed line would do.
