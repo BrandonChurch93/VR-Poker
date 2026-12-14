@@ -46,8 +46,8 @@ HOW FAR IT CAME. Run as written: RUNS="ML MRL MF MR" BOUND=420.
   not launched. No retry (B7816 2).
 - Least memory 2,162 MB (the tool's stop 1,600: not reached; the
   tool's stop rule did not fire). Root 1,975 MB at the least.
-- After: pgrep 0; memory 4897 MB; root 1981 MB; /dev/shm 2274 used, 1706 free MB;
-  the tree's status 0 lines. The two scratch heads lie in
+- After: pgrep 0; memory 4897 MB; root 1981 MB; /dev/shm 2274 MB
+  used, 1706 MB free; the tree's status 0 lines. The two scratch heads lie in
   /dev/shm/s1/b7809, NOT placed.
 
 WHAT IS HELD WITHOUT THE STILLS (from the make, B7816_1): the paint

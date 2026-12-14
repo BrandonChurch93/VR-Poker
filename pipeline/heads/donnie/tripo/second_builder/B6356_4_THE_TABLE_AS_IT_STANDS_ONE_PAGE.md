@@ -11372,6 +11372,39 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   of the scale; a burnt cheek box reads toward the ranges. F150,
   F152, F154 STOOD. Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+362. Added 11:23 AM MT Dec 14: B7816 2, 4: the one start as it ran: the first launch ended at
+  the tool's wall; no still; no retry; the twelve reads NOT MADE.
+  Item 362 (B7816 2, 4): THE ONE START AS IT RAN: THE FIRST
+  LAUNCH ENDED AT THE TOOL'S WALL, NO STILL, NO RETRY. THE
+  TWELVE READS NOT MADE. Papers: B7816_0 (the make tool and the
+  forecast) at 1c2cb4117; B7816_1 (the make as it ran, the jaw
+  patch's bounds and texels) at 6b7197f1c; B7816_2 (the start as
+  it ran) at 348851a8b, a line's width mended after. Records
+  b7816_one_start.ML.record.json, .start.log, .watch.log.
+  MISSES, first: no still drawn, none of the twelve reads
+  exists, the sum NOT READ against the page; my command line for
+  the start was written wrongly (the sandbox said it stopped
+  background processes; by ps the start ran on; whether it was
+  held a while NOT KNOWN); I worked beside it (polls, a paper, a
+  commit and push, a tool parsed; no sum); why it was slower NOT
+  KNOWN; F155 FELL twice (jaw patch 19,079 texels on film; the
+  soft edge reaches 438 of the under box's 3,526 texels on
+  rough); F145 fell on rough; F148 FELL; F146, F147, F149 NOT
+  JUDGED; his right jaw not painted.
+  FOUND: gates read 11:18 AM: approved pictures 15 OK, pgrep 0,
+  memory 4,888 MB, root 1,981 MB. The make: 3.7 s; film jaw
+  patch 19,079 texels (cols 1013 to 1221, rows 376 to 497;
+  35,905 with the soft edge), rough 3,270 (cols 517 to 626, rows
+  125 to 164; 7,259); clipped 2.0 in 100 of the blotch's texels
+  on film, 0.2 on rough; decoded back cheek box 1.351, 1.650,
+  1.655, jaw box 0.858, 0.998, 1.009 (F156, F157 STOOD). The
+  start: ML (film laugh) served the scratch head 7e75aed7, ready
+  13.8 s, the page named F1.34 laugh at tick 3671, then the
+  tool's wall at 140.3 s during the still; exit 1 at 144 s; MRL,
+  MF, MR NOT BEGUN; least memory 2,162 MB. The start is SPENT.
+  Scratch heads in /dev/shm/s1/b7809, NOT placed. Nothing
+  chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
