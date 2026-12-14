@@ -1,0 +1,15 @@
+MY OWN LIST, ENTRY 17 (set down here): ON HOW MANY TICKS
+OF THE NIGHT, AND FOR HOW MANY PAIR-TICKS, ARE TWO POT
+PIECES DRAWN IN ONE ANOTHER (under 63 mm apart flat and
+under 6 mm less the rim apart in height), AND THE SAME
+BY THE THING'S PLACE, on my three kept prints. The
+table's second builder. Written 2:19:29 PM MT, Monday
+December 14. By sum on prints in hand; no start.
+NAMED BEFORE IT IS MADE: a search of my own papers and
+reads files in /home/user/prints (names holding paper
+or reads; no name B7539 bars) for the thing, grep -n
+-i -E 'pair.ticks|ticks with (a|any|at least one|some)
+pair|ticks on which': name and line number alone, at
+most 12.
+ FORECAST: f1 no paper of mine holds this count (0 to
+ 2 lines found, none of them this sum).
