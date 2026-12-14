@@ -1,0 +1,194 @@
+{
+ "what": "B7962 own N5: in each box of Z, 3 px in or deeper: the unpainted channels against the twin's in levels; ratios before tone; the marked channel's ratio by thirds of the twin's level",
+ "cell": "roughRest",
+ "Z": "/dev/shm/s1/b7937/ZR.ZR.rough.night.later.s3.t190.png",
+ "box cheek": {
+  "marked channel": "g",
+  "px 3 px in or deeper": 166,
+  "the twin's levels there, median r, g, b": [
+   207.0,
+   103.0,
+   77.5
+  ],
+  "Z's levels there, median r, g, b": [
+   202.0,
+   59.0,
+   70.0
+  ],
+  "Z less the twin IN LEVELS, px by px: median r, g, b": [
+   -5.0,
+   -44.0,
+   -7.0
+  ],
+  "10th of 100 r, g, b": [
+   -6.0,
+   -45.0,
+   -8.0
+  ],
+  "90th of 100 r, g, b": [
+   5.0,
+   -40.0,
+   -4.0
+  ],
+  "in 100 of the px whose channel is off the twin's by over 1 level: r, g, b": [
+   93.3735,
+   100.0,
+   100.0
+  ],
+  "Z over the twin BEFORE TONE, px by px: median r, g, b": [
+   0.9315,
+   0.4597,
+   0.9273
+  ],
+  "the marked channel BY THIRDS of the twin's own level of it (low, middle, high): the twin's median level; the ratio before tone, median": [
+   [
+    100.0,
+    104.0,
+    136.0
+   ],
+   [
+    0.4534,
+    0.4528,
+    0.5005
+   ]
+  ],
+  "the marked channel BY THIRDS of the twin's HIGHEST channel there (low, middle, high): its median level; the ratio before tone, median": [
+   [
+    204.0,
+    208.0,
+    232.0
+   ],
+   [
+    0.4522,
+    0.4574,
+    0.4993
+   ]
+  ]
+ },
+ "box jaw": {
+  "marked channel": "b",
+  "px 3 px in or deeper": 149,
+  "the twin's levels there, median r, g, b": [
+   221.0,
+   151.0,
+   115.0
+  ],
+  "Z's levels there, median r, g, b": [
+   222.0,
+   151.0,
+   83.0
+  ],
+  "Z less the twin IN LEVELS, px by px: median r, g, b": [
+   1.0,
+   0.0,
+   -33.0
+  ],
+  "10th of 100 r, g, b": [
+   0.0,
+   0.0,
+   -33.0
+  ],
+  "90th of 100 r, g, b": [
+   1.0,
+   1.0,
+   -32.0
+  ],
+  "in 100 of the px whose channel is off the twin's by over 1 level: r, g, b": [
+   0.0,
+   0.0,
+   100.0
+  ],
+  "Z over the twin BEFORE TONE, px by px: median r, g, b": [
+   1.0082,
+   1.0014,
+   0.5076
+  ],
+  "the marked channel BY THIRDS of the twin's own level of it (low, middle, high): the twin's median level; the ratio before tone, median": [
+   [
+    113.0,
+    116.0,
+    120.0
+   ],
+   [
+    0.5078,
+    0.507,
+    0.51
+   ]
+  ],
+  "the marked channel BY THIRDS of the twin's HIGHEST channel there (low, middle, high): its median level; the ratio before tone, median": [
+   [
+    219.0,
+    222.0,
+    225.0
+   ],
+   [
+    0.5064,
+    0.5084,
+    0.5094
+   ]
+  ]
+ },
+ "box under": {
+  "marked channel": "r",
+  "px 3 px in or deeper": 138,
+  "the twin's levels there, median r, g, b": [
+   219.0,
+   152.5,
+   116.5
+  ],
+  "Z's levels there, median r, g, b": [
+   173.0,
+   150.5,
+   114.0
+  ],
+  "Z less the twin IN LEVELS, px by px: median r, g, b": [
+   -45.5,
+   -2.0,
+   -2.0
+  ],
+  "10th of 100 r, g, b": [
+   -56.0,
+   -11.0,
+   -10.0
+  ],
+  "90th of 100 r, g, b": [
+   -39.0,
+   1.3,
+   2.0
+  ],
+  "in 100 of the px whose channel is off the twin's by over 1 level: r, g, b": [
+   100.0,
+   61.5942,
+   65.942
+  ],
+  "Z over the twin BEFORE TONE, px by px: median r, g, b": [
+   0.5136,
+   1.0084,
+   1.0138
+  ],
+  "the marked channel BY THIRDS of the twin's own level of it (low, middle, high): the twin's median level; the ratio before tone, median": [
+   [
+    211.0,
+    219.5,
+    227.0
+   ],
+   [
+    0.4668,
+    0.5175,
+    0.5349
+   ]
+  ],
+  "the marked channel BY THIRDS of the twin's HIGHEST channel there (low, middle, high): its median level; the ratio before tone, median": [
+   [
+    211.0,
+    219.5,
+    227.0
+   ],
+   [
+    0.4668,
+    0.5175,
+    0.5349
+   ]
+  ]
+ }
+}
