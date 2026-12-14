@@ -1,0 +1,14 @@
+FORECAST.B7826.29 (men_builder, 12:24 PM MT, Dec 14): for B7826 4 (xii), READ.B6742 47 (a) "Road 1", the repo's files on de06a74e; pushed before the reads by file. No start. NOT TYPED. src/core and config are read, not touched.
+So far by .28 (my own papers, 68 lines of 130):
+- R1 STOOD in the main: READ.B6742 is of Dec 11, 9:08 PM, by file on c080ba3b. Road 1 (its line 21): stacks_returned is said to every man with more in the round than the player on the tick the player is all in (by his move, his ante, or by spending in the shop, which can fall on any tick); the men's answer is a must, "take stacks back"; a must is taken BEFORE the queue (the puppet's system.ts 734-757 there), and for Vince and Donnie what waited in the queue is dropped (749-750; keeps is false for them: ROWS_WHOLE_MEN = ["Sal"], src/core/world.ts 244 there). So a man who tops up and pays loses his PAYMENT'S ACTION if the player is all in inside his top up. "Which list": NOT SAID in the paper; UNKNOWN.
+- R2 FELL: it is the puppet's (src/scenes/sal/puppet/system.ts), not the game's or the table's.
+- R3 STOOD: (c) is a forecast about W1, the first table's paper; not a find in a tree. I do not carry (c) further.
+- R4 FELL: no later paper of mine says more of this Road 1 (the "Road 1" of PAGE.B6235 is another thing). No start read it; the paper says a night played by name cannot show it (the made-up player moves no sooner than 72 ticks after his step).
+READS, at most 80 lines, cut at 260 letters:
+- src/scenes/sal/puppet/system.ts 726-760; 35 lines.
+- rg -n "ROWS_WHOLE_MEN|gatesByRows|orderedRowsWhole" in src/scenes/sal/puppet/system.ts, src/core/world.ts and config/showcase.json; 25 lines at most.
+FORECAST
+- Q1. On de06a74e the lines stand as on c080ba3b, a few numbers off: a must of the game is taken before the queue's branch; where keeps is false the new run replaces what waited (queue = the new run's rest).
+- Q2. ROWS_WHOLE_MEN is still ["Sal"]; so for Vince and Donnie it is so whatever the key says.
+- Q3. With PAPER.B7826.18 (a top up and its payment are one RUN on one tick; the payment waits 24 ticks behind a call, up to 28 behind a raise): the "24 or 28 ticks" of Road 1 is that wait. So by file on de06a74e: if the player is all in for less within those 24 to 28 ticks, the man's call or raise is never played; his stacks, already stamped by the table, go alone. How often: UNKNOWN. In a night played by name: cannot come (STATED, READ.B6742 24).
+- If keeps is true for the two men on de06a74e, or the queue is kept, Q1 FALLS and Road 1 is closed on this line by file.
