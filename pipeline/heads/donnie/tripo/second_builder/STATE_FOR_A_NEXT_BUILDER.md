@@ -9388,3 +9388,7 @@ Nothing named, offered or laid. No bar MET.
 Mail by 12:11 PM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
+
+## B7820 3 (iii), first half, answered on paper (the five were read already; my finding of 11:35 AM was wrong), 11:39 AM MT Dec 14 (B7820; item 366)
+
+Paper B7816_3_4_1 at a2d896d00 (reads, rule and forecasts 2f4879daf), pushed before B7820 was read. The tool sorts nothing; B7792_1's table read all 25 one by one. Of the six files whose four lists are empty three parse the head (collargap l.72, outsidesip l.45, wrists60 l.96) and three only name it. 17 and 5 stands. None of the six would turn under a repaint of the picture's texels alone. Five replaces say the finding of item 365 was wrong. F171, F173 STOOD; F172, F174 FELL. Next forecast F175; next item 367.

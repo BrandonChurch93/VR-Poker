@@ -11508,6 +11508,36 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   the other five that only name the head are NOT READ for the
   same. F168, F169, F170 STOOD. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+366. Added 11:39 AM MT Dec 14: B7820 3 (iii), first half: the five were read already; my new
+  finding of 11:35 AM was wrong; 17 and 5 stands.
+  Item 366 (B7816 3 (c), the next; B7820 3 (iii), its first
+  half): THE FIVE WERE READ ALREADY; MY NEW FINDING OF 11:35 AM
+  WAS WRONG; 17 AND 5 STANDS; NONE OF THE SIX WOULD TURN. By
+  file, read only; no start, no test run, no line typed. Reads,
+  rule and forecasts B7816_3_4_0 at 2f4879daf; paper B7816_3_4_1
+  _THE_FIVE_WERE_READ_ALREADY_MY_NEW_FINDING_OF_1135_WAS_WRONG_1
+  7_AND_5_STANDS_NONE_OF_THE_SIX_WOULD_TURN.md at a2d896d00,
+  pushed 11:38 AM, before B7820 was read.
+  MISSES, first: my mail of 11:35 AM and item 365 said my tool
+  missed a test and the other five were NOT READ: not so, the
+  tool sorts nothing and B7792_1's own table read all 25 one by
+  one; I raised a finding against my own paper having opened
+  only its last ten lines; I called 16 and 6 the tool's count
+  (it was my first count); I nearly mended 17 and 5 to 19 and 3;
+  a read beyond those named; judged by reading, not by a run.
+  FOUND: the json lists six files with its four lists empty;
+  three of them parse donnie's head (men.collargap l.72,
+  men.outsidesip l.45, men.wrists60 l.96) and assert points and
+  bones; three only name it (men.actlaugh, scene.donnie.loading,
+  ui.faceview); with faces.config and scene.donnie.body that is
+  B7792_1's five. 17 and 5 stands. None of the six reads px,
+  bytes, size, hash or a pin: none would turn under a repaint of
+  the picture's texels alone; the one that would turn stays
+  tests/men.headdrawn.test.ts l.449. Whether three's loader
+  decodes a picture in node is NOT READ. Five replaces say the
+  new finding was wrong. F171, F173 STOOD; F172, F174 FELL. No
+  bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
