@@ -1,0 +1,7 @@
+FORECAST.B7934.220 (men_builder, 4:03 PM MT, Dec 14). A MISS of mine on .219 and the read named again, pushed before it. No start.
+MISS: .219 (a) printed 0 names: my pathspec for the top level was wrong and I had hidden the error. .219 (b) then ran with no file named, so git grep read the WHOLE tree at 07307998: wider than .219 named (src and all else), and without the pathspec that leaves references/approved out. It read the commit's tree in the object store, not a file of the folder; it printed 14 lines, none under references/approved. The 14 lines are kept in /dev/shm and count for nothing until the read below.
+READS at 07307998 by git grep, references/approved left out by pathspec, errors shown:
+(a2) -l -E 'readdirSync|ls-files|globSync|fast-glob|import\.meta\.glob|cpSync|"grep"' over tests, tools, pipeline, kit, script and the top level's *.ts, *.mjs, *.js: names and count (cap 300).
+(b2) of those, -l the files that also hold a quoted src or the word scenes: -E '["'`]src["'`/]|scenes'. Names and count (cap 200).
+(c2) for each file of (b2) that is not one of the ten and not tools/gate.mjs: -n the lines that hold readdirSync, ls-files, globSync, import.meta.glob, cpSync, "grep", readFileSync, .test( or .includes( : cap 14 lines a file, 220 letters a line; cap 25 files; more than 25 are named and wait for a next forecast.
+FORECASTS: CP1 to CP3 as .219 has them.
