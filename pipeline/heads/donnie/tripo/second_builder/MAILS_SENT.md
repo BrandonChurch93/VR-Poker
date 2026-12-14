@@ -3073,3 +3073,19 @@ box's middle (0.7806, 1.2375, 0.0541), 0.068 m forward of the skin. NOT the
 same place; his strengths at my box NOT KNOWN. F228 to F230 stood; F231
 fell; F232 in part. Root 1937 MB free. No bar MET. Nothing named, offered
 or laid. By pgrep nothing runs. 5 (v) follows.
+
+## Mail on B7834 2 (c) (a miss that changes a number mailed: the drawn jaw box), words committed before sending, 1:00 PM MT Dec 14
+(148 words by wc -w)
+
+B7834 2 (c), a miss that changes a number mailed, 1:00 PM MT, root 1933 MB
+free. MISS: my 12:06 PM mail said the knee leaves my jaw sums off by about
+half in 100. DRAWN, the jaw box is 2.9 to 3.1 in 100 lighter than its paint
+gives at rest, 4.9 to 5.1 on the laughs. Paper 1b055d289, item c3de79432,
+B7827_5_5_2_1_THE_PAINT_IS_LAID_AS_SET_THE_PAGE_DRAWS_LESS_OF_IT_THE_CHEEK_S
+HOWS_0_85_TO_0_93_OF_THE_PAINTS_MOVE_AND_THE_JAWS_GREEN_AND_BLUE_RISE.md.
+FOUND, by sum on the one start's stills: the paint is laid as set; the page
+draws less of it. The cheek box shows 0.91 to 0.93 of the paint's move at
+rest, 0.85 to 0.90 on the laughs. The jaw's red, laid 0.856, draws 0.88 and
+0.93 to 0.94; its green and blue RISE 0.022 to 0.040. Which line does it is
+NOT KNOWN. No setting summed with plain factors is HELD. No bar MET. By
+pgrep nothing runs. The head's light block follows.
