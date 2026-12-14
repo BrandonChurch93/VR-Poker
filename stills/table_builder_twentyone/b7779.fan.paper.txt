@@ -175,3 +175,48 @@ F. STATE
  Home 7a5b884d, changes 0, zz 0, nothing running. No file, test,
  bar or pin of record changed. Nothing sent to anyone but the lead.
  references/approved: status 0 lines, 15 OK.
+
+G. ADDED 9:34:38 AM MT: THE FOUR UNKNOWNS OF A 4, READ BY FILE (round 7)
+ Nothing above this line is reworded. No start. Two forecasts above
+ are CHANGED by what was read; they are marked.
+ 1. table.carryfan l.108 to 117 (CHANGES C1 and C3): for Vince's
+    and Donnie's cards on their way the row asks the drawn middle
+    ON THE STRAIGHT LINE between row and hand at the share that is
+    gone, within 0.01 mm, every card at the same share. So:
+    - C1, a bow of any height for all three men: RED at l.117.
+    - C3, a drawn share set back by the card's place in the fan,
+      for all three men: RED at l.117.
+    Either holds that row only if it is for SAL ALONE. fanWayPose
+    is not told whose card it is: a count, 1 out and 1 in more at
+    draw.ts l.1886 and one argument at cards.ts l.1026; the twin
+    in stepFanWays has the seat already (l.1270). The row is a row
+    of record: nothing here asks for it to be changed.
+ 2. table.heldcards l.187 to 198: a card on its way reads seat 0,
+    and its place is held only when it is in the hand. A bow does
+    not turn it. A drawn share set back PAST the ticks of the way
+    up would: the row wants the hand's seat on a card that
+    draw.ts l.1874 gives 0 while its share is under 1: RED at
+    l.190 (Vince's and Donnie's).
+ 3. scene.sal.smoke-track l.389 to 408 (was STATED by its comment,
+    now read): for Sal's five laid cards, each step of the WORLD's
+    place 60 mm or under (l.397) and no step up by more than 2 mm
+    (l.398), the way's end within 16 steps (l.404), then on the
+    felt (l.407). So for the twin at cards.ts l.1279: a bow's
+    upward part is held as in C1 (a quarter of the rise, and 2 mm
+    a step of grace); a level bow is held by the 60 mm alone; a
+    longer whole way than 16 steps of the world is RED at l.404.
+ 4. scene.sal.transitions l.1021 to 1024: card.0 over 10 mm above
+    the felt on its way up and over 80 mm once the number's ticks
+    are gone. A bow does not move the ends: stands. A card still on
+    its way past those ticks: RED at l.1024 if it is under 80 mm.
+ 5. layFanOnItsWay, cards.ts l.1363 to 1385: every card of the fan
+    is given the whole count on one tick (l.1369). A stagger in
+    the world would fall there and at l.1278 and l.1372, where a
+    count over the whole would put a card past the hand: 3 lines
+    or more, not at the five lines named, and RED by 3 above if
+    the whole is over 16 steps.
+ E, read again with G: the place (C1) and the drawn share (C3) are
+ forecast RED on table.carryfan unless they are for Sal alone; the
+ swing at the row's end (C2) is forecast RED on the 250 mm bar. By
+ file alone none of the three is forecast to end a fault. Nothing
+ is chosen.

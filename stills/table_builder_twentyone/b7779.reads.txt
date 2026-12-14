@@ -171,3 +171,11 @@ ROUND 7, named at 9:34:02 AM MT, before any of it is made: the four
  7d. tests/table.carryfan.test.ts l.108 to 135;
      tests/table.heldcards.test.ts l.187 to 200.
  Nothing else is read in this round.
+
+ROUND 7 as made, written at 9:34:38 AM MT
+ 7a made: the word at cards.ts l.315, 1101, 1197, 1363; then
+  l.1357 to 1385. 7b, 7c and 7d made as named.
+ FOUND: table.carryfan l.117 holds a card on its way to the
+  straight line within 0.01 mm (Vince's and Donnie's). Written into
+  the fan's paper as its part G; two of its forecasts are changed
+  by it and marked there.
