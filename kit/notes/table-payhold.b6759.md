@@ -9974,3 +9974,9 @@ FORECAST (45.434) beside it: "money.ts and files under tests or kit only": FELL 
 READ, named here first (no fetch, writes nothing): git merge-base --is-ancestor 07307998 8f1ae744 and 0743e0b4 8f1ae744, each run on its own line with its own exit status printed; git diff --stat 07307998 8f1ae744.
 FORECAST, before it: 07307998 is an ancestor of 8f1ae744 (the scratch tree stands on the joined top), and the diff from 07307998 names money.ts and tests/table.potpairs.test.ts only.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.436 (1:04:26 PM MT, Dec 14) the ancestry read, result; no start
+READ: git merge-base --is-ancestor 07307998 8f1ae744: exit 0. The same for 0743e0b4: exit 0. git diff --stat 07307998 8f1ae744: 2 files changed, 123 in, 8 out: src/scenes/table/money.ts (44 in, 8 out) and tests/table.potpairs.test.ts (79 in).
+FOUND: my scratch tree 8f1ae744 stands ON the joined top 07307998 and differs from it by my scratch form in money.ts and one scratch row, no more. So each "by file (8f1ae744)" of this turn that is not of money.ts is by the joined top's own file; each that is of money.ts l.225 to l.295 is of my scratch form (45.432, 45.433).
+FORECAST (45.435) beside it: "07307998 is an ancestor of 8f1ae744": STOOD. "The diff names money.ts and tests/table.potpairs.test.ts only": STOOD.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
