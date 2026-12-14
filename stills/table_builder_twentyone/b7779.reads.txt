@@ -194,3 +194,8 @@ ROUND 8, named at 9:35:02 AM MT, before it is made: two numbers the
  under 60.0 mm and at or over 48.7; Sal's farthest on its way is
  under 250.0 mm and at or over 166.1.
  Nothing else is read in this round.
+
+ROUND 8 as made, written at 9:35:31 AM MT
+ Found once each, at l.45 and l.46. The forecast STOOD: the largest
+ step by the table 55.8 mm; Sal's farthest on its way 197.5 mm.
+ Written into the fan's paper as its part H.

@@ -220,3 +220,23 @@ G. ADDED 9:34:38 AM MT: THE FOUR UNKNOWNS OF A 4, READ BY FILE (round 7)
  swing at the row's end (C2) is forecast RED on the 250 mm bar. By
  file alone none of the three is forecast to end a fault. Nothing
  is chosen.
+
+H. ADDED 9:35:31 AM MT: TWO NUMBERS OF THE NIGHT THAT C1 HAD AS UNKNOWN
+ Nothing above this line is reworded. No start: from my kept print
+ of Dec 12, b7474.p2.nine.cea4e0a2.raw.txt l.45 and l.46 (the row at
+ table.fansteps l.185 as run then on my scratch cea4e0a2, which
+ differs from the joined top in handsteps.ts, money.ts and
+ onmove.ts and in no line of the fan). MEASURED then, seed 2,
+ 71,492 ticks, 10,091 steps drawn on a way; the forecast for this
+ read (reads, round 8) STOOD.
+ 1. The night's largest step by the table: 55.8 mm (tick 57,091,
+    card.8, Sal doing "sip"); over 60 mm: 0. So under the bar of
+    60 the room on the NIGHT is 4.2 mm, not the 11.292 mm of
+    card.39 at 31,057. C1's 88.6 mm of bow is card.39's alone; the
+    bow that card.8's way has room for was not summed: UNKNOWN,
+    and less.
+ 2. A standing card's farthest from his left hold ON ITS WAY: Sal
+    197.5 mm (tick 6,086, card.10, "idle"), Vince 99.6, Donnie 84.5,
+    against the bar of 250: Sal's room is 52.5 mm. AT AN END: Sal
+    81.1 mm (my fit of round 6 e gave card.39 81.0 at the hand).
+ E and G stand as written.
