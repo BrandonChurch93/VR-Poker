@@ -477,3 +477,13 @@ Goes on from `kit/notes/whole_game_join.dec13.md` (last entry there: the third r
 - Watch, MEASURED 1:45:22, 1:48:43, 1:52:05 and 1:55:27 PM: both lines 07307998cb2e; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page branch 0e46adbc9eb7; chain alive; `pgrep -fc 'vitest run'` 0; / free 1,696 MB each time. No mail from the lead to me since B7812 (10:58 AM).
 - The third reader's line, LOW, his clock 1:53:46 PM, all STATED by him: 366 files ended of the turns (367 begun). Turn 182: headset 8 of 8 (A 139.8, B 127.5, B754 73.5 s); reload 4 of 5 (B4478 97.6, B4561 225.8, rough green 4.45, film red 65.50; the file 498 s). Turn 183: headset 8 of 8 (A 135.8, B 124.3, B754 72.2 s); reload 4 of 5 (B4478 97.9, B4561 230.0, rough green 4.91, film red 62.50; the file 500 s). Film red 183 of 183 turns; rough red 11 of 183 (the same eleven turns); B754 headset row 1 of 183 (turn 107), FELL ONCE; the suite 1 of 183 (turn 122), FELL ONCE; since the falls 76 and 61 readings. With his whole: rough 184 readings, 173 green, 11 red; film red 184 of 184; headset A and B, B4478 and B4561 green 184 of 184. His tops not read since 1:07:59 PM; next about 3:08 PM.
 - Mine: no new red in this line: no answer owed to him (B6124 (4)); the film red is on the list, red by value. No second fall of either headset matter: nothing to mail the lead at once; the tip stays held at 07307998. The count stays 33 against 36.
+
+## 2:05:57 PM MT, Dec 14 — watch, three reads, nothing moved
+
+MEASURED (the watch command, one read each, `git ls-remote origin` on six names, `df -m /`, `kill -0 26565`, `pgrep -fc 'vitest run'`):
+
+- 1:59:08 PM, 2:02:29 PM, 2:05:51 PM: 3 reads. In each: agent/whole-game-upper 07307998cb2e, agent/whole-game-upper-unread-2 07307998cb2e, scratch/men_builder-b7162-top de06a74eb0de, twentyone/scratch-a8-b7175-on-0743 72216020e0bc, agent/sal2-wrist-trial ff16c96a485b, agent/page-built-07307998c 0e46adbc9eb7. / free 1,696 MB in each. Chain pid 26565 alive. 0 vitest runs.
+
+STATED: no mail from the lead since B7812 (10:58 AM). No mail from the third reader since his 1:53:46 PM line.
+
+Nothing fetched, laid, checked out, built or tested. Tip held at 07307998. No bar MET.
