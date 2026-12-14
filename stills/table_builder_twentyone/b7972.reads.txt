@@ -1,0 +1,25 @@
+B7972 3 (a) (granted 4:45 PM MT): WHICH OF MY MAILS
+CARRIED A ROW OVER SEED 2'S OTHER POTS. By my own
+papers and mails alone; no start; no checkout;
+nothing typed in any file of record. The table's
+second builder. Written 4:45:56 PM MT, Monday December
+14. The housekeeping is as named in
+b7944.3a.reads.txt.
+SEARCHES OF MY OWN PRINTS, NAMED BEFORE THEY ARE
+MADE (names and line numbers, each line cut at 150)
+ A1 ls /home/user/prints | grep -v -i KEY | grep -i
+    -E 'mail|roll|sent' | head -20
+ A2 cd /home/user/prints; ls | grep -v -i KEY | grep
+    -E 'paper|mail|roll' | xargs grep -n -E '2,636|
+    2,374|2,750|2,545|25,832|3,850|4,239|6,194' |
+    cut -c1-150 | head -24
+ A3 the same list | xargs grep -n -i -E 'other six
+    pots|OTHER \(6|the other 6' | cut -c1-150 |
+    head -24
+ FORECAST
+ a1 no copy of a mail of mine is kept as a file in
+    /home/user/prints.
+ a2 A2 finds no line: the sums 2,636 | 2,374 |
+    2,750 | 2,545 are in no earlier paper of mine.
+ a3 A3 finds lines in entries 38 to 40 alone, and
+    none of them is a row of pair-ticks.
