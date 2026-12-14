@@ -1,0 +1,11 @@
+FORECAST.B7818.19 (men_builder, 11:50 AM MT, Dec 14): for B7818 (4)(v), which unit starts the sound of a push and on which count; pushed before the reads by file. No start. NOT TYPED. "11 to 25 counts before the hand is drawn at the money" is the lead's STATED of another builder's finding, not mine.
+READS, at most 240 lines, cut at 230 letters:
+- rg -l in src (ts) for: soundMoneyLanded, moneyLanded, playSound, emitSound, "sound." ; names only, 25 at most.
+- src/scenes/table/moneydrop.ts, the whole file to 90 lines.
+- rg -n -i in src/scenes/table/index.ts for: sound, landed, cue; 30 lines at most; the bodies around them, 50 lines at most.
+- src/scenes/men/reach.ts 28-46 (its head's words on the sound's cue), and rg -n -i there for: sound, cue; 15 lines at most.
+- rg -n -i in src/scenes/sal/puppet/system.ts, src/scenes/vince, src/scenes/donnie (ts) for: sound, cue; 20 lines at most.
+FORECAST
+- W1. The unit that starts a push's sound is the TABLE (src/scenes/table/index.ts with moneydrop.ts), not a man's scene and not the game: the men's scenes name a tick (a touch or a cue) and the table sounds.
+- W2. The count: the sound is set off from the WORLD's way of the stack (its landing tick by pathEnd, or the tick the game said the move), not from the drawn hand's let go. The drawn stack waits for the hand's touch (onmove.ts 57-68) and is let go later, so the sound comes before the hand is drawn at the money.
+- W3. The size of the gap is the giver's touch after the move's first tick. SUM from my print's PS lines (giver touch N from first): I forecast most are 11 to 30 counts, in line with the STATED 11 to 25. If the sound is instead keyed to the named touch (reach.ts 35), W2 FALLS and I say so.
