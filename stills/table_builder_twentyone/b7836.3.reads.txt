@@ -1,0 +1,40 @@
+B7836 (3): THE FILES tests/men.headdrawn.test.ts LOADS, AND
+WHETHER EACH DIFFERS BETWEEN 1679c4e3 AND THE JOINED TOP
+07307998. THE READS, named before each.
+The table's second builder. Named 12:49:19 PM MT, Monday
+December 14. By git alone; no start; no fetch (both
+commits are in my clone: git cat-file -e, exit 0 each).
+
+MY CALL, said before it: I follow the imports by a small
+tool of mine and not by hand, so that none is passed over;
+it prints NAMES AND LINE NUMBERS ALONE (B7599 1) and no
+line of any file. Say if a tool is not what "by hand" lets.
+
+ROUND 1, named before it is made:
+ THE TOOL: /tmp/b7836a.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7836a.py.txt before it is run. By
+ git show 1679c4e3:<file> it reads, whole, the test and
+ each .ts/.tsx/.js/.mjs file its imports reach (names with
+ KEY left out of every listing), and prints:
+  a. each file reached, with its first importer and line;
+  b. each package or alias named (not files of the tree);
+  c. each path in a string that is a file of the tree;
+  d. per file, the line numbers of lines that read files or
+     run tools;
+  e. git diff --name-only 1679c4e3 07307998: the count and
+     the names (120 at most);
+  f. which of a and of c are among e; whether package.json,
+     package-lock.json, vite.config.ts, tsconfig.json
+     differ; counts of e under public/assets/men, tests,
+     src, tools or scripts.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7836a.py > b7836a.raw.txt
+ FORECAST
+ h1 files reached by imports: 15 to 80.
+ h2 files differing between the two trees: 2 to 40; all of
+    them under src/scenes/table, tests or my own paths.
+ h3 of the files reached by imports, differing: 0.
+ h4 of the paths in strings, differing: 0; under
+    public/assets/men differing: 0.
+ h5 the config files named: the same.
+ h6 EXIT 0 inside 120 s.

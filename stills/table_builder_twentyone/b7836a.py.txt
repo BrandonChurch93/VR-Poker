@@ -1,0 +1,58 @@
+# B7836 3: by git alone, no start. From tests/men.headdrawn.test.ts on 1679c4e3 follow the imports (and theirs) by
+# git show; print NAMES AND LINE NUMBERS ALONE: each file reached (with the first importer and its line), each
+# package or alias named, each path in a string that is a file of the tree, and per file the line numbers of lines
+# that read files or run tools. Then, names only: which of them differ between 1679c4e3 and the joined top 07307998.
+import re, subprocess, posixpath, sys
+A='1679c4e3fd34e71cf96f8d71d0fc7d403cced40a'; J='07307998cb2eca1b0b812caa47e09c7a6c1c002a'
+def git(*a):
+    return subprocess.run(['git']+list(a),capture_output=True,text=True,cwd='/home/user/workspace/VR-Poker').stdout
+tree=[f for f in git('ls-tree','-r','--name-only',A).split('\n') if f and 'KEY' not in f.upper()]
+T=set(tree)
+IMP=[re.compile(r'''\bfrom\s+['"]([^'"]+)['"]'''),re.compile(r'''\bimport\s+['"]([^'"]+)['"]'''),re.compile(r'''\bimport\(\s*['"]([^'"]+)['"]\s*\)'''),re.compile(r'''\brequire\(\s*['"]([^'"]+)['"]\s*\)''')]
+STR=re.compile(r'''['"`]([A-Za-z0-9_./@-]+\.(?:glb|gltf|json|bin|png|jpg|ktx2|txt|csv|wasm|ts|tsx|js|mjs|cjs|py))['"`]''')
+IO=re.compile(r'readFileSync|readFile\(|readdirSync|existsSync|fetch\(|new URL\(|import\.meta\.glob|execSync|execFileSync|spawnSync|spawn\(|createRequire')
+def resolve(base,spec):
+    spec=spec.split('?')[0]
+    p=posixpath.normpath(posixpath.join(posixpath.dirname(base),spec))
+    c=[p,p+'.ts',p+'.tsx',p+'.js',p+'.mjs',p+'.json',p+'/index.ts',p+'/index.js']
+    if p.endswith('.js'): c+=[p[:-3]+'.ts',p[:-3]+'.tsx']
+    if p.endswith('.mjs'): c+=[p[:-4]+'.mts']
+    return next((x for x in c if x in T),None)
+start='tests/men.headdrawn.test.ts'
+seen={start:('the start',0)}; queue=[start]; pk={}; data={}; io={}; unres=[]
+while queue:
+    f=queue.pop(0)
+    if not f.endswith(('.ts','.tsx','.js','.mjs','.cjs','.mts')): continue
+    src=git('show','%s:%s'%(A,f)).split('\n')
+    for n,l in enumerate(src,1):
+        if IO.search(l): io.setdefault(f,[]).append(n)
+        for rx in IMP:
+            for m in rx.finditer(l):
+                s=m.group(1)
+                if s.startswith('.'):
+                    r=resolve(f,s)
+                    if r is None: unres.append('%s:%d'%(f,n))
+                    elif r not in seen: seen[r]=(f,n); queue.append(r)
+                else: pk.setdefault(s.split('?')[0],'%s:%d'%(f,n))
+        for m in STR.finditer(l):
+            s=m.group(1)
+            for c in (s.lstrip('./'),posixpath.normpath(posixpath.join(posixpath.dirname(f),s)),'public/'+s.lstrip('./')):
+                if c in T and c not in seen and c not in data: data[c]='%s:%d'%(f,n)
+print('files reached by imports from %s on 1679c4e3: %d (the start with them)'%(start,len(seen)))
+for f in sorted(seen): print('   %s   (first from %s:%s)'%(f,seen[f][0],seen[f][1]))
+print('packages and aliases named, not files of the tree: %d'%len(pk))
+for s in sorted(pk): print('   %s   (first at %s)'%(s,pk[s]))
+print('relative imports that resolve to no file of the tree: %d %s'%(len(unres),' '.join(unres[:20])))
+print('paths in strings that are files of the tree (not followed): %d'%len(data))
+for f in sorted(data): print('   %s   (at %s)'%(f,data[f]))
+print('lines that read files or run tools, by file (line numbers alone):')
+for f in sorted(io): print('   %s: %s'%(f,' '.join(str(n) for n in io[f][:40])))
+dn=[f for f in git('diff','--name-only',A,J).split('\n') if f and 'KEY' not in f.upper()]
+print('files that differ between 1679c4e3 and 07307998, names only: %d'%len(dn))
+for f in dn[:120]: print('   %s'%f)
+D=set(dn)
+print('of the files reached by imports, differing: %d %s'%(len([f for f in seen if f in D]),' '.join(sorted(f for f in seen if f in D))))
+print('of the paths in strings, differing: %d %s'%(len([f for f in data if f in D]),' '.join(sorted(f for f in data if f in D))))
+cfg=['package.json','package-lock.json','vite.config.ts','vitest.config.ts','tsconfig.json','vitest.workspace.ts']
+print('config of the run: '+'; '.join('%s %s'%(c,('differs' if c in D else 'the same') if c in T else 'not in the tree') for c in cfg))
+print('differing under public/assets/men: %d; under tests: %d; under src: %d; under tools or scripts: %d'%(sum(f.startswith('public/assets/men/') for f in dn),sum(f.startswith('tests/') for f in dn),sum(f.startswith('src/') for f in dn),sum(f.startswith(('tools/','scripts/')) for f in dn)))
