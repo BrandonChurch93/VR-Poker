@@ -20,6 +20,10 @@ MISSES, first.
    mine but the polls". The record does not say that: up to the
    step it was 0.9 s late (below). The lateness is all INSIDE the
    still. That line of B7816_2 is too wide and is not mended here.
+   [B7820_2_2_1: WRONG CHARGE OF MINE. B7816_2's line speaks of
+   the second browser process's memory and stands as written; it
+   is NOT too wide. Only "the lateness is inside the still" is
+   added here.]
 3. A read beyond the three logs: the kept starts' records (KL, KF,
    SL), for the time a film still took when it came back.
 4. F180 FELL, F179 and F182 FELL IN PART (below).
