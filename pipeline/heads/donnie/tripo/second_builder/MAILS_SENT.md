@@ -3154,3 +3154,19 @@ in order; not in my sums: specular, the felt lamp's gate, the texture's
 filter, the samples' mean. 1b055d289, 0de1731ac, 6dae7f256, f2b9fd927:
 mailed. NEXT: B7847 4 (i) laugh numbers again, (ii), (iii). No bar MET. By
 pgrep nothing runs.
+
+## Mail on B7834 2 (c) (the 1:22 PM mail's patch ratios were before tone; B7847 4 (i), second part), words committed before sending, 1:27 PM MT Dec 14
+
+(148 words by wc -w)
+
+B7834 2 (c), 1:27 PM MT, root 1925 MB free. MISS: my 1:22 PM "red 0.883,
+green and blue up 0.026 to 0.038" on the jaw patch was BEFORE tone, unsaid.
+In LEVELS: red 0.9601 to 0.9630, green up 0.0045 to 0.0076, blue up 0.0069
+to 0.0156; laughs as rest. B7847 4 (i), second part, paper 79fc92e6c: the
+trial at rest FAILED on one cell of eight (0.0059 against 0.005), so every
+laugh number on the patch is NOT HELD. As read, drawn: part one 1.0765,
+1.0749 (carried 1.0513, 1.0411); part two 1.0562, 1.0533 (1.0285, 1.0351);
+inside the laugh ranges either way. Jaw 1.7 on the laughs: NOT borne out;
+by hand 0.9. Part three, laughs: NOT HELD by name. B7847 5, NAMED, not
+asked: one start, two laughs, a patch on the under box, under 240 s. F258,
+F259 fell. No bar MET. By pgrep nothing runs.
