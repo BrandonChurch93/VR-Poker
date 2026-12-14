@@ -1,26 +1,39 @@
-# B7841 5, my list, entry 2: by sum on my own prints, no start. Over every piece of every pot on the ticks prints of the
-# joined top (07307998, B7715), OLD (cea4e0a2, B7640) and N (5a950737, B7599): the pieces whose LAST row has a drawn place
-# other than the world's (my probe closed the piece with what is drawn not yet where the world has it), each with its pot,
-# last tick, the two places, how far apart, and the count of its last rows with no step of the drawn. BESIDE EVERY NUMBER:
-# my probe gives a piece no further row after 8 still counts at rest. Print only.
-import math
-from collections import defaultdict
-P='/home/user/prints/'
-FILES=(('TOP 07307998',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
-def xyz(s): return [float(v) for v in s.split(',')]
-for label,F in FILES:
-    rows=defaultdict(dict); pot=None; pots=0
+# My list, entry 15: the rule of /tmp/b7841z.py (L and E per moved piece, the thing's place column 4 against the
+# drawn column 5), split by the pot's kind as its own PUSH line writes it ([hand] or [alone]). Print only.
+# BESIDE EVERY NUMBER: my probe gives a piece no further row after 8 still counts.
+import math, statistics
+from collections import Counter, defaultdict
+FILES=(('TOP 07307998 (B7715)','/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2','/home/user/prints/b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737','/home/user/prints/b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+def flat(a,b): return math.hypot(a[0]-b[0],a[2]-b[2])
+for LABEL,F in FILES:
+    pots={}; kind={}; pot=None
     for l in open(F):
         c=l.rstrip('\n').split('\t')
         if c[0].startswith('PUSH'):
-            w=c[0].split(' pot at '); pot=w[1].split(' ')[0] if len(w)>1 else '?'; pots+=1; continue
-        if pot and c[0].isdigit() and len(c)>10: rows[(pot,c[1])][int(c[0])]=c
-    off=[]
-    for k,r in rows.items():
-        t=max(r); c=r[t]
-        if c[4]!=c[3]:
-            a=xyz(c[4]); b=xyz(c[3]); still=0; u=t
-            while u-1 in r and r[u-1][4]==r[u][4]: still+=1; u-=1
-            off.append((int(k[0]),k[1],t,c[4],c[3],math.dist(a,b),still,c[6],c[10]))
-    print('%s: %d pots, %d pieces; pieces whose last row has a drawn place other than the world\'s: %d'%(label,pots,len(rows),len(off)))
-    for o in sorted(off)[:20]: print('   pot %d %s: last row %d, drawn %s, world %s, %.2f mm apart, %d rows before it with the same drawn place, %s, where %s'%o)
+            w=c[0].split(' pot at ')
+            pot=int(w[1].split()[0]); kind[pot]=w[1].split()[1].strip('[]'); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),w,d))
+    print('=== '+LABEL)
+    for K in ('hand','alone'):
+        ps=[p for p in sorted(pots) if kind[p]==K]; moved=0; LV=Counter(); EN=Counter(); leads=[]; lv=[]
+        for pot in ps:
+            for pid,rows in pots[pot].items():
+                w0=rows[0][1]; w1=rows[-1][1]
+                if math.dist(w0,w1)<=1: continue
+                moved+=1
+                dr=[r for r in rows if r[2] is not None]; d0=dr[0][2]; d1=dr[-1][2]
+                Lw=next((t for t,w,d in rows if math.dist(w,w0)>1),None); Ld=next((t for t,w,d in dr if math.dist(d,d0)>1),None)
+                Ew=next(t for t,w,d in rows if flat(w,w1)<0.01); Ed=next(t for t,w,d in dr if flat(d,d1)<0.01)
+                if Lw is None or Ld is None: LV['never']+=1
+                else: LV['drawn' if Lw>Ld else 'tie' if Lw==Ld else 'thing']+=1; lv.append(Lw-Ld)
+                EN['drawn' if Ew>Ed else 'tie' if Ew==Ed else 'thing']+=1; leads.append(Ew-Ed)
+        print('%s: pots %d (%s); moved pieces %d'%(K,len(ps),' '.join(str(p) for p in ps),moved))
+        print('   leaves first: drawn %d | one tick %d | thing %d | never %d; ticks the drawn is ahead: least %d, middle %s, most %d'%(LV['drawn'],LV['tie'],LV['thing'],LV['never'],min(lv),statistics.median(lv),max(lv)))
+        print('   at its end flat first: drawn %d | one tick %d | thing %d; ticks ahead: least %d, middle %s, most %d; summed where over 0: %d'%(EN['drawn'],EN['tie'],EN['thing'],min(leads),statistics.median(leads),max(leads),sum(x for x in leads if x>0)))

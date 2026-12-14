@@ -10,3 +10,31 @@ most by forecast), cut -c1-170, to see how a pot's kind
 and seat are written before a tool splits by them.
  FORECAST: h1 12 PUSH lines on each print; h2 each
  holds " pot at " and one of the words hand or alone.
+
+THE READ MADE 2:16:47 PM MT; written 2:17:17 PM MT. h1,
+ h2 STOOD: 12 PUSH lines on each print; 11 say [hand],
+ one, the pot at 15,661, says [alone], on all three.
+A MISS OF MINE, seen in that read: my paper 5f4c66e3
+ (entry 11) says "The print has no head line". Each
+ PUSH line carries the column heads after its first
+ field: "tick, id, nth, world mm, drawn mm, step mm,
+ path, stamp, alone, mvCut, where, heldBy" (and on the
+ top and OLD "yaw, toYaw, end, list, ahead mm"). My
+ read (a) of b2cc7730 left PUSH lines out, so it could
+ not see them. The heads agree with my probe's lines:
+ column 4 "world mm" is t.p, column 5 "drawn mm". No
+ number is changed. Mine.
+A TOOL, /tmp/b7841h.py (pushed beside this as
+ b7841h.py.txt), parsed, not yet run: the rule of
+ b7841z.py (e665e0cf) split by the pot's kind. Run as:
+ python3 /tmp/b7841h.py > /home/user/prints/
+ b7841h.raw.txt; one run.
+ FORECAST
+ k1 the sums by kind are, alone | hand: top 1,983 |
+    2,397; OLD 394 | 1,113; N 389 | 1,086 (by hand
+    from e665e0cf's rows by pot).
+ k2 on the top the drawn leaves first on at least 20
+    pieces of the pots by hand.
+ k3 on OLD and on N the 13 pieces whose drawn leaves
+    first all lie in the pot at 15,661.
+ k4 exit 0 the first time.
