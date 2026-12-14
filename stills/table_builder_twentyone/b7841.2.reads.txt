@@ -70,3 +70,12 @@ lets nothing stand beside it):
     is an ancestor of none or of all three.
  f2 each differs from 07307998 in 1 to 6 files under
     src/scenes/table and in none elsewhere under src.
+
+ROUND 2 MADE 1:06:57 PM MT, as named. Written 1:07:37 PM MT.
+ f1 STOOD: none of cea4e0a2, 2496666c, 5a950737 is an
+    ancestor of 07307998; 07307998 is an ancestor of all
+    three (they stand 3, 4 and 5 commits over it).
+ f2 STOOD: each differs from 07307998 in 3 files, all
+    under src/scenes/table (handsteps.ts, money.ts,
+    onmove.ts: 57 in 6 out; 100 in 9 out; 102 in 9 out),
+    none elsewhere under src. Nothing fell.

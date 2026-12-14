@@ -1,0 +1,99 @@
+B7841 (2): THE FORECAST AND THE COMMAND, pushed before the
+one start. The table's second builder, written 1:07:37 PM
+MT, Monday December 14. Every number NOT CAST by the first
+table. Headset: UNKNOWN. Nothing called MET or NOT MET.
+
+GUARD: no hash, count or name in B7841 differs from my
+papers. B7841 speaks of the (4)(iii) paper and the six
+rows as yet to come: both are pushed (8cefb5dc, 4bb53f62).
+
+THE START: tests/men.headdrawn.test.ts ALONE on
+  07307998cb2eca1b0b812caa47e09c7a6c1c002a
+ itself, detached in my home tree (the tree the start of
+ B7830 (2) ran in; it stands; no new tree on disk), no
+ file typed, no probe laid in, by
+  bash /tmp/b7841.sh
+ (sha256 8c0197603933fc9c014bf0cc1a586df71e935f529a4f686d
+ 29d4507d656cfcfc; bash -n exit 0; it is /tmp/b7830.sh
+ with the hash, the print's name and the ruling's number
+ changed, nothing else; pushed beside this as
+ b7841.sh.txt), which runs
+  NO_COLOR=1 npx vitest run --project unit
+  tests/men.headdrawn.test.ts
+ and ends it at 1,200 s by the wall, or under 2,000 MB on
+ the available column, or under 2,000 MB free on /, each
+ read each second: the floors and the reads of the start
+ of B7830 (2). Its print: /home/user/prints/
+ b7841.headdrawn.07307998.raw.txt. It does not start if
+ that print is there, if anything of vitest, tsc or chrome
+ runs, if the tree has changes, or if approved is not 0
+ lines and 15 OK; it comes home to 7a5b884d on
+ twentyone/local-fan-fourth and says the same checks
+ again. One try; no retry, whatever it gives.
+ Gates now: available column 7180 MB; / 7662 MB free.
+
+WHAT THE 20 CHANGED LINES DO, read by git alone (git diff
+07307998 1679c4e3 -- the two files; 16 lines in, 4 out):
+ src/scenes/table/handsteps.ts, 16 in, 2 out:
+  - a constant comes in, POT_APART_TICKS = 3: a pot's
+    pieces start this many ticks apart, the highest first.
+  - aloneSteps (the drawn way of a thing that goes ALONE,
+    with no hand): on 07307998 every such thing is drawn
+    off its place from the tick the action was written
+    (cutAt = known). On 1679c4e3 a POT's piece with nth
+    over 0 is drawn off from the later of that tick and
+    first + nth x 3 + 1, that is one tick after the
+    world's own path of it starts; any other thing as
+    before.
+ src/scenes/table/money.ts, 2 in, 2 out:
+  - the import takes the constant; in potTo the world's
+    path of the k-th piece is delayed k x POT_APART_TICKS
+    ticks where it was k x 3: the same number, so the
+    world's path is not changed by it.
+ So, by these lines: on 07307998 the pieces of a pot that
+ go alone all leave their place AS DRAWN on one tick,
+ while the world sends them 3 ticks apart; 1679c4e3 draws
+ them leaving one after another. No line of the 20 names a
+ man's head, the men's sum, or the night's list.
+
+THE FORECAST
+ k1 it ENDS by itself before the bound, EXIT 0, between
+    880 and 990 s by the wall (my four timings: 883, 931,
+    cut at 900, 933).
+ k2 rows 14: 11 passed, 3 expected fail, 0 red; 1 file
+    passed.
+ k3 THE THREE EXPECTED TO FAIL: the rows of file line 386
+    for seeds 2, 1987 and 3, "NOT MET (B3413, B3435, B3455
+    (1); read on the line: ...): the whole night of seed
+    <n> ...: the slice's largest move in a tick no more
+    than the drawn head's own" (0deff434). The print will
+    not name them; they are told by the count and by the
+    nights' own lines, where Vince is over on each seed.
+ k4 THE NUMBERS ARE THOSE OF 1679c4e3 to the last figure
+    printed, since the 20 lines change a pot's piece as
+    drawn and nothing of the men: the nights end at ticks
+    71,492, 122,309 and 101,814; Vince 50.884 against
+    50.816 (tick 32212), 50.812 against 50.745 (35200),
+    50.821 against 50.753 (85724); Donnie 41.881 against
+    41.906, 35.311 against 35.316, 27.192 against 27.207;
+    Donnie's F1.33 on 472 ticks, p 0.013 mm. If so, the
+    difference from the rows' names of December 8 (f1 to
+    f3 of 0deff434) is NOT the one scratch commit's.
+ k5 the whole nights: seed 2 in 205 to 235 s, seed 1987 in
+    355 to 400 s, seed 3 in 300 to 340 s; the file's time
+    as the runner prints it 875,000 to 985,000 ms.
+ k6 the least of the available column over 6,000 MB; the
+    least of / over 7,550 MB.
+ k7 if it is cut at 1,200 s after all: seed 3's night is
+    printed and what stands after it is not.
+
+BESIDE IT, as B7841 (2) rules: the floor reads (the
+ runner's own, each second) and ONE heartbeat, due by
+ 1:15:47 PM, by git plumbing alone, its message saying a
+ start is open. No push, search or sum until it is home. I
+ write by hand: the paper of what ends a piece's rows
+ (its tool came home before this, 22a4f648) and the two
+ things of B7841 (4) as far as papers at hand tell them.
+WHEN IT IS HOME: its result at once to the lead (exit,
+ seconds, passed, red, expected fail, cut or not, which
+ forecasts stood), then its paper.
