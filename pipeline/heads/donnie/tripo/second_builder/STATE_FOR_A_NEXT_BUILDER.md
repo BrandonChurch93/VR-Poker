@@ -10400,3 +10400,11 @@ read would cost. No start without its forecast and my word.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; no start granted; no removal granted; headset
 UNKNOWN, an emulator is not a headset.
+
+## B7924 4 and B7930 4: the paint holds no second mark; one sheet for the eye is pushed; the +30 is M against the twin; by file the cheek's patch can be laid by the head's own faces, 3:54 PM MT Dec 14 (B7930; item 401)
+
+Item 401 in B6356_4 and B6551_4 has the hashes, the misses first, what was
+found and what is left open. The sheet is b7930/eye.sheet.film.2rows.png
+(film only; four rows were over 400 KB). YES by file on both tiers
+(b7930_faces.reads.json). The cost of one read is written in B7930_4_3_0;
+NOT asked. No start, no make. No bar MET.

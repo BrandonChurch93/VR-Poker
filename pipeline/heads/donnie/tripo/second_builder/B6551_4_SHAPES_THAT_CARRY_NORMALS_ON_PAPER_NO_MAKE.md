@@ -21480,3 +21480,59 @@ paint's own marks'; rough's fill unread. It changes no file of
 record; no start; nothing painted toward a setting. No bar
 MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7924 4; B7930 4 (1), (2), (3): no second mark, the sheet, the two lines, the faces, written 3:54 PM MT Dec 14: item 401
+Item 401 (B7924 4; B7930 4 (1), (2), (3)): THE PAINT HOLDS NO
+SECOND MARK; ONE SHEET FOR THE EYE; THE +30 IS M AGAINST THE
+TWIN, AND ON M'S OWN PICTURE THE STEP ACROSS THE RIM IS +21 TO
++24; BY FILE THE CHEEK'S PATCH CAN BE LAID BY THE HEAD'S OWN
+FACES ON BOTH TIERS. B7924 4: 804102ff4 (rule, F378 to F381),
+58ba95017. The sheet and the two lines: c65351273 (what the
+sheet holds, F382 to F384, tool b7930.sheet.py), 3575a43d5
+(b7930/eye.sheet.film.2rows.png, 213,643 bytes;
+b7930_sheet.reads.json). The faces: a2621a0ee (what yes needs,
+F385 to F389, the cost, tool b7930.faces.py), a12db0f62
+(b7930_faces.reads.json). Mails 3:43 and 3:53 PM.
+MISSES, first: all four rows of the sheet came to 431,277
+bytes, over 400 KB, so the sheet holds film's two rows and
+rough is not on it. F382 fell in part (6 px in the twin reads
+123.2, I said 124 to 130); F383 fell in part (the step on M's
+own picture is +22.6 on film at rest, I said under 22); F385
+fell in a detail (the shapes hold no NORMAL); F389 fell for
+rough (its paint is a PNG). I wrote that the flat paint's edge
+would be under a px; by the sampler it is about one px. The
+first words of the 3:53 PM mail were committed with a clock
+two minutes ahead and no root free; they were NOT sent; the
+words under the next heading were.
+FOUND. The sheet: the twin and scratch M at drawn size, then
+the cheek patch with the cheekbone at four times, twin and M;
+film at rest and film laughing; nothing drawn over the px;
+opened once for layout, nothing judged. The levels (lightness,
+0 to 255, unburnt px): over the whole mark the twin's median
+is 126.9 and M's 157.1 on film at rest (129.7, 159.1 film
+laugh; 127.0, 157.3 rough rest; 132.2, 160.8 rough laugh): yes
+at the same px. Across the rim on ONE picture (2 to 3 px in
+less 2 to 3 px out): M +22.6, +23.6, +21.4, +24.3; the twin
+-6.9, -6.2, -6.7, -3.4: the twin's patch is the darker than
+its surround and M's the lighter. Burnt px are left out, so
+the outside medians read low above the mark. Top red: 99 of
+787 to 161 of 974 px of the band above the mark. The faces:
+skins 0, animations 0, one primitive, shapes (67 film, 57
+rough) hold POSITION only; the cheek box has 23,630 texels on
+film and 4,223 on rough, each under exactly one face, none
+under other skin or another node; 95 faces touch the box on
+film (38 wholly inside), 44 on rough (9); the box at rest is
+356 px by my fit: 66.4 and 11.9 texels a px. YES by file: a px
+that shows flat paint laid on those texels is a px of those
+faces at rest and laughing alike.
+LEFT OPEN: how many of the box's px a laugh hides (only a
+still says). The cost of ONE read, NOT asked: one make (about
+4 s, 12 MB in memory) and one rough start at the laugh (wall
+24 to 30 s, bound 100 s, lowest memory 3,200 to 3,400 MB,
+lowest / 1,880 MB or over); film's laugh is under the floor
+(2,017 MB against 3,000; B7876 4). The laugh's figures stay
+readings on a laid box (B7930 2): the box LAID by a map; the
+rule and allowance written AFTER SIGHT; SAME SKIN IS NOT
+SHOWN. The eye has not judged. No bar MET. Nothing named,
+offered or laid.
+- Tally: 816 cells, 185 not held, 5 not judged.
