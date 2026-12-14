@@ -1,0 +1,13 @@
+FORECAST.B7826.24 (men_builder, 12:20 PM MT, Dec 14): for B7826 4 (xii), the third and fourth of my own list, the repo's files; pushed before the reads by file and by git. No start. NOT TYPED. src/scenes/table is read, not touched.
+So far by .23 (my own papers, 78 lines of 110) and a SUM on my own print (named: python3 on print.b7818.txt, its CL, CE, RD, RE lines counted by man):
+- S1 FELL in its cause: PAPER.B7818.12 15-17, 23 say Sal's cards are ruled by his ACTION at the table's syncSalFan (src/scenes/table/index.ts 244-259), not by the look's held-back cards: laid while salLaysCardsDown is true (through a flat action and 9 steps x 4 ticks of the blend out of it), taken up on the count after: 37 counts after a look of variant 0 or 2 begins, 117 after one of variant 1 begins. So it is not WAY T's matter. Its "NOT MEASURED" STOOD (line 24).
+- S3 STOOD as worded (RUN.B7320.2 8; the file is as of Dec 6, f65e6ca4, on this line; re-worded on another line Dec 10, d132284d).
+READS, at most 150 lines, cut at 220 letters:
+- src/scenes/sal/puppet/actions.ts 396-430 (the rough body's keys of his look); 35 lines.
+- ls src/scenes/sal/built (names only), 40 at most; rg -n "look-at-his-cards" src/scenes/sal/built -g '!*.json' , 15 lines at most.
+- git log --format='%h %ad %s' (date in Mountain Time) f65e6ca4..de06a74e -- tests/men.wriststeps.test.ts src/scenes/men src/scenes/vince, 40 lines at most; the same range with --grep 338, 10 lines at most; git merge-base --is-ancestor f65e6ca4 de06a74e (one word).
+FORECAST
+- S4. actions.ts 396-430: variants 0 and 2 key the left hand UP to the fan's hold within the look's first tenth or two (well before count 37 of 80 or more); variant 1 goes up at 0.85. So by file, on the rough body, the hand is at the hold with the cards still lying for some counts before 37 (variants 0, 2) and from about 68 to 80 (variant 1; after the look his idle has the hand where his idle has it, so 80 to 117 is the idle's matter).
+- S5. But the blend softens it: on counts 0 to 36 what is drawn is a blend from the pose before to the look's (9 steps), so the hand ARRIVES over those 36 counts and the cards rise on 37: by file the two meet within a step. If so the find shrinks to variant 1 alone (hand up at 68, cards at 117: 49 counts). 6 in 10.
+- S6. Sal's built (film) clips' beats are not in a file I may open here without a head's file or a json of keys; if ls shows none but json, the film body is NOT READ.
+- X1. More than one commit touches those paths after f65e6ca4; no message names 338 on this line; so a file cannot say which commit brought the count to 0: UNKNOWN stays, and only starts (not granted) can say.
