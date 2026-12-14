@@ -20960,3 +20960,46 @@ F264 stood. What it wants, NOT tried: a box laid by its mark's
 corners, place and shape; a third reader, not tried without a
 word. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7847 4 (iii): the felt gate and the cheek's 0.8, summed, written 1:45 PM MT Dec 14: item 390
+Item 390 (B7847 4 (iii)): THE FELT LAMP'S SHADOW GATE AND THE
+CHEEK'S 0.8 AT REST, SUMMED: THE GATE CAN CARRY NONE OF IT OR
+13 TIMES IT, BY WHAT THE DIRECT LIGHT IS; THE WHOLE GAP SITS
+IN THE LIT THIRD OF THE BOX; NOT CLOSED BY A SUM I HOLD. Film,
+at rest only. Rule and F261 to F263 at 8c0acae9c; the tool
+b7847.felt.py and a bracket on the rule at 924237ad7; paper B7
+847_4_3_1_THE_FELT_GATE_SUMMED_IT_CAN_CARRY_NONE_OF_THE_CHEEKS
+_0_8_OR_13_TIMES_IT_BY_WHAT_THE_DIRECT_LIGHT_IS_AND_THE_WHOLE_
+GAP_SITS_IN_THE_LIT_THIRD_OF_THE_BOX_NOT_CLOSED_BY_A_SUM_I_HOL
+D.md with b7847_felt.reads.json at 707327769 (run script
+/dev/shm/s1/b7847_felt.sh, 13.0 s; probe output
+/dev/shm/s1/b7847_felt_probe.out).
+MISSES, first: F261 FELL (the felt's share 0.29, forecast 0.02
+to 0.10), seen in my own kept json before the tool ran; F263
+FELL at the middle (4.05 times the gap in levels); the rule's
+model (the direct light an even share of each px's light with
+the felt at 0) is WRONG in where; a probe by thirds was not
+named before it ran; I removed the probe's own json
+/dev/shm/s1/b7847_felt_probe.json by its full path with NO ls
+first, against B7852 4; the exposure was a read not named at
+first (named in the bracket before it was made); F10 is burnt
+on 325 of 355 px.
+FOUND: the felt is 0.2870, 0.2862, 0.2863 of the cheek box's
+light before tone (A less the kept still with the felt at 0).
+Exposure 1.0. The px's lightness with the felt at 0: least
+0.1084, median 0.1187, most 0.4268; 0.8225 of the px under
+0.24 (F262 STOOD). With L = lam times that, the gate closes of
+the gap in levels: 0 at lam 0; 0.05 at 0.10; 0.50 at 0.20;
+1.34 at 0.30; 4.05 at 0.50; 13.39 at 1; all of it at lam 0.265
+(L 0.0314 at the median), but alike on the three channels
+(0.9796, 0.9795, 0.9796 before tone) where the drawn shows
+0.9756, 0.9716, 0.9729. THE PROBE, by thirds of that
+lightness, drawn over paint laid before tone: darkest 1.0006,
+1.0012, 1.0017 (felt share 0.3882); middle 0.9992, 0.9973,
+0.9987 (0.3910); lightest 0.9443, 0.9374, 0.9387 (0.1563): no
+gap on two thirds of the box, ALL of it on the px the lamp
+lights. There the gate fits in kind and so does the specular
+light; this sum cannot part them. ONE start NAMED, NOT made:
+film, rest, the drawn head, the felt at 0, about 100 s, no
+make. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
