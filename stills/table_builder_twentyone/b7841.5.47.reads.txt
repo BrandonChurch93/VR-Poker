@@ -74,3 +74,23 @@ ONE READ MORE, NAMED BEFORE IT IS MADE:
     in it.
  y2 that function is asked by onMoveOf or is onMoveOf
     (the one drawnOnMove asks in line 128).
+
+THE READ r3 MADE 3:29:03 PM MT; written 3:29:33 PM MT.
+ y1 STOOD: withNamedTouch (lines 80 to 111) gives back
+    what it was handed, or the giver's steps from the
+    named tick, or aloneFrom(move, tick) (lines 93,
+    103, 110): one tick, no nth.
+ y2 is NOT TOLD by the lines read: onMoveOf is not in
+    them. It is kept as not stood.
+ONE SEARCH OF MY OWN PROBE, NAMED BEFORE IT IS MADE
+(B7670 1: small; named first):
+ c3 ls /home/user/probes | grep -v -i KEY | grep -i
+    -e b7715 -e potcast : the names, at most 8; then
+    in the one that wrote the top's print, grep -n
+    -i -e alone -e mvCut, each line cut at 220, at
+    most 14 lines (what its fields "alone" and
+    "mvCut" and its mark "[alone]" are taken from).
+ FORECAST
+ z1 the field headed "alone" is taken from the thing's
+    own data (mvAlone) and not from stepsOnMove's
+    "alone".
