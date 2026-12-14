@@ -1,0 +1,34 @@
+# My default, entry 30: by sum on three prints in hand (seed 2), no start. BY POT, HOW THE PIECES END: the pairs of
+# a pot whose LAST rows' drawn places are under 63 mm apart flat (they end over one another); of them, those under
+# 5.995 mm apart in height (ending in one another) and those 5.995 mm or more apart (ending piled); the pieces in
+# some such pair; and the same by the thing's own place of the last row. Print only.
+import math
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    pots={}; pot=None; mark={}
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); mark[pot]=c[0].split()[-1]; continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{})[c[1]]=(d,w)
+    print('=== '+LABEL)
+    S=[0]*7
+    for pot in sorted(pots):
+        ids=sorted(pots[pot]); r=[0]*7; inp=set()
+        for x in range(len(ids)):
+            for y in range(x+1,len(ids)):
+                for k,o in ((0,0),(1,3)):
+                    p,q=pots[pot][ids[x]][k],pots[pot][ids[y]][k]
+                    if math.hypot(p[0]-q[0],p[2]-q[2])<63:
+                        r[o]+=1; r[o+1+(abs(p[1]-q[1])>=6-0.005)]+=1
+                        if k==0: inp.add(x); inp.add(y)
+        r[6]=len(inp); S=[a+b for a,b in zip(S,r)]
+        print('  pot at %d %s (%d pieces): DRAWN ends over one another %d (in one another %d, piled %d), pieces in some such pair %d; THING ends over one another %d (in one another %d, piled %d)'%(pot,mark[pot],len(ids),r[0],r[1],r[2],r[6],r[3],r[4],r[5]))
+    print('  summed: DRAWN %d (%d, %d), pieces %d; THING %d (%d, %d)'%(S[0],S[1],S[2],S[6],S[3],S[4],S[5]))

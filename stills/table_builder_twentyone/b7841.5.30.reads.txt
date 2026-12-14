@@ -30,3 +30,35 @@ A CHECK NAMED BEFORE IT IS MADE: on each of my three
     all three prints.
  W3 one pot of the 12 is marked "[alone]" (the pot at
     15,661); the other 11 are marked "[hand]".
+
+THE CHECK MADE 2:56:21 PM MT; written 2:56:51 PM MT. No
+ forecast fell: W1, W2, W3 STOOD (12 lines on each
+ print at the same 12 ticks; the same marks; the pot
+ at 15,661 alone is "[alone]"). So the mark does not
+ part the three pots that give the same on the top
+ and OLD (8,548; 33,632; 69,812: 83e4e662) from the
+ rest.
+A TOOL, /tmp/b7841ae.py (pushed beside this as b7841ae.
+ py.txt), parsed, not yet run. THE RULE: by pot, how
+ the pieces END: the pairs whose last rows' drawn
+ places are under 63 mm apart flat (they end over one
+ another); of them those under 5.995 mm apart in
+ height (ending in one another) and those 5.995 mm or
+ more apart (ending piled); the pieces in some such
+ pair; the same by the thing's place. Run as: python3
+ /tmp/b7841ae.py > /home/user/prints/b7841ae.raw.txt;
+ one run; on the screen at most 44 lines.
+ FORECAST
+ X1 on the top, in the pots at 8,548, 33,632 and
+    69,812 no pair ends over one another by the drawn
+    place.
+ X2 on the top, in each of the other nine some pair
+    does.
+ X3 by pot the counts are the same on the top, OLD
+    and N.
+ X4 summed, the pairs ending in one another by the
+    drawn place are 1 | 1 | 1 (4556138b's last tick).
+ X5 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN.
