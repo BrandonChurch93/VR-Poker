@@ -1,0 +1,7 @@
+   n 0: pieces spread 11; from under 57, from over 190; steps over 6 mm on ways with the end tick 570; the largest step 25.19 mm (stack.You.7 of 33632); the largest step on the 11 from the spread to the end tick 17.81 mm (stack.Vince.5 of 22653, tick 22705)
+   n 3: pieces spread 11; from under 59, from over 196; steps over 6 mm on ways with the end tick 564; the largest step 25.19 mm (stack.You.7 of 33632); the largest step on the 11 from the spread to the end tick 9.45 mm (stack.Vince.5 of 22653, tick 22702)
+   n 5: pieces spread 11; from under 59, from over 197; steps over 6 mm on ways with the end tick 564; the largest step 25.19 mm (stack.You.7 of 33632); the largest step on the 11 from the spread to the end tick 10.45 mm (stack.Vince.5 of 22653, tick 22702)
+   n 8: pieces spread 11; from under 58, from over 198; steps over 6 mm on ways with the end tick 566; the largest step 25.19 mm (stack.You.7 of 33632); the largest step on the 11 from the spread to the end tick 11.12 mm (stack.Vince.5 of 22653, tick 22702)
+pieces off their last height on the end tick on N that R does not change on it, and pieces R does not change that come in over 6 mm off their last height:
+   stack.Sal.9 of 52447, end tick 52484: tick before 844.74; end tick 845.00; last height 839.00; last tick printed 52512
+   stack.Vince.4 of 62095, end tick 62144: tick before 826.63; end tick 827.00; last height 833.00; last tick printed 62166

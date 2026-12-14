@@ -239,3 +239,24 @@ SPREAD OVER THE WAY'S LAST TICKS
     stack.Sal.13 and stack.Sal.9 of 52,447 and stack.Vince.4
     of 62,095.
  s7 EXIT 0 inside 60 s.
+
+THE RUN, made 12:36:15 PM MT: EXIT 0 in 1 s (b7824s.raw.txt,
+ 7 lines by wc -l). Written 12:36:38 PM MT.
+FALLEN, written before any further read or run:
+ s2 FELL in part: n 8 gives 566 steps over 6 mm (I wrote
+    563 to 565). n 3 (564) and n 5 (564) STOOD.
+ s3 FELL: the largest step on the 11 from the spread to the
+    end tick is on stack.Vince.5 of 22,653, as I wrote, but
+    on tick 22,702 and not on the end tick: 9.45 mm at n 3,
+    10.45 at n 5, 11.12 at n 8. It is the way's own step
+    there (12.45 mm by 0d20846b's heights) less a share.
+    The step onto the end tick alone: not printed by this
+    tool.
+ s4 FELL in part: from over is 196, 197, 198 at n 3, 5, 8
+    (7 and 8 over 190 at n 5 and n 8; I wrote within 6).
+    From under 59, 59, 58: STOOD.
+ s6 FELL in part: 2 lines, not 3 (stack.Sal.9 of 52,447 and
+    stack.Vince.4 of 62,095; the piece that comes in over 6
+    mm under is stack.Vince.4 again). Both among my three
+    names: STOOD.
+ s1, s5, s7 STOOD.
