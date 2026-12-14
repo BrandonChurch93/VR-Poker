@@ -1164,3 +1164,9 @@ NOT CLAIMED: nothing MET; L not typed; nothing run.
 12. tests/table.handsteps.test.ts, NOT played by the ONE run: l.229 (0 over 60 mm) and l.453 (the test of l.413: 0 over 60 mm): NOT TOLD BY FILE. A probe's record, not the test's: 59.720 mm, card.31, tick 4,699 (table-payhold.b6759.md l.1882), 0.28 mm under. Unchanged if card.31 is drawn there on a move.
 13. WHAT THE RUN WOULD TELL: l.234's colour and the largest step under L, for seed 2 alone. It would not tell handsteps, nor the three places of 45.661.
 14. MISS of mine, in 45.661: the 6 mm of a stack is in 45.633 and 45.638, not in 45.640 as I wrote there.
+
+## 45.663 (4:53:09 PM MT, Dec 14) the ONE mail on B7975 3(a), 3(b) SENT, delivered (kit/notes/b7798/mail.b7975.txt, 13 lines). MISS of mine in its first line
+MISS of mine: the mail as sent says "after my clock read of 4:55 PM MST (the mail's file holds the second)". I typed that by hand. It was no clock read. The file's first line holds the read: 4:52:36 PM. The mail left before 4:52:56 PM by my next read. All else of the mail as sent is the file's text. To be said first in my next mail.
+ITS POINTS: three misses first (two YES are NO; a wrong gate line; a wrong paper number); the three places that stand and what a player would see; the forecast for the ONE run: a folder /dev/shm/b7798/wtL of 290 MB, the command, 200 s, about 1,000 MB; loosesteps l.234 NOT TOLD BY FILE, no colour forecast.
+STATUS: tip 9cba8070 before this paper; worktree 6ce09820 clean; approved 15 OK. Nothing typed, started or removed of record.
+NEXT: B7975 3(c): the 14 NOT TOLD, one function a step, each named first.
