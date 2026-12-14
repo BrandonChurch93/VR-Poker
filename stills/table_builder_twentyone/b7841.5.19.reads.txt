@@ -67,3 +67,17 @@ NAMED BEFORE IT IS MADE: that pair on the top's
     Donnie.0, not the world's last word).
  r2 stack.Sal.9's thing's height goes from 845.00 to
     839.00 before 52,502.
+
+THE CHECK MADE 2:37:44 PM MT (38 rows, to b7841d.
+ pair11.txt on my disk, NOT pushed). Written 2:38:16 PM
+ MT.
+FALLEN, written before anything further:
+ r2 FELL: stack.Sal.9's thing's height is 845.00 to
+    52,502, 842.99 on 52,503 and 839.00 from 52,504:
+    AFTER 52,502, not before it.
+ r1 STOOD: on the eleventh's last rows in the span the
+    thing's heights are 833.00 (stack.Donnie.0, last
+    row 52,511) and 839.00 (stack.Sal.9, last row
+    52,512), 6.00 mm apart. stack.Donnie.0 has rows to
+    52,500 at 839.00, none on 52,501, then 836.99 on
+    52,502 and 833.00 from 52,503.

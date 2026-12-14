@@ -1,0 +1,88 @@
+MY OWN DEFAULT, ENTRY 19: WHAT THE PAIR-TICKS ARE ON
+WHICH TWO PIECES OF A POT ARE IN ONE ANOTHER BY THE
+THING'S PLACE. The table's second builder. Written
+2:38:16 PM MT, Monday December 14. By sum on prints in
+hand; no start; no removal; nothing typed in any file
+of record. One seed (2), the joined top 07307998. The
+rule, the tool and the forecasts were pushed first
+(b7841.5.19.reads.txt beside this: cb80a318, 4412aafc,
+5d7fe6e4; the tool as b7841d.py.txt). BESIDE EVERY
+NUMBER: my probe's tenth print gives a piece no
+further row after 8 still counts; cast by my probes'
+prints; NOT CAST by the first table. Headset: UNKNOWN.
+
+THE RULE (as entry 17, a93b3e8d): two pieces of one pot
+ are IN ONE ANOTHER on a tick when the things' middles
+ are under 63 mm apart flat and under 5.995 mm apart
+ in height; a piece's place between or after its rows
+ is its last row's.
+
+MEASURED: python3 /tmp/b7841d.py > /home/user/prints/
+ b7841d.raw.txt, run once 2:37:18 PM MT, exit 0, 9
+ lines, sha256 6ed754b64e801cc4d57fc37e153f04ad69403d
+ af64883c6551d2b1d12949edab (the raw is not pushed).
+
+1. THE SUM, the top's tenth print: 4,573 pair-ticks, of
+   526 pairs (as entry 17; the same count on OLD and N
+   there).
+   By what the two are doing (column 7 of each one's
+   last row at or before the tick):
+     both on a path             4,171
+     one on a path, one at rest   389
+     both at rest                  13
+     (after BOTH pieces' last rows: 3)
+   By height apart:
+     under 0.01 mm              4,479
+     0.01 to under 3 mm            40
+     3 to under 5.995 mm           54
+   By flat apart:
+     under 10 mm                  520
+     10 to under 30 mm          1,523
+     30 to under 63 mm          2,530
+   By pot: 8,548: 46 | 15,661: 1,122 | 22,653: 247 |
+     28,736: 217 | 33,632: 392 | 39,446: 386 | 43,848:
+     280 | 48,545: 347 | 52,447: 189 | 57,687: 485 |
+     62,095: 230 | 69,812: 632.
+   Ticks a pair is so: least 1, middle 8, most 68; 182
+   of the 526 pairs are so on 10 ticks or more.
+   So by the thing's own place, 4,171 of the 4,573 are
+   two pieces both on their ways, and 4,479 are at ONE
+   height.
+
+2. THE ONE PAIR SO ON ITS WINDOW'S LAST TICK
+   On the tenth: pot 52,447, stack.Donnie.0 with stack.
+   Sal.9, flat 6.48 mm, height apart 0.00 mm, both at
+   rest by their last rows.
+   On the ELEVENTH print (MEASURED: awk on its rows of
+   the two, ticks 52,493 to 52,530, 38 rows): stack.
+   Donnie.0 lies at 839.00 to 52,500, has no row on
+   52,501, is at 836.99 on 52,502 and 833.00 from
+   52,503 (last row 52,511); stack.Sal.9 lies at 845.00
+   to 52,502, 842.99 on 52,503, 839.00 from 52,504
+   (last row 52,512). At their last rows there the two
+   are 6.00 mm apart in height.
+   So the tenth's one-height pair at the window's end
+   is my probe's cut-off (stack.Donnie.0 had 8 still
+   counts at 839.00 and got no further row), not the
+   thing's last place. By the eleventh the two are at
+   one height by the thing's place on no tick of that
+   span: 845.00 with 839.00, 845.00 with 836.99,
+   842.99 with 833.00, 839.00 with 833.00.
+
+FORECASTS
+ FELL: q3 (1 pair, not 0), r2 (the height goes down
+ after 52,502, not before).
+ STOOD: p1, q1, q2, q4, q5, r1.
+A MISS OF MINE (in the reads file): a head line of my
+ own print shown beside a named look, not named.
+
+WHAT THIS PAPER DOES NOT TELL
+ Why two things on their ways are at one height and
+ under 63 mm apart flat (what the world's way gives:
+ NOT READ; no file of the world's was opened). Where
+ on the felt they are so. Whether it is seen: by
+ e665e0cf and a93b3e8d the DRAWN place on the top is
+ elsewhere on those ticks. Pieces of two pots. The
+ other eleven pots' last rows on the eleventh. More
+ than one seed. Any bar. FOUND, NOT MENDED; nothing
+ chosen, offered or laid.
