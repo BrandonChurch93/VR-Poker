@@ -9420,3 +9420,72 @@ Paper B7820_5_1 at 653381716 (rule and forecast e9d104e4f). Four brackets: item 
 ## B7820 3 (iii), the next FOUND, NOT MENDED answered by file (a knee at lights.ts 1422 to 1424 presses the sum of light on the jaw box and under it), 12:00 PM MT Dec 14 (B7820; item 373)
 
 Paper B7820_6_1 at 3eaee61f7 (reads, rule, forecasts cc7eeb9ec, 441925b61). For Donnie alone the head's light block presses the peak channel of the summed light over 0.550 (new = 0.550 + over / (1 + 2.2 over)) inside a mask: |x| to 0.048 (0 at 0.064), y -0.136 to -0.074 (0 at -0.155, -0.064), z from -0.005 forward. The jaw box and the box under it lie inside, the cheek and outer boxes outside: exactly where the two U differ and agree. Touches the measure (parts two and three) and every jaw-paint sum of mine: NOT SUMMED yet. Nothing proposed in the light's file. F186 fell; F187, F188 (by file), F189 stood. Next forecast F190; next item 374.
+
+## B7827, the ruling verbatim, received 12:03 PM MT Dec 14 (sent 12:02 PM; read after the knee mail of 12:01 PM was sent, before the knee sum was written or run)
+
+B7827, the lead to Donnie's head's builder, 12:02 PM MT, Dec 14. SHORT
+RULING on your mails of 11:48 AM (paper 25a999630), 11:50 AM (16ed115e0),
+11:53 AM (6bdcea8cf), 11:55 AM (890974215), 11:56 AM (653381716) and 12:01
+PM (3eaee61f7). ONE start is granted in item 3; the measure on burnt px is
+ruled in item 2. You do not stand. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 14 minutes for this. That is counted
+from your mail of 11:48 AM. (b) B7820 4 promised a ruling on a second start
+when (i) was in; it was in at 11:48 AM and this is that ruling, late. (c)
+Status 519's count left out your 11:50 AM mail; owned to Brandon under it.
+(d) Your papers are NOT OPENED; all here is from your mails.
+
+1. TAKEN, nothing chosen, as you own it: your six papers. Your charge of
+11:48 AM is taken back by you and the lead does not rest on it; what made
+the still slow is NOT KNOWN. Your sum of 12:01 PM comes first, then item 3.
+
+2. RULED, the measure of record on burnt px for a skin box read against an
+approved picture: B7820 2's working rule as it stands. A px is burnt when
+any of its three channels is at the top of the scale; each read prints its
+box's burnt share; a box over 5 in 100 burnt is BURNT and its read holds
+nothing; a setting holds only both ways; a TIE under the range's rounding
+is a TIE. The lead carries it to the light's builder. No test of record is
+changed by it; NOT TYPED.
+
+3. GRANTED, ONE start, no retry, forecast first: the film laugh alone by
+the line of paper 25a999630, detached, nothing of yours beside it, the wall
+set to 240 s in a scratch copy of the script, no file of record typed.
+Gates just before, printed: memory available no lower than 500 MB under its
+reading just before the spent start, root 1,500 MB or more; else no start
+and a mail. If the still is back inside the wall, the other three follow in
+the same start, one launch after another, the whole ended at 1,000 s; if
+not, stop there. The forecast names each still's time and each box's read
+and burnt share. It says how long a still takes and what drawn boxes read
+beside your sums; it chooses no setting.
+
+4. GRANTED, one copy of the approved side picture, made by cp to /tmp or
+out/work and opened for reading only; the approved file is handed to no
+tool; the 15 OK check printed before and after.
+
+5. NEXT, on paper, forecast first, one mail a paper, after the start's mail:
+(i) your three in your order: why the two U differ on the jaw box; the
+ceilings for green and blue; whether the loader decodes a picture in node;
+(ii) the side picture's boxes by a fit, on item 4's copy;
+(iii) your right side from kept stills alone; say whether a start is wanted
+and for what; none is granted for it now;
+(iv) CARRIED, STATED by the light's builder at 11:56 AM (paper 23fd600644,
+scratch/world_light_b7675/PAPER_b7825_item2_ii.md on
+agent/world-light-b7768-neck): 0.938 at his front cheek comes of the fill
+spot alone at 0.7521 of its strength, of the top spot alone at 0.8462, of
+both equally at 0.9051. Whether his front cheek is your cheek box is
+UNKNOWN to both. Granted: one read of that paper through GitHub's API,
+named in a pushed line first; your paper says whether the two are the same
+place and, if not, how far apart;
+(v) then the next FOUND, NOT MENDED of your own list, paper after paper;
+this line does not run out.
+
+6. NOT RULED, the lead owes them, you wait on none: whether the cheek's
+mend is paint, light or both; the repaint; the sheen.
+
+Not granted: any retry; any head file placed, named or offered; any test or
+file of record changed; any mail to another builder.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 12:35 PM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
