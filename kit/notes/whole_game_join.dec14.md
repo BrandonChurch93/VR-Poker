@@ -299,3 +299,9 @@ Goes on from `kit/notes/whole_game_join.dec13.md` (last entry there: the third r
 - MEASURED (import lines as text at 07307998; seconds from the held unit whole's record, 728 files, 14,148 s summed): files that NAME the change: 72216020 17 (16 unit, 217 s); de06a74e 12 (12 unit, 3,401 s); ff16c96a 59 (51 unit, 2,710 s; 7 nights; 1 browser). Files that REACH it: 376, 507, 498 of 839 test files; in the unit whole 340, 468, 459 files, 13,112 s, 13,520 s, 13,477 s.
 - MISSES of mine in the Dec 12 paper, found: "18 unit files" is 16 unit test files (1 helper, 1 nights); "13" is 12 (1 helper); "8 of them browser" is 1 browser and 7 nights.
 - NONE MADE. Tip held at 07307998cb2eca1b0b812caa47e09c7a6c1c002a. / free 1,700 MB.
+
+## 10:32:55 AM MT, Dec 14 — (1912) sent; next open thing on paper: man.ts, where the two sides' blocks sit
+
+- (1912) HIGH to the lead, clock read 10:31:17 AM: the gates' paper, commit 2b12cc4e8433d94ece613fc616117358f96ec3d8.
+- Paper, by git reads on held objects only: kit/notes/whole_game_join_tools/b7773/b7795_man_ts_two_sides.07307998.md. MEASURED: common commit 47016648; top's side 24 blocks (143 in, 24 out), line's side 3 blocks (18 in, 2 out); least distance between a block of each side 45 base lines (line's block after 2258, top's 2207 to 2213, where `lookOf` is moved up); 0 changed lines of either side name what the other side writes or moves (lists in the paper); joined file 2,855 lines, neither side lost a line. UNKNOWN: type check, rows.
+- NONE MADE. Tip held at 07307998cb2eca1b0b812caa47e09c7a6c1c002a. / free 1,700 MB.
