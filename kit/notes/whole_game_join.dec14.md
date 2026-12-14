@@ -871,3 +871,18 @@ this notes tree; each under 5 s, 0 MB; no start, no fetch, no checkout):
    loads), by `git show … | sed -n`, bounded.
 Forecast of what I will find: B6322's words in my own notes (as mailed to me) and perhaps in a kit file;
 the ways open are in the test's head as written by its builder; I add none.
+
+## 4:38 PM MT, Dec 14 — B7955 (3) on paper: the reload choice, one page
+
+Clock read 4:36:07 PM in its own step. / free 1,691 MB. Paper:
+`kit/notes/whole_game_join_tools/b7773/b7955_reload_choice.one_page.md` (31 lines). The reads named above
+were made, no other: rg in this notes tree; git grep at 07307998 (B6322 in kit, tests, src, tools, config:
+0 lines; over the whole tree: 0 files; storage words in src: 1 file); git show on a pipe of
+tests/page.b3635-reload.test.ts (head and two rows) and src/core/storage.ts l.1 to 14; my prints of Dec 11
+(film_reload_b6252, film_reload_b6261, film_turns_b6301, red_rows.0743e0b4) and my Dec 12 log in
+/dev/shm/b6986 (two lines). Nothing started, fetched, built or mailed to a builder. A miss of mine in the
+reads: one git grep over the whole tree at 07307998 took about a minute where I had forecast under 5 s
+(it read every file; it wrote nothing; root stayed 1,691 MB).
+Ways on the page: four, each as a ruling or the test's head names it; I chose none and added none. Ways
+M2 to M4 are from my own paper for B6252 (5) and no ruling I hold took them up: said so on the page.
+B6322's words: as I hold them (my paper l.98, notes Dec 13 l.54); the lead's own mail is no file of the repo.
