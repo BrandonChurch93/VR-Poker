@@ -10506,3 +10506,22 @@ FORECAST (45.493) beside it: "sounded at the event's count, once a push, not onc
 No line is added to the list for this entry.
 NEXT, named here: ONE table of the list's open words from l.120 on (each "NOT READ", "NOT SUMMED", "NOT MEASURED", "NOT SEEN" by line), and beside each whether a later line of the list answers it and what it needs (a read in my folder; my kept dump; another's file; a start). Read: my own list alone. So that no entry is named again that the list already answers.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.495 (1:56:32 PM MT, Dec 14) the list's open words from l.120 on, each beside what answers it or what it needs; read: my list alone; no start
+By rg on kit/notes/NOTMET.table.md (184 lines): 58 open words (NOT READ, NOT SUMMED, NOT MEASURED, NOT SEEN) on l.120 to l.184. Sorted by my reading of the lines; a word "answered" stays as written on its line (the list is added to only).
+A. ANSWERED by a later line of the list (17):
+- l.130 the drawn model's bounds: l.133, l.182. l.131 and l.133 scale, fit, lift at the draw: l.134, l.135. l.134 put and sanitizeDrawPos: l.167. l.135 the writer: l.135 itself; the outlines: l.184. l.182 the loading: l.184.
+- l.138 the money sounds: l.139. l.141 the order of landing: l.165. l.144 which things: l.145; its height NOT SUMMED: l.164. l.149 which pots: l.150, l.151. l.151 the rule on 0743e0b4 and the 101 pots: l.163. l.165 its levels: l.166; a man's slide or fly: l.175; l.175 how many slide: l.176; l.176 where takeSince is written: the line after it (takeoff.ts l.225). l.169 whether my sums took it so: l.171.
+B. OPEN, and a read in my folder, my kept dump or my copies can answer it, no start (5):
+- l.128 the least counts between two men's actions: the kept dump (first, by seat).
+- l.132 the game's rule lines for "at most 6 stacks an action": the game's folder, by file (not a man's, a hand's or a shop's).
+- l.165 whether the player's cards lie in the row then: my folder, if it holds it.
+- l.167 whether a thing's place can be not finite: my folder, by file.
+- l.168 whether a table's shape or material carries a morph, a skin or a displacement: the copy of the film file and draw.ts.
+C. OPEN, another's file answers it; not mine to open; carried, if the lead wills (9):
+- l.125, l.127, l.132 the way with a hand (in part summed by the carried counts, l.139, l.169); l.150 whether a night's winner begins within 4 counts; l.152 whether a draw changes a giver's answer; l.155 a giver's null; l.161, l.177, l.178 what is drawn for the stamps that ride another action; l.164 the men's move; l.171 a last stack dragged, with a hand.
+D. OPEN, a start or a picture answers it; none granted, none asked (7):
+- l.130 and l.156 whether T shows one pile on the other (today's still shows the piles from above: by picture, weak; a reading of it is in sum64, sum65); l.140 a card's faces 1.2 mm apart; l.148, l.149, l.151 as drawn; l.155 the givers at a start; l.157 the rises of a five.
+The count by lines differs from 58 by words that stand twice in a line; I did not sort every word singly: the sort is by line and matter.
+NEXT, in this order, each named and forecast first in a paper of its own: B's l.128 (the dump); B's l.168 (the copy); B's l.132; B's l.167; B's l.165.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
