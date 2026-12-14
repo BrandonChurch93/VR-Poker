@@ -163,3 +163,32 @@ ROUND 5, named at 11:00:54 AM MT
     GRIP_BASE_CURLS, the 12 lines before to the 14 after each,
     whole (cut at 230), numbered by the same awk.
  Under src only F is opened; nothing under config or tests.
+
+ROUND 5 as made, 11:01:05 and 11:01:18 AM MT (a, b, c made)
+ a. run once, EXIT 0, 18 lines in b7810k.raw.txt.
+    FORECASTS THAT STOOD: the four fingers' second joints bend
+    between 20 and 70 degrees (39.8 to 45.7); the sign is the
+    same for the four fingers (+0.66, +0.67): a plus turn in
+    my sums is the way the fingers bend, a minus turn opens.
+    FORECAST THAT FELL, written before anything further: "no
+    bend differs from the first tick's by more than 2
+    degrees": FELL; 2.18 degrees over card.39's 21 ticks and
+    10.14 over card.8's 41 ticks.
+ b. the four names are in headsteps.tool.ts (28, 60, 81, 253),
+    man.ts (27, 456), F (28, 451, 1117, 1167, 1178, 1674) and
+    takeoff.ts (16, 151), all under src/scenes/sal/built.
+ c. the table is used at ONE line below 1142: 1674. F 1662 to
+    1688 printed whole.
+
+ROUND 6, named at 11:01:44 AM MT: where the fingers' pose
+comes from when F's grip is not on, at J by git show
+ G = src/scenes/sal/built/man.ts
+ R = src/scenes/sal/built/record.seated.film.json
+ a. G lines 444 to 470, whole (cut at 230), numbered.
+ b. R: wc -l and wc -c; the line numbers of its lines that
+    match -E '_[123]_L|curl'; and the first 200 characters of
+    each of those lines.
+ c. src/scenes/sal/built/sip.ts and wrist.ts: the line numbers
+    alone, in runs, of lines that match -E '_[123]_L|curl'.
+ Under src only G, R and the two of c are opened; nothing
+ under config or tests.
