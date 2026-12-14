@@ -1,0 +1,84 @@
+MY OWN DEFAULT, ENTRY 47: THE TOP'S LINES THAT GIVE A
+POT'S PIECE ITS DRAWN LEAVING TICK, AND WHAT MY PROBE'S
+WORD "alone" IS. The table's second builder. Written
+3:30:11 PM MT, Monday December 14. Reads by file
+(B7905 1 b); no start; no removal; nothing typed in
+any file of record. Each read and its forecast were
+pushed first (f9702ac8, e11cf492, b3f0aceb, bc47af27:
+b7841.5.47.reads.txt). The file is the first table's
+builder's; I send him nothing; the lead carries.
+Headset: UNKNOWN.
+
+READ: git show 07307998:src/scenes/table/onmove.ts,
+ lines 28 to 52 (3:28:14 PM MT), 53 to 64 and 126 to
+ 142 (3:28:36 PM), 65 to 125 (3:29:03 PM). And one
+ search of my own probe, /home/user/probes/zz_potcast.
+ print10.test.ts (3:29:44 PM).
+
+WHAT THE LINES SAY (the top's line numbers)
+ 1. stepsOnMove, lines 38 to 46. A stamped thing's
+    steps are asked of the hand (line 42: handStepsOf
+    (move, t.data.mvAlone !== true)). If there are
+    none and the seat has a giver, the move goes by
+    aloneSteps(move, mvKnown) and is marked "alone:
+    true" (lines 44 to 45).
+ 2. aloneSteps (handsteps.ts, read in fa3b09b2): the
+    move is cut at "known" on the top, the same tick
+    for every piece; on my scratch OLD at the later
+    of known and move.first + nth x 3 + 1.
+ 3. withNamedTouch, lines 80 to 111 (its comment,
+    lines 57 to 79: "THE DRAWN STACK WAITS FOR THE
+    TICK ITS MAN'S SCENE NAMES", the lead's B2817
+    (1)). For a stack with a tick named: if the named
+    tick is at or before the tick the stack first
+    moves by what it was handed, that is given back
+    as it is (line 107); if the hand still has it, it
+    rides from the named tick (line 109); else it is
+    aloneFrom(move, named) (lines 93, 103, 110): it
+    goes alone from the named tick. For a move that
+    goes alone already, the tick it first moves is
+    its cut (lines 105 to 106).
+ 4. aloneFrom, lines 50 to 55: the move cut at one
+    tick, "alone: true"; no nth in it.
+
+WHAT FOLLOWS BY THESE LINES, set beside the prints
+ a. A piece that goes by aloneSteps is drawn leaving
+    on the LATER of the named tick and its cut. On
+    the top the cut is one tick for the pot, so the
+    later of the two is one tick for the pot. On OLD
+    the cut is a tick a piece, 3 apart.
+ b. That is the sum entry 43 found on the prints in
+    all six pots, 103 pieces of 103 (cd753c7d): the
+    top's drawn leaves on K; OLD's on the later of K
+    and its own thing's tick. Whether K is the named
+    tick or "known" the prints do not tell.
+ c. MY PROBE'S WORD: its field headed "alone" and its
+    mark "[alone]" are taken from the thing's own
+    data, t.data.mvAlone (its lines 383, 398, 416 to
+    417), NOT from stepsOnMove's "alone: true". So
+    the "-" of the five pots (378b6ae0) says their
+    pieces were not WRITTEN to go alone; it does not
+    say they do not go by aloneSteps. By line 42 to
+    45 a piece not written so goes by aloneSteps all
+    the same when the hand gives it no steps.
+ d. This sets right the two lines corrected before
+    (378b6ae0, 4c26a9c9): the count of 4c26a9c9 (one
+    change alone moves a leaving tick) and the lines
+    above agree.
+
+NOT READ, AND NOT SAID
+ onMoveOf (whether it hands stepsOnMove's answer to
+ withNamedTouch: forecast y2 is not told by the lines
+ read). namedTouchOf and handStepsOf: whether the
+ hand gives the five pots no steps, and what tick is
+ named. Lines 1 to 27 and 143 on. Whether the top's
+ one tick is meant (B2817 (1) is named in its
+ comment; I have not read that ruling again). What
+ is seen from a seat. FOUND, NOT MENDED; nothing
+ chosen, offered or laid; no bar called MET.
+
+FORECASTS
+ FELL: w1 (5 lines, not 3 or fewer); w3 (aloneSteps
+ is asked under one condition, always with "alone");
+ x1 (line 136 is a comment).
+ STOOD: w2, x2, y1, z1. NOT TOLD: y2.

@@ -94,3 +94,14 @@ ONE SEARCH OF MY OWN PROBE, NAMED BEFORE IT IS MADE
  z1 the field headed "alone" is taken from the thing's
     own data (mvAlone) and not from stepsOnMove's
     "alone".
+
+THE SEARCH c3 MADE 3:29:37 and 3:29:44 PM MT; written
+ 3:30:11 PM MT. The probe that wrote the top's print is
+ /home/user/probes/zz_potcast.print10.test.ts (the
+ tenth). The search gave 16 lines; 14 were printed
+ (the cap named), 2 were not.
+ z1 STOOD: its line 383 sets a piece "alone" when
+    t.data.mvAlone === true; its line 398 writes the
+    row's field from t.data.mvAlone; its lines 416 to
+    417 mark a pot "[alone]" when every piece is so,
+    "[hand]" when none is.
