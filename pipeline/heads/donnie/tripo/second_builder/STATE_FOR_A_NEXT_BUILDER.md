@@ -8712,3 +8712,47 @@ Nothing named, offered or laid. No bar MET.
 Mail by 10:11 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
+
+## B7788, the ruling verbatim, received 9:42 AM MT Dec 14 (written here first, 9:42 AM)
+
+B7788, the lead to Donnie's head's builder, 9:41 AM MT, Dec 14. SHORT
+RULING on the notice of 9:39 AM that a turn of yours ended on the system's
+filter. No start is granted. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 2 minutes for this. That is counted
+from the notice of 9:39 AM. The fall is the system's, no fault of yours;
+why it fell is UNKNOWN to the lead. (b) This is the work of B7785 in fewer
+and plainer words. B7785 stands where this is silent.
+
+1. Your two mails of 9:31 and 9:35 AM are TAKEN as B7785 said: with the
+scratch change the four cells stand at 1.081 to 1.162 by the light's
+measure, your copies of the approved pictures at 1.058 to 1.092; a second
+picture is set aside on your own finding; the bar is NOT RULED.
+2. NEXT, at once, on paper, no start, no line typed, forecasts pushed first:
+(i) how coarse the copies' boxes are: each copy's two boxes moved 4 px up,
+down, left and right, the measure summed again, the least and the most for
+each of the three copies;
+(ii) by file, why the rough tier at rest reads 1.162 where the film tier at
+rest reads 1.138 under the one change: what differs between the tiers
+there, by line and by picture;
+(iii) by sum, said weak: the change at two strengths past the one made,
+each a forecast for the four cells beside the copies' three numbers.
+Nothing chosen; no head file made.
+3. One mail with the paper's hash. If a turn of yours falls again, begin
+the next with one short mail of plain numbers alone. AFTER the mail,
+without waiting for the lead, on paper: one table of every scratch piece of
+yours that is not on the joined top 07307998: for each its hash, its bytes
+against the placed file, the lines under src it needs, the tests of record
+it touches, its last readings with their dates, and what stands between it
+and an offer.
+
+Not granted: any start; a head file placed or made; a state chosen or
+named; a test of record changed; any line under src, config or tests;
+anything named, offered or laid; any word to another builder, an owner, the
+joiner, a reader or the clerk; any write, move or link inside the home
+repo's references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 10:14 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
