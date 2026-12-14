@@ -58,3 +58,22 @@ NAMED BEFORE IT IS MADE: of b7841y.raw.txt lines 2 to 7
  left out); of b7841x.raw.txt lines 1 to 5 and 21 to 28,
  cut -c1-200. Then, for the step at the spread's first
  tick, one sum by hand from the raw's own numbers.
+
+SEEN IN THE RAW OF y, written 2:08:36 PM MT: on ticks
+ 52,470 to 52,492 the column my tool takes as DRAWN
+ holds each piece's END place flat already, while the
+ column it takes as the WORLD's is still on its way.
+ Before a paper says which column is which, NAMED
+ BEFORE THEY ARE MADE, three small reads of my own:
+ (a) the top's ticks print, the first 3 lines that do
+     not begin with a digit or PUSH, cut -c1-400 (its
+     head line, if it has one);
+ (b) my kept probe /home/user/probes/zz_potcast.
+     print10.test.ts lines 384 to 399, cut -c1-260 (the
+     row as written);
+ (c) in the same probe, grep -n of the names (b) shows
+     for columns 4 and 5, name and line number alone,
+     then the lines that SET them, at most 12 lines,
+     cut -c1-260.
+ FORECAST: z1 column 4 (c3) is the world's and column 5
+ (c4) the drawn, as my tools take them.
