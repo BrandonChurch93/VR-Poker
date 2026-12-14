@@ -1,0 +1,88 @@
+MY OWN DEFAULT, ENTRY 59: ON THE SECOND SEED THE LONGEST
+RUN OF ONE PAIR IS 130 TICKS ON THE TOP (the pot at 62,750)
+AND 104 ON OLD; AND THE ROWS AT REST DO NOT TELL THE SIX
+POTS ON SEED 2. The table's second builder. Written
+3:53:29 PM MT, Monday December 14. By sum on prints in
+hand; no start; no removal; nothing typed in any
+file of record. The rule, the tool and the forecasts
+were pushed first (3fea7a2e: b7841.5.59.reads.txt
+and b7841ba.py.txt).
+BESIDE EVERY NUMBER: my probe gives a piece no
+further row after 8 still counts (the top's seed 2
+print by its later rule; OLD's by its earlier; by
+which rule the top's seed 1987 print stopped a
+piece is NOT READ here); cast by my probes' prints;
+NOT CAST by the first table. Headset: UNKNOWN. OLD
+is my scratch tree; nothing is offered.
+
+MEASURED: python3 /tmp/b7841ba.py > /home/user/prints/
+ b7841ba.raw.txt, run once 3:52:55 PM MT, exit 0, 18
+ lines, sha256 7024c98822baaed36ca7e5388836878147dc41
+ 07ae8863571baef651be1e3c51 (the raw is not pushed).
+
+1. SEED 1987: WHERE THE LONGEST RUN AND THE FULLEST
+ TICK FALL (a pair in one another by the drawn
+ place; a run = ticks one after another)
+ TOP 07307998 (print b7705)
+  the longest run: 130 ticks, the pot at 62,750,
+   stack.Donnie.4 with stack.You.14, ticks 62,753
+   to 62,882.
+  the most pairs on one tick: 324, the pot at
+   40,540, tick 40,559.
+  by pot: 62,750: run 130; most 317 at 62,765.
+          40,540: run 122 (stack.Donnie.1 with
+           stack.Donnie.5, 40,545 to 40,666); most
+           324 at 40,559.
+          51,583: run 85 (stack.Donnie.5 with
+           stack.Sal.12, 51,589 to 51,673); most
+           211 at 51,595.
+ OLD cea4e0a2 (print b7611)
+  the longest run: 104 ticks, the pot at 40,540,
+   stack.Donnie.23 with stack.Donnie.3, ticks
+   40,574 to 40,677.
+  the most pairs on one tick: 66, the pot at
+   118,871, tick 118,926 (a pot not of the 16).
+  by pot: 40,540: run 104; most 14 at 40,547.
+          62,750: run 100 (stack.Donnie.39 with
+           stack.You.14, 62,751 to 62,850); most 13
+           at 62,822.
+          79,895: run 73; most 7 at 79,935.
+ BESIDE SEED 2 (the plain page): the top's longest
+ run 122 and fullest tick 338 (the pot at 15,661);
+ OLD's longest run 68.
+
+2. THE ROWS AT REST (field 7 "rest"), BY POT, ON THE
+ TOP'S TWO PRINTS
+ seed 1987 (b7705): rows at rest are 8 times the
+  pieces in 16 of 23 pots: the 16 of ONE, no other.
+ seed 2 (b7715): in 4 of 12 pots: 15,661; 22,653;
+  39,446; 48,545. The other two of entry 39's six
+  have more: 52,447 (11 pieces, 102 rows: 14 over)
+  and 62,095 (12, 104: 8 over).
+
+WHAT STANDS FROM THIS
+ a. For a still or a clip of the second seed, if one
+    is ever asked: the top's fullest tick is 40,559
+    (324 pairs; 19 ticks after its pot's) and its
+    longest pair runs 62,753 to 62,882. Nothing is
+    asked.
+ b. OLD too holds long runs on this seed (104 and
+    100 ticks), with few pairs on a tick (14 and 13
+    at the most in those pots). What those two
+    pairs are (pieces lying, or under way) is NOT
+    TOLD here.
+ c. Entry 58's item c is set right: rows at rest of
+    8 a piece mark the 16 pots on seed 1987 and do
+    NOT mark the six on seed 2 (four of six). The
+    two prints are by two rules of my probe: the
+    difference is NOT told apart from that.
+
+FORECASTS
+ FELL: d2 (the fullest tick is in the pot at 40,540,
+ 324 pairs); d3 (OLD's longest run is 104, not under
+ 80); d4 (four of the six, not six). STOOD: d1, d5.
+
+WHAT THIS PAPER DOES NOT TELL
+ What is seen from a seat. Why OLD holds a run of
+ 104. Any bar. FOUND, NOT MENDED; nothing chosen,
+ offered or laid; A, N, C and OLD stay scratch.

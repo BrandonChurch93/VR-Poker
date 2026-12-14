@@ -26,3 +26,19 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841ba.py
  d4 (2) seed 2: the six pots of entry 39, and no
     other, have rows at rest 8 times the pieces.
  d5 (2) seed 1987: the 16 pots of ONE, and no other.
+
+THE TOOL RUN 3:52:55 PM MT, exit 0, 18 lines; written
+ 3:53:29 PM MT.
+FALLEN, written before anything further:
+ d2 FELL: on the top the tick with the most pairs is
+    40,559, in the pot at 40,540, with 324 pairs:
+    not in the pot at 62,750 (317 at 62,765) and not
+    over 338.
+ d3 FELL: on OLD the longest run is 104 ticks (the
+    pot at 40,540), not under 80; a second of 100
+    (the pot at 62,750).
+ d4 FELL: on seed 2 four of the six pots have rows
+    at rest 8 times the pieces (15,661; 22,653;
+    39,446; 48,545); the pots at 52,447 (11 pieces,
+    102 rows) and 62,095 (12, 104) do not.
+ d1 STOOD (62,750; 130 ticks). d5 STOOD (the 16).
