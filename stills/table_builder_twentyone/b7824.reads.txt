@@ -20,3 +20,23 @@ ROUND 1 (for item 2's forecast; nothing is started by it)
     (it(, test(, describe() and for lines that hold a time
     limit (timeout, _000, 0000). Its line ranges, if read,
     are named in round 2 first.
+
+ROUND 1 AS MADE (11:54:18 AM MT): a 67 lines; b 9 lines; c 424
+ lines; d 40 lines printed (the cap; more may lie past it);
+ e 538 lines, rows or groups open at lines 305 307 375 386
+ 409 421 422 445 455 481 490, time limits at lines 72 187
+ 319 384 392 415 453 479 537.
+
+ROUND 2 (for the forecast; nothing is started by it)
+ f. git show 1679c4e3:tests/men.headdrawn.test.ts, lines
+    72, 187, 305 to 307, 319, 375, 384 to 386, 392, 409,
+    415, 421 to 422, 445, 453 to 455, 479 to 481, 490, 537;
+    each cut at 220 letters.
+ g. /home/user/prints/b6718.4.run.e3fcb0cf.raw.txt, lines
+    173 to 241 and line 967, cut at 160 letters.
+ h. /home/user/prints/b6760.3.run.cc4f98b7.raw.txt, lines
+    1457 to 1530, cut at 160 letters; and in it a search for
+    lines holding headdrawn past line 1530, line numbers
+    alone, the first 10.
+ i. /home/user/prints/b6718.4.result.txt line 18 and
+    b6760.3.result.txt line 55, whole.
