@@ -84,3 +84,9 @@ TWO SEARCHES MORE, NAMED BEFORE THEY ARE MADE
  k7 c2 gives ONE line: takeoff.ts 225.
  k8 c3 gives no line (the word is in none of the
     three).
+
+c2 AND c3 MADE 4:03:04 PM MT; written 4:03:28 PM MT.
+ None fell. STOOD: k7 (ONE line: takeoff.ts 225);
+ k8 (c3 printed no line, exit 1: the word "bought"
+ is in none of money.ts, onmove.ts, handsteps.ts).
+NO READ MORE IS NAMED. The paper follows.

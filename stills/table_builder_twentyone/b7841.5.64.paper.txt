@@ -1,0 +1,79 @@
+ENTRY 64, MY OWN DEFAULT: ON THE JOINED TOP, BY
+FILE: WHERE takeSince IS SET, AND cards.ts ABOUT
+LINE 202 AND AFTER LINE 215. The table's second
+builder. Written 4:03:28 PM MT, Monday December 14.
+No start; no removal; nothing typed in any file of
+record. The reads are of the first table's files
+under src/scenes/table/ on 07307998, by git show
+and awk by line, each named in a pushed line first
+(b7841.5.64.reads.txt, 92 lines, commits 486876ee
+to this one's parent). No file of the men's or the
+hands' is opened, and nothing outside src/scenes/
+table/ is searched. Headset: UNKNOWN. NOT CAST by
+the first table: nothing here is cast; it is a read.
+
+WHY
+ Entry 62 read that the pile's rule passes by a
+ thing whose data.path is set unless its takeSince
+ is a number. Entry 63 could not tell takeSince
+ from my print.
+
+READ BY FILE
+ 1 MEASURED (git grep -n 'takeSince' 07307998 --
+   src/scenes/table ':!*KEY*' | cut -d: -f2,3): the
+   word stands on 15 lines of six files: cards.ts
+   362; letgo.ts 2342; peanut.ts 56; queries.ts 149,
+   223; takeoff.ts 68, 181, 208, 225, 240, 241;
+   things.ts 164, 169, 532, 1504.
+ 2 MEASURED (git grep -n -E 'takeSince *= *[^=]',
+   the same tree and place): ONE line sets it by
+   "=": takeoff.ts 225.
+ 3 takeoff.ts 215 to 237 (stepTakenOff): line 225
+   sets takeSince on the ONE thing the take-off
+   names, between the touch and the lift, and only
+   when it lies, its data.bought is a string and it
+   is not taken already (222). Line 231 sets its
+   data.path with it. Its head (210 to 214): "the
+   named thing becomes Sal's at the touch".
+ 4 MEASURED (git grep -c 'bought' on money.ts,
+   onmove.ts and handsteps.ts of the top: no line,
+   exit 1): the word "bought" is in none of the
+   three.
+ 5 SO, BY THE LINES READ: takeSince is the mark of
+   a bought thing Sal has touched to take off the
+   table. No line read sets it on a stack of money.
+   With entry 62's item 5: a stack on its way (its
+   data.path set) is passed by by the pile's rule.
+ 6 cards.ts 202 to 203: pile = the lesser of pileAt(
+   list, t, to[0], to[1]) and 1; topY = the ground's
+   rest height at the end place + pile. The line
+   above (201): "The pile is read from the world
+   each tick." Lines 204 to 214 are the flight (it
+   comes down to topY at the landing place), 215 to
+   226 the slide, 227 the end (the place to[0],
+   topY, to[1], done true).
+ 7 cards.ts 230 to 253 are the way home of a thing
+   the player lets go (HOME_WAY, line 245), not the
+   pot's.
+ 8 cards.ts 362: a thing whose takeSince is a
+   number is not stepped by pathAt there (363).
+
+FORECASTS
+ FELL: k1 (six files, not at most four); k3 (lines
+ 216 to 253 do not take data.path off).
+ STOOD: k2, k4 as far as the lines read tell, k5,
+ k6, k7, k8.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Whether a file outside src/scenes/table/ sets
+   takeSince or data.bought: none is searched.
+ - Whether a line sets takeSince otherwise than by
+   "=" (inside a made thing's data, say): letgo.ts
+   2342, peanut.ts 56 and queries.ts 149 and 223
+   are named by the search and not read.
+ - goTicksBy; where data.path is taken off a piece
+   of the pot; what tick a seat's scene names.
+ - Whether the same lines stand on OLD, N, C or A.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
