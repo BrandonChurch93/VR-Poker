@@ -1,0 +1,490 @@
+{
+ "what": "B7796 4, next FOUND NOT MENDED: the cap alone summed one way on both; windows of strength; no start, no head file, no copy opened",
+ "cells": {
+  "filmRest": {
+   "CHECK at s 1: the model's four keys; the still with the repaint reads": [
+    [
+     1.1379,
+     1.1379,
+     0.835,
+     0.835
+    ],
+    [
+     1.1379,
+     1.1379,
+     0.835,
+     0.835
+    ]
+   ],
+   "EVERY": {
+    "part one's range": [
+     1.0639,
+     1.1004
+    ],
+    "window of s inside part one: from, to, count, unbroken": [
+     1.29,
+     1.56,
+     28,
+     true
+    ],
+    "part two over that window: least, most; its range": [
+     [
+      0.8393,
+      0.8428
+     ],
+     [
+      1.0799,
+      1.2675
+     ]
+    ],
+    "s inside both parts": 0,
+    "part one at s 1.00, 1.35, 1.56, 2.00": [
+     1.1379,
+     1.092,
+     1.0648,
+     1.0082
+    ]
+   },
+   "DARK OUT": {
+    "part one's range": [
+     1.0731,
+     1.1081
+    ],
+    "window of s inside part one: from, to, count, unbroken": [
+     1.23,
+     1.49,
+     27,
+     true
+    ],
+    "part two over that window: least, most; its range": [
+     [
+      0.8384,
+      0.8419
+     ],
+     [
+      1.022,
+      1.0896
+     ]
+    ],
+    "s inside both parts": 0,
+    "part one at s 1.00, 1.35, 1.56, 2.00": [
+     1.1379,
+     1.092,
+     1.0648,
+     1.0082
+    ]
+   }
+  },
+  "filmLaugh": {
+   "CHECK at s 1: the model's four keys; the still with the repaint reads": [
+    [
+     1.0805,
+     1.0916,
+     0.9171,
+     0.8744
+    ],
+    [
+     1.0805,
+     1.0916,
+     0.9171,
+     0.8744
+    ]
+   ],
+   "EVERY": {
+    "part one's range": [
+     1.0164,
+     1.0749
+    ],
+    "window of s inside part one: from, to, count, unbroken": [
+     1.05,
+     1.54,
+     50,
+     true
+    ],
+    "part two over that window: least, most; its range": [
+     [
+      0.9179,
+      0.9252
+     ],
+     [
+      1.1202,
+      1.3703
+     ]
+    ],
+    "s inside both parts": 0,
+    "part one at s 1.00, 1.35, 1.56, 2.00": [
+     1.0805,
+     1.0394,
+     1.0149,
+     0.964
+    ]
+   },
+   "DARK OUT": {
+    "part one's range": [
+     1.0273,
+     1.0934
+    ],
+    "window of s inside part one: from, to, count, unbroken": [
+     1.0,
+     1.54,
+     55,
+     true
+    ],
+    "part two over that window: least, most; its range": [
+     [
+      0.8744,
+      0.882
+     ],
+     [
+      0.9624,
+      1.1951
+     ]
+    ],
+    "s inside both parts": 0,
+    "part one at s 1.00, 1.35, 1.56, 2.00": [
+     1.0916,
+     1.05,
+     1.0253,
+     0.9739
+    ]
+   }
+  },
+  "roughLaugh": {
+   "CHECK at s 1: the model's four keys; the still with the repaint reads": [
+    [
+     1.0882,
+     1.0984,
+     0.9183,
+     0.8789
+    ],
+    [
+     1.0882,
+     1.0984,
+     0.9183,
+     0.8789
+    ]
+   ],
+   "EVERY": {
+    "part one's range": [
+     1.0164,
+     1.0749
+    ],
+    "window of s inside part one: from, to, count, unbroken": [
+     1.14,
+     1.75,
+     62,
+     true
+    ],
+    "part two over that window: least, most; its range": [
+     [
+      0.9201,
+      0.9276
+     ],
+     [
+      1.1202,
+      1.3703
+     ]
+    ],
+    "s inside both parts": 0,
+    "part one at s 1.00, 1.35, 1.56, 2.00": [
+     1.0882,
+     1.0547,
+     1.0347,
+     0.9933
+    ]
+   },
+   "DARK OUT": {
+    "part one's range": [
+     1.0273,
+     1.0934
+    ],
+    "window of s inside part one: from, to, count, unbroken": [
+     1.06,
+     1.74,
+     69,
+     true
+    ],
+    "part two over that window: least, most; its range": [
+     [
+      0.8797,
+      0.8877
+     ],
+     [
+      0.9624,
+      1.1951
+     ]
+    ],
+    "s inside both parts": 0,
+    "part one at s 1.00, 1.35, 1.56, 2.00": [
+     1.0984,
+     1.0646,
+     1.0445,
+     1.0027
+    ]
+   }
+  },
+  "roughRest": {
+   "CHECK at s 1: the model's four keys; the still with the repaint reads": [
+    [
+     1.1615,
+     1.1615,
+     0.8329,
+     0.8329
+    ],
+    [
+     1.1615,
+     1.1615,
+     0.8329,
+     0.8329
+    ]
+   ],
+   "EVERY": {
+    "part one's range": [
+     1.0639,
+     1.1004
+    ],
+    "window of s inside part one: from, to, count, unbroken": [
+     1.57,
+     1.9,
+     34,
+     true
+    ],
+    "part two over that window: least, most; its range": [
+     [
+      0.8398,
+      0.8434
+     ],
+     [
+      1.0799,
+      1.2675
+     ]
+    ],
+    "s inside both parts": 0,
+    "part one at s 1.00, 1.35, 1.56, 2.00": [
+     1.1615,
+     1.1233,
+     1.1006,
+     1.0535
+    ]
+   },
+   "DARK OUT": {
+    "part one's range": [
+     1.0731,
+     1.1081
+    ],
+    "window of s inside part one: from, to, count, unbroken": [
+     1.49,
+     1.81,
+     33,
+     true
+    ],
+    "part two over that window: least, most; its range": [
+     [
+      0.8389,
+      0.8425
+     ],
+     [
+      1.022,
+      1.0896
+     ]
+    ],
+    "s inside both parts": 0,
+    "part one at s 1.00, 1.35, 1.56, 2.00": [
+     1.1615,
+     1.1233,
+     1.1006,
+     1.0535
+    ]
+   }
+  }
+ },
+ "by way": {
+  "EVERY": {
+   "film": {
+    "window of s where both pictures hold part one: from, to, count, unbroken": [
+     1.29,
+     1.54,
+     26,
+     true
+    ],
+    "at its middle s": 1.42,
+    "there, by picture: part one, part two; room to the range's nearer end (part one)": {
+     "filmRest": [
+      1.0829,
+      0.841,
+      0.0175
+     ],
+     "filmLaugh": [
+      1.0312,
+      0.9235,
+      0.0148
+     ]
+    },
+    "there, the patch's px before tone over as it stood (r, g, b), by picture; share of the patch's px a channel under 0": {
+     "filmRest": [
+      [
+       0.8017,
+       1.1869,
+       1.1964
+      ],
+      0.0
+     ],
+     "filmLaugh": [
+      [
+       0.8025,
+       1.1875,
+       1.2005
+      ],
+      0.0
+     ]
+    }
+   },
+   "rough": {
+    "window of s where both pictures hold part one: from, to, count, unbroken": [
+     1.57,
+     1.75,
+     19,
+     true
+    ],
+    "at its middle s": 1.66,
+    "there, by picture: part one, part two; room to the range's nearer end (part one)": {
+     "roughLaugh": [
+      1.0253,
+      0.9266,
+      0.0089
+     ],
+     "roughRest": [
+      1.0898,
+      0.8408,
+      0.0106
+     ]
+    },
+    "there, the patch's px before tone over as it stood (r, g, b), by picture; share of the patch's px a channel under 0": {
+     "roughLaugh": [
+      [
+       0.8117,
+       1.1778,
+       1.1814
+      ],
+      0.0
+     ],
+     "roughRest": [
+      [
+       0.8102,
+       1.1806,
+       1.1821
+      ],
+      0.0
+     ]
+    }
+   },
+   "all four: window of s: from, to, count, unbroken": null,
+   "all four: the s of least worst miss; that miss; part one there by picture": [
+    1.55,
+    0.0012,
+    {
+     "filmRest": 1.0661,
+     "filmLaugh": 1.0161,
+     "roughLaugh": 1.0357,
+     "roughRest": 1.1016
+    }
+   ]
+  },
+  "DARK OUT": {
+   "film": {
+    "window of s where both pictures hold part one: from, to, count, unbroken": [
+     1.23,
+     1.49,
+     27,
+     true
+    ],
+    "at its middle s": 1.36,
+    "there, by picture: part one, part two; room to the range's nearer end (part one)": {
+     "filmRest": [
+      1.0907,
+      0.8402,
+      0.0174
+     ],
+     "filmLaugh": [
+      1.0488,
+      0.8796,
+      0.0215
+     ]
+    },
+    "there, the patch's px before tone over as it stood (r, g, b), by picture; share of the patch's px a channel under 0": {
+     "filmRest": [
+      [
+       0.8101,
+       1.179,
+       1.1881
+      ],
+      0.0
+     ],
+     "filmLaugh": [
+      [
+       0.8108,
+       1.1795,
+       1.192
+      ],
+      0.0
+     ]
+    }
+   },
+   "rough": {
+    "window of s where both pictures hold part one: from, to, count, unbroken": [
+     1.49,
+     1.74,
+     26,
+     true
+    ],
+    "at its middle s": 1.62,
+    "there, by picture: part one, part two; room to the range's nearer end (part one)": {
+     "roughLaugh": [
+      1.0387,
+      0.8864,
+      0.0114
+     ],
+     "roughRest": [
+      1.0941,
+      0.8404,
+      0.014
+     ]
+    },
+    "there, the patch's px before tone over as it stood (r, g, b), by picture; share of the patch's px a channel under 0": {
+     "roughLaugh": [
+      [
+       0.8163,
+       1.1736,
+       1.1771
+      ],
+      0.0
+     ],
+     "roughRest": [
+      [
+       0.8147,
+       1.1762,
+       1.1777
+      ],
+      0.0
+     ]
+    }
+   },
+   "all four: window of s: from, to, count, unbroken": [
+    1.49,
+    1.49,
+    1,
+    true
+   ],
+   "all four: the s of least worst miss; that miss; part one there by picture": [
+    1.49,
+    0.0,
+    {
+     "filmRest": 1.0738,
+     "filmLaugh": 1.0335,
+     "roughLaugh": 1.0512,
+     "roughRest": 1.1081
+    }
+   ]
+  }
+ }
+}
