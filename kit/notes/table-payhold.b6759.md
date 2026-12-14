@@ -8594,3 +8594,10 @@ SLIP of mine, said: the sort and the 3 counts stand at money.ts l.154 and l.155 
 SLIP: a grep of "heldSince" over src/scenes/table of the worktree (8f1ae744) was made before a pushed line named it: 0 lines.
 READS NAMED NOW for (x): my paper's log l.5610 to l.5630, l.5755 to l.5770, l.5840 to l.5850, l.5890 to l.5896; by git grep with no lazy fetch, "heldSince" in 796aa9b7 under src/scenes/table alone (the lines found); handsteps.ts l.355 to l.365; things.ts l.1180 to l.1192.
 Nothing named, offered or laid. No bar MET.
+
+## 45.269 (10:18:18 AM MT, Dec 14) (x) WRITTEN OUT, NOT TYPED: kit/notes/b7798/hidden.held.diff.txt, 2 in, 0 out, onmove.ts after l.159 and before l.160's comment and l.161
+- It reads `t.data.heldSince`. By grep that word stands in 0 lines of src/scenes/table on 8f1ae744 (MEASURED) and in 4 lines on the trial tree 796aa9b7 (cards.ts l.102; money.ts l.138, l.150, l.151: MEASURED by git grep). So on 8f1ae744 the two lines read nothing and move no row: the forecast of 45.266 STOOD so far as a grep can say; no start.
+- On 796aa9b7 they would have the drawer pass over each stack the world holds (draw.ts l.1,961 reads `hidden`) from the count the hold is set to the count cards.ts l.102 takes the word off. What my log l.5,622 found ("on counts 1 or 2 to 23 the trial's lines would draw the payment in the pot, or standing in the air, while the world holds it") would not be drawn. Rows: NOT CAST beyond the forecast of 45.266 (prints of table.twonights and of the men's money file); UNKNOWN which turn red.
+- NOT MET l.113: NOT YET SAID; it names the trial trees c3d3f898 and d8ea58d1, and whether the word is set on them I have not read.
+READS NAMED NOW: by git grep with no lazy fetch, "heldSince" in c3d3f898 and in d8ea58d1 under src/scenes/table alone (the lines found, or none); my paper's log by grep "c3d3f898" (the first six lines found). For (xii): letgo.ts l.1795 to l.1815, l.1940 to l.1960, l.2110 to l.2130, l.2210 to l.2222; things.ts l.1495 to l.1512; my paper's kit/notes/b7790/lid.diff.txt and PAGE.md by grep "NOT MENDED".
+Nothing named, offered or laid. No bar MET.

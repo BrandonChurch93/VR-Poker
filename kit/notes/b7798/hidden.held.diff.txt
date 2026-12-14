@@ -1,0 +1,7 @@
+NOT TYPED. On a copy of src/scenes/table/onmove.ts of 8f1ae744 (the lines are the same on 07307998). 2 in, 0 out.
+@@ -158,3 +158,5 @@
+ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
+   const list = world.things.list;
++  // The world holds it with the man until his paying action (`heldSince`, set by the hold alone): it is not drawn, whatever its stamp says.
++  if (typeof t.data?.heldSince === "number") return { p: [t.p[0], t.p[1], t.p[2]], q: t.q, part: "stands", hidden: true };
+   // His action for the move is not written yet (a puppet step at most): at a seat with a giver the thing waits where it lay.
