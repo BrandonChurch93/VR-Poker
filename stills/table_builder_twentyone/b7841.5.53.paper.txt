@@ -1,0 +1,89 @@
+MY OWN DEFAULT, ENTRY 53: OLD'S TWO CHANGES TOLD APART BY
+A PRINT IN HAND. IN THE SIX POTS THE PAIR-TICKS GO
+23,196 (the top) TO 3,649 (the cut by nth alone) TO
+1,476 (with the landing place raised as well). The
+table's second builder. Written 3:38:28 PM MT, Monday
+December 14. By sum on three prints in hand; no
+start; no removal; nothing typed in any file of
+record. One seed (2). The looks, the rule, the tool
+and the forecasts were pushed first (2824e8c7,
+e9674175: b7841.5.53.reads.txt and b7841av.py.txt).
+BESIDE EVERY NUMBER: my probe gives a piece no
+further row after 8 still counts (the top's by its
+later rule; A's and OLD's by its earlier: e9c5898a);
+cast by my probes' prints; NOT CAST by the first
+table. Headset: UNKNOWN. A and OLD are my scratch
+trees; nothing is offered.
+
+THE TREES (94bb74f7; git diff --name-only 1679c4e3
+ cea4e0a2 gave src/scenes/table/onmove.ts alone)
+ TOP  07307998.
+ A    1679c4e3: the top with the cut by nth in
+      aloneSteps (and the constant). Its print:
+      /home/user/prints/b7494.p4.potcast.1679c4e3.s2.
+      ticks.txt, 14,206 lines, 12 PUSH lines, 12
+      fields a row, written by an earlier probe of
+      mine under B7494.
+ OLD  cea4e0a2: A with the landing place raised
+      (onmove.ts, landingOf, underYet).
+
+MEASURED: python3 /tmp/b7841av.py > /home/user/prints/
+ b7841av.raw.txt, run once 3:37:56 PM MT, exit 0, 48
+ lines, sha256 6263e1ace20e710dcb29b09d271f14488f0638
+ 76aa02c7bea85356d3fbee83f5 (the raw is not pushed).
+
+ PAIR-TICKS BY THE DRAWN PLACE (entry 26's rule)
+  pot       TOP      A      OLD
+  15,661   15,193   1,558    674
+  22,653    1,623     415    120
+  39,446    2,589     601    214
+  48,545    1,846     490    194
+  52,447      901     255    148
+  62,095    1,044     330    126
+  THE SIX  23,196   3,649  1,476
+   8,548       26      26     26
+  28,736      356     292    292
+  33,632      392     392    392
+  43,848      266     266    270
+  57,687      964     937    762
+  69,812      632     632    632
+  THE OTHER 2,636   2,545  2,374
+  ALL 12   25,832   6,194  3,850
+ With a piece AHEAD (entry 44's rule): the six 18,015
+ | 0 | 0; the other six 75 | 75 | 86.
+ The ticks on which the drawn leaves, in the six
+ pots: A's are OLD's in every pot (5 to 101 on 33
+ different ticks; 4 to 41 on 14; 3 to 50 on 17; 4 to
+ 44 on 15; 2 to 32 on 11; 2 to 35 on 12); the top's
+ are one tick a pot.
+
+WHAT STANDS FROM THIS
+ a. In the six pots the cut by nth alone takes the
+    pair-ticks from 23,196 to 3,649: 19,547 fewer
+    (python3 -c "print(23196-3649)"). The raised
+    landing place takes 2,173 more, to 1,476. Of the
+    21,720 between the top and OLD, nine in ten lie
+    with the cut by nth (19,547 of 21,720).
+ b. With the cut by nth alone no pair-tick of the
+    six pots holds a piece AHEAD, as on OLD.
+ c. In the pots at 8,548, 33,632 and 69,812 the three
+    give the same count. In the pot at 57,687 A has
+    937 where the top has 964 and OLD 762: the
+    raised landing place is what takes that pot's
+    count down, not the cut. In the pot at 28,736 A
+    and OLD have 292, the top 356; there A's and
+    OLD's prints stop two pieces early (e9c5898a),
+    so that 64 is NOT told apart from the limit.
+ d. For all 12 pots: 25,832 | 6,194 | 3,850.
+
+FORECASTS
+ FELL: i2 for one print (b7363.1's has 1 PUSH line);
+ j4 (2,545 against 2,374: 171 apart).
+ STOOD: i1, i3, j1, j2, j3.
+
+WHAT THIS PAPER DOES NOT TELL
+ Whether A's print stops the same three pieces early
+ as OLD's (not summed; it is by the earlier probe).
+ What is seen from a seat. More than one seed. Any
+ bar. FOUND, NOT MENDED; nothing chosen, offered or
+ laid; A, N, C and OLD stay scratch.

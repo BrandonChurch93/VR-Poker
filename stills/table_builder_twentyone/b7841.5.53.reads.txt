@@ -56,3 +56,12 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841av.py
     2,000 and 8,000 (the top 23,196; OLD 1,476).
  j4 on A the pair-ticks of the other six pots are
     within 100 of OLD's 2,374.
+
+THE TOOL RUN 3:37:56 PM MT, exit 0, 48 lines; written
+ 3:38:07 PM MT.
+FALLEN, written before anything further:
+ j4 FELL: on A the pair-ticks of the other six pots
+    are 2,545, 171 more than OLD's 2,374, not within
+    100 (the pot at 57,687: 937 for 762; the pot at
+    43,848: 266 for 270; the four others the same).
+ j1, j2, j3 STOOD (3,649 in the six).
