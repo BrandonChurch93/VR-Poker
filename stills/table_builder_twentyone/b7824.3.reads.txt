@@ -1,0 +1,13 @@
+B7824 (3): THE READS, each named here and pushed before it
+is made. The table's second builder. Begun 12:13:57 PM MT,
+Monday December 14. No start is made by any of them.
+
+ROUND 1, for (i), the pairs that cross from under and from
+over. My own papers, prints and tools only:
+ a. /home/user/prints/b7810.6a.paper.txt, 129 lines, whole.
+ b. /home/user/prints/b7810.6c.paper.txt, 93 lines, whole.
+ c. /home/user/prints/b7810f.raw.txt, 29 lines, whole, cut
+    at 260 letters.
+ d. /tmp/b7810f.py: wc -l, then whole, cut at 200 letters.
+ e. ls of /home/user/prints for names holding b7810f.read
+    (names with KEY left out), with wc -l of each.
