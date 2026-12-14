@@ -1,0 +1,6 @@
+Donnie: the world's rests at counts [30, 33, 36, 39, 42]; his hand: touch 20, let go 44 (CARRIED). The landing place's height changes 9 times, at counts [30, 33, 36, 39], by mm [6, 12]; the last at 39: 5 counts BEFORE the let go. Changes after the let go (drawn in the go or landed): 0
+      [(30, 11, 6, 'on its way'), (30, 12, 6, 'on its way'), (30, 13, 6, 'on its way'), (33, 10, 12, 'on its way'), (33, 11, 6, 'on its way'), (33, 13, 6, 'on its way'), (36, 10, 6, 'on its way'), (36, 11, 6, 'on its way'), (39, 11, 6, 'on its way')]
+Vince: the world's rests at counts [31, 33, 36, 39, 42]; his hand: touch 12, let go 40 (CARRIED). The landing place's height changes 3 times, at counts [33, 36, 39], by mm [6]; the last at 39: 1 counts BEFORE the let go. Changes after the let go (drawn in the go or landed): 0
+      [(33, 11, 6, 'on its way'), (36, 10, 6, 'on its way'), (39, 11, 6, 'on its way')]
+Sal: the world's rests at counts [31, 34, 36, 39, 42]; his hand: touch 20, let go 44 (CARRIED). The landing place's height changes 4 times, at counts [31, 36, 39], by mm [6]; the last at 39: 5 counts BEFORE the let go. Changes after the let go (drawn in the go or landed): 0
+      [(31, 11, 6, 'on its way'), (31, 12, 6, 'on its way'), (36, 10, 6, 'on its way'), (39, 11, 6, 'on its way')]
