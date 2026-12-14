@@ -59,3 +59,9 @@
 2026-12-14 16:25:13 MST | 59 | about to: (b) test 6: tests/table.serve.arcs.test.ts by git show 6ce09820 alone: l.40 to l.100 (about l.73 and l.81; cut at 260 characters); rev-parse of its blob at both tops; no file made
 2026-12-14 16:25:41 MST | 60 | about to: draft paper 45.650 (a650.md): (b) the arcs group, two tests read (steps 58, 59): table.landing l.59 NO; table.serve.arcs l.87 YES (it can change; red or not NOT TOLD); file it with paper2.sh and the log (file made: a650.md alone)
 2026-12-14 16:25:41 MST | 61 | about to: file paper 45.650 with paper2.sh, the log beside it
+2026-12-14 16:25:44 MST | 62 | about to: (b) test 7: tests/table.cards.test.ts by git show 6ce09820 alone: l.160 to l.186 (about l.181) and l.352 to l.372 (about l.368); cut at 240 characters; rev-parse of its blob at both tops; no file made
+2026-12-14 16:25:51 MST | 63 | about to: (b) test 8: tests/table.dealfrom.test.ts by git show 6ce09820 alone: l.84 to l.122 (about l.117; cut at 240 characters); rev-parse of its blob at both tops; no file made
+2026-12-14 16:26:03 MST | 64 | about to: (b) test 9: tests/table.loosesteps.test.ts by git show 6ce09820 alone: l.40 to l.52 and l.96 to l.128 (about l.48, l.115; cut at 250 characters); rev-parse of its blob at both tops; no file made
+2026-12-14 16:26:14 MST | 65 | about to: (b) test 10: tests/table.handsteps.test.ts by git show 6ce09820 alone: l.196 to l.204, l.222 to l.262 and l.413 to l.420 (about l.200, l.222, l.413; cut at 250 characters); rev-parse of its blob at both tops; no file made
+2026-12-14 16:26:38 MST | 66 | about to: draft paper 45.651 (a651.md): (b) the last four tests read (steps 62 to 65): table.cards, table.dealfrom NO; table.loosesteps, table.handsteps YES in kind (whole-night bars from above), red or not NOT TOLD; file it with paper2.sh and the log (file made: a651.md alone)
+2026-12-14 16:26:38 MST | 67 | about to: file paper 45.651 with paper2.sh, the log beside it
