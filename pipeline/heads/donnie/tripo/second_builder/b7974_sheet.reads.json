@@ -1,0 +1,142 @@
+{
+ "what": "B7974 3 (c): one sheet for the eye from stills in hand; no box drawn; the names in bands above the cells",
+ "stills": {
+  "REST.TWIN": [
+   "/dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png",
+   2844477,
+   "2603d339",
+   [
+    1920,
+    1080
+   ]
+  ],
+  "REST.M": [
+   "/dev/shm/s1/b7827/MR.MR.rough.night.later.s3.t190.png",
+   2844645,
+   "efd4f59f",
+   [
+    1920,
+    1080
+   ]
+  ],
+  "LAUGH.TWIN": [
+   "/dev/shm/s1/b7709/SRL.SRL.rough.night.later.s3.t3671.png",
+   2817511,
+   "1d74f4c4",
+   [
+    1920,
+    1080
+   ]
+  ],
+  "LAUGH.M": [
+   "/dev/shm/s1/b7827/MRL.MRL.rough.night.later.s3.t3671.png",
+   2817509,
+   "69c80710",
+   [
+    1920,
+    1080
+   ]
+  ]
+ },
+ "cells": [
+  [
+   "REST",
+   "TWIN",
+   "head x0,x1,y0,y1",
+   [
+    845,
+    1065,
+    431,
+    671
+   ],
+   "cheek x0,x1,y0,y1 (three times, nearest px)",
+   [
+    920,
+    1035,
+    503,
+    583
+   ]
+  ],
+  [
+   "REST",
+   "M",
+   "head x0,x1,y0,y1",
+   [
+    845,
+    1065,
+    431,
+    671
+   ],
+   "cheek x0,x1,y0,y1 (three times, nearest px)",
+   [
+    920,
+    1035,
+    503,
+    583
+   ]
+  ],
+  [
+   "LAUGH",
+   "TWIN",
+   "head x0,x1,y0,y1",
+   [
+    871,
+    1091,
+    416,
+    656
+   ],
+   "cheek x0,x1,y0,y1 (three times, nearest px)",
+   [
+    944,
+    1059,
+    488,
+    568
+   ]
+  ],
+  [
+   "LAUGH",
+   "M",
+   "head x0,x1,y0,y1",
+   [
+    871,
+    1091,
+    416,
+    656
+   ],
+   "cheek x0,x1,y0,y1 (three times, nearest px)",
+   [
+    944,
+    1059,
+    488,
+    568
+   ]
+  ]
+ ],
+ "the copy: path, bytes, sum (first 8), width, height; its cut x0,x1,y0,y1": [
+  "/dev/shm/s1/b7974/P3.side.copy.png",
+  6262977,
+  "c88eacf0",
+  2400,
+  1792,
+  [
+   970,
+   1350,
+   37,
+   526
+  ]
+ ],
+ "WHOLE: path, width, height, bytes, sha256": [
+  "/dev/shm/s1/b7974/b7974.eye.sheet.WHOLE.png",
+  1542,
+  560,
+  563923,
+  "83c39e21ce5cd39a0799b3a2e8aa656b34da1577dcd26878ce507fa898502c2c"
+ ],
+ "PUSHED: path, width, height, bytes, sha256": [
+  "b7974/b7974.eye.sheet.pushed.png",
+  1542,
+  560,
+  253343,
+  "6fe95a8a616dae912e3b521e83036ea02dd74d0e10f1c6fbcb51b874a559fd9c"
+ ]
+}

@@ -93,4 +93,56 @@ F410. The copy's sum is c88eacf0; the 15 sums OK before the cp
 F411. On my one look: all four head cells show the face with
       the cheek inside the cheek cell; no name clipped.
 
+## [Home, 4:57 PM MT: the sheet; and a MISS found while listing (b)]
+
+THE SHEET (b7974_sheet.reads.json, as the tool wrote it):
+  PUSHED b7974/b7974.eye.sheet.pushed.png, 1,542 by 560 px,
+    253,343 bytes, sha256 6fe95a8a616dae912e3b521e83036ea0
+    2dd74d0e10f1c6fbcb51b874a559fd9c; the right cell left empty
+    and named so.
+  WHOLE /dev/shm/s1/b7974/b7974.eye.sheet.WHOLE.png, the same
+    px, 563,923 bytes, sha256 83c39e21ce5cd39a0799b3a2e8aa656b
+    34da1577dcd26878ce507fa898502c2c; in no commit.
+  The copy /dev/shm/s1/b7974/P3.side.copy.png, 6,262,977 bytes,
+    sum c88eacf0 (the manifest's), read-only, in no commit.
+F409: the px STOOD (1,542 by 560; 560 is my high end); the
+  bytes FELL, both under my low ends (564 KB against 700; 253
+  against 450).
+F410 STOOD: c88eacf0; 15 OK before the cp and after the run;
+  tree status 0, diff 0.
+F411 STOOD by my one look (4:57 PM): four head cells show the
+  face, each cheek cell the cheek's patch with skin round it,
+  the names read, none clipped, cells in the order said; the
+  pushed file's right cell is empty and named. Seen, not
+  judged: the stills look from the seat, about three quarters
+  on; the side picture is a full profile. I judged nothing.
+
+MISS 3, FOUND WHILE LISTING (b), and it changes words already
+mailed (my 4:46 PM mail; item 405; the N5 paper's "WHAT
+FOLLOWS"): I wrote that my way back "before tone" is BY
+CHANNEL. I had NOT read its lines; my state note said so. My
+own paper of 1:14 PM today (B7842_3_1, 48fc5b9ab, item 384)
+says the opposite, by file: backl is "px over the gain, three's
+output matrix turned back, the ACES fit turned back, the input
+matrix turned back, times 0.6", "term for term" the Sampler's
+pass. By file now: b7610.driver.py lines 32 to 40 (and
+b7550.driver.py 28 to 36) hold both matrices and turn them
+back. If the tools of today reach THAT backl (the probe below),
+then:
+- the way back is NOT by channel; the tone's crossing is
+  ALREADY turned back in every ratio I named "before tone";
+- so the cheek's red 0.93 and blue 0.93 where green alone was
+  painted are NOT the tone's doing: the crossing lies BEFORE
+  the tone, in what the page does between the paint and the
+  light's sum on the head; WHERE is NOT TOLD;
+- (a)'s line above stands as to the files; its last words
+  ("what crosses the channels is the tone curve itself") name
+  a crossing my way back already undoes: it is NOT the cause
+  of N5's reading.
+F412 (the probe, by file, no start): through the header as
+  b7962.green.py loads it, backl(fwd(x)) gives x back within
+  0.000001 for x = (0.5, 0.2, 0.1) and (0.3, 0.3, 0.3); and the
+  way back's RED changes when GREEN alone changes in the px
+  (so it is not by channel).
+
 No bar MET. Nothing named, offered or laid.
