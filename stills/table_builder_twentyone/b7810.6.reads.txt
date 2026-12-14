@@ -42,3 +42,16 @@ ROUND 3, named at 11:08:52 AM MT: my own prints and tools
     b7640 or potcast, cut at 40 names each.
  e. /home/user/prints/b7599.scratch.diff.txt (13 lines) and
     b7546.pairs.raw.txt (41 lines), whole.
+
+ROUND 3 as made at 11:09:06 AM MT: a to e as named. The
+ listing of /tmp gave 13 names, that of /home/user/probes 11.
+ The print of b7640 holds five columns more than the others:
+ yaw, toYaw, end, list, ahead mm (the height the top rule
+ laid ahead gives on that row).
+
+ROUND 4, named at 11:10:00 AM MT: my own tools, by cat
+ a. wc -l of /tmp/b7474_read.py, /tmp/b7640b.py, /tmp/b7546.py.
+ b. /tmp/b7474_read.py whole if it is 260 lines or fewer,
+    else its first 260 lines.
+ c. grep -n of /tmp/b7640b.py for the letters ahead, E and T
+    as words (-w), lines printed whole, cut at 30 lines.
