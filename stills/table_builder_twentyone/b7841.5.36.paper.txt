@@ -1,0 +1,67 @@
+MY OWN DEFAULT, ENTRY 36: WHICH ROWS OF THE TOP'S PRINT
+HOLD "undefined" IN COLUMN 10. The table's second
+builder. Written 3:10:57 PM MT, Monday December 14. By
+sum on one print in hand (the top's tenth, 07307998);
+no start; no removal; nothing typed in any file of
+record. One seed (2). The tool and the forecasts were
+pushed first (400d4085: b7841.5.36.reads.txt and
+b7841am.py.txt). BESIDE EVERY NUMBER: my probe's tenth
+print gives a piece no further row after 8 still
+counts; cast by my probe's print; NOT CAST by the
+first table. Headset: UNKNOWN.
+
+ONE CORRECTION LINE (B7611 4), said first: cfb33b07's
+ paper says in its item d "my probe wrote the field as
+ the game gave it". I had not read my probe's lines
+ for that field; it is NOT KNOWN and is struck.
+
+MEASURED: python3 /tmp/b7841am.py > /home/user/prints/
+ b7841am.raw.txt, run once 3:10:33 PM MT, exit 0, 9
+ lines, sha256 38a04e0ba7e9a1546106c67cecbbad8d1e6e99
+ d3b5648530ee49eab7117e4275 (the raw is not pushed).
+
+  pot (pieces)  rows with   on each piece, its   drawn
+                "undefined" first rows, ticks    away*
+                            after the pot's tick
+  15,661 (34)      136        1 to 4               3
+  22,653 (14)       42        1 to 3               2
+  39,446 (17)       34        1 to 2               1
+  48,545 (15)       45        1 to 3               2
+  52,447 (11)       11        1                    0
+  57,687 (22)       22        1                    0
+  62,095 (12)       12        1                    0
+  summed (125)     302                             8
+  * rows on which the piece is drawn 0.01 mm or more
+    from its thing (python3 -c "print(136-133, 42-40,
+    34-33, 45-43, 302-294)" gave 3 2 1 2 8).
+ Every piece of the seven pots has such rows (125 of
+ 125), each as its first rows on end and nowhere
+ after; all 302 have "path" in column 7 and "-" in
+ column 9; column 11 is "table" on 287 and "air" on
+ 15 (python3 -c "print(132+39+32+42+10+21+11, 4+3+2+3
+ +1+1+1)" gave 287 15). In the pot at 15,661 the 136
+ are all the rows of that pot with "-" in column 9;
+ from its fifth tick on every row has "alone".
+
+WHAT STANDS FROM THIS
+ a. In the seven pots of the top with 80 lead ticks
+    or more, every piece's first 1 to 4 rows (the
+    first 1 to 4 ticks after the pot's tick) hold
+    "undefined" in column 10, with the thing already
+    marked "path". In the five other pots that column
+    is never "undefined".
+ b. The count of such ticks by pot (4, 3, 2, 3, 1, 1,
+    1) does not go in step with the lead ticks by pot
+    (1,915; 421; 601; 475; 299; 80; 350).
+ c. What the mark says of the game is NOT TOLD: it is
+    a mark in my print that falls on those seven pots
+    and no other.
+
+FORECASTS
+ FELL: M3 (294 of 302, not all).
+ STOOD: M1, M2, M4, M5.
+
+WHAT THIS PAPER DOES NOT TELL
+ What "undefined" there is in the game's lines or in
+ my probe's. OLD and N. More than one seed. Any bar.
+ FOUND, NOT MENDED; nothing chosen, offered or laid.

@@ -35,3 +35,12 @@ A TOOL, /tmp/b7841am.py (pushed beside this as b7841am.
 BESIDE EVERY NUMBER: my probe's tenth print gives a
 piece no further row after 8 still counts; NOT CAST
 by the first table. Headset: UNKNOWN.
+
+THE TOOL RUN 3:10:33 PM MT, exit 0, 9 lines; written
+ 3:10:57 PM MT.
+FALLEN, written before anything further:
+ M3 FELL: on 294 of the 302 such rows the piece is
+    drawn within 0.01 mm of its thing; on 8 it is not
+    (3 in the pot at 15,661; 2 in 22,653; 1 in 39,446;
+    2 in 48,545).
+ M1, M2, M4, M5 STOOD.
