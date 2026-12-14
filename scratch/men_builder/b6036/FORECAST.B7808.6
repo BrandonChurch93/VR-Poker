@@ -1,0 +1,12 @@
+FORECAST.B7808.6 (men_builder, 10:56 AM MT, Dec 14), for B7808 item 4: which tests of record already hold a man's look at his cards. Pushed before any read. By git and by file; no start, nothing typed.
+
+READS (at most 500 lines in all):
+L1. git grep -n -i at 0743e0b4 (the line I hold; "of record" is read there) over tests/, files with "browser" in the name left out (not opened), for the words: look at his cards, look-at-his-cards, lookAtHisCards, looks at his cards, takeRowUp, syncSalFan, fanHoldOf, cards === "held", "held", turn_started, deal_done. Counts by file first (git grep -c), then the lines.
+L2. sed at de06a74e's checkout (the same files but the one scratch test) of at most 30 lines about each hit that names the look, to read what the row asserts.
+L3. The same words over src/ by git grep -c only where a test's row points at a rule (file and line, no more than 10 lines each).
+L4. git log -1 --format=%h on each test file named.
+
+FORECASTS
+R1. At least one test of record names "look at his cards" for Sal and asserts on his fan or his cards held.
+R2. A men's test names the clip look-at-his-cards for Vince or Donnie (its being played, its keys or its length), and NO test of record asserts where Vince's or Donnie's cards are while he plays it.
+R3. 12 test files or fewer name the look.
