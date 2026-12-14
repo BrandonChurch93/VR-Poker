@@ -101,9 +101,10 @@ out reads the same as in.
 - CHECK: M gives again 1.0577 and 0.9707 as placed, and the ranges
   of B7796_2_1 (1.0458 to 1.065; 0.9562 to 0.9925).
 - PART TWO does not turn on the boxes: 0.968 to 0.979 as placed by
-  all four, under 1 at every reading but one of D's 13 (1.0013). On
-  the side picture the cheek box is darker than the jaw box however
-  the boxes are laid. The front at rest reads 1.022 to 1.0896. That
+  all four, under 1 at every reading by M, E and T; D's most of 13
+  is 1.0013 (how many of D's 13 are over 1 was NOT PRINTED). On the
+  side picture the cheek box is darker than the jaw box as placed,
+  however the boxes are laid. The front at rest reads 1.022 to 1.0896. That
   disagreement is NOT the boxes'.
 - PART ONE turns on the boxes: 1.038 (E) to 1.080 (D) as placed. By
   E it lies wholly under the front rest's 1.0731 to 1.1081; by D it
