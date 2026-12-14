@@ -41,3 +41,12 @@ ROUND 2, named at 9:25:36 AM MT, before any of it is made
  2c. src/scenes/table/cards.ts on 07307998: a search for "pathEnd"
      (line numbers alone) and the 6 lines from its definition.
  Nothing else is read in this round.
+
+ROUND 2 as made, written at 9:27:12 AM MT
+ 1d's diff made (handsteps.ts and money.ts, 07307998 to cea4e0a2).
+ 2a made: the three kept reads whole. 2b made: the three words at
+  handsteps.ts l.12, 296, 312, 460; then l.286 to 352. 2c made:
+  pathEnd at cards.ts l.171, 399, 467, 1160; then l.169 to 177.
+ A MISS: two checks by git were made without being named first:
+  git merge-base --is-ancestor 07307998 cea4e0a2 (exit 0) and
+  1679c4e3 07307998 (exit 1).

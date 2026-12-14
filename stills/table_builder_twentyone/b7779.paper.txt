@@ -1,0 +1,118 @@
+B7779 3 AND 4: THE SECOND TABLE'S PAPER, written 9:27:12 AM MT, Dec 14
+Every number is NOT CAST by the first table. Headset: UNKNOWN against
+every number of time. Nothing is called met. Nothing is chosen, named,
+offered or laid. Findings are FOUND, NOT MENDED. No start, no fetch,
+no picture, no line typed under src, config or tests. "The joined
+top" is 07307998. Each read is named in b7779.reads.txt, pushed first
+(but for the two said in A 2).
+
+A. MY MISSES, FIRST
+ 1. My mail of 11:39 AM Dec 13 and my paper 0f4dd3d9 said of the
+    piece drawn through a piece at its end: "the joined top
+    UNKNOWN". WRONG. I held a kept read of the joined top made on
+    Dec 12 (b7474.kept.07307998.raw.txt, 1,962 bytes) and did not
+    look for it. Its numbers are in C. The lead carried my UNKNOWN
+    into B7779 2 and 4; that is my doing.
+ 2. Two checks by git made without being named first: git
+    merge-base --is-ancestor 07307998 cea4e0a2 (exit 0) and
+    1679c4e3 07307998 (exit 1). Numbers alone; said here.
+ 3. Of round 1 as named: /tmp/b7441_read.py was not read (not
+    needed), and of b7474.paper.txt l.115 to the end was printed,
+    not l.60 on.
+ 4. I did not go on while the lead stood: my turn of Dec 13 ended
+    with the mail. Nothing was done between.
+
+B. GUARD AND THE LEAD'S READ (B7779 3)
+ GUARD: no hash, count or name of B7779 differs from my papers.
+ THE READ is right as far as my sum goes, with two bounds on it:
+  1. It is of the FORM's pairs (bad9bef0): 3 pairs as typed, 0 with
+     every level read true; rule FIRST 22, 25, 33 levels, rule LOW
+     15, 11, 12, at the three bounds. One pot of one night, by sum.
+  2. "Not from the places" holds only where the seeking refuses a
+     place that crosses a stack of the heap at its level or higher,
+     as the form's lines do. On the joined top, which has no such
+     line, the 27 pairs DO come from the places: by file the
+     seeking there reads only what the heap did not lay and the two
+     cards (money.ts l.231 to 235).
+  Rule LOW is my own typing inside a sum; it is nobody's lines.
+
+C. (4) A PIECE ON ITS WAY IN DRAWN THROUGH A PIECE AT ITS END, ON THE
+   JOINED TOP
+ MEASURED, Dec 12 (the kept read; its command is its first line:
+ timeout 120 python3 /tmp/b7474_read.py
+ /home/user/prints/b7441.potcast.07307998.s2.ticks.txt, EXIT 0; the
+ print is of my one start on 07307998 unchanged, seed 2). Sal's pot
+ at 15,661, 34 pieces, going alone, ticks 15,662 to 15,798:
+                              joined top   1679c4e3   cea4e0a2
+  FROM UNDER, pairs               44          59          5
+   ticks with any                  7          51         13
+   of one pile                    13          50          2
+   the largest, mm              5.98        5.98       5.79
+  FROM OVER, pairs               223          84         28
+   ticks with any                  7          90         67
+   of one pile                   223          78         26
+   the largest, mm              6.00        6.00       5.40
+  the higher of a pile at its
+   end before the lower, pairs   152           2          2
+ (1679c4e3 and cea4e0a2: the same tool on my kept prints of those
+ two scratch trees, the same pot.)
+ The largest on the joined top: from under, stack.Donnie.14 on its
+ way through stack.Donnie.6 at its end, tick 15,683, that pair on 4
+ ticks (15,680 to 15,683); from over, stack.Vince.12 through
+ stack.Donnie.6, tick 15,680, 2 ticks.
+ WHAT THE TOOL COUNTS: a piece is "on its way" from its first tick
+ off where it lay to the tick before it is first drawn at its end
+ place; the other is drawn at its end; their middles under 63 mm
+ apart flat. FROM UNDER: its middle the lower, its top above the
+ other's underside. FROM OVER: its middle at or above, its underside
+ below the other's top. The print holds no turn of a stack, so 63
+ mm is the sure crossing alone: the counts are a floor.
+ LIMITS: one pot of one night; a pot that goes alone. The 11 pots
+ pulled in by a hand have no rows on the joined top: UNKNOWN there.
+ Which 7 ticks: not printed in the kept read.
+
+ BY FILE on the joined top, why:
+  1. Where a stamped piece is drawn: onmove.ts l.158 to 185. Its
+     landing place is landingOf (l.31): while the world still moves
+     it, the end of its way AS THE WORLD HAS IT ON THIS TICK,
+     pathAt(list, t, pathEnd(t)).
+  2. That end's height is the top of what LIES under its to-place
+     on this tick (cards.ts l.197 to 203, 227); a thing still on a
+     path holds nothing up (things.ts l.652).
+  3. The drawn piece goes from where it left to that landing place
+     (handsteps.ts l.302 to 308, part "goes") and then stands at it
+     (l.307, part "landed") until the world's own way is done
+     (onmove.ts l.168, 169). Nothing in those lines reads where
+     another piece is DRAWN.
+  4. Every piece of a pot that goes alone leaves on ONE tick
+     (handsteps.ts l.456, 457: cutAt is the tick the action was
+     written, for each), while the world sends them 3 ticks apart
+     (money.ts l.312). MEASURED then: first off on 15,666 for 34 of
+     34; drawn at their ends 8 to 108 ticks before the world lays
+     them to rest.
+  So on those ticks pieces drawn at their end stand at heights that
+  count only what the world has laid; a piece still going is drawn
+  toward a height reckoned the same way; and the two are drawn in
+  one place. The same lines give the 273 pairs drawn 0.000 mm apart
+  and the 273 steps of +6.000 mm of my 2 of Dec 13: one cause by
+  file, three counts.
+ WHAT BEARS ON IT, counted, nothing chosen (git diff --numstat
+ 07307998 cea4e0a2 -- src; 07307998 is an ancestor of cea4e0a2):
+  - 1679c4e3, the first table's trial by name: handsteps.ts 14 in,
+    2 out; money.ts 2 in, 2 out: a pot's piece that goes alone
+    leaves 3 ticks after the one before. By the table above: fewer
+    from over (84), more from under (59), on many more ticks.
+  - on it my cea4e0a2: onmove.ts 41 in, 2 out. 5 and 28.
+  Neither takes either count to 0. My paper 0f4dd3d9 said which
+  side of those two files was the newer was UNKNOWN: read now, the
+  joined top is the older; the lines are the scratch's.
+
+D. STATE AND NEXT
+ Home 7a5b884d, changes 0, zz 0, nothing running. No file, test, bar
+ or pin of record changed. Nothing sent to anyone but the lead.
+ references/approved: status 0 lines, 15 OK.
+ RED: nothing of mine is red.
+ NEXT, as B7779 5, without waiting: Sal's five cards on the way
+ down: the least mend as lines counted, a diff not typed, with a
+ forecast for table.fansteps' two bars and the three files that
+ read FAN_WAY_TICKS.
