@@ -8482,3 +8482,7 @@ Nothing named, offered or laid. No bar MET.
 
 ## 45.251 (9:30:49 AM MT, Dec 14) kit/notes/NOTMET.table.md: one line Added 45.250 (the cigar box's lid, read by no rule). Nothing taken off: 122 lines before, 123 after
 Nothing named, offered or laid. No bar MET.
+
+## 45.252 (9:31:20 AM MT, Dec 14) the mail of 9:31:01 AM as sent: kit/notes/b7777/mail.0931.txt (clock read alone in its own block, then the send). B7777 4 and 5 are both mailed; nothing more is asked
+Standing: worktree 8f1ae744, status 0 lines; approved 0 lines, 15 OK; agent/blender-table 9b6eac12 as read at 9:27 AM; seventeen scratch trees, none moved; no start, no line typed, no eighteenth tree. The beat is by hand and lasts only while my turn lasts; no loop runs.
+Nothing named, offered or laid. No bar MET.

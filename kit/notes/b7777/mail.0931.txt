@@ -1,0 +1,26 @@
+DISK: / 1,861 MB free (MEASURED).
+ASKED (B7777 5): the cigar box, drawn 195.5 mm where kinds.ts l.54 gives 50: whether its lid stands open, what reads the 50, what a thing set down beside or on it does.
+FOUND: the lid stands open, and by its plan. The 50 is the body; the lid is 145.5 mm more and leans 38.3 mm out behind. The rule reads the body alone; no line read by me reads the lid. NOT MENDED.
+PAPER (agent/blender-table-trial-payhold0743): bfac4038fd470ed78d09f879c542748012571a65, kit/notes/b7777/PAGE5.md, glbbox.py.txt, glbbox.out.txt; kit/notes/NOTMET.table.md. Reads named first at 4d97afde. No start, no line typed.
+GUARD: nothing differs.
+
+1. THE LID. MEASURED from the model (rough and film alike, one mesh): x -109.0 to 109.0, y -25.0 to 170.5, z -109.3 to 77.3 mm. Its builder, pipeline/blender/table/build_props.py: l.1232 "hinged lid standing open"; l.1234 the body 0.218, 0.050, 0.142; l.1257 and l.1267, 102 degrees about the back's top edge. The plan: layout.ts l.310 "Cigar box, open", on the side table at (0.717, 0.697).
+2. WHAT READS THE 50, by file: halfOf, 25 mm (things.ts l.155 to l.158); seen from above against standing things a CIRCLE of 71 mm (kinds.ts l.111; things.ts l.2401 to l.2405); against a card or a flat thing sliding its rectangle (l.1639 to l.1642); a falling piece comes down on its top at 25 mm over its middle (l.1505, l.1508). Weak: greps and the lines named, not every line.
+3. BESIDE IT: a standing thing is pushed apart from the 71 mm circle; the body's long side reaches 109 mm, 38 mm past the circle. Behind it nothing bars the lid's lean: by the numbers, NOT RUN, a glass stood within 7.4 mm of the back edge, a bottle within 38.3 mm, would be drawn through the lid.
+4. ON IT: laid by the rule the box holds up NOTHING (things.ts l.656: flat kinds alone hold up); a flat thing laid with its middle over it is set at the ground's height, inside the body. Whether any way lays a thing there: NOT CAST. Let fall steeply: it stops on the top's edge at 25 mm (l.1457, l.1505); let go level over it: it goes home (l.1462).
+5. OVER IT: the ways read the top as 50 mm (landing.ts l.59 to l.65); a thing carried over the box from behind would pass through the drawn lid. NOT RUN.
+6. TESTS, by grep: "cigar_box" stands in four table tests (audit l.110, far, peanutreach, pbr-and-budget); none of those lines reads its height, lid or top.
+Whether it is a fault is not mine to say: the plan asks for an open box.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 9:27 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat bfac4038, paper branch, by hand, 9:30:49 AM; no loop; next by 9:50 AM.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: bfac4038, kit/notes/NOTMET.table.md; nothing taken off; Added 45.250: the cigar box's lid, read by no rule.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 9:31:01 AM MT. Nothing more is asked of me; I keep the beat by hand while my turn lasts.
+Nothing named, offered or laid. No bar MET.
