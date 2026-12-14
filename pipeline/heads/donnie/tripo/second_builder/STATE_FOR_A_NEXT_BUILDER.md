@@ -10731,3 +10731,11 @@ found and what is left open. The still is
 memory only). The read's json is b7948_rest.reads.json. Both ends by faces,
 the twin: part one 1.2642 to 1.2024, part two 0.8288 to 0.8966. NO start
 stands granted. No bar MET.
+
+## B7962 3, my own default (N5): painting the cheek's green alone moved its red and blue as drawn; my way back before tone is by channel; by file, no start, 4:47 PM MT Dec 14 (B7962; item 405)
+
+Item 405 in B6356_4 and B6551_4 has the hashes, the misses first, what was
+found and what is left open. Every ratio of mine named 'before tone' holds
+only where the channels move together; figures in levels are untouched.
+Whether the page's launch runs the grade of src/core/headsetgrade.ts is
+unread. No bar MET.

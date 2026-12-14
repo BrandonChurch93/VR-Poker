@@ -13191,6 +13191,48 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   headset, UNKNOWN. NO start stands granted; both starts of this
   hour are SPENT. Nothing named, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+405. Added 4:47 PM MT Dec 14: B7962 3, own default: painting the cheek's green alone moved its red and blue as drawn: something crosses the channels;
+  my way back before tone is by channel. By file, no start.
+  Item 405 (B7962 3, my own default; N5 of B7948_4_0): PAINTING
+  THE CHEEK'S GREEN ALONE MOVED ITS RED AND BLUE AS DRAWN:
+  SOMETHING BETWEEN THE PAINT AND THE PX CROSSES THE CHANNELS,
+  AND MY WAY BACK 'BEFORE TONE' IS BY CHANNEL. By file on kept
+  stills; no start. Paper
+  B7962_OWN_N5_WHY_THE_CHEEKS_GREEN_READS_0_46_...md (rule
+  010204cab; results ae37fd26a). Tool b7962.green.py. Jsons
+  b7962_green.laugh.reads.json, b7962_green.rest.reads.json
+  (fa9b4a8cb). Mail 4:46 PM (149 words).
+  MISSES, first: F407 fell in three of its four (in the cheek
+  blue is DOWN 7 levels where I said up 1 to 8, red is down 4 to
+  5 where I said within 2; the under's are down 2 where I said
+  within 1; only the jaw's stood). F408 fell (the cheek's ratio
+  leans 0.049 and 0.047 from the low third to the high; I said
+  under 0.03). A miss that touches figures already mailed: every
+  ratio I named 'before tone' this day came through a way back
+  that is by channel; it holds only where the channels move
+  together. One draft of the mail ran over (159 words), not
+  committed.
+  FOUND, 3 px in or deeper, laugh then rest, Z less the twin in
+  levels, px by px, median. Cheek (green painted): red -4 and
+  -5; green -44 and -44; blue -7 and -7; red is off by over 1
+  level on 91 and 93 in 100 of the px, blue on all. Jaw (blue
+  painted): red 0 and +1, green 0 and 0, blue -33 and -33; none
+  off by over 1 level. Under (red painted): red -46 and -45.5;
+  green -2 and -2; blue -2 and -2. The marked ratio by thirds of
+  the twin's own level: cheek 0.453, 0.456, 0.502 and 0.453,
+  0.453, 0.501; jaw 0.503 to 0.510; under 0.458, 0.517, 0.534
+  and 0.467, 0.518, 0.535. By file the tree holds a grade that
+  crosses channels (/tmp/w/j3/src/core/headsetgrade.ts, lines 39
+  to 49: the tone curve, a gain and lift by channel, then a mix
+  with a lightness weighted 0.2126, 0.7152, 0.0722). UNTOUCHED:
+  every figure in levels (parts one, two, three; the cheek box's
+  lightness) and where the boxes are (the pick is at 0.75; the
+  lowest third reads 0.453 to 0.467).
+  LEFT OPEN: whether this page's launch runs that grade
+  (unread); which lines do it and how much; why the under's
+  ratio leans with its level; film; the eye; the headset,
+  UNKNOWN. Nothing named, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
