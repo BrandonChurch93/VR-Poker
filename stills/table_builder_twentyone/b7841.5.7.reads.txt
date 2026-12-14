@@ -147,3 +147,32 @@ ROUND 6, NAMED BEFORE IT IS MADE (my own tool)
     the drawn place, the last row's after the last row;
     has(i, t) is true when the piece has a row on t; the
     file to read is one name on one line.
+
+ROUND 6 MADE 1:52:17 PM MT. Written 1:53:03 PM MT.
+ s4 in part NOT TOLD: lines 8 to 62 hold load, ld, tally
+    and the head of the survey (info with 'off', 'Ld':
+    stood) but not at() or has(); those lie past line
+    62 and I read no further. In the tool below they are
+    written anew, by the words of round 5.
+
+A TOOL, /tmp/b7841p.py (pushed beside this as
+b7841p.py.txt), parsed, not yet run. THE RULE: on the
+top's print of B7715 alone, drawn places. A pair (a, b)
+is counted as in b7841j.py lines 86 to 92: a has moved;
+t is a's end tick; b's end tick is earlier; under 63 mm
+flat; heights under 6 mm less the rim 0.005 apart. For
+each: whether b has a row on t; heights and flat apart
+on t; column 7 of each on t; for how many ticks from t
+the pair stays so (to the pot's last printed tick at
+most; a piece after its last row is where that row left
+it); what ends it (which of the two steps in height, or
+the flat distance). Run as: python3 /tmp/b7841p.py >
+/home/user/prints/b7841p.raw.txt; one run.
+ FORECAST
+ v1 it counts 416, as 3b9e85e3.
+ v2 on all 416 b has a row on t.
+ v3 over 300 of the 416 stay so for under 9 ticks; at
+    most 3 stay so to the pot's last tick.
+ v4 on over half of those that end, a steps in height
+    and b does not.
+ v5 the pot at 15,661 holds the most.
