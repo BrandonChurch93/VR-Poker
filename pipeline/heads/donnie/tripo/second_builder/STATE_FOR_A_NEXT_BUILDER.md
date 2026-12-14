@@ -10518,3 +10518,65 @@ tool b7937.read.py was trialled on a made-up Z (NOT a reading) and its burnt
 count mended before any still of Z exists. The make ran DRY only;
 /dev/shm/s1/b7937 does not exist. The start script is NOT trialled. No start
 without the lead's word. No bar MET.
+
+## End of turn, 4:16 PM MT Dec 14 (B7937 5 answered; the ONE read waits on the lead's word)
+
+By pgrep 0 run; the loop (q/run.sh) 0. Root free 1881 MB; memory
+available 4864 MB; /dev/shm used 2305 MB. The join's tree /tmp/w/j3 at
+0743e0b4e, status 0 lines, diff 0 bytes. /dev/shm/q/stop present: 1
+(it STAYS; nothing in /dev/shm/q is removed); files in q/todo: 0.
+NO FETCH was made (the remote is read by git ls-remote). No start
+was made since the rough bounce start of 2:40 PM (SPENT). NO start
+stands granted. No removal is granted. NO HEAD WAS MADE: the make
+ran DRY only; folders named /dev/shm/s1/b7937: 0. Next item is
+403; next forecast is F400; next mail file
+/dev/shm/s1/b7827_mail28.txt.
+B7937 (4:00 PM) stands verbatim above. Its 1 to 3: the 3:53 PM
+mail's misses, the sheet and the two plain lines TAKEN; nothing
+MET. Its 4: YES by file TAKEN; the ONE read is NOT GRANTED and NOT
+REFUSED yet. No start. Its 5 (a) to (e) is ANSWERED (mail 4:09 PM,
+9 lines, 149 words; item 402, 885bf1b01; roll-up mail after it):
+- THE PAPER: B7937_5_0_THE_ONE_READ_BY_THE_HEADS_OWN_FACES_...md
+  (a17ab5b9c). (a) lines 32 to 73; (b) 75 to 118; (c) 120 to 142;
+  (d) 144; (e) 157; then the brackets: the share read and the DRY
+  make (4:08 PM), the read's tool and its trial, the mend, the
+  mended trial.
+- IF THE LEAD GRANTS (and only then), in this order: the 15 OK
+  check ((cd /tmp/w/j3/references/approved && sha256sum -c
+  MANIFEST.sha256 | grep -c ': OK$') must print 15); the make:
+  python3 -B b7937.make.py b7937_make.reads.json TREE=/tmp/w/j3
+  OUT=/dev/shm/s1/b7937 TIERS=rough BOXES=cheek:g,jaw:b,under:r
+  (BOXES=cheek:g if the lead holds it to the cheek); read its
+  json against C7 (decode 0.48 to 0.52, outside texels moved 0,
+  teeth 0) and NO start if it fails; then ONCE: (set -m; timeout
+  100 bash b7937_start.sh <the ruling> ZRL >
+  /dev/shm/s1/b7937.ZRL.start.log 2>&1 &); mail AT ONCE when home
+  or cut, plain numbers; no retry; then the read: bash
+  /dev/shm/s1/b7937_read.sh (json b7937_read.reads.json), read BY
+  KEY, verdicts on F391 to F396 and F375 to F377, C1 to C7.
+- Forecast of the start as mailed: wall 24 to 33 s, bound 100 s,
+  lowest memory 3,200 to 3,400 MB, lowest / about 1,873 MB or
+  over; floors in the script: memory 3,000 MB, / 1,000 MB.
+- The read's tool b7937.read.py (771b16c0a) was TRIALLED BY FILE on
+  a made-up Z (NOT A READING; jsons /dev/shm/s1/b7937_read.trial
+  .json and .trial2.json, scratch): it gives back (e0)'s own
+  figures on my laid boxes. Its burnt count was MENDED before any
+  still of Z exists: for B5 and C6 a box's px are the px inside
+  its outline (largest piece closed over 6 px), burnt or not. A
+  channel at the top reads BELOW NOTHING before tone (backl gives
+  -0.05 to -2.35): never divide by it unmasked.
+- NOT TRIALLED: b7937_start.sh (bash -n alone); the make's write
+  of a head file. /dev/shm/s1/b7937_share.sh writes to the WRONG
+  json path: do not reuse it as it is.
+ASKED OF THE LEAD AND NOT YET RULED: the ONE read (his word
+follows his read of the paper).
+OWED, by no grant: all the 3:44 PM end note lists.
+MISSES since the last end note: item 402's second paragraph has
+them. In no paper until this line: two drafts of the roll-up mail
+ran over 150 words (160, 152) before the gate passed, none was
+committed or sent; the roll-up went about nine minutes before :25,
+because its first miss touches lines of (c) the lead is reading;
+item 402's time reads 4:14 PM and its commit was 4:15 PM.
+Nothing typed in a file of record; no line under src; no head file
+made or placed; nothing inside references/approved opened; no mail
+to another builder. Nothing named, offered or laid. No bar MET.

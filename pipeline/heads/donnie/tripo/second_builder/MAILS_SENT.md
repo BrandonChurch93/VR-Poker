@@ -3487,3 +3487,9 @@ stood but for the misquote, F399 stood. Kept stills: within 3 px of my
 carried cheek box at rough's laugh 18 px of drawn M are burnt, the twin's 0.
 Item 402: 885bf1b01. NOT trialled: the start script; the make's head write.
 Root 1,881 MB. No start, no head made. No bar MET. By pgrep nothing runs.
+
+SENT, after the SENT line above: TWO mails, each high priority,
+delivered, no attachment: the words under the heading "Mail on B7937 5
+(the one read on paper ...)" at 4:09 PM MT Dec 14, and the words under
+the heading "Mail on B7937 5, roll-up" at 4:16 PM MT Dec 14. By my own log
+(/dev/shm/s1/b7827_sent_times.txt). Written 4:16 PM MT Dec 14.
