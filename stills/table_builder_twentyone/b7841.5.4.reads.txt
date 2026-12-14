@@ -14,3 +14,25 @@ ROUND 1, NAMED BEFORE IT IS MADE
  FORECAST
  j1 one or two papers of B7824 or B7830 name the 283,
     and none before them.
+
+ROUND 1 MADE 1:43:32 PM MT. Written 1:43:42 PM MT.
+FALLEN, written before anything further:
+ j1 FELL in part: b7824.3iv1.paper.txt names 283 in
+    lines 72 and 79, as forecast; but b7454.paper.txt
+    (lines 39, 130) and b7575.paper.txt (line 91) hold
+    the number too; whether of the same thing is not
+    yet read.
+
+ROUND 2, NAMED BEFORE IT IS MADE (my own papers)
+ q2 sed -n '64,84p' /home/user/prints/
+    b7824.3iv1.paper.txt
+ q3 sed -n '37,40p;129,131p' /home/user/prints/
+    b7454.paper.txt; sed -n '90,92p' /home/user/prints/
+    b7575.paper.txt
+ FORECAST
+ j2 in b7824.3iv1 the 283 are pairs counted on N or S_N
+    whose DRAWN places are within 63 mm flat and under
+    6 mm apart in height while the WORLD's are not, both
+    pieces on their way; the paper leaves open what they
+    are.
+ j3 the 283 of b7454 and b7575 is another thing.
