@@ -1,0 +1,384 @@
+{
+ "what": "B7920 3: the jaw's box laid by a six-number map of its painted mark with no flow in it anywhere (e0): the six numbers, the px fitted, the count in 100, the laid box's area over rest beside the mark's px over rest, the trial at rest, the figures with the cheek's two ends",
+ "mark filmRest": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   466,
+   462,
+   473,
+   660,
+   4
+  ],
+  "the mark's middle x, y": [
+   963.0303,
+   586.2727
+  ]
+ },
+ "mark filmLaugh": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   484,
+   471,
+   479,
+   705,
+   30
+  ],
+  "the mark's middle x, y": [
+   994.4395,
+   577.9087
+  ]
+ },
+ "mark roughLaugh": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   503,
+   501,
+   507,
+   814,
+   37
+  ],
+  "the mark's middle x, y": [
+   994.511,
+   578.1457
+  ]
+ },
+ "mark roughRest": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   503,
+   500,
+   505,
+   746,
+   10
+  ],
+  "the mark's middle x, y": [
+   962.96,
+   586.03
+  ]
+ },
+ "filmRest to filmLaugh": {
+  "(a) THE SIX NUMBERS (x' = n1 x + n2 y + n3; y' = n4 x + n5 y + n6); likeness of the two depth pictures under it": [
+   [
+    0.8136,
+    -0.2143,
+    336.0018,
+    -0.4898,
+    1.391,
+    234.3629
+   ],
+   0.9769
+  ],
+  "stretch along x, along y; the turn between the two axes laid, degrees (90 is no shear)": [
+   0.9497,
+   1.4074,
+   129.8038
+  ],
+  "(b) THE COUNT: laid box px read (unburnt); IN 100 seen unpainted (red over 0.95); in 100 of the laid box inside the filled mark": [
+   351,
+   0.8547,
+   98.2906
+  ],
+  "(b) THE LAID BOX'S AREA OVER ITS AREA AT REST: by the map's six numbers; by px laid over px at rest": [
+   1.0268,
+   1.0203
+  ],
+  "(b) THE MARK'S PAINTED PX, TO over FROM: picked; filled": [
+   1.0195,
+   1.0127
+  ],
+  "(b) HOW FAR APART: the map's area less the mark's picked; less the mark's filled; px laid less picked; less filled": [
+   0.0073,
+   0.0141,
+   0.0009,
+   0.0077
+  ],
+  "the FROM mark laid by the map against the TO mark: px in both over px in either; its middle off the TO mark's, px": [
+   0.8298,
+   0.6712
+  ],
+  "TWIN: part one, part two, the jaw by (e0): cheek as carried; cheek moved 2 px": [
+   [
+    1.2123,
+    0.8906
+   ],
+   [
+    1.2378,
+    0.8651
+   ]
+  ],
+  "DRAWN: part one, part two, the jaw by (e0): cheek as carried; cheek moved 2 px": [
+   [
+    1.0686,
+    1.0774
+   ],
+   [
+    1.0864,
+    1.0537
+   ]
+  ]
+ },
+ "filmRest to roughLaugh": {
+  "(a) THE SIX NUMBERS (x' = n1 x + n2 y + n3; y' = n4 x + n5 y + n6); likeness of the two depth pictures under it": [
+   [
+    0.8073,
+    -0.1599,
+    310.1715,
+    -0.4382,
+    1.4653,
+    141.4155
+   ],
+   0.9791
+  ],
+  "stretch along x, along y; the turn between the two axes laid, degrees (90 is no shear)": [
+   0.9185,
+   1.474,
+   124.7203
+  ],
+  "(b) THE COUNT: laid box px read (unburnt); IN 100 seen unpainted (red over 0.95); in 100 of the laid box inside the filled mark": [
+   383,
+   2.0888,
+   97.6501
+  ],
+  "(b) THE LAID BOX'S AREA OVER ITS AREA AT REST: by the map's six numbers; by px laid over px at rest": [
+   1.1128,
+   1.1134
+  ],
+  "(b) THE MARK'S PAINTED PX, TO over FROM: picked; filled": [
+   1.0844,
+   1.0719
+  ],
+  "(b) HOW FAR APART: the map's area less the mark's picked; less the mark's filled; px laid less picked; less filled": [
+   0.0284,
+   0.0409,
+   0.029,
+   0.0415
+  ],
+  "the FROM mark laid by the map against the TO mark: px in both over px in either; its middle off the TO mark's, px": [
+   0.8494,
+   0.7954
+  ],
+  "TWIN: part one, part two, the jaw by (e0): cheek as carried; cheek moved 2 px": [
+   [
+    1.2122,
+    0.8872
+   ],
+   [
+    1.2368,
+    0.8649
+   ]
+  ],
+  "DRAWN: part one, part two, the jaw by (e0): cheek as carried; cheek moved 2 px": [
+   [
+    1.0687,
+    1.0716
+   ],
+   [
+    1.0867,
+    1.05
+   ]
+  ]
+ },
+ "roughRest to roughLaugh": {
+  "(a) THE SIX NUMBERS (x' = n1 x + n2 y + n3; y' = n4 x + n5 y + n6); likeness of the two depth pictures under it": [
+   [
+    0.8123,
+    -0.1573,
+    303.7716,
+    -0.4397,
+    1.3494,
+    211.099
+   ],
+   0.9842
+  ],
+  "stretch along x, along y; the turn between the two axes laid, degrees (90 is no shear)": [
+   0.9236,
+   1.3585,
+   125.077
+  ],
+  "(b) THE COUNT: laid box px read (unburnt); IN 100 seen unpainted (red over 0.95); in 100 of the laid box inside the filled mark": [
+   355,
+   0.5634,
+   98.8732
+  ],
+  "(b) THE LAID BOX'S AREA OVER ITS AREA AT REST: by the map's six numbers; by px laid over px at rest": [
+   1.0269,
+   1.032
+  ],
+  "(b) THE MARK'S PAINTED PX, TO over FROM: picked; filled": [
+   1.002,
+   1.004
+  ],
+  "(b) HOW FAR APART: the map's area less the mark's picked; less the mark's filled; px laid less picked; less filled": [
+   0.0249,
+   0.0229,
+   0.03,
+   0.028
+  ],
+  "the FROM mark laid by the map against the TO mark: px in both over px in either; its middle off the TO mark's, px": [
+   0.8434,
+   0.8321
+  ],
+  "TWIN: part one, part two, the jaw by (e0): cheek as carried; cheek moved 2 px": [
+   [
+    1.2126,
+    0.888
+   ],
+   [
+    1.2373,
+    0.8657
+   ]
+  ],
+  "DRAWN: part one, part two, the jaw by (e0): cheek as carried; cheek moved 2 px": [
+   [
+    1.0698,
+    1.0731
+   ],
+   [
+    1.0878,
+    1.0515
+   ]
+  ]
+ },
+ "filmRest to roughRest": {
+  "(a) THE SIX NUMBERS (x' = n1 x + n2 y + n3; y' = n4 x + n5 y + n6); likeness of the two depth pictures under it": [
+   [
+    0.9946,
+    0.0303,
+    -12.6041,
+    -0.0065,
+    1.0974,
+    -50.9968
+   ],
+   0.9966
+  ],
+  "stretch along x, along y; the turn between the two axes laid, degrees (90 is no shear)": [
+   0.9947,
+   1.0978,
+   88.7903
+  ],
+  "(b) THE COUNT: laid box px read (unburnt); IN 100 seen unpainted (red over 0.95); in 100 of the laid box inside the filled mark": [
+   375,
+   0.0,
+   100.0
+  ],
+  "(b) THE LAID BOX'S AREA OVER ITS AREA AT REST: by the map's six numbers; by px laid over px at rest": [
+   1.0917,
+   1.0901
+  ],
+  "(b) THE MARK'S PAINTED PX, TO over FROM: picked; filled": [
+   1.0823,
+   1.0677
+  ],
+  "(b) HOW FAR APART: the map's area less the mark's picked; less the mark's filled; px laid less picked; less filled": [
+   0.0095,
+   0.0241,
+   0.0079,
+   0.0225
+  ],
+  "the FROM mark laid by the map against the TO mark: px in both over px in either; its middle off the TO mark's, px": [
+   0.905,
+   0.1681
+  ],
+  "TWIN: part one, part two, the jaw by (e0): cheek as carried": [
+   [
+    1.2733,
+    0.8186
+   ]
+  ],
+  "TWIN: THE TRIAL AT REST: part one, part two with the TO still's own box as laid; (e0) less that": [
+   [
+    1.2765,
+    0.8172
+   ],
+   [
+    -0.0032,
+    0.0015
+   ]
+  ],
+  "DRAWN: part one, part two, the jaw by (e0): cheek as carried": [
+   [
+    1.1105,
+    1.0032
+   ]
+  ],
+  "DRAWN: THE TRIAL AT REST: part one, part two with the TO still's own box as laid; (e0) less that": [
+   [
+    1.1136,
+    1.0021
+   ],
+   [
+    -0.0031,
+    0.0011
+   ]
+  ]
+ },
+ "roughRest to filmRest": {
+  "(a) THE SIX NUMBERS (x' = n1 x + n2 y + n3; y' = n4 x + n5 y + n6); likeness of the two depth pictures under it": [
+   [
+    1.0056,
+    -0.0305,
+    12.4737,
+    0.0062,
+    0.9126,
+    45.3569
+   ],
+   0.9969
+  ],
+  "stretch along x, along y; the turn between the two axes laid, degrees (90 is no shear)": [
+   1.0056,
+   0.9131,
+   91.5591
+  ],
+  "(b) THE COUNT: laid box px read (unburnt); IN 100 seen unpainted (red over 0.95); in 100 of the laid box inside the filled mark": [
+   313,
+   0.3195,
+   100.0
+  ],
+  "(b) THE LAID BOX'S AREA OVER ITS AREA AT REST: by the map's six numbers; by px laid over px at rest": [
+   0.9179,
+   0.9099
+  ],
+  "(b) THE MARK'S PAINTED PX, TO over FROM: picked; filled": [
+   0.924,
+   0.9366
+  ],
+  "(b) HOW FAR APART: the map's area less the mark's picked; less the mark's filled; px laid less picked; less filled": [
+   -0.0061,
+   -0.0187,
+   -0.0141,
+   -0.0267
+  ],
+  "the FROM mark laid by the map against the TO mark: px in both over px in either; its middle off the TO mark's, px": [
+   0.9179,
+   0.2461
+  ],
+  "TWIN: part one, part two, the jaw by (e0): cheek as carried": [
+   [
+    1.2796,
+    0.815
+   ]
+  ],
+  "TWIN: THE TRIAL AT REST: part one, part two with the TO still's own box as laid; (e0) less that": [
+   [
+    1.2761,
+    0.8166
+   ],
+   [
+    0.0035,
+    -0.0016
+   ]
+  ],
+  "DRAWN: part one, part two, the jaw by (e0): cheek as carried": [
+   [
+    1.1163,
+    0.9994
+   ]
+  ],
+  "DRAWN: THE TRIAL AT REST: part one, part two with the TO still's own box as laid; (e0) less that": [
+   [
+    1.1127,
+    1.0014
+   ],
+   [
+    0.0036,
+    -0.002
+   ]
+  ]
+ }
+}
