@@ -1,0 +1,20 @@
+PAIRS first drawn at its end with one already at its end under 6 mm from it, the top's print: 416; with a row of b on that tick: 416
+BY POT: 8548: 0 | 15661: 236 | 22653: 37 | 28736: 0 | 33632: 0 | 39446: 59 | 43848: 0 | 48545: 40 | 52447: 17 | 57687: 8 | 62095: 19 | 69812: 0
+HEIGHTS APART on that tick: same height (under 0.01 mm): 416
+FLAT APART on that tick: under 6.5 mm: 345 | 6.5 to under 25 mm: 71
+a's way on that tick (column 7): path: 416
+b's way on that tick: path: 416
+FOR HOW MANY TICKS FROM THAT TICK ON THE PAIR STAYS SO: 21 or more: 263 | 9 to 20: 136 | 5 to 8: 17
+WHAT ENDS IT (first tick no longer so): b stepped in height, a not: 243 | a stepped in height, b not: 173
+STEPS IN HEIGHT on that first tick (mm, whole), the 8 most: a +0, b +6: 235 | a +6, b +0: 168 | a +0, b +12: 5 | a +0, b +18: 3 | a +12, b +0: 3 | a +18, b +0: 2
+THE FIRST 10 BY NAME:
+   15661 | stack.Donnie.10 on its end tick 15684 (path) | stack.Donnie.4 at its end since 15680 (path) | flat 1.31 mm | heights 755.00 and 755.00 | stays so 20 ticks
+   15661 | stack.Donnie.10 on its end tick 15684 (path) | stack.Sal.12 at its end since 15681 (path) | flat 3.18 mm | heights 755.00 and 755.00 | stays so 47 ticks
+   15661 | stack.Donnie.10 on its end tick 15684 (path) | stack.Sal.14 at its end since 15681 (path) | flat 1.91 mm | heights 755.00 and 755.00 | stays so 83 ticks
+   15661 | stack.Donnie.10 on its end tick 15684 (path) | stack.Vince.13 at its end since 15682 (path) | flat 0.58 mm | heights 755.00 and 755.00 | stays so 83 ticks
+   15661 | stack.Donnie.10 on its end tick 15684 (path) | stack.Vince.9 at its end since 15681 (path) | flat 1.65 mm | heights 755.00 and 755.00 | stays so 35 ticks
+   15661 | stack.Donnie.10 on its end tick 15684 (path) | stack.You.13 at its end since 15682 (path) | flat 0.88 mm | heights 755.00 and 755.00 | stays so 80 ticks
+   15661 | stack.Donnie.11 on its end tick 15685 (path) | stack.Donnie.10 at its end since 15684 (path) | flat 2.92 mm | heights 755.00 and 755.00 | stays so 71 ticks
+   15661 | stack.Donnie.11 on its end tick 15685 (path) | stack.Donnie.13 at its end since 15684 (path) | flat 1.07 mm | heights 755.00 and 755.00 | stays so 71 ticks
+   15661 | stack.Donnie.11 on its end tick 15685 (path) | stack.Donnie.4 at its end since 15680 (path) | flat 4.17 mm | heights 755.00 and 755.00 | stays so 19 ticks
+   15661 | stack.Donnie.11 on its end tick 15685 (path) | stack.Sal.12 at its end since 15681 (path) | flat 0.76 mm | heights 755.00 and 755.00 | stays so 46 ticks

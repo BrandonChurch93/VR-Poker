@@ -176,3 +176,27 @@ the flat distance). Run as: python3 /tmp/b7841p.py >
  v4 on over half of those that end, a steps in height
     and b does not.
  v5 the pot at 15,661 holds the most.
+
+THE TOOL RUN 1:53:07 PM MT: exit 0, 20 lines (raw
+ b7841p.raw.txt beside this). Written 1:53:36 PM MT.
+FALLEN, written before anything further:
+ v3 FELL in its first clause: NONE of the 416 stays so
+    for under 5 ticks; 17 for 5 to 8; 136 for 9 to 20;
+    263 for 21 or more. Its second clause stood (0 stay
+    so to the pot's last tick).
+ v4 FELL: on 243 of the 416 it is b that steps in
+    height and a not; on 173 a and b not.
+ STOOD: v1 (416), v2 (416 with a row of b), v5 (the pot
+ at 15,661 holds 236).
+
+ROUND 7, NAMED BEFORE IT IS MADE (my own papers; whether
+an earlier paper told this of the joined top or of the
+tree before my scratch commits)
+ r10 grep -n -i -E 'one another|same height|one height'
+     over the names in /home/user/prints that hold
+     "paper" and begin b744 to b759 (b74[4-9], b75),
+     cut to name and line number, head -60, by name
+ FORECAST
+ s5 at least three of those papers hold such a line
+    (the pieces drawn in one another on their way were
+    told before OLD was made).
