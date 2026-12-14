@@ -287,8 +287,9 @@ WHAT IT SAYS, plainly
   (over 5 in 100) on every cell, and so is the twin's.
 - It touches the lead's measure only thus: the measure's
   cheek box lies inside the mark (burnt share 0 to 0.0039,
-  in the mail whose words went in at 12:19 PM); px above it, where the eye would see chalk, are
-  seen by no part of the measure.
+  in the mail whose words went in at 12:19 PM); px above it,
+  where the eye would see chalk, are seen by no part of the
+  measure.
 - For the eye: the upper edge of the patch against the
   cheekbone, at rest and laughing: red at 255 there.
 What it does not say: how a burnt px looks in a headset; the
