@@ -9075,3 +9075,7 @@ Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
 
 Guards on it: its "10:32 AM" mail is the one whose words I made at 10:31 AM (paper f87716f7b). The cap paper B7796_4_1 at 602020e27 was pushed before this ruling was read; its item and mail follow, then (vii) and (viii).
+
+## B7796 4, the next FOUND, NOT MENDED (the cap alone summed one way) answered on paper, 10:34 AM MT Dec 14 (B7796; item 356)
+
+Paper B7796_4_1 at 602020e27 (forecasts and tool 4d99c208b; sums b7796_cap.reads.json). Dark out on both: film's window of strength 1.23 to 1.49, rough's 1.49 to 1.74; all four at 1.49 alone, a knife edge, WEAK. A strength a tier (film 1.36, rough 1.62) holds part one on all four by sum with room 0.011 to 0.022; part two unmoved at every strength. One K or two is the lead's. No bar MET.

@@ -19707,3 +19707,29 @@ out, 0.045 every px); part one alone holds on all four (108
 and 87 pairs). Six forecasts of six STOOD. Nothing chosen. No
 bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7796 4: the cap alone summed one way, a window for each tier, written 10:34 AM MT Dec 14: item 356
+Item 356 (B7796 4, the next FOUND, NOT MENDED): THE CAP ALONE
+SUMMED ONE WAY: A WINDOW OF STRENGTH FOR EACH TIER; ONE
+STRENGTH FOR ALL FOUR ONLY ON A KNIFE EDGE. By sum, no start,
+no test run, no line typed, no head file made, no fetch, no
+copy opened. Reads, rules, forecasts F103 to F107 and the tool
+b7796.cap.py at 4d99c208b (ran once, 13.1 s; output
+b7796_cap.reads.json); paper B7796_4_1_THE_CAP_ALONE_SUMMED_ON
+E_WAY_A_WINDOW_FOR_EACH_TIER_ONE_STRENGTH_FOR_FOUR_ONLY_ON_A_K
+NIFE_EDGE.md at 602020e27. Pushed before B7803 was read.
+MISSES, first: a sum on the px before tone, with a still only
+at strength 1; part two is unmoved by the cap at every
+strength; his right cheek NOT READ; rooms by hand.
+FOUND: dark px out on both (the way B7803 3 rules for the
+working measure): film holds part one on both its pictures at
+strength 1.23 to 1.49 of the first repaint, rough at 1.49 to
+1.74; all four at 1.49 alone, with film rest 0.0007 and rough
+rest 0.0000 from the range's end: WEAK. A strength a tier at
+the middles: film 1.36 reads 1.0907 rest and 1.0488 laugh,
+rough 1.62 reads 1.0941 and 1.0387, least room 0.011.
+B7796_1's pair (1.35, 1.56) reads 4 of 4 dark out with room
+0.0075 and 3 of 4 on every px. Every px: film 1.29 to 1.54,
+rough 1.57 to 1.75, none for all four. Five forecasts of five
+STOOD. Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
