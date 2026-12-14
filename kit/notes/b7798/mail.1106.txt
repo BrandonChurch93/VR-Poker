@@ -1,0 +1,38 @@
+DISK: 1,832 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, second part: the push laid again on item 2's rules, two fingers and two grabs, what changes.
+FOUND: by sum, weak, one road: with the hold not moving and one grab, 10, 9, 10 of 10 pairs of a man's five are drawn in one another on their way; two grabs 4, 3, 4. The forecast for one grab FELL.
+PAPER: agent/blender-table-trial-payhold0743 5fc79f4586ae3592f63f6080d1a421584aebb5c7 (45.326; forecast 45.325 at 9f75fafebf30a816a2258f903af416a92cb5c115, pushed before the sum). Files: kit/notes/b7798/sum29.py, sum29.out.txt.
+GUARD: none found.
+
+THE SUM (zero starts; the men's rules are CARRIED, STATED, not read by me). One man at a time pushes five (stacks 14, 12, 13, 10, 11), drawn by placeOnMove (src/scenes/table/handsteps.ts l.296: stands, rides, goes eased) on the carried counts Vince 12, 40; Donnie 20, 44; Sal 20, 44.
+CASES, for what is NOT CARRIED or NOT READ: the hold's way (a share s = 0, 0.5, 1 of the flat way from his piles to the pot's middle, no lift, two fingers alike); the second grab (one clip later); the go's first step (0.05, or the hold's last step).
+"In one another" = outlines met by over 1 mm, heights by over 0.1 mm. Numbers: Donnie, Vince, Sal. First step 0.05:
+- one grab: s = 0: 10, 9, 10 of 10 pairs; s = 0.5: 10, 7, 10; s = 1: 5, 5, 10. Stacks 12 with 13 and 10 with 11 are in one another through the whole ride, as they lay (Donnie counts 20 to 53 and 20 to 48); the rest in the go alone.
+- two grabs: 4, 3, 4 at every s; across the grabs 0.
+- on its way and in a lying stack of his own piles: s = 0: 2, 3, 2 pairs; s = 0.5 and 1: 0.
+- the drawn last landing, one grab, s = 0: counts 61, 60, 65 = +19, +18, +23 on the world's rest (42); s = 1: 3, 5, 6 counts after the let go. Two grabs: counts 84 to 105 = +42 to +63.
+NOT FORECAST: two grabs, s = 0: in a second-grab stack still standing: 3, 4, 5 pairs.
+The case added after the forecast (first step = the hold's, handsteps.ts l.316; no forecast on it): one grab 10, 9, 10 at every s; two grabs, s = 0: 4, 4, 6, across 0, 1, 2; last landing +87, +96, +103.
+
+FORECAST: one grab, s = 0 (2 to 5; Sal 1 to 4): FELL, all three. The two pairs riding as they lay: STOOD. Two grabs (2 to 3): Vince STOOD; Donnie and Sal FELL by 1. None across: STOOD. In lying (2 to 6; 0): STOOD. Last landing (8 to 22): Donnie, Vince STOOD; Sal FELL by 1. s = 1 (0 to 8): STOOD.
+
+WHAT CHANGES against the world's way, by this sum:
+1. The world's 3 counts between a man's pieces part nothing in the drawn; within a grab all leave on one count.
+2. In the go the five close on the pot together: 9 to 10 of 10 pairs where the hold does not carry them, 5 to 10 where it carries them the whole flat way.
+3. Two grabs leave 3 to 4 pairs (those within a grab) and land 42 to 63 counts after the world's rest; one grab lands after it too.
+STILL MISSING for one case: the hold's place a count and the second grab's counts (the men's, not carried); firstStepOf, landingOf, arriveBy (the table's, not read).
+
+SLIP: 45.324's line numbers came from a print without its comment lines; set right in 45.325.
+NEXT, named in 45.326 with its forecast: firstStepOf, landingOf and onmove.ts l.90 to l.100 by file; then the next NOT MET line.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:05 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 5fc79f458, 11:05:37 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 5fc79f45, kit/notes/NOTMET.table.md, 136 lines; nothing taken off; Added 45.326.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:06:30 AM MT, Dec 14.
