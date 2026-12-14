@@ -3366,3 +3366,22 @@ laid by a six-number map of its mark: 0.6, 0.3 in 100; rest trial 0.0031.
 QUESTION: is that a move from the paint? Default: no; figures unmailed.
 Meanwhile: the eye.
 No bar MET. By pgrep nothing runs.
+
+## Mail on B7920 3 (the map from the marks: (a) to (e), read again with no flow), words committed before sending, 3:30 PM MT Dec 14
+
+(149 words by wc -w)
+
+B7920 3, 3:29 PM, root 1,894 MB, 7b3ba817f. MISSES: the 3:16 PM map had the
+flow in it as a mask; reread without: 0.6, 0.3, 0.0031 change. F360, F362
+fell. Two drafts over-long.
+Guard, (a): lit stills DO go in: the mark is seen only as drawn over twin.
+(a) Fitted to the jaw mark's px (660 rest; 705, 814 laughing). Film:
+0.8136, -0.2143, 336.0; -0.4898, 1.3910, 234.4. Rough: 0.8073, -0.1599,
+310.2; -0.4382, 1.4653, 141.4.
+(b) Count 0.9, 2.1. Area 1.03, 1.11; mark 1.01, 1.07; allowance 0.08. They
+agree by construction; (b) cannot show same skin.
+(c) HELD; rule and allowance written after sight.
+(d) The fit laid across tiers at rest, against the layout's box: 0.0036.
+(e) Readings on a laid box, drawn M, cheek's spread: part one 1.07 to 1.09;
+part two 1.08 to 1.05 film, 1.07 to 1.05 rough.
+No bar MET. By pgrep nothing runs.
