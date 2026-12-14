@@ -11873,6 +11873,39 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   places. The jaw's red is painted down: no ceiling. F206, F207
   stood. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+377. Added 12:25 PM MT Dec 14: B7827 5 (i): the loader decodes no picture in node; a picture of zeros parses the same
+  (by file and one trial on plain node; no test run; no head file made)
+  Item 377 (B7827 5 (i), the third of the three): THE LOADER
+  DECODES NO PICTURE IN NODE; THE TESTS GIVE IT A STAND-IN; A
+  PICTURE OF ZEROS PARSES THE SAME. By reading the tree (read
+  only) and one trial on plain node; no start, no test run, no
+  test or file of record changed, no head file made. Reads, rule
+  and forecasts F208 to F211 at c10869529 before any read; the
+  trial's tool b7827.loader.trial.mjs and F212 at c6733bd17
+  before the trial; paper B7827_5_1_2_1_THE_LOADER_DECODES_NO_PI
+  CTURE_IN_NODE_THE_TESTS_GIVE_IT_A_STAND_IN_A_PICTURE_OF_ZEROS_
+  PARSES_THE_SAME.md and the sum b7827_loader_trial.reads.json
+  at 75a72d424.
+  MISSES, first: F212 and the trial's rule written after the
+  reads, not blind; my rg for the stand-in was cut at 20 lines,
+  so the stand-in is SEEN in five places and NOT READ line by
+  line in the rest of the nineteen; the trial is my script with
+  the tests' stand-ins copied, not a test.
+  FOUND: each parseGlb read sets createImageBitmap, where node
+  has none, to a thing 1 by 1 with no px; three 0.185.0's
+  GLTFLoader (2600 to 2606) then takes ImageBitmapLoader, which
+  fetches the picture's blob and hands it to that stand-in
+  (ImageBitmapLoader.js 173 to 179): the bytes are carried, no
+  px are made. By trial on node v20.20.2: the page's film head,
+  my scratch film head and the page's film head with all four
+  pictures' bytes (2,300,840) set to 0 in memory each parse with
+  6 meshes, 4 calls of the stand-in, 4 pictures 1 by 1, no
+  error. So a repaint cannot fail these parses, and no parse in
+  node sees a bad picture; B7816_3_4_1's sentence that a broken
+  picture could fail the parse in 19 files is WRONG for the
+  picture's content, its bracket OWED. F208 to F212 stood. No
+  bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

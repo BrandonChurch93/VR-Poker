@@ -9501,3 +9501,7 @@ Paper B7827_3_1 at df33b1309 (line, gates, forecasts 08807ed31; second read's ru
 ## B7827 5 (i), second of the three, answered on paper (green and blue have no texel ceiling inside my searches; red binds at 1.34 to 1.38), 12:22 PM MT Dec 14 (B7827; item 376)
 
 Paper B7827_5_1_1 at f5db01a88 (rule, forecasts and tool 12836ceb4, sum b7827_ceil.reads.json). Green and blue first clip at 3.85 (film patch), 4.27 (rough patch), 4.48 on the cheek box's texels, 3.14 on the jaw box's; the searches went to 2.40 and 1.10. Red: first clip on the cheek box's texels 1.342 (film), 1.355 (rough); 5 in 100 at 1.383 on both; the grids' greatest red 1.35 is at the first clip. F204, F205 fell in part; F206, F207 stood.
+
+## B7827 5 (i), third of the three, answered on paper (the loader decodes no picture in node; the tests give it a stand-in; a picture of zeros parses the same), 12:25 PM MT Dec 14 (B7827; item 377)
+
+Paper B7827_5_1_2_1 at 75a72d424 (reads and forecasts c10869529; trial's tool c6733bd17; sum b7827_loader_trial.reads.json). The tests set createImageBitmap to a 1 by 1 stand-in; three 0.185.0's GLTFLoader takes ImageBitmapLoader and hands it the blob; no px are made. The page's film head, the scratch film head and the page's head with its pictures' bytes zeroed in memory all parse alike (6 meshes, 4 calls). B7816_3_4_1's sentence on a broken picture failing 19 parses is wrong for the picture's content; its bracket OWED. F208 to F212 stood.
