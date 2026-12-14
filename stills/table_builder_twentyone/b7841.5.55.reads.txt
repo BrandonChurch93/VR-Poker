@@ -49,3 +49,8 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841ax.py
     OLD's.
  x5 in the other pots the top's pair-ticks are
     within 15 in 100 of OLD's.
+
+THE TOOL RUN 3:45:31 PM MT, exit 0, 96 lines; written
+ 3:46:02 PM MT. NONE FELL: x1 (16 of 23), x2 (14.4 times),
+ x3 (0; 77.7 in 100), x4 (1.7 in 100), x5 (4.5 in
+ 100) STOOD.

@@ -1,0 +1,90 @@
+MY OWN DEFAULT, ENTRY 55: A SECOND SEED (1987) BY PRINTS IN
+HAND. ON IT 16 OF 23 POTS ARE DRAWN LEAVING ON ONE TICK ON
+THE TOP AND ON SEVERAL ON OLD; IN THEM THE PAIR-TICKS ARE
+61,726 (the top) | 4,288 (OLD) | 4,363 (N). The table's
+second builder. Written 3:46:02 PM MT, Monday December
+14. By sum on three prints in hand; no start; no
+removal; nothing typed in any file of record. The
+looks, the rule, the tool and the forecasts were
+pushed first (e689c142, e7758596: b7841.5.55.reads.
+txt and b7841ax.py.txt).
+BESIDE EVERY NUMBER: my probe gives a piece no
+further row after 8 still counts (OLD's and N's by
+its earlier rule; by which rule the top's print of
+this seed stopped a piece is NOT READ here); cast by
+my probes' prints; NOT CAST by the first table.
+Headset: UNKNOWN. OLD and N are my scratch trees;
+nothing is offered.
+
+THE PRINTS (in hand since B7611, B7622 and B7705)
+ TOP /home/user/prints/b7705.potcast.07307998.s1987.
+     ticks.txt (27,588 lines, 17 fields a row)
+ OLD b7611.potcast.cea4e0a2.s1987.ticks.txt (27,517;
+     12)
+ N   b7622.potcast.5a950737.s1987.ticks.txt (27,580;
+     12)
+ Each names the same 23 pots, 8,369 to 121,438; nine
+ are marked "[alone]", fourteen "[hand]", the same
+ on the three.
+
+MEASURED: python3 /tmp/b7841ax.py > /home/user/prints/
+ b7841ax.raw.txt, run once 3:45:31 PM MT, exit 0, 96
+ lines, sha256 371f81a78a548957db7cdcceb0b3bc21b29090
+ 2c3d5cf4e04c9a3f9d25f3a21c (the raw is not pushed).
+ ONE = the pots where the top's drawn leaves on one
+ tick and OLD's on more than one: 16 of the 23
+ (12,733; 30,350; 32,878; 40,540; 51,583; 57,140;
+ 62,750; 67,983; 73,248; 79,895; 85,759; 94,698;
+ 99,002; 108,358; 112,414; 121,438). All nine marked
+ "[alone]" are in it, and seven marked "[hand]".
+
+ PAIR-TICKS BY THE DRAWN PLACE | with a piece AHEAD |
+ with both AHEAD
+              TOP                 OLD          N
+  ONE (16)   61,726|47,952|24,526  4,288|0|0   4,363|0|0
+  OTHER (7)   3,312|    35|     0  3,170|35|0  3,429|35|0
+  ALL (23)   65,038|47,987|24,526  7,458|35|0  7,792|35|0
+ The largest pots of ONE (TOP | OLD pair-ticks):
+  62,750 (36 pieces)  17,215 | 852
+  40,540 (34 pieces)  15,415 | 943
+  51,583 (24 pieces)   6,507 | 407
+ In every pot of ONE the top's drawn leaves on tick
+ 2, 3, 4 or 5 after the pot's; OLD's and N's leave
+ on as many ticks as the pot has pieces, or one
+ fewer, the last 14 to 107 after.
+ In the other seven pots the drawn's leaving has
+ the same least, most and count of ticks on the
+ three trees.
+
+BESIDE SEED 2 (entries 44 and 53; the six pots there)
+                        seed 2 (6 of 12)  1987 (16 of 23)
+  TOP pair-ticks            23,196           61,726
+  OLD pair-ticks             1,476            4,288
+  the top's for one of
+   OLD's                     15.7             14.4
+  of the top's, with a
+   piece AHEAD, in 100       77.7             77.7
+  OLD's with a piece AHEAD       0                0
+ (python3 -c "print(61726/4288, 47952/61726, 23196/
+ 1476, 18015/23196)")
+
+WHAT STANDS FROM THIS
+ a. What entries 39 to 53 found on seed 2 is found
+    on a second seed by prints already in hand: on
+    the top a pot's pieces are drawn leaving on one
+    tick in 16 of 23 pots, and there the pair-ticks
+    are 14.4 times OLD's.
+ b. The mark "[alone]" does not tell the pots apart:
+    seven pots of ONE are marked "[hand]".
+ c. N stays within 1.7 in 100 of OLD in ONE (4,363
+    for 4,288).
+
+FORECASTS
+ None fell (v1 to v3, x1 to x5).
+
+WHAT THIS PAPER DOES NOT TELL
+ The cut by nth alone on this seed (no print of
+ 1679c4e3 on seed 1987 is in hand). AHEAD, EARLY and
+ NEITHER apart on this seed. What is seen from a
+ seat. Any bar. FOUND, NOT MENDED; nothing chosen,
+ offered or laid; A, N, C and OLD stay scratch.
