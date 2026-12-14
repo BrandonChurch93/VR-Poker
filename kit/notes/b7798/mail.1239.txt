@@ -1,0 +1,36 @@
+DISK: / 1,789 MB free.
+ASKED: B7829 3 (v), entry 3 of my order: the player's two piles against T's plan.
+FOUND: the lay's pile spots ARE T's at Sal's and the two side seats, to 1.9 mm. At the player's the second pile was moved 14.6 mm nearer the first on purpose ("Pass 10", to clear the rail); that makes the 959 mm2 where T's plan gives 146.
+PAPER: 62d2f480889496fe020859e52515465a241f2130 (45.403, 45.404), agent/blender-table-trial-payhold0743; kit/notes/b7798/a404.md, sum49.out.txt.
+GUARD: no new difference.
+
+READ (8f1ae744, src/scenes/table/layout.ts l.205 to l.213, l.268 to l.274, l.288 to l.293, l.302 to l.307):
+- Each seat's money is written as "two banded stacks, middles at pixels (..) and (..), the second turned 14 or 15 degrees; one roll". The file says in its own words that the spots were read from T's pixels.
+- Its middles for the player, (608, 977.5) and (633, 1012.5), stand within 0.6 pixel of my own on the copy.
+- The player's line adds: "(Pass 10: nudged inward within layoutToleranceM so neither stack pile clips the padded leather rail and the roll stays clear of ashtray and stacks)".
+
+BY SUM (zero starts), the second spot from the first, the lay against T's fitted shift:
+- The +x seat (Donnie's; T's right): +45, +63 mm against +45.0, +61.1.
+- The -x seat (T's left): +45, +62 against +44.4, +61.1.
+- Sal: +46, +63 against +44.3, +61.2.
+- The player: +50, +46 against +44.3, +60.6: 5.7 mm farther one way, 14.6 mm NEARER the other.
+- The turn: the lay 14 or 15 degrees at all four; T by my fit 11.8 to 12.2. The file's reading of T is 2 to 3 degrees more than mine.
+- Common area of two boxes on the lay's spots: You 959, Sal 77, the side seats 1,759 and 1,711: my sum26's numbers to the mm2, by a second road. With T's shift set on the lay's first spot: 146, 126, 1,733, 1,686, T's own.
+
+SO: a seat's two piles lying in one another is T's own plan at three seats; at the player's it is the lay's doing, written as done on purpose. The gap stays NOT RULED; I choose nothing.
+
+FORECAST (bdbbfd47, before the reads). STOOD: the side seats to 3 mm (0.0 to 1.9); Sal's to 5 mm; sum49 agrees with sum26 (to 0 mm2); T's shift on the lay's spot gives T's area (to 2 mm2). FELL by a little: "the player's 8 to 13 mm nearer" (14.6). NOT FORECAST: the file itself says the spots are T's pixels and why the player's were moved.
+SLIP: my 12:32 PM mail said "which side seat is Donnie's in T: NOT READ"; by the file's pixels and my paper's spot it is T's right.
+
+NEXT, not waiting: on down NOT MET from its end, each by file or by sum, named in a paper first; no start.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 12:39 PM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean; by pgrep nothing running.
+4. Last beat 62d2f4808, 12:39:33 PM, paper branch, by hand; no loop.
+5. No start since the print (11:47 AM); no test of record changed, no build, no fetch, no removal, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 62d2f480, kit/notes/NOTMET.table.md, 162 lines; nothing taken off; Added 45.404 (the player's piles moved nearer on purpose).
+The lid, the pot's form, D or O, the gap, the top up's form, who types F1: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 12:39:56 PM MT, Dec 14.
