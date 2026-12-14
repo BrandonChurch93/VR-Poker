@@ -300,3 +300,34 @@ FALLEN, written before any further read or run:
     each of them (827.00). For stack.Sal.9 STOOD (at rest,
     no height laid ahead, ticks 52,496 to 52,503).
  t1, t4, t5 STOOD.
+
+NINTH OF MY ORDER, named 12:42:58 PM MT: THE OTHER TWO PIECES OF
+b66f7bfc, AND WHAT ELSE CHANGES ON THE TWO TICKS
+ (B7834 is in hand: this and what follows go into the
+ roll-up, no mail a paper.)
+ THE TOOL: /tmp/b7824u.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7824u.py.txt before it is run. It
+ reads my two prints and writes nothing but its own print.
+ (1) stack.Sal.13 of the pot at 52,447 and stack.Donnie.18
+ of the pot at 62,095, in runs as the eighth sum (40 runs a
+ piece at most). (2) In the pot at 62,095 on ticks 62,155
+ to 62,158, and in the pot at 52,447 on ticks 52,501 to
+ 52,505: every piece whose column 7, height (by over 0.5
+ mm) or height laid ahead in OLD changes there (14 pieces
+ a pot at most), each tick as: tick, height, column 7,
+ height laid ahead.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824u.py > b7824u.raw.txt
+ FORECAST
+ u1 stack.Donnie.18 of 62,095: on its end tick 62,135 N
+    prints 827.00 and OLD holds 821.00 as the height laid
+    ahead; on a later path row the height laid ahead is
+    827.00.
+ u2 stack.Sal.13 of 52,447: off its last height on rows at
+    rest, as stack.Sal.9 is.
+ u3 in the pot at 62,095 on ticks 62,155 to 62,158: 2 to 6
+    pieces change, stack.Vince.4 among them, and at least
+    one other has its end tick on 62,156 or 62,157.
+ u4 in the pot at 52,447 on ticks 52,501 to 52,505: 2 to 6
+    pieces change, stack.Sal.9 among them.
+ u5 EXIT 0 inside 60 s.

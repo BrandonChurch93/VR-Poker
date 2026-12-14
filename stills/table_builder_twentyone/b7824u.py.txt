@@ -1,0 +1,55 @@
+# B7824 3 (iv), ninth of my order: by sum on my own two prints, no start. (1) The other two pieces of b66f7bfc whose
+# steps rule R leaves (stack.Sal.13 of the pot at 52,447, stack.Donnie.18 of the pot at 62,095), in runs as b7824t.
+# (2) What else changes in the pot at 62,095 between ticks 62,155 and 62,158, and in the pot at 52,447 between ticks
+# 52,501 and 52,505: every piece whose column 7, height (by over 0.5 mm) or height laid ahead in OLD changes there.
+from collections import defaultdict
+P='/home/user/prints/'
+OLD=P+'b7640.potcast.cea4e0a2.s2.ticks.txt'; N=P+'b7599.p3.potcast.5a950737.s2.ticks.txt'
+E=0.005
+def load(F):
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        a=None
+        if len(c)>16 and c[6]=='path':
+            try: a=float(c[16])
+            except ValueError: a=None
+        cur[c[1]][int(c[0])]=[d,c[6],a]
+    return pots,order
+po,oo=load(OLD); pn,on=load(N)
+def ld(r):
+    ts=sorted(r); fin=r[ts[-1]][0]
+    return ts,next(t for t in ts if abs(r[t][0][0]-fin[0])<E and abs(r[t][0][2]-fin[2])<E)
+def pot(p): return next(n for n in on if p in n.replace(',',''))
+for p,i in (('52447','stack.Sal.13'),('62095','stack.Donnie.18')):
+    name=pot(p); r=pn[name][i]; ts,Ld=ld(r); ro=po.get(name,{}).get(i,{})
+    print('%s of %s: end tick %d on N; last tick printed %d; last height %.2f; in OLD rows %d'%(i,p,Ld,ts[-1],r[ts[-1]][0][1],len(ro)))
+    run=None; t0=None; prev=None; lines=0
+    for t in list(range(Ld-2,ts[-1]+1))+[None]:
+        if t is not None and t not in r: continue
+        if t is None: cur=None
+        else:
+            o=ro.get(t); cur=(round(r[t][0][1],2),r[t][1] or '-',('%.2f'%o[2]) if o and o[2] is not None else '-',('%.2f'%o[0][1]) if o else '-')
+        if cur!=run:
+            if run is not None and lines<40: print('   ticks %d to %d: N %.2f, %s; laid ahead in OLD %s; OLD drawn %s'%(t0,prev,run[0],run[1],run[2],run[3])); lines+=1
+            run=cur; t0=t
+        prev=t
+for p,a,b in (('62095',62155,62158),('52447',52501,52505)):
+    name=pot(p); n=0
+    print('the pot at %s, ticks %d to %d: pieces with a change of column 7, of height by over 0.5 mm, or of the height laid ahead in OLD:'%(p,a,b))
+    for i in sorted(pn[name]):
+        r=pn[name][i]; ro=po.get(name,{}).get(i,{}); ts,Ld=ld(r)
+        v=[]
+        for t in range(a,b+1):
+            if t in r:
+                o=ro.get(t); v.append((t,round(r[t][0][1],2),r[t][1] or '-',('%.2f'%o[2]) if o and o[2] is not None else '-'))
+        if len(v)<2: continue
+        if any(abs(v[k][1]-v[k-1][1])>0.5 or v[k][2]!=v[k-1][2] or v[k][3]!=v[k-1][3] for k in range(1,len(v))):
+            n+=1
+            if n<=14: print('   %s (end tick %d): %s'%(i,Ld,'; '.join('%d %.2f %s %s'%x for x in v)))
+    print('   pieces so: %d of %d'%(n,len(pn[name])))
