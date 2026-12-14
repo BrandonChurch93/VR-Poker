@@ -101,3 +101,21 @@ NAMED BEFORE IT IS MADE: one read of my own print, the
     wrote it.
  c2 the two are drawn at one height on 27 ticks,
     52,466 to 52,492 (5f4c66e3).
+
+THE CHECK MADE 2:32:51 PM MT (72 rows, to b7841i.pair.
+ txt on my disk, NOT pushed). Written 2:33:21 PM MT.
+FALLEN, written before anything further:
+ c1 FELL: all eight numbers are as I wrote them. The
+    drawn height of both is 809.00 to 52,480, 827.00
+    from 52,481, 833.00 from 52,484, 839.00 from
+    52,490. The thing's height of stack.Donnie.0 is
+    827.00 from 52,482, 833.00 from 52,485, 839.00
+    from 52,491; of stack.Sal.9 827.00 from 52,481,
+    833.00 from 52,485, 839.00 from 52,490.
+ c2 STOOD: one drawn height on 52,466 to 52,492, 27
+    ticks; on 52,493 stack.Sal.9 is drawn at 845.00.
+ The miss stands as a miss (no command beside them
+ when written); no number mailed changes. MEASURED:
+ awk -F'\t' '($2=="stack.Donnie.0"||$2=="stack.Sal.
+ 9") && $1>=52460 && $1<=52495 {print $1"\t"$2"\t"
+ $4"\t"$5}' on the top's tenth print.

@@ -1,0 +1,85 @@
+MY OWN LIST, ENTRY 17: ON HOW MANY TICKS, AND FOR HOW
+MANY PAIR-TICKS, TWO PIECES OF A POT ARE IN ONE ANOTHER
+BY THE DRAWN PLACE AND BY THE THING'S PLACE. The
+table's second builder. Written 2:33:21 PM MT, Monday
+December 14. By sum on prints in hand; no start;
+nothing typed in any file of record. One seed (2).
+The rule, the tool and the forecast were pushed first
+(427ba711: b7841.5.17.reads.txt and b7841i.py.txt).
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; every
+number here is cast by my probes' prints and NOT CAST
+by the first table. Headset: UNKNOWN.
+
+THE RULE: on each tick of a pot's window (the pot's
+ first row's tick to its last row's tick in the print)
+ every two pieces of that pot are IN ONE ANOTHER when
+ their middles are under 63 mm apart flat and under
+ 5.995 mm apart in height. A piece's place between or
+ after its rows is its last row's before the tick;
+ before its first row it is not counted. Pieces of two
+ pots are not set against each other.
+
+MEASURED: python3 /tmp/b7841i.py > /home/user/prints/
+ b7841i.raw.txt, run once 2:32:16 PM MT, exit 0, 24
+ lines, sha256 0231ba505c8860bb9319e7511d74813d480bb4
+ 94dd4cf7c6f019f65381d7dca8 (the raw is not pushed).
+
+1. THE SUMS: TOP 07307998 | OLD cea4e0a2 | N 5a950737
+   ticks in the 12 windows        1,059 |  1,059 | 1,059
+   BY THE DRAWN PLACE
+    ticks with two so               852 |    772 |   772
+    pair-ticks                   25,832 |  3,850 | 4,239
+    pairs so on some tick         1,118 |    585 |   637
+    the most pairs on one tick      338 |     64 |   102
+   BY THE THING'S PLACE
+    ticks with two so               842 |    842 |   842
+    pair-ticks                    4,573 |  4,573 | 4,573
+    pairs so on some tick           526 |    526 |   526
+    the most pairs on one tick       19 |     19 |    19
+   pair-ticks so by BOTH on one
+    tick                          3,403 |  2,043 | 2,076
+
+2. THE DRAWN PAIR-TICKS BY POT: TOP | OLD | N
+    8,548        26 |    26 |    26
+   15,661    15,193 |   674 |   682
+   22,653     1,623 |   120 |   112
+   28,736       356 |   292 |   319
+   33,632       392 |   392 |   392
+   39,446     2,589 |   214 |   219
+   43,848       266 |   270 |   336
+   48,545     1,846 |   194 |   202
+   52,447       901 |   148 |   148
+   57,687       964 |   762 | 1,045
+   62,095     1,044 |   126 |   126
+   69,812       632 |   632 |   632
+   The pot at 15,661 holds 15,193 of the top's 25,832.
+   N is above the top on two pots (43,848; 57,687) and
+   OLD on one (43,848).
+
+3. THE TOP'S ELEVENTH PRINT (B7883, b51f25ee) on the
+   tenth's windows, tenth | eleventh:
+   drawn: ticks 852 | 844; pair-ticks 25,832 | 25,823;
+   pairs 1,118 | 1,118; the most 338 | 338.
+   thing: ticks 842 | 834; pair-ticks 4,573 | 4,565;
+   pairs 526 | 527; the most 19 | 19. Both 3,403 |
+   3,394. By pot the drawn differs on two: 48,545
+   (1,846 | 1,848) and 52,447 (901 | 890).
+
+FORECASTS: none of t1 to t5 fell. c1 FELL (a check of
+ eight numbers of my own: all were as written); c2
+ stood. Earlier here: f1 fell.
+A MISS OF MINE, in the reads file beside this: eight
+ numbers in f9d5dee0 part 3 and its correction were
+ written with no command beside them; the check since
+ finds them as written; no number mailed changes.
+
+WHAT THIS PAPER DOES NOT TELL
+ By the thing's place two pieces are in one another on
+ 4,573 pair-ticks on all three trees: what that is
+ (pieces passing, or my rule's height against a way
+ that lifts) is NOT READ. Whether a pair in one another
+ is seen from any seat. Pieces of two pots, or a pot
+ piece against a piece at rest. Any bar. More than one
+ seed. FOUND, NOT MENDED; nothing chosen, offered or
+ laid.
