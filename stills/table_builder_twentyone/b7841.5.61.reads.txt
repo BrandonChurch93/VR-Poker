@@ -1,0 +1,22 @@
+MY OWN DEFAULT, ENTRY 61 (set down here; a sum on
+prints in hand, forecast first, said in my next
+mail): ENTRY 60's RULE ON MY SCRATCH A (the cut by
+nth alone) AND ON N, seed 2: how many of their
+pair-ticks hold a piece drawn under way. The
+table's second builder. Written 3:55:30 PM MT, Monday
+December 14. No start; no removal; nothing typed in
+any file of record.
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841bc.py
+ (pushed with this line as b7841bc.py.txt; tool bb
+ whole, the files alone changed; parsed, "parse ok";
+ a parse is not a start). ONE run: python3 /tmp/
+ b7841bc.py > /home/user/prints/b7841bc.raw.txt,
+ then the raw whole, at most 10 lines, each cut at
+ 260. Nothing beside it.
+ FORECAST
+ g1 the top's and OLD's lines are entry 60's.
+ g2 on A, in the six pots: pair-ticks 3,649; both
+    BEFORE 551, as on OLD; both AFTER 12; a piece
+    UNDER WAY 3,086.
+ g3 on N, in the six pots: pair-ticks 1,489; both
+    BEFORE 551; a piece UNDER WAY 920 to 930.
