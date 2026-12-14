@@ -160,3 +160,44 @@ a print of another start of the kind B7817 4 was summed on:
     lines that open a file of /home/user/prints (grep -n
     prints/), the lines themselves cut at 200, the first 12
     of each.
+ROUND 6 AS MADE (12:20:06 PM MT): s 4 names, all of B7787's
+ one start, seed 2 on 07307998; t one line (/tmp/b7807.py
+ l.3 opens that start's print). I hold no print of another
+ start of that kind.
+
+ROUND 7, named 12:21:25 PM MT before it is made:
+ u. My own paper b7824.3ii.paper.txt: its lines holding
+    "written" and "STATE at" (grep -n), for the clock it
+    carries; I typed that time in a mail without reading it.
+
+THE TOOL FOR (iv): /tmp/b7824k.py, parsed (ast.parse, exit
+ 0), pushed beside this as b7824k.py.txt before it is run.
+ The same two prints (OLD, N); it writes nothing but its
+ own print. MY ORDER for (iv): the two newest FOUND of paper
+ 9f5d3b95 first.
+ WHAT IT ASKS: the prints hold for each row the world's
+ place and the drawn place. (1) At the last tick: pieces
+ whose drawn place is not the world's; the pairs under 6 mm
+ apart in height by flat distance, in the WORLD's places.
+ (2) The pairs of two pieces both on their way (way taken
+ from the drawn places as before), counted in the drawn
+ places, in the world's places, and in both on one tick; of
+ those in the drawn places, how many have both held by one
+ holder, both on the table, or middles under 25 mm apart.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824k.py > b7824k.raw.txt
+ FORECAST
+ k1 at the last tick no piece's drawn place differs from
+    the world's, on both files.
+ k2 the one pair at rest stands in the WORLD's places too:
+    stack.Donnie.0 and stack.Sal.9 of the pot at 52,447,
+    6.48 mm apart flat, both at 839.00; and it is the only
+    pair under 63 mm flat in the world.
+ k3 pairs both on their way in the drawn places: OLD 393, N
+    443 (as b7824i printed). In the world's places: fewer
+    than in the drawn, and over 0.
+ k4 of those in the drawn places, more than half have both
+    held by one holder on a counted tick.
+ k5 fewer than half have their middles under 25 mm apart
+    flat on a counted tick.
+ k6 EXIT 0 inside 60 s.
