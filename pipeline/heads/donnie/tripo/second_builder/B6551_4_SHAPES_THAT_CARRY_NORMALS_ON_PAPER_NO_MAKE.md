@@ -21315,3 +21315,52 @@ light gives the rest of the jaw's direct light (0.0846 of
 not seen. Touches the measure's sums; no line and no setting
 proposed. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7876 6, own list: the census; the trial of the whole sum on stills it had not seen, written 2:31 PM MT Dec 14: item 398
+Item 398 (B7876 6, own list): A CENSUS OF THE STILLS KEPT
+(122) FINDS A THIRD SETTING DRAWN SINCE DEC 12; THE TRIAL, BY
+FILE, NO START: ON THREE DRAWN STILLS IT HAD NOT SEEN THE
+WHOLE SUM, NO NUMBER FITTED, GIVES THE MEASURE'S FOUR TO
+0.0018, 0.0008, 0.0003 IN FILM AT REST. Census: rule, tool
+b7876.census.py, F302 to F304 at a43706559; paper B7876_6_2_1_
+THE_CENSUS_HOME_122_STILLS_NO_LAUGH_OR_ROUGH_STILL_WITH_THE_BO
+UNCE_OR_FILL_AT_0_ONE_MORE_HEAD_BY_PAINT_AND_THREE_GRADE_SETTI
+NGS_ARE_KEPT_AT_REST_IN_FILM_SO_A_TRIAL_NEEDS_NO_START.md with
+b7876_census.txt at f0017d048. Trial: rule, tool
+b7876.trial.py, F305 to F309 at 27b122025; paper B7876_6_3_1_T
+HE_TRIAL_HOME_ON_THREE_DRAWN_STILLS_IT_HAD_NOT_SEEN_THE_WHOLE_
+SUM_WITH_NO_FITTED_NUMBER_GIVES_THE_MEASURES_FOUR_TO_0_0018_0_
+0008_0_0003_IN_FILM_AT_REST_THE_GRADES_MASK_DOES_NOT_EXPLAIN_B
+7764S_0_0023.md with six jsons at 3500ca7db.
+MISSES, first: 'none is kept' typed three times today before
+an ls (B7869_4_2_1; items 396, 397; B7876_6_1_1, bracketed in
+place); F303 FELL (one more head by paint is kept, not three);
+F305 FELL and with it my guess that the grade's mask is
+B7764's part-one miss of 0.0023 (the mask is 1.0 before and
+after the paint on every box of every run; the 0.0023 stays
+NOT explained); not wholly blind (C and K read on Dec 12 by
+other measures); the sum's shape was chosen on MF; K is not a
+clean setting (the switch drops the roughness floor too);
+/dev/shm/s1/v's seven pngs NOT READ.
+FOUND: kept in film at rest besides A: b7308's C (b7291's
+scratch head fbb5e51c: the cheeks' green and blue raised by
+1.19), b7412's and b7423's X (the grade's red times 0.8,
+0.67), b7372's K (the grade off), and some forty stills with
+one light changed; no laugh still and no rough still has the
+bounce or the fill at 0 (F302, F304 STOOD). The whole sum (the
+paint under each px; the grade's mask; the lip knee; the
+felt's gate with its floor READ as the bounce and the fill)
+less as drawn, the measure's four: C -0.0018, 0.0006, 0, 0
+(plain -0.0038, 0.0026); X8 0.0000, -0.0001, 0.0008, 0.0000
+(plain largest 0.0099, knee only 0.0046); X67 0.0001, -0.0002,
+0.0003, 0.0003 (plain 0.0136, knee only 0.0077); MF (seen)
+largest 0.0007; K -0.0204, 0.0080, -0.0065, 0.0045 (plain
+0.0605). Boxes over the twin's, lightness in levels, sum less
+drawn: 0.0003 to 0.0009 on C, X8, X67. F306 to F309 STOOD. One
+thing stays: on the cheek the drawn is redder than summed by
+0.0004 to 0.0019 of red over green, most where the paint's
+green and blue are raised (KF 0.0018, C 0.0014): not
+explained. Film at rest only; rough's floor is a fit; laughing
+not read. Touches the measure's sums; no line, no setting
+proposed, nothing painted toward one. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
