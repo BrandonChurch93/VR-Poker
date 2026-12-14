@@ -1,0 +1,4 @@
+FORECAST.B7940.238 (men_builder, 4:15 PM MT, Dec 14). By B7875 8, two small reads, pushed before them. No start, nothing written but my paper, nothing set.
+(z1) WHETHER THE HOOK IS ON IN THIS CLONE: git config --get core.hooksPath (a read of this clone's setting; it sets nothing). This lifts the word of FORECAST.B7940.232 that I do not read git's config; .git/hooks stays not read.
+(z2) vercel.json at 07307998 by git show: its line count and whole text if under 40 lines, else its lines that hold build, Command, install, output, ignore (cap 20, 200 letters): whether the host builds the page by a road other than tools/build.mjs.
+FORECASTS: CZ1 core.hooksPath reads tools/hooks (5 in 10). CZ2 vercel.json names npm run build or no build at all (7 in 10).

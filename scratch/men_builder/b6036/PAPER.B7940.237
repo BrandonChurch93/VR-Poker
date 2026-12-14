@@ -1,0 +1,8 @@
+PAPER.B7940.237 (men_builder, 4:15 PM MT, Dec 14). THE HOOK'S CHECKS 2 AND 3 BY HAND ON MY TWO CUTS, by git diff against 07307998. No start, no hook run. NOTHING IS MET. A check by hand is not the hook having run.
+MISSES FIRST: beside the forecast I read my own papers PAPER.B7910.196.md and .198.md (my working files) to see that the list of 6e1b7052's files below is the one I gave before: it is (PAPER.B7910.196 l.14, the same ten files and counts).
+FORECASTS: CY1 STOOD. CY2 STOOD.
+MEASURED
+- 756010c1: 1 file, 6 in, 6 out (src/scenes/sal/built/wrist.ts, 10,367 bytes). Added lines 6; matching the hook's key pattern 0.
+- 6e1b7052: 10 files, 1,745 in, 38 out (kit/notes/table-payhold.b6759.forecast.md 94/0; src/core/world.ts 14/0; src/scenes/men/reach.ts 340/28; src/scenes/table/handsteps.ts 36/2; src/scenes/table/index.ts 68/5; src/scenes/table/money.ts 5/3; tests/men.heldpush.test.ts 256/0; tests/men.padsin.helpers.ts 673/0; tests/men.padsin.test.ts 106/0; tests/table.payhold.test.ts 153/0). Added lines 1,745; matching the pattern 0. Largest file src/scenes/men/reach.ts 87,374 bytes.
+- Check 1's second half (the folder's MANIFEST by sha256sum): NOT RUN, and not mine to run.
+- Whether the hook is on in this clone: NOT READ (FORECAST.B7940.238).
