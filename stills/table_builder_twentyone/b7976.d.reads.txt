@@ -1,0 +1,21 @@
+MY DEFAULT AFTER B7976 3: DOES THE JOINED TOP HOLD
+THE SAME LINES AS OLD'S READER AND ITS ASKER? The
+table's second builder. Written 4:56:13 PM MT, Monday
+December 14. git diff, git grep and git show alone,
+on 07307998 and cea4e0a2, two files under
+src/scenes/table: onmove.ts and handsteps.ts. No
+start, no checkout, nothing typed in a file of
+record. No file of the men's or the hands'.
+TWO LOOKS, NAMED BEFORE THEY ARE MADE
+ f1 git diff --numstat cea4e0a2 07307998 --
+    src/scenes/table/onmove.ts
+    src/scenes/table/handsteps.ts
+ f2 git grep -n -E 'placeOnMove = |const onMoveOf =
+    |worldDone|landingTickOf = ' 07307998 --
+    src/scenes/table/onmove.ts
+    src/scenes/table/handsteps.ts | cut -d: -f2,3 |
+    tr '\n' ' '
+ FORECAST
+ f3 both files differ between the two trees.
+ f4 the top's onmove.ts holds worldDone on two
+    lines, one after the other.
