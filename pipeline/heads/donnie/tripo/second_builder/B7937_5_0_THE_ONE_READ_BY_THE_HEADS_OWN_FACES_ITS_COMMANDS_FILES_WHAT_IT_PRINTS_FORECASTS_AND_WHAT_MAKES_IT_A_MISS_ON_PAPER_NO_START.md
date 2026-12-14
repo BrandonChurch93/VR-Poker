@@ -297,4 +297,81 @@ b7937_read.reads.json. Still NOT TRIALLED: b7937_start.sh and
 the make's write of a head file (the DRY make wrote none).
 No start. /dev/shm/s1/b7937 does not exist.
 
+## [Home, 4:23 PM MT: THE ONE START (granted by B7948 3) AND THE READ]
+
+The title's "NO START" was true when written; B7948 (4:19 PM)
+granted ONE start, this one; it is SPENT.
+THE MAKE (4:20 PM, 0.7 s; b7937_make.reads.json, 103a0013d):
+rough only; cheek 4,223 texels, jaw 3,270, under 3,526;
+decoded back 0.4994, 0.5004, 0.4999; texels outside moved 0;
+teeth 0 of 308: C7 CLEAN. The scratch head Z:
+/dev/shm/s1/b7937/donnie-head.rough.scratch.glb, 3,957,020
+bytes, sum 023332a1, NOT placed.
+THE GATES at the begin: 15 sums OK; pgrep 0; memory 4,864 MB;
+/ 1,880 MB.
+THE START ZRL (4:20:34 PM): exit 0; 29 s by the script (27.9
+by the tool); least memory 3,214 MB (the tool: 3,215); least /
+1,878 MB; not cut. The forecast STOOD (24 to 33 s; 3,200 to
+3,400 MB; / 1,874 or over). The page named tick 3671, line
+F1.34, laugh; the head answered was Z (3,957,020 bytes,
+023332a1); the light's file served as MRL's was (the same
+sums before and after). THE STILL:
+/dev/shm/s1/b7937/ZRL.ZRL.rough.night.later.s3.t3671.png,
+2,818,493 bytes, sum 46823618. In memory, not in git.
+AFTER: 15 sums OK; the tree /tmp/w/j3 at 0743e0b4e, status 0
+lines, diff 0 bytes; pgrep 0; the four tools' sums as before
+the start (b7937.read.py at 771b16c0a, unchanged).
+THE READ (b7937_read.reads.json, 3995aff7b, as the tool wrote
+it). By the rules written before: all three boxes "clean"
+(C3 to C6); "the same frame" (C2).
+B0. 0.0 in 100 of 2,070,232 px. F391 STOOD.
+B1. Cheek 371 px, jaw 358, under 508; each ONE piece (100 in
+    100). Soft edge 47, 69, 130 px. The ratio 3 px in or
+    deeper, median (10th, 90th of 100): cheek 0.4583 (0.4464,
+    0.5071); jaw 0.5042 (0.4973, 0.5103); under 0.5155
+    (0.4518, 0.5501). F392 FELL IN TWO: the under has 508 px
+    (I said 60 to 400) and the cheek's ratio is 0.46 (I said
+    0.50 to 0.62; the share read said 0.502 to 0.508). The
+    rest of F392 stood.
+B2. The cheek against my carried box (255 px): px in both
+    over px in either 0.4292; the middles 3.2 px apart (the
+    faces' middle 1005.5, 527.7, bounds x 989 to 1021, y 519
+    to 537; the carried one's 1004.1, 530.6, x 994 to 1016, y
+    523 to 538: the carried box is the smaller and lies
+    lower). F375 FELL in its first half (I said within 1.5
+    px); "nearer to it than to the one moved 2 px" the tool
+    does NOT print: unread. F393 FELL (I said 0.80; my word
+    "covers" was loose: by sums alone 188 of the carried 255
+    px, 0.74, lie in the faces' box: under 0.80 either way).
+    The jaw against (e0)'s laid box (383 px): 0.7899; the
+    middles 0.25 px apart. F376 FELL (I said 0.85; and parts
+    one and two moved by +0.008 and -0.011, I said under
+    0.006).
+B3. BY FACES, in levels, dark px left out. Drawn M: part one
+    1.0771, part two 1.0606, part three's lightness 0.9709.
+    The twin: 1.2024, 0.8966, 0.9805. F394 STOOD for parts
+    one and two on both; part three (F377: 0.93 to 0.97)
+    reads 0.9709: at the range's end, a TIE by its rounding.
+    F375's "part one, drawn M, 1.07 to 1.08" stood.
+    Beside, on my laid boxes (readings on a laid box, B7930
+    2): drawn M 1.0687, 1.0716; the twin 1.2122, 0.8872.
+B4. The cheek box: the twin's median 137.4, drawn M's 166.7,
+    M less the twin px by px +29.6. F395 STOOD.
+B5. Inside the outlines (381, 362, 510 px) at the top: the
+    twin 0.0 in every box; drawn M 1.84 in 100 in the cheek,
+    0.0 in the jaw and the under. F396 STOOD. Beside,
+    unruled: within 3 px of the cheek's picked px (729 px) 16
+    are at the top on the twin and 76 on drawn M; none by the
+    jaw or the under.
+WHAT IT LEAVES OPEN. Why the cheek's green reads 0.46 and not
+0.50 (one channel alone was moved, where M moved three: a
+term that crosses channels, or my way back before tone,
+which is by channel; NOT read). Rest by faces (no still).
+Film (no start; under the floor). Whether the cheek's box is
+cut at its edge by the burnt field beside it (px short would
+be the only sign; 371 px against 356 at rest by my fit on
+film says not short). The eye. The headset, UNKNOWN.
+A rough reading is a rough reading. Nothing is MET by any
+figure.
+
 No bar MET. Nothing named, offered or laid.
