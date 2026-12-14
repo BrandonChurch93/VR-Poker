@@ -24,3 +24,35 @@ SEARCH AND READ, NAMED BEFORE THEY ARE MADE
     on its way will land at (pathAt or its end).
  k3 lines 216 to 253 hold the end of a path (the
     thing set down, data.path taken off).
+
+c1 AND r1 MADE 4:02:18 PM MT; written 4:02:36 PM MT.
+FALLEN, written before anything further:
+ k1 FELL: takeSince stands in SIX files under src/
+    scenes/table/: cards.ts 362; letgo.ts 2342;
+    peanut.ts 56; queries.ts 149, 223; takeoff.ts
+    68, 181, 208, 225, 240, 241; things.ts 164, 169,
+    532, 1504 (15 lines).
+ k3 FELL: lines 215 to 228 are the slide's part and
+    the end of the same rule (it gives the place,
+    with done true at line 227); 230 to 253 are the
+    way home of a thing the player lets go. No line
+    there takes data.path off.
+ STOOD: k2 (line 202: pile = the lesser of pileAt(
+    list, t, to[0], to[1]) and 1; 203: topY = the
+    ground's rest height at the place + pile; the
+    line above, 201: "The pile is read from the
+    world each tick.").
+READS MORE, NAMED BEFORE THEY ARE MADE (the top;
+ git show | awk by line; each cut at 200)
+ r2 src/scenes/table/takeoff.ts lines 60 to 70 and
+    176 to 244.
+ r3 src/scenes/table/things.ts lines 160 to 168,
+    528 to 534 and 1500 to 1508.
+ r4 src/scenes/table/cards.ts lines 358 to 364.
+ FORECAST
+ k4 takeoff.ts sets takeSince on a thing a taker
+    (Sal's hand) has touched and not yet lifted, and
+    not on a piece a seat pushes to the pot.
+ k5 things.ts 164 is in the head of standsYet.
+ k6 cards.ts 362 takes takeSince off or reads it;
+    it does not set it.
