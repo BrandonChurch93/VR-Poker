@@ -1,0 +1,15 @@
+bad9bef0 as typed: the test's fifteen, three men on one count; places [0, 1, 2, 4, 6, 9, 14, 27, 44, 15, 28, 36, 23, 48, 49]
+  as the lines stand: way-in-lain pairs  26, piece-counts  30 (in the flight 0, in the slide 30), deepest 6.0 mm; both on their way 88; at rest in one another  7; levels 6; last lands on count 42; greatest step in height 23.5 mm
+  slide line        : way-in-lain pairs  20, piece-counts  27 (in the flight 0, in the slide 27), deepest 6.0 mm; both on their way 88; at rest in one another  7; levels 6; last lands on count 42; greatest step in height 23.5 mm
+  both lines        : way-in-lain pairs  20, piece-counts  27 (in the flight 0, in the slide 27), deepest 6.0 mm; both on their way 88; at rest in one another  7; levels 6; last lands on count 42; greatest step in height 23.5 mm
+  by outline        : way-in-lain pairs   6, piece-counts   6 (in the flight 0, in the slide 6), deepest 6.0 mm; both on their way 88; at rest in one another  7; levels 6; last lands on count 42; greatest step in height 23.5 mm
+8f1ae744 (FORM A at 400): the test's fifteen, three men on one count; places [0, 1, 2, 4, 6, 31, 43, 7, 9, 14, 47, 89, 28, 15, 18]
+  as the lines stand: way-in-lain pairs  21, piece-counts  48 (in the flight 0, in the slide 48), deepest 6.0 mm; both on their way 81; at rest in one another  0; levels 8; last lands on count 42; greatest step in height 30.0 mm
+  slide line        : way-in-lain pairs  21, piece-counts  45 (in the flight 0, in the slide 45), deepest 6.0 mm; both on their way 81; at rest in one another  0; levels 8; last lands on count 42; greatest step in height 30.0 mm
+  both lines        : way-in-lain pairs  21, piece-counts  45 (in the flight 0, in the slide 45), deepest 6.0 mm; both on their way 81; at rest in one another  0; levels 8; last lands on count 42; greatest step in height 30.0 mm
+  by outline        : way-in-lain pairs   6, piece-counts   6 (in the flight 0, in the slide 6), deepest 6.0 mm; both on their way 81; at rest in one another  0; levels 8; last lands on count 42; greatest step in height 23.9 mm
+LOWEST: the test's fifteen, three men on one count; places [0, 31, 43, 3, 39, 47, 114, 14, 182, 351, 67, 26, 41, 13, 17]
+  as the lines stand: way-in-lain pairs  19, piece-counts  33 (in the flight 0, in the slide 33), deepest 6.0 mm; both on their way 58; at rest in one another  2; levels 5; last lands on count 42; greatest step in height 23.9 mm
+  slide line        : way-in-lain pairs  19, piece-counts  33 (in the flight 0, in the slide 33), deepest 6.0 mm; both on their way 58; at rest in one another  2; levels 5; last lands on count 42; greatest step in height 23.9 mm
+  both lines        : way-in-lain pairs  19, piece-counts  33 (in the flight 0, in the slide 33), deepest 6.0 mm; both on their way 58; at rest in one another  2; levels 5; last lands on count 42; greatest step in height 23.9 mm
+  by outline        : way-in-lain pairs   8, piece-counts   8 (in the flight 0, in the slide 8), deepest 6.0 mm; both on their way 60; at rest in one another  2; levels 5; last lands on count 42; greatest step in height 23.9 mm

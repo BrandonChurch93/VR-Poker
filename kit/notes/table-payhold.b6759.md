@@ -8639,3 +8639,12 @@ FORECAST (xiii), by sum, weak, the world's way (a) alone, the test's fifteen on 
 FORECAST (xiv): O first, as my paper 45.173 said; O agrees with 11 test lines in 6 files, D parts from 6 of them with no row to show it.
 READS NAMED NOW: cards.ts l.95 to l.160 (startPath); things.ts l.440 to l.470 (pileAt) and l.1178 to l.1194 (layAt); layout.ts l.200 to l.310 (the seats' spots) and by grep "feltY|radius" its TABLE lines; money.ts by grep "PILE_SCATTER_M|POT_" (the lines found) and l.184 to l.283 as needed for the places (my copy /dev/shm/b7782/money.352.ts); config/showcase.json by grep "tickHz|slideSeconds|slide" (the lines found); kinds.ts by grep "stack:" (the line); sum11.py and sum16.py whole (mine); my paper's log by grep "45.173" and "45.170" (the entries' lines).
 Nothing named, offered or laid. No bar MET.
+
+## 45.274 (10:25:47 AM MT, Dec 14) (xiii) SUMMED on the world's way alone: kit/notes/b7798/PAGE3.md, sum18.py, sum18.out.txt, sum18.first.out.txt. By sum, weak. No start, no line typed
+8f1ae744's places, the test's fifteen: a piece on its way in a piece that lies: 19 pairs (46 piece-counts, all in the slide); two pieces both on their way: 81 of 105 pairs (25 of the 30 of one man's push). bad9bef0 as typed 12 and 88; LOWEST 12 and 58.
+FORECASTS of 45.273: 20 to 60: 19: FELL by 1 (my first print said 21; a mend of mine in the sum between, said on the page). 5 to 25 left by the one line: 19 left, STOOD; the line takes off no pair. Both on their way 0 to 6: 81: FELL by 75.
+The eight places: 1 to 5 none (they order and time); 6 needs the list as a new argument; 7 one line at onmove.ts l.170 (ways b and c: NOT SUMMED, the hold places are the men's); 8 one line at cards.ts l.224: leaves 19 of 19; a reader by outline there leaves 0 of the 19 and all 81.
+WEAK, said: the sum holds way (a) alone, which is DRAWN only where no giver stands; with the men's givers the drawn way is the hand's.
+SLIP: the sum's first print read a piece's place before what came to lie on that count was laid; mended and both prints kept. The forecast was not re-worded.
+READS NAMED NOW for (xiv): the test files tests/table.handsteps.test.ts, table.touchlate, table.touchtick, table.twonights, table.fansteps and scene.sal.handsteps by grep "hidden" (the lines found, cut to 200 characters), on 8f1ae744's tree. No test line changed.
+Nothing named, offered or laid. No bar MET.
