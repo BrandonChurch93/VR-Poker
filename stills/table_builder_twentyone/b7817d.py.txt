@@ -1,0 +1,64 @@
+# B7817 4: the card's turn spread over one, two and three counts, by sum on the print of B7787's one start. No start.
+# Family E: the whole turn made in k equal parts of the place share, one ninth a count, from share j/9 to (j+k)/9
+#   (k = 1, 2, 3; every j). Family W: the windows of B7810 3 on 72nds that leave C 0, classed by the count of ticks
+#   on which a card turns more than 0.05 degrees.
+src=open('/tmp/b7807.py').read().split("WS={n:Way(n) for n in ways}")[0]
+exec(src)
+WS={n:Way(n) for n in ways}; names=list(WS); FS=FN; T0=time.time()
+def rot(p,a,b,th):
+    k=(b-a)/np.linalg.norm(b-a); d=p-a; c=math.cos(th); sn=math.sin(th)
+    return a+d*c+np.cross(k,d)*sn+np.outer(d@k,k)*(1-c)
+def hp(t,th):
+    if th==0: return PT[t],PF[t]
+    pt=PT[t].copy(); m=PF[t]>=1; pt[m]=rot(pt[m],KB[t]['index'],KB[t]['little'],math.radians(th)); return pt,PF[t]
+def Hraw(W,tk,th): return sum(fingP(*hp(t,th),P(cards[t][i])) for t in tk for i in W.ids if cards[t].get(i))
+BEF={n:[t for t in W.ts if t<W.W[0]] for n,W in WS.items()}
+def Hw(pp,th): return [sum(fingP(*hp(t,th),pp[n][(i,t)]) for t in WS[n].W for i in WS[n].ids) for n in names]
+def least(pp,sign):
+    z=[th for th in range(60,181,5) if sum(Hw(pp,sign*th))==0]
+    if not z: return None
+    f=z[0]; g=f
+    for th in range(f-1,f-5,-1):
+        if sum(Hw(pp,sign*th))==0: g=th
+        else: break
+    return g
+def parts(W,ps): return [max(ang(ps[(i,a)],ps[(i,b)]) for i in W.ids) for a,b in zip(W.W,W.W[1:])]
+def fingers(pp):
+    m=least(pp,-1); p=least(pp,1)
+    return 'fingers: opening %s%s; closing %s%s'%(m if m else 'none to 180','' if not m else ' (H before the way %d | %d)'%tuple(Hraw(WS[n],BEF[n],-m) for n in names),p if p else 'none to 180','' if not p else ' (H before the way %d | %d)'%tuple(Hraw(WS[n],BEF[n],p) for n in names))
+print('THE SHARES OF THE PLACE BY TICK (ninths), way of %s | %s: %s | %s'%(names[0],names[1],' '.join('%d'%round(WS[names[0]].S[t]*9) for t in WS[names[0]].W),' '.join('%d'%round(WS[names[1]].S[t]*9) for t in WS[names[1]].W)))
+for lab,par in (('AS IT STANDS',{}),('THE GENTLEST WINDOW (shares 0.2500 to 0.0417)',{'d':(18/72,3/72)}),('ITS TWIN (shares 0.3611 to 0.1528)',{'d':(26/72,11/72)})):
+    for n in names:
+        ps,mx=poses(WS[n],par); pr=parts(WS[n],ps)
+        print('%s, way of %s: C %d; the turn by tick, degrees: %s; ticks with a turn over 0.05: %d'%(lab,n,cardsC(WS[n],ps),' '.join('%.1f'%x for x in pr),sum(1 for x in pr if x>0.05)))
+print('FAMILY E: the whole turn in k equal parts of the place share, from share j/9 to (j+k)/9')
+for k in (1,2,3):
+    z=0; best=None
+    for j in range(0,10-k):
+        pp={}; C=[]; tm=[]; nt=[]
+        for n in names:
+            ps,mx=poses(WS[n],{'d':((j+k)/9,j/9)}); pp[n]=ps; C.append(cardsC(WS[n],ps)); tm.append(turnmax(WS[n],ps)); nt.append(sum(1 for x in parts(WS[n],ps) if x>0.05))
+        line='   k %d, from share %d/9: C %d | %d; the most turn in a tick %.1f | %.1f; ticks with a turn %d | %d'%(k,j,C[0],C[1],tm[0],tm[1],nt[0],nt[1])
+        if sum(C)==0: z+=1; line+='; '+fingers(pp)
+        if best is None or sum(C)<best[0]: best=(sum(C),j)
+        print(line)
+    print('   k %d: sets that leave C 0 on both ways: %d of %d; the fewest C in all: %d (from share %d/9)'%(k,z,10-k,best[0],best[1]))
+print('FAMILY W: the windows on 72nds that leave C 0 on both ways, by the count of ticks on which a card turns')
+N=72; C0=[]; tried=0
+for a in range(1,N+1):
+    for b in range(0,a):
+        tried+=1; pp={}; ok=True
+        for n in names:
+            ps,mx=poses(WS[n],{'d':(a/N,b/N)})
+            if mx>60.0005 or cardsC(WS[n],ps,True): ok=False; break
+            pp[n]=ps
+        if ok:
+            k=max(sum(1 for x in parts(WS[n],pp[n]) if x>0.05) for n in names)
+            C0.append((max(turnmax(WS[n],pp[n]) for n in names),a,b,k,pp))
+print('   windows tried %d; with C 0 on both ways %d'%(tried,len(C0)))
+for k in sorted({x[3] for x in C0}):
+    L=sorted([x for x in C0 if x[3]==k],key=lambda x:(x[0],x[1],x[2]))
+    print('   turning on %d ticks: %d windows; the least of the most turn in a tick %.1f degrees'%(k,len(L),L[0][0]))
+    for tm,a,b,_,pp in L[:2]:
+        print('      %.1f (shares %.4f to %.4f): the turn by tick %s | %s; %s'%(tm,a/N,b/N,' '.join('%.1f'%x for x in parts(WS[names[0]],pp[names[0]]) if x>0.05),' '.join('%.1f'%x for x in parts(WS[names[1]],pp[names[1]]) if x>0.05),fingers(pp)))
+print('seconds %.0f'%(time.time()-T0))

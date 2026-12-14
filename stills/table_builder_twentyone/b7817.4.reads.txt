@@ -26,3 +26,55 @@ ROUND 2, named at 11:45:11 AM MT
  a. /tmp/b7807.py (138 lines), whole, by cat, its lines cut
     at 330 letters. It holds the rules of the card's turn
     that /tmp/b7810.py reads.
+
+ROUND 2 as made at 11:45:15 AM MT: a as named.
+
+HOW I TAKE B7817 4 (say if it is not what was meant)
+ In my sum of B7810 3 a card's turn follows a share of its
+ place, and the place moves one ninth of the way a count.
+ "117.4 degrees in one count" is the LARGEST part of a turn
+ that the gentlest window already lays on more than one
+ count. So I sum two families, five cards alike:
+ E. the whole turn in k EQUAL parts of the place share, from
+    share j/9 to (j+k)/9, k = 1, 2, 3, every j: the turn
+    spread evenly over one, two and three counts.
+ W. the 493 windows on 72nds that leave C 0, classed by the
+    count of ticks on which a card turns more than 0.05
+    degrees: the least of the most turn in a tick in each
+    class, and with it the least turn of the fingers.
+
+THE TOOL /tmp/b7817d.py (pushed beside this as
+b7817d.py.txt), PARSED at 11:46:42 AM MT (python3 -m py_compile),
+NOT RUN before this line is pushed
+ It reads what /tmp/b7810.py read: the print of B7787's one
+ start (b7787.fingers.seed2.07307998.out.txt and .pts.txt in
+ /home/user/prints) through /tmp/b7807.py, /tmp/b7799lib.py
+ and /tmp/b7787sum.py; the rules of C, H, the fingers' turn
+ and the 60 mm step are those of b7810.py, not changed.
+ It prints: the place shares by tick; the turn by tick as it
+ stands, on the gentlest window and on its twin; family E
+ (each k and j: C on the two ways, the most turn in a tick,
+ and where C is 0 the least opening and closing of the
+ fingers, with H before the way); family W by class, the two
+ gentlest windows of each class.
+ Run as: timeout 600 python3 /tmp/b7817d.py, its print to
+ /home/user/prints/b7817d.raw.txt. It writes no other file.
+
+FORECAST (before the run)
+ d1. The gentlest window's turn lies on 3 ticks, its largest
+     part 117.4; as it stands the most turn in a tick is
+     26.0.
+ d2. E, k = 1: at least one j leaves C 0; the most turn in
+     a tick there near 178.8 (my coarse grid of B7807).
+ d3. E, k = 2: NO j leaves C 0 on both ways. E, k = 3: NO j
+     leaves C 0. (On the grid of ninths the least with C 0
+     was 178.8; an even spread over two or three counts would
+     have been less and was not found.)
+ d4. E: where C is 0 (k = 1) the fingers need 87 or 99
+     opening, 112 closing.
+ d5. W: the 493 again; the class of 3 ticks holds the 117.4;
+     the class of 2 ticks, if there is one, has its least
+     over 117.4; no class has a least under 117.4.
+ d6. W: the fingers at each class's gentlest: 87 or 99
+     opening, 112 closing.
+ d7. EXIT 0 inside 180 s.
