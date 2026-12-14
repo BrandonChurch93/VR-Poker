@@ -1,0 +1,11 @@
+FORECAST.B7818.8 (men_builder, 11:40 AM MT, Dec 14): for B7822 (ii-b), whether the game's rules can give a man's push of five; pushed before the reads. No start. NOT TYPED.
+READS, at most 260 lines, cut at 230 letters:
+- ls src/game (names only).
+- rg -n in src/game/*.ts (no test file) for the words: stacks, STACK, ANTE, BET, RAISE, allIn, all_in, short, minRaise, limit; 90 lines at most, then the bodies around the lines that make a push's amount, 100 lines at most.
+- rg -n in src/scenes/table/onmove.ts, src/scenes/table/handsteps.ts, src/scenes/table/index.ts and src/scenes/men/reach.ts for the words: stacks, count, howMany, perStack; 40 lines at most.
+- my own words at scratch/men_builder/b6036/zz_men.b7818.test.ts.txt where the PU line is made, 15 lines; and a python sum on my own print /dev/shm/men_builder-b6106/b7272/print.b7818.txt (the PU lines by man, kind and count): a sum, named here.
+FORECAST
+- F1b. A push's count of stacks is the payment's amount in stacks, made in src/game (game.ts), not in the table's files; the table only draws what the game says.
+- F2b. The sizes are a ladder: the ante 1; a bet or call 2; a raise 4; a raise over a raise 6. The 4 pushes of 3 in my print are a man short of money or a call of what is left over an ante.
+- F3b. By the rules a five can come only where a man has five left and goes in with all of it, or calls 5 over what he has in. So: POSSIBLE by the rules but only for a short man; I forecast my print has no man short enough on those counts.
+- F4b. If the rules have no short pay (a man who cannot pay is out or tops up first), then a five is NOT POSSIBLE for a man: this is the other side and I name it so either reading is no unforecast end.
