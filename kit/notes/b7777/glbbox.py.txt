@@ -1,0 +1,14 @@
+# Reads the JSON chunk of a GLB alone: for the node(s) whose name matches, its children, and for each primitive of its
+# mesh(es) the material's name and the bounds in mm of its POSITION accessor through the node's own TRS. Writes nothing.
+import json, struct, sys, re
+pat = re.compile(sys.argv[2], re.I)
+for path in sys.argv[1].split(','):
+    f = open(path,'rb'); f.read(12); ln, typ = struct.unpack('<I4s', f.read(8)); j = json.loads(f.read(ln)); f.close()
+    print(path.split('/')[-1])
+    for i,n in enumerate(j['nodes']):
+        if not pat.search(n.get('name','')): continue
+        print('  node', i, n.get('name'), 'T', n.get('translation'), 'R', n.get('rotation'), 'S', n.get('scale'), 'children', [j['nodes'][c].get('name') for c in n.get('children', [])])
+        if 'mesh' not in n: continue
+        for k,pr in enumerate(j['meshes'][n['mesh']]['primitives']):
+            a = j['accessors'][pr['attributes']['POSITION']]; m = j['materials'][pr['material']].get('name') if 'material' in pr else None
+            print('    prim %d %-34s verts %6d  x %7.1f to %7.1f  y %7.1f to %7.1f  z %7.1f to %7.1f mm' % (k, str(m)[:34], a['count'], a['min'][0]*1000, a['max'][0]*1000, a['min'][1]*1000, a['max'][1]*1000, a['min'][2]*1000, a['max'][2]*1000))

@@ -8466,3 +8466,12 @@ Nothing named, offered or laid. No bar MET.
 The sum: kit/notes/b7777/sum15.py.txt (0a4da3a9595b6bdd7f6b74e7bffe347bf19581b35856eb141f2e5895e998c1ba), sum15.out.txt (dafb32f9679511602bc4a0970ec74fa3c720700a489d5769f6c2249be12839a0), 7 s of python, no engine. The diffs ON PAPER, NOT TYPED, NOT TYPE-CHECKED: formAB.on352.diff.txt (38 in, 0 out), formAB.on316.diff.txt (82 in, 8 out).
 IN SHORT: FORM A and FORM B together are FORM A to the number: 0 pairs; 8, 20 (18), 35 levels; 48, 120 (108), 210 mm. FORM B's lines change the order of 0 pushes, since FORM A's order as sent already leaves 0 pairs.
 Nothing named, offered or laid. No bar MET.
+
+## 45.249 (9:28:29 AM MT, Dec 14) the mail of 9:27:46 AM as sent: kit/notes/b7777/mail.0927.txt (clock read alone in its own block, then the send). B7777 5 begun: the cigar box, by file. THE READS NAMED BEFORE THEY ARE MADE
+Reading only, no start, no line typed, no fetch:
+ a. public/models/table/table_props.rough.glb and table_props.film.glb, the JSON chunk alone, by kit/notes/b7777/glbbox.py.txt (sha256 eb5d18fb9ca97df5cc3217e9c3a85ff065a38be033e0ab4bfae3fd04d8954ea8; python, writes nothing): the cigar box's node, its children, and each primitive's material name and bounds.
+ b. a grep of "cigar_box", "cigar-box", "cigarBox", "cigar box" (file names and counts first) over src/scenes/table/*.ts, config/*.json, pipeline/ and kit/ (not kit/notes), then the lines in the table's files and in the pipeline's script that builds the box (its lid's angle).
+ c. src/scenes/table/kinds.ts l.50 to l.70 and the helper k(...); things.ts: halfOf and footprintOf (by grep, then their lines), pileUnderAt l.628 to l.700, and the lines by which a thing let fall or set down meets a thing that is not flat (a grep of "flat", "standsOn", "tips", "blocker" over things.ts, landing.ts, letgo.ts: counts first, then the lines that bear on a box). landing.ts blockersOf.
+ d. a grep of "cigar_box" over tests/table.*.ts (names and counts, then the lines that read its size, top or place).
+No file of the men's, the hands', the shop's or the heads' is opened. FOUND or not, NOT MENDED.
+Nothing named, offered or laid. No bar MET.

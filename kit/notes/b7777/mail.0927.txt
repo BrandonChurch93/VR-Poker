@@ -1,0 +1,35 @@
+DISK: / 1,862 MB free (MEASURED).
+ASKED (B7777 4): FORM A and FORM B together: one diff NOT TYPED against the 352, the sum, the forecasts, what the two still cannot do.
+FOUND: by sum the two together are FORM A to the number. FORM B's lines take another order only where it leaves fewer pairs; FORM A's order as sent already leaves 0; FORM B changes 0 pushes.
+PAPER (agent/blender-table-trial-payhold0743): 43906084ef6ea920c67aa3a3c6a7269d2027dc29, kit/notes/b7777/PAGE.md, sum15.py.txt, sum15.out.txt, formAB.on352.diff.txt, formAB.on316.diff.txt. The forecast was pushed first, eb10c080. No start, no line typed, no eighteenth tree.
+GUARD: no hash, count or name in B7777 differs. Your read (item 3) is right, with one mark: FORM B's keys' row, 102 mm, is 1.20 glasses, over the glass. MISS OF MINE: no beat from 12:24:36 PM Dec 13 to 9:23 AM Dec 14; my turn had ended and no loop runs.
+
+(i) THE DIFF, NOT TYPED, NOT TYPE-CHECKED: against the 352, 38 in (1 blank), 0 out, 2 blocks: FORM B's lines less its two imports, which FORM A has. Against the 316: 82 in, 8 out.
+
+(ii) BY SUM, WEAK. Pairs, levels, mm; then the height in glasses of 85.0 mm:
+row | today's rule | FORM A at 400 | FORM B's lines | A and B together
+the fifteen | 13, 6, 36; 0.42 | 0, 8, 48; 0.56 | 4, 9, 54; 0.64 | 0, 8, 48; 0.56
+the 34, as sent | 32, 11, 66; 0.78 | 0, 20, 120; 1.41 | 25, 13, 78; 0.92 | 0, 20, 120; 1.41
+the 34, turned round | 28, 12, 72; 0.85 | 0, 18, 108; 1.27 | 25, 12, 72; 0.85 | 0, 18, 108; 1.27
+the keys' 45 | 29, 13, 78; 0.92 | 0, 35, 210; 2.47 | 16, 17, 102; 1.20 | 0, 35, 210; 2.47
+Tried too with a second aim for FORM B (at equal pairs the lower top): still 0 pushes changed. My forecast's "B changes nothing" stood; its "8 or 7, 20 to 18, 35 to 32 levels" stood at the upper end only.
+Leaning on assumed ends and on each send finding the earlier ones lain, as at 531ca571.
+
+(iii) FORECASTS were the two typed: as MEASURED for FORM A alone on 8f1ae744. potfree: 2 failed of 8, l.91 and l.184, six not red. The counting file: 5 of 5, pairs 0 in all five, levels 8, 11, 11, 11, 10. Weakest: FORM B's start-again path would be walked by neither file.
+
+(iv) THE TWO TOGETHER STILL CANNOT: bring the height down (48, 120 or 108, 210 mm stay); leave l.91 and l.184 as worded not red; give FORM B's 38 lines any work where FORM A finds a free place (0 by either fall-back in these rows); order a push of 6 or more. Not run in the engine.
+
+SEEN, NOT ASKED, a sum alone, weak, no diff made: the height is from FORM A taking the FIRST free place of the 400. Taking instead the free place where the piece comes to lie LOWEST: the fifteen 0, 5, 30; 0.35. The 34: 0, 12, 72; 0.85 (turned 0, 11, 66; 0.78). The keys' 45: 1 pair, 27, 162; 1.91, 1 piece by FORM A's own fall-back. The counting file's five: pairs 0, 2, 2, 0, 0; levels 5, 7, 7, 7, 8. It leaves pairs with a thing in the ring where FORM A leaves none; it reads all 400 places for a piece (cost NOT MEASURED); l.91 and l.184 red as under FORM A.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 9:27 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 43906084, paper branch, by hand, 9:27:18 AM; no loop; next by 9:47 AM.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: 43906084, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 9:27:46 AM MT. Next, no start: B7777 5, the cigar box by file.
+Nothing named, offered or laid. No bar MET.
