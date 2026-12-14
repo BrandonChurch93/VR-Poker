@@ -1,0 +1,28 @@
+MY OWN DEFAULT, ENTRY 51 (set down here; B7905 1 b: a
+sum on prints in hand, forecast first, said in my
+next mail): IN WHICH POTS THE DRAWN LEAVES BEFORE ITS
+THING, BY TREE (the page's "109 | 13 pieces" by pot).
+The table's second builder. Written 3:34:41 PM MT,
+Monday December 14. No start; no removal; nothing
+typed in any file of record.
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841au.py
+ (pushed with this line as b7841au.py.txt; parsed,
+ "parse ok"; a parse is not a start). ONE run: python3
+ /tmp/b7841au.py > /home/user/prints/b7841au.raw.txt,
+ then the raw's lines whole, at most 90, each cut at
+ 200. Nothing beside it.
+ THE RULE: by pot, the pieces whose drawn leaves its
+ first place by more than 1 mm on an earlier tick
+ than its thing does; the most ticks and the ticks
+ summed; the three pieces of e9c5898a left out. For
+ the pots at 28,736 and 57,687 the pieces one by one.
+ FORECAST
+ f1 the pieces of all 12 pots are 109 | 13 | 13 (the
+    page's numbers, by entry 12's rule).
+ f2 on the top 96 of them lie in the six pots
+    (python3 -c "print(32+13+16+14+10+11)" from
+    cd753c7d's counts) and 13 in the other six.
+ f3 on OLD and N none lies in the six pots.
+ f4 the 13 of the other six lie in the pots at 28,736
+    and 57,687 alone, the same pieces on the three
+    trees.

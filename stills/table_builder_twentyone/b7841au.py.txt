@@ -1,0 +1,40 @@
+# My default, entry 51: by sum on three prints in hand (seed 2), no start. By pot, the pieces whose DRAWN leaves
+# before their THING does (entry 39's rule for both: the first row more than 1 mm from the piece's first row),
+# the most ticks one does so by, and the ticks summed; the three pieces of e9c5898a left out. For the pots at
+# 28,736 and 57,687 the pieces so counted, each with nth, the thing's tick and the drawn's, after the pot's tick.
+# Print only.
+import math
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+THREE={(28736,'stack.Donnie.14'),(28736,'stack.Sal.4'),(57687,'stack.Donnie.8')}
+SIX=(15661,22653,39446,48545,52447,62095)
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),w,d,c[2]))
+    print('=== '+LABEL+' (the three left out)')
+    T=[0,0]; G=[0,0]
+    for pot in sorted(pots):
+        R=[]; n=0
+        for pid,rows in sorted(pots[pot].items()):
+            if (pot,pid) in THREE: continue
+            n+=1; w0=rows[0][1]; d0=rows[0][2]
+            Lw=next((t for t,w,d,k in rows if math.dist(w,w0)>1),None); Ld=next((t for t,w,d,k in rows if math.dist(d,d0)>1),None)
+            if Ld is None: continue
+            if Lw is None or Ld<Lw: R.append((rows[0][3],None if Lw is None else Lw-pot,Ld-pot,pid))
+        by=[r[1]-r[2] for r in R if r[1] is not None]
+        print('  pot at %d%s (%d pieces): drawn leaves first on %d; the most by %s ticks; summed %d ticks; thing never leaves on %d of them'%(pot,' SIX' if pot in SIX else '',n,len(R),max(by) if by else '-',sum(by),sum(1 for r in R if r[1] is None)))
+        T[0]+=len(R); T[1]+=sum(by)
+        if pot in SIX: G[0]+=len(R); G[1]+=sum(by)
+        if pot in (28736,57687):
+            for r in sorted(R,key=lambda r:(not r[0].lstrip('-').isdigit(),int(r[0]) if r[0].lstrip('-').isdigit() else 0)): print('     %s nth %s thing %s drawn %d'%(r[3],r[0],r[1],r[2]))
+    print('  THE SIX: pieces %d, ticks %d. THE OTHER SIX: pieces %d, ticks %d. ALL 12: pieces %d, ticks %d'%(G[0],G[1],T[0]-G[0],T[1]-G[1],T[0],T[1]))
