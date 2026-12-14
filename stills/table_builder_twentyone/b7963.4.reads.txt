@@ -24,3 +24,24 @@ the MB from starts already home)
  h2 the tenth's start on the top took under 300
     seconds.
  h3 its run print gives a peak of memory in MB.
+
+S1 TO S4 MADE 4:42:41 PM MT; written 4:43:05 PM MT.
+ FELL, written before anything further: h3 (the run
+ print gives no peak; it gives the LEAST of the
+ available column, read each second).
+ h1 STOOD IN PART (the runner's head says "ONE
+ start of ONE process ... untracked, taken out
+ after it ... ONE bound: 590 s"; it takes a [tree];
+ how it lays the tree and the probe is in lines 41
+ to 63, not printed). h2 STOOD (206 s by the wall).
+ The tenth's two starts of seed 2 (b7715.reads.txt
+ 167 to 169; the two raws' START and END lines):
+  07307998: EXIT 0, 206 s; available 7,170 at START,
+   least 6,608 MB; / 7,788 at START, least 7,772 MB
+  13599457: EXIT 0, 213 s; available 7,157 at START,
+   least 6,523 MB; / 7,785 at START, least 7,770 MB
+ONE READ MORE OF MY RUNNER, NAMED BEFORE IT IS MADE
+ S5 awk 'NR>=41&&NR<=63' /tmp/b7715.sh | cut -c1-260
+ FORECAST
+ h4 with a [tree] given the runner works in a tree
+    of that hash apart from the home tree.
