@@ -101,3 +101,27 @@ F = src/scenes/sal/built/serve.ts at J, by git show alone
     type or interface (the heads of its parts), to choose the
     ranges that round 4 will name.
  Under src only F is opened; nothing under config or tests.
+
+ROUND 3 as made at 10:59:16 AM MT (a, b, c made as named)
+ a. F has 2,671 lines.
+ b. 300-odd line numbers in runs from 25 to 2582 (not counted).
+ c. 78 heads printed, the last at line 1178 ("export const
+    makeServeRig"); none begins at column 0 after it. The heads
+    name grips of served things by family ("wrap", "pinch",
+    "flat") and a table GRIP_BASE_CURLS at line 1117. No head
+    names a card.
+
+ROUND 4, named at 10:59:37 AM MT: does F hold the pose of the
+hand with the five cards, and if not which file does
+ a. in F at J: the line NUMBERS alone, in runs, of lines that
+    match -i -E 'card|deal|fan'.
+ b. git grep -c -i -E 'card' 07307998 -- src/scenes/sal
+    ':!*KEY*', and the same with -E '_[123]_L|curl': file
+    names and counts alone, the 20 with the most of each.
+ c. my own probe /home/user/probes/zz_fingers.test.ts: grep -n
+    -E 'import|builtSal|\.step|update|pose|hand' with line
+    numbers, lines cut at 170: what it calls to pose the hand.
+ d. F at J, lines 1112 to 1146, whole (cut at 230): the table
+    GRIP_BASE_CURLS and the lines about it.
+ Under src only F is opened; b opens no file for reading and
+ prints names and counts alone. Nothing under config or tests.
