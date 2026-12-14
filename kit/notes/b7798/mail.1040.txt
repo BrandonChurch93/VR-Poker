@@ -1,0 +1,31 @@
+DISK: 1,847 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7802 3 (xvii): the next line of NOT MET a paper can move. Taken: "three men on one count", on which Added 45.276, 45.278 and (xv)'s first grid stand, and which my last mail left NOT READ.
+FOUND: by file it is the TEST's case, not the game's: the game takes each man's ante, bet, call or raise as one action of his own.
+PAPER: agent/blender-table-trial-payhold0743 228637589dbf1fd2f37d3496252faf2c13d5865c, entries 45.286 to 45.289.
+GUARD: none.
+
+BY FILE on 8f1ae744. No start, no line typed. Forecast first (45.286); each read named in a pushed line first.
+- src/game/game.ts l.442 to l.447 (nextAnte): the next actor is the first man in order who has not anted. l.449 to l.456 (manAntes): ONE man pays and the event "ante_paid" is sent, then nextAnte. The ante is 1 stack (config/showcase.json l.546).
+- src/scenes/table/index.ts l.92 to l.110: one pushToPot for one seat on the tick its event comes. l.113: keys_matched, one man.
+- index.ts l.168 to l.171: pot_pushed sends potTo for EACH winner in one loop on one tick: with a split pot two men's ways out begin on one count.
+- Three men pushing five each on one count: tests/table.potfree.test.ts l.51, and warm.ts l.71 at tick 0.
+- The least counts between two men's actions: NOT READ; it is the driver's, not in the table's folder. It stays on (xvi)'s list as number 6.
+- Files opened outside the table's folder: src/game/game.ts l.430 to l.458 alone. None of the men, of src/hands, of src/shop or of a head.
+WHAT IT DOES TO MY NUMBERS (by sum, weak):
+- the 81 (or 79) of 105 and (xv)'s grid "three men on one count" are the test's case.
+- for one man after another, (xv)'s second grid holds: at today's gap of 3 counts 24 pairs of two pieces both on their way in three pushes of five, all within a man's own push (8 of a push's 10); 0 from a gap of 18 counts.
+- an ante of 1 stack has no second piece of the same man on its way.
+FORECASTS: "the antes on one tick for all seats": FELL by file. "A bet, call or raise one man on a count": STOOD; its "no sooner than 30 counts after": NOT READ. "potTo one call to one man unless the pot is split": STOOD.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:40 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 22863758, 10:40:13 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 22863758, kit/notes/NOTMET.table.md, 128 lines; nothing taken off; one Added, 45.289.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: the next line of NOT MET a paper can move, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:40:35 AM MT, Dec 14.

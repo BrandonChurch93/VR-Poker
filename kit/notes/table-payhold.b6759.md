@@ -8787,3 +8787,12 @@ READ: grep -l "ante_paid" under src named 12 files; of them src/game/game.ts mak
 FORECASTS of 45.286: "the antes on ONE tick for all seats": FELL BY FILE (one man an action). "A bet, call or raise one man on a count": STOOD; "no sooner than 30 counts after": NOT READ. "potTo one call to one man unless the pot is split": STOOD.
 WHAT IT DOES TO MY NUMBERS: the 81 (or 79) of 105 and the grid "three men on one count" of (xv) are the test's case. For the game's case, one man after another, (xv)'s second table holds: at today's gap 24 pairs in three pushes of five, all within a man's own push; 0 from a gap of 18 counts. An ante of 1 stack has no second piece on its way from the same man.
 Nothing named, offered or laid. No bar MET.
+
+## 45.290 (10:41:21 AM MT, Dec 14) the mail of 10:40:35 AM as sent (kit/notes/b7798/mail.1040.txt, 2,977 characters by wc -m with the mark, the clock one more); the next line a paper can move: 45.280's way out for a SPLIT pot (index.ts l.168 to l.171: two winners' ways out begin on one count)
+BY FILE, said before the sum: potTo's "highest first, so none is taken from under one that still lies there" (money.ts l.343 to l.347) holds INSIDE one call. With two winners the second call orders its own pieces alone: a piece of the second winner's may go while a piece of the first winner's still lies over it.
+FORECAST, pushed before the sum (by sum, weak; the world's way; the pot of the test's fifteen on 8f1ae744's places; two winners, 7 each, 1 stays; the three pairs of men, both orders):
+- a piece on its way in a piece that still lies in the pot: 2 to 8 pairs for each pair of winners (where one winner alone has 0).
+- two pieces both on their way: 10 to 25 of the 91 pairs of fourteen.
+- in a stack of his other pile: 12 to 24 in all.
+No read of the repo is needed beyond those made.
+Nothing named, offered or laid. No bar MET.
