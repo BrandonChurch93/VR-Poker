@@ -1,0 +1,4 @@
+FORECAST.B7837.60 (men_builder, 01:19 PM MT, Dec 14): reads of my own working papers for the roll-up and for T5, T7 and the rail. Pushed first. No start. NOT TYPED.
+OF .59: X1 FELL (the page names T5 and T7 only as NOT MET; it does not say what they are). X2 FELL: the 275 s print is RUN.B7833.9, the count on 6ac84c49 (2 passed of 2; rough 134.5 s, film 135.2 s), not either of the two tests; my word "padsin" for it was wrong.
+READS, my own working files only, at most 150 lines, cut at 700: PAPER.B7837.32.md, the lines that hold "path" (12 at most); RUN.B7833.9.md lines 10 to 44 (35 lines); rg -n "T5 is|T5:|T5 \(|T7 is|T7:|T7 \(|the rail on the held" over out/work/men/b6036/*.md, the newest 40 lines by file name.
+FORECAST: Y1. Paper 32's two paths are the two kept stills' paths in /dev/shm. 5 in 10. Y2. T5 and T7 are bars of a table of bars with a number each in mm, found in a paper of B66xx. 6 in 10.
