@@ -192,3 +192,25 @@ comes from when F's grip is not on, at J by git show
     alone, in runs, of lines that match -E '_[123]_L|curl'.
  Under src only G, R and the two of c are opened; nothing
  under config or tests.
+
+ROUND 6 as made at 11:01:49 AM MT (a, b, c made as named)
+ a. G 456: "const serveRig = makeServeRig(root, body);"; G
+    467-469 speak of poses kept for a draw's mixes.
+ b. R: 25,564 lines, 521,398 bytes; its lines 341 to 355 are
+    the names of the 15 left finger bones, one a line, in a
+    list.
+ c. sip.ts 191-195, 410, 425-434; wrist.ts 59.
+
+ROUND 7, named at 11:02:18 AM MT: the film record's make
+ a. R at J read whole by a parser (git show piped to python3,
+    json.load), printing only its keys to depth 3 with the
+    kind and length of each value, at most 80 lines, each cut
+    at 150; and, if it holds named poses, their names (at most
+    60) and for each of at most 4 names that hold "card",
+    "fan", "hold" or "deal" the 12 numbers kept for the four
+    left fingers' three bones each.
+ b. G at J: the line number and first 200 characters of each
+    line that matches -i -E 'card|fan|deal' (4 lines by round
+    4 b), and of each that matches 'posed\(' (the first 12).
+ Under src only R and G are opened; nothing under config or
+ tests.
