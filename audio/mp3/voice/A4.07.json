@@ -1,0 +1,146 @@
+{
+ "id": "A4.07",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.A4.m03",
+ "take": "rest.A4.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, cutting through] Sal, it's you.",
+ "scene": {
+  "file": "audio/voice/source/rest.A4.m03.take1.wav",
+  "start": 0.14,
+  "end": 2
+ },
+ "seconds": 1.86,
+ "words": {
+  "start": 0.1,
+  "end": 1.86
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.142,
+   "end": 0.142
+  },
+  {
+   "c": "S",
+   "start": 0.142,
+   "end": 0.344
+  },
+  {
+   "c": "a",
+   "start": 0.344,
+   "end": 0.384
+  },
+  {
+   "c": "l",
+   "start": 0.384,
+   "end": 0.404
+  },
+  {
+   "c": ",",
+   "start": 0.404,
+   "end": 0.404
+  },
+  {
+   "c": " ",
+   "start": 0.404,
+   "end": 0.991
+  },
+  {
+   "c": "i",
+   "start": 0.991,
+   "end": 1.031
+  },
+  {
+   "c": "t",
+   "start": 1.031,
+   "end": 1.072
+  },
+  {
+   "c": "'",
+   "start": 1.072,
+   "end": 1.092
+  },
+  {
+   "c": "s",
+   "start": 1.092,
+   "end": 1.132
+  },
+  {
+   "c": " ",
+   "start": 1.132,
+   "end": 1.233
+  },
+  {
+   "c": "y",
+   "start": 1.233,
+   "end": 1.355
+  },
+  {
+   "c": "o",
+   "start": 1.355,
+   "end": 1.496
+  },
+  {
+   "c": "u",
+   "start": 1.496,
+   "end": 1.597
+  },
+  {
+   "c": ".",
+   "start": 1.597,
+   "end": 1.597
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Sal,",
+   "start": 0.142,
+   "end": 0.404
+  },
+  {
+   "w": "it's",
+   "start": 0.991,
+   "end": 1.132
+  },
+  {
+   "w": "you.",
+   "start": 1.233,
+   "end": 1.597
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ae9d23bedd54f3dc",
+  "sound": {
+   "from": 0.02,
+   "to": 1.75
+  },
+  "firstWordAfterSound": 0.122,
+  "movedBy": {
+   "start": {
+    "w": "it's",
+    "by": 0.091,
+    "timing": 0.9,
+    "tool": 0.991
+   },
+   "end": {
+    "w": "Sal,",
+    "by": 0.176,
+    "timing": 0.58,
+    "tool": 0.404
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

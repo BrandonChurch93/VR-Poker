@@ -1,0 +1,208 @@
+{
+ "id": "B1.09",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B1.09",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B1.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a call, relishing it] New guy pays to see it.",
+ "scene": {
+  "file": "audio/voice/source/B1.09.take1.wav",
+  "start": 0.07,
+  "end": 2.37
+ },
+ "seconds": 2.3,
+ "words": {
+  "start": 0.17,
+  "end": 2.49
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.182,
+   "end": 0.182
+  },
+  {
+   "c": "N",
+   "start": 0.182,
+   "end": 0.323
+  },
+  {
+   "c": "e",
+   "start": 0.323,
+   "end": 0.343
+  },
+  {
+   "c": "w",
+   "start": 0.343,
+   "end": 0.363
+  },
+  {
+   "c": " ",
+   "start": 0.363,
+   "end": 0.444
+  },
+  {
+   "c": "g",
+   "start": 0.444,
+   "end": 0.605
+  },
+  {
+   "c": "u",
+   "start": 0.605,
+   "end": 0.625
+  },
+  {
+   "c": "y",
+   "start": 0.625,
+   "end": 0.646
+  },
+  {
+   "c": " ",
+   "start": 0.646,
+   "end": 0.868
+  },
+  {
+   "c": "p",
+   "start": 0.868,
+   "end": 1.089
+  },
+  {
+   "c": "a",
+   "start": 1.089,
+   "end": 1.17
+  },
+  {
+   "c": "y",
+   "start": 1.17,
+   "end": 1.291
+  },
+  {
+   "c": "s",
+   "start": 1.291,
+   "end": 1.311
+  },
+  {
+   "c": " ",
+   "start": 1.311,
+   "end": 1.432
+  },
+  {
+   "c": "t",
+   "start": 1.432,
+   "end": 1.533
+  },
+  {
+   "c": "o",
+   "start": 1.533,
+   "end": 1.554
+  },
+  {
+   "c": " ",
+   "start": 1.554,
+   "end": 1.675
+  },
+  {
+   "c": "s",
+   "start": 1.675,
+   "end": 1.775
+  },
+  {
+   "c": "e",
+   "start": 1.775,
+   "end": 1.856
+  },
+  {
+   "c": "e",
+   "start": 1.856,
+   "end": 1.876
+  },
+  {
+   "c": " ",
+   "start": 1.876,
+   "end": 1.997
+  },
+  {
+   "c": "i",
+   "start": 1.997,
+   "end": 2.038
+  },
+  {
+   "c": "t",
+   "start": 2.038,
+   "end": 2.058
+  },
+  {
+   "c": ".",
+   "start": 2.058,
+   "end": 2.058
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.182,
+   "end": 0.363
+  },
+  {
+   "w": "guy",
+   "start": 0.444,
+   "end": 0.646
+  },
+  {
+   "w": "pays",
+   "start": 0.868,
+   "end": 1.311
+  },
+  {
+   "w": "to",
+   "start": 1.432,
+   "end": 1.554
+  },
+  {
+   "w": "see",
+   "start": 1.675,
+   "end": 1.876
+  },
+  {
+   "w": "it.",
+   "start": 1.997,
+   "end": 2.058
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "baa47198341df7b0",
+  "sound": {
+   "from": 0.03,
+   "to": 2.18
+  },
+  "firstWordAfterSound": 0.152,
+  "movedBy": {
+   "start": {
+    "w": "it.",
+    "by": 0.067,
+    "timing": 1.93,
+    "tool": 1.997
+   },
+   "end": {
+    "w": "guy",
+    "by": 0.164,
+    "timing": 0.81,
+    "tool": 0.646
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

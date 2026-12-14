@@ -1,0 +1,121 @@
+{
+ "id": "C3.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.C3.m02",
+ "take": "rest.C3.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[warm, solemn] To the game.",
+ "scene": {
+  "file": "audio/voice/source/rest.C3.m02.take1.wav",
+  "start": 0.05,
+  "end": 1.295
+ },
+ "seconds": 1.245,
+ "words": {
+  "start": 0.03,
+  "end": 0.95
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.021,
+   "end": 0.03
+  },
+  {
+   "c": "T",
+   "start": 0.03,
+   "end": 0.11
+  },
+  {
+   "c": "o",
+   "start": 0.11,
+   "end": 0.19
+  },
+  {
+   "c": " ",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": "t",
+   "start": 0.27,
+   "end": 0.297
+  },
+  {
+   "c": "h",
+   "start": 0.297,
+   "end": 0.323
+  },
+  {
+   "c": "e",
+   "start": 0.323,
+   "end": 0.35
+  },
+  {
+   "c": " ",
+   "start": 0.35,
+   "end": 0.43
+  },
+  {
+   "c": "g",
+   "start": 0.43,
+   "end": 0.55
+  },
+  {
+   "c": "a",
+   "start": 0.55,
+   "end": 0.67
+  },
+  {
+   "c": "m",
+   "start": 0.67,
+   "end": 0.79
+  },
+  {
+   "c": "e",
+   "start": 0.79,
+   "end": 0.91
+  },
+  {
+   "c": ".",
+   "start": 0.91,
+   "end": 0.95
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "To",
+   "start": 0.03,
+   "end": 0.19
+  },
+  {
+   "w": "the",
+   "start": 0.27,
+   "end": 0.35
+  },
+  {
+   "w": "game.",
+   "start": 0.43,
+   "end": 0.91
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "38d07871cdb40790",
+  "sound": {
+   "from": 0.03,
+   "to": 1.14
+  },
+  "firstWordAfterSound": 0
+ }
+}

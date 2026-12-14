@@ -1,0 +1,238 @@
+{
+ "id": "A7.19",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A7.19",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A7.19.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a ruling, careful] Same hand, high card settles it.",
+ "scene": {
+  "file": "audio/voice/source/A7.19.take1.wav",
+  "start": 0.06,
+  "end": 2.73
+ },
+ "seconds": 2.67,
+ "words": {
+  "start": 0.18,
+  "end": 2.82
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.171,
+   "end": 0.18
+  },
+  {
+   "c": "S",
+   "start": 0.18,
+   "end": 0.24
+  },
+  {
+   "c": "a",
+   "start": 0.24,
+   "end": 0.3
+  },
+  {
+   "c": "m",
+   "start": 0.3,
+   "end": 0.36
+  },
+  {
+   "c": "e",
+   "start": 0.36,
+   "end": 0.42
+  },
+  {
+   "c": " ",
+   "start": 0.42,
+   "end": 0.5
+  },
+  {
+   "c": "h",
+   "start": 0.5,
+   "end": 0.6
+  },
+  {
+   "c": "a",
+   "start": 0.6,
+   "end": 0.7
+  },
+  {
+   "c": "n",
+   "start": 0.7,
+   "end": 0.8
+  },
+  {
+   "c": "d",
+   "start": 0.8,
+   "end": 0.9
+  },
+  {
+   "c": ",",
+   "start": 0.9,
+   "end": 1.06
+  },
+  {
+   "c": " ",
+   "start": 1.06,
+   "end": 1.22
+  },
+  {
+   "c": "h",
+   "start": 1.22,
+   "end": 1.28
+  },
+  {
+   "c": "i",
+   "start": 1.28,
+   "end": 1.34
+  },
+  {
+   "c": "g",
+   "start": 1.34,
+   "end": 1.4
+  },
+  {
+   "c": "h",
+   "start": 1.4,
+   "end": 1.46
+  },
+  {
+   "c": " ",
+   "start": 1.46,
+   "end": 1.54
+  },
+  {
+   "c": "c",
+   "start": 1.54,
+   "end": 1.62
+  },
+  {
+   "c": "a",
+   "start": 1.62,
+   "end": 1.7
+  },
+  {
+   "c": "r",
+   "start": 1.7,
+   "end": 1.78
+  },
+  {
+   "c": "d",
+   "start": 1.78,
+   "end": 1.86
+  },
+  {
+   "c": " ",
+   "start": 1.86,
+   "end": 1.94
+  },
+  {
+   "c": "s",
+   "start": 1.94,
+   "end": 1.98
+  },
+  {
+   "c": "e",
+   "start": 1.98,
+   "end": 2.02
+  },
+  {
+   "c": "t",
+   "start": 2.02,
+   "end": 2.06
+  },
+  {
+   "c": "t",
+   "start": 2.06,
+   "end": 2.1
+  },
+  {
+   "c": "l",
+   "start": 2.1,
+   "end": 2.153
+  },
+  {
+   "c": "e",
+   "start": 2.153,
+   "end": 2.207
+  },
+  {
+   "c": "s",
+   "start": 2.207,
+   "end": 2.26
+  },
+  {
+   "c": " ",
+   "start": 2.26,
+   "end": 2.34
+  },
+  {
+   "c": "i",
+   "start": 2.34,
+   "end": 2.42
+  },
+  {
+   "c": "t",
+   "start": 2.42,
+   "end": 2.5
+  },
+  {
+   "c": ".",
+   "start": 2.5,
+   "end": 2.82
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Same",
+   "start": 0.18,
+   "end": 0.42
+  },
+  {
+   "w": "hand,",
+   "start": 0.5,
+   "end": 0.9
+  },
+  {
+   "w": "high",
+   "start": 1.22,
+   "end": 1.46
+  },
+  {
+   "w": "card",
+   "start": 1.54,
+   "end": 1.86
+  },
+  {
+   "w": "settles",
+   "start": 1.94,
+   "end": 2.26
+  },
+  {
+   "w": "it.",
+   "start": 2.34,
+   "end": 2.5
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e4fe155334fb51ab",
+  "sound": {
+   "from": 0.03,
+   "to": 2.55
+  },
+  "firstWordAfterSound": 0.15
+ }
+}

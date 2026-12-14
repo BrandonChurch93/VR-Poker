@@ -1,0 +1,368 @@
+{
+ "id": "G3.08",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "G3.08",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.08.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[thrilled, then thoughtful] Got it! Go long, pal... go medium. You're in a chair.",
+ "scene": {
+  "file": "audio/voice/source/G3.08.take1.wav",
+  "start": 0,
+  "end": 4.23
+ },
+ "seconds": 4.23,
+ "words": {
+  "start": 0.16,
+  "end": 4.32
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.147,
+   "end": 0.16
+  },
+  {
+   "c": "G",
+   "start": 0.16,
+   "end": 0.213
+  },
+  {
+   "c": "o",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "c": "t",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "c": " ",
+   "start": 0.32,
+   "end": 0.4
+  },
+  {
+   "c": "i",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "t",
+   "start": 0.48,
+   "end": 0.56
+  },
+  {
+   "c": "!",
+   "start": 0.56,
+   "end": 0.76
+  },
+  {
+   "c": " ",
+   "start": 0.76,
+   "end": 0.96
+  },
+  {
+   "c": "G",
+   "start": 0.96,
+   "end": 1.04
+  },
+  {
+   "c": "o",
+   "start": 1.04,
+   "end": 1.12
+  },
+  {
+   "c": " ",
+   "start": 1.12,
+   "end": 1.2
+  },
+  {
+   "c": "l",
+   "start": 1.2,
+   "end": 1.26
+  },
+  {
+   "c": "o",
+   "start": 1.26,
+   "end": 1.32
+  },
+  {
+   "c": "n",
+   "start": 1.32,
+   "end": 1.38
+  },
+  {
+   "c": "g",
+   "start": 1.38,
+   "end": 1.44
+  },
+  {
+   "c": ",",
+   "start": 1.44,
+   "end": 1.48
+  },
+  {
+   "c": " ",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "c": "p",
+   "start": 1.52,
+   "end": 1.627
+  },
+  {
+   "c": "a",
+   "start": 1.627,
+   "end": 1.733
+  },
+  {
+   "c": "l",
+   "start": 1.733,
+   "end": 1.84
+  },
+  {
+   "c": ".",
+   "start": 1.84,
+   "end": 1.973
+  },
+  {
+   "c": ".",
+   "start": 1.973,
+   "end": 2.107
+  },
+  {
+   "c": ".",
+   "start": 2.107,
+   "end": 2.24
+  },
+  {
+   "c": " ",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "c": "g",
+   "start": 2.32,
+   "end": 2.36
+  },
+  {
+   "c": "o",
+   "start": 2.36,
+   "end": 2.4
+  },
+  {
+   "c": " ",
+   "start": 2.4,
+   "end": 2.48
+  },
+  {
+   "c": "m",
+   "start": 2.48,
+   "end": 2.56
+  },
+  {
+   "c": "e",
+   "start": 2.56,
+   "end": 2.64
+  },
+  {
+   "c": "d",
+   "start": 2.64,
+   "end": 2.72
+  },
+  {
+   "c": "i",
+   "start": 2.72,
+   "end": 2.8
+  },
+  {
+   "c": "u",
+   "start": 2.8,
+   "end": 2.88
+  },
+  {
+   "c": "m",
+   "start": 2.88,
+   "end": 2.96
+  },
+  {
+   "c": ".",
+   "start": 2.96,
+   "end": 3.12
+  },
+  {
+   "c": " ",
+   "start": 3.12,
+   "end": 3.28
+  },
+  {
+   "c": "Y",
+   "start": 3.28,
+   "end": 3.293
+  },
+  {
+   "c": "o",
+   "start": 3.293,
+   "end": 3.307
+  },
+  {
+   "c": "u",
+   "start": 3.307,
+   "end": 3.32
+  },
+  {
+   "c": "'",
+   "start": 3.32,
+   "end": 3.333
+  },
+  {
+   "c": "r",
+   "start": 3.333,
+   "end": 3.347
+  },
+  {
+   "c": "e",
+   "start": 3.347,
+   "end": 3.36
+  },
+  {
+   "c": " ",
+   "start": 3.36,
+   "end": 3.44
+  },
+  {
+   "c": "i",
+   "start": 3.44,
+   "end": 3.46
+  },
+  {
+   "c": "n",
+   "start": 3.46,
+   "end": 3.48
+  },
+  {
+   "c": " ",
+   "start": 3.48,
+   "end": 3.52
+  },
+  {
+   "c": "a",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "c": " ",
+   "start": 3.6,
+   "end": 3.68
+  },
+  {
+   "c": "c",
+   "start": 3.68,
+   "end": 3.76
+  },
+  {
+   "c": "h",
+   "start": 3.76,
+   "end": 3.84
+  },
+  {
+   "c": "a",
+   "start": 3.84,
+   "end": 3.92
+  },
+  {
+   "c": "i",
+   "start": 3.92,
+   "end": 4
+  },
+  {
+   "c": "r",
+   "start": 4,
+   "end": 4.08
+  },
+  {
+   "c": ".",
+   "start": 4.08,
+   "end": 4.32
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Got",
+   "start": 0.16,
+   "end": 0.32
+  },
+  {
+   "w": "it!",
+   "start": 0.4,
+   "end": 0.56
+  },
+  {
+   "w": "Go",
+   "start": 0.96,
+   "end": 1.12
+  },
+  {
+   "w": "long,",
+   "start": 1.2,
+   "end": 1.44
+  },
+  {
+   "w": "pal...",
+   "start": 1.52,
+   "end": 1.84
+  },
+  {
+   "w": "go",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "w": "medium.",
+   "start": 2.48,
+   "end": 2.96
+  },
+  {
+   "w": "You're",
+   "start": 3.28,
+   "end": 3.36
+  },
+  {
+   "w": "in",
+   "start": 3.44,
+   "end": 3.48
+  },
+  {
+   "w": "a",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "w": "chair.",
+   "start": 3.68,
+   "end": 4.08
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e2676a8925a8d73b",
+  "sound": {
+   "from": 0.02,
+   "to": 4.11
+  },
+  "firstWordAfterSound": 0.14
+ }
+}

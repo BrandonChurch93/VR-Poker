@@ -1,0 +1,188 @@
+{
+ "id": "A6.05",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A6.05",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.05.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, barely a word] Check.",
+ "scene": {
+  "file": "audio/voice/source/A6.05.take1.wav",
+  "start": 1.1,
+  "end": 1.91
+ },
+ "seconds": 0.81,
+ "words": {
+  "start": 0.18,
+  "end": 0.5
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.18
+  },
+  {
+   "c": "C",
+   "start": 0.18,
+   "end": 0.244
+  },
+  {
+   "c": "h",
+   "start": 0.244,
+   "end": 0.308
+  },
+  {
+   "c": "e",
+   "start": 0.308,
+   "end": 0.372
+  },
+  {
+   "c": "c",
+   "start": 0.372,
+   "end": 0.436
+  },
+  {
+   "c": "k",
+   "start": 0.436,
+   "end": 0.5
+  },
+  {
+   "c": ".",
+   "start": 0.5,
+   "end": 0.81
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "halves": {
+  "decision": "M27",
+  "rule": "kit/addenda/009, section 6: the take holds the row's words twice with a measured silence between; it was cut at that silence at no cost",
+  "when": "Dec 5, 2026, 2:16:23 AM MT",
+  "takeBefore": "A6.05.take1",
+  "silence": {
+   "from": 0.64,
+   "to": 1.25
+  },
+  "kept": "second",
+  "lettersLieIn": "second",
+  "lettersInTake": {
+   "start": 1.28,
+   "end": 1.6
+  },
+  "timedAgain": false,
+  "other": {
+   "file": "audio/voice/cuts/other/A6.05.wav",
+   "start": 0,
+   "end": 0.79
+  },
+  "heard": {
+   "first": {
+    "small.en": "Check.",
+    "medium.en": "Check."
+   },
+   "second": {
+    "small.en": "Check.",
+    "medium.en": "Check."
+   }
+  },
+  "tried": [
+   "A6.05.take1"
+  ],
+  "b544": {
+   "rule": "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT",
+   "firstTake": true,
+   "measures": {
+    "first": {
+     "sounds": 2,
+     "oneSound": false,
+     "quietBefore": 0,
+     "quietAfter": 0.15,
+     "quietKept": false,
+     "cutInQuiet": false,
+     "outsideDbUnderPeak": 41.8,
+     "pitch": {
+      "ends": "up",
+      "semitones": 8.758925935397986,
+      "frames": 12,
+      "from": 0.13,
+      "to": 0.42,
+      "hzFrom": 85.43814380723151,
+      "hzTo": 141.70225369707387
+     },
+     "endsDownOrHeld": false,
+     "levelDb": -20.7
+    },
+    "second": {
+     "sounds": 1,
+     "oneSound": true,
+     "quietBefore": 0.15,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 43,
+     "pitch": {
+      "ends": "down",
+      "semitones": -3.049408856229475,
+      "frames": 9,
+      "from": 1.35,
+      "to": 1.39,
+      "hzFrom": 105.89996954494057,
+      "hzTo": 88.79711870313746
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -23.5
+    }
+   },
+   "rangeOfTheMan": {
+    "man": "Vince",
+    "lines": 37,
+    "min": -25.9,
+    "max": -16.9,
+    "lowest": "A10.38",
+    "highest": "A6.38"
+   },
+   "pitchNumbers": {
+    "frameSeconds": 0.04,
+    "hopSeconds": 0.005,
+    "minHz": 55,
+    "maxHz": 400,
+    "clarity": 0.5,
+    "silenceDbUnderPeak": 40,
+    "aroundMedian": 1.5,
+    "lastSeconds": 0.15,
+    "leastFrames": 6,
+    "holdsWithinSemitones": 1
+   },
+   "bothStretchesKept": [
+    "out/work/halves/A6.05.take1.first.wav",
+    "out/work/halves/A6.05.take1.second.wav"
+   ]
+  }
+ },
+ "wordTimes": [
+  {
+   "w": "Check.",
+   "start": 0.18,
+   "end": 0.5
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "fae44418a5045e20",
+  "sound": {
+   "from": 0.15,
+   "to": 0.66
+  },
+  "firstWordAfterSound": 0.03
+ }
+}

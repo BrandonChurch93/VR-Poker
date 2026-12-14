@@ -1,0 +1,189 @@
+{
+ "id": "E3.04",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.E3.m01",
+ "take": "rest.E3.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[thrilled, proud of it] Pal! Saved your seat.",
+ "scene": {
+  "file": "audio/voice/source/rest.E3.m01.take1.wav",
+  "start": 3.44,
+  "end": 5.4
+ },
+ "seconds": 1.96,
+ "words": {
+  "start": -0.24,
+  "end": 1.451
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.061
+  },
+  {
+   "c": "P",
+   "start": 0.061,
+   "end": 0.323
+  },
+  {
+   "c": "a",
+   "start": 0.323,
+   "end": 0.364
+  },
+  {
+   "c": "l",
+   "start": 0.364,
+   "end": 0.384
+  },
+  {
+   "c": "!",
+   "start": 0.384,
+   "end": 0.384
+  },
+  {
+   "c": " ",
+   "start": 0.384,
+   "end": 0.849
+  },
+  {
+   "c": "S",
+   "start": 0.849,
+   "end": 0.99
+  },
+  {
+   "c": "a",
+   "start": 0.99,
+   "end": 1.051
+  },
+  {
+   "c": "v",
+   "start": 1.051,
+   "end": 1.091
+  },
+  {
+   "c": "e",
+   "start": 1.091,
+   "end": 1.132
+  },
+  {
+   "c": "d",
+   "start": 1.132,
+   "end": 1.152
+  },
+  {
+   "c": " ",
+   "start": 1.152,
+   "end": 1.192
+  },
+  {
+   "c": "y",
+   "start": 1.192,
+   "end": 1.233
+  },
+  {
+   "c": "o",
+   "start": 1.233,
+   "end": 1.253
+  },
+  {
+   "c": "u",
+   "start": 1.253,
+   "end": 1.293
+  },
+  {
+   "c": "r",
+   "start": 1.293,
+   "end": 1.334
+  },
+  {
+   "c": " ",
+   "start": 1.334,
+   "end": 1.414
+  },
+  {
+   "c": "s",
+   "start": 1.414,
+   "end": 1.536
+  },
+  {
+   "c": "e",
+   "start": 1.536,
+   "end": 1.556
+  },
+  {
+   "c": "a",
+   "start": 1.556,
+   "end": 1.677
+  },
+  {
+   "c": "t",
+   "start": 1.677,
+   "end": 1.697
+  },
+  {
+   "c": ".",
+   "start": 1.697,
+   "end": 1.697
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pal!",
+   "start": 0.061,
+   "end": 0.384
+  },
+  {
+   "w": "Saved",
+   "start": 0.849,
+   "end": 1.152
+  },
+  {
+   "w": "your",
+   "start": 1.192,
+   "end": 1.334
+  },
+  {
+   "w": "seat.",
+   "start": 1.414,
+   "end": 1.697
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ad9ae992a4441957",
+  "sound": {
+   "from": 0.03,
+   "to": 1.84
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "your",
+    "by": 0.312,
+    "timing": 0.88,
+    "tool": 1.192
+   },
+   "end": {
+    "w": "Saved",
+    "by": 0.352,
+    "timing": 0.8,
+    "tool": 1.152
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Pal!"
+  ]
+ }
+}

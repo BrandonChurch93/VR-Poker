@@ -1,0 +1,186 @@
+{
+ "id": "D1.164",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m15",
+ "take": "rest.D1.m15.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[scared whisper] They're not... are they?",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m15.take1.wav",
+  "start": 0.05,
+  "end": 2.32
+ },
+ "seconds": 2.27,
+ "words": {
+  "start": 0.11,
+  "end": 2.04
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.099,
+   "end": 0.11
+  },
+  {
+   "c": "T",
+   "start": 0.11,
+   "end": 0.13
+  },
+  {
+   "c": "h",
+   "start": 0.13,
+   "end": 0.15
+  },
+  {
+   "c": "e",
+   "start": 0.15,
+   "end": 0.17
+  },
+  {
+   "c": "y",
+   "start": 0.17,
+   "end": 0.19
+  },
+  {
+   "c": "'",
+   "start": 0.19,
+   "end": 0.243
+  },
+  {
+   "c": "r",
+   "start": 0.243,
+   "end": 0.297
+  },
+  {
+   "c": "e",
+   "start": 0.297,
+   "end": 0.35
+  },
+  {
+   "c": " ",
+   "start": 0.35,
+   "end": 0.43
+  },
+  {
+   "c": "n",
+   "start": 0.43,
+   "end": 0.537
+  },
+  {
+   "c": "o",
+   "start": 0.537,
+   "end": 0.643
+  },
+  {
+   "c": "t",
+   "start": 0.643,
+   "end": 0.75
+  },
+  {
+   "c": ".",
+   "start": 0.75,
+   "end": 0.99
+  },
+  {
+   "c": ".",
+   "start": 0.99,
+   "end": 1.23
+  },
+  {
+   "c": ".",
+   "start": 1.23,
+   "end": 1.47
+  },
+  {
+   "c": " ",
+   "start": 1.47,
+   "end": 1.59
+  },
+  {
+   "c": "a",
+   "start": 1.59,
+   "end": 1.63
+  },
+  {
+   "c": "r",
+   "start": 1.63,
+   "end": 1.67
+  },
+  {
+   "c": "e",
+   "start": 1.67,
+   "end": 1.71
+  },
+  {
+   "c": " ",
+   "start": 1.71,
+   "end": 1.87
+  },
+  {
+   "c": "t",
+   "start": 1.87,
+   "end": 1.91
+  },
+  {
+   "c": "h",
+   "start": 1.91,
+   "end": 1.95
+  },
+  {
+   "c": "e",
+   "start": 1.95,
+   "end": 1.99
+  },
+  {
+   "c": "y",
+   "start": 1.99,
+   "end": 2.03
+  },
+  {
+   "c": "?",
+   "start": 2.03,
+   "end": 2.04
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "They're",
+   "start": 0.11,
+   "end": 0.35
+  },
+  {
+   "w": "not...",
+   "start": 0.43,
+   "end": 0.75
+  },
+  {
+   "w": "are",
+   "start": 1.59,
+   "end": 1.71
+  },
+  {
+   "w": "they?",
+   "start": 1.87,
+   "end": 2.03
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f371ea24f9bf2bfc",
+  "sound": {
+   "from": 0.02,
+   "to": 2.16
+  },
+  "firstWordAfterSound": 0.09
+ }
+}

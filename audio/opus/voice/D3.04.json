@@ -1,0 +1,141 @@
+{
+ "id": "D3.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "D3.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D3.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[gruff, expects to be told] Where was I?",
+ "scene": {
+  "file": "audio/voice/source/D3.04.take1.wav",
+  "start": 0.1,
+  "end": 1.11
+ },
+ "seconds": 1.01,
+ "words": {
+  "start": -0.018,
+  "end": 1.102
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.061
+  },
+  {
+   "c": "W",
+   "start": 0.061,
+   "end": 0.081
+  },
+  {
+   "c": "h",
+   "start": 0.081,
+   "end": 0.121
+  },
+  {
+   "c": "e",
+   "start": 0.121,
+   "end": 0.162
+  },
+  {
+   "c": "r",
+   "start": 0.162,
+   "end": 0.202
+  },
+  {
+   "c": "e",
+   "start": 0.202,
+   "end": 0.222
+  },
+  {
+   "c": " ",
+   "start": 0.222,
+   "end": 0.283
+  },
+  {
+   "c": "w",
+   "start": 0.283,
+   "end": 0.384
+  },
+  {
+   "c": "a",
+   "start": 0.384,
+   "end": 0.424
+  },
+  {
+   "c": "s",
+   "start": 0.424,
+   "end": 0.444
+  },
+  {
+   "c": " ",
+   "start": 0.444,
+   "end": 0.667
+  },
+  {
+   "c": "I",
+   "start": 0.667,
+   "end": 0.687
+  },
+  {
+   "c": "?",
+   "start": 0.687,
+   "end": 0.687
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Where",
+   "start": 0.061,
+   "end": 0.222
+  },
+  {
+   "w": "was",
+   "start": 0.283,
+   "end": 0.444
+  },
+  {
+   "w": "I?",
+   "start": 0.667,
+   "end": 0.687
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8209a052bdd61d1d",
+  "sound": {
+   "from": 0.03,
+   "to": 0.89
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "I?",
+    "by": 0.125,
+    "timing": 0.542,
+    "tool": 0.667
+   },
+   "end": {
+    "w": "I?",
+    "by": 0.095,
+    "timing": 0.782,
+    "tool": 0.687
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Where"
+  ]
+ }
+}

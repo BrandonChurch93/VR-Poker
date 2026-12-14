@@ -1,0 +1,169 @@
+{
+ "id": "D2.68",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m03",
+ "take": "rest.D2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a reminder] You're the dealer.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m03.take1.wav",
+  "start": 32.23,
+  "end": 33.355
+ },
+ "seconds": 1.125,
+ "words": {
+  "start": -0.068,
+  "end": 0.744
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "Y",
+   "start": 0.1,
+   "end": 0.161
+  },
+  {
+   "c": "o",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": "u",
+   "start": 0.181,
+   "end": 0.241
+  },
+  {
+   "c": "'",
+   "start": 0.241,
+   "end": 0.281
+  },
+  {
+   "c": "r",
+   "start": 0.281,
+   "end": 0.301
+  },
+  {
+   "c": "e",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": " ",
+   "start": 0.321,
+   "end": 0.382
+  },
+  {
+   "c": "t",
+   "start": 0.382,
+   "end": 0.402
+  },
+  {
+   "c": "h",
+   "start": 0.402,
+   "end": 0.442
+  },
+  {
+   "c": "e",
+   "start": 0.442,
+   "end": 0.462
+  },
+  {
+   "c": " ",
+   "start": 0.462,
+   "end": 0.542
+  },
+  {
+   "c": "d",
+   "start": 0.542,
+   "end": 0.663
+  },
+  {
+   "c": "e",
+   "start": 0.663,
+   "end": 0.703
+  },
+  {
+   "c": "a",
+   "start": 0.703,
+   "end": 0.783
+  },
+  {
+   "c": "l",
+   "start": 0.783,
+   "end": 0.904
+  },
+  {
+   "c": "e",
+   "start": 0.904,
+   "end": 0.984
+  },
+  {
+   "c": "r",
+   "start": 0.984,
+   "end": 1.004
+  },
+  {
+   "c": ".",
+   "start": 1.004,
+   "end": 1.004
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You're",
+   "start": 0.1,
+   "end": 0.321
+  },
+  {
+   "w": "the",
+   "start": 0.382,
+   "end": 0.462
+  },
+  {
+   "w": "dealer.",
+   "start": 0.542,
+   "end": 1.004
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "99ba4affccfe31dd",
+  "sound": {
+   "from": 0.03,
+   "to": 1.04
+  },
+  "firstWordAfterSound": 0.07,
+  "movedBy": {
+   "start": {
+    "w": "dealer.",
+    "by": 0.21,
+    "timing": 0.332,
+    "tool": 0.542
+   },
+   "end": {
+    "w": "dealer.",
+    "by": 0.272,
+    "timing": 0.732,
+    "tool": 1.004
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "You're"
+  ]
+ }
+}

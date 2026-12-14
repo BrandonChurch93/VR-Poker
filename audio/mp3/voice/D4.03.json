@@ -1,0 +1,178 @@
+{
+ "id": "D4.03",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "D4.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D4.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, quiet] He didn't get a vote.",
+ "scene": {
+  "file": "audio/voice/source/D4.03.take1.wav",
+  "start": 0.1,
+  "end": 1.57
+ },
+ "seconds": 1.47,
+ "words": {
+  "start": 0.06,
+  "end": 1.58
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.033,
+   "end": 0.06
+  },
+  {
+   "c": "H",
+   "start": 0.06,
+   "end": 0.14
+  },
+  {
+   "c": "e",
+   "start": 0.14,
+   "end": 0.22
+  },
+  {
+   "c": " ",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "d",
+   "start": 0.3,
+   "end": 0.32
+  },
+  {
+   "c": "i",
+   "start": 0.32,
+   "end": 0.34
+  },
+  {
+   "c": "d",
+   "start": 0.34,
+   "end": 0.36
+  },
+  {
+   "c": "n",
+   "start": 0.36,
+   "end": 0.38
+  },
+  {
+   "c": "'",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "c": "t",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "c": " ",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": "g",
+   "start": 0.62,
+   "end": 0.647
+  },
+  {
+   "c": "e",
+   "start": 0.647,
+   "end": 0.673
+  },
+  {
+   "c": "t",
+   "start": 0.673,
+   "end": 0.7
+  },
+  {
+   "c": " ",
+   "start": 0.7,
+   "end": 0.74
+  },
+  {
+   "c": "a",
+   "start": 0.74,
+   "end": 0.78
+  },
+  {
+   "c": " ",
+   "start": 0.78,
+   "end": 0.86
+  },
+  {
+   "c": "v",
+   "start": 0.86,
+   "end": 0.94
+  },
+  {
+   "c": "o",
+   "start": 0.94,
+   "end": 1.02
+  },
+  {
+   "c": "t",
+   "start": 1.02,
+   "end": 1.1
+  },
+  {
+   "c": "e",
+   "start": 1.1,
+   "end": 1.18
+  },
+  {
+   "c": ".",
+   "start": 1.18,
+   "end": 1.58
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He",
+   "start": 0.06,
+   "end": 0.22
+  },
+  {
+   "w": "didn't",
+   "start": 0.3,
+   "end": 0.54
+  },
+  {
+   "w": "get",
+   "start": 0.62,
+   "end": 0.7
+  },
+  {
+   "w": "a",
+   "start": 0.74,
+   "end": 0.78
+  },
+  {
+   "w": "vote.",
+   "start": 0.86,
+   "end": 1.18
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "b427ed93e07b0b31",
+  "sound": {
+   "from": 0.03,
+   "to": 1.35
+  },
+  "firstWordAfterSound": 0.03
+ }
+}

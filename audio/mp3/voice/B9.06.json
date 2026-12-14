@@ -1,0 +1,177 @@
+{
+ "id": "B9.06",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B9.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B9.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[lower, pleasant, final] Lou's in Florida now.",
+ "scene": {
+  "file": "audio/voice/source/B9.06.take1.wav",
+  "start": 0.18,
+  "end": 1.79
+ },
+ "seconds": 1.61,
+ "words": {
+  "start": 0.06,
+  "end": 1.74
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.047,
+   "end": 0.06
+  },
+  {
+   "c": "L",
+   "start": 0.06,
+   "end": 0.113
+  },
+  {
+   "c": "o",
+   "start": 0.113,
+   "end": 0.167
+  },
+  {
+   "c": "u",
+   "start": 0.167,
+   "end": 0.22
+  },
+  {
+   "c": "'",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "s",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": " ",
+   "start": 0.38,
+   "end": 0.46
+  },
+  {
+   "c": "i",
+   "start": 0.46,
+   "end": 0.5
+  },
+  {
+   "c": "n",
+   "start": 0.5,
+   "end": 0.54
+  },
+  {
+   "c": " ",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": "F",
+   "start": 0.62,
+   "end": 0.677
+  },
+  {
+   "c": "l",
+   "start": 0.677,
+   "end": 0.734
+  },
+  {
+   "c": "o",
+   "start": 0.734,
+   "end": 0.791
+  },
+  {
+   "c": "r",
+   "start": 0.791,
+   "end": 0.849
+  },
+  {
+   "c": "i",
+   "start": 0.849,
+   "end": 0.906
+  },
+  {
+   "c": "d",
+   "start": 0.906,
+   "end": 0.963
+  },
+  {
+   "c": "a",
+   "start": 0.963,
+   "end": 1.02
+  },
+  {
+   "c": " ",
+   "start": 1.02,
+   "end": 1.1
+  },
+  {
+   "c": "n",
+   "start": 1.1,
+   "end": 1.207
+  },
+  {
+   "c": "o",
+   "start": 1.207,
+   "end": 1.313
+  },
+  {
+   "c": "w",
+   "start": 1.313,
+   "end": 1.42
+  },
+  {
+   "c": ".",
+   "start": 1.42,
+   "end": 1.74
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "firstTakeShips": {
+  "rule": "kit/addenda/009, section 5; the lead's mail B777 (1), Dec 5, 2026",
+  "heard": "B9.06: the row \"Lou's in Florida now.\"; small.en heard \"Lose in Florida now.\"; medium.en heard \"Lose in Florida now.\" (both hearings hear the same other word in a word's place, on a line voiced alone: the line's one remake)"
+ },
+ "wordTimes": [
+  {
+   "w": "Lou's",
+   "start": 0.06,
+   "end": 0.38
+  },
+  {
+   "w": "in",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "w": "Florida",
+   "start": 0.62,
+   "end": 1.02
+  },
+  {
+   "w": "now.",
+   "start": 1.1,
+   "end": 1.42
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "26013bf73a0d5f5a",
+  "sound": {
+   "from": 0.03,
+   "to": 1.49
+  },
+  "firstWordAfterSound": 0.03
+ }
+}

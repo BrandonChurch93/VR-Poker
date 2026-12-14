@@ -1,0 +1,140 @@
+{
+ "id": "D1.45",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D1.m07",
+ "take": "rest.D1.m07.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[exactly the same] Also handled.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m07.take1.wav",
+  "start": 4.79,
+  "end": 6.06
+ },
+ "seconds": 1.27,
+ "words": {
+  "start": -0.71,
+  "end": 0.61
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.121,
+   "end": 0.121
+  },
+  {
+   "c": "A",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": "l",
+   "start": 0.141,
+   "end": 0.302
+  },
+  {
+   "c": "s",
+   "start": 0.302,
+   "end": 0.423
+  },
+  {
+   "c": "o",
+   "start": 0.423,
+   "end": 0.443
+  },
+  {
+   "c": " ",
+   "start": 0.443,
+   "end": 0.585
+  },
+  {
+   "c": "h",
+   "start": 0.585,
+   "end": 0.706
+  },
+  {
+   "c": "a",
+   "start": 0.706,
+   "end": 0.746
+  },
+  {
+   "c": "n",
+   "start": 0.746,
+   "end": 0.806
+  },
+  {
+   "c": "d",
+   "start": 0.806,
+   "end": 0.907
+  },
+  {
+   "c": "l",
+   "start": 0.907,
+   "end": 0.947
+  },
+  {
+   "c": "e",
+   "start": 0.947,
+   "end": 0.988
+  },
+  {
+   "c": "d",
+   "start": 0.988,
+   "end": 1.089
+  },
+  {
+   "c": ".",
+   "start": 1.089,
+   "end": 1.089
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Also",
+   "start": 0.121,
+   "end": 0.443
+  },
+  {
+   "w": "handled.",
+   "start": 0.585,
+   "end": 1.089
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "98512335b2b02132",
+  "sound": {
+   "from": 0.03,
+   "to": 1.16
+  },
+  "firstWordAfterSound": 0.091,
+  "movedBy": {
+   "start": {
+    "w": "Also",
+    "by": 0.831,
+    "timing": -0.71,
+    "tool": 0.121
+   },
+   "end": {
+    "w": "Also",
+    "by": 0.753,
+    "timing": -0.31,
+    "tool": 0.443
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Also",
+   "handled."
+  ]
+ }
+}

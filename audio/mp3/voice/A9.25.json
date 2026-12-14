@@ -1,0 +1,283 @@
+{
+ "id": "A9.25",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A9.25",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.25.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[pleased, showing it off] Straight — five in a row, like ducks.",
+ "scene": {
+  "file": "audio/voice/source/A9.25.take1.wav",
+  "start": 0.02,
+  "end": 3.36
+ },
+ "seconds": 3.34,
+ "words": {
+  "start": 0.22,
+  "end": 3.34
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.221,
+   "end": 0.221
+  },
+  {
+   "c": "S",
+   "start": 0.221,
+   "end": 0.322
+  },
+  {
+   "c": "t",
+   "start": 0.322,
+   "end": 0.362
+  },
+  {
+   "c": "r",
+   "start": 0.362,
+   "end": 0.503
+  },
+  {
+   "c": "a",
+   "start": 0.503,
+   "end": 0.523
+  },
+  {
+   "c": "i",
+   "start": 0.523,
+   "end": 0.563
+  },
+  {
+   "c": "g",
+   "start": 0.563,
+   "end": 0.604
+  },
+  {
+   "c": "h",
+   "start": 0.604,
+   "end": 0.644
+  },
+  {
+   "c": "t",
+   "start": 0.644,
+   "end": 0.684
+  },
+  {
+   "c": " ",
+   "start": 0.684,
+   "end": 1.147
+  },
+  {
+   "c": "—",
+   "start": 0.684,
+   "end": 1.147
+  },
+  {
+   "c": " ",
+   "start": 0.684,
+   "end": 1.147
+  },
+  {
+   "c": "f",
+   "start": 1.147,
+   "end": 1.328
+  },
+  {
+   "c": "i",
+   "start": 1.328,
+   "end": 1.388
+  },
+  {
+   "c": "v",
+   "start": 1.388,
+   "end": 1.408
+  },
+  {
+   "c": "e",
+   "start": 1.408,
+   "end": 1.429
+  },
+  {
+   "c": " ",
+   "start": 1.429,
+   "end": 1.489
+  },
+  {
+   "c": "i",
+   "start": 1.489,
+   "end": 1.509
+  },
+  {
+   "c": "n",
+   "start": 1.509,
+   "end": 1.529
+  },
+  {
+   "c": " ",
+   "start": 1.529,
+   "end": 1.61
+  },
+  {
+   "c": "a",
+   "start": 1.61,
+   "end": 1.63
+  },
+  {
+   "c": " ",
+   "start": 1.63,
+   "end": 1.69
+  },
+  {
+   "c": "r",
+   "start": 1.69,
+   "end": 1.851
+  },
+  {
+   "c": "o",
+   "start": 1.851,
+   "end": 1.891
+  },
+  {
+   "c": "w",
+   "start": 1.891,
+   "end": 1.911
+  },
+  {
+   "c": ",",
+   "start": 1.911,
+   "end": 1.911
+  },
+  {
+   "c": " ",
+   "start": 1.911,
+   "end": 2.294
+  },
+  {
+   "c": "l",
+   "start": 2.294,
+   "end": 2.394
+  },
+  {
+   "c": "i",
+   "start": 2.394,
+   "end": 2.435
+  },
+  {
+   "c": "k",
+   "start": 2.435,
+   "end": 2.455
+  },
+  {
+   "c": "e",
+   "start": 2.455,
+   "end": 2.495
+  },
+  {
+   "c": " ",
+   "start": 2.495,
+   "end": 2.676
+  },
+  {
+   "c": "d",
+   "start": 2.676,
+   "end": 2.837
+  },
+  {
+   "c": "u",
+   "start": 2.837,
+   "end": 2.877
+  },
+  {
+   "c": "c",
+   "start": 2.877,
+   "end": 2.917
+  },
+  {
+   "c": "k",
+   "start": 2.917,
+   "end": 2.998
+  },
+  {
+   "c": "s",
+   "start": 2.998,
+   "end": 3.038
+  },
+  {
+   "c": ".",
+   "start": 3.038,
+   "end": 3.038
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Straight",
+   "start": 0.221,
+   "end": 0.684
+  },
+  {
+   "w": "five",
+   "start": 1.147,
+   "end": 1.429
+  },
+  {
+   "w": "in",
+   "start": 1.489,
+   "end": 1.529
+  },
+  {
+   "w": "a",
+   "start": 1.61,
+   "end": 1.63
+  },
+  {
+   "w": "row,",
+   "start": 1.69,
+   "end": 1.911
+  },
+  {
+   "w": "like",
+   "start": 2.294,
+   "end": 2.495
+  },
+  {
+   "w": "ducks.",
+   "start": 2.676,
+   "end": 3.038
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c07044dc3b69bfbb",
+  "sound": {
+   "from": 0.03,
+   "to": 3.23
+  },
+  "firstWordAfterSound": 0.191,
+  "movedBy": {
+   "start": {
+    "w": "five",
+    "by": 0.033,
+    "timing": 1.18,
+    "tool": 1.147
+   },
+   "end": {
+    "w": "ducks.",
+    "by": 0.142,
+    "timing": 3.18,
+    "tool": 3.038
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

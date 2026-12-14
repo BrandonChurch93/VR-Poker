@@ -1,0 +1,170 @@
+{
+ "id": "E8.06",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.E8.m03",
+ "take": "rest.E8.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, indignant] I am not puffing!",
+ "scene": {
+  "file": "audio/voice/source/rest.E8.m03.take1.wav",
+  "start": 1.4,
+  "end": 3.17
+ },
+ "seconds": 1.77,
+ "words": {
+  "start": -0.2,
+  "end": 1.56
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.181
+  },
+  {
+   "c": "I",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.362
+  },
+  {
+   "c": "a",
+   "start": 0.362,
+   "end": 0.382
+  },
+  {
+   "c": "m",
+   "start": 0.382,
+   "end": 0.402
+  },
+  {
+   "c": " ",
+   "start": 0.402,
+   "end": 0.603
+  },
+  {
+   "c": "n",
+   "start": 0.603,
+   "end": 0.704
+  },
+  {
+   "c": "o",
+   "start": 0.704,
+   "end": 0.784
+  },
+  {
+   "c": "t",
+   "start": 0.784,
+   "end": 0.805
+  },
+  {
+   "c": " ",
+   "start": 0.805,
+   "end": 1.026
+  },
+  {
+   "c": "p",
+   "start": 1.026,
+   "end": 1.167
+  },
+  {
+   "c": "u",
+   "start": 1.167,
+   "end": 1.187
+  },
+  {
+   "c": "f",
+   "start": 1.187,
+   "end": 1.287
+  },
+  {
+   "c": "f",
+   "start": 1.287,
+   "end": 1.428
+  },
+  {
+   "c": "i",
+   "start": 1.428,
+   "end": 1.448
+  },
+  {
+   "c": "n",
+   "start": 1.448,
+   "end": 1.509
+  },
+  {
+   "c": "g",
+   "start": 1.509,
+   "end": 1.649
+  },
+  {
+   "c": "!",
+   "start": 1.649,
+   "end": 1.649
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "w": "am",
+   "start": 0.362,
+   "end": 0.402
+  },
+  {
+   "w": "not",
+   "start": 0.603,
+   "end": 0.805
+  },
+  {
+   "w": "puffing!",
+   "start": 1.026,
+   "end": 1.649
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "da6369c3c185d432",
+  "sound": {
+   "from": 0.03,
+   "to": 1.65
+  },
+  "firstWordAfterSound": 0.151,
+  "movedBy": {
+   "start": {
+    "w": "am",
+    "by": 0.402,
+    "timing": -0.04,
+    "tool": 0.362
+   },
+   "end": {
+    "w": "puffing!",
+    "by": 0.409,
+    "timing": 1.24,
+    "tool": 1.649
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "I",
+   "am"
+  ]
+ }
+}

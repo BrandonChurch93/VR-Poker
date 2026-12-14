@@ -1,0 +1,116 @@
+{
+ "id": "G4.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.G4.m01",
+ "take": "rest.G4.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[flat, instant] Not anymore.",
+ "scene": {
+  "file": "audio/voice/source/rest.G4.m01.take1.wav",
+  "start": 2.82,
+  "end": 3.94
+ },
+ "seconds": 1.12,
+ "words": {
+  "start": 0.14,
+  "end": 1.26
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.113,
+   "end": 0.14
+  },
+  {
+   "c": "N",
+   "start": 0.14,
+   "end": 0.193
+  },
+  {
+   "c": "o",
+   "start": 0.193,
+   "end": 0.247
+  },
+  {
+   "c": "t",
+   "start": 0.247,
+   "end": 0.3
+  },
+  {
+   "c": " ",
+   "start": 0.3,
+   "end": 0.38
+  },
+  {
+   "c": "a",
+   "start": 0.38,
+   "end": 0.42
+  },
+  {
+   "c": "n",
+   "start": 0.42,
+   "end": 0.46
+  },
+  {
+   "c": "y",
+   "start": 0.46,
+   "end": 0.54
+  },
+  {
+   "c": "m",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": "o",
+   "start": 0.62,
+   "end": 0.727
+  },
+  {
+   "c": "r",
+   "start": 0.727,
+   "end": 0.833
+  },
+  {
+   "c": "e",
+   "start": 0.833,
+   "end": 0.94
+  },
+  {
+   "c": ".",
+   "start": 0.94,
+   "end": 1.26
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Not",
+   "start": 0.14,
+   "end": 0.3
+  },
+  {
+   "w": "anymore.",
+   "start": 0.38,
+   "end": 0.94
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "09ded6fb664cda4f",
+  "sound": {
+   "from": 0.03,
+   "to": 1
+  },
+  "firstWordAfterSound": 0.11
+ }
+}

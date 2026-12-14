@@ -1,0 +1,88 @@
+{
+ "id": "A5.14",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A5.14",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.14.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[quick, eager] Two.",
+ "scene": {
+  "file": "audio/voice/source/A5.14.take1.wav",
+  "start": 0.01,
+  "end": 0.6
+ },
+ "seconds": 0.59,
+ "words": {
+  "start": 0.07,
+  "end": 0.71
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.061
+  },
+  {
+   "c": "T",
+   "start": 0.061,
+   "end": 0.102
+  },
+  {
+   "c": "w",
+   "start": 0.102,
+   "end": 0.203
+  },
+  {
+   "c": "o",
+   "start": 0.203,
+   "end": 0.224
+  },
+  {
+   "c": ".",
+   "start": 0.224,
+   "end": 0.224
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Two.",
+   "start": 0.061,
+   "end": 0.224
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "7cc5b253563becba",
+  "sound": {
+   "from": 0.03,
+   "to": 0.47
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "Two.",
+    "by": 0.009,
+    "timing": 0.07,
+    "tool": 0.061
+   },
+   "end": {
+    "w": "Two.",
+    "by": 0.166,
+    "timing": 0.39,
+    "tool": 0.224
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

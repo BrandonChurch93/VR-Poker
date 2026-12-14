@@ -1,0 +1,414 @@
+{
+ "id": "E5.08",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.E5.m03",
+ "take": "rest.E5.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[eager, egging you on] [giggles] Do the peanut thing again. I want to see Vince laugh.",
+ "scene": {
+  "file": "audio/voice/source/rest.E5.m03.take1.wav",
+  "start": 0.02,
+  "end": 4.11
+ },
+ "seconds": 4.09,
+ "words": {
+  "start": 1.26,
+  "end": 4.22
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.263,
+   "end": 1.263
+  },
+  {
+   "c": " ",
+   "start": 1.263,
+   "end": 1.263
+  },
+  {
+   "c": "D",
+   "start": 1.263,
+   "end": 1.323
+  },
+  {
+   "c": "o",
+   "start": 1.323,
+   "end": 1.343
+  },
+  {
+   "c": " ",
+   "start": 1.343,
+   "end": 1.423
+  },
+  {
+   "c": "t",
+   "start": 1.423,
+   "end": 1.484
+  },
+  {
+   "c": "h",
+   "start": 1.484,
+   "end": 1.504
+  },
+  {
+   "c": "e",
+   "start": 1.504,
+   "end": 1.524
+  },
+  {
+   "c": " ",
+   "start": 1.524,
+   "end": 1.584
+  },
+  {
+   "c": "p",
+   "start": 1.584,
+   "end": 1.664
+  },
+  {
+   "c": "e",
+   "start": 1.664,
+   "end": 1.704
+  },
+  {
+   "c": "a",
+   "start": 1.704,
+   "end": 1.724
+  },
+  {
+   "c": "n",
+   "start": 1.724,
+   "end": 1.845
+  },
+  {
+   "c": "u",
+   "start": 1.845,
+   "end": 1.885
+  },
+  {
+   "c": "t",
+   "start": 1.885,
+   "end": 1.905
+  },
+  {
+   "c": " ",
+   "start": 1.905,
+   "end": 1.945
+  },
+  {
+   "c": "t",
+   "start": 1.945,
+   "end": 1.965
+  },
+  {
+   "c": "h",
+   "start": 1.965,
+   "end": 2.025
+  },
+  {
+   "c": "i",
+   "start": 2.025,
+   "end": 2.045
+  },
+  {
+   "c": "n",
+   "start": 2.045,
+   "end": 2.065
+  },
+  {
+   "c": "g",
+   "start": 2.065,
+   "end": 2.085
+  },
+  {
+   "c": " ",
+   "start": 2.085,
+   "end": 2.165
+  },
+  {
+   "c": "a",
+   "start": 2.165,
+   "end": 2.225
+  },
+  {
+   "c": "g",
+   "start": 2.225,
+   "end": 2.286
+  },
+  {
+   "c": "a",
+   "start": 2.286,
+   "end": 2.306
+  },
+  {
+   "c": "i",
+   "start": 2.306,
+   "end": 2.346
+  },
+  {
+   "c": "n",
+   "start": 2.346,
+   "end": 2.366
+  },
+  {
+   "c": ".",
+   "start": 2.366,
+   "end": 2.366
+  },
+  {
+   "c": " ",
+   "start": 2.366,
+   "end": 2.767
+  },
+  {
+   "c": "I",
+   "start": 2.767,
+   "end": 2.787
+  },
+  {
+   "c": " ",
+   "start": 2.787,
+   "end": 2.867
+  },
+  {
+   "c": "w",
+   "start": 2.867,
+   "end": 2.887
+  },
+  {
+   "c": "a",
+   "start": 2.887,
+   "end": 2.907
+  },
+  {
+   "c": "n",
+   "start": 2.907,
+   "end": 2.947
+  },
+  {
+   "c": "t",
+   "start": 2.947,
+   "end": 2.967
+  },
+  {
+   "c": " ",
+   "start": 2.967,
+   "end": 3.007
+  },
+  {
+   "c": "t",
+   "start": 3.007,
+   "end": 3.027
+  },
+  {
+   "c": "o",
+   "start": 3.027,
+   "end": 3.047
+  },
+  {
+   "c": " ",
+   "start": 3.047,
+   "end": 3.088
+  },
+  {
+   "c": "s",
+   "start": 3.088,
+   "end": 3.128
+  },
+  {
+   "c": "e",
+   "start": 3.128,
+   "end": 3.188
+  },
+  {
+   "c": "e",
+   "start": 3.188,
+   "end": 3.208
+  },
+  {
+   "c": " ",
+   "start": 3.208,
+   "end": 3.268
+  },
+  {
+   "c": "V",
+   "start": 3.268,
+   "end": 3.308
+  },
+  {
+   "c": "i",
+   "start": 3.308,
+   "end": 3.348
+  },
+  {
+   "c": "n",
+   "start": 3.348,
+   "end": 3.428
+  },
+  {
+   "c": "c",
+   "start": 3.428,
+   "end": 3.448
+  },
+  {
+   "c": "e",
+   "start": 3.448,
+   "end": 3.489
+  },
+  {
+   "c": " ",
+   "start": 3.489,
+   "end": 3.569
+  },
+  {
+   "c": "l",
+   "start": 3.569,
+   "end": 3.709
+  },
+  {
+   "c": "a",
+   "start": 3.709,
+   "end": 3.749
+  },
+  {
+   "c": "u",
+   "start": 3.749,
+   "end": 3.789
+  },
+  {
+   "c": "g",
+   "start": 3.789,
+   "end": 3.809
+  },
+  {
+   "c": "h",
+   "start": 3.809,
+   "end": 3.849
+  },
+  {
+   "c": ".",
+   "start": 3.849,
+   "end": 3.849
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Do",
+   "start": 1.263,
+   "end": 1.343
+  },
+  {
+   "w": "the",
+   "start": 1.423,
+   "end": 1.524
+  },
+  {
+   "w": "peanut",
+   "start": 1.584,
+   "end": 1.905
+  },
+  {
+   "w": "thing",
+   "start": 1.945,
+   "end": 2.085
+  },
+  {
+   "w": "again.",
+   "start": 2.165,
+   "end": 2.366
+  },
+  {
+   "w": "I",
+   "start": 2.767,
+   "end": 2.787
+  },
+  {
+   "w": "want",
+   "start": 2.867,
+   "end": 2.967
+  },
+  {
+   "w": "to",
+   "start": 3.007,
+   "end": 3.047
+  },
+  {
+   "w": "see",
+   "start": 3.088,
+   "end": 3.208
+  },
+  {
+   "w": "Vince",
+   "start": 3.268,
+   "end": 3.489
+  },
+  {
+   "w": "laugh.",
+   "start": 3.569,
+   "end": 3.849
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a ruling: the forced aligner's times as they stand, listen-first",
+  "by": "the forced aligner",
+  "why": "the tool is not sure of \"the\" (score 0.065, at 1.423 to 1.524 s): its own score for the word is under 0.1; the row ships the tool's times as they stand all the same, listen-first, at no cost (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a578433750e9b74e",
+  "sound": {
+   "from": 0.03,
+   "to": 3.99
+  },
+  "firstWordAfterSound": 1.233,
+  "wordlessStart": {
+   "start": 0.03,
+   "end": 1.263,
+   "heard": "",
+   "measured": true,
+   "by": "the file's own sound (MEASURED), no hearing",
+   "rule": "the lead's ruling B2180 (2), Dec 6, 2026",
+   "note": "the file sounds before the row's first word and the script's `sound_lead` asks for a wordless sound there: `start` is the file's first sounding slice and `end` the end of that sound as the lead named it, read off the file (MEASURED); `heard` is empty, for no hearing wrote a syllable for it. What the sound is: UNKNOWN until a person has heard it"
+  },
+  "ruled": {
+   "rule": "the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand",
+   "fault": "the tool is not sure of \"the\" (score 0.065, at 1.423 to 1.524 s): its own score for the word is under 0.1",
+   "scores": [
+    0.589,
+    0.065,
+    0.608,
+    0.998,
+    1,
+    0.975,
+    0.946,
+    0.994,
+    0.999,
+    0.921,
+    0.997
+   ],
+   "listenFirst": true,
+   "note": "the lead named this row: the forced aligner placed every word inside the file's sound, and its own measure names a fault in its answer (`fault`; `scores`: its own score for each word, 0 to 1). The times ship as the tool gave them, so that a caption and a mouth follow the sound; the row is listen-first for that fault. A tool's times (STATED), heard by nobody: whether the row says its words is UNKNOWN until Brandon has heard it."
+  },
+  "movedBy": {
+   "start": {
+    "w": "Do",
+    "by": 0,
+    "timing": 1.263,
+    "tool": 1.263
+   },
+   "end": {
+    "w": "Do",
+    "by": 0,
+    "timing": 1.343,
+    "tool": 1.343
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

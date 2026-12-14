@@ -1,0 +1,333 @@
+{
+ "id": "C1.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C1.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C1.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[proud, then honest] That's the good stuff. Well, that's the stuff.",
+ "scene": {
+  "file": "audio/voice/source/C1.01.take1.wav",
+  "start": 0,
+  "end": 3.61
+ },
+ "seconds": 3.61,
+ "words": {
+  "start": 0.296,
+  "end": 3.68
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "T",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "c": "h",
+   "start": 0.08,
+   "end": 0.18
+  },
+  {
+   "c": "a",
+   "start": 0.18,
+   "end": 0.241
+  },
+  {
+   "c": "t",
+   "start": 0.241,
+   "end": 0.301
+  },
+  {
+   "c": "'",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": "s",
+   "start": 0.321,
+   "end": 0.361
+  },
+  {
+   "c": " ",
+   "start": 0.361,
+   "end": 0.461
+  },
+  {
+   "c": "t",
+   "start": 0.461,
+   "end": 0.481
+  },
+  {
+   "c": "h",
+   "start": 0.481,
+   "end": 0.541
+  },
+  {
+   "c": "e",
+   "start": 0.541,
+   "end": 0.562
+  },
+  {
+   "c": " ",
+   "start": 0.562,
+   "end": 0.702
+  },
+  {
+   "c": "g",
+   "start": 0.702,
+   "end": 0.762
+  },
+  {
+   "c": "o",
+   "start": 0.762,
+   "end": 0.842
+  },
+  {
+   "c": "o",
+   "start": 0.842,
+   "end": 0.882
+  },
+  {
+   "c": "d",
+   "start": 0.882,
+   "end": 0.902
+  },
+  {
+   "c": " ",
+   "start": 0.902,
+   "end": 1.023
+  },
+  {
+   "c": "s",
+   "start": 1.023,
+   "end": 1.083
+  },
+  {
+   "c": "t",
+   "start": 1.083,
+   "end": 1.203
+  },
+  {
+   "c": "u",
+   "start": 1.203,
+   "end": 1.223
+  },
+  {
+   "c": "f",
+   "start": 1.223,
+   "end": 1.304
+  },
+  {
+   "c": "f",
+   "start": 1.304,
+   "end": 1.324
+  },
+  {
+   "c": ".",
+   "start": 1.324,
+   "end": 1.324
+  },
+  {
+   "c": " ",
+   "start": 1.324,
+   "end": 1.845
+  },
+  {
+   "c": "W",
+   "start": 1.845,
+   "end": 1.925
+  },
+  {
+   "c": "e",
+   "start": 1.925,
+   "end": 1.986
+  },
+  {
+   "c": "l",
+   "start": 1.986,
+   "end": 2.066
+  },
+  {
+   "c": "l",
+   "start": 2.066,
+   "end": 2.086
+  },
+  {
+   "c": ",",
+   "start": 2.086,
+   "end": 2.086
+  },
+  {
+   "c": " ",
+   "start": 2.086,
+   "end": 2.447
+  },
+  {
+   "c": "t",
+   "start": 2.447,
+   "end": 2.467
+  },
+  {
+   "c": "h",
+   "start": 2.467,
+   "end": 2.567
+  },
+  {
+   "c": "a",
+   "start": 2.567,
+   "end": 2.607
+  },
+  {
+   "c": "t",
+   "start": 2.607,
+   "end": 2.667
+  },
+  {
+   "c": "'",
+   "start": 2.667,
+   "end": 2.687
+  },
+  {
+   "c": "s",
+   "start": 2.687,
+   "end": 2.728
+  },
+  {
+   "c": " ",
+   "start": 2.728,
+   "end": 2.808
+  },
+  {
+   "c": "t",
+   "start": 2.808,
+   "end": 2.828
+  },
+  {
+   "c": "h",
+   "start": 2.828,
+   "end": 2.888
+  },
+  {
+   "c": "e",
+   "start": 2.888,
+   "end": 2.908
+  },
+  {
+   "c": " ",
+   "start": 2.908,
+   "end": 2.968
+  },
+  {
+   "c": "s",
+   "start": 2.968,
+   "end": 3.048
+  },
+  {
+   "c": "t",
+   "start": 3.048,
+   "end": 3.169
+  },
+  {
+   "c": "u",
+   "start": 3.169,
+   "end": 3.209
+  },
+  {
+   "c": "f",
+   "start": 3.209,
+   "end": 3.289
+  },
+  {
+   "c": "f",
+   "start": 3.289,
+   "end": 3.309
+  },
+  {
+   "c": ".",
+   "start": 3.309,
+   "end": 3.309
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "That's",
+   "start": 0.04,
+   "end": 0.361
+  },
+  {
+   "w": "the",
+   "start": 0.461,
+   "end": 0.562
+  },
+  {
+   "w": "good",
+   "start": 0.702,
+   "end": 0.902
+  },
+  {
+   "w": "stuff.",
+   "start": 1.023,
+   "end": 1.324
+  },
+  {
+   "w": "Well,",
+   "start": 1.845,
+   "end": 2.086
+  },
+  {
+   "w": "that's",
+   "start": 2.447,
+   "end": 2.728
+  },
+  {
+   "w": "the",
+   "start": 2.808,
+   "end": 2.908
+  },
+  {
+   "w": "stuff.",
+   "start": 2.968,
+   "end": 3.309
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e410046797f3c8b0",
+  "sound": {
+   "from": 0.02,
+   "to": 3.49
+  },
+  "firstWordAfterSound": 0.02,
+  "movedBy": {
+   "start": {
+    "w": "That's",
+    "by": 0.256,
+    "timing": 0.296,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "stuff.",
+    "by": 0.131,
+    "timing": 3.44,
+    "tool": 3.309
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

@@ -1,0 +1,337 @@
+{
+ "id": "G4.18",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.G4.m11",
+ "take": "rest.G4.m11.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[high, shrieking] It's chasing me! Uncle Sal, it's chasing me!",
+ "scene": {
+  "file": "audio/voice/source/rest.G4.m11.take1.wav",
+  "start": 0.02,
+  "end": 3.54
+ },
+ "seconds": 3.52,
+ "words": {
+  "start": 0.06,
+  "end": 3.347
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "I",
+   "start": 0.03,
+   "end": 0.133
+  },
+  {
+   "c": "t",
+   "start": 0.133,
+   "end": 0.267
+  },
+  {
+   "c": "'",
+   "start": 0.267,
+   "end": 0.267
+  },
+  {
+   "c": "s",
+   "start": 0.267,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 0.4
+  },
+  {
+   "c": "c",
+   "start": 0.4,
+   "end": 0.437
+  },
+  {
+   "c": "h",
+   "start": 0.437,
+   "end": 0.474
+  },
+  {
+   "c": "a",
+   "start": 0.474,
+   "end": 0.511
+  },
+  {
+   "c": "s",
+   "start": 0.511,
+   "end": 0.549
+  },
+  {
+   "c": "i",
+   "start": 0.549,
+   "end": 0.586
+  },
+  {
+   "c": "n",
+   "start": 0.586,
+   "end": 0.623
+  },
+  {
+   "c": "g",
+   "start": 0.623,
+   "end": 0.66
+  },
+  {
+   "c": " ",
+   "start": 0.66,
+   "end": 0.66
+  },
+  {
+   "c": "m",
+   "start": 0.66,
+   "end": 0.92
+  },
+  {
+   "c": "e",
+   "start": 0.92,
+   "end": 1.18
+  },
+  {
+   "c": "!",
+   "start": 1.18,
+   "end": 1.18
+  },
+  {
+   "c": " ",
+   "start": 1.18,
+   "end": 1.58
+  },
+  {
+   "c": "U",
+   "start": 1.58,
+   "end": 1.604
+  },
+  {
+   "c": "n",
+   "start": 1.604,
+   "end": 1.628
+  },
+  {
+   "c": "c",
+   "start": 1.628,
+   "end": 1.652
+  },
+  {
+   "c": "l",
+   "start": 1.652,
+   "end": 1.676
+  },
+  {
+   "c": "e",
+   "start": 1.676,
+   "end": 1.7
+  },
+  {
+   "c": " ",
+   "start": 1.7,
+   "end": 1.7
+  },
+  {
+   "c": "S",
+   "start": 1.7,
+   "end": 1.833
+  },
+  {
+   "c": "a",
+   "start": 1.833,
+   "end": 1.967
+  },
+  {
+   "c": "l",
+   "start": 1.967,
+   "end": 2.1
+  },
+  {
+   "c": ",",
+   "start": 2.1,
+   "end": 2.1
+  },
+  {
+   "c": " ",
+   "start": 2.1,
+   "end": 2.26
+  },
+  {
+   "c": "i",
+   "start": 2.26,
+   "end": 2.327
+  },
+  {
+   "c": "t",
+   "start": 2.327,
+   "end": 2.393
+  },
+  {
+   "c": "'",
+   "start": 2.393,
+   "end": 2.393
+  },
+  {
+   "c": "s",
+   "start": 2.393,
+   "end": 2.46
+  },
+  {
+   "c": " ",
+   "start": 2.46,
+   "end": 2.46
+  },
+  {
+   "c": "c",
+   "start": 2.46,
+   "end": 2.503
+  },
+  {
+   "c": "h",
+   "start": 2.503,
+   "end": 2.546
+  },
+  {
+   "c": "a",
+   "start": 2.546,
+   "end": 2.589
+  },
+  {
+   "c": "s",
+   "start": 2.589,
+   "end": 2.631
+  },
+  {
+   "c": "i",
+   "start": 2.631,
+   "end": 2.674
+  },
+  {
+   "c": "n",
+   "start": 2.674,
+   "end": 2.717
+  },
+  {
+   "c": "g",
+   "start": 2.717,
+   "end": 2.76
+  },
+  {
+   "c": " ",
+   "start": 2.76,
+   "end": 2.76
+  },
+  {
+   "c": "m",
+   "start": 2.76,
+   "end": 3.03
+  },
+  {
+   "c": "e",
+   "start": 3.03,
+   "end": 3.3
+  },
+  {
+   "c": "!",
+   "start": 3.3,
+   "end": 3.3
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "It's",
+   "start": 0.03,
+   "end": 0.4
+  },
+  {
+   "w": "chasing",
+   "start": 0.4,
+   "end": 0.66
+  },
+  {
+   "w": "me!",
+   "start": 0.66,
+   "end": 1.18
+  },
+  {
+   "w": "Uncle",
+   "start": 1.58,
+   "end": 1.7
+  },
+  {
+   "w": "Sal,",
+   "start": 1.7,
+   "end": 2.1
+  },
+  {
+   "w": "it's",
+   "start": 2.26,
+   "end": 2.46
+  },
+  {
+   "w": "chasing",
+   "start": 2.46,
+   "end": 2.76
+  },
+  {
+   "w": "me!",
+   "start": 2.76,
+   "end": 3.3
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"me!\" (score 0, at 3.359 to 3.399 s): its own score for the word is under 0.1; its 8 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "6f1bc6840f8baf4d",
+  "sound": {
+   "from": 0.03,
+   "to": 3.44
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "me!",
+    "by": 0.42,
+    "timing": 3.18,
+    "tool": 2.76
+   },
+   "end": {
+    "w": "chasing",
+    "by": 0.26,
+    "timing": 3.02,
+    "tool": 2.76
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "It's",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

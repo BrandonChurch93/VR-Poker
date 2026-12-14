@@ -1,0 +1,170 @@
+{
+ "id": "C2.04",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.C2.m02",
+ "take": "rest.C2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a plain report] The felt's ruined.",
+ "scene": {
+  "file": "audio/voice/source/rest.C2.m02.take1.wav",
+  "start": 3.77,
+  "end": 5.25
+ },
+ "seconds": 1.48,
+ "words": {
+  "start": -0.33,
+  "end": 0.796
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.061
+  },
+  {
+   "c": "T",
+   "start": 0.061,
+   "end": 0.081
+  },
+  {
+   "c": "h",
+   "start": 0.081,
+   "end": 0.122
+  },
+  {
+   "c": "e",
+   "start": 0.122,
+   "end": 0.142
+  },
+  {
+   "c": " ",
+   "start": 0.142,
+   "end": 0.304
+  },
+  {
+   "c": "f",
+   "start": 0.304,
+   "end": 0.405
+  },
+  {
+   "c": "e",
+   "start": 0.405,
+   "end": 0.446
+  },
+  {
+   "c": "l",
+   "start": 0.446,
+   "end": 0.527
+  },
+  {
+   "c": "t",
+   "start": 0.527,
+   "end": 0.568
+  },
+  {
+   "c": "'",
+   "start": 0.568,
+   "end": 0.588
+  },
+  {
+   "c": "s",
+   "start": 0.588,
+   "end": 0.608
+  },
+  {
+   "c": " ",
+   "start": 0.608,
+   "end": 0.77
+  },
+  {
+   "c": "r",
+   "start": 0.77,
+   "end": 0.892
+  },
+  {
+   "c": "u",
+   "start": 0.892,
+   "end": 1.014
+  },
+  {
+   "c": "i",
+   "start": 1.014,
+   "end": 1.054
+  },
+  {
+   "c": "n",
+   "start": 1.054,
+   "end": 1.115
+  },
+  {
+   "c": "e",
+   "start": 1.115,
+   "end": 1.135
+  },
+  {
+   "c": "d",
+   "start": 1.135,
+   "end": 1.257
+  },
+  {
+   "c": ".",
+   "start": 1.257,
+   "end": 1.257
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.061,
+   "end": 0.142
+  },
+  {
+   "w": "felt's",
+   "start": 0.304,
+   "end": 0.608
+  },
+  {
+   "w": "ruined.",
+   "start": 0.77,
+   "end": 1.257
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 2 words lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "a8b1ecda2dc06f2e",
+  "sound": {
+   "from": 0.03,
+   "to": 1.36
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "felt's",
+    "by": 0.394,
+    "timing": -0.09,
+    "tool": 0.304
+   },
+   "end": {
+    "w": "ruined.",
+    "by": 0.467,
+    "timing": 0.79,
+    "tool": 1.257
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "The",
+   "felt's"
+  ]
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "id": "C1.03",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "C1.03",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C1.03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, mild] Pace yourself.",
+ "scene": {
+  "file": "audio/voice/source/C1.03.take1.wav",
+  "start": 0,
+  "end": 1.52
+ },
+ "seconds": 1.52,
+ "words": {
+  "start": 0.16,
+  "end": 1.52
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.182,
+   "end": 0.182
+  },
+  {
+   "c": "P",
+   "start": 0.182,
+   "end": 0.304
+  },
+  {
+   "c": "a",
+   "start": 0.304,
+   "end": 0.405
+  },
+  {
+   "c": "c",
+   "start": 0.405,
+   "end": 0.426
+  },
+  {
+   "c": "e",
+   "start": 0.426,
+   "end": 0.466
+  },
+  {
+   "c": " ",
+   "start": 0.466,
+   "end": 0.527
+  },
+  {
+   "c": "y",
+   "start": 0.527,
+   "end": 0.567
+  },
+  {
+   "c": "o",
+   "start": 0.567,
+   "end": 0.588
+  },
+  {
+   "c": "u",
+   "start": 0.588,
+   "end": 0.628
+  },
+  {
+   "c": "r",
+   "start": 0.628,
+   "end": 0.709
+  },
+  {
+   "c": "s",
+   "start": 0.709,
+   "end": 0.871
+  },
+  {
+   "c": "e",
+   "start": 0.871,
+   "end": 0.892
+  },
+  {
+   "c": "l",
+   "start": 0.892,
+   "end": 0.953
+  },
+  {
+   "c": "f",
+   "start": 0.953,
+   "end": 0.973
+  },
+  {
+   "c": ".",
+   "start": 0.973,
+   "end": 0.973
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pace",
+   "start": 0.182,
+   "end": 0.466
+  },
+  {
+   "w": "yourself.",
+   "start": 0.527,
+   "end": 0.973
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "757b5f28362a6ea2",
+  "sound": {
+   "from": 0.02,
+   "to": 1.52
+  },
+  "firstWordAfterSound": 0.162,
+  "soundOutsideWords": {
+   "after": {
+    "start": 0.973,
+    "end": 1.52,
+    "sounds": 0.287,
+    "loudest": {
+     "at": 1.06,
+     "dbUnderPeak": 12.7
+    }
+   },
+   "seconds": 0.5,
+   "rule": "the lead's ruling B1398 (4)(b), Dec 6, 2026, 2:41 AM MT: a field for a sound after the row's last word, and for a sound before the first word of a row whose script asks for no wordless sound there, so that a mouth made from it carries a pulse while the file sounds outside the row's words",
+   "unknown": "what the sound is stays UNKNOWN to the build (a breath, a word drawn out, a sound of the room): nobody heard it; no word time is moved by this field",
+   "note": "MEASURED: the file sounds and no word of the row is placed there. `after` runs from the end of the row's last word to the end of the file's last sounding slice; `before` from the start of the file's first sounding slice to the start of the row's first word, written only for a row whose script asks for no wordless sound at its start. A stretch is written when it is longer than `seconds`; `sounds` is how much of it sounds, in seconds (slices of 0.01 s within 40 dB of the file's peak); `loudest` is the stretch's loudest slice: `at` its start in seconds from the file's start, `dbUnderPeak` how far its loudest sample lies under the file's own peak."
+  },
+  "movedBy": {
+   "start": {
+    "w": "yourself.",
+    "by": 0.073,
+    "timing": 0.6,
+    "tool": 0.527
+   },
+   "end": {
+    "w": "yourself.",
+    "by": 0.147,
+    "timing": 1.12,
+    "tool": 0.973
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

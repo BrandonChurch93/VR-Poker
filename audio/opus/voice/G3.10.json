@@ -1,0 +1,153 @@
+{
+ "id": "G3.10",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "G3.10",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.10.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, mild] Recess is over.",
+ "scene": {
+  "file": "audio/voice/source/G3.10.take1.wav",
+  "start": 0.09,
+  "end": 1.59
+ },
+ "seconds": 1.5,
+ "words": {
+  "start": 0.07,
+  "end": 1.59
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.122,
+   "end": 0.122
+  },
+  {
+   "c": "R",
+   "start": 0.122,
+   "end": 0.223
+  },
+  {
+   "c": "e",
+   "start": 0.223,
+   "end": 0.324
+  },
+  {
+   "c": "c",
+   "start": 0.324,
+   "end": 0.446
+  },
+  {
+   "c": "e",
+   "start": 0.446,
+   "end": 0.466
+  },
+  {
+   "c": "s",
+   "start": 0.466,
+   "end": 0.547
+  },
+  {
+   "c": "s",
+   "start": 0.547,
+   "end": 0.568
+  },
+  {
+   "c": " ",
+   "start": 0.568,
+   "end": 0.649
+  },
+  {
+   "c": "i",
+   "start": 0.649,
+   "end": 0.689
+  },
+  {
+   "c": "s",
+   "start": 0.689,
+   "end": 0.709
+  },
+  {
+   "c": " ",
+   "start": 0.709,
+   "end": 0.892
+  },
+  {
+   "c": "o",
+   "start": 0.892,
+   "end": 0.953
+  },
+  {
+   "c": "v",
+   "start": 0.953,
+   "end": 1.014
+  },
+  {
+   "c": "e",
+   "start": 1.014,
+   "end": 1.054
+  },
+  {
+   "c": "r",
+   "start": 1.054,
+   "end": 1.155
+  },
+  {
+   "c": ".",
+   "start": 1.155,
+   "end": 1.155
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Recess",
+   "start": 0.122,
+   "end": 0.568
+  },
+  {
+   "w": "is",
+   "start": 0.649,
+   "end": 0.709
+  },
+  {
+   "w": "over.",
+   "start": 0.892,
+   "end": 1.155
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e771f75cc4341a97",
+  "sound": {
+   "from": 0.03,
+   "to": 1.38
+  },
+  "firstWordAfterSound": 0.092,
+  "movedBy": {
+   "start": {
+    "w": "over.",
+    "by": 0.102,
+    "timing": 0.79,
+    "tool": 0.892
+   },
+   "end": {
+    "w": "over.",
+    "by": 0.035,
+    "timing": 1.19,
+    "tool": 1.155
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

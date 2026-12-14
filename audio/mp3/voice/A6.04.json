@@ -1,0 +1,188 @@
+{
+ "id": "A6.04",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A6.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[sly, a warning in it] I'll check — for now.",
+ "scene": {
+  "file": "audio/voice/source/A6.04.take1.wav",
+  "start": 0.16,
+  "end": 2.56
+ },
+ "seconds": 2.4,
+ "words": {
+  "start": 0.08,
+  "end": 2.4
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.161
+  },
+  {
+   "c": "I",
+   "start": 0.161,
+   "end": 0.202
+  },
+  {
+   "c": "'",
+   "start": 0.202,
+   "end": 0.222
+  },
+  {
+   "c": "l",
+   "start": 0.222,
+   "end": 0.303
+  },
+  {
+   "c": "l",
+   "start": 0.303,
+   "end": 0.323
+  },
+  {
+   "c": " ",
+   "start": 0.323,
+   "end": 0.424
+  },
+  {
+   "c": "c",
+   "start": 0.424,
+   "end": 0.464
+  },
+  {
+   "c": "h",
+   "start": 0.464,
+   "end": 0.625
+  },
+  {
+   "c": "e",
+   "start": 0.625,
+   "end": 0.666
+  },
+  {
+   "c": "c",
+   "start": 0.666,
+   "end": 0.726
+  },
+  {
+   "c": "k",
+   "start": 0.726,
+   "end": 0.746
+  },
+  {
+   "c": " ",
+   "start": 0.746,
+   "end": 1.432
+  },
+  {
+   "c": "—",
+   "start": 0.746,
+   "end": 1.432
+  },
+  {
+   "c": " ",
+   "start": 0.746,
+   "end": 1.432
+  },
+  {
+   "c": "f",
+   "start": 1.432,
+   "end": 1.553
+  },
+  {
+   "c": "o",
+   "start": 1.553,
+   "end": 1.573
+  },
+  {
+   "c": "r",
+   "start": 1.573,
+   "end": 1.593
+  },
+  {
+   "c": " ",
+   "start": 1.593,
+   "end": 1.694
+  },
+  {
+   "c": "n",
+   "start": 1.694,
+   "end": 1.896
+  },
+  {
+   "c": "o",
+   "start": 1.896,
+   "end": 1.916
+  },
+  {
+   "c": "w",
+   "start": 1.916,
+   "end": 1.936
+  },
+  {
+   "c": ".",
+   "start": 1.936,
+   "end": 1.936
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'll",
+   "start": 0.161,
+   "end": 0.323
+  },
+  {
+   "w": "check",
+   "start": 0.424,
+   "end": 0.746
+  },
+  {
+   "w": "for",
+   "start": 1.432,
+   "end": 1.593
+  },
+  {
+   "w": "now.",
+   "start": 1.694,
+   "end": 1.936
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "2f353aed1eeb4019",
+  "sound": {
+   "from": 0.03,
+   "to": 2.15
+  },
+  "firstWordAfterSound": 0.131,
+  "movedBy": {
+   "start": {
+    "w": "I'll",
+    "by": 0.081,
+    "timing": 0.08,
+    "tool": 0.161
+   },
+   "end": {
+    "w": "now.",
+    "by": 0.144,
+    "timing": 2.08,
+    "tool": 1.936
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

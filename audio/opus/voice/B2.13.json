@@ -1,0 +1,259 @@
+{
+ "id": "B2.13",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.B2.m03",
+ "take": "rest.B2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[smug, breezy] I taught him everything he knows.",
+ "scene": {
+  "file": "audio/voice/source/rest.B2.m03.take1.wav",
+  "start": 3.98,
+  "end": 5.91
+ },
+ "seconds": 1.93,
+ "words": {
+  "start": 0.1,
+  "end": 1.952
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "I",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": " ",
+   "start": 0.161,
+   "end": 0.281
+  },
+  {
+   "c": "t",
+   "start": 0.281,
+   "end": 0.362
+  },
+  {
+   "c": "a",
+   "start": 0.362,
+   "end": 0.382
+  },
+  {
+   "c": "u",
+   "start": 0.382,
+   "end": 0.402
+  },
+  {
+   "c": "g",
+   "start": 0.402,
+   "end": 0.422
+  },
+  {
+   "c": "h",
+   "start": 0.422,
+   "end": 0.462
+  },
+  {
+   "c": "t",
+   "start": 0.462,
+   "end": 0.482
+  },
+  {
+   "c": " ",
+   "start": 0.482,
+   "end": 0.523
+  },
+  {
+   "c": "h",
+   "start": 0.523,
+   "end": 0.543
+  },
+  {
+   "c": "i",
+   "start": 0.543,
+   "end": 0.563
+  },
+  {
+   "c": "m",
+   "start": 0.563,
+   "end": 0.583
+  },
+  {
+   "c": " ",
+   "start": 0.583,
+   "end": 0.684
+  },
+  {
+   "c": "e",
+   "start": 0.684,
+   "end": 0.704
+  },
+  {
+   "c": "v",
+   "start": 0.704,
+   "end": 0.764
+  },
+  {
+   "c": "e",
+   "start": 0.764,
+   "end": 0.784
+  },
+  {
+   "c": "r",
+   "start": 0.784,
+   "end": 0.824
+  },
+  {
+   "c": "y",
+   "start": 0.824,
+   "end": 0.905
+  },
+  {
+   "c": "t",
+   "start": 0.905,
+   "end": 0.925
+  },
+  {
+   "c": "h",
+   "start": 0.925,
+   "end": 0.985
+  },
+  {
+   "c": "i",
+   "start": 0.985,
+   "end": 1.005
+  },
+  {
+   "c": "n",
+   "start": 1.005,
+   "end": 1.025
+  },
+  {
+   "c": "g",
+   "start": 1.025,
+   "end": 1.045
+  },
+  {
+   "c": " ",
+   "start": 1.045,
+   "end": 1.126
+  },
+  {
+   "c": "h",
+   "start": 1.126,
+   "end": 1.166
+  },
+  {
+   "c": "e",
+   "start": 1.166,
+   "end": 1.186
+  },
+  {
+   "c": " ",
+   "start": 1.186,
+   "end": 1.267
+  },
+  {
+   "c": "k",
+   "start": 1.267,
+   "end": 1.307
+  },
+  {
+   "c": "n",
+   "start": 1.307,
+   "end": 1.427
+  },
+  {
+   "c": "o",
+   "start": 1.427,
+   "end": 1.448
+  },
+  {
+   "c": "w",
+   "start": 1.448,
+   "end": 1.568
+  },
+  {
+   "c": "s",
+   "start": 1.568,
+   "end": 1.608
+  },
+  {
+   "c": ".",
+   "start": 1.608,
+   "end": 1.608
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "w": "taught",
+   "start": 0.281,
+   "end": 0.482
+  },
+  {
+   "w": "him",
+   "start": 0.523,
+   "end": 0.583
+  },
+  {
+   "w": "everything",
+   "start": 0.684,
+   "end": 1.045
+  },
+  {
+   "w": "he",
+   "start": 1.126,
+   "end": 1.186
+  },
+  {
+   "w": "knows.",
+   "start": 1.267,
+   "end": 1.608
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f29c186df52c3876",
+  "sound": {
+   "from": 0.02,
+   "to": 1.82
+  },
+  "firstWordAfterSound": 0.121,
+  "movedBy": {
+   "start": {
+    "w": "knows.",
+    "by": 0.153,
+    "timing": 1.42,
+    "tool": 1.267
+   },
+   "end": {
+    "w": "knows.",
+    "by": 0.332,
+    "timing": 1.94,
+    "tool": 1.608
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "knows."
+  ]
+ }
+}

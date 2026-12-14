@@ -1,0 +1,168 @@
+{
+ "id": "A9.32",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A9.32",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.32.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, not sorry] Full house. Sorry.",
+ "scene": {
+  "file": "audio/voice/source/A9.32.take1.wav",
+  "start": 0.07,
+  "end": 1.95
+ },
+ "seconds": 1.88,
+ "words": {
+  "start": 0.234,
+  "end": 1.93
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "F",
+   "start": 0.101,
+   "end": 0.182
+  },
+  {
+   "c": "u",
+   "start": 0.182,
+   "end": 0.222
+  },
+  {
+   "c": "l",
+   "start": 0.222,
+   "end": 0.283
+  },
+  {
+   "c": "l",
+   "start": 0.283,
+   "end": 0.323
+  },
+  {
+   "c": " ",
+   "start": 0.323,
+   "end": 0.364
+  },
+  {
+   "c": "h",
+   "start": 0.364,
+   "end": 0.485
+  },
+  {
+   "c": "o",
+   "start": 0.485,
+   "end": 0.505
+  },
+  {
+   "c": "u",
+   "start": 0.505,
+   "end": 0.586
+  },
+  {
+   "c": "s",
+   "start": 0.586,
+   "end": 0.627
+  },
+  {
+   "c": "e",
+   "start": 0.627,
+   "end": 0.647
+  },
+  {
+   "c": ".",
+   "start": 0.647,
+   "end": 0.647
+  },
+  {
+   "c": " ",
+   "start": 0.647,
+   "end": 1.314
+  },
+  {
+   "c": "S",
+   "start": 1.314,
+   "end": 1.455
+  },
+  {
+   "c": "o",
+   "start": 1.455,
+   "end": 1.476
+  },
+  {
+   "c": "r",
+   "start": 1.476,
+   "end": 1.557
+  },
+  {
+   "c": "r",
+   "start": 1.557,
+   "end": 1.658
+  },
+  {
+   "c": "y",
+   "start": 1.658,
+   "end": 1.678
+  },
+  {
+   "c": ".",
+   "start": 1.678,
+   "end": 1.678
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Full",
+   "start": 0.101,
+   "end": 0.323
+  },
+  {
+   "w": "house.",
+   "start": 0.364,
+   "end": 0.647
+  },
+  {
+   "w": "Sorry.",
+   "start": 1.314,
+   "end": 1.678
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "309604ddd6396237",
+  "sound": {
+   "from": 0.03,
+   "to": 1.76
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "Full",
+    "by": 0.133,
+    "timing": 0.234,
+    "tool": 0.101
+   },
+   "end": {
+    "w": "house.",
+    "by": 0.163,
+    "timing": 0.81,
+    "tool": 0.647
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

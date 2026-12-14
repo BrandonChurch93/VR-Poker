@@ -1,0 +1,189 @@
+{
+ "id": "G4.01",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.G4.m01",
+ "take": "rest.G4.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[suspicious, slow] Is that my hairspray?",
+ "scene": {
+  "file": "audio/voice/source/rest.G4.m01.take1.wav",
+  "start": 0.19,
+  "end": 2.69
+ },
+ "seconds": 2.5,
+ "words": {
+  "start": 0.05,
+  "end": 2.626
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "I",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "s",
+   "start": 0.161,
+   "end": 0.202
+  },
+  {
+   "c": " ",
+   "start": 0.202,
+   "end": 0.343
+  },
+  {
+   "c": "t",
+   "start": 0.343,
+   "end": 0.383
+  },
+  {
+   "c": "h",
+   "start": 0.383,
+   "end": 0.524
+  },
+  {
+   "c": "a",
+   "start": 0.524,
+   "end": 0.565
+  },
+  {
+   "c": "t",
+   "start": 0.565,
+   "end": 0.585
+  },
+  {
+   "c": " ",
+   "start": 0.585,
+   "end": 0.847
+  },
+  {
+   "c": "m",
+   "start": 0.847,
+   "end": 1.008
+  },
+  {
+   "c": "y",
+   "start": 1.008,
+   "end": 1.069
+  },
+  {
+   "c": " ",
+   "start": 1.069,
+   "end": 1.452
+  },
+  {
+   "c": "h",
+   "start": 1.452,
+   "end": 1.573
+  },
+  {
+   "c": "a",
+   "start": 1.573,
+   "end": 1.593
+  },
+  {
+   "c": "i",
+   "start": 1.593,
+   "end": 1.653
+  },
+  {
+   "c": "r",
+   "start": 1.653,
+   "end": 1.815
+  },
+  {
+   "c": "s",
+   "start": 1.815,
+   "end": 1.935
+  },
+  {
+   "c": "p",
+   "start": 1.935,
+   "end": 1.976
+  },
+  {
+   "c": "r",
+   "start": 1.976,
+   "end": 2.117
+  },
+  {
+   "c": "a",
+   "start": 2.117,
+   "end": 2.258
+  },
+  {
+   "c": "y",
+   "start": 2.258,
+   "end": 2.339
+  },
+  {
+   "c": "?",
+   "start": 2.339,
+   "end": 2.339
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Is",
+   "start": 0.141,
+   "end": 0.202
+  },
+  {
+   "w": "that",
+   "start": 0.343,
+   "end": 0.585
+  },
+  {
+   "w": "my",
+   "start": 0.847,
+   "end": 1.069
+  },
+  {
+   "w": "hairspray?",
+   "start": 1.452,
+   "end": 2.339
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "81cb8d102f1623fb",
+  "sound": {
+   "from": 0.02,
+   "to": 2.4
+  },
+  "firstWordAfterSound": 0.121,
+  "movedBy": {
+   "start": {
+    "w": "Is",
+    "by": 0.091,
+    "timing": 0.05,
+    "tool": 0.141
+   },
+   "end": {
+    "w": "hairspray?",
+    "by": 0.271,
+    "timing": 2.61,
+    "tool": 2.339
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "hairspray?"
+  ]
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "id": "A6.60",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A6.60",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.60.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, no change at all] Again.",
+ "scene": {
+  "file": "audio/voice/source/A6.60.take1.remake.wav",
+  "start": 1.24,
+  "end": 2.08
+ },
+ "seconds": 0.84,
+ "words": {
+  "start": 0.2,
+  "end": 0.68
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.2
+  },
+  {
+   "c": "A",
+   "start": 0.2,
+   "end": 0.296
+  },
+  {
+   "c": "g",
+   "start": 0.296,
+   "end": 0.392
+  },
+  {
+   "c": "a",
+   "start": 0.392,
+   "end": 0.488
+  },
+  {
+   "c": "i",
+   "start": 0.488,
+   "end": 0.584
+  },
+  {
+   "c": "n",
+   "start": 0.584,
+   "end": 0.68
+  },
+  {
+   "c": ".",
+   "start": 0.68,
+   "end": 0.84
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "halves": {
+  "decision": "M27",
+  "rule": "kit/addenda/009, section 6: the take holds the row's words twice with a measured silence between; it was cut at that silence at no cost",
+  "when": "Dec 6, 2026, 10:54:19 PM MT",
+  "takeBefore": "A6.60.take1.remake",
+  "silence": {
+   "from": 0.9,
+   "to": 1.39
+  },
+  "kept": "second",
+  "lettersLieIn": "second",
+  "lettersInTake": {
+   "start": 1.44,
+   "end": 1.92
+  },
+  "timedAgain": false,
+  "other": {
+   "file": "audio/voice/cuts/other/A6.60.wav",
+   "start": 0,
+   "end": 1.05
+  },
+  "heard": {
+   "first": {
+    "small.en": "again",
+    "medium.en": "again."
+   },
+   "second": {
+    "small.en": "again.",
+    "medium.en": "Again."
+   }
+  },
+  "tried": [
+   "A6.60.take1.remake"
+  ],
+  "b544": {
+   "rule": "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT",
+   "firstTake": false,
+   "measures": {
+    "first": {
+     "sounds": 1,
+     "runs": 1,
+     "oneSound": true,
+     "quietBefore": 0.14,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 41.7,
+     "pitch": {
+      "ends": "down",
+      "semitones": -5.213760878456064,
+      "frames": 30,
+      "from": 0.37,
+      "to": 0.615,
+      "hzFrom": 91.61115417226927,
+      "hzTo": 67.78862425062647
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -20.5
+    },
+    "second": {
+     "sounds": 1,
+     "runs": 1,
+     "oneSound": true,
+     "quietBefore": 0.15,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 42.5,
+     "pitch": {
+      "ends": "down",
+      "semitones": -5.997632487694066,
+      "frames": 30,
+      "from": 1.56,
+      "to": 1.705,
+      "hzFrom": 102.6259037215892,
+      "hzTo": 72.57739693588567
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -20.8
+    }
+   },
+   "rangeOfTheMan": {
+    "man": "Vince",
+    "lines": 148,
+    "min": -26.1,
+    "max": -14.8,
+    "lowest": "C14.07",
+    "highest": "E1.11"
+   },
+   "pitchNumbers": {
+    "frameSeconds": 0.04,
+    "hopSeconds": 0.005,
+    "minHz": 55,
+    "maxHz": 400,
+    "clarity": 0.5,
+    "silenceDbUnderPeak": 40,
+    "aroundMedian": 1.5,
+    "lastSeconds": 0.15,
+    "leastFrames": 6,
+    "holdsWithinSemitones": 1
+   },
+   "bothStretchesKept": [
+    "out/work/halves/A6.60.take1.remake.first.wav",
+    "out/work/halves/A6.60.take1.remake.second.wav"
+   ]
+  }
+ },
+ "wordTimes": [
+  {
+   "w": "Again.",
+   "start": 0.2,
+   "end": 0.68
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "04ced2ec24378457",
+  "sound": {
+   "from": 0.15,
+   "to": 0.69
+  },
+  "firstWordAfterSound": 0.05
+ }
+}

@@ -1,0 +1,101 @@
+{
+ "id": "D1.09",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m03",
+ "take": "rest.D1.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[quick, covering for you] He's shy.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m03.take1.wav",
+  "start": 2.54,
+  "end": 3.54
+ },
+ "seconds": 1,
+ "words": {
+  "start": 0.168,
+  "end": 0.78
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.155,
+   "end": 0.168
+  },
+  {
+   "c": "H",
+   "start": 0.168,
+   "end": 0.174
+  },
+  {
+   "c": "e",
+   "start": 0.174,
+   "end": 0.18
+  },
+  {
+   "c": "'",
+   "start": 0.18,
+   "end": 0.26
+  },
+  {
+   "c": "s",
+   "start": 0.26,
+   "end": 0.34
+  },
+  {
+   "c": " ",
+   "start": 0.34,
+   "end": 0.46
+  },
+  {
+   "c": "s",
+   "start": 0.46,
+   "end": 0.52
+  },
+  {
+   "c": "h",
+   "start": 0.52,
+   "end": 0.58
+  },
+  {
+   "c": "y",
+   "start": 0.58,
+   "end": 0.74
+  },
+  {
+   "c": ".",
+   "start": 0.74,
+   "end": 0.78
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "He's",
+   "start": 0.168,
+   "end": 0.34
+  },
+  {
+   "w": "shy.",
+   "start": 0.46,
+   "end": 0.74
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "69d5f6d9077ca3a2",
+  "sound": {
+   "from": 0.03,
+   "to": 0.89
+  },
+  "firstWordAfterSound": 0.138
+ }
+}

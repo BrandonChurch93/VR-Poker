@@ -1,0 +1,391 @@
+{
+ "id": "G2.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G2.02",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G2.02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[pleasant, firm] The first bottle was on the house. This one's on you.",
+ "scene": {
+  "file": "audio/voice/source/G2.02.take1.wav",
+  "start": 0.06,
+  "end": 3.62
+ },
+ "seconds": 3.56,
+ "words": {
+  "start": 0.02,
+  "end": 3.7
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "T",
+   "start": 0.06,
+   "end": 0.08
+  },
+  {
+   "c": "h",
+   "start": 0.08,
+   "end": 0.121
+  },
+  {
+   "c": "e",
+   "start": 0.121,
+   "end": 0.141
+  },
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.221
+  },
+  {
+   "c": "f",
+   "start": 0.221,
+   "end": 0.302
+  },
+  {
+   "c": "i",
+   "start": 0.302,
+   "end": 0.322
+  },
+  {
+   "c": "r",
+   "start": 0.322,
+   "end": 0.382
+  },
+  {
+   "c": "s",
+   "start": 0.382,
+   "end": 0.442
+  },
+  {
+   "c": "t",
+   "start": 0.442,
+   "end": 0.463
+  },
+  {
+   "c": " ",
+   "start": 0.463,
+   "end": 0.543
+  },
+  {
+   "c": "b",
+   "start": 0.543,
+   "end": 0.644
+  },
+  {
+   "c": "o",
+   "start": 0.644,
+   "end": 0.664
+  },
+  {
+   "c": "t",
+   "start": 0.664,
+   "end": 0.744
+  },
+  {
+   "c": "t",
+   "start": 0.744,
+   "end": 0.784
+  },
+  {
+   "c": "l",
+   "start": 0.784,
+   "end": 0.825
+  },
+  {
+   "c": "e",
+   "start": 0.825,
+   "end": 0.845
+  },
+  {
+   "c": " ",
+   "start": 0.845,
+   "end": 0.905
+  },
+  {
+   "c": "w",
+   "start": 0.905,
+   "end": 0.965
+  },
+  {
+   "c": "a",
+   "start": 0.965,
+   "end": 0.986
+  },
+  {
+   "c": "s",
+   "start": 0.986,
+   "end": 1.026
+  },
+  {
+   "c": " ",
+   "start": 1.026,
+   "end": 1.146
+  },
+  {
+   "c": "o",
+   "start": 1.146,
+   "end": 1.167
+  },
+  {
+   "c": "n",
+   "start": 1.167,
+   "end": 1.187
+  },
+  {
+   "c": " ",
+   "start": 1.187,
+   "end": 1.267
+  },
+  {
+   "c": "t",
+   "start": 1.267,
+   "end": 1.287
+  },
+  {
+   "c": "h",
+   "start": 1.287,
+   "end": 1.327
+  },
+  {
+   "c": "e",
+   "start": 1.327,
+   "end": 1.348
+  },
+  {
+   "c": " ",
+   "start": 1.348,
+   "end": 1.408
+  },
+  {
+   "c": "h",
+   "start": 1.408,
+   "end": 1.508
+  },
+  {
+   "c": "o",
+   "start": 1.508,
+   "end": 1.529
+  },
+  {
+   "c": "u",
+   "start": 1.529,
+   "end": 1.609
+  },
+  {
+   "c": "s",
+   "start": 1.609,
+   "end": 1.649
+  },
+  {
+   "c": "e",
+   "start": 1.649,
+   "end": 1.669
+  },
+  {
+   "c": ".",
+   "start": 1.669,
+   "end": 1.669
+  },
+  {
+   "c": " ",
+   "start": 1.669,
+   "end": 2.192
+  },
+  {
+   "c": "T",
+   "start": 2.192,
+   "end": 2.212
+  },
+  {
+   "c": "h",
+   "start": 2.212,
+   "end": 2.293
+  },
+  {
+   "c": "i",
+   "start": 2.293,
+   "end": 2.333
+  },
+  {
+   "c": "s",
+   "start": 2.333,
+   "end": 2.353
+  },
+  {
+   "c": " ",
+   "start": 2.353,
+   "end": 2.514
+  },
+  {
+   "c": "o",
+   "start": 2.514,
+   "end": 2.554
+  },
+  {
+   "c": "n",
+   "start": 2.554,
+   "end": 2.595
+  },
+  {
+   "c": "e",
+   "start": 2.595,
+   "end": 2.635
+  },
+  {
+   "c": "'",
+   "start": 2.635,
+   "end": 2.655
+  },
+  {
+   "c": "s",
+   "start": 2.655,
+   "end": 2.695
+  },
+  {
+   "c": " ",
+   "start": 2.695,
+   "end": 3.057
+  },
+  {
+   "c": "o",
+   "start": 3.057,
+   "end": 3.077
+  },
+  {
+   "c": "n",
+   "start": 3.077,
+   "end": 3.118
+  },
+  {
+   "c": " ",
+   "start": 3.118,
+   "end": 3.198
+  },
+  {
+   "c": "y",
+   "start": 3.198,
+   "end": 3.299
+  },
+  {
+   "c": "o",
+   "start": 3.299,
+   "end": 3.379
+  },
+  {
+   "c": "u",
+   "start": 3.379,
+   "end": 3.44
+  },
+  {
+   "c": ".",
+   "start": 3.44,
+   "end": 3.44
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.06,
+   "end": 0.141
+  },
+  {
+   "w": "first",
+   "start": 0.221,
+   "end": 0.463
+  },
+  {
+   "w": "bottle",
+   "start": 0.543,
+   "end": 0.845
+  },
+  {
+   "w": "was",
+   "start": 0.905,
+   "end": 1.026
+  },
+  {
+   "w": "on",
+   "start": 1.146,
+   "end": 1.187
+  },
+  {
+   "w": "the",
+   "start": 1.267,
+   "end": 1.348
+  },
+  {
+   "w": "house.",
+   "start": 1.408,
+   "end": 1.669
+  },
+  {
+   "w": "This",
+   "start": 2.192,
+   "end": 2.353
+  },
+  {
+   "w": "one's",
+   "start": 2.514,
+   "end": 2.695
+  },
+  {
+   "w": "on",
+   "start": 3.057,
+   "end": 3.118
+  },
+  {
+   "w": "you.",
+   "start": 3.198,
+   "end": 3.44
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "5ff6bbe2eecfa36d",
+  "sound": {
+   "from": 0.03,
+   "to": 3.44
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "one's",
+    "by": 0.094,
+    "timing": 2.42,
+    "tool": 2.514
+   },
+   "end": {
+    "w": "one's",
+    "by": 0.205,
+    "timing": 2.9,
+    "tool": 2.695
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "you.",
+    "edge": "end",
+    "from": 3.48,
+    "to": 3.44
+   }
+  ]
+ }
+}

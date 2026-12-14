@@ -1,0 +1,141 @@
+{
+ "id": "D2.98",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D2.m05",
+ "take": "rest.D2.m05.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[thrilled, careful not to scare him] Yeah? What kind?",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+  "start": 1.65,
+  "end": 3.3
+ },
+ "seconds": 1.65,
+ "words": {
+  "start": 0.11,
+  "end": 1.488
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.106,
+   "end": 0.11
+  },
+  {
+   "c": "Y",
+   "start": 0.11,
+   "end": 0.19
+  },
+  {
+   "c": "e",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": "a",
+   "start": 0.27,
+   "end": 0.35
+  },
+  {
+   "c": "h",
+   "start": 0.35,
+   "end": 0.43
+  },
+  {
+   "c": "?",
+   "start": 0.43,
+   "end": 0.63
+  },
+  {
+   "c": " ",
+   "start": 0.63,
+   "end": 0.83
+  },
+  {
+   "c": "W",
+   "start": 0.83,
+   "end": 0.87
+  },
+  {
+   "c": "h",
+   "start": 0.87,
+   "end": 0.91
+  },
+  {
+   "c": "a",
+   "start": 0.91,
+   "end": 0.95
+  },
+  {
+   "c": "t",
+   "start": 0.95,
+   "end": 0.99
+  },
+  {
+   "c": " ",
+   "start": 0.99,
+   "end": 1.07
+  },
+  {
+   "c": "k",
+   "start": 1.07,
+   "end": 1.17
+  },
+  {
+   "c": "i",
+   "start": 1.17,
+   "end": 1.27
+  },
+  {
+   "c": "n",
+   "start": 1.27,
+   "end": 1.37
+  },
+  {
+   "c": "d",
+   "start": 1.37,
+   "end": 1.47
+  },
+  {
+   "c": "?",
+   "start": 1.47,
+   "end": 1.488
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Yeah?",
+   "start": 0.11,
+   "end": 0.43
+  },
+  {
+   "w": "What",
+   "start": 0.83,
+   "end": 0.99
+  },
+  {
+   "w": "kind?",
+   "start": 1.07,
+   "end": 1.47
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e67859998bf4eb25",
+  "sound": {
+   "from": 0.02,
+   "to": 1.54
+  },
+  "firstWordAfterSound": 0.09
+ }
+}

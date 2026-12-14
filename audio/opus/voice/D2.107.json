@@ -1,0 +1,339 @@
+{
+ "id": "D2.107",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D2.m05",
+ "take": "rest.D2.m05.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[amazed, appealing to the others] Wait, was that a joke? Did Vince make a joke?",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+  "start": 13.67,
+  "end": 17.07
+ },
+ "seconds": 3.4,
+ "words": {
+  "start": -0.548,
+  "end": 2.912
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "W",
+   "start": 0.101,
+   "end": 0.201
+  },
+  {
+   "c": "a",
+   "start": 0.201,
+   "end": 0.221
+  },
+  {
+   "c": "i",
+   "start": 0.221,
+   "end": 0.302
+  },
+  {
+   "c": "t",
+   "start": 0.302,
+   "end": 0.322
+  },
+  {
+   "c": ",",
+   "start": 0.322,
+   "end": 0.322
+  },
+  {
+   "c": " ",
+   "start": 0.322,
+   "end": 0.664
+  },
+  {
+   "c": "w",
+   "start": 0.664,
+   "end": 0.724
+  },
+  {
+   "c": "a",
+   "start": 0.724,
+   "end": 0.744
+  },
+  {
+   "c": "s",
+   "start": 0.744,
+   "end": 0.785
+  },
+  {
+   "c": " ",
+   "start": 0.785,
+   "end": 0.845
+  },
+  {
+   "c": "t",
+   "start": 0.845,
+   "end": 0.885
+  },
+  {
+   "c": "h",
+   "start": 0.885,
+   "end": 0.925
+  },
+  {
+   "c": "a",
+   "start": 0.925,
+   "end": 0.946
+  },
+  {
+   "c": "t",
+   "start": 0.946,
+   "end": 0.986
+  },
+  {
+   "c": " ",
+   "start": 0.986,
+   "end": 1.046
+  },
+  {
+   "c": "a",
+   "start": 1.046,
+   "end": 1.066
+  },
+  {
+   "c": " ",
+   "start": 1.066,
+   "end": 1.167
+  },
+  {
+   "c": "j",
+   "start": 1.167,
+   "end": 1.368
+  },
+  {
+   "c": "o",
+   "start": 1.368,
+   "end": 1.428
+  },
+  {
+   "c": "k",
+   "start": 1.428,
+   "end": 1.469
+  },
+  {
+   "c": "e",
+   "start": 1.469,
+   "end": 1.489
+  },
+  {
+   "c": "?",
+   "start": 1.489,
+   "end": 1.489
+  },
+  {
+   "c": " ",
+   "start": 1.489,
+   "end": 1.931
+  },
+  {
+   "c": "D",
+   "start": 1.931,
+   "end": 1.992
+  },
+  {
+   "c": "i",
+   "start": 1.992,
+   "end": 2.032
+  },
+  {
+   "c": "d",
+   "start": 2.032,
+   "end": 2.072
+  },
+  {
+   "c": " ",
+   "start": 2.072,
+   "end": 2.173
+  },
+  {
+   "c": "V",
+   "start": 2.173,
+   "end": 2.233
+  },
+  {
+   "c": "i",
+   "start": 2.233,
+   "end": 2.273
+  },
+  {
+   "c": "n",
+   "start": 2.273,
+   "end": 2.354
+  },
+  {
+   "c": "c",
+   "start": 2.354,
+   "end": 2.374
+  },
+  {
+   "c": "e",
+   "start": 2.374,
+   "end": 2.394
+  },
+  {
+   "c": " ",
+   "start": 2.394,
+   "end": 2.475
+  },
+  {
+   "c": "m",
+   "start": 2.475,
+   "end": 2.515
+  },
+  {
+   "c": "a",
+   "start": 2.515,
+   "end": 2.575
+  },
+  {
+   "c": "k",
+   "start": 2.575,
+   "end": 2.595
+  },
+  {
+   "c": "e",
+   "start": 2.595,
+   "end": 2.615
+  },
+  {
+   "c": " ",
+   "start": 2.615,
+   "end": 2.696
+  },
+  {
+   "c": "a",
+   "start": 2.696,
+   "end": 2.716
+  },
+  {
+   "c": " ",
+   "start": 2.716,
+   "end": 2.837
+  },
+  {
+   "c": "j",
+   "start": 2.837,
+   "end": 3.038
+  },
+  {
+   "c": "o",
+   "start": 3.038,
+   "end": 3.098
+  },
+  {
+   "c": "k",
+   "start": 3.098,
+   "end": 3.138
+  },
+  {
+   "c": "e",
+   "start": 3.138,
+   "end": 3.159
+  },
+  {
+   "c": "?",
+   "start": 3.159,
+   "end": 3.159
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Wait,",
+   "start": 0.101,
+   "end": 0.322
+  },
+  {
+   "w": "was",
+   "start": 0.664,
+   "end": 0.785
+  },
+  {
+   "w": "that",
+   "start": 0.845,
+   "end": 0.986
+  },
+  {
+   "w": "a",
+   "start": 1.046,
+   "end": 1.066
+  },
+  {
+   "w": "joke?",
+   "start": 1.167,
+   "end": 1.489
+  },
+  {
+   "w": "Did",
+   "start": 1.931,
+   "end": 2.072
+  },
+  {
+   "w": "Vince",
+   "start": 2.173,
+   "end": 2.394
+  },
+  {
+   "w": "make",
+   "start": 2.475,
+   "end": 2.615
+  },
+  {
+   "w": "a",
+   "start": 2.696,
+   "end": 2.716
+  },
+  {
+   "w": "joke?",
+   "start": 2.837,
+   "end": 3.159
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "bc5df1c8501a05a1",
+  "sound": {
+   "from": 0.03,
+   "to": 3.28
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "a",
+    "by": 0.684,
+    "timing": 2.012,
+    "tool": 2.696
+   },
+   "end": {
+    "w": "make",
+    "by": 0.683,
+    "timing": 1.932,
+    "tool": 2.615
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Wait,"
+  ]
+ }
+}

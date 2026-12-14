@@ -1,0 +1,333 @@
+{
+ "id": "A9.36",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A9.36",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.36.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[hushed, shaking] Nobody move, nobody breathe. Look at these cards.",
+ "scene": {
+  "file": "audio/voice/source/A9.36.take1.wav",
+  "start": 0,
+  "end": 4.27
+ },
+ "seconds": 4.27,
+ "words": {
+  "start": 0.16,
+  "end": 4.32
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.142,
+   "end": 0.16
+  },
+  {
+   "c": "N",
+   "start": 0.16,
+   "end": 0.213
+  },
+  {
+   "c": "o",
+   "start": 0.213,
+   "end": 0.267
+  },
+  {
+   "c": "b",
+   "start": 0.267,
+   "end": 0.32
+  },
+  {
+   "c": "o",
+   "start": 0.32,
+   "end": 0.373
+  },
+  {
+   "c": "d",
+   "start": 0.373,
+   "end": 0.427
+  },
+  {
+   "c": "y",
+   "start": 0.427,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "c": "m",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "c": "o",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "c": "v",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "e",
+   "start": 0.88,
+   "end": 0.96
+  },
+  {
+   "c": ",",
+   "start": 0.96,
+   "end": 1.24
+  },
+  {
+   "c": " ",
+   "start": 1.24,
+   "end": 1.52
+  },
+  {
+   "c": "n",
+   "start": 1.52,
+   "end": 1.68
+  },
+  {
+   "c": "o",
+   "start": 1.68,
+   "end": 1.712
+  },
+  {
+   "c": "b",
+   "start": 1.712,
+   "end": 1.744
+  },
+  {
+   "c": "o",
+   "start": 1.744,
+   "end": 1.776
+  },
+  {
+   "c": "d",
+   "start": 1.776,
+   "end": 1.808
+  },
+  {
+   "c": "y",
+   "start": 1.808,
+   "end": 1.84
+  },
+  {
+   "c": " ",
+   "start": 1.84,
+   "end": 1.92
+  },
+  {
+   "c": "b",
+   "start": 1.92,
+   "end": 2
+  },
+  {
+   "c": "r",
+   "start": 2,
+   "end": 2.06
+  },
+  {
+   "c": "e",
+   "start": 2.06,
+   "end": 2.12
+  },
+  {
+   "c": "a",
+   "start": 2.12,
+   "end": 2.18
+  },
+  {
+   "c": "t",
+   "start": 2.18,
+   "end": 2.24
+  },
+  {
+   "c": "h",
+   "start": 2.24,
+   "end": 2.32
+  },
+  {
+   "c": "e",
+   "start": 2.32,
+   "end": 2.4
+  },
+  {
+   "c": ".",
+   "start": 2.4,
+   "end": 2.72
+  },
+  {
+   "c": " ",
+   "start": 2.72,
+   "end": 3.04
+  },
+  {
+   "c": "L",
+   "start": 3.04,
+   "end": 3.06
+  },
+  {
+   "c": "o",
+   "start": 3.06,
+   "end": 3.08
+  },
+  {
+   "c": "o",
+   "start": 3.08,
+   "end": 3.1
+  },
+  {
+   "c": "k",
+   "start": 3.1,
+   "end": 3.12
+  },
+  {
+   "c": " ",
+   "start": 3.12,
+   "end": 3.2
+  },
+  {
+   "c": "a",
+   "start": 3.2,
+   "end": 3.24
+  },
+  {
+   "c": "t",
+   "start": 3.24,
+   "end": 3.28
+  },
+  {
+   "c": " ",
+   "start": 3.28,
+   "end": 3.4
+  },
+  {
+   "c": "t",
+   "start": 3.4,
+   "end": 3.424
+  },
+  {
+   "c": "h",
+   "start": 3.424,
+   "end": 3.448
+  },
+  {
+   "c": "e",
+   "start": 3.448,
+   "end": 3.472
+  },
+  {
+   "c": "s",
+   "start": 3.472,
+   "end": 3.496
+  },
+  {
+   "c": "e",
+   "start": 3.496,
+   "end": 3.52
+  },
+  {
+   "c": " ",
+   "start": 3.52,
+   "end": 3.6
+  },
+  {
+   "c": "c",
+   "start": 3.6,
+   "end": 3.696
+  },
+  {
+   "c": "a",
+   "start": 3.696,
+   "end": 3.792
+  },
+  {
+   "c": "r",
+   "start": 3.792,
+   "end": 3.888
+  },
+  {
+   "c": "d",
+   "start": 3.888,
+   "end": 3.984
+  },
+  {
+   "c": "s",
+   "start": 3.984,
+   "end": 4.08
+  },
+  {
+   "c": ".",
+   "start": 4.08,
+   "end": 4.32
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Nobody",
+   "start": 0.16,
+   "end": 0.48
+  },
+  {
+   "w": "move,",
+   "start": 0.64,
+   "end": 0.96
+  },
+  {
+   "w": "nobody",
+   "start": 1.52,
+   "end": 1.84
+  },
+  {
+   "w": "breathe.",
+   "start": 1.92,
+   "end": 2.4
+  },
+  {
+   "w": "Look",
+   "start": 3.04,
+   "end": 3.12
+  },
+  {
+   "w": "at",
+   "start": 3.2,
+   "end": 3.28
+  },
+  {
+   "w": "these",
+   "start": 3.4,
+   "end": 3.52
+  },
+  {
+   "w": "cards.",
+   "start": 3.6,
+   "end": 4.08
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "fd8e21af4699b50b",
+  "sound": {
+   "from": 0.02,
+   "to": 4.15
+  },
+  "firstWordAfterSound": 0.14
+ }
+}

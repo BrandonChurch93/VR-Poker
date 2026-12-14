@@ -1,0 +1,181 @@
+{
+ "id": "D5.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "D5.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "D5.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[content, a happy sigh in it] [sighs] I love this game.",
+ "scene": {
+  "file": "audio/voice/source/D5.01.take1.wav",
+  "start": 0.04,
+  "end": 3.76
+ },
+ "seconds": 3.72,
+ "words": {
+  "start": 2.04,
+  "end": 3.72
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 2.152,
+   "end": 2.152
+  },
+  {
+   "c": " ",
+   "start": 2.152,
+   "end": 2.152
+  },
+  {
+   "c": "I",
+   "start": 2.152,
+   "end": 2.172
+  },
+  {
+   "c": " ",
+   "start": 2.172,
+   "end": 2.413
+  },
+  {
+   "c": "l",
+   "start": 2.413,
+   "end": 2.534
+  },
+  {
+   "c": "o",
+   "start": 2.534,
+   "end": 2.574
+  },
+  {
+   "c": "v",
+   "start": 2.574,
+   "end": 2.614
+  },
+  {
+   "c": "e",
+   "start": 2.614,
+   "end": 2.634
+  },
+  {
+   "c": " ",
+   "start": 2.634,
+   "end": 2.735
+  },
+  {
+   "c": "t",
+   "start": 2.735,
+   "end": 2.755
+  },
+  {
+   "c": "h",
+   "start": 2.755,
+   "end": 2.815
+  },
+  {
+   "c": "i",
+   "start": 2.815,
+   "end": 2.855
+  },
+  {
+   "c": "s",
+   "start": 2.855,
+   "end": 2.875
+  },
+  {
+   "c": " ",
+   "start": 2.875,
+   "end": 2.976
+  },
+  {
+   "c": "g",
+   "start": 2.976,
+   "end": 3.117
+  },
+  {
+   "c": "a",
+   "start": 3.117,
+   "end": 3.197
+  },
+  {
+   "c": "m",
+   "start": 3.197,
+   "end": 3.237
+  },
+  {
+   "c": "e",
+   "start": 3.237,
+   "end": 3.33
+  },
+  {
+   "c": ".",
+   "start": 3.33,
+   "end": 3.33
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 2.152,
+   "end": 2.172
+  },
+  {
+   "w": "love",
+   "start": 2.413,
+   "end": 2.634
+  },
+  {
+   "w": "this",
+   "start": 2.735,
+   "end": 2.875
+  },
+  {
+   "w": "game.",
+   "start": 2.976,
+   "end": 3.33
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "945a4589bb6b0cca",
+  "sound": {
+   "from": 0.03,
+   "to": 3.33
+  },
+  "firstWordAfterSound": 2.122,
+  "movedBy": {
+   "start": {
+    "w": "game.",
+    "by": 0.144,
+    "timing": 3.12,
+    "tool": 2.976
+   },
+   "end": {
+    "w": "this",
+    "by": 0.045,
+    "timing": 2.92,
+    "tool": 2.875
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "game.",
+    "edge": "end",
+    "from": 3.358,
+    "to": 3.33
+   }
+  ]
+ }
+}

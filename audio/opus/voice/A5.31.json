@@ -1,0 +1,313 @@
+{
+ "id": "A5.31",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A5.31",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.31.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a call, then suspicious] New guy stands pat. Somebody likes his cards.",
+ "scene": {
+  "file": "audio/voice/source/A5.31.take1.wav",
+  "start": 0.18,
+  "end": 3.68
+ },
+ "seconds": 3.5,
+ "words": {
+  "start": 0.06,
+  "end": 3.58
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.045,
+   "end": 0.06
+  },
+  {
+   "c": "N",
+   "start": 0.06,
+   "end": 0.113
+  },
+  {
+   "c": "e",
+   "start": 0.113,
+   "end": 0.167
+  },
+  {
+   "c": "w",
+   "start": 0.167,
+   "end": 0.22
+  },
+  {
+   "c": " ",
+   "start": 0.22,
+   "end": 0.3
+  },
+  {
+   "c": "g",
+   "start": 0.3,
+   "end": 0.42
+  },
+  {
+   "c": "u",
+   "start": 0.42,
+   "end": 0.48
+  },
+  {
+   "c": "y",
+   "start": 0.48,
+   "end": 0.54
+  },
+  {
+   "c": " ",
+   "start": 0.54,
+   "end": 0.62
+  },
+  {
+   "c": "s",
+   "start": 0.62,
+   "end": 0.687
+  },
+  {
+   "c": "t",
+   "start": 0.687,
+   "end": 0.753
+  },
+  {
+   "c": "a",
+   "start": 0.753,
+   "end": 0.82
+  },
+  {
+   "c": "n",
+   "start": 0.82,
+   "end": 0.887
+  },
+  {
+   "c": "d",
+   "start": 0.887,
+   "end": 0.953
+  },
+  {
+   "c": "s",
+   "start": 0.953,
+   "end": 1.02
+  },
+  {
+   "c": " ",
+   "start": 1.02,
+   "end": 1.1
+  },
+  {
+   "c": "p",
+   "start": 1.1,
+   "end": 1.207
+  },
+  {
+   "c": "a",
+   "start": 1.207,
+   "end": 1.313
+  },
+  {
+   "c": "t",
+   "start": 1.313,
+   "end": 1.42
+  },
+  {
+   "c": ".",
+   "start": 1.42,
+   "end": 1.66
+  },
+  {
+   "c": " ",
+   "start": 1.66,
+   "end": 1.9
+  },
+  {
+   "c": "S",
+   "start": 1.9,
+   "end": 1.94
+  },
+  {
+   "c": "o",
+   "start": 1.94,
+   "end": 1.98
+  },
+  {
+   "c": "m",
+   "start": 1.98,
+   "end": 2.02
+  },
+  {
+   "c": "e",
+   "start": 2.02,
+   "end": 2.06
+  },
+  {
+   "c": "b",
+   "start": 2.06,
+   "end": 2.12
+  },
+  {
+   "c": "o",
+   "start": 2.12,
+   "end": 2.18
+  },
+  {
+   "c": "d",
+   "start": 2.18,
+   "end": 2.24
+  },
+  {
+   "c": "y",
+   "start": 2.24,
+   "end": 2.3
+  },
+  {
+   "c": " ",
+   "start": 2.3,
+   "end": 2.38
+  },
+  {
+   "c": "l",
+   "start": 2.38,
+   "end": 2.412
+  },
+  {
+   "c": "i",
+   "start": 2.412,
+   "end": 2.444
+  },
+  {
+   "c": "k",
+   "start": 2.444,
+   "end": 2.476
+  },
+  {
+   "c": "e",
+   "start": 2.476,
+   "end": 2.508
+  },
+  {
+   "c": "s",
+   "start": 2.508,
+   "end": 2.54
+  },
+  {
+   "c": " ",
+   "start": 2.54,
+   "end": 2.66
+  },
+  {
+   "c": "h",
+   "start": 2.66,
+   "end": 2.7
+  },
+  {
+   "c": "i",
+   "start": 2.7,
+   "end": 2.74
+  },
+  {
+   "c": "s",
+   "start": 2.74,
+   "end": 2.78
+  },
+  {
+   "c": " ",
+   "start": 2.78,
+   "end": 2.86
+  },
+  {
+   "c": "c",
+   "start": 2.86,
+   "end": 2.956
+  },
+  {
+   "c": "a",
+   "start": 2.956,
+   "end": 3.052
+  },
+  {
+   "c": "r",
+   "start": 3.052,
+   "end": 3.148
+  },
+  {
+   "c": "d",
+   "start": 3.148,
+   "end": 3.244
+  },
+  {
+   "c": "s",
+   "start": 3.244,
+   "end": 3.34
+  },
+  {
+   "c": ".",
+   "start": 3.34,
+   "end": 3.58
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.06,
+   "end": 0.22
+  },
+  {
+   "w": "guy",
+   "start": 0.3,
+   "end": 0.54
+  },
+  {
+   "w": "stands",
+   "start": 0.62,
+   "end": 1.02
+  },
+  {
+   "w": "pat.",
+   "start": 1.1,
+   "end": 1.42
+  },
+  {
+   "w": "Somebody",
+   "start": 1.9,
+   "end": 2.3
+  },
+  {
+   "w": "likes",
+   "start": 2.38,
+   "end": 2.54
+  },
+  {
+   "w": "his",
+   "start": 2.66,
+   "end": 2.78
+  },
+  {
+   "w": "cards.",
+   "start": 2.86,
+   "end": 3.34
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "d8e667820cd3ee28",
+  "sound": {
+   "from": 0.03,
+   "to": 3.43
+  },
+  "firstWordAfterSound": 0.03
+ }
+}

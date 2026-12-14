@@ -1,0 +1,179 @@
+{
+ "id": "D1.10",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D1.m03",
+ "take": "rest.D1.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[dry, serious] I like him already.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m03.take1.wav",
+  "start": 3.65,
+  "end": 5.15
+ },
+ "seconds": 1.5,
+ "words": {
+  "start": -0.13,
+  "end": 1.31
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.162,
+   "end": 0.162
+  },
+  {
+   "c": "I",
+   "start": 0.162,
+   "end": 0.182
+  },
+  {
+   "c": " ",
+   "start": 0.182,
+   "end": 0.345
+  },
+  {
+   "c": "l",
+   "start": 0.345,
+   "end": 0.426
+  },
+  {
+   "c": "i",
+   "start": 0.426,
+   "end": 0.466
+  },
+  {
+   "c": "k",
+   "start": 0.466,
+   "end": 0.507
+  },
+  {
+   "c": "e",
+   "start": 0.507,
+   "end": 0.527
+  },
+  {
+   "c": " ",
+   "start": 0.527,
+   "end": 0.608
+  },
+  {
+   "c": "h",
+   "start": 0.608,
+   "end": 0.628
+  },
+  {
+   "c": "i",
+   "start": 0.628,
+   "end": 0.669
+  },
+  {
+   "c": "m",
+   "start": 0.669,
+   "end": 0.689
+  },
+  {
+   "c": " ",
+   "start": 0.689,
+   "end": 0.811
+  },
+  {
+   "c": "a",
+   "start": 0.811,
+   "end": 0.831
+  },
+  {
+   "c": "l",
+   "start": 0.831,
+   "end": 0.973
+  },
+  {
+   "c": "r",
+   "start": 0.973,
+   "end": 1.074
+  },
+  {
+   "c": "e",
+   "start": 1.074,
+   "end": 1.095
+  },
+  {
+   "c": "a",
+   "start": 1.095,
+   "end": 1.155
+  },
+  {
+   "c": "d",
+   "start": 1.155,
+   "end": 1.216
+  },
+  {
+   "c": "y",
+   "start": 1.216,
+   "end": 1.338
+  },
+  {
+   "c": ".",
+   "start": 1.338,
+   "end": 1.338
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.162,
+   "end": 0.182
+  },
+  {
+   "w": "like",
+   "start": 0.345,
+   "end": 0.527
+  },
+  {
+   "w": "him",
+   "start": 0.608,
+   "end": 0.689
+  },
+  {
+   "w": "already.",
+   "start": 0.811,
+   "end": 1.338
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "06bc04c5ee31a1f7",
+  "sound": {
+   "from": 0.03,
+   "to": 1.38
+  },
+  "firstWordAfterSound": 0.132,
+  "movedBy": {
+   "start": {
+    "w": "already.",
+    "by": 0.301,
+    "timing": 0.51,
+    "tool": 0.811
+   },
+   "end": {
+    "w": "already.",
+    "by": 0.348,
+    "timing": 0.99,
+    "tool": 1.338
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "I"
+  ]
+ }
+}

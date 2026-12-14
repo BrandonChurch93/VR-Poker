@@ -1,0 +1,294 @@
+{
+ "id": "E5.02",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.E5.m01",
+ "take": "rest.E5.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[mock alarm, grinning] Everybody lift your cards, he's pouring.",
+ "scene": {
+  "file": "audio/voice/source/rest.E5.m01.take1.wav",
+  "start": 2.46,
+  "end": 5.58
+ },
+ "seconds": 3.12,
+ "words": {
+  "start": -0.22,
+  "end": 2.82
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "E",
+   "start": 0.141,
+   "end": 0.181
+  },
+  {
+   "c": "v",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "e",
+   "start": 0.221,
+   "end": 0.262
+  },
+  {
+   "c": "r",
+   "start": 0.262,
+   "end": 0.302
+  },
+  {
+   "c": "y",
+   "start": 0.302,
+   "end": 0.362
+  },
+  {
+   "c": "b",
+   "start": 0.362,
+   "end": 0.463
+  },
+  {
+   "c": "o",
+   "start": 0.463,
+   "end": 0.503
+  },
+  {
+   "c": "d",
+   "start": 0.503,
+   "end": 0.564
+  },
+  {
+   "c": "y",
+   "start": 0.564,
+   "end": 0.584
+  },
+  {
+   "c": " ",
+   "start": 0.584,
+   "end": 0.664
+  },
+  {
+   "c": "l",
+   "start": 0.664,
+   "end": 0.705
+  },
+  {
+   "c": "i",
+   "start": 0.705,
+   "end": 0.745
+  },
+  {
+   "c": "f",
+   "start": 0.745,
+   "end": 0.785
+  },
+  {
+   "c": "t",
+   "start": 0.785,
+   "end": 0.825
+  },
+  {
+   "c": " ",
+   "start": 0.825,
+   "end": 0.906
+  },
+  {
+   "c": "y",
+   "start": 0.906,
+   "end": 0.946
+  },
+  {
+   "c": "o",
+   "start": 0.946,
+   "end": 0.966
+  },
+  {
+   "c": "u",
+   "start": 0.966,
+   "end": 1.006
+  },
+  {
+   "c": "r",
+   "start": 1.006,
+   "end": 1.027
+  },
+  {
+   "c": " ",
+   "start": 1.027,
+   "end": 1.087
+  },
+  {
+   "c": "c",
+   "start": 1.087,
+   "end": 1.349
+  },
+  {
+   "c": "a",
+   "start": 1.349,
+   "end": 1.369
+  },
+  {
+   "c": "r",
+   "start": 1.369,
+   "end": 1.49
+  },
+  {
+   "c": "d",
+   "start": 1.49,
+   "end": 1.55
+  },
+  {
+   "c": "s",
+   "start": 1.55,
+   "end": 1.59
+  },
+  {
+   "c": ",",
+   "start": 1.59,
+   "end": 1.59
+  },
+  {
+   "c": " ",
+   "start": 1.59,
+   "end": 1.872
+  },
+  {
+   "c": "h",
+   "start": 1.872,
+   "end": 1.993
+  },
+  {
+   "c": "e",
+   "start": 1.993,
+   "end": 2.073
+  },
+  {
+   "c": "'",
+   "start": 2.073,
+   "end": 2.114
+  },
+  {
+   "c": "s",
+   "start": 2.114,
+   "end": 2.154
+  },
+  {
+   "c": " ",
+   "start": 2.154,
+   "end": 2.275
+  },
+  {
+   "c": "p",
+   "start": 2.275,
+   "end": 2.456
+  },
+  {
+   "c": "o",
+   "start": 2.456,
+   "end": 2.476
+  },
+  {
+   "c": "u",
+   "start": 2.476,
+   "end": 2.577
+  },
+  {
+   "c": "r",
+   "start": 2.577,
+   "end": 2.717
+  },
+  {
+   "c": "i",
+   "start": 2.717,
+   "end": 2.758
+  },
+  {
+   "c": "n",
+   "start": 2.758,
+   "end": 2.959
+  },
+  {
+   "c": "g",
+   "start": 2.959,
+   "end": 2.979
+  },
+  {
+   "c": ".",
+   "start": 2.979,
+   "end": 2.979
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Everybody",
+   "start": 0.141,
+   "end": 0.584
+  },
+  {
+   "w": "lift",
+   "start": 0.664,
+   "end": 0.825
+  },
+  {
+   "w": "your",
+   "start": 0.906,
+   "end": 1.027
+  },
+  {
+   "w": "cards,",
+   "start": 1.087,
+   "end": 1.59
+  },
+  {
+   "w": "he's",
+   "start": 1.872,
+   "end": 2.154
+  },
+  {
+   "w": "pouring.",
+   "start": 2.275,
+   "end": 2.979
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6ba99932f2e8764e",
+  "sound": {
+   "from": 0.03,
+   "to": 3
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "Everybody",
+    "by": 0.361,
+    "timing": -0.22,
+    "tool": 0.141
+   },
+   "end": {
+    "w": "pouring.",
+    "by": 0.399,
+    "timing": 2.58,
+    "tool": 2.979
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Everybody"
+  ]
+ }
+}

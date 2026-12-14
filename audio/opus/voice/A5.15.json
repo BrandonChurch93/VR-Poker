@@ -1,0 +1,98 @@
+{
+ "id": "A5.15",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A5.15",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.15.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[quick, eager] Three.",
+ "scene": {
+  "file": "audio/voice/source/A5.15.take1.wav",
+  "start": 0,
+  "end": 0.75
+ },
+ "seconds": 0.75,
+ "words": {
+  "start": 0.08,
+  "end": 0.8
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.122,
+   "end": 0.122
+  },
+  {
+   "c": "T",
+   "start": 0.122,
+   "end": 0.162
+  },
+  {
+   "c": "h",
+   "start": 0.162,
+   "end": 0.203
+  },
+  {
+   "c": "r",
+   "start": 0.203,
+   "end": 0.243
+  },
+  {
+   "c": "e",
+   "start": 0.243,
+   "end": 0.345
+  },
+  {
+   "c": "e",
+   "start": 0.345,
+   "end": 0.365
+  },
+  {
+   "c": ".",
+   "start": 0.365,
+   "end": 0.365
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Three.",
+   "start": 0.122,
+   "end": 0.365
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ed593448cc3f992f",
+  "sound": {
+   "from": 0.01,
+   "to": 0.63
+  },
+  "firstWordAfterSound": 0.112,
+  "movedBy": {
+   "start": {
+    "w": "Three.",
+    "by": 0.042,
+    "timing": 0.08,
+    "tool": 0.122
+   },
+   "end": {
+    "w": "Three.",
+    "by": 0.115,
+    "timing": 0.48,
+    "tool": 0.365
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

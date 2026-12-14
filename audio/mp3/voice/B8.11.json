@@ -1,0 +1,373 @@
+{
+ "id": "B8.11",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B8.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B8.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[slow, counting, friendly menace] Once is curious, twice is cheating. There's no third.",
+ "scene": {
+  "file": "audio/voice/source/B8.11.take1.wav",
+  "start": 0.08,
+  "end": 5.21
+ },
+ "seconds": 5.13,
+ "words": {
+  "start": 0.24,
+  "end": 5.2
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.301,
+   "end": 0.301
+  },
+  {
+   "c": "O",
+   "start": 0.301,
+   "end": 0.321
+  },
+  {
+   "c": "n",
+   "start": 0.321,
+   "end": 0.401
+  },
+  {
+   "c": "c",
+   "start": 0.401,
+   "end": 0.441
+  },
+  {
+   "c": "e",
+   "start": 0.441,
+   "end": 0.461
+  },
+  {
+   "c": " ",
+   "start": 0.461,
+   "end": 0.601
+  },
+  {
+   "c": "i",
+   "start": 0.601,
+   "end": 0.641
+  },
+  {
+   "c": "s",
+   "start": 0.641,
+   "end": 0.681
+  },
+  {
+   "c": " ",
+   "start": 0.681,
+   "end": 0.822
+  },
+  {
+   "c": "c",
+   "start": 0.822,
+   "end": 0.982
+  },
+  {
+   "c": "u",
+   "start": 0.982,
+   "end": 1.062
+  },
+  {
+   "c": "r",
+   "start": 1.062,
+   "end": 1.202
+  },
+  {
+   "c": "i",
+   "start": 1.202,
+   "end": 1.303
+  },
+  {
+   "c": "o",
+   "start": 1.303,
+   "end": 1.323
+  },
+  {
+   "c": "u",
+   "start": 1.323,
+   "end": 1.383
+  },
+  {
+   "c": "s",
+   "start": 1.383,
+   "end": 1.423
+  },
+  {
+   "c": ",",
+   "start": 1.423,
+   "end": 1.423
+  },
+  {
+   "c": " ",
+   "start": 1.423,
+   "end": 2.004
+  },
+  {
+   "c": "t",
+   "start": 2.004,
+   "end": 2.084
+  },
+  {
+   "c": "w",
+   "start": 2.084,
+   "end": 2.304
+  },
+  {
+   "c": "i",
+   "start": 2.304,
+   "end": 2.405
+  },
+  {
+   "c": "c",
+   "start": 2.405,
+   "end": 2.465
+  },
+  {
+   "c": "e",
+   "start": 2.465,
+   "end": 2.485
+  },
+  {
+   "c": " ",
+   "start": 2.485,
+   "end": 2.665
+  },
+  {
+   "c": "i",
+   "start": 2.665,
+   "end": 2.685
+  },
+  {
+   "c": "s",
+   "start": 2.685,
+   "end": 2.725
+  },
+  {
+   "c": " ",
+   "start": 2.725,
+   "end": 2.886
+  },
+  {
+   "c": "c",
+   "start": 2.886,
+   "end": 2.926
+  },
+  {
+   "c": "h",
+   "start": 2.926,
+   "end": 3.026
+  },
+  {
+   "c": "e",
+   "start": 3.026,
+   "end": 3.086
+  },
+  {
+   "c": "a",
+   "start": 3.086,
+   "end": 3.146
+  },
+  {
+   "c": "t",
+   "start": 3.146,
+   "end": 3.226
+  },
+  {
+   "c": "i",
+   "start": 3.226,
+   "end": 3.246
+  },
+  {
+   "c": "n",
+   "start": 3.246,
+   "end": 3.286
+  },
+  {
+   "c": "g",
+   "start": 3.286,
+   "end": 3.306
+  },
+  {
+   "c": ".",
+   "start": 3.306,
+   "end": 3.306
+  },
+  {
+   "c": " ",
+   "start": 3.306,
+   "end": 3.928
+  },
+  {
+   "c": "T",
+   "start": 3.928,
+   "end": 3.948
+  },
+  {
+   "c": "h",
+   "start": 3.948,
+   "end": 3.988
+  },
+  {
+   "c": "e",
+   "start": 3.988,
+   "end": 4.028
+  },
+  {
+   "c": "r",
+   "start": 4.028,
+   "end": 4.048
+  },
+  {
+   "c": "e",
+   "start": 4.048,
+   "end": 4.128
+  },
+  {
+   "c": "'",
+   "start": 4.128,
+   "end": 4.168
+  },
+  {
+   "c": "s",
+   "start": 4.168,
+   "end": 4.188
+  },
+  {
+   "c": " ",
+   "start": 4.188,
+   "end": 4.248
+  },
+  {
+   "c": "n",
+   "start": 4.248,
+   "end": 4.328
+  },
+  {
+   "c": "o",
+   "start": 4.328,
+   "end": 4.348
+  },
+  {
+   "c": " ",
+   "start": 4.348,
+   "end": 4.529
+  },
+  {
+   "c": "t",
+   "start": 4.529,
+   "end": 4.549
+  },
+  {
+   "c": "h",
+   "start": 4.549,
+   "end": 4.709
+  },
+  {
+   "c": "i",
+   "start": 4.709,
+   "end": 4.749
+  },
+  {
+   "c": "r",
+   "start": 4.749,
+   "end": 4.849
+  },
+  {
+   "c": "d",
+   "start": 4.849,
+   "end": 5.01
+  },
+  {
+   "c": ".",
+   "start": 5.01,
+   "end": 5.01
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Once",
+   "start": 0.301,
+   "end": 0.461
+  },
+  {
+   "w": "is",
+   "start": 0.601,
+   "end": 0.681
+  },
+  {
+   "w": "curious,",
+   "start": 0.822,
+   "end": 1.423
+  },
+  {
+   "w": "twice",
+   "start": 2.004,
+   "end": 2.485
+  },
+  {
+   "w": "is",
+   "start": 2.665,
+   "end": 2.725
+  },
+  {
+   "w": "cheating.",
+   "start": 2.886,
+   "end": 3.306
+  },
+  {
+   "w": "There's",
+   "start": 3.928,
+   "end": 4.188
+  },
+  {
+   "w": "no",
+   "start": 4.248,
+   "end": 4.348
+  },
+  {
+   "w": "third.",
+   "start": 4.529,
+   "end": 5.01
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6daef489e1b0d4bb",
+  "sound": {
+   "from": 0.03,
+   "to": 5.01
+  },
+  "firstWordAfterSound": 0.271,
+  "movedBy": {
+   "start": {
+    "w": "Once",
+    "by": 0.061,
+    "timing": 0.24,
+    "tool": 0.301
+   },
+   "end": {
+    "w": "curious,",
+    "by": 0.177,
+    "timing": 1.6,
+    "tool": 1.423
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

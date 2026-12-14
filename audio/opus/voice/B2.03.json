@@ -1,0 +1,141 @@
+{
+ "id": "B2.03",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.B2.m01",
+ "take": "rest.B2.m01.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, unimpressed] [scoffs] Beginner's luck.",
+ "scene": {
+  "file": "audio/voice/source/rest.B2.m01.take1.wav",
+  "start": 5.03,
+  "end": 6.95
+ },
+ "seconds": 1.92,
+ "words": {
+  "start": 0.73,
+  "end": 2.01
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.31,
+   "end": 0.37
+  },
+  {
+   "c": " ",
+   "start": 0.67,
+   "end": 0.73
+  },
+  {
+   "c": "B",
+   "start": 0.73,
+   "end": 0.794
+  },
+  {
+   "c": "e",
+   "start": 0.794,
+   "end": 0.858
+  },
+  {
+   "c": "g",
+   "start": 0.858,
+   "end": 0.922
+  },
+  {
+   "c": "i",
+   "start": 0.922,
+   "end": 0.986
+  },
+  {
+   "c": "n",
+   "start": 0.986,
+   "end": 1.05
+  },
+  {
+   "c": "n",
+   "start": 1.05,
+   "end": 1.077
+  },
+  {
+   "c": "e",
+   "start": 1.077,
+   "end": 1.103
+  },
+  {
+   "c": "r",
+   "start": 1.103,
+   "end": 1.13
+  },
+  {
+   "c": "'",
+   "start": 1.13,
+   "end": 1.21
+  },
+  {
+   "c": "s",
+   "start": 1.21,
+   "end": 1.29
+  },
+  {
+   "c": " ",
+   "start": 1.29,
+   "end": 1.45
+  },
+  {
+   "c": "l",
+   "start": 1.45,
+   "end": 1.53
+  },
+  {
+   "c": "u",
+   "start": 1.53,
+   "end": 1.61
+  },
+  {
+   "c": "c",
+   "start": 1.61,
+   "end": 1.69
+  },
+  {
+   "c": "k",
+   "start": 1.69,
+   "end": 1.77
+  },
+  {
+   "c": ".",
+   "start": 1.77,
+   "end": 2.01
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Beginner's",
+   "start": 0.73,
+   "end": 1.29
+  },
+  {
+   "w": "luck.",
+   "start": 1.45,
+   "end": 1.77
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "df7b67220471a518",
+  "sound": {
+   "from": 0.03,
+   "to": 1.8
+  },
+  "firstWordAfterSound": 0.7
+ }
+}

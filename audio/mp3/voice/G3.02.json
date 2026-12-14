@@ -1,0 +1,114 @@
+{
+ "id": "G3.02",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.G3.m02",
+ "take": "rest.G3.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, serious] Not bad.",
+ "scene": {
+  "file": "audio/voice/source/rest.G3.m02.take1.wav",
+  "start": 0.16,
+  "end": 1.21
+ },
+ "seconds": 1.05,
+ "words": {
+  "start": 0,
+  "end": 0.818
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "N",
+   "start": 0.101,
+   "end": 0.182
+  },
+  {
+   "c": "o",
+   "start": 0.182,
+   "end": 0.242
+  },
+  {
+   "c": "t",
+   "start": 0.242,
+   "end": 0.263
+  },
+  {
+   "c": " ",
+   "start": 0.263,
+   "end": 0.343
+  },
+  {
+   "c": "b",
+   "start": 0.343,
+   "end": 0.565
+  },
+  {
+   "c": "a",
+   "start": 0.565,
+   "end": 0.707
+  },
+  {
+   "c": "d",
+   "start": 0.707,
+   "end": 0.788
+  },
+  {
+   "c": ".",
+   "start": 0.788,
+   "end": 0.788
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Not",
+   "start": 0.101,
+   "end": 0.263
+  },
+  {
+   "w": "bad.",
+   "start": 0.343,
+   "end": 0.788
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "9058f089f3444784",
+  "sound": {
+   "from": 0.03,
+   "to": 0.93
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "Not",
+    "by": 0.101,
+    "timing": 0,
+    "tool": 0.101
+   },
+   "end": {
+    "w": "Not",
+    "by": 0.023,
+    "timing": 0.24,
+    "tool": 0.263
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Not"
+  ]
+ }
+}

@@ -1,0 +1,448 @@
+{
+ "id": "G5.10",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G5.10",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G5.10.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[smooth, then defensive] Hair tonic, works every time... what? Don't look at me like that.",
+ "scene": {
+  "file": "audio/voice/source/G5.10.take1.wav",
+  "start": 0.03,
+  "end": 5.07
+ },
+ "seconds": 5.04,
+ "words": {
+  "start": 0.266,
+  "end": 5.17
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.08,
+   "end": 0.08
+  },
+  {
+   "c": "H",
+   "start": 0.08,
+   "end": 0.181
+  },
+  {
+   "c": "a",
+   "start": 0.181,
+   "end": 0.221
+  },
+  {
+   "c": "i",
+   "start": 0.221,
+   "end": 0.261
+  },
+  {
+   "c": "r",
+   "start": 0.261,
+   "end": 0.281
+  },
+  {
+   "c": " ",
+   "start": 0.281,
+   "end": 0.402
+  },
+  {
+   "c": "t",
+   "start": 0.402,
+   "end": 0.542
+  },
+  {
+   "c": "o",
+   "start": 0.542,
+   "end": 0.602
+  },
+  {
+   "c": "n",
+   "start": 0.602,
+   "end": 0.683
+  },
+  {
+   "c": "i",
+   "start": 0.683,
+   "end": 0.703
+  },
+  {
+   "c": "c",
+   "start": 0.703,
+   "end": 0.723
+  },
+  {
+   "c": ",",
+   "start": 0.723,
+   "end": 0.723
+  },
+  {
+   "c": " ",
+   "start": 0.723,
+   "end": 1.185
+  },
+  {
+   "c": "w",
+   "start": 1.185,
+   "end": 1.245
+  },
+  {
+   "c": "o",
+   "start": 1.245,
+   "end": 1.265
+  },
+  {
+   "c": "r",
+   "start": 1.265,
+   "end": 1.345
+  },
+  {
+   "c": "k",
+   "start": 1.345,
+   "end": 1.406
+  },
+  {
+   "c": "s",
+   "start": 1.406,
+   "end": 1.426
+  },
+  {
+   "c": " ",
+   "start": 1.426,
+   "end": 1.566
+  },
+  {
+   "c": "e",
+   "start": 1.566,
+   "end": 1.586
+  },
+  {
+   "c": "v",
+   "start": 1.586,
+   "end": 1.647
+  },
+  {
+   "c": "e",
+   "start": 1.647,
+   "end": 1.667
+  },
+  {
+   "c": "r",
+   "start": 1.667,
+   "end": 1.727
+  },
+  {
+   "c": "y",
+   "start": 1.727,
+   "end": 1.747
+  },
+  {
+   "c": " ",
+   "start": 1.747,
+   "end": 1.847
+  },
+  {
+   "c": "t",
+   "start": 1.847,
+   "end": 2.128
+  },
+  {
+   "c": "i",
+   "start": 2.128,
+   "end": 2.149
+  },
+  {
+   "c": "m",
+   "start": 2.149,
+   "end": 2.169
+  },
+  {
+   "c": "e",
+   "start": 2.169,
+   "end": 2.209
+  },
+  {
+   "c": ".",
+   "start": 2.209,
+   "end": 2.209
+  },
+  {
+   "c": ".",
+   "start": 2.209,
+   "end": 2.209
+  },
+  {
+   "c": ".",
+   "start": 2.209,
+   "end": 2.209
+  },
+  {
+   "c": " ",
+   "start": 2.209,
+   "end": 2.972
+  },
+  {
+   "c": "w",
+   "start": 2.972,
+   "end": 2.992
+  },
+  {
+   "c": "h",
+   "start": 2.992,
+   "end": 3.132
+  },
+  {
+   "c": "a",
+   "start": 3.132,
+   "end": 3.173
+  },
+  {
+   "c": "t",
+   "start": 3.173,
+   "end": 3.213
+  },
+  {
+   "c": "?",
+   "start": 3.213,
+   "end": 3.213
+  },
+  {
+   "c": " ",
+   "start": 3.213,
+   "end": 3.715
+  },
+  {
+   "c": "D",
+   "start": 3.715,
+   "end": 3.775
+  },
+  {
+   "c": "o",
+   "start": 3.775,
+   "end": 3.795
+  },
+  {
+   "c": "n",
+   "start": 3.795,
+   "end": 3.835
+  },
+  {
+   "c": "'",
+   "start": 3.835,
+   "end": 3.875
+  },
+  {
+   "c": "t",
+   "start": 3.875,
+   "end": 3.895
+  },
+  {
+   "c": " ",
+   "start": 3.895,
+   "end": 3.936
+  },
+  {
+   "c": "l",
+   "start": 3.936,
+   "end": 3.956
+  },
+  {
+   "c": "o",
+   "start": 3.956,
+   "end": 4.016
+  },
+  {
+   "c": "o",
+   "start": 4.016,
+   "end": 4.056
+  },
+  {
+   "c": "k",
+   "start": 4.056,
+   "end": 4.076
+  },
+  {
+   "c": " ",
+   "start": 4.076,
+   "end": 4.136
+  },
+  {
+   "c": "a",
+   "start": 4.136,
+   "end": 4.156
+  },
+  {
+   "c": "t",
+   "start": 4.156,
+   "end": 4.177
+  },
+  {
+   "c": " ",
+   "start": 4.177,
+   "end": 4.217
+  },
+  {
+   "c": "m",
+   "start": 4.217,
+   "end": 4.257
+  },
+  {
+   "c": "e",
+   "start": 4.257,
+   "end": 4.277
+  },
+  {
+   "c": " ",
+   "start": 4.277,
+   "end": 4.357
+  },
+  {
+   "c": "l",
+   "start": 4.357,
+   "end": 4.438
+  },
+  {
+   "c": "i",
+   "start": 4.438,
+   "end": 4.458
+  },
+  {
+   "c": "k",
+   "start": 4.458,
+   "end": 4.498
+  },
+  {
+   "c": "e",
+   "start": 4.498,
+   "end": 4.518
+  },
+  {
+   "c": " ",
+   "start": 4.518,
+   "end": 4.598
+  },
+  {
+   "c": "t",
+   "start": 4.598,
+   "end": 4.618
+  },
+  {
+   "c": "h",
+   "start": 4.618,
+   "end": 4.759
+  },
+  {
+   "c": "a",
+   "start": 4.759,
+   "end": 4.799
+  },
+  {
+   "c": "t",
+   "start": 4.799,
+   "end": 4.92
+  },
+  {
+   "c": ".",
+   "start": 4.92,
+   "end": 4.92
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Hair",
+   "start": 0.08,
+   "end": 0.281
+  },
+  {
+   "w": "tonic,",
+   "start": 0.402,
+   "end": 0.723
+  },
+  {
+   "w": "works",
+   "start": 1.185,
+   "end": 1.426
+  },
+  {
+   "w": "every",
+   "start": 1.566,
+   "end": 1.747
+  },
+  {
+   "w": "time...",
+   "start": 1.847,
+   "end": 2.209
+  },
+  {
+   "w": "what?",
+   "start": 2.972,
+   "end": 3.213
+  },
+  {
+   "w": "Don't",
+   "start": 3.715,
+   "end": 3.895
+  },
+  {
+   "w": "look",
+   "start": 3.936,
+   "end": 4.076
+  },
+  {
+   "w": "at",
+   "start": 4.136,
+   "end": 4.177
+  },
+  {
+   "w": "me",
+   "start": 4.217,
+   "end": 4.277
+  },
+  {
+   "w": "like",
+   "start": 4.357,
+   "end": 4.518
+  },
+  {
+   "w": "that.",
+   "start": 4.598,
+   "end": 4.92
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e3d10d84039d2cf5",
+  "sound": {
+   "from": 0.03,
+   "to": 4.92
+  },
+  "firstWordAfterSound": 0.05,
+  "movedBy": {
+   "start": {
+    "w": "Hair",
+    "by": 0.186,
+    "timing": 0.266,
+    "tool": 0.08
+   },
+   "end": {
+    "w": "tonic,",
+    "by": 0.127,
+    "timing": 0.85,
+    "tool": 0.723
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

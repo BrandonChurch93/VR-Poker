@@ -1,0 +1,198 @@
+{
+ "id": "C8.07",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C8.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C8.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[stern, tired] [sighs] It's a lamp, not a toy.",
+ "scene": {
+  "file": "audio/voice/source/C8.07.take1.wav",
+  "start": 0.05,
+  "end": 2.89
+ },
+ "seconds": 2.84,
+ "words": {
+  "start": 0.697,
+  "end": 2.99
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.126,
+   "end": 0.158
+  },
+  {
+   "c": " ",
+   "start": 0.643,
+   "end": 0.697
+  },
+  {
+   "c": "I",
+   "start": 0.697,
+   "end": 0.723
+  },
+  {
+   "c": "t",
+   "start": 0.723,
+   "end": 0.75
+  },
+  {
+   "c": "'",
+   "start": 0.75,
+   "end": 0.79
+  },
+  {
+   "c": "s",
+   "start": 0.79,
+   "end": 0.83
+  },
+  {
+   "c": " ",
+   "start": 0.83,
+   "end": 0.91
+  },
+  {
+   "c": "a",
+   "start": 0.91,
+   "end": 0.99
+  },
+  {
+   "c": " ",
+   "start": 0.99,
+   "end": 1.07
+  },
+  {
+   "c": "l",
+   "start": 1.07,
+   "end": 1.19
+  },
+  {
+   "c": "a",
+   "start": 1.19,
+   "end": 1.31
+  },
+  {
+   "c": "m",
+   "start": 1.31,
+   "end": 1.43
+  },
+  {
+   "c": "p",
+   "start": 1.43,
+   "end": 1.55
+  },
+  {
+   "c": ",",
+   "start": 1.55,
+   "end": 1.79
+  },
+  {
+   "c": " ",
+   "start": 1.79,
+   "end": 1.87
+  },
+  {
+   "c": "n",
+   "start": 1.87,
+   "end": 1.897
+  },
+  {
+   "c": "o",
+   "start": 1.897,
+   "end": 1.923
+  },
+  {
+   "c": "t",
+   "start": 1.923,
+   "end": 1.95
+  },
+  {
+   "c": " ",
+   "start": 1.95,
+   "end": 2.03
+  },
+  {
+   "c": "a",
+   "start": 2.03,
+   "end": 2.11
+  },
+  {
+   "c": " ",
+   "start": 2.11,
+   "end": 2.19
+  },
+  {
+   "c": "t",
+   "start": 2.19,
+   "end": 2.35
+  },
+  {
+   "c": "o",
+   "start": 2.35,
+   "end": 2.51
+  },
+  {
+   "c": "y",
+   "start": 2.51,
+   "end": 2.67
+  },
+  {
+   "c": ".",
+   "start": 2.67,
+   "end": 2.99
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "It's",
+   "start": 0.697,
+   "end": 0.83
+  },
+  {
+   "w": "a",
+   "start": 0.91,
+   "end": 0.99
+  },
+  {
+   "w": "lamp,",
+   "start": 1.07,
+   "end": 1.55
+  },
+  {
+   "w": "not",
+   "start": 1.87,
+   "end": 1.95
+  },
+  {
+   "w": "a",
+   "start": 2.03,
+   "end": 2.11
+  },
+  {
+   "w": "toy.",
+   "start": 2.19,
+   "end": 2.67
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "eaa6e31b7341bf28",
+  "sound": {
+   "from": 0.03,
+   "to": 2.72
+  },
+  "firstWordAfterSound": 0.667
+ }
+}

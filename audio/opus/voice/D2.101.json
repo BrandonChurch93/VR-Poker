@@ -1,0 +1,89 @@
+{
+ "id": "D2.101",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D2.m05",
+ "take": "rest.D2.m05.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, matter-of-fact] Dog.",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m05.take1.remake.wav",
+  "start": 5.66,
+  "end": 6.43
+ },
+ "seconds": 0.77,
+ "words": {
+  "start": -0.22,
+  "end": 0.591
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.142,
+   "end": 0.142
+  },
+  {
+   "c": "D",
+   "start": 0.142,
+   "end": 0.344
+  },
+  {
+   "c": "o",
+   "start": 0.344,
+   "end": 0.426
+  },
+  {
+   "c": "g",
+   "start": 0.426,
+   "end": 0.466
+  },
+  {
+   "c": ".",
+   "start": 0.466,
+   "end": 0.466
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Dog.",
+   "start": 0.142,
+   "end": 0.466
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ed58e27d3b93fb73",
+  "sound": {
+   "from": 0.03,
+   "to": 0.65
+  },
+  "firstWordAfterSound": 0.112,
+  "movedBy": {
+   "start": {
+    "w": "Dog.",
+    "by": 0.362,
+    "timing": -0.22,
+    "tool": 0.142
+   },
+   "end": {
+    "w": "Dog.",
+    "by": 0.114,
+    "timing": 0.58,
+    "tool": 0.466
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Dog."
+  ]
+ }
+}

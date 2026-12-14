@@ -1,0 +1,207 @@
+{
+ "id": "C10.10",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.C10.m04",
+ "take": "rest.C10.m04.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[flat, an order] Kid, go get the cards.",
+ "scene": {
+  "file": "audio/voice/source/rest.C10.m04.take1.remake.wav",
+  "start": 0.04,
+  "end": 1.755
+ },
+ "seconds": 1.715,
+ "words": {
+  "start": 0.04,
+  "end": 1.827
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "K",
+   "start": 0.03,
+   "end": 0.141
+  },
+  {
+   "c": "i",
+   "start": 0.141,
+   "end": 0.202
+  },
+  {
+   "c": "d",
+   "start": 0.202,
+   "end": 0.242
+  },
+  {
+   "c": ",",
+   "start": 0.242,
+   "end": 0.242
+  },
+  {
+   "c": " ",
+   "start": 0.242,
+   "end": 0.686
+  },
+  {
+   "c": "g",
+   "start": 0.686,
+   "end": 0.747
+  },
+  {
+   "c": "o",
+   "start": 0.747,
+   "end": 0.767
+  },
+  {
+   "c": " ",
+   "start": 0.767,
+   "end": 0.868
+  },
+  {
+   "c": "g",
+   "start": 0.868,
+   "end": 0.908
+  },
+  {
+   "c": "e",
+   "start": 0.908,
+   "end": 0.948
+  },
+  {
+   "c": "t",
+   "start": 0.948,
+   "end": 0.968
+  },
+  {
+   "c": " ",
+   "start": 0.968,
+   "end": 1.029
+  },
+  {
+   "c": "t",
+   "start": 1.029,
+   "end": 1.049
+  },
+  {
+   "c": "h",
+   "start": 1.049,
+   "end": 1.069
+  },
+  {
+   "c": "e",
+   "start": 1.069,
+   "end": 1.09
+  },
+  {
+   "c": " ",
+   "start": 1.09,
+   "end": 1.13
+  },
+  {
+   "c": "c",
+   "start": 1.13,
+   "end": 1.311
+  },
+  {
+   "c": "a",
+   "start": 1.311,
+   "end": 1.332
+  },
+  {
+   "c": "r",
+   "start": 1.332,
+   "end": 1.392
+  },
+  {
+   "c": "d",
+   "start": 1.392,
+   "end": 1.453
+  },
+  {
+   "c": "s",
+   "start": 1.453,
+   "end": 1.493
+  },
+  {
+   "c": ".",
+   "start": 1.493,
+   "end": 1.493
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Kid,",
+   "start": 0.03,
+   "end": 0.242
+  },
+  {
+   "w": "go",
+   "start": 0.686,
+   "end": 0.767
+  },
+  {
+   "w": "get",
+   "start": 0.868,
+   "end": 0.968
+  },
+  {
+   "w": "the",
+   "start": 1.029,
+   "end": 1.09
+  },
+  {
+   "w": "cards.",
+   "start": 1.13,
+   "end": 1.493
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "5dead008d68e30d4",
+  "sound": {
+   "from": 0.03,
+   "to": 1.63
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "cards.",
+    "by": 0.03,
+    "timing": 1.16,
+    "tool": 1.13
+   },
+   "end": {
+    "w": "cards.",
+    "by": 0.307,
+    "timing": 1.8,
+    "tool": 1.493
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "cards."
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "Kid,",
+    "edge": "start",
+    "from": 0.02,
+    "to": 0.03
+   }
+  ]
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "id": "D1.107",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m11",
+ "take": "rest.D1.m11.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[rueful, owns it] The slow piece.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m11.take1.wav",
+  "start": 3.83,
+  "end": 5.18
+ },
+ "seconds": 1.35,
+ "words": {
+  "start": 0.157,
+  "end": 1.45
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.143,
+   "end": 0.157
+  },
+  {
+   "c": "T",
+   "start": 0.157,
+   "end": 0.161
+  },
+  {
+   "c": "h",
+   "start": 0.161,
+   "end": 0.166
+  },
+  {
+   "c": "e",
+   "start": 0.166,
+   "end": 0.17
+  },
+  {
+   "c": " ",
+   "start": 0.17,
+   "end": 0.25
+  },
+  {
+   "c": "s",
+   "start": 0.25,
+   "end": 0.33
+  },
+  {
+   "c": "l",
+   "start": 0.33,
+   "end": 0.41
+  },
+  {
+   "c": "o",
+   "start": 0.41,
+   "end": 0.49
+  },
+  {
+   "c": "w",
+   "start": 0.49,
+   "end": 0.57
+  },
+  {
+   "c": " ",
+   "start": 0.57,
+   "end": 0.65
+  },
+  {
+   "c": "p",
+   "start": 0.65,
+   "end": 0.746
+  },
+  {
+   "c": "i",
+   "start": 0.746,
+   "end": 0.842
+  },
+  {
+   "c": "e",
+   "start": 0.842,
+   "end": 0.938
+  },
+  {
+   "c": "c",
+   "start": 0.938,
+   "end": 1.034
+  },
+  {
+   "c": "e",
+   "start": 1.034,
+   "end": 1.13
+  },
+  {
+   "c": ".",
+   "start": 1.13,
+   "end": 1.45
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "The",
+   "start": 0.157,
+   "end": 0.17
+  },
+  {
+   "w": "slow",
+   "start": 0.25,
+   "end": 0.57
+  },
+  {
+   "w": "piece.",
+   "start": 0.65,
+   "end": 1.13
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "00a251b7be4a9db6",
+  "sound": {
+   "from": 0.03,
+   "to": 1.23
+  },
+  "firstWordAfterSound": 0.127
+ }
+}

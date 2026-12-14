@@ -1,0 +1,114 @@
+{
+ "id": "C10.11",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.C10.m04",
+ "take": "rest.C10.m04.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[whining, knows he's going] [groans] Why me?",
+ "scene": {
+  "file": "audio/voice/source/rest.C10.m04.take1.remake.wav",
+  "start": 1.81,
+  "end": 4.1
+ },
+ "seconds": 2.29,
+ "words": {
+  "start": 1.15,
+  "end": 2.359
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.085,
+   "end": 1.085
+  },
+  {
+   "c": " ",
+   "start": 1.085,
+   "end": 1.085
+  },
+  {
+   "c": "W",
+   "start": 1.085,
+   "end": 1.105
+  },
+  {
+   "c": "h",
+   "start": 1.105,
+   "end": 1.346
+  },
+  {
+   "c": "y",
+   "start": 1.346,
+   "end": 1.366
+  },
+  {
+   "c": " ",
+   "start": 1.366,
+   "end": 1.587
+  },
+  {
+   "c": "m",
+   "start": 1.587,
+   "end": 1.748
+  },
+  {
+   "c": "e",
+   "start": 1.748,
+   "end": 1.768
+  },
+  {
+   "c": "?",
+   "start": 1.768,
+   "end": 1.768
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Why",
+   "start": 1.085,
+   "end": 1.366
+  },
+  {
+   "w": "me?",
+   "start": 1.587,
+   "end": 1.768
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "4bd636a3f8855d1d",
+  "sound": {
+   "from": 0.02,
+   "to": 2.22
+  },
+  "firstWordAfterSound": 1.065,
+  "movedBy": {
+   "start": {
+    "w": "Why",
+    "by": 0.065,
+    "timing": 1.15,
+    "tool": 1.085
+   },
+   "end": {
+    "w": "me?",
+    "by": 0.582,
+    "timing": 2.35,
+    "tool": 1.768
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "me?"
+  ]
+ }
+}

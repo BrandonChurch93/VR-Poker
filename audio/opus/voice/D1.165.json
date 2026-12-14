@@ -1,0 +1,151 @@
+{
+ "id": "D1.165",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D1.m15",
+ "take": "rest.D1.m15.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[forced casual] [exhales] Where were we?",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m15.take1.wav",
+  "start": 2.49,
+  "end": 4.34
+ },
+ "seconds": 1.85,
+ "words": {
+  "start": 0.59,
+  "end": 1.43
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.905,
+   "end": 0.905
+  },
+  {
+   "c": " ",
+   "start": 0.905,
+   "end": 0.905
+  },
+  {
+   "c": "W",
+   "start": 0.905,
+   "end": 0.925
+  },
+  {
+   "c": "h",
+   "start": 0.925,
+   "end": 1.005
+  },
+  {
+   "c": "e",
+   "start": 1.005,
+   "end": 1.046
+  },
+  {
+   "c": "r",
+   "start": 1.046,
+   "end": 1.086
+  },
+  {
+   "c": "e",
+   "start": 1.086,
+   "end": 1.106
+  },
+  {
+   "c": " ",
+   "start": 1.106,
+   "end": 1.166
+  },
+  {
+   "c": "w",
+   "start": 1.166,
+   "end": 1.227
+  },
+  {
+   "c": "e",
+   "start": 1.227,
+   "end": 1.267
+  },
+  {
+   "c": "r",
+   "start": 1.267,
+   "end": 1.307
+  },
+  {
+   "c": "e",
+   "start": 1.307,
+   "end": 1.327
+  },
+  {
+   "c": " ",
+   "start": 1.327,
+   "end": 1.428
+  },
+  {
+   "c": "w",
+   "start": 1.428,
+   "end": 1.488
+  },
+  {
+   "c": "e",
+   "start": 1.488,
+   "end": 1.629
+  },
+  {
+   "c": "?",
+   "start": 1.629,
+   "end": 1.629
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Where",
+   "start": 0.905,
+   "end": 1.106
+  },
+  {
+   "w": "were",
+   "start": 1.166,
+   "end": 1.327
+  },
+  {
+   "w": "we?",
+   "start": 1.428,
+   "end": 1.629
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "236ee85b0316877c",
+  "sound": {
+   "from": 0.03,
+   "to": 1.73
+  },
+  "firstWordAfterSound": 0.875,
+  "movedBy": {
+   "start": {
+    "w": "we?",
+    "by": 0.398,
+    "timing": 1.03,
+    "tool": 1.428
+   },
+   "end": {
+    "w": "Where",
+    "by": 0.396,
+    "timing": 0.71,
+    "tool": 1.106
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

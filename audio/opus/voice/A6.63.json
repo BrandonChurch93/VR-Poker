@@ -1,0 +1,363 @@
+{
+ "id": "A6.63",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A6.63",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.63.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[bold, then honest] Raise it again, I'm not scared. [gulps] I'm a little scared.",
+ "scene": {
+  "file": "audio/voice/source/A6.63.take1.wav",
+  "start": 0.03,
+  "end": 4.36
+ },
+ "seconds": 4.33,
+ "words": {
+  "start": 0.05,
+  "end": 4.45
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.043,
+   "end": 0.05
+  },
+  {
+   "c": "R",
+   "start": 0.05,
+   "end": 0.098
+  },
+  {
+   "c": "a",
+   "start": 0.098,
+   "end": 0.146
+  },
+  {
+   "c": "i",
+   "start": 0.146,
+   "end": 0.194
+  },
+  {
+   "c": "s",
+   "start": 0.194,
+   "end": 0.242
+  },
+  {
+   "c": "e",
+   "start": 0.242,
+   "end": 0.29
+  },
+  {
+   "c": " ",
+   "start": 0.29,
+   "end": 0.37
+  },
+  {
+   "c": "i",
+   "start": 0.37,
+   "end": 0.39
+  },
+  {
+   "c": "t",
+   "start": 0.39,
+   "end": 0.41
+  },
+  {
+   "c": " ",
+   "start": 0.41,
+   "end": 0.45
+  },
+  {
+   "c": "a",
+   "start": 0.45,
+   "end": 0.514
+  },
+  {
+   "c": "g",
+   "start": 0.514,
+   "end": 0.578
+  },
+  {
+   "c": "a",
+   "start": 0.578,
+   "end": 0.642
+  },
+  {
+   "c": "i",
+   "start": 0.642,
+   "end": 0.706
+  },
+  {
+   "c": "n",
+   "start": 0.706,
+   "end": 0.77
+  },
+  {
+   "c": ",",
+   "start": 0.77,
+   "end": 0.93
+  },
+  {
+   "c": " ",
+   "start": 0.93,
+   "end": 1.09
+  },
+  {
+   "c": "I",
+   "start": 1.09,
+   "end": 1.13
+  },
+  {
+   "c": "'",
+   "start": 1.13,
+   "end": 1.15
+  },
+  {
+   "c": "m",
+   "start": 1.15,
+   "end": 1.17
+  },
+  {
+   "c": " ",
+   "start": 1.17,
+   "end": 1.29
+  },
+  {
+   "c": "n",
+   "start": 1.29,
+   "end": 1.33
+  },
+  {
+   "c": "o",
+   "start": 1.33,
+   "end": 1.37
+  },
+  {
+   "c": "t",
+   "start": 1.37,
+   "end": 1.41
+  },
+  {
+   "c": " ",
+   "start": 1.41,
+   "end": 1.49
+  },
+  {
+   "c": "s",
+   "start": 1.49,
+   "end": 1.53
+  },
+  {
+   "c": "c",
+   "start": 1.53,
+   "end": 1.57
+  },
+  {
+   "c": "a",
+   "start": 1.57,
+   "end": 1.63
+  },
+  {
+   "c": "r",
+   "start": 1.63,
+   "end": 1.69
+  },
+  {
+   "c": "e",
+   "start": 1.69,
+   "end": 1.75
+  },
+  {
+   "c": "d",
+   "start": 1.75,
+   "end": 1.81
+  },
+  {
+   "c": ".",
+   "start": 1.81,
+   "end": 2.09
+  },
+  {
+   "c": " ",
+   "start": 2.09,
+   "end": 2.37
+  },
+  {
+   "c": " ",
+   "start": 3.01,
+   "end": 3.17
+  },
+  {
+   "c": "I",
+   "start": 3.17,
+   "end": 3.21
+  },
+  {
+   "c": "'",
+   "start": 3.21,
+   "end": 3.23
+  },
+  {
+   "c": "m",
+   "start": 3.23,
+   "end": 3.25
+  },
+  {
+   "c": " ",
+   "start": 3.25,
+   "end": 3.33
+  },
+  {
+   "c": "a",
+   "start": 3.33,
+   "end": 3.37
+  },
+  {
+   "c": " ",
+   "start": 3.37,
+   "end": 3.41
+  },
+  {
+   "c": "l",
+   "start": 3.41,
+   "end": 3.45
+  },
+  {
+   "c": "i",
+   "start": 3.45,
+   "end": 3.49
+  },
+  {
+   "c": "t",
+   "start": 3.49,
+   "end": 3.53
+  },
+  {
+   "c": "t",
+   "start": 3.53,
+   "end": 3.57
+  },
+  {
+   "c": "l",
+   "start": 3.57,
+   "end": 3.61
+  },
+  {
+   "c": "e",
+   "start": 3.61,
+   "end": 3.65
+  },
+  {
+   "c": " ",
+   "start": 3.65,
+   "end": 3.73
+  },
+  {
+   "c": "s",
+   "start": 3.73,
+   "end": 3.77
+  },
+  {
+   "c": "c",
+   "start": 3.77,
+   "end": 3.81
+  },
+  {
+   "c": "a",
+   "start": 3.81,
+   "end": 3.87
+  },
+  {
+   "c": "r",
+   "start": 3.87,
+   "end": 3.93
+  },
+  {
+   "c": "e",
+   "start": 3.93,
+   "end": 3.99
+  },
+  {
+   "c": "d",
+   "start": 3.99,
+   "end": 4.05
+  },
+  {
+   "c": ".",
+   "start": 4.05,
+   "end": 4.45
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Raise",
+   "start": 0.05,
+   "end": 0.29
+  },
+  {
+   "w": "it",
+   "start": 0.37,
+   "end": 0.41
+  },
+  {
+   "w": "again,",
+   "start": 0.45,
+   "end": 0.77
+  },
+  {
+   "w": "I'm",
+   "start": 1.09,
+   "end": 1.17
+  },
+  {
+   "w": "not",
+   "start": 1.29,
+   "end": 1.41
+  },
+  {
+   "w": "scared.",
+   "start": 1.49,
+   "end": 1.81
+  },
+  {
+   "w": "I'm",
+   "start": 3.17,
+   "end": 3.25
+  },
+  {
+   "w": "a",
+   "start": 3.33,
+   "end": 3.37
+  },
+  {
+   "w": "little",
+   "start": 3.41,
+   "end": 3.65
+  },
+  {
+   "w": "scared.",
+   "start": 3.73,
+   "end": 4.05
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c882011d45e69b0d",
+  "sound": {
+   "from": 0.03,
+   "to": 4.21
+  },
+  "firstWordAfterSound": 0.02
+ }
+}

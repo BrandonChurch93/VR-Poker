@@ -1,0 +1,483 @@
+{
+ "id": "G3.13",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "G3.13",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.13.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[low, a house rule] No pictures of the back room, or of Vince. He's got a thing about it.",
+ "scene": {
+  "file": "audio/voice/source/G3.13.take1.wav",
+  "start": 0.16,
+  "end": 4.74
+ },
+ "seconds": 4.58,
+ "words": {
+  "start": 0.08,
+  "end": 4.72
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "N",
+   "start": 0.1,
+   "end": 0.181
+  },
+  {
+   "c": "o",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.341
+  },
+  {
+   "c": "p",
+   "start": 0.341,
+   "end": 0.402
+  },
+  {
+   "c": "i",
+   "start": 0.402,
+   "end": 0.442
+  },
+  {
+   "c": "c",
+   "start": 0.442,
+   "end": 0.502
+  },
+  {
+   "c": "t",
+   "start": 0.502,
+   "end": 0.562
+  },
+  {
+   "c": "u",
+   "start": 0.562,
+   "end": 0.583
+  },
+  {
+   "c": "r",
+   "start": 0.583,
+   "end": 0.603
+  },
+  {
+   "c": "e",
+   "start": 0.603,
+   "end": 0.643
+  },
+  {
+   "c": "s",
+   "start": 0.643,
+   "end": 0.683
+  },
+  {
+   "c": " ",
+   "start": 0.683,
+   "end": 0.743
+  },
+  {
+   "c": "o",
+   "start": 0.743,
+   "end": 0.763
+  },
+  {
+   "c": "f",
+   "start": 0.763,
+   "end": 0.783
+  },
+  {
+   "c": " ",
+   "start": 0.783,
+   "end": 0.824
+  },
+  {
+   "c": "t",
+   "start": 0.824,
+   "end": 0.844
+  },
+  {
+   "c": "h",
+   "start": 0.844,
+   "end": 0.864
+  },
+  {
+   "c": "e",
+   "start": 0.864,
+   "end": 0.884
+  },
+  {
+   "c": " ",
+   "start": 0.884,
+   "end": 0.964
+  },
+  {
+   "c": "b",
+   "start": 0.964,
+   "end": 1.024
+  },
+  {
+   "c": "a",
+   "start": 1.024,
+   "end": 1.065
+  },
+  {
+   "c": "c",
+   "start": 1.065,
+   "end": 1.125
+  },
+  {
+   "c": "k",
+   "start": 1.125,
+   "end": 1.145
+  },
+  {
+   "c": " ",
+   "start": 1.145,
+   "end": 1.245
+  },
+  {
+   "c": "r",
+   "start": 1.245,
+   "end": 1.306
+  },
+  {
+   "c": "o",
+   "start": 1.306,
+   "end": 1.386
+  },
+  {
+   "c": "o",
+   "start": 1.386,
+   "end": 1.426
+  },
+  {
+   "c": "m",
+   "start": 1.426,
+   "end": 1.446
+  },
+  {
+   "c": ",",
+   "start": 1.446,
+   "end": 1.446
+  },
+  {
+   "c": " ",
+   "start": 1.446,
+   "end": 2.029
+  },
+  {
+   "c": "o",
+   "start": 2.029,
+   "end": 2.069
+  },
+  {
+   "c": "r",
+   "start": 2.069,
+   "end": 2.109
+  },
+  {
+   "c": " ",
+   "start": 2.109,
+   "end": 2.21
+  },
+  {
+   "c": "o",
+   "start": 2.21,
+   "end": 2.23
+  },
+  {
+   "c": "f",
+   "start": 2.23,
+   "end": 2.25
+  },
+  {
+   "c": " ",
+   "start": 2.25,
+   "end": 2.37
+  },
+  {
+   "c": "V",
+   "start": 2.37,
+   "end": 2.451
+  },
+  {
+   "c": "i",
+   "start": 2.451,
+   "end": 2.491
+  },
+  {
+   "c": "n",
+   "start": 2.491,
+   "end": 2.571
+  },
+  {
+   "c": "c",
+   "start": 2.571,
+   "end": 2.591
+  },
+  {
+   "c": "e",
+   "start": 2.591,
+   "end": 2.611
+  },
+  {
+   "c": ".",
+   "start": 2.611,
+   "end": 2.611
+  },
+  {
+   "c": " ",
+   "start": 2.611,
+   "end": 3.274
+  },
+  {
+   "c": "H",
+   "start": 3.274,
+   "end": 3.314
+  },
+  {
+   "c": "e",
+   "start": 3.314,
+   "end": 3.375
+  },
+  {
+   "c": "'",
+   "start": 3.375,
+   "end": 3.395
+  },
+  {
+   "c": "s",
+   "start": 3.395,
+   "end": 3.415
+  },
+  {
+   "c": " ",
+   "start": 3.415,
+   "end": 3.475
+  },
+  {
+   "c": "g",
+   "start": 3.475,
+   "end": 3.535
+  },
+  {
+   "c": "o",
+   "start": 3.535,
+   "end": 3.596
+  },
+  {
+   "c": "t",
+   "start": 3.596,
+   "end": 3.616
+  },
+  {
+   "c": " ",
+   "start": 3.616,
+   "end": 3.676
+  },
+  {
+   "c": "a",
+   "start": 3.676,
+   "end": 3.696
+  },
+  {
+   "c": " ",
+   "start": 3.696,
+   "end": 3.776
+  },
+  {
+   "c": "t",
+   "start": 3.776,
+   "end": 3.817
+  },
+  {
+   "c": "h",
+   "start": 3.817,
+   "end": 3.857
+  },
+  {
+   "c": "i",
+   "start": 3.857,
+   "end": 3.897
+  },
+  {
+   "c": "n",
+   "start": 3.897,
+   "end": 3.917
+  },
+  {
+   "c": "g",
+   "start": 3.917,
+   "end": 3.937
+  },
+  {
+   "c": " ",
+   "start": 3.937,
+   "end": 4.038
+  },
+  {
+   "c": "a",
+   "start": 4.038,
+   "end": 4.098
+  },
+  {
+   "c": "b",
+   "start": 4.098,
+   "end": 4.178
+  },
+  {
+   "c": "o",
+   "start": 4.178,
+   "end": 4.198
+  },
+  {
+   "c": "u",
+   "start": 4.198,
+   "end": 4.239
+  },
+  {
+   "c": "t",
+   "start": 4.239,
+   "end": 4.279
+  },
+  {
+   "c": " ",
+   "start": 4.279,
+   "end": 4.339
+  },
+  {
+   "c": "i",
+   "start": 4.339,
+   "end": 4.359
+  },
+  {
+   "c": "t",
+   "start": 4.359,
+   "end": 4.419
+  },
+  {
+   "c": ".",
+   "start": 4.419,
+   "end": 4.419
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "No",
+   "start": 0.1,
+   "end": 0.201
+  },
+  {
+   "w": "pictures",
+   "start": 0.341,
+   "end": 0.683
+  },
+  {
+   "w": "of",
+   "start": 0.743,
+   "end": 0.783
+  },
+  {
+   "w": "the",
+   "start": 0.824,
+   "end": 0.884
+  },
+  {
+   "w": "back",
+   "start": 0.964,
+   "end": 1.145
+  },
+  {
+   "w": "room,",
+   "start": 1.245,
+   "end": 1.446
+  },
+  {
+   "w": "or",
+   "start": 2.029,
+   "end": 2.109
+  },
+  {
+   "w": "of",
+   "start": 2.21,
+   "end": 2.25
+  },
+  {
+   "w": "Vince.",
+   "start": 2.37,
+   "end": 2.611
+  },
+  {
+   "w": "He's",
+   "start": 3.274,
+   "end": 3.415
+  },
+  {
+   "w": "got",
+   "start": 3.475,
+   "end": 3.616
+  },
+  {
+   "w": "a",
+   "start": 3.676,
+   "end": 3.696
+  },
+  {
+   "w": "thing",
+   "start": 3.776,
+   "end": 3.937
+  },
+  {
+   "w": "about",
+   "start": 4.038,
+   "end": 4.279
+  },
+  {
+   "w": "it.",
+   "start": 4.339,
+   "end": 4.419
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "45e4e986075cdbef",
+  "sound": {
+   "from": 0.03,
+   "to": 4.46
+  },
+  "firstWordAfterSound": 0.07,
+  "movedBy": {
+   "start": {
+    "w": "thing",
+    "by": 0.064,
+    "timing": 3.84,
+    "tool": 3.776
+   },
+   "end": {
+    "w": "Vince.",
+    "by": 0.109,
+    "timing": 2.72,
+    "tool": 2.611
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

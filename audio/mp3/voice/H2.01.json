@@ -1,0 +1,413 @@
+{
+ "id": "H2.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "H2.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H2.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[low, even, a warning] New guy, I'm a patient man. Ask anybody... don't ask Vince.",
+ "scene": {
+  "file": "audio/voice/source/H2.01.take1.wav",
+  "start": 0.08,
+  "end": 5.22
+ },
+ "seconds": 5.14,
+ "words": {
+  "start": 0.08,
+  "end": 5.36
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.06,
+   "end": 0.06
+  },
+  {
+   "c": "N",
+   "start": 0.06,
+   "end": 0.161
+  },
+  {
+   "c": "e",
+   "start": 0.161,
+   "end": 0.181
+  },
+  {
+   "c": "w",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.281
+  },
+  {
+   "c": "g",
+   "start": 0.281,
+   "end": 0.402
+  },
+  {
+   "c": "u",
+   "start": 0.402,
+   "end": 0.422
+  },
+  {
+   "c": "y",
+   "start": 0.422,
+   "end": 0.442
+  },
+  {
+   "c": ",",
+   "start": 0.442,
+   "end": 0.442
+  },
+  {
+   "c": " ",
+   "start": 0.442,
+   "end": 1.064
+  },
+  {
+   "c": "I",
+   "start": 1.064,
+   "end": 1.124
+  },
+  {
+   "c": "'",
+   "start": 1.124,
+   "end": 1.144
+  },
+  {
+   "c": "m",
+   "start": 1.144,
+   "end": 1.165
+  },
+  {
+   "c": " ",
+   "start": 1.165,
+   "end": 1.245
+  },
+  {
+   "c": "a",
+   "start": 1.245,
+   "end": 1.265
+  },
+  {
+   "c": " ",
+   "start": 1.265,
+   "end": 1.385
+  },
+  {
+   "c": "p",
+   "start": 1.385,
+   "end": 1.526
+  },
+  {
+   "c": "a",
+   "start": 1.526,
+   "end": 1.606
+  },
+  {
+   "c": "t",
+   "start": 1.606,
+   "end": 1.646
+  },
+  {
+   "c": "i",
+   "start": 1.646,
+   "end": 1.707
+  },
+  {
+   "c": "e",
+   "start": 1.707,
+   "end": 1.727
+  },
+  {
+   "c": "n",
+   "start": 1.727,
+   "end": 1.787
+  },
+  {
+   "c": "t",
+   "start": 1.787,
+   "end": 1.807
+  },
+  {
+   "c": " ",
+   "start": 1.807,
+   "end": 1.887
+  },
+  {
+   "c": "m",
+   "start": 1.887,
+   "end": 2.028
+  },
+  {
+   "c": "a",
+   "start": 2.028,
+   "end": 2.068
+  },
+  {
+   "c": "n",
+   "start": 2.068,
+   "end": 2.108
+  },
+  {
+   "c": ".",
+   "start": 2.108,
+   "end": 2.108
+  },
+  {
+   "c": " ",
+   "start": 2.108,
+   "end": 2.771
+  },
+  {
+   "c": "A",
+   "start": 2.771,
+   "end": 2.811
+  },
+  {
+   "c": "s",
+   "start": 2.811,
+   "end": 2.871
+  },
+  {
+   "c": "k",
+   "start": 2.871,
+   "end": 2.891
+  },
+  {
+   "c": " ",
+   "start": 2.891,
+   "end": 3.052
+  },
+  {
+   "c": "a",
+   "start": 3.052,
+   "end": 3.092
+  },
+  {
+   "c": "n",
+   "start": 3.092,
+   "end": 3.152
+  },
+  {
+   "c": "y",
+   "start": 3.152,
+   "end": 3.233
+  },
+  {
+   "c": "b",
+   "start": 3.233,
+   "end": 3.313
+  },
+  {
+   "c": "o",
+   "start": 3.313,
+   "end": 3.373
+  },
+  {
+   "c": "d",
+   "start": 3.373,
+   "end": 3.433
+  },
+  {
+   "c": "y",
+   "start": 3.433,
+   "end": 3.453
+  },
+  {
+   "c": ".",
+   "start": 3.453,
+   "end": 3.453
+  },
+  {
+   "c": ".",
+   "start": 3.453,
+   "end": 3.453
+  },
+  {
+   "c": ".",
+   "start": 3.453,
+   "end": 3.453
+  },
+  {
+   "c": " ",
+   "start": 3.453,
+   "end": 4.096
+  },
+  {
+   "c": "d",
+   "start": 4.096,
+   "end": 4.136
+  },
+  {
+   "c": "o",
+   "start": 4.136,
+   "end": 4.176
+  },
+  {
+   "c": "n",
+   "start": 4.176,
+   "end": 4.236
+  },
+  {
+   "c": "'",
+   "start": 4.236,
+   "end": 4.257
+  },
+  {
+   "c": "t",
+   "start": 4.257,
+   "end": 4.277
+  },
+  {
+   "c": " ",
+   "start": 4.277,
+   "end": 4.377
+  },
+  {
+   "c": "a",
+   "start": 4.377,
+   "end": 4.397
+  },
+  {
+   "c": "s",
+   "start": 4.397,
+   "end": 4.457
+  },
+  {
+   "c": "k",
+   "start": 4.457,
+   "end": 4.477
+  },
+  {
+   "c": " ",
+   "start": 4.477,
+   "end": 4.618
+  },
+  {
+   "c": "V",
+   "start": 4.618,
+   "end": 4.698
+  },
+  {
+   "c": "i",
+   "start": 4.698,
+   "end": 4.738
+  },
+  {
+   "c": "n",
+   "start": 4.738,
+   "end": 4.799
+  },
+  {
+   "c": "c",
+   "start": 4.799,
+   "end": 4.819
+  },
+  {
+   "c": "e",
+   "start": 4.819,
+   "end": 4.839
+  },
+  {
+   "c": ".",
+   "start": 4.839,
+   "end": 4.839
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "New",
+   "start": 0.06,
+   "end": 0.201
+  },
+  {
+   "w": "guy,",
+   "start": 0.281,
+   "end": 0.442
+  },
+  {
+   "w": "I'm",
+   "start": 1.064,
+   "end": 1.165
+  },
+  {
+   "w": "a",
+   "start": 1.245,
+   "end": 1.265
+  },
+  {
+   "w": "patient",
+   "start": 1.385,
+   "end": 1.807
+  },
+  {
+   "w": "man.",
+   "start": 1.887,
+   "end": 2.108
+  },
+  {
+   "w": "Ask",
+   "start": 2.771,
+   "end": 2.891
+  },
+  {
+   "w": "anybody...",
+   "start": 3.052,
+   "end": 3.453
+  },
+  {
+   "w": "don't",
+   "start": 4.096,
+   "end": 4.277
+  },
+  {
+   "w": "ask",
+   "start": 4.377,
+   "end": 4.477
+  },
+  {
+   "w": "Vince.",
+   "start": 4.618,
+   "end": 4.839
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "3b141e873a76946f",
+  "sound": {
+   "from": 0.03,
+   "to": 5.02
+  },
+  "firstWordAfterSound": 0.03,
+  "movedBy": {
+   "start": {
+    "w": "patient",
+    "by": 0.215,
+    "timing": 1.6,
+    "tool": 1.385
+   },
+   "end": {
+    "w": "Vince.",
+    "by": 0.121,
+    "timing": 4.96,
+    "tool": 4.839
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

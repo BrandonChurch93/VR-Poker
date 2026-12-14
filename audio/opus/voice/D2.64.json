@@ -1,0 +1,181 @@
+{
+ "id": "D2.64",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D2.m03",
+ "take": "rest.D2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[loud, wounded pride] I won it in spirit!",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m03.take1.wav",
+  "start": 24.51,
+  "end": 26.36
+ },
+ "seconds": 1.85,
+ "words": {
+  "start": 0.132,
+  "end": 1.892
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.181,
+   "end": 0.181
+  },
+  {
+   "c": "I",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "c": " ",
+   "start": 0.201,
+   "end": 0.362
+  },
+  {
+   "c": "w",
+   "start": 0.362,
+   "end": 0.483
+  },
+  {
+   "c": "o",
+   "start": 0.483,
+   "end": 0.503
+  },
+  {
+   "c": "n",
+   "start": 0.503,
+   "end": 0.543
+  },
+  {
+   "c": " ",
+   "start": 0.543,
+   "end": 0.664
+  },
+  {
+   "c": "i",
+   "start": 0.664,
+   "end": 0.704
+  },
+  {
+   "c": "t",
+   "start": 0.704,
+   "end": 0.724
+  },
+  {
+   "c": " ",
+   "start": 0.724,
+   "end": 0.845
+  },
+  {
+   "c": "i",
+   "start": 0.845,
+   "end": 0.865
+  },
+  {
+   "c": "n",
+   "start": 0.865,
+   "end": 0.885
+  },
+  {
+   "c": " ",
+   "start": 0.885,
+   "end": 1.086
+  },
+  {
+   "c": "s",
+   "start": 1.086,
+   "end": 1.247
+  },
+  {
+   "c": "p",
+   "start": 1.247,
+   "end": 1.367
+  },
+  {
+   "c": "i",
+   "start": 1.367,
+   "end": 1.428
+  },
+  {
+   "c": "r",
+   "start": 1.428,
+   "end": 1.548
+  },
+  {
+   "c": "i",
+   "start": 1.548,
+   "end": 1.589
+  },
+  {
+   "c": "t",
+   "start": 1.589,
+   "end": 1.629
+  },
+  {
+   "c": "!",
+   "start": 1.629,
+   "end": 1.629
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.181,
+   "end": 0.201
+  },
+  {
+   "w": "won",
+   "start": 0.362,
+   "end": 0.543
+  },
+  {
+   "w": "it",
+   "start": 0.664,
+   "end": 0.724
+  },
+  {
+   "w": "in",
+   "start": 0.845,
+   "end": 0.885
+  },
+  {
+   "w": "spirit!",
+   "start": 1.086,
+   "end": 1.629
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "cb4d7863d8cc4c5f",
+  "sound": {
+   "from": 0.03,
+   "to": 1.73
+  },
+  "firstWordAfterSound": 0.151,
+  "movedBy": {
+   "start": {
+    "w": "I",
+    "by": 0.049,
+    "timing": 0.132,
+    "tool": 0.181
+   },
+   "end": {
+    "w": "in",
+    "by": 0.127,
+    "timing": 1.012,
+    "tool": 0.885
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

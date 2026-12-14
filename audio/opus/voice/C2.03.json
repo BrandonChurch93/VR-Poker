@@ -1,0 +1,311 @@
+{
+ "id": "C2.03",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.C2.m02",
+ "take": "rest.C2.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[alarmed, getting louder] Whoa, whoa! That's a table, not a bathtub!",
+ "scene": {
+  "file": "audio/voice/source/rest.C2.m02.take1.wav",
+  "start": 0.01,
+  "end": 3.56
+ },
+ "seconds": 3.55,
+ "words": {
+  "start": 0.15,
+  "end": 3.357
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.1,
+   "end": 0.1
+  },
+  {
+   "c": "W",
+   "start": 0.1,
+   "end": 0.12
+  },
+  {
+   "c": "h",
+   "start": 0.12,
+   "end": 0.321
+  },
+  {
+   "c": "o",
+   "start": 0.321,
+   "end": 0.361
+  },
+  {
+   "c": "a",
+   "start": 0.361,
+   "end": 0.381
+  },
+  {
+   "c": ",",
+   "start": 0.381,
+   "end": 0.381
+  },
+  {
+   "c": " ",
+   "start": 0.381,
+   "end": 0.602
+  },
+  {
+   "c": "w",
+   "start": 0.602,
+   "end": 0.622
+  },
+  {
+   "c": "h",
+   "start": 0.622,
+   "end": 0.862
+  },
+  {
+   "c": "o",
+   "start": 0.862,
+   "end": 0.903
+  },
+  {
+   "c": "a",
+   "start": 0.903,
+   "end": 0.923
+  },
+  {
+   "c": "!",
+   "start": 0.923,
+   "end": 0.923
+  },
+  {
+   "c": " ",
+   "start": 0.923,
+   "end": 1.364
+  },
+  {
+   "c": "T",
+   "start": 1.364,
+   "end": 1.404
+  },
+  {
+   "c": "h",
+   "start": 1.404,
+   "end": 1.424
+  },
+  {
+   "c": "a",
+   "start": 1.424,
+   "end": 1.464
+  },
+  {
+   "c": "t",
+   "start": 1.464,
+   "end": 1.504
+  },
+  {
+   "c": "'",
+   "start": 1.504,
+   "end": 1.524
+  },
+  {
+   "c": "s",
+   "start": 1.524,
+   "end": 1.544
+  },
+  {
+   "c": " ",
+   "start": 1.544,
+   "end": 1.645
+  },
+  {
+   "c": "a",
+   "start": 1.645,
+   "end": 1.665
+  },
+  {
+   "c": " ",
+   "start": 1.665,
+   "end": 1.785
+  },
+  {
+   "c": "t",
+   "start": 1.785,
+   "end": 1.966
+  },
+  {
+   "c": "a",
+   "start": 1.966,
+   "end": 2.086
+  },
+  {
+   "c": "b",
+   "start": 2.086,
+   "end": 2.166
+  },
+  {
+   "c": "l",
+   "start": 2.166,
+   "end": 2.226
+  },
+  {
+   "c": "e",
+   "start": 2.226,
+   "end": 2.246
+  },
+  {
+   "c": ",",
+   "start": 2.246,
+   "end": 2.246
+  },
+  {
+   "c": " ",
+   "start": 2.246,
+   "end": 2.367
+  },
+  {
+   "c": "n",
+   "start": 2.367,
+   "end": 2.447
+  },
+  {
+   "c": "o",
+   "start": 2.447,
+   "end": 2.487
+  },
+  {
+   "c": "t",
+   "start": 2.487,
+   "end": 2.507
+  },
+  {
+   "c": " ",
+   "start": 2.507,
+   "end": 2.587
+  },
+  {
+   "c": "a",
+   "start": 2.587,
+   "end": 2.607
+  },
+  {
+   "c": " ",
+   "start": 2.607,
+   "end": 2.728
+  },
+  {
+   "c": "b",
+   "start": 2.728,
+   "end": 2.848
+  },
+  {
+   "c": "a",
+   "start": 2.848,
+   "end": 2.948
+  },
+  {
+   "c": "t",
+   "start": 2.948,
+   "end": 2.968
+  },
+  {
+   "c": "h",
+   "start": 2.968,
+   "end": 3.069
+  },
+  {
+   "c": "t",
+   "start": 3.069,
+   "end": 3.229
+  },
+  {
+   "c": "u",
+   "start": 3.229,
+   "end": 3.369
+  },
+  {
+   "c": "b",
+   "start": 3.369,
+   "end": 3.41
+  },
+  {
+   "c": "!",
+   "start": 3.41,
+   "end": 3.41
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Whoa,",
+   "start": 0.1,
+   "end": 0.381
+  },
+  {
+   "w": "whoa!",
+   "start": 0.602,
+   "end": 0.923
+  },
+  {
+   "w": "That's",
+   "start": 1.364,
+   "end": 1.544
+  },
+  {
+   "w": "a",
+   "start": 1.645,
+   "end": 1.665
+  },
+  {
+   "w": "table,",
+   "start": 1.785,
+   "end": 2.246
+  },
+  {
+   "w": "not",
+   "start": 2.367,
+   "end": 2.507
+  },
+  {
+   "w": "a",
+   "start": 2.587,
+   "end": 2.607
+  },
+  {
+   "w": "bathtub!",
+   "start": 2.728,
+   "end": 3.41
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c703ded7736d6300",
+  "sound": {
+   "from": 0.03,
+   "to": 3.43
+  },
+  "firstWordAfterSound": 0.07,
+  "movedBy": {
+   "start": {
+    "w": "table,",
+    "by": 0.205,
+    "timing": 1.99,
+    "tool": 1.785
+   },
+   "end": {
+    "w": "whoa!",
+    "by": 0.107,
+    "timing": 1.03,
+    "tool": 0.923
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

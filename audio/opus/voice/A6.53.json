@@ -1,0 +1,192 @@
+{
+ "id": "A6.53",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A6.53",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.53.take1.remake",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, not sorry] Raise. Sorry, kid.",
+ "scene": {
+  "file": "audio/voice/source/A6.53.take1.remake.wav",
+  "start": 0.1,
+  "end": 2.06
+ },
+ "seconds": 1.96,
+ "words": {
+  "start": 0.46,
+  "end": 1.98
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "R",
+   "start": 0.101,
+   "end": 0.242
+  },
+  {
+   "c": "a",
+   "start": 0.242,
+   "end": 0.283
+  },
+  {
+   "c": "i",
+   "start": 0.283,
+   "end": 0.364
+  },
+  {
+   "c": "s",
+   "start": 0.364,
+   "end": 0.384
+  },
+  {
+   "c": "e",
+   "start": 0.384,
+   "end": 0.424
+  },
+  {
+   "c": ".",
+   "start": 0.424,
+   "end": 0.424
+  },
+  {
+   "c": " ",
+   "start": 0.424,
+   "end": 1.071
+  },
+  {
+   "c": "S",
+   "start": 1.071,
+   "end": 1.212
+  },
+  {
+   "c": "o",
+   "start": 1.212,
+   "end": 1.233
+  },
+  {
+   "c": "r",
+   "start": 1.233,
+   "end": 1.313
+  },
+  {
+   "c": "r",
+   "start": 1.313,
+   "end": 1.374
+  },
+  {
+   "c": "y",
+   "start": 1.374,
+   "end": 1.394
+  },
+  {
+   "c": ",",
+   "start": 1.394,
+   "end": 1.394
+  },
+  {
+   "c": " ",
+   "start": 1.394,
+   "end": 1.475
+  },
+  {
+   "c": "k",
+   "start": 1.475,
+   "end": 1.596
+  },
+  {
+   "c": "i",
+   "start": 1.596,
+   "end": 1.677
+  },
+  {
+   "c": "d",
+   "start": 1.677,
+   "end": 1.697
+  },
+  {
+   "c": ".",
+   "start": 1.697,
+   "end": 1.697
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "ruledTake": {
+  "rule": "the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand",
+  "take": "A6.53.take1.remake",
+  "why": "take 2, the one without the doubled word (the hearings wrote take 1 \"Race. Sorry. Sorry, kid.\")",
+  "missed": "a line voiced alone is not heard with the same other word by both hearings",
+  "heard": "The row \"Raise. Sorry, kid.\"; small.en wrote \"Race. Sorry, kid.\"; medium.en wrote \"Race. Sorry, kid.\"",
+  "ledgerRow": "Dec 5, 2026, 8:16:44 AM MT",
+  "sha256": "326660b6b149c76d",
+  "note": "Both takes of this row missed a check of its words and no third take is bought. The lead placed the row from this take, listen-first; the ledger's verdict of the take stands as written and nothing was charged. Nobody in the build has heard it: UNKNOWN which words are said."
+ },
+ "madeWith": {
+  "rule": "the lead's mails B766 (1) and B777 (2), Dec 5, 2026",
+  "settings": {
+   "stability": 1
+  },
+  "readBack": {
+   "text_boost": false,
+   "stability": 1,
+   "similarity": 0.75,
+   "internal_sampling_config": null,
+   "focus": null
+  },
+  "same": true
+ },
+ "wordTimes": [
+  {
+   "w": "Raise.",
+   "start": 0.101,
+   "end": 0.424
+  },
+  {
+   "w": "Sorry,",
+   "start": 1.071,
+   "end": 1.394
+  },
+  {
+   "w": "kid.",
+   "start": 1.475,
+   "end": 1.697
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "326660b6b149c76d",
+  "sound": {
+   "from": 0.03,
+   "to": 1.84
+  },
+  "firstWordAfterSound": 0.071,
+  "movedBy": {
+   "start": {
+    "w": "Raise.",
+    "by": 0.359,
+    "timing": 0.46,
+    "tool": 0.101
+   },
+   "end": {
+    "w": "Raise.",
+    "by": 0.116,
+    "timing": 0.54,
+    "tool": 0.424
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

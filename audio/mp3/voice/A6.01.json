@@ -1,0 +1,83 @@
+{
+ "id": "A6.01",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A6.01",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.01.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a dealer's call, plain] Check.",
+ "scene": {
+  "file": "audio/voice/source/A6.01.take1.wav",
+  "start": 0.06,
+  "end": 0.88
+ },
+ "seconds": 0.82,
+ "words": {
+  "start": 0.02,
+  "end": 0.82
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.013,
+   "end": 0.02
+  },
+  {
+   "c": "C",
+   "start": 0.02,
+   "end": 0.084
+  },
+  {
+   "c": "h",
+   "start": 0.084,
+   "end": 0.148
+  },
+  {
+   "c": "e",
+   "start": 0.148,
+   "end": 0.212
+  },
+  {
+   "c": "c",
+   "start": 0.212,
+   "end": 0.276
+  },
+  {
+   "c": "k",
+   "start": 0.276,
+   "end": 0.34
+  },
+  {
+   "c": ".",
+   "start": 0.34,
+   "end": 0.82
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Check.",
+   "start": 0.02,
+   "end": 0.34
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8637cd575c784baf",
+  "sound": {
+   "from": 0.03,
+   "to": 0.48
+  },
+  "firstWordAfterSound": -0.01
+ }
+}

@@ -1,0 +1,253 @@
+{
+ "id": "B5.07",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "B5.07",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B5.07.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[panicked, then all in with you] [gasps] Pal, no, pal... okay, pal, yes!",
+ "scene": {
+  "file": "audio/voice/source/B5.07.take1.wav",
+  "start": 0.03,
+  "end": 4.08
+ },
+ "seconds": 4.05,
+ "words": {
+  "start": 0.61,
+  "end": 4.13
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.561,
+   "end": 0.561
+  },
+  {
+   "c": " ",
+   "start": 0.561,
+   "end": 0.561
+  },
+  {
+   "c": "P",
+   "start": 0.561,
+   "end": 0.762
+  },
+  {
+   "c": "a",
+   "start": 0.762,
+   "end": 0.802
+  },
+  {
+   "c": "l",
+   "start": 0.802,
+   "end": 0.822
+  },
+  {
+   "c": ",",
+   "start": 0.822,
+   "end": 0.822
+  },
+  {
+   "c": " ",
+   "start": 0.822,
+   "end": 1.163
+  },
+  {
+   "c": "n",
+   "start": 1.163,
+   "end": 1.303
+  },
+  {
+   "c": "o",
+   "start": 1.303,
+   "end": 1.323
+  },
+  {
+   "c": ",",
+   "start": 1.323,
+   "end": 1.323
+  },
+  {
+   "c": " ",
+   "start": 1.323,
+   "end": 1.564
+  },
+  {
+   "c": "p",
+   "start": 1.564,
+   "end": 1.724
+  },
+  {
+   "c": "a",
+   "start": 1.724,
+   "end": 1.764
+  },
+  {
+   "c": "l",
+   "start": 1.764,
+   "end": 1.784
+  },
+  {
+   "c": ".",
+   "start": 1.784,
+   "end": 1.784
+  },
+  {
+   "c": ".",
+   "start": 1.784,
+   "end": 1.784
+  },
+  {
+   "c": ".",
+   "start": 1.784,
+   "end": 1.784
+  },
+  {
+   "c": " ",
+   "start": 1.784,
+   "end": 2.366
+  },
+  {
+   "c": "o",
+   "start": 2.366,
+   "end": 2.446
+  },
+  {
+   "c": "k",
+   "start": 2.446,
+   "end": 2.546
+  },
+  {
+   "c": "a",
+   "start": 2.546,
+   "end": 2.586
+  },
+  {
+   "c": "y",
+   "start": 2.586,
+   "end": 2.606
+  },
+  {
+   "c": ",",
+   "start": 2.606,
+   "end": 2.606
+  },
+  {
+   "c": " ",
+   "start": 2.606,
+   "end": 2.907
+  },
+  {
+   "c": "p",
+   "start": 2.907,
+   "end": 3.068
+  },
+  {
+   "c": "a",
+   "start": 3.068,
+   "end": 3.088
+  },
+  {
+   "c": "l",
+   "start": 3.088,
+   "end": 3.108
+  },
+  {
+   "c": ",",
+   "start": 3.108,
+   "end": 3.108
+  },
+  {
+   "c": " ",
+   "start": 3.108,
+   "end": 3.348
+  },
+  {
+   "c": "y",
+   "start": 3.348,
+   "end": 3.529
+  },
+  {
+   "c": "e",
+   "start": 3.529,
+   "end": 3.629
+  },
+  {
+   "c": "s",
+   "start": 3.629,
+   "end": 3.649
+  },
+  {
+   "c": "!",
+   "start": 3.649,
+   "end": 3.649
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pal,",
+   "start": 0.561,
+   "end": 0.822
+  },
+  {
+   "w": "no,",
+   "start": 1.163,
+   "end": 1.323
+  },
+  {
+   "w": "pal...",
+   "start": 1.564,
+   "end": 1.784
+  },
+  {
+   "w": "okay,",
+   "start": 2.366,
+   "end": 2.606
+  },
+  {
+   "w": "pal,",
+   "start": 2.907,
+   "end": 3.108
+  },
+  {
+   "w": "yes!",
+   "start": 3.348,
+   "end": 3.649
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f032c64265baf97d",
+  "sound": {
+   "from": 0.03,
+   "to": 3.93
+  },
+  "firstWordAfterSound": 0.531,
+  "movedBy": {
+   "start": {
+    "w": "okay,",
+    "by": 0.076,
+    "timing": 2.29,
+    "tool": 2.366
+   },
+   "end": {
+    "w": "yes!",
+    "by": 0.161,
+    "timing": 3.81,
+    "tool": 3.649
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

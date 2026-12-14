@@ -1,0 +1,201 @@
+{
+ "id": "B12.10",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.B12.m02",
+ "take": "rest.B12.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, already owns it] I could use a second car.",
+ "scene": {
+  "file": "audio/voice/source/rest.B12.m02.take1.wav",
+  "start": 3.68,
+  "end": 5.53
+ },
+ "seconds": 1.85,
+ "words": {
+  "start": 0.16,
+  "end": 2
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "c": "I",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "c": " ",
+   "start": 0.2,
+   "end": 0.24
+  },
+  {
+   "c": "c",
+   "start": 0.24,
+   "end": 0.272
+  },
+  {
+   "c": "o",
+   "start": 0.272,
+   "end": 0.304
+  },
+  {
+   "c": "u",
+   "start": 0.304,
+   "end": 0.336
+  },
+  {
+   "c": "l",
+   "start": 0.336,
+   "end": 0.368
+  },
+  {
+   "c": "d",
+   "start": 0.368,
+   "end": 0.4
+  },
+  {
+   "c": " ",
+   "start": 0.4,
+   "end": 0.48
+  },
+  {
+   "c": "u",
+   "start": 0.48,
+   "end": 0.533
+  },
+  {
+   "c": "s",
+   "start": 0.533,
+   "end": 0.587
+  },
+  {
+   "c": "e",
+   "start": 0.587,
+   "end": 0.64
+  },
+  {
+   "c": " ",
+   "start": 0.64,
+   "end": 0.72
+  },
+  {
+   "c": "a",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "c": " ",
+   "start": 0.8,
+   "end": 0.88
+  },
+  {
+   "c": "s",
+   "start": 0.88,
+   "end": 0.933
+  },
+  {
+   "c": "e",
+   "start": 0.933,
+   "end": 0.987
+  },
+  {
+   "c": "c",
+   "start": 0.987,
+   "end": 1.04
+  },
+  {
+   "c": "o",
+   "start": 1.04,
+   "end": 1.093
+  },
+  {
+   "c": "n",
+   "start": 1.093,
+   "end": 1.147
+  },
+  {
+   "c": "d",
+   "start": 1.147,
+   "end": 1.2
+  },
+  {
+   "c": " ",
+   "start": 1.2,
+   "end": 1.28
+  },
+  {
+   "c": "c",
+   "start": 1.28,
+   "end": 1.413
+  },
+  {
+   "c": "a",
+   "start": 1.413,
+   "end": 1.547
+  },
+  {
+   "c": "r",
+   "start": 1.547,
+   "end": 1.68
+  },
+  {
+   "c": ".",
+   "start": 1.68,
+   "end": 2
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.16,
+   "end": 0.2
+  },
+  {
+   "w": "could",
+   "start": 0.24,
+   "end": 0.4
+  },
+  {
+   "w": "use",
+   "start": 0.48,
+   "end": 0.64
+  },
+  {
+   "w": "a",
+   "start": 0.72,
+   "end": 0.8
+  },
+  {
+   "w": "second",
+   "start": 0.88,
+   "end": 1.2
+  },
+  {
+   "w": "car.",
+   "start": 1.28,
+   "end": 1.68
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "e8e562d49f9ffac0",
+  "sound": {
+   "from": 0.03,
+   "to": 1.73
+  },
+  "firstWordAfterSound": 0.13
+ }
+}

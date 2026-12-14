@@ -1,0 +1,241 @@
+{
+ "id": "D2.69",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.D2.m03",
+ "take": "rest.D2.m03.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[louder, no retreat] Then I'm dealing the cards!",
+ "scene": {
+  "file": "audio/voice/source/rest.D2.m03.take1.wav",
+  "start": 33.42,
+  "end": 35.28
+ },
+ "seconds": 1.86,
+ "words": {
+  "start": -0.31,
+  "end": 1.62
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "T",
+   "start": 0.03,
+   "end": 0.045
+  },
+  {
+   "c": "h",
+   "start": 0.045,
+   "end": 0.09
+  },
+  {
+   "c": "e",
+   "start": 0.09,
+   "end": 0.135
+  },
+  {
+   "c": "n",
+   "start": 0.135,
+   "end": 0.18
+  },
+  {
+   "c": " ",
+   "start": 0.18,
+   "end": 0.18
+  },
+  {
+   "c": "I",
+   "start": 0.18,
+   "end": 0.35
+  },
+  {
+   "c": "'",
+   "start": 0.35,
+   "end": 0.35
+  },
+  {
+   "c": "m",
+   "start": 0.35,
+   "end": 0.52
+  },
+  {
+   "c": " ",
+   "start": 0.52,
+   "end": 0.52
+  },
+  {
+   "c": "d",
+   "start": 0.52,
+   "end": 0.551
+  },
+  {
+   "c": "e",
+   "start": 0.551,
+   "end": 0.583
+  },
+  {
+   "c": "a",
+   "start": 0.583,
+   "end": 0.614
+  },
+  {
+   "c": "l",
+   "start": 0.614,
+   "end": 0.646
+  },
+  {
+   "c": "i",
+   "start": 0.646,
+   "end": 0.677
+  },
+  {
+   "c": "n",
+   "start": 0.677,
+   "end": 0.709
+  },
+  {
+   "c": "g",
+   "start": 0.709,
+   "end": 0.74
+  },
+  {
+   "c": " ",
+   "start": 0.74,
+   "end": 0.74
+  },
+  {
+   "c": "t",
+   "start": 0.74,
+   "end": 0.827
+  },
+  {
+   "c": "h",
+   "start": 0.827,
+   "end": 0.913
+  },
+  {
+   "c": "e",
+   "start": 0.913,
+   "end": 1
+  },
+  {
+   "c": " ",
+   "start": 1,
+   "end": 1
+  },
+  {
+   "c": "c",
+   "start": 1,
+   "end": 1.08
+  },
+  {
+   "c": "a",
+   "start": 1.08,
+   "end": 1.16
+  },
+  {
+   "c": "r",
+   "start": 1.16,
+   "end": 1.24
+  },
+  {
+   "c": "d",
+   "start": 1.24,
+   "end": 1.32
+  },
+  {
+   "c": "s",
+   "start": 1.32,
+   "end": 1.4
+  },
+  {
+   "c": "!",
+   "start": 1.4,
+   "end": 1.4
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Then",
+   "start": 0.03,
+   "end": 0.18
+  },
+  {
+   "w": "I'm",
+   "start": 0.18,
+   "end": 0.52
+  },
+  {
+   "w": "dealing",
+   "start": 0.52,
+   "end": 0.74
+  },
+  {
+   "w": "the",
+   "start": 0.74,
+   "end": 1
+  },
+  {
+   "w": "cards!",
+   "start": 1,
+   "end": 1.4
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"I'm\" (score 0.047, at 0.263 to 0.384 s): its own score for the word is under 0.1; its 5 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "3853c697c627a22a",
+  "sound": {
+   "from": 0.03,
+   "to": 1.75
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "cards!",
+    "by": 0.418,
+    "timing": 0.582,
+    "tool": 1
+   },
+   "end": {
+    "w": "I'm",
+    "by": 0.498,
+    "timing": 0.022,
+    "tool": 0.52
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "Then",
+   "I'm"
+  ],
+  "trimmedToTheSound": [
+   {
+    "w": "Then",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

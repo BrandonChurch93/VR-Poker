@@ -1,0 +1,148 @@
+{
+ "id": "A3.13",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A3.13",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A3.13.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a prompt, testing you] Thirty to you.",
+ "scene": {
+  "file": "audio/voice/source/A3.13.take1.wav",
+  "start": 0.03,
+  "end": 1.31
+ },
+ "seconds": 1.28,
+ "words": {
+  "start": 0.418,
+  "end": 1.33
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.122,
+   "end": 0.122
+  },
+  {
+   "c": "T",
+   "start": 0.122,
+   "end": 0.142
+  },
+  {
+   "c": "h",
+   "start": 0.142,
+   "end": 0.223
+  },
+  {
+   "c": "i",
+   "start": 0.223,
+   "end": 0.264
+  },
+  {
+   "c": "r",
+   "start": 0.264,
+   "end": 0.345
+  },
+  {
+   "c": "t",
+   "start": 0.345,
+   "end": 0.447
+  },
+  {
+   "c": "y",
+   "start": 0.447,
+   "end": 0.467
+  },
+  {
+   "c": " ",
+   "start": 0.467,
+   "end": 0.61
+  },
+  {
+   "c": "t",
+   "start": 0.61,
+   "end": 0.711
+  },
+  {
+   "c": "o",
+   "start": 0.711,
+   "end": 0.731
+  },
+  {
+   "c": " ",
+   "start": 0.731,
+   "end": 0.813
+  },
+  {
+   "c": "y",
+   "start": 0.813,
+   "end": 0.914
+  },
+  {
+   "c": "o",
+   "start": 0.914,
+   "end": 1.036
+  },
+  {
+   "c": "u",
+   "start": 1.036,
+   "end": 1.097
+  },
+  {
+   "c": ".",
+   "start": 1.097,
+   "end": 1.097
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Thirty",
+   "start": 0.122,
+   "end": 0.467
+  },
+  {
+   "w": "to",
+   "start": 0.61,
+   "end": 0.731
+  },
+  {
+   "w": "you.",
+   "start": 0.813,
+   "end": 1.097
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "90f7957e12692fef",
+  "sound": {
+   "from": 0.03,
+   "to": 1.16
+  },
+  "firstWordAfterSound": 0.092,
+  "movedBy": {
+   "start": {
+    "w": "Thirty",
+    "by": 0.296,
+    "timing": 0.418,
+    "tool": 0.122
+   },
+   "end": {
+    "w": "to",
+    "by": 0.039,
+    "timing": 0.77,
+    "tool": 0.731
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

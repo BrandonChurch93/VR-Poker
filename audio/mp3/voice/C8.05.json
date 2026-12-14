@@ -1,0 +1,184 @@
+{
+ "id": "C8.05",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.C8.m02",
+ "take": "rest.C8.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[high, too fast] I was protecting it!",
+ "scene": {
+  "file": "audio/voice/source/rest.C8.m02.take1.wav",
+  "start": 2.47,
+  "end": 3.855
+ },
+ "seconds": 1.385,
+ "words": {
+  "start": 0.09,
+  "end": 1.49
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.12,
+   "end": 0.12
+  },
+  {
+   "c": "I",
+   "start": 0.12,
+   "end": 0.141
+  },
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.201
+  },
+  {
+   "c": "w",
+   "start": 0.201,
+   "end": 0.241
+  },
+  {
+   "c": "a",
+   "start": 0.241,
+   "end": 0.261
+  },
+  {
+   "c": "s",
+   "start": 0.261,
+   "end": 0.301
+  },
+  {
+   "c": " ",
+   "start": 0.301,
+   "end": 0.381
+  },
+  {
+   "c": "p",
+   "start": 0.381,
+   "end": 0.422
+  },
+  {
+   "c": "r",
+   "start": 0.422,
+   "end": 0.482
+  },
+  {
+   "c": "o",
+   "start": 0.482,
+   "end": 0.562
+  },
+  {
+   "c": "t",
+   "start": 0.562,
+   "end": 0.682
+  },
+  {
+   "c": "e",
+   "start": 0.682,
+   "end": 0.703
+  },
+  {
+   "c": "c",
+   "start": 0.703,
+   "end": 0.783
+  },
+  {
+   "c": "t",
+   "start": 0.783,
+   "end": 0.883
+  },
+  {
+   "c": "i",
+   "start": 0.883,
+   "end": 0.903
+  },
+  {
+   "c": "n",
+   "start": 0.903,
+   "end": 0.943
+  },
+  {
+   "c": "g",
+   "start": 0.943,
+   "end": 0.963
+  },
+  {
+   "c": " ",
+   "start": 0.963,
+   "end": 1.104
+  },
+  {
+   "c": "i",
+   "start": 1.104,
+   "end": 1.124
+  },
+  {
+   "c": "t",
+   "start": 1.124,
+   "end": 1.224
+  },
+  {
+   "c": "!",
+   "start": 1.224,
+   "end": 1.224
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.12,
+   "end": 0.141
+  },
+  {
+   "w": "was",
+   "start": 0.201,
+   "end": 0.301
+  },
+  {
+   "w": "protecting",
+   "start": 0.381,
+   "end": 0.963
+  },
+  {
+   "w": "it!",
+   "start": 1.104,
+   "end": 1.224
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "77aeb862c2c94295",
+  "sound": {
+   "from": 0.03,
+   "to": 1.32
+  },
+  "firstWordAfterSound": 0.09,
+  "movedBy": {
+   "start": {
+    "w": "protecting",
+    "by": 0.189,
+    "timing": 0.57,
+    "tool": 0.381
+   },
+   "end": {
+    "w": "it!",
+    "by": 0.226,
+    "timing": 1.45,
+    "tool": 1.224
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "it!"
+  ]
+ }
+}

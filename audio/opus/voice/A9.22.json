@@ -1,0 +1,188 @@
+{
+ "id": "A9.22",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A9.22",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.22.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, just the facts] Trips.",
+ "scene": {
+  "file": "audio/voice/source/A9.22.take1.wav",
+  "start": 1.21,
+  "end": 2.08
+ },
+ "seconds": 0.87,
+ "words": {
+  "start": 0.15,
+  "end": 0.63
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.15
+  },
+  {
+   "c": "T",
+   "start": 0.15,
+   "end": 0.203
+  },
+  {
+   "c": "r",
+   "start": 0.203,
+   "end": 0.257
+  },
+  {
+   "c": "i",
+   "start": 0.257,
+   "end": 0.31
+  },
+  {
+   "c": "p",
+   "start": 0.31,
+   "end": 0.47
+  },
+  {
+   "c": "s",
+   "start": 0.47,
+   "end": 0.63
+  },
+  {
+   "c": ".",
+   "start": 0.63,
+   "end": 0.87
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "halves": {
+  "decision": "M27",
+  "rule": "kit/addenda/009, section 6: the take holds the row's words twice with a measured silence between; it was cut at that silence at no cost",
+  "when": "Dec 5, 2026, 2:15:59 AM MT",
+  "takeBefore": "A9.22.take1",
+  "silence": {
+   "from": 0.86,
+   "to": 1.36
+  },
+  "kept": "second",
+  "lettersLieIn": "second",
+  "lettersInTake": {
+   "start": 1.36,
+   "end": 1.84
+  },
+  "timedAgain": false,
+  "other": {
+   "file": "audio/voice/cuts/other/A9.22.wav",
+   "start": 0,
+   "end": 1.01
+  },
+  "heard": {
+   "first": {
+    "small.en": "Trips",
+    "medium.en": "Trips"
+   },
+   "second": {
+    "small.en": "Trips.",
+    "medium.en": "trips"
+   }
+  },
+  "tried": [
+   "A9.22.take1"
+  ],
+  "b544": {
+   "rule": "the lead's ruling B544 (3), Dec 5, 2026, 1:55 AM MT",
+   "firstTake": true,
+   "measures": {
+    "first": {
+     "sounds": 1,
+     "oneSound": true,
+     "quietBefore": 0.14,
+     "quietAfter": 0.15,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 40.1,
+     "pitch": {
+      "ends": "up",
+      "semitones": 7.286370332106224,
+      "frames": 10,
+      "from": 0.285,
+      "to": 0.475,
+      "hzFrom": 116.48544880542688,
+      "hzTo": 177.44196835216675
+     },
+     "endsDownOrHeld": false,
+     "levelDb": -20.6
+    },
+    "second": {
+     "sounds": 1,
+     "oneSound": true,
+     "quietBefore": 0.15,
+     "quietAfter": 0.09,
+     "quietKept": true,
+     "cutInQuiet": true,
+     "outsideDbUnderPeak": 41,
+     "pitch": {
+      "ends": "down",
+      "semitones": -4.118209364211091,
+      "frames": 12,
+      "from": 1.48,
+      "to": 1.535,
+      "hzFrom": 114.1722864538768,
+      "hzTo": 90.00196391977354
+     },
+     "endsDownOrHeld": true,
+     "levelDb": -21.9
+    }
+   },
+   "rangeOfTheMan": {
+    "man": "Vince",
+    "lines": 36,
+    "min": -25.9,
+    "max": -16.9,
+    "lowest": "A10.38",
+    "highest": "A6.38"
+   },
+   "pitchNumbers": {
+    "frameSeconds": 0.04,
+    "hopSeconds": 0.005,
+    "minHz": 55,
+    "maxHz": 400,
+    "clarity": 0.5,
+    "silenceDbUnderPeak": 40,
+    "aroundMedian": 1.5,
+    "lastSeconds": 0.15,
+    "leastFrames": 6,
+    "holdsWithinSemitones": 1
+   },
+   "bothStretchesKept": [
+    "out/work/halves/A9.22.take1.first.wav",
+    "out/work/halves/A9.22.take1.second.wav"
+   ]
+  }
+ },
+ "wordTimes": [
+  {
+   "w": "Trips.",
+   "start": 0.15,
+   "end": 0.63
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "08009b9ef498d891",
+  "sound": {
+   "from": 0.15,
+   "to": 0.79
+  },
+  "firstWordAfterSound": 0
+ }
+}

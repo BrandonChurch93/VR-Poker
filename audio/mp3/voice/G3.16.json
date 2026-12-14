@@ -1,0 +1,393 @@
+{
+ "id": "G3.16",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "G3.16",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.16.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[worried, then eager] Did I blink? I blinked. Do another one, I'll do the face.",
+ "scene": {
+  "file": "audio/voice/source/G3.16.take1.wav",
+  "start": 0.21,
+  "end": 4.12
+ },
+ "seconds": 3.91,
+ "words": {
+  "start": 0.03,
+  "end": 4.03
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.014,
+   "end": 0.03
+  },
+  {
+   "c": "D",
+   "start": 0.03,
+   "end": 0.057
+  },
+  {
+   "c": "i",
+   "start": 0.057,
+   "end": 0.083
+  },
+  {
+   "c": "d",
+   "start": 0.083,
+   "end": 0.11
+  },
+  {
+   "c": " ",
+   "start": 0.11,
+   "end": 0.15
+  },
+  {
+   "c": "I",
+   "start": 0.15,
+   "end": 0.19
+  },
+  {
+   "c": " ",
+   "start": 0.19,
+   "end": 0.27
+  },
+  {
+   "c": "b",
+   "start": 0.27,
+   "end": 0.334
+  },
+  {
+   "c": "l",
+   "start": 0.334,
+   "end": 0.398
+  },
+  {
+   "c": "i",
+   "start": 0.398,
+   "end": 0.462
+  },
+  {
+   "c": "n",
+   "start": 0.462,
+   "end": 0.526
+  },
+  {
+   "c": "k",
+   "start": 0.526,
+   "end": 0.59
+  },
+  {
+   "c": "?",
+   "start": 0.59,
+   "end": 0.83
+  },
+  {
+   "c": " ",
+   "start": 0.83,
+   "end": 1.07
+  },
+  {
+   "c": "I",
+   "start": 1.07,
+   "end": 1.23
+  },
+  {
+   "c": " ",
+   "start": 1.23,
+   "end": 1.31
+  },
+  {
+   "c": "b",
+   "start": 1.31,
+   "end": 1.358
+  },
+  {
+   "c": "l",
+   "start": 1.358,
+   "end": 1.406
+  },
+  {
+   "c": "i",
+   "start": 1.406,
+   "end": 1.454
+  },
+  {
+   "c": "n",
+   "start": 1.454,
+   "end": 1.502
+  },
+  {
+   "c": "k",
+   "start": 1.502,
+   "end": 1.55
+  },
+  {
+   "c": "e",
+   "start": 1.55,
+   "end": 1.59
+  },
+  {
+   "c": "d",
+   "start": 1.59,
+   "end": 1.63
+  },
+  {
+   "c": ".",
+   "start": 1.63,
+   "end": 1.87
+  },
+  {
+   "c": " ",
+   "start": 1.87,
+   "end": 2.11
+  },
+  {
+   "c": "D",
+   "start": 2.11,
+   "end": 2.19
+  },
+  {
+   "c": "o",
+   "start": 2.19,
+   "end": 2.27
+  },
+  {
+   "c": " ",
+   "start": 2.27,
+   "end": 2.43
+  },
+  {
+   "c": "a",
+   "start": 2.43,
+   "end": 2.453
+  },
+  {
+   "c": "n",
+   "start": 2.453,
+   "end": 2.476
+  },
+  {
+   "c": "o",
+   "start": 2.476,
+   "end": 2.499
+  },
+  {
+   "c": "t",
+   "start": 2.499,
+   "end": 2.521
+  },
+  {
+   "c": "h",
+   "start": 2.521,
+   "end": 2.544
+  },
+  {
+   "c": "e",
+   "start": 2.544,
+   "end": 2.567
+  },
+  {
+   "c": "r",
+   "start": 2.567,
+   "end": 2.59
+  },
+  {
+   "c": " ",
+   "start": 2.59,
+   "end": 2.67
+  },
+  {
+   "c": "o",
+   "start": 2.67,
+   "end": 2.697
+  },
+  {
+   "c": "n",
+   "start": 2.697,
+   "end": 2.723
+  },
+  {
+   "c": "e",
+   "start": 2.723,
+   "end": 2.75
+  },
+  {
+   "c": ",",
+   "start": 2.75,
+   "end": 2.91
+  },
+  {
+   "c": " ",
+   "start": 2.91,
+   "end": 2.99
+  },
+  {
+   "c": "I",
+   "start": 2.99,
+   "end": 3.03
+  },
+  {
+   "c": "'",
+   "start": 3.03,
+   "end": 3.043
+  },
+  {
+   "c": "l",
+   "start": 3.043,
+   "end": 3.057
+  },
+  {
+   "c": "l",
+   "start": 3.057,
+   "end": 3.07
+  },
+  {
+   "c": " ",
+   "start": 3.07,
+   "end": 3.15
+  },
+  {
+   "c": "d",
+   "start": 3.15,
+   "end": 3.19
+  },
+  {
+   "c": "o",
+   "start": 3.19,
+   "end": 3.23
+  },
+  {
+   "c": " ",
+   "start": 3.23,
+   "end": 3.27
+  },
+  {
+   "c": "t",
+   "start": 3.27,
+   "end": 3.283
+  },
+  {
+   "c": "h",
+   "start": 3.283,
+   "end": 3.297
+  },
+  {
+   "c": "e",
+   "start": 3.297,
+   "end": 3.31
+  },
+  {
+   "c": " ",
+   "start": 3.31,
+   "end": 3.39
+  },
+  {
+   "c": "f",
+   "start": 3.39,
+   "end": 3.47
+  },
+  {
+   "c": "a",
+   "start": 3.47,
+   "end": 3.55
+  },
+  {
+   "c": "c",
+   "start": 3.55,
+   "end": 3.63
+  },
+  {
+   "c": "e",
+   "start": 3.63,
+   "end": 3.71
+  },
+  {
+   "c": ".",
+   "start": 3.71,
+   "end": 4.03
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Did",
+   "start": 0.03,
+   "end": 0.11
+  },
+  {
+   "w": "I",
+   "start": 0.15,
+   "end": 0.19
+  },
+  {
+   "w": "blink?",
+   "start": 0.27,
+   "end": 0.59
+  },
+  {
+   "w": "I",
+   "start": 1.07,
+   "end": 1.23
+  },
+  {
+   "w": "blinked.",
+   "start": 1.31,
+   "end": 1.63
+  },
+  {
+   "w": "Do",
+   "start": 2.11,
+   "end": 2.27
+  },
+  {
+   "w": "another",
+   "start": 2.43,
+   "end": 2.59
+  },
+  {
+   "w": "one,",
+   "start": 2.67,
+   "end": 2.75
+  },
+  {
+   "w": "I'll",
+   "start": 2.99,
+   "end": 3.07
+  },
+  {
+   "w": "do",
+   "start": 3.15,
+   "end": 3.23
+  },
+  {
+   "w": "the",
+   "start": 3.27,
+   "end": 3.31
+  },
+  {
+   "w": "face.",
+   "start": 3.39,
+   "end": 3.71
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c9fe4200e8701780",
+  "sound": {
+   "from": 0.03,
+   "to": 3.79
+  },
+  "firstWordAfterSound": 0
+ }
+}

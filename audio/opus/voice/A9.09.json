@@ -1,0 +1,93 @@
+{
+ "id": "A9.09",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "A9.09",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.09.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, just the facts] Pair.",
+ "scene": {
+  "file": "audio/voice/source/A9.09.take1.wav",
+  "start": 0.13,
+  "end": 0.84
+ },
+ "seconds": 0.71,
+ "words": {
+  "start": 0.38,
+  "end": 0.83
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.061,
+   "end": 0.061
+  },
+  {
+   "c": "P",
+   "start": 0.061,
+   "end": 0.203
+  },
+  {
+   "c": "a",
+   "start": 0.203,
+   "end": 0.223
+  },
+  {
+   "c": "i",
+   "start": 0.223,
+   "end": 0.264
+  },
+  {
+   "c": "r",
+   "start": 0.264,
+   "end": 0.325
+  },
+  {
+   "c": ".",
+   "start": 0.325,
+   "end": 0.325
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Pair.",
+   "start": 0.061,
+   "end": 0.325
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "5122401c915bd93a",
+  "sound": {
+   "from": 0.03,
+   "to": 0.59
+  },
+  "firstWordAfterSound": 0.031,
+  "movedBy": {
+   "start": {
+    "w": "Pair.",
+    "by": 0.319,
+    "timing": 0.38,
+    "tool": 0.061
+   },
+   "end": {
+    "w": "Pair.",
+    "by": 0.105,
+    "timing": 0.43,
+    "tool": 0.325
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

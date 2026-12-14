@@ -1,0 +1,168 @@
+{
+ "id": "C7.02",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "C7.02",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "C7.02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[dry, amused] Wrong game, new guy.",
+ "scene": {
+  "file": "audio/voice/source/C7.02.take1.wav",
+  "start": 0.05,
+  "end": 1.74
+ },
+ "seconds": 1.69,
+ "words": {
+  "start": 0.19,
+  "end": 1.79
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.167,
+   "end": 0.19
+  },
+  {
+   "c": "W",
+   "start": 0.19,
+   "end": 0.254
+  },
+  {
+   "c": "r",
+   "start": 0.254,
+   "end": 0.318
+  },
+  {
+   "c": "o",
+   "start": 0.318,
+   "end": 0.382
+  },
+  {
+   "c": "n",
+   "start": 0.382,
+   "end": 0.446
+  },
+  {
+   "c": "g",
+   "start": 0.446,
+   "end": 0.51
+  },
+  {
+   "c": " ",
+   "start": 0.51,
+   "end": 0.59
+  },
+  {
+   "c": "g",
+   "start": 0.59,
+   "end": 0.67
+  },
+  {
+   "c": "a",
+   "start": 0.67,
+   "end": 0.75
+  },
+  {
+   "c": "m",
+   "start": 0.75,
+   "end": 0.83
+  },
+  {
+   "c": "e",
+   "start": 0.83,
+   "end": 0.91
+  },
+  {
+   "c": ",",
+   "start": 0.91,
+   "end": 0.99
+  },
+  {
+   "c": " ",
+   "start": 0.99,
+   "end": 1.07
+  },
+  {
+   "c": "n",
+   "start": 1.07,
+   "end": 1.097
+  },
+  {
+   "c": "e",
+   "start": 1.097,
+   "end": 1.123
+  },
+  {
+   "c": "w",
+   "start": 1.123,
+   "end": 1.15
+  },
+  {
+   "c": " ",
+   "start": 1.15,
+   "end": 1.23
+  },
+  {
+   "c": "g",
+   "start": 1.23,
+   "end": 1.31
+  },
+  {
+   "c": "u",
+   "start": 1.31,
+   "end": 1.43
+  },
+  {
+   "c": "y",
+   "start": 1.43,
+   "end": 1.55
+  },
+  {
+   "c": ".",
+   "start": 1.55,
+   "end": 1.79
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Wrong",
+   "start": 0.19,
+   "end": 0.51
+  },
+  {
+   "w": "game,",
+   "start": 0.59,
+   "end": 0.91
+  },
+  {
+   "w": "new",
+   "start": 1.07,
+   "end": 1.15
+  },
+  {
+   "w": "guy.",
+   "start": 1.23,
+   "end": 1.55
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "763b01241861aa47",
+  "sound": {
+   "from": 0.03,
+   "to": 1.57
+  },
+  "firstWordAfterSound": 0.16
+ }
+}

@@ -1,0 +1,181 @@
+{
+ "id": "D1.99",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m10",
+ "take": "rest.D1.m10.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[grossed out] Are these cards sticky?",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m10.take1.wav",
+  "start": 0.07,
+  "end": 1.95
+ },
+ "seconds": 1.88,
+ "words": {
+  "start": 0.01,
+  "end": 1.85
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0,
+   "end": 0.01
+  },
+  {
+   "c": "A",
+   "start": 0.01,
+   "end": 0.063
+  },
+  {
+   "c": "r",
+   "start": 0.063,
+   "end": 0.117
+  },
+  {
+   "c": "e",
+   "start": 0.117,
+   "end": 0.17
+  },
+  {
+   "c": " ",
+   "start": 0.17,
+   "end": 0.29
+  },
+  {
+   "c": "t",
+   "start": 0.29,
+   "end": 0.314
+  },
+  {
+   "c": "h",
+   "start": 0.314,
+   "end": 0.338
+  },
+  {
+   "c": "e",
+   "start": 0.338,
+   "end": 0.362
+  },
+  {
+   "c": "s",
+   "start": 0.362,
+   "end": 0.386
+  },
+  {
+   "c": "e",
+   "start": 0.386,
+   "end": 0.41
+  },
+  {
+   "c": " ",
+   "start": 0.41,
+   "end": 0.49
+  },
+  {
+   "c": "c",
+   "start": 0.49,
+   "end": 0.57
+  },
+  {
+   "c": "a",
+   "start": 0.57,
+   "end": 0.65
+  },
+  {
+   "c": "r",
+   "start": 0.65,
+   "end": 0.73
+  },
+  {
+   "c": "d",
+   "start": 0.73,
+   "end": 0.81
+  },
+  {
+   "c": "s",
+   "start": 0.81,
+   "end": 0.89
+  },
+  {
+   "c": " ",
+   "start": 0.89,
+   "end": 1.05
+  },
+  {
+   "c": "s",
+   "start": 1.05,
+   "end": 1.13
+  },
+  {
+   "c": "t",
+   "start": 1.13,
+   "end": 1.21
+  },
+  {
+   "c": "i",
+   "start": 1.21,
+   "end": 1.29
+  },
+  {
+   "c": "c",
+   "start": 1.29,
+   "end": 1.37
+  },
+  {
+   "c": "k",
+   "start": 1.37,
+   "end": 1.45
+  },
+  {
+   "c": "y",
+   "start": 1.45,
+   "end": 1.53
+  },
+  {
+   "c": "?",
+   "start": 1.53,
+   "end": 1.85
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Are",
+   "start": 0.01,
+   "end": 0.17
+  },
+  {
+   "w": "these",
+   "start": 0.29,
+   "end": 0.41
+  },
+  {
+   "w": "cards",
+   "start": 0.49,
+   "end": 0.89
+  },
+  {
+   "w": "sticky?",
+   "start": 1.05,
+   "end": 1.53
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "af459c976c50bed4",
+  "sound": {
+   "from": 0.01,
+   "to": 1.77
+  },
+  "firstWordAfterSound": 0
+ }
+}

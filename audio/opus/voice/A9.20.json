@@ -1,0 +1,184 @@
+{
+ "id": "A9.20",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A9.20",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A9.20.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[gloating, slow] Trips — count 'em.",
+ "scene": {
+  "file": "audio/voice/source/A9.20.take1.wav",
+  "start": 0.05,
+  "end": 2.45
+ },
+ "seconds": 2.4,
+ "words": {
+  "start": 0.11,
+  "end": 2.51
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "T",
+   "start": 0.03,
+   "end": 0.188
+  },
+  {
+   "c": "r",
+   "start": 0.188,
+   "end": 0.376
+  },
+  {
+   "c": "i",
+   "start": 0.376,
+   "end": 0.564
+  },
+  {
+   "c": "p",
+   "start": 0.564,
+   "end": 0.752
+  },
+  {
+   "c": "s",
+   "start": 0.752,
+   "end": 0.94
+  },
+  {
+   "c": " ",
+   "start": 0.94,
+   "end": 1.6
+  },
+  {
+   "c": "—",
+   "start": 0.94,
+   "end": 1.6
+  },
+  {
+   "c": " ",
+   "start": 0.94,
+   "end": 1.6
+  },
+  {
+   "c": "c",
+   "start": 1.6,
+   "end": 1.636
+  },
+  {
+   "c": "o",
+   "start": 1.636,
+   "end": 1.672
+  },
+  {
+   "c": "u",
+   "start": 1.672,
+   "end": 1.708
+  },
+  {
+   "c": "n",
+   "start": 1.708,
+   "end": 1.744
+  },
+  {
+   "c": "t",
+   "start": 1.744,
+   "end": 1.78
+  },
+  {
+   "c": " ",
+   "start": 1.78,
+   "end": 1.78
+  },
+  {
+   "c": "'",
+   "start": 1.78,
+   "end": 1.78
+  },
+  {
+   "c": "e",
+   "start": 1.78,
+   "end": 1.92
+  },
+  {
+   "c": "m",
+   "start": 1.92,
+   "end": 2.06
+  },
+  {
+   "c": ".",
+   "start": 2.06,
+   "end": 2.06
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Trips",
+   "start": 0.03,
+   "end": 0.94
+  },
+  {
+   "w": "count",
+   "start": 1.6,
+   "end": 1.78
+  },
+  {
+   "w": "'em.",
+   "start": 1.78,
+   "end": 2.06
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"'em.\" (score 0, at 2.178 to 2.218 s): its own score for the word is under 0.1; its 3 words were placed by the word times of small.en, at no cost (the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B1301 (2), Dec 5, 2026, 9:49 PM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "2b0a60ecdcffba85",
+  "sound": {
+   "from": 0.03,
+   "to": 2.28
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "'em.",
+    "by": 0.303,
+    "timing": 2.083,
+    "tool": 1.78
+   },
+   "end": {
+    "w": "'em.",
+    "by": 0.13,
+    "timing": 2.19,
+    "tool": 2.06
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Trips",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

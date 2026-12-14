@@ -1,0 +1,198 @@
+{
+ "id": "A5.18",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A5.18",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A5.18.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[talking himself into it] I'm good. Yeah, I'm good.",
+ "scene": {
+  "file": "audio/voice/source/A5.18.take1.wav",
+  "start": 0.04,
+  "end": 2.1
+ },
+ "seconds": 2.06,
+ "words": {
+  "start": 0.12,
+  "end": 2.04
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.112,
+   "end": 0.12
+  },
+  {
+   "c": "I",
+   "start": 0.12,
+   "end": 0.16
+  },
+  {
+   "c": "'",
+   "start": 0.16,
+   "end": 0.18
+  },
+  {
+   "c": "m",
+   "start": 0.18,
+   "end": 0.2
+  },
+  {
+   "c": " ",
+   "start": 0.2,
+   "end": 0.28
+  },
+  {
+   "c": "g",
+   "start": 0.28,
+   "end": 0.34
+  },
+  {
+   "c": "o",
+   "start": 0.34,
+   "end": 0.4
+  },
+  {
+   "c": "o",
+   "start": 0.4,
+   "end": 0.46
+  },
+  {
+   "c": "d",
+   "start": 0.46,
+   "end": 0.52
+  },
+  {
+   "c": ".",
+   "start": 0.52,
+   "end": 0.72
+  },
+  {
+   "c": " ",
+   "start": 0.72,
+   "end": 0.92
+  },
+  {
+   "c": "Y",
+   "start": 0.92,
+   "end": 0.96
+  },
+  {
+   "c": "e",
+   "start": 0.96,
+   "end": 1
+  },
+  {
+   "c": "a",
+   "start": 1,
+   "end": 1.04
+  },
+  {
+   "c": "h",
+   "start": 1.04,
+   "end": 1.08
+  },
+  {
+   "c": ",",
+   "start": 1.08,
+   "end": 1.28
+  },
+  {
+   "c": " ",
+   "start": 1.28,
+   "end": 1.48
+  },
+  {
+   "c": "I",
+   "start": 1.48,
+   "end": 1.52
+  },
+  {
+   "c": "'",
+   "start": 1.52,
+   "end": 1.54
+  },
+  {
+   "c": "m",
+   "start": 1.54,
+   "end": 1.56
+  },
+  {
+   "c": " ",
+   "start": 1.56,
+   "end": 1.64
+  },
+  {
+   "c": "g",
+   "start": 1.64,
+   "end": 1.68
+  },
+  {
+   "c": "o",
+   "start": 1.68,
+   "end": 1.72
+  },
+  {
+   "c": "o",
+   "start": 1.72,
+   "end": 1.76
+  },
+  {
+   "c": "d",
+   "start": 1.76,
+   "end": 1.8
+  },
+  {
+   "c": ".",
+   "start": 1.8,
+   "end": 2.04
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I'm",
+   "start": 0.12,
+   "end": 0.2
+  },
+  {
+   "w": "good.",
+   "start": 0.28,
+   "end": 0.52
+  },
+  {
+   "w": "Yeah,",
+   "start": 0.92,
+   "end": 1.08
+  },
+  {
+   "w": "I'm",
+   "start": 1.48,
+   "end": 1.56
+  },
+  {
+   "w": "good.",
+   "start": 1.64,
+   "end": 1.8
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "f1b8027a3bdc68dc",
+  "sound": {
+   "from": 0.03,
+   "to": 1.94
+  },
+  "firstWordAfterSound": 0.09
+ }
+}

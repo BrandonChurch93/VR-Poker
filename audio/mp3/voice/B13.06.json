@@ -1,0 +1,226 @@
+{
+ "id": "B13.06",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.B13.m02",
+ "take": "rest.B13.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[admiring, honest] Gutsy, pal. Dumb, but gutsy.",
+ "scene": {
+  "file": "audio/voice/source/rest.B13.m02.take1.wav",
+  "start": 4.31,
+  "end": 7.24
+ },
+ "seconds": 2.93,
+ "words": {
+  "start": 0.09,
+  "end": 3.05
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.04
+  },
+  {
+   "c": "G",
+   "start": 0.04,
+   "end": 0.161
+  },
+  {
+   "c": "u",
+   "start": 0.161,
+   "end": 0.201
+  },
+  {
+   "c": "t",
+   "start": 0.201,
+   "end": 0.301
+  },
+  {
+   "c": "s",
+   "start": 0.301,
+   "end": 0.421
+  },
+  {
+   "c": "y",
+   "start": 0.421,
+   "end": 0.442
+  },
+  {
+   "c": ",",
+   "start": 0.442,
+   "end": 0.442
+  },
+  {
+   "c": " ",
+   "start": 0.442,
+   "end": 0.542
+  },
+  {
+   "c": "p",
+   "start": 0.542,
+   "end": 0.722
+  },
+  {
+   "c": "a",
+   "start": 0.722,
+   "end": 0.743
+  },
+  {
+   "c": "l",
+   "start": 0.743,
+   "end": 0.763
+  },
+  {
+   "c": ".",
+   "start": 0.763,
+   "end": 0.763
+  },
+  {
+   "c": " ",
+   "start": 0.763,
+   "end": 1.405
+  },
+  {
+   "c": "D",
+   "start": 1.405,
+   "end": 1.565
+  },
+  {
+   "c": "u",
+   "start": 1.565,
+   "end": 1.605
+  },
+  {
+   "c": "m",
+   "start": 1.605,
+   "end": 1.666
+  },
+  {
+   "c": "b",
+   "start": 1.666,
+   "end": 1.686
+  },
+  {
+   "c": ",",
+   "start": 1.686,
+   "end": 1.686
+  },
+  {
+   "c": " ",
+   "start": 1.686,
+   "end": 2.067
+  },
+  {
+   "c": "b",
+   "start": 2.067,
+   "end": 2.147
+  },
+  {
+   "c": "u",
+   "start": 2.147,
+   "end": 2.208
+  },
+  {
+   "c": "t",
+   "start": 2.208,
+   "end": 2.228
+  },
+  {
+   "c": " ",
+   "start": 2.228,
+   "end": 2.308
+  },
+  {
+   "c": "g",
+   "start": 2.308,
+   "end": 2.408
+  },
+  {
+   "c": "u",
+   "start": 2.408,
+   "end": 2.448
+  },
+  {
+   "c": "t",
+   "start": 2.448,
+   "end": 2.549
+  },
+  {
+   "c": "s",
+   "start": 2.549,
+   "end": 2.669
+  },
+  {
+   "c": "y",
+   "start": 2.669,
+   "end": 2.689
+  },
+  {
+   "c": ".",
+   "start": 2.689,
+   "end": 2.689
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Gutsy,",
+   "start": 0.04,
+   "end": 0.442
+  },
+  {
+   "w": "pal.",
+   "start": 0.542,
+   "end": 0.763
+  },
+  {
+   "w": "Dumb,",
+   "start": 1.405,
+   "end": 1.686
+  },
+  {
+   "w": "but",
+   "start": 2.067,
+   "end": 2.228
+  },
+  {
+   "w": "gutsy.",
+   "start": 2.308,
+   "end": 2.689
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8df57e07cf3c0ff3",
+  "sound": {
+   "from": 0.03,
+   "to": 2.81
+  },
+  "firstWordAfterSound": 0.01,
+  "movedBy": {
+   "start": {
+    "w": "Gutsy,",
+    "by": 0.05,
+    "timing": 0.09,
+    "tool": 0.04
+   },
+   "end": {
+    "w": "pal.",
+    "by": 0.127,
+    "timing": 0.89,
+    "tool": 0.763
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

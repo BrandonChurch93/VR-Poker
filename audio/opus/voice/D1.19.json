@@ -1,0 +1,379 @@
+{
+ "id": "D1.19",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "rest.D1.m06",
+ "take": "rest.D1.m06.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[innocent, just wondering] Whatever happened to Lou? He used to sit right there.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m06.take1.wav",
+  "start": 0.06,
+  "end": 3.06
+ },
+ "seconds": 3,
+ "words": {
+  "start": 0.1,
+  "end": 3.18
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.141,
+   "end": 0.141
+  },
+  {
+   "c": "W",
+   "start": 0.141,
+   "end": 0.161
+  },
+  {
+   "c": "h",
+   "start": 0.161,
+   "end": 0.221
+  },
+  {
+   "c": "a",
+   "start": 0.221,
+   "end": 0.242
+  },
+  {
+   "c": "t",
+   "start": 0.242,
+   "end": 0.322
+  },
+  {
+   "c": "e",
+   "start": 0.322,
+   "end": 0.362
+  },
+  {
+   "c": "v",
+   "start": 0.362,
+   "end": 0.403
+  },
+  {
+   "c": "e",
+   "start": 0.403,
+   "end": 0.423
+  },
+  {
+   "c": "r",
+   "start": 0.423,
+   "end": 0.463
+  },
+  {
+   "c": " ",
+   "start": 0.463,
+   "end": 0.523
+  },
+  {
+   "c": "h",
+   "start": 0.523,
+   "end": 0.564
+  },
+  {
+   "c": "a",
+   "start": 0.564,
+   "end": 0.584
+  },
+  {
+   "c": "p",
+   "start": 0.584,
+   "end": 0.644
+  },
+  {
+   "c": "p",
+   "start": 0.644,
+   "end": 0.685
+  },
+  {
+   "c": "e",
+   "start": 0.685,
+   "end": 0.705
+  },
+  {
+   "c": "n",
+   "start": 0.705,
+   "end": 0.725
+  },
+  {
+   "c": "e",
+   "start": 0.725,
+   "end": 0.765
+  },
+  {
+   "c": "d",
+   "start": 0.765,
+   "end": 0.805
+  },
+  {
+   "c": " ",
+   "start": 0.805,
+   "end": 0.846
+  },
+  {
+   "c": "t",
+   "start": 0.846,
+   "end": 0.886
+  },
+  {
+   "c": "o",
+   "start": 0.886,
+   "end": 0.906
+  },
+  {
+   "c": " ",
+   "start": 0.906,
+   "end": 0.987
+  },
+  {
+   "c": "L",
+   "start": 0.987,
+   "end": 1.047
+  },
+  {
+   "c": "o",
+   "start": 1.047,
+   "end": 1.168
+  },
+  {
+   "c": "u",
+   "start": 1.168,
+   "end": 1.188
+  },
+  {
+   "c": "?",
+   "start": 1.188,
+   "end": 1.188
+  },
+  {
+   "c": " ",
+   "start": 1.188,
+   "end": 1.711
+  },
+  {
+   "c": "H",
+   "start": 1.711,
+   "end": 1.752
+  },
+  {
+   "c": "e",
+   "start": 1.752,
+   "end": 1.772
+  },
+  {
+   "c": " ",
+   "start": 1.772,
+   "end": 1.852
+  },
+  {
+   "c": "u",
+   "start": 1.852,
+   "end": 1.893
+  },
+  {
+   "c": "s",
+   "start": 1.893,
+   "end": 1.913
+  },
+  {
+   "c": "e",
+   "start": 1.913,
+   "end": 1.953
+  },
+  {
+   "c": "d",
+   "start": 1.953,
+   "end": 1.973
+  },
+  {
+   "c": " ",
+   "start": 1.973,
+   "end": 2.013
+  },
+  {
+   "c": "t",
+   "start": 2.013,
+   "end": 2.054
+  },
+  {
+   "c": "o",
+   "start": 2.054,
+   "end": 2.074
+  },
+  {
+   "c": " ",
+   "start": 2.074,
+   "end": 2.134
+  },
+  {
+   "c": "s",
+   "start": 2.134,
+   "end": 2.195
+  },
+  {
+   "c": "i",
+   "start": 2.195,
+   "end": 2.255
+  },
+  {
+   "c": "t",
+   "start": 2.255,
+   "end": 2.275
+  },
+  {
+   "c": " ",
+   "start": 2.275,
+   "end": 2.336
+  },
+  {
+   "c": "r",
+   "start": 2.336,
+   "end": 2.376
+  },
+  {
+   "c": "i",
+   "start": 2.376,
+   "end": 2.416
+  },
+  {
+   "c": "g",
+   "start": 2.416,
+   "end": 2.436
+  },
+  {
+   "c": "h",
+   "start": 2.436,
+   "end": 2.477
+  },
+  {
+   "c": "t",
+   "start": 2.477,
+   "end": 2.517
+  },
+  {
+   "c": " ",
+   "start": 2.517,
+   "end": 2.557
+  },
+  {
+   "c": "t",
+   "start": 2.557,
+   "end": 2.577
+  },
+  {
+   "c": "h",
+   "start": 2.577,
+   "end": 2.678
+  },
+  {
+   "c": "e",
+   "start": 2.678,
+   "end": 2.718
+  },
+  {
+   "c": "r",
+   "start": 2.718,
+   "end": 2.738
+  },
+  {
+   "c": "e",
+   "start": 2.738,
+   "end": 2.879
+  },
+  {
+   "c": ".",
+   "start": 2.879,
+   "end": 2.879
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Whatever",
+   "start": 0.141,
+   "end": 0.463
+  },
+  {
+   "w": "happened",
+   "start": 0.523,
+   "end": 0.805
+  },
+  {
+   "w": "to",
+   "start": 0.846,
+   "end": 0.906
+  },
+  {
+   "w": "Lou?",
+   "start": 0.987,
+   "end": 1.188
+  },
+  {
+   "w": "He",
+   "start": 1.711,
+   "end": 1.772
+  },
+  {
+   "w": "used",
+   "start": 1.852,
+   "end": 1.973
+  },
+  {
+   "w": "to",
+   "start": 2.013,
+   "end": 2.074
+  },
+  {
+   "w": "sit",
+   "start": 2.134,
+   "end": 2.275
+  },
+  {
+   "w": "right",
+   "start": 2.336,
+   "end": 2.517
+  },
+  {
+   "w": "there.",
+   "start": 2.557,
+   "end": 2.879
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came 1 word lay outside the file's sound",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "ac3bb828843f7661",
+  "sound": {
+   "from": 0.03,
+   "to": 2.89
+  },
+  "firstWordAfterSound": 0.111,
+  "movedBy": {
+   "start": {
+    "w": "sit",
+    "by": 0.046,
+    "timing": 2.18,
+    "tool": 2.134
+   },
+   "end": {
+    "w": "there.",
+    "by": 0.261,
+    "timing": 3.14,
+    "tool": 2.879
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "outsideTheSoundAsItCame": [
+   "there."
+  ]
+ }
+}

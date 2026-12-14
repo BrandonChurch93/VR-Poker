@@ -1,0 +1,203 @@
+{
+ "id": "A6.58",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "A6.58",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A6.58.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[firm, final] Again, and that's the cap.",
+ "scene": {
+  "file": "audio/voice/source/A6.58.take1.wav",
+  "start": 0.05,
+  "end": 2.32
+ },
+ "seconds": 2.27,
+ "words": {
+  "start": 0.03,
+  "end": 2.35
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.02,
+   "end": 0.03
+  },
+  {
+   "c": "A",
+   "start": 0.03,
+   "end": 0.126
+  },
+  {
+   "c": "g",
+   "start": 0.126,
+   "end": 0.222
+  },
+  {
+   "c": "a",
+   "start": 0.222,
+   "end": 0.318
+  },
+  {
+   "c": "i",
+   "start": 0.318,
+   "end": 0.414
+  },
+  {
+   "c": "n",
+   "start": 0.414,
+   "end": 0.51
+  },
+  {
+   "c": ",",
+   "start": 0.51,
+   "end": 0.71
+  },
+  {
+   "c": " ",
+   "start": 0.71,
+   "end": 0.91
+  },
+  {
+   "c": "a",
+   "start": 0.91,
+   "end": 0.99
+  },
+  {
+   "c": "n",
+   "start": 0.99,
+   "end": 1.07
+  },
+  {
+   "c": "d",
+   "start": 1.07,
+   "end": 1.15
+  },
+  {
+   "c": " ",
+   "start": 1.15,
+   "end": 1.23
+  },
+  {
+   "c": "t",
+   "start": 1.23,
+   "end": 1.29
+  },
+  {
+   "c": "h",
+   "start": 1.29,
+   "end": 1.35
+  },
+  {
+   "c": "a",
+   "start": 1.35,
+   "end": 1.41
+  },
+  {
+   "c": "t",
+   "start": 1.41,
+   "end": 1.47
+  },
+  {
+   "c": "'",
+   "start": 1.47,
+   "end": 1.51
+  },
+  {
+   "c": "s",
+   "start": 1.51,
+   "end": 1.55
+  },
+  {
+   "c": " ",
+   "start": 1.55,
+   "end": 1.63
+  },
+  {
+   "c": "t",
+   "start": 1.63,
+   "end": 1.657
+  },
+  {
+   "c": "h",
+   "start": 1.657,
+   "end": 1.683
+  },
+  {
+   "c": "e",
+   "start": 1.683,
+   "end": 1.71
+  },
+  {
+   "c": " ",
+   "start": 1.71,
+   "end": 1.79
+  },
+  {
+   "c": "c",
+   "start": 1.79,
+   "end": 1.897
+  },
+  {
+   "c": "a",
+   "start": 1.897,
+   "end": 2.003
+  },
+  {
+   "c": "p",
+   "start": 2.003,
+   "end": 2.11
+  },
+  {
+   "c": ".",
+   "start": 2.11,
+   "end": 2.35
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Again,",
+   "start": 0.03,
+   "end": 0.51
+  },
+  {
+   "w": "and",
+   "start": 0.91,
+   "end": 1.15
+  },
+  {
+   "w": "that's",
+   "start": 1.23,
+   "end": 1.55
+  },
+  {
+   "w": "the",
+   "start": 1.63,
+   "end": 1.71
+  },
+  {
+   "w": "cap.",
+   "start": 1.79,
+   "end": 2.11
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "eb6ac5bf5187d0c3",
+  "sound": {
+   "from": 0.03,
+   "to": 2.17
+  },
+  "firstWordAfterSound": 0
+ }
+}

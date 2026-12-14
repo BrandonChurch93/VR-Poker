@@ -1,0 +1,309 @@
+{
+ "id": "B1.06",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "B1.06",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "B1.06.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[a call, then mock impressed] Bet from the new guy. Look at him go.",
+ "scene": {
+  "file": "audio/voice/source/B1.06.take1.wav",
+  "start": 0.03,
+  "end": 2.85
+ },
+ "seconds": 2.82,
+ "words": {
+  "start": 0.13,
+  "end": 2.93
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.03,
+   "end": 0.03
+  },
+  {
+   "c": "B",
+   "start": 0.03,
+   "end": 0.1
+  },
+  {
+   "c": "e",
+   "start": 0.1,
+   "end": 0.2
+  },
+  {
+   "c": "t",
+   "start": 0.2,
+   "end": 0.3
+  },
+  {
+   "c": " ",
+   "start": 0.3,
+   "end": 0.3
+  },
+  {
+   "c": "f",
+   "start": 0.3,
+   "end": 0.37
+  },
+  {
+   "c": "r",
+   "start": 0.37,
+   "end": 0.44
+  },
+  {
+   "c": "o",
+   "start": 0.44,
+   "end": 0.51
+  },
+  {
+   "c": "m",
+   "start": 0.51,
+   "end": 0.58
+  },
+  {
+   "c": " ",
+   "start": 0.58,
+   "end": 0.58
+  },
+  {
+   "c": "t",
+   "start": 0.58,
+   "end": 0.627
+  },
+  {
+   "c": "h",
+   "start": 0.627,
+   "end": 0.673
+  },
+  {
+   "c": "e",
+   "start": 0.673,
+   "end": 0.72
+  },
+  {
+   "c": " ",
+   "start": 0.72,
+   "end": 0.72
+  },
+  {
+   "c": "n",
+   "start": 0.72,
+   "end": 0.793
+  },
+  {
+   "c": "e",
+   "start": 0.793,
+   "end": 0.867
+  },
+  {
+   "c": "w",
+   "start": 0.867,
+   "end": 0.94
+  },
+  {
+   "c": " ",
+   "start": 0.94,
+   "end": 0.94
+  },
+  {
+   "c": "g",
+   "start": 0.94,
+   "end": 1.06
+  },
+  {
+   "c": "u",
+   "start": 1.06,
+   "end": 1.18
+  },
+  {
+   "c": "y",
+   "start": 1.18,
+   "end": 1.3
+  },
+  {
+   "c": ".",
+   "start": 1.3,
+   "end": 1.3
+  },
+  {
+   "c": " ",
+   "start": 1.3,
+   "end": 1.66
+  },
+  {
+   "c": "L",
+   "start": 1.66,
+   "end": 1.695
+  },
+  {
+   "c": "o",
+   "start": 1.695,
+   "end": 1.73
+  },
+  {
+   "c": "o",
+   "start": 1.73,
+   "end": 1.765
+  },
+  {
+   "c": "k",
+   "start": 1.765,
+   "end": 1.8
+  },
+  {
+   "c": " ",
+   "start": 1.8,
+   "end": 1.8
+  },
+  {
+   "c": "a",
+   "start": 1.8,
+   "end": 1.87
+  },
+  {
+   "c": "t",
+   "start": 1.87,
+   "end": 1.94
+  },
+  {
+   "c": " ",
+   "start": 1.94,
+   "end": 1.94
+  },
+  {
+   "c": "h",
+   "start": 1.94,
+   "end": 1.973
+  },
+  {
+   "c": "i",
+   "start": 1.973,
+   "end": 2.007
+  },
+  {
+   "c": "m",
+   "start": 2.007,
+   "end": 2.04
+  },
+  {
+   "c": " ",
+   "start": 2.04,
+   "end": 2.04
+  },
+  {
+   "c": "g",
+   "start": 2.04,
+   "end": 2.24
+  },
+  {
+   "c": "o",
+   "start": 2.24,
+   "end": 2.44
+  },
+  {
+   "c": ".",
+   "start": 2.44,
+   "end": 2.44
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Bet",
+   "start": 0.03,
+   "end": 0.3
+  },
+  {
+   "w": "from",
+   "start": 0.3,
+   "end": 0.58
+  },
+  {
+   "w": "the",
+   "start": 0.58,
+   "end": 0.72
+  },
+  {
+   "w": "new",
+   "start": 0.72,
+   "end": 0.94
+  },
+  {
+   "w": "guy.",
+   "start": 0.94,
+   "end": 1.3
+  },
+  {
+   "w": "Look",
+   "start": 1.66,
+   "end": 1.8
+  },
+  {
+   "w": "at",
+   "start": 1.8,
+   "end": 1.94
+  },
+  {
+   "w": "him",
+   "start": 1.94,
+   "end": 2.04
+  },
+  {
+   "w": "go.",
+   "start": 2.04,
+   "end": 2.44
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a second way: the word times of a hearing",
+  "by": "the word times of a speech-to-text hearing of the file (small.en)",
+  "why": "the tool is not sure of \"guy.\" (score 0.07, at 1.027 to 1.269 s): its own score for the word is under 0.1; its 9 words were placed by the word times of small.en, at no cost (the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "faster-whisper 1.2.1 on CTranslate2 4.9.1 (MIT), CPU, int8, one channel at 16 kHz, model small.en; the forced aligner (torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz) could not place the words",
+  "secondWay": {
+   "model": "small.en",
+   "rule": "the lead's ruling B544 (5), Dec 5, 2026, 1:55 AM MT",
+   "tried": [
+    "small.en"
+   ],
+   "note": "the words are the hearing's, one for one the row's; each word's letters are spread evenly over the word, for a hearing times words and not letters. `movedBy` is the largest distance from the service's times as they came. Not the check of kit/addenda/009, section 4: a second way, so that a caption and a mouth are not left on times nothing has placed."
+  },
+  "cut": "7c40d98d77de585c",
+  "sound": {
+   "from": 0.03,
+   "to": 2.7
+  },
+  "firstWordAfterSound": 0,
+  "movedBy": {
+   "start": {
+    "w": "go.",
+    "by": 0.17,
+    "timing": 2.21,
+    "tool": 2.04
+   },
+   "end": {
+    "w": "go.",
+    "by": 0.17,
+    "timing": 2.61,
+    "tool": 2.44
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  },
+  "trimmedToTheSound": [
+   {
+    "w": "Bet",
+    "edge": "start",
+    "from": 0,
+    "to": 0.03
+   }
+  ]
+ }
+}

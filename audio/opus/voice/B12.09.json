@@ -1,0 +1,196 @@
+{
+ "id": "B12.09",
+ "speaker": "Sal",
+ "kind": "line",
+ "piece": "rest.B12.m02",
+ "take": "rest.B12.m02.take1",
+ "model": "eleven_v4",
+ "voice_id": "KYrdQDcRTyzpYpK3dMOX",
+ "text_sent": "[low, delighted] [chuckles] Now it's a card game.",
+ "scene": {
+  "file": "audio/voice/source/rest.B12.m02.take1.wav",
+  "start": 0.01,
+  "end": 3.37
+ },
+ "seconds": 3.36,
+ "words": {
+  "start": 1.67,
+  "end": 3.257
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 1.569,
+   "end": 1.569
+  },
+  {
+   "c": " ",
+   "start": 1.569,
+   "end": 1.569
+  },
+  {
+   "c": "N",
+   "start": 1.569,
+   "end": 1.791
+  },
+  {
+   "c": "o",
+   "start": 1.791,
+   "end": 1.811
+  },
+  {
+   "c": "w",
+   "start": 1.811,
+   "end": 1.831
+  },
+  {
+   "c": " ",
+   "start": 1.831,
+   "end": 1.972
+  },
+  {
+   "c": "i",
+   "start": 1.972,
+   "end": 1.992
+  },
+  {
+   "c": "t",
+   "start": 1.992,
+   "end": 2.032
+  },
+  {
+   "c": "'",
+   "start": 2.032,
+   "end": 2.072
+  },
+  {
+   "c": "s",
+   "start": 2.072,
+   "end": 2.092
+  },
+  {
+   "c": " ",
+   "start": 2.092,
+   "end": 2.173
+  },
+  {
+   "c": "a",
+   "start": 2.173,
+   "end": 2.193
+  },
+  {
+   "c": " ",
+   "start": 2.193,
+   "end": 2.334
+  },
+  {
+   "c": "c",
+   "start": 2.334,
+   "end": 2.495
+  },
+  {
+   "c": "a",
+   "start": 2.495,
+   "end": 2.515
+  },
+  {
+   "c": "r",
+   "start": 2.515,
+   "end": 2.616
+  },
+  {
+   "c": "d",
+   "start": 2.616,
+   "end": 2.636
+  },
+  {
+   "c": " ",
+   "start": 2.636,
+   "end": 2.736
+  },
+  {
+   "c": "g",
+   "start": 2.736,
+   "end": 2.897
+  },
+  {
+   "c": "a",
+   "start": 2.897,
+   "end": 2.998
+  },
+  {
+   "c": "m",
+   "start": 2.998,
+   "end": 3.038
+  },
+  {
+   "c": "e",
+   "start": 3.038,
+   "end": 3.159
+  },
+  {
+   "c": ".",
+   "start": 3.159,
+   "end": 3.159
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Now",
+   "start": 1.569,
+   "end": 1.831
+  },
+  {
+   "w": "it's",
+   "start": 1.972,
+   "end": 2.092
+  },
+  {
+   "w": "a",
+   "start": 2.173,
+   "end": 2.193
+  },
+  {
+   "w": "card",
+   "start": 2.334,
+   "end": 2.636
+  },
+  {
+   "w": "game.",
+   "start": 2.736,
+   "end": 3.159
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "timed again",
+  "by": "the forced aligner",
+  "why": "as it came a word lay more than 0.1 s from where the tool finds it",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "8eaa5f8b5e9be391",
+  "sound": {
+   "from": 0.03,
+   "to": 3.24
+  },
+  "firstWordAfterSound": 1.539,
+  "movedBy": {
+   "start": {
+    "w": "Now",
+    "by": 0.101,
+    "timing": 1.67,
+    "tool": 1.569
+   },
+   "end": {
+    "w": "a",
+    "by": 0.037,
+    "timing": 2.23,
+    "tool": 2.193
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

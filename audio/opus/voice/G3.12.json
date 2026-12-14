@@ -1,0 +1,323 @@
+{
+ "id": "G3.12",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "G3.12",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "G3.12.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[delighted, greedy] Keep it coming, pal! That's laundry money!",
+ "scene": {
+  "file": "audio/voice/source/G3.12.take1.wav",
+  "start": 0,
+  "end": 3.02
+ },
+ "seconds": 3.02,
+ "words": {
+  "start": 0.08,
+  "end": 3.12
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.101,
+   "end": 0.101
+  },
+  {
+   "c": "K",
+   "start": 0.101,
+   "end": 0.161
+  },
+  {
+   "c": "e",
+   "start": 0.161,
+   "end": 0.242
+  },
+  {
+   "c": "e",
+   "start": 0.242,
+   "end": 0.282
+  },
+  {
+   "c": "p",
+   "start": 0.282,
+   "end": 0.302
+  },
+  {
+   "c": " ",
+   "start": 0.302,
+   "end": 0.403
+  },
+  {
+   "c": "i",
+   "start": 0.403,
+   "end": 0.423
+  },
+  {
+   "c": "t",
+   "start": 0.423,
+   "end": 0.443
+  },
+  {
+   "c": " ",
+   "start": 0.443,
+   "end": 0.584
+  },
+  {
+   "c": "c",
+   "start": 0.584,
+   "end": 0.725
+  },
+  {
+   "c": "o",
+   "start": 0.725,
+   "end": 0.745
+  },
+  {
+   "c": "m",
+   "start": 0.745,
+   "end": 0.866
+  },
+  {
+   "c": "i",
+   "start": 0.866,
+   "end": 0.886
+  },
+  {
+   "c": "n",
+   "start": 0.886,
+   "end": 0.926
+  },
+  {
+   "c": "g",
+   "start": 0.926,
+   "end": 0.946
+  },
+  {
+   "c": ",",
+   "start": 0.946,
+   "end": 0.946
+  },
+  {
+   "c": " ",
+   "start": 0.946,
+   "end": 1.047
+  },
+  {
+   "c": "p",
+   "start": 1.047,
+   "end": 1.268
+  },
+  {
+   "c": "a",
+   "start": 1.268,
+   "end": 1.289
+  },
+  {
+   "c": "l",
+   "start": 1.289,
+   "end": 1.309
+  },
+  {
+   "c": "!",
+   "start": 1.309,
+   "end": 1.309
+  },
+  {
+   "c": " ",
+   "start": 1.309,
+   "end": 1.691
+  },
+  {
+   "c": "T",
+   "start": 1.691,
+   "end": 1.711
+  },
+  {
+   "c": "h",
+   "start": 1.711,
+   "end": 1.752
+  },
+  {
+   "c": "a",
+   "start": 1.752,
+   "end": 1.792
+  },
+  {
+   "c": "t",
+   "start": 1.792,
+   "end": 1.832
+  },
+  {
+   "c": "'",
+   "start": 1.832,
+   "end": 1.872
+  },
+  {
+   "c": "s",
+   "start": 1.872,
+   "end": 1.893
+  },
+  {
+   "c": " ",
+   "start": 1.893,
+   "end": 2.013
+  },
+  {
+   "c": "l",
+   "start": 2.013,
+   "end": 2.174
+  },
+  {
+   "c": "a",
+   "start": 2.174,
+   "end": 2.195
+  },
+  {
+   "c": "u",
+   "start": 2.195,
+   "end": 2.235
+  },
+  {
+   "c": "n",
+   "start": 2.235,
+   "end": 2.295
+  },
+  {
+   "c": "d",
+   "start": 2.295,
+   "end": 2.376
+  },
+  {
+   "c": "r",
+   "start": 2.376,
+   "end": 2.436
+  },
+  {
+   "c": "y",
+   "start": 2.436,
+   "end": 2.456
+  },
+  {
+   "c": " ",
+   "start": 2.456,
+   "end": 2.557
+  },
+  {
+   "c": "m",
+   "start": 2.557,
+   "end": 2.637
+  },
+  {
+   "c": "o",
+   "start": 2.637,
+   "end": 2.678
+  },
+  {
+   "c": "n",
+   "start": 2.678,
+   "end": 2.718
+  },
+  {
+   "c": "e",
+   "start": 2.718,
+   "end": 2.758
+  },
+  {
+   "c": "y",
+   "start": 2.758,
+   "end": 2.899
+  },
+  {
+   "c": "!",
+   "start": 2.899,
+   "end": 2.899
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "Keep",
+   "start": 0.101,
+   "end": 0.302
+  },
+  {
+   "w": "it",
+   "start": 0.403,
+   "end": 0.443
+  },
+  {
+   "w": "coming,",
+   "start": 0.584,
+   "end": 0.946
+  },
+  {
+   "w": "pal!",
+   "start": 1.047,
+   "end": 1.309
+  },
+  {
+   "w": "That's",
+   "start": 1.691,
+   "end": 1.893
+  },
+  {
+   "w": "laundry",
+   "start": 2.013,
+   "end": 2.456
+  },
+  {
+   "w": "money!",
+   "start": 2.557,
+   "end": 2.899
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "placed by a ruling: the forced aligner's times as they stand, listen-first",
+  "by": "the forced aligner",
+  "why": "the tool is not sure of \"pal!\" (score 0.069, at 1.047 to 1.309 s): its own score for the word is under 0.1; the row ships the tool's times as they stand all the same, listen-first, at no cost (the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand)",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "03637f05528e1afc",
+  "sound": {
+   "from": 0.02,
+   "to": 2.9
+  },
+  "firstWordAfterSound": 0.081,
+  "ruled": {
+   "rule": "the lead's ruling B2143 (2), Dec 6, 2026, 10:39 PM MT: placed in the game's list at no credits, listen-first, the timing written from the aligner's times as they stand",
+   "fault": "the tool is not sure of \"pal!\" (score 0.069, at 1.047 to 1.309 s): its own score for the word is under 0.1",
+   "scores": [
+    0.998,
+    0.891,
+    0.941,
+    0.069,
+    0.922,
+    0.931,
+    0.54
+   ],
+   "listenFirst": true,
+   "note": "the lead named this row: the forced aligner placed every word inside the file's sound, and its own measure names a fault in its answer (`fault`; `scores`: its own score for each word, 0 to 1). The times ship as the tool gave them, so that a caption and a mouth follow the sound; the row is listen-first for that fault. A tool's times (STATED), heard by nobody: whether the row says its words is UNKNOWN until Brandon has heard it."
+  },
+  "movedBy": {
+   "start": {
+    "w": "Keep",
+    "by": 0,
+    "timing": 0.101,
+    "tool": 0.101
+   },
+   "end": {
+    "w": "Keep",
+    "by": 0,
+    "timing": 0.302,
+    "tool": 0.302
+   },
+   "note": "the largest distance, in seconds, between a word as it came and the same word as the tool places it: its start, and its end"
+  }
+ }
+}

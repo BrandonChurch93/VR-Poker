@@ -1,0 +1,131 @@
+{
+ "id": "D1.59",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "rest.D1.m08",
+ "take": "rest.D1.m08.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, a fact] It's a legume.",
+ "scene": {
+  "file": "audio/voice/source/rest.D1.m08.take1.wav",
+  "start": 7.37,
+  "end": 8.65
+ },
+ "seconds": 1.28,
+ "words": {
+  "start": 0.071,
+  "end": 1.431
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.063,
+   "end": 0.071
+  },
+  {
+   "c": "I",
+   "start": 0.071,
+   "end": 0.111
+  },
+  {
+   "c": "t",
+   "start": 0.111,
+   "end": 0.151
+  },
+  {
+   "c": "'",
+   "start": 0.151,
+   "end": 0.191
+  },
+  {
+   "c": "s",
+   "start": 0.191,
+   "end": 0.231
+  },
+  {
+   "c": " ",
+   "start": 0.231,
+   "end": 0.271
+  },
+  {
+   "c": "a",
+   "start": 0.271,
+   "end": 0.311
+  },
+  {
+   "c": " ",
+   "start": 0.311,
+   "end": 0.391
+  },
+  {
+   "c": "l",
+   "start": 0.391,
+   "end": 0.498
+  },
+  {
+   "c": "e",
+   "start": 0.498,
+   "end": 0.604
+  },
+  {
+   "c": "g",
+   "start": 0.604,
+   "end": 0.711
+  },
+  {
+   "c": "u",
+   "start": 0.711,
+   "end": 0.818
+  },
+  {
+   "c": "m",
+   "start": 0.818,
+   "end": 0.924
+  },
+  {
+   "c": "e",
+   "start": 0.924,
+   "end": 1.031
+  },
+  {
+   "c": ".",
+   "start": 1.031,
+   "end": 1.431
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "It's",
+   "start": 0.071,
+   "end": 0.231
+  },
+  {
+   "w": "a",
+   "start": 0.271,
+   "end": 0.311
+  },
+  {
+   "w": "legume.",
+   "start": 0.391,
+   "end": 1.031
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "c343d76806467a81",
+  "sound": {
+   "from": 0.03,
+   "to": 1.17
+  },
+  "firstWordAfterSound": 0.041
+ }
+}

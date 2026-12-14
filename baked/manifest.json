@@ -1,0 +1,266 @@
+{
+  "layers": {
+    "clay.512": {
+      "file": "layer.clay.512.webp",
+      "px": 512,
+      "slope": 28.085169927920354
+    },
+    "plaster.512": {
+      "file": "layer.plaster.512.webp",
+      "px": 512,
+      "slope": 96.302214600966
+    },
+    "wood.512": {
+      "file": "layer.wood.512.webp",
+      "px": 512,
+      "slope": 67.9789991338702
+    },
+    "steel.512": {
+      "file": "layer.steel.512.webp",
+      "px": 512,
+      "slope": 38.76477144669297
+    },
+    "floor.512": {
+      "file": "layer.floor.512.webp",
+      "px": 512,
+      "slope": 66.72240600906974
+    },
+    "wool.512": {
+      "file": "layer.wool.512.webp",
+      "px": 512,
+      "slope": 91.10922807192946
+    },
+    "leather.512": {
+      "file": "layer.leather.512.webp",
+      "px": 512,
+      "slope": 58.69756242214557
+    },
+    "satin.512": {
+      "file": "layer.satin.512.webp",
+      "px": 512,
+      "slope": 58.51569597315787
+    },
+    "knit.512": {
+      "file": "layer.knit.512.webp",
+      "px": 512,
+      "slope": 55.91084670241971
+    },
+    "denim.512": {
+      "file": "layer.denim.512.webp",
+      "px": 512,
+      "slope": 98.97332013447645
+    },
+    "backdrop.512": {
+      "file": "layer.backdrop.512.webp",
+      "px": 512,
+      "slope": 32.688909780859056
+    },
+    "plain.512": {
+      "file": "layer.plain.512.webp",
+      "px": 512,
+      "slope": 29.05814225478541
+    },
+    "smoke.512": {
+      "file": "layer.smoke.512.webp",
+      "px": 512,
+      "slope": 6.022749982378265
+    },
+    "enamel.512": {
+      "file": "layer.enamel.512.webp",
+      "px": 512,
+      "slope": 26.375103991952034
+    },
+    "clay.1024": {
+      "file": "layer.clay.1024.webp",
+      "px": 1024,
+      "slope": 43.00458649388168
+    },
+    "plaster.1024": {
+      "file": "layer.plaster.1024.webp",
+      "px": 1024,
+      "slope": 160.15969933275105
+    },
+    "wood.1024": {
+      "file": "layer.wood.1024.webp",
+      "px": 1024,
+      "slope": 74.45605862359865
+    },
+    "steel.1024": {
+      "file": "layer.steel.1024.webp",
+      "px": 1024,
+      "slope": 65.03555129900825
+    },
+    "floor.1024": {
+      "file": "layer.floor.1024.webp",
+      "px": 1024,
+      "slope": 96.46253817547093
+    },
+    "wool.1024": {
+      "file": "layer.wool.1024.webp",
+      "px": 1024,
+      "slope": 157.4794764538758
+    },
+    "leather.1024": {
+      "file": "layer.leather.1024.webp",
+      "px": 1024,
+      "slope": 64.83062517407379
+    },
+    "satin.1024": {
+      "file": "layer.satin.1024.webp",
+      "px": 1024,
+      "slope": 128.36694561768283
+    },
+    "knit.1024": {
+      "file": "layer.knit.1024.webp",
+      "px": 1024,
+      "slope": 69.35348082528465
+    },
+    "denim.1024": {
+      "file": "layer.denim.1024.webp",
+      "px": 1024,
+      "slope": 178.7960266141159
+    },
+    "backdrop.1024": {
+      "file": "layer.backdrop.1024.webp",
+      "px": 1024,
+      "slope": 33.524790792585534
+    },
+    "plain.1024": {
+      "file": "layer.plain.1024.webp",
+      "px": 1024,
+      "slope": 30.06972796326916
+    },
+    "smoke.1024": {
+      "file": "layer.smoke.1024.webp",
+      "px": 1024,
+      "slope": 6.078709866167384
+    },
+    "enamel.1024": {
+      "file": "layer.enamel.1024.webp",
+      "px": 1024,
+      "slope": 27.52400398795119
+    }
+  },
+  "dartboard": {
+    "256": {
+      "file": "dartboard.256.webp",
+      "size": 256
+    },
+    "512": {
+      "file": "dartboard.512.webp",
+      "size": 512
+    }
+  },
+  "backings": {
+    "card_684x947_c46_f2ead8": {
+      "file": "backing.card_684x947_c46_f2ead8.webp",
+      "width": 684,
+      "height": 947,
+      "kind": "card",
+      "capPx": 46,
+      "ground": [
+        242,
+        234,
+        216
+      ]
+    },
+    "card_797x1104_c70_f2ead8": {
+      "file": "backing.card_797x1104_c70_f2ead8.webp",
+      "width": 797,
+      "height": 1104,
+      "kind": "card",
+      "capPx": 70,
+      "ground": [
+        242,
+        234,
+        216
+      ]
+    },
+    "card_797x1104_c70_b6aa92": {
+      "file": "backing.card_797x1104_c70_b6aa92.webp",
+      "width": 797,
+      "height": 1104,
+      "kind": "card",
+      "capPx": 70,
+      "ground": [
+        182,
+        170,
+        146
+      ]
+    },
+    "card_1007x1272_c70_f2eada": {
+      "file": "backing.card_1007x1272_c70_f2eada.webp",
+      "width": 1007,
+      "height": 1272,
+      "kind": "card",
+      "capPx": 70,
+      "ground": [
+        242,
+        234,
+        218
+      ]
+    },
+    "soft_1551x401_c70_default": {
+      "file": "backing.soft_1551x401_c70_default.webp",
+      "width": 1551,
+      "height": 401,
+      "kind": "soft",
+      "capPx": 70
+    },
+    "card_1563x2164_c105_f2ead8": {
+      "file": "backing.card_1563x2164_c105_f2ead8.webp",
+      "width": 1563,
+      "height": 2164,
+      "kind": "card",
+      "capPx": 105,
+      "ground": [
+        242,
+        234,
+        216
+      ]
+    },
+    "card_1199x1660_c105_f2ead8": {
+      "file": "backing.card_1199x1660_c105_f2ead8.webp",
+      "width": 1199,
+      "height": 1660,
+      "kind": "card",
+      "capPx": 105,
+      "ground": [
+        242,
+        234,
+        216
+      ]
+    },
+    "card_1199x1660_c105_b6aa92": {
+      "file": "backing.card_1199x1660_c105_b6aa92.webp",
+      "width": 1199,
+      "height": 1660,
+      "kind": "card",
+      "capPx": 105,
+      "ground": [
+        182,
+        170,
+        146
+      ]
+    },
+    "card_1510x1909_c105_f2eada": {
+      "file": "backing.card_1510x1909_c105_f2eada.webp",
+      "width": 1510,
+      "height": 1909,
+      "kind": "card",
+      "capPx": 105,
+      "ground": [
+        242,
+        234,
+        218
+      ]
+    },
+    "soft_2327x604_c105_default": {
+      "file": "backing.soft_2327x604_c105_default.webp",
+      "width": 2327,
+      "height": 604,
+      "kind": "soft",
+      "capPx": 105
+    }
+  }
+}

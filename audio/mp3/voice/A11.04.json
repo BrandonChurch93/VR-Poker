@@ -1,0 +1,218 @@
+{
+ "id": "A11.04",
+ "speaker": "Donnie",
+ "kind": "line",
+ "piece": "A11.04",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "A11.04.take1",
+ "model": "eleven_v4",
+ "voice_id": "WnFy9dfFzwMz87nythQR",
+ "text_sent": "[dazed, honest] [exhales] I can't believe that worked.",
+ "scene": {
+  "file": "audio/voice/source/A11.04.take1.wav",
+  "start": 0.17,
+  "end": 3.07
+ },
+ "seconds": 2.9,
+ "words": {
+  "start": 0.87,
+  "end": 2.95
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": -0.021,
+   "end": -0.01
+  },
+  {
+   "c": " ",
+   "start": 0.83,
+   "end": 0.87
+  },
+  {
+   "c": "I",
+   "start": 0.87,
+   "end": 1.03
+  },
+  {
+   "c": " ",
+   "start": 1.03,
+   "end": 1.11
+  },
+  {
+   "c": "c",
+   "start": 1.11,
+   "end": 1.163
+  },
+  {
+   "c": "a",
+   "start": 1.163,
+   "end": 1.217
+  },
+  {
+   "c": "n",
+   "start": 1.217,
+   "end": 1.27
+  },
+  {
+   "c": "'",
+   "start": 1.27,
+   "end": 1.31
+  },
+  {
+   "c": "t",
+   "start": 1.31,
+   "end": 1.35
+  },
+  {
+   "c": " ",
+   "start": 1.35,
+   "end": 1.43
+  },
+  {
+   "c": "b",
+   "start": 1.43,
+   "end": 1.51
+  },
+  {
+   "c": "e",
+   "start": 1.51,
+   "end": 1.59
+  },
+  {
+   "c": "l",
+   "start": 1.59,
+   "end": 1.67
+  },
+  {
+   "c": "i",
+   "start": 1.67,
+   "end": 1.73
+  },
+  {
+   "c": "e",
+   "start": 1.73,
+   "end": 1.79
+  },
+  {
+   "c": "v",
+   "start": 1.79,
+   "end": 1.85
+  },
+  {
+   "c": "e",
+   "start": 1.85,
+   "end": 1.91
+  },
+  {
+   "c": " ",
+   "start": 1.91,
+   "end": 2.03
+  },
+  {
+   "c": "t",
+   "start": 2.03,
+   "end": 2.06
+  },
+  {
+   "c": "h",
+   "start": 2.06,
+   "end": 2.09
+  },
+  {
+   "c": "a",
+   "start": 2.09,
+   "end": 2.12
+  },
+  {
+   "c": "t",
+   "start": 2.12,
+   "end": 2.15
+  },
+  {
+   "c": " ",
+   "start": 2.15,
+   "end": 2.23
+  },
+  {
+   "c": "w",
+   "start": 2.23,
+   "end": 2.31
+  },
+  {
+   "c": "o",
+   "start": 2.31,
+   "end": 2.39
+  },
+  {
+   "c": "r",
+   "start": 2.39,
+   "end": 2.47
+  },
+  {
+   "c": "k",
+   "start": 2.47,
+   "end": 2.55
+  },
+  {
+   "c": "e",
+   "start": 2.55,
+   "end": 2.63
+  },
+  {
+   "c": "d",
+   "start": 2.63,
+   "end": 2.71
+  },
+  {
+   "c": ".",
+   "start": 2.71,
+   "end": 2.95
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "I",
+   "start": 0.87,
+   "end": 1.03
+  },
+  {
+   "w": "can't",
+   "start": 1.11,
+   "end": 1.35
+  },
+  {
+   "w": "believe",
+   "start": 1.43,
+   "end": 1.91
+  },
+  {
+   "w": "that",
+   "start": 2.03,
+   "end": 2.15
+  },
+  {
+   "w": "worked.",
+   "start": 2.23,
+   "end": 2.71
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "44d83fb9dd72789d",
+  "sound": {
+   "from": 0.03,
+   "to": 2.78
+  },
+  "firstWordAfterSound": 0.84
+ }
+}

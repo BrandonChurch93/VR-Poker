@@ -1,0 +1,173 @@
+{
+ "id": "H1.11",
+ "speaker": "Vince",
+ "kind": "line",
+ "piece": "H1.11",
+ "of": "rest9",
+ "made": "one line alone",
+ "take": "H1.11.take1",
+ "model": "eleven_v4",
+ "voice_id": "C9irrDLknTy8Zt3d9QPK",
+ "text_sent": "[flat, mild] You missed the glass.",
+ "scene": {
+  "file": "audio/voice/source/H1.11.take1.wav",
+  "start": 0.16,
+  "end": 1.6
+ },
+ "seconds": 1.44,
+ "words": {
+  "start": 0.08,
+  "end": 1.52
+ },
+ "characters": [
+  {
+   "c": " ",
+   "start": 0.04,
+   "end": 0.08
+  },
+  {
+   "c": "Y",
+   "start": 0.08,
+   "end": 0.133
+  },
+  {
+   "c": "o",
+   "start": 0.133,
+   "end": 0.187
+  },
+  {
+   "c": "u",
+   "start": 0.187,
+   "end": 0.24
+  },
+  {
+   "c": " ",
+   "start": 0.24,
+   "end": 0.32
+  },
+  {
+   "c": "m",
+   "start": 0.32,
+   "end": 0.34
+  },
+  {
+   "c": "i",
+   "start": 0.34,
+   "end": 0.36
+  },
+  {
+   "c": "s",
+   "start": 0.36,
+   "end": 0.38
+  },
+  {
+   "c": "s",
+   "start": 0.38,
+   "end": 0.4
+  },
+  {
+   "c": "e",
+   "start": 0.4,
+   "end": 0.44
+  },
+  {
+   "c": "d",
+   "start": 0.44,
+   "end": 0.48
+  },
+  {
+   "c": " ",
+   "start": 0.48,
+   "end": 0.52
+  },
+  {
+   "c": "t",
+   "start": 0.52,
+   "end": 0.533
+  },
+  {
+   "c": "h",
+   "start": 0.533,
+   "end": 0.547
+  },
+  {
+   "c": "e",
+   "start": 0.547,
+   "end": 0.56
+  },
+  {
+   "c": " ",
+   "start": 0.56,
+   "end": 0.64
+  },
+  {
+   "c": "g",
+   "start": 0.64,
+   "end": 0.752
+  },
+  {
+   "c": "l",
+   "start": 0.752,
+   "end": 0.864
+  },
+  {
+   "c": "a",
+   "start": 0.864,
+   "end": 0.976
+  },
+  {
+   "c": "s",
+   "start": 0.976,
+   "end": 1.088
+  },
+  {
+   "c": "s",
+   "start": 1.088,
+   "end": 1.2
+  },
+  {
+   "c": ".",
+   "start": 1.2,
+   "end": 1.52
+  }
+ ],
+ "matched": "letter for letter",
+ "note": "Times are in seconds from the start of this file. Characters are the spoken ones and the spaces between them; bracketed directions and sounds are left out.",
+ "wordTimes": [
+  {
+   "w": "You",
+   "start": 0.08,
+   "end": 0.24
+  },
+  {
+   "w": "missed",
+   "start": 0.32,
+   "end": 0.48
+  },
+  {
+   "w": "the",
+   "start": 0.52,
+   "end": 0.56
+  },
+  {
+   "w": "glass.",
+   "start": 0.64,
+   "end": 1.2
+  }
+ ],
+ "timing": {
+  "passed": true,
+  "state": "within the tolerance as it came",
+  "by": "the service's letter times as they came",
+  "why": "every word inside the sound; its start and end within 0.1 s of the tool's",
+  "rule": "kit/addenda/009, section 4 (M23)",
+  "toleranceSeconds": 0.1,
+  "tool": "torchaudio 2.9.1 on torch 2.9.1, forced_align, model WAV2VEC2_ASR_BASE_960H (MIT), CPU, one channel at 16 kHz",
+  "cut": "6ef393b4f4651730",
+  "sound": {
+   "from": 0.03,
+   "to": 1.32
+  },
+  "firstWordAfterSound": 0.05
+ }
+}
