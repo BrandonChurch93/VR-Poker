@@ -1,0 +1,50 @@
+# My default, entry 22 (tool b's rule, set out BY POT; the N print left out):
+# My default, entry 20: by sum on three prints in hand (seed 2), no start. The pair-ticks on which two pieces of a
+# pot are IN ONE ANOTHER BY THE DRAWN PLACE (tool i's rule: drawn middles under 63 mm apart flat and under 5.995 mm
+# apart in height), set out by whether each of the two is drawn AT ITS END PLACE FLAT on that tick (its drawn place
+# within 1 mm flat of the drawn place of its last row), by height apart, by what the THINGS are doing (column 7 of
+# the last row at or before the tick), and the pairs so on the last tick of their pot's window. Print only.
+import math, bisect
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        d=v3(c[4])
+        if v3(c[3]) is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,c[6]))
+    tot=0; ends={'both at their end place flat':0,'one at its end place flat':0,'neither':0}; hb={}; both_path=0; both_one=0; atend=[]; bh={}; bp={}
+    for pot in sorted(pots):
+        ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]; last=[pots[pot][i][-1][1] for i in ids]
+        a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks)
+        for t in range(a,b+1):
+            pl=[]
+            for k,i in enumerate(ids):
+                j=bisect.bisect_right(ticks[k],t)-1
+                pl.append(pots[pot][i][j] if j>=0 else None)
+            for x in range(len(ids)):
+                if pl[x] is None: continue
+                for y in range(x+1,len(ids)):
+                    if pl[y] is None: continue
+                    p,q=pl[x][1],pl[y][1]; fl=math.hypot(p[0]-q[0],p[2]-q[2]); h=abs(p[1]-q[1])
+                    if not (fl<63 and h<6-0.005): continue
+                    tot+=1
+                    ex=math.hypot(p[0]-last[x][0],p[2]-last[x][2])<1; ey=math.hypot(q[0]-last[y][0],q[2]-last[y][2])<1
+                    k='both at their end place flat' if ex and ey else 'one at its end place flat' if ex or ey else 'neither'; ends[k]+=1; bp.setdefault(pot,{'both at their end place flat':0,'one at its end place flat':0,'neither':0})[k]+=1
+                    n='under 0.01 mm' if h<0.01 else '0.01 to under 3 mm' if h<3 else '3 to under 5.995 mm'; hb[n]=hb.get(n,0)+1
+                    if ex and ey:
+                        np_=(pl[x][2]=='path')+(pl[y][2]=='path'); both_path+=np_==2; both_one+=np_==1
+                        if h<0.01: bh['at one height']=bh.get('at one height',0)+1
+                    if t==b: atend.append((pot,ids[x],ids[y],fl,h))
+    print('=== '+LABEL+': pair-ticks in one another BY THE DRAWN PLACE: %d'%tot)
+    print('by where the two are drawn: '+' | '.join('%s: %d'%(k,ends[k]) for k in ('both at their end place flat','one at its end place flat','neither')))
+    print('  of those with both at their end place flat: both THINGS still on a path %d; one thing on a path %d; drawn at one height (under 0.01 mm) %d'%(both_path,both_one,bh.get('at one height',0)))
+    print('by height apart: '+' | '.join('%s: %d'%(k,hb.get(k,0)) for k in ('under 0.01 mm','0.01 to under 3 mm','3 to under 5.995 mm')))
+    for p in sorted(pots): print('  pot %d: both %d | one %d | neither %d'%(p,bp.get(p,{}).get('both at their end place flat',0),bp.get(p,{}).get('one at its end place flat',0),bp.get(p,{}).get('neither',0)))

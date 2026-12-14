@@ -1,0 +1,27 @@
+MY OWN DEFAULT, ENTRY 22 (set down here): THE DRAWN
+PAIR-TICKS OF ENTRY 20 (4556138b) BY POT, the top and
+my scratch OLD. The table's second builder. Written
+2:41:13 PM MT, Monday December 14. A paper by sum on
+two prints in hand; no start; no removal; nothing
+typed in any file of record.
+A TOOL, /tmp/b7841l.py (tool b with a count by pot put
+ in and the N print left out; pushed beside this as
+ b7841l.py.txt), parsed, not yet run. THE RULE: tool
+ b's three kinds (both drawn at their end place flat;
+ one; neither), pot by pot. Run as: python3 /tmp/
+ b7841l.py > /home/user/prints/b7841l.raw.txt; one
+ run.
+ FORECAST
+ M1 the sums are tool b's: the top 16,203 | 1,464 |
+    8,165; OLD 39 | 762 | 3,049.
+ M2 pot 15,661 holds more than half of the top's
+    16,203.
+ M3 pot 15,661 holds more than half of the top's
+    8,165.
+ M4 on the pots 8,548, 33,632 and 69,812 (drawn pair-
+    ticks the same on the top and OLD, a93b3e8d) the
+    three kinds are the same on the top and OLD.
+ M5 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN.
