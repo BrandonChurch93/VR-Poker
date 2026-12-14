@@ -1,0 +1,5 @@
+APPROVED 0 lines, 15 OK at 9:51:16 AM; available 7174 MB (the available column), 7712 MB free on /
+TREE 07307998cb2eca1b0b812caa47e09c7a6c1c002a at 9:51:17 AM, changes 0
+fingers, seed 2, two spans, on 07307998: EXIT 0; END 9:51:38 AM, 20 s by the wall; available at the least 6593 MB, now 7165 MB (the availab | Duration  19.10s (transform 2.73s, setup | Tests  1 passed (1)
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 9:51:39 AM, changes 0, zz 0, running 0
+ALL DONE

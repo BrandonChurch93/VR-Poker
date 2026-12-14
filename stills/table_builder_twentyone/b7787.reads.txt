@@ -50,3 +50,39 @@ ROUND 3, named at 9:51:02 AM MT: THE ONE START of B7787 4
  this line. After it: the tail of its raw print, and a search of
  its print for "ZZF HEAD", "ZZF SKIN", "ZZF SPAN", "ZZF END" and
  for the lines of ticks 31,056 to 31,063 and 57,085 to 57,095.
+
+ROUND 3 as made, written at 9:53:20 AM MT: THE ONE START
+ Made 9:51:16 to 9:51:39 AM MT: EXIT 0, 1 test passed, 20 s by the
+ wall; available at the least 6,593 MB; home again 7a5b884d,
+ changes 0, zz 0. No retry. The searches named were made.
+ THE FORECAST, LINE BY LINE
+ f1 STOOD (20 s). f2 STOOD (62; 5 fingers of three joints; 29, 29,
+ 31, 28, 27). f3 STOOD (48.708 mm on 31,057 to 31,059, hold 0.000).
+ f4 STOOD (by the last joint: through on 31,056 to 31,062, the
+ count of lines in the search above; none on 31,050 to 31,055).
+ f5 FELL in two parts: (a) tick 57,091 is the LAST step of
+ card.8's way, its share 0.000 after it, not a share between;
+ (b) the steps of that way are not one length: 54.816 mm while
+ his hold stands at its first place, 55.826 mm after his hold
+ stepped 20.177 mm on 57,088. What stood of f5: 55.8 mm at 57,091
+ (55.826), his hold's step 0.000 on it, the spot "row".
+ So the sum of round 2 (2c) rested on a thing that is not so: the
+ nine steps are not even. It is kept as a reading with that said.
+
+ROUND 4, named at 9:53:20 AM MT: SUMS on the start's print, no start
+ python3 /tmp/b7787sum.py (parsed; pushed with this line as
+ b7787sum.py.txt). It reads the out and pts files of the start.
+ RULES: a card's solid is 63.5 x 89 x 1 mm on its four printed
+ corners. THROUGH (a finger, a card): skin points of one finger
+ with their feet inside the outline on both sides of the solid.
+ THROUGH (two cards): 64 points of one's rim on both sides of the
+ other's solid with feet inside (the rule of B6877's read 2). A
+ lead d: each card's way 1 + 4 d as fast, begun d / (1 + 4 d) of
+ the time after its neighbour, read at the 8 steps between; its
+ place on its own straight line, its turn laid between the turns
+ printed at the nine shares (an approach, not the file's own
+ sum). A bow: the card's middle moved 4 h s (1 - s) level or
+ upward at right angles to its own line, its turn kept.
+ FORECASTS: f6 and f7 of b7787.forecast.txt, as pushed. And: the
+ check line (my place by share against the printed place) is off
+ by under 0.05 mm.

@@ -1,0 +1,130 @@
+# B7787 3 (ii) and 5: sums on the print of the one start (b7787.fingers.seed2.07307998.out.txt and .pts.txt). No start.
+import math, re, sys
+from collections import defaultdict
+P='/home/user/prints/b7787.fingers.seed2.07307998.'
+V=lambda s:[float(x) for x in s.split()]
+sub=lambda a,b:[a[i]-b[i] for i in range(3)]; add=lambda a,b:[a[i]+b[i] for i in range(3)]; mul=lambda a,k:[x*k for x in a]
+dot=lambda a,b:sum(a[i]*b[i] for i in range(3)); nrm=lambda a:math.sqrt(dot(a,a)); unit=lambda a:mul(a,1/nrm(a))
+cross=lambda a,b:[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
+HW,HL,HT=31.75,44.5,0.5
+cards=defaultdict(dict); hold={}
+for l in open(P+'out.txt'):
+    m=re.match(r'ZZF T (\d+) .*hold L (\S+ \S+ \S+) step (\S+)',l)
+    if m: hold[int(m.group(1))]=(V(m.group(2)),m.group(3)); continue
+    m=re.match(r'ZZF C (\d+) (\S+) spot (\S+) slot (\S+) up (\S+) fanUp (\S+) at (.*?) step (\S+) toHold (\S+) corners (.*?) half (\S+) row (.*?) handEnd (.*)$',l)
+    if not m: continue
+    T=int(m.group(1)); cs=[V(x) for x in m.group(10).split('|')]
+    c=[sum(k[i] for k in cs)/4 for i in range(3)]; u=unit(sub(cs[1],cs[0])); w=unit(sub(cs[3],cs[0])); n=cross(u,w)
+    he=m.group(13).strip()
+    cards[T][m.group(2)]=dict(slot=int(m.group(4)),up=float(m.group(5)),c=c,u=u,w=w,n=n,step=m.group(8),R=V(m.group(12)),H=None if he=='none' else V(he),spot=m.group(3))
+pts=defaultdict(lambda: defaultdict(list))
+for l in open(P+'pts.txt'):
+    a=l.split()
+    if len(a)==6: pts[int(a[0])][a[1]].append((a[2]=='1',[float(a[3]),float(a[4]),float(a[5])]))
+def loc(k,p):
+    d=sub(p,k['c']); return dot(d,k['u']),dot(d,k['n']),dot(d,k['w'])
+def gap(k,p):
+    a,b,c=loc(k,p); return math.sqrt(max(0,abs(a)-HW)**2+max(0,abs(b)-HT)**2+max(0,abs(c)-HL)**2), b, (abs(a)<=HW and abs(c)<=HL)
+def rim(k):
+    o=[]
+    for i in range(16):
+        s=i/16
+        for a,c in ((-HW+2*HW*s,-HL),(HW,-HL+2*HL*s),(HW-2*HW*s,HL),(-HW,HL-2*HL*s)): o.append(add(k['c'],add(mul(k['u'],a),mul(k['w'],c))))
+    return o
+def pairgap(A,B):
+    g=1e9; thr=False
+    for X,Y in ((A,B),(B,A)):
+        f=b=0
+        for p in rim(X):
+            d,side,ins=gap(Y,p); g=min(g,d)
+            if ins and side>HT: f+=1
+            if ins and side<-HT: b+=1
+        if f and b: thr=True
+    return (0.0 if thr else g), thr
+def fingers(T,cs,rule):  # (card,finger) pairs through; least gap; points in a solid
+    thr=[]; least=1e9; ins=0
+    for cid,k in cs.items():
+        for f,l in pts[T].items():
+            fr=bk=0
+            for last,p in l:
+                d,side,inn=gap(k,p); least=min(least,d); ins+=(d==0)
+                if rule=='last' and not last: continue
+                if inn and side>HT: fr+=1
+                if inn and side<-HT: bk+=1
+            if fr and bk: thr.append((cid,f))
+    return thr,least,ins
+ways={'card.39':[t for t in sorted(cards) if 31050<=t<=31070], 'card.8':[t for t in sorted(cards) if 57070<=t<=57110]}
+for name,ts in ways.items():
+    on=[t for t in ts if any(0<k['up']<1 for k in cards[t].values())]
+    ids=sorted(cards[on[0]],key=lambda i:cards[on[0]][i]['slot'])
+    print('WAY OF',name,'| ticks on the way',on[0],'to',on[-1],'(%d)'%len(on),'| his cards by slot:',' '.join(ids))
+    print('  shares:',' '.join('%d:%.3f'%(t,cards[t][name]['up']) for t in on))
+    big=max((float(cards[t][i]['step']),t,i) for t in on+[on[-1]+1] for i in ids if cards[t].get(i) and cards[t][i]['step']!='none')
+    print('  steps of',name+':',' '.join('%d:%s(hold %s)'%(t,cards[t][name]['step'],hold[t][1]) for t in on+[on[-1]+1]))
+    print('  the largest step of the five on this way: %.3f mm at %d, %s'%big)
+    # A. as it stands: fingers
+    for rule in ('last','whole'):
+        row=[]
+        for t in on:
+            thr,least,ins=fingers(t,{i:cards[t][i] for i in ids},rule); row.append('%d:%d'%(t,len(thr)))
+        print('  AS IT STANDS, card-and-finger pairs THROUGH by the %s rule (tick:pairs):'%rule,' '.join(row))
+    # B. as it stands: neighbours
+    row=[]; rowall=[]
+    for t in on:
+        g=[pairgap(cards[t][ids[i]],cards[t][ids[i+1]]) for i in range(4)]
+        row.append('%d:%.2f(%d through)'%(t,min(x[0] for x in g),sum(x[1] for x in g)))
+        ga=[pairgap(cards[t][ids[i]],cards[t][ids[j]]) for i in range(5) for j in range(i+1,5)]
+        rowall.append('%d:%d'%(t,sum(x[1] for x in ga)))
+    print('  AS IT STANDS, neighbours by slot: least gap mm (pairs of 4 through):',' '.join(row))
+    print('  AS IT STANDS, any two of the five through (of 10 pairs):',' '.join(rowall))
+    # poses by share: place on the line, turn slerped between the printed shares
+    tab={i:sorted({round(cards[t][i]['up'],3):cards[t][i] for t in ts if cards[t].get(i)}.items()) for i in ids}
+    def turn(i,s):
+        tb=tab[i]
+        for (s0,k0),(s1,k1) in zip(tb,tb[1:]):
+            if s0<=s<=s1:
+                x=0 if s1==s0 else (s-s0)/(s1-s0)
+                u=unit(add(mul(k0['u'],1-x),mul(k1['u'],x))); w0=add(mul(k0['w'],1-x),mul(k1['w'],x)); w=unit(sub(w0,mul(u,dot(w0,u))))
+                return u,w
+        k=tb[0][1] if s<tb[0][0] else tb[-1][1]; return k['u'],k['w']
+    t0=on[0]
+    def pose(i,s,bow=None):
+        k=cards[t0][i]; R,H=k['R'],k['H']; c=add(R,mul(sub(H,R),s)); u,w=turn(i,s)
+        if bow: c=add(c,mul(bow[0](i),4*bow[1]*s*(1-s)))
+        return dict(c=c,u=u,w=w,n=cross(u,w))
+    step=nrm(sub(cards[t0][name]['H'],cards[t0][name]['R']))/9
+    mx=max(nrm(sub(cards[t0][i]['H'],cards[t0][i]['R']))/9 for i in ids)
+    print('  the line of %s: %.1f mm, a ninth %.3f mm; the longest ninth of the five %.3f mm'%(name,step*9,step,mx))
+    # check of the poses by share against the print at the printed shares
+    err=max(nrm(sub(pose(i,cards[t][i]['up'])['c'],cards[t][i]['c'])) for t in on[:3] for i in ids)
+    print('  check: my place by share against the printed place on the first three ticks, the most off: %.3f mm'%err)
+    for d in (0.0580, round((60/mx-1)/4,4)):
+        f=1+4*d; tau=d/f
+        for order in ('the lowest slot first','the highest slot first'):
+            row=[]; allthr=0; least=1e9
+            for j in range(1,9):
+                sg=j/9; ps=[]
+                for n_,i in enumerate(ids):
+                    kk=n_ if order.startswith('the lowest') else 4-n_
+                    pi=min(1,max(0,f*(sg-kk*tau))); ps.append(pose(i,1-pi))
+                g=[pairgap(ps[a],ps[a+1]) for a in range(4)]; ga=[pairgap(ps[a],ps[b]) for a in range(5) for b in range(a+1,5)]
+                row.append('%d:%.2f(%d;%d)'%(j,min(x[0] for x in g),sum(x[1] for x in g),sum(x[1] for x in ga))); allthr+=sum(x[1] for x in ga); least=min(least,min(x[0] for x in g))
+            print('  WITH A LEAD OF %.4f (each way %.4f as fast, the largest step %.3f mm), %s; step: least gap of neighbours (neighbours through; any two through): %s | pairs through over the 8 steps: %d'%(d,f,mx*f,order,' '.join(row),allthr))
+    # C. the bow
+    def dirs(i):
+        k=cards[t0][i]; a=unit(sub(k['H'],k['R'])); up=[0,1,0]; w=unit(sub(up,mul(a,dot(up,a)))); l=cross(a,w); return l,w
+    for dn,dv in (('level +',lambda i:dirs(i)[0]),('level -',lambda i:mul(dirs(i)[0],-1)),('upward',lambda i:dirs(i)[1]),('downward',lambda i:mul(dirs(i)[1],-1))):
+        res=[]
+        for h in list(range(0,61,2)):
+            n=0; ins=0; least=1e9
+            for t in on:
+                cs={}
+                for i in ids:
+                    k=cards[t][i]; s=k['up']
+                    if not (0<s<1): cs[i]=k; continue
+                    kk=dict(k); kk['c']=add(k['c'],mul(dv(i),4*h*s*(1-s))); cs[i]=kk
+                thr,l2,i2=fingers(t,cs,'whole'); n+=len(thr); ins+=i2; least=min(least,l2)
+            res.append((h,n,ins,least))
+        clear=[h for h,n,ins,least in res if n==0 and ins==0]
+        print('  BOW %s, height mm: card-and-finger pairs through (whole finger) / skin points in a solid / least gap mm: %s'%(dn,' '.join('%d:%d/%d/%.1f'%r for r in res if r[0]%6==0)))
+        print('     the least height of those tried (every 2 mm to 60) with no finger through and no point in a solid: %s'%(clear[0] if clear else 'NONE'))
