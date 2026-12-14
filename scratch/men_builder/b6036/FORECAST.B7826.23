@@ -1,0 +1,10 @@
+FORECAST.B7826.23 (men_builder, 12:19 PM MT, Dec 14): for B7826 4 (xii), the third of my own list: SAL'S HAND IN A FAN'S HOLD WITH NO CARD (PAPER.B7818.12 line 24) and, after it, THE TWO CUT WALK ROWS' TITLES (RUN.B7320.2.md 8); pushed before the reads. No start. NOT TYPED. This forecast is for my OWN papers only (out/work/men/b6036, not committed); the repo's files get a forecast of their own, which names its files from what these say.
+READS, at most 110 lines, cut at 600 letters:
+- PAPER.B7818.12.md 14-30; 17 lines.
+- rg -n there (all my papers) for: "fan's hold", "no card in"; 20 lines at most.
+- RUN.B7320.2.md 1-16; 16 lines.
+- rg -n there for: "0 of 338", "cut walk"; 25 lines at most.
+FORECAST
+- S1. PAPER.B7818.12 24 says, by reading only: Sal's look at his cards (his own puppet, src/scenes/sal) puts his hand in the fan's hold on the look's clock, and the cards are the table's to move; where the table has not brought the cards (the look's cards held back, WAY T's matter) the hand is in the hold empty. No paper of mine MEASURED it; the print of today has no line of Sal's look (its CL, RD lines are Donnie's and Vince's).
+- S2. Since WAY T is ruled the table's (B7826 1), what is left for a file to say on S1 is whether Sal's scene asks for the hold by his action alone or by the cards' place; one file of src/scenes/sal says it. Which file: named by the paper's own lines, else NOT READ.
+- S3. RUN.B7320.2 8 says: two rows of a cut walk carry "NOT MET" in their TITLES while their print reads 0 of 338; no title is re-worded (B6295); which commit brought the count to 0 is UNKNOWN. What a file can say now: only git log on the test's file (a read by file, forecast owed); no start.
