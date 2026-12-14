@@ -9575,3 +9575,9 @@ SLIP: handsteps.ts l.393 to l.405 was read by sed and was not among the named li
 FURTHER READS named before they are made: rg -c and rg -n "mvAction|mvAlone|mvKnown|mvSince|noSteps|stampMen\(" -g "table.*.test.ts" tests (the count a file, the first 40 lines); tests/table.dynamics.test.ts l.455 to l.485; tests/table.perf-and-culling.test.ts l.265 to l.280; then (4), (5), (6) of 45.386 as named.
 FORECAST for these: the stamp's fields are read by 4 to 8 of the table's test files; dynamics and perf-and-culling make a top up by bringStacks alone with no man's body (no puppet), so no stamp's action is read there. In the dump (5): all 147 at known less first 0 or 1 (as 45.386 said); the 3,337 others at 0 to 4.
 Nothing named, offered or laid. No bar MET.
+
+## 45.388 (12:17:25 PM MT, Dec 14) 3 (ii): the rg's count; two more reads NAMED first
+The rg of 45.387 printed: tests/table.handsteps.test.ts 32 lines, table.touchtick 1, table.touchlate 1, table.twonights 1 (l.108, a print's words). FORECAST "4 to 8 files": STOOD at 4.
+READS named before they are made: tests/table.handsteps.test.ts l.140 to l.250 (the whole night's row and its typed sums) and l.296 to l.330, by sed.
+FORECAST: the whole night's row types bounds (0 over 60 mm, no steps {} with a made-up giver that answers every move) and no count by action; a made-up giver answers a payment stamped "top up" too, so that row does not see F1 today and a later stamp for those stacks moves only the counts it prints, not a typed bound, unless a drawn step over 60 mm arises where the stack joins late.
+Nothing named, offered or laid. No bar MET.
