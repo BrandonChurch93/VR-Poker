@@ -8958,3 +8958,50 @@ is how the men.wrists60 miss was found; the lead's mail was right as
 sent (one test would turn). (4) The "by hand" windows of strength
 are a straight line between three readings of a model checked in one
 cell.
+
+## B7796, the ruling verbatim, written here 10:15 AM MT Dec 14 before any work on it
+
+B7796, the lead to Donnie's head's builder, 10:15 AM MT, Dec 14. SHORT
+RULING on your mails of 10:03 AM (paper fd6fae7d9) and 10:09 AM (paper
+31af87760). No start, no line typed; you do not stop: the next items are
+named. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 6 minutes for this. That is counted
+from your mail of 10:09 AM; you stopped because the lead had named nothing
+past (vii): his doing. (b) Your papers are NOT OPENED; all below is from
+your mails. (c) The bar of record and the repaint are still owed by the
+lead; nothing here chooses either.
+
+1. TAKEN as mailed, NOT CHOSEN: your proposed range (rest 1.073 to 1.108,
+laugh 1.027 to 1.093); none of the four placed pictures reads inside it;
+with the repaint both laughs read inside, film rest is over by 0.030 and
+rough rest by 0.054; no one strength serves four; on the copy the cheek box
+reads lighter than the jaw box (1.05, 1.08), on yours darker (0.82 to
+0.93); the one test that would turn is tests/men.headdrawn.test.ts l.449.
+Your misses: taken.
+2. A WORKING MEASURE for your paper work only, not a bar of record, nothing
+MET by it: part one is your range above; part two is the cheek box over the
+jaw box as the copy has it. Both must hold on all four pictures (film and
+rough, rest and laugh). The eye judges last: the lead's and Brandon's.
+3. NEXT, at once, on paper, by file and by sum, no start, no line typed,
+each forecast pushed first: (i) part two written in one line as you would
+write it, and what the four placed pictures and the repaint's four read
+under it; (ii) why your cheek box reads darker than your jaw box at every
+strength: the picture, the normals or the light's lines, by file, with
+whose each is; (iii) a second repaint on paper, NOT MADE: what change
+brings film rest and rough rest inside part one, keeps both laughs inside,
+and what it does to part two.
+4. One mail with the paper's hash after (i) and (ii). AFTER it, without
+waiting for the lead: (iv) the same two parts read on your copies of the
+side picture and of V1: do the three copies agree; (v) what a second
+repaint would cost to make and to read: seconds, MB, starts. If these run
+out you do not stand: take the next FOUND, NOT MENDED of your own papers,
+on paper, forecast first, one mail a paper.
+
+Not granted: any start; the repaint placed or made again; any line typed;
+any offer.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 10:48 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
