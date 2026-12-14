@@ -1,0 +1,30 @@
+MY OWN DEFAULT, ENTRY 21 (set down here): FOR HOW LONG
+AT A STRETCH TWO POT PIECES ARE DRAWN IN ONE ANOTHER
+(4556138b left it untold). The table's second builder.
+Written 2:40:17 PM MT, Monday December 14. A paper by
+sum on three prints in hand; no start; no removal;
+nothing typed in any file of record.
+A TOOL, /tmp/b7841a.py (pushed beside this as b7841a.
+ py.txt), parsed, not yet run. THE RULE: for every two
+ pieces of a pot the longest unbroken stretch of ticks
+ on which they are in one another by the drawn place
+ (tool i's rule); once over all ticks, once leaving out
+ the ticks on which both are drawn at their end place
+ flat (tool b's rule). Counts: pairs; least, middle,
+ most; pairs with a stretch of 10, 30, 60 ticks or
+ more. Run as: python3 /tmp/b7841a.py > /home/user/
+ prints/b7841a.raw.txt; one run.
+ FORECAST
+ L1 pairs over all ticks: 1,118 | 585 | 637 (tool i).
+ L2 the longest stretch over all ticks: the top 60
+    ticks or more; OLD under 60.
+ L3 pairs with a stretch of 30 or more over all ticks:
+    the top 300 or more; OLD under 50.
+ L4 leaving out the ticks with both at their end
+    place, the top's pairs with a stretch of 30 or
+    more: under 100.
+ L5 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN. In ticks; what a
+tick is in seconds is not said here.

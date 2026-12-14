@@ -1,0 +1,45 @@
+# My default, entry 21: by sum on three prints in hand (seed 2), no start. For every two pieces of a pot, THE
+# LONGEST UNBROKEN STRETCH OF TICKS on which they are in one another by the DRAWN place (tool i's rule), all ticks,
+# and again leaving out the ticks on which both are drawn at their end place flat (tool b's rule). Print only.
+import math, bisect
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+def say(name,best):
+    rv=sorted(best.values())
+    if not rv: print(name+': no pair'); return
+    top=max(best,key=lambda k:best[k])
+    print('%s: pairs %d; the longest stretch of a pair, in ticks: least %d, middle %d, most %d (pot %d, %s with %s); pairs with a stretch of 10 or more %d, of 30 or more %d, of 60 or more %d'%((name,len(rv),rv[0],rv[len(rv)//2],rv[-1])+top+(sum(v>=10 for v in rv),sum(v>=30 for v in rv),sum(v>=60 for v in rv))))
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        d=v3(c[4])
+        if v3(c[3]) is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d))
+    best=[{},{}]; run=[{},{}]
+    for pot in sorted(pots):
+        ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]; last=[pots[pot][i][-1][1] for i in ids]
+        a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks)
+        for t in range(a,b+1):
+            pl=[]
+            for k,i in enumerate(ids):
+                j=bisect.bisect_right(ticks[k],t)-1
+                pl.append(pots[pot][i][j][1] if j>=0 else None)
+            for x in range(len(ids)):
+                for y in range(x+1,len(ids)):
+                    key=(pot,ids[x],ids[y]); p,q=pl[x],pl[y]
+                    inn=p is not None and q is not None and math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005
+                    way=inn and not (math.hypot(p[0]-last[x][0],p[2]-last[x][2])<1 and math.hypot(q[0]-last[y][0],q[2]-last[y][2])<1)
+                    for n,on in ((0,inn),(1,way)):
+                        if on:
+                            run[n][key]=run[n].get(key,0)+1
+                            if run[n][key]>best[n].get(key,0): best[n][key]=run[n][key]
+                        else: run[n][key]=0
+    print('=== '+LABEL)
+    say('ALL TICKS',best[0]); say('LEAVING OUT the ticks with both drawn at their end place flat',best[1])
