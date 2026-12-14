@@ -1,0 +1,20 @@
+MY OWN DEFAULT, ENTRY 33 (set down here; B7901 4 c):
+WHICH OTHER NUMBERS OF THE PLAIN PAGE FOR OLD COUNT
+THE THREE PIECES MY PRINT OF OLD STOPS EARLY (the
+page's item 1: the drawn at its end up to 108 | 23
+ticks before the thing, summed 4,380 | 1,507; the
+drawn LEAVES before the thing on 109 | 13 pieces).
+The table's second builder. Written 3:04:22 PM MT,
+Monday December 14. By read of my own papers and
+tools and by sum on prints in hand; no start; no
+removal; nothing typed in any file of record.
+READS OF MY OWN, NAMED BEFORE THEY ARE MADE:
+ r1 git show --stat --format=%s e665e0cf, the names
+    of the files of that commit of mine (not KEY), at
+    most 12 lines.
+ r2 the paper of that commit, lines 1 to 70.
+ r3 the tool that paper names as its own (/tmp/b7841
+    X.py, the letter as the paper gives it), whole,
+    at most 60 lines.
+No file of record, no source and no print of another
+is read here.
