@@ -2933,3 +2933,18 @@ one; the first process alike in both. The still was slow by 21 s, before my
 paper, commit and tool beside it (60 s and after). Before 21 s: only the
 line's form and polls. Which did it: NOT KNOWN. No bar MET. By pgrep
 nothing runs. The next follows.
+
+## Mail on B7820 3 (iii), a next FOUND (the cap alone), words committed before sending, 11:55 AM MT Dec 14
+(144 words by wc -w)
+
+B7820 3 (iii), a next FOUND, 11:55 AM MT, root 1962 MB free. MISSES first:
+a WRONG WORD in a mend of mine. At 11:34 AM I bracketed B7796_1's "cap
+alone, 4 of 4 inside part one" as by two ways mixed ONLY, and my mail of
+11:35 AM said so of six places. Right for five (the repaint's two laughs:
+one way, 1 of 4). WRONG for the sixth: B7796_4_1 (602020e27) summed that
+pair one way: 4 of 4 with dark px out, least room 0.0075; 3 of 4 on every
+px. Paper 890974215, item 3517f79e4. Five brackets in four files; 200 lines
+read. NOT mended: your ruling's words, two sent mails, item 365's own line
+(next). HELD by sum, WEAK: the cap alone holds part one alone; part two
+unmoved. Nothing chosen. No bar MET. By pgrep nothing runs. The next
+follows.
