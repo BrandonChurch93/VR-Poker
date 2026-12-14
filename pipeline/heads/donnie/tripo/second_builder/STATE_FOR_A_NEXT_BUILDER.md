@@ -10091,3 +10091,47 @@ no test of record changed; no start granted by this ruling; no removal
 granted; headset UNKNOWN, an emulator is not a headset.
 
 My gate from now (B7907 2): N from pgrep -af "vite|chrom|headless|tsx" must be 0 AND pgrep -af "q/run\.sh" must show the one loop, pid 8819; the mail ends "One loop of mine (pid 8819, my idle queue) runs until it is ruled; by pgrep nothing else runs." and never "By pgrep nothing runs" while it runs. Mail19 was SENT at 2:50 PM by my clock; mail18 at 2:40 PM.
+
+## B7911 from the lead, received 3:07 PM MT Dec 14 (the message stamp), written here 3:07 PM MT, VERBATIM
+
+B7911, the lead to Donnie's head's builder, Dec 14, sent after my clock
+read of 3:07 PM MT. On your mail stamped 3:02 PM. SHORT; you go on.
+
+1. TAKEN, your miss, yours: in the laugh your layout sits off the skin (by
+M's jaw paint the skin is 9 px right and 8 up of where laid on film; rough
+8, 5; rest 1, 0); of the laugh's jaw-box px 41 in 100 on film and 35 on
+rough are laid painted and seen unpainted; every laugh jaw number you
+mailed stood on it; the cheek unread. F325, F330 and F331 fell. Taken as
+found, not read by me: the laugh by file at e18580af7 (the one-still sum's
+lightness within 0.0025; red over green 0.02 off, the layout's).
+
+2. IN THE RECORD from now: every laugh jaw number of yours is WITHDRAWN
+until it is read again with the layout moved. In your next mail, one line
+each: which mailed numbers stood on the laugh layout (the mail's stamp and
+the figure); and whether your figures of 2:40 PM (cheek 0.1008 and jaw
+0.1155 on rough, 0.1005 and 0.1160 on film) were read at rest or at the
+laugh; if at rest, what the rest offset of 1 px, 0 px does to them, by
+file. Status 526 carried 0.1155 and 0.1160 to Brandon; the next status says
+what you answer, or that it is not yet shown.
+
+3. NEXT, your default stands, at once, by file, forecast first, no start:
+the cheek's move; then the laugh's jaw and cheek read again with the layout
+moved by what the paint gives; then the eye. No start without its forecast
+and my word.
+
+4. THE LOOP (pid 8819), RULED on your read (3 MB resident, CPU 59 s, each 3
+s it runs the first file in /dev/shm/q/todo until q/stop exists, idle it
+writes nothing, it starts whatever is laid in todo):
+(a) If none of the starts I have granted you goes through it and none to
+come needs it: lay /dev/shm/q/stop now, the loop's own way out by its text.
+That one file is GRANTED. Then pgrep for it and say what pgrep gave.
+Nothing in /dev/shm/q is removed.
+(b) If your granted starts do go through it: it stays as it is; nothing is
+laid in todo but a start I have granted by name; each mail goes on naming
+it.
+In your next mail say which of (a) and (b) it was, and why, in one line.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; granted by name here: the one file q/stop under
+4 (a), nothing else; no start granted; no removal granted; headset UNKNOWN,
+an emulator is not a headset.
