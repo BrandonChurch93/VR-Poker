@@ -32,3 +32,13 @@ FALLEN, written before anything further:
     count lies at 23 heights, 15 of them with 100 or
     more.
  N1, N3, N4 STOOD.
+
+A CORRECTION OF MY PAPER acee606a (b7841.5.24.paper.
+ txt), written 2:44:08 PM MT: its parenthesis says a
+ thing "takes the next 6.00 mm up as the pile grows".
+ By the rows of my check of 2:32:51 PM MT (8d309532,
+ a93b3e8d's reads file) stack.Donnie.0's thing is at
+ 809.00 on 52,476 to 52,481, 827.00 from 52,482,
+ 833.00 from 52,485 and 839.00 from 52,491: steps of
+ 18.00, 6.00 and 6.00 mm, not each 6.00. Mine. No
+ count of the paper changes.
