@@ -10457,3 +10457,8 @@ FOUND: the black on the left is where the room ends: the left wall stands 1.3 m 
 FORECAST (45.487) beside it: "column 467 within 8 px in each row": STOOD in four rows (462, 463, 461, 460); FELL in one (row 1,100: 455, 12 px).
 The lead's 455 by his look is the least of the rows.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET. A picture on scratch.
+
+## 45.489 (1:52:43 PM MT, Dec 14) NOT MET list on, entry 15, on l.157's "a betting round gives 1, 2, 3, 4 or 6 at a push (weak: the raise's size not read line by line)"; reads named and forecast; no start
+READS, named here: (a) the kept dump (/dev/shm/b6484/dump.night.list.on0743e0b4.jsonl, 42,074 rows): for the men's stamps of kind ante, bet, call, raise (one stamp = one seed, seat, kind, first): the count of stamps by kind and by "of" (the pieces in the push); (b) rg -n "Stacks" config/showcase.json (at most 14 lines cut to 160): the sizes the rules are given; (c) only if (a) and (b) do not agree: rg -n "raise" src/game/game.ts (at most 12 lines), a read, not mine.
+FORECAST, before: (a) ante: all of 1; bet: 1 and 2; call: 1, 2, 3, 4, 6 and the 30 of five (keys); raise: 2, 3, 4, 6, never 1 and never 5; the 3,400 men's pushes of 45.382 come again as the sum of the four kinds; (b) the config gives an ante of 1, a bet of 1 and 2 (before and after the draw), a raise that doubles, and keysMatchStacks 5.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
