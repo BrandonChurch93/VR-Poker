@@ -1,0 +1,660 @@
+{
+ "what": "B7827 5 (ii): the side picture's boxes by a fit on item 4's copy: five ways beside the marks; the reads by the measure of record on burnt px; no start, nothing painted, no setting chosen",
+ "the copy": "TRIAL: /dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png moved by the marks' own map, darkened (power 1.25)",
+ "sha256, first 8": "none (made in memory)",
+ "size": [
+  2400,
+  1792
+ ],
+ "the marks' own map (A px to copy px): scale x, y; shift": [
+  1.1395,
+  1.2143,
+  25.6047,
+  -366.7143
+ ],
+ "the boxes on A: px; cols, rows (2 to 98 in 100): cheek, jaw, under": [
+  [
+   356,
+   344,
+   424
+  ],
+  [
+   [
+    [
+     964,
+     995
+    ],
+    [
+     541,
+     552
+    ]
+   ],
+   [
+    [
+     949,
+     979
+    ],
+    [
+     581,
+     592
+    ]
+   ],
+   [
+    [
+     950,
+     987
+    ],
+    [
+     596,
+     607
+    ]
+   ]
+  ]
+ ],
+ "the window searched on the copy: cols, rows": [
+  [
+   970,
+   1350
+  ],
+  [
+   37,
+   526
+  ]
+ ],
+ "ways": {
+  "M, the marks (as of record)": {
+   "scale x, y": [
+    1.1395,
+    1.2143
+   ],
+   "turn deg": 0.0,
+   "score (the two greys on the head's px)": 0.977,
+   "px: cheek, jaw, under": [
+    540,
+    490,
+    602
+   ],
+   "centres on the copy (col, row)": [
+    [
+     1141.5,
+     297.0
+    ],
+    [
+     1124.0,
+     345.5
+    ],
+    [
+     1129.0,
+     363.5
+    ]
+   ],
+   "burnt share (a channel at 255): cheek, jaw, under": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BURNT (over 5 in 100)": [
+    false,
+    false,
+    false
+   ],
+   "share left out as dark": [
+    0.0,
+    0.0,
+    0.005
+   ],
+   "as placed: one, two, three lightness, three red over green": [
+    1.3676,
+    0.7729,
+    0.9779,
+    1.0399
+   ],
+   "the same, burnt px left out": [
+    1.3676,
+    0.7729,
+    0.9779,
+    1.0399
+   ],
+   "moved 4 px, 13 readings, least and most: one, two, three lightness, three red over green": [
+    [
+     1.3139,
+     1.42
+    ],
+    [
+     0.7325,
+     0.811
+    ],
+    [
+     0.952,
+     1.0294
+    ],
+    [
+     1.0073,
+     1.0622
+    ]
+   ],
+   "drawn means as placed (dark px out): cheek, jaw, under": [
+    [
+     202.3,
+     92.2,
+     65.1
+    ],
+    [
+     212.9,
+     132.7,
+     94.8
+    ],
+    [
+     211.7,
+     137.2,
+     99.4
+    ]
+   ]
+  },
+  "F, features (SIFT, a 2D affine by RANSAC)": {
+   "matched": 160,
+   "moving as one (3 px)": 119,
+   "their miss, median px": 0.74,
+   "QUALIFIES (12 or more moving as one)": true,
+   "scale x, y": [
+    1.1373,
+    1.2149
+   ],
+   "turn deg": 0.07,
+   "score (the two greys on the head's px)": 0.9767,
+   "boxes' centres apart from the marks' (px)": [
+    0.71,
+    0.71,
+    1.12
+   ],
+   "px: cheek, jaw, under": [
+    592,
+    540,
+    704
+   ],
+   "centres on the copy (col, row)": [
+    [
+     1142.0,
+     297.5
+    ],
+    [
+     1124.5,
+     346.0
+    ],
+    [
+     1129.5,
+     364.5
+    ]
+   ],
+   "burnt share (a channel at 255): cheek, jaw, under": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BURNT (over 5 in 100)": [
+    false,
+    false,
+    false
+   ],
+   "share left out as dark": [
+    0.0,
+    0.0,
+    0.0156
+   ],
+   "as placed: one, two, three lightness, three red over green": [
+    1.3755,
+    0.765,
+    0.9904,
+    1.0329
+   ],
+   "the same, burnt px left out": [
+    1.3755,
+    0.765,
+    0.9904,
+    1.0329
+   ],
+   "moved 4 px, 13 readings, least and most: one, two, three lightness, three red over green": [
+    [
+     1.3251,
+     1.4227
+    ],
+    [
+     0.728,
+     0.8022
+    ],
+    [
+     0.9601,
+     1.048
+    ],
+    [
+     0.9988,
+     1.0569
+    ]
+   ],
+   "drawn means as placed (dark px out): cheek, jaw, under": [
+    [
+     201.0,
+     91.2,
+     64.3
+    ],
+    [
+     212.9,
+     132.9,
+     95.0
+    ],
+    [
+     210.1,
+     135.5,
+     97.8
+    ]
+   ]
+  },
+  "E, ECC from the marks' start": {
+   "ECC's own score at the finest": 0.9757,
+   "scale x, y": [
+    1.1398,
+    1.214
+   ],
+   "turn deg": 0.01,
+   "score (the two greys on the head's px)": 0.9773,
+   "boxes' centres apart from the marks' (px)": [
+    1.12,
+    1.12,
+    1.41
+   ],
+   "px: cheek, jaw, under": [
+    608,
+    555,
+    720
+   ],
+   "centres on the copy (col, row)": [
+    [
+     1142.5,
+     297.5
+    ],
+    [
+     1125.0,
+     346.0
+    ],
+    [
+     1130.0,
+     364.5
+    ]
+   ],
+   "burnt share (a channel at 255): cheek, jaw, under": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BURNT (over 5 in 100)": [
+    false,
+    false,
+    false
+   ],
+   "share left out as dark": [
+    0.0,
+    0.0,
+    0.0208
+   ],
+   "as placed: one, two, three lightness, three red over green": [
+    1.3786,
+    0.762,
+    0.9914,
+    1.0323
+   ],
+   "the same, burnt px left out": [
+    1.3786,
+    0.762,
+    0.9914,
+    1.0323
+   ],
+   "moved 4 px, 13 readings, least and most: one, two, three lightness, three red over green": [
+    [
+     1.3291,
+     1.423
+    ],
+    [
+     0.7274,
+     0.7984
+    ],
+    [
+     0.9618,
+     1.0482
+    ],
+    [
+     0.9987,
+     1.0557
+    ]
+   ],
+   "drawn means as placed (dark px out): cheek, jaw, under": [
+    [
+     200.2,
+     90.6,
+     63.8
+    ],
+    [
+     212.6,
+     132.7,
+     94.8
+    ],
+    [
+     209.7,
+     135.1,
+     97.4
+    ]
+   ]
+  },
+  "E2, ECC from a start pushed off (10, -8 px; 1.06 larger about the face's middle)": {
+   "ECC's own score at the finest": 0.9757,
+   "scale x, y": [
+    1.1398,
+    1.214
+   ],
+   "turn deg": 0.01,
+   "score (the two greys on the head's px)": 0.9773,
+   "the start's boxes' centres apart from the marks' (px)": [
+    11.93,
+    9.19,
+    9.34
+   ],
+   "boxes' centres apart from the marks' (px)": [
+    1.12,
+    1.12,
+    1.41
+   ],
+   "boxes' centres apart from E's (px)": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "T, a search over size and place": {
+   "the search's own score; size x, y; on the grid's edge": [
+    0.9497,
+    1.15,
+    1.225,
+    false
+   ],
+   "scale x, y": [
+    1.1509,
+    1.2259
+   ],
+   "turn deg": 0.0,
+   "score (the two greys on the head's px)": 0.9731,
+   "boxes' centres apart from the marks' (px)": [
+    1.12,
+    1.8,
+    2.24
+   ],
+   "px: cheek, jaw, under": [
+    608,
+    555,
+    720
+   ],
+   "centres on the copy (col, row)": [
+    [
+     1142.5,
+     297.5
+    ],
+    [
+     1125.0,
+     347.0
+    ],
+    [
+     1130.0,
+     365.5
+    ]
+   ],
+   "burnt share (a channel at 255): cheek, jaw, under": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BURNT (over 5 in 100)": [
+    false,
+    false,
+    false
+   ],
+   "share left out as dark": [
+    0.0,
+    0.0,
+    0.0319
+   ],
+   "as placed: one, two, three lightness, three red over green": [
+    1.3859,
+    0.758,
+    1.0022,
+    1.0248
+   ],
+   "the same, burnt px left out": [
+    1.3859,
+    0.758,
+    1.0022,
+    1.0248
+   ],
+   "moved 4 px, 13 readings, least and most: one, two, three lightness, three red over green": [
+    [
+     1.3358,
+     1.4305
+    ],
+    [
+     0.7236,
+     0.7955
+    ],
+    [
+     0.967,
+     1.0685
+    ],
+    [
+     0.9886,
+     1.0507
+    ]
+   ],
+   "drawn means as placed (dark px out): cheek, jaw, under": [
+    [
+     200.2,
+     90.6,
+     63.8
+    ],
+    [
+     213.0,
+     133.6,
+     95.7
+    ],
+    [
+     208.9,
+     134.3,
+     96.7
+    ]
+   ]
+  },
+  "D, a camera of 8 numbers by the score": {
+   "A's own camera of 8 numbers: miss on the head's px, median and most (px)": [
+    0.89,
+    9.64
+   ],
+   "A's camera looks from (rest position, unit)": [
+    0.737,
+    0.0507,
+    0.674
+   ],
+   "share of the head's px hidden under A's own camera (wanted near 0)": 0.0005,
+   "started from": "E's map",
+   "evaluations at the finest; ended well": [
+    315,
+    true
+   ],
+   "score at the start, at the end": [
+    0.9613,
+    0.965
+   ],
+   "the copy's camera looks from (rest position, unit)": [
+    0.7549,
+    0.0325,
+    0.655
+   ],
+   "angle between the two looks (deg)": 1.82,
+   "the two looks' turn about the head's upright, deg (A, the copy)": [
+    47.56,
+    49.05
+   ],
+   "share hidden under the copy's camera: all the head's px; cheek, jaw, under": [
+    0.0001,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "boxes' centres apart from the marks' (px)": [
+    0.42,
+    2.0,
+    1.6
+   ],
+   "boxes' centres apart from E's (px)": [
+    1.28,
+    2.7,
+    3.01
+   ],
+   "px: cheek, jaw, under": [
+    497,
+    471,
+    585
+   ],
+   "centres on the copy (col, row)": [
+    [
+     1141.6,
+     296.59
+    ],
+    [
+     1123.99,
+     343.5
+    ],
+    [
+     1127.81,
+     362.43
+    ]
+   ],
+   "burnt share (a channel at 255): cheek, jaw, under": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "BURNT (over 5 in 100)": [
+    false,
+    false,
+    false
+   ],
+   "share left out as dark": [
+    0.0,
+    0.0064,
+    0.0137
+   ],
+   "as placed: one, two, three lightness, three red over green": [
+    1.3584,
+    0.7786,
+    0.954,
+    1.0571
+   ],
+   "the same, burnt px left out": [
+    1.3584,
+    0.7786,
+    0.954,
+    1.0571
+   ],
+   "moved 4 px, 13 readings, least and most: one, two, three lightness, three red over green": [
+    [
+     1.3012,
+     1.4146
+    ],
+    [
+     0.7358,
+     0.8199
+    ],
+    [
+     0.9282,
+     0.9905
+    ],
+    [
+     1.029,
+     1.0771
+    ]
+   ],
+   "drawn means as placed (dark px out): cheek, jaw, under": [
+    [
+     202.4,
+     91.9,
+     64.9
+    ],
+    [
+     212.6,
+     131.1,
+     93.5
+    ],
+    [
+     214.2,
+     139.6,
+     101.7
+    ]
+   ]
+  }
+ },
+ "THE RULE": {
+  "E and T apart on the three boxes' centres (px; 6 or under wanted)": [
+   0.0,
+   1.0,
+   1.0
+  ],
+  "E2 back at E (px; 2 or under wanted)": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "F qualifies; F and E apart (px; 6 or under wanted if it qualifies)": [
+   true,
+   [
+    0.5,
+    0.5,
+    0.5
+   ]
+  ],
+  "the scores: M, F, E, T, D": [
+   0.977,
+   0.9767,
+   0.9773,
+   0.9731,
+   0.965
+  ],
+  "THE FIT IS HELD": true,
+  "the boxes of record then": "E's"
+ },
+ "TRIAL: each way's boxes' centres apart from the KNOWN answer (the marks' own map), px": {
+  "M": [
+   1.12,
+   0.71,
+   1.12
+  ],
+  "F": [
+   0.5,
+   0.0,
+   0.0
+  ],
+  "E": [
+   0.0,
+   0.5,
+   0.5
+  ],
+  "T": [
+   0.0,
+   1.12,
+   1.12
+  ],
+  "D": [
+   1.28,
+   2.55,
+   2.67
+  ]
+ },
+ "the crops for my one look": [
+  "/dev/shm/s1/b7827/sidefit.trial.look.png",
+  "/dev/shm/s1/b7827/sidefit.A.look.png"
+ ]
+}
