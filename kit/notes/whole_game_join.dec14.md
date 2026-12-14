@@ -843,3 +843,31 @@ Clock read 4:27:20 PM in its own step. / free 1,691 MB. Paper:
 made, no other: my three papers of this morning, my list, `git show` of two test files at 07307998 on a pipe
 (11 lines), `git log -1` for 4 files. Nothing started, fetched, or mailed to a builder. No cause named where
 none is shown: rough UNKNOWN, both falls UNKNOWN; film's cause STATED by the test's head, not read by me.
+
+## 4:31 PM MT, Dec 14 — B7955 taken; (1946) sent 4:28 PM; watch 4:31:35 PM; reads named before they are made
+
+Clock read 4:31:46 PM in its own step. / free 1,691 MB. (1946) went to the lead at 4:28 PM (page at
+83bec2196d91194530b6f6e409c155ae7abe521a). Watch read 4:31:35 PM: all six refs unmoved (07307998 twice,
+de06a74e, 72216020, ff16c96a, 0e46adbc); chain alive; 0 test runs.
+
+B7955 (lead, sent after his 4:29 PM): (1946) TAKEN; the page not yet read by him; my four papers and the
+three reads the page names NOT RULED. NEXT (3): ONE page of at most 40 lines on the reload choice, for
+Brandon, in plain words: (a) what a player would see today when a seated page is reloaded, film and rough,
+by file and my Dec 12 print, UNKNOWN where they do not tell, headset always UNKNOWN; (b) the ways open,
+each as the ruling of record names it, quoted with number, file and line, B6322 among them, none added by
+me; (c) for each way who would do it, its cost by my forecast, what stays red or UNKNOWN. Then ONE mail of
+at most 20 lines, misses first, by about 5:20 PM. No start, nothing fetched, nothing built.
+
+Reads I will make, forecast first (each a read on a pipe; no object written, no file written outside
+this notes tree; each under 5 s, 0 MB; no start, no fetch, no checkout):
+1. `rg -n` in this notes tree (kit/, and my notes) for B6322, B3635, B3727 and "reload", bounded by head/cut:
+   to find where each ruling of record on the reload rows is written, with file and line.
+2. `git grep -n` at 07307998 for the same words in kit/, tests/, src/, bounded: the same, at the joined top.
+3. `git show 07307998:tests/page.b3635-reload.test.ts | sed -n` of its head (about l.1 to 290) and of the
+   lines a hit names; `git show 07307998:<file> | sed -n` of each file a hit names, the lines beside the hit.
+4. My two papers of this morning (film_reload_row…, rough_reload_row…) and my kept Dec 12 print in
+   /dev/shm/b6986 (grep for the two rows' lines, bounded).
+5. The page's own code where the test's head names it (the lines that say what is on screen while a page
+   loads), by `git show … | sed -n`, bounded.
+Forecast of what I will find: B6322's words in my own notes (as mailed to me) and perhaps in a kit file;
+the ways open are in the test's head as written by its builder; I add none.
