@@ -61,3 +61,15 @@ ROUND 2, NAMED BEFORE IT IS MADE (my own kept probe)
     first place by more than a rim; so both can be had
     from columns 4 and 5 of the rows; the two probes
     set them alike.
+
+ROUND 2 MADE 1:55:44 PM MT. Written 1:56:19 PM MT. Nothing fell.
+ c3 STOOD in the main: each is set once (print4 lines
+    231, 232; print10 lines 387, 388, alike): worldOff
+    to the first tick with far(w, piece.layW) > OFF_M,
+    drawnOff to the first with far(at, piece.layD) >
+    OFF_M. NOT YET TOLD: the size of OFF_M, and whether
+    layW and layD are the places of the piece's first
+    row.
+ENTRY 8 RESTS HERE: B7862 came at 1:55 PM MT and its 6
+puts its own 4 (the probe typed) before my list. Entry
+8 is taken up after it, from this line.

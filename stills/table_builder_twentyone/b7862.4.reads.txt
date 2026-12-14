@@ -1,0 +1,29 @@
+B7862 (4): THE LEAST CHANGE OF B7854 (2)(ii) TYPED AS A
+NEW KEPT PROBE, THE TENTH LEFT AS IT STANDS. The table's
+second builder. Written 1:56:19 PM MT, Monday December 14.
+No start: "Its start is NOT granted by this ruling."
+Nothing in a file of record; the probe is kept in
+/home/user/probes beside the ten, in no tree. Reads
+named here before they are made; names with KEY left
+out.
+
+GUARD: B7862 differs from my papers in no hash, count or
+name I compared (1:46 PM three lines; 3, 4, 5 commits
+over 07307998; line 373; a to d).
+
+ROUND 1, NAMED BEFORE IT IS MADE (my own kept probe and
+my own push helper)
+ b1 wc -l /home/user/probes/zz_potcast.print10.test.ts;
+    sed -n '368,412p' of it, cut -c1-330
+ b2 grep -n -E '\.done|capped|finished' of it, cut
+    -c1-200, head -24
+ b3 grep -n -E 'length|\.py|txt' /tmp/stpush.sh, cut
+    -c1-200, head -12 (whether a probe's long lines can
+    be pushed as they are)
+ FORECAST
+ d1 one line near 380 passes a done piece over ("if
+    (piece.done) continue"), before its places are
+    read.
+ d2 the row is written in one place alone (line 398).
+ d3 my helper checks the 80 columns on names ending
+    .txt alone, and adds .txt to names ending .py.
