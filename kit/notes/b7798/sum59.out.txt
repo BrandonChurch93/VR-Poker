@@ -1,0 +1,23 @@
+ante | ante | 1187 
+ante | puff his cigar | 1  CROSS
+ante | top up | 12  CROSS
+bet | push a bet | 907 
+bet | top up | 17  CROSS
+call | call | 1904 
+call | match the keys | 140  CROSS
+call | top up | 66  CROSS
+deal | deal | 8200 
+deal | deal the draw | 2669  CROSS
+deal | dealer draws | 903  CROSS
+deal | puff his cigar | 6  CROSS
+discard | ask for cards | 1799 
+discard | dealer draws | 903  CROSS
+fold | fold | 2010 
+fold | idle | 5  CROSS
+gather | gather the cards | 11778 
+pot | pull in the pot | 7199 
+raise | raise | 1197 
+raise | top up | 52  CROSS
+take_back | take stacks back | 6 
+top_up | top up | 1113 
+42074 rows; 4774 cross; 22 pairs
