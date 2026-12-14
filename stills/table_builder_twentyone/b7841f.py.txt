@@ -1,0 +1,82 @@
+# B7841 5, entry 1: by sum on my own prints, no start. The pair stack.Donnie.0 / stack.Sal.9 of the pot at 52,447 ON THE
+# JOINED TOP 07307998 (seed 2), from the prints of B7715: the wide print (every piece within 75 mm flat of -398.86, 29.82
+# mm on ticks 52,440 to 52,520, the world's own rows, written whether or not my probe has closed the piece) and the ticks
+# print. A: each of the two in the wide print, runs of equal lines. B: tick by tick where both have a wide row: flat mm,
+# height apart mm, the turn of each about the up axis from q (2*atan2(y,w), degrees), the plan two boxes of 134 by 63 mm
+# share so (the 134 mm side along x at no turn: my assumption). C: on five ticks every wide row within 20 mm flat of
+# Sal.9's last place, by height. D: the pair's rows in the top's ticks print against OLD's (columns 1 to 7). Print only.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+WIDE=P+'b7715.potcast.07307998.s2.wide.txt'; TJ=P+'b7715.potcast.07307998.s2.ticks.txt'; TO=P+'b7640.potcast.cea4e0a2.s2.ticks.txt'
+A='stack.Donnie.0'; B='stack.Sal.9'; POT='52447'
+def rect(cx,cz,yaw,L=134.0,W=63.0):
+    c=math.cos(yaw); s=math.sin(yaw)
+    return [(cx+ux*c+uz*s, cz-ux*s+uz*c) for ux,uz in ((L/2,W/2),(-L/2,W/2),(-L/2,-W/2),(L/2,-W/2))]
+def area(p):
+    return abs(sum(p[i][0]*p[(i+1)%len(p)][1]-p[(i+1)%len(p)][0]*p[i][1] for i in range(len(p))))/2 if len(p)>2 else 0.0
+def clip(subj,cl):
+    def side(p,a,b): return (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
+    if side(cl[2],cl[0],cl[1])<0: cl=cl[::-1]
+    out=subj
+    for i in range(len(cl)):
+        a=cl[i]; b=cl[(i+1)%len(cl)]; inp=out; out=[]
+        if not inp: break
+        for j in range(len(inp)):
+            p=inp[j]; q=inp[(j+1)%len(inp)]; sp=side(p,a,b); sq=side(q,a,b)
+            if sp>=0: out.append(p)
+            if (sp>=0)!=(sq>=0):
+                t=sp/(sp-sq); out.append((p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])))
+    return out
+def xyz(s): return [float(v) for v in s.split(',')]
+def turn(q):
+    v=xyz(q); return math.degrees(2*math.atan2(v[1],v[3]))
+def runs(pairs):
+    run=None; first=None; prev=None
+    for t,s in pairs:
+        if s!=run:
+            if run is not None: print('      %d to %d: %s'%(first,prev,run))
+            run=s; first=t
+        prev=t
+    if run is not None: print('      %d to %d: %s'%(first,prev,run))
+w=defaultdict(dict); allw=defaultdict(list); head=None
+for l in open(WIDE):
+    c=l.rstrip('\n').split('\t')
+    if head is None and c[0]=='tick': head=c; continue
+    if not c[0].isdigit(): continue
+    allw[int(c[0])].append(c)
+    if c[2] in (A,B): w[c[2]][int(c[0])]=c
+print('THE WIDE PRINT ON 07307998 (B7715): columns: '+' | '.join(head))
+print('A. each of the two, runs of equal lines')
+for i in (A,B):
+    r=w[i]; print('   %s: %d rows, ticks %d to %d, ticks with no row between: %d'%(i,len(r),min(r),max(r),max(r)-min(r)+1-len(r)))
+    runs([(t,'world %s | %s | %s | heldBy %s | way %s | owner %s | spot %s | pile %s | mv %s | q %s | top under %s'%(r[t][4],r[t][5],r[t][6],r[t][7],r[t][8],r[t][9],r[t][10],r[t][11],r[t][12],r[t][17],r[t][19])) for t in sorted(r)])
+print('B. tick by tick, rows of BOTH in the wide print (nothing carried)')
+both=[t for t in sorted(w[A]) if t in w[B]]
+def line(t):
+    pa=xyz(w[A][t][4]); pb=xyz(w[B][t][4]); ya=turn(w[A][t][17]); yb=turn(w[B][t][17])
+    sh=area(clip(rect(pa[0],pa[2],math.radians(ya)),rect(pb[0],pb[2],math.radians(yb))))
+    return 'flat %.2f, Sal.9 less Donnie.0 in height %.2f, turns %.2f and %.2f deg, plan shared %.0f mm2 of 8442'%(math.hypot(pa[0]-pb[0],pa[2]-pb[2]),pb[1]-pa[1],ya,yb,sh)
+print('   ticks with a row of both: %d, %s to %s'%(len(both),both[0] if both else '-',both[-1] if both else '-'))
+runs([(t,line(t)) for t in both])
+n_in=[t for t in both if abs(xyz(w[B][t][4])[1]-xyz(w[A][t][4])[1])<5.995 and math.hypot(xyz(w[A][t][4])[0]-xyz(w[B][t][4])[0],xyz(w[A][t][4])[2]-xyz(w[B][t][4])[2])<63]
+print('   ticks on which they are under 5.995 mm apart in height and under 63 mm apart flat: %d%s'%(len(n_in),(', %d to %d'%(n_in[0],n_in[-1]) if n_in else '')))
+print('C. every wide row within 20 mm flat of -398.86, 29.82 mm, by height')
+for t in (52500,52502,52503,52504,52520):
+    near=[c for c in allw[t] if math.hypot(xyz(c[4])[0]+398.86,xyz(c[4])[2]-29.82)<20]
+    print('   tick %d: %d rows'%(t,len(near)))
+    for c in sorted(near,key=lambda c:xyz(c[4])[1])[:14]: print('      %s | world %s | %s | %s | way %s | owner %s | spot %s | pile %s | top under %s'%(c[2],c[4],c[5],c[6],c[8],c[9],c[10],c[11],c[19]))
+print('D. the pair in the ticks prints, pot at 52,447: the top (07307998, B7715) against OLD (cea4e0a2, B7640), columns 1 to 7')
+def pair(F):
+    rows=defaultdict(dict); cur=False
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=(' pot at '+POT+' ') in c[0]; continue
+        if cur and c[0].isdigit() and c[1] in (A,B): rows[c[1]][int(c[0])]=c
+    return rows
+rj=pair(TJ); ro=pair(TO)
+for i in (A,B):
+    tj=set(rj[i]); to=set(ro[i]); same=sum(1 for t in tj&to if rj[i][t][:7]==ro[i][t][:7]); dif=sorted(t for t in tj&to if rj[i][t][:7]!=ro[i][t][:7])
+    print('   %s: rows on the top %d (%s to %s), on OLD %d (%s to %s); ticks in both %d: same %d, differing %d%s'%(i,len(tj),min(tj) if tj else '-',max(tj) if tj else '-',len(to),min(to),max(to),len(tj&to),same,len(dif),(' (first %d, last %d)'%(dif[0],dif[-1]) if dif else '')))
+    if tj:
+        runs([(t,'drawn %s | world %s | %s | where %s'%(rj[i][t][4],rj[i][t][3],rj[i][t][6],rj[i][t][10])) for t in sorted(tj) if t>=max(tj)-20])

@@ -124,3 +124,49 @@ ROUND 3, NAMED BEFORE IT IS MADE (my own prints)
     after 52,500.
  y4 at least three of my papers name the pot at 52,447;
     the summary I work from kept none of what they found.
+
+ROUND 3 MADE 1:31:20 PM MT. Written 1:32:27 PM MT.
+FALLEN, written before anything further:
+ y1 FELL in part: five of the six are one file by sum
+    (b7660, b7670, b7679, b7697, b7715: 465f9ca5970b04e4);
+    b7693's differs (c4fd19b5c6abdc80). OLD's differs
+    from both (7c0314aab8c89efe; 14,206 lines).
+ STOOD: y2 (ZZ_WIDE=52440,52520,-0.39886,0.02982,0.075:
+ ticks 52,440 to 52,520 about a place, 75 mm), y4 (the
+ first 40 lines of s11 name 20 papers, b7454 to b7830).
+ y3: the wide file has 2,322 lines, 20 columns, ticks
+ 52,440 to 52,520, 45 rows naming stack.Donnie.0, the
+ first at line 860 and the last at line 2,289; that
+ they pass tick 52,500 is told by the tool below.
+ Its columns: tick, list, id, kind, world mm, where,
+ sleep, heldBy, way, owner, spot, pile, mvKind, mvFirst,
+ takeSince, homeN, goN, q, height whole m, top under mm.
+
+A TOOL, /tmp/b7841f.py (pushed beside this as
+b7841f.py.txt), parsed, not yet run. THE RULE: the pair
+ON THE JOINED TOP, from B7715's wide print (the world's
+own rows of every piece within 75 mm of the place, ticks
+52,440 to 52,520, whether my probe has closed the piece
+or not) and its ticks print. A: each of the two, runs of
+equal lines. B: tick by tick with a row of BOTH, nothing
+carried: flat mm, height apart, the turn of each from q,
+the plan two boxes of 134 by 63 mm share so. C: on ticks
+52,500, 52,502, 52,503, 52,504, 52,520 every row within
+20 mm flat of -398.86, 29.82 mm, by height, at most 14.
+D: the pair's rows in the top's ticks print against
+OLD's, columns 1 to 7. Run as: python3 /tmp/b7841f.py >
+/home/user/prints/b7841f.raw.txt; one run.
+ FORECAST
+ z1 stack.Donnie.0 has a wide row on every tick from
+    52,476 to 52,520 (45 rows, none missing).
+ z2 after tick 52,500 stack.Donnie.0 LEAVES 839.00: on
+    52,504 to 52,520 it is not at -397.32, 839.00, 23.53
+    (the second reading of 6796bb61 part d).
+ z3 on no tick with a wide row of both are the two under
+    5.995 mm apart in height and under 63 mm apart flat.
+ z4 the turns from q are 91.17 and 88.48 degrees at the
+    end (OLD's yaw column is in degrees).
+ z5 in the ticks print of the top the pair's last rows
+    are the same as OLD's: Donnie.0 to 52,500 at 839.00,
+    Sal.9 to 52,512 at 839.00, down on 52,503 to 52,504;
+    0 rows differ in columns 1 to 7.
