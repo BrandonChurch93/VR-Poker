@@ -1,0 +1,23 @@
+B7841 (4): TWO THINGS TO ADD TO (4)(iii), BY FILE OR BY
+PRINT, NO START. THE READS, named before each. The table's
+second builder. Named 1:26:47 PM MT, Monday December 14.
+(i) is read already, by git (cb20a497, round 2 of
+b7841.2.reads.txt): none of OLD, N, S_N is the table at
+07307998. (ii) asks the two pieces' sizes against 6.48 mm
+flat and 0 mm in height, and from which count on.
+
+ROUND 1, named before it is made:
+ a. my own tool /tmp/b7474_read.py: wc -l; its lines
+    holding "63" or "0.006" or "6 mm", with line numbers,
+    cut at 170 columns, 20 lines at most (where my measure
+    of 63 mm flat and 6 mm in height came from).
+ b. git grep -n at 07307998, in src/scenes/table, config
+    and parts (pathspec ':!*KEY*'), for lines holding
+    "0.063" or "0.0315" or "0.006" or "chipH" or "stackH":
+    the NAME AND LINE NUMBER ALONE, 40 at most, and the
+    count.
+ FORECAST
+ t1 my tool's lines say what 63 mm and 6 mm are (a
+    stack's width and a height of one layer) and name a
+    file of the table's or of config they are taken from.
+ t2 b gives 3 to 25 places, some in a file under config.
