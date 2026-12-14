@@ -20480,3 +20480,46 @@ inside all four ranges. F213, F214 stood; F215, F217 fell;
 F216 stood by a rule I do not stand on; F218, F219, F220 fell
 in part. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7827 5 (iii): his right side from kept stills alone, written 12:44 PM MT Dec 14: item 379
+Item 379 (B7827 5 (iii)): HIS RIGHT SIDE CANNOT BE READ FROM
+THE SEAT'S STILLS; THE PAINT IS NOT ALIKE BOTH SIDES; BY A
+MODEL HIS RIGHT FALLS ON PART ONE ON ALL FOUR; A START, FOR
+WHAT AND FROM WHERE. By sum on my own files; no start, no line
+typed, nothing painted, no copy opened, no setting chosen.
+Reads, rule, forecasts F221 to F225 and b7827.right.py at
+5ec9294a5 before the sum; the second sum's part, F226, F227
+and b7827.right2.py at 58b34ff9c before it; paper B7827_5_3_1_
+HIS_RIGHT_CANNOT_BE_READ_FROM_THE_SEATS_STILLS_THE_PAINT_IS_NO
+T_ALIKE_BOTH_SIDES_AND_BY_A_MODEL_HIS_RIGHT_FALLS_ON_PART_ONE.
+md with b7827_right.reads.json and b7827_right2.reads.json at
+73f3554f2.
+MISSES, first: F226 and F227 not blind; the right's places are
+mirrors of the left box's seen places, and whether his right's
+blotch lies there is NOT KNOWN; the second sum is a model, his
+right's paint under his LEFT's light, the light on his right
+NOT READ; b7809.make.py painted the jaw on his left only,
+shown in numbers and not mended; B7764's first repaint was not
+alike both sides (red times 0.858 left, 0.891 right), not said
+before.
+FOUND: on still A 1,708 of the head's 19,720 px lie on his
+right; the cheek box's mirror is 0 px on all four pictures,
+the jaw's 28 to 51, the under's 15 to 31: the measure cannot
+be read there from what is kept, and every kept still is from
+the seat. The paint as it stood is not alike: his left cheek
+box 8.45 in 100 redder and 3.3 darker than its mirror. At the
+least setting the cheek is painted alike both sides and the
+jaw on his left alone, so part one of the paint alone is 1.431
+left and 1.166 right. By the model (drawn px before tone times
+right paint over left paint, toned again; check at factor 1
+exact) his right reads part one 1.0505, 0.9998, 0.9928, 1.0541
+(film rest, film laugh, rough laugh, rough rest): under the
+floor on all four by 0.019 to 0.035. A start is NOT YET wanted
+by my say: no setting holds on his left as drawn to be tried
+on his right. For what it would be: the three parts on his
+right under his own light, and the eye's look at a lopsided
+jaw. From where: the seat's mirror at -0.063, 1.2, -0.868 by
+sum; the tool takes place, aim and field at the command line.
+F221, F222 stood; F223 in part; F224, F225 fell; F226 stood;
+F227 fell on part two. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

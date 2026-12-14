@@ -9543,3 +9543,7 @@ approved pictures read-only with the 15 OK check; no mail to another
 builder unless ruled.
 
 How I take it: no answer is sent. The mail of 12:37 PM on 5 (ii) went before it came. From now: one roll-up at about :25 and :55 (the first about 12:55 PM), one line a paper; at once only for its 2 (a) to (f). B7827 stands in all else; its "one mail a paper" is replaced by the roll-up.
+
+## B7827 5 (iii) answered on paper (his right from kept stills alone; the paint each side; a model; a start, for what and from where), 12:44 PM MT Dec 14 (B7827; item 379)
+
+Paper B7827_5_3_1 at 73f3554f2 (forecasts and tools 5ec9294a5, 58b34ff9c; sums b7827_right.reads.json 6f31fbd6, b7827_right2.reads.json 6ae979cb). The cheek box's mirror is 0 px on every kept still; all 62 kept records are the seat's camera. Paint as it stood: left cheek 8.45 in 100 redder than its mirror. Least setting: jaw painted on his left alone; part one of the paint alone 1.431 left, 1.166 right; by a model under his left's light his right reads part one 1.0505, 0.9998, 0.9928, 1.0541, under the floor on all four. A start NOT YET wanted by my say; if ruled: the seat's mirror stands at -0.063, 1.2, -0.868 (aim as before), the tool takes place, aim, field at the command line; what stands between is NOT KNOWN; a mirrored still needs its own fit. OWED on paper: a make that paints the jaw paints both or says why not.
