@@ -42,3 +42,9 @@ Standing: nothing named/offered/laid/joined; no bar MET; no test of record chang
 - Memory (RECKONED from B7950 film peak ~2,860 MB): ~2,800-3,000 MB peak RAM (MemAvailable stays ~3,800-4,100 MB on this sandbox).
 - Disk (RECKONED): ~2-3 MB peak temp in os.tmpdir()/b2230-film-record-* (l.70, removed in finally at l.283); net persistent 0 MB (overwrites 3,566 B JSON).
 - Every file written: (1) temp <tmpdir>/b2230-film-record-*/seat_film.png (l.246,248) & seat_film_cuff_mask.png (l.247,249), both deleted at l.283; (2) persistent pipeline/look/film-lab-record.json (l.15,277).
+
+## B7965 Item 5(ii): What still stands between afe4d92eb1 and kit/07-QUALITY-BAR.md:28,33 (build and tests pass)
+- 1. Record hash mismatch (MEASURED, B7958/B7959/B7965 Row 2): tests/world.sal.bodymask.test.ts:90 and tests/world.hand.skin.seat.test.ts:24 fail until pipeline/look/film-lab-record.json is rebuilt via node tools/record-film-lab.mjs (NOT GRANTED).
+- 2. Unmeasured live browser rows (UNMEASURED, 0/3): tests/world.sal.bodymask.test.ts LAB_ROW (handLShift/handRShift <= 1.0 Lab, tie/shirt/vest <= 6.0 Lab) and GRADE_ROW (collar/tie/vest/jacket <= 1.0 Lab) have not yet run with references/approved present in the build root.
+- 3. Unrun suite & build: npm run build (dist/ check; vite build inside frozenSite passed on B7965 in ~2.4 s), tests/world.body.skin.test.ts, tests/world.hand.skin.seat.test.ts, tests/world.sal.bodymask.whole.test.ts, and full kit/05-ARCHITECTURE.md Tests have not been run on afe4d92eb1.
+- 4. Staging prerequisite for any future /dev/shm test run: references/approved/ (~105 MB copy, never symlinked) must be present so vite.config.ts:7 and src/core/validate.ts:167 pass startup validation.
