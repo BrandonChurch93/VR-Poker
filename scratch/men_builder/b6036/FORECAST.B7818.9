@@ -1,0 +1,12 @@
+FORECAST.B7818.9 (men_builder, 11:41 AM MT, Dec 14): a widening of FORECAST.B7818.8 for (ii-b), pushed before its reads. MISS: the first rg's 90 lines were all but spent on src/game/referee.ts (a file I had not forecast by name) and src/game/numbers.ts and game.ts were cut off.
+SO FAR, BY FILE (src/game/referee.ts): 240 "a man is never all in"; 148-154 a man's ante is game.anteStacks; 177 a man puts game.keysMatchStacks against the keys; 254 a call costs toCall = the round's level less what he has in (223); 260 a bet is the round's bet; 268 a raise costs the call and one bet; only the player may pay less, with his last stacks (238, 254, 260, 268); 294-303 stacks over the all-in player's amount go back to a seat.
+WIDENED READS, at most 170 lines, cut at 230 letters:
+- src/game/numbers.ts, the whole file to 80 lines.
+- rg -l in config for anteStacks, stackValue, keysMatch, menTopUp, then that file's lines with ante, bet, raise, keys, topUp, stack: 25 lines at most.
+- rg -n in src/game/game.ts for: betStacks, r.bet, bet:, raisesLeft, maxRaises, keysMatchStacks, anteStacks, toCall, level, bet_returned, returned; 45 lines at most.
+- rg -n in src/scenes/table/onmove.ts, handsteps.ts, index.ts and src/scenes/men/reach.ts for: e.stacks, .stacks, howMany, count; 30 lines at most.
+- the python sum on my own print, as named in .8.
+FORECAST
+- F5b. Two sizes of bet (before and after the draw) or one; a cap on raises in a round. With them a man's push is the ante, a call of (level less his own), a bet, a call and a bet, or the keys' match.
+- F6b. F4b's half stands: a man is never all in, so a man's five can come only (1) if game.keysMatchStacks or a size in the config is 5, or (2) as a call of a level the PLAYER made odd with his last stacks, or (3) by a sum of bets that gives 5, which whole even bets cannot. I forecast (1) no and (2) yes: POSSIBLE only with a player at the table who goes all in short; never in a night with no player's short raise, which is why 332 pushes had none.
+- F7b. In my print the 4 pushes of 3 are a man's call after the made-up player's short pay, or the keys. UNKNOWN until summed.
