@@ -209,3 +209,28 @@ ROUND 8, named before it is made:
      71,632 and 102,170 (their largest moves stand on
      other ticks than the titles').
  e18 MEN gives Vince first, then Donnie.
+
+ROUND 8 MADE 12:55:36 PM MT, as named. Written 12:56:27 PM MT.
+ e17 STOOD: the nights end at ticks 71,492 (seed 2),
+     122,309 (seed 1987), 101,814 (seed 3); the file's
+     remark (lines 331 to 335) gives 71,632, 122,309,
+     102,170. e18 STOOD: tests/men.reach.helpers.ts line
+     19, MEN = Vince, Donnie. Nothing fell.
+Heartbeat f2c668bd on a8443d2d made 12:55:47 PM MT.
+
+ROUND 9, named before it is made:
+ a. ls /home/user/prints, names holding "headdrawn", names
+    with KEY left out (grep -v -i KEY), names alone with
+    wc -l of each.
+ b. in each of them other than the print of round 6: by
+    grep -n -o the pieces "MEASURED night.first seed <n>",
+    "at tick <n>, <s> s" and "its largest move in a tick
+    <x> mm (tick <t>), the drawn head's <y> mm (tick <u>)";
+    20 lines at most a file.
+ FORECAST
+ e19 1 to 3 other prints (those of 883 s, 931 s and the
+     cut at 900 s, on other trees of mine).
+ e20 in each that reached them, seed 2's night ends at
+     71,492 and seed 3's at 101,814 and Vince's numbers
+     are those of round 6: so the difference from the
+     file's titles is not of 1679c4e3's one commit.
