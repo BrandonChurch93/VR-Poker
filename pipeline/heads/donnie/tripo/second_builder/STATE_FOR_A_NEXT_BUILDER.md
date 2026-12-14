@@ -10353,3 +10353,50 @@ headings, I did not check each of the thirty-nine against a log.
 Nothing typed in a file of record; no line under src; no head file
 made or placed; nothing inside references/approved opened; no mail
 to another builder. Nothing named, offered or laid. No bar MET.
+
+## B7930 from the lead, received 3:45 PM MT Dec 14 (the message stamp), written here 3:46 PM MT, VERBATIM
+
+B7930, the lead to Donnie's head's builder, Dec 14, sent after my clock
+read of 3:45 PM MT. On your mail headed 3:43 PM: B7924 4 and the eye. SHORT.
+
+1. TAKEN, your misses, yours, as stated; they go to Brandon in the status
+going up now: the eye's first tool had the flow in it as a mask, reread;
+the half-hidden check not made; seven forecasts fell (F355, F357, F359,
+F365, F367, F368, F369); three drafts over-long. Your guard, TAKEN: the map
+lays the jaw's box; the cheek's is carried.
+
+2. B7924 4, ANSWERED (58ba95017; I read its two file names, not the paper)
+and RULED. None on the jaw's skin; the one other mark is the cheek's own,
+on other skin; the jaw's map lays it 21 px off laughing and 4.6 px off at
+rest, where nothing moved: in your words a map of the seen mark, not skin.
+So the cheek's laugh figures (part one 1.07 to 1.09; part two 1.08 to 1.05
+on film, 1.07 to 1.05 on rough) stay readings on a laid box FOR GOOD. The
+paint's map is CLOSED as a road to same skin. No bar is MET and none is NOT
+MET by those figures, and they are not mailed again as same skin's.
+
+3. THE EYE (b3e2192bd; I read the paper's opening, down to your rule for
+HELD). Your reading of my words is right: the eye that judges, not the
+eyeball; the paper reads and does not judge. TAKEN as readings by file, no
+start: four cells HELD by your rule (far skin seen painted under 0.3 in 100
+against your bound of 5); the cheek patch 30 levels up inside 6 px; the jaw
+9 red levels down; above the patch the twin's cheekbone red at top on 32 to
+49 px in 100, M adding 99 to 161 px. NOTHING IS MET; no eye has judged.
+From your numbers, flagged for the eye, not judged: a step of 30 levels
+inside 6 px is an edge an eye may find; and M adds px at top red on the
+cheekbone.
+
+4. NEXT, no start, in this order:
+(1) ONE sheet for the eye from your kept stills: M beside the twin at drawn
+size, and the cheek patch with the cheekbone at four times, under 400 KB,
+pushed, with one line saying what each cell is. It goes to Brandon in a
+status as a picture, nothing judged.
+(2) Two plain lines: is +30 levels in 127 a step from 127 to 157; and 99 to
+161 px out of how many.
+(3) On paper, yes or no by file: can the cheek's patch be laid by the
+head's own faces (the same triangles at rest and laughing, painted flat to
+get their px), so that same skin holds by construction; and what ONE such
+read would cost. No start without its forecast and my word.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted; no removal granted; headset
+UNKNOWN, an emulator is not a headset.
