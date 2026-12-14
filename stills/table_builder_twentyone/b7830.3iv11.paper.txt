@@ -1,0 +1,96 @@
+B7824 (3)(iv) / B7830 (4), THE ELEVENTH OF MY ORDER: THE
+WHOLE PILE ABOUT EACH OF THE TWO MOVES AT REST
+On paper, by sum on my own kept print, seed 2 alone. No
+start for it; nothing typed in the game's files. The
+table's second builder, written 12:47:58 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET.
+
+MY MISSES (3)
+ 1. A MISS ON NUMBERS ALREADY MAILED (mailed at once at
+    12:47 PM under B7834 2c). The one pair at rest at one
+    height, stack.Donnie.0 and stack.Sal.9 of 52,447
+    (9f5d3b95, 18393b95, dcf885fd, 0be61a70), stands on a
+    CARRIED row: stack.Donnie.0's last printed row is tick
+    52,500; stack.Sal.9 comes down on 52,503 and 52,504. My
+    tools carry a piece's last row forward. Read the count
+    so: pairs at rest at one height on rows printed for
+    both pieces: UNKNOWN, 0 or 1.
+ 2. 19fa9ca8 part 3c says the world lets stack.Sal.9 down
+    to "the height of stack.Donnie.0" and that the pair of
+    18393b95 "comes about at rest in the world". The first
+    is true of stack.Donnie.0's LAST ROW (839.00 on tick
+    52,500); the second is withdrawn with miss 1.
+ 3. Forecasts w2 and w3 FELL (below); written and pushed
+    (70b9cec7) before this paper.
+
+GUARD: nothing in B7834 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824w.py > b7824w.raw.txt, EXIT 0, 1 s, 15 lines;
+ rule and forecast pushed first (711cac8c). N = 5a950737
+ (B7599's print). A pile here: the pot's pieces within 63
+ mm flat of the anchor by last drawn place.
+
+1. THE PILE OF stack.Donnie.18, THE POT AT 62,095 (7 of 12)
+ piece        flat mm  end tick  last row  last height
+ Donnie.38    7.79     62,112    62,133    791.00
+ You.2        0.31     62,115    62,136    797.00
+ You.5        1.41     62,115    62,139    803.00
+ Donnie.20    7.46     62,121    62,142    809.00
+ Vince.7      7.35     62,126    62,148    815.00
+ Donnie.18    0.00     62,135    62,165    827.00
+ Vince.4      3.03     62,144    62,166    833.00
+ By last rows no piece of the pile stands at 821.00: the
+ heights go 815.00, then 827.00. On ticks 62,155 to 62,158
+ only stack.Donnie.18 and stack.Vince.4 have rows; the
+ five under them have none after 62,148.
+
+2. THE PILE OF stack.Sal.9, THE POT AT 52,447 (6 of 11)
+ piece        flat mm  end tick  last row  last height
+ Vince.5      6.51     52,465    52,488    821.00
+ Donnie.18    6.89     52,472    52,491    827.00
+ You.13       3.49     52,475    52,497    833.00
+ Donnie.0     6.48     52,478    52,500    839.00
+ Sal.9        0.00     52,484    52,512    839.00
+ Sal.13       4.83     52,489    52,514    851.00
+ By last rows 839.00 stands twice and 845.00 not at all. On
+ ticks 52,501 to 52,506 only stack.Sal.9 and stack.Sal.13
+ have rows: 845.00 and 851.00 on 52,501; 845.00 and 857.00
+ on 52,502; 839.00 and 851.00 on 52,506.
+
+3. WHAT IT SAYS, by sum
+ a. A piece's rows end 21 to 30 ticks after its end tick
+    (the 13 lines above), while the pot's print goes on. So
+    on the ticks of both moves at rest the pieces under the
+    mover are not printed, and a height I gave for them
+    there was their last row's.
+ b. Both moves leave, by last rows, a pile that does not
+    stand in steps of 6: one with 12 mm between 815.00 and
+    827.00, one with two pieces at 839.00 and 12 mm up to
+    851.00. Either the unprinted pieces moved in the world
+    on those ticks, or the world's pile is so. Which:
+    UNKNOWN from this print.
+ c. What ends a piece's rows in my print (my own probe's
+    rule): not read here; UNKNOWN in this paper.
+
+THE LEAST CHANGE, by sum: none.
+
+THE FORECAST, LINE BY LINE (711cac8c)
+ w1 4 to 9 pieces a pile: STOOD (7; 6).
+ w2 another piece of stack.Donnie.18's pile changes on
+    62,156 or 62,157: FELL (none has a row there).
+ w3 a piece at 845.00 on 52,506: FELL (none); none at
+    851.00 on 52,502: STOOD.
+ w4 839.00 twice in one pile and no other height twice in
+    either: STOOD.
+ w5 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on a print of MY SCRATCH TREE, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:47:58 PM MT: available column 7175 MB; / 7666 MB;
+ the pgrep line 0; the tree 7a5b884d on
+ twentyone/local-fan-fourth, changes 0, zz 0.
