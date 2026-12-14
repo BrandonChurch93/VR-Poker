@@ -3089,3 +3089,19 @@ rest, 0.85 to 0.90 on the laughs. The jaw's red, laid 0.856, draws 0.88 and
 0.93 to 0.94; its green and blue RISE 0.022 to 0.040. Which line does it is
 NOT KNOWN. No setting summed with plain factors is HELD. No bar MET. By
 pgrep nothing runs. The head's light block follows.
+
+## Mail on B7834 2 (c) (the 1:00 PM mail set a before-tone number beside an after-tone one), words committed before sending, 1:09 PM MT Dec 14
+
+(148 words by wc -w)
+
+B7834 2 (c), a miss that changes a number mailed, 1:09 PM MT, root 1932 MB
+free. MISS: my 1:00 PM mail set unlike numbers side by side. Its 2.9 to 3.1
+in 100 is the jaw box's lightness BEFORE tone; my 12:06 PM half in 100 is
+in LEVELS, after tone. Like for like, in levels: drawn jaw over its paint
+1.2 in 100 at rest, 1.7 on the laughs; the lip knee by file gives 0.6 at
+rest: HALF. Cheek in levels: 0.8 under at rest, 1.2 to 1.3 on laughs. Paper
+0de1731ac, B7827_5_5_3_1. FOUND: my sums turn a tone back by my own model,
+not yet checked against the page's; the cheek's gap is neither grade, knee
+nor crown cap (off for Donnie); the felt lamp's shadow gate is left, NOT
+SUMMED. B7842 written 7b9b29e74; its 3 follows. No bar MET. By pgrep
+nothing runs.
