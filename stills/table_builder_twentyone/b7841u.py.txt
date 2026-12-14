@@ -1,0 +1,75 @@
+# B7841 5, entry 4: /tmp/b7824k.py as it was, with the joined top's own print (B7715) put first in FILES. Nothing
+# else is changed. BESIDE EVERY NUMBER: my probe gives a piece no further row after 8 still counts; the top's print
+# asks besides that the drawn be within 1 mm of the world's place.
+# B7824 3 (iv): by sum on my own two prints, no start. For the two newest FOUND of paper 9f5d3b95: (1) the pair at
+# rest in one another, (2) the pairs of two pieces both on their way: do they stand in the WORLD's places (column
+# "world mm") or in the DRAWN places alone (column "drawn mm")? The way of a piece is taken from the drawn places as
+# before (first move to the tick before it is first drawn at its end place flat). Nothing is written but the print.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+FILES=(('TOP CUT BY THE EARLIER RULE',P+'b7841s.top.rule1.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+E=0.005
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for label,F in FILES:
+    pots={}; order=[]; cur=None; noworld=0
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        d=v3(c[4]); w=v3(c[3])
+        if d is None: continue
+        if w is None: noworld+=1
+        cur[c[1]][int(c[0])]=(d,w,c[6],c[10] if len(c)>10 else '-',c[11] if len(c)>11 else '-')
+    T=defaultdict(int); restw=defaultdict(list); lines=[]; mosttick=0
+    for name in order:
+        rows=pots[name]; ids=sorted(rows); info={}; pn=name.split(' pot at ')[1]
+        for i in ids:
+            r=rows[i]; ts=sorted(r); fin=r[ts[-1]][0]; p0=r[ts[0]][0]
+            Ld=next(t for t in ts if abs(r[t][0][0]-fin[0])<E and abs(r[t][0][2]-fin[2])<E)
+            off=next((t for t in ts if math.dist(r[t][0],p0)>E),None)
+            info[i]=dict(Ld=Ld,off=off,ts=ts,last=r[ts[-1]])
+            T['pieces']+=1
+            lw=r[ts[-1]][1]
+            if lw is None: T['lastnoworld']+=1
+            elif math.dist(lw,fin)>E: T['lastdiffer']+=1
+        for a in ids:
+            for b in ids:
+                if a<b:
+                    la=info[a]['last']; lb=info[b]['last']
+                    if la[1] is None or lb[1] is None: continue
+                    if abs(la[1][1]-lb[1][1])<6-E:
+                        d=math.hypot(la[1][0]-lb[1][0],la[1][2]-lb[1][2]); k='under 25' if d<25 else ('25 to under 63' if d<63 else '63 or more'); restw[k].append(d)
+                        if d<63: lines.append('      IN THE WORLD at the last tick: %s | %s and %s | flat %.2f mm | heights %.2f and %.2f | drawn heights %.2f and %.2f'%(pn,a,b,d,la[1][1],lb[1][1],la[0][1],lb[0][1]))
+        dd=set(); ww=set(); both=set(); held=set(); near=set(); table=set(); ticks=set(); wn=0
+        for a in ids:
+            A=info[a]
+            if A['off'] is None: continue
+            for b in ids:
+                if b<=a or info[b]['off'] is None: continue
+                for t in range(max(A['off'],info[b]['off']),min(A['Ld'],info[b]['Ld'])):
+                    ra=rows[a].get(t); rb=rows[b].get(t)
+                    if ra is None or rb is None: continue
+                    fd=math.hypot(ra[0][0]-rb[0][0],ra[0][2]-rb[0][2])
+                    inD=fd<63 and abs(ra[0][1]-rb[0][1])<6-E
+                    inW=False
+                    if ra[1] is not None and rb[1] is not None:
+                        inW=math.hypot(ra[1][0]-rb[1][0],ra[1][2]-rb[1][2])<63 and abs(ra[1][1]-rb[1][1])<6-E
+                    if inD:
+                        dd.add((a,b)); ticks.add(t)
+                        if fd<25: near.add((a,b))
+                        if ra[4]!='-' and ra[4]==rb[4]: held.add((a,b))
+                        if ra[3]=='table' and rb[3]=='table': table.add((a,b))
+                    if inW: ww.add((a,b))
+                    if inD and inW: both.add((a,b))
+        T['dd']+=len(dd); T['ww']+=len(ww); T['both']+=len(both); T['held']+=len(held); T['near']+=len(near); T['table']+=len(table); T['ticks']+=len(ticks)
+        lines.append('      %s: pairs both on their way: in the drawn places %d, in the world\'s places %d, in both on one tick %d'%(pn,len(dd),len(ww),len(both)))
+    print(label,'| pieces',T['pieces'],'| rows with no world place',noworld)
+    print('   AT THE LAST TICK: pieces whose drawn place is not the world\'s %d; with no world place %d'%(T['lastdiffer'],T['lastnoworld']))
+    print('   AT THE LAST TICK IN THE WORLD, pairs under 6 mm apart in height, by flat distance: '+'; '.join('%s: %d%s'%(k,len(restw[k]),(' (the least %.2f mm)'%min(restw[k])) if restw[k] else '') for k in ('under 25','25 to under 63','63 or more')))
+    print('   PAIRS OF TWO PIECES BOTH ON THEIR WAY (under 63 mm apart flat, under 6 mm apart in height): in the drawn places %d; in the world\'s places %d; in both on one tick %d'%(T['dd'],T['ww'],T['both']))
+    print('   of the %d in the drawn places: with both held by one holder on a counted tick %d; with both on the table (the column where) on a counted tick %d; with their middles under 25 mm apart flat on a counted tick %d; ticks with any, summed over the pots, %d'%(T['dd'],T['held'],T['table'],T['near'],T['ticks']))
+    for x in lines: print(x)

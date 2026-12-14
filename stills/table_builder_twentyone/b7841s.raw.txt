@@ -1,0 +1,13 @@
+TOP 07307998 (B7715) | THE CHECK, its own rule (the later) laid on its own rows: pots 12, pieces 200, rows 14302; the piece's own last row given back 200; closed earlier by the laying 0; never closed by the laying 0; no first ticks off in the sum print 0
+OLD cea4e0a2 | THE CHECK, its own rule (the earlier) laid on its own rows: pots 12, pieces 200, rows 14194; the piece's own last row given back 200; closed earlier by the laying 0; never closed by the laying 0; no first ticks off in the sum print 0
+N 5a950737 | THE CHECK, its own rule (the earlier) laid on its own rows: pots 12, pieces 200, rows 14253; the piece's own last row given back 200; closed earlier by the laying 0; never closed by the laying 0; no first ticks off in the sum print 0
+THE TOP UNDER THE EARLIER RULE: rows left 14194 (rows dropped 108); pieces cut before their own last row 3
+   ticks cut off a piece: the least 33, the middle 37, the most 38
+   stack.Sal.4 of 28736: closed on 28774 by the earlier rule, on 28812 by the later (38 ticks)
+   stack.Donnie.8 of 57687: closed on 57728 by the earlier rule, on 57765 by the later (37 ticks)
+   stack.Donnie.14 of 28736: closed on 28780 by the earlier rule, on 28813 by the later (33 ticks)
+   pieces closed by the earlier rule with the drawn 1 mm or more off the world's place: 3
+      stack.Donnie.8 of 57687 on 57728: 378.54 mm off
+      stack.Donnie.14 of 28736 on 28780: 350.31 mm off
+      stack.Sal.4 of 28736 on 28774: 309.42 mm off
+written /home/user/prints/b7841s.top.rule1.ticks.txt, 14207 lines, sha256 ab6343d6c5c2886086a619973546ed82045bada242e888a6d8a6844a556a79ee

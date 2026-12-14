@@ -143,3 +143,40 @@ run.
     stack.Donnie.8 of 57,687 are among them, each with
     the drawn over 300 mm off the world's place.
  m3 the rows dropped are under 300.
+
+THE TOOL RUN 2:03:46 PM MT: exit 0, 13 lines (raw
+ b7841s.raw.txt beside this). Written 2:04:14 PM MT.
+ Nothing fell.
+ m1 STOOD: the check gives back the own last row of 200
+    of 200 pieces on each of the three prints (the top
+    by the later rule, 14,302 rows; OLD and N by the
+    earlier, 14,194 and 14,253 rows).
+ m2 STOOD: 3 pieces cut: stack.Sal.4 of 28,736 (closed
+    on 28,774 against 28,812; 309.42 mm off), stack.
+    Donnie.14 of 28,736 (28,780 against 28,813; 350.31
+    mm), stack.Donnie.8 of 57,687 (57,728 against
+    57,765; 378.54 mm).
+ m3 STOOD: 108 rows dropped; 14,194 left.
+ The print so made: /home/user/prints/b7841s.top.rule1.
+ ticks.txt, 14,207 lines, sha256 ab6343d6c5c2886086a619
+ 973546ed82045bada242e888a6d8a6844a556a79ee; not pushed.
+
+THREE TOOLS, made by one exact replacement each (asked
+to match once) and parsed, not yet run: /tmp/b7841t.py
+from b7841j.py, /tmp/b7841v.py from b7841k.py, /tmp/
+b7841u.py from b7841m.py: the top's print replaced by
+the print just made, under the label "TOP CUT BY THE
+EARLIER RULE". Rules unchanged (3b9e85e3, 0fb284ba).
+Run as: python3 /tmp/b7841t.py > /home/user/prints/
+b7841t.raw.txt; the same for v and u; one run each.
+ FORECAST
+ q1 on the top's rows so cut: pairs both on their way
+    in the drawn places between 1,044 and 1,074; first
+    drawn at its end under 6 mm from one at its end
+    between 406 and 416; from under between 200 and
+    217; from over between 340 and 356.
+ q2 on carried rows alone: from under and from over
+    together between 1 and 10 (0 on the top as printed).
+ q3 so more than nine tenths of the top's larger counts
+    against OLD's (1,074 against 393; 416 against 3) is
+    the tree's and not the closing's.

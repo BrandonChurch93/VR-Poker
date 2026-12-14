@@ -1,0 +1,93 @@
+# B7841 5, entry 3: /tmp/b7836c.py as it was, with ONE survey added before the others: the joined top's own print
+# (b7715.potcast.07307998.s2.ticks.txt). Nothing else is changed. BESIDE EVERY NUMBER: my probe gives a piece no further
+# row after 8 still counts; the top's print asks besides that the drawn be within 1 mm of the world's place.
+# B7836 4 (iii), second sum: the NAMES behind /tmp/b7836b.py's counts, counted the same way (63 mm flat, rim 0.005 mm) on
+# OLD, N and S_N (N with rule R in memory): each pair from under or from over that stands on carried rows alone (pot, the
+# piece on its way, the piece at its end, ticks that count it, which of the two has no row there, how far past its last
+# row); and each pair that by last rows is under 6 mm apart in height and under 63 mm flat (last rows' ticks, heights,
+# flat distance; the same on the last tick at or after both end ticks that is printed for both). Print only.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+OLD=P+'b7640.potcast.cea4e0a2.s2.ticks.txt'; N=P+'b7599.p3.potcast.5a950737.s2.ticks.txt'
+E=0.005
+def load(F):
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        a=None
+        if len(c)>16 and c[6]=='path':
+            try: a=float(c[16])
+            except ValueError: a=None
+        cur[c[1]][int(c[0])]=[d,c[6],a]
+    return pots,order
+po,oo=load(OLD); A={}
+for name in oo:
+    for i in po[name]:
+        for t,r in po[name][i].items():
+            if r[2] is not None: A[(name,t,i)]=r[2]
+def ld(r):
+    ts=sorted(r); fin=r[ts[-1]][0]
+    return ts,next(t for t in ts if abs(r[t][0][0]-fin[0])<E and abs(r[t][0][2]-fin[2])<E)
+def layR(pots,order):
+    ch=0
+    for name in order:
+        for i in pots[name]:
+            r=pots[name][i]; ts,Ld=ld(r)
+            for t in ts:
+                if t<Ld or r[t][1]!='path': continue
+                a=A.get((name,t,i))
+                if a is None: continue
+                d=r[t][0]; dy=a-d[1]
+                if abs(dy)<E or abs(dy-6*round(dy/6))>=0.015: continue
+                r[t][0]=(d[0],a,d[2]); ch+=1
+    return ch
+def survey(label,pots,order):
+    print(label)
+    for name in order:
+        rows=pots[name]; ids=sorted(rows); info={}; pn=name.split(' pot at ')[1]
+        for i in ids:
+            r=rows[i]; ts,Ld=ld(r); p0=r[ts[0]][0]
+            off=next((t for t in ts if math.dist(r[t][0],p0)>E),None)
+            info[i]=dict(ts=ts,Ld=Ld,off=off,first=ts[0],last=ts[-1])
+        def at(i,t):
+            r=rows[i]; ts=info[i]['ts']; return r[t][0] if t in r else (r[ts[-1]][0] if t>ts[-1] else r[ts[0]][0])
+        G={}
+        for a in ids:
+            Aa=info[a]
+            if Aa['off'] is None: continue
+            for t in range(Aa['off'],Aa['Ld']):
+                pa=at(a,t)
+                for b in ids:
+                    if b==a or t<info[b]['Ld']: continue
+                    pb=at(b,t)
+                    if math.hypot(pa[0]-pb[0],pa[2]-pb[2])<63:
+                        dy=pa[1]-pb[1]; k=None
+                        if dy<0 and dy+6>E: k='under'
+                        elif dy>=0 and 6-dy>E: k='over'
+                        if k: G.setdefault((k,a,b),[]).append((t,t in rows[a],t in rows[b],dy))
+        for (k,a,b),v in sorted(G.items()):
+            if any(x[1] and x[2] for x in v): continue
+            na=sum(1 for x in v if not x[1]); nb=sum(1 for x in v if not x[2])
+            print('   CARRIED ALONE, from %s | pot %s | %s on its way (way %d to %d, rows %d to %d) | %s at its end (end tick %d, rows %d to %d) | ticks that count it %d (%d to %d): no row of the first on %d, of the second on %d; the second\'s last row %d to %d ticks before | height apart %.2f to %.2f mm'%(k,pn,a,info[a]['off'],info[a]['Ld']-1,info[a]['first'],info[a]['last'],b,info[b]['Ld'],info[b]['first'],info[b]['last'],len(v),v[0][0],v[-1][0],na,nb,v[0][0]-info[b]['last'],v[-1][0]-info[b]['last'],min(x[3] for x in v),max(x[3] for x in v)))
+        for a in ids:
+            for b in ids:
+                if a<b:
+                    ra=rows[a]; rb=rows[b]; fa=ra[info[a]['last']][0]; fb=rb[info[b]['last']][0]; d=math.hypot(fa[0]-fb[0],fa[2]-fb[2])
+                    if abs(fa[1]-fb[1])<6-E and d<63:
+                        lo=max(info[a]['Ld'],info[b]['Ld']); hi=min(info[a]['last'],info[b]['last'])
+                        s='none'
+                        if lo<=hi:
+                            qa=ra[hi][0]; qb=rb[hi][0]; s='tick %d: heights %.2f and %.2f, flat %.2f mm'%(hi,qa[1],qb[1],math.hypot(qa[0]-qb[0],qa[2]-qb[2]))
+                        print('   BY LAST ROWS | pot %s | %s (last row %d, end tick %d) and %s (last row %d, end tick %d) | heights %.2f and %.2f, flat %.2f mm | on the last tick at or after both end ticks printed for both: %s'%(pn,a,info[a]['last'],info[a]['Ld'],b,info[b]['last'],info[b]['Ld'],fa[1],fb[1],d,s))
+pt,ot=load(P+'b7841s.top.rule1.ticks.txt'); survey('TOP CUT BY THE EARLIER RULE',pt,ot)
+survey('OLD cea4e0a2',po,oo)
+pn,on=load(N)
+survey('N 5a950737 as printed',pn,on)
+print('rule R laid on N: rows changed %d'%layR(pn,on))
+survey('S_N (N with rule R)',pn,on)
