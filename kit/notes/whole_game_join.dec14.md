@@ -651,3 +651,19 @@ Script pushed first in 0e1d8669c9174357fed35ab47cea1c528723c80a. Sitting 3:43:07
 The conditions of B7928 (4) held, so: ONE commit 34accaf9fc990d993be7462b531d5cc82bd8ae4f over 07307998 (2 files: tools/hostcheck.mjs e4c308b2, tests/tools.hostignore.test.ts 71d2ba74), made by an index of its own in /dev/shm, no working tree touched; pushed once to `agent/whole-game-local-not-offered-4`, no force. Standing tree status 0 at 07307998 before and after. Not offered, not laid, not a proof.
 
 Whole: `kit/notes/whole_game_join_tools/b7773/b7928_one_sitting.result.md` and the four files beside it.
+
+## 3:51 PM MT, Dec 14 — B7928 (5) on paper: the ONE proof and what a lay would change
+
+Clock read 3:51:34 PM in its own step. / free 1,694 MB. Refs read 3:49 PM: both tops 07307998cb2e, the three
+scratch tops and page-built unmoved, not-offered-4 at 34accaf9fc99. Chain 26565 alive, 0 test runs, 0 chrome.
+
+- Paper: `kit/notes/whole_game_join_tools/b7773/b7928_proof_and_lay.forecast.md` (181 lines). Nothing started
+  for it: files, rg, one `git show` of a local object to /dev/shm, `git diff --stat`, /proc.
+- Found by file (MEASURED): the tool's record names 9 characters of the commit, not the full (paths.mjs line
+  36); with --skip-build `cleanBuild` is false and the gate's reader refuses such a record (gate2.mjs line
+  119); the dist held was built from 07307998, not from 34accaf9; chain 26565 and vite 1382 live in the tree
+  whose HEAD the proof moves; the new test falls in `unit` with no edit of vite.config.ts; gates of phase 2
+  and 7 run the tool with a build; the two old tests would go red on a repo rule that names a file of their
+  temp folders (a new tie); FILMING.md lines 305, 312 say 14/14 (would be 15 of 15); vercel.json runs no
+  hostcheck; no workflow; gate has no phase 8.
+- Not granted, not asked beyond the naming: two checkouts, one run, one browser start, a second commit.
