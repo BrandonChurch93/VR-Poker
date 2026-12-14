@@ -134,3 +134,16 @@ the mail carries their lines and not my memory of them:
  u2 sed -n '44,121p' b7841.5.3.paper.txt   (B7854 (2))
  u3 sed -n '1,30p' b7841.4.paper.txt       (B7853 (5))
  No forecast: nothing is summed.
+
+THE THREE READS FOR THE ROLL-UP MADE 1:51:11 PM MT; the
+roll-up went at 1:51 PM MT. Written 1:52:13 PM MT.
+
+ROUND 6, NAMED BEFORE IT IS MADE (my own tool)
+ r9 sed -n '8,62p' /tmp/b7841j.py, cut -c1-230 (its
+    load, its piece's info, at and has, to be kept as
+    they are in the tool of this entry)
+ FORECAST
+ s4 info holds 'off' and 'Ld' by piece; at(i, t) gives
+    the drawn place, the last row's after the last row;
+    has(i, t) is true when the piece has a row on t; the
+    file to read is one name on one line.
