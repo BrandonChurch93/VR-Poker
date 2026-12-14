@@ -1,0 +1,55 @@
+# B7944 3, first half: entry 66's tool (b7841bf.py) on the seed 1987 prints of OLD and N and the 16 pots; five lines
+# changed (these two, the prints, the pots, the words 'seed 1987, 16 pots'); its body unchanged.
+import math, bisect
+P='/home/user/prints/'
+FILES=(('OLD cea4e0a2',P+'b7611.potcast.cea4e0a2.s1987.ticks.txt'),('N 5a950737',P+'b7622.potcast.5a950737.s1987.ticks.txt'))
+ONE=(12733,30350,32878,40540,51583,57140,62750,67983,73248,79895,85759,94698,99002,108358,112414,121438)
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    pots={}; pot=None; odd=0
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        if c[6] not in ('path','rest'): odd+=1
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,c[6]))
+    NAMES=('both BEFORE','both AFTER','one BEFORE one AFTER','a piece UNDER WAY')
+    S=[[0,0,0] for _ in range(4)]; PT={}
+    for pot in sorted(pots):
+        if pot not in ONE: continue
+        ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+        Ld=[]; La=[]
+        for i in ids:
+            rows=pots[pot][i]; d0=rows[0][1]; dl=rows[-1][1]
+            Ld.append(next((t for t,d,w in rows if math.dist(d,d0)>1),None))
+            la=None
+            for t,d,w in reversed(rows):
+                if math.dist(d,dl)<1: la=t
+                else: break
+            La.append(la)
+        a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks)
+        for t in range(a,b+1):
+            pl=[]; st=[]; wd=[]
+            for k,i in enumerate(ids):
+                j=bisect.bisect_right(ticks[k],t)-1
+                pl.append(pots[pot][i][j][1] if j>=0 else None)
+                wd.append(pots[pot][i][j][2] if j>=0 else None)
+                st.append('B' if (Ld[k] is None or t<Ld[k]) else ('A' if t>=La[k] else 'W'))
+                if j>=0: PT[(st[k],wd[k])]=PT.get((st[k],wd[k]),0)+1
+            for x in range(len(ids)):
+                if pl[x] is None: continue
+                for y in range(x+1,len(ids)):
+                    if pl[y] is None: continue
+                    p,q=pl[x],pl[y]
+                    if not (math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005): continue
+                    s=st[x]+st[y]; g=3 if 'W' in s else 0 if s=='BB' else 1 if s=='AA' else 2
+                    n=(wd[x]=='path')+(wd[y]=='path')
+                    S[g][2-n]+=1
+    print(LABEL+': rows with a field 7 that is neither word: %d'%odd)
+    for g in range(4): print(LABEL+', seed 1987, 16 pots, %s: pair-ticks %d; both "path" %d; one "path" one "rest" %d; both "rest" %d'%(NAMES[g],sum(S[g]),S[g][0],S[g][1],S[g][2]))
+    for k in sorted(PT): print(LABEL+': piece-ticks, piece %s with the word "%s": %d'%({'B':'BEFORE','W':'UNDER WAY','A':'AFTER'}[k[0]],k[1],PT[k]))
