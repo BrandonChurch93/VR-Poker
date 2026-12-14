@@ -8669,3 +8669,27 @@ FORECASTS, pushed before the sums (8f1ae744's places, the test's fifteen, the wo
 - the piece in a piece that lies rises with the gap (more lie when a later piece comes): at 12 counts 25 to 45 pairs.
 READS NAMED NOW: sum11.py by grep "def clip" and the function whole (mine); no file of the repo beyond those read today.
 Nothing named, offered or laid. No bar MET.
+
+## 45.278 (10:28:44 AM MT, Dec 14) THE SECOND ROAD and THE GAP, summed: kit/notes/b7798/sum19.py, sum19.out.txt. By sum, weak. No start, no line typed. NOT MET: one line Added (45.278), 126 lines, nothing taken off
+THE SECOND ROAD (the ways written again, the outlines' meeting by a clipped area over 1 square mm, what lies on one count laid in the list's order):
+| places of | sum18: in a piece that lies (pairs; piece-counts); both on their way | sum19: the same |
+|---|---|---|
+| bad9bef0 as typed | 12; 23; 88 | 12; 23; 88 |
+| 8f1ae744 | 19; 46; 81 | 19; 46; 79 |
+| LOWEST | 12; 26; 58 | 11; 25; 57 |
+The two roads AGREE in 5 of 9 numbers and part by 1 or 2 in 4. Which is nearer the file: UNKNOWN; I name no cause.
+THE GAP (8f1ae744's places; the places and the order unchanged, which a true gap would not leave so):
+| gap, counts | in a piece that lies, pairs (piece-counts) | both on their way (one man's; two men's) |
+|---|---|---|
+| 3 | 19 (46) | 79 (25; 54) |
+| 6 | 20 (75) | 41 (11; 30) |
+| 9 | 17 (92) | 20 (5; 15) |
+| 12 | 16 (83) | 20 (5; 15) |
+| 16 | 14 (72) | 17 (5; 12) |
+| 20 | 7 (71) | 7 (0; 7) |
+| 30 | 7 (71) | 7 (0; 7) |
+LOWEST's places: 57, 33, 12, 12, 9, 3, 3 both on their way; 11, 12, 12, 12, 8, 4, 4 pairs in a piece that lies.
+With the reader by outline (place 8) the first column is 0 at every gap; the second is then 79, 54, 34, 32, 23, 12, 12 (a lifted piece meets others on their way).
+FORECASTS of 45.277: second road 77 to 81: 79 STOOD; 17 to 19: 19 STOOD. Gap 6: one man's 12 to 20: 11 FELL by 1; all 55 to 75: 41 FELL by 14. Gap 12: 0 to 8: 5 STOOD; 35 to 60: 20 FELL by 15. Gap 20: 0: STOOD; 30 to 55: 7 FELL by 23. "Two men's not under 30": FELL (15 at 9 counts, 7 at 20). "In a piece that lies rises to 25 to 45 pairs at 12": 16: FELL by 9 (the piece-counts rise, 46 to 83; the pairs do not).
+SO, by sum, weak: the gap is the one thing found that takes pairs off the pieces both on their way (79 to 7 at 20 counts); it brings neither number to 0; a push of five would then last 80 counts and more where today 12 (its length in film: 1.3 s where 0.2 s). Not offered.
+Nothing named, offered or laid. No bar MET.

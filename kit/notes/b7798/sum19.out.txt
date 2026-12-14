@@ -1,0 +1,19 @@
+THE SECOND ROAD (gap 3 counts): a piece on its way in a piece that lies (pairs; piece-counts); both on their way of 105 (of one man's push of 30; of two men of 75)
+  bad9bef0 as typed         : 12; 23; both on their way 88 (28; 60)
+  8f1ae744 (FORM A at 400)  : 19; 46; both on their way 79 (25; 54)
+  LOWEST                    : 11; 25; both on their way 57 (19; 38)
+THE GAP between a man's pieces, 8f1ae744's places and LOWEST's, the places and the order unchanged:
+  8f1ae744 (FORM A at 400)   gap  3: in a piece that lies 19 pairs ( 46 piece-counts), by outline 0; both on their way 79 (one man's 25; two men's 54); by outline 79
+  8f1ae744 (FORM A at 400)   gap  6: in a piece that lies 20 pairs ( 75 piece-counts), by outline 0; both on their way 41 (one man's 11; two men's 30); by outline 54
+  8f1ae744 (FORM A at 400)   gap  9: in a piece that lies 17 pairs ( 92 piece-counts), by outline 0; both on their way 20 (one man's  5; two men's 15); by outline 34
+  8f1ae744 (FORM A at 400)   gap 12: in a piece that lies 16 pairs ( 83 piece-counts), by outline 0; both on their way 20 (one man's  5; two men's 15); by outline 32
+  8f1ae744 (FORM A at 400)   gap 16: in a piece that lies 14 pairs ( 72 piece-counts), by outline 0; both on their way 17 (one man's  5; two men's 12); by outline 23
+  8f1ae744 (FORM A at 400)   gap 20: in a piece that lies  7 pairs ( 71 piece-counts), by outline 0; both on their way  7 (one man's  0; two men's  7); by outline 12
+  8f1ae744 (FORM A at 400)   gap 30: in a piece that lies  7 pairs ( 71 piece-counts), by outline 0; both on their way  7 (one man's  0; two men's  7); by outline 12
+  LOWEST                     gap  3: in a piece that lies 11 pairs ( 25 piece-counts), by outline 0; both on their way 57 (one man's 19; two men's 38); by outline 59
+  LOWEST                     gap  6: in a piece that lies 12 pairs ( 43 piece-counts), by outline 0; both on their way 33 (one man's  9; two men's 24); by outline 35
+  LOWEST                     gap  9: in a piece that lies 12 pairs ( 53 piece-counts), by outline 0; both on their way 12 (one man's  0; two men's 12); by outline 20
+  LOWEST                     gap 12: in a piece that lies 12 pairs ( 44 piece-counts), by outline 0; both on their way 12 (one man's  0; two men's 12); by outline 20
+  LOWEST                     gap 16: in a piece that lies  8 pairs ( 33 piece-counts), by outline 0; both on their way  9 (one man's  0; two men's  9); by outline 15
+  LOWEST                     gap 20: in a piece that lies  4 pairs ( 31 piece-counts), by outline 0; both on their way  3 (one man's  0; two men's  3); by outline 6
+  LOWEST                     gap 30: in a piece that lies  4 pairs ( 31 piece-counts), by outline 0; both on their way  3 (one man's  0; two men's  3); by outline 6
