@@ -835,3 +835,11 @@ three scratch tops and page-built unmoved; chain alive; 0 test runs.
      those papers name, only where a line number must be read again. FORECAST: under 1 s each, 0 MB.
   3. `git log -1 --format=%an%n%s 07307998… -- <file>` for whose hand last changed each file (a read of
      local objects; writes nothing). FORECAST: under 2 s each, 0 MB.
+
+## 4:28 PM MT, Dec 14 — B7952 (3) on paper: the two red rows and the two falls, one page
+
+Clock read 4:27:20 PM in its own step. / free 1,691 MB. Paper:
+`kit/notes/whole_game_join_tools/b7773/b7952_two_red_rows_two_falls.one_page.md`. The reads named above were
+made, no other: my three papers of this morning, my list, `git show` of two test files at 07307998 on a pipe
+(11 lines), `git log -1` for 4 files. Nothing started, fetched, or mailed to a builder. No cause named where
+none is shown: rough UNKNOWN, both falls UNKNOWN; film's cause STATED by the test's head, not read by me.
