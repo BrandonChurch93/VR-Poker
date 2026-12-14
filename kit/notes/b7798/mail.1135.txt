@@ -1,0 +1,30 @@
+DISK: 1,820 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part: stampTop (left NOT READ at 11:34:06 AM), and which pots fall in the alone case of that mail.
+FOUND: by file: stampTop moves no place and no count; a pot goes alone, all on one count, where its man is doing neither "pull in the pot" nor "gather the cards" within 4 counts of the move's first tick. One slip of mine.
+PAPER: agent/blender-table-trial-payhold0743 cdbd5bcf817762324e5709e12745e3141b4f1b58 (45.354; the stampTop read named with its forecast in 45.353 at 33ff587c, pushed first). File: kit/notes/b7798/a354.md.
+GUARD: none found.
+
+SLIP, first: after the named read I read handsteps.ts l.382 to l.404 WITHOUT naming it in a pushed line first. Also: 45.354 and its NOT MET line give NAMED as l.388 to l.391; rg -n says l.389 to l.391. Nothing is taken off; set right here and in the next paper.
+
+BY FILE on 8f1ae744, the table's own files, zero starts:
+- handsteps.ts l.363 to l.381 (stampTop; called at money.ts l.128, l.156, l.350): each thing of one move gets the place where the highest of them lay; moveOf gives it as "top" (l.464, l.475); no line of handsteps.ts or onmove.ts reads it beyond that: it is for a giver. FORECAST of 45.353: STOOD.
+- l.389 to l.391: a pot's stamp is written by the name "pull in the pot"; his own are "pull in the pot" and "gather the cards".
+- l.421 to l.429: where he is doing neither within the wait (4 counts), the stamp is written mvAlone; onmove.ts l.42: then no giver is asked. That is the case of my 11:34:06 AM sum.
+- the stamp's man is the winner, or the dealer where the winner is the player (index.ts l.52, l.171).
+- a stack sent back has no name of its own; its stamp takes what he is doing (l.432 to l.437).
+- its own words, l.398 to l.399: "the man's own action for it begins on his next puppet step, which is first itself or up to waitTicks after it (MEASURED Dec 5, 2026, hand.whole seed 2: 0 to 3 ticks after)".
+NOT READ: whether a night's winner on 8f1ae744 begins it within 4 counts (the men's and the game's side). On b9900872 two pots that left on one tick were MEASURED on Dec 9 (NOT MET l.95).
+
+NEXT: the next line of NOT MET a paper can move, named with its forecast in 45.355 before it is made.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:35 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat cdbd5bcf8, 11:35:11 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: cdbd5bcf, kit/notes/NOTMET.table.md, 150 lines; nothing taken off; Added 45.354.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:35:45 AM MT, Dec 14.
