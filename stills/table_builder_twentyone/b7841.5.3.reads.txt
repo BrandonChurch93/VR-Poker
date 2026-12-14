@@ -19,3 +19,19 @@ ROUND 1, NAMED BEFORE IT IS MADE (my own tools)
     like) holding OLD's and N's names and no argv, so a
     copy with the top's print put in is a change of that
     one line.
+
+ROUND 1 MADE 1:41:12 PM MT. Written 1:41:23 PM MT.
+FALLEN, written before anything further:
+ n1 FELL in part: neither tool has a line FILES; no
+    argv, as forecast. The prints are named between
+    lines 8 and 30 and surveyed by the last lines (b:
+    116 to 117; c: 88 to 89); the lines between were
+    not printed by my search. 117 and 89 lines.
+
+ROUND 2, NAMED BEFORE IT IS MADE (my own tools)
+ p3 sed -n '1,33p;106,117p' /tmp/b7836b.py | cut -c1-200
+ p4 sed -n '1,10p;80,89p' /tmp/b7836c.py | cut -c1-200
+ FORECAST
+ n2 load(F) takes one print's path and gives pots and an
+    order; OLD and N are loaded by name on two lines and
+    survey(label, pots, order) is called once for each.
