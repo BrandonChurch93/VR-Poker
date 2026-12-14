@@ -1,0 +1,29 @@
+MY OWN DEFAULT, ENTRY 39 (set down here; B7901 4 c):
+BY POT, THE LEAST AND THE MOST OF THE TICKS OF ENTRY 38
+(e8111989 gave means): whether on the top the pieces
+of a pot are drawn setting off TOGETHER. The table's
+second builder. Written 3:14:40 PM MT, Monday December
+14. By sum on three prints in hand; no start; no
+removal; nothing typed in any file of record.
+A TOOL, /tmp/b7841ap.py (pushed beside this as b7841ap.
+ py.txt), parsed, not yet run. THE RULE: tool ao's
+ ticks per piece, and by pot the least and the most
+ of each over the pot's pieces, and on how many
+ different ticks the drawn leaves. Run as: python3
+ /tmp/b7841ap.py > /home/user/prints/b7841ap.raw.txt;
+ one run; on the screen at most 40 lines, cut at 200.
+ FORECAST
+ R1 on the top, in each of the six pots of e8111989
+    (15,661; 22,653; 39,446; 48,545; 52,447; 62,095),
+    every piece's drawn leaves on ONE tick (5, 4, 3,
+    4, 2, 2 after the pot's).
+ R2 in those six the thing's leaving ticks spread
+    over 20 ticks or more.
+ R3 on OLD in those six the drawn's least and most
+    leaving ticks are the thing's, to 1 tick.
+ R4 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's by its later
+rule, OLD's and N's by its earlier; the three pieces
+left out); NOT CAST by the first table. Headset:
+UNKNOWN.

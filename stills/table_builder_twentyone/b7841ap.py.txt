@@ -1,0 +1,34 @@
+# My default, entry 39: by sum on three prints in hand (seed 2), no start. Tool ao's ticks per piece (entry 12's
+# L and E for the thing and the drawn, after the pot's tick, the three pieces left out), and by pot the LEAST and
+# the MOST of each over the pot's pieces, and how many different ticks the drawn leaves on. Print only.
+import math
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+THREE={(28736,'stack.Donnie.14'),(28736,'stack.Sal.4'),(57687,'stack.Donnie.8')}
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+def flat(a,b): return math.hypot(a[0]-b[0],a[2]-b[2])
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),w,d))
+    print('=== '+LABEL+' (the three left out)')
+    for pot in sorted(pots):
+        V=[[],[],[],[]]; n=0; skip=0
+        for pid,rows in pots[pot].items():
+            if (pot,pid) in THREE: continue
+            w0=rows[0][1]; w1=rows[-1][1]; d0=rows[0][2]; d1=rows[-1][2]
+            if math.dist(w0,w1)<=1: continue
+            Lw=next((t for t,w,d in rows if math.dist(w,w0)>1),None); Ld=next((t for t,w,d in rows if math.dist(d,d0)>1),None)
+            Ew=next((t for t,w,d in rows if flat(w,w1)<0.01),None); Ed=next((t for t,w,d in rows if flat(d,d1)<0.01),None)
+            if None in (Lw,Ld,Ew,Ed): skip+=1; continue
+            n+=1
+            for k,x in enumerate((Lw,Ld,Ew,Ed)): V[k].append(x-pot)
+        print('  pot at %d (%d pieces): thing leaves %d to %d; drawn leaves %d to %d, on %d different ticks; thing at its end %d to %d; drawn at its end %d to %d'%(pot,n,min(V[0]),max(V[0]),min(V[1]),max(V[1]),len(set(V[1])),min(V[2]),max(V[2]),min(V[3]),max(V[3])))
