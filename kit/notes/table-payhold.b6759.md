@@ -8648,3 +8648,12 @@ WEAK, said: the sum holds way (a) alone, which is DRAWN only where no giver stan
 SLIP: the sum's first print read a piece's place before what came to lie on that count was laid; mended and both prints kept. The forecast was not re-worded.
 READS NAMED NOW for (xiv): the test files tests/table.handsteps.test.ts, table.touchlate, table.touchtick, table.twonights, table.fansteps and scene.sal.handsteps by grep "hidden" (the lines found, cut to 200 characters), on 8f1ae744's tree. No test line changed.
 Nothing named, offered or laid. No bar MET.
+
+## 45.275 (10:26:08 AM MT, Dec 14) (xiv) O AGAINST D, by file on 8f1ae744; nothing typed, nothing run, neither offered
+THE SIX test lines that say the drawer's rule in their own words (`drawn ? (drawn.hidden ? null : drawn.p) : [t.p...]`: no answer from onmove means drawn where the world has it), MEASURED by grep: tests/table.handsteps.test.ts l.163; tests/table.touchlate.test.ts l.253, l.381; tests/table.touchtick.test.ts l.227; tests/scene.sal.handsteps.test.ts l.147, l.209.
+THE OTHER FIVE that read `hidden`: tests/table.twonights.test.ts l.89 (prints "not drawn"), l.90, l.98 (pass it over); tests/table.touchtick.test.ts l.108 (prints the answer or "as the world has it"); tests/table.fansteps.test.ts l.561 (the cards of a fan: neither line touches it).
+D (draw.ts l.1,961) PARTS FROM the six: for a waiting stack they go on reckoning it drawn at the hold point where the drawer no longer draws it. No row red by that (weak): nothing shows the parting.
+O (onmove.ts l.164) PARTS FROM NONE of the eleven by word: the six reckon it not drawn, as the drawer then does. It MOVES what two lines print: table.twonights l.89 ("not drawn" for the waiting stack, and l.90 passes it over) and table.touchtick l.108 (an answer where "as the world has it" stood). Whether a row holds those prints against kept ones: UNKNOWN without a start.
+WHICH FIRST, were one ever asked: O. Why: the reader, the drawer and the tests' own reckoning go on saying one thing, and what moves is printed where a row can see it; with D they part unseen. O is one line in a file of the table's; it is l.164, not l.161 or l.162. Neither ends the hold: from the tick its way starts the stack is drawn in the air with no hand at it under both.
+FORECAST of 45.273 for (xiv): STOOD by file (11 lines in 6 files; D parts from 6).
+Nothing named, offered or laid. No bar MET.
