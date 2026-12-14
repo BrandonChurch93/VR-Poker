@@ -9299,3 +9299,7 @@ As it reached me: the bounce sum (B7809 4, tool 92365eca5, forecasts
 16e39af28) had run and its json was read; its paper was not yet written.
 Guard: the ruling names my (xi) mail at 11:07 AM; my paper has its words
 committed at 11:06 AM (6ad7a6abb). My paper stands.
+
+## B7809 4 answered on paper (the bounce searched by sum; none of 9,504 holds; it burns the cheek box), 11:13 AM MT Dec 14 (B7809; item 361)
+
+Paper B7809_3_1 at a0faf7d6e (forecasts 16e39af28, tool 92365eca5, sum b7809_bounce.reads.json). None of 9,504 holds parts one, two and three's lightness. Nearest: grey 3, cheek red 1.35, green and blue 1.20, miss 0.0077, with 0.58 of the cheek box's px at 254 or over. The line through B2 and G4 does not hold on the jaw box or under it (WEAK). Touches the lead's measure: no part of it sees px at the top of the scale. F150, F152, F154 STOOD; F151 FELL; F153 FELL at grey 8. Next forecast F155; next item 362.

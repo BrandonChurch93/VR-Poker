@@ -11342,6 +11342,36 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   or film rest's part two under 1.00, or the make stops on
   clipped texels (over 5 in 100). Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+361. Added 11:13 AM MT Dec 14: B7809 4: a FOUND, NOT MENDED of my own papers: the bounce searched
+  by sum; none of 9,504 holds; it burns the cheek box.
+  Item 361 (B7809 4): A FOUND, NOT MENDED OF MY OWN PAPERS: THE
+  BOUNCE SEARCHED BY SUM. NONE OF 9,504 HOLDS, AND IT BURNS THE
+  CHEEK BOX BEFORE IT MENDS. By sum on kept stills (A, B2, G4);
+  no start, nothing painted, nothing typed, no copy opened.
+  Forecasts B7809_3_0 at 16e39af28; tool b7809.bounce.py at
+  92365eca5; paper B7809_3_1_THE_BOUNCE_SEARCHED_BY_SUM_NONE_OF_
+  9504_HOLDS_AND_IT_BURNS_THE_CHEEK_BOX_BEFORE_IT_MENDS.md at
+  a0faf7d6e; sum b7809_bounce.reads.json.
+  MISSES, first: reads beyond the ones named before the tool
+  (listings, my own env files, config/look.json's bounce, four
+  lines of lights.ts, read only); the line through B2 and G4
+  does NOT hold on the jaw box (0.877, 0.962, 1.045 by channel)
+  nor under it (0.902, 1.027, 1.145), why NOT KNOWN, so the grey
+  sums are WEAK there; F151 FELL; F153 FELL at its last level;
+  the three settings of the 8,910 were never read for px at the
+  top of the scale.
+  FOUND: 18 levels of the bounce (own colour 0 to 8, grey 0.5 to
+  8) by 528 pairs of the cheek's paint: none holds parts one,
+  two and three's lightness on all four. Nearest: grey 3 with
+  red 1.35, green and blue 1.20, miss 0.0077, with 0.58 of the
+  cheek box's px at 254 or over; with red at 1.20 or under, grey
+  4, miss 0.0162, 0.64 burnt. Where it does not burn (grey 2 and
+  under) the least miss is 0.011 at red's ceiling. The outer box
+  closes only at grey 8 (0.989) with the cheek burnt through.
+  Touches the lead's measure: no part of it sees px at the top
+  of the scale; a burnt cheek box reads toward the ranges. F150,
+  F152, F154 STOOD. Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
