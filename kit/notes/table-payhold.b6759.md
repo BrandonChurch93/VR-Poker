@@ -10069,3 +10069,11 @@ A read on scratch: it calls no bar MET. Nothing typed under src. Nothing named, 
 READS (my folder; one blob on the joined top and my scratch tree, 45.436): (a) src/scenes/table/cards.ts l.455 to l.530 with numbers (the discard's, the fold's and the gather's sends); (b) rg -n "slideOnly" src/scenes/table, tests left out; (c) src/scenes/table/index.ts l.56 to l.72 and l.88 to l.103 (who calls them and with what); (d) rg -n "onTable|where === \"table\"|where === \"man\"|where === \"hand\"" src/scenes/table/cards.ts, first 20 lines.
 FORECAST, before the reads: a discard or a fold is given slideOnly only where the card LIES ON THE TABLE at that count (as the gather's "slideOnly: onTable", cards.ts l.524); a man's cards are with him (not on the table) and are sent with a start point from his hand, so they FLY and 45.414's turned order does not reach a man's fold from his hand; it reaches the player's cards only when they lie in his row (laid down), not when he holds them. Vince's "sliding fold ties in 2 of 3" would then be a case that the file does not make unless his cards lie on the felt.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.447 (1:15:51 PM MT, Dec 14) entry 12, part result; one more read named; no start
+READ (b): slideOnly is given in my folder at money.ts l.288, l.294 (toPot; scratch tree's numbers, the joined top's l.258), bought.ts l.343, cards.ts l.485 (discard) and l.524 (gather); kept or dropped at cards.ts l.130.
+READ (a), cards.ts l.475 to l.487 (discard): the card's pile place is by the count already in the discards (l.476 to l.478); l.479 lieForPath(things, t) is called FIRST; then l.484: onTable = the card's where is "table" and no hand holds it; l.485: startPath with slideOnly: onTable, the delay, and the stamp.
+So whether a man's card slides hangs on what lieForPath (l.1178) makes of a card that is with a man: NOT READ yet.
+READ, named here first: src/scenes/table/cards.ts l.1165 to l.1200 with numbers (lieForPath and what stands about it); then reads (c) and (d) of 45.446 as named.
+FORECAST (45.446) stands as written, not re-worded; beside it now: if lieForPath lays a man's card on the table at his row's place, onTable is true for it and it slides (the forecast would FALL).
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
