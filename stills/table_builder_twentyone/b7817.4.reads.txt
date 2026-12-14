@@ -78,3 +78,12 @@ FORECAST (before the run)
  d6. W: the fingers at each class's gentlest: 87 or 99
      opening, 112 closing.
  d7. EXIT 0 inside 180 s.
+
+THE RUN, made 11:47:15 AM MT: in /home/user/prints, timeout
+ 600 python3 /tmp/b7817d.py: EXIT 0 in 24 s (b7817d.raw.txt,
+ 47 lines by wc -l).
+FALLEN, written before any further read:
+ d4 FELL in one of nine: with the whole turn in one count
+  from share 8/9 the fingers' least closing is 105, not 112.
+ d1, d2, d3, d5, d6, d7 STOOD.
+ No further read is named in this file.

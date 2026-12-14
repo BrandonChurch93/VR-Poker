@@ -1,0 +1,118 @@
+B7817 (4): THE CARD'S TURN SPREAD OVER TWO COUNTS AND OVER
+THREE, by sum on the print of B7787's one start
+On paper. No start; nothing typed in the game's files. The
+table's second builder, written 11:48:01 AM MT, Monday December
+14. Every number NOT CAST by the first table. Headset:
+UNKNOWN. Nothing called MET or NOT MET. One start's print,
+seed 2, two ways (card.39's | card.8's), five cards alike.
+
+MY MISSES (3)
+ 1. Forecast d4 FELL in one of nine (below); written and
+    pushed before this paper.
+ 2. Round 1: my print of B7810 3 was read as lines 1 to 12
+    and 45 to 49, not its first 60 as named; one tool's
+    lines were cut at 260 letters, not named; and I counted
+    the lines of /tmp/b7807.py before a line named it.
+ 3. HOW I TOOK YOUR WORDS, not asked first: in my sum a
+    card's turn follows a share of its place, and "117.4
+    degrees in one count" is the largest PART of a turn the
+    gentlest window already lays on three counts. So "spread
+    over two counts and over three" is summed two ways, E
+    and W below. Say if another was meant.
+
+GUARD: nothing in B7817 4 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7817d.py > b7817d.raw.txt, EXIT 0, 24 s, 47 lines.
+ Rule and forecast pushed first (ec56069a, 11:46:46 AM). The
+ rules of C (card-and-card pairs), H (hand-and-card pairs),
+ the fingers' turn and the 60 mm step are those of B7810 3.
+
+WHAT THE PRINT HOLDS FIRST
+ The place moves one ninth of the way a count, with two
+ counts on which it does not move: shares by tick, in
+ ninths, 9 8 7 6 6 5 4 3 3 2 1 0 on both ways.
+ AS IT STANDS the turn by tick is 25.9 25.9 25.9 0.0 25.9
+ 25.7 25.9 0.0 25.9 26.0 26.0 degrees (card.39's way; the
+ other alike but one 26.0 for a 25.9): 9 ticks, C 27 | 27.
+ THE GENTLEST WINDOW of B7810 3 (shares 0.2500 to 0.0417)
+ turns on THREE ticks already: 30.8, 117.4, 77.9 degrees,
+ C 0 | 0. Its twin (0.3611 to 0.1528): the same three parts.
+ (The parts are turns between two drawn poses and do not add
+ up to the whole turn in one, 178.8.)
+
+E. THE WHOLE TURN IN k EQUAL PARTS OF THE PLACE SHARE, from
+ share j/9 to (j+k)/9, every j
+  k  the most turn   sets with C 0   the fewest C   fingers
+     in one count    on both ways    (two ways)
+  1     178.8          9 of 9           0 | 0       87 or 99
+                                                    opening;
+                                                    112 or
+                                                    105
+                                                    closing
+  2     110.4          0 of 8           5 | 5       -
+  3      77.9          0 of 7           2 | 2       -
+ So spread EVENLY over two counts the most turn in a count
+ becomes 110.4 degrees, over three 77.9; and on NO beginning
+ j are the cards free of one another (C 5 | 5 at the fewest
+ over two, from share 0/9 or 1/9; C 2 | 2 at the fewest over
+ three, from share 0/9). No turn of the fingers touches C:
+ with an even spread over two or three counts there is NO
+ opening of the fingers that leaves 0 pairs of both kinds.
+ k = 1 by j: opening 87 from shares 0/9, 1/9, 2/9 and 99
+ from 3/9 to 8/9; closing 112 but from 8/9, where it is 105.
+ H before the way 0 | 0 at each.
+
+W. THE WINDOWS ON 72nds THAT LEAVE C 0 (493 of 2,628), by
+ the count of ticks on which a card turns over 0.05 degrees
+  ticks  windows  the least of the   its parts      fingers:
+                  most turn a tick   by tick        opening,
+                                                    closing
+   1       324        178.8          178.8          87, 112
+   2       141        141.7          141.7, 77.9    99, 112
+   3        28        117.4          30.8, 117.4,   87, 112
+                                     77.9
+ No window that turns on four ticks or more leaves C 0.
+ So on UNEVEN spreads that keep the cards free: over two
+ counts the least turn in one count is 141.7 degrees with
+ the fingers opened 99 (or closed 112); over three counts it
+ is 117.4 with the fingers opened 87 (or closed 112), which
+ is the gentlest window itself. H before the way 0 | 0 at
+ each.
+ The two-count windows named: shares 0.5833 to 0.5417 and
+ 0.8056 to 0.7639. The three-count: 0.2500 to 0.0417 and
+ 0.3611 to 0.1528.
+
+IN ONE LINE EACH
+ Over two counts: 110.4 if even, and then C is not 0; 141.7
+  with C 0, fingers 99 opening or 112 closing.
+ Over three counts: 77.9 if even, and then C is not 0; 117.4
+  with C 0, fingers 87 opening or 112 closing.
+ The opening of the fingers does not fall below 87 on any
+ set printed.
+
+THE FORECAST, LINE BY LINE (ec56069a)
+ d1 the gentlest on 3 ticks, largest 117.4; 26.0 as it
+    stands: STOOD.
+ d2 E, k 1: C 0 somewhere, near 178.8: STOOD (9 of 9).
+ d3 E, k 2 and k 3: no j leaves C 0: STOOD (0 of 8, 0 of 7).
+ d4 fingers at k 1: 87 or 99 opening STOOD; 112 closing FELL
+    in one of nine (105 from share 8/9).
+ d5 W: 493; the class of 3 holds 117.4; the class of 2 has
+    its least over 117.4 (141.7); none under 117.4: STOOD.
+ d6 fingers at each class's gentlest 87 or 99, 112: STOOD.
+ d7 EXIT 0 inside 180 s: STOOD (24 s).
+
+LIMITS: a grid of 72nds for W, of ninths for E, of 1 degree
+ for the fingers from 60 up; a finer one may give less. One
+ window for the five cards alike. The turn follows the place
+ share; a turn laid by the clock on a count where the place
+ does not move was not summed. The fingers' turn is a rigid
+ turn of skin points about one line, the thumb not moved.
+ One start, seed 2, two ways.
+
+Nothing chosen, named, offered or laid. No file of record
+changed. Nothing sent to any other builder.
+
+STATE at 11:48:01 AM MT: available column 7191 MB; / 7687 MB;
+ home 7a5b884d; changes 0; zz 0; nothing running.

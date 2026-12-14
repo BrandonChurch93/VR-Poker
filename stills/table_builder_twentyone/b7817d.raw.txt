@@ -1,0 +1,47 @@
+THE SHARES OF THE PLACE BY TICK (ninths), way of card.39 | card.8: 9 8 7 6 6 5 4 3 3 2 1 0 | 9 8 7 6 6 5 4 3 3 2 1 0
+AS IT STANDS, way of card.39: C 27; the turn by tick, degrees: 25.9 25.9 25.9 0.0 25.9 25.7 25.9 0.0 25.9 26.0 26.0; ticks with a turn over 0.05: 9
+AS IT STANDS, way of card.8: C 27; the turn by tick, degrees: 25.9 25.9 25.9 0.0 25.9 25.7 25.9 0.0 26.0 26.0 26.0; ticks with a turn over 0.05: 9
+THE GENTLEST WINDOW (shares 0.2500 to 0.0417), way of card.39: C 0; the turn by tick, degrees: 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 30.8 117.4 77.9; ticks with a turn over 0.05: 3
+THE GENTLEST WINDOW (shares 0.2500 to 0.0417), way of card.8: C 0; the turn by tick, degrees: 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 30.8 117.4 77.9; ticks with a turn over 0.05: 3
+ITS TWIN (shares 0.3611 to 0.1528), way of card.39: C 0; the turn by tick, degrees: 0.0 0.0 0.0 0.0 0.0 0.0 30.8 0.0 117.4 77.9 0.0; ticks with a turn over 0.05: 3
+ITS TWIN (shares 0.3611 to 0.1528), way of card.8: C 0; the turn by tick, degrees: 0.0 0.0 0.0 0.0 0.0 0.0 30.8 0.0 117.4 77.9 0.0; ticks with a turn over 0.05: 3
+FAMILY E: the whole turn in k equal parts of the place share, from share j/9 to (j+k)/9
+   k 1, from share 0/9: C 0 | 0; the most turn in a tick 178.8 | 178.8; ticks with a turn 1 | 1; fingers: opening 87 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+   k 1, from share 1/9: C 0 | 0; the most turn in a tick 178.8 | 178.8; ticks with a turn 1 | 1; fingers: opening 87 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+   k 1, from share 2/9: C 0 | 0; the most turn in a tick 178.8 | 178.8; ticks with a turn 1 | 1; fingers: opening 87 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+   k 1, from share 3/9: C 0 | 0; the most turn in a tick 178.8 | 178.8; ticks with a turn 1 | 1; fingers: opening 99 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+   k 1, from share 4/9: C 0 | 0; the most turn in a tick 178.8 | 178.8; ticks with a turn 1 | 1; fingers: opening 99 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+   k 1, from share 5/9: C 0 | 0; the most turn in a tick 178.8 | 178.8; ticks with a turn 1 | 1; fingers: opening 99 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+   k 1, from share 6/9: C 0 | 0; the most turn in a tick 178.8 | 178.8; ticks with a turn 1 | 1; fingers: opening 99 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+   k 1, from share 7/9: C 0 | 0; the most turn in a tick 178.8 | 178.8; ticks with a turn 1 | 1; fingers: opening 99 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+   k 1, from share 8/9: C 0 | 0; the most turn in a tick 178.8 | 178.8; ticks with a turn 1 | 1; fingers: opening 99 (H before the way 0 | 0); closing 105 (H before the way 0 | 0)
+   k 1: sets that leave C 0 on both ways: 9 of 9; the fewest C in all: 0 (from share 0/9)
+   k 2, from share 0/9: C 5 | 5; the most turn in a tick 110.4 | 110.4; ticks with a turn 2 | 2
+   k 2, from share 1/9: C 5 | 5; the most turn in a tick 110.4 | 110.4; ticks with a turn 2 | 2
+   k 2, from share 2/9: C 10 | 10; the most turn in a tick 110.4 | 110.4; ticks with a turn 2 | 2
+   k 2, from share 3/9: C 6 | 6; the most turn in a tick 110.4 | 110.4; ticks with a turn 2 | 2
+   k 2, from share 4/9: C 6 | 6; the most turn in a tick 110.4 | 110.4; ticks with a turn 2 | 2
+   k 2, from share 5/9: C 12 | 12; the most turn in a tick 110.4 | 110.4; ticks with a turn 2 | 2
+   k 2, from share 6/9: C 6 | 6; the most turn in a tick 110.4 | 110.4; ticks with a turn 2 | 2
+   k 2, from share 7/9: C 6 | 6; the most turn in a tick 110.4 | 110.4; ticks with a turn 2 | 2
+   k 2: sets that leave C 0 on both ways: 0 of 8; the fewest C in all: 10 (from share 0/9)
+   k 3, from share 0/9: C 2 | 2; the most turn in a tick 77.9 | 77.9; ticks with a turn 3 | 3
+   k 3, from share 1/9: C 6 | 6; the most turn in a tick 77.9 | 77.9; ticks with a turn 3 | 3
+   k 3, from share 2/9: C 3 | 3; the most turn in a tick 77.9 | 77.9; ticks with a turn 3 | 3
+   k 3, from share 3/9: C 4 | 4; the most turn in a tick 77.9 | 77.9; ticks with a turn 3 | 3
+   k 3, from share 4/9: C 8 | 8; the most turn in a tick 77.9 | 77.9; ticks with a turn 3 | 3
+   k 3, from share 5/9: C 4 | 4; the most turn in a tick 77.9 | 77.9; ticks with a turn 3 | 3
+   k 3, from share 6/9: C 5 | 5; the most turn in a tick 77.9 | 77.9; ticks with a turn 3 | 3
+   k 3: sets that leave C 0 on both ways: 0 of 7; the fewest C in all: 4 (from share 0/9)
+FAMILY W: the windows on 72nds that leave C 0 on both ways, by the count of ticks on which a card turns
+   windows tried 2628; with C 0 on both ways 493
+   turning on 1 ticks: 324 windows; the least of the most turn in a tick 178.8 degrees
+      178.8 (shares 0.0139 to 0.0000): the turn by tick 178.8 | 178.8; fingers: opening 87 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+      178.8 (shares 0.0278 to 0.0000): the turn by tick 178.8 | 178.8; fingers: opening 87 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+   turning on 2 ticks: 141 windows; the least of the most turn in a tick 141.7 degrees
+      141.7 (shares 0.5833 to 0.5417): the turn by tick 141.7 77.9 | 141.7 77.9; fingers: opening 99 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+      141.7 (shares 0.8056 to 0.7639): the turn by tick 141.7 77.9 | 141.7 77.9; fingers: opening 99 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+   turning on 3 ticks: 28 windows; the least of the most turn in a tick 117.4 degrees
+      117.4 (shares 0.2500 to 0.0417): the turn by tick 30.8 117.4 77.9 | 30.8 117.4 77.9; fingers: opening 87 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+      117.4 (shares 0.3611 to 0.1528): the turn by tick 30.8 117.4 77.9 | 30.8 117.4 77.9; fingers: opening 87 (H before the way 0 | 0); closing 112 (H before the way 0 | 0)
+seconds 24
