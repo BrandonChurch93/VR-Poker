@@ -1132,3 +1132,8 @@ OF THE 10 OF 45.656: YES 3 (takeoff l.196, table-port l.246, queries l.190); NO 
 ONE CAVEAT, weak: a thing that waits before its way keeps its where (cards.ts l.166), so a "table" gate lets it by; L does not move a thing that waits.
 SO, for L: "nothing else of the world reads the height of a thing in its way" is NO by file: takeoff.ts l.196 and the player's hand (table-port.ts l.246, queries.ts l.190) can. What each then decides, and whether the night of seed 2 comes to them: NOT READ. The change they would see is the pile's growth at most (mm), on the counts of a way.
 NOT CLAIMED: nothing MET; L not typed; nothing run; no test of record changed. The mend and L NOT RULED.
+
+## 45.660 (4:47:56 PM MT, Dec 14) the ONE mail on B7967 2(b), 2(c) SENT, delivered (kit/notes/b7798/mail.b7967.txt, 18 lines; clock read in it 4:47:36 PM)
+ITS POINTS: four misses first; 43 deciding lines in 12 files; a thing on a way can reach 5, cannot reach 24, NOT TOLD for 14; so "nothing else reads the height of a thing in its way" is NO by file for L.
+STATUS: tip 305f9749 before this paper; worktree 6ce09820 clean; approved 15 OK. Nothing typed, started or removed of record. L on paper alone; the run NOT RUN, NOT ASKED.
+NEXT: nothing of mine is named; I wait on the lead's word. Offered on paper alone: the 14 NOT TOLD, one function a step.

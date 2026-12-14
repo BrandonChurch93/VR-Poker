@@ -135,3 +135,6 @@
 2026-12-14 16:46:23 MST | 135 | about to: 2(c) read 9: git grep -n -A3 'const moneySpotOf' 6ce09820 -- src; git show 6ce09820: cards.ts above l.130 and l.264, sal/built/serve.ts above l.336, draw.ts above l.92 and l.2092, ui/system.ts above l.121, l.145, l.186, l.215, l.252, l.327 (10 lines each: the for/filter/continue/path/where/lies/const-of-function lines), cut at 190; no file made
 2026-12-14 16:47:16 MST | 136 | about to: draft the ONE paper on B7967 2(b), 2(c): 45.659, at most 30 lines (file made: /dev/shm/b7798/a659.md); MISS said here: steps 128, 129, 131, 132, 133, 135 each made and removed a scratch copy (.things.tmp, .letgo.tmp, .t.tmp, .q.tmp in /dev/shm/b7798) not named in its line
 2026-12-14 16:47:16 MST | 137 | about to: file paper 45.659 with paper2.sh; the mail of 4:43:29 PM (mail.b7967a.txt) and the log beside it
+2026-12-14 16:47:36 MST | 138 | about to: write the ONE mail on B7967 2(b), 2(c) (at most 20 lines; file made: /dev/shm/b7798/mail.b7967.txt), count its lines; then send it
+2026-12-14 16:47:56 MST | 139 | about to: the ONE mail on B7967 2(b), 2(c) SENT, delivered (clock read in it 4:47:36 PM). Now draft and file paper 45.660 with the mail as sent (mail.b7967.txt) and the log (file made: /dev/shm/b7798/a660.md)
+2026-12-14 16:47:56 MST | 140 | about to: file paper 45.660 with paper2.sh, the mail and the log beside it
