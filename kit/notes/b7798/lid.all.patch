@@ -1,0 +1,132 @@
+--- a/src/scenes/table/kinds.ts
++++ b/src/scenes/table/kinds.ts
+@@ -26,6 +26,8 @@
+   grip: string;
+   /** The stand-in's flat colour. */
+   colour: number;
++  /** One more solid that stands on it, in the thing's own frame, its middle from the thing's middle (the cigar box's open lid). */
++  also?: { size: Vec3; at: Vec3 };
+ }
+ 
+ const k = (part: string, shape: Kind["shape"], size: Vec3, mass: number, grip: string, colour: number, more: Partial<Kind> = {}): Kind => ({
+@@ -51,7 +53,7 @@
+   keys: k("table.thing.car-keys", "disc", [0.09, 0.008, 0.09], 0.06, "car keys", 0xc9c6c0, { drag: 0.55, bounce: 0.15 }),
+   ranking_card: k("table.words.ranking-card", "box", [0.105, 0.0008, 0.1454], 0.005, "ranking card", 0xb6aa92, { flat: true, drag: 0.5, bounce: 0, air: 1.2 }),
+   house_card: k("shop.house-card", "box", [0.19, 0.001, 0.125], 0.03, "house card", 0xe8dfc4, { flat: true, drag: 0.5, bounce: 0, air: 0.8 }),
+-  cigar_box: k("table.thing.cigars", "box", [0.218, 0.05, 0.142], 0.4, "fist", 0x8a5a36, { bounce: 0.05 }),
++  cigar_box: k("table.thing.cigars", "box", [0.218, 0.05, 0.142], 0.4, "fist", 0x8a5a36, { bounce: 0.05, also: { size: [0.218, 0.1455, 0.0383], at: [0, 0.09775, -0.09015] } }),
+   cigar: k("table.thing.cigars", "box", [0.018, 0.018, 0.13], 0.012, "cigar", 0x7a4a24, { bounce: 0.1 }),
+   cigar_cutter: k("table.thing.cigar-cutter", "box", [0.06, 0.006, 0.03], 0.05, "cigar cutter", 0xbfc3cc, { bounce: 0.15 }),
+   matchbook: k("table.thing.matchbook", "box", [0.04, 0.005, 0.05], 0.005, "pinch", 0xece6d6, { flat: true, bounce: 0, air: 0.6 }),
+--- a/src/scenes/table/things.ts
++++ b/src/scenes/table/things.ts
+@@ -157,6 +157,13 @@
+   return tipped(t) ? kind.size[0] / 2 : kind.size[1] / 2;
+ };
+ export const radiusOf = (t: Thing): number => plainRadius(kindOf(t.kind));
++/** The kind's second solid as it stands in the room, seen from above as a box about its own middle; null when the kind has none or the thing is tipped. (As the box stands, yaw 0 or a half turn: a quarter turn is not read.) */
++export const alsoOf = (g: Thing): { x: number; z: number; hx: number; hz: number; y0: number; y1: number } | null => {
++  const a = kindOf(g.kind).also;
++  if (!a || tipped(g)) return null;
++  const c = Math.cos(yawOf(g.q));
++  return { x: g.p[0] + a.at[0] * c, z: g.p[2] + a.at[2] * c, hx: a.size[0] / 2, hz: a.size[2] / 2, y0: g.p[1] + a.at[1] - a.size[1] / 2, y1: g.p[1] + a.at[1] + a.size[1] / 2 };
++};
+ export const undersideOf = (t: Thing): number => t.p[1] - halfOf(t);
+ /** A thing the solver moves: not held, not with a man, not put away, not on a computed path. */
+ /**
+@@ -1502,6 +1509,9 @@
+       const gz = z - g.p[2];
+       if (gx > EDGE_FAR_M || gx < -EDGE_FAR_M || gz > EDGE_FAR_M || gz < -EDGE_FAR_M) continue;
+       if ((g.data?.path && typeof g.data.takeSince !== "number") || !hasKind(g.kind) || isFlat(g)) continue;
++      // The second solid's top (the lid's upper edge): what comes down on it is stopped there and put off it to the nearer side.
++      const lid = alsoOf(g);
++      if (lid && steep && under >= lid.y1 - SIM.eps && low < lid.y1 && lid.y1 > stop && Math.abs(x - lid.x) < lid.hx + r - EDGE_RIM_M && Math.abs(z - lid.z) < lid.hz + r - EDGE_RIM_M) { stop = lid.y1 + SIM.eps; ox = 0; oz = z < lid.z ? -1 : 1; onWhat = g.id; continue; }
+       const gTop = g.p[1] + halfOf(g);
+       if (under < gTop - SIM.eps || low >= gTop || gTop <= stop || !(steep || (stood === g.id && under <= gTop + EDGE_ON_M))) continue;
+       const d = hyp2(gx, gz);
+@@ -2408,6 +2418,13 @@
+     for (let j = i + 1; j < list.length; j++) {
+       const b = list[j];
+       if (a.asleep && b.asleep) continue;
++      // The second solid: the other is put out of it along z, the way the lid faces, and keeps its own speed otherwise.
++      for (const [g, o] of [[a, b], [b, a]] as const) {
++        const lid = alsoOf(g);
++        if (!lid || o.p[1] - halfOf(o) >= lid.y1 || o.p[1] + halfOf(o) <= lid.y0 || Math.abs(o.p[0] - lid.x) >= lid.hx + radiusOf(o) || Math.abs(o.p[2] - lid.z) >= lid.hz + radiusOf(o)) continue;
++        wake(o);
++        movePiece(things, o, 0, 0, (o.p[2] < lid.z ? -1 : 1) * (lid.hz + radiusOf(o) - Math.abs(o.p[2] - lid.z)), kindOf(o.kind), tick, heads);
++      }
+       const ha = halfOf(a);
+       const hb = halfOf(b);
+       if (a.p[1] - ha >= b.p[1] + hb || b.p[1] - hb >= a.p[1] + ha) continue;
+--- a/src/scenes/table/landing.ts
++++ b/src/scenes/table/landing.ts
+@@ -338,12 +338,14 @@
+   const w = kind.size[0];
+   const h = kind.size[1];
+   const d = kind.size[2];
++  // The second solid lengthens the outline to its back (the lid is as wide as the body).
++  const back = kind.also ? kind.also.size[2] / 2 - kind.also.at[2] - d / 2 : 0;
+   const corners: Flat[] = kept ? kept.box : [];
+   let n = 0;
+   for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) {
+     const v0 = (i === 0 ? -0.5 : 0.5) * w;
+     const v1 = (j === 0 ? -0.5 : 0.5) * h;
+-    const v2 = (k === 0 ? -0.5 : 0.5) * d;
++    const v2 = k === 0 ? -0.5 * d - back : 0.5 * d;
+     const tx = 2 * (y * v2 - z * v1);
+     const ty = 2 * (z * v0 - x * v2);
+     const tz = 2 * (x * v1 - y * v0);
+@@ -956,7 +958,7 @@
+     // Beside it still as it comes down: what counts is the stretch it is truly over it.
+     if (over && over[1] >= far) over = overStretch(own, other, ux, uz, 0);
+     if (!over) continue;
+-    const top = t.p[1] + (upright ? k.size[1] : Math.max(k.size[0], k.size[1], k.size[2])) / 2;
++    const top = t.p[1] + Math.max((upright ? k.size[1] : Math.max(k.size[0], k.size[1], k.size[2])) / 2, upright && k.also ? k.also.at[1] + k.also.size[1] / 2 : 0);
+     // The thing's underside must be over this top for as long as it is over the outline: at both ends of it.
+     for (const at of over) {
+       const s = at / far;
+--- a/src/scenes/table/letgo.ts
++++ b/src/scenes/table/letgo.ts
+@@ -46,7 +46,7 @@
+ import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
+ import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
+ import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
+-import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, stepAloneInAir, topsBegin, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
++import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, stepAloneInAir, topsBegin, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake, alsoOf } from "./things";
+ import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
+ import { isPastLineOf } from "./money";
+ import { unstampMove } from "./handsteps";
+@@ -174,8 +174,8 @@
+     if (!g || g === t || g.id === t.id || !hasKind(g.kind)) continue;
+     // On no way; but a thing Sal has touched to take off stands until he lifts it (things.ts, standsYet; B1428, 2 e).
+     if (!standsYet(g)) continue;
+-    if (hyp2(g.p[0], g.p[2]) > TABLE.radius + 0.2) continue;
+-    const top = g.p[1] + halfOf(g);
++    if (hyp2(g.p[0], g.p[2]) > TABLE.radius + 0.2 && groundAt(g.p[0], g.p[2]).name !== "side table") continue;
++    const top = alsoOf(g)?.y1 ?? g.p[1] + halfOf(g);
+     if (isFlat(g)) {
+       if (!piles || top - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM) continue;
+       if (t.p[1] - halfOf(t) >= top - 1e-4 && gapBetween(keptOutlineOf(g).b.poly, [[t.p[0], t.p[2]], [t.p[0] + 1e-6, t.p[2]], [t.p[0], t.p[2] + 1e-6]]) === 0) continue;
+@@ -2125,7 +2125,9 @@
+     dropAs(t, [0, 0, 0], [0, 0, 0]);
+     return;
+   }
+-  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads);
++  // Let go inside the lid: its way begins at the nearest place out of the lid along z, at its own height.
++  const lid = things.list.map(alsoOf).find((l) => l && t.p[1] - halfOf(t) < l.y1 && t.p[1] + halfOf(t) > l.y0 && Math.abs(t.p[0] - l.x) < l.hx + reachOf(t) && Math.abs(t.p[2] - l.z) < l.hz + reachOf(t));
++  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads, -Infinity, lid ? [t.p[0], t.p[1], lid.z + (t.p[2] < lid.z ? -1 : 1) * (lid.hz + reachOf(t) + LET_GO.standClearM)] : undefined);
+   if (kindOf(t.kind).tips) t.data.tip = false;
+   startGoWay(things, t, way.pts, goal.q, way.turnOn);
+ };
+@@ -2213,9 +2215,9 @@
+     let most = TABLE.feltY + LET_GO.pileM;
+     for (const g of list) {
+       if (!g || g === t || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null) continue;
+-      const top = g.p[1] + halfOf(g);
++      const top = alsoOf(g)?.y1 ?? g.p[1] + halfOf(g);
+       if (top <= most) continue;
+-      const reach = radiusOf(g) + r + LET_GO.standClearM;
++      const reach = (alsoOf(g) ? reachOf(g) : radiusOf(g)) + r + LET_GO.standClearM;
+       for (let i = 1; i < legs.length; i++) {
+         if (farFromLeg([g.p[0], g.p[2]], legs[i - 1]!, legs[i]!) >= reach) continue;
+         most = top;
