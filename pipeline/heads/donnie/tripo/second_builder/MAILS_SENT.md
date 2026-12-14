@@ -2671,3 +2671,19 @@ WEAK; part two unmoved. Wanted: green and blue raised, a weaker cap. A
 search follows with (iv), (v); the front copy opened again for part two's
 range.
 No bar MET. Root free 1996 MB. By pgrep nothing runs.
+
+## Mail on B7796 4, words committed before sending, 10:28 AM MT Dec 14
+
+(145 words by wc -w)
+
+B7796 4, 10:28 AM MT, root 1995 MB free. MISSES first: F92, F93 fell, F91
+in part; the search holds no paint ceiling; the make's seconds NOT HELD.
+Guard: I hold no picture named V1 (mine is a light setting); read: side,
+front rest, front laugh. Paper 46825dd4c, item e9be606ea. (iv) They do NOT
+agree: side and front rest share no number on part one (1.046 to 1.065
+against 1.073 to 1.108) nor part two (0.956 to 0.993 against 1.022 to
+1.090). (iii) No paint pair of 3,321 holds both parts at rest (least miss
+0.012, red at its ceiling); part one alone holds on all four. (v) Make: no
+start, 12.2 MB. Read: ONE start, 275 s. FOUND, NOT MENDED: part one's range
+is by dark px out, my pictures by every px. No bar MET. By pgrep nothing
+runs. The next paper follows.
