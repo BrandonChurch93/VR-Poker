@@ -1,0 +1,115 @@
+B7883 3: THE ONE START OF MY ELEVENTH KEPT PROBE ON THE
+JOINED TOP, AND WHAT ITS PRINT HOLDS THAT THE TENTH'S
+DID NOT. The table's second builder. Written 2:28:45 PM
+MT, Monday December 14. Forecast pushed first
+(6d42347d, b7883.3.reads.txt beside this; the start's
+home and the tool's lines in a6a020d3). Every number
+NOT CAST by the first table. Headset: UNKNOWN. ONE
+sample: seed 2, one night. FOUND, NOT MENDED. Nothing
+chosen, offered or laid; nothing called MET or NOT MET.
+
+1. THE START, MEASURED by my runner (/tmp/b7883.sh >
+   /home/user/prints/b7883.run.07307998.txt 2>&1; the
+   runner is b7883.sh.txt, the run file b7883.run.
+   07307998.txt, both beside this)
+   tree      07307998cb2eca1b0b812caa47e09c7a6c1c002a,
+             detached, changes 0
+   probe     /home/user/probes/zz_potcast.print11.test
+             .ts, sha256 bd7ed022e2ab57c562950c78edde46
+             4f2e10c9b96040df4e2efba7ef6e962af9, copied
+             to tests/zz_potcast.test.ts, taken out
+   command   npx vitest run --project unit tests/
+             zz_potcast.test.ts, ZZ_ALL=1 ZZ_SEED=2
+   result    EXIT 0; 1 test file passed, 1 test passed
+   time      2:23:08 to 2:26:42 PM MT, 213 s by the
+             wall (214 of the 300 s bound); vitest's
+             own "Duration 211.53s"; not cut
+   memory    available column: 7,151 MB before, 6,575
+             at the least, 7,149 after
+   disk      free on /: 7,650 MB before, 7,622 at the
+             least, 7,648 after; prints left 3 MB
+   home      7a5b884dd1eeaa767d390ed864043ad6140d20a9,
+             changes 0, zz 0, nothing open (the runner's
+             line and my own read after)
+   One start; no second. The tenth there took 206 s
+   (B7715): 7 s more, one sample each.
+   Prints (in /home/user/prints, NOT pushed, B7290 4):
+   b7883.potcast.07307998.s2.ticks.txt, 16,013 lines,
+   sha256 bc0eaa77a9b593204990eb3ab6cfe039765ee94c94c1d
+   0a79afb197c7bf2c61a; .sum.txt 213 lines; .raw.txt 234
+   lines.
+
+2. WHAT THE ELEVENTH'S PRINT HOLDS
+   MEASURED: sort and comm on the two ticks prints;
+   grep of the sum's "ZZPOT PUSH" lines; python3 /tmp/
+   b7883a.py > b7883a.raw.txt, exit 0, 43 lines (tool
+   b7883a.py.txt and raw beside this).
+   Rows of the tenth's print not in the eleventh's: 0.
+   Rows of the eleventh's not in the tenth's: 1,699.
+   Pots: 12; 11 "CAPPED at 3000 ticks"; the pot at
+   69,812 "OPEN AT THE NIGHT'S END".
+   Pot pieces with a row after their 8 still counts:
+   28 of 200, 31 times in all; none in the pot at
+   69,812.
+   HOW THE 28 END against their last row in the tenth
+   (the thing's place):
+    4 move IN PLACE (under 1 mm flat), 53 to 79 ticks
+     after their pot's first tick:
+      stack.You.10 of 48,545: ticks 48,616 to 48,624,
+       6.00 mm UP;
+      stack.Donnie.18 of 52,447: 52,500 to 52,513,
+       18.00 mm UP;
+      stack.You.13 of 52,447: 52,501 to 52,510, 6.00 mm
+       DOWN;
+      stack.Donnie.0 of 52,447: 52,502 to 52,511, 6.00
+       mm DOWN (836.99 on 52,502, 833.00 from 52,503).
+     On these rows the drawn is 0.00 mm from the
+     thing's place.
+    24 end OVER 100 mm away (340.35 to 470.46 mm flat,
+     6 to 108 mm lower), each with 38 to 85 rows more
+     in one or two runs that begin 72 to 2,847 ticks
+     after the pot's first tick (23 of the 24 begin 301
+     ticks or more after it, by a grep and sort of the
+     raw's own lines; one, stack.Donnie.19 of 48,545,
+     has its first run at 72 ticks). Last row of each:
+     rest, where table, held by none.
+   On the 1,699 rows more the drawn is over 1 mm from
+   the thing's place on 1,325 rows, 497.10 mm at the
+   most; on the 3 pieces of the pot at 15,661 it is
+   0.01 mm at the most.
+
+3. WHAT IT SETTLES, by sum, for the top on seed 2
+   The line I write beside every number ("my probe
+   gives a piece no further row after 8 still counts; a
+   move after that is not seen") now has a size on the
+   tenth's print of the top: within the first 100 ticks
+   of a pot 5 pieces of 200 move after their last row
+   (the 4 in place, and stack.Donnie.19 of 48,545
+   leaving), in 2 pots (48,545 and 52,447); 23 more
+   pieces leave their pile 301 to 2,847 ticks after the
+   pot. No row of the tenth is changed by it.
+   So every count of mine on the top's tenth print that
+   carries a last row's place forward is off by what
+   those pieces do: for the pots at 48,545 and 52,447
+   within the pot's own time, for the others only if
+   the count runs on for 300 ticks or more after the
+   pot. Which counts change and by how much: NOT
+   SUMMED here.
+   WHAT the 24 leaving pieces are (a stack taken from
+   the pot's pile to another place on the table, by
+   the same id) is NOT READ; the print gives places,
+   not causes.
+
+FORECASTS
+ Of the start, n1 to n7: none fell.
+ Of the reads before it: e1 FELL (the run file holds no
+ command), e4 FELL in part (no time flag on the
+ command). e2, e3 stood.
+ Of the tool: a2 FELL, a3 FELL in its first clause; a1,
+ a4 stood.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. The same for OLD and N (no start
+ there is granted or asked). The pot at 69,812 after
+ the night's end. Which of my earlier counts change.
+ What it looks like. Any bar.

@@ -1,0 +1,43 @@
+POT at 8548: pieces 4, with rows more 3
+   stack.Donnie.14: tenth's last row 8618; 72 rows more in 1 runs, ticks 8909 to 8980 (361 to 432 after the pot); ends 412.44 mm flat, -36.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 409.39 mm; last row: rest, where table, heldBy -
+   stack.Sal.14: tenth's last row 8616; 62 rows more in 1 runs, ticks 11028 to 11089 (2480 to 2541 after the pot); ends 351.22 mm flat, -12.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 344.78 mm; last row: rest, where table, heldBy -
+   stack.You.14: tenth's last row 8616; 64 rows more in 1 runs, ticks 11025 to 11088 (2477 to 2540 after the pot); ends 355.80 mm flat, -24.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 352.25 mm; last row: rest, where table, heldBy -
+POT at 15661: pieces 34, with rows more 3
+   stack.Donnie.12: tenth's last row 15798; 38 rows more in 1 runs, ticks 17651 to 17688 (1990 to 2027 after the pot); ends 470.46 mm flat, -90.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 0.00 mm; last row: rest, where table, heldBy -
+   stack.Sal.14: tenth's last row 15780; 38 rows more in 1 runs, ticks 18449 to 18486 (2788 to 2825 after the pot); ends 400.69 mm flat, -78.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 0.00 mm; last row: rest, where table, heldBy -
+   stack.Vince.13: tenth's last row 15783; 38 rows more in 1 runs, ticks 16286 to 16323 (625 to 662 after the pot); ends 424.74 mm flat, -108.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 0.01 mm; last row: rest, where table, heldBy -
+POT at 22653: pieces 14, with rows more 2
+   stack.Donnie.5: tenth's last row 22730; 70 rows more in 1 runs, ticks 23089 to 23158 (436 to 505 after the pot); ends 345.80 mm flat, -42.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 383.08 mm; last row: rest, where table, heldBy -
+   stack.Vince.13: tenth's last row 22724; 66 rows more in 1 runs, ticks 25500 to 25565 (2847 to 2912 after the pot); ends 365.98 mm flat, -12.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 372.95 mm; last row: rest, where table, heldBy -
+POT at 28736: pieces 11, with rows more 2
+   stack.Donnie.10: tenth's last row 28817; 75 rows more in 1 runs, ticks 30655 to 30729 (1919 to 1993 after the pot); ends 386.66 mm flat, -6.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 458.76 mm; last row: rest, where table, heldBy -
+   stack.Donnie.5: tenth's last row 28816; 80 rows more in 1 runs, ticks 29097 to 29176 (361 to 440 after the pot); ends 408.11 mm flat, -30.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 487.33 mm; last row: rest, where table, heldBy -
+POT at 33632: pieces 20, with rows more 3
+   stack.Donnie.5: tenth's last row 33722; 78 rows more in 1 runs, ticks 33986 to 34063 (354 to 431 after the pot); ends 348.18 mm flat, -54.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 366.36 mm; last row: rest, where table, heldBy -
+   stack.Sal.11: tenth's last row 33728; 85 rows more in 1 runs, ticks 36471 to 36555 (2839 to 2923 after the pot); ends 390.15 mm flat, -36.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 426.55 mm; last row: rest, where table, heldBy -
+   stack.You.11: tenth's last row 33725; 84 rows more in 1 runs, ticks 36474 to 36557 (2842 to 2925 after the pot); ends 437.61 mm flat, -30.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 479.92 mm; last row: rest, where table, heldBy -
+POT at 39446: pieces 17, with rows more 3
+   stack.Donnie.13: tenth's last row 39532; 67 rows more in 1 runs, ticks 41471 to 41537 (2025 to 2091 after the pot); ends 403.89 mm flat, -66.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 411.12 mm; last row: rest, where table, heldBy -
+   stack.Sal.11: tenth's last row 39511; 85 rows more in 1 runs, ticks 41805 to 41889 (2359 to 2443 after the pot); ends 342.23 mm flat, -54.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 382.75 mm; last row: rest, where table, heldBy -
+   stack.Vince.2: tenth's last row 39523; 72 rows more in 2 runs, ticks 39777 to 40041 (331 to 595 after the pot); ends 380.59 mm flat, -78.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 410.95 mm; last row: rest, where table, heldBy -
+POT at 43848: pieces 14, with rows more 2
+   stack.Donnie.0: tenth's last row 43925; 73 rows more in 1 runs, ticks 44232 to 44304 (384 to 456 after the pot); ends 412.44 mm flat, -30.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 409.43 mm; last row: rest, where table, heldBy -
+   stack.You.10: tenth's last row 43922; 72 rows more in 1 runs, ticks 45909 to 45980 (2061 to 2132 after the pot); ends 350.97 mm flat, -18.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 448.20 mm; last row: rest, where table, heldBy -
+POT at 48545: pieces 15, with rows more 3
+   stack.Donnie.0: tenth's last row 48616; 72 rows more in 1 runs, ticks 50084 to 50155 (1539 to 1610 after the pot); ends 382.07 mm flat, -84.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 419.27 mm; last row: rest, where table, heldBy -
+   stack.Donnie.19: tenth's last row 48610; 71 rows more in 2 runs, ticks 48617 to 48906 (72 to 361 after the pot); ends 340.35 mm flat, -90.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 377.59 mm; last row: rest, where table, heldBy -
+   stack.You.10: tenth's last row 48607; 9 rows more in 1 runs, ticks 48616 to 48624 (71 to 79 after the pot); ends 0.00 mm flat, +6.00 mm in height from the tenth's last [up in place]; drawn off the thing at the most 0.00 mm; last row: rest, where table, heldBy -
+POT at 52447: pieces 11, with rows more 4
+   stack.Donnie.0: tenth's last row 52500; 10 rows more in 1 runs, ticks 52502 to 52511 (55 to 64 after the pot); ends 0.00 mm flat, -6.00 mm in height from the tenth's last [down 6 mm in place]; drawn off the thing at the most 0.00 mm; last row: rest, where table, heldBy -
+   stack.Donnie.18: tenth's last row 52491; 14 rows more in 1 runs, ticks 52500 to 52513 (53 to 66 after the pot); ends 0.00 mm flat, +18.00 mm in height from the tenth's last [up in place]; drawn off the thing at the most 0.00 mm; last row: rest, where table, heldBy -
+   stack.Sal.13: tenth's last row 52514; 75 rows more in 2 runs, ticks 52778 to 53054 (331 to 607 after the pot); ends 383.55 mm flat, -90.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 412.86 mm; last row: rest, where table, heldBy -
+   stack.You.13: tenth's last row 52497; 10 rows more in 1 runs, ticks 52501 to 52510 (54 to 63 after the pot); ends 0.00 mm flat, -6.00 mm in height from the tenth's last [down 6 mm in place]; drawn off the thing at the most 0.00 mm; last row: rest, where table, heldBy -
+POT at 57687: pieces 22, with rows more 1
+   stack.Sal.5: tenth's last row 57782; 82 rows more in 1 runs, ticks 58071 to 58152 (384 to 465 after the pot); ends 405.60 mm flat, -66.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 497.10 mm; last row: rest, where table, heldBy -
+POT at 62095: pieces 12, with rows more 2
+   stack.Donnie.18: tenth's last row 62165; 74 rows more in 1 runs, ticks 64466 to 64539 (2371 to 2444 after the pot); ends 382.07 mm flat, -60.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 421.32 mm; last row: rest, where table, heldBy -
+   stack.Vince.4: tenth's last row 62166; 63 rows more in 1 runs, ticks 62396 to 62458 (301 to 363 after the pot); ends 345.33 mm flat, -90.00 mm in height from the tenth's last [over 100 mm away]; drawn off the thing at the most 382.63 mm; last row: rest, where table, heldBy -
+POT at 69812: pieces 26, with rows more 0
+ALL: pieces with rows more 28; rows more 1699; pieces in the eleventh and not in the tenth 0
+HOW THEY END against the tenth's last row: over 100 mm away: 24 | up in place: 2 | down 6 mm in place: 2
+ON THE ROWS MORE: the drawn over 1 mm from the thing's place on 1325 rows; at the most 497.10 mm
