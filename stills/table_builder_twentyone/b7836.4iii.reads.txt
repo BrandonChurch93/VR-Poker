@@ -105,3 +105,28 @@ FALLEN, written before anything further:
  read; over all 200 pieces the last row stands 8 to 30
  ticks after the end tick, the middle one 17 (N; OLD 8,
  18, 30). Mailed at once under B7834 (2)(c).
+
+ROUND 3, named before it is made, 1:00:17 PM MT:
+ a. A SECOND TOOL, /tmp/b7836c.py (pushed beside this as
+    b7836c.py.txt), parsed, not yet run: the NAMES behind
+    the counts: each pair from under or over that stands
+    on carried rows alone, and each pair that by last rows
+    is under 6 mm apart and under 63 mm flat, with the
+    same on the last tick printed for both. Run as:
+    python3 /tmp/b7836c.py > /home/user/prints/
+    b7836c.raw.txt; one run.
+ b. a search of my own paper /home/user/prints/
+    b7830.3iv11.paper.txt (a3eb6864) for lines holding
+    "21" and "30": line numbers and the lines, cut at 80.
+ FORECAST
+ z1 the 5 pairs on carried rows alone are the same 5 on
+    N and on S_N; OLD's 5 hold at least 3 of them.
+ z2 in each of them the piece with no row is the SECOND
+    (the one at its end), its last row under 12 ticks
+    before.
+ z3 the one pair by last rows is stack.Donnie.0 and
+    stack.Sal.9 of the pot at 52,447 on N, 839.00 and
+    839.00; on the last tick printed for both (52,500)
+    Sal.9 stands at 845.00.
+ z4 the paper's line with "21" and "30" speaks of the
+    pieces of its two piles, not of all 200.
