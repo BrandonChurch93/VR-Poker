@@ -92,3 +92,9 @@ THE PLAIN PAGE, ONE LINE MORE, written 3:15:38 PM MT:
  into the five lines of 182110a1, from b7841.5.39.
  paper.txt: "ALL THE POT'S PIECES ON ONE TICK". No
  other line is changed but the time in its head.
+
+THE PLAIN PAGE TO BE TOUCHED AGAIN, written 3:25:33 PM
+ MT. NAMED BEFORE IT IS MADE: a read of my own page
+ /home/user/prints/b7901.4b.paper.txt, whole (93
+ lines), to set into it what entries 40 to 45 give
+ (fa3b09b2 to a1c2a07c) and keep it a page.
