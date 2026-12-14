@@ -3293,3 +3293,21 @@ stood. Open: rough's fill, a carry; laughing; the eye.
 ITEM 5: /dev/shm's files, 2,298 MB by df: x 747, f 549, s1 (mine) 348, t
 330, g 121, o 77, others 126; no segments by ipcs. Nothing removed.
 No bar MET. By pgrep nothing runs.
+
+## Mail on B7898 2 and 3 with the roll-up (a loop of mine found running; the fill paper; the shm lines), words committed before sending, 2:50 PM MT Dec 14
+
+(148 words by wc -w)
+
+Mail19, roll-up, B7898 2 and 3 answered, 2:50 PM MT. Root free 1899 MB.
+MISSES: a loop of mine runs: pid 8819, bash /dev/shm/q/run.sh, my idle
+queue, since Dec 8; my pgrep never looked for it. Default: left as it is;
+stopped only on your word. "None is kept" typed thrice before an ls. F303,
+F305, F310, F311 fell; F322 half.
+PAPERS: f0017d048 census: 122 stills kept. 3500ca7db trial: the whole sum,
+nothing fitted, on three unseen stills: 0.0018, 0.0008, 0.0003. d22a7b901
+sheen: small; cheek paint's red over green unexplained. 8e566a915 B7898 2,
+3: rough HAS film's fill by the same lines (lights.ts 967, 1091): nothing
+needs typing; by px at most 0.1818 of the bounce (film 0.1815); /dev/shm a
+line a folder. F316 to F321, F323 stood. Items 398, 399.
+NEXT: the laugh, by file.
+No bar MET. Nothing named, offered or laid. By pgrep nothing runs.
