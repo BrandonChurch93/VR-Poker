@@ -1,0 +1,3001 @@
+{
+ "what": "B7809 4: the lamp's bounce, in its own colour and grey, searched beside the cheek's paint under parts one, two and three's lightness on the four placed pictures; by sum on kept stills; no start, nothing painted, no copy opened",
+ "ranges used, dark px out: part one rest, laugh; part two rest, laugh": [
+  [
+   1.0731,
+   1.1081
+  ],
+  [
+   1.0273,
+   1.0934
+  ],
+  [
+   1.022,
+   1.0896
+  ],
+  [
+   0.9624,
+   1.1951
+  ]
+ ],
+ "the paint's lightness, cheek over jaw": {
+  "film": 0.7979,
+  "rough": 0.7989
+ },
+ "the ranges used: one, two, three lightness, three red over green, the outer box's lightness": {
+  "Rest": [
+   [
+    1.0731,
+    1.1081
+   ],
+   [
+    1.022,
+    1.0896
+   ],
+   [
+    0.9552,
+    0.9984
+   ],
+   [
+    1.0139,
+    1.0249
+   ],
+   [
+    0.9774,
+    0.9917
+   ]
+  ],
+  "Laugh": [
+   [
+    1.0273,
+    1.0934
+   ],
+   [
+    0.9624,
+    1.1951
+   ],
+   [
+    0.8934,
+    1.0659
+   ],
+   [
+    1.0145,
+    1.0466
+   ],
+   [
+    0.8815,
+    1.0386
+   ]
+  ]
+ },
+ "CHECK the boxes of the two jsons against TB and OB": [
+  [
+   0.03,
+   0.07,
+   -0.142,
+   -0.124
+  ],
+  [
+   0.03,
+   0.07,
+   -0.142,
+   -0.124
+  ],
+  [
+   0.07,
+   0.11,
+   -0.11,
+   -0.092
+  ],
+  [
+   0.07,
+   0.11,
+   -0.11,
+   -0.092
+  ]
+ ],
+ "by file": {
+  "sky, ground, strength": [
+   "#ffe6c2",
+   "#000000",
+   0.49
+  ],
+  "the sky, linear": [
+   1.0,
+   0.7913,
+   0.5395
+  ],
+  "its grey (linear level)": 0.817487,
+  "G4 - A is U times, by channel": [
+   2.2699,
+   3.1324,
+   5.0613
+  ]
+ },
+ "CHECK of the line, on A's boxes": {
+  "cheek": {
+   "px": 356,
+   "U from G4 over U from B2, by channel (1.00 is the line)": [
+    0.993,
+    1.0016,
+    0.9992
+   ],
+   "the bounce's share of A's light, by channel (U from B2)": [
+    0.4554,
+    0.4573,
+    0.459
+   ],
+   "px with a channel at 254 or over: A, B2, G4": [
+    0,
+    5,
+    57
+   ],
+   "px where B2 is under A (any channel, by over 1e-4)": 0
+  },
+  "jaw": {
+   "px": 344,
+   "U from G4 over U from B2, by channel (1.00 is the line)": [
+    0.8772,
+    0.9619,
+    1.0447
+   ],
+   "the bounce's share of A's light, by channel (U from B2)": [
+    0.2525,
+    0.2559,
+    0.2552
+   ],
+   "px with a channel at 254 or over: A, B2, G4": [
+    0,
+    0,
+    0
+   ],
+   "px where B2 is under A (any channel, by over 1e-4)": 0
+  },
+  "under the jaw": {
+   "px": 424,
+   "U from G4 over U from B2, by channel (1.00 is the line)": [
+    0.9019,
+    1.0274,
+    1.145
+   ],
+   "the bounce's share of A's light, by channel (U from B2)": [
+    0.1757,
+    0.1761,
+    0.1761
+   ],
+   "px with a channel at 254 or over: A, B2, G4": [
+    0,
+    0,
+    0
+   ],
+   "px where B2 is under A (any channel, by over 1e-4)": 0
+  },
+  "outer": {
+   "px": 645,
+   "U from G4 over U from B2, by channel (1.00 is the line)": [
+    1.001,
+    1.0009,
+    0.9993
+   ],
+   "the bounce's share of A's light, by channel (U from B2)": [
+    0.6099,
+    0.6179,
+    0.6204
+   ],
+   "px with a channel at 254 or over: A, B2, G4": [
+    0,
+    0,
+    0
+   ],
+   "px where B2 is under A (any channel, by over 1e-4)": 0
+  }
+ },
+ "cells": {
+  "filmRest": {
+   "px: cheek, jaw, under the jaw, outer": [
+    356,
+    344,
+    424,
+    645
+   ],
+   "as it stands: one, two, three lightness, three red over green, outer": [
+    1.275,
+    0.8175,
+    0.9746,
+    1.0373,
+    1.3959
+   ],
+   "CHECK the sum at no change": [
+    1.275,
+    0.8175,
+    0.9746,
+    1.0373,
+    1.3952
+   ],
+   "as it stands: room to the range's end by part (under 0 is a miss)": [
+    -0.1669,
+    -0.2045,
+    0.0194,
+    -0.0124,
+    -0.4042
+   ]
+  },
+  "filmLaugh": {
+   "px: cheek, jaw, under the jaw, outer": [
+    274,
+    467,
+    404,
+    868
+   ],
+   "as it stands: one, two, three lightness, three red over green, outer": [
+    1.2144,
+    0.8572,
+    0.963,
+    1.0628,
+    1.4216
+   ],
+   "CHECK the sum at no change": [
+    1.2138,
+    0.8579,
+    0.963,
+    1.0628,
+    1.4216
+   ],
+   "as it stands: room to the range's end by part (under 0 is a miss)": [
+    -0.121,
+    -0.1052,
+    0.0696,
+    -0.0162,
+    -0.383
+   ]
+  },
+  "roughLaugh": {
+   "px: cheek, jaw, under the jaw, outer": [
+    256,
+    474,
+    371,
+    1030
+   ],
+   "as it stands: one, two, three lightness, three red over green, outer": [
+    1.1978,
+    0.8649,
+    0.9478,
+    1.0802,
+    1.3993
+   ],
+   "CHECK the sum at no change": [
+    1.1971,
+    0.8657,
+    0.9478,
+    1.0802,
+    1.3993
+   ],
+   "as it stands: room to the range's end by part (under 0 is a miss)": [
+    -0.1044,
+    -0.0975,
+    0.0544,
+    -0.0336,
+    -0.3607
+   ]
+  },
+  "roughRest": {
+   "px: cheek, jaw, under the jaw, outer": [
+    347,
+    344,
+    424,
+    654
+   ],
+   "as it stands: one, two, three lightness, three red over green, outer": [
+    1.2754,
+    0.8181,
+    0.9749,
+    1.0374,
+    1.4069
+   ],
+   "CHECK the sum at no change": [
+    1.2754,
+    0.8181,
+    0.9749,
+    1.0374,
+    1.4069
+   ],
+   "as it stands: room to the range's end by part (under 0 is a miss)": [
+    -0.1673,
+    -0.2039,
+    0.0197,
+    -0.0125,
+    -0.4152
+   ]
+  }
+ },
+ "by level of the bounce": {
+  "own 0.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.3798,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.3798,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.4306,
+      0.6422,
+      0.9267,
+      1.0667,
+      1.8089
+     ],
+     "filmLaugh": [
+      1.3387,
+      0.7106,
+      0.9279,
+      1.093,
+      1.9187
+     ],
+     "roughLaugh": [
+      1.3178,
+      0.7163,
+      0.9162,
+      1.1107,
+      1.828
+     ],
+     "roughRest": [
+      1.4314,
+      0.6425,
+      0.9259,
+      1.0678,
+      1.8975
+     ]
+    },
+    "the outer box's room, least of the four": -0.9058,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     2.15
+    ],
+    "room (one, two, three's lightness)": -0.0917,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0917,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      0.9991,
+      0.9303,
+      0.9267,
+      1.0667,
+      1.8089
+     ],
+     "filmLaugh": [
+      0.9547,
+      0.9874,
+      0.9279,
+      1.093,
+      1.9187
+     ],
+     "roughLaugh": [
+      0.9432,
+      0.9889,
+      0.9162,
+      1.1107,
+      1.828
+     ],
+     "roughRest": [
+      0.9992,
+      0.932,
+      0.9259,
+      1.0678,
+      1.8975
+     ]
+    },
+    "the outer box's room, least of the four": -0.9058,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     2.1
+    ],
+    "room (one, two, three's lightness)": -0.1161,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.1161,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      0.9686,
+      0.9059,
+      0.9267,
+      1.0667,
+      1.8089
+     ],
+     "filmLaugh": [
+      0.929,
+      0.9637,
+      0.9279,
+      1.093,
+      1.9187
+     ],
+     "roughLaugh": [
+      0.9177,
+      0.9665,
+      0.9162,
+      1.1107,
+      1.828
+     ],
+     "roughRest": [
+      0.9688,
+      0.9076,
+      0.9259,
+      1.0678,
+      1.8975
+     ]
+    },
+    "the outer box's room, least of the four": -0.9058,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.8089,
+    -0.8172
+   ]
+  },
+  "own 0.5": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.2757,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.2757,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.3418,
+      0.7463,
+      0.9553,
+      1.05,
+      1.659
+     ],
+     "filmLaugh": [
+      1.267,
+      0.7984,
+      0.9483,
+      1.0759,
+      1.7317
+     ],
+     "roughLaugh": [
+      1.2489,
+      0.8039,
+      0.9352,
+      1.0934,
+      1.6882
+     ],
+     "roughRest": [
+      1.3421,
+      0.7472,
+      0.9554,
+      1.0502,
+      1.6718
+     ]
+    },
+    "the outer box's room, least of the four": -0.6931,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     1.85
+    ],
+    "room (one, two, three's lightness)": -0.0439,
+    "what binds": [
+     "roughLaugh",
+     "one"
+    ],
+    "room with three's red over green too": -0.0468,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0367,
+      0.9817,
+      0.9553,
+      1.05,
+      1.659
+     ],
+     "filmLaugh": [
+      0.9958,
+      1.0165,
+      0.9483,
+      1.0759,
+      1.7317
+     ],
+     "roughLaugh": [
+      0.9834,
+      1.021,
+      0.9352,
+      1.0934,
+      1.6882
+     ],
+     "roughRest": [
+      1.0369,
+      0.9827,
+      0.9554,
+      1.0502,
+      1.6718
+     ]
+    },
+    "the outer box's room, least of the four": -0.6931,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.8
+    ],
+    "room (one, two, three's lightness)": -0.0644,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0644,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0167,
+      0.9576,
+      0.9553,
+      1.05,
+      1.659
+     ],
+     "filmLaugh": [
+      0.9786,
+      0.9932,
+      0.9483,
+      1.0759,
+      1.7317
+     ],
+     "roughLaugh": [
+      0.9666,
+      0.9977,
+      0.9352,
+      1.0934,
+      1.6882
+     ],
+     "roughRest": [
+      1.017,
+      0.9586,
+      0.9554,
+      1.0502,
+      1.6718
+     ]
+    },
+    "the outer box's room, least of the four": -0.6931,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.659,
+    -0.6673
+   ]
+  },
+  "own 1.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.2045,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.2045,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.275,
+      0.8175,
+      0.9746,
+      1.0373,
+      1.3952
+     ],
+     "filmLaugh": [
+      1.2138,
+      0.8579,
+      0.963,
+      1.0628,
+      1.4216
+     ],
+     "roughLaugh": [
+      1.1971,
+      0.8657,
+      0.9478,
+      1.0802,
+      1.3993
+     ],
+     "roughRest": [
+      1.2754,
+      0.8181,
+      0.9749,
+      1.0374,
+      1.4069
+     ]
+    },
+    "the outer box's room, least of the four": -0.4152,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     1.65
+    ],
+    "room (one, two, three's lightness)": -0.0268,
+    "what binds": [
+     "roughLaugh",
+     "one"
+    ],
+    "room with three's red over green too": -0.0336,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0566,
+      1.0037,
+      0.9746,
+      1.0373,
+      1.3952
+     ],
+     "filmLaugh": [
+      1.0137,
+      1.0391,
+      0.963,
+      1.0628,
+      1.4216
+     ],
+     "roughLaugh": [
+      1.0005,
+      1.0476,
+      0.9478,
+      1.0802,
+      1.3993
+     ],
+     "roughRest": [
+      1.0568,
+      1.0043,
+      0.9749,
+      1.0374,
+      1.4069
+     ]
+    },
+    "the outer box's room, least of the four": -0.4152,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0039
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.6
+    ],
+    "room (one, two, three's lightness)": -0.0414,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0414,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0448,
+      0.9806,
+      0.9746,
+      1.0373,
+      1.3952
+     ],
+     "filmLaugh": [
+      1.0039,
+      1.0168,
+      0.963,
+      1.0628,
+      1.4216
+     ],
+     "roughLaugh": [
+      0.9908,
+      1.0252,
+      0.9478,
+      1.0802,
+      1.3993
+     ],
+     "roughRest": [
+      1.0452,
+      0.9812,
+      0.9749,
+      1.0374,
+      1.4069
+     ]
+    },
+    "the outer box's room, least of the four": -0.4152,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.3952,
+    -0.4035
+   ]
+  },
+  "own 1.5": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.1557,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.1557,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.225,
+      0.8663,
+      0.9873,
+      1.0279,
+      1.2599
+     ],
+     "filmLaugh": [
+      1.1682,
+      0.906,
+      0.9754,
+      1.052,
+      1.2669
+     ],
+     "roughLaugh": [
+      1.1515,
+      0.9161,
+      0.9585,
+      1.0692,
+      1.2481
+     ],
+     "roughRest": [
+      1.2254,
+      0.8667,
+      0.9882,
+      1.0277,
+      1.2658
+     ]
+    },
+    "the outer box's room, least of the four": -0.2741,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     1.5
+    ],
+    "room (one, two, three's lightness)": -0.0169,
+    "what binds": [
+     "roughLaugh",
+     "one"
+    ],
+    "room with three's red over green too": -0.0226,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0692,
+      1.0122,
+      0.9873,
+      1.0279,
+      1.2599
+     ],
+     "filmLaugh": [
+      1.0248,
+      1.0484,
+      0.9754,
+      1.052,
+      1.2669
+     ],
+     "roughLaugh": [
+      1.0104,
+      1.0595,
+      0.9585,
+      1.0692,
+      1.2481
+     ],
+     "roughRest": [
+      1.0694,
+      1.0127,
+      0.9882,
+      1.0277,
+      1.2658
+     ]
+    },
+    "the outer box's room, least of the four": -0.2741,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.1022
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.45
+    ],
+    "room (one, two, three's lightness)": -0.0318,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0318,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0638,
+      0.9902,
+      0.9873,
+      1.0279,
+      1.2599
+     ],
+     "filmLaugh": [
+      1.0208,
+      1.0273,
+      0.9754,
+      1.052,
+      1.2669
+     ],
+     "roughLaugh": [
+      1.0066,
+      1.0382,
+      0.9585,
+      1.0692,
+      1.2481
+     ],
+     "roughRest": [
+      1.0641,
+      0.9906,
+      0.9882,
+      1.0277,
+      1.2658
+     ]
+    },
+    "the outer box's room, least of the four": -0.2741,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0078
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.2599,
+    -0.2682
+   ]
+  },
+  "own 2.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.1211,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.1211,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.1869,
+      0.9009,
+      0.996,
+      1.0208,
+      1.1791
+     ],
+     "filmLaugh": [
+      1.1331,
+      0.9405,
+      0.9836,
+      1.0439,
+      1.1782
+     ],
+     "roughLaugh": [
+      1.1168,
+      0.952,
+      0.9666,
+      1.0609,
+      1.1599
+     ],
+     "roughRest": [
+      1.1873,
+      0.9012,
+      0.9975,
+      1.0203,
+      1.1833
+     ]
+    },
+    "the outer box's room, least of the four": -0.1916,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0508
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     1.35
+    ],
+    "room (one, two, three's lightness)": -0.0132,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0143,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0856,
+      1.0088,
+      0.996,
+      1.0208,
+      1.1791
+     ],
+     "filmLaugh": [
+      1.0382,
+      1.045,
+      0.9836,
+      1.0439,
+      1.1782
+     ],
+     "roughLaugh": [
+      1.0233,
+      1.0573,
+      0.9666,
+      1.0609,
+      1.1599
+     ],
+     "roughRest": [
+      1.0857,
+      1.0091,
+      0.9975,
+      1.0203,
+      1.1833
+     ]
+    },
+    "the outer box's room, least of the four": -0.1916,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.4453
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.35
+    ],
+    "room (one, two, three's lightness)": -0.025,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.025,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0713,
+      0.997,
+      0.996,
+      1.0208,
+      1.1791
+     ],
+     "filmLaugh": [
+      1.0274,
+      1.0341,
+      0.9836,
+      1.0439,
+      1.1782
+     ],
+     "roughLaugh": [
+      1.0127,
+      1.0463,
+      0.9666,
+      1.0609,
+      1.1599
+     ],
+     "roughRest": [
+      1.0716,
+      0.9973,
+      0.9975,
+      1.0203,
+      1.1833
+     ]
+    },
+    "the outer box's room, least of the four": -0.1916,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.1387
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.1791,
+    -0.1874
+   ]
+  },
+  "own 3.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0776,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0776,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.1327,
+      0.9444,
+      1.0075,
+      1.0106,
+      1.0944
+     ],
+     "filmLaugh": [
+      1.0835,
+      0.9823,
+      0.9937,
+      1.0323,
+      1.084
+     ],
+     "roughLaugh": [
+      1.0671,
+      0.9964,
+      0.9766,
+      1.049,
+      1.0659
+     ],
+     "roughRest": [
+      1.133,
+      0.9447,
+      1.0089,
+      1.0101,
+      1.0961
+     ]
+    },
+    "the outer box's room, least of the four": -0.1044,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.3711
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.3,
+     1.2
+    ],
+    "room (one, two, three's lightness)": -0.0159,
+    "what binds": [
+     "roughLaugh",
+     "one"
+    ],
+    "room with three's red over green too": -0.0159,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.077,
+      1.0061,
+      1.0075,
+      1.0106,
+      1.0944
+     ],
+     "filmLaugh": [
+      1.027,
+      1.0402,
+      0.9937,
+      1.0323,
+      1.084
+     ],
+     "roughLaugh": [
+      1.0114,
+      1.0549,
+      0.9766,
+      1.049,
+      1.0659
+     ],
+     "roughRest": [
+      1.0772,
+      1.0063,
+      1.0089,
+      1.0101,
+      1.0961
+     ]
+    },
+    "the outer box's room, least of the four": -0.1044,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.8869
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.2
+    ],
+    "room (one, two, three's lightness)": -0.0219,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0219,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0749,
+      1.0001,
+      1.0075,
+      1.0106,
+      1.0944
+     ],
+     "filmLaugh": [
+      1.0276,
+      1.0351,
+      0.9937,
+      1.0323,
+      1.084
+     ],
+     "roughLaugh": [
+      1.0118,
+      1.0497,
+      0.9766,
+      1.049,
+      1.0659
+     ],
+     "roughRest": [
+      1.0752,
+      1.0003,
+      1.0089,
+      1.0101,
+      1.0961
+     ]
+    },
+    "the outer box's room, least of the four": -0.1044,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.6445
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.0944,
+    -0.1027
+   ]
+  },
+  "own 4.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0537,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0537,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0943,
+      0.9683,
+      1.0143,
+      1.004,
+      1.0498
+     ],
+     "filmLaugh": [
+      1.0465,
+      1.0039,
+      0.9993,
+      1.0241,
+      1.0367
+     ],
+     "roughLaugh": [
+      1.0309,
+      1.0176,
+      0.9844,
+      1.0393,
+      1.0205
+     ],
+     "roughRest": [
+      1.0946,
+      0.9685,
+      1.0156,
+      1.0035,
+      1.0508
+     ]
+    },
+    "the outer box's room, least of the four": -0.0591,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.6836
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.15,
+     1.1
+    ],
+    "room (one, two, three's lightness)": -0.0269,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0269,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.063,
+      0.9951,
+      1.0143,
+      1.004,
+      1.0498
+     ],
+     "filmLaugh": [
+      1.0169,
+      1.0294,
+      0.9993,
+      1.0241,
+      1.0367
+     ],
+     "roughLaugh": [
+      1.002,
+      1.0434,
+      0.9844,
+      1.0393,
+      1.0205
+     ],
+     "roughRest": [
+      1.0631,
+      0.9953,
+      1.0156,
+      1.0035,
+      1.0508
+     ]
+    },
+    "the outer box's room, least of the four": -0.0591,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.15,
+     1.1
+    ],
+    "room (one, two, three's lightness)": -0.0269,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0269,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.063,
+      0.9951,
+      1.0143,
+      1.004,
+      1.0498
+     ],
+     "filmLaugh": [
+      1.0169,
+      1.0294,
+      0.9993,
+      1.0241,
+      1.0367
+     ],
+     "roughLaugh": [
+      1.002,
+      1.0434,
+      0.9844,
+      1.0393,
+      1.0205
+     ],
+     "roughRest": [
+      1.0631,
+      0.9953,
+      1.0156,
+      1.0035,
+      1.0508
+     ]
+    },
+    "the outer box's room, least of the four": -0.0591,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.0498,
+    -0.0581
+   ]
+  },
+  "own 5.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0412,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0412,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0612,
+      0.9808,
+      1.0185,
+      0.9995,
+      1.0254
+     ],
+     "filmLaugh": [
+      1.0183,
+      1.0139,
+      1.004,
+      1.0174,
+      1.0111
+     ],
+     "roughLaugh": [
+      1.0037,
+      1.0279,
+      0.9901,
+      1.0315,
+      0.9956
+     ],
+     "roughRest": [
+      1.0612,
+      0.9809,
+      1.0191,
+      0.999,
+      1.0261
+     ]
+    },
+    "the outer box's room, least of the four": -0.0344,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0337,
+    "what binds": [
+     "roughLaugh",
+     "one"
+    ],
+    "room with three's red over green too": -0.0337,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0497,
+      0.9886,
+      1.0185,
+      0.9995,
+      1.0254
+     ],
+     "filmLaugh": [
+      1.008,
+      1.0215,
+      1.004,
+      1.0174,
+      1.0111
+     ],
+     "roughLaugh": [
+      0.9936,
+      1.0356,
+      0.9901,
+      1.0315,
+      0.9956
+     ],
+     "roughRest": [
+      1.0497,
+      0.9887,
+      1.0191,
+      0.999,
+      1.0261
+     ]
+    },
+    "the outer box's room, least of the four": -0.0344,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0337,
+    "what binds": [
+     "roughLaugh",
+     "one"
+    ],
+    "room with three's red over green too": -0.0337,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0497,
+      0.9886,
+      1.0185,
+      0.9995,
+      1.0254
+     ],
+     "filmLaugh": [
+      1.008,
+      1.0215,
+      1.004,
+      1.0174,
+      1.0111
+     ],
+     "roughLaugh": [
+      0.9936,
+      1.0356,
+      0.9901,
+      1.0315,
+      0.9956
+     ],
+     "roughRest": [
+      1.0497,
+      0.9887,
+      1.0191,
+      0.999,
+      1.0261
+     ]
+    },
+    "the outer box's room, least of the four": -0.0344,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.0254,
+    -0.0337
+   ]
+  },
+  "own 6.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0421,
+    "what binds": [
+     "roughLaugh",
+     "one"
+    ],
+    "room with three's red over green too": -0.0421,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0355,
+      0.9878,
+      1.021,
+      0.9959,
+      1.0109
+     ],
+     "filmLaugh": [
+      0.999,
+      1.0191,
+      1.0072,
+      1.011,
+      0.9961
+     ],
+     "roughLaugh": [
+      0.9852,
+      1.0325,
+      0.9948,
+      1.0241,
+      0.9817
+     ],
+     "roughRest": [
+      1.0357,
+      0.9879,
+      1.0216,
+      0.9954,
+      1.0114
+     ]
+    },
+    "the outer box's room, least of the four": -0.0197,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     0.9,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0378,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0378,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0405,
+      0.9842,
+      1.021,
+      0.9959,
+      1.0109
+     ],
+     "filmLaugh": [
+      1.0035,
+      1.0157,
+      1.0072,
+      1.011,
+      0.9961
+     ],
+     "roughLaugh": [
+      0.9897,
+      1.029,
+      0.9948,
+      1.0241,
+      0.9817
+     ],
+     "roughRest": [
+      1.0407,
+      0.9843,
+      1.0216,
+      0.9954,
+      1.0114
+     ]
+    },
+    "the outer box's room, least of the four": -0.0197,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     0.9,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0378,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0378,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0405,
+      0.9842,
+      1.021,
+      0.9959,
+      1.0109
+     ],
+     "filmLaugh": [
+      1.0035,
+      1.0157,
+      1.0072,
+      1.011,
+      0.9961
+     ],
+     "roughLaugh": [
+      0.9897,
+      1.029,
+      0.9948,
+      1.0241,
+      0.9817
+     ],
+     "roughRest": [
+      1.0407,
+      0.9843,
+      1.0216,
+      0.9954,
+      1.0114
+     ]
+    },
+    "the outer box's room, least of the four": -0.0197,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.0109,
+    -0.0192
+   ]
+  },
+  "own 8.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0632,
+    "what binds": [
+     "filmRest",
+     "one"
+    ],
+    "room with three's red over green too": -0.0632,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0099,
+      0.9965,
+      1.0226,
+      0.987,
+      0.9961
+     ],
+     "filmLaugh": [
+      0.9798,
+      1.0244,
+      1.0104,
+      1.0002,
+      0.9813
+     ],
+     "roughLaugh": [
+      0.9674,
+      1.0364,
+      1.0005,
+      1.0114,
+      0.9689
+     ],
+     "roughRest": [
+      1.0101,
+      0.9966,
+      1.023,
+      0.9865,
+      0.9963
+     ]
+    },
+    "the outer box's room, least of the four": -0.0046,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     0.9,
+     0.9
+    ],
+    "room (one, two, three's lightness)": -0.0426,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0426,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0327,
+      0.9794,
+      1.0226,
+      0.987,
+      0.9961
+     ],
+     "filmLaugh": [
+      1.0002,
+      1.0081,
+      1.0104,
+      1.0002,
+      0.9813
+     ],
+     "roughLaugh": [
+      0.9874,
+      1.0198,
+      1.0005,
+      1.0114,
+      0.9689
+     ],
+     "roughRest": [
+      1.0329,
+      0.9795,
+      1.023,
+      0.9865,
+      0.9963
+     ]
+    },
+    "the outer box's room, least of the four": -0.0046,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     0.9,
+     0.9
+    ],
+    "room (one, two, three's lightness)": -0.0426,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0426,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0327,
+      0.9794,
+      1.0226,
+      0.987,
+      0.9961
+     ],
+     "filmLaugh": [
+      1.0002,
+      1.0081,
+      1.0104,
+      1.0002,
+      0.9813
+     ],
+     "roughLaugh": [
+      0.9874,
+      1.0198,
+      1.0005,
+      1.0114,
+      0.9689
+     ],
+     "roughRest": [
+      1.0329,
+      0.9795,
+      1.023,
+      0.9865,
+      0.9963
+     ]
+    },
+    "the outer box's room, least of the four": -0.0046,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    0.9961,
+    -0.0044
+   ]
+  },
+  "grey 0.5": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.2807,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.2807,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.3169,
+      0.7413,
+      0.9583,
+      1.0463,
+      1.6721
+     ],
+     "filmLaugh": [
+      1.2466,
+      0.7908,
+      0.9522,
+      1.0734,
+      1.7435
+     ],
+     "roughLaugh": [
+      1.2265,
+      0.7982,
+      0.9395,
+      1.0913,
+      1.706
+     ],
+     "roughRest": [
+      1.3173,
+      0.7422,
+      0.9584,
+      1.0464,
+      1.6839
+     ]
+    },
+    "the outer box's room, least of the four": -0.7049,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     1.8
+    ],
+    "room (one, two, three's lightness)": -0.0535,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0535,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0364,
+      0.9685,
+      0.9583,
+      1.0463,
+      1.6721
+     ],
+     "filmLaugh": [
+      0.9944,
+      1.003,
+      0.9522,
+      1.0734,
+      1.7435
+     ],
+     "roughLaugh": [
+      0.9814,
+      1.0071,
+      0.9395,
+      1.0913,
+      1.706
+     ],
+     "roughRest": [
+      1.0367,
+      0.9694,
+      0.9584,
+      1.0464,
+      1.6839
+     ]
+    },
+    "the outer box's room, least of the four": -0.7049,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.8
+    ],
+    "room (one, two, three's lightness)": -0.0767,
+    "what binds": [
+     "roughLaugh",
+     "one"
+    ],
+    "room with three's red over green too": -0.0767,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0009,
+      0.9535,
+      0.9583,
+      1.0463,
+      1.6721
+     ],
+     "filmLaugh": [
+      0.9631,
+      0.9886,
+      0.9522,
+      1.0734,
+      1.7435
+     ],
+     "roughLaugh": [
+      0.9506,
+      0.9927,
+      0.9395,
+      1.0913,
+      1.706
+     ],
+     "roughRest": [
+      1.0013,
+      0.9544,
+      0.9584,
+      1.0464,
+      1.6839
+     ]
+    },
+    "the outer box's room, least of the four": -0.7049,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.6721,
+    -0.6804
+   ]
+  },
+  "grey 1.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.2079,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.2079,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.2505,
+      0.8141,
+      0.9746,
+      1.0341,
+      1.4012
+     ],
+     "filmLaugh": [
+      1.1915,
+      0.8539,
+      0.9631,
+      1.0614,
+      1.4285
+     ],
+     "roughLaugh": [
+      1.1739,
+      0.8616,
+      0.948,
+      1.0792,
+      1.4062
+     ],
+     "roughRest": [
+      1.2511,
+      0.8147,
+      0.9749,
+      1.0341,
+      1.4124
+     ]
+    },
+    "the outer box's room, least of the four": -0.4207,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     1.6
+    ],
+    "room (one, two, three's lightness)": -0.029,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0326,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.058,
+      0.993,
+      0.9746,
+      1.0341,
+      1.4012
+     ],
+     "filmLaugh": [
+      1.0139,
+      1.0287,
+      0.9631,
+      1.0614,
+      1.4285
+     ],
+     "roughLaugh": [
+      0.9995,
+      1.0371,
+      0.948,
+      1.0792,
+      1.4062
+     ],
+     "roughRest": [
+      1.0584,
+      0.9936,
+      0.9749,
+      1.0341,
+      1.4124
+     ]
+    },
+    "the outer box's room, least of the four": -0.4207,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0029
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.55
+    ],
+    "room (one, two, three's lightness)": -0.0524,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0524,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0442,
+      0.9696,
+      0.9746,
+      1.0341,
+      1.4012
+     ],
+     "filmLaugh": [
+      1.0022,
+      1.0061,
+      0.9631,
+      1.0614,
+      1.4285
+     ],
+     "roughLaugh": [
+      0.9881,
+      1.0144,
+      0.948,
+      1.0792,
+      1.4062
+     ],
+     "roughRest": [
+      1.0447,
+      0.9702,
+      0.9749,
+      1.0341,
+      1.4124
+     ]
+    },
+    "the outer box's room, least of the four": -0.4207,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.4012,
+    -0.4095
+   ]
+  },
+  "grey 2.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.1211,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.1211,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.1719,
+      0.9009,
+      0.9921,
+      1.0197,
+      1.1785
+     ],
+     "filmLaugh": [
+      1.1194,
+      0.9414,
+      0.9786,
+      1.0449,
+      1.1761
+     ],
+     "roughLaugh": [
+      1.102,
+      0.9534,
+      0.9609,
+      1.0623,
+      1.157
+     ],
+     "roughRest": [
+      1.1725,
+      0.9012,
+      0.9935,
+      1.0192,
+      1.1832
+     ]
+    },
+    "the outer box's room, least of the four": -0.1915,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     1.35
+    ],
+    "room (one, two, three's lightness)": -0.0113,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0157,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0828,
+      1.0107,
+      0.9921,
+      1.0197,
+      1.1785
+     ],
+     "filmLaugh": [
+      1.0369,
+      1.0482,
+      0.9786,
+      1.0449,
+      1.1761
+     ],
+     "roughLaugh": [
+      1.0208,
+      1.061,
+      0.9609,
+      1.0623,
+      1.157
+     ],
+     "roughRest": [
+      1.0832,
+      1.011,
+      0.9935,
+      1.0192,
+      1.1832
+     ]
+    },
+    "the outer box's room, least of the four": -0.1915,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.1131
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.35
+    ],
+    "room (one, two, three's lightness)": -0.0235,
+    "what binds": [
+     "roughLaugh",
+     "one"
+    ],
+    "room with three's red over green too": -0.0235,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0626,
+      0.9988,
+      0.9921,
+      1.0197,
+      1.1785
+     ],
+     "filmLaugh": [
+      1.0193,
+      1.0368,
+      0.9786,
+      1.0449,
+      1.1761
+     ],
+     "roughLaugh": [
+      1.0038,
+      1.0496,
+      0.9609,
+      1.0623,
+      1.157
+     ],
+     "roughRest": [
+      1.063,
+      0.9991,
+      0.9935,
+      1.0192,
+      1.1832
+     ]
+    },
+    "the outer box's room, least of the four": -0.1915,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0036
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.1785,
+    -0.1868
+   ]
+  },
+  "grey 3.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0747,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0747,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.1267,
+      0.9473,
+      1.0012,
+      1.0118,
+      1.0898
+     ],
+     "filmLaugh": [
+      1.0797,
+      0.9868,
+      0.9855,
+      1.0357,
+      1.0787
+     ],
+     "roughLaugh": [
+      1.0626,
+      1.002,
+      0.9672,
+      1.0524,
+      1.0599
+     ],
+     "roughRest": [
+      1.1272,
+      0.9475,
+      1.0026,
+      1.0113,
+      1.0915
+     ]
+    },
+    "the outer box's room, least of the four": -0.0998,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.0234
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     1.2
+    ],
+    "room (one, two, three's lightness)": -0.0077,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0077,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0894,
+      1.0143,
+      1.0012,
+      1.0118,
+      1.0898
+     ],
+     "filmLaugh": [
+      1.0421,
+      1.0508,
+      0.9855,
+      1.0357,
+      1.0787
+     ],
+     "roughLaugh": [
+      1.0255,
+      1.0666,
+      0.9672,
+      1.0524,
+      1.0599
+     ],
+     "roughRest": [
+      1.0897,
+      1.0145,
+      1.0026,
+      1.0113,
+      1.0915
+     ]
+    },
+    "the outer box's room, least of the four": -0.0998,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.5781
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.2
+    ],
+    "room (one, two, three's lightness)": -0.0172,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0172,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0781,
+      1.0048,
+      1.0012,
+      1.0118,
+      1.0898
+     ],
+     "filmLaugh": [
+      1.0346,
+      1.0423,
+      0.9855,
+      1.0357,
+      1.0787
+     ],
+     "roughLaugh": [
+      1.0184,
+      1.0581,
+      0.9672,
+      1.0524,
+      1.0599
+     ],
+     "roughRest": [
+      1.0785,
+      1.005,
+      1.0026,
+      1.0113,
+      1.0915
+     ]
+    },
+    "the outer box's room, least of the four": -0.0998,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.2461
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.0898,
+    -0.0981
+   ]
+  },
+  "grey 4.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0481,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0481,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0979,
+      0.9739,
+      1.0065,
+      1.0071,
+      1.0436
+     ],
+     "filmLaugh": [
+      1.0548,
+      1.0124,
+      0.9891,
+      1.0297,
+      1.0293
+     ],
+     "roughLaugh": [
+      1.0393,
+      1.0269,
+      0.9732,
+      1.0448,
+      1.0127
+     ],
+     "roughRest": [
+      1.0983,
+      0.974,
+      1.0072,
+      1.0066,
+      1.0447
+     ]
+    },
+    "the outer box's room, least of the four": -0.053,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.2482
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     1.1
+    ],
+    "room (one, two, three's lightness)": -0.0092,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0092,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0827,
+      1.0128,
+      1.0065,
+      1.0071,
+      1.0436
+     ],
+     "filmLaugh": [
+      1.0347,
+      1.0483,
+      0.9891,
+      1.0297,
+      1.0293
+     ],
+     "roughLaugh": [
+      1.0195,
+      1.0631,
+      0.9732,
+      1.0448,
+      1.0127
+     ],
+     "roughRest": [
+      1.083,
+      1.0129,
+      1.0072,
+      1.0066,
+      1.0447
+     ]
+    },
+    "the outer box's room, least of the four": -0.053,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.9883
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.2,
+     1.1
+    ],
+    "room (one, two, three's lightness)": -0.0162,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0162,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0808,
+      1.0058,
+      1.0065,
+      1.0071,
+      1.0436
+     ],
+     "filmLaugh": [
+      1.0357,
+      1.0422,
+      0.9891,
+      1.0297,
+      1.0293
+     ],
+     "roughLaugh": [
+      1.0203,
+      1.057,
+      0.9732,
+      1.0448,
+      1.0127
+     ],
+     "roughRest": [
+      1.0812,
+      1.0059,
+      1.0072,
+      1.0066,
+      1.0447
+     ]
+    },
+    "the outer box's room, least of the four": -0.053,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.6445
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.0436,
+    -0.0519
+   ]
+  },
+  "grey 5.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0326,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0326,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0765,
+      0.9894,
+      1.0097,
+      1.0042,
+      1.0185
+     ],
+     "filmLaugh": [
+      1.0361,
+      1.0252,
+      0.9926,
+      1.0253,
+      1.003
+     ],
+     "roughLaugh": [
+      1.0213,
+      1.04,
+      0.9775,
+      1.0396,
+      0.9871
+     ],
+     "roughRest": [
+      1.0769,
+      0.9895,
+      1.0103,
+      1.0037,
+      1.0192
+     ]
+    },
+    "the outer box's room, least of the four": -0.0275,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.5781
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.15,
+     1.05
+    ],
+    "room (one, two, three's lightness)": -0.0161,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0161,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.069,
+      1.0059,
+      1.0097,
+      1.0042,
+      1.0185
+     ],
+     "filmLaugh": [
+      1.0259,
+      1.0401,
+      0.9926,
+      1.0253,
+      1.003
+     ],
+     "roughLaugh": [
+      1.0112,
+      1.055,
+      0.9775,
+      1.0396,
+      0.9871
+     ],
+     "roughRest": [
+      1.0693,
+      1.006,
+      1.0103,
+      1.0037,
+      1.0192
+     ]
+    },
+    "the outer box's room, least of the four": -0.0275,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.9102
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.15,
+     1.05
+    ],
+    "room (one, two, three's lightness)": -0.0161,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0161,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.069,
+      1.0059,
+      1.0097,
+      1.0042,
+      1.0185
+     ],
+     "filmLaugh": [
+      1.0259,
+      1.0401,
+      0.9926,
+      1.0253,
+      1.003
+     ],
+     "roughLaugh": [
+      1.0112,
+      1.055,
+      0.9775,
+      1.0396,
+      0.9871
+     ],
+     "roughRest": [
+      1.0693,
+      1.006,
+      1.0103,
+      1.0037,
+      1.0192
+     ]
+    },
+    "the outer box's room, least of the four": -0.0275,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.9102
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.0185,
+    -0.0268
+   ]
+  },
+  "grey 6.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0233,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0233,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0597,
+      0.9987,
+      1.0117,
+      1.0024,
+      1.0039
+     ],
+     "filmLaugh": [
+      1.0208,
+      1.0315,
+      0.9952,
+      1.022,
+      0.988
+     ],
+     "roughLaugh": [
+      1.0066,
+      1.0463,
+      0.9809,
+      1.0355,
+      0.9727
+     ],
+     "roughRest": [
+      1.0601,
+      0.9988,
+      1.0122,
+      1.002,
+      1.0044
+     ]
+    },
+    "the outer box's room, least of the four": -0.0127,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.7628
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.05,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0213,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0213,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0603,
+      1.0007,
+      1.0117,
+      1.0024,
+      1.0039
+     ],
+     "filmLaugh": [
+      1.0207,
+      1.0333,
+      0.9952,
+      1.022,
+      0.988
+     ],
+     "roughLaugh": [
+      1.0066,
+      1.0481,
+      0.9809,
+      1.0355,
+      0.9727
+     ],
+     "roughRest": [
+      1.0606,
+      1.0008,
+      1.0122,
+      1.002,
+      1.0044
+     ]
+    },
+    "the outer box's room, least of the four": -0.0127,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.9844
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.05,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0213,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0213,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0603,
+      1.0007,
+      1.0117,
+      1.0024,
+      1.0039
+     ],
+     "filmLaugh": [
+      1.0207,
+      1.0333,
+      0.9952,
+      1.022,
+      0.988
+     ],
+     "roughLaugh": [
+      1.0066,
+      1.0481,
+      0.9809,
+      1.0355,
+      0.9727
+     ],
+     "roughRest": [
+      1.0606,
+      1.0008,
+      1.0122,
+      1.002,
+      1.0044
+     ]
+    },
+    "the outer box's room, least of the four": -0.0127,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.9844
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    1.0039,
+    -0.0122
+   ]
+  },
+  "grey 8.0": {
+   "the paint as it stands": {
+    "cheek red, cheek green-and-blue": [
+     1.0,
+     1.0
+    ],
+    "room (one, two, three's lightness)": -0.0435,
+    "what binds": [
+     "filmRest",
+     "one"
+    ],
+    "room with three's red over green too": -0.0435,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0296,
+      1.0061,
+      1.0138,
+      1.0005,
+      0.9894
+     ],
+     "filmLaugh": [
+      0.9978,
+      1.0349,
+      0.9988,
+      1.0168,
+      0.9736
+     ],
+     "roughLaugh": [
+      0.9857,
+      1.0484,
+      0.9867,
+      1.0284,
+      0.9602
+     ],
+     "roughRest": [
+      1.0297,
+      1.0061,
+      1.0142,
+      1.0001,
+      0.9896
+     ]
+    },
+    "the outer box's room, least of the four": 0.0021,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "pairs of 528 that hold": 0,
+   "with room 0.005 or more, 0.010 or more": [
+    0,
+    0
+   ],
+   "that hold with three's red over green too": 0,
+   "greatest room": {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     0.85
+    ],
+    "room (one, two, three's lightness)": -0.0281,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0281,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0451,
+      0.9939,
+      1.0138,
+      1.0005,
+      0.9894
+     ],
+     "filmLaugh": [
+      1.0116,
+      1.0234,
+      0.9988,
+      1.0168,
+      0.9736
+     ],
+     "roughLaugh": [
+      0.9993,
+      1.0367,
+      0.9867,
+      1.0284,
+      0.9602
+     ],
+     "roughRest": [
+      1.0452,
+      0.994,
+      1.0142,
+      1.0001,
+      0.9896
+     ]
+    },
+    "the outer box's room, least of the four": 0.0021,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "least change of the paint that holds": null,
+   "hold with red at 1.20 or under": 0,
+   "greatest room with red at 1.20 or under": {
+    "cheek red, cheek green-and-blue": [
+     1.1,
+     0.9
+    ],
+    "room (one, two, three's lightness)": -0.0281,
+    "what binds": [
+     "filmRest",
+     "one"
+    ],
+    "room with three's red over green too": -0.0281,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.045,
+      0.9945,
+      1.0138,
+      1.0005,
+      0.9894
+     ],
+     "filmLaugh": [
+      1.0115,
+      1.0239,
+      0.9988,
+      1.0168,
+      0.9736
+     ],
+     "roughLaugh": [
+      0.9992,
+      1.0373,
+      0.9867,
+      1.0284,
+      0.9602
+     ],
+     "roughRest": [
+      1.0451,
+      0.9946,
+      1.0142,
+      1.0001,
+      0.9896
+     ]
+    },
+    "the outer box's room, least of the four": 0.0021,
+    "the cheek box's px at 254 or over, greatest share of the four": 1.0
+   },
+   "the outer box on film rest and its room, the paint as it stands": [
+    0.9894,
+    0.0023
+   ]
+  }
+ },
+ "in all": {
+  "settings": 9504,
+  "hold (one, two, three's lightness)": 0,
+  "hold with three's red over green too": 0,
+  "with room 0.005 or more, 0.010 or more": [
+   0,
+   0
+  ],
+  "the setting of greatest room": [
+   [
+    "grey",
+    3.0
+   ],
+   {
+    "cheek red, cheek green-and-blue": [
+     1.35,
+     1.2
+    ],
+    "room (one, two, three's lightness)": -0.0077,
+    "what binds": [
+     "filmRest",
+     "two"
+    ],
+    "room with three's red over green too": -0.0077,
+    "one, two, three lightness, three red over green, outer by picture": {
+     "filmRest": [
+      1.0894,
+      1.0143,
+      1.0012,
+      1.0118,
+      1.0898
+     ],
+     "filmLaugh": [
+      1.0421,
+      1.0508,
+      0.9855,
+      1.0357,
+      1.0787
+     ],
+     "roughLaugh": [
+      1.0255,
+      1.0666,
+      0.9672,
+      1.0524,
+      1.0599
+     ],
+     "roughRest": [
+      1.0897,
+      1.0145,
+      1.0026,
+      1.0113,
+      1.0915
+     ]
+    },
+    "the outer box's room, least of the four": -0.0998,
+    "the cheek box's px at 254 or over, greatest share of the four": 0.5781
+   }
+  ],
+  "the first cell named is": "filmRest"
+ }
+}
