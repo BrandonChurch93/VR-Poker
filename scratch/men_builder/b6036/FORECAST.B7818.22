@@ -1,0 +1,10 @@
+FORECAST.B7818.22 (men_builder, 11:52 AM MT, Dec 14): for B7818 (4)(vi), the end of kit/05-ARCHITECTURE.md line 20 and the lines of the two kit files I did not read; pushed before the reads by file. No start. NOT TYPED. The kit is read, not touched.
+C102 (a correction; the pushed file is not rewritten): in PAPER.B7818.21 "about 55 to 70 before the money leaves his hand" rested on one stack. SUM over 167 stacks, counts after the sound's count (least / middle / most): the let go Donnie 40 / 48 / 55, Vince 40 / 61 / 95, Sal 44 / 53 / 71; the landing Donnie 52 / 62 / 71, Vince 51 / 74 / 111, Sal 55 / 67 / 86.
+READS, at most 330 lines, cut at 700 letters (line 20 of kit/05 whole, however long):
+- wc -l kit/05-ARCHITECTURE.md kit/08-BUILD-ORDER.md.
+- kit/05-ARCHITECTURE.md whole, to 170 lines.
+- kit/08-BUILD-ORDER.md: its heading lines (rg -n '^#'), 30 at most; its Folders section whole, to 90 lines; and rg -n there for: scenes/table, scenes/men, scenes/sal, src/sound, src/talk, handsteps; 30 at most.
+FORECAST
+- K1. kit/05 line 20 ends with the rule that a scene writes only its own slice of the world and reads others' as plain data (or the like): it names no agent for src/scenes/men.
+- K2. kit/08's Folders section gives each folder one builder: src/scenes/table to a table's builder, src/scenes/sal, vince, donnie to the men's, src/sound to the sound's owner, src/talk to the talk's. src/scenes/men is NOT in it (B7684 (5) STATED so).
+- K3. By the kit the look's cards (WAY T in src/scenes/table/index.ts) are the table's side's change, WAY M (src/scenes/sal/puppet/system.ts) the men's; F1's least change (src/scenes/table/handsteps.ts) the table's. This is a reading of the kit, not a ruling: whose it is stays NOT RULED.
