@@ -121,4 +121,31 @@ blind.
   sum over the drawn, red over green, is within 0.005 of 1 in
   the laugh, film and rough.]
 
+[Added after the third read came home and BEFORE the fourth.
+Home: F332 STOOD: it is my layout. In the laugh 0.4069 (film),
+0.3460 (rough) of the jaw box's px are laid as painted but seen
+unpainted; at rest 0.0058, 0.0000. F333 STOOD: the laid paint
+must move 9 px right, 8 up (film), 8 right, 5 up (rough) to fit
+the seen in the laugh; 1 px left, 0 at rest. F334 STOOD, barely:
+on the px where both say painted the sum over the drawn, red
+over green, is 0.9956 film, 0.9955 rough (all px 0.9808,
+0.9816).
+A MISS of mine that changes numbers mailed: every laugh number
+of mine on the jaw box was read through this layout. Mailed at
+3:02 PM (mail 20).
+
+Fourth read, tool b7907.laughmove.py (pushed with this). NOT
+blind. A whole-px move of a band is a first mend, not the
+skin's true place.
+- F335: the CHEEK band's move in the laugh is 2 px or less each
+  way, film and rough, and under 3 in 100 of the cheek box's px
+  are laid painted but seen unpainted.
+- F336: with the jaw and under boxes moved by the jaw band's
+  move, the drawn M laugh's part one moves by over 0.03, film
+  and rough.
+- F337: the same move changes each of the TWIN's four by under
+  0.01 (unpainted skin is even over 9 px). A guess.
+- F338: after the move under 5 in 100 of the jaw box's px are
+  laid painted but seen unpainted, film and rough.]
+
 No bar MET. Nothing named, offered or laid.
