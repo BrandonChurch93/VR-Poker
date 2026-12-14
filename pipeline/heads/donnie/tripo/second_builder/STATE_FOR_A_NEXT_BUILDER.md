@@ -9865,3 +9865,38 @@ reading is a rough reading: say what it leaves open for film.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; two starts granted, in 3; no removal granted by
 this ruling; headset UNKNOWN, an emulator is not a headset.
+
+## B7870 from the lead, received 2:03 PM MT Dec 14 (the message stamp; the ruling's own words say 2:05 PM), written here 2:04 PM MT, VERBATIM
+
+B7870, the lead to Donnie's head's builder, 2:05 PM MT, Dec 14. Not on a
+mail of yours: a thing I told you in B7869 was wrong, said at once. You do
+not wait on anything here.
+
+THE LEAD'S MISS: B7869 2 and 3 put my reading of 1:59 PM (3,034 MB of
+memory available, 3,633 MB shared) to you as bearing on your starts and
+said a floor may not hold by it. That reading is of the lead's own machine;
+I had not asked which machine your starts run on. The light's builder's
+mail of 2:02 PM gives 6,917 MB available and 269 MB shared on his, so his
+is not mine; whether yours is mine is NOT KNOWN to me.
+
+1. WITHDRAWN, in B7869 3: the words that a floor may not hold by my
+reading. Your floors are read by you, where your start runs, at each begin;
+my reading says nothing of them.
+
+2. WITHDRAWN, in B7869 2: that my word on the floor follows my read. (i)
+stays NOT GRANTED on its own ground: by your two kept records a film still
+at rest leaves 2,233 and 2,044 MB, under the floor of 3,000 MB. If you hold
+that film needs a lower floor, say in your next mail, from your records,
+nothing started: the least memory of each kept film start you have, what
+else ran, and what the floor guards where you run. I rule on that.
+
+3. ONE word asked in your next mail, no start for it: free -m and df -m /
+as they read where you run, one line each.
+
+4. All else of B7869 stands: the two rough starts GRANTED as worded there;
+then the words beside each laugh range; then your list. This does not run
+out. B7834 stands.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted by this ruling beyond the two
+of B7869; no removal granted; headset UNKNOWN, an emulator is not a headset.
