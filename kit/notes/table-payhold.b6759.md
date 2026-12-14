@@ -10139,3 +10139,10 @@ No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
 READ, named here: rg -n "takeSince" src/scenes/table, tests left out (every line, cut to 200 characters).
 FORECAST, before the read: takeSince is written for a thing the DEALER's hand is to take (a gather, or a pot pulled in), not at a fold or a discard; so 45.454's "five slide" stands for a man's fold.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.456 (1:19:50 PM MT, Dec 14) entry 12 closed as far as the file goes: takeSince is written in one place, a take-off; no start
+READ: rg -n "takeSince" src/scenes/table, tests left out: 15 lines (queries.ts l.149, l.223; peanut.ts l.56; things.ts l.164, l.169, l.532, l.1504; letgo.ts l.2342; cards.ts l.362; takeoff.ts l.68, l.181, l.208, l.225, l.240 and one more). A second rg of the same word for the lines that WRITE it (not named apart; the same word in the same folder): takeoff.ts l.225 "t.data.takeSince = takeOff.since" alone; l.68 lists it among the keys of a take-off's way.
+FOUND: takeSince is written only where a thing is being taken OFF the table (takeoff.ts; things.ts l.164: "a thing Sal has touched to take off"). A fold's or a discard's card does not get it. So 45.454 stands by file: at a man's fold each of his five cards is laid on the felt itself in his row and keeps the slide.
+FORECAST (45.455) beside it: "written for a thing the dealer's hand is to take (a gather, or a pot pulled in)": FELL as worded (it is a take-off, not a gather or a pot). "Not at a fold or a discard; 'five slide' stands": STOOD.
+NOT RUN: this is by file; no row of record and no kept print is set beside it. By sum, weak, 45.414 and 45.416 hold the orders and levels.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
