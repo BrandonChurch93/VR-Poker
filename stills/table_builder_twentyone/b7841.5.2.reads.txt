@@ -136,3 +136,37 @@ the world's place. Run as: python3 /tmp/b7841i.py >
  e3 the largest step of the drawn at rest is over 40 mm
     for stack.Vince.12 and stack.You.9 on every print
     (47.19 and 45.40 on the top), not the 30.862.
+
+THE THIRD TOOL RUN 1:38:56 PM MT: exit 0, 21 lines (raw
+ b7841i.raw.txt beside this). Written 1:39:26 PM MT.
+FALLEN, written before anything further:
+ e1 FELL: on the top the three end with 9 last rows
+    drawn at the world's place, not 8 (so does
+    stack.Vince.12: the row it comes in and 8 still),
+    and their longest stand at rest on the top is 15
+    rows (stack.Sal.4, 28,766 to 28,780), 9 (stack.
+    Donnie.14) and 13 (stack.Donnie.8), not under 8. The
+    top's print did NOT close them on that stand: they
+    run to 28,812, 28,813 and 57,765.
+ e2 FELL in part: on OLD and N the three have the drawn
+    at the world's place on their first row (28,737;
+    57,688) and on none of their last; they stand 9
+    rows and are closed (last rows 28,774, 28,780,
+    57,728): that part stood.
+ e3 FELL in part: 47.186 and 45.403 mm on the top and
+    on OLD; on N stack.You.9's largest is 34.552 mm.
+ SEEN, NOT FORECAST: the print of B7715 on the top and
+ the prints of B7640 (OLD) and B7599 (N) do not close a
+ piece by one rule. My line of 66619fa3 ("closes a piece
+ after 8 still ticks at rest") was summed on OLD and N.
+
+ROUND 3, NAMED BEFORE IT IS MADE (my own probes; names
+with KEY left out; a search prints name and line alone)
+ a6 ls /home/user/probes | grep -v -i KEY | head -40
+ a7 grep -n -E 'still|closed|done' over each name of a6
+    holding potcast, cut to name and line number,
+    head -60
+ FORECAST
+ g1 more than one kept probe of the pot cast lies there
+    (print3 to print10 at the least), and the lines that
+    close a piece are not at one line number in them.
