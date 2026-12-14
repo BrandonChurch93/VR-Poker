@@ -1,0 +1,163 @@
+{
+ "what": "B7827 5 (iv): his front-cheek point in the head's rest position by the fit of still A; a MODEL",
+ "hisPointRoom": [
+  0.72,
+  1.18,
+  0.05
+ ],
+ "fit": {
+  "place": [
+   0.7766,
+   1.2874,
+   -0.0129
+  ],
+  "turn": [
+   0.0594,
+   -0.0111,
+   0.0385
+  ],
+  "size": 0.9756
+ },
+ "hisPointHead_m": [
+  0.0714,
+  -0.1038,
+  0.0614
+ ],
+ "backToRoom": [
+  0.72,
+  1.18,
+  0.05
+ ],
+ "onStillA_px": [
+  946.39,
+  586.08
+ ],
+ "fromEye_m": 1.1141,
+ "nearestSeenSkin": {
+  "at_m": [
+   0.0397,
+   -0.0824,
+   0.0228
+  ],
+  "away_m": 0.0543,
+  "seenPx": 19720
+ },
+ "skinUnderHisPointOnStillA": {
+  "at_m": [
+   0.0251,
+   -0.1099,
+   0.0227
+  ],
+  "hisPointBeforeSkin_m": 0.0592,
+  "boxes": {
+   "cheek": {
+    "inside": false,
+    "toMiddle_m": 0.0773,
+    "toNearestEdge_m": 0.0594,
+    "dx_m": -0.0449,
+    "dy_m": -0.0629
+   },
+   "jaw": {
+    "inside": false,
+    "toMiddle_m": 0.0249,
+    "toNearestEdge_m": 0.0049,
+    "dx_m": -0.0249,
+    "dy_m": -0.0009
+   },
+   "under": {
+    "inside": false,
+    "toMiddle_m": 0.034,
+    "toNearestEdge_m": 0.0149,
+    "dx_m": -0.0249,
+    "dy_m": 0.0231
+   },
+   "outer": {
+    "inside": false,
+    "toMiddle_m": 0.0655,
+    "toNearestEdge_m": 0.0449,
+    "dx_m": -0.0649,
+    "dy_m": -0.0089
+   }
+  }
+ },
+ "hisPointItself": {
+  "cheek": {
+   "inside": false,
+   "toMiddle_m": 0.0568,
+   "toNearestEdge_m": 0.0478,
+   "dx_m": 0.0014,
+   "dy_m": -0.0568
+  },
+  "jaw": {
+   "inside": false,
+   "toMiddle_m": 0.0221,
+   "toNearestEdge_m": 0.0014,
+   "dx_m": 0.0214,
+   "dy_m": 0.0052
+  },
+  "under": {
+   "inside": false,
+   "toMiddle_m": 0.0362,
+   "toNearestEdge_m": 0.0203,
+   "dx_m": 0.0214,
+   "dy_m": 0.0292
+  },
+  "outer": {
+   "inside": true,
+   "toMiddle_m": 0.0188,
+   "toNearestEdge_m": 0.0,
+   "dx_m": -0.0186,
+   "dy_m": -0.0028
+  }
+ },
+ "nearestSeenSkinBoxes": {
+  "cheek": {
+   "inside": false,
+   "toMiddle_m": 0.0466,
+   "toNearestEdge_m": 0.0284,
+   "dx_m": -0.0303,
+   "dy_m": -0.0354
+  },
+  "jaw": {
+   "inside": false,
+   "toMiddle_m": 0.0285,
+   "toNearestEdge_m": 0.0176,
+   "dx_m": -0.0103,
+   "dy_m": 0.0266
+  },
+  "under": {
+   "inside": false,
+   "toMiddle_m": 0.0516,
+   "toNearestEdge_m": 0.0416,
+   "dx_m": -0.0103,
+   "dy_m": 0.0506
+  },
+  "outer": {
+   "inside": false,
+   "toMiddle_m": 0.0536,
+   "toNearestEdge_m": 0.0317,
+   "dx_m": -0.0503,
+   "dy_m": 0.0186
+  }
+ },
+ "myCheekBox": {
+  "px": 356,
+  "middleOnSkin_m": [
+   0.0715,
+   -0.0471,
+   -0.003
+  ],
+  "middleOnStillA_px": [
+   978.67,
+   546.57
+  ],
+  "middleRoom": [
+   0.7806,
+   1.2375,
+   0.0541
+  ],
+  "hisPointToMiddle3d_m": 0.0857,
+  "nearestSkinToMiddle3d_m": 0.054,
+  "hisPointToNearestBoxPx3d_m": 0.0731
+ }
+}
