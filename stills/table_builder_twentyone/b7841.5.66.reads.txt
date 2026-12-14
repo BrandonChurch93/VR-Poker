@@ -1,0 +1,22 @@
+MY OWN DEFAULT, ENTRY 66 (set down here; a sum on
+prints in hand, forecast first, said in my next
+mail): entry 63's split by my row's word, on the
+SEED 2 PRINTS OF MY SCRATCH TREES OLD (cea4e0a2), N
+(5a950737) and A (1679c4e3), the same six pots. The
+table's second builder. Written 4:04:56 PM MT, Monday
+December 14. No start; no removal; nothing typed in
+any file of record. Cast by my probes and not by
+the first table. N, C and OLD stay scratch; nothing
+is offered.
+LOOKS AT MY OWN PRINTS, NAMED BEFORE THEY ARE MADE
+ l0 ls /home/user/prints | grep -v -i KEY | grep -E
+    'potcast.*(cea4e0a2|5a950737|1679c4e3).*s2' |
+    head -8 (the three prints' whole names).
+ l1 for each of the three: wc -l, head -1 cut at
+    200, and awk -F'\t' 'NR>1{c[$7]++}END{for(k in
+    c)print c[k]"\t"k}' | sort -t$'\t' -k1,1nr |
+    head -5 | cut -c1-60.
+ FORECAST
+ n1 each of the three has "path" and "rest" in field
+    7 and nothing else but the heads' words.
+ n2 l0 gives three names, one a tree.
