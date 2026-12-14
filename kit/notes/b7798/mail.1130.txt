@@ -1,0 +1,29 @@
+DISK: 1,822 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part, the next line of NOT MET: l.95 (Dec 9: a pot that goes by no hand is drawn with every piece leaving on one tick; "NOT READ" on the later trees).
+FOUND: by file it STANDS on 8f1ae744. My forecast that it would not FELL.
+PAPER: agent/blender-table-trial-payhold0743 68cdfc6f2739272ddbf31ac5e92f457944d6440b (45.349; the read named with its forecast in 45.348 at 067d09d6465739837d27b2f1d08786d893a70e39, pushed first). File: kit/notes/b7798/a349.md.
+GUARD: none found.
+
+BY FILE on 8f1ae744, the table's own files, zero starts:
+- money.ts l.348: the world starts a pot's pieces 3 counts apart, the highest first, each stamped (l.343 to l.346 give B844, 2 as the reason).
+- cards.ts l.111, handsteps.ts l.351: the stamp's first tick is the call's tick, ONE for all the pieces; the 3 counts are not in it.
+- handsteps.ts l.416 to l.437: mvKnown is the tick the action is written (l.427, l.436); where he does not begin the move's action within the wait, mvAlone (l.429).
+- onmove.ts l.38 to l.46: steps from the giver; else, at a seat with a giver, aloneSteps(move, mvKnown); else null (the world's path).
+- handsteps.ts l.456 to l.457: aloneSteps, where known is after the first tick: cutAt = known. l.297 to l.305 (placeOnMove): it stands till the cut and goes from then; no piece's number is read there.
+So with a giver at the seat, no steps for the move and the action written after the first tick, every piece leaves on ONE count. The world's 3 counts are drawn only at a seat with no giver or with the action written by the first tick.
+FORECASTS of 45.348: (1) "3 counts apart, the highest first, each stamped": STOOD. (2) "a piece goes alone from its own path's start, so l.95 does not stand": FELL.
+NOT READ: which pots of a night fall in which case (the givers' answers for "pot" and "take_back" are the men's; carried to me only for a push and a top up). As drawn: no start.
+
+NEXT: the next line of NOT MET a paper can move, named with its forecast in 45.350 before it is made.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:30 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 68cdfc6f2, 11:30:05 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 68cdfc6f, kit/notes/NOTMET.table.md, 148 lines; nothing taken off; Added 45.349.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:30:30 AM MT, Dec 14.

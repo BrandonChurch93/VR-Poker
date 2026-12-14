@@ -9287,3 +9287,9 @@ READ, the table's own files on 8f1ae744, zero starts:
 FORECASTS of 45.348: (1) "3 counts apart, the highest first, each with its by": STOOD (l.348). (2) "where the giver has no answer a piece goes alone from its OWN path's start, so l.95 does not stand on 8f1ae744 by file": FELL: it goes alone from the tick the action was written, one tick for all; l.95 stands by file. The world's 3 counts are drawn only with no giver at the seat or with the action written by the first tick.
 NOT READ: which pots of a night fall in which case (the men's givers' answers for kind "pot" and "take_back" are the men's; CARRIED only for a push and a top up); as drawn: no start.
 Nothing named, offered or laid. No bar MET.
+
+## 45.350 (11:31:01 AM MT, Dec 14) the mail of 11:30:30 AM as sent (kit/notes/b7798/mail.1130.txt); the next read and sum NAMED, the forecast
+THE LINE: NOTMET l.127 (Added 45.280), its end: "The way with a hand is NOT SUMMED", and 45.349's case beside it: a pot whose pieces all leave on one count and go alone.
+NAMED: (1) a read again of src/scenes/table/handsteps.ts l.240 to l.283 (goTicks, firstStepOf, goAt, goTicksBy), for the alone go's counts and its line; (2) sum35.py, by sum, weak, one road, zero starts: the fifteen of 8f1ae744's places in the pot (sum20's pot_of and its ends at a man's piles), all to one man, every piece leaving on ONE count and going alone as placeOnMove has it; counted as sum20 counted: pairs of two pieces both on their way that are in one another (outlines meeting, heights overlapping), of 105; and pairs of a piece on its way in one still lying in the pot.
+FORECAST: in one another on the way: 50 to 80 of 105 for each of the three men (the world's 3 counts apart gave 37, 47, 44); a piece on its way in one still lying: 0 after the first count, since none lies.
+Nothing named, offered or laid. No bar MET.
