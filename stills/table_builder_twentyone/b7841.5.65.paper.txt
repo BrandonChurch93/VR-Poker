@@ -1,0 +1,67 @@
+ENTRY 65, MY OWN DEFAULT: ENTRY 63'S SPLIT ON THE
+TOP'S SEED 1987 PRINT. The table's second builder.
+Written 4:04:17 PM MT, Monday December 14. No start;
+no removal; nothing typed in any file of record. A
+sum on ONE print in hand, cast by my probe and NOT
+CAST by the first table. One seed (1987). My probe
+gives a piece no further row after 8 still counts.
+Headset: UNKNOWN. The look, the tool and the
+forecasts were pushed first (b7841.5.65.reads.txt,
+48 lines; the tool whole as b7841be.py.txt in
+dedbcffb: entry 63's tool with four lines changed).
+
+A MISS, said first: the count of one name in the
+list of my prints was made before the line that
+tells of it was pushed. No number hangs on it.
+
+THE PRINT
+ /home/user/prints/
+ b7705.potcast.07307998.s1987.ticks.txt
+ MEASURED (wc -l; awk -F'\t' 'NR>1{c[$7]++}...',
+ whole in the reads file, l1): 27,588 lines; field 7
+ is "path" on 23,374 rows, "rest" on 4,191, and the
+ words "step mm" on the 22 heads of the later pots.
+
+MEASURED (python3 /tmp/b7841be.py, one run, exit 0;
+raw in /home/user/prints/b7841be.raw.txt, not
+pushed). Entry 60's rule of a pair and of BEFORE,
+AFTER and UNDER WAY, unchanged; the 16 pots drawn
+leaving on one tick on the top (entry 55's):
+                     pair-  both    one of  both
+                     ticks  "path"  each    "rest"
+ both BEFORE           171     171       0       0
+ both AFTER            396      12      35     349
+ one BEFORE one AFTER    0       0       0       0
+ a piece UNDER WAY  61,159  61,001     158       0
+ The four sums are entry 60's (171 | 396 | 61,159).
+ Piece-ticks of the 16 pots by the piece's own
+ state and word:
+  BEFORE    "path"    842   "rest"      0
+  UNDER WAY "path" 13,577   "rest"      0
+  AFTER     "path"  1,689   "rest" 10,164
+ Rows with a field 7 that is neither word: 0.
+
+BESIDE SEED 2 (entry 63, cbfbe46f)
+                     seed 2            seed 1987
+ a piece UNDER WAY   23,124            61,159
+  both "path"        22,967            61,001
+  one of each           156               158
+  both "rest"             1                 0
+
+FORECASTS
+ FELL: m5 (the 396 both AFTER are not all both
+ "rest": 349, 35 and 12).
+ STOOD: m1, m2, m3, m4.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Whether takeSince is set on any piece (my probe
+   prints none; entry 64 read by file that the one
+   line of the first table's files that sets it by
+   "=" does so on a bought thing).
+ - The same split on OLD, N, C or A.
+ - Whether the pile's rule was asked for a piece on
+   these ticks, and by whom.
+ - What is seen from a seat. Nothing is run but the
+   sum.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
