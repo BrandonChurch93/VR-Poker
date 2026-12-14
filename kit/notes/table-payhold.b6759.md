@@ -10567,3 +10567,11 @@ FORECAST (45.499) beside it: "at most two of the six touch the vertex program": 
 THIRD READ, named here: draw.ts l.783 to l.812 (which material l.791 is and what wY and wWide are) and card-atlas.ts l.284 to l.292.
 FORECAST of it: l.791's material is the whiskey IN a glass or a bottle (a level and a width from a number the table holds: how full), and no stack, card or other dry thing gets it; card-atlas.ts l.284 passes a face's place on the sheet of faces to the fragment and writes no place. Weak.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.501 (1:59:21 PM MT, Dec 14) entry 19, third result: the one place that writes a point's place is the whiskey's material; the card's sheet passes a face's place only; a last read named; no start
+READ: draw.ts l.783 to l.812: l.788 "asWhiskey" sets the material's program (l.791): from the row "whiskeyFit" (l.787: shape, heel, heelScale, floor of its fit) it sets a point's height wY (a ring over the foot, l.802) and a width wWide (l.804 to l.812) and writes them at l.813, l.814. card-atlas.ts l.284 to l.290: an attribute of a card's place on the sheet of faces (13 by 4) is added to the uv; no place written.
+FOUND: in my folder the one program that moves a drawn point before the row is the whiskey's (asWhiskey, draw.ts l.788 to l.838): a whiskey's column is fitted to its vessel in the program. A stack, a card and the other dry things get no such step by these lines. Who calls asWhiskey: NOT READ yet.
+FORECAST (45.500) beside it: "the whiskey in a glass or a bottle, a level and a width": STOOD in kind (the row holds the FIT of the vessel: shape, heel, heelScale, floor; "how full" is not in these lines: that word of mine is not shown). "card-atlas passes a face's place and writes no place": STOOD.
+LAST READ, named here: rg -n "asWhiskey\(" src/scenes/table, tests left out (at most 6 lines cut to 200).
+FORECAST of it: one to three calls, each making a whiskey's own material; none for a stack, a card or a prop of the loaded file. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
