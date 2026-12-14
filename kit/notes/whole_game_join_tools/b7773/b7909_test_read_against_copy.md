@@ -55,6 +55,7 @@ Outside this file:
 17. That tests/tools.files.test.ts and tests/tools.hostcredits.test.ts stay green with one more line: by reading only (no line of theirs counts the tool's lines); NOT RUN.
 18. That the new file passes tsc: NOT RUN. It copies the `@ts-expect-error` line of tests/tools.hostcredits.test.ts for the same import.
 19. That the rules as the copy reads them are the rules as the host reads its ignore file: the kit names no source for that and I read none. UNKNOWN.
+    Added 3:20 PM, Dec 14, by B7912 (7): STATED by the lead, from the host's public page on the ignore file (vercel.com/docs/deployments/vercel-ignore, a stored copy dated Mar 12, 2025), the letters not checked by him and not read by me: the file "works similarly to a .gitignore file, but it is specific to Vercel"; one entry a line; an entry may begin with ! to allow; its one example with a slash is /* for the root only. It says nothing of spaces, capital letters or a slash in the middle. UNKNOWN stays.
 20. That an upload was made with the ignore file applied (kit/09 line 83): not this row's, said in its comment.
 
 None of 1 to 20 is mended or added by me. Which of them the test must hold: NOT RULED.

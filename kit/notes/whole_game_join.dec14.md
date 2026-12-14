@@ -596,3 +596,9 @@ Pushed with this entry, before the sitting: `kit/notes/whole_game_join_tools/b77
 Script pushed first in 02e429857ea56f7994c390e29d183c5ff5120094. Sitting 3:15:08 to 3:15:48 PM. Start one (type check): exit 0, 10.124 s, 0 error lines. Start two (3 files): exit 0, 26.135 s, 61 rows, 61 passed, 0 failed. Put back: tool 9020625a, new test out of the tree, status 0, HEAD 07307998, dist 3,915 files with the same digest, 0 files in the temporary folder, 0 chrome. / 1,695 MB throughout. Whole: `kit/notes/whole_game_join_tools/b7773/b7912_one_sitting.result.md` and the four files beside it.
 
 Found beside: tests/tools.files.test.ts leaves one `tools-test-picture-<pid>.png` in out/work/copies each run (25 there, 85,550 bytes). Not removed.
+
+## 3:20:05 PM MT, Dec 14 — (1936) sent; B7912 (8): the test's diff amended on paper
+
+Mail (1936) to the lead, HIGH, clock read 3:18:11 PM: the sitting as it ended, commits 02e429857ea56f7994c390e29d183c5ff5120094 and a9480e561c4fb43b4391b800a40520747b0821a3.
+
+By file, no start: `kit/notes/whole_game_join_tools/b7773/b7912_tools_hostignore_test.diff` (13,238 bytes, sha256 71ea739b34eb95a621198cf81872feb142295dbbca02fe62f10ea765b9eeb295, 227 added, 17 `it`, 37 rows) and `b7912_test_amended.md` (what was put in for 6 (a), (b), (c); read by hand; what it still does not show; forecast of one start, NOT GRANTED). The host's page as STATED by the lead added under item 19 of `b7909_test_read_against_copy.md`. `git apply --check` read twice in the standing tree: exit 0 both; status 0.
