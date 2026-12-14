@@ -433,3 +433,10 @@ Goes on from `kit/notes/whole_game_join.dec13.md` (last entry there: the third r
 
 - (1926) HIGH to the lead, clock read 12:24:09 PM (/ free 1,696 MB at that read): my session's stop of 12:11:31 to 12:13:22 PM, the reader's as STATED, the 3 MB of root.
 - MISS of mine in (1926): it says "six reads from 11:37 AM to 12:23:39 PM". Six is the count of refs in one read. The reads of the watch in that span, by their clock lines in this file and the list `printf … | wc -l`: 15 (11:37:02, 11:40:41, 11:44:05, 11:47:26, 11:50:49, 11:54:24, 11:57:45 AM, 12:01:06, 12:04:31, 12:07:53, 12:11:31, 12:13:22, 12:16:44, 12:19:59, 12:23:39 PM). Nothing moved in any of the 15.
+
+## 12:28:52 PM MT, Dec 14 — (1927) sent; watch; a touch of the page commit on the standing repo's store, found now
+
+- (1927) HIGH to the lead, clock read 12:24:41 PM: my miscount in (1926), 15 reads, not six.
+- Watch, MEASURED 12:28:06 PM: both lines 07307998cb2e; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page branch 0e46adbc9eb7; chain alive; `pgrep -fc 'vitest run'` 0; / free 1,696 MB (1,736,620 KB by `df -k`).
+- Looking for what on root grows (3 MB since 12:11 PM; the files written in the last 15 minutes are the platform's: an rg binary of 5.1 MB at 12:23:51 PM, asi_exec, a log in /tmp), I found: MISS of mine in the page branch's record: 109 old loose objects and 36 pack files of the standing repo's store had their time set at 11:03 AM by the page commit's `git add`, through the alternate. No byte written or changed; root the same before and after. Added to kit/notes/whole_game_join_tools/b7773/b7812_page_branch.07307998.md.
+- Root, by what I hold: 1,699 MB at 12:11:31 PM, 1,697 at 12:13:22, 1,696 at 12:24:09 PM: 3 MB in 13 minutes, all in the minutes after the session went on. 56 MB over 1,640. Whether it goes on falling: UNKNOWN.

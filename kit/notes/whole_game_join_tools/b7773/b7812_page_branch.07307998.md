@@ -16,3 +16,10 @@ Written after a clock read of 11:04:23 AM MT, Dec 14, 2026. All MEASURED unless 
   - index.html in that tree: blob e79034dca3b349e9b048468989a4d88262f05a56, the same as `git hash-object dist/index.html`.
 - Not in the branch: dist.stamp.json (it lies beside the folder; never committed).
 - UNKNOWN: anything at the public address; how the page plays on a graphics card or a headset. No look, sound or play is judged here.
+
+## Added after a clock read of 12:28:52 PM MT, Dec 14: a touch on the standing repo's store that the record above did not say (MISS of mine)
+
+- MEASURED now, with `find .git/objects … -newermt '2026-12-14 18:03:00' ! -newermt '2026-12-14 18:04:00'` and `stat -c %w` in /home/user/workspace/VR-Poker: 117 loose object files (44,777 KB) and 36 files under objects/pack carry a modification time inside 11:03 AM MT, the minute of the page commit. Of the 117, 8 were born at 11:03:01 AM: they are my notes commit 0fdc0b3ecc3093137637080ffa7ec63a64536202, pushed just before the script. The other 109, and the 36 pack files, were born Dec 4 to Dec 10: only their time was set.
+- So the page commit, though its store and index stood in /dev/shm, set the time of 109 loose objects and 36 pack files in the standing repo's store, through the alternate. STATED (how git does it, not measured apart): when `git add` meets bytes that an object store already holds, it sets that object's time to now instead of writing it again.
+- No byte was written there by it and none changed: / free read 1,699 MB before and after; the standing tree's status stayed 0 lines; no ref moved. With `gc.auto 0` (B1821) nothing prunes by these times.
+- The record's words "0 MB under /" stand. Its silence on the store's times was the miss.
