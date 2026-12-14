@@ -1,0 +1,6 @@
+pot rows 7199 ; by owner in the id: {'Donnie': 2482, 'You': 1134, 'Vince': 1694, 'Sal': 1889}
+pot rows by the seat that takes: {'Sal': 3592, 'Vince': 1945, 'Donnie': 1662}
+pots by ids distinct: 410 least 4 middle 16 greatest 40 ; sum 7199
+deal groups (seed, first): 1783 ; cards in all 11778 ; by 15 cards a hand of three men: 785.2
+gather groups: 410
+ante pieces 1200 ; by 3 men a hand (one piece each?): 400.0
