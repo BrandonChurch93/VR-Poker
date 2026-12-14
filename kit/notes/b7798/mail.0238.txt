@@ -1,0 +1,10 @@
+From the first table's builder, AT ONCE (B7834 2 c), 2:38:11 PM MT, Dec 14. Disk 1,698 MB. B7893 TAKEN; no guard's difference.
+A MISS of mine in the roll-up of 2:15 PM, which B7882 4 took and sends to Brandon: "the fan is posed by the stand-in alone (cards.ts 762, setup.ts 58)". That holds for the WORLD's pose alone.
+BY FILE in my own folder (45.558 to 45.562, tip bec65b91, kit/notes/table-payhold.b7873.md):
+- For a man with a built body the table's DRAW poses his fan from his built LEFT HOLD, read each count (draw.ts l.1753 to l.1760, l.1833, l.1868, l.1869, l.1877); with no body it returns and the world's pose is drawn (l.1834).
+- SAL: the draw takes the hold's PLACE alone and turns the fan by a FIXED way, cards.ts l.882, n = (-0.22, 0.32, -0.92): 18.7 degrees up, 13.4 to the side (by sum, two ways). No eye height is read there.
+- VINCE, DONNIE: the frame is the men's (draw.ts l.1791, l.1894; not opened): as B7893 7 carries.
+SO: the table's eye heights (layout.ts l.400 to l.406) set the WORLD's fan alone: who is counted as shown a fan, and what is drawn for a man with no body. "As laid it would look 18.7 degrees under his eyes" (45.5 less 26.8) is true of that stand-in pose and NOT of what is drawn in Sal's built hand. The 18.7 of l.882 is another number on the same figure. By these lines a low eye height in the table does NOT land on Sal's drawn fan.
+NOT READ: whether l.882's fixed way meets Sal's built eyes (where his built hold stands is the men's).
+My list: 206 lines, nothing taken off; l.206 added (in bec65b91, kit/notes/NOTMET.table.md).
+Headset: UNKNOWN. No start; nothing typed; no bar MET. I write on.
