@@ -13,3 +13,27 @@ ROUND 1, NAMED BEFORE IT IS MADE
  FORECAST
  l1 both are named in a paper of B7830 (3)(iv) (one of
     iv8 to iv11), within 30 lines of each other.
+
+ROUND 1 MADE 1:45:55 PM MT. Written 1:46:23 PM MT.
+FALLEN, written before anything further:
+ l1 FELL in its paper: the words are not in iv8 to iv11.
+    They are in b7830.3iv7.paper.txt (lines 2, 24, 29,
+    31, 45, 50, 52, 54, 56, 77), in b7817.4.paper.txt
+    (lines 1, 19, 55, 60, 76) and in b7836.4iii.paper.
+    txt (line 115).
+ (My turn was cut and begun again here; the short mail
+ of plain numbers went at 1:46 PM MT.)
+
+ROUND 2, NAMED BEFORE IT IS MADE (my own papers)
+ k2 wc -l b7830.3iv7.paper.txt; sed -n '1,4p;20,58p;
+    74,80p' of it
+ k3 sed -n '1,3p;17,21p;53,62p;74,78p' b7817.4.paper.txt
+ k4 sed -n '113,117p' b7836.4iii.paper.txt
+ FORECAST
+ l2 iv7 gives a count of steps by n and says that at n 3
+    there is one step more than its rule gives, and does
+    not say which step it is.
+ l3 "the spread" in these papers is a spread of cards
+    (the board or a hand laid), not of the pot's pieces.
+ l4 line 115 of 4iii is my list's own line and gives no
+    number.
