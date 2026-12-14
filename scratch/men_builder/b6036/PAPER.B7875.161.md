@@ -1,0 +1,10 @@
+PAPER.B7875.161: Sal's resting wrist against the clamp of 32.5 degrees (my default; it closes item 4 of PAPER.B7875.156). MEASURED BY FILE: public/assets/men/sal-body.film.glb and sal-body.rough.glb and src/scenes/sal/built/record.seated.film.json read in place by python3 (nothing written, no copy). The angles are MY SUM from the stored turns in the guard's own order (YXZ; ulnar is +z on the right hand, -z on the left, wrist.ts 24 to 27); the guard itself did not run. No start. Nothing typed. It calls nothing MET.
+The men's builder. 02:34 PM MT, Dec 14 (TZ=America/Boise date).
+
+MISSES FIRST: BE1 FELL, BF1 FELL, BF3 FELL. BE3 STOOD. BF2 STOOD for the rest. BE2 could not be judged by the record (it holds no hand's turn).
+
+1. WHERE THE REST IS: not in the body's nodes (hand_L and hand_R are stored with no turn, both tiers) and not in the seated record (15 top keys, no hand's turn). It is in the clips: 143 in the film body.
+2. THE REST, by the first key of all six idle clips (the same in each): right hand 26.08 degrees ulnar, left hand 13.27. BOTH UNDER 32.5. So the guard leaves Sal's resting wrists as stored; the head remark's "home pose's 35.2 deg" is no longer the body's (Pass 24 moved it), as well as its 35.5.
+- Idle clips 1, 3, 4 and 5 stay under 32.5 on both hands at every key (greatest 31.88, right hand, idle 4: 0.62 under the clamp). Idle 2 goes to 63.19 on the right hand and idle 6 to 71.57 right and 71.92 left: there the guard works.
+3. OVER ALL 143 CLIPS: the right hand's stored ulnar angle is over 32.5 in 117 clips (1,114 keys), the left in 37 clips (381 keys). The greatest: 102.22 (sal.action.deal.1, key 17 of 34, right; the same turn opens the trial draw clip), 97.13 (deal.3 and deal-the-draw.3, key 16), 94.48 (raise.1, key 13). The head remark's "+79.6 deg" for deal.3 is older than this body too.
+4. WHAT IT MEANS, NOT JUDGED: the guard is at work in most of Sal's clips on his right hand, as it was built to be; at rest it is idle. FOUND, NOT MENDED: the guard's head remark (lines 3 to 12) carries three numbers of an older body: 79.6, 35.5 and 35.2. No value is wrong by this read.
