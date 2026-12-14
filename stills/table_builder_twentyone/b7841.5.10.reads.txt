@@ -77,3 +77,25 @@ SEEN IN THE RAW OF y, written 2:08:36 PM MT: on ticks
      cut -c1-260.
  FORECAST: z1 column 4 (c3) is the world's and column 5
  (c4) the drawn, as my tools take them.
+
+READS (a) TO (c) MADE 2:08:41 PM MT and after; written
+ 2:09:16 PM MT. (a) gave no line: the print has no head
+ line. (b) the row is written (print10 line 398) as
+ tick, id, nth, mm(w), mm(at), step ...; w is nowW.get
+ (line 386), at is now.get (line 385). (c) nowW is set
+ on line 261 from t.p (the thing's place); now is set
+ on lines 256 and 266 (e[12], e[13], e[14]; v.x, v.y,
+ v.z). z1 STOOD so far as (b) and (c) go: column 4 is
+ the thing's place, column 5 what lines 256 and 266
+ read.
+NAMED BEFORE THEY ARE MADE, two more of my own:
+ (d) my kept probe print10, lines 243 to 268, cut
+     -c1-260 (what lines 256 and 266 read).
+ (e) the top's ticks print, the rows of stack.Donnie.0
+     and stack.Sal.9 in the pot at 52,447 on ticks
+     52,448 to 52,469: columns 1, 2, 4, 5, 7 alone (44
+     lines at most).
+ FORECAST: z2 the drawn column of stack.Donnie.0 is at
+ its end place flat (-397.32, 23.53) on a tick before
+ 52,470 already; z3 lines 256 and 266 read a mesh's
+ own matrix or its world position, not the thing's p.
