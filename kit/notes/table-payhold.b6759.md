@@ -10269,3 +10269,10 @@ FOUND: my folder hands the whole stamped move (kind, action, since and the rest)
 FORECAST (45.467) beside it: "picked by the stamp's KIND": FELL (the table picks nothing; the giver is asked). "The action's name is not looked at there": STOOD for l.219 to l.235.
 ENTRY 13 in one line: by file a man's five folded cards all slide (45.454, 45.456); the kept dump cannot say slide or fly; it does say 67 stamps in 24 nights ride an action not their kind's, 63 of them payments on a top up's count, which is every kept top up (45.464 to 45.466).
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.471 (1:26:28 PM MT, Dec 14) a DIFFERENCE seen between today's read and the NOT MET list's l.91 (paper 45.69); reads named; no start
+SEEN while reading my own list (NOTMET.md l.85, l.91): l.91 (45.69, Dec 12, folds.py on my Dec 11 dump, on 0743e0b4) says Sal has 136 fold moves in 24 nights and that the two read as drawn, "seed 8's at tick 5,706, seed 10's at 23,637", are "both of variant 1". Today's read (45.460) of the kept dump has seed 10's fold at first 23,637 with action "idle", variant 0, since 23,636. One of the two is wrong, or they read different things.
+READS, named here: (a) the kept dump: Sal's fold stamps (separate seed, first) by (action, variant); the rows' (action, variant, since) for seed 8 first 5,706 and seed 10 first 23,637; at most 8 lines. (b) my paper file kit/notes/table-payhold.b6759.md: rg -n "variant" within the 40 lines after the heading of 45.69, at most 8 lines cut to 300; (c) rg --files -g "folds.py" kit: where folds.py lies, then rg -n "variant" in it, at most 6 lines.
+FORECAST, before: (a) Sal 136 stamps: fold of variant 0: 38, variant 1: 54, variant 2: 43, and idle of variant 0: 1; seed 8's is fold, variant 1; seed 10's is idle, variant 0. (b), (c) folds.py took the variant from another field or reckoned it, so 45.69's "both of variant 1" is a miss of mine for seed 10's and its "39 of variant 0" holds the idle one.
+If it is a miss that changes a number mailed, it goes to the lead at once (B7834 c).
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
