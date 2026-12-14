@@ -1,0 +1,7 @@
+FORECAST.B7833.21 (men_builder, 12:47 PM MT, Dec 14): for B7833 4 (vi): the kit's own words on a top up before a push; is 24 counts written anywhere as meant. By file, on de06a74e, read only; pushed before the reads. No start. NOT TYPED.
+READS, at most 150 lines, cut at 320 letters:
+- rg -c -i "top.?up|tops up|topped up|topping up" kit -g '*.md' -g '*.json' (the count a file; 40 lines at most).
+- rg -n -i "top.?up|tops up|topped up|topping up" kit -g '*.md' -g '!PROGRESS.md' -g '!REQUESTS.md' -g '!notes/**' (70 lines at most).
+- rg -n -i "(top.?up|tops up).{0,160}(24|0\.4 s|six steps|6 steps|squeez|cut)|(24 (ticks|counts)|squeez).{0,160}top.?up" kit -g '*.md' (25 lines at most): any line that joins a top up with a length or a cut, the logs included.
+- rg -n -i "top.?up|tops up" script -g '*.json' -g '*.md' -c (10 lines): whether the script names it.
+FORECAST: N1. The kit's standing papers (not the logs) name a top up as a thing a man does when his money is short, with no length in counts or seconds: 7 in 10. N2. "24" beside a top up is written nowhere in the kit as meant; where a length is written it is the performance's own (2.67 s for Sal's, PLAYED.md 57) or the engine's gap: 7 in 10. N3. One or more log lines (PROGRESS.md) speak of a top up squeezed or cut before a push as a FOUND thing, not as meant: 5 in 10.
