@@ -1,0 +1,32 @@
+B7902 6's ONE PAPER is pushed. Table unit, 3:35:37 PM MT (clock read just before sending). Disk 1,697 MB free on / (MEASURED).
+Branch agent/blender-table-trial-payhold0743, tip 0b8fcca36963765a283efd330554cf038395b789. The paper: kit/notes/b7902/PAGE.md (64 lines). Sums: kit/notes/b7798/sum80b.py, sum81.py, prints beside. Nothing typed; no start.
+
+MISSES, first.
+(1) sum80's first try ended at its own check, exit 1, no row printed. Mended as sum80b.py, named first; forecast not re-worded.
+(2) That command wrote a file I had not named (sum80.done) and ran set apart from the shell, unsaid. Said in 45.619; the file lies.
+(3) Forecasts that FELL: K6 (at 165 the keys' 45 does come to 0 pairs under 85 mm); M4 (0 pairs at 28 with his stack in the ring; I said 1 to 4). K5 stood by the rows of 97 alone.
+
+BY SUM (assumed sends, not the night's; weak). LOWEST = the free place of 400 where the piece lies lowest. Pairs / mm:
+bound 125: 28: TODAY 24/54, FORM A 0/96, LOWEST 0/60. 34: 32/66, 0/120, 0/72. 45 no keys: 42/78, 0/180, 0/90. The keys' 45: 29/78, 0/210, 1/162.
+bound 145: 28: 23/54, 0/90, 0/54. The keys' 45: 27/66, 0/126, 0/102.
+bound 165: 28: 23/54, 0/90, 0/36. The keys' 45: 32/54, 0/108, 0/72.
+His stack in the ring, LOWEST: the fifteen at 125: 2 pairs in two of four rows (by the fall-back); 0 at 145 and 165. 28 at 125: 0 pairs, 72 to 84 mm.
+(a) NO FORM MEETS ALL OF B7902 5 AT THE BOUND AS IT IS. LOWEST gives least away: 0 pairs and 36 to 84 mm at 28 in every row cast; at 125 it misses the keys' 45 and two rows of his stack. At 165 it has 0 pairs and at most 72 mm in every row cast.
+(b) FORM A is the FIRST free place. The lowest was a row of a sum on Dec 13 and lines on paper on Dec 14 (45.255); never typed.
+(c) 400 places for 97: 78 to 60 mm at 28. A wider ring: a stack's corner reaches 167.5, 187.5, 207.5 mm from the middle; the dice lie at 188 mm. Whether the finder keeps off the dice, and which tests pin potPlace(n) from 27 on: NOT READ.
+(d) 16 in, 5 out on FORM A (kit/notes/b7782/lowest.on352.diff.txt); 59 in, 12 out against the joined top by my count, not a numstat. It reads 18 to 31 times the places; its time NOT MEASURED.
+(e) l.91 and l.184 in my four parts, as they read and as they would (a set of places; 0 pairs; 85 mm). Both RED as worded.
+(f) One start: tsc under 10 s, two files under 20 s, memory over 5,900 MB (forecast). One still: 165.6 s a picture, least memory 4,745 MB (the granted still's, MEASURED); two pictures.
+(g) The cut (handsteps.ts l.455, l.456: one cutAt for every piece of a move that goes alone) is ANOTHER THING than my NOT TYPED lines: onmove.ts 161, 162 are the hold; handsteps.ts 389 to 392 is naming take_back. B5402 (3) is my trial potapart of Dec 9: mend 34cd2458c015fe6b85148fad5c8ae075420e8179 (16 in, 4 out), which I hold; it is the second table's OLD as you carry it. The ruling's words: NOT HELD. Pieces drawn IN one another: NOT COUNTED today.
+
+PAPERS since c33fb0eb: 45.616 to .630 (f348b785 to 0b8fcca3); forecasts .618 3b4ff2a5 (K1 to K7), .629 5b668a54 (M1 to M6); sum80b home .621 10bf3fac: 165 rows, the second count differs in 0.
+
+STATE. 1. agent/blender-table 9b6eac12, not moved. 2. Eighteen scratch trees; none named, offered or laid. 3. Approved 0 lines, 15 OK; tree clean; pgrep 0. 4. Beat by hand, last 0b8fcca3; no fetch. 5. Starts: the granted still and the lid's ONE; no test of record changed; no build; no mail to a builder; no removal since those said.
+HEADS: no head's file opened; no head in the two sheets; the still holds the three men from above.
+Headset: UNKNOWN.
+NOT MET: 08a4879a, kit/notes/NOTMET.table.md, 210 lines, nothing taken off; none added since.
+NOT RULED: D or O; the gap; the top up's form.
+The hold and the wrist's 72.7 mm: FOUND, NOT MENDED. The lid's 3 counts: FOUND, NOT MENDED. TODAY's pairs: FOUND, NOT MENDED.
+onmove.ts 161, 162 and handsteps.ts 389 to 392: NOT TYPED. CASE 2a, 2b: NOT TYPED. No bar MET.
+
+NEXT: on paper, the mend for l.144's rise (45.586).
