@@ -1,3 +1,12 @@
+# CORRECTION NOTICE (B7874 Item 3, 2026-12-14 ~2:12 PM MST, MEASURED)
+
+The seam-interpolation line below (Case B: skin-to-cuff mixed triangles) is **CORRECTED** by direct GLB binary parse (see `PAPER_b7858_item5_cuff_reconciliation_and_bsmask.md`, commit `74cf5f94f6`):
+- **Donnie (`public/assets/men/donnie-body.rough.glb`, `donnie_painted`)**: **CORRECTED — `0` mixed triangles of `8,362`** (`1,660` all-1, `6,702` all-0, `0` mixed).
+- **Vince (`public/assets/men/vince-body.rough.glb`, `vince_painted`)**: **CORRECTED — `0` mixed triangles of `6,456`** (`2,492` all-1, `3,964` all-0, `0` mixed).
+- The sRGB-vs-linear fork (Case A) remains open with the men's builder per B7874 Item 4.
+
+---
+
 # B7850 Item 7 Paper (On Paper, By File and Kept Stills, No Start): Donnie Rough Cuff — Two Distinct Spots & Where `bsMask` Reads `0.0` on Painted Skin
 
 Date: 2026-12-14 (~1:38 PM MST)
