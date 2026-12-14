@@ -192,3 +192,20 @@ names are under it, and calls transpileModule with
 reportDiagnostics and NO compilerOptions; the count of
 findings printed. No file written; no start. t2 as
 before.
+
+e4 MADE 1:59:24 PM MT. Written 1:59:40 PM MT. NOT A PARSE:
+ the tree's typescript is version 7.0.2 and gives no
+ transpileModule to node (2 keys). My line threw again
+ before parsing. t2 still NOT TOLD. Two lines of mine
+ that did not do what I named; mine. Available column
+ before it: 7,160 MB.
+
+e5, NAMED BEFORE IT IS MADE: ls node_modules/esbuild/
+package.json; then the parse by esbuild, the tree's
+own: node -e, require('esbuild').transformSync(the
+eleventh's text, {loader: 'ts'}), in a try; prints
+esbuild's version, "parsed" with the count of chars
+out, or the first 3 findings. The same on the tenth as
+a check of the line itself. No file written; no start.
+ FORECAST t2 as before; and t4: the tenth parses by the
+ same line.
