@@ -9900,3 +9900,7 @@ out. B7834 stands.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; no start granted by this ruling beyond the two
 of B7869; no removal granted; headset UNKNOWN, an emulator is not a headset.
+
+## B7869 3: both rough starts home; in rough at rest the cheek's 0.8 and the jaw's rise past the knee lie in the felt's light (read, not fitted; film not read), 2:10 PM MT Dec 14 (B7869, B7870; item 394)
+
+Paper B7869_3_1 at 4183405fc (tool b7863.felt0.py, command b7869_start.sh, texts b7869_env.sh; run script /dev/shm/s1/b7863_felt0.base.sh with TWIN0= and DRAWN0=, which writes b7863_felt0.base.reads.json: COPY it to its own name after; I did not and restored the base from its commit). SR0 and MR0 in /dev/shm/s1/b7869 (28 s, 27 s; least memory 3,278 and 3,366 MB; no cut). With the felt at 0 the drawn rough head over its paint laid reads 0.9997 (cheek) and 1.0002 (jaw, knee pressed again) in levels; with the felt in 0.9923 and 1.0117. The felt carries 0.97 and 0.95 of the gaps before tone. Both starts of B7869 3 are SPENT. The film launch is NOT GRANTED (floor 3,000 MB; kept film leasts 2,233 and 2,044 MB). Nothing MET or HELD.

@@ -12596,6 +12596,52 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   drawn head with no model; NOT made (my 100 s was wrong; mailed
   1:58 PM). Laughs: nothing. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+394. Added 2:10 PM MT Dec 14: B7869 3: both rough starts home, twin and drawn, the felt at 0, at rest.
+  With the felt at 0 the drawn stands on its paint laid (0.9997, 1.0002 in levels): in rough at rest the gaps lie in the felt's light; read, not fitted; film not read.
+  Item 394 (B7869 3, the two rough starts granted in place of
+  B7863 4's): BOTH HOME. WITH THE FELT AT 0 THE DRAWN ROUGH HEAD
+  STANDS ON ITS PAINT LAID, 0.9997 (CHEEK) AND 1.0002 (JAW) IN
+  LEVELS: AT REST, IN ROUGH, THE CHEEK'S 0.8 UNDER AND THE JAW'S
+  RISE PAST THE KNEE LIE IN THE FELT'S LIGHT. READ, NOT FITTED.
+  FILM NOT READ. Rule, tool b7863.felt0.py, command
+  b7869_start.sh, texts b7869_env.sh and F281 to F286 at
+  e8de18807; base on the kept stills at e3ab9588c; reading
+  b7863_felt0.read.reads.json at 1bf702d16; paper B7869_3_1_BOTH
+  _ROUGH_STARTS_HOME_WITH_THE_FELT_AT_0_THE_DRAWN_STANDS_ON_ITS_
+  PAINT_LAID_0_9997_AND_1_0002_IN_LEVELS_SO_AT_REST_IN_ROUGH_THE
+  _CHEEKS_0_8_AND_THE_JAWS_RISE_PAST_THE_KNEE_LIE_IN_THE_FELTS_L
+  IGHT_FILM_NOT_READ.md at 4183405fc. Stills
+  /dev/shm/s1/b7869/SR0.SR0.rough.night.later.s3.t190.png and
+  MR0.MR0.rough.night.later.s3.t190.png (scratch, NOT placed).
+  MISSES, first: the reading's run wrote its json over the base
+  json's working copy (restored from its commit, nothing lost,
+  no rm typed); my mail of 1:58 PM said the forecast and command
+  were pushed when they were yet to be; the second result's mail
+  was first committed with its miss last and sent with it first;
+  the mail of 2:06 PM called this machine's /dev/shm mine (s1
+  holds 340 MB of its 2,290); none of the six forecasts was
+  blind; on the jaw the read leans on the knee by file.
+  FOUND: the starts: SR0 (rough twin, felt at 0) 28 s, least
+  memory 3,278 MB; MR0 (rough scratch head, felt at 0) 27 s,
+  3,366 MB; begin memory 4,874 and 4,877 MB, root 1,913 MB,
+  pgrep 0; exit 0 twice, no cut, no retry, nothing removed. The
+  reading, rough at rest: with the felt IN the drawn over its
+  paint laid is 0.9923 (cheek) and 1.0117 (jaw) in levels; with
+  the felt at 0, 0.9997 and 1.0002 in levels (before tone
+  1.0000, 0.9979, 0.9968 and 1.0029, 0.9993, 1.0010). The felt's
+  share of the twin's light before tone 0.2867 and 0.1234. G,
+  the drawn's felt light over paint laid times the twin's,
+  before tone: 0.9125 (by thirds 0.9995, 0.9977, 0.6369) and
+  1.1129 (1.0606, 1.1223, 1.2740). The gap with the knee undone,
+  before tone: in the felt's light -0.0251 and 0.0139; outside
+  it -0.0009 and 0.0007: the felt's share 0.9669 and 0.9545. A
+  fit of one floor under the gate's line: 0.13 and 0.15. F281 to
+  F286 STOOD. It touches the measure's sums: at rest a setting
+  does not draw its paint laid; no line and no setting proposed.
+  OPEN: film (likely, not read; the film launch NOT GRANTED,
+  B7869 2, B7870 2); the bounce in rough; laughs: nothing. No
+  bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
