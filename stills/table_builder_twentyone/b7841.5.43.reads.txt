@@ -1,0 +1,32 @@
+MY OWN DEFAULT, ENTRY 43 (set down here; B7905 1 b: a
+sum on prints in hand, forecast first, said in my
+next mail): WHETHER MY SCRATCH OLD'S DRAWN LEAVING
+TICKS FOLLOW ITS ONE CHANGE'S SUM PIECE BY PIECE in
+the six pots (4c26a9c9 left it as my next). The
+table's second builder. Written 3:20:30 PM MT, Monday
+December 14. No start; no removal; nothing typed in
+any file of record.
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841ar.py
+ (pushed with this line as b7841ar.py.txt; parsed,
+ "parse ok"; a parse is not a start). ONE run: python3
+ /tmp/b7841ar.py > /home/user/prints/b7841ar.raw.txt,
+ then the raw's lines whole, at most 45, each cut at
+ 200.
+ THE RULE: in the six pots, by piece: nth (field 3 of
+ its first row), the tick its thing leaves and the
+ tick its drawn leaves (entry 39's rule), after the
+ pot's tick. Counted by pot: A pieces with a whole
+ nth; B thing leaves on 2 + 3 x nth; C drawn leaves
+ on the later of K and the thing's tick (K the pot's
+ least drawn tick on that print); D drawn leaves on
+ the thing's own tick; E drawn leaves on K. And the
+ pot at 22,653 piece by piece.
+ FORECAST
+ q1 A is every piece in all six pots on both prints,
+    and B is every piece: the things leave 3 ticks
+    apart by nth.
+ q2 on OLD C is every piece in all six pots.
+ q3 on the top E is every piece in all six (entry
+    39's R1 said again), and D is 2 or fewer a pot.
+ q4 on OLD E is 3 or fewer a pot and D is all but 2
+    or fewer a pot.

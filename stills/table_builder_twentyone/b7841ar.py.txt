@@ -1,0 +1,38 @@
+# My default, entry 43: by sum on two prints in hand (seed 2), no start. In the six pots of entry 39, piece by
+# piece: nth (field 3 of the piece's first row), the tick its THING leaves and the tick its DRAWN leaves (entry
+# 39's rule: the first row more than 1 mm from the piece's first row), after the pot's tick. Counted by pot:
+#  A pieces whose nth is a whole number;  B pieces whose thing leaves on 2 + 3 x nth;
+#  C pieces whose drawn leaves on the later of K and the thing's tick, K the pot's least drawn tick on that print;
+#  D pieces whose drawn leaves on the thing's own tick;  E pieces whose drawn leaves on K.
+# And the pot at 22,653 whole: nth, thing, drawn. Print only.
+import math
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'))
+SIX=(15661,22653,39446,48545,52447,62095)
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),w,d,c[2]))
+    print('=== '+LABEL)
+    for pot in SIX:
+        R=[]
+        for pid,rows in pots[pot].items():
+            w0=rows[0][1]; d0=rows[0][2]
+            Lw=next((t for t,w,d,n in rows if math.dist(w,w0)>1),None); Ld=next((t for t,w,d,n in rows if math.dist(d,d0)>1),None)
+            if Lw is None or Ld is None: continue
+            n=rows[0][3]; R.append((int(n) if n.lstrip('-').isdigit() else None,Lw-pot,Ld-pot,pid))
+        K=min(r[2] for r in R)
+        A=sum(1 for r in R if r[0] is not None); B=sum(1 for r in R if r[0] is not None and r[1]==2+3*r[0])
+        C=sum(1 for r in R if r[2]==max(K,r[1])); D=sum(1 for r in R if r[2]==r[1]); E=sum(1 for r in R if r[2]==K)
+        print('  pot at %d: %d pieces; K %d; A %d; B %d; C %d; D %d; E %d'%(pot,len(R),K,A,B,C,D,E))
+        if pot==22653:
+            for r in sorted(R,key=lambda r:(r[0] is None,r[0],r[1])): print('     nth %s thing %d drawn %d'%(r[0],r[1],r[2]))
