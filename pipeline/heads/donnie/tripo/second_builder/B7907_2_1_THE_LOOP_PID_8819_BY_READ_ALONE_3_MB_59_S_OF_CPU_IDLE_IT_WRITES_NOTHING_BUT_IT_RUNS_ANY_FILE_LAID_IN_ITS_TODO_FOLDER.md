@@ -42,3 +42,21 @@ pgrep -af "vite|chrom|headless|tsx" must count 0; pgrep -af
 0. The standing line: one loop of mine runs until it is ruled.
 
 No bar MET. Nothing named, offered or laid.
+
+[Added 3:09 PM MT on B7911 4, BEFORE anything is laid. The
+lead rules: (a) if none of my granted starts goes through the
+loop and none to come needs it, lay /dev/shm/q/stop, the loop's
+own way out by its text: that one file is GRANTED; then pgrep.
+Nothing in /dev/shm/q is removed.
+By file it is (a): my start scripts (b7888_start.sh,
+b7888_env.sh) do not name /dev/shm/q; the loop's log.txt was
+last written Dec 11, 6:15 PM (its last job ended 11:15 AM by
+its own line); todo is empty; no start to come needs it.
+One thing the stop would lose: run.sh was deleted from the
+folder long ago and its text lives only in the loop's open
+file. Its text is copied first, as read, into
+b7911_q_run.sh.text_as_read_from_proc_8819_fd_255.txt (12
+lines, pushed with this). A copy by read; nothing removed.
+Forecast, F343: within 5 s of the file being laid the loop is
+gone: pgrep -af "q/run\.sh" gives nothing; /dev/shm/q holds
+what it held, and stop; log.txt is not written.]
