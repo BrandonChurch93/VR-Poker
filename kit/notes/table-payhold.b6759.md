@@ -8916,3 +8916,10 @@ Nothing named, offered or laid. No bar MET.
 
 ## 45.309 (10:51:29 AM MT, Dec 14) READ: in draw.ts "instanceMatrix" stands in shader text alone (l.384, l.796, l.817, l.824); ensureBounds (l.180 to l.183) reckons a shape's box and ball and moves nothing. The writer of an instance is not in draw.ts by these words. Named now: under src/scenes/table and src/core by grep -n "setMatrixAt" (the lines found, cut to 200 characters and to 12 lines) and 14 lines before the first found in the table's folder.
 Nothing named, offered or laid. No bar MET.
+
+## 45.310 (10:51:47 AM MT, Dec 14) the scale's read ENDS here: "setMatrixAt" stands in no file under src/scenes/table or src/core (grep: 0 lines). No line Added: nothing new; NOT MET 131 lines
+WHAT STANDS BY FILE: draw.ts holds no ".scale" line that touches the stack's mesh (l.195 a node's copy, l.1073 a kept group's 1, 1, 1), no ".translate(", ".center(", "applyMatrix4", "compose(", "makeScale", "setScalar"; a pile's step is the box's 6 mm (things.ts l.157, l.618, l.657, l.1191; money.ts l.237).
+NOT FOUND, NOT READ: the line that writes an instance's sixteen numbers (three greps did not find it). So "scale 1 at the draw" is NOT READ, and the 0.35 mm stays by bounds, by sum, weak.
+FORECASTS: 45.306 "no line of draw.ts scales the stack's mesh": STOOD as far as the greps reach; its "(an instance's matrix is place and turn, scale 1)": NOT READ. "A pile's step is the kind's size[1], 6 mm": STOOD. 45.307 "no line shifts or centres the stack's mesh": STOOD by grep; "an instance is written from the thing's place and turn alone": NOT READ.
+READS NAMED NOW, for choosing the next line: my own kit/notes/NOTMET.table.md by grep -n "NOT READ|UNKNOWN" (the lines found, each cut from its first to its 150th character and its last 170 characters, the last 16 found).
+Nothing named, offered or laid. No bar MET.
