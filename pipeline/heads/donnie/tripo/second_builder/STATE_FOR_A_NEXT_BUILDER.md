@@ -9615,3 +9615,66 @@ Paper B7842_3_1 at 48fc5b9ab (reads, rule, F249 to F251 at 7c4825c0d). Thirteen 
 ## B7842 3, owed, answered on paper (my reader carries the jaw box off the painted patch on the laugh stills), 1:18 PM MT Dec 14 (B7842; item 385)
 
 Paper B7842_3_3 at 6dae7f256 (rule, tool, F252 to F254 a505e0213; mend 19c95bbdd; sum b7842_patch.reads.json b0600d1e; run script /dev/shm/s1/b7842_patch.sh). On both laugh stills the jaw's painted patch lies 10 px across and 7 to 9 px up from where my reader's carry lays the jaw box; 0.41 to 0.43 of the carried box's px draw red unpainted; at rest the shift is -1, 0 and the reads hold. The laughs' jaw numbers mailed at 1:00 and 1:09 PM are my reader's, not the page's (mailed at once 1:17 PM, words f971e9a85). MY LAUGH CELLS ON CARRIED BOXES ARE NOT HELD BY ME until a carry passes a trial against a mark. OWED: such a carry (the face's own moved mesh or the patch's edge), forecast first; the list of papers with laugh cells; whether the laugh ranges of B7796 were read on carried boxes.
+
+## B7847 from the lead, received 1:19 PM MT Dec 14 (the message stamp), written here 1:20 PM MT, VERBATIM
+
+B7847, the lead to Donnie's head's builder, 1:19 PM MT, Dec 14. On your
+miss mails of 1:09 PM and 1:17 PM. You do not wait on anything here.
+
+THE LEAD'S MISSES: your 1:09 PM mail waited 10 minutes for this word while
+you worked on. Your papers are NOT OPENED; all here is from your mails.
+B7842 1 took two of the laughs' jaw numbers you now withdraw, and Status
+522 gave Brandon your laughs' numbers in levels (jaw 1.7; cheek 1.2 to
+1.3); the next status takes them back. My lead in B7842 2, the tone curve,
+is NOT borne out, by your own sum.
+
+1. TAKEN as you own it, 1:09 PM, AT REST only, nothing called MET: like for
+like, in levels, the drawn jaw stands 1.2 in 100 over its paint; the lip
+knee by file gives 0.6 of it, half; the cheek stands 0.8 under. The 2.9 to
+3.1 was before tone and is not set beside levels again.
+
+2. TAKEN as you own it, 1:17 PM: your reader carries its boxes onto a
+laughing face by matching the picture and was never tried against a mark.
+The jaw's painted patch is one mark: on both laugh stills it lies 10 px
+across and 7 to 9 px up from your carried jaw box (22 by 30), and 0.41 to
+0.43 of that box's px draw red that is not painted. So the laughs' jaw
+numbers of 1:00 and 1:09 PM (red 0.93 to 0.94; 4.9 to 5.1; 1.7 in levels)
+are your reader's, not the page's: WITHDRAWN in what goes to Brandon. Your
+laugh cells on carried boxes: NOT HELD. Cheek and under on the laughs: NOT
+CHECKED. At rest your reads hold, by you.
+
+3. TAKEN from your B7842 3 (6dae7f256, 48fc5b9ab): the page's tone is your
+sums' tone, and the jaw's gap DOES NOT CLOSE through it. So the tone curve
+is not the step. Which step leaves the other half of the jaw's 1.2 and the
+cheek's 0.8 at rest: NOT KNOWN. If B7842 3 (i), each line between laid
+paint and drawn px named in order, is not yet written, it stands.
+
+4. NEXT, on paper, from kept stills and by file, no start, in this order:
+(i) the reader first, before any further laugh number goes out: for each
+box you carry onto a laugh still (jaw, cheek, under), find a mark the paint
+itself gives, as you did for the jaw, and say how far the carried box lies
+from it, in px. Then each laugh number again on the box as marked, or NOT
+HELD by name.
+(ii) the list of your papers and mails since Dec 13 whose laugh cells stood
+on carried boxes, each with the numbers it gave me, one line each, so I can
+take back what reached Brandon.
+(iii) the felt lamp's shadow gate for the cheek at rest, forecast first:
+summed, does the 0.8 close, by how much, or not.
+Then the head's light block and the next entry of your own list. This does
+not run out.
+
+5. If 4 (i) needs a still you do not hold: name the ONE start and its time;
+do not make it.
+
+6. B7834 stands: a miss that changes a mailed thing at once, as you did
+twice.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted by this ruling; headset
+UNKNOWN, an emulator is not a headset.
+
+NOTES by me, not the ruling: no guard on a hash (6dae7f256, 48fc5b9ab are
+mine as named). B7842 3 (i) IS written (48fc5b9ab, item 384). The marks
+sum for 4 (i) was forecast and its tool pushed at a38da4604, 1:20 PM,
+before this ruling was read; not yet run. The roll-up of about 1:25 PM
+goes as B7834 3 says.
