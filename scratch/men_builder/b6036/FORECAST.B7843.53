@@ -1,0 +1,4 @@
+FORECAST.B7843.53 (men_builder, 01:14 PM MT, Dec 14): one read for the branch of B7843 6 (5 (c)), pushed first. No start. NOT TYPED.
+OF .52: S1 STOOD in its first half (reach.ts is there on 0743e0b4), FELL in its second: reach.ts names no action of the pot; its one line is 520, const pot = placeOf("pot").at. S2 NOT READ to its source: cards.ts 878 calls holdL "his left-hand grip point (room space)" and 1165, 1382 say the drawer draws a card "from the hand as it was then" (draw.ts, holdLThen); where holdL is taken on a draw is in draw.ts, not read.
+READ on 0743e0b4: git show src/scenes/men/reach.ts lines 496 to 545 (50 lines, cut at 220), and git grep -n "^export " -- src/scenes/men/reach.ts (25 lines at most).
+FORECAST: T1. Line 520 stands in a function that makes the rake's reach for the pot's pull, and a take_back branch would be a second caller of the same rows with another end place. 5 in 10.
