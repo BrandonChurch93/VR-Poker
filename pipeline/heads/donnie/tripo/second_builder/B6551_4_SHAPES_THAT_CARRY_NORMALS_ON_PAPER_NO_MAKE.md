@@ -19678,3 +19678,32 @@ of /dev/shm. To read: ONE start of four launches, 275 s the
 first time, least memory free 2,071 MB, then a sum of 21 to 25
 s. Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7796 4: part one read one way on both, the repaint holds 1 of 4 or none, written 10:31 AM MT Dec 14: item 355
+Item 355 (B7796 4, the next FOUND, NOT MENDED): PART ONE READ
+ONE WAY ON BOTH: THE FIRST REPAINT HOLDS 1 OF 4, OR 0 OF 4,
+NOT 2 OF 4. By sum, no start, no test run, no line typed, no
+head file made, no fetch, no copy opened. Reads, rules,
+forecasts F97 to F102 and the tool b7796.ways.py at a0e52a337
+(ran once, 19.2 s; output b7796_ways.reads.json); paper B7796_
+3_1_PART_ONE_READ_ONE_WAY_ON_BOTH_THE_REPAINT_HOLDS_ONE_OF_FOU
+R_OR_NONE_NOT_TWO.md at f87716f7b.
+MISSES, first: my papers since B7776 and today's mails say the
+repaint's two laughs lie inside part one; that holds only with
+two ways mixed (mine on every px, the copy's range with dark
+px left out). The older papers are not rewritten. The cap
+alone's 4 of 4 was by the mixed way and is not summed again
+(by hand 3 of 4 on every px, 4 of 4 dark out, WEAK). Which way
+the measure reads is the lead's.
+FOUND: dark px out on both: placed 1.2750, 1.2144, 1.1978,
+1.2754 (0 of 4); repaint 1.1379, 1.0916, 1.0984, 1.1615 (1 of
+4: film laugh in with room 0.002, rough laugh over by 0.005).
+Every px on both: 0 of 4 and 0 of 4. At rest my boxes hold no
+dark px; at the laugh the jaw box holds 31 of 467 (film) and
+32 of 474 (rough), worth 0.010 to 0.012 of part one. The
+search's finding stands under either way: no repaint of the
+cheek's paint holds both parts at rest (least miss 0.012 dark
+out, 0.045 every px); part one alone holds on all four (108
+and 87 pairs). Six forecasts of six STOOD. Nothing chosen. No
+bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
