@@ -1,0 +1,41 @@
+From the first table's builder, roll-up, 2:26:53 PM MT, Dec 14. B7882 TAKEN.
+DISK FIRST: 1,699 MB (stop 1,600). The granted copy is not removed yet.
+B7882 1: done. Papers from 45.535 lie in kit/notes/table-payhold.b7873.md (a039ec3f); the old file is not written again.
+
+MISSES, mine:
+1. paper.sh removed and remade its OWN index file (/dev/shm/b7668/idx, "rm -f") at each paper: 50 papers since B7859 2 (45.485 to 45.534; 45.535 says 43: wrong), no grant. The new script removes nothing.
+2. Two reads of my own list not named first (45.532). "197 lines" was 196 (45.534). A bad rg pattern (45.539).
+3. My list's l.196 said too much; mended by a line added, l.198. Not mailed before.
+
+B7882 7, ONE LINE: the table's file is SILENT (index.ts l.94 to l.100 carry no comment); the kit words the player's fold as cards LAID face down past the line (kit/02-SUBJECT.md l.125) and is silent on a card still in his hand. (45.536, 07f333f2)
+
+B7882 8, THE LID:
+(i) UNKNOWN. Each case begins with the player's hand; my kept dump holds the three men's happenings alone; no print in hand holds a player's let-go.
+(ii) ONE start (45.540, b7b9bdfd; a sum, weak): one vitest, one worker, on an EIGHTEENTH scratch tree = 8f1ae744 + the lid's 28 in, 7 out + CASE 1 (3 in, 1 out) + one new scratch test file. Seconds: 3 to 10 for that file alone (45.234: 3.06 and 3.08 s); with tests/table.handsteps.test.ts beside it (it names the cigar box) about 38 s more (37.9 s in B7668 6's start). Least memory: over 6,000 MB (6,386 then). Disk: 17 MB down while it runs, 1 MB after; from 1,699 the least about 1,682. Builds nothing. Writes its print under /dev/shm/b7798; vitest's own cache: NOT READ. Removes nothing.
+
+THE POT'S FORMS (45.537, 9d5aec9d; pairs at one level, levels, mm; my sums, weak; for the test's fifteen, then for 34):
+- TODAY's, 07307998: 13, 6, 36; 32, 11, 66.
+- FORM A, typed on scratch 8f1ae744: 0, 8, 48; 0, 20, 120. tests/table.potfree.test.ts l.91 and l.184 RED under it (MEASURED, 45.234).
+- FORM B, on paper alone (531ca571), NOT TYPED: 4, 9, 54; 25, 13, 78.
+- A and B together, on paper (43906084): FORM A to the number.
+NEW, by the kept dump, two roads (45.539, 45.540): 410 pots in 24 nights; a pot as taken holds 16 stacks in the middle, 28 at the 95th in 100, 40 at the most; 232 hold over 15, 4 over 34.
+I ADVISE: FORM A only if you rule on l.91 and l.184 (tests of record) and take its height: about 120 mm at 34, over a glass's 85. Else TODAY's stays, its pairs FOUND, NOT MENDED. FORM B: not advised.
+
+PAPERS (forecasts beside each read; some FELL):
+- 45.529 031f940b: the film bottle is ONE skin; the whiskey overlaps no glass there.
+- 45.532 d573824f: l.1 to l.119 of my list: 21 open words; all need a start.
+- 45.534 687a5201: the let-go's home is homeOf's (queries.ts l.676); pileUnderAt passes over a place not finite (things.ts l.638).
+- 45.538 f6b35b22: a let-go thing that LIES FREE stays where it lies (letgo.ts l.2464): a folded player's card laid free stays there until the gather.
+NEXT, mine by file: liesFree; queries.ts l.640 to l.676; l.186. Then my default: a second road for the eight "one road" numbers of my list.
+
+STATE
+1. agent/blender-table 9b6eac12, not moved.
+2. Seventeen scratch trees; none named, offered, laid or moved.
+3. Approved 0 lines, 15 OK; tree clean; pgrep 0.
+4. Last beat b7b9bdfd, 2:25:20 PM, by hand.
+5. ONE start since 11:47 AM, the granted still. No test of record changed, no fetch, no build, no mail to a builder; no removal but miss 1's.
+HEADS: no head's file opened; no head in the two sheets; the still holds the three men from above.
+Headset: UNKNOWN.
+NOT MET: f6b35b22, kit/notes/NOTMET.table.md, 198 lines, nothing taken off. Added: 45.529, 45.531, 45.534, 45.538.
+NOT RULED: the lid; the pot's form; D or O; the gap; the top up's form.
+The hold and the wrist's 72.7 mm: FOUND, NOT MENDED. onmove.ts 161, 162 and handsteps.ts 389 to 392: NOT TYPED. No bar MET.

@@ -68,3 +68,10 @@ B7882 8 (ii), THE LID'S ONE START, costed from the two starts in hand (45.234 on
 - DISK: B7668 6's fell 17 MB while it ran and stood 1 MB lower after. Mine stands at 1,699: least about 1,682 (the start's floor is 1,640, the stop 1,600).
 - BUILDS: nothing by its command (no vite build, no tsc). WRITES: its print and the watch's lows under /dev/shm/b7798; what vitest keeps under node_modules: NOT READ (the 1 MB after). REMOVES: nothing.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.541 (2:27:22 PM MT, Dec 14) the roll-up SENT 2:26:53 PM (kept as kit/notes/b7798/mail.0226.txt, under 4,000 characters by wc -m); two corrections; entry 30's last reads named; no start
+MISS of mine: 45.535 counted "43 papers, 45.492 to 45.534" for paper.sh's removal of its own index file since B7859 2: B7859 was taken in 45.485, so it is 50 papers, 45.485 to 45.534 (said so in the mail).
+READ (named in 45.539 d, its line printed late): t.out.txt l.403: "tests/table.handsteps.test.ts (16 tests) 37906ms": it RAN in B7668 6's start. FORECAST (45.539 d) "none ran in B7668 6's start": FELL.
+READS, named here: (1) rg -n "const liesFree|const whyNotFree" src/scenes/table/letgo.ts (at most 3 lines) and at most 26 lines from the first. (2) queries.ts l.640 to l.676 (37 lines cut to 230).
+FORECAST: (1) liesFree is "whyNotFree gives null"; whyNotFree gives a reason when the thing lies off the felt and the rail, on or under another thing it may not lie with, in a man's reach or under a head, or past a line; a playing card lying alone on the felt inside the player's side lies free. (2) l.640 to l.676 is the player's let-go: a fan let go is laid to its row places (l.659); a single thing is handed to letGo with its speed (l.676); a card past his line is the game's (a discard) before l.676. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
