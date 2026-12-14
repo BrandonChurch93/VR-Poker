@@ -1,0 +1,30 @@
+DISK: 1,850 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7798 5, the last line: the next line of NOT MET a paper can move. Taken: 45.276's "the way out is NOT SUMMED" (place 1, potTo).
+FOUND: on the world's way out, 0 pairs of a piece in a piece that lies in the pot; 37 of 105 both on their way (to Donnie); 20 pairs in a stack of his other pile.
+PAPER: agent/blender-table-trial-payhold0743 895b189b2d8f5c4f8fe800b0778096cce12618dc, entries 45.279, 45.280; kit/notes/b7798/sum20.py, sum20.out.txt.
+GUARD: none new.
+
+BY FILE (money.ts l.313 to l.351 on 8f1ae744): pieces chosen by id as a string (l.321), each to the pile of his that holds fewer (l.333), sent the highest first (l.347), 3 counts apart, with no slideOnly (l.348): every piece flies.
+BY SUM, WEAK. No start, no line typed. Forecast first (45.279). The world's way alone; the pot of the test's fifteen as the way in laid it; all fifteen to one man who holds ten. The way with a hand NOT SUMMED.
+- 8f1ae744's places, to Donnie: in the pot 0; in a stack of his other pile 20 pairs (84 piece-counts); both on their way 37 of 105.
+- to Vince: 0; 22 (104); 47. To Sal: 0; 21 (101); 44.
+- bad9bef0 as typed, to Donnie, Vince, Sal: 0, 0, 0; 15, 22, 21; 50, 52, 46.
+- LOWEST: 0, 0, 0; 17, 22, 22; 47, 51, 43.
+- none is in a stack of the pile it goes to.
+- the gap at 3, 6, 12, 20 counts (8f1ae744, to Donnie): both on their way 37, 19, 8, 0; in his other pile 20, 13, 8, 7; the last lands on count 72, 114, 198, 310.
+- the "other pile" pairs come of a seat's two piles' outlines meeting from above (by sum on layout.ts's spots: You 959 square mm, Sal 77, Vince 1,759, Donnie 1,711). NOT NEW: my log l.7954 holds the counting file's own print of it, counted apart. No line Added for it.
+FORECASTS: "5 to 20 pairs in a piece that lies": STOOD at its edge for Donnie (20); Vince 22 and Sal 21 lie over it. "Both on their way 60 to 95": FELL by 23 (37). "3 to 8 by the slide alone": FELL by file (0).
+NO SECOND ROAD yet for these numbers: one sum.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:31 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 895b189b, 10:31:51 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 895b189b, kit/notes/NOTMET.table.md, 127 lines; nothing taken off; one Added, 45.280.
+The lid FOUND, NOT MENDED, NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: a second road for the way out's numbers, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:32:16 AM MT, Dec 14.

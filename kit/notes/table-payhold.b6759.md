@@ -8718,3 +8718,9 @@ None is in a stack of the pile it goes to. THE GAP, 8f1ae744 to Donnie, at 3, 6,
 FORECASTS of 45.279: "5 to 20 pairs in a piece that lies (pot or piles)": 20 for Donnie: STOOD at its edge (Vince 22, Sal 21 lie over it); all of them in his other pile, none in the pot. "Both on their way 60 to 95": 37: FELL by 23. "3 to 8 by the slide alone, over half of the first number": FELL (0).
 NO SECOND ROAD yet for sum20's numbers: they stand on one sum.
 Nothing named, offered or laid. No bar MET.
+
+## 45.281 (10:32:54 AM MT, Dec 14) the mail of 10:32:16 AM as sent (kit/notes/b7798/mail.1032.txt, 2,796 characters by wc -m with the mark, the clock one more); FORECAST for a second road for the way out
+THE SECOND ROAD: sum18's own way ("at", written before sum19 and apart from it), sum11's corners, sat and holds (no clipped area), his piles laid stack by stack (not counted as a number), the pot's levels as sum18 lays them. No line of sum20 used but the picks.
+FORECAST, pushed before the sum (8f1ae744's places): to Donnie: in the pot 0; in a stack of his other pile 18 to 22; both on their way 35 to 39. To Vince 0; 20 to 24; 45 to 49. To Sal 0; 19 to 23; 42 to 46.
+No read of the repo is needed for it.
+Nothing named, offered or laid. No bar MET.
