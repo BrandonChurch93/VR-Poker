@@ -1,0 +1,17 @@
+ML: before its launch: pgrep 0; memory 4887 MB; root 1955 MB; 0 s
+ML: its bound 245 s; the tool's wall 240 s; over the tool's 30 s rule by 210 s
+ML: exit 0; 126 s
+ML: still /dev/shm/s1/b7827/ML.ML.film.night.later.s3.t3671.png
+MRL: before its launch: pgrep 0; memory 4895 MB; root 1953 MB; 126 s
+MRL: its bound 245 s; the tool's wall 240 s; over the tool's 30 s rule by 210 s
+MRL: exit 0; 156 s
+MRL: still /dev/shm/s1/b7827/MRL.MRL.rough.night.later.s3.t3671.png
+MF: before its launch: pgrep 0; memory 4895 MB; root 1953 MB; 156 s
+MF: its bound 245 s; the tool's wall 240 s; over the tool's 30 s rule by 210 s
+MF: exit 0; 275 s
+MF: still /dev/shm/s1/b7827/MF.MF.film.night.later.s3.t190.png
+MR: before its launch: pgrep 0; memory 4875 MB; root 1953 MB; 275 s
+MR: its bound 245 s; the tool's wall 240 s; over the tool's 30 s rule by 210 s
+MR: exit 0; 300 s
+MR: still /dev/shm/s1/b7827/MR.MR.rough.night.later.s3.t190.png
+seconds 300; pgrep after 0; memory 4888 MB; least memory 2017 MB

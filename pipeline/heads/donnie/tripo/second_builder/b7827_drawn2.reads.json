@@ -1,0 +1,477 @@
+{
+ "what": "B7827 3: the drawn stills of the one start read on the boxes of the pictures as they stood (my sums' boxes), by the measure of record on burnt px, beside my sums of the least setting; no copy opened; no setting chosen",
+ "the ranges used: one, two, three's lightness, three's red over green": {
+  "Rest": [
+   [
+    1.0731,
+    1.1081
+   ],
+   [
+    1.022,
+    1.0896
+   ],
+   [
+    0.9552,
+    0.9984
+   ],
+   [
+    1.0139,
+    1.0249
+   ]
+  ],
+  "Laugh": [
+   [
+    1.0273,
+    1.0934
+   ],
+   [
+    0.9624,
+    1.1951
+   ],
+   [
+    0.8934,
+    1.0659
+   ],
+   [
+    1.0145,
+    1.0466
+   ]
+  ]
+ },
+ "CHECKS": {
+  "filmRest": {
+   "the boxes' px now": [
+    356,
+    344,
+    424
+   ],
+   "the boxes' px in my sums": [
+    356,
+    344,
+    424
+   ],
+   "share of px off the skin the same (within 1) in the drawn still and its twin": 0.9999,
+   "share of the skin's px the same": 0.8588,
+   "mean level, twin then drawn: cheek box, jaw box, box under": [
+    [
+     213.4298,
+     114.4017,
+     86.7753,
+     229.3034,
+     147.3708,
+     117.559
+    ],
+    [
+     220.9215,
+     150.9797,
+     115.1628,
+     212.593,
+     151.9302,
+     116.782
+    ],
+    [
+     219.8608,
+     155.8443,
+     120.5307,
+     219.8608,
+     155.842,
+     120.5259
+    ]
+   ]
+  },
+  "filmLaugh": {
+   "the boxes' px now": [
+    274,
+    467,
+    404
+   ],
+   "the boxes' px in my sums": [
+    274,
+    467,
+    404
+   ],
+   "share of px off the skin the same (within 1) in the drawn still and its twin": 0.9999,
+   "share of the skin's px the same": 0.8628,
+   "mean level, twin then drawn: cheek box, jaw box, box under": [
+    [
+     219.3066,
+     121.219,
+     92.6825,
+     233.1022,
+     152.9234,
+     123.1131
+    ],
+    [
+     214.955,
+     142.9036,
+     109.8908,
+     210.6103,
+     143.6874,
+     111.0964
+    ],
+    [
+     221.349,
+     157.7475,
+     122.6337,
+     221.3465,
+     157.75,
+     122.6361
+    ]
+   ]
+  },
+  "roughLaugh": {
+   "the boxes' px now": [
+    256,
+    474,
+    371
+   ],
+   "the boxes' px in my sums": [
+    256,
+    474,
+    371
+   ],
+   "share of px off the skin the same (within 1) in the drawn still and its twin": 0.9999,
+   "share of the skin's px the same": 0.882,
+   "mean level, twin then drawn: cheek box, jaw box, box under": [
+    [
+     219.5195,
+     121.5664,
+     92.9922,
+     233.043,
+     153.043,
+     123.0312
+    ],
+    [
+     216.0612,
+     142.0591,
+     109.2743,
+     211.1582,
+     142.8312,
+     110.0865
+    ],
+    [
+     222.8895,
+     159.6119,
+     124.5606,
+     222.8814,
+     159.6334,
+     124.5876
+    ]
+   ]
+  },
+  "roughRest": {
+   "the boxes' px now": [
+    347,
+    344,
+    424
+   ],
+   "the boxes' px in my sums": [
+    347,
+    344,
+    424
+   ],
+   "share of px off the skin the same (within 1) in the drawn still and its twin": 1.0,
+   "share of the skin's px the same": 0.8764,
+   "mean level, twin then drawn: cheek box, jaw box, box under": [
+    [
+     213.634,
+     114.4928,
+     86.8905,
+     229.4121,
+     147.4496,
+     117.4352
+    ],
+    [
+     220.9157,
+     150.9971,
+     115.2238,
+     212.4448,
+     151.9535,
+     116.2267
+    ],
+    [
+     220.0802,
+     155.9764,
+     120.6675,
+     220.0307,
+     156.0259,
+     120.7146
+    ]
+   ]
+  }
+ },
+ "the drawn boxes beside my sums of the least setting": {
+  "stills read": [
+   "filmRest",
+   "filmLaugh",
+   "roughLaugh",
+   "roughRest"
+  ],
+  "the three, by the rule, on the stills read": "FALLS; least room -0.020624 at filmRest, two",
+  "all four, by the rule, on the stills read": "FALLS; least room -0.022061 at roughRest, three, red over green",
+  "filmRest": {
+   "drawn, burnt px left out": [
+    1.1127,
+    1.0014,
+    0.9688,
+    0.9919
+   ],
+   "my sum, burnt px left out": [
+    1.1036,
+    1.022,
+    0.9564,
+    0.9937
+   ],
+   "drawn less my sum, burnt px left out": [
+    0.0091,
+    -0.0206,
+    0.0124,
+    -0.0018
+   ],
+   "drawn, burnt px in": [
+    1.112,
+    1.0021,
+    0.9688,
+    0.9919
+   ],
+   "my sum, burnt px in": [
+    1.1029,
+    1.0228,
+    0.9564,
+    0.9937
+   ],
+   "drawn less my sum, burnt px in": [
+    0.0091,
+    -0.0207,
+    0.0124,
+    -0.0018
+   ],
+   "burnt share at 255, cheek box, jaw box, box under: drawn": [
+    0.0028,
+    0.0,
+    0.0
+   ],
+   "the same: my sum": [
+    0.0028,
+    0.0,
+    0.0
+   ],
+   "burnt px there, drawn": [
+    1,
+    0,
+    0
+   ],
+   "greatest level in the cheek box, drawn": 255.0,
+   "rooms in the ranges, drawn, burnt px left out": [
+    -0.004556,
+    -0.020624,
+    0.013636,
+    -0.021982
+   ],
+   "rooms, drawn, burnt px in": [
+    -0.003873,
+    -0.019857,
+    0.013636,
+    -0.021982
+   ]
+  },
+  "filmLaugh": {
+   "drawn, burnt px left out": [
+    1.0513,
+    1.0285,
+    0.9613,
+    1.0349
+   ],
+   "my sum, burnt px left out": [
+    1.0557,
+    1.0591,
+    0.9448,
+    1.0205
+   ],
+   "drawn less my sum, burnt px left out": [
+    -0.0044,
+    -0.0306,
+    0.0165,
+    0.0144
+   ],
+   "drawn, burnt px in": [
+    1.0513,
+    1.0285,
+    0.9613,
+    1.0349
+   ],
+   "my sum, burnt px in": [
+    1.0557,
+    1.0591,
+    0.9448,
+    1.0205
+   ],
+   "drawn less my sum, burnt px in": [
+    -0.0044,
+    -0.0306,
+    0.0165,
+    0.0144
+   ],
+   "burnt share at 255, cheek box, jaw box, box under: drawn": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the same: my sum": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "burnt px there, drawn": [
+    0,
+    0,
+    0
+   ],
+   "greatest level in the cheek box, drawn": 254.0,
+   "rooms in the ranges, drawn, burnt px left out": [
+    0.024003,
+    0.066104,
+    0.067862,
+    0.011658
+   ],
+   "rooms, drawn, burnt px in": [
+    0.024003,
+    0.066104,
+    0.067862,
+    0.011658
+   ]
+  },
+  "roughLaugh": {
+   "drawn, burnt px left out": [
+    1.0411,
+    1.0351,
+    0.9457,
+    1.0495
+   ],
+   "my sum, burnt px left out": [
+    1.0421,
+    1.0673,
+    0.9295,
+    1.0377
+   ],
+   "drawn less my sum, burnt px left out": [
+    -0.001,
+    -0.0322,
+    0.0162,
+    0.0118
+   ],
+   "drawn, burnt px in": [
+    1.0403,
+    1.036,
+    0.9457,
+    1.0495
+   ],
+   "my sum, burnt px in": [
+    1.0414,
+    1.0682,
+    0.9295,
+    1.0377
+   ],
+   "drawn less my sum, burnt px in": [
+    -0.0011,
+    -0.0322,
+    0.0162,
+    0.0118
+   ],
+   "burnt share at 255, cheek box, jaw box, box under: drawn": [
+    0.0039,
+    0.0,
+    0.0
+   ],
+   "the same: my sum": [
+    0.0039,
+    0.0,
+    0.0
+   ],
+   "burnt px there, drawn": [
+    1,
+    0,
+    0
+   ],
+   "greatest level in the cheek box, drawn": 255.0,
+   "rooms in the ranges, drawn, burnt px left out": [
+    0.013786,
+    0.0727,
+    0.052342,
+    -0.002922
+   ],
+   "rooms, drawn, burnt px in": [
+    0.013024,
+    0.07364,
+    0.052342,
+    -0.002922
+   ]
+  },
+  "roughRest": {
+   "drawn, burnt px left out": [
+    1.1136,
+    1.0021,
+    0.9685,
+    0.9918
+   ],
+   "my sum, burnt px left out": [
+    1.1039,
+    1.0226,
+    0.9567,
+    0.9937
+   ],
+   "drawn less my sum, burnt px left out": [
+    0.0097,
+    -0.0205,
+    0.0118,
+    -0.0019
+   ],
+   "drawn, burnt px in": [
+    1.1129,
+    1.0029,
+    0.9685,
+    0.9918
+   ],
+   "my sum, burnt px in": [
+    1.1032,
+    1.0234,
+    0.9567,
+    0.9937
+   ],
+   "drawn less my sum, burnt px in": [
+    0.0097,
+    -0.0205,
+    0.0118,
+    -0.0019
+   ],
+   "burnt share at 255, cheek box, jaw box, box under: drawn": [
+    0.0029,
+    0.0,
+    0.0
+   ],
+   "the same: my sum": [
+    0.0029,
+    0.0,
+    0.0
+   ],
+   "burnt px there, drawn": [
+    1,
+    0,
+    0
+   ],
+   "greatest level in the cheek box, drawn": 255.0,
+   "rooms in the ranges, drawn, burnt px left out": [
+    -0.005497,
+    -0.019895,
+    0.013318,
+    -0.022061
+   ],
+   "rooms, drawn, burnt px in": [
+    -0.004752,
+    -0.019083,
+    0.013318,
+    -0.022061
+   ]
+  }
+ }
+}
