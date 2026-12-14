@@ -234,3 +234,18 @@ ROUND 9, named before it is made:
      71,492 and seed 3's at 101,814 and Vince's numbers
      are those of round 6: so the difference from the
      file's titles is not of 1679c4e3's one commit.
+
+ROUND 9 MADE 12:56:32 PM MT, as named. Written 12:57:24 PM MT.
+FALLEN, written before anything further:
+ e19 FELL in part: 1 other print (within 1 to 3), but it
+     is of the SAME tree: b7824.headdrawn.1679c4e3.raw.txt,
+     31 lines, the start cut at 900 s. No print of this
+     file on another tree is in /home/user/prints by this
+     search.
+ e20 FELL: with no print on another tree, whether the
+     difference from the file's titles is of 1679c4e3's
+     one commit is UNKNOWN. What the other print gives: on
+     the same tree seed 2 (71,492; 50.884 against 50.816,
+     tick 32212) and seed 1987 (122,309; 50.812 against
+     50.745, tick 35200) print the same numbers twice.
+No further read is made for this paper.

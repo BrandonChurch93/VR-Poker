@@ -1,0 +1,193 @@
+B7836 (4)(ii): THE THREE EXPECTED FAILS OF
+tests/men.headdrawn.test.ts, BY FILE. ON PAPER; NOTHING
+TYPED INTO THE REPO, NO START. The table's second builder.
+Written 12:57:24 PM MT, Monday December 14.
+Reads: b7836.4ii.reads.txt beside this paper, nine rounds,
+each named in a pushed line before it was made (b9f65050,
+384282a6, 3f9b0ae9, 35e9894f, beb3b772, 964b648c, 1ee0176a,
+18e8a93d, 7b548db6). The file was read at the joined top
+07307998; it is not one of the 2 files that differ between
+1679c4e3 and 07307998 (256b90da), so it is the same file
+the start of B7830 (2) ran. Every number NOT CAST by the
+first table. Headset: UNKNOWN.
+
+1. WHICH THEY ARE
+ MEASURED (git show 07307998:tests/men.headdrawn.test.ts |
+ awk, marks by line number): the file has 538 lines and
+ ONE line that holds ".fails", line 386. It stands in a
+ loop over the seeds 2, 1987, 3 (line 374) and so gives 3
+ rows. Their name, the same but for the seed and numbers:
+  NOT MET (B3413, B3435, B3455 (1); read on the line:
+  <numbers of that seed>): the whole night of seed <n>
+  (night.first, rough, list read), drawn smooth: the
+  slice's largest move in a tick no more than the drawn
+  head's own
+ The start of B7830 (2) counted "3 expected fail" and its
+ print names none of them (27666ed3): by count these are 3
+ of the 6 rows the print does not name.
+
+2. WHAT EACH ASKS (lines 386 to 392)
+ It takes the night of its seed as the row above it read
+ it (line 387; one read of each night, two rows), and for
+ each man of MEN (Vince, then Donnie: tests/
+ men.reach.helpers.ts line 19) asks, line 390:
+  s.moveSlice no more than s.moveDrawn
+ with no allowance (the 400-tick rows at line 315 allow 5
+ mm; this row allows nothing). moveSlice is the largest
+ distance the slice's point p goes between one tick and
+ the next (lines 245 to 247). moveDrawn is "the drawn
+ head's own" by the row's words; the lines that sum it I
+ did not read. The row's time limit is 900,000 ms (line
+ 392), as written; not touched.
+ THE FIRST STEP THAT FAILS: Vince's line 390 (he is first
+ of MEN); Donnie's is then not reached.
+
+3. WHY IT IS EXPECTED TO FAIL
+ a. BY THE FILE'S OWN REMARK (lines 344 to 357), STATED
+    there as MEASURED by its writer on December 8, 5:23 to
+    5:40 AM MT: Vince's slice moves more than his drawn
+    head's own on all three seeds, Donnie's on none:
+     seed 2    Vince 29.724 against 29.694 mm, tick 33592
+     seed 1987 Vince 50.812 against 50.745 mm, tick 35200
+     seed 3    Vince 50.805 against 50.737 mm, tick 50784
+    ITS CAUSE, STATED there as MEASURED on seed 2's tick
+    33592: the head's table (head.json) holds the FILM
+    head's box; that box's middle stands 1.14 mm from the
+    ROUGH head's own middle, which this row reads. On that
+    tick the point of the drawn rough head where the film
+    box's middle is moved 29.729 mm, the slice 29.724 mm,
+    the rough head's own middle 29.694 mm. So the sum
+    follows one point and the row holds it against
+    another, 1.14 mm off, and on a head that turns the two
+    points do not move alike.
+ b. ON WHOSE WORD: the lead's, by the row's name and the
+    commit's words: B3413 ("strike the mark in a later
+    commit, red first"), B3435 ("the move row is carried
+    alone as NOT MET by name with its number ... No bar is
+    moved and no number is rounded to pass"), B3455 (1)
+    (the numbers in its own text). Line 357: "The bars are
+    the lead's (B2948) and stand".
+ c. MEASURED TODAY on 1679c4e3 by the start of B7830 (2)
+    (grep -n -o on /home/user/prints/
+    b7830.headdrawn.1679c4e3.raw.txt, lines 18 to 30),
+    slice against drawn, mm:
+     seed 2    Vince 50.884 / 50.816, tick 32212, over
+               0.068; Donnie 41.881 / 41.906, tick 4360,
+               under 0.025
+     seed 1987 Vince 50.812 / 50.745, tick 35200, over
+               0.067; Donnie 35.311 / 35.316, tick 38952,
+               under 0.005
+     seed 3    Vince 50.821 / 50.753, tick 85724, over
+               0.068; Donnie 27.192 / 27.207, tick 27864,
+               under 0.015
+    (the overs and unders are sums by hand of the printed
+    numbers). On each seed Vince is over, so line 390
+    fails at its first step on each, and the run counted 3
+    expected fail.
+
+4. THE COMMIT THAT MARKED IT SO
+ MEASURED (git log -S'.fails' and -S of the row's words on
+ the file; grep -c '\.fails' at each commit and its first
+ parent):
+  8ff99f921e92, December 8: "vince, donnie:
+   world.men.<man>.headDrawn, one line a man; the
+   whole-night row NOT MET (B3413)". .fails 0 at its
+   parent, 1 at it: THE MARK FIRST CAME IN HERE, on a row
+   that was then one row a night.
+  3cd51fb673acf7e8b53342a99c30deaac6196b99, December 8,
+   09:33:24 +0000: "men.headdrawn: the 15 mm row's mark
+   off and the row red; the move row carried alone, NOT
+   MET by name (B3413, B3435)". .fails 1 at its parent
+   (8ff99f92) and 1 at it: THE ROW AS IT STANDS, the move
+   row alone under the mark, CAME IN HERE. Its words say
+   "NOT RUN: this commit's own tree".
+  72608c071c45, December 8: "men.headdrawn: the move row's
+   numbers in its own title, to the thousandth": the
+   numbers of 3a came into the name here.
+ Not of these three: fab04de4 (.fails 1 > 2) and ec777dc5
+ (2 > 1) brought and struck a mark on Donnie's line F1.33
+ (the row at line 409, which is not marked now). 5 commits
+ touch the file from 3cd51fb6 to 07307998 (3cd51fb6,
+ b7923ddb, fab04de4, ec777dc5, 72608c07), all of December
+ 8; so the file has stood as it is since that day. Every
+ one is authored Brandon Church, as every builder's commit
+ is; by their subjects they are the men's, none the
+ table's.
+
+5. WHAT WOULD TURN IT, BY FILE. NOTHING OFFERED, NOTHING
+   CHOSEN; neither file is mine; no run was made for it.
+ The row's body passes when, on that seed's night, both
+ men's moveSlice is no more than moveDrawn. Today that
+ asks Vince's 0.068, 0.067 and 0.068 mm gone (3c); Donnie
+ is under already.
+ By the cause the file gives (3a), the two points being
+ one point would do it, and the file's words hold two
+ places where they part:
+  i.  the table: head.json holds the film head's box
+      middle (the file names head.json's middleOwn and
+      src/scenes/men/headtable.tool.ts); a rough tier's
+      own middle given to the sum on the rough tier.
+  ii. the row: read the point the sum sums on the drawn
+      head. The remark's own numbers for that, one tick
+      of one seed, December 8: the slice 29.724 against
+      that point's 29.729 mm, under by 0.005. That is a
+      change of what a row of record reads; line 357 says
+      the bars are the lead's and stand.
+ Whether either turns all three seeds: UNKNOWN.
+ What a turn would look like: a row under it.fails whose
+ body passes is reported as a failure by the runner
+ (STATED, from what I know of vitest; I read no file of
+ the package and ran nothing for it). So the three would
+ go RED on the turn and the mark would be struck after,
+ which is the order B3413 gave for the 15 mm row ("strike
+ the mark in a later commit, red first").
+
+6. FOUND, NOT MENDED. NOT MINE; I mail no owner.
+ f1. THE ROWS' NAMES CARRY NUMBERS THE RUN DOES NOT PRINT
+     NOW. The names of seeds 2 and 3 say "read on the
+     line: Vince 29.724 against 29.694 mm" and "Vince
+     50.805 against 50.737 mm" (line 373). The run of
+     today printed, on those nights' own lines, 50.884
+     against 50.816 (tick 32212, where the remark has
+     tick 33592) and 50.821 against 50.753 (tick 85724,
+     where the remark has 50784). Seed 1987's name agrees
+     with its line to the thousandth.
+ f2. THE NIGHTS ARE NOT THE LENGTH THE REMARK GIVES. Lines
+     331 to 335: 71,632, 122,309 and 102,170 ticks. The
+     run of today: over at ticks 71,492, 122,309 and
+     101,814 (print lines 18, 23, 28). Seed 1987 is the
+     same; seeds 2 and 3 are 140 and 356 ticks shorter
+     (sums by hand).
+ f3. Both are of 1679c4e3, a scratch tree one commit over
+     the joined top. Whether they are that one commit's
+     doing or the game's since December 8: UNKNOWN. I hold
+     no print of this file on another tree (round 9). Two
+     reads on 1679c4e3 itself (the cut one and the whole
+     one) print the same numbers for seeds 2 and 1987.
+ f4. The mark still holds on all three: the row is about
+     over against under, not about the numbers in its
+     name, and Vince is over on each.
+
+7. FORECASTS
+ FELL, in part or whole, each written and pushed before
+ the next read: e1 (1 line with .fails, not 3; 9 row
+ lines, not 14), e3 (no remark between 376 and 408 speaks
+ of this row), e4 (3 commits, not 1 or 2), e7 (18 line
+ numbers, not 4 to 14), e9 (the cause stood outside the
+ ranges I named), e10 (the cause is the point read, not a
+ thing the sum lays), e14 (10 move lines, not 6; seed 2
+ over by 0.068, not 0.030), e15 (no "const MEN" in the
+ file), e19 (the other print is of the same tree), e20
+ (so f3 stays UNKNOWN).
+ STOOD: e2, e5, e6, e8, e11, e12, e13, e16, e17, e18.
+
+8. WHAT THIS PAPER DOES NOT TELL
+ The lines that sum moveDrawn (not read). Whether the
+ cause of December 8 is still the cause on today's ticks
+ 32212, 35200 and 85724 (no run; the remark measured tick
+ 33592 of seed 2 alone). The joined top itself: no start
+ has run this file there (256b90da).
+
+NEXT, my default, no ruling awaited: (4)(iii), how many of
+my counts of pairs rest on carried rows; then the six rows
+the print does not name, by name, from the file.
