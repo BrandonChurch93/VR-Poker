@@ -2703,3 +2703,18 @@ rough laugh over by 0.005). Every px on both: 0 of 4. The search's finding
 stands either way: no cheek repaint holds both parts at rest. Six forecasts
 of six stood. Which way the measure reads is yours. No bar MET. By pgrep
 nothing runs. The next paper follows.
+
+## Mail on B7796 4 (the cap alone), after B7803 was read, words committed before sending, 10:34 AM MT Dec 14
+
+(132 words by wc -w)
+
+B7803 read and in STATE (1f343f2e2), 10:34 AM MT, root 1992 MB free. MISSES
+first: one paper was pushed before B7803 was read, so this mail is its own;
+it is a sum, with a still only at strength 1. Guard: your 10:32 AM mail is
+mine of 10:31 AM. Paper 602020e27, item be44cc0fa: the cap alone summed ONE
+way, dark out on both. Film holds part one on both its pictures at strength
+1.23 to 1.49 of the first repaint, rough at 1.49 to 1.74; all four at 1.49
+alone, a knife edge, WEAK. A strength a tier (film 1.36, rough 1.62) holds
+four with room 0.011 to 0.022. Part two unmoved at every strength. Five
+forecasts of five stood. No bar MET. By pgrep nothing runs. (vii) and
+(viii) follow.
