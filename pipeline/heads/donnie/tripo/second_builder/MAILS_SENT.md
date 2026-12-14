@@ -2546,3 +2546,22 @@ Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 SENT, both mails on B7776, by 9:36 AM MT Dec 14, high priority, delivered, no
 attachment: the first (item 4, 149 words by wc -w, words at f7e29c41a)
 at 9:31 AM; the second (item 5, 149 words, words at 6c39d6832) at 9:36 AM.
+
+## Mail on B7788, words committed before sending, 9:48 AM MT Dec 14
+
+(148 words by wc -w)
+
+B7788 2, 9:48 AM MT. MISSES FIRST: B7785 4 went unanswered when my turn
+fell. My pale-patch rule was unfit; three of seven forecasts FELL. Paper
+d9aef9cdb, item 687a53b3b.
+(i) Copies moved 4 px, least to most: side 1.046 to 1.065; front rest 1.073
+to 1.108; front laugh 1.027 to 1.093.
+(ii) The tiers' paint is alike as it stood. My repaint capped red at each
+tier's own K: 2.7026 film, 2.8423 rough. Rough at film's cap sums to 1.141
+beside 1.138. No line of lights.ts parts the tiers.
+(iii) BY SUM, WEAK (film rest, film laugh, rough laugh, rough rest): at
+1.5: 1.073, 1.022, 1.040, 1.107; at 2: 1.008, 0.964, 0.993, 1.054. At 2
+both laughs read under 1.00; pale NOT JUDGED.
+Guard: my second mail went 9:36 AM, not 9:35.
+Nothing chosen. No bar MET. Root free 2004 MB. By pgrep nothing runs. The
+table follows.
