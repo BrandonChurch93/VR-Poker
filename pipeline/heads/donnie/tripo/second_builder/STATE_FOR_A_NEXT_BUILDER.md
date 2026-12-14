@@ -9005,3 +9005,7 @@ Nothing named, offered or laid. No bar MET.
 Mail by 10:48 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
+
+## B7796 3 (i), (ii), (iii) first pass answered on paper, 10:21 AM MT Dec 14 (B7796; item 353)
+
+Paper B7796_1 at b2cafe50e (forecasts deb3b39ef, tool 5599ecd1e). Part two: 0 of 8 at the copy's 1.054 and 1.080 (mine 0.82 to 0.88). Why: the paint under the cheek box is 0.80 of the jaw box's (green 0.66, blue 0.74, red the same); the rest is 0.90 at rest and 1.02 to 1.04 at the laugh. The cap alone at 1.35 film and 1.56 rough puts four inside part one by sum and leaves part two. Nothing chosen. No bar MET.

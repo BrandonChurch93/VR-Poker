@@ -11074,6 +11074,43 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   nothing found. None touches the cheek's red. Nothing chosen.
   No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+353. Added 10:21 AM MT Dec 14: B7796 3: part two; why the cheek box reads darker; a second
+  repaint on paper, first pass; nothing chosen.
+  Item 353 (B7796 3 (i), (ii), (iii) first pass): PART TWO IN
+  ONE LINE AND THE EIGHT READINGS; WHY MY CHEEK BOX READS DARKER
+  THAN MY JAW BOX; A SECOND REPAINT ON PAPER. By file and by
+  sum, no start, no test run, no line typed, no head file made,
+  no fetch, no copy opened. Reads, rules and forecasts F85 to
+  F90 at deb3b39ef; the tool b7796.parts.py at 5599ecd1e (output
+  b7796_parts.reads.json); paper B7796_1_PART_TWO_WHY_THE_CHEEK_
+  BOX_READS_DARKER_AND_A_SECOND_REPAINT_ON_PAPER_FIRST_PASS.md
+  at b2cafe50e.
+  MISSES, first: three of six forecasts FELL (F86, F88, F89);
+  part two's range at 4 px is NOT HELD; the rest term is NOT
+  PARTED between normals and the light's lines; (iii) is a first
+  pass; lights.ts was read by rg for eight words in l.1355 to
+  1530, not line by line.
+  FOUND: (i) PART TWO: the cheek box's drawn lightness over the
+  jaw box's reads the front copy's 1.054 at rest and 1.080 at
+  the laugh. Placed: 0.818, 0.857, 0.865, 0.818; with the
+  repaint 0.835, 0.874, 0.879, 0.833 (dark px left out): 0 of 8,
+  each 0.20 to 0.24 under. (ii) WHY: first THE PICTURE, the
+  head's: the paint under the cheek box is 0.80 of the jaw box's
+  in linear lightness on both tiers, red the same, green 0.66
+  and blue 0.74 of the jaw's: two thirds of the darkness at
+  rest, all of it at the laugh. THE REST (light and normals) is
+  0.90 at rest, grey, and 1.02 to 1.04 at the laugh; the boxes'
+  normals lie 8 deg apart; in src/world/lights.ts, the light's,
+  l.1504 (the felt) and l.1511 (the wrap) turn on the normal;
+  which gives the 0.90 is NOT TOLD without a start. (iii) The
+  red cap alone at 1.35 on film and 1.56 on rough puts 4 of 4
+  inside part one by sum and leaves part two where it is (0.84
+  to 0.93). A lift of all three channels wants f 1.67 at rest
+  and 1.43 at the laugh, takes part one under its range and runs
+  the red paint to 0.95 of full. The change should raise green
+  and blue towards the jaw's with a weaker cap: a search
+  follows. Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
