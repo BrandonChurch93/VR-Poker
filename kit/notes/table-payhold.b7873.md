@@ -857,3 +857,16 @@ MISS of mine, step 7: I asked the worktree for kit/notes/NOTMET.table.md; it lie
 READ (step 8): NOT MET l.144 (45.343) and l.146 (45.346). Numbers: the test's fifteen, three men on one count: 18 steps on 10 of 15 stacks, of 6, 12, 18, 24, 30 mm on one count, all in a slide. The player's own push of five into an empty pot: 9 rises on 4 of 5 stacks, 6 mm (8) and 12 mm (1). By sum, weak, one road. l.147: the tests of record bound a whole step at 60 mm; these lie under it; no test reads them.
 STATUS: worktree /home/user/wt on scratch/lid0730 6ce09820, clean (step 4, step 5). Nothing started, nothing typed, nothing removed.
 NEXT, one read: src/scenes/table/cards.ts l.184 to l.230 (pathAt, 47 lines). Then a paper on it alone.
+
+## 45.638 (3:54:15 PM MT, Dec 14) l.144's rise, step 1: pathAt read (cards.ts l.179 to l.228); pile is used on four lines
+READ (step 11): cards.ts l.164 to l.230 on 6ce09820. No line quoted here; cited by number.
+NUMBERS: pile is made on 1 line (l.202) and used on 4 (l.203, l.208, l.224, l.227). It is capped at 1 m (l.202).
+l.202: pile = what lies under the END (to), read from the list each count. l.203: topY = the ground at the end + pile.
+l.208, the flight: its end height is topY (or the ground at the landing place if that is higher). So a flight bends toward a new topY from the count pile grows; its step is the growth times its share s (l.211): small early, whole near the end.
+l.224, the slide. After a flight (fly > 0): the height IS topY. A growth of pile by one stack (6 mm) is one whole step of 6 mm on that count. A slide alone (fly = 0): pile times a share that runs 0 to 1 over the second half; the step is the growth times that share.
+l.227, the end: the height is topY, done true.
+l.191: asked with a count that is no number, it answers for the end. l.193 to l.196: before its start it waits; pile is not read.
+SO, by file: 45.633 STANDS. The one input that moves between two counts is pile (l.202). from, to, land, arc, the counts are stored at the start and do not move.
+WHAT THE SECOND FORM NEEDS, by this read alone: one number in place of l.202's, that does not grow while the thing is on its way: the pile as it WILL lie under the end when this thing arrives. All four lines then follow with no other change.
+NOT READ YET: how pileAt reckons (things.ts); who lays what at the end (cards.ts the step, things.ts layAt).
+NEXT, one read: things.ts l.623 to l.690 (pileUnderAt, 68 lines).

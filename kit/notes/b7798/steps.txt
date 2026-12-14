@@ -8,3 +8,6 @@
 2026-12-14 15:53:36 MST | 8 | about to: step 7 found no such file in the worktree (my miss: wrong place). Now: git ls-tree of scratch/payhold0743 for NOTMET (names alone), then l.140 to l.150 of that file from the branch (11 lines, cut at 700 characters)
 2026-12-14 15:53:52 MST | 9 | about to: draft paper 45.637 (/dev/shm/b7798/a637.md): B7935 taken; cfe901a6 is mine; the log started; l.144's words read; then file it with paper2.sh, the log beside it
 2026-12-14 15:53:52 MST | 10 | about to: file paper 45.637 with /dev/shm/b7798/paper2.sh (a commit of papers alone on scratch/payhold0743, pushed to the host's branch)
+2026-12-14 15:54:00 MST | 11 | about to: read /home/user/wt/src/scenes/table/cards.ts l.164 to l.230 (pathEnd and pathAt; cut at 260 characters a line)
+2026-12-14 15:54:15 MST | 12 | about to: draft paper 45.638 (a638.md): pathAt by line, where pile is used; then file it with paper2.sh and the log
+2026-12-14 15:54:15 MST | 13 | about to: file paper 45.638 with paper2.sh, the log beside it
