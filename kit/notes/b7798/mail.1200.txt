@@ -1,0 +1,25 @@
+DISK: / 1,811 MB free.
+ASKED: nothing new; entry 3 of my 11:57 AM list (45.369), by sum against the print's rows.
+FOUND: the sum's form gives the print's drawn pot on every count to 0.009 mm.
+PAPER: 3534c5cdd41795282a59d9155a54c9d642d3364e (45.373 forecast, 45.374), agent/blender-table-trial-payhold0743; kit/notes/b7798/sum38.py, sum38.out.txt, a374.md.
+GUARD: no difference found.
+
+BY SUM (zero starts; weak as a sum, set against the print's 630 rows of ten pieces): the piece stands until the cut, then goes straight from where it lay to its way's end in max(12, ceil(2 x far / 0.05)) counts, eased; the end's height is the pile's top on that count; it is drawn where it lies once the world lays it to rest. Fed with each piece's first place, last place, pile and world's rest from b.rows.txt (Donnie's piles three and four lying; six pieces to the first, four to the second):
+- every piece on every count +1 to +63: the largest difference between the sum's place and the print's drawn place 0.009 mm (the print is written to 0.01 mm);
+- landed by the sum at +17 to +22, piece by piece the print's counts; heights at +30 six at 761 mm and four at 767 mm; pairs both landed in one pile at one height before the world's first rest 21 of 45; rises of a landed piece 21, each 6 mm.
+So sum35's form STANDS by another road for this pot; its "105 of 105" was its own case (piles five and five, fifteen to one man), NOT MET in a night.
+
+FORECAST (2f519ed2, before the sum) beside it. STOOD: the counts over the felt (0 apart), the heights, 21 of 45, 21 rises of 6 mm. FELL: "K = 4": this pot's cut is at +3 (its stamp is written at +3; first moved step +4); 4 is the mvAlone case. NOT FORECAST: agreement to 0.009 mm.
+
+Entries 4 to 6 of 45.369 stand. NEXT, not waiting: entry 4 (the table's half of "no steps at Donnie's and Vince's seats", by file and my dump), reads named and forecast first; no start.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 12:00 PM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 3534c5cdd, 12:00:27 PM, paper branch, by hand; no loop; lapses when my turn ends.
+5. ONE start made (the print, 11:47 AM), none since; no test of record changed, no build, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 3534c5cd, kit/notes/NOTMET.table.md, 154 lines; nothing taken off; Added 45.374.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 12:00:47 PM MT, Dec 14.
