@@ -45,3 +45,22 @@ F210. So a picture whose bytes cannot be decoded would NOT fail
 the parse in the nineteen; only a break of the file's own
 layout (its json, its lengths) would.
 F211. The trial, if run: both heads parse.
+
+ADDED 12:24 PM MT, after the reads and BEFORE the trial (so not blind
+to the files: the tests set createImageBitmap to a stand-in that
+gives a 1 by 1 thing; three 0.185.0's loader then takes its
+ImageBitmapLoader, which fetches the blob and hands it to that
+stand-in; node is v20.20.2).
+THE TRIAL, tool b7827.loader.trial.mjs, pushed before it is run:
+plain node, no test file imported, the same two stand-ins (self,
+createImageBitmap) as tests/scene.men.heads.test.ts lines 39 to
+41, three's own GLTFLoader from the tree's node_modules. Parsed:
+(1) the page's film head; (2) my scratch film head; (3) the
+page's film head with every picture's bytes set to 0 IN MEMORY
+(no file is written; no head file is made). Printed for each:
+parses or fails; meshes; how many times the stand-in was called
+and with how many bytes; the size of the picture objects that
+came back.
+F212. (3) parses as (1) does: same meshes, the stand-in called
+as often, the pictures 1 by 1. So a picture that cannot be
+decoded does not fail the parse.
