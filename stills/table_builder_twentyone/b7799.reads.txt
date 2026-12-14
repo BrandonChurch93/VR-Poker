@@ -47,3 +47,30 @@ AFTER B7806, named at 10:34:12 AM MT: reads of my own papers, no start
  writing). No file under src, config or tests; no start.
  B7806 (2) asks item 2 (i) of B7799 alone; these reads are to
  find what I wrote of that item.
+
+THE READ AFTER B7806 as made, written at 10:34:42 AM MT
+ Three files read whole: 15, 49 and 66 lines. Beside them, not
+ named: a listing of /tmp for names with b7799 (two tools). A
+ miss. I DO NOT HOLD THE WORDS OF B7799: they are in none of my
+ papers; the turn that took them in ended on the filter.
+
+ROUND 2 as made, written at 10:34:42 AM MT
+ The sum of round 2 was run in the turn that fell (the print
+ b7799.a.raw.txt, 66 lines, file time 10:25 AM, not pushed until
+ now; its EXIT I did not see: UNKNOWN). Read now.
+ h1 FELL IN ITS SECOND PART. In the hand, before each way
+ (31,050 to 31,056; 57,070 to 57,080): fingers through 0, as
+ said; pairs of cards through each other 0 of 10 on every tick,
+ where I had said more than 0. The pairs begin on the first
+ step: 4 of 10 on 31,057 and on 57,081.
+ h2 FELL IN ITS SECOND PART. The three counts by my poses by
+ share are the printed poses' on every tick of both ways. The
+ place is off under 0.05 mm on every tick up to two ticks after
+ the way's end; after that it is off 1.50 mm (31,069; 31,070)
+ and 0.90 then 0.30 mm (57,093 to 57,110). Cause not read.
+ Both written here before anything further.
+
+ROUND 3, named at 10:34:42 AM MT: a read of my own two tools, no start
+ /tmp/b7799a.py and /tmp/b7799lib.py, each whole, lines 1 to the
+ end (my own writing, 1,678 and 3,568 bytes), to find by their
+ head lines which item of B7799 they were written for.

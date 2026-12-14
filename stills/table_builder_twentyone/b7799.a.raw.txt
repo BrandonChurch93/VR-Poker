@@ -1,0 +1,66 @@
+WAY OF card.39 | ticks printed 31050 to 31070 | on the way 31057 to 31067
+  31050 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  31051 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  31052 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  31053 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  31054 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  31055 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  31056 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  31057 shares 0.889 | fingers through 3, in a solid only 2 | cards through each other 4 of 10 (5x38 5x10 40x38 40x10) | by my poses by share: 3, 2, 4; place off 0.01 mm
+  31058 shares 0.778 | fingers through 8, in a solid only 0 | cards through each other 4 of 10 (5x38 5x10 40x38 40x10) | by my poses by share: 8, 0, 4; place off 0.00 mm
+  31059 shares 0.667 | fingers through 0, in a solid only 0 | cards through each other 4 of 10 (5x38 5x10 40x38 40x10) | by my poses by share: 0, 0, 4; place off 0.01 mm
+  31060 shares 0.667 | fingers through 1, in a solid only 0 | cards through each other 4 of 10 (5x38 5x10 40x38 40x10) | by my poses by share: 1, 0, 4; place off 0.01 mm
+  31061 shares 0.556 | fingers through 0, in a solid only 0 | cards through each other 5 of 10 (5x38 5x10 40x38 40x10 40x39) | by my poses by share: 0, 0, 5; place off 0.00 mm
+  31062 shares 0.444 | fingers through 0, in a solid only 0 | cards through each other 6 of 10 (5x38 5x10 5x39 40x38 40x10 40x39) | by my poses by share: 0, 0, 6; place off 0.01 mm
+  31063 shares 0.333 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  31064 shares 0.333 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  31065 shares 0.222 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  31066 shares 0.111 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.00 mm
+  31067 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.00 mm
+  31068 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.00 mm
+  31069 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 1.50 mm
+  31070 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 1.50 mm
+  in the hand: the turn of card.39 from 31050 to 31056: 0.00 degrees; its place moves 39.53 mm
+WAY OF card.8 | ticks printed 57070 to 57110 | on the way 57081 to 57091
+  57070 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57071 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57072 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57073 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57074 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57075 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57076 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57077 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57078 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57079 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57080 shares 1.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57081 shares 0.889 | fingers through 5, in a solid only 0 | cards through each other 4 of 10 (0x4 0x48 12x4 12x48) | by my poses by share: 5, 0, 4; place off 0.01 mm
+  57082 shares 0.778 | fingers through 6, in a solid only 0 | cards through each other 4 of 10 (0x4 0x48 12x4 12x48) | by my poses by share: 6, 0, 4; place off 0.01 mm
+  57083 shares 0.667 | fingers through 0, in a solid only 0 | cards through each other 4 of 10 (0x4 0x48 12x4 12x48) | by my poses by share: 0, 0, 4; place off 0.00 mm
+  57084 shares 0.667 | fingers through 0, in a solid only 0 | cards through each other 4 of 10 (0x4 0x48 12x4 12x48) | by my poses by share: 0, 0, 4; place off 0.01 mm
+  57085 shares 0.556 | fingers through 0, in a solid only 0 | cards through each other 5 of 10 (0x4 0x48 12x4 12x48 12x8) | by my poses by share: 0, 0, 5; place off 0.01 mm
+  57086 shares 0.444 | fingers through 0, in a solid only 0 | cards through each other 6 of 10 (0x4 0x48 0x8 12x4 12x48 12x8) | by my poses by share: 0, 0, 6; place off 0.00 mm
+  57087 shares 0.333 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.00 mm
+  57088 shares 0.333 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.00 mm
+  57089 shares 0.222 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57090 shares 0.111 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.01 mm
+  57091 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.00 mm
+  57092 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.00 mm
+  57093 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.90 mm
+  57094 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.90 mm
+  57095 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57096 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57097 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57098 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57099 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57100 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57101 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57102 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57103 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57104 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57105 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57106 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57107 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57108 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57109 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  57110 shares 0.000 | fingers through 0, in a solid only 0 | cards through each other 0 of 10 | by my poses by share: 0, 0, 0; place off 0.30 mm
+  in the hand: the turn of card.8 from 57070 to 57080: 0.01 degrees; its place moves 1.66 mm
