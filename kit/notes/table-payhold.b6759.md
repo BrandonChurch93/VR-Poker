@@ -8888,3 +8888,6 @@ Nothing named, offered or laid. No bar MET.
 The kind's box (kinds.ts l.39): 134 by 6 by 63 mm, about its middle (-3 to +3 in height).
 A SECOND ROAD NAMED NOW, before it is made: pipeline/blender/table/table_props.film.stats.json and table_props.rough.stats.json (kept records beside the build) by grep -n "banded" and 12 lines from the first, cut to 200 characters.
 Nothing named, offered or laid. No bar MET.
+
+## 45.304 (10:49:20 AM MT, Dec 14) the second road read as named (stats.json l.38 to l.50 of each): the least of both agree with the model's own numbers in all 3 (film -67.5, -3, -31.53; rough -67.5, -3, -31.75 mm); the record counts 56 vertices and 108 triangles (film), 30 and 56 (rough), where the model's POSITION holds 172 and 95 points (split points; not the same count). The 12 lines ended before "max". Named now: l.52 to l.57 of each of the two stats.json.
+Nothing named, offered or laid. No bar MET.
