@@ -1,0 +1,14 @@
+B7810 item 6: READS, each named here and pushed before made
+The table's second builder. No start. Nothing typed in the
+game's files. Only my own prints and my own scratch lines.
+
+ROUND 1, named at 11:07:32 AM MT
+ a. ls /home/user/prints, names alone, KEY left out, kept to
+    names holding b7474, b7546, b7599, b7627, b7634, b7640,
+    b7650, b7660, b7670 or b7757, each with its count of lines
+    (wc -l), the listing cut at 60 names.
+ b. git grep -n -i -E 'FOUND, NOT MENDED' over my pushed
+    papers on the stills branch tip (path
+    stills/table_builder_twentyone, KEY left out): names and
+    line numbers alone, cut at 40 lines.
+ No file under src, config or tests is opened.
