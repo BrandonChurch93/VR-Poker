@@ -8577,3 +8577,20 @@ SLIP: a grep of "makeMoney(" over src/scenes/table/*.ts and of "const MEN" in th
 READS NAMED NOW: src/scenes/table/setup.ts l.25 to l.40; layout.ts l.381 to l.400 and by grep "kind: \"stack\"" (count for each seat); config/*.json by grep "startStacks|startRolls" (the lines found); src/scenes/table by grep "SEAT_NAMES =" (the line found, any file under src/scenes/table or src/core named by its import).
 SEEN for (ix): the tests send by pushToPot, man by man, 5 each on one count (tests/table.potfree.test.ts l.51; MEN = SEAT_NAMES without You, l.34). The sum's true order is then: for each man the five HIGHEST of his piles, then by id (money.ts l.156); the list holds them in the order made (setup.ts l.35: seat by seat).
 Nothing named, offered or laid. No bar MET.
+
+## 45.268 (10:17:45 AM MT, Dec 14) (ix) SUMMED, by sum, weak: bad9bef0's pairs in the TRUE order of sending are 7, 4, 14, 21. Two forecasts of 45.266 FELL
+The sum: kit/notes/b7798/sum17.py (sum16.py with one rule more, "TRUE ORDER"), its print kit/notes/b7798/sum17.out.txt. No start, no build, no line typed under src, config or tests.
+| case | as sent (was mailed) | list turned (was mailed) | TRUE ORDER | forecast 45.266 |
+|---|---|---|---|---|
+| the test's fifteen, one count | 7 pairs, 6 levels | 7 pairs, 7 levels | 7 pairs, 7 levels, 42 mm | 7: STOOD |
+| the pot of 34 in fours, ends as sent | 0, 22 | 5, 28 | 4 pairs, 27 levels, 162 mm | 3 to 8: STOOD |
+| the pot of 34 in fours, ends turned | 20, 16 | 20, 16 | 14 pairs, 19 levels, 114 mm | 15 to 22: FELL by 1 |
+| the keys' row, 45 in three fifteens | 26, 12 | 26, 13 | 21 pairs, 15 levels, 90 mm | 24 to 28: FELL by 3 |
+"None 0": STOOD.
+THE TRUE ORDER AS SUMMED: a man's 15 stacks are made 0 to 14 (config/showcase.json l.545; setup.ts l.35), made m on pile m mod 2 (money.ts nextPile l.55 to l.61), so level m div 2 + 1. A push takes the highest first, then by id as a string (money.ts l.154), 3 counts apart (l.155): by sum 14, 12, 13, 10, 11, then 8, 9, 6, 7, 4, then 5, 2, 3, 0, 1. The list holds them in the order made, seat by seat, and bad9bef0's form levels the heap in the list's order.
+WEAK, three points: (1) which man sends which four of the pot of 34 is MY TAKING (the three men in turn); (2) the men are taken to push in the order the seats were made; with the men turned round the four numbers are 10, 4, 14, 26; (3) a man who has sent his 15 pulls out more, not modelled past the count (the keys' 45 is 15 a man: none).
+The counting file's five rows in the TRUE ORDER: 7; 4; 4; 14; 9 pairs (as sent 7; 8; 8; 7; 7).
+SLIP of mine, said: the sort and the 3 counts stand at money.ts l.154 and l.155 on bad9bef0 (333 lines), 07307998 (316) and 8f1ae744 (352), by grep on the three copies. My mail of 10:05:26 AM said l.156, l.157, and B7798 took it from me.
+SLIP: a grep of "heldSince" over src/scenes/table of the worktree (8f1ae744) was made before a pushed line named it: 0 lines.
+READS NAMED NOW for (x): my paper's log l.5610 to l.5630, l.5755 to l.5770, l.5840 to l.5850, l.5890 to l.5896; by git grep with no lazy fetch, "heldSince" in 796aa9b7 under src/scenes/table alone (the lines found); handsteps.ts l.355 to l.365; things.ts l.1180 to l.1192.
+Nothing named, offered or laid. No bar MET.

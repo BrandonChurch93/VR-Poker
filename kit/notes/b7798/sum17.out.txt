@@ -1,0 +1,19 @@
+bad9bef0 AS TYPED (96 places), the heap levelled in the list's order: three readings of that order
+  the test's fifteen, one count            as sent:  7 pairs,  6 levels,  36 mm | list turned:  7 pairs,  7 levels,  42 mm | TRUE ORDER:  7 pairs,  7 levels,  42 mm
+  the pot of 34, fours, ends as sent       as sent:  0 pairs, 22 levels, 132 mm | list turned:  5 pairs, 28 levels, 168 mm | TRUE ORDER:  4 pairs, 27 levels, 162 mm
+  the pot of 34, fours, ends turned round  as sent: 20 pairs, 16 levels,  96 mm | list turned: 20 pairs, 16 levels,  96 mm | TRUE ORDER: 14 pairs, 19 levels, 114 mm
+  the keys' row, 45 in three fifteens      as sent: 26 pairs, 12 levels,  72 mm | list turned: 26 pairs, 13 levels,  78 mm | TRUE ORDER: 21 pairs, 15 levels,  90 mm
+the same with the men pushing in the list's order turned round (the last-made seat first):
+  the test's fifteen, one count            as sent:  7 pairs,  6 levels,  36 mm | list turned:  7 pairs,  7 levels,  42 mm | TRUE ORDER: 10 pairs,  6 levels,  36 mm
+  the pot of 34, fours, ends as sent       as sent:  0 pairs, 22 levels, 132 mm | list turned:  5 pairs, 28 levels, 168 mm | TRUE ORDER:  4 pairs, 27 levels, 162 mm
+  the pot of 34, fours, ends turned round  as sent: 20 pairs, 16 levels,  96 mm | list turned: 20 pairs, 16 levels,  96 mm | TRUE ORDER: 14 pairs, 19 levels, 114 mm
+  the keys' row, 45 in three fifteens      as sent: 26 pairs, 12 levels,  72 mm | list turned: 26 pairs, 13 levels,  78 mm | TRUE ORDER: 26 pairs, 14 levels,  84 mm
+the order taken by one man, made numbers, three pushes of 5 then of 4:
+  fives: [14, 12, 13, 10, 11, 8, 9, 6, 7, 4, 5, 2, 3, 0, 1]
+  fours: [14, 12, 13, 10, 11, 8, 9, 6, 7, 4, 5, 2]
+THE COUNTING FILE'S FIVE ROWS, TRUE ORDER:
+  nothing in the ring                      as sent:  7 pairs,  6 levels,  36 mm | list turned:  7 pairs,  7 levels,  42 mm | TRUE ORDER:  7 pairs,  7 levels,  42 mm
+  (0, 0.09), his own                       as sent:  8 pairs,  8 levels,  48 mm | list turned:  4 pairs, 11 levels,  66 mm | TRUE ORDER:  4 pairs, 11 levels,  66 mm
+  (0, 0.09), taken                         as sent:  8 pairs,  8 levels,  48 mm | list turned:  4 pairs, 11 levels,  66 mm | TRUE ORDER:  4 pairs, 11 levels,  66 mm
+  (0.11, 0.045), his own                   as sent:  7 pairs,  6 levels,  36 mm | list turned: 15 pairs,  5 levels,  30 mm | TRUE ORDER: 14 pairs,  5 levels,  30 mm
+  (0.11, 0.045), taken                     as sent:  7 pairs,  6 levels,  36 mm | list turned:  8 pairs,  8 levels,  48 mm | TRUE ORDER:  9 pairs,  8 levels,  48 mm
