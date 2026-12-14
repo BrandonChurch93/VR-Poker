@@ -1,0 +1,23 @@
+MY OWN DEFAULT, ENTRY 25 (set down here): ENTRY 19'S
+SUM (1de54887) ON THE CUT OF THE ELEVENTH PRINT (the
+cut of 72e490cb), to know by sum whether a pair is in
+one another by the thing's place at a window's end
+there. The table's second builder. Written 2:45:12 PM
+MT, Monday December 14. By sum on a print in hand; no
+start; no removal; nothing typed in any file of
+record.
+A TOOL, /tmp/b7841d18.py: tool d with the top's file
+ name swapped for the cut's by sed (1 line changed,
+ nothing else; its print still says "the tenth" in
+ its head line, which is the cut here), parsed, not
+ yet run. Run as: python3 /tmp/b7841d18.py > /home/
+ user/prints/b7841d18.raw.txt; one run; set against
+ b7841d.raw.txt by diff, the lines that differ shown,
+ cut -c1-260, at most 20.
+ FORECAST
+ P1 pairs so on the last tick of their pot's window: 0.
+ P2 the sum is 4,565 pair-ticks of 527 pairs (tool i's
+    numbers for the eleventh on the tenth's windows).
+ P3 exit 0 the first time.
+BESIDE EVERY NUMBER: cast by my probes' prints; NOT
+CAST by the first table. Headset: UNKNOWN.
