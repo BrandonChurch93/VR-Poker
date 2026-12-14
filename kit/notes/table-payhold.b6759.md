@@ -8768,3 +8768,9 @@ FORECAST, pushed before the reads:
 - a bet, call or raise: one man on a count; the next man's push comes no sooner than 30 counts after (his turn begins after the last action is done). So "the men one after another" of (xv) is the night's case for pushes of more than the ante.
 - the pot to the winner (potTo): one call, all its pieces to one man: the way out as summed (one man), unless the pot is split.
 Nothing named, offered or laid. No bar MET.
+
+## 45.287 (10:39:10 AM MT, Dec 14) (xvii) read so far; one more read named
+READ (index.ts l.94 to l.117, l.160 to l.172 on 8f1ae744): the table pushes on the game's events, each on the tick the event comes: "ante_paid" and "move" (l.107, l.108: one seat an event, pushToPot of e.stacks), "keys_matched" (l.113), "pot_pushed" (l.168 to l.171: potTo for EACH winner in one loop on one tick, an even share each). warm.ts l.71 pushes POT_STACKS_A_MAN for each seat at tick 0 (a warming of its own).
+So whether three men push on one count turns on whether the game sends three "ante_paid" events on one tick: the game's file, not yet read.
+READS NAMED NOW: by grep "ante_paid" under src/core and src/scenes/table (the lines found; no file of the men, of src/hands, of src/shop or of a head), and 25 lines about the line that makes the event; config/showcase.json by grep "\"ante\"" (the lines found).
+Nothing named, offered or laid. No bar MET.
