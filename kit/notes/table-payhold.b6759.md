@@ -8858,3 +8858,7 @@ FORECAST of 45.296, first half ("each stack spot a pixel of T, nothing of one pi
 BY SUM from the words alone (weak): the two middles are 25 or 26 pixels and 35 pixels apart; Sal's spots are 0.046 and 0.063 m apart, so a pixel is 1.8 mm by the 35 and 1.77 mm by the 26; middle to middle 43.0 to 43.6 pixels, 77 to 78.5 mm, where a stack is 134 by 63 mm. So by the words' own pixels the two outlines meet in T's plan as well, if T draws a stack at that size: the layout follows T, and T is NOT OPENED.
 READS NAMED NOW: draw.ts by grep "standIn" (the lines found) and 20 lines from the line that makes it; then the file or list that line names for "table.thing.banded-stack" (by grep of that name under parts, config, kit and public, the NAMES of the files first, cut to 12), and of the one it loads the bounds by a read that writes nothing. Nothing inside references/approved; no file of the men, of src/hands, of src/shop or of a head.
 Nothing named, offered or laid. No bar MET.
+
+## 45.298 (10:47:37 AM MT, Dec 14) draw.ts makes no "standIn" of its own (grep: l.323, l.324, l.331, l.332, l.336 call s.standIn); one more read named
+READS NAMED NOW: by grep -l "standIn" under src (the NAMES of the files alone, cut to 12); then, ONLY in a file not under src/scenes/men, src/hands, src/shop or a head's folder: the line that makes standIn (grep -n "standIn") and 25 lines from it. If the maker is one of those folders': NOT READ, and I say so.
+Nothing named, offered or laid. No bar MET.
