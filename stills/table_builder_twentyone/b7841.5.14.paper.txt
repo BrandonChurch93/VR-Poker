@@ -1,0 +1,65 @@
+B7841 (5), MY OWN LIST, ENTRY 14: ON EACH PIECE'S LAST
+ROW, HOW FAR THE DRAWN PLACE IS FROM THE THING'S PLACE.
+The table's second builder. Written 2:12:53 PM MT,
+Monday December 14. On paper, by sum on my kept prints
+(the top 07307998 of B7715; OLD cea4e0a2 of B7640; N
+5a950737 of B7599), seed 2, one night. No start;
+nothing typed in the game's files. Tool and forecasts
+named in a pushed line first (b7841.5.14.reads.txt
+beside this, 590a89be). MEASURED: python3 /tmp/
+b7841q.py > b7841q.raw.txt, exit 0, 12 lines (tool
+b7841q.py.txt, raw beside this). Every number NOT CAST
+by the first table. Headset: UNKNOWN. FOUND, NOT
+MENDED. Nothing chosen, offered or laid. OLD and N are
+MY SCRATCH TREES.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts (the top's
+print by the later rule, OLD's and N's by the earlier).
+
+A CORRECTION OF MY READS FILE aec1b0a8 (b7841.5.12.
+reads.txt), "MY LIST AFTER THIS": I wrote "the 39 pairs
+of the top's pot at 15,661 of entry 9". By dfb46def the
+39 are in the pot at 57,687; the pot at 15,661 holds
+29. Mine; no number mailed is changed.
+
+1. THE THREE PRINTS (pieces with rows: 200 on each)
+   on the last row the drawn
+   is from the thing's place   TOP     OLD       N
+    within 0.01 mm             199     196     196
+    0.01 to 1 mm                 1       1       1
+    over 1 mm                    0       3       3
+   The 3 on OLD and on N are the same pieces with the
+   same numbers on both:
+    stack.Donnie.8 of 57,687, last row 57,728 (rest):
+     378.54 mm; thing (-276.21, 767.00, -324.68), drawn
+     (-84.69, 786.94, 1.23).
+    stack.Donnie.14 of 28,736, last row 28,780 (rest):
+     350.31 mm.
+    stack.Sal.4 of 28,736, last row 28,774 (rest):
+     309.42 mm.
+
+2. WHAT IT SAYS, by sum
+   On OLD's and N's prints three pieces were given
+   their last row by my probe's earlier closing rule
+   while the drawn place was still 309 to 379 mm from
+   the thing's place; what is drawn of them after that
+   is NOT in those two prints. They are the same three
+   pieces, ticks and distances that 36a08f57 found the
+   earlier rule to cut on the top's rows (28,774,
+   28,780, 57,728; 309.42, 350.31, 378.54 mm). So every
+   count of mine on OLD's and N's prints misses those
+   three pieces' later drawn rows: how many rows,
+   UNKNOWN (on the top's print the three have 108 rows
+   after those ticks, 36a08f57).
+   On the top's print no last row has the drawn over 1
+   mm from the thing's place.
+
+FORECASTS
+ STOOD: q1, q2, q3. None fell.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. Which piece the one "0.01 to 1
+ mm" on each print is (not printed by the tool). What
+ OLD and N draw of the three pieces after their last
+ rows (it would take a start with the later rule on
+ those trees; none is granted or asked here). Any bar.

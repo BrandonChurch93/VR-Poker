@@ -1,0 +1,12 @@
+=== TOP 07307998 (B7715)
+pieces with rows 200; on the last row the drawn is from the thing: within 0.01 mm: 199 | 0.01 to 1 mm: 1
+=== OLD cea4e0a2
+pieces with rows 200; on the last row the drawn is from the thing: within 0.01 mm: 196 | over 1 mm: 3 | 0.01 to 1 mm: 1
+   stack.Donnie.8 of 57687, last row 57728 (rest): 378.54 mm; thing -276.21,767.00,-324.68, drawn -84.69,786.94,1.23
+   stack.Donnie.14 of 28736, last row 28780 (rest): 350.31 mm; thing -228.77,761.00,-262.70, drawn -33.48,768.94,28.02
+   stack.Sal.4 of 28736, last row 28774 (rest): 309.42 mm; thing -227.94,755.00,-258.00, drawn -54.27,774.94,-2.69
+=== N 5a950737
+pieces with rows 200; on the last row the drawn is from the thing: within 0.01 mm: 196 | over 1 mm: 3 | 0.01 to 1 mm: 1
+   stack.Donnie.8 of 57687, last row 57728 (rest): 378.54 mm; thing -276.21,767.00,-324.68, drawn -84.69,786.94,1.23
+   stack.Donnie.14 of 28736, last row 28780 (rest): 350.31 mm; thing -228.77,761.00,-262.70, drawn -33.48,768.94,28.02
+   stack.Sal.4 of 28736, last row 28774 (rest): 309.42 mm; thing -227.94,755.00,-258.00, drawn -54.27,774.94,-2.69

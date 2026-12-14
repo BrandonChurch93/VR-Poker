@@ -18,3 +18,7 @@ b7841q.raw.txt; one run.
  q3 200 pieces with rows on each print.
 BESIDE EVERY NUMBER: my probe gives a piece no further
 row after 8 still counts.
+
+THE TOOL RUN 2:12:27 PM MT: exit 0, 12 lines (raw
+ b7841q.raw.txt beside this). Written 2:12:53 PM MT. No
+ forecast fell: q1, q2, q3 STOOD.
