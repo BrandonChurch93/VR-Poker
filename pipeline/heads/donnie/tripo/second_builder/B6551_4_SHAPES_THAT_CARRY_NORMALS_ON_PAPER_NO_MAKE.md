@@ -19479,3 +19479,34 @@ jpeg 85), 6,015 (rough). A colour per point on a shape: 37,497
 lie in the blotch box. head.json pins the head files' blobs;
 the mouth-tone test reads ONE picture. Nothing chosen.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7788 2: how coarse the copies are, why rough rests higher, two strengths by sum, written 9:48 AM MT Dec 14: item 349
+Item 349 (B7788 2, B7785 4): HOW COARSE THE COPIES' BOXES ARE;
+WHY ROUGH AT REST READS OVER FILM AT REST; THE CHANGE AT TWO
+STRENGTHS PAST THE ONE MADE, BY SUM. On paper, no start, no
+line typed, no head file made. Rules, forecasts and the tool
+b7788.coarse.py at 356146244 before the sum (output
+b7788_coarse.reads.json); paper B7788_1_HOW_COARSE_THE_COPIES_
+ARE_WHY_ROUGH_RESTS_HIGHER_TWO_STRENGTHS_BY_SUM.md at
+d9aef9cdb.
+MISSES, first: B7788_0 named lights.ts at a wrong path (it is
+src/world/lights.ts). My ring rule for a pale patch was unfit:
+it judges nothing. Three of seven forecasts FELL (F66 in part,
+F68, F70); F71 proves nothing. B7785 4 was not answered before
+B7788 came: a turn of mine fell.
+FOUND: (i) the copies' boxes moved 4 px, his measure drawn:
+side 1.046 to 1.065 (placed 1.058); front at rest 1.073 to
+1.108 (1.092); front at the laugh 1.027 to 1.093 (1.064). (ii)
+The two tiers' paint is alike under both boxes as it stood
+(clean 2.357 both; blotch 3.637, 3.629). My repaint capped red
+at K times green and took K tier by tier: 2.7026 film, 2.8423
+rough; so rough kept 4.6 in 100 more red under the box. With
+rough's paint brought to film's (strength 1.19) the sum gives
+rough at rest 1.141 beside film's 1.138: 0.021 of the gap of
+0.024. No line of lights.ts's head-skin patch parts the tiers
+for Donnie. (iii) BY SUM, WEAK, at 1.5: film rest 1.073, film
+laugh 1.022, rough laugh 1.040, rough rest 1.107; at 2: 1.008,
+0.964, 0.993, 1.054. At 2 both laugh cells read under 1.00.
+Whether an eye sees a pale patch is NOT JUDGED. Nothing
+chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

@@ -8756,3 +8756,7 @@ Nothing named, offered or laid. No bar MET.
 Mail by 10:14 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
+
+## B7788 2 answered on paper, 9:48 AM MT Dec 14 (B7788; item 349)
+
+Paper B7788_1 at d9aef9cdb (tool and forecasts first at 356146244). The copies' boxes moved 4 px: 1.027 to 1.108 over the three. Rough rests higher because my repaint took its cap K tier by tier (2.7026 film, 2.8423 rough). By sum, weak, at 1.5 the four cells read 1.022 to 1.107; at 2 0.964 to 1.054. Nothing chosen. No bar MET.
