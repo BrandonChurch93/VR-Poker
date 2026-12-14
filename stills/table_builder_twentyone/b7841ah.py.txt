@@ -1,0 +1,33 @@
+# My default, entry 32: by sum on three prints in hand (seed 2), no start. BY POT, THE LEAD OF THE DRAWN OVER THE
+# THING: a piece has a LEAD TICK when on a row of its own it is drawn within 1 mm flat of the drawn place of its
+# last row while its thing is more than 1 mm flat from the thing's place of its last row. By pot: the pieces with
+# any lead tick, the lead ticks summed, the longest lead of one piece. (Rows only; no piece is carried. On OLD and N
+# three pieces' rows stop early, e9c5898a: their last row is taken as their end all the same, and they are named.)
+import math
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,w))
+    print('=== '+LABEL)
+    S=[0,0,0,0]
+    for pot in sorted(pots):
+        n=tk=mx=0; early=0
+        for i in sorted(pots[pot]):
+            R=pots[pot][i]; ld,lw=R[-1][1],R[-1][2]
+            if math.dist(ld,lw)>1: early+=1
+            k=sum(1 for t,d,w in R if math.hypot(d[0]-ld[0],d[2]-ld[2])<1 and math.hypot(w[0]-lw[0],w[2]-lw[2])>1)
+            n+=k>0; tk+=k; mx=max(mx,k)
+        S=[S[0]+len(pots[pot]),S[1]+n,S[2]+tk,max(S[3],mx)]
+        print('  pot at %d (%d pieces): pieces with a lead %d; lead ticks %d; the longest lead %d%s'%(pot,len(pots[pot]),n,tk,mx,'; pieces whose rows stop early %d'%early if early else ''))
+    print('  summed (%d pieces): pieces with a lead %d; lead ticks %d; the longest lead %d'%tuple(S))

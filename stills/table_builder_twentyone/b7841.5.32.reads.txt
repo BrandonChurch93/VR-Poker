@@ -1,0 +1,33 @@
+MY OWN DEFAULT, ENTRY 32 (set down here; B7901 4 c):
+BY POT, THE LEAD OF THE DRAWN OVER THE THING (asked
+because 83e4e662 and 0f7780f4 left untold why three
+pots, 8,548, 33,632 and 69,812, give the same on the
+top and OLD). The table's second builder. Written
+3:02:10 PM MT, Monday December 14. A paper by sum on
+three prints in hand; no start; no removal; nothing
+typed in any file of record.
+A TOOL, /tmp/b7841ah.py (pushed beside this as b7841ah.
+ py.txt), parsed, not yet run. THE RULE: a piece has a
+ LEAD TICK when on a row of its own it is drawn within
+ 1 mm flat of the drawn place of its last row while
+ its thing is more than 1 mm flat from the thing's
+ place of its last row. By pot: the pieces with any
+ lead tick, the lead ticks summed, the longest lead
+ of one piece. Rows only; no piece is carried. Run as:
+ python3 /tmp/b7841ah.py > /home/user/prints/b7841ah.
+ raw.txt; one run; on the screen at most 44 lines.
+ FORECAST
+ V1 summed: pieces with a lead 113 | 116 on the top |
+    OLD, lead ticks 4,380 | 1,507, the longest 108 |
+    23 (the plain page's numbers, by an earlier tool
+    of mine whose rule I have not read again).
+ V2 in the pots at 8,548, 33,632 and 69,812 the lead
+    ticks are the same on the top and OLD; in each of
+    the other nine they differ.
+ V3 in those three pots the top's lead ticks are 0.
+ V4 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's by its later
+rule, OLD's and N's by its earlier, which stops three
+pieces early: e9c5898a); NOT CAST by the first table.
+Headset: UNKNOWN.
