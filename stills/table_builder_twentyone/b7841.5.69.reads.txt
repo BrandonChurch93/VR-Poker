@@ -1,0 +1,31 @@
+MY OWN DEFAULT, ENTRY 69 (set down here; a read by
+file, forecast first, said in my next mail): ON THE
+JOINED TOP 07307998, in the first table's files
+under src/scenes/table/ alone: where a way begins
+(startPath: data.path and data.pathT0 set), and the
+line of money.ts that sends a seat's stack to the
+pot. The table's second builder. Written 4:09:11 PM
+MT, Monday December 14. No start; no removal;
+nothing typed in any file of record. No file of the
+men's or the hands' is opened; nothing outside src/
+scenes/table/ is searched.
+SEARCHES AND READS, NAMED BEFORE THEY ARE MADE
+ c1 git grep -n -E '(const|function) startPath'
+    07307998 -- src/scenes/table ':!*KEY*' | cut -d:
+    -f2,3 : name and line number alone.
+ r1 the file c1 names, 30 lines from that line,
+    each cut at 220 (git show | awk by line).
+ c2 git grep -n -E 'potPlace\(' 07307998 -- src/
+    scenes/table/money.ts | cut -d: -f2,3
+ r2 src/scenes/table/money.ts lines 286 to 312,
+    each cut at 240.
+ FORECAST
+ u1 startPath is in cards.ts and sets data.path
+    true and data.pathT0 to the tick plus the delay
+    it is given.
+ u2 money.ts 286 to 312 hold the push of a seat's
+    stacks to the pot: each stack given startPath
+    to potPlace(n) with a delay that grows by its
+    place in the push.
+ u3 line 299's pileAt is money.ts's own (seat,
+    pile, n), not the pile's rule.
