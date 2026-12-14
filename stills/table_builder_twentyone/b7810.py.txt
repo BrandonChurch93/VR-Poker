@@ -1,0 +1,56 @@
+# B7810 3: (i) the ticks before the way with the four fingers turned; (ii) the gentlest pair of (d) with (e). No start.
+src=open('/tmp/b7807.py').read().split("WS={n:Way(n) for n in ways}")[0]
+exec(src)
+WS={n:Way(n) for n in ways}; names=list(WS); FS=FN; T0=time.time()
+def rot(p,a,b,th):
+    k=(b-a)/np.linalg.norm(b-a); d=p-a; c=math.cos(th); sn=math.sin(th)
+    return a+d*c+np.cross(k,d)*sn+np.outer(d@k,k)*(1-c)
+def hp(t,th):
+    if th==0: return PT[t],PF[t]
+    pt=PT[t].copy(); m=PF[t]>=1; pt[m]=rot(pt[m],KB[t]['index'],KB[t]['little'],math.radians(th)); return pt,PF[t]
+def Hraw(W,tk,th):  # cards as printed
+    return sum(fingP(*hp(t,th),P(cards[t][i])) for t in tk for i in W.ids if cards[t].get(i))
+def Craw(W,tk):
+    c=0
+    for t in tk:
+        ks=[P(cards[t][i]) for i in W.ids if cards[t].get(i)]; c+=sum(1 for a in range(len(ks)) for b in range(a+1,len(ks)) if thru(ks[a],ks[b]))
+    return c
+BEF={n:[t for t in W.ts if t<W.W[0]] for n,W in WS.items()}; AFT={n:[t for t in W.ts if t>W.W[-1]] for n,W in WS.items()}
+print('(i) THE TICKS BEFORE AND AFTER THE WAY, the cards as printed, the four fingers turned (card.39\'s way | card.8\'s way)')
+print('   ticks before: %s | %s; after: %s | %s'%tuple('%d (%d to %d)'%(len(x[n]),x[n][0],x[n][-1]) if x[n] else '0' for x in (BEF,AFT) for n in names))
+print('   C before: %d | %d; C after: %d | %d'%(Craw(WS[names[0]],BEF[names[0]]),Craw(WS[names[1]],BEF[names[1]]),Craw(WS[names[0]],AFT[names[0]]),Craw(WS[names[1]],AFT[names[1]])))
+TH=list(range(-180,181,15))
+print('   H before, by turn: '+' '.join('%+d:%d|%d'%(th,Hraw(WS[names[0]],BEF[names[0]],th),Hraw(WS[names[1]],BEF[names[1]],th)) for th in TH))
+print('   H after, by turn:  '+' '.join('%+d:%d|%d'%(th,Hraw(WS[names[0]],AFT[names[0]],th),Hraw(WS[names[1]],AFT[names[1]],th)) for th in TH))
+print('(ii) THE GENTLEST PAIR: the turn made between two place shares in 72nds; the fingers\' turn by 5 degrees, then by 1')
+N=72; C0=[]; tried=0
+for a in range(1,N+1):
+    for b in range(0,a):
+        tried+=1; par={'d':(a/N,b/N)}; pp={}; ok=True
+        for n in names:
+            ps,mx=poses(WS[n],par)
+            if mx>60.0005 or cardsC(WS[n],ps,True): ok=False; break
+            pp[n]=ps
+        if ok: C0.append((max(turnmax(WS[n],pp[n]) for n in names),a,b,pp))
+C0.sort(key=lambda x:(x[0],x[1],x[2]))
+print('   windows tried %d; with C 0 on both ways %d'%(tried,len(C0)))
+lev=sorted({round(x[0],1) for x in C0})
+print('   the most turn of a card in a tick among them, the distinct sizes: %s'%' '.join('%.1f'%v for v in lev[:24]))
+def Hw(pp,th): return [sum(fingP(*hp(t,th),pp[n][(i,t)]) for t in WS[n].W for i in WS[n].ids) for n in names]
+def least(pp,sign):
+    z=[th for th in range(60,181,5) if sum(Hw(pp,sign*th))==0]
+    if not z: return None,False
+    f=z[0]; hold=all(th in z for th in range(f,181,5)); g=f
+    for th in range(f-1,f-5,-1):
+        if sum(Hw(pp,sign*th))==0: g=th
+        else: break
+    return g,hold
+seen={}; rows=0
+for tm,a,b,pp in C0:
+    k=round(tm,1)
+    if seen.get(k,0)>=2 or rows>=40: continue
+    seen[k]=seen.get(k,0)+1; rows+=1
+    m,mh=least(pp,-1); p,ph=least(pp,1)
+    bm=[Hraw(WS[n],BEF[n],-m) for n in names] if m else None; bp=[Hraw(WS[n],BEF[n],p) for n in names] if p else None
+    print('   %.1f degrees in a tick (shares %.4f to %.4f): least turn of the fingers minus %s%s%s; plus %s%s%s'%(tm,a/N,b/N,m if m else 'none to 180','' if (not m or mh) else ' (not 0 at every 5 beyond)','' if not m else ', H before the way %d | %d'%tuple(bm),p if p else 'none to 180','' if (not p or ph) else ' (not 0 at every 5 beyond)','' if not p else ', H before the way %d | %d'%tuple(bp)))
+print('seconds %.0f'%(time.time()-T0))

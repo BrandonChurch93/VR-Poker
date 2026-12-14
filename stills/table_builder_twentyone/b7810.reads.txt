@@ -48,3 +48,33 @@ ROUND 1 as made, 10:55:38 and 10:55:56 AM MT (a to f made)
  f. the word is in no file under src/scenes/table at X or at
     J; at 1679c4e3 it is at S 87, 462, 467 and M 16, 312.
  No checkout and no merge was made.
+
+ROUND 2, named at 10:57:52 AM MT: item 3, ONE sum, no start
+ Tool /tmp/b7810.py (pushed beside this as b7810.py.txt; a
+ parse of it was made, "parse ok"), run once:
+ python3 /tmp/b7810.py > /home/user/prints/b7810.raw.txt
+ It reads my print of B7787's one start and my tool b7807.py
+ and nothing else.
+ RULES (H, C and the fingers' turn as in b7807's round 3)
+  (i) the ticks of the print before each way's 12 and after
+      them, the cards as printed; H by the fingers' turn, -180
+      to 180 by 15; C there.
+  (ii) the turn of a card made between two place shares in
+      72nds (2,628 windows); kept: largest step inside 60 mm
+      and C 0 on both ways. They are laid in order of the most
+      turn of a card in one tick. For the first 40 (at most 2
+      of one size): the least turn of the fingers, each sign,
+      that leaves H 0 on both ways over the 12 ticks, by 5
+      degrees from 60 to 180, then by 1 inside the step before;
+      whether every 5 beyond it also leaves 0; and H before the
+      way at that turn.
+ FORECAST
+  (i) before the way: C 0 and 0; H 0 and 0 with the fingers
+      not turned; H 0 and 0 at -105 to -180 and at +120 to
+      +180; H over 0 at some turn between.
+  (ii) the least turn of a card in a tick with C 0 on both ways
+      is more than 89.4 degrees (half of 178.8); with it the
+      least turn of the fingers lies between 95 and 105
+      degrees on the minus side.
+  Under 300 seconds.
+ No file under src, config or tests is opened.
