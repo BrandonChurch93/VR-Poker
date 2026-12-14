@@ -44,3 +44,26 @@ NAMED BEFORE IT IS MADE
 BESIDE EVERY NUMBER: my probe's tenth print gives a
 piece no further row after 8 still counts; NOT CAST
 by the first table. Headset: UNKNOWN.
+
+(b) RUN 2:37:18 PM MT, exit 0, 9 lines; written
+ 2:37:40 PM MT.
+FALLEN, written before anything further:
+ q3 FELL: 1 pair is so on the last tick of its pot's
+    window: pot 52,447, stack.Donnie.0 with stack.
+    Sal.9, flat 6.48 mm, height apart 0.00 mm, both
+    at rest by their last rows.
+ q1, q2, q4, q5 STOOD (4,573 of 526 pairs; rest and
+ rest 13; path and path 4,171, path and rest 389).
+NAMED BEFORE IT IS MADE: that pair on the top's
+ ELEVENTH print (b7883.potcast.07307998.s2.ticks.txt),
+ which gives stack.Donnie.0 ten rows more on 52,502 to
+ 52,511 (72e490cb): the rows of the two with tick
+ 52,493 to 52,530, columns 1, 2, 4, 5 and 7, by awk,
+ at most 80 rows on screen, to b7841d.pair11.txt.
+ FORECAST
+ r1 on the eleventh's last rows of the two in that
+    span their thing's heights are 6.00 mm apart (the
+    one-height pair is the tenth's cut-off of stack.
+    Donnie.0, not the world's last word).
+ r2 stack.Sal.9's thing's height goes from 845.00 to
+    839.00 before 52,502.
