@@ -11037,6 +11037,43 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   each with whose it is. All four forecasts STOOD. Nothing
   chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+352. Added 10:08 AM MT Dec 14: B7792 4 (v) to (vii): pale, proposed; the three old readings
+  found; what the eight others hold; on paper.
+  Item 352 (B7792 4 (v), (vi), (vii)): A MEASURE FOR PALE,
+  PROPOSED; WHERE THE THREE OLD READINGS LIE; WHICH OF THE EIGHT
+  OTHERS HOLDS A THING THE TWO LACK. On paper, no start, no test
+  run, no line typed, no head file made, no fetch, no picture or
+  copy opened. Reads, rules, forecasts F80 to F84 and the tool
+  b7792.pale.py at ff239b1a1 (output b7792_pale.reads.json);
+  paper B7792_2_1_A_MEASURE_FOR_PALE_WHERE_THE_THREE_OLD_READING
+  S_LIE_WHAT_THE_EIGHT_OTHERS_HOLD.md at 31af87760.
+  MISSES, first: three reads before they were named; the first
+  mail's sending time written 10:04 AM unread from the clock; my
+  table B7788_3_1 named B4698 for trial c1 (it is B4673), called
+  the three readings NOT FOUND after STATE alone, and did not
+  say piece 4's file lies outside public/; rule (b) for pale
+  trips nowhere; F84 FELL in part.
+  FOUND: (v) PALE, proposed, NOT JUDGED: the blotch box against
+  the clean box; pale when his measure reads under the front
+  copy's least at 4 px (1.073 rest, 1.027 laugh) or the box's
+  lightness over the clean box's rises 0.05 over as it stood. By
+  sum, WEAK: at 1 none; at 1.5 film rest (by 0.0005, NOT TOLD)
+  and film laugh (by 0.005); at 2 all four. By lightness none.
+  By hand: film's two inside the band from 1.23 to 1.46, rough's
+  two from 1.49 to 1.64: no one strength serves all four. BESIDE
+  IT: in the front copy the cheek's box is LIGHTER than the
+  jaw's (1.054, 1.080) and brighter in red (1.118, 1.124); on my
+  stills it is darker (0.82 to 0.93) at every strength and red
+  alone falls to 0.85 to 0.93 at 2: the risk is a DULL patch,
+  which his measure does not see. (vi) All three old readings
+  lie in commits' words on their own branches: rim trial
+  2e4d74cee (by files, no draw), c1 d5008f422 (fell at its
+  bars), d1 7a14db9b1 (2 px at the hold; smile not read). (vii)
+  4 (normals), 5 (ears), 6 (rim), 8 (d1) hold a thing the two
+  lack, each on an older head; 3 a thing set aside; 7, 9, 10
+  nothing found. None touches the cheek's red. Nothing chosen.
+  No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

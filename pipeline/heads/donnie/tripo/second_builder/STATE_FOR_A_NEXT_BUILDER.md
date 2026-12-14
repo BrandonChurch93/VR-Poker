@@ -8887,3 +8887,7 @@ your own paper, your paper stands and you say which in your next mail.
 ## B7792 3 answered on paper, 10:03 AM MT Dec 14 (B7792; item 351)
 
 Paper B7792_1 at fd6fae7d9 (tool and forecasts first at d197bed94). The bar as a proposal: placed 0 of 4 inside, the repaint's two 2 of 4 (both laughs). Without the dead picture film 7,758,308 B, rough 3,512,636 B. One test would turn: tests/men.headdrawn.test.ts l.449. Nothing chosen. No bar MET.
+
+## B7792 4 (v) to (vii) answered on paper, 10:08 AM MT Dec 14 (B7792; item 352)
+
+Paper B7792_2_1 at 31af87760 (tool and forecasts first at ff239b1a1). Pale proposed, NOT JUDGED: by sum none at 1, two film cells at 1.5, all four at 2; no one strength serves all four cells. The front copy's cheek is lighter than its jaw; mine darker at every strength: the risk is a dull patch. The three old readings lie in commits' words on their branches. Pieces 4, 5, 6, 8 hold a thing the two lack, on older heads. Nothing chosen. No bar MET.
