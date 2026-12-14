@@ -19,3 +19,25 @@ SEARCH, NAMED BEFORE IT IS MADE
  h1 pushToPot is defined between lines 130 and 262
     of money.ts.
  h2 potOf is defined in money.ts.
+
+c1 AND c2 MADE 4:25:43 PM MT; written 4:25:56 PM MT.
+ c1: money.ts sends out rules on lines 21, 23, 24,
+ 28, 29, 30, 31, 34, 43, 77, 86, 109, 116, 133, 149,
+ 193, 252, 262, 277. c2 names lines 30, 109, 149
+ and 252 for the four names asked (109 is potPlace,
+ entry 62; which of 30, 149, 252 is which the
+ search does not tell).
+ h1 STOOD as far as told (149 or 252). h2 STOOD (all
+ four names are found in money.ts).
+READ, NAMED BEFORE IT IS MADE (the first table's
+ file; git show 07307998:src/scenes/table/money.ts |
+ awk by line, each cut at 250)
+ r1 money.ts lines 28 to 32 and 133 to 261.
+ FORECAST
+ h3 pushToPot is at 149: it starts each stack's way
+    to potPlace(n) with a delay that grows with its
+    place in the push.
+ h4 the rule at 193 asks potPlace too and is not
+    pushToPot.
+ h5 the rule at 252 is toPot and sends ONE thing to
+    the pot.
