@@ -1,0 +1,78 @@
+MY OWN DEFAULT, ENTRY 21: FOR HOW LONG AT A STRETCH TWO
+PIECES OF A POT ARE DRAWN IN ONE ANOTHER. The table's
+second builder. Written 2:40:44 PM MT, Monday December
+14. By sum on three prints in hand; no start; no
+removal; nothing typed in any file of record. One seed
+(2). The rule, the tool and the forecasts were pushed
+first (56263a2e: b7841.5.21.reads.txt and b7841a.py.
+txt). BESIDE EVERY NUMBER: my probe's tenth print
+gives a piece no further row after 8 still counts;
+cast by my probes' prints; NOT CAST by the first
+table. Headset: UNKNOWN. In ticks: what a tick is in
+seconds is not said here. OLD and N are my scratch
+trees; nothing is offered.
+
+THE RULE: for every two pieces of one pot, the longest
+ unbroken stretch of ticks on which they are in one
+ another by the drawn place (drawn middles under 63 mm
+ apart flat and under 5.995 mm apart in height), once
+ over all ticks and once leaving out the ticks on
+ which both are drawn at their end place flat (within
+ 1 mm flat of the drawn place of the last row).
+
+MEASURED: python3 /tmp/b7841a.py > /home/user/prints/
+ b7841a.raw.txt, run once 2:40:21 PM MT, exit 0, 9
+ lines, sha256 15120205047767cc0aa4601b0c1d6f8a392dbc
+ fc0680d3b9b35bcaff475b7789 (the raw is not pushed).
+
+1. OVER ALL TICKS: TOP 07307998 | OLD cea4e0a2 | N
+   5a950737
+   pairs so on some tick         1,118 |  585 |  637
+   a pair's longest stretch
+    least                            1 |    1 |    1
+    middle                          12 |    3 |    3
+    most                           122 |   68 |   68
+   pairs with a stretch of
+    10 ticks or more               621 |   71 |   94
+    30 ticks or more               335 |   23 |   23
+    60 ticks or more               106 |    7 |    7
+   The most: on the top a pair of pot 15,661 (stack.
+   Donnie.12 with stack.You.12 is one with 122); on
+   OLD and N a pair of pot 15,661 (stack.Vince.10 with
+   stack.You.13 is one with 68).
+
+2. LEAVING OUT THE TICKS WITH BOTH DRAWN AT THEIR END
+   PLACE FLAT
+   pairs so on some tick         1,117 |  584 |  636
+   a pair's longest stretch
+    least                            1 |    1 |    1
+    middle                           8 |    3 |    3
+    most                            64 |   68 |   68
+   pairs with a stretch of
+    10 ticks or more               370 |   70 |   93
+    30 ticks or more                14 |   23 |   23
+    60 ticks or more                 5 |    7 |    7
+   The most on the top here: a pair of pot 57,687
+   (stack.Sal.3 with stack.You.6 is one with 64).
+
+3. WHAT STANDS FROM THIS
+   On the top 335 pairs are drawn in one another for 30
+   ticks or more at a stretch and 106 for 60 or more;
+   leaving out the ticks on which both stand drawn at
+   their end place, 14 and 5. On OLD 23 and 7 either
+   way. So the top's long stretches are, but for 14
+   pairs, two pieces both drawn at their end place
+   (4556138b: with a thing of the two still on its path
+   on 16,190 of 16,203 such pair-ticks).
+
+FORECASTS
+ FELL: L2 in its second clause (OLD 68, not under 60).
+ STOOD: L1, L3, L4, L5.
+
+WHAT THIS PAPER DOES NOT TELL
+ Whether a pair in one another is seen from any seat.
+ Where "the most" is shared by more than one pair,
+ the pair named is one of them. What the 23 and 7 on
+ OLD and N are. Pieces of two pots. More than one
+ seed. Any bar. FOUND, NOT MENDED; nothing chosen,
+ offered or laid.
