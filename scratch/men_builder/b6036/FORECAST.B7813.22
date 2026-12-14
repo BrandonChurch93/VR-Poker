@@ -1,0 +1,9 @@
+FORECAST.B7813.22 (men_builder, 11:22 AM MT, Dec 14): two reads by file, so that the lead can rule whose change the look's cards are. No start, nothing typed. Pushed before the reads.
+READS, at most 200 lines, cut at 200 letters:
+- K. ls kit (names only, 40 at most); rg -n in kit for the words scenes/table, scenes/sal, scenes/men, "the men", "the table", owns, "edit nothing", imports, "import from", at most 60 lines.
+- I. rg -n '^import|^} from' in src/scenes/sal/puppet/system.ts and in src/scenes/table/index.ts, at most 70 lines: which side already takes from the other.
+- A. rg -n in src/game/night.ts and src/game/game.ts for ante_called, call_ante, callAnte and "what: \"ante\"", at most 40 lines; and night.ts 189-208 (the other gaps of waitBefore).
+FORECAST
+- K1. The kit gives src/scenes/table to a table's builder and src/scenes/sal, vince, donnie to the men's; it names no rule against a men's file taking a function from the table's unit, and none for it.
+- K2. src/scenes/sal/puppet/system.ts already takes from src/scenes/table (at least 1 import line); src/scenes/table/index.ts takes nothing from src/scenes/sal/puppet. So WAY M adds a name to a road that is there; WAY T adds none.
+- A1. Between ante_called and Donnie's ante there is one step of 30 counts and a wait on Sal's line (the call itself); no second gap by file.
