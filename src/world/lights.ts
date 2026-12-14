@@ -1635,18 +1635,15 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                 ? "float bsMask = smoothstep(0.22, 0.28, diffuseColor.r) * smoothstep(0.16, 0.21, diffuseColor.r - diffuseColor.g) * smoothstep(0.18, 0.23, diffuseColor.r - diffuseColor.b) * (1.0 - smoothstep(0.16, 0.22, diffuseColor.g));"
                 : "float bsMask = 1.0;";
             const donnieCompExpr = `vec3 bsGrade = vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)});`;
-            const upExpr =
-              entry.man === "donnie"
-                ? "float bsUp = smoothstep(0.24, 0.04, vBodySkinWorldPos.z) * bsNearFelt;"
-                : "float bsUp = smoothstep(0.32, 0.72, vBodySkinWorldNY) * bsNearFelt;";
-            const bounceSide = entry.man === "donnie" ? " * (1.0 - bsUp)" : "";
+            const upExpr = "float bsUp = smoothstep(0.32, 0.72, vBodySkinWorldNY) * bsNearFelt;";
+            const bounceSide = "";
             const capSnippet =
               spec.capKnee > 0
                 ? `\n  if (bsSkinMask > 0.001) {\n    vec3 bsTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;\n    float bsY = dot(bsTot, vec3(0.2126, 0.7152, 0.0722));\n    if (bsUp > 0.001 && bsY > ${spec.capStart.toFixed(4)}) {\n      float bsEx = bsY - ${spec.capStart.toFixed(4)};\n      float bsNew = ${spec.capStart.toFixed(4)} + (bsEx * ${spec.capKnee.toFixed(4)}) / (${spec.capKnee.toFixed(4)} + bsEx);\n      float bsCapScale = mix(1.0, bsNew / max(bsY, 0.0001), bsUp * bsSkinMask);\n      reflectedLight.directDiffuse *= bsCapScale;\n      reflectedLight.indirectDiffuse *= bsCapScale;\n    }\n  }`
                 : "";
             const donnieHandLift =
               entry.man === "donnie"
-                ? `\n    float bsDonnieL = (1.0 - bsUp) * bsNearFelt * bsSkinMask;\n    vec3 bsDonnieLScale = mix(vec3(1.0), vec3(2.08, 1.26, 1.58), bsDonnieL);\n    reflectedLight.directDiffuse *= bsDonnieLScale;\n    reflectedLight.indirectDiffuse *= bsDonnieLScale;\n    float bsDonnieNeck = smoothstep(1.02, 1.10, vBodySkinWorldPos.y) * bsShadow * bsSkinMask;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uBodySkinLamp * ${DONNIE_NECK_FILL_STRENGTH.toFixed(3)}) * bsDonnieNeck;`
+                ? `\n    float bsDonnieNeck = smoothstep(1.02, 1.10, vBodySkinWorldPos.y) * bsShadow * bsSkinMask;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uBodySkinLamp * ${DONNIE_NECK_FILL_STRENGTH.toFixed(3)}) * bsDonnieNeck;`
                 : "";
             let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", [
               "uniform vec3 uBodySkinLamp;",
