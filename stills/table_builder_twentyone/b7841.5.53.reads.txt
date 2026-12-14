@@ -1,0 +1,27 @@
+MY OWN DEFAULT, ENTRY 53 (set down here; B7905 1 b: a
+sum on prints in hand, forecast first, said in my
+next mail): THE PRINT OF MY SCRATCH TREE 1679c4e3 (the
+cut by nth without the raised landing place) BESIDE
+THE TOP'S AND OLD'S, so that OLD's two changes are
+told apart (94bb74f7 left it as my next). The table's
+second builder. Written 3:37:21 PM MT, Monday December
+14. No start; no removal; nothing typed in any file
+of record.
+LOOKS AND ONE COUNT, NAMED BEFORE THEY ARE MADE:
+ c1 git diff --name-only 1679c4e3 cea4e0a2 -- .
+    ':!*KEY*' : the names, at most 4; and git diff
+    --stat of it, at most 4 lines.
+ c2 for each of /home/user/prints/b7363.1.potcast.
+    1679c4e3.s2.ticks.txt and b7494.p4.potcast.
+    1679c4e3.s2.ticks.txt: wc -l; grep -c PUSH; the
+    PUSH lines' first field alone (cut -f1, cut at
+    90), at most 14; the first row under the first
+    PUSH line, whole, cut at 300; and the count of
+    its tab fields.
+ FORECAST
+ i1 c1 names one file, src/scenes/table/onmove.ts.
+ i2 each print has 12 PUSH lines, the pots at the
+    top's 12 ticks (8,548 to 69,812).
+ i3 fields 1 to 5 of a row are tick, id, nth, the
+    thing's place in mm and the drawn place in mm,
+    as in the three prints my tools read.
