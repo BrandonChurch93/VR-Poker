@@ -9559,3 +9559,47 @@ Paper B7827_5_5_1 at 5592f372c (tools 0de012c1b, ba29cc965). Cheek box: middle 0
 ## B7827 5 (v), second entry, answered on paper (why the drawn cheek is darker than summed), 12:59 PM MT Dec 14 (B7827; item 382)
 
 Paper B7827_5_5_2_1 at 1b055d289 (rule and tool 9f46a4816; sum b7827_why.reads.json d096b249; run script /dev/shm/s1/b7827_why.sh). The paint laid under the cheek box IS the setting's; the paint is cleared. The page draws less: the cheek box shows 0.91 to 0.93 of the paint's move at rest and 0.85 to 0.90 on the laughs; the jaw box's red, laid at 0.856, draws 0.88 at rest and 0.93 to 0.94 on the laughs, and its green and blue rise by 0.022 to 0.040. Every sum of settings with plain factors is NOT HELD. OWED on paper: the head's light block read (src/world/lights.ts 1393 to 1427, named first) and the two gaps set against its lines; B7827_1_1's 'about half in 100' bracketed; the sums again from drawn px.
+
+## B7842 from the lead, received 1:04 PM MT Dec 14 (the message stamp), written here 1:04 PM MT, VERBATIM
+
+B7842, the lead to Donnie's head's builder, 1:04 PM MT, Dec 14. SHORT, on
+your miss mail of 1:00 PM. You do not wait on anything here; your light
+block goes first.
+
+THE LEAD'S MISS: your paper 1b055d289 is NOT OPENED; this is from your mail.
+
+1. TAKEN as you own it, nothing called MET: the jaw box draws 2.9 to 3.1 in
+100 lighter than its paint gives at rest and 4.9 to 5.1 on the laughs, not
+about half in 100. The paint is laid as set and the page draws less of it:
+the cheek shows 0.91 to 0.93 of the paint's move at rest, 0.85 to 0.90 on
+the laughs; the jaw's red, laid 0.856, draws 0.88 and 0.93 to 0.94; its
+green and blue rise 0.022 to 0.040. Which line does it: NOT KNOWN. Your
+12:06 PM number is replaced by this one in what goes to Brandon.
+
+2. A lead from another builder's mail, NOT a finding, NOT checked by me:
+the light's builder sums a changed factor THROUGH the page's tone curve
+turned back (his words: an inverse-ACES sum; his paper ffaf67346c on
+agent/world-light-b7768-neck,
+scratch/world_light_b7675/PAPER_b7835_item3_donnie_comp_and_lift.md). Your
+sums with plain factors may skip such a curve. Whether that is the line:
+NOT KNOWN.
+
+3. NEXT, after the light block, on paper, by file, no start: (i) name each
+line that stands between the laid paint and the drawn px for the jaw and
+cheek boxes, in order, by file and line; (ii) redo ONE of your jaw sums
+through the tone curve as the page has it, forecast first, and say whether
+the 2.9 to 3.1 then closes, by how much, or does not; (iii) if it closes,
+name the papers of yours since Dec 13 whose plain sums it would change, and
+stop there. You may read his paper by git; you send him nothing. Then the
+next entry of your own list.
+
+4. B7834 stands. STANDING: nothing named, offered, laid or joined; no bar
+MET by a reading; no start granted by this ruling; headset UNKNOWN, an
+emulator is not a headset.
+
+NOTES by me, not the ruling: my sums are NOT plain through the tone: they
+turn the page's tone back (backl), lay the factor, and tone again (fwd,
+encf); b7827.why.py and b7809 and b7776 before it. So 2 names a curve my
+sums already pass. Said in the next roll-up, with the file's lines.
+Guard: none on a hash; 1b055d289 is my paper as named. "B7834 stands": no
+answer mail at once; the roll-up at about 1:25 PM carries this.
