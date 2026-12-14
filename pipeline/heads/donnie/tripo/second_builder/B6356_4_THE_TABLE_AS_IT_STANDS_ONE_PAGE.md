@@ -11110,7 +11110,9 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   which gives the 0.90 is NOT TOLD without a start. (iii) The
   red cap alone at 1.35 on film and 1.56 on rough puts 4 of 4
   inside part one by sum and leaves part two where it is (0.84
-  to 0.93). A lift of all three channels wants f 1.67 at rest
+  to 0.93). [B7820_4_1: that sum was by two ways mixed. One way
+  on both (B7796_4_1, 602020e27): 4 of 4 with dark px out,
+  least room 0.0075; 3 of 4 on every px.] A lift of all three channels wants f 1.67 at rest
   and 1.43 at the laugh, takes part one under its range and runs
   the red paint to 0.95 of full. The change should raise green
   and blue towards the jaw's with a weaker cap: a search

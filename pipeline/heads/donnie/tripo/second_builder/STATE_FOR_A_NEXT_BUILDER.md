@@ -9010,7 +9010,7 @@ your own paper, your paper stands and you say which in your next mail.
 
 ## B7796 3 (i), (ii), (iii) first pass answered on paper, 10:21 AM MT Dec 14 (B7796; item 353)
 
-Paper B7796_1 at b2cafe50e (forecasts deb3b39ef, tool 5599ecd1e). Part two: 0 of 8 at the copy's 1.054 and 1.080 (mine 0.82 to 0.88). Why: the paint under the cheek box is 0.80 of the jaw box's (green 0.66, blue 0.74, red the same); the rest is 0.90 at rest and 1.02 to 1.04 at the laugh. The cap alone at 1.35 film and 1.56 rough puts four inside part one by sum and leaves part two. Nothing chosen. No bar MET.
+Paper B7796_1 at b2cafe50e (forecasts deb3b39ef, tool 5599ecd1e). Part two: 0 of 8 at the copy's 1.054 and 1.080 (mine 0.82 to 0.88). Why: the paint under the cheek box is 0.80 of the jaw box's (green 0.66, blue 0.74, red the same); the rest is 0.90 at rest and 1.02 to 1.04 at the laugh. The cap alone at 1.35 film and 1.56 rough puts four inside part one by sum and leaves part two [B7820_4_1: that sum was by two ways mixed; one way on both (B7796_4_1, 602020e27) 4 of 4 with dark px out, least room 0.0075, 3 of 4 on every px]. Nothing chosen. No bar MET.
 
 ## B7796 4 (iv), (v) and the search for 3 (iii) answered on paper, 10:27 AM MT Dec 14 (B7796; item 354)
 
