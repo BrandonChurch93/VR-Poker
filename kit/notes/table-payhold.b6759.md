@@ -8821,3 +8821,12 @@ Nothing named, offered or laid. No bar MET.
 ## 45.293 (10:42:52 AM MT, Dec 14) THE SECOND ROAD for the split pot: kit/notes/b7798/sum25.py, sum25.out.txt. It AGREES with sum24 in all 27 numbers (the six orders of two men, three winners, bad9bef0's and LOWEST's places: in the pot; both on their way; in a stack of a winner's pile). The forecast of 45.292 STOOD in all 18. No line Added: nothing new; NOT MET 129 lines.
 READS NAMED NOW, for choosing the next line: my own kit/notes/NOTMET.table.md by grep "3402|own two piles|piles as the table lays" and its lines 1 to 40 cut to 170 characters; my log l.7950 to l.7958.
 Nothing named, offered or laid. No bar MET.
+
+## 45.294 (10:43:17 AM MT, Dec 14) THE NEXT LINE a paper can move: NOT MET holds NO line for a seat's two piles lying in one another (grep of "3402|own two piles|piles as the table lays" in NOTMET.table.md: 0 lines), though 45.280 and 45.291 count "a stack of his other pile" and my log l.7954 holds a test's print of it. A paper can say it by file and by sum
+READS NAMED NOW: my log l.7950 to l.7958; under tests by grep "own two piles" (the lines found, cut to 240 characters) and 12 lines about the first; config/showcase.json by grep "\"seed\"" (the lines found); layout.ts l.205 to l.213, l.268 to l.274, l.288 to l.293, l.302 to l.307 (the four seats' spots); money.ts l.40 to l.52 (the scatter's numbers).
+FORECAST, pushed before the reads and the sum (by sum, weak; the night's first lay, 15 stacks a seat, makeMoney's rule and scatter, the seed the config's):
+- pairs of stacks at one height whose outlines meet, one of each pile: 7 at each of the four seats, 28 in all (pile 0 holds 8, pile 1 holds 7).
+- the area shared by a pair, with the scatter: Donnie 1,400 to 2,000 square mm; Vince 1,450 to 2,050; You 700 to 1,250; Sal 0 to 300 (some of Sal's pairs may not meet at all: then fewer than 7 for him).
+- the widest strip one stack is in the other: Donnie and Vince 15 to 22 mm; You 12 to 20 mm; Sal 0 to 6 mm.
+- the test's "3402" is a count over the ticks of whole nights, not of pairs at one moment.
+Nothing named, offered or laid. No bar MET.
