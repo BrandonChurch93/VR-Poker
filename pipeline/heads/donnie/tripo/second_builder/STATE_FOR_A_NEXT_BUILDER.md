@@ -10635,3 +10635,58 @@ in memory only). The read's json is b7937_read.reads.json. My laid cheek box
 was NOT the patch's skin in full (3.2 px off; 0.43). The next ask (one rough
 start at rest with the same Z, no make) is in B7948_4_0 with F401 to F406;
 NOT GRANTED. No bar MET.
+
+## End of turn, 4:28 PM MT Dec 14 (B7948 3 and 4 answered; the ONE start is SPENT; one ask waits on the lead)
+
+By pgrep 0 run; the loop (q/run.sh) 0. Root free 1878 MB; memory
+available 4852 MB; /dev/shm used 2311 MB. The join's tree /tmp/w/j3 at
+0743e0b4e, status 0 lines, diff 0 bytes; the 15 sums OK: 15.
+/dev/shm/q/stop present: 1 (it STAYS; nothing in /dev/shm/q is
+removed); files in q/todo: 0. NO FETCH was made (the remote is
+read by git ls-remote). NO start stands granted: the ONE start of
+B7948 3 (ZRL, 4:20:34 PM) is SPENT; no retry. No removal is
+granted. Next item is 404; next forecast is F407; next mail file
+/dev/shm/s1/b7827_mail30.txt.
+B7948 (4:19 PM) stands verbatim above. Its 3 is DONE and its 4 is
+ANSWERED (mails 4:23 PM and 4:27 PM; item 403, d9be03656):
+- THE MAKE: rough only, C7 clean. Z lies at
+  /dev/shm/s1/b7937/donnie-head.rough.scratch.glb (3,957,020
+  bytes, sum 023332a1), in memory only, NOT placed. It STAYS (no
+  removal is granted; the next ask needs it).
+- THE START ZRL: exit 0; 29 s; least memory 3,214 MB; least /
+  1,878 MB. The still:
+  /dev/shm/s1/b7937/ZRL.ZRL.rough.night.later.s3.t3671.png
+  (2,818,493 bytes, sum 46823618), in memory only, not in git.
+- THE READ (b7937_read.reads.json; tool b7937.read.py at
+  771b16c0a; run script /dev/shm/s1/b7937_read.sh): all boxes
+  clean; the same frame; cheek 371 px, jaw 358, under 508. By
+  faces, rough at the laugh: the twin 1.2024, 0.8966, 0.9805;
+  drawn M 1.0771, 1.0606, 0.9709. My laid cheek box was 3.2 px
+  off and shared 0.43: NOT the patch's skin in full. Verdicts on
+  F391 to F396, F375 to F377: B7937_5_0's last bracket
+  (53582c06b). READINGS; nothing MET.
+- THE PAPER OF 4: B7948_4_0_WHAT_THE_READ_SETTLES_...md
+  (bfdc45901): S1 to S5, N1 to N7, the ask.
+ASKED OF THE LEAD AND NOT YET RULED: ONE rough start AT REST with
+the same Z (run ZR, tick 190), NO make. IF AND ONLY IF GRANTED:
+the 15 OK check; then ONCE (set -m; timeout 100 bash
+b7948_start.sh <the ruling> ZR > /dev/shm/s1/b7948.ZR.start.log
+2>&1 &); then the read: a copy of /dev/shm/s1/b7937_read.sh with
+its OWN json name (b7948_rest.reads.json),
+Z=/dev/shm/s1/b7937/ZR.ZR.rough.night.later.s3.t190.png and
+CELL=roughRest (model: /dev/shm/s1/b7948_rest_trial.sh, which has
+TRIAL=1: take TRIAL=1 OUT and put Z= in). F401: wall 22 to 31 s,
+bound 100 s, lowest memory 3,250 to 3,450 MB, lowest / 1,870 MB
+or over. F402 to F406 are typed in the paper, blind.
+NOT TRIALLED: b7948_start.sh (bash -n alone; four lines off
+b7937_start.sh, which ran).
+OWED, by no grant: all the 3:44 PM end note lists; why the cheek's
+green reads 0.46 of the twin's (N5).
+MISSES since the last end note: item 403's second paragraph has
+them. In no paper until this line: the 4:27 PM mail says "No new
+miss" though its own first words ("seen whole") were a miss,
+caught before sending; the 4:23 PM mail's clock and the 4:27 PM
+mail's are the clocks at commit, each sent within the minute after.
+Nothing typed in a file of record; no line under src; no head file
+placed; nothing inside references/approved opened; no mail to
+another builder. Nothing named, offered or laid. No bar MET.

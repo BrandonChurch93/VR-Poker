@@ -3545,3 +3545,10 @@ bound 100 s, lowest memory 3,250 MB, lowest / 1,870 MB. F402 to F406: by
 faces at rest the twin 1.24 to 1.30, 0.80 to 0.85.
 Default: no start; meanwhile item 403.
 Root 1,879 MB. No bar MET. By pgrep nothing runs.
+
+SENT, after the SENT line above: TWO mails, each high priority,
+delivered, no attachment: the words under the heading "Mail on B7948 3"
+at 4:23 PM MT Dec 14, and the words under the heading "Mail on B7948 4,
+AGAIN" at 4:27 PM MT Dec 14. The words under the heading "Mail on B7948
+4" (4:26 PM) were NOT sent. By my own log
+(/dev/shm/s1/b7827_sent_times.txt). Written 4:28 PM MT Dec 14.
