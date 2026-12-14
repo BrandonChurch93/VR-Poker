@@ -26,3 +26,44 @@ BESIDE EVERY NUMBER: my probe gives a piece no further
 row after 8 still counts (the top's by its later
 rule, OLD's and N's by its earlier); NOT CAST by the
 first table. Headset: UNKNOWN.
+
+THE TOOL RUN 2:59:06 PM MT, exit 0, 15 lines; written
+ 2:59:43 PM MT.
+FALLEN, written before anything further:
+ Y1 FELL: on the top 1 piece of the 200 is so (stack.
+    Vince.9 of the pot at 69,812, drawn 0.01 mm flat
+    from its thing as printed to two places).
+ Y2 FELL: on OLD and N 4 pieces are so, in 3 pots:
+    that same piece, and three that are drawn far
+    from their thing: in the pot at 28,736 stack.
+    Donnie.14 (350.22 mm flat, +7.94 in height) and
+    stack.Sal.4 (308.78, +19.94); in the pot at 57,687
+    stack.Donnie.8 (378.02, +19.94). Each of the three
+    has "rest" in its row's seventh field.
+ Y3, Y4 STOOD.
+WHAT THIS IS: on OLD and N my probe's earlier rule
+ stopped the rows of three pieces while they were
+ still drawn on their way (the thing at rest). Every
+ tool of mine since tool i carries a piece on its last
+ row to the end of its pot's rows; so on OLD and N
+ those three are counted as drawn standing 308 to 378
+ mm from their thing for the ticks left.
+A SECOND TOOL, /tmp/b7841ag.py (pushed beside this as
+ b7841ag.py.txt), parsed, not yet run. THE RULE: tool
+ i's pair-ticks by the drawn place; of them those on
+ which one of the two is a piece carried past a last
+ row that had it drawn more than 1 mm from its thing;
+ and for each such piece the ticks carried and the
+ pair-ticks counted on it while carried. Run as:
+ python3 /tmp/b7841ag.py > /home/user/prints/b7841ag.
+ raw.txt; one run; on the screen at most 20 lines.
+ FORECAST
+ Z1 the totals are 25,832 | 3,850 | 4,239 (tool i).
+ Z2 on the top no piece is so carried and the count
+    is 0.
+ Z3 on OLD and N three pieces are so carried, 38 to
+    60 ticks each (28,818 less 28,780 and 28,774;
+    57,788 less 57,728).
+ Z4 on OLD and on N the pair-ticks counted on a piece
+    so carried are fewer than 50.
+ Z5 exit 0 the first time.

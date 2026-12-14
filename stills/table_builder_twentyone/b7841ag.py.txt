@@ -1,0 +1,48 @@
+# My default, entry 31, second tool: by sum on three prints in hand (seed 2), no start. Tool i's pair-ticks by the
+# DRAWN place, with each piece carried on its last row to the end of its pot's rows (as every tool of mine since
+# tool i has done); of them, the pair-ticks on which one of the two is a piece CARRIED PAST A LAST ROW THAT HAD IT
+# DRAWN MORE THAN 1 MM FROM ITS THING (a piece my print stopped following while it was still drawn on its way);
+# and the ticks so carried, piece by piece. Print only.
+import math, bisect
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,w))
+    tot=car=0; lines=[]
+    for pot in sorted(pots):
+        ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+        a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks)
+        cut=[math.dist(pots[pot][i][-1][1],pots[pot][i][-1][2])>1 for i in ids]; mine=[0]*len(ids)
+        for k in range(len(ids)):
+            if cut[k]: lines.append([pot,ids[k],ticks[k][-1],b-ticks[k][-1],0,k])
+        for t in range(a,b+1):
+            pl=[]
+            for k,i in enumerate(ids):
+                j=bisect.bisect_right(ticks[k],t)-1
+                pl.append(pots[pot][i][j][1] if j>=0 else None)
+            for x in range(len(ids)):
+                if pl[x] is None: continue
+                for y in range(x+1,len(ids)):
+                    if pl[y] is None: continue
+                    p,q=pl[x],pl[y]
+                    if not (math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005): continue
+                    tot+=1; cx=cut[x] and t>ticks[x][-1]; cy=cut[y] and t>ticks[y][-1]
+                    if cx or cy: car+=1
+                    if cx: mine[x]+=1
+                    if cy: mine[y]+=1
+        for L in lines:
+            if L[0]==pot: L[4]=mine[L[5]]
+    print('=== '+LABEL)
+    print('pair-ticks in one another by the drawn place: %d; of them with a piece carried past a last row that had it drawn more than 1 mm from its thing: %d'%(tot,car))
+    for L in lines: print('  pot at %d, %s: last row at tick %d, carried %d ticks more; pair-ticks counted on it while carried: %d'%tuple(L[:5]))
