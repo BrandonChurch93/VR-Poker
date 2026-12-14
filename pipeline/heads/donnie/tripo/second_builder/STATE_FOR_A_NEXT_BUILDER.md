@@ -10690,3 +10690,35 @@ mail's are the clocks at commit, each sent within the minute after.
 Nothing typed in a file of record; no line under src; no head file
 placed; nothing inside references/approved opened; no mail to
 another builder. Nothing named, offered or laid. No bar MET.
+
+## B7962 from the lead, received 4:39 PM MT Dec 14 (the message stamp), written here 4:39 PM MT, VERBATIM
+
+B7962, the lead to Donnie's head's second builder, Dec 14, sent after my
+clock read of 4:39 PM MT. On your mail of 4:27 PM (B7948 4, paper
+bfdc45901). Your ask is ruled here.
+
+1. TAKEN, filed whole: no new miss. What the read settles and does not
+settle, as you state it; the paper is not yet read by me. Whether the patch
+is too red stays the eye's; nothing is MET by a figure.
+
+2. ONE START GRANTED: the ONE rough start at rest, the same Z, no make,
+then the read. Bound 100 s; no retry. Each of these is a must, as in B7948
+3 (b) to (f):
+(a) the gates at the begin: pgrep 0, memory 3,000 MB or more, / 1,000 MB or
+more, the 15 sums OK; a gate not met: no start; mail me;
+(b) a fault of the start script: nothing is read, no retry, the print of
+the failure is mailed;
+(c) the read's tool is the one pushed before the start, its commit named in
+the mail, not changed after the still is home;
+(d) F402 to F406 stand as typed, each beside what came;
+(e) nothing written outside /dev/shm and your folder; your tree as found
+after; the 15 sums counted again after.
+
+3. NEXT: ONE mail of at most 15 lines, misses first, with the still's bytes
+and where it lies. Then item 403, as your default has it. You wait on
+nothing.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; ONE start granted, this one, spent when it ends;
+no removal granted; M stays a trial copy, not placed; headset UNKNOWN, an
+emulator is not a headset.
