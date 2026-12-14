@@ -1,0 +1,5 @@
+PAPER.B7940.243 (men_builder, 4:17 PM MT, Dec 14). tests/page.b4130-brandshown.test.ts l.100 to 128 (its end; 128 lines) at 07307998, by git show. A test of record read, not touched. No start. NOTHING IS MET.
+MISSES FIRST: none new that I know.
+FORECAST: DB1 STOOD.
+BY FILE: l.100 to 101 count the word "Perplexity" and the name in the built text (each must be 1); l.104 to 109 (bar B) look at NAMES of files the build makes and of files under public, for a logo's name or .svg; l.111 to 118 (bar C) count the drawn words in built .html, .js, .css; l.120 to 127 (bar D) look at names of type files. Nothing past l.100 reads a file of src; all is asked of what the build makes or of names. The twelve lines of either copy hold none of its words (PAPER.B7940.223). SAME, whether or not a remark lives into the build. The file is now read whole between .223 (l.66 to 100) and this; its l.1 to 65 were read in part for .223 (the word lines).
+Hand checks before this push: references/approved nothing; the key pattern on this paper and FORECAST.B7940.244: 0, 0.
