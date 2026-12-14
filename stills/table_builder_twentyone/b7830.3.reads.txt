@@ -429,3 +429,22 @@ EACH OF THE TWO MOVES AT REST
     height twice (839.00) and no other twice; the pile of
     stack.Donnie.18 holds none twice.
  w5 EXIT 0 inside 60 s.
+
+THE RUN, made 12:46:36 PM MT: EXIT 0 in 1 s (b7824w.raw.txt,
+ 15 lines by wc -l). Written 12:47:15 PM MT.
+FALLEN, written before any further read or run:
+ w2 FELL: in the pile of stack.Donnie.18 no piece other
+    than it and stack.Vince.4 has a row on ticks 62,155 to
+    62,158 at all; the five others' rows end on 62,133 to
+    62,148 and what I print for them is carried.
+ w3 FELL in its first half: on tick 52,506 no piece of the
+    pile stands at 845.00, by row or carried. The second
+    half (none at 851.00 on 52,502) STOOD.
+ w1, w4, w5 STOOD.
+ A MISS FOUND BY IT, on numbers already mailed: the pair at
+ one height stack.Donnie.0 and stack.Sal.9 of 52,447
+ (9f5d3b95, 18393b95, dcf885fd, 0be61a70) stands on a
+ CARRIED row: stack.Donnie.0's last row is tick 52,500 and
+ stack.Sal.9 comes down on 52,503 and 52,504. Where
+ stack.Donnie.0 is in the world from 52,501 on is not
+ printed. My tools carry a piece's last row forward.
