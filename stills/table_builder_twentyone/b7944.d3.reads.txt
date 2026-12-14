@@ -173,3 +173,34 @@ ONE SEARCH OF MY OWN PROBES, NAMED BEFORE IT IS
  p2 the older probes end a piece's rows on the
     THING's stillness alone; print11 reads the
     drawn place too.
+
+P1 AND P2 MADE 4:31:42 PM MT; written 4:32:20 PM MT.
+ p1 STOOD (12 potcast probes: print2 to print11,
+ zz_potcast.test.ts, zz_potcast.v1.test.ts).
+ p2 FELL IN PART, written before anything further:
+ the older rule does not read the thing's stillness
+ alone. As far as the lines printed (cut at 150)
+ tell:
+  print2, 3, 4, .test, .v1 (lines 201, 272, 244):
+   a still count when worldOff >= 0, drawnOff >= 0,
+   the thing has no path and step < 1e-9; at 8 the
+   piece is "done".
+  print5 to print10 (244, 261, 281, 294, 322, 400):
+   the same AND "at !== null && far(at, w) < 1e-3";
+   at 8 the piece is "done".
+  print11 (387, 413 to 415): "a piece is not closed
+   after 8 still counts"; at 8 it is "quiet", and
+   line 397 wakes it.
+TWO LOOKS MORE AT MY OWN PROBES AND PRINTS, NAMED
+ BEFORE THEY ARE MADE
+ P3 cd /home/user/probes; awk 'NR>=387&&NR<=398'
+    zz_potcast.print11.test.ts | cut -c1-200; awk
+    'NR>=262&&NR<=272' zz_potcast.print3.test.ts |
+    cut -c1-200
+ P4 cd /home/user/prints; for f in (the three seed
+    1987 prints); do grep -n -m3 -i -E 'print ?[0-9]
+    +|probe|ZZPOT seed' $f | cut -c1-200; done
+ FORECAST
+ p3 in print3 "step" is the step of the DRAWN place
+    from tick to tick.
+ p4 P4 does not say which probe wrote a print.
