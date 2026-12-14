@@ -3207,3 +3207,19 @@ Read wrong, 5: the 33 lines are my PAST mails (B7847 4 (ii)), not work. I
 take 3's "say so beside each", then my own list.
 Root 1916 MB. No bar MET. Nothing named, offered or laid. By pgrep nothing
 runs.
+
+## Mail on B7869 3 (B7834 2 (a): the first rough start home; B7870 3's word), words committed before sending, 2:06 PM MT Dec 14
+(147 words by wc -w)
+
+B7869 3, 2:06 PM. MISS, mine: at 1:58 PM "forecast and the command's words
+pushed" was not yet so. Pushed e8de18807 and e3ab9588c, before the start.
+SR0 (rough twin, felt at 0) HOME: at the begin pgrep 0, memory 4,874 MB, /
+1,913 MB; exit 0 in 28 s; least memory 3,278 MB; no cut; one still; the
+felt line served as 0.000, found once. Built: /dev/shm/s1/b7869 with a
+record, a still, two logs, and one start log. Removed nothing. MR0 begins
+next, the same gates.
+B7870 3, where I run: free -m: total 7957, used 3081, free 2749, shared
+2292, buff/cache 4729, available 4876. df -m /: 25189 MB, used 23005,
+available 1913. The 2,290 MB shared is my /dev/shm.
+B7870 2: I do not ask a lower floor now; rough is read first.
+No bar MET. Nothing named, offered or laid. By pgrep nothing runs.
