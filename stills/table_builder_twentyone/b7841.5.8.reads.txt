@@ -73,3 +73,35 @@ ROUND 2 MADE 1:55:44 PM MT. Written 1:56:19 PM MT. Nothing fell.
 ENTRY 8 RESTS HERE: B7862 came at 1:55 PM MT and its 6
 puts its own 4 (the probe typed) before my list. Entry
 8 is taken up after it, from this line.
+
+ENTRY 8 TAKEN UP AGAIN, 2:02:41 PM MT (B7862 (4) is typed
+and on paper: e9319bd3, corrected by 87e507da).
+WHAT THE READS FOR B7862 (4) ADDED (b7862.4.reads.txt):
+layW and layD are the places of the tick BEFORE the
+piece is first seen (the tenth's lines 276, 277), so
+they are not in the rows. But line 445 prints, a pot,
+"drawn off by piece (nth: world's/drawn)": the two
+ticks themselves. And the step is printed to 3 decimals
+of a mm, so "under 1e-9 m" can only be laid as "printed
+0.000": an approach, to be CHECKED: the later rule laid
+so on the top's rows must give back each piece's own
+last row, and the earlier rule laid so on OLD's and N's
+rows theirs.
+
+ROUND 3, NAMED BEFORE IT IS MADE (my own prints, tools)
+ a5 ls /home/user/prints | grep -v -i KEY | grep -E
+    '^(b7640|b7599|b7715).*(sum|raw)' 
+ a6 grep -c 'drawn off by piece' of the top's sum print
+    (b7715.potcast.07307998.s2.sum.txt), and its first
+    such line and the first line with "ZZPOT PUSH", cut
+    -c1-170
+ a7 grep -n -E 'b7715|b7640|b7599' /tmp/b7841j.py /tmp/
+    b7841k.py /tmp/b7841m.py, cut -c1-200
+ FORECAST
+ c4 the top's sum print has 12 such lines, one a pot,
+    each after its pot's "ZZPOT PUSH" line, as "nth:
+    world's/drawn" pairs.
+ c5 OLD's and N's prints have a sum or raw file beside
+    their ticks.
+ c6 the top's print is named on one line in each of the
+    three tools.
