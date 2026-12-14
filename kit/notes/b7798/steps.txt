@@ -44,3 +44,8 @@
 2026-12-14 16:21:56 MST | 44 | about to: check one number of 45.646 from my own file: how many files grep39.txt names (I wrote 40 from a list cut at 40 rows)
 2026-12-14 16:22:22 MST | 45 | about to: the mail on B7949 SENT and delivered (clock read in it 4:21:56 PM). Now: draft and file paper 45.647: 45.646's 40 files set right to 49; the mail's points; the mail's file is not kept apart (its words are in this paper's summary)
 2026-12-14 16:22:22 MST | 46 | about to: file paper 45.647 with paper2.sh, the log beside it
+2026-12-14 16:23:14 MST | 47 | about to: B7951 held (4:23 PM). (a): git rev-parse alone: the blob names of src/scenes/table/cards.ts, things.ts, landing.ts, bought.ts at 6ce09820 and at 07307998 (no file made)
+2026-12-14 16:23:24 MST | 48 | about to: things.ts and landing.ts DIFFER (step 47). Which of my lines they touch cannot be told by rev-parse: so git diff -U0 07307998 6ce09820 -- things.ts landing.ts, the hunk headers alone (@@ lines) and the stat (a read; no file made)
+2026-12-14 16:23:36 MST | 49 | about to: the third hunk of landing.ts touches my l.961 itself: read that hunk's two lines (git diff -U0 07307998 6ce09820 -- landing.ts, the lines of the hunk at -959 +961; cut at 300 characters); no file made
+2026-12-14 16:23:55 MST | 50 | about to: draft paper 45.648 (a648.md): B7951 taken; (a) the four blobs, and which of my lines the two that differ touch; file it with paper2.sh and the log (files made: a648.md alone)
+2026-12-14 16:23:55 MST | 51 | about to: file paper 45.648 with paper2.sh, the log beside it
