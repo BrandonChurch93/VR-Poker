@@ -1,0 +1,35 @@
+B7944 3, FIRST HALF: ENTRY 63'S SPLIT ON SEED 1987
+FOR OLD (cea4e0a2) AND N (5a950737), the 16 pots.
+The table's second builder. Written 4:19:55 PM MT,
+Monday December 14. Sums on prints in hand: no
+start; no removal; nothing typed in any file of
+record. Cast by my probes and not by the first
+table. N, C, OLD and A stay scratch.
+B7944 5 KEPT FROM HERE: each line is written and
+pushed, then run, and no more is run than it names.
+HOUSEKEEPING, NAMED ONCE FOR ALL OF B7944 3 AND 4:
+ on each file of mine before its push, awk
+ 'length>80' | wc -l and wc -l; after a paper's
+ push, sha256sum of it here and of git show
+ <tip>:<path>, and git ls-remote of my stills
+ branch; before a mail, the clock, the two gates,
+ the approved check, git status and pgrep; the
+ heartbeat by its recipe.
+LOOKS, NAMED BEFORE THEY ARE MADE
+ l1 grep -o -h -E
+    "b7[0-9a-z.]*potcast[0-9a-z.]*s1987[0-9a-z.]*txt"
+    /tmp/b7841az.py /tmp/b7841bb.py | sort -u
+    (my own tools of entries 57 and 60: the names of
+    the seed 1987 prints they summed).
+ l2 for each name l1 gives that holds cea4e0a2 or
+    5a950737, in /home/user/prints: wc -l, and awk
+    -F'\t' 'NR>1{c[$7]++}END{for(k in c)print
+    c[k]"\t"k}' | sort -t$'\t' -k1,1nr | head -5 |
+    cut -c1-60.
+ FORECAST
+ a1 l1 gives three or four names: the top's, OLD's,
+    N's (and C's).
+ a2 OLD's and N's each hold "path", "rest" and 22
+    heads' words in field 7, nothing else.
+ a3 "path" is on the same count of rows on OLD's
+    and N's as on the top's (23,374).
