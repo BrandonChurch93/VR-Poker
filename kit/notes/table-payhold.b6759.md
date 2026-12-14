@@ -9943,3 +9943,18 @@ What this changes in a mail already sent: none found (entry 10 and entry 11 are 
 READ, named here first (my folder, the joined tree 0743e0b4, by git show and git diff with no fetch): (a) git diff --stat and the hunk heads of 0743e0b4..8f1ae744 for src/scenes/table/money.ts; (b) git show 0743e0b4:src/scenes/table/money.ts, the lines of freePotPlace, toPot and potTo, with rg -n "startPath|slideOnly|path === true|heapAt|coming".
 FORECAST, before the read: on 0743e0b4 toPot has one startPath and gives slideOnly; potTo gives none; freePotPlace there puts a pot's piece on its way into heapAt by toX, toZ (its place is held) and has no "coming", no level and no order by landing: a later stack is not given a held place, and nothing of the heap's levels is read.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.433 (1:03:16 PM MT, Dec 14) the joined tree's money.ts, result of the read named in 45.432; one more read named; no start
+READ (a): git diff --stat 0743e0b4 8f1ae744 -- src/scenes/table/money.ts: 44 lines in, 8 out; hunks at the joined tree's l.14, l.163, l.193, l.225, l.232, l.244, l.246, l.254.
+READ (b), the joined tree 0743e0b4, src/scenes/table/money.ts:
+- freePotPlace l.193 to l.250 (no fourth argument). A pot's piece on its way is put in heapAt by toX, toZ (l.213 to l.215); one lying at a heap place by its own place (l.218 to l.220). held (l.237): a place within 0.000001 m of one in heapAt. free (l.232 to l.236): clear of what the heap did not lay and of the two flat cards by REST_CLEAR_M. NO level, NO "coming", NO order by landing, NO read of the heap's own outlines: with nothing but the heap on the felt it returns the n-th place at once (l.225). HEAP_TRIES 96 (l.163).
+- toPot l.252 to l.259: ONE startPath, with slideOnly (l.258); no probe.
+- potTo l.277 on; its startPath l.312: no slideOnly.
+FOUND, said again rightly:
+- JOINED tree (0743e0b4): a stack on its way to the pot holds its place, so a later stack is not given the same place; nothing is read of levels or of which lands first. Entry 10's "lays the levels in the order of landing" is NOT of the joined tree.
+- MY SCRATCH tree (8f1ae744; not named, not offered, not laid): as 45.423 says, with today's line numbers (45.432).
+- BOTH trees: toPot gives slideOnly, potTo does not. Entry 11's finding (the way in from a pile is flown, a stack on the felt would be dragged; the way out is flown) holds on both, by file.
+FORECAST (45.432) beside it: "toPot one startPath with slideOnly": STOOD. "potTo none": STOOD. "freePotPlace puts a piece on its way into heapAt by toX, toZ; no coming, no level, no order by landing": STOOD.
+READ, named here first: git diff --stat 0743e0b4 8f1ae744 -- src/scenes/table (names and counts only, my folder), to say which files this turn's entries read on the scratch tree differ from the joined tree's.
+FORECAST, before it: money.ts is the one file of src/scenes/table that differs (45.404's "money.ts alone differs" was of three files; of the whole folder: not read till now).
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
