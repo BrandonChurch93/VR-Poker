@@ -1,0 +1,132 @@
+# B7948 4: what the read settles and does not settle for the cheek's red patch on the twin, and the ONE next thing I would ask (on paper, no start)
+
+Written 4:25 PM MT Dec 14 by Donnie's head's second builder.
+On paper. No start, no make, no file of record, no head placed.
+The ONE start B7948 3 granted is SPENT (ZRL, 4:20 PM); its
+figures are in B7937_5_0's last bracket (53582c06b) and in
+b7937_read.reads.json (3995aff7b). The twin is Donnie's head
+as it is in the game today. Every figure below is a READING:
+rough, his laugh's hold (tick 3671, seed 3, night.later), one
+still a head, by file. Nothing is MET by any figure.
+
+## What it settles
+
+S1. WHERE the patch's skin is at the laugh. The texels of the
+    cheek box (4,223 on rough, each under one face) show as
+    371 px in ONE piece; the jaw's as 358; the under's as
+    508. None is split, none lies elsewhere, none is at the
+    top on the twin. So on rough at the laugh these px ARE
+    that skin, by the head's own faces and by no map of mine.
+S2. THE TWIN ON THAT SKIN, in levels, dark px left out: the
+    cheek's red over green is 1.20 of the jaw's (part one);
+    its lightness 0.90 of the jaw's (part two); the jaw's
+    lightness 0.98 of the under's. The cheek box's own
+    lightness, median: 137 of 255.
+S3. MY LAID BOXES WERE NOT THAT SKIN IN FULL. My carried
+    cheek box lay 3.2 px off (lower) and was smaller: 255 px
+    against 371; px in both over px in either 0.43. My laid
+    jaw box: 0.79, the middles 0.25 px apart. Yet the figures
+    moved little: the twin's read 1.21 and 0.89 on the laid
+    boxes, 1.20 and 0.90 by faces; drawn M's 1.07 and 1.07
+    laid, 1.08 and 1.06 by faces. Drawn M's by faces lie
+    INSIDE the spreads mailed at 3:30 PM (1.07 to 1.09; 1.07
+    to 1.05); the twin's lie just OUTSIDE its own spread's
+    ends (1.21 to 1.24; 0.89 to 0.86).
+S4. WHAT M'S PAINT DOES ON THE SAME PX OF THE SAME FRAME: part
+    one 1.20 to 1.08; part two 0.90 to 1.06; the cheek box's
+    lightness +30 (137 to 167). On M 1.8 in 100 of the cheek
+    box's px are at the top; on the twin none.
+S5. TWO LAUNCHES GIVE THE SAME FRAME: away from the boxes 0.0
+    in 100 of 2,070,232 px differ by over 8 levels of green
+    between Z's still and the twin's (launched 5 hours
+    apart). So stills of two launches (rough, seed 3, the
+    same tick) may be read px on px.
+
+## What it does NOT settle
+
+N1. Whether the twin's patch is too red, or right. That is
+    the bar's and the eye's; I judge neither. NOTHING IS MET.
+N2. REST TO LAUGH ON THE SAME SKIN. At rest nothing is by
+    faces. On my boxes at rest (rough; b7920_e0.reads.json)
+    the twin read 1.28 and 0.82, drawn M 1.11 and 1.00. So
+    from rest to laugh the twin's patch seems to read LESS
+    red against the jaw (1.28 to 1.20) and LIGHTER (0.82 to
+    0.90): but one end is a laid box and S3 says a laid box
+    can lie 3 px off. How much of that is the skin and how
+    much the box is NOT KNOWN.
+N3. FILM. Film's paint is another file (JPEG, 2048) and film
+    cannot start (under the floor, 2,017 MB against 3,000;
+    a lower floor is NOT GRANTED). A rough reading is a rough
+    reading.
+N4. Any other tick of the laugh, seed, light or seat.
+N5. Why the cheek's green reads 0.46 of the twin's where 0.50
+    was painted (the jaw's blue 0.50, the under's red 0.52):
+    one channel alone was moved; NOT read. It does not touch
+    WHERE (the pick is at 0.75).
+N6. The burnt field beside the cheek: within 3 px of its px
+    16 are at the top on the twin (76 on M); they are left
+    out of every figure.
+N7. The eye. The headset, UNKNOWN; an emulator is not one.
+
+## The ONE next thing I would ask
+
+ONE rough start AT REST with the SAME scratch head Z (run ZR,
+tick 190): NO MAKE (Z lies in /dev/shm/s1/b7937 since 4:20
+PM, sum 023332a1). Then the same read by the same tool
+(b7937.read.py at 771b16c0a, unchanged, with CELL=roughRest)
+against the kept rest stills of the twin
+(/dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png) and of
+drawn M (/dev/shm/s1/b7827/MR.MR.rough.night.later.s3.t190.png).
+WHY THIS ONE: it closes N2 on rough. With rest AND laugh both
+by faces, the twin's patch is read on the SAME SKIN at both
+ends for the first time, with no map and no fit in it.
+THE COMMAND (from my folder, once, only on the lead's word):
+  (cd /tmp/w/j3/references/approved && sha256sum -c \
+    MANIFEST.sha256 | grep -c ': OK$')        wanted: 15
+  (set -m; timeout 100 bash b7948_start.sh <the ruling> ZR \
+    > /dev/shm/s1/b7948.ZR.start.log 2>&1 &)
+b7948_start.sh is b7937_start.sh's own lines (which ran ZRL)
+but for the run's name, the env (b7948_env.sh) and the
+laugh's three words, which are not given; bash -n alone. The
+same gates and floors (pgrep 0; memory 3,000 MB; / 1,000 MB;
+the head there; no record or still of ZR there). WRITES, all
+in /dev/shm: in /dev/shm/s1/b7937: ZR.record.json, the still
+ZR.ZR.rough.night.later.s3.t190.png (about 2.8 MB),
+start.ZR.log, watch.ZR.log; and /dev/shm/s1/b7948.ZR.start
+.log; then the read's json in my folder. In all about 3 MB.
+No file of record, no head's file of record, nothing under
+references/approved written. Nothing removed.
+F401. THE START: wall 22 to 31 s (MR 25.1 by its tool; SRN 26
+      by its script); bound 100 s; lowest memory 3,250 to
+      3,450 MB (MR 3,367; SRN 3,368; SR 3,324); lowest / 1,870
+      MB or over (1,880 now).
+The read's rules are B7937_5_0's (b) and (c), C6 as mended;
+the least px the same (cheek 180, jaw 190, under 60).
+F402. B0, the same frame: under 0.5 in 100.
+F403. Px at rest: cheek 330 to 430; jaw 320 to 400; under 250
+      to 520 (blind); each one piece (95 in 100 or more).
+      The ratio inside: cheek 0.44 to 0.50; jaw 0.49 to 0.52;
+      under 0.48 to 0.56.
+F404. Against my boxes at rest: the cheek's px in both over
+      px in either 0.60 or more, the middles under 2 px
+      apart; the jaw's 0.80 or more.
+F405. BY FACES AT REST, in levels: the twin's part one 1.24 to
+      1.30, part two 0.80 to 0.85; drawn M's 1.09 to 1.13 and
+      0.98 to 1.03. So, both ends by faces, the twin's patch
+      from rest to laugh: part one DOWN by 0.04 to 0.10, part
+      two UP by 0.05 to 0.10.
+F406. Inside the outlines at the top: under 5 in 100 on each.
+WHAT WOULD MAKE IT A MISS: C1 to C6 as written (C7 does not
+arise: no make). WHAT IT WOULD NOT SETTLE: N1, N3 to N7.
+
+## A trial by file now (NOT A READING), forecast first
+
+The same tool with TRIAL=1 CELL=roughRest: no still of Z at
+rest exists; a made-up Z stands in (my own boxes at rest
+times 0.5). It proves only that the tool runs at the rest
+cell. Json /dev/shm/s1/b7948_rest.trial.json (scratch).
+F400. It runs; every box "clean"; B0 0.0; on my laid boxes
+      the twin 1.27 to 1.28 and 0.82; drawn M 1.11 and 1.00
+      ((e0)'s own at rest).
+
+No bar MET. Nothing named, offered or laid.
