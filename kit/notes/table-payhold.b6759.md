@@ -9908,3 +9908,9 @@ WHAT THE STILL IS NOT: it is of Dec 5; its record lists "table.thing.banded-stac
 NO still of today's tree from above is kept. One would need a start; none is named here since B7838 4 asks that only where no kept still shows the build from above.
 FORECAST (45.427) beside it: "a camera straight above, one scale between 520 and 570 pixels a metre": STOOD (536.9). "The pile spots have not changed since 119a6184": STOOD. "The lay's boxes fall on the still's piles to 10 mm at each seat": UNKNOWN as a number (by eye about 10 mm at two seats; not measured).
 The gap: NOT RULED; I choose nothing. Nothing named, offered or laid. No bar MET.
+
+## 45.429 (12:59:38 PM MT, Dec 14) NOT MET list on, entry 11, named before it is read; no start
+ASKED (left NOT READ in 45.423): did my own sums of a stack's way to the pot take the stack as toPot does, with slideOnly (money.ts l.283, l.289: a stack on the felt is dragged, 1.6 s a metre, least 0.25 s; not flown at 0.55 s a metre)?
+READS, all of my own papers and scratch, none of another's folder: (a) ls of /dev/shm/b*/sum19* and of kit/notes on the paper branch by git ls-tree for the name sum19; (b) rg -n "slideOnly|slideM|drag|0\.55|1\.6|0\.25|0\.28" in the sum19 file found and in any sum file of mine that reckons a way to the pot (named in the result by path); (c) src/scenes/table/cards.ts l.100 to l.171 again (startPath), mine.
+FORECAST, before the read: sum19 holds no word slideOnly; it reckons each stack's way by the fly rate (0.55 s a metre, least 0.22 s) or reads the counts from the kept dump and reckons no way at all. If it reckoned by the fly rate, its counts for a stack off the felt are short by about (1.6 - 0.55) x the way in metres x 60 counts, some 20 counts at 0.33 m; if it read the dump, nothing in it changes.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
