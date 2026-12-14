@@ -1,0 +1,35 @@
+DISK: 1,830 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part, NOT MET l.35 carried on: who sounds a man's push, and on which count the table starts it.
+FOUND: by file the sound of a push starts at the game's happening and the world's push 1 count on; no line read sounds at the touch, the let go or the drawn landing.
+PAPER: agent/blender-table-trial-payhold0743 46b58baccd12372935e8e63a66eed8b3efa1d6fc (45.331; its forecasts in 45.329 at 10cd8390 and 45.330 at 1a254a86ceacad29c74f6b1ec237b166f8296f2a, each pushed first).
+GUARD: none found.
+
+READ on 8f1ae744, zero starts (the sound's file read only; no file of the men's, Sal's, the hands', the shop's or a head's opened):
+- src/sound/system.ts l.189 soundOfHappening: money.push on "ante_paid" (l.197, l.198) and on a "move" that is no check and no fold (l.199 to l.202), at the seat, force min(1, stacks / TUNING.moneyStacksAtFullForce) (l.191); money.rake on "pot_pushed" (l.207, l.208). l.216 to l.221 stepGame: each of this count's happenings is sounded at once; no wait, no read of a thing, a path or a hand.
+- src/scenes/table/index.ts l.88 show: on "ante_paid" and "move" with stacks, pushToPot(seat, stacks, tick, { seat, kind }) (l.104 to l.108); on "keys_matched" too (l.113). l.283 to l.287 manPush and l.288 to l.300 showsSystem: a man's push at the head of the count's happenings is shown on the game's own count with tick + 1 (l.298, l.300); the file's words l.278, l.279: "as of the tick after (the tick the table has always shown them on".
+- pushToPot( is called at index.ts l.108, l.113 and warm.ts l.71, nowhere else in the table's folder.
+
+SO, on l.35, one man's push of five, counts from the world's first:
+- the sound: count -1 to 0 (by file; the order of the sound's and the game's step within a count, NOT READ).
+- the hand at the money: 12, 20, 20 after the action's first, add -1 to 4 (Vince, Donnie, Sal; CARRIED, STATED).
+- the let go: 40, 44, 44 (CARRIED, STATED).
+- the world's rest: 42 (by sum).
+- the drawn landed: 45 to 50 (the hold carrying the whole flat way) to 60 to 65 (the hold not moving); by sum, weak, one grab.
+So the sound of a push starts 11 to 25 counts before the hand is drawn at the money and 45 to 66 before the drawn money has landed.
+
+FORECASTS: "from a happening of the game, 1 to 3 files of src/sound": STOOD. "no line there reads the drawn landing or the world's end": STOOD for the lines read. "one caller of pushToPot outside money.ts and warm.ts": STOOD (index.ts). "on ante_paid and move": STOOD; keys_matched was NOT FORECAST. "with the count world.tick; one count": FELL by 1 (the count + 1).
+SLIPS, said in the papers: 45.330 names a file (src/sound/testing/network.ts) I never looked for; struck there in the same paper. 45.331 gives manPush as l.278 to l.287; the function is l.283 to l.287, its words l.278 to l.282.
+
+NEXT, named in 45.331 with its forecast: NOT MET's line of 45.305 (the drawn stack 6.35 mm on a 6 mm step) laid against the CARDS: the step between two lying cards by file against the drawn card's 1.20 mm, and a count of pairs at the first deal by sum.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:12 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 46b58bacc, 11:12:20 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 46b58bac, kit/notes/NOTMET.table.md, 139 lines; nothing taken off; Added 45.331.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:12:47 AM MT, Dec 14.
