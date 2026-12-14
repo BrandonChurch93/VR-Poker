@@ -40,3 +40,51 @@ ROUND 2, named at 10:42:19 AM MT: reads of my own tool and print
     the first two lines that begin "ZZF K " (cut at 200).
  Nothing is summed in this round. No file under src, config or
  tests is opened.
+
+ROUND 2 as made (both made as named): my tool's names hold
+ against the helper file but one (a parser of three numbers),
+ written in; the print holds 310 "ZZF K" lines, 5 a tick for 62
+ ticks. A second parse of /tmp/b7807.py after the mend: parse ok.
+
+ROUND 3, named at 10:43:19 AM MT: ONE sum, no start
+ Tool /tmp/b7807.py (pushed beside this as b7807.py.txt), run
+ once: python3 /tmp/b7807.py > /home/user/prints/b7807.raw.txt
+ It reads my print of B7787's one start and nothing else.
+ RULES
+  Ticks: each way from the tick before its first count to the
+  tick after its last. H = fingers with skin points on both
+  faces of a card inside its outline, summed over cards and
+  ticks. C = pairs of cards of which one's rim (64 points) lies
+  on both faces of the other inside its outline, summed over
+  ticks. A set is kept only if no card's middle moves more than
+  60 mm in a tick, on both ways.
+  (a) each card a bow of its own: 4 h s (1-s), h = h0 + k times
+      its slot's order; h0 0 to 55 by 5; k -14 to 14 by 2; four
+      directions at right angles to its line (0 level, 90 up).
+  (b) five alike: the place share moved so each card is -20 to
+      +12 mm further along its line on the way's counts; and a
+      lead by slot of 0.002 to 0.058 a slot, lowest or highest
+      slot first (the way stretched so the last still lands).
+  (c) the hand's skin points of the tick k counts later (k -8
+      to 12) laid at this tick by a rigid fit of the fingers'
+      first joints (the palm); the cards as they stand.
+  (d) the turn made between two place shares in ninths, other
+      than the whole way; the most turn in a tick is printed.
+  (e) two readings: the hand's printed pose of one tick (first
+      count -6 to +13) held on all ticks, by the same fit; and
+      the four fingers' skin turned -60 to 60 degrees by 10
+      about the line from index's to little's first joint.
+  Two together: each card-side set that leaves C 0 with each
+  hand-side set; and coarse grids of two card-side limits.
+ FORECAST
+  The palm fit is off by under 0.5 mm without the thumb's joint.
+  As it stands H is 12 and 11, C is 27 and 27.
+  (a) some set leaves C 0 on both ways; none leaves H 0.
+  (b) no set, alike or by lead, leaves C 0 on both ways.
+  (c) some shift leaves H 0 on both ways; C stays 27 and 27.
+  (d) no set leaves C 0; H is not 0.
+  (e) some held pose or turn leaves H 0; C stays 27 and 27.
+  ONE alone that leaves 0 pairs: NONE.
+  Least two: (a) with (c), and (a) with (e), each leave 0.
+  The sum takes under 240 seconds.
+ No file under src, config or tests is opened.

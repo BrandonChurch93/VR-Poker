@@ -1,0 +1,138 @@
+# B7807 2: five limits lifted one at a time, then two together, by sum on the print of B7787's one start. No start.
+exec(open('/tmp/b7799lib.py').read())
+OUT='/home/user/prints/b7787.fingers.seed2.07307998.out.txt'
+T0=time.time(); KB={}
+for l in open(OUT):
+    m=re.match(r'ZZF K (\d+) (\S+) joints (.*?); end (\S+ \S+ \S+)',l)
+    if m:
+        js=[np.array([float(y) for y in x.split()]) for x in m.group(3).split('|')]; e=np.array([float(y) for y in m.group(4).split()])
+        KB.setdefault(int(m.group(1)),{})[m.group(2)]=max(js,key=lambda j:float(np.linalg.norm(j-e)))
+def rigid(t2,t,fs):
+    A=np.array([KB[t2][f] for f in fs]); B=np.array([KB[t][f] for f in fs]); ma=A.mean(0); mb=B.mean(0)
+    U,S,Vt=np.linalg.svd((A-ma).T@(B-mb)); d=np.sign(np.linalg.det(Vt.T@U.T)); R=Vt.T@np.diag([1,1,d])@U.T
+    return R,ma,mb,float(np.abs((A-ma)@R.T+mb-B).max())
+HC={}
+def handpts(t,t2):
+    if t2==t: return PT[t],PF[t]
+    if (t,t2) not in HC:
+        R,ma,mb,res=rigid(t2,t,FS); HC[(t,t2)]=((PT[t2]-ma)@R.T+mb,PF[t2])
+    return HC[(t,t2)]
+def fingP(pt,pf,k):
+    d=pt-k['c']; a=d@k['u']; b=d@k['n']; c=d@k['w']; inn=(abs(a)<=HW)&(abs(c)<=HL); fr=inn&(b>HT); bk=inn&(b<-HT)
+    return sum(1 for fi in range(5) if (fr&(pf==fi)).any() and (bk&(pf==fi)).any())
+def poses(W,par):
+    out={}; mx=0.0
+    for r0,i in enumerate(W.ids):
+        prev=None
+        for t in W.W:
+            S=W.S[t]; s=S
+            if 'b2' in par:
+                L,order=par['b2']; r=r0 if order=='low' else 4-r0; s=min(1.0,max(0.0,1-((1-S)*(1+4*L)-L*r)))
+            if 'b1' in par and 0<S<1:
+                s=min(1.0,max(0.0,s-par['b1']/float(np.linalg.norm(W.H[i][t]-W.R[i][t]))))
+            tau=s
+            if 'd' in par: ta,tb=par['d']; tau=min(1.0,max(0.0,(s-tb)/(ta-tb)))
+            off=None
+            if 'a' in par: an,h0,k=par['a']; off=W.bow(i,s,an,h0+k*r0)
+            p=W.pose(i,t,s,tau,off)
+            if prev is not None: mx=max(mx,float(np.linalg.norm(p['c']-prev)))
+            prev=p['c']; out[(i,t)]=p
+    return out,mx
+def cardsC(W,ps,stop=False):
+    C=0
+    for t in W.W:
+        ks=[ps[(i,t)] for i in W.ids]; C+=sum(1 for a in range(5) for b in range(a+1,5) if thru(ks[a],ks[b]))
+        if stop and C: return C
+    return C
+def handF(W,ps,hp=None):
+    F=0
+    for t in W.W:
+        pt,pf=hp(t) if hp else (PT[t],PF[t]); F+=sum(fingP(pt,pf,ps[(i,t)]) for i in W.ids)
+    return F
+def turnmax(W,ps): return max(ang(ps[(i,a)],ps[(i,b)]) for i in W.ids for a,b in zip(W.W,W.W[1:]))
+WS={n:Way(n) for n in ways}; names=list(WS)
+FS=FN
+r5=max(rigid(t2,t,FN)[3] for W in WS.values() for t in W.W for t2 in W.ts); r4=max(rigid(t2,t,FN[1:])[3] for W in WS.values() for t in W.W for t2 in W.ts)
+if r5>0.5: FS=FN[1:]
+print('THE HAND\'S FRAME: the first joints of the five fingers laid by a rigid fit from tick to tick; the most any one is off: %.2f mm with the thumb\'s, %.2f mm without; used: %s'%(r5,r4,'five' if FS is FN else 'four, without the thumb\'s'))
+G={}
+G['a']=[('a',(an,h0,k)) for an in (0,90,180,270) for h0 in range(0,56,5) for k in range(-14,15,2) if not (h0==0 and k==0)]
+G['b1']=[('b1',x) for x in range(-20,13) if x]
+G['b2']=[('b2',(round(L*0.002,3),o)) for o in ('low','high') for L in range(1,30)]
+G['d']=[('d',(a/9,b/9)) for a in range(1,10) for b in range(0,a) if not (a==9 and b==0)]
+HK=[k for k in range(-8,13) if k]; HJ=list(range(-6,14))
+def hpc(W,k): return lambda t: handpts(t,min(W.ts[-1],max(W.ts[0],t+k)))
+def hpe(W,j): return lambda t: handpts(t,W.on[0]+j)
+def rot(p,a,b,th):
+    k=(b-a)/np.linalg.norm(b-a); d=p-a; c=math.cos(th); sn=math.sin(th)
+    return a+d*c+np.cross(k,d)*sn+np.outer(d@k,k)*(1-c)
+def hpr(W,th):
+    def f(t):
+        pt=PT[t].copy(); m=PF[t]>=1; pt[m]=rot(pt[m],KB[t]['index'],KB[t]['little'],math.radians(th)); return pt,PF[t]
+    return f
+HR=[x for x in range(-60,61,10) if x]
+def fmt(key):
+    f,v=key
+    if f=='a': return 'own height: direction %d, the lowest slot %d mm, each slot %+d mm more'%v
+    if f=='b1': return 'along the path, five alike: %+d mm ahead'%v
+    if f=='b2': return 'along the path, a lead of %.3f a slot, the %sest slot first'%v
+    if f=='d': return 'the turn made between place shares %.3f and %.3f'%v
+    if f=='c': return 'the hand\'s pose of %+d counts later taken now'%v
+    if f=='r': return 'the four fingers turned %+d degrees about the line of their first joints'%v
+    if f=='e': return 'the hand held in its pose of the way\'s first tick %+d'%v
+RES={n:{} for n in names}; PS={n:{} for n in names}
+for n,W in WS.items():
+    ps,mx=poses(W,{}); PS[n]['base']=ps
+    print('AS IT STANDS, way of %s: hand-and-card pairs %d, card-and-card pairs %d, over the %d ticks %d to %d; the largest step %.3f mm; the most turn in a tick %.1f degrees'%(n,handF(W,ps),cardsC(W,ps),len(W.W),W.W[0],W.W[-1],mx,turnmax(W,ps)))
+    for fam in ('a','b1','b2','d'):
+        for key in G[fam]:
+            ps,mx=poses(W,dict([key]))
+            if mx>60.0005: RES[n][key]=None; continue
+            RES[n][key]=(handF(W,ps),cardsC(W,ps),mx,turnmax(W,ps))
+    for k in HK: RES[n][('c',k)]=(handF(W,PS[n]['base'],hpc(W,k)),cardsC(W,PS[n]['base']),0,0)
+    for th in HR: RES[n][('r',th)]=(handF(W,PS[n]['base'],hpr(W,th)),cardsC(W,PS[n]['base']),0,0)
+    for j in HJ: RES[n][('e',j)]=(handF(W,PS[n]['base'],hpe(W,j)),cardsC(W,PS[n]['base']),0,0)
+G['c']=[('c',k) for k in HK]; G['e']=[('e',j) for j in HJ]; G['r']=[('r',x) for x in HR]
+LAB={'a':'(a) each card its own height','b1':'(b) a move along the path, five alike','b2':'(b) a move along the path, a lead by slot','c':'(c) the hand opens earlier or later','d':'(d) the turn is not kept','e':'(e) the hand\'s pose changes (a printed pose held)','r':'(e) the hand\'s pose changes (four fingers turned)'}
+print('ONE ALONE (H = hand-and-card pairs, C = card-and-card pairs, summed over the ticks; way of card.39 | way of card.8)')
+for fam in ('a','b1','b2','c','d','e','r'):
+    keys=G[fam]; ins=[k for k in keys if all(RES[n][k] is not None for n in names)]
+    tot=lambda k: sum(RES[n][k][0]+RES[n][k][1] for n in names)
+    print(' %s: %d sets tried, %d with the largest step inside 60 mm on both ways'%(LAB[fam],len(keys),len(ins)))
+    if not ins: continue
+    z=[k for k in ins if tot(k)==0]; b=min(ins,key=tot); bh=min(ins,key=lambda k:sum(RES[n][k][0] for n in names)); bc=min(ins,key=lambda k:sum(RES[n][k][1] for n in names))
+    for lab,k in (('the fewest pairs in all',b),('the fewest H',bh),('the fewest C',bc)):
+        print('    %s: H %d | %d, C %d | %d; largest step %.1f | %.1f mm; most turn in a tick %.1f | %.1f; %s'%(lab,RES[names[0]][k][0],RES[names[1]][k][0],RES[names[0]][k][1],RES[names[1]][k][1],RES[names[0]][k][2],RES[names[1]][k][2],RES[names[0]][k][3],RES[names[1]][k][3],fmt(k)))
+    print('    sets that leave 0 pairs on both ways: %d%s'%(len(z),''.join('; '+fmt(k) for k in z[:4])))
+    if fam in ('c','e','r'): print('    by tick shift, H on the two ways: '+' '.join('%+d:%d|%d'%(k[1],RES[names[0]][k][0],RES[names[1]][k][0]) for k in keys))
+print('TWO TOGETHER')
+cardk=[k for f in ('a','b1','b2','d') for k in G[f]]
+for cf,cl in (('a','(a)'),('b1','(b) five alike'),('b2','(b) lead'),('d','(d)')):
+    c0=[k for k in G[cf] if all(RES[n][k] is not None and RES[n][k][1]==0 for n in names)]
+    for hf,hl,hk,hp in (('c','(c)',HK,hpc),('e','(e) held',HJ,hpe),('r','(e) turned',HR,hpr)):
+        z=[]; best=(10**9,None)
+        for k in c0:
+            pp={n:poses(WS[n],dict([k]))[0] for n in names}
+            for v in hk:
+                f=[handF(WS[n],pp[n],hp(WS[n],v)) for n in names]
+                if sum(f)<best[0]: best=(sum(f),(k,(hf,v),f))
+                if sum(f)==0: z.append((k,(hf,v)))
+        print(' %s with %s: %d sets of %s leave C 0 on both ways; with them the fewest H %s; pairs of sets that leave 0 on both ways: %d'%(cl,hl,len(c0),cl,'none' if best[1] is None else '%d | %d (%s; %s)'%(best[1][2][0],best[1][2][1],fmt(best[1][0]),fmt(best[1][1])),len(z)))
+        for k,h in z[:5]: print('      0 pairs: %s; %s'%(fmt(k),fmt(h)))
+A2=[('a',(an,h0,k)) for an in (90,0) for h0 in (0,15,30,45) for k in (-12,-8,-4,4,8,12)]
+for la,ga,lb,gb in (('(a)',A2,'(b) five alike',G['b1']),('(a)',A2,'(b) lead',G['b2']),('(a)',A2,'(d)',G['d']),('(b) five alike',G['b1'],'(d)',G['d']),('(b) lead',G['b2'],'(d)',G['d'])):
+    Z={n:{} for n in names}; tried=0
+    for ka in ga:
+        for kb in gb:
+            tried+=1
+            for n in names:
+                ps,mx=poses(WS[n],dict([ka,kb]))
+                if mx>60.0005: continue
+                if cardsC(WS[n],ps,True): continue
+                Z[n][(ka,kb)]=(handF(WS[n],ps),mx,turnmax(WS[n],ps))
+    both=[k for k in Z[names[0]] if k in Z[names[1]]]; z=[k for k in both if Z[names[0]][k][0]==0 and Z[names[1]][k][0]==0]
+    bb=min(both,key=lambda k:Z[names[0]][k][0]+Z[names[1]][k][0]) if both else None
+    print(' %s with %s: %d pairs of sets tried; inside 60 mm with C 0: %d | %d, on both ways %d; of those the fewest H %s; pairs of sets that leave 0 on both ways: %d'%(la,lb,tried,len(Z[names[0]]),len(Z[names[1]]),len(both),'none' if bb is None else '%d | %d (%s; %s)'%(Z[names[0]][bb][0],Z[names[1]][bb][0],fmt(bb[0]),fmt(bb[1])),len(z)))
+    for k in z[:5]: print('      0 pairs: %s; %s; largest step %.1f | %.1f mm; most turn in a tick %.1f | %.1f degrees'%(fmt(k[0]),fmt(k[1]),Z[names[0]][k][1],Z[names[1]][k][1],Z[names[0]][k][2],Z[names[1]][k][2]))
+print(' (c) with (e): the cards are not touched by either, so C stays as it stands: no set can leave 0.')
+print('seconds %.0f'%(time.time()-T0))
