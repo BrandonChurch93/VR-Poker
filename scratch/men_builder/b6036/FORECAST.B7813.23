@@ -1,0 +1,9 @@
+FORECAST.B7813.23 (men_builder, 11:22 AM MT, Dec 14): a widening of FORECAST.B7813.22, pushed before the reads it widens.
+SO FAR: K's rg met its cap of 60 lines before kit/05-ARCHITECTURE.md and kit/08-BUILD-ORDER.md were printed. K2 FELL in half: src/scenes/table/index.ts 19, 20 does take from src/scenes/sal/puppet (api, pose); src/scenes/sal/puppet/system.ts 18, 19 takes from src/scenes/table (cards, bought). A's rg gave 2 lines only (src/game/game.ts 400, 445): not enough to hold A1.
+WIDENED READS, at most 110 lines, cut at 220 letters:
+- kit/shared/quality-bar.md 170-176; kit/REQUESTS.md 1-6; rg -n in kit/05-ARCHITECTURE.md and kit/08-BUILD-ORDER.md for scenes/, owner, owns, folder, "one unit", "another unit", at most 40 lines.
+- src/game/game.ts 394-402 and 438-456.
+FORECAST
+- K3. kit/shared/quality-bar.md 172 is the one rule: one owner per folder; a change in another's folder goes by kit/REQUESTS.md (asker, whose folder, what, why). It speaks of who edits a folder, not of who takes a function from it.
+- K4. kit/05 names the units by folder; it gives src/scenes/table to the table and the men's folders to the men; no line on a men's unit writing the table's things.
+- A2. In game.ts the men ante in order before the player; the step straight after ante_called is Donnie's ante. The 59 counts (not 30) are then a wait on a line, NOT PRINTED.
