@@ -36,3 +36,35 @@ READ, NAMED BEFORE IT IS MADE (the first table's
     holds a seat and a kind.
  f5 line 171 calls potTo in another rule than 109
     and 116.
+
+r1 MADE 4:21:57 PM MT; written 4:22:17 PM MT.
+FALLEN, written before anything further:
+ f4 FELL in part: lines 109 and 116 do not give a
+    pot won. 109, inside the case of a seat's move:
+    when e.kind is "move" and e.stacksSlidBack is
+    above 0, potTo(things, e.seat, e.stacksSlidBack,
+    tick, clock, byOf(e.seat, "take_back")). 116,
+    case "stacks_returned": potTo(things, e.seat,
+    e.stacks, tick, clock, byOf(e.seat,
+    "take_back")). The by is byOf's, not read yet.
+ STOOD: f3 (21: import { ... potOf, potTo,
+    pushToPot, ... } from "./money"); f5 (171, case
+    "pot_pushed": "Sal pushes the pot: each
+    winner's even share": for (const seat of e.to)
+    potTo(things, seat, share, tick, clock,
+    byOf(seat, "pot")); the share at 170 is the
+    pot's whole worth over the count of e.to,
+    rounded down).
+ ALSO IN THE LINES READ: 108 and 113, a seat's push
+ TO the pot is another rule, pushToPot, with a by
+ of { seat, kind } (none for "You").
+SEARCH AND READ MORE, NAMED BEFORE THEY ARE MADE
+ c2 git grep -n 'byOf' 07307998 -- src/scenes/table/
+    index.ts | cut -d: -f2,3 | head -12
+ r2 src/scenes/table/index.ts, 12 lines from the
+    first line c2 names less 5 (its head's words
+    and its body), each cut at 260.
+ FORECAST
+ f6 byOf is defined in index.ts above line 96.
+ f7 it gives no by for the seat "You" and
+    { seat, kind } for a man.
