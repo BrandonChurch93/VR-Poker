@@ -11906,6 +11906,49 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   picture's content, its bracket OWED. F208 to F212 stood. No
   bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+378. Added 12:36 PM MT Dec 14: B7827 5 (ii): the side picture's boxes by a fit: a flat fit holds by my rule and I do not stand on it; part two reads 0.97 by every way
+  (by sum on one copy made by cp; 15 OK before and after; no start; nothing painted)
+  Item 378 (B7827 5 (ii)): THE SIDE PICTURE'S BOXES BY A FIT, ON
+  ITEM 4'S COPY: A FLAT FIT HOLDS BY MY RULE AND I DO NOT STAND
+  ON IT; PART TWO READS 0.97 BY EVERY WAY; PARTS ONE AND THREE
+  TURN ON THE BOXES. By sum on one copy made by cp to /tmp (sha
+  c88eacf0, read-only, in no commit); 15 OK of 15 before the cp
+  and after the run; no start, no line typed, nothing painted,
+  no setting chosen. Reads, ways, rule, forecasts F213 to F220
+  and the tool b7827.sidefit.py at df66c604e before the copy was
+  made; paper B7827_5_2_1_THE_SIDE_PICTURE_BY_FIVE_WAYS_A_FLAT_F
+  IT_HOLDS_BY_MY_RULE_AND_I_DO_NOT_STAND_ON_IT_PART_TWO_READS_0_
+  97_BY_EVERY_WAY.md with b7827_sidefit.reads.json and the
+  trial's json at 68ea9979b, one sentence narrowed at cdc355a8e.
+  MISSES, first: the rule I wrote before the numbers is too
+  weak: it asks two flat maps of still A (ECC's affine, a search
+  over size and place) to agree, and neither can turn the head;
+  the one way that can (a camera of 8 numbers) failed its trial
+  by the rule as written, 2.55 and 2.67 px against 2, part of it
+  the boxes' form, NOT PARTED; B7796_2_1 (iv) set the side
+  picture against the front AT REST without saying which face
+  the side has, and by my one look the side's mouth is open and
+  its teeth are seen; how many of the camera's 13 readings of
+  part two are over 1 was not printed.
+  FOUND: features do not qualify (7 moving as one; boxes off the
+  face). ECC and the search lie 1.24, 3.87, 3.48 px apart and
+  ECC comes back from a pushed start at 0.00, so by the rule as
+  written the fit is HELD with ECC's boxes, 10.14, 15.90, 18.24
+  px from the marks'. But the camera scores 0.716 against ECC's
+  0.576, says the side picture looks from 34.18 degrees off the
+  seat's look (a full profile by my look) and lays the boxes 16
+  to 23 px from ECC's, on boxes 37 by 15 px: NO FIT IS HELD by
+  me. Part two as placed reads 0.9707 (marks), 0.9793 (ECC),
+  0.9682 (search), 0.9687 (camera): the cheek box darker than
+  the jaw box however the boxes are laid; that disagreement with
+  the front at rest is not the boxes'. Part one as placed 1.0381
+  to 1.0802 and part three's lightness 0.9782 to 1.0754 turn on
+  the boxes. No box BURNT, burnt share 0. Against the front's
+  LAUGH the side as placed by marks and by the camera lies
+  inside all four ranges. F213, F214 stood; F215, F217 fell;
+  F216 stood by a rule I do not stand on; F218, F219, F220 fell
+  in part. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
