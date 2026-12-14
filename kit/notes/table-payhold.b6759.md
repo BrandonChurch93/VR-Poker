@@ -9995,3 +9995,16 @@ FORECAST (45.437) beside it: "the record names a script and its arguments": FELL
 READ, named here first: make_lamp_pairs.sh l.31 to l.41 (which views, tiers, formats and lamps it calls).
 FORECAST, before it: one of its calls is view table.top, tier film, lamp on, with a format word that gives 2720 by 1530.
 No start. Nothing run. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.439 (1:06:22 PM MT, Dec 14) B7838 4: THE ONE START that would draw today's tree from above: NAMED HERE, NOT RUN, not asked for
+READ: make_lamp_pairs.sh l.31 to l.34: four pairs; the third: "two table.top film 2720x1530 1 top_film_lamp1  room.v1 film 2720x1530 1 v1_film_lamp1". l.36, l.37: it stops if the tree changed while drawing or a record says +changes. l.40: the pairs are made by make_lamp_sheets.py.
+FORECAST (45.438) beside it: "one of its calls is view table.top, tier film, lamp on, with a format that gives 2720 by 1530": STOOD (format 2720x1530).
+THE START, in full, one drawing and one browser, as the file's l.26 with l.33's words:
+- TREE: /home/user/wt, clean, at the joined top 07307998 with nothing changed (today it stands at my scratch 8f1ae744 = 07307998 and my scratch money.ts and one scratch row; the pile spots are one file on both; the pot's heap is NOT, so the joined top is the tree to draw). Getting there is a checkout of a detached head and back, no ref written.
+- COMMAND: timeout 600 node src/world/bench/still.mjs --view table.top --tier film --format 2720x1530 --lamp 1 --preset hand.before-draw --frame 33 --out /tmp/b7838/top.today.png, its print to /tmp/b7838/top.today.log. The whole script is NOT the start (it draws eight stills and copies T and V1 by itself).
+- BOUND: 600 seconds by timeout; a cut is said as a cut.
+- FLOORS, as ruled: disk 1,640 MB free on / to begin, 1,600 the stop; memory 5,000 MB free to begin; nothing else running by pgrep.
+- WHAT IT WRITES: one PNG and one log under /tmp, and what still.mjs itself writes beside them (a record, by l.37's word): nothing in the repo.
+UNKNOWN: how long one such still takes here (the Dec 5 record holds no duration); whether still.mjs builds or serves first, and how much disk and memory it takes (src/world/bench is not my folder; NOT OPENED); whether the seed 1987 is the preset's own or an argument (the script's l.26 gives none).
+It would be a picture on scratch: it calls no bar MET, and the gap stays the lead's to rule. I do not ask for it; the sheet of 45.428 stands on the kept still.
+No start. Nothing run. Nothing typed under src. Nothing named, offered or laid. No bar MET.
