@@ -96,6 +96,9 @@ A. THE RED CAP ALONE, a strength for each tier: film at 1.35, rough
    4 of 4 inside part one, with 0.007 to 0.016 of room at the nearest
    edge. Part two does not move (the cap holds lightness): 0 of 4.
    (Part two here with every px; the model keeps the still's px.)
+   [MENDED 11:34 AM MT Dec 14: "4 of 4 inside part one" is by two ways
+   MIXED only. Summed one way in B7796_4_1 (602020e27): a window
+   for each tier; one strength for four only on a knife edge.]
 B. A LIFT of the patch's paint by one factor f on its three channels,
    to reach the copy's part two: f 1.67 at rest (both tiers), 1.43
    and 1.42 at the laugh. ONE f does not serve rest and laugh: at f

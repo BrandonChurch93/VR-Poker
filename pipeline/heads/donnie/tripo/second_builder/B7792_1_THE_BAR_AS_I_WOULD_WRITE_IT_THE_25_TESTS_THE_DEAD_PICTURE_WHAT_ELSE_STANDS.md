@@ -27,6 +27,9 @@ laugh); his left cheek. What each reads under it:
 
 Placed: 0 of 4 inside. The repaint's two: 2 of 4 inside, both at the
 laugh; both rest cells over. Nothing is chosen by this.
+[MENDED 11:34 AM MT Dec 14: the repaint's 2 of 4 is by two ways MIXED
+(mine on every px, the copy's range with dark px out). One way on
+both, dark px out: 1 of 4; every px: 0 of 4 (B7796_3_1, f87716f7b).]
 What the lead should know before ruling it: the band's width is my 4
 px, a choice; the copy's boxes are by my look, not a fit; the copy is
 a front view and my stills are from the seat; the copies carry a blush

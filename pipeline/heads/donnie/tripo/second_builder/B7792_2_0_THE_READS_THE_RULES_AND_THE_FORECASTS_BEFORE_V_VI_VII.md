@@ -2,7 +2,10 @@
 # pushed before any of them is made
 
 Written 10:05 AM MT Dec 14, after the mail on B7792 3 (words at df3851169,
-sent 10:04 AM). On paper; no start; no test run; no line typed; no
+sent 10:04 AM [MENDED 11:34 AM MT Dec 14: a time NOT read from the clock.
+MAILS_SENT.md's heading says its words were committed 10:03 AM; its
+SENT line says both mails on B7792 went by 10:10 AM. The minute of
+sending is NOT KNOWN]). On paper; no start; no test run; no line typed; no
 head file made; no fetch; nothing inside references/approved and
 neither copy opened. Nothing chosen. No bar MET.
 

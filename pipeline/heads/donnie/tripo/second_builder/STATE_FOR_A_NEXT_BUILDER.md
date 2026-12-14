@@ -8886,7 +8886,7 @@ your own paper, your paper stands and you say which in your next mail.
 
 ## B7792 3 answered on paper, 10:03 AM MT Dec 14 (B7792; item 351)
 
-Paper B7792_1 at fd6fae7d9 (tool and forecasts first at d197bed94). The bar as a proposal: placed 0 of 4 inside, the repaint's two 2 of 4 (both laughs). Without the dead picture film 7,758,308 B, rough 3,512,636 B. One test would turn: tests/men.headdrawn.test.ts l.449. Nothing chosen. No bar MET.
+Paper B7792_1 at fd6fae7d9 (tool and forecasts first at d197bed94). The bar as a proposal: placed 0 of 4 inside, the repaint's two 2 of 4 (both laughs) [MENDED 11:34 AM MT Dec 14: by two ways mixed only; one way on both, dark px out, 1 of 4, B7796_3_1 at f87716f7b]. Without the dead picture film 7,758,308 B, rough 3,512,636 B. One test would turn: tests/men.headdrawn.test.ts l.449. Nothing chosen. No bar MET.
 
 ## B7792 4 (v) to (vii) answered on paper, 10:08 AM MT Dec 14 (B7792; item 352)
 
@@ -8914,7 +8914,9 @@ THE FINDINGS TO CARRY:
 box's drawn red over green over the clean box's, inside my front
 copy's range moved 4 px: rest 1.073 to 1.108, laugh 1.027 to 1.093.
 Placed 0 of 4 inside; the repaint's two 2 of 4 (both laughs; film
-rest over by 0.030, rough rest by 0.054).
+rest over by 0.030, rough rest by 0.054). [MENDED 11:34 AM MT Dec 14: 2
+of 4 by two ways mixed only; one way on both, dark px out, 1 of 4,
+B7796_3_1 at f87716f7b.]
 (b) Without the dead picture: film 7,758,308 B, rough 3,512,636 B
 (+27,012 and +23,424 over placed). My own tool b7764.blotch.py would
 do it; NOT TYPED. "Rough's cap" in my mails is the cap on red, K, not

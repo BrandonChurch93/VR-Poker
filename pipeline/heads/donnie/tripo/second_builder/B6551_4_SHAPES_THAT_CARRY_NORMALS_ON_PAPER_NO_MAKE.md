@@ -19557,14 +19557,19 @@ FOUND: (i) THE BAR, a proposal, NOT CHOSEN: the blotch box's
 drawn red over green over the clean box's inside my front
 copy's range moved 4 px (rest 1.073 to 1.108; laugh 1.027 to
 1.093). Placed: 0 of 4 inside (over by 0.094 to 0.167). The
-repaint's two: both laughs inside (1.0805, 1.0882); film rest
+repaint's two: both laughs inside (1.0805, 1.0882) [MENDED
+11:34 AM MT Dec 14: inside by two ways MIXED only; one way on
+both, dark px out, 1 of 4, B7796_3_1 at f87716f7b]; film rest
 over by 0.030, rough rest by 0.054. (iii) Without the dead
 picture: film 7,758,308 B, rough 3,512,636 B; my own tool
 b7764.blotch.py would do it, NOT TYPED. (ii) Of the 25, ONE
 would turn: tests/men.headdrawn.test.ts l.449, by head.json's
 pin; mouth-tone reads the picture's px on no repainted texel;
-scene.men.heads holds 10,000,000 B a head; 16 read points
-only; 6 only name it. (iv) Fourteen lines of what else stands,
+scene.men.heads holds 10,000,000 B a head; 17 read points
+only; 5 only name it [MENDED 11:34 AM MT Dec 14: these words
+said 16 and 6, the tool's count; the 17th is by my reading
+of tests/men.wrists60.test.ts l.96].
+(iv) Fourteen lines of what else stands,
 each with whose it is. All four forecasts STOOD. Nothing
 chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
