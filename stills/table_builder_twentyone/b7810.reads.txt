@@ -1,0 +1,33 @@
+B7810: the reads and sums of the table's second builder, each
+named in a pushed line before it is made. No start, no
+checkout, no merge. Nothing typed in the game's files. Names
+with KEY are left out of every search. Begun at 10:55:24 AM
+MT, Monday December 14.
+M = src/scenes/table/money.ts. S = src/scenes/table/handsteps.ts
+J = the joined top 07307998. X = 8f1ae744.
+
+ROUND 1, named at 10:55:24 AM MT: item 2, the fetch granted
+by B7810 2 and the reads by git show
+ a. git fetch origin agent/blender-table-trial-ask1205 (that
+    one branch; no checkout, no merge); then git cat-file -t X
+    and git status --short | wc -l.
+ b. git merge-base of X with 1679c4e3 and of X with J (it
+    opens no file), and git log -1 --format='%h %p %s' X cut
+    at 110.
+ c. git diff --numstat between X and J, X and 1679c4e3, and
+    the base of b and X, for the two paths M and S alone.
+ d. git show X:M piped to wc -l; diff -U0 of J:M against X:M
+    and of X:M against 1679c4e3:M, changed lines whole (cut at
+    220); git show X:M | sed -n '8,24p'; and sed -n
+    '309,315p' of M at X, at J and at 1679c4e3.
+ e. diff3 of three piped copies (1679c4e3:M, J:M, X:M), which
+    prints the blocks where the three differ and writes
+    nothing: it is a comparison, not a merge.
+ f. git grep -n 'POT_APART_TICKS' at X, at J and at 1679c4e3,
+    paths under src/scenes/table alone, printing name and
+    line number; then for S at X and at 1679c4e3 the lines
+    that hold the word, whole (cut at 220); and diff -U0 of
+    J:S against X:S and of X:S against 1679c4e3:S, changed
+    lines whole (cut at 220, the first 60 lines of each).
+ Under src only M and S are opened; nothing under config or
+ tests.
