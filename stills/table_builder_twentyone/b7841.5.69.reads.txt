@@ -29,3 +29,35 @@ SEARCHES AND READS, NAMED BEFORE THEY ARE MADE
     place in the push.
  u3 line 299's pileAt is money.ts's own (seat,
     pile, n), not the pile's rule.
+
+c1, r1, c2 AND r2 MADE 4:09:16 PM MT; written 4:09:33 PM
+MT.
+FALLEN, written before anything further:
+ u2 FELL: money.ts 286 to 312 are not a seat's push
+    to the pot. They take pieces OF the pot (for (
+    const t of pot)), give each to the seat (spot
+    "pile", owner the seat) and a place in the
+    seat's pile or beside its rolls, and at 311 to
+    312 start each one's way in the order of its
+    height, highest first: startPath(s.t, s.to,
+    s.q, tick, clock, { delayTicks: k * 3, by:
+    {...by, nth: k, of: 0} when by is given }).
+    c2 names potPlace( on money.ts 182, 194, 200,
+    240, 245, which are not read.
+ u1 STOOD as to the file (cards.ts 100); what it
+    sets is not in the 30 lines read (100 to 129:
+    the stamp of whose hand, old ways dropped, the
+    delay and the start place made safe).
+ STOOD: u3 (299: pileAt(seat, pile, made + n), the
+    money's own).
+READS MORE, NAMED BEFORE THEY ARE MADE (the top)
+ r3 src/scenes/table/cards.ts lines 130 to 166,
+    each cut at 220.
+ r4 src/scenes/table/money.ts lines 262 to 285,
+    each cut at 240.
+ FORECAST
+ u4 cards.ts 130 to 166 set data.path true and
+    data.pathT0 to the safe tick plus the safe
+    delay.
+ u5 money.ts 262 to 285 hold the head of ONE rule
+    that gives the pot, or a share of it, to a seat.
