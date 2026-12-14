@@ -1,0 +1,8 @@
+FORECAST.B7775.5, the men's builder, 9:28 AM MT, Dec 14. For B7775 (5) AFTER the mail (mailed 9:27 AM with PAPER.B7775.4 at 0c956147; the cut tail of Dec 13 sent again 9:28 AM). On paper; no start; nothing typed; no file written but papers.
+READS, each in place:
+F1. python3 on public/assets/men/donnie-head.film.glb: JSON (materials, images, meshes, primitives); pictures decoded in memory; the neck's place by the same rule as on rough (the chin's step on the front profile first); colour and roughness pictures' means there.
+F2. python3 on public/assets/men/donnie-body.film.glb: materials; primitives by material (corners, attributes); the hand corners by bone: their material, COLOR_0 if any, pictures if any (decoded in memory); the body's corners at neck height by material.
+F3. git show fc90fc8d:src/scenes/donnie/built/wear.ts l.1 to 110 (cut 220).
+F4. git grep -n -i -E 'clay' fc90fc8d -- src/world/materials.ts src/world/look.ts config/look.json config/world.json (cut 220, head 40); then up to 40 lines of src/world/materials.ts where a look's material is made (about l.230 to 275).
+F5. fc90fc8d:src/world/lights.ts l.226 to 240.
+FORECAST: U1. the film head wears donnie_clay_face with no sheen, larger pictures; the neck's colour within 0.03 a channel of rough's 0.594, 0.247, 0.221. U2. on film the hands (and a neck on the body) are donnie_clay_skin with no stored corner colour in use; wear.ts gives them the world's clay: sheen 0.25, sheen roughness 0.5. U3. on film the hands' grade is 0.65, 0.72, 0.76 flat (mask 1, no 1.16 mix), the lift 2.08, 1.26, 1.58 the same, the head's grade the same 1.92, 2.48, 2.28. U4. so film differs in the hands' base colour and sheen, not in the grades' hue.
