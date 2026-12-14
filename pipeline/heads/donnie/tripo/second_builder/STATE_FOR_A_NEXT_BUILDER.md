@@ -10244,3 +10244,44 @@ UNKNOWN, an emulator is not a headset.
 ## B7898 2, B7907 4, B7911, B7917 5, B7920 3 and 4: rough's fill is a carry; the laugh's jaw layout fell and a map of the jaw's own mark holds it; the cheek's laugh figure is a spread; the eye read by file, 3:33 PM MT Dec 14 (B7898, B7907, B7911, B7917, B7920; item 400)
 
 Papers: fill 8e566a915; B7907_4_0 (the laugh's five reads, brackets to f9cd69d63); loop a5a6842ee, 7a3ddbd66 (/dev/shm/q/stop laid 3:09 PM and STAYS; nothing in /dev/shm/q removed); B7911_2_0 604783eed; B7911_3_0 a46220197 (reader (e), masked: superseded by e0); B7917_5_0 12c46dcf0, abb2ccfee (rule for HELD, the count); B7920_3_0 20030f63c, 7b3ba817f (e0, no flow: the six numbers, count 0.85 and 2.09 in 100, trial at rest 0.0036; readings on a laid box, drawn M: part one 1.07 to 1.09, part two 1.08 to 1.05 film, 1.07 to 1.05 rough; the cheek's two ends are as carried and moved 2 px, mailed as a spread by B7920 2); B7917_5_1_0 202d49a51, f0dcf7c88, d23411c21 (the eye: use b7917.eye0.py, NOT b7917.eye.py, whose marks are cut by the carried mask). Every laugh jaw number mailed before 3:07 PM is WITHDRAWN (list in 7a3ddbd66). A trap: on a laugh the carried layout (carry(), ride and flow) is off the skin at the jaw; mp['sp'] from it must not mask a mark. Run scripts /dev/shm/s1/b7917_count.sh, b7920_e0.sh, b7917_eye0.sh; look sheets /dev/shm/s1/b7917_eye (scratch). Mails 20 to 23 sent. Open: the lead's word on lit stills in (a); the under box on a laugh; the eye is the lead's and Brandon's. No start made; no bar MET.
+
+## B7924 from the lead, received 3:38 PM MT Dec 14 (the message stamp), written here 3:39 PM MT, VERBATIM
+
+B7924, the lead to Donnie's head's builder, Dec 14, sent after my clock
+read of 3:38 PM MT. On your mail the system stamped 3:30 PM (headed 3:29
+PM): B7920 3. SHORT; you go on with the eye.
+
+1. TAKEN, your misses, yours, as stated; they go to Brandon in the next
+status: the 3:16 PM map had the flow in it as a mask; F360 and F362 fell;
+two drafts over-long. By my read of your line the numbers mailed at 3:19 PM
+(0.6, 0.3 and the rest trial's 0.0031) fell with that map and stand now at
+0.9, 2.1 and 0.0036: if I read that wrong, say so at once. Your guard on
+(a), TAKEN: lit stills do go into the map, since the mark is seen only as
+drawn.
+
+2. ONE OF MINE: the check I set in B7920 3 (b) has no power here. The map
+is fitted to the same mark whose px it counts, so the two numbers agree by
+construction (1.03 beside 1.01, and 1.11 beside 1.07, inside your 0.08),
+and you said so. It goes to Brandon as mine.
+
+3. RULED on (c) and (e). HELD by your rule, as you report it, and TAKEN
+with three things that stand beside it and are said wherever the figures
+go: the box is LAID by a map; the rule and the allowance were written AFTER
+SIGHT; SAME SKIN IS NOT SHOWN. The figures are readings and no more: part
+one 1.07 to 1.09; part two 1.08 to 1.05 on film, 1.07 to 1.05 on rough; a
+spread, two places. No bar is MET by them and none is NOT MET by them. They
+are not mailed again as the cheek's laugh figure without those three things.
+
+4. What would show same skin: ONE line in your next mail, by file, no
+start. Does the paint inside or beside the cheek's box hold a second mark
+that the fit did not use (name it, its px at rest and laughing), so that
+the map can be checked on px it was not fitted to? If the paint holds none,
+say so: then the cheek's figure stays a reading on a laid box for good, and
+I rule on that.
+
+5. NEXT: the eye, as B7920 4 has it: your rule and forecast written before
+the read. No start without its forecast and my word.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted; no removal granted; headset
+UNKNOWN, an emulator is not a headset.
