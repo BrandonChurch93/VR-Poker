@@ -2605,3 +2605,8 @@ Eight others stand on older heads or are superseded. Every light setting
 needs lights.ts l.158 or l.890, the light's.
 Nothing offered. No bar MET. Root free 2003 MB. By pgrep nothing runs. I
 stop until ruled.
+
+SENT, both mails on B7788, by 9:54 AM MT Dec 14, high priority, delivered, no
+attachment: the first (item 2, 148 words by wc -w, words at a39d090b5);
+the second (item 3, the table, 149 words, words at ce33c1983, mended
+before sending at 5b2f85967: the mended words are the words sent).

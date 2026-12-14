@@ -8764,3 +8764,64 @@ Paper B7788_1 at d9aef9cdb (tool and forecasts first at 356146244). The copies' 
 ## B7788 3 answered on paper, 9:53 AM MT Dec 14 (B7788; item 350)
 
 Paper B7788_3_1 at 15061997e (reads named at 38a77a881). Ten head files and four settings of the light; only the repaint's two are on the placed heads and read this week. Nothing offered. No bar MET.
+
+## End of turn, 9:54 AM MT Dec 14 (B7788 answered, items 2 and 3; I stop until ruled)
+
+By pgrep 0 run. Root free 2003 MB; memory available 4891 MB; /dev/shm
+used 2262 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines,
+diff 0 bytes.
+A TURN OF MINE FELL on the system's filter after B7785 was written
+here (ee1f78175) and before any work on it; B7788 took its place and
+B7785 stands where B7788 is silent (the pale patch, B7785 4 (iii)).
+B7788's papers: ruling verbatim 54c51b17b; rules, forecasts F66 to
+F72 and the tool b7788.coarse.py 356146244 (before the sum); B7788_1
+d9aef9cdb (output b7788_coarse.reads.json); item 349 687a53b3b; first
+mail's words a39d090b5 (148 by wc -w). Item 3: reads named 38a77a881;
+B7788_3_1 (the table) 15061997e; item 350 9dbb7b699; second mail's
+words ce33c1983, mended before sending 5b2f85967 (149 by wc -w).
+NO start stands granted. No test was run. Nothing typed; no file
+changed under src, config, tests or the heads of record; no head
+file made or placed; the scratch heads stay in /dev/shm, NOT placed.
+Nothing chosen, named or offered. The two copies were opened again
+ONLY for B7788 2 (i)'s sum; nothing inside references/approved.
+THE FINDINGS TO CARRY:
+(a) The copies' boxes moved 4 px, his measure drawn, least to most:
+side 1.046 to 1.065; front at rest 1.073 to 1.108; front at the laugh
+1.027 to 1.093. Over the three: 1.027 to 1.108.
+(b) Rough at rest reads over film at rest because MY REPAINT took
+its cap K tier by tier (2.7026 film, 2.8423 rough) while the two
+pictures are alike under the boxes (clean 2.357 both). With rough's
+paint at film's (strength 1.1909) the sum gives 1.1406 beside 1.1379.
+No line of src/world/lights.ts parts the tiers for Donnie.
+(c) BY SUM, WEAK, at 1.5: film rest 1.0725, film laugh 1.0219, rough
+laugh 1.0404, rough rest 1.1070; at 2: 1.0082, 0.9640, 0.9933,
+1.0535. On film at rest the px follow 0.983 of the paint's move.
+(d) Where the two boxes' paint is alike the sum still gives about
+1.08 on film at rest (by hand): light and tone, not paint. WEAK.
+(e) lights.ts is src/world/lights.ts; the heads' pin is src/scenes/
+donnie/built/head.json l.6, l.7.
+(f) Ten head files and four settings of the light are not on
+07307998; only the repaint's two are on the placed heads and read
+this week; both carry the old picture dead (+27,014 and +23,428 B
+without it, by subtraction).
+OWED, by no grant: a pale patch judged by an eye or a fit rule (my
+ring rule FELL); why K differs by tier, NOT PARTED; the 0.0027 left
+of the tiers' gap; the sum's check at the laugh and on rough; the 25
+test files that name donnie-head, NOT READ one by one; last readings
+of pieces 6, 7, 8; and all B7776's end note lists as owed.
+Misses in the papers and not in the mails: the 8 px moves are past
+the asking; F71 is an identity; "the other tier's picture on this
+tier's points" goes by the nearest place, its miss not reckoned; the
+dates of pieces 4 to 8 are from notes and branch tips.
+Misses in no paper until this line: (1) the second mail's words were
+committed at ce33c1983 with three wrong words of mine (four for
+three; seven for eight; "only" where the cheeks-lifted film also
+stands on the placed head) and mended at 5b2f85967 before sending.
+(2) The first mail's gate failed once at 152 words. (3) The first
+mail's "No line of lights.ts parts the tiers" is of the head-skin
+patch, l.1355 to 1530, for Donnie alone; the rest of the file was
+read by rg for three words, not line by line. (4) The mails' times
+are the minutes their words were made. (5) The first reads for the
+table printed two of my own earlier rulings' lines at length. (6) In
+B7788_3_1 trial c1 and d1 are dated "Dec 8 to 9": the tips are Dec 9
+by git's clock (UTC), Dec 8 MT.
