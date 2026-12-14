@@ -23,3 +23,35 @@ b7346, KEY left out, to name the papers below)
     left out), for the disk a scratch tree takes.
  No file under src or config is opened; under tests no file
  is opened, names alone.
+
+ROUND 1 as made, 11:04:58 to 11:05:05 AM MT (a to d made; the
+two papers were printed cut at 110 and 100 and to their lines
+130 and 60, cuts the line did not name; b and c went through
+two lists under /tmp, taken out again)
+ a. b7474.paper.txt (147 lines): one start on cea4e0a2 of
+    three processes, 789 s; tsc 7 s; 9 files 572 s; the least
+    on the available column 5,495 MB; the least on / 8,214 MB.
+    b7346.result.txt (116 lines): one start on 1679c4e3 itself
+    on Dec 12, the trial's own test as a probe, 2 passed of 2,
+    36 s; the tree was the home tree with the commit detached.
+ b. on J: 833 names ending .test.ts under tests; 85 begin
+    table., 98 scene.sal., 77 men., 78 hands.
+ c. 15 names hold one of the four words: 14 test files and one
+    helper (men.reach.helpers.ts).
+ d. node_modules 350 MB; .git 6,590 MB; no /home/user/scratch*
+    or /home/user/trees* is there.
+
+ROUND 2, named at 11:05:40 AM MT
+ a. a search of my own prints, KEY left out: grep -o -E of
+    'tests/(table\.potfree|table\.handsteps|scene\.sal\.
+    handsteps|men\.reach|men\.sipcuts|men\.headdrawn|scene\.
+    sal\.b931-gather)\.test\.ts \([0-9]+ tests?[^)]*\)
+    [0-9]+ ?ms' over /home/user/prints/*.txt, printing the
+    print's name and the match, the last 30: has any of the
+    seven files not yet run on my lines a time in my papers.
+ b. nproc, and free -m's total (the second line's second
+    column).
+ c. /tmp/b7474.sh, whole (my own tool; cut at 200), if it is
+    there; if not, my print b7474.run.txt lines 1 to 40: the
+    shape of the earlier start's commands.
+ No file under src, config or tests is opened.
