@@ -8657,3 +8657,6 @@ O (onmove.ts l.164) PARTS FROM NONE of the eleven by word: the six reckon it not
 WHICH FIRST, were one ever asked: O. Why: the reader, the drawer and the tests' own reckoning go on saying one thing, and what moves is printed where a row can see it; with D they part unseen. O is one line in a file of the table's; it is l.164, not l.161 or l.162. Neither ends the hold: from the tick its way starts the stack is drawn in the air with no hand at it under both.
 FORECAST of 45.273 for (xiv): STOOD by file (11 lines in 6 files; D parts from 6).
 Nothing named, offered or laid. No bar MET.
+
+## 45.276 (10:26:45 AM MT, Dec 14) NOT MET: one line Added (45.276) for (xiii)'s finding by sum; kit/notes/NOTMET.table.md is 125 lines; nothing taken off
+Nothing named, offered or laid. No bar MET.
