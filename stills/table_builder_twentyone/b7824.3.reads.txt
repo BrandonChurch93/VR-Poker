@@ -136,3 +136,16 @@ ROUND 4, for (ii), named before it is made:
     names and line numbers alone, the first 30.
  p. git show 07307998:kit/PROGRESS.md lines 42 to 46, cut at
     240 letters.
+ROUND 4 AS MADE (12:19:36 PM MT): m 24 names; n 62 files hold the
+ words (kit/PROGRESS.md 1,428 lines of them; parts/PARTS
+ .json none); o its cap of 30 lines; p 3 lines of statuses,
+ nothing on owners.
+
+ROUND 5, for (ii), named before it is made:
+ q. git grep -n -i -e owner -e owns 07307998 --
+    kit/00-README.md kit/03-METHOD.md kit/05-ARCHITECTURE.md
+    kit/08-BUILD-ORDER.md: the lines themselves (6 by round
+    4's count), each cut at 420 letters.
+ r. git grep -n -e 'scenes/' 07307998 --
+    kit/05-ARCHITECTURE.md: the first 12 lines, each cut at
+    300 letters.
