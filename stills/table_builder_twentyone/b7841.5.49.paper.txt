@@ -1,0 +1,59 @@
+MY OWN DEFAULT, ENTRY 49: IN EACH OF THE SIX POTS THE
+POT'S ONE TICK K IS THE TICK AFTER THE LAST ROW WHOSE
+mvCut IS "undefined". The table's second builder.
+Written 3:32:14 PM MT, Monday December 14. A paper by
+sum of two papers in hand and one line of my own
+probe; no start; no removal; nothing typed in any
+file of record. The reads and the forecasts were
+pushed first (831ab5b8: b7841.5.49.reads.txt). BESIDE
+EVERY NUMBER: my probe gives a piece no further row
+after 8 still counts; cast by my probe's print; NOT
+CAST by the first table. Headset: UNKNOWN.
+
+FROM PAPERS IN HAND (the top's print, seed 2)
+ a5e607b0 (entry 36): the rows with "undefined" in
+ field 10 are each piece's first rows, ticks after
+ the pot's tick 1 to 4, 1 to 3, 1 to 2, 1 to 3, 1, 1
+ in the pots at 15,661; 22,653; 39,446; 48,545;
+ 52,447; 62,095 (and 1 in the pot at 57,687).
+ cd753c7d (entry 43): K, the one tick on which every
+ piece of the pot is drawn leaving, is 5, 4, 3, 4, 2,
+ 2 in the same six.
+ python3 -c "print(4+1,3+1,2+1,3+1,1+1,1+1)" gave 5 4
+ 3 4 2 2.
+READ: my probe /home/user/probes/zz_potcast.print10.
+ test.ts line 398: field 10 is String(t.data.mvCut),
+ the thing's own data on that tick; field 9 is
+ "alone" when t.data.mvAlone === true, else "-".
+
+WHAT STANDS FROM THIS
+ a. In all six pots K is the last tick with mvCut
+    "undefined" and 1: the pot's pieces are all drawn
+    leaving on the first tick their mvCut is written.
+ b. This strikes the last of entry 35's struck words
+    the other way: the field IS written as the game
+    gives it (String of t.data.mvCut), read now by
+    line; entry 36's correction said NOT KNOWN.
+ c. The pot at 57,687 has the same mark on its first
+    tick and does not go so: its drawn leaves 26 to
+    46 ticks after the pot's tick, on 2 ticks
+    (cd352b9f), on the top, OLD and N alike. The mark
+    alone does not make a pot one of the six.
+ d. With 90ee9145 and f16aac0c: stepsOnMove's comment
+    (the top's onmove.ts 34 to 36) has it that "a
+    move with no steps whose man's action was written
+    late, at a seat with a giver, goes alone". The
+    prints give: mvCut not yet written for 1 to 4
+    ticks, then all pieces drawn leaving at once.
+    That the action is written on tick K is NOT READ
+    (which line writes mvCut, and when).
+
+FORECASTS: none fell (b1, b2, b3 stood).
+
+WHAT THIS PAPER DOES NOT TELL
+ Which line writes mvCut and mvKnown. Why the hand
+ gives no steps in the six and gives them in the pot
+ at 57,687 (handStepsOf not read; the givers are the
+ hands' and not opened). What is seen from a seat.
+ Any bar. FOUND, NOT MENDED; nothing chosen, offered
+ or laid.

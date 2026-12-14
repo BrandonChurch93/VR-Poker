@@ -22,3 +22,8 @@ READS, NAMED BEFORE THEY ARE MADE:
     cd753c7d) is the last such tick and 1.
  b3 field 10 is written from the thing's own data
     (t.data.mvCut), as it stands on that tick.
+
+THE READS MADE 3:31:51 PM MT (of the paper, its lines
+ 14 to 60, fewer than named; of the probe, line 398);
+ written 3:32:14 PM MT. No forecast fell: b1, b2, b3
+ STOOD.
