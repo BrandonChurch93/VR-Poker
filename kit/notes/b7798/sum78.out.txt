@@ -1,0 +1,7 @@
+nights 24 payments 3400 {'ante': 1200, 'bet': 606, 'call': 1221, 'raise': 373}
+pairs 3372 least gap 30
+at exactly 30: 761 {('ante', 'ante'): 761}
+under 30: 0
+31 to 44: 0
+45 to 66: 25
+least gap after each kind: {'ante': 30, 'bet': 61, 'call': 60, 'raise': 62}
