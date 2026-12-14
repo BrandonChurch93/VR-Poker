@@ -218,3 +218,15 @@ ROUND 8, NAMED BEFORE IT IS MADE (my own papers)
     height in one another on their way or at the pile,
     on a tree at or before 07307998, with a count of
     pairs or of ticks; neither gives 416.
+
+ROUND 8 MADE 1:53:56 PM MT. Written 1:54:36 PM MT.
+FALLEN, written before anything further:
+ s6 FELL in one clause: the tree of b7494 is not "at or
+    before 07307998"; it is my scratch 1679c4e3 ("the
+    tree without the change"), one commit over it.
+    Stood: b7494 tells of "pairs of a pile at one
+    height" (116 on four pots without the change, 7
+    with it; "All 12: +6 steps 185 ..., at one height
+    177") and of "steps of +6.000 mm after the end
+    place"; b7474 the 7 pairs at one height on OLD;
+    neither gives 416.

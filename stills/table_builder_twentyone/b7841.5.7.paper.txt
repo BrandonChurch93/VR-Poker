@@ -1,0 +1,96 @@
+B7841 (5), MY OWN LIST, ENTRY 7: THE 416 PAIRS ON THE
+JOINED TOP'S OWN PRINT, "first drawn at its end with one
+already at its end under 6 mm from it": WHAT THEY ARE,
+HOW LONG THEY LAST, WHAT ENDS THEM, AND WHICH EARLIER
+PAPER TOLD IT. The table's second builder. Written
+1:54:36 PM MT, Monday December 14. On paper, by sum on
+my kept print of B7715 (the joined top 07307998, seed 2,
+one night, drawn places). No start; nothing typed in the
+game's files. Reads, tool and forecasts named in pushed
+lines first (b7841.5.7.reads.txt beside this, ae47a538
+to ab7d7a96). Tool b7841p.py.txt, raw b7841p.raw.txt (20
+lines): python3 /tmp/b7841p.py, exit 0. Every number NOT
+CAST by the first table. Headset: UNKNOWN. FOUND, NOT
+MENDED. Nothing chosen, offered or laid.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts with the drawn
+within 1 mm of the world's place; a move after that is
+not seen.
+
+MY MISSES (3), none changes a number mailed
+ 1. Round 1: one search took 416 and 97 as one.
+ 2. Round 2: I searched the wrong one of my two tools.
+ 3. Round 4: a pattern of mine matched nothing, so the
+    lines I meant were not printed; read in round 5.
+
+1. THE RULE OF THE COUNT (b7841j.py lines 86 to 92)
+   a has moved; t is a's END TICK, the tick a is first
+   drawn at its end place flat; b is any other piece of
+   the pot whose end tick is earlier; the two drawn
+   under 63 mm apart flat and under 6 mm less the rim
+   (0.005) apart in height. A stack is 134 by 63 mm and
+   6 mm high (kinds.ts line 39; 6796bb61).
+
+2. WHAT THE 416 ARE (the top's print; OLD 3, N 3, S_N 0
+   by 3b9e85e3)
+   pairs                              416
+   with a row of b on that tick       416
+   heights on that tick               all 416 the SAME
+                                      (under 0.01 mm)
+   flat apart on that tick            345 under 6.5 mm;
+                                      71 from 6.5 to
+                                      under 25 mm
+   column 7 of a, and of b            "path" on all 416
+   By pot: 15,661: 236 | 39,446: 59 | 48,545: 40 |
+   22,653: 37 | 62,095: 19 | 52,447: 17 | 57,687: 8 |
+   0 on 8,548, 28,736, 33,632, 43,848 and 69,812.
+   HOW LONG the pair stays so from that tick on: 5 to 8
+   ticks 17; 9 to 20 ticks 136; 21 ticks or more 263;
+   under 5 ticks 0; to the pot's last tick 0.
+   WHAT ENDS IT: one of the two steps in height and the
+   other does not: b (the one earlier at its end) on
+   243, a on 173. The steps: +6 mm on 403 (b 235, a
+   168); +12 on 8; +18 on 5. On none is it the flat
+   distance.
+   The first by name: in the pot at 15,661 stack.
+   Donnie.10 on its end tick 15,684 is drawn at 755.00
+   mm, and so are stack.Donnie.4 (1.31 mm from it flat,
+   so for 20 ticks), stack.Sal.12 (3.18 mm, 47 ticks),
+   stack.Sal.14 (1.91 mm, 83 ticks), stack.Vince.13
+   (0.58 mm, 83 ticks), stack.Vince.9 (1.65 mm, 35
+   ticks) and stack.You.13 (0.88 mm, 80 ticks).
+
+3. WHAT IT SAYS, by sum
+   On the joined top's print a pot piece comes to its
+   end place flat while still marked on its way, at the
+   SAME height as pieces already there and within 25 mm
+   of them flat (a stack is 63 mm deep), and the two
+   are drawn so for 5 ticks or more, most for 21 or
+   more, until one of them is stepped up by 6 mm. In
+   the WORLD's places the same pot at 15,661 has 10
+   pairs both on their way against 383 in the drawn
+   (0fb284ba).
+   AN EARLIER PAPER TOLD IT BY ANOTHER COUNT: my paper
+   of B7494 (6), on my scratch 1679c4e3 ("the tree
+   without the change"): "pairs of a pile at one
+   height" and "steps of +6.000 mm after the end
+   place"; "All 12: +6 steps 185 ..., at one height
+   177"; and with the change (OLD) 7 and 7 on the four
+   pots it names. So the 416 is not a new thing; it is
+   the same laying counted by a wider rule (any piece
+   earlier at its end, not only the pile's own
+   neighbour) on the top's own print with the later
+   closing. Which part of 416 against 177 is the rule
+   and which the print: UNKNOWN.
+   What the scratch commits change in it: 3 such pairs
+   on OLD and on N (3b9e85e3).
+
+FORECASTS
+ FELL: v3 in its first clause, v4, s6 in one clause.
+ STOOD: s1, s2, s3, s5, v1, v2, v5. NOT TOLD in part: s4.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. How long a tick is on a headset.
+ What a pair drawn so looks like. The turn of the two
+ stacks. Why the top lays them so (no source read
+ here). Any bar.
