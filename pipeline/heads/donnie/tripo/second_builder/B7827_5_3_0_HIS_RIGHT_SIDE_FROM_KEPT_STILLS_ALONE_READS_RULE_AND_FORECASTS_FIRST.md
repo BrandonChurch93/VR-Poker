@@ -74,3 +74,26 @@ F225. In the strips, A's light on his right is under his left's
 (left over right over 1.05) in at least three of the four bands.
 
 No bar MET. Nothing named, offered or laid.
+
+## ADDED 12:42 PM MT, after the first sum was read and before a second
+
+The first sum (b7827.right.py, 13.6 s, exit 0) is read; its paper
+follows. It shows the paint of the least setting is NOT alike both
+sides. So a second sum, named here before it is run (tool
+b7827.right2.py, pushed with this part): the drawn stills of the one
+start (MF, ML, MRL, MR) on the boxes of the pictures as they stood;
+each box's px before tone multiplied, channel by channel, by that
+tier's right paint over left paint under that box; toned again; read
+by the measure of record on burnt px. It is his right's PAINT under
+his LEFT's light: a MODEL. The light on his right is not his left's
+and is NOT READ. Reads: the four drawn stills, their four twins, my
+b7827_right.reads.json, the header's files as before.
+
+MISS: these two forecasts are NOT blind; I have read the first sum's
+paint (part one of the paint alone 1.43 left, 1.17 right on film).
+
+F226. Under his left's light his right's paint reads part one UNDER
+the floor at rest on both tiers (under 1.0731), and part three's
+lightness OVER its ceiling at rest (over 0.9984).
+F227. Part two at rest reads under 0.98 on both tiers. The check at
+factor 1 gives the drawn stills' own reads to 0.002.
