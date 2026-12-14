@@ -1,0 +1,34 @@
+DISK: 1,827 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part, carried on from the deck: a card lying on a card outside the deck (the discards).
+FOUND: by file a discard is laid by what lies under its middle; by sum, weak, the 2nd discard's middle is outside the 1st's card while their outlines cross by 39.3 mm, so two card BOXES lie in one another at one level, once in each round of three.
+PAPER: agent/blender-table-trial-payhold0743 8ae973a65163811546f63aed6894ade2268df13a (45.336; its forecasts in 45.334 at df210c7f and 45.335 at b7aa5fbda504ed3186b480834518fc8185dc10a7, each pushed first). Files: kit/notes/b7798/sum31.py, sum31.out.txt.
+GUARD: none found.
+
+READ on 8f1ae744, src/scenes/table (mine), zero starts:
+- cards.ts l.475 to l.486 discard: the n-th discard goes to part n mod 3 (l.476 to l.478), by a path (l.485).
+- layout.ts l.254 to l.260: three parts: (0.12, -0.225) at 25 degrees, (0.165, -0.24) at -30, (0.145, -0.2) at -17.
+- things.ts l.628 to l.670 pileUnderAt: the pile under a place = the highest top of a flat thing that lies on the table or floor, not held, not on a path, whose outline holds the place asked (l.657, l.668). cards.ts l.258, l.263: a card's end height = ground + that pile + its half. The place asked is the card's own end, its middle.
+THE SUM (one road; each discard taken as landed before the next is laid, NOT READ):
+- part 1's middle is NOT inside part 0's card; part 2's is not inside part 1's; the other four are. The parts' cards cross by 39.3, 53.9, 50.4 mm.
+- 3 discards: levels 1, 1, 2: 1 pair of boxes at one level crossing (the 1st with the 2nd), the whole 0.3 mm.
+- 6: levels 1, 1, 2, 3, 3, 4: 2 pairs. 9: 3 pairs. 15: 5 pairs.
+- drawn at 1.20 mm (45.316): 3 of 3, 15 of 15, 29 of 36, 57 of 105 pairs in one another.
+- the top at level 2, 4, 6, 10 where a squared pile's would be 3, 6, 9, 15.
+This is the cards' like of the pot's and the seat's piles (10:38 to 10:57 AM's mails): a level by the middle, outlines crossing at that level.
+
+FORECASTS: "ground + pile + half, the pile under its middle, step 0.3 mm": STOOD by file. "3 discards: 1 to 3 pairs at one level": STOOD (1). "9: 3 to 12": STOOD (3). "drawn at 9: 15 to 36 of 36": STOOD (29).
+SLIP: sum31.py first held a line that counted nothing printed; taken out, the print made again from the pushed file; the same six lines.
+
+NEXT, named in 45.336 with its forecast: cards.ts l.250 to l.266: whether a card's end height is reckoned at the start of its path or at its landing (five folded cards go at once, 4 counts apart, index.ts l.99).
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:16 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 8ae973a65, 11:16:40 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 8ae973a6, kit/notes/NOTMET.table.md, 141 lines; nothing taken off; Added 45.336.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:17:03 AM MT, Dec 14.
