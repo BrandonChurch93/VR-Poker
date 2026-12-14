@@ -144,3 +144,10 @@ ONE LOOK MORE, NAMED BEFORE IT IS MADE (a count)
      KEY | wc -l)"; done
  FORECAST
  e23 28 and 14.
+
+e22 MADE 4:54:13 PM MT; written 4:54:26 PM MT.
+ FELL, written before anything further: e23 (57 and
+ 29 names, not 28 and 14: my count took every name
+ in the two folders, not pictures alone; how many
+ of them are pictures is NOT READ).
+NO LOOK MORE IS NAMED. The paper follows.
