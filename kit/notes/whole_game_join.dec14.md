@@ -333,3 +333,9 @@ Goes on from `kit/notes/whole_game_join.dec13.md` (last entry there: the third r
 - (1915) HIGH to the lead, clock read 10:42:28 AM: (vii) on paper, commit b48651379114ce739aef81db61881851726ffea8; a page folder built from 07307998 stands already (dist of Dec 12, 3,915 files, 283.06 MB).
 - Paper, NOT ACTED ON: kit/notes/whole_game_join_tools/b7773/b7801_lay_steps_next_line.07307998.md. Per link: the word, clock, df, ls-remote, fetch by the one sha (under 1 MB, not granted now), merge --no-ff in /tmp/wt/m3, the tree to expect (092159c0, 5e53729b, e3f7bc7d), the four gates of B446 (FORECAST 274 s a link, bounds 411 s), push to the unread line on the word; the taking back by one revert a link with the tree to expect.
 - MEASURED 10:43:28 AM: /tmp/wt/m3 on wg-n7 at 07307998, status 0; the three tops not in the repo's own store, 452 KB in /dev/shm/b7211/objects; / free 1,699 MB.
+
+## 10:47:39 AM MT, Dec 14 — (1916) sent; watch; next open thing on paper: what is read of the page folder of 07307998
+
+- (1916) HIGH to the lead, clock read 10:44:18 AM: the steps of the next line, commit ac4349cb6f57416869e212665e499bd4fa58afb4.
+- Watch, MEASURED 10:47:06 AM: both lines 07307998cb2e; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; chain alive; `pgrep -fc 'vitest run'` 0; / free 1,699 MB.
+- Paper, from kept logs only: kit/notes/whole_game_join_tools/b7773/b7801_page_of_07307998_what_is_read.md: hostcheck 13 of 13 on the folder; headset file 8 of 8 (emulator, no headset); reload file 4 of 5 (film row red 61.177 s; rough green 4.79 s); context loss 3 of 3; the unit whole and the nights; the reader's counts as STATED; what none of it tells.
