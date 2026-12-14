@@ -10918,6 +10918,36 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   the laugh 1.0641: the approved pictures carry a blush. Nothing
   chosen.
 - Tally: 816 cells, 185 not held, 5 not judged.
+348. Added 9:35 AM MT Dec 14: B7776 5: one paint for rest and one for the laugh, the
+  cost by file; on paper; the case for it is weaker.
+  Item 348 (B7776 5): ONE PAINT FOR REST AND ONE FOR THE LAUGH,
+  WHAT IT WOULD COST, BY FILE. On paper, no start, no line
+  typed. Reads named first at 4c41f8b67 with the tool
+  b7776_5.bytes.py (output b7776_5_bytes.reads.json); paper B777
+  6_5_1_ONE_PAINT_FOR_REST_AND_ONE_FOR_THE_LAUGH_WHAT_IT_WOULD_C
+  OST_BY_FILE.md at cb4bf388a.
+  MISSES, first: the case for a second paint is WEAKER than my
+  mail on B7772 said: that was reckoned on a box only 0.576 and
+  0.419 repainted skin at the laugh; on boxes that hold the
+  first repaint acts at the laugh nearly as at rest (q 0.785
+  beside 0.765 on film) and the laugh reads nearer the copies
+  than rest does. One read printed head.json whole. No test that
+  pins a head's picture count was FOUND, which proves none. What
+  three's loader does with a slot or a shape's colours is NOT
+  READ.
+  FOUND: the colour picture is bound in the file
+  (donnie_clay_face, baseColorTexture; film jpeg 2048 by 2048,
+  469,482 bytes; rough png 1024 by 1024, 445,752) and by three's
+  loader (prefetch.ts l.67), no line of src by name; the grade
+  follows it in lights.ts's head-skin patch (l.1448, l.1465).
+  Nothing tells the fragment stage of the laugh. A second whole
+  picture: +496,494 bytes (film), +469,175 (rough), and lines in
+  lights.ts NOT TYPED. The least rectangle: 21,573 bytes (film,
+  jpeg 85), 6,015 (rough). A colour per point on a shape: 37,497
+  (film), 20,355 (rough) at 3 bytes, but only 31 and 13 points
+  lie in the blotch box. head.json pins the head files' blobs;
+  the mouth-tone test reads ONE picture. Nothing chosen.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

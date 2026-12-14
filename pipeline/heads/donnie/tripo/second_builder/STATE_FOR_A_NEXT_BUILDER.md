@@ -8576,3 +8576,9 @@ Paper B7776_1 at 22ff66a79; rules 2170a7360; marks and mend
 fcd121823; output b7776_boxes.reads.json. No start; copies only. The
 mail is next; item 5's paper (one paint for rest and one for the
 laugh, by file) follows the mail without waiting.
+
+## B7776 5 answered on paper, 9:35 AM MT Dec 14 (B7776; item 348)
+
+Paper B7776_5_1 at cb4bf388a; reads named 4c41f8b67; output
+b7776_5_bytes.reads.json. No start, no line typed, nothing chosen.
+A second mail with this paper's hash is next; then I stop.
