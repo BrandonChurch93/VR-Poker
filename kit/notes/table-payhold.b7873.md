@@ -893,3 +893,14 @@ layAt may MOVE the place: a thing too wide for the rail asked for beyond the fel
 FOR THE SECOND FORM, by this read: hard point (b) of 45.639 is small. A forecast of B's outline at its end needs B's end place (toX, toZ, stored), its kind (known) and, for a box in the ring between circle and corner, its end turn (toYaw, stored). No new stored number. footprintHolds takes g and reads g.p and g.q: the forecast needs the same sum with a place and a turn given: a second small function or two more arguments.
 WHAT STAYS OPEN: (1) hard point (a), the order of arrival; (2) a thing layAt moves from its "to" (rail, wall): the forecast would be off for it; whether any money goes there: NOT READ; (3) which kinds are discs, which boxes, and whether a stack is flat: NOT READ (kinds.ts).
 NEXT, one read: cards.ts l.340 to l.376 (the step: who calls pathAt each count and when layAt is called).
+
+## 45.641 (3:55:58 PM MT, Dec 14) l.144's rise, step 4: the step read (cards.ts l.354 to l.375); the order of arrival is (the count it ends, its place in the list)
+READ (step 20): cards.ts l.336 to l.380 on 6ce09820. Cited by number; no line quoted.
+NUMBERS: 1 loop over the list in list order (l.355). 3 kinds of way are NOT stepped here: a way home (homeN, l.357 to l.360), a way of letgo.ts (goN) and one in Sal's hand (takeSince) (l.362). The rest, the world's paths, ask pathAt once a count (l.363).
+l.364, l.365: when pathAt says done, layAt lays it at pathAt's place (x, z) and turn. The HEIGHT pathAt gave is not passed: layAt reckons its own (things.ts l.1198). l.367: a way that ends "away" is laid and then set away on the same count: it holds up nothing after.
+l.370 to l.372: not done: where "air", its place and turn set from pathAt.
+done comes on the first count at or after pathEnd (cards.ts l.171, l.215, l.227).
+SO, by file, hard point (a) of 45.639 has a plain rule: thing B is under thing A's end when A arrives if B's way ends on an earlier count, or on the same count with B earlier in the list (B is laid in the same loop before A is asked). A later B on the same count is laid after A and lands on A.
+TWO THINGS THAT FOLLOW: (1) the mend cannot change where or how high anything comes to REST: layAt takes no height from pathAt. It changes heights on the way alone. (2) If a forecast is wrong on a count, the fault shows as a step on the last count, up or down, of the size of the error: the same kind of fault as today, not a new kind.
+OUTSIDE the mend, named: ways home, letgo's ways and ways in Sal's hand are stepped elsewhere; a thing on one of them that is laid under A's end is not in a forecast built on the world's paths alone. Whether that happens to money in a night: NOT READ.
+NEXT: one paper, no read: the second form written out in words, with what it costs and what stays open.

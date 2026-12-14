@@ -17,3 +17,7 @@
 2026-12-14 15:54:48 MST | 17 | about to: read things.ts: rg -n of NOT_THERE_YET =, const footprintHolds, const standsYet, export const layAt; then 22 lines from footprintHolds, 8 from standsYet, 34 from layAt (cut at 240 characters)
 2026-12-14 15:55:08 MST | 18 | about to: draft paper 45.640 (a640.md): footprintHolds, standsYet, layAt by line; then file it with paper2.sh and the log
 2026-12-14 15:55:08 MST | 19 | about to: file paper 45.640 with paper2.sh, the log beside it
+2026-12-14 15:55:11 MST | 20 | about to: read cards.ts l.336 to l.380 (the step of things on a way; cut at 260 characters a line)
+2026-12-14 15:55:58 MST | 21 | about to: draft paper 45.641 (a641.md): the step (cards.ts l.354 to l.375) by line: the order of arrival; then file it with paper2.sh and the log
+2026-12-14 15:55:58 MST | 22 | about to: file paper 45.641 with paper2.sh, the log beside it
+2026-12-14 15:56:05 MST | 23 | about to: step 22's command was cut short by me (bash given the folder alone; exit 126; nothing run, nothing filed). Now: file paper 45.641 with paper2.sh, the log beside it
