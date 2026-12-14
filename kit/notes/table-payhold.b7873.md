@@ -393,3 +393,9 @@ FOUND: at its way's end a thing is laid by layAt, which sets its way false in th
 FORECAST (45.580, 45.584) beside it: "layAt ... unsets data.path in the same call": STOOD (l.1184). "cards.ts calls layAt in the step that runs when pathAt gives done": STOOD by l.365's place in the block read for 45.329 (the block's "if" was not read again now).
 NEXT, named: the roll-up at about 2:55 PM (draft /dev/shm/b7798/mail.next6.txt). Then a default by file to be named in the next paper.
 No start. Nothing typed under src or tests. Nothing named, offered or laid. No bar MET.
+
+## 45.586 (2:49:02 PM MT, Dec 14) my next default named: a mend for l.144's rise ON PAPER, NOT TYPED; the lines that give a way named; no start
+WHY THIS: of the eight one-road lines l.144 and l.146 are the ones whose finding is in what is DRAWN (a stack in its slide rises by one or more whole stack heights on one count where it has no man's move: the player's own push by 45.344), and their mechanism is now by file in every point (45.555, 45.566, 45.570, 45.585). FOUND, NOT MENDED. src/scenes/table is mine to type in only on a grant; none is given. So: a mend's text on paper, as the lid's test is (45.556), for the lead to grant or not.
+READ, named here: cards.ts l.116 to l.160 (45 lines cut to 220): the function that gives a thing its way (pathT0, pathFly, pathSlide, landX, landZ, arc), for what it knows at the start about the pile at the end. FORECAST: it knows the end's place and counts but stores no height for the end; the height is read each count in pathAt (l.202) alone. A mend could then let the slide after a flight climb to the pile's top over the counts left instead of in one count: a change of pathAt l.224 alone, no new stored number. Weak.
+Whatever is found: nothing is typed; no test line is changed; no bar moves.
+No start. Nothing typed under src or tests. Nothing named, offered or laid. No bar MET.
