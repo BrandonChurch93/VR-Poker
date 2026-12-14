@@ -1,0 +1,763 @@
+{
+ "what": "B7809 3 (ix), (x): a third part (the jaw box over a third box of clean skin) on the front copy and on the four placed pictures; both searches again under three parts; by sum; no start, nothing painted",
+ "ranges used, dark px out: part one rest, laugh; part two rest, laugh": [
+  [
+   1.0731,
+   1.1081
+  ],
+  [
+   1.0273,
+   1.0934
+  ],
+  [
+   1.022,
+   1.0896
+  ],
+  [
+   0.9624,
+   1.1951
+  ]
+ ],
+ "the paint's lightness, cheek over jaw": {
+  "film": 0.7979,
+  "rough": 0.7989
+ },
+ "the third box": {
+  "how": "GIVEN BY ARGUMENT after the first and second sums were read (B7809_1_1): not by the rule",
+  "candidates in all, with no bad px, and apart from both boxes": [
+   270,
+   44,
+   6
+  ],
+  "x least, most, y least, most (m, rest position)": [
+   0.03,
+   0.07,
+   -0.142,
+   -0.124
+  ],
+  "the jaw box": [
+   0.03,
+   0.07,
+   -0.118,
+   -0.1
+  ],
+  "the cheek box": [
+   0.05,
+   0.09,
+   -0.056,
+   -0.038
+  ],
+  "px on A: cheek, jaw, third": [
+   356,
+   344,
+   424
+  ],
+  "the three nearest: box, distance to the jaw box's centre (m), its paint's red over green over the face's": [
+   [
+    [
+     0.07,
+     0.11,
+     -0.11,
+     -0.092
+    ],
+    0.0408,
+    0.8383
+   ],
+   [
+    [
+     0.07,
+     0.11,
+     -0.13,
+     -0.112
+    ],
+    0.0418,
+    0.8348
+   ],
+   [
+    [
+     0.074,
+     0.114,
+     -0.11,
+     -0.092
+    ],
+    0.0447,
+    0.8383
+   ]
+  ]
+ },
+ "the copy": {
+  "F3rest": {
+   "sha256, first 8": "0fdc9fa0",
+   "the boxes on the copy (cols, rows): cheek, jaw, third": [
+    [
+     [
+      701,
+      732
+     ],
+     [
+      425,
+      450
+     ]
+    ],
+    [
+     [
+      686,
+      716
+     ],
+     [
+      516,
+      541
+     ]
+    ],
+    [
+     [
+      687,
+      724
+     ],
+     [
+      550,
+      574
+     ]
+    ]
+   ],
+   "as placed: one, two, three lightness, three red over green": [
+    1.0915,
+    1.0541,
+    0.9784,
+    1.0203
+   ],
+   "moved 4 px, 13 readings, least and most: one, two, three lightness, three red over green": [
+    [
+     1.0731,
+     1.1081
+    ],
+    [
+     1.022,
+     1.0896
+    ],
+    [
+     0.9552,
+     0.9984
+    ],
+    [
+     1.0139,
+     1.0249
+    ]
+   ],
+   "CHECK parts one and two against the ranges of record": [
+    [
+     1.0731,
+     1.1081
+    ],
+    [
+     1.022,
+     1.0896
+    ]
+   ],
+   "the drawn means as placed (dark px out): cheek, jaw, third": [
+    [
+     184.4,
+     120.8,
+     109.2
+    ],
+    [
+     164.9,
+     117.9,
+     100.5
+    ],
+    [
+     166.0,
+     121.1,
+     104.5
+    ]
+   ]
+  },
+  "F3laugh": {
+   "sha256, first 8": "0fdc9fa0",
+   "the boxes on the copy (cols, rows): cheek, jaw, third": [
+    [
+     [
+      1907,
+      1935
+     ],
+     [
+      416,
+      440
+     ]
+    ],
+    [
+     [
+      1894,
+      1921
+     ],
+     [
+      504,
+      528
+     ]
+    ],
+    [
+     [
+      1895,
+      1928
+     ],
+     [
+      537,
+      561
+     ]
+    ]
+   ],
+   "as placed: one, two, three lightness, three red over green": [
+    1.0641,
+    1.0795,
+    0.9713,
+    1.0324
+   ],
+   "moved 4 px, 13 readings, least and most: one, two, three lightness, three red over green": [
+    [
+     1.0273,
+     1.0934
+    ],
+    [
+     0.9624,
+     1.1951
+    ],
+    [
+     0.8934,
+     1.0659
+    ],
+    [
+     1.0145,
+     1.0466
+    ]
+   ],
+   "CHECK parts one and two against the ranges of record": [
+    [
+     1.0273,
+     1.0934
+    ],
+    [
+     0.9624,
+     1.1951
+    ]
+   ],
+   "the drawn means as placed (dark px out): cheek, jaw, third": [
+    [
+     186.5,
+     121.8,
+     109.5
+    ],
+    [
+     166.0,
+     115.3,
+     96.8
+    ],
+    [
+     166.9,
+     119.7,
+     101.5
+    ]
+   ]
+  }
+ },
+ "the ranges used: one, two (of record, B7796), three lightness, three red over green (this sum)": {
+  "Rest": [
+   [
+    1.0731,
+    1.1081
+   ],
+   [
+    1.022,
+    1.0896
+   ],
+   [
+    0.9552,
+    0.9984
+   ],
+   [
+    1.0139,
+    1.0249
+   ]
+  ],
+  "Laugh": [
+   [
+    1.0273,
+    1.0934
+   ],
+   [
+    0.9624,
+    1.1951
+   ],
+   [
+    0.8934,
+    1.0659
+   ],
+   [
+    1.0145,
+    1.0466
+   ]
+  ]
+ },
+ "cells": {
+  "filmRest": {
+   "px: cheek, jaw, third": [
+    356,
+    344,
+    424
+   ],
+   "as it stands: one, two, three lightness, three red over green": [
+    1.275,
+    0.8175,
+    0.9746,
+    1.0373
+   ],
+   "CHECK the sum at no change": [
+    1.275,
+    0.8175,
+    0.9746,
+    1.0373
+   ],
+   "as it stands: room to the range's end by part (under 0 is a miss)": [
+    -0.1669,
+    -0.2045,
+    0.0195,
+    -0.0124
+   ]
+  },
+  "filmLaugh": {
+   "px: cheek, jaw, third": [
+    274,
+    467,
+    404
+   ],
+   "as it stands: one, two, three lightness, three red over green": [
+    1.2144,
+    0.8572,
+    0.963,
+    1.0628
+   ],
+   "CHECK the sum at no change": [
+    1.2138,
+    0.8579,
+    0.963,
+    1.0628
+   ],
+   "as it stands: room to the range's end by part (under 0 is a miss)": [
+    -0.121,
+    -0.1052,
+    0.0696,
+    -0.0162
+   ]
+  },
+  "roughLaugh": {
+   "px: cheek, jaw, third": [
+    256,
+    474,
+    371
+   ],
+   "as it stands: one, two, three lightness, three red over green": [
+    1.1978,
+    0.8649,
+    0.9478,
+    1.0802
+   ],
+   "CHECK the sum at no change": [
+    1.1971,
+    0.8657,
+    0.9478,
+    1.0802
+   ],
+   "as it stands: room to the range's end by part (under 0 is a miss)": [
+    -0.1044,
+    -0.0975,
+    0.0544,
+    -0.0336
+   ]
+  },
+  "roughRest": {
+   "px: cheek, jaw, third": [
+    347,
+    344,
+    424
+   ],
+   "as it stands: one, two, three lightness, three red over green": [
+    1.2754,
+    0.8181,
+    0.9749,
+    1.0374
+   ],
+   "CHECK the sum at no change": [
+    1.2754,
+    0.8181,
+    0.9749,
+    1.0374
+   ],
+   "as it stands: room to the range's end by part (under 0 is a miss)": [
+    -0.1673,
+    -0.2039,
+    0.0197,
+    -0.0125
+   ]
+  }
+ },
+ "(x) the 8,910: felt, wrap, cheek red, cheek green-and-blue": {
+  "settings": 8910,
+  "hold under two parts (CHECK)": 3,
+  "hold under three parts (lightness and red over green)": 0,
+  "hold under one, two and three's lightness only": 0,
+  "under three: with room 0.005 or more, 0.010 or more": [
+   0,
+   0
+  ],
+  "under three: least change that holds": null,
+  "under three: the setting of greatest room": {
+   "felt, wrap, cheek red factor, cheek green-and-blue factor": [
+    0.45,
+    0.075,
+    1.25,
+    1.075
+   ],
+   "one, two, three lightness, three red over green by picture": {
+    "filmRest": [
+     1.0974,
+     1.0066,
+     1.013,
+     1.0112
+    ],
+    "filmLaugh": [
+     1.0525,
+     1.0455,
+     0.9879,
+     1.0424
+    ],
+    "roughLaugh": [
+     1.0343,
+     1.0634,
+     0.9658,
+     1.0633
+    ],
+    "roughRest": [
+     1.0983,
+     1.0063,
+     1.0144,
+     1.0108
+    ]
+   },
+   "room under two parts": -0.0157,
+   "room under three": -0.0168,
+   "what binds": [
+    "roughLaugh",
+    "three, red over green"
+   ]
+  },
+  "under one, two and three's lightness only: least change that holds": null,
+  "under one, two and three's lightness only: greatest room": -0.0127,
+  "the settings that hold under two parts: how many, their greatest room under three": [
+   3,
+   -0.0174
+  ],
+  "each setting that holds under two parts": [
+   {
+    "felt, wrap, cheek red factor, cheek green-and-blue factor": [
+     0.48,
+     0.05,
+     1.35,
+     1.087
+    ],
+    "one, two, three lightness, three red over green by picture": {
+     "filmRest": [
+      1.0936,
+      1.0225,
+      1.0132,
+      1.0109
+     ],
+     "filmLaugh": [
+      1.0466,
+      1.0612,
+      0.9867,
+      1.0429
+     ],
+     "roughLaugh": [
+      1.0279,
+      1.0799,
+      0.9634,
+      1.064
+     ],
+     "roughRest": [
+      1.0946,
+      1.0221,
+      1.0145,
+      1.0104
+     ]
+    },
+    "room under two parts": 0.0001,
+    "room under three": -0.0174,
+    "what binds": [
+     "roughLaugh",
+     "three, red over green"
+    ]
+   },
+   {
+    "felt, wrap, cheek red factor, cheek green-and-blue factor": [
+     0.51,
+     0.075,
+     1.35,
+     1.05
+    ],
+    "one, two, three lightness, three red over green by picture": {
+     "filmRest": [
+      1.0951,
+      1.0226,
+      1.0177,
+      1.0078
+     ],
+     "filmLaugh": [
+      1.0465,
+      1.0609,
+      0.9904,
+      1.04
+     ],
+     "roughLaugh": [
+      1.0274,
+      1.08,
+      0.9669,
+      1.0611
+     ],
+     "roughRest": [
+      1.0962,
+      1.0222,
+      1.0191,
+      1.0073
+     ]
+    },
+    "room under two parts": 0.0001,
+    "room under three": -0.0207,
+    "what binds": [
+     "roughRest",
+     "three, lightness"
+    ]
+   },
+   {
+    "felt, wrap, cheek red factor, cheek green-and-blue factor": [
+     0.52,
+     0.05,
+     1.35,
+     1.05
+    ],
+    "one, two, three lightness, three red over green by picture": {
+     "filmRest": [
+      1.0951,
+      1.023,
+      1.0163,
+      1.0086
+     ],
+     "filmLaugh": [
+      1.0468,
+      1.0618,
+      0.9884,
+      1.0412
+     ],
+     "roughLaugh": [
+      1.0275,
+      1.0813,
+      0.9647,
+      1.0626
+     ],
+     "roughRest": [
+      1.0962,
+      1.0226,
+      1.0177,
+      1.0081
+     ]
+    },
+    "room under two parts": 0.0002,
+    "room under three": -0.0193,
+    "what binds": [
+     "roughRest",
+     "three, lightness"
+    ]
+   }
+  ],
+  "the light alone moves part three (the paint of the cheek does not): greatest room of part three's two by felt, at the wrap as it stands": [
+   [
+    0.14,
+    -0.0336
+   ],
+   [
+    0.44,
+    -0.019
+   ],
+   [
+    0.45,
+    -0.0187
+   ],
+   [
+    0.46,
+    -0.0183
+   ],
+   [
+    0.47,
+    -0.0177
+   ],
+   [
+    0.48,
+    -0.0174
+   ],
+   [
+    0.49,
+    -0.017
+   ],
+   [
+    0.5,
+    -0.0177
+   ],
+   [
+    0.51,
+    -0.0185
+   ],
+   [
+    0.52,
+    -0.0193
+   ],
+   [
+    0.53,
+    -0.0201
+   ],
+   [
+    0.54,
+    -0.0208
+   ],
+   [
+    0.55,
+    -0.0216
+   ],
+   [
+    0.56,
+    -0.0223
+   ],
+   [
+    0.57,
+    -0.023
+   ],
+   [
+    0.58,
+    -0.0237
+   ],
+   [
+    0.59,
+    -0.0244
+   ],
+   [
+    0.6,
+    -0.0251
+   ]
+  ]
+ },
+ "(x) the 134,640: cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": {
+  "settings": 134640,
+  "hold under two parts (CHECK)": 428,
+  "hold under three parts (lightness and red over green)": 0,
+  "hold under one, two and three's lightness only": 59,
+  "under three: with room 0.005 or more, 0.010 or more": [
+   0,
+   0
+  ],
+  "under three: least change that holds": null,
+  "under three: the setting of greatest room": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    1.35,
+    1.65,
+    0.9,
+    1.0
+   ],
+   "one, two, three lightness, three red over green by picture": {
+    "filmRest": [
+     1.0856,
+     1.016,
+     0.9628,
+     1.0096
+    ],
+    "filmLaugh": [
+     1.0399,
+     1.052,
+     0.9512,
+     1.036
+    ],
+    "roughLaugh": [
+     1.026,
+     1.0609,
+     0.9359,
+     1.0533
+    ],
+    "roughRest": [
+     1.0858,
+     1.0166,
+     0.9631,
+     1.0096
+    ]
+   },
+   "room under two parts": -0.006,
+   "room under three": -0.0067,
+   "what binds": [
+    "roughLaugh",
+    "three, red over green"
+   ]
+  },
+  "under one, two and three's lightness only: least change that holds": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    1.35,
+    1.65,
+    0.85,
+    1.0
+   ],
+   "one, two, three lightness, three red over green by picture": {
+    "filmRest": [
+     1.1029,
+     1.0228,
+     0.9564,
+     0.9937
+    ],
+    "filmLaugh": [
+     1.0557,
+     1.0591,
+     0.9448,
+     1.0205
+    ],
+    "roughLaugh": [
+     1.0414,
+     1.0682,
+     0.9295,
+     1.0377
+    ],
+    "roughRest": [
+     1.1032,
+     1.0234,
+     0.9567,
+     0.9937
+    ]
+   },
+   "room under two parts": 0.0008,
+   "room under three": -0.0203,
+   "what binds": [
+    "filmRest",
+    "three, red over green"
+   ]
+  },
+  "under one, two and three's lightness only: greatest room": 0.0108,
+  "the settings that hold under two parts: how many, their greatest room under three": [
+   428,
+   -0.0166
+  ],
+  "part three alone on the jaw's grid (15 by 17): pairs it lets stand; with its lightness only": [
+   0,
+   23
+  ],
+  "the darkest jaw part three lets stand (least of the two factors), both; lightness only": [
+   null,
+   0.65
+  ],
+  "part three's room with the jaw as it stands; with both its factors by 0.75": [
+   -0.0336,
+   -0.1107
+  ]
+ }
+}
