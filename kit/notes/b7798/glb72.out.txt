@@ -1,0 +1,32 @@
+table.thing.whiskey-glass primitives 1 materials ['prop.glass.mat']
+  primitive 0 points 632 rings 13
+        0.0 up:    0.0
+        0.0 up:   22.8
+        0.0 up:   28.4
+        2.5 up:   31.6
+       15.5 up:    0.0
+       15.5 up:   18.6
+       15.5 up:   24.6
+       15.5 up:   32.8
+       16.5 up:   28.1
+       46.5 up:   35.6
+       83.0 up:   34.4
+       83.0 up:   39.0
+       85.0 up:   36.7
+table.thing.whiskey-bottle primitives 1 materials ['prop.wbottle.mat']
+  primitive 0 points 703 rings 15
+        0.0 up:   39.7
+        8.0 up:   45.1
+      178.0 up:   45.1
+      196.0 up:   44.2
+      206.0 up:   36.4
+      216.0 up:   19.2
+      224.0 up:   14.7
+      242.0 up:   15.2
+      245.0 up:   14.3
+      253.0 up:   15.6
+      259.0 up:   14.3
+      266.0 up:   15.6
+      271.0 up:   14.3
+      278.0 up:   15.6
+      280.0 up:   11.5
