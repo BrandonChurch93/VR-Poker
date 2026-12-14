@@ -1,0 +1,7 @@
+FORECAST.B7849.102 (men_builder, 01:53 PM MT, Dec 14): B7849 4, Sal's look, by file. Pushed before the reads. No start runs. The roll-up went at 1:52 PM.
+OF .101: S2 FELL (the read of my own lines printed over 25). S1 not judged yet: fanHoldOf (src/scenes/men/holds.ts 109 to 111) makes the fan's hold from the left hold's pose and the man's own offset; its caller on a tick is not read.
+READS on 0743e0b4, names with "head" left out, at most 150 lines, cut at 230:
+(a) git grep -n -E "fanHold|fanCardPose|holds\.L|cards_fan|\bfan\b" -- src/scenes/sal/puppet/draw.ts (40 lines at most); git grep -n -E "fanHold\(|\.fanHold|fanHoldOf\(" -- src (25 lines at most): who asks the fan's hold, and from which pose.
+(b) git grep -c -i -E "look at (his|your|the) cards|\"look\"|action\.look|\.look\b" -- 'tests/scene.sal*.ts' 'tests/men*.ts' 'tests/table*.ts' (50 lines at most, counts by file).
+(c) git grep -n -E "\"look[a-z ]*\": \{|look at" -- src/scenes/sal/puppet/actions.ts (12 lines at most): the look's own name and steps.
+FORECAST: W1. The fan's hold on a tick is asked in draw.ts from the DRAWN left hold after the body's pose is laid for that tick (S1, 6 in 10). W2. Between 6 and 20 test files name the look. 6 in 10. W3. The look is one action of Sal's with its own steps in actions.ts, named "look at cards" or near it. 7 in 10.
