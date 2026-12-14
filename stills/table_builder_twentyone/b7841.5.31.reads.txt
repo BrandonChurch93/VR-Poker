@@ -1,0 +1,28 @@
+MY OWN DEFAULT, ENTRY 31 (set down here; B7901 4 c):
+THE PIECES WHOSE LAST ROW HAS THEM DRAWN AWAY FROM
+THEIR THING (0f7780f4 c left this unparted on my
+scratch trees OLD and N). The table's second builder.
+Written 2:58:49 PM MT, Monday December 14. A paper by
+sum on three prints in hand; no start; no removal;
+nothing typed in any file of record.
+A TOOL, /tmp/b7841af.py (pushed beside this as b7841af.
+ py.txt), parsed, not yet run. THE RULE: for each
+ print the pieces whose last row's drawn place is more
+ than 0.01 mm from its thing's place; for each such
+ piece (at most 12 a print) its pot, its name, the
+ tick of its last row, the last tick of any row of its
+ pot, how far drawn is from thing flat and in height,
+ and that row's seventh field as printed. Run as:
+ python3 /tmp/b7841af.py > /home/user/prints/b7841af.
+ raw.txt; one run; on the screen at most 42 lines.
+ FORECAST
+ Y1 on the top no piece of the 200 is so.
+ Y2 on OLD and N the same pieces are so, from 1 to 8
+    of them, all in the pots at 28,736 and 57,687.
+ Y3 for each such piece the last row is before the
+    last row of its pot.
+ Y4 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's by its later
+rule, OLD's and N's by its earlier); NOT CAST by the
+first table. Headset: UNKNOWN.

@@ -1,0 +1,29 @@
+# My default, entry 31: by sum on three prints in hand (seed 2), no start. THE PIECES WHOSE LAST ROW HAS THEM DRAWN
+# AWAY FROM THEIR THING: for each print the count of pieces whose last row's drawn place is more than 0.01 mm from
+# its thing's place; and for each such piece (at most 12 printed a print) its pot, its name, the tick of its last
+# row, the last tick of any row of its pot, how far the drawn place is from the thing's flat and in height, and the
+# seventh field of that row as printed (path or rest). Print only.
+import math
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    pots={}; pot=None; end={}
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{})[c[1]]=(int(c[0]),d,w,c[6]); end[pot]=max(end.get(pot,0),int(c[0]))
+    out=[]; n=0
+    for pot in sorted(pots):
+        for i in sorted(pots[pot]):
+            t,d,w,s=pots[pot][i]; n+=1
+            if math.dist(d,w)>0.01: out.append((pot,i,t,end[pot],math.hypot(d[0]-w[0],d[2]-w[2]),d[1]-w[1],s))
+    print('=== '+LABEL)
+    print('pieces: %d; with the last row drawn more than 0.01 mm from its thing: %d, in %d pot(s)'%(n,len(out),len(set(o[0] for o in out))))
+    for o in out[:12]: print('  pot at %d, %s: last row at tick %d (the pot\'s last row at %d); drawn %.2f mm flat and %+.2f mm in height from its thing; seventh field "%s"'%(o[0],o[1],o[2],o[3],o[4],o[5],o[6][:24]))
