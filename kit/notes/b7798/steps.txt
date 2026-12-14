@@ -1,0 +1,10 @@
+2026-12-14 15:52:33 MST | 1 | about to: find where I stand (pwd, git branch, tip, status; no file of the table read yet)
+2026-12-14 15:52:49 MST | 2 | about to: read my last mail as sent, /dev/shm/b7798/mail.0351.txt (whole)
+2026-12-14 15:52:57 MST | 3 | about to: read my last three papers as filed, /dev/shm/b7798/a634.md a635.md a636.md (whole), and find paper2.sh
+2026-12-14 15:53:05 MST | 4 | about to: read /dev/shm/b7798/paper2.sh (whole) and /home/user/wt/paper2.sh if it stands; git log -3 --stat of the papers' branch; git status of /home/user/wt and /home/user/wt2 (reads alone)
+2026-12-14 15:53:12 MST | 5 | about to: git log -3 --stat of scratch/payhold0743 in /home/user/wt; git ls-remote of the host's branch (reads alone) to say whether cfe901a6 is mine
+2026-12-14 15:53:21 MST | 6 | about to: read my papers /dev/shm/b7798/a631.md a632.md a633.md (whole): what l.144's rise is and the two forms of the mend
+2026-12-14 15:53:28 MST | 7 | about to: read kit/notes/NOTMET.table.md l.140 to l.150 in /home/user/wt (11 lines, cut at 700 characters): l.144's own words
+2026-12-14 15:53:36 MST | 8 | about to: step 7 found no such file in the worktree (my miss: wrong place). Now: git ls-tree of scratch/payhold0743 for NOTMET (names alone), then l.140 to l.150 of that file from the branch (11 lines, cut at 700 characters)
+2026-12-14 15:53:52 MST | 9 | about to: draft paper 45.637 (/dev/shm/b7798/a637.md): B7935 taken; cfe901a6 is mine; the log started; l.144's words read; then file it with paper2.sh, the log beside it
+2026-12-14 15:53:52 MST | 10 | about to: file paper 45.637 with /dev/shm/b7798/paper2.sh (a commit of papers alone on scratch/payhold0743, pushed to the host's branch)

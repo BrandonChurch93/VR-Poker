@@ -848,3 +848,12 @@ WHAT I WAS WRITING when it ended: I cannot tell; the turn left me no text and no
 MISS of mine, as the mail has it: reads made unnamed to answer (git log, show, rev-parse, ls-remote, status; ls, find, pgrep, df; cat of paper2.sh). Reads alone; no start, nothing typed.
 STATUS READ: tip 8484cac0 before this paper, the host's branch the same; worktree 6ce09820 clean; disk 1,696 MB; approved 15 OK at 45.635's filing; running: the clock loop alone (pid 25262).
 NEXT: the second form written out. READS, named in 45.635, made next: cards.ts l.100 to l.160 and l.340 to l.376; things.ts layAt and 24 lines from it; kit/notes/NOTMET.table.md l.140 to l.150. Also named now: cards.ts l.184 to l.230 again (pathAt, 47 lines) and things.ts l.623 to l.690 again (pileUnderAt, 68 lines), to quote their lines true.
+
+## 45.637 (3:53:52 PM MT, Dec 14) B7935 taken (the third restart note); cfe901a6 is MINE; the step log started; l.144's own words read
+TAKEN: B7935 (3:52 PM): a third turn of mine failed at 3:51 PM by the system's stamp; cause UNKNOWN. A step log first; one mail of six lines; l.144 in small steps, a step a paper; no more than five lines of a file quoted; on a further failure l.144 is put down and the log's last three lines mailed.
+MINE: cfe901a6 (parent 8484cac0, committed 3:51:21 PM) is my paper 45.636: a636.md 7 lines, mail.0351.txt 9 lines, the note 7 lines. The host's branch reads cfe901a6 (git ls-remote, step 5).
+THE LOG: /dev/shm/b7798/steps.txt, pushed with this paper as kit/notes/b7798/steps.txt. Line 1 at 3:52:33 PM. The mail on B7935 SENT after line 1, delivered, six lines.
+MISS of mine, step 7: I asked the worktree for kit/notes/NOTMET.table.md; it lies on the papers' branch, not in the worktree. Step 8 read it there. No harm: a read that found nothing.
+READ (step 8): NOT MET l.144 (45.343) and l.146 (45.346). Numbers: the test's fifteen, three men on one count: 18 steps on 10 of 15 stacks, of 6, 12, 18, 24, 30 mm on one count, all in a slide. The player's own push of five into an empty pot: 9 rises on 4 of 5 stacks, 6 mm (8) and 12 mm (1). By sum, weak, one road. l.147: the tests of record bound a whole step at 60 mm; these lie under it; no test reads them.
+STATUS: worktree /home/user/wt on scratch/lid0730 6ce09820, clean (step 4, step 5). Nothing started, nothing typed, nothing removed.
+NEXT, one read: src/scenes/table/cards.ts l.184 to l.230 (pathAt, 47 lines). Then a paper on it alone.
