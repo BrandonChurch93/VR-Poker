@@ -2525,3 +2525,20 @@ Your read fails on rough rest: 1.1615, over 1.16.
 blush.
 Guard: I hold F3 (front) and P3 (side); B7772's F3 perhaps no slip.
 Nothing chosen. No bar MET. By pgrep nothing runs. Item 5 follows.
+
+## Second mail on B7776 (item 5), words committed before sending, 9:35 AM MT Dec 14
+(149 words by wc -w)
+
+B7776 item 5, 9:35 AM MT; root free 2008 MB. No start. No line typed.
+MISSES: my B7772 mail overstated the need for a second paint. It was
+reckoned on a box 0.576 and 0.419 repainted at the laugh. On boxes that
+hold, the repaint acts at the laugh nearly as at rest, and the laugh reads
+nearer the copies than rest does.
+Paper cb4bf388a; item 3c142b097.
+BY FILE: the colour picture is bound in the head file and by three's
+loader, by no line of src; nothing tells the fragment stage of the laugh.
+BYTES: a second picture +496,494 (film), +469,175 (rough); its repainted
+rectangle 21,573 and 6,015 (jpeg 85); a colour per point 37,497 and 20,355,
+but only 31 and 13 points lie in the blotch box.
+The lines NOT TYPED lie in lights.ts.
+Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
