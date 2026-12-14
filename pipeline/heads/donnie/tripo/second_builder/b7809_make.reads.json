@@ -1,0 +1,309 @@
+{
+ "what": "B7816 2 (i): the least setting of B7809 (x) painted on scratch copies of the two heads (cheek patch red by 1.35, green and blue by 1.65; jaw patch red by 0.85); NOT placed; no start, no test run",
+ "tiers": {
+  "film": {
+   "the file": [
+    "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+    "db9ba1f1",
+    7731296
+   ],
+   "the paint": [
+    "donnie_clay_face-colour.film",
+    "JPEG",
+    469482,
+    "b0983c35",
+    [
+     2048,
+     2048
+    ]
+   ],
+   "K (the face's median red over green, linear)": 2.7026,
+   "soft edge, texels": 8.0,
+   "THE JAW PATCH": {
+    "triangles tried, skipped": [
+     625,
+     0
+    ],
+    "its own texels (in the jaw box on his skull)": 19079,
+    "their bounds in the paint's picture: cols, rows (least, most)": [
+     [
+      1013,
+      1221
+     ],
+     [
+      376,
+      497
+     ]
+    ],
+    "texels with a weight over 0 (with the soft edge)": 35905,
+    "their bounds: cols, rows": [
+     [
+      987,
+      1246
+     ],
+     [
+      350,
+      521
+     ]
+    ],
+    "on his skull: rest x, y (m)": [
+     0.03,
+     0.07,
+     -0.118,
+     -0.1
+    ],
+    "side": "his left only",
+    "mean weight on its own texels": 0.9601,
+    "its own texels that are also the cheek patch's (weight over 0)": 0
+   },
+   "THE CHEEK PATCH (b7764's mask)": {
+    "the blotch's texels, both sides": 166108,
+    "their bounds: cols, rows": [
+     [
+      448,
+      1407
+     ],
+     [
+      500,
+      963
+     ]
+    ],
+    "texels with a weight over 0": 243483,
+    "the cheek box's texels on his skull, and the mean weight on them": [
+     23630,
+     1.0
+    ]
+   },
+   "THE UNDER BOX (not painted)": {
+    "its texels": 19585,
+    "of them with a jaw weight over 0, and the mean jaw weight": [
+     129,
+     0.0001
+    ],
+    "with a cheek weight over 0": 0
+   },
+   "CLIPPED (a channel over 1.0 before the clip)": {
+    "share of the blotch's texels; by channel": [
+     0.0204,
+     [
+      0.0204,
+      0.0,
+      0.0
+     ]
+    ],
+    "share of the jaw box's texels": 0.0,
+    "share of all texels with a weight over 0": 0.0126,
+    "the blotch's greatest new value by channel": [
+     1.0564,
+     0.4257,
+     0.4124
+    ]
+   },
+   "AS DECODED BACK, new over old by channel (means): the cheek box's texels (the sum: 1.35, 1.65, 1.65)": [
+    1.3511,
+    1.6503,
+    1.6551
+   ],
+   "the jaw box's texels (the sum: 0.85, 1, 1)": [
+    0.8578,
+    0.9983,
+    1.0093
+   ],
+   "the under box's texels (the sum: 1, 1, 1)": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the blotch's texels": [
+    1.3446,
+    1.6426,
+    1.6417
+   ],
+   "texels with weight 0 moved by the writing again: count, greatest 8 bit step, mean step": [
+    4351,
+    12,
+    0.0017
+   ],
+   "the scratch head": {
+    "file": "/dev/shm/s1/b7809/donnie-head.film.scratch.glb",
+    "bytes": 8231364,
+    "sha": "7e75aed7",
+    "the paint's bytes": [
+     500066,
+     "bb8b4e98"
+    ],
+    "accessors the same as the file's": [
+     117,
+     117
+    ],
+    "accessors that differ": [],
+    "other pictures' bytes the same": [
+     true,
+     true,
+     true
+    ],
+    "the paint read back decodes": [
+     2048,
+     2048,
+     3
+    ]
+   },
+   "teeth points on a repainted texel (of)": [
+    0,
+    1608
+   ]
+  },
+  "rough": {
+   "the file": [
+    "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+    "6d6ee6fb",
+    3489212
+   ],
+   "the paint": [
+    "donnie_clay_face-colour.rough",
+    "PNG",
+    445752,
+    "383c5e5e",
+    [
+     1024,
+     1024
+    ]
+   ],
+   "K (the face's median red over green, linear)": 2.8423,
+   "soft edge, texels": 4.0,
+   "THE JAW PATCH": {
+    "triangles tried, skipped": [
+     294,
+     0
+    ],
+    "its own texels (in the jaw box on his skull)": 3270,
+    "their bounds in the paint's picture: cols, rows (least, most)": [
+     [
+      517,
+      626
+     ],
+     [
+      125,
+      164
+     ]
+    ],
+    "texels with a weight over 0 (with the soft edge)": 7259,
+    "their bounds: cols, rows": [
+     [
+      505,
+      638
+     ],
+     [
+      112,
+      176
+     ]
+    ],
+    "on his skull: rest x, y (m)": [
+     0.03,
+     0.07,
+     -0.118,
+     -0.1
+    ],
+    "side": "his left only",
+    "mean weight on its own texels": 0.9716,
+    "its own texels that are also the cheek patch's (weight over 0)": 0
+   },
+   "THE CHEEK PATCH (b7764's mask)": {
+    "the blotch's texels, both sides": 19859,
+    "their bounds: cols, rows": [
+     [
+      241,
+      714
+     ],
+     [
+      167,
+      318
+     ]
+    ],
+    "texels with a weight over 0": 33571,
+    "the cheek box's texels on his skull, and the mean weight on them": [
+     4223,
+     1.0
+    ]
+   },
+   "THE UNDER BOX (not painted)": {
+    "its texels": 3526,
+    "of them with a jaw weight over 0, and the mean jaw weight": [
+     438,
+     0.0061
+    ],
+    "with a cheek weight over 0": 0
+   },
+   "CLIPPED (a channel over 1.0 before the clip)": {
+    "share of the blotch's texels; by channel": [
+     0.002,
+     [
+      0.002,
+      0.0,
+      0.0
+     ]
+    ],
+    "share of the jaw box's texels": 0.0,
+    "share of all texels with a weight over 0": 0.001,
+    "the blotch's greatest new value by channel": [
+     1.0127,
+     0.387,
+     0.3725
+    ]
+   },
+   "AS DECODED BACK, new over old by channel (means): the cheek box's texels (the sum: 1.35, 1.65, 1.65)": [
+    1.3499,
+    1.6496,
+    1.6493
+   ],
+   "the jaw box's texels (the sum: 0.85, 1, 1)": [
+    0.8555,
+    1.0,
+    1.0
+   ],
+   "the under box's texels (the sum: 1, 1, 1)": [
+    0.9992,
+    1.0,
+    1.0
+   ],
+   "the blotch's texels": [
+    1.3451,
+    1.6389,
+    1.6396
+   ],
+   "texels with weight 0 moved by the writing again: count, greatest 8 bit step, mean step": [
+    0,
+    0,
+    0.0
+   ],
+   "the scratch head": {
+    "file": "/dev/shm/s1/b7809/donnie-head.rough.scratch.glb",
+    "bytes": 3964904,
+    "sha": "be5fdd6f",
+    "the paint's bytes": [
+     475686,
+     "dfa7e129"
+    ],
+    "accessors the same as the file's": [
+     105,
+     105
+    ],
+    "accessors that differ": [],
+    "other pictures' bytes the same": [
+     true,
+     true
+    ],
+    "the paint read back decodes": [
+     1024,
+     1024,
+     3
+    ]
+   },
+   "teeth points on a repainted texel (of)": [
+    0,
+    308
+   ]
+  }
+ },
+ "seconds": 3.7
+}
