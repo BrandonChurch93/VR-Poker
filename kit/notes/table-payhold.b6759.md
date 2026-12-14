@@ -8526,3 +8526,13 @@ Nothing named, offered or laid. No bar MET.
 ## 45.259 (9:46:30 AM MT, Dec 14) THE MAIL OF 9:46:08 AM AS SENT (kit/notes/b7782/mail.0946.txt, under 4,000 characters). B7782 4 and 5 both mailed
 Nothing more is asked. No start, no build, no fetch, no line typed, no eighteenth tree. The beat is kept by hand on this branch while my turn lasts; it lapses when the turn ends, and I say so.
 Nothing named, offered or laid. No bar MET.
+
+## 45.260 (9:59:48 AM MT, Dec 14) B7790 RECEIVED (the lead's, 9:58 AM). No start, no line typed. Reads named and forecasts, before any read or sum
+STOOD: from the mail of 9:46:08 AM to now no paper commit was made by me (my turn had ended; no loop). Said as it is.
+READS NAMED NOW, reading only, src/scenes/table alone (no file of src/hands, src/shop, the men's or a head's): kinds.ts whole; things.ts by grep of "radiusOf|standsYet|heldBy = null|throw|rankLift|ranking" and the lines found with 30 about each, l.640 to l.670, l.1175 to l.1200, l.1486 to l.1515, l.2402 to l.2440; landing.ts l.318 to l.360, l.940 to l.972; letgo.ts l.140 to l.200 and by grep "KINDS_LET_GO|heldBy"; money.ts on 8f1ae744 l.95 to l.215 and l.284 to l.296; cards.ts by grep "startPath|delayTicks|list.push"; onmove.ts l.150 to l.170 (read only); handsteps.ts by grep "aloneSteps|placeOnMove|cutAt"; every file of src/scenes/table by grep "heldBy|list.push\(|aloneSteps|placeOnMove"; tests/ by grep, FILE NAMES ONLY, of "cigar_box|SIDE_TABLE|standingOf|letGo|pushApart|footprintOf|arcOver". My own papers under kit/notes. Sums: sum17 under /dev/shm/b7790 (python, no engine), off sum16.
+FORECASTS, before the reads:
+ (i) the diff NOT TYPED comes to 12 to 18 lines in, 2 to 4 out, four files. A thing let go over the lid: its home way begins over the lid and is lifted over 195.5 mm. A thing that falls on the 46 mm strip: pushed off the lid's solid; with a radius over 4 mm it has no room left on the top and goes over the side table's far edge. A thing sent home from the side table: lifted only where its way crosses the lid.
+ (ii) 8 to 14 kinds can fall there; every one from the player's hand; no throw by a man reaches it.
+ (iii) a holder that is no stack of the pot: A CASE FOUND, levels +1, pairs 0 to 1 or more. A stack that stands yet: A CASE FOUND. The ranking card's lift: NO CASE FOUND that changes a pair of stacks.
+ (v) the list's order is the order the stacks were MADE, not the order sent; inside one man's push the two agree; the assumption does not hold whole.
+Nothing named, offered or laid. No bar MET.
