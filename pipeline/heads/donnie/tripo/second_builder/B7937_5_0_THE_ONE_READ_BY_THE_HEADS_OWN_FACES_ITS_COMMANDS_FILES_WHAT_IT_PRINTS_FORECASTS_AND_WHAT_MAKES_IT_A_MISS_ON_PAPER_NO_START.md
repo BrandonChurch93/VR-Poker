@@ -235,4 +235,45 @@ tool b7937.read.py, the json b7937_read.reads.json, and
 Z=/dev/shm/s1/b7937/ZRL.ZRL.rough.night.later.s3.t3671.png
 BOXES=cheek:g,jaw:b,under:r CELL=roughLaugh).
 
+## [4:13 PM MT: the trial's results, two misses of mine it found, the mend]
+
+The trial ran at 4:11 PM (NOT A READING; its json says so).
+F398 STOOD but for one figure, and that by my own misquote:
+cheek 255 px and jaw 383 px, each one piece, each covering my
+laid box 1.0 with middles 0.0 px apart; the ratio inside 0.5;
+B0 0.0 in 100 of 2,070,760 px; drawn M's part one 1.0687 and
+part two 1.0716; the twin's 1.2122 and 0.8872: (e0)'s own
+figures as carried (b7920_e0.reads.json, filmRest to
+roughLaugh: [1.0687, 1.0716], moved 2 px [1.0867, 1.05]).
+MISS 1 (mine, in F398): I typed "part two 1.0867". 1.0867 is
+part ONE with the cheek moved 2 px; part two as carried is
+1.0716. The mails of 3:30 PM and after gave the spreads as
+they are in the json (part one 1.07 to 1.09; part two 1.07 to
+1.05 on rough); no mailed number changes.
+MISS 2 (mine, in the tool and in (b) B5 and (c) C6): the
+made-up under came back "BURNT (C6)", 80.6 in 100 of 1,974
+px, though its 383 px are all unburnt. By file: a channel at
+the top of the scale reads BELOW NOTHING before tone (-0.05
+to -2.35), so my "every px under 0.75, burnt or not" took in
+1,591 burnt px from all over the frame (x 245 to 724, y 129
+to 856). And as (b) is written a box's px are unburnt by
+their own rule, so C6 could never fire on them. A burnt px's
+ratio cannot be read at all.
+THE MEND, written before any still of Z exists: for B5 and C6
+a box's px are the px INSIDE ITS OUTLINE: its largest piece
+closed over gaps of 6 px (7 by 7), burnt or not. C6 stays at
+over 5 in 100 of those. Beside it, unruled, the tool prints
+the burnt px within 3 px of the picked. What the mend leaves
+open: a box cut at its EDGE by a burnt field shows only as px
+short (C3), not as burnt.
+Other things the trial showed: the cheek's carried box at
+rough's laugh is 255 px (256 with one px at the top on M), so
+C3's least of 180 for the cheek is 0.71 of it, not half; the
+least stays as written. Part three on the made-up under read
+0.9646 (twin) and 0.9551 (M): made up, NOT a reading.
+F399. The trial again, mended (its own json,
+      /dev/shm/s1/b7937_read.trial2.json): every figure above
+      the same; all three boxes "clean"; inside the outlines
+      at the top: 0 on the twin; on M under 0.5 in 100.
+
 No bar MET. Nothing named, offered or laid.

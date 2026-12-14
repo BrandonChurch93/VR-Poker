@@ -63,13 +63,18 @@ else:
     Sz = rd(arg["Z"]); pz = backl(lin(Sz))
 BXm = {}; res = {}; allp = np.zeros(unb.shape, bool)
 for nm_, c_ in specs:
-    ci_ = "rgb".index(c_); ratio = pz[:, :, ci_] / np.maximum(pt[:, :, ci_], 1e-9); every = okp & (ratio < 0.75); pk = every & unb; o = {"channel": c_}
+    ci_ = "rgb".index(c_); ratio = pz[:, :, ci_] / np.maximum(pt[:, :, ci_], 1e-9); pk = okp & (ratio < 0.75) & unb; o = {"channel": c_}
     n_, lab, st, cen = cv2.connectedComponentsWithStats(pk.astype(np.uint8), connectivity=8); big = (lab == (1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])))) if n_ > 1 else np.zeros(unb.shape, bool)
     o["px picked (unburnt); px in the largest piece; pieces; the largest in 100 of picked"] = [int(pk.sum()), int(big.sum()), int(n_ - 1), round(100.0 * big.sum() / max(pk.sum(), 1), 2)]
     near_ = cv2.dilate(pk.astype(np.uint8), np.ones((7, 7), np.uint8)) > 0; o["px of soft edge (0.75 to 0.90) within 3 px of the picked"] = int((okp & unb & near_ & (ratio >= 0.75) & (ratio < 0.90)).sum())
     din_ = cv2.distanceTransform(big.astype(np.uint8), cv2.DIST_L2, 3); o["the ratio 3 px in or deeper: px; median; 10th and 90th of 100"] = [int((din_ >= 3).sum())] + (r4([np.median(ratio[din_ >= 3]), np.percentile(ratio[din_ >= 3], 10), np.percentile(ratio[din_ >= 3], 90)]) if (din_ >= 3).any() else [])
     dfar = cv2.distanceTransform((~big).astype(np.uint8), cv2.DIST_L2, 3); o["ELSEWHERE: picked px over 40 px from the largest piece: px; in 100 of picked"] = [int((pk & (dfar > 40)).sum()), round(100.0 * (pk & (dfar > 40)).sum() / max(pk.sum(), 1), 2)]
-    o["BURNT: of every px under 0.75 (burnt or not): px; in 100 at the top on the twin; on drawn M"] = [int(every.sum())] + r4([100.0 * (St[every].max(1) >= 254.5).mean() if every.any() else 0, 100.0 * (Sd[every].max(1) >= 254.5).mean() if every.any() else 0])
+    # MENDED after the trial (4:11 PM): a channel at the top reads BELOW NOTHING before tone (backl gives -0.05 to -2.35), so "every px under 0.75" took in
+    # 1,591 burnt px all over the frame. A burnt px's ratio cannot be read at all. The box's px for B5 and C6 are now the px INSIDE ITS OUTLINE: the largest
+    # piece closed over gaps of 6 px (7 by 7), burnt or not. Beside it, unruled: the px within 3 px of the picked that are at the top.
+    every = cv2.morphologyEx(big.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8)) > 0
+    o["BURNT: px inside the box's outline (the largest piece closed over 6 px, burnt or not); in 100 of them at the top on the twin; on drawn M"] = [int(every.sum())] + r4([100.0 * (St[every].max(1) >= 254.5).mean() if every.any() else 0, 100.0 * (Sd[every].max(1) >= 254.5).mean() if every.any() else 0])
+    o["beside, unruled: px within 3 px of the picked; of them at the top on the twin; on drawn M"] = [int(near_.sum()), int((near_ & (St.max(2) >= 254.5)).sum()), int((near_ & (Sd.max(2) >= 254.5)).sum())]
     if big.any(): o["the largest piece's middle x, y; its bounds x0, x1, y0, y1"] = [r4(mid_(big)), [int(v) for v in (np.nonzero(big)[1].min(), np.nonzero(big)[1].max(), np.nonzero(big)[0].min(), np.nonzero(big)[0].max())]]
     if nm_ in MINE and big.any() and MINE[nm_].any():
         mm_ = MINE[nm_] & unb & okp; o["B2 against my laid box (" + ("as carried" if nm_ == "cheek" else "by (e0) from film's rest box") + "): its px; px in both over px in either; the middles apart, px"] = [int(mm_.sum())] + r4([(big & mm_).sum() / max((big | mm_).sum(), 1), float(np.hypot(*(mid_(big) - mid_(mm_))))])
