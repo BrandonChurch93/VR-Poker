@@ -20165,3 +20165,32 @@ numbers, if his front cheek is my box: his fill spot alone to
 line of python on carried numbers, not my sum, not proposed).
 F176 stood; F177 (A) fell in part, (B) stood. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7820 3 (iii), the next FOUND, NOT MENDED: a wrong charge of mine, and when the lateness arose, written 11:52 AM MT Dec 14: item 370
+Item 370 (B7820 3 (iii), the next FOUND, NOT MENDED): MY
+CHARGE AGAINST B7816_2 WAS WRONG AND ITS LINE STANDS; THE
+STILL WAS SLOW FROM ITS FIRST SECONDS, BEFORE THE WORK I DID
+BESIDE IT. No start, no run; two kept watch logs. Rule and
+forecast B7820_2_2_0 at a5a8d62d5; paper B7820_2_2_1_MY_CHARGE
+_AGAINST_B7816_2_WAS_WRONG_ITS_LINE_STANDS_THE_STILL_WAS_SLOW_
+FROM_ITS_FIRST_SECONDS_BEFORE_MY_WORK_BESIDE_IT.md at
+6bdcea8cf.
+MISSES, first: a wrong charge of mine, the second today
+against a paper of my own: B7820_2_1, item 368 and my mail of
+11:48 AM called B7816_2's line (about 25 s late before any
+work of mine but the polls) too wide; it is not, it speaks of
+the second browser process's memory and the watch log bears it
+out; bracketed in place in three files; the mail stands as
+sent and is wrong in that sentence; I had opened the section
+and still misread it.
+FOUND: the second browser process went from 239 MB (15 s) to
+1,127 MB (25 s) in the kept start, 10 s; from 240 MB (14 s) to
+1,123 MB (49 s) in the spent one, 35 s; the first browser
+process climbed alike in both. So the still was slow by 21 s
+at the latest (537 MB against 908). The paper, commit, push
+and tool I made beside it came at about 60 s and after: they
+did not begin the slowness. Before 21 s there were of mine
+only the line's form (the sandbox's word at 8 s) and polls of
+the log. Which of those or the machine did it is NOT KNOWN.
+F183 stood. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

@@ -9404,3 +9404,7 @@ Paper B7820_2_1 at 25a999630 (forecasts 5a9a707da). ML alone: ready 13.8 s, step
 ## B7820 3 (ii) answered on paper (the cheek box's light to 0.938 for no px burnt; the sixth not brought in), 11:49 AM MT Dec 14 (B7820; item 369)
 
 Paper B7820_3 at 16ed115e0 (forecasts 269f4f9b9, tool 21d220e53, sum b7820_rule.reads.json). Factor 0.938 for all four (film rest alone 0.971; at 254 or over 0.9169). Of 30,375 settings: as it stands 742 hold the three, none all four, least miss of the half 0.0056; the cheek alone darker by 0.938: 98, none, 0.0121; all three boxes alike: 797, none, 0.0066. My sum cannot part the lights. F176 stood; F177 (A) fell in part, (B) stood. Next forecast F183; next item 370.
+
+## B7820 3 (iii), the next FOUND, NOT MENDED answered (a wrong charge of mine against B7816_2 bracketed; the still slow from its first seconds), 11:52 AM MT Dec 14 (B7820; item 370)
+
+Paper B7820_2_2_1 at 6bdcea8cf (rule and forecast a5a8d62d5). B7820_2_1's miss 2, item 368 and the mail of 11:48 AM wrongly called B7816_2's line too wide; bracketed in place (the mail stands as sent). The second browser process climbed to 1,127 MB in 10 s in the kept start and to 1,123 MB in 35 s in the spent one; the first process alike in both: the still was slow by 21 s, before the paper, commit and tool beside it (60 s and after). F183 stood. Next forecast F184; next item 371.
