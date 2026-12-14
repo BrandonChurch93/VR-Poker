@@ -1,0 +1,60 @@
+# My default, entry 59: by sum on prints in hand, no start. TWO THINGS.
+# (1) On the seed 1987 prints of the top (b7705) and OLD (b7611): tool av's pair rule (the two DRAWN places under
+# 63 mm apart on the ground and under 5.995 mm apart in height; a piece's place on a tick is its last row at or
+# before it). For each tree: the longest run of ticks one after another on which one pair is so (its pot, the two
+# pieces, the first and the last tick); the tick with the most pairs (its pot, the count); and by pot the longest
+# run and the most on a tick, for the three pots with the longest runs.
+# (2) On the seed 2 print of the top (b7715) and the seed 1987 print of the top: by pot the pieces and the rows
+# whose field 7 is "rest", and whether the rows at rest are 8 times the pieces (entry 58's count, here by a tool).
+# Print only.
+import math, bisect
+P='/home/user/prints/'
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+def load(F):
+    pots={}; rest={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,w))
+        if c[6]=='rest': rest[pot]=rest.get(pot,0)+1
+    return pots,rest
+for LABEL,F in (('TOP 07307998 seed 1987 (B7705)',P+'b7705.potcast.07307998.s1987.ticks.txt'),('OLD cea4e0a2 seed 1987 (B7611)',P+'b7611.potcast.cea4e0a2.s1987.ticks.txt')):
+    pots,_=load(F); best=None; most=None; bypot=[]
+    for pot in sorted(pots):
+        ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+        a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks); run={}; pb=None; pm=None
+        for t in range(a,b+1):
+            pl=[]
+            for k,i in enumerate(ids):
+                j=bisect.bisect_right(ticks[k],t)-1
+                pl.append(pots[pot][i][j][1] if j>=0 else None)
+            n=0; now={}
+            for x in range(len(ids)):
+                if pl[x] is None: continue
+                for y in range(x+1,len(ids)):
+                    if pl[y] is None: continue
+                    p,q=pl[x],pl[y]
+                    if not (math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005): continue
+                    n+=1; s=run.get((x,y),(t,0)); now[(x,y)]=(s[0],s[1]+1)
+                    if pb is None or now[(x,y)][1]>pb[0]: pb=(now[(x,y)][1],pot,ids[x],ids[y],now[(x,y)][0],t)
+            run=now
+            if pm is None or n>pm[0]: pm=(n,pot,t)
+        if pb: bypot.append((pb,pm))
+        if pb and (best is None or pb[0]>best[0]): best=pb
+        if pm and (most is None or pm[0]>most[0]): most=pm
+    print('=== (1) '+LABEL)
+    print('  the longest run: %d ticks, the pot at %d, %s with %s, ticks %d to %d'%best)
+    print('  the most pairs on one tick: %d, the pot at %d, tick %d'%most)
+    for pb,pm in sorted(bypot,key=lambda z:-z[0][0])[:3]: print('  pot at %d: longest run %d (%s with %s, ticks %d to %d); most on a tick %d at %d'%(pb[1],pb[0],pb[2],pb[3],pb[4],pb[5],pm[0],pm[2]))
+for LABEL,F in (('TOP 07307998 seed 2 (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('TOP 07307998 seed 1987 (B7705)',P+'b7705.potcast.07307998.s1987.ticks.txt')):
+    pots,rest=load(F)
+    print('=== (2) '+LABEL)
+    e=[p for p in sorted(pots) if rest.get(p,0)==8*len(pots[p])]
+    print('  pots %d; with the rows at rest 8 times the pieces: %d: %s'%(len(pots),len(e),', '.join(str(p) for p in e)))
+    print('  the others (pot: pieces, rows at rest): '+'; '.join('%d: %d, %d'%(p,len(pots[p]),rest.get(p,0)) for p in sorted(pots) if p not in e))

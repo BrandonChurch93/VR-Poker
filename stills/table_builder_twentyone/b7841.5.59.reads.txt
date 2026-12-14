@@ -1,0 +1,28 @@
+MY OWN DEFAULT, ENTRY 59 (set down here; a sum on
+prints in hand, forecast first, said in my next
+mail): (1) WHERE ON THE SECOND SEED THE LONGEST RUN
+OF ONE PAIR AND THE TICK WITH THE MOST PAIRS FALL
+(as B7905 3 asked of seed 2, so that a still or a
+clip could later be asked of it); (2) ENTRY 58's
+ROWS AT REST BY A TOOL, ON BOTH SEEDS OF THE TOP.
+The table's second builder. Written 3:52:51 PM MT,
+Monday December 14. No start; no removal; nothing
+typed in any file of record.
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841ba.py
+ (pushed with this line as b7841ba.py.txt; tool av's
+ pair rule; a run = ticks one after another on
+ which one pair is in one another; parsed, "parse
+ ok"; a parse is not a start). ONE run: python3
+ /tmp/b7841ba.py > /home/user/prints/b7841ba.raw.txt
+ , then the raw whole, at most 20 lines, each cut
+ at 300. Nothing beside it.
+ FORECAST
+ d1 on the top, seed 1987, the longest run is in the
+    pot at 62,750 or at 40,540 and is 100 to 135
+    ticks.
+ d2 on the top the tick with the most pairs is in
+    the pot at 62,750, over 338 pairs.
+ d3 on OLD the longest run is under 80 ticks.
+ d4 (2) seed 2: the six pots of entry 39, and no
+    other, have rows at rest 8 times the pieces.
+ d5 (2) seed 1987: the 16 pots of ONE, and no other.
