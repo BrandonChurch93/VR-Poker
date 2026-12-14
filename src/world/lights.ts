@@ -197,8 +197,8 @@ export const MEN_BODY_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", Me
     shadowBounce: [0.52, 0.72, 1.15],
     shadowLo: 0.01,
     shadowHi: 0.16,
-    capStart: 0,
-    capKnee: 0,
+    capStart: 0.30,
+    capKnee: 0.20,
     roughComp: [1.0, 0.96, 0.95],
   },
   vince: {
