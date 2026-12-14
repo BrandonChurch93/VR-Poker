@@ -75,3 +75,21 @@ ONE SEARCH OF MY OWN PROBES AND ONE TOOL, NAMED FIRST
  j4 the 12 both AFTER are all both "rest".
  j5 my probe gives the word "path" when the thing's
     data.path is set.
+
+l5 AND THE TOOL'S ONE RUN MADE 4:00:04 PM MT (exit
+0); written 4:00:15 PM MT.
+FALLEN, written before anything further:
+ j3 FELL: of the 23,124, ONE pair-tick is both
+    "rest" (22,967 both "path"; 156 one of each;
+    22,967 + 156 + 1 = 23,124).
+ j5 IS NOT TOLD: l5 gave no line at all.
+ STOOD: j1 (60, 12, 0, 23,124); j2; j4 (12 of 12).
+ONE LOOK AND ONE SEARCH MORE OF MY OWN PROBES, NAMED
+FIRST
+ l6 ls /home/user/probes | grep -v -i KEY | head -30
+ l7 grep -n -E 'path|rest' /home/user/probes/
+    zz_potcast.print11.test.ts | cut -c1-230 | head
+    -16 (my own probe; by what the word is given).
+ FORECAST
+ j6 l7 gives a line where the word "path" hangs on
+    the thing's data.path.
