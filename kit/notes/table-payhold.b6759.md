@@ -10123,3 +10123,14 @@ So a card that WAITS in the row with a path on it (its delay running, where "tab
 READ, named here first: rg -n "const standsYet" src/scenes/table and the 8 lines from it.
 FORECAST (45.451, 45.452) beside it, before that read: "counts a card that waits lying in the row": likely FELL (a path leaves it out); my "2 slide, 3 fly" falls with it to "5 slide" unless standsYet holds for a waiting card. standsYet I forecast to be a stamp's matter (a man's touch not yet come), true for a stamped card before its touch: then a man's fold, which is stamped (index.ts l.99), would count the waiting cards after all. I do not know which; the read says.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.454 (1:19:00 PM MT, Dec 14) entry 12, result: by file all five of a man's folded cards are laid on the felt and keep the slide, unless takeSince is written on a waiting one; no start
+READ, things.ts l.169: standsYet(g) = where "table" AND in no hand AND (no path OR takeSince is a number).
+FOUND, by file, on the joined top, for a man's fold of five on one count (index.ts l.94 to l.100; 4 counts apart):
+- each card is laid in his row by layAt at its slot's place (22 mm apart at all three men's seats);
+- a card laid before it in the same loop has a path already (delay 0: in the air; delay over 0: waiting, where "table"); pileUnderAt l.652 leaves out a thing with a path unless takeSince is a number on it;
+- so, where no takeSince is written on a folded card, nothing is counted under any of the five: each lies on the felt itself at its slot's place, one THROUGH another (22 mm apart, 63.5 mm wide), and each keeps the slide (cards.ts l.130): five slides at 96 counts a metre, started 0, 4, 8, 12, 16 counts on.
+- so 45.414's sliding cases are what the file makes at a man's fold, and its "Vince's sliding fold ties in 2 of 3" and the turned order of 45.416 stand as cases of the file, by sum, weak.
+NOT READ: where takeSince is written (if a fold's card carries it, the waiting ones are counted and the later cards fly).
+FORECAST beside it: 45.451's "pileUnder counts a card that waits in the row": FELL (it leaves out a thing with a path, but for takeSince). 45.451's "of Sal's five only the first slides and four fly": FELL. 45.452's "2 slide, 3 fly": FELL. 45.453's "standsYet is a stamp's matter, true for a stamped card before its touch": FELL as worded (it is takeSince, not the stamp). By file: five slide.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
