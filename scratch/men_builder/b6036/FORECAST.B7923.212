@@ -1,0 +1,10 @@
+FORECAST.B7923.212 (men_builder, 3:52 PM MT, Dec 14). A WIDENING of .211 for NEXT 3, pushed before these reads. No start, no fetch, no checkout, no head's file opened.
+MISS FIRST: .211 read (1) named words in my papers; to say what a build is I need whole lines of two papers and the runner, and the two builds' place against the cut; to say whether the cut clashes with 9ffd9250 I need its one changed line. Named here before they are read.
+STOOD/FELL of .211 so far: CL3 STOOD (f05f71d3 is one commit over 0743e0b4, src/scenes/donnie/built/played.ts 0 in 2 out; 9ffd9250 is two commits over 0743e0b4, src/scenes/sal/puppet/system.ts 1 in 1 out and tests/men.keptpay.test.ts 81 in; no file of either is one of the cut's ten). CL2 STOOD by name (src/scenes/donnie/built/head.json and src/scenes/vince/built/head.json are in the tree at 07307998 and in my checkout; not opened). CL1 STOOD IN PART (two builds' own lines found: 6cf665f0 435 s, 7fcdc5b3 443 s; the command not yet read). CL4 STOOD (U1: src/scenes/sal/puppet/system.ts 754 to 757, by PAPER.B7755.9).
+READS:
+(5) my own: out/work/men/b6614/runt.sh whole (cap 40); WORDS.B6614.md lines 36 to 52 (cap 17); READ.B6692.md lines holding "(c)" or "U2" (cap 8).
+(6) by git: whether 6cf665f0 and 7fcdc5b3 are in my clone, whether either is an ancestor of f7018a58 or 6e1b7052, and the numstat of c080ba3b against 7fcdc5b3 (cap 6).
+(7) by git: the diff -U2 of 0743e0b4 against 9ffd9250 for src/scenes/sal/puppet/system.ts (cap 20); the describe(, it( and expect( lines of tests/men.keptpay.test.ts on 9ffd9250 (cap 14); the diff of 0743e0b4 against f05f71d3 (cap 12).
+(8) my own papers: PAPER.B6823.md lines 1 to 12 (cap 12); RUN.B7142.2.md and RUN.B7042.2.md lines holding Donnie (cap 12 each); lines of my papers holding B7042 beside head (cap 10).
+(9) src/scenes/sal/puppet/system.ts on 6e1b7052 lines 733 to 758 (cap 26).
+FORECASTS: CL5 neither top up build is an ancestor of the cut (7 in 10). CL6 9ffd9250's one line in system.ts lies inside 733 to 758, U1's own place (4 in 10).
