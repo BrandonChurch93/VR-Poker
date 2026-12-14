@@ -1,0 +1,12 @@
+FORECAST.B7818.13 (men_builder, 11:45 AM MT, Dec 14): for B7818 (4)(iii), src/talk: on what mayMove holds Donnie before the first ante, and whether the same holds a man at the 8 late moves; pushed before the reads by file. No start. NOT TYPED. src/talk is read, not touched (B5951).
+ALREADY READ (PAPER.B7818.3): src/game/system.ts 81-100 (the gate's order: own busyUntil; the rows gate, Sal alone; then the talk); src/talk/engine.ts 1536-1546.
+READS, at most 240 lines, cut at 230 letters:
+- ls src/talk (names only).
+- src/talk/engine.ts 1500-1560 (mayMove whole and what it calls).
+- rg -n in src/talk/*.ts (no test) for: mayMove, waitsFor, gameWaits, holdsGame, level === 1, level: 1, "own calls", blocksGame, beforeGame; 50 lines at most; the bodies around them 70 lines at most.
+- rg -n for the ids A1.01, A1.02, A1.06, E2.01, B1.06, E2.05, B1.15, B1.01, A4.03, B1.07, A6.79 in src/talk and script (the file that holds each line's moment and level), 40 lines at most; and the heading lines of the moments A1, A4, A6, B1, E2 in that file, 15 at most.
+FORECAST
+- H1. mayMove(seat) answers no while (a) the seat's own man is speaking, or (b) a line of level 1 (the game's own calls) is live or queued, or (c) an exchange begun at the shuffle is not over, for the hand's first turn.
+- H2. Before the first ante Donnie is held by (b): Sal's call of the ante (A1.01, A1.02, A1.06; E2.01 on the first hand) is a line of level 1; the ante is paid the count after it ends (13 of 13 in my print).
+- H3. At the 8 late moves the same rule (b) holds the man: B1.xx (Sal's calls of a bet or a move) and A4.03, E2.05 are level 1.
+- H4. Donnie's A6.79, before Vince's move at 22867, is NOT a call of the game's: I forecast it holds Vince by another clause (an exchange, or a line said to him), or by none of mayMove's and the print's "count after" is a chance. UNKNOWN until read; either is no unforecast end.
