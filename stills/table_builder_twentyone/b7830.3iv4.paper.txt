@@ -1,0 +1,93 @@
+B7824 (3)(iv) / B7830 (4), THE FOURTH OF MY ORDER: RULE M
+LAID AFTER RULE R, AND A RIM
+On paper, by sum on my own kept prints, seed 2 alone. No
+start for it; nothing typed in the game's files. The
+table's second builder, written 12:29:42 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET. The one
+start of B7830 2 ran beside this sum (0 s by python3).
+
+MY MISSES (2)
+ 1. Forecasts p3, p4 and p5 FELL in part (below); written
+    and pushed (99631084) before this paper.
+ 2. dcf885fd part 2b said "With R laid first ... M on S_N:
+    not summed; UNKNOWN" and my mail of 12:27 PM set this
+    sum as the next. It is summed here: R laid first takes
+    the drop of stack.Donnie.17 and brings two others.
+
+GUARD: nothing in B7830 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824p.py > b7824p.raw.txt, EXIT 0, 0 s, 7 lines;
+ rule and forecast pushed first (eb9e24ae). N = 5a950737
+ (B7599's print); S_N = N with rule R of B7810 6 laid in
+ memory (79 rows changed); rule M as in 9f5d3b95; the rim
+ e: two heights count as apart when they differ by 6 mm
+ less e or more. Neither rule is typed anywhere.
+
+1. THE TABLE (pairs: from under, from over)
+ file rim    as it is   under M  rows M   pieces  drops on
+      mm                         changes          end tick
+ N    0.005  51, 195    0, 0     452      109     2
+ N    0.05   51, 194    0, 0     445      109     1
+ N    0.5    51, 183    0, 0     362      102     1
+ S_N  0.005  57, 190    0, 0     453      109     3
+ S_N  0.05   57, 189    0, 0     446      109     2
+ S_N  0.5    57, 178    0, 0     367      102     2
+ The same on every line: M's largest lift 38.93 mm; the
+ largest step as it is 25.19 mm and under M 43.50 mm
+ (stack.Donnie.9 of the pot at 48,545).
+ Steps over 6 mm on ways with the end tick: N 563 as it is
+ and 629 under M; S_N 570 and 632; the same at each rim.
+
+2. THE DROPS OVER 6 mm ON THE END TICK UNDER M, BY NAME
+ N, rim 0.005: stack.Sal.10 of 15,661 (12.00 mm);
+  stack.Donnie.17 of 48,545 (12.00 mm). As dcf885fd.
+ N, rim 0.05 and 0.5: stack.Donnie.17 of 48,545 alone. The
+  rim lets the 0.03 mm of stack.Sal.10 pass.
+ S_N, rim 0.005: stack.Sal.10 of 15,661 (12.00 mm);
+  stack.Donnie.5 of 22,653 (11.72 mm); stack.Vince.5 of
+  22,653 (17.81 mm).
+ S_N, rim 0.05 and 0.5: the two of 22,653 alone.
+ So R laid first takes the drop of stack.Donnie.17 of
+ 48,545, as dcf885fd had it, and under it two pieces of the
+ pot at 22,653 drop that do not drop on N. Over which piece
+ each is lifted, and which row R changed there: not summed;
+ UNKNOWN. It is the next sum of my order.
+
+3. WHAT THE RIM DOES
+ From 0.005 to 0.05 mm: one pair from over fewer on each
+ file (195 to 194; 190 to 189), 7 rows fewer changed by M
+ (452 to 445; 453 to 446), the same 109 pieces, one drop
+ fewer (stack.Sal.10).
+ From 0.05 to 0.5 mm: 11 pairs from over fewer on each file,
+ 83 and 79 rows fewer, 7 pieces fewer. The pairs from under
+ are the same at each rim (51; 57).
+ M leaves 0 and 0 at each rim, by its own measure.
+
+THE LEAST CHANGE, by sum: none new. M after R on N: 453
+ rows on 109 pieces at the rim 0.005, 3 drops on the end
+ tick; with a rim of 0.05 mm 446 rows and 2 drops. The 2
+ drops of 22,653 are not explained.
+
+THE FORECAST, LINE BY LINE (eb9e24ae)
+ p1 as it is at 0.005: N 51 and 195, S_N 57 and 190: STOOD.
+ p2 under M 0 and 0 on both at each rim: STOOD.
+ p3 N 452 rows on 109 pieces, 2 drops: STOOD. S_N 430 to
+    480 rows: STOOD (453). S_N 1 drop: FELL (3).
+ p4 at 0.05 stack.Sal.10 gone, N 1 drop: STOOD. S_N 0
+    drops: FELL (2).
+ p5 at 0.05 the counts fall by 0 to 10: STOOD (0 and 1).
+    At 0.5 by more: STOOD from over (12), FELL from under
+    (0).
+ p6 largest step under M 43.50 mm everywhere: STOOD.
+ p7 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:29:42 PM MT: available column 6645 MB; / 7641 MB
+ (the start of B7830 2 running since 12:23:26 PM MT; the
+ tree detached on 1679c4e3, changes 0, zz 0).
