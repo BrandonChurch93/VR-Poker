@@ -9275,3 +9275,15 @@ THE LINE: NOTMET l.95 (Added 45.72): "a pot that goes by no hand is drawn with e
 NAMED, by file on 8f1ae744, zero starts, the table's own files alone: (1) src/scenes/table/money.ts l.300 to l.352 (potTo): when each piece's path starts and what stamp it carries; (2) rg -n "alone|null" src/scenes/table/handsteps.ts, then the lines about a move whose giver has no answer, and l.440 to l.500 (moveOf and what follows).
 FORECAST: (1) potTo starts the pieces 3 counts apart, the highest first, each with its "by" (45.280 says the 3 counts; the stamp is the forecast); (2) where the giver has no answer a piece goes alone from its OWN path's start, so on 8f1ae744 the pieces of a pot that goes by no hand leave 3 counts apart and l.95's "every piece on one tick" does not stand there by file; as drawn it stays NOT READ (no start).
 Nothing named, offered or laid. No bar MET.
+
+## 45.349 (11:29:46 AM MT, Dec 14) 45.348's read made; the forecasts; NOTMET one line Added (148 lines)
+READ, the table's own files on 8f1ae744, zero starts:
+- money.ts l.313 potTo; l.343 to l.346 its words ("The heap is taken from its top down: the highest piece goes first ... With a hand's steps that do not come earlier for a later piece, no stack then stands drawn in the air over a gap (the lead's B844, 2)"); l.347 byHeight; l.348 startPath(..., { delayTicks: k * 3, by: { ...by, nth: k, of: 0 } }).
+- cards.ts l.111 stampMove(t, options.by, safeTick); handsteps.ts l.351 mvFirst = tick: the call's tick, one for all the pieces; the delay is not in it.
+- handsteps.ts l.416 to l.437 (stampMen): mvKnown = the tick the stamp's action is written (l.427, l.436); where he does not begin the move's action within the wait, mvAlone = true (l.429) and mvSince = first (l.426).
+- onmove.ts l.38 to l.46 (stepsOnMove): steps from the giver, else, at a seat with a giver, aloneSteps(move, mvKnown), else null.
+- handsteps.ts l.456 to l.457 (aloneSteps): where known > move.first: cutAt = known, touch and letGo at the largest number, the hold at move.from; else null. Its words l.452 to l.454: "It goes alone from the tick the action was written, as a move cut before the touch does."
+- handsteps.ts l.297 to l.305 (placeOnMove): stands while tick < cut; from the cut it goes from move.from in goTicksBy(..., 12 counts or more, ...): no piece's number (nth) is read there.
+FORECASTS of 45.348: (1) "3 counts apart, the highest first, each with its by": STOOD (l.348). (2) "where the giver has no answer a piece goes alone from its OWN path's start, so l.95 does not stand on 8f1ae744 by file": FELL: it goes alone from the tick the action was written, one tick for all; l.95 stands by file. The world's 3 counts are drawn only with no giver at the seat or with the action written by the first tick.
+NOT READ: which pots of a night fall in which case (the men's givers' answers for kind "pot" and "take_back" are the men's; CARRIED only for a push and a top up); as drawn: no start.
+Nothing named, offered or laid. No bar MET.
