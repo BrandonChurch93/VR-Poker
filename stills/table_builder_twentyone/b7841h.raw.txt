@@ -1,12 +1,21 @@
-TOP 07307998: 12 pots, 200 pieces; pieces whose last row has a drawn place other than the world's: 1
-   pot 69812 stack.Vince.9: last row 69872, drawn 384.16,827.00,67.57, world 384.15,827.00,67.57, 0.01 mm apart, 8 rows before it with the same drawn place, rest, where table
-OLD cea4e0a2: 12 pots, 200 pieces; pieces whose last row has a drawn place other than the world's: 4
-   pot 28736 stack.Donnie.14: last row 28780, drawn -33.48,768.94,28.02, world -228.77,761.00,-262.70, 350.31 mm apart, 16 rows before it with the same drawn place, rest, where table
-   pot 28736 stack.Sal.4: last row 28774, drawn -54.27,774.94,-2.69, world -227.94,755.00,-258.00, 309.42 mm apart, 10 rows before it with the same drawn place, rest, where table
-   pot 57687 stack.Donnie.8: last row 57728, drawn -84.69,786.94,1.23, world -276.21,767.00,-324.68, 378.54 mm apart, 12 rows before it with the same drawn place, rest, where table
-   pot 69812 stack.Vince.9: last row 69872, drawn 384.16,827.00,67.57, world 384.15,827.00,67.57, 0.01 mm apart, 8 rows before it with the same drawn place, rest, where table
-N 5a950737: 12 pots, 200 pieces; pieces whose last row has a drawn place other than the world's: 4
-   pot 28736 stack.Donnie.14: last row 28780, drawn -33.48,768.94,28.02, world -228.77,761.00,-262.70, 350.31 mm apart, 16 rows before it with the same drawn place, rest, where table
-   pot 28736 stack.Sal.4: last row 28774, drawn -54.27,774.94,-2.69, world -227.94,755.00,-258.00, 309.42 mm apart, 10 rows before it with the same drawn place, rest, where table
-   pot 57687 stack.Donnie.8: last row 57728, drawn -84.69,786.94,1.23, world -276.21,767.00,-324.68, 378.54 mm apart, 12 rows before it with the same drawn place, rest, where table
-   pot 69812 stack.Vince.9: last row 69872, drawn 384.16,827.00,67.57, world 384.15,827.00,67.57, 0.01 mm apart, 8 rows before it with the same drawn place, rest, where table
+=== TOP 07307998 (B7715)
+hand: pots 11 (8548 22653 28736 33632 39446 43848 48545 52447 57687 62095 69812); moved pieces 166
+   leaves first: drawn 77 | one tick 49 | thing 40 | never 0; ticks the drawn is ahead: least -44, middle 0.0, most 47
+   at its end flat first: drawn 79 | one tick 48 | thing 39; ticks ahead: least -42, middle 0.0, most 62; summed where over 0: 2397
+alone: pots 1 (15661); moved pieces 34
+   leaves first: drawn 32 | one tick 1 | thing 1 | never 0; ticks the drawn is ahead: least -3, middle 46.5, most 96
+   at its end flat first: drawn 34 | one tick 0 | thing 0; ticks ahead: least 8, middle 59.0, most 108; summed where over 0: 1983
+=== OLD cea4e0a2
+hand: pots 11 (8548 22653 28736 33632 39446 43848 48545 52447 57687 62095 69812); moved pieces 166
+   leaves first: drawn 13 | one tick 113 | thing 40 | never 0; ticks the drawn is ahead: least -44, middle 0.0, most 30
+   at its end flat first: drawn 82 | one tick 48 | thing 36; ticks ahead: least -42, middle 0.0, most 23; summed where over 0: 1113
+alone: pots 1 (15661); moved pieces 34
+   leaves first: drawn 0 | one tick 33 | thing 1 | never 0; ticks the drawn is ahead: least -3, middle 0.0, most 0
+   at its end flat first: drawn 34 | one tick 0 | thing 0; ticks ahead: least 8, middle 11.0, most 15; summed where over 0: 394
+=== N 5a950737
+hand: pots 11 (8548 22653 28736 33632 39446 43848 48545 52447 57687 62095 69812); moved pieces 166
+   leaves first: drawn 13 | one tick 113 | thing 40 | never 0; ticks the drawn is ahead: least -44, middle 0.0, most 30
+   at its end flat first: drawn 81 | one tick 47 | thing 38; ticks ahead: least -42, middle 0.0, most 21; summed where over 0: 1086
+alone: pots 1 (15661); moved pieces 34
+   leaves first: drawn 0 | one tick 33 | thing 1 | never 0; ticks the drawn is ahead: least -3, middle 0.0, most 0
+   at its end flat first: drawn 34 | one tick 0 | thing 0; ticks ahead: least 8, middle 11.0, most 15; summed where over 0: 389

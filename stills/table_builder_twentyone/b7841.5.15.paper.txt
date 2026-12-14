@@ -1,0 +1,83 @@
+MY OWN LIST, ENTRY 15: THE DRAWN PLACE AGAINST THE
+THING'S PLACE (e665e0cf), SPLIT BY THE POT'S KIND ON
+ITS OWN PUSH LINE. The table's second builder. Written
+2:17:45 PM MT, Monday December 14. On paper, by sum on
+my kept prints (the top 07307998 of B7715; OLD cea4e0a2
+of B7640; N 5a950737 of B7599), seed 2, one night. No
+start; nothing typed in the game's files. Read, tool
+and forecasts named in pushed lines first (b7841.5.15.
+reads.txt beside this: b5c45e07, d15c1839). MEASURED:
+python3 /tmp/b7841h.py > b7841h.raw.txt, exit 0, 21
+lines (tool b7841h.py.txt, raw beside this). Every
+number NOT CAST by the first table. Headset: UNKNOWN.
+FOUND, NOT MENDED. Nothing chosen, offered or laid. OLD
+and N are MY SCRATCH TREES.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts (the top's
+print by the later rule, OLD's and N's by the earlier).
+
+A CORRECTION OF MY PAPER 5f4c66e3 (entry 11): it says
+"The print has no head line". Each PUSH line carries
+the column heads ("world mm" for column 4, "drawn mm"
+for column 5). They agree with my probe's lines. No
+number is changed. Mine.
+
+THE RULE is that of e665e0cf: per moved piece, L = the
+first tick a place is over 1 mm from its first row's;
+E = the first tick a place is within 0.01 mm flat of
+its last row's flat place; for the thing's place and
+for the drawn. The kind is the word in brackets on the
+pot's PUSH line: 11 pots say [hand]; one, Sal's pot at
+15,661, says [alone]; so on all three prints.
+
+1. THE POT AT 15,661 [alone], 34 moved pieces
+                              TOP     OLD       N
+   LEAVES FIRST: the drawn     32       0       0
+    both on one tick            1      33      33
+    the thing                   1       1       1
+    ticks the drawn is ahead:
+     least | middle | most -3|46.5|96 -3|0|0 -3|0|0
+   AT ITS END FLAT FIRST:
+    the drawn                  34      34      34
+    ticks ahead: least          8       8       8
+     middle                    59      11      11
+     most                     108      15      15
+    summed                  1,983     394     389
+
+2. THE 11 POTS [hand], 166 moved pieces
+                              TOP     OLD       N
+   LEAVES FIRST: the drawn     77      13      13
+    both on one tick           49     113     113
+    the thing                  40      40      40
+    ticks the drawn is ahead:
+     least | middle | most -44|0|47 -44|0|30 -44|0|30
+   AT ITS END FLAT FIRST:
+    the drawn                  79      82      81
+    both on one tick           48      48      47
+    the thing                  39      36      38
+    ticks ahead: least        -42     -42     -42
+     middle                     0       0       0
+     most                      62      23      21
+    summed where over 0     2,397   1,113   1,086
+
+3. WHAT IT SAYS, by sum
+   In the one pot that moves ALONE, on the joined top's
+   print the drawn of 32 of 34 pieces leaves before the
+   thing's place, 46.5 ticks in the middle, and is at
+   its end flat 59 ticks before it in the middle (108
+   at the most); on my scratch OLD and N the two leave
+   on one tick (33 of 34) and the drawn is at its end
+   11 ticks before in the middle (15 at the most).
+   In the 11 pots moved by HAND the drawn leaves first
+   on 77 of 166 pieces on the top and on 13 on OLD and
+   N; the thing leaves first on 40 on all three.
+   So the top's larger lead is in both kinds, and
+   largest in the pot that moves alone.
+
+FORECASTS
+ FELL: k3. STOOD: h1, h2, k1, k2, k4.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2 (one pot alone is ONE sample of
+ its kind). Why (no read of the game's files was
+ made). What it looks like. Any bar.
