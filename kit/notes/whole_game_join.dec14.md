@@ -922,3 +922,19 @@ Reads I will make, forecast first (no start, no fetch, no checkout, no object wr
 5. My tools' rules by file: `git show 07307998:<tool> | sed -n` only for lines my papers do not already name.
 Forecast of what I will find: three candidates of the plan of record (B7221) with papers of mine already
 holding files and overlaps; the others held or not laid by ruling; whether my machine holds each: UNKNOWN.
+
+## Clock read 4:42:52 PM MT, Dec 14 — B7966 (3) on paper: between the top and a next lay, one page
+
+/ free 1,691 MB. Paper: `kit/notes/whole_game_join_tools/b7773/b7966_between_the_top_and_a_next_lay.one_page.md`.
+The reads named above were made, no other: rg and ls in this notes tree; three papers of mine; ONE
+`git ls-remote origin` with 11 names at 4:42:11 PM (11 lines); `git cat-file -t` of 14 hashes in the
+standing tree (12 none, 2 commit: a6f6f697 and e705dfa1); `ls` of /dev/shm and `du` of /dev/shm/b7211 (1 MB);
+my Dec 12 build.log (3 lines). No `git diff`, no merge-base: my machine holds none of the nine, so read 4
+of the list was not made. Nothing started, fetched, built or published.
+MEASURED by that ls-remote: agent/world-light-b7768-neck now d3f958bb74ee; my reading of 9:42 AM had
+4c318833e5cd. It is not one of the two tops or the plan's three (B7221), so no line of its own to the
+lead; it is on the page and in the mail. The other ten names: unmoved.
+Where my paper differs from B7966 (3)(a): by my notes no BUILDER has named a branch to me as a candidate
+since the lay of 07307998 (B7258); the nine were named by the lead (B7221, B7786). Said first on the page.
+Two build readings stand in my papers for Dec 12 on this hash: 32.3 s (build.log) and 34.29 s; both true
+readings of two builds; the page gives 34.3 s from the lay-steps paper.
