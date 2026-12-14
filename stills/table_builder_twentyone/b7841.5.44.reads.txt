@@ -42,3 +42,18 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841as.py
     holds a piece AHEAD (0).
  s5 on the top the pair-ticks of all 12 pots with NO
     piece AHEAD are fewer than 7,700.
+
+THE TOOL RUN 3:23:28 PM MT, exit 0, 48 lines; written
+ 3:23:39 PM MT.
+FALLEN, written before anything further:
+ s2 FELL: on the top, in the six pots, 18,015 pair-
+    ticks of 23,196 hold a piece AHEAD: fewer than 8
+    in 10.
+ s3 FELL: on OLD 86 pair-ticks hold a piece AHEAD and
+    on N 86 (85 in the pot at 57,687, 1 in the pot at
+    28,736); in the six pots 0 and 0.
+ s4 FELL: on the top, in the other six pots, 75 do
+    (74 in the pot at 57,687, 1 in the pot at 28,736).
+ s5 FELL: on the top 7,742 pair-ticks of all 12 pots
+    hold no piece AHEAD, not fewer than 7,700.
+ s1 STOOD (25,832 | 3,850 | 4,239).

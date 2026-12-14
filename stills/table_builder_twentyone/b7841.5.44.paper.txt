@@ -1,0 +1,83 @@
+MY OWN DEFAULT, ENTRY 44: OF THE TOP'S PAIR-TICKS IN THE
+SIX POTS, 18,015 OF 23,196 HOLD A PIECE DRAWN ON ITS
+WAY WHILE ITS THING STILL LIES; ON MY SCRATCH OLD AND
+N, IN THOSE POTS, NONE DOES. The table's second
+builder. Written 3:24:00 PM MT, Monday December 14. By
+sum on three prints in hand; no start; no removal;
+nothing typed in any file of record. One seed (2).
+The rule, the tool and the forecasts were pushed
+first (fe8ad0c5, 1eb39d91: b7841.5.44.reads.txt and
+b7841as.py.txt). BESIDE EVERY NUMBER: my probe gives
+a piece no further row after 8 still counts (the
+top's by its later rule, OLD's and N's by its earlier:
+e9c5898a); cast by my probes' prints; NOT CAST by the
+first table. Headset: UNKNOWN. OLD and N are my
+scratch trees; nothing is offered.
+
+THE RULE: entry 26's pair-tick (two pieces of a pot
+ drawn under 63 mm apart flat and under 5.995 mm
+ apart in height on a tick). A piece is AHEAD on a
+ tick when its drawn has left its first place by
+ more than 1 mm and its thing has not.
+
+MEASURED: python3 /tmp/b7841as.py > /home/user/prints/
+ b7841as.raw.txt, run once 3:23:28 PM MT, exit 0, 48
+ lines, sha256 b4dad1848fe1935de2355a014f9d364a429718
+ 319e338b91fcb7edc08656fc1c (the raw is not pushed).
+
+ PAIR-TICKS; OF THEM WITH A PIECE AHEAD; WITH BOTH
+                 TOP                    OLD            N
+  THE SIX POTS   23,196; 18,015; 9,420  1,476; 0; 0    1,489; 0; 0
+  THE OTHER SIX   2,636;     75;    16  2,374; 86; 16  2,750; 86; 16
+  ALL 12         25,832; 18,090; 9,436  3,850; 86; 16  4,239; 86; 16
+
+ THE SIX ON THE TOP, by pot (pair-ticks; with a piece
+ AHEAD; with none AHEAD | OLD's pair-ticks | N's)
+  15,661  15,193; 12,918; 2,275 | 674 | 682
+  22,653   1,623;  1,046;   577 | 120 | 112
+  39,446   2,589;  1,696;   893 | 214 | 219
+  48,545   1,846;  1,255;   591 | 194 | 202
+  52,447     901;    488;   413 | 148 | 148
+  62,095   1,044;    612;   432 | 126 | 126
+ THE OTHER SIX (the top | OLD | N; with a piece AHEAD
+ in brackets where not 0)
+   8,548   26 | 26 | 26
+  28,736  356 (1) | 292 (1) | 319 (1)
+  33,632  392 | 392 | 392
+  43,848  266 | 270 | 336
+  57,687  964 (74) | 762 (85) | 1,045 (85)
+  69,812  632 | 632 | 632
+
+WHAT STANDS FROM THIS
+ a. Of the top's 25,832 pair-ticks, 23,196 lie in the
+    six pots where every piece is drawn leaving on
+    one tick (cd352b9f); 15,193 in the pot at 15,661
+    alone.
+ b. Of those 23,196, 18,015 hold a piece AHEAD and
+    9,420 hold two; 5,181 hold none (python3 -c
+    "print(23196-18015)").
+ c. On OLD and N, in the same six pots, no pair-tick
+    holds a piece AHEAD, and the pair-ticks are 1,476
+    and 1,489.
+ d. The 5,181 of the top's with no piece AHEAD are
+    still more than OLD's 1,476 in the same pots, pot
+    by pot (2,275 | 674; 577 | 120; 893 | 214; 591 |
+    194; 413 | 148; 432 | 126). The rule of AHEAD
+    does not take them; what they are is not summed
+    here.
+ e. In the pots at 8,548, 33,632 and 69,812 the three
+    prints give the same count. In the pot at 57,687
+    pieces are AHEAD on all three trees alike (74,
+    85, 85 pair-ticks).
+
+FORECASTS
+ FELL: s2 (18,015 of 23,196 is under 8 in 10); s3 (86
+ and 86, not 0, all in two of the other six pots);
+ s4 (75, not 0); s5 (7,742, not under 7,700).
+ STOOD: s1.
+
+WHAT THIS PAPER DOES NOT TELL
+ What the top's 5,181 with no piece AHEAD are (my
+ next sum). What is seen from a seat. More than one
+ seed. Any bar. FOUND, NOT MENDED; nothing chosen,
+ offered or laid.
