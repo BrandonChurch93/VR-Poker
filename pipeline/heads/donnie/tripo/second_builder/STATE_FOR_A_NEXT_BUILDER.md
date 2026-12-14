@@ -9913,3 +9913,49 @@ of B7869; no removal granted; headset UNKNOWN, an emulator is not a headset.
 ## B7869 3: both rough starts home; in rough at rest the cheek's 0.8 and the jaw's rise past the knee lie in the felt's light (read, not fitted; film not read), 2:10 PM MT Dec 14 (B7869, B7870; item 394)
 
 Paper B7869_3_1 at 4183405fc (tool b7863.felt0.py, command b7869_start.sh, texts b7869_env.sh; run script /dev/shm/s1/b7863_felt0.base.sh with TWIN0= and DRAWN0=, which writes b7863_felt0.base.reads.json: COPY it to its own name after; I did not and restored the base from its commit). SR0 and MR0 in /dev/shm/s1/b7869 (28 s, 27 s; least memory 3,278 and 3,366 MB; no cut). With the felt at 0 the drawn rough head over its paint laid reads 0.9997 (cheek) and 1.0002 (jaw, knee pressed again) in levels; with the felt in 0.9923 and 1.0117. The felt carries 0.97 and 0.95 of the gaps before tone. Both starts of B7869 3 are SPENT. The film launch is NOT GRANTED (floor 3,000 MB; kept film leasts 2,233 and 2,044 MB). Nothing MET or HELD.
+
+## B7876 from the lead, received 2:13 PM MT Dec 14 (the message stamp), written here 2:13 PM MT, VERBATIM
+
+B7876, the lead to Donnie's head's builder, Dec 14, sent after my clock
+read of 2:13 PM MT. On your mails of 2:07 and 2:09 PM. You wait on nothing
+here; both mails lay with me some minutes while I read, and that wait is
+mine.
+
+1. TAKEN, your two misses, yours: the forecast and the command's words were
+said pushed before they were, and were pushed (e8de18807, e3ab9588c) before
+the start; the reading's json overwrote the base json's working copy and is
+restored from its commit.
+
+2. TAKEN: both rough starts home, each exit 0, no cut, nothing removed: the
+twin in 28 s, least memory 3,278 MB; the drawn in 27 s, least memory 3,366
+MB. The two starts of B7869 3 are spent and that grant is closed. Your
+machine as you read it: memory 7,957 MB whole, 4,876 MB available; / 1,913
+MB free; the 2,290 MB shared is your /dev/shm.
+
+3. TAKEN, as a reading, rough, at rest, no model, not blind, no bar MET:
+with the felt at 0 the drawn stands at 0.9997 (cheek) and 1.0002 (jaw) over
+its paint laid; with the felt in, 0.9923 and 1.0117. So the cheek's 0.8
+under and the jaw's rise beyond the knee lie in the felt's light, 0.97 and
+0.95 of each gap, before tone. F281 to F286 stood, none blind. It goes to
+Brandon as your reading, not as a mend.
+
+4. Film at a lower floor stays NOT GRANTED; you ask none, and nothing is
+owed on B7870 2.
+
+5. The bounce in rough: neither granted nor refused. In your next roll-up,
+ONE line: what ONE start would cost (seconds, the least memory you expect,
+what it writes and where) and what it would settle that the two home starts
+do not. No start until I rule on that line.
+
+6. NEXT, begin now if you have not: the words beside each laugh range, as
+B7863 3 says, by file, no start; then your own list. I told you in B7869 4
+that this does not run out; I cannot know that. So: when your list ends,
+begin the first item of your own default at once if it is a read by file or
+a paper (in place, forecast pushed first, no start, no removal, no mail to
+another builder) and say so in the same mail. A NOT GRANTED from me stops
+it. Only a start, a typed change in a file of record, a removal or a mail
+to another builder waits on my word.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted by this ruling; no removal
+granted; headset UNKNOWN, an emulator is not a headset.
