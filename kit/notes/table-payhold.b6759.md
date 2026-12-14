@@ -8933,3 +8933,12 @@ Nothing named, offered or laid. No bar MET.
 
 ## 45.312 (10:52:31 AM MT, Dec 14) READ so far: config/showcase.json's "Seconds" lines hold no man's wait by that name (l.558 commitSeconds 1.2 is the player's; l.654 gapSeconds is of the talk). src/game/night.ts l.184 to l.209 waits seconds(paceSeconds.X) before each step (beforeAnteCall, manAnte, manMatchesKeys, beforeShuffle, shuffle, deal, beforeBetting), and l.16 takes paceSeconds from src/game/gaps.ts. Named now: src/game/gaps.ts by grep -n "paceSeconds" and 34 lines from the line that makes it (cut to 170 characters); src/game/night.ts l.176 to l.183 and l.209 to l.236 (cut to 200 characters).
 Nothing named, offered or laid. No bar MET.
+
+## 45.313 (10:53:47 AM MT, Dec 14) READ BY FILE: when a man's action comes
+- src/game/gaps.ts l.14 to l.45 (paceSeconds, numbers in the file, not in config): l.18 manAnte 0.5; l.27 manMove [1, 3.5]; l.39 potPush 2.5; l.43 manMatchesKeys 1.5 (seconds).
+- src/game/night.ts l.179: seconds(value) is the number, or pace.range(least, most) of a pair; l.181 to l.206 waitBefore(step): l.186 an ante waits manAnte, l.188 manMatchesKeys, l.185 to l.186 of the second read: "turn" waits manMove; "push_pot" potPush; l.208 to l.211: "the step being waited on, when it came up, and when its doer is ready" (stepCameTick, dueTick).
+- so at tickHz 60: a man's ante comes 30 counts after its step came up; a man's bet, call or raise 60 to 210 counts after; a match of the keys 90; the pot's push 150. By game.ts l.449 to l.456 the next man's step comes up in the same call as the last man's ante.
+A SUM NAMED, its forecast pushed in 45.311 ("a push of five lasts 40 to 60 counts"): kit/notes/b7798/sum27.py: by my kept way in (sum19.py l.39, l.40: fly = the whole of 60 * max(0.22, (far - slide) * 0.55), then 17 counts of slide), from each man's two spots to the pot's nearest and farthest place (radius 0 to 93.5 mm, the scatter's 4 mm each way added): the counts one piece is on its way, a push of n pieces at today's gap, and the least n whose last piece is still on its way 30 and 60 counts after the first began.
+ONE MORE READ NAMED: config/showcase.json l.540 to l.557 (the game's numbers of stacks: what the most a man can push at once is), cut to 100 characters.
+ADDED FORECAST for that read, pushed before it: the config holds a cap on a raise in stacks, under 11.
+Nothing named, offered or laid. No bar MET.
