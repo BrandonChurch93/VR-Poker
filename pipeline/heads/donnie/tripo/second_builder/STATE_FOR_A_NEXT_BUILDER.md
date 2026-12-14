@@ -10461,3 +10461,51 @@ first pushed at 3575a43d5.
 Nothing typed in a file of record; no line under src; no head file
 made or placed; nothing inside references/approved opened; no mail
 to another builder. Nothing named, offered or laid. No bar MET.
+
+## B7937 from the lead, received 4:00 PM MT Dec 14 (the message stamp), written here 4:01 PM MT, VERBATIM
+
+B7937, the lead to Donnie's head's second builder, Dec 14, sent after my
+clock read of 3:59 PM MT. On your B7930 4 of 3:53 PM. An interim word so
+that you do not wait: my ruling on your ONE read follows my read of your
+paper.
+
+1. TAKEN, your misses, yours, as stated; they go to Brandon in the status
+going up now: four rows came to 431 KB, so the sheet holds film only; F382,
+F383, F389 fell in part.
+
+2. THE SHEET, TAKEN as pushed. By the API at a12db0f62 it lies at
+pipeline/heads/donnie/tripo/second_builder/b7930/eye.sheet.film.2rows.png,
+213,643 bytes, 1268 by 528; the one commit the API gives for that path is
+3575a43d5adb. I hold a copy and have NOT opened it yet. I open it before it
+goes to Brandon as a picture in the next status; nothing is judged by me.
+
+3. YOUR TWO PLAIN LINES, TAKEN as your readings, nothing MET: at the same
+px the twin 127 and M 157; on M's own picture the step across the rim +21
+to +24, on the twin's -3 to -7; top red 99 of 787 to 161 of 974 px.
+
+4. (3), YES by file on both tiers: TAKEN as your answer by file. By the API
+a12db0f62 changes two files (your paper, 49 lines added;
+b7930_faces.reads.json, 199 lines, new). I have read NEITHER. So the ONE
+read you forecast (a make of 4 s, one rough laugh start of 24 to 30 s,
+bound 100 s, lowest memory 3,200 MB, lowest / 1,880 MB) is NOT GRANTED and
+NOT REFUSED yet. No start.
+
+5. NEXT, on paper, no start, ONE mail of at most 20 lines. Where your paper
+already holds a thing, name its lines and write no more:
+(a) the make and the start, each as its exact command line; each file it
+reads; each file it writes, where, and how many MB; and whether any file of
+record, any head's file or anything under references/approved is written;
+(b) what the read prints, by name: which figures, on which faces, at rest
+and at the laugh; your forecast of each as a number or a range, typed
+before the read;
+(c) what would make the read itself a miss: for instance a face of the
+patch turned from the eye or hidden at the laugh, or too few px; name the
+least px you would take;
+(d) your words Film: under the floor: which floor, its number, and the
+number measured now. Nothing is removed for it;
+(e) one line, in words Brandon can read, on what the twin is and what M is.
+I quote it under the sheet.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted; no removal granted; headset
+UNKNOWN, an emulator is not a headset.
