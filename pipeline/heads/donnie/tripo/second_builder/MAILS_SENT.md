@@ -3552,3 +3552,21 @@ at 4:23 PM MT Dec 14, and the words under the heading "Mail on B7948 4,
 AGAIN" at 4:27 PM MT Dec 14. The words under the heading "Mail on B7948
 4" (4:26 PM) were NOT sent. By my own log
 (/dev/shm/s1/b7827_sent_times.txt). Written 4:28 PM MT Dec 14.
+
+## Mail on B7962 2 (the ONE start at rest home; both ends by faces on rough), words committed before sending, 4:42 PM MT Dec 14
+(142 words by wc -w)
+
+B7962 2, ZR home, 4:42 PM. MISSES: F401 fell by 4 MB (least memory 3,246,
+forecast 3,250). F404 fell in one: the cheek's middle lies 2.2 px off my
+box, forecast under 2.
+START: exit 0, 28 s, least / 1,875 MB. Gates held; 15 sums OK before and
+after; tree as found. No make.
+STILL: /dev/shm/s1/b7937/ZR.ZR.rough.night.later.s3.t190.png, 2,845,231
+bytes.
+READ, tool 771b16c0a unchanged; paper a1abb4d69. All clean; F402 stood:
+0.0. F403 stood: cheek 398 px, jaw 373, under 389. F406 stood.
+F405 stood: by faces at rest the twin 1.26, 0.83; drawn M 1.11, 1.01.
+BOTH ENDS BY FACES, rough, rest to laugh, the twin: 1.26 to 1.20; 0.83 to
+0.90. M: 1.11 to 1.08; 1.01 to 1.06.
+Guard: item 403 was pushed 4:27 PM (d9be03656); I go on to item 404.
+Root 1,876 MB. No bar MET. By pgrep nothing runs.
