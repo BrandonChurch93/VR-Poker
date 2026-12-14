@@ -1,0 +1,23 @@
+PAPER.B7940.227 (men_builder, 4:09 PM MT, Dec 14). THE THREE UNKNOWNS OF PAPER.B7940.223, read to the end of what .224 to .226 named. By file at 07307998 (git grep, git show), one python3 on a pipe from git show of config/showcase.json and on my two copies, nothing written but this paper and prints in /dev/shm. No start, no fetch, no checkout. NOTHING IS MET.
+
+MISSES FIRST
+- THE COUNT I MAILED AT 4:02 PM IS CHANGED: I said ten walkers. By file there are FIFTEEN readers that can take wrist.ts's text or the build's text: the ten, tools/gate.mjs (the lead's read), and four more found here and in .223: tools/parts.mjs, src/sound/testing/played.mjs, tests/page.b3361-unreadkeys.test.ts, and two that read only what the build makes (tests/page.b3343-brandstrings.test.ts, tests/page.b4130-brandshown.test.ts). The cut 756010c1 was made before these were read. Every one of them answers the same before and after (below); had one differed the cut would have been made on a short list.
+- Three forecasts where one was owed (.224, widened by .225, .226).
+- A POSSIBLE MISS: the grep of .224 (k) printed three word lines of pipeline/heads/vince/tripo/scratch/toothpick_ride_2.py, a script in a head's folder; read, not touched, not copied.
+- Two caps were passed and the rest waited one forecast: 26 files against 15 in (m).
+
+FORECASTS: CR1 STOOD. CR2 STOOD (src/sound/testing/played.mjs). CR3 STOOD (four tests build the page; none looks for a word the twelve lines hold). CS1, CS2, CS3 STOOD. CT1 STOOD.
+
+A LINE A READER: the ask, before, after
+- src/sound/testing/played.mjs (526 lines; l.48 to 200 read, and the pattern lines after). l.48 to 61: every .ts under src that is not a test, a .d.ts or under src/sound/testing. l.66 and l.84: REMARKS ARE BLANKED FIRST, line breaks kept; all it asks (names that stand for a sound's id, calls of the writers, quoted ids, l.87 to 145) is asked of the blanked text, and places are told by line. With remarks blanked as l.66 blanks them and trailing blanks dropped, my two copies have one sum (cb1fbfee748239b3), 227 lines each, lines 3 to 6 and 11 to 12 blank in both. SAME.
+- tools/parts.mjs l.37 blanks remarks the same way (with the many-lines flag): one sum likewise. SAME (as .223 said by count).
+- tests/page.b3361-unreadkeys.test.ts (113 lines, read whole). l.52 to 61: builds the page in memory; its "sources" are the page's files, each with its WHOLE text. l.64 to 66, 81: who reads a key of the groups manager and repo, on code lines only (remark lines out). l.107: each unread key NAME of manager and repo, as a whole word in any file's WHOLE text: A REMARK CAN REACH IT. Of manager's 8 keys and repo's 7, a whole word in the old copy: name; in the new: name; none differs. l.108: each unread value of 12 letters or more, first 40 letters, in the WHOLE text: A REMARK CAN REACH IT. 6 and 3 such values; found in the old copy 0, in the new 0. SAME.
+- tests/page.b3343-brandstrings.test.ts (35 lines, read whole): l.16, 26 to 35: two words looked for in what the build makes (perplexity.ai/computer/tasks, PERPLEXITY-FACTS). The twelve lines hold neither. SAME, whether or not a remark lives into the build.
+- tests/page.b4130-brandshown.test.ts: as .223.
+- Beside these, of all 367 string values of the config of 12 letters or more: first 40 letters found in the old copy 0, in the new 0. Config key names at any depth that stand as a word in the six old lines or the six new and not in both: 1, 2, on; none is a key of manager or repo; each stands in 366 files of src or more.
+- NOT readers of src's text: (k) 44 files with another walk word, nearly all .py and .sh of pipeline, globs of work folders; (l) src/scenes/men/headtable.tool.ts l.38 and src/scenes/sal/built/headsteps.tool.ts l.110 (.json of a folder), src/sound/testing/dealtable.mjs l.219 (.json records), src/ui/faceview.ts, src/world/bench/men.mjs, src/sound/HAND-OVER.md (no walk of src by their word lines); (m) thirteen tests that drive a browser or build src/sound/testing/offline.ts or the emulator, and nine .mjs of src/sound/testing that build offline.ts.
+
+WHAT STAYS NOT READ OR UNKNOWN BY NAME
+- Whether a remark lives into what the build makes (vite.config.ts not read). The words the four build readers look for are in neither copy's twelve lines, so their answers do not hang on it.
+- Whether the page walker's tsc and tree read a plain // line: STATED, not run (the lead's to rule, B7940 2).
+- A reader that walks by a word none of my greps asked.
