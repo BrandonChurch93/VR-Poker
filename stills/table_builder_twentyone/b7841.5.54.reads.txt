@@ -32,3 +32,12 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841aw.py
  n4 the top and A differ in at most 5 pairs.
  n5 on each tree the first tick with a pair is
     within 30 ticks after the pot's.
+
+THE TOOL RUN 3:43:42 PM MT, exit 0, 41 lines; written
+ 3:44:11 PM MT.
+FALLEN, written before anything further:
+ n3 FELL: A and OLD differ in 74 pairs, not in 10 at
+    most.
+ n4 FELL: the top and A differ in 8 pairs, not in 5
+    at most.
+ n1, n2, n5 STOOD.

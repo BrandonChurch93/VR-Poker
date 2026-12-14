@@ -1,0 +1,94 @@
+MY OWN DEFAULT, ENTRY 54 (B7922 4): THE POT AT 57,687 BY
+PAIR AND BY PIECE ON THREE PRINTS IN HAND. The table's
+second builder. Written 3:44:11 PM MT, Monday December
+14. By sum; no start; no removal; nothing typed in
+any file of record. One seed (2). The read, the rule,
+the tool and the forecasts were pushed first
+(ded184a8, 36e1b922: b7841.5.54.reads.txt and
+b7841aw.py.txt).
+BESIDE EVERY NUMBER: my probe gives a piece no
+further row after 8 still counts (the top's by its
+later rule; A's and OLD's by its earlier: e9c5898a);
+cast by my probes' prints; NOT CAST by the first
+table. Headset: UNKNOWN. A (1679c4e3) and OLD
+(cea4e0a2) are my scratch trees; nothing is offered.
+
+MEASURED: python3 /tmp/b7841aw.py > /home/user/prints/
+ b7841aw.raw.txt, run once 3:43:42 PM MT, exit 0, 41
+ lines, sha256 2834ee8ad1f6f0f41eb3f674104e0eed1e091f
+ 870627ba58979663e8bd7b7b12 (the raw is not pushed).
+ The pot at 57,687 ("[hand]" on the three prints; 22
+ pieces on each). Ticks are counted after the pot's.
+                               TOP      A      OLD
+  pair-ticks                   964     937     762
+  different pairs              119     111     112
+  ticks with a pair             90      90      76
+   the first / the last       1/90    1/90    1/76
+  most pairs on one tick        56      50      64
+   on tick                      63      63      64
+  a piece's last row, least     77      41      41
+   most                        101     101     101
+  drawn leaving before
+   its thing, pieces            10      10      10
+ The 10 are the same on the three, on the same
+ ticks (drawn < thing): stack.Donnie.13 26<41;
+ stack.Donnie.16 26<32; stack.Donnie.7 46<50;
+ stack.Donnie.9 26<53; stack.Sal.10 26<38;
+ stack.Sal.13 26<56; stack.Sal.5 46<59;
+ stack.Vince.11 46<62; stack.You.10 46<65;
+ stack.You.12 26<47.
+ BY PAIR: 135 pairs have a pair-tick on some tree; 53
+ have the same count on the three; 82 do not. Of the
+ 82 the top differs from A in 8 and A from OLD in 74.
+ Over the 82: TOP 456 | A 429 | OLD 254.
+ The ten pairs where the top and OLD are farthest
+ apart (TOP | A | OLD):
+  stack.Vince.11 + stack.You.10    29 | 29 | 4
+  stack.Sal.13 + stack.You.10      19 | 19 | 4
+  stack.Donnie.7 + stack.Donnie.9  16 | 16 | 3
+  stack.Donnie.7 + stack.Sal.13    16 | 16 | 3
+  stack.Donnie.9 + stack.You.10    15 | 15 | 2
+  stack.Donnie.9 + stack.Sal.13    20 | 20 | 8
+  stack.Donnie.7 + stack.Vince.11  13 | 13 | 2
+  stack.Donnie.7 + stack.You.10    13 | 13 | 2
+  stack.Sal.13 + stack.Vince.11    19 | 19 | 8
+  stack.Donnie.9 + stack.Vince.11  15 | 15 | 5
+ Each of the ten is a pair of two of the 10 pieces
+ drawn leaving before their thing.
+
+WHAT STANDS FROM THIS
+ a. In this pot the drawn leaves on the same ticks
+    on the three trees (two ticks: 26 and 46 after):
+    the cut by nth does not move them here. The top
+    and A differ by 27 pair-ticks (964 - 937) in 8
+    pairs; two of the 8 are printed, both with
+    stack.Donnie.8 (8 and 6 pair-ticks, 0 on A and
+    on OLD), a piece that A's and OLD's prints stop
+    early (e9c5898a; a piece's last row is 41 after
+    on A and OLD, 77 on the top). The other six of
+    the 8 are not printed (the tool's 30 lines).
+    So the 27 are NOT told apart from my probes'
+    limit.
+ b. A and OLD differ by 175 pair-ticks (937 - 762)
+    in 74 pairs: with the landing place raised, the
+    pairs among the pieces drawn leaving early are
+    fewer (the ten above: 175 on A, 41 on OLD), and
+    the last tick with a pair is 76 after, not 90.
+    Some pairs are more on OLD (stack.Donnie.4 +
+    stack.Donnie.7: 0 | 0 | 8).
+ c. On OLD the most on one tick is 64 (at 64 after);
+    on the top 56 (at 63 after).
+
+FORECASTS
+ FELL: k1 in half (the tool has no function for the
+ pairs); n3 (74 pairs, not 10 at most); n4 (8 pairs,
+ not 5 at most). STOOD: n1, n2, n5.
+
+WHAT THIS PAPER DOES NOT TELL
+ Why the 10 are drawn leaving before their thing in
+ a pot that goes by a hand (the hands' and the men's
+ files are not opened by me). The six unprinted
+ pairs of the 8. What is seen from a seat. More than
+ one seed. Any bar. FOUND, NOT MENDED; nothing
+ chosen, offered or laid; A, N, C and OLD stay
+ scratch.
