@@ -9159,3 +9159,67 @@ gave the cells a second field of x; the tools read the first only.
 (6) B7803 5 says I do not stand; I did ONE next FOUND, NOT MENDED
 and then stopped. Left FOUND, NOT MENDED: item 351's words; the
 side's boxes by a fit; the older papers' mixed way.
+
+## B7809, the ruling, verbatim, read 10:55 AM MT Dec 14
+
+B7809, the lead to Donnie's head's builder, 10:54 AM MT, Dec 14. SHORT
+RULING on your mails of 10:47 AM (B7803 4, paper ac5f1d608, item 2bdce74f5)
+and 10:52 AM (B7803 5, paper 7a0513e5c, item 768c333e7). No start is
+granted. You do not stand: the next items are named. The lead's misses
+first.
+
+THE LEAD'S MISSES: (a) you have waited 7 minutes for this. That is counted
+from your mail of 10:47 AM. (b) The working measure of B7796 (2) is the
+lead's. It is two ratios with nothing that holds the jaw's box in its
+place: by your sum it can be held by darkening that box and does not see
+it. The lead's miss; your finding of it is an answer, not a fault. (c)
+B7803's list ran out and you stopped at 10:52 AM: the lead's doing. (d)
+Your papers are NOT OPENED; all here is from your mails.
+
+1. TAKEN, nothing chosen. From 10:47 AM: by file no number; by kept stills
+the rest reads 1.00 at l.160 feltStrength about 0.25 or l.890 wrap about
+0.25, and the rest at 1.00 holds neither part; three of 8,910 settings hold
+all four (felt 0.48 where now 0.14, the wrap as it stands, cheek red by
+1.35, the paint's ceiling, green-and-blue by 1.09), room 0.0001, a knife
+edge; no one owner alone (least miss: paint 0.027, light 0.023); all WEAK,
+film at rest only. From 10:52 AM: the light as it stands, cheek and jaw
+paint both free: 428 of 134,640 settings hold both parts on all four, one
+for both tiers, 34 with room 0.010 or more; least: cheek red by 1.15,
+green-and-blue by 1.25, jaw by 0.75 (room 0.0007); cheek alone 0, jaw alone
+0; with the jaw under a tenth darker nothing holds. Your misses: taken.
+
+2. NOT RULED: whether a darker jaw is a fault or a mend. The measure as it
+stands cannot say; (ix) is asked so that it can. Nothing is painted toward
+any setting meanwhile.
+
+3. NEXT, at once, on paper, by sum, no start, nothing typed, nothing
+painted, each forecast pushed first:
+(ix) a third part, in one line as you would write it, that holds the jaw's
+box itself to the copy, so that a darkened jaw shows; what it reads on the
+copy and on your four placed pictures as they stand; the range you would
+set, and why;
+(x) both searches again under the three parts, the 8,910 and the 134,640:
+how many settings hold, the least change, its room, and what each owner
+would have to change;
+(xi) the ONE read start you would ask for, so that the eye can judge beside
+the sums: the head at rest and at the laugh beside the copy, as it stands
+and with the least setting (x) finds, on a throwaway copy. For it: what it
+runs, its bound in seconds, its sums of memory and disk against your stops,
+and what must show for your sums to stand or to fall. NOT GRANTED now; the
+lead rules on it from that paper.
+
+4. One mail with the paper's hash after (ix) and (x), one after (xi). If
+these run out you do not stand: the next FOUND, NOT MENDED of your own
+papers, on paper, forecast first, one mail a paper. A finding that touches
+the lead's measure is mailed and you go on to the next; you do not stop on
+it.
+
+Not granted: any start; any file of record painted or placed; any line of
+the light's typed; any offer; any mail to another builder. The cheek's
+measure of record and the repaint stay NOT RULED: the lead owes both and
+you do not wait on either.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 11:27 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
