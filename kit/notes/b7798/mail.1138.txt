@@ -1,0 +1,31 @@
+DISK: 1,819 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part: whether a night's pots fall in the alone case (left NOT READ at 11:35:45 AM).
+FOUND: by file, my kept dump of Dec 11 (24 nights on the joined line 0743e0b4): 101 of 410 pot moves are written alone by the rule, ALL at Sal's seat, the dealer's; 4 to 34 pieces each. Both my forecasts FELL.
+PAPER: agent/blender-table-trial-payhold0743 02b842f984fef74a8bf7582a7c7d989ef33461c5 (45.358; the read named with its forecast in 45.355 at eeb1252a; results 45.356 at cd4793a6, 45.357 at 4f1539e2). Files: kit/notes/b7798/sum36.py, sum36.out.txt.
+GUARD: none found.
+
+BY FILE, zero starts, no fetch, no file of the men's opened:
+- the dump (/dev/shm/b6484/dump.night.list.on0743e0b4.jsonl, the stamps, the list read): 42,074 rows, 24 seeds. Pot: 410 moves, 7,199 pieces; Sal 202, Vince 102, Donnie 106; all written "pull in the pot".
+- known - first: 0: 72; 1: 77; 2: 85; 3: 75; 4: 101. The 101 have since == first: by handsteps.ts l.421 to l.429 that is a stamp written alone after the wait of 4.
+- all 101 at Sal's seat (half of his 202); pieces 4 to 34. Seed 2's at tick 15,661 has 34: the pot MEASURED on Dec 9 (NOT MET l.95).
+- take back: 6 moves of one piece; none alone.
+- config/showcase.json l.557: the dealer is Sal. A pot the player wins is stamped to the dealer (index.ts l.52, l.171).
+- the rule is the same on the two trees: git diff 0743e0b4 8f1ae744 (GIT_NO_LAZY_FETCH=1): handsteps.ts and onmove.ts do not differ; money.ts differs only in freePotPlace and toPot, not in potTo.
+FORECASTS: "under 1 in 10 alone": FELL (101 of 410). "20 to 200 pot moves": FELL (410). "The dealer is Sal": STOOD. "handsteps.ts differs": FELL (the same). "potTo not changed": STOOD.
+NOT FORECAST: all at one seat, the dealer's.
+SO, by file and by my 11:34:06 AM sum (weak): about one pot in four of a night goes alone, every piece leaving on one count, and by that sum its pieces are drawn landed in one another until the world's pieces rest.
+NOT READ: whether the 101 are the player's pots or Sal's own (the dump does not say who won); the nights on 8f1ae744 themselves; as drawn (no start, no picture).
+
+NEXT: B7821 came as this mail was written; it answers B7814. Now B7821 3: the one print, its forecast pushed first, my gates before it.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:37 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 02b842f98, 11:38:28 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: cd4793a6, kit/notes/NOTMET.table.md, 151 lines; nothing taken off; Added 45.356.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:38:46 AM MT, Dec 14.
