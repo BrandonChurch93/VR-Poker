@@ -127,3 +127,25 @@ ONE SEARCH MORE OF MY OWN RAWS, NAMED FIRST:
      07307998.raw.txt (if there), at most 6 lines.
  FORECAST
  s10 the page of two had its least over 5,000 MB.
+
+r12 MADE 3:41:31 PM MT; written 3:42:02 PM MT. s10 STOOD
+ (the page of two: 41 s by the wall, least 5,520 MB
+ available; its takes 8 s, least 6,732 MB). The
+ paper follows as b7922.3.paper.txt.
+
+ONE SUM MORE, NAMED BEFORE IT IS MADE (3:42:22 PM MT):
+ the paper's part 2 says how many things have left
+ at each of six ticks; that is to be counted, not
+ said.
+ m2 ONE awk on the top's print, rows of the pot at
+    15661: for each piece the first tick on which
+    field 4 (the thing's place) differs from field 4
+    of its first row, and the same for field 5 (the
+    drawn place); then at 15664, 15668, 15679, 15700,
+    15730 and 15762 the count of pieces whose first
+    such tick is at or before it, for the thing and
+    for the drawn; and the count of pieces. Print
+    only.
+ FORECAST
+ s11 things: 1, 2, 6, 13, 23, 34 of 34.
+ s12 drawn: 0, 34, 34, 34, 34, 34.
