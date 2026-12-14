@@ -108,3 +108,10 @@ ONE SEARCH MORE OF MY OWN PROBE, NAMED FIRST
  j7 l8 gives ONE line or two where "path" is given
     when the thing's data.path is set and "rest"
     otherwise.
+
+l8 MADE 4:00:33 PM MT; written 4:00:57 PM MT.
+ j7 STOOD: line 410 of my probe gives the row's
+ word as "path" when t.data.path is set and "rest"
+ otherwise (line 372 does the like for another
+ list). No takeSince is printed by that line.
+NO LOOK MORE IS NAMED. The paper follows.

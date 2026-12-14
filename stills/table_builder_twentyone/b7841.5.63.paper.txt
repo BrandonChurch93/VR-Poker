@@ -1,0 +1,80 @@
+ENTRY 63, MY OWN DEFAULT: ON THE TOP'S SEED 2 PRINT,
+THE PAIRS OF ENTRY 60 BY MY ROW'S WORD "path" OR
+"rest". The table's second builder. Written
+4:00:57 PM MT, Monday December 14. No start; no
+removal; nothing typed in any file of record. A sum
+on ONE print in hand, cast by my probe and NOT CAST
+by the first table. One seed (2). My probe gives a
+piece no further row after 8 still counts.
+Headset: UNKNOWN. Looks, tool and forecasts were
+pushed first (b7841.5.63.reads.txt, 117 lines,
+commits ae395bd7 to this one's parent; the tool
+whole as b7841bd.py.txt in 1da88793).
+
+CORRECTION to entry 62's paper, item 3 (one line):
+ its list of passes left out lines 647, 662 and 663
+ to 667 of things.ts, which pass a thing by only
+ when the height asked at is the thing's own; pileAt
+ asks at 1e9, so they do not bear on its item 5.
+
+THE PRINT
+ /home/user/prints/b7715.potcast.07307998.s2.ticks.txt
+ MEASURED (wc -l): 14,314 lines. MEASURED (awk
+ -F'\t' 'NR>1{c[$7]++}...', whole in the reads
+ file, l2): field 7 is "path" on 11,757 rows, "rest"
+ on 2,545, and the words "step mm" on the 11 heads
+ of the later pots.
+ BY FILE, my own probe (grep, l8): line 410 of
+ zz_potcast.print11.test.ts writes "path" when
+ t.data.path is set and "rest" otherwise. STATED,
+ from my earlier papers and not looked at again
+ here: that this print was cast by that probe.
+
+MEASURED (python3 /tmp/b7841bd.py, one run, exit 0;
+raw in /home/user/prints/b7841bd.raw.txt, not
+pushed). Entry 60's rule of a pair and of BEFORE,
+AFTER and UNDER WAY, unchanged; the six pots drawn
+leaving on one tick on the top (15661, 22653, 39446,
+48545, 52447, 62095):
+                     pair-  both    one of  both
+                     ticks  "path"  each    "rest"
+ both BEFORE            60      60       0       0
+ both AFTER             12       0       0      12
+ one BEFORE one AFTER    0       0       0       0
+ a piece UNDER WAY  23,124  22,967     156       1
+ The four sums are entry 60's (60 | 12 | 23,124).
+ Piece-ticks of the six pots by the piece's own
+ state and word:
+  BEFORE    "path"   280   "rest"     0
+  UNDER WAY "path" 5,203   "rest"    18
+  AFTER     "path"   669   "rest" 3,828
+ Rows with a field 7 that is neither word: 0.
+
+BESIDE ENTRY 62 (by file, not by run)
+ Entry 62 read that the pile's rule on the top
+ passes by a thing whose data.path is set unless
+ its takeSince is a number. On this print 22,967 of
+ the 23,124 pair-ticks with a piece under way have
+ the word "path" on BOTH pieces. My probe prints no
+ takeSince, so whether any of those pieces "stands
+ yet" by line 169 is NOT TOLD. FOUND, NOT MENDED.
+
+FORECASTS
+ FELL: i2 ("rest" is not on more than half of the
+ rows); j3 (one pair-tick of the 23,124 is both
+ "rest"); j6 (the lines shown did not hold the
+ row's word). NOT TOLD by its own search: j5 (told
+ afterwards by l8, j7).
+ STOOD: i1, i3, i4, j1, j2, j4, j7.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Whether takeSince is set on any piece of a pot.
+ - The same split on OLD, N, C or A, or on seed
+   1987: the top's seed 2 print alone is summed.
+ - Whether the pile's rule was asked at all for a
+   piece of the pot on these ticks, and by whom:
+   cards.ts 202 is not read; no file of the men's
+   or the hands' is opened.
+ - What is seen from a seat. Nothing is run but the
+   sum.
+ - Nothing is chosen, named, offered or laid.
