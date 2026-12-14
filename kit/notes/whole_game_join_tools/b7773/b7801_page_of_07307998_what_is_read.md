@@ -26,7 +26,7 @@ The folder: /home/user/workspace/VR-Poker/dist, built Dec 12, 6:34 AM MT from 07
 ## The third reader's (STATED by him; his mails, in my notes)
 
 - His whole read, Dec 12: 841 files, 33 red rows by name (browser 9, nights 0, unit 24), the same 33 as on 0743e0b4.
-- His turns since, to his mail of 10:19:07 AM today, 169 turns of the headset file and the reload file: the film reload row red 169 of 169 (prints 62 to 65 s); the rough reload row red 10 of 169 (red by turns; the prints of the reds 5.02 to 5.27 s against 5; all 10 in turns where the file ran 500 s or over); the B754 headset row FELL ONCE (turn 107, CAUSE UNKNOWN); the headset file's suite FELL ONCE (turn 122, CAUSE UNKNOWN). The count stays 33 against 36 (B7773).
+- His turns since, to his mail of 10:19:07 AM today, 169 turns of the headset file and the reload file: the film reload row red 169 of 169 (prints named in his mails that I hold here: 62.66, 63.531, 64.53 s); the rough reload row red 10 of 169 (red by turns; the last two reds' prints 5.268 and 5.021 s against 5; all 10 in turns where the file ran 500 s or over); the B754 headset row FELL ONCE (turn 107, CAUSE UNKNOWN); the headset file's suite FELL ONCE (turn 122, CAUSE UNKNOWN). The count stays 33 against 36 (B7773).
 
 ## What none of this tells (UNKNOWN)
 
