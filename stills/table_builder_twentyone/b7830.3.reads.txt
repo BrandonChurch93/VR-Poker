@@ -167,3 +167,31 @@ FALLEN, written before any further read or run:
  not rule M's: my tool b7824p counted a drop on the end
  tick on the heights after M, and M changed nothing there.
  q1, q3, q6 STOOD.
+
+SIXTH OF MY ORDER, named 12:33:04 PM MT: THE STEP ONTO THE END
+TICK, ON N AND UNDER R
+ THE TOOL: /tmp/b7824r.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7824r.py.txt before it is run. It
+ reads my two prints and writes nothing but its own print.
+ For every piece of the 12 pots with a tick before its end
+ tick: the step in height onto the end tick on N as printed
+ and on S_N (N with rule R laid in memory); counts over 6
+ mm, down and up; the pieces over 6 mm on one file and not
+ on the other, by name; how far the tick before the end
+ tick stands over the last height; how far the end tick
+ itself stands over the last height on N (0, 6, 12, more).
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824r.py > b7824r.raw.txt
+ FORECAST
+ r1 over 6 mm on S_N less over 6 mm on N: 7 pieces more
+    (570 less 563 of 0be61a70).
+ r2 over 6 mm on S_N and not on N: 7 to 9 pieces, each a
+    step down; among them stack.Donnie.5 (11.72) and
+    stack.Vince.5 (17.81) of 22,653 and stack.Donnie.17
+    (6.33) of 48,545. Over 6 mm on N and not on S_N: 0 to 2.
+ r3 pieces R changes on the end tick itself: 7 to 20.
+ r4 the end tick over the last height on N: 0 on most; 6 or
+    12 on 7 to 30 pieces; under on 0.
+ r5 the largest step onto the end tick: N under 12 mm; S_N
+    17.81 mm.
+ r6 EXIT 0 inside 60 s.

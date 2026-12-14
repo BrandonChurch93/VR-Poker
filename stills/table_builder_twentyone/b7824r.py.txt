@@ -1,0 +1,66 @@
+# B7824 3 (iv), sixth of my order: by sum on my own two prints, no start. The step onto the end tick of every piece
+# (height on the end tick less height on the tick before), on N as printed and on S_N (N with rule R of B7810 6 laid
+# in memory); by name where it is over 6 mm on one and not on the other; how far over its last height each comes in
+# (height on the tick before the end tick less the last height). Print only.
+from collections import defaultdict
+P='/home/user/prints/'
+OLD=P+'b7640.potcast.cea4e0a2.s2.ticks.txt'; N=P+'b7599.p3.potcast.5a950737.s2.ticks.txt'
+E=0.005
+def load(F):
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        a=None
+        if len(c)>16 and c[6]=='path':
+            try: a=float(c[16])
+            except ValueError: a=None
+        cur[c[1]][int(c[0])]=[d,c[6],a]
+    return pots,order
+po,oo=load(OLD); A={}
+for name in oo:
+    for i in po[name]:
+        for t,r in po[name][i].items():
+            if r[2] is not None: A[(name,t,i)]=r[2]
+def ld(r):
+    ts=sorted(r); fin=r[ts[-1]][0]
+    return ts,next(t for t in ts if abs(r[t][0][0]-fin[0])<E and abs(r[t][0][2]-fin[2])<E)
+pn,on=load(N)
+rows=[]; tot=0; chE=0; chP=0
+for name in on:
+    pot=name.split(' pot at ')[1].split(' ')[0]
+    for i in sorted(pn[name]):
+        r=pn[name][i]; ts,Ld=ld(r); tot+=1
+        if Ld==ts[0] or (Ld-1) not in r: continue
+        yb=r[Ld-1][0][1]; yn=r[Ld][0][1]; fin=r[ts[-1]][0][1]; ys=yn; any=False
+        for t in ts:
+            if t<Ld or r[t][1]!='path': continue
+            a=A.get((name,t,i))
+            if a is None: continue
+            dy=a-r[t][0][1]
+            if abs(dy)<E or abs(dy-6*round(dy/6))>=0.015: continue
+            any=True
+            if t==Ld: ys=a
+        if any: chP+=1
+        if ys!=yn: chE+=1
+        rows.append((pot,i,Ld,yb,yn,ys,fin))
+print('pieces in the 12 pots: %d; with a tick before the end tick: %d; pieces R changes at all: %d; pieces R changes on the end tick itself: %d'%(tot,len(rows),chP,chE))
+on6=[x for x in rows if abs(x[4]-x[3])>6+E]; os6=[x for x in rows if abs(x[5]-x[3])>6+E]
+print('step onto the end tick over 6 mm: N %d pieces (down %d, up %d); S_N %d pieces (down %d, up %d)'%(len(on6),sum(1 for x in on6 if x[4]<x[3]),sum(1 for x in on6 if x[4]>x[3]),len(os6),sum(1 for x in os6 if x[5]<x[3]),sum(1 for x in os6 if x[5]>x[3])))
+print('largest step onto the end tick: N %.2f mm; S_N %.2f mm'%(max(abs(x[4]-x[3]) for x in rows),max(abs(x[5]-x[3]) for x in rows)))
+new=[x for x in os6 if x not in on6]; gone=[x for x in on6 if x not in os6]
+print('over 6 mm on S_N and not on N: %d pieces'%len(new))
+for x in new: print('   %s of %s, end tick %d: before %.2f; N %.2f (step %+.2f); S_N %.2f (step %+.2f); last height %.2f'%(x[1],x[0],x[2],x[3],x[4],x[4]-x[3],x[5],x[5]-x[3],x[6]))
+print('over 6 mm on N and not on S_N: %d pieces'%len(gone))
+for x in gone: print('   %s of %s, end tick %d: before %.2f; N %.2f (step %+.2f); S_N %.2f (step %+.2f); last height %.2f'%(x[1],x[0],x[2],x[3],x[4],x[4]-x[3],x[5],x[5]-x[3],x[6]))
+oth=[x for x in rows if x[5]!=x[4] and x not in new and x not in gone]
+print('R changes the end tick and the step is over 6 mm on both or on neither: %d pieces'%len(oth))
+for x in oth[:12]: print('   %s of %s, end tick %d: before %.2f; N %.2f (step %+.2f); S_N %.2f (step %+.2f); last height %.2f'%(x[1],x[0],x[2],x[3],x[4],x[4]-x[3],x[5],x[5]-x[3],x[6]))
+ov=[x[3]-x[6] for x in rows]
+print('the tick before the end tick over the last height: over 6 mm on %d pieces; over 12 mm on %d; under by over 6 mm on %d; within 1 mm on %d; the largest over %.2f mm; the largest under %.2f mm'%(sum(1 for v in ov if v>6+E),sum(1 for v in ov if v>12+E),sum(1 for v in ov if v<-6-E),sum(1 for v in ov if abs(v)<=1),max(ov),-min(ov)))
+ovn=[x[4]-x[6] for x in rows]
+print('the end tick itself over the last height on N: 0 on %d pieces; 6 on %d; 12 on %d; 18 or more on %d; under on %d; other %d'%(sum(1 for v in ovn if abs(v)<E),sum(1 for v in ovn if abs(v-6)<0.015),sum(1 for v in ovn if abs(v-12)<0.015),sum(1 for v in ovn if v>17.9),sum(1 for v in ovn if v<-E),sum(1 for v in ovn if v>E and abs(v-6)>=0.015 and abs(v-12)>=0.015 and v<=17.9)))
