@@ -1,0 +1,360 @@
+{
+ "what": "B7876 6, own list: the gate's floor read in film at rest as the bounce and the fill by their own kept stills; the sum with that floor beside the drawn; no fitted number",
+ "cheek": {
+  "px in the box; read (unburnt in all eight stills)": [
+   356,
+   352
+  ],
+  "lightness on the px, the knee undone: median of the box; of its thirds (darkest, middle, lightest by the light with the felt at 0)": {
+   "the bounce (A less N)": [
+    0.1005,
+    0.0949,
+    0.1008,
+    0.1165
+   ],
+   "the bounce again (B2 less A), CHECK": [
+    0.1008,
+    0.095,
+    0.1008,
+    0.1163
+   ],
+   "the fill (A less H)": [
+    0.0183,
+    0.0172,
+    0.0182,
+    0.021
+   ],
+   "the bounce and the fill: THE FLOOR READ": [
+    0.1185,
+    0.1121,
+    0.1187,
+    0.1376
+   ],
+   "the light with the felt at 0": [
+    0.1187,
+    0.1127,
+    0.119,
+    0.2453
+   ],
+   "what is left (the light with the felt at 0 less the floor read)": [
+    0.0011,
+    0.0,
+    0.0007,
+    0.1065
+   ],
+   "the top (A less T) and the man's fill (A less FM), added": [
+    0.0,
+    0.0,
+    0.0,
+    0.0776
+   ]
+  },
+  "box means: the bounce by N over the bounce by B2; the fill over the bounce": [
+   1.0002,
+   0.1812
+  ],
+  "px where the fill reads under 0; where the floor read is over the light with the felt at 0": [
+   0,
+   100
+  ],
+  "DRAWN over the plain paint laid, lightness in LEVELS": 0.9921,
+  "the model over the plain paint laid, lightness in LEVELS; [px the gate would hold shut; of those, showing felt]": {
+   "the knee and the gate, floor = the BOUNCE and the FILL as read, px by px (no fitted number)": [
+    0.9923,
+    [
+     1,
+     0
+    ]
+   ],
+   "the knee and the gate, floor = the bounce alone, px by px": [
+    0.988,
+    [
+     4,
+     0
+    ]
+   ],
+   "the knee and the gate, floor 0.13 (a FIT, CHECK)": [
+    0.9918,
+    [
+     4,
+     0
+    ]
+   ],
+   "the knee and the gate, floor 0.14 (a FIT, CHECK)": [
+    0.9931,
+    [
+     2,
+     0
+    ]
+   ]
+  }
+ },
+ "jaw": {
+  "px in the box; read (unburnt in all eight stills)": [
+   344,
+   344
+  ],
+  "lightness on the px, the knee undone: median of the box; of its thirds (darkest, middle, lightest by the light with the felt at 0)": {
+   "the bounce (A less N)": [
+    0.116,
+    0.1102,
+    0.1136,
+    0.1307
+   ],
+   "the bounce again (B2 less A), CHECK": [
+    0.1203,
+    0.1115,
+    0.1195,
+    0.1341
+   ],
+   "the fill (A less H)": [
+    0.0212,
+    0.0205,
+    0.0208,
+    0.0232
+   ],
+   "the bounce and the fill: THE FLOOR READ": [
+    0.1372,
+    0.1306,
+    0.1345,
+    0.1537
+   ],
+   "the light with the felt at 0": [
+    0.2801,
+    0.2387,
+    0.2801,
+    0.3363
+   ],
+   "what is left (the light with the felt at 0 less the floor read)": [
+    0.1437,
+    0.1082,
+    0.1437,
+    0.1876
+   ],
+   "the top (A less T) and the man's fill (A less FM), added": [
+    0.0846,
+    0.0738,
+    0.0855,
+    0.0978
+   ]
+  },
+  "box means: the bounce by N over the bounce by B2; the fill over the bounce": [
+   0.9742,
+   0.1818
+  ],
+  "px where the fill reads under 0; where the floor read is over the light with the felt at 0": [
+   0,
+   0
+  ],
+  "DRAWN over the plain paint laid, lightness in LEVELS": 1.0123,
+  "the model over the plain paint laid, lightness in LEVELS; [px the gate would hold shut; of those, showing felt]": {
+   "the knee and the gate, floor = the BOUNCE and the FILL as read, px by px (no fitted number)": [
+    1.0123,
+    [
+     9,
+     0
+    ]
+   ],
+   "the knee and the gate, floor = the bounce alone, px by px": [
+    1.0158,
+    [
+     16,
+     0
+    ]
+   ],
+   "the knee and the gate, floor 0.13 (a FIT, CHECK)": [
+    1.0133,
+    [
+     18,
+     1
+    ]
+   ],
+   "the knee and the gate, floor 0.14 (a FIT, CHECK)": [
+    1.0121,
+    [
+     16,
+     0
+    ]
+   ]
+  }
+ },
+ "under": {
+  "px in the box; read (unburnt in all eight stills)": [
+   424,
+   424
+  ],
+  "lightness on the px, the knee undone: median of the box; of its thirds (darkest, middle, lightest by the light with the felt at 0)": {
+   "the bounce (A less N)": [
+    0.1061,
+    0.0841,
+    0.107,
+    0.1446
+   ],
+   "the bounce again (B2 less A), CHECK": [
+    0.104,
+    0.0834,
+    0.1088,
+    0.1473
+   ],
+   "the fill (A less H)": [
+    0.0175,
+    0.0154,
+    0.0194,
+    0.0227
+   ],
+   "the bounce and the fill: THE FLOOR READ": [
+    0.124,
+    0.0996,
+    0.1267,
+    0.1673
+   ],
+   "the light with the felt at 0": [
+    0.3352,
+    0.2525,
+    0.3368,
+    0.5703
+   ],
+   "what is left (the light with the felt at 0 less the floor read)": [
+    0.2083,
+    0.1493,
+    0.209,
+    0.3929
+   ],
+   "the top (A less T) and the man's fill (A less FM), added": [
+    0.1211,
+    0.0966,
+    0.1206,
+    0.3446
+   ]
+  },
+  "box means: the bounce by N over the bounce by B2; the fill over the bounce": [
+   0.986,
+   0.1817
+  ],
+  "px where the fill reads under 0; where the floor read is over the light with the felt at 0": [
+   0,
+   0
+  ],
+  "DRAWN over the plain paint laid, lightness in LEVELS": 1.0,
+  "the model over the plain paint laid, lightness in LEVELS; [px the gate would hold shut; of those, showing felt]": {
+   "the knee and the gate, floor = the BOUNCE and the FILL as read, px by px (no fitted number)": [
+    1.0,
+    [
+     130,
+     0
+    ]
+   ],
+   "the knee and the gate, floor = the bounce alone, px by px": [
+    1.0,
+    [
+     186,
+     1
+    ]
+   ],
+   "the knee and the gate, floor 0.13 (a FIT, CHECK)": [
+    1.0,
+    [
+     163,
+     1
+    ]
+   ],
+   "the knee and the gate, floor 0.14 (a FIT, CHECK)": [
+    1.0,
+    [
+     147,
+     1
+    ]
+   ]
+  }
+ },
+ "the plain paint laid": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1021,
+   1.0196,
+   0.9571,
+   0.9965
+  ],
+  "less as DRAWN": [
+   -0.0124,
+   0.0204,
+   -0.0118,
+   0.0046
+  ],
+  "the largest miss of the four": 0.0204
+ },
+ "the knee and the gate, floor = the BOUNCE and the FILL as read, px by px (no fitted number)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1144,
+   0.9995,
+   0.9688,
+   0.9913
+  ],
+  "less as DRAWN": [
+   -0.0001,
+   0.0002,
+   -0.0,
+   -0.0007
+  ],
+  "the largest miss of the four": 0.0007
+ },
+ "the knee and the gate, floor = the bounce alone, px by px": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1193,
+   0.9917,
+   0.9722,
+   0.9898
+  ],
+  "less as DRAWN": [
+   0.0048,
+   -0.0076,
+   0.0034,
+   -0.0021
+  ],
+  "the largest miss of the four": 0.0076
+ },
+ "the knee and the gate, floor 0.13 (a FIT, CHECK)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1153,
+   0.998,
+   0.9698,
+   0.9908
+  ],
+  "less as DRAWN": [
+   0.0008,
+   -0.0012,
+   0.001,
+   -0.0012
+  ],
+  "the largest miss of the four": 0.0012
+ },
+ "the knee and the gate, floor 0.14 (a FIT, CHECK)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1137,
+   1.0005,
+   0.9686,
+   0.9912
+  ],
+  "less as DRAWN": [
+   -0.0008,
+   0.0013,
+   -0.0002,
+   -0.0007
+  ],
+  "the largest miss of the four": 0.0013
+ },
+ "as DRAWN": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1145,
+   0.9993,
+   0.9688,
+   0.9919
+  ],
+  "less as DRAWN": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.0
+ }
+}
