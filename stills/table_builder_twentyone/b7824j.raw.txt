@@ -1,0 +1,8 @@
+OLD cea4e0a2
+   AT THE LAST TICK, pairs of pieces under 6 mm apart in height, by flat distance: under 25: 1 (the least 6.48 mm); 25 to under 63: 0; 63 or more: 99 (the least 63.23 mm)
+      52447 [hand] | stack.Donnie.0 and stack.Sal.9 | flat 6.48 mm | heights 839.00 and 839.00
+   AS PRINTED, pairs from under | from over, by the width D of the count: D 63: 58 | 205; D 55: 38 | 169; D 50: 27 | 147; D 45: 19 | 136; D 40: 16 | 130; D 35: 13 | 117; D 30: 10 | 106; D 25: 10 | 101
+N 5a950737
+   AT THE LAST TICK, pairs of pieces under 6 mm apart in height, by flat distance: under 25: 1 (the least 6.48 mm); 25 to under 63: 0; 63 or more: 99 (the least 63.23 mm)
+      52447 [hand] | stack.Donnie.0 and stack.Sal.9 | flat 6.48 mm | heights 839.00 and 839.00
+   AS PRINTED, pairs from under | from over, by the width D of the count: D 63: 51 | 195; D 55: 29 | 156; D 50: 19 | 135; D 45: 11 | 125; D 40: 8 | 119; D 35: 5 | 106; D 30: 2 | 95; D 25: 2 | 90

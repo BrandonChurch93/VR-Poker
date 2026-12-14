@@ -106,3 +106,7 @@ A SECOND SUM FOR (i), because i1 fell: /tmp/b7824j.py,
  j2 the counts at D 63 are the read's (OLD 58 | 205, N 51 |
     195) and fall with D; at D 25 neither is 0.
  j3 EXIT 0 inside 60 s.
+
+THE RUN OF THE SECOND SUM, made 12:17:18 PM MT: EXIT 0 in
+ 1 s (b7824j.raw.txt, 8 lines by wc -l).
+ j1, j2, j3 STOOD. None fell.

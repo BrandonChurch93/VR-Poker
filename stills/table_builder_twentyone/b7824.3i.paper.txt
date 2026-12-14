@@ -1,0 +1,131 @@
+B7824 (3)(i): THE PAIRS THAT CROSS FROM UNDER AND FROM OVER:
+the least change that by sum leaves none
+On paper, by sum on my own kept prints, seed 2 alone. No
+start; nothing typed in the game's files. The table's
+second builder, written 12:18:08 PM MT, Monday December 14.
+Every number NOT CAST by the first table. Headset: UNKNOWN.
+Nothing called MET or NOT MET.
+
+MY MISSES (1)
+ 1. Forecasts i1 and i5 FELL and i4 fell in part (below);
+    written and pushed (b5572122) before the second sum.
+
+GUARD: nothing in B7824 3 (i) differs from my papers.
+
+READS AND TOOLS, each named in a pushed line first:
+ b7824.3.reads.txt (747bbc35, a6922b9b, fba83e76, b5572122).
+ MEASURED: in /home/user/prints,
+  timeout 600 python3 /tmp/b7824i.py > b7824i.raw.txt
+   (EXIT 0, 1 s, 13 lines), rule and forecast pushed first;
+  timeout 600 python3 /tmp/b7824j.py > b7824j.raw.txt
+   (EXIT 0, 1 s, 8 lines), rule and forecast pushed first.
+ The prints summed: OLD = cea4e0a2 (print of B7640), N =
+ 5a950737 (print of B7599); each 200 pieces, 12 pots.
+
+THE COUNT, as my read of B7474 has it: a piece on its way
+ (from its first move to the tick before it is first drawn
+ at its end place flat) against a piece at its end, their
+ middles under 63 mm apart flat, their heights under 6 mm
+ apart; from under if its middle is the lower.
+
+1. THE LEAST CHANGE THAT LEAVES NONE, BY THE SUM: RULE M,
+ the least lift, typed nowhere: on each tick of its way a
+ piece is drawn at the lowest height at or above its own at
+ which no piece at its end within 63 mm flat is under 6 mm
+ from it in height. Rule L (at or above the top of every
+ such piece) also leaves none and changes more.
+                                 OLD                N
+                           as is    M     L   as is   M    L
+  pairs from under            58    0     0     51    0    0
+  pairs from over            205    0     0    195    0    0
+  rows changed                 -  497   660      -  452  599
+  pieces changed               -  121   132      -  109  115
+  the largest lift, mm         - 38.93 65.80     - 38.93 39.62
+  the largest step of height
+   in a tick on a way, mm  25.19 43.50 66.00 25.19 43.50 43.50
+  steps over 6 mm on ways    577  655   717    563  629  651
+   on pieces                 100  125   141     98  117  123
+  a drop over 6 mm on the
+   end tick: pieces            0   10    28      0    2    3
+   the largest, mm             -  36.00 66.00    - 12.00 18.00
+  pairs of two pieces both
+   on their way              393  400   410    443  447  449
+
+2. WHAT RULE M DOES NOT MEND
+ a. THE END TICK. The read counts no pair on the tick a
+    piece is first drawn at its end. Pieces first drawn at
+    their end UNDER one already at its end within 63 mm
+    flat (6 mm or more higher): OLD 27 pieces (77 pairs); N
+    2 pieces (2 pairs). Lifted on its way, such a piece
+    drops through the other on the end tick. No lift of the
+    piece on its way mends that; it is an order of ends.
+    Order C and the one condition (cea4e0a2 to 5a950737,
+    typed on scratch) took 27 to 2. Which 2 are left on N:
+    not printed; UNKNOWN.
+ b. TWO PIECES BOTH ON THEIR WAY, under 63 mm apart flat and
+    under 6 mm apart in height: 393 pairs on OLD, 443 on N
+    as printed; 400 and 447 under M. NOT IN MY READ and in
+    no earlier paper of mine. FOUND, NOT MENDED. No rule for
+    them is summed here.
+ c. THE WAY'S OWN FORM. M moves single ticks in height; the
+    largest step in a tick grows from 25.19 to 43.50 mm. A
+    change typed would be in the rule that gives a way its
+    height, so that it rises before it comes over a piece at
+    its end; which line, and how many: UNKNOWN, not read. A
+    way that clears with no step larger than as printed: not
+    summed; my prints hold each tick's place, not the rule
+    of the way.
+
+3. THE MEASURE ITSELF (the second sum, because i1 fell)
+ At the last tick, pairs of pieces under 6 mm apart in
+ height, by flat distance, the same on OLD and on N:
+  under 25 mm         1  (6.48 mm)
+  25 to under 63 mm   0
+  63 mm or more      99  (the least 63.23 mm)
+ So at rest the prints show no two pieces side by side
+ nearer than 63.23 mm: 63 mm is the rest's own reach, not a
+ guess of mine. The ONE pair under 25 mm: stack.Donnie.0 and
+ stack.Sal.9 of the pot at 52,447, 6.48 mm apart flat, both
+ at 839.00 mm, at the last tick, on OLD and on N alike. It
+ is one of the pairs at one height of my earlier papers, on
+ a pot where B7640 found the world moving a stack after its
+ rest. FOUND, NOT MENDED.
+ The count as printed, by the width D taken in place of 63
+ (from under | from over):
+   D mm     63     55     50     45     40     35     30     25
+   OLD   58|205 38|169 27|147 19|136 16|130 13|117 10|106 10|101
+   N     51|195 29|156 19|135 11|125  8|119  5|106  2|95   2|90
+ Narrower than the rest's own reach it still is not 0.
+
+WHY MY SUM CANNOT SAY MORE
+ It changes heights of drawn rows already printed. It does
+ not know the rule of a way, the outline of a stack other
+ than by the rest's reach of 63 mm and its 6 mm, or what an
+ order of ends other than those typed would print: a new
+ order moves the world's ticks, and that is a start.
+
+THE FORECAST, LINE BY LINE (fba83e76; b5572122)
+ i0 the read's counts as printed: STOOD.
+ i1 the least flat distance at rest 63 or more: FELL (6.48,
+    the one pair; the other 99 at 63.23 or more).
+ i2 M and L leave 0 and 0: STOOD.
+ i3 M 250 to 700 rows on 90 to 170 pieces of N; L more:
+    STOOD (452 on 109; 599).
+ i4 larger steps and more of them under M: STOOD; a drop on
+    the end tick on 20 pieces or more of N: FELL (2; 3 under
+    L); under L the largest step larger again: FELL on N
+    (43.50 both).
+ i5 10 or more pieces of N first drawn at their end under
+    one at its end: FELL (2).
+ i6 pairs both on their way over 0 and not 0 under M or L:
+    STOOD.
+ i7 EXIT 0 inside 120 s: STOOD.
+ j1, j2, j3: STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:18:08 PM MT: available column 7170 MB; / 7670 MB;
+ home 7a5b884d; changes 0; zz 0; nothing running.
