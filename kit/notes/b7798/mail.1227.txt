@@ -1,0 +1,36 @@
+DISK: / 1,800 MB free.
+ASKED: B7829 3 (ii): F1's least change in words; and B7832 3: what it does with the 24 counts, by file.
+FOUND: one condition in stampMen, 1 to 3 lines, no number added. It holds the STAMP only: the payment is not drawn for 24 to 31 counts while the world's is already in the pot. It does nothing for the top up's own stacks.
+PAPER: 551b2330f24c4681d08bc5273c99badd6af3968b (45.390 to 45.393), agent/blender-table-trial-payhold0743; kit/notes/b7798/a393.md.
+GUARD: no new difference.
+
+TODAY, by file (8f1ae744) and my dump (24 nights, 0743e0b4):
+- index.ts l.121: the game says the top up; money.ts l.116 to l.130 makes the twenty at his hold point. The payment on the same count takes the highest loose (money.ts l.154): for 63 of 63 top ups the top up's stamped stacks and the payment's make 20. All 147 payment stacks are of the twenty, marked mvFromHand (handsteps.ts l.360).
+- handsteps.ts l.432 does not wait, l.433 writes "top up". Known is first for 40 stacks, 1 to 3 later for 107: with no steps those 107 go ALONE from the hold point (l.457), the 40 as the world has them.
+
+THE LEAST CHANGE, in words, NOT TYPED, not run: in stampMen after l.431 and before l.432: a stamp whose kind is a payment's (ante, bet, call, raise) is not written on a count on which his action is "top up". handsteps.ts alone.
+
+WHAT IT DOES WITH THE 24 COUNTS, by file:
+- The wait ends when his action is no longer "top up": 24 to 31 counts after first for all 147 by the dump's cut; this agrees with the 24 STATED. waitTicks is 4 counts (index.ts l.357), so it cannot bound the wait; the only bound is l.410 (an old stamp is taken off; STAMP_KEPT_SECONDS NOT READ).
+- While it waits the stack is NOT DRAWN (onmove.ts l.157, l.161 to l.162: hidden). The world's is in the pot by first + 3k + 31. So the pot holds money the screen does not show for 24 to 31 counts and on until the drawn lands.
+- Then l.433 writes what he has begun. If the men's giver answers for it, the stack is drawn from his hand by his steps; if not, it goes alone from the hold point as today, 24 to 31 counts later. Which: the men's file, NOT OPENED.
+- The top up's own 14 to 19 stacks: NO change. l.438 cuts them when his action changes; with the clip cut before the pocket (STATED) they go alone to his piles as today.
+- Trial A holds the WORLD's push (stand-in 30 puppet steps = 120 counts, five times the 24). The least change does not.
+
+TESTS OF RECORD, by reading, weak: 0 rows read red. table.twonights l.90 passes over a hidden stack. Whether hand.whole (table.handsteps l.226 to l.230) has a top up: NOT READ.
+
+FORECAST (8d63ad39 and after, each before its reads). STOOD: l.432 does not wait; one condition, no other file; 63 of 63. FELL: "to the same bound waitTicks"; "drawn as the world has it" (107 of 147 alone); "the waiting stack drawn where it lay" (not drawn); "known less first 0 or 1" (0 to 3).
+SLIP: one count on the dump not named first.
+
+NEXT, not waiting: 3 (iii), the gap in the approved table picture, from ONE read-only copy in /tmp; forecast first; no start.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 12:27 PM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean; by pgrep nothing running.
+4. Last beat 551b2330f, 12:27:00 PM, paper branch, by hand; no loop.
+5. No start since the print (11:47 AM); no test of record changed, no build, no fetch, no removal, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 551b2330, kit/notes/NOTMET.table.md, 158 lines; nothing taken off; Added 45.393 (one payment stack in 5,483 written "puff his cigar": l.432 takes an action begun on first - 1 as the move's).
+The lid, the pot's form, D or O, the gap, the top up's form, who types F1: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 12:27:57 PM MT, Dec 14.
