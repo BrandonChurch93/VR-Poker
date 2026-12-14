@@ -170,3 +170,25 @@ writes nothing. Then, each named here before it is made:
     eleventh's text; the count of findings printed. No
     file is written by it; it is no start.
  Forecasts t1, t2, t3 as pushed in f3f770bf.
+
+e1, e2 MADE 1:59:05 PM MT. Written 1:59:20 PM MT.
+ e1: exit 0; the eleventh written, 493 lines (the tenth
+     479).
+ e2: diff: 21 lines in, 7 out. t1 STOOD. sha256: the
+     tenth a9989420...96bed80, unchanged: t3 STOOD; the
+     eleventh bd7ed022e2ab57c562950c78edde464f2e10c9b96
+     040df4e2efba7ef6e962af9.
+ e3 NOT MADE: my node line threw before it parsed
+     anything ("Cannot read properties of undefined
+     (reading 'ES2022')": the name ts.ScriptTarget is
+     not there as I typed it). A fault of my command;
+     it says nothing of the probe. t2 NOT TOLD. The
+     available column before it: 7,155 MB.
+
+e4, NAMED BEFORE IT IS MADE: the parse again, by another
+line: node -e that prints the keys count of require(
+'typescript') and its version, takes .default if the
+names are under it, and calls transpileModule with
+reportDiagnostics and NO compilerOptions; the count of
+findings printed. No file written; no start. t2 as
+before.
