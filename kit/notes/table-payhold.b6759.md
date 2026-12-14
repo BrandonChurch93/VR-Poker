@@ -8830,3 +8830,19 @@ FORECAST, pushed before the reads and the sum (by sum, weak; the night's first l
 - the widest strip one stack is in the other: Donnie and Vince 15 to 22 mm; You 12 to 20 mm; Sal 0 to 6 mm.
 - the test's "3402" is a count over the ticks of whole nights, not of pairs at one moment.
 Nothing named, offered or laid. No bar MET.
+
+## 45.295 (10:44:46 AM MT, Dec 14) A SEAT'S TWO PILES LIE IN ONE ANOTHER as the first lay sets them: kit/notes/b7798/sum26.py, sum26.out.txt (and the first print, sum26.first.out.txt). By file and by sum, weak. No start, no line typed. NOT MET: one line Added (45.295), 130 lines, nothing taken off
+BY FILE: layout.ts gives each seat two spots for stacks (You l.210, l.211; Sal l.271, l.272; Vince l.290, l.291; Donnie l.304, l.305), 68 to 79 mm apart middle to middle; a stack's box is 134 by 63 mm (kinds.ts l.39); makeMoney (money.ts l.86 to l.96) lays each on what lies under its MIDDLE, and no stack's middle lies over the other pile's stack. So the two piles rise side by side at the same heights with their outlines met.
+BY SUM (the scatter of money.ts l.52, l.78 to l.83, seed 1987 as config/showcase.json l.7; 15 stacks a seat, 8 and 7):
+| seat | pairs at one height whose outlines meet | the area shared, square mm (no scatter) | one in the other by, mm (no scatter) |
+|---|---|---|---|
+| Donnie | 7 | 1,398 to 2,258 (1,711) | 28.4 to 38.3 (33.3) |
+| You | 7 | 430 to 1,866 (959) | 12.8 to 31.0 (21.9) |
+| Vince | 7 | 1,444 to 2,312 (1,759) | 29.4 to 39.3 (34.3) |
+| Sal | 6 | 23 to 480 (77) | 3.5 to 14.8 (6.0) |
+27 in all. A SECOND ROAD for "meet": sat says the same 27. The area (a clipped outline) and the depth (the least overlap over the sides' normals) stand on one road each.
+THE TEST OF RECORD KNOWS IT: tests/table.slideback.test.ts l.121 prints such pairs "counted apart ... of a man's own two piles as the table lays them" (3402 over every world of that file at its row's end, my log l.7954). No row is red by it.
+NOT READ: the drawn model's own bounds (the box is the kind's); whether the approved top view T shows one pile lying ON the other.
+THE FIRST PRINT took each stack at the level of its pile's count and said "middles held by the other pile's stack 1" for Donnie and Vince by a test of its own; laid by the rule, no stack is raised (the second print). Both kept.
+FORECASTS of 45.294: "7 a seat, 28; fewer for Sal if some do not meet": STOOD (27, Sal 6). The areas: all four FELL (Donnie over by 258, Vince by 262, You by 616, Sal by 180). The strip: all four FELL (Donnie by 16.3, Vince by 17.3, You by 11.0, Sal by 8.8 mm). "3402 is a count over the ticks of whole nights": FELL in its words: it is over every world of the file at its row's end.
+Nothing named, offered or laid. No bar MET.

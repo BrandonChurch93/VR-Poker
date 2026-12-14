@@ -1,0 +1,5 @@
+Donnie: pairs at one height whose outlines meet 7 of 7 (by sat 7); the area shared 1398 to 2258 square mm (no scatter 1711); one in the other by 28.4 to 38.3 mm (no scatter 33.3); middles held by the other pile's stack 1
+You   : pairs at one height whose outlines meet 7 of 7 (by sat 7); the area shared 430 to 1866 square mm (no scatter 959); one in the other by 12.8 to 31.0 mm (no scatter 21.9); middles held by the other pile's stack 0
+Vince : pairs at one height whose outlines meet 7 of 7 (by sat 7); the area shared 1444 to 2312 square mm (no scatter 1759); one in the other by 29.4 to 39.3 mm (no scatter 34.3); middles held by the other pile's stack 1
+Sal   : pairs at one height whose outlines meet 6 of 7 (by sat 6); the area shared 0 to 480 square mm (no scatter 77); one in the other by -3.3 to 14.8 mm (no scatter 6.0); middles held by the other pile's stack 0
+in all 27 of 28

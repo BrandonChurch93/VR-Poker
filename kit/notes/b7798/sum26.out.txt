@@ -1,0 +1,9 @@
+Donnie: pairs at one height whose outlines meet  7 (by sat 7); the area shared 1398 to 2258 square mm; one in the other by 28.4 to 38.3 mm; the piles' tops at levels 8 and 7; stacks not at the level of their own pile's count (made number, level) []
+        with no scatter: the area 1711 square mm, one in the other by 33.3 mm
+You   : pairs at one height whose outlines meet  7 (by sat 7); the area shared 430 to 1866 square mm; one in the other by 12.8 to 31.0 mm; the piles' tops at levels 8 and 7; stacks not at the level of their own pile's count (made number, level) []
+        with no scatter: the area 959 square mm, one in the other by 21.9 mm
+Vince : pairs at one height whose outlines meet  7 (by sat 7); the area shared 1444 to 2312 square mm; one in the other by 29.4 to 39.3 mm; the piles' tops at levels 8 and 7; stacks not at the level of their own pile's count (made number, level) []
+        with no scatter: the area 1759 square mm, one in the other by 34.3 mm
+Sal   : pairs at one height whose outlines meet  6 (by sat 6); the area shared 23 to 480 square mm; one in the other by 3.5 to 14.8 mm; the piles' tops at levels 8 and 7; stacks not at the level of their own pile's count (made number, level) []
+        with no scatter: the area 77 square mm, one in the other by 6.0 mm
+in all 27
