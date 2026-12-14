@@ -1,0 +1,18 @@
+B7830 2, THE READS OF THE START'S PRINTS, named before each
+The table's second builder. Named 12:39:36 PM MT, Monday
+December 14. The start came home by itself at 12:38:59 PM
+MT; its runner's last lines came to me through the poll
+of my own command (THE ONE START; LINES; ROWS; HOME; ALL
+DONE) and the short mail of plain numbers went from those.
+
+ROUND 1, named before it is made:
+ a. /home/user/prints/b7830.run.txt: wc -l; the whole file
+    cut at 400 columns a line, capped at 60 lines.
+ b. /home/user/prints/b7830.headdrawn.1679c4e3.raw.txt:
+    wc -l; a search printing line number and line, cut at
+    200 columns, capped at 60 lines, for lines holding any
+    of: seed, night, ms, passed, failed, expected, Duration,
+    Test Files, Tests, FAIL, Error, the tick or cross mark.
+ c. state: git rev-parse HEAD, git status --short | wc -l,
+    ls tests | grep -c '^zz_', the pgrep line, the two
+    gates, the approved pair.
