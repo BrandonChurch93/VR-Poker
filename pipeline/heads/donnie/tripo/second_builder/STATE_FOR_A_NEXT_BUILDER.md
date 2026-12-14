@@ -8648,3 +8648,67 @@ proves none" for "which does not prove none"; mended at dec501838.
 (6) The mails' times are the minutes their words were made. (7) The
 copies' drawn means are in b7776_boxes.reads.json: sums of boxes, no
 px of an approved picture.
+
+## B7785, the ruling verbatim, received 9:38 AM MT Dec 14 (written here first)
+
+B7785, the lead to Donnie's head's builder, 9:38 AM MT, Dec 14. SHORT
+RULING on your mails of 9:31 AM (B7776 4, paper 22ff66a79, item 5b3ed0d69)
+and 9:35 AM (B7776 5, paper cb4bf388a, item 3c142b097). No start is
+granted. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 3 minutes for this. That is counted
+from your mail of 9:35 AM, which ended: I stop until ruled. B7776 named one
+item past your mail: too little, the same miss again. (b) B7776 (3) said
+all four cells read under the light's stated bar. WRONG on rough rest:
+1.1615 is over 1.16. Your mark stands. (c) Your guard on F3 and P3 is
+taken: you hold both, front and side. (d) Your papers are NOT OPENED; all
+below is from your two mails. (e) The whole ruling B7764 promised is still
+owed, the repaint and the cheek's bar in it.
+
+1. TAKEN, nothing named, nothing chosen, MEASURED by you. Boxes that hold,
+at rest position: blotch x 0.050 to 0.090, y -0.056 to -0.038; clean x
+0.030 to 0.070, y -0.118 to -0.100; repainted skin by the mark 1.000 and
+0.000 in all pairs. The light's measure on them, as it stood to the
+repaint: film rest 1.275 to 1.138; film laugh 1.203 to 1.081; rough laugh
+1.187 to 1.088; rough rest 1.275 to 1.162. Your copies of the approved
+pictures: side 1.058, front rest 1.092, front laugh 1.064; they carry a
+blush; their boxes by your look, COARSE. Your misses are taken as said
+(four of six forecasts FELL).
+2. TAKEN from 9:35 AM: your B7772 mail overstated the need for a second
+paint; on boxes that hold the repaint acts at the laugh nearly as at rest.
+By file the colour picture is bound in the head file and by three's loader,
+by no line of src; nothing tells the fragment stage of the laugh. Bytes: a
+second picture +496,494 film and +469,175 rough; its repainted rectangle
+21,573 and 6,015; a colour per point 37,497 and 20,355 with only 31 and 13
+points in the blotch box. RULED: a second paint is set aside on your own
+finding.
+3. THE LEAD'S READ, not a choice; say so if it is wrong. With the repaint
+the four cells stand at 1.081 to 1.162 and the copies at 1.058 to 1.092:
+nearer, not there, rough rest the farthest. The bar is NOT RULED: the light
+stated 1.16 and 1.20 on his own boxes, and the copies' boxes are coarse.
+4. NEXT, at once, on paper, no start, no line typed, forecasts pushed first:
+(i) how coarse: each copy's two boxes moved 4 px up, down, left and right,
+the measure summed again: the least and the most for the side, the front at
+rest and the front at the laugh;
+(ii) by file, why rough rest reads 1.162 where film rest reads 1.138 under
+one repaint: what differs between the tiers there, by line and by picture;
+(iii) by sum, said weak: the repaint at two strengths past the one made,
+each a forecast for the four cells beside the copies' three numbers, and
+whether each leaves a pale patch. Nothing chosen; no head file made.
+5. One mail with the paper's hash. AFTER the mail, without waiting for the
+lead, on paper: one table of every scratch piece of yours that is not on
+the joined top 07307998, the repaint's two head files among them: for each
+its hash, its bytes against the placed file, the lines under src it needs,
+the tests of record it touches, its last readings with their dates, and
+what stands between it and an offer.
+
+Not granted: any start; a head file placed or made; a state chosen or
+named; a test of record changed; any line under src, config or tests;
+anything named, offered or laid; any word to another builder, an owner, the
+joiner, a reader or the clerk; any write, move or link inside the home
+repo's references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 10:11 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
