@@ -38,3 +38,16 @@ have a last row with the drawn off the thing's place
 BESIDE EVERY NUMBER: my probe gives a piece no further
 row after 8 still counts (the top's print by the later
 rule, OLD's and N's by the earlier).
+
+THE TOOL RUN 2:11:28 PM MT: exit 0, 24 lines (raw
+ b7841z.raw.txt beside this). Written 2:11:55 PM MT.
+FALLEN, written before anything further:
+ r1 FELL: on the top the drawn is at its end flat first
+    on 113 of 200 moved pieces (56 in 100, not 90), on
+    one tick 48, the thing first 39; middle 14 ticks,
+    not 20.
+ r3 FELL: the drawn leaves first on 109 of 200 on the
+    top, and on 13 of 200 on OLD and on N (on one tick
+    146 there).
+ STOOD: r2 (middle 10.5 on OLD, 10 on N, 14 on the
+ top); r4 (exit 0 the first time).

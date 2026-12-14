@@ -1,0 +1,86 @@
+B7841 (5), MY OWN LIST, ENTRY 12: WHICH GOES FIRST, THE
+DRAWN PLACE OR THE THING'S PLACE, FOR EVERY POT PIECE
+THAT MOVED. The table's second builder. Written
+2:11:55 PM MT, Monday December 14. On paper, by sum on
+my kept prints (the top 07307998 of B7715; OLD cea4e0a2
+of B7640; N 5a950737 of B7599), seed 2, one night. No
+start; nothing typed in the game's files. Tool and
+forecasts named in a pushed line first (b7841.5.12.
+reads.txt beside this, aec1b0a8). MEASURED: python3
+/tmp/b7841z.py > b7841z.raw.txt, exit 0, 24 lines (tool
+b7841z.py.txt, raw beside this). Every number NOT CAST
+by the first table. Headset: UNKNOWN. FOUND, NOT
+MENDED. Nothing chosen, offered or laid. OLD and N are
+MY SCRATCH TREES.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts (the top's
+print by the later rule, OLD's and N's by the earlier).
+
+THE RULE, per piece on its own rows: L = the first tick
+a place is over 1 mm from its first row's; E = the
+first tick a place is within 0.01 mm flat of its last
+row's flat place; each for the thing's place (column 4,
+t.p) and the drawn (column 5, the mesh's). A piece
+moved when its thing's last place is over 1 mm from its
+first.
+
+1. THE THREE PRINTS
+                              TOP     OLD       N
+   pots                        12      12      12
+   pieces that moved          200     200     200
+    with no drawn row           0       0       0
+   LEAVES ITS FIRST PLACE FIRST
+    the drawn                 109      13      13
+    both on one tick           50     146     146
+    the thing                  41      41      41
+    ticks the drawn is ahead:
+     least | middle | most  -44|4|96 -44|0|30 -44|0|30
+   AT ITS END PLACE FLAT FIRST
+    the drawn                 113     116     115
+    both on one tick           48      48      47
+    the thing                  39      36      38
+    ticks the drawn is ahead:
+     least                    -42     -42     -42
+     middle                    14    10.5      10
+     most                     108      23      21
+    summed where over 0     4,380   1,507   1,475
+   those ticks by pot
+    15,661                  1,983     394     389
+    22,653                    449     202     201
+    28,736                      0      12      12
+    39,446                    635     238     236
+    43,848                     19      19      14
+    48,545                    505     215     213
+    52,447                    321     154     154
+    57,687                     94      99      82
+    62,095                    374     174     174
+    8,548 | 33,632 | 69,812     0       0       0
+   The most on the top: stack.Donnie.12 of 15,661, drawn
+   at its end flat on 15,683, the thing on 15,791 (108
+   ticks). On OLD: stack.You.10 of 57,687, 57,758 and
+   57,781 (23); on N the same piece, 57,760 and 57,781
+   (21).
+
+2. WHAT IT SAYS, by sum
+   On all three prints the drawn place is at its end
+   flat before the thing's place on 113 to 116 of the
+   200 moved pieces. What differs is by how much: on
+   the joined top the drawn LEAVES before the thing on
+   109 pieces (13 on OLD and on N) and is at its end
+   up to 108 ticks before the thing (23 and 21); the
+   ticks so, summed, are 4,380 against 1,507 and 1,475,
+   and 1,983 of the top's lie in the pot at 15,661 (394
+   and 389). The pair of 5f4c66e3 (27 ticks in one
+   place) is one of these.
+   On 39, 36 and 38 pieces the THING is at its end flat
+   first, by up to 42 ticks.
+
+FORECASTS
+ FELL: r1, r3. STOOD: r2, r4.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. Why (no read of the game's files
+ was made for it). Which of OLD's three commits takes
+ the 109 to 13. Whether a piece passes its end place
+ flat before it stays there (E is the FIRST tick
+ within 0.01 mm). What it looks like. Any bar.

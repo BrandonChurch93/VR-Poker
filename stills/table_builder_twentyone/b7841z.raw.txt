@@ -1,0 +1,24 @@
+=== TOP 07307998 (B7715)
+pots 12; pieces that moved 200; of them with no drawn row 0
+WHICH LEAVES ITS FIRST PLACE FIRST: drawn first: 109 | on one tick: 50 | thing first: 41
+  ticks the drawn leaves before the thing: least -44, middle 4.0, most 96
+WHICH IS AT ITS END PLACE FLAT FIRST: drawn first: 113 | on one tick: 48 | thing first: 39
+  ticks the drawn is there before the thing: least -42, middle 14.0, most 108; summed over pieces (where over 0): 4380
+  by pot, those ticks summed: 8548: 0 | 15661: 1983 | 22653: 449 | 28736: 0 | 33632: 0 | 39446: 635 | 43848: 19 | 48545: 505 | 52447: 321 | 57687: 94 | 62095: 374 | 69812: 0
+  the most: stack.Donnie.12 of 15661, drawn there on 15683, the thing on 15791 (108 ticks)
+=== OLD cea4e0a2
+pots 12; pieces that moved 200; of them with no drawn row 0
+WHICH LEAVES ITS FIRST PLACE FIRST: on one tick: 146 | thing first: 41 | drawn first: 13
+  ticks the drawn leaves before the thing: least -44, middle 0.0, most 30
+WHICH IS AT ITS END PLACE FLAT FIRST: drawn first: 116 | on one tick: 48 | thing first: 36
+  ticks the drawn is there before the thing: least -42, middle 10.5, most 23; summed over pieces (where over 0): 1507
+  by pot, those ticks summed: 8548: 0 | 15661: 394 | 22653: 202 | 28736: 12 | 33632: 0 | 39446: 238 | 43848: 19 | 48545: 215 | 52447: 154 | 57687: 99 | 62095: 174 | 69812: 0
+  the most: stack.You.10 of 57687, drawn there on 57758, the thing on 57781 (23 ticks)
+=== N 5a950737
+pots 12; pieces that moved 200; of them with no drawn row 0
+WHICH LEAVES ITS FIRST PLACE FIRST: on one tick: 146 | thing first: 41 | drawn first: 13
+  ticks the drawn leaves before the thing: least -44, middle 0.0, most 30
+WHICH IS AT ITS END PLACE FLAT FIRST: drawn first: 115 | on one tick: 47 | thing first: 38
+  ticks the drawn is there before the thing: least -42, middle 10.0, most 21; summed over pieces (where over 0): 1475
+  by pot, those ticks summed: 8548: 0 | 15661: 389 | 22653: 201 | 28736: 12 | 33632: 0 | 39446: 236 | 43848: 14 | 48545: 213 | 52447: 154 | 57687: 82 | 62095: 174 | 69812: 0
+  the most: stack.You.10 of 57687, drawn there on 57760, the thing on 57781 (21 ticks)
