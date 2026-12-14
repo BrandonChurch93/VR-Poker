@@ -1110,3 +1110,25 @@ NEXT: nothing of mine is named; I wait on the lead's word. B7957's own words, if
 6. THE SCRATCH TREE's disk. The whole tree of 6ce09820 is 5,495 MB (21,434 files; git ls-tree -l): it fits neither / nor /dev/shm. A tree like wt2 (no pipeline/look, no pipeline/heads; node_modules a link to wt's) is 389 MB (du). On /: 1,691 to about 1,302 free, under the old tool's floor of 1,640 (two.sh.txt l.15). On /dev/shm: 389 MB of memory; with the run, available 7,335 to about 6,250. In wt2 itself (scratch/printslot, 6a78fc5d, clean): about 0 MB; not my tree; NOT ASKED.
 7. RAW, 4:39:41 PM. free -m: "Mem: 7957 622 2229 164 5578 7335" (total used free shared buff/cache available); "Swap: 0 0 0". df -m / /dev/shm: "/dev/root 25189 23227 1691 94% /"; "tmpfs 3979 164 3816 5% /dev/shm".
 8. NOT RUN, NOT ASKED. Nothing typed, started or removed. Read: git show, git grep, du, free, df. Files kept: kit/notes/b7798/grep.loosesteps.txt (175 lines), grep.largest.txt (52 lines).
+
+## 45.659 (4:47:16 PM MT, Dec 14) B7967 2(b), 2(c): the 230 lines read; 43 lines in 12 files decide something by a height; a thing on a way can reach 5 of them, cannot reach 24, NOT TOLD for 14. By git show and git grep alone
+MISSES of mine, first. (1) My forecast green, taken back in 45.658. (2) A mail beyond the ONE (4:43:29 PM), my choice, said in it. (3) Steps 128, 129, 131, 132, 133, 135 each made and removed a scratch copy of a file of 6ce09820 in /dev/shm/b7798 (.things.tmp, .letgo.tmp, .t.tmp, .q.tmp); not named in the step's line as B7951 asks. None is left; none was in a tree. (4) Step 117 counted by the wrong field; done again in 121. (5) For 2(c) I read the lines above each deciding line that hold a gate's words, not each function whole: weak.
+NUMBERS. The 274 lines are all read now (steps 122 to 126: 28, 43, 61, 56, 42 lines; 44 before). Most of landing.ts, letgo.ts and things.ts p[1] lines are the second number of a flat point, not a height.
+2(b) FURTHER LINES THAT DECIDE BY A HEIGHT, 33 (2 of them known before: landing.ts l.961, things.ts l.655):
+- things.ts 11: l.622, l.655, l.683, l.1515, l.1844, l.1909, l.1944, l.2036, l.2424, l.2430, l.2760.
+- letgo.ts 8: l.181, l.396, l.1208, l.2129, l.2218, l.2285, l.2604, l.2696.
+- ui/system.ts 6: l.121, l.145, l.186, l.215, l.252, l.327. cards.ts 2: l.130, l.264. peanut.ts 2: l.124, l.137. draw.ts 2: l.92, l.2092. sal/built/serve.ts 1: l.336. landing.ts 1: l.961.
+With the 10 of 45.656: 43 lines in 12 files.
+2(c) THE GATES, by file. A thing on a world's way that moves has where "air" (cards.ts l.166, l.306, l.349, l.370) and data.path. Three words shut it out: isFree (things.ts l.178), standsYet (things.ts l.176), lies (things.ts l.1669; queries.ts l.98; takeoff.ts l.133). So does a gate of where "table".
+YES, it can reach, 5:
+- takeoff.ts l.196: the gate above it (l.195) shuts out "away" alone.
+- hands/table-port.ts l.246: its gate (l.240) shuts out "away" and "man" alone. The player's hand.
+- queries.ts l.190: its gate (l.188) shuts out "away", a held thing, and what is not a man's. The player's grab.
+- ui/system.ts l.145: gates l.114 ("away" alone), l.139 (pot money, a served order, a ranking card). The ui, not the world.
+- peanut.ts l.124: gate l.120, a peanut not "away". A peanut alone.
+NO, 24: things.ts l.622 (gate l.607), l.655 (l.659), l.683 (isFree), l.1515 (l.1507, l.1511), l.2036 (l.2025), l.2424 and l.2430 (l.2415), l.2760 (l.2754). letgo.ts l.181 (l.176), l.396, l.1208 (l.1197), l.2218 (l.2217), l.2285 (l.2284), l.2604 (l.2603), l.2696 (asked at l.2697 for the standing ones alone; weak). takeoff.ts l.162 (l.161), l.266 (l.265). queries.ts l.844, l.854 (l.843). peanut.ts l.137 (l.133). ui/system.ts l.215, l.252 (l.251), l.327 (l.324). draw.ts l.2092 (held cards).
+NOT TOLD BY WHAT I READ, 14: money.ts l.154, l.311 (the gate is data.spot, l.28, l.29; whether a stack on a way is still "pile": not read). things.ts l.1844 (the other thing NO by lies; the asker's own height: caller not read), l.1909, l.1944 (lyingCards l.1866 not read). cards.ts l.130, l.264 (a thing's own height when a new way starts; callers not read). letgo.ts l.2129. queries.ts l.139 (caller). sal/built/serve.ts l.336 (a point; whose, not read). draw.ts l.92. ui/system.ts l.121, l.186. landing.ts l.961 (known, 45.648: asked through asCounted; under L with the forecast off).
+OF THE 10 OF 45.656: YES 3 (takeoff l.196, table-port l.246, queries l.190); NO 4; NOT TOLD 3.
+ONE CAVEAT, weak: a thing that waits before its way keeps its where (cards.ts l.166), so a "table" gate lets it by; L does not move a thing that waits.
+SO, for L: "nothing else of the world reads the height of a thing in its way" is NO by file: takeoff.ts l.196 and the player's hand (table-port.ts l.246, queries.ts l.190) can. What each then decides, and whether the night of seed 2 comes to them: NOT READ. The change they would see is the pile's growth at most (mm), on the counts of a way.
+NOT CLAIMED: nothing MET; L not typed; nothing run; no test of record changed. The mend and L NOT RULED.
