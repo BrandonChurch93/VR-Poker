@@ -1,0 +1,39 @@
+# B7841 5, my list, entry 2: by sum on my own prints, no start. For stack.Sal.4 and stack.Donnie.14 (pot at 28,736),
+# stack.Donnie.8 (pot at 57,687), stack.Vince.12 (28,736), stack.You.9 (57,687) and stack.Vince.9 (69,812), on the ticks
+# prints of the joined top (B7715), OLD (B7640) and N (B7599): first and last row; the first tick column 7 reads rest; the
+# longest run of rows at rest on which the drawn place does not change while it is not the world's ("stands"), with its
+# ticks; the first tick the drawn place is the world's; the largest step of the drawn at rest and its tick; the count of
+# last rows with drawn the same as the world's. BESIDE EVERY NUMBER: my probe gives a piece no further row after 8 still
+# counts at rest. Print only.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+FILES=(('TOP 07307998',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+WANT=(('28736','stack.Sal.4'),('28736','stack.Donnie.14'),('28736','stack.Vince.12'),('57687','stack.Donnie.8'),('57687','stack.You.9'),('69812','stack.Vince.9'))
+def xyz(s): return [float(v) for v in s.split(',')]
+for label,F in FILES:
+    rows=defaultdict(dict); pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            w=c[0].split(' pot at '); pot=w[1].split(' ')[0] if len(w)>1 else '?'; continue
+        if pot and c[0].isdigit() and len(c)>10 and (pot,c[1]) in WANT: rows[(pot,c[1])][int(c[0])]=c
+    print(label)
+    for k in WANT:
+        r=rows[k]
+        if not r: print('   pot %s %s: no rows'%k); continue
+        ts=sorted(r); rest=[t for t in ts if r[t][6]=='rest']; fr=rest[0] if rest else None
+        best=(0,None,None); run=0; start=None
+        for t in rest:
+            if r[t][4]!=r[t][3] and t-1 in r and r[t-1][4]==r[t][4]:
+                if run==0: start=t-1
+                run+=1
+                if run+1>best[0]: best=(run+1,start,t)
+            else: run=0
+        same=[t for t in ts if r[t][4]==r[t][3]]
+        big=max(((math.dist(xyz(r[t][4]),xyz(r[t-1][4])),t) for t in rest if t-1 in r),default=(0,None))
+        tail=0
+        for t in reversed(ts):
+            if r[t][4]==r[t][3]: tail+=1
+            else: break
+        print('   pot %s %s: rows %d to %d (%d); world first at rest %s; longest stand at rest %d rows (%s to %s); drawn first at the world\'s place %s; largest drawn step at rest %.3f mm (tick %s); last rows with drawn at the world\'s place %d'%(k[0],k[1],ts[0],ts[-1],len(ts),fr,best[0],best[1],best[2],same[0] if same else 'never',big[0],big[1],tail))

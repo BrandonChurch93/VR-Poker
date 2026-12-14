@@ -1,0 +1,12 @@
+TOP 07307998: 12 pots, 200 pieces; pieces whose last row has a drawn place other than the world's: 1
+   pot 69812 stack.Vince.9: last row 69872, drawn 384.16,827.00,67.57, world 384.15,827.00,67.57, 0.01 mm apart, 8 rows before it with the same drawn place, rest, where table
+OLD cea4e0a2: 12 pots, 200 pieces; pieces whose last row has a drawn place other than the world's: 4
+   pot 28736 stack.Donnie.14: last row 28780, drawn -33.48,768.94,28.02, world -228.77,761.00,-262.70, 350.31 mm apart, 16 rows before it with the same drawn place, rest, where table
+   pot 28736 stack.Sal.4: last row 28774, drawn -54.27,774.94,-2.69, world -227.94,755.00,-258.00, 309.42 mm apart, 10 rows before it with the same drawn place, rest, where table
+   pot 57687 stack.Donnie.8: last row 57728, drawn -84.69,786.94,1.23, world -276.21,767.00,-324.68, 378.54 mm apart, 12 rows before it with the same drawn place, rest, where table
+   pot 69812 stack.Vince.9: last row 69872, drawn 384.16,827.00,67.57, world 384.15,827.00,67.57, 0.01 mm apart, 8 rows before it with the same drawn place, rest, where table
+N 5a950737: 12 pots, 200 pieces; pieces whose last row has a drawn place other than the world's: 4
+   pot 28736 stack.Donnie.14: last row 28780, drawn -33.48,768.94,28.02, world -228.77,761.00,-262.70, 350.31 mm apart, 16 rows before it with the same drawn place, rest, where table
+   pot 28736 stack.Sal.4: last row 28774, drawn -54.27,774.94,-2.69, world -227.94,755.00,-258.00, 309.42 mm apart, 10 rows before it with the same drawn place, rest, where table
+   pot 57687 stack.Donnie.8: last row 57728, drawn -84.69,786.94,1.23, world -276.21,767.00,-324.68, 378.54 mm apart, 12 rows before it with the same drawn place, rest, where table
+   pot 69812 stack.Vince.9: last row 69872, drawn 384.16,827.00,67.57, world 384.15,827.00,67.57, 0.01 mm apart, 8 rows before it with the same drawn place, rest, where table
