@@ -1,0 +1,25 @@
+MY OWN DEFAULT, ENTRY 67 (set down here; a read by
+file, forecast first, said in my next mail): ON THE
+JOINED TOP 07307998, in the first table's files
+under src/scenes/table/ alone: (1) goTicksBy, a NOT
+READ of the plain page; (2) where a thing's
+data.path is taken off at the end of its way
+(cards.ts from line 363). The table's second
+builder. Written 4:06:25 PM MT, Monday December 14.
+No start; no removal; nothing typed in any file of
+record. No file of the men's or the hands' is
+opened; nothing outside src/scenes/table/ is
+searched.
+SEARCH AND READ, NAMED BEFORE THEY ARE MADE
+ c1 git grep -n 'goTicksBy' 07307998 -- src/scenes/
+    table ':!*KEY*' | cut -d: -f2,3 : name and line
+    number alone, at most 20.
+ r1 src/scenes/table/cards.ts lines 363 to 388 on
+    the top (git show | awk by line), each cut at
+    200.
+ FORECAST
+ s1 goTicksBy is defined in ONE file under src/
+    scenes/table/ and named in at most three.
+ s2 cards.ts 364 to 388: when the way is done the
+    thing is laid by layAt and its data.path is
+    taken off within those lines.
