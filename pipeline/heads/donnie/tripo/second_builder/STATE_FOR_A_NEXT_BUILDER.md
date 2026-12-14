@@ -10792,3 +10792,8 @@ script b7948_start.sh "ran once": so it did, at 4:39:58 PM.
 Nothing typed in a file of record; no line under src; no head file
 placed; nothing inside references/approved opened; no mail to
 another builder. Nothing named, offered or laid. No bar MET.
+
+[4:47 PM MT Dec 14, after the end note: a MISS. "mail 4:46 PM" above and in
+item 405 is the time its words were committed (d08bae2c5); my own log of
+the send reads 4:47 PM. MAILS_SENT.md says the same under its last SENT
+line. No figure changes. For the next roll-up. No bar MET.]

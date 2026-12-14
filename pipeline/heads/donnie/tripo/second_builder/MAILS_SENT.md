@@ -3594,3 +3594,10 @@ delivered, no attachment: the words under the heading "Mail on B7962 2"
 at 4:42 PM MT Dec 14, and the words under the heading "Mail on my own
 default after B7962" at 4:46 PM MT Dec 14. By my own log
 (/dev/shm/s1/b7827_sent_times.txt). Written 4:47 PM MT Dec 14.
+
+A MISS in the SENT line just above, found 4:47 PM MT Dec 14: it says the
+second mail went at 4:46 PM "by my own log"; my log
+(/dev/shm/s1/b7827_sent_times.txt) reads 4:47 PM for it, written just after
+the send. The words were committed at 4:46 PM (d08bae2c5); the send was
+between the two. The same holds for "mail 4:46 PM" in item 405 and in the
+4:47 PM end note of STATE. No figure changes. For the next roll-up.
