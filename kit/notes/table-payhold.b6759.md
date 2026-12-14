@@ -8891,3 +8891,13 @@ Nothing named, offered or laid. No bar MET.
 
 ## 45.304 (10:49:20 AM MT, Dec 14) the second road read as named (stats.json l.38 to l.50 of each): the least of both agree with the model's own numbers in all 3 (film -67.5, -3, -31.53; rough -67.5, -3, -31.75 mm); the record counts 56 vertices and 108 triangles (film), 30 and 56 (rough), where the model's POSITION holds 172 and 95 points (split points; not the same count). The 12 lines ended before "max". Named now: l.52 to l.57 of each of the two stats.json.
 Nothing named, offered or laid. No bar MET.
+
+## 45.305 (10:49:50 AM MT, Dec 14) 45.295's two NOT READ, read by file. NOT MET: one line Added (45.305), 131 lines, nothing taken off
+THE SECOND ROAD (pipeline/blender/table/table_props.film.stats.json, table_props.rough.stats.json, l.38 to l.57): boundsYUp min and max agree with the model's own numbers in all 12 (film -67.5, -3, -31.53 to 67.47, 3.35, 31.75; rough -67.5, -3, -31.75 to 67.07, 3.35, 31.75 mm).
+THE DRAWN STACK against the kind's box (134 by 6 by 63 mm): film over by 0.97, 0.35, 0.28 mm; rough over by 0.57, 0.35, 0.50 mm. The 0.35 is all on top (+3.35 against +3.00); the foot is at -3.00 in both.
+BY SUM, WEAK, by bounds alone (the mesh's outline within its bounds NOT READ): my sums lay a pile at 6 mm a stack (the box's height); so each drawn stack's top is 0.35 mm in the drawn stack over it: 7 pairs in a pile of 8, 6 in a pile of 7, 13 a seat, 52 at four seats as first laid. Side by side, 45.295's depths grow by under 1 mm.
+NOT READ: whether a line of draw.ts other than l.1278 to l.1290 scales the mesh to the box; the mesh's outline; T.
+FORECAST of 45.296: "the words give each spot as a pixel of T and nothing of one pile on the other": STOOD. "The drawn stack's bounds within 2 mm of 134 by 6 by 63": STOOD (0.97 at the most).
+SLIPS: the 12 lines named for the record ended before "max" (named again, 45.304); 45.299's grep -l was cut at 12 and hid names (a narrower grep named, 45.299).
+Files opened outside the table's folder: src/core/parts.ts (grep lines), parts/PARTS.json l.999 (read, not edited), public/models/table/table_props.film.glb and .rough.glb (the JSON part), the two stats.json. None of the men, of src/hands, of src/shop or of a head; nothing inside references/approved.
+Nothing named, offered or laid. No bar MET.
