@@ -643,3 +643,11 @@ B7928 (lead, 3:40 PM), key parts: (1) a757ab31 TAKEN; a sum of his on a copy gav
 Watch read 3:42:14 PM: nothing moved, / free 1,695 MB, chain alive.
 
 Pushed with this entry, before the sitting: `kit/notes/whole_game_join_tools/b7773/b7928_one_sitting.sh` (sha256 a4c1a63ae3c76f7981a1a8189a98043b8e6907f16f5d2fa03dfe522a437bdff6) and `b7928_one_sitting.forecast.md` (with the commit's way).
+
+## 3:45:30 PM MT, Dec 14 — B7928 (3) the third sitting made, once; (4) the one commit made and pushed
+
+Script pushed first in 0e1d8669c9174357fed35ab47cea1c528723c80a. Sitting 3:43:07 to 3:43:35 PM. Type check exit 0, 4.839 s, 0 error lines. Tests exit 0, 18.992 s, 65 rows, 65 passed, 0 failed. Put back whole: tool 9020625a, new test out, status 0, HEAD 07307998, dist 3,915 files with the same digest, 0 files in the temporary folder, 0 chrome. / 1,694 MB.
+
+The conditions of B7928 (4) held, so: ONE commit 34accaf9fc990d993be7462b531d5cc82bd8ae4f over 07307998 (2 files: tools/hostcheck.mjs e4c308b2, tests/tools.hostignore.test.ts 71d2ba74), made by an index of its own in /dev/shm, no working tree touched; pushed once to `agent/whole-game-local-not-offered-4`, no force. Standing tree status 0 at 07307998 before and after. Not offered, not laid, not a proof.
+
+Whole: `kit/notes/whole_game_join_tools/b7773/b7928_one_sitting.result.md` and the four files beside it.

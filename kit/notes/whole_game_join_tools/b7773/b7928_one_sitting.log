@@ -1,0 +1,9 @@
+BEGIN 3:43:07 PM MT root 1694 MB mem 6356 MB head 07307998cb2eca1b0b812caa47e09c7a6c1c002a status 0 tool 9020625a4f7aac135d436e7c72ab66714317e4dd7497cf600c94062710c0c90d diffs 527e20ee 60632bf7 dist files 3915 dist all 4fbe4b64a10119ff89df1facead9f9ae06821797f66e55225989329e09115ffa tmp files 0 chrome 0 vitest 0
+PUT IN 3:43:08 PM MT apply exit 0 tool e4c308b274fe7882e10eb4d8298c4d8d0a97a3a618d14f9078d4c913b3b85378 new test 71d2ba7488ce45fc6242b8e555c28268ed4ea18c799028bdcc638f633d193b25 14418 bytes status  M tools/hostcheck.mjs ?? tests/tools.hostignore.test.ts 
+START ONE 3:43:09 PM MT root 1694 MB mem 6349 MB
+ONE exit 0 secs 4.8385 ended 3:43:13 PM MT least mem 4831 MB lowest root 1694 MB of 9 samples; log lines 0
+START TWO 3:43:14 PM MT root 1694 MB mem 6341 MB
+TWO exit 0 secs 18.992 ended 3:43:33 PM MT least mem 5373 MB lowest root 1694 MB of 36 samples; chrome after 0 vitest after 0
+PUT BACK 3:43:33 PM MT tool 9020625a4f7aac135d436e7c72ab66714317e4dd7497cf600c94062710c0c90d new test there 0 status lines 0 head 07307998cb2eca1b0b812caa47e09c7a6c1c002a dist files 3915 dist all 4fbe4b64a10119ff89df1facead9f9ae06821797f66e55225989329e09115ffa tmp files 0 chrome 0 vitest 0 root 1694 MB mem 6352 MB
+WROTE outside /dev/shm (under /home /tmp /root /var/tmp): in start one 2 files; in start two 63 files; in the putting back 1 files
+END 3:43:35 PM MT
