@@ -1,0 +1,25 @@
+MY OWN DEFAULT, ENTRY 41 (set down here; B7905 1 b: a
+sum on prints in hand, forecast first, said in my
+next mail): WHICH PIECES OF WHICH POT MY PROBE'S PRINT
+MARKS AS GOING ALONE, so that a word I wrote in
+fa3b09b2 without a command beside it is checked. The
+table's second builder. Written 3:17:22 PM MT, Monday
+December 14. No start; no removal; nothing typed in
+any file of record.
+A MISS OF MINE, said before the check: in fa3b09b2
+ (b7841.5.40.paper.txt, WHAT IS NOT READ) I wrote "the
+ other five it marks [hand]". No command stood beside
+ that word; 0f7780f4 gives only that one pot of the
+ 12 is marked "[alone]". The check below is for it.
+ No number mailed rests on it.
+READS AND CHECKS, NAMED BEFORE THEY ARE MADE:
+ r1 my own tool /tmp/b7841ap.py, whole, at most 80
+    lines each cut at 150 (for the way it opens the
+    prints; mine, pushed as b7841ap.py.txt).
+ c1 grep -n PUSH on the top's print (/home/user/
+    prints/b7715.potcast.07307998.s2.ticks.txt): the
+    lines whole, at most 14, each cut at 160.
+ FORECAST
+ h1 c1 gives 12 lines; one carries "[alone]", at tick
+    15,661.
+ h2 the other 11 carry "[hand]" (the word I wrote).
