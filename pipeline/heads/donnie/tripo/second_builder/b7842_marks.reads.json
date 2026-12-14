@@ -1,0 +1,487 @@
+{
+ "what": "B7842 3, owed by B7842_3_3: the carry tried against TWO painted marks (the cheek's paint and the jaw's patch) on the four pictures, and the jaw read on the patch as drawn; no start, nothing painted, no setting chosen",
+ "filmRest": {
+  "seen skin px read": 16989,
+  "CHEEK MARK": {
+   "by my carry (paint laid)": {
+    "px": 1472,
+    "middle x, y": [
+     978.6304,
+     546.9416
+    ],
+    "cols 2 to 98 in 100": [
+     939,
+     1011
+    ],
+    "rows 2 to 98 in 100": [
+     535,
+     562
+    ]
+   },
+   "as drawn": {
+    "px": 1486,
+    "middle x, y": [
+     978.3809,
+     545.7389
+    ],
+    "cols 2 to 98 in 100": [
+     937,
+     1011
+    ],
+    "rows 2 to 98 in 100": [
+     533,
+     561
+    ]
+   },
+   "as drawn less by my carry: middle dx, dy (px; +x right, +y down)": [
+    -0.2495,
+    -1.2027
+   ],
+   "edges, drawn less carry: left, right, top, bottom (px)": [
+    -2,
+    0,
+    -2,
+    -1
+   ],
+   "px in both over px in either": 0.8733,
+   "share of my carried box's px inside the mark as drawn; the box's px": [
+    0.9972,
+    356
+   ],
+   "ON THE MARK AS DRAWN (its inside, 1 px off the edge): px; drawn over twin, r, g, b (ratio of means)": [
+    913,
+    [
+     1.3146,
+     1.6004,
+     1.6023
+    ]
+   ],
+   "the same px: the twin's lightness before tone, mean; the twin's peak channel, median": [
+    0.2236,
+    0.4666
+   ]
+  },
+  "JAW MARK": {
+   "by my carry (paint laid)": {
+    "px": 441,
+    "middle x, y": [
+     964.1995,
+     586.3469
+    ],
+    "cols 2 to 98 in 100": [
+     949,
+     980
+    ],
+    "rows 2 to 98 in 100": [
+     580,
+     593
+    ]
+   },
+   "as drawn": {
+    "px": 458,
+    "middle x, y": [
+     962.9258,
+     586.2511
+    ],
+    "cols 2 to 98 in 100": [
+     947,
+     979
+    ],
+    "rows 2 to 98 in 100": [
+     579,
+     593
+    ]
+   },
+   "as drawn less by my carry: middle dx, dy (px; +x right, +y down)": [
+    -1.2737,
+    -0.0958
+   ],
+   "edges, drawn less carry: left, right, top, bottom (px)": [
+    -2,
+    -1,
+    -1,
+    0
+   ],
+   "px in both over px in either": 0.8887,
+   "share of my carried box's px inside the mark as drawn; the box's px": [
+    0.9884,
+    344
+   ],
+   "ON THE MARK AS DRAWN (its inside, 1 px off the edge): px; drawn over twin, r, g, b (ratio of means)": [
+    318,
+    [
+     0.8852,
+     1.0314,
+     1.0423
+    ]
+   ],
+   "the same px: the twin's lightness before tone, mean; the twin's peak channel, median": [
+    0.3245,
+    0.6068
+   ]
+  }
+ },
+ "filmLaugh": {
+  "seen skin px read": 17193,
+  "CHEEK MARK": {
+   "by my carry (paint laid)": {
+    "px": 1268,
+    "middle x, y": [
+     1003.0584,
+     532.7981
+    ],
+    "cols 2 to 98 in 100": [
+     964,
+     1033
+    ],
+    "rows 2 to 98 in 100": [
+     519,
+     546
+    ]
+   },
+   "as drawn": {
+    "px": 1386,
+    "middle x, y": [
+     1003.772,
+     532.3023
+    ],
+    "cols 2 to 98 in 100": [
+     962,
+     1035
+    ],
+    "rows 2 to 98 in 100": [
+     519,
+     545
+    ]
+   },
+   "as drawn less by my carry: middle dx, dy (px; +x right, +y down)": [
+    0.7136,
+    -0.4958
+   ],
+   "edges, drawn less carry: left, right, top, bottom (px)": [
+    -2,
+    2,
+    0,
+    -1
+   ],
+   "px in both over px in either": 0.8598,
+   "share of my carried box's px inside the mark as drawn; the box's px": [
+    1.0,
+    274
+   ],
+   "ON THE MARK AS DRAWN (its inside, 1 px off the edge): px; drawn over twin, r, g, b (ratio of means)": [
+    867,
+    [
+     1.3051,
+     1.5896,
+     1.5912
+    ]
+   ],
+   "the same px: the twin's lightness before tone, mean; the twin's peak channel, median": [
+    0.2224,
+    0.4619
+   ]
+  },
+  "JAW MARK": {
+   "by my carry (paint laid)": {
+    "px": 577,
+    "middle x, y": [
+     987.487,
+     581.4957
+    ],
+    "cols 2 to 98 in 100": [
+     976,
+     998
+    ],
+    "rows 2 to 98 in 100": [
+     566,
+     595
+    ]
+   },
+   "as drawn": {
+    "px": 441,
+    "middle x, y": [
+     993.9093,
+     578.2472
+    ],
+    "cols 2 to 98 in 100": [
+     981,
+     1007
+    ],
+    "rows 2 to 98 in 100": [
+     565,
+     592
+    ]
+   },
+   "as drawn less by my carry: middle dx, dy (px; +x right, +y down)": [
+    6.4223,
+    -3.2485
+   ],
+   "edges, drawn less carry: left, right, top, bottom (px)": [
+    5,
+    9,
+    -1,
+    -3
+   ],
+   "px in both over px in either": 0.372,
+   "share of my carried box's px inside the mark as drawn; the box's px": [
+    0.5653,
+    467
+   ],
+   "ON THE MARK AS DRAWN (its inside, 1 px off the edge): px; drawn over twin, r, g, b (ratio of means)": [
+    259,
+    [
+     0.8828,
+     1.0257,
+     1.0382
+    ]
+   ],
+   "the same px: the twin's lightness before tone, mean; the twin's peak channel, median": [
+    0.3087,
+    0.5859
+   ]
+  }
+ },
+ "roughLaugh": {
+  "seen skin px read": 16899,
+  "CHEEK MARK": {
+   "by my carry (paint laid)": {
+    "px": 983,
+    "middle x, y": [
+     1005.0244,
+     531.6328
+    ],
+    "cols 2 to 98 in 100": [
+     973,
+     1029
+    ],
+    "rows 2 to 98 in 100": [
+     519,
+     545
+    ]
+   },
+   "as drawn": {
+    "px": 1077,
+    "middle x, y": [
+     1006.2089,
+     530.8152
+    ],
+    "cols 2 to 98 in 100": [
+     973,
+     1031
+    ],
+    "rows 2 to 98 in 100": [
+     518,
+     544
+    ]
+   },
+   "as drawn less by my carry: middle dx, dy (px; +x right, +y down)": [
+    1.1845,
+    -0.8176
+   ],
+   "edges, drawn less carry: left, right, top, bottom (px)": [
+    0,
+    2,
+    -1,
+    -1
+   ],
+   "px in both over px in either": 0.8311,
+   "share of my carried box's px inside the mark as drawn; the box's px": [
+    0.9961,
+    256
+   ],
+   "ON THE MARK AS DRAWN (its inside, 1 px off the edge): px; drawn over twin, r, g, b (ratio of means)": [
+    676,
+    [
+     1.295,
+     1.5744,
+     1.5746
+    ]
+   ],
+   "the same px: the twin's lightness before tone, mean; the twin's peak channel, median": [
+    0.2306,
+    0.5298
+   ]
+  },
+  "JAW MARK": {
+   "by my carry (paint laid)": {
+    "px": 632,
+    "middle x, y": [
+     987.3797,
+     579.2674
+    ],
+    "cols 2 to 98 in 100": [
+     977,
+     998
+    ],
+    "rows 2 to 98 in 100": [
+     565,
+     594
+    ]
+   },
+   "as drawn": {
+    "px": 464,
+    "middle x, y": [
+     993.9181,
+     578.4159
+    ],
+    "cols 2 to 98 in 100": [
+     981,
+     1007
+    ],
+    "rows 2 to 98 in 100": [
+     565,
+     592
+    ]
+   },
+   "as drawn less by my carry: middle dx, dy (px; +x right, +y down)": [
+    6.5384,
+    -0.8515
+   ],
+   "edges, drawn less carry: left, right, top, bottom (px)": [
+    4,
+    9,
+    0,
+    -2
+   ],
+   "px in both over px in either": 0.4124,
+   "share of my carried box's px inside the mark as drawn; the box's px": [
+    0.5907,
+    474
+   ],
+   "ON THE MARK AS DRAWN (its inside, 1 px off the edge): px; drawn over twin, r, g, b (ratio of means)": [
+    276,
+    [
+     0.8832,
+     1.0276,
+     1.026
+    ]
+   ],
+   "the same px: the twin's lightness before tone, mean; the twin's peak channel, median": [
+    0.3102,
+    0.5915
+   ]
+  }
+ },
+ "roughRest": {
+  "seen skin px read": 16789,
+  "CHEEK MARK": {
+   "by my carry (paint laid)": {
+    "px": 1192,
+    "middle x, y": [
+     980.1393,
+     546.7617
+    ],
+    "cols 2 to 98 in 100": [
+     949,
+     1007
+    ],
+    "rows 2 to 98 in 100": [
+     535,
+     561
+    ]
+   },
+   "as drawn": {
+    "px": 1195,
+    "middle x, y": [
+     980.3146,
+     545.3849
+    ],
+    "cols 2 to 98 in 100": [
+     949,
+     1007
+    ],
+    "rows 2 to 98 in 100": [
+     533,
+     559
+    ]
+   },
+   "as drawn less by my carry: middle dx, dy (px; +x right, +y down)": [
+    0.1753,
+    -1.3768
+   ],
+   "edges, drawn less carry: left, right, top, bottom (px)": [
+    0,
+    0,
+    -2,
+    -2
+   ],
+   "px in both over px in either": 0.8561,
+   "share of my carried box's px inside the mark as drawn; the box's px": [
+    0.9971,
+    347
+   ],
+   "ON THE MARK AS DRAWN (its inside, 1 px off the edge): px; drawn over twin, r, g, b (ratio of means)": [
+    747,
+    [
+     1.3128,
+     1.5975,
+     1.5964
+    ]
+   ],
+   "the same px: the twin's lightness before tone, mean; the twin's peak channel, median": [
+    0.2281,
+    0.4716
+   ]
+  },
+  "JAW MARK": {
+   "by my carry (paint laid)": {
+    "px": 483,
+    "middle x, y": [
+     964.0932,
+     586.4161
+    ],
+    "cols 2 to 98 in 100": [
+     948,
+     980
+    ],
+    "rows 2 to 98 in 100": [
+     579,
+     594
+    ]
+   },
+   "as drawn": {
+    "px": 490,
+    "middle x, y": [
+     962.8429,
+     586.0898
+    ],
+    "cols 2 to 98 in 100": [
+     947,
+     979
+    ],
+    "rows 2 to 98 in 100": [
+     579,
+     593
+    ]
+   },
+   "as drawn less by my carry: middle dx, dy (px; +x right, +y down)": [
+    -1.2503,
+    -0.3263
+   ],
+   "edges, drawn less carry: left, right, top, bottom (px)": [
+    -1,
+    -1,
+    0,
+    -1
+   ],
+   "px in both over px in either": 0.8857,
+   "share of my carried box's px inside the mark as drawn; the box's px": [
+    1.0,
+    344
+   ],
+   "ON THE MARK AS DRAWN (its inside, 1 px off the edge): px; drawn over twin, r, g, b (ratio of means)": [
+    352,
+    [
+     0.8859,
+     1.0312,
+     1.0312
+    ]
+   ],
+   "the same px: the twin's lightness before tone, mean; the twin's peak channel, median": [
+    0.3239,
+    0.6058
+   ]
+  }
+ }
+}
