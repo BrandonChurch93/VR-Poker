@@ -1,0 +1,71 @@
+# B7799 2: helpers for sums on the print of the one start of B7787. No start. numpy for speed; the rules are those of b7787sum.py.
+import re, math, sys, itertools, time
+import numpy as np
+from collections import defaultdict
+exec(open('/tmp/b7787sum.py').read().split("for name,ts in ways.items():")[0])
+FN=['thumb','index','middle','ring','little']
+PT={}; PF={}
+for t in list(pts):
+    a=[]; f=[]
+    for fi,n in enumerate(FN):
+        for last,p in pts[t][n]: a.append(p); f.append(fi)
+    PT[t]=np.array(a); PF[t]=np.array(f)
+RIM=[]
+for i in range(16):
+    s=i/16
+    RIM+= [(-HW+2*HW*s,-HL),(HW,-HL+2*HL*s),(HW-2*HW*s,HL),(-HW,HL-2*HL*s)]
+RIM=np.array(RIM)
+def P(k): return dict(c=np.array(k['c']),u=np.array(k['u']),w=np.array(k['w']),n=np.cross(np.array(k['u']),np.array(k['w'])))
+def fing(t,k):  # fingers through the card (T) or with a skin point in its solid (S)
+    d=PT[t]-k['c']; a=d@k['u']; b=d@k['n']; c=d@k['w']
+    inn=(abs(a)<=HW)&(abs(c)<=HL); fr=inn&(b>HT); bk=inn&(b<-HT); sol=inn&(abs(b)<=HT); out=[]
+    for fi in range(5):
+        m=PF[t]==fi
+        if (fr&m).any() and (bk&m).any(): out.append((FN[fi],'T'))
+        elif (sol&m).any(): out.append((FN[fi],'S'))
+    return out
+def thru(A,B):
+    for X,Y in ((A,B),(B,A)):
+        d=X['c']+np.outer(RIM[:,0],X['u'])+np.outer(RIM[:,1],X['w'])-Y['c']; a=d@Y['u']; b=d@Y['n']; c=d@Y['w']
+        inn=(abs(a)<=HW)&(abs(c)<=HL)
+        if (inn&(b>HT)).any() and (inn&(b<-HT)).any(): return True
+    return False
+def ang(A,B):
+    Ra=np.array([A['u'],A['n'],A['w']]); Rb=np.array([B['u'],B['n'],B['w']])
+    return math.degrees(math.acos(max(-1,min(1,(np.trace(Ra@Rb.T)-1)/2))))
+class Way:
+    def __init__(self,name):
+        self.name=name; self.ts=ways[name]; ts=self.ts
+        self.on=[t for t in ts if any(0<k['up']<1 for k in cards[t].values())]
+        self.t0=self.on[0]; self.ids=sorted(cards[self.t0],key=lambda i:cards[self.t0][i]['slot'])
+        self.S={t:round(cards[t][name]['up']*9)/9 for t in ts}
+        self.tab={i:sorted({round(cards[t][i]['up'],3):P(cards[t][i]) for t in ts if cards[t].get(i)}.items()) for i in self.ids}
+        self.H={}; self.R={}
+        for i in self.ids:
+            last=None; hh={}
+            for t in ts:
+                h=cards[t][i]['H']
+                if h is not None: last=np.array(h)
+                hh[t]=last
+            nxt=None
+            for t in reversed(ts):
+                if hh[t] is None: hh[t]=nxt
+                else: nxt=hh[t]
+            self.H[i]=hh; self.R[i]={t:np.array(cards[t][i]['R']) for t in ts}
+        self.dirs={}
+        for i in self.ids:
+            a=self.H[i][self.t0]-self.R[i][self.t0]; a=a/np.linalg.norm(a); up=np.array([0,1.0,0]); w=up-a*(up@a); w=w/np.linalg.norm(w); self.dirs[i]=(np.cross(a,w),w)
+        self.W=[t for t in ts if self.on[0]-1<=t<=self.on[-1]+1]
+    def turn(self,i,s):
+        tb=self.tab[i]
+        for (s0,k0),(s1,k1) in zip(tb,tb[1:]):
+            if s0<=s<=s1:
+                x=0 if s1==s0 else (s-s0)/(s1-s0)
+                u=k0['u']*(1-x)+k1['u']*x; u=u/np.linalg.norm(u); w0=k0['w']*(1-x)+k1['w']*x; w=w0-u*(w0@u); w=w/np.linalg.norm(w); return u,w
+        k=tb[0][1] if s<tb[0][0] else tb[-1][1]; return k['u'],k['w']
+    def pose(self,i,t,s,tau=None,off=None):
+        c=self.R[i][t]+(self.H[i][t]-self.R[i][t])*s
+        if off is not None: c=c+off
+        u,w=self.turn(i,s if tau is None else tau); return dict(c=c,u=u,w=w,n=np.cross(u,w))
+    def bow(self,i,s,a,h):
+        l,w=self.dirs[i]; return (l*math.cos(math.radians(a))+w*math.sin(math.radians(a)))*(4*h*s*(1-s))

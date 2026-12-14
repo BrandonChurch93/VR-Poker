@@ -13,3 +13,27 @@ ROUND 1, named at 10:21:37 AM MT: listings and my own papers, no start
     | grep -v -i KEY.
  c. my own b7793 reads file and b7793 papers, if a or b shows
     them: each whole, lines 1 to the end.
+
+ROUND 1 as made, written at 10:25:37 AM MT
+ a: since 35e486ca ONE push of mine before the fall, c846a7c1
+ (10:16 AM, b7793.reads.txt, round 1 named), and one heartbeat,
+ 033450a3 at 10:16:25 AM. b: two files, b7793.reads.txt and this
+ one; nothing in /tmp by that name. c: b7793.reads.txt read
+ whole, 14 lines. Its round 1 (a to d), named in c846a7c1, was
+ made now: my two tools read whole; the places print's first 12
+ lines and its counts; 15 lines of my fan paper that hold C1, C2
+ or C3; git cat-file -t 8f1ae744: exit 128, not in my repository.
+ I do not hold the words of B7793: they are not in my papers.
+
+ROUND 2, named at 10:25:37 AM MT: a first sum on the start's print
+ python3 /tmp/b7799a.py with /tmp/b7799lib.py (both parsed,
+ pushed as .py.txt). RULE: on every printed tick of each way, by
+ the printed poses: fingers through a card (skin points on both
+ faces inside its edge), fingers with a skin point in a card's
+ solid only, pairs of the five cards through each other; the
+ same by my poses by share; the hand's turn before the way.
+ FORECAST: h1 in the hand (before each way) 0 fingers through
+ and MORE THAN 0 pairs of cards through each other, on both
+ ways (a guess of mine from the 4 on the first step).
+ h2 by my poses by share the three counts are the printed
+ poses' on every tick, the place off under 0.05 mm.

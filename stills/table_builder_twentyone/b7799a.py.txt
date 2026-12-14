@@ -1,0 +1,15 @@
+# B7799 2 (i), first sum: what stands, on every printed tick, by the printed poses and by my poses by share. No start.
+exec(open('/tmp/b7799lib.py').read())
+for name in ways:
+    W=Way(name); ids=W.ids; print('WAY OF',name,'| ticks printed',W.ts[0],'to',W.ts[-1],'| on the way',W.on[0],'to',W.on[-1]+1)
+    for t in W.ts:
+        ks={i:P(cards[t][i]) for i in ids if cards[t].get(i)}
+        if len(ks)<5: print('  %d: fewer than five cards printed'%t); continue
+        f=[(i,x) for i in ids for x in fing(t,ks[i])]; cc=[(ids[a],ids[b]) for a in range(5) for b in range(a+1,5) if thru(ks[ids[a]],ks[ids[b]])]
+        sh=sorted(set(round(cards[t][i]['up'],3) for i in ids))
+        m={i:W.pose(i,t,round(cards[t][i]['up']*9)/9) for i in ids}
+        fm=[(i,x) for i in ids for x in fing(t,m[i])]; ccm=[1 for a in range(5) for b in range(a+1,5) if thru(m[ids[a]],m[ids[b]])]
+        off=max(float(np.linalg.norm(m[i]['c']-ks[i]['c'])) for i in ids)
+        print('  %d shares %s | fingers through %d, in a solid only %d | cards through each other %d of 10%s | by my poses by share: %d, %d, %d; place off %.2f mm'%(t,' '.join('%.3f'%x for x in sh),sum(1 for i,x in f if x[1]=='T'),sum(1 for i,x in f if x[1]=='S'),len(cc),(' ('+' '.join(a[5:]+'x'+b[5:] for a,b in cc)+')') if cc else '',sum(1 for i,x in fm if x[1]=='T'),sum(1 for i,x in fm if x[1]=='S'),len(ccm),off))
+    hand=[t for t in W.ts if t<W.on[0]]
+    print('  in the hand: the turn of %s from %d to %d: %.2f degrees; its place moves %.2f mm'%(name,hand[0],hand[-1],ang(P(cards[hand[0]][name]),P(cards[hand[-1]][name])),float(np.linalg.norm(np.array(cards[hand[0]][name]['c'])-np.array(cards[hand[-1]][name]['c'])))))
