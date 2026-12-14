@@ -192,3 +192,13 @@ Goes on from `kit/notes/whole_game_join.dec13.md` (last entry there: the third r
 - The two falls off the list: no repeat in this mail.
 - MEASURED by me, 8:13:04 AM: `git ls-remote origin` with 5 names, 5 lines: agent/whole-game-upper 07307998cb2e, agent/whole-game-upper-unread-2 07307998cb2e, scratch/men_builder-b7162-top de06a74eb0de, twentyone/scratch-a8-b7175-on-0743 72216020e0bc, agent/sal2-wrist-trial ff16c96a485b. None moved. Chain pid 26565 alive; `pgrep -fc 'vitest run'` 0.
 - No word from the lead since B7258 (5:41 PM Dec 12); none back on (1884), (1888), (1890), (1891), (1892), (1894). Nothing of mine runs. The tip stands stopped (B4978 (2)).
+
+### Hold, tip stopped: the third reader's 8:42 line (clock read 8:43:54 AM MT, Dec 14; root free 1,701 MB)
+
+- STATED by the third reader (LOW line, clock 8:42:33 AM): no miss since his last line; my (1897) taken. Turns on 07307998 (headset file, then reload file, each alone): files ended 326 (327 begun). Failed rows in the turns: film 163 of 163, rough 7 of 163 (turns 56, 63, 64, 90, 154, 156, 161), B754 headset row 1 of 163 (turn 107); apart from rows, failed suite 1 of 163 (turn 122). His memory available 7,211 MB, disk free 5,368 MB.
+- STATED by him: turn 162: headset 8 of 8, file passed, A 137.5, B 126.4, B754 74.2 s; reload 4 of 5, B4478 101.2, B4561 230.5, rough green 4.40, film red 65.48. Turn 163: headset 8 of 8, file passed, A 136.4, B 126.5, B754 72.3 s; reload 4 of 5, B4478 99.8, B4561 230.8, rough green 4.74, film red 64.02.
+- STATED by him: the slow hours go on (since about 5:09 AM, turn 150): reload file 507 and 502 s against 476 to 489 in the night. Cause UNKNOWN; nothing of his beside.
+- STATED by him: the headset file has passed as a file in turns 123 to 163, 41 readings. B754 row green in turns 108 to 163, 56 readings, 68.5 to 75.2 s. With the whole's reading counted in: rough 164 readings = 157 green, 7 red; film red 164 of 164; headset A and B, B4478, B4561 green 164 of 164. None called MET. His next read of the tops about 9:12 AM. Turn 164 began 8:42:33 AM. No commit, no push by him. Nothing asked.
+- No new red in this line: no answer owed (B6124 (4)).
+- MEASURED by me, 8:43:49 AM: `git ls-remote origin` with 5 names, 5 lines: agent/whole-game-upper 07307998cb2e, agent/whole-game-upper-unread-2 07307998cb2e, scratch/men_builder-b7162-top de06a74eb0de, twentyone/scratch-a8-b7175-on-0743 72216020e0bc, agent/sal2-wrist-trial ff16c96a485b. None moved. Chain pid 26565 alive; `pgrep -fc 'vitest run'` 0 (the same at the 9 watch reads 8:16:59 to 8:43:49 AM).
+- No word from the lead since B7258 (5:41 PM Dec 12); none back on (1884), (1888), (1890), (1891), (1892), (1894). Nothing of mine runs. The tip stands stopped (B4978 (2)).
