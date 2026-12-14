@@ -1,0 +1,10 @@
+FORECAST.B7833.13 (men_builder, 12:41 PM MT, Dec 14): stage 4 of (iv), Sal's look, variant 1. By file, on de06a74e, read only; pushed before the reads. No start. NOT TYPED.
+OF STAGE 3: K5 STOOD by code (played.ts 135 to 136). K8 FELL in part: performanceAt (played.ts 176 to 195) gives step = floor((tick - since) / 4) while the action runs and the HOME pose once tick >= actionUntil; no hold at step 39 is in that function. K9 FELL: salLaysCardsDown is the TABLE's (src/scenes/table/cards.ts 838), used at table/index.ts 249 and cards.ts 903: the table lays Sal's cards flat or in a fan by his state and the tick. K10 NOT FOUND: rg -l found the clip's name in notes and proofs, not in a made body file (a .glb is binary to rg).
+READS, at most 230 lines, cut at 240 letters (files of the table and of tests are read, not touched: B7435):
+- src/scenes/table/cards.ts 820-905 (86 lines): salLaysCardsDown and the fan's hold.
+- rg -n "expectFlat" tests/scene.sal.all-clips.test.ts (14 lines at most).
+- src/scenes/sal/built/places.json whole by cat (2,155 bytes; 60 lines at most).
+- src/scenes/sal/built/handsteps.ts 1-45 (45 lines).
+- rg -n "look-at-his-cards.2" pipeline/blender/sal/RESULTS.md kit/PROGRESS.md (10 lines at most, cut at 300).
+- rg -n "glb|\.bin|fetch\(" src/scenes/sal/built/load.ts (10 lines).
+FORECAST: K11. salLaysCardsDown is true for variant 1 through the whole action (the cards lie in his row, flat), or true up to a step that the built clip's left hand names: either way the TABLE, not the puppet's key "holdL", decides when the cards rise for built Sal. 7 in 10. K12. tests/scene.sal.all-clips.test.ts has expectFlat true for look-at-his-cards.2. 6 in 10. K13. places.json or handsteps.ts gives the left hand's place by clip and step (a made table of hand places); if neither does, the left hand's place by the clip is NOT READ by file and I say so, with what would read it (python on the .glb in place).
