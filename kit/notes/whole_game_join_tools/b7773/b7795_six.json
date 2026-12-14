@@ -1,0 +1,534 @@
+[
+ {
+  "sha": "0750577ce27c3b5d239d9c11b98662cb3d61f15e",
+  "ref": "scratch/mouth_builder_second-merge-0750577ce",
+  "owner": "scratch/mouth_builder_second",
+  "ahead": 1244,
+  "behind": 659,
+  "mb": "0c9c5c51d63e94a34da1945375a10a47f8f682c5",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 24121,
+  "nmiss": 2,
+  "missmb": 0.02182769775390625,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 1,
+  "bothmb": 0.020079612731933594,
+  "d4": 11,
+  "big": [
+   [
+    "vite.config.ts",
+    0.0
+   ],
+   [
+    "pipeline/mouth/built/bytes.json",
+    0.0
+   ]
+  ]
+ },
+ {
+  "sha": "09c47f0379b62b155e59069a45d9e599a9a4014b",
+  "ref": "scratch/mouth_builder_second-cand-upper-shift-09c47f037",
+  "owner": "scratch/mouth_builder_second",
+  "ahead": 1223,
+  "behind": 2113,
+  "mb": "e9c312cb5aa4df32c433a9ab2a457c89555c01d0",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 21104,
+  "nmiss": 6,
+  "missmb": 7.427577972412109,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 5,
+  "bothmb": 0.020981788635253906,
+  "d4": 9,
+  "big": [
+   [
+    "public/assets/men/donnie-head.film.glb",
+    7.4
+   ],
+   [
+    "pipeline/mouth/README.md",
+    0.0
+   ],
+   [
+    "pipeline/mouth/built/donnie.film.json",
+    0.0
+   ]
+  ]
+ },
+ {
+  "sha": "129e0f00cf73662a0148d91b752b046cb54593c9",
+  "ref": "agent/head-donnie-second-scratch-film-rim-trial-NOT-TO-LAY",
+  "owner": "agent/head-donnie-second",
+  "ahead": 1857,
+  "behind": 6504,
+  "mb": "fc7c1554e04dc73d8fb64599af48d0ab1f04a7e8",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 9635,
+  "nmiss": 2098,
+  "missmb": 61.05494976043701,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 21,
+  "bothmb": 9.450698852539062,
+  "d4": 16,
+  "big": [
+   [
+    "public/assets/men/donnie-head.film.glb",
+    9.5
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/b5893/close.rough.rest_you.png",
+    3.0
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/b5893/close.rough.laugh_speech.png",
+    3.0
+   ]
+  ]
+ },
+ {
+  "sha": "1b92359e3512e2f15ddeabae89cd70c5fe6dee25",
+  "ref": "scratch/mouth_builder_second-merge-1b92359e3",
+  "owner": "scratch/mouth_builder_second",
+  "ahead": 1245,
+  "behind": 334,
+  "mb": "9752b6f9c16fddd3660f38813a9534418361f074",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 24725,
+  "nmiss": 4,
+  "missmb": 0.04864311218261719,
+  "n4": 2,
+  "mb4": 0.026101112365722656,
+  "both": 3,
+  "bothmb": 0.04689502716064453,
+  "d4": 13,
+  "big": [
+   [
+    "vite.config.ts",
+    0.0
+   ],
+   [
+    "src/scenes/men/holds.measured.json",
+    0.0
+   ],
+   [
+    "src/scenes/men/lips.measured.json",
+    0.0
+   ]
+  ]
+ },
+ {
+  "sha": "222f131b2ba16f6c1c029f8211703054783559e5",
+  "ref": "scratch/mouth_builder_second-tools",
+  "owner": "scratch/mouth_builder_second",
+  "ahead": 2250,
+  "behind": 2113,
+  "mb": "e9c312cb5aa4df32c433a9ab2a457c89555c01d0",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 23971,
+  "nmiss": 2845,
+  "missmb": 24.063803672790527,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 5,
+  "bothmb": 0.0,
+  "d4": 11,
+  "big": [
+   [
+    "kit/notes/second-mouth-scratch/dec9-morning/b5731/st/mn1b_film_laugh_seat70.png",
+    2.0
+   ],
+   [
+    "kit/notes/second-mouth-scratch/dec9-morning/b5731/st/mn1b_film_spoken_seat26.3.png",
+    1.6
+   ],
+   [
+    "kit/notes/second-mouth-scratch/dec9-morning/b5731/st/mn1b_film_laugh_seat26.3.png",
+    1.6
+   ]
+  ]
+ },
+ {
+  "sha": "31255c92a241d37842ec890a0a7cb22b8534d8a7",
+  "ref": "scratch/donnie_head_second-tools",
+  "owner": "scratch/donnie_head_second",
+  "ahead": 1403,
+  "behind": 6504,
+  "mb": "fc7c1554e04dc73d8fb64599af48d0ab1f04a7e8",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 8274,
+  "nmiss": 736,
+  "missmb": 45.35222911834717,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 21,
+  "bothmb": 0.0,
+  "d4": 16,
+  "big": [
+   [
+    "pipeline/heads/donnie/tripo/second_builder/scratch_pushed_by_b5156_not_proofs/fs1_stills/h1bS.rough.laugh.70.png",
+    2.0
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/scratch_pushed_by_b5156_not_proofs/fs1_stills/w7S.rough.laugh.70.png",
+    2.0
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/scratch_pushed_by_b5156_not_proofs/fs1_stills/h1bS.rough.smile.70.png",
+    2.0
+   ]
+  ]
+ },
+ {
+  "sha": "54759ee6f60b94675cc4f080f1b34e30399a639c",
+  "ref": "agent/head-donnie-second-trial-c1",
+  "owner": "agent/head-donnie-second",
+  "ahead": 1270,
+  "behind": 6504,
+  "mb": "fc7c1554e04dc73d8fb64599af48d0ab1f04a7e8",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 7818,
+  "nmiss": 282,
+  "missmb": 8.312002182006836,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 21,
+  "bothmb": 3.3857765197753906,
+  "d4": 16,
+  "big": [
+   [
+    "public/assets/men/donnie-head.rough.glb",
+    3.4
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/upper_lips_top_dark_border_px_on_the_paint_at_the_carried_hold_film_gl.json",
+    0.7
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/upper_lips_top_dark_border_px_on_the_paint_at_the_carried_hold_rough_gl.json",
+    0.6
+   ]
+  ]
+ },
+ {
+  "sha": "56f357f0eac945c46459048d9a3ff6867a59e19c",
+  "ref": "agent/head-donnie-second-scratch-film-b6609-normals-NOT-FITTED-NOT-TO-LAY",
+  "owner": "agent/head-donnie-second",
+  "ahead": 2317,
+  "behind": 6504,
+  "mb": "fc7c1554e04dc73d8fb64599af48d0ab1f04a7e8",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 10270,
+  "nmiss": 2732,
+  "missmb": 70.93001651763916,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 21,
+  "bothmb": 0.0,
+  "d4": 16,
+  "big": [
+   [
+    "pipeline/heads/donnie/tripo/second_builder/scratch_b6609/donnie-head.film.b6609.scratch.glb",
+    9.5
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/b5893/close.rough.rest_you.png",
+    3.0
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/b5893/close.rough.laugh_speech.png",
+    3.0
+   ]
+  ]
+ },
+ {
+  "sha": "7a14db9b1a94e3adbc1643dd32049cbab676f6a4",
+  "ref": "agent/head-donnie-second-trial-d1",
+  "owner": "agent/head-donnie-second",
+  "ahead": 1283,
+  "behind": 6504,
+  "mb": "fc7c1554e04dc73d8fb64599af48d0ab1f04a7e8",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 7870,
+  "nmiss": 334,
+  "missmb": 8.570789337158203,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 21,
+  "bothmb": 3.3716506958007812,
+  "d4": 16,
+  "big": [
+   [
+    "public/assets/men/donnie-head.rough.glb",
+    3.4
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/upper_lips_top_dark_border_px_on_the_paint_at_the_carried_hold_film_gl.json",
+    0.7
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/upper_lips_top_dark_border_px_on_the_paint_at_the_carried_hold_rough_gl.json",
+    0.6
+   ]
+  ]
+ },
+ {
+  "sha": "8ed771c62574b52f2ee85bdf4a5de0816799cd39",
+  "ref": "scratch/mouth_builder_second-merge-8ed771c62",
+  "owner": "scratch/mouth_builder_second",
+  "ahead": 1246,
+  "behind": 218,
+  "mb": "ce45fe8e27fffa90695959c2e96e2e76efb367b6",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 24810,
+  "nmiss": 3,
+  "missmb": 0.027849197387695312,
+  "n4": 2,
+  "mb4": 0.026101112365722656,
+  "both": 3,
+  "bothmb": 0.026101112365722656,
+  "d4": 13,
+  "big": [
+   [
+    "src/scenes/men/holds.measured.json",
+    0.0
+   ],
+   [
+    "src/scenes/men/lips.measured.json",
+    0.0
+   ],
+   [
+    "pipeline/mouth/built/bytes.json",
+    0.0
+   ]
+  ]
+ },
+ {
+  "sha": "a0db382f66d9e2bbaceb5a8be43adfe2a71edd10",
+  "ref": "scratch/mouth_builder_second-cand-edgebackin-a0db382f6",
+  "owner": "scratch/mouth_builder_second",
+  "ahead": 1222,
+  "behind": 2113,
+  "mb": "e9c312cb5aa4df32c433a9ab2a457c89555c01d0",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 21104,
+  "nmiss": 9,
+  "missmb": 10.769708633422852,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 6,
+  "bothmb": 3.361954689025879,
+  "d4": 9,
+  "big": [
+   [
+    "public/assets/men/donnie-head.film.glb",
+    7.4
+   ],
+   [
+    "public/assets/men/donnie-head.rough.glb",
+    3.3
+   ],
+   [
+    "pipeline/mouth/README.md",
+    0.0
+   ]
+  ]
+ },
+ {
+  "sha": "bea092983427cfab46cec87b333703cd4b61d8cc",
+  "ref": "agent/mouth-inside-trials",
+  "owner": "agent/mouth-inside",
+  "ahead": 1141,
+  "behind": 4397,
+  "mb": "8cc14861d400adc02cc24239cd783a62cf259779",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 18756,
+  "nmiss": 3729,
+  "missmb": 49.01230335235596,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 18,
+  "bothmb": 11.210060119628906,
+  "d4": 1,
+  "big": [
+   [
+    "pipeline/mouth/trials/b4787/vre/pair/vince-head.film.glb",
+    8.1
+   ],
+   [
+    "public/assets/men/vince-head.film.glb",
+    8.0
+   ],
+   [
+    "pipeline/mouth/trials/b4787/vre/pair/vince-head.rough.glb",
+    3.0
+   ]
+  ]
+ },
+ {
+  "sha": "cc73b15b901612e4e4d1ef896ce3d3dc04365922",
+  "ref": "scratch/mouth_builder_second-trial-kw-cc73b15b9",
+  "owner": "scratch/mouth_builder_second",
+  "ahead": 138,
+  "behind": 2113,
+  "mb": "e9c312cb5aa4df32c433a9ab2a457c89555c01d0",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 18300,
+  "nmiss": 7,
+  "missmb": 10.756815910339355,
+  "n4": 1,
+  "mb4": 0.031027793884277344,
+  "both": 5,
+  "bothmb": 3.3420658111572266,
+  "d4": 8,
+  "big": [
+   [
+    "public/assets/men/donnie-head.film.glb",
+    7.4
+   ],
+   [
+    "public/assets/men/donnie-head.rough.glb",
+    3.3
+   ],
+   [
+    "tests/world.donnie.fardots.test.ts",
+    0.0
+   ]
+  ]
+ },
+ {
+  "sha": "d417d26cd32f1e5c6e56fb11e0e04d04e877abb8",
+  "ref": "scratch/mouth_builder_second-merge-d417d26cd",
+  "owner": "scratch/mouth_builder_second",
+  "ahead": 1246,
+  "behind": 334,
+  "mb": "9752b6f9c16fddd3660f38813a9534418361f074",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 24725,
+  "nmiss": 4,
+  "missmb": 0.04864311218261719,
+  "n4": 2,
+  "mb4": 0.026101112365722656,
+  "both": 3,
+  "bothmb": 0.04689502716064453,
+  "d4": 13,
+  "big": [
+   [
+    "vite.config.ts",
+    0.0
+   ],
+   [
+    "src/scenes/men/holds.measured.json",
+    0.0
+   ],
+   [
+    "src/scenes/men/lips.measured.json",
+    0.0
+   ]
+  ]
+ },
+ {
+  "sha": "dbbbfa6ae026e7aca7e655d71f67c82d9621e1a3",
+  "ref": "agent/head-donnie-second-scratch-film-ears-sixth-rule-NOT-TO-LAY",
+  "owner": "agent/head-donnie-second",
+  "ahead": 1836,
+  "behind": 6504,
+  "mb": "fc7c1554e04dc73d8fb64599af48d0ab1f04a7e8",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 9553,
+  "nmiss": 2016,
+  "missmb": 59.593387603759766,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 21,
+  "bothmb": 9.450698852539062,
+  "d4": 16,
+  "big": [
+   [
+    "public/assets/men/donnie-head.film.glb",
+    9.5
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/b5893/close.rough.rest_you.png",
+    3.0
+   ],
+   [
+    "pipeline/heads/donnie/tripo/second_builder/b5893/close.rough.laugh_speech.png",
+    3.0
+   ]
+  ]
+ },
+ {
+  "sha": "ed578de5ab8ce09c9d0d70f14742962a6a9d10c9",
+  "ref": "agent/mouth-second-trial-rough-1e80142c",
+  "owner": "agent/mouth-second",
+  "ahead": 92,
+  "behind": 2706,
+  "mb": "2e3f4fe7c4ede78ab40fc1f389256ea027124119",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 16916,
+  "nmiss": 2,
+  "missmb": 3.3325796127319336,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 12,
+  "bothmb": 3.3325796127319336,
+  "d4": 10,
+  "big": [
+   [
+    "public/assets/men/donnie-head.rough.glb",
+    3.3
+   ],
+   [
+    "pipeline/mouth/built/donnie.rough.json",
+    0.0
+   ]
+  ]
+ },
+ {
+  "sha": "f2e2a604146634791105b33e113c0a5f57170b7c",
+  "ref": "agent/head-donnie-trial-rough-1e80142c",
+  "owner": "agent/head-donnie",
+  "ahead": 803,
+  "behind": 6504,
+  "mb": "fc7c1554e04dc73d8fb64599af48d0ab1f04a7e8",
+  "mb_held": true,
+  "trunc": false,
+  "nblobs": 7185,
+  "nmiss": 2,
+  "missmb": 6.758079528808594,
+  "n4": 0,
+  "mb4": 0.0,
+  "both": 21,
+  "bothmb": 3.379039764404297,
+  "d4": 16,
+  "big": [
+   [
+    "pipeline/heads/donnie/tripo/donnie-head.rough.glb",
+    3.4
+   ],
+   [
+    "public/assets/men/donnie-head.rough.glb",
+    3.4
+   ]
+  ]
+ }
+]
