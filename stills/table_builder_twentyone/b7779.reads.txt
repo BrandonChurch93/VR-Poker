@@ -50,3 +50,17 @@ ROUND 2 as made, written at 9:27:12 AM MT
  A MISS: two checks by git were made without being named first:
   git merge-base --is-ancestor 07307998 cea4e0a2 (exit 0) and
   1679c4e3 07307998 (exit 1).
+
+ROUND 3, named at 9:27:47 AM MT, before any of it is made: a check of my
+ own paper 5608c462 before the mail (four of its lines I wrote from
+ memory and cannot show from this turn's reads)
+ 3a. a search of my own papers b7441.paper.txt, b7474.paper.txt,
+     b7546.paper.txt, b7757.paper.txt and b6883.way.paper.txt for
+     "15,666", "l.652", "l.197" and "l.227" (name and line number
+     alone), then the lines found, 12 at the most.
+ 3b. BY FILE on 07307998: src/scenes/table/cards.ts l.190 to 230;
+     src/scenes/table/things.ts l.640 to 660.
+ 3c. git diff --numstat 07307998 cea4e0a2 -- src; the same for
+     07307998 1679c4e3 and for 1679c4e3 cea4e0a2; git merge-base
+     --is-ancestor 07307998 1679c4e3.
+ Nothing else is read in this round.
