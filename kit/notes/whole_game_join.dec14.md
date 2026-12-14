@@ -701,3 +701,14 @@ three scratch tops and page-built unmoved; chain alive; 0 test runs.
   last 30 lines cut to 200 characters, and `rg -c` in it for `restarting server`, `page reload`, `hmr update`
   (did it say anything at 3:15, 3:32, 3:43 PM, when the three sittings changed the same 2 files under it);
   8. `tools/lib/paths.mjs` import lines (what the config pulls in through facts.mjs).
+
+## 3:58 PM MT, Dec 14 — B7936 (3) on paper: vite 1382, chain 26565, the side file's form
+
+Clock read 3:57:44 PM in its own step. / free 1,694 MB.
+
+- Paper: `kit/notes/whole_game_join_tools/b7773/b7936_vite_chain_sidefile.md`. The eight reads named above
+  were made, no other; nothing started.
+- By file: vite 1382 watches tools/ and tests/ (the config sets no watch); neither of the 2 files is the
+  config, a file the config imports, or a module of the page; by vite 8.4.1's code a change there restarts
+  nothing and sends nothing. Its output is /dev/null: what it did at the three sittings is UNKNOWN. The
+  chain acts on /tmp/n27_insert and /tmp/n27_prio (two files, not one), ends on /tmp/n27_stop; none there.
