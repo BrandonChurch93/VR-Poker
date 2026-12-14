@@ -38,3 +38,36 @@ READS OF MY OWN PAPERS, NAMED BEFORE THEY ARE MADE:
     memory and the MB it wrote.
  s3 b7883's script holds a floor read on the
     available column and a bound by timeout.
+
+r1 TO r4 MADE 3:39:36 and 3:39:43 PM MT; written
+ 3:40:02 PM MT. Lines: 272, 217, 66, 24, 139.
+FALLEN, written before anything further:
+ s2 FELL for the lines read: b7728's paper, lines 1
+    to 130, holds the forecast of ONE still at one
+    count and not a strip's seconds; its part 5
+    begins at line 126. b7740's paper (lines 34 to
+    47) gives one still as made: 41 s of a bound of
+    214 s; takes 8 s; page 30 s (drawn in 23.54 s);
+    least 5,436 MB available; rough, 2720x1530.
+ s3 FELL in one word: b7883's script reads the floor
+    on the available column (line 12) and bounds by
+    its own loop that reads the clock each second
+    and kills the group (lines 14 to 29), not by the
+    timeout command.
+FURTHER READS OF MY OWN, NAMED BEFORE THEY ARE MADE:
+ r5 /home/user/prints/b7295.clip.out.txt lines 1 to
+    24 (whole).
+ r6 /home/user/probes/still-strip-pot.mjs lines 1 to
+    139 (whole; my own page script).
+ r7 /home/user/prints/b7728.paper.txt lines 131 to
+    200.
+ r8 wc -l of /home/user/prints/b6561.6.strip.print.
+    txt and b7295.clip.py.txt, and ls -l (sizes
+    alone) of /tmp/b7728still.sh and /tmp/
+    b7742still.sh.
+ Each line cut at 110 on the screen.
+ FORECAST
+ s4 still-strip-pot.mjs takes a list of counts and
+    writes one picture a count.
+ s5 b7295's out gives a clip's count of pictures and
+    its seconds.
