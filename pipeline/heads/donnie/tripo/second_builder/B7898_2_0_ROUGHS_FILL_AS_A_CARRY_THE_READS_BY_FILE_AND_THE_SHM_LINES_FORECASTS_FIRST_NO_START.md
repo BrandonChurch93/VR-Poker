@@ -32,4 +32,12 @@ B. /dev/shm: ls and du of each folder; who owns it; its newest
 - F322: x and f are not written in STATE as mine; STATE names
   what made them, or does not: I say which.
 
+[Added before read C. C: the fill over the bounce BY FILE, tool
+b7898.fillbyfile.py (config/look.json's two hemisphere lights,
+three's own mix). NOT blind: I read the json's numbers and did
+the sum by hand first. F323: for a normal level to a little
+down (up 0.0 to -0.25) the fill over the bounce in lightness
+under white is 0.17 to 0.19, as the px read (0.1812 to 0.1818);
+it falls as the normal turns up.]
+
 No bar MET. Nothing named, offered or laid.
