@@ -36,3 +36,16 @@ user/prints/b7841w.raw.txt; one run.
 BESIDE EVERY NUMBER: my probe gives a piece no further
 row after 8 still counts (the top's print by the later
 rule, OLD's and N's by the earlier).
+
+THE TOOL RUN 2:05:53 PM MT: exit 0, 58 lines (raw
+ b7841w.raw.txt beside this). Written 2:06:13 PM MT.
+FALLEN, written before anything further:
+ w4 FELL: on OLD only 1 of the 77 ends at all (b steps
+    down 6 mm); on the top 28 of the 97 end, each by a
+    stepping up 6 mm. Not the same kind.
+ STOOD: w1 (97, 77, 2); w2 (b exactly 6 mm higher on 52
+ of 97); w3 (69 stay so to the pot's last tick; a ends
+ under b on 88).
+ NAMED BEFORE IT IS MADE: grep -n -E '^   [0-9]+ \|' of
+ the raw, the first 3 of each print, cut -c1-250 (the
+ names my screen cut left out).

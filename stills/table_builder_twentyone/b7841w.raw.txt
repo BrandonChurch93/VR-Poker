@@ -1,0 +1,58 @@
+=== TOP 07307998 (B7715)
+PAIRS first drawn at its end UNDER one already at its end (6 mm or more higher): 97; with a row of b on that tick: 97
+BY POT: 8548: 0 | 15661: 29 | 22653: 0 | 28736: 10 | 33632: 0 | 39446: 0 | 43848: 17 | 48545: 0 | 52447: 0 | 57687: 39 | 62095: 2 | 69812: 0
+HEIGHTS APART on that tick: b 6 mm higher: 52 | b 24 mm higher: 13 | b 12 mm higher: 12 | b 18 mm higher: 7 | b 36 mm higher: 7 | b 30 mm higher: 4 | b 48 mm higher: 1 | b 42 mm higher: 1
+FLAT APART on that tick: under 6.5 mm: 51 | 25 to under 63 mm: 29 | 6.5 to under 25 mm: 17
+a's way on that tick (column 7): rest: 66 | path: 31
+b's way on that tick: path: 57 | rest: 40
+FOR HOW MANY TICKS FROM THAT TICK ON THE PAIR STAYS SO: to the pot's last tick: 69 | 9 to 20: 28
+WHAT ENDS IT (first tick no longer so): a stepped in height, b not: 28
+BY LAST ROWS: a ends under b: 88 | a ends over b: 9
+STEPS IN HEIGHT on that first tick (mm, whole), the 8 most: a +6, b +0: 28
+THE FIRST 10 BY NAME:
+   15661 | stack.Vince.11 on its end tick 15686 (path) | stack.Donnie.12 at its end since 15683 (path) | flat 62.96 mm | heights 755.00 and 761.00 | stays so 14 ticks
+   15661 | stack.Vince.11 on its end tick 15686 (path) | stack.Donnie.14 at its end since 15684 (path) | flat 61.23 mm | heights 755.00 and 761.00 | stays so 14 ticks
+   15661 | stack.Vince.11 on its end tick 15686 (path) | stack.Donnie.6 at its end since 15680 (path) | flat 62.32 mm | heights 755.00 and 761.00 | stays so 14 ticks
+   15661 | stack.Vince.11 on its end tick 15686 (path) | stack.Donnie.8 at its end since 15681 (path) | flat 61.16 mm | heights 755.00 and 761.00 | stays so 14 ticks
+   15661 | stack.Vince.11 on its end tick 15686 (path) | stack.Vince.12 at its end since 15682 (path) | flat 62.37 mm | heights 755.00 and 761.00 | stays so 14 ticks
+   15661 | stack.Vince.11 on its end tick 15686 (path) | stack.Vince.14 at its end since 15685 (path) | flat 61.87 mm | heights 755.00 and 761.00 | stays so 14 ticks
+   15661 | stack.Vince.11 on its end tick 15686 (path) | stack.You.10 at its end since 15685 (path) | flat 61.72 mm | heights 755.00 and 761.00 | stays so 14 ticks
+   15661 | stack.Vince.11 on its end tick 15686 (path) | stack.You.12 at its end since 15682 (path) | flat 61.53 mm | heights 755.00 and 761.00 | stays so 14 ticks
+   15661 | stack.Vince.11 on its end tick 15686 (path) | stack.You.6 at its end since 15684 (path) | flat 60.65 mm | heights 755.00 and 761.00 | stays so 14 ticks
+   15661 | stack.Vince.11 on its end tick 15686 (path) | stack.You.8 at its end since 15682 (path) | flat 62.71 mm | heights 755.00 and 761.00 | stays so 14 ticks
+=== OLD cea4e0a2
+PAIRS first drawn at its end UNDER one already at its end (6 mm or more higher): 77; with a row of b on that tick: 77
+BY POT: 8548: 0 | 15661: 3 | 22653: 1 | 28736: 10 | 33632: 0 | 39446: 2 | 43848: 17 | 48545: 2 | 52447: 0 | 57687: 42 | 62095: 0 | 69812: 0
+HEIGHTS APART on that tick: b 6 mm higher: 22 | b 12 mm higher: 14 | b 24 mm higher: 11 | b 18 mm higher: 10 | b 30 mm higher: 7 | b 36 mm higher: 5 | b 42 mm higher: 3 | b 48 mm higher: 3 | b 54 mm higher: 1 | b 60 mm higher: 1
+FLAT APART on that tick: under 6.5 mm: 57 | 6.5 to under 25 mm: 19 | 25 to under 63 mm: 1
+a's way on that tick (column 7): rest: 65 | path: 12
+b's way on that tick: rest: 39 | path: 38
+FOR HOW MANY TICKS FROM THAT TICK ON THE PAIR STAYS SO: to the pot's last tick: 76 | 2 to 4: 1
+WHAT ENDS IT (first tick no longer so): b stepped in height, a not: 1
+BY LAST ROWS: a ends under b: 76 | a ends over b: 1
+STEPS IN HEIGHT on that first tick (mm, whole), the 8 most: a +0, b -6: 1
+THE FIRST 10 BY NAME:
+   15661 | stack.You.11 on its end tick 15752 (path) | stack.You.13 at its end since 15751 (path) | flat 7.62 mm | heights 827.00 and 833.00 | stays so 47 ticks (to the pot's last tick 15798)
+   15661 | stack.You.6 on its end tick 15711 (path) | stack.Vince.11 at its end since 15704 (path) | flat 60.65 mm | heights 773.00 and 785.00 | stays so 88 ticks (to the pot's last tick 15798)
+   15661 | stack.You.9 on its end tick 15693 (path) | stack.Donnie.4 at its end since 15689 (path) | flat 7.01 mm | heights 767.00 and 773.00 | stays so 106 ticks (to the pot's last tick 15798)
+   22653 | stack.Donnie.1 on its end tick 22678 (path) | stack.Donnie.13 at its end since 22677 (path) | flat 4.77 mm | heights 749.00 and 755.00 | stays so 53 ticks (to the pot's last tick 22730)
+   28736 | stack.Donnie.10 on its end tick 28809 (rest) | stack.Donnie.5 at its end since 28808 (rest) | flat 5.08 mm | heights 779.00 and 785.00 | stays so 10 ticks (to the pot's last tick 28818)
+   28736 | stack.Sal.5 on its end tick 28810 (rest) | stack.Donnie.10 at its end since 28809 (rest) | flat 0.96 mm | heights 755.00 and 779.00 | stays so 9 ticks (to the pot's last tick 28818)
+   28736 | stack.Sal.5 on its end tick 28810 (rest) | stack.Donnie.5 at its end since 28808 (rest) | flat 4.82 mm | heights 755.00 and 785.00 | stays so 9 ticks (to the pot's last tick 28818)
+   28736 | stack.Sal.5 on its end tick 28810 (rest) | stack.Sal.7 at its end since 28807 (rest) | flat 5.91 mm | heights 755.00 and 767.00 | stays so 9 ticks (to the pot's last tick 28818)
+   28736 | stack.Sal.6 on its end tick 28806 (rest) | stack.Vince.2 at its end since 28805 (rest) | flat 6.58 mm | heights 773.00 and 779.00 | stays so 13 ticks (to the pot's last tick 28818)
+   28736 | stack.Vince.13 on its end tick 28810 (rest) | stack.Donnie.10 at its end since 28809 (rest) | flat 2.96 mm | heights 773.00 and 779.00 | stays so 9 ticks (to the pot's last tick 28818)
+=== N 5a950737
+PAIRS first drawn at its end UNDER one already at its end (6 mm or more higher): 2; with a row of b on that tick: 2
+BY POT: 8548: 0 | 15661: 1 | 22653: 0 | 28736: 0 | 33632: 0 | 39446: 0 | 43848: 0 | 48545: 1 | 52447: 0 | 57687: 0 | 62095: 0 | 69812: 0
+HEIGHTS APART on that tick: b 12 mm higher: 1 | b 6 mm higher: 1
+FLAT APART on that tick: 25 to under 63 mm: 1 | under 6.5 mm: 1
+a's way on that tick (column 7): path: 2
+b's way on that tick: path: 2
+FOR HOW MANY TICKS FROM THAT TICK ON THE PAIR STAYS SO: to the pot's last tick: 1 | 2 to 4: 1
+WHAT ENDS IT (first tick no longer so): b stepped in height, a not: 1
+BY LAST ROWS: a ends under b: 1 | a ends over b: 1
+STEPS IN HEIGHT on that first tick (mm, whole), the 8 most: a +0, b -6: 1
+THE FIRST 10 BY NAME:
+   15661 | stack.You.6 on its end tick 15711 (path) | stack.Vince.11 at its end since 15704 (path) | flat 60.65 mm | heights 773.00 and 785.00 | stays so 88 ticks (to the pot's last tick 15798)
+   48545 | stack.Donnie.17 on its end tick 48579 (path) | stack.Vince.14 at its end since 48575 (path) | flat 6.10 mm | heights 815.00 and 821.00 | stays so 3 ticks
