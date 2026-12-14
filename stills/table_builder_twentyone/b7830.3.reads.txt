@@ -127,3 +127,28 @@ FALLEN, written before any further read or run:
     not fall on either file (51 and 57 at each rim); the
     count from over falls (195, 194, 183; 190, 189, 178).
  p1, p2, p6, p7 STOOD.
+
+FIFTH OF MY ORDER, named 12:30:49 PM MT: THE TWO PIECES OF THE POT
+AT 22,653 THAT DROP UNDER M AFTER R
+ THE TOOL: /tmp/b7824q.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7824q.py.txt before it is run. It
+ reads my two prints and writes nothing but its own print.
+ For the pot at 22,653: the rows rule R changes there, by
+ piece (count, ticks, first and last height before and
+ after, the piece's end tick); for stack.Donnie.5 and
+ stack.Vince.5, from 4 ticks before the end tick to 4 after:
+ the height as printed, under R, under M on N, under M
+ after R, and each piece M lifts it over (its height on
+ S_N and on N, the flat distance).
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824q.py > b7824q.raw.txt
+ FORECAST
+ q1 R changes 3 to 40 rows of this pot on 1 to 6 pieces.
+ q2 for each of the two, on the tick before its end, M
+    after R lifts it over a piece whose height R changed on
+    that tick (its height on S_N is not its height on N).
+ q3 on N on that tick M does not lift it (M on N is the
+    height as printed).
+ q4 that piece lies under 20 mm apart flat from it.
+ q5 neither of the two is itself a piece R changes.
+ q6 EXIT 0 inside 60 s.

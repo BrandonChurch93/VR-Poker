@@ -1,0 +1,72 @@
+# B7824 3 (iv), fifth of my order: by sum on my own two prints, no start. The pot at 22,653 on N and on S_N (N with
+# rule R of B7810 6 laid in memory): the rows R changes there; for stack.Donnie.5 and stack.Vince.5 the heights tick
+# by tick about the end tick, as printed, under R, and under M after R, with the pieces M lifts each over. Print only.
+import math, copy
+from collections import defaultdict
+P='/home/user/prints/'
+OLD=P+'b7640.potcast.cea4e0a2.s2.ticks.txt'; N=P+'b7599.p3.potcast.5a950737.s2.ticks.txt'
+E=0.005
+def load(F):
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        a=None
+        if len(c)>16 and c[6]=='path':
+            try: a=float(c[16])
+            except ValueError: a=None
+        cur[c[1]][int(c[0])]=[d,c[6],a]
+    return pots,order
+po,oo=load(OLD); A={}
+for name in oo:
+    for i in po[name]:
+        for t,r in po[name][i].items():
+            if r[2] is not None: A[(name,t,i)]=r[2]
+def ld(r):
+    ts=sorted(r); fin=r[ts[-1]][0]
+    return ts,next(t for t in ts if abs(r[t][0][0]-fin[0])<E and abs(r[t][0][2]-fin[2])<E)
+pn,on=load(N)
+name=next(n for n in on if '22653' in n.replace(',',''))
+rn=pn[name]; rs=copy.deepcopy(rn); ch=[]
+for i in sorted(rs):
+    r=rs[i]; ts,Ld=ld(r)
+    for t in ts:
+        if t<Ld or r[t][1]!='path': continue
+        a=A.get((name,t,i))
+        if a is None: continue
+        d=r[t][0]; dy=a-d[1]
+        if abs(dy)<E or abs(dy-6*round(dy/6))>=0.015: continue
+        r[t][0]=(d[0],a,d[2]); ch.append((i,t,d[1],a))
+print('the pot: %s; pieces %d'%(name[:60],len(rn)))
+by=defaultdict(list)
+for i,t,y0,y1 in ch: by[i].append((t,y0,y1))
+print('rule R changes %d rows on %d pieces of this pot:'%(len(ch),len(by)))
+for i in sorted(by):
+    v=by[i]; print('   %s: %d rows, ticks %d to %d; first %.2f to %.2f; last %.2f to %.2f; its end tick %d'%(i,len(v),v[0][0],v[-1][0],v[0][1],v[0][2],v[-1][1],v[-1][2],ld(rn[i])[1]))
+def at(rows,i,t):
+    r=rows[i]; ts=sorted(r); return r[t][0] if t in r else (r[ts[-1]][0] if t>ts[-1] else r[ts[0]][0])
+def lift(rows,a,t):
+    pa=at(rows,a,t); y=pa[1]; Bs=[]
+    for b in sorted(rows):
+        if b==a or t<ld(rows[b])[1]: continue
+        pb=at(rows,b,t); f=math.hypot(pa[0]-pb[0],pa[2]-pb[2])
+        if f<63: Bs.append((b,pb[1],f))
+    hit=[]
+    while True:
+        c=[(yb,b,f) for b,yb,f in Bs if abs(y-yb)<6-E]
+        if not c: break
+        m=max(c); y=m[0]+6; hit.append(m)
+    return y,hit,Bs
+for a in ('stack.Donnie.5','stack.Vince.5'):
+    if a not in rn: print('%s: not in this pot'%a); continue
+    Ld=ld(rn[a])[1]; LdS=ld(rs[a])[1]; ts=sorted(rn[a])
+    print('%s: end tick %d on N, %d on S_N; last tick printed %d; last height %.2f on N, %.2f on S_N'%(a,Ld,LdS,ts[-1],at(rn,a,ts[-1])[1],at(rs,a,ts[-1])[1]))
+    for t in range(Ld-4,min(Ld+5,ts[-1]+1)):
+        yn=at(rn,a,t)[1]; ys=at(rs,a,t)[1]
+        mn,hn,_=lift(rn,a,t) if t<Ld else (yn,[],[])
+        ms,hs,Bs=lift(rs,a,t) if t<Ld else (ys,[],[])
+        print('   tick %d: as printed %.2f; under R %.2f; M on N %.2f; M after R %.2f%s'%(t,yn,ys,mn,ms,''.join('; over %s at %.2f (on N %.2f), %.2f mm apart flat'%(b,yb,at(rn,b,t)[1],f) for yb,b,f in hs)))
