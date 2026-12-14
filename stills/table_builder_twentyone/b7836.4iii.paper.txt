@@ -1,0 +1,137 @@
+B7836 (4)(iii): THE NEXT ENTRY OF MY OWN LIST: HOW MANY OF
+MY COUNTS OF PAIRS REST ON CARRIED ROWS. BY SUM ON PRINTS
+ALREADY MADE; NO START. The table's second builder.
+Written 1:01:35 PM MT, Monday December 14.
+Reads, tools and forecasts: b7836.4iii.reads.txt beside
+this paper (c862063c, 13bca71c, 0cd80178, 1e2b0411,
+a407436b, f613a1c3), each named in a pushed line first.
+Tools /tmp/b7836b.py and /tmp/b7836c.py (b7836b.py.txt,
+b7836c.py.txt), each parsed, rule and forecast pushed
+before its one run. Raws b7836b.raw.txt (25 lines, sha256
+b2e5f2bf...de7231) and b7836c.raw.txt (22 lines).
+Prints summed: OLD cea4e0a2, N 5a950737 (seed 2, MY
+SCRATCH TREES) and S_N, N with rule R of B7810 (6) laid in
+memory. Every number NOT CAST by the first table. Headset:
+UNKNOWN. FOUND, NOT MENDED.
+
+1. THE FAULT, IN MY OWN TOOLS
+ My tools i, j and p (and those made of their lines) take
+ a piece's place on a tick by one line, at(i,t): the row
+ of that tick if the piece has one; else its LAST row if
+ the tick is past it; else its FIRST row. So a pair can be
+ counted on a tick where one of the two has no row at all.
+ a3eb6864 found the first such pair. This paper counts
+ how many.
+
+2. THE ROWS (python3 /tmp/b7836b.py)
+                             OLD      N        S_N
+  pieces                     200      200      200
+  rows                       14,194   14,253   14,253
+  pieces with a gap in rows  0        0        0
+  last row before the pot's
+   last tick, pieces         186      183      183
+  first row after the pot's
+   first, pieces             0        0        0
+  last row less end tick:
+   least, middle, most       8,18,30  8,17,30  8,17,30
+ So every piece has a row on every tick from its pot's
+ first tick to its own last row, and the only carrying is
+ FORWARD, past a piece's last row. The "first row" arm of
+ at(i,t) is never taken.
+ CORRECTION of a3eb6864, line 63 ("a piece's rows end 21
+ to 30 ticks after its end tick"): WRONG as written; it is
+ 8 to 30 over the 200 pieces. Mailed at once at 1:00 PM.
+
+3. THE PAIRS, counted as before (63 mm flat, rim 0.005 mm)
+ For each pair: is there a tick that counts it on which
+ BOTH pieces have a printed row.
+                          OLD        N          S_N
+  FROM UNDER, pairs       58         51         57
+   a tick for both        57         50         56
+   carried rows alone     1          1          1
+  FROM OVER, pairs        205        195        190
+   a tick for both        201        191        186
+   every tick for both    198        188        183
+   carried rows alone     4          4          4
+  BOTH ON THEIR WAY       393        443        443
+   carried rows alone     0          0          0
+  first drawn at its end
+   UNDER one at its end   77         2          1
+   carried rows alone     0          0          0
+  first drawn at its end,
+   one under 6 mm from it 3          3          0
+   carried rows alone     0          0          0
+ The counts of 0be61a70 come again (N 51 and 195; S_N 57
+ and 190). Left out the pairs on carried rows alone, they
+ would read OLD 57 and 201, N 50 and 191, S_N 56 and 186
+ (sums by hand). 3 more pairs from over on each have some
+ ticks carried and some printed for both (201 less 198,
+ 191 less 188, 186 less 183).
+
+4. THE FIVE, BY NAME (python3 /tmp/b7836c.py); the same
+   five on OLD, N and S_N, all in the pot at 48,545:
+  from over   stack.Donnie.18 against stack.Donnie.8,
+              tick 48,597; Donnie.8's last row 48,592
+              (5 ticks before); 4.07 mm apart in height
+  from over   stack.Donnie.18 against stack.Vince.14,
+              tick 48,598; Vince.14's last row 48,595
+              (3 before); 2.74 mm
+  from over   stack.Donnie.5 against stack.Donnie.8,
+              ticks 48,593 to 48,594 (1 to 2 before);
+              3.03 to 5.77 mm
+  from over   stack.Donnie.9 against stack.Donnie.8,
+              tick 48,594 (2 before); 3.07 mm
+  from under  stack.Donnie.18 against stack.Vince.14,
+              tick 48,597 (2 before); 1.93 mm under
+ In each the piece ON ITS WAY has its row; the piece AT
+ ITS END has none on that tick. Where that piece is drawn
+ on a tick it has no row for: UNKNOWN from these prints.
+ (Donnie.18 against Vince.14 is from under on 48,597 and
+ from over on 48,598: one pair of pieces, two entries.)
+
+5. AT REST, BY LAST ROWS
+ Pairs under 6 mm apart in height by last rows: 100 on
+ each print, at any flat distance. Of them under 63 mm
+ flat: 1 on each, the same one: stack.Donnie.0 (end tick
+ 52,478, last row 52,500) and stack.Sal.9 (end tick
+ 52,484, last row 52,512) of the pot at 52,447, 839.00
+ and 839.00 mm, 6.48 mm apart flat. On tick 52,500, the
+ last printed for both, they stand at 839.00 and 845.00.
+ So ON ROWS PRINTED FOR BOTH there are 0 pairs at rest
+ under 6 mm apart and under 63 mm flat, on OLD, N and
+ S_N. The line of my 12:47 PM mail ("UNKNOWN, 0 or 1") is
+ now MEASURED: 0. Where stack.Donnie.0 is drawn after tick
+ 52,500: UNKNOWN from these prints.
+
+6. WHAT STANDS AND WHAT DOES NOT, of my earlier papers
+ STANDS on printed rows: the pairs both on their way; the
+ pieces first drawn at their end under one already there;
+ every count of steps on a way (a way lies inside its
+ piece's rows, and no piece has a gap).
+ STANDS but for the five: the pairs from under and from
+ over, on every print and under every rule I laid; the
+ five are in each count alike, so no DIFFERENCE between
+ two prints or two rules that I mailed is theirs. (The
+ counts under rule M and with the step spread were not
+ counted again here; they are made of the same lines.)
+ DOES NOT STAND: a3eb6864 line 63 (part 2 above); and
+ any line of mine that speaks of where a piece is "at the
+ last tick of its pot" for the 183 pieces whose rows end
+ before it.
+
+7. FORECASTS
+ FELL: x1 in part (the tools are p and s, not r); y3 (I
+ wrote 10 to 30 of 51 and 60 to 140 of 195 on carried rows
+ alone; it is 1 and 4); y5 (I wrote more than half; it is
+ 0); y6 (1 pair, and it has a tick printed for both); z4
+ (the paper's line speaks of pieces at large).
+ STOOD: x2, x3, x4, y1, y2, y4, y7, z1, z2, z3.
+
+8. WHAT THIS PAPER DOES NOT TELL
+ What ends a piece's rows in my probe (8 to 30 ticks
+ after its end tick); the probe is not read here. Any
+ seed but seed 2. The joined top: these are scratch
+ trees.
+
+NEXT, my default, no ruling awaited: the six rows the
+print of B7830 (2) does not name, by name, from the file.
