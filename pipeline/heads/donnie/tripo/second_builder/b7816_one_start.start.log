@@ -1,0 +1,5 @@
+ML: before its launch: pgrep 0; memory 4896 MB; root 1981 MB; 0 s
+ML: its bound 145 s; the tool's wall 140 s; over the tool's 30 s rule by 110 s
+ML: exit 1; 144 s
+ML: its launch did not end at 0; the next is NOT BEGUN (B7603 3)
+seconds 144; pgrep after 0; memory 4899 MB; least memory 2171 MB
