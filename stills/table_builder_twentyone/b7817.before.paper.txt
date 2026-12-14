@@ -1,0 +1,52 @@
+B7817 (2): BEFORE THE ONE START ON 1679c4e3
+The table's second builder, written 11:13:14 AM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN against every second. Nothing called MET.
+
+MY MISSES (2), of the reads for B7810 6 before this ruling
+ 1. One awk count on my print of B7640 that no pushed line
+    had named. Kept as a reading (b7810.6.reads.txt).
+ 2. Lines of one of my tools printed cut at 330 letters where
+    the pushed line had said whole.
+
+GUARD: nothing in B7817 differs from my papers. "26.0 as it
+ stands" is in my paper b7810.34.paper.txt on 1 line
+ (MEASURED: grep -c '26\.0' on it).
+
+THE RUNNER: /tmp/b7817.sh, pushed beside this as b7817.sh.txt,
+ sha256 98b13ec6095298651ccd7d40ab40384d0d773b78d4ed16a7c98174
+ 05a012568b (split for the line). PARSED (bash -n). It is my
+ runner of Dec 12 (/tmp/b7474.sh, read whole by a line pushed
+ first, 6d83b6c6) with these changes and no other:
+  the tree 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a;
+  no probe; p3 is the seven files of record;
+  each process its own bound: 30, 900, 900 s;
+  before each process HEAD, changes 0, zz 0, running 0 are
+   checked and it is not started if one fails;
+  before the first and after the last, approved 0 lines and
+   15 OK; before the first, each of the 16 files is looked
+   for on 1679c4e3 by git cat-file -e (a name, not a read);
+  a process cut at its bound IS reported as cut, its print
+   kept (B7817 2's one change).
+ One heartbeat between p2 and p3 with nothing running, as on
+ Dec 12. Nothing else of mine runs while it runs.
+ It writes b7817.p1.tsc.1679c4e3.raw.txt,
+ b7817.p2.nine.1679c4e3.raw.txt, b7817.p3.seven.1679c4e3.raw
+ .txt and b7817.run.txt in /home/user/prints.
+
+THE FORECAST stands as pushed in b7810.5.paper.txt (7ad6e731),
+ f1 to f5, with none for tests/table.handsteps.test.ts.
+
+AFTER IT I READ, each named here before it is made:
+ the run file whole; of each raw file its lines HEAD, COMMAND,
+ START, CUT, EXIT, END, and the runner's lines of files, rows
+ and Duration (grep), cut at 60 lines a file; on a red, the
+ lines of the failing row from the raw print alone (the name
+ of the check and the first step that fails), cut at 60
+ lines; no file under tests or src is opened.
+
+STATE at 11:13:14 AM MT: available column 7166 MB (free -m |
+ awk 'NR==2{print $7}'); / 7707 MB (df -m / | tail -1 | awk
+ '{print $4}'); home 7a5b884d; changes 0; zz 0; nothing
+ running. B7810 6 rests until this start is home: its tool
+ /tmp/b7810f.py is parsed and NOT RUN.

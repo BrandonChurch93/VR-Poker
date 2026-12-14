@@ -1,0 +1,67 @@
+#!/bin/bash
+# /tmp/b7817.sh   UNDER THE LEAD'S B7817 (2): ONE start of THREE processes, one at a time, on 1679c4e3 alone, detached
+# in the home tree, unchanged, no probe laid in. p1: the type check, 30 s. p2: nine test files of record, 900 s.
+# p3: seven test files of record, 900 s. If a process ends other than 0 the next is NOT started. No retry. Before each
+# process: HEAD 1679c4e3, changes 0, zz 0, nothing else running. Before the first and after the last: approved 0 lines,
+# 15 OK. No start of a process under 1,640 MB on the available column or under 2,000 MB free on /; stopped under 1,600
+# MB available and at its bound; memory and / read each second, the least of each printed. A process cut at its bound
+# IS reported, as cut, with how far it came; it is not run again. Between p2 and p3, with nothing running: one
+# heartbeat on agent/blender-table-beat (an empty commit). git only before, between and after.
+cd /home/user/workspace/VR-Poker || exit 9
+P=/home/user/prints
+H=1679c4e3fd34e71cf96f8d71d0fc7d403cced40a
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+appr() { echo "$(git status --short references/approved | wc -l) lines, $(cd references/approved && sha256sum -c MANIFEST.sha256 2>/dev/null | grep -c ': OK$') OK"; }
+bounded() { # <tag> <raw> <limit s> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3; shift 3
+  local A0=$(av) D0=$(dk) T0 LEAST LEASTD WHY="" PID X A D E
+  local HD=$(git rev-parse HEAD) CH=$(git status --short | wc -l) ZZ=$(ls tests | grep -c '^zz_') RUN=$(pgrep -fc 'vitest|tsc|chrome')
+  { echo "HEAD $HD changes $CH zz $ZZ running $RUN"; echo "COMMAND $*"; echo "BOUNDS stopped after $LIMIT s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /"; echo "START $(now) available $A0 MB (the available column), disk $D0 MB free on /"; } > $RAW
+  if [ "$HD" != "$H" ] || [ "$CH" != 0 ] || [ "$ZZ" != 0 ] || [ "$RUN" != 0 ]; then echo "NOT STARTED: HEAD, changes, zz or running not as ruled" >> $RAW; echo "$TAG NOT STARTED (HEAD $HD changes $CH zz $ZZ running $RUN)"; return 4; fi
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ]; then echo "NOT STARTED: under a floor" >> $RAW; echo "$TAG NOT STARTED (floor)"; return 3; fi
+  T0=$(date +%s); LEAST=$A0; LEASTD=$D0
+  setsid env "$@" >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    D=$(dk); [ "$D" -lt "$LEASTD" ] && LEASTD=$D
+    E=$(( $(date +%s) - T0 ))
+    if [ "$A" -lt 1600 ]; then WHY="CUT BY THE MEMORY BOUND at $E s: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="CUT BY THE TIME BOUND at $E s (bound $LIMIT s)"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"; echo "END $(now), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk at the least $LEASTD MB, now $(dk) MB free on /, read each second"; echo "Headset: UNKNOWN"; } >> $RAW
+  echo "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW | cut -c1-200) | $(grep -E 'Duration' $RAW | sed 's/^ *//' | cut -c1-40) | $(grep -E 'Test Files |Tests ' $RAW | sed 's/^ *//' | tr '\n' ' ')"
+  return $X
+}
+NINE="tests/men.followhand.test.ts tests/men.moneyhand.test.ts tests/scene.sal.body-wholestep.test.ts tests/scene.sal.b720-hand-rule.test.ts tests/table.fansteps.test.ts tests/table.touchlate.test.ts tests/table.touchtick.test.ts tests/table.turnshort.test.ts tests/table.twonights.test.ts"
+SEVEN="tests/men.headdrawn.test.ts tests/men.reach.test.ts tests/men.sipcuts.test.ts tests/scene.sal.b931-gather.test.ts tests/scene.sal.handsteps.test.ts tests/table.handsteps.test.ts tests/table.potfree.test.ts"
+[ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; exit 7; }
+[ "$(pgrep -fc 'still-file|still-strip|flat-file|chrome|vitest|tsc')" = 0 ] || { echo "NOT STARTED: something runs"; exit 6; }
+[ "$(appr)" = "0 lines, 15 OK" ] || { echo "NOT STARTED: approved $(appr)"; exit 5; }
+for f in $NINE $SEVEN; do git cat-file -e $H:$f 2>/dev/null || { echo "NOT STARTED: $f is not on 1679c4e3"; exit 4; }; done
+echo "BEFORE at $(now): approved $(appr); available $(av) MB (the available column); / $(dk) MB; the 16 files are on 1679c4e3"
+S=$(git rev-parse --short=8 $H)
+git checkout -q --detach $H || exit 8; echo "TREE $(git rev-parse HEAD) at $(now), changes $(git status --short | wc -l)"
+TALL=$(date +%s)
+X2="not started"; X3="not started"
+bounded "p1 type check on $S" $P/b7817.p1.tsc.$S.raw.txt 30 node_modules/.bin/tsc --noEmit; X1=$?
+if [ "$X1" = 0 ]; then
+  bounded "p2 nine files on $S" $P/b7817.p2.nine.$S.raw.txt 900 NO_COLOR=1 npx vitest run --project unit $NINE; X2=$?
+fi
+if [ "$(pgrep -fc 'vitest|tsc|chrome')" = 0 ] && [ "$(git status --short | wc -l)" = 0 ] && [ "$(appr)" = "0 lines, 15 OK" ]; then
+  TIP=$(git ls-remote origin refs/heads/agent/blender-table-beat | cut -f1); git cat-file -e $TIP 2>/dev/null || git fetch -q origin agent/blender-table-beat
+  N=$(now); B=$(printf 'Table: heartbeat of the second builder, %s MT\n\nAn empty commit: the tree is that of 3ae6afa1, nothing is changed.\nBetween runs; nothing was open when it was made.\n\nCo-authored-by: Perplexity <noreply@perplexity.ai>\n' "$N" | git commit-tree 2c889cc536882b7c408c62bd856d043dd1d8be32 -p $TIP)
+  git push -q origin $B:refs/heads/agent/blender-table-beat && echo "BEAT $B on $TIP at $N" || echo "BEAT NOT PUSHED at $N"
+else echo "BEAT NOT MADE: a gate did not hold"; fi
+if [ "$X1" = 0 ] && [ "$X2" = 0 ]; then
+  bounded "p3 seven files on $S" $P/b7817.p3.seven.$S.raw.txt 900 NO_COLOR=1 npx vitest run --project unit $SEVEN; X3=$?
+fi
+echo "ALL THREE: p1 EXIT $X1, p2 EXIT $X2, p3 EXIT $X3, $(( $(date +%s) - TALL )) s by the wall of 1830 over the three"
+git checkout -q twentyone/local-fan-fourth
+echo "HOME $(git rev-parse HEAD) on $(git rev-parse --abbrev-ref HEAD) at $(now), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|tsc'), approved $(appr)"
+echo ALL DONE
