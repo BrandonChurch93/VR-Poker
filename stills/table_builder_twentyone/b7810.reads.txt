@@ -125,3 +125,41 @@ hand with the five cards, and if not which file does
     GRIP_BASE_CURLS and the lines about it.
  Under src only F is opened; b opens no file for reading and
  prints names and counts alone. Nothing under config or tests.
+
+ROUND 4 as made, 10:59:48 and 11:00:06 AM MT (a to d made)
+ a. F has 4 lines with card, deal or fan: 31, 34-35, 1135.
+ b. by count of lines with "card" under src/scenes/sal, F has
+    4; the most are a film record (196), PLAYED.md (76) and the
+    puppet's actions.ts (57). Finger bones or "curl" are named
+    in four files: F 41, sip.ts 16, the film record 15,
+    wrist.ts 1.
+ c. my probe builds Sal by builtSal with the joined body from
+    disk and steps the night's engine; it names no pose.
+ d. F 1116-1142: a table of curls in radians by grip family
+    (wrap, pinch, flat), three joints a finger; line 1135 says
+    the flat one is a "hand resting on notes/cards/pack". The
+    lines were printed with numbers by a short awk that the
+    line did not name.
+
+ROUND 5, named at 11:00:54 AM MT
+ a. ONE small sum, tool /tmp/b7810k.py (pushed beside this as
+    b7810k.py.txt; parsed, "parse ok"), run once: python3
+    /tmp/b7810k.py > /home/user/prints/b7810k.raw.txt
+    It reads the "ZZF K" lines of my print and nothing else.
+    RULE: by tick and finger, the bend at the second and at
+    the third joint (the angle between the lines joint to
+    joint), the first bone's angle off the plane nearest the
+    five first joints, and the sign of the bend about the line
+    from index's to little's first joint (so that plus or
+    minus in my sums can be called closing or opening).
+    FORECAST: on each way no bend differs from the first
+    tick's by more than 2 degrees; the four fingers' second
+    joints bend between 20 and 70 degrees; the sign is the
+    same for the four fingers.
+ b. git grep -n -E 'makeServeRig|GRIP_BASE_CURLS|
+    serveGripFamily|ServeRig' 07307998 -- src ':!*KEY*': file
+    names and line numbers alone, the first 40.
+ c. F at J: for the first three lines below 1142 that hold
+    GRIP_BASE_CURLS, the 12 lines before to the 14 after each,
+    whole (cut at 230), numbered by the same awk.
+ Under src only F is opened; nothing under config or tests.
