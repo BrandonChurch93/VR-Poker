@@ -8499,3 +8499,7 @@ READS NAMED BEFORE THEY ARE MADE, reading only, no fetch:
 THE FORECAST, BEFORE THE SUM (weak): on 8f1ae744 the form sorts the coming by end before it levels them, so its levels are true wherever ends differ: as typed = as true, the numbers of 43906084 unchanged. On bad9bef0 (list order): the fifteen as typed leave pairs (2 to 4), as true 0. LOWEST's cost: 401 places read for each piece that finds none at level 1, about 10 of the fifteen and 28 of the 34.
 Tree 8f1ae744, status 0 lines. Approved 0 lines, 15 OK.
 Nothing named, offered or laid. No bar MET.
+
+## 45.254 (9:39:34 AM MT, Dec 14) A WORD OF 45.253 PUT RIGHT, AND A SLIP: handsteps.ts stands in src/scenes/table (the table's own folder), not the hands' or the men's. Its l.1 to l.12 were read by me before this line named them
+READS NAMED NOW, reading only: src/scenes/table/handsteps.ts l.1 to l.40 (its head), l.430 to l.475 (about the l.456, l.457 the lead carries from the second table), and by grep its "placeOnMove" and "stampTop" (the lines found); money.ts on 8f1ae744 l.312 to l.352 (potTo). The sum made: sum16 (kit/notes/b7782, pushed with the page). The LOWEST diff is made on a copy under /dev/shm, the tree not touched.
+Nothing named, offered or laid. No bar MET.
