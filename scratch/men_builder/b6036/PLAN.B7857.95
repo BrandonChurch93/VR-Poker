@@ -1,0 +1,19 @@
+PLAN.B7857.95: the ONE start of B7857 4 (night 6 alone), pushed before it begins. START 7 of today.
+The men's builder. 01:46 PM MT, Dec 14 (TZ=America/Boise date). Small reads now: / 1670 MB free, memory's available 6779 MB, pgrep 0, checkout de06a74e, git status 0 lines.
+OF .94: N1 STOOD: config/showcase.json 7 reads "seed": 1987, and its note (line 8) calls it the seed of a test or a take that names none; tests/men.test.ts 8 and tests/men.breathrow.test.ts 17 take config from src/core/config (that file NOT READ: that it reads showcase.json is by the note alone). So config.seed is one of the five and the start plays night 6 ALONE.
+N2 FELL, N3 STOOD in half: the ante's all in is said at game.ts 1047 (playerIsAllIn("ante")) when the player's stacks are 0 after his ante (1045), and the ante he pays is the lesser of the ante and what he has (1036). The amount printed is game.ts 689: the player's stacks in the CURRENT BETTING ROUND, or 0 when there is no round. At the ante no round is open, so the 0 is a third thing: neither the ante's stacks nor the stacks left. FOUND, NOT MENDED. Whether a player with no stack is asked for an ante at all: NOT READ yet.
+ONE MORE READ BY FILE, in this step before the start begins, for B7857 3: git show 0743e0b4:src/game/game.ts lines 1026 to 1047 and 1166 to 1180 (37 lines, cut at 200). FORECAST N4: a player with 0 stacks is not asked for an ante (the night is over or a guard throws). 6 in 10.
+
+WHAT: the row of c88741d0 with one token changed, "[1987, 2, 1]" reads "[6]"; its head comment stays as it is. On 9ffd9250 by the same switch; the same script, prints under /dev/shm/men_builder-b6106/b7857 (pushed here as ROW.B7857.95.run.sh.txt).
+THE COMMAND: timeout -k 5 300 npx vitest run tests/zz_b7849_back.test.ts. Bound 300 s, cut at the bound. No retry. Ended under 1,600 MB on / or 3,000 MB of memory, read once a second; nothing begins under 1,640 MB, or with pgrep not 0, or status not 0 lines (then no start, and I say the sum). One process; nothing beside it but polls of its log.
+AFTER, by the script: ls of the row, rm by its full path /home/user/workspace/VR-Poker/tests/zz_b7849_back.test.ts, ls again, the switch back to de06a74e, git status, the approved pictures' status and 15 OK check, pgrep.
+
+FORECAST (night 6 is new to me: wider bands)
+- Returns to a man: 0. 8 in 10.
+- The player's all ins: 0 to 3. 8 in 10. If any: no top up of a man within 72 ticks before it. 8 in 10.
+- Top ups: 1 to 5. 7 in 10.
+- The night's last tick: 60,000 to 120,000. 7 in 10.
+- Seconds: 18 to 40 by the wall, I say 27. 7 in 10. rc 0, 1 passed.
+- Lowest /: at least 1,655 MB. Lowest memory: at least 5,500 MB.
+REDS I NAME NOW: (i) a return to a man: 2 in 10; printed with its tick and his actions, not mended; (ii) cut at 300 s (rc 124): 1 in 50; (iii) a throw or a night not ended by tick 400,000 (rc 1): 1 in 20; (iv) a cut by the gauge: 1 in 50.
+WHAT IT WILL NOT SAY: any test of record's colour; anything drawn; a headset. It calls nothing MET. After it no further night on this row without a new reason (B7857 4).
