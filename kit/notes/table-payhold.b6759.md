@@ -10262,3 +10262,10 @@ FORECAST (45.467) beside it: not yet stood or fallen.
 READ, named here: rg -n "export const handStepsOf" src/scenes/table/handsteps.ts and the 16 lines from it; if it prints no line, rg -n "handStepsOf = " src/scenes/table, tests left out.
 FORECAST, unchanged: picked by the stamp's KIND; the action's name not looked at.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.470 (1:25:50 PM MT, Dec 14) entry 13 closed as far as my folder goes: the table does not pick the hand's steps, the man's giver does; no start
+READ: handsteps.ts l.219 to l.235 (handStepsOf): l.223 the steps are what the seat's GIVER gives for the whole move (givers.get(move.seat)(move)); l.225 they are kept only if their touch is at or after the move's first, the let-go at or after the touch, and both places fine; else none; l.231 to l.234 a move with no steps is counted once under "seat kind" (noSteps).
+FOUND: my folder hands the whole stamped move (kind, action, since and the rest) to the man's giver and takes what comes; it picks nothing by kind or by name. So what a payment stamped "top up", a fold stamped "idle" or a deal stamped "puff his cigar" is DRAWN by is the giver's answer, in the men's and Sal's files: NOT READ, not mine. With no answer the thing goes alone (onmove.ts l.44).
+FORECAST (45.467) beside it: "picked by the stamp's KIND": FELL (the table picks nothing; the giver is asked). "The action's name is not looked at there": STOOD for l.219 to l.235.
+ENTRY 13 in one line: by file a man's five folded cards all slide (45.454, 45.456); the kept dump cannot say slide or fly; it does say 67 stamps in 24 nights ride an action not their kind's, 63 of them payments on a top up's count, which is every kept top up (45.464 to 45.466).
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
