@@ -1,0 +1,21 @@
+B7841 (5), MY OWN LIST, ENTRY 3: THE PAIRS OF (4)(iii)
+ON THE JOINED TOP'S OWN PRINT. The table's second
+builder. Written 1:41:07 PM MT, Monday December 14. Why this
+entry now: 8cefb5dc counted its pairs on OLD, N and
+S_N; entry 1 (2a1aed4b) found that I hold whole prints
+of the joined top itself (B7715). No start, no source
+read; my own tools and prints. Names with KEY left out.
+BESIDE EVERY NUMBER OF A "ticks" PRINT (B7853 (4)): my
+probe gives a piece no further row after 8 still
+counts; the top's print asks besides that the drawn be
+within 1 mm of the world's place (c09d8a6a, part 4).
+
+ROUND 1, NAMED BEFORE IT IS MADE (my own tools)
+ p1 wc -l /tmp/b7836b.py /tmp/b7836c.py
+ p2 grep -n -E 'prints/|FILES|argv|S_N|def |^for |^print'
+    over the two, cut -c1-170, head -70
+ FORECAST
+ n1 each tool names its prints in one line (FILES or the
+    like) holding OLD's and N's names and no argv, so a
+    copy with the top's print put in is a change of that
+    one line.
