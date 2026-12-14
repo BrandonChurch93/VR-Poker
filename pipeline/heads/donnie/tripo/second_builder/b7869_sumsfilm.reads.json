@@ -1,0 +1,122 @@
+{
+ "what": "B7869 4, own list: the measure's four numbers at rest in FILM by the plain paint laid, the knee, the knee and the gate (a fitted floor), and as drawn",
+ "px in the box; read: cheek, jaw, under": [
+  [
+   356,
+   355
+  ],
+  [
+   344,
+   344
+  ],
+  [
+   424,
+   424
+  ]
+ ],
+ "the plain paint laid": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1002,
+   1.0217,
+   0.9571,
+   0.9965
+  ],
+  "less as DRAWN": [
+   -0.0124,
+   0.0203,
+   -0.0118,
+   0.0046
+  ],
+  "the largest miss of the four": 0.0203
+ },
+ "the knee alone": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1032,
+   1.0156,
+   0.9628,
+   0.9938
+  ],
+  "less as DRAWN": [
+   -0.0094,
+   0.0143,
+   -0.006,
+   0.0019
+  ],
+  "the largest miss of the four": 0.0143
+ },
+ "the knee and the gate, floor 0.13 (a FIT)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1134,
+   1.0002,
+   0.9698,
+   0.9908
+  ],
+  "less as DRAWN": [
+   0.0007,
+   -0.0012,
+   0.001,
+   -0.0012
+  ],
+  "the largest miss of the four": 0.0012
+ },
+ "the knee and the gate, floor 0.14 (a FIT)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1118,
+   1.0026,
+   0.9686,
+   0.9912
+  ],
+  "less as DRAWN": [
+   -0.0009,
+   0.0013,
+   -0.0002,
+   -0.0007
+  ],
+  "the largest miss of the four": 0.0013
+ },
+ "the knee and the gate, floor 0.15 (a FIT)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1102,
+   1.005,
+   0.9675,
+   0.9918
+  ],
+  "less as DRAWN": [
+   -0.0024,
+   0.0036,
+   -0.0014,
+   -0.0001
+  ],
+  "the largest miss of the four": 0.0036
+ },
+ "as DRAWN": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1127,
+   1.0014,
+   0.9688,
+   0.9919
+  ],
+  "less as DRAWN": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.0
+ },
+ "the twin (CHECK)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.2761,
+   0.8166,
+   0.9746,
+   1.0373
+  ],
+  "less as DRAWN": [
+   0.1635,
+   -0.1848,
+   0.0058,
+   0.0454
+  ],
+  "the largest miss of the four": 0.1848
+ }
+}
