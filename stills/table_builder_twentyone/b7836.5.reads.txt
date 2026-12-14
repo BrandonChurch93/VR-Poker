@@ -1,0 +1,19 @@
+B7836 (4), THE LINE THAT DOES NOT RUN OUT, next of my own
+list: WHAT ENDS A PIECE'S ROWS IN MY PROBE 8 TO 30 TICKS
+AFTER ITS END TICK. THE READS, named before each. The
+table's second builder. Named 1:03:19 PM MT, Monday
+December 14. My own probe and my own prints; no start.
+The six rows are pushed: b7836.4six.paper.txt, 4bb53f62,
+101 lines.
+
+ROUND 1, named before it is made:
+ a. ls /home/user/probes, names holding "potcast" or
+    "b7599" or "b7640", names with KEY left out (grep -v
+    -i KEY), each with its wc -l.
+ b. the first 3 lines of the print N (/home/user/prints/
+    b7599.p3.potcast.5a950737.s2.ticks.txt) and its first
+    line beginning PUSH, each cut at 320 columns.
+ FORECAST
+ p1 a gives 1 to 4 files, one with b7599 in its name.
+ p2 the print's first lines name its columns and say
+    nothing of when a piece's rows stop.
