@@ -73,3 +73,59 @@ ROUND 5, named at 11:12:04 AM MT, for the start of B7817
  b. grep -c of the letters 26.0 in my own paper
     /home/user/prints/b7810.34.paper.txt (the lead's B7817 1
     has "26.0 as it stands"), the count alone.
+
+TAKEN UP AGAIN at 11:40:24 AM MT, the start of B7817 home.
+
+THE TOOL /tmp/b7810f.py (pushed beside this as
+b7810f.py.txt), parsed, NOT RUN before this line is pushed
+ It reads three of my prints, each whole:
+  OLD b7640.potcast.cea4e0a2.s2.ticks.txt (the rows of B7474
+      and, beside each path row, the height the top rule
+      laid ahead gives: 11,757 rows hold one)
+  C   b7546.p3.potcast.2496666c.s2.ticks.txt
+  N   b7599.p3.potcast.5a950737.s2.ticks.txt
+ RULE R (a sum, no start): on every row at or after the tick
+  a piece is first drawn at its end place flat, whose path
+  word is path and for which OLD holds a height laid ahead on
+  the same pot, tick and piece, the drawn height is set to
+  that height, if the two differ by a whole count of 6.000
+  mm (the guard; rows it leaves out are counted by piece).
+  No flat place and no other row is changed.
+ It writes two summed files under /tmp (b7810f.S_OLD.ticks
+  .txt = OLD with R; b7810f.S_N.ticks.txt = N with R; not
+  pushed), runs my read of B7474 (/tmp/b7474_read.py) on the
+  five files OLD, C, N, S_OLD, S_N, writes each whole print
+  to /home/user/prints/b7810f.read.<name>.raw.txt and prints
+  of each its last line, with its own count of the steps
+  after the end (+6.000, -6.000, other) and of the ends below,
+  at and above the last height; for S_OLD and S_N the steps
+  left, by piece, to 24 lines each.
+ Run as: timeout 600 python3 /tmp/b7810f.py, its print to
+  /home/user/prints/b7810f.raw.txt.
+ WHAT THE SUM IS NOT: R moves no row of a slide before its
+  end; a slide toward another end height would itself differ.
+  The heights laid ahead are those of the print on cea4e0a2;
+  for N they are taken by pot, tick and piece on the ground
+  that the world's rows are the same (0 rows with another
+  world place, b7546 and b7599 papers).
+
+FORECAST (before the run)
+ h0. OLD reads as B7474: +6.000 7, another size 16, at one
+     height 7, higher first 75, from under 58, from over 205;
+     of the 16, 9 are of -6.000.
+ h1. C: higher first 0 (MEASURED before, b7546); steps of
+     -6.000: 9; of +6.000: 7.
+ h2. N: higher first 0; steps of -6.000: 9; of +6.000: 7.
+ h3. S_OLD: steps of -6.000: 0. Of +6.000: 2 (Donnie.18 and
+     Vince.4 of the pot at 62,095, tick 62,157); at the most
+     3. Of another size: 5 to 7 (Sal.9 and Sal.13 of the pot
+     at 52,447, the world's own). Ends above the last height:
+     0. Higher first 75 (R moves no end tick).
+ h4. S_N: steps of -6.000: 0; of +6.000: 2, at the most 3;
+     higher first as N.
+ h5. Pairs at one height: fewer than 7 on S_OLD, 0 to 3.
+ h6. From under and from over: NO forecast of the counts but
+     this: neither is 0 on any of the five files.
+ h7. Rows left out by the guard: on three pieces alone
+     (Donnie.14 and Sal.4 of 28,736, Donnie.8 of 57,687).
+ h8. EXIT 0 inside 300 s.
