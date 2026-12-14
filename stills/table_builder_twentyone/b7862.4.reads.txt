@@ -263,3 +263,19 @@ ROUND 6 MADE 2:00:33 PM MT. Written 2:01:15 PM MT. Nothing fell.
     changes 0, zz 0, running 0"; a bound of 590 s. That
     the probe was copied in under tests/ and taken out
     is not in these lines (zz 0 after is).
+
+A DOUBT OF MY OWN ON MY PAPER e9319bd3, written
+2:01:36 PM MT: its part 4 says "206 and 213 s ... (two
+starts)" as if both were on the joined top. The list of
+round 5 shows prints of B7715 for TWO trees (07307998
+and 13599457), and the runner's lines for the top give
+206 s alone. So the 213 s may be the other tree's.
+
+ROUND 7, NAMED BEFORE IT IS MADE
+ f5 sed -n '82,91p' /home/user/prints/b7715.paper.txt
+ f6 sed -n '3p' /home/user/prints/b7715.run.13599457.
+    txt, cut -c1-200
+ FORECAST
+ g4 the two columns of lines 87 to 91 are the two trees:
+    206 s, 6,608 MB and 7,772 MB are the top's; 213 s,
+    6,523 MB and 7,770 MB are 13599457's.
