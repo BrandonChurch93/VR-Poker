@@ -13,3 +13,29 @@ A READ OF MY OWN PRINT, NAMED BEFORE IT IS MADE:
     what each column holds before a tool is written.
 No file of record, no source and no print of another
 is read here.
+
+THE READ MADE 3:08:53 PM MT; written 3:09:14 PM MT.
+ FOUND: 17 columns a row; column 10 (mvCut) holds
+ "null" on the three rows read of the pot at 8,548 and
+ "undefined" on the three of the pot at 15,661; column
+ 9 (alone) and column 12 (heldBy) hold "-" on all six;
+ column 11 (where) "table"; column 8 "stamped".
+A TOOL, /tmp/b7841al.py (pushed beside this as b7841al.
+ py.txt), parsed, not yet run. THE RULE: by pot, for
+ columns 7 to 12, the values the rows hold and on how
+ many rows each (the four most), and how many pieces
+ have a number in column 10 on some row. Run as:
+ python3 /tmp/b7841al.py > /home/user/prints/b7841al.
+ raw.txt; one run; on the screen at most 14 lines,
+ each cut at 420.
+ FORECAST
+ P1 in the four pots with no lead (8,548; 28,736;
+    33,632; 69,812) no row has a number in column 10;
+    in each of the eight with a lead some row has.
+ P2 in the pot at 15,661 column 12 (heldBy) is "-" on
+    every row; in each of the other eleven it names
+    a holder on some row.
+ P3 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN.

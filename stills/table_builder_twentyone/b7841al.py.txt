@@ -1,0 +1,24 @@
+# My default, entry 35: by sum on one print in hand (the top's tenth, seed 2), no start. By pot, for my print's
+# columns 7 to 12 (counted from 1: path or rest; stamp; alone; mvCut; where; heldBy), the values the rows hold and
+# on how many rows each (the four most; a value cut at 14 letters; a number in column 10 is shown as "N"), and how
+# many pieces have a number in column 10 on some row. Print only.
+from collections import Counter
+F='/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'
+NAMES=('path/rest','stamp','alone','mvCut','where','heldBy')
+def isnum(s):
+    try: float(s); return True
+    except ValueError: return False
+pots={}; pot=None
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); pots[pot]=[]; continue
+    if pot is None or not c[0].isdigit() or len(c)<12: continue
+    pots[pot].append(c)
+print('=== TOP 07307998, the tenth (B7715)')
+for pot in sorted(pots):
+    R=pots[pot]; out=[]
+    for k,nm in zip(range(6,12),NAMES):
+        C=Counter(('N' if (k==9 and isnum(c[k])) else c[k][:14]) for c in R)
+        out.append('%s{%s}'%(nm,', '.join('%s: %d'%kv for kv in C.most_common(4))+(', and %d more values'%(len(C)-4) if len(C)>4 else '')))
+    cut=len(set(c[1] for c in R if isnum(c[9])))
+    print('  pot at %d (%d pieces, %d rows; pieces with a number in mvCut %d): %s'%(pot,len(set(c[1] for c in R)),len(R),cut,' '.join(out)))
