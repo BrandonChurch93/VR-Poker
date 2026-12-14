@@ -3385,3 +3385,21 @@ agree by construction; (b) cannot show same skin.
 (e) Readings on a laid box, drawn M, cheek's spread: part one 1.07 to 1.09;
 part two 1.08 to 1.05 film, 1.07 to 1.05 rough.
 No bar MET. By pgrep nothing runs.
+
+## Mail on B7924 4 and the eye (no second mark on the jaw's skin; the eye by file), words committed before sending, 3:43 PM MT Dec 14
+
+(149 words by wc -w)
+
+B7924 4 and the eye, 3:43 PM, root 1,891 MB. MISSES: the eye's first tool
+had the flow as a mask; reread. My half-hidden check was not made. F355,
+F357, F359, F365, F367-F369 fell. Three drafts over-long.
+Guard: the map lays the JAW's box; the cheek's is carried.
+B7924 4 (58ba95017): NONE on the jaw's skin. The one other mark, the
+cheek's (1,640 px rest, 1,512 laughing), is other skin: the jaw's map lays
+it 21 px off; at REST, nothing moved, 4.6 px off: a map of the seen mark,
+not skin.
+THE EYE (b3e2192bd): far skin seen painted under 0.3 in 100: four cells
+HELD. Cheek patch +30 levels in 127, inside 6 px; jaw -9 red. Above the
+patch the twin's cheekbone red is at top on 32 to 49 px in 100; M adds 99
+to 161 px.
+No bar MET. By pgrep nothing runs.
