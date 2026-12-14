@@ -57,3 +57,37 @@ TWO READS MORE OF MY OWN, NAMED BEFORE THEY ARE MADE
     row to its last row, on each print by itself.
  f5 the six pots of seed 2 do not hold 28,736 or
     57,687.
+
+R4 AND R5 MADE 4:40:25 PM MT; written 4:41:22 PM MT.
+ None fell. f4 STOOD (b7841ax.py 32 to 33: from the
+ least first row to the greatest last row of the
+ pot's pieces, a print by itself).
+ f5 STOOD AS FAR AS TOLD: the lines I named print
+ five of the six pots (15,661; 22,653; 39,446;
+ 48,545; 52,447), none of them 28,736 or 57,687;
+ the sixth lies below line 40 and is not read. The
+ tool below tells ONE on seed 2 by entry 55's rule.
+THE TOOL, PUSHED WHOLE WITH THIS LINE AND PARSED (a
+parse is not a start): /tmp/b7963a.py (here as
+b7963a.py.txt). b7841ax.py's pair rule, unchanged,
+over the eight prints of the two seeds; for the 5
+pieces: the last row L, the gap there, the
+pair-ticks that hold the piece up to L and after L
+(HELD at its last row's drawn place), and (b - L) x
+(pieces - 1), b the pot's last row on that print.
+ONE RUN OF IT, NAMED BEFORE IT IS MADE
+ python3 /tmp/b7963a.py > /home/user/prints/
+ b7963a.raw.txt; echo exit $?; wc -l < the raw;
+ sha256sum the raw; cut -c1-170 the raw | head -60
+ FORECAST
+ g1 seed 1987's sums are entry 55's: ALL 65,038 |
+    7,458 | 7,792 and OTHER 3,312 | 3,170 | 3,429
+    (top | OLD | N).
+ g2 seed 2's ONE is six pots, and holds neither
+    28,736 nor 57,687.
+ g3 on each scratch print each of the 5 pieces has
+    fewer than 100 pair-ticks after its last row.
+ g4 (b - L) x (pieces - 1), summed over a seed's
+    pieces, is under 2,000 on each scratch print.
+ g5 on the top each of the 5 pieces has more
+    pair-ticks in all than on any scratch print.

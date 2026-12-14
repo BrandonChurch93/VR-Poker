@@ -1,0 +1,68 @@
+# B7963 3: by sum on prints in hand, no start. The pair rule of /tmp/b7841ax.py unchanged (a pair on a tick: the
+# two DRAWN places under 63 mm apart on the ground and under 5.995 mm apart in height; a piece's place on a tick
+# is its last row at or before it; a pot's ticks run from its first row to its last on each print by itself).
+# For both seeds, each print: every pot's pair-ticks; ONE (the top's drawn leaves on one tick, OLD's on more);
+# and for the 5 pieces of b7944.d4.paper.txt: the last row L, the gap there, the pair-ticks that hold the piece
+# up to L and after L (when it is HELD at its last row's drawn place), and (b - L) x (pieces - 1). Print only.
+import math, bisect
+P='/home/user/prints/'
+SEEDS=((1987,(('TOP',P+'b7705.potcast.07307998.s1987.ticks.txt'),('OLD',P+'b7611.potcast.cea4e0a2.s1987.ticks.txt'),('N',P+'b7622.potcast.5a950737.s1987.ticks.txt'),('C',P+'b7611.potcast.2496666c.s1987.ticks.txt')),{25057:('stack.Sal.10',),104125:('stack.Sal.47',)}),
+       (2,(('TOP',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'),('A',P+'b7494.p4.potcast.1679c4e3.s2.ticks.txt')),{28736:('stack.Sal.4','stack.Donnie.14'),57687:('stack.Donnie.8',)}))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for SEED,FILES,NAMED in SEEDS:
+    R={}; X={}
+    for LABEL,F in FILES:
+        pots={}; pot=None
+        for l in open(F):
+            if l.startswith('PUSH'):
+                pot=int(l.split(' pot at ')[1].split()[0]); continue
+            c=l.rstrip('\n').split('\t')
+            if pot is None or not c[0].isdigit() or len(c)<7: continue
+            w=v3(c[3]); d=v3(c[4])
+            if w is None or d is None: continue
+            pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,w))
+        for pot in sorted(pots):
+            ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+            Ld=[]
+            for i in ids:
+                rows=pots[pot][i]; d0=rows[0][1]
+                Ld.append(next((t for t,d,w in rows if math.dist(d,d0)>1),None))
+            a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks); n=0
+            named=[ids.index(i) for i in NAMED.get(pot,()) if i in ids]
+            cnt={z:[0,0] for z in named}
+            for t in range(a,b+1):
+                pl=[]
+                for k,i in enumerate(ids):
+                    j=bisect.bisect_right(ticks[k],t)-1
+                    pl.append(pots[pot][i][j][1] if j>=0 else None)
+                for x in range(len(ids)):
+                    if pl[x] is None: continue
+                    for y in range(x+1,len(ids)):
+                        if pl[y] is None: continue
+                        p,q=pl[x],pl[y]
+                        if not (math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005): continue
+                        n+=1
+                        for z in named:
+                            if z==x or z==y: cnt[z][1 if t>ticks[z][-1] else 0]+=1
+            R[(LABEL,pot)]=(len(ids),n,len(set(x for x in Ld if x is not None)),a,b)
+            for z in named:
+                last=pots[pot][ids[z]][-1]
+                X[(LABEL,pot,ids[z])]=(last[0],math.dist(last[1],last[2]),cnt[z][0],cnt[z][1],(b-last[0])*(len(ids)-1))
+    L=[f[0] for f in FILES]; allp=sorted(set(p for (_,p) in R))
+    ONE=[p for p in allp if ('TOP',p) in R and ('OLD',p) in R and R[('TOP',p)][2]==1 and R[('OLD',p)][2]>1]
+    print('SEED %d: pots %d; ONE (%d): %s'%(SEED,len(allp),len(ONE),', '.join(str(p) for p in ONE)))
+    for name,ps in (('ONE',ONE),('OTHER',[p for p in allp if p not in ONE]),('ALL',allp)):
+        print(' SUM %s (%d pots): '%(name,len(ps))+' | '.join('%s %d'%(x,sum(R[(x,p)][1] for p in ps if (x,p) in R)) for x in L))
+    for pot in sorted(NAMED):
+        print(' pot at %d%s'%(pot,' (of ONE)' if pot in ONE else ' (not of ONE)'))
+        for x in L:
+            r=R.get((x,pot))
+            if r is None: print('  %-3s no rows'%x); continue
+            print('  %-3s pieces %d; ticks %d to %d; pair-ticks %d'%(x,r[0],r[3],r[4],r[1]))
+            for i in NAMED[pot]:
+                e=X.get((x,pot,i))
+                if e is None: print('      %s no rows'%i); continue
+                print('      %s last row %d, gap there %.2f mm; pair-ticks with it to its last row %d, after it (held) %d; (b - L) x (pieces - 1) = %d'%((i,)+e))
