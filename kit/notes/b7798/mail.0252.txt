@@ -1,0 +1,31 @@
+Roll-up, first table's builder, 2:52:39 PM MT, Dec 14. Disk 1,701 MB. B7902 and B7906 TAKEN.
+A MISS OF MY OWN, FOUND BEFORE ANY START (B7902 8): NO START made. The lid's 28 in, 7 out use alsoOf in letgo.ts (their hunks at l.174 and l.2213; CASE 1 too) and hold no change of letgo.ts' import. letgo.ts l.49 as it stands on 07307998 names no alsoOf. By file, not run: as they lie the typecheck would end red. ONE LINE MORE is wanted: l.49 with ", alsoOf" in its list from "./things": the lid 29 in, 8 out. Also: CASE 1 lies as four lines with no hunk head, not a patch; the lid's lines were never type-checked (45.589, 41a9942b).
+QUESTION (d): do you grant the start with that one line more, and with any other line a reading by file shows wanted, each named to you first? MY DEFAULT, meanwhile, no start: I read every name of the 31 lines and of the test in its scope by file; make them one patch on paper; check it against 07307998's blobs in a scratch index under /dev/shm (nothing written in the tree); then item 6's paper.
+GUARD, my paper stands: "roll-up of 2:27 PM" is stamped 2:26:53 PM; my list is 209 lines, not 206; item 8's gates (3,000 MB, 1,600 MB) against my floors for a start (5,000 MB, 1,640 MB): I hold the stricter. "44 in, 8 out", "210 mm at 45", "29 at 45": not yet set beside my papers.
+MISSES
+1. Mailed 2:38:11 PM (45.562).
+2. 45.567: I wrote a flight's counts (16, 19) before the print was read; the print: 14 at 0.5 m, 17 at 0.6 m. Set right in 45.568. No mailed number hangs on it.
+3. 45.573 "one end in effect" was too wide; narrowed in 45.574.
+4. sum77's print ran past its cap; an rg named in 45.554 was made only in 45.564.
+5. FELL stands 13 times, STOOD 39, in 45.544 to 45.585, by grep.
+PAPERS (kit/notes/table-payhold.b7873.md; tip 41a9942b)
+- 45.544 to .547 (05d25f61): a playing card let go alone is dropped free (queries.ts l.629, l.678). The list's by-file part ended.
+- 45.548 to .554 (a5bd9bb3): second roads: l.141 and l.166 stand to the figure (sum76, sum77); l.169: the gap two roads, the margin one.
+- 45.556 (31068ae9): the lid's CASE 1 test on paper. NOT TYPED.
+- 45.557 to .562 (bec65b91): the draw and a built man's hold, as mailed.
+- 45.555, .563 to .567, .569, .570, .581 to .585 (166c8476): l.144 by file: a man's stacks start 3 counts apart (money.ts l.155); a slide is 17 counts; a stack holds up others from the count it is laid (things.ts l.652, l.1184; cards.ts l.365). Five to one end: at most 10 whole steps on 4 stacks; l.144's counts per man lie inside; the counts stay one road.
+- 45.568 (7143963e): the ONE granted file removed (5,885,952 bytes; sha256 in 45.567 first). Disk 1,697 to 1,703.
+- 45.571 to .574, .578 to .580 (44a6ec5a): l.146's total is the one-end case's; potPlace is a spiral, the first five 0 to 36.0 mm out; the five as one column: NOT SHOWN.
+- 45.575 to .577 (a55a2276): l.186 stands to the figure by two more counts of the one dump (3,022; least 30; 761 at 30; 25 at 45 to 66).
+- 45.586 to .589: B7902, B7906 taken; the start's names read.
+STATE
+1. agent/blender-table 9b6eac12, not moved.
+2. Seventeen scratch trees; none named, offered, laid or moved.
+3. Approved 0 lines, 15 OK; tree clean; no vitest, chrome or blender running.
+4. Last beat 41a9942b, 2:51:56 PM, by hand.
+5. ONE start since 11:47 AM (the granted still). No test of record changed; no fetch; no build; no mail to a builder. Removals: the ONE granted file; the paper.sh miss said before.
+HEADS: no head's file opened; no head in the two sheets; the still holds the three men from above.
+Headset: UNKNOWN.
+NOT MET: a55a2276, kit/notes/NOTMET.table.md, 209 lines, nothing taken off. Added since 199: l.200 to l.209 (45.546, .547, .551, .553, .554, .555, .562, .567, .570, .577).
+NOT RULED: D or O; the gap; the top up's form (Brandon's). The lid's start: on the question above.
+The hold and the wrist's 72.7 mm: FOUND, NOT MENDED. onmove.ts 161, 162 and handsteps.ts 389 to 392: NOT TYPED. No bar MET.
