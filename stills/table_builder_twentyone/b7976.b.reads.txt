@@ -123,3 +123,24 @@ ARE MADE (each cut at 110)
      off on one tick within them.
  e21 no line of either says a piece is drawn over
      300 mm from its thing.
+
+e18 AND e19 MADE 4:53:26 PM MT; written 4:54:09 PM MT.
+ None fell. e20 STOOD (b7369.result.txt 40 to 55 and
+ 78 to 81: upper row the line 07307998, lower row
+ the scratch 1679c4e3, ticks 15,662 to 15,675 each;
+ pieces off their first drawn place on the line 0
+ on 15,662 to 15,665 and 34 of 34 from 15,666 on;
+ on the scratch 0, then 1, 2, 3, 4, 5 by threes;
+ 82 to 85, STATED from my own look of Dec 12: the
+ game's dark card stands before part of the pot,
+ how many of the 34 it covers NOT READ). e21 STOOD.
+ The whole pictures were kept at /home/user/stills/
+ b7369 (28) and b7417 (14), not pushed (86 to 89;
+ b7417.result.txt 75 to 77); e2 counted no deeper
+ than the folder itself.
+ONE LOOK MORE, NAMED BEFORE IT IS MADE (a count)
+ e22 for d in b7369 b7417; do echo "$d $(ls
+     /home/user/stills/$d 2>/dev/null | grep -v -i
+     KEY | wc -l)"; done
+ FORECAST
+ e23 28 and 14.
