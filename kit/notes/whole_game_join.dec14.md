@@ -602,3 +602,12 @@ Found beside: tests/tools.files.test.ts leaves one `tools-test-picture-<pid>.png
 Mail (1936) to the lead, HIGH, clock read 3:18:11 PM: the sitting as it ended, commits 02e429857ea56f7994c390e29d183c5ff5120094 and a9480e561c4fb43b4391b800a40520747b0821a3.
 
 By file, no start: `kit/notes/whole_game_join_tools/b7773/b7912_tools_hostignore_test.diff` (13,238 bytes, sha256 71ea739b34eb95a621198cf81872feb142295dbbca02fe62f10ea765b9eeb295, 227 added, 17 `it`, 37 rows) and `b7912_test_amended.md` (what was put in for 6 (a), (b), (c); read by hand; what it still does not show; forecast of one start, NOT GRANTED). The host's page as STATED by the lead added under item 19 of `b7909_test_read_against_copy.md`. `git apply --check` read twice in the standing tree: exit 0 both; status 0.
+
+## 3:24:37 PM MT, Dec 14 — (1937) sent; the reader's 3:24 line, no new red
+
+Mail (1937) to the lead, HIGH, clock read 3:21:01 PM: the amended test diff on paper, commit 482e6cbb992845d0402a57f7d01f3c6001b37dc5. No answer yet.
+
+Third reader's LINE, LOW, his clock 3:24:01 PM, all STATED by him: 189 turns ended; film red 189 of 189; rough red 11 of 189, the same 11 turns (56, 63, 64, 90, 154, 156, 161, 166, 167, 169, 173; prints 5.004 to 5.298); B754 headset row FELL ONCE (turn 107); B754 suite afterAll hook FELL ONCE (turn 122). Turns 188 and 189: headset 8 of 8, reload 4 of 5, rough green 4.68 and 4.55, film red 64.30 and 60.98. His check at 3:09:12 PM: both lines 07307998cb2eca1b0b812caa47e09c7a6c1c002a, approved 15 OK of 15. With his whole: rough 190 = 179 green, 11 red. His machine: 5,360 MB free, 7,202 MB memory (not this machine). Turn 190 began 3:24:01 PM. His next line about 3:54 PM, next check about 5:09 PM.
+No new red: no answer owed (B6124 (4)). No second fall of either headset matter. The count stays 33 against 36; none called MET.
+
+Watch read 3:24:37 PM (the watch command, 1 read): nothing moved, / free 1,695 MB, chain alive, 0 test runs.
