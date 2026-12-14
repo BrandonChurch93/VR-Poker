@@ -2873,3 +2873,18 @@ stands. By reading, no run: none of the six I looked at again reads px,
 bytes, size, hash or a pin; the one test that would turn is unchanged.
 B7820 in STATE at 5e02977f7. No bar MET. By pgrep nothing runs. Item 2 and
 3 (i) follow.
+
+## Mail on B7820 2, words committed before sending, 11:44 AM MT Dec 14
+(144 words by wc -w)
+
+B7820 2 on paper, 11:44 AM MT, root 1970 MB free. MISSES first: the setting
+of (b) holds the three by your rule's letter on a room of 0.000058, eight
+millionths over the tie's line; my mail of 11:31 AM said "holds both ways"
+without that. I read the top of the scale as 255. Paper 1b99e1a12, item
+4b1e11bea. Burnt share of the cheek box, the same at both settings: film
+rest 0.0028, film laugh 0, rough laugh 0.0039, rough rest 0.0029: one px
+each; no box BURNT. THE LEAST SETTING: the three, a TIE (-0.000012); all
+four, FALLS (the red-over-green half by 0.0202). THE SETTING OF (b): the
+three, HOLDS both ways by 0.000058; all four, FALLS (the half by 0.0062).
+Of 30,375 settings round them 742 hold the three, NONE all four. No bar
+MET. By pgrep nothing runs. 3 (i) follows.
