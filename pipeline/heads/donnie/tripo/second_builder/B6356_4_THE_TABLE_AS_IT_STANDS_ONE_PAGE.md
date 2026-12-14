@@ -11036,7 +11036,7 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   pin; mouth-tone reads the picture's px on no repainted texel;
   scene.men.heads holds 10,000,000 B a head; 17 read points
   only; 5 only name it [MENDED 11:34 AM MT Dec 14: these words
-  said 16 and 6, the tool's count; the 17th is by my reading
+  said 16 and 6, my first count; the 17th is by my reading
   of tests/men.wrists60.test.ts l.96].
   (iv) Fourteen lines of what else stands,
   each with whose it is. All four forecasts STOOD. Nothing
@@ -11500,6 +11500,9 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   B7792_2_0's sent time: not read from the clock; the minute is
   NOT KNOWN. NOT mended: two lines inside B7796's ruling
   verbatim; my mail on B7792 as sent; the json and the tool.
+  [WRONG, MENDED 11:38 AM MT Dec 14, item 366: what follows as
+  NEW is not so. The tool sorts nothing; B7792_1 read all 25
+  one by one and the five WERE read.]
   NEW, FOUND, NOT MENDED: b7792.tests.py sorts by words on the
   line and missed a test that parses the head through a helper;
   the other five that only name the head are NOT READ for the

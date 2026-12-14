@@ -41,6 +41,10 @@ NOT MENDED, not mine to change:
   10:31 AM today already says how to read it.
 - The json and the tool b7792.tests.py: unchanged.
 
+[WRONG, MENDED 11:38 AM MT Dec 14 (B7816_3_4_1): the paragraph below is
+not so. The tool sorts nothing; B7792_1's own table (its lines 102
+to 123) read all 25 one by one, and the five WERE read. In (1)
+above, "the 17th by my reading" stands.]
 FOUND, NOT MENDED, new: b7792.tests.py sorts a test as one that
 reads the head's points by words on the line. It missed a test
 that parses the head through a helper (file("donnie", "head")). So
