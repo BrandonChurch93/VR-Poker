@@ -1,0 +1,54 @@
+# B7976 second default: a sum on my own prints of the top. Reads only.
+# For each PUSH block: per piece, the first tick its drawn place is over
+# 0.005 mm from its drawn place on its first row (DRAWN LEAVES), and the
+# same on the world column (THING LEAVES). A pot is ONE when it has 2 or
+# more pieces that leave and all of them leave drawn on one tick.
+import sys, re
+def far(a, b):
+    return max(abs(x - y) for x, y in zip(a, b))
+def v(s):
+    return [float(x) for x in s.split(',')]
+for path in sys.argv[1:]:
+    pots = []
+    cur = None
+    for line in open(path):
+        line = line.rstrip('\n')
+        if line.startswith('PUSH'):
+            head = line.split('\t')[0]
+            m = re.match(
+                r"PUSH seed (\d+) (\S+)'s pot at (\d+) \[(\w+)\]", head)
+            cur = {'seat': m.group(2), 'at': int(m.group(3)),
+                   'mark': m.group(4), 'p': {}}
+            pots.append(cur)
+            continue
+        f = line.split('\t')
+        if cur is None or len(f) < 9:
+            continue
+        tick = int(f[0]); pid = f[1]
+        w = v(f[3]); d = v(f[4])
+        p = cur['p'].setdefault(
+            pid, {'w0': w, 'd0': d, 'wl': None, 'dl': None, 'al': f[8]})
+        if p['wl'] is None and far(w, p['w0']) > 0.005:
+            p['wl'] = tick
+        if p['dl'] is None and far(d, p['d0']) > 0.005:
+            p['dl'] = tick
+        if f[8] != '-': p['al'] = f[8]
+    print(path.split('/')[-1])
+    print(' pot at  seat    mark   pieces leave  drawn ticks'
+          '  d.first d.last  thing span  alone col  ONE')
+    tot = {}
+    for c in pots:
+        ps = c['p'].values()
+        dl = sorted(p['dl'] for p in ps if p['dl'] is not None)
+        wl = sorted(p['wl'] for p in ps if p['wl'] is not None)
+        one = len(dl) >= 2 and len(set(dl)) == 1
+        al = sum(1 for p in ps if p['al'] != '-')
+        k = (c['mark'], 'ONE' if one else 'not')
+        tot[k] = tot.get(k, 0) + 1
+        print(' %6d  %-7s %-6s %5d %5d  %5d        %6s %6s  %5s'
+              '       %4d       %s' % (
+            c['at'], c['seat'], c['mark'], len(c['p']), len(dl), len(set(dl)),
+            dl[0] if dl else '-', dl[-1] if dl else '-',
+            (wl[-1] - wl[0]) if wl else '-', al, 'ONE' if one else '-'))
+    print(' SUM ' + '; '.join(
+        '%s %s: %d' % (a, b, n) for (a, b), n in sorted(tot.items())))

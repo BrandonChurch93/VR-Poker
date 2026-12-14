@@ -18,3 +18,35 @@ two prints)
     [alone].
  g4 seed 2: fewer than 23 PUSH lines.
  g5 a row has 17 fields split by blanks or tabs.
+
+g1 AND g2 MADE 4:58:09 PM MT; written 4:58:37 PM MT.
+ None fell; one NOT TOLD by my own fault: g1's last
+ part took the last word of the whole head line
+ (the columns' names follow the mark on it, split
+ by tabs) and printed "mm" 23 and 12 times: the
+ count of [hand] and [alone] is NOT TOLD by it.
+ g3 STOOD in its 23, NOT TOLD in its 14 and 9.
+ g4 STOOD (12 PUSH lines on seed 2). g5 STOOD by
+ tabs (17: tick, id, nth, world mm, drawn mm, step
+ mm, path, stamp, alone, mvCut, where, heldBy, yaw,
+ toYaw, end, list, ahead mm). 27,588 and 14,314
+ lines.
+ONE SUM, NAMED BEFORE IT IS MADE
+ g6 python3 /tmp/b7976e.py
+    /home/user/prints/b7705.potcast.07307998.s1987.
+    ticks.txt /home/user/prints/b7715.potcast.
+    07307998.s2.ticks.txt   (the tool is pushed
+    with this line as b7976e.py.txt; parsed, not
+    yet run). Its rule: a piece LEAVES DRAWN on the
+    first tick its drawn place is over 0.005 mm
+    from its drawn place on its first row; a pot is
+    ONE when 2 or more of its pieces leave and all
+    leave drawn on one tick.
+ FORECAST
+ g7 seed 1987: 16 pots ONE of 23; seed 2: 6 of 12
+    (15,661, 22,653, 39,446, 48,545, 52,447,
+    62,095).
+ g8 every pot marked [alone] is ONE.
+ g9 on seed 1987 7 pots marked [hand] are ONE.
+ g10 in every ONE pot the things leave over a span
+    of 3 x (pieces - 1) ticks.
