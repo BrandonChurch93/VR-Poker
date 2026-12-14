@@ -19,3 +19,25 @@ ROUND 1, named at 9:24:52 AM MT, before any of it is made
      src/scenes/table/handsteps.ts src/scenes/table/money.ts (the
      lines that differ, 14 and 2, 2 and 2).
  Nothing else is read in this round.
+
+ROUND 1 as made, written at 9:25:36 AM MT (1d's diff is made in the next
+ command, with round 2)
+ 1a made: 20 prints of b7441 and b7474 and 5 files in /tmp (two
+  tools, two start scripts, one table). 1b made: b7474.paper.txt
+  l.115 to the end (l.60 to 114 I read on Dec 13 and did not print
+  again); /tmp/b7474_read.py whole (65 lines by my count of what
+  was printed); /tmp/b7441_read.py NOT read (not needed). 1c made.
+  1d made in part: onmove.ts on 07307998 whole, 185 lines.
+
+ROUND 2, named at 9:25:36 AM MT, before any of it is made
+ 2a. my own kept prints, whole: b7474.kept.07307998.raw.txt,
+     b7474.kept.1679c4e3.raw.txt, b7474.kept.cea4e0a2.raw.txt (1,962,
+     1,600 and 1,594 bytes).
+ 2b. BY FILE on 07307998, src/scenes/table/handsteps.ts: a search
+     for "placeOnMove", "landingTickOf" and "export const moveOf"
+     (name and line number alone), then the lines of placeOnMove
+     and landingTickOf (the range said when it is made, 120 lines at
+     the most).
+ 2c. src/scenes/table/cards.ts on 07307998: a search for "pathEnd"
+     (line numbers alone) and the 6 lines from its definition.
+ Nothing else is read in this round.
