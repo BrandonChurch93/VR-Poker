@@ -56,3 +56,12 @@ S5 MADE 4:43:10 PM MT; written 4:43:40 PM MT.
  removes those of that name first; none of that
  name is in hand for cea4e0a2 (S1).
 NO LOOK MORE IS NAMED. The paper follows.
+
+AFTER THE PAPER (a7e9b7d9, 20 lines). The paper gives the
+machine's lines run together to keep to 20 lines; here
+they are RAW, read again 4:44:07 PM MT (free -m; df -m /):
+               total        used        free      shared  buff/cache   available
+Mem:            7957         792        1876           1        5600        7165
+Swap:              0           0           0
+Filesystem     1M-blocks  Used Available Use% Mounted on
+/dev/root          25189 17298      7620  70% /
