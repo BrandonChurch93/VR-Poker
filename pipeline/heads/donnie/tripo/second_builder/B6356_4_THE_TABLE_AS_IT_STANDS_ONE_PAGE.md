@@ -10932,7 +10932,7 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   first repaint acts at the laugh nearly as at rest (q 0.785
   beside 0.765 on film) and the laugh reads nearer the copies
   than rest does. One read printed head.json whole. No test that
-  pins a head's picture count was FOUND, which proves none. What
+  pins a head's picture count was FOUND, which does not prove none. What
   three's loader does with a slot or a shape's colours is NOT
   READ.
   FOUND: the colour picture is bound in the file
