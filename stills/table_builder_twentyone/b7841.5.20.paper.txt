@@ -1,0 +1,82 @@
+MY OWN DEFAULT, ENTRY 20: WHAT THE PAIR-TICKS ARE ON
+WHICH TWO PIECES OF A POT ARE IN ONE ANOTHER BY THE
+DRAWN PLACE. The table's second builder. Written
+2:39:43 PM MT, Monday December 14. By sum on three
+prints in hand; no start; no removal; nothing typed in
+any file of record. One seed (2). The rule, the tool
+and the forecasts were pushed first (0e978c6b: b7841.
+5.20.reads.txt and b7841b.py.txt). BESIDE EVERY
+NUMBER: my probe's tenth print gives a piece no
+further row after 8 still counts (the top's by the
+later rule, OLD's and N's by the earlier); cast by my
+probes' prints; NOT CAST by the first table. Headset:
+UNKNOWN. OLD and N are my scratch trees; nothing is
+offered.
+
+THE RULE: tool i's (a93b3e8d): two pieces of one pot
+ are IN ONE ANOTHER on a tick when their DRAWN middles
+ are under 63 mm apart flat and under 5.995 mm apart
+ in height. A piece is AT ITS END PLACE FLAT on a tick
+ when its drawn place is within 1 mm flat of the drawn
+ place of its last row.
+
+MEASURED: python3 /tmp/b7841b.py > /home/user/prints/
+ b7841b.raw.txt, run once 2:39:19 PM MT, exit 0, 18
+ lines, sha256 231774663f64915856cc6fa8f7704ad96e5c9b
+ fe2e7eb70c23068d3e090e90c9 (the raw is not pushed).
+
+1. TOP 07307998 | OLD cea4e0a2 | N 5a950737
+   pair-ticks in one another by
+    the drawn place             25,832 | 3,850 | 4,239
+   BY WHERE THE TWO ARE DRAWN
+    both at their end place
+     flat                       16,203 |    39 |    39
+    one at its end place flat    1,464 |   762 |   718
+    neither                      8,165 | 3,049 | 3,482
+   OF THOSE WITH BOTH AT THEIR END PLACE FLAT
+    both things still on a path 16,034 |    26 |    26
+    one thing on a path            156 |     0 |     0
+    drawn at one height (under
+     0.01 mm)                   16,202 |    38 |    38
+   BY HEIGHT APART
+    under 0.01 mm               17,701 | 1,925 | 1,926
+    0.01 to under 3 mm           5,359 |   883 | 1,052
+    3 to under 5.995 mm          2,772 | 1,042 | 1,261
+   pairs so on the last tick of
+    their pot's window               1 |     1 |     1
+
+2. WHAT STANDS FROM THIS
+   On the top 16,203 of the 25,832 pair-ticks are two
+   pieces both drawn at their end place flat; on
+   16,190 of those (16,034 and 156) a thing of the two
+   is still on its path by the world, and on 16,202
+   the two are drawn at ONE height. On OLD and N that
+   kind is 39 pair-ticks each.
+   Taking that kind out leaves 9,629 | 3,811 | 4,200
+   (25,832 less 16,203; 3,850 less 39; 4,239 less 39).
+   This is the count beside the lines read in
+   f9d5dee0 (onmove.ts 31 and 167 to 169 on the top:
+   the drawn way lands while the world's way is not
+   done, and the landing place is taken from the end
+   of the world's way): a sum and a read set side by
+   side, not a proof that those lines are why.
+
+3. THE ONE PAIR ON A WINDOW'S LAST TICK, on all three:
+   pot 52,447, stack.Donnie.0 with stack.Sal.9, flat
+   6.48 mm, height apart 0.00 mm. By 1de54887 that is
+   my probe's cut-off on the top (the eleventh print
+   has the two 6.00 mm apart at their last rows); for
+   OLD and N no later print is in hand: UNKNOWN there.
+
+FORECASTS
+ FELL: d3 (17,701, not 20,000 or more).
+ STOOD: d1, d2, d4, d5, d6.
+
+WHAT THIS PAPER DOES NOT TELL
+ What the 8,165 | 3,049 | 3,482 with neither at its end
+ place are (pieces on their drawn ways, in a hold or
+ lying before the move: not set out). Whether a pair
+ in one another is seen from any seat, or for how
+ long at a stretch. Pieces of two pots. More than one
+ seed. Any bar. FOUND, NOT MENDED; nothing chosen,
+ offered or laid.
