@@ -1,0 +1,93 @@
+B7810 6, PAPER THREE OF THREE: 5a950737
+The fault FOUND, NOT MENDED on my scratch tree 5a950737
+(cea4e0a2 + order C + one condition): 9 steps down of 6.000
+mm. The least change that by sum would mend it. On paper,
+from my own prints, seed 2 alone. No start; nothing typed in
+the game's files. The table's second builder, written
+11:43:53 AM MT, Monday December 14. Every number NOT CAST by
+the first table. Headset: UNKNOWN. Nothing called MET or NOT
+MET.
+
+MY MISSES: none new since paper one (54b7e637); its three
+ stand.
+GUARD: nothing in B7810 6 differs from my papers.
+
+READS: no new read and no new run. This paper stands on
+ b7810f.raw.txt (MEASURED: in /home/user/prints, timeout 600
+ python3 /tmp/b7810f.py, EXIT 0, 1 s, 11:40:37 AM; its rule
+ and forecast pushed first at c7dbc619) and on my papers of
+ B7546, B7599, B7634 and B7640.
+
+THE FAULT (b7546.paper.txt part 5; the same 9 on cea4e0a2,
+ 2496666c and 5a950737: piece, tick and heights):
+  22,653  stack.Donnie.5   22,708  797 to 791
+  22,653  stack.Donnie.5   22,711  791 to 785
+  22,653  stack.Donnie.5   22,720  791 to 785
+  22,653  stack.Vince.5    22,708  785 to 779
+  22,653  stack.Vince.5    22,711  779 to 773
+  48,545  stack.Donnie.8   48,582  815 to 809
+  48,545  stack.Vince.14   48,582  821 to 815
+  62,095  stack.Donnie.18  62,138  827 to 821
+  62,095  stack.You.2      62,126  803 to 797
+ Each falls on the tick the way of a stack ends that the sum
+ of underYet had counted and that does not raise the top
+ (b7634.paper.txt: 9 of 9).
+
+THE LEAST CHANGE I CAN SHOW BY SUM: RULE R. A stack drawn at
+ its end place and still on its way stands at the height the
+ top rule laid ahead gives on that tick (each stack still to
+ be laid is laid ahead in the order of its end tick, then of
+ the list, on the highest top under its middle: not a sum),
+ in place of pathAt(end) + underYet (onmove.ts l.40 to 58
+ and l.66 to 70 on cea4e0a2; two lines lower on 5a950737's
+ lowerEndOf, not on these). Typed: NO. Its count of lines:
+ UNKNOWN. My probe of B7640 held such a laying ahead; it is
+ a probe and no line of the game.
+ BY THE SUM (N = 5a950737 as printed; S_N = N with R; R
+ changed 79 rows on 11 pieces):
+                               N    S_N
+  steps of -6.000 mm           9      0
+  steps of +6.000 mm           7      3
+  steps of another size        7      5
+  ends below the last height   6      2
+  ends above the last height   6      1
+  pairs at one height          7      1
+  pairs higher first           0      0
+  pairs from under            51     57
+  pairs from over            195    190
+ The 9 steps down: 0 of 9 left.
+
+WHAT R LEAVES AND WHAT IT COSTS, by the sum
+ 8 steps on 4 pieces, none of -6.000: Sal.13 (+6.00 on
+ 52,501, a path row; -2.01, -4.62, +0.63 on rest rows) and
+ Sal.9 (-2.01, -3.99 on rest rows) of the pot at 52,447;
+ Donnie.18 (+6.00 on 62,157, a rest row) and Vince.4 (+6.00
+ on 62,157, a path row) of the pot at 62,095. Six on rest
+ rows, where the drawn height is the world's own; they are
+ the world's moves after a rest of B7640, not onmove's.
+ 6 pairs from under more (pot 48,545: 14 to 18; 52,447: 13
+ to 14; 62,095: 12 to 13).
+ NOT IN THE SUM: R moves no row of a slide before its end.
+ The heights laid ahead are those of my print on cea4e0a2,
+ taken for 5a950737 by pot, tick and piece on the ground
+ that the world's rows are the same on both (0 rows with
+ another world place: b7546 and b7599 papers); on 5a950737
+ itself they were never printed. The cost of a laying ahead
+ in each draw: NOT MEASURED. Ways off the clock and stacks
+ in a hand have no end tick (b7634.paper.txt (ii)).
+
+A LESSER CHANGE THAN R FOR THE 9 ALONE: none summed. Each of
+ the 9 needs to know that a counted stack will not raise the
+ top; by b7634's reading the world does not hold a stack's
+ rest height before it is laid, so I know no lesser rule
+ than laying ahead. Whether one exists: UNKNOWN.
+
+THE FORECAST (c7dbc619) for this paper's lines: h2 STOOD (N:
+ 9 down, 7 up, 0 higher first). h4: 0 down on S_N STOOD;
+ "+6.000: 2, at the most 3" FELL on the 2 (3); higher first
+ as N STOOD. h6 STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
