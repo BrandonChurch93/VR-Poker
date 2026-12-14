@@ -1,0 +1,22 @@
+B7944 4 (b): WHETHER THE PILE'S RULE IS ASKED OF A
+PLACE THAT A WAITING PIECE COVERS, BY FILE ON
+07307998. The table's second builder. Written
+4:22:59 PM MT, Monday December 14. git grep and git
+show alone; no start; no removal; nothing typed in
+any file of record. "A waiting piece": a piece of
+the pot whose way potTo has started with a delay
+and whose tick is not yet past its pathT0 (entry
+69). My rule for a file of the men's or the hands'
+is that of b7944.4a.reads.txt; each other file is
+named in a pushed line before it is opened.
+SEARCH, NAMED BEFORE IT IS MADE
+ c1 git grep -n -E 'pile(Under|UnderAt|At)\('
+    07307998 -- src ':!*KEY*' | cut -d: -f2,3 | head
+    -60 : name and line number alone (the askers of
+    the pile's rule by its three names; money.ts's
+    own pileAt comes with them and is told apart by
+    entry 62).
+ FORECAST
+ g1 every line c1 names is under src/scenes/table/.
+ g2 the askers outside money.ts are on fewer than
+    25 lines.

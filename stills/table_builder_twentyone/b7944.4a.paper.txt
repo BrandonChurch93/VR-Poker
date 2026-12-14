@@ -1,0 +1,69 @@
+B7944 4 (a): WHO CALLS potTo AND WITH WHAT "by", BY
+FILE ON THE JOINED TOP 07307998. The table's second
+builder. Written 4:22:59 PM MT, Monday December 14.
+git grep and git show alone; no start; no removal;
+nothing typed in any file of record. Each file was
+named in a pushed line before it was opened
+(b7944.4a.reads.txt, 83 lines, commits 6c1eca27 to
+this one's parent). Two files were opened, both the
+first table's: src/scenes/table/index.ts (lines 17
+to 23, 47 to 58, 96 to 120, 160 to 176) and none
+other (money.ts as read in entry 69). No file of
+the men's or the hands' is opened. Headset:
+UNKNOWN. NOT CAST by the first table: nothing here
+is cast; it is a read.
+
+READ BY FILE
+ 1 MEASURED (git grep -n 'potTo' 07307998 -- src
+   ':!*KEY*' | cut -d: -f2,3): potTo is named on
+   five lines of two files in all of src: src/
+   scenes/table/index.ts 21, 109, 116, 171 and src/
+   scenes/table/money.ts 277 (its definition).
+ 2 THREE CALLS, all in index.ts, each on the tick
+   the table is told of a step of the game:
+   - 109, inside a seat's move: when e.kind is
+     "move" and e.stacksSlidBack is above 0:
+     potTo(things, e.seat, e.stacksSlidBack, tick,
+     clock, byOf(e.seat, "take_back")).
+   - 116, case "stacks_returned": potTo(things,
+     e.seat, e.stacks, tick, clock, byOf(e.seat,
+     "take_back")).
+   - 171, case "pot_pushed" (its words, 169: "Sal
+     pushes the pot: each winner's even share; what
+     cannot be shared stays in the middle"): for
+     each seat of e.to, potTo(things, seat, share,
+     tick, clock, byOf(seat, "pot")); share (170) is
+     the pot's whole worth over the count of e.to,
+     rounded down.
+ 3 THE "by" (index.ts 52): byOf(seat, kind) = { seat:
+   the dealer (config.game.dealer) when the seat is
+   "You", else the seat itself; kind }. So potTo is
+   never called without a by: its kind is
+   "take_back" (109, 116) or "pot" (171). Inside
+   potTo each piece's way is then started with by:
+   { that by, nth: k, of: 0 } (money.ts 312, entry
+   69).
+ 4 ALSO IN THE LINES READ: a seat's stacks go TO the
+   pot by another rule, pushToPot (index.ts 108,
+   113), with by { seat, kind } for a man and none
+   for "You".
+
+FORECASTS
+ FELL: f4 in part (109 and 116 give stacks back,
+ not a pot won); f7 (a by is given for "You" too:
+ the dealer's).
+ STOOD: f1, f2, f3, f5, f6.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Who sends the steps "pot_pushed",
+   "stacks_returned" and the move with
+   stacksSlidBack, and on what tick: outside the
+   lines read.
+ - What a hand does with the by's kind "pot" or
+   "take_back" (no file of the hands' is opened).
+ - Whether the pots of my prints are those of line
+   171: STATED from my earlier papers, not looked
+   at again here.
+ - Whether OLD, N, C or A hold the same lines.
+ - Nothing is run. Nothing is chosen, named,
+   offered or laid. FOUND, NOT MENDED.

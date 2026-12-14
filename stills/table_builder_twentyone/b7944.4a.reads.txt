@@ -68,3 +68,16 @@ SEARCH AND READ MORE, NAMED BEFORE THEY ARE MADE
  f6 byOf is defined in index.ts above line 96.
  f7 it gives no by for the seat "You" and
     { seat, kind } for a man.
+
+c2 AND r2 MADE 4:22:21 PM MT; written 4:22:59 PM MT.
+FALLEN, written before anything further:
+ f7 FELL: byOf gives a by for EVERY seat. Line 52:
+    byOf(seat, kind) = { seat: the dealer
+    (config.game.dealer) when the seat is "You",
+    else the seat itself, kind }. Its head (51):
+    "Whose hand makes a move of the game's (B528):
+    the man himself; a move for the player's seat is
+    the dealer's hand."
+ STOOD: f6 (line 52; c2 names byOf on 52, 109, 116
+    and 171 of index.ts, nowhere else in it).
+NO READ MORE IS NAMED. The paper follows.
