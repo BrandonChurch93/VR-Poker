@@ -1,0 +1,32 @@
+(b) pieces 10 rows each [63] ; the winner's lying stacks at the stamp 7 piles ['pile'] heights ['743.00', '749.00', '755.00', '761.00']
+stack.Donnie.6 drawn leaves +4 drawn landed +20 world leaves +5 world rests +34 end y drawn 761.00 world 761.00 endY rises 0 drawn-world most 111.4 mm
+stack.Donnie.8 drawn leaves +4 drawn landed +31 world leaves +11 world rests +40 end y drawn 773.00 world 773.00 endY rises 1 drawn-world most 275.0 mm
+stack.Donnie.9 drawn leaves +4 drawn landed +37 world leaves +14 world rests +43 end y drawn 773.00 world 773.00 endY rises 2 drawn-world most 318.8 mm
+stack.Donnie.11 drawn leaves +4 drawn landed +55 world leaves +29 world rests +58 end y drawn 791.00 world 791.00 endY rises 5 drawn-world most 342.0 mm
+stack.Donnie.13 drawn leaves +4 drawn landed +34 world leaves +8 world rests +37 end y drawn 767.00 world 767.00 endY rises 1 drawn-world most 197.9 mm
+stack.You.13 drawn leaves +4 drawn landed +43 world leaves +20 world rests +49 end y drawn 779.00 world 779.00 endY rises 3 drawn-world most 378.1 mm
+stack.Vince.13 drawn leaves +4 drawn landed +49 world leaves +26 world rests +55 end y drawn 785.00 world 785.00 endY rises 4 drawn-world most 359.2 mm
+stack.Donnie.14 drawn leaves +4 drawn landed +46 world leaves +23 world rests +52 end y drawn 785.00 world 785.00 endY rises 3 drawn-world most 384.7 mm
+stack.Vince.14 drawn leaves +4 drawn landed +40 world leaves +17 world rests +46 end y drawn 779.00 world 779.00 endY rises 2 drawn-world most 315.1 mm
+stack.Sal.14 drawn leaves +4 drawn landed +22 world leaves +2 world rests +31 end y drawn 767.00 world 767.00 endY rises 0 drawn-world most 72.6 mm
+pairs of 45 : drawn in one another on some count 44 ; most on one count 29 at +14 ; both drawn landed, before the world's first rest (+31): 0 ; both going: 36
+on the last count (+63) pairs in one another 4; drawn heights at the end [761.0, 767.0, 773.0, 779.0, 785.0, 791.0] ; world heights [761.0, 767.0, 773.0, 779.0, 785.0, 791.0]
+drawn heights at +30: [761.0, 761.0, 761.0, 761.0, 761.0, 761.0, 767.0, 767.0, 767.0, 767.0]
+(c) stack.You.14 rows 34 ticks 3727 3760 endY values [761.0] rises of endY 0 ; drawn y first 785.00 most 843.90 last 761.00 ; drawn-world most 0.00 ; rests at tick 3757 ; largest step mm 34.7
+--- second reading: landed over the felt (x, z at the last place) apart from the height
+x, z landed, by piece: Donnie.6 +20 Donnie.8 +20 Donnie.9 +19 Donnie.11 +17 Donnie.13 +19 Donnie.14 +19 You.13 +19 Vince.13 +18 Vince.14 +17 Sal.14 +22
+pairs both landed over the felt and in one another: on some count 38 of 45; before the world's first rest 21; most on one count 22 at +39
+ +20: landed over the felt 9; of them in one another pairs 18; drawn heights of the landed [761, 761, 761, 761, 761, 761, 767, 767, 767]
+ +25: landed over the felt 10; of them in one another pairs 21; drawn heights of the landed [761, 761, 761, 761, 761, 761, 767, 767, 767, 767]
+ +30: landed over the felt 10; of them in one another pairs 21; drawn heights of the landed [761, 761, 761, 761, 761, 761, 767, 767, 767, 767]
+ +35: landed over the felt 10; of them in one another pairs 18; drawn heights of the landed [761, 767, 767, 767, 767, 767, 767, 773, 773, 773]
+ +40: landed over the felt 10; of them in one another pairs 12; drawn heights of the landed [761, 767, 767, 773, 773, 773, 773, 773, 779, 779]
+ +45: landed over the felt 10; of them in one another pairs 12; drawn heights of the landed [761, 767, 767, 773, 773, 779, 779, 779, 779, 779]
+ +50: landed over the felt 10; of them in one another pairs 6; drawn heights of the landed [761, 767, 767, 773, 773, 779, 779, 785, 785, 785]
+ +55: landed over the felt 10; of them in one another pairs 4; drawn heights of the landed [761, 767, 767, 773, 773, 779, 779, 785, 785, 791]
+ +58: landed over the felt 10; of them in one another pairs 4; drawn heights of the landed [761, 767, 767, 773, 773, 779, 779, 785, 785, 791]
+ at rest stack.Donnie.8 stack.Donnie.9 y 773 cut mm2 1635 apart mm 78.4
+ at rest stack.Donnie.13 stack.Sal.14 y 767 cut mm2 2035 apart mm 77.3
+ at rest stack.Donnie.14 stack.Vince.13 y 785 cut mm2 1625 apart mm 75.8
+ at rest stack.You.13 stack.Vince.14 y 779 cut mm2 1811 apart mm 76.2
+largest drawn step on one count 48.3 mm (stack.Donnie.13 at +4); rises of a piece landed over the felt: 21, of mm [6]

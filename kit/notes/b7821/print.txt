@@ -1,0 +1,170 @@
+START rough, seed 1987, the list read; the scene built 2.1 s after the body began
+(c) THE PLAYER'S OWN FIRST PUSH seen at tick 3727: 1 piece(s): stack.You.14; rows in c.rows.txt
+(c) rows ended at tick 3760 (+33); at rest by tick 3757 (+30)
+... tick 5000: 3.4 s; draws 34; moves seen 0
+MOVE pot seen at tick 8370 (the stamp's first tick 8369): man Sal; pieces 12; they go to Sal
+   count +1 (tick 8370): Sal is doing "lean back" (since tick 8328)
+   count +2 (tick 8371): Sal is doing "lean back" (since tick 8328)
+   count +3 (tick 8372): Sal is doing "pull in the pot" (since tick 8372)
+   count +4 (tick 8373): Sal is doing "pull in the pot" (since tick 8372)
+   STAMP written by tick 8373 (+4): action "pull in the pot", mvSince 8372, mvKnown 8372, mvCut null (first 8369), mvAlone undefined; pieces stamped 12 of 12; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 0: touch +27 let go +55; 1: touch +27 let go +55; 7: touch +27 let go +55; 11: touch +27 let go +55; 6: touch +27 let go +55; 8: touch +27 let go +55; 3: touch +27 let go +55; 10: touch +27 let go +55; 2: touch +27 let go +55; 4: touch +27 let go +55; 5: touch +27 let go +55; 9: touch +27 let go +55
+... tick 10000: 4.9 s; draws 38; moves seen 1
+MOVE pot seen at tick 12734 (the stamp's first tick 12733): man Donnie; pieces 10; they go to Donnie
+   count +1 (tick 12734): Donnie is doing "idle" (since tick 12320)
+   count +2 (tick 12735): Donnie is doing "idle" (since tick 12320)
+   count +3 (tick 12736): Donnie is doing "pull in the pot" (since tick 12736)
+   count +4 (tick 12737): Donnie is doing "pull in the pot" (since tick 12736)
+   STAMP written by tick 12737 (+4): action "pull in the pot", mvSince 12736, mvKnown 12736, mvCut null (first 12733), mvAlone undefined; pieces stamped 10 of 10; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 1: alone, cut at +3; 3: alone, cut at +3; 4: alone, cut at +3; 9: alone, cut at +3; 2: alone, cut at +3; 7: alone, cut at +3; 6: alone, cut at +3; 8: alone, cut at +3; 5: alone, cut at +3; 0: alone, cut at +3
+(b) THE FIRST POT THAT GOES ALONE: pot|Donnie|12733; 10 pieces to Donnie; rows in b.rows.txt from tick 12734
+(b) rows ended at tick 12796 (+63); the world's last piece at rest by tick 12791 (+58)
+   later, pot|Donnie|12733: at +91 (tick 12824) Donnie begins "drum the rail"
+... tick 15000: 6.1 s; draws 101; moves seen 2
+MOVE pot seen at tick 19961 (the stamp's first tick 19960): man Vince; pieces 33; they go to Vince
+   count +1 (tick 19961): Vince is doing "pull in the pot" (since tick 19960)
+   STAMP written by tick 19961 (+1): action "pull in the pot", mvSince 19960, mvKnown 19960, mvCut null (first 19960), mvAlone undefined; pieces stamped 33 of 33; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 3: none (the world's way); 13: none (the world's way); 9: none (the world's way); 32: none (the world's way); 7: none (the world's way); 21: none (the world's way); 4: none (the world's way); 2: none (the world's way); 8: none (the world's way); 6: none (the world's way); 12: none (the world's way); 18: none (the world's way); 24: none (the world's way); 22: none (the world's way); 29: none (the world's way); 26: none (the world's way); 30: none (the world's way); 16: none (the world's way); 27: none (the world's way); 1: none (the world's way); 0: none (the world's way); 14: none (the world's way); 11: none (the world's way); 10: none (the world's way); 15: none (the world's way); 20: none (the world's way); 17: none (the world's way); 31: none (the world's way); 25: none (the world's way); 28: none (the world's way); 19: none (the world's way); 23: none (the world's way); 5: none (the world's way)
+... tick 20000: 7.2 s; draws 101; moves seen 3
+... tick 25000: 8.5 s; draws 101; moves seen 3
+MOVE pot seen at tick 25058 (the stamp's first tick 25057): man Sal; pieces 13; they go to Sal
+   count +1 (tick 25058): Sal is doing "idle" (since tick 25044)
+   count +2 (tick 25059): Sal is doing "idle" (since tick 25044)
+   count +3 (tick 25060): Sal is doing "pull in the pot" (since tick 25060)
+   count +4 (tick 25061): Sal is doing "pull in the pot" (since tick 25060)
+   STAMP written by tick 25061 (+4): action "pull in the pot", mvSince 25060, mvKnown 25060, mvCut null (first 25057), mvAlone undefined; pieces stamped 13 of 13; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 6: touch +27 let go +59; 12: touch +27 let go +59; 5: touch +27 let go +59; 11: touch +27 let go +59; 1: touch +27 let go +59; 8: touch +27 let go +59; 4: touch +27 let go +59; 9: touch +27 let go +59; 3: touch +27 let go +59; 7: touch +27 let go +59; 2: touch +27 let go +59; 0: touch +27 let go +59; 10: touch +27 let go +59
+... tick 30000: 9.6 s; draws 101; moves seen 4
+MOVE pot seen at tick 30351 (the stamp's first tick 30350): man Sal; pieces 13; they go to You
+   count +1 (tick 30351): Sal is doing "idle" (since tick 30124)
+   count +2 (tick 30352): Sal is doing "idle" (since tick 30124)
+   count +3 (tick 30353): Sal is doing "idle" (since tick 30124)
+   count +4 (tick 30354): Sal is doing "idle" (since tick 30124)
+   count +5 (tick 30355): Sal is doing "idle" (since tick 30124)
+   STAMP written by tick 30355 (+5): action "pull in the pot", mvSince 30350, mvKnown 30354, mvCut null (first 30350), mvAlone true; pieces stamped 13 of 13; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 5: alone, cut at +4; 6: alone, cut at +4; 0: alone, cut at +4; 12: alone, cut at +4; 10: alone, cut at +4; 9: alone, cut at +4; 11: alone, cut at +4; 7: alone, cut at +4; 1: alone, cut at +4; 8: alone, cut at +4; 3: alone, cut at +4; 4: alone, cut at +4; 2: alone, cut at +4
+MOVE pot seen at tick 32879 (the stamp's first tick 32878): man Donnie; pieces 5; they go to Donnie
+   count +1 (tick 32879): Donnie is doing "idle" (since tick 32536)
+   count +2 (tick 32880): Donnie is doing "pull in the pot" (since tick 32880)
+   count +3 (tick 32881): Donnie is doing "pull in the pot" (since tick 32880)
+   STAMP written by tick 32881 (+3): action "pull in the pot", mvSince 32880, mvKnown 32880, mvCut null (first 32878), mvAlone undefined; pieces stamped 5 of 5; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 4: alone, cut at +2; 1: alone, cut at +2; 2: alone, cut at +2; 3: alone, cut at +2; 0: alone, cut at +2
+   later, pot|Donnie|32878: at +94 (tick 32972) Donnie begins "idle"
+... tick 35000: 10.7 s; draws 101; moves seen 6
+... tick 40000: 11.8 s; draws 101; moves seen 6
+MOVE pot seen at tick 40541 (the stamp's first tick 40540): man Sal; pieces 34; they go to You
+   count +1 (tick 40541): Sal is doing "idle" (since tick 40320)
+   count +2 (tick 40542): Sal is doing "idle" (since tick 40320)
+   count +3 (tick 40543): Sal is doing "idle" (since tick 40320)
+   count +4 (tick 40544): Sal is doing "idle" (since tick 40320)
+   count +5 (tick 40545): Sal is doing "idle" (since tick 40320)
+   STAMP written by tick 40545 (+5): action "pull in the pot", mvSince 40540, mvKnown 40544, mvCut null (first 40540), mvAlone true; pieces stamped 34 of 34; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 18: alone, cut at +4; 33: alone, cut at +4; 22: alone, cut at +4; 31: alone, cut at +4; 14: alone, cut at +4; 20: alone, cut at +4; 8: alone, cut at +4; 29: alone, cut at +4; 30: alone, cut at +4; 10: alone, cut at +4; 21: alone, cut at +4; 9: alone, cut at +4; 28: alone, cut at +4; 13: alone, cut at +4; 26: alone, cut at +4; 16: alone, cut at +4; 27: alone, cut at +4; 17: alone, cut at +4; 7: alone, cut at +4; 19: alone, cut at +4; 5: alone, cut at +4; 25: alone, cut at +4; 32: alone, cut at +4; 23: alone, cut at +4; 11: alone, cut at +4; 15: alone, cut at +4; 1: alone, cut at +4; 0: alone, cut at +4; 24: alone, cut at +4; 12: alone, cut at +4; 6: alone, cut at +4; 4: alone, cut at +4; 3: alone, cut at +4; 2: alone, cut at +4
+   later, pot|Sal|40540: at +120 (tick 40660) Sal begins "gather the cards"
+MOVE pot seen at tick 44085 (the stamp's first tick 44084): man Donnie; pieces 8; they go to Donnie
+   count +1 (tick 44085): Donnie is doing "pull in the pot" (since tick 44084)
+   STAMP written by tick 44085 (+1): action "pull in the pot", mvSince 44084, mvKnown 44084, mvCut null (first 44084), mvAlone undefined; pieces stamped 8 of 8; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 4: none (the world's way); 5: none (the world's way); 6: none (the world's way); 1: none (the world's way); 0: none (the world's way); 2: none (the world's way); 3: none (the world's way); 7: none (the world's way)
+... tick 45000: 12.9 s; draws 101; moves seen 8
+... tick 50000: 14.3 s; draws 101; moves seen 8
+MOVE pot seen at tick 51584 (the stamp's first tick 51583): man Donnie; pieces 24; they go to Donnie
+   count +1 (tick 51584): Donnie is doing "pull in the pot" (since tick 51584)
+   count +2 (tick 51585): Donnie is doing "pull in the pot" (since tick 51584)
+   STAMP written by tick 51585 (+2): action "pull in the pot", mvSince 51584, mvKnown 51584, mvCut null (first 51583), mvAlone undefined; pieces stamped 24 of 24; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 16: alone, cut at +1; 6: alone, cut at +1; 15: alone, cut at +1; 17: alone, cut at +1; 19: alone, cut at +1; 4: alone, cut at +1; 14: alone, cut at +1; 11: alone, cut at +1; 1: alone, cut at +1; 18: alone, cut at +1; 23: alone, cut at +1; 3: alone, cut at +1; 21: alone, cut at +1; 22: alone, cut at +1; 13: alone, cut at +1; 20: alone, cut at +1; 2: alone, cut at +1; 5: alone, cut at +1; 9: alone, cut at +1; 0: alone, cut at +1; 8: alone, cut at +1; 7: alone, cut at +1; 12: alone, cut at +1; 10: alone, cut at +1
+   later, pot|Donnie|51583: at +93 (tick 51676) Donnie begins "idle"
+... tick 55000: 15.5 s; draws 101; moves seen 9
+MOVE pot seen at tick 57141 (the stamp's first tick 57140): man Sal; pieces 20; they go to You
+   count +1 (tick 57141): Sal is doing "idle" (since tick 56708)
+   count +2 (tick 57142): Sal is doing "idle" (since tick 56708)
+   count +3 (tick 57143): Sal is doing "idle" (since tick 56708)
+   count +4 (tick 57144): Sal is doing "idle" (since tick 56708)
+   count +5 (tick 57145): Sal is doing "idle" (since tick 56708)
+   STAMP written by tick 57145 (+5): action "pull in the pot", mvSince 57140, mvKnown 57144, mvCut null (first 57140), mvAlone true; pieces stamped 20 of 20; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 4: alone, cut at +4; 0: alone, cut at +4; 7: alone, cut at +4; 18: alone, cut at +4; 6: alone, cut at +4; 19: alone, cut at +4; 13: alone, cut at +4; 11: alone, cut at +4; 9: alone, cut at +4; 16: alone, cut at +4; 14: alone, cut at +4; 10: alone, cut at +4; 15: alone, cut at +4; 2: alone, cut at +4; 1: alone, cut at +4; 5: alone, cut at +4; 3: alone, cut at +4; 17: alone, cut at +4; 8: alone, cut at +4; 12: alone, cut at +4
+   later, pot|Sal|57140: at +120 (tick 57260) Sal begins "gather the cards"
+... tick 60000: 16.8 s; draws 101; moves seen 10
+MOVE pot seen at tick 62751 (the stamp's first tick 62750): man Donnie; pieces 36; they go to Donnie
+   count +1 (tick 62751): Donnie is doing "idle" (since tick 62460)
+   count +2 (tick 62752): Donnie is doing "pull in the pot" (since tick 62752)
+   count +3 (tick 62753): Donnie is doing "pull in the pot" (since tick 62752)
+   STAMP written by tick 62753 (+3): action "pull in the pot", mvSince 62752, mvKnown 62752, mvCut null (first 62750), mvAlone undefined; pieces stamped 36 of 36; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 20: alone, cut at +2; 26: alone, cut at +2; 24: alone, cut at +2; 28: alone, cut at +2; 4: alone, cut at +2; 25: alone, cut at +2; 13: alone, cut at +2; 27: alone, cut at +2; 31: alone, cut at +2; 32: alone, cut at +2; 15: alone, cut at +2; 30: alone, cut at +2; 0: alone, cut at +2; 14: alone, cut at +2; 12: alone, cut at +2; 19: alone, cut at +2; 17: alone, cut at +2; 35: alone, cut at +2; 34: alone, cut at +2; 1: alone, cut at +2; 5: alone, cut at +2; 16: alone, cut at +2; 29: alone, cut at +2; 6: alone, cut at +2; 33: alone, cut at +2; 23: alone, cut at +2; 18: alone, cut at +2; 2: alone, cut at +2; 21: alone, cut at +2; 22: alone, cut at +2; 3: alone, cut at +2; 10: alone, cut at +2; 8: alone, cut at +2; 7: alone, cut at +2; 11: alone, cut at +2; 9: alone, cut at +2
+   later, pot|Donnie|62750: at +90 (tick 62840) Donnie begins "fix his hair"
+... tick 65000: 18.0 s; draws 101; moves seen 11
+MOVE pot seen at tick 67984 (the stamp's first tick 67983): man Sal; pieces 20; they go to You
+   count +1 (tick 67984): Sal is doing "idle" (since tick 67924)
+   count +2 (tick 67985): Sal is doing "idle" (since tick 67924)
+   count +3 (tick 67986): Sal is doing "idle" (since tick 67924)
+   count +4 (tick 67987): Sal is doing "idle" (since tick 67924)
+   count +5 (tick 67988): Sal is doing "idle" (since tick 67924)
+   STAMP written by tick 67988 (+5): action "pull in the pot", mvSince 67983, mvKnown 67987, mvCut null (first 67983), mvAlone true; pieces stamped 20 of 20; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 10: alone, cut at +4; 6: alone, cut at +4; 0: alone, cut at +4; 14: alone, cut at +4; 13: alone, cut at +4; 9: alone, cut at +4; 5: alone, cut at +4; 19: alone, cut at +4; 7: alone, cut at +4; 16: alone, cut at +4; 18: alone, cut at +4; 4: alone, cut at +4; 3: alone, cut at +4; 11: alone, cut at +4; 12: alone, cut at +4; 17: alone, cut at +4; 1: alone, cut at +4; 15: alone, cut at +4; 2: alone, cut at +4; 8: alone, cut at +4
+... tick 70000: 19.3 s; draws 101; moves seen 12
+MOVE pot seen at tick 73249 (the stamp's first tick 73248): man Sal; pieces 19; they go to You
+   count +1 (tick 73249): Sal is doing "idle" (since tick 73220)
+   count +2 (tick 73250): Sal is doing "idle" (since tick 73220)
+   count +3 (tick 73251): Sal is doing "idle" (since tick 73220)
+   count +4 (tick 73252): Sal is doing "idle" (since tick 73220)
+   count +5 (tick 73253): Sal is doing "idle" (since tick 73220)
+   STAMP written by tick 73253 (+5): action "pull in the pot", mvSince 73248, mvKnown 73252, mvCut null (first 73248), mvAlone true; pieces stamped 19 of 19; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 11: alone, cut at +4; 18: alone, cut at +4; 6: alone, cut at +4; 1: alone, cut at +4; 15: alone, cut at +4; 13: alone, cut at +4; 8: alone, cut at +4; 2: alone, cut at +4; 14: alone, cut at +4; 3: alone, cut at +4; 7: alone, cut at +4; 0: alone, cut at +4; 12: alone, cut at +4; 9: alone, cut at +4; 10: alone, cut at +4; 5: alone, cut at +4; 16: alone, cut at +4; 4: alone, cut at +4; 17: alone, cut at +4
+   later, pot|Sal|73248: at +120 (tick 73368) Sal begins "gather the cards"
+... tick 75000: 20.8 s; draws 101; moves seen 13
+MOVE pot seen at tick 79896 (the stamp's first tick 79895): man Sal; pieces 20; they go to You
+   count +1 (tick 79896): Sal is doing "idle" (since tick 79336)
+   count +2 (tick 79897): Sal is doing "idle" (since tick 79336)
+   count +3 (tick 79898): Sal is doing "idle" (since tick 79336)
+   count +4 (tick 79899): Sal is doing "idle" (since tick 79336)
+   count +5 (tick 79900): Sal is doing "idle" (since tick 79336)
+   STAMP written by tick 79900 (+5): action "pull in the pot", mvSince 79895, mvKnown 79899, mvCut null (first 79895), mvAlone true; pieces stamped 20 of 20; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 15: alone, cut at +4; 9: alone, cut at +4; 14: alone, cut at +4; 19: alone, cut at +4; 1: alone, cut at +4; 0: alone, cut at +4; 4: alone, cut at +4; 3: alone, cut at +4; 6: alone, cut at +4; 5: alone, cut at +4; 12: alone, cut at +4; 8: alone, cut at +4; 17: alone, cut at +4; 2: alone, cut at +4; 7: alone, cut at +4; 16: alone, cut at +4; 10: alone, cut at +4; 11: alone, cut at +4; 13: alone, cut at +4; 18: alone, cut at +4
+... tick 80000: 22.1 s; draws 101; moves seen 14
+... tick 85000: 23.5 s; draws 101; moves seen 14
+MOVE pot seen at tick 85760 (the stamp's first tick 85759): man Sal; pieces 16; they go to You
+   count +1 (tick 85760): Sal is doing "idle" (since tick 85748)
+   count +2 (tick 85761): Sal is doing "idle" (since tick 85748)
+   count +3 (tick 85762): Sal is doing "idle" (since tick 85748)
+   count +4 (tick 85763): Sal is doing "idle" (since tick 85748)
+   count +5 (tick 85764): Sal is doing "idle" (since tick 85748)
+   STAMP written by tick 85764 (+5): action "pull in the pot", mvSince 85759, mvKnown 85763, mvCut null (first 85759), mvAlone true; pieces stamped 16 of 16; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 9: alone, cut at +4; 8: alone, cut at +4; 15: alone, cut at +4; 7: alone, cut at +4; 11: alone, cut at +4; 2: alone, cut at +4; 13: alone, cut at +4; 6: alone, cut at +4; 3: alone, cut at +4; 10: alone, cut at +4; 5: alone, cut at +4; 14: alone, cut at +4; 12: alone, cut at +4; 4: alone, cut at +4; 0: alone, cut at +4; 1: alone, cut at +4
+MOVE pot seen at tick 89933 (the stamp's first tick 89932): man Donnie; pieces 21; they go to Donnie
+   count +1 (tick 89933): Donnie is doing "pull in the pot" (since tick 89932)
+   STAMP written by tick 89933 (+1): action "pull in the pot", mvSince 89932, mvKnown 89932, mvCut null (first 89932), mvAlone undefined; pieces stamped 21 of 21; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 13: none (the world's way); 12: none (the world's way); 2: none (the world's way); 1: none (the world's way); 14: none (the world's way); 4: none (the world's way); 5: none (the world's way); 20: none (the world's way); 7: none (the world's way); 16: none (the world's way); 0: none (the world's way); 3: none (the world's way); 8: none (the world's way); 6: none (the world's way); 11: none (the world's way); 9: none (the world's way); 15: none (the world's way); 10: none (the world's way); 19: none (the world's way); 17: none (the world's way); 18: none (the world's way)
+... tick 90000: 24.9 s; draws 101; moves seen 16
+MOVE pot seen at tick 94699 (the stamp's first tick 94698): man Sal; pieces 10; they go to You
+   count +1 (tick 94699): Sal is doing "idle" (since tick 94640)
+   count +2 (tick 94700): Sal is doing "idle" (since tick 94640)
+   count +3 (tick 94701): Sal is doing "idle" (since tick 94640)
+   count +4 (tick 94702): Sal is doing "idle" (since tick 94640)
+   count +5 (tick 94703): Sal is doing "idle" (since tick 94640)
+   STAMP written by tick 94703 (+5): action "pull in the pot", mvSince 94698, mvKnown 94702, mvCut null (first 94698), mvAlone true; pieces stamped 10 of 10; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 1: alone, cut at +4; 9: alone, cut at +4; 5: alone, cut at +4; 8: alone, cut at +4; 3: alone, cut at +4; 4: alone, cut at +4; 7: alone, cut at +4; 2: alone, cut at +4; 6: alone, cut at +4; 0: alone, cut at +4
+... tick 95000: 26.4 s; draws 101; moves seen 17
+MOVE pot seen at tick 99003 (the stamp's first tick 99002): man Donnie; pieces 11; they go to Donnie
+   count +1 (tick 99003): Donnie is doing "idle" (since tick 98740)
+   count +2 (tick 99004): Donnie is doing "pull in the pot" (since tick 99004)
+   count +3 (tick 99005): Donnie is doing "pull in the pot" (since tick 99004)
+   STAMP written by tick 99005 (+3): action "pull in the pot", mvSince 99004, mvKnown 99004, mvCut null (first 99002), mvAlone undefined; pieces stamped 11 of 11; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 6: alone, cut at +2; 4: alone, cut at +2; 2: alone, cut at +2; 10: alone, cut at +2; 7: alone, cut at +2; 0: alone, cut at +2; 5: alone, cut at +2; 3: alone, cut at +2; 1: alone, cut at +2; 8: alone, cut at +2; 9: alone, cut at +2
+   later, pot|Donnie|99002: at +94 (tick 99096) Donnie begins "idle"
+... tick 100000: 27.8 s; draws 101; moves seen 18
+MOVE pot seen at tick 104126 (the stamp's first tick 104125): man Sal; pieces 19; they go to Sal
+   count +1 (tick 104126): Sal is doing "idle" (since tick 104112)
+   count +2 (tick 104127): Sal is doing "idle" (since tick 104112)
+   count +3 (tick 104128): Sal is doing "pull in the pot" (since tick 104128)
+   count +4 (tick 104129): Sal is doing "pull in the pot" (since tick 104128)
+   STAMP written by tick 104129 (+4): action "pull in the pot", mvSince 104128, mvKnown 104128, mvCut null (first 104125), mvAlone undefined; pieces stamped 19 of 19; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 7: touch +27 let go +63; 6: touch +27 let go +63; 18: touch +27 let go +63; 0: touch +27 let go +63; 3: touch +27 let go +63; 5: touch +27 let go +63; 11: touch +27 let go +63; 16: touch +27 let go +63; 9: touch +27 let go +63; 4: touch +27 let go +63; 14: touch +27 let go +63; 10: touch +27 let go +63; 2: touch +27 let go +63; 1: touch +27 let go +63; 8: touch +27 let go +63; 15: touch +27 let go +63; 17: touch +27 let go +63; 12: touch +27 let go +63; 13: touch +27 let go +63
+... tick 105000: 29.3 s; draws 101; moves seen 19
+MOVE pot seen at tick 108359 (the stamp's first tick 108358): man Sal; pieces 10; they go to You
+   count +1 (tick 108359): Sal is doing "idle" (since tick 108300)
+   count +2 (tick 108360): Sal is doing "idle" (since tick 108300)
+   count +3 (tick 108361): Sal is doing "idle" (since tick 108300)
+   count +4 (tick 108362): Sal is doing "idle" (since tick 108300)
+   count +5 (tick 108363): Sal is doing "idle" (since tick 108300)
+   STAMP written by tick 108363 (+5): action "pull in the pot", mvSince 108358, mvKnown 108362, mvCut null (first 108358), mvAlone true; pieces stamped 10 of 10; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 9: alone, cut at +4; 5: alone, cut at +4; 4: alone, cut at +4; 1: alone, cut at +4; 6: alone, cut at +4; 0: alone, cut at +4; 3: alone, cut at +4; 2: alone, cut at +4; 8: alone, cut at +4; 7: alone, cut at +4
+... tick 110000: 30.6 s; draws 101; moves seen 20
+MOVE pot seen at tick 112415 (the stamp's first tick 112414): man Donnie; pieces 13; they go to Donnie
+   count +1 (tick 112415): Donnie is doing "idle" (since tick 112388)
+   count +2 (tick 112416): Donnie is doing "pull in the pot" (since tick 112416)
+   count +3 (tick 112417): Donnie is doing "pull in the pot" (since tick 112416)
+   STAMP written by tick 112417 (+3): action "pull in the pot", mvSince 112416, mvKnown 112416, mvCut null (first 112414), mvAlone undefined; pieces stamped 13 of 13; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 0: alone, cut at +2; 8: alone, cut at +2; 6: alone, cut at +2; 10: alone, cut at +2; 7: alone, cut at +2; 9: alone, cut at +2; 12: alone, cut at +2; 5: alone, cut at +2; 1: alone, cut at +2; 3: alone, cut at +2; 11: alone, cut at +2; 2: alone, cut at +2; 4: alone, cut at +2
+   later, pot|Donnie|112414: at +90 (tick 112504) Donnie begins "idle"
+   later, pot|Donnie|112414: at +110 (tick 112524) Donnie begins "fix his hair"
+... tick 115000: 32.1 s; draws 101; moves seen 21
+MOVE pot seen at tick 118872 (the stamp's first tick 118871): man Sal; pieces 16; they go to Sal
+   count +1 (tick 118872): Sal is doing "pull in the pot" (since tick 118872)
+   count +2 (tick 118873): Sal is doing "pull in the pot" (since tick 118872)
+   STAMP written by tick 118873 (+2): action "pull in the pot", mvSince 118872, mvKnown 118872, mvCut null (first 118871), mvAlone undefined; pieces stamped 16 of 16; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 8: touch +25 let go +53; 4: touch +25 let go +53; 9: touch +25 let go +53; 11: touch +25 let go +53; 0: touch +25 let go +53; 2: touch +25 let go +53; 7: touch +25 let go +53; 1: touch +25 let go +53; 6: touch +25 let go +53; 5: touch +25 let go +53; 13: touch +25 let go +53; 14: touch +25 let go +53; 12: touch +25 let go +53; 15: touch +25 let go +53; 10: touch +25 let go +53; 3: touch +25 let go +53
+... tick 120000: 33.7 s; draws 101; moves seen 22
+MOVE pot seen at tick 121439 (the stamp's first tick 121438): man Donnie; pieces 5; they go to Donnie
+   count +1 (tick 121439): Donnie is doing "idle" (since tick 121324)
+   count +2 (tick 121440): Donnie is doing "pull in the pot" (since tick 121440)
+   count +3 (tick 121441): Donnie is doing "pull in the pot" (since tick 121440)
+   STAMP written by tick 121441 (+3): action "pull in the pot", mvSince 121440, mvKnown 121440, mvCut null (first 121438), mvAlone undefined; pieces stamped 5 of 5; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: 4: alone, cut at +2; 1: alone, cut at +2; 0: alone, cut at +2; 2: alone, cut at +2; 3: alone, cut at +2
+   later, pot|Donnie|121438: at +102 (tick 121540) Donnie begins "idle"
+END at tick 122309 after 122309 counts, 34.2 s, 101 draws: the night played to its end. Pots read 23 (alone 16); stacks sent back read 0 (alone 0); seen but not written 0; by seat {"Sal":{"pots":13,"alone":9,"back":0,"backAlone":0},"Donnie":{"pots":9,"alone":7,"back":0,"backAlone":0},"Vince":{"pots":1,"alone":0,"back":0,"backAlone":0}}; the first alone pot pot|Donnie|12733; the player's first push at tick 3727
