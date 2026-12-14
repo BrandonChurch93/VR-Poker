@@ -1,0 +1,349 @@
+{
+ "what": "B7930 4 (1), (2): one sheet for the eye and, by depth from the cheek mark's rim, the twin's own level and drawn M's own level (lightness, 0 to 255) | was: the eye, the same way: on regions the paint itself gives, the count in 100 of far skin seen painted, each mark in one piece, and in levels the paint's step at each mark's rim, its plateau, the patch against the skin round it, chalk; drawn M beside the twin; no start",
+ "filmRest": {
+  "by depth, 8 px in to 8 px out: the twin's own level, median": [
+   124.0,
+   126.9,
+   128.2,
+   126.5,
+   129.0,
+   132.4,
+   138.5,
+   154.2,
+   134.9,
+   137.3,
+   139.3,
+   140.1,
+   142.1,
+   144.6,
+   140.1,
+   136.9
+  ],
+  "by depth: drawn M's own level, median": [
+   155.3,
+   158.1,
+   159.3,
+   157.8,
+   159.3,
+   161.9,
+   163.9,
+   169.8,
+   141.6,
+   138.5,
+   139.3,
+   140.1,
+   142.1,
+   144.6,
+   140.1,
+   136.9
+  ],
+  "by depth: px read": [
+   98,
+   129,
+   124,
+   125,
+   152,
+   197,
+   189,
+   193,
+   123,
+   125,
+   151,
+   140,
+   151,
+   181,
+   208,
+   176
+  ],
+  "6 px in or deeper: px; the twin's level, drawn M's level, medians; drawn less twin px by px, median": [
+   670,
+   123.2,
+   154.5,
+   31.2
+  ],
+  "the whole mark (unburnt px): px; the twin's level, drawn M's level, medians": [
+   1650,
+   126.9,
+   157.1
+  ],
+  "ACROSS THE RIM ON ONE PICTURE (2 to 3 px in less 2 to 3 px out): the twin; drawn M": [
+   -6.9,
+   22.6
+  ],
+  "the sheet's crops on this still: the head at drawn size x0, x1, y0, y1; the cheek patch with the cheekbone (4 times) x0, x1, y0, y1": [
+   [
+    843,
+    1063,
+    431,
+    671
+   ],
+   [
+    923,
+    1024,
+    515,
+    572
+   ]
+  ]
+ },
+ "filmLaugh": {
+  "by depth, 8 px in to 8 px out: the twin's own level, median": [
+   122.1,
+   123.0,
+   128.2,
+   128.7,
+   128.0,
+   131.3,
+   150.3,
+   157.1,
+   131.8,
+   138.4,
+   137.5,
+   132.9,
+   131.5,
+   137.3,
+   139.6,
+   134.8
+  ],
+  "by depth: drawn M's own level, median": [
+   153.1,
+   154.3,
+   159.1,
+   159.8,
+   159.0,
+   161.1,
+   172.4,
+   173.6,
+   138.5,
+   139.2,
+   137.5,
+   132.9,
+   131.5,
+   137.3,
+   139.6,
+   134.8
+  ],
+  "by depth: px read": [
+   78,
+   112,
+   111,
+   121,
+   160,
+   202,
+   191,
+   193,
+   113,
+   117,
+   137,
+   126,
+   129,
+   160,
+   213,
+   185
+  ],
+  "6 px in or deeper: px; the twin's level, drawn M's level, medians; drawn less twin px by px, median": [
+   541,
+   122.3,
+   153.6,
+   30.7
+  ],
+  "the whole mark (unburnt px): px; the twin's level, drawn M's level, medians": [
+   1519,
+   129.7,
+   159.1
+  ],
+  "ACROSS THE RIM ON ONE PICTURE (2 to 3 px in less 2 to 3 px out): the twin; drawn M": [
+   -6.2,
+   23.6
+  ],
+  "the sheet's crops on this still: the head at drawn size x0, x1, y0, y1; the cheek patch with the cheekbone (4 times) x0, x1, y0, y1": [
+   [
+    869,
+    1089,
+    418,
+    658
+   ],
+   [
+    948,
+    1048,
+    501,
+    557
+   ]
+  ]
+ },
+ "roughRest": {
+  "by depth, 8 px in to 8 px out: the twin's own level, median": [
+   124.2,
+   127.0,
+   129.3,
+   130.1,
+   129.6,
+   130.4,
+   137.9,
+   141.0,
+   132.0,
+   134.8,
+   137.1,
+   140.2,
+   140.2,
+   142.8,
+   147.8,
+   146.0
+  ],
+  "by depth: drawn M's own level, median": [
+   156.2,
+   158.1,
+   160.5,
+   161.3,
+   160.8,
+   158.8,
+   162.8,
+   155.6,
+   138.6,
+   136.7,
+   137.4,
+   140.2,
+   140.2,
+   142.8,
+   147.8,
+   146.0
+  ],
+  "by depth: px read": [
+   85,
+   110,
+   109,
+   115,
+   124,
+   149,
+   145,
+   148,
+   107,
+   111,
+   134,
+   125,
+   126,
+   147,
+   179,
+   144
+  ],
+  "6 px in or deeper: px; the twin's level, drawn M's level, medians; drawn less twin px by px, median": [
+   537,
+   124.0,
+   155.1,
+   31.2
+  ],
+  "the whole mark (unburnt px): px; the twin's level, drawn M's level, medians": [
+   1327,
+   127.0,
+   157.3
+  ],
+  "ACROSS THE RIM ON ONE PICTURE (2 to 3 px in less 2 to 3 px out): the twin; drawn M": [
+   -6.7,
+   21.4
+  ],
+  "the sheet's crops on this still: the head at drawn size x0, x1, y0, y1; the cheek patch with the cheekbone (4 times) x0, x1, y0, y1": [
+   [
+    845,
+    1065,
+    431,
+    671
+   ],
+   [
+    936,
+    1019,
+    515,
+    571
+   ]
+  ]
+ },
+ "roughLaugh": {
+  "by depth, 8 px in to 8 px out: the twin's own level, median": [
+   122.5,
+   126.7,
+   138.7,
+   138.3,
+   135.1,
+   137.1,
+   144.2,
+   149.6,
+   134.9,
+   133.0,
+   140.5,
+   139.2,
+   138.3,
+   140.3,
+   140.8,
+   140.1
+  ],
+  "by depth: drawn M's own level, median": [
+   153.5,
+   158.1,
+   167.3,
+   168.3,
+   165.1,
+   165.7,
+   167.6,
+   165.7,
+   141.2,
+   135.5,
+   141.4,
+   139.2,
+   138.3,
+   140.3,
+   140.8,
+   140.1
+  ],
+  "by depth: px read": [
+   68,
+   93,
+   91,
+   105,
+   132,
+   154,
+   148,
+   153,
+   105,
+   101,
+   117,
+   105,
+   108,
+   133,
+   164,
+   145
+  ],
+  "6 px in or deeper: px; the twin's level, drawn M's level, medians; drawn less twin px by px, median": [
+   432,
+   122.0,
+   153.3,
+   30.7
+  ],
+  "the whole mark (unburnt px): px; the twin's level, drawn M's level, medians": [
+   1215,
+   132.2,
+   160.8
+  ],
+  "ACROSS THE RIM ON ONE PICTURE (2 to 3 px in less 2 to 3 px out): the twin; drawn M": [
+   -3.4,
+   24.3
+  ],
+  "the sheet's crops on this still: the head at drawn size x0, x1, y0, y1; the cheek patch with the cheekbone (4 times) x0, x1, y0, y1": [
+   [
+    871,
+    1091,
+    416,
+    656
+   ],
+   [
+    959,
+    1043,
+    501,
+    555
+   ]
+  ]
+ },
+ "the sheet: file, width, height, bytes": [
+  "/dev/shm/s1/b7930_sheet/eye.sheet.4rows.png",
+  1268,
+  1056,
+  431277
+ ]
+}
