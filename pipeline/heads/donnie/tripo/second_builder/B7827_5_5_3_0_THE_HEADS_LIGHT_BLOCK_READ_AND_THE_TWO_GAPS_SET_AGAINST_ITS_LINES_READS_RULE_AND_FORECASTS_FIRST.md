@@ -52,3 +52,25 @@ head or the face's pose (a mask in rest position against a moved
 face, or a light's angle), not of the paint.
 
 No bar MET. Nothing named, offered or laid.
+
+## Added 1:01 PM MT, after lines 1380 to 1480 were read, BEFORE more
+
+Lines 1380 to 1480 are read. They hold the snippets' words and the
+skin grade's; where the snippets are laid into the shader, and the
+felt lamp and the wrap they name, lie beyond 1480. Named now,
+before they are read: the same file, lines 1481 to 1640, read only;
+and by rg in that one file the numbers behind skinSpec (its crown
+cap), DONNIE_FOREHEAD_KNEE, the grade's three factors, wrapBase.
+
+Seen so far, by file: the knee (1424) takes its factor from the
+PEAK channel of diffuse plus specular and lays it on all three
+(F241's first half stands by file). The crown's soft cap (1393)
+acts by the normal's upward part and the sum's lightness over
+0.30, with no mask of place: it may reach the cheek. Not yet read
+in full.
+
+F244, not blind to the above. The crown's soft cap reaches part of
+the cheek box (px whose normal turns up) and bites harder on the
+lighter repaint: it is the cheek's missing share, a line of sort
+(c), not light beside the paint. F242 as written will FALL or
+stand only in part (specular is there; it is small).
