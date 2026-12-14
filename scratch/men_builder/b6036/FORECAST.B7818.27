@@ -1,0 +1,12 @@
+FORECAST.B7818.27 (men_builder, 11:56 AM MT, Dec 14): for B7818 (4)(vii), second of three: VINCE'S LEAN BACK AFTER HIS RAISE; pushed before the reads by file. No start is granted: the name stays NOT READ as a picture. NOT TYPED.
+C103 (a correction; the pushed file is not rewritten): in PAPER.B7818.26 "a ride lasts about 24 to 30 counts in the middle case" came from the middles' difference. SUM by stack, let go less touch (least / middle / most): Donnie 24 / 24 / 28; Vince 20 / 28 / 52; Sal 11 / 28 / 48. Its "4-tick steps" is by src/scenes/table/cards.ts 814 for Sal; the step's length in src/scenes/men/reach.ts is NOT READ.
+READS, at most 260 lines, cut at 230 letters:
+- rg -n in src/scenes/sal/puppet/respond.ts, actions.ts, system.ts and in src/scenes/vince (ts and md, no json) for: "lean back", leanBack, after: , then: , "raise"; 60 lines at most.
+- the bodies around what those find: the action's entry in actions.ts ("lean back": kind, seconds, variants, keys), the lines of respond.ts that answer a man's own raise, and Vince's played list row for the lean back; 120 lines at most.
+- rg -n "lean back" in tests (names and lines), 20 at most.
+- a SUM on my own prints: the lines that name "lean back".
+FORECAST
+- L1. "lean back" is an action of the shared puppet (actions.ts) of kind business or reaction, with variants; Sal's variant 1 lays his cards flat (src/scenes/table/cards.ts 822, seen).
+- L2. After his own raise a man answers with a response picked by chance from a short list, and "lean back" is one of them for Vince (his character: he raises and sits back); it starts when his raise's action ends, not on the count of the move.
+- L3. By file nothing ties the lean back to where his raised stacks are: it may begin while the stacks still ride or go (a raise's landing is 51 to 111 counts after its first tick in my print). Whether his hand has let go by then is a sum of the action's seconds against the let go: I forecast the raise's action ends after its let go, so the hand is free; UNKNOWN until read.
+- L4. If no line makes Vince lean back after a raise (it is another man's, or only a mood's), L2 FALLS and I say what does start it.
