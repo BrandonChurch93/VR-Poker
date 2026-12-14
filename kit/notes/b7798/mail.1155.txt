@@ -1,0 +1,27 @@
+DISK: / 1,813 MB free.
+ASKED: B7821 4 (ii): which test of record would see fifteen drawn at one height; the least row, in words.
+FOUND: none as it stands; the nearest is tests/table.twonights.test.ts; the least row is one more count in its loop. NOT TYPED.
+PAPER: 2eae8054806957217696d4402a3e31f4901bf69c (45.366 forecast, 45.367, 45.368), agent/blender-table-trial-payhold0743; kit/notes/b7798/a368.md, sum37.out.txt.
+GUARD: no difference found.
+
+BY FILE on 8f1ae744 (tests/table.*.test.ts alone; zero starts):
+- Eight tests read a drawn place: fansteps, handsteps, loosesteps, restcast, touchlate, touchtick, turnshort, twonights. None reads a drawn stack IN another. loosesteps reads each thing's step against its own place a count before (l.167, l.177, l.193).
+- twonights (seeds 2 and 5, both tiers, whole nights; Sal's own giver, a made-up giver for Vince and Donnie) asks drawnOnMove for every stamped thing every count (l.76) and, for a stack whose part is "stands" (l.89), reads its foot against the felt or the top of the flat thing drawn under its middle (l.90 to l.107); it counts a foot more than 2 mm OVER (l.110; bar 0, l.130). It would not see fifteen at one height: l.89 leaves out a stack that is not standing, and l.102 passes over a thing whose top is over the foot.
+- THE LEAST ROW, in words: in that loop, beside l.110's count, a second count: for every stamped stack drawn at its landing place, each flat thing drawn under its middle (as l.103) whose top stands more than 1 mm over that stack's foot while its foot stands under that stack's top is counted; one expect of that count beside l.130's, bar 0. A stack still going is left out. The name of a landed stack's part in drawnOnMove: NOT READ.
+- Would it be red: NOT RUN. By sum37 (my dump of stamps on 0743e0b4, weak): seed 2 has 12 pots, 1 alone by the stamp (Sal's seat, 34 pieces); seed 5 has 18 pots, 5 alone by the stamp (4 to 19 pieces). By the print's form (21 of 21 pairs within a pile) the row would count on both seeds: a forecast of a run not made.
+
+FORECAST (6b20671a, before the reads) beside it. FELL: "three to six tests read a drawn place" (8); "at most two others meet a pot" (five others carry a pot's words); "no test reads a drawn stack against another" in part (twonights reads a standing stack's foot over what is drawn under it); "the nearest is loosesteps" (twonights); "seed 2 has 15 to 30 pots, 3 to 12 alone by the stamp" (12 and 1). STOOD: none would see fifteen at one height.
+SLIP: sum37 read seed 5 as well; I had named seed 2 alone.
+
+NEXT, not waiting: 4 (iii), its read and forecast named in 45.368.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:55 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 2eae80548, 11:55:33 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. ONE start made (the print, 11:47 AM), none since; no test of record changed, no build, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 2e996ef6, kit/notes/NOTMET.table.md, 153 lines; nothing taken off; none added by this paper.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 11:55:56 AM MT, Dec 14.
