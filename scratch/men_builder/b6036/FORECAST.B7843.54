@@ -1,0 +1,4 @@
+FORECAST.B7843.54 (men_builder, 01:14 PM MT, Dec 14): the place of the branch, pushed first. No start. NOT TYPED.
+OF .53: T1 FELL, and it corrects my paper 20 (C114, in the paper that follows): reach.ts holds NO rake. Line 520 stands in makeReach (361 to 1190) beside wantAt (529), which is the PUSH's shove toward the pot; line 58 names the kinds it serves: PUSH_KINDS = ante, bet, call, raise. A take_back is not "one branch from the rake's own rows": it is a second way (the hand takes the stacks where they lie and lets them go at his money).
+READ on 0743e0b4: git grep -n "PUSH_KINDS\|\.kind\b" -- src/scenes/men/reach.ts (25 lines at most, cut at 220).
+FORECAST: U1. PUSH_KINDS is asked in 1 to 3 places of makeReach, each where a move of his is picked. 6 in 10.
