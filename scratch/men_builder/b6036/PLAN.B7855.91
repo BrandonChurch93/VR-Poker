@@ -1,0 +1,19 @@
+PLAN.B7855.91: the ONE start of B7855 3 (seed 3 alone), pushed before it begins. START 6 of today. B7855 is read (1:42 PM).
+The men's builder. 01:42 PM MT, Dec 14 (TZ=America/Boise date). Small reads now: / 1671 MB free, memory's available 6789 MB, pgrep 0, checkout de06a74e, git status 0 lines.
+OF .90: K9 STOOD in substance: the count calls a push a held payment when a stack on it carries the action's start and its own first tick is more than 1 tick after that start (tests/men.padsin.helpers.ts 438 on f7018a58). On the joined line a payment is pushed on the happening's tick, before his action; only a payment pushed AFTER his paying action has begun reads so, which is 993a2475's way. And 993a2475 is under the lift 6e61bdeb, the corner 8ccf9448, the gate 8e8ca908 and f7018a58.
+THE STOP FLOOR OF START 5, asked in B7855 2: the script ended the run if / read under 1,600 MB or memory under 3,000 MB, and began nothing under 1,640 MB. The lowest read was 1,659 MB: no floor was passed, by 59 MB. What fell was my forecast (at least 1,660), by 1 MB.
+IS SEED 3 THE THIRD NIGHT, BY FILE: yes by tests/men.pacebefore.test.ts 582 on 0743e0b4 (NIGHTS = [2, 1987, 3], read under .81). Read once more, wider, in this same step before the start: git grep -n -E "(NIGHTS|SEEDS)[A-Z_]* = \[" 0743e0b4 -- 'tests/men*.ts' with files named "head" left out (30 lines at most). The start goes on the strength of line 582; the wider read is printed beside it.
+
+WHAT: the same row as pushed in c88741d0, ONE token changed: "for (const seed of [1987, 2, 1])" reads "for (const seed of [3])" (its head comment still names the three seeds: not re-worded). On 9ffd9250 by the same switch in place; the same script with the bound 300 and its prints under /dev/shm/men_builder-b6106/b7855 (pushed here as ROW.B7855.91.run.sh.txt).
+THE COMMAND: timeout -k 5 300 npx vitest run tests/zz_b7849_back.test.ts. Bound 300 s, cut at the bound. No retry. Floors as START 5: ended under 1,600 MB on / or 3,000 MB of memory, read once a second; nothing begins under 1,640 MB, or with pgrep not 0, or status not 0 lines. One process; NOTHING beside it this time but polls of its log.
+AFTER, by the script: ls of the row, rm by its full path /home/user/workspace/VR-Poker/tests/zz_b7849_back.test.ts, ls again, the switch back to de06a74e, git status, the approved pictures' status and 15 OK check, pgrep.
+
+FORECAST
+- Returns to a man: 0. 8 in 10. NEXT STEP, LATER, NEVER: 0, 0, 0.
+- The player's all ins: 0 to 2. 7 in 10. If one: no top up of a man within 72 ticks before it. 8 in 10.
+- Top ups: 1 to 4. 6 in 10.
+- The night's last tick: 90,000 to 110,000 (it was 102,170 on a tree of Dec 9). 6 in 10.
+- Seconds: 20 to 40 by the wall, I say 28. 7 in 10. rc 0, 1 passed.
+- Lowest /: at least 1,655 MB (START 5 dipped 12 MB under its start). Lowest memory: at least 5,500 MB.
+REDS I NAME NOW: (i) a return to a man, once or more: 2 in 10; printed with its tick and his actions, not mended; if LATER, the line acted in a played night for the first time; (ii) cut at 300 s (rc 124): 1 in 50; (iii) a throw or a night not ended by tick 400,000 (rc 1): 1 in 20; (iv) a cut by the gauge: 1 in 50.
+WHAT IT WILL NOT SAY: any test of record's colour; anything drawn; a headset. It calls nothing MET.
