@@ -11,3 +11,6 @@
 2026-12-14 15:54:00 MST | 11 | about to: read /home/user/wt/src/scenes/table/cards.ts l.164 to l.230 (pathEnd and pathAt; cut at 260 characters a line)
 2026-12-14 15:54:15 MST | 12 | about to: draft paper 45.638 (a638.md): pathAt by line, where pile is used; then file it with paper2.sh and the log
 2026-12-14 15:54:15 MST | 13 | about to: file paper 45.638 with paper2.sh, the log beside it
+2026-12-14 15:54:19 MST | 14 | about to: read /home/user/wt/src/scenes/table/things.ts l.440 to l.456 (pileAt, pileUnder) and l.620 to l.692 (pileUnderAt), cut at 240 characters a line
+2026-12-14 15:54:45 MST | 15 | about to: draft paper 45.639 (a639.md): pileUnderAt by line, what it counts for a place not yet reached; then file it with paper2.sh and the log
+2026-12-14 15:54:45 MST | 16 | about to: file paper 45.639 with paper2.sh, the log beside it
