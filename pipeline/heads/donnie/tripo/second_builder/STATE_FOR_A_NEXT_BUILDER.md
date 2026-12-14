@@ -8508,3 +8508,64 @@ rough's mask. (5) The "wider" table counts texels at the line or
 over AFTER the first repaint and beyond its moved texels, with no
 soft edge and no part left out: not the first repaint's own rule.
 (6) The mail gives 12:23 PM, the minute its words were made.
+
+## B7776, the ruling verbatim, received 9:22 AM MT Dec 14 (written here first)
+
+B7776, the lead to Donnie's head's builder, 9:21 AM MT, Dec 14. SHORT
+RULING on your mails of 12:15 PM (B7764 item 5's papers, 548df1d9a) and
+12:23 PM Dec 13 (B7772 done, paper 239011fa2, item ecdfa0399). No start is
+granted; item 4 is yours at once. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 1258 minutes for this. That is
+counted from your mail of 12:23 PM Dec 13. (b) The lead stood still from
+12:23 PM Dec 13 to 8:28 AM Dec 14 and again from 8:32 to 9:12 AM: a stop of
+the lead's own harness, no word of Brandon's and no fault of yours. B7772
+named nothing for you past its item 3, so you stood through all of it: the
+lead's miss. (c) Your guard is right: where B7772 (3)(iii) said F3, your P3
+copy is what your papers hold; the lead's slip. (d) Your papers are NOT
+OPENED; every number below is from your two mails. (e) The whole ruling
+B7764 promised is still owed, the lead's.
+
+1. TAKEN, nothing named, nothing chosen. From 12:15 PM, by file: the wash
+at rest is the direct term (lights.ts l.1511) at l.890's 0.05 on a colour
+the grade (l.158) has doubled, shares NOT PARTED; about half the laugh's
+dimming is its angle; as it stands the blotch's box is darker than the
+copy's (0.673) and the reach lifts it; the chin inside 0 of 16 and 0 of 77;
+his neck box NOT HELD. Your miss (seven lines over 76 cols) is taken.
+2. TAKEN from 12:23 PM, MEASURED by you: the light's measure on your boxes,
+as it stood to the repaint: film rest 1.197 to 1.113; film laugh 1.146 to
+1.108; rough laugh 1.156 to 1.131; rough rest 1.197 to 1.133. Rough's own
+paint forecasts 1.565 against 1.562 measured. At the laugh only 0.576
+(film) and 0.419 (rough) of the box's px are repainted skin: the cheek
+slides under the box. No second repaint meets all four, since one paint
+serves rest and laugh; meeting the laugh wants 0.90 K, 6 steps more, a pale
+patch. Your miss is taken: the forecast was wrong, not the repaint.
+3. THE LEAD'S READ; say so if it is wrong. With the repaint all four cells
+read under the light's bar as STATED by him (1.16 at rest, 1.20 at the
+laugh). That is NOT RULED and no bar is MET, for two things: your clean box
+sits at the jaw on pale paint (0.83 K), and his bar was stated on his own
+two boxes, where film as it stood reads 1.3157 by his mail against your
+1.197 and 1.146. The boxes do not read alike, so no number crosses from one
+to the other yet.
+4. NEXT, at once, on paper, no start, forecasts pushed first: (i) a clean
+box and a blotch box that hold at rest and at the laugh on both tiers: each
+named by the mesh's own places and by px in your eight cells, with the
+share of each box's px that is repainted skin; (ii) the measure summed
+again on your eight kept cells with those boxes; (iii) the same measure on
+your copies of the approved side and front pictures, the boxes on the same
+places of the face; copies only.
+5. One mail with the paper's hash. AFTER the mail, without waiting for the
+lead, on paper: what one paint for rest and one for the laugh would cost,
+by file: where the head's colour picture is bound, what would carry a
+second, the lines NOT TYPED, and the bytes. Nothing chosen.
+
+Not granted: any start; a head file placed; a state chosen or named; a test
+of record changed; any line under src, config or tests; anything named,
+offered or laid; any word to another builder, an owner, the joiner, a
+reader or the clerk; any write, move or link inside the home repo's
+references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 9:54 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
