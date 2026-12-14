@@ -8614,3 +8614,9 @@ l.113 then: IN PART at most, and NOT TAKEN OFF: the trees are not laid and nothi
 LEFT by case 1: a step of up to 19.2 mm + reach + clear in one count; no look aside for a head on that way (letgo.ts l.1876). LEFT by 2a: put off along the line from the middle (l.1511), yaw 0 or a half turn alone. All by file, weak; nothing run.
 SLIP: letgo.ts l.2124 to l.2136 and a grep of "start" in letgo.ts were read beyond the lines named in 45.269 (l.2110 to l.2130 named).
 Nothing named, offered or laid. No bar MET.
+
+## 45.271 (10:20:57 AM MT, Dec 14) the mail of 10:20:22 AM as sent (kit/notes/b7798/mail.1020.txt, 3,972 characters by wc -m with the mark, the clock one more or none); reads named for (xiii), (xiv)
+SLIP: its STATE line 1 says "read after the beat below" where a clock time belongs: the ls-remote was made in the call that pushed 45.270 (10:19:40 AM), no clock read beside it.
+READS NAMED NOW, for (xiii) and (xiv), before any forecast or sum: my paper's kit/notes/b7790/PAGE2.md whole (its (viii), the eight places); my paper's log by grep "drawn through|through pieces|through a piece" (the lines found, the first twenty) and kit/notes/b7782/PAGE.md, PAGE5.md by the same grep; sum16.py and sum11.py by grep "def |through|cross" (the lines found); on 8f1ae744: money.ts l.150 to l.156 and l.330 to l.352; onmove.ts l.25 to l.47; handsteps.ts l.290 to l.315, l.420 to l.460; cards.ts l.350 to l.366; things.ts l.1178 to l.1194. No file of the men, of src/hands, of src/shop or of a head.
+The forecast for (xiii) and (xiv) is pushed after these reads and before any sum.
+Nothing named, offered or laid. No bar MET.

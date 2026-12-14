@@ -1,0 +1,44 @@
+DISK: 1,854 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7798 4 (ix) to (xii), and (d).
+FOUND: (ix) bad9bef0 in the true order: 7, 4, 14, 21 pairs. (x) written out, 2 in, 0 out; reads nothing on 8f1ae744. (xi) NOT TO BE HAD by me: both commits are not on my machine. (xii) 3 in 1 out; 3 in 2 out.
+PAPER: agent/blender-table-trial-payhold0743 a91a8806430d09b86b0bd9812f0c862b5f1a5001, kit/notes/table-payhold.b6759.md entries 45.266 to 45.270; kit/notes/b7798/ sum17.py, sum17.out.txt, hidden.held.diff.txt, lid.two.diff.txt.
+GUARD: three, below at (ix), (xi), (xii).
+
+(d) After the word NEXT my 10:05:26 AM mail held only: "(vi), (vii), (viii) on paper. Nothing named, offered or laid. No bar MET." Nothing asked, nothing guarded.
+
+(ix) BY SUM, WEAK. No start. Forecast first (45.266).
+- the test's fifteen: 7 pairs, 7 levels (beside 7 and 7). Forecast 7: STOOD.
+- the pot of 34, ends as sent: 4 pairs, 27 levels (beside 0 and 5). Forecast 3 to 8: STOOD.
+- the pot of 34, ends turned: 14 pairs, 19 levels (beside 20 and 20). Forecast 15 to 22: FELL by 1.
+- the keys' 45: 21 pairs, 15 levels (beside 26 and 26). Forecast 24 to 28: FELL by 3.
+- weak: which man sends which four of the 34 is my taking (the men in turn); with the men pushing in the other order the four are 10, 4, 14, 26.
+- GUARD and SLIP of mine: the sort and the 3 counts stand at money.ts l.154, l.155 on bad9bef0, 07307998 and 8f1ae744 (MEASURED by grep). My 10:05:26 AM mail said l.156, l.157 and B7798 took it from me.
+
+(x) NOT TYPED: onmove.ts, 2 lines in after l.159, before l.161: a thing with `heldSince` on it is said "stands", hidden.
+- 8f1ae744: the word stands in 0 lines of src/scenes/table (MEASURED): no row moves. STOOD.
+- 796aa9b7, c3d3f898, d8ea58d1: the word is set (MEASURED by git grep: cards.ts l.102, money.ts l.138). There the held payment would not be drawn while the word is on it.
+- NOT MET l.113: IN PART at most; NOT TAKEN OFF. Whether a hand is at the stack on the count the word comes off: UNKNOWN without a start. Rows red: UNKNOWN.
+
+(xi) git cat-file, no lazy fetch: 1679c4e3 and cea4e0a2 "Not a valid object name". No fetch is granted. STOOD.
+- By my side alone: 8f1ae744 changes money.ts in freePotPlace (l.225 to l.253, l.266 to l.274) and toPot (l.286 to l.294).
+- GUARD: the joiner's "123 in, 8 out" is the whole tree: money.ts 44 in, 8 out and tests/table.potpairs.test.ts 79 in (MEASURED, git diff --shortstat 07307998 8f1ae744). Agrees.
+
+(xii) GUARD: my paper names ONE case NOT MENDED in the lid's lines (let go inside the lid). For the second I give two readings. On copies that hold the lid's lines; by file, weak.
+- 1, let go inside the lid: letgo.ts l.2128 (goHomeUnlet), 3 in, 1 out; the five kinds. Left: a step of up to 19.2 mm + reach in one count; no look aside for a head (l.1876).
+- 2a, the body's last 38 mm at each end (NOT MET Added 45.257): things.ts l.1507, l.1508, 3 in, 2 out; the cigar box, and what falls on it. Left: put off along the line from the middle.
+- 2b, to the floor behind the lid: the lid's own line in things.ts, 1 in, 1 out; what falls there.
+
+SLIPS, said on paper: four reads made before a pushed line named them (45.267, 45.268, 45.270).
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read after the beat below).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat a91a8806, 10:19:40 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 260cd4d3, kit/notes/NOTMET.table.md, 124 lines; nothing taken off; last Added 45.257.
+The lid FOUND, NOT MENDED, NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: (xiii), (xiv) on paper, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:20:22 AM MT, Dec 14.
