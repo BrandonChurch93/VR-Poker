@@ -51,6 +51,8 @@ print(json.dumps(out["(vii) by the kept stills"]))
 # ---- (viii) the two lines as fields on A's boxes, carried by rest position
 RA = BcA | CcA; den_ = np.maximum(pA[RA], 1e-6); gfA = (P["F10"][RA] - P["F0"][RA]) / 1.40 / den_; gwA = (P["W"][RA] - pA[RA]) / 0.45 / den_; kd = cKDTree(np.stack([mpA["x"][RA], mpA["y"][RA]], 1))
 FG = [0.0, 0.07, 0.14, 0.30, 0.50, 0.80, 1.10, 1.40]; WG = [0.05, 0.10, 0.20, 0.30, 0.40, 0.50]; AR = np.round(np.arange(0.60, 1.3501, 0.05), 2); AG = np.round(np.arange(0.80, 2.4001, 0.05), 2)
+if "FG" in arg:  # a second, finer run (B7803_1_1): FG=, WG= lists (0.14 and 0.05 among them); AR=, AG= as lo,hi,step
+    FG = [float(t) for t in arg["FG"].split(",")]; WG = [float(t) for t in arg["WG"].split(",")]; lo, hi, stp = (float(t) for t in arg["AR"].split(",")); AR = np.round(np.arange(lo, hi + 1e-4, stp), 3); lo, hi, stp = (float(t) for t in arg["AG"].split(",")); AG = np.round(np.arange(lo, hi + 1e-4, stp), 3)
 G = {}; CELLS = {}; out["cells"] = {}
 for name, spec in ((k[5:], c.split("|")) for k, c in arg.items() if k.startswith("CELL.")):
     pa = spec[0]; st = "Rest" if name.endswith("Rest") else "Laugh"; tier = "film" if name.startswith("film") else "rough"
