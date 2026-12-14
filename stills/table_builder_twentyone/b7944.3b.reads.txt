@@ -1,0 +1,23 @@
+B7944 3, SECOND HALF: WHICH PIECES THE THREE "rest"
+ROWS IN THE "air" ARE (entry 68), on each of the
+four seed 2 prints. The table's second builder.
+Written 4:20:42 PM MT, Monday December 14. A look at
+prints in hand: no start; no removal; nothing typed
+in any file of record. Cast by my probes and not by
+the first table.
+THE LOOK, NAMED WHOLE BEFORE IT IS MADE
+ cd /home/user/prints; for f in
+ b7715.potcast.07307998.s2.ticks.txt
+ b7494.p4.potcast.1679c4e3.s2.ticks.txt
+ b7640.potcast.cea4e0a2.s2.ticks.txt
+ b7599.p3.potcast.5a950737.s2.ticks.txt; do echo
+ "== $f"; awk -F'\t' '/^PUSH/{h=$1} $1~/^[0-9]+$/&&
+ $7=="rest"&&$11=="air"{print h" | "$1" "$2" nth
+ "$3" step "$6" alone "$9" heldBy "$12}' $f | head
+ -6 | cut -c1-150; done
+ FORECAST
+ c1 the three rows are the same three (pot, tick,
+    piece) on all four prints.
+ c2 they lie in ONE pot, and it is not one of the
+    six drawn leaving on one tick on the top.
+ c3 heldBy is "-" on all of them.

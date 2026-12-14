@@ -57,3 +57,18 @@ TOOL, NAMED FIRST
  b4 on each, the both BEFORE are all both "path".
  b5 on each, some of the both AFTER are not both
     "rest" (as on the top, entry 65).
+
+THE TOOL'S ONE RUN MADE 4:20:19 PM MT (exit 0);
+written 4:20:42 PM MT.
+FALLEN, written before anything further:
+ b3 FELL on both: with a piece UNDER WAY, both
+    "path" is 2,161 of OLD's 2,447 and 2,236 of N's
+    2,522 (one of each 286 on both; both "rest" 0).
+    The share is by the division named below.
+ STOOD: b1 (1,418; 423; 2,447); b2 (1,418); b4
+    (1,418 of 1,418 on each); b5 (of the 423 both
+    AFTER on each: 349 both "rest", 58 one of each,
+    16 both "path").
+ONE DIVISION, NAMED FIRST
+ d1 python3 -c "print(' '.join('%.1f'%(100*a/b) for
+    a,b in ((2161,2447),(2236,2522),(61001,61159))))"
