@@ -1,0 +1,21 @@
+PLAN.B7849.83: the ONE start of B7849 3, pushed before it begins. START 5 of today.
+The men's builder. 01:37 PM MT, Dec 14 (TZ=America/Boise date). Small reads now: / 1,671 MB free, memory's available 6,785 MB, pgrep 0, checkout de06a74e, git status 0 lines.
+OF .82: J7 STOOD: a night is stepped by night.engine.step(1) until world.game.over; world.game.happenings holds the stepped tick's happenings (my kept row out/work/men/b6036/b6584/zz_p.ts 31 to 42; tests/men.pacebefore.test.ts 585 to 596).
+MISSES, MINE: (1) I ran "node --check" on the shell script by habit (it is no script of node; its print was thrown away) and then bash -n, which read ok. Neither is a start. (2) The form of the row took four forecast lines (.79 to .82), not one.
+
+WHAT: on 9ffd925084da7958bb1070e466203a3bcf75a156, by a switch in place (git checkout scratch/men_builder-b7839-kept; the head is checked to be 9ffd9250 or nothing runs), ONE throwaway row tests/zz_b7849_back.test.ts, three whole nights, seeds 1987, 2 and 1 (night.first, capture, autoplay), the men's system as it is. Its source and the script are pushed with this plan (ROW.B7849.83.*.txt).
+WHAT IT COUNTS: each stacks_returned (to a man; to You apart); for each, what he was at on that tick, the ticks since his last top up, the tick his "take stacks back" began, and NEXT STEP (within 4 ticks, nothing begun between) or LATER or NEVER; each all in of the player with the ticks since each man's last top up; and a night's sum. It holds one thing only: each night ends.
+THE COMMAND: timeout -k 5 884 npx vitest run tests/zz_b7849_back.test.ts, print to /dev/shm/men_builder-b6106/b7849/back.raw.txt. Bound 884 s, cut at the bound. No retry.
+FLOORS, read once a second by the script's own loop (df, awk on /proc/meminfo): ended if / reads under 1,600 MB or memory under 3,000 MB. Nothing begins unless / and memory are at least 1,640 MB, pgrep reads 0 and git status 0 lines. One process.
+AFTER, by the same script: ls of the row, then rm /home/user/workspace/VR-Poker/tests/zz_b7849_back.test.ts by its full path, the switch back to scratch/men_builder-b7162-top (de06a74e, not moved), git status, the approved pictures' status and the 15 OK check, pgrep.
+BESIDE THE RUN, small, named now: polls of the script's log; and reads by file on 0743e0b4 for B7849 10, 7, 4 and 5 (git show, git grep by hash; git's own push of my papers through a side index), each under its own forecast line pushed first. No test, no tsc, no node, no browser, no fetch into the clone beside it. If you would rather nothing ran beside it, I take that as a miss and stop the reads at your word.
+
+FORECAST
+- Stacks come back to a man 0 to 6 times in the three nights; of them NEXT STEP all, LATER 0, NEVER 0 (the line acts 0 times). 7 in 10. (PAPER.B7843.49's, unchanged.)
+- The player is all in 0 to 8 times in the three nights. 5 in 10. The least ticks from a man's top up to an all in after it: over 72. 7 in 10.
+- Top ups: 6 in the three nights (my print of Dec 12). 6 in 10; the tree is another one.
+- Time: 150 to 450 s by the wall, I say 300 (the Dec 12 heavy row: 441.63 s; the count: 273.56 s). 6 in 10. rc 0, 3 passed.
+- Lowest /: at least 1,660 MB. Lowest memory: at least 4,000 MB. Cost on /: 0 to 8 MB, given back or not NOT KNOWN.
+REDS I NAME NOW: (i) LATER or NEVER once or more: 3 in 10; it is printed with the tick and his actions, not mended; (ii) cut at 884 s (rc 124): 1 in 20; (iii) a night that does not end by tick 400,000 or a throw on this tree (rc 1): 1 in 20; (iv) a cut by the gauge: 1 in 50.
+WHAT IT WILL NOT SAY: the colour of any test of record; anything drawn; whether the line is wanted; a headset. A count on scratch calls nothing MET.
+AFTER IT: one mail at once with plain numbers.

@@ -1,0 +1,79 @@
+// THROWAWAY (the lead's B7849 3, Dec 14, 2026; the men's builder). Not a test of record; removed at once after its
+// one run. On 9ffd9250 (src/scenes/sal/puppet/system.ts 749 as typed on scratch). Three whole nights, seeds 1987, 2
+// and 1, the men's system as it is. It COUNTS each `stacks_returned` to a man and reads whether his "take stacks
+// back" began on the next puppet step (the line did not act) or later (something he was owed went first). It holds
+// nothing but that each night ends; it reads no test of record's colour and calls nothing MET.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+type E = { kind: string; tick?: number; seat?: string; man?: string; stacks?: number; move?: string; by?: string; amountStacks?: number };
+interface Begun { action: string; at: number; seen: number }
+interface Back { tick: number; seen: number; seat: Man; stacks: number; doing: string; doingSince: number; sinceTopUp: number | null }
+
+describe("B7849 3, a throwaway count: the stacks that come back to a man, and when his taking them back begins", () => {
+  for (const seed of [1987, 2, 1]) {
+    it(`seed ${seed}, the whole night`, () => {
+      const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      const startTick = world.tick;
+      const was = MEN.map((m) => ({ m, action: world.men[m].action as string, since: world.men[m].actionSince as number }));
+      const begun: Record<Man, Begun[]> = { Sal: [], Vince: [], Donnie: [] };
+      const backs: Back[] = [];
+      const lastTopUp: Partial<Record<Man, number>> = {};
+      const kinds: Record<string, number> = {};
+      const toYou: number[] = [];
+      let allIns = 0;
+      let leastAfterTopUp: { ticks: number; man: Man; at: number } | null = null;
+      while (!world.game.over && world.tick < 400_000) {
+        night.engine.step(1);
+        const seen = world.tick;
+        for (const e of world.game.happenings as unknown as E[]) {
+          const tick = typeof e.tick === "number" ? e.tick : seen;
+          if (e.kind === "man_tops_up" || e.kind === "player_all_in" || e.kind === "stacks_returned") kinds[e.kind] = (kinds[e.kind] ?? 0) + 1;
+          if (e.kind === "man_tops_up" && e.man) lastTopUp[e.man as Man] = tick;
+          if (e.kind === "player_all_in") {
+            allIns++;
+            for (const m of MEN) {
+              const t = lastTopUp[m];
+              if (t !== undefined && (leastAfterTopUp === null || tick - t < leastAfterTopUp.ticks)) leastAfterTopUp = { ticks: tick - t, man: m, at: tick };
+            }
+            console.log(`B7849B seed ${seed} ALL IN tick ${tick} (seen ${seen}) by ${String(e.by)}, amount ${String(e.amountStacks)} stacks; ticks since each man's last top up: ${MEN.map((m) => `${m} ${lastTopUp[m] === undefined ? "none" : tick - lastTopUp[m]!}`).join(", ")}`);
+          }
+          if (e.kind === "stacks_returned") {
+            if (e.seat === "You") { toYou.push(tick); continue; }
+            const seat = e.seat as Man;
+            const s = world.men[seat];
+            const t = lastTopUp[seat];
+            backs.push({ tick, seen, seat, stacks: e.stacks ?? -1, doing: s.action as string, doingSince: s.actionSince as number, sinceTopUp: t === undefined ? null : tick - t });
+          }
+        }
+        for (const w of was) {
+          const s = world.men[w.m];
+          if (s.action !== w.action || s.actionSince !== w.since) {
+            begun[w.m].push({ action: s.action as string, at: s.actionSince as number, seen });
+            w.action = s.action as string;
+            w.since = s.actionSince as number;
+          }
+        }
+      }
+      let next = 0, later = 0, never = 0;
+      for (const b of backs) {
+        const list = begun[b.seat];
+        const take = list.find((x) => x.action === "take stacks back" && x.at >= b.tick - 4);
+        const around = list.filter((x) => x.at >= b.tick - 80 && x.at <= b.tick + 160).map((x) => `${x.action} at ${x.at}`).join("; ");
+        const gap = take ? take.at - b.tick : null;
+        const between = take ? list.filter((x) => x.at > b.tick && x.at < take.at).map((x) => `${x.action} at ${x.at}`) : [];
+        const word = gap === null ? "NEVER BEGUN" : gap <= 4 && between.length === 0 ? "NEXT STEP" : "LATER";
+        if (word === "NEXT STEP") next++; else if (word === "LATER") later++; else never++;
+        console.log(`B7849B seed ${seed} BACK tick ${b.tick} (seen ${b.seen}) to ${b.seat}, ${b.stacks} stack(s); on that tick he was at "${b.doing}" since ${b.doingSince}; ticks since his last top up: ${b.sinceTopUp === null ? "none tonight" : b.sinceTopUp}; his "take stacks back" begun at ${take ? take.at : "never"} (${gap === null ? "-" : gap} ticks after): ${word}; begun between: ${between.length ? between.join("; ") : "nothing"}; his actions begun from 80 before to 160 after: ${around || "none"}`);
+      }
+      const takes = MEN.map((m) => `${m} ${begun[m].filter((x) => x.action === "take stacks back").length}`).join(", ");
+      const tops = MEN.map((m) => `${m} ${begun[m].filter((x) => x.action === "top up").length}`).join(", ");
+      console.log(`B7849B seed ${seed} SUM: started at tick ${startTick}, the night over ${String(world.game.over)} on tick ${world.tick}; happenings: man_tops_up ${kinds.man_tops_up ?? 0}, player_all_in ${kinds.player_all_in ?? 0} (${allIns}), stacks_returned ${kinds.stacks_returned ?? 0} (to a man ${backs.length}, to You ${toYou.length}); taking back begun on the NEXT STEP ${next}, LATER ${later}, NEVER ${never}; "take stacks back" begun: ${takes}; "top up" begun: ${tops}; the least ticks from a man's top up to an all in of the player after it: ${leastAfterTopUp ? `${leastAfterTopUp.ticks} (${leastAfterTopUp.man}, all in at ${leastAfterTopUp.at})` : "no such pair"}`);
+      expect(world.game.over).toBe(true);
+    }, 420_000);
+  }
+});

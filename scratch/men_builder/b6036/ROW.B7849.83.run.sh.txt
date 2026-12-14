@@ -1,0 +1,40 @@
+#!/bin/bash
+# The one start of B7849 3 (the men's builder). Gates, a switch in place to 9ffd9250, the throwaway row in, the run
+# under a bound with a gauge once a second, the row out by its full path after an ls, the switch back, gates.
+cd /home/user/workspace/VR-Poker || exit 9
+S=/dev/shm/men_builder-b6106/b7849
+ROW=/home/user/workspace/VR-Poker/tests/zz_b7849_back.test.ts
+now() { TZ=America/Boise date '+%I:%M:%S %p'; }
+free() { df -BM --output=avail / | tail -1 | tr -dc 0-9; }
+mem() { awk '/MemAvailable/ {print int($2/1024)}' /proc/meminfo; }
+procs() { pgrep -f -c 'vitest|tsc|chrom|playwright|esbuild' ; }
+approved() { (cd references/approved && sha256sum -c MANIFEST.sha256 2>&1 | grep -c ': OK$'); }
+{
+echo "BEFORE $(now): / $(free) MB, memory $(mem) MB, pgrep $(procs), status $(git status --short | wc -l) lines, approved status $(git status --short references/approved | wc -l) lines, approved OK $(approved), head $(git rev-parse HEAD) $(git rev-parse --abbrev-ref HEAD)"
+[ "$(procs)" = "0" ] || { echo "STOP: a process runs"; exit 3; }
+[ "$(free)" -ge 1640 ] && [ "$(mem)" -ge 1640 ] || { echo "STOP: under the floor to begin"; exit 3; }
+[ "$(git status --short | wc -l)" = "0" ] || { echo "STOP: status not 0 lines"; exit 3; }
+git checkout -q scratch/men_builder-b7839-kept || { echo "STOP: no switch"; exit 3; }
+[ "$(git rev-parse HEAD)" = "9ffd925084da7958bb1070e466203a3bcf75a156" ] || { echo "STOP: head is $(git rev-parse HEAD)"; git checkout -q scratch/men_builder-b7162-top; exit 3; }
+echo "ON $(git rev-parse HEAD) $(now); line 749: $(sed -n '749p' src/scenes/sal/puppet/system.ts | cut -c1-160)"
+cp $S/zz_b7849_back.test.ts "$ROW"
+echo "START $(now)"; T0=$(date +%s)
+timeout -k 5 884 npx vitest run tests/zz_b7849_back.test.ts > $S/back.raw.txt 2>&1 &
+PID=$!
+LOWD=99999; LOWM=99999; CUT=""
+while kill -0 $PID 2>/dev/null; do
+  d=$(free); m=$(mem); echo "$(date +%s) $d $m" >> $S/gauge.txt
+  [ "$d" -lt "$LOWD" ] && LOWD=$d; [ "$m" -lt "$LOWM" ] && LOWM=$m
+  if [ "$d" -lt 1600 ] || [ "$m" -lt 3000 ]; then CUT="cut by the gauge at / $d MB, memory $m MB"; kill -TERM $PID; sleep 2; pkill -f 'vitest run tests/zz_b7849_back' ; break; fi
+  sleep 1
+done
+wait $PID; RC=$?
+T1=$(date +%s)
+echo "HOME $(now): rc $RC, $((T1-T0)) s by the wall, lowest / $LOWD MB, lowest memory $LOWM MB, gauge reads $(wc -l < $S/gauge.txt) ${CUT}"
+ls -la "$ROW"
+rm /home/user/workspace/VR-Poker/tests/zz_b7849_back.test.ts
+ls "$ROW" 2>&1 | head -1
+git checkout -q scratch/men_builder-b7162-top
+echo "AFTER $(now): head $(git rev-parse HEAD) $(git rev-parse --abbrev-ref HEAD), status $(git status --short | wc -l) lines, approved status $(git status --short references/approved | wc -l) lines, approved OK $(approved), pgrep $(procs), / $(free) MB, memory $(mem) MB"
+echo DONE
+} > $S/run.log 2>&1
