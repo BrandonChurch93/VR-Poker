@@ -1,0 +1,38 @@
+DISK: 1,852 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7798 5 (xiii), (xiv).
+FOUND: (xiii) by sum on the world's way alone: 19 pairs of a piece on its way in a piece that lies, 81 of 105 pairs of two pieces both on their way; no one-line change at any of the eight takes a pair off. (xiv) O first.
+PAPER: agent/blender-table-trial-payhold0743 876398aace761863968eab7f990fb159853d80fc, entries 45.271 to 45.276; kit/notes/b7798/PAGE3.md, sum18.py, sum18.out.txt, sum18.first.out.txt.
+GUARD: none new.
+
+(xiii) BY SUM, WEAK. No start, no line typed. Forecast first (45.273).
+- The sum holds the WORLD's way alone (cards.ts startPath, pathAt): the test's fifteen, three men on one count, the highest first, 3 counts apart. That way is DRAWN only where no giver stands. The way with a hand is NOT SUMMED: the hold places are the men's.
+- 8f1ae744's places: 19 pairs (46 piece-counts, all in the slide, none in the flight; deepest 6.0 mm); both on their way 81 of 105 (25 of the 30 of one man's push); at rest 0; 8 levels.
+- bad9bef0 as typed: 12; 88; at rest 7; 6 levels. LOWEST: 12; 58; at rest 2; 5 levels.
+- Forecast 20 to 60: 19: FELL by 1. Forecast 5 to 25 left by the one line: 19 left: STOOD; it takes off no pair. Forecast both on their way 0 to 6: 81: FELL by 75.
+- SLIP: the sum's first print (21 for 19) read a piece's place before what came to lie on that count was laid. Mended; both prints kept; the forecast not re-worded.
+THE EIGHT PLACES, the least change, NOT TYPED:
+- 1 potTo, 2 pushToPot (money.ts l.154, l.155), 3 stepsOnMove, 4 aloneSteps, 5 mvKnown: none. They order and time; none holds a place. 0 lines.
+- 6 placeOnMove (handsteps.ts l.296): it is given no list; 2 lines in 2 files at the least.
+- 7 onMoveOf: 1 line after onmove.ts l.170: the drawn height of a piece that "goes" no lower than the top under its middle. NOT SUMMED (the hand's ways).
+- 8 pathAt's slide: 1 line at cards.ts l.224: the same reading. By sum it leaves 19 of 19: the piece rides at the top under its END already; what it is in lies under its OUTLINE, not its middle.
+- 8 by outline (a new reader, NOT WRITTEN OUT, 6 to 10 lines forecast): 0 of 19 left; all 81 stay; and on landing layAt lays it by its middle, a step down NOT SUMMED.
+- The 81 hang on the 3 counts of place 2 and on fifteen pieces ending in one ring; no reading of levels touches them. A longer gap: NOT SUMMED.
+
+(xiv) BY FILE. Forecast STOOD.
+- The six test lines that say the drawer's rule (no answer from onmove means drawn where the world has it): table.handsteps l.163; table.touchlate l.253, l.381; table.touchtick l.227; scene.sal.handsteps l.147, l.209. MEASURED.
+- D (draw.ts l.1,961) parts from those six: they go on reckoning a waiting stack drawn where the drawer no longer draws it. No row to show it (weak).
+- O (onmove.ts l.164) parts from none of the eleven by word. It moves what table.twonights l.89 and table.touchtick l.108 print. Whether a row holds those prints against kept ones: UNKNOWN without a start.
+- O first: reader, drawer and tests go on saying one thing, and what moves is printed where a row can see it. Neither ends the hold. Neither is offered.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:26 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 876398aa, 10:26:45 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 876398aa, kit/notes/NOTMET.table.md, 125 lines; nothing taken off; one Added, 45.276 (the 19 and the 81, by sum).
+The lid FOUND, NOT MENDED, NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: the next line of NOTMET.table.md a paper can move, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:26:58 AM MT, Dec 14.

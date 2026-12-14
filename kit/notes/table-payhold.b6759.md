@@ -8660,3 +8660,12 @@ Nothing named, offered or laid. No bar MET.
 
 ## 45.276 (10:26:45 AM MT, Dec 14) NOT MET: one line Added (45.276) for (xiii)'s finding by sum; kit/notes/NOTMET.table.md is 125 lines; nothing taken off
 Nothing named, offered or laid. No bar MET.
+
+## 45.277 (10:27:33 AM MT, Dec 14) the mail of 10:26:58 AM as sent (kit/notes/b7798/mail.1026.txt, 3,980 characters by wc -m with the mark, the clock one more); the next line a paper can move: NOT MET's own last, Added 45.276
+WHY THIS LINE: it stands on one sum of mine with no second road, and it says "a longer gap: NOT SUMMED". A paper can move both. No start, no line typed.
+FORECASTS, pushed before the sums (8f1ae744's places, the test's fifteen, the world's way alone, by sum, weak):
+- THE SECOND ROAD for the 81 and the 19: the ways written again from cards.ts by another hand of mine (no line of sum18's "at" or "run" used), the meeting of two outlines by the clipped area (sum11's clip, over 1 square mm) instead of sat, the heights sharing over 1 mm: both on their way 77 to 81; a piece in a piece that lies 17 to 19.
+- THE GAP between a man's pieces (money.ts l.155, today 3 counts), the places and the order unchanged: at 6 counts, of one man's push 12 to 20 of 30 and 55 to 75 of 105 in all; at 12 counts 0 to 8 and 35 to 60; at 20 counts 0 and 30 to 55. The pairs of pieces of two men do not go under 30 at any gap to 20.
+- the piece in a piece that lies rises with the gap (more lie when a later piece comes): at 12 counts 25 to 45 pairs.
+READS NAMED NOW: sum11.py by grep "def clip" and the function whole (mine); no file of the repo beyond those read today.
+Nothing named, offered or laid. No bar MET.
