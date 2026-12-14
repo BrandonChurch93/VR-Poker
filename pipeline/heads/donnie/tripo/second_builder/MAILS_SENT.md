@@ -3348,3 +3348,21 @@ B7911 4: (a); no start of mine goes through it. q/stop laid 3:09 PM; pgrep
 gave nothing.
 Cheek's move: 2 px. Eleven flows tried: none carries the jaw.
 No bar MET. By pgrep nothing runs.
+
+## Mail on B7917 5 (iii) (the paint cannot give the jaw by a whole-px move; the cheek; a question), words committed before sending, 3:20 PM MT Dec 14
+
+(148 words by wc -w)
+
+B7917 5 (iii), 3:19 PM, root 1,895 MB. MISSES: (ii) could not be blind: the
+move was read 3:04 PM, before B7917. My rule (5 in 100; 0.005) holds
+nothing for the cheek. F349, F352 fell. Two drafts over-long.
+JAW, the paint's whole-px move: 22 in 100 film, 23 rough: NOT HELD; no
+figure. A whole-px move cannot give the jaw: the carry gives it the wrong
+shape.
+CHEEK: 0 in 100 as carried and moved 2 px: HELD both ways, yet those 2 px
+move part one 0.018 to 0.026. No laugh figure to the third place.
+NOT ASKED, read under B7911 3 before B7917 reached me (abb2ccfee): the jaw
+laid by a six-number map of its mark: 0.6, 0.3 in 100; rest trial 0.0031.
+QUESTION: is that a move from the paint? Default: no; figures unmailed.
+Meanwhile: the eye.
+No bar MET. By pgrep nothing runs.
