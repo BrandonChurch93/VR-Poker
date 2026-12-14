@@ -1,0 +1,34 @@
+DISK: / 1,793 MB free.
+ASKED: B7829 3 (iii): the gap in the approved table picture, from ONE read-only copy.
+FOUND: T shows NO room between a seat's two stacks, at any seat; it gives no number for a gap. The first lay's pile spots follow T's plan at three seats, not at the player's.
+PAPER: 97f7204b5c96b7a99e74390b89c959ee7c1931f5 (45.394 to 45.396), agent/blender-table-trial-payhold0743; kit/notes/b7798/a396.md, sum45.out.txt.
+GUARD: no new difference.
+
+THE COPY: /tmp/b7832.T.png, 878,916 bytes, mode 444, 2720 by 1530; the approved check before and after the cp: 0 lines, 15 OK. Seen whole once; one cut of the four seats seen once (scratch under /tmp, not pushed).
+
+SEEN: T is a plan from straight above, drawn in code (its own heading says so), with a bar of 50 cm. No perspective, no heights. Each seat's money is TWO stacks and one roll; the second stack is drawn over a part of the first.
+
+MEASURED on the copy (the bar: 285 pixels for 500 mm; two outlines fitted to the stack's colours at each seat):
+- The second stands from the first by one shift at all four seats: 44.3 to 45.0 mm one way, 60.6 to 61.2 mm the other, turned 11.8 to 12.2 degrees.
+- An outline with its line is 132.6 by 62.8 mm by my eye: the stack's box (134 by 63).
+- Common area of the two, by the box at the fitted centres: boss 125 mm2, player 146, the two side seats 1,735 and 1,686 (1, 2, 21 and 20 in 100 of a stack's outline). SECOND ROAD, my eye's corners on the cut: 119, 132, 1,675, 1,650.
+
+BESIDE THE FIRST LAY (my sum26, no scatter, by sum): Sal 77 mm2, You 959, Donnie 1,711, Vince 1,759. At the side seats the lay's two PILES stand as T's two STACKS; at Sal's near; at the player's the lay's piles are in one another by 959 where T's meet by 146. Which side seat is Donnie's in T: NOT READ.
+
+WHAT T DOES NOT SAY: a plan has no height. T draws two single stacks; the lay puts up to nine on each spot. Whether T's second lies ON the first's edge: T does not say. The gap stays NOT RULED; I choose nothing.
+
+FORECAST (b4771d2c, 891a3c9c, before the reads). STOOD: one shift at all four, some 45 and 61 mm; boss and player 1 to 8 in 100; the drawing code is not in the repo (0 names). FELL: "a still from above the player's side" (a plan); "room of 10 to 40 mm, no pile in another" (none); "side seats 25 to 40 in 100" (20 and 21); "T's side seats cut more than the print's Donnie" (inside its span). NOT FORECAST: the lay follows T at three seats and not at the player's.
+SLIP: looking for T's name I printed references/approved/MANIFEST.sha256 by cat (read, not written); the check after: 15 OK.
+
+NEXT, not waiting: 3 (iv), a test row on paper, in words, not typed; forecast first; no start.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 12:32 PM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean; by pgrep nothing running.
+4. Last beat 97f7204b5, 12:32:05 PM, paper branch, by hand; no loop.
+5. No start since the print (11:47 AM); no test of record changed, no build, no fetch, no removal, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 97f7204b, kit/notes/NOTMET.table.md, 159 lines; nothing taken off; Added 45.396 (on l.130: T's plan and the lay's spots).
+The lid, the pot's form, D or O, the gap, the top up's form, who types F1: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 12:32:31 PM MT, Dec 14.
