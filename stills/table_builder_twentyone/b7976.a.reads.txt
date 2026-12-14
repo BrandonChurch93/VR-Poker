@@ -20,3 +20,30 @@ SEARCHES, NAMED BEFORE THEY ARE MADE
     out by a file under src/scenes/table.
  d2 cea4e0a2 has handsteps.ts, cards.ts, things.ts
     and money.ts under src/scenes/table.
+
+c1 AND c2 MADE 4:49:32 PM MT; written 4:49:53 PM MT.
+ d1 NOT TOLD: c1 printed the probe's import lines
+ alone (24, to line 31); no line met "const at" or
+ "at = ". The imports from the table are handsteps
+ (STEPS), cards (pathAt, pathEnd), kinds, things
+ and the table's system; "three" is imported too.
+ d2 STOOD (26 names; among them ahead.ts, cards.ts,
+ draw.ts, handsteps.ts, money.ts, onmove.ts,
+ things.ts).
+SEARCHES AND ONE READ, NAMED BEFORE THEY ARE MADE
+(on cea4e0a2; the files src/scenes/table/handsteps.
+ts, draw.ts, ahead.ts, onmove.ts)
+ c3 for f in handsteps draw ahead onmove; do echo
+    "$f $(git show cea4e0a2:src/scenes/table/$f.ts |
+    wc -l)"; done
+ c4 git grep -n -E '^export (const|function|type|
+    interface) ' cea4e0a2 -- (the four files) | cut
+    -d: -f2,3 | tr '\n' ' '
+ r1 handsteps.ts lines 1 to 70 (git show cea4e0a2:
+    src/scenes/table/handsteps.ts | awk by line,
+    each cut at 230)
+ FORECAST
+ d3 handsteps.ts's head says that a hand carries a
+    pot's pieces: the piece is DRAWN going with the
+    hand's steps while its thing is laid at once.
+ d4 handsteps.ts is over 200 lines.
