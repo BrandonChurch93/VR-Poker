@@ -1,0 +1,3 @@
+fold 5 rows; 1 stamps
+5 idle rows
+[(('Sal', -1), 5)]
