@@ -2542,3 +2542,7 @@ rectangle 21,573 and 6,015 (jpeg 85); a colour per point 37,497 and 20,355,
 but only 31 and 13 points lie in the blotch box.
 The lines NOT TYPED lie in lights.ts.
 Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT, both mails on B7776, by 9:36 AM MT Dec 14, high priority, delivered, no
+attachment: the first (item 4, 149 words by wc -w, words at f7e29c41a)
+at 9:31 AM; the second (item 5, 149 words, words at 6c39d6832) at 9:36 AM.

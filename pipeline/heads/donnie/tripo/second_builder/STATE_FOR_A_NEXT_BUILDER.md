@@ -8582,3 +8582,69 @@ laugh, by file) follows the mail without waiting.
 Paper B7776_5_1 at cb4bf388a; reads named 4c41f8b67; output
 b7776_5_bytes.reads.json. No start, no line typed, nothing chosen.
 A second mail with this paper's hash is next; then I stop.
+
+## End of turn, 9:36 AM MT Dec 14 (B7776 answered, items 4 and 5; I stop until ruled)
+
+By pgrep 0 run. Root free 2007 MB; memory available 4900 MB; /dev/shm
+used 2262 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines,
+diff 0 bytes.
+B7776's papers: ruling verbatim 484bc30ee; item 4's rules, forecasts
+and tool b7776.boxes.py 2170a7360 (before the sum); the copies' marks
+and the tool's one mend fcd121823 (before the copies' sum); B7776_1
+22ff66a79 (output b7776_boxes.reads.json); item 347 5b3ed0d69; first
+mail's words f7e29c41a (149 by wc -w). Item 5: reads named and tool
+b7776_5.bytes.py 4c41f8b67; B7776_5_1 cb4bf388a (output
+b7776_5_bytes.reads.json); item 348 3c142b097, one slip mended at
+dec501838; second mail's words 6c39d6832 (149 by wc -w).
+NO start stands granted. No test was run. Nothing typed; no file
+changed under src, config, tests or the heads of record; no head
+file placed; the scratch heads stay in /dev/shm/s1/b7764, NOT placed.
+Nothing chosen or named. The two copies (deliver/b7412/P3.copy.png,
+deliver/b7255/F3.copy.png) were opened under B7776 4 (iii); nothing
+inside references/approved. Pictures I made of them for my look
+(grids, zooms, boxes drawn) lie under /dev/shm/s1/b7776 alone: not in
+the repo, not attached to any mail.
+THE FINDINGS TO CARRY:
+(a) BOXES BY REST POSITION HOLD when carried by the ride and then a
+dense flow: blotch box rest x 0.050 to 0.090, y -0.056 to -0.038;
+clean box x 0.030 to 0.070, y -0.118 to -0.100; repainted skin by the
+mark 1.000 and 0.000 in all four pairs. The ride alone does not hold.
+(b) No clean place at K lies below the blotch (nearest 0.872 K film,
+0.829 rough): his measure reads high on any clean box there.
+(c) His measure, drawn, as it stood to with the repaint: film rest
+1.2750 to 1.1379; film laugh 1.2028 to 1.0805; rough laugh 1.1873 to
+1.0882; rough rest 1.2754 to 1.1615. His bars NOT RULED.
+(d) The copies carry a blush: side 1.0577, front at rest 1.0915,
+front at the laugh 1.0641 (drawn, without dark px; boxes by my look).
+(e) B7772's case for a second paint was reckoned on a box that did
+not hold: it is weaker than that mail said.
+(f) F3 is a sheet of four front faces; P3 a turnaround (front, side,
+back, at a laugh). The cheek in my stills is his left.
+OWED, by no grant: his boxes on his stills (I hold none); the term
+that parts rest from the laugh on boxes that hold, NOT PARTED; the
+copies' boxes by a fit, not a look; F55, F56, F46, F35, F36 NOT
+JUDGED; the forehead test UNKNOWN; the first-load reading NOT HELD.
+Misses in the papers and not in the mails: the tool was mended after
+my look at the copies, before their sum; on rough the map's skin and
+repainted texels are film's; the copies' clean boxes fall at the
+mouth's corner with the moustache's tip in them (163 and 185 dark px
+left out on the front two, 25 on the side); the side copy is at a
+laugh; one read printed head.json whole; no test that pins a head's
+picture count was FOUND, which does not prove none; three's loader
+NOT READ.
+Misses in no paper until this line: (1) "your read fails on rough
+rest" stands on 1.1615 against 1.16, a gap of 0.0015: I did not
+reckon how far the measure moves when the box moves a px, so it is
+the number alone, not a finding that the cell is over. (2) The first
+mail's gate failed twice (158, then 150 words) and the second's once
+(155) before the words were cut; nothing was written to MAILS_SENT
+on a failed gate. (3) The boxes' tool ran twice by one line (the
+second time with the copies) and the second json overwrote the
+first; I compared the four cells' measures by eye on the print, not
+by a diff. (4) B7776_5_1 gives film's moved texels as 194,545 (over
+the jpeg's step of 2, whole picture); B7764 gave 243,483 by weight:
+two rules, not said there. (5) Item 348 was pushed with "which
+proves none" for "which does not prove none"; mended at dec501838.
+(6) The mails' times are the minutes their words were made. (7) The
+copies' drawn means are in b7776_boxes.reads.json: sums of boxes, no
+px of an approved picture.
