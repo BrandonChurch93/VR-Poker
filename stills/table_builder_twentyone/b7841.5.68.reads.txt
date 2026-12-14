@@ -1,0 +1,30 @@
+MY OWN DEFAULT, ENTRY 68 (set down here; a sum on
+prints in hand, forecast first, said in my next
+mail): ON THE FOUR SEED 2 PRINTS (top, A, OLD, N),
+the rows by my probe's word in field 7 ("path" or
+"rest") and its field 11 (the thing's where), beside
+entry 67's item 2 (a thing past its pathT0 is in
+the "air"). The table's second builder. Written
+4:07:48 PM MT, Monday December 14. No start; no
+removal; nothing typed in any file of record. Cast
+by my probes and not by the first table.
+THE SUM, NAMED WHOLE BEFORE IT IS MADE (all rows of
+all 12 pots of each print; a head line is left out
+by its first field not being a number):
+ cd /home/user/prints; for f in
+ b7715.potcast.07307998.s2.ticks.txt
+ b7494.p4.potcast.1679c4e3.s2.ticks.txt
+ b7640.potcast.cea4e0a2.s2.ticks.txt
+ b7599.p3.potcast.5a950737.s2.ticks.txt; do echo
+ "== $f"; awk -F'\t' '$1~/^[0-9]+$/{c[$7" "$11]++}
+ END{for(k in c)print c[k]"\t"k}' $f | sort
+ -t$'\t' -k1,1nr | head -8 | cut -c1-60; done
+ FORECAST
+ t1 on each print the "rest" rows all have where
+    "table".
+ t2 on each print the "path" rows have where "air"
+    or "table" and nothing else.
+ t3 on the top more "path" rows are "air" than
+    "table".
+ t4 the count of "path" rows with where "table" is
+    the same on all four prints.
