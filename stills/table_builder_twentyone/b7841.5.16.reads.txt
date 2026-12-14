@@ -33,3 +33,11 @@ b7841g.py > /home/user/prints/b7841g.raw.txt; one run.
 BESIDE EVERY NUMBER: my probe gives a piece no further
 row after 8 still counts (the top's print by the later
 rule, OLD's and N's by the earlier).
+
+THE TOOL RUN 2:18:36 PM MT: exit 0, 15 lines (raw
+ b7841g.raw.txt beside this). Written 2:18:57 PM MT.
+FALLEN, written before anything further:
+ s4 FELL: on the top the middle of the ticks between is
+    2 (least 1, most 7), not 10 or more.
+ STOOD: s1 (316, 75, 0), s2 (244 at one height, 68 with
+ the higher above), s3 (75 of 75), s5.

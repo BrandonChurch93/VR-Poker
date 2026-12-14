@@ -1,0 +1,81 @@
+MY OWN LIST, ENTRY 16: THE PAIRS OF d0ee277b (IN ONE
+PILE, THE LOWER AT ITS END AFTER THE HIGHER BY THE
+DRAWN): THE TICKS BETWEEN, AND HOW THE HIGHER IS DRAWN
+ON THE LOWER'S END TICK. The table's second builder.
+Written 2:18:57 PM MT, Monday December 14. On paper, by
+sum on my kept prints (the top 07307998 of B7715; OLD
+cea4e0a2 of B7640; N 5a950737 of B7599), seed 2, one
+night, all 12 pots. No start; nothing typed in the
+game's files. Tool and forecasts named in a pushed
+line first (b7841.5.16.reads.txt beside this,
+b049b2e7). MEASURED: python3 /tmp/b7841g.py >
+b7841g.raw.txt, exit 0, 15 lines (tool b7841g.py.txt,
+raw beside this). Every number NOT CAST by the first
+table. Headset: UNKNOWN. FOUND, NOT MENDED. Nothing
+chosen, offered or laid. OLD and N are MY SCRATCH
+TREES.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts (the top's
+print by the later rule, OLD's and N's by the earlier);
+on OLD and N three moved pieces are left out
+(fade558b).
+
+THE RULE: the pairs of d0ee277b (piles by last rows;
+one piece LOWER by last rows; the lower's end tick by
+the drawn later than the higher's). For each: the ticks
+from the higher's end tick to the lower's; and on the
+lower's end tick the higher's drawn height less the
+lower's (a piece's place after its last row is its last
+row's).
+
+1. THE THREE PRINTS
+                               TOP     OLD       N
+   pairs                       316      75       0
+   ticks between the two end
+   ticks: least | middle |
+    most                     1|2|7   1|2|6       -
+    summed                     768     167       -
+   ON THE LOWER'S END TICK THE
+   HIGHER IS DRAWN
+    at one height with it
+     (under 0.01 mm)           244       0       -
+    6 mm or more above it       68      75       -
+    6 mm or more BELOW it        4       0       -
+   higher pieces with a lower
+    one of their pile at its
+    end later                  104      36       -
+    ticks to the last such:
+     least | middle | most   1|2|7   1|2|6       -
+   The first three "at one height" on the top, all in
+   the pot at 15,661: stack.Sal.14 at its end flat on
+   15,681, then stack.Donnie.10 on 15,684, both drawn
+   at 755.00 mm; stack.Vince.13 on 15,682, then
+   stack.Donnie.10 on 15,684, both at 755.00;
+   stack.Donnie.10 on 15,684, then stack.Donnie.11 on
+   15,685, both at 755.00.
+
+2. WHAT IT SAYS, by sum
+   On the joined top's print, in 244 of the 316 pairs
+   the piece that ends LOWER comes to its end place
+   flat 1 to 7 ticks after the one that ends higher,
+   and on that tick the two are drawn at ONE height in
+   one pile (under 25 mm apart flat); in 68 the higher
+   is already 6 mm or more above; in 4 the one that
+   ends higher is then BELOW. 104 pieces have a piece
+   that ends under them come to its end later.
+   On my scratch OLD all 75 are of the second kind (the
+   higher already above); N has none.
+   The 244 are the same sort of thing as entry 7's 416
+   (365340e2: at one height on the later piece's end
+   tick) counted by another rule; the two counts are
+   not laid against each other pair by pair here.
+
+FORECASTS
+ FELL: s4. STOOD: s1, s2, s3, s5.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. For how many ticks the two stay
+ at one height after that tick (entry 7 gave it for its
+ own 416: 5 ticks or more on each). Whether one is
+ drawn THROUGH the other (the rows hold a middle's
+ place only). Why. What it looks like. Any bar.
