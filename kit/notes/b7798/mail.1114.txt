@@ -1,0 +1,34 @@
+DISK: 1,828 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part: the next NOT MET line a paper can move: 45.305's drawn stack on its step, laid against the cards.
+FOUND: by file the deck is 52 cards on a 0.3 mm step and each gets its own row; by sum, with the drawn card's 1.20 mm, 150 pairs of cards are drawn in one another in a squared deck.
+PAPER: agent/blender-table-trial-payhold0743 df210c7fbc70ffb0c67bd5996c942cdc39a86c95 (45.334; its forecasts in 45.331 at 46b58bac, 45.332 at 9677f0411cc68ede64ad8e3032067bf8d48c883e and 45.333 at 20fb52c34f20f08a20fbc62c6fb7f2150d3b3816, each pushed first).
+GUARD: none found.
+
+READ on 8f1ae744, src/scenes/table (mine), zero starts:
+- kinds.ts l.37: the card's box 63.5 x 0.3 x 89 mm. cards.ts l.32 THICK = 0.3 mm; l.38 to l.41 makeDeck: 52 cards, card n at the felt's top + 0.3 mm x (n + 0.5), card 0 at the bottom; l.75 the same step when the deck is laid again.
+- draw.ts l.1956 to l.1961: every thing of the list gets a row unless it is "away", of no known kind, a bought thing the shop draws, or hidden on a move. No line passes over a card of the deck; rg -i "deck" over draw.ts: 0 hits.
+- 45.316 (10:56:53 AM's mail): the drawn card is 1.20 mm high, 0.6 over and 0.6 under its middle.
+THE SUM (by hand and again by a count; weak): a squared deck of 52 drawn as 52 rows:
+- 150 pairs in one another in height over the whole face: 51 by 0.9 mm, 50 by 0.6, 49 by 0.3.
+- the feet of the two lowest cards 0.45 and 0.15 mm under the felt's top.
+- the drawn top 16.05 mm over the felt; the boxes' 15.6.
+- with 20 dealt and 32 left: 90 pairs by the same sum (the deal's order and the deck's place in Sal's hand NOT READ).
+NOT SEEN: no picture made; whether the eye finds it at a deck's edge is UNKNOWN.
+
+FORECASTS: "the step is the box's height, 0.3 mm or less": STOOD. "every thing not away gets a row; 52 rows": STOOD by the lines read. "150 pairs; feet 0.45 and 0.15 under; top 16.05": STOOD.
+SAID: the 10:58:20 AM mail already held "the drawn card in the three over it"; new here are the deck's step by file, the rows by file and the count.
+SEEN, said: the print of draw.ts l.1925 to l.1944 showed the draw's lines for a glass in a man's hand (they call a man's body's pose); draw.ts is the table's file; no file of the men's was opened.
+
+NEXT, named in 45.334 with its forecast: the step of a card lying on another outside the deck (things.ts pileUnderAt, cards.ts's discards), by file.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:14 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat df210c7fb, 11:14:29 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: df210c7f, kit/notes/NOTMET.table.md, 140 lines; nothing taken off; Added 45.334.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:14:57 AM MT, Dec 14.
