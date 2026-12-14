@@ -1,0 +1,13 @@
+PAPER.B7946.248 (men_builder, 4:32 PM MT, Dec 14). B7946 3 (d), ONCE: THE HOOK'S KEY PATTERN PUT TO THE HOLDS BRANCH as it stood at 9185b4c2. By git on the object store, no checkout, no fetch, references/approved left out by pathspec where the call takes one. No text printed. A check by hand is not the hook having run. NOTHING IS MET.
+MISSES FIRST
+- As FORECAST.B7946.247 says: I did not test that the merge base was not empty; two reads of .246 ran as a diff of the holds head against my working folder, a read .246 did not name (tracked files of the checkout read, references/approved left out, nothing written); one read crawled and I cut it by hand at 4:30 PM (my own cut and loop killed; no file removed). About ten minutes lost.
+- In .247 I named git ls-tree with a pathspec that leaves a folder out; ls-tree does not take one and stopped (fatal, printed). I ran it again narrowed to scratch/men_builder alone, and took the count of files outside my folder from the grep's own list instead.
+- One call not named: git ls-tree --name-only of the holds head's top level (it printed one name, scratch).
+- / read 1,698 MB during the crawl and 1,707 MB after; what took the 9 MB and gave it back: NOT READ.
+FORECASTS: DD1 STOOD. DD2 and DD2' STOOD. DD3 FELL: the largest file is 11,647,213 bytes.
+MEASURED
+- The holds branch is its own line: 788 commits, 0 merges, no common commit with 07307998. Its tree's top level is one name, scratch; every file is under scratch/men_builder/ (2,174 files, 55,534,007 bytes).
+- NET, the tree at 9185b4c2: grep read 2,154 files as text, 200,822 lines; lines that match the key pattern: 0, in 0 files. 20 files grep takes as binary were not put to the pattern (pictures among them); NOT READ by pattern, by name.
+- EVERY COMMIT'S OWN ADDED LINES, as the hook would have seen them: 788 commits, 201,003 added lines; matching: 0.
+- Largest file: scratch/men_builder/b6036/b6295/b6307.vince.sip1-cut-after-34-by-ante1.steps9-20.base-over-trial.png, 11,647,213 bytes; under 50 MB. No other folder of the repo is in the branch, so no code, test, tool, config or page file is in it at their own paths (copies and prints of them under my folder: not counted here).
+- The two commits above 9185b4c2 (FORECAST.B7946.246, .247) were hand-checked before their pushes: pattern 0, 0; 1,468 and 1,627 bytes; references/approved nothing.
