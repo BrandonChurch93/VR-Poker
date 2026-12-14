@@ -1,0 +1,33 @@
+# B7824 3 (iv), eleventh of my order: by sum on my newest print alone, no start. For two anchors (stack.Donnie.18 of
+# the pot at 62,095 on ticks 62,155 to 62,158; stack.Sal.9 of the pot at 52,447 on ticks 52,501 to 52,506): every
+# piece of the pot within 63 mm flat of the anchor's last drawn place (by its own last drawn place): its flat
+# distance, its end tick, and on each tick the WORLD's height and column 7 (carried from its last row if it has none).
+import math
+from collections import defaultdict
+N='/home/user/prints/b7599.p3.potcast.5a950737.s2.ticks.txt'
+E=0.005
+pots={}; order=[]; cur=None
+for l in open(N):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+    if not c[0].isdigit() or cur is None: continue
+    try: w=tuple(float(v) for v in c[3].split(',')); d=tuple(float(v) for v in c[4].split(','))
+    except ValueError: continue
+    if len(d)!=3 or len(w)!=3: continue
+    cur[c[1]][int(c[0])]=(w,d,c[6] or '-')
+def ld(r):
+    ts=sorted(r); fin=r[ts[-1]][1]
+    return ts,next(t for t in ts if abs(r[t][1][0]-fin[0])<E and abs(r[t][1][2]-fin[2])<E)
+for p,anchor,a,b in (('62095','stack.Donnie.18',62155,62158),('52447','stack.Sal.9',52501,52506)):
+    name=next(n for n in order if p in n.replace(',',''))
+    rows=pots[name]; fa=rows[anchor][max(rows[anchor])][1]; out=[]
+    for i in sorted(rows):
+        r=rows[i]; ts,Ld=ld(r); f=r[ts[-1]][1]; dist=math.hypot(f[0]-fa[0],f[2]-fa[2])
+        if dist>=63: continue
+        v=[]
+        for t in range(a,b+1):
+            x=r[t] if t in r else (r[ts[-1]] if t>ts[-1] else None)
+            v.append('-' if x is None else '%.2f %s%s'%(x[0][1],x[2],'' if t in r else '*'))
+        out.append((f[1],'   %s: %.2f mm flat; end tick %d; first row %d; last row %d; last drawn height %.2f; world on ticks %d to %d: %s'%(i,dist,Ld,ts[0],ts[-1],f[1],a,b,' | '.join(v))))
+    print('the pot at %s: pieces within 63 mm flat of %s: %d of %d (by last drawn height; * carried from its last row)'%(p,anchor,len(out),len(rows)))
+    for _,s in sorted(out)[:16]: print(s)

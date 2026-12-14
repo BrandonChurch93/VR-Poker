@@ -401,3 +401,31 @@ FALLEN, written before any further read or run:
     (3.03 mm) and stack.Sal.9 and stack.Sal.13 (4.83 mm)
     STOOD.
  v5, v6 STOOD.
+
+ELEVENTH OF MY ORDER, named 12:46:31 PM MT: THE WHOLE PILE ABOUT
+EACH OF THE TWO MOVES AT REST
+ THE TOOL: /tmp/b7824w.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7824w.py.txt before it is run. It
+ reads my newest print (N) alone and writes nothing but its
+ own print. For stack.Donnie.18 of the pot at 62,095 on
+ ticks 62,155 to 62,158 and stack.Sal.9 of the pot at
+ 52,447 on ticks 52,501 to 52,506: every piece of the pot
+ within 63 mm flat of it by last drawn place (16 a pot at
+ most): flat distance, end tick, first and last row, last
+ drawn height, and the WORLD's height and column 7 on each
+ of those ticks.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824w.py > b7824w.raw.txt
+ FORECAST
+ w1 each pile holds 4 to 9 of the pot's pieces.
+ w2 in the pile of stack.Donnie.18, on tick 62,156 or
+    62,157 at least one piece other than it and
+    stack.Vince.4 changes its world height or goes from
+    path to rest.
+ w3 in the pile of stack.Sal.9, on tick 52,506 a piece
+    other than the three of 19fa9ca8 stands at 845.00 in
+    the world; on tick 52,502 none stands at 851.00.
+ w4 by last drawn height, the pile of stack.Sal.9 holds one
+    height twice (839.00) and no other twice; the pile of
+    stack.Donnie.18 holds none twice.
+ w5 EXIT 0 inside 60 s.
