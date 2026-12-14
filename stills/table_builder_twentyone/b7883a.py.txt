@@ -1,0 +1,41 @@
+# B7883 3: by sum on two prints in hand: the tenth's ticks print of the joined top (B7715) and the eleventh's
+# (B7883), both 07307998, seed 2. The eleventh's rows that are not in the tenth's, by pot and piece: how many, on
+# which ticks, how far the piece's LAST row of the eleventh lies from its last row of the tenth (the thing's place,
+# column 4), how far the drawn (column 5) is from the thing's place on those rows at the most, and columns 7, 11, 12
+# on the eleventh's last row. Print only.
+import math
+from collections import Counter
+P='/home/user/prints/'
+def load(F):
+    pots={}; pot=None; start={}
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append(c)
+    return pots
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+A=load(P+'b7715.potcast.07307998.s2.ticks.txt'); B=load(P+'b7883.potcast.07307998.s2.ticks.txt')
+tot=0; npc=0; K=Counter(); offmax=0; offrows=0; newp=0
+for pot in sorted(B):
+    lines=[]
+    for pid,rows in sorted(B[pot].items()):
+        old=A.get(pot,{}).get(pid)
+        if old is None: newp+=1; continue
+        seen={c[0] for c in old}; ex=[c for c in rows if c[0] not in seen]
+        if not ex: continue
+        npc+=1; tot+=len(ex)
+        w0=v3(old[-1][3]); w1=v3(rows[-1][3]); fl=math.hypot(w1[0]-w0[0],w1[2]-w0[2]); dy=w1[1]-w0[1]
+        offs=[math.dist(v3(c[3]),v3(c[4])) for c in ex if v3(c[4])]; m=max(offs) if offs else -1; offmax=max(offmax,m); offrows+=sum(1 for o in offs if o>1)
+        gaps=1+sum(1 for a,b in zip(ex,ex[1:]) if int(b[0])-int(a[0])>1)
+        k='down 6 mm in place' if fl<1 and abs(dy+6)<1 else 'down 12 mm in place' if fl<1 and abs(dy+12)<1 else 'up in place' if fl<1 and dy>1 else 'back where it was (under 1 mm)' if fl<1 and abs(dy)<1 else 'over 100 mm away' if math.dist(w0,w1)>100 else 'another move'
+        K[k]+=1
+        lines.append('   %s: tenth\'s last row %s; %d rows more in %d runs, ticks %s to %s (%d to %d after the pot); ends %.2f mm flat, %+.2f mm in height from the tenth\'s last [%s]; drawn off the thing at the most %.2f mm; last row: %s, where %s, heldBy %s'%(pid,old[-1][0],len(ex),gaps,ex[0][0],ex[-1][0],int(ex[0][0])-pot,int(ex[-1][0])-pot,fl,dy,k,m,rows[-1][6],rows[-1][10] if len(rows[-1])>10 else '?',rows[-1][11] if len(rows[-1])>11 else '?'))
+    print('POT at %d: pieces %d, with rows more %d'%(pot,len(B[pot]),len(lines)))
+    for l in lines: print(l)
+print('ALL: pieces with rows more %d; rows more %d; pieces in the eleventh and not in the tenth %d'%(npc,tot,newp))
+print('HOW THEY END against the tenth\'s last row: '+' | '.join('%s: %d'%kv for kv in K.most_common()))
+print('ON THE ROWS MORE: the drawn over 1 mm from the thing\'s place on %d rows; at the most %.2f mm'%(offrows,offmax))

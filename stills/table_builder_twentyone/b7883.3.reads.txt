@@ -151,3 +151,56 @@ ONE SAMPLE: seed 2, one night; the probe has had a
 parse and no type check and has never been started, so
 a red of the probe's own making is possible. Headset:
 UNKNOWN. NOT CAST by the first table. Nothing MET.
+
+=== THE START IS HOME ===  Written 2:28:01 PM MT.
+ The run file (8 lines, pushed beside this): BEFORE
+ 2:23:08 PM MT 7,151 MB on the available column, 7,650
+ MB free on /; TREE 07307998cb2eca1b0b812caa47e09c7a6c1
+ c002a changes 0; EXIT 0; END 2:26:42 PM MT, 213 s by
+ the wall (214 of 300 for the whole); available at the
+ least 6,575 MB, disk at the least 7,622 MB, each read
+ each second; "Duration 211.53s"; 1 test file passed, 1
+ test passed; HOME 7a5b884d on twentyone/local-fan-
+ fourth, changes 0, zz 0, running 0; AFTER 7,149 MB
+ available, 7,648 MB on /. My own read after (F):
+ 7a5b884d, 0, 0, 0; 7,162 and 7,648 MB. The mail went
+ at about 2:27 PM MT.
+ READS B TO E MADE 2:27:09 PM MT:
+ B ticks 16,013 lines, sha256 bc0eaa77a9b593204990eb3ab
+   6cfe039765ee94c94c1d0a79afb197c7bf2c61a; sum 213
+   lines, 76bc13fdadf303b2134b2a71f8726cd97969db9a064fa
+   556e1a214bffd151893; raw 234 lines, 082ae58e1d549fec
+   8473909ccaaf04c5f9914c452b797db8bd9c4d8cc28cbac8; 12
+   PUSH lines; the prints together 3 MB (du -cm).
+ C 11 pots "CAPPED at 3000 ticks", the pot at 69,812
+   "OPEN AT THE NIGHT'S END"; "woke again after 8 still
+   counts" by pot, pieces and times: 8,548: 3, 3 |
+   15,661: 3, 3 | 22,653: 2, 2 | 28,736: 2, 2 | 33,632:
+   3, 3 | 39,446: 3, 4 | 43,848: 2, 2 | 48,545: 3, 4 |
+   52,447: 4, 5 | 57,687: 1, 1 | 62,095: 2, 2 | 69,812:
+   0, 0. By hand: 28 pieces, 31 times.
+ D rows of the tenth not in the eleventh: 0; rows of
+   the eleventh not in the tenth: 1,699.
+ E stack.Donnie.0 of 52,447: 52,502 at 836.99, 52,503
+   at 833.00 (thing and drawn the same), and so to
+   52,511 at the least (my read's cap of 10 lines cut).
+FORECAST OF THE START: NONE FELL. n1 (EXIT 0), n2 (213
+ s), n3 (6,575 MB; 7,622 MB; 3 MB), n4, n5 (0 and
+ 1,699), n6, n7 (28 of 200) STOOD.
+
+A TOOL ON THE TWO PRINTS, /tmp/b7883a.py (pushed beside
+ this as b7883a.py.txt), parsed, not yet run: the
+ eleventh's rows that are not in the tenth's, by pot
+ and piece: how many, on which ticks, how far the
+ eleventh's last row lies from the tenth's (the thing's
+ place), the drawn off the thing at the most on those
+ rows, and columns 7, 11, 12 on the last row. Run as:
+ python3 /tmp/b7883a.py > /home/user/prints/b7883a.raw
+ .txt; one run.
+ FORECAST
+ a1 28 pieces with rows more; 1,699 rows.
+ a2 on at least half of the rows more the drawn is
+    within 1 mm of the thing's place.
+ a3 at least 10 of the 28 end 6 mm lower in place; at
+    least 1 ends over 100 mm from its tenth's last row.
+ a4 exit 0 the first time.
