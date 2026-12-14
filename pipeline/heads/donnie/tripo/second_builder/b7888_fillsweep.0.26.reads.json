@@ -1,0 +1,200 @@
+{
+ "what": "B7888 4: rough, at rest: the bounce read (SR less SRN); the measure's four with the gate's floor = the bounce read, and = the bounce read with the fill carried from film; beside the fit, the felt as read and the drawn",
+ "cheek": {
+  "the BOUNCE (SR less SRN), lightness, the knee undone: median of the box; of its thirds (darkest, middle, lightest by the light with the felt at 0)": [
+   0.1008,
+   0.0953,
+   0.1008,
+   0.1165
+  ],
+  "the light with the felt at 0: the same": [
+   0.1193,
+   0.1129,
+   0.1193,
+   0.2476
+  ],
+  "px where the bounce reads under 0": 0,
+  "over the plain paint laid, lightness in LEVELS": {
+   "the knee and the gate, floor = the BOUNCE READ in rough, px by px": 0.9884,
+   "the knee and the gate, floor = the bounce READ times (1 + the fill CARRIED from film)": 0.9938,
+   "the knee and the gate, floor 0.14 (the FIT, CHECK)": 0.9933,
+   "as DRAWN": 0.9923
+  }
+ },
+ "jaw": {
+  "the BOUNCE (SR less SRN), lightness, the knee undone: median of the box; of its thirds (darkest, middle, lightest by the light with the felt at 0)": [
+   0.1155,
+   0.1097,
+   0.1151,
+   0.1293
+  ],
+  "the light with the felt at 0: the same": [
+   0.2801,
+   0.2387,
+   0.2801,
+   0.3361
+  ],
+  "px where the bounce reads under 0": 0,
+  "over the plain paint laid, lightness in LEVELS": {
+   "the knee and the gate, floor = the BOUNCE READ in rough, px by px": 1.0158,
+   "the knee and the gate, floor = the bounce READ times (1 + the fill CARRIED from film)": 1.0109,
+   "the knee and the gate, floor 0.14 (the FIT, CHECK)": 1.0119,
+   "as DRAWN": 1.0117
+  }
+ },
+ "under": {
+  "the BOUNCE (SR less SRN), lightness, the knee undone: median of the box; of its thirds (darkest, middle, lightest by the light with the felt at 0)": [
+   0.1037,
+   0.0844,
+   0.1048,
+   0.1471
+  ],
+  "the light with the felt at 0: the same": [
+   0.3352,
+   0.2525,
+   0.3357,
+   0.5707
+  ],
+  "px where the bounce reads under 0": 0,
+  "over the plain paint laid, lightness in LEVELS": {
+   "the knee and the gate, floor = the BOUNCE READ in rough, px by px": 1.0002,
+   "the knee and the gate, floor = the bounce READ times (1 + the fill CARRIED from film)": 1.0002,
+   "the knee and the gate, floor 0.14 (the FIT, CHECK)": 1.0002,
+   "as DRAWN": 1.0003
+  }
+ },
+ "px in the box; read: cheek, jaw, under": [
+  [
+   347,
+   346
+  ],
+  [
+   344,
+   344
+  ],
+  [
+   424,
+   424
+  ]
+ ],
+ "the plain paint laid": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1019,
+   1.0216,
+   0.9576,
+   0.9959
+  ],
+  "less as DRAWN": [
+   -0.0117,
+   0.0195,
+   -0.0109,
+   0.0041
+  ],
+  "the largest miss of the four": 0.0195
+ },
+ "the knee alone": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1047,
+   1.0158,
+   0.9629,
+   0.9935
+  ],
+  "less as DRAWN": [
+   -0.0089,
+   0.0137,
+   -0.0056,
+   0.0017
+  ],
+  "the largest miss of the four": 0.0137
+ },
+ "the knee and the gate, floor = the BOUNCE READ in rough, px by px": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1187,
+   0.9941,
+   0.9725,
+   0.9894
+  ],
+  "less as DRAWN": [
+   0.0051,
+   -0.008,
+   0.004,
+   -0.0025
+  ],
+  "the largest miss of the four": 0.008
+ },
+ "the knee and the gate, floor = the bounce READ times (1 + the fill CARRIED from film)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1123,
+   1.0044,
+   0.9678,
+   0.9914
+  ],
+  "less as DRAWN": [
+   -0.0013,
+   0.0023,
+   -0.0007,
+   -0.0005
+  ],
+  "the largest miss of the four": 0.0023
+ },
+ "the knee and the gate, floor 0.14 (the FIT, CHECK)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1132,
+   1.0029,
+   0.9688,
+   0.9909
+  ],
+  "less as DRAWN": [
+   -0.0004,
+   0.0008,
+   0.0003,
+   -0.0009
+  ],
+  "the largest miss of the four": 0.0009
+ },
+ "the knee and the felt's light AS READ": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1142,
+   1.0025,
+   0.9684,
+   0.9908
+  ],
+  "less as DRAWN": [
+   0.0006,
+   0.0004,
+   -0.0001,
+   -0.0011
+  ],
+  "the largest miss of the four": 0.0011
+ },
+ "as DRAWN": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1136,
+   1.0021,
+   0.9685,
+   0.9918
+  ],
+  "less as DRAWN": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.0
+ },
+ "the twin (CHECK)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.2765,
+   0.8172,
+   0.9749,
+   1.0374
+  ],
+  "less as DRAWN": [
+   0.1629,
+   -0.1849,
+   0.0064,
+   0.0455
+  ],
+  "the largest miss of the four": 0.1849
+ }
+}
