@@ -65,3 +65,22 @@ prints/b7841j.raw.txt; python3 /tmp/b7841k.py >
  t4 on the top no pair at rest on rows printed for both.
  t5 on the top the pairs on carried rows alone are 5 or
     fewer (its pieces are closed later).
+
+THE TWO TOOLS RUN 1:41:56 PM MT: exit 0 and 0; 33 and 24
+ lines (raws b7841j.raw.txt, b7841k.raw.txt beside
+ this; I read the top's block of k, 2 lines, 1:42:09
+ PM). Written 1:43:05 PM MT. Nothing fell.
+ t1 STOOD (58 and 205; 51 and 195; 57 and 190).
+ t2 STOOD: on the top 217 from under, 356 from over.
+ t3 STOOD: the top's one pair by last rows is that one
+    (last rows 52,500 and 52,512; 839.00 and 839.00;
+    6.48 mm flat; on tick 52,500, the last printed for
+    both, 839.00 and 845.00).
+ t4 STOOD (0 still such on the last tick for both).
+ t5 STOOD: 0 on carried rows alone on the top.
+B7854 CAME 1:41 PM MT (read 1:43:05 PM MT): its (2) asks (i)
+which counts by last rows that I mailed rest on a piece
+whose last row came before its print's end, (ii) in
+words the least change to the probe. Both are in the
+paper beside this, from the raws above and from lines
+396 to 412 of my tenth kept probe as read for c09d8a6a.

@@ -1,0 +1,33 @@
+TOP 07307998 (B7715)
+   pieces 200, rows 14302 | pieces with a gap in their rows 0 (ticks in gaps 0) | pieces whose last row is before their pot's last tick 186 | pieces whose first row is after their pot's first 0 | last row less end tick: least 8, middle 21, most 115
+   pairs FROM UNDER: 217 (a tick printed for both: 217; every tick printed for both: 217; carried rows alone: 0)
+   pairs FROM OVER:  356 (a tick printed for both: 356; every tick printed for both: 356; carried rows alone: 0)
+   pairs BOTH ON THEIR WAY within 63 mm flat and under 6 mm apart: 1074 (a tick printed for both: 1074; every tick printed for both: 1074; carried rows alone: 0)
+   first drawn at its end UNDER one already at its end (6 mm or more higher), pairs: 97 (a tick printed for both: 97; every tick printed for both: 97; carried rows alone: 0)
+   first drawn at its end with one already at its end under 6 mm from it, pairs: 416 (a tick printed for both: 416; every tick printed for both: 416; carried rows alone: 0)
+   BY LAST ROWS, pairs under 6 mm apart in height: 91; of them under 63 mm flat: 1; of those: last rows on one same tick 0; a tick at or after both end ticks printed for both 1; and still such a pair on the last of those ticks 0
+OLD cea4e0a2
+   pieces 200, rows 14194 | pieces with a gap in their rows 0 (ticks in gaps 0) | pieces whose last row is before their pot's last tick 186 | pieces whose first row is after their pot's first 0 | last row less end tick: least 8, middle 18, most 30
+   pairs FROM UNDER: 58 (a tick printed for both: 57; every tick printed for both: 57; carried rows alone: 1)
+   pairs FROM OVER:  205 (a tick printed for both: 201; every tick printed for both: 198; carried rows alone: 4)
+   pairs BOTH ON THEIR WAY within 63 mm flat and under 6 mm apart: 393 (a tick printed for both: 393; every tick printed for both: 393; carried rows alone: 0)
+   first drawn at its end UNDER one already at its end (6 mm or more higher), pairs: 77 (a tick printed for both: 77; every tick printed for both: 77; carried rows alone: 0)
+   first drawn at its end with one already at its end under 6 mm from it, pairs: 3 (a tick printed for both: 3; every tick printed for both: 3; carried rows alone: 0)
+   BY LAST ROWS, pairs under 6 mm apart in height: 100; of them under 63 mm flat: 1; of those: last rows on one same tick 0; a tick at or after both end ticks printed for both 1; and still such a pair on the last of those ticks 0
+N 5a950737 as printed
+   pieces 200, rows 14253 | pieces with a gap in their rows 0 (ticks in gaps 0) | pieces whose last row is before their pot's last tick 183 | pieces whose first row is after their pot's first 0 | last row less end tick: least 8, middle 17, most 30
+   pairs FROM UNDER: 51 (a tick printed for both: 50; every tick printed for both: 50; carried rows alone: 1)
+   pairs FROM OVER:  195 (a tick printed for both: 191; every tick printed for both: 188; carried rows alone: 4)
+   pairs BOTH ON THEIR WAY within 63 mm flat and under 6 mm apart: 443 (a tick printed for both: 443; every tick printed for both: 443; carried rows alone: 0)
+   first drawn at its end UNDER one already at its end (6 mm or more higher), pairs: 2 (a tick printed for both: 2; every tick printed for both: 2; carried rows alone: 0)
+   first drawn at its end with one already at its end under 6 mm from it, pairs: 3 (a tick printed for both: 3; every tick printed for both: 3; carried rows alone: 0)
+   BY LAST ROWS, pairs under 6 mm apart in height: 100; of them under 63 mm flat: 1; of those: last rows on one same tick 0; a tick at or after both end ticks printed for both 1; and still such a pair on the last of those ticks 0
+rule R laid on N: rows changed 79
+S_N (N with rule R)
+   pieces 200, rows 14253 | pieces with a gap in their rows 0 (ticks in gaps 0) | pieces whose last row is before their pot's last tick 183 | pieces whose first row is after their pot's first 0 | last row less end tick: least 8, middle 17, most 30
+   pairs FROM UNDER: 57 (a tick printed for both: 56; every tick printed for both: 56; carried rows alone: 1)
+   pairs FROM OVER:  190 (a tick printed for both: 186; every tick printed for both: 183; carried rows alone: 4)
+   pairs BOTH ON THEIR WAY within 63 mm flat and under 6 mm apart: 443 (a tick printed for both: 443; every tick printed for both: 443; carried rows alone: 0)
+   first drawn at its end UNDER one already at its end (6 mm or more higher), pairs: 1 (a tick printed for both: 1; every tick printed for both: 1; carried rows alone: 0)
+   first drawn at its end with one already at its end under 6 mm from it, pairs: 0 (a tick printed for both: 0; every tick printed for both: 0; carried rows alone: 0)
+   BY LAST ROWS, pairs under 6 mm apart in height: 100; of them under 63 mm flat: 1; of those: last rows on one same tick 0; a tick at or after both end ticks printed for both 1; and still such a pair on the last of those ticks 0

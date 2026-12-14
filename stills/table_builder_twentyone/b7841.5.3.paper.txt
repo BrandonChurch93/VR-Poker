@@ -1,0 +1,121 @@
+B7841 (5), MY OWN LIST, ENTRY 3: THE COUNTS OF (4)(iii)
+ON THE JOINED TOP'S OWN PRINT; AND B7854 (2). The
+table's second builder. Written 1:43:05 PM MT, Monday
+December 14. No start: my two tools of 8cefb5dc with one
+survey added (the top's print of B7715), their rule
+unchanged; reads, tools and forecast named in pushed
+lines first (b7841.5.3.reads.txt beside this: ba491783,
+3eef02fe, a28a2ab3). Raws b7841j.raw.txt (33 lines),
+b7841k.raw.txt (24). Seed 2, one night. Every number
+NOT CAST by the first table. Headset: UNKNOWN. FOUND,
+NOT MENDED. Nothing chosen, offered or laid.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts; on OLD and N
+a count is a tick with the world at rest and no step of
+the drawn; on the top's print the drawn must besides be
+within 1 mm of the world's place (c09d8a6a, part 4). So
+the top's print and the others differ in TREE and in the
+probe's CLOSING; which part of a difference below is
+which is not told here.
+
+1. THE COUNTS (python3 /tmp/b7841j.py; each count as
+   8cefb5dc defines it: 63 mm flat, rim 0.005 mm, a
+   piece's place by its row or its last row carried)
+                         TOP     OLD     N       S_N
+                       07307998 cea4e0a2 5a950737
+   pieces                200     200     200     200
+   rows                 14,302  14,194  14,253  14,253
+   last row before the
+    pot's last tick      186     186     183     183
+   last row less end
+    tick: least           8       8       8       8
+          middle         21      18      17      17
+          most          115      30      30      30
+   pairs FROM UNDER      217      58      51      57
+    on carried rows alone  0       1       1       1
+   pairs FROM OVER       356     205     195     190
+    on carried rows alone  0       4       4       4
+   both on their way,
+    under 63 mm flat and
+    under 6 mm apart   1,074     393     443     443
+   first drawn at its end
+    UNDER one at its end  97      77       2       1
+   first drawn at its end
+    under 6 mm from one
+    at its end           416       3       3       0
+   BY LAST ROWS: under
+    6 mm apart in height  91     100     100     100
+    of them under 63 mm
+    flat                   1       1       1       1
+    still so on the last
+    tick printed for both  0       0       0       0
+   The columns OLD, N and S_N are those of 8cefb5dc
+   again, unchanged. The top's column is new.
+   The top's one pair by last rows is stack.Donnie.0 and
+   stack.Sal.9 of the pot at 52,447 (python3
+   /tmp/b7841k.py), which the wide print shows to be my
+   probe's closing and not the table's laying (2a1aed4b).
+
+2. B7854 (2)(i): WHICH COUNTS BY LAST ROWS REST ON A
+   PIECE WHOSE LAST ROW CAME BEFORE ITS PRINT'S END
+   By the table above: 186 of 200 pieces on the top and
+   on OLD, 183 of 200 on N, have their last row before
+   their pot's last tick. So EVERY count of mine that
+   takes a piece by its last row may be the probe's
+   closing. Those I have mailed, from 8cefb5dc:
+   a. "1 pair by last rows" (OLD, N, S_N; and now the
+      top): rests on such a piece (Donnie.0, last row
+      52,500, 12 ticks before Sal.9's). On the top it IS
+      the probe's closing, by the wide print. On OLD
+      and N: UNKNOWN by print.
+   b. "5 pairs on carried rows alone" (OLD, N, S_N: 1
+      from under and 4 from over): each stands only on
+      ticks where one piece has no row and is taken
+      where its last row left it. May be the closing.
+      On the top's print: 0 such.
+   c. the 100 pairs by last rows under 6 mm apart in
+      height at any flat distance (91 on the top), if a
+      mail of mine gave it: the same; 99 of them (90)
+      are 63 mm or more apart flat.
+   NOT so, by the same table: the pairs from under (57,
+   50, 56; 217 on the top) and from over (201, 191,
+   186; 356) that stand on a tick printed for BOTH
+   pieces; all pairs both on their way; both "first
+   drawn at its end" counts: each stands on rows of
+   both, 0 on carried rows alone.
+   Earlier papers of mine (B7824, B7830) counted pairs
+   with the same carrying; 8cefb5dc's split of 1 and 4
+   is the measure of what in them rests on carried rows.
+
+3. B7854 (2)(ii): THE LEAST CHANGE TO THE PROBE, IN
+   WORDS. NOTHING TYPED. By lines 396 to 412 of my
+   tenth kept probe (read for c09d8a6a); where a closed
+   piece is passed over I have not read.
+   Today: a piece is CLOSED after 8 still counts (line
+   402), and a pot is finished when no piece of it is
+   going (line 406); a closed piece is read no more.
+   The change: do not close. After 8 still counts mark
+   the piece QUIET instead: write no row for it, but
+   go on reading the world's place and the drawn place
+   of it each tick against those of its last row; when
+   either differs, write a row again (it is no longer
+   quiet, its count begins anew). A pot is then
+   finished only by the cap the probe already has
+   (3,000 ticks after the pot was last seen, line 403)
+   or at the night's end.
+   What it costs: every pot is read to its cap, so the
+   run is longer by the ticks read; the print grows
+   only by rows on which something moved. What it
+   gives: every move of a piece at rest within 3,000
+   ticks, a 6 mm fall among them. A move after the cap
+   stays unseen; the wide print (every piece about one
+   place, between two ticks) is not bound by it.
+
+FORECASTS
+ FELL: n1 in part (the tools hold no line FILES).
+ STOOD: n2, t1, t2, t3, t4, t5.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. Which part of the top's larger
+ counts is the tree's and which the later closing. What
+ any of these pairs looks like. Any bar.
