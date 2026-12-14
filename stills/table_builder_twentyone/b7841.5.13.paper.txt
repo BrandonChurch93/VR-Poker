@@ -1,0 +1,90 @@
+B7841 (5), MY OWN LIST, ENTRY 13: IN ONE PILE, HOW OFTEN
+IS THE LOWER PIECE AT ITS END AFTER A HIGHER ONE, BY THE
+DRAWN AND BY THE THING'S PLACE. The table's second
+builder. Written 2:14:15 PM MT, Monday December 14. On
+paper, by sum on my kept prints (the top 07307998 of
+B7715; OLD cea4e0a2 of B7640; N 5a950737 of B7599), seed
+2, one night, all 12 pots. No start; nothing typed in
+the game's files. Tool and forecasts named in a pushed
+line first (b7841.5.13.reads.txt beside this,
+06d35fcf). MEASURED: python3 /tmp/b7841r.py >
+b7841r.raw.txt, exit 0, 18 lines (tool b7841r.py.txt,
+raw beside this). Every number NOT CAST by the first
+table. Headset: UNKNOWN. FOUND, NOT MENDED. Nothing
+chosen, offered or laid. OLD and N are MY SCRATCH
+TREES.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts (the top's
+print by the later rule, OLD's and N's by the earlier).
+On OLD and N three moved pieces are left out (their
+last rows have the drawn 309 to 379 mm from the thing,
+fade558b); they would be in the piles if their later
+rows were printed.
+
+THE RULE: in each pot the moved pieces are put in piles
+by their last row's drawn flat place (a piece joins the
+first pile whose first piece is under 25 mm from it
+flat). In a pile, for every two pieces with one LOWER
+by last rows (6 mm less the rim or more): is the lower
+at its end place flat AFTER the higher. E, a piece's
+end tick, is the first tick its place is within 0.01
+mm flat of its last row's flat place, read once on the
+drawn (column 5) and once on the thing's place (column
+4).
+
+1. THE THREE PRINTS
+                               TOP     OLD       N
+   piles                        24      24      24
+   moved pieces in them        200     197     197
+   pairs in one pile, one
+    lower by last rows         909     892     892
+   THE LOWER AT ITS END AFTER
+   THE HIGHER
+    by the drawn               316      75       0
+    by the thing's place         0       0       0
+   THE TWO AT THEIR ENDS ON
+   ONE TICK
+    by the drawn                96      30     143
+    by the thing's place         0       0       0
+   by the drawn, by pot
+    15,661                     152       2       0
+    22,653                      22       1       0
+    28,736                      10      10       0
+    39,446                      26       2       0
+    43,848                      17      17       0
+    48,545                      23       1       0
+    52,447                       8       0       0
+    57,687                      43      42       0
+    62,095                      15       0       0
+    8,548 | 33,632 | 69,812      0       0       0
+   Pieces in a pile on the top: 2 (2 piles), 5 (3), 6
+   (2), 7 (6), 8 (2), 9 (2), 11 (3), 13 (2), 16 (1), 18
+   (1). (197 = 200 less the 3 left out, by hand.)
+
+2. WHAT IT SAYS, by sum
+   By the THING's place no pile on any of the three
+   prints has a lower piece at its end after a higher
+   one, nor two on one tick: 0 of 909, 892, 892.
+   By the DRAWN place, on the joined top's print 316 of
+   909 pairs have the lower piece at its end flat AFTER
+   a higher piece of its own pile, and 96 more on one
+   tick; 152 of the 316 lie in the pot at 15,661. On my
+   scratch OLD it is 75 (42 in the pot at 57,687, 17 in
+   43,848, 10 in 28,736: the same three numbers as the
+   top has for those pots but for 1), on N 0 with 143
+   on one tick.
+   Entry 9's rule (dfb46def: 97 | 77 | 2) asked for the
+   higher to be at its end at one moment; this rule
+   reads last rows and counts more on the top.
+
+FORECASTS
+ STOOD: p1, p2, p3, p4. None fell. p1 stood by a wide
+ way (forecast at least 45; it is 316).
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. Whether a lower piece drawn to
+ its end after a higher one is drawn THROUGH it or
+ under it (the rows hold a middle's place only). Why
+ (no read of the game's files was made). Which of N's
+ two commits takes the 75 to 0. What it looks like.
+ Any bar.

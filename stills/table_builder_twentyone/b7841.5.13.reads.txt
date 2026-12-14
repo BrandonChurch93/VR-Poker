@@ -28,3 +28,9 @@ b7841r.py > /home/user/prints/b7841r.raw.txt; one run.
 BESIDE EVERY NUMBER: my probe gives a piece no further
 row after 8 still counts (the top's print by the later
 rule, OLD's and N's by the earlier).
+
+THE TOOL RUN 2:13:46 PM MT: exit 0, 18 lines (raw
+ b7841r.raw.txt beside this). Written 2:14:15 PM MT. No
+ forecast fell: p1 (316), p2 (0 against 316), p3 (75
+ on OLD, 0 on N), p4 STOOD. p1 stood by a wide way: I
+ forecast "at least 45" and it is 316.

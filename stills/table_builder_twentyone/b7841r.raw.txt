@@ -1,0 +1,18 @@
+=== TOP 07307998 (B7715)
+piles 24 (pieces in a pile: 2: 2 | 5: 3 | 6: 2 | 7: 6 | 8: 2 | 9: 2 | 11: 3 | 13: 2 | 16: 1 | 18: 1); moved pieces left out for a last row with the drawn over 1 mm from the thing: 0
+pairs in one pile, one lower by last rows: 909
+  the LOWER at its end flat AFTER the higher: by the drawn 316; by the thing's place 0; by both 0
+  the two at their ends on one tick: by the drawn 96; by the thing's place 0
+  by the drawn, by pot: 8548: 0 | 15661: 152 | 22653: 22 | 28736: 10 | 33632: 0 | 39446: 26 | 43848: 17 | 48545: 23 | 52447: 8 | 57687: 43 | 62095: 15 | 69812: 0
+=== OLD cea4e0a2
+piles 24 (pieces in a pile: 2: 2 | 3: 1 | 5: 2 | 6: 2 | 7: 6 | 8: 2 | 9: 2 | 10: 1 | 11: 2 | 13: 2 | 16: 1 | 18: 1); moved pieces left out for a last row with the drawn over 1 mm from the thing: 3
+pairs in one pile, one lower by last rows: 892
+  the LOWER at its end flat AFTER the higher: by the drawn 75; by the thing's place 0; by both 0
+  the two at their ends on one tick: by the drawn 30; by the thing's place 0
+  by the drawn, by pot: 8548: 0 | 15661: 2 | 22653: 1 | 28736: 10 | 33632: 0 | 39446: 2 | 43848: 17 | 48545: 1 | 52447: 0 | 57687: 42 | 62095: 0 | 69812: 0
+=== N 5a950737
+piles 24 (pieces in a pile: 2: 2 | 3: 1 | 5: 2 | 6: 2 | 7: 6 | 8: 2 | 9: 2 | 10: 1 | 11: 2 | 13: 2 | 16: 1 | 18: 1); moved pieces left out for a last row with the drawn over 1 mm from the thing: 3
+pairs in one pile, one lower by last rows: 892
+  the LOWER at its end flat AFTER the higher: by the drawn 0; by the thing's place 0; by both 0
+  the two at their ends on one tick: by the drawn 143; by the thing's place 0
+  by the drawn, by pot: 8548: 0 | 15661: 0 | 22653: 0 | 28736: 0 | 33632: 0 | 39446: 0 | 43848: 0 | 48545: 0 | 52447: 0 | 57687: 0 | 62095: 0 | 69812: 0
