@@ -1,0 +1,125 @@
+B7807 item 2: the five limits lifted one at a time, by sum
+The table's second builder, written 10:48:30 AM MT, Monday
+December 14. No start. Nothing typed in the game's files.
+Every number below is NOT CAST by the first table.
+Headset: UNKNOWN against every number here.
+
+MY MISSES (2)
+ 1. At 10:41:56 AM MT I ran a grep of my own print for lines
+    beginning "ZZF K 31057" before any line named it. It
+    printed nothing. A search not named first is a miss.
+ 2. At 10:42:08 AM MT I printed my own reads file and my push
+    helper /tmp/stpush.sh before any line named that read.
+
+GUARD
+ B7807 1 says the hand overlaps cards "on the first two counts
+ of both paths". My paper: on card.39's way there is one pair
+ more on the fourth count (by tick 0 3 8 0 1). My paper stands.
+
+WHAT WAS SUMMED (MEASURED, each command whole)
+ python3 /tmp/b7807.py > /home/user/prints/b7807.raw.txt
+   EXIT 0, 89 seconds, 62 lines, sha256
+   f189522b28b5e4b214a9155faed6737885fdb7e819a549a6e8b73f4b36d1a9a6
+ python3 /tmp/b7807b.py > /home/user/prints/b7807b.raw.txt
+   EXIT 0, 39 seconds, 32 lines, sha256
+   85d79fc4f060cff8fa2a75b88a2903cb6ef1cf6e4e1e09a87a18d6e0a42a1785
+ Both read the print of B7787's one start and nothing else.
+ Rules and forecasts were pushed first (7af7c738, 305c95e1).
+ H = hand-and-card pairs (a finger with skin on both faces of a
+ card inside its outline). C = card-and-card pairs. Each is
+ summed over the 12 ticks of a way. Written "card.39's way |
+ card.8's way". A set counts only with the largest step inside
+ 60 mm on both ways.
+
+AS IT STANDS: H 12 | 11, C 27 | 27. Largest step 48.708 |
+ 55.826 mm. Most turn of a card in a tick 26.0 | 26.0 degrees.
+ By finger: index 5, middle 7 | index 2, middle 7, ring 2.
+
+EACH ALONE
+ (a) each card its own height (a bow of its own, 716 sets, 516
+     inside 60 mm): the fewest in all H 9 | 8, C 2 | 2 (upward,
+     lowest slot 40 mm, each slot 14 mm less). Fewest C 2 | 2.
+     Sets that leave 0 pairs: 0.
+ (b) a move along the path. Five alike (-20 to +12 mm, 32 sets,
+     8 inside 60 mm): the fewest H 11 | 10, C 27 | 26. A lead by
+     slot (58 sets, 18 inside 60 mm): the fewest H 9 | 10, C 18
+     | 19 (0.018 a slot, lowest slot first, step 52.2 | 59.8
+     mm). Sets that leave 0 pairs: 0.
+ (c) the hand's pose taken 8 counts earlier to 12 counts later
+     (20 shifts, the palm laid by a rigid fit, off by 0.01 mm):
+     H runs 11 to 13 | 11 to 14; the fewest 11 | 11 at 3 to 6
+     counts later. C is not touched: 27 | 27. No count of
+     shift leaves 0 pairs.
+ (d) the turn is not kept (the turn made between two place
+     shares, 44 sets): 9 sets leave C 0 | 0; each makes the
+     whole turn inside one count and turns a card 178.8
+     degrees in a tick; H is then 15 | 13 at the least. The
+     fewest H of all 44 is 11 | 9 with C 24 | 24 (33.5 degrees
+     in a tick). Sets that leave 0 pairs: 0.
+ (e) the hand's pose changes. A printed pose held on all ticks
+     (20 poses): the fewest H 11 | 11. The four fingers' skin
+     turned about the line from index's to little's first
+     joint: H 0 | 0 at -105 to -180 degrees and at +120 to +180;
+     at -90: 3 | 0; at +105: 2 | 2. C is not touched: 27 | 27.
+     Sets that leave 0 pairs: 0.
+     A bound, not a pose: H is 0 on both ways only with index,
+     middle and ring all left out of the sum.
+
+WHICH ONE ALONE LEAVES 0 PAIRS: NONE.
+
+THE LEAST TWO TOGETHER: (d) with (e).
+ The whole turn made inside one count, with the four fingers
+ turned 105 degrees or more: H 0 | 0 and C 0 | 0. Printed
+ singly: the turn between shares 0.111 and 0.000 with the
+ fingers at -105, -120, -135, -150, -165 and -180 degrees.
+ 2,444 sets leave 0 in the second sum; how many of them hold
+ no part of (a) is UNKNOWN beyond the six printed.
+ The other twos, in my sets:
+  (a) with (b): no set leaves C 0 (1,536 and 2,784 tried).
+  (a) with (d): 408 leave C 0 on both; the fewest H 13 | 9.
+  (b) five alike with (d): 71 leave C 0; fewest H 14 | 11.
+  (b) lead with (d): 26 leave C 0; fewest H 14 | 12.
+  (a) or (b) with (c) or (e): no set of (a) or (b) leaves C 0.
+  (d) with (c), or with a held pose: fewest H 15 | 13.
+  (c) with (e): neither touches the cards; C stays 27 | 27.
+
+WHOSE FILE HOLDS THE POSE (a search of names and line numbers
+ on the joined top 07307998; no line of any file read)
+ git grep -c -i -E '_[123]_L|curl|grip' 07307998 -- src
+   ':!*KEY*'
+ The most lines: src/scenes/sal/built/serve.ts 181;
+ src/hands/grips.ts 115; src/hands/system.ts 106.
+ git log -1 --format='%h %s' 07307998 -- <file> gives for
+ serve.ts 2b803ae4, its subject beginning "Sal:"; for grips.ts
+ 64a8e2d2, "The player's fan, left hand"; for system.ts
+ 57c8ea0c, "hands, ONE CODE commit".
+ My probe takes the hand from Sal's built body. By directory
+ and by that subject the nearest file is serve.ts under
+ src/scenes/sal/built, Sal's scene. Which of its lines holds
+ the pose of the hand with the five: UNKNOWN. The owner's name
+ is the lead's to say; I mail no owner.
+
+LIMITS OF THESE SUMS
+ 1. (d)'s nine sets turn a card 178.8 degrees in one tick,
+    against 26.0 as it stands. No set of (d) with a turn inside
+    30 degrees in a tick leaves C under 27 | 27.
+ 2. (e)'s turn is a rigid turn of four fingers' skin points
+    about one line. No bone is moved and no file's pose is
+    used. Whether Sal's hand can take it is UNKNOWN. The thumb
+    is not moved.
+ 3. (c) and the held poses use only the poses the hand took in
+    the print's 62 ticks.
+ 4. The sets are coarse grids. "None in my sets" is not "none".
+ 5. The sums cover the 12 ticks of each way. With the fingers
+    turned, the ticks before the way are not summed: UNKNOWN.
+ 6. One start, seed 2, flat screen.
+
+ITEM 3's QUESTION: the paper names NO one change that by sum
+ leaves 0 pairs. No start is asked.
+
+Nothing is called MET or NOT MET. Nothing is chosen, named,
+offered or laid. Findings are FOUND, NOT MENDED.
+
+STATE at 10:48:30 AM MT: available column 7176 MB; / 7709 MB;
+ home 7a5b884d; changes 0; zz 0; nothing running;
+ references/approved 0 lines, 15 OK (checked by the push).

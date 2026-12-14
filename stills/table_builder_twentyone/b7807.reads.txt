@@ -130,3 +130,24 @@ one search and one log line of the joined top
     30; then git log -1 --format='%h %s' 07307998 -- <file>
     for the at most three files with the most lines.
  No file under src, config or tests is opened for reading.
+
+ROUND 4 as made: a. run once, EXIT 0, 39 seconds, 32 lines in
+ b7807b.raw.txt (pushed beside this). b. the search and the
+ count made as named; the log line made for serve.ts under
+ src/scenes/sal/built and for grips.ts and system.ts under
+ src/hands.
+ FORECASTS THAT STOOD: 1. on card.39's way (index 5, middle 7);
+  2. no one finger left out leaves H 0; 3. each of the 9 sets
+  of (d) turns a card more than 30 degrees in a tick (178.8);
+  under 240 seconds.
+ FORECASTS THAT FELL, written before anything further:
+  1. on card.8's way middle holds 7, index 2 and ring 2: index
+     does not hold more than ring there.
+  2. "some two do": FELL; three must be left out (index,
+     middle, ring).
+  4. "no turn leaves H 0 on both ways": FELL; the four fingers
+     turned -105 to -180, or +120 to +180, leave H 0 and 0.
+  5. "no three leave 0 pairs": FELL; 2,444 leave 0, and the six
+     printed hold no part of (a): they are two together, (d)
+     with (e).
+ No further sum, search or read is named in this file.

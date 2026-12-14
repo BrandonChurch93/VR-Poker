@@ -1,0 +1,32 @@
+1. AS IT STANDS, hand-and-card pairs by finger and by tick
+   way of card.39: by finger thumb 0, index 5, middle 7, ring 0, little 0; by tick 0 3 8 0 1 0 0 0 0 0 0 0
+   way of card.8: by finger thumb 0, index 2, middle 7, ring 2, little 0; by tick 0 5 6 0 0 0 0 0 0 0 0 0
+2. FINGERS LEFT OUT of the sum (a bound, not a pose): the fewest fingers whose leaving out leaves H 0 on both ways
+   1 left out: 0 sets leave H 0 on both ways
+   2 left out: 0 sets leave H 0 on both ways
+   3 left out: 1 sets leave H 0 on both ways; index+middle+ring
+3. (d) alone, every set that leaves C 0 on both ways, with its H and its most turn in a tick
+   turn between shares 0.111 and 0.000: H 15 | 13; most turn in a tick 178.8 | 178.8 degrees
+   turn between shares 0.222 and 0.111: H 15 | 13; most turn in a tick 178.8 | 178.8 degrees
+   turn between shares 0.333 and 0.222: H 15 | 13; most turn in a tick 178.8 | 178.8 degrees
+   turn between shares 0.444 and 0.333: H 15 | 13; most turn in a tick 178.8 | 178.8 degrees
+   turn between shares 0.556 and 0.444: H 15 | 13; most turn in a tick 178.8 | 178.8 degrees
+   turn between shares 0.667 and 0.556: H 15 | 13; most turn in a tick 178.8 | 178.8 degrees
+   turn between shares 0.778 and 0.667: H 20 | 14; most turn in a tick 178.8 | 178.8 degrees
+   (most turn in a tick inside 30: shares 0.889 and 0.000: H 17 | 13, C 30 | 30, 29.2 | 29.2 degrees)
+   turn between shares 0.889 and 0.778: H 19 | 12; most turn in a tick 178.8 | 178.8 degrees
+   (most turn in a tick inside 30: shares 1.000 and 0.111: H 11 | 10, C 27 | 27, 29.2 | 29.2 degrees)
+   turn between shares 1.000 and 0.889: H 19 | 13; most turn in a tick 178.8 | 178.8 degrees
+4. (e) four fingers turned, -180 to 180 by 15, alone: H on the two ways
+   -180:0|0 -165:0|0 -150:0|0 -135:0|0 -120:0|0 -105:0|0 -90:3|0 -75:11|1 -60:14|2 -45:15|6 -30:16|9 -15:10|7 +15:10|11 +30:14|13 +45:15|13 +60:13|12 +75:11|11 +90:6|5 +105:2|2 +120:0|0 +135:0|0 +150:0|0 +165:0|0 +180:0|0
+5. THREE TOGETHER: (a) coarse with (d) of part 3 with (e) four fingers turned
+   sets of (a) with (d) tried 441, inside 60 mm with C 0 on both ways 324; each with 24 turns of the fingers
+   the fewest H: H 0 | 0; (a) None; (d) shares 0.111 and 0.000; fingers -180 degrees; most turn of a card in a tick 178.8 | 178.8
+   triples that leave 0 pairs on both ways: 2444
+      0 pairs: (a) None; (d) shares 0.111 and 0.000; fingers -180 degrees; most turn of a card in a tick 178.8 | 178.8
+      0 pairs: (a) None; (d) shares 0.111 and 0.000; fingers -165 degrees; most turn of a card in a tick 178.8 | 178.8
+      0 pairs: (a) None; (d) shares 0.111 and 0.000; fingers -150 degrees; most turn of a card in a tick 178.8 | 178.8
+      0 pairs: (a) None; (d) shares 0.111 and 0.000; fingers -135 degrees; most turn of a card in a tick 178.8 | 178.8
+      0 pairs: (a) None; (d) shares 0.111 and 0.000; fingers -120 degrees; most turn of a card in a tick 178.8 | 178.8
+      0 pairs: (a) None; (d) shares 0.111 and 0.000; fingers -105 degrees; most turn of a card in a tick 178.8 | 178.8
+seconds 39
