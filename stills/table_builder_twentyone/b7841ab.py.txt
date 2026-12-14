@@ -1,0 +1,51 @@
+# B7905 3 (entry 27): by sum on the top's tenth print (seed 2), no start. WHERE IN THE NIGHT the longest unbroken
+# stretch of ticks falls on which two pieces of a pot are drawn in one another (tool a's rule: drawn middles under
+# 63 mm apart flat and under 5.995 mm apart in height): the pairs with the most, each with its first and last tick,
+# how many of its ticks have both drawn at their end place flat (tool b's rule), and the drawn and the thing's
+# place of each of the two on the stretch's first, middle and last tick. Print only.
+import math, bisect
+F='/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+pots={}; pot=None
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+    if pot is None or not c[0].isdigit() or len(c)<7: continue
+    w=v3(c[3]); d=v3(c[4])
+    if w is None or d is None: continue
+    pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,w))
+best={}; run={}
+def at(pot,i,t):
+    r=pots[pot][i]; j=bisect.bisect_right([x[0] for x in r],t)-1
+    return r[j] if j>=0 else None
+for pot in sorted(pots):
+    ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]; last=[pots[pot][i][-1][1] for i in ids]
+    a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks)
+    for t in range(a,b+1):
+        pl=[]
+        for k,i in enumerate(ids):
+            j=bisect.bisect_right(ticks[k],t)-1
+            pl.append(pots[pot][i][j][1] if j>=0 else None)
+        for x in range(len(ids)):
+            for y in range(x+1,len(ids)):
+                key=(pot,ids[x],ids[y]); p,q=pl[x],pl[y]
+                inn=p is not None and q is not None and math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005
+                if inn:
+                    ee=math.hypot(p[0]-last[x][0],p[2]-last[x][2])<1 and math.hypot(q[0]-last[y][0],q[2]-last[y][2])<1
+                    r=run.get(key)
+                    if not r: r=run[key]=[t,0,0]
+                    r[1]+=1; r[2]+=ee
+                    if r[1]>best.get(key,(0,))[0]: best[key]=(r[1],r[0],t,r[2])
+                else: run[key]=None
+most=max(v[0] for v in best.values()); top=sorted(k for k,v in best.items() if v[0]==most)
+print('=== TOP 07307998, the tenth (B7715): the longest stretch is %d ticks; pairs with it: %d; pairs with %d or more: %d'%(most,len(top),most-10,sum(1 for v in best.values() if v[0]>=most-10)))
+f=lambda v:'%.2f,%.2f,%.2f'%v
+for key in top[:6]:
+    n,t0,t1,ee=best[key]; pot,i,j=key
+    print('pot %d, %s with %s: ticks %d to %d (%d ticks, %d of them with both drawn at their end place flat)'%(pot,i,j,t0,t1,n,ee))
+    for t in (t0,(t0+t1)//2,t1):
+        A=at(pot,i,t); B=at(pot,j,t)
+        print('   tick %d: %s drawn %s, thing %s | %s drawn %s, thing %s'%(t,i,f(A[1]),f(A[2]),j,f(B[1]),f(B[2])))

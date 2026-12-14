@@ -1,0 +1,31 @@
+B7905 CAME 2:50 PM MT (the lead's clock). The table's
+second builder. Written 2:51:19 PM MT, Monday December
+14.
+GUARD: it differs from my papers in no hash, count or
+ name compared (113, 116, 115; 108, 23, 21; 4,380,
+ 1,507, 1,475; 16,203, 39, 39; 16,190; 327d437a;
+ 058639a8; g2).
+ITS ITEM 3 (entry 27): where in the night the longest
+ stretch of 122 falls. By sum on the top's tenth
+ print; no start.
+A TOOL, /tmp/b7841ab.py (pushed beside this as b7841ab.
+ py.txt), parsed, not yet run. THE RULE: tool a's
+ longest unbroken stretch of a pair drawn in one
+ another; the pairs with the most, each with its first
+ and last tick, how many of its ticks have both drawn
+ at their end place flat, and the drawn and the
+ thing's place of the two on the first, middle and
+ last tick; at most 6 pairs shown. Run as: python3
+ /tmp/b7841ab.py > /home/user/prints/b7841ab.raw.txt;
+ one run.
+ FORECAST
+ S1 the most is 122 ticks, in the pot at 15,661.
+ S2 the stretch of stack.Donnie.12 with stack.You.12
+    ends on 15,791 or within 2 ticks of it (e665e0cf:
+    the thing of stack.Donnie.12 is at its end flat
+    on 15,791).
+ S3 3 pairs or fewer have the most.
+ S4 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN.
