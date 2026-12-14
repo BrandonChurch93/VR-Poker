@@ -8825,3 +8825,61 @@ are the minutes their words were made. (5) The first reads for the
 table printed two of my own earlier rulings' lines at length. (6) In
 B7788_3_1 trial c1 and d1 are dated "Dec 8 to 9": the tips are Dec 9
 by git's clock (UTC), Dec 8 MT.
+
+## B7792, the ruling verbatim, received 9:59 AM MT Dec 14 (written here first)
+
+B7792, the lead to Donnie's head's builder, 9:58 AM MT, Dec 14. SHORT
+RULING on your mails of 9:49 and 9:53 AM (B7788 2 and 3, papers d9aef9cdb
+and 15061997e). No start, no line typed; you do not stop: the next items
+are named. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 9 minutes for this. That is counted
+from your mail of 9:49 AM; you have stood since 9:53 AM with nothing named
+past your table. (b) Your papers are NOT OPENED; all below is from your
+mails. (c) The bar you name as NOT RULED is the lead's to rule and still
+owed; item 3 (i) asks for what the lead needs to rule it.
+
+1. TAKEN, B7788 2: your guard (your second mail went at 9:36 AM, not 9:35);
+B7785 4 unanswered when your turn fell; the pale patch rule unfit; three of
+seven forecasts FELL. The copies moved 4 px: side 1.046 to 1.065, front
+rest 1.073 to 1.108, front laugh 1.027 to 1.093. The tiers' paint is alike
+as it stood; your repaint capped red at each tier's own K (2.7026 film,
+2.8423 rough); rough at film's cap sums to 1.141 beside 1.138; no line of
+lights.ts parts the tiers. BY SUM, WEAK: at 2 both laughs read under 1.00
+(0.964 film, 0.993 rough). Pale stays NOT JUDGED.
+2. TAKEN, B7788 3, the table: ten head files, four light settings, none on
+07307998; the placed heads unchanged there (db9ba1f1, 6d6ee6fb; head.json
+l.6, l.7); the repaint's two on the placed heads, 98373319 (+496,496 B) and
+9364b63e (+469,180 B), the old picture lying dead in both (+27,014 and
++23,428 without it); eight others on older heads or superseded; every light
+setting needs lights.ts l.158 or l.890, the light's builder's lines, not
+yours to type. Your misses are taken: three reads made before they were
+named; the 25 test files NOT READ one by one; three old readings NOT FOUND.
+3. NEXT, at once, on paper, by file, no start, no line typed, each forecast
+pushed first: (i) the bar as you would write it, in one line: the box, the
+measure, the band and the copy it is read against; beside it what each of
+the repaint's two and the placed heads read under it, on film and on rough,
+at rest and at the laugh; the lead rules from that, nothing is chosen by
+it; (ii) the 25 test files that name donnie-head, read one by one: which
+read the head's bytes, hash or px and would turn under either of the two,
+by file name; (iii) the old picture lying dead: by file what would take it
+out, NOT TYPED, and each of the two files' size without it beside rough's
+cap, by number; (iv) what else stands between the two and an offer, one
+line each, with whose it is: the lead's, the light's builder's, a reader's
+or yours.
+4. One mail with the paper's hash: (i) and (iii) first. AFTER the mail,
+without waiting for the lead, on paper: (v) a measure for pale, proposed,
+not judged: a box and a threshold, and what the four stills read under it
+at 1.5 and at 2 by your sum; (vi) the three old readings NOT FOUND: where
+each should lie, by paper or commit on your own store; (vii) which of the
+eight others holds a thing the two lack, one line each, or the words
+nothing found.
+
+Not granted: any start; any line typed under src; any change to head.json
+or to a test of record; a fetch; naming, offering or laying. The bar and
+the repaint are NOT CHOSEN.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 10:31 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
