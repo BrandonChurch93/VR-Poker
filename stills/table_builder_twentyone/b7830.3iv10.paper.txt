@@ -1,0 +1,150 @@
+B7824 (3)(iv) / B7830 (4), THE TENTH OF MY ORDER: THE
+WORLD'S HEIGHT BESIDE THE DRAWN ON SEVEN PIECES
+On paper, by sum on my own kept print, seed 2 alone. No
+start for it; nothing typed in the game's files. The
+table's second builder, written 12:45:55 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET.
+
+MY MISSES (2)
+ 1. Forecasts v1, v2, v3 and v4 FELL, in part or whole
+    (below); written and pushed (ed22bb97) before this
+    paper.
+ 2. c08cb251 part 3 set stack.Vince.6 of 62,095 beside the
+    two that go up on tick 62,157 and left their flat
+    distance UNKNOWN. It is 71.95 and 74.88 mm: outside the
+    63 mm of my pairs. Its coming to rest is not shown to
+    have a part in their move.
+
+GUARD: nothing in B7834 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824v.py > b7824v.raw.txt, EXIT 0, 0 s, 59 lines;
+ rule and forecast pushed first (ec7b31cd). N = 5a950737
+ (B7599's print): column 4 the world's place, column 5 the
+ drawn, column 7 path or rest.
+
+1. THE POT AT 62,095 (world | drawn, mm)
+ stack.Donnie.18 (end tick 62,135)
+  62,134             809.00 | 826.71   path
+  62,135             809.00 | 827.00   path
+  62,136 to 62,137   815.00 | 827.00   path
+  62,138 to 62,140   815.00 | 821.00   path
+  62,141 to 62,149   821.00 | 821.00   path
+  62,150 to 62,156   821.00 | 821.00   rest
+  62,157 to 62,165   827.00 | 827.00   rest
+ stack.Vince.4 (end tick 62,144)
+  62,143             821.00 | 826.63   path
+  62,144 to 62,150   821.00 | 827.00   path
+  62,151 to 62,156   827.00 | 827.00   path
+  62,157             827.00 | 833.00   path
+  62,158             833.00 | 833.00   path
+  62,159 to 62,166   833.00 | 833.00   rest
+ stack.Vince.6 (end tick 62,142)
+  62,141             803.00 | 820.72   path
+  62,142 to 62,144   803.00 | 821.00   path
+  62,145 to 62,146   809.00 | 821.00   path
+  62,147 to 62,153   815.00 | 821.00   path
+  62,154 to 62,155   821.00 | 821.00   path
+  62,156 to 62,163   821.00 | 821.00   rest
+ Apart flat on ticks 62,156 and 62,157: stack.Donnie.18 and
+ stack.Vince.4 3.03 mm; stack.Vince.6 71.95 mm from the
+ first and 74.88 mm from the second.
+
+2. THE POT AT 52,447 (world | drawn, mm)
+ stack.Donnie.0 (end tick 52,478)
+  52,477             809.00 | 826.71   path
+  52,478 to 52,480   809.00 | 827.00   path
+  52,481             809.00 | 839.00   path
+  52,482 to 52,484   827.00 | 839.00   path
+  52,485 to 52,490   833.00 | 839.00   path
+  52,491 to 52,492   839.00 | 839.00   path
+  52,493 to 52,500   839.00 | 839.00   rest
+ stack.Sal.9 (end tick 52,484)
+  52,484             827.00 | 845.00   path
+  52,485 to 52,489   833.00 | 845.00   path
+  52,490 to 52,492   839.00 | 845.00   path
+  52,493 to 52,495   845.00 | 845.00   path
+  52,496 to 52,502   845.00 | 845.00   rest
+  52,503             842.99 | 842.99   rest
+  52,504 to 52,512   839.00 | 839.00   rest
+ stack.Sal.13 (end tick 52,489)
+  52,489             833.00 | 851.00   path
+  52,490 to 52,492   839.00 | 851.00   path
+  52,493 to 52,495   845.00 | 851.00   path
+  52,496 to 52,500   851.00 | 851.00   path
+  52,501             851.00 | 857.00   path
+  52,502 to 52,503   857.00 | 857.00   rest
+  52,504             854.99 | 854.99   rest
+  52,505             850.37 | 850.37   rest
+  52,506 to 52,514   851.00 | 851.00   rest
+ stack.You.14 (end tick 52,490)
+  52,490 to 52,499   827.00 | 833.00   path
+  52,500 to 52,504   833.00 | 833.00   path
+  52,505 to 52,512   833.00 | 833.00   rest
+ Apart flat on ticks 52,502 and 52,506: stack.Donnie.0 and
+ stack.Sal.9 6.48 mm; stack.Donnie.0 and stack.Sal.13 1.90
+ mm; stack.Sal.9 and stack.Sal.13 4.83 mm; stack.You.14
+ 76.95 to 81.05 mm from each of the three.
+ Heights on tick 52,502: 839.00, 845.00, 857.00; on tick
+ 52,506: 839.00, 839.00, 851.00.
+
+3. WHAT IT SAYS, by sum
+ a. THE ANSWER TO 67b7db95's UNKNOWN: the moves at rest are
+    the WORLD's. On every row at rest printed for these
+    seven pieces the drawn height is the world's height,
+    the in-between ticks with it (842.99; 854.99; 850.37).
+ b. On path rows after the end tick the world's place is
+    under the drawn height and climbs to it by steps of 6
+    mm on all seven pieces; the drawn piece stands and
+    waits. On three ticks the drawn height then moves a
+    tick AHEAD of the world on a path row (stack.Donnie.0
+    839.00 on 52,481, the world 827.00 on 52,482;
+    stack.Vince.4 833.00 on 62,157, the world on 62,158;
+    stack.Sal.13 857.00 on 52,501, the world on 52,502).
+ c. In the pot at 52,447 three pieces lie within 6.48 mm of
+    each other flat. After all three are at rest the world
+    lets stack.Sal.9 down from 845.00 to 839.00, the height
+    of stack.Donnie.0, and stack.Sal.13 down from 857.00 to
+    851.00 a tick later, each over two ticks, the second
+    going 0.63 mm under and back. So the pair at one height
+    of 18393b95 comes about at rest in the world, 19 ticks
+    after the later of the two came to its end; before that
+    the two stand 6 mm apart in height.
+ d. In the pot at 62,095 the world lifts stack.Donnie.18
+    at rest from 821.00 to 827.00 in one tick (62,157) and
+    stack.Vince.4, 3.03 mm from it flat, to 833.00 one tick
+    later. Which piece comes under them on that tick: not
+    among the three summed; UNKNOWN.
+ So of the steps rule R leaves on the 4 pieces of b66f7bfc,
+ those at rest lie in the world's own places and no rule on
+ the drawn heights alone takes them without drawing a piece
+ off the world's place at rest.
+
+THE LEAST CHANGE, by sum: none new; for the moves at rest
+ none is to be had on the drawn side alone.
+
+THE FORECAST, LINE BY LINE (ec7b31cd)
+ v1 at rest drawn is the world's on every run: STOOD; on
+    the in-between ticks the world already at the new
+    height: FELL.
+ v2 stack.Donnie.18's world height 821.00 to 827.00 on
+    62,157: STOOD; stack.Sal.9's 845.00 to 839.00 in one
+    step: FELL (over 52,503 and 52,504).
+ v3 on path rows after the end tick the world's height is
+    the last height: FELL (it climbs by 6s from under).
+ v4 within 63 mm flat: STOOD for stack.Donnie.18 and
+    stack.Vince.4 and for stack.Sal.9 and stack.Sal.13;
+    FELL for stack.Vince.6.
+ v5 stack.Donnie.18 and stack.Vince.6 both at 821.00 on
+    62,156: STOOD.
+ v6 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on a print of MY SCRATCH TREE, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:45:55 PM MT: available column 7180 MB; / 7666 MB;
+ the pgrep line 0; the tree 7a5b884d on
+ twentyone/local-fan-fourth, changes 0, zz 0.
