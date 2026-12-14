@@ -1,0 +1,33 @@
+DISK: 1,831 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part: the next NOT MET line a paper can move: l.35 "the payment's money leaves on the game's tick and not with his hand", its other end: who reads the landing.
+FOUND: by file, the drawn landing is read by the draw alone; the "landed" row and the pot's levels stand on the world's count. By sum, weak: a man's five alone land in the drawn over one of his own not yet landed 0 times with the hold not moving.
+PAPER: agent/blender-table-trial-payhold0743 10cd8390f191853775e7d15d4364aae435a4d641 (45.329; its forecasts in 45.327 at 68c2881f and 45.328 at dee01f7c0fad5347c6dd90492bd06e6ee16a9360, each pushed first). Files: kit/notes/b7798/sum30.py, sum30.out.txt.
+GUARD: none found.
+
+READ on 8f1ae744, zero starts, in src/scenes/table, src/core, src/game, src/sound (no file of the men's, Sal's, the hands', the shop's or a head's opened):
+- drawnOnMove is called at draw.ts l.1849 and l.1960 and nowhere else in those four folders.
+- cards.ts l.363 to l.368: at its path's end a thing is laid and a row "landed" with speed 0 is written on that count: the world's rest.
+- money.ts l.228 to l.238: a pot place's level is 1 over the highest lying stack that holds it; the stacks still coming are taken in the order of their world's path end (l.236); l.284 to l.290: the place is chosen by a probe's world path end.
+- moneydrop.ts l.24: the table's money.drop sounds only a "landed" row with a speed over 0; so it does not sound a pushed stack. Its words l.7, l.8 (STATED by the file): the game's own money sounds (money.push, money.rake) are the sound system's. Their count: NOT READ.
+SO: by sum the drawn lands at counts 60 to 65 (one grab, the hold not moving), the world rests at 42; the row and the levels are at 42; nothing but the draw reads 60 to 65.
+
+THE SUM (sum29's parts, first step 0.05; Donnie, Vince, Sal): a stack drawn landed at a level over 1 while one of his own under its middle is not yet drawn landed:
+- one grab, s = 0: 0, 0, 0. s = 0.5: Sal 1 stack, 1 count. s = 1: Sal 1 stack, 2 counts. Two grabs: 0, but Sal 1 at s = 0.5.
+- the drawn order is not the world's: Vince's stack 14 (level 1) rests first in the world (count 31) and is drawn landed last of his five (60); his stack 11 (level 8) rests last (42) and is drawn landed first (52).
+- NOT FORECAST, added after the first print: the test's case itself (three men on one count): 3 to 4 of the 12 stacks over level 1 are drawn landed 1 to 13 counts before the stack under them; at s = 0 all three are Vince's over Donnie's. No night has three men on one count (10:54:58 AM's mail), so this is the test's case alone.
+
+FORECASTS: "drawnOnMove called by draw.ts and 1 to 3 more files": FELL (draw.ts alone). "a reader of the landing takes the world's count": STOOD for the row and the level; OPEN for a sound. Sum: Donnie 0: STOOD; Vince and Sal 1 to 3 each at s = 0: FELL (0, 0); two grabs 0 to 1: STOOD.
+
+NEXT, named in 45.329 with its forecast: money.push and money.rake by file (who sounds a push and on which count) in the sound's, the table's, the game's and the core's folders.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:10 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 10cd8390f, 11:10:11 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 10cd8390, kit/notes/NOTMET.table.md, 138 lines; nothing taken off; Added 45.329.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:10:38 AM MT, Dec 14.
