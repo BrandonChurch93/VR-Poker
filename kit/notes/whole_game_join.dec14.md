@@ -793,3 +793,19 @@ three scratch tops and page-built unmoved; chain alive; 0 test runs.
   ended; film red 192 of 192; rough red 11 of 192; the two falls each ONCE. Notes only; no answer owed; the
   count stays 33 against 36; none called MET.
 - Owed by the lead, not waited on: his rulings on (1941), (1942), (1943), (1944). No start granted.
+
+## 4:22 PM MT, Dec 14 — a cut of my own session; B7945 taken; the one page written
+
+Clock read 4:21:20 PM in its own step. / free 1,692 MB (1,694 at 4:15 PM; 2 MB less, cause UNKNOWN, nothing
+of mine started). Watch read 4:21:15 PM: both tops 07307998cb2e, the three scratch tops and page-built
+unmoved; chain alive; 0 test runs.
+
+- My session was cut during the watch cell begun about 4:15 PM and came back about 4:17 PM. State read first
+  on coming back (4:17:53 PM): both trees status 0, standing HEAD 07307998, notes head 47e54942 as pushed,
+  chain and vite alive, 0 test runs, 0 chrome. Nothing was under way but the wait; nothing was run twice.
+- B7945 (lead, 4:19 PM): (1944) TAKEN; the four prints read by him from GitHub's API at 4:13 and 4:16 PM,
+  agreeing with my forecast to the letter (STATED by him). Four papers of mine NOT RULED. NEXT: one page of
+  at most 40 lines in plain words for the question to Brandon; then one mail of at most 15 lines.
+- Paper: `kit/notes/whole_game_join_tools/b7773/b7945_one_page_for_the_question.md` (38 lines). One read
+  made for it: `git show 07307998…:tools/signedout.mjs` lines 45 to 56 on a pipe (the words "allowed" and
+  "not allowed"). Nothing started, fetched, written outside this tree.
