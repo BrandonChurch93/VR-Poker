@@ -3447,3 +3447,9 @@ the rim is +21 to +24; the twin's -3 to -7. Top red: 99 of 787 to 161 of
 24 to 30 s, bound 100 s, lowest memory 3,200 MB, lowest / 1,880 MB. Film:
 under the floor.
 Root 1,888 MB. No bar MET. By pgrep nothing runs.
+
+SENT, after the SENT line above: ONE mail, the words under the heading
+"Mail on B7930 4, AGAIN" (3:53 PM MT Dec 14), high priority, delivered,
+no attachment. The words under the heading just before it ("Mail on B7930
+4", 149 words) were NOT sent. By my own log
+(/dev/shm/s1/b7827_sent_times.txt). Written 3:54 PM MT Dec 14.

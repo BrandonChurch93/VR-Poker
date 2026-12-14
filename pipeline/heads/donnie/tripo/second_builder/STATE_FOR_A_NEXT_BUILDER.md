@@ -10408,3 +10408,56 @@ found and what is left open. The sheet is b7930/eye.sheet.film.2rows.png
 (film only; four rows were over 400 KB). YES by file on both tiers
 (b7930_faces.reads.json). The cost of one read is written in B7930_4_3_0;
 NOT asked. No start, no make. No bar MET.
+
+## End of turn, 3:54 PM MT Dec 14 (B7930 answered; I stop until ruled)
+
+By pgrep 0 run; the loop (q/run.sh) 0. Root free 1887 MB; memory
+available 4858 MB; /dev/shm used 2305 MB. The join's tree /tmp/w/j3 at
+0743e0b4e, status 0 lines, diff 0 bytes. /dev/shm/q/stop present: 1
+(it STAYS; nothing in /dev/shm/q is removed); files in q/todo: 0.
+NO FETCH was made (the remote is read by git ls-remote). No start
+was made since the rough bounce start of 2:40 PM (SPENT). NO start
+stands granted. No removal is granted. No make was made. Next item
+is 402; next forecast is F390; next mail file
+/dev/shm/s1/b7827_mail26.txt.
+B7930 (3:45 PM) stands verbatim above. Its 2: the cheek's laugh
+figures stay readings on a laid box FOR GOOD; the paint's map is
+CLOSED as a road to same skin; they are not mailed again as same
+skin's. Its 3: the eye's numbers TAKEN as readings by file; NOTHING
+IS MET; no eye has judged. Its 4 (1) to (3) are ANSWERED (mail
+3:53 PM; item 401, 41920e8cb):
+- (1) THE SHEET: b7930/eye.sheet.film.2rows.png (3575a43d5),
+  213,643 bytes, film at rest and film laughing; cells: the twin,
+  scratch M at drawn size; the twin's cheek patch with the
+  cheekbone at four times, M's. Rough is NOT on it (four rows were
+  431,277 bytes). The four-row sheet lies in
+  /dev/shm/s1/b7930_sheet (scratch, not offered). Tool
+  b7930.sheet.py; run script /dev/shm/s1/b7930_sheet.sh.
+- (2) Yes at the same px (the twin 127, M 157 over the mark); on
+  M's own picture the step across the rim is +21 to +24, on the
+  twin's -3 to -7; burnt px left out. Top red 99 of 787 to 161 of
+  974 px.
+- (3) YES by file on both tiers (B7930_4_3_0, a12db0f62; tool
+  b7930.faces.py): no skin, shapes hold POSITION only, the cheek
+  box has 23,630 (film) and 4,223 (rough) texels each under one
+  face. Cost of ONE read, NOT asked: one make (about 4 s, 12 MB in
+  memory; b7809.make.py's texbox with the box painted flat, hard
+  edge) and one rough start at the laugh: wall 24 to 30 s, bound
+  100 s, lowest memory 3,200 to 3,400 MB, lowest / 1,880 MB or
+  over. Film's laugh is under the floor (2,017 MB against 3,000).
+  A px counts as the box's when over half flat (written before any
+  such still). No start without its forecast mailed and the lead's
+  word.
+ASKED OF THE LEAD AND NOT YET RULED: nothing new; the mail of 3:53
+PM waits on a ruling.
+OWED, by no grant: all the 3:44 PM end note lists.
+MISSES since the last end note: item 401's second paragraph has
+them (the sheet holds film only; F382, F383, F385, F389 fell in
+part; "under a px" was wrong; one mail's words committed and NOT
+sent). In no paper until this line: two drafts of the 3:53 PM mail
+ran over 150 words (177, 155) before the gate passed; the mail
+names the sheet by a12db0f62, a later commit that holds it; it was
+first pushed at 3575a43d5.
+Nothing typed in a file of record; no line under src; no head file
+made or placed; nothing inside references/approved opened; no mail
+to another builder. Nothing named, offered or laid. No bar MET.
