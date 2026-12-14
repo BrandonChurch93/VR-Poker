@@ -1,0 +1,172 @@
+THE WIDE PRINT ON 07307998 (B7715): columns: tick | list | id | kind | world mm | where | sleep | heldBy | way | owner | spot | pile | mvKind | mvFirst | takeSince | homeN | goN | q | height whole m | top under mm
+A. each of the two, runs of equal lines
+   stack.Donnie.0: 45 rows, ticks 52476 to 52520, ticks with no row between: 0
+      52476 to 52476: world -327.57,809.00,17.61 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 740.0000
+      52477 to 52477: world -335.53,809.00,18.29 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 800.0000
+      52478 to 52478: world -343.01,809.00,18.92 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 800.0000
+      52479 to 52479: world -350.01,809.00,19.52 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 800.0000
+      52480 to 52480: world -356.53,809.00,20.07 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 800.0000
+      52481 to 52481: world -362.56,809.00,20.58 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 806.0000
+      52482 to 52482: world -368.11,827.00,21.05 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 824.0000
+      52483 to 52483: world -373.18,827.00,21.48 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 824.0000
+      52484 to 52484: world -377.77,827.00,21.87 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 824.0000
+      52485 to 52485: world -381.87,833.00,22.22 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 830.0000
+      52486 to 52486: world -385.49,833.00,22.53 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 830.0000
+      52487 to 52487: world -388.63,833.00,22.80 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 830.0000
+      52488 to 52488: world -391.28,833.00,23.02 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 830.0000
+      52489 to 52489: world -393.45,833.00,23.21 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 830.0000
+      52490 to 52490: world -395.14,833.00,23.35 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 830.0000
+      52491 to 52491: world -396.35,839.00,23.45 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 836.0000
+      52492 to 52492: world -397.07,839.00,23.51 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 836.0000
+      52493 to 52500: world -397.32,839.00,23.53 | table | asleep | heldBy - | way rest | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 836.0000
+      52501 to 52501: world -397.32,839.00,23.53 | table | awake | heldBy - | way rest | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 824.0000
+      52502 to 52502: world -397.32,836.99,23.53 | air | awake | heldBy - | way rest | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 830.0000
+      52503 to 52507: world -397.32,833.00,23.53 | table | awake | heldBy - | way rest | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 830.0000
+      52508 to 52520: world -397.32,833.00,23.53 | table | asleep | heldBy - | way rest | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.7143,0.0000,0.6998 | top under 830.0000
+   stack.Sal.9: 42 rows, ticks 52479 to 52520, ticks with no row between: 0
+      52479 to 52479: world -329.30,809.00,22.02 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 740.0000
+      52480 to 52480: world -337.24,809.00,22.91 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 812.0000
+      52481 to 52481: world -344.71,827.00,23.75 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 818.0000
+      52482 to 52482: world -351.69,827.00,24.53 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 818.0000
+      52483 to 52483: world -358.19,827.00,25.26 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 818.0000
+      52484 to 52484: world -364.20,827.00,25.94 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 824.0000
+      52485 to 52485: world -369.74,833.00,26.56 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 830.0000
+      52486 to 52486: world -374.79,833.00,27.12 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 830.0000
+      52487 to 52487: world -379.37,833.00,27.64 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 830.0000
+      52488 to 52488: world -383.46,833.00,28.10 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 830.0000
+      52489 to 52489: world -387.07,833.00,28.50 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 830.0000
+      52490 to 52490: world -390.20,839.00,28.85 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 836.0000
+      52491 to 52491: world -392.85,839.00,29.15 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 836.0000
+      52492 to 52492: world -395.01,839.00,29.39 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 836.0000
+      52493 to 52493: world -396.70,845.00,29.58 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 842.0000
+      52494 to 52494: world -397.90,845.00,29.72 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 842.0000
+      52495 to 52495: world -398.62,845.00,29.80 | air | awake | heldBy - | way path | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 842.0000
+      52496 to 52501: world -398.86,845.00,29.82 | table | asleep | heldBy - | way rest | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 842.0000
+      52502 to 52502: world -398.86,845.00,29.82 | table | awake | heldBy - | way rest | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 830.0000
+      52503 to 52503: world -398.86,842.99,29.82 | air | awake | heldBy - | way rest | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 836.0000
+      52504 to 52508: world -398.86,839.00,29.82 | table | awake | heldBy - | way rest | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 836.0000
+      52509 to 52520: world -398.86,839.00,29.82 | table | asleep | heldBy - | way rest | owner Vince | spot pile | pile 0 | mv pot | q 0.0000,0.6976,0.0000,0.7164 | top under 836.0000
+B. tick by tick, rows of BOTH in the wide print (nothing carried)
+   ticks with a row of both: 42, 52479 to 52520
+      52479 to 52479: flat 20.86, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 5565 mm2 of 8442
+      52480 to 52480: flat 19.50, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 5737 mm2 of 8442
+      52481 to 52481: flat 18.13, Sal.9 less Donnie.0 in height 18.00, turns 91.17 and 88.48 deg, plan shared 5911 mm2 of 8442
+      52482 to 52482: flat 16.78, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 6083 mm2 of 8442
+      52483 to 52483: flat 15.46, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 6255 mm2 of 8442
+      52484 to 52484: flat 14.17, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 6426 mm2 of 8442
+      52485 to 52485: flat 12.88, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 6599 mm2 of 8442
+      52486 to 52486: flat 11.64, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 6771 mm2 of 8442
+      52487 to 52487: flat 10.45, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 6944 mm2 of 8442
+      52488 to 52488: flat 9.33, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 7117 mm2 of 8442
+      52489 to 52489: flat 8.29, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 7290 mm2 of 8442
+      52490 to 52490: flat 7.39, Sal.9 less Donnie.0 in height 6.00, turns 91.17 and 88.48 deg, plan shared 7463 mm2 of 8442
+      52491 to 52491: flat 6.69, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 7636 mm2 of 8442
+      52492 to 52492: flat 6.23, Sal.9 less Donnie.0 in height 0.00, turns 91.17 and 88.48 deg, plan shared 7791 mm2 of 8442
+      52493 to 52493: flat 6.08, Sal.9 less Donnie.0 in height 6.00, turns 91.17 and 88.48 deg, plan shared 7864 mm2 of 8442
+      52494 to 52494: flat 6.22, Sal.9 less Donnie.0 in height 6.00, turns 91.17 and 88.48 deg, plan shared 7857 mm2 of 8442
+      52495 to 52495: flat 6.40, Sal.9 less Donnie.0 in height 6.00, turns 91.17 and 88.48 deg, plan shared 7824 mm2 of 8442
+      52496 to 52501: flat 6.48, Sal.9 less Donnie.0 in height 6.00, turns 91.17 and 88.48 deg, plan shared 7808 mm2 of 8442
+      52502 to 52502: flat 6.48, Sal.9 less Donnie.0 in height 8.01, turns 91.17 and 88.48 deg, plan shared 7808 mm2 of 8442
+      52503 to 52503: flat 6.48, Sal.9 less Donnie.0 in height 9.99, turns 91.17 and 88.48 deg, plan shared 7808 mm2 of 8442
+      52504 to 52520: flat 6.48, Sal.9 less Donnie.0 in height 6.00, turns 91.17 and 88.48 deg, plan shared 7808 mm2 of 8442
+   ticks on which they are under 5.995 mm apart in height and under 63 mm apart flat: 12, 52479 to 52492
+C. every wide row within 20 mm flat of -398.86, 29.82 mm, by height
+   tick 52500: 17 rows
+      stack.Donnie.12 | world -394.04,743.00,25.36 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 740.0000
+      stack.Donnie.3 | world -395.21,749.00,24.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 746.0000
+      stack.You.7 | world -396.43,755.00,25.05 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 752.0000
+      stack.Donnie.11 | world -392.31,761.00,27.69 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 758.0000
+      stack.Vince.15 | world -392.16,767.00,29.22 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 764.0000
+      stack.Vince.17 | world -395.64,773.00,23.00 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 770.0000
+      stack.Donnie.10 | world -397.32,779.00,23.53 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 776.0000
+      stack.Vince.0 | world -397.92,785.00,23.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 782.0000
+      stack.Donnie.14 | world -394.04,791.00,25.36 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 788.0000
+      stack.Sal.7 | world -397.92,797.00,23.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 794.0000
+      stack.Vince.12 | world -392.16,803.00,29.22 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 800.0000
+      stack.Vince.5 | world -392.47,821.00,28.56 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 818.0000
+      stack.You.13 | world -396.15,833.00,27.62 | table | awake | way rest | owner Vince | spot pile | pile 0 | top under 824.0000
+      stack.Donnie.0 | world -397.32,839.00,23.53 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 836.0000
+   tick 52502: 17 rows
+      stack.Donnie.12 | world -394.04,743.00,25.36 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 740.0000
+      stack.Donnie.3 | world -395.21,749.00,24.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 746.0000
+      stack.You.7 | world -396.43,755.00,25.05 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 752.0000
+      stack.Donnie.11 | world -392.31,761.00,27.69 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 758.0000
+      stack.Vince.15 | world -392.16,767.00,29.22 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 764.0000
+      stack.Vince.17 | world -395.64,773.00,23.00 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 770.0000
+      stack.Donnie.10 | world -397.32,779.00,23.53 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 776.0000
+      stack.Vince.0 | world -397.92,785.00,23.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 782.0000
+      stack.Donnie.14 | world -394.04,791.00,25.36 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 788.0000
+      stack.Sal.7 | world -397.92,797.00,23.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 794.0000
+      stack.Vince.12 | world -392.16,803.00,29.22 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 800.0000
+      stack.Vince.5 | world -392.47,821.00,28.56 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 818.0000
+      stack.You.13 | world -396.15,827.00,27.62 | table | awake | way rest | owner Vince | spot pile | pile 0 | top under 824.0000
+      stack.Donnie.0 | world -397.32,836.99,23.53 | air | awake | way rest | owner Vince | spot pile | pile 0 | top under 830.0000
+   tick 52503: 17 rows
+      stack.Donnie.12 | world -394.04,743.00,25.36 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 740.0000
+      stack.Donnie.3 | world -395.21,749.00,24.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 746.0000
+      stack.You.7 | world -396.43,755.00,25.05 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 752.0000
+      stack.Donnie.11 | world -392.31,761.00,27.69 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 758.0000
+      stack.Vince.15 | world -392.16,767.00,29.22 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 764.0000
+      stack.Vince.17 | world -395.64,773.00,23.00 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 770.0000
+      stack.Donnie.10 | world -397.32,779.00,23.53 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 776.0000
+      stack.Vince.0 | world -397.92,785.00,23.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 782.0000
+      stack.Donnie.14 | world -394.04,791.00,25.36 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 788.0000
+      stack.Sal.7 | world -397.92,797.00,23.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 794.0000
+      stack.Vince.12 | world -392.16,803.00,29.22 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 800.0000
+      stack.Vince.5 | world -392.47,821.00,28.56 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 818.0000
+      stack.You.13 | world -396.15,827.00,27.62 | table | awake | way rest | owner Vince | spot pile | pile 0 | top under 824.0000
+      stack.Donnie.0 | world -397.32,833.00,23.53 | table | awake | way rest | owner Vince | spot pile | pile 0 | top under 830.0000
+   tick 52504: 17 rows
+      stack.Donnie.12 | world -394.04,743.00,25.36 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 740.0000
+      stack.Donnie.3 | world -395.21,749.00,24.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 746.0000
+      stack.You.7 | world -396.43,755.00,25.05 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 752.0000
+      stack.Donnie.11 | world -392.31,761.00,27.69 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 758.0000
+      stack.Vince.15 | world -392.16,767.00,29.22 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 764.0000
+      stack.Vince.17 | world -395.64,773.00,23.00 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 770.0000
+      stack.Donnie.10 | world -397.32,779.00,23.53 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 776.0000
+      stack.Vince.0 | world -397.92,785.00,23.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 782.0000
+      stack.Donnie.14 | world -394.04,791.00,25.36 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 788.0000
+      stack.Sal.7 | world -397.92,797.00,23.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 794.0000
+      stack.Vince.12 | world -392.16,803.00,29.22 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 800.0000
+      stack.Vince.5 | world -392.47,821.00,28.56 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 818.0000
+      stack.You.13 | world -396.15,827.00,27.62 | table | awake | way rest | owner Vince | spot pile | pile 0 | top under 824.0000
+      stack.Donnie.0 | world -397.32,833.00,23.53 | table | awake | way rest | owner Vince | spot pile | pile 0 | top under 830.0000
+   tick 52520: 17 rows
+      stack.Donnie.12 | world -394.04,743.00,25.36 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 740.0000
+      stack.Donnie.3 | world -395.21,749.00,24.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 746.0000
+      stack.You.7 | world -396.43,755.00,25.05 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 752.0000
+      stack.Donnie.11 | world -392.31,761.00,27.69 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 758.0000
+      stack.Vince.15 | world -392.16,767.00,29.22 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 764.0000
+      stack.Vince.17 | world -395.64,773.00,23.00 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 770.0000
+      stack.Donnie.10 | world -397.32,779.00,23.53 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 776.0000
+      stack.Vince.0 | world -397.92,785.00,23.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 782.0000
+      stack.Donnie.14 | world -394.04,791.00,25.36 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 788.0000
+      stack.Sal.7 | world -397.92,797.00,23.32 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 794.0000
+      stack.Vince.12 | world -392.16,803.00,29.22 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 800.0000
+      stack.Vince.5 | world -392.47,821.00,28.56 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 818.0000
+      stack.You.13 | world -396.15,827.00,27.62 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 824.0000
+      stack.Donnie.0 | world -397.32,833.00,23.53 | table | asleep | way rest | owner Vince | spot pile | pile 0 | top under 830.0000
+D. the pair in the ticks prints, pot at 52,447: the top (07307998, B7715) against OLD (cea4e0a2, B7640), columns 1 to 7
+   stack.Donnie.0: rows on the top 53 (52448 to 52500), on OLD 53 (52448 to 52500); ticks in both 53: same 11, differing 42 (first 52449, last 52490)
+      52480 to 52480: drawn -397.32,809.00,23.53 | world -356.53,809.00,20.07 | path | where air
+      52481 to 52481: drawn -397.32,827.00,23.53 | world -362.56,809.00,20.58 | path | where air
+      52482 to 52482: drawn -397.32,827.00,23.53 | world -368.11,827.00,21.05 | path | where air
+      52483 to 52483: drawn -397.32,827.00,23.53 | world -373.18,827.00,21.48 | path | where air
+      52484 to 52484: drawn -397.32,833.00,23.53 | world -377.77,827.00,21.87 | path | where air
+      52485 to 52485: drawn -397.32,833.00,23.53 | world -381.87,833.00,22.22 | path | where air
+      52486 to 52486: drawn -397.32,833.00,23.53 | world -385.49,833.00,22.53 | path | where air
+      52487 to 52487: drawn -397.32,833.00,23.53 | world -388.63,833.00,22.80 | path | where air
+      52488 to 52488: drawn -397.32,833.00,23.53 | world -391.28,833.00,23.02 | path | where air
+      52489 to 52489: drawn -397.32,833.00,23.53 | world -393.45,833.00,23.21 | path | where air
+      52490 to 52490: drawn -397.32,839.00,23.53 | world -395.14,833.00,23.35 | path | where air
+      52491 to 52491: drawn -397.32,839.00,23.53 | world -396.35,839.00,23.45 | path | where air
+      52492 to 52492: drawn -397.32,839.00,23.53 | world -397.07,839.00,23.51 | path | where air
+      52493 to 52500: drawn -397.32,839.00,23.53 | world -397.32,839.00,23.53 | rest | where table
+   stack.Sal.9: rows on the top 65 (52448 to 52512), on OLD 65 (52448 to 52512); ticks in both 65: same 20, differing 45 (first 52449, last 52493)
+      52492 to 52492: drawn -398.86,839.00,29.82 | world -395.01,839.00,29.39 | path | where air
+      52493 to 52493: drawn -398.86,845.00,29.82 | world -396.70,845.00,29.58 | path | where air
+      52494 to 52494: drawn -398.86,845.00,29.82 | world -397.90,845.00,29.72 | path | where air
+      52495 to 52495: drawn -398.86,845.00,29.82 | world -398.62,845.00,29.80 | path | where air
+      52496 to 52502: drawn -398.86,845.00,29.82 | world -398.86,845.00,29.82 | rest | where table
+      52503 to 52503: drawn -398.86,842.99,29.82 | world -398.86,842.99,29.82 | rest | where air
+      52504 to 52512: drawn -398.86,839.00,29.82 | world -398.86,839.00,29.82 | rest | where table

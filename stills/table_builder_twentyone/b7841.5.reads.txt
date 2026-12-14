@@ -170,3 +170,35 @@ OLD's, columns 1 to 7. Run as: python3 /tmp/b7841f.py >
     are the same as OLD's: Donnie.0 to 52,500 at 839.00,
     Sal.9 to 52,512 at 839.00, down on 52,503 to 52,504;
     0 rows differ in columns 1 to 7.
+
+THE TOOL RUN 1:32:31 PM MT: exit 0, 172 lines (raw
+ b7841f.raw.txt beside this). Written 1:33:10 PM MT.
+FALLEN, written before anything further:
+ z3 FELL: on 12 ticks with a wide row of both (52,479,
+    52,480, 52,482 to 52,489, 52,491, 52,492) the two
+    are 0.00 mm apart in height and 6.23 to 20.86 mm
+    apart flat. On every one of them both rows read
+    where "air", way "path", awake: both are on their way
+    in. From 52,493 on (Donnie.0 at rest) there is none.
+ z5 FELL in part: the last rows are as I wrote (Donnie.0
+    to 52,500 at 839.00; Sal.9 down on 52,503 to 52,504,
+    to 52,512 at 839.00), but 42 of Donnie.0's 53 rows
+    and 45 of Sal.9's 65 differ from OLD's in columns 1
+    to 7 (first 52,449; last 52,490 and 52,493): on
+    their way the two prints differ; at rest they do not.
+ STOOD: z1 (45 rows, 52,476 to 52,520, none missing),
+ z2 (Donnie.0: 839.00 to tick 52,501, 836.99 "air" on
+ 52,502, 833.00 from 52,503 to 52,520), z4 (91.17 and
+ 88.48 degrees).
+
+ROUND 4, NAMED BEFORE IT IS MADE (my own papers)
+ s12 ls /home/user/prints | grep -v -i KEY | grep -E
+    '^b7(6[5-9]|7[0-2])[0-9]' | grep -v potcast | head -40
+ s13 grep -n -E 'Donnie\.0|833\.00|52,?50[0-4]' over the
+    names of s12 holding "paper", cut to name and line
+    number, head -30
+ FORECAST
+ u1 papers of B7670 to B7715 lie there, and at least one
+    names stack.Donnie.0 or the fall to 833.00: what the
+    tool shows above I had told before and did not carry
+    into the papers of B7824 to B7841.
