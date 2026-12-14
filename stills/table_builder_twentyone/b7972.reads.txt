@@ -85,3 +85,10 @@ MADE
  b2 the lines say that forecast FELL: the start of
     B7830 (2) ran in the home tree.
  b3 they give no MB of a tree.
+
+B2 MADE 4:47:19 PM MT; written 4:47:51 PM MT.
+ None fell. b2 STOOD (b7836.5.reads.txt 144 to 147:
+ "the start of B7830 (2) ran in MY HOME TREE,
+ detached at 1679c4e3 and brought home ... not in a
+ worktree of its own"). b3 STOOD.
+NO LOOK MORE IS NAMED. Two papers follow.
