@@ -1,0 +1,54 @@
+TOP 07307998 (B7715) | pieces 200 | rows with no world place 0
+   AT THE LAST TICK: pieces whose drawn place is not the world's 1; with no world place 0
+   AT THE LAST TICK IN THE WORLD, pairs under 6 mm apart in height, by flat distance: under 25: 1 (the least 6.48 mm); 25 to under 63: 0; 63 or more: 90 (the least 63.23 mm)
+   PAIRS OF TWO PIECES BOTH ON THEIR WAY (under 63 mm apart flat, under 6 mm apart in height): in the drawn places 1074; in the world's places 215; in both on one tick 150
+   of the 1074 in the drawn places: with both held by one holder on a counted tick 0; with both on the table (the column where) on a counted tick 644; with their middles under 25 mm apart flat on a counted tick 553; ticks with any, summed over the pots, 358
+      8548 [hand]: pairs both on their way: in the drawn places 5, in the world's places 0, in both on one tick 0
+      15661 [alone]: pairs both on their way: in the drawn places 383, in the world's places 10, in both on one tick 9
+      22653 [hand]: pairs both on their way: in the drawn places 76, in the world's places 5, in both on one tick 5
+      28736 [hand]: pairs both on their way: in the drawn places 51, in the world's places 19, in both on one tick 0
+      33632 [hand]: pairs both on their way: in the drawn places 38, in the world's places 38, in both on one tick 38
+      39446 [hand]: pairs both on their way: in the drawn places 86, in the world's places 6, in both on one tick 6
+      43848 [hand]: pairs both on their way: in the drawn places 68, in the world's places 31, in both on one tick 6
+      48545 [hand]: pairs both on their way: in the drawn places 88, in the world's places 4, in both on one tick 4
+      IN THE WORLD at the last tick: 52447 [hand] | stack.Donnie.0 and stack.Sal.9 | flat 6.48 mm | heights 839.00 and 839.00 | drawn heights 839.00 and 839.00
+      52447 [hand]: pairs both on their way: in the drawn places 42, in the world's places 2, in both on one tick 1
+      57687 [hand]: pairs both on their way: in the drawn places 118, in the world's places 32, in both on one tick 13
+      62095 [hand]: pairs both on their way: in the drawn places 51, in the world's places 0, in both on one tick 0
+      69812 [hand]: pairs both on their way: in the drawn places 68, in the world's places 68, in both on one tick 68
+OLD cea4e0a2 | pieces 200 | rows with no world place 0
+   AT THE LAST TICK: pieces whose drawn place is not the world's 4; with no world place 0
+   AT THE LAST TICK IN THE WORLD, pairs under 6 mm apart in height, by flat distance: under 25: 1 (the least 6.48 mm); 25 to under 63: 0; 63 or more: 90 (the least 63.23 mm)
+   PAIRS OF TWO PIECES BOTH ON THEIR WAY (under 63 mm apart flat, under 6 mm apart in height): in the drawn places 393; in the world's places 240; in both on one tick 158
+   of the 393 in the drawn places: with both held by one holder on a counted tick 0; with both on the table (the column where) on a counted tick 98; with their middles under 25 mm apart flat on a counted tick 141; ticks with any, summed over the pots, 484
+      8548 [hand]: pairs both on their way: in the drawn places 5, in the world's places 0, in both on one tick 0
+      15661 [alone]: pairs both on their way: in the drawn places 25, in the world's places 30, in both on one tick 20
+      22653 [hand]: pairs both on their way: in the drawn places 6, in the world's places 6, in both on one tick 4
+      28736 [hand]: pairs both on their way: in the drawn places 35, in the world's places 17, in both on one tick 0
+      33632 [hand]: pairs both on their way: in the drawn places 38, in the world's places 38, in both on one tick 38
+      39446 [hand]: pairs both on their way: in the drawn places 12, in the world's places 7, in both on one tick 5
+      43848 [hand]: pairs both on their way: in the drawn places 69, in the world's places 31, in both on one tick 8
+      48545 [hand]: pairs both on their way: in the drawn places 11, in the world's places 4, in both on one tick 3
+      IN THE WORLD at the last tick: 52447 [hand] | stack.Donnie.0 and stack.Sal.9 | flat 6.48 mm | heights 839.00 and 839.00 | drawn heights 839.00 and 839.00
+      52447 [hand]: pairs both on their way: in the drawn places 8, in the world's places 3, in both on one tick 1
+      57687 [hand]: pairs both on their way: in the drawn places 111, in the world's places 31, in both on one tick 9
+      62095 [hand]: pairs both on their way: in the drawn places 5, in the world's places 5, in both on one tick 2
+      69812 [hand]: pairs both on their way: in the drawn places 68, in the world's places 68, in both on one tick 68
+N 5a950737 | pieces 200 | rows with no world place 0
+   AT THE LAST TICK: pieces whose drawn place is not the world's 4; with no world place 0
+   AT THE LAST TICK IN THE WORLD, pairs under 6 mm apart in height, by flat distance: under 25: 1 (the least 6.48 mm); 25 to under 63: 0; 63 or more: 90 (the least 63.23 mm)
+   PAIRS OF TWO PIECES BOTH ON THEIR WAY (under 63 mm apart flat, under 6 mm apart in height): in the drawn places 443; in the world's places 240; in both on one tick 160
+   of the 443 in the drawn places: with both held by one holder on a counted tick 0; with both on the table (the column where) on a counted tick 112; with their middles under 25 mm apart flat on a counted tick 178; ticks with any, summed over the pots, 496
+      8548 [hand]: pairs both on their way: in the drawn places 5, in the world's places 0, in both on one tick 0
+      15661 [alone]: pairs both on their way: in the drawn places 25, in the world's places 30, in both on one tick 20
+      22653 [hand]: pairs both on their way: in the drawn places 5, in the world's places 6, in both on one tick 3
+      28736 [hand]: pairs both on their way: in the drawn places 36, in the world's places 17, in both on one tick 0
+      33632 [hand]: pairs both on their way: in the drawn places 38, in the world's places 38, in both on one tick 38
+      39446 [hand]: pairs both on their way: in the drawn places 12, in the world's places 7, in both on one tick 5
+      43848 [hand]: pairs both on their way: in the drawn places 75, in the world's places 31, in both on one tick 8
+      48545 [hand]: pairs both on their way: in the drawn places 11, in the world's places 4, in both on one tick 3
+      IN THE WORLD at the last tick: 52447 [hand] | stack.Donnie.0 and stack.Sal.9 | flat 6.48 mm | heights 839.00 and 839.00 | drawn heights 839.00 and 839.00
+      52447 [hand]: pairs both on their way: in the drawn places 8, in the world's places 3, in both on one tick 1
+      57687 [hand]: pairs both on their way: in the drawn places 155, in the world's places 31, in both on one tick 12
+      62095 [hand]: pairs both on their way: in the drawn places 5, in the world's places 5, in both on one tick 2
+      69812 [hand]: pairs both on their way: in the drawn places 68, in the world's places 68, in both on one tick 68

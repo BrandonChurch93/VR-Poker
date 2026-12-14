@@ -105,3 +105,12 @@ run.
     3b9e85e3 has it).
  o3 on the top: 200 to 300 pairs in the world's places,
     and more than 160 in both on one tick.
+
+THE TOOL RUN 1:45:10 PM MT: exit 0, 54 lines (raw
+ b7841m.raw.txt beside this). Written 1:45:33 PM MT.
+FALLEN, written before anything further:
+ o3 FELL in its second clause: on the top the pairs in
+    both on one tick are 150, not more than 160. Its
+    first clause stood: 215 in the world's places.
+ STOOD: o1 (OLD 393, 240, 158; N 443, 240, 160), o2
+ (1,074 in the drawn places on the top).
