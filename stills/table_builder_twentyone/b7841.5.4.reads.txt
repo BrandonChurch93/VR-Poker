@@ -57,3 +57,13 @@ of 6 mm, a column "top under mm"; 2a1aed4b part 4). NEXT
 in this entry, each named first: which of my tools made
 the 240 and the 160, and the same sum on the top's
 print.
+
+ROUND 3, NAMED BEFORE IT IS MADE. Written 1:44:29 PM MT.
+ q4 sed -n '1,22p;52,63p' /home/user/prints/
+    b7824.3iv1.paper.txt     (which tool, which rule)
+ q5 ls /tmp | grep -v -i KEY | grep -E '^b7824.*\.py$'
+ FORECAST
+ j4 the paper's head names one tool of mine under /tmp
+    (b7824 and a letter) and says the pairs are counted
+    on rows of both pieces with column 7 reading "path";
+    that tool lies in /tmp still.
