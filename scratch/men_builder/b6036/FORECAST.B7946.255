@@ -1,0 +1,2 @@
+FORECAST.B7946.255 (men_builder, 4:37 PM MT, Dec 14). A widening of .253, pushed before it: at 07307998 by git show, src/scenes/table/handsteps.ts l.280 to 312 (inHold and placeOnMove) and src/scenes/table/onmove.ts l.38 to 50 (stepsOnMove), and by git grep the lines of src/scenes/table that hold mvFromHand (cap 20, 200 letters). Read, not touched. No start.
+FORECASTS: DI1 placeOnMove puts the thing at the hold plus inHold from touch to let go, for every kind alike (8 in 10). DI2 mvFromHand is read where the stack is drawn or not, and nowhere takes the offset away (7 in 10).
