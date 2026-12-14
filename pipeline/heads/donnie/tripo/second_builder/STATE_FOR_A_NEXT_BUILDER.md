@@ -9824,3 +9824,7 @@ B7834 stands.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; ONE start granted, in 4; no removal granted by
 this ruling; headset UNKNOWN, an emulator is not a headset.
+
+## B7852 7, own list: with the bounce as the floor and no fitted number the gate is enough for both boxes at rest (an upper end; no proof), 2:00 PM MT Dec 14 (B7852; item 393)
+
+Paper B7852_7_4_1 at 55b610a93 (tool b7852.bounce.py; run script /dev/shm/s1/b7852_bounce.sh). The floor taken as the lamp's bounce px by px (B2 of B7598 less A; cheek median 0.1008, jaw 0.1203 lightness): cheek 0.9880 in levels against the drawn 0.9921 (1.51 of the gap), jaw with the knee 1.0151 against 1.0123 (1.23). A floor under the bounce is refused by the stills (px held shut still show felt). At 1.2 times the bounce both boxes come to 0.93 of their gaps in levels and six thirds within 0.006 before tone: one scale, a fit. Nothing MET or HELD. The start of B7863 4 is NOT made: my 100 s was wrong (film at rest takes 113.7 to 117.9 s, least memory 2,044 MB); asked at 1:58 PM, default no start.

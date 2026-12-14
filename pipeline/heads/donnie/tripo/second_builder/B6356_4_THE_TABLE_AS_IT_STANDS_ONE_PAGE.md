@@ -12554,6 +12554,48 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   ONE start named in B7847_4_3_1 would show it with no fitted
   number; NOT made. Laughs: nothing. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+393. Added 2:00 PM MT Dec 14: B7852 7, own list: the lamp's bounce as the floor, no fitted number, both boxes at rest.
+  The gate gives at most 1.51 of the cheek's 0.8 and with the knee 1.23 of the jaw's rise in levels; one scale near 1.2 on the bounce makes both; an upper end, no proof.
+  Item 393 (B7852 7, own list): WITH THE LAMP'S BOUNCE AS THE
+  FLOOR AND NO FITTED NUMBER THE GATE GIVES AT MOST 1.51 OF THE
+  CHEEK'S 0.8 AND, WITH THE KNEE, 1.23 OF THE JAW'S RISE: AN
+  UPPER END. ONE SCALE NEAR 1.2 ON THE BOUNCE MAKES BOTH BOXES.
+  Film, at rest. Rule, tool b7852.bounce.py and F277 to F280 at
+  41ff02802; paper B7852_7_4_1_WITH_THE_LAMPS_BOUNCE_AS_THE_FLOO
+  R_AND_NO_FITTED_NUMBER_THE_GATE_GIVES_AT_MOST_1_51_OF_THE_CHEE
+  KS_0_8_AND_WITH_THE_KNEE_1_23_OF_THE_JAWS_RISE_AN_UPPER_END_AN
+  D_ONE_SCALE_NEAR_1_2_MAKES_BOTH.md with
+  b7852_bounce.reads.json at 55b610a93 (run script
+  /dev/shm/s1/b7852_bounce.sh, 12.3 s).
+  MISSES, first: the rows at 0.8, 1.2 and 1.5 times the bounce
+  were named to see how steep, not to fit, and I do read them
+  beside the drawn: a fit of one scale, said as one; not blind
+  to the fitted 0.13 to 0.14; the specular light, the wrap, the
+  rim and any other light that is not direct are not in; that
+  the bounce is not direct is from b7809.bounce.py's reading of
+  the file, not a new read; B2 is burnt on 3 more cheek px (352
+  read against 355).
+  FOUND: the bounce on the px (B2 of B7598 less A, the knee
+  undone, lightness): cheek least 0.0907, median 0.1008, most
+  0.1326, 0.6484 of the px's light with the felt at 0; jaw
+  0.0840, 0.1203, 0.1583, 0.4215. The fitted 0.13 was near it
+  and a little over. Model over the plain paint laid, lightness
+  in levels, floor = the bounce px by px: cheek 0.9880 against
+  the drawn 0.9921 (1.51 of the gap in levels), jaw with the
+  knee 1.0151 against 1.0123 (1.23 of the rise in levels); no px
+  the gate would hold shut shows felt (0 of 4, 0 of 15). At 0.8
+  times the bounce 9 of 15 cheek px and 22 of 44 jaw px held
+  shut still show felt: the stills refuse a floor under the
+  bounce. At 1.2 times BOTH come to 0.93 of their gaps in levels
+  (0.9927, 1.0115) and the six thirds lie within 0.006 before
+  tone; at 1.5 times 0.42 and 0.68. By hand between the rows the
+  cheek wants 1.18 and the jaw 1.15: the same other light, about
+  a sixth of the bounce more. F277, F278, F279, F280 STOOD.
+  Still open: how much light beside the bounce is not direct;
+  the start granted in B7863 4 reads the felt's share on the
+  drawn head with no model; NOT made (my 100 s was wrong; mailed
+  1:58 PM). Laughs: nothing. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
