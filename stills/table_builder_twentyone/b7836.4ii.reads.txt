@@ -16,3 +16,26 @@ ROUND 1, named before it is made:
  FORECAST
  e1 3 lines F; 14 lines I and F together; 2 lines D; 0
     lines S.
+
+ROUND 1 MADE 12:51:43 PM MT: the file has 538 lines. Marks:
+ 305 D; 307 I; 375 I; 386 F; 409 I; 421 D; 422 I; 445 I;
+ 455 I; 481 I; 490 I. Written 12:52:02 PM MT.
+FALLEN, written before any further read:
+ e1 FELL: 1 line F (I wrote 3) and 9 lines I and F together
+    (I wrote 14): the 14 rows come of fewer lines, so some
+    stand in loops. 2 lines D and 0 lines S STOOD.
+
+ROUND 2, named before it is made:
+ a. git show 07307998:tests/men.headdrawn.test.ts, lines
+    360 to 420 (the rows at 375, 386 and 409 and what
+    stands between), cut at 200 columns.
+ b. git log --format='%h %ad %an %s' --date=short
+    -S'.fails' 07307998 -- tests/men.headdrawn.test.ts, cut
+    at 110 columns, 10 lines at most (the commits where the
+    count of ".fails" in the file changed).
+ FORECAST
+ e2 line 386 stands in a loop over three things (seeds,
+    men or tiers) and gives the 3 expected fails.
+ e3 a remark within lines 376 to 408 says why it is
+    expected to fail and names a ruling of the lead's.
+ e4 b gives 1 or 2 commits, none of them mine.
