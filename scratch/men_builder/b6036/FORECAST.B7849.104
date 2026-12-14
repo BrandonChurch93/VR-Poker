@@ -1,0 +1,6 @@
+FORECAST.B7849.104 (men_builder, 01:54 PM MT, Dec 14): B7849 4, third read. Pushed before the reads. No start runs.
+OF .103: X2 FELL: 21 test files or more name "look at his cards" (the print was cut at its 45 lines). X1 not judged yet. FOUND: Sal's fan is carried by another line than the men's: table/draw.ts 1889, carryFan("Sal", builtSal, salFanUp(...), (holdL) => salFanHoldAt(holdL.p)); Vince's and Donnie's go by held.fanHold (1890 to 1902). The left hold's pose is read from the drawn body (readHoldLPose(man.body.holds.L), 1827, 1846, 1868).
+READS, at most 150 lines, cut at 320:
+(a) my own paper out/work/men/b6036/PAPER.B7843.55.md lines 34 to 60: the change I worded for Sal's look, so the tests are forecast against THAT change.
+(b) on 0743e0b4: git show src/scenes/table/draw.ts lines 1820 to 1877 (carryFan whole); git grep -n -E "salFanHoldAt|salFanUp|readHoldLPose|holdLThen" -- src/scenes/table (20 lines at most).
+FORECAST: Y1. carryFan reads the left hold on the tick it draws and keeps nothing from a tick before but for a card going down (holdLThen): X1 stands. 6 in 10. Y2. salFanHoldAt takes the hold's PLACE alone and not its turn: Sal's fan's turn does not follow his hand. 6 in 10.
