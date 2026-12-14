@@ -1,0 +1,16 @@
+B7841 (5), MY OWN LIST, ENTRY 4: THE 283 PAIRS DRAWN
+ONLY, BOTH ON THEIR WAY. The table's second builder.
+Written 1:43:27 PM MT, Monday December 14. Reads of my own
+papers and sums of my own prints, named here before
+they are made; no start, no source read. Names with KEY
+left out; a search prints name and line number alone.
+BESIDE EVERY NUMBER OF A "ticks" PRINT (B7853 (4)): my
+probe gives a piece no further row after 8 still counts.
+
+ROUND 1, NAMED BEFORE IT IS MADE
+ q1 grep -n -w 283 over the names in /home/user/prints
+    holding "paper", cut to name and line number,
+    head -20
+ FORECAST
+ j1 one or two papers of B7824 or B7830 name the 283,
+    and none before them.
