@@ -1,0 +1,346 @@
+{
+ "what": "B7803 5: the jaw's paint free beside the cheek's, the light as it stands; by sum; no start, no head file, no copy opened, nothing painted",
+ "ranges used, dark px out: part one rest, laugh; part two rest, laugh": [
+  [
+   1.0731,
+   1.1081
+  ],
+  [
+   1.0273,
+   1.0934
+  ],
+  [
+   1.022,
+   1.0896
+  ],
+  [
+   0.9624,
+   1.1951
+  ]
+ ],
+ "the paint's lightness, cheek over jaw": {
+  "film": 0.7979,
+  "rough": 0.7989
+ },
+ "grid: cheek red, cheek green-and-blue, jaw red, jaw green-and-blue (least, most, count)": [
+  [
+   0.6,
+   1.35,
+   16
+  ],
+  [
+   0.8,
+   2.4,
+   33
+  ],
+  [
+   0.4,
+   1.1,
+   15
+  ],
+  [
+   0.3,
+   1.1,
+   17
+  ]
+ ],
+ "cells": {
+  "filmRest": {
+   "as it stood: part one, part two (dark px out)": [
+    1.275,
+    0.8175
+   ],
+   "CHECK the sum at all four factors 1": [
+    1.275,
+    0.8175
+   ],
+   "px in the cheek box, in the jaw box": [
+    356,
+    344
+   ]
+  },
+  "filmLaugh": {
+   "as it stood: part one, part two (dark px out)": [
+    1.2144,
+    0.8572
+   ],
+   "CHECK the sum at all four factors 1": [
+    1.2138,
+    0.8579
+   ],
+   "px in the cheek box, in the jaw box": [
+    274,
+    467
+   ]
+  },
+  "roughLaugh": {
+   "as it stood: part one, part two (dark px out)": [
+    1.1978,
+    0.8649
+   ],
+   "CHECK the sum at all four factors 1": [
+    1.1971,
+    0.8657
+   ],
+   "px in the cheek box, in the jaw box": [
+    256,
+    474
+   ]
+  },
+  "roughRest": {
+   "as it stood: part one, part two (dark px out)": [
+    1.2754,
+    0.8181
+   ],
+   "CHECK the sum at all four factors 1": [
+    1.2754,
+    0.8181
+   ],
+   "px in the cheek box, in the jaw box": [
+    347,
+    344
+   ]
+  }
+ },
+ "the search": {
+  "settings": 134640,
+  "that hold both parts on all four (room 0 or more)": 428,
+  "with room 0.005 or more": 171,
+  "with room 0.010 or more": 34,
+  "with room 0.020 or more": 0,
+  "film's two hold; rough's two hold": [
+   785,
+   432
+  ],
+  "the setting of greatest room": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    0.6,
+    2.0,
+    0.4,
+    1.1
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.0924,
+     1.0445
+    ],
+    "filmLaugh": [
+     1.0604,
+     1.0855
+    ],
+    "roughLaugh": [
+     1.0476,
+     1.097
+    ],
+    "roughRest": [
+     1.0933,
+     1.0451
+    ]
+   },
+   "room (least distance to a range's end; under 0 is a miss)": 0.0148,
+   "greatest change of a factor": 1.0
+  },
+  "least change that holds": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    1.15,
+    1.25,
+    0.75,
+    0.75
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.0971,
+     1.0299
+    ],
+    "filmLaugh": [
+     1.044,
+     1.0723
+    ],
+    "roughLaugh": [
+     1.028,
+     1.0812
+    ],
+    "roughRest": [
+     1.0974,
+     1.0306
+    ]
+   },
+   "room (least distance to a range's end; under 0 is a miss)": 0.0007,
+   "greatest change of a factor": 0.25
+  },
+  "least change with room 0.005": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    1.2,
+    1.35,
+    0.75,
+    0.8
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.1018,
+     1.038
+    ],
+    "filmLaugh": [
+     1.0496,
+     1.0791
+    ],
+    "roughLaugh": [
+     1.0339,
+     1.0878
+    ],
+    "roughRest": [
+     1.1021,
+     1.0387
+    ]
+   },
+   "room (least distance to a range's end; under 0 is a miss)": 0.006,
+   "greatest change of a factor": 0.35
+  },
+  "least change with room 0.010": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    0.7,
+    1.55,
+    0.45,
+    0.85
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.0971,
+     1.0595
+    ],
+    "filmLaugh": [
+     1.0537,
+     1.1046
+    ],
+    "roughLaugh": [
+     1.0378,
+     1.1154
+    ],
+    "roughRest": [
+     1.0978,
+     1.0602
+    ]
+   },
+   "room (least distance to a range's end; under 0 is a miss)": 0.0103,
+   "greatest change of a factor": 0.55
+  },
+  "THE JAW ALONE (cheek as it stands): that hold all four": 0,
+  "the jaw alone: greatest room": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    1.0,
+    1.0,
+    0.65,
+    0.6
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.1082,
+     1.0379
+    ],
+    "filmLaugh": [
+     1.0484,
+     1.087
+    ],
+    "roughLaugh": [
+     1.0303,
+     1.0973
+    ],
+    "roughRest": [
+     1.1085,
+     1.0387
+    ]
+   },
+   "room (least distance to a range's end; under 0 is a miss)": -0.0004,
+   "greatest change of a factor": 0.4
+  },
+  "the jaw alone: least change that holds": null,
+  "THE CHEEK ALONE (jaw as it stands): that hold all four": 0,
+  "the cheek alone: greatest room (CHECK against b7803_light.reads.json, the light as it stands)": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    1.35,
+    1.65,
+    1.0,
+    1.0
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.0566,
+     1.0037
+    ],
+    "filmLaugh": [
+     1.0137,
+     1.0391
+    ],
+    "roughLaugh": [
+     1.0005,
+     1.0476
+    ],
+    "roughRest": [
+     1.0568,
+     1.0043
+    ]
+   },
+   "room (least distance to a range's end; under 0 is a miss)": -0.0268,
+   "greatest change of a factor": 0.65
+  },
+  "the cheek's red at 1.00 or under (no texel pushed up in red): that hold all four": 211,
+  "the cheek's red at 1.00 or under: greatest room": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    0.6,
+    2.0,
+    0.4,
+    1.1
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.0924,
+     1.0445
+    ],
+    "filmLaugh": [
+     1.0604,
+     1.0855
+    ],
+    "roughLaugh": [
+     1.0476,
+     1.097
+    ],
+    "roughRest": [
+     1.0933,
+     1.0451
+    ]
+   },
+   "room (least distance to a range's end; under 0 is a miss)": 0.0148,
+   "greatest change of a factor": 1.0
+  },
+  "greatest room by the jaw's two factors' least (the jaw no darker than x): x, room": [
+   [
+    0.4,
+    0.0148
+   ],
+   [
+    0.5,
+    0.0146
+   ],
+   [
+    0.6,
+    0.013
+   ],
+   [
+    0.7,
+    0.0122
+   ],
+   [
+    0.8,
+    0.0097
+   ],
+   [
+    0.9,
+    -0.0043
+   ],
+   [
+    1.0,
+    -0.0219
+   ]
+  ]
+ }
+}
