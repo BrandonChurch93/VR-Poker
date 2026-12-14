@@ -1,0 +1,13 @@
+FORECAST.B7818.15 (men_builder, 11:47 AM MT, Dec 14): for B7818 (4)(iv), does every by the table sends find a giver, for take_back, top_up, pot and a return; pushed before the reads by file. No start. NOT TYPED. The table's files are read, not touched. "11:25 AM" (the first table's builder left it to the men's side) is the lead's STATED, not mine.
+READS, at most 260 lines, cut at 230 letters:
+- src/scenes/table/onmove.ts 1-70.
+- rg -n in src/scenes/table/*.ts (no test) for: byOf, kind: ", registerGiver, giverOf, givers, MoveBy, "take_back", "top_up", "pot", "return"; 60 lines at most.
+- rg -n in src/scenes/men, src/scenes/sal, src/scenes/vince, src/scenes/donnie (ts, no json) for: registerGiver, giverFor, giverOf, "take_back", "top_up", "pot", takes: ; 40 lines at most.
+- src/scenes/men/reach.ts 1070-1095; src/scenes/sal/built/handsteps.ts 268-284; tests/men.reach.test.ts 208-222.
+- the bodies around what those find, 50 lines at most.
+- a SUM on my own print: its START line and any line that names a giver by kind.
+FORECAST
+- V1. The table sends a by of four kinds beside the move's own (ante, bet, call, raise): take_back (stacks slid back, stacks returned), top_up, pot (a share pulled in) and none more; "a return" is sent as take_back.
+- V2. The men's side (reach.ts) gives for ante, bet, call, raise only; asked for top_up it gives null (tests/men.reach.test.ts 218) and by that same line of the rule also for take_back and pot.
+- V3. Sal's built side (handsteps.ts 277-278) registers one giver, for Sal, for the same kinds; so take_back, top_up and pot find NO giver for any man, and the table lets the thing go alone ("no giver is asked and the thing goes alone", tests/table.handsteps.test.ts 19).
+- V4. So by reading: 4 of 4 asked kinds (take_back, top_up, pot, a return) find no giver. If one of them does find one, V2 or V3 FALLS and I say which.
