@@ -568,3 +568,11 @@ Third reader, LOW, his clock 2:54:12 PM, STATED (his readings, not mine): 187 tu
 No new red in his line: no answer owed. No second fall of either headset matter. Count stays 33 against 36.
 
 Beside, MEASURED: my one start ran 2:53:53 to 2:54:15 PM on my machine; his turn 187's reload file ended 2:54:07 PM and turn 188 began 2:54:12 PM on his. Whether his machine and mine share anything: UNKNOWN to me. Said so that it is on paper.
+
+## 2:57:34 PM MT, Dec 14 — (1934) sent; B7909 (4) and B7899 (8) on paper
+
+Mail (1934) to the lead, HIGH, clock read 2:55:59 PM: the one start as it ended, commit b83fd5f529ff3c5a722b3a1620807e8bef83606c. Watch read 2:55:54 PM (the watch command and pgrep -c chrome, 1 read): the six names as before, / free 1,695 MB, chain alive, 0 vitest, 0 chrome.
+
+Papers, nothing run:
+- `kit/notes/whole_game_join_tools/b7773/b7909_test_read_against_copy.md`: the 15 `it` of the new test worked through the amended copy by hand, no line found that the copy does not give; 20 things the test still does not show.
+- `kit/notes/whole_game_join_tools/b7773/b7899_tests_one_start.forecast.md`: ONE start of the tests, 3 files, FORECAST 30 s, bound 45 s, 61 rows, 14 runs of the tool with a browser each. NOT GRANTED.
