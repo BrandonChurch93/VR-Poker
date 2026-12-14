@@ -12654,6 +12654,47 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   B7869 2, B7870 2); the bounce in rough; laughs: nothing. No
   bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+395. Added 2:14 PM MT Dec 14: B7869 4, own list: the sums of a setting made again with the knee and the gate in, rough at rest; B7863 3's brackets.
+  At one fitted floor of 0.14 the measure's four numbers come as drawn to 0.0009; the plain sum misses part two by 0.0195; 25 brackets beside the laugh ranges.
+  Item 395 (B7869 4, own list, its first line): IN ROUGH, AT
+  REST, THE SUM WITH THE KNEE AND THE GATE AT ONE FLOOR OF 0.14
+  GIVES THE MEASURE'S FOUR NUMBERS AS DRAWN TO 0.0009; THE PLAIN
+  SUM MISSES PART TWO BY 0.0195. A FIT OF ONE NUMBER. Rule, tool
+  b7869.sums.py and F287 to F290 at 8cdd503ab; paper B7869_4_1_1
+  _IN_ROUGH_AT_REST_THE_SUM_WITH_THE_KNEE_AND_THE_GATE_AT_ONE_FL
+  OOR_OF_0_14_GIVES_THE_MEASURES_FOUR_NUMBERS_AS_DRAWN_TO_0_0009
+  _THE_PLAIN_SUM_MISSES_PART_TWO_BY_0_0195_A_FIT_OF_ONE_NUMBER.m
+  d with b7869_sums.reads.json at 83e9167c8 (run script
+  /dev/shm/s1/b7869_sums.sh, 15.5 s). Also: B7863 3 done at
+  91562ba1c (tool b7863.beside.py): 25 brackets, one beside each
+  block of my papers that states a laugh range, that it stands
+  on boxes laid by my look; the lead's rulings in STATE and the
+  sent mails not touched.
+  MISSES, first: F289 FELL by 0.0001 (with the felt's light as
+  read, three's red over green is off by 0.0011, I said 0.0010
+  at most); not blind; the floor is one fitted number and 0.14
+  is picked from three rows after the sum; rough, at rest, one
+  setting (the scratch head's): not shown for another setting,
+  for film or for a laugh.
+  FOUND: the measure (one; two; three lightness; three red over
+  green), in levels, dark px out, 346, 344, 424 px: as DRAWN
+  1.1136, 1.0021, 0.9685, 0.9918; the plain paint laid 1.1019,
+  1.0216, 0.9576, 0.9959 (less drawn -0.0117, 0.0195, -0.0109,
+  0.0041); the knee alone 1.1047, 1.0158, 0.9629, 0.9935
+  (-0.0089, 0.0137, -0.0056, 0.0017); the knee and the gate at
+  0.13: 1.1148, 1.0004, 0.9700, 0.9905 (0.0012, -0.0017, 0.0015,
+  -0.0014); at 0.14: 1.1132, 1.0029, 0.9688, 0.9909 (-0.0004,
+  0.0008, 0.0003, -0.0009); at 0.15: 1.1118, 1.0052, 0.9677,
+  0.9914 (-0.0018, 0.0031, -0.0009, -0.0004); the knee and the
+  felt's light as read 1.1142, 1.0025, 0.9684, 0.9908 (0.0006,
+  0.0004, -0.0001, -0.0011). F287, F288, F290 STOOD. So every
+  sum of mine that set a setting beside a range at rest, the
+  plain way, carries a miss of up to 0.02 for this setting; with
+  the two lines of the light's file in, 0.001. Touches the
+  measure's sums; no line and no setting proposed. OPEN: film
+  (F0 is kept: the same sum by file, next); another setting;
+  laughs; why 0.14. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
