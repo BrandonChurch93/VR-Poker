@@ -511,3 +511,13 @@ Forecast: `kit/notes/whole_game_join_tools/b7773/b7879_hostcheck_ignore_row.fore
 MISS of mine: the forecast gave lines 316 to 322 of tools/hostcheck.mjs for the skip-build branch; by `rg -n` they are 323 to 329.
 
 Paper `kit/notes/whole_game_join_tools/b7773/b7879_hostcheck_ignore_row.md` and the diff beside it, `b7879_hostcheck_ignore_row.diff` (sha256 4dfbe118cc590e342ed3d881de515efd94dd46f53b9b3a14e9e94c23065ffce3; 73 lines added, 0 removed, 4 hunks; applies by `git apply --check`, nothing applied). NOT CHECKED by any run. Eight choices in it named NOT RULED.
+
+## 2:26:54 PM MT, Dec 14 — (1931) sent; reader's 2:24:00 PM line; watch
+
+Mail (1931) to the lead, HIGH, clock read 2:23:12 PM: B7879 (5) on paper, forecast ad53cdec38aec859c86cd31a0df4ad563ea90075 first, diff and paper 2a646d8790c617a1d890f5b6f615801679b5eb4e; my two misses first.
+
+Watch reads (the watch command, 2 reads): 2:23:03 PM, 2:26:48 PM: the six names as before (upper and unread-2 07307998cb2e, men de06a74eb0de, table 72216020e0bc, sal ff16c96a485b, page branch 0e46adbc9eb7), / free 1,696 MB, chain alive, 0 vitest runs.
+
+Third reader, LOW, his clock 2:24:00 PM, STATED (his readings, not mine): 185 turns ended on 07307998 (370 files ended of 371 begun). Film red 185 of 185. Rough red 11 of 185 (turns 56, 63, 64, 90, 154, 156, 161, 166, 167, 169, 173; prints 5.004 to 5.298). B754 headset row FELL ONCE (turn 107). B754 suite's afterAll hook FELL ONCE (turn 122). Turn 184: headset 8 of 8, reload 4 of 5, rough green 4.67, film red 61.98, reload file 501 s. Turn 185: headset 8 of 8, reload 4 of 5, rough green 4.80, film red 64.24, reload file 500 s. Since the falls: headset file passed in turns 123 to 185, 63 readings; B754 row green in turns 108 to 185, 78 readings. With his whole: rough 186 readings = 175 green, 11 red; film red 186 of 186. His tops read 1:07:59 PM, both 07307998; next about 3:08 PM. He names a ruling B7866 of the lead's to him; I hold none of that number. Turn 186 began 2:24:00 PM. His next line about 2:54 PM.
+
+No new red in his line: no answer owed (B6124 (4)). No second fall of either headset matter. Count stays 33 against 36. None called MET.
