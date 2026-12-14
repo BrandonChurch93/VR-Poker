@@ -10828,3 +10828,15 @@ SORTED: answered by a later line: none found by me; mine to read by file or by t
 FORECAST (45.530) beside it: "25 to 45 open words": FELL (10). "More than half need a start or another's file": STOOD (all). "3 to 8 are mine to read": FELL (none).
 READ, named here, entry 29, my own list alone: the same rg of the open words on l.1 to l.79 (at most 60 lines cut to 250). FORECAST: 10 to 30 open words; none to two mine to read by file; the rest a start, a picture or another's file. Weak.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.532 (2:18:41 PM MT, Dec 14) entry 29: l.1 to l.79 hold 11 open words and none is mine to read by file; what is left to me by file on the list: three; entries 30 and 31 named; no start
+READ (entry 29, the rg named in 45.531): 11 open words on l.1 to l.79: l.17, l.27 "NOT READ on 37c5b713" and l.29 "on film on any other commit" (a start on another tree); l.39 the second half of bar 4 of the pot trial on the joined line's code (a start); l.65 how long Vince's idle stands with 2 pad points under the top (a start; the men's draw); l.69 Donnie on 186b70d5 (a start); l.75, l.77, l.79 the seat's px, the list read, his drawn hand at the cards on that tick (a start).
+SORTED: mine to read by file or by the kept dump: NONE; a start: all eleven.
+FORECAST (45.531) beside it: "10 to 30 open words": STOOD (11). "None to two mine to read by file": STOOD (none).
+MISS of mine, said plainly: to sort l.65 I read that line whole (my own list, 1,300 characters), and I counted the words "one road" in the list (8 lines: 138, 141, 144, 146, 149, 166, 169, 186); neither read was named in a pushed line first. No number mailed moves.
+SO, the whole list (197 lines) by 45.495, 45.531 and this: the open words that a read by file or by the kept dump can close and that are MINE are down to three: (a) l.196, the call of homeOf at the player's let-go, and a card let go on the felt; (b) l.189, the heights by groundAt and pileAt; (c) l.186, whether the drawn payments cross (a sum needs the men's clips' lengths: by the dump's ticks alone, a weak sum). All the rest needs a start, a picture or another's file.
+ENTRY 30, reads named: rg -n "goalOf|isFlat" src/scenes/table/letgo.ts (at most 16 lines cut to 200); at most 26 lines of the body of goalOf; queries.ts l.205 to l.234 (30 lines).
+FORECAST: goalOf gives homeOf(things, t) for a thing that always comes back (cards are in config.shop.alwaysComeBack by queries.ts l.875) and for a thing that may not stay; a playing card let go over the felt on the player's side is NOT left where it lies: it goes to its slot of his row (or to his fan); isFlat is true of a playing card. Weak.
+ENTRY 31, reads named: rg -n "(const|function) (groundAt|pileAt)" src/scenes/table (at most 4 lines), and at most 24 lines of each body.
+FORECAST: groundAt gives the felt's height or the top of the rail by where the point lies, with no division; pileAt gives a count times a thickness; both give a kept number for any kept input; no fault. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
