@@ -126,3 +126,11 @@ on their way, the 11 of rule R; among them today's 563
 to 570 and 393 | 443) lacks whatever those three ways
 hold: how many, UNKNOWN. The top's print closes by the
 later rule and has no such piece (1 piece 0.01 mm off).
+
+FOR THE ROLL-UP, NAMED BEFORE IT IS MADE. Written
+1:51:07 PM MT. Reads of my own two pushed papers, so that
+the mail carries their lines and not my memory of them:
+ u1 sed -n '96,145p' b7841.5.1.paper.txt   (B7853 (2))
+ u2 sed -n '44,121p' b7841.5.3.paper.txt   (B7854 (2))
+ u3 sed -n '1,30p' b7841.4.paper.txt       (B7853 (5))
+ No forecast: nothing is summed.
