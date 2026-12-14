@@ -1,0 +1,94 @@
+B7830 (2): THE ONE START OF tests/men.headdrawn.test.ts
+ALONE ON 1679c4e3, BOUND 1,200 s: IT ENDED BY ITSELF
+The table's second builder, written 12:40:33 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN against every ms and seconds number here.
+Nothing called MET or NOT MET. One start; no retry; no
+further start.
+
+MY MISSES (1)
+ 1. Beside this start ran, by my call said in its forecast:
+    pushes by plumbing, searches and sums of my own prints
+    (six python3 sums of 0 to 1 s each, b7824n to b7824s),
+    and one heartbeat by plumbing. Whether they moved its
+    time: UNKNOWN; the time lies inside my forecast.
+
+GUARD: nothing in B7830 differs from my papers.
+
+THE COMMAND, whole (in /home/user/workspace/VR-Poker):
+ bash /tmp/b7830.sh 2>&1 | tee /home/user/prints/b7830.run.txt
+ The runner is pushed as b7830.sh.txt (d812c242, sha256
+ 82d1222555ce8f9b84f934f9a42c0fcaf2ff1751fb289c9b896dde5b5505abce)
+ with the forecast, both before the start. Its prints:
+ b7830.run.txt (7 lines), b7830.headdrawn.1679c4e3.raw.txt
+ (74 lines), both beside this paper.
+
+THE GATES, read by the runner at 12:23:24 PM MT (MEASURED)
+ approved 0 lines, 15 OK; available column 7,165 MB; /
+ 7,669 MB; the pgrep line 0; the tree detached at 1679c4e3,
+ changes 0, zz 0; no file typed.
+
+WHAT IT GAVE (MEASURED, the runner's lines and the print)
+ begun 12:23:26 PM MT; ended 12:38:59 PM MT; EXIT 0;
+ 933 s by the wall. NOT CUT.
+ Test Files 1 passed (1). Tests 11 passed, 3 expected fail
+ (14). Rows red: 0.
+ The file's time: 929,074 ms (its own line); Duration
+ 932.21 s (tests 929.07 s, import 2.95 s, transform 2.33 s).
+ The three whole nights, each by its own MEASURED line:
+  seed 2     over at tick  71,492   219.9 s
+  seed 1987  over at tick 122,309   376.2 s
+  seed 3     over at tick 101,814   315.7 s
+  together 911.8 s (my addition).
+ Rows printed by name with the pass mark: 8 (the two of
+ ticks 1 to 400 of night.later, the three whole nights,
+ head.json 1,256 ms, the late steps' table 335 ms, the
+ MEASURED row with no bar 9,910 ms). The other 6 rows (3
+ passed, 3 expected fail) are not printed by name in this
+ print; which they are: UNKNOWN from it.
+ Least available column in the run 6,576 MB; least / 7,640
+ MB; each read once a second by the runner.
+ The print grew: 3 lines by 1 s, 7 by 7 s, 11 by 10 s, 16
+ by 230 s, 21 by 606 s, 33 by 922 s, 46 by 923 s.
+ HOME at 12:39:00 PM MT: 7a5b884d on twentyone/
+ local-fan-fourth, changes 0, zz 0, running 0, approved 0
+ lines, 15 OK.
+
+THE FORECAST, LINE BY LINE (d812c242)
+ g1 ENDS, EXIT 0, 915 to 975 s by the wall: STOOD (933 s).
+ g2 14 rows, 11 passed, 3 expected fail, 0 red, 1 file
+    passed: STOOD.
+ g3 the file's time 910,000 to 970,000 ms: STOOD (929,074).
+    Nights: seed 2 205 to 230 s: STOOD (219.9); seed 1987
+    355 to 395 s: STOOD (376.2); seed 3 300 to 335 s: STOOD
+    (315.7).
+ g4 least available over 6,000 MB: STOOD (6,576); least /
+    over 7,550 MB: STOOD (7,640).
+ g5 the print grows near 1, 8, 10 s, then 220 to 245, 600
+    to 645, 910 to 970 s: STOOD (1, 7, 10, 230, 606, 922).
+ g6 if cut at 1,200 s: did not come to bear.
+
+THE FOUR TIMINGS OF THIS FILE ALONE ON 1679c4e3
+ B6718 4 (e3fcb0cf)  883 s by the wall; 878,353 ms; 14 rows,
+                     11 passed, 3 expected fail
+ B6760 3 (cc4f98b7)  931 s; 926,914 ms
+ B7824 2 (960b3ab8)  CUT at 900 s (902 s); seed 2 222.6 s,
+                     seed 1987 387.9 s, seed 3 not printed;
+                     rows UNKNOWN
+ B7830 2 (this)      933 s; 929,074 ms; seed 2 219.9 s,
+                     seed 1987 376.2 s, seed 3 315.7 s
+ The first two lines are STATED from my own earlier papers,
+ not run again. So of three starts that ended, two took
+ over 900 s; the cut one had its first two nights 2.7 s
+ and 11.7 s longer than this one's (my subtraction) and
+ would by that have ended over 900 s too; that last is my
+ reckoning, not a measure.
+
+STANDING: one start on one machine, MY SCRATCH TREE
+ 1679c4e3; the game as joined UNKNOWN. No bar, limit or
+ test of record changed; no file typed. Nothing chosen,
+ named, offered or laid.
+
+STATE at 12:40:33 PM MT: available column 7171 MB; / 7667 MB;
+ the pgrep line 0; the tree 7a5b884d on
+ twentyone/local-fan-fourth, changes 0, zz 0.
