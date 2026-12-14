@@ -106,4 +106,86 @@ F366. The verdicts on F353 to F359 as the masked run gives
       F358 stood but for the jaw's lightness plateau; F359
       fell both ways.]
 
+[Added 3:32 PM MT, eye0 home (json b7917_eye0.reads.json). Cells in
+this order: film rest, film laugh, rough laugh, rough rest.
+
+BY MY RULE
+(1) ONE FRAME, far skin seen painted, in 100: 0.21, 0.18, 0.08,
+    0.26 (11,085 to 11,454 px): HELD. F353 STOOD.
+(2) ONE PIECE, in 100: cheek's mark 97.2, 97.9, 97.3, 96.6;
+    jaw's 99.1, 97.3, 99.6, 99.4: HELD. Px filled: cheek 1,670,
+    1,531, 1,226, 1,344; jaw 473, 479, 507, 505. F354 fell on
+    one (rough laugh's cheek, 1,226 px).
+(3) AT REST the boxes lie 100 and 100 in 100 inside their
+    marks, both tiers: HELD.
+All four cells and both marks HELD by my rule. What follows are
+readings on regions the paint gives, IN LEVELS (0 to 255).
+
+THE CHEEK's patch (the twin's level there about 127)
+  lightness, plateau          +30.9  +30.0  +29.7  +31.0
+  step at the rim (2 in/out)  +16.8  +17.3  +15.7  +15.0
+  largest change in one px     11.3   12.4    9.7    9.2
+  red, plateau                +18.7  +18.7  +17.0  +18.3
+  by depth, film rest, 3 px in to 3 px out: 27.6, 24.0, 17.4 |
+  6.1, 1.8, 0.1: nothing to all of it within about 6 px.
+  drawn less twin, patch against what lies round it: +31.3,
+  +31.4, +31.3, +31.1 (red +19 in all four).
+THE JAW's patch (the twin's level there about 160; red 220)
+  lightness, plateau           -1.0   -2.4   -2.2   -0.8
+  step at the rim              -0.7   -1.0   -1.1   -0.8
+  largest change in one px      0.4    1.1    0.7    0.9
+  red, plateau                 -8.5  -10.0  -10.0   -8.7
+  red, step at the rim         -4.5   -4.5   -4.0   -4.5
+CHALK, the cheek's mark, drawn, px with a channel at the top,
+in 100: 1.20, 0.78, 0.90, 1.26 (the twin 0, 0.07, 0, 0): NOT
+BURNT by B7827's rule (under 5); red's 99th px in 100 stands
+at 255, 254, 254, 255: the top hundredth of the cheek's red IS
+at the ceiling.
+
+FORECASTS
+F355 FELL at rest (1.20, 1.26, not under 1); stood on laughs.
+F356 fell in part: the jaw's lightness plateau at rest is
+     under 1 level, not 2 to 5; step, slope and red stood.
+F357 FELL: the cheek's rim is harder than I forecast: 15 to 17
+     levels across 4 px of depth, 9 to 12 in one px; I said 3
+     to 12 and under 6.
+F358 stood for the cheek and the jaw's red; FELL for the jaw's
+     lightness, laugh beside rest (-2.4 beside -1.0 on film).
+F359 FELL both ways: the cheek +31 (I said 10 to 25); the jaw
+     -0.9 at rest (I said 2 to 5).
+F365 FELL: taking the mask out moved the REST cells too: the
+     cheek's step from 23.8 to 16.8 on film, its one-px change
+     from 20.9 to 11.3. The masked tool read the MASK's rim as
+     the paint's on 82 px of the cheek's mark. Jaw px 471, 501
+     and red -10, -10: stood.
+F366 half: F354 and F356 read differently unmasked.
+
+WHAT I FOUND, plainly
+- M's cheek paint lifts the patch by 30 levels of lightness in
+  about 127 (near a quarter) with all of the rise inside about
+  6 px at the seat's scale, alike at rest and laughing, alike on
+  film and rough (to 1.3 levels on the plateau).
+- M's jaw paint is a red matter: -8.5 to -10 levels of red in
+  220, half of it at the rim; in lightness 1 to 2.4 levels.
+- The eye's five things (B7809_2): the cheek patch against the
+  jaw: parts one and two (B7920 3). An edge round either patch:
+  the cheek's rim above; the jaw's is soft and small. Chalk:
+  above. The jaw against the skin under it: part three; on a
+  laugh the under box has no mark, NOT HELD by name. The side
+  toward his ear: not read here.
+
+WHAT IT LEAVES OPEN
+- Whether an eye sees a rise of 30 levels in 6 px as an edge:
+  the eye's, the lead's and Brandon's. The headset UNKNOWN.
+- The rims are pooled round each mark; one side may be harder
+  than the median. Not read side by side.
+- Rough beside film: this is rough's reading on rough's own
+  stills; it leaves nothing open for film that film's own two
+  cells do not answer.
+- The sheets: /dev/shm/s1/b7917_eye/eye0.sheet.clean.png and
+  eye0.sheet.rims.png (scratch, not committed, not offered). I
+  opened the MASKED rims sheet once at 3:31 PM to check the
+  tool: it drew the four crops and both marks as it says. I
+  judged nothing by it.]
+
 No bar MET. Nothing named, offered or laid.

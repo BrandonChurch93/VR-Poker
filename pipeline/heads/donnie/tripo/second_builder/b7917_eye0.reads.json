@@ -1,0 +1,1015 @@
+{
+ "what": "B7917 5 (iv): the eye, the same way: on regions the paint itself gives, the count in 100 of far skin seen painted, each mark in one piece, and in levels the paint's step at each mark's rim, its plateau, the patch against the skin round it, chalk; drawn M beside the twin; no start",
+ "filmRest": {
+  "THE COUNT: far skin px read; IN 100 seen painted (off 1 by more than 0.05); drawn over twin there, lightness before tone: median, 5 and 95 in 100": [
+   11085,
+   0.2075,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "ONE PIECE: cheek's mark: px picked, px in the largest piece, in 100; px filled | jaw's mark: the same": [
+   [
+    1688,
+    1640,
+    97.2,
+    1670
+   ],
+   [
+    466,
+    462,
+    99.1,
+    473
+   ]
+  ],
+  "the boxes as laid on this still: cheek box px, in 100 inside the cheek's mark | jaw box px, in 100 inside the jaw's mark": [
+   [
+    356,
+    100.0
+   ],
+   [
+    344,
+    100.0
+   ]
+  ],
+  "CHALK: in the cheek's mark, px with any channel at the top, in 100: twin, drawn | in the jaw's mark: twin, drawn": [
+   [
+    0.0,
+    1.1976
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "the drawn levels in the cheek's mark: red, green, blue, median and 99 in 100": [
+   [
+    224.0,
+    255.0
+   ],
+   [
+    142.0,
+    201.0
+   ],
+   [
+    111.0,
+    177.0
+   ]
+  ],
+  "px of each mark's largest piece that the carried layout does NOT call painted skin: cheek, jaw": [
+   82,
+   4
+  ],
+  "CHEEK RIM, lightness": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    31.09,
+    30.81,
+    30.67,
+    30.45,
+    30.06,
+    27.61,
+    24.04,
+    17.36,
+    6.08,
+    1.79,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    124.0,
+    126.9,
+    128.2,
+    126.5,
+    129.0,
+    132.4,
+    138.5,
+    154.2,
+    134.9,
+    137.3,
+    138.6,
+    141.7,
+    152.6,
+    149.9,
+    128.6,
+    125.6
+   ],
+   "px at each depth, least": 98,
+   "the plateau (6 to 8 px in), levels": 30.85,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": 16.77,
+   "the largest change from one px of depth to the next, levels": 11.29,
+   "px of depth between a tenth and nine tenths of the plateau": 4,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    -2.25,
+    29.03,
+    31.28
+   ]
+  },
+  "JAW RIM, lightness": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    -0.84,
+    -0.98,
+    -1.05,
+    -1.13,
+    -1.34,
+    -1.23,
+    -0.91,
+    -0.81,
+    -0.39,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    164.3,
+    163.6,
+    163.6,
+    163.3,
+    163.0,
+    162.4,
+    159.9,
+    158.9,
+    158.6,
+    158.5,
+    157.9,
+    161.5,
+    160.9,
+    160.1,
+    158.1,
+    156.7
+   ],
+   "px at each depth, least": 9,
+   "the plateau (6 to 8 px in), levels": -0.96,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": -0.67,
+   "the largest change from one px of depth to the next, levels": 0.42,
+   "px of depth between a tenth and nine tenths of the plateau": 3,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    7.13,
+    6.28,
+    -0.85
+   ]
+  },
+  "JAW RIM, red": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    -8.0,
+    -8.5,
+    -9.0,
+    -9.0,
+    -9.0,
+    -9.0,
+    -7.0,
+    -5.0,
+    -2.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    222.0,
+    222.0,
+    221.0,
+    221.0,
+    221.5,
+    221.0,
+    221.0,
+    219.0,
+    217.0,
+    218.0,
+    217.0,
+    219.5,
+    220.0,
+    221.5,
+    217.5,
+    214.0
+   ],
+   "px at each depth, least": 9,
+   "the plateau (6 to 8 px in), levels": -8.5,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": -4.5,
+   "the largest change from one px of depth to the next, levels": 3.0,
+   "px of depth between a tenth and nine tenths of the plateau": 4,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    6.5,
+    -1.5,
+    -8.0
+   ]
+  },
+  "CHEEK RIM, red": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    19.0,
+    19.0,
+    18.0,
+    18.0,
+    18.0,
+    16.0,
+    12.0,
+    7.0,
+    3.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    206.0,
+    206.0,
+    205.0,
+    203.0,
+    203.0,
+    206.0,
+    210.0,
+    223.0,
+    205.0,
+    206.0,
+    208.0,
+    212.0,
+    223.0,
+    217.0,
+    193.5,
+    190.5
+   ],
+   "px at each depth, least": 98,
+   "the plateau (6 to 8 px in), levels": 18.67,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": 7.5,
+   "the largest change from one px of depth to the next, levels": 5.0,
+   "px of depth between a tenth and nine tenths of the plateau": 4,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    15.0,
+    34.0,
+    19.0
+   ]
+  }
+ },
+ "filmLaugh": {
+  "THE COUNT: far skin px read; IN 100 seen painted (off 1 by more than 0.05); drawn over twin there, lightness before tone: median, 5 and 95 in 100": [
+   11339,
+   0.1764,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "ONE PIECE: cheek's mark: px picked, px in the largest piece, in 100; px filled | jaw's mark: the same": [
+   [
+    1545,
+    1512,
+    97.9,
+    1531
+   ],
+   [
+    484,
+    471,
+    97.3,
+    479
+   ]
+  ],
+  "the boxes as laid on this still: cheek box px, in 100 inside the cheek's mark | jaw box px, in 100 inside the jaw's mark": [
+   [
+    274,
+    100.0
+   ],
+   [
+    467,
+    56.7
+   ]
+  ],
+  "CHALK: in the cheek's mark, px with any channel at the top, in 100: twin, drawn | in the jaw's mark: twin, drawn": [
+   [
+    0.0653,
+    0.7838
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "the drawn levels in the cheek's mark: red, green, blue, median and 99 in 100": [
+   [
+    224.0,
+    254.0
+   ],
+   [
+    145.0,
+    200.7
+   ],
+   [
+    113.0,
+    176.0
+   ]
+  ],
+  "px of each mark's largest piece that the carried layout does NOT call painted skin: cheek, jaw": [
+   65,
+   30
+  ],
+  "CHEEK RIM, lightness": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    30.09,
+    29.95,
+    29.87,
+    30.08,
+    29.88,
+    27.49,
+    24.03,
+    18.44,
+    6.08,
+    1.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    122.1,
+    123.0,
+    128.2,
+    128.7,
+    128.0,
+    131.3,
+    150.3,
+    157.1,
+    131.8,
+    138.4,
+    136.3,
+    124.9,
+    121.4,
+    130.7,
+    132.0,
+    124.5
+   ],
+   "px at each depth, least": 78,
+   "the plateau (6 to 8 px in), levels": 29.97,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": 17.34,
+   "the largest change from one px of depth to the next, levels": 12.37,
+   "px of depth between a tenth and nine tenths of the plateau": 3,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    -8.4,
+    22.98,
+    31.38
+   ]
+  },
+  "JAW RIM, lightness": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    -3.05,
+    -1.95,
+    -2.23,
+    -2.34,
+    -2.23,
+    -1.99,
+    -1.7,
+    -1.06,
+    -0.57,
+    -0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    154.1,
+    163.1,
+    159.7,
+    157.7,
+    156.5,
+    155.1,
+    153.3,
+    150.6,
+    149.8,
+    151.6,
+    159.6,
+    159.5,
+    153.4,
+    152.1,
+    152.4,
+    150.5
+   ],
+   "px at each depth, least": 17,
+   "the plateau (6 to 8 px in), levels": -2.41,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": -1.03,
+   "the largest change from one px of depth to the next, levels": 1.11,
+   "px of depth between a tenth and nine tenths of the plateau": 5,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    8.99,
+    6.22,
+    -2.77
+   ]
+  },
+  "JAW RIM, red": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    -11.0,
+    -9.0,
+    -10.0,
+    -10.0,
+    -10.0,
+    -9.0,
+    -8.0,
+    -5.0,
+    -3.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    211.0,
+    220.5,
+    219.0,
+    218.0,
+    216.5,
+    216.0,
+    214.0,
+    213.5,
+    213.0,
+    213.5,
+    218.5,
+    218.5,
+    215.0,
+    214.0,
+    212.0,
+    210.5
+   ],
+   "px at each depth, least": 17,
+   "the plateau (6 to 8 px in), levels": -10.0,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": -4.5,
+   "the largest change from one px of depth to the next, levels": 3.0,
+   "px of depth between a tenth and nine tenths of the plateau": 3,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    9.0,
+    -1.0,
+    -10.0
+   ]
+  },
+  "CHEEK RIM, red": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    19.0,
+    19.0,
+    18.0,
+    18.0,
+    18.0,
+    16.0,
+    10.0,
+    7.0,
+    3.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    203.0,
+    205.0,
+    205.0,
+    204.0,
+    202.5,
+    204.5,
+    221.0,
+    227.0,
+    201.0,
+    207.0,
+    204.5,
+    192.5,
+    185.0,
+    204.0,
+    208.0,
+    196.0
+   ],
+   "px at each depth, least": 78,
+   "the plateau (6 to 8 px in), levels": 18.67,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": 6.5,
+   "the largest change from one px of depth to the next, levels": 6.0,
+   "px of depth between a tenth and nine tenths of the plateau": 4,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    3.0,
+    22.0,
+    19.0
+   ]
+  }
+ },
+ "roughLaugh": {
+  "THE COUNT: far skin px read; IN 100 seen painted (off 1 by more than 0.05); drawn over twin there, lightness before tone: median, 5 and 95 in 100": [
+   11454,
+   0.0786,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "ONE PIECE: cheek's mark: px picked, px in the largest piece, in 100; px filled | jaw's mark: the same": [
+   [
+    1241,
+    1208,
+    97.3,
+    1226
+   ],
+   [
+    503,
+    501,
+    99.6,
+    507
+   ]
+  ],
+  "the boxes as laid on this still: cheek box px, in 100 inside the cheek's mark | jaw box px, in 100 inside the jaw's mark": [
+   [
+    256,
+    100.0
+   ],
+   [
+    474,
+    59.1
+   ]
+  ],
+  "CHALK: in the cheek's mark, px with any channel at the top, in 100: twin, drawn | in the jaw's mark: twin, drawn": [
+   [
+    0.0,
+    0.8972
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "the drawn levels in the cheek's mark: red, green, blue, median and 99 in 100": [
+   [
+    226.0,
+    254.0
+   ],
+   [
+    146.5,
+    197.8
+   ],
+   [
+    114.0,
+    172.0
+   ]
+  ],
+  "px of each mark's largest piece that the carried layout does NOT call painted skin: cheek, jaw": [
+   62,
+   37
+  ],
+  "CHEEK RIM, lightness": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    30.02,
+    30.01,
+    29.1,
+    27.89,
+    29.1,
+    26.54,
+    23.36,
+    15.66,
+    6.01,
+    1.72,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    122.5,
+    126.7,
+    138.7,
+    138.3,
+    135.1,
+    137.1,
+    144.2,
+    149.6,
+    134.9,
+    133.0,
+    140.5,
+    139.2,
+    135.5,
+    158.4,
+    157.6,
+    151.9
+   ],
+   "px at each depth, least": 68,
+   "the plateau (6 to 8 px in), levels": 29.71,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": 15.65,
+   "the largest change from one px of depth to the next, levels": 9.65,
+   "px of depth between a tenth and nine tenths of the plateau": 4,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    -27.38,
+    3.93,
+    31.31
+   ]
+  },
+  "JAW RIM, lightness": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    -2.41,
+    -2.13,
+    -2.13,
+    -2.13,
+    -2.13,
+    -1.84,
+    -1.7,
+    -1.14,
+    -0.43,
+    -0.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    159.1,
+    161.3,
+    161.6,
+    158.5,
+    157.8,
+    156.8,
+    151.9,
+    152.4,
+    152.4,
+    152.9,
+    157.3,
+    154.9,
+    153.2,
+    150.1,
+    148.1,
+    145.8
+   ],
+   "px at each depth, least": 25,
+   "the plateau (6 to 8 px in), levels": -2.22,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": -1.1,
+   "the largest change from one px of depth to the next, levels": 0.71,
+   "px of depth between a tenth and nine tenths of the plateau": 4,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    13.75,
+    11.37,
+    -2.37
+   ]
+  },
+  "JAW RIM, red": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    -10.0,
+    -10.0,
+    -10.0,
+    -10.0,
+    -10.0,
+    -9.0,
+    -7.0,
+    -5.0,
+    -3.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    217.0,
+    220.0,
+    219.0,
+    218.0,
+    218.0,
+    217.0,
+    215.0,
+    214.0,
+    215.0,
+    213.5,
+    218.0,
+    216.0,
+    214.5,
+    213.0,
+    208.5,
+    208.0
+   ],
+   "px at each depth, least": 25,
+   "the plateau (6 to 8 px in), levels": -10.0,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": -4.0,
+   "the largest change from one px of depth to the next, levels": 2.0,
+   "px of depth between a tenth and nine tenths of the plateau": 3,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    12.0,
+    2.0,
+    -10.0
+   ]
+  },
+  "CHEEK RIM, red": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    19.0,
+    18.0,
+    14.0,
+    15.0,
+    16.0,
+    13.5,
+    10.0,
+    7.0,
+    3.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    204.0,
+    208.0,
+    220.0,
+    213.0,
+    211.0,
+    212.5,
+    217.0,
+    221.0,
+    205.0,
+    203.0,
+    209.0,
+    207.0,
+    204.0,
+    224.5,
+    223.0,
+    219.0
+   ],
+   "px at each depth, least": 68,
+   "the plateau (6 to 8 px in), levels": 17.0,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": 6.5,
+   "the largest change from one px of depth to the next, levels": 4.0,
+   "px of depth between a tenth and nine tenths of the plateau": 6,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    -13.0,
+    6.0,
+    19.0
+   ]
+  }
+ },
+ "roughRest": {
+  "THE COUNT: far skin px read; IN 100 seen painted (off 1 by more than 0.05); drawn over twin there, lightness before tone: median, 5 and 95 in 100": [
+   11306,
+   0.2565,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "ONE PIECE: cheek's mark: px picked, px in the largest piece, in 100; px filled | jaw's mark: the same": [
+   [
+    1369,
+    1323,
+    96.6,
+    1344
+   ],
+   [
+    503,
+    500,
+    99.4,
+    505
+   ]
+  ],
+  "the boxes as laid on this still: cheek box px, in 100 inside the cheek's mark | jaw box px, in 100 inside the jaw's mark": [
+   [
+    347,
+    100.0
+   ],
+   [
+    344,
+    100.0
+   ]
+  ],
+  "CHALK: in the cheek's mark, px with any channel at the top, in 100: twin, drawn | in the jaw's mark: twin, drawn": [
+   [
+    0.0,
+    1.2649
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "the drawn levels in the cheek's mark: red, green, blue, median and 99 in 100": [
+   [
+    225.0,
+    255.0
+   ],
+   [
+    142.0,
+    199.0
+   ],
+   [
+    111.0,
+    174.0
+   ]
+  ],
+  "px of each mark's largest piece that the carried layout does NOT call painted skin: cheek, jaw": [
+   63,
+   10
+  ],
+  "CHEEK RIM, lightness": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    31.1,
+    31.09,
+    30.74,
+    30.45,
+    29.91,
+    27.45,
+    23.09,
+    15.92,
+    6.72,
+    2.29,
+    0.07,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    124.2,
+    127.0,
+    129.3,
+    130.1,
+    129.6,
+    130.4,
+    137.9,
+    141.0,
+    132.0,
+    134.8,
+    137.1,
+    140.2,
+    162.3,
+    167.1,
+    170.5,
+    164.2
+   ],
+   "px at each depth, least": 85,
+   "the plateau (6 to 8 px in), levels": 30.98,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": 15.0,
+   "the largest change from one px of depth to the next, levels": 9.21,
+   "px of depth between a tenth and nine tenths of the plateau": 4,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    -40.32,
+    -9.23,
+    31.1
+   ]
+  },
+  "JAW RIM, lightness": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    -0.2,
+    -1.13,
+    -1.16,
+    -1.13,
+    -1.37,
+    -1.77,
+    -1.2,
+    -1.06,
+    -0.43,
+    -0.21,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    165.1,
+    164.0,
+    163.5,
+    163.2,
+    162.3,
+    160.6,
+    160.2,
+    158.6,
+    158.5,
+    159.2,
+    157.5,
+    160.3,
+    159.9,
+    157.5,
+    156.4,
+    156.3
+   ],
+   "px at each depth, least": 27,
+   "the plateau (6 to 8 px in), levels": -0.83,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": -0.81,
+   "the largest change from one px of depth to the next, levels": 0.93,
+   "px of depth between a tenth and nine tenths of the plateau": 3,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    7.64,
+    6.72,
+    -0.91
+   ]
+  },
+  "JAW RIM, red": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    -8.0,
+    -9.0,
+    -9.0,
+    -9.0,
+    -9.0,
+    -9.0,
+    -8.0,
+    -5.0,
+    -3.0,
+    -1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    223.0,
+    222.0,
+    221.0,
+    221.0,
+    221.0,
+    220.0,
+    219.5,
+    218.0,
+    218.0,
+    217.5,
+    217.0,
+    217.0,
+    219.0,
+    215.5,
+    215.0,
+    214.5
+   ],
+   "px at each depth, least": 27,
+   "the plateau (6 to 8 px in), levels": -8.67,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": -4.5,
+   "the largest change from one px of depth to the next, levels": 3.0,
+   "px of depth between a tenth and nine tenths of the plateau": 3,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    8.0,
+    -1.0,
+    -9.0
+   ]
+  },
+  "CHEEK RIM, red": {
+   "the paint's change in levels by depth, 8 px in to 8 px out": [
+    19.0,
+    18.0,
+    18.0,
+    18.0,
+    18.0,
+    16.0,
+    12.0,
+    7.5,
+    4.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the twin's own level there": [
+    206.0,
+    207.0,
+    207.0,
+    207.0,
+    206.0,
+    205.0,
+    211.0,
+    213.0,
+    203.0,
+    205.0,
+    206.0,
+    208.0,
+    227.0,
+    229.5,
+    232.0,
+    228.0
+   ],
+   "px at each depth, least": 85,
+   "the plateau (6 to 8 px in), levels": 18.33,
+   "THE STEP AT THE RIM (2 px in less 2 px out), levels": 7.25,
+   "the largest change from one px of depth to the next, levels": 4.5,
+   "px of depth between a tenth and nine tenths of the plateau": 4,
+   "the patch (5 px in or deeper) less the skin round it (6 to 10 px out), levels: twin, drawn, drawn less twin": [
+    -23.0,
+    -4.0,
+    19.0
+   ]
+  }
+ }
+}
