@@ -158,3 +158,13 @@ FORECAST (45.551) beside it: "two of the four rest on takings about the player's
 THE SUM, named here (kit/notes/b7798/sum77.py; python; writes nothing but its print; sum53.py NOT opened): sum76's first case (the table's); the five cards of a fold go to parts 0, 1, 2, 0, 1; laid in each of the 120 orders; for each order the levels by card, the top, and the pairs at one level whose outlines overlap. Asked: which orders give l.166's 1, 3, 2, 4, 4 (top 4, 1 pair); what the counted order gives; the range of the top over the 120.
 FORECAST: the counted order gives 1, 1, 2, 3, 3 with top 3 and 2 pairs; at least one other order gives 1, 3, 2, 4, 4 with top 4 and 1 pair; over the 120 orders the top lies between 3 and 5. Weak.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.553 (2:33:13 PM MT, Dec 14) l.166 has its SECOND ROAD: one order of the 120 gives its levels to the figure; l.169 beside the dump named; no start
+THE SUM (kit/notes/b7798/sum77.py, sum77.out.txt, 94 lines; the print was longer than I meant: 92 outcomes listed):
+- the counted order (cards 0, 1, 2, 3, 4): levels by card 1, 1, 2, 3, 3; top 3; 2 pairs at one level with outlines that overlap.
+- the order 0, 2, 1, 3, 4 (the third card down before the second), and that order alone: levels by card 1, 3, 2, 4, 4; top 4; 1 such pair.
+- over the 120 orders the top is 3 in 32, 4 in 60, 5 in 28; the pairs 0, 1 or 2.
+FOUND: l.166's numbers (1, 3, 2, 4, 4 against 1, 1, 2, 3, 3; top 4 against 3; 1 pair against 2) come again by another reckoning, and it shows which order makes them: the fold's third card landing before its second. More than l.166 says: 88 of the 120 orders end higher than the counted order's 3, and 28 reach 5 levels for five cards. Which orders a sliding fold's ends give in a night: NOT READ (the ways' lengths; l.166's own sum took one).
+FORECAST (45.552) beside it: "the counted order gives 1, 1, 2, 3, 3, top 3, 2 pairs": STOOD. "At least one other order gives 1, 3, 2, 4, 4, top 4, 1 pair": STOOD (one). "The top between 3 and 5": STOOD.
+READ, named here, for l.169 beside l.186: my own list l.132 whole (cut to 1,400) and rg -n -o ".{0,160}margin 5 counts.{0,160}" on the old paper file (at most 4 lines), to see what "least margin 5 counts" counts, against the dump's least gap of 30 between two men's antes (45.497). FORECAST: the margin is the count between one man's go ending and the next man's beginning (a go of about 25 counts inside the gap of 30): the two numbers agree; if they do not, one of them is wrong and I say which. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
