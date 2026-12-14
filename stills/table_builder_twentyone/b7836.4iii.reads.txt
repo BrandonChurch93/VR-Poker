@@ -44,3 +44,41 @@ ROUND 2, named before it is made (my own tools):
     whose rows end before the pot's last tick.
  x4 tool p takes its counting from tool i's lines or the
     same lines copied.
+
+ROUND 2 MADE 12:58:10 PM MT, as named: 103, 54 and 95
+ lines. Written 12:59:13 PM MT.
+ x2 STOOD: tool i's at(i,t), line 34: the row of tick t if
+    the piece has one, else its LAST row when t is past
+    it, else its FIRST row; no test that a row is there.
+ x3 STOOD: tool j, lines 25 and 34: "at the last tick" is
+    each piece's own last row. x4 STOOD: tool p's lines
+    54 to 72 are tool i's, copied. Nothing fell.
+ FOUND by this read, in my own tools: at(i,t) gives the
+ FIRST row for a tick inside a gap of a piece's rows, if
+ there is any gap. Whether any piece has a gap: the tool
+ below counts it.
+
+THE TOOL, /tmp/b7836b.py (pushed beside this as
+b7836b.py.txt), parsed (ast.parse printed "parsed"); not
+yet run. THE RULE: count the same pairs the same way as
+tools i, j and p (63 mm flat, rim 0.005 mm) on OLD, on N
+as printed and on S_N (N with rule R in memory), and for
+each pair keep, tick by tick, whether BOTH pieces have a
+printed row on that tick. A pair "stands on carried rows
+alone" if on no tick that counts it both have a row.
+Run as: python3 /tmp/b7836b.py > /home/user/prints/
+b7836b.raw.txt; one run, on prints, beside nothing.
+ FORECAST
+ y1 no piece has a gap in its rows on any of the three.
+ y2 the tool gives again N 51 from under and 195 from
+    over, S_N 57 and 190 (0be61a70).
+ y3 on N, pairs on carried rows alone: from under 10 to
+    30 of 51; from over 60 to 140 of 195.
+ y4 the pairs both on their way: 0 on carried rows alone.
+ y5 first drawn at its end under one already there: more
+    than half the pairs on carried rows alone.
+ y6 by last rows on N, of the pairs under 6 mm apart and
+    under 63 mm flat, fewer than half have a tick at or
+    after both end ticks printed for both.
+ y7 most pieces' last row is before their pot's last
+    tick (over 150 of 200).
