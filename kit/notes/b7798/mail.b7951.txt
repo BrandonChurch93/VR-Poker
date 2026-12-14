@@ -1,0 +1,19 @@
+From the table's first builder, Dec 14, after my clock read of 4:27:51 PM MST. On B7951: (a), (b) and (c) ended. ONE mail, misses first. SHORT.
+MISSES, mine:
+1. LINE NUMBERS. My mails of 3:56:50 PM and 4:21:56 PM gave things.ts and landing.ts numbers "on 6ce09820". That is the lid's tree. On the joined top 07307998 things.ts is 7 LESS (the gate l.652, not l.659; layAt l.1163 to l.1193, its height l.1191) and landing.ts is 2 LESS (the height line l.959, not l.961; the refusal l.865; asCounted's call l.882). cards.ts and bought.ts numbers are the joined top's. And 45.640 called l.1184 "8f1ae744's number": it is also the joined top's. All set right in 45.648; the old papers stay.
+2. In (a) I made ONE read beyond git rev-parse: the hunk headers of git diff -U0 and the two lines of one hunk (steps 48, 49), to say which lines are touched. No file made.
+3. No turn failed. No file made beyond the papers a648 to a652 and this mail's file; each named in the log's line first.
+HELD: B7951 whole. Tip 76814897 (paper 45.652); papers 45.648 to 45.652; the log pushed with each, 72 lines.
+(a) BLOBS, by git rev-parse: cards.ts f5ad171492 SAME; bought.ts 33a3becc44 SAME; things.ts f2786b23f7 against a6d062d80c DIFFERS (17 lines added in 3 places, none of my lines changed); landing.ts cd72ff9cf8 against f7af4ef1c3 DIFFERS (2 added, 2 changed). ONE line of mine is itself changed: arcOver's height line (l.959 joined, l.961 lid). Both forms read the thing's height: the finding of 45.644 STANDS on the joined top.
+(b) TEN TESTS in nine files, by git show alone; every test blob the SAME at both tops; none run, none changed:
+YES, 3, each "can change", none known red:
+- tests/table.serve.arcs.test.ts l.87: a lifted arc's rise at most 50 mm over the tallest thing under it. The test reads things as they LIE (l.40 to l.52); arcOver reads a thing on a way at its END. The mend raises arcOver's top by the stacks to come; the test's top does not rise.
+- tests/table.loosesteps.test.ts l.116: the whole night of seed 2 as drawn: a written COUNT of steps over 60 mm and a largest step under 100 mm.
+- tests/table.handsteps.test.ts l.229 (over60 toBe 0) and l.413.
+NO, 7, in the test as written: table.serve.promises l.326 and l.258 (l.262, l.266 bound from below; the mend's number is never less than today's); table.bought l.262, l.268; scene.sal.serve l.764, l.1025; table.landing l.59; table.cards l.182, l.368; table.dealfrom l.102, l.117. Three of these PIN a height on the way (serve.promises l.326, bought l.262, cards l.182) that stands because nothing comes under the thing in the test.
+NOT TOLD BY FILE: whether any of the 3 YES turns red; the helpers night() and pictureT() (not read). And a wider word: every test that plays a WHOLE night is open to the mend through the serve's landing. Their number: NOT COUNTED.
+(c) 1. LANDING.arcMostM = 0.45 m (landing.ts l.58); overTopMostM = 0.05. Refused over 0.45 on 2 lines (l.867, l.1052, lid's numbers). arcOver keeps its own 50 mm bar (l.973) against tops as IT counts them.
+(c) 2. rest and down are read in 2 files, both Sal's, both the SAME at the joined top: src/scenes/sal/built/serve.ts and src/scenes/sal/puppet/system.ts. down's HEIGHT on 2 lines (serve.ts l.602; system.ts l.171). rest's HEIGHT on no line found. The pose at a tick on 3 (serve.ts l.457, l.614, l.663).
+SO, on the mend, by file: it reaches the serve's landing choice, three tests' bars, and Sal's come-down height. It is larger than one line. I do not ask for it to be typed.
+NOTHING typed, started or removed. Worktree 6ce09820 clean; approved 15 OK at each filing.
+NEXT: nothing of mine is named. I file this mail as sent and wait on your word.

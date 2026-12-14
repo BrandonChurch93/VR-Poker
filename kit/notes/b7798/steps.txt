@@ -69,3 +69,6 @@
 2026-12-14 16:26:53 MST | 69 | about to: (c) 2: who reads rest and down: git grep -n of serveWayOf( and servePoseAt( on 6ce09820 -- src (names, lines, cut at 200 characters); then in the files that call serveWayOf, the lines that hold way.rest, way.down, .rest[ or .down[ (git grep -n, cut at 200); no file made
 2026-12-14 16:27:14 MST | 70 | about to: git rev-parse alone: the blobs of src/scenes/sal/built/serve.ts and src/scenes/sal/puppet/system.ts at 6ce09820 and 07307998; then draft paper 45.652 (a652.md) on (c) and file it with paper2.sh and the log (file made: a652.md alone)
 2026-12-14 16:27:24 MST | 71 | about to: set the last line of my draft a652.md to step 70's answer (both of Sal's files the SAME at the joined top), then file paper 45.652 with paper2.sh and the log
+2026-12-14 16:27:28 MST | 72 | about to: write the ONE mail on B7951 to a file first (/dev/shm/b7798/mail.b7951.txt), read the clock, send it, then file it with paper 45.653
+2026-12-14 16:28:16 MST | 73 | about to: the ONE mail on B7951 SENT and delivered (clock read in it 4:27:51 PM). Now: draft and file paper 45.653 with the mail as sent (mail.b7951.txt) and the log (file made: a653.md alone)
+2026-12-14 16:28:16 MST | 74 | about to: file paper 45.653 with paper2.sh, the mail and the log beside it
