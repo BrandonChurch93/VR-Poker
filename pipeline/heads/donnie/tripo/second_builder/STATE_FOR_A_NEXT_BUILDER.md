@@ -9412,3 +9412,7 @@ Paper B7820_2_2_1 at 6bdcea8cf (rule and forecast a5a8d62d5). B7820_2_1's miss 2
 ## B7820 3 (iii), the next FOUND, NOT MENDED answered (the cap alone's 4 of 4 stands one way too; a wrong word in my 11:34 AM bracket; five brackets in four files), 11:55 AM MT Dec 14 (B7820; item 371)
 
 Paper B7820_4_1 at 890974215 (rule and forecast 1bb5013a5). My 11:34 AM bracket called B7796_1's cap alone 4 of 4 mixed only: wrong in that word; B7796_4_1 has it one way, 4 of 4 dark px out (least room 0.0075), 3 of 4 every px. Bracketed: B7796_1 twice, item 353 twice, STATE's note for B7796_1. Not mended: a ruling's words, two sent mails, item 365 and B7816_3_3_1's lines 24 to 29 (FOUND, NOT MENDED, next). F184 stood. Next forecast F185; next item 372.
+
+## B7820 3 (iii), the next FOUND, NOT MENDED answered (item 365's mixed only bracketed in four places), 11:56 AM MT Dec 14 (B7820; item 372)
+
+Paper B7820_5_1 at 653381716 (rule and forecast e9d104e4f). Four brackets: item 365 twice, STATE's note for B7816 3 (c), B7816_3_3_1. Right for five places (the repaint's two laughs); wrong for the cap alone (one way 4 of 4 dark px out, room 0.0075; 3 of 4 every px; B7796_4_1). F185 stood. Next forecast F186; next item 373.

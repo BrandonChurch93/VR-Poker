@@ -11696,6 +11696,29 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   one alone, 4 of 4 with dark px out, by sum, WEAK; part two
   unmoved. F184 stood. Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+372. Added 11:56 AM MT Dec 14: B7820 next FOUND: item 365's mixed only bracketed in four
+  places: right for five, wrong for the cap alone.
+  Item 372 (B7820 3 (iii), the next FOUND, NOT MENDED): ITEM
+  365'S MIXED ONLY BRACKETED IN FOUR PLACES: RIGHT FOR FIVE,
+  WRONG FOR THE CAP ALONE. No start, no run, no sum. Rule and
+  forecast B7820_5_0 at e9d104e4f; paper B7820_5_1_ITEM_365S_MIX
+  ED_ONLY_BRACKETED_IN_FOUR_PLACES_RIGHT_FOR_FIVE_WRONG_FOR_THE_
+  CAP_ALONE.md at 653381716.
+  MISSES, first: this mends words of a mend of mine, itself a
+  mend of older words: the third paper on one sentence; not
+  blind; B7820_4_1's title says four lines bracketed where its
+  body rightly says five brackets in four files (the title not
+  changed).
+  FOUND: 19 lines with the words read one by one. Bracketed in
+  place: item 365 in the one page and the long paper, STATE's
+  note for B7816 3 (c), B7816_3_3_1 under its lines 24 to 29.
+  Each now says: right for five places (the repaint's two
+  laughs, one way 1 of 4); wrong for the sixth, the cap alone,
+  which one way reads 4 of 4 with dark px out, least room
+  0.0075, and 3 of 4 on every px (B7796_4_1). Left as they are:
+  item 351's lines, sent mails, the lead's ruling. F185 stood.
+  No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
