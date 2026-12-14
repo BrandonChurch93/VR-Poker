@@ -1,0 +1,18 @@
+B7807: the reads and sums of the table's second builder, each
+named in a pushed line before it is made. No start is in this
+file. Names with KEY are left out of every search. Begun at
+10:39:12 AM MT, Monday December 14.
+
+ROUND 1, named at 10:39:12 AM MT: reads of my own tool, print and probe
+ a. /tmp/b7787sum.py from line 1 to the line before the one
+    that begins "for name,ts in ways.items():" (the loader of
+    my sums; my own writing; pushed as b7787sum.py.txt).
+ b. b7787.fingers.seed2.07307998.pts.txt: lines 1 to 12; the
+    count of lines by their first two words (awk, sort, uniq
+    -c); and the first line of each kind.
+ c. my own probe /home/user/probes/zz_fingers.test.ts (pushed
+    as b7787.zz_fingers.test.ts.txt): grep -n -i -E
+    'import|pose|knuck|joint|ZZF [A-Z]' printing its line number
+    and the line cut at 170, to find what it prints of the hand
+    and from which names it takes the hand.
+ No file under src, config or tests is opened.
