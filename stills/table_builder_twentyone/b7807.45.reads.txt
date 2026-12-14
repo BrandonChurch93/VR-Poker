@@ -27,3 +27,30 @@ ROUND 1, named at 10:49:41 AM MT
     is in my repository, to hold the joiner's stated line
     against my table. No file of theirs is opened.
  No file under config or tests is opened; under src only M.
+
+ROUND 1 as made at 10:49:52 AM MT (a and g made; of c only a
+count of lines and a sha256 of M at my two; b, d, e, f not yet)
+ a. 8f1ae744: "Not a valid object name": it is NOT in my
+    repository. 1679c4e3 and cea4e0a2: commit.
+ b. not made: 8f1ae744 is absent, so no base can be named.
+ c. M at 1679c4e3 and at cea4e0a2: 316 lines each, and one
+    sha256 (61c03a6da33264fe...): the same file in both.
+ g. 72216020: commit, parent 0743e0b4, subject "SCRATCH (a8):
+    a given-up card of Donnie no more upright, no bow".
+    de06a74e and ff16c96a: NOT in my repository.
+ No fetch was made.
+
+ROUND 2, named at 10:50:13 AM MT
+ a. git ls-remote origin, names with KEY left out, printing
+    only the lines that begin 8f1ae744, de06a74e or ff16c96a:
+    is any of the three the tip of a branch (no fetch; it
+    opens no file).
+ b. git log -1 --format='%h %p' for 1679c4e3 and cea4e0a2, and
+    git merge-base of each with the joined top 07307998.
+ c. git show 07307998:M and git show 1679c4e3:M piped to diff
+    -U0, the changed lines printed whole; wc -l of M at
+    07307998; and sed -n '8,24p' of M at each of the two.
+ d. If a changed block lies outside lines 8 to 24: sed -n of
+    that block with 3 lines either side, at each of the two.
+ e. (f of round 1) my b7787.table.paper.txt, whole (cat).
+ Under src only M is opened; nothing under config or tests.
