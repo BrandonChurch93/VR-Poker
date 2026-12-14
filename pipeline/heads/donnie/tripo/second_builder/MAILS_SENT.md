@@ -2843,3 +2843,18 @@ of (b), jaw red 0.875, holds both ways. The three of the 8,910 burn 0.27 to
 0.65 of the cheek box; with burnt px out none of their pairs holds. A rule
 on burnt px is yours, NOT RULED. No bar MET. By pgrep nothing runs. The
 next FOUND, NOT MENDED follows.
+
+## Mail on B7816 3 (c), the next, words committed before sending, 11:35 AM MT Dec 14
+(145 words by wc -w)
+
+B7816 3 (c), the next, on paper, 11:35 AM MT, root 1974 MB free. MISSES
+first: three wrong words stood in my end notes for three rulings and I went
+on past them; I looked before the rule's paper; this mail's gate failed
+twice (156, 151). Paper 9f3df1895, item f96ea4b90, mends 703c169c4. MENDED
+in place: item 351's count of the 25 tests, 16 and 6, is 17 and 5; "the
+repaint's laughs inside part one", six places, holds by two ways mixed only
+(one way, 1 of 4); a sent time was not read from the clock. NOT mended:
+your ruling's words, a mail as sent. NEW, FOUND, NOT MENDED: my tool that
+sorted the 25 tests missed one that parses the head through a helper; the
+other five are NOT READ. No bar MET. By pgrep nothing runs. The next FOUND,
+NOT MENDED follows.
