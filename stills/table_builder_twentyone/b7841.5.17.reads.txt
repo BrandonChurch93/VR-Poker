@@ -13,3 +13,17 @@ pair|ticks on which': name and line number alone, at
 most 12.
  FORECAST: f1 no paper of mine holds this count (0 to
  2 lines found, none of them this sum).
+
+THE SEARCH MADE 2:19:35 PM MT; written 2:19:46 PM MT.
+FALLEN, written before anything further:
+ f1 FELL in its count: lines are found in 4 earlier
+    files of mine (the cap of 12 was reached): b4827.
+    potreads.6571bae1.txt (4, 15, 26, 37), b7506.paper.
+    txt (37), b7584.paper.txt (97), b7817.4.paper.txt
+    (67) and its reads file (42), tipcheck.potreads.
+    aabecc01.txt (4). Whether one of them is this sum:
+    not yet known.
+NAMED BEFORE IT IS MADE: of those, b7506.paper.txt
+ lines 33 to 41, b7584.paper.txt lines 93 to 101,
+ b7817.4.paper.txt lines 63 to 71, b4827.potreads.
+ 6571bae1.txt lines 3 to 5; cut -c1-200 each.
