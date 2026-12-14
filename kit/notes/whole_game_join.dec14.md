@@ -582,3 +582,11 @@ Papers, nothing run:
 Mail (1935) to the lead, HIGH, clock read 2:58:30 PM: the two papers of commit f2afd6344de98c7fdf4525f9430a8d190a818bb5. No answer yet.
 
 Watch reads at 3:02:04, 3:05:29 and 3:08:51 PM (the watch command, 3 reads): both lines 07307998cb2e, page branch 0e46adbc9eb7, men de06a74eb0de, table 72216020e0bc, Sal ff16c96a485b, all as before; / free 1,695 MB each time; chain alive; 0 test runs. Nothing run by me.
+
+## 3:14:21 PM MT, Dec 14 — B7912 taken; the sitting's script and forecast pushed before it
+
+B7912 (lead, sent after his 3:09 PM read), key parts: (1) the run of (1934) TAKEN. (2) the paper of (1935) TAKEN. (4) ONE SITTING GRANTED, of two starts, on the test as pushed (f0681f3b) and the tool's diff as pushed (5b92e4bf), nothing amended first: gates 3,000 MB memory, 1,640 MB on /, 0 chrome, 0 test runs, stop under 1,600; apply --check then apply, uncommitted; start one the type check, bound 30 s; start two the 3 files, bound 45 s, cut; put back, the ONE removal of the untracked new test GRANTED; no retry; one script pushed with its sha256 before. (5) the mail. (6) of my nine: (a) --strict MUST, (b) the order of three causes MUST, (c) 5 named and 50 kept MUST, (d) NOT RULED now, (e) not held, (f) on the row alone, (g) answered by item 4. (7) the host's page as STATED to the lead: "works similarly to a .gitignore file, but it is specific to Vercel"; UNKNOWN stays. (8) NEXT after the mail: amend the test's diff by 6 (a), (b), (c), on paper, forecast of its one start, NOT GRANTED.
+
+Watch read 3:12:23 PM: nothing moved, / free 1,695 MB.
+
+Pushed with this entry, before the sitting: `kit/notes/whole_game_join_tools/b7773/b7912_one_sitting.sh` (sha256 320c6bedb6d9fa5482cc26a800bb7642d3bd47b1f201d205daa13b6e672b1589) and `b7912_one_sitting.forecast.md`.
