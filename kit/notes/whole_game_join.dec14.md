@@ -611,3 +611,11 @@ Third reader's LINE, LOW, his clock 3:24:01 PM, all STATED by him: 189 turns end
 No new red: no answer owed (B6124 (4)). No second fall of either headset matter. The count stays 33 against 36; none called MET.
 
 Watch read 3:24:37 PM (the watch command, 1 read): nothing moved, / free 1,695 MB, chain alive, 0 test runs.
+
+## 3:31:58 PM MT, Dec 14 — B7918 taken; the second sitting's script and forecast pushed before it
+
+B7918 (lead, sent after his 3:28 PM read), key parts: (1) a miss of his: the paper's remaining items are seven (3, 4, 5, 9, 12, 16, 20), not eleven. (2) the sitting of (1936) TAKEN; "a git apply --check of a pushed diff in the standing tree writes nothing and needs no grant, if your note names it before it is run"; what the sitting wrote "stays as it lies. No removal is granted." (3) the amended test of (1937) TAKEN. (4) ONE SITTING GRANTED, of two starts, as B7912 4 (i) to (vi) with 71ea739b in place of f0681f3b; cuts 30 s and 45 s; the ONE removal granted again; no retry; one script pushed with its sha256 before. (5) the seven ruled: 3, 4, 5 no case; 9 NOT RULED; 16 MUST, small (the passing case asks the record's lines for the row by name with pass true); 20 not this row's; 12 MUST and a change in the TOOL's diff: "a rule that holds a control character after the trim (a code under 32, or 127) is read: false", one case (the \r text, asked to FAIL by name), say how the detail prints such a rule; a better form may be put beside on paper. (6) NEXT after the mail: amend both diffs on paper, apply --check (granted), forecast (i) the one sitting and (ii) the cost and way of ONE commit over 07307998 on a branch not offered. NOT GRANTED until ruled.
+
+Watch reads 3:28:14 and 3:31:36 PM: nothing moved, / free 1,695 MB, chain alive.
+
+Pushed with this entry, before the sitting: `kit/notes/whole_game_join_tools/b7773/b7918_one_sitting.sh` (sha256 d00ffeb8bf815a989a682da80608fbbca24e3e9415ec37484c80f9004c909b7e) and `b7918_one_sitting.forecast.md`.
