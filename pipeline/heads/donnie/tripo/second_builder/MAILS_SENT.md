@@ -2648,3 +2648,7 @@ see.
 (vi) All three found, in commits' words.
 (vii) Normals, ears, rim, d1 hold things the two lack, on older heads.
 No bar MET. Root free 1999 MB. By pgrep nothing runs. I stop until ruled.
+
+SENT, both mails on B7792, by 10:10 AM MT Dec 14, high priority, delivered, no
+attachment: the first (item 3, 149 words by wc -w, words at df3851169);
+the second (item 4 (v) to (vii), 149 words, words at 990d12036).

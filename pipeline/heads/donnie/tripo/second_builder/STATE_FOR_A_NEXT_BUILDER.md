@@ -8891,3 +8891,70 @@ Paper B7792_1 at fd6fae7d9 (tool and forecasts first at d197bed94). The bar as a
 ## B7792 4 (v) to (vii) answered on paper, 10:08 AM MT Dec 14 (B7792; item 352)
 
 Paper B7792_2_1 at 31af87760 (tool and forecasts first at ff239b1a1). Pale proposed, NOT JUDGED: by sum none at 1, two film cells at 1.5, all four at 2; no one strength serves all four cells. The front copy's cheek is lighter than its jaw; mine darker at every strength: the risk is a dull patch. The three old readings lie in commits' words on their branches. Pieces 4, 5, 6, 8 hold a thing the two lack, on older heads. Nothing chosen. No bar MET.
+
+## End of turn, 10:10 AM MT Dec 14 (B7792 answered, items 3 and 4; I stop until ruled)
+
+By pgrep 0 run. Root free 1999 MB; memory available 4890 MB; /dev/shm
+used 2262 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines,
+diff 0 bytes. NO FETCH was made this turn (the remote is read by
+git ls-remote).
+B7792's papers: ruling verbatim bc2f3c012; reads, forecasts F76 to
+F79 and the tool b7792.tests.py d197bed94; B7792_1 fd6fae7d9 (mended
+6c013a412); item 351 2933cdeda; first mail's words df3851169 (149 by
+wc -w). After the mail: reads, forecasts F80 to F84 and the tool
+b7792.pale.py ff239b1a1; B7792_2_1 31af87760; item 352 98fa223e0;
+second mail's words 990d12036 (149 by wc -w).
+NO start stands granted. No test was run. Nothing typed; no file
+changed under src, config, tests or the heads of record; no head
+file made or placed; the scratch heads stay in /dev/shm, NOT placed.
+Nothing chosen, named or offered. Neither copy was opened; nothing
+inside references/approved. No bar MET.
+THE FINDINGS TO CARRY:
+(a) THE BAR as I would write it, a proposal, NOT CHOSEN: the blotch
+box's drawn red over green over the clean box's, inside my front
+copy's range moved 4 px: rest 1.073 to 1.108, laugh 1.027 to 1.093.
+Placed 0 of 4 inside; the repaint's two 2 of 4 (both laughs; film
+rest over by 0.030, rough rest by 0.054).
+(b) Without the dead picture: film 7,758,308 B, rough 3,512,636 B
+(+27,012 and +23,424 over placed). My own tool b7764.blotch.py would
+do it; NOT TYPED. "Rough's cap" in my mails is the cap on red, K, not
+a byte limit; the byte limit is 10,000,000 a head file (config/
+showcase.json l.1416; tests/scene.men.heads.test.ts l.72).
+(c) Of the 25 tests naming donnie-head ONE would turn under either
+of the two: tests/men.headdrawn.test.ts l.449 (head.json's pin).
+mouth-tone reads the picture on no repainted texel; 17 read points
+only; 5 only name it. By reading; none run.
+(d) PALE, proposed, NOT JUDGED: his measure under the copy's least.
+By sum, WEAK: none at 1; film's two at 1.5 (rest by 0.0005); all four
+at 2. By hand film's two lie inside the band from 1.23 to 1.46 and
+rough's two from 1.49 to 1.64: no one strength serves all four.
+(e) In the front copy the cheek's box is LIGHTER than the jaw's
+(1.054, 1.080) and brighter in red (1.118, 1.124); on my stills it
+is darker (0.82 to 0.93) at every strength: the risk of a stronger
+repaint is a DULL patch, which his measure does not see.
+(f) The three old readings lie in commits' words: rim trial
+2e4d74cee, trial c1 d5008f422 (B4673), trial d1 7a14db9b1.
+(g) Pieces 4 (normals; its file lies under second_builder/
+scratch_b6609/ on its branch), 5 (ears), 6 (rim) and 8 (d1) hold a
+thing the two lack, each on an older head; 3 a thing set aside; 7,
+9, 10 nothing found.
+OWED, by no grant: the bar (the lead's); one K or two; the dead
+picture out; head.json made again; the tests of record run on the
+two; a reader's look; pale judged; a lightness read against the
+copies with their boxes moved; his right cheek's box; the first-load
+reading; and all B7788's end note lists as owed.
+Misses in the papers and not in the mails: B7792_1 first put
+tests/men.wrists60.test.ts among the files that only name the head
+(mended 6c013a412: 17 and 5); item 351's words still say 16 and 6;
+rule (b) for pale trips nowhere; F84 FELL in part; B7792_2_0 says
+the first mail went 10:04 AM, a time not read from the clock;
+whether three's loader decodes a picture in node is NOT READ; the
+copies' lightness is from boxes as placed, their width NOT HELD.
+Misses in no paper until this line: (1) the first mail's gate failed
+once at 154 words and the second's at 161 and 156. (2) The mails'
+times are the minutes their words were made. (3) After the second
+mail I read lines of ten test files again to check the classes: that
+is how the men.wrists60 miss was found; the lead's mail was right as
+sent (one test would turn). (4) The "by hand" windows of strength
+are a straight line between three readings of a model checked in one
+cell.
