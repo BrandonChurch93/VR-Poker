@@ -42,3 +42,32 @@ ROUND 2, named before it is made (my own probes in
     column left out; this search does not settle which.
  p4 each holds 1 to 6 lines with one of the four last
     words: a count of quiet ticks ends a piece's rows.
+
+ROUND 2 MADE 1:03:42 PM MT, as named: line numbers alone
+ for the 11 files (the raw of it is not kept; the counts:
+ the four last words stand on 7 or 8 lines in each).
+ Written 1:04:02 PM MT.
+FALLEN, written before any further read:
+ p4 FELL in its count: 7 or 8 lines in each (I wrote 1 to
+    6). Whether a count of quiet ticks ends the rows is
+    not told by line numbers.
+ p3 STOOD so far as it goes: print10 holds "ahead" on 13
+    lines; print2, print3, the first and v1 hold none;
+    which probe made N is not settled.
+
+ROUND 3, named before it is made (my own probes):
+ a. /home/user/probes/zz_potcast.print3.test.ts lines 244
+    to 285, cut at 200 columns.
+ b. /home/user/probes/zz_potcast.print10.test.ts lines 396
+    to 414, cut at 200 columns.
+ c. the headers: print3 line 319, print10 lines 447 and
+    470, cut at 260 columns; and the first line beginning
+    PUSH of OLD's print (/home/user/prints/
+    b7640.potcast.cea4e0a2.s2.ticks.txt), cut at 400.
+ FORECAST
+ p5 a piece's rows are written while it has moved within
+    a count of ticks K (K between 8 and 30, or two counts)
+    and stop when it has been quiet that long; the
+    constant is named in the lines read.
+ p6 N's 12 columns are print3's header (line 319) or one
+    of print10's two.
