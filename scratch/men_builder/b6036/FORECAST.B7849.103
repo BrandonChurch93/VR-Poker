@@ -1,0 +1,7 @@
+FORECAST.B7849.103 (men_builder, 01:53 PM MT, Dec 14): B7849 4, second read. Pushed before the reads. No start runs.
+OF .102: W1 FELL: src/scenes/sal/puppet/draw.ts names no fan and no hold at all (0 lines). The fan's hold is asked in the TABLE's draw.ts (src/scenes/table/draw.ts 1901, held.fanHold), from the men's giver src/scenes/men/holds.ts 232 (fanHoldOf, 109 to 111); src/hands/grips.ts 435 is the player's own. W2 FELL: 32 test files matched, my words were too loose ("look" at a man too). W3 STOOD: "look at his cards", actions.ts 405.
+READS, at most 130 lines, cut at 300:
+(a) my own papers under out/work/men/b6036: rg -n -i "sal's look|look at his cards" in PAPER.B784*.md, PAPER.B7837.*.md, PAPER.B7833.7*.md, RUN.B7839*.md, PAPER.B7846*.md (30 lines at most, cut at 500): what I worded as the look's fault, so this paper answers that and no other.
+(b) on 0743e0b4: git show src/scenes/table/draw.ts lines 1878 to 1906; git grep -n -E "fanHold|holdOf\(|\.holds\b" -- src/scenes/table/draw.ts src/scenes/table/index.ts (25 lines at most).
+(c) on 0743e0b4: git grep -n "look at his cards" -- 'tests/scene.sal*.ts' 'tests/men*.ts' 'tests/table*.ts' (45 lines at most, cut at 200).
+FORECAST: X1. The table takes the left hold's pose from the drawn body on the tick it draws, after the men's systems have laid the pose (same tick, no step behind). 6 in 10. X2. 8 to 16 test files name "look at his cards". 6 in 10.
