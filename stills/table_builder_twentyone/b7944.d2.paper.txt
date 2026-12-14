@@ -1,0 +1,72 @@
+MY OWN DEFAULT AFTER B7944, ITEM 2: ENTRY 68'S COUNT
+AND THE LOOK OF B7944 3'S SECOND HALF ON THE THREE
+SEED 1987 PRINTS. The table's second builder.
+Written 4:28:53 PM MT, Monday December 14. Looks at
+prints in hand: no start; no removal; nothing typed
+in any file of record. Each look is named whole in
+a pushed line first (b7944.d2.reads.txt, 104 lines,
+commits 3436decd to this one's parent).
+Every number here is cast by my probes' prints and
+NOT CAST by the first table. Headset: UNKNOWN. OLD
+and N are my scratch trees; nothing is offered. My
+probe gives a piece no further row after 8 still
+counts.
+The prints (/home/user/prints): top b7705.potcast.
+07307998.s1987.ticks.txt; OLD b7611.potcast.
+cea4e0a2.s1987.ticks.txt; N b7622.potcast.5a950737.
+s1987.ticks.txt.
+
+MEASURED (the two awks and the grep named whole in
+the reads file; run 4:27:10, 4:27:50 and 4:28:16 PM
+MT)
+ ROWS BY STATE AND WHERE     TOP      OLD        N
+  "path", table            12,050   12,050   12,050
+  "path", air              11,324   11,324   11,324
+  "rest", table             4,191    4,120    4,183
+  "rest", air                   0        0        0
+ PUSH LINES                    23       23       23
+  marked [hand]                14       14       14
+  marked [alone]                9        9        9
+ "rest", table BY POT, in the print's order; the
+ three are level in 19 of the 23 and differ in:
+  POT        TOP    OLD      N
+   1st       305    305    313
+   4th       393    359    379
+   19th      496    459    475
+   22nd      311    311    330
+ (The 19 level: 80 297 104 40 272 72 192 160 288
+ 160 152 160 128 189 80 88 80 104 40.)
+
+WHAT IS FOUND
+ a. No row of seed 1987 is "rest" in the "air" on
+    any of the three; the three such rows of entry
+    68 are seed 2's alone.
+ b. The rows on a way are the same count by where
+    on the three prints of seed 1987.
+ c. The three differ only in rows at rest on the
+    table, and in 4 pots of 23: OLD is 34 and 37
+    under the top in the 4th and 19th; N is 8 and
+    19 over the top in the 1st and 22nd and 14 and
+    21 under it in the 4th and 19th.
+ d. The 16 of my entries 57 to 61 is a group's
+    count ("ONE (16 of the 23 pots)", my
+    b7841.5.57.paper.txt 21 to 22), not the count
+    of the print's pots. No number mailed is
+    changed.
+
+FORECASTS
+ FELL: v2 (no "rest air" row on any of the three),
+ v3 with it, v4 (23 pots, not 16), v7 (14 [hand]
+ and 9 [alone], not 16 and 7).
+ STOOD: v1, v5, v6, v9. STOOD IN PART: v8.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Why the rows at rest differ in those 4 pots, and
+   which pieces and ticks they are.
+ - Which seats' pots the 1st, 4th, 19th and 22nd
+   are; whether they are of the group ONE.
+ - Anything of A or C on seed 1987 (no print in
+   hand).
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
