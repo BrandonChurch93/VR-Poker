@@ -1,0 +1,820 @@
+{
+ "what": "B7820 2 and 3 (ii): the working rule on burnt px on the two settings; the fall of light on the cheek box that burns no px; by sum; no start, nothing painted, no copy opened",
+ "the ranges used: one, two, three's lightness, three's red over green": {
+  "Rest": [
+   [
+    1.0731,
+    1.1081
+   ],
+   [
+    1.022,
+    1.0896
+   ],
+   [
+    0.9552,
+    0.9984
+   ],
+   [
+    1.0139,
+    1.0249
+   ]
+  ],
+  "Laugh": [
+   [
+    1.0273,
+    1.0934
+   ],
+   [
+    0.9624,
+    1.1951
+   ],
+   [
+    0.8934,
+    1.0659
+   ],
+   [
+    1.0145,
+    1.0466
+   ]
+  ]
+ },
+ "(2) the rule on the two settings": {
+  "the least setting": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    1.35,
+    1.65,
+    0.85,
+    1.0
+   ],
+   "the three, by the rule": "A TIE, not a hold; least room -0.000012 at filmRest, two",
+   "all four, by the rule": "FALLS; least room -0.020229 at filmRest, three, red over green",
+   "burnt share of the cheek box at 255, by picture": {
+    "filmRest": 0.0028,
+    "filmLaugh": 0.0,
+    "roughLaugh": 0.0039,
+    "roughRest": 0.0029
+   },
+   "filmRest": {
+    "burnt share at 255: cheek box, jaw box, box under": [
+     0.0028,
+     0.0,
+     0.0
+    ],
+    "burnt px there": [
+     1,
+     0,
+     0
+    ],
+    "share at 254 or over": [
+     0.0028,
+     0.0,
+     0.0
+    ],
+    "greatest level in the cheek box": 255.0,
+    "one, two, three's lightness, three's red over green: burnt px in": [
+     1.1029,
+     1.0228,
+     0.9564,
+     0.9937
+    ],
+    "the same, burnt px left out": [
+     1.1036,
+     1.022,
+     0.9564,
+     0.9937
+    ],
+    "rooms, burnt px in": [
+     0.005165,
+     0.000759,
+     0.001248,
+     -0.020229
+    ],
+    "rooms, burnt px left out": [
+     0.004491,
+     -1.2e-05,
+     0.001248,
+     -0.020229
+    ]
+   },
+   "filmLaugh": {
+    "burnt share at 255: cheek box, jaw box, box under": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "burnt px there": [
+     0,
+     0,
+     0
+    ],
+    "share at 254 or over": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "greatest level in the cheek box": 253.88,
+    "one, two, three's lightness, three's red over green: burnt px in": [
+     1.0557,
+     1.0591,
+     0.9448,
+     1.0205
+    ],
+    "the same, burnt px left out": [
+     1.0557,
+     1.0591,
+     0.9448,
+     1.0205
+    ],
+    "rooms, burnt px in": [
+     0.028352,
+     0.096707,
+     0.051426,
+     0.006031
+    ],
+    "rooms, burnt px left out": [
+     0.028352,
+     0.096707,
+     0.051426,
+     0.006031
+    ]
+   },
+   "roughLaugh": {
+    "burnt share at 255: cheek box, jaw box, box under": [
+     0.0039,
+     0.0,
+     0.0
+    ],
+    "burnt px there": [
+     1,
+     0,
+     0
+    ],
+    "share at 254 or over": [
+     0.0039,
+     0.0,
+     0.0
+    ],
+    "greatest level in the cheek box": 255.0,
+    "one, two, three's lightness, three's red over green: burnt px in": [
+     1.0414,
+     1.0682,
+     0.9295,
+     1.0377
+    ],
+    "the same, burnt px left out": [
+     1.0421,
+     1.0673,
+     0.9295,
+     1.0377
+    ],
+    "rooms, burnt px in": [
+     0.014076,
+     0.10578,
+     0.036149,
+     0.008855
+    ],
+    "rooms, burnt px left out": [
+     0.014792,
+     0.104869,
+     0.036149,
+     0.008855
+    ]
+   },
+   "roughRest": {
+    "burnt share at 255: cheek box, jaw box, box under": [
+     0.0029,
+     0.0,
+     0.0
+    ],
+    "burnt px there": [
+     1,
+     0,
+     0
+    ],
+    "share at 254 or over": [
+     0.0029,
+     0.0,
+     0.0
+    ],
+    "greatest level in the cheek box": 255.0,
+    "one, two, three's lightness, three's red over green: burnt px in": [
+     1.1032,
+     1.0234,
+     0.9567,
+     0.9937
+    ],
+    "the same, burnt px left out": [
+     1.1039,
+     1.0226,
+     0.9567,
+     0.9937
+    ],
+    "rooms, burnt px in": [
+     0.004908,
+     0.001365,
+     0.001527,
+     -0.020175
+    ],
+    "rooms, burnt px left out": [
+     0.004201,
+     0.000565,
+     0.001527,
+     -0.020175
+    ]
+   }
+  },
+  "the setting of (b)": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    1.35,
+    1.65,
+    0.875,
+    0.9875
+   ],
+   "the three, by the rule": "HOLDS both ways; least room 0.000058 at roughLaugh, one",
+   "all four, by the rule": "FALLS; least room -0.006241 at filmRest, three, red over green",
+   "burnt share of the cheek box at 255, by picture": {
+    "filmRest": 0.0028,
+    "filmLaugh": 0.0,
+    "roughLaugh": 0.0039,
+    "roughRest": 0.0029
+   },
+   "filmRest": {
+    "burnt share at 255: cheek box, jaw box, box under": [
+     0.0028,
+     0.0,
+     0.0
+    ],
+    "burnt px there": [
+     1,
+     0,
+     0
+    ],
+    "share at 254 or over": [
+     0.0028,
+     0.0,
+     0.0
+    ],
+    "greatest level in the cheek box": 255.0,
+    "one, two, three's lightness, three's red over green: burnt px in": [
+     1.0876,
+     1.0234,
+     0.9559,
+     1.0077
+    ],
+    "the same, burnt px left out": [
+     1.0883,
+     1.0226,
+     0.9559,
+     1.0077
+    ],
+    "rooms, burnt px in": [
+     0.014524,
+     0.001368,
+     0.000678,
+     -0.006241
+    ],
+    "rooms, burnt px left out": [
+     0.015188,
+     0.000597,
+     0.000678,
+     -0.006241
+    ]
+   },
+   "filmLaugh": {
+    "burnt share at 255: cheek box, jaw box, box under": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "burnt px there": [
+     0,
+     0,
+     0
+    ],
+    "share at 254 or over": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "greatest level in the cheek box": 253.88,
+    "one, two, three's lightness, three's red over green: burnt px in": [
+     1.0414,
+     1.0596,
+     0.9444,
+     1.0345
+    ],
+    "the same, burnt px left out": [
+     1.0414,
+     1.0596,
+     0.9444,
+     1.0345
+    ],
+    "rooms, burnt px in": [
+     0.014135,
+     0.097239,
+     0.050951,
+     0.012137
+    ],
+    "rooms, burnt px left out": [
+     0.014135,
+     0.097239,
+     0.050951,
+     0.012137
+    ]
+   },
+   "roughLaugh": {
+    "burnt share at 255: cheek box, jaw box, box under": [
+     0.0039,
+     0.0,
+     0.0
+    ],
+    "burnt px there": [
+     1,
+     0,
+     0
+    ],
+    "share at 254 or over": [
+     0.0039,
+     0.0,
+     0.0
+    ],
+    "greatest level in the cheek box": 255.0,
+    "one, two, three's lightness, three's red over green: burnt px in": [
+     1.0274,
+     1.0687,
+     0.9291,
+     1.0519
+    ],
+    "the same, burnt px left out": [
+     1.0281,
+     1.0678,
+     0.9291,
+     1.0519
+    ],
+    "rooms, burnt px in": [
+     5.8e-05,
+     0.106276,
+     0.035718,
+     -0.005305
+    ],
+    "rooms, burnt px left out": [
+     0.000764,
+     0.105365,
+     0.035718,
+     -0.005305
+    ]
+   },
+   "roughRest": {
+    "burnt share at 255: cheek box, jaw box, box under": [
+     0.0029,
+     0.0,
+     0.0
+    ],
+    "burnt px there": [
+     1,
+     0,
+     0
+    ],
+    "share at 254 or over": [
+     0.0029,
+     0.0,
+     0.0
+    ],
+    "greatest level in the cheek box": 255.0,
+    "one, two, three's lightness, three's red over green: burnt px in": [
+     1.0879,
+     1.024,
+     0.9562,
+     1.0077
+    ],
+    "the same, burnt px left out": [
+     1.0886,
+     1.0232,
+     0.9562,
+     1.0077
+    ],
+    "rooms, burnt px in": [
+     0.014775,
+     0.001975,
+     0.000957,
+     -0.006183
+    ],
+    "rooms, burnt px left out": [
+     0.015472,
+     0.001175,
+     0.000957,
+     -0.006183
+    ]
+   }
+  }
+ },
+ "(ii) the factor on the cheek box's light at which no px of it is burnt, the setting of (b) held": {
+  "by picture: at 255; at 254 or over": {
+   "filmRest": [
+    0.9708,
+    0.9487
+   ],
+   "filmLaugh": [
+    1.0,
+    1.0
+   ],
+   "roughLaugh": [
+    0.9688,
+    0.947
+   ],
+   "roughRest": [
+    0.938,
+    0.9169
+   ]
+  },
+  "for all four: at 255; at 254 or over": [
+   0.938,
+   0.9169
+  ],
+  "CHECK no px burnt there on all four: at 255; at 254 or over": [
+   true,
+   true
+  ]
+ },
+ "(ii) by factor": {
+  "s = 1.0, the light as it stands": {
+   "the setting of (b)": {
+    "the three, by the rule": "HOLDS both ways; least room 0.000058 at roughLaugh, one",
+    "all four, by the rule": "FALLS; least room -0.006241 at filmRest, three, red over green",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0028,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0039,
+     "roughRest": 0.0029
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 1575,
+    "hold the three by the rule": 742,
+    "hold all four by the rule": 0,
+    "the least miss of the half among those that hold the three (under 0: it holds)": 0.0056,
+    "at cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+     1.45,
+     1.7,
+     0.915,
+     1.0125
+    ],
+    "room of the three there": 0.000142,
+    "greatest burnt share of a box there": 0.0156,
+    "greatest room of the three, and where": [
+     0.01,
+     [
+      1.4,
+      1.8,
+      0.84,
+      1.05
+     ]
+    ]
+   }
+  },
+  "s = 0.98, (A) the cheek box alone": {
+   "the setting of (b)": {
+    "the three, by the rule": "FALLS; least room -0.007832 at filmRest, two",
+    "all four, by the rule": "FALLS; least room -0.007832 at filmRest, two",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0028,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0039,
+     "roughRest": 0.0029
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 450,
+    "hold the three by the rule": 525,
+    "hold all four by the rule": 0,
+    "the least miss of the half among those that hold the three (under 0: it holds)": 0.0059,
+    "at cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+     1.425,
+     1.7,
+     0.895,
+     1.0
+    ],
+    "room of the three there": 0.000844,
+    "greatest burnt share of a box there": 0.0039,
+    "greatest room of the three, and where": [
+     0.0099,
+     [
+      1.425,
+      1.825,
+      0.845,
+      1.05
+     ]
+    ]
+   }
+  },
+  "s = 0.98, (B) all three boxes": {
+   "the setting of (b)": {
+    "the three, by the rule": "FALLS; least room -0.000586 at filmRest, three, lightness",
+    "all four, by the rule": "FALLS; least room -0.006113 at filmRest, three, red over green",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0028,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0039,
+     "roughRest": 0.0029
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 450,
+    "hold the three by the rule": 769,
+    "hold all four by the rule": 0,
+    "the least miss of the half among those that hold the three (under 0: it holds)": 0.0056,
+    "at cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+     1.45,
+     1.675,
+     0.915,
+     1.0125
+    ],
+    "room of the three there": 0.000863,
+    "greatest burnt share of a box there": 0.0156,
+    "greatest room of the three, and where": [
+     0.0098,
+     [
+      1.45,
+      1.825,
+      0.845,
+      1.05
+     ]
+    ]
+   }
+  },
+  "s = 0.95, (A) the cheek box alone": {
+   "the setting of (b)": {
+    "the three, by the rule": "FALLS; least room -0.020310 at roughRest, two",
+    "all four, by the rule": "FALLS; least room -0.020310 at roughRest, two",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0,
+     "roughRest": 0.0029
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 0,
+    "hold the three by the rule": 195,
+    "hold all four by the rule": 0,
+    "the least miss of the half among those that hold the three (under 0: it holds)": 0.0062,
+    "at cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+     1.45,
+     1.725,
+     0.875,
+     0.9875
+    ],
+    "room of the three there": 0.000678,
+    "greatest burnt share of a box there": 0.0039,
+    "greatest room of the three, and where": [
+     0.0096,
+     [
+      1.45,
+      1.85,
+      0.845,
+      1.0375
+     ]
+    ]
+   }
+  },
+  "s = 0.95, (B) all three boxes": {
+   "the setting of (b)": {
+    "the three, by the rule": "FALLS; least room -0.001731 at filmRest, three, lightness",
+    "all four, by the rule": "FALLS; least room -0.006342 at roughLaugh, three, red over green",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0,
+     "roughRest": 0.0029
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 0,
+    "hold the three by the rule": 809,
+    "hold all four by the rule": 0,
+    "the least miss of the half among those that hold the three (under 0: it holds)": 0.0064,
+    "at cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+     1.4,
+     1.675,
+     0.895,
+     1.0
+    ],
+    "room of the three there": 0.002277,
+    "greatest burnt share of a box there": 0.0039,
+    "greatest room of the three, and where": [
+     0.0093,
+     [
+      1.375,
+      1.775,
+      0.855,
+      1.05
+     ]
+    ]
+   }
+  },
+  "s = 0.938, (A) the cheek box alone": {
+   "the setting of (b)": {
+    "the three, by the rule": "FALLS; least room -0.025470 at filmRest, two",
+    "all four, by the rule": "FALLS; least room -0.025470 at filmRest, two",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0,
+     "roughRest": 0.0
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 0,
+    "hold the three by the rule": 98,
+    "hold all four by the rule": 0,
+    "the least miss of the half among those that hold the three (under 0: it holds)": 0.0121,
+    "at cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+     1.45,
+     1.775,
+     0.875,
+     1.0
+    ],
+    "room of the three there": 0.000109,
+    "greatest burnt share of a box there": 0.0039,
+    "greatest room of the three, and where": [
+     0.0074,
+     [
+      1.45,
+      1.85,
+      0.84,
+      1.025
+     ]
+    ]
+   }
+  },
+  "s = 0.938, (B) all three boxes": {
+   "the setting of (b)": {
+    "the three, by the rule": "FALLS; least room -0.002735 at filmRest, three, lightness",
+    "all four, by the rule": "FALLS; least room -0.006625 at roughLaugh, three, red over green",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0,
+     "roughRest": 0.0
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 0,
+    "hold the three by the rule": 797,
+    "hold all four by the rule": 0,
+    "the least miss of the half among those that hold the three (under 0: it holds)": 0.0066,
+    "at cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+     1.45,
+     1.7,
+     0.93,
+     1.025
+    ],
+    "room of the three there": 0.000492,
+    "greatest burnt share of a box there": 0.0039,
+    "greatest room of the three, and where": [
+     0.0094,
+     [
+      1.375,
+      1.8,
+      0.84,
+      1.05
+     ]
+    ]
+   }
+  },
+  "s = 0.9169, (A) the cheek box alone": {
+   "the setting of (b)": {
+    "the three, by the rule": "FALLS; least room -0.035117 at filmRest, two",
+    "all four, by the rule": "FALLS; least room -0.035117 at filmRest, two",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0,
+     "roughRest": 0.0
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 0,
+    "hold the three by the rule": 20,
+    "hold all four by the rule": 0,
+    "the least miss of the half among those that hold the three (under 0: it holds)": 0.0153,
+    "at cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+     1.45,
+     1.825,
+     0.865,
+     1.0
+    ],
+    "room of the three there": 0.000195,
+    "greatest burnt share of a box there": 0.0029,
+    "greatest room of the three, and where": [
+     0.0037,
+     [
+      1.45,
+      1.85,
+      0.84,
+      1.0125
+     ]
+    ]
+   }
+  },
+  "s = 0.9169, (B) all three boxes": {
+   "the setting of (b)": {
+    "the three, by the rule": "FALLS; least room -0.003587 at filmRest, three, lightness",
+    "all four, by the rule": "FALLS; least room -0.007122 at roughLaugh, three, red over green",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0,
+     "roughRest": 0.0
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 0,
+    "hold the three by the rule": 810,
+    "hold all four by the rule": 0,
+    "the least miss of the half among those that hold the three (under 0: it holds)": 0.0066,
+    "at cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+     1.45,
+     1.7,
+     0.93,
+     1.025
+    ],
+    "room of the three there": 0.001072,
+    "greatest burnt share of a box there": 0.0039,
+    "greatest room of the three, and where": [
+     0.0093,
+     [
+      1.4,
+      1.8,
+      0.855,
+      1.05
+     ]
+    ]
+   }
+  },
+  "s = 0.9, (A) the cheek box alone": {
+   "the setting of (b)": {
+    "the three, by the rule": "FALLS; least room -0.043042 at filmRest, two",
+    "all four, by the rule": "FALLS; least room -0.043042 at filmRest, two",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0,
+     "roughRest": 0.0
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 0,
+    "hold the three by the rule": 0,
+    "hold all four by the rule": 0
+   }
+  },
+  "s = 0.9, (B) all three boxes": {
+   "the setting of (b)": {
+    "the three, by the rule": "FALLS; least room -0.004287 at filmRest, three, lightness",
+    "all four, by the rule": "FALLS; least room -0.007519 at roughLaugh, three, red over green",
+    "burnt share of the cheek box at 255, by picture": {
+     "filmRest": 0.0,
+     "filmLaugh": 0.0,
+     "roughLaugh": 0.0,
+     "roughRest": 0.0
+    }
+   },
+   "the search": {
+    "settings": 30375,
+    "called BURNT (a box over 5 in 100)": 0,
+    "hold the three by the rule": 804,
+    "hold all four by the rule": 0,
+    "the least miss of the half among those that hold the three (under 0: it holds)": 0.0066,
+    "at cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+     1.45,
+     1.7,
+     0.93,
+     1.025
+    ],
+    "room of the three there": 0.001553,
+    "greatest burnt share of a box there": 0.0039,
+    "greatest room of the three, and where": [
+     0.0092,
+     [
+      1.375,
+      1.775,
+      0.865,
+      1.05
+     ]
+    ]
+   }
+  }
+ },
+ "seconds": 20.3
+}
