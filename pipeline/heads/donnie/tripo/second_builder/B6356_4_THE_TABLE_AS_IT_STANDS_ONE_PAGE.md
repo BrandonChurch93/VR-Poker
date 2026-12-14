@@ -12076,6 +12076,45 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   F233 fell in part; F234 stood by the first two ways and fell
   by the mesh; F235 stood. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+382. Added 12:59 PM MT Dec 14: B7827 5 (v): the paint is laid as set; the page draws less of it: the cheek shows 0.85 to 0.93 of the paint's move, the jaw's green and blue rise
+  (a sum on kept stills and the heads' own pictures; no start; no setting chosen)
+  Item 382 (B7827 5 (v), second entry, owed since B7827_3_1):
+  THE PAINT IS LAID AS SET; THE PAGE DRAWS LESS OF IT: THE CHEEK
+  SHOWS 0.85 TO 0.93 OF THE PAINT'S MOVE AND THE JAW'S GREEN AND
+  BLUE RISE. A sum on the four pictures as they stood, the one
+  start's four drawn stills and the heads' own colour pictures;
+  no start, no line typed, nothing painted, no copy opened, no
+  setting chosen. Reads, rule, F236 to F240 and b7827.why.py at
+  9f46a4816 before the sum; paper B7827_5_5_2_1_THE_PAINT_IS_LAI
+  D_AS_SET_THE_PAGE_DRAWS_LESS_OF_IT_THE_CHEEK_SHOWS_0_85_TO_0_9
+  3_OF_THE_PAINTS_MOVE_AND_THE_JAWS_GREEN_AND_BLUE_RISE.md with
+  b7827_why.reads.json (sha256 d096b249) at 1b055d289.
+  MISSES, first: my guess before the sum (the patch does not
+  fill the cheek box) was WRONG; the knee as I summed it in
+  B7827_1_1 (1.0061 on the jaw box) is far too small against the
+  drawn jaw box (1.029 to 1.051 over the paint laid), not mended
+  there yet; not blind to the drawn reads; the tone's inverse
+  checks exactly at rest and to 0.0007 on the laughs; the head's
+  light block in src/world/lights.ts NOT READ, so the paper
+  names where the gap is, not which line makes it.
+  FOUND: under the cheek box every px lies on a moved texel and
+  the paint laid is the setting's (1.351, 1.651, 1.655 film;
+  1.350, 1.650, 1.649 rough, for 1.35, 1.65, 1.65); reach, blur,
+  clip and 8 bits move part two by 0.0001 to 0.0010: THE PAINT
+  IS CLEARED. The gap is the page's, on both boxes. Of the
+  paint's move the drawn cheek box shows, before tone, r, g, b:
+  film rest 0.906, 0.928, 0.931; film laugh 0.862, 0.895, 0.900;
+  rough laugh 0.848, 0.893, 0.892; rough rest 0.905, 0.931,
+  0.930. The jaw box, red laid at 0.856, draws 0.884, 0.939,
+  0.933, 0.882 of the twin's red, and its green and blue, left
+  alone by the paint, RISE by 0.022 to 0.040. Lightness before
+  tone, drawn over paint laid: cheek 0.973 at rest, 0.959 to
+  0.961 on the laughs; jaw 1.029 to 1.031, 1.049 to 1.051. So on
+  these boxes a paint's factor is not what the page draws, and
+  every sum of settings that laid plain factors is NOT HELD.
+  Which line of the page does it is NOT KNOWN. F236, F237 fell;
+  F238 stood; F239 fell in part; F240 fell on red. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
