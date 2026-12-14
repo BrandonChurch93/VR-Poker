@@ -59,15 +59,15 @@ vertex and face normals agree within 0.36 degrees.)
    triangle of it lies more than 34.45 degrees from that mean: at
    most 46.5 below level in the head's frame, by hand. Its middle
    is 0.0245 m under the jaw box's and 0.0064 m BEHIND it, in the
-   head's frame, by the two middles. From the seat it is the jaw's lower face, not the
-   underside. The plane's -0.90 comes of laying one plane through a
+   head's frame, by the two middles. From the seat it is the jaw's
+   lower face, not the underside. The plane's -0.90 comes of laying one plane through a
    bent strip, and I do not stand on it.
 4. So part three, as I read it, sets the jaw box against a box 24 mm
    lower on much the same facing (jaw and under normals 11.97 degrees
    apart, by sum of the two): by facing alone it reads paint and
    the knee, and little of a turn of the skin away from the light
-   (shadow NOT SUMMED). Whether that
-   is what the lead means by the under-jaw is the lead's.
+   (shadow NOT SUMMED). Whether that is what the lead means by the
+   under-jaw is the lead's.
 
 ## Forecasts
 
