@@ -49,3 +49,9 @@
 2026-12-14 16:23:36 MST | 49 | about to: the third hunk of landing.ts touches my l.961 itself: read that hunk's two lines (git diff -U0 07307998 6ce09820 -- landing.ts, the lines of the hunk at -959 +961; cut at 300 characters); no file made
 2026-12-14 16:23:55 MST | 50 | about to: draft paper 45.648 (a648.md): B7951 taken; (a) the four blobs, and which of my lines the two that differ touch; file it with paper2.sh and the log (files made: a648.md alone)
 2026-12-14 16:23:55 MST | 51 | about to: file paper 45.648 with paper2.sh, the log beside it
+2026-12-14 16:23:58 MST | 52 | about to: (b) test 1: tests/table.serve.promises.test.ts by git show 6ce09820 alone: l.296 to l.345 (the test that holds l.326; cut at 260 characters); and rev-parse of its blob at 6ce09820 and 07307998; no file made
+2026-12-14 16:24:18 MST | 53 | about to: (b) test 2: tests/table.serve.promises.test.ts by git show 6ce09820 alone: l.226 to l.270 (the test that holds l.258, servePoseAt; cut at 260 characters); no file made
+2026-12-14 16:24:27 MST | 54 | about to: (b) test 3: tests/table.bought.test.ts by git show 6ce09820 alone: l.244 to l.276 (the test that holds l.267, servePoseAt; cut at 250 characters); rev-parse of its blob at both tops; no file made
+2026-12-14 16:24:38 MST | 55 | about to: (b) test 4: tests/scene.sal.serve.test.ts by git show 6ce09820 alone: l.756 to l.778 and l.1018 to l.1040 (about l.764 and l.1025, servePoseAt; cut at 240 characters); rev-parse of its blob at both tops; no file made
+2026-12-14 16:25:03 MST | 56 | about to: draft paper 45.649 (a649.md): (b) the serve group, four tests read (steps 52 to 55): YES, NO or NOT TOLD BY FILE with the line; file it with paper2.sh and the log (file made: a649.md alone)
+2026-12-14 16:25:03 MST | 57 | about to: file paper 45.649 with paper2.sh, the log beside it
