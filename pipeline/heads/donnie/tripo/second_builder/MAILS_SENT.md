@@ -2950,16 +2950,16 @@ unmoved. Nothing chosen. No bar MET. By pgrep nothing runs. The next
 follows.
 
 ## Mail on B7820 3 (iii), a next FOUND (item 365), words committed before sending, 11:56 AM MT Dec 14
-(144 words by wc -w)
+(147 words by wc -w)
 
 B7820 3 (iii), a next FOUND, 11:56 AM MT, root 1959 MB free. MISSES first:
 this is the third paper on one sentence, a mend of my own mend. Paper
 653381716, item fff7ad8ba. MENDED in place by bracket, four places (item
 365 twice, STATE's note, B7816_3_3_1): "mixed only" is right for the
-repaint's two laughs and WRONG for the cap alone, as mailed at 11:55 AM.
-Nothing new found; no sum. STILL FOUND, NOT MENDED on my list, none begun:
-the side picture's boxes by a fit; why the two U differ on the jaw box;
-texel ceilings for green and blue; his right side; whether the loader
-decodes a picture in node. Each wants a sum or a read of files; none wants
-a start. I take them in that order unless ruled. No bar MET. By pgrep
-nothing runs. The next follows.
+repaint's two laughs and WRONG for the cap alone, as mailed at 11:55 AM. No
+sum. STILL FOUND, NOT MENDED on my list, none begun: the side picture's
+boxes by a fit; why the two U differ on the jaw box; texel ceilings for
+green and blue; his right side; whether the loader decodes a picture in
+node. The first wants a copy opened (your grant); his right side may want a
+start: NOT KNOWN. I take the other three in that order unless ruled. No bar
+MET. By pgrep nothing runs. The next follows.
