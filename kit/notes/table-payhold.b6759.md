@@ -9170,3 +9170,17 @@ FORECAST of 45.334 ("a discard lies at ground + pile + half, the pile being the 
 NAMED before the sum (kit/notes/b7798/sum31.py, by sum, weak): the discards laid one after another on the three parts, each at the level the rule gives its middle; k = 3, 6, 9, 15 discards. Counted: pairs of cards at ONE level whose outlines cross by over 1 mm (boxes in one another, the whole 0.3 mm); pairs drawn in one another (1.20 mm high, levels up to 3 apart) with outlines crossing by over 1 mm.
 FORECAST: k = 3: 1 to 3 pairs at one level (a part's middle lies outside another part's card for 1 to 3 of the three pairs of parts, so the later card is laid on the felt across the earlier); k = 9: 3 to 12 box pairs at one level; drawn pairs at k = 9: 15 to 36 of 36.
 Nothing named, offered or laid. No bar MET.
+
+## 45.336 (11:16:40 AM MT, Dec 14) the sum of 45.335 (kit/notes/b7798/sum31.py, its print sum31.out.txt); the forecast; NOTMET one line Added (141 lines)
+READ in 45.335's print, as promised there: things.ts l.663 to l.667: two at the very same height: the earlier of the list is the lower; l.668: footprintHolds(g, x, z, kind): the lying thing's outline must hold the place asked, the card's own end (its middle). So "under its MIDDLE" stands by file.
+THE SUM, by sum, weak, one road:
+- a part's middle inside another part's card: part 0 in 1: yes; 0 in 2: yes; 1 in 0: NO; 1 in 2: yes; 2 in 0: yes; 2 in 1: NO. The parts' cards cross by 39.3 mm (0 with 1), 53.9 (0 with 2), 50.4 (1 with 2).
+- k = 3: levels 1, 1, 2; box pairs at one level crossing: 1 (the 1st with the 2nd); drawn pairs in one another 3 of 3; the top at level 2.
+- k = 6: levels 1, 1, 2, 3, 3, 4; box pairs 2; drawn 15 of 15; top 4.
+- k = 9: levels 1, 1, 2, 3, 3, 4, 5, 5, 6; box pairs 3; drawn 29 of 36; top 6.
+- k = 15: box pairs 5; drawn 57 of 105; top 10.
+FORECAST of 45.335: k = 3, 1 to 3 pairs at one level: STOOD (1). k = 9, 3 to 12: STOOD (3). Drawn at k = 9, 15 to 36 of 36: STOOD (29).
+SLIP: the file first held a line (hang=) that counted nothing printed; taken out and the print made again from the file as it is pushed; the numbers are the same six lines.
+TAKEN, not read: that each discard has landed before the next one's level is asked (a fold lays five at once, 4 counts apart, index.ts l.99; whether the level is asked at the start of the path or at its end: cards.ts l.258 against l.263, NOT READ whole).
+NEXT, NAMED before the read: cards.ts l.250 to l.266 (when a card's end height is reckoned: at the start of its path or at its landing), since on it hangs whether five folded cards sent at once are each laid on the one before. FORECAST: the end height is reckoned at the start (l.263, in startPath's way) AND again at the landing (l.258, layAt or a like line), so a card that lands is laid by what lies there then; five sent at once reach three parts, the 4th and 5th on parts 0 and 1 again.
+Nothing named, offered or laid. No bar MET.
