@@ -985,3 +985,33 @@ value"; my notes hold B3676 as another matter (whole_game_join.md l.4112 to 4115
 B6268 (3) in my paper. (iii) My reload page of B7955 left out that a page with no tier in its address is
 rough (src/main.ts l.79 at 07307998, MEASURED now); one line ADDED to that page, marked with its clock.
 (a) NOT HELD: no ruling by number in my notes makes the fewer-samples way the lead's alone; the words are mine.
+
+## Clock read 4:53:31 PM MT, Dec 14 — (1949) sent; B7977 taken; forecast and reads named before they are made
+
+/ free 1,691 MB. (1949) went to the lead after my clock read of 4:49:49 PM (commit
+ca280497eb2bd785c0b39ce802dfe1a73daa70e8). Watch read 4:53:23 PM: all six refs unmoved; chain alive; 0 test runs.
+
+B7977 (lead, sent after his 4:52 PM): (1949) TAKEN; my four misses as stated; my correction (the film
+minute is for a page opened with film in its address) goes to Brandon. (2) (a) NOT HELD taken; whose the
+fewer-samples way is stays NOT RULED; whether the naming files belong to a builder's gate NOT RULED; he
+states 72216020's owner as UNKNOWN in his mail (my paper: the second table's, branch
+twentyone/scratch-a8-b7175-on-0743; I say so in my next mail). NEXT (3), by git show and git grep alone at
+07307998: (a) ONE paper of at most 20 lines: every way the page's tier is set (address, stored value,
+a control in the page, a choice by the device, the begin of an immersive session), file and line each;
+which tier a headset's browser would get on the plain address; whether the tier can change once seated;
+by file is not by a headset. (b) ONE line added to my page on decision (1) if (a) changes what Brandon
+would get on a yes, else NO CHANGE in the mail. (c) ONE mail of at most 12 lines, misses first, by ~5:40 PM.
+
+Reads I will make (each on a pipe, bounded by path and by head/cut; no object written; no whole-tree grep):
+1. `git grep -n -E "tier" 07307998 -- src/main.ts src/address.ts src/core/address.ts` and
+   `git grep -l -E "\btier\b" 07307998 -- src` (names only), to find where the tier is read and set.
+2. `git grep -n -E "localStorage|sessionStorage|matchMedia|navigator\.(xr|gpu|userAgent|hardwareConcurrency|deviceMemory)|requestSession|immersive|sessionstart|setTier|tier ?=" 07307998 -- src ':!src/**/*.json'`, bounded.
+3. `git show 07307998:<file> | sed -n` of the lines beside each hit (src/main.ts around l.60 to 140,
+   the address reader, src/capture/api.ts and src/capture/headset.ts where a session begins).
+4. My page b7945_one_page_for_the_question.md (38 lines), to see what its decision (1) says.
+FORECAST: seconds: each git grep under src under 10 s (the whole-tree one this afternoon took about a
+minute; these are bounded to src); each git show under 1 s; 0 MB. What I will find: the tier comes from
+the address alone (`?tier=`), default rough (src/main.ts l.79); no stored value (storage holds only the
+memory of nights); no control in the page; no choice by the device; an immersive session draws by its own
+road (drawHeadset, one sample) whatever the tier, and does not change the tier; the tier cannot change
+once seated without a new address (a reload). Whether (a) changes my page on decision (1): forecast NO CHANGE.
