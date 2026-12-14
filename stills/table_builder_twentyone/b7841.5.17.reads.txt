@@ -43,3 +43,41 @@ B7883 CAME 2:19 PM MT (the lead's clock). GUARD: it
  compared (its "paper 4" and "paper 8" are 36a08f57 and
  fade558b of my roll-up; 0 of 200; 416 | 3; 109 | 13 |
  13; 108 | 23 | 21; 27 ticks; 316 | 75 | 0).
+
+ENTRY 17 TAKEN UP AGAIN after B7883's items (the start
+ b51f25ee, the read f9d5dee0). Written 2:32:11 PM MT.
+A CORRECTION OF MY PAPER f9d5dee0 (b7883.5.paper.txt),
+ part 3, on the pair of 5f4c66e3: I wrote "each step
+ one tick before the thing's own height takes it". By
+ the raw of 5f4c66e3 the drawn steps on 52,481, 52,484
+ and 52,490; the thing's height of stack.Donnie.0
+ takes each one tick later, that of stack.Sal.9 on the
+ SAME tick on 52,481 and 52,490 and one tick later on
+ 52,485. So: one tick before on 4 of 6, the same tick
+ on 2. Mine.
+A TOOL, /tmp/b7841i.py (pushed beside this as
+ b7841i.py.txt), parsed, not yet run. THE RULE: on each
+ tick of a pot's window (its first row's tick to its
+ last row's tick in the print), every two pieces of the
+ pot are IN ONE ANOTHER when their middles are under 63
+ mm apart flat and under 6 mm less the rim apart in
+ height; by the drawn and by the thing's place; a
+ piece's place between or after its rows is its last
+ row's before the tick. Four prints: the top's tenth,
+ OLD, N, and the top's eleventh (B7883) read on the
+ tenth's windows. Counts: ticks with a pair, pair-
+ ticks, pairs, the most on one tick; by pot. Run as:
+ python3 /tmp/b7841i.py > /home/user/prints/b7841i.raw
+ .txt; one run.
+ FORECAST
+ t1 the top's tenth: drawn pair-ticks 8,000 or more;
+    OLD under half of the top's.
+ t2 by the thing's place the top, OLD and N are within
+    10 in 100 of each other in pair-ticks.
+ t3 the eleventh on the tenth's windows is within 30
+    pair-ticks of the tenth, drawn and thing.
+ t4 ticks with a drawn pair on the top: 600 or more.
+ t5 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts (the top's
+by the later rule, OLD's and N's by the earlier).
