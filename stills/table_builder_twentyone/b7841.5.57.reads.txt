@@ -13,3 +13,28 @@ A READ OF MY OWN TOOL, NAMED BEFORE IT IS MADE:
  a1 it has under 70 lines; EARLY is told by a
     piece's drawn place being at its last drawn
     place while its thing is not at its last.
+
+r1 MADE 3:48:58 PM MT; written 3:49:29 PM MT. a1 STOOD (54
+ lines; EARLY as forecast, its lines 2 to 5 and 41).
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841az.py
+ (pushed with this line as b7841az.py.txt; tool at's
+ rules whole on the seed 1987 prints of the top
+ (b7705), OLD (b7611) and N (b7622), every pot,
+ summed over entry 55's ONE and over the other
+ seven; and entry 51's count of the pieces drawn
+ leaving before their thing; parsed, "parse ok"; a
+ parse is not a start). ONE run: python3 /tmp/
+ b7841az.py > /home/user/prints/b7841az.raw.txt,
+ then the raw's lines that do not begin "  pot at",
+ at most 20, each cut at 200. Nothing beside it.
+ FORECAST
+ b1 the pair-ticks in ONE are entry 55's: 61,726 |
+    4,288 | 4,363; AHEAD on the top 47,952.
+ b2 on the top in ONE: else EARLY is 15 to 25 in 100
+    of the pair-ticks; NEITHER under 3 in 100.
+ b3 on OLD in ONE: AHEAD 0; NEITHER more than EARLY.
+ b4 on the top in ONE at least 85 in 100 of the
+    pieces are drawn leaving before their thing; on
+    OLD and on N in ONE, none.
+ b5 in the other seven pots that count is the same
+    on the three trees.
