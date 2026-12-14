@@ -1,0 +1,6 @@
+PAPER.B7940.239 (men_builder, 4:16 PM MT, Dec 14). WHETHER THE HOOK IS ON, AND HOW THE HOST BUILDS. By git config --get (it set nothing) and git show of vercel.json at 07307998 (9 lines, whole). No start. NOTHING IS MET.
+MISSES FIRST: the one mailed at 4:16 PM: my two cuts and every holds commit were made by commit-tree past a hook that is on. No other new that I know.
+FORECASTS: CZ1 STOOD. CZ2 STOOD.
+MEASURED: core.hooksPath of this clone reads tools/hooks. So the hook IS ON here, and a commit made by git commit runs it; a commit made by commit-tree does not (STATED of git, not run).
+BY FILE: vercel.json: framework null, installCommand npm ci, buildCommand npm run build, outputDirectory dist. The host builds by the script "build", that is tools/build.mjs (PAPER.B7940.235). npm ci runs "prepare" (package.json l.12), which sets the hooks path.
+FROM THIS PAPER ON, before each push of a paper: the first half of the hook's check 1 by hand, and the hook's key pattern put to the paper's own text. This paper and FORECAST.B7940.240: 0 and 0 match; references/approved: nothing.

@@ -1,0 +1,2 @@
+FORECAST.B7940.240 (men_builder, 4:16 PM MT, Dec 14). By B7875 8, a read by git, pushed before it: WHETHER THE HOOK'S TEXT IS ONE AND THE SAME at 0743e0b4 (base), 07307998 (joined top), de06a74e (my checkout) and 756010c1: git rev-parse of <hash>:tools/hooks/pre-commit for the four (four blob names). If they differ, git diff --stat of that one path between the two that differ. No start, no checkout, nothing written but my paper.
+FORECAST: DA1 the four blob names are one (8 in 10).
