@@ -1,0 +1,4 @@
+FORECAST.B7813.14 (men_builder, 11:16 AM MT, Dec 14): a second widening of FORECAST.B7813.12, pushed before the reads.
+READ: src/scenes/table/cards.ts 538-552: pivotM 0.075 (V5's "0.10 or less" STOOD); holdPointOf(seat) = SEATS[seat].at moved MAN_HOLD.fromSeatM along its facing, at TABLE.feltY + MAN_HOLD.aboveFeltM. The numbers of MAN_HOLD and SEATS are not yet read; my .13 named the wrong words (holdUpM): a miss.
+READS: rg in src/scenes/table (browser-named left out) for the words MAN_HOLD, "export const SEATS", "export const TABLE", feltY:, and of layout.ts the lines of SEATS (Vince, Donnie, Sal) and ROWS (381 on), at most 50 lines.
+FORECAST V6: aboveFeltM is 0.20 (STATED by my PAPER.B7755.9); fromSeatM is 0.25 to 0.45; the fan's point of each of the two then lies 0.15 to 0.30 m from his row's middle.
