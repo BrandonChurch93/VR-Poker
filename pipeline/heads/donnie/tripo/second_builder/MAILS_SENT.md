@@ -3601,3 +3601,19 @@ second mail went at 4:46 PM "by my own log"; my log
 the send. The words were committed at 4:46 PM (d08bae2c5); the send was
 between the two. The same holds for "mail 4:46 PM" in item 405 and in the
 4:47 PM end note of STATE. No figure changes. For the next roll-up.
+
+## Mail on B7834 2 (c) (my 4:46 PM words "my way back before tone is by channel" are FALSE), words committed before sending, 4:59 PM MT Dec 14
+(149 words by wc -w)
+
+B7834 2 (c), a miss that changes words mailed, 4:59 PM. MISS: my 4:46 PM
+mail said my way back "before tone" is BY CHANNEL. FALSE; I had not read
+its lines. By file (b7610.driver.py 32 to 40; my 1:14 PM paper, item 384)
+it turns back the gain, the tone's two matrices and its curve, as the page
+has them. Probe: green alone halved comes back 1, 0.5, 1.
+So B7974 2 took a wrong correction: the ratios mailed as "before tone" do
+NOT fall by it. Its line for Brandon should not go as I gave it.
+STANDS, the reading: where green alone was painted, red and blue read 0.93
+BEFORE tone. The crossing lies before the tone; where: NOT TOLD.
+Also wrong: "mixes with a lightness": saturation is 1.
+Paper b8f2fe10c. Sheet made; 3 (d) follows.
+Root 1,871 MB. No bar MET. By pgrep nothing runs.
