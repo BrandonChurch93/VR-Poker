@@ -106,3 +106,35 @@ b7836d.raw.txt; one run.
     200 of length 1 to 7; 0 of 8 or more.
  q3 runs of 4 or more followed by a further row: 0 to 10
     on each print.
+
+THE TOOL RUN 1:05:01 PM MT: exit 0, 16 lines (raw
+ b7836d.raw.txt, pushed with the paper). Written 1:05:33 PM
+ MT.
+FALLEN, written before anything further:
+ q2 FELL in its count: runs followed by a further row are
+    6 on each print (lengths 2, 3, 5, 6, 7, 7); I wrote 10
+    to 200. 0 of 8 or more STOOD.
+ STOOD: q1 (200 of 200 pieces end on exactly 8 such rows,
+ on OLD and on N), q3 (4 runs of 4 or more on each).
+B7841 came at 1:04 PM while the tool ran: it grants one
+start on 07307998. This entry's paper is written by hand
+beside that start and pushed when the start is home.
+
+ROUND 4, named before it is made (for B7841 (2), my own
+papers and prints of the start of B7830 (2), to take its
+tree, its command and its floors from them):
+ a. ls /home/user/prints, names holding "b7830", names
+    with KEY left out, with wc -l; ls /tmp names holding
+    "b7830" (KEY left out).
+ b. /home/user/prints/b7830.run.txt whole (7 lines), cut
+    at 300 columns.
+ c. in /home/user/prints/b7830.2.paper.txt and in the
+    forecast file of that start named by a: the lines
+    holding "floor", "cut", "timeout", "worktree", "tree"
+    or "vitest", with line numbers, cut at 200 columns, 60
+    lines at most.
+ FORECAST
+ s1 the start of B7830 (2) ran in a worktree of its own
+    outside my home tree, by one script in /tmp, under
+    timeout 1200, with a floor of 1,500 MB on the
+    available column and 2,000 MB on /.
