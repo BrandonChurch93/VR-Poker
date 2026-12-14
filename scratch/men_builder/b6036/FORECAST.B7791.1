@@ -1,0 +1,13 @@
+FORECAST.B7791.1, the men's builder, 9:59 AM MT Dec 14. Pushed before any read of B7791 (4). No start, no fetch, no line typed, nothing written but papers. Root 1,695 MB, memory 6,804 MB, pgrep 0, checkout de06a74e, git status 0 (MEASURED 9:59 AM).
+READS NAMED (processes: git with no fetch, sed, rg, awk, cut, sort, wc, python3 for sums on typed numbers only):
+R1 my own papers in place under out/work/men/b6036: PAPER.B7784.7.md, PAPER.B7784.10.md, PAPER.B7775.4.md, PAPER.B7775.8.md, PAPER.B7775.9.md whole by sed; rg over out/work/men (my papers and notes only) for the short hashes of my 49 pieces, c1b279ea, 186b70d5 and the words MET, NOT MET, green, red, passed, failed, exit.
+R2 src/world/lights.ts l.120-225, l.860-885, l.1625-1700, l.1725-1770 by sed; rg in that one file for capStart, capKnee, uMenHandsTint, bsUp, bsNearFelt, MEN_HAND_SPECS, uMenBodyLift.
+R3 git on my own store: for-each-ref refs/heads/scratch/men_builder-*; for each tip, diff --numstat 0743e0b4...tip -- src/main.ts and log --oneline 0743e0b4..tip -- src/main.ts; the same for c1b279ea and 186b70d5.
+R4 src/scenes/sal/puppet/picture.ts whole by sed; src/world/layout.ts only at the names picture.ts takes from it (rg by those names).
+FORECASTS
+F1 (4)(i): with the skin's mean lift 0.39 in place of whole, the film hand over neck lies between my two ends of 9:43 AM: green x0.70 to x0.76, blue x0.60 to x0.64. The lift's share of the lit hand's gap falls under one half on both tiers; the hook (MEN_HAND_SPECS) is the largest single share on film; the base grades the largest on rough. Bones and skin part by at most 0.05 m of z, at most 0.25 of lift, at the fingertips and at the hand's heel.
+F2 (4)(ii): the far hand at rest: lift 0, so its gap is base grades, hook and cap alone; the cap is a limit at or under 1 that acts where z is at or under 0.04. A lift of 0.17 at a bet moves green by 5 to 8 % and blue by 3 to 5 % on the fingers only, red under 1 %.
+F3 (4)(iii): of my 49 pieces with c1b279ea and 186b70d5 (51 lines), at least 35 are NOT READ by their own hash in my papers; under 16 hold a reading; none MET.
+F4 (4)(iv): 12 to 18 of the 49 touch src/main.ts over 0743e0b4: the rows chain's 12 and some of the six of Dec 10; the held-payment chain 0; the four singles 0; c1b279ea 0.
+F5 (4)(v): picture.ts sets for each seat, beside the head's circle, a facing and 2 to 6 other places; the file is 60 to 140 lines.
+COST: 0 MB written beside papers (under 0.1 MB); each read under 20 s; no node process.
