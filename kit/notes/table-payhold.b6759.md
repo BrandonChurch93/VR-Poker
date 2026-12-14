@@ -8942,3 +8942,22 @@ A SUM NAMED, its forecast pushed in 45.311 ("a push of five lasts 40 to 60 count
 ONE MORE READ NAMED: config/showcase.json l.540 to l.557 (the game's numbers of stacks: what the most a man can push at once is), cut to 100 characters.
 ADDED FORECAST for that read, pushed before it: the config holds a cap on a raise in stacks, under 11.
 Nothing named, offered or laid. No bar MET.
+
+## 45.314 (10:54:31 AM MT, Dec 14) THE LEAST COUNTS BETWEEN TWO MEN'S ACTIONS, by file and by sum: kit/notes/b7798/sum27.py, sum27.out.txt. No start, no line typed. NOT MET: one line Added (45.314), 132 lines, nothing taken off
+SLIP in 45.313's line numbers of night.ts: "turn" waits manMove at l.210, l.211 (not "l.185 to l.186 of the second read"); "push_pot" l.222, l.223; "the step being waited on ..." l.233 to l.236 (not l.208 to l.211). 45.313's numbers of seconds stand.
+READ: config/showcase.json l.547 betStacksBeforeDraw 1; l.548 betStacksAfterDraw 2; l.549 maxRaisesPerRound 2. By sum from these (weak; the game's rule lines NOT READ): the most a man pushes in one action is 2 * (1 + 2) = 6 stacks.
+BY SUM (sum27.out.txt; 60 counts a second; today's gap of 3 counts):
+| man | far, mm | one piece on its way, counts | a push of five | of ten | of fourteen |
+|---|---|---|---|---|---|
+| Donnie | 244 to 493 | 30 to 31 | 42 to 43 | 57 to 58 | 69 to 70 |
+| Vince | 262 to 495 | 30 to 31 | 42 to 43 | 57 to 58 | 69 to 70 |
+| Sal | 248 to 524 | 30 to 32 | 42 to 44 | 57 to 59 | 69 to 71 |
+A push of six: 45 to 47 counts. The least pieces whose last is still on its way 60 counts after the first began: 11 to 12.
+SO, IN A NIGHT (the world's way; with a hand NOT SUMMED):
+- a turn (60 counts at the least after the last action): no two men's pieces are both on their way, for any push of 10 or fewer; by the config's bets at most 6.
+- the antes (30 counts apart, one stack each; the men ante Donnie, Vince, Sal by game.ts l.443, the player after): by my sums' counting (a piece is on its way from the count after it began to the count before it rests) Donnie's 30 to 31 and Vince's 30 to 31 end before the next man's begins: 0 counts with both on their way, by a margin of 0 to 1 count. sum27's own "after 30 counts 1 to 2" is a looser reckoning (rest at the count itself) and is kept as printed.
+- the pairs of two pieces both on their way that a night has are those within one man's own push: (xv)'s 8 of a push of five's 10 at today's gap, 0 from a gap of 18 counts.
+FORECASTS of 45.311: "config holds a number of seconds for a man's wait": FELL (the numbers are in src/game/gaps.ts). "The least wait between two men's actions is 60 counts or more": FELL for the antes (30), STOOD for a turn (60). "A push of five lasts 40 to 60 counts": STOOD (42 to 44). Of 45.313: "the config holds a cap on a raise in stacks, under 11": STOOD (bets of 1 and 2, 2 raises a round).
+NO SECOND ROAD for sum27's numbers beyond (xv)'s "4 * gap + 31" for a push of five (43), which lies within 42 to 44.
+Files opened outside the table's folder: src/game/gaps.ts l.14 to l.48, src/game/night.ts l.176 to l.183 and l.209 to l.236 and its "Seconds" lines, src/game/player.ts and numbers.ts, transcript.ts, events.ts by their "Seconds" lines alone, config/showcase.json. None of the men, of src/hands, of src/shop or of a head.
+Nothing named, offered or laid. No bar MET.
