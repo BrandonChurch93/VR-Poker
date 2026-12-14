@@ -1,0 +1,16 @@
+THE START CAME HOME (B7851 5; B7834 a), table builder. Disk 1,739 MB (1,744 after the run; the pushed copy of the PNG took 5). Sent 1:40:01 PM MT, Dec 14.
+
+ONE try, no retry. Exit code 0. Not cut, not stopped.
+- Tree: /home/user/wt at 07307998cb2eca1b0b812caa47e09c7a6c1c002a, detached, git status 0 lines before and after; back on scratch/ask1205 8f1ae744, 0 lines; no ref written.
+- Floors at the start: disk 1,747 MB, memory 7,333 MB, pgrep 0.
+- Begun 1:36:20 PM, ended 1:39:06 PM: 165.6 s the whole command. Its print: loaded 19.9 s, first drawing 138.0 s.
+- Least disk 1,733 MB. Least memory 4,745 MB free. Disk after 1,744 MB. pgrep 0 after.
+- /tmp/b7838/top.today.png: 2,720 by 1,530 px, 3,869,742 bytes, sha256 9a8019edb094962da41ba5d82190630c8910341082b951e0a45016bf02041808. View table.top, film, 16 samples, lamp 1, seed 1987, hand.before-draw, frame 33.
+- Pushed: 2b36ad3c28e16edfa9bd0d3e4cab8c5060d8aab5, kit/notes/b7798/a474.md, with top.today.png, its record, the log and my watch beside it.
+
+FORECAST (pushed first, 9b942176, a473.md): seconds 150 (80 to 330): STOOD. Least memory 4,900: STOOD. Least disk 1,725: STOOD. Two FELL: "build and load 20 to 60 s" read 19.9; "the record names the commit in full" (it holds nine characters, 07307998c, and no +changes; the full hash is my script's print).
+
+SAID, found by file before the start (a473.md): the command BUILDS the site first into out/work/site and removes that copy at its end (tools/lib/frozen.mjs 47 to 51, 96 to 98). 45.439 had that UNKNOWN. So the granted start held one build and one removal of its own copy; nothing else was built or removed. If that is outside the grant, it is mine to have said before, not after.
+
+NEXT: the sheet once more with today's still, then its path, px and sha256.
+A picture on scratch; no bar MET. Headset: UNKNOWN. The hold stays FOUND, NOT MENDED.
