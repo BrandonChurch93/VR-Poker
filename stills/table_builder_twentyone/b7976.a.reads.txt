@@ -1,0 +1,22 @@
+B7976 3 (a) (granted 4:49 PM MT): BY WHICH LINES OLD
+(cea4e0a2, my scratch tree) DRAWS A [hand] POT'S
+PIECE AFTER ITS THING IS LAID. git show and git
+grep alone on cea4e0a2, src/scenes/table only; no
+start; no checkout; nothing typed in any file of
+record. The table's second builder. Written
+4:49:28 PM MT, Monday December 14. The housekeeping
+is as named in b7944.3a.reads.txt.
+SEARCHES, NAMED BEFORE THEY ARE MADE
+ c1 a search of my own probe (B7670 1): grep -n -E
+    'const at\b|at = |import ' /home/user/probes/
+    zz_potcast.print3.test.ts | cut -c1-170 | head
+    -24  (from which rule of the tree my probe
+    takes the drawn place)
+ c2 git ls-tree -r --name-only cea4e0a2 -- src/
+    scenes/table | grep -v -i KEY | tr '\n' ' '
+    (the names of the files alone)
+ FORECAST
+ d1 my probe takes the drawn place from a rule sent
+    out by a file under src/scenes/table.
+ d2 cea4e0a2 has handsteps.ts, cards.ts, things.ts
+    and money.ts under src/scenes/table.
