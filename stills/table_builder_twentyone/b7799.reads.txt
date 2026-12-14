@@ -74,3 +74,21 @@ ROUND 3, named at 10:34:42 AM MT: a read of my own two tools, no start
  /tmp/b7799a.py and /tmp/b7799lib.py, each whole, lines 1 to the
  end (my own writing, 1,678 and 3,568 bytes), to find by their
  head lines which item of B7799 they were written for.
+
+ROUND 3 as made, written at 10:35:14 AM MT
+ The two tools read whole. b7799a.py's head line: "B7799 2 (i),
+ first sum: what stands, on every printed tick, by the printed
+ poses and by my poses by share. No start." The helper's head:
+ "B7799 2: helpers for sums on the print of the one start of
+ B7787." So the first sum was written for 2 (i). Whether 2 (i)
+ asks more than it I cannot tell from my papers: UNKNOWN.
+ Also printed, not named: the file times of the print and of the
+ tool by date -r, to set right the time I wrote in round 2 as
+ made without having read it (a miss; the times are below).
+
+ROUND 4, named at 10:35:14 AM MT: the same sum again, no start
+ timeout 300 python3 /tmp/b7799a.py > /tmp/b7799.a2.raw.txt;
+ its EXIT; cmp with b7799.a.raw.txt; wc -l. To see the EXIT I
+ did not see, and that the print is the one I read.
+ FORECAST: EXIT 0; cmp says nothing (the same byte for byte);
+ 66 lines.
