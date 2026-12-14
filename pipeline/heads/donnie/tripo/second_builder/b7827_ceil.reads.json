@@ -1,0 +1,427 @@
+{
+ "what": "B7827 5 (i): the texel ceilings of the paint for green and blue (red beside), on the page's two heads as they stand; by sum; no head written, nothing painted, no start, no copy opened",
+ "tiers": {
+  "film": {
+   "the file": [
+    "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+    "db9ba1f1",
+    7731296
+   ],
+   "the paint's size": [
+    2048,
+    2048
+   ],
+   "the blotch's texels": {
+    "texels": 166108,
+    "of them with weight over 0": 166108,
+    "mean weight": 0.991,
+    "greatest value as it stands: red, green, blue": [
+     0.807,
+     0.2623,
+     0.2582
+    ],
+    "the 95 in 100 value: red, green, blue": [
+     0.7379,
+     0.2423,
+     0.2232
+    ],
+    "LEAST ceiling (the first texel clips): red, green, blue": [
+     1.2733,
+     3.8792,
+     4.0037
+    ],
+    "ceiling at 5 in 100 of the set's texels: red, green, blue": [
+     1.3552,
+     4.1947,
+     4.5553
+    ],
+    "ceiling at 1 in 100: red, green, blue": [
+     1.3416,
+     4.0622,
+     4.3059
+    ],
+    "share clipped by channel at factor 1.35, 1.65, 1.65": [
+     0.0204,
+     0.0,
+     0.0
+    ],
+    "share clipped by channel at factor 1.35, 2.40, 2.40": [
+     0.0204,
+     0.0,
+     0.0
+    ]
+   },
+   "the cheek patch's texels (weight over 0)": {
+    "texels": 243483,
+    "of them with weight over 0": 243483,
+    "mean weight": 0.79,
+    "greatest value as it stands: red, green, blue": [
+     0.807,
+     0.3095,
+     0.2705
+    ],
+    "the 95 in 100 value: red, green, blue": [
+     0.7379,
+     0.2542,
+     0.2346
+    ],
+    "LEAST ceiling (the first texel clips): red, green, blue": [
+     1.2733,
+     3.8485,
+     4.0037
+    ],
+    "ceiling at 5 in 100 of the set's texels: red, green, blue": [
+     1.3609,
+     4.2203,
+     4.5553
+    ],
+    "ceiling at 1 in 100: red, green, blue": [
+     1.3416,
+     4.0617,
+     4.2635
+    ],
+    "share clipped by channel at factor 1.35, 1.65, 1.65": [
+     0.0145,
+     0.0,
+     0.0
+    ],
+    "share clipped by channel at factor 1.35, 2.40, 2.40": [
+     0.0145,
+     0.0,
+     0.0
+    ]
+   },
+   "the cheek box's texels": {
+    "texels": 23630,
+    "of them with weight over 0": 23630,
+    "mean weight": 1.0,
+    "greatest value as it stands: red, green, blue": [
+     0.7454,
+     0.2232,
+     0.2159
+    ],
+    "the 95 in 100 value: red, green, blue": [
+     0.7231,
+     0.2159,
+     0.2051
+    ],
+    "LEAST ceiling (the first texel clips): red, green, blue": [
+     1.3416,
+     4.4797,
+     4.6326
+    ],
+    "ceiling at 5 in 100 of the set's texels: red, green, blue": [
+     1.383,
+     4.6326,
+     4.8762
+    ],
+    "ceiling at 1 in 100: red, green, blue": [
+     1.369,
+     4.5553,
+     4.793
+    ],
+    "share clipped by channel at factor 1.35, 1.65, 1.65": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share clipped by channel at factor 1.35, 2.40, 2.40": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "the jaw box's texels": {
+    "texels": 19079,
+    "of them with weight over 0": 18708,
+    "mean weight": 0.9601,
+    "greatest value as it stands: red, green, blue": [
+     0.7991,
+     0.3185,
+     0.2831
+    ],
+    "the 95 in 100 value: red, green, blue": [
+     0.7305,
+     0.314,
+     0.2747
+    ],
+    "LEAST ceiling (the first texel clips): red, green, blue": [
+     1.2942,
+     3.1393,
+     3.5856
+    ],
+    "ceiling at 5 in 100 of the set's texels: red, green, blue": [
+     1.383,
+     3.2313,
+     3.6969
+    ],
+    "ceiling at 1 in 100: red, green, blue": [
+     1.3423,
+     3.1848,
+     3.6406
+    ],
+    "share clipped by channel at factor 1.35, 1.65, 1.65": [
+     0.0129,
+     0.0,
+     0.0
+    ],
+    "share clipped by channel at factor 1.35, 2.40, 2.40": [
+     0.0129,
+     0.0,
+     0.0
+    ]
+   },
+   "the jaw patch's texels (weight over 0)": {
+    "texels": 35905,
+    "of them with weight over 0": 35905,
+    "mean weight": 0.6565,
+    "greatest value as it stands: red, green, blue": [
+     0.807,
+     0.3231,
+     0.2831
+    ],
+    "the 95 in 100 value: red, green, blue": [
+     0.7231,
+     0.314,
+     0.2747
+    ],
+    "LEAST ceiling (the first texel clips): red, green, blue": [
+     1.2886,
+     3.1393,
+     3.5856
+    ],
+    "ceiling at 5 in 100 of the set's texels: red, green, blue": [
+     1.3867,
+     3.2317,
+     3.6969
+    ],
+    "ceiling at 1 in 100: red, green, blue": [
+     1.3552,
+     3.1854,
+     3.6411
+    ],
+    "share clipped by channel at factor 1.35, 1.65, 1.65": [
+     0.007,
+     0.0,
+     0.0
+    ],
+    "share clipped by channel at factor 1.35, 2.40, 2.40": [
+     0.007,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "rough": {
+   "the file": [
+    "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+    "6d6ee6fb",
+    3489212
+   ],
+   "the paint's size": [
+    1024,
+    1024
+   ],
+   "the blotch's texels": {
+    "texels": 19859,
+    "of them with weight over 0": 19859,
+    "mean weight": 0.9855,
+    "greatest value as it stands: red, green, blue": [
+     0.7758,
+     0.2423,
+     0.2384
+    ],
+    "the 95 in 100 value: red, green, blue": [
+     0.7305,
+     0.2307,
+     0.2159
+    ],
+    "LEAST ceiling (the first texel clips): red, green, blue": [
+     1.3313,
+     4.3314,
+     4.5531
+    ],
+    "ceiling at 5 in 100 of the set's texels: red, green, blue": [
+     1.3693,
+     4.4762,
+     4.7124
+    ],
+    "ceiling at 1 in 100: red, green, blue": [
+     1.3557,
+     4.3872,
+     4.6346
+    ],
+    "share clipped by channel at factor 1.35, 1.65, 1.65": [
+     0.002,
+     0.0,
+     0.0
+    ],
+    "share clipped by channel at factor 1.35, 2.40, 2.40": [
+     0.002,
+     0.0,
+     0.0
+    ]
+   },
+   "the cheek patch's texels (weight over 0)": {
+    "texels": 33571,
+    "of them with weight over 0": 33571,
+    "mean weight": 0.7208,
+    "greatest value as it stands: red, green, blue": [
+     0.7758,
+     0.3095,
+     0.2664
+    ],
+    "the 95 in 100 value: red, green, blue": [
+     0.7305,
+     0.2542,
+     0.2307
+    ],
+    "LEAST ceiling (the first texel clips): red, green, blue": [
+     1.3313,
+     4.2665,
+     4.5531
+    ],
+    "ceiling at 5 in 100 of the set's texels: red, green, blue": [
+     1.3818,
+     4.4803,
+     4.7528
+    ],
+    "ceiling at 1 in 100: red, green, blue": [
+     1.3621,
+     4.406,
+     4.646
+    ],
+    "share clipped by channel at factor 1.35, 1.65, 1.65": [
+     0.0012,
+     0.0,
+     0.0
+    ],
+    "share clipped by channel at factor 1.35, 2.40, 2.40": [
+     0.0012,
+     0.0,
+     0.0
+    ]
+   },
+   "the cheek box's texels": {
+    "texels": 4223,
+    "of them with weight over 0": 4223,
+    "mean weight": 1.0,
+    "greatest value as it stands: red, green, blue": [
+     0.7379,
+     0.2232,
+     0.2122
+    ],
+    "the 95 in 100 value: red, green, blue": [
+     0.7231,
+     0.2159,
+     0.2051
+    ],
+    "LEAST ceiling (the first texel clips): red, green, blue": [
+     1.3552,
+     4.4799,
+     4.7119
+    ],
+    "ceiling at 5 in 100 of the set's texels: red, green, blue": [
+     1.383,
+     4.6327,
+     4.8762
+    ],
+    "ceiling at 1 in 100: red, green, blue": [
+     1.369,
+     4.5591,
+     4.793
+    ],
+    "share clipped by channel at factor 1.35, 1.65, 1.65": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "share clipped by channel at factor 1.35, 2.40, 2.40": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "the jaw box's texels": {
+    "texels": 3270,
+    "of them with weight over 0": 3270,
+    "mean weight": 0.9716,
+    "greatest value as it stands: red, green, blue": [
+     0.7758,
+     0.314,
+     0.2789
+    ],
+    "the 95 in 100 value: red, green, blue": [
+     0.7305,
+     0.314,
+     0.2747
+    ],
+    "LEAST ceiling (the first texel clips): red, green, blue": [
+     1.3263,
+     3.1848,
+     3.6406
+    ],
+    "ceiling at 5 in 100 of the set's texels: red, green, blue": [
+     1.383,
+     3.2314,
+     3.6969
+    ],
+    "ceiling at 1 in 100: red, green, blue": [
+     1.351,
+     3.1887,
+     3.6465
+    ],
+    "share clipped by channel at factor 1.35, 1.65, 1.65": [
+     0.0095,
+     0.0,
+     0.0
+    ],
+    "share clipped by channel at factor 1.35, 2.40, 2.40": [
+     0.0095,
+     0.0,
+     0.0
+    ]
+   },
+   "the jaw patch's texels (weight over 0)": {
+    "texels": 7259,
+    "of them with weight over 0": 7259,
+    "mean weight": 0.6069,
+    "greatest value as it stands: red, green, blue": [
+     0.807,
+     0.3231,
+     0.2831
+    ],
+    "the 95 in 100 value: red, green, blue": [
+     0.7305,
+     0.314,
+     0.2747
+    ],
+    "LEAST ceiling (the first texel clips): red, green, blue": [
+     1.3263,
+     3.1848,
+     3.6406
+    ],
+    "ceiling at 5 in 100 of the set's texels: red, green, blue": [
+     1.3972,
+     3.2509,
+     3.6987
+    ],
+    "ceiling at 1 in 100: red, green, blue": [
+     1.3623,
+     3.2067,
+     3.6813
+    ],
+    "share clipped by channel at factor 1.35, 1.65, 1.65": [
+     0.0043,
+     0.0,
+     0.0
+    ],
+    "share clipped by channel at factor 1.35, 2.40, 2.40": [
+     0.0043,
+     0.0,
+     0.0
+    ]
+   }
+  }
+ }
+}
