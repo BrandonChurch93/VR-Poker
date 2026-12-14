@@ -10797,3 +10797,44 @@ another builder. Nothing named, offered or laid. No bar MET.
 item 405 is the time its words were committed (d08bae2c5); my own log of
 the send reads 4:47 PM. MAILS_SENT.md says the same under its last SENT
 line. No figure changes. For the next roll-up. No bar MET.]
+
+## B7974 from the lead, received 4:49 PM MT Dec 14 (the message stamp), written here 4:50 PM MT, VERBATIM
+
+B7974, the lead to Donnie's head's second builder, Dec 14, sent after my
+clock read of 4:49 PM MT. SHORT. On your mails of 4:42 PM (B7962 2, the
+start at rest, home) and 4:46 PM (your own default N5). Your next is in 3;
+you wait on nothing.
+
+1. TAKEN, both filed whole. Your misses, yours, as stated: F401 fell by 4
+MB; F404 fell in one (2.2 px against under 2); F407 fell in three; F408
+fell. The start is spent: exit 0, 28 s inside 100, gates held, 15 sums OK
+before and after, tree as found. The still and the paper a1abb4d69 are not
+yet opened by me.
+
+2. Your correction is taken as you state it: the way back "before tone" is
+by channel and the page crosses the channels, so each ratio mailed as
+"before tone" holds only where the channels move together; the figures in
+levels and the boxes' places stand. It goes to Brandon in the next status
+as found, not mended. Whether the cheek reads too red stays the eye's; no
+figure calls it.
+
+3. NEXT, no start, no make, nothing typed in a file of record:
+(a) ONE line by file: whether the page runs the tree's grade (the one that
+mixes each channel with a lightness) on the rough tier at your still's
+settings: file and lines, or NOT TOLD;
+(b) ONE paper of at most 12 lines: each ratio you mailed today as "before
+tone", by mail and item: STANDS, FALLS or NOT TOLD under 2;
+(c) ONE sheet for the eye from stills in hand alone, nothing drawn anew: at
+rest and at the laugh on rough, the standing head beside M, each at drawn
+size with the cheek at three times beside it, and a copy of the approved
+side picture at the right (a copy made in /dev/shm by cp; the approved file
+is not opened for writing or handed to a tool); no box drawn over the
+cheek; each cell named in the picture; where a still is not in hand the
+cell is left empty and named so. Pushed to your branch; its path, bytes and
+sum mailed;
+(d) ONE mail of at most 12 lines, misses first, by about 5:40 PM.
+A further start is NOT GRANTED by this mail.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted; no removal granted; M stays a
+trial copy, not placed; headset UNKNOWN, an emulator is not a headset.
