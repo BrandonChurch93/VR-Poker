@@ -1,0 +1,77 @@
+ENTRY 66, MY OWN DEFAULT: ENTRY 63'S SPLIT ON THE
+SEED 2 PRINTS OF MY SCRATCH TREES OLD, N AND A. The
+table's second builder. Written 4:06:02 PM MT, Monday
+December 14. No start; no removal; nothing typed in
+any file of record. Sums on three prints in hand,
+cast by my probes and NOT CAST by the first table.
+One seed (2). My probe gives a piece no further row
+after 8 still counts. Headset: UNKNOWN. N, C and
+OLD stay scratch; nothing is offered. The looks,
+the tool and the forecasts were pushed first
+(b7841.5.66.reads.txt, 83 lines; the tool whole as
+b7841bf.py.txt in e1265ef1).
+
+A MISS, said first: a look named for three prints
+was made over eight names, so the first lines of
+five raw and sum files of my own earlier prints
+were looked at. No number hangs on them.
+
+THE PRINTS (in /home/user/prints/; MEASURED by wc -l
+and the awk of the reads file, l3)
+ OLD cea4e0a2  b7640.potcast.cea4e0a2.s2.ticks.txt
+     14,206 lines; "path" 11,757; "rest" 2,437
+ N 5a950737    b7599.p3.potcast.5a950737.s2.ticks.txt
+     14,265 lines; "path" 11,757; "rest" 2,496
+ A 1679c4e3    b7494.p4.potcast.1679c4e3.s2.ticks.txt
+     14,206 lines; "path" 11,757; "rest" 2,437
+ (the top's, entry 63: 14,314 lines; "path" 11,757;
+ "rest" 2,545.) Each has 11 heads besides its first.
+
+MEASURED (python3 /tmp/b7841bf.py, one run, exit 0;
+raw in /home/user/prints/b7841bf.raw.txt, not
+pushed). The six pots; entry 60's rule of a pair
+and of BEFORE, AFTER and UNDER WAY, unchanged.
+ PAIR-TICKS WITH A PIECE UNDER WAY
+          all     both    one of  both    both
+                  "path"  each    "rest"  "path"
+                                          in 100
+  TOP  23,124   22,967     156       1     99.3
+  A     3,086    2,690     395       1     87.2
+  OLD     913      842      70       1     92.2
+  N       926      855      70       1     92.3
+  (TOP's line is entry 63's. The last column:
+  python3 -c "print(' '.join('%.1f'%(100*a/b) for
+  a,b in ((842,913),(855,926),(2690,3086),(22967,
+  23124))))".)
+ BOTH BEFORE: 551 on each of the three, all both
+ "path" (TOP 60, all both "path").
+ BOTH AFTER: 12 on each of the three, all both
+ "rest" (TOP the same).
+ PIECE-TICKS by the piece's own state and word
+            BEFORE   UNDER WAY       AFTER
+            "path"   "path" "rest"   "path" "rest"
+  TOP          280    5,203     18      669  3,828
+  A          3,153    2,390     18      609  3,828
+  OLD        3,153    1,757     18    1,242  3,828
+  N          3,153    1,767     18    1,232  3,828
+  No piece BEFORE has the word "rest" on any of the
+  four. Rows with a field 7 that is neither word: 0
+  on each.
+
+FORECASTS
+ FELL: n2 (the first look's names were of earlier
+ prints); q3 for A (87.2 in 100, not over nine in
+ ten).
+ STOOD: n1, n3, q1, q2, q4.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Whether takeSince is set on any piece (my probes
+   print none).
+ - Whether things.ts or cards.ts on OLD, N or A
+   holds the lines entries 62 and 64 read on the
+   top: they are read on the top alone.
+ - Seed 1987 on OLD, N or A; C on either seed.
+ - What is seen from a seat. Nothing is run but the
+   sum.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
