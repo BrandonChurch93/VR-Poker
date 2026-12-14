@@ -590,3 +590,9 @@ B7912 (lead, sent after his 3:09 PM read), key parts: (1) the run of (1934) TAKE
 Watch read 3:12:23 PM: nothing moved, / free 1,695 MB.
 
 Pushed with this entry, before the sitting: `kit/notes/whole_game_join_tools/b7773/b7912_one_sitting.sh` (sha256 320c6bedb6d9fa5482cc26a800bb7642d3bd47b1f201d205daa13b6e672b1589) and `b7912_one_sitting.forecast.md`.
+
+## 3:17:06 PM MT, Dec 14 — B7912 (4): the one sitting made, once; result
+
+Script pushed first in 02e429857ea56f7994c390e29d183c5ff5120094. Sitting 3:15:08 to 3:15:48 PM. Start one (type check): exit 0, 10.124 s, 0 error lines. Start two (3 files): exit 0, 26.135 s, 61 rows, 61 passed, 0 failed. Put back: tool 9020625a, new test out of the tree, status 0, HEAD 07307998, dist 3,915 files with the same digest, 0 files in the temporary folder, 0 chrome. / 1,695 MB throughout. Whole: `kit/notes/whole_game_join_tools/b7773/b7912_one_sitting.result.md` and the four files beside it.
+
+Found beside: tests/tools.files.test.ts leaves one `tools-test-picture-<pid>.png` in out/work/copies each run (25 there, 85,550 bytes). Not removed.

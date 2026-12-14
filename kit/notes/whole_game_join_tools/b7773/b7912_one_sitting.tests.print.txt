@@ -1,0 +1,27 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓  unit  tests/tools.hostignore.test.ts (34 tests) 4547ms
+     ✓ prints the row for a small site and keeps it in the record  2236ms
+     ✓ REFUSES the same site with a file of an ignored folder in it  2285ms
+ ✓  unit  tests/tools.hostcredits.test.ts (5 tests) 19431ms
+     ✓ REFUSES a build that holds the music and does not carry every credit line of the config  6210ms
+     ✓ REFUSES a build that holds the words "supplied by Brandon Church", wherever they are  10008ms
+     ✓ PASSES a build that holds the music and carries the five lines, and a build without the music  3171ms
+ ✓  unit  tests/tools.files.test.ts (22 tests) 24608ms
+     ✓ ends the first sum at the Sit down button on a page, and prints the second sum: a site that asks for 27 MB after its button passes, the same 27 MB before it fails  4348ms
+     ✓ checks a small site as it stands: sizes, the first load, no outside call, the headset permission, a record  10974ms
+     ✓ writes crops whose pixels are the frame's pixels, unscaled, each with a record  1628ms
+     ✓ crops an approved picture only from its copy, and answers wrong usage with exit 2  755ms
+     ✓ draws the frame beside a copy of its picture at the same size, labelled, with a record  2465ms
+     ✓ answers wrong usage with exit 2  451ms
+     ✓ answers wrong usage with exit 2 before any page is opened  755ms
+     ✓ copies a chosen output and its record to a tracked folder, once, and never over another file  733ms
+     ✓ answers wrong usage with exit 2 and writes nothing on --dry  575ms
+
+ Test Files  3 passed (3)
+      Tests  61 passed (61)
+   Start at  22:15:21
+   Duration  25.04s (transform 441ms, setup 0ms, import 597ms, tests 48.59s, environment 0ms)
+
+JSON report written to /dev/shm/b7879/tests_one_start.json
