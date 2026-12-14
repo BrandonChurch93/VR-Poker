@@ -78,3 +78,26 @@ ROUND 2, named at 10:57:52 AM MT: item 3, ONE sum, no start
       degrees on the minus side.
   Under 300 seconds.
  No file under src, config or tests is opened.
+
+ROUND 2 as made: run once, EXIT 0, 37 seconds, 49 lines in
+ b7810.raw.txt (pushed beside this).
+ FORECASTS THAT STOOD: (i) before the way C 0 and 0; H 0 and 0
+  with the fingers not turned; H 0 and 0 at -105 to -180 and
+  at +120 to +180; H over 0 at some turn between (+15 to +90).
+  (ii) the least turn of a card in a tick with C 0 on both ways
+  is more than 89.4 degrees: it is 117.4. Under 300 seconds.
+ FORECAST THAT FELL, written before anything further:
+  (ii) "the least turn of the fingers lies between 95 and 105
+  degrees on the minus side": FELL; it is 87 degrees.
+
+ROUND 3, named at 10:59:05 AM MT: item 4, first reads of
+F = src/scenes/sal/built/serve.ts at J, by git show alone
+ a. git show 07307998:F | wc -l.
+ b. the line NUMBERS alone (no line's words) of the lines of F
+    that match -i -E '_[123]_L|curl|grip|finger|knuck|splay',
+    folded into runs (first-last).
+ c. the line number and the first 90 characters of each line
+    of F that begins at column 0 with export, const, function,
+    type or interface (the heads of its parts), to choose the
+    ranges that round 4 will name.
+ Under src only F is opened; nothing under config or tests.
