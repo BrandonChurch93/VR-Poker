@@ -9551,3 +9551,7 @@ Paper B7827_5_3_1 at 73f3554f2 (forecasts and tools 5ec9294a5, 58b34ff9c; sums b
 ## B7827 5 (iv) answered on paper (the light's builder's front cheek against my cheek box), 12:48 PM MT Dec 14 (B7827; item 380)
 
 Paper B7827_5_4_1 at 6470630be (read named ec45fd64c; tools 93af2c718, 4cdc5059a). His front cheek is one point in the room, 0.72, 1.18, 0.05; by the fit of B7328 it is x 0.0714, y -0.1038, z 0.0614 in the head's rest position: 0.0568 m below my cheek box's middle flat, inside the jaw's outer box, 0.0857 m from my cheek box's middle in three, and 0.068 m forward of the seen skin at its own x, y. NOT the same place. My cheek box's middle in the room: 0.7806, 1.2375, 0.0541. His copy of the paper: /dev/shm/s1/b7827/light_paper.json and .md, in no commit; the one read is SPENT. OWED on paper: my cheek box's normal in the room.
+
+## B7827 5 (v), first entry, answered on paper (my boxes' middles and normals in the room), 12:53 PM MT Dec 14 (B7827; item 381)
+
+Paper B7827_5_5_1 at 5592f372c (tools 0de012c1b, ba29cc965). Cheek box: middle 0.7806, 1.2375, 0.0541 in the room, facing -0.7872, -0.0779, 0.6117: HELD. Jaw box: 0.7729, 1.1783, 0.0299, facing -0.8196, -0.1948, 0.5388: HELD. Under-jaw and outer NOT held. The under-jaw box's seen skin faces sideways (y -0.2756 in the room), 11.97 degrees from the jaw box's: it is the jaw's lower face as the seat sees it. OWED on paper: where on the seat's stills skin does face down, if any px of it is seen.

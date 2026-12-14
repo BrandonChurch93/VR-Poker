@@ -12029,6 +12029,42 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   mine. F228, F229, F230 stood; F231 fell; F232 fell in part. No
   bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+381. Added 12:53 PM MT Dec 14: B7827 5 (v): my cheek and jaw boxes' middles and normals in the room are held; the under-jaw box's seen skin faces sideways, not down
+  (by sum on the fit and the home tree's film head, read only; no start)
+  Item 381 (B7827 5 (v), first entry, owed by 5 (iv)): MY CHEEK
+  AND JAW BOXES' MIDDLES AND NORMALS IN THE ROOM ARE HELD; THE
+  UNDER-JAW BOX'S SEEN SKIN FACES SIDEWAYS, NOT DOWN. By sum on
+  the fit of B7328 and the home tree's film head, read only; no
+  start, no line typed, nothing painted. Rule, F233, F234 and
+  b7827.boxnormal.py at 0de012c1b before the first sum; the
+  third way, F235 and b7827.boxnormal2.py at ba29cc965 before
+  the second; paper B7827_5_5_1_MY_CHEEK_AND_JAW_BOXES_MIDDLES_A
+  ND_NORMALS_IN_THE_ROOM_ARE_HELD_AND_THE_UNDER_JAW_BOXS_SEEN_SK
+  IN_FACES_SIDEWAYS_NOT_DOWN.md with b7827_boxnormal.reads.json
+  and b7827_boxnormal2.reads.json at 5592f372c, two lines
+  wrapped at the next commit.
+  MISSES, first: the first rule's second way was weak (it
+  overstates the normal's y) and I saw it only on the output;
+  F233, F235 not blind; the paper was first committed with a
+  line over 76 columns; the fit is a model of one still at rest;
+  a normal picture on the skin NOT CHECKED; the under-jaw box
+  was chosen by me after two reads, and what its skin faces was
+  not looked for till now.
+  FOUND: cheek box, middle 0.7806, 1.2375, 0.0541 in the room,
+  facing -0.7872, -0.0779, 0.6117 by the mesh's own normals (67
+  triangles), 2.24 degrees from the plane through its seen px,
+  9.79 from the line to the seat: HELD. Jaw box, middle 0.7729,
+  1.1783, 0.0299, facing -0.8196, -0.1948, 0.5388, 1.41 degrees:
+  HELD. Under-jaw and outer boxes NOT held (48.28, 33.73
+  degrees). NEW: the under-jaw box's seen skin does not face
+  down: its mean normal's y is -0.2756 in the room, 11.97
+  degrees from the jaw box's facing, its middle 0.0245 m lower.
+  From the seat it is the jaw's lower face. So part three, by
+  facing alone, sets the jaw against a box of much the same
+  facing; whether that is the lead's under-jaw is the lead's.
+  F233 fell in part; F234 stood by the first two ways and fell
+  by the mesh; F235 stood. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
