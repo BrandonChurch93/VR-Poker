@@ -20,3 +20,18 @@ and as it was for the tenth (B7715):
  FORECAST: e1 the run file holds the command whole;
  e2 the eleventh's sha256 is bd7ed022...2af9 and it
  has 493 lines.
+
+READS (a), (b) MADE 2:20:33 PM MT; written 2:20:45 PM MT.
+FALLEN, written before anything further:
+ e1 FELL: the run file (8 lines) is a runner's print
+    and does not hold the vitest command. It gives:
+    floor 5,000 MB available before the start, floor
+    2,000 MB on /, 206 s by the wall, a bound of 590
+    s, available at the least 6,608 MB, disk at the
+    least 7,772 MB, read each second; "Duration
+    204.66s"; home read after.
+NAMED BEFORE IT IS MADE, besides (c) and (d) above:
+ (e) ls /tmp, names holding b7715 or ending .sh (no
+     name B7539 bars): names alone; then, if a runner
+     of B7715 is there, wc -l of it and the whole of it
+     (at most 90 lines, cut -c1-400).
