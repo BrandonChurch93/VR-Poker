@@ -65,4 +65,28 @@ laugh needs its own stills with a light at 0 (starts; their
 forecast would be mailed and held, B7898 2). Either way: no bar
 MET by it; the jaw's laugh numbers stay NOT HELD; the eye last.
 
+[Added after the first read came home and BEFORE the second.
+Home: F324, F326, F327, F328 STOOD; F325 FELL on all four cells
+(M: the sum's largest 0.0199 film, 0.0195 rough, beside the
+plain's 0.0305, 0.0313: the two lightness numbers come right,
+the two red over green numbers come wrong; K changes the cheek
+only and every row is the same). The numbers go in the result
+paper. A MISS found by file on the way: my knee's mask has had
+no z term all day; lights.ts 1424 has one (smoothstep(-0.025,
+-0.005, z of the rest place)).
+
+Second read, tool b7907.laughwhere.py (pushed with this): WHERE
+the sum misses, by box and by half; the paint under the px; the
+knee's z term. NOT blind: I hold the first read.
+- F329: in the laugh the red over green miss sits in the JAW:
+  the one-still sum over the drawn, red over green, 0.975 to
+  0.990 on the jaw, film and rough; within 0.005 of 1 on the
+  cheek and the under.
+- F330: under the jaw's px the paint laid is less even in the
+  laugh than at rest: the share within 0.02 of the box's median
+  on red falls by over 10 in 100 (the laugh's box reaches past
+  the patch that was painted). A guess.
+- F331: the knee's z term is 1 on every px of every box, rest
+  and laugh: leaving it out changed nothing.]
+
 No bar MET. Nothing named, offered or laid.
