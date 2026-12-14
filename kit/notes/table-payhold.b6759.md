@@ -9353,3 +9353,9 @@ READ: (1) config/showcase.json l.557: "dealer": "Sal". FORECAST "the dealer is S
 SO: 45.356's rule is by file the same on 0743e0b4 as on 8f1ae744: "TAKEN" there is now BY FILE. The 101 pots written alone are at the DEALER's seat. A pot the player wins is stamped to the dealer (index.ts l.52, l.171), and the dealer's own for it are "pull in the pot" and "gather the cards" (handsteps.ts l.391). Whether the 101 are the player's pots or Sal's own: the dump does not say who won; NOT READ.
 NEXT, NAMED before it is made: git diff -U0 0743e0b4 8f1ae744 -- src/scenes/table/money.ts, the hunks' heads and whether any lies in potTo (l.313 to l.351 on 8f1ae744). FORECAST: none changes potTo's sends (the 3 counts, the stamp); the change is in the lay (makeMoney) or the push.
 Nothing named, offered or laid. No bar MET.
+
+## 45.358 (11:38:28 AM MT, Dec 14) 45.357's read made; the forecast
+READ: git diff -U0 0743e0b4 8f1ae744 -- src/scenes/table/money.ts, the hunks' heads (new side): l.14 (an import), l.163, l.193 (HEAP numbers), l.225 to l.255, l.263, l.275, l.277 to l.278 (freePotPlace), l.286 to l.290 (toPot). None lies in potTo (l.313 to l.351).
+FORECAST of 45.357 ("none changes potTo's sends; the change is in the lay or the push"): STOOD (the push's place in the pot).
+SO, by file: what sends a pot out, stamps it, writes it alone and draws it alone (money.ts potTo, handsteps.ts, onmove.ts) is the same on 0743e0b4 and on 8f1ae744. The dump's count on 0743e0b4 (101 of 410 pots written alone, all at the dealer's seat) is so a count of the same rule; the nights themselves on 8f1ae744 (where the pot's pieces lie differs; the men's side NOT READ) are not counted: no start.
+Nothing named, offered or laid. No bar MET.
