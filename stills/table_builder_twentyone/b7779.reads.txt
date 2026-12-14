@@ -160,3 +160,14 @@ ROUND 6 as made, written at 9:33:34 AM MT
  a 42.5; b 24.9; c 0.0580 and 25.4; d 5 steps of 21.74, share
  0.444, 25.84 degrees; e 81.0 at the hand, 166.1 at the check,
  first over 250 at share 0.444 (255.6), 349.3 at 0.222.
+
+ROUND 7, named at 9:34:02 AM MT, before any of it is made: the four
+ things the paper d2604e11 left UNKNOWN in its A 4, by file on
+ 07307998
+ 7a. src/scenes/table/cards.ts: a search for "layFanOnItsWay"
+     (line numbers alone), then its definition, 30 lines at most.
+ 7b. tests/scene.sal.smoke-track.test.ts l.389 to 412.
+ 7c. tests/scene.sal.transitions.test.ts l.1021 to 1034.
+ 7d. tests/table.carryfan.test.ts l.108 to 135;
+     tests/table.heldcards.test.ts l.187 to 200.
+ Nothing else is read in this round.
