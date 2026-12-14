@@ -3190,3 +3190,20 @@ head, felt 0, 100 s.
 a86438867: brackets; items 388-390.
 Root 1919 MB. No bar MET. Nothing named, offered or laid. By pgrep nothing
 runs.
+
+## Mail on B7863 4 (B7834 2 (c), (d): my 100 s was wrong; the bound and the floor), words committed before sending, 1:58 PM MT Dec 14
+(147 words by wc -w)
+
+B7863 4, 1:58 PM. MISS, mine: my "100 s" was WRONG. By my records a film
+still at rest takes 113.7 and 117.9 s; least memory 2,233 and 2,044 MB. As
+granted (bound 100 s, memory floor 3,000 MB) it would be cut, no still. NO
+START made; the grant unspent.
+QUESTION: (i) film, one launch: bound 130 s, memory floor 1,800 MB; or (ii)
+rough, inside your bound and floors: two launches, twin and drawn, felt at
+0, about 55 s (kept rough: 25.1 s, least 3,367 MB; no rough twin at 0 is
+kept). Default: no start. Meanwhile: forecast and the command's words
+pushed.
+Read wrong, 5: the 33 lines are my PAST mails (B7847 4 (ii)), not work. I
+take 3's "say so beside each", then my own list.
+Root 1916 MB. No bar MET. Nothing named, offered or laid. By pgrep nothing
+runs.
