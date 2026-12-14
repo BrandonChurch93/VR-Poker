@@ -35,3 +35,33 @@ ROUND 2, NAMED BEFORE IT IS MADE (my own tools)
  n2 load(F) takes one print's path and gives pots and an
     order; OLD and N are loaded by name on two lines and
     survey(label, pots, order) is called once for each.
+
+ROUND 2 MADE 1:41:28 PM MT. Written 1:41:51 PM MT. Nothing fell.
+ n2 STOOD: load(F) gives pots and an order; OLD is loaded
+    on line 26 and N before its survey; survey(label,
+    pots, order) is called for each at the end.
+
+TWO TOOLS, /tmp/b7841j.py and /tmp/b7841k.py (pushed
+beside this as .py.txt), parsed, not yet run. Each is my
+tool of 8cefb5dc (b7836b.py; b7836c.py) with three lines
+of remark and ONE line added: the top's print of B7715
+loaded and surveyed before the others; diff against the
+old tool: 4 lines each, all added. THE RULE is that of
+8cefb5dc unchanged: pairs counted at 63 mm flat, rim
+0.005 mm, a piece's place by its row or its last row
+carried. Run as: python3 /tmp/b7841j.py > /home/user/
+prints/b7841j.raw.txt; python3 /tmp/b7841k.py >
+/home/user/prints/b7841k.raw.txt; one run each.
+ FORECAST (the top's block)
+ t1 OLD's, N's and S_N's blocks come out as in 8cefb5dc
+    (from under and over: 58 and 205; 51 and 195; 57
+    and 190).
+ t2 on the top: pairs from under 58 or more; from over
+    190 or more.
+ t3 on the top, BY LAST ROWS: the same one pair
+    (stack.Donnie.0 and stack.Sal.9 of the pot at
+    52,447, 839.00 and 839.00, 6.48 mm flat), which the
+    wide print shows is my probe's closing (2a1aed4b).
+ t4 on the top no pair at rest on rows printed for both.
+ t5 on the top the pairs on carried rows alone are 5 or
+    fewer (its pieces are closed later).
