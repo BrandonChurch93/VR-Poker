@@ -188,4 +188,24 @@ WHAT IT LEAVES OPEN
   tool: it drew the four crops and both marks as it says. I
   judged nothing by it.]
 
+[Added 3:34 PM MT, BEFORE b7917.eyesides.py is run. My own list's
+next (B7876 6: a read by file, forecast first, no start): the
+bracket above left open that the rims are pooled. This reads
+the CHEEK's rim side by side: eight sectors round the mark's
+middle on the screen (right, down-right, down, ... ; his ear
+is to the screen's right on these stills, his nose to the
+left), marks as eye0 picks them (no carried mask).
+RULE: a sector is HELD when each of its six depths (3 px in to
+3 px out) has 20 px or more; a sector NOT HELD gives no figure.
+NOT blind: I have read the pooled rim, and I opened the masked
+rims sheet once (the mark is long left to right, a tongue
+toward the nose).
+F367. At least six of eight sectors HELD on each cell.
+F368. On film at rest the hardest HELD sector's step is 22
+      levels or more and the softest 12 or less (pooled 16.8).
+F369. The hardest side is toward the nose or the mouth (left,
+      down-left or down), not toward the ear, on all four.
+F370. The hardest side is the same on a laugh as at rest, on
+      each tier.]
+
 No bar MET. Nothing named, offered or laid.
