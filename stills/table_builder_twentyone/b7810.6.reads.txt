@@ -129,3 +129,24 @@ FORECAST (before the run)
  h7. Rows left out by the guard: on three pieces alone
      (Donnie.14 and Sal.4 of 28,736, Donnie.8 of 57,687).
  h8. EXIT 0 inside 300 s.
+
+THE RUN, made 11:40:37 AM MT: timeout 600 python3
+ /tmp/b7810f.py: EXIT 0 in 1 s (b7810f.raw.txt, 28 lines).
+FALLEN, written before any further read:
+ h3 FELL in two parts. I wrote steps of +6.000 on S_OLD "2,
+  at the most 3": they are 3 (the third: Sal.13 of 52,447 on
+  tick 52,501, a path row). I wrote ends above the last
+  height 0: there is 1.
+ h4 FELL in the same part: 3 on S_N, not 2.
+ h0, h1, h2, h5, h6, h7, h8 STOOD (h8: 1 s).
+
+ROUND 6, named at 11:41:22 AM MT
+ a. of each of the five prints b7810f.read.<name>.raw.txt in
+    /home/user/prints, by one awk: for each pot its count of
+    pairs from under, of pairs from over, its "at its last
+    height: n of m", and the largest from under in mm; one
+    line a pot, five files side by side.
+ b. git diff --numstat cea4e0a2 2496666c, 2496666c 5a950737
+    and cea4e0a2 5a950737 (my own scratch commits): the rows
+    of numbers and names alone.
+ c. wc -l of b7810f.raw.txt and of the five read prints.

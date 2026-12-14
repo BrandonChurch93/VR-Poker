@@ -1,0 +1,29 @@
+heights laid ahead held by the print of B7640: 11757
+S_OLD (cea4e0a2 with R) | rule R: rows changed 79 on 11 pieces | rows already at the height laid ahead 1411 | path rows from the end with no height laid ahead 0 | rows left out by the guard 17: 28736 [hand] stack.Donnie.14 9; 28736 [hand] stack.Sal.4 3; 57687 [hand] stack.Donnie.8 5
+S_N (5a950737 with R) | rule R: rows changed 79 on 11 pieces | rows already at the height laid ahead 1379 | path rows from the end with no height laid ahead 0 | rows left out by the guard 17: 28736 [hand] stack.Donnie.14 9; 28736 [hand] stack.Sal.4 3; 57687 [hand] stack.Donnie.8 5
+OLD cea4e0a2 | steps after the end: of +6.000 mm 7, of -6.000 mm 9, of another size 7 | first drawn at the end below its last height 6, at it 188, above it 6
+   read exit 0 | ALL POTS OF THE FILE: pieces 200 | steps of +6.000 mm 7, of another size 16 | pairs at one height 7 | pairs higher first 75 | pairs from under 58 | pairs from over 205
+C 2496666c | steps after the end: of +6.000 mm 7, of -6.000 mm 9, of another size 7 | first drawn at the end below its last height 6, at it 188, above it 6
+   read exit 0 | ALL POTS OF THE FILE: pieces 200 | steps of +6.000 mm 7, of another size 16 | pairs at one height 7 | pairs higher first 0 | pairs from under 52 | pairs from over 195
+N 5a950737 | steps after the end: of +6.000 mm 7, of -6.000 mm 9, of another size 7 | first drawn at the end below its last height 6, at it 188, above it 6
+   read exit 0 | ALL POTS OF THE FILE: pieces 200 | steps of +6.000 mm 7, of another size 16 | pairs at one height 7 | pairs higher first 0 | pairs from under 51 | pairs from over 195
+S_OLD | steps after the end: of +6.000 mm 3, of -6.000 mm 0, of another size 5 | first drawn at the end below its last height 2, at it 197, above it 1
+   52447 [hand] | stack.Sal.13 | tick 52501 | 851.00 to 857.00 (+6.00) | path word path
+   52447 [hand] | stack.Sal.13 | tick 52504 | 857.00 to 854.99 (-2.01) | path word rest
+   52447 [hand] | stack.Sal.13 | tick 52505 | 854.99 to 850.37 (-4.62) | path word rest
+   52447 [hand] | stack.Sal.13 | tick 52506 | 850.37 to 851.00 (+0.63) | path word rest
+   52447 [hand] | stack.Sal.9 | tick 52503 | 845.00 to 842.99 (-2.01) | path word rest
+   52447 [hand] | stack.Sal.9 | tick 52504 | 842.99 to 839.00 (-3.99) | path word rest
+   62095 [hand] | stack.Donnie.18 | tick 62157 | 821.00 to 827.00 (+6.00) | path word rest
+   62095 [hand] | stack.Vince.4 | tick 62157 | 827.00 to 833.00 (+6.00) | path word path
+   read exit 0 | ALL POTS OF THE FILE: pieces 200 | steps of +6.000 mm 3, of another size 5 | pairs at one height 1 | pairs higher first 75 | pairs from under 64 | pairs from over 200
+S_N | steps after the end: of +6.000 mm 3, of -6.000 mm 0, of another size 5 | first drawn at the end below its last height 2, at it 197, above it 1
+   52447 [hand] | stack.Sal.13 | tick 52501 | 851.00 to 857.00 (+6.00) | path word path
+   52447 [hand] | stack.Sal.13 | tick 52504 | 857.00 to 854.99 (-2.01) | path word rest
+   52447 [hand] | stack.Sal.13 | tick 52505 | 854.99 to 850.37 (-4.62) | path word rest
+   52447 [hand] | stack.Sal.13 | tick 52506 | 850.37 to 851.00 (+0.63) | path word rest
+   52447 [hand] | stack.Sal.9 | tick 52503 | 845.00 to 842.99 (-2.01) | path word rest
+   52447 [hand] | stack.Sal.9 | tick 52504 | 842.99 to 839.00 (-3.99) | path word rest
+   62095 [hand] | stack.Donnie.18 | tick 62157 | 821.00 to 827.00 (+6.00) | path word rest
+   62095 [hand] | stack.Vince.4 | tick 62157 | 827.00 to 833.00 (+6.00) | path word path
+   read exit 0 | ALL POTS OF THE FILE: pieces 200 | steps of +6.000 mm 3, of another size 5 | pairs at one height 1 | pairs higher first 0 | pairs from under 57 | pairs from over 190

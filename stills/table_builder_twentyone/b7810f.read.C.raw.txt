@@ -1,0 +1,74 @@
+FILE /home/user/prints/b7546.p3.potcast.2496666c.s2.ticks.txt | pots 12
+PUSH seed 2 Sal's pot at 8548 [hand] | pieces 4 | ticks 8549 to 8618 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 0 on 0 pieces; of another size 0 | first drawn at the end at its last height: 4 of 4
+   pairs of one pile both at their end under 6 mm apart in height: 0 on 0 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 0 | ticks with any 0 | of one pile 0 | the largest: none
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 1 | ticks with any 1 | of one pile 1 | the largest: 0.49 mm, stack.Donnie.14 on its way through stack.Vince.14 at its end, on tick 8609; that pair through on 1 ticks (8609 to 8609)
+PUSH seed 2 Sal's pot at 15661 [alone] | pieces 34 | ticks 15662 to 15798 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 0 on 0 pieces; of another size 0 | first drawn at the end at its last height: 34 of 34
+   pairs of one pile both at their end under 6 mm apart in height: 0 on 0 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 4 | ticks with any 9 | of one pile 1 | the largest: 5.79 mm, stack.Donnie.8 on its way through stack.Vince.4 at its end, on tick 15723; that pair through on 1 ticks (15723 to 15723)
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 28 | ticks with any 67 | of one pile 26 | the largest: 5.40 mm, stack.You.14 on its way through stack.Vince.10 at its end, on tick 15763; that pair through on 6 ticks (15763 to 15768)
+PUSH seed 2 Donnie's pot at 22653 [hand] | pieces 14 | ticks 22654 to 22730 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 1 on 1 pieces; of another size 5 | first drawn at the end at its last height: 12 of 14
+   pairs of one pile both at their end under 6 mm apart in height: 0 on 0 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 0 | ticks with any 0 | of one pile 0 | the largest: none
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 3 | ticks with any 12 | of one pile 3 | the largest: 2.53 mm, stack.Sal.11 on its way through stack.Sal.8 at its end, on tick 22694; that pair through on 6 ticks (22694 to 22699)
+PUSH seed 2 Sal's pot at 28736 [hand] | pieces 11 | ticks 28737 to 28818 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 0 on 0 pieces; of another size 0 | first drawn at the end at its last height: 11 of 11
+   pairs of one pile both at their end under 6 mm apart in height: 0 on 0 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 3 | ticks with any 3 | of one pile 0 | the largest: 5.13 mm, stack.Sal.7 on its way through stack.Vince.12 at its end, on tick 28806; that pair through on 2 ticks (28805 to 28806)
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 3 | ticks with any 2 | of one pile 1 | the largest: 3.96 mm, stack.Donnie.5 on its way through stack.Vince.2 at its end, on tick 28806; that pair through on 1 ticks (28806 to 28806)
+PUSH seed 2 Vince's pot at 33632 [hand] | pieces 20 | ticks 33633 to 33728 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 0 on 0 pieces; of another size 0 | first drawn at the end at its last height: 20 of 20
+   pairs of one pile both at their end under 6 mm apart in height: 0 on 0 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 0 | ticks with any 0 | of one pile 0 | the largest: none
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 21 | ticks with any 15 | of one pile 19 | the largest: 6.00 mm, stack.Donnie.10 on its way through stack.Donnie.11 at its end, on tick 33681; that pair through on 1 ticks (33681 to 33681)
+PUSH seed 2 Vince's pot at 39446 [hand] | pieces 17 | ticks 39447 to 39532 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 0 on 0 pieces; of another size 0 | first drawn at the end at its last height: 17 of 17
+   pairs of one pile both at their end under 6 mm apart in height: 0 on 0 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 3 | ticks with any 4 | of one pile 3 | the largest: 5.34 mm, stack.Donnie.13 on its way through stack.Donnie.5 at its end, on tick 39505; that pair through on 1 ticks (39505 to 39505)
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 19 | ticks with any 42 | of one pile 19 | the largest: 5.76 mm, stack.Sal.14 on its way through stack.Vince.12 at its end, on tick 39468; that pair through on 6 ticks (39468 to 39473)
+PUSH seed 2 Sal's pot at 43848 [hand] | pieces 14 | ticks 43849 to 43925 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 0 on 0 pieces; of another size 0 | first drawn at the end at its last height: 14 of 14
+   pairs of one pile both at their end under 6 mm apart in height: 0 on 0 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 0 | ticks with any 0 | of one pile 0 | the largest: none
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 1 | ticks with any 1 | of one pile 0 | the largest: 1.39 mm, stack.Sal.2 on its way through stack.Sal.12 at its end, on tick 43907; that pair through on 1 ticks (43907 to 43907)
+PUSH seed 2 Donnie's pot at 48545 [hand] | pieces 15 | ticks 48546 to 48625 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 1 on 1 pieces; of another size 2 | first drawn at the end at its last height: 12 of 15
+   pairs of one pile both at their end under 6 mm apart in height: 2 on 6 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 15 | ticks with any 17 | of one pile 5 | the largest: 5.79 mm, stack.Donnie.5 on its way through stack.Donnie.8 at its end, on tick 48592; that pair through on 1 ticks (48592 to 48592)
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 27 | ticks with any 35 | of one pile 18 | the largest: 5.98 mm, stack.Donnie.16 on its way through stack.Vince.4 at its end, on tick 48575; that pair through on 6 ticks (48575 to 48580)
+PUSH seed 2 Vince's pot at 52447 [hand] | pieces 11 | ticks 52448 to 52515 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 3 on 3 pieces; of another size 7 | first drawn at the end at its last height: 6 of 11
+   pairs of one pile both at their end under 6 mm apart in height: 4 on 19 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 13 | ticks with any 12 | of one pile 12 | the largest: 5.76 mm, stack.You.13 on its way through stack.Donnie.18 at its end, on tick 52474; that pair through on 3 ticks (52472 to 52474)
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 23 | ticks with any 28 | of one pile 21 | the largest: 6.00 mm, stack.Donnie.18 on its way through stack.Sal.14 at its end, on tick 52466; that pair through on 3 ticks (52466 to 52468)
+PUSH seed 2 Sal's pot at 57687 [hand] | pieces 22 | ticks 57688 to 57788 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 0 on 0 pieces; of another size 0 | first drawn at the end at its last height: 22 of 22
+   pairs of one pile both at their end under 6 mm apart in height: 0 on 0 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 2 | ticks with any 1 | of one pile 0 | the largest: 5.59 mm, stack.Vince.14 on its way through stack.Donnie.17 at its end, on tick 57760; that pair through on 1 ticks (57760 to 57760)
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 5 | ticks with any 4 | of one pile 1 | the largest: 4.54 mm, stack.Sal.5 on its way through stack.You.10 at its end, on tick 57760; that pair through on 1 ticks (57760 to 57760)
+PUSH seed 2 Donnie's pot at 62095 [hand] | pieces 12 | ticks 62096 to 62166 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 2 on 2 pieces; of another size 2 | first drawn at the end at its last height: 10 of 12
+   pairs of one pile both at their end under 6 mm apart in height: 1 on 11 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 12 | ticks with any 15 | of one pile 2 | the largest: 5.65 mm, stack.You.4 on its way through stack.You.5 at its end, on tick 62128; that pair through on 2 ticks (62127 to 62128)
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 24 | ticks with any 29 | of one pile 14 | the largest: 6.00 mm, stack.Donnie.21 on its way through stack.Donnie.38 at its end, on tick 62115; that pair through on 4 ticks (62115 to 62118)
+PUSH seed 2 Donnie's pot at 69812 [hand] | pieces 26 | ticks 69813 to 69926 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 0 on 0 pieces; of another size 0 | first drawn at the end at its last height: 26 of 26
+   pairs of one pile both at their end under 6 mm apart in height: 0 on 0 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 0 | the most ticks before: 0 | pieces so standing: 0
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 0 | ticks with any 0 | of one pile 0 | the largest: none
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 40 | ticks with any 42 | of one pile 25 | the largest: 6.00 mm, stack.Donnie.13 on its way through stack.You.4 at its end, on tick 69870; that pair through on 3 ticks (69870 to 69872)
+ALL POTS OF THE FILE: pieces 200 | steps of +6.000 mm 7, of another size 16 | pairs at one height 7 | pairs higher first 0 | pairs from under 52 | pairs from over 195
