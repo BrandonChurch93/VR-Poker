@@ -1,0 +1,99 @@
+BOUND 125 mm (his stack lies at level 1 and is counted)
+ the fifteen, one count
+  nothing in the ring    today's rule  : 13 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 15; A's own fall-back 0
+  nothing in the ring    FORM A at 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 89; A's own fall-back 0
+  nothing in the ring    lowest of 400 :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 351; A's own fall-back 0
+  (0, 0.09), his own     today's rule  : 11 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 33; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), his own     FORM A at 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 67; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), his own     lowest of 400 :  2 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 101; least gap to his stack 6.7 mm; A's own fall-back 2
+  (0, 0.09), taken       today's rule  : 11 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 33; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       FORM A at 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 67; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       lowest of 400 :  2 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 101; least gap to his stack 6.7 mm; A's own fall-back 2
+  (0.11, 0.045), his own today's rule  :  9 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 23; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own FORM A at 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 277; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own lowest of 400 :  0 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 277; least gap to his stack 3.7 mm; A's own fall-back 1
+  (0.11, 0.045), taken   today's rule  : 10 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 25; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   FORM A at 400 :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 62; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   lowest of 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 214; least gap to his stack 3.7 mm; A's own fall-back 0
+ 28, fours, A
+  nothing in the ring    today's rule  : 24 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 33; A's own fall-back 0
+  nothing in the ring    FORM A at 400 :  0 pairs, 16 levels,  96 mm; by the fall-back 0; highest place 68; A's own fall-back 0
+  nothing in the ring    lowest of 400 :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 351; A's own fall-back 0
+  (0, 0.09), his own     today's rule  : 18 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 59; least gap to his stack 5.6 mm; A's own fall-back 0
+  (0, 0.09), his own     FORM A at 400 :  0 pairs, 21 levels, 126 mm; by the fall-back 0; highest place 72; least gap to his stack 5.6 mm; A's own fall-back 0
+  (0, 0.09), his own     lowest of 400 :  0 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 411; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       today's rule  : 18 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 59; least gap to his stack 5.6 mm; A's own fall-back 0
+  (0, 0.09), taken       FORM A at 400 :  0 pairs, 21 levels, 126 mm; by the fall-back 0; highest place 72; least gap to his stack 5.6 mm; A's own fall-back 0
+  (0, 0.09), taken       lowest of 400 :  0 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 411; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own today's rule  : 18 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 49; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own FORM A at 400 :  0 pairs, 21 levels, 126 mm; by the fall-back 0; highest place 59; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own lowest of 400 :  0 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 277; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   today's rule  : 21 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 51; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   FORM A at 400 :  0 pairs, 18 levels, 108 mm; by the fall-back 0; highest place 67; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   lowest of 400 :  0 pairs, 14 levels,  84 mm; by the fall-back 0; highest place 70; least gap to his stack 3.7 mm; A's own fall-back 0
+BOUND 145 mm (his stack lies at level 1 and is counted)
+ the fifteen, one count
+  nothing in the ring    today's rule  : 13 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 15; A's own fall-back 0
+  nothing in the ring    FORM A at 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 47; A's own fall-back 0
+  nothing in the ring    lowest of 400 :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 125; A's own fall-back 0
+  (0, 0.09), his own     today's rule  : 10 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 33; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), his own     FORM A at 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 49; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), his own     lowest of 400 :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 308; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       today's rule  : 10 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 33; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       FORM A at 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 49; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       lowest of 400 :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 308; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own today's rule  :  9 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 23; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own FORM A at 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 120; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own lowest of 400 :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 264; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   today's rule  : 10 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 25; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   FORM A at 400 :  0 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 109; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   lowest of 400 :  0 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 386; least gap to his stack 5.4 mm; A's own fall-back 0
+ 28, fours, A
+  nothing in the ring    today's rule  : 23 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 33; A's own fall-back 0
+  nothing in the ring    FORM A at 400 :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 67; A's own fall-back 0
+  nothing in the ring    lowest of 400 :  0 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 398; A's own fall-back 0
+  (0, 0.09), his own     today's rule  : 14 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 55; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), his own     FORM A at 400 :  0 pairs, 19 levels, 114 mm; by the fall-back 0; highest place 70; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), his own     lowest of 400 :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 209; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       today's rule  : 14 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 55; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       FORM A at 400 :  0 pairs, 19 levels, 114 mm; by the fall-back 0; highest place 70; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       lowest of 400 :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 209; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own today's rule  : 15 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 49; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own FORM A at 400 :  0 pairs, 22 levels, 132 mm; by the fall-back 0; highest place 70; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own lowest of 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 285; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   today's rule  : 17 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 51; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   FORM A at 400 :  0 pairs, 23 levels, 138 mm; by the fall-back 0; highest place 70; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   lowest of 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 214; least gap to his stack 3.7 mm; A's own fall-back 0
+BOUND 165 mm (his stack lies at level 1 and is counted)
+ the fifteen, one count
+  nothing in the ring    today's rule  : 13 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 15; A's own fall-back 0
+  nothing in the ring    FORM A at 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 47; A's own fall-back 0
+  nothing in the ring    lowest of 400 :  0 pairs,  4 levels,  24 mm; by the fall-back 0; highest place 319; A's own fall-back 0
+  (0, 0.09), his own     today's rule  : 10 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 33; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), his own     FORM A at 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 49; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), his own     lowest of 400 :  0 pairs,  4 levels,  24 mm; by the fall-back 0; highest place 117; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       today's rule  : 10 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 33; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       FORM A at 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 49; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       lowest of 400 :  0 pairs,  4 levels,  24 mm; by the fall-back 0; highest place 117; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own today's rule  :  9 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 23; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own FORM A at 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 54; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own lowest of 400 :  0 pairs,  4 levels,  24 mm; by the fall-back 0; highest place 135; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   today's rule  : 10 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 25; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   FORM A at 400 :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 64; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   lowest of 400 :  0 pairs,  4 levels,  24 mm; by the fall-back 0; highest place 234; least gap to his stack 9.0 mm; A's own fall-back 0
+ 28, fours, A
+  nothing in the ring    today's rule  : 23 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 33; A's own fall-back 0
+  nothing in the ring    FORM A at 400 :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 85; A's own fall-back 0
+  nothing in the ring    lowest of 400 :  0 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 319; A's own fall-back 0
+  (0, 0.09), his own     today's rule  : 14 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 55; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), his own     FORM A at 400 :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 70; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), his own     lowest of 400 :  0 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 149; least gap to his stack 3.0 mm; A's own fall-back 0
+  (0, 0.09), taken       today's rule  : 14 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 55; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       FORM A at 400 :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 70; least gap to his stack 6.7 mm; A's own fall-back 0
+  (0, 0.09), taken       lowest of 400 :  0 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 149; least gap to his stack 3.0 mm; A's own fall-back 0
+  (0.11, 0.045), his own today's rule  : 17 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 49; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own FORM A at 400 :  0 pairs, 21 levels, 126 mm; by the fall-back 0; highest place 80; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), his own lowest of 400 :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 285; least gap to his stack 3.3 mm; A's own fall-back 0
+  (0.11, 0.045), taken   today's rule  : 17 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 51; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   FORM A at 400 :  0 pairs, 25 levels, 150 mm; by the fall-back 0; highest place 88; least gap to his stack 3.7 mm; A's own fall-back 0
+  (0.11, 0.045), taken   lowest of 400 :  0 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 217; least gap to his stack 3.3 mm; A's own fall-back 0
