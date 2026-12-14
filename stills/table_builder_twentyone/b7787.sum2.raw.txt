@@ -1,0 +1,36 @@
+WAY OF card.39
+  before the way (ticks 31050 to 31056, the fan in his hand): pairs through by the whole finger: 0; by the last joint: 0
+  31057 share 0.889, through by the whole finger: index by card.38, middle by card.10, middle by card.39
+  31058 share 0.778, through by the whole finger: index by card.5, middle by card.5, index by card.40, middle by card.40, index by card.38, middle by card.38, middle by card.10, middle by card.39
+  31059 share 0.667, through by the whole finger: none
+  31060 share 0.667, through by the whole finger: index by card.5
+  31057: the largest step of the five 48.708 mm; off the line at right angles the 60 mm bar leaves 35.0 mm on this step
+     moved 0 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 3 4 5 5 6 6 7 7 6 6 6 7 7 7 7 7 6 6
+     moved 90 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 3 4 4 4 5 5 5 6 6 6 7 7 7 7 7 7 7 7
+     moved 180 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 3 3 3 4 4 4 4 4 4 4 4 4 3 3 3 2 2 2
+     moved 270 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 3 3 3 2 2 2 2 2 2 2 2 3 3 3 3 3 3 3
+     the fewest pairs through over 24 directions (every 15 degrees round the line) and every 2 mm to that room: 2 (first at 150 degrees, 32 mm)
+  31058: the largest step of the five 48.708 mm; off the line at right angles the 60 mm bar leaves 35.0 mm on this step
+     moved 0 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 8 6 5 5 4 4 4 4 4 4 4 4 4 4 4 4 4 3
+     moved 90 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 8 7 6 5 5 5 4 4 4 4 4 4 4 4 3 3 3 3
+     moved 180 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 8 8 8 8 8 7 7 7 5 5 4 4 4 4 5 5 5 5
+     moved 270 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 8 8 8 8 6 7 7 7 6 5 5 5 5 5 5 4 4 4
+     the fewest pairs through over 24 directions (every 15 degrees round the line) and every 2 mm to that room: 0 (first at 30 degrees, 34 mm)
+WAY OF card.8
+  before the way (ticks 57070 to 57080, the fan in his hand): pairs through by the whole finger: 0; by the last joint: 0
+  57081 share 0.889, through by the whole finger: middle by card.4, middle by card.48, ring by card.48, middle by card.8, ring by card.8
+  57082 share 0.778, through by the whole finger: index by card.0, middle by card.0, index by card.12, middle by card.12, middle by card.4, middle by card.48
+  57083 share 0.667, through by the whole finger: none
+  57084 share 0.667, through by the whole finger: none
+  57081: the largest step of the five 55.148 mm; off the line at right angles the 60 mm bar leaves 23.6 mm on this step
+     moved 0 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 5 4 4 4 5 7 8 8 8 9 9 9
+     moved 90 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 5 5 5 5 5 4 4 4 4 4 4 4
+     moved 180 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 5 5 5 6 6 5 5 4 3 3 3 3
+     moved 270 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 5 5 5 5 5 5 5 5 5 5 5 5
+     the fewest pairs through over 24 directions (every 15 degrees round the line) and every 2 mm to that room: 2 (first at 150 degrees, 22 mm)
+  57082: the largest step of the five 55.148 mm; off the line at right angles the 60 mm bar leaves 23.6 mm on this step
+     moved 0 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 6 6 5 4 3 2 2 2 2 2 2 2
+     moved 90 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 6 6 6 4 4 4 2 2 2 2 2 2
+     moved 180 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 6 6 6 6 5 4 3 3 3 3 3 3
+     moved 270 (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through 6 6 6 6 6 6 6 6 6 5 4 4
+     the fewest pairs through over 24 directions (every 15 degrees round the line) and every 2 mm to that room: 2 (first at 0 degrees, 10 mm)

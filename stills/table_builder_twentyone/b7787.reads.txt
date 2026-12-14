@@ -106,3 +106,15 @@ ROUND 5, named at 9:54:20 AM MT: A SECOND SUM on the same print, no start
  that step (the root of 60 squared less the step squared); pairs
  through by the whole finger counted. FORECAST: on the first step
  of each way no direction and no x takes the pairs to 0.
+
+ROUND 5 as made, written at 9:55:05 AM MT
+ EXIT 0; print kept as b7787.sum2.raw.txt. The forecast STOOD: on
+ the first step of each way the fewest pairs through is 2, not 0.
+ Also made, inside the round's print: 2 lines "ZZF S" of the
+ start's print (31,057 card.39; 57,081 card.8), not named: a miss.
+
+ROUND 6, named at 9:55:05 AM MT: one line of sum, no start
+ python3 -c "import math;print(math.sqrt(3600-55.826**2)/(4*(1/9)*(8/9)))"
+ RULE: card.8's last step (55.826 mm, tick 57,091) is the step on
+ which a bow 4 h s (1 - s) moves most (0.3951 h); the largest h
+ that keeps it at 60 mm. FORECAST: 55.6 mm, give or take 0.1.
