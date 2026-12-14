@@ -1,0 +1,72 @@
+MY OWN DEFAULT AFTER B7944, ITEM 1: A SEAT'S PUSH TO
+THE POT, BY FILE ON THE JOINED TOP 07307998. The
+table's second builder. Written 4:26:44 PM MT, Monday
+December 14. git grep and git show alone; no start;
+no removal; nothing typed in any file of record.
+ONE file was opened, the first table's src/scenes/
+table/money.ts (lines 28 to 32 and 133 to 261),
+named in a pushed line first (b7944.d1.reads.txt,
+56 lines, commits 949c7574 to this one's parent).
+No file of the men's or the hands' is opened.
+Headset: UNKNOWN. NOT CAST by the first table:
+nothing here is cast; it is a read.
+
+READ BY FILE (money.ts)
+ 1 potOf (30): the money whose spot is "pot",
+   wherever it lies.
+ 2 pushToPot (149 to 158; its head, 144 to 148: "A
+   seat puts stacks in the pot (a man's ante, bet,
+   call or raise)"): the seat's loose stacks,
+   highest first (154), are each handed to toPot on
+   ONE tick with a delay of n x 3 and, when a by is
+   given, by { that by, nth: n, of: the count }
+   (155).
+ 3 toPot (252 to 259): n = the count of potOf; the
+   place is freePotPlace(things, t, n); the piece's
+   spot is set "pot" and its owner null AT ONCE
+   (255 to 257); its way is started with slideOnly
+   and the delay (258).
+ 4 SO, with entry 69's read of startPath: the n-th
+   stack of a push (n of 1 or more) is the pot's
+   and has data.path set from the tick of the push,
+   and still lies in the seat's pile until the tick
+   is past that tick + 3 x n. A push has waiting
+   pieces too, at the seat.
+ 5 freePotPlace (193 to 249) gives potPlace(n)
+   outright when nothing "the heap did not lay" and
+   no low card bars it (225). In its walk of the
+   list a thing whose data.path is true is left out
+   (213 to 215) after, if it is the pot's, the
+   place it GOES TO is held; the place where it
+   still lies is not read.
+ 6 BESIDE 4 (b), by the lines read alone:
+   - a piece potTo has sent and that still waits in
+     the heap has its spot set "pile" (money.ts
+     289) and data.path true, so freePotPlace
+     neither holds its place nor bars it; a piece
+     pushed to the pot in those ticks could be
+     given a heap place it still covers, and the
+     pile's rule, asked each tick of that end place
+     (cards.ts 202), passes the waiting piece by
+     (entry 62).
+   - index.ts 108 to 109 make a push and a potTo
+     ("take_back") on one tick; potOf then holds
+     the stacks just pushed, which still lie at the
+     seat (3, 4).
+   Whether either comes about on a night is NOT
+   TOLD by file.
+
+FORECASTS
+ None fell. STOOD: h1 as far as told, h2, h3 in the
+ main, h4, h5.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Whether a push to the pot ever falls within the
+   waiting ticks of a potTo on a night, and what is
+   then drawn: a matter of a run. No start is asked.
+ - bringStacks beyond entry 62's lines; stampTop;
+   isPastTheLine; REST_CLEAR_M.
+ - Whether OLD, N, C or A hold the same lines.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.

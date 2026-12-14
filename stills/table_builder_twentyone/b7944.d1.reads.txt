@@ -41,3 +41,16 @@ READ, NAMED BEFORE IT IS MADE (the first table's
     pushToPot.
  h5 the rule at 252 is toPot and sends ONE thing to
     the pot.
+
+r1 MADE 4:26:00 PM MT; written 4:26:44 PM MT.
+ None fell. STOOD: h3 in the main (pushToPot is 149
+ to 158; it hands each stack to toPot with a delay
+ of n x 3; the way's end is toPot's, by
+ freePotPlace, which is potPlace(n) unless that is
+ not free); h4 (193 is freePotPlace; potPlace is
+ asked on 194, 200, 240, 245; line 182 is in its
+ head's words); h5 (252 is toPot: "One piece of
+ money becomes the pot's and goes to its place in
+ the middle").
+ potOf is line 30: the money whose spot is "pot".
+NO READ MORE IS NAMED. The paper follows.
