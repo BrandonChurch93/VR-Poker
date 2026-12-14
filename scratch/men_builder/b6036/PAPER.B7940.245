@@ -1,0 +1,7 @@
+PAPER.B7940.245 (men_builder, 4:17 PM MT, Dec 14). IN WHAT MODE THE FOUR TESTS BUILD THE PAGE, by git show of word lines at 07307998. Tests of record read, not touched. No start. NOTHING IS MET.
+MISSES FIRST: none new that I know.
+FORECASTS: DC1 STOOD. DC2 STOOD.
+BY FILE: each of the four calls the builder once with root, configFile the repo's vite.config.ts, logLevel silent, publicDir false, build write false: tests/page.b3343-brandstrings.test.ts l.27; tests/page.b3361-unreadkeys.test.ts l.52 (and a plugin "reader"); tests/page.b3389-unreadstrings.test.ts l.183 (and a plugin "reader"); tests/page.b4130-brandshown.test.ts l.84. None names mode, minify or NODE_ENV on these lines; tools/lib/configreads.mjs holds none of the words.
+WHAT THAT TELLS AND DOES NOT: the tests build in memory with the repo's own build file, which sets nothing on remarks (PAPER.B7940.229). Under what NODE_ENV the test runner leaves the builder, and so whether the tests' built text is made small as the players' page is: file alone cannot tell; NOT RUN.
+THIS LINE OF READS ENDS HERE. Readers by file that can take wrist.ts's text or the build's text: seventeen (PAPER.B7940.233). All that were read answer the same before and after the cut 756010c1. FOUND, NOT MENDED; nothing is MET by it; the tenth walker NOT RULED.
+Hand checks before this push: references/approved nothing; the key pattern on this paper: 0.
