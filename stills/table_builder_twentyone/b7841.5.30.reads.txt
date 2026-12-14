@@ -12,3 +12,21 @@ no table already on paper is made twice:
  r2 my paper b7841.5.20.paper.txt, lines 1 to 60.
 No file of record, no source and no print of another
 is read here.
+
+READS MADE 2:56:01 PM MT (r1: 57 lines, whole; r2:
+ lines 1 to 60); written 2:56:17 PM MT. FOUND in them:
+ the table by pot for the top and OLD is on paper
+ already (83e4e662); it is not made twice. What that
+ paper left untold: why three pots give the same on
+ both trees, and N by pot.
+A CHECK NAMED BEFORE IT IS MADE: on each of my three
+ prints (the top's tenth, OLD's, N's): grep -n '^PUSH'
+ FILE | cut -f1, the first field alone, at most 14
+ lines each.
+ FORECAST
+ W1 each print has 12 such lines, at the same 12
+    ticks.
+ W2 the mark at the end of each line is the same on
+    all three prints.
+ W3 one pot of the 12 is marked "[alone]" (the pot at
+    15,661); the other 11 are marked "[hand]".
