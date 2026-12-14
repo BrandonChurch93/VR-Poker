@@ -1,7 +1,7 @@
 ONE PAGE (B7901 4 b): WHAT THE JOINED TOP DRAWS OF A
 POT'S PIECES THAT MY SCRATCH TREE "OLD" DOES NOT. The
 table's second builder. First written 2:49:14 PM MT;
-this print, with three parts more, 3:26:43 PM MT, Monday
+this print, with three parts more, 3:31:07 PM MT, Monday
 December 14. For a reader who has not followed the
 entries.
 
@@ -71,6 +71,9 @@ drawn leaving. In handsteps.ts, aloneSteps: TOP cuts
 every piece of a pot on the tick the action is known;
 OLD cuts piece nth no sooner than 3 x nth + 1 ticks
 after the move's first.
+The piece is then drawn leaving on the later of that
+cut and the tick its seat's scene names (onmove.ts 80
+to 111, 163; 90ee9145 and the paper of entry 48).
  ON THE PRINTS (cd352b9f, cd753c7d, 12c7d57b, a1c2a07c)
  In six pots of the night's 12 (103 pieces) TOP's
  drawn pieces ALL LEAVE ON THE POT'S ONE TICK, 2 to 5
@@ -86,10 +89,13 @@ after the move's first.
 
 NOT READ: pileAt (whether it counts a piece still under
 way; "the same pile top" hangs on it); goTicksBy;
-cards.ts after line 215; by which giver the five pots
-my probe marks "[hand]" go; whether TOP's one tick is
-meant. Whether any of it is seen from a seat; whether
-it is a fault. FOUND, NOT MENDED.
+cards.ts after line 215; whether the hand gives the
+five pots my probe marks "[hand]" no steps (on the
+prints they go as the one marked "[alone]" does:
+cd753c7d); what tick a seat's scene names; whether
+TOP's one tick is meant.
+Whether any of it is seen from a seat; whether it is
+a fault. FOUND, NOT MENDED.
 A LIMIT OF OLD'S NUMBERS (e9c5898a): my print of OLD
 stops following three of its 200 pieces while they are
 still drawn on their way (142 ticks, in the pots at

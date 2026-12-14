@@ -30,3 +30,8 @@ READS BY FILE, NAMED BEFORE THEY ARE MADE:
  a3 namedTouchOf asks a namer kept by seat (set by
     registerTouchTick) and gives null where no namer
     is kept.
+
+THE COUNTS AND READS MADE 3:30:42 PM MT; written
+ 3:31:07 PM MT. No forecast fell: a1, a2, a3 STOOD.
+ c1 gave lines 80, 128, 158, 163; c2 gave 171, 179,
+ 189; r2 was lines 167 to 192.

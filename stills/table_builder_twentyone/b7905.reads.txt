@@ -80,7 +80,7 @@ THE PLAIN PAGE PUT RIGHT A SECOND TIME, written 3:06:13 PM
  Two lines more; the time in its head. No other line
  is changed.
 
-THE PLAIN PAGE, FIVE LINES MORE, written 3:14:14 PM MT:
+THE PLAIN PAGE, SIX LINES MORE, written 3:14:14 PM MT:
  into its item 1, from b7841.5.38.paper.txt (e8111989):
  in six pots the top's drawn sets off 2 to 5 ticks
  after the pot begins, by pot a mean of 15.0 to 46.5
@@ -110,3 +110,9 @@ THE PLAIN PAGE TO BE TOUCHED AGAIN, written 3:25:33 PM
  head's time. No number already in the page is
  changed. Each number set in is in a pushed paper.
  The page is 106 lines now, 13 more than it was.
+
+THE PLAIN PAGE, SIX LINES MORE, written 3:31:07 PM MT:
+ into THE CHANGE THAT MOVES THE TICK three lines (the
+ later of the cut and the named tick: entries 47 and
+ 48); NOT READ says now what is left not read of the
+ five pots (three lines more). No number is changed.

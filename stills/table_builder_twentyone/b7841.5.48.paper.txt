@@ -1,0 +1,57 @@
+MY OWN DEFAULT, ENTRY 48: THE TOP'S onMoveOf HANDS
+stepsOnMove's ANSWER TO withNamedTouch, AND THE NAMED
+TICK IS WHAT THE SEAT'S SCENE ANSWERS. The table's
+second builder. Written 3:31:07 PM MT, Monday December
+14. Reads by file (B7905 1 b); no start; no removal;
+nothing typed in any file of record. The reads and
+the forecasts were pushed first (a0154591: b7841.5.48.
+reads.txt). The files are the first table's
+builder's; I send him nothing; the lead carries. No
+file of the men's or the hands' was opened. Headset:
+UNKNOWN.
+
+READ, 3:30:42 PM MT, on the top (git show 07307998:)
+ src/scenes/table/onmove.ts lines 143 to 178.
+ src/scenes/table/handsteps.ts lines 167 to 192.
+
+WHAT THE LINES SAY
+ 1. onmove.ts 158 to 170, onMoveOf (the one
+    drawnOnMove asks in its line 128): line 163 is
+    "const on = withNamedTouch(world, t, stepsOnMove
+    (list, t), tick)"; the place drawn is then
+    placeOnMove(move, steps, tick) of what comes
+    back (line 170). withNamedTouch is named on two
+    lines of the file, 80 and 163.
+ 2. handsteps.ts 168 to 186: one namer a seat is kept
+    (registerTouchTick: "a scene registers its man's
+    namer of the touch"); namedTouchOf gives null for
+    a thing that is no stack, for a seat with no
+    namer, and for no number answered; else the tick
+    (or the tick with more) the seat's scene answers
+    for that move on that drawing.
+
+WHAT FOLLOWS, with 90ee9145 and cd753c7d
+ The chain for a pot's piece that the hand gives no
+ steps, on the top: stepsOnMove gives aloneSteps'
+ move, cut at "known" for every piece; withNamedTouch
+ gives it back as it is when the named tick is at or
+ before that cut, and else aloneFrom(move, named). So
+ every piece of the pot is drawn leaving on one
+ tick: the later of "known" and the tick the seat's
+ scene names. On my scratch OLD the first link alone
+ differs (the cut is a tick a piece), and the later
+ of the two is then a tick a piece wherever the
+ piece's own cut is after the named tick. The prints
+ give that sum in the six pots (103 of 103 on each).
+ Forecast y2 of entry 47, NOT TOLD there, is told
+ here: it would have stood.
+
+NOT READ, AND NOT SAID
+ What tick each seat's scene names and why (the
+ namers are the men's scenes': not opened).
+ handStepsOf: whether the hand gives the five pots
+ no steps. Whether the one tick is meant. What is
+ seen from a seat. FOUND, NOT MENDED; nothing chosen,
+ offered or laid; no bar called MET.
+
+FORECASTS: none fell (a1, a2, a3 stood).
