@@ -410,3 +410,9 @@ Goes on from `kit/notes/whole_game_join.dec13.md` (last entry there: the third r
 
 - Watch, MEASURED 11:40:41, 11:44:05, 11:47:26 and 11:50:49 AM: both lines 07307998cb2e; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page branch 0e46adbc9eb7; chain alive; `pgrep -fc 'vitest run'` 0; / free 1,699 MB each time.
 - No mail from the lead since B7812 (10:58 AM); none from the reader since his line of 11:36:04 AM. Nothing run, nothing laid. The tip stays held at 07307998.
+
+## 12:07:57 PM MT, Dec 14 — the watch; the reader's line of 12:06:19 PM
+
+- Watch, MEASURED 11:54:24, 11:57:45 AM, 12:01:06, 12:04:31 and 12:07:53 PM: both lines 07307998cb2e; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page branch 0e46adbc9eb7; chain alive; `pgrep -fc 'vitest run'` 0; / free 1,699 MB each time. No mail from the lead since B7812.
+- The third reader's line, LOW, his clock 12:06:19 PM, all STATED by him: 352 files ended of the turns (353 begun). Turn 175: headset 8 of 8 (A 136.0, B 124.6, B754 73.1 s); reload 4 of 5 (B4478 100.1, B4561 227.6, rough green 4.84, film red 62.19). Turn 176: headset 8 of 8 (A 135.0, B 123.0, B754 72.5 s); reload 4 of 5 (B4478 100.5, B4561 229.1, rough green 4.69, film red 65.00). Film red 176 of 176 turns; rough red 11 of 176 (the same eleven turns); B754 headset row 1 of 176 (turn 107), FELL ONCE; the suite 1 of 176 (turn 122), FELL ONCE; since the falls 69 and 54 readings. With his whole: rough 177 readings, 166 green, 11 red; film red 177 of 177; headset A and B, B4478 and B4561 green 177 of 177. Reload file 500 and 506 s; cause UNKNOWN. His tops not read since 11:05:43 AM; next about 1:06 PM.
+- Mine: no new red in this line: no answer owed to him (B6124 (4)); the film red is on the list, red by value. No second fall of either headset matter: nothing to mail the lead at once; the tip stays held at 07307998. The count stays 33 against 36.
