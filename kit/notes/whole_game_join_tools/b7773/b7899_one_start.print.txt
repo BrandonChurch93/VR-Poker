@@ -1,0 +1,17 @@
+PASS  the site has files: 3915 files, index.html among them
+PASS  the whole site: 283.06 MB of budgets.site.totalMb 400 MB
+PASS  the largest file: assets/men/vince-head.film.glb, 9.99 MB of budgets.site.largestFileMb 10 MB
+PASS  the two limits on one file are the same number: budgets.site.largestFileMb 10, repo.hostedFileMaxMb 10
+PASS  no shipped file over the hosted limit: none over repo.hostedFileMaxMb 10 MB
+PASS  the first load: 4 files, 4.74 MB of budgets.site.firstLoadMb 25 MB, asked for until the Sit down button was in the page with its still shown (0.7 s)
+NOTE  asked for until the game said it was ready: 52 files, 64827758 bytes (64.83 MB), 10.6 s. Tracked, with no limit in the kit: budgets.site.firstLoadMb is held by the first load, which ends at the Sit down button.
+PASS  index.html asks only for relative paths: every src and href is relative
+PASS  no outside call and no missing file: 52 files asked for, all from the site itself
+PASS  the headset permission xr-spatial-tracking, where the build is served as its own page: allowed; the game is the top page; navigator.xr present; secure context true
+PASS  the sound that ships: the manifest, two sets, the start's decode file in each: audio/manifest.json; sets first (audio/opus/decode-test.ogg) and second (audio/mp3/decode-test.mp3); 3162 named files, all in the site
+PASS  the music's credit lines are in the build: 10 files of music in the build; 5 of 5 credit lines in the built JavaScript's text, each with its title, author, licence and address
+PASS  no file of the build says "supplied by Brandon Church": 1943 text files read, none holds the words
+PASS  the deploy settings leave the headset permission alone: vercel.json sets no Permissions-Policy header
+PASS  nothing listed in .vercelignore is in the site: 15 rules read (13 with a slash at the start, 2 without); 3915 files of the site, none listed
+NOTE  the headset permission xr-spatial-tracking at the live address: not asked in this run (give --live); tools/signedout.mjs asks it after every publish
+Hostcheck: PASS, 14 of 14 lines. Record: /dev/shm/b7879/hostcheck.changed.json

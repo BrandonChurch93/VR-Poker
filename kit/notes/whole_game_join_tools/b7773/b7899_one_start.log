@@ -1,0 +1,5 @@
+BEGIN 2:53:52 PM MT root 1695 MB mem 6324 MB head 07307998cb2eca1b0b812caa47e09c7a6c1c002a status 0 tool 9020625a4f7aac135d436e7c72ab66714317e4dd7497cf600c94062710c0c90d copy 23e8f532575d833ccac35583b5ecc1a86cecf2eb7cc07c85e372abce98724334 dist files 3915 dist all 4fbe4b64a10119ff89df1facead9f9ae06821797f66e55225989329e09115ffa old record c946149d7a34ecd68e5ea801e66c1c9cfe6d70870cf4e97fa17210cd0f58b6ab vitest 0 chrome 0
+PUT IN 2:53:53 PM MT tool 23e8f532575d833ccac35583b5ecc1a86cecf2eb7cc07c85e372abce98724334 status  M tools/hostcheck.mjs 
+RUN exit 0 secs 21.763 ended 2:54:15 PM MT least mem 4954 MB of 43 samples chrome after 0
+PUT BACK 2:54:15 PM MT tool 9020625a4f7aac135d436e7c72ab66714317e4dd7497cf600c94062710c0c90d status lines 0 head 07307998cb2eca1b0b812caa47e09c7a6c1c002a dist files 3915 dist all 4fbe4b64a10119ff89df1facead9f9ae06821797f66e55225989329e09115ffa old record c946149d7a34ecd68e5ea801e66c1c9cfe6d70870cf4e97fa17210cd0f58b6ab root 1695 MB mem 6360 MB tmp left 0 vitest 0 chrome 0
+END 2:54:17 PM MT

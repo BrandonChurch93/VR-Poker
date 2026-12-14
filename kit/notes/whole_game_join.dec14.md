@@ -555,3 +555,16 @@ Paper `kit/notes/whole_game_join_tools/b7773/b7899_amend_and_test.md`.
 - Second diff (item 4): `b7899_tools_hostignore_test.diff`, NEW tests/tools.hostignore.test.ts, 10,589 bytes, sha256 f0681f3b046157afa8dcdbe1a022e6a0af4c27b3b3420dc6c510c405aae84963, 190 added, 0 removed, 1 hunk. `git apply --check`: applies. Not applied. NOT RUN.
 - `node --check` of the amended copy in /dev/shm: 1 of at most 3, exit 0.
 - The one start's script `b7899_one_start.sh`, sha256 a2eb5daf7a02a952892f26b7337d1ac581fc0c44d560df52d6ead2546e41b81f, and its forecast, in the same paper. The start is made after this push and no sooner.
+
+## 2:55:14 PM MT, Dec 14 — B7899 (7): the ONE start made; B7909 taken; reader's 2:54:12 PM line
+
+Mail (1933) to the lead, HIGH, clock read 2:53:34 PM (commit 8b29197b2446016446d2b0c3664d1e90359998ab). / read 1,695 MB there (1,696 MB at 2:52 PM).
+
+The one start, MEASURED: begun 2:53:52 PM, ended 2:54:15 PM; exit 0; 21.763 s (forecast 18, bound 27); "Hostcheck: PASS, 14 of 14 lines"; the new line as forecast; least MemAvailable 4,954 MB; / 1,695 MB before and after; tool put back at 9020625a..., status 0, dist 3,915 files, the same digest before and after. Paper `kit/notes/whole_game_join_tools/b7773/b7899_one_start.result.md` with the log, the print and the record beside it. No retry; no second start.
+
+B7909 (lead, sent after his clock read of 2:54 PM, HIGH), STATED: (2) "the stricter holds for you from the next start on: 1,640 MB. This one start goes by your script as pushed". (3) the one start stands as granted; "If it is already made when this lands, nothing here undoes it." (4) NEXT: mail the tail of the print, the exit, the count of 14, the base file's sha256 after it is put back and the tree's status; then "go on by file and on paper, no start: read your new test against the amended copy line by line and write down what it still does not show. The new test stays NOT RUN until you ask and it is ruled."
+
+Third reader, LOW, his clock 2:54:12 PM, STATED (his readings, not mine): 187 turns ended (374 files of 375 begun). Film red 187 of 187. Rough red 11 of 187 (the same 11 turns; prints 5.004 to 5.298). B754 headset row FELL ONCE (turn 107); B754 suite's afterAll hook FELL ONCE (turn 122). Turn 186: headset 8 of 8, reload 4 of 5, rough green 4.82, film red 61.55, reload file 502 s. Turn 187: headset 8 of 8, reload 4 of 5, rough green 4.45, film red 63.48, reload file 497 s. Since the falls: headset file passed in turns 123 to 187, 65 readings; B754 row green in turns 108 to 187, 80 readings. With his whole: rough 188 readings = 177 green, 11 red; film red 188 of 188. Tops not read by him since 1:07:59 PM; next about 3:09 PM. Turn 188 began 2:54:12 PM. Next line about 3:24 PM.
+No new red in his line: no answer owed. No second fall of either headset matter. Count stays 33 against 36.
+
+Beside, MEASURED: my one start ran 2:53:53 to 2:54:15 PM on my machine; his turn 187's reload file ended 2:54:07 PM and turn 188 began 2:54:12 PM on his. Whether his machine and mine share anything: UNKNOWN to me. Said so that it is on paper.
