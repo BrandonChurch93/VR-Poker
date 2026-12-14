@@ -8862,3 +8862,7 @@ Nothing named, offered or laid. No bar MET.
 ## 45.298 (10:47:37 AM MT, Dec 14) draw.ts makes no "standIn" of its own (grep: l.323, l.324, l.331, l.332, l.336 call s.standIn); one more read named
 READS NAMED NOW: by grep -l "standIn" under src (the NAMES of the files alone, cut to 12); then, ONLY in a file not under src/scenes/men, src/hands, src/shop or a head's folder: the line that makes standIn (grep -n "standIn") and 25 lines from it. If the maker is one of those folders': NOT READ, and I say so.
 Nothing named, offered or laid. No bar MET.
+
+## 45.299 (10:47:52 AM MT, Dec 14) the names read, cut to 12: "standIn" under src in src/capture (5 files), src/world (HANDOVER.md, bench/still.mjs, men.mjs, heads.mjs), src/sound/testing/listread.ts, src/shop/draw3d.ts, src/shop/PARTS-LIST.md (the cut hid the rest); "table.thing.banded-stack" in kit/PROGRESS.md, parts/PARTS.json, kit/notes/whole_game_join.md. None opened yet. src/shop's two and bench/heads.mjs, men.mjs are NOT OPENED and stay so.
+READS NAMED NOW: by grep -n "standIn" under src/scenes/table, src/world (but not bench/heads.mjs or bench/men.mjs), src/core and src/render where they are (the lines found, cut to 200 characters and to 14 lines), and 25 lines from the line that makes it; parts/PARTS.json by grep -n "table.thing.banded-stack" and 14 lines from the first (a read; the joiner alone edits it); the file those lines name for the model, its size by ls and its bounds by a read that writes nothing, if outside references/approved.
+Nothing named, offered or laid. No bar MET.
