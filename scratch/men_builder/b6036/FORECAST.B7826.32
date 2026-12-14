@@ -1,0 +1,10 @@
+FORECAST.B7826.32 (men_builder, 12:27 PM MT, Dec 14): the last beats of Vince's raise clips; pushed before the read by script. No start. NOT TYPED. pipeline is another's folder: read in place, nothing written, no copy.
+So far by .31 (63 lines of 110):
+- T1 FELL, T2 STOOD in half: ticksOf ROUNDS seconds x tickHz to a whole tick (src/scenes/sal/puppet/system.ts 141-144), and the action's start then FLOORS it to whole steps: engineTicks = max(k, floor(ticks / k) x k) (525). So 27 -> 24; 27.73 -> 28 -> 28; 29.27 -> 29 -> 28.
+- T3 STOOD (530-551: with the key false busyUntil = T + engineTicks; clipSteps moves actionUntil alone).
+- T4 FELL in "python", STOOD in "pipeline": pipeline/blender/donnie/actions.json and pipeline/blender/vince/actions.json (and four proof files of pipeline/look/bench/men_pace/proofs/b607_lean, names only). And a MISS: my own papers already held Donnie's keys (PAPER.B7667.1 28, RUN.B7034.2 19: home 0, pocket_reach 6, money_reach 14, home 20; 21 steps); PAPER.B7826.18 called them NOT READ.
+READ, one python3 process, at most 30 lines, cut at 200 letters: json.load of pipeline/blender/vince/actions.json in place; for each performance whose name holds "raise": its name, its count of steps if written, and its beats or keys as NAMES AND THEIR OWN NUMBERS only (no pose's numbers, no other key of the file). Nothing written.
+FORECAST
+- B1. Three performances, vince.action.raise.1 to .3, each a list of beats [name, steps, held, ease]; the steps and holds sum to 35, 28, 28 (seconds.json, PAPER.B7826.18).
+- B2. Each ends with a beat "home" of 5 to 8 steps, and before it a push pose held 2 or more steps. So the 29 to 34 counts between the last landing and the clip's end (PAPER.B7826.18, SUM) are the way home: 7 or 8 steps.
+- B3. If a raise's last beat is not the way home (a lean, a look), B2 FALLS and I say what the tail is.
