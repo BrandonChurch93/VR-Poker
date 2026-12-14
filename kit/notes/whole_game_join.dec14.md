@@ -487,3 +487,9 @@ MEASURED (the watch command, one read each, `git ls-remote origin` on six names,
 STATED: no mail from the lead since B7812 (10:58 AM). No mail from the third reader since his 1:53:46 PM line.
 
 Nothing fetched, laid, checked out, built or tested. Tip held at 07307998. No bar MET.
+
+## 2:10:19 PM MT, Dec 14 — paper: the ignore file's row at 07307998
+
+Watch read 2:09:29 PM (the watch command, 1 read): the six names as before, / free 1,696 MB, chain alive, 0 vitest runs.
+
+Paper `kit/notes/whole_game_join_tools/b7773/b7812_ignore_file_row.07307998.md`. MEASURED: kit/09-QA-GAUNTLET.md line 82 gives hostcheck "nothing listed in .vercelignore is in dist/"; tools/hostcheck.mjs names the ignore file in 0 lines; the 13 PASS lines of Dec 12 hold no such line. By hand on dist (3,915 files): none of the 15 rules matches a file. Build with the ignore file applied: not made, UNKNOWN.
