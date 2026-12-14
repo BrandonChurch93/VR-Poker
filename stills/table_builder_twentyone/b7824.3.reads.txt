@@ -72,3 +72,37 @@ THE FORECAST FOR (i)
  i6 pairs of two pieces both on their way: over 0 as
     printed, and not 0 under M or L.
  i7 EXIT 0 inside 120 s.
+
+THE RUN OF (i), made 12:16:22 PM MT: EXIT 0 in 1 s
+ (b7824i.raw.txt, 13 lines by wc -l).
+FALLEN, written before any further read or run:
+ i1 FELL: the least flat distance of two pieces at rest
+    under 6 mm apart in height is 6.48 mm on both files, not
+    63 or more (100 such pairs; my count took every pair of
+    a pot, at any flat distance).
+ i4 FELL in part: a drop over 6 mm on the end tick on 2
+    pieces of N under M (3 under L), not 20 or more; under L
+    the largest step is 43.50 mm as under M, not larger.
+ i5 FELL: on N 2 pieces (2 pairs) are first drawn at their
+    end under one already at its end, not 10 or more. On OLD
+    27 pieces (77 pairs).
+ i0, i2, i3, i6, i7 STOOD.
+
+A SECOND SUM FOR (i), because i1 fell: /tmp/b7824j.py,
+ written 12:17:13 PM MT, parsed (ast.parse, exit 0), pushed beside
+ this as b7824j.py.txt before it is run. The same two
+ prints; it writes nothing but its own print. It prints, at
+ the last tick, the pairs under 6 mm apart in height by
+ their flat distance (under 25; 25 to under 63; 63 or more),
+ the first 12 of those under 63, and the read's count as
+ printed for widths D of 63, 55, 50, 45, 40, 35, 30, 25 mm.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824j.py > b7824j.raw.txt
+ FORECAST
+ j1 at the last tick, pairs under 6 mm apart in height with
+    a flat distance under 25 mm: 1 to 7 on each file; from
+    25 to under 63: 0 to 5; the rest of the 100 at 63 or
+    more.
+ j2 the counts at D 63 are the read's (OLD 58 | 205, N 51 |
+    195) and fall with D; at D 25 neither is 0.
+ j3 EXIT 0 inside 60 s.

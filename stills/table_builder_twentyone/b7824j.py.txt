@@ -1,0 +1,54 @@
+# B7824 3 (i), second sum, on the same two prints, no start: how wide the measure of 63 mm is against what the
+# prints themselves show at rest. At the last tick of each pot: the pairs of pieces under 6 mm apart in height, by
+# their flat distance. Then the read's count of pairs from under and from over, as printed, for other widths D.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+FILES=(('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+E=0.005
+def load(F):
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        cur[c[1]][int(c[0])]=d
+    return pots,order
+for label,F in FILES:
+    pots,order=load(F); cls=defaultdict(list); near=[]; U=defaultdict(set); O=defaultdict(set); DS=(63,55,50,45,40,35,30,25)
+    for name in order:
+        rows=pots[name]; ids=sorted(rows); info={}; pn=name.split(' pot at ')[1]
+        for i in ids:
+            r=rows[i]; ts=sorted(r); fin=r[ts[-1]]; p0=r[ts[0]]
+            Ld=next(t for t in ts if abs(r[t][0]-fin[0])<E and abs(r[t][2]-fin[2])<E)
+            off=next((t for t in ts if math.dist(r[t],p0)>E),None)
+            info[i]=dict(Ld=Ld,off=off,fin=fin,ts=ts)
+        def at(i,t):
+            r=rows[i]; ts=info[i]['ts']; return r[t] if t in r else (r[ts[-1]] if t>ts[-1] else r[ts[0]])
+        for a in ids:
+            for b in ids:
+                if a<b:
+                    fa=info[a]['fin']; fb=info[b]['fin']
+                    if abs(fa[1]-fb[1])<6-E:
+                        d=math.hypot(fa[0]-fb[0],fa[2]-fb[2]); k='under 25' if d<25 else ('25 to under 63' if d<63 else '63 or more'); cls[k].append(d)
+                        if d<63: near.append('      %s | %s and %s | flat %.2f mm | heights %.2f and %.2f'%(pn,a,b,d,fa[1],fb[1]))
+        for a in ids:
+            A=info[a]
+            if A['off'] is None: continue
+            for t in range(A['off'],A['Ld']):
+                pa=at(a,t)
+                for b in ids:
+                    if b==a or t<info[b]['Ld']: continue
+                    pb=at(b,t); d=math.hypot(pa[0]-pb[0],pa[2]-pb[2]); dy=pa[1]-pb[1]
+                    for D in DS:
+                        if d<D:
+                            if dy<0 and dy+6>E: U[D].add((name,a,b))
+                            elif dy>=0 and 6-dy>E: O[D].add((name,a,b))
+    print(label)
+    print('   AT THE LAST TICK, pairs of pieces under 6 mm apart in height, by flat distance: '+'; '.join('%s: %d%s'%(k,len(cls[k]),(' (the least %.2f mm)'%min(cls[k])) if cls[k] else '') for k in ('under 25','25 to under 63','63 or more')))
+    for x in near[:12]: print(x)
+    if len(near)>12: print('      (%d more not printed)'%(len(near)-12))
+    print('   AS PRINTED, pairs from under | from over, by the width D of the count: '+'; '.join('D %d: %d | %d'%(D,len(U[D]),len(O[D])) for D in DS))
