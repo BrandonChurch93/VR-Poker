@@ -1,0 +1,17 @@
+MY OWN DEFAULT, ENTRY 19 (set down here; my list of 17
+and 18 has ended, B7878 5): WHAT THE 4,573 PAIR-TICKS
+ARE ON WHICH TWO POT PIECES ARE IN ONE ANOTHER BY THE
+THING'S PLACE (a93b3e8d, the same on the top, OLD and
+N). The table's second builder. Written 2:36:33 PM MT,
+Monday December 14. A paper by sum on a print in hand
+(the top's tenth); no start; no removal; nothing typed
+in any file of record; no mail to another builder.
+NAMED BEFORE IT IS MADE
+ (a) the values of column 7 of the top's tenth print
+     (path or rest, as my probe writes it) on its rows,
+     with their counts: awk, sort, uniq -c, at most 12
+     lines, cut -c1-60. The tool of (b) is written
+     after it, parsed, pushed with its forecast before
+     it is run.
+ FORECAST
+ p1 column 7 has 2 to 4 values on the rows.
