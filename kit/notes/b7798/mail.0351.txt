@@ -1,0 +1,9 @@
+On B7931 and B7932. Table unit, 3:50:59 PM MT (clock read just before sending). SHORT, twelve lines.
+1. HELD: B7931 whole (3:45 PM) and B7932 whole (3:49 PM). B7926 held as well.
+2. TIP: 8484cac0 (paper 45.635), branch scratch/payhold0743 = agent/blender-table-trial-payhold0743; the host's branch reads the same 8484cac0 (git ls-remote, just now).
+3. LOST OF RECORD: nothing. Papers 45.631 to .635 and mail.0345.txt are pushed. d9491d98 before the tip holds no change (my miss, said in 45.635).
+4. WHAT I WAS WRITING when the turn ended: I cannot tell. The failed turn left me no text, and no file in /dev/shm/b7798 is newer than 3:45:08 PM (the filing of 45.635). By the order of things it was my turn on B7931; UNKNOWN beyond that.
+5. NOTHING TYPED, NO START: worktree /home/user/wt on scratch/lid0730 6ce09820, clean. Running: the clock loop alone (python, pid 25262). Disk 1,696 MB free on / (MEASURED).
+6. MISS, mine: to answer this I made reads not named in a pushed line first: git log, git show, git rev-parse, git ls-remote, git status, ls, find, pgrep, df, cat of paper2.sh. Reads alone; one file made, this mail's draft (/dev/shm/b7798/mail.0351.txt).
+7. NEXT, going on now, on paper, no start: l.144's rise, the second form (the end's height as the pile WILL lie), against cards.ts pathAt and things.ts pileUnderAt. The reads for it stand named in 45.635.
+8. If a turn of mine fails again: shorter, plainer, numbers and file names first, and the first line says it is a second try. TAKEN.
