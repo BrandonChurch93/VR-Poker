@@ -27,3 +27,12 @@ READS AND COUNTS, NAMED BEFORE THEY ARE MADE:
  u3 r2 is under 110 lines and changes nothing in
     aloneSteps: the cut by nth is the same on N and
     OLD.
+
+THE COUNTS AND READS MADE 3:27:25 PM MT; written
+ 3:27:46 PM MT.
+FALLEN, written before anything further:
+ u1 FELL: c1 gives 2 and 0. N differs from OLD in two
+    files, handsteps.ts (13 lines changed) and
+    onmove.ts (35), not in one.
+ u2 STOOD (3 and 0). u3 STOOD (86 lines; no hunk in
+    aloneSteps).

@@ -1,0 +1,63 @@
+MY OWN DEFAULT, ENTRY 46: WHAT MY SCRATCH TREE N HAS
+THAT MY SCRATCH TREE OLD HAS NOT: A SLIDE THAT ENDS NO
+SOONER THAN THE LOWER STACKS OF ITS PILE. THE CUT BY
+nth IS THE SAME ON BOTH. The table's second builder.
+Written 3:27:46 PM MT, Monday December 14. Reads by
+file and counts (B7905 1 b); no start; no removal;
+nothing typed in any file of record. The reads, the
+counts and the forecasts were pushed first (1899e375:
+b7841.5.46.reads.txt). Both trees are my scratch;
+nothing is offered. The files are the first table's
+builder's; I send him nothing; the lead carries.
+Headset: UNKNOWN.
+
+COUNTED AND READ, 3:27:25 PM MT
+ git diff --name-only cea4e0a2 5a950737 -- .
+ ':!*KEY*' | wc -l gave 2; through grep -v
+ '^src/scenes/table/' | wc -l, 0.
+ git diff --name-only 07307998 5a950737 -- .
+ ':!*KEY*' | wc -l gave 3; outside src/scenes/table/,
+ 0.
+ git diff --stat cea4e0a2 5a950737 -- src/scenes/
+ table/ : handsteps.ts 13 lines changed, onmove.ts
+ 35; 45 in, 3 out.
+ git diff -U2 cea4e0a2 5a950737 -- src/scenes/table/ :
+ 86 lines, six hunks.
+
+WHAT N ADDS TO OLD (each marked SCRATCH in its own
+comment: typed for one trial, not offered)
+ 1. handsteps.ts, HandMove: a field endNoSooner, the
+    tick the slide to the landing place ends no
+    sooner than.
+ 2. handsteps.ts: noSooner, which raises the slide's
+    ticks to reach that tick; placeOnMove and
+    landingTickOf take their ticks through it.
+ 3. onmove.ts: stepsOnMove is renamed ownStepsOnMove
+    and a new stepsOnMove, for a stack of a pot, sets
+    endNoSooner to the end of the latest LOWER stack
+    of its pile (lowerEndOf: same seat, same first
+    tick, kind "pot", landing within 25 mm flat and
+    lower), when that is later than its own; with
+    one condition more for a stack whose way ends
+    after this one's.
+ No hunk touches aloneSteps: the cut of a pot's piece
+ by nth (fa3b09b2) is the same on N and OLD.
+
+HOW THIS GOES WITH THE PRINTS
+ In the six pots the leaving ticks are the same on
+ OLD and N (cd352b9f: N gives OLD's numbers but one,
+ the drawn's end in the pot at 48,545, 21 to 60 for
+ 19 to 60). N's change is to when a slide ENDS, and
+ that one number is an end. The pair-ticks in the
+ six are 1,476 on OLD and 1,489 on N (a1c2a07c).
+
+FORECASTS
+ FELL: u1 (two files, not one).
+ STOOD: u2, u3.
+
+WHAT THIS PAPER DOES NOT TELL
+ Whether N's later ends give its 13 pair-ticks more
+ in the six pots, or its 389 more in all 12 (4,239
+ for 3,850: not summed by cause). What is seen from
+ a seat. Any bar. FOUND, NOT MENDED; nothing chosen,
+ offered or laid; N, C and OLD stay scratch.
