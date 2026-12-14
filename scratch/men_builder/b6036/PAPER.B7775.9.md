@@ -1,0 +1,4 @@
+PAPER.B7775.9, the men's builder, 9:31 AM MT, Dec 14. ONE CORRECTION to PAPER.B7775.8 (1a3fbc98), which is not rewritten.
+C85. MINE: in table E of PAPER.B7775.8 the column "rough, blue" has three wrong cells. I typed them from a sum made in my head and did not run it. Run now, as a sum on typed numbers (python3, no repo file): the two base grades x0.866 (I wrote x0.837); both, before the lift x0.816 (I wrote x0.788); all x0.620 (I wrote x0.599). The other three columns stand as pushed (rough green x1.221, x0.754, x0.920, x0.606, x0.557; film green x1.171, x0.858, x1.004, x0.606, x0.608; film blue x1.005, x0.985, x0.990, x0.760, x0.752), to 0.002.
+What it changes: nothing said plain in the paper. Rough's blue, by file, comes to x0.620 against x0.522 MEASURED on the Dec 13 stills: the part not accounted on blue stays, as PAPER.B7775.4 has it.
+Processes: python3 once (the sum), git, cut. No repo file read. Nothing else written.
