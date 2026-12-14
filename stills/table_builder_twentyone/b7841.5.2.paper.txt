@@ -1,0 +1,127 @@
+B7841 (5), MY OWN LIST, ENTRY 2: THE TWO ROWS AT REST
+THAT STEP 30.862 mm IN ONE TICK. The table's second
+builder. Written 1:40:43 PM MT, Monday December 14. No
+start: sums of my own prints, reads of my own papers and
+of two of my own kept probes, each named in a pushed
+line first (b7841.5.2.reads.txt beside this: 5982033a,
+92b5a810, 8a74cfa3, be663c98, 864c26ff, 0f7b9fc5).
+Tools /tmp/b7841g.py, h, i (pushed as .py.txt), each
+parsed, rule and forecast pushed before its one run;
+raws b7841g.raw.txt (393 lines), b7841h.raw.txt (12),
+b7841i.raw.txt (21). Seed 2. Prints: the joined top
+07307998 (B7715), OLD cea4e0a2 (B7640), N 5a950737
+(B7599), each with my one untracked probe. Every number
+NOT CAST by the first table. Headset: UNKNOWN. FOUND,
+NOT MENDED. Nothing chosen, offered or laid.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts; what "still"
+asks differs between the prints (part 4).
+
+MY MISSES
+ m3 66619fa3 (b7836.5.paper.txt), FOUND c: "Two pieces
+    AT REST step 30.862 mm in one tick". I did not say
+    that the WORLD's place stands on that tick and the
+    DRAWN place alone goes. My paper of B7650 (lines 15
+    to 22) had told it; I did not carry it.
+ m4 66619fa3 gives my probe one rule ("closes a piece
+    after 8 still ticks at rest") for its third and
+    tenth keeping. They are two rules (part 4), and the
+    prints of OLD and N are closed by the one, the
+    top's by the other. Its counts were summed on OLD
+    and N and stand as counts there.
+
+1. WHAT THE TWO ROWS ARE (python3 /tmp/b7841g.py). The
+   top's rows and OLD's are the same (0 differing lines
+   of 128); N's differ in stack.You.9 from 57,749 on.
+   stack.Vince.12, pot at 28,736 (top = OLD = N):
+    the WORLD: on its way to 28,775; at rest, where
+     "table", at -233.91, 767.00, -259.15 mm from 28,776
+     to its last row 28,813; it does not move again.
+    the DRAWN: stands at -9.41, 768.94, -47.75 mm to
+     28,780; then, column 7 reading "rest" throughout:
+      28,781-28,784  4 ticks of 30.86 mm  <- THE ROW
+      28,785-28,788  4 ticks of 17.75 mm
+      28,789-28,792  4 ticks of 12.19 mm
+      28,793-28,796  4 ticks of  5.14 mm, going back
+      28,797-28,805  47.19, 41.65, 36.08, 30.54, 24.98,
+                     19.43, 13.88, 8.33, 2.77 mm, onto
+                     the world's place
+      28,806-28,813  8 still rows; closed.
+   stack.You.9, pot at 57,687: the world at rest at
+    -272.04, 773.00, -323.53 mm from 57,727; the drawn
+    stands at -58.15, 786.94, -69.94 mm to 57,732; then
+    the same sixteen steps (57,733 to 57,748: 30.86,
+    17.75, 12.19, 5.14 mm, four of each, the same dx,
+    dy, dz as above); then on the top and OLD 9 ticks
+    (45.40 ... 2.67 mm) onto the world's place on
+    57,757, last row 57,765; on N 12 ticks (34.55 ...
+    1.50 mm) onto it on 57,760, last row 57,768.
+   SO: the 30.862 mm is the FIRST step of what is drawn,
+   five and six ticks after the world has the piece at
+   rest. It is not the largest: 47.186 mm (tick 28,797)
+   and 45.403 mm (57,749; on N 34.552) are (python3
+   /tmp/b7841i.py). The world's place steps 0.000 on
+   every one of these rows.
+
+2. THE SAME ON THE JOINED TOP FOR THE POT'S OTHER PIECES
+   (python3 /tmp/b7841i.py; top's print)
+    piece            world at   drawn      drawn at the
+                     rest from  stands to  world's from
+    stack.Sal.4      28,767     28,780     28,804
+    stack.Donnie.14  28,773     28,780     28,805
+    stack.Vince.12   28,776     28,780     28,805
+    stack.Donnie.8   57,721     57,732     57,757
+    stack.You.9      57,727     57,732     57,757
+   (the last column: the last row less 8, by hand.) So
+   on 07307998 itself, for 29 to 37 ticks, the world has
+   each of these five at rest on the table while what
+   is drawn of it is elsewhere; the largest step of the
+   drawn falls on one tick for a whole pot (28,797:
+   41.555, 43.440, 47.186 mm; 57,749: 45.788, 45.403).
+   Whether that is meant is not told by a print. My
+   paper of B7650 read it at cea4e0a2 as onmove.ts's
+   part "stands" (STATED from that paper).
+
+3. PIECES CLOSED WITH THE DRAWN OFF THE WORLD'S PLACE
+   (python3 /tmp/b7841h.py; 12 pots, 200 pieces a print)
+    the top: 1: stack.Vince.9, pot at 69,812, 0.01 mm.
+    OLD and N: 4 each: that one, and
+     stack.Sal.4      last row 28,774   309.42 mm off
+     stack.Donnie.14  last row 28,780   350.31 mm off
+     stack.Donnie.8   last row 57,728   378.54 mm off
+   On OLD and N those three were closed while they
+   stood, before the drawn went: where they are drawn
+   after is UNKNOWN by those prints (as B7650 said). On
+   the top's print they are seen to go and to arrive.
+   stack.Vince.9 (an entry of my list, touched here):
+   on all three prints its last 9 rows (69,864 to
+   69,872) have the drawn 384.16 against the world's
+   384.15 in x, 0.01 mm as printed; its largest drawn
+   step at rest is 0.250 mm (69,864).
+
+4. THE TWO RULES THAT CLOSE A PIECE (my own kept probes,
+   read as named)
+    the fourth keeping, line 244 (closed at 8, line
+     246): a tick counts as still when the world has
+     the piece on no way and the drawn's step is under
+     1e-9. Where the drawn is, is not asked.
+    the tenth keeping, line 400 (closed at 8, line 402):
+     the same, and the drawn within 1 mm of the world's
+     place ("far(at, w) < 1e-3").
+   By what part 3 shows, OLD's and N's prints are closed
+   as the first does and the top's as the second. Which
+   kept file cast which print I have not read.
+   Under EITHER rule a piece that moves after its 8
+   still rows is not seen (so stack.Donnie.0's fall of
+   6 mm on the top, 2a1aed4b).
+
+FORECASTS
+ FELL: b3, b4, d2, e1; e2 and e3 in part (each written
+ in the reads file before anything further).
+ STOOD: b1, b2, c1, c2, d1, d3, g1, h1, h2.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. How far the drawn is from the
+ world's place tick by tick on the top (only the places
+ of part 1). Whether the stand is meant. Which kept
+ probe cast which print. Any pot but those named.

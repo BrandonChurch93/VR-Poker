@@ -190,3 +190,14 @@ ROUND 4, NAMED BEFORE IT IS MADE (my own probes)
  h2 print10 asks one thing more before it closes: that
     the drawn be at the world's place (within some
     small measure), or that no hand's step is to come.
+
+ROUND 4 MADE 1:39:46 PM MT. Written 1:40:43 PM MT. Nothing fell.
+ h1 STOOD: print4 line 244: a piece's count of still
+    ticks goes up when the world has it on no way and
+    the drawn's step is under 1e-9; line 246 closes it
+    at 8. Nothing asks where the drawn is.
+ h2 STOOD: print10 line 400 is the same line with one
+    thing more: "at !== null && far(at, w) < 1e-3" (the
+    drawn within 1 mm of the world's place); line 402
+    closes it at 8.
+ b2 STOOD with c1.
