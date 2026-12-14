@@ -1,0 +1,25 @@
+MY OWN DEFAULT, ENTRY 40 (set down here; B7905 1 b: a
+read by file, forecast first, said in my next mail):
+WHAT MY SCRATCH TREE OLD CHANGES IN handsteps.ts
+AGAINST THE TOP, so that the line which holds each
+drawn piece to its thing on OLD (cd352b9f) can be
+named. The table's second builder. Written 3:16:15 PM
+MT, Monday December 14. No start; no removal; nothing
+typed in any file of record; the file is the first
+table's builder's and I send him nothing.
+READS BY FILE, NAMED BEFORE THEY ARE MADE:
+ r1 git diff --stat 07307998 cea4e0a2 -- src/scenes/
+    table/ : the names and counts alone, at most 6
+    lines.
+ r2 git diff -U2 07307998 cea4e0a2 -- src/scenes/
+    table/handsteps.ts : the whole diff, at most 160
+    lines, each cut at 170. OLD's side of it is my
+    own change; the top's side is its lines removed
+    and 2 lines of context a hunk.
+ FORECAST
+ g1 the stat names three files: handsteps.ts, money.
+    ts, onmove.ts.
+ g2 the diff of handsteps.ts is under 160 lines.
+ g3 one hunk of it changes WHEN a pot piece's drawn
+    way begins (on OLD from the tick its thing
+    leaves; on the top from one tick for the pot).
