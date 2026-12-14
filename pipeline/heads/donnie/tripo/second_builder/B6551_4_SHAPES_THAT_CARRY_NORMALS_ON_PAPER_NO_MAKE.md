@@ -20523,3 +20523,40 @@ sum; the tool takes place, aim and field at the command line.
 F221, F222 stood; F223 in part; F224, F225 fell; F226 stood;
 F227 fell on part two. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7827 5 (iv): his front cheek and my cheek box, written 12:48 PM MT Dec 14: item 380
+Item 380 (B7827 5 (iv)): THE LIGHT'S BUILDER'S FRONT CHEEK IS
+NOT MY CHEEK BOX; BY THE FIT IT IS A POINT IN THE AIR BEFORE
+THE JAW'S OUTER BOX, 0.086 M FROM MY BOX'S MIDDLE. One read of
+his paper through GitHub's API (blob 035dd21f0056), named
+first with the rule and F228 to F231 at ec45fd64c; the sum's
+tool and F232 at 93af2c718 before the sum; a second sum's tool
+at 4cdc5059a before it; paper B7827_5_4_1_HIS_FRONT_CHEEK_IS_N
+OT_MY_CHEEK_BOX_BY_THE_FIT_IT_STANDS_IN_THE_AIR_BEFORE_THE_JAW
+S_OUTER_BOX_0_086_M_FROM_MY_BOXS_MIDDLE.md with
+b7827_frontcheek.reads.json and b7827_frontcheek2.reads.json
+at 6470630be. No start, no line typed, nothing painted, no
+mail to him.
+MISSES, first: F232 not blind to his paper; the second sum was
+added after the first sum's output was read; the fit is a
+model of one still at rest, the laugh's turn NOT SUMMED; my
+cheek box's normal in the room NOT SUMMED; F231 forecast a
+thing the ruling did not say (the branch's head begins
+544deac52914; whether 23fd600644 is his paper's commit is NOT
+CHECKED).
+FOUND: his paper gives ONE point in the room for his front
+cheek, 0.72, 1.18, 0.05, and no box, still or normal; its
+0.938 is my number carried (it names 16ed115e0). By the fit of
+B7328 that point is x 0.0714, y -0.1038, z 0.0614 in the
+head's rest position: flat, 0.0568 m below my cheek box's
+middle and inside my jaw's OUTER box; in three, 0.0857 m from
+my cheek box's middle on the skin; and off the skin, 0.068 m
+forward of the seen skin at its own x, y, forward of all seen
+skin (whose z ends at 0.0576). NOT THE SAME PLACE. So his
+three strengths bring the light to 0.938 at his point; what
+mixes do it at my cheek box is NOT KNOWN. What would settle
+it: his same sum at my box's middle in the room, 0.7806,
+1.2375, 0.0541, with the skin's normal there; his to make, not
+mine. F228, F229, F230 stood; F231 fell; F232 fell in part. No
+bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
