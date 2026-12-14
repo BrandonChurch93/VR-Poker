@@ -1,0 +1,4 @@
+FORECAST.B7813.19 (men_builder, 11:20 AM MT, Dec 14): a widening of FORECAST.B7813.18, pushed before the read it widens.
+MISS: the rg -l of .18 named 18 files under tests (browser-named left out), not the 14 my PAPER.B7813.11 carried; with the 4 read there, 14 are left, not 10. Why 14 then and 18 now: the word top_up was not among that paper's words, UNKNOWN beyond that.
+WIDENED READ: the same rg -n, in the 14 files (tests/game.rules, game.sim, men.moneyhand, men.reach.helpers, men.reach, men.squeeze, scene.men.holds, scene.sal.money-top-landing, scene.vince.body, shop.economy-stress, shop.heldback, shop.takeoff-table, table.dynamics, table.perf-and-culling), on lines that hold it( or describe( or test( ; the cap stays 100 lines, cut at 200 letters; and a count by file of every line with the words.
+FORECAST: N3 as pushed, over 14 files in place of 10. N5: at least 5 of the 14 name the top up only in a comment or a body line, in no title.
