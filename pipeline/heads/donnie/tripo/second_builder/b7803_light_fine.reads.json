@@ -1,0 +1,545 @@
+{
+ "what": "B7803 4 (vii), (viii): the felt and the wrap read on kept stills; the search with the two lines free beside the paint; no start, no head file, no copy opened",
+ "ranges used, dark px out: part one rest, laugh; part two rest, laugh": [
+  [
+   1.0731,
+   1.1081
+  ],
+  [
+   1.0273,
+   1.0934
+  ],
+  [
+   1.022,
+   1.0896
+  ],
+  [
+   0.9624,
+   1.1951
+  ]
+ ],
+ "the paint's lightness, cheek over jaw": {
+  "film": 0.7979,
+  "rough": 0.7989
+ },
+ "the kept stills, film at rest, on A's boxes": {
+  "A": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 0.8974,
+   "the cheek box's light over A's; the jaw box's": [
+    1.0,
+    1.0
+   ],
+   "part one, part two (dark px out)": [
+    1.275,
+    0.8175
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    0,
+    0,
+    700
+   ]
+  },
+  "F0": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 0.7249,
+   "the cheek box's light over A's; the jaw box's": [
+    0.715,
+    0.8852
+   ],
+   "part one, part two (dark px out)": [
+    1.377,
+    0.6916
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    2230,
+    681,
+    700
+   ],
+   "served: feltStrength, wrap": [
+    0.0,
+    0.05
+   ],
+   "sha256, first 8": "e2e7c8b0"
+  },
+  "F10": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 1.6328,
+   "the cheek box's light over A's; the jaw box's": [
+    3.2355,
+    1.7783
+   ],
+   "part one, part two (dark px out)": [
+    0.971,
+    1.0765
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    2331,
+    689,
+    700
+   ],
+   "served: feltStrength, wrap": [
+    1.4,
+    0.05
+   ],
+   "sha256, first 8": "f9e9f36d"
+  },
+  "W": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 1.0984,
+   "the cheek box's light over A's; the jaw box's": [
+    1.5536,
+    1.2693
+   ],
+   "part one, part two (dark px out)": [
+    1.1642,
+    0.9257
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    3498,
+    700,
+    700
+   ],
+   "served: feltStrength, wrap": [
+    0.14,
+    0.5
+   ],
+   "sha256, first 8": "f450282f"
+  },
+  "L20": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 1.0733,
+   "the cheek box's light over A's; the jaw box's": [
+    1.2873,
+    1.0764
+   ],
+   "part one, part two (dark px out)": [
+    1.1956,
+    0.901
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    3197,
+    662,
+    700
+   ],
+   "served: feltStrength, wrap": [
+    0.14,
+    0.2
+   ],
+   "sha256, first 8": "c71e6b55"
+  },
+  "S04": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 0.9424,
+   "the cheek box's light over A's; the jaw box's": [
+    0.9371,
+    0.8924
+   ],
+   "part one, part two (dark px out)": [
+    1.2682,
+    0.837
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    131732,
+    484,
+    700
+   ],
+   "sha256, first 8": "5921a784"
+  },
+  "S06": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 0.9209,
+   "the cheek box's light over A's; the jaw box's": [
+    0.9592,
+    0.9347
+   ],
+   "part one, part two (dark px out)": [
+    1.2718,
+    0.8279
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    130219,
+    482,
+    700
+   ],
+   "sha256, first 8": "1aea013a"
+  },
+  "S08": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 0.9072,
+   "the cheek box's light over A's; the jaw box's": [
+    0.9791,
+    0.9685
+   ],
+   "part one, part two (dark px out)": [
+    1.2741,
+    0.822
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    127985,
+    481,
+    700
+   ],
+   "sha256, first 8": "78bad2d1"
+  },
+  "B2": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 1.0418,
+   "the cheek box's light over A's; the jaw box's": [
+    1.4564,
+    1.2546
+   ],
+   "part one, part two (dark px out)": [
+    1.1869,
+    0.9009
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    676208,
+    700,
+    700
+   ],
+   "sha256, first 8": "29a181f7"
+  },
+  "G4": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 1.2042,
+   "the cheek box's light over A's; the jaw box's": [
+    2.2584,
+    1.683
+   ],
+   "part one, part two (dark px out)": [
+    1.0979,
+    0.9739
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    688577,
+    700,
+    700
+   ],
+   "sha256, first 8": "a40411df"
+  },
+  "C": {
+   "THE REST: px before tone over the paint, cheek over jaw, lightness": 1.411,
+   "the cheek box's light over A's; the jaw box's": [
+    2.8301,
+    1.7999
+   ],
+   "part one, part two (dark px out)": [
+    1.0385,
+    1.0028
+   ],
+   "px differing from A: off his skin; in the two boxes (of)": [
+    609299,
+    700,
+    700
+   ],
+   "sha256, first 8": "4379f307"
+  }
+ },
+ "(vii) by the kept stills": {
+  "the felt as a line through F0 and F10: the rest at strength 0, 0.14, 0.50, 1.40, 5, 20": [
+   0.7249,
+   0.8905,
+   1.2037,
+   1.6328,
+   2.14,
+   2.4154
+  ],
+  "the rest it tends to as the strength grows without end": 2.5327,
+  "the strength at which the line reads the rest at 1.00 (None or under 0: never)": 0.249,
+  "CHECK the line at 0.14 against A: cheek box's mean, jaw box's, as line over A": [
+   0.9671,
+   0.9745
+  ],
+  "a unit of felt lifts the cheek box by, the jaw box by (of A's light)": [
+   1.8003,
+   0.6379
+  ],
+  "the wrap as a line through A and W: the rest at wrap 0, 0.05, 0.20, 0.50, 1.0, 2.0": [
+   0.8682,
+   0.8974,
+   0.9754,
+   1.0984,
+   1.2408,
+   1.4076
+  ],
+  "the rest it tends to as the wrap grows without end": 1.8447,
+  "the wrap at which the line reads the rest at 1.00 (None or under 0.05: never)": 0.253,
+  "a unit of wrap lifts the cheek box by, the jaw box by (of A's light)": [
+   1.2302,
+   0.5984
+  ]
+ },
+ "cells": {
+  "filmRest": {
+   "the carry: greatest distance in rest position to A's px (m)": 0.0,
+   "as it stood: part one, part two (dark px out); the model at felt 0.14, wrap 0.05": [
+    [
+     1.275,
+     0.8175
+    ],
+    [
+     1.275,
+     0.8175
+    ]
+   ],
+   "the paint as it stands: at felt 0 | felt 1.40 | wrap 0.50 | felt 1.40 and wrap 0.50": [
+    [
+     1.4878,
+     0.6925
+    ],
+    [
+     0.9738,
+     1.0712
+    ],
+    [
+     1.1642,
+     0.9257
+    ],
+    [
+     0.9664,
+     1.0603
+    ]
+   ]
+  },
+  "filmLaugh": {
+   "the carry: greatest distance in rest position to A's px (m)": 0.0,
+   "as it stood: part one, part two (dark px out); the model at felt 0.14, wrap 0.05": [
+    [
+     1.2144,
+     0.8572
+    ],
+    [
+     1.2138,
+     0.8579
+    ]
+   ],
+   "the paint as it stands: at felt 0 | felt 1.40 | wrap 0.50 | felt 1.40 and wrap 0.50": [
+    [
+     1.3985,
+     0.7339
+    ],
+    [
+     0.9352,
+     1.1163
+    ],
+    [
+     1.116,
+     0.9597
+    ],
+    [
+     0.9324,
+     1.0989
+    ]
+   ]
+  },
+  "roughLaugh": {
+   "the carry: greatest distance in rest position to A's px (m)": 0.0,
+   "as it stood: part one, part two (dark px out); the model at felt 0.14, wrap 0.05": [
+    [
+     1.1978,
+     0.8649
+    ],
+    [
+     1.1971,
+     0.8657
+    ]
+   ],
+   "the paint as it stands: at felt 0 | felt 1.40 | wrap 0.50 | felt 1.40 and wrap 0.50": [
+    [
+     1.3805,
+     0.7371
+    ],
+    [
+     0.9119,
+     1.1467
+    ],
+    [
+     1.1011,
+     0.9691
+    ],
+    [
+     0.9113,
+     1.1242
+    ]
+   ]
+  },
+  "roughRest": {
+   "the carry: greatest distance in rest position to A's px (m)": 0.0,
+   "as it stood: part one, part two (dark px out); the model at felt 0.14, wrap 0.05": [
+    [
+     1.2754,
+     0.8181
+    ],
+    [
+     1.2754,
+     0.8181
+    ]
+   ],
+   "the paint as it stands: at felt 0 | felt 1.40 | wrap 0.50 | felt 1.40 and wrap 0.50": [
+    [
+     1.4863,
+     0.6942
+    ],
+    [
+     0.975,
+     1.0705
+    ],
+    [
+     1.1646,
+     0.9259
+    ],
+    [
+     0.9673,
+     1.0598
+    ]
+   ]
+  }
+ },
+ "(viii) the search": {
+  "settings of the grid: lights, paint pairs": [
+   60,
+   255
+  ],
+  "that hold both parts on all four, ONE paint pair for both tiers": 0,
+  "lights at which they hold": [],
+  "lights at which a pair A TIER holds (film's pairs, rough's pairs)": [],
+  "the light as it stands: paint pairs that hold all four; film's two; rough's two": [
+   0,
+   0,
+   0
+  ],
+  "the paint as it stands: lights that hold all four; film's two; rough's two": [
+   0,
+   0,
+   0
+  ],
+  "the felt as it stands (wrap and paint free): settings that hold all four": 0,
+  "the wrap as it stands (felt and paint free): settings that hold all four": 0,
+  "none holds: the setting of least worst miss": {
+   "felt, wrap, red factor, green-and-blue factor": [
+    0.5,
+    0.1,
+    1.35,
+    1.05
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.0951,
+     1.0221
+    ],
+    "filmLaugh": [
+     1.0463,
+     1.0599
+    ],
+    "roughLaugh": [
+     1.0273,
+     1.0788
+    ],
+    "roughRest": [
+     1.0961,
+     1.0218
+    ]
+   },
+   "worst miss": 0.0002
+  },
+  "the light as it stands: the setting of least worst miss": {
+   "felt, wrap, red factor, green-and-blue factor": [
+    0.14,
+    0.05,
+    1.35,
+    1.3
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.1831,
+     0.9351
+    ],
+    "filmLaugh": [
+     1.128,
+     0.9724
+    ],
+    "roughLaugh": [
+     1.1128,
+     0.9806
+    ],
+    "roughRest": [
+     1.1832,
+     0.9358
+    ]
+   },
+   "worst miss": 0.0869
+  },
+  "the paint as it stands: the setting of least worst miss": {
+   "felt, wrap, red factor, green-and-blue factor": [
+    0.55,
+    0.2,
+    1.0,
+    1.0
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.0614,
+     0.9974
+    ],
+    "filmLaugh": [
+     1.0215,
+     1.0361
+    ],
+    "roughLaugh": [
+     1.0025,
+     1.056
+    ],
+    "roughRest": [
+     1.0624,
+     0.9969
+    ]
+   },
+   "worst miss": 0.0251
+  },
+  "the felt as it stands: the setting of least worst miss": {
+   "felt, wrap, red factor, green-and-blue factor": [
+    0.14,
+    0.2,
+    1.35,
+    1.3
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.1403,
+     0.9753
+    ],
+    "filmLaugh": [
+     1.0901,
+     1.0101
+    ],
+    "roughLaugh": [
+     1.0751,
+     1.0194
+    ],
+    "roughRest": [
+     1.1405,
+     0.9758
+    ]
+   },
+   "worst miss": 0.0467
+  },
+  "the wrap as it stands: the setting of least worst miss": {
+   "felt, wrap, red factor, green-and-blue factor": [
+    0.55,
+    0.05,
+    1.35,
+    1.025
+   ],
+   "part one, part two by picture": {
+    "filmRest": [
+     1.0956,
+     1.0234
+    ],
+    "filmLaugh": [
+     1.0463,
+     1.0622
+    ],
+    "roughLaugh": [
+     1.0266,
+     1.0823
+    ],
+    "roughRest": [
+     1.0968,
+     1.0229
+    ]
+   },
+   "worst miss": 0.0007
+  }
+ }
+}
