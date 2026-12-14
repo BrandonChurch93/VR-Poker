@@ -152,3 +152,18 @@ AT 22,653 THAT DROP UNDER M AFTER R
  q4 that piece lies under 20 mm apart flat from it.
  q5 neither of the two is itself a piece R changes.
  q6 EXIT 0 inside 60 s.
+
+THE RUN, made 12:30:54 PM MT: EXIT 0 in 0 s (b7824q.raw.txt,
+ 24 lines by wc -l). Written 12:31:17 PM MT.
+FALLEN, written before any further read or run:
+ q2 FELL: M after R lifts neither piece over any piece on
+    any of the ticks printed; M after R is the height under
+    R on each.
+ q4 FELL with it: there is no such piece.
+ q5 FELL: the 13 rows R changes in this pot lie on these
+    two pieces and on no other (7 on stack.Donnie.5, 6 on
+    stack.Vince.5).
+ So the two drops of 0be61a70 on S_N are rule R's own and
+ not rule M's: my tool b7824p counted a drop on the end
+ tick on the heights after M, and M changed nothing there.
+ q1, q3, q6 STOOD.

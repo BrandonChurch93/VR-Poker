@@ -1,0 +1,24 @@
+the pot: PUSH seed 2 Donnie's pot at 22653 [hand]; pieces 14
+rule R changes 13 rows on 2 pieces of this pot:
+   stack.Donnie.5: 7 rows, ticks 22707 to 22719; first 797.00 to 785.00; last 791.00 to 785.00; its end tick 22707
+   stack.Vince.5: 6 rows, ticks 22705 to 22710; first 785.00 to 773.00; last 779.00 to 773.00; its end tick 22705
+stack.Donnie.5: end tick 22707 on N, 22707 on S_N; last tick printed 22730; last height 785.00 on N, 785.00 on S_N
+   tick 22703: as printed 796.33; under R 796.33; M on N 796.33; M after R 796.33
+   tick 22704: as printed 798.73; under R 798.73; M on N 798.73; M after R 798.73
+   tick 22705: as printed 795.90; under R 795.90; M on N 795.90; M after R 795.90
+   tick 22706: as printed 796.72; under R 796.72; M on N 796.72; M after R 796.72
+   tick 22707: as printed 797.00; under R 785.00; M on N 797.00; M after R 785.00
+   tick 22708: as printed 791.00; under R 785.00; M on N 791.00; M after R 785.00
+   tick 22709: as printed 791.00; under R 785.00; M on N 791.00; M after R 785.00
+   tick 22710: as printed 791.00; under R 785.00; M on N 791.00; M after R 785.00
+   tick 22711: as printed 785.00; under R 785.00; M on N 785.00; M after R 785.00
+stack.Vince.5: end tick 22705 on N, 22705 on S_N; last tick printed 22727; last height 773.00 on N, 773.00 on S_N
+   tick 22701: as printed 776.87; under R 776.87; M on N 776.87; M after R 776.87
+   tick 22702: as printed 789.32; under R 789.32; M on N 789.32; M after R 789.32
+   tick 22703: as printed 790.25; under R 790.25; M on N 790.25; M after R 790.25
+   tick 22704: as printed 790.81; under R 790.81; M on N 790.81; M after R 790.81
+   tick 22705: as printed 785.00; under R 773.00; M on N 785.00; M after R 773.00
+   tick 22706: as printed 785.00; under R 773.00; M on N 785.00; M after R 773.00
+   tick 22707: as printed 785.00; under R 773.00; M on N 785.00; M after R 773.00
+   tick 22708: as printed 779.00; under R 773.00; M on N 779.00; M after R 773.00
+   tick 22709: as printed 779.00; under R 773.00; M on N 779.00; M after R 773.00
