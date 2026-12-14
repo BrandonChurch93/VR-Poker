@@ -1,0 +1,70 @@
+MY OWN DEFAULT, ENTRY 50: WHEN THE TOP WRITES A POT'S
+ACTION, AND WHEN ITS HAND IS ASKED FOR STEPS. The
+table's second builder. Written 3:33:27 PM MT, Monday
+December 14. Reads by file (B7905 1 b); no start; no
+removal; nothing typed in any file of record. The
+search, the reads and the forecasts were pushed first
+(908fd265, 3288f979: b7841.5.50.reads.txt). The files
+are the first table's builder's; I send him nothing;
+the lead carries. No file of the men's or the hands'
+was opened. Headset: UNKNOWN.
+
+SEARCHED AND READ on the top (git show 07307998:)
+ git grep -n -e 'mvCut' -e 'mvKnown' 07307998 --
+ src/scenes/table ':!*KEY*' | cut -d: -f2,3 : 12
+ lines in 2 files (handsteps.ts 10, onmove.ts 2).
+ src/scenes/table/handsteps.ts lines 209 to 238
+ (3:32:42 PM MT) and 396 to 440 (3:32:59 PM MT).
+
+WHAT THE LINES SAY (handsteps.ts, the top's numbers)
+ 1. stampMen, lines 406 to 440, by its comment (397
+    to 404) and its lines: a pot is written "by the
+    move's own name and not by what he is doing". If
+    the man is doing the pot's action, the stamp is
+    written at once: mvKnown = tick, mvCut = null
+    (lines 424 to 428). If he is not, the stamp
+    WAITS up to waitTicks for him to begin it (line
+    423); if he has not begun by then it is written
+    with mvAlone = true (line 429: "no giver is
+    asked, and the thing goes alone").
+ 2. handStepsOf, lines 219 to 237: with "ask" false
+    no giver is asked. Else the seat's giver is asked
+    once a move, and its answer is taken as NONE when
+    there is no giver, no answer, or an answer that
+    "cannot be": a touch before the move's first
+    tick, a let go before the touch, a hold that is
+    no place (line 225). A move with none is counted
+    once in noSteps (lines 231 to 235).
+
+WHAT FOLLOWS, set beside the prints
+ a. The "undefined" rows of b353c59b (1 to 4 ticks)
+    are the ticks a pot's stamp WAITS for the man to
+    begin its action. K is the tick it is written:
+    mvKnown.
+ b. In the pot at 15,661 he had not begun it by the
+    wait's end: written with mvAlone (my probe's
+    "[alone]", "alone" from its fifth tick). No
+    giver asked.
+ c. In the five pots marked "[hand]" he began it 1
+    to 3 ticks late; the stamp is written with no
+    mvAlone; the giver IS asked (onmove.ts 42). Their
+    pieces are then all drawn leaving on K as the
+    alone pot's are (cd753c7d), which by onmove.ts 43
+    to 45 is what a move with NO steps from the hand
+    does at a seat with a giver. That the giver gave
+    none, or one that "cannot be", in these five is
+    an inference from the prints, NOT READ: the
+    count noSteps would tell it, and no print of
+    mine holds it.
+ d. In the pot at 57,687 the stamp waited 1 tick as
+    well and the pieces go by a hand (drawn leaving
+    26 to 46 ticks on, on 2 ticks).
+
+FORECASTS: none fell (d1, d2, e1, e2 stood).
+
+WHAT THIS PAPER DOES NOT TELL
+ Why a giver would give no steps for those five (the
+ givers are the hands': not opened). The value of
+ waitTicks. Whether any of it is meant. What is seen
+ from a seat. FOUND, NOT MENDED; nothing chosen,
+ offered or laid; no bar called MET.

@@ -38,3 +38,9 @@ ONE READ MORE, NAMED BEFORE IT IS MADE:
     mvCut is written on that same pass.
  e2 before that pass a thing's mvCut is not set at
     all (so String of it is "undefined").
+
+THE READ r2 MADE 3:32:59 PM MT; written 3:33:27 PM MT.
+ No forecast fell: e1, e2 STOOD (stampMen, lines 406
+ to 440: mvKnown = tick and mvCut = null are written
+ together, lines 427 to 428 and 436 to 437; nothing
+ in the lines read writes mvCut before that).
