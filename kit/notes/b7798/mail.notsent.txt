@@ -1,0 +1,25 @@
+DISK: 1,849 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7798 5, the last line: the next paper. Taken: a second road for the way out's numbers (45.280), which stood on one sum.
+FOUND: the second road agrees with the first in 26 of 27 numbers; one parts by 1.
+PAPER: agent/blender-table-trial-payhold0743 e98bc2102d803b8ba5a7ea527d6ff5155a79889f, entries 45.281, 45.282; kit/notes/b7798/sum21.py, sum21.out.txt.
+GUARD: none new.
+
+BY SUM, WEAK. No start, no line typed. Forecast first (45.281). The road: sum18's way, sat (no clipped area), his piles laid stack by stack; of sum20 the picks alone.
+- 8f1ae744's places: to Donnie 0; 20; 37. To Vince 0; 22; 47. To Sal 0; 21; 44 (in the pot; in a stack of his other pile; both on their way of 105). The same as sum20 in all nine.
+- bad9bef0 as typed: the same in all nine. LOWEST: one parts: both on their way to Donnie 48 where sum20 says 47.
+- FORECASTS: all nine STOOD.
+- SLIP: the sum's first run ended on a fault of its own writing; mended; no number came of it.
+- NOT MET: no line Added; 45.280's stands as written.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:33 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat e98bc210, 10:33:20 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 895b189b, kit/notes/NOTMET.table.md, 127 lines; nothing taken off; last Added 45.280.
+The lid FOUND, NOT MENDED, NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: the next line of NOT MET a paper can move, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent @@CLOCK@@@ MT, Dec 14.

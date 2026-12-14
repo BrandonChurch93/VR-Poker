@@ -8732,3 +8732,15 @@ FORECASTS of 45.281: all nine STOOD (0; 20 in 18 to 22; 37 in 35 to 39; 0; 22 in
 SLIP: the sum's first run ended on a fault of its own writing (a list of four where three were read); mended in the sum; no number came of the first run.
 NOT MET: no line Added: the second road finds nothing new; 45.280's line stands as written. 127 lines.
 Nothing named, offered or laid. No bar MET.
+
+## 45.283 (10:34:23 AM MT, Dec 14) B7802 RECEIVED (10:33 AM). The mail written for 45.282 (the second road for the way out) was NOT SENT: B7802 came before it and asks ONE mail after (xv) and (xvi); it is folded into that one (kept as kit/notes/b7798/mail.notsent.txt)
+B7802 (b): (xi) closed by the joiner's reading (STATED by him: one block each at money.ts line 14, the import lines). (c): my paper's ONE case stands. Nothing differs from my paper: no guard.
+THE SECOND ROAD for the way out is DONE (45.282): 26 of 27 numbers agree.
+READS NAMED NOW for (xv): my own /dev/shm/b7760/sum9.py by grep "def place|0.018|def offcards|def holds|def corners" and those functions whole; money.ts on 8f1ae744 l.100 to l.116 (the pot's place n) and by grep "potDiscRadius|POT_|0\.018" in money.ts and layout.ts (the lines found).
+FORECAST for (xv), pushed before any sum (by sum, weak; the world's way in; the test's fifteen, three men on one count; FORM A at 400 choosing its places anew for each gap and spread; "spread" = the step of the pot's places, 18 mm x root n today):
+- gap 3, spread 18 (today), places as today: 79 or 81 both on their way, as mailed.
+- the spread alone at gap 3: at 27 mm 60 to 78; at 36 mm 45 to 70; at 54 mm 30 to 60. No spread to 54 mm brings it to 0.
+- the true places at gaps 6, 9, 12 with spread 18: 35 to 47; 14 to 26; 14 to 26 (the unchanged places gave 41, 20, 20).
+- gap and spread together: on a grid of gaps to 30 counts and spreads to 54 mm, 0 is NOT reached while three men push on one count; the least left is 1 to 4. With the men pushing one after another (each man's push begun when the last man's has landed) 0 is reached at a gap of 12 to 20 counts with today's spread or one step wider.
+- at a spread of 36 mm the farthest of fifteen ends lies over 125 mm from the middle (the pot's disc, layout.ts l.54).
+Nothing named, offered or laid. No bar MET.
