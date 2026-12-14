@@ -3008,3 +3008,18 @@ rough 28.0 and 23.9; least memory 2,017 MB. Drawn part two: 1.0014, 1.0285,
 ceiling by 0.005. Burnt share of the cheek box 0.0028, 0, 0.0039, 0.0029.
 No count of mine of settings that hold is HELD. Why, beyond the knee: NOT
 KNOWN. No setting chosen. No bar MET. By pgrep nothing runs. 5 (i) follows.
+
+## Mail on B7827 5 (i) (the texel ceilings), words committed before sending, 12:22 PM MT Dec 14
+(146 words by wc -w)
+
+B7827 5 (i), the ceilings, 12:22 PM MT, root 1950 MB free. MISSES first:
+F204, F205 fell in part; I forecast green and blue's first clip lower than
+it is. Paper f5db01a88, item 9acb1c794. The first of the three (why the two
+U differ) stands answered by 3eaee61f7 and db9c49a8e. FOUND, by sum on the
+page's two heads, read only: GREEN AND BLUE have no texel ceiling inside my
+searches. First texel to clip: 3.85 on the film cheek patch, 4.27 rough,
+4.48 on the cheek box's texels, 3.14 on the jaw box's; my searches went to
+2.40 and 1.10. RED binds: on the cheek box's texels the first clip is at
+1.342 (film), 1.355 (rough); 5 in 100 clip at 1.383 on both. My grids'
+greatest red, 1.35, is at the first clip. No bar MET. By pgrep nothing
+runs. The loader in node follows.
