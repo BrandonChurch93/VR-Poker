@@ -2506,3 +2506,22 @@ Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 12:23 PM MT Dec 13, high priority, delivered; the words above,
 146 by wc -w; no attachment.
+
+## Mail on B7776, words committed before sending, 9:31 AM MT Dec 14
+(149 words by wc -w)
+
+B7776, 9:31 AM MT; root free 2009 MB. No start; copies only.
+MISSES: four of six forecasts FELL: no clean place at K lies below the
+blotch (nearest 0.872 K), so his measure reads higher. Copies' boxes by my
+look, COARSE.
+Paper 22ff66a79; item 5b3ed0d69.
+(i) Rest position: blotch x 0.050 to 0.090, y -0.056 to -0.038; clean x
+0.030 to 0.070, y -0.118 to -0.100. Repainted skin by the mark: 1.000 and
+0.000, all pairs.
+(ii) Drawn, stood to repaint: film rest 1.275 to 1.138; film laugh 1.203 to
+1.081; rough laugh 1.187 to 1.088; rough rest 1.275 to 1.162.
+Your read fails on rough rest: 1.1615, over 1.16.
+(iii) Copies: side 1.058; front rest 1.092; front laugh 1.064. They carry a
+blush.
+Guard: I hold F3 (front) and P3 (side); B7772's F3 perhaps no slip.
+Nothing chosen. No bar MET. By pgrep nothing runs. Item 5 follows.
