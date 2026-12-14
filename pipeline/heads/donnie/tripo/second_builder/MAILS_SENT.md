@@ -3038,3 +3038,18 @@ film head, my scratch film head and the page's head with its four pictures'
 bytes zeroed in memory parse alike. So no repaint can fail these parses,
 and no parse in node sees a bad picture. F208 to F212 stood. No bar MET. By
 pgrep nothing runs. 5 (ii) follows.
+
+## Mail on B7827 5 (ii) (the side picture by a fit), words committed before sending, 12:37 PM MT Dec 14
+(149 words by wc -w)
+
+B7827 5 (ii), the side picture's boxes by a fit, 12:37 PM MT, root 1941 MB
+free. MISSES first: my rule is too weak: its two flat maps cannot turn the
+head; the way that can failed its trial (2.55, 2.67 px against 2).
+B7796_2_1 set the side against the front AT REST; by my one look the side's
+mouth is open. Paper 68ea9979b, narrowed cdc355a8e; item 363f45085. 15 OK
+before and after. FOUND: by the rule the flat fit is HELD; I do not stand
+on it: the turning fit scores 0.716 against 0.576, says a profile 34
+degrees round, boxes 16 to 23 px away. Part two reads 0.968 to 0.979 by all
+four ways: not the boxes'. Parts one and three turn on the boxes. No box
+BURNT. F215, F217 fell; F218 to F220 in part. No bar MET. By pgrep nothing
+runs. 5 (iii) follows.
