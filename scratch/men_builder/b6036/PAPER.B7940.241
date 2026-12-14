@@ -1,0 +1,5 @@
+PAPER.B7940.241 (men_builder, 4:16 PM MT, Dec 14). THE HOOK'S TEXT AT FOUR HASHES, by git rev-parse. No start. NOTHING IS MET.
+MISSES FIRST: none new that I know.
+FORECAST: DA1 STOOD.
+MEASURED: tools/hooks/pre-commit is one blob, 2a120fdfd8204bb16deb9b67a0f5c36e1e4882b0, at 0743e0b4 (base), 07307998 (joined top), de06a74e (my checkout) and 756010c1 (the remark cut). So the hook read in PAPER.B7940.233 is the hook that is on in this clone, and the cut does not touch it.
+Hand checks before this push: references/approved nothing; the key pattern on this paper and FORECAST.B7940.242: 0, 0.
