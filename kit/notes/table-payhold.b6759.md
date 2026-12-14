@@ -8923,3 +8923,10 @@ NOT FOUND, NOT READ: the line that writes an instance's sixteen numbers (three g
 FORECASTS: 45.306 "no line of draw.ts scales the stack's mesh": STOOD as far as the greps reach; its "(an instance's matrix is place and turn, scale 1)": NOT READ. "A pile's step is the kind's size[1], 6 mm": STOOD. 45.307 "no line shifts or centres the stack's mesh": STOOD by grep; "an instance is written from the thing's place and turn alone": NOT READ.
 READS NAMED NOW, for choosing the next line: my own kit/notes/NOTMET.table.md by grep -n "NOT READ|UNKNOWN" (the lines found, each cut from its first to its 150th character and its last 170 characters, the last 16 found).
 Nothing named, offered or laid. No bar MET.
+
+## 45.311 (10:52:14 AM MT, Dec 14) THE NEXT LINE a paper can move: NOT MET Added 45.289's "the least counts between two men's actions: NOT READ". By file, outside the men's, src/hands, src/shop and the heads' folders
+READS NAMED NOW: config/showcase.json by grep -n "Seconds\"" (the lines found, cut to 110 characters and to 40 lines); under src/game by grep -n "Seconds" (the lines found, cut to 190 characters and to 30 lines); then 20 lines about the line that sets when a man's action comes. If that line is in a folder of the men, of src/hands, of src/shop or of a head: NOT READ, and I say so.
+FORECAST, pushed before the reads:
+- config/showcase.json holds a number of seconds for a man's wait before his action, and the game (src/game) uses it: the least wait between two men's actions is 60 counts (1 s) or more.
+- by sum from my kept numbers (weak): a push of five at today's gap lasts 40 to 60 counts from its first piece's start to its last piece's rest. So with a wait of 60 counts or more no two men's pieces are both on their way in a night; under it some are.
+Nothing named, offered or laid. No bar MET.
