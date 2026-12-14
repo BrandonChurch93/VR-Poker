@@ -9376,3 +9376,7 @@ FORECAST of the print:
 (c) the player's first push is his ante of ONE stack, a slide with no flight; rises on one count: 0.
 REACH: the print is ended by its own clock (cut), having stepped 30,000 to 90,000 counts.
 Nothing named, offered or laid. No bar MET.
+
+## 45.361 (11:45:34 AM MT, Dec 14) the print's script written in scratch (not yet started); reads NAMED before they are made
+The throwaway is written at /dev/shm/b7821/zz_b7821_print.test.ts (332 lines; not under the tree; not started). Before the start I make these reads, named here first: (1) src/scenes/table/onmove.ts l.1 to l.60 (the form of what stepsOnMove gives back, so the print reads the right fields); (2) src/scenes/table/handsteps.ts l.60 to l.100 (the steps' fields: touch, letGo); (3) tests/table.loosesteps.test.ts l.114 to l.150 (how the test of record uses what readTheList gives and steps the night); (4) src/scenes/table/world.ts by rg -n "men|action|game|over|tick" (the world's fields the print reads); (5) a reading of the throwaway's own text for its grammar by node and node_modules/typescript's transpileModule (it turns the text and names grammar faults; it runs nothing of the night, starts no test, builds nothing); (6) /dev/shm/b7723/run.sh, my own kept run script, as the pattern of this one. FORECAST: (1) stepsOnMove gives null, or { alone: true, move } or { alone: false, steps, move }, the move with cutAt; (2) the steps have touch and letGo; (5) at most 3 grammar faults at the first reading, mended in scratch before the start.
+Nothing named, offered or laid. No bar MET.
