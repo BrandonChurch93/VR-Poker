@@ -46,3 +46,40 @@ I read it at 07307998 by git and send him nothing):
     or more by any reading of it (so far over 6.48 mm),
     and a height of 6 mm or a whole count of 6 mm.
  t4 b prints nothing: the two files are the same on N.
+
+ROUND 2 MADE 1:27:11 PM MT, as named. Written 1:28:14 PM MT.
+ t3 STOOD: kinds.ts line 39 at 07307998: the kind "stack"
+    is a box of size [0.134, 0.006, 0.063] m: "A banded
+    stack as T draws it: 134 by 63 mm", 6 mm thick. So my
+    63 mm is its SHORT side and my 6 mm its thickness.
+ t4 STOOD: the diff prints nothing: kinds.ts and
+    config/look.json are the same on N and on 07307998.
+ Nothing fell.
+
+A TOOL, /tmp/b7841e.py (pushed beside this as
+b7841e.py.txt), parsed, not yet run. THE RULE: for the one
+pair (stack.Donnie.0, stack.Sal.9 of the pot at 52,447),
+on OLD and N: both pieces' rows from tick 52,476 to their
+last in runs of equal lines; tick by tick from 52,484 the
+flat distance and the height apart (Donnie.0 CARRIED
+where it has no row, said on the line); and the plan two
+boxes of 134 by 63 mm share with middles 6.48 mm apart:
+the least over every turn and direction, and with OLD's
+yaws as printed (read as radians and as degrees; that the
+134 mm side lies along x at yaw 0 is my assumption). Run
+as: python3 /tmp/b7841e.py > /home/user/prints/
+b7841e.raw.txt; one run.
+ FORECAST
+ v1 on every tick both have a row from 52,484 to 52,500,
+    stack.Sal.9 stands 6.00 mm over stack.Donnie.0 (one
+    lying on the other, not in it), under 7 mm apart flat.
+ v2 from 52,503 on, Donnie.0 CARRIED: 3.99 mm apart on
+    52,503 and 0.00 mm from 52,504 to 52,512.
+ v3 by any turn and direction the two share at the least
+    3,900 to 4,000 mm2 in plan of 8,442 (two boxes crossed
+    at 90 degrees share 63 by 63).
+ v4 OLD's yaws of the two at their last rows are within
+    0.2 of each other as printed, and with them the plan
+    shared is over 7,000 mm2.
+ v5 where and heldBy do not change for either piece in
+    its last 8 rows.

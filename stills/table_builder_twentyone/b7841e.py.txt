@@ -1,0 +1,79 @@
+# B7841 4 (ii): by sum on my own prints, no start. The one pair that by last rows ends at one height: stack.Donnie.0 and
+# stack.Sal.9 of the pot at 52,447. A banded stack is a box 134 by 6 by 63 mm (src/scenes/table/kinds.ts line 39 at
+# 07307998: size [0.134, 0.006, 0.063]). (1) Both pieces' rows from tick 52,476 to their last, in runs of equal lines:
+# drawn mm, world mm, column 7, where, heldBy, and on OLD the columns yaw and toYaw as printed. (2) On each tick from
+# 52,484 on: flat distance and height apart, Donnie.0 carried from its last row where it has none (said on the line).
+# (3) The plan two such boxes share with middles 6.48 mm apart: the least over every turn of the one against the other
+# and every direction of the 6.48 mm (grid of 1 degree, 5 degrees); and with OLD's yaws as printed, read as radians and as
+# degrees, about the up axis, the 134 mm side along x at yaw 0 (an assumption of mine, said in the print). Print only.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+FILES=(('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+A='stack.Donnie.0'; B='stack.Sal.9'; POT='52447'
+def rect(cx,cz,yaw,L=134.0,W=63.0):
+    c=math.cos(yaw); s=math.sin(yaw); pts=[]
+    for ux,uz in ((L/2,W/2),(-L/2,W/2),(-L/2,-W/2),(L/2,-W/2)):
+        pts.append((cx+ux*c+uz*s, cz-ux*s+uz*c))
+    return pts
+def area(p):
+    return abs(sum(p[i][0]*p[(i+1)%len(p)][1]-p[(i+1)%len(p)][0]*p[i][1] for i in range(len(p))))/2 if len(p)>2 else 0.0
+def clip(subj,cl):
+    def side(p,a,b): return (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
+    if side(cl[2],cl[0],cl[1])<0: cl=cl[::-1]
+    out=subj
+    for i in range(len(cl)):
+        a=cl[i]; b=cl[(i+1)%len(cl)]; inp=out; out=[]
+        if not inp: break
+        for j in range(len(inp)):
+            p=inp[j]; q=inp[(j+1)%len(inp)]; sp=side(p,a,b); sq=side(q,a,b)
+            if sp>=0: out.append(p)
+            if (sp>=0)!=(sq>=0):
+                t=sp/(sp-sq); out.append((p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])))
+    return out
+def shared(d,yb,direc): return area(clip(rect(0,0,0),rect(d*math.cos(direc),d*math.sin(direc),yb)))
+for label,F in FILES:
+    rows=defaultdict(dict); cur=False
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=(' pot at '+POT+' ') in c[0]; continue
+        if not cur or not c[0].isdigit() or c[1] not in (A,B): continue
+        rows[c[1]][int(c[0])]=c
+    print(label)
+    for i in (A,B):
+        r=rows[i]; ts=[t for t in sorted(r) if t>=52476]; print('   %s: rows %d to %d'%(i,min(r),max(r)))
+        run=None; first=None; prev=None
+        def show(c): return 'drawn %s | world %s | %s | where %s | heldBy %s%s'%(c[4],c[3],c[6],c[10],c[11],(' | yaw %s toYaw %s'%(c[12],c[13]) if len(c)>13 else ''))
+        for t in ts:
+            s=show(r[t])
+            if s!=run:
+                if run is not None: print('      %d to %d: %s'%(first,prev,run))
+                run=s; first=t
+            prev=t
+        if run is not None: print('      %d to %d: %s'%(first,prev,run))
+    ra=rows[A]; rb=rows[B]; la=max(ra); lb=max(rb)
+    print('   the two together, tick: flat mm, Sal.9 less Donnie.0 in height mm:')
+    run=None
+    for t in range(52484,lb+1):
+        if t not in rb: continue
+        ca=ra[t] if t in ra else ra[la]; pa=[float(v) for v in ca[4].split(',')]; pb=[float(v) for v in rb[t][4].split(',')]
+        s='flat %.2f, height apart %.2f%s'%(math.hypot(pa[0]-pb[0],pa[2]-pb[2]),pb[1]-pa[1],'' if t in ra else ' (Donnie.0 CARRIED from %d)'%la)
+        if s!=run:
+            if run is not None: print('      %d to %d: %s'%(first,prev,run))
+            run=s; first=t
+        prev=t
+    print('      %d to %d: %s'%(first,prev,run))
+    pa=[float(v) for v in ra[la][4].split(',')]; pb=[float(v) for v in rb[lb][4].split(',')]
+    d=math.hypot(pa[0]-pb[0],pa[2]-pb[2]); direc=math.atan2(pb[2]-pa[2],pb[0]-pa[0])
+    print('   by last rows: flat %.2f mm (dx %.2f, dz %.2f)'%(d,pb[0]-pa[0],pb[2]-pa[2]))
+    if len(ra[la])>13:
+        try:
+            ya=float(ra[la][12]); yb=float(rb[lb][12])
+            for unit,k in (('radians',1.0),('degrees',math.pi/180)):
+                sa=area(clip(rect(pa[0],pa[2],ya*k),rect(pb[0],pb[2],yb*k)))
+                print('   with the yaws as printed (%s and %s) read as %s: the plan they share %.0f mm2 of %.0f (%.1f in 100)'%(ra[la][12],rb[lb][12],unit,sa,134*63,100*sa/(134*63)))
+        except ValueError: print('   yaw not a number: %s, %s'%(ra[la][12],rb[lb][12]))
+least=min((shared(6.48,math.radians(y),math.radians(q)),y,q) for y in range(0,180) for q in range(0,360,5))
+most=max((shared(6.48,math.radians(y),math.radians(q)),y,q) for y in range(0,180) for q in range(0,360,5))
+print('two boxes 134 by 63 mm, middles 6.48 mm apart, any turn and direction: the plan they share is at the least %.0f mm2 (turn %d deg, direction %d deg), at the most %.0f mm2, of %.0f'%(least[0],least[1],least[2],most[0],134*63))
+print('check of the sum: same place and turn %.0f; crossed at 90 deg on one middle %.0f; 200 mm apart %.0f'%(shared(0,0,0),shared(0,math.pi/2,0),shared(200,0,0)))
