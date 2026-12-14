@@ -83,3 +83,32 @@ FALLEN, written before any further read or run:
     two pieces of its OWN pile (7.10 and 7.37 mm apart
     flat), not over one of another pile.
  n1, n2, n3, n4, n6 STOOD.
+
+FOURTH OF MY ORDER, named 12:28:37 PM MT: RULE M AFTER RULE R, AND
+THE RIM
+ THE TOOL: /tmp/b7824p.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7824p.py.txt before it is run. It
+ reads my two prints and writes nothing but its own print.
+ On N as printed and on S_N (N with rule R laid in memory):
+ the pairs from under and from over as it is and under rule
+ M, the rows M changes, its largest lift, the steps over 6
+ mm on ways with the end tick, the largest step, the drops
+ over 6 mm on the end tick by name; each for three rims e:
+ two heights count as apart when they differ by 6 mm less e
+ or more (e 0.005 as before; 0.05; 0.5 mm).
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824p.py > b7824p.raw.txt
+ FORECAST
+ p1 at the rim 0.005: N as it is 51 and 195; S_N as it is
+    57 and 190 (as my read of B7810 6 printed).
+ p2 under M 0 and 0 on both files at each rim.
+ p3 on N under M at the rim 0.005: 452 rows on 109 pieces,
+    2 drops (as 9f5d3b95). On S_N: 430 to 480 rows; 1 drop,
+    stack.Sal.10 of 15,661.
+ p4 at the rim 0.05 the drop of stack.Sal.10 is gone: S_N 0
+    drops; N 1 (stack.Donnie.17 of 48,545).
+ p5 at the rim 0.05 the counts as it is fall by 0 to 10
+    each from those at 0.005; at 0.5 by more.
+ p6 the largest step under M is 43.50 mm on both files at
+    each rim.
+ p7 EXIT 0 inside 60 s.

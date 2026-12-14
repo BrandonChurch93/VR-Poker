@@ -1,0 +1,95 @@
+# B7824 3 (iv), fourth of my order: by sum on my own two prints, no start. Rule R of B7810 6 laid on N in memory,
+# then rule M of 9f5d3b95 (the least lift of a piece on its way over pieces at their end within 63 mm flat), on N and
+# on S_N, for three rims e: two heights count as apart when they differ by 6 mm less e or more (e 0.005 as before,
+# 0.05, 0.5 mm). Print only.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+OLD=P+'b7640.potcast.cea4e0a2.s2.ticks.txt'; N=P+'b7599.p3.potcast.5a950737.s2.ticks.txt'
+E=0.005
+def load(F):
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        a=None
+        if len(c)>16 and c[6]=='path':
+            try: a=float(c[16])
+            except ValueError: a=None
+        cur[c[1]][int(c[0])]=[d,c[6],a]
+    return pots,order
+po,oo=load(OLD); A={}
+for name in oo:
+    for i in po[name]:
+        for t,r in po[name][i].items():
+            if r[2] is not None: A[(name,t,i)]=r[2]
+def ld(r):
+    ts=sorted(r); fin=r[ts[-1]][0]
+    return ts,next(t for t in ts if abs(r[t][0][0]-fin[0])<E and abs(r[t][0][2]-fin[2])<E)
+def layR(pots,order):
+    ch=0
+    for name in order:
+        for i in pots[name]:
+            r=pots[name][i]; ts,Ld=ld(r)
+            for t in ts:
+                if t<Ld or r[t][1]!='path': continue
+                a=A.get((name,t,i))
+                if a is None: continue
+                d=r[t][0]; dy=a-d[1]
+                if abs(dy)<E or abs(dy-6*round(dy/6))>=0.015: continue
+                r[t][0]=(d[0],a,d[2]); ch+=1
+    return ch
+def survey(label,pots,order,e):
+    T=defaultdict(int); big=defaultdict(float); who={}; drops=[]
+    for name in order:
+        rows=pots[name]; ids=sorted(rows); info={}; pn=name.split(' pot at ')[1]
+        for i in ids:
+            r=rows[i]; ts,Ld=ld(r); p0=r[ts[0]][0]
+            off=next((t for t in ts if math.dist(r[t][0],p0)>E),None)
+            info[i]=dict(ts=ts,Ld=Ld,off=off)
+        def at(i,t):
+            r=rows[i]; ts=info[i]['ts']; return r[t][0] if t in r else (r[ts[-1]][0] if t>ts[-1] else r[ts[0]][0])
+        under=set(); over=set(); mu=set(); mo=set(); pcs=set()
+        for a in ids:
+            Aa=info[a]
+            if Aa['off'] is None: continue
+            yprev=None; yprev0=None
+            for t in range(Aa['off'],Aa['Ld']+1):
+                pa=at(a,t); y=pa[1]
+                if t<Aa['Ld']:
+                    Bs=[]
+                    for b in ids:
+                        if b==a or t<info[b]['Ld']: continue
+                        pb=at(b,t)
+                        if math.hypot(pa[0]-pb[0],pa[2]-pb[2])<63: Bs.append((b,pb[1]))
+                    for b,yb in Bs:
+                        dy=pa[1]-yb
+                        if dy<0 and dy+6>e: under.add((a,b))
+                        elif dy>=0 and 6-dy>e: over.add((a,b))
+                    while True:
+                        c=[yb for _,yb in Bs if abs(y-yb)<6-e]
+                        if not c: break
+                        y=max(c)+6
+                    for b,yb in Bs:
+                        dy=y-yb
+                        if dy<0 and dy+6>e: mu.add((a,b))
+                        elif dy>=0 and 6-dy>e: mo.add((a,b))
+                    if abs(y-pa[1])>E: T['rows']+=1; pcs.add(a); big['lift']=max(big['lift'],y-pa[1])
+                if yprev is not None:
+                    s=abs(y-yprev); s0=abs(pa[1]-yprev0)
+                    if s>big['step']: big['step']=s; who['step']='%s of %s'%(a,pn)
+                    big['step0']=max(big['step0'],s0)
+                    if s>6+E: T['n6']+=1
+                    if s0>6+E: T['n60']+=1
+                    if t==Aa['Ld'] and yprev-y>6+E: drops.append('%s of %s, %.2f mm'%(a,pn,yprev-y))
+                yprev=y; yprev0=pa[1]
+        T['under']+=len(under); T['over']+=len(over); T['mu']+=len(mu); T['mo']+=len(mo); T['pcs']+=len(pcs)
+    print('   %s, rim %.3f mm: AS IT IS from under %d, from over %d; steps over 6 mm on ways %d, the largest step %.2f mm | UNDER M from under %d, from over %d; rows changed %d on %d pieces; the largest lift %.2f mm; steps over 6 mm on ways %d, the largest step %.2f mm (%s); a drop over 6 mm on the end tick on %d pieces%s'%(label,e,T['under'],T['over'],T['n60'],big['step0'],T['mu'],T['mo'],T['rows'],T['pcs'],big['lift'],T['n6'],big['step'],who.get('step','-'),len(drops),(': '+'; '.join(drops[:4])) if drops else ''))
+pn,on=load(N)
+for e in (0.005,0.05,0.5): survey('N',pn,on,e)
+print('rule R laid on N: rows changed %d'%layR(pn,on))
+for e in (0.005,0.05,0.5): survey('S_N',pn,on,e)
