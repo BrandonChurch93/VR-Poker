@@ -1,0 +1,28 @@
+ROLL-UP, table builder. Disk 1,735 MB. Sent 1:47:27 PM MT, Dec 14. Files: paper branch, kit/notes/b7798/.
+
+MISSES
+1. NOT MET l.91 is SHORT, not wrong (bc9e1edc a478.md; c072b96e a479.md): it says two of Sal's folds read as drawn are "both of variant 1"; it left out that seed 10's (first 23,637) is stamped "idle" on 0743e0b4 and was read as drawn on another tree, fe5aba7b. No number mailed moves that I can find.
+2. Three slips: the clock for the 1:40 PM mail first read in a block with another call (read again alone, 1:40:01); a sum over 125 kept records and a listing of /dev/shm made before they were named.
+3. ONE REMOVAL, not granted: at 1:47 PM I deleted /dev/shm/b7798/mail.0146.txt, an unsent copy of this mail made a minute before; never pushed, not in the repo. Nothing else removed.
+4. a460 to a466 read again what my list had (l.160, l.161) and did not say so.
+5. The word FELL stands 21 times in a457 to a481; each is said in its result paper.
+
+B7856 4: the range beside the least memory's 4,900 was "between 3,800 and 6,300" (a473.md). 4,745 lies inside it, 155 under the middle figure.
+
+B7856 7, BY FILE, no start (c072b96e a479.md; ca5706e3 a480.md; a06ea5ca a481.md)
+- table.top is VIEW_FROM_ABOVE, src/scenes/table/layout.ts 435 to 444: the eye over the felt's middle, 3.2 m over the felt, straight down, 48 degrees.
+- l.442 to 443: near = 3.2 - 0.7 = 2.5 m; the file's words: "Nothing nearer the camera than this is drawn: it cuts the ceiling, the lamp and the smoke (all higher than 0.7 m over the felt) out of the picture." A level plane; so (ii) is the view's own cut.
+- The felt is 0.74 m (config/showcase.json 624): the plane stands 1.44 m from the floor.
+- (iii): my file holds only where the TABLE takes a man's eyes to be (layout.ts 400 to 406; config 625, 630 to 634): Vince 1.200, Donnie 1.177, Sal 1.122 m, by sum. With 0.10 to 0.13 m of skull over the eyes (my figure, no file's) a crown is 0.11 m or more UNDER the plane. Where the heads are BUILT is in the men's and heads' files: NOT OPENED. So whether the ovals are the view's cut: NOT KNOWN by my files; if they are, the heads stand 0.11 m or more higher than my file's numbers.
+- (i) the black columns: NOT READ.
+
+PAPERS
+- 3ee3523e a460.md to bf7075e0 a466.md: second sums on the kept dump; they AGREE with what the list's l.160, l.161 (45.400, 45.402) had: 159 rows of 42,074 ride an action not their kind's (the payments on all 63 top ups' counts stamped "top up"; Sal's ante once, deal twice, fold once). New only: in one case by ids the raise is the first 4 of the 20 stacks brought.
+- 4339e8cd a467.md: by file the payment's kind is written over the top up's (handsteps.ts 350, 351).
+- be0b1d1c a470.md: the table picks no hand steps; it hands the stamped move to the seat's giver (handsteps.ts 219 to 235). What is drawn for those 67: the men's files, NOT READ.
+- d173a18d a476.md, 4406a6a6 a477.md, BY PICTURE, WEAK, on today's still: the bundles' paper covers 95, 94, 95, 84 in 100 of the two boxes (Sal, left, right, player); the paper joined to the boxes is 110, 110, 109, 96 in 100 of them; middles 3.3, 3.8, 0.8, 6.6 mm apart; each number weak. 4 of 20 forecasts fell.
+
+STATE 1. agent/blender-table 9b6eac12 not moved (read 1:46 PM). 2. Seventeen scratch trees; none moved, named, offered or laid. 3. Approved 0 lines, 15 OK; tree clean; pgrep 0. 4. Last beat a06ea5ca, 1:45:17 PM, paper branch, by hand; no loop. 5. ONE start since 11:47 AM, the granted still; no test of record changed, no fetch, no other build or removal, no mail to a builder.
+HEADS: no head's file opened; no head in the two sheets; the still holds the three men from above. Headset: UNKNOWN.
+NOT MET: bc9e1edc, kit/notes/NOTMET.table.md, 181 lines; nothing taken off; Added 45.461, .464, .466, .477, .478.
+NOT RULED: the lid; the pot's form; D or O; the gap; the top up's form. The hold and the wrist's 72.7 mm: FOUND, NOT MENDED. onmove.ts 161, 162 and handsteps.ts 389 to 392: NOT TYPED. No bar MET.
