@@ -13,3 +13,29 @@ A CHECK OF MY OWN PRINTS, NAMED BEFORE IT IS MADE:
     run on them.
  FORECAST: c1 gives 17 fields on each, column 10
  "null" or "undefined".
+
+THE CHECK MADE 3:11:23 PM MT; written 3:11:41 PM MT.
+FALLEN, written before anything further:
+ c1 FELL on N: line 2 of N's print has 12 fields, not
+    17 (OLD's has 17); column 10 is there on both and
+    holds "null" on that line.
+A TOOL, /tmp/b7841an.py (pushed beside this as b7841an.
+ py.txt), parsed, not yet run. THE RULE: tool am's
+ rows (column 10 "undefined") on each of the three
+ prints, by pot: the rows, the pieces, the pieces
+ that have them as their first rows on end, the ticks
+ they span. It reads columns 1, 2, 9 and 10 alone,
+ which N's 12 fields hold. Run as: python3 /tmp/b7841
+ an.py > /home/user/prints/b7841an.raw.txt; one run;
+ on the screen at most 30 lines, each cut at 200.
+ FORECAST
+ N1 OLD and N give the same seven pots as the top
+    with the same rows by pot (136, 42, 34, 45, 11,
+    22, 12; 302 summed).
+ N2 on OLD and N too every such row is among its
+    piece's first rows on end (125 pieces).
+ N3 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's by its later
+rule, OLD's and N's by its earlier); NOT CAST by the
+first table. Headset: UNKNOWN.

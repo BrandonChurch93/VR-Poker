@@ -1,0 +1,26 @@
+# My default, entry 37: by sum on three prints in hand (seed 2), no start. Tool am's rows (column 10, mvCut,
+# "undefined") on each of the three prints: by pot the rows, the pieces, the pieces that have them as their first
+# rows on end, the ticks they span after the pot's tick, and the rows with column 9 "-"; pots with none are named
+# in one line. Print only.
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); pots[pot]={}; continue
+        if pot is None or not c[0].isdigit() or len(c)<12: continue
+        pots[pot].setdefault(c[1],[]).append(c)
+    print('=== '+LABEL)
+    T=[0,0,0]; none=[]
+    for pot in sorted(pots):
+        n=pc=lead=dash=0; ticks=[]
+        for i,R in pots[pot].items():
+            idx=[k for k,c in enumerate(R) if c[9]=='undefined']
+            if not idx: continue
+            pc+=1; n+=len(idx); lead+=idx==list(range(len(idx)))
+            for k in idx: ticks.append(int(R[k][0])-pot); dash+=R[k][8]=='-'
+        if not n: none.append(str(pot)); continue
+        T=[T[0]+n,T[1]+pc,T[2]+lead]
+        print('  pot at %d (%d pieces): rows %d, of %d pieces; as first rows on end %d; ticks after the pot\'s tick %d to %d; with column 9 "-" %d'%(pot,len(pots[pot]),n,pc,lead,min(ticks),max(ticks),dash))
+    print('  summed: rows %d; pieces %d; as first rows on end %d; pots with none: %s'%(T[0],T[1],T[2],', '.join(none)))
