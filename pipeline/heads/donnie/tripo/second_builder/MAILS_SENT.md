@@ -2585,3 +2585,23 @@ Seven others stand on older heads or are superseded. Every light setting
 needs lights.ts l.158 or l.890, the light's.
 Nothing offered. No bar MET. Root free 2003 MB. By pgrep nothing runs. I
 stop until ruled.
+
+## Second mail on B7788, MENDED before sending (three counts of mine were wrong: four for three, seven for eight, "only"), 9:53 AM MT Dec 14
+
+(149 words by wc -w; these are the words sent)
+
+B7788 3, the table, 9:53 AM MT. MISSES FIRST: three reads were made before
+they were named. 25 test files name donnie-head; NOT READ one by one, so
+the tests touched are NOT COMPLETE. Three old pieces' readings NOT FOUND
+today. Paper 15061997e, item 9dbb7b699.
+Ten head files, four light settings, none on 07307998. The placed heads are
+unchanged there (db9ba1f1, 6d6ee6fb), pinned in
+src/scenes/donnie/built/head.json l.6, l.7.
+The repaint's two stand on the placed heads, read this week: 98373319
+(+496,496 B), 9364b63e (+469,180 B); the old picture lies dead in both
+(+27,014, +23,428 without). Between them and an offer: the bar NOT RULED,
+rough's cap, no test run, no reader, head.json, a grant.
+Eight others stand on older heads or are superseded. Every light setting
+needs lights.ts l.158 or l.890, the light's.
+Nothing offered. No bar MET. Root free 2003 MB. By pgrep nothing runs. I
+stop until ruled.
