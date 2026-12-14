@@ -741,3 +741,15 @@ three scratch tops and page-built unmoved; chain alive; 0 test runs.
      still); `tools/signedout.mjs` head; `tools/hostcheck.mjs` `--live`.
   7. `which vercel; ls node_modules/.bin | rg -c vercel` (is the host's tool on this machine).
   8. `git ls-tree` of local objects of 07307998 (names and sizes only), if a count is needed.
+
+## 4:05 PM MT, Dec 14 — B7939 (b) on paper: 07307998 as a folder for a site of its own
+
+Clock read 4:04:51 PM in its own step. / free 1,694 MB.
+
+- Paper: `kit/notes/whole_game_join_tools/b7773/b7939_folder_for_a_site_of_its_own.07307998.md`. The reads
+  named above were made, no other; nothing started, built, fetched or published.
+- Held already and only named: the folder in hand and on `agent/page-built-07307998c` (0e46adbc…).
+- New by file: a deploy of the repo as it stands would send 8,462 files, 989 MB with the ignore file
+  applied (audio/ 661 MB of it); the build needs a browser on the building machine for the lobby still
+  (playwright-core brings none); with no .git the cache's name is `no-commit` for every build; the host's
+  tool is on this machine's PATH, not read further.
