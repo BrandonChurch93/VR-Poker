@@ -1,0 +1,118 @@
+B7810 items 3 and 4, on paper
+The table's second builder, written 11:03:20 AM MT, Monday
+December 14. No start, no checkout, no merge. Nothing typed in
+the game's files. Every number is NOT CAST by the first table.
+Headset: UNKNOWN against every number here.
+F = src/scenes/sal/built/serve.ts, G = src/scenes/sal/built/
+man.ts, R = src/scenes/sal/built/record.seated.film.json, all
+at the joined top 07307998 by git show.
+
+MY MISSES (5)
+ 1. Round 4 d and round 5 c were printed through a short awk
+    that numbers the lines; the pushed line had not named it.
+ 2. Round 7 a was made in part: the parser stopped at its cap
+    of 80 lines inside "parts"; the rest of R's keys were not
+    printed and the half about named poses was not made.
+ 3. In round 3 as made I wrote "300-odd line numbers (not
+    counted)". A number not counted is UNKNOWN; corrected.
+ 4. In round 7 I wrote that G has 4 lines naming a card; that
+    count was F's. G has 9.
+ 5. My paper of 10:49 AM called F "the nearest file" for the
+    hand's pose. By today's reads that does not hold up: see
+    item 4.
+
+GUARD: B7810 1 and 4 speak of "the 105 your sum needs". My
+ paper of 10:49 AM stands at 105 on its grid of 15 degrees; on
+ the finer grid of this paper the least is 87. Nothing else in
+ B7810 differs from my papers.
+
+ITEM 3 (MEASURED; rules and forecast pushed first at 94c90edf)
+ python3 /tmp/b7810.py > /home/user/prints/b7810.raw.txt
+ EXIT 0, 37 seconds, 49 lines. Written "card.39's way |
+ card.8's way". H = hand-and-card pairs, C = card-and-card
+ pairs. A minus turn of the four fingers OPENS them, a plus
+ turn is the way they bend (MEASURED by b7810k.py: the sign of
+ the bend about the line index to little is +0.66 | +0.67).
+ (i) THE TICKS BEFORE THE WAY, the cards as printed: 6 ticks
+  (31050 to 31055) | 10 ticks (57070 to 57079).
+  C: 0 | 0.
+  H with the fingers not turned: 0 | 0.
+  H at every minus turn, -15 to -180 by 15: 0 | 0.
+  H at plus turns: +15: 6 | 0; +30: 30 | 40; +45: 54 | 90;
+  +60: 54 | 90; +75: 48 | 80; +90: 18 | 30; +105 to +180: 0 | 0.
+  The ticks after the way (3 | 19): H 0 | 0 at every turn.
+ (ii) THE GENTLEST PAIR, the turn of a card made between two
+  place shares in 72nds (2,628 windows; 493 leave C 0 on both
+  ways with the largest step inside 60 mm):
+  The least turn of a card in one tick among the 493: 117.4
+  degrees (shares 0.2500 to 0.0417, and 0.3611 to 0.1528),
+  against 178.8 on the coarse grid and 26.0 as it stands.
+  With it the least turn of the fingers that leaves H 0 on
+  both ways over the 12 ticks: 87 degrees opening, or 112
+  closing; at each, H before the way is 0 | 0, and every 5
+  degrees beyond to 180 also leaves 0.
+  The next sizes: 122.2, 128.5 (87 opening); 130.8 (87 or 99
+  by window); 136.5 (87); 137.9, 141.7 (99).
+  Of the 40 windows printed, those whose turn ends below
+  share 0.21 need 87; those that end above share 0.49 need 99.
+  Closing: 112 on every one of the 40.
+ LIMITS: a grid of 72nds and of 1 degree: a finer one may give
+  less. One window for the five cards alike. The fingers' turn
+  is a rigid turn of skin points about one line, no bone
+  moved; the thumb is not moved. One start, seed 2.
+
+ITEM 4
+ WHAT F HOLDS (read: F 1112-1146, 1662-1688; heads of parts)
+  F 1116-1142: a table of curls in radians, three joints a
+  finger, by grip family. In degrees, first | second | third
+  joint, index to little:
+   wrap  39.0-43.5 | 55.0-60.2 | 37.8-41.3
+   pinch 44.7-67.6 | 56.1-80.2 | 39.0-54.4
+   flat   5.7-8.0  |  8.0-10.3 |  4.6-5.7
+  F 1671 on, applyGripFingers: takes the table at line 1674.
+  F 1672-1673: with a grip's weight at or under 0.0001 it
+  returns and sets no finger. F 1135 calls the flat row a
+  "hand resting on notes/cards/pack": a served thing.
+  The rig is made at G 456 (makeServeRig).
+ ON THE COUNTS OF THE TWO WAYS
+  Whether a grip of F is on there: UNKNOWN from the file; my
+  print holds no line of a serve.
+  By sum on my print (python3 /tmp/b7810k.py >
+  /home/user/prints/b7810k.raw.txt, EXIT 0, 18 lines), at the
+  first count of each way the four fingers stand alike:
+   second joint bend 41.5 | 42.0 degrees;
+   third joint bend 15.3 to 15.6 | 15.6 to 15.9;
+   first bone 36.5 | 36.8 to 36.9 off the plane nearest the
+   five first joints, on the side of the finger's end.
+  No row of F's table reads so. The table's curls are counted
+  from the bone's rest and mine from the print, so the two
+  measures are not one: how they lie against each other is
+  UNKNOWN.
+  Over the print's ticks the bends move: by 2.18 degrees at
+  the most over card.39's 21 ticks, 10.14 over card.8's 41.
+ WHERE THE POSE COMES FROM, IF NOT F: STATED from my reads,
+  not settled. G 701 speaks of "deck-holding deal clips"; G
+  1732 and 1745 call posed(base) and posed(seg.pose). R lists
+  the 15 left finger bones at lines 341 to 355 but is a record
+  of the body's make (man, pose "seated", level "film", head,
+  collar, parts), as far as its keys were printed. Which clip
+  and which line give the fingers on those counts: UNKNOWN.
+  The next reads would be G 1700 to 1760 and what posed takes.
+ THE TURN F GIVES BESIDE WHAT THE SUM NEEDS
+  F's rows only close a finger from its rest, by 5.7 to 67.6
+  degrees at the first joint; no row opens one.
+  The sum needs the four fingers OPENED by 87 degrees (the
+  gentlest window) to 105 (my paper of 10:49 AM), or closed by
+  112, from the printed pose.
+  From the printed 36.5 | 36.9 degrees off the plane of the
+  first joints, an opening of 87 is 50.5 | 50.1 degrees past
+  that plane on its other side (87 less 36.5, 87 less 36.9).
+  The plane of the five first joints stands in for the palm
+  here; that is a limit of this line.
+
+Nothing is called MET or NOT MET. Nothing is chosen, named,
+offered or laid. Findings are FOUND, NOT MENDED.
+
+STATE at 11:03:20 AM MT: available column 7171 MB; / 7708 MB;
+ home 7a5b884d; changes 0; zz 0; nothing running;
+ references/approved 0 lines, 15 OK (checked by the push).

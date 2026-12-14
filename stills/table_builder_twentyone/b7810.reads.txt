@@ -214,3 +214,18 @@ ROUND 7, named at 11:02:18 AM MT: the film record's make
     4 b), and of each that matches 'posed\(' (the first 12).
  Under src only R and G are opened; nothing under config or
  tests.
+
+ROUND 7 as made at 11:02:23 AM MT
+ a. made in part: the parser printed 80 lines of keys and
+    stopped at its cap inside "parts"; the keys after that
+    were not printed, and the second half (named poses) was
+    not made. What was printed: man "Sal", pose "seated",
+    level "film", blender "5.3.0", notes, head, laughBeat,
+    collar, parts: a record of the body's make.
+ b. made as named: G 37, 64, 701, 1472, 1478, 2126, 2130, 2133,
+    2347 (9 lines, not the 4 I had written: round 4 b's count
+    was of F, not of G); posed( at G 1732 and 1745.
+ CORRECTION: round 3 as made, b, says "300-odd line numbers
+ ... (not counted)". A number not counted is not to be
+ written; it is UNKNOWN.
+ No further read is named in this file for items 3 and 4.
