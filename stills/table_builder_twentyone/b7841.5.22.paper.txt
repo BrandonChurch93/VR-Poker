@@ -1,0 +1,57 @@
+MY OWN DEFAULT, ENTRY 22: THE DRAWN PAIR-TICKS OF
+ENTRY 20 (4556138b) BY POT. The table's second
+builder. Written 2:41:36 PM MT, Monday December 14. By
+sum on two prints in hand; no start; no removal;
+nothing typed in any file of record. One seed (2). The
+rule, the tool and the forecasts were pushed first
+(c9f8bd42: b7841.5.22.reads.txt and b7841l.py.txt).
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; cast by my
+probes' prints; NOT CAST by the first table. Headset:
+UNKNOWN. OLD is my scratch tree; nothing is offered.
+
+THE RULE: tool b's (4556138b): the pair-ticks on which
+ two pieces of a pot are in one another by the drawn
+ place, by whether BOTH, ONE or NEITHER of the two is
+ drawn at its end place flat on the tick.
+
+MEASURED: python3 /tmp/b7841l.py > /home/user/prints/
+ b7841l.raw.txt, run once 2:41:17 PM MT, exit 0, 32
+ lines, sha256 36fd6043a9da80746920862a33abc29a843346
+ 73fa2160653d8dacb831ea3d84 (the raw is not pushed).
+
+            TOP 07307998            OLD cea4e0a2
+   pot      both |   one | neither  both | one | neither
+    8,548      0 |     1 |    25       0 |   1 |    25
+   15,661 11,153 |   704 | 3,336       0 | 107 |   567
+   22,653    950 |    88 |   585       0 |  16 |   104
+   28,736      0 |    21 |   335       0 |  14 |   278
+   33,632      0 |    82 |   310       0 |  82 |   310
+   39,446  1,783 |   133 |   673       0 |  66 |   148
+   43,848      4 |    17 |   245       0 |  15 |   255
+   48,545  1,079 |    97 |   670       6 |  89 |    99
+   52,447    542 |    39 |   320      22 |  81 |    45
+   57,687    110 |    64 |   790       0 |  33 |   729
+   62,095    582 |    46 |   416      11 |  86 |    29
+   69,812      0 |   172 |   460       0 | 172 |   460
+   summed 16,203 | 1,464 | 8,165      39 | 762 | 3,049
+
+WHAT STANDS FROM THIS
+ Pot 15,661 (the one my probe marks [alone], 614973ef)
+ holds 11,153 of the top's 16,203 with both at their
+ end place and 3,336 of its 8,165 with neither. Three
+ pots are the same on the top and OLD in all three
+ kinds (8,548; 33,632; 69,812). Seven of the top's
+ pots have 100 or more with both at their end place;
+ on OLD none has more than 22.
+
+FORECASTS
+ FELL: M3 (3,336 of 8,165, not more than half).
+ STOOD: M1, M2, M4, M5.
+
+WHAT THIS PAPER DOES NOT TELL
+ Why three pots are the same on both trees. What the
+ kind "neither" is, pot by pot. N by pot. Whether any
+ of it is seen from a seat. More than one seed. Any
+ bar. FOUND, NOT MENDED; nothing chosen, offered or
+ laid.
