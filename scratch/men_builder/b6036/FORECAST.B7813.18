@@ -1,0 +1,10 @@
+FORECAST.B7813.18 (men_builder, 11:20 AM MT, Dec 14): the small NOT READ names left in my papers. By file and by git log on my own store, no fetch, no start. Pushed before the reads.
+READS, at most 160 lines, cut at 200 letters:
+- git log -1 (hash, date in Mountain Time, title) of tests/men.test.ts on de06a74e, and git log -3 --oneline of it.
+- ls of tests/scene.donnie.mouth-*.test.ts; in the one that names no look: rg -n for DONNIE_AT, TICK, SEED, action, and its describe and it titles, at most 25 lines.
+- rg -l in tests (browser-named left out) for the words man_tops_up, top_up, "top up"; in the 10 files not read in PAPER.B7813.11: rg -n for those words on lines that hold it( or describe( or begin a comment, at most 100 lines.
+FORECAST
+- N1. tests/men.test.ts's last commit is older than Dec 14 and is in de06a74e's own history; its title names no top up and no look.
+- N2. The seventh mouth file steps no night and types no state of Donnie at a still; it reads the head's file alone.
+- N3. Of the 10 other files none holds by title that a payment's stacks on a top up's count carry the payment's steps; at most 2 name a payment beside a top up.
+- N4. No line read is typed; nothing named, offered or laid.
