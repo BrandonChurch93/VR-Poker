@@ -1,0 +1,36 @@
+#!/bin/bash
+# /dev/shm/b7821/run.sh: B7821 3. THE ONE START, a print: scratch tree 8f1ae74424488a8ab1e6cb10cb2056ceaf8edd8b, with ONE untracked throwaway
+# under tests alone (tests/zz_b7821_print.test.ts; sha256 checked here). One vitest, one worker; vite.config.ts as it stands; no timeout changed.
+# Bound 120 s by timeout. No retry. No start under 1,640 MB on / or 5,000 MB of memory, with a run alive, or with the approved pictures not 15 OK.
+# Beside the run a shell loop reads memory, df -m / and the count of vitest processes each second; under 1,600 MB on / it ends the run (the stop).
+# After: the throwaway is taken out; the tree must be clean.
+cd /home/user/wt
+R=8f1ae74424488a8ab1e6cb10cb2056ceaf8edd8b
+S1=66c4ed3b0bddfa4abf741a0e509a3e780833b74e1b0640a82566a9ccd0cb89be
+D=/dev/shm/b7821; out=$D/t.out.txt; rm -f $D/t.done $D/t.lows.txt
+free=$(df -m / | tail -1 | awk '{print $4}'); mem=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
+clean=$(git status --short | wc -l)
+appr=$([ -z "$(git status --short references/approved)" ] && (cd references/approved && sha256sum -c MANIFEST.sha256 2>/dev/null | grep -c ': OK$'))
+cp $D/zz_b7821_print.test.ts tests/
+st=$(git status --short | tr '\n' ' ')
+alive=$(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit|[v]ite build|[p]laywright" | wc -l)
+echo "commit $(git rev-parse HEAD) changes before the throwaway $clean; with it: $st; / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $mem MB; processes before $alive; approved $appr OK" > $out
+echo "COMMAND timeout 120 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 tests/zz_b7821_print.test.ts" >> $out
+help=$(NO_COLOR=1 npx vitest --help 2>&1)
+if [ "$(git rev-parse HEAD)" != $R ] || [ "$clean" != 0 ] || [ "$st" != "?? tests/zz_b7821_print.test.ts " ]; then echo "NOT STARTED not the scratch tree clean with the one throwaway alone" >> $out
+elif [ "$(sha256sum tests/zz_b7821_print.test.ts | cut -c1-64)" != $S1 ]; then echo "NOT STARTED the throwaway's sha256 differs" >> $out
+elif [ "$alive" != 0 ]; then echo "NOT STARTED a run is alive" >> $out
+elif [ "$appr" != 15 ]; then echo "NOT STARTED the approved pictures are not 15 OK" >> $out
+elif [ "$free" -lt 1640 ] || [ "$mem" -lt 5000 ]; then echo "NOT STARTED under 1640 on / or 5000 of memory" >> $out
+elif ! echo "$help" | grep -qi 'fileParallelism' || ! echo "$help" | grep -qi 'maxWorkers'; then echo "NOT STARTED a flag is not in vitest's help" >> $out
+else
+  s=$(date +%s.%N)
+  timeout 120 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 tests/zz_b7821_print.test.ts >> $out 2>&1 & P=$!
+  ( while kill -0 $P 2>/dev/null; do d=$(df -m / | tail -1 | awk '{print $4}'); echo "$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) $d $(pgrep -f '[v]itest' | wc -l)" >> $D/t.lows.txt; if [ "$d" -lt 1600 ]; then echo "STOP under 1600 MB on /" >> $out; pkill -f '[v]itest'; fi; sleep 1; done ) &
+  wait $P; x=$?
+  e=$(date +%s.%N)
+  echo "exit $x seconds $(echo "$e - $s" | bc | cut -c1-7); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) MB" >> $out
+  echo "LOWS in $(wc -l < $D/t.lows.txt) reads a second apart: memory available $(sort -n -k1,1 $D/t.lows.txt | head -1 | awk '{print $1}') MB, / free $(sort -n -k2,2 $D/t.lows.txt | head -1 | awk '{print $2}') MB, vitest processes most $(sort -n -k3,3 $D/t.lows.txt | tail -1 | awk '{print $3}')" >> $out
+fi
+rm -f tests/zz_b7821_print.test.ts
+echo "status $(git status --short | wc -l) processes $(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit|[v]ite build|[p]laywright" | wc -l)" > $D/t.done

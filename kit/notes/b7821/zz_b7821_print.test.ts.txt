@@ -1,0 +1,337 @@
+// B7821 3, THE ONE PRINT (a throwaway, untracked, in scratch only; no file of record typed; taken out after the start).
+// The harness is tests/table.loosesteps.test.ts's own (its imports and sceneOf, word for word); seed 1987, rough, the list read.
+// It asserts nothing of the night. It writes its lines to /dev/shm/b7821/.
+import { appendFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+import { pathAt, pathEnd } from "../src/scenes/table/cards";
+import { stepsOnMove } from "../src/scenes/table/onmove";
+const SEED = 1987;
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    // The table's own group: its instanced meshes and the objects of the things that have one are its children.
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+const OUT = "/dev/shm/b7821/print.txt";
+const ROWS_B = "/dev/shm/b7821/b.rows.txt";
+const ROWS_C = "/dev/shm/b7821/c.rows.txt";
+/** The print's own clock: it ends the night's stepping this long after the test's body began, milliseconds. */
+const BOUND_MS = 85000;
+const say = (s: string) => appendFileSync(OUT, s + "\n");
+const f3 = (x: number) => (x * 1000).toFixed(2);
+interface Mv { key: string; kind: string; seat: string; first: number; seen: number; ids: string[]; written: boolean; alone: boolean; rows: string[] }
+
+describe("B7821 3: the one print (a throwaway; nothing of the night is asserted)", () => {
+  it("rough, seed 1987, the list read: pots and stacks sent back, the first pot that goes alone, the player's first push", async () => {
+    const t0 = performance.now();
+    writeFileSync(OUT, "");
+    writeFileSync(ROWS_B, "");
+    writeFileSync(ROWS_C, "");
+    const read = await readTheList();
+    const scene = await sceneOf();
+    try {
+      const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      say(`START rough, seed ${SEED}, ${read.timed}; the scene built ${((performance.now() - t0) / 1000).toFixed(1)} s after the body began`);
+      const m = new THREE.Matrix4();
+      const v = new THREE.Vector3();
+      const q = new THREE.Quaternion();
+      const eu = new THREE.Euler();
+      const alone = new Map<string, THREE.Object3D>();
+      /** The drawn place and turn about y of each asked thing: the rows of the instanced meshes, and the things with an object of their own. */
+      const drawnOf = (ids: Set<string>): Map<string, [number, number, number, number]> => {
+        const now = new Map<string, [number, number, number, number]>();
+        for (const o of scene.root.children) {
+          if ((o as THREE.InstancedMesh).isInstancedMesh && Array.isArray(o.userData.rows)) {
+            const mesh = o as THREE.InstancedMesh;
+            if (!mesh.visible) continue;
+            const rows = mesh.userData.rows as string[];
+            for (let r = 0; r < mesh.count; r++) {
+              const id = rows[r];
+              if (!id || !ids.has(id)) continue;
+              mesh.getMatrixAt(r, m);
+              m.premultiply(mesh.matrixWorld);
+              const e = m.elements;
+              if (Math.hypot(e[4]!, e[5]!, e[6]!) <= 0) continue;
+              now.set(id, [e[12]!, e[13]!, e[14]!, Math.atan2(-e[2]!, e[0]!)]);
+            }
+          } else if (o.name && !alone.has(o.name)) alone.set(o.name, o);
+        }
+        for (const id of ids) {
+          if (now.has(id)) continue;
+          const o = alone.get(id);
+          if (!o || !o.visible) continue;
+          o.getWorldPosition(v);
+          o.getWorldQuaternion(q);
+          eu.setFromQuaternion(q, "YXZ");
+          now.set(id, [v.x, v.y, v.z, eu.y]);
+        }
+        return now;
+      };
+      const yawOfQ = (t: { q: [number, number, number, number] }): number => {
+        q.set(t.q[0], t.q[1], t.q[2], t.q[3]);
+        eu.setFromQuaternion(q, "YXZ");
+        return eu.y;
+      };
+      const rowOf = (tag: string, tick: number, t: World["things"]["list"][number], d: [number, number, number, number] | undefined): string => {
+        const list = world.things.list;
+        let endY = t.p[1];
+        let endOf = "";
+        if (t.data.path) {
+          try {
+            endY = pathAt(list, t, pathEnd(t)).p[1];
+            endOf = ` pathT0 ${t.data.pathT0} fly ${t.data.pathFly} slide ${t.data.pathSlide}`;
+          } catch (err) {
+            endOf = ` pathAt threw ${String(err).slice(0, 60)}`;
+          }
+        }
+        const dr = d ? `${f3(d[0])} ${f3(d[1])} ${f3(d[2])} ${((d[3] * 180) / Math.PI).toFixed(2)}` : "not drawn";
+        return `${tag} ${tick} ${t.id} drawn ${dr} | world ${f3(t.p[0])} ${f3(t.p[1])} ${f3(t.p[2])} ${((yawOfQ(t) * 180) / Math.PI).toFixed(2)} | path ${t.data.path ? 1 : 0} | endY ${f3(endY)} | stamp ${typeof t.data.mvSeat === "string" ? 1 : 0}${endOf}`;
+      };
+      const moves = new Map<string, Mv>();
+      const bySeat: Record<string, { pots: number; alone: number; back: number; backAlone: number }> = {};
+      const tally = (seat: string) => (bySeat[seat] ??= { pots: 0, alone: 0, back: 0, backAlone: 0 });
+      let bKey: string | null = null;
+      let bIds = new Set<string>();
+      let bFirst = -1;
+      let bRestAt = -1;
+      let bDone = false;
+      let cIds: Set<string> | null = null;
+      let cFirst = -1;
+      let cRestAt = -1;
+      let cDone = false;
+      const watch: { mv: Mv; last: string }[] = [];
+      let ticks = 0;
+      let draws = 0;
+      let cut = false;
+      for (let i = 0; i < 400000 && !world.game.over; i++) {
+        if (performance.now() - t0 > BOUND_MS) {
+          cut = true;
+          break;
+        }
+        n.engine.step(1);
+        ticks += 1;
+        const tick = world.tick;
+        const list = world.things.list;
+        const byId = new Map<string, (typeof list)[number]>();
+        const fresh: Mv[] = [];
+        let youPush: string[] = [];
+        for (const t of list) {
+          if (!t || !t.data) continue;
+          byId.set(t.id, t);
+          const d = t.data;
+          if (cIds === null && t.kind === "stack" && t.id.startsWith("stack.You.") && d.path && d.spot === "pot" && typeof d.mvSeat !== "string") youPush.push(t.id);
+          if (typeof d.mvSeat !== "string" || (d.mvKind !== "pot" && d.mvKind !== "take_back")) continue;
+          const key = `${d.mvKind}|${d.mvSeat}|${d.mvFirst}`;
+          let mv = moves.get(key);
+          if (!mv) {
+            mv = { key, kind: String(d.mvKind), seat: String(d.mvSeat), first: Number(d.mvFirst), seen: tick, ids: [], written: false, alone: false, rows: [] };
+            moves.set(key, mv);
+            fresh.push(mv);
+          }
+          if (mv.seen === tick && !mv.ids.includes(t.id)) mv.ids.push(t.id);
+        }
+        for (const mv of fresh) {
+          const first = byId.get(mv.ids[0]!);
+          say(`MOVE ${mv.kind} seen at tick ${tick} (the stamp's first tick ${mv.first}): man ${mv.seat}; pieces ${mv.ids.length}; they go to ${first ? String(first.owner) : "?"}`);
+        }
+        if (cIds === null && youPush.length > 0) {
+          cIds = new Set(youPush);
+          cFirst = tick;
+          say(`(c) THE PLAYER'S OWN FIRST PUSH seen at tick ${tick}: ${youPush.length} piece(s): ${youPush.join(", ")}; rows in c.rows.txt`);
+        }
+        // What needs a draw on this count.
+        const open = [...moves.values()].filter((mv) => !mv.written && tick - mv.first <= 8);
+        const bOn = bKey !== null && !bDone;
+        const cOn = cIds !== null && !cDone;
+        const needDraw = bOn || cOn || (bKey === null && open.some((mv) => mv.kind === "pot"));
+        if (needDraw) {
+          scene.draw(world, SEED);
+          draws += 1;
+        }
+        for (const mv of open) {
+          const man = (world.men as Record<string, { action: string; actionSince: number } | undefined>)[mv.seat];
+          say(`   count +${tick - mv.first} (tick ${tick}): ${mv.seat} is doing "${man ? man.action : "?"}" (since tick ${man ? man.actionSince : "?"})`);
+          if (bKey === null && mv.kind === "pot") {
+            const d = drawnOf(new Set(mv.ids));
+            for (const id of mv.ids) {
+              const t = byId.get(id);
+              if (t) mv.rows.push(rowOf("B", tick, t, d.get(id)));
+            }
+          }
+          const stamped = mv.ids.map((id) => byId.get(id)).filter((t) => t && (typeof t.data.mvSince === "number" || typeof t.data.mvKnown === "number"));
+          if (stamped.length === 0) continue;
+          mv.written = true;
+          const one = stamped[0]!;
+          const answers: string[] = [];
+          let anyAlone = one.data.mvAlone === true;
+          for (const t of stamped) {
+            let a = "";
+            try {
+              const on = stepsOnMove(list, t!);
+              if (!on) a = "none (the world's way)";
+              else if (on.alone) {
+                a = `alone, cut at +${Number(on.move.cutAt) - mv.first}`;
+                anyAlone = true;
+              } else a = `touch +${on.steps.touch - mv.first} let go +${on.steps.letGo - mv.first}${on.steps.arriveBy !== undefined ? ` arriveBy +${Number(on.steps.arriveBy) - mv.first}` : ""}`;
+            } catch (err) {
+              a = `stepsOnMove threw ${String(err).slice(0, 80)}`;
+            }
+            answers.push(`${t!.data.mvNth}: ${a}`);
+          }
+          mv.alone = anyAlone;
+          const tl = tally(mv.seat);
+          if (mv.kind === "pot") {
+            tl.pots += 1;
+            if (anyAlone) tl.alone += 1;
+          } else {
+            tl.back += 1;
+            if (anyAlone) tl.backAlone += 1;
+          }
+          say(`   STAMP written by tick ${tick} (+${tick - mv.first}): action "${one.data.mvAction}", mvSince ${String(one.data.mvSince)}, mvKnown ${String(one.data.mvKnown)}, mvCut ${String(one.data.mvCut)} (first ${mv.first}), mvAlone ${String(one.data.mvAlone)}; pieces stamped ${stamped.length} of ${mv.ids.length}; the table's steps (stepsOnMove; where mvAlone no giver is asked), by piece: ${answers.join("; ")}`);
+          if (mv.kind === "pot" && anyAlone && bKey === null) {
+            bKey = mv.key;
+            bIds = new Set(mv.ids);
+            bFirst = mv.first;
+            say(`(b) THE FIRST POT THAT GOES ALONE: ${mv.key}; ${mv.ids.length} pieces to ${String(one.owner)}; rows in b.rows.txt from tick ${mv.seen}`);
+            const his = list.filter((t) => t.kind === "stack" && t.owner === one.owner && t.data.spot === "pile" && !bIds.has(t.id));
+            for (const t of his) appendFileSync(ROWS_B, `LIES ${tick} ${t.id} world ${f3(t.p[0])} ${f3(t.p[1])} ${f3(t.p[2])} ${((yawOfQ(t) * 180) / Math.PI).toFixed(2)} pile ${t.data.pile} path ${t.data.path ? 1 : 0}\n`);
+            // This count's rows are in mv.rows already (written above, before the stamp was read).
+            appendFileSync(ROWS_B, mv.rows.join("\n") + "\n");
+          }
+          mv.rows = [];
+          if (anyAlone) watch.push({ mv, last: String((world.men as Record<string, { action: string } | undefined>)[mv.seat]?.action ?? "?") });
+        }
+        for (const mv of moves.values()) {
+          if (!mv.written && tick - mv.first === 9) say(`   NOT WRITTEN within 8 counts: ${mv.key}`);
+        }
+        for (const w of watch) {
+          if (tick - w.mv.first > 120) continue;
+          const now = String((world.men as Record<string, { action: string } | undefined>)[w.mv.seat]?.action ?? "?");
+          if (now !== w.last) {
+            say(`   later, ${w.mv.key}: at +${tick - w.mv.first} (tick ${tick}) ${w.mv.seat} begins "${now}"`);
+            w.last = now;
+          }
+        }
+        if (bKey !== null && !bDone) {
+          const mvB = moves.get(bKey)!;
+          // The count on which the stamp was written has its rows already; later counts are written here.
+          const stampedNow = open.includes(mvB);
+          if (!stampedNow) {
+            const d = drawnOf(bIds);
+            const out: string[] = [];
+            let onPath = 0;
+            for (const id of bIds) {
+              const t = byId.get(id);
+              if (!t) continue;
+              if (t.data.path) onPath += 1;
+              out.push(rowOf("B", tick, t, d.get(id)));
+            }
+            appendFileSync(ROWS_B, out.join("\n") + "\n");
+            if (onPath > 0) bRestAt = -1;
+            else if (bRestAt < 0 && tick - bFirst > 12) bRestAt = tick;
+            if ((bRestAt >= 0 && tick >= bRestAt + 5) || tick - bFirst > 400) {
+              bDone = true;
+              say(`(b) rows ended at tick ${tick} (+${tick - bFirst}); the world's last piece at rest by tick ${bRestAt} (+${bRestAt - bFirst})`);
+            }
+          }
+        }
+        if (cIds !== null && !cDone) {
+          const d = drawnOf(cIds);
+          const out: string[] = [];
+          let onPath = 0;
+          for (const id of cIds) {
+            const t = byId.get(id);
+            if (!t) continue;
+            if (t.data.path) onPath += 1;
+            out.push(rowOf("C", tick, t, d.get(id)));
+          }
+          appendFileSync(ROWS_C, out.join("\n") + "\n");
+          if (onPath > 0) cRestAt = -1;
+          else if (cRestAt < 0) cRestAt = tick;
+          if ((cRestAt >= 0 && tick >= cRestAt + 3) || tick - cFirst > 300) {
+            cDone = true;
+            say(`(c) rows ended at tick ${tick} (+${tick - cFirst}); at rest by tick ${cRestAt} (+${cRestAt - cFirst})`);
+          }
+        }
+        if (ticks % 5000 === 0) say(`... tick ${tick}: ${((performance.now() - t0) / 1000).toFixed(1)} s; draws ${draws}; moves seen ${moves.size}`);
+      }
+      const all = [...moves.values()];
+      say(
+        `END at tick ${world.tick} after ${ticks} counts, ${((performance.now() - t0) / 1000).toFixed(1)} s, ${draws} draws: ${cut ? "CUT by the print's own clock" : world.game.over ? "the night played to its end" : "the loop's count ran out"}. ` +
+          `Pots read ${all.filter((mv) => mv.kind === "pot" && mv.written).length} (alone ${all.filter((mv) => mv.kind === "pot" && mv.written && mv.alone).length}); stacks sent back read ${all.filter((mv) => mv.kind === "take_back" && mv.written).length} (alone ${all.filter((mv) => mv.kind === "take_back" && mv.written && mv.alone).length}); ` +
+          `seen but not written ${all.filter((mv) => !mv.written).length}; by seat ${JSON.stringify(bySeat)}; the first alone pot ${bKey ?? "none"}; the player's first push ${cIds === null ? "not met" : `at tick ${cFirst}`}`,
+      );
+      expect(true).toBe(true);
+    } finally {
+      scene.dispose();
+    }
+  }, 600000);
+});
