@@ -105,3 +105,41 @@ ROUND 3, NAMED BEFORE IT IS MADE (my own prints, tools)
     their ticks.
  c6 the top's print is named on one line in each of the
     three tools.
+
+ROUND 3 MADE 2:02:46 PM MT. Written 2:03:41 PM MT.
+FALLEN, written before anything further:
+ c6 FELL in part: the top's print is named on TWO lines
+    of b7841j.py and of b7841k.py (a remark, line 2; the
+    load, lines 116 and 88) and on one of b7841m.py
+    (line 11).
+ STOOD: c4 (12 lines, "0: 8550/8585, 1: 8553/8585 ...",
+ each after its pot's ZZPOT PUSH line); c5 (b7640 and
+ b7599.p3 have a .sum.txt beside the ticks).
+
+A TOOL, /tmp/b7841s.py (pushed beside this as
+b7841s.py.txt), parsed, not yet run. THE RULE: a row is
+STILL when the pot's sum line gives both first ticks
+off at or before its tick, its 7th column is "rest" and
+its 6th is a number printed under 0.0005 mm; for the
+later rule besides the drawn under 1 mm from the
+world's place (the two columns, 2 decimals). A piece is
+closed on the 8th still row running. THE CHECK: each
+print's own rule on its own rows (the top the later;
+OLD and N the earlier) against each piece's own last
+row. THEN the earlier rule on the top's rows: rows
+left, pieces cut, by how many ticks, and pieces closed
+with the drawn 1 mm or more off; the top's rows so cut
+are written to /home/user/prints/b7841s.top.rule1.
+ticks.txt (a print of mine made by sum, 1.8 MB at the
+most; not pushed, its sha256 printed). Run as: python3
+/tmp/b7841s.py > /home/user/prints/b7841s.raw.txt; one
+run.
+ FORECAST
+ m1 the check gives back the own last row of at least
+    195 of 200 pieces on each of the three prints.
+ m2 on the top under the earlier rule between 3 and 20
+    pieces are cut before their own last row; stack.
+    Sal.4 and stack.Donnie.14 of the pot at 28,736 and
+    stack.Donnie.8 of 57,687 are among them, each with
+    the drawn over 300 mm off the world's place.
+ m3 the rows dropped are under 300.

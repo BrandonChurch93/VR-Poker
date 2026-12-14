@@ -1,0 +1,76 @@
+# B7841 5, entry 8: by sum on my own kept prints, no start. The EARLIER closing rule of my probe (print4 line 244: the
+# world's first tick off and the drawn's first tick off both reached, the world on no way, the drawn step under 1e-9
+# m, 8 counts running) laid on the joined top's rows of B7715, which were closed by the LATER rule (print10 line 400:
+# besides, the drawn within 1 mm of the world's place). The two first ticks off are taken from the sum print's line
+# "drawn off by piece (nth: world's/drawn)"; the step from the 6th column, where "under 1e-9 m" can only be "printed
+# 0.000" (under 0.0005 mm): an APPROACH. Its CHECK: each print's OWN rule laid so on its own rows must give back each
+# piece's own last row. Then the top's rows cut by the earlier rule are written to one file in the same form.
+import math,re,hashlib
+P='/home/user/prints/'
+SETS=(('TOP 07307998 (B7715)','b7715.potcast.07307998.s2',2),('OLD cea4e0a2','b7640.potcast.cea4e0a2.s2',1),('N 5a950737','b7599.p3.potcast.5a950737.s2',1))
+OUT=P+'b7841s.top.rule1.ticks.txt'
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+def offs(F):
+    d={}; pot=None
+    for l in open(F):
+        m=re.match(r"ZZPOT PUSH seed \d+ .*?'s pot at (\d+)",l)
+        if m: pot=m.group(1); continue
+        if 'drawn off by piece' in l and pot:
+            for a,w,dd in re.findall(r'(\d+): (-?\d+)/(-?\d+)',l.split('):',1)[1]): d[(pot,int(a))]=(int(w),int(dd))
+    return d
+def load(F):
+    lines=open(F).read().split('\n'); pots=[]; cur=None
+    for n,l in enumerate(lines):
+        c=l.split('\t')
+        if c[0].startswith('PUSH'):
+            cur={'pot':re.search(r' pot at (\d+)',c[0]).group(1),'head':n,'pieces':{}}; pots.append(cur); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: st=float(c[5])
+        except ValueError: st=None
+        cur['pieces'].setdefault(c[1],[]).append((int(c[0]),int(c[2]),v3(c[3]),v3(c[4]),st,c[6],n))
+    return lines,pots
+def lay(rows,wo,do,rule):
+    still=0
+    for k,(tick,nth,w,d,st,path,n) in enumerate(rows):
+        ok=wo>=0 and tick>=wo and do>=0 and tick>=do and path=='rest' and st is not None and st<0.0005
+        if ok and rule==2: ok=d is not None and w is not None and math.dist(d,w)<1.0
+        still=still+1 if ok else 0
+        if still>=8: return k
+    return None
+KEEP=None
+for label,pre,rule in SETS:
+    O=offs(P+pre+'.sum.txt'); lines,pots=load(P+pre+'.ticks.txt')
+    T=dict(pieces=0,rows=0,same=0,early=0,never=0,nooff=0); bad=[]
+    for p in pots:
+        for i,rows in p['pieces'].items():
+            T['pieces']+=1; T['rows']+=len(rows); o=O.get((p['pot'],rows[0][1]))
+            if o is None: T['nooff']+=1; continue
+            k=lay(rows,o[0],o[1],rule)
+            if k is None: T['never']+=1; bad.append('%s of %s: never closed by the laying; rows %d to %d'%(i,p['pot'],rows[0][0],rows[-1][0]))
+            elif k==len(rows)-1: T['same']+=1
+            else: T['early']+=1; bad.append('%s of %s: the laying closes on %d, the print on %d'%(i,p['pot'],rows[k][0],rows[-1][0]))
+    print('%s | THE CHECK, its own rule (%s) laid on its own rows: pots %d, pieces %d, rows %d; the piece\'s own last row given back %d; closed earlier by the laying %d; never closed by the laying %d; no first ticks off in the sum print %d'%(label,'the later' if rule==2 else 'the earlier',len(pots),T['pieces'],T['rows'],T['same'],T['early'],T['never'],T['nooff']))
+    for b in bad[:6]: print('      '+b)
+    if rule==2: KEEP=(O,lines,pots)
+O,lines,pots=KEEP; drop=set(); cutp=[]; rowsleft=0; off=[]
+for p in pots:
+    for i,rows in p['pieces'].items():
+        o=O.get((p['pot'],rows[0][1])); k=lay(rows,o[0],o[1],1) if o else None
+        if k is None: k=len(rows)-1
+        rowsleft+=k+1
+        if k<len(rows)-1:
+            cutp.append((rows[-1][0]-rows[k][0],i,p['pot'],rows[k][0],rows[-1][0]))
+            for r in rows[k+1:]: drop.add(r[6])
+        w=rows[k][2]; d=rows[k][3]; f=math.dist(d,w) if d and w else float('nan')
+        if not f<1.0: off.append((f,i,p['pot'],rows[k][0]))
+txt='\n'.join(l for n,l in enumerate(lines) if n not in drop); open(OUT,'w').write(txt)
+print('THE TOP UNDER THE EARLIER RULE: rows left %d (rows dropped %d); pieces cut before their own last row %d'%(rowsleft,len(drop),len(cutp)))
+d=sorted(c[0] for c in cutp)
+if d: print('   ticks cut off a piece: the least %d, the middle %d, the most %d'%(d[0],d[len(d)//2],d[-1]))
+for c in sorted(cutp,reverse=True)[:12]: print('   %s of %s: closed on %d by the earlier rule, on %d by the later (%d ticks)'%(c[1],c[2],c[3],c[4],c[0]))
+print('   pieces closed by the earlier rule with the drawn 1 mm or more off the world\'s place: %d'%len(off))
+for f,i,pot,t in sorted(off,reverse=True)[:12]: print('      %s of %s on %d: %.2f mm off'%(i,pot,t,f))
+print('written %s, %d lines, sha256 %s'%(OUT,txt.count('\n')+1,hashlib.sha256(txt.encode()).hexdigest()))
