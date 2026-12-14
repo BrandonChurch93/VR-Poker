@@ -69,14 +69,14 @@ ShaderLib/meshphysical.glsl.js.
 12. sampler.ts 76 to 107, the grade pass: max(c, 0); times
     exposure over 0.6; three's ACES fit (83 to 96); times gain
     plus lift (103); saturation about the luma (104 to 105); cut
-    to 0..1; sRGB (98 to 100, 106). Numbers, config/look.json:
+    to 0..1; sRGB (97 to 99, 106). Numbers, config/look.json:
     exposure 1.0, aces, gain 1.13, 0.93, 0.93, lift 0, 0, 0,
     saturation 1. K.
 13. The still written as 8 bit: api.ts, not read further.
 
 ## (ii) ONE jaw sum through the page's tone: no sum to run
 
-My tone (b7610.driver.py 33 to 40, used by every sum since):
+My tone (b7610.driver.py 32 to 40, used by every sum since):
 backl = px over the gain, three's output matrix turned back, the
 ACES fit turned back, the input matrix turned back, times 0.6; fwd
 the same forward. Set beside sampler.ts 83 to 107 term for term:

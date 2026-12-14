@@ -12166,6 +12166,51 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   fell; F242, F244 fell; F243 not shown; F245 fell at rest,
   stood on the laughs; F246, F247, F248 stood. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+384. Added 1:14 PM MT Dec 14: B7842 3: the lines between the laid paint and the drawn px, by file.
+  The page's tone is my sums' tone term for term; the jaw's gap does not close by it.
+  Item 384 (B7842 3 (i) to (iii)): THE LINES BETWEEN THE LAID
+  PAINT AND THE DRAWN PX, BY FILE; THE PAGE'S TONE IS MY SUMS'
+  TONE TERM FOR TERM, SO THE JAW'S GAP DOES NOT CLOSE BY IT. By
+  file only, in the home tree on 0743e0b4e and three 0.185.0; no
+  start, no line typed, nothing painted, no sum run, no setting
+  chosen. Reads, rule and F249 to F251 at 7c4825c0d before the
+  reads; paper B7842_3_1_THE_LINES_BETWEEN_THE_LAID_PAINT_AND_TH
+  E_DRAWN_PX_BY_FILE_THE_PAGES_TONE_IS_MY_SUMS_TONE_TERM_FOR_TER
+  M_SO_THE_JAWS_GAP_DOES_NOT_CLOSE_BY_IT.md at 48fc5b9ab (two
+  line numbers mended in this item's commit).
+  MISSES, first: reads made that the pushed paper did not name
+  (config/look.json and config/showcase.json by key, one rg over
+  public's json and kit, the placed heads' material keys, one
+  line of three's loader); I ran rm -rf on
+  pipeline/mouth/__pycache__ in the HOME tree without looking
+  first whether one stood there (status 0 changed; whether a
+  folder went is NOT KNOWN); the light's builder's paper
+  ffaf67346c NOT READ (not in my store; a fetch is barred by
+  B7792 and not named by B7842).
+  FOUND: thirteen lines in order (the paper's list): the colour
+  picture's texel and its filter; the vertex colour; the skin
+  grade (plain on these boxes); roughness; three's direct and
+  indirect diffuse and the wrap (plain) and direct specular
+  (beside the paint); the felt lamp with its shadow gate; the
+  lip knee (jaw box only); indirect specular, joined after the
+  knee; the frame drawn with NO tone into the Sampler; the
+  tier's samples averaged in linear light across px, lens and
+  shutter (film 16; rough 1 with 4x MSAA); the Sampler's grade
+  pass (exposure over 0.6, three's ACES fit, gain 1.13, 0.93,
+  0.93, lift 0, saturation 1, sRGB; config/look.json exposure
+  1.0); the still. My backl and fwd (b7610.driver.py 32 to 40)
+  are that pass term for term, so by the rule no sum is run and
+  the jaw's 2.9 to 3.1 in 100 DOES NOT CLOSE by the tone: it was
+  read through that curve turned back; the curve changes its
+  unit only (1.2 in levels). (iii) not reached. BY HAND from
+  1ff42731: drawn over paint laid is ONE factor on r, g, b on
+  the cheek (0.973 at rest, 0.960 on the laughs, to 0.004 and
+  0.006) and on the jaw at rest (1.030); on the laughs the jaw's
+  red ALONE stands 0.07 over green and blue, as if about 0.4 of
+  the box's px drew red unpainted: may be my reader's box
+  carried off the painted patch, NOT SHOWN. F249 stood; F250 not
+  tested; F251 stood in part, not sized. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
