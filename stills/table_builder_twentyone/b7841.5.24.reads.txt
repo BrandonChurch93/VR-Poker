@@ -23,3 +23,12 @@ A TOOL, /tmp/b7841o.py (pushed beside this as b7841o.
 BESIDE EVERY NUMBER: my probe's tenth print gives a
 piece no further row after 8 still counts; NOT CAST
 by the first table. Headset: UNKNOWN.
+
+THE TOOL RUN 2:43:11 PM MT, exit 0, 14 lines; written
+ 2:43:32 PM MT.
+FALLEN, written before anything further:
+ N2 FELL: the two heights with the most (779.00: 518;
+    785.00: 509) hold 1,027 of 4,479, not 9 in 10; the
+    count lies at 23 heights, 15 of them with 100 or
+    more.
+ N1, N3, N4 STOOD.

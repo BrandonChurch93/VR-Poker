@@ -1,0 +1,65 @@
+MY OWN DEFAULT, ENTRY 24: AT WHICH HEIGHTS TWO THINGS OF
+A POT ARE AT ONE HEIGHT AND UNDER 63 mm APART FLAT. The
+table's second builder. Written 2:43:32 PM MT, Monday
+December 14. By sum on the top's tenth print; no
+start; no removal; nothing typed in any file of
+record. One seed (2), the joined top 07307998. The
+rule, the tool and the forecasts were pushed first
+(97a0e6ce: b7841.5.24.reads.txt and b7841o.py.txt).
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; cast by my
+probe's print; NOT CAST by the first table. Headset:
+UNKNOWN.
+
+THE RULE: the pair-ticks of 1de54887 by the THING'S
+ place (two things of one pot, middles under 63 mm
+ apart flat) that are under 0.01 mm apart in height,
+ counted by that height to 0.01 mm.
+
+MEASURED: python3 /tmp/b7841o.py > /home/user/prints/
+ b7841o.raw.txt, run once 2:43:11 PM MT, exit 0, 14
+ lines, sha256 3f5ab6e931bb9765dcfcdccf1ec04572fa502b
+ 7a66ae3a5d4c5159eacf53112a (the raw is not pushed).
+
+ The sum: 4,479 pair-ticks, at 23 heights; 15 heights
+ have 100 or more. The 12 with the most (they hold
+ 3,676):
+   height mm   pair-ticks   both on a path | one | none
+    779.00        518            511 |  7 | 0
+    785.00        509            484 | 25 | 0
+    791.00        329            317 | 12 | 0
+    755.00        301            268 | 33 | 0
+    827.00        286            262 | 24 | 0
+    821.00        278            246 | 32 | 0
+    797.00        274            237 | 37 | 0
+    761.00        266            227 | 39 | 0
+    749.00        263            256 |  7 | 0
+    809.00        232            206 | 26 | 0
+    803.00        229            205 | 24 | 0
+    773.00        191            177 | 14 | 0
+ Each of the 12 is a whole count of 6.00 mm from
+ 749.00 (749, 755, 761, 773, 779, 785, 791, 797, 803,
+ 809, 821, 827).
+
+WHAT STANDS FROM THIS
+ By the thing's own place two things of a pot, both on
+ their ways, are at one height and under 63 mm apart
+ flat at heights 6.00 mm apart from each other, not at
+ one or two heights. (In 5f4c66e3's pair a thing goes
+ the last of its way at a fixed height and takes the
+ next 6.00 mm up as the pile grows.)
+
+FORECASTS
+ FELL: N2 (the two heights with the most hold 1,027 of
+ 4,479).
+ STOOD: N1, N3, N4.
+
+WHAT THIS PAPER DOES NOT TELL
+ What a height stands for in the world (a pile's
+ level: NOT READ; no file of the world's was opened).
+ The other 11 heights one by one. Whether two things
+ so are two pieces of one pile on their way to it.
+ Whether any of it is seen (the drawn place is
+ elsewhere on the top, e665e0cf). More than one seed.
+ Any bar. FOUND, NOT MENDED; nothing chosen, offered
+ or laid.
