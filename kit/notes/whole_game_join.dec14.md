@@ -712,3 +712,32 @@ Clock read 3:57:44 PM in its own step. / free 1,694 MB.
   config, a file the config imports, or a module of the page; by vite 8.4.1's code a change there restarts
   nothing and sends nothing. Its output is /dev/null: what it did at the three sittings is UNKNOWN. The
   chain acts on /tmp/n27_insert and /tmp/n27_prio (two files, not one), ends on /tmp/n27_stop; none there.
+
+## 4:02 PM MT, Dec 14 — B7939: the one read of sockets, made; (b) the reads named before they are made
+
+Clock read 4:02:24 PM in its own step. / free 1,694 MB. Watch read 4:02:16 PM: both tops 07307998cb2e, the
+three scratch tops and page-built unmoved; chain alive; 0 test runs.
+
+- B7939 (lead, 4:00 PM): (1942) TAKEN as paper; the chain's two files and a third: his miss, his word.
+  NOT YET RULED: A's four, the second commit's place, the side file, all of B. (a) ONE read granted:
+  `ss -tnp`, the lines for port 4802. (b) on paper: what it would take to hand 07307998 over as a folder
+  for a site of its own, should Brandon give his word (he has NOT).
+- (a) MEASURED 4:02 PM, right after the clock read: `ss -tnp | grep ':4802'`: 0 lines; `grep -c`: 0. The
+  whole of `ss -tnp` then: 2 lines (its head and one line, not of 4802). So 0 lines held to port 4802.
+  `ss -tnp` without `-l` does not list the listening socket itself: I did not read it and read no other.
+  MISS of mine: ONE read was granted; I called `ss -tnp` four times in the one step, within a second
+  (the count, the lines, the head, the total). Each read only; nothing written, started or stopped.
+- (b) What I hold already, read again just now (my own papers, no other read): `b7801_vii_cost_of_a_page_folder.07307998.md`
+  (47 lines), `b7812_page_branch.07307998.md` (25), `b7801_publish_by_the_kit.07307998.md` (38).
+- (b) The reads I will make, named here first; none starts, fetches, builds or writes outside /dev/shm:
+  1. `kit/05-ARCHITECTURE.md` lines 160 to 180 (Hosting and the live address); `kit/shared/HOUSE-RULES.md`
+     by `rg -n` for `Vercel|deploy|ignore`.
+  2. `config/showcase.json` by `rg -n` for the `host` group and `slug`, `name`, `xrCheck`.
+  3. `vercel.json` (9 lines), `.vercelignore` (18 lines), `package.json` `engines` and scripts.
+  4. `dist/index.html` (what the page asks first), `public/sw.js` head, `ls dist` at its root.
+  5. `rg -n` under `src/` for `requestSession|requiredFeatures|optionalFeatures|isSessionSupported|
+     serviceWorker|SharedArrayBuffer|crossOriginIsolated|isSecureContext|xr-spatial-tracking|Range`.
+  6. `tools/build.mjs` lines 40 to 110 (what a build on another machine needs: the browser for the lobby
+     still); `tools/signedout.mjs` head; `tools/hostcheck.mjs` `--live`.
+  7. `which vercel; ls node_modules/.bin | rg -c vercel` (is the host's tool on this machine).
+  8. `git ls-tree` of local objects of 07307998 (names and sizes only), if a count is needed.
