@@ -31,3 +31,36 @@ row after 8 still counts (the top's by its later
 rule, OLD's and N's by its earlier, which stops three
 pieces early: e9c5898a); NOT CAST by the first table.
 Headset: UNKNOWN.
+
+THE TOOL RUN 3:02:20 PM MT, exit 0, 42 lines; written
+ 3:02:52 PM MT.
+FALLEN, written before anything further:
+ V1 FELL in its ticks and its longest: by this rule
+    the lead ticks are 4,154 | 1,284 (not 4,380 |
+    1,507) and the longest 106 | 21 (not 108 | 23).
+    The pieces stood: 113 | 116. The earlier tool's
+    rule is another; its numbers are not changed by
+    this.
+ V2 FELL in its second clause: in the pot at 43,848
+    the lead ticks are the same on the top and OLD
+    (13 | 13); in the other eight they differ.
+ V3, V4 STOOD; V2's first clause STOOD (0 | 0 in each
+ of the three pots).
+SEEN, to be checked: OLD's 3 pieces with a lead more
+ than the top's 113 lie in the two pots where my print
+ of OLD stops three pieces early (28,736: 0 | 2;
+ 57,687: 7 | 8).
+A CHECK TOOL, /tmp/b7841ai.py (pushed beside this as
+ b7841ai.py.txt), parsed, not yet run. THE RULE: tool
+ ah's lead ticks for those three pieces on each print,
+ and the sums with the three left out. Run as: python3
+ /tmp/b7841ai.py > /home/user/prints/b7841ai.raw.txt;
+ one run; on the screen at most 16 lines.
+ FORECAST
+ K1 on OLD each of the three has 1 lead tick or more
+    (14 in all for the two of the pot at 28,736).
+ K2 on the top stack.Sal.4 and stack.Donnie.14 have
+    no lead tick.
+ K3 with the three left out the pieces with a lead
+    are the same count on the top and OLD.
+ K4 exit 0 the first time.

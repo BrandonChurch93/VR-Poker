@@ -1,0 +1,29 @@
+# My default, entry 32, a check: tool ah's rule (a lead tick: a row with the piece drawn within 1 mm flat of the
+# drawn place of its last row while its thing is more than 1 mm flat from the thing's place of its last row), for
+# the three pieces whose rows stop early on OLD and N (e9c5898a), on each print; and the sums with the three left out.
+import math
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+THREE=((28736,'stack.Donnie.14'),(28736,'stack.Sal.4'),(57687,'stack.Donnie.8'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,w))
+    print('=== '+LABEL)
+    n=tk=mx=0
+    for pot in sorted(pots):
+        for i in sorted(pots[pot]):
+            R=pots[pot][i]; ld,lw=R[-1][1],R[-1][2]
+            k=sum(1 for t,d,w in R if math.hypot(d[0]-ld[0],d[2]-ld[2])<1 and math.hypot(w[0]-lw[0],w[2]-lw[2])>1)
+            if (pot,i) in THREE: print('  pot at %d, %s: rows %d, last row at tick %d, lead ticks %d'%(pot,i,len(R),R[-1][0],k))
+            else: n+=k>0; tk+=k; mx=max(mx,k)
+    print('  with the three left out (197 pieces): pieces with a lead %d; lead ticks %d; the longest lead %d'%(n,tk,mx))
