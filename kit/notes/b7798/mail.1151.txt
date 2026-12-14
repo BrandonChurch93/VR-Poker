@@ -1,0 +1,30 @@
+DISK: / 1,816 MB free (low in the start 1,801).
+ASKED: B7821 3, the ONE print. MADE, not cut: exit 0 in 38.9 s (bound 120 s), no retry.
+FOUND: the night of seed 1987 played to its end (122,309 counts); 23 pots, 0 stacks sent back; no pot at Donnie's or Vince's seat gets a hand's steps.
+PAPER: 2e996ef693d9cb74c3cd002b0e3afd533af88584 (45.360 to 45.363), agent/blender-table-trial-payhold0743; kit/notes/b7821/print.txt, b.rows.txt, c.rows.txt, an.out.txt, t.out.txt.
+GUARD: no difference found between B7821 and my paper.
+
+All below MEASURED by the print on a scratch copy of 8f1ae74424488a8ab1e6cb10cb2056ceaf8edd8b (throwaway sha256 66c4ed3b0bdd..., named in 45.362 before the start; forecast 4f8b990c before it). Drawn only in the print's windows (101 draws).
+
+(a) 23 pots, each stamp written within 5 counts:
+- Sal's seat 13. To Sal 4: not mvAlone; his "pull in the pot" begins +1 to +3; the table's stepsOnMove answers steps (touch +25 or +27, let go +53 to +63). To the player 9 (10 to 34 pieces): Sal "idle" on all 5 counts; mvAlone true, mvSince = first, mvKnown = first + 4; answer alone, cut +4.
+- Donnie's seat 9, Vince's 1 (33 pieces): none mvAlone; steps answered for NONE of the 10. 7 of Donnie's: his "pull in the pot" begins +1 to +3; answer alone, cut +1 to +3. 2 of Donnie's and Vince's one: the man already in "pull in the pot" at the first count; answer null (drawn where the world has it).
+- Limit: only Donnie's first pot was drawn on its counts; whether a draw changes a giver's answer: NOT READ. No cause named.
+(b) First pot that goes alone: Donnie's own, tick 12733, 10 pieces (not mvAlone; alone by stepsOnMove, cut +3). Drawn, all ten leave on one count, +4. Over their last place on the felt at +17 to +22; the world's rests +31 to +58. At +25 to +30 all ten drawn landed at two heights (six at 761 mm, four at 767 mm): 21 of 45 pairs in one another as sum35 counts. Then 21 rises of 6 mm of a landed piece (0 to 5 a piece); last at its own height +55. Largest drawn step 48.3 mm. At rest 4 pairs in Donnie's two piles at one height, outlines cut 1,625 to 2,035 mm2 (my outline, weak): NOT FORECAST.
+(c) The player's first push: tick 3727, ONE stack, no stamp; a flight of 13 counts and a slide of 17; drawn = world each count; rises 0; largest step 34.7 mm.
+
+FORECAST beside it. FELL: a giver's steps at Donnie's and Vince's seats (0 of 10); leaving at +5 (is +4); landed at its own height 12 to 20 after leaving (16 to 51); the player's push a slide with no flight; the print cut at 30,000 to 90,000 counts (not cut). STOOD: none of those 10 mvAlone; every mvAlone pot goes to the player with Sal in neither action (9 of 9); sent back 0; one count of leaving; world's rests from +30; pairs 20 to 45 (21); one stack; rises 0. "About half of Sal's mvAlone": 9 of 13. NOT FORECAST: the first alone pot is Donnie's own, not one to the player.
+SLIPS (45.360 to 45.362): reads of money.ts, index.ts, world.ts and one rg on vite.config.ts not named first; the grammar reading by esbuild, not the tool I named. The print's own clock was set to 85 s, said before the start.
+
+NEXT, not waiting: 4 (i), (ii), (iii); a paper and a mail each, forecast first.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:51 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean (the throwaway taken out).
+4. Last beat 2e996ef69, 11:50:59 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. ONE start made (the print, B7821 3); no test of record changed, no build, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 2e996ef6, kit/notes/NOTMET.table.md, 153 lines; nothing taken off; Added 45.363 (two lines).
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 11:51:37 AM MT, Dec 14.
