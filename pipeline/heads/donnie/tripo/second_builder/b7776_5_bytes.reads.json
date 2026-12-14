@@ -1,0 +1,138 @@
+{
+ "what": "B7776 5: bytes of a second paint, three ways; a sum in memory, nothing placed",
+ "film": {
+  "the head file's bytes": 7731296,
+  "my scratch head's bytes": 8227792,
+  "pictures in the file, textures, materials": [
+   4,
+   4,
+   4
+  ],
+  "the head material's keys": [
+   "name",
+   "normalTexture",
+   "pbrMetallicRoughness"
+  ],
+  "its pbr keys": [
+   "baseColorTexture",
+   "metallicFactor",
+   "roughnessFactor"
+  ],
+  "the colour picture: kind, size, bytes": [
+   "image/jpeg",
+   [
+    2048,
+    2048
+   ],
+   469482
+  ],
+  "the scratch's colour picture bytes (a second whole picture, encoded as the first)": 496494,
+  "texels the first repaint moved; their least rectangle (cols, rows); its texels": [
+   194545,
+   [
+    439,
+    1416
+   ],
+   [
+    497,
+    972
+   ],
+   465528
+  ],
+  "that rectangle of the scratch paint, encoded: bytes": {
+   "jpeg 85": 21573,
+   "jpeg 92": 32506,
+   "png": 156295
+  },
+  "the head draw's attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "_PART"
+  ],
+  "points": 12499,
+  "a colour per point: bytes at 3 a point, at 4": [
+   37497,
+   49996
+  ],
+  "morph targets on the head draw; the keys they carry": [
+   67,
+   [
+    "POSITION"
+   ]
+  ],
+  "extensions used": [
+   "KHR_materials_clearcoat"
+  ]
+ },
+ "rough": {
+  "the head file's bytes": 3489212,
+  "my scratch head's bytes": 3958392,
+  "pictures in the file, textures, materials": [
+   3,
+   3,
+   3
+  ],
+  "the head material's keys": [
+   "name",
+   "normalTexture",
+   "pbrMetallicRoughness"
+  ],
+  "its pbr keys": [
+   "baseColorTexture",
+   "metallicFactor",
+   "metallicRoughnessTexture",
+   "roughnessFactor"
+  ],
+  "the colour picture: kind, size, bytes": [
+   "image/png",
+   [
+    1024,
+    1024
+   ],
+   445752
+  ],
+  "the scratch's colour picture bytes (a second whole picture, encoded as the first)": 469175,
+  "texels the first repaint moved; their least rectangle (cols, rows); its texels": [
+   26957,
+   [
+    234,
+    719
+   ],
+   [
+    165,
+    324
+   ],
+   77760
+  ],
+  "that rectangle of the scratch paint, encoded: bytes": {
+   "jpeg 85": 6015,
+   "jpeg 92": 8538,
+   "png": 56931
+  },
+  "the head draw's attributes": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "_FLOW",
+   "_FLOWG",
+   "_PART"
+  ],
+  "points": 6785,
+  "a colour per point: bytes at 3 a point, at 4": [
+   20355,
+   27140
+  ],
+  "morph targets on the head draw; the keys they carry": [
+   57,
+   [
+    "POSITION"
+   ]
+  ],
+  "extensions used": [
+   "KHR_materials_clearcoat"
+  ]
+ }
+}
