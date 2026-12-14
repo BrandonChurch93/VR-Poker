@@ -184,3 +184,22 @@ ROUND 10, named at 9:59:41 AM MT: the same listings, narrower, no start
  c. round 9 d as named there, counted by file and hash:
     for the first 8 of each of the 33 hashes, grep -l over
     /home/user/prints/*.txt less names with KEY; names alone.
+
+ROUND 10 as made, written at 10:00:30 AM MT
+ a and b made in one print of 110 lines (kept as
+ b7787.table.raw.txt). Of the 33, one is on the joined top
+ (6114557f); 32 are not; four hold the joined top (1679c4e3,
+ cea4e0a2, 2496666c, 5a950737). c NOT made; round 11 b stands
+ in its place.
+
+ROUND 11, named at 10:00:30 AM MT: listings, no start, no file opened
+ a. for each of the 32 and each path of its own under src,
+    config or tests (round 10 b): git cat-file -e 07307998:<path>
+    (its exit: is the path on the joined top) and
+    git diff --numstat 07307998 <h> -- <path> (counts alone:
+    lines by which the piece's file and the joined top's differ;
+    0 and 0 is a file that is the same on both).
+ b. for the first 8 of each of the 32 hashes: the count of my
+    prints that hold it (grep -l over /home/user/prints/*.txt,
+    names with KEY left out), and the newest two by file time,
+    name and TZ=America/Boise date -r '+%b %-d %-I:%M %p'.

@@ -1,0 +1,110 @@
+## agent/blender-table-trial-dartflights-twentyone 93f44f0d onJ=1 holdsJ=1 mb=26d2d379 own=3 | Dec 9 2:39 AM | DATA table: the list of places remade by its maker (trial)
+   4/2 src/scenes/table/kinds.ts
+   1/1 src/scenes/table/serve-places.json
+   123/0 tests/table.dartflights.test.ts
+## agent/blender-table-trial-dartsbeside-twentyone 2c524364 onJ=1 holdsJ=1 mb=26d2d379 own=5 | Dec 9 3:13 AM | DATA: the list of places remade for the darts' 68 mm outline
+   5/2 src/scenes/table/bought.ts
+   8/2 src/scenes/table/kinds.ts
+   1/1 src/scenes/table/serve-places.json
+   198/0 tests/table.dartflights.test.ts
+## agent/blender-table-trial-dartsheadtail-twentyone 800e0db1 onJ=1 holdsJ=1 mb=26d2d379 own=4 | Dec 9 5:17 AM | DOCS table: the dart's point is 6.04 mm at its base, not under 6
+   6/4 src/scenes/table/bought.ts
+   9/2 src/scenes/table/kinds.ts
+   78/0 tests/table.asdrawn.helpers.ts
+   131/0 tests/table.dartflights.test.ts
+   110/1 tests/table.serve.promises.test.ts
+## agent/blender-table-trial-vincecorner-twentyone 1fd89aa0 onJ=1 holdsJ=1 mb=26d2d379 own=9 | Dec 9 4:59 AM | TEST table: the keys' home is read from the layout; one row pins it
+   44/10 src/scenes/table/layout.ts
+   13/2 src/scenes/table/money.ts
+   13/13 src/scenes/table/serve-places.json
+   20/2 tests/table.letgorule.test.ts
+   143/0 tests/table.pilespart.test.ts
+   9/3 tests/table.refusedkeys.test.ts
+   190/0 tests/table.vincecorner.test.ts
+## twentyone/local-darts-sight 189c4bd0 onJ=1 holdsJ=1 mb=ab14c7dc own=2 | Dec 9 1:58 PM | Table: darts' bars, a note of two files and the closing (B5317)
+   other paths: 1 files
+## twentyone/local-darts-thirdway 922ffe2b onJ=1 holdsJ=1 mb=26d2d379 own=1 | Dec 9 6:14 AM | Table: TEST a trial, the middle dart half a turn where it lies
+   5/3 src/scenes/table/bought.ts
+   5/2 src/scenes/table/kinds.ts
+   11/2 tests/table.serve.promises.test.ts
+## twentyone/local-donnie-fan 6114557f onJ=0 holdsJ=1 mb=6114557f own=0 | Dec 9 8:26 AM | Table: the fan goes at the hand's own pace, and kept out, on
+## twentyone/local-fan-fourth 7a5b884d onJ=1 holdsJ=1 mb=ab14c7dc own=6 | Dec 9 3:13 PM | Table: fan's fourth form, what the one trial read, dated lines
+   41/13 src/scenes/table/cards.ts
+   47/2 tests/table.fansteps.test.ts
+   151/0 tests/table.loosesteps.test.ts
+   other paths: 1 files
+## twentyone/local-fan-narrow 3eaf5724 onJ=1 holdsJ=1 mb=ab14c7dc own=3 | Dec 9 4:20 PM | Table: the fan's narrower form, its bars as words (B5456 (2))
+   other paths: 2 files
+## twentyone/local-firsttick 59f93420 onJ=1 holdsJ=1 mb=ab14c7dc own=3 | Dec 9 11:23 AM | Table: the cut's row says what it does not hold, and prints it
+   21/4 src/scenes/table/cards.ts
+   68/0 tests/table.loosesteps.test.ts
+## twentyone/local-pot-fifties 6ee8abea onJ=1 holdsJ=1 mb=ab14c7dc own=4 | Dec 9 3:18 PM | Table: new bars as words, the pot changed up to 50s under a hand
+   other paths: 2 files
+## twentyone/local-pot-third e34275bb onJ=1 holdsJ=1 mb=ab14c7dc own=3 | Dec 9 12:58 PM | Table: the pot's bars name potlay as the closed trial's rows
+   other paths: 1 files
+## twentyone/local-read3-over-9752b6f9 2763b634 onJ=1 holdsJ=1 mb=9752b6f9 own=1 | Dec 9 8:24 AM | Table: read 3 of Donnie's row, the one trial laid on the joined tip
+   35/4 src/scenes/table/cards.ts
+   41/5 src/scenes/table/things.ts
+## twentyone/local-rideover-heading 62c36c5a onJ=1 holdsJ=1 mb=26d2d379 own=10 | Dec 9 5:28 AM | TEST table: rideover reads the heading from the stroke's own steps
+   44/10 src/scenes/table/layout.ts
+   13/2 src/scenes/table/money.ts
+   13/13 src/scenes/table/serve-places.json
+   20/2 tests/table.letgorule.test.ts
+   143/0 tests/table.pilespart.test.ts
+   9/3 tests/table.refusedkeys.test.ts
+   37/5 tests/table.rideover.test.ts
+   190/0 tests/table.vincecorner.test.ts
+## twentyone/scratch-a-b6929-on-0743 3bb48983 onJ=1 holdsJ=1 mb=0743e0b4 own=1 | Dec 12 3:55 AM | Scratch trial (a): Donnie's fan card on a bowed way (B6929, 1)
+   60/1 src/scenes/table/draw.ts
+## twentyone/scratch-a2-b6962-on-0743 75d3ae2f onJ=1 holdsJ=1 mb=0743e0b4 own=1 | Dec 12 5:18 AM | Scratch trial (a2): the fan bowed as one round the fingers
+   79/1 src/scenes/table/draw.ts
+## twentyone/scratch-a2r90-b6970-on-0743 0e336246 onJ=1 holdsJ=1 mb=0743e0b4 own=1 | Dec 12 6:05 AM | Scratch trial (a2) at a ball of 90 mm (B6970 (2))
+   80/1 src/scenes/table/draw.ts
+## twentyone/scratch-a3-b7072-on-a2r90 0aee6cdf onJ=1 holdsJ=1 mb=0743e0b4 own=2 | Dec 12 10:05 AM | Table: SCRATCH trial (a3) on (a2) at 90 mm, NOT OFFERED
+   99/2 src/scenes/table/draw.ts
+## twentyone/scratch-a4-b7082-on-a2r90 0ec9a052 onJ=1 holdsJ=1 mb=0743e0b4 own=2 | Dec 12 10:30 AM | Table: SCRATCH trial (a4) on (a2) at 90 mm, NOT OFFERED
+   92/2 src/scenes/table/draw.ts
+## twentyone/scratch-a5-b7098-on-a4 20934d6d onJ=1 holdsJ=1 mb=0743e0b4 own=3 | Dec 12 10:44 AM | Table: SCRATCH trial (a5) on (a4), NOT OFFERED
+   98/3 src/scenes/table/draw.ts
+## twentyone/scratch-a6-b7108-on-a5 13a0411f onJ=1 holdsJ=1 mb=0743e0b4 own=4 | Dec 12 11:10 AM | Table: SCRATCH trial (a6), the even line of (a5) less its + 1
+   98/3 src/scenes/table/draw.ts
+## twentyone/scratch-a7-b7132-on-a4 58f784af onJ=1 holdsJ=1 mb=0743e0b4 own=3 | Dec 12 11:51 AM | Table: SCRATCH trial (a7), Donnie's most turn on a way at 13
+   4/4 src/scenes/table/cards.ts
+   96/2 src/scenes/table/draw.ts
+## twentyone/scratch-a8-b7175-on-0743 72216020 onJ=1 holdsJ=1 mb=0743e0b4 own=1 | Dec 12 1:10 PM | SCRATCH (a8): a given-up card of Donnie no more upright, no bow
+   12/1 src/scenes/table/draw.ts
+## twentyone/scratch-a9-b7248-on-a8 584b454a onJ=1 holdsJ=1 mb=0743e0b4 own=2 | Dec 12 4:59 PM | Table: SCRATCH TRIAL (a9), not offered: spin after the fold slower
+   26/1 src/scenes/table/draw.ts
+## twentyone/scratch-b-b6922-on-0743 225b1c44 onJ=1 holdsJ=1 mb=0743e0b4 own=1 | Dec 12 3:22 AM | Table: SCRATCH trial (b), Donnie's card drawn at 9/8 of its share
+   9/2 src/scenes/table/draw.ts
+## twentyone/scratch-c-b6528 c8ebbb8e onJ=1 holdsJ=1 mb=ab14c7dc own=3 | Dec 11 3:57 PM | Scratch: a cut's tick read played to and drawn alone
+   33/3 src/scenes/table/draw.ts
+   204/0 tests/table.cutalone.test.ts
+## twentyone/scratch-h-b6912-on-0743 b6f774e2 onJ=1 holdsJ=1 mb=0743e0b4 own=1 | Dec 12 2:59 AM | Table: SCRATCH trial H, Donnie's card kept in hand from 6/9 of its way
+   4/1 src/scenes/table/draw.ts
+## twentyone/scratch-lastheight-b7441 cea4e0a2 onJ=1 holdsJ=0 mb=07307998 own=3 | Dec 12 10:36 PM | SCRATCH: underYet leaves out ways not on the clock (B7441 5)
+   14/2 src/scenes/table/handsteps.ts
+   2/2 src/scenes/table/money.ts
+   41/2 src/scenes/table/onmove.ts
+## twentyone/scratch-orderc-b7546-on-cea4 2496666c onJ=1 holdsJ=0 mb=07307998 own=4 | Dec 13 12:54 AM | SCRATCH: order C, a pot's higher stack slides longer (B7546 5)
+   25/4 src/scenes/table/handsteps.ts
+   2/2 src/scenes/table/money.ts
+   73/3 src/scenes/table/onmove.ts
+## twentyone/scratch-passlater-b7599-on-2496 5a950737 onJ=1 holdsJ=0 mb=07307998 own=5 | Dec 13 3:02 AM | Table: SCRATCH, one condition in lowerEndOf (B7599 (4))
+   25/4 src/scenes/table/handsteps.ts
+   2/2 src/scenes/table/money.ts
+   75/3 src/scenes/table/onmove.ts
+## twentyone/scratch-potapart-b7346-on-0730 1679c4e3 onJ=1 holdsJ=0 mb=07307998 own=1 | Dec 12 7:06 PM | Table: SCRATCH, the first table pot mend on 07307998 (B7346)
+   14/2 src/scenes/table/handsteps.ts
+   2/2 src/scenes/table/money.ts
+## twentyone/scratch-w-b6589 e3fcb0cf onJ=1 holdsJ=1 mb=ab14c7dc own=1 | Dec 11 4:44 PM | Scratch trial, not offered: road W, the look before (B6589)
+   22/0 src/core/world.ts
+   19/0 src/scenes/sal/puppet/system.ts
+   38/10 src/scenes/table/draw.ts
+   204/0 tests/table.cutalone.test.ts
+## twentyone/scratch-w-b6760-on-0743 fb4b3b9c onJ=1 holdsJ=1 mb=0743e0b4 own=2 | Dec 11 11:44 PM | Table: SCRATCH, form A of a row that goes red without lookBefore
+   22/0 src/core/world.ts
+   19/0 src/scenes/sal/puppet/system.ts
+   38/10 src/scenes/table/draw.ts
+   204/0 tests/table.cutalone.test.ts
+   210/0 tests/table.thenhold.test.ts
