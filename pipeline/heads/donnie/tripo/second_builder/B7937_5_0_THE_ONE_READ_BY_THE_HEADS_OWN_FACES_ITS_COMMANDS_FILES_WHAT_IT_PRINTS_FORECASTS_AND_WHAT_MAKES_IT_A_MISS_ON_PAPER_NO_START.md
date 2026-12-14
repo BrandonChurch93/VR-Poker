@@ -174,4 +174,41 @@ F397. The make DRY on rough: cheek texels within 1 in 100 of
       outside the boxes moved 0; teeth points on a marked
       texel 0; under 3 s; no head written.
 
+## [Home, 4:08 PM MT: the two reads made now; no head written]
+
+MISSES. (i) My run script for b7937.share.py wrote its json
+over a scratch json of the sheet's
+(/dev/shm/s1/b7930_sheet/reads.4.json); the sheet's copy in my
+folder (b7930_sheet.reads.json, pushed 3:49 PM) stood and I
+laid it back by cp; the share's reads are b7937_share.reads.json
+here. (ii) Above, under (b), "B7930_4_3_0, lines 62 to 65" is
+wrong: it is lines 60 to 63.
+
+THE SHARE (b7937_share.reads.json; cells film rest, film
+laugh, rough laugh, rough rest; 670, 541, 432, 537 px 6 px in
+or deeper). Drawn M over the twin BEFORE TONE, median: red
+1.3478, 1.3441, 1.3452, 1.3476 (the paint: 1.35); green
+1.6469, 1.6447, 1.6440, 1.6466 (1.65); blue 1.6471, 1.6433,
+1.6394, 1.6439 (1.65). The share of a px's light that does not
+ride the paint: 0.004 to 0.017 on every channel and cell. So a
+x0.5 mark would read 0.502 to 0.508 inside. The twin's own
+levels there, median: red 204 to 206, green 102 to 104, blue
+76 to 78 (99th of 100: red 239 to 243, green 148 to 158): the
+cheek's GREEN is not near the top. F390 STOOD.
+
+THE MAKE, DRY (b7937_make.dry.reads.json; the command A1 with
+DRY=1; 0.7 s; NO head written, the folder /dev/shm/s1/b7937
+not made: ls says no such folder). Rough's paint: PNG, 1024.
+Cheek 4,223 texels (cols 567 to 673, rows 253 to 295), green
+decoded back 0.4994; jaw 3,270 (cols 517 to 626, rows 125 to
+164), blue 0.5004; under 3,526 (cols 519 to 672, rows 74 to
+121), red 0.4999; the other channels 1.0. The old paint there,
+median: 219, 122, 121; 219, 149, 141; 217, 152, 143: no marked
+channel under 8 of 255 on any texel. Texels outside the boxes
+moved by the writing again: 0. Teeth points on a marked texel:
+0 of 308. F397 STOOD.
+NOT TRIALLED: the write of the head's file itself (its lines
+are b7809.make.py's own, which wrote M's heads at 11:20 AM);
+b7937_start.sh (bash -n alone); b7937.read.py is not written.
+
 No bar MET. Nothing named, offered or laid.

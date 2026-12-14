@@ -1,0 +1,171 @@
+{
+ "what": "B7937 5 (b): by channel, drawn M over the twin before tone deep in the cheek mark, and the share of light that does not ride the paint | was: B7930 4 (1), (2): one sheet for the eye and, by depth from the cheek mark's rim, the twin's own level and drawn M's own level (lightness, 0 to 255) | was: the eye, the same way: on regions the paint itself gives, the count in 100 of far skin seen painted, each mark in one piece, and in levels the paint's step at each mark's rim, its plateau, the patch against the skin round it, chalk; drawn M beside the twin; no start",
+ "filmRest": {
+  "6 px in or deeper: px": 670,
+  "drawn M over the twin BEFORE TONE, median by channel (the paint: 1.35, 1.65, 1.65)": [
+   1.3478,
+   1.6469,
+   1.6471
+  ],
+  "the share that does not ride the paint, by channel: (factor less ratio) over (factor less 1)": [
+   0.0062,
+   0.0048,
+   0.0044
+  ],
+  "the same ratio, 10th and 90th of 100 by channel": [
+   [
+    1.2859,
+    1.5577,
+    1.5717
+   ],
+   [
+    1.3613,
+    1.6712,
+    1.6734
+   ]
+  ],
+  "the twin's own levels there (0 to 255), median by channel; 99th of 100": [
+   [
+    205.5,
+    103.5,
+    77.0
+   ],
+   [
+    242.3,
+    156.9,
+    125.6
+   ]
+  ],
+  "so a x0.5 mark would read, by channel (0.5 + 0.5 x share)": [
+   0.5031,
+   0.5024,
+   0.5022
+  ]
+ },
+ "filmLaugh": {
+  "6 px in or deeper: px": 541,
+  "drawn M over the twin BEFORE TONE, median by channel (the paint: 1.35, 1.65, 1.65)": [
+   1.3441,
+   1.6447,
+   1.6433
+  ],
+  "the share that does not ride the paint, by channel: (factor less ratio) over (factor less 1)": [
+   0.0169,
+   0.0082,
+   0.0103
+  ],
+  "the same ratio, 10th and 90th of 100 by channel": [
+   [
+    1.2441,
+    1.5123,
+    1.5136
+   ],
+   [
+    1.3583,
+    1.6719,
+    1.6682
+   ]
+  ],
+  "the twin's own levels there (0 to 255), median by channel; 99th of 100": [
+   [
+    205.0,
+    103.0,
+    77.0
+   ],
+   [
+    240.0,
+    150.6,
+    119.6
+   ]
+  ],
+  "so a x0.5 mark would read, by channel (0.5 + 0.5 x share)": [
+   0.5084,
+   0.5041,
+   0.5052
+  ]
+ },
+ "roughLaugh": {
+  "6 px in or deeper: px": 432,
+  "drawn M over the twin BEFORE TONE, median by channel (the paint: 1.35, 1.65, 1.65)": [
+   1.3452,
+   1.644,
+   1.6394
+  ],
+  "the share that does not ride the paint, by channel: (factor less ratio) over (factor less 1)": [
+   0.0138,
+   0.0092,
+   0.0163
+  ],
+  "the same ratio, 10th and 90th of 100 by channel": [
+   [
+    1.2296,
+    1.4987,
+    1.5049
+   ],
+   [
+    1.3587,
+    1.6626,
+    1.6668
+   ]
+  ],
+  "the twin's own levels there (0 to 255), median by channel; 99th of 100": [
+   [
+    204.0,
+    102.0,
+    76.0
+   ],
+   [
+    238.7,
+    148.1,
+    117.1
+   ]
+  ],
+  "so a x0.5 mark would read, by channel (0.5 + 0.5 x share)": [
+   0.5069,
+   0.5046,
+   0.5081
+  ]
+ },
+ "roughRest": {
+  "6 px in or deeper: px": 537,
+  "drawn M over the twin BEFORE TONE, median by channel (the paint: 1.35, 1.65, 1.65)": [
+   1.3476,
+   1.6466,
+   1.6439
+  ],
+  "the share that does not ride the paint, by channel: (factor less ratio) over (factor less 1)": [
+   0.0069,
+   0.0053,
+   0.0094
+  ],
+  "the same ratio, 10th and 90th of 100 by channel": [
+   [
+    1.2749,
+    1.549,
+    1.555
+   ],
+   [
+    1.3614,
+    1.6632,
+    1.666
+   ]
+  ],
+  "the twin's own levels there (0 to 255), median by channel; 99th of 100": [
+   [
+    206.0,
+    104.0,
+    78.0
+   ],
+   [
+    243.0,
+    157.6,
+    126.0
+   ]
+  ],
+  "so a x0.5 mark would read, by channel (0.5 + 0.5 x share)": [
+   0.5035,
+   0.5026,
+   0.5047
+  ]
+ }
+}
