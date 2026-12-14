@@ -137,3 +137,20 @@ THE PLAIN PAGE, FOUR LINES MORE, written 3:35:37 PM MT:
  MT: nine lines after line 92 (the two changes apart;
  a second seed), the head's time, and "seed 2, one
  night" made "seed 2 but where said". 125 lines.
+
+THE PLAIN PAGE TOUCHED AGAIN (my own default; written
+4:01:28 PM MT, Monday December 14).
+ A MISS, said here: the last 12 lines of this file
+ and wc -l of it and of the page were looked at at
+ 4:01 PM before this line was pushed. No number of
+ any paper hangs on it.
+ NAMED BEFORE IT IS MADE: a read of /home/user/
+ prints/b7901.4b.paper.txt, lines 60 to 125, then
+ one edit: a short part by the numbers of entries
+ 57 and 59 to 63 alone (70a28bbd, 87342481,
+ 1a943bd2, 6ab61e06, e14e6878, cbfbe46f), and the
+ NOT READ on pileAt set to what entry 62 read by
+ file.
+ FORECAST p2: the page has a line that holds
+ "pileAt" among its NOT READ, between lines 93 and
+ 125.
