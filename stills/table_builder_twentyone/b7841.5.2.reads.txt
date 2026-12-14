@@ -1,0 +1,37 @@
+B7841 (5), MY OWN LIST, ENTRY 2: THE TWO ROWS AT REST
+THAT STEP 30.862 mm IN ONE TICK. The table's second
+builder. Written 1:36:30 PM MT, Monday December 14. Searches
+and sums of my own prints and papers, named here before
+they are made; no start, no source read. Names with KEY
+are left out of every one.
+BESIDE EVERY NUMBER OF A "ticks" PRINT (B7853 (4)): my
+probe gives a piece no further row after 8 still counts
+at rest; a piece that moves after that is not seen.
+
+ROUND 1, NAMED BEFORE IT IS MADE
+ a1 grep -n -E '30\.862|28,?781|57,?733' over the names
+    in /home/user/prints holding "paper", cut to name
+    and line number, head -30   (did I tell it before?)
+ a2 A TOOL, /tmp/b7841g.py (pushed beside this as
+    b7841g.py.txt), parsed, not yet run. THE RULE: for
+    stack.Vince.12 of the pot at 28,736 (tick 28,781)
+    and stack.You.9 of the pot at 57,687 (tick 57,733),
+    on the ticks prints of the joined top (B7715), OLD
+    (B7640) and N (B7599): the piece's rows from 10
+    ticks before that tick to its last in runs of equal
+    lines; on each change the step of the drawn and of
+    the world's place; the count of rows at rest whose
+    drawn place is not that of the row before, also at
+    rest. Run as: python3 /tmp/b7841g.py >
+    /home/user/prints/b7841g.raw.txt; one run.
+ FORECAST
+ b1 at least one earlier paper of mine names 30.862.
+ b2 both steps are on all three prints, the same on
+    each: one tick, at rest before and after, where
+    "table" on both sides, in no hand.
+ b3 the step is of the WORLD's place and the drawn
+    follows it in the same tick; it is flat in the main
+    (over 29 mm flat) with a change of height that is a
+    whole count of 6 mm.
+ b4 after the step each piece has exactly 8 more rows
+    at rest and no further move.

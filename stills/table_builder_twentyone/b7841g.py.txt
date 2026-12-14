@@ -1,0 +1,45 @@
+# B7841 5, my list, entry 2: by sum on my own prints, no start. The two rows at rest that step 30.862 mm in one tick:
+# stack.Vince.12 at tick 28,781 (pot at 28,736) and stack.You.9 at tick 57,733 (pot at 57,687). On the ticks prints of
+# the joined top (07307998, B7715), OLD (cea4e0a2, B7640) and N (5a950737, B7599): the piece's rows from 10 ticks before
+# that tick to its last, in runs of equal lines (drawn mm, world mm, column 6 as printed, column 7, where, heldBy), and
+# on each change the step of the drawn and of the world's place (dx, dy, dz, whole). BESIDE EVERY NUMBER: my probe gives
+# a piece no further row after 8 still counts at rest. Print only.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+FILES=(('TOP 07307998',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+WANT=(('stack.Vince.12','28736',28781),('stack.You.9','57687',57733))
+def xyz(s): return [float(v) for v in s.split(',')]
+def st(a,b):
+    d=[b[k]-a[k] for k in range(3)]; return 'dx %.2f dy %.2f dz %.2f whole %.3f'%(d[0],d[1],d[2],math.sqrt(sum(v*v for v in d)))
+for label,F in FILES:
+    rows=defaultdict(dict); cur=None; head=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            cur=None
+            for i,pot,t in WANT:
+                if (' pot at '+pot+' ') in c[0]: cur=pot
+            continue
+        if head is None and not c[0].isdigit() and len(c)>5: head=c
+        if cur and c[0].isdigit():
+            for i,pot,t in WANT:
+                if pot==cur and c[1]==i: rows[i][int(c[0])]=c
+    print(label+(': columns: '+' | '.join(head) if head else ': no line of column names'))
+    for i,pot,t0 in WANT:
+        r=rows[i]
+        if not r: print('   %s of the pot at %s: no rows'%(i,pot)); continue
+        ts=[t for t in sorted(r) if t>=t0-10]
+        print('   %s of the pot at %s: rows %d to %d (%d rows); from %d:'%(i,pot,min(r),max(r),len(r),t0-10))
+        run=None; first=None; prev=None
+        for t in ts:
+            c=r[t]; s='drawn %s | world %s | col6 %s | %s | where %s | heldBy %s'%(c[4],c[3],c[5],c[6],c[10],c[11])
+            if s!=run:
+                if run is not None: print('      %d to %d: %s'%(first,prev,run))
+                if prev is not None and prev in r:
+                    print('         step onto %d: drawn %s; world %s'%(t,st(xyz(r[prev][4]),xyz(c[4])),st(xyz(r[prev][3]),xyz(c[3]))))
+                run=s; first=t
+            prev=t
+        print('      %d to %d: %s'%(first,prev,run))
+        rest=[t for t in sorted(r) if r[t][6]=='rest']; moved=[t for t in rest if t-1 in r and r[t-1][6]=='rest' and r[t][4]!=r[t-1][4]]
+        print('      rows at rest %d; of them with a drawn place other than the row before (also at rest): %d%s'%(len(rest),len(moved),(': ticks '+', '.join(str(t) for t in moved[:12])) if moved else ''))
