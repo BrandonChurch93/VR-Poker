@@ -12514,6 +12514,46 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   in. ONE start NAMED, not made (the drawn head, the felt at 0,
   film, rest, about 100 s). No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+392. Added 1:55 PM MT Dec 14: B7852 7, own list: the knee and the gate in one sum, jaw box at rest.
+  With one fitted floor of 0.13 to 0.14 both boxes at rest are made as drawn; the jaw's other half is likely the felt gate; no proof.
+  Item 392 (B7852 7, own list): THE KNEE AND THE GATE IN ONE
+  SUM, WITH ONE FITTED FLOOR OF 0.13 TO 0.14, MAKE BOTH BOXES AT
+  REST AS DRAWN, TO 0.001 IN LEVELS AND 0.006 BY THIRDS. THE
+  JAW'S OTHER HALF IS LIKELY THE FELT GATE. NO PROOF. Film, at
+  rest. Rule, tool b7852.kneegate.py and F274 to F276 at
+  b1ccdf035; paper B7852_7_3_1_THE_KNEE_AND_THE_GATE_IN_ONE_SUM_
+  WITH_ONE_FITTED_FLOOR_OF_0_13_TO_0_14_MAKE_BOTH_BOXES_AT_REST_
+  AS_DRAWN_TO_0_001_IN_LEVELS_AND_0_006_BY_THIRDS_THE_JAWS_OTHER
+  _HALF_IS_LIKELY_THE_GATE_NO_PROOF.md with
+  b7852_kneegate.reads.json at a0cad42fb (run script
+  /dev/shm/s1/b7852_kneegate.sh, 11.0 s).
+  MISSES, first: the floor is one fitted number and the three
+  forecasts were not blind; nothing is MET or HELD by it; the
+  specular light and the wrap are not in, the mask's z is taken
+  as 1, the direct light's channels are taken as those of the px
+  with the felt at 0; my plain sum by hand in B7852_7_2_3 (0.7
+  and 0.6 make 1.3 of 1.2) is not how the two join: by the tool
+  the knee alone gives 0.49 of the rise, the gate alone 0.57,
+  both 1.08.
+  FOUND: on the jaw box (344 px) the knee's mask is 0.6282 at
+  the mean and by thirds of the px's light 0.2858, 0.6584,
+  0.9407: the knee sits on the lightest third, where the gate
+  alone was short. Model over the plain paint laid, lightness in
+  levels: the knee alone 1.0060; the gate alone at 0.13 1.0070;
+  BOTH at a floor of 0.12, 0.13, 0.14, 0.16: 1.0145, 1.0133,
+  1.0121, 1.0098; the drawn 1.0123. BOTH at 0.13 by thirds,
+  green before tone, model less drawn: 0.0013, 0.0018, 0.0060;
+  at 0.14: -0.0013, -0.0023, 0.0041. The cheek at the same
+  floors (b7852.floor.py): 0.9904, 0.9919, 0.9932, 0.9954
+  against 0.9921; its thirds at 0.13: -0.0012, 0.0026, 0.0013.
+  F274, F275, F276 STOOD. So at rest what a setting DRAWS is not
+  its paint laid: two lines of the light's file move it, the lip
+  knee (jaw) and the felt gate (both boxes), by 0.6 to 1.2 in
+  100 in levels on a box; TOUCHES THE MEASURE's sums, names no
+  setting, proposes no line. NOT shown: the floor itself; the
+  ONE start named in B7847_4_3_1 would show it with no fitted
+  number; NOT made. Laughs: nothing. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
