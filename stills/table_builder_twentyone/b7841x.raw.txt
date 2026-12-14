@@ -1,0 +1,28 @@
+n -1: steps over 6 mm on ways with the end tick 563; pieces spread 0
+n 0: steps over 6 mm on ways with the end tick 570; pieces spread 11
+n 3: steps over 6 mm on ways with the end tick 564; pieces spread 11
+n 5: steps over 6 mm on ways with the end tick 564; pieces spread 11
+n 8: steps over 6 mm on ways with the end tick 566; pieces spread 11
+STEPS OVER 6 mm: in n 8 and not in N as printed: 3; in N as printed and not in n 8: 0
+   in n 8 alone: stack.Vince.5 of 22653, tick 22705: -7.14 mm (in N as printed that step is not over 6 mm)
+   in n 8 alone: stack.Donnie.17 of 48545, tick 48571: 6.34 mm (in N as printed that step is not over 6 mm)
+   in n 8 alone: stack.Donnie.0 of 52447, tick 52470: 6.32 mm (in N as printed that step is not over 6 mm)
+STEPS OVER 6 mm: in n 8 and not in n 3: 2; in n 3 and not in n 8: 0
+   in n 8 alone: stack.Donnie.17 of 48545, tick 48571: 6.34 mm (in n 3 that step is not over 6 mm)
+   in n 8 alone: stack.Donnie.0 of 52447, tick 52470: 6.32 mm (in n 3 that step is not over 6 mm)
+THE STEP ONTO THE END TICK of each spread piece (mm, signed; D is the difference R makes on the end tick):
+   stack.Donnie.5 of 22653, end tick 22707: D -12.00 | n 0: -11.72 | n 3: -2.72 | n 5: -1.72 | n 8: -1.05
+   stack.Vince.5 of 22653, end tick 22705: D -12.00 | n 0: -17.81 | n 3: -8.81 | n 5: -7.81 | n 8: -7.14
+   stack.Donnie.17 of 48545, end tick 48579: D 6.00 | n 0: 6.33 | n 3: 1.83 | n 5: 1.33 | n 8: 1.00
+   stack.Donnie.8 of 48545, end tick 48571: D -6.00 | n 0: -5.84 | n 3: -1.34 | n 5: -0.84 | n 8: -0.51
+   stack.Vince.14 of 48545, end tick 48575: D -6.00 | n 0: -5.83 | n 3: -1.33 | n 5: -0.83 | n 8: -0.50
+   stack.Donnie.0 of 52447, end tick 52478: D 12.00 | n 0: 12.29 | n 3: 3.29 | n 5: 2.29 | n 8: 1.62
+   stack.Donnie.18 of 52447, end tick 52472: D 6.00 | n 0: 6.17 | n 3: 1.67 | n 5: 1.17 | n 8: 0.84
+   stack.Vince.5 of 52447, end tick 52465: D 6.00 | n 0: 6.21 | n 3: 1.71 | n 5: 1.21 | n 8: 0.88
+   stack.You.13 of 52447, end tick 52475: D 12.00 | n 0: 12.24 | n 3: 3.24 | n 5: 2.24 | n 8: 1.57
+   stack.Donnie.18 of 62095, end tick 62135: D -6.00 | n 0: -5.71 | n 3: -1.21 | n 5: -0.71 | n 8: -0.38
+   stack.You.2 of 62095, end tick 62115: D -6.00 | n 0: -5.91 | n 3: -1.41 | n 5: -0.91 | n 8: -0.58
+n 0: pieces with a step onto the end tick 11; the largest 17.81 mm; over 6 mm: 7
+n 3: pieces with a step onto the end tick 11; the largest 8.81 mm; over 6 mm: 1
+n 5: pieces with a step onto the end tick 11; the largest 7.81 mm; over 6 mm: 1
+n 8: pieces with a step onto the end tick 11; the largest 7.14 mm; over 6 mm: 1

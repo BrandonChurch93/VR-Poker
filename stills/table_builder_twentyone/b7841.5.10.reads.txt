@@ -37,3 +37,24 @@ txt; one run.
     height.
  y3 on none of the 12 is the drawn of BOTH within 0.01
     mm of the world's.
+
+BOTH TOOLS RUN 2:07:35 PM MT: x exit 0, 28 lines; y
+ exit 0, 45 lines (raws b7841x.raw.txt, b7841y.raw.txt
+ beside this). Written 2:08:00 PM MT.
+FALLEN, written before anything further:
+ x3 FELL in part: the other two are each on the FIRST
+    tick of a spread (8 ticks before the end tick), but
+    one of them, stack.Donnie.17 of 48,545 (tick 48,571,
+    6.34 mm), has D of 6.00 mm, not 12; the other,
+    stack.Donnie.0 of 52,447 (tick 52,470, 6.32 mm),
+    has D of 12.00.
+ STOOD: x1 (3 and 0), x2 (stack.Vince.5 of 22,653, tick
+ 22,705, -7.14 mm), y1 (12), y2 (12 of 12), y3 (0).
+MY TURN WAS CUT AND BEGUN AGAIN between the run and
+ this line; the short mail went 2:08:00 PM MT or a few
+ seconds before (63680caa, this branch, 7,653 MB).
+NAMED BEFORE IT IS MADE: of b7841y.raw.txt lines 2 to 7
+ and 29 to 44, cut -c1-230 (the ticks my screen cut
+ left out); of b7841x.raw.txt lines 1 to 5 and 21 to 28,
+ cut -c1-200. Then, for the step at the spread's first
+ tick, one sum by hand from the raw's own numbers.
