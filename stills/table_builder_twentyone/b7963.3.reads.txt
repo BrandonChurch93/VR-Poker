@@ -1,0 +1,32 @@
+B7963 3 (granted 4:39 PM MT): A SUM ON PRINTS IN
+HAND: whether the 4 pots of b7944.d4.paper.txt are
+among the pots counted in my entries 44 to 69, and
+the most pair-ticks the 5 pieces could add. The
+table's second builder. Written 4:39:47 PM MT, Monday
+December 14. No start; no removal; nothing typed in
+any file of record. Cast by my probes and not by
+the first table. The housekeeping is as named in
+b7944.3a.reads.txt.
+LOOKS AT MY OWN TOOLS, PAPERS AND PRINTS, NAMED
+BEFORE THEY ARE MADE
+ R1 wc -l /tmp/b7841ax.py /tmp/b7944a.py; grep -n -i
+    -E 'pair|^def |ONE|under|before|ahead' /tmp/
+    b7841ax.py | cut -c1-140 | head -40
+ R2 cd /home/user/prints; ls | grep -v -i KEY | grep
+    paper | xargs grep -n -i -E 'six pots|6 of 12|
+    pair-tick is|a pair-tick' | cut -c1-150 | head
+    -14
+ R3 for f in b7705.potcast.07307998.s1987.ticks.txt
+    b7715.potcast.07307998.s2.ticks.txt; do awk
+    '/^PUSH/{p++; s=$0; gsub(/\t/," ",s); printf "
+    %d:%s",p,substr(s,index(s,"pot at")+7,14)} END{
+    print ""}' $f | cut -c1-420; done
+    (each pot's place in the print and the first 14
+    letters after "pot at")
+ FORECAST
+ f1 a pair-tick is two pieces of one pot on one
+    tick, told by my tool's lines.
+ f2 seed 1987's 4th and 19th pots are counted in
+    entry 55's "OTHER (7)" and "ALL (23)" rows.
+ f3 seed 2's 4th and 10th pots are not among the
+    six pots of entries 44 and 53.
