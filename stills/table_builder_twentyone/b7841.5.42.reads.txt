@@ -1,0 +1,26 @@
+MY OWN DEFAULT, ENTRY 42 (set down here; B7905 1 b: a
+read by file, forecast first, said in my next mail):
+WHAT MY SCRATCH TREE OLD CHANGES IN money.ts AND
+onmove.ts AGAINST THE TOP, for the five pots entry 41
+left without a line (378b6ae0). The table's second
+builder. Written 3:18:45 PM MT, Monday December 14. No
+start; no removal; nothing typed in any file of
+record; the files are the first table's builder's and
+I send him nothing.
+READS BY FILE, NAMED BEFORE THEY ARE MADE:
+ r1 git diff -U2 07307998 cea4e0a2 -- src/scenes/
+    table/money.ts : whole, at most 30 lines, each
+    cut at 200.
+ r2 git diff -U2 07307998 cea4e0a2 -- src/scenes/
+    table/onmove.ts : whole, at most 120 lines, each
+    cut at 200. OLD's side is my own change; the
+    top's side is its lines removed and 2 lines of
+    context a hunk.
+ FORECAST
+ m1 money.ts's change puts the constant POT_APART_
+    TICKS where a 3 stood, and nothing else.
+ m2 onmove.ts's diff is under 120 lines.
+ m3 one hunk of onmove.ts changes the tick from which
+    a pot's piece is drawn on its way when a hand has
+    pushed the pot (on OLD by nth, 3 ticks apart; on
+    the top one tick for the pot).
