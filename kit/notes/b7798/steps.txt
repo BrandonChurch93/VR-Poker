@@ -41,3 +41,6 @@
 2026-12-14 16:21:22 MST | 41 | about to: git grep on 6ce09820 -- tests, last grep: lines that hold expect( and p[1] (or .p[1]) within the 14 files of step 37 and tests/table.loosesteps.test.ts (names, lines, cut at 210 characters); and the count over all tests
 2026-12-14 16:21:45 MST | 42 | about to: draft paper 45.646 (a646.md): the tests that may pin a height on the way, by git grep alone (steps 37 to 41); file it with paper2.sh, the three grep files and the log
 2026-12-14 16:21:45 MST | 43 | about to: file paper 45.646 with paper2.sh, the grep files and the log beside it
+2026-12-14 16:21:56 MST | 44 | about to: check one number of 45.646 from my own file: how many files grep39.txt names (I wrote 40 from a list cut at 40 rows)
+2026-12-14 16:22:22 MST | 45 | about to: the mail on B7949 SENT and delivered (clock read in it 4:21:56 PM). Now: draft and file paper 45.647: 45.646's 40 files set right to 49; the mail's points; the mail's file is not kept apart (its words are in this paper's summary)
+2026-12-14 16:22:22 MST | 46 | about to: file paper 45.647 with paper2.sh, the log beside it

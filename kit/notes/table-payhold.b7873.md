@@ -967,3 +967,9 @@ THE NEAREST CANDIDATES, by their own lines:
 (f) the whole-step bars of 60 mm (45.347): table.loosesteps l.48, l.115; table.handsteps l.200, l.222, l.413. The mend makes steps smaller, not larger, but for a wrong forecast's last count (45.641).
 NOT A CANDIDATE, by the line: table.letgo l.777 asks pileAt twice for one place; the mend leaves pileAt as it is.
 SO: 0 tests FOUND to pin a height the mend changes; 6 groups of candidates named; the answer would come from a run, and no start is granted.
+
+## 45.647 (4:22:22 PM MT, Dec 14) SET RIGHT: 45.646's "81 titles in 40 files" is 81 titles in 49 files; the ONE mail on B7949 SENT, delivered (clock read in it 4:21:56 PM)
+MISS of mine: 45.646 counted the files of grep39.txt from a list cut at 40 rows. By step 44 (sort -u, wc -l on my own file): 49. The 81 stands. 45.646 stays as written.
+MISS of mine: steps 38, 39 and 41 each made a file in /dev/shm/b7798 (grep38b.txt, grep39.txt, grep41.txt) that the log's line did not name as a file to be made. They are pushed with 45.646.
+MISS of mine: the mail's text was not written to a file before the send, so no mail file is pushed with this paper. Its points, in order: three misses (the "(c)" too wide, 45.644; the 40 for 49; the three files); B7949 held; tip 4e15a036; landing.ts l.884 and l.961 (a search's answer can change); bought.ts l.398, l.401, l.424 (the same, or steadier); the tests by grep: 39 lines in 14 files, 0 found to pin a height the mend changes, six groups of candidates; nothing typed, started or removed; next: wait on the lead's word; offered on paper: the candidates read one test a step.
+STATUS: tip 4e15a036 before this paper; worktree 6ce09820 clean; approved 15 OK. Nothing typed, started or removed.
