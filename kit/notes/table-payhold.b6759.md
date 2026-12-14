@@ -9201,3 +9201,7 @@ SLIP in this entry's own numbers, set right here: the line t.p = [sx, 1e9, sz] i
 So 45.336's sum stands on layAt's rule by file. Still taken, NOT READ: that the discards land in the order they are sent.
 NEXT, NAMED before the read: NOT MET's line Added 45.316 (the drawn bounds against the boxes), the kinds that lie on the felt and are drawn UNDER their box's foot: a sum by the kept numbers of sum28's print of which kinds' drawn foot is under the felt's top when the box lies on it (bottle_opener -0.20, card -0.45 are known), and by how much. FORECAST: 2 to 5 of the 19 kinds are drawn with a foot under the felt's top by 0.1 mm or more; the card's 0.45 mm is the most among the flat kinds.
 Nothing named, offered or laid. No bar MET.
+
+## 45.339 (11:18:44 AM MT, Dec 14) 45.338's "SLIP in this entry's own numbers" is itself WRONG, by rg -n
+rg -n over things.ts: layAt l.1163; t.p = [sx, 1e9, sz] at l.1180; t.p[1] = min(ceiling - half, ground.y + pileUnder + half) at l.1191. So 45.338's FIRST numbers stand (l.1180; the rest lines l.1181 to l.1185) and its "set right" (l.1181; l.1182 to l.1186) is the slip: I counted on a print in place of asking the file. l.1191 and l.1163 were right throughout, and NOT MET's line Added 45.338 holds only those two and l.420, l.657, l.668, l.363 to l.365: checked again by rg -n just now for l.1163 and l.1191; the others as read in their own prints.
+Nothing named, offered or laid. No bar MET.
