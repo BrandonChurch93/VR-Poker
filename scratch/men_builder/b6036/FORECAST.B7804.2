@@ -1,0 +1,18 @@
+FORECAST.B7804.2 (men_builder, 10:37 AM MT, Dec 14) - a widening of FORECAST.B7804.1's N2 and N3, pushed before the reads it names.
+
+MISSES SAID FIRST (reads done 10:35-10:36 AM past N2's words, by rg and sed, nothing written):
+ rg words not named in N2: ownFan (all of src), holdL, fanHold, "men's units", pickUpRow, takeRowUp, layFanOnItsWay, startHomeWay, FAN_HAND_BELOW_M;
+ sed not named: src/scenes/donnie/built/man.ts 545-562 and 668-690, src/scenes/donnie/built/props.ts 120-150, src/scenes/table/cards.ts 540-560, src/scenes/table/index.ts 136-160, src/scenes/sal/puppet/respond.ts 40-58, src/scenes/sal/puppet/actions.ts 405-418, src/scenes/men/lookhold.ts 1-30.
+ N1 also read idle-at-the-table.1 and show-his-cards.1 beside the three clips, and the right wrist.
+
+READS NAMED NOW (by file, rg and sed, nothing written, no start):
+ W1 src/scenes/men/holds.ts 1-30, 95-115, 200-235; rg in src/scenes/table/draw.ts and src/scenes/table/index.ts for fanHold, holds.L, holdPoseOf, menHolds (sed 20 lines a hit, 200 lines at most).
+ W2 src/scenes/table/cards.ts and queries.ts where takeRowUp and layFanOnItsWay are made (sed 25 lines each); rg src/game for turn_started, cards_swapped, hand_shown, deal_done (hit lines only, 40 at most).
+ W3 src/scenes/sal/puppet/actions.ts 405-440; rg src/scenes/sal/puppet for "cards: \"held\"", "when: \"cards\"", beforeBetting (hit lines, 30 at most); rg config for beforeBetting.
+ W4 my kept prints under /dev/shm/men_builder-b6106: rg for "look at his cards", "look-at-his-cards", turn_started (a sum on my own files).
+ N5-N8 of FORECAST.B7804.1 as named there.
+
+FORECASTS
+ M1 of FORECAST.B7804.1 is taken back in part before the read, by what the first reads showed: M1b the drawn game's fan is given its frame from the pose of his left hold (src/scenes/men/holds.ts, fanHoldOf), so in the drawn game the fan rides donnie_hold_L; the table's own point (0.36 m, 0.2 m) is the stand-in where no man is drawn. M1's other lines stand as written.
+ M2b the table takes his row up as a fan on turn_started and lays it on cards_swapped, on his fold and on hand_shown; the puppet starts "look at his cards" once a hand, on deal_done, when his fifth card has landed. So the clip plays ONCE a hand of cards, and the fan may be up at his turns with no such clip playing.
+ M2c how long he sits at the low rest between two such clips is one whole hand of cards less the clip: by a kept print or NOT READ.
