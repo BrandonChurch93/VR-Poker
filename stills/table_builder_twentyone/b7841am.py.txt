@@ -1,0 +1,34 @@
+# My default, entry 36: by sum on one print in hand (the top's tenth, seed 2), no start. THE ROWS WHOSE COLUMN 10
+# (mvCut) HOLDS "undefined": by pot, how many rows and pieces; the greatest place of such a row among its piece's
+# own rows (1 = the piece's first row); how many pieces have them as their first rows on end; the ticks they span
+# after the pot's tick; how many have column 9 "-"; how many have the piece drawn within 0.01 mm of its thing; the
+# values of columns 7 and 11 on them. Print only.
+import math
+from collections import Counter
+F='/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+pots={}; pot=None
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); pots[pot]={}; continue
+    if pot is None or not c[0].isdigit() or len(c)<12: continue
+    pots[pot].setdefault(c[1],[]).append(c)
+print('=== TOP 07307998, the tenth (B7715)')
+T=[0]*6
+for pot in sorted(pots):
+    n=pc=deep=lead=dash=same=0; ticks=[]; C7=Counter(); C11=Counter(); notalone=0
+    for i,R in pots[pot].items():
+        notalone+=sum(1 for c in R if c[8]=='-')
+        idx=[k for k,c in enumerate(R) if c[9]=='undefined']
+        if not idx: continue
+        pc+=1; n+=len(idx); deep=max(deep,idx[-1]+1); lead+=idx==list(range(len(idx)))
+        for k in idx:
+            c=R[k]; ticks.append(int(c[0])-pot); dash+=c[8]=='-'; C7[c[6]]+=1; C11[c[10]]+=1
+            w=v3(c[3]); d=v3(c[4]); same+=(w is not None and d is not None and math.dist(w,d)<0.01)
+    if not n: continue
+    T=[T[0]+n,T[1]+pc,T[2]+lead,T[3]+dash,T[4]+same,max(T[5],deep)]
+    print('  pot at %d (%d pieces): rows with "undefined" %d, of %d pieces; the deepest is row %d of its piece; pieces with them as their first rows on end %d; ticks after the pot\'s tick %d to %d; with column 9 "-" %d (rows of the pot with column 9 "-": %d); drawn within 0.01 mm of the thing %d; column 7 {%s}; column 11 {%s}'%(pot,len(pots[pot]),n,pc,deep,lead,min(ticks),max(ticks),dash,notalone,same,', '.join('%s: %d'%kv for kv in C7.most_common()),', '.join('%s: %d'%kv for kv in C11.most_common())))
+print('  summed: rows %d; pieces %d; pieces with them as their first rows on end %d; with column 9 "-" %d; drawn within 0.01 mm of the thing %d; the deepest row %d'%tuple(T))

@@ -1,0 +1,37 @@
+MY OWN DEFAULT, ENTRY 36 (set down here; B7901 4 c):
+WHICH ROWS OF THE TOP'S PRINT HOLD "undefined" IN
+COLUMN 10 (cfb33b07 left this untold). The table's
+second builder. Written 3:10:24 PM MT, Monday December
+14. By sum on one print in hand (the top's tenth); no
+start; no removal; nothing typed in any file of
+record.
+ONE CORRECTION LINE (B7611 4), said first: cfb33b07's
+ paper says in its item d "my probe wrote the field as
+ the game gave it". I did not read my probe's lines
+ for that field before writing it; it is NOT KNOWN
+ here and is to be read as struck.
+A TOOL, /tmp/b7841am.py (pushed beside this as b7841am.
+ py.txt), parsed, not yet run. THE RULE: by pot, the
+ rows whose column 10 is "undefined": how many, of
+ how many pieces; the deepest such row among its
+ piece's own rows; the pieces that have them as their
+ first rows on end; the ticks they span after the
+ pot's tick; how many have column 9 "-"; how many
+ have the piece drawn within 0.01 mm of its thing;
+ columns 7 and 11 on them. Run as: python3 /tmp/b7841
+ am.py > /home/user/prints/b7841am.raw.txt; one run;
+ on the screen at most 10 lines, each cut at 420.
+ FORECAST
+ M1 every such row is among the first 4 rows of its
+    piece, and every piece that has any has them as
+    its first rows on end.
+ M2 in the pot at 15,661 all 136 have column 9 "-",
+    and the pot has 136 rows with column 9 "-".
+ M3 on every such row the piece is drawn within 0.01
+    mm of its thing.
+ M4 every piece of the seven pots has such a row: 125
+    pieces (34, 14, 17, 15, 11, 22, 12).
+ M5 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN.
