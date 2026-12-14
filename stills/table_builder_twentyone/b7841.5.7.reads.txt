@@ -56,3 +56,22 @@ ROUND 3, NAMED BEFORE IT IS MADE
  s1 as above: on none of those five lines is 416 a
     count of pairs of pot pieces.
  s2 as above, of b7841j.py.
+
+ROUND 3 MADE 1:49:19 PM MT. Written 1:49:31 PM MT. Nothing fell.
+ s1 STOOD: on all five lines the 416 is a line number of
+    things.ts ("l.416 to 418", "l.307 to 416"). No paper
+    of mine before 3b9e85e3 holds 416 as a count of
+    pairs.
+ s2 not yet told: b7841j.py line 114 prints "first drawn
+    at its end with one already at its end under 6 mm
+    from it, pairs" from a set SAME (line 113 the set
+    LAND, line 112 the set WW); how SAME is filled is
+    not in those lines.
+
+ROUND 4, NAMED BEFORE IT IS MADE (my own tool)
+ r7 grep -n -E 'SAME|LAND' /tmp/b7841j.py, cut -c1-230,
+    head -12; and the 6 lines before the first line
+    that adds to SAME, cut -c1-230
+ FORECAST
+ s2 as above; and s3: the sets keep (pot, a, b), so the
+    names can be printed by a tool of a few lines.
