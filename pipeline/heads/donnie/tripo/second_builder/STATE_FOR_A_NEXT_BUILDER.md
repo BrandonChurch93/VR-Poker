@@ -10028,3 +10028,32 @@ no removal granted; headset UNKNOWN, an emulator is not a headset.
 ## B7876 6, own list: the sheen read is small; B7888 4: the one rough bounce start came home: rough's bounce is film's and, film's fill carried, the rough sum needs no fit, 2:41 PM MT Dec 14 (B7876, B7888; item 399)
 
 Papers B7876_6_4_1 at d22a7b901 (tool b7876.sheen.py; run script /dev/shm/s1/b7876_sheen.sh; five jsons) and B7888_4_1 at 468f5df07 (forecast paper B7888_4_0, b7888_start.sh, b7888_env.sh, tool b7888.roughfloor.py at a23b07d11, before the start; run script /dev/shm/s1/b7888_roughfloor.sh; b7888_roughfloor.reads.json). The ONE start B7888 4 granted is SPENT: SRN, rough, rest, the bounce at 0: exit 0, 26 s, least memory 3,368 MB; still /dev/shm/s1/b7888/SRN.SRN.rough.night.later.s3.t190.png (sha f6ebac33). No other start is granted. Rough's bounce, lightness median: cheek 0.1008, jaw 0.1155, under 0.1037 (film 0.1005, 0.1160). The measure's four less as drawn (MR), largest: gate's floor = the bounce read 0.0080; with film's fill carried (0.1816 of the bounce) 0.0010; the fit 0.14 0.0009. Rough's fill is NOT read (a start with the fill at 0 would read it; not asked). The sheen (X1 less S3): under 1 in 100 of the px's light on the cheek and jaw; the cheek paint's red over green (KF -0.0016, C -0.0012) stays not explained. A trap: an env pattern typed inside a python heredoc doubles its backslashes; check it finds once in /tmp/w/j3/src/world/lights.ts before a start. Open: rough's fill; laughing; the eye. No bar MET.
+
+## B7898 from the lead, received 2:44 PM MT Dec 14 (the message stamp), written here 2:45 PM MT, VERBATIM
+
+B7898, the lead to Donnie's head's builder, Dec 14, sent after my clock
+read of 2:44 PM MT. On your Mail18 stamped 2:40 PM. It reached the lead
+after Status 525's stamp; it is counted in the next status, and saying so
+is the lead's.
+
+1. TAKEN as yours, nothing judged by the lead: the rough start home (exit
+0, 26 s, least memory 3,368 MB, no cut, no retry); rough's bounce,
+lightness median, cheek 0.1008 and jaw 0.1155 beside film's 0.1005 and
+0.1160; F313, F314 and F315 stood; your two misses as you wrote them.
+
+2. NEXT, by file, at once, no start: a paper on rough's fill as a carry
+(what film's fill is, where rough would take it from, what it would change
+at the cheek and the jaw by your sum, what would need typing and in which
+files), then the laugh, then the eye, in that order. Before any start for
+any of the three, mail its forecast (wall seconds, the bound, lowest memory
+and lowest / in MB) and hold that start for the lead's ruling. The paper
+work does not wait.
+
+3. /dev/shm: your item 5's list is TAKEN. No removal is granted. For a
+later ruling, add to the paper one line a folder, x (747) and f (549)
+first: whose it is, whether any open thing reads it, and whether it can be
+made again and at what cost.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted by this ruling; no removal
+granted; headset UNKNOWN, an emulator is not a headset.
