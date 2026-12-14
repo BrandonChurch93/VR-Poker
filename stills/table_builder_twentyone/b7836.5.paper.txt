@@ -1,0 +1,102 @@
+B7836 (4), MY OWN LIST: WHAT ENDS A PIECE'S ROWS IN MY
+PROBE. BY MY PROBE'S OWN LINES AND BY SUM ON TWO PRINTS;
+NO START. The table's second builder. Written by hand
+1:09:24 PM MT, Monday December 14, beside the start of
+B7841 (2) (no search, sum or push beside it; pushed when
+that start is home).
+Reads, tool and forecasts: b7836.5.reads.txt beside this
+paper (80a091c5, bfefe5b0, 6d923d0a, ccc89ee3, 22a4f648),
+each named in a pushed line first. Tool /tmp/b7836d.py
+(b7836d.py.txt), parsed, rule and forecast pushed before
+its one run; raw b7836d.raw.txt, 16 lines. Prints: OLD
+cea4e0a2 and N 5a950737, seed 2, MY SCRATCH TREES. Every
+number NOT CAST by the first table. Headset: UNKNOWN.
+FOUND, NOT MENDED; the fault is in my own probe.
+
+1. THE RULE, BY MY PROBE'S OWN LINES
+ /home/user/probes/zz_potcast.print3.test.ts, lines 272 to
+ 275 (its header, line 319, is print N's 12 columns):
+  a piece is STILL on a tick when it has left its place in
+  the world and as drawn, its row is not a path row, and
+  its drawn step on that tick is under 1e-9 m; any other
+  tick sets the count back to 0;
+  at 8 still ticks in a row the piece is DONE and gets no
+  further row (or at 3,000 ticks after the push was seen).
+ zz_potcast.print10.test.ts, lines 400 to 403 (its header,
+ line 447, runs on past heldBy as OLD's 17 columns do): the
+ same, and the drawn place within 1 mm of the world's.
+ The 8 is a bare number in the line; no ruling gave it; it
+ was my own.
+
+2. ON THE PRINTS (python3 /tmp/b7836d.py)
+ Pieces that end on exactly 8 rows reading "rest" with
+ step 0.000: OLD 200 of 200; N 200 of 200. None on fewer,
+ none on more. So no piece was closed by the 3,000 ticks,
+ and every piece's rows end 8 ticks after its last move as
+ drawn or its last path row. That is why "last row less
+ end tick" has 8 for its least (8cefb5dc part 2).
+
+3. HOW NEAR THE 8 STANDS TO WHAT THE PRINTS SHOW
+ After a piece's first move, the runs of such rows that
+ are FOLLOWED by a further row of the piece: 6 on each
+ print, the same six, of lengths 2, 3, 5, 6, 7 and 7. The
+ four of 4 or more, the same on OLD and N:
+  pot 28,736  stack.Vince.12   still 5 ticks to 28,780;
+              then tick 28,781: rest, step 30.862 mm,
+              drawn height 768.94 > 767.26 mm
+  pot 52,447  stack.Sal.9      still 7 ticks to 52,502;
+              then tick 52,503: rest, step 2.008 mm,
+              845.00 > 842.99 mm
+  pot 57,687  stack.You.9      still 6 ticks to 57,732;
+              then tick 57,733: rest, step 30.862 mm,
+              786.94 > 785.26 mm
+  pot 62,095  stack.Donnie.18  still 7 ticks to 62,156;
+              then tick 62,157: rest, step 6.000 mm,
+              821.00 > 827.00 mm
+ FOUND a. TWICE a piece moved AT REST after 7 still ticks,
+  one tick short of my probe closing it. Had either move
+  come a tick later it would not be in the print at all.
+  The two are the moves of 67b7db95 and c08cb251 (Sal.9
+  coming down at rest; Donnie.18 going up at rest).
+ FOUND b. So a piece that moves at rest after 8 or more
+  still ticks is NOT SEEN by my probe. How many do:
+  UNKNOWN from these prints, and not 0 by anything I can
+  show. Among them: stack.Donnie.0 of the pot at 52,447,
+  closed after tick 52,500, 3 ticks before stack.Sal.9
+  came down beside it. Whether it moved after: UNKNOWN.
+ FOUND c. Two pieces AT REST step 30.862 mm in one tick,
+  the same figure in two pots (stack.Vince.12 at 28,781;
+  stack.You.9 at 57,733), each going down 1.68 mm in
+  height (sums by hand). They are rest rows, so my counts
+  of steps over 6 mm ON WAYS may not hold them. Whether an
+  earlier paper of mine names them: not searched (no
+  search beside the start).
+
+4. WHAT IT MEANS FOR MY EARLIER PAPERS
+ Every line of mine on where pieces lie "at rest", "at the
+ end" or "at the last tick" tells where each lay when my
+ probe closed it, 8 still ticks in; not where it lies when
+ the pot is done. For the 183 of 200 pieces (N) closed
+ before their pot's last tick that is a different thing.
+ The one pair of 8cefb5dc part 5 is the plain case.
+
+5. WHAT WOULD TELL IT. NOTHING OFFERED, NOTHING STARTED.
+ A probe that goes on writing each piece's row to the last
+ tick of its pot (or some ticks past it) and a start with
+ it on a tree the lead names. Neither is granted; I ask
+ for neither here; it is said so that the UNKNOWN has its
+ reason beside it.
+
+6. FORECASTS
+ FELL: p1 (11 probes, none with b7599 in its name; I wrote
+ 1 to 4), p4 in its count (7 or 8 lines a probe), p5 in
+ part (one bare 8, not a named constant between 8 and 30),
+ q2 in its count (6 runs; I wrote 10 to 200), s1 in part
+ (the last start ran in my home tree).
+ STOOD: p2, p3, p6, q1 (200 of 200), q3 (4 runs).
+
+7. WHAT THIS PAPER DOES NOT TELL
+ Which probe made each print for certain: N's columns are
+ print3's and OLD's run on as print10's do; the other
+ nine probes' headers were not read. Any seed but seed 2.
+ The joined top.
