@@ -1,0 +1,15 @@
+FORECAST.B7923.204 (men_builder, 3:41 PM MT, Dec 14). A WIDENING of FORECAST.B7923.203 for NEXT 1, pushed before any of these reads. No start, no checkout, nothing written but my own paper.
+MISS FIRST: .203 named eight reads; parts (d), (e), (g), (i) of NEXT 1 need more lines than it named. These are named here before they are read. Read by file, in place by git show on 6e1b7052.
+STOOD/FELL of .203 so far: CJ1 STOOD (config/showcase.json l.640 tickHz 60, l.642 puppetStepHz 15; k = 4; the 30 = 120 ticks). CJ2 STOOD IN PART (the print gives since, touch, let go, and in its STEP lines a "from tick"; it prints no push tick by name and no end). CJ3 first half STOOD (tests/men.padsin.helpers.ts l.23 MEN = Vince, Donnie); second half open. CJ4 open until read (17). CJ5 open until read (9).
+READS on 6e1b7052:
+(9) src/scenes/table/handsteps.ts lines 412 to 458 (cap 50).
+(10) src/scenes/table/index.ts lines 140 to 175 and 376 to 384 (cap 50).
+(11) src/scenes/table/money.ts: lines holding spot or pile (cap 40), and the 25 lines from "const toPot" (cap 25).
+(12) kit/notes/table-payhold.b6759.forecast.md: lines holding " s", "seconds" or " ms" beside a digit (cap 20).
+(13) tests/men.padsin.helpers.ts lines 426 to 442 (cap 17) and lines holding "at: `" (cap 6).
+(14) lines holding top up, top-up, top_up or topUp in src/game/game.ts, events.ts, numbers.ts, referee.ts, src/scenes/table/index.ts, onmove.ts (cap 30).
+(15) vite.config.ts lines 290 to 335 (cap 46).
+(16) src/core/world.ts: the ManState interface's lines holding from or before (cap 10).
+(17) tests/men.heldpush.test.ts lines 240 to 255 and the line of BAR_MM (cap 18); tests/table.payhold.test.ts lines 93 to 100 and 142 to 153 (cap 20).
+OWN PRINTS (no forecast owed, said here): the HELD lines of my kept probes under /dev/shm/men_builder-b6106 (Dec 12 runs on earlier scratch hashes, not the cut) were read by grep at 3:36 to 3:40 PM; they print a "stamped" tick for each of the six.
+FORECASTS: CJ6 a hold ended by the 30 has its stacks' action written later by stampMen when a paying action of his begins, and by no line on its own tick (6 in 10). CJ7 money.ts has no line that seats a stack above a taken one down (5 in 10). CJ8 the kit note holds a seconds line for tests/table.payhold.test.ts (5 in 10). CJ9 nothing in src/game bars Sal from a top up by name (6 in 10).
