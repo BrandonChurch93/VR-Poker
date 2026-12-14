@@ -1,0 +1,68 @@
+MY OWN DEFAULT, ENTRY 43: IN THE SIX POTS MY SCRATCH
+OLD'S DRAWN PIECE LEAVES ON THE LATER OF THE POT'S ONE
+TICK AND ITS OWN THING'S TICK, EVERY PIECE; THE TOP'S
+ON THE POT'S ONE TICK, EVERY PIECE. The table's second
+builder. Written 3:20:53 PM MT, Monday December 14. By
+sum on two prints in hand; no start; no removal;
+nothing typed in any file of record. One seed (2).
+The rule, the tool and the forecasts were pushed
+first (32215f63: b7841.5.43.reads.txt and b7841ar.py.
+txt). BESIDE EVERY NUMBER: my probe gives a piece no
+further row after 8 still counts; cast by my probes'
+prints; NOT CAST by the first table. Headset: UNKNOWN.
+OLD is my scratch tree; nothing is offered.
+
+MEASURED: python3 /tmp/b7841ar.py > /home/user/prints/
+ b7841ar.raw.txt, run once 3:20:34 PM MT, exit 0, 42
+ lines, sha256 ee2d02e4b7aad2397ce738c901621e38ceebf2
+ 5fa1acf96d6f2be6a178dde58a (the raw is not pushed).
+
+ K is the pot's least tick on which a drawn piece
+ leaves, after the pot's tick; it is the same on the
+ two prints: 5, 4, 3, 4, 2, 2.
+  pot     pieces  thing on   DRAWN ON K   DRAWN ON THE   DRAWN ON THE
+                  2+3 x nth  TOP | OLD    LATER OF K     THING'S TICK
+                                          AND THE THING  TOP | OLD
+                                          TOP | OLD
+  15,661    34      34       34 |  2       2 | 34         1 | 33
+  22,653    14      14       14 |  1       1 | 14         0 | 13
+  39,446    17      17       17 |  1       1 | 17         0 | 16
+  48,545    15      15       15 |  1       1 | 15         0 | 14
+  52,447    11      11       11 |  1       1 | 11         1 | 11
+  62,095    12      12       12 |  1       1 | 12         1 | 12
+ Every piece has a whole nth in its first row on both
+ prints.
+ THE POT AT 22,653, piece by piece (nth: thing; drawn
+ on the top | on OLD): 0: 2; 4 | 4. 1: 5; 4 | 5. 2:
+ 8; 4 | 8. 3: 11; 4 | 11. 4: 14; 4 | 14. And so on by
+ 3 to 13: 41; 4 | 41.
+
+WHAT STANDS FROM THIS
+ a. The things leave 3 ticks apart by nth, from tick
+    2, in all six pots on both trees (103 pieces of
+    103: python3 -c "print(34+14+17+15+11+12)" gave
+    103).
+ b. On OLD every one of the 103 is drawn leaving on
+    the later of K and its own thing's tick: no piece
+    is drawn leaving before its thing; one piece in
+    each of four pots (nth 0, whose thing leaves on
+    tick 2) is drawn leaving after it, by 3, 2, 1 and
+    2 ticks (K less 2).
+ c. On the top every one of the 103 is drawn leaving
+    on K: in the pot at 22,653 the last piece is
+    drawn leaving 37 ticks before its thing does (41
+    less 4), and in the pot at 15,661 96 ticks before
+    (101 less 5).
+ d. This is the shape of OLD's one change that moves
+    a tick (4c26a9c9, number 2: the later of known
+    and move.first + nth x 3 + 1), in all six pots,
+    the five marked "[hand]" with the one marked
+    "[alone]". By sum on the prints; which giver the
+    five go by is still NOT READ.
+
+FORECASTS: none fell (q1, q2, q3, q4 stood).
+
+WHAT THIS PAPER DOES NOT TELL
+ Whether the top's one tick is meant. What is seen
+ from a seat. More than one seed. Any bar. FOUND, NOT
+ MENDED; nothing chosen, offered or laid.
