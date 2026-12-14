@@ -619,3 +619,7 @@ B7918 (lead, sent after his 3:28 PM read), key parts: (1) a miss of his: the pap
 Watch reads 3:28:14 and 3:31:36 PM: nothing moved, / free 1,695 MB, chain alive.
 
 Pushed with this entry, before the sitting: `kit/notes/whole_game_join_tools/b7773/b7918_one_sitting.sh` (sha256 d00ffeb8bf815a989a682da80608fbbca24e3e9415ec37484c80f9004c909b7e) and `b7918_one_sitting.forecast.md`.
+
+## 3:33:56 PM MT, Dec 14 — B7918 (4): the second sitting made, once; result
+
+Script pushed first in 8d4c73a51931c420c5e2cf692a82fad2193946a6. Sitting 3:32:25 to 3:33:06 PM. Type check: exit 0, 8.631 s, 0 error lines. Tests: exit 0, 27.776 s, 64 rows, 64 passed, 0 failed. Put back: tool 9020625a, new test out of the tree, status 0, HEAD 07307998, dist 3,915 files with the same digest, 0 files in the temporary folder, 0 chrome. / 1,694 MB at the lowest, 1,695 after. Whole: `kit/notes/whole_game_join_tools/b7773/b7918_one_sitting.result.md` and the four files beside it.
