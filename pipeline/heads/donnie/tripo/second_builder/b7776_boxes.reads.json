@@ -1,0 +1,1303 @@
+{
+ "what": "B7776 4: a clean box and a blotch box named by rest position, his measure on my eight cells and on my two copies; a sum, no start",
+ "the boxes by rest position": {
+  "BLOTCH box: rest x from, to; rest y from, to (on the skin the fit sees)": [
+   0.05,
+   0.09,
+   -0.056,
+   -0.038
+  ],
+  "CLEAN box: the same": [
+   0.03,
+   0.07,
+   -0.118,
+   -0.1
+  ],
+  "the clean box's search: candidates, of them with no px against the rule, the pick's (px against the rule, paint over K), the next four": [
+   270,
+   44,
+   [
+    0,
+    0.8721
+   ],
+   [
+    [
+     [
+      0.034,
+      0.074,
+      -0.118,
+      -0.1
+     ],
+     0,
+     0.8721
+    ],
+    [
+     [
+      0.038,
+      0.078,
+      -0.118,
+      -0.1
+     ],
+     0,
+     0.8683
+    ],
+    [
+     [
+      0.03,
+      0.07,
+      -0.122,
+      -0.104
+     ],
+     0,
+     0.8645
+    ],
+    [
+     [
+      0.01,
+      0.05,
+      -0.13,
+      -0.112
+     ],
+     0,
+     0.847
+    ]
+   ]
+  ],
+  "rest z under the blotch box, the clean box (medians)": [
+   -0.0014,
+   0.0073
+  ],
+  "the paint under each, by the nearest place on each tier's mesh": {
+   "film": {
+    "blotch": {
+     "px": 356,
+     "miss to the mesh, median": 0.0003,
+     "red over green over K, median: as it stood, with the repaint": [
+      1.346,
+      1.006
+     ],
+     "share of the px at 1.10 K or over as it stood": 1.0,
+     "share of the px on a texel the repaint moved": 1.0
+    },
+    "clean": {
+     "px": 344,
+     "miss to the mesh, median": 0.00022,
+     "red over green over K, median: as it stood, with the repaint": [
+      0.872,
+      0.872
+     ],
+     "share of the px at 1.10 K or over as it stood": 0.0,
+     "share of the px on a texel the repaint moved": 0.0
+    }
+   },
+   "rough": {
+    "blotch": {
+     "px": 356,
+     "miss to the mesh, median": 0.00052,
+     "red over green over K, median: as it stood, with the repaint": [
+      1.277,
+      1.001
+     ],
+     "share of the px at 1.10 K or over as it stood": 1.0,
+     "share of the px on a texel the repaint moved": 1.0
+    },
+    "clean": {
+     "px": 344,
+     "miss to the mesh, median": 0.0005,
+     "red over green over K, median: as it stood, with the repaint": [
+      0.829,
+      0.829
+     ],
+     "share of the px at 1.10 K or over as it stood": 0.0,
+     "share of the px on a texel the repaint moved": 0.0
+    }
+   }
+  }
+ },
+ "cells": {
+  "filmRest": {
+   "the map": "the fit itself (still A)",
+   "by the flow": {
+    "MAP CHECK on the cheek: px the map calls repainted, share of them marked (q under 0.97); px marked, share of them the map calls repainted": [
+     1808,
+     0.874,
+     1692,
+     0.934
+    ],
+    "BLOTCH box": {
+     "px": 356,
+     "cols, rows (least, most)": [
+      [
+       963,
+       996
+      ],
+      [
+       541,
+       552
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       964,
+       995
+      ],
+      [
+       541,
+       552
+      ]
+     ]
+    },
+    "CLEAN box": {
+     "px": 344,
+     "cols, rows (least, most)": [
+      [
+       948,
+       980
+      ],
+      [
+       580,
+       592
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       949,
+       979
+      ],
+      [
+       581,
+       592
+      ]
+     ]
+    },
+    "share of the px repainted skin BY THE MARK: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "share of the px on a repainted texel by the map: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "q's median: blotch box, clean box": [
+     0.7649,
+     1.0
+    ],
+    "as it stood": {
+     "blotch box, clean box drawn means": [
+      [
+       213.4,
+       114.4,
+       86.8
+      ],
+      [
+       220.9,
+       151.0,
+       115.2
+      ]
+     ],
+     "clipped px in each": [
+      0,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      3.8383,
+      2.3328
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.275,
+      1.6453
+     ]
+    },
+    "with the repaint": {
+     "blotch box, clean box drawn means": [
+      [
+       201.8,
+       121.2,
+       93.2
+      ],
+      [
+       220.9,
+       151.0,
+       115.2
+      ]
+     ],
+     "clipped px in each": [
+      0,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      3.0121,
+      2.3328
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.1379,
+      1.2912
+     ]
+    }
+   },
+   "stills": [
+    "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
+    "/dev/shm/s1/b7764/KF.KF.film.night.later.s3.t190.png"
+   ]
+  },
+  "filmLaugh": {
+   "the map": {
+    "marks moving as one, their miss": [
+     49,
+     0.92
+    ],
+    "the flow past the ride on the head's px: median, nine tenths, most (px)": [
+     3.815,
+     12.9122,
+     19.4147
+    ]
+   },
+   "by the flow": {
+    "MAP CHECK on the cheek: px the map calls repainted, share of them marked (q under 0.97); px marked, share of them the map calls repainted": [
+     1588,
+     0.89,
+     1644,
+     0.859
+    ],
+    "BLOTCH box": {
+     "px": 274,
+     "cols, rows (least, most)": [
+      [
+       994,
+       1017
+      ],
+      [
+       524,
+       539
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       995,
+       1016
+      ],
+      [
+       524,
+       538
+      ]
+     ]
+    },
+    "CLEAN box": {
+     "px": 467,
+     "cols, rows (least, most)": [
+      [
+       977,
+       998
+      ],
+      [
+       566,
+       595
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       978,
+       997
+      ],
+      [
+       567,
+       593
+      ]
+     ]
+    },
+    "share of the px repainted skin BY THE MARK: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "share of the px on a repainted texel by the map: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "q's median: blotch box, clean box": [
+     0.7853,
+     1.0
+    ],
+    "as it stood": {
+     "blotch box, clean box drawn means": [
+      [
+       219.3,
+       121.2,
+       92.7
+      ],
+      [
+       215.0,
+       142.9,
+       109.9
+      ]
+     ],
+     "clipped px in each": [
+      0,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      3.6024,
+      2.4355
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.2028,
+      1.4791
+     ]
+    },
+    "with the repaint": {
+     "blotch box, clean box drawn means": [
+      [
+       208.0,
+       128.0,
+       99.4
+      ],
+      [
+       215.0,
+       142.9,
+       109.9
+      ]
+     ],
+     "clipped px in each": [
+      0,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      2.866,
+      2.4355
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.0805,
+      1.1768
+     ]
+    }
+   },
+   "by the ride alone": {
+    "MAP CHECK on the cheek: px the map calls repainted, share of them marked (q under 0.97); px marked, share of them the map calls repainted": [
+     1734,
+     0.581,
+     1506,
+     0.669
+    ],
+    "BLOTCH box": {
+     "px": 340,
+     "cols, rows (least, most)": [
+      [
+       985,
+       1017
+      ],
+      [
+       534,
+       548
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       986,
+       1016
+      ],
+      [
+       535,
+       547
+      ]
+     ]
+    },
+    "CLEAN box": {
+     "px": 333,
+     "cols, rows (least, most)": [
+      [
+       967,
+       998
+      ],
+      [
+       571,
+       585
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       968,
+       997
+      ],
+      [
+       572,
+       584
+      ]
+     ]
+    },
+    "share of the px repainted skin BY THE MARK: blotch box, clean box": [
+     0.756,
+     0.0
+    ],
+    "share of the px on a repainted texel by the map: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "q's median: blotch box, clean box": [
+     0.8771,
+     1.0
+    ],
+    "as it stood": {
+     "blotch box, clean box drawn means": [
+      [
+       218.1,
+       132.1,
+       102.2
+      ],
+      [
+       207.0,
+       130.0,
+       100.8
+      ]
+     ],
+     "clipped px in each": [
+      28,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      2.847,
+      2.7122
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.0366,
+      1.0497
+     ]
+    },
+    "with the repaint": {
+     "blotch box, clean box drawn means": [
+      [
+       212.4,
+       135.3,
+       105.3
+      ],
+      [
+       207.0,
+       130.0,
+       100.8
+      ]
+     ],
+     "clipped px in each": [
+      28,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      2.5785,
+      2.7122
+     ],
+     "HIS MEASURE: drawn, linear": [
+      0.9859,
+      0.9507
+     ]
+    }
+   },
+   "stills": [
+    "/dev/shm/s1/b7709/SL.SL.film.night.later.s3.t3671.png",
+    "/dev/shm/s1/b7764/KL.KL.film.night.later.s3.t3671.png"
+   ]
+  },
+  "roughLaugh": {
+   "the map": {
+    "marks moving as one, their miss": [
+     12,
+     0.95
+    ],
+    "the flow past the ride on the head's px: median, nine tenths, most (px)": [
+     4.5646,
+     12.9082,
+     18.1864
+    ]
+   },
+   "by the flow": {
+    "MAP CHECK on the cheek: px the map calls repainted, share of them marked (q under 0.97); px marked, share of them the map calls repainted": [
+     1574,
+     0.729,
+     1210,
+     0.948
+    ],
+    "BLOTCH box": {
+     "px": 256,
+     "cols, rows (least, most)": [
+      [
+       993,
+       1016
+      ],
+      [
+       523,
+       538
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       994,
+       1015
+      ],
+      [
+       524,
+       537
+      ]
+     ]
+    },
+    "CLEAN box": {
+     "px": 474,
+     "cols, rows (least, most)": [
+      [
+       978,
+       1000
+      ],
+      [
+       565,
+       593
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       979,
+       998
+      ],
+      [
+       566,
+       591
+      ]
+     ]
+    },
+    "share of the px repainted skin BY THE MARK: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "share of the px on a repainted texel by the map: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "q's median: blotch box, clean box": [
+     0.8186,
+     1.0
+    ],
+    "as it stood": {
+     "blotch box, clean box drawn means": [
+      [
+       219.5,
+       121.6,
+       93.0
+      ],
+      [
+       216.1,
+       142.1,
+       109.3
+      ]
+     ],
+     "clipped px in each": [
+      0,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      3.5841,
+      2.507
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.1873,
+      1.4296
+     ]
+    },
+    "with the repaint": {
+     "blotch box, clean box drawn means": [
+      [
+       210.4,
+       127.1,
+       98.3
+      ],
+      [
+       216.1,
+       142.1,
+       109.3
+      ]
+     ],
+     "clipped px in each": [
+      0,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      2.9784,
+      2.507
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.0882,
+      1.188
+     ]
+    }
+   },
+   "by the ride alone": {
+    "MAP CHECK on the cheek: px the map calls repainted, share of them marked (q under 0.97); px marked, share of them the map calls repainted": [
+     1690,
+     0.41,
+     1088,
+     0.637
+    ],
+    "BLOTCH box": {
+     "px": 331,
+     "cols, rows (least, most)": [
+      [
+       985,
+       1017
+      ],
+      [
+       535,
+       548
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       986,
+       1016
+      ],
+      [
+       535,
+       547
+      ]
+     ]
+    },
+    "CLEAN box": {
+     "px": 323,
+     "cols, rows (least, most)": [
+      [
+       968,
+       998
+      ],
+      [
+       571,
+       585
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       969,
+       997
+      ],
+      [
+       572,
+       584
+      ]
+     ]
+    },
+    "share of the px repainted skin BY THE MARK: blotch box, clean box": [
+     0.577,
+     0.0
+    ],
+    "share of the px on a repainted texel by the map: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "q's median: blotch box, clean box": [
+     0.9403,
+     1.0
+    ],
+    "as it stood": {
+     "blotch box, clean box drawn means": [
+      [
+       219.8,
+       135.1,
+       105.2
+      ],
+      [
+       211.7,
+       134.1,
+       104.0
+      ]
+     ],
+     "clipped px in each": [
+      35,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      2.7522,
+      2.6999
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.0306,
+      1.0194
+     ]
+    },
+    "with the repaint": {
+     "blotch box, clean box drawn means": [
+      [
+       216.5,
+       137.1,
+       107.0
+      ],
+      [
+       211.7,
+       134.1,
+       104.0
+      ]
+     ],
+     "clipped px in each": [
+      35,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      2.5985,
+      2.6999
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.0006,
+      0.9625
+     ]
+    }
+   },
+   "stills": [
+    "/dev/shm/s1/b7709/SRL.SRL.rough.night.later.s3.t3671.png",
+    "/dev/shm/s1/b7764/KRL.KRL.rough.night.later.s3.t3671.png"
+   ]
+  },
+  "roughRest": {
+   "the map": {
+    "marks moving as one, their miss": [
+     52,
+     0.55
+    ],
+    "the flow past the ride on the head's px: median, nine tenths, most (px)": [
+     0.2905,
+     0.8114,
+     6.9601
+    ]
+   },
+   "by the flow": {
+    "MAP CHECK on the cheek: px the map calls repainted, share of them marked (q under 0.97); px marked, share of them the map calls repainted": [
+     1812,
+     0.689,
+     1269,
+     0.984
+    ],
+    "BLOTCH box": {
+     "px": 347,
+     "cols, rows (least, most)": [
+      [
+       963,
+       995
+      ],
+      [
+       541,
+       552
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       964,
+       994
+      ],
+      [
+       541,
+       552
+      ]
+     ]
+    },
+    "CLEAN box": {
+     "px": 344,
+     "cols, rows (least, most)": [
+      [
+       948,
+       980
+      ],
+      [
+       580,
+       592
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       949,
+       979
+      ],
+      [
+       581,
+       592
+      ]
+     ]
+    },
+    "share of the px repainted skin BY THE MARK: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "share of the px on a repainted texel by the map: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "q's median: blotch box, clean box": [
+     0.8051,
+     1.0
+    ],
+    "as it stood": {
+     "blotch box, clean box drawn means": [
+      [
+       213.6,
+       114.5,
+       86.9
+      ],
+      [
+       220.9,
+       151.0,
+       115.2
+      ]
+     ],
+     "clipped px in each": [
+      0,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      3.8406,
+      2.3323
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.2754,
+      1.6467
+     ]
+    },
+    "with the repaint": {
+     "blotch box, clean box drawn means": [
+      [
+       204.2,
+       120.2,
+       92.0
+      ],
+      [
+       220.9,
+       151.0,
+       115.2
+      ]
+     ],
+     "clipped px in each": [
+      0,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      3.1477,
+      2.3323
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.1615,
+      1.3496
+     ]
+    }
+   },
+   "by the ride alone": {
+    "MAP CHECK on the cheek: px the map calls repainted, share of them marked (q under 0.97); px marked, share of them the map calls repainted": [
+     1808,
+     0.688,
+     1264,
+     0.984
+    ],
+    "BLOTCH box": {
+     "px": 356,
+     "cols, rows (least, most)": [
+      [
+       963,
+       996
+      ],
+      [
+       541,
+       552
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       964,
+       995
+      ],
+      [
+       541,
+       552
+      ]
+     ]
+    },
+    "CLEAN box": {
+     "px": 344,
+     "cols, rows (least, most)": [
+      [
+       948,
+       980
+      ],
+      [
+       580,
+       592
+      ]
+     ],
+     "cols, rows (2 to 98 in 100)": [
+      [
+       949,
+       979
+      ],
+      [
+       581,
+       592
+      ]
+     ]
+    },
+    "share of the px repainted skin BY THE MARK: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "share of the px on a repainted texel by the map: blotch box, clean box": [
+     1.0,
+     0.0
+    ],
+    "q's median: blotch box, clean box": [
+     0.8051,
+     1.0
+    ],
+    "as it stood": {
+     "blotch box, clean box drawn means": [
+      [
+       213.0,
+       113.9,
+       86.4
+      ],
+      [
+       220.9,
+       151.0,
+       115.2
+      ]
+     ],
+     "clipped px in each": [
+      0,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      3.8557,
+      2.3323
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.2782,
+      1.6532
+     ]
+    },
+    "with the repaint": {
+     "blotch box, clean box drawn means": [
+      [
+       203.6,
+       119.5,
+       91.5
+      ],
+      [
+       220.9,
+       151.0,
+       115.2
+      ]
+     ],
+     "clipped px in each": [
+      0,
+      0
+     ],
+     "red over green, linear: blotch box, clean box": [
+      3.1596,
+      2.3323
+     ],
+     "HIS MEASURE: drawn, linear": [
+      1.1641,
+      1.3547
+     ]
+    }
+   },
+   "stills": [
+    "/dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png",
+    "/dev/shm/s1/b7764/KR.KR.rough.night.later.s3.t190.png"
+   ]
+  }
+ },
+ "copies": {
+  "marks on A (eye row, mouth corner row, col mark 0, col mark 1)": [
+   512.0,
+   582.0,
+   956.0,
+   1042.0
+  ],
+  "the boxes on A (cols, rows, 2 to 98 in 100): blotch, clean": [
+   [
+    [
+     964,
+     995
+    ],
+    [
+     541,
+     552
+    ]
+   ],
+   [
+    [
+     949,
+     979
+    ],
+    [
+     581,
+     592
+    ]
+   ]
+  ],
+  "P3side": {
+   "the copy": "/home/user/workspace/VR-Poker/deliver/b7412/P3.copy.png",
+   "sha256, first 8": "c88eacf0",
+   "size": [
+    2400,
+    1792
+   ],
+   "marks on the copy, by my look": [
+    255.0,
+    340.0,
+    1115.0,
+    1213.0
+   ],
+   "BLOTCH box: cols, rows, px": [
+    [
+     1124,
+     1159
+    ],
+    [
+     290,
+     304
+    ],
+    540
+   ],
+   "CLEAN box: cols, rows, px": [
+    [
+     1107,
+     1141
+    ],
+    [
+     339,
+     352
+    ],
+    490
+   ],
+   "blotch box, clean box drawn means": [
+    [
+     217.8,
+     159.5,
+     136.7
+    ],
+    [
+     209.7,
+     161.7,
+     136.8
+    ]
+   ],
+   "clipped px in each": [
+    0,
+    0
+   ],
+   "red over green, linear: blotch box, clean box": [
+    2.0026,
+    1.7711
+   ],
+   "HIS MEASURE: drawn, linear": [
+    1.0525,
+    1.1307
+   ],
+   "px left out as dark: blotch box, clean box": [
+    0,
+    25
+   ],
+   "WITHOUT THE DARK PX": {
+    "blotch box, clean box drawn means": [
+     [
+      217.8,
+      159.5,
+      136.7
+     ],
+     [
+      215.5,
+      166.9,
+      141.4
+     ]
+    ],
+    "clipped px in each": [
+     0,
+     0
+    ],
+    "red over green, linear: blotch box, clean box": [
+     2.0026,
+     1.765
+    ],
+    "HIS MEASURE: drawn, linear": [
+     1.0577,
+     1.1346
+    ]
+   }
+  },
+  "F3rest": {
+   "the copy": "/home/user/workspace/VR-Poker/deliver/b7255/F3.copy.png",
+   "sha256, first 8": "0fdc9fa0",
+   "size": [
+    2400,
+    1792
+   ],
+   "marks on the copy, by my look": [
+    360.0,
+    518.0,
+    693.0,
+    778.0
+   ],
+   "BLOTCH box: cols, rows, px": [
+    [
+     701,
+     732
+    ],
+    [
+     425,
+     450
+    ],
+    832
+   ],
+   "CLEAN box: cols, rows, px": [
+    [
+     686,
+     716
+    ],
+    [
+     516,
+     541
+    ],
+    806
+   ],
+   "blotch box, clean box drawn means": [
+    [
+     184.4,
+     120.8,
+     109.2
+    ],
+    [
+     149.1,
+     105.7,
+     90.4
+    ]
+   ],
+   "clipped px in each": [
+    0,
+    0
+   ],
+   "red over green, linear: blotch box, clean box": [
+    2.5141,
+    2.0807
+   ],
+   "HIS MEASURE: drawn, linear": [
+    1.0828,
+    1.2083
+   ],
+   "px left out as dark: blotch box, clean box": [
+    0,
+    163
+   ],
+   "WITHOUT THE DARK PX": {
+    "blotch box, clean box drawn means": [
+     [
+      184.4,
+      120.8,
+      109.2
+     ],
+     [
+      164.9,
+      117.9,
+      100.5
+     ]
+    ],
+    "clipped px in each": [
+     0,
+     0
+    ],
+    "red over green, linear: blotch box, clean box": [
+     2.5141,
+     2.0706
+    ],
+    "HIS MEASURE: drawn, linear": [
+     1.0915,
+     1.2141
+    ]
+   }
+  },
+  "F3laugh": {
+   "the copy": "/home/user/workspace/VR-Poker/deliver/b7255/F3.copy.png",
+   "sha256, first 8": "0fdc9fa0",
+   "size": [
+    2400,
+    1792
+   ],
+   "marks on the copy, by my look": [
+    352.0,
+    506.0,
+    1900.0,
+    1978.0
+   ],
+   "BLOTCH box: cols, rows, px": [
+    [
+     1907,
+     1935
+    ],
+    [
+     416,
+     440
+    ],
+    725
+   ],
+   "CLEAN box: cols, rows, px": [
+    [
+     1894,
+     1921
+    ],
+    [
+     504,
+     528
+    ],
+    700
+   ],
+   "blotch box, clean box drawn means": [
+    [
+     186.5,
+     121.8,
+     109.5
+    ],
+    [
+     145.9,
+     99.9,
+     84.4
+    ]
+   ],
+   "clipped px in each": [
+    0,
+    0
+   ],
+   "red over green, linear: blotch box, clean box": [
+    2.518,
+    2.2079
+   ],
+   "HIS MEASURE: drawn, linear": [
+    1.0484,
+    1.1405
+   ],
+   "px left out as dark: blotch box, clean box": [
+    0,
+    185
+   ],
+   "WITHOUT THE DARK PX": {
+    "blotch box, clean box drawn means": [
+     [
+      186.5,
+      121.8,
+      109.5
+     ],
+     [
+      166.0,
+      115.3,
+      96.8
+     ]
+    ],
+    "clipped px in each": [
+     0,
+     0
+    ],
+    "red over green, linear: blotch box, clean box": [
+     2.518,
+     2.1797
+    ],
+    "HIS MEASURE: drawn, linear": [
+     1.0641,
+     1.1552
+    ]
+   }
+  }
+ }
+}
