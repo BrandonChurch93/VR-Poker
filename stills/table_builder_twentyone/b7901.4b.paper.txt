@@ -1,0 +1,66 @@
+ONE PAGE (B7901 4 b): WHAT THE JOINED TOP DRAWS OF A
+POT'S PIECES THAT MY SCRATCH TREE "OLD" DOES NOT. The
+table's second builder, 2:49:14 PM MT, Monday December
+14. For a reader who has not followed the entries.
+
+THE WORDS. A piece is a stack of chips a man pushes to
+the pot. The game moves each piece on a way of its own:
+"the thing's place". The table draws it elsewhere while
+it moves (it stands until the hand is at it, rides in
+the hand, then goes to its landing place): "the drawn
+place". A tick is one step of the game's clock; a pair-
+tick is one tick of one pair of pieces. Two pieces are
+"in one another" when their middles are under 63 mm
+apart flat and under 6 mm apart in height. TOP is the
+joined tree 07307998; OLD is my scratch tree cea4e0a2
+(three of the table's files changed; offered to none).
+
+WHAT BOTH DO. A moved piece is drawn at its end place
+before the thing is there on 113 of 200 pieces on TOP
+and on 116 on OLD. That alone is no difference.
+
+WHAT TOP DOES AND OLD DOES NOT (TOP | OLD)
+1. For longer. The drawn is at its end up to 108 | 23
+   ticks before the thing; summed over the pieces
+   4,380 | 1,507 ticks. The drawn also LEAVES before
+   the thing on 109 | 13 pieces.
+2. Two together, at one height. Two pieces of one pot,
+   both drawn at their end places and in one another:
+   16,203 | 39 pair-ticks; on 16,202 of TOP's the two
+   are drawn at ONE height, and on 16,190 a thing of
+   the two is still on its way. 11,153 of TOP's are in
+   one pot (tick 15,661), the one my probe marks
+   "[alone]".
+3. In all, drawn in one another 25,832 | 3,850 pair-
+   ticks, a pair for up to 122 | 68 ticks at a
+   stretch. By the thing's own place: 4,573 on both.
+
+THE LINES IT IS READ FROM, on TOP (git show 07307998:)
+ onmove.ts 170: the drawn place is placeOnMove(...).
+ handsteps.ts 307: once the drawn way is over, that is
+  move.to, height and all.
+ onmove.ts 31, 40: move.to is the END OF THE GAME'S WAY,
+  asked anew at every drawing.
+ cards.ts 202 to 203: that end's height is the top of
+  the pile as it lies on the tick it is asked.
+ handsteps.ts 312 to 317: the drawn way ends by the
+  hand's let go (or the cut), not by the game's way.
+ onmove.ts 167 to 169: the piece is drawn at its own
+  place again only when both ways are done.
+ So two pieces bound for one pile, both drawn landed,
+ both still under way in the game, are handed the same
+ pile top. OLD's onmove.ts (its lines 31 to 70) adds to
+ that height what the stacks still under way will lay
+ beneath the piece.
+
+NOT READ: pileAt (whether it counts a piece still under
+way; "the same pile top" hangs on it); goTicksBy;
+cards.ts after line 215; OLD's changes in handsteps.ts
+and money.ts, so which change gives the shorter lead
+of 1 is not said. Whether any of it is seen from a
+seat; whether it is a fault. FOUND, NOT MENDED.
+EVERY NUMBER: MEASURED by my own tools on my probes'
+prints (e665e0cf, a93b3e8d, 4556138b, 7ba73ea6,
+83e4e662; reads f9d5dee0, 327d437a); seed 2, one night;
+my probe gives a piece no further row after 8 still
+counts; NOT CAST by the first table. Headset: UNKNOWN.

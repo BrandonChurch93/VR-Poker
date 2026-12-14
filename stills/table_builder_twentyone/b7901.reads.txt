@@ -33,3 +33,18 @@ FOR ITEM 4 (b), NAMED BEFORE THEY ARE MADE
     keeps one, or takes the thing's own).
  g3 the paper's lines give 108 | 23 | 21 as the most
     ticks and 4,380 | 1,507 | 1,475 as the sums.
+
+THE TWO READS MADE 2:48:15 PM MT; written 2:48:52 PM MT.
+FALLEN, written before anything further:
+ g2 FELL: OLD's landingOf (its lines 66 to 70) still
+    takes pathAt(list, t, pathEnd(t)).p anew at each
+    drawing; it ADDS to that height what the stacks
+    still on their way will lay under the thing
+    (underYet, its lines 41 to 59). Its own remark
+    says "SCRATCH ... typed, not run, not type-
+    checked": STATED by the remark, of the day it was
+    typed; my probe has been run on OLD since (the
+    print b7640).
+ g3 STOOD: most 108 | 23 | 21; summed 4,380 | 1,507 |
+    1,475; the drawn leaves first 109 | 13 | 13; at
+    its end first 113 | 116 | 115.
