@@ -3570,3 +3570,21 @@ BOTH ENDS BY FACES, rough, rest to laugh, the twin: 1.26 to 1.20; 0.83 to
 0.90. M: 1.11 to 1.08; 1.01 to 1.06.
 Guard: item 403 was pushed 4:27 PM (d9be03656); I go on to item 404.
 Root 1,876 MB. No bar MET. By pgrep nothing runs.
+
+## Mail on my own default after B7962 (N5: the page crosses the channels; my way back before tone is by channel), words committed before sending, 4:46 PM MT Dec 14
+(149 words by wc -w)
+
+Own default (N5), by file, no start, 4:46 PM: ae37fd26a, B7962_OWN_N5.
+MISSES: F407 fell in three, F408 fell. One touches figures already mailed:
+my way back "before tone" is BY CHANNEL, and the page crosses the channels.
+Painting the cheek's green alone moved its red and blue as drawn by 4 to 7
+levels, at rest and laugh alike; the jaw's blue moved nothing else; the
+under's red moved the others by 2.
+So every ratio I mailed as "before tone" holds only where the channels move
+together; the cheek's 0.46 is that, no fault of the make.
+UNTOUCHED: figures in levels (parts one, two, three; lightness); where the
+boxes are.
+By file the tree's grade mixes each channel with a lightness, green 0.72 of
+it; whether this page runs it is unread.
+Item 404: 40dfd2854. No start stands.
+Root 1,875 MB. No bar MET. By pgrep nothing runs.
