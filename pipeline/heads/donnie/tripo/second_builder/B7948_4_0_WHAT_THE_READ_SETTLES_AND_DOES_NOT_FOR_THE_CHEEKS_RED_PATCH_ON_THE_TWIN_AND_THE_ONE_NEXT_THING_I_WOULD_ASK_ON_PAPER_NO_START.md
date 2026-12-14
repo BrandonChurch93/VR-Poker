@@ -129,4 +129,21 @@ F400. It runs; every box "clean"; B0 0.0; on my laid boxes
       the twin 1.27 to 1.28 and 0.82; drawn M 1.11 and 1.00
       ((e0)'s own at rest).
 
+## [Home, 4:26 PM MT: the trial at the rest cell, read]
+
+NOT A READING (its json says so). F400 STOOD: the tool runs
+at CELL=roughRest; every box "clean"; B0 0.0 in 100 of
+2,070,556 px; on my boxes at rest the twin 1.2733 and 0.8186,
+drawn M 1.1105 and 1.0032 ((e0)'s own at rest). My boxes at
+rest on rough: cheek 346 px (middle 978.3, 546.6), jaw 375.
+Of the kept rest stills, not made up: within 3 px of my cheek
+box at rest 0 px are at the top on the twin and 10 on drawn
+M; the twin's median lightness in it 125, M's 156.
+The light's file was served the same to all five kept rough
+and Z launches (SR, SRL, MR, MRL, ZRL: the same two sums in
+their records).
+NOT TRIALLED: b7948_start.sh (bash -n alone; it differs from
+b7937_start.sh, which ran, in four lines: diff read).
+No start. The ask waits on the lead's word.
+
 No bar MET. Nothing named, offered or laid.
