@@ -78,3 +78,20 @@ TWO SMALL LOOKS MORE, NAMED BEFORE THEY ARE MADE
     and 7 [alone].
  v8 k2 finds a line of mine that says the 16 are
     the pots of one kind.
+
+k1 AND k2 MADE 4:28:16 PM MT; written 4:28:29 PM MT.
+ FELL, written before anything further: v7 (each
+ print has 14 marked [hand] and 9 [alone], not 16
+ and 7).
+ v8 STOOD IN PART: k2 finds my b7841.5.57.paper.txt
+ 29 "ONE (16 pots)" and b7841.5.58.paper.txt 45
+ "the 16 pots of ONE"; what ONE is is not on the
+ six lines printed.
+ONE READ OF MY OWN PAPER, NAMED BEFORE IT IS MADE
+ k3 awk 'NR>=12&&NR<=34' /home/user/prints/
+    b7841.5.57.paper.txt | cut -c1-80
+ FORECAST
+ v9 ONE is a group of pots told by a rule of mine
+    (not all the print's PUSH lines), and the 16 is
+    that group's count, so no number mailed is
+    changed by the 23.
