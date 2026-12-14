@@ -9039,3 +9039,11 @@ THE CARRIED RULES (STATED by the men's builder by file at de06a74e, carried in B
 READS NAMED NOW, in the table's own folder on 8f1ae744 (what the table does with a stack of a man's move): money.ts l.120 to l.200 (pushToPot whole and what it calls for a hand); handsteps.ts l.240 to l.320 (goAt, placeOnMove) and l.420 to l.482 (mvKnown, cutAt, aloneSteps); onmove.ts l.88 to l.185. Each cut to 210 characters. No file of the men, of src/hands, of src/shop or of a head.
 The sum's forecast is pushed after these reads and before the sum.
 Nothing named, offered or laid. No bar MET.
+
+## 45.324 (11:02:05 AM MT, Dec 14) READ, the table's rule for a stack on a man's move (8f1ae744); two more reads named
+- money.ts l.143 to l.151 pushToPot: the stacks taken are the highest first, then by id (l.147); each is sent by toPot with a delay of n * 3 counts and, with a hand, "by" with nth n of the count taken (l.148).
+- onmove.ts l.158 to l.185 onMoveOf: what is DRAWN for a thing on a man's move, until it has landed and the world's own path is done (l.166, l.167): placeOnMove's place (l.168); so the hand's way is the drawn way, and the world's way (the sums of (xiii) to (xv)) runs under it.
+- handsteps.ts l.266 to l.279 placeOnMove: before the touch the thing STANDS at move.from; from the touch to the let go it RIDES at holdAt(count) + (from - holdAt(touch)): it keeps its place against the hold; after the let go it GOES from there to move.to in goTicksBy counts (l.251 to l.255: the whole of 2 * far / firstStepM at the least 1, made shorter to arriveBy if that is sooner, not under the lateLeastShare), eased as 1 - (1 - u)^2 (l.246 to l.250); then LANDED at move.to.
+- handsteps.ts l.448 to l.467 moveOf: from is the thing's mvFx, mvFy, mvFz; to is handed in; first, nth, of from the stamp.
+READS NAMED NOW: handsteps.ts by grep -n "STEPS = |goFirstStepM|goLeastFirstStepM|lateLeastShare|aloneLeastSeconds" (the lines found, cut to 200 characters and to 14 lines) and, if STEPS is brought in, the lines that give those four numbers where they are kept (config/showcase.json by the same names); under src/scenes/table by grep -n "moveOf\(" (the lines found, cut to 200 characters and to 8 lines).
+Nothing named, offered or laid. No bar MET.
