@@ -1,0 +1,27 @@
+MY OWN DEFAULT, ENTRY 47 (set down here; B7905 1 b: a
+read by file, forecast first, said in my next mail):
+BY WHICH GIVER A POT'S PIECE IS DRAWN ON THE TOP, AND
+WHAT THE WORD "alone" IN ITS STEPS SAYS (four papers
+of mine leave it NOT READ: fa3b09b2, 378b6ae0,
+4c26a9c9, cd753c7d). The table's second builder.
+Written 3:28:10 PM MT, Monday December 14. No start; no
+removal; nothing typed in any file of record; the
+file is the first table's builder's and I send him
+nothing.
+READS BY FILE, NAMED BEFORE THEY ARE MADE:
+ c1 git show 07307998:src/scenes/table/onmove.ts |
+    grep -n -c aloneSteps, and grep -n aloneSteps
+    with the line numbers alone (cut -d: -f1).
+ r1 git show 07307998:src/scenes/table/onmove.ts,
+    lines 28 to 52, each cut at 260 (the top's
+    stepsOnMove; my page reads its lines 31 and 40
+    already).
+ FORECAST
+ w1 c1 gives 3 or fewer lines, one of them the import
+    in line 15 or 16 and the rest inside lines 28 to
+    52.
+ w2 stepsOnMove lies inside lines 28 to 52.
+ w3 aloneSteps is asked there under more than one
+    condition, and "alone: true" is written under
+    one of them only (so a piece can go by aloneSteps
+    with no "alone" in its steps).
