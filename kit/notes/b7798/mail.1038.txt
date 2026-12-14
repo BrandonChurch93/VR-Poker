@@ -1,0 +1,45 @@
+DISK: 1,848 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7802 3: the second road for the way out; (xv); (xvi).
+FOUND: the way out's second road agrees in 26 of 27 numbers. (xv) gap and spread alone never leave 0 while three men push on one count (least 6); with the men's pushes apart, 0 from a gap of 18 counts at today's spread, +60 counts to a push of five. (xvi) the list is written.
+PAPER: agent/blender-table-trial-payhold0743 02c844d7bab5e2f492bbe25d87509ddc64d76708, entries 45.281 to 45.285; kit/notes/b7798/PAGE4.md, PAGE5.md, sum21.py to sum23.py.
+GUARD: none.
+
+BY SUM, WEAK. No start, no line typed. Forecasts first. The world's way alone.
+THE WAY OUT, second road: 8f1ae744's nine numbers the same (0; 20; 37 to Donnie). One of 27 parts by 1 (LOWEST to Donnie, 48 for 47). Nine forecasts STOOD. A mail written for it was NOT SENT (B7802 came first); kept on paper.
+
+(xv) "Spread" = the step of money.ts l.111 (18 mm x root n). Its cap (93.5 mm from the middle) is kept: the ring stays.
+- The form's places do NOT change with the gap (the same fifteen picks at 3, 6, 9, 12 counts): the gap's numbers of 10:29 AM stand as the true places': 41, 20, 20.
+- Three men on one count, both on their way of 105, at spreads 18, 27, 36, 54 mm:
+  gap 3: 79, 77, 70, 68. Gap 6: 41, 40, 51, 42. Gap 12: 20, 23, 21, 23. Gap 20 to 30: 7, 6, 8, 9.
+- 0 is NOT reached to 30 counts and 54 mm. The least left is 6.
+- The men one after another (a man's push begun when the last man's has landed), same spreads:
+  gap 3: 24, 24, 16, 15. Gap 12: 9, 5, 5, 6. Gap 17: 2, 1, 1. Gap 18 and over: 0, 0, 0.
+- THE LEAST CHANGE THAT LEAVES 0, NOT TYPED: the gap at 18 counts (money.ts l.155, one number), today's spread, AND the men's pushes apart in time. It adds 60 counts to one push of five (72 where today 12).
+- With a spread of 36 mm besides (l.111, one number): 0 of both kinds (no piece in a piece that lies either).
+- Whether three men ever push on one count in a night: NOT READ. tests/table.potfree.test.ts l.51 does.
+- A second road agrees at 7 of 8 points (the eighth: 79 against 81).
+- FORECASTS: 6 STOOD. 3 FELL: 54 mm at gap 3 by 8 (68); the least left by 2 (6); "the farthest end over 125 mm" by file (the cap).
+
+(xvi) FOR THE LEAD TO CARRY (PAGE5.md). No file of the men opened.
+- Files: src/scenes/men/reach.ts (the giver; STATED in my paper 45.169). The touch namer's file and Sal's giver's file: UNKNOWN to me by name.
+- Numbers, for ONE push of five stacks by each of Donnie, Vince, Sal, the move's first tick counted 0, each piece:
+  1. touch, letGo, arriveBy; the namer's touch, letGo, cutAt if it names them anew.
+  2. holdAt: x, y, z in the table's frame on every count from touch to let go.
+  3. whether the five ride one hold together; move.ride.
+  4. one from and to a seat, to check my places.
+  5. where no steps are given (a top up): the count his action is written.
+  6. whether three men are ever given a push on one count, and the least counts between two men's pushes.
+- Or instead of 1 to 5, one kept print: per tick and piece the reader's answer as tests/table.touchtick.test.ts l.108 prints it, with the pot's lying stacks; commit and path.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:37 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 02c844d7, 10:36:58 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 895b189b, kit/notes/NOTMET.table.md, 127 lines; nothing taken off; last Added 45.280.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: (xvii) the next line of NOT MET a paper can move, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:38:13 AM MT, Dec 14.

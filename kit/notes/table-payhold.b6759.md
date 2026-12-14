@@ -8758,3 +8758,13 @@ Nothing named, offered or laid. No bar MET.
 ## 45.285 (10:36:58 AM MT, Dec 14) (xvi) THE LIST for the lead to carry: kit/notes/b7798/PAGE5.md. No mail to the men's builder; no file of the men opened
 Files: src/scenes/men/reach.ts (as 45.169 holds its lines, STATED); the namer's file and Sal's giver's file UNKNOWN to me by name. Numbers, for one push of five by each of the three men, each piece: touch, letGo, arriveBy; holdAt on every count from touch to let go; whether the five ride one hold; move.ride; one from and to a seat; mvKnown where no steps are given; whether three men ever push on one count. Or instead one kept print in the form of tests/table.touchtick.test.ts l.108 with the pot's lying stacks.
 Nothing named, offered or laid. No bar MET.
+
+## 45.286 (10:38:52 AM MT, Dec 14) the mail of 10:38:13 AM as sent (kit/notes/b7798/mail.1038.txt, 3,981 characters by wc -m with the mark, the clock one more); (xvii) the next line a paper can move
+SLIP: the clock for that mail was first read in one tool block with a print of the mail's text (10:38:09 AM); read again ALONE (10:38:13 AM) and sent at once with that.
+(xvii) THE LINE TAKEN: NOT MET Added 45.276 and 45.278 and (xv) all stand on "three men on one count", which is the test's case; whether a night has it is NOT READ. A paper can move it by file, in the table's own folder.
+READS NAMED NOW: under src/scenes/table alone (and src/core where a line found names it), by grep "pushToPot\(|potTo\(" (the lines found), each caller's 15 lines before and after; by grep "ante" in the files so found (the lines found); config/showcase.json by grep "ante|actSeconds|turnSeconds|thinkSeconds" (the lines found). No file of the men, of src/hands, of src/shop or of a head.
+FORECAST, pushed before the reads:
+- the antes: each seat's ante is pushed in ONE call on ONE tick for all seats (a loop over the seats in one function): YES, three men push on one count in a night, but one or two stacks each, not five.
+- a bet, call or raise: one man on a count; the next man's push comes no sooner than 30 counts after (his turn begins after the last action is done). So "the men one after another" of (xv) is the night's case for pushes of more than the ante.
+- the pot to the winner (potTo): one call, all its pieces to one man: the way out as summed (one man), unless the pot is split.
+Nothing named, offered or laid. No bar MET.
