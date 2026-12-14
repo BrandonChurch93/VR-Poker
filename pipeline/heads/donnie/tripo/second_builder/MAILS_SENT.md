@@ -2813,3 +2813,18 @@ wall at 140 s during the still; exit 1; the other three NOT BEGUN; no
 retry. Least memory 2,162 MB. The make: paintable, 2 in 100 texels clipped.
 Papers 1c2cb4117, 6b7197f1c, 348851a8b; item 0ec157804. Nothing placed. No
 bar MET. By pgrep nothing runs. 3 (a), (b) follow.
+
+## Mail on B7816 3 (a), (b), words committed before sending, 11:26 AM MT Dec 14
+(144 words by wc -w)
+
+B7816 3 (a), (b) on paper, 11:26 AM MT, root 1978 MB free. MISSES first:
+one forecast fell in part (the cheek's red has 0.008 of room down, not
+under 0.006), another's place fell; the sum cannot part the light from the
+laugh and the tier. Paper c2e0dcbc9, item 5901450c6. (a) Each number alone,
+down and up: cheek red 0.0080, 0.0305; cheek green-and-blue 0.0040, 0.0540;
+jaw red 0.0095, 0.0050; jaw green-and-blue 0.0040, 0.0020. Every tight side
+is under ONE 8 bit step of the paint; the cheek's red stands at 250 of 255.
+(b) The half's greatest miss is 0.0336 (rough laugh). Paint alone leaves
+0.0043; with the three other reads held, 0.0062: the rests miss under, the
+rough laugh over. Paint could carry about five sixths; a sixth is left. No
+bar MET. By pgrep nothing runs. The next FOUND, NOT MENDED follows.
