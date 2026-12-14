@@ -11,3 +11,13 @@ over. My own papers, prints and tools only:
  d. /tmp/b7810f.py: wc -l, then whole, cut at 200 letters.
  e. ls of /home/user/prints for names holding b7810f.read
     (names with KEY left out), with wc -l of each.
+ROUND 1 AS MADE (12:14:13 PM MT): a 129, b 93, c 29 lines; d 74
+ lines; e five prints: C 74, N 74, OLD 98, S_N 74, S_OLD 98.
+
+ROUND 2, for (i). My own tool and prints only:
+ f. /tmp/b7474_read.py: wc -l, then whole, cut at 220.
+ g. /home/user/prints/b7599.p3.potcast.5a950737.s2.ticks
+    .txt: wc -l; its first 8 lines cut at 400 letters; the
+    count of lines that begin with PUSH.
+ h. /home/user/prints/b7810f.read.N.raw.txt, 74 lines,
+    whole, cut at 240 letters.
