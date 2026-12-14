@@ -1,0 +1,36 @@
+the test's fifteen, one count
+  FORM A at 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 89; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A + B         :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 89; pushes whose order was changed 0; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A low         :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 351; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A low + B     :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 351; pushes whose order was changed 0; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+the pot of 34, fours, ends as sent (A)
+  FORM A at 400 :  0 pairs, 20 levels, 120 mm; by the fall-back 0; highest place 68; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A + B         :  0 pairs, 20 levels, 120 mm; by the fall-back 0; highest place 68; pushes whose order was changed 0; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A low         :  0 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 351; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A low + B     :  0 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 351; pushes whose order was changed 0; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+the pot of 34, fours, ends turned round (B)
+  FORM A at 400 :  0 pairs, 18 levels, 108 mm; by the fall-back 0; highest place 133; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A + B         :  0 pairs, 18 levels, 108 mm; by the fall-back 0; highest place 133; pushes whose order was changed 0; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A low         :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 392; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A low + B     :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 392; pushes whose order was changed 0; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+the keys' row, 45 in three fifteens
+  FORM A at 400 :  0 pairs, 35 levels, 210 mm; by the fall-back 0; highest place 318; least gap to the keys 3.1 mm; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A + B         :  0 pairs, 35 levels, 210 mm; by the fall-back 0; highest place 318; least gap to the keys 3.1 mm; pushes whose order was changed 0; by FORM A's own fall-back (no place of the 400 free of a pair) 0
+  A low         :  1 pairs, 27 levels, 162 mm; by the fall-back 0; highest place 424; least gap to the keys 3.1 mm; by FORM A's own fall-back (no place of the 400 free of a pair) 1
+  A low + B     :  1 pairs, 27 levels, 162 mm; by the fall-back 0; highest place 424; least gap to the keys 3.1 mm; pushes whose order was changed 0; by FORM A's own fall-back (no place of the 400 free of a pair) 1
+THE COUNTING FILE'S FIVE ROWS (the fifteen on one count; his stack lies at level 1 and is counted):
+  nothing in the ring    FORM A at 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 89; FORM A's own fall-back 0
+  nothing in the ring    A + B         :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 89; pushes whose order was changed 0; FORM A's own fall-back 0
+  nothing in the ring    A low         :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 351; FORM A's own fall-back 0
+  (0, 0.09), his own     FORM A at 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 67; least gap to his stack 6.7 mm; FORM A's own fall-back 0
+  (0, 0.09), his own     A + B         :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 67; least gap to his stack 6.7 mm; pushes whose order was changed 0; FORM A's own fall-back 0
+  (0, 0.09), his own     A low         :  2 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 101; least gap to his stack 6.7 mm; FORM A's own fall-back 2
+  (0, 0.09), taken       FORM A at 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 67; least gap to his stack 6.7 mm; FORM A's own fall-back 0
+  (0, 0.09), taken       A + B         :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 67; least gap to his stack 6.7 mm; pushes whose order was changed 0; FORM A's own fall-back 0
+  (0, 0.09), taken       A low         :  2 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 101; least gap to his stack 6.7 mm; FORM A's own fall-back 2
+  (0.11, 0.045), his own FORM A at 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 277; least gap to his stack 3.7 mm; FORM A's own fall-back 0
+  (0.11, 0.045), his own A + B         :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 277; least gap to his stack 3.7 mm; pushes whose order was changed 0; FORM A's own fall-back 0
+  (0.11, 0.045), his own A low         :  0 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 277; least gap to his stack 3.7 mm; FORM A's own fall-back 1
+  (0.11, 0.045), taken   FORM A at 400 :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 62; least gap to his stack 3.7 mm; FORM A's own fall-back 0
+  (0.11, 0.045), taken   A + B         :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 62; least gap to his stack 3.7 mm; pushes whose order was changed 0; FORM A's own fall-back 0
+  (0.11, 0.045), taken   A low         :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 214; least gap to his stack 3.7 mm; FORM A's own fall-back 0

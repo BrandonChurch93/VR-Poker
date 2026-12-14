@@ -8461,3 +8461,8 @@ THE FORECAST, BEFORE THE SUM IS MADE (a guess from sum14's numbers, weak):
  b. potfree's eight under the two together: l.91 and l.184 RED as under FORM A alone (the places are FORM A's), the other six not red. The counting file's five: 5 of 5 pass, pairs 0 in all five, levels 8, 11, 11, 11, 10 or one less.
 Tree 8f1ae744, status 0 lines. Approved 0 lines, 15 OK.
 Nothing named, offered or laid. No bar MET.
+
+## 45.248 (9:27:17 AM MT, Dec 14) B7777 4 (i) to (iv) ON PAPER: kit/notes/b7777/PAGE.md. No start; no line typed; no eighteenth tree
+The sum: kit/notes/b7777/sum15.py.txt (0a4da3a9595b6bdd7f6b74e7bffe347bf19581b35856eb141f2e5895e998c1ba), sum15.out.txt (dafb32f9679511602bc4a0970ec74fa3c720700a489d5769f6c2249be12839a0), 7 s of python, no engine. The diffs ON PAPER, NOT TYPED, NOT TYPE-CHECKED: formAB.on352.diff.txt (38 in, 0 out), formAB.on316.diff.txt (82 in, 8 out).
+IN SHORT: FORM A and FORM B together are FORM A to the number: 0 pairs; 8, 20 (18), 35 levels; 48, 120 (108), 210 mm. FORM B's lines change the order of 0 pushes, since FORM A's order as sent already leaves 0 pairs.
+Nothing named, offered or laid. No bar MET.

@@ -1,0 +1,150 @@
+--- /dev/shm/b7769/money.top.ts	2026-12-13 19:15:58.877431435 +0000
++++ money.AB.ts	2026-12-14 16:26:36.937653783 +0000
+@@ -11,8 +11,8 @@
+ import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
+ import { footprintOf, gapBetween } from "./landing";
+ import { kindOf, qLying } from "./kinds";
+-import { isLow, layAt, makeThing } from "./things";
+-import { holdPointOf, startPath } from "./cards";
++import { footprintHolds, isLow, layAt, makeThing } from "./things";
++import { holdPointOf, pathEnd, startPath } from "./cards";
+ import { stampTop, type MoveBy } from "./handsteps";
+ import { hyp2 } from "./hyp";
+ 
+@@ -152,7 +152,10 @@
+   if (loose().length < stacks) bringStacks(things, seat, seat, stacks - loose().length, tick, clock);
+   // From the top of the piles down: the highest first.
+   const take = loose().sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1)).slice(0, stacks);
++  const was = take.map((t) => t.where);
+   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined));
++  // FORM B: no place is moved; the stacks of this push change ends among themselves (the counts 0, 3, 6 ... stay).
++  if (take.length > 1 && take.length <= 5) orderPush(things, take, was, tick, clock, by);
+   if (by) stampTop(take);
+   return take;
+ };
+@@ -160,7 +163,7 @@
+ /** A piece of the pot lies at a heap place, or is on its way to one, when it is this near the place across the felt. */
+ const HEAP_AT_M = 1e-6;
+ /** How many heap places past the n-th are read for a free one. */
+-const HEAP_TRIES = 96;
++const HEAP_TRIES = 400;
+ /**
+  * THE HEAP PLACE A PIECE GOES TO (the lead's B1829 (1), Dec 6, 2026: "toPot and potPlace take heap places that
+  * are free of what lies in the player's ring"). The n-th place of the heap (potPlace), as before, when what the
+@@ -190,7 +193,7 @@
+  * Sal's call, the 11th piece, sent to (-0.0130, 0.0583), lay at rest on the ranking card, its underside 0.80 mm
+  * over the felt (tests/table.rideover, ticks 47913 to 47917).
+  */
+-export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Flat; yaw: number } => {
++export const freePotPlace = (things: ThingsSlice, t: Thing, n: number, end?: (place: { at: Flat; yaw: number }) => number): { at: Flat; yaw: number } => {
+   const first = potPlace(n);
+   const notTheHeaps: Flat[][] = [];
+   const lows: Flat[][] = [];
+@@ -222,7 +225,37 @@
+     const outline = footprintOf(g);
+     if (isPastTheLine([g.p[0], g.p[2]]) || outline.some((c) => isPastTheLine(c))) notTheHeaps.push(outline);
+   }
+-  if (notTheHeaps.length === 0 && lows.length === 0) return first;
++  // TRIAL FORM (scratch, B7737 4; not laid): the heap's stacks as they lie or will lie, each with its level;
++  // a place is free only where the piece's outline crosses no stack of the heap at its resting level or higher.
++  const heap: { g: Thing; o: Flat[]; lv: number }[] = [];
++  const levelAt = (x: number, z: number): number => 1 + heap.reduce((m, h) => (footprintHolds(h.g, x, z) ? Math.max(m, h.lv) : m), 0);
++  const coming: { at: Thing; end: number }[] = [];
++  for (const [i, g] of things.list.entries()) {
++    if (!g || g === t || g.kind !== "stack" || g.heldBy !== null || moneySpotOf(g) !== "pot") continue;
++    const onWay = g.data.path === true;
++    if (!onWay && g.where !== "table") continue;
++    const at: Thing = onWay ? { ...g, p: [Number(g.data.toX), g.p[1], Number(g.data.toZ)], q: qLying(Number(g.data.toYaw) || 0) } : g;
++    if (!Number.isFinite(at.p[0]) || !Number.isFinite(at.p[2])) continue;
++    if (onWay) coming.push({ at, end: pathEnd(g) + i * 1e-6 });
++    else heap.push({ g: at, o: footprintOf(at), lv: Math.round((g.p[1] - TABLE.feltY) / STACK.size[1] + 0.5) });
++  }
++  coming.sort((a, b) => a.end - b.end);
++  const lain = heap.length;
++  for (const c of coming) heap.push({ g: c.at, o: footprintOf(c.at), lv: levelAt(c.at.p[0], c.at.p[2]) });
++  const crossesAtItsLevel = (place: { at: Flat; yaw: number }, outline: Flat[]): boolean => {
++    if (end) {
++      const e = end(place) + things.list.indexOf(t) * 1e-6;
++      const k = lain + coming.filter((c) => c.end < e).length;
++      const now = heap.slice(0, k);
++      const over = (x: number, z: number): number => 1 + now.reduce((m, h) => (footprintHolds(h.g, x, z) ? Math.max(m, h.lv) : m), 0);
++      now.push({ g: { ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) }, o: outline, lv: over(place.at[0], place.at[1]) });
++      for (const h of heap.slice(k)) now.push({ ...h, lv: over(h.g.p[0], h.g.p[2]) });
++      return now.some((a, i) => i >= k && now.some((b, j) => j < i && a.lv === b.lv && gapBetween(a.o, b.o) <= 0));
++    }
++    const lv = levelAt(place.at[0], place.at[1]);
++    return heap.some((h) => h.lv >= lv && gapBetween(outline, h.o) <= 0);
++  };
++  if (notTheHeaps.length === 0 && lows.length === 0 && heap.length === 0) return first;
+   const outlineAt = (place: { at: Flat; yaw: number }): Flat[] => footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
+   const offTheCards = (outline: Flat[]): boolean => {
+     for (const other of lows) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
+@@ -230,6 +263,7 @@
+   };
+   const free = (place: { at: Flat; yaw: number }): boolean => {
+     const outline = outlineAt(place);
++    if (crossesAtItsLevel(place, outline)) return false;
+     for (const other of notTheHeaps) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
+     return offTheCards(outline);
+   };
+@@ -241,17 +275,57 @@
+     if (!held(place) && free(place)) return place;
+   }
+   // None is free of what the heap did not lay: the first that no piece holds and that is clear of the two cards.
+-  for (let k = n; k <= n + HEAP_TRIES; k++) {
++  for (const ring of [true, false]) for (let k = n; k <= n + HEAP_TRIES; k++) {
+     const place = k === n ? first : potPlace(k);
+-    if (!held(place) && offTheCards(outlineAt(place))) return place;
++    const outline = outlineAt(place);
++    if (!held(place) && offTheCards(outline) && !(ring && notTheHeaps.some((other) => gapBetween(outline, other) < REST_CLEAR_M))) return place;
+   }
+   return first;
+ };
+ 
++/** FORM B: of all orders of one push, the one in which the fewest stacks come to lie crossing another at one level. */
++const orderPush = (things: ThingsSlice, take: Thing[], was: Thing["where"][], tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): void => {
++  type Lies = { g: Thing; o: Flat[]; lv: number; end: number };
++  const where = (g: Thing): Lies => {
++    const at: Thing = g.data.path === true ? { ...g, p: [Number(g.data.toX), g.p[1], Number(g.data.toZ)], q: qLying(Number(g.data.toYaw) || 0) } : g;
++    return { g: at, o: footprintOf(at), lv: Math.round((g.p[1] - TABLE.feltY) / STACK.size[1] + 0.5), end: g.data.path === true ? pathEnd(g) + things.list.indexOf(g) * 1e-6 : -1 };
++  };
++  const pot = things.list.filter((g) => g && g.kind === "stack" && g.heldBy === null && moneySpotOf(g) === "pot" && !take.includes(g) && (g.data.path === true || g.where === "table")).map(where);
++  const mine = take.map(where);
++  const pairsOf = (order: number[]): number => {
++    const heap = pot.filter((h) => h.end < 0);
++    let pairs = 0;
++    for (const h of [...pot.filter((h) => h.end >= 0), ...order.map((k, slot) => ({ ...mine[k]!, end: mine[k]!.end + (slot - k) * 3 }))].sort((a, b) => a.end - b.end)) {
++      const lv = 1 + heap.reduce((m, b) => (footprintHolds(b.g, h.g.p[0], h.g.p[2]) ? Math.max(m, b.lv) : m), 0);
++      pairs += heap.filter((b) => b.lv === lv && gapBetween(h.o, b.o) <= 0).length;
++      heap.push({ ...h, lv });
++    }
++    return pairs;
++  };
++  let best = take.map((_, k) => k);
++  let least = pairsOf(best);
++  const walk = (order: number[], left: number[]): void => {
++    if (left.length > 0) return left.forEach((k) => walk([...order, k], left.filter((x) => x !== k)));
++    const pairs = pairsOf(order);
++    if (pairs < least) [least, best] = [pairs, order];
++  };
++  walk([], best);
++  best.forEach((k, slot) => {
++    if (k === slot) return;
++    const t = take[k]!;
++    t.where = was[k]!;
++    startPath(t, [Number(t.data.toX), Number(t.data.toZ)], qLying(Number(t.data.toYaw) || 0), tick, clock, { slideOnly: true, delayTicks: slot * 3, ...(by ? { by: { ...by, nth: slot, of: take.length } } : {}) });
++  });
++};
++
+ /** One piece of money becomes the pot's and goes to its place in the middle. */
+ export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0, by?: MoveBy) => {
+   const n = potOf(things).length;
+-  const place = freePotPlace(things, t, n);
++  const place = freePotPlace(things, t, n, (at) => {
++    const probe: Thing = { ...t, data: { ...t.data } };
++    startPath(probe, at.at, qLying(at.yaw), tick, clock, { slideOnly: true, delayTicks });
++    return pathEnd(probe);
++  });
+   t.data.spot = "pot";
+   t.data.pile = -1;
+   t.owner = null;
