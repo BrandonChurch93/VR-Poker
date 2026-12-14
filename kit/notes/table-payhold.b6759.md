@@ -10654,3 +10654,10 @@ FORECAST (45.509) beside it: "one function serves every seat's fold": STOOD (dis
 SECOND READ, named here: rg -n -i "fold" src/scenes/table/letgo.ts src/scenes/table/index.ts src/scenes/table/things.ts, tests left out (at most 24 lines cut to 200): whether a line sends a folded player's card to the discards when he lets it go, or at the gather.
 FORECAST of it: there is such a line: a card let go by a player who has folded goes to the discards (letgo.ts), or the gather takes every card wherever it is. If neither shows, it is said as NOT READ, not as a fault. Weak.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.511 (2:03:38 PM MT, Dec 14) entry 22: no line by the word "fold" takes a folded player's held card; the gather's pick named as a third read; no start
+READ (the rg named in 45.510): 6 lines: things.ts l.1 (a comment: "folder"), index.ts l.94, l.97 to l.99 (read already), l.285 (a man's payment, not this). letgo.ts: none. So no line of these three files, by that word, sends a folded player's held card anywhere when he lets it go.
+FORECAST (45.510) beside it: "there is such a line (letgo.ts), or the gather takes every card": the first half FELL by this rg; the second is not shown by it: NOT READ.
+THIRD READ, named here: rg -n "gather" src/scenes/table/index.ts src/scenes/table/cards.ts, tests left out (at most 20 lines cut to 200); then, in the function that gathers, the lines that PICK its cards (at most 16 lines, their numbers said in the result).
+FORECAST of it: the gather picks every card of the table, the held ones too, and takes a held one out of the hand; so a card the player kept in his hand through his fold goes with the gather. Weak; I cannot tell from what I have read.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
