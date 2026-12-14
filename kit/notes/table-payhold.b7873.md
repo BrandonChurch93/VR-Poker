@@ -361,3 +361,9 @@ FOUND: by the spiral alone 4 of the 10 pairs are surely one over the other; 6 ha
 FORECAST (45.579) beside it: "all 10 under 67 mm": STOOD. "At least 4 under 31.5 mm": STOOD (4).
 READ, named here: rg -n "const layAt" src/scenes/table (at most 2 lines) and at most 16 lines of its body: whether a thing's way is taken off (data.path) on the count pathAt says done: the point 45.570 left open. FORECAST: layAt sets the thing's place to the end with the pile's top and deletes or unsets data.path in the same call. Weak.
 No start. Nothing typed under src or tests. Nothing named, offered or laid. No bar MET.
+
+## 45.581 (2:47:20 PM MT, Dec 14) layAt's first 16 lines lay the place and turn and do not touch the way (things.ts l.1163 to l.1178); where the way is taken off named; no start
+READ (named in 45.580): the rg: 1 line: things.ts l.1163 "export const layAt = (things, t, x, z, q)"; l.1163 to l.1178 (16 lines): l.1164 to l.1168 the place kept inside the room (a place that is not finite is set to a wall's or 0); l.1169 the turn; l.1170 to l.1178 a thing too wide for the rail is laid wholly on the felt. No "path" in these lines.
+FORECAST (45.580) beside it: "layAt ... unsets data.path in the same call": NOT SHOWN in the 16 lines read (its body goes on; or the way is taken off by the caller).
+READ, named here: rg -n "delete t\.data\.path|data\.path = " src/scenes/table/cards.ts (at most 6 lines cut to 200). FORECAST: one line in cards.ts near l.360 takes the way off (delete or false) in the block that runs when pathAt says done, the same count as layAt and the "landed" row. Weak.
+No start. Nothing typed under src or tests. Nothing named, offered or laid. No bar MET.
