@@ -9312,3 +9312,14 @@ FORECAST of 45.351: "pileAt counts only things at rest, not the asker and not th
 SO, by file and by reckoning, in 45.349's case with the wait run out: the pieces all leave 4 counts after the call and go a straight line in 12 counts or ceil(40 x far): they are drawn landed about counts 16 to 24; the world's first piece rests at count 30 and the rest 3 counts apart; until a piece's own world's path is done it is drawn at move.to, the pile's top as the world has it then: ONE height for every piece going to that pile.
 sum35's FORECAST, made whole before the run (45.350's stays as written): pairs of two pieces drawn LANDED in one another before the world's rest: 49 of 105 for each man (8 to one pile, 7 to the other: 28 + 21), from about count 20 to the world's rests; the scatter TAKEN as none (its numbers hang on the seed's values, not summed).
 Nothing named, offered or laid. No bar MET.
+
+## 45.353 (11:33:36 AM MT, Dec 14) sum35 made (kit/notes/b7798/sum35.py, sum35.out.txt); the forecasts FELL; NOTMET one line Added (149 lines); the next read NAMED
+RESULT, by sum, weak, one road, the fifteen of 8f1ae744's places all to one man, the alone case with the wait of 4 counts:
+- to Donnie: both going, in one another 103 of 105; both drawn landed, in one another 105 of 105 (counts 16 to 68; the most on one count 105); one going in one drawn landed 95; a going piece in a lying stack of his piles 22; drawn landed at counts 16 to 23; the world's rests 30 to 72.
+- to Vince: 97; 105 (counts 17 to 68; the most 105); 98; 23; drawn landed 16 to 24; the world's rests 30 to 73.
+- to Sal: 105; 105 (counts 17 to 68; the most 105); 95; 22; drawn landed 17 to 23; the world's rests 30 to 72.
+FORECASTS: 45.350's "in one another on the way 50 to 80 of 105": FELL (97 to 105). 45.350's "a piece on its way in one still lying in the pot: 0": not counted apart in the sum (none lies after count 4 by the rule read); UNKNOWN by the print. 45.352's "both drawn landed in one another: 49 of 105 (28 + 21)": FELL (105): his two piles' outlines meet (45.280, 45.295) and both stand five high, so the pieces of the two piles are in one another as well.
+A SECOND RECKONING of the 105, by another road (no sum): before count 30 no piece of the world rests; by count 24 all fifteen are drawn landed; their ends are two spots whose outlines meet, at one height (five lying on each: the middle at 33 mm): every pair of the fifteen, 105.
+NOT READ: money.ts l.350 stampTop(went), called where a "by" is given.
+NEXT, NAMED before it is made: rg -n "stampTop" src/scenes/table, then its body. FORECAST: it writes on the pieces which one was the highest (or the top's height) for the hand's steps; it moves no place and no count, so 45.353's numbers stand as summed.
+Nothing named, offered or laid. No bar MET.
