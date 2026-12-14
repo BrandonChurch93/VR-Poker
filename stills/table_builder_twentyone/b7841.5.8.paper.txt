@@ -1,0 +1,100 @@
+B7841 (5), MY OWN LIST, ENTRY 8: WHICH PART OF THE
+JOINED TOP'S LARGER COUNTS IS THE TREE'S AND WHICH THE
+LATER CLOSING OF MY PROBE (left UNKNOWN in 3b9e85e3,
+0fb284ba, 365340e2 and in B7862 3). The table's second
+builder. Written 2:05:00 PM MT, Monday December 14. On
+paper, by sum on my kept prints (the top 07307998 of
+B7715; OLD cea4e0a2 of B7640; N 5a950737 of B7599), seed
+2, one night. No start; nothing typed in the game's
+files. Reads, tools and forecasts named in pushed lines
+first (b7841.5.8.reads.txt beside this, 5678c5ef to
+1104875e). Tools b7841s, t, u, v (.py.txt); raws b7841s
+(13 lines), t (33), v (24), u (54). Every number NOT
+CAST by the first table. Headset: UNKNOWN. FOUND, NOT
+MENDED. Nothing chosen, offered or laid. OLD and N are
+MY SCRATCH TREES.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts; a move
+after that is not seen. This paper lays the EARLIER
+closing on the top's rows so that the top and OLD are
+closed alike; it does not lift the closing.
+
+1. HOW THE EARLIER RULE IS LAID, AND ITS CHECK
+   A row is still when the pot's two first ticks off
+   (the sum print's line "drawn off by piece") are
+   reached, the 7th column is "rest" and the 6th is
+   printed 0.000; the later rule asks besides the drawn
+   under 1 mm from the world's place; a piece is closed
+   on the 8th still row running. "Printed 0.000" stands
+   for "under 1e-9 m": an approach.
+   THE CHECK (python3 /tmp/b7841s.py): each print's own
+   rule laid so on its own rows gives back the piece's
+   own last row on 200 of 200 pieces of the top (later
+   rule, 14,302 rows), 200 of 200 of OLD and 200 of 200
+   of N (earlier rule, 14,194 and 14,253 rows); none
+   closed earlier, none never closed.
+
+2. THE TOP'S ROWS CUT BY THE EARLIER RULE
+   3 pieces are cut before their own last row, 108 rows
+   dropped, 14,194 left (OLD's print has 14,194 rows):
+    stack.Sal.4 of 28,736: closed on 28,774, not 28,812
+     (38 ticks), the drawn 309.42 mm off the world's;
+    stack.Donnie.14 of 28,736: 28,780, not 28,813 (33
+     ticks), 350.31 mm off;
+    stack.Donnie.8 of 57,687: 57,728, not 57,765 (37
+     ticks), 378.54 mm off.
+   The same three pieces and the same three distances
+   as on OLD's and N's prints (c09d8a6a).
+
+3. THE COUNTS (python3 /tmp/b7841t.py, v, u; rules of
+   3b9e85e3 and 0fb284ba unchanged)
+                          TOP as   TOP cut by   OLD
+                          printed  the earlier
+   rows                   14,302    14,194    14,194
+   pairs from under          217       215        58
+    on carried rows alone      0         0         1
+   pairs from over           356       354       205
+    on carried rows alone      0         0         4
+   both on their way,
+    drawn places           1,074     1,050       393
+    world's places           215       212       240
+    both on one tick         150       150       158
+   first drawn at its end
+    UNDER one at its end      97        96        77
+   first drawn at its end
+    under 6 mm from one
+    at its end               416       416         3
+   by last rows under 6
+    mm apart in height        91       100       100
+    of them under 63 mm
+    flat                       1         1         1
+
+4. WHAT IT SAYS, by sum
+   Closed alike, the top and OLD still differ by nearly
+   all of what they differed by as printed: pairs both
+   on their way 1,050 against 393 (as printed 1,074: 24
+   of the 681 between them are the later closing's, 657
+   the tree's, by hand); from under 215 against 58;
+   from over 354 against 205; at one height on the end
+   tick 416 against 3 (none the closing's). What the
+   later closing itself adds on the top is 2, 2, 24 and
+   1 pairs, all on the three pieces' last 33 to 38
+   ticks. The 91 against 100 by last rows IS the
+   closing's: cut alike the top gives 100.
+   So the UNKNOWN of 3b9e85e3 ("which part of the top's
+   larger counts is the tree's and which the later
+   closing") is, for seed 2 and these counts: the
+   tree's, but for the 24, 2, 2 and 1.
+   WHAT "THE TREE'S" MEANS HERE: OLD is 3 commits of
+   mine over 07307998 in handsteps.ts, money.ts and
+   onmove.ts (6796bb61). Which of the three commits or
+   files carries which count: not summed here.
+
+FORECASTS
+ FELL: c1 in part, c6 in part, q2.
+ STOOD: c2, c3, c4, c5, m1, m2, m3, q1, q3.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. A move of a piece after its
+ closing, on any print. What any pair looks like drawn.
+ Whether OLD is right to draw fewer. Any bar.

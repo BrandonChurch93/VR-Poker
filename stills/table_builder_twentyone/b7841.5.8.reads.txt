@@ -180,3 +180,14 @@ b7841t.raw.txt; the same for v and u; one run each.
  q3 so more than nine tenths of the top's larger counts
     against OLD's (1,074 against 393; 416 against 3) is
     the tree's and not the closing's.
+
+THE THREE TOOLS RUN 2:04:19 PM MT: exit 0 each; 33, 24
+ and 54 lines (raws b7841t, b7841v, b7841u .raw.txt
+ beside this). Written 2:05:00 PM MT.
+FALLEN, written before anything further:
+ q2 FELL: on the top's rows cut by the earlier rule the
+    pairs on carried rows alone are 0 from under and 0
+    from over, not 1 to 10.
+ STOOD: q1 (1,050; 416; 215; 354), q3 (by hand: 1,050
+ less 393 = 657 of the 681 between the top as printed
+ and OLD; 416 of 416).
