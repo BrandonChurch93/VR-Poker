@@ -20290,3 +20290,41 @@ sum and is not a plain factor there. A sum that undoes the
 knee on kept stills is the next paper. F187, F188 (by file),
 F189 stood. Nothing proposed in the light's file. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7827 1: the knee undone by sum, written 12:06 PM MT Dec 14: item 374
+Item 374 (B7827 1, the sum of 12:01 PM first): THE KNEE BITES
+AS THE PAGE STANDS; UNDONE AT SCALE ONE THE TWO U AGREE; MY
+JAW SUMS ARE OFF BY ABOUT HALF IN 100. A sum on the kept
+stills A, B2, G4; no start, no run of the page, no line typed,
+no copy opened, no mail to the light's builder. Rule,
+forecasts F190 to F193 and the tool b7827.knee.py at
+412b3c25a, before the run; paper B7827_1_1_THE_KNEE_BITES_AS_T
+HE_PAGE_STANDS_UNDONE_AT_SCALE_ONE_THE_TWO_U_AGREE_AND_MY_JAW_
+SUMS_ARE_OFF_BY_ABOUT_HALF_IN_100.md and the sum
+b7827_knee.reads.json at db9c49a8e.
+MISSES, first: every sum of mine with the jaw box or the box
+under it laid paint and light after the knee; the setting of
+(b)'s room of 0.000058 and the least setting's TIE of 0.000012
+are far under the knee's shift, so neither is HELD until
+summed again with the knee in, NOT SUMMED; my papers of the
+knee and my 12:01 PM mail name the file lights.ts where it is
+src/world/lights.ts; the mask's z NOT READ on my px, taken as
+1; the paint factors laid on both boxes alike, where the jaw's
+paint ends not read; F190 fell in part.
+FOUND: at scale 1 the knee bites on 0.811 of the jaw box's px
+in A and 0.642 of the box under it; its factor on A's px, jaw
+mean 0.9835, least 0.843, under the jaw mean 0.9128, least
+0.479. U from G4 over U from B2 undone at scale 1.00: jaw
+1.023, 1.016, 1.009; under 1.003, 1.004, 1.001 (as read 0.877,
+0.962, 1.045; 0.902, 1.027, 1.145); greatest miss 0.0227
+against 0.145; scale 0.95 gives 0.105, 1.05 gives 0.039; the
+cheek and outer boxes as before at every scale. The cause is
+SHOWN. Paint laid before the knee over after it, the box's
+lightness: jaw (0.85, 1.00) 1.0061 and 1.0136 under; jaw
+(0.875, 0.9875) 1.0056 and 1.0116; 0.80 flat 1.0075, 1.0207;
+1.20 flat 0.9843, 0.9814. By hand, not summed: part two about
+0.994 of what my sums said, part three's lightness about 0.993
+to 0.994. F191, F192, F193 stood. A sum with the knee in on
+all four pictures is OWED. Nothing proposed in the light's
+file. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

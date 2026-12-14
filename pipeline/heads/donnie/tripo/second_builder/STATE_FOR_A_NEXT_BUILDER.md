@@ -9489,3 +9489,7 @@ Nothing named, offered or laid. No bar MET.
 Mail by 12:35 PM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
+
+## B7827 1 answered on paper (the knee bites as the page stands; undone at scale one the two U agree; my jaw sums are off by about half in 100), 12:06 PM MT Dec 14 (B7827; item 374)
+
+Paper B7827_1_1 at db9c49a8e (rule, forecasts and tool 412b3c25a, sum b7827_knee.reads.json). The knee bites on 0.811 of the jaw box's px in A and 0.642 under it. Undone at scale 1.00 the two U agree within 0.0227 (0.145 as read); the scale is sharp (0.105 at 0.95, 0.039 at 1.05). Paint before the knee over after it: 1.0056 to 1.0061 on the jaw box, 1.0116 to 1.0136 under it, for the two settings. The setting of (b)'s room 0.000058 and the least setting's TIE are NOT HELD until summed again with the knee in: OWED, no start wanted. F190 fell in part; F191 to F193 stood.
