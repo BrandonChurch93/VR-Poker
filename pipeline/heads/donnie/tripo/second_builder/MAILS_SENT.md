@@ -2687,3 +2687,19 @@ against 1.073 to 1.108) nor part two (0.956 to 0.993 against 1.022 to
 start, 12.2 MB. Read: ONE start, 275 s. FOUND, NOT MENDED: part one's range
 is by dark px out, my pictures by every px. No bar MET. By pgrep nothing
 runs. The next paper follows.
+
+## Mail on B7796 4 (next FOUND, NOT MENDED), words committed before sending, 10:31 AM MT Dec 14
+
+(142 words by wc -w)
+
+B7796 4, next FOUND, NOT MENDED, 10:31 AM MT, root 1993 MB free. MISSES
+first: my papers and today's mails said the repaint's two laughs lie inside
+part one. That holds only with two ways mixed: my pictures on every px, the
+copy's range with dark px left out. Guard: your range (1.073 to 1.108,
+1.027 to 1.093) is the dark-out one. Paper f87716f7b, item 923af4990. One
+way on both, dark out: placed 1.2750, 1.2144, 1.1978, 1.2754, 0 of 4;
+repaint 1.1379, 1.0916, 1.0984, 1.1615, 1 of 4 (film laugh in by 0.002;
+rough laugh over by 0.005). Every px on both: 0 of 4. The search's finding
+stands either way: no cheek repaint holds both parts at rest. Six forecasts
+of six stood. Which way the measure reads is yours. No bar MET. By pgrep
+nothing runs. The next paper follows.
