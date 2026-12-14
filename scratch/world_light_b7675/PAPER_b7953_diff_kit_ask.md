@@ -28,3 +28,10 @@
 - Cost (RECKONED): 25-45 s wall time, <= 0.2 MB disk (logs in /dev/shm only), ~1,500 MB peak RAM (one Chromium, MemAvailable stays > 5,000 MB).
 
 Standing: nothing named/offered/laid/joined; no bar MET; no test of record changed; both commits stay scratch; headset UNKNOWN.
+
+## B7956 Item 4: Least form of afe4d92eb1 for handLShift <= 1.0 Lab at 0 px burnt (by file, not tried)
+- Still 2 lines only (no new shader code, no X gate): src/world/lights.ts:200-201 changed from capStart: 0.30, capKnee: 0.20 to capStart: 0.44, capKnee: 0.06 (fallback if still > 1.0 Lab: capStart: 0.46, capKnee: 0.04).
+- Why (by src/world/lights.ts:1646-1649): bsNew = capStart + (bsEx * capKnee) / (capKnee + bsEx) has asymptote capStart + capKnee = 0.50, identical to afe4d92eb1 (which held max R = 252, 0 px burnt on both rough and film).
+- Why afe4d92eb1 shifts Lab more than needed (MEASURED on B7941 rough PNGs at hand.before-draw seed 1987): capStart 0.30 compresses unburnt mid-highlights (0.30 < bsY <= 0.44), producing dE = 2.97 on [548,376,598,404] (26.64% -> 0.00% burnt) and moving x=687, y=363 (R 226 -> 225), whereas clipping only burnt px to R=254 has a lower bound of dE = 0.12.
+- Raising capStart to 0.44 leaves every pixel with bsY <= 0.44 untouched (bsCapScale = 1.0), compressing only the burn shoulder above 0.44 so Sal's right hand stays at 0 px burnt while minimizing box-mean Lab shift (and dropping the 1-px F5 miss at x=687).
+- Caveat (UNKNOWN until measured): actual handLShift at hand.ante seed 42 ([556,362,590,380], tests/world.sal.bodymask.helpers.ts:159) depends on that pose's burnt share inside [556,362,590,380], not tried here.
