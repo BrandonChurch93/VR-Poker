@@ -235,3 +235,19 @@ ROUND 5, NAMED BEFORE IT IS MADE
     checked out at 07307998 and the probe copied in as
     tests/zz_potcast.test.ts, taken out after.
  g3 the top's ticks print is between 1 and 3 MB.
+
+ROUND 5 MADE 2:00:16 PM MT. Written 2:00:28 PM MT. Nothing fell.
+ g1 STOOD: the diff shows nine places (lines 114, 115,
+    273, 277, twelve lines after 386, one after 398,
+    402 and 403, one after 411, 436) and no other.
+ g2 NOT TOLD: the search printed two lines that do not
+    say it; the runner's lines are in b7715.run.
+    07307998.txt (924 bytes).
+ g3 STOOD: the top's ticks print is 1,821,428 bytes; the
+    eight prints of that start on the top together
+    2,382,192 bytes (by hand from the eight sizes).
+
+ROUND 6, NAMED BEFORE IT IS MADE
+ f4 the whole of /home/user/prints/b7715.run.07307998.
+    txt, cut -c1-320 (924 bytes)
+ g2 as before.
