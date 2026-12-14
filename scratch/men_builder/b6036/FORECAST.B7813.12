@@ -1,0 +1,11 @@
+FORECAST.B7813.12 (men_builder, 11:16 AM MT, Dec 14): the next FOUND, NOT MENDED of my own papers: the line of PAPER.B7813.9, "while s.cards is held the eyes aim at the fan's point and the table has the two men's cards in the row; how far apart NOT READ". (PAPER.B7804.8 l.33: every older one has its paper by file.) On paper, by file, no start. Pushed before the reads.
+READS, at most 260 lines, cut at 200 letters:
+- src/scenes/sal/puppet/system.ts 150-182 (pointOf and the target "cards").
+- rg in src/scenes/sal/puppet, src/scenes/men, src/scenes/vince, src/scenes/donnie (json and browser-named left out) for the words: pointOf, lookPoint, fan:, "fan", cards:, points; the lines it points at, at most 150 lines.
+- rg in config/showcase.json for the words "fan", "cards", lookPoints, at most 30 lines.
+- Sums on my own print (/dev/shm, PAPER.B7813.4): the row's middle and the left node of each man on the rider's 12 lines against the point the file gives.
+FORECAST
+- V1. The fan's point of Vince and of Donnie is a number of the man's own table (a fixed point in his seat's frame), not read from the table's things nor from his drawn hand.
+- V2. It lies 0.20 m or more from the middle of his row on the felt: through his look the eyes aim that far from the cards the table has.
+- V3. It lies within 0.15 m of his left node on the look's counts 16 to 48 (the print's places): were the row taken up (WAY T or M), the eyes and the fan would meet.
+- V4. No line read is typed, nothing is chosen.
