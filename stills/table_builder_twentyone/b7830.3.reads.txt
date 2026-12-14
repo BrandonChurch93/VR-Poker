@@ -1,0 +1,31 @@
+B7830 (3) and (4): THE READS AND SUMS OF ITEM 3 (iv), each
+named here and pushed before it is made. The table's second
+builder. Begun 12:24:32 PM MT, Monday December 14. The one
+start of B7830 2 runs beside these since 12:23:26 PM MT;
+nothing here is a vitest, tsc, chrome, build or fetch.
+
+SECOND OF MY ORDER: THE NAMES TWO PAPERS LEFT UNKNOWN
+ THE TOOL: /tmp/b7824m.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7824m.py.txt before it is run. It
+ reads my two prints (OLD = cea4e0a2, N = 5a950737) and
+ writes nothing but its own print:
+ (1) the pieces drawn at the last tick of their pot at a
+     place that is not the world's (4 on each file by
+     18393b95): pot, piece, both places, and on how many of
+     its rows it is so;
+ (2) the pieces first drawn at their end UNDER one already
+     at its end within 63 mm flat (2 pairs on N, 77 on OLD
+     by 9f5d3b95): by pot, and each pair by name where a
+     file has 6 or fewer.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824m.py > b7824m.raw.txt
+ FORECAST
+ m1 the 4 pieces are the same on OLD and N, and three of
+    them are B7640's: stack.Donnie.14 and stack.Sal.4 of the
+    pot at 28,736, stack.Donnie.8 of the pot at 57,687.
+ m2 each of the 4 is held at the last tick (the column
+    heldBy is not "-").
+ m3 each of the 4 is drawn off the world's place on more
+    than half of its rows.
+ m4 the 2 pairs of N stand on the pots at 52,447 or 62,095.
+ m5 EXIT 0 inside 60 s.

@@ -1,0 +1,46 @@
+# B7824 3 (iv), second of my order: the names two papers of mine left UNKNOWN, by sum on my own two prints, no start.
+# (1) The pieces drawn at the last tick of their pot at a place that is not the world's. (2) The pieces first drawn at
+# their end place UNDER a piece already at its end within 63 mm flat (that one 6 mm or more higher). Print only.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+FILES=(('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+E=0.005
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for label,F in FILES:
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        d=v3(c[4]); w=v3(c[3])
+        if d is None: continue
+        cur[c[1]][int(c[0])]=(d,w,c[6],c[10] if len(c)>10 else '-',c[11] if len(c)>11 else '-')
+    print(label); off=[]; land=[]; bypot=defaultdict(int)
+    for name in order:
+        rows=pots[name]; ids=sorted(rows); info={}; pn=name.split(' pot at ')[1]
+        for i in ids:
+            r=rows[i]; ts=sorted(r); fin=r[ts[-1]][0]
+            Ld=next(t for t in ts if abs(r[t][0][0]-fin[0])<E and abs(r[t][0][2]-fin[2])<E)
+            info[i]=dict(Ld=Ld,ts=ts)
+            lr=r[ts[-1]]
+            if lr[1] is not None and math.dist(lr[1],fin)>E:
+                n=sum(1 for t in ts if r[t][1] is not None and math.dist(r[t][1],r[t][0])>E)
+                off.append('      %s | %s | tick %d | world %.2f,%.2f,%.2f | drawn %.2f,%.2f,%.2f | apart %.2f mm (flat %.2f, height %+.2f) | path word %s, where %s, held by %s | rows of it drawn off the world\'s place %d of %d'%(pn,i,ts[-1],lr[1][0],lr[1][1],lr[1][2],fin[0],fin[1],fin[2],math.dist(lr[1],fin),math.hypot(lr[1][0]-fin[0],lr[1][2]-fin[2]),fin[1]-lr[1][1],lr[2],lr[3],lr[4],n,len(ts)))
+        def at(i,t):
+            r=rows[i]; ts=info[i]['ts']; return r[t][0] if t in r else (r[ts[-1]][0] if t>ts[-1] else r[ts[0]][0])
+        for a in ids:
+            t=info[a]['Ld']; pa=at(a,t)
+            for b in ids:
+                if b==a or info[b]['Ld']>=t: continue
+                pb=at(b,t); fd=math.hypot(pa[0]-pb[0],pa[2]-pb[2])
+                if fd<63 and pb[1]>=pa[1]+6-E:
+                    bypot[pn]+=1
+                    land.append('      %s | %s first at its end on tick %d at %.2f mm (the tick before at %.2f; its last height %.2f) UNDER %s, at its end since tick %d, at %.2f mm on that tick (its last height %.2f); middles %.2f mm apart flat'%(pn,a,t,pa[1],at(a,t-1)[1],at(a,info[a]['ts'][-1])[1],b,info[b]['Ld'],pb[1],at(b,info[b]['ts'][-1])[1],fd))
+    print('   DRAWN OFF THE WORLD\'S PLACE AT THE LAST TICK: %d pieces'%len(off))
+    for x in off: print(x)
+    print('   FIRST DRAWN AT ITS END UNDER ONE ALREADY AT ITS END: %d pairs | by pot: %s'%(len(land),'; '.join('%s: %d'%(k,v) for k,v in bypot.items())))
+    for x in (land if len(land)<=6 else []): print(x)
