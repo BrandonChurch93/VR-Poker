@@ -20742,3 +20742,50 @@ the box's px drew red unpainted: may be my reader's box
 carried off the painted patch, NOT SHOWN. F249 stood; F250 not
 tested; F251 stood in part, not sized. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7842 3, owed: my reader carries the jaw box off the painted patch on the laugh stills, written 1:18 PM MT Dec 14: item 385
+Item 385 (B7842 3, owed by B7842_3_1): MY READER CARRIES THE
+JAW BOX OFF THE PAINTED PATCH ON THE LAUGH STILLS, BY 10 PX
+ACROSS AND 7 TO 9 PX UP; FOUR IN TEN OF ITS PX THERE ARE NOT
+THE BOX'S SKIN. A sum on the kept stills (the four twins and
+the one start's four drawn stills); no start, no line typed,
+nothing painted, no setting chosen. Rule, b7842.patch.py and
+F252 to F254 at a505e0213 before the sum; the tool mended at
+19c95bbdd before any reading; paper B7842_3_3_MY_READER_CARRIE
+S_THE_JAW_BOX_OFF_THE_PAINTED_PATCH_ON_THE_LAUGH_STILLS_BY_10_
+PX_ACROSS_AND_7_TO_9_UP_FOUR_IN_TEN_OF_ITS_PX_ARE_NOT_THE_BOXS
+_SKIN.md with b7842_patch.reads.json (sha256 b0600d1e) at
+6dae7f256; mailed at once 1:17 PM under B7834 2 (c) (words
+f971e9a85).
+MISSES, first: the miss is mine and old: since b7709 my reader
+carries the boxes onto a laughing face by matching the picture
+and I never set that carry against a mark of known place; so
+the LAUGHS' jaw numbers of my 1:00 PM and 1:09 PM mails (red
+draws 0.93 to 0.94; 4.9 to 5.1 in 100; 1.7 in 100 in levels)
+are my reader's, not the page's, and B7842 1 took two of them;
+every laugh cell of mine on a carried box rests on that carry
+(cheek and under boxes NOT CHECKED: no hard-edged mark); the
+tool's first run fell by a name clash of mine; by my own rule
+the finding is not SHOWN (film laugh 0.0198 over 0.015 with a
+whole-px shift); the mail's gate failed at 160 and 152 before
+149.
+FOUND: rho = (drawn over twin, red) over (the same, green)
+before tone is 0.857 on the painted patch and 1 off it. In the
+carried jaw box, by the paint laid and as drawn: film rest
+0.8581, 0.8599; film laugh 0.8580, 0.9219; rough laugh 0.8557,
+0.9139; rough rest 0.8560, 0.8576. Share of the box's px drawn
+with rho over 0.93: rest 0.01 and 0.00; laughs 0.43 and 0.41.
+Least-miss shift of the paint laid (+x right, +y down): rest
+-1, 0 on both (TRIAL PASSED); film laugh 10, -9; rough laugh
+10, -7, on a carried box 22 px wide and 30 high (13 high by 33
+wide at rest: the carry changes the box's shape). With that
+shift red's factor less green's goes from 0.0731 to -0.0198
+(film laugh) and 0.0677 to -0.0147 (rough laugh): the laughs'
+jaw red is NOT the page's. What the page truly does to the jaw
+on a laugh is NOT KNOWN from these reads; at rest the reads
+hold. OWED: a carry that passes a trial against a mark (the
+face's own moved mesh, or the patch's edge); then every laugh
+cell again; until then my laugh cells are NOT HELD by me. F252
+stood; F253 in part; F254 stood on the shares, fell on SHOWN.
+No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
