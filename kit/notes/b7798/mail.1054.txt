@@ -1,0 +1,37 @@
+DISK: 1,837 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7802 3 (xvii), the next papers: whether a line scales the stack's mesh; then NOT MET's "the least counts between two men's actions: NOT READ" (number 6 of (xvi)'s list).
+FOUND: by file a man's ante comes 30 counts after its step and a bet, call or raise 60 to 210 after. By sum a push of five is on its way 42 to 44 counts. So in a night's turns no two men's pieces are both on their way.
+PAPER: agent/blender-table-trial-payhold0743 42a73a3d8a545818301634201c953141a0fe52ea, entries 45.306 to 45.314; kit/notes/b7798/sum27.py and its print.
+GUARD: none.
+
+THE STACK'S MESH (by file, 45.306 to 45.310):
+- draw.ts holds two ".scale" lines (l.195, l.1073), neither at the stack's mesh; none of translate, center, applyMatrix4, compose, makeScale, setScalar.
+- a pile's step is the box's 6 mm: things.ts l.157, l.618, l.657, l.1191; money.ts l.237.
+- NOT FOUND, NOT READ: the line that writes an instance's sixteen numbers (three greps). So "scale 1 at the draw" is NOT READ and the 0.35 mm stays by bounds, weak.
+
+WHEN A MAN'S ACTION COMES (by file on 8f1ae744; forecast first, 45.311):
+- src/game/gaps.ts l.18 manAnte 0.5 s; l.27 manMove 1 to 3.5 s; l.39 potPush 2.5; l.43 manMatchesKeys 1.5. The numbers are in that file, not in config.
+- src/game/night.ts l.181 waitBefore(step): l.186 an ante waits manAnte; l.210, l.211 a turn waits manMove; l.233 to l.236 the wait counts from when the step came up.
+- config/showcase.json l.547 to l.549: bets of 1 and 2 stacks, 2 raises a round. By sum at most 6 stacks an action; the game's rule lines NOT READ.
+BY SUM, WEAK (sum27.py; my kept way in; today's gap of 3 counts):
+- one piece is on its way 30 to 31 counts (Donnie, Vince), 30 to 32 (Sal); a push of five 42 to 44; of six 45 to 47; of ten 57 to 59.
+- a turn comes 60 counts at the least after the last action: no two men's pieces both on their way for a push of 10 or fewer.
+- the antes are 30 counts apart, one stack each: 0 counts with both on their way for Donnie's then Vince's and Vince's then Sal's, by a margin of 0 to 1 count.
+- so the pairs of two pieces both on their way that a night has are within one man's own push: 8 of a push of five's 10 at today's gap, 0 from a gap of 18 counts ((xv)).
+- with a hand: NOT SUMMED. One road; (xv)'s 43 for a push of five lies within 42 to 44.
+FORECASTS: "config holds the wait": FELL. "60 counts or more between two men": FELL for the antes (30), STOOD for a turn. "A push of five 40 to 60 counts": STOOD. "A cap under 11 stacks": STOOD. "No line scales the mesh": STOOD as far as the greps reach.
+SLIPS: paper 45.313 gave wrong line numbers of night.ts (set right in 45.314 and above). Paper 45.314 says the men ante Donnie, Vince, Sal "by game.ts l.443": that line takes menInOrder, whose order is NOT READ; I took the config's order without the player.
+Files opened outside the table's folder: src/game/gaps.ts, night.ts (l.176 to l.236 in part), "Seconds" lines of player.ts, numbers.ts, transcript.ts, events.ts; config/showcase.json. None of the men, of src/hands, of src/shop or of a head.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:54 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 42a73a3d, 10:54:32 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 42a73a3d, kit/notes/NOTMET.table.md, 132 lines; nothing taken off; one Added, 45.314.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: the next line of NOT MET a paper can move, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:54:58 AM MT, Dec 14.

@@ -8961,3 +8961,11 @@ FORECASTS of 45.311: "config holds a number of seconds for a man's wait": FELL (
 NO SECOND ROAD for sum27's numbers beyond (xv)'s "4 * gap + 31" for a push of five (43), which lies within 42 to 44.
 Files opened outside the table's folder: src/game/gaps.ts l.14 to l.48, src/game/night.ts l.176 to l.183 and l.209 to l.236 and its "Seconds" lines, src/game/player.ts and numbers.ts, transcript.ts, events.ts by their "Seconds" lines alone, config/showcase.json. None of the men, of src/hands, of src/shop or of a head.
 Nothing named, offered or laid. No bar MET.
+
+## 45.315 (10:55:29 AM MT, Dec 14) the mail of 10:54:58 AM as sent (kit/notes/b7798/mail.1054.txt, 3,918 characters by wc -m with the mark, the clock one more); the next paper: EVERY drawn kind against its kind's box (45.305 read the stack alone; 45.250 the cigar box's lid), and menInOrder's order
+READS NAMED NOW: src/game/numbers.ts by grep -n "menInOrder" (the lines found, cut to 200 characters); draw.ts l.440 to l.462 (PROP_GLB_NAME whole); kinds.ts by grep -n "k\(\"" (each kind's line, cut to 150 characters); pipeline/blender/table/table_props.film.stats.json and .rough.stats.json: of each entry its name, kind and boundsYUp min and max (a python read that writes nothing); the JSON part of public/models/table/table_props.film.glb and .rough.glb: of each node named in PROP_GLB_NAME that holds one mesh and no scale, turn or shift, its POSITION least and most (a second road). Nothing inside references/approved.
+FORECAST, pushed before the reads:
+- menInOrder is the config's order without the player: Donnie, Vince, Sal.
+- of the kinds drawn from table_props, 3 or more have drawn bounds over the kind's box by more than 1 mm on some axis (film); the card is within 0.5 mm on all three; the roll within 2 mm; no kind is drawn under its box by more than 2 mm on any axis.
+- the two roads agree to 0.01 mm for every node read by both.
+Nothing named, offered or laid. No bar MET.
