@@ -1,0 +1,72 @@
+B7810 6, PAPER TWO OF THREE: 2496666c
+The fault FOUND, NOT MENDED on my scratch tree 2496666c
+(cea4e0a2 + order C): ONE drawn step of 97.68 mm. The least
+change that would mend it. On paper, from my own prints, seed
+2 alone. No start; nothing typed in the game's files. The
+table's second builder, written 11:43:06 AM MT, Monday December
+14. Every number NOT CAST by the first table. Headset:
+UNKNOWN. Nothing called MET or NOT MET.
+
+MY MISSES: none new since paper one (54b7e637); its three
+ stand.
+GUARD: nothing in B7810 6 differs from my papers.
+
+READS: no new read and no new run. This paper stands on
+ b7810f.raw.txt (the run of 11:40:37 AM, its forecast pushed
+ first at c7dbc619) and on my papers of B7546 and B7599,
+ read whole by round 2 of b7810.6.reads.txt.
+
+THE FAULT (b7546.paper.txt part 4): Donnie's pot at 62,095,
+ stack.Donnie.18. On ticks 62,121 to 62,125 C draws steps of
+ 30.09, 28.81, 27.53, 26.25, 24.97 mm where cea4e0a2 draws
+ 47.53 to 34.42; on 62,126 C is drawn at cea4e0a2's place by
+ ONE step of 97.68 mm. For five ticks a later end was read
+ for the piece; on the sixth it was not.
+
+THE LEAST CHANGE: ONE condition in lowerEndOf (onmove.ts),
+ typed on scratch as 5a950737 over 2496666c: 2 lines in, one
+ of them a comment, 0 out (MEASURED: git diff --numstat
+ 2496666c 5a950737: 2 0 src/scenes/table/onmove.ts). A stack
+ still on a way of the clock whose way ends after this one's
+ is passed by when the later end is read.
+ THIS ONE IS NOT A SUM: it was MEASURED by the one start of
+ B7599 on 5a950737 (b7599.paper.txt):
+  drawn steps over 50.005 mm: N 0, C 1, cea4e0a2 0;
+  the longest in N 48.590 mm, the same row as cea4e0a2's;
+  Donnie.18 on 62,121 to 62,125: 0.00 mm from cea4e0a2's
+  rows; its step on 62,126: 30.62 mm, as cea4e0a2's.
+ MEASURED today by my read on the two prints (b7810f.raw.txt)
+ C against N:
+                            C     N
+  pairs higher first        0     0
+  steps of +6.000 mm        7     7
+  steps of -6.000 mm        9     9
+  steps of another size     7     7
+  pairs at one height       7     7
+  pairs from under         52    51
+  pairs from over         195   195
+ So the condition keeps what order C brought (0 pairs higher
+ first on each of the 12 pots) and takes the one step away.
+ N against C by rows (b7599.paper.txt): 25 rows with another
+ drawn place, on 2 pieces of 2 pots (Donnie.18 of 62,095, 5
+ rows; Vince.14 of 48,545, 20 rows).
+
+A LESSER CHANGE THAN ONE CONDITION: none. Another change of
+ the same size, NOT SUMMED: to hold the end read on a slide's
+ first tick for the whole slide. By the rows alone (b7546
+ paper, a fit and not a cause) the slide of 15 ticks would
+ be about 24 and end near 62,144: later, not sooner. My
+ prints do not hold the slide's rule, so that sum is not
+ made: UNKNOWN.
+
+WHAT THE CONDITION LEAVES, FOUND, NOT MENDED on 5a950737:
+ the 9 steps down of 6.000 mm and the 7 up (paper three);
+ the pairs from under and from over (paper one, fault 3);
+ Donnie.18's step of 30.62 mm on 62,126, as on cea4e0a2.
+ NOT MEASURED: any other seed; the rows of record on
+ 5a950737 (no p2 was run on it).
+
+STANDING: 2496666c and 5a950737 are MY SCRATCH TREES, one
+ seed; the game as joined UNKNOWN. Nothing typed today,
+ nothing chosen, named, offered or laid. No file of record
+ changed.
