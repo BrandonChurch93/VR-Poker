@@ -70,3 +70,7 @@ read)
  Beside c the diff printed its two header lines with a time of
  the pipe; no file's time.
  No further read is named in this file.
+
+CORRECTION, written at 10:52:13 AM MT: round 2 as made, e, says
+my table paper has "223 lines". I had not counted it. By wc -l
+it has 218 lines. A number written without a command is a miss.
