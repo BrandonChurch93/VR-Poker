@@ -1,0 +1,28 @@
+B7836 (4), after (iii): THE SIX ROWS THE PRINT OF B7830 (2)
+DOES NOT NAME, BY NAME, FROM THE FILE. THE READS, named
+before each. The table's second builder. Named 1:02:00 PM
+MT, Monday December 14. By git and my own print; no start.
+(4)(iii) is pushed: b7836.4iii.paper.txt, 8cefb5dc, 137
+lines. Three of the six are the expected fails, named in
+0deff434; three more passed and are not named.
+
+ROUND 1, named before it is made:
+ a. my own print /home/user/prints/
+    b7830.headdrawn.1679c4e3.raw.txt, lines 54 to 66,
+    folded at 190 columns (the rows it names).
+ b. git show 07307998:tests/men.headdrawn.test.ts, lines
+    303 to 308, 419 to 423, 443 to 446, 453 to 456, 479 to
+    482, 488 to 491, folded at 190 columns (the names of
+    the rows at 307, 422, 445, 455, 481, 490 and what
+    opens them; the rows at 375, 386, 409 are read
+    already).
+ FORECAST
+ r1 the row at 307 stands in a loop of 2 and gives 2 rows;
+    with 3 and 3 at 375 and 386, 1 at 409 and 1 each at
+    422, 445, 455, 481, 490 that is 14.
+ r2 the print names the rows that took long (each with
+    its ms) and leaves out passed rows that took little:
+    the 3 passed rows not named are among those at 422,
+    445, 455, 481, 490.
+ r3 the 8 named: 2 of line 307, 3 of line 375, 1 of line
+    409, 2 of the last five.
