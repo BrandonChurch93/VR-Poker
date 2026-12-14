@@ -99,9 +99,25 @@ to 111, 163; 90ee9145 and the paper of entry 48).
  of its 23 pots TOP's pieces are drawn leaving on one
  tick; there 61,726 | 4,288 pair-ticks, and 47,952 | 0
  with a piece drawn off while its thing still lies.
+ WHERE THE PAIRS LIE (1a943bd2, 6ab61e06): in the six
+ pots, pair-ticks with a piece drawn under way: TOP
+ 23,124, the cut by nth alone 3,086, OLD 913, N 926;
+ with both pieces drawn before they leave (the heap
+ as it lay): TOP 60, the other three 551 each.
+ ON SEED 1987 (70a28bbd, 87342481): in its 16 pots 241
+ of TOP's 266 pieces are drawn leaving before their
+ thing, none of OLD's or N's; TOP's longest run of one
+ pair is 130 ticks, OLD's 104.
+ THE PILE'S RULE, BY FILE (e14e6878): pileAt of
+ things.ts (446; 628 to 671) reads each thing's own
+ place and passes by a thing whose data.path is set
+ unless its takeSince is a number (169, 652). ON THE
+ PRINT (cbfbe46f): 22,967 of TOP's 23,124 have my
+ probe's word "path" on both pieces; my probe prints
+ no takeSince.
 
-NOT READ: pileAt (whether it counts a piece still under
-way; "the same pile top" hangs on it); goTicksBy;
+NOT READ: whether takeSince is set on a piece of a pot
+(the pile's rule hangs on it: e14e6878); goTicksBy;
 cards.ts after line 215; whether the hand gives the
 five pots my probe marks "[hand]" no steps (on the
 prints they go as the one marked "[alone]" does:

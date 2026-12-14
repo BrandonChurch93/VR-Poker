@@ -154,3 +154,10 @@ THE PLAIN PAGE TOUCHED AGAIN (my own default; written
  FORECAST p2: the page has a line that holds
  "pileAt" among its NOT READ, between lines 93 and
  125.
+ The read made 4:01:32 PM MT; p2 STOOD (line 103).
+ The edit made 4:01:55 PM MT: 16 lines after line 101
+ (where the pairs lie; seed 1987; the pile's rule by
+ file and on the print) and the first two lines of
+ NOT READ set to what entry 62 read. 141 lines. The
+ head's time is not touched: lines 1 to 59 were not
+ named and are not read.
