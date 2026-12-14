@@ -50,3 +50,42 @@ ONE SUM, NAMED BEFORE IT IS MADE
  g9 on seed 1987 7 pots marked [hand] are ONE.
  g10 in every ONE pot the things leave over a span
     of 3 x (pieces - 1) ticks.
+
+g6 MADE 4:58:55 PM MT, exit 0; written 4:59:37 PM MT.
+Its whole print is b7976e.raw.txt (30 lines).
+ FELL, written before anything further: g7 (by this
+ rule 18 pots of 23 are ONE on seed 1987, not 16,
+ and 8 of 12 on seed 2, not 6: the six named and
+ 8,548 and 43,848 beside them) and g9 (9 pots
+ marked [hand] are ONE on seed 1987, not 7).
+ g8 STOOD: [alone] 9 of 9 ONE on seed 1987, 1 of 1
+ on seed 2 (15,661).
+ g10 NOT YET TOLD (a sum on the print is named
+ below).
+ SUM lines: seed 1987 "alone ONE: 9; hand ONE: 9;
+ hand not: 5"; seed 2 "alone ONE: 1; hand ONE: 7;
+ hand not: 4". So g3's 14 and 9 STOOD by the tool.
+ My rule here is not the rule of my earlier count
+ (16 and 6); which rule that was: NOT READ now.
+THREE LOOKS MORE, NAMED BEFORE THEY ARE MADE
+(R is /home/user/prints/b7976e.raw.txt; O1 and O2
+are my prints of OLD, b7611.potcast.cea4e0a2.s1987.
+ticks.txt and b7640.potcast.cea4e0a2.s2.ticks.txt)
+ g11 awk '$11=="ONE"{n++; if($9==3*($4-1))k++}
+     END{print n, k}' R; awk '$11=="ONE"{print $3,
+     $2, $7-$1}' R | sort | uniq -c | tr '\n' ';';
+     awk '$11=="ONE"{print $9}' R | sort -n | sed
+     -n '1p;$p' | tr '\n' ' '
+ g12 for P in O1 O2: head -1 P | cut -f2-10 | tr
+     '\t' '|'
+ g13 only if g12 gives "tick|id|nth|world mm|drawn
+     mm|step mm|path|stamp|alone" on both: python3
+     /tmp/b7976e.py O1 O2 >
+     /home/user/prints/b7976e.old.raw.txt; its print
+ FORECAST
+ g14 g11: 26 and 26; [alone] 5 ticks after the
+     push on 10 of 10; the span 9 to 105.
+ g15 g12 gives those nine names on both.
+ g16 on OLD no pot marked [alone] is ONE.
+ g17 on OLD the pots marked [hand] that are ONE on
+     the top are ONE too: 9 and 7.
