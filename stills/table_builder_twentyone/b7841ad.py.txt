@@ -1,0 +1,56 @@
+# My default, entry 29: by sum on three prints in hand (seed 2), no start. THE FF PAIR-TICKS of tool aa (two pieces
+# of a pot drawn in one another by tool i's rule, each drawn within 1 mm flat of the drawn place of its FIRST row and
+# not within 1 mm flat of that of its last row): by pot; the pairs; how many have the THINGS in one another too (the
+# same rule on the thing's own place); how many have each piece drawn within 0.01 mm of its thing; the longest
+# stretch of one pair. Print only.
+import math, bisect
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+def st(p,first,last):
+    if math.hypot(p[0]-last[0],p[2]-last[2])<1: return 'E'
+    if math.hypot(p[0]-first[0],p[2]-first[2])<1: return 'F'
+    return 'W'
+def inone(p,q): return math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,w))
+    tot=thing=same=0; bypot={}; best=(0,)
+    for pot in sorted(pots):
+        ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+        last=[pots[pot][i][-1][1] for i in ids]; first=[pots[pot][i][0][1] for i in ids]
+        a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks); run={}; pr={}
+        for t in range(a,b+1):
+            pl=[]
+            for k,i in enumerate(ids):
+                j=bisect.bisect_right(ticks[k],t)-1
+                pl.append(pots[pot][i][j] if j>=0 else None)
+            now=set()
+            for x in range(len(ids)):
+                if pl[x] is None: continue
+                for y in range(x+1,len(ids)):
+                    if pl[y] is None: continue
+                    p,q=pl[x][1],pl[y][1]
+                    if not inone(p,q): continue
+                    if st(p,first[x],last[x])!='F' or st(q,first[y],last[y])!='F': continue
+                    tot+=1; now.add((x,y)); pr[(x,y)]=pr.get((x,y),0)+1
+                    thing+=inone(pl[x][2],pl[y][2])
+                    same+=math.dist(p,pl[x][2])<0.01 and math.dist(q,pl[y][2])<0.01
+            for k in now:
+                s=run.get(k,(t,0)); run[k]=(s[0],s[1]+1)
+                if run[k][1]>best[0]: best=(run[k][1],pot,ids[k[0]],ids[k[1]],run[k][0],t)
+            for k in [k for k in run if k not in now]: del run[k]
+        if pr: bypot[pot]=(sum(pr.values()),len(pr),len(ids))
+    print('=== '+LABEL)
+    print('FF pair-ticks: %d, in %d pots of %d, of %d pairs; with the things in one another too: %d; with each piece drawn within 0.01 mm of its thing: %d'%(tot,len(bypot),len(pots),sum(v[1] for v in bypot.values()),thing,same))
+    if best[0]: print('  the longest stretch of one pair: %d ticks, the pot at %d, %s with %s, ticks %d to %d'%best)
+    for pot in sorted(bypot): print('  pot at %d (%d pieces): FF pair-ticks %d, pairs %d'%(pot,bypot[pot][2],bypot[pot][0],bypot[pot][1]))

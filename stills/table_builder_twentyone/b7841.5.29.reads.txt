@@ -15,3 +15,28 @@ READS OF MY OWN, NAMED BEFORE THEY ARE MADE:
     (9 lines).
 No file of record, no source and no print of another
 is read here.
+
+READS MADE 2:54:14 PM MT (r1: 45 lines; r3: 9 lines);
+ r2 NOT MADE, not needed (the numbers are in r3).
+ Written 2:54:48 PM MT.
+A TOOL, /tmp/b7841ad.py (pushed beside this as b7841ad.
+ py.txt), parsed, not yet run. THE RULE: tool aa's FF
+ pair-ticks (two pieces of a pot drawn in one another,
+ each drawn within 1 mm flat of the drawn place of its
+ first row and not of its last), by pot; the pairs;
+ how many have the THINGS in one another too; how many
+ have each piece drawn within 0.01 mm of its thing;
+ the longest stretch of one pair. Run as: python3 /tmp
+ /b7841ad.py > /home/user/prints/b7841ad.raw.txt; one
+ run; on the screen at most 40 lines.
+ FORECAST
+ U1 the totals are 511 | 1,002 | 1,002 (tool aa).
+ U2 on each tree 9 in 10 or more of the FF pair-ticks
+    have the things in one another too.
+ U3 OLD and N give the same pots and the same count
+    in each pot.
+ U4 the top has FF in fewer pots than OLD.
+ U5 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN.
