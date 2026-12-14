@@ -1,0 +1,28 @@
+MY OWN DEFAULT, ENTRY 60 (set down here; a sum on
+prints in hand, forecast first, said in my next
+mail): WHAT THE PAIRS ARE: each pair-tick put by
+where its two pieces are DRAWN on that tick (before
+they leave, at their end, or under way), for the
+top and OLD on both seeds. Entry 59 left it NOT
+TOLD what OLD's long runs are. The table's second
+builder. Written 3:54:12 PM MT, Monday December 14. No
+start; no removal; nothing typed in any file of
+record.
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841bb.py
+ (pushed with this line as b7841bb.py.txt; its rule
+ is in its head; parsed, "parse ok"; a parse is not
+ a start). ONE run: python3 /tmp/b7841bb.py >
+ /home/user/prints/b7841bb.raw.txt, then the raw
+ whole, at most 10 lines, each cut at 260. Nothing
+ beside it.
+ FORECAST
+ e1 the sums of pair-ticks are those of entries 44
+    and 55 (seed 2: 23,196 and 2,636 | 1,476 and
+    2,374; seed 1987: 61,726 and 3,312 | 4,288 and
+    3,170).
+ e2 on OLD, in the pots of the first kind, on both
+    seeds, at least 60 in 100 of the pair-ticks hold
+    no piece under way.
+ e3 on OLD "both BEFORE" is over 0 on both seeds.
+ e4 on the top, in the pots of the first kind, at
+    least 30 in 100 hold a piece under way.

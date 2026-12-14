@@ -1,0 +1,56 @@
+# My default, entry 60: by sum on four prints in hand, no start. Tool av's pair rule (the two DRAWN places under
+# 63 mm apart on the ground and under 5.995 mm apart in height; a piece's place on a tick is its last row at or
+# before it). Each pair-tick is put in ONE of four by where its two pieces are DRAWN on that tick:
+#   a piece is BEFORE while its drawn place has not left its first row's by more than 1 mm;
+#   it is AFTER from the first tick on which its drawn place is within 1 mm of its last row's drawn place and
+#   stays so on every later row; else it is UNDER WAY.
+#   (1) both BEFORE; (2) both AFTER; (3) one BEFORE and one AFTER; (4) a piece UNDER WAY.
+# Summed over the pots where the top's drawn leaves on one tick (seed 2: entry 39's six; seed 1987: entry 55's 16)
+# and over the other pots, for the top and for OLD on each seed. Print only.
+import math, bisect
+P='/home/user/prints/'
+SETS=(('seed 2',(15661,22653,39446,48545,52447,62095),(('TOP (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD (B7640)',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'))),
+      ('seed 1987',(12733,30350,32878,40540,51583,57140,62750,67983,73248,79895,85759,94698,99002,108358,112414,121438),(('TOP (B7705)',P+'b7705.potcast.07307998.s1987.ticks.txt'),('OLD (B7611)',P+'b7611.potcast.cea4e0a2.s1987.ticks.txt'))))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for SEED,ONE,FILES in SETS:
+    for LABEL,F in FILES:
+        pots={}; pot=None
+        for l in open(F):
+            c=l.rstrip('\n').split('\t')
+            if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+            if pot is None or not c[0].isdigit() or len(c)<7: continue
+            w=v3(c[3]); d=v3(c[4])
+            if w is None or d is None: continue
+            pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,w))
+        S={True:[0,0,0,0],False:[0,0,0,0]}
+        for pot in sorted(pots):
+            ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+            Ld=[]; La=[]
+            for i in ids:
+                rows=pots[pot][i]; d0=rows[0][1]; dl=rows[-1][1]
+                Ld.append(next((t for t,d,w in rows if math.dist(d,d0)>1),None))
+                la=None
+                for t,d,w in reversed(rows):
+                    if math.dist(d,dl)<1: la=t
+                    else: break
+                La.append(la)
+            a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks); n=S[pot in ONE]
+            for t in range(a,b+1):
+                pl=[]; st=[]
+                for k,i in enumerate(ids):
+                    j=bisect.bisect_right(ticks[k],t)-1
+                    pl.append(pots[pot][i][j][1] if j>=0 else None)
+                    st.append('B' if (Ld[k] is None or t<Ld[k]) else ('A' if t>=La[k] else 'W'))
+                for x in range(len(ids)):
+                    if pl[x] is None: continue
+                    for y in range(x+1,len(ids)):
+                        if pl[y] is None: continue
+                        p,q=pl[x],pl[y]
+                        if not (math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005): continue
+                        s=st[x]+st[y]
+                        n[3 if 'W' in s else 0 if s=='BB' else 1 if s=='AA' else 2]+=1
+        for g,nm in ((True,'the pots drawn leaving on one tick on the top (%d)'%len(ONE)),(False,'the other pots (%d)'%(len(pots)-len(ONE)))):
+            n=S[g]; print('%s %s, %s: pair-ticks %d; both BEFORE %d; both AFTER %d; one BEFORE one AFTER %d; a piece UNDER WAY %d'%(SEED,LABEL,nm,sum(n),n[0],n[1],n[2],n[3]))
