@@ -22,3 +22,19 @@ SEARCH AND READS, NAMED BEFORE THEY ARE MADE:
     the giver gives null.
  d2 c1 names 4 files or fewer of src/scenes/table/,
     handsteps.ts among them.
+
+THE SEARCH AND THE READ MADE 3:32:42 PM MT; written
+ 3:32:55 PM MT. No forecast fell: d1, d2 STOOD (c1 gave
+ 12 lines in 2 files: handsteps.ts 323, 324, 338,
+ 403, 427, 428, 436, 437, 438, 479; onmove.ts 44,
+ 143. r1 was lines 209 to 238).
+ONE READ MORE, NAMED BEFORE IT IS MADE:
+ r2 git show 07307998:src/scenes/table/handsteps.ts,
+    lines 396 to 440, each cut at 260 (where lines
+    403 and 427 to 438 name mvCut and mvKnown).
+ FORECAST
+ e1 mvKnown is set to the tick on which the man's
+    action for the move is first found written, and
+    mvCut is written on that same pass.
+ e2 before that pass a thing's mvCut is not set at
+    all (so String of it is "undefined").
