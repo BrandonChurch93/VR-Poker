@@ -1,0 +1,15 @@
+B7841 (5), MY OWN LIST, ENTRIES 5 AND 6: WHICH STEP IS
+THE ONE MORE AT n 3; THE STEP ONTO THE END TICK UNDER
+THE SPREAD. The table's second builder. Written
+1:45:50 PM MT, Monday December 14. Reads of my own papers
+named here before they are made; no start, no source
+read. Names with KEY left out; a search prints name and
+line number alone.
+
+ROUND 1, NAMED BEFORE IT IS MADE
+ k1 grep -n -i -E 'one more|spread' over the names in
+    /home/user/prints that begin b78 and hold "paper",
+    cut to name and line number, head -30
+ FORECAST
+ l1 both are named in a paper of B7830 (3)(iv) (one of
+    iv8 to iv11), within 30 lines of each other.
