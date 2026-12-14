@@ -9497,3 +9497,7 @@ Paper B7827_1_1 at db9c49a8e (rule, forecasts and tool 412b3c25a, sum b7827_knee
 ## B7827 3 answered on paper (the one start SPENT: four stills back in 300 s; the least setting as drawn FALLS, part two at rest under its floor by 0.021), 12:19 PM MT Dec 14 (B7827; item 375)
 
 Paper B7827_3_1 at df33b1309 (line, gates, forecasts 08807ed31; second read's rule 924bd351d). Film stills drawn at 124.0 and 117.1 s on the tool's clock, rough at 28.0 and 23.9; whole 300 s; least memory 2,017 MB. Drawn on the twins' boxes, part two: 1.0014, 1.0285, 1.0351, 1.0021 (my sums 1.0220, 1.0591, 1.0673, 1.0226). The three FALL by 0.0206 at film rest; part one over its ceiling at rest by 0.0046 and 0.0055; the film laugh holds all four. Burnt share of the cheek box 0.0028, 0, 0.0039, 0.0029. No count of mine of settings that hold is HELD. Kept: b7827_one_start.* records and logs; stills in /dev/shm/s1/b7827. F196, F197 fell; the rest stood.
+
+## B7827 5 (i), second of the three, answered on paper (green and blue have no texel ceiling inside my searches; red binds at 1.34 to 1.38), 12:22 PM MT Dec 14 (B7827; item 376)
+
+Paper B7827_5_1_1 at f5db01a88 (rule, forecasts and tool 12836ceb4, sum b7827_ceil.reads.json). Green and blue first clip at 3.85 (film patch), 4.27 (rough patch), 4.48 on the cheek box's texels, 3.14 on the jaw box's; the searches went to 2.40 and 1.10. Red: first clip on the cheek box's texels 1.342 (film), 1.355 (rough); 5 in 100 at 1.383 on both; the grids' greatest red 1.35 is at the first clip. F204, F205 fell in part; F206, F207 stood.

@@ -20372,3 +20372,35 @@ than summed beyond the knee: NOT KNOWN, OWED by a sum on the
 scratch head's texels. F194, F195, F198 to F203 stood. No
 setting chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7827 5 (i): the texel ceilings for green and blue, written 12:22 PM MT Dec 14: item 376
+Item 376 (B7827 5 (i), the second of the three): GREEN AND
+BLUE HAVE NO TEXEL CEILING INSIDE MY SEARCHES (FIRST CLIP AT
+3.85); RED IS THE CHANNEL THAT BINDS, AT 1.34 TO 1.38. A sum
+on the page's two head files as they stand (film db9ba1f1,
+rough 6d6ee6fb, read only); no head written, nothing painted,
+no start, no copy opened. Rule, forecasts F204 to F207 and the
+tool b7827.ceil.py at 12836ceb4, before the run; paper B7827_5
+_1_1_GREEN_AND_BLUE_HAVE_NO_TEXEL_CEILING_INSIDE_MY_SEARCHES_T
+HE_FIRST_CLIP_IS_AT_3_85_RED_IS_THE_CHANNEL_THAT_BINDS_AT_1_34
+_TO_1_38.md and the sum b7827_ceil.reads.json at f5db01a88.
+The first of the three (why the two U differ) stands answered
+by 3eaee61f7 and db9c49a8e.
+MISSES, first: not blind to the make's json; F204 and F205
+fell in part (the first clip of green and blue forecast lower
+than it is); the jaw's sets printed at the cheek's factors say
+nothing and are not used; a ceiling here is a texel's on the
+paint alone, not what the light does after.
+FOUND: green and blue, first texel to clip: the cheek box's
+texels 4.48 and 4.63 (film), 4.48 and 4.71 (rough); the cheek
+patch's 3.85 and 4.00 (film), 4.27 and 4.55 (rough); the jaw
+box's 3.14 and 3.59, 3.18 and 3.64; my searches went to 2.40
+on the cheek and 1.10 on the jaw, so the green and blue
+ceiling never bound. Red binds: on the cheek box's texels the
+first clip at 1.342 (film), 1.355 (rough), 5 in 100 at 1.383
+on both; the grids' greatest red 1.35 is at the first clip; at
+the least setting 0.0204 of the film blotch's texels and 0.002
+of rough's clip in red, none of the cheek box's to four
+places. The jaw's red is painted down: no ceiling. F206, F207
+stood. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
