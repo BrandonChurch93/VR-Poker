@@ -1,0 +1,14 @@
+MY OWN DEFAULT, ENTRY 30 (set down here; B7901 4 c):
+THE PAIR-TICKS DRAWN IN ONE ANOTHER BY POT AND BY KIND,
+WITH MY PROBE'S MARK OF THE POT ("[hand]" or "[alone]")
+BESIDE EACH. The table's second builder. Written
+2:55:57 PM MT, Monday December 14. A paper by sum on
+three prints in hand; no start; no removal; nothing
+typed in any file of record.
+READS OF MY OWN, NAMED BEFORE THEY ARE MADE, so that
+no table already on paper is made twice:
+ r1 my paper b7841.5.22.paper.txt, whole (wc -l
+    first), on the screen at most 90 lines.
+ r2 my paper b7841.5.20.paper.txt, lines 1 to 60.
+No file of record, no source and no print of another
+is read here.
