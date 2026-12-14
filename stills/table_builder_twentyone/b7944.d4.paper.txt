@@ -1,0 +1,76 @@
+MY OWN DEFAULT, ITEM 4: THE PIECES WHOSE ROWS END
+WITH THE DRAWN PLACE AWAY FROM THE THING, ON THE
+EIGHT PRINTS IN HAND OF THE TWO SEEDS. The table's
+second builder. Written 4:36:53 PM MT, Monday December
+14. Sums on prints in hand, each named whole in a
+pushed line first (b7944.d4.reads.txt, 73 lines,
+commits e597a3a4 to this one's parent); no start;
+no removal; nothing typed in any file of record.
+Every number here is cast by my probes' prints and
+NOT CAST by the first table. Headset: UNKNOWN.
+OLD, N, C and A are my scratch trees; nothing is
+offered. Each probe gives a piece no further row
+after 8 still counts, the top's (ninth, tenth) by
+a count that asks the drawn place at the thing,
+the others by an earlier count that does not
+(b7944.d3c.paper.txt, a).
+
+MEASURED (the two awks named whole in the reads
+file; run 4:36:00 and 4:36:27 PM MT). A piece is
+counted once a pot; its LAST row; the gap is from
+the thing's place to the drawn place.
+ SEED 1987 (388 pieces on each print)
+  PRINT              LAST ROW APART   OVER 300 mm
+  top  b7705 (07307998)      2             0
+  OLD  b7611 (cea4e0a2)      4             2
+  N    b7622 (5a950737)      4             2
+  C    b7611 (2496666c)      4             2
+  The 2 on every print, each 0.01 mm: stack.Sal.19
+  (11th pot, last tick 62,833), stack.Vince.27
+  (16th, 89,998).
+  The 2 more on OLD, N and C, the same on the
+  three: stack.Sal.10 (4th pot, last tick 25,098,
+  314.14 mm), stack.Sal.47 (19th, 104,169, 349.23
+  mm).
+ SEED 2 (200 pieces on each print)
+  PRINT              LAST ROW APART   OVER 300 mm
+  top  b7715 (07307998)      1             0
+  OLD  b7640 (cea4e0a2)      4             3
+  N    b7599.p3 (5a950737)   4             3
+  A    b7494.p4 (1679c4e3)   4             3
+  The 1 on every print, 0.01 mm: stack.Vince.9
+  (12th pot, last tick 69,872).
+  The 3 more on OLD, N and A, the same on the
+  three: stack.Sal.4 (4th pot, last tick 28,774,
+  309.42 mm), stack.Donnie.14 (4th, 28,780, 350.31
+  mm), stack.Donnie.8 (10th, 57,728, 378.54 mm).
+ No piece is undrawn at its last row on any print.
+
+WHAT IS FOUND
+ a. On the prints of my scratch trees the earlier
+    rule ended the rows of 2 pieces of 388 (seed
+    1987) and 3 of 200 (seed 2) while the drawn
+    place stood 309 to 379 mm from the thing. They
+    are the same pieces at the same ticks on every
+    scratch tree's print of a seed.
+ b. On the top's prints no piece ends so; 3 end
+    0.01 mm apart.
+ c. SO the cut of the earlier rule is of 5 pieces
+    in 4 pots (seed 1987 the 4th and 19th; seed 2
+    the 4th and 10th), not of the prints at large.
+
+FORECASTS
+ FELL: t1. STOOD: t2, t3, t4, u1, u2.
+
+WHAT THIS PAPER DOES NOT TELL
+ - How many pair-ticks those 5 pieces would have
+   added to OLD's, N's, C's and A's columns in my
+   entries 44 to 69 and B7944 3; whether those 4
+   pots are among the pots counted there.
+ - What a scratch tree draws after such a piece's
+   last row: a matter of a run. No start is asked.
+ - Why 3 pieces end 0.01 mm apart on every print.
+ - C on seed 1987 beyond this one count.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
