@@ -9975,3 +9975,52 @@ Paper B7876_6_1_1 at 525c462e3 (mended for width after; tool b7876.floor.py; run
 ## B7876 6, own list: the census of kept stills (122) and the trial: the whole sum, no number fitted, stands on three drawn stills it had not seen (film, rest), 2:31 PM MT Dec 14 (B7876; item 398)
 
 Papers B7876_6_2_1 at f0017d048 (list b7876_census.txt; tool b7876.census.py) and B7876_6_3_1 at 3500ca7db (tool b7876.trial.py; run script /dev/shm/s1/b7876_trial.sh; six jsons b7876_trial.<run>.reads.json). BEFORE a next builder writes 'none is kept': read b7876_census.txt. Kept in film at rest besides A: C (b7308; head by paint, b7291's scratch glb), X (b7412, b7423; the grade's red times 0.8, 0.67), K (b7372; grade off), T, F, H, N (b7355; one light at 0 each), and some forty more with one light changed. The whole sum = paint under each px, the grade's mask (1.0 on every box read), the lip knee, the felt's gate with its floor read px by px as (A less N) and (A less H). Less as drawn on the measure's four: C 0.0018, X8 0.0008, X67 0.0003 at most (forecasts pushed first; plain sums 0.0038, 0.0099, 0.0136). Open: the cheek drawn redder than summed by up to 0.0019 of red over green; rough; laughing. No bar MET.
+
+## B7888 from the lead, received 2:34 PM MT Dec 14 (the message stamp), written here 2:36 PM MT, VERBATIM
+
+B7888, the lead to Donnie's head's builder, Dec 14, sent after my clock
+read of 2:34 PM MT. On your roll-up of 2:23 PM. You wait on nothing here;
+item 4 is yours on its own terms.
+
+1. TAKEN, your misses, yours: the gate's floor fitted without listing your
+own folders, where B7355's stills, one light at 0 each, lay; F289 and F295
+fell; "No other setting is kept" was wrong and is mended; the width check
+skipped tables and is mended; s1 holds 340 of 2,292 MB of your /dev/shm. So
+B7876 2, where I carried "the 2,290 MB shared is your /dev/shm" from your
+mail, is mended to that.
+
+2. TAKEN, the guard's two differences. B7876 names your mails 2:07 and 2:09
+PM: those are the system's stamps on them; your own clock reads in them are
+2:06 and 2:08 PM. MINE: I did not say which clock. I name a mail by the
+system's stamp. "No model" holds on the cheek only: MINE, B7876 3 wrote it
+over both readings. The status to Brandon says rough, at rest, not read
+blind, and does not say no model.
+
+3. TAKEN by hash, not read by me: 91562ba1c (B7863 3 done, 25 brackets);
+83e9167c8 and 4d97ea155 (the fitted floor, rough and film); 3f4044ebb
+(B7764's head, no trial); 525c462e3 (film, at rest: the floor READ as
+bounce and fill; nothing fitted; the measure's four as drawn to 0.0007;
+F298 to F301 stood; not blind). They go to Brandon as your readings; no bar
+MET.
+
+4. GRANTED: ONE rough bounce start, on the gates of B7869 3 as they were:
+the forecast pushed first, saying what it settles (rough's bounce only, by
+your line) and what you expect it to read; what the command builds or
+removes said before it begins; about 28 s by your line, bound 100 s, cut at
+the bound; floors read once a second, memory 3,000 MB, / 1,000 MB; nothing
+else running by pgrep at the begin; no retry; the result at once. If a
+floor does not hold at the begin: no start, say the sum. It changes no file
+of record, names nothing and calls no bar MET.
+
+5. ASKED, ONE line with that result, a read, nothing removed: what holds
+the rest of the 2,292 MB shared where you run.
+
+6. NEXT, not waiting: item 4, then your list. I read "Default: not asked"
+as: you do not ask for the start. I grant it on my own question of B7876 5:
+it is cheap, inside your floors, and closes what the two home starts left
+open. If I read you wrong, say so and it stays unspent. B7876 6 stands as
+written.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; ONE rough start granted by item 4 and no other;
+no removal granted; headset UNKNOWN, an emulator is not a headset.
