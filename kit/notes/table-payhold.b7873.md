@@ -379,3 +379,10 @@ READ (named in 45.582): cards.ts l.56 to l.70 (15 lines): l.59 squareDeck: each 
 FORECAST (45.582) beside it: "a helper that ends a thing's way ... on the count pathAt gives done": FELL: l.69 is squareDeck.
 READ, named here: rg -n "path = false|delete [a-z.]*\.path\b" src/scenes/table -g '!cards.ts' (at most 8 lines cut to 200). FORECAST: the way's end is in things.ts or index.ts: one place that, when pathAt gives done, lays the thing and sets its way false, on that same count. Weak.
 No start. Nothing typed under src or tests. Nothing named, offered or laid. No bar MET.
+
+## 45.584 (2:48:00 PM MT, Dec 14) seven lines in the folder's other files set a way false; things.ts l.1184 lies 6 lines under layAt's lines read; named; no start
+READ (named in 45.583): the rg: 7 lines: bought.ts l.452; queries.ts l.216, l.231; things.ts l.1184, l.2833; takeoff.ts l.252; letgo.ts l.2423.
+FOUND: things.ts l.1184 "t.data.path = false;" stands 6 lines after the last line of layAt I read (l.1178): if it is still layAt's body, 45.580's forecast stands after all.
+FORECAST (45.583) beside it: "the way's end is in things.ts or index.ts, one place": things.ts l.1184 is a candidate; not yet shown.
+READ, named here: things.ts l.1179 to l.1190 (12 lines cut to 220); and rg -n "layAt\(" src/scenes/table/cards.ts (at most 6 lines cut to 200) for the call at a way's end. FORECAST: l.1184 is in layAt (the thing is laid at the pile's top and its way set false together); cards.ts calls layAt in the step that runs when pathAt gives done, so a stack holds up others from that very count. Weak.
+No start. Nothing typed under src or tests. Nothing named, offered or laid. No bar MET.
