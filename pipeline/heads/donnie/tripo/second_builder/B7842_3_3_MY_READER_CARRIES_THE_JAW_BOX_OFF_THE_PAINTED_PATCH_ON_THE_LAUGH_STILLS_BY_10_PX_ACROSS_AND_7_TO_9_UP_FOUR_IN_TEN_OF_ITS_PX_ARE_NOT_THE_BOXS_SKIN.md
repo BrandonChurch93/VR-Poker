@@ -104,3 +104,18 @@ laugh 0.0677 to -0.0147.
   boxes: by my paper trail, next.
 
 No bar MET. Nothing named, offered or laid.
+
+## [BRACKET, added 1:23 PM MT Dec 14; the words above are kept]
+
+By B7847_4_1_0 (f2b9fd927), a second way:
+- "10 px across and 7 to 9 px up" (the least-miss whole-px shift,
+  flat at its least) is NOT borne out. By the patch's own piece
+  the jaw patch on the laughs lies 6.4 to 6.5 px across and 0.9 to
+  3.2 px up from the carried one (edges 4 to 9 across, 0 to 3 up).
+- "A box of skin does not do that in a laugh; the carry does" is
+  WRONG: the patch as drawn is itself 27 wide by 28 high on the
+  laughs (33 by 15 at rest).
+- Standing: 0.41 to 0.43 of the carried jaw box lies off the
+  patch; the laughs' jaw numbers were my reader's.
+- This paper's title keeps the old numbers; the title is not
+  changed (a file of record is not renamed by me).

@@ -9678,3 +9678,7 @@ mine as named). B7842 3 (i) IS written (48fc5b9ab, item 384). The marks
 sum for 4 (i) was forecast and its tool pushed at a38da4604, 1:20 PM,
 before this ruling was read; not yet run. The roll-up of about 1:25 PM
 goes as B7834 3 says.
+
+## B7847 4 (i), first part, answered on paper (the carry against two painted marks), 1:23 PM MT Dec 14 (B7847; item 386)
+
+Paper B7847_4_1_0 at f2b9fd927 (rule, tool, F255 to F257 a38da4604; sum b7842_marks.reads.json; run script /dev/shm/s1/b7842_marks.sh). Trial at rest passed. On the laughs the cheek box is HELD in place (its paint as drawn within 1.2 px of the carried); the jaw box is NOT HELD (patch 6.4 to 6.5 px across, 0.9 to 3.2 up; 0.41 to 0.43 of the box off it); the under box has no mark: part three on the laughs NOT HELD by name. On the jaw patch as drawn the laughs read as rest (red 0.883 of the twin's, green and blue up 0.026 to 0.038). MISS mailed at once 1:22 PM (words 3a155f568): the 1:17 PM mail's 10 px across, 7 to 9 up fell by this second way. B7842_3_3 bracketed. Roll-up sent 1:23 PM (words f841f0d9e). OWED: B7847 4 (i) laugh numbers again; 4 (ii) the list; 4 (iii) the felt gate.

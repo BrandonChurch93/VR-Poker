@@ -20789,3 +20789,49 @@ cell again; until then my laugh cells are NOT HELD by me. F252
 stood; F253 in part; F254 stood on the shares, fell on SHOWN.
 No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7847 4 (i), first part: the carry tried against two painted marks, written 1:23 PM MT Dec 14: item 386
+Item 386 (B7847 4 (i), first part): THE CARRY TRIED AGAINST
+TWO PAINTED MARKS: THE CHEEK BOX HOLDS WITHIN 1.2 PX; THE JAW
+BOX IS OFF 4 TO 9 PX ACROSS; ON THE PATCH AS DRAWN THE PAGE
+DOES ON A LAUGH WHAT IT DOES AT REST. A sum on the kept
+stills; no start, no line typed, nothing painted, no setting
+chosen. Rule, b7842.marks.py and F255 to F257 at a38da4604
+(pushed 1:20 PM, before B7847 was read; B7847 in STATE at
+17d7c0215); paper B7847_4_1_0_THE_CARRY_AGAINST_TWO_PAINTED_MA
+RKS_THE_CHEEK_BOX_HOLDS_WITHIN_1_2_PX_THE_JAW_BOX_IS_OFF_4_TO_
+9_PX_ACROSS_AND_ON_THE_PATCH_THE_PAGE_DOES_ON_A_LAUGH_WHAT_IT_
+DOES_AT_REST.md with b7842_marks.reads.json at f2b9fd927;
+mailed at once 1:22 PM under B7834 2 (c) (words 3a155f568);
+B7842_3_3 bracketed in this item's commit.
+MISSES, first: my 1:17 PM mail's '10 px across, 7 to 9 up' (a
+least-miss whole-px shift, flat at its least) is NOT borne out
+by the patch's own piece: 6.4 to 6.5 px across and 0.9 to 3.2
+px up by its middle, 4 to 9 across and 0 to 3 up by its edges;
+the lead took the old numbers into B7847 2; B7842_3_3's
+sentence that the carry, not the skin, changes the box's shape
+is WRONG (the patch as drawn is 27 by 28 px on the laughs, 33
+by 15 at rest); the mark as drawn is picked by the drawn px
+themselves, which leans the read, not sized; the under box has
+no mark; the mail's gate failed at 160 before 149.
+FOUND: as drawn less as carried, middle dx, dy in px, overlap,
+share of my carried box inside the mark as drawn: film rest
+cheek -0.25, -1.20, 0.8733, 0.9972; jaw -1.27, -0.10, 0.8887,
+0.9884; rough rest cheek 0.18, -1.38, 0.8561, 0.9971; jaw
+-1.25, -0.33, 0.8857, 1.0000 (TRIAL PASSED); film laugh cheek
+0.71, -0.50, 0.8598, 1.0000; jaw 6.42, -3.25, 0.3720, 0.5653;
+rough laugh cheek 1.18, -0.82, 0.8311, 0.9961; jaw 6.54,
+-0.85, 0.4124, 0.5907. So on the laughs the CHEEK box is HELD
+in place; the JAW box is NOT HELD; the UNDER box has no mark
+the paint gives and every laugh number that reads it (part
+three) is NOT HELD by name. On the jaw patch as drawn, 1 px
+inside its edge, drawn over twin, r, g, b: film rest 0.8852,
+1.0314, 1.0423; rough rest 0.8859, 1.0312, 1.0312; film laugh
+0.8828, 1.0257, 1.0382; rough laugh 0.8832, 1.0276, 1.0260: on
+a laugh the page draws the jaw's patch as at rest. F255 stood;
+F256 fell on size and on the cheek; F257 stood. OWED: parts
+one and two on the laughs again with the jaw read on the patch
+as drawn (a trial at rest first); a still that would mark the
+under box is NAMED (a start with a patch painted on the under
+box), not asked, not made. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
