@@ -1,0 +1,2 @@
+table.thing.banded-stack: node scale None turn None; primitives 1; points 172; triangles 108; bounds mm [134.97, 6.35, 63.28] (least [-67.5, -3.0, -31.53], most [67.47, 3.35, 31.75]); from above: covered 8482.2 mm2 of the rectangle's 8540.8 = 99.3 in 100
+table.thing.cards: node scale None turn None; primitives 1; points 96; triangles 60; bounds mm [63.5, 1.2, 89.0] (least [-31.75, -0.6, -44.5], most [31.75, 0.6, 44.5]); from above: covered 5635.3 mm2 of the rectangle's 5651.5 = 99.7 in 100
