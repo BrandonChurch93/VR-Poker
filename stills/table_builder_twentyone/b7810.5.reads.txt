@@ -1,0 +1,25 @@
+B7810 item 5: the reads of the table's second builder, each
+named in a pushed line before it is made. No start. Nothing
+typed in the game's files. Names with KEY are left out of
+every search and listing. Begun at 11:04:44 AM MT, Monday
+December 14. J = the joined top 07307998.
+
+ROUND 1, named at 11:04:44 AM MT (beside this naming I
+listed the names in /home/user/prints that begin b7474 or
+b7346, KEY left out, to name the papers below)
+ a. my own papers, whole (cat): b7474.paper.txt and
+    b7346.result.txt, for the commands, seconds, memory and
+    disk of my two earlier starts on trees that hold J.
+ b. git ls-tree -r --name-only 07307998 -- tests, KEY left
+    out: the count of names ending .test.ts, and of those the
+    counts that begin table., scene.sal., men. and hands.
+ c. git grep -l -E 'potTo|aloneSteps|freePotPlace|handsteps'
+    07307998 -- tests ':!*KEY*': the file names alone (the
+    count, and the first 40), to say which tests of record
+    stand nearest the lines 1679c4e3 changes.
+ d. du -sm of /home/user/workspace/VR-Poker/node_modules and
+    of /home/user/workspace/VR-Poker/.git, and ls -d of
+    /home/user/scratch* and /home/user/trees* (names alone, KEY
+    left out), for the disk a scratch tree takes.
+ No file under src or config is opened; under tests no file
+ is opened, names alone.
