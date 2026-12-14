@@ -2752,3 +2752,18 @@ SENT, six mails on B7796 and B7803, by 10:53 AM MT Dec 14, high priority,
 delivered, no attachment: on B7796 four (149, 145, 142, 132 words by wc
 -w; words at 64e9ad247, a1177dc92, 99f220547, ba10969e0); on B7803
 two (147 words, words at 3b2e1f051; 137 words, words at a30854622).
+
+## Mail on B7809 (ix), (x), words committed before sending, 11:03 AM MT Dec 14
+(148 words by wc -w)
+
+B7809 in STATE (a29cc0dca). (ix), (x) on paper, 11:03 AM MT, root 1985 MB
+free. MISSES first: my third box was chosen after two reads, not by my
+rule; the rule's box (outside the jaw) measured the light and read a darker
+jaw as a MEND; two forecasts fell. Paper 366ea4ccb, item a88684e5a. (ix)
+Part three: the jaw box's lightness over the box under it, in the front
+copy's range at 4 px (rest 0.955 to 0.998). My four placed stand inside; a
+jaw darker by 0.75 misses by 0.111. Its red-over-green half all four miss:
+read, not held. (x) The 8,910: none holds. The 134,640: 59 with lightness
+(cheek red at ceiling, jaw red by 0.85, room 0.0008), none with both
+halves. Found, the light's: toward his ear my light falls by 1.7 to 2.0,
+the copy's none. No bar MET. By pgrep nothing runs. (xi) follows.
