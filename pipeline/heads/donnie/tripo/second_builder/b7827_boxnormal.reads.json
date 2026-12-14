@@ -1,0 +1,157 @@
+{
+ "what": "my boxes' middles and normals in the room by the fit of still A; a MODEL",
+ "boxes": {
+  "cheek": {
+   "px": 356,
+   "middleHead_m": [
+    0.0715,
+    -0.0471,
+    -0.003
+   ],
+   "middleRoom": [
+    0.7806,
+    1.2375,
+    0.0541
+   ],
+   "planeNormalHead": [
+    0.5949,
+    -0.0277,
+    0.8033
+   ],
+   "planeNormalRoom": [
+    -0.8076,
+    -0.0937,
+    0.5823
+   ],
+   "planeRoughness_m": 0.00147,
+   "meshNormalHead": [
+    0.5824,
+    -0.2321,
+    0.779
+   ],
+   "meshNormalRoom": [
+    -0.7752,
+    -0.296,
+    0.5581
+   ],
+   "meshNxNzLength": 0.9727,
+   "twoWaysApart_deg": 11.84,
+   "planeNormalToSeat_deg": 12.01,
+   "meshNormalToSeat_deg": 19.09
+  },
+  "jaw": {
+   "px": 344,
+   "middleHead_m": [
+    0.0505,
+    -0.1089,
+    0.0075
+   ],
+   "middleRoom": [
+    0.7729,
+    1.1783,
+    0.0299
+   ],
+   "planeNormalHead": [
+    0.5417,
+    -0.1477,
+    0.8275
+   ],
+   "planeNormalRoom": [
+    -0.8265,
+    -0.2112,
+    0.5218
+   ],
+   "planeRoughness_m": 0.00055,
+   "meshNormalHead": [
+    0.5585,
+    -0.1888,
+    0.8077
+   ],
+   "meshNormalRoom": [
+    -0.8053,
+    -0.2524,
+    0.5364
+   ],
+   "meshNxNzLength": 0.982,
+   "twoWaysApart_deg": 2.78,
+   "planeNormalToSeat_deg": 20.79,
+   "meshNormalToSeat_deg": 21.41
+  },
+  "under": {
+   "px": 424,
+   "middleHead_m": [
+    0.0518,
+    -0.1334,
+    0.0011
+   ],
+   "middleRoom": [
+    0.78,
+    1.1545,
+    0.0298
+   ],
+   "planeNormalHead": [
+    0.3955,
+    -0.8663,
+    0.305
+   ],
+   "planeNormalRoom": [
+    -0.2751,
+    -0.8994,
+    0.3398
+   ],
+   "planeRoughness_m": 0.00477,
+   "meshNormalHead": [
+    0.6712,
+    -0.3561,
+    0.6501
+   ],
+   "meshNormalRoom": [
+    -0.6424,
+    -0.42,
+    0.641
+   ],
+   "meshNxNzLength": 0.9344,
+   "twoWaysApart_deg": 39.44,
+   "planeNormalToSeat_deg": 66.34,
+   "meshNormalToSeat_deg": 27.24
+  },
+  "outer": {
+   "px": 645,
+   "middleHead_m": [
+    0.0883,
+    -0.1012,
+    -0.0597
+   ],
+   "middleRoom": [
+    0.8378,
+    1.1861,
+    0.068
+   ],
+   "planeNormalHead": [
+    0.6703,
+    -0.7364,
+    0.0916
+   ],
+   "planeNormalRoom": [
+    -0.0697,
+    -0.778,
+    0.6244
+   ],
+   "planeRoughness_m": 0.00461,
+   "meshNormalHead": [
+    0.9102,
+    -0.3746,
+    0.1766
+   ],
+   "meshNormalRoom": [
+    -0.171,
+    -0.4346,
+    0.8843
+   ],
+   "meshNxNzLength": 0.9272,
+   "twoWaysApart_deg": 25.56,
+   "planeNormalToSeat_deg": 61.3,
+   "meshNormalToSeat_deg": 42.33
+  }
+ }
+}

@@ -31,3 +31,27 @@ F234. Under-jaw box: the normal points DOWN in the room (y under
 -0.3) by both ways; jaw box between the two.
 
 No bar MET. Nothing named, offered or laid.
+
+## Added 12:51 PM MT, AFTER the first sum's output and BEFORE a second
+
+The first sum (b7827.boxnormal.py at 0de012c1b) is read. Its two
+ways lie 11.84 degrees apart on the cheek box: by the rule NOT HELD.
+Its second way is weak: it makes the normal's y from the means of x
+and z, and a mean of unit normals is short wherever they spread, so
+it OVERSTATES y. A third way, the mesh itself, by
+b7827.boxnormal2.py (pushed with this part, before it runs): the
+home tree's film head read only; triangles whose middle lies in the
+box and within 0.004 m of a seen px of it; their own vertex normals
+and their face normals, weighted by area.
+
+- The rule now: a box's normal is HELD if the mesh's vertex normal
+  and the plane's lie within 10 degrees; the vertex normal is the
+  one handed on (it is what the head's shader lights by, as far as a
+  file can say; the shader's lines are NOT READ).
+- A check printed first: the seen px lie on the mesh's vertices
+  within a few mm (the fit's frame is the mesh's).
+
+F235, not blind to the first sum. Cheek: vertex normal within 10
+degrees of the plane's, its y in the head's frame between -0.2 and
+0.05: HELD. Jaw: HELD. Under and outer: NOT held (the boxes wrap an
+edge).
