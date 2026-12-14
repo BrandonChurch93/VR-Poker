@@ -493,3 +493,15 @@ Nothing fetched, laid, checked out, built or tested. Tip held at 07307998. No ba
 Watch read 2:09:29 PM (the watch command, 1 read): the six names as before, / free 1,696 MB, chain alive, 0 vitest runs.
 
 Paper `kit/notes/whole_game_join_tools/b7773/b7812_ignore_file_row.07307998.md`. MEASURED: kit/09-QA-GAUNTLET.md line 82 gives hostcheck "nothing listed in .vercelignore is in dist/"; tools/hostcheck.mjs names the ignore file in 0 lines; the 13 PASS lines of Dec 12 hold no such line. By hand on dist (3,915 files): none of the 15 rules matches a file. Build with the ignore file applied: not made, UNKNOWN.
+
+## 2:21:07 PM MT, Dec 14 — B7879 taken; forecast pushed first
+
+MISS of mine: mail (1930) said "5 reads since 1:55 PM". By the notes: 4 reads by the watch command (1:59:08, 2:02:29, 2:05:51, 2:09:29 PM); the fifth was the clock and df only, no ref read.
+
+Watch reads since (the watch command, 2 reads): 2:14:23 PM, 2:17:44 PM: the six names as before, / free 1,696 MB, chain alive, 0 vitest runs.
+
+B7879 (lead, sent after his clock read of 2:14 PM, HIGH), STATED: (4) "hostcheck gains the line. Line 82 loses no word." (5) the change as a diff against tools/hostcheck.mjs at 07307998, in my own notes, not in tools/, nothing run, with a forecast pushed first. "No run, no build, no change in tools/ and no laying until I rule on that paper." Tip held at 07307998. Watch goes on.
+
+Guard: B7879 (2) reads main at a4d80d681. My last read of main was c65a89d6ffe8b8cddea1009dd6167884bfb25659 at 11:03 AM; main is not mine and not on my watch; no difference to my paper is claimed.
+
+Forecast: `kit/notes/whole_game_join_tools/b7773/b7879_hostcheck_ignore_row.forecast.md`. The changed copy and the diff are in /dev/shm/b7879/ (not root): diff 73 lines added, 0 removed, 4 hunks (`grep -c '^+'` less the header, 1 file); `git apply --check` in the standing tree: applies, tree status 0 after.
