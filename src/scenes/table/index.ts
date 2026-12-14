@@ -8,7 +8,7 @@
 //   3. things on a computed path move to where the path is at this tick
 //   4. the free things take clock.physicsSubsteps steps of the same length
 //   5. glasses lose what they lean past; strays of shop.alwaysComeBack are put back
-import type { Ctx, FrameInfo, HandSide, Inputs, ManState, Stage, System, Thing, Vec3, World } from "../../core/world";
+import type { Ctx, FrameInfo, HandSide, Inputs, ManState, Stage, System, Thing, Vec3, WaitingPay, World } from "../../core/world";
 import { HAND_SIDES } from "../../core/world";
 import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
@@ -30,7 +30,8 @@ import { stepBought } from "./bought";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
 import { soundMoneyLanded } from "./moneydrop";
-import { forgetSteps, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
+import { forgetSteps, stampActionNow, stampMen, type HandMoveKind, type MoveBy } from "./handsteps";
+import { drawnOnMove } from "./onmove";
 
 export * from "./layout";
 export * from "./kinds";
@@ -84,6 +85,55 @@ const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => 
   }
 };
 
+// A MAN'S PAYMENT BESIDE HIS TOP-UP WAITS FOR HIS PAYING ACTION (a trial on scratch; the lead's B6728 (5) and
+// B6759, Dec 11, 2026). The game says his top-up and his payment on one tick, and his hand tops up first and
+// pays after. Pushed on that tick, the payment took the top-up's first stacks at his hand's stand-in point and
+// they went to the pot before his paying action began. So such a payment is kept in the world
+// (`things.waitingPay`, as `waitingDeal` keeps a deal) and pushed on the first tick on which his paying action
+// has begun and as many of his stacks as it needs lie at rest on his piles, drawn where the world has them; or
+// after `PAY_WAITS_AT_MOST_STEPS`; or at once when the game says something that reads the pot or his money.
+/** STAND-IN number: how many puppet steps a held payment waits at the most before it is pushed as it was before. */
+export const PAY_WAITS_AT_MOST_STEPS = 30;
+/** A man's actions that pay: the ante's, the call's, the raise's and the bet's. */
+const PAYING_ACTIONS: readonly string[] = ["ante", "call", "raise", "push a bet"];
+/** A stack that lies at rest on a pile and is drawn where the world has it. */
+const restsAsDrawn = (world: World, t: Thing, tick: number): boolean => !t.data.path && t.where === "table" && t.heldBy === null && drawnOnMove(world, t, tick) === null;
+/** True when a top-up of this man's was shown on this tick and he is a puppet (a man with no body is paid for as before). */
+const toppingUp = (world: World, seat: ManName, tick: number): boolean =>
+  world.men[seat].from.length > 0 && world.things.list.some((t) => t.kind === "stack" && t.owner === seat && t.data.mvKind === "top_up" && t.data.mvFirst === tick && t.data.path === true);
+const holdPay = (things: World["things"], seat: ManName, stacks: number, kind: WaitingPay["kind"], tick: number) => {
+  (things.waitingPay ?? (things.waitingPay = [])).push({ seat, stacks, kind, since: tick });
+};
+/** The held payments (of one man, or all) are pushed at once, as a payment was before: `stampMen` writes their action. */
+const payNow = (world: World, tick: number, clock: Clock, seat?: ManName) => {
+  const list = world.things.waitingPay;
+  if (!list || list.length === 0) return;
+  for (let i = 0; i < list.length; ) {
+    const w = list[i]!;
+    if (seat !== undefined && w.seat !== seat) { i++; continue; }
+    list.splice(i, 1);
+    pushToPot(world.things, w.seat, w.stacks, tick, clock, { seat: w.seat, kind: w.kind }, (t) => restsAsDrawn(world, t, tick));
+  }
+};
+/** Each tick: a held payment whose man's paying action has begun, with its stacks at rest on his piles, is pushed, and his action is written on its stamps at once. */
+const payWaiting = (world: World, tick: number, clock: Clock) => {
+  const list = world.things.waitingPay;
+  if (!list || list.length === 0) return;
+  const k = clock.tickHz / clock.puppetStepHz;
+  for (let i = 0; i < list.length; ) {
+    const w = list[i]!;
+    const man = world.men[w.seat];
+    const pays = PAYING_ACTIONS.includes(man.action) && man.actionSince >= w.since - 1;
+    let resting = 0;
+    if (pays) for (const t of world.things.list) if (t.kind === "stack" && t.owner === w.seat && t.data.spot === "pile" && restsAsDrawn(world, t, tick)) resting++;
+    const ready = pays && resting >= w.stacks;
+    if (!ready && tick - w.since < PAY_WAITS_AT_MOST_STEPS * k) { i++; continue; }
+    list.splice(i, 1);
+    const took = pushToPot(world.things, w.seat, w.stacks, tick, clock, { seat: w.seat, kind: w.kind }, (t) => restsAsDrawn(world, t, tick));
+    if (ready) for (const t of took) stampActionNow(t, man, tick);
+  }
+};
+
 /** Shows what the game said. The table decides nothing of the game: it moves the things the game names. */
 const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
   const things = world.things;
@@ -91,6 +141,8 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
   switch (e.kind) {
     case "ante_paid":
     case "move": {
+      // A payment of his that still waits goes first, at once: the order shown is the game's.
+      if (e.seat !== "You") payNow(world, tick, clock, e.seat);
       if (e.kind === "move" && e.move === "fold") {
         let n = 0;
         if (cardsAt(things, "fan", e.seat).length > 0 && e.seat !== "You") layFanOnItsWay(things, e.seat, false, tick);
@@ -104,15 +156,22 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       if (e.stacks <= 0) break;
       // The player's own stacks already lie past the line where he pushed them; a man's are pushed for him.
       const there = e.seat === "You" ? takeWhereItLies(things, "You", e.stacks) : 0;
-      const how: HandMoveKind = e.kind === "ante_paid" ? "ante" : e.move === "raise" ? "raise" : e.move === "call" ? "call" : "bet";
-      if (there < e.stacks) pushToPot(things, e.seat, e.stacks - there, tick, clock, e.seat === "You" ? undefined : { seat: e.seat, kind: how });
+      const how = e.kind === "ante_paid" ? "ante" : e.move === "raise" ? "raise" : e.move === "call" ? "call" : "bet";
+      if (there < e.stacks) {
+        // A man's payment on the tick of his top-up is held until his paying action (payWaiting, below; B6759).
+        if (e.seat !== "You" && !(e.kind === "move" && e.stacksSlidBack > 0) && toppingUp(world, e.seat, tick)) holdPay(things, e.seat, e.stacks - there, how, tick);
+        else pushToPot(things, e.seat, e.stacks - there, tick, clock, e.seat === "You" ? undefined : { seat: e.seat, kind: how });
+      }
       if (e.kind === "move" && e.stacksSlidBack > 0) potTo(things, e.seat, e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
       break;
     }
     case "keys_matched":
-      pushToPot(things, e.man, e.stacks, tick, clock, { seat: e.man, kind: "call" });
+      payNow(world, tick, clock, e.man);
+      if (toppingUp(world, e.man, tick)) holdPay(things, e.man, e.stacks, "call", tick);
+      else pushToPot(things, e.man, e.stacks, tick, clock, { seat: e.man, kind: "call" });
       break;
     case "stacks_returned":
+      payNow(world, tick, clock);
       potTo(things, e.seat, e.stacks, tick, clock, byOf(e.seat, "take_back"));
       break;
     case "roll_broken":
@@ -123,6 +182,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       break;
     case "deal_started":
     case "hand_ended":
+      payNow(world, tick, clock);
       things.waitingDeal = null;
       if (cardsOf(things).some((t) => spotOf(t) !== "deck")) gatherCards(things, tick, clock, config.game.dealer as ManName);
       break;
@@ -166,6 +226,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       }
       break;
     case "pot_pushed": {
+      payNow(world, tick, clock);
       // Sal pushes the pot: each winner's even share; what cannot be shared stays in the middle.
       const share = Math.floor(potOf(things).reduce((sum, t) => sum + stacksWorth(t), 0) / Math.max(1, e.to.length));
       for (const seat of e.to) potTo(things, seat, share, tick, clock, byOf(seat, "pot"));
@@ -317,6 +378,7 @@ export const system: System = {
     world.things.happened = [];
     world.things.shownEarly = undefined;
     world.things.waitingDeal = null;
+    world.things.waitingPay = undefined;
     setTable(world.things);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
@@ -347,6 +409,7 @@ export const system: System = {
     }
     for (let i = from; i < world.game.happenings.length; i++) show(world, world.game.happenings[i]!, safeTick, clock);
     dealWaiting(world, safeTick, clock);
+    payWaiting(world, safeTick, clock);
     syncSalFan(world, safeTick);
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).

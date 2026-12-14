@@ -146,12 +146,14 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
  * the middle along a computed path. If he has too few loose stacks a roll of his is broken first, and if
  * he still has too few he pulls out more: the table shows what the game says, it does not decide it.
  */
-export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): Thing[] => {
+export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">, first?: (t: Thing) => boolean): Thing[] => {
   const loose = () => moneyOf(things, seat).filter((t) => t.kind === "stack");
   while (loose().length < stacks && moneyOf(things, seat).some((t) => t.kind === "roll")) breakRoll(things, seat, tick, clock);
   if (loose().length < stacks) bringStacks(things, seat, seat, stacks - loose().length, tick, clock);
-  // From the top of the piles down: the highest first.
-  const take = loose().sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1)).slice(0, stacks);
+  // From the top of the piles down: the highest first. With `first` (a payment the table held, index.ts
+  // `payWaiting`), the stacks it names go before the others: the ones at rest on his piles.
+  const rank = (t: Thing): number => (first && first(t) ? 1 : 0);
+  const take = loose().sort((a, b) => rank(b) - rank(a) || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1)).slice(0, stacks);
   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined));
   if (by) stampTop(take);
   return take;
