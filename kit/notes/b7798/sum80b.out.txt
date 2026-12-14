@@ -1,0 +1,205 @@
+BOUND 125 mm
+ 15, the test's fifteen, one count
+  today's rule              : 13 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 15; A's own fall-back 0; on the felt 3; second count 13 pairs, 6 levels
+  FORM A, first free of 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 89; A's own fall-back 0; on the felt 3; second count 0 pairs, 8 levels
+  lowest free of 400        :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 351; A's own fall-back 0; on the felt 3; second count 0 pairs, 5 levels
+  first free of 97          :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 89; A's own fall-back 0; on the felt 3; second count 0 pairs, 8 levels
+  lowest free of 97         :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 75; A's own fall-back 0; on the felt 3; second count 0 pairs, 5 levels
+ 16, fours, A
+  today's rule              : 13 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 17; A's own fall-back 0; on the felt 1; second count 13 pairs, 7 levels
+  FORM A, first free of 400 :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 47; A's own fall-back 0; on the felt 1; second count 0 pairs, 10 levels
+  lowest free of 400        :  0 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 351; A's own fall-back 0; on the felt 3; second count 0 pairs, 6 levels
+  first free of 97          :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 47; A's own fall-back 0; on the felt 1; second count 0 pairs, 10 levels
+  lowest free of 97         :  0 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 64; A's own fall-back 0; on the felt 3; second count 0 pairs, 7 levels
+ 16, fours, B
+  today's rule              : 10 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 17; A's own fall-back 0; on the felt 1; second count 10 pairs, 9 levels
+  FORM A, first free of 400 :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 133; A's own fall-back 0; on the felt 2; second count 0 pairs, 11 levels
+  lowest free of 400        :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 351; A's own fall-back 0; on the felt 4; second count 0 pairs, 5 levels
+  first free of 97          :  1 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 38; A's own fall-back 1; on the felt 3; second count 1 pairs, 10 levels
+  lowest free of 97         :  1 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 110; A's own fall-back 1; on the felt 3; second count 1 pairs, 7 levels
+ 28, fours, A
+  today's rule              : 24 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 33; A's own fall-back 0; on the felt 1; second count 24 pairs, 9 levels
+  FORM A, first free of 400 :  0 pairs, 16 levels,  96 mm; by the fall-back 0; highest place 68; A's own fall-back 0; on the felt 1; second count 0 pairs, 16 levels
+  lowest free of 400        :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 351; A's own fall-back 0; on the felt 3; second count 0 pairs, 10 levels
+  first free of 97          :  0 pairs, 16 levels,  96 mm; by the fall-back 0; highest place 68; A's own fall-back 0; on the felt 1; second count 0 pairs, 16 levels
+  lowest free of 97         :  0 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 77; A's own fall-back 0; on the felt 3; second count 0 pairs, 13 levels
+ 28, fours, B
+  today's rule              : 21 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 33; A's own fall-back 0; on the felt 1; second count 21 pairs, 10 levels
+  FORM A, first free of 400 :  0 pairs, 16 levels,  96 mm; by the fall-back 0; highest place 133; A's own fall-back 0; on the felt 2; second count 0 pairs, 16 levels
+  lowest free of 400        :  0 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 392; A's own fall-back 0; on the felt 4; second count 0 pairs, 9 levels
+  first free of 97          :  1 pairs, 16 levels,  96 mm; by the fall-back 0; highest place 77; A's own fall-back 1; on the felt 3; second count 1 pairs, 16 levels
+  lowest free of 97         :  1 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 110; A's own fall-back 1; on the felt 3; second count 1 pairs, 10 levels
+ 34, fours, A
+  today's rule              : 32 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 42; A's own fall-back 0; on the felt 1; second count 32 pairs, 11 levels
+  FORM A, first free of 400 :  0 pairs, 20 levels, 120 mm; by the fall-back 0; highest place 68; A's own fall-back 0; on the felt 1; second count 0 pairs, 20 levels
+  lowest free of 400        :  0 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 351; A's own fall-back 0; on the felt 3; second count 0 pairs, 12 levels
+  first free of 97          :  0 pairs, 20 levels, 120 mm; by the fall-back 0; highest place 68; A's own fall-back 0; on the felt 1; second count 0 pairs, 20 levels
+  lowest free of 97         :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 124; A's own fall-back 0; on the felt 3; second count 0 pairs, 15 levels
+ 34, fours, B
+  today's rule              : 28 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 42; A's own fall-back 0; on the felt 1; second count 28 pairs, 12 levels
+  FORM A, first free of 400 :  0 pairs, 18 levels, 108 mm; by the fall-back 0; highest place 133; A's own fall-back 0; on the felt 2; second count 0 pairs, 18 levels
+  lowest free of 400        :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 392; A's own fall-back 0; on the felt 4; second count 0 pairs, 11 levels
+  first free of 97          :  1 pairs, 19 levels, 114 mm; by the fall-back 0; highest place 77; A's own fall-back 1; on the felt 3; second count 1 pairs, 19 levels
+  lowest free of 97         :  1 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 111; A's own fall-back 1; on the felt 3; second count 1 pairs, 12 levels
+ 40, fours, A
+  today's rule              : 36 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 49; A's own fall-back 0; on the felt 1; second count 36 pairs, 12 levels
+  FORM A, first free of 400 :  0 pairs, 26 levels, 156 mm; by the fall-back 0; highest place 70; A's own fall-back 0; on the felt 1; second count 0 pairs, 26 levels
+  lowest free of 400        :  0 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 351; A's own fall-back 0; on the felt 3; second count 0 pairs, 13 levels
+  first free of 97          :  0 pairs, 26 levels, 156 mm; by the fall-back 0; highest place 70; A's own fall-back 0; on the felt 1; second count 0 pairs, 26 levels
+  lowest free of 97         :  0 pairs, 17 levels, 102 mm; by the fall-back 0; highest place 124; A's own fall-back 0; on the felt 3; second count 0 pairs, 17 levels
+ 40, fours, B
+  today's rule              : 32 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 49; A's own fall-back 0; on the felt 1; second count 32 pairs, 13 levels
+  FORM A, first free of 400 :  0 pairs, 22 levels, 132 mm; by the fall-back 0; highest place 133; A's own fall-back 0; on the felt 2; second count 0 pairs, 22 levels
+  lowest free of 400        :  0 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 392; A's own fall-back 0; on the felt 4; second count 0 pairs, 13 levels
+  first free of 97          :  1 pairs, 21 levels, 126 mm; by the fall-back 0; highest place 89; A's own fall-back 1; on the felt 3; second count 1 pairs, 21 levels
+  lowest free of 97         :  1 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 124; A's own fall-back 1; on the felt 3; second count 1 pairs, 15 levels
+ 45, fours, A, no keys
+  today's rule              : 42 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 56; A's own fall-back 0; on the felt 1; second count 42 pairs, 13 levels
+  FORM A, first free of 400 :  0 pairs, 30 levels, 180 mm; by the fall-back 0; highest place 78; A's own fall-back 0; on the felt 1; second count 0 pairs, 30 levels
+  lowest free of 400        :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 351; A's own fall-back 0; on the felt 3; second count 0 pairs, 15 levels
+  first free of 97          :  0 pairs, 30 levels, 180 mm; by the fall-back 0; highest place 78; A's own fall-back 0; on the felt 1; second count 0 pairs, 30 levels
+  lowest free of 97         :  0 pairs, 19 levels, 114 mm; by the fall-back 0; highest place 124; A's own fall-back 0; on the felt 3; second count 0 pairs, 19 levels
+ 45, the keys' row, three fifteens
+  today's rule              : 29 pairs, 13 levels,  78 mm; by the fall-back 30; highest place 133; least gap to the keys 0.0 mm; A's own fall-back 0; on the felt 3; second count 29 pairs, 13 levels
+  FORM A, first free of 400 :  0 pairs, 35 levels, 210 mm; by the fall-back 0; highest place 318; least gap to the keys 3.1 mm; A's own fall-back 0; on the felt 2; second count 0 pairs, 35 levels
+  lowest free of 400        :  1 pairs, 27 levels, 162 mm; by the fall-back 0; highest place 424; least gap to the keys 3.1 mm; A's own fall-back 1; on the felt 2; second count 1 pairs, 27 levels
+  first free of 97          : 27 pairs, 12 levels,  72 mm; by the fall-back 30; highest place 133; least gap to the keys 0.0 mm; A's own fall-back 3; on the felt 4; second count 27 pairs, 12 levels
+  lowest free of 97         : 27 pairs, 12 levels,  72 mm; by the fall-back 30; highest place 133; least gap to the keys 0.0 mm; A's own fall-back 3; on the felt 4; second count 27 pairs, 12 levels
+ seconds so far 8.2
+BOUND 145 mm
+ 15, the test's fifteen, one count
+  today's rule              : 13 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 15; A's own fall-back 0; on the felt 3; second count 13 pairs, 6 levels
+  FORM A, first free of 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 47; A's own fall-back 0; on the felt 3; second count 0 pairs, 8 levels
+  lowest free of 400        :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 125; A's own fall-back 0; on the felt 4; second count 0 pairs, 5 levels
+  first free of 97          :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 47; A's own fall-back 0; on the felt 3; second count 0 pairs, 8 levels
+  lowest free of 97         :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 62; A's own fall-back 0; on the felt 4; second count 0 pairs, 5 levels
+ 16, fours, A
+  today's rule              : 13 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 17; A's own fall-back 0; on the felt 1; second count 13 pairs, 7 levels
+  FORM A, first free of 400 :  0 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 47; A's own fall-back 0; on the felt 2; second count 0 pairs, 9 levels
+  lowest free of 400        :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 389; A's own fall-back 0; on the felt 4; second count 0 pairs, 5 levels
+  first free of 97          :  0 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 47; A's own fall-back 0; on the felt 2; second count 0 pairs, 9 levels
+  lowest free of 97         :  0 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 89; A's own fall-back 0; on the felt 4; second count 0 pairs, 6 levels
+ 16, fours, B
+  today's rule              : 10 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 17; A's own fall-back 0; on the felt 1; second count 10 pairs, 9 levels
+  FORM A, first free of 400 :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 127; A's own fall-back 0; on the felt 4; second count 0 pairs, 10 levels
+  lowest free of 400        :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 136; A's own fall-back 0; on the felt 4; second count 0 pairs, 5 levels
+  first free of 97          :  4 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 48; A's own fall-back 3; on the felt 4; second count 4 pairs, 9 levels
+  lowest free of 97         :  0 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 68; A's own fall-back 0; on the felt 4; second count 0 pairs, 7 levels
+ 28, fours, A
+  today's rule              : 23 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 33; A's own fall-back 0; on the felt 1; second count 23 pairs, 9 levels
+  FORM A, first free of 400 :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 67; A's own fall-back 0; on the felt 3; second count 0 pairs, 15 levels
+  lowest free of 400        :  0 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 398; A's own fall-back 0; on the felt 4; second count 0 pairs, 9 levels
+  first free of 97          :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 67; A's own fall-back 0; on the felt 3; second count 0 pairs, 15 levels
+  lowest free of 97         :  0 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 89; A's own fall-back 0; on the felt 4; second count 0 pairs, 9 levels
+ 28, fours, B
+  today's rule              : 20 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 33; A's own fall-back 0; on the felt 1; second count 20 pairs, 10 levels
+  FORM A, first free of 400 :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 127; A's own fall-back 0; on the felt 4; second count 0 pairs, 15 levels
+  lowest free of 400        :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 136; A's own fall-back 0; on the felt 4; second count 0 pairs, 11 levels
+  first free of 97          :  4 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 70; A's own fall-back 3; on the felt 4; second count 4 pairs, 10 levels
+  lowest free of 97         :  0 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 89; A's own fall-back 0; on the felt 4; second count 0 pairs, 12 levels
+ 34, fours, A
+  today's rule              : 29 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 42; A's own fall-back 0; on the felt 1; second count 29 pairs, 11 levels
+  FORM A, first free of 400 :  0 pairs, 17 levels, 102 mm; by the fall-back 0; highest place 68; A's own fall-back 0; on the felt 3; second count 0 pairs, 17 levels
+  lowest free of 400        :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 398; A's own fall-back 0; on the felt 4; second count 0 pairs, 10 levels
+  first free of 97          :  0 pairs, 17 levels, 102 mm; by the fall-back 0; highest place 68; A's own fall-back 0; on the felt 3; second count 0 pairs, 17 levels
+  lowest free of 97         :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 104; A's own fall-back 0; on the felt 4; second count 0 pairs, 11 levels
+ 34, fours, B
+  today's rule              : 26 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 42; A's own fall-back 0; on the felt 1; second count 26 pairs, 12 levels
+  FORM A, first free of 400 :  0 pairs, 16 levels,  96 mm; by the fall-back 0; highest place 127; A's own fall-back 0; on the felt 4; second count 0 pairs, 16 levels
+  lowest free of 400        :  0 pairs, 14 levels,  84 mm; by the fall-back 0; highest place 186; A's own fall-back 0; on the felt 4; second count 0 pairs, 14 levels
+  first free of 97          :  4 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 89; A's own fall-back 3; on the felt 4; second count 4 pairs, 15 levels
+  lowest free of 97         :  0 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 94; A's own fall-back 0; on the felt 4; second count 0 pairs, 13 levels
+ 40, fours, A
+  today's rule              : 32 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 49; A's own fall-back 0; on the felt 1; second count 32 pairs, 12 levels
+  FORM A, first free of 400 :  0 pairs, 21 levels, 126 mm; by the fall-back 0; highest place 83; A's own fall-back 0; on the felt 3; second count 0 pairs, 21 levels
+  lowest free of 400        :  0 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 398; A's own fall-back 0; on the felt 4; second count 0 pairs, 12 levels
+  first free of 97          :  0 pairs, 21 levels, 126 mm; by the fall-back 0; highest place 83; A's own fall-back 0; on the felt 3; second count 0 pairs, 21 levels
+  lowest free of 97         :  0 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 104; A's own fall-back 0; on the felt 4; second count 0 pairs, 13 levels
+ 40, fours, B
+  today's rule              : 29 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 49; A's own fall-back 0; on the felt 1; second count 29 pairs, 13 levels
+  FORM A, first free of 400 :  0 pairs, 16 levels,  96 mm; by the fall-back 0; highest place 127; A's own fall-back 0; on the felt 4; second count 0 pairs, 16 levels
+  lowest free of 400        :  0 pairs, 19 levels, 114 mm; by the fall-back 0; highest place 186; A's own fall-back 0; on the felt 4; second count 0 pairs, 19 levels
+  first free of 97          :  4 pairs, 18 levels, 108 mm; by the fall-back 0; highest place 96; A's own fall-back 3; on the felt 4; second count 4 pairs, 18 levels
+  lowest free of 97         :  0 pairs, 16 levels,  96 mm; by the fall-back 0; highest place 124; A's own fall-back 0; on the felt 4; second count 0 pairs, 16 levels
+ 45, fours, A, no keys
+  today's rule              : 36 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 56; A's own fall-back 0; on the felt 1; second count 36 pairs, 13 levels
+  FORM A, first free of 400 :  0 pairs, 25 levels, 150 mm; by the fall-back 0; highest place 88; A's own fall-back 0; on the felt 3; second count 0 pairs, 25 levels
+  lowest free of 400        :  0 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 398; A's own fall-back 0; on the felt 4; second count 0 pairs, 13 levels
+  first free of 97          :  0 pairs, 25 levels, 150 mm; by the fall-back 0; highest place 88; A's own fall-back 0; on the felt 3; second count 0 pairs, 25 levels
+  lowest free of 97         :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 131; A's own fall-back 0; on the felt 4; second count 0 pairs, 15 levels
+ 45, the keys' row, three fifteens
+  today's rule              : 27 pairs, 11 levels,  66 mm; by the fall-back 17; highest place 135; least gap to the keys 0.0 mm; A's own fall-back 0; on the felt 4; second count 27 pairs, 11 levels
+  FORM A, first free of 400 :  0 pairs, 21 levels, 126 mm; by the fall-back 0; highest place 234; least gap to the keys 3.6 mm; A's own fall-back 0; on the felt 3; second count 0 pairs, 21 levels
+  lowest free of 400        :  0 pairs, 17 levels, 102 mm; by the fall-back 0; highest place 391; least gap to the keys 3.6 mm; A's own fall-back 0; on the felt 4; second count 0 pairs, 17 levels
+  first free of 97          : 14 pairs, 15 levels,  90 mm; by the fall-back 17; highest place 135; least gap to the keys 0.0 mm; A's own fall-back 10; on the felt 3; second count 14 pairs, 15 levels
+  lowest free of 97         : 19 pairs, 12 levels,  72 mm; by the fall-back 17; highest place 135; least gap to the keys 0.0 mm; A's own fall-back 10; on the felt 3; second count 19 pairs, 12 levels
+ seconds so far 16.5
+BOUND 165 mm
+ 15, the test's fifteen, one count
+  today's rule              : 13 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 15; A's own fall-back 0; on the felt 3; second count 13 pairs, 6 levels
+  FORM A, first free of 400 :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 47; A's own fall-back 0; on the felt 3; second count 0 pairs, 8 levels
+  lowest free of 400        :  0 pairs,  4 levels,  24 mm; by the fall-back 0; highest place 319; A's own fall-back 0; on the felt 4; second count 0 pairs, 4 levels
+  first free of 97          :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 47; A's own fall-back 0; on the felt 3; second count 0 pairs, 8 levels
+  lowest free of 97         :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 62; A's own fall-back 0; on the felt 4; second count 0 pairs, 5 levels
+ 16, fours, A
+  today's rule              : 13 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 17; A's own fall-back 0; on the felt 1; second count 13 pairs, 7 levels
+  FORM A, first free of 400 :  0 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 47; A's own fall-back 0; on the felt 2; second count 0 pairs, 9 levels
+  lowest free of 400        :  0 pairs,  4 levels,  24 mm; by the fall-back 0; highest place 319; A's own fall-back 0; on the felt 5; second count 0 pairs, 4 levels
+  first free of 97          :  0 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 47; A's own fall-back 0; on the felt 2; second count 0 pairs, 9 levels
+  lowest free of 97         :  0 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 54; A's own fall-back 0; on the felt 4; second count 0 pairs, 6 levels
+ 16, fours, B
+  today's rule              : 10 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 17; A's own fall-back 0; on the felt 1; second count 10 pairs, 9 levels
+  FORM A, first free of 400 :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 145; A's own fall-back 0; on the felt 4; second count 0 pairs, 10 levels
+  lowest free of 400        :  0 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 344; A's own fall-back 0; on the felt 4; second count 0 pairs, 5 levels
+  first free of 97          :  3 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 80; A's own fall-back 2; on the felt 4; second count 3 pairs, 9 levels
+  lowest free of 97         :  3 pairs,  5 levels,  30 mm; by the fall-back 0; highest place 110; A's own fall-back 2; on the felt 4; second count 3 pairs, 5 levels
+ 28, fours, A
+  today's rule              : 23 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 33; A's own fall-back 0; on the felt 1; second count 23 pairs, 9 levels
+  FORM A, first free of 400 :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 85; A's own fall-back 0; on the felt 3; second count 0 pairs, 15 levels
+  lowest free of 400        :  0 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 319; A's own fall-back 0; on the felt 5; second count 0 pairs, 6 levels
+  first free of 97          :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 85; A's own fall-back 0; on the felt 3; second count 0 pairs, 15 levels
+  lowest free of 97         :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 117; A's own fall-back 0; on the felt 4; second count 0 pairs, 10 levels
+ 28, fours, B
+  today's rule              : 20 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 33; A's own fall-back 0; on the felt 1; second count 20 pairs, 10 levels
+  FORM A, first free of 400 :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 145; A's own fall-back 0; on the felt 4; second count 0 pairs, 15 levels
+  lowest free of 400        :  0 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 344; A's own fall-back 0; on the felt 4; second count 0 pairs, 7 levels
+  first free of 97          :  3 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 109; A's own fall-back 2; on the felt 4; second count 3 pairs, 15 levels
+  lowest free of 97         :  6 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 110; A's own fall-back 4; on the felt 4; second count 6 pairs, 9 levels
+ 34, fours, A
+  today's rule              : 29 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 42; A's own fall-back 0; on the felt 1; second count 29 pairs, 11 levels
+  FORM A, first free of 400 :  0 pairs, 19 levels, 114 mm; by the fall-back 0; highest place 106; A's own fall-back 0; on the felt 3; second count 0 pairs, 19 levels
+  lowest free of 400        :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 319; A's own fall-back 0; on the felt 5; second count 0 pairs, 8 levels
+  first free of 97          :  0 pairs, 19 levels, 114 mm; by the fall-back 0; highest place 106; A's own fall-back 0; on the felt 3; second count 0 pairs, 19 levels
+  lowest free of 97         :  0 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 117; A's own fall-back 0; on the felt 4; second count 0 pairs, 12 levels
+ 34, fours, B
+  today's rule              : 26 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 42; A's own fall-back 0; on the felt 1; second count 26 pairs, 12 levels
+  FORM A, first free of 400 :  0 pairs, 21 levels, 126 mm; by the fall-back 0; highest place 145; A's own fall-back 0; on the felt 4; second count 0 pairs, 21 levels
+  lowest free of 400        :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 344; A's own fall-back 0; on the felt 4; second count 0 pairs, 8 levels
+  first free of 97          :  3 pairs, 16 levels,  96 mm; by the fall-back 0; highest place 109; A's own fall-back 2; on the felt 4; second count 3 pairs, 16 levels
+  lowest free of 97         :  6 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 127; A's own fall-back 4; on the felt 4; second count 6 pairs, 9 levels
+ 40, fours, A
+  today's rule              : 33 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 49; A's own fall-back 0; on the felt 1; second count 33 pairs, 12 levels
+  FORM A, first free of 400 :  0 pairs, 20 levels, 120 mm; by the fall-back 0; highest place 109; A's own fall-back 0; on the felt 3; second count 0 pairs, 20 levels
+  lowest free of 400        :  0 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 319; A's own fall-back 0; on the felt 5; second count 0 pairs, 9 levels
+  first free of 97          :  0 pairs, 20 levels, 120 mm; by the fall-back 0; highest place 109; A's own fall-back 0; on the felt 3; second count 0 pairs, 20 levels
+  lowest free of 97         :  0 pairs, 14 levels,  84 mm; by the fall-back 0; highest place 117; A's own fall-back 0; on the felt 4; second count 0 pairs, 14 levels
+ 40, fours, B
+  today's rule              : 30 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 49; A's own fall-back 0; on the felt 1; second count 30 pairs, 13 levels
+  FORM A, first free of 400 :  0 pairs, 26 levels, 156 mm; by the fall-back 0; highest place 145; A's own fall-back 0; on the felt 4; second count 0 pairs, 26 levels
+  lowest free of 400        :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 344; A's own fall-back 0; on the felt 4; second count 0 pairs, 10 levels
+  first free of 97          :  3 pairs, 18 levels, 108 mm; by the fall-back 0; highest place 109; A's own fall-back 2; on the felt 4; second count 3 pairs, 18 levels
+  lowest free of 97         :  6 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 135; A's own fall-back 4; on the felt 4; second count 6 pairs, 11 levels
+ 45, fours, A, no keys
+  today's rule              : 36 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 56; A's own fall-back 0; on the felt 1; second count 36 pairs, 13 levels
+  FORM A, first free of 400 :  0 pairs, 20 levels, 120 mm; by the fall-back 0; highest place 109; A's own fall-back 0; on the felt 3; second count 0 pairs, 20 levels
+  lowest free of 400        :  0 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 319; A's own fall-back 0; on the felt 5; second count 0 pairs, 10 levels
+  first free of 97          :  0 pairs, 20 levels, 120 mm; by the fall-back 0; highest place 109; A's own fall-back 0; on the felt 3; second count 0 pairs, 20 levels
+  lowest free of 97         :  0 pairs, 15 levels,  90 mm; by the fall-back 0; highest place 139; A's own fall-back 0; on the felt 4; second count 0 pairs, 15 levels
+ 45, the keys' row, three fifteens
+  today's rule              : 32 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 103; least gap to the keys 5.4 mm; A's own fall-back 0; on the felt 6; second count 32 pairs, 9 levels
+  FORM A, first free of 400 :  0 pairs, 18 levels, 108 mm; by the fall-back 0; highest place 123; least gap to the keys 5.4 mm; A's own fall-back 0; on the felt 4; second count 0 pairs, 18 levels
+  lowest free of 400        :  0 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 395; least gap to the keys 5.4 mm; A's own fall-back 0; on the felt 4; second count 0 pairs, 12 levels
+  first free of 97          :  0 pairs, 18 levels, 108 mm; by the fall-back 0; highest place 123; least gap to the keys 5.4 mm; A's own fall-back 0; on the felt 4; second count 0 pairs, 18 levels
+  lowest free of 97         :  0 pairs, 14 levels,  84 mm; by the fall-back 0; highest place 139; least gap to the keys 5.4 mm; A's own fall-back 0; on the felt 4; second count 0 pairs, 14 levels
+ seconds so far 25.5
+ROWS 165; rows where the second count differs 0

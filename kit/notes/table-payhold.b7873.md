@@ -718,3 +718,40 @@ READS NAMED (all with GIT_NO_LAZY_FETCH=1, nothing written to my tree):
 (g) src/scenes/table/onmove.ts l.20 to l.45 and l.150 to l.170; handsteps.ts l.300 to l.320, l.380 to l.395 and l.446 to l.462; cards.ts l.195 to l.205 (260 characters). B5402 (3) in my notes: rg -n "B5402" /dev/shm/b7798/oldnote.read.txt (first 8, 400 characters) and rg -n "B5402" src/scenes/table --glob '*.ts' (first 8, 260 characters).
 (c) src/scenes/table/layout.ts: rg -n "key: [0-9]+, id:" (first 40, 150 characters): what lies nearest the pot's middle.
 (f) my own papers for a start's cost: the lid's start (45.597, in hand) and the granted still: rg -n -i "still.*(seconds| s[,;]).*MB" /home/user/wt-none is NOT asked; instead rg -n -i "the still" /dev/shm/b7798/a5*.md (first 10, 300 characters).
+
+## 45.621 (3:27:39 PM MT, Dec 14) B7902 6 (a) BY SUM: sum80b came home, exit 0, 25.5 s, 165 rows, the second count differs in 0. Forecasts: K1, K2, K3, K4, K7 STOOD; K6 FELL; K5 stood by the 97 rows alone
+THE PRINT: kit/notes/b7798/sum80b.out.txt (206 lines, 28,516 bytes), sum80b.err.txt 0 bytes, sum80b.done "exit 0". A sum of ASSUMED sends (not the night's), weak as every sum; no bar MET by it.
+READ AS: pairs at one level / levels (mm = levels x 6). A = ends as sent, B = turned round. "low" = the lowest free place.
+BOUND 125 mm (as it is)        today      FORM A (first of 400)   low of 400     first of 97    low of 97
+  15 (the test's fifteen)      13/6       0/8                     0/5  (30 mm)   0/8            0/5
+  16 A | B                     13/7|10/9  0/10 | 0/11             0/6 | 0/5      0/10 | 1/10    0/7 | 1/7
+  28 A | B                     24/9|21/10 0/16 | 0/16 (96 mm)     0/10 | 0/9     0/16 | 1/16    0/13 | 1/10
+  34 A | B                     32/11|28/12 0/20 | 0/18            0/12 | 0/11    0/20 | 1/19    0/15 | 1/12
+  40 A | B                     36/12|32/13 0/26 | 0/22            0/13 | 0/13    0/26 | 1/21    0/17 | 1/15
+  45 A, no keys                42/13      0/30 (180 mm)           0/15 (90 mm)   0/30           0/19
+  the keys' 45                 29/13 (30 by the fall-back)  0/35 (210 mm)  1/27 (162 mm, 1 by A's fall-back)  27/12  27/12
+BOUND 145 mm
+  15                           13/6       0/8                     0/5            0/8            0/5
+  16 A | B                     13/7|10/9  0/9 | 0/10              0/5 | 0/5      0/9 | 4/9      0/6 | 0/7
+  28 A | B                     23/9|20/10 0/15 | 0/15 (90 mm)     0/9 | 0/11     0/15 | 4/10    0/9 | 0/12
+  34 A | B                     29/11|26/12 0/17 | 0/16            0/10 | 0/14    0/17 | 4/15    0/11 | 0/13
+  40 A | B                     32/12|29/13 0/21 | 0/16            0/12 | 0/19    0/21 | 4/18    0/13 | 0/16
+  45 A, no keys                36/13      0/25                    0/13 (78 mm)   0/25           0/15
+  the keys' 45                 27/11 (17 by the fall-back)  0/21 (126 mm)  0/17 (102 mm)  14/15  19/12
+BOUND 165 mm
+  15                           13/6       0/8                     0/4            0/8            0/5
+  16 A | B                     13/7|10/9  0/9 | 0/10              0/4 | 0/5      0/9 | 3/9      0/6 | 3/5
+  28 A | B                     23/9|20/10 0/15 | 0/15 (90 mm)     0/6 | 0/7      0/15 | 3/15    0/10 | 6/9
+  34 A | B                     29/11|26/12 0/19 | 0/21            0/8 | 0/8      0/19 | 3/16    0/12 | 6/9
+  40 A | B                     33/12|30/13 0/20 | 0/26            0/9 | 0/10     0/20 | 3/18    0/14 | 6/11
+  45 A, no keys                36/13      0/20                    0/10 (60 mm)   0/20           0/15
+  the keys' 45                 32/9 (0 by the fall-back)   0/18 (108 mm)  0/12 (72 mm)   0/18   0/14 (84 mm)
+On the felt (level 1): today 1 (3 at the fifteen); FORM A 1 to 4; low of 400 3 to 5. Least gap to the keys: 3.1 mm at 125, 3.6 at 145, 5.4 at 165 under FORM A and low of 400; 0.0 under today's at 125 and 145.
+FOUND BY SUM:
+1. The LOWEST free place of 400 gives 0 pairs in all 30 rows without keys, at every bound and both orders, and at 28 lies 60 | 54 mm (125), 54 | 66 (145), 36 | 42 (165): under the glass's 85 mm in each. FORM A as typed lies 96 | 96, 90 | 90, 90 | 90 mm at 28: over 85 in each.
+2. At 45 with no keys the lowest of 400 is 90 mm at 125 (5 mm over a glass), 78 at 145, 60 at 165.
+3. THE KEYS' 45: at 125 no rule gives 0 pairs under 85 mm: the lowest of 400 is 1 pair, 162 mm. At 145: 0 pairs, 102 mm. At 165: 0 pairs, 72 mm (and the lowest of 97: 0 pairs, 84 mm).
+4. 97 places are too few with the ends turned round: 1, 4 or 3 to 6 pairs (first or lowest of 97), by 1 to 4 pieces on FORM A's own fall-back. 400 places: 0 pairs in every B row.
+5. The lowest rule is not even from row to row: 40 B at 145 is 19 levels (114 mm) where 40 A is 12; it takes the lowest place for the piece in hand, not the lowest heap.
+FORECASTS: K1 STOOD (every row named came out the same). K2 STOOD (6, 10, 13, 15 levels; 0 pairs). K3 STOOD (10, 16, 26, 30). K4 STOOD (7 levels 13 pairs; 9, 24; 12, 36; 13, 42). K5: STOOD by the rows of 97 (a pair in every B row at 125 and 165); the rows of 400 show none; whether each pair is a fall-back's own is NOT PRINTED (6 pairs with 4 fall-backs at 165). K6 FELL: at 165 the lowest of 400 gives 0 pairs at 72 mm at the keys' 45, and my 18 to 24 at 145 was 17, my 14 to 20 at 165 was 12. K7 STOOD (0 rows differ; 25.5 s).
+NOT CAST: the night's own sends; a send that finds an earlier one on its way; his stack in the ring; the keys at 28 or 34; 37 stacks.
