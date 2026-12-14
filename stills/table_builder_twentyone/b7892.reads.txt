@@ -12,3 +12,8 @@ NAMED BEFORE THEY ARE MADE (my own files in /home/user
 B7892 (2:35 PM MT, the lead's clock): its guard was
  made at 886e2be7 and 72e490cb (no difference). Its
  item 2 is answered in the roll-up from b51f25ee.
+
+THE THREE READS MADE 2:44:37 PM MT; written 2:44:46 PM
+ MT. No forecast fell: b1 STOOD (the numbers of my
+ notes for 614973ef, 6fffb3fe and b51f25ee are as the
+ two raws and the paper have them).
