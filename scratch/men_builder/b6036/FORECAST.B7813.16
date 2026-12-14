@@ -1,0 +1,8 @@
+FORECAST.B7813.16 (men_builder, 11:18 AM MT, Dec 14): the two "why UNKNOWN" lines of PAPER.B7813.4 against the first table's builder's STATED numbers. On paper, by file, no start. Pushed before the file reads.
+SUMS already made on my own print (no repo file): the men's moves over 210 counts after their turn_started are 8 of 85 (7 with stacks, 1 with none): Vince 5171 (219), 10515 (296, no stacks), 22866 (219), 28531 (286), 46041 (298); Donnie 6907 (360), 28853 (322), 46469 (283); Sal none (64 to 188). None under 60. The ante of 60: Vince 40914, Sal 40974.
+READS, at most 240 lines, cut at 200 letters: wc -l of src/game/gaps.ts and its lines 1-60; rg in src/game/night.ts and src/game/gaps.ts for the words manMove, manAnte, gapOf, wait, hold, saying, line, talk, speak, busy, until; the lines it points at, at most 180 lines.
+FORECAST
+- G1. gaps.ts gives a man's move 1 to 3.5 s (60 to 210 counts) drawn by the seed, and his ante 0.5 s (30 counts): the first table's builder's numbers are the gap's own.
+- G2. The night adds a wait on top of the gap while a line is being said or a man is busy: a move may so come later than 210 counts after turn_started, never sooner than 60.
+- G3. The ante 60 counts after the man before it is one such wait: a whole 30 added, by a line or a busy man.
+- G4. Sal's moves stay inside 60 to 210 because his waits fall elsewhere: UNKNOWN, I forecast no reason found by file.
