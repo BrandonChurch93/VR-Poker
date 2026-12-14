@@ -1,0 +1,13 @@
+PAPER.B7946.256 (men_builder, 4:38 PM MT, Dec 14). THE SECOND FORM OF CHANGE 2 OF PAPER.B7946.252, by file at 07307998 (git show of src/scenes/table/handsteps.ts l.280 to 312, src/scenes/table/onmove.ts l.38 to 50; git grep of mvFromHand in src/scenes/table, 4 lines). Files of the table's read, not touched. No start. NOTHING IS MET; T5 and T7 stay NOT MET by name.
+MISSES FIRST: three forecasts where one was owed (.253, widened by .255, and .251 before them on the same file).
+FORECASTS: DI1 STOOD. DI2 STOOD.
+BY FILE
+- handsteps.ts l.296 to 309, placeOnMove, the one reader for every kind of move: before the touch the thing stands at move.from (l.299); from the touch to the let go, or to the cut, it is at the hold PLUS inHold (l.300); after, it goes from there to its landing (l.303 to 308). l.283 to 284: inHold is where it lay at the touch measured from the hold at the touch; "It does not jump to the hold."
+- onmove.ts l.38 to 46, stepsOnMove: the move is made of the thing's stamp, the giver asked (l.42); with no answer at a seat that has a giver the thing goes alone (l.44).
+- mvFromHand: set at handsteps.ts l.360 for a stack whose where is "man"; read at onmove.ts l.157 (notOutYet: a top up, or a stack pulled out for a push, is not drawn before it is out). Nowhere does it take the offset away.
+SO CHANGE 2 HAS TWO FORMS, both the table's first builder's, neither mine
+- (2a) the stack MADE at the hold: money.ts l.118, l.124 (PAPER.B7946.252). The making would need the giver's hold before the move is stamped; how: NOT READ, the table's to say.
+- (2b) the stack CARRIED at the hold with no offset when it comes from his hand: handsteps.ts l.284 (and so l.300, l.303). RECKONED 1 to 4 lines. What else it moves: every stack with mvFromHand, that is also the stacks he pulls out for an ante, bet, call or raise he is short for (money.ts l.152), which today ride a push's hold at the same offset from the table's point; and the place the stack leaves from at the let go or the cut (l.303). Whether tests/table.handsteps.test.ts l.194 or another row of the table's holds the offset: NOT READ.
+- Under (2b) the bar's own number (the hold against move.from, handsteps.ts l.68 to 69) would still read 243.2 and 437.6 mm, for move.from is unchanged: the stack would be SEEN at the hand and the bar as worded would still read NOT MET. Under (2a) it reads 0. Which of the two the bar means is the lead's.
+- For T7 nothing here changes change 3 of .252: l.297 to 298, a cut before the let go ends the ride on the cut's tick.
+THIS LINE OF READS ENDS HERE.
