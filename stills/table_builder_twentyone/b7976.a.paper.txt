@@ -1,0 +1,67 @@
+B7976 3 (a): BY WHICH LINES OLD (cea4e0a2, my
+scratch tree) DRAWS A [hand] POT'S PIECE AFTER ITS
+THING IS LAID. The table's second builder. Written
+4:51:37 PM MT, Monday December 14. git show and git
+grep alone on cea4e0a2, src/scenes/table only; each
+file and its lines named in a pushed line first
+(b7976.a.reads.txt, 105 lines); no start; no
+checkout; nothing typed in any file of record.
+Two files were opened: handsteps.ts (1 to 125, 284
+to 349) and onmove.ts (150 to 224). No file of the
+men's or the hands' is opened. A read; nothing is
+cast. Headset: UNKNOWN. OLD is scratch; nothing is
+offered.
+
+READ BY FILE
+ 1 handsteps.ts 1 to 18, the file's own head: "the
+   world says, as before, on which tick a stack or
+   a card begins its way and where it lands. What
+   changes is where the thing is DRAWN on the ticks
+   between." A man's scene gives his hand's steps
+   for a move: the tick of the touch, the tick of
+   the let go, and the hold's place between (67 to
+   81).
+ 2 placeOnMove, handsteps.ts 299 to 312, the
+   reader:
+    302 before the touch the thing is drawn where
+        it lay (move.from), "stands";
+    303 from the touch to the let go it is drawn at
+        the hold, as it sat in it at the touch,
+        "rides";
+    305 to 311 after the let go it "goes" to its
+        landing place, slowing, the first step
+        goFirstStepM (0.05 m; no step over
+        stepMostM, 0.06 m: 94 to 100);
+    310 past the slide's ticks it is at move.to,
+        "landed".
+ 3 onMoveOf, onmove.ts 197 to 224, asks the reader:
+    206 lands = the landing tick of the DRAWN way;
+    207 worldDone = the thing has no path;
+    208 only when the tick is at or past that
+        landing AND the world's path is over is the
+        thing drawn where the world has it;
+    209 else it is drawn where placeOnMove says.
+ 4 SO, on OLD, a [hand] pot's piece whose thing has
+   come to rest BEFORE the man's hand is at it is
+   still drawn where it lay, then at his hold, then
+   sliding to its place: the drawing goes by the
+   hand's ticks, the thing by the rules' ticks.
+   That is what my scratch prints' last 8 rows of
+   the 2 and 3 pieces hold (drawn standing, thing
+   at rest), and what the top's prints hold for the
+   same pieces to the end (b7944.d3c, b).
+
+WHAT THIS PAPER DOES NOT TELL
+ - The ticks of the touch and the let go for those
+   pieces: they are the men's givers' and
+   withNamedTouch's (onmove.ts under 150), not
+   read.
+ - Whether the top's lines are the same; I read
+   OLD's alone here.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
+
+FORECASTS
+ FELL: d5. NOT TOLD: d1. IN PART: d3. STOOD: d2,
+ d4, d6, d7, d8, d9.

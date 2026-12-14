@@ -1,0 +1,24 @@
+B7976 3 (b): WHICH OF MY KEPT STILLS OR CLIPS SHOWS
+EITHER. The table's second builder. Written
+4:51:37 PM MT, Monday December 14. Names alone; no
+picture is opened; no start.
+LOOKS, NAMED BEFORE THEY ARE MADE
+ e1 T=$(git ls-remote origin refs/heads/stills/
+    table_builder_twentyone | cut -f1); git ls-tree
+    -r --name-only $T | grep -v -i KEY | grep -i -E
+    '\.(png|jpe?g|webp|gif|mp4|webm|mov)$' | wc -l;
+    the same | sed 's/.*\///' | cut -c1-70 | head
+    -40
+ e2 for d in /home/user/prints /home/user/stills
+    /home/user/workspace/stills /tmp; do echo "$d
+    $(ls $d 2>/dev/null | grep -v -i KEY | grep -c
+    -i -E '\.(png|jpe?g|webp|gif|mp4|webm|mov)$')";
+    done
+ e3 cd /home/user/prints; ls | grep -v -i KEY | grep
+    paper | xargs grep -l -i -E 'still|strip|clip'
+    | tr '\n' ' ' | cut -c1-600
+ FORECAST
+ e4 no kept picture of mine is of a pot's pieces
+    leaving on the joined top 07307998 (my strip of
+    that was NOT GRANTED): the answer is NONE.
+ e5 the branch holds fewer than 40 pictures.

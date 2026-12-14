@@ -94,3 +94,12 @@ each cut at 230)
  d9 onmove.ts 209 lies in a rule that gives a
     thing's drawn place whether or not the thing's
     own path in the world is over.
+
+r3 AND r4 MADE 4:50:42 PM MT; written 4:51:37 PM MT.
+ None fell. d7 STOOD (handsteps.ts 299 to 312), d8
+ STOOD (310: past the slide's ticks, move.to,
+ "landed"), d9 STOOD (onmove.ts 197 to 224, onMoveOf:
+ 206 "lands = landingTickOf(...)", 207 "worldDone =
+ !t.data.path", 208 "if (tick >= lands && worldDone)
+ return null", 209 "at = placeOnMove(...)").
+NO READ MORE IS NAMED. The paper follows.
