@@ -22,3 +22,28 @@ SEARCH, COUNTS AND READS, NAMED BEFORE THEY ARE MADE:
  g2 c2 gives 3 or fewer and 0.
  g3 C differs from OLD in onmove.ts and handsteps.ts
     (as N does: b5d25f70), in no third file.
+
+THE SEARCH, COUNTS AND READ MADE 3:36:07 PM MT; written
+ 3:36:30 PM MT. No forecast fell: g1, g2, g3 STOOD (25
+ names; three hold 2496666c; C differs from the top
+ in 3 files, 100 in and 9 out, and from OLD in 2
+ files, handsteps.ts 13 lines and onmove.ts 33).
+ SEEN IN c1: prints of seed 1987 for the top, OLD, N
+ and C; and prints of two more trees, 1679c4e3 and
+ 13599457.
+ONE COUNT MORE, NAMED BEFORE IT IS MADE:
+ c3 for each of 1679c4e3 and 13599457: git cat-file
+    -t; git diff --name-only 07307998 <it> -- .
+    ':!*KEY*' | wc -l and through grep -v
+    '^src/scenes/table/' | wc -l; git diff --stat
+    07307998 <it> -- src/scenes/table/ (at most 6
+    lines each): counts and names of the table's
+    files alone.
+ FORECAST
+ h1 both are commits in my clone.
+ h2 each differs from the top in 3 files or fewer of
+    src/scenes/table/ and in none outside it.
+ h3 one of the two changes handsteps.ts and not
+    onmove.ts, or onmove.ts and not handsteps.ts (so
+    it holds one of OLD's two changes without the
+    other).
