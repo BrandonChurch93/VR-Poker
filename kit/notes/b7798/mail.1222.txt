@@ -1,0 +1,7 @@
+(sent 12:22:52 PM MT, Dec 14; the short line after the failed turn)
+DISK: / 1,802 MB free.
+ASKED: B7832 2: one short line, then B7829 3 (ii) and on.
+FOUND: begun again; last paper before the failure b84d5c60 (45.388, 12:17:25 PM); LOST: only reads made after 12:17:47 PM and not written down; no file lost, tree clean, nothing was running.
+PAPER: d07b515e3ca4f24a15c58c191f30b8281dfd7408 (45.389); kit/notes/b7798/a389.md, sum44.out.txt.
+GUARD: B7832 names paper 7d7f7796 (45.385); my last before the failure is b84d5c60 (45.388).
+Body: the 147 stacks of the 63 payments at a top up all written "top up", known 0 to 3 after first, cut 24 to 31 after first; agrees with the 24 counts STATED in B7832 3; no stamp carries the paying action after a top up; one forecast fell. STATE as in 45.389's status; NOT MET 157 lines, none added.

@@ -9591,3 +9591,8 @@ sum44, BY FILE (zero starts; the dump of 24 nights on 0743e0b4), read (5) of 45.
 - After each of the 63, his next OTHER action written on any stamp begins 200 to 2,619 counts later: no stamp in the dump carries the paying action that follows the top up.
 FORECAST beside it: "all 147 at known less first 0 or 1" (45.386, 45.387): FELL (0 to 3; 78 of 147 at 2 or 3). "The 3,337 others at 0 to 4": STOOD (0 to 3). NOT FORECAST: the cut of all 147 stands 24 to 31 counts after first, which agrees with the 24 counts the men's builder STATES for a squeezed top up (B7832 3); and one stack not at a top up is written "puff his cigar" with its action begun before first.
 Nothing named, offered or laid. No bar MET.
+
+## 45.390 (12:23:21 PM MT, Dec 14) mail sent 12:22:52 PM (mail.1222.txt, its head and body in short); 3 (ii): the reads made again, three more NAMED first
+Made again from their pushed names: 45.386 (1), (2), (3), (4), (6) and 45.388's. MORE READS named before they are made (8f1ae744, my folder alone): src/scenes/table/handsteps.ts l.380 to l.440 by sed (the whole of stampMen and what stands before it); src/scenes/table/index.ts l.104 to l.118, l.280 to l.290 and l.350 to l.360 by sed; src/scenes/table/money.ts l.118 to l.148 by sed (bringStacks, the top up's own stamp).
+FORECAST for these: stampMen writes mvAction from the man's action at the stamp, and the top up's stacks are stamped in bringStacks with kind top_up and the payment's in pushToPot with its own kind, so the stamp's KIND already tells a payment from a top up; only the ACTION written beside it is "top up". The forecast of 45.386 (a), (b), (d), (e) stands as pushed; (c) fell (45.387).
+Nothing named, offered or laid. No bar MET.
