@@ -1035,3 +1035,31 @@ SENT: three misses first (my line numbers of things.ts and landing.ts are the li
 THE MEND, as it now stands by file: larger than one line. It reaches the serve's landing choice (45.644), three tests' bars (45.650, 45.651) and Sal's come-down height (45.652). NOT RULED; typed nowhere; I do not ask for it to be typed.
 STATUS: tip 76814897 before this paper; worktree 6ce09820 clean; approved 15 OK. Nothing typed, started or removed.
 NEXT: nothing of mine is named; I wait on the lead's word.
+
+## 45.654 (4:31:24 PM MT, Dec 14) B7954 taken; ONE paper: (a) the helpers and whether the three YES go red; (b) 192 test files start the game's night; (c) a least form of the mend that leaves 2 of the 4 as they are, NOT FOUND for the other 2
+TAKEN: B7954 (4:29 PM): by git show and git grep alone, no start, nothing typed in a file of record; this paper of at most 50 lines; then ONE mail of at most 25 lines, misses first, by about 5:20 PM. The mend NOT RULED.
+MISSES of mine: step 75's grep took in src and was cut at 40 rows: too wide; step 76 made it again, narrow. Step 77 read four files in one step, not one file a step. Step 78 read arcOver whole (landing.ts l.928 to l.976), a read (a) did not name, to answer (a)'s "red or not".
+(a) THE HELPERS, by git show 6ce09820 (steps 76, 77). No line quoted.
+night(), tests/table.serve.promises.test.ts l.32 to l.40 and tests/table.bought.test.ts l.17 to l.27, the same in kind: an empty world, the TABLE's system alone begun (l.35; l.20), stepped with still inputs; the shop is written by hand. No game is played: no deal, no push, no pot. So nothing is on a way but what the test serves. This holds 45.649's three NO up; it was their NOT TOLD.
+pictureT(), tests/table.landing.test.ts l.15 to l.19: an empty world with setPictureT; never stepped. Nothing on a way. 45.650's NO for l.59 stands.
+NEITHER helper is used by the three YES tests. What those play, by file:
+- table.serve.arcs l.56 to l.63 with tests/table.helpers.ts l.39 to l.44 (blob the SAME at both tops): the game's night "night.later", seeds 1 to 10, autoplay on, read at ticks 600, 1200, 1800, 2400, 3000, 3600: 60 lists of nights in play.
+- table.loosesteps l.120: the game's night "night.first", seed 2, autoplay, whole.
+- table.handsteps l.222 to l.230 (readNight by seed; "hand.whole" by its print) and l.417 ("night.first", seed 2).
+RED OR NOT, under the mend as 45.642 and 45.644 write it:
+- table.serve.arcs l.87: arcOver lifts just enough to clear each top by LANDING.clearM (landing.ts l.967) and answers Infinity when the rise is over ITS tallest top + 50 mm (l.973). The test asks the same of ITS tallest top, things as they lie (l.40 to l.52). Red needs: a stack on a way under the serve's sweep, counted by arcOver with stacks still to come under it, taller so than every top that LIES under the sweep, and the rise between the two bars. Whether one of the 60 lists holds that: NOT TOLD BY FILE.
+- table.loosesteps l.116 and table.handsteps l.229, l.413: whether a drawn step crosses 60 mm either way: NOT TOLD BY FILE. It takes a run.
+(b) THE COUNT, by ONE grep (step 79), named first: git grep -c -E "startNight\(|runNight\(|createNight\(" 6ce09820 -- tests. One line a file: kit/notes/b7798/grep.nights.txt. NUMBERS: 192 test files of 840 (.test.ts) hold it, on 364 lines. By first word: men 46, shop 27, table 25, scene 25, hands 22, faces 12, ui 11, talk 6, engine 6, livesound 5, game 3, 4 others 1 each. The three YES are among them. WHAT THE GREP DOES NOT TELL: whether a file plays its night WHOLE or a few ticks, and whether a serve falls in it.
+(c) THE LEAST FORM, on paper, NOT TYPED. Call it L:
+L1. pathAt keeps today's number (cards.ts l.202) for every asker. It takes one more argument, off unless given. With it on, l.202 takes the pile as it WILL lie (45.642).
+L2. ONE caller turns it on: the world's step, cards.ts l.363. Not landing.ts l.884, not bought.ts l.398, l.401, l.424, not onmove.ts l.31.
+L3. In the step a BOUGHT thing (data.bought a string, bought.ts l.393) is stepped with it OFF: it keeps to servePoseAt, as tests/table.bought.test.ts l.268 pins.
+WHAT L LEAVES AS IT IS, by file:
+- the serve's landing choice and arcOver's every number (asCounted asks with it off): so table.serve.arcs l.87 reads what it reads today: that YES becomes NO.
+- Sal's come-down height and the serve's pose (bought.ts asks with it off; serve.ts l.602, system.ts l.171).
+- the whole-night reach through the landing (45.644) is closed.
+WHAT L DOES NOT LEAVE: the heights of money and cards on the world's paths, as the world has them and as drawn. table.loosesteps l.116 reads every thing as drawn; table.handsteps l.229, l.413 read pieces drawn where the world has them. NOT FOUND: a form that takes l.144's rise away and leaves what these two read as it is. The rise is itself among what they read.
+WHAT L CHANGES IN A STEP, by file, NOT COUNTED: it takes away rises of 6 to 30 mm on one count. It adds: in a flight, the growth of the end's height over the flight's counts (l.211); in a slide alone, the growth times the share's step (l.224). Each small against 60 mm by sum; a step that stands a hair under 60 mm today could cross. A run tells; no start is granted.
+WHAT L GIVES UP: the drawn end of a stamped piece (onmove.ts l.31) stays at the pile as it lies now: the link of 45.635 is not gained. 45.642's open points 1, 3, 4 and its cost in walks stand for L as well.
+NOT READ for L: whether anything else of the world reads the HEIGHT of a thing in its way (a hand that takes it in the air). One grep would tell; not asked.
+NOT CLAIMED: nothing MET; no bar read as MET; l.144 and l.146 stay on NOT MET as written.
