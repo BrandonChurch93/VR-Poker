@@ -1,0 +1,15 @@
+B7799: the reads of the table's second builder, each named in a
+pushed line before it is made. Begun at 10:21:37 AM MT, Dec 14.
+A turn of mine fell on the system's filter; what I did in it I
+hold by my pushed papers alone, not by memory.
+
+ROUND 1, named at 10:21:37 AM MT: listings and my own papers, no start
+ a. in the home repository: git log --date=format-local:'%-I:%M
+    %p' --format='%h %ad %s' --name-only 35e486ca..<the tip of
+    stills/table_builder_twentyone on origin>, and the same
+    without names for a7705bb2..<the tip of the beat branch>.
+ b. ls -l /home/user/prints | grep -E ' b779[39]' | grep -v -i
+    KEY (names, sizes, times); ls /tmp | grep -E 'b779[39]'
+    | grep -v -i KEY.
+ c. my own b7793 reads file and b7793 papers, if a or b shows
+    them: each whole, lines 1 to the end.
