@@ -10169,3 +10169,12 @@ SEEN, not asked: kind fold counts 2,015 and fold-with-action-fold 2,010: 5 rows 
 READ, named here: the same dump: the rows where kind is "fold" and action is not "fold" (seed, seat, id, action, since, first, known, nth, of), at most 6 lines.
 FORECAST, before the read: they are ONE fold of five at one seat on one seed, written after the wait (since - first = 4) with whatever action he was then in (fold is not NAMED: handsteps.ts l.432 to l.437).
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.460 (1:21:57 PM MT, Dec 14) entry 13, second result: one fold of five in 24 kept nights is stamped with "idle"; the next reads named; no start
+READ (kit/notes/b7798/sum56.py, sum56.out.txt; the kept dump): the 5 rows of kind fold whose action is not "fold": seed 10, seat Sal, card.7, .8, .38, .46, .49, of 5, nth 0 to 4, action "idle", variant 0, since 23,636, first 23,637, known 23,637.
+FOUND: on seed 10 a fold of Sal's five cards carries the action "idle", begun ONE count before the stamp's first count, and known at once (no wait). 1 fold in 403 (2,015 rows / 5).
+FORECAST (45.459) beside it: "ONE fold of five at one seat on one seed": STOOD. "written after the wait (since - first = 4) with whatever he was then in": FELL: it was taken at once, an action begun at first - 1.
+What is DRAWN for a fold stamped "idle" (the five cards against Sal's hands): NOT READ, and it is in files that are not mine to open. By my folder only: the stamp says the cards ride "idle".
+READS, named here: (a) handsteps.ts l.428 to l.440 (again; the rule an unnamed stamp takes); (b) the kept dump: the count of rows whose action is "idle" by kind, and the count of their separate (seed, seat, first); at most 14 lines.
+FORECAST, before (b): fewer than 50 idle rows in all; none of kind deal, gather or pot; some of kind call or fold.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.

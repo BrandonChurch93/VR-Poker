@@ -1,0 +1,5 @@
+{'seed': 10, 'seat': 'Sal', 'id': 'card.7', 'action': 'idle', 'variant': 0, 'since': 23636, 'first': 23637, 'known': 23637, 'nth': 2, 'of': 5}
+{'seed': 10, 'seat': 'Sal', 'id': 'card.8', 'action': 'idle', 'variant': 0, 'since': 23636, 'first': 23637, 'known': 23637, 'nth': 3, 'of': 5}
+{'seed': 10, 'seat': 'Sal', 'id': 'card.38', 'action': 'idle', 'variant': 0, 'since': 23636, 'first': 23637, 'known': 23637, 'nth': 0, 'of': 5}
+{'seed': 10, 'seat': 'Sal', 'id': 'card.46', 'action': 'idle', 'variant': 0, 'since': 23636, 'first': 23637, 'known': 23637, 'nth': 1, 'of': 5}
+{'seed': 10, 'seat': 'Sal', 'id': 'card.49', 'action': 'idle', 'variant': 0, 'since': 23636, 'first': 23637, 'known': 23637, 'nth': 4, 'of': 5}
