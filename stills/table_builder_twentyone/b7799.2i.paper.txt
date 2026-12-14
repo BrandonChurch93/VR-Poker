@@ -1,0 +1,121 @@
+B7806 (2): item 2 (i) of B7799, as far as I hold it. The paper of
+the table's second builder.
+Written at 10:35:59 AM MT, Monday December 14 (clock read by
+TZ=America/Boise date '+%-I:%M:%S %p' just before). On paper, by
+sum on the print of B7787's one start; no start; no line under
+src, config or tests opened or typed. Every number is MEASURED
+today by me; the command stands at the head of its part. NOT
+CAST by the first table. Headset: UNKNOWN (there is no ms or
+seconds number of the game here). Nothing is called MET. Nothing
+is chosen, named, offered or laid. Faults: FOUND, NOT MENDED.
+
+A. MY MISSES, first
+ 1. I DO NOT HOLD THE WORDS OF B7799. The turn that took them in
+    ended on the system's filter, and they are in none of my
+    papers. What I hold of item 2 (i) is the head line of my own
+    tool, written in that turn: "B7799 2 (i), first sum: what
+    stands, on every printed tick, by the printed poses and by
+    my poses by share. No start." This paper is that sum.
+    WHETHER 2 (i) ASKS MORE THAN THIS IS UNKNOWN TO ME.
+ 2. The sum's two forecasts (h1, h2; pushed first, in 1aab5a74 at
+    10:25:39 AM) each FELL in its second part (part C).
+ 3. The sum was first run in the turn that fell; I did not see
+    its EXIT. Run again today for that (part B).
+ 4. In "round 2 as made" I wrote the print's file time without
+    having read it. Read since: 10:25:41 AM (date -r); it is
+    after the forecast's push.
+ 5. Twice a thing was printed beside a named read without being
+    named: a listing of /tmp for two tool names; two file times.
+
+B. THE SUM
+ python3 /tmp/b7799a.py with /tmp/b7799lib.py (pushed as
+ b7799a.py.txt and b7799lib.py.txt), on the places print
+ b7787.fingers.seed2.07307998.pts.txt (joined top 07307998,
+ seed 2, rough tier). Today: EXIT 0 in 1 s; cmp with the first
+ print: the same byte for byte; 66 lines. The print:
+ b7799.a.raw.txt, sha256
+ 672ab7a3d730022b4022b397e650381232c59a9c6c0c477f33aa05c6fa01c6bc.
+ RULES. A finger is THROUGH a card when its skin points (three
+ joints a finger; the palm is not read) stand on both faces of
+ the card inside its edge. IN A SOLID ONLY: a skin point inside
+ the card's 1 mm and no point on both faces. Two cards are
+ THROUGH EACH OTHER when points on the rim of one (64 of them)
+ stand on both faces of the other inside its edge. "By my poses
+ by share": the card's place taken from the printed hand place
+ and row place by the printed share, its turn by share from the
+ printed turns.
+
+C. WHAT STANDS, tick by tick (the five cards; 10 pairs of cards)
+ Sal's five by slot, lowest first: card.5 card.40 card.38 card.10
+ card.39; and card.0 card.12 card.4 card.48 card.8.
+ WAY OF card.39 (printed 31,050 to 31,070; on the way 31,057 to
+ 31,067)
+  tick    share  fingers  in a solid  cards through
+                 through  only        each other
+  31,050 to 31,056 (in the hand)
+          1.000     0        0         0
+  31,057  0.889     3        2         4
+  31,058  0.778     8        0         4
+  31,059  0.667     0        0         4
+  31,060  0.667     1        0         4
+  31,061  0.556     0        0         5
+  31,062  0.444     0        0         6
+  31,063 to 31,070
+          0.333 to 0.000  0  0         0
+  The 4: card.5 and card.40 each through card.38 and card.10 (the
+  two lowest slots through the third and fourth). The fifth, from
+  31,061: card.40 through card.39. The sixth, on 31,062: card.5
+  through card.39.
+  In the hand: card.39's turn from 31,050 to 31,056 is 0.00
+  degrees; its place moves 39.53 mm.
+ WAY OF card.8 (printed 57,070 to 57,110; on the way 57,081 to
+ 57,091)
+  57,070 to 57,080 (in the hand)
+          1.000     0        0         0
+  57,081  0.889     5        0         4
+  57,082  0.778     6        0         4
+  57,083  0.667     0        0         4
+  57,084  0.667     0        0         4
+  57,085  0.556     0        0         5
+  57,086  0.444     0        0         6
+  57,087 to 57,110
+          0.333 to 0.000  0  0         0
+  The 4: card.0 and card.12 each through card.4 and card.48 (the
+  same slots). The fifth, from 57,085: card.12 through card.8.
+  The sixth, on 57,086: card.0 through card.8.
+  In the hand: card.8's turn from 57,070 to 57,080 is 0.01
+  degrees; its place moves 1.66 mm.
+ SO, on both ways alike: in the hand nothing is through anything.
+ Fingers are through cards on the first two steps (and one pair
+ on the fourth tick of card.39's way). Cards are through each
+ other from the first step to the sixth tick, shares 0.889 to
+ 0.444, and not after.
+ THE FORECASTS
+  h1 "in the hand 0 fingers through and more than 0 pairs of
+   cards through each other": the first part STOOD; the second
+   FELL (0 of 10 on every tick in the hand, both ways).
+  h2 "by my poses by share the three counts are the printed
+   poses' on every tick, the place off under 0.05 mm": the
+   counts STOOD on all 62 ticks; the place FELL after the way:
+   0.00 or 0.01 mm on every tick to two ticks past the way's
+   end, then 1.50 mm (31,069; 31,070), 0.90 mm (57,093; 57,094)
+   and 0.30 mm (57,095 to 57,110). Cause not read: UNKNOWN.
+  Round 4's (EXIT 0, the same print, 66 lines): STOOD.
+
+D. LIMITS
+ One laying-down for each way, seed 2, one tier. Skin points of
+ three joints a finger; the palm, the thumb's ball and the other
+ hand are not read. The rim rule reads 64 points a card.
+
+E. WHERE IT LIES
+ Branch stills/table_builder_twentyone, path
+ stills/table_builder_twentyone/: this paper; b7799.reads.txt
+ (each read and sum named in a pushed line before it was made);
+ b7799.a.raw.txt; b7799a.py.txt; b7799lib.py.txt.
+
+F. STATE at 10:35:59 AM MT
+ Available column 7178 MB (free -m | awk 'NR==2{print $7}'); / 7709
+ MB (df -m / | tail -1 | awk '{print $4}'). Home 7a5b884d,
+ changes 0, zz 0, nothing running. No start was made. The rest
+ of B7799 waits for the lead's word, as ruled; I do not hold its
+ words either.

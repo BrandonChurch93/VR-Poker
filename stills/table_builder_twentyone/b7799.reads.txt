@@ -92,3 +92,11 @@ ROUND 4, named at 10:35:14 AM MT: the same sum again, no start
  did not see, and that the print is the one I read.
  FORECAST: EXIT 0; cmp says nothing (the same byte for byte);
  66 lines.
+
+ROUND 4 as made, written at 10:35:59 AM MT
+ EXIT 0 in 1 s; cmp exit 0, nothing said; 66 lines; nothing on
+ the error stream. The forecast STOOD. The first print's file
+ time is 10:25:41 AM and the tool's 10:25:37 AM (date -r); the
+ forecast of round 2 was pushed at 10:25:39 AM (1aab5a74, git
+ log -1): the print was made after the forecast was pushed.
+ Nothing further is named.
