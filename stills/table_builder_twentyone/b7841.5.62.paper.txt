@@ -1,0 +1,87 @@
+ENTRY 62, MY OWN DEFAULT: pileAt ON THE JOINED TOP,
+READ BY FILE. The table's second builder. Written
+3:58:33 PM MT, Monday December 14. No start; no
+removal; nothing typed in any file of record. The
+reads are of the first table's files under src/
+scenes/table/ on 07307998, by git show and awk by
+line, each named in a pushed line first
+(b7841.5.62.reads.txt, 126 lines, commits 9b14470a
+to 9cd0f7f3). No file of the men's or the hands' is
+opened. Headset: UNKNOWN. NOT CAST by the first
+table: nothing here is cast at all; it is a read.
+
+WHAT WAS NOT READ BEFORE
+ The plain page held as NOT READ whether pileAt
+ counts a piece still under way.
+
+READ BY FILE (things.ts on the top unless said)
+ 1 TWO things are named pileAt.
+   MEASURED: git grep -c 'pileAt' 07307998 -- src
+   ':!*KEY*' gives cards.ts 4, letgo.ts 2, money.ts
+   4, things.ts 2.
+   - money.ts 78 to 83, local to that file: (seat,
+     pile, n) gives where the n-th stack of a seat's
+     pile lies. Asked at money.ts 91 and 123.
+   - things.ts 446, sent out: pileAt(list, self, x,
+     z) = pileUnderAt(list, self, x, NOT_THERE_YET,
+     z); its head (442 to 445): "how high above the
+     top under (x, z) it would rest if it were laid
+     there now". NOT_THERE_YET is 1e9 (line 432).
+ 2 cards.ts 258 (homeEndY) and 263 (homeWayTicks)
+   ask the one of things.ts, each inside Math.min(
+   ..., 1). Line 202 of cards.ts is named by the
+   search and not read in this entry.
+ 3 pileUnderAt is lines 628 to 671. For each thing g
+   of the list it passes g by when:
+   - g is self, or has no place of finite numbers
+     (638);
+   - g.p is more than FAR (0.13, line 391) from
+     (x, z) along x or along z (639 to 642);
+   - g's own height g.p[1] is above the height asked
+     at (649; asked at 1e9 by pileAt, so none);
+   - g.heldBy is not null, OR g has data.path and
+     does not standsYet(g), OR g.where is neither
+     "table" nor "floor" (652);
+   - g's kind is not flat (656);
+   - g's top is no higher than the highest so far
+     (658);
+   - g's outline, where g lies by g.p, does not hold
+     (x, z) (668, footprintHolds, 393 to 414).
+   It gives the highest top left, less the ground's
+   height there, and no less than 0 (670).
+ 4 standsYet is line 169: g.where is "table" and
+   g.heldBy is null and (g has no data.path OR
+   g.data.takeSince is a number).
+ 5 SO, BY FILE: a piece with data.path set, and no
+   takeSince that is a number, is passed by: the
+   rule does not count it. The line above 652 says
+   it in the first table's own words: "one in the
+   air holds up nothing"; "A thing Sal has touched
+   and not yet lifted lies there still".
+ 6 The rule reads each thing's OWN place (g.p), in
+   3 and in footprintHolds; no drawn place is read
+   in the lines read.
+ 7 pileAhead (580 to 627) is the same rule for a
+   fall played ahead; its line 600 is line 652 word
+   for word. STATED by its head (572 to 579): that
+   the two give one number is held by two rows of
+   tests/table.letgo.test.ts. Those rows are not
+   read here.
+
+FORECASTS
+ FELL: h1, h3 (two things of the name; the cards'
+ one is in things.ts, not money.ts); h4 (the rule
+ does pass by a thing under way); h5 (not in lines
+ 384 to 439); h7 (defined at 628, not 573 or 577).
+ STOOD: h2, h6, h8, h9.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Whether a piece of the pot carries data.path, or
+   a takeSince, at any tick of my prints: no print
+   is summed here.
+ - What cards.ts 202 does with the number; what
+   things.ts 1957 and letgo.ts 369 do.
+ - Whether OLD, N, C or A hold the same lines:
+   things.ts is read on the top alone.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
