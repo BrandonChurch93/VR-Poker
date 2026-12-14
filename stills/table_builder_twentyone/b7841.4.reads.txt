@@ -21,3 +21,28 @@ ROUND 1, named before it is made:
     stack's width and a height of one layer) and name a
     file of the table's or of config they are taken from.
  t2 b gives 3 to 25 places, some in a file under config.
+
+ROUND 1 MADE 1:26:52 PM MT, as named. Written 1:27:07 PM MT.
+FALLEN, written before any further read:
+ t1 FELL: my tool (65 lines) holds 63 and 6 as bare
+    numbers on lines 49, 59 and 62 and names no file they
+    are taken from. Where I took them from is not told by
+    my tool.
+ t2 STOOD: 9 places: config/look.json lines 134 and 292;
+    src/scenes/table/kinds.ts lines 37, 39, 41, 56, 62;
+    src/scenes/table/layout.ts line 208;
+    src/scenes/table/letgo.ts line 63.
+
+ROUND 2, named before it is made (B7841 (4) grants "by
+file"; the file has one owner, the first table's builder;
+I read it at 07307998 by git and send him nothing):
+ a. git show 07307998:src/scenes/table/kinds.ts, lines 28
+    to 66, cut at 200 columns.
+ b. git diff --stat 07307998 5a950737 --
+    src/scenes/table/kinds.ts config/look.json (whether N
+    has the same sizes as the joined top).
+ FORECAST
+ t3 the lines give the kind "stack" a size: across, 20 mm
+    or more by any reading of it (so far over 6.48 mm),
+    and a height of 6 mm or a whole count of 6 mm.
+ t4 b prints nothing: the two files are the same on N.
