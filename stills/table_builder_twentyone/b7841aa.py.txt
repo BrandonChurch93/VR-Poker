@@ -1,0 +1,45 @@
+# My default, entry 26: by sum on three prints in hand (seed 2), no start. Tool i's pair-ticks by the DRAWN place
+# (two pieces of a pot in one another), each piece on the tick being E (drawn within 1 mm flat of the drawn place
+# of its last row), else F (drawn within 1 mm flat of the drawn place of its first row), else W (drawn between,
+# on its drawn way); the pair-ticks by the two letters. Print only.
+import math, bisect
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+KINDS=('EE','EF','EW','FF','FW','WW')
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        d=v3(c[4])
+        if v3(c[3]) is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d))
+    tot=0; n={k:0 for k in KINDS}; one={k:0 for k in KINDS}
+    def st(p,first,last):
+        if math.hypot(p[0]-last[0],p[2]-last[2])<1: return 'E'
+        if math.hypot(p[0]-first[0],p[2]-first[2])<1: return 'F'
+        return 'W'
+    for pot in sorted(pots):
+        ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+        last=[pots[pot][i][-1][1] for i in ids]; first=[pots[pot][i][0][1] for i in ids]
+        a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks)
+        for t in range(a,b+1):
+            pl=[]
+            for k,i in enumerate(ids):
+                j=bisect.bisect_right(ticks[k],t)-1
+                pl.append(pots[pot][i][j][1] if j>=0 else None)
+            for x in range(len(ids)):
+                if pl[x] is None: continue
+                for y in range(x+1,len(ids)):
+                    if pl[y] is None: continue
+                    p,q=pl[x],pl[y]; h=abs(p[1]-q[1])
+                    if not (math.hypot(p[0]-q[0],p[2]-q[2])<63 and h<6-0.005): continue
+                    tot+=1; k=''.join(sorted(st(p,first[x],last[x])+st(q,first[y],last[y]))); n[k]+=1; one[k]+=h<0.01
+    print('=== '+LABEL+': pair-ticks in one another BY THE DRAWN PLACE: %d'%tot)
+    print('  '+' | '.join('%s: %d'%(k,n[k]) for k in KINDS))
+    print('  of them at one height (under 0.01 mm): '+' | '.join('%s: %d'%(k,one[k]) for k in KINDS))

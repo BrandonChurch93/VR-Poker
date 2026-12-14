@@ -1,0 +1,29 @@
+MY OWN DEFAULT, ENTRY 26 (set down here; B7901 4 c):
+WHAT THE DRAWN PAIR-TICKS ARE THAT ARE NOT "both at
+their end place" (4556138b left it untold: 9,629 |
+3,811 | 4,200). The table's second builder. Written
+2:50:04 PM MT, Monday December 14. A paper by sum on
+three prints in hand; no start; no removal; nothing
+typed in any file of record.
+A TOOL, /tmp/b7841aa.py (pushed beside this as b7841aa.
+ py.txt), parsed, not yet run. THE RULE: tool i's pair-
+ ticks by the drawn place; each piece on the tick is E
+ (drawn within 1 mm flat of the drawn place of its
+ last row), else F (within 1 mm flat of that of its
+ first row), else W (between: on its drawn way); the
+ pair-ticks by the two letters, and of each kind how
+ many are at one height (under 0.01 mm). Run as:
+ python3 /tmp/b7841aa.py > /home/user/prints/b7841aa.
+ raw.txt; one run.
+ FORECAST
+ R1 the sums are 25,832 | 3,850 | 4,239 and EE is
+    16,203 | 39 | 39 (tools i and b).
+ R2 FF (both still at their first place) is the same
+    on the top and OLD.
+ R3 WW (both on their drawn ways) on the top is more
+    than twice OLD's.
+ R4 FF is under 500 on each print.
+ R5 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN.
