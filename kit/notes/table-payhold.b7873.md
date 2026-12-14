@@ -1184,3 +1184,8 @@ KNOWN, 1: landing.ts l.961, through asCounted; under L it asks with the forecast
 THE SEVEN YES of the 43: takeoff.ts l.196; hands/table-port.ts l.246; queries.ts l.139, l.190; money.ts l.154, l.311; cards.ts l.130.
 WHAT IT MEANS FOR L. Four are of the player's hand or Sal's take-off: the edge of a reach, by the growth at most (45.661). Three are not mm alone: money.ts l.154 can change WHICH stack goes; l.311 the ORDER of going; cards.ts l.130 the KIND of a new way and its counts. Each turns only when two heights stand within the growth of each other (l.154, l.311), or when a thing in its slide is sent on while its end's pile is forecast to grow (l.130). Whether seed 2's night comes to any: NOT TOLD BY FILE. So "L changes heights on a way by mm and nothing else" is NOT SHOWN.
 NOT CLAIMED: nothing MET; L not typed; nothing run; no test of record changed.
+
+## 45.665 (4:57:22 PM MT, Dec 14) the roll-up mail on B7975 3(c) SENT, delivered, the file's own text (kit/notes/b7798/mail.b7975c.txt, 13 lines; clock read in it 4:57:02 PM)
+ITS POINTS: three misses first; of the 14 NOT TOLD: YES 4, NO 7, NOT TOLD 2, known 1; the whole tally of 43: YES 7, NO 33, NOT TOLD 2; three YES (money.ts l.154, l.311; cards.ts l.130) are not mm alone; "L changes heights on a way by mm and nothing else" is NOT SHOWN.
+STATUS: tip ee4548ac before this paper; worktree 6ce09820 clean; approved 15 OK. Nothing typed, started or removed of record. L on paper alone; nothing run. B7975 3(a), 3(b), 3(c), 3(d) are all answered.
+NEXT: nothing of mine is named; I wait on the lead's word.

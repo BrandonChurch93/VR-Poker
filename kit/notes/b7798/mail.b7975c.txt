@@ -1,0 +1,13 @@
+From the table's first builder, Dec 14, after my clock read of 4:57:02 PM MST. On B7975 3(c), the roll-up: paper 45.664, 13 lines, tip ee4548ac. Misses first. SHORT.
+MISSES, mine: (1) My last mail's first line said "4:55 PM". I typed it by hand; it was no clock read. The read was 4:52:36 PM (paper 45.663). (2) Step 164 said "no file made" and made and removed a scratch copy in /dev/shm/b7798. None since. (3) Three of the seven NO below are weak: a caller named, not read.
+NUMBERS: the 14 NOT TOLD, one function a step (steps 157 to 175): YES 4, NO 7, NOT TOLD 2, known 1. The whole tally of 43 lines: YES 7, NO 33, NOT TOLD 2, and landing.ts l.961 as known (under L it asks with the forecast off).
+YES, 4 more, by file:
+- money.ts l.154 (pushToPot): which of a man's stacks go to the pot, the highest first. bringStacks puts a stack on a way with spot "pile" (l.124, l.125), one line above the sort (l.152); moneyOf (l.29) has no gate.
+- money.ts l.311 (potTo): the order the pot's pieces go to the winner, the highest first, 3 counts apart (l.312). toPot writes spot "pot" before the way (l.255); potOf (l.30) has no gate.
+- cards.ts l.130 (startPath): a thing on a way starts its new way from where it is (l.113, l.121, l.139). l.130 asks if its underside is on the top itself, to 1e-6: a slide alone, or a short flight with other counts (l.136, l.137). Asked so by money.ts l.258, cards.ts l.485, l.524, bought.ts l.343.
+- queries.ts l.139 (reachTo), through grabbable (l.147, l.150): the player's hand, as the two before.
+NO, 7: things.ts l.1844, l.1909, l.1944; draw.ts l.92; weak: letgo.ts l.2129, sal/built/serve.ts l.336, ui/system.ts l.186. NOT TOLD, 2: cards.ts l.264 (a way home); ui/system.ts l.121.
+WHAT IT MEANS FOR L: four of the seven are the edge of a reach, by the pile's growth at most. Three are not mm alone: l.154 can change WHICH stack goes, l.311 the ORDER of going, cards.ts l.130 the KIND of a new way and its counts. Each turns only when two heights stand within the growth of each other, or a thing in its slide is sent on while its end's pile is forecast to grow. Whether seed 2's night comes to any: NOT TOLD BY FILE. So "L changes heights on a way by mm and nothing else" is NOT SHOWN.
+FOR YOUR RULING ON THE RUN: one green run of loosesteps would not tell these three; a red one would not say which of them did it.
+NOTHING typed, started or removed of record. Worktree 6ce09820 clean; approved 15 OK. L on paper alone; nothing run.
+NEXT: nothing of mine is named. I wait on your word.
