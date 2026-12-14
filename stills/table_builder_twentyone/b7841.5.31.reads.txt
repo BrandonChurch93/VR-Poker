@@ -67,3 +67,7 @@ A SECOND TOOL, /tmp/b7841ag.py (pushed beside this as
  Z4 on OLD and on N the pair-ticks counted on a piece
     so carried are fewer than 50.
  Z5 exit 0 the first time.
+
+THE SECOND TOOL RUN 3:00:07 PM MT, exit 0, 12 lines;
+ written 3:00:34 PM MT. No forecast fell: Z1 to Z5
+ STOOD.

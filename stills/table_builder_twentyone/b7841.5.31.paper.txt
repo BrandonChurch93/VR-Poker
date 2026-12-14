@@ -1,0 +1,93 @@
+MY OWN DEFAULT, ENTRY 31: THREE PIECES MY PRINTS OF OLD
+AND N STOPPED FOLLOWING WHILE THEY WERE STILL DRAWN ON
+THEIR WAY. The table's second builder. Written
+3:00:34 PM MT, Monday December 14. By sum on three
+prints in hand; no start; no removal; nothing typed in
+any file of record. One seed (2). The rules, the tools
+and the forecasts were pushed first (d773c949 and
+951c8d19: b7841.5.31.reads.txt, b7841af.py.txt and
+b7841ag.py.txt). BESIDE EVERY NUMBER: cast by my
+probes' prints; NOT CAST by the first table. Headset:
+UNKNOWN. OLD and N are my scratch trees; nothing is
+offered.
+
+A LIMIT OF MY OWN PRINTS, SAID FIRST
+ My probe gives a piece no further row after 8 still
+ counts. The top's print (the tenth, B7715) was made
+ by the probe's later rule; OLD's and N's by its
+ earlier rule. On OLD and N that earlier rule stopped
+ the rows of three pieces while the THING was at rest
+ and the piece was still DRAWN 308 to 378 mm from it,
+ on its drawn way. For the ticks after, my prints of
+ OLD and N do not say where those three are drawn.
+
+1. MEASURED: python3 /tmp/b7841af.py > /home/user/
+   prints/b7841af.raw.txt, run once 2:59:06 PM MT,
+   exit 0, 15 lines, sha256 33ae1ae4711d7d3b27bd2b4462
+   3b0ee28e123634480acba8405532dfc86cfb38 (not pushed).
+   Pieces: 200 | 200 | 200 (TOP | OLD | N). Pieces
+   whose last row has them drawn more than 0.01 mm
+   from their thing: 1 | 4 | 4.
+   On all three: stack.Vince.9 of the pot at 69,812,
+    last row at tick 69,872, drawn 0.01 mm flat and
+    0.00 in height from its thing as printed.
+   On OLD and N alone, the same on both:
+    pot at 28,736, stack.Donnie.14: last row at tick
+     28,780 (the pot's last row at 28,818); drawn
+     350.22 mm flat and +7.94 mm in height from its
+     thing; the row's seventh field "rest".
+    pot at 28,736, stack.Sal.4: last row at 28,774;
+     308.78 mm flat, +19.94 mm in height; "rest".
+    pot at 57,687, stack.Donnie.8: last row at 57,728
+     (the pot's last row at 57,788); 378.02 mm flat,
+     +19.94 mm in height; "rest".
+
+2. MEASURED: python3 /tmp/b7841ag.py > /home/user/
+   prints/b7841ag.raw.txt, run once 3:00:07 PM MT,
+   exit 0, 12 lines, sha256 9d44bdf1503ef8c11113de65ff
+   74ae9f5737bccf0d1ae6aea6bf75f4d3c58046 (not pushed).
+   Every tool of mine since tool i carries a piece on
+   its last row to the end of its pot's rows. Pair-
+   ticks in one another by the drawn place: 25,832 |
+   3,850 | 4,239 (as a93b3e8d). Of them, with a piece
+   carried past a last row that had it drawn more than
+   1 mm from its thing: 0 | 0 | 0. The three pieces
+   are carried 38, 44 and 60 ticks (142 in all) on OLD
+   and on N, and no pair-tick is counted on any of
+   them while carried.
+
+WHAT STANDS FROM THIS
+ a. No number of mine for OLD or N holds a pair-tick
+    counted on a piece standing where my print left
+    it: that count is 0.
+ b. What my prints of OLD and N do NOT hold is the
+    rest of the drawn way of those three pieces: 142
+    piece-ticks in two pots (28,736 and 57,687). The
+    pair-ticks drawn in one another on that stretch
+    are UNKNOWN; so for those two pots every count of
+    mine by the drawn place on OLD and N (3,850 and
+    4,239 and their parts; 64 and 102 on tick 57,751;
+    the stretches) is a count of what my print holds,
+    and could be more by an amount NOT MEASURED. The
+    top's print, by the later rule, has no such piece.
+ c. This is 0f7780f4 c parted: the 6 and 10 pairs
+    fewer by the drawn place at the end on OLD and N
+    are these three pieces, and it is my probe's
+    earlier rule that stopped their rows, not a piece
+    left standing away from its thing by the tree
+    (that my print does not show either way).
+ d. To have the rest would need a start on OLD or N
+    with the later rule. None is asked; none is made.
+
+FORECASTS
+ FELL: Y1 (one piece on the top at 0.01 mm); Y2 (4
+ pieces in 3 pots on OLD and N, three of them far).
+ STOOD: Y3, Y4, Z1, Z2, Z3, Z4, Z5.
+
+WHAT THIS PAPER DOES NOT TELL
+ Where the three are drawn after their last row. Why
+ the thing is at rest while the piece is drawn 300 mm
+ and more away (on OLD the drawn way goes on after
+ the thing has come to rest; the lines are not read
+ here). More than one seed. Any bar. FOUND, NOT
+ MENDED; nothing chosen, offered or laid.
