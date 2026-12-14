@@ -1,0 +1,31 @@
+DISK: 1,823 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part: does a test of record read the rises on one count of my last two mails.
+FOUND: by file, no: the table's tests bound the WHOLE step of a thing in one count at 60 mm; the rises (6 to 30 mm) lie under it. They are no red, and no test sees them. One slip of mine in the read.
+PAPER: agent/blender-table-trial-payhold0743 0d1a37229d476edfaa55e6beefecb6710325cd95 (45.347; its forecast in 45.346 at e6b0bc33, pushed first). File: kit/notes/b7798/a347.md.
+GUARD: none found.
+
+SLIP, first: the pattern I had named ran over ALL of tests/, so its print held lines of tests that are not the table's (men.*, shop.*, hands.*, scene.sal.*, among them scene.sal.head-slice; talk.*; audiochecks). I use none of them and quote none. From here the glob is tests/table.*.test.ts.
+
+BY FILE on 8f1ae744, zero starts, the table's own tests:
+- tests/table.loosesteps.test.ts l.16 to l.17: "a stack that lands on a pile was lifted to its top in one tick (466 steps, to 234 mm: mended in pathAt, the pile is climbed on the way)".
+- l.48 STEP_MOST_M = 0.06 ("B528: no thing goes further than this in a tick"); l.115 the test, the whole night of seed 2, every thing as drawn.
+- tests/table.handsteps.test.ts l.200, l.222: "no step over 60 mm in a tick".
+FORECAST of 45.346: the bar wider than 12 mm, so the rises pass: STOOD (60 mm). "One test": FELL (two files).
+BY SUM, weak: the slide's first step is 70 x (1 - (16/17)^2) = 8.0 mm; with a rise of 30 mm on the same count the whole step is 31.0 mm, under 60.
+Whether the rises differ from the reference: UNKNOWN (no picture, no start).
+
+ALSO, by reckoning on the rests of sum33 and sum34 (30, 33, 36, 39, 42), for one man's five alone: a stack under another's end rests at count 39 or before; the carried let go is 40 (Vince), 44 (Donnie, Sal); so the end's height of a drawn go (onmove.ts l.31) does not move after the let go. Two men pushing at once: NOT SUMMED.
+
+NEXT: the next line of NOT MET a paper can move, named with its forecast in 45.348 before it is made.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:27 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 0d1a37229, 11:27:51 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 0d1a3722, kit/notes/NOTMET.table.md, 147 lines; nothing taken off; Added 45.347.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:28:13 AM MT, Dec 14.

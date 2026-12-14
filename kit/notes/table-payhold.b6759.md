@@ -9269,3 +9269,9 @@ FORECAST of 45.346 ("one test bounds a pushed stack's rise in a count; its bar i
 BY SUM, weak: the slide's first step is 70 x (1 - (16/17)^2) = 8.0 mm, the later ones less; with a rise of 30 mm on the same count the whole step is 31.0 mm, under 60.
 ALSO, closing 45.343's "move.to's height: NOT SUMMED" for one man's five alone, by reckoning on sum33's and sum34's rests (30, 33, 36, 39, 42): the stack that rests at 42 is the last sent and nothing lies on it; a stack under another's end rests at 39 or before; the carried let go is 40 (Vince) and 44 (Donnie, Sal); so after the let go the end's height does not move. Two men pushing at once: NOT SUMMED.
 Nothing named, offered or laid. No bar MET.
+
+## 45.348 (11:28:53 AM MT, Dec 14) the mail of 11:28:13 AM as sent (kit/notes/b7798/mail.1128.txt); the next line of NOT MET taken up, its read NAMED, its forecast
+THE LINE: NOTMET l.95 (Added 45.72): "a pot that goes by no hand is drawn with every piece leaving its place on one tick (MEASURED Dec 9 on b9900872 ...). By file the same reader stands on 0743e0b4 (handsteps.ts line 456, money.ts line 312); NOT READ as drawn there."
+NAMED, by file on 8f1ae744, zero starts, the table's own files alone: (1) src/scenes/table/money.ts l.300 to l.352 (potTo): when each piece's path starts and what stamp it carries; (2) rg -n "alone|null" src/scenes/table/handsteps.ts, then the lines about a move whose giver has no answer, and l.440 to l.500 (moveOf and what follows).
+FORECAST: (1) potTo starts the pieces 3 counts apart, the highest first, each with its "by" (45.280 says the 3 counts; the stamp is the forecast); (2) where the giver has no answer a piece goes alone from its OWN path's start, so on 8f1ae744 the pieces of a pot that goes by no hand leave 3 counts apart and l.95's "every piece on one tick" does not stand there by file; as drawn it stays NOT READ (no start).
+Nothing named, offered or laid. No bar MET.
