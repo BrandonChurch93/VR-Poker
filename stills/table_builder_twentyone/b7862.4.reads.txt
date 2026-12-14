@@ -98,3 +98,51 @@ ROUND 3, NAMED BEFORE IT IS MADE
     name, one PUSH line a pot, from readPushes alone.
  d9 a paper of mine gives the laying ahead under 1 ms a
     tick.
+
+ROUND 3 MADE 1:57:34 PM MT. Written 1:58:13 PM MT. Nothing fell.
+ d7 STOOD: lines 235 to 256: the world is stepped, the
+    scene drawn and the drawn places read on every tick
+    of the night, pot open or not.
+ d8 STOOD in the main: the rows go to the file ZZ_OUT
+    names (line 473) from a list filled in the loop
+    over readPushes alone (line 447), a pot's rows only
+    if ZZ_ALL is 1, or it is not all by hand, or it has
+    30 pieces or more.
+ d9 NOT YET TOLD: b7670.paper.txt line 84 begins "ZZPOT
+    COST: the laying ahead on 1059 ticks with a pot
+    open: mean"; the number is on a line my cut left
+    out.
+ Also read: the probe's own time limit is 3,000,000 ms
+ (line 478); it is my probe's, no test of record.
+
+ROUND 4, NAMED BEFORE IT IS MADE
+ b8 sed -n '84,88p' /home/user/prints/b7670.paper.txt
+ d9 as above.
+
+THE TYPING, FORECAST BEFORE IT IS MADE (B7862 (4):
+"forecast pushed first"). The new kept probe is /home/
+user/probes/zz_potcast.print11.test.ts, made from the
+tenth by a patch tool of mine (/tmp/b7862a.py, exact
+texts replaced, each asked to match once); the tenth is
+not opened for writing. WHAT IS CHANGED, in words:
+ 1. a piece gets four things more: quiet, the world's
+    and the drawn place of its last row, and a count of
+    wakings; a pot one more: open at the night's end.
+ 2. a quiet piece is read each tick; if neither place
+    differs from its last row's (under 1e-9 m; drawn
+    there or not drawn, alike), no row, and it goes on
+    unless the cap of 3,000 ticks is reached; if either
+    differs it is quiet no more, its still count 0, and
+    the tick is read as any other, with a row.
+ 3. after 8 still counts the piece is marked quiet, not
+    done; done comes by the cap alone.
+ 4. at the night's end the pots still open are handed
+    to the print, marked "OPEN AT THE NIGHT'S END".
+ 5. one line more a pot: which pieces woke, how often.
+ FORECAST
+ t1 the new probe differs from the tenth by at most 22
+    lines in and 8 out (diff).
+ t2 it parses: typescript's transpileModule gives 0
+    syntax findings. (No type check is made by that; a
+    type check of the tree is not run.)
+ t3 the tenth's sha256 is the same before and after.
