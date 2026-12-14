@@ -88,3 +88,45 @@ ROUND 3, named at 10:43:19 AM MT: ONE sum, no start
   Least two: (a) with (c), and (a) with (e), each leave 0.
   The sum takes under 240 seconds.
  No file under src, config or tests is opened.
+
+ROUND 3 as made: run once, EXIT 0, 89 seconds, 62 lines in
+ b7807.raw.txt (pushed beside this).
+ FORECASTS THAT STOOD: the palm fit (off by 0.01 mm, with the
+  thumb's joint too); as it stands H 12 and 11, C 27 and 27;
+  (b) no set leaves C 0; ONE alone that leaves 0 pairs: NONE;
+  under 240 seconds.
+ FORECASTS THAT FELL, written before anything further:
+  (a) "some set leaves C 0 on both ways": FELL; the fewest C is
+      2 and 2.
+  (c) "some shift leaves H 0": FELL; the fewest H is 11 and 11.
+  (d) "no set leaves C 0": FELL; 9 sets leave C 0 on both ways,
+      and the one printed turns a card 178.8 degrees in a tick.
+  (e) "some held pose or turn leaves H 0": FELL; the fewest H
+      is 11 and 11 (held) and 14 and 2 (fingers turned).
+  "Least two: (a) with (c), and (a) with (e), each leave 0":
+      FELL; no two together in my sets leave 0 on both ways.
+
+ROUND 4, named at 10:46:22 AM MT: ONE more sum, no start, and
+one search and one log line of the joined top
+ a. Tool /tmp/b7807b.py (pushed beside this as b7807b.py.txt),
+    run once: python3 /tmp/b7807b.py >
+    /home/user/prints/b7807b.raw.txt
+    It reads my print and my tool b7807.py and nothing else.
+    RULES as round 3, and: 1. H as it stands by finger and by
+    tick; 2. fingers left out of the sum, a bound and not a
+    pose; 3. every set of (d) with C 0, its H and its most turn
+    in a tick; 4. the four fingers turned -180 to 180 by 15;
+    5. three together: (a) coarse (or none) with part 3's sets
+    of (d) with the fingers' turn of part 4.
+    FORECAST: 1. index and middle hold the most. 2. no one
+    finger left out leaves H 0; some two do. 3. each of the 9
+    sets turns a card more than 30 degrees in a tick. 4. no
+    turn leaves H 0 on both ways. 5. no three leave 0 pairs on
+    both ways. Under 240 seconds.
+ b. Whose file holds the hand's pose: git grep -n -i -E
+    '_[123]_L|curl|grip' 07307998 -- src ':!*KEY*' printing
+    the file's name and the line number alone, the first 60;
+    then git grep -c of the same, a count by file, the first
+    30; then git log -1 --format='%h %s' 07307998 -- <file>
+    for the at most three files with the most lines.
+ No file under src, config or tests is opened for reading.

@@ -1,0 +1,71 @@
+# B7807 2, second sum: what the first left open. No start. Uses b7807.py's rules up to its first print.
+src=open('/tmp/b7807.py').read().split("WS={n:Way(n) for n in ways}")[0]
+exec(src)
+WS={n:Way(n) for n in ways}; names=list(WS); FS=FN; T0=time.time()
+def fingL(pt,pf,k):
+    d=pt-k['c']; a=d@k['u']; b=d@k['n']; c=d@k['w']; inn=(abs(a)<=HW)&(abs(c)<=HL); fr=inn&(b>HT); bk=inn&(b<-HT)
+    return [fi for fi in range(5) if (fr&(pf==fi)).any() and (bk&(pf==fi)).any()]
+def rot(p,a,b,th):
+    k=(b-a)/np.linalg.norm(b-a); d=p-a; c=math.cos(th); sn=math.sin(th)
+    return a+d*c+np.cross(k,d)*sn+np.outer(d@k,k)*(1-c)
+def hpr(W,th):
+    def f(t):
+        pt=PT[t].copy(); m=PF[t]>=1; pt[m]=rot(pt[m],KB[t]['index'],KB[t]['little'],math.radians(th)); return pt,PF[t]
+    return f
+BASE={n:poses(WS[n],{})[0] for n in names}
+print('1. AS IT STANDS, hand-and-card pairs by finger and by tick')
+SETS={}
+for n,W in WS.items():
+    byf=defaultdict(int); byt=[]; S=set()
+    for t in W.W:
+        c=0
+        for r0,i in enumerate(W.ids):
+            for fi in fingL(PT[t],PF[t],BASE[n][(i,t)]): byf[FN[fi]]+=1; c+=1; S.add(fi)
+        byt.append(c)
+    SETS[n]=S
+    print('   way of %s: by finger %s; by tick %s'%(n,', '.join('%s %d'%(f,byf[f]) for f in FN),' '.join(map(str,byt))))
+print('2. FINGERS LEFT OUT of the sum (a bound, not a pose): the fewest fingers whose leaving out leaves H 0 on both ways')
+def Hwo(n,out):
+    W=WS[n]; return sum(1 for t in W.W for i in W.ids for fi in fingL(PT[t],PF[t],BASE[n][(i,t)]) if fi not in out)
+for r in range(1,5):
+    z=[c for c in itertools.combinations(range(5),r) if all(Hwo(n,c)==0 for n in names)]
+    print('   %d left out: %d sets leave H 0 on both ways%s'%(r,len(z),''.join('; '+'+'.join(FN[x] for x in c) for c in z[:4])))
+    if z: break
+print('3. (d) alone, every set that leaves C 0 on both ways, with its H and its most turn in a tick')
+D0=[]
+for a in range(1,10):
+    for b in range(0,a):
+        if a==9 and b==0: continue
+        r=[]
+        for n in names:
+            ps,mx=poses(WS[n],{'d':(a/9,b/9)}); r.append((handF(WS[n],ps),cardsC(WS[n],ps),turnmax(WS[n],ps)))
+        if r[0][1]==0 and r[1][1]==0:
+            D0.append((a/9,b/9)); print('   turn between shares %.3f and %.3f: H %d | %d; most turn in a tick %.1f | %.1f degrees'%(a/9,b/9,r[0][0],r[1][0],r[0][2],r[1][2]))
+        elif r[0][2]<=30 and r[1][2]<=30: print('   (most turn in a tick inside 30: shares %.3f and %.3f: H %d | %d, C %d | %d, %.1f | %.1f degrees)'%(a/9,b/9,r[0][0],r[1][0],r[0][1],r[1][1],r[0][2],r[1][2]))
+print('4. (e) four fingers turned, -180 to 180 by 15, alone: H on the two ways')
+HR2=[x for x in range(-180,181,15) if x]
+print('   '+' '.join('%+d:%d|%d'%(th,handF(WS[names[0]],BASE[names[0]],hpr(WS[names[0]],th)),handF(WS[names[1]],BASE[names[1]],hpr(WS[names[1]],th))) for th in HR2))
+print('5. THREE TOGETHER: (a) coarse with (d) of part 3 with (e) four fingers turned')
+A2=[None]+[(an,h0,k) for an in (90,0) for h0 in (0,15,30,45) for k in (-12,-8,-4,4,8,12)]
+tried=0; kept=0; z=[]; best=(10**9,None)
+for ka in A2:
+    for kd in D0:
+        par={'d':kd}
+        if ka: par['a']=ka
+        pp={}; ok=True
+        for n in names:
+            ps,mx=poses(WS[n],par)
+            if mx>60.0005 or cardsC(WS[n],ps,True): ok=False; break
+            pp[n]=(ps,turnmax(WS[n],ps))
+        tried+=1
+        if not ok: continue
+        kept+=1
+        for th in HR2:
+            f=[handF(WS[n],pp[n][0],hpr(WS[n],th)) for n in names]
+            if sum(f)<best[0]: best=(sum(f),(ka,kd,th,f,pp[names[0]][1],pp[names[1]][1]))
+            if sum(f)==0: z.append((ka,kd,th,pp[names[0]][1],pp[names[1]][1]))
+print('   sets of (a) with (d) tried %d, inside 60 mm with C 0 on both ways %d; each with %d turns of the fingers'%(tried,kept,len(HR2)))
+print('   the fewest H: %s'%('none' if best[1] is None else 'H %d | %d; (a) %s; (d) shares %.3f and %.3f; fingers %+d degrees; most turn of a card in a tick %.1f | %.1f'%(best[1][3][0],best[1][3][1],best[1][0],best[1][1][0],best[1][1][1],best[1][2],best[1][4],best[1][5])))
+print('   triples that leave 0 pairs on both ways: %d'%len(z))
+for ka,kd,th,t1,t2 in sorted(z,key=lambda x:max(x[3],x[4]))[:6]: print('      0 pairs: (a) %s; (d) shares %.3f and %.3f; fingers %+d degrees; most turn of a card in a tick %.1f | %.1f'%(ka,kd[0],kd[1],th,t1,t2))
+print('seconds %.0f'%(time.time()-T0))
