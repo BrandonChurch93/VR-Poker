@@ -1,0 +1,339 @@
+{
+ "what": "B7847 4 (i), second part: parts one and two of the measure on the four pictures, twin and drawn, with the jaw read on my carried box and on the jaw's patch as drawn; no start, nothing painted, no setting chosen",
+ "filmRest": {
+  "px: cheek box, jaw box as carried, jaw patch as drawn (inside)": [
+   355,
+   344,
+   318
+  ],
+  "burnt share, twin and drawn: cheek box, carried jaw box, jaw patch": [
+   [
+    0.0,
+    0.0028
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "share of the carried jaw box inside the patch as drawn": 0.9884,
+  "TWIN: part one, part two: jaw on my carried box; jaw on the patch as drawn; the second less the first": [
+   [
+    1.2761,
+    0.8166
+   ],
+   [
+    1.278,
+    0.8126
+   ],
+   [
+    0.0019,
+    -0.004
+   ]
+  ],
+  "TWIN: levels r, g, b (dark px out): cheek box; carried jaw box; jaw patch": [
+   [
+    213.33,
+    114.25,
+    86.63
+   ],
+   [
+    220.92,
+    150.98,
+    115.16
+   ],
+   [
+    221.74,
+    151.75,
+    115.99
+   ]
+  ],
+  "DRAWN: part one, part two: jaw on my carried box; jaw on the patch as drawn; the second less the first": [
+   [
+    1.1127,
+    1.0014
+   ],
+   [
+    1.115,
+    0.9955
+   ],
+   [
+    0.0023,
+    -0.0059
+   ]
+  ],
+  "DRAWN: levels r, g, b (dark px out): cheek box; carried jaw box; jaw patch": [
+   [
+    229.23,
+    147.23,
+    117.41
+   ],
+   [
+    212.59,
+    151.93,
+    116.78
+   ],
+   [
+    213.49,
+    152.9,
+    117.8
+   ]
+  ]
+ },
+ "filmLaugh": {
+  "px: cheek box, jaw box as carried, jaw patch as drawn (inside)": [
+   274,
+   467,
+   259
+  ],
+  "burnt share, twin and drawn: cheek box, carried jaw box, jaw patch": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "share of the carried jaw box inside the patch as drawn": 0.5653,
+  "TWIN: part one, part two: jaw on my carried box; jaw on the patch as drawn; the second less the first": [
+   [
+    1.2144,
+    0.8572
+   ],
+   [
+    1.2205,
+    0.8749
+   ],
+   [
+    0.0061,
+    0.0177
+   ]
+  ],
+  "TWIN: levels r, g, b (dark px out): cheek box; carried jaw box; jaw patch": [
+   [
+    219.41,
+    121.34,
+    92.78
+   ],
+   [
+    223.86,
+    150.35,
+    115.5
+   ],
+   [
+    218.72,
+    147.63,
+    111.92
+   ]
+  ],
+  "DRAWN: part one, part two: jaw on my carried box; jaw on the patch as drawn; the second less the first": [
+   [
+    1.0513,
+    1.0285
+   ],
+   [
+    1.0765,
+    1.0562
+   ],
+   [
+    0.0252,
+    0.0277
+   ]
+  ],
+  "DRAWN: levels r, g, b (dark px out): cheek box; carried jaw box; jaw patch": [
+   [
+    233.1,
+    152.92,
+    123.11
+   ],
+   [
+    219.21,
+    151.19,
+    116.79
+   ],
+   [
+    209.99,
+    148.3,
+    113.32
+   ]
+  ]
+ },
+ "roughLaugh": {
+  "px: cheek box, jaw box as carried, jaw patch as drawn (inside)": [
+   255,
+   474,
+   276
+  ],
+  "burnt share, twin and drawn: cheek box, carried jaw box, jaw patch": [
+   [
+    0.0,
+    0.0039
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "share of the carried jaw box inside the patch as drawn": 0.5907,
+  "TWIN: part one, part two: jaw on my carried box; jaw on the patch as drawn; the second less the first": [
+   [
+    1.199,
+    0.8639
+   ],
+   [
+    1.2173,
+    0.8742
+   ],
+   [
+    0.0183,
+    0.0103
+   ]
+  ],
+  "TWIN: levels r, g, b (dark px out): cheek box; carried jaw box; jaw patch": [
+   [
+    219.52,
+    121.51,
+    92.92
+   ],
+   [
+    224.25,
+    148.83,
+    114.46
+   ],
+   [
+    219.38,
+    147.83,
+    112.27
+   ]
+  ],
+  "DRAWN: part one, part two: jaw on my carried box; jaw on the patch as drawn; the second less the first": [
+   [
+    1.0411,
+    1.0351
+   ],
+   [
+    1.0749,
+    1.0533
+   ],
+   [
+    0.0338,
+    0.0182
+   ]
+  ],
+  "DRAWN: levels r, g, b (dark px out): cheek box; carried jaw box; jaw patch": [
+   [
+    232.96,
+    152.87,
+    122.84
+   ],
+   [
+    219.2,
+    149.76,
+    115.42
+   ],
+   [
+    210.7,
+    148.62,
+    113.05
+   ]
+  ]
+ },
+ "roughRest": {
+  "px: cheek box, jaw box as carried, jaw patch as drawn (inside)": [
+   346,
+   344,
+   352
+  ],
+  "burnt share, twin and drawn: cheek box, carried jaw box, jaw patch": [
+   [
+    0.0,
+    0.0029
+   ],
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0
+   ]
+  ],
+  "share of the carried jaw box inside the patch as drawn": 1.0,
+  "TWIN: part one, part two: jaw on my carried box; jaw on the patch as drawn; the second less the first": [
+   [
+    1.2765,
+    0.8172
+   ],
+   [
+    1.2766,
+    0.8141
+   ],
+   [
+    0.0001,
+    -0.0031
+   ]
+  ],
+  "TWIN: levels r, g, b (dark px out): cheek box; carried jaw box; jaw patch": [
+   [
+    213.53,
+    114.33,
+    86.73
+   ],
+   [
+    220.92,
+    151.0,
+    115.22
+   ],
+   [
+    221.72,
+    151.55,
+    115.83
+   ]
+  ],
+  "DRAWN: part one, part two: jaw on my carried box; jaw on the patch as drawn; the second less the first": [
+   [
+    1.1136,
+    1.0021
+   ],
+   [
+    1.1133,
+    0.9972
+   ],
+   [
+    -0.0003,
+    -0.0049
+   ]
+  ],
+  "DRAWN: levels r, g, b (dark px out): cheek box; carried jaw box; jaw patch": [
+   [
+    229.34,
+    147.3,
+    117.27
+   ],
+   [
+    212.44,
+    151.95,
+    116.23
+   ],
+   [
+    213.52,
+    152.68,
+    117.04
+   ]
+  ]
+ }
+}

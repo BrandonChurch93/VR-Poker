@@ -100,3 +100,11 @@ overlap 0.85 or over (the least 0.8561).
   patch painted ON the under box. NAMED, not asked, not made.
 
 No bar MET. Nothing named, offered or laid.
+
+## [BRACKET, added 1:26 PM MT Dec 14; the words above are kept]
+
+Every "drawn over twin" ratio in this paper (the jaw patch's
+0.8852, 1.0314, 1.0423 and its fellows; the cheek paint's 1.3146
+and its fellows) is BEFORE tone. The paper did not say so: a miss.
+In LEVELS on the jaw patch (B7847_4_1_2): red 0.9601 to 0.9630,
+green 1.0045 to 1.0076, blue 1.0069 to 1.0156, rest and laughs.
