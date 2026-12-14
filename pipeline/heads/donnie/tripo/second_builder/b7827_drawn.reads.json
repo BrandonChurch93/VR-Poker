@@ -1,0 +1,335 @@
+{
+ "what": "B7827 3: the drawn boxes of the one start (the scratch heads of the least setting, NOT placed), read by the measure of record on burnt px, beside my sums of the least setting; no copy opened; no setting chosen",
+ "the ranges used: one, two, three's lightness, three's red over green": {
+  "Rest": [
+   [
+    1.0731,
+    1.1081
+   ],
+   [
+    1.022,
+    1.0896
+   ],
+   [
+    0.9552,
+    0.9984
+   ],
+   [
+    1.0139,
+    1.0249
+   ]
+  ],
+  "Laugh": [
+   [
+    1.0273,
+    1.0934
+   ],
+   [
+    0.9624,
+    1.1951
+   ],
+   [
+    0.8934,
+    1.0659
+   ],
+   [
+    1.0145,
+    1.0466
+   ]
+  ]
+ },
+ "the drawn boxes beside my sums of the least setting": {
+  "stills read": [
+   "filmRest",
+   "filmLaugh",
+   "roughLaugh",
+   "roughRest"
+  ],
+  "the three, by the rule, on the stills read": "FALLS; least room -0.062953 at filmRest, two",
+  "all four, by the rule, on the stills read": "FALLS; least room -0.062953 at filmRest, two",
+  "filmRest": {
+   "drawn, burnt px left out": [
+    1.1346,
+    0.959,
+    0.9688,
+    0.9919
+   ],
+   "my sum, burnt px left out": [
+    1.1036,
+    1.022,
+    0.9564,
+    0.9937
+   ],
+   "drawn less my sum, burnt px left out": [
+    0.031,
+    -0.063,
+    0.0124,
+    -0.0018
+   ],
+   "drawn, burnt px in": [
+    1.134,
+    0.9597,
+    0.9688,
+    0.9919
+   ],
+   "my sum, burnt px in": [
+    1.1029,
+    1.0228,
+    0.9564,
+    0.9937
+   ],
+   "drawn less my sum, burnt px in": [
+    0.0311,
+    -0.0631,
+    0.0124,
+    -0.0018
+   ],
+   "burnt share at 255, cheek box, jaw box, box under: drawn": [
+    0.002,
+    0.0,
+    0.0
+   ],
+   "the same: my sum": [
+    0.0028,
+    0.0,
+    0.0
+   ],
+   "burnt px there, drawn": [
+    1,
+    0,
+    0
+   ],
+   "greatest level in the cheek box, drawn": 255.0,
+   "rooms in the ranges, drawn, burnt px left out": [
+    -0.026506,
+    -0.062953,
+    0.013636,
+    -0.021982
+   ],
+   "rooms, drawn, burnt px in": [
+    -0.02594,
+    -0.062329,
+    0.013636,
+    -0.021982
+   ],
+   "px in the boxes": [
+    505,
+    344,
+    424
+   ]
+  },
+  "filmLaugh": {
+   "drawn, burnt px left out": [
+    1.0883,
+    0.9507,
+    0.9634,
+    1.0347
+   ],
+   "my sum, burnt px left out": [
+    1.0557,
+    1.0591,
+    0.9448,
+    1.0205
+   ],
+   "drawn less my sum, burnt px left out": [
+    0.0326,
+    -0.1084,
+    0.0186,
+    0.0142
+   ],
+   "drawn, burnt px in": [
+    1.0883,
+    0.9507,
+    0.9634,
+    1.0347
+   ],
+   "my sum, burnt px in": [
+    1.0557,
+    1.0591,
+    0.9448,
+    1.0205
+   ],
+   "drawn less my sum, burnt px in": [
+    0.0326,
+    -0.1084,
+    0.0186,
+    0.0142
+   ],
+   "burnt share at 255, cheek box, jaw box, box under: drawn": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the same: my sum": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "burnt px there, drawn": [
+    0,
+    0,
+    0
+   ],
+   "greatest level in the cheek box, drawn": 254.0,
+   "rooms in the ranges, drawn, burnt px left out": [
+    0.00514,
+    -0.011695,
+    0.069974,
+    0.011898
+   ],
+   "rooms, drawn, burnt px in": [
+    0.00514,
+    -0.011695,
+    0.069974,
+    0.011898
+   ],
+   "px in the boxes": [
+    439,
+    462,
+    403
+   ]
+  },
+  "roughLaugh": {
+   "drawn, burnt px left out": [
+    1.0907,
+    0.9476,
+    0.9473,
+    1.051
+   ],
+   "my sum, burnt px left out": [
+    1.0421,
+    1.0673,
+    0.9295,
+    1.0377
+   ],
+   "drawn less my sum, burnt px left out": [
+    0.0486,
+    -0.1197,
+    0.0178,
+    0.0133
+   ],
+   "drawn, burnt px in": [
+    1.0907,
+    0.9476,
+    0.9473,
+    1.051
+   ],
+   "my sum, burnt px in": [
+    1.0414,
+    1.0682,
+    0.9295,
+    1.0377
+   ],
+   "drawn less my sum, burnt px in": [
+    0.0493,
+    -0.1206,
+    0.0178,
+    0.0133
+   ],
+   "burnt share at 255, cheek box, jaw box, box under: drawn": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the same: my sum": [
+    0.0039,
+    0.0,
+    0.0
+   ],
+   "burnt px there, drawn": [
+    0,
+    0,
+    0
+   ],
+   "greatest level in the cheek box, drawn": 253.0,
+   "rooms in the ranges, drawn, burnt px left out": [
+    0.002654,
+    -0.014757,
+    0.053885,
+    -0.00445
+   ],
+   "rooms, drawn, burnt px in": [
+    0.002654,
+    -0.014757,
+    0.053885,
+    -0.00445
+   ],
+   "px in the boxes": [
+    383,
+    480,
+    379
+   ]
+  },
+  "roughRest": {
+   "drawn, burnt px left out": [
+    1.1359,
+    0.9612,
+    0.9684,
+    0.9914
+   ],
+   "my sum, burnt px left out": [
+    1.1039,
+    1.0226,
+    0.9567,
+    0.9937
+   ],
+   "drawn less my sum, burnt px left out": [
+    0.032,
+    -0.0614,
+    0.0117,
+    -0.0023
+   ],
+   "drawn, burnt px in": [
+    1.1359,
+    0.9612,
+    0.9684,
+    0.9914
+   ],
+   "my sum, burnt px in": [
+    1.1032,
+    1.0234,
+    0.9567,
+    0.9937
+   ],
+   "drawn less my sum, burnt px in": [
+    0.0327,
+    -0.0622,
+    0.0117,
+    -0.0023
+   ],
+   "burnt share at 255, cheek box, jaw box, box under: drawn": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the same: my sum": [
+    0.0029,
+    0.0,
+    0.0
+   ],
+   "burnt px there, drawn": [
+    0,
+    0,
+    0
+   ],
+   "greatest level in the cheek box, drawn": 253.0,
+   "rooms in the ranges, drawn, burnt px left out": [
+    -0.02776,
+    -0.060835,
+    0.013165,
+    -0.022543
+   ],
+   "rooms, drawn, burnt px in": [
+    -0.02776,
+    -0.060835,
+    0.013165,
+    -0.022543
+   ],
+   "px in the boxes": [
+    437,
+    335,
+    423
+   ]
+  }
+ }
+}
