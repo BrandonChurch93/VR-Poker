@@ -1,45 +1,55 @@
-# B7841 5, my list, entry 2: by sum on my own prints, no start. The two rows at rest that step 30.862 mm in one tick:
-# stack.Vince.12 at tick 28,781 (pot at 28,736) and stack.You.9 at tick 57,733 (pot at 57,687). On the ticks prints of
-# the joined top (07307998, B7715), OLD (cea4e0a2, B7640) and N (5a950737, B7599): the piece's rows from 10 ticks before
-# that tick to its last, in runs of equal lines (drawn mm, world mm, column 6 as printed, column 7, where, heldBy), and
-# on each change the step of the drawn and of the world's place (dx, dy, dz, whole). BESIDE EVERY NUMBER: my probe gives
-# a piece no further row after 8 still counts at rest. Print only.
-import math
-from collections import defaultdict
-P='/home/user/prints/'
-FILES=(('TOP 07307998',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
-WANT=(('stack.Vince.12','28736',28781),('stack.You.9','57687',57733))
-def xyz(s): return [float(v) for v in s.split(',')]
-def st(a,b):
-    d=[b[k]-a[k] for k in range(3)]; return 'dx %.2f dy %.2f dz %.2f whole %.3f'%(d[0],d[1],d[2],math.sqrt(sum(v*v for v in d)))
-for label,F in FILES:
-    rows=defaultdict(dict); cur=None; head=None
+# My list, entry 16: the pairs of /tmp/b7841r.py (in one pile by last rows, one LOWER by last rows, the lower at its
+# end place flat AFTER the higher by the DRAWN, column 5). For each pair: the ticks between the two end ticks; and on
+# the lower's end tick, how the higher is drawn in height against the lower (a piece's place after its last row is
+# its last row's). Then per higher piece: the ticks from its end tick to the last end tick of a lower piece of its
+# pile. Print only. BESIDE EVERY NUMBER: my probe gives a piece no further row after 8 still counts.
+import math, statistics
+from collections import Counter
+FILES=(('TOP 07307998 (B7715)','/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2','/home/user/prints/b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737','/home/user/prints/b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+def flat(a,b): return math.hypot(a[0]-b[0],a[2]-b[2])
+def at(rows,t):
+    r=None
+    for row in rows:
+        if row[0]<=t: r=row
+        else: break
+    return r[2] if r else None
+for LABEL,F in FILES:
+    pots={}; pot=None
     for l in open(F):
         c=l.rstrip('\n').split('\t')
-        if c[0].startswith('PUSH'):
-            cur=None
-            for i,pot,t in WANT:
-                if (' pot at '+pot+' ') in c[0]: cur=pot
-            continue
-        if head is None and not c[0].isdigit() and len(c)>5: head=c
-        if cur and c[0].isdigit():
-            for i,pot,t in WANT:
-                if pot==cur and c[1]==i: rows[i][int(c[0])]=c
-    print(label+(': columns: '+' | '.join(head) if head else ': no line of column names'))
-    for i,pot,t0 in WANT:
-        r=rows[i]
-        if not r: print('   %s of the pot at %s: no rows'%(i,pot)); continue
-        ts=[t for t in sorted(r) if t>=t0-10]
-        print('   %s of the pot at %s: rows %d to %d (%d rows); from %d:'%(i,pot,min(r),max(r),len(r),t0-10))
-        run=None; first=None; prev=None
-        for t in ts:
-            c=r[t]; s='drawn %s | world %s | col6 %s | %s | where %s | heldBy %s'%(c[4],c[3],c[5],c[6],c[10],c[11])
-            if s!=run:
-                if run is not None: print('      %d to %d: %s'%(first,prev,run))
-                if prev is not None and prev in r:
-                    print('         step onto %d: drawn %s; world %s'%(t,st(xyz(r[prev][4]),xyz(c[4])),st(xyz(r[prev][3]),xyz(c[3]))))
-                run=s; first=t
-            prev=t
-        print('      %d to %d: %s'%(first,prev,run))
-        rest=[t for t in sorted(r) if r[t][6]=='rest']; moved=[t for t in rest if t-1 in r and r[t-1][6]=='rest' and r[t][4]!=r[t-1][4]]
-        print('      rows at rest %d; of them with a drawn place other than the row before (also at rest): %d%s'%(len(rest),len(moved),(': ticks '+', '.join(str(t) for t in moved[:12])) if moved else ''))
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),w,d))
+    gaps=[]; H=Counter(); span={}; ex=[]
+    for pot in sorted(pots):
+        piles=[]
+        for pid,rows in sorted(pots[pot].items()):
+            w0=rows[0][1]; w1=rows[-1][1]; d1=rows[-1][2]
+            if math.dist(w0,w1)<=1 or math.dist(w1,d1)>1: continue
+            Ed=next(t for t,w,d in rows if flat(d,d1)<0.01)
+            for p in piles:
+                if flat(p[0][1],d1)<25: p.append((pid,d1,Ed,rows)); break
+            else: piles.append([(pid,d1,Ed,rows)])
+        for p in piles:
+            for lo in p:
+                for hi in p:
+                    if not hi[1][1]>=lo[1][1]+6-0.005 or not lo[2]>hi[2]: continue
+                    g=lo[2]-hi[2]; gaps.append(g)
+                    dy=at(hi[3],lo[2])[1]-at(lo[3],lo[2])[1]
+                    k='the higher 6 mm or more above' if dy>=6-0.005 else 'at one height (under 0.01 mm)' if abs(dy)<0.01 else 'the higher BELOW by 6 mm or more' if dy<=-6+0.005 else 'another measure'
+                    H[k]+=1; span[(pot,hi[0])]=max(span.get((pot,hi[0]),0),g)
+                    if len(ex)<3 and k.startswith('at one'): ex.append('%s of %d at its end flat on %d, then %s on %d: both drawn at %.2f mm'%(hi[0],pot,hi[2],lo[0],lo[2],at(lo[3],lo[2])[1]))
+    print('=== '+LABEL)
+    print('pairs: %d'%len(gaps))
+    if not gaps: continue
+    print('  ticks from the higher\'s end tick to the lower\'s: least %d, middle %s, most %d; summed %d'%(min(gaps),statistics.median(gaps),max(gaps),sum(gaps)))
+    print('  ON THE LOWER\'S END TICK the higher is drawn: '+' | '.join('%s: %d'%kv for kv in H.most_common()))
+    s=list(span.values())
+    print('  higher pieces with a lower one of their pile at its end later: %d; ticks to the last such: least %d, middle %s, most %d'%(len(s),min(s),statistics.median(s),max(s)))
+    for e in ex: print('   '+e)

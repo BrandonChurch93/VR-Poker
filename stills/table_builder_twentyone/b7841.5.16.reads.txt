@@ -1,0 +1,35 @@
+MY OWN LIST, ENTRY 16: THE PAIRS OF d0ee277b (in one
+pile, the lower at its end after the higher by the
+drawn: 316 | 75 | 0): THE TICKS BETWEEN, AND HOW THE
+HIGHER IS DRAWN ON THE LOWER'S END TICK. The table's
+second builder. Written 2:18:32 PM MT, Monday December
+14. By sum on prints in hand; no start.
+A WORD ON 614973ef (entry 15), part 3: "moves ALONE"
+and "moved by HAND" there are my words for the word in
+brackets on the PUSH line; what my probe takes that
+word from was not read for that paper. UNKNOWN beyond
+the word itself.
+A TOOL, /tmp/b7841g.py (pushed beside this as
+b7841g.py.txt), parsed, not yet run. THE RULE: the
+pairs of b7841r.py; for each, the ticks from the
+higher's end tick to the lower's; and on the lower's
+end tick the higher's drawn height less the lower's (a
+piece's place after its last row is its last row's):
+6 mm or more above | at one height (under 0.01 mm) |
+6 mm or more BELOW | another measure. Then per higher
+piece the ticks to the last such lower one. The first
+3 "at one height" by name. Run as: python3 /tmp/
+b7841g.py > /home/user/prints/b7841g.raw.txt; one run.
+ FORECAST
+ s1 the pairs are 316, 75 and 0.
+ s2 on the top, on the lower's end tick the two are
+    drawn at ONE height on at least 200 of the 316, and
+    the higher is 6 mm or more above on at most 68.
+ s3 on OLD the higher is 6 mm or more above on at
+    least 70 of the 75.
+ s4 on the top the middle of the ticks between is at
+    least 10.
+ s5 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's print by the later
+rule, OLD's and N's by the earlier).
