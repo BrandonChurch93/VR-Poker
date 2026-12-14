@@ -1,0 +1,36 @@
+DISK: 1,851 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7798 5, the last line: the next line of NOT MET a paper can move. Taken: its own last, Added 45.276 (the 19 and the 81), which stood on one sum.
+FOUND: a second road says 19 and 79 (sum18: 19 and 81). A longer gap between a man's pieces takes pairs off: 79 to 7 at 20 counts; none to 0.
+PAPER: agent/blender-table-trial-payhold0743 10a0259ffea62fce5f880bc1f9d148aeba46d541, entries 45.277, 45.278; kit/notes/b7798/sum19.py, sum19.out.txt.
+GUARD: none new.
+
+BY SUM, WEAK. No start, no line typed. Forecasts first (45.277). The world's way alone, the test's fifteen; the way with a hand NOT SUMMED.
+THE SECOND ROAD (the ways written again; outlines met by a clipped area, not sat):
+- bad9bef0 as typed: 12 pairs, 23 piece-counts, 88 both on their way. sum18: 12, 23, 88. AGREES.
+- 8f1ae744: 19, 46, 79. sum18: 19, 46, 81. Parts by 2 in the third.
+- LOWEST: 11, 25, 57. sum18: 12, 26, 58. Parts by 1 in each.
+- Which road is nearer the file: UNKNOWN. I name no cause.
+THE GAP (money.ts l.155, 3 counts today), 8f1ae744's places, places and order unchanged (a true gap would not leave them so):
+- gap 3: in a piece that lies 19 pairs; both on their way 79 (one man's 25, two men's 54).
+- gap 6: 20; 41 (11, 30).
+- gap 9: 17; 20 (5, 15).
+- gap 12: 16; 20 (5, 15).
+- gap 16: 14; 17 (5, 12).
+- gap 20: 7; 7 (0, 7).
+- gap 30: 7; 7 (0, 7).
+- with the reader by outline the first number is 0 at every gap; the second is then 79, 54, 34, 32, 23, 12, 12.
+- at 20 counts a push of five takes 80 counts from its first piece to its last, where today 12.
+FORECASTS: second road 77 to 81: STOOD (79). 17 to 19: STOOD (19). Gap 6, one man's 12 to 20: FELL by 1 (11). Gap 6, all 55 to 75: FELL by 14 (41). Gap 12, one man's 0 to 8: STOOD (5). Gap 12, all 35 to 60: FELL by 15 (20). Gap 20, one man's 0: STOOD. Gap 20, all 30 to 55: FELL by 23 (7). "Two men's not under 30": FELL. "25 to 45 pairs in a piece that lies at 12": FELL by 9 (16).
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:28 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 10a0259f, 10:28:44 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 10a0259f, kit/notes/NOTMET.table.md, 126 lines; nothing taken off; one Added, 45.278.
+The lid FOUND, NOT MENDED, NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: the next line of NOT MET a paper can move, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:29:09 AM MT, Dec 14.

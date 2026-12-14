@@ -8693,3 +8693,12 @@ With the reader by outline (place 8) the first column is 0 at every gap; the sec
 FORECASTS of 45.277: second road 77 to 81: 79 STOOD; 17 to 19: 19 STOOD. Gap 6: one man's 12 to 20: 11 FELL by 1; all 55 to 75: 41 FELL by 14. Gap 12: 0 to 8: 5 STOOD; 35 to 60: 20 FELL by 15. Gap 20: 0: STOOD; 30 to 55: 7 FELL by 23. "Two men's not under 30": FELL (15 at 9 counts, 7 at 20). "In a piece that lies rises to 25 to 45 pairs at 12": 16: FELL by 9 (the piece-counts rise, 46 to 83; the pairs do not).
 SO, by sum, weak: the gap is the one thing found that takes pairs off the pieces both on their way (79 to 7 at 20 counts); it brings neither number to 0; a push of five would then last 80 counts and more where today 12 (its length in film: 1.3 s where 0.2 s). Not offered.
 Nothing named, offered or laid. No bar MET.
+
+## 45.279 (10:29:42 AM MT, Dec 14) the mail of 10:29:09 AM as sent (kit/notes/b7798/mail.1029.txt, 2,776 characters by wc -m with the mark, the clock one more); the next line a paper can move: 45.276's "the way out is NOT SUMMED" (place 1, potTo)
+READS NAMED NOW, before the forecast's sum: money.ts l.296 to l.352 on 8f1ae744 (takeWhereItLies to potTo, whole) and l.40 to l.61 (nextPile, moneySpots' use); things.ts by grep "const pileUnderAt" and 30 lines from it (what counts as under a place); cards.ts l.340 to l.372 (stepPaths: what is done on the count a way ends). No file of the men, of src/hands, of src/shop or of a head.
+FORECAST, pushed before the sum (by sum, weak; the world's way alone; the pot of the test's fifteen as it lies on 8f1ae744's places, all fifteen taken by ONE man, Donnie, the highest first, 3 counts apart, if potTo is as PAGE2 says):
+- a piece on its way in a piece that lies (in the pot or on his piles): 5 to 20 pairs.
+- two pieces both on their way: 60 to 95 of 105.
+- pieces that go by the slide alone (they lie on the felt at level 1, cards.ts l.130): 3 to 8 of the fifteen, and they account for over half of the first number.
+If potTo is not as taken, I say what it is and forecast again before the sum.
+Nothing named, offered or laid. No bar MET.
