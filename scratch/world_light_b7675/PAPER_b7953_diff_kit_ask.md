@@ -35,3 +35,10 @@ Standing: nothing named/offered/laid/joined; no bar MET; no test of record chang
 - Why afe4d92eb1 shifts Lab more than needed (MEASURED on B7941 rough PNGs at hand.before-draw seed 1987): capStart 0.30 compresses unburnt mid-highlights (0.30 < bsY <= 0.44), producing dE = 2.97 on [548,376,598,404] (26.64% -> 0.00% burnt) and moving x=687, y=363 (R 226 -> 225), whereas clipping only burnt px to R=254 has a lower bound of dE = 0.12.
 - Raising capStart to 0.44 leaves every pixel with bsY <= 0.44 untouched (bsCapScale = 1.0), compressing only the burn shoulder above 0.44 so Sal's right hand stays at 0 px burnt while minimizing box-mean Lab shift (and dropping the 1-px F5 miss at x=687).
 - Caveat (UNKNOWN until measured): actual handLShift at hand.ante seed 42 ([556,362,590,380], tests/world.sal.bodymask.helpers.ts:159) depends on that pose's burnt share inside [556,362,590,380], not tried here.
+
+## B7959 Item 3(ii): Forecast of node tools/record-film-lab.mjs (by file, NOT GRANTED / NOT RUN)
+- Work (tools/record-film-lab.mjs): 1 Vite dev server (l.72-76) + 1 Chromium (l.103), 3 page loads, 4 stills at 1280x720: hand.ante seed 42 film (l.171), hand.ante seed 42 rough (l.173), hand.before-draw seed 1987 film + cuff mask (l.179-233) + skin_measure.py (l.54-63, 250-254).
+- Seconds (RECKONED from B7950 film 87 s/still and B7941 rough 20 s/still): ~210-250 s total (85 s + 20 s + 85 s + 20-35 s mask/startup + <2 s python).
+- Memory (RECKONED from B7950 film peak ~2,860 MB): ~2,800-3,000 MB peak RAM (MemAvailable stays ~3,800-4,100 MB on this sandbox).
+- Disk (RECKONED): ~2-3 MB peak temp in os.tmpdir()/b2230-film-record-* (l.70, removed in finally at l.283); net persistent 0 MB (overwrites 3,566 B JSON).
+- Every file written: (1) temp <tmpdir>/b2230-film-record-*/seat_film.png (l.246,248) & seat_film_cuff_mask.png (l.247,249), both deleted at l.283; (2) persistent pipeline/look/film-lab-record.json (l.15,277).
