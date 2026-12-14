@@ -190,3 +190,5 @@ written 4:10:32 PM MT, Monday December 14).
  (3722d46f), and "where data.path and pathT0 are
  set;" taken out of NOT READ, "who calls potTo and
  with what by;" put in its place.
+ The edit made 4:10:36 PM MT: six lines after line 132
+ and one line of NOT READ changed. 162 lines.

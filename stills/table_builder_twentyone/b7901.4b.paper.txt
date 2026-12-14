@@ -130,9 +130,15 @@ to 111, 163; 90ee9145 and the paper of entry 48).
  913, 855 of N's 926. On each of the four seed 2
  prints 5,924 rows are a thing with data.path set
  and where still "table".
+ WHERE A WAY BEGINS, BY FILE (3722d46f): startPath
+ (cards.ts 134, 135, 166) sets data.path on the tick
+ it is called and leaves the thing lying where it lay
+ through its delay; potTo (money.ts 277, 311 to 312)
+ starts the pot's pieces on one tick, highest first,
+ the k-th with a delay of 3 x k ticks.
 
 NOT READ: whether a file outside src/scenes/table/
-sets takeSince; where data.path and pathT0 are set;
+sets takeSince; who calls potTo and with what by;
 whether the hand gives the
 five pots my probe marks "[hand]" no steps (on the
 prints they go as the one marked "[alone]" does:
