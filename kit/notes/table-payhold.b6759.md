@@ -9323,3 +9323,10 @@ A SECOND RECKONING of the 105, by another road (no sum): before count 30 no piec
 NOT READ: money.ts l.350 stampTop(went), called where a "by" is given.
 NEXT, NAMED before it is made: rg -n "stampTop" src/scenes/table, then its body. FORECAST: it writes on the pieces which one was the highest (or the top's height) for the hand's steps; it moves no place and no count, so 45.353's numbers stand as summed.
 Nothing named, offered or laid. No bar MET.
+
+## 45.354 (11:35:10 AM MT, Dec 14) the mail of 11:34:06 AM as sent (kit/notes/b7798/mail.1134.txt); 45.353's read made; a slip; NOTMET one line Added (150 lines)
+READ as named: rg -n "stampTop" src/scenes/table: money.ts l.16, l.128, l.156, l.350; handsteps.ts l.368. Its body l.363 to l.381: each thing of one move is given the place the highest of them lay at before the move (mvTx, mvTy, mvTz), "which moveOf gives as top" (l.464, l.475). rg -n "move\.top|\btop:" over handsteps.ts and onmove.ts: no reader of it in the table's two files but moveOf itself: it is for a giver.
+FORECAST of 45.353 ("it writes which one was the highest, for the hand's steps; it moves no place and no count"): STOOD.
+SLIP: I then read handsteps.ts l.382 to l.404 (NAMED and stampMen's words) WITHOUT naming it in a pushed line first. Said here and in the mail. What it holds: l.388 to l.391 NAMED: gather: "gather the cards"; pot: "pull in the pot", his: "pull in the pot", "gather the cards". l.393 to l.404, stampMen's words: "The game says a move on one tick; the table shows it on the next (first); the man's own action for it begins on his next puppet step, which is first itself or up to waitTicks after it (MEASURED Dec 5, 2026, hand.whole seed 2: 0 to 3 ticks after)"; "A gather and a pot are written by the move's own name and not by what he is doing".
+SO, by file: a pot goes alone, all on one count, where its man is not doing "pull in the pot" or "gather the cards" within 4 counts of the first tick (l.421 to l.429: mvAlone; onmove.ts l.42: no giver asked). A stack sent back (take_back) has no name of its own: its stamp takes what he is doing (l.432 to l.437).
+Nothing named, offered or laid. No bar MET.
