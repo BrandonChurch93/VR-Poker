@@ -1,0 +1,819 @@
+{
+ "what": "B7827 5 (iii): his right side from kept stills alone: what the seat's stills show of it, the paint of each side under the three boxes on the heads as they stood and on the scratch heads, the strips beside his midline; no start, nothing painted, no setting chosen",
+ "(1) what the seat's stills show of his right": {
+  "still A, the head's px by the fit: his left (x over 0), his right (x under 0); of them painted skin": [
+   18012,
+   1708,
+   16649,
+   1520
+  ],
+  "still A, his right's px: x least; share within 0.02 m of his midline": [
+   -0.1183,
+   0.5562
+  ],
+  "px in each box and in its mirror on his right: [left, right]": {
+   "still A": {
+    "cheek": [
+     356,
+     0
+    ],
+    "jaw": [
+     344,
+     28
+    ],
+    "under": [
+     424,
+     15
+    ]
+   },
+   "filmLaugh": {
+    "cheek": [
+     274,
+     0
+    ],
+    "jaw": [
+     467,
+     51
+    ],
+    "under": [
+     404,
+     26
+    ]
+   },
+   "roughLaugh": {
+    "cheek": [
+     256,
+     0
+    ],
+    "jaw": [
+     474,
+     44
+    ],
+    "under": [
+     371,
+     31
+    ]
+   },
+   "roughRest": {
+    "cheek": [
+     347,
+     0
+    ],
+    "jaw": [
+     344,
+     28
+    ],
+    "under": [
+     424,
+     15
+    ]
+   }
+  }
+ },
+ "(2) the paint of each side under the three boxes": {
+  "film": {
+   "miss to the mesh, median and most (m): [left, right] by box": {
+    "cheek": [
+     [
+      0.0003,
+      0.00054
+     ],
+     [
+      0.00044,
+      0.00127
+     ]
+    ],
+    "jaw": [
+     [
+      0.00022,
+      0.0005
+     ],
+     [
+      0.00072,
+      0.00182
+     ]
+    ],
+    "under": [
+     [
+      0.0002,
+      0.00074
+     ],
+     [
+      0.00053,
+      0.00233
+     ]
+    ]
+   },
+   "as it stood": {
+    "cheek: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.7071,
+      0.1971,
+      0.1922
+     ],
+     [
+      0.7019,
+      0.2121,
+      0.2025
+     ],
+     0.967,
+     1.0845
+    ],
+    "jaw: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.7104,
+      0.2972,
+      0.2614
+     ],
+     [
+      0.7225,
+      0.31,
+      0.2672
+     ],
+     0.9692,
+     1.0257
+    ],
+    "under: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.6999,
+      0.3137,
+      0.2746
+     ],
+     [
+      0.6967,
+      0.3141,
+      0.2752
+     ],
+     1.0009,
+     1.0057
+    ],
+    "OF THE PAINT ALONE, his left: one, two, three lightness, three red over green": [
+     1.5009,
+     0.7979,
+     0.9731,
+     1.0717
+    ],
+    "OF THE PAINT ALONE, his right: one, two, three lightness, three red over green": [
+     1.4196,
+     0.7997,
+     1.005,
+     1.0508
+    ]
+   },
+   "b7764's scratch (the cheek's first repaint)": {
+    "cheek: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.6067,
+      0.2239,
+      0.2189
+     ],
+     [
+      0.6252,
+      0.2323,
+      0.2217
+     ],
+     0.9678,
+     1.0067
+    ],
+    "jaw: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.7104,
+      0.2972,
+      0.2614
+     ],
+     [
+      0.7225,
+      0.31,
+      0.2672
+     ],
+     0.9692,
+     1.0257
+    ],
+    "under: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.6999,
+      0.3137,
+      0.2746
+     ],
+     [
+      0.6967,
+      0.3141,
+      0.2752
+     ],
+     1.0009,
+     1.0057
+    ],
+    "OF THE PAINT ALONE, his left: one, two, three lightness, three red over green": [
+     1.1332,
+     0.7973,
+     0.9731,
+     1.0717
+    ],
+    "OF THE PAINT ALONE, his right: one, two, three lightness, three red over green": [
+     1.1547,
+     0.7985,
+     1.005,
+     1.0508
+    ],
+    "this paint over as it stood, r, g, b: by box [left, right]": {
+     "cheek": [
+      [
+       0.858,
+       1.1364,
+       1.139
+      ],
+      [
+       0.8908,
+       1.0952,
+       1.0947
+      ]
+     ],
+     "jaw": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ],
+     "under": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    },
+    "share of the box's texels moved from as it stood (any channel by over 0.004 linear): by box [left, right]": {
+     "cheek": [
+      1.0,
+      1.0
+     ],
+     "jaw": [
+      0.0,
+      0.0
+     ],
+     "under": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "b7809's scratch (the least setting, the jaw painted)": {
+    "cheek: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.9553,
+      0.3254,
+      0.3182
+     ],
+     [
+      0.9465,
+      0.3483,
+      0.3326
+     ],
+     0.9672,
+     1.0803
+    ],
+    "jaw: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.6086,
+      0.2967,
+      0.2639
+     ],
+     [
+      0.7226,
+      0.31,
+      0.2672
+     ],
+     0.9138,
+     0.8802
+    ],
+    "under: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.6999,
+      0.3137,
+      0.2746
+     ],
+     [
+      0.6967,
+      0.3141,
+      0.2752
+     ],
+     1.0009,
+     1.0057
+    ],
+    "OF THE PAINT ALONE, his left: one, two, three lightness, three red over green": [
+     1.4312,
+     1.2722,
+     0.9176,
+     0.9195
+    ],
+    "OF THE PAINT ALONE, his right: one, two, three lightness, three red over green": [
+     1.1661,
+     1.2019,
+     1.0051,
+     1.0507
+    ],
+    "this paint over as it stood, r, g, b: by box [left, right]": {
+     "cheek": [
+      [
+       1.351,
+       1.6512,
+       1.6554
+      ],
+      [
+       1.3485,
+       1.6418,
+       1.6428
+      ]
+     ],
+     "jaw": [
+      [
+       0.8567,
+       0.9984,
+       1.0094
+      ],
+      [
+       1.0001,
+       1.0001,
+       1.0002
+      ]
+     ],
+     "under": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    },
+    "share of the box's texels moved from as it stood (any channel by over 0.004 linear): by box [left, right]": {
+     "cheek": [
+      1.0,
+      1.0
+     ],
+     "jaw": [
+      0.9942,
+      0.0145
+     ],
+     "under": [
+      0.0024,
+      0.0
+     ]
+    }
+   }
+  },
+  "rough": {
+   "miss to the mesh, median and most (m): [left, right] by box": {
+    "cheek": [
+     [
+      0.00052,
+      0.00151
+     ],
+     [
+      0.00059,
+      0.00192
+     ]
+    ],
+    "jaw": [
+     [
+      0.0005,
+      0.00175
+     ],
+     [
+      0.00104,
+      0.00207
+     ]
+    ],
+    "under": [
+     [
+      0.00038,
+      0.00165
+     ],
+     [
+      0.00069,
+      0.00237
+     ]
+    ]
+   },
+   "as it stood": {
+    "cheek: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.7071,
+      0.197,
+      0.1922
+     ],
+     [
+      0.7017,
+      0.212,
+      0.2025
+     ],
+     0.9673,
+     1.0842
+    ],
+    "jaw: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.7096,
+      0.2967,
+      0.2611
+     ],
+     [
+      0.7232,
+      0.3104,
+      0.2675
+     ],
+     0.9667,
+     1.0266
+    ],
+    "under: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.6997,
+      0.3135,
+      0.2744
+     ],
+     [
+      0.6962,
+      0.3141,
+      0.275
+     ],
+     1.0007,
+     1.007
+    ],
+    "OF THE PAINT ALONE, his left: one, two, three lightness, three red over green": [
+     1.5006,
+     0.7989,
+     0.9723,
+     1.0715
+    ],
+    "OF THE PAINT ALONE, his right: one, two, three lightness, three red over green": [
+     1.4208,
+     0.7984,
+     1.0065,
+     1.0511
+    ]
+   },
+   "b7764's scratch (the cheek's first repaint)": {
+    "cheek: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.6242,
+      0.2193,
+      0.2142
+     ],
+     [
+      0.6463,
+      0.2267,
+      0.2167
+     ],
+     0.9677,
+     0.9982
+    ],
+    "jaw: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.7096,
+      0.2967,
+      0.2611
+     ],
+     [
+      0.7232,
+      0.3104,
+      0.2675
+     ],
+     0.9667,
+     1.0266
+    ],
+    "under: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.6997,
+      0.3135,
+      0.2744
+     ],
+     [
+      0.6962,
+      0.3141,
+      0.275
+     ],
+     1.0007,
+     1.007
+    ],
+    "OF THE PAINT ALONE, his left: one, two, three lightness, three red over green": [
+     1.1901,
+     0.7986,
+     0.9723,
+     1.0715
+    ],
+    "OF THE PAINT ALONE, his right: one, two, three lightness, three red over green": [
+     1.2239,
+     0.7978,
+     1.0065,
+     1.0511
+    ],
+    "this paint over as it stood, r, g, b: by box [left, right]": {
+     "cheek": [
+      [
+       0.8827,
+       1.113,
+       1.1141
+      ],
+      [
+       0.9211,
+       1.0693,
+       1.0703
+      ]
+     ],
+     "jaw": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ],
+     "under": [
+      [
+       1.0,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    },
+    "share of the box's texels moved from as it stood (any channel by over 0.004 linear): by box [left, right]": {
+     "cheek": [
+      1.0,
+      0.9888
+     ],
+     "jaw": [
+      0.0,
+      0.0
+     ],
+     "under": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "b7809's scratch (the least setting, the jaw painted)": {
+    "cheek: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.9545,
+      0.325,
+      0.317
+     ],
+     [
+      0.9413,
+      0.3453,
+      0.3305
+     ],
+     0.973,
+     1.0775
+    ],
+    "jaw: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.6074,
+      0.2967,
+      0.2611
+     ],
+     [
+      0.7239,
+      0.3109,
+      0.268
+     ],
+     0.9104,
+     0.8794
+    ],
+    "under: the paint's linear means r, g, b [left, right]; lightness left over right; red over green left over right": [
+     [
+      0.699,
+      0.3135,
+      0.2744
+     ],
+     [
+      0.6962,
+      0.3141,
+      0.275
+     ],
+     1.0003,
+     1.0059
+    ],
+    "OF THE PAINT ALONE, his left: one, two, three lightness, three red over green": [
+     1.4347,
+     1.2723,
+     0.9173,
+     0.9182
+    ],
+    "OF THE PAINT ALONE, his right: one, two, three lightness, three red over green": [
+     1.171,
+     1.1904,
+     1.0079,
+     1.0502
+    ],
+    "this paint over as it stood, r, g, b: by box [left, right]": {
+     "cheek": [
+      [
+       1.3499,
+       1.6495,
+       1.6491
+      ],
+      [
+       1.3414,
+       1.6289,
+       1.6326
+      ]
+     ],
+     "jaw": [
+      [
+       0.856,
+       1.0,
+       1.0
+      ],
+      [
+       1.001,
+       1.0018,
+       1.0017
+      ]
+     ],
+     "under": [
+      [
+       0.9989,
+       1.0,
+       1.0
+      ],
+      [
+       1.0,
+       1.0,
+       1.0
+      ]
+     ]
+    },
+    "share of the box's texels moved from as it stood (any channel by over 0.004 linear): by box [left, right]": {
+     "cheek": [
+      1.0,
+      1.0
+     ],
+     "jaw": [
+      1.0,
+      0.0378
+     ],
+     "under": [
+      0.0825,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "(3) strips 0.004 to 0.030 m either side of his midline (under 30 px NOT READ)": {
+  "brow (y 0.030 to 0.060)": {
+   "left": {
+    "px": 215,
+    "paint lightness": 0.4094,
+    "A before tone, lightness": 0.399,
+    "the drawn film rest before tone, lightness": 0.399,
+    "A's light (before tone over paint)": 0.9746,
+    "red over green as drawn on A": 1.392
+   },
+   "right": {
+    "px": 158,
+    "paint lightness": 0.4059,
+    "A before tone, lightness": 0.44,
+    "the drawn film rest before tone, lightness": 0.44,
+    "A's light (before tone over paint)": 1.0841,
+    "red over green as drawn on A": 1.3534
+   },
+   "left over right: paint, A before tone, A's light, red over green as drawn": [
+    1.0086,
+    0.9068,
+    0.899,
+    1.0285
+   ]
+  },
+  "the cheek box's rows": {
+   "left": {
+    "px": 362,
+    "paint lightness": 0.3371,
+    "A before tone, lightness": 0.3152,
+    "the drawn film rest before tone, lightness": 0.4135,
+    "A's light (before tone over paint)": 0.9349,
+    "red over green as drawn on A": 1.6327
+   },
+   "right": null
+  },
+  "the jaw box's rows": {
+   "left": {
+    "px": 154,
+    "paint lightness": 0.36,
+    "A before tone, lightness": 0.2702,
+    "the drawn film rest before tone, lightness": 0.2686,
+    "A's light (before tone over paint)": 0.7504,
+    "red over green as drawn on A": 1.5585
+   },
+   "right": {
+    "px": 76,
+    "paint lightness": 0.3661,
+    "A before tone, lightness": 0.2501,
+    "the drawn film rest before tone, lightness": 0.2512,
+    "A's light (before tone over paint)": 0.6834,
+    "red over green as drawn on A": 1.5664
+   },
+   "left over right: paint, A before tone, A's light, red over green as drawn": [
+    0.9833,
+    1.0804,
+    1.098,
+    0.995
+   ]
+  },
+  "the rows under": {
+   "left": {
+    "px": 153,
+    "paint lightness": 0.3986,
+    "A before tone, lightness": 0.4541,
+    "the drawn film rest before tone, lightness": 0.4541,
+    "A's light (before tone over paint)": 1.1391,
+    "red over green as drawn on A": 1.3447
+   },
+   "right": {
+    "px": 91,
+    "paint lightness": 0.4071,
+    "A before tone, lightness": 0.3947,
+    "the drawn film rest before tone, lightness": 0.3947,
+    "A's light (before tone over paint)": 0.9696,
+    "red over green as drawn on A": 1.3488
+   },
+   "left over right: paint, A before tone, A's light, red over green as drawn": [
+    0.9791,
+    1.1505,
+    1.1748,
+    0.997
+   ]
+  }
+ },
+ "(4) the seat's look and its mirror": {
+  "the seat looks from (rest position, unit)": [
+   0.737,
+   0.0507,
+   0.674
+  ],
+  "turned about his upright toward his left (deg)": 47.56,
+  "the head's place by the fit (m)": [
+   0.7766,
+   1.2874,
+   -0.0129
+  ],
+  "the camera of record: place, aim, fov": [
+   [
+    0,
+    1.2,
+    0.9
+   ],
+   [
+    0.79,
+    1.25,
+    0
+   ],
+   70
+  ],
+  "the head faces, in the room (deg about upright; x, z of that look)": [
+   -87.95,
+   -0.9994,
+   0.0358
+  ],
+  "the camera's reach on the floor's plane (m)": 1.1985,
+  "THE MIRROR of the seat about his face's middle: place (m), as far and as high": [
+   -0.063,
+   1.2,
+   -0.868
+  ],
+  "a place straight before him, as far and as high": [
+   -0.421,
+   1.2,
+   0.03
+  ],
+  "CHECK: the seat's own place by the same sum": [
+   0.0,
+   1.2,
+   0.9
+  ]
+ }
+}
