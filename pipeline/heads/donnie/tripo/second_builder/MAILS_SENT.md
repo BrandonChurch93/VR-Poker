@@ -2858,3 +2858,18 @@ your ruling's words, a mail as sent. NEW, FOUND, NOT MENDED: my tool that
 sorted the 25 tests missed one that parses the head through a helper; the
 other five are NOT READ. No bar MET. By pgrep nothing runs. The next FOUND,
 NOT MENDED follows.
+
+## Mail on B7820 3 (iii), first half, words committed before sending, 11:40 AM MT Dec 14
+(148 words by wc -w)
+
+B7820 3 (iii), first half, out of your order: its paper was pushed 11:38 AM
+before B7820 was read. 11:40 AM MT, root 1971 MB free. MISSES first: my
+mail of 11:35 AM was WRONG. No tool of mine sorted the tests; my paper
+B7792_1 read all 25 one by one, the five among them. I had opened only its
+last ten lines. This mail's gate failed twice (153, 154). Guard: B7820 1
+and 3 (iii) take "the other five NOT READ"; by my paper they WERE read.
+Paper a2d896d00, item 3e6a6f235. 17 parse the head, 5 only name it: that
+stands. By reading, no run: none of the six I looked at again reads px,
+bytes, size, hash or a pin; the one test that would turn is unchanged.
+B7820 in STATE at 5e02977f7. No bar MET. By pgrep nothing runs. Item 2 and
+3 (i) follow.
