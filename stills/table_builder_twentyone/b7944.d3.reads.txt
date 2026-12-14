@@ -30,3 +30,32 @@ THE LOOK, NAMED WHOLE BEFORE IT IS MADE
  w2 in each of the four fewer than 6 pieces are not
     level.
  w3 no piece's counts lie more than 20 apart.
+
+THE LOOK MADE 4:29:29 PM MT; written 4:29:51 PM MT.
+ FELL, written before anything further: w2 (the
+ pieces not level are 5 in the 1st pot, 10 in the
+ 4th, 9 in the 19th, 8 in the 22nd), w3 (stack.
+ Sal.10 in the 4th: top 42, OLD 8, N 8, 34 apart;
+ stack.Sal.47 in the 19th: top 45, OLD 8, N 8, 37
+ apart).
+ STOOD: w1 (the four are Sal's pots at 8,369,
+ 25,057, 104,125 and 118,871, each [hand]).
+ONE LOOK MORE, NAMED WHOLE BEFORE IT IS MADE (the
+ rows at rest of the two pieces 34 and 37 apart, on
+ the top's print alone)
+ cd /home/user/prints; awk -F'\t' '/^PUSH/{p++;
+ next} $7=="rest"&&((p==4&&$2=="stack.Sal.10")||
+ (p==19&&$2=="stack.Sal.47")){print p" "$1" w "$4
+ " d "$5" s "$6" "$8" "$9" "$10" "$12}'
+ b7705.potcast.07307998.s1987.ticks.txt | awk
+ '{k=$1; n[k]++; if(n[k]<=5||n[k]%6==0)print}' |
+ cut -c1-120 | head -34
+ (the first 5 rows of each piece and every 6th
+ after)
+ FORECAST
+ x1 each piece's rows are on ticks that follow one
+    another with no gap.
+ x2 the step is 0 on the last 8 rows printed of
+    each piece.
+ x3 the world and the drawn are not the same on
+    some of the rows printed.
