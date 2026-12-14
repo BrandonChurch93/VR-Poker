@@ -1,0 +1,5 @@
+stacks 17 ; heights [743, 749, 755, 761, 767, 773, 779, 785, 791] ; by pile [9, 8]
+the box 134 by 63 : pairs at one height whose outlines cut 8 ; mm2 least 1553 most 2258 ; of a stack's outline 18 to 27 in 100
+    [(743, 1553, 'Donnie.0', 'Donnie.1'), (749, 2258, 'Donnie.2', 'Donnie.3'), (755, 1787, 'Donnie.4', 'Donnie.5'), (761, 1970, 'Donnie.7', 'Donnie.6'), (767, 2035, 'Donnie.13', 'Sal.14'), (773, 1635, 'Donnie.8', 'Donnie.9'), (779, 1811, 'You.13', 'Vince.14'), (785, 1625, 'Donnie.14', 'Vince.13')]
+rough bounds 134.57 by 63.50 : pairs at one height whose outlines cut 8 ; mm2 least 1600 most 2313 ; of a stack's outline 19 to 27 in 100
+    [(743, 1600, 'Donnie.0', 'Donnie.1'), (749, 2313, 'Donnie.2', 'Donnie.3'), (755, 1835, 'Donnie.4', 'Donnie.5'), (761, 2020, 'Donnie.7', 'Donnie.6'), (767, 2086, 'Donnie.13', 'Sal.14'), (773, 1683, 'Donnie.8', 'Donnie.9'), (779, 1860, 'You.13', 'Vince.14'), (785, 1674, 'Donnie.14', 'Vince.13')]
