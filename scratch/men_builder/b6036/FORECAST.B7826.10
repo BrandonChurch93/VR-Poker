@@ -1,0 +1,11 @@
+FORECAST.B7826.10 (men_builder, 12:08 PM MT, Dec 14): for B7826 4 (xi): the names my mail of 11:56 AM left NOT READ that a file can say: the body of inHold, the step's length in src/scenes/men/reach.ts, and (the third I named there) Sal's built hold; on paper, by file on de06a74e; pushed before the reads. No start. NOT TYPED.
+C104 (a correction; the pushed file is not rewritten): in PAPER.B7826.9 "the 19th 73 ticks after the first" is 72 ticks after the first stack's own beginning (73 after the happening's tick; src/scenes/table/money.ts 125: 1 + 4n).
+READS, at most 200 lines, cut at 220 letters:
+- src/scenes/table/handsteps.ts 276-290 (inHold and what stands about it) and 218-262 (goTicksBy, goAt, goPower, firstStepOf as far as those lines hold them); 60 lines.
+- rg -n in src/scenes/men/reach.ts for: "const k", "k = ", stepTicks, puppetStep, ticksPerStep, stepHz; 15 lines at most; 15 lines of body around the one that makes k.
+- rg -n in src/scenes/sal/built/handsteps.ts for: makeSteps, squeeze, holdAt; 20 lines at most; the body of makeSteps, 60 lines at most.
+- a SUM on my own print: Sal's rides that are not whole fours, by kind and variant.
+FORECAST
+- I1. inHold is where the thing lay less the hold at the touch (move.from - steps.holdAt(steps.touch)); the place on a ride is holdAt(tick) + that. So on the touch's tick the stack is exactly where it lay, and the gap between hold and stack through the ride is the gap at the touch.
+- I2. k in reach.ts is the puppet's step in ticks, 4 at the clock's 60 a second (15 steps a second), given to the reach when it is made; the name of the config's number UNKNOWN until read.
+- I3. Sal's built hold is a place of his hand's node or of a point between his fingers, read on whole steps like the men's, but his touch and let go may be squeezed (the top up's squeezeTicks seen at 282), so a ride of his need not be whole fours: my SUM has 34 of 50 whole. I forecast the 16 that are not are squeezed or cut moves.
