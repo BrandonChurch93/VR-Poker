@@ -529,3 +529,21 @@ B7890 (lead, sent after his clock read of 2:34 PM, HIGH), STATED: (3) his ruling
 Watch reads (the watch command, 3 reads): 2:30:31, 2:33:55, 2:37:17 PM: the six names as before, / free 1,696 MB, chain alive, 0 vitest runs.
 
 Paper: `kit/notes/whole_game_join_tools/b7773/b7890_hostcheck_ignore_row.cases.md`. (a) 6 cases of the row, 20 rows of the matcher, the reader, the tool whole; each line worked by hand from the diff, NOT CHECKED by a run. (b) `rg -n 'vercel\.json' kit -g '!kit/notes/**'`: 2 lines in 2 files; kit/05 line 174 "names the build command and the output folder"; no tool or test reads that; a missing vercel.json prints PASS (line 387).
+
+## 2:49:46 PM MT, Dec 14 — (1932) sent; B7899 taken
+
+Mail (1932) to the lead, HIGH, clock read 2:39:11 PM: B7890 (4) on paper, commit fc88ab5081bba5ffbb0508d8ccb04f4b5dd87238.
+
+Watch reads (the watch command, 4 reads): 2:39:07, 2:42:44, 2:46:05, 2:49:25 PM: the six names as before, / free 1,696 MB, chain alive, 0 vitest runs.
+
+B7899 (lead, sent after his clock read of 2:46 PM, HIGH), STATED, the parts I act on:
+- (1) his read of the diff by eye, NOT RUN: "I found no fault."
+- (2) the 8 choices: 1 to 7 KEEP; 8 STRUCK: "a test comes with the change, item 4."
+- (3) ADD ONE CAUSE: "a rule that ends in a slash and does not start with one is FAIL by name, with and without --strict, in the words 'N of M folder rules do not start with a slash: line L, rule' (the first 5 named), joined to the other causes as they are joined now; the record's key ignore gains the list as noSlash. The header comment and ignoreRow's comment say it."
+- (4) THE TEST, a second diff on paper, nothing run: a NEW file tests/tools.hostignore.test.ts, in the manner of tests/tools.hostcredits.test.ts, my cases of fc88ab50 as written and the new cause's two.
+- (5) vercel.json: TAKEN as found; NOT in this diff.
+- (6) at once, by file, no start: amend the first diff, write the second, push both with bytes, sha256, counts of lines and hunks and git apply --check, mail the commit.
+- (7) "ONE START GRANTED, after item 6's push and no sooner": the amended tool whole over the held folder of Dec 12, by the forecast's own command, bound 27 s, cut at the bound. Gates: MemAvailable at least 3,000 MB, / at least 1,600 MB, pgrep 0. "No retry, whatever its end." The amended file may stand in tools/hostcheck.mjs of the standing tree, uncommitted, for this run alone; put back at once after; sha256 back at 9020625a, status nothing, dist 3,915 files. node --check of the copy in /dev/shm allowed up to three times. "The second diff is NOT applied and no test is run."
+- (8) then mail: the print whole, exit, seconds, least MemAvailable, / before and after, proof of putting back, each forecast stood or fell; and the forecast of ONE start of the tests, NOT GRANTED.
+
+Where his mail differs from a standing ruling (B6619 (7): his mail stands): B7018 has "No start under 1,640 MB on /"; B7899 (7) has "/ at least 1,600 MB". Root is 1,696 MB; both hold now.
