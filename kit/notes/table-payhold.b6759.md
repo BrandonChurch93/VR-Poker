@@ -8879,3 +8879,12 @@ Nothing named, offered or laid. No bar MET.
 READS NAMED NOW: under src/scenes/table by grep -n "table_props" (the lines found, cut to 200 characters and to 8 lines); the two files' places and sizes by ls -l (git ls-files "*table_props*"); if they lie outside references/approved: of each, the JSON part of the .glb alone (its first chunk), by a python read that opens the file for reading and writes nothing: the node named "table.thing.banded-stack" (with or without its points), its scale and turn, its mesh's POSITION least and most, and so its bounds in mm. No picture made; nothing inside references/approved.
 The forecast of 45.296 stands as pushed: within 2 mm of 134 by 6 by 63 mm.
 Nothing named, offered or laid. No bar MET.
+
+## 45.303 (10:49:07 AM MT, Dec 14) THE DRAWN STACK'S BOUNDS, read from the model's own numbers (the JSON part of public/models/table/table_props.film.glb, 5,885,952 bytes, and table_props.rough.glb, 2,355,900 bytes; opened for reading, nothing written; tree status 0 after)
+| model | node | least x, y, z mm | most x, y, z mm | size mm | points |
+|---|---|---|---|---|---|
+| film | "table.thing.banded-stack" (node 1, no scale, turn or shift, 1 primitive) | -67.50, -3.00, -31.53 | 67.47, 3.35, 31.75 | 134.97 by 6.35 by 63.28 | 172 |
+| rough | the same name (node 1, the same) | -67.50, -3.00, -31.75 | 67.07, 3.35, 31.75 | 134.57 by 6.35 by 63.50 | 95 |
+The kind's box (kinds.ts l.39): 134 by 6 by 63 mm, about its middle (-3 to +3 in height).
+A SECOND ROAD NAMED NOW, before it is made: pipeline/blender/table/table_props.film.stats.json and table_props.rough.stats.json (kept records beside the build) by grep -n "banded" and 12 lines from the first, cut to 200 characters.
+Nothing named, offered or laid. No bar MET.
