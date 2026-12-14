@@ -25,3 +25,32 @@ ONE SUM, NAMED BEFORE IT IS MADE:
  c2 in each of the 16 K is the tick the drawn
     leaves on (2, 3, 4 or 5 after: entry 55); in the
     other seven K is not.
+
+m1 MADE 3:50:36 PM MT; written 3:51:00 PM MT.
+FALLEN, written before anything further:
+ c1 FELL: field 9 is set ("alone") on every piece of
+    the nine pots marked "[alone]" and on NO piece
+    of the seven pots of ONE marked "[hand]" (nor of
+    the other seven).
+ c2 STOOD: in each of the 16 K is the tick the drawn
+    leaves on (4, 5, 3, 5, 2, 5, 3, 5, 5, 5, 5, 5,
+    3, 5, 3, 3); in the other seven K is 4, 1, 4, 1,
+    1, 4, 2 and the drawn leaves from 40, 2, 28, 2,
+    2, 28, 38.
+ A FAULT OF MY AWK'S PRINT: the PUSH line holds the
+ fields' names after a tab and my awk printed them
+ with the mark. The counts are not touched by it.
+ Field 10 is a number on some row for pieces of
+ three pots: 19,960 (11 pieces; not of ONE), 51,583
+ (5) and 62,750 (18; both of ONE).
+ONE SUM MORE, NAMED BEFORE IT IS MADE:
+ m2 ONE awk on the same print, by pot (23 lines):
+    the mark; the pieces; the pieces with field 12
+    (heldBy) not "-" on any row; the different
+    values of field 7 and of field 11 over the pot's
+    rows with their counts of rows. Print only, each
+    line cut at 200.
+ FORECAST
+ c3 in each of the other seven pots some piece has
+    field 12 set on some row; in the 16 of ONE no
+    piece has.
