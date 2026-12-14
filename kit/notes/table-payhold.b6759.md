@@ -9817,3 +9817,8 @@ BY SUM (kit/notes/b7798/sum53.py, sum53.out.txt; weak; zero starts; sum31's lay 
 SO: the same five cards on the same three parts make a pile of another height by the order they land in; from the player's lying row the order is by the way's length, not by the count. A level is 0.3 mm (the box), the drawn card 1.20 mm: the difference is 0.3 to 0.6 mm of height. Weak: one road for the levels; the ends have a second reckoning by hand for one case (45.414).
 FORECAST (45.415) beside it: "the counted order gives 1, 1, 2, 3, 3": STOOD. "The turned order gives the same five numbers on other cards or one card one level off; the top stays 3; the pairs stay 2 or become 3": FELL (3 cards differ, the top 4, the pairs 1). "No card under a lying card's level": STOOD (by the rule itself).
 Nothing named, offered or laid. No bar MET.
+
+## 45.417 (12:49:20 PM MT, Dec 14) 3 (v) entry 8: NOT MET l.134's "sanitizeDrawPos: NOT READ" (Added 45.318; put's own body was read in 45.322): reads NAMED, FORECAST first
+READS named before they are made (8f1ae744): rg -n "sanitizeDrawPos" src (the lines, cut at 170 characters, the first 12); then by sed the body where it is made (20 lines from its head) and 3 lines at each call in src/scenes/table/draw.ts. If it is made outside my folder it is read, not typed, and said so.
+FORECAST: it changes no finite number: it sets a place that is not finite to a safe place (0 or the felt) and returns every finite place as it is; no lift, no fit, no scale. So 45.305's 0.35 mm, 45.316's and 45.340's differences stand at the draw. If it clamps or lifts a finite place, those fall for the kinds it touches.
+Nothing named, offered or laid. No bar MET.
