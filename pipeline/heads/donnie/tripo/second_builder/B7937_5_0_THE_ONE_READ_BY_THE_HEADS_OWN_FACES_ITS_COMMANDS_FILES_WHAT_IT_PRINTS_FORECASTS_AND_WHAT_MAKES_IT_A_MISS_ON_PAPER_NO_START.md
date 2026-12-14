@@ -276,4 +276,25 @@ F399. The trial again, mended (its own json,
       the same; all three boxes "clean"; inside the outlines
       at the top: 0 on the twin; on M under 0.5 in 100.
 
+## [4:14 PM MT: the mended trial, read]
+
+F399 STOOD (NOT A READING: the made-up Z again): every figure
+the same as the first trial (cheek 255 px, jaw 383, under
+383, each one piece; B0 0.0; drawn M 1.0687 and 1.0716; the
+twin 1.2122 and 0.8872); all three boxes "clean". Inside the
+outlines (cheek 279 px, jaw 404, under 404) at the top: 0 on
+the twin and 0 on M.
+Beside, unruled, and it IS of the kept stills, not made up:
+within 3 px of my carried cheek box at rough's laugh (549 px)
+0 px are at the top on the twin and 18 are on drawn M; by the
+jaw and the made-up under (764 px each) none on either. So
+drawn M's lighter cheek has a burnt field at its edge at the
+laugh, as the 3:53 PM mail's top-red counts said of the whole
+mark.
+The tool as it stands (771b16c0a) is the one a granted read
+would run, by /dev/shm/s1/b7937_read.sh, into its own json
+b7937_read.reads.json. Still NOT TRIALLED: b7937_start.sh and
+the make's write of a head file (the DRY make wrote none).
+No start. /dev/shm/s1/b7937 does not exist.
+
 No bar MET. Nothing named, offered or laid.
