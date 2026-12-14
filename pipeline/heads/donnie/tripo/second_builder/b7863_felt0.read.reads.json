@@ -1,0 +1,332 @@
+{
+ "what": "B7869 3: the rough head at rest, twin and drawn, with the felt at 0 and as it stands: the felt's share read in place of the fit; no bar MET by it",
+ "the map (the fit carried to the rough twin)": {
+  "marks moving as one, their miss": [
+   52,
+   0.55
+  ],
+  "the flow past the ride on the head's px: median, nine tenths, most (px)": [
+   0.2905,
+   0.8114,
+   6.9601
+  ]
+ },
+ "cheek": {
+  "px in the box; read (unburnt in every still given; dark out; under the knee's ceiling)": [
+   347,
+   346
+  ],
+  "miss to the mesh, median (m)": 0.00052,
+  "the knee's mask on the read px: mean": 0.0,
+  "the paint laid over the paint as it stood, r, g, b: mean of the px' factors": [
+   1.3499,
+   1.6495,
+   1.6492
+  ],
+  "DRAWN over paint laid, as it stands (felt 0.14): before tone r, g, b; in LEVELS lightness; green before tone by thirds of the twin's light": [
+   [
+    0.9754,
+    0.973,
+    0.9724
+   ],
+   0.9923,
+   [
+    0.9996,
+    0.9987,
+    0.9405
+   ]
+  ],
+  "the same with the knee UNDONE on both: drawn less paint laid, over paint laid, lightness before tone; by thirds": [
+   -0.0259,
+   [
+    -0.0001,
+    -0.0008,
+    -0.0582
+   ]
+  ],
+  "R1, the felt at 0: DRAWN over (paint laid on the twin, the knee pressed again): before tone r, g, b; in LEVELS lightness; green before tone by thirds": [
+   [
+    1.0,
+    0.9979,
+    0.9968
+   ],
+   0.9997,
+   [
+    0.9999,
+    0.9999,
+    0.9961
+   ]
+  ],
+  "R4, the felt's share of the TWIN's light on the box (knee undone), before tone: r, g, b; lightness; by thirds; px where the felt's light is under 0: twin, drawn": [
+   [
+    0.2869,
+    0.2864,
+    0.2871
+   ],
+   0.2867,
+   [
+    0.3837,
+    0.3979,
+    0.1546
+   ],
+   0,
+   0
+  ],
+  "R2, G = the DRAWN's felt light over (paint laid times the twin's felt light), before tone: r, g, b; lightness; by thirds": [
+   [
+    0.9144,
+    0.911,
+    0.9119
+   ],
+   0.9125,
+   [
+    0.9995,
+    0.9977,
+    0.6369
+   ]
+  ],
+  "R3, the gap with the knee undone, split: the part IN the felt's light; the part OUTSIDE it; their sum; the felt's share of the sum": [
+   -0.0251,
+   -0.0009,
+   -0.0259,
+   0.9669
+  ],
+  "R3 by thirds: in the felt's light; outside it": [
+   [
+    -0.0002,
+    -0.0009,
+    -0.0562
+   ],
+   [
+    0.0001,
+    0.0001,
+    -0.0021
+   ]
+  ],
+  "R5, a FIT, one floor c under the direct light: c: [the gate's G by the model; px it would hold shut; of those, showing felt]": {
+   "0.00": [
+    0.376,
+    61,
+    49
+   ],
+   "0.05": [
+    0.6642,
+    39,
+    27
+   ],
+   "0.08": [
+    0.8037,
+    24,
+    12
+   ],
+   "0.10": [
+    0.8644,
+    17,
+    5
+   ],
+   "0.12": [
+    0.8938,
+    9,
+    0
+   ],
+   "0.13": [
+    0.907,
+    7,
+    0
+   ],
+   "0.14": [
+    0.9192,
+    6,
+    0
+   ],
+   "0.16": [
+    0.9413,
+    3,
+    0
+   ],
+   "0.20": [
+    0.9733,
+    0,
+    0
+   ],
+   "0.25": [
+    0.9936,
+    0,
+    0
+   ],
+   "0.30": [
+    0.9993,
+    0,
+    0
+   ]
+  },
+  "R5, the floor whose G is nearest the READ G (among floors the stills do not refuse); its G": [
+   0.13,
+   0.907
+  ],
+  "the px's lightness with the felt at 0 (twin, knee undone): by thirds, median": [
+   0.1129,
+   0.1193,
+   0.2476
+  ]
+ },
+ "jaw": {
+  "px in the box; read (unburnt in every still given; dark out; under the knee's ceiling)": [
+   344,
+   344
+  ],
+  "miss to the mesh, median (m)": 0.0005,
+  "the knee's mask on the read px: mean": 0.6282,
+  "the paint laid over the paint as it stood, r, g, b: mean of the px' factors": [
+   0.856,
+   1.0,
+   1.0
+  ],
+  "DRAWN over paint laid, as it stands (felt 0.14): before tone r, g, b; in LEVELS lightness; green before tone by thirds of the twin's light": [
+   [
+    1.0304,
+    1.0284,
+    1.0281
+   ],
+   1.0117,
+   [
+    1.0136,
+    1.0241,
+    1.0455
+   ]
+  ],
+  "the same with the knee UNDONE on both: drawn less paint laid, over paint laid, lightness before tone; by thirds": [
+   0.0146,
+   [
+    0.013,
+    0.0161,
+    0.0145
+   ]
+  ],
+  "R1, the felt at 0: DRAWN over (paint laid on the twin, the knee pressed again): before tone r, g, b; in LEVELS lightness; green before tone by thirds": [
+   [
+    1.0029,
+    0.9993,
+    1.001
+   ],
+   1.0002,
+   [
+    0.9995,
+    0.9997,
+    0.9988
+   ]
+  ],
+  "R4, the felt's share of the TWIN's light on the box (knee undone), before tone: r, g, b; lightness; by thirds; px where the felt's light is under 0: twin, drawn": [
+   [
+    0.1235,
+    0.1234,
+    0.1238
+   ],
+   0.1234,
+   [
+    0.2032,
+    0.1295,
+    0.0495
+   ],
+   0,
+   0
+  ],
+  "R2, G = the DRAWN's felt light over (paint laid times the twin's felt light), before tone: r, g, b; lightness; by thirds": [
+   [
+    1.1062,
+    1.1174,
+    1.1024
+   ],
+   1.1129,
+   [
+    1.0606,
+    1.1223,
+    1.274
+   ]
+  ],
+  "R3, the gap with the knee undone, split: the part IN the felt's light; the part OUTSIDE it; their sum; the felt's share of the sum": [
+   0.0139,
+   0.0007,
+   0.0146,
+   0.9545
+  ],
+  "R3 by thirds: in the felt's light; outside it": [
+   [
+    0.0123,
+    0.0158,
+    0.0135
+   ],
+   [
+    0.0007,
+    0.0003,
+    0.001
+   ]
+  ],
+  "R5, a FIT, one floor c under the direct light: c: [the gate's G by the model; px it would hold shut; of those, showing felt]": {
+   "0.00": [
+    NaN,
+    280,
+    266
+   ],
+   "0.05": [
+    1.3262,
+    149,
+    135
+   ],
+   "0.08": [
+    1.2644,
+    83,
+    69
+   ],
+   "0.10": [
+    1.2176,
+    51,
+    37
+   ],
+   "0.12": [
+    1.1712,
+    19,
+    5
+   ],
+   "0.13": [
+    1.1469,
+    14,
+    2
+   ],
+   "0.14": [
+    1.1236,
+    10,
+    1
+   ],
+   "0.16": [
+    1.0798,
+    5,
+    0
+   ],
+   "0.20": [
+    1.0284,
+    2,
+    0
+   ],
+   "0.25": [
+    1.0056,
+    0,
+    0
+   ],
+   "0.30": [
+    1.0005,
+    0,
+    0
+   ]
+  },
+  "R5, the floor whose G is nearest the READ G (among floors the stills do not refuse); its G": [
+   0.15,
+   1.1008
+  ],
+  "the px's lightness with the felt at 0 (twin, knee undone): by thirds, median": [
+   0.2387,
+   0.2812,
+   0.3361
+  ]
+ }
+}

@@ -3223,3 +3223,20 @@ B7870 3, where I run: free -m: total 7957, used 3081, free 2749, shared
 available 1913. The 2,290 MB shared is my /dev/shm.
 B7870 2: I do not ask a lower floor now; rough is read first.
 No bar MET. Nothing named, offered or laid. By pgrep nothing runs.
+
+## Mail on B7869 3 (B7834 2 (a): the second rough start home; the reading), words committed before sending, 2:08 PM MT Dec 14
+(149 words by wc -w)
+
+B7869 3, 2:08 PM. MR0 (rough drawn, felt at 0) HOME: at the begin pgrep 0,
+memory 4,877 MB, / 1,913 MB; exit 0 in 27 s; least memory 3,366 MB; no cut;
+one still; the scratch head answered, not placed. Removed nothing. Both
+starts spent.
+READ, rough, at rest, no model: with the felt at 0 the drawn stands over
+its paint laid, in levels, 0.9997 (cheek) and 1.0002 (jaw, the knee pressed
+again). With the felt in: 0.9923 and 1.0117. So the cheek's 0.8 under, and
+the jaw's rise beyond the knee, lie in the felt's light: 0.97 and 0.95 of
+each gap, before tone. F281 to F286 STOOD, none blind.
+Open: film, not read; the bounce in rough; laughs.
+MISS, mine: the reading's json overwrote the base json's working copy;
+restored from its commit.
+No bar MET. Nothing named, offered or laid. By pgrep nothing runs.
