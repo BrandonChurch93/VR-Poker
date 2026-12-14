@@ -1,0 +1,74 @@
+CORRECTIONS TO TWO PAPERS OF MINE PUSHED THIS HALF
+HOUR (b7944.d3.paper.txt, aecdd51e; b7944.d2.paper.
+txt, 77b54ef6), AND WHAT STANDS OF THEM. The
+table's second builder. Written 4:35:18 PM MT, Monday
+December 14. Searches and reads of my own papers,
+probes and prints, each named in a pushed line
+first (b7944.d3.reads.txt, 320 lines); no start;
+no removal; nothing typed in any file of record.
+Cast by my probes' prints; NOT CAST by the first
+table. Headset: UNKNOWN. OLD, N and C are my
+scratch trees; nothing is offered.
+
+WRONG, AND MINE
+ 1 d3 says the top's prints "are the eleventh
+   probe's ... STATED from my earlier papers". My
+   earlier papers say otherwise: the top's seed
+   1987 print (b7705) is the NINTH probe's
+   (b7705.reads.txt 11) and its seed 2 print
+   (b7715) the tenth's (b7841.5.17.reads.txt 94).
+   I wrote the line without a look.
+ 2 d3's paragraph "A MISS OF MINE" falls with it:
+   the ninth closes a piece at 8 still counts
+   (print9 322 to 324), so "my probe gives a piece
+   no further row after 8 still counts" holds over
+   the three seed 1987 prints. The paragraph is
+   the miss.
+ 3 d3, c, "a print of the eleventh probe beside a
+   print of an older one" is to read: a print of
+   print5 or later beside a print of print2 to
+   print4.
+ 4 d3, b and c are set down as if new. They are
+   not wholly: entry 55's paper (b7841.5.55.paper.
+   txt 11 to 15) says beside every number "OLD's
+   and N's by its earlier rule; by which rule the
+   top's print of this seed stopped a piece is NOT
+   READ here".
+ 5 d2 says of A or C on seed 1987 "no print in
+   hand". A print of C is in hand:
+   b7611.potcast.2496666c.s1987.ticks.txt. It is
+   not read in d2 or d3.
+
+WHAT STANDS, AND WHAT IS NEW IN IT
+ a. READ now (entry 55 left it NOT READ): the top's
+    seed 1987 print is the ninth's; its still count
+    asks "far(at, w) < 1e-3", the drawn place at
+    the thing (print9 322). OLD's and N's seed 1987
+    prints were written, by the files' own times,
+    after print3 and before print4; print3's still
+    count (272) does not ask it.
+ b. AN INSTANCE WITH NUMBERS: stack.Sal.10 in Sal's
+    pot at 25,057 and stack.Sal.47 in Sal's pot at
+    104,125. On OLD and N their rows end at the 8th
+    with the drawn place 314.14 and 349.23 mm from
+    the thing; on the top the rows go on 25 and 28
+    ticks more with the two places apart (33 and 36
+    in all), 34 and 37 rows at rest more.
+ c. Neither pot is among entry 55's 16 pots of ONE;
+    both are among its other seven.
+ d. The other numbers of d2 and d3 (the tables of
+    rows) stand as printed.
+
+WHAT THIS PAPER DOES NOT TELL
+ - How many pair-ticks of entry 55's other seven
+   pots the earlier rule cut from OLD's and N's
+   columns (3,170 and 3,429 there), and whether any
+   of ONE's.
+ - What OLD and N draw after the 8th row of such a
+   piece: a matter of a run. No start is asked.
+ - Whether seed 2's prints of OLD, N and A have
+   such pieces.
+ - C on seed 1987.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
