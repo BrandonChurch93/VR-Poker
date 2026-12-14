@@ -9010,3 +9010,8 @@ NOT READ: put's own body (where m comes from, manyOf); sanitizeDrawPos, sanitize
 FORECAST of 45.317: "by lines of its own from the thing's place and turn, no scale and no lift for a stack": STOOD as far as read (the row is put from pos and quat; put's body NOT READ). "For a card a line of its own sets how thick or how high it is drawn, and the model's 1.20 mm is not what the page draws": FELL as far as read (no such line found; a card's row is put like any other).
 BY SUM, WEAK, by bounds alone: a lying card's drawn foot is 0.45 mm under the box's foot; cards piled at 0.3 mm a card are drawn 1.20 mm thick, so each is in the cards over it up to the fourth.
 Nothing named, offered or laid. No bar MET.
+
+## 45.319 (10:58:41 AM MT, Dec 14) the mail of 10:58:20 AM as sent (kit/notes/b7798/mail.1058.txt, 2,708 characters by wc -m with the mark, the clock one more); SLIP in 45.318: "up to the fourth" should read "the three over it" (said in the mail); the next paper: put's own body and the two guards
+READS NAMED NOW: under src/scenes/table by grep -n "sanitizeDrawPos =|sanitizeDrawQuat =|const manyOf|put\(|put:|put =" (the lines found, cut to 190 characters and to 16 lines; the file's name with each), and 16 lines from each line that makes one of the three.
+FORECAST, pushed before the reads: the two guards give back a finite place and turn unchanged (they mend a number that is not finite alone); put writes sixteen numbers of a turn and a place with scale 1 and no lift.
+Nothing named, offered or laid. No bar MET.

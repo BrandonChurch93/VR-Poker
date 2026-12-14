@@ -1,0 +1,31 @@
+DISK: 1,835 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7802 3 (xvii), the next paper: how draw.ts sets a stack and a card at the draw (left NOT READ in my mails of 10:50 and 10:56 AM).
+FOUND: by file each thing is set from its own place and turn alone; no scale and no lift in the lines read; no line of its own for a card's thickness found.
+PAPER: agent/blender-table-trial-payhold0743 49d1274b0ff90343bb65dfc5178d5d36a071768d, entries 45.317, 45.318.
+GUARD: none.
+
+BY FILE on 8f1ae744. No start, no line typed. Forecast first (45.317); each read named in a pushed line first.
+- draw.ts l.1964, l.1965: pos and quat are the thing's p and q (or an override's), through sanitizeDrawPos and sanitizeDrawQuat.
+- l.1973 to l.1977: a thing drawn alone takes position and quaternion from them.
+- l.1979 to l.1982: a kind with many rows: const row = m.put(pos, quat).
+- l.1984 to l.1987: for a card its index is noted beside the row; no other line for a card there.
+- "cardBox" stands at l.232 and l.1286 alone (the shape when no model is loaded).
+- so the stack's 0.35 mm and the differences of 10:56 AM stand at the draw as far as read.
+BY SUM, WEAK, by bounds alone: a lying card (box 0.3 mm, drawn 1.20 mm about the same middle) is drawn 0.45 mm under what it lies on; in a pile at 0.3 mm a card it is drawn in the three cards over it.
+NOT READ: put's own body; sanitizeDrawPos and sanitizeDrawQuat; what any of it shows from the seat.
+FORECASTS: "from place and turn, no scale, no lift for a stack": STOOD as far as read. "A line of its own sets a card's thickness or height": FELL as far as read.
+SLIP: paper 45.318 says "in the cards over it up to the fourth"; by sum it is the three over it (0.3, 0.6, 0.9 under 1.20; the fourth at 1.20 touches).
+The NOT MET line Added 45.316 now carries a note at its end (9 kinds, not 8); nothing taken off.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:57 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 49d1274b, 10:57:57 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 49d1274b, kit/notes/NOTMET.table.md, 134 lines; nothing taken off; one Added, 45.318.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: put's own body and the two guards, by file; then the next line of NOT MET a paper can move, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:58:20 AM MT, Dec 14.
