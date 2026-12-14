@@ -1,0 +1,21 @@
+B7836 (4)(iii): THE NEXT ENTRY OF MY OWN LIST: HOW MANY OF
+MY COUNTS OF PAIRS REST ON CARRIED ROWS. THE READS, named
+before each. The table's second builder. Named 12:57:48 PM
+MT, Monday December 14. Sums on prints already made (one
+seed, seed 2, MY SCRATCH TREES); no start.
+(4)(ii) is pushed: b7836.4ii.paper.txt, 0deff434, 193
+lines.
+
+ROUND 1, named before it is made (my own tools in /tmp,
+not in the repo; no name with KEY):
+ a. wc -l of /tmp/b7824i.py, j, k, m, n, p, q, r, s, t, u,
+    v, w and /tmp/b7810f.py.
+ b. the first 6 lines of each (what each says it sums),
+    cut at 100 columns.
+ c. in each, the LINE NUMBERS ALONE of lines holding
+    "pairs" or "last" or "carr".
+ FORECAST
+ x1 the counts of pairs of 0be61a70 (51 of 195; 57 of 190)
+    and of af18aafd (57/190, 59/196, 59/197, 58/198) come
+    of two tools, n or p and r; each holds a "last" that
+    carries a piece's last row forward.
