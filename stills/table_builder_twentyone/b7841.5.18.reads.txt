@@ -69,3 +69,24 @@ NAMED BEFORE IT IS MADE
  y4 none differs in more than 8 lines.
  y5 in every line that differs, only the top's number
     differs (OLD's and N's are as they were).
+
+(c) MADE 2:35:02 PM MT; written 2:35:22 PM MT.
+FALLEN, written before anything further:
+ y3 FELL: two of the six differ in some line (r: 3
+    lines; g: 4 lines), not three or more.
+ y1 STOOD (six parsed, sed changed 1 line in each, six
+ exit 0, line counts as before: w 58, z 24, q 12, r 18,
+ h 21, g 15). y2 STOOD (q: 0). y4 STOOD (4 at most).
+ y5: not yet read; the lines that differ are shown next
+ (named in (c) above).
+B7892 CAME 2:35 PM MT (the lead's clock). It asks
+ nothing new; its item 2 (n4 to n7) is answered by
+ b51f25ee (none of n1 to n7 fell) and goes in the
+ roll-up.
+NAMED BEFORE IT IS MADE: the guard's check of B7892
+ against my papers: git rev-parse of the short hash it
+ gives for the forecast (6d42347d47) and of 7a5b884dd1;
+ and in b7883.3.paper.txt and b7883.run.07307998.txt
+ the line numbers alone (grep -n -o) of: 1 passed,
+ 1 test, 16,013, 16013, 6,575, 7,622, 213, 12 pots.
+ FORECAST: g1 no hash, count or name differs.
