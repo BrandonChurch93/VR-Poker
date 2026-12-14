@@ -71,3 +71,30 @@ ROUND 3, named before it is made:
     386 came in marked so with 8ff99f92 or with a later
     commit named by d.
  e7 b gives 4 to 14 line numbers, some under line 300.
+
+ROUND 3 MADE 12:52:46 PM MT, as named. Written 12:53:06 PM MT.
+FALLEN, written before any further read:
+ e7 FELL in its count: 18 line numbers (I wrote 4 to 14):
+    25 43 68 74 76 137 138 181 247 298 315 322 323 325 344
+    373 386 390. Some under line 300: STOOD.
+ e5 STOOD: line 390 asks moveSlice no more than moveDrawn,
+    no allowance. e6 STOOD: the counts of .fails are 1 at
+    ec777dc5 (2 at its parent), 2 at fab04de4 (1), 1 at
+    8ff99f92 (0); d names a fourth commit, 3cd51fb6, where
+    the row's words came in.
+
+ROUND 4, named before it is made:
+ a. git log -1 --format='%H %ad%n%s%n%b' --date=iso
+    3cd51fb6, folded at 100 columns, 45 lines at most.
+ b. git show 07307998:tests/men.headdrawn.test.ts, lines
+    20 to 30, 40 to 46, 66 to 78, 135 to 140, 179 to 183,
+    245 to 249, 296 to 300, 313 to 326, 342 to 346, folded
+    at 190 columns.
+ FORECAST
+ e8 the commit's words say the 15 mm row was marked before
+    it and the move row is marked by it, on a ruling of the
+    lead's.
+ e9 the remarks say the slice's largest move stands over
+    the drawn head's own by under 0.1 mm on each seed and
+    say what makes it (a step of the sum against the drawn
+    head's smoothing, or the like).
