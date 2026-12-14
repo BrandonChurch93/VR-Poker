@@ -20,3 +20,19 @@ ROUND 1, NAMED BEFORE IT IS MADE
     is first drawn at its end place flat, is under 63 mm
     flat and under 6 mm in height from a piece b already
     at its end; it keeps no names.
+
+ROUND 1 MADE 1:48:42 PM MT. Written 1:48:56 PM MT.
+ r1 printed lines in 17 papers (b7494 to b7688), but my
+    search took 416 and 97 as one, so it does not tell
+    which number a line holds: s1 NOT TOLD by it. A
+    search made too wide; mine.
+ r2 printed nothing: the tool does not hold those
+    words. s2 NOT TOLD by it.
+
+ROUND 2, NAMED BEFORE IT IS MADE
+ r3 grep -n -w '416' over the same names, cut to name
+    and line number, head -20
+ r4 grep -n -i -E 'at its end|UNDER one|6 mm' /tmp/
+    b7841k.py, cut -c1-210, head -14
+ FORECAST
+ s1 and s2 as above, unchanged.
