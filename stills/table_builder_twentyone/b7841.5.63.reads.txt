@@ -26,3 +26,24 @@ LOOKS AT MY OWN PRINT, NAMED BEFORE THEY ARE MADE
  i2 one of them stands for rest and is on more than
     half of the rows.
  i3 field 6 holds more than 10 distinct values.
+
+l1 TO l3 MADE 3:59:08 PM MT; written 3:59:23 PM MT.
+FALLEN, written before anything further:
+ i2 FELL: "rest" is on 2,545 of the 14,313 rows
+    after the first; "path" is on 11,757; the other
+    11 are the heads of the later pots (their field
+    7 is the words "step mm"). 2,545 + 11,757 + 11
+    = 14,313.
+ STOOD: i1 (3 distinct values, one of them the
+    heads' words); i3 (the 14 lines shown for field
+    6 are 14 different values; my line "distinct"
+    fell below the cut of 14 and is not shown).
+ The print is 14,314 lines. A head line has one
+ field more at its front than a row has.
+ONE READ OF MY OWN TOOL, NAMED FIRST
+ l4 wc -l /tmp/b7841bb.py ; cat -n /tmp/b7841bb.py |
+    cut -c1-160 (my own tool of entry 60, whole, so
+    that entry 63's tool takes its rule of a pair
+    and of UNDER WAY from it unchanged).
+ FORECAST
+ i4 the tool is under 90 lines.
