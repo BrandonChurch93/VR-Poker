@@ -1,0 +1,12 @@
+FORECAST.B7791.3, the men's builder, 10:05 AM MT Dec 14. Pushed before any read of B7791 (5) (vi) and (vii). No start, no fetch, no line typed. Root 1,695 MB, memory 6,776 MB, pgrep 0 (MEASURED 10:03 AM).
+READS NAMED (git with no fetch, sed, rg, wc, awk, cut; python3 for sums on typed numbers and, if needed, Donnie's rough body in place, bones and clip keys only, nothing written, as B7738):
+V1 git ls-files src/scenes/donnie src/scenes/men (names only).
+V2 src/scenes/donnie/built/man.ts l.690-780 by sed; rg in src/scenes/donnie and src/scenes/men for reachDonnie, seatDonnie, betSpot, betPlace, potPlace, hand_R, hand_L, solve, target; then the lines around each hit that sets the right hand's target at a bet, in src/scenes/men/reach.ts and src/scenes/men/pose.ts (40 lines a hit at most, 6 hits at most).
+V3 src/scenes/table/layout.ts: rg for the names V2's lines take from it (the bet spots), 10 lines a hit.
+V4 rg in src/scenes/donnie for donnie_painted, donnie_clay_skin, built.clay, sheen, vertexColors, wear; src/scenes/donnie/built/wear.ts whole if it is there; config/look.json l.225-255.
+V5 rg in src/world/lights.ts for "function injectBlockOnce" and 16 lines after it (the order of the hook and the cap as drawn).
+FORECASTS
+G1 (vi): the game's solved reach sets his right hand's hold on a bet spot on the felt; the hold's world z lies between -0.10 and +0.10 m and within 0.08 m of the clip's far key. Under it the lift on his right hand's skin at a bet is at most 0.35 at the fingertips and 0 at the wrist; my middle forecast 0.10 to 0.20 at the fingertips. His left hand is not moved by the solve.
+G2 (vii): on my side two roads exist and neither is free: (a) pose: his left hand's rest drawn toward his midline by 0.05 m takes the lit hand's mean lift from 0.39 to about 0.15 and the two hands' light from about x1.42 apart on red to about x1.16; by 0.10 m to under 0.05 and under x1.05; it needs clip keys in a body file. (b) material: the hands' stored colour made one colour in place of two evens the hook over one hand and brings the two hands no nearer. I forecast no road on the material alone that brings the two hands nearer without taking the hands out of the light's mask.
+G3 (V5): injectBlockOnce puts a block right after its anchor, so the later hook lands before the earlier body-skin block: the hook runs before the lift and the cap.
+COST: 0 MB beside papers; each read under 20 s; no node.
