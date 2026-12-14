@@ -1,0 +1,108 @@
+B7922 3, THIRD: ON PAPER, THE FORECAST OF ONE ROUGH STRIP
+FROM THE SEAT OF THE POT AT 15,661 ON THE TOP. NOT
+GRANTED UNTIL RULED: NO START IS MADE BY THIS PAPER. The
+table's second builder. Written 3:42:02 PM MT, Monday
+December 14. By my earlier stills' and strips' own
+lines, each read named first in b7922.reads.txt
+(d39902fa to b9c83682). Every number of an earlier
+run is MEASURED by that run's own print, on this
+machine; Headset: UNKNOWN beside every second; NOT
+CAST by the first table. Nothing is chosen: the ticks
+below are my default and the lead rules.
+
+1. WHAT WOULD BE STARTED (ONE start, two processes one
+ after the other, nothing beside them)
+ My script /tmp/b7742still.sh (read, lines 1 to 75)
+ with these alone changed: the tree, 07307998
+ detached, unchanged; the counts; the folder; the
+ names of its raws. As there: first my untracked
+ probe zz_donnietake (taken out again) writes one
+ take a count (ZZ_TICKS); then ONE page, my
+ still-strip-pot.mjs, loads the takes one after the
+ other and writes one whole picture a take: seed 2,
+ night.first, rough, from the seat (the player's
+ eyes), 2720 by 1530. What the probe's ZZ_CUT does
+ is NOT READ in this paper; it is read by line
+ before any script is written.
+
+2. WHICH TICKS: SIX, MY DEFAULT (by my prints, seed 2;
+ m1 in the reads; the plain page 66da2f91)
+ (m2, one awk on the top's print: of the 34 pieces,
+ how many have left their first place by the tick,
+ by the thing's place | by the drawn place)
+ 15,664   1 | 0    no piece is drawn leaving yet.
+ 15,668   2 | 34   every piece is drawn leaving.
+ 15,679   6 | 34   the tick with the most pairs
+                   (338, the plain page).
+ 15,700  13 | 34
+ 15,730  23 | 34
+ 15,762  34 | 34   the last thing has left.
+ The print's rows of that pot run 15,662 to 15,798;
+ the drawn moves from 15,666 to 15,788.
+
+3. SECONDS (Headset: UNKNOWN)
+ EARLIER, MEASURED: takes of one count at 14,900 or
+ two at 14,316 and 14,320: 8 s each time (four
+ runs). A page: loaded in 5.2, 5.3, 5.7 s; the first
+ picture drawn in 20.58, 21.08, 23.54 s; a second
+ in the same page in 12.96 s (ONE reading). A page
+ of one: 27 to 30 s by the wall; of two: 41 s.
+ FORECAST
+ q1 takes: EXIT 0 at or under 15 s.
+ q2 page of six: EXIT 0 at or under 110 s (5.7 +
+    23.54 + 5 x 12.96 = 94.0 by the lines above).
+ q3 all at or under 130 s by the wall.
+ BOUND: 214 s for all, as in B7728 and B7742; the
+ takes stopped after 50 s; no retry; if a process
+ exits other than 0 the next does not run.
+
+4. MEMORY (the available column)
+ EARLIER, MEASURED, at the least: pages of one 5,436,
+ 5,509, 5,651 MB; the page of two 5,520 MB; takes
+ 6,732 MB. Now 7169 MB (free -m | awk 'NR==2{print
+ $7}').
+ FORECAST
+ q4 never under 5,000 MB available. A page of six
+    is more than I have drawn in one page of this
+    kind: whether it holds more is UNKNOWN.
+ FLOORS: no start under 5,000 MB available or 2,000
+ MB free on /; stopped under 1,600 MB available.
+
+5. MB WRITTEN AND WHERE
+ EARLIER, MEASURED (ls -l): a whole rough picture is
+ 6,574,855 to 6,579,438 bytes; a take 82,164 to
+ 82,452 bytes.
+ FORECAST
+ q5 six pictures 37.6 MB and six takes 0.5 MB in
+    /home/user/stills/b7922/ and two raws under 1 MB
+    in /home/user/prints: 39 MB at most 42, all on
+    /. Nothing pushed but the raws' counts and a
+    paper (B7290 4: no whole picture is pushed).
+ DISK: / has 7633 MB free now (df -m / | tail -1 |
+ awk '{print $4}'), 37 under 7,670. After
+ it about 7594, 76 under: short of
+ the 100 of B7836 5. With eight ticks it would be
+ 53 MB and 90 under.
+
+6. WHAT THE STRIP WOULD AND WOULD NOT GIVE
+ It would give, a tick: the picture from the seat,
+ and by the page's own rows every stack's drawn
+ place beside its take's place and where it falls
+ in px. FORECAST q6: at 15,664 the 34 pot stacks are
+ drawn within 0.01 mm of their take p; at 15,679 at
+ least 30 of 34 are not.
+ It would not give: motion (six stills are not a
+ clip); a second seed; OLD beside the top (one
+ tree); a headset's picture. NOT FORECAST: whether a
+ man's arm lies over the pot on any of the six.
+ After it: changes 0, zz 0, running 0; home 7a5b884d.
+
+FORECASTS OF THE READS FOR THIS PAPER
+ FELL: s2 (for the lines read), s3 in one word, s5
+ in half, s7, s8. STOOD: s4, s6, s9, s10, s11, s12.
+ s1 half NOT TOLD.
+
+WHAT THIS PAPER DOES NOT TELL
+ What is seen from a seat. Whether the top's one
+ tick is meant. Any bar. Nothing is asked to be
+ started by it; nothing chosen, offered or laid.

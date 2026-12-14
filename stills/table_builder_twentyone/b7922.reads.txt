@@ -149,3 +149,7 @@ ONE SUM MORE, NAMED BEFORE IT IS MADE (3:42:22 PM MT):
  FORECAST
  s11 things: 1, 2, 6, 13, 23, 34 of 34.
  s12 drawn: 0, 34, 34, 34, 34, 34.
+
+m2 MADE 3:42:26 PM MT; written 3:42:39 PM MT. s11 and s12
+ STOOD (things 1, 2, 6, 13, 23, 34; drawn 0, 34, 34,
+ 34, 34, 34; of 34). The paper's part 2 holds them.
