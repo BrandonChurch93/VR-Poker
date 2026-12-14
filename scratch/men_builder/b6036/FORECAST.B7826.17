@@ -1,0 +1,5 @@
+FORECAST.B7826.17 (men_builder, 12:14 PM MT, Dec 14): a fourth WIDENING for (xii) (I said .16 was the last: it was not; said as a miss); pushed before this read by file. No start. NOT TYPED.
+So far by .16 (39 lines of 70): runMostSeconds is not made in system.ts (21: it comes from ./actions); R1 is unread. R2 half read: system.ts 548-551 (B520 (2)): with clipSteps "the action lasts as long as the performance drawn for it" (actionUntil = T + steps x k), while busyUntil keeps the engine's end for the game's orders (342-347, 547).
+READ, at most 30 lines, cut at 240 letters: rg -n runMostSeconds in src/scenes/sal/puppet/actions.ts, 4 lines; its body and the comment over it, 26 lines at most.
+FORECAST
+- R1 as in .16: the most a run of musts may take is near the low end of manMove (1 s) or a share of it.
