@@ -83,3 +83,25 @@ ROUND 4, NAMED BEFORE IT IS MADE (my own tool)
  j5 the tool names OLD and N on one line and calls one
     function for each at its end, so the top's print is
     added by one line, as for b7836b.py.
+
+ROUND 4 MADE 1:44:50 PM MT. Written 1:45:05 PM MT. Nothing fell.
+ j5 STOOD: line 8 is FILES with OLD and N; line 14 runs
+    the one sum over each. 72 lines. Its head: "The way
+    of a piece is taken from the drawn places as before
+    (first move to the tick before it is first drawn at
+    its end place flat)".
+
+A TOOL, /tmp/b7841m.py (pushed beside this as
+b7841m.py.txt), parsed, not yet run: /tmp/b7824k.py with
+three lines of remark and the top's print of B7715 put
+first in FILES (diff: 5 lines, 4 in and 1 out). THE RULE
+is that of 1acc604d unchanged. Run as: python3
+/tmp/b7841m.py > /home/user/prints/b7841m.raw.txt; one
+run.
+ FORECAST
+ o1 OLD's and N's blocks come out as before (N: 443 in
+    the drawn places, 240 in the world's, 160 in both).
+ o2 on the top: 1,074 pairs in the drawn places (as
+    3b9e85e3 has it).
+ o3 on the top: 200 to 300 pairs in the world's places,
+    and more than 160 in both on one tick.
