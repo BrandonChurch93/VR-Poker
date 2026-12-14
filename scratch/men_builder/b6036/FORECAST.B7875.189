@@ -1,0 +1,4 @@
+FORECAST.B7875.189 (men_builder, 03:02 PM MT, Dec 14): whether de06a74e stands over the chain, by git on my clone. Pushed before the read. No start, no checkout.
+OF .188: BX1 STOOD (men.headdrawn, men.joinread and men.pacebefore have seconds; men.followhand has pass lines without seconds; scene.donnie.body-wholestep has none). BX2: waits on this read, since men.headdrawn has a line on de06a74e.
+READ: git merge-base --is-ancestor of 8e8ca908, of f7018a58, of beff21c1 and of 47016648 against de06a74e (four words); git rev-list --count 47016648..de06a74e.
+FORECAST: BY1. de06a74e stands over beff21c1 or 47016648 and NOT over 8e8ca908 (it is off the chain). 7 in 10.
