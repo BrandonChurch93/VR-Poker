@@ -2610,3 +2610,23 @@ SENT, both mails on B7788, by 9:54 AM MT Dec 14, high priority, delivered, no
 attachment: the first (item 2, 148 words by wc -w, words at a39d090b5);
 the second (item 3, the table, 149 words, words at ce33c1983, mended
 before sending at 5b2f85967: the mended words are the words sent).
+
+## Mail on B7792, words committed before sending, 10:03 AM MT Dec 14
+
+(149 words by wc -w)
+
+B7792 3, 10:03 AM MT. MISSES FIRST: my 9:54 AM end script ran a fetch.
++27,014 and +23,428 were wrong; the sum gives +27,012, +23,424. Paper
+fd6fae7d9, item 2933cdeda.
+(i) THE BAR, proposed, NOT CHOSEN: blotch box's drawn red over green over
+the clean box's, inside my front copy's range moved 4 px: rest 1.073 to
+1.108, laugh 1.027 to 1.093. Placed: 0 of 4 inside. Repaint: both laughs
+inside; film rest over by 0.030, rough rest by 0.054.
+(iii) Without the dead picture: film 7,758,308 B, rough 3,512,636 B; by my
+own tool, NOT TYPED.
+Guard: "rough's cap" meant red's K (2.8423 against 2.7026), no byte limit;
+my first mail's words were made 9:48 AM.
+(ii) One test would turn: tests/men.headdrawn.test.ts l.449, by head.json's
+pin. None run.
+(iv) Fourteen lines in the paper.
+No bar MET. Root free 2000 MB. By pgrep nothing runs. (v) to (vii) follow.
