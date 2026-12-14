@@ -20,3 +20,29 @@ LOOKS AT MY OWN PRINTS, NAMED BEFORE THEY ARE MADE
  n1 each of the three has "path" and "rest" in field
     7 and nothing else but the heads' words.
  n2 l0 gives three names, one a tree.
+
+l0 AND l1 MADE 4:05:00 PM MT; written 4:05:15 PM MT.
+FALLEN, written before anything further:
+ n2 FELL: l0's first eight names are of earlier
+    prints of the trees (each with a raw and a sum
+    beside its ticks); the three I meant were not
+    among the eight shown.
+ A MISS, said here: l1 was named for three prints
+ and was made over the eight names shown, so the
+ first lines of five raw and sum files of my own
+ earlier prints were looked at. No number hangs on
+ them.
+ n1 is told for two earlier prints alone (2,723
+ "path" and 272 "rest" on each, 2,996 lines) and
+ not yet for the three.
+ONE SEARCH OF MY OWN TOOL AND THE LOOK AGAIN, NAMED
+FIRST
+ l2 grep -o -E "b7[0-9a-z.]*potcast[0-9a-z.]*txt"
+    /tmp/b7841bc.py | sort -u (entry 61's tool: the
+    names of the prints it summed).
+ l3 for each name l2 gives that holds cea4e0a2,
+    5a950737 or 1679c4e3 and ".s2.": wc -l, and the
+    awk of l1 (head -5, cut at 60).
+ FORECAST
+ n3 l2 gives four names, the top's one of them.
+ n1 stands as forecast above.
