@@ -10285,3 +10285,20 @@ FORECAST (45.471) beside it: "38, 54, 43 and 1": FELL in two (39 and 53); "seed 
 B7851 TAKEN. GUARD: it gives the NOT MET list as 176 lines; my paper has 179 (three Added since the roll-up: 45.461, .464, .466). The sheet's sha256 by my own sum begins ec9691947385ae6a, as the lead gives it.
 B7851 5 is the next thing: still.mjs read first (named here: src/world/bench/still.mjs, whole, and what it opens only if a number of the forecast needs it), then the forecast in a paper, then the ONE start. "The stricter holds": I begin only at 1,704 MB or more free on / (stricter than 1,640), stop at 1,600.
 No start yet. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.473 (1:36:10 PM MT, Dec 14) B7851 5: still.mjs read; what the start does by file; the FORECAST, before the start
+READ (not changed): src/world/bench/still.mjs (98 lines, whole); tools/lib/page.mjs l.40 to l.72 by rg and l.40 to l.50; tools/lib/frozen.mjs by rg, l.76 to l.110, l.128 to l.148; tools/lib/browser.mjs by rg (10 lines); the kept records under pipeline/look/bench that hold firstSeconds (a sum over 125 files; printed un-named before this paper: a slip, said here).
+FOUND, by file, what the ONE start does:
+1. It BUILDS the site first (frozen.mjs l.47 to l.51, a vite build as npm run build does) into a working folder out/work/site/p<pid>.*, public/ not copied; the folder is deleted by the process at its end (l.96 to l.98). So the granted start holds a build and a removal of its own copy. I said in 45.439 "whether still.mjs builds or serves first" was UNKNOWN; it builds. I take the grant to hold this, as the start is the file's own; said to the lead in the result mail.
+2. It sweeps copies left by dead processes in out/work/site (l.90 to l.95): that folder holds 0 names now, so nothing of that kind is there to remove.
+3. One headless browser, software drawing (browser.mjs l.8 to l.10), page at 2720 by 1530, film; the seed is the config's own unless given (still.mjs l.27).
+4. It writes the PNG, a record beside it (commit and +changes by page.mjs l.65) and my log: all under /tmp/b7838. Nothing in the repo but the working folder, which git does not see (out/work is ignored).
+KEPT NUMBERS (another machine's, STATED by its records): 80 film stills of 2720 wide: load median 6.4 s, most 11.0 s; first drawing median 99.7 s, most 431 s (room.v1 50: median 117; v2 22: 62; v3 8: 37). None is of table.top; this machine has 4 cores.
+THE SCRIPT: /dev/shm/b7798/run.today.sh, pushed with this paper: floors checked first (disk 1,704 or more, the stricter; memory 5,000 or more; pgrep 0; tree clean), detached checkout of 07307998, the command word for word, a watch each second (least disk, least memory; stopped under 1,600 MB), then back to scratch/ask1205.
+FORECAST, before the start:
+- seconds, whole command: 150 (between 80 and 330); build 15 to 45 of it; load 5 to 15; first drawing 50 to 250. A CUT at 600 s: 1 in 8.
+- least memory free: 4,900 MB (between 3,800 and 6,300), from 7,330 now.
+- least disk free: 1,725 MB (between 1,690 and 1,742), from 1,748 now; after, 1,735 to 1,746 (the PNG 3 to 9 MB and its record stay).
+- the record names 07307998 in full with no +changes; exit code 0.
+- the picture: the four seats' piles as the kept still has them within 3 px at 536.9 px a metre, if the camera of table.top and the pile spots are today what they were on Dec 5 (layout.ts not compared between the two trees: UNKNOWN).
+A picture on scratch; it calls no bar MET.

@@ -1,0 +1,16 @@
+TURN CUT AND BEGUN AGAIN, table builder (B7834 e; B7851 first). Disk 1,748 MB. Sent 1:34:35 PM MT, Dec 14.
+
+PRINTED NOW
+- /home/user/wt: scratch/ask1205 8f1ae74424488a8ab1e6cb10cb2056ceaf8edd8b; git status 0 lines.
+- /home/user/wt2: scratch/printslot 6a78fc5d1; git status 0 lines.
+- Paper branch: 244525090fe542301ddc71944ab3ce257cb1c34d, the same hash on GitHub. Before the cut its last was 89bebf007f3c8699ea39ee67173727d7ed09d578 (45.471, 1:26:28 PM).
+- agent/blender-table 9b6eac1253478aabeca12e761f7d7dbb54582aef, not moved. No stash. Approved 15 OK. pgrep 0. Memory 7,331 MB free.
+
+IN HAND WHEN IT ENDED: three reads named in 45.471, on a difference between my NOT MET list's l.91 (a Dec 12 paper: two of Sal's folds "both of variant 1") and today's read of the kept dump (seed 10's is stamped idle, variant 0). The first read was made at 1:26:31 PM; its two files (sum63.py, sum63.out.txt) were NOT pushed; they are pushed now in 24452509 (kit/notes/b7798/a472.md). The other two reads are not made. Whether it is a miss in a thing mailed is UNKNOWN; if so it comes at once.
+LOST: nothing by what I can print. Nothing half written in the repo. Nothing removed, reset or forced.
+NOT YET MAILED: papers 45.457 to 45.471 (entry 13); they come in the roll-up of about 1:55 PM.
+
+GUARD: B7851 gives the NOT MET list as 176 lines; my paper has 179 (three Added since the roll-up). The sheet's sha256 by my own sum begins ec9691947385ae6a, as you give it.
+
+NEXT: B7851 5. still.mjs read, the forecast pushed, then the ONE start, begun only at 1,704 MB free or more (the stricter), stop at 1,600. No start yet.
+Headset: UNKNOWN. The hold stays FOUND, NOT MENDED. No bar MET.
