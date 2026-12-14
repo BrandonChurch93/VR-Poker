@@ -9300,3 +9300,15 @@ WHY sum35 WAITS: its end is move.to, the world's path's end read at each draw (o
 NAMED, the table's own files on 8f1ae744, zero starts: (1) src/scenes/table/onmove.ts l.25 to l.37 (landingOf); (2) src/scenes/table/things.ts l.440 to l.470 (pileAt: what it counts); (3) src/scenes/table/layout.ts: rg -n "export const pileAt" and its body (the end place of the n-th stack of a pile); (4) rg -n "stampMen\(" src/scenes/table src/core, for the wait.
 FORECAST: pileAt (things.ts) counts only things at rest under the point, not the asker and not things on a path; layout's pileAt gives one x, z for a pile but for a small scatter by n; so pieces of a pot going to one pile and drawn as landed before the world's pieces rest are drawn at ONE height and within the scatter of one place, in one another; the wait is 30 counts or less.
 Nothing named, offered or laid. No bar MET.
+
+## 45.352 (11:32:33 AM MT, Dec 14) 45.351's reads made; the forecasts; a slip; sum35's forecast made whole before it is run
+SLIP: I named "layout.ts: rg -n 'export const pileAt'"; there is none there. The n-th stack's end place is money.ts l.78 to l.83 (const pileAt, not exported); I read l.70 to l.85 of money.ts, which I had not named by that file. Said here.
+READ, the table's own files on 8f1ae744, zero starts:
+- onmove.ts l.31 landingOf: while the thing has a path, pathAt at the path's end (so the pile's top under the end as the world has it at that draw); with no path, where it lies.
+- things.ts l.446 pileAt = pileUnderAt(list, self, x, NOT_THERE_YET, z); l.468 to l.469 its words: the flat things "that lie (in no hand, on the table or the floor, on no way unless they stand yet)". So a thing on its way is not counted.
+- money.ts l.78 to l.83: the pile's spot plus a scatter of PILE_SCATTER_M each way in x and z by n, and a turn of up to 0.04 rad each way.
+- index.ts l.357: stampMen(..., clock.tickHz / clock.puppetStepHz); config/showcase.json l.640, l.642: 60 and 15: the wait is 4 counts.
+FORECAST of 45.351: "pileAt counts only things at rest, not the asker and not things on a path": STOOD but for one word: one on a path that still STANDS is counted. "One x, z for a pile but for a small scatter by n": STOOD. "The wait is 30 counts or less": STOOD (4).
+SO, by file and by reckoning, in 45.349's case with the wait run out: the pieces all leave 4 counts after the call and go a straight line in 12 counts or ceil(40 x far): they are drawn landed about counts 16 to 24; the world's first piece rests at count 30 and the rest 3 counts apart; until a piece's own world's path is done it is drawn at move.to, the pile's top as the world has it then: ONE height for every piece going to that pile.
+sum35's FORECAST, made whole before the run (45.350's stays as written): pairs of two pieces drawn LANDED in one another before the world's rest: 49 of 105 for each man (8 to one pile, 7 to the other: 28 + 21), from about count 20 to the world's rests; the scatter TAKEN as none (its numbers hang on the seed's values, not summed).
+Nothing named, offered or laid. No bar MET.
