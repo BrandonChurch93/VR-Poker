@@ -75,3 +75,25 @@ ROUND 4, NAMED BEFORE IT IS MADE (my own tool)
  FORECAST
  s2 as above; and s3: the sets keep (pot, a, b), so the
     names can be printed by a tool of a few lines.
+
+ROUND 4 MADE 1:49:35 PM MT. Written 1:49:47 PM MT. Nothing fell.
+ r7 printed lines 54, 91, 92, 113, 114. My pattern for
+    "the first line that adds" matched nothing (the tool
+    adds by setdefault), so the 6 lines before were NOT
+    printed; mine.
+ s3 STOOD: SAME and LAND are keyed (pot's name, a, b);
+    each holds a list of has(b, t).
+ s2 in part told: line 92 puts a pair in SAME when
+    abs(pb height - pa height) < 6 - E, line 91 in LAND
+    when pb is 6 mm - E or more higher. The conditions
+    above them (which tick, how far flat, which b) are
+    not read yet.
+
+ROUND 5, NAMED BEFORE IT IS MADE (my own tool)
+ r8 sed -n '80,92p' /tmp/b7841j.py, cut -c1-230; grep -n
+    -E '^def has|^    def has|def tally' of it, cut
+    -c1-230
+ FORECAST
+ s2 as above (a on the tick it is first drawn at its
+    end place flat; b already at its end; under 63 mm
+    flat).
