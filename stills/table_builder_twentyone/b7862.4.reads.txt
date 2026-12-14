@@ -66,3 +66,35 @@ one paper of mine)
     costs little by the tick.
  d6 b7715's paper gives its one start's seconds by the
     wall, between 150 and 400 s.
+
+ROUND 2 MADE 1:57:00 PM MT. Written 1:57:30 PM MT.
+FALLEN, written before anything further:
+ d5 FELL in part: the world's places (nowW) are read on
+    every tick in the lines I read, but line 281 runs
+    aheadOf (the laying ahead, over the whole list) only
+    while a pot is open ("open.size > 0"). So keeping
+    every pot open to its cap makes that sum run on up
+    to 3,000 ticks a pot where it now runs on the ticks
+    to the last piece's closing. Its cost a tick: not
+    read yet.
+ STOOD: d4 (line 413: only readPushes are printed; line
+ 409 only counts the open ones). d6 (b7715.paper.txt
+ lines 87 to 91: two starts, exit 0 and 0, 206 and 213 s
+ by the wall, available least 6,608 and 6,523 MB, / free
+ least 7,772 and 7,770 MB).
+
+ROUND 3, NAMED BEFORE IT IS MADE
+ b6 sed -n '232,257p;441,479p' /home/user/probes/
+    zz_potcast.print10.test.ts, cut -c1-300 (where the
+    drawn places are read; where the rows go to a file)
+ b7 grep -n -i -E 'ahead' over b7666.paper.txt, b7670.
+    paper.txt, b7715.paper.txt in /home/user/prints, cut
+    -c1-130, head -14 (what the laying ahead costs a
+    tick, if a paper of mine says)
+ FORECAST
+ d7 the drawn places (now) are read on every tick too,
+    whether a pot is open or not.
+ d8 the rows are written to the file named by an env
+    name, one PUSH line a pot, from readPushes alone.
+ d9 a paper of mine gives the laying ahead under 1 ms a
+    tick.
