@@ -16,3 +16,27 @@ ROUND 1, named at 10:39:12 AM MT: reads of my own tool, print and probe
     and the line cut at 170, to find what it prints of the hand
     and from which names it takes the hand.
  No file under src, config or tests is opened.
+
+ROUND 1 as made (all three made as named; no file under src,
+config or tests opened):
+ a. the loader keeps, by tick and card: slot, share, middle,
+    three unit lines, step, row place, hand end, spot; by tick
+    and finger: points with a mark for the last joint; half
+    sizes 31.75, 44.5 and 0.5 mm; two ways, ticks 31050-31070
+    and 57070-57110.
+ b. the points print: one line a point, tick, finger, mark,
+    three numbers; 43, 39, 39, 36, 35 points a tick for thumb,
+    index, middle, ring, little.
+ c. the probe prints "ZZF K" lines: three joint places a finger
+    and its end; the hand is taken from Sal's built body, the
+    cards from the table's cards file.
+ A parse of my new tool /tmp/b7807.py was made at 10:41:56 AM
+ MT (a parse is not a start; it prints "parse ok").
+
+ROUND 2, named at 10:42:19 AM MT: reads of my own tool and print
+ a. /tmp/b7799lib.py, whole (cat -n), my own writing, pushed as
+    b7799lib.py.txt: to hold my new tool against its names.
+ b. b7787.fingers.seed2.07307998.out.txt: grep -c '^ZZF K ' and
+    the first two lines that begin "ZZF K " (cut at 200).
+ Nothing is summed in this round. No file under src, config or
+ tests is opened.
