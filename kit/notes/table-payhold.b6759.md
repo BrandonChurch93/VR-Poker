@@ -10085,3 +10085,9 @@ So by these lines a man's folded fan is put on its way down to his row, laid in 
 READ, named here first: rg -n "layAt" src/scenes/table/cards.ts (its lines), and the eight lines of its body.
 FORECAST (45.446) stands as written; beside it: layAt writes where "table" and the card on the felt, so a man's fold SLIDES and my forecast FALLS.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.449 (1:16:39 PM MT, Dec 14) entry 12: layAt is in things.ts and longer than the eight lines named; the rest named; no start
+READ: layAt is brought in by cards.ts l.14 and stands at src/scenes/table/things.ts l.1163 (mine). Its first ten lines (l.1163 to l.1172; two more than I named) keep the place in the room and set the turn; they write no "where".
+READ, named here first: src/scenes/table/things.ts l.1173 to l.1215 with numbers, to the end of layAt: which lines write where, the height and the speed.
+FORECAST as in 45.448: layAt writes where "table" and sets the thing on what lies under it.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
