@@ -379,3 +379,9 @@ Goes on from `kit/notes/whole_game_join.dec13.md` (last entry there: the third r
 ## 11:09:33 AM MT, Dec 14 — next open thing on paper: the new page branch against the Dec 7 page branch
 
 - Paper, from two kept lists (dist's blobs by `git hash-object`, the Dec 7 branch's tree by the API of this morning; no call now): kit/notes/whole_game_join_tools/b7773/b7812_page_branch_against_dec7.md. MEASURED: the same 3,009 files (146.12 MB); changed 618 (82.67 MB); added 288 (54.27 MB); gone 28 (3.88 MB, all .js). 3,009 + 618 + 288 = 3,915; 3,009 + 618 + 28 = 3,655.
+
+## 11:14:10 AM MT, Dec 14 — (1921) sent; watch; the push's 3,299 objects counted
+
+- (1921) HIGH to the lead, clock read 11:10:19 AM: the page branch against the Dec 7 branch, commit b304d0836ce8a83f6365437511bd93b2094a5c12.
+- Watch, MEASURED 11:13:50 AM: both lines 07307998cb2e; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page branch 0e46adbc9eb7; chain alive; `pgrep -fc 'vitest run'` 0; / free 1,699 MB.
+- Paper: kit/notes/whole_game_join_tools/b7773/b7812_push_what_was_sent.md. MEASURED: 3,277 different blobs + 21 trees + 1 commit = 3,299, the count git sent: every object of the commit, nothing left out. (1915)'s line on the lead's fetch ("brings the 16 new files") no longer stands as written: a fetch may bring about 225 MB; UNKNOWN until made.
