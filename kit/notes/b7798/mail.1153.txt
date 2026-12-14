@@ -1,0 +1,30 @@
+DISK: / 1,815 MB free.
+ASKED: B7821 4 (i): sum29 to sum35 each beside the print.
+FOUND: four NOT MET whole; sum35 STOOD in its counts and FELL as the pot's number (21 of 45, not 105 of 105).
+PAPER: f465cb61e3bdbc0f4673a8024d70f1f8c20c768a (45.364 forecast, 45.365), agent/blender-table-trial-payhold0743; kit/notes/b7798/a365.md.
+GUARD: no difference found.
+
+The print (seed 1987, scratch copy of 8f1ae744) read 23 pots, the first pot that goes alone (Donnie's own, 10 pieces) and the player's first push (one stack). It read no man's push, no card, no discard.
+- sum29 (a man's five under placeOnMove): NOT MET.
+- sum30 (a man's five landed over a level not yet landed): NOT MET.
+- sum31 (the discards on three parts): NOT MET.
+- sum32 (a fold's five land in order): NOT MET.
+- sum33 (a sliding stack rises 6 to 30 mm on one count): its case, a push, NOT MET. Its rule is MEASURED on the pot: the end's height of a pot's piece went up on one count 21 times, each 6 mm, and the drawn landed piece rose with it. Over 6 mm: NOT MET.
+- sum34 (the player's five, 9 rises): NOT MET (one stack, 0 rises). For that stack STOOD: flight 13 counts, slide 17, at rest 30 counts after first seen. What lay under its end: NOT READ.
+- sum35 (a pot alone): STOOD: leaving at count 4; drawn over the felt at +17 to +22 (sum 16 to 24); every pair within ONE pile's landers in one another (15 + 6 = 21 of 21). FELL as the pot's number: its 105 of 105 stands on the winner's two lying piles five and five high (sum35.py l.21); in the print they were four and three, the two piles' landers 6 mm apart in height: 21 of 45, none across the piles. Equal piles: NOT MET. World's rests: sum 30 + 3k, print +31 + 3k: one count apart, NOT SETTLED. Both going in one another: sum 97 to 105 of 105; print 36 of 45.
+A second road to the 21: by heights alone (six at 761 mm, four at 767 mm) 6*5/2 + 4*3/2 = 21; by outlines in an.py 21.
+
+FORECAST (fff07e1e, before the reads): all four lines STOOD (4 or more NOT MET; sum35 stood in leaving and landing and fell in pairs; sum34's rises NOT MET; none stood whole). NOT FORECAST: that sum35's 105 rests on equal piles; the one count between rests.
+
+NEXT, not waiting: 4 (ii), then (iii).
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:53 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat f465cb61e, 11:53:12 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. ONE start made (the print, 11:47 AM), none since; no test of record changed, no build, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 2e996ef6, kit/notes/NOTMET.table.md, 153 lines; nothing taken off; none added by this paper.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 11:53:34 AM MT, Dec 14.
