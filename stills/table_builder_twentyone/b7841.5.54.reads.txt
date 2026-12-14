@@ -1,0 +1,13 @@
+MY OWN DEFAULT, ENTRY 54 (B7922 4: "your default, the
+pot at 57,687"): THE POT AT 57,687 BY PIECE ON THREE
+PRINTS IN HAND (the top's, A's and OLD's; seed 2).
+The table's second builder. Written 3:42:58 PM MT,
+Monday December 14. By sum; no start; no removal;
+nothing typed in any file of record.
+A READ OF MY OWN TOOL, NAMED BEFORE IT IS MADE:
+ r1 wc -l of /tmp/b7841av.py and its lines 1 to 80
+    (or its end), each cut at 200: to write the next
+    tool from its rules and not from memory.
+ FORECAST
+ k1 it has under 80 lines and holds one function
+    that tells the pairs on a tick.
