@@ -208,4 +208,44 @@ F369. The hardest side is toward the nose or the mouth (left,
 F370. The hardest side is the same on a laugh as at rest, on
       each tier.]
 
+[Added 3:35 PM MT, the sides home (json b7917_eyesides.reads.json)
+and, BEFORE b7917.eyeburn.py is run, what they turned up.
+
+A MISS IN MY RULE: 20 px at each of six depths in a 45 degree
+sector is too much to ask of a mark 70 px long and 25 tall:
+only TWO of eight sectors are HELD on each cell (right, toward
+his ear; left, toward his nose). F367 FELL. By the rule the
+other six give no figure, and I give none.
+HELD sectors, the step at the rim, levels (film rest, film
+laugh, rough laugh, rough rest):
+  right (his ear)    12.9  13.7  17.3  15.9
+  left (his nose)    16.7  18.9  14.8  13.1
+F368 FELL (no HELD side at 22 or over, none at 12 or under on
+film at rest). F369 FELL: toward the nose is the harder on
+film, toward the ear on rough. F370 STOOD (the same side on
+the laugh as at rest, each tier), on two sectors.
+So among the sides I can read, none stands far from the pooled
+15 to 17.
+
+WHAT TURNED UP: on the UP and UP-LEFT sides no px at all is
+read 1 to 3 px outside the mark, on all four cells. Px left
+out there are px at the top of the scale (in the twin or in
+drawn). The twin's own level 4 to 8 px beyond is 185 to 201 of
+lightness: his cheekbone's light. So the mark's upper rim may
+be a rim of BURNT px, not the paint's own rim, and the chalk
+count above (0.8 to 1.3 in 100, IN the mark) does not count
+what lies against it.
+NEXT, by file: b7917.eyeburn.py counts px at the top of the
+scale in the twin and in drawn M, in the mark and in the band
+1 to 8 px outside it, above and below the mark's middle row.
+F371. In the band above, film at rest: drawn M has 60 px or
+      more at the top that the twin has not; nearly all with
+      RED at the top; the twin's red there 235 or over.
+F372. In the band below: under 10 such px, every cell.
+F373. The twin itself has px at the top in the band above (20
+      or more on film at rest): part of the burn is his own.
+F374. Mark and band above together, drawn M: over 5 in 100 at
+      the top on film at rest: BURNT by B7827's rule where the
+      mark alone is not.]
+
 No bar MET. Nothing named, offered or laid.
