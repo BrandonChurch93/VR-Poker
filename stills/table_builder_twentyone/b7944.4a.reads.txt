@@ -18,3 +18,21 @@ SEARCH, NAMED BEFORE IT IS MADE
     other files.
  f2 at least one line that names it outside
     money.ts is under src/scenes/table/.
+
+c1 MADE 4:21:41 PM MT; written 4:21:53 PM MT.
+ None fell. STOOD: f1, f2. potTo is named on five
+ lines of two files, both under src/scenes/table/:
+ index.ts 21, 109, 116, 171; money.ts 277 (where it
+ is defined, entry 69).
+READ, NAMED BEFORE IT IS MADE (the first table's
+ file; git show 07307998:<path> | awk by line, each
+ cut at 260)
+ r1 src/scenes/table/index.ts lines 17 to 23, 96 to
+    120 and 160 to 176.
+ FORECAST
+ f3 line 21 is in an import from ./money.
+ f4 lines 109 and 116 call potTo where a step of
+    the game gives a pot to a seat, with a by that
+    holds a seat and a kind.
+ f5 line 171 calls potTo in another rule than 109
+    and 116.
