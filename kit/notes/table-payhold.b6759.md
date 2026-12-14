@@ -8601,3 +8601,16 @@ Nothing named, offered or laid. No bar MET.
 - NOT MET l.113: NOT YET SAID; it names the trial trees c3d3f898 and d8ea58d1, and whether the word is set on them I have not read.
 READS NAMED NOW: by git grep with no lazy fetch, "heldSince" in c3d3f898 and in d8ea58d1 under src/scenes/table alone (the lines found, or none); my paper's log by grep "c3d3f898" (the first six lines found). For (xii): letgo.ts l.1795 to l.1815, l.1940 to l.1960, l.2110 to l.2130, l.2210 to l.2222; things.ts l.1495 to l.1512; my paper's kit/notes/b7790/lid.diff.txt and PAGE.md by grep "NOT MENDED".
 Nothing named, offered or laid. No bar MET.
+
+## 45.270 (10:19:39 AM MT, Dec 14) (x) against NOT MET l.113; (xii) the least lines, NOT TYPED: kit/notes/b7798/lid.two.diff.txt
+(x) and l.113, MEASURED by git grep: "heldSince" IS set on both trees l.113 names: c3d3f898 (cards.ts 1 line, money.ts 3) and d8ea58d1 (cards.ts l.102; money.ts l.138, l.150, l.151; onmove.ts l.44, where it bars aloneSteps). So the two lines of 45.269 would read there. By file, no start: the payment's stack that l.113 says "shows on his pile from count 0 with no hand at it" would not be drawn while the word is on it; from the count cards.ts l.102 takes the word off it is drawn where the world has it. Whether a hand is at it on that count: UNKNOWN without a start. Whether the two lines sit at the same line numbers on those trees: NOT READ.
+l.113 then: IN PART at most, and NOT TAKEN OFF: the trees are not laid and nothing is run. The forecast of 45.266 STOOD. Nothing is taken off NOTMET.
+(xii) GUARD: my paper and my mail of 10:05:26 AM name ONE case "NOT MENDED" in the lid's lines (let go inside the lid). For the second I give both readings: 2a the body's ends (NOT MET Added 45.257), 2b the thing that goes to the floor behind the lid.
+| case | file, lines | in, out | kinds | forecast 45.266 |
+|---|---|---|---|---|
+| 1 let go inside the lid | letgo.ts l.2128 (goHomeUnlet) | 3, 1 | the five | 3 to 6 lines: STOOD |
+| 2a the body's last 38 mm at each end | things.ts l.1507, l.1508 | 3, 2 | the cigar box; what falls on it | 2 to 4 lines: STOOD by lines in |
+| 2b to the floor behind the lid | the lid's own line in things.ts | 1, 1 | what falls there | none made |
+LEFT by case 1: a step of up to 19.2 mm + reach + clear in one count; no look aside for a head on that way (letgo.ts l.1876). LEFT by 2a: put off along the line from the middle (l.1511), yaw 0 or a half turn alone. All by file, weak; nothing run.
+SLIP: letgo.ts l.2124 to l.2136 and a grep of "start" in letgo.ts were read beyond the lines named in 45.269 (l.2110 to l.2130 named).
+Nothing named, offered or laid. No bar MET.

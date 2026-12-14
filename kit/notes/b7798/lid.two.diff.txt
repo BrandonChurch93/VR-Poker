@@ -1,0 +1,24 @@
+NOT TYPED. Each on a copy that already holds the lid's lines (kit/notes/b7790/lid.diff.txt, 28 in, 7 out, itself NOT TYPED).
+
+CASE 1: one of the five let go INSIDE the lid. src/scenes/table/letgo.ts, goHomeUnlet, at l.2128. 3 in, 1 out.
+-  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads);
++  // Let go inside the lid: its way begins at the nearest place out of the lid along z, at its own height.
++  const lid = things.list.map(alsoOf).find((l) => l && t.p[1] - halfOf(t) < l.y1 && t.p[1] + halfOf(t) > l.y0 && Math.abs(t.p[0] - l.x) < l.hx + reachOf(t) && Math.abs(t.p[2] - l.z) < l.hz + reachOf(t));
++  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads, -Infinity, lid ? [t.p[0], t.p[1], lid.z + (t.p[2] < lid.z ? -1 : 1) * (lid.hz + reachOf(t) + LET_GO.standClearM)] : undefined);
+KINDS: the five of letgo.ts l.146 (roll, keys, house_card, ranking_card, glass). No other.
+LEFT, by file: the thing is at the new place on the next count, a step of up to 19.2 mm + its reach + the clear with no way drawn between; and liftedWay given a `start` does not look aside for a head (l.1876), so beside a head this way would part from today's. Behind the lid the new place is past the side table's far edge (7.7 mm of top there), in the air; the way goes on from it.
+
+CASE 2a (taken by me as the second: NOT MET Added 45.257, the body's last 38 mm at each end). src/scenes/table/things.ts, l.1507 to l.1508 and l.1511. 3 in, 2 out.
+-      const d = hyp2(gx, gz);
+-      if (d >= r + radiusOf(g) - EDGE_RIM_M) continue;
++      const d = hyp2(gx, gz);
++      const body = g.kind === "cigar_box" && !tipped(g) ? kindOf(g.kind).size : null;
++      if (body ? Math.abs(gx) >= body[0] / 2 + r - EDGE_RIM_M || Math.abs(gz) >= body[2] / 2 + r - EDGE_RIM_M : d >= r + radiusOf(g) - EDGE_RIM_M) continue;
+(l.1511 stays: the thing is put off along the line from the box's middle, not to the nearer side: LEFT.)
+KINDS: the cigar box alone as the thing stood on; every kind that falls on it (22 read that are not the five, kinds.ts l.36 to l.76; more NOT COUNTED). Read for yaw 0 or a half turn alone.
+
+CASE 2b (if the second meant is the thing that goes to the floor behind the lid, radius over 7.7 mm). The lid's own line at things.ts (lid.diff.txt l.43). 1 in, 1 out.
+-  ... ox = 0; oz = z < lid.z ? -1 : 1; ...
++  ... ox = 0; oz = Math.cos(yawOf(g.q)); ...
+(put off to the box's open side always: it comes down in the open box, 50 mm.)
+KINDS: every kind that falls there; the box alone as the thing fallen on.
