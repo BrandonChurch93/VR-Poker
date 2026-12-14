@@ -1,0 +1,19 @@
+ante 1200 {'ante': 1187, 'top up': 12, 'puff his cigar': 1}
+deal 11778 {'deal': 8200, 'deal the draw': 2669, 'dealer draws': 903, 'puff his cigar': 6}
+bet 924 {'push a bet': 907, 'top up': 17}
+call 2110 {'call': 1904, 'match the keys': 140, 'top up': 66}
+discard 2702 {'ask for cards': 1799, 'dealer draws': 903}
+pot 7199 {'pull in the pot': 7199}
+gather 11778 {'gather the cards': 11778}
+fold 2015 {'fold': 2010, 'idle': 5}
+raise 1249 {'raise': 1197, 'top up': 52}
+top_up 1113 {'top up': 1113}
+take_back 6 {'take stacks back': 6}
+outside the pairing 159 ; of them a payment written "top up" 147
+the rest 12 ; by kind and action {('deal', 'puff his cigar'): 6, ('fold', 'idle'): 5, ('ante', 'puff his cigar'): 1} ; by seat {'Sal': 12}
+  since less first {-1: 12} ; known less first {0: 12}
+  moves 4 ; in seeds [4, 10, 16]
+   seed 4 Sal deal first 51641 by "puff his cigar": 3 things; since -1, known +0, cut +3
+   seed 10 Sal ante first 10745 by "puff his cigar": 1 things; since -1, known +0, cut +3
+   seed 10 Sal fold first 23637 by "idle": 5 things; since -1, known +0, cut +3
+   seed 16 Sal deal first 132245 by "puff his cigar": 3 things; since -1, known +0, cut +3
