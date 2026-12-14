@@ -130,3 +130,20 @@ ROUND 3, named before it is made, 1:00:17 PM MT:
     Sal.9 stands at 845.00.
  z4 the paper's line with "21" and "30" speaks of the
     pieces of its two piles, not of all 200.
+
+ROUND 3 MADE 1:00:22 PM MT, as named: the second tool's
+ run exit 0, 22 lines (b7836c.raw.txt beside this); the
+ search gave 1 line. Written 1:00:39 PM MT.
+FALLEN, written before anything further:
+ z4 FELL: the paper's line 63 reads "A piece's rows end 21
+    to 30 ticks after its end tick", of pieces at large,
+    not of its two piles. It is WRONG as written: over all
+    200 pieces it is 8 to 30 (b7836b), and this run itself
+    names stack.Vince.14 of the pot at 48,545 at 20 (end
+    tick 48,575, last row 48,595).
+ STOOD: z1 (the same 5 pairs on N and S_N; OLD holds all
+ 5), z2 (in each the second piece has no row, its last row
+ 1 to 5 ticks before), z3 (stack.Donnie.0 and stack.Sal.9
+ of the pot at 52,447: 839.00 and 839.00 by last rows,
+ flat 6.48 mm; on tick 52,500, the last printed for both,
+ 839.00 and 845.00; the same on OLD and S_N).
