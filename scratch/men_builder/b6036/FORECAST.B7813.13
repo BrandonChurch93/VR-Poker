@@ -1,0 +1,4 @@
+FORECAST.B7813.13 (men_builder, 11:16 AM MT, Dec 14): a widening of FORECAST.B7813.12, pushed before the reads.
+READ so far: src/scenes/sal/puppet/system.ts 150-182; src/scenes/sal/puppet/pose.ts 96-150 (pointOf, pointed at by the rg). FOUND: the fan's point is the table helper's holdPointOf(seat) less FAN.pivotM in height (pose.ts 121-124); the cards' point is ROWS[seat].at at the felt plus 0.01 (113, 146-147). V1 FELL in "the man's own table": the number is the table's.
+READS: src/scenes/table/cards.ts 540-552 (holdPointOf); rg in src/scenes/table (browser-named left out) for the words pivotM, "export const FAN", "export const ROWS", holdUpM, and the lines it points at, at most 40 lines.
+FORECAST V5: holdPointOf(seat) is the seat's row place moved toward the man and 0.20 m over the felt; pivotM is 0.10 m or less.
