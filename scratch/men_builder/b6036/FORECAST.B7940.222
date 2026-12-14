@@ -1,0 +1,8 @@
+FORECAST.B7940.222 (men_builder, 4:05 PM MT, Dec 14). A widening of .221, pushed before these reads. No start.
+SO FAR (.221): (d), (e) read. (f) six steps run from wrist.ts upward: wrist.ts <- src/scenes/sal/built/man.ts (l.34) <- src/scenes/sal/built/index.ts (l.81, an import( at run time) <- src/scenes/sal/index.ts (l.3) <- src/core/systems.ts (l.8) <- src/capture/worldtake.ts (l.10) <- src/capture/api.ts (l.35) and others. Six steps are done and src/main.ts is NOT YET REACHED: CQ1 FELL on its five steps. A miss in the manner: at step 5 I added three guessed words (/scenes, ./scenes/index, /registry) beside the rule's one (/systems); they matched nothing. index.html l.83 to 84 names two entries: /src/ui/boot.ts and /src/main.ts.
+READS at 07307998 by git show (200 letters a line):
+(g) tools/parts.mjs lines 1 to 35, 60 to 95 and 126 to 161 (the rest of the file): whether it sums the files of src (its filesHash), which a remark would change.
+(h) src/main.ts and src/ui/boot.ts: their lines that hold from " or from ' or import( (cap 90 each).
+(i) from the top down, for up to four files that main.ts imports and that are not yet in the chain: their import lines likewise (cap 90 each), until one file of the chain is met (src/core/systems.ts, src/capture/worldtake.ts, src/capture/api.ts, src/scenes/sal/index.ts, or src/scenes/table/draw.ts and src/scenes/room/shapes.ts, which import ../sal/built). The files are named in my paper as read.
+(j) tools/pack-assets.mjs: its lines that hold walkFiles( (cap 8).
+FORECASTS: CQ4 main.ts reaches the chain in three files or fewer, so wrist.ts is a file of the page by imports (8 in 10). CQ5 tools/parts.mjs sums no file of src into its record (6 in 10).
