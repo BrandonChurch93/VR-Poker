@@ -1,0 +1,28 @@
+DISK: / 1,790 MB free.
+ASKED: B7829 3 (v), entry 2 of my order: stamps written with an action that is not the move's, over all kinds.
+FOUND: 159 of 42,074 stamps in 24 nights: the 147 payments at a top up, and 12 of Sal's (4 moves) written by a puff or an idle that began the count before.
+PAPER: 8385fa1717059fed95ba165ca16d350706fde956 (45.401, 45.402), agent/blender-table-trial-payhold0743; kit/notes/b7798/a402.md, sum48.out.txt.
+GUARD: no new difference.
+
+BY FILE (zero starts; the stamps of 24 nights on 0743e0b4; the pairing of kind and action is my own, said in the script):
+- Every pot (7,199), gather (11,778), discard (2,702), top up (1,113) and take back (6) is written with its own action.
+- Outside the pairing: 159. Of them 147 are the payments written "top up" (ante 12, bet 17, call 66, raise 52).
+- The other 12 are all Sal's, 4 moves in 3 nights: seed 4, a deal at 51,641 by "puff his cigar" (3 cards); seed 10, his ante at 10,745 by "puff his cigar" (1 stack); seed 10, his fold at 23,637 by "idle" (5 cards); seed 16, a deal at 132,245 by "puff his cigar" (3 cards).
+- Each of the 12: the action began on first - 1, the stamp was written on first, and it is cut on first + 3, when his next action begins.
+- handsteps.ts l.399 to l.401, l.432: an action begun on first - 1 or later is taken as the move's. Here a puff or an idle began on that very count, and the move's own action 3 counts on then reads as a CUT.
+What is drawn for the 12 hangs on the giver's answer for a deal by "puff his cigar": Sal's file, NOT OPENED.
+
+FORECAST (34037579, before the read). STOOD: 147 and under 60 more (12); the cigar's 7 and idle's 5; every one at since less first -1. FELL: "a few discards" (0). Sal has all 12, not most.
+
+NEXT, not waiting: (3) the player's two piles against T's plan, by file and by sum; no start.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 12:37 PM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean; by pgrep nothing running.
+4. Last beat 8385fa171, 12:37:45 PM, paper branch, by hand; no loop.
+5. No start since the print (11:47 AM); no test of record changed, no build, no fetch, no removal, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 8385fa17, kit/notes/NOTMET.table.md, 161 lines; nothing taken off; Added 45.402 (Sal's 12 stamps by an action begun the count before).
+The lid, the pot's form, D or O, the gap, the top up's form, who types F1: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 12:38:05 PM MT, Dec 14.
