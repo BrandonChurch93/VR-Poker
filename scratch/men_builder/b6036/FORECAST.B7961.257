@@ -1,0 +1,10 @@
+FORECAST.B7961.257 (men_builder, 4:40 PM MT, Dec 14). B7961 4 (a) and 4 (b), ONE forecast for both, pushed before any read. Nothing typed, no start, no checkout, no fetch, no hook run, nothing written but my papers and prints in /dev/shm. references/approved: no file of it opened, listed or summed by me.
+(a) my own print /dev/shm/men_builder-b6106/b7946.g4.txt, its lines 61 to 67 (the 7 not looked at).
+(b) READS, at 07307998 by git unless said:
+1. git ls-tree of tools/hooks/pre-commit (its mode: can git run it). git config --show-origin --get core.hooksPath (where the setting lives; it sets nothing). command -v node sha256sum stat (are the hook's tools on this machine; no tool is run).
+2. AGENTS.md: its line count and its lines that hold commit, hook, gate, typecheck, "npm test" or "before" (cap 40, 220 letters): what the repo says is run before a commit beside the hook.
+3. git grep -n -F of wrist.ts, built/wrist and "./wrist" over src tests tools kit script scripts parts config pipeline, references/approved left out by pathspec: the count by file, the lines (cap 50, 200 letters).
+4. The size of a checkout: git ls-tree -r -l for each top-level name but references, sums by top-level name only (no file name printed); git diff --shortstat de06a74e 07307998 with references/approved left out by pathspec. The bytes of references/approved: from my own papers if one holds them, else UNKNOWN by name.
+5. free -m, df -m / and df -m /dev/shm, raw lines.
+6. My own papers PAPER.B7934.218, PAPER.B7940.223, .227, .233, .237, .239, .241 for the lines to name; a grep of my own papers for the approved folder's size.
+FORECASTS: DJ1 the hook's mode is 100755 (8 in 10). DJ2 core.hooksPath lives in this clone's own config file (8 in 10). DJ3 AGENTS.md names more than the hook to be run before a commit (6 in 10). DJ4 six files or fewer under tests name wrist.ts (5 in 10). DJ5 the tree without references is over 300 MB, so a whole second working folder does not fit over my floor of 1,640 MB (8 in 10). DJ6 the 7 lines change neither .254 nor .256 (8 in 10).
