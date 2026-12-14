@@ -1,0 +1,44 @@
+# B7824 3 (iv), eighth of my order: by sum on my own two prints, no start. The two pieces rule R leaves off their
+# last height on the end tick (stack.Sal.9 of the pot at 52,447, stack.Vince.4 of the pot at 62,095): from 2 ticks
+# before the end tick to the last tick printed, in runs of equal lines: the height on N as printed, N's column 7
+# (path or not), and the height laid ahead that OLD's print holds for that pot, tick and piece ('-' where none).
+from collections import defaultdict
+P='/home/user/prints/'
+OLD=P+'b7640.potcast.cea4e0a2.s2.ticks.txt'; N=P+'b7599.p3.potcast.5a950737.s2.ticks.txt'
+E=0.005
+def load(F):
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        a=None
+        if len(c)>16 and c[6]=='path':
+            try: a=float(c[16])
+            except ValueError: a=None
+        cur[c[1]][int(c[0])]=[d,c[6],a]
+    return pots,order
+po,oo=load(OLD); pn,on=load(N)
+def ld(r):
+    ts=sorted(r); fin=r[ts[-1]][0]
+    return ts,next(t for t in ts if abs(r[t][0][0]-fin[0])<E and abs(r[t][0][2]-fin[2])<E)
+for pot,i in (('52447','stack.Sal.9'),('62095','stack.Vince.4')):
+    name=next(n for n in on if pot in n.replace(',',''))
+    r=pn[name][i]; ts,Ld=ld(r); ro=po.get(name,{}).get(i,{})
+    print('%s of %s: end tick %d on N; last tick printed %d; in OLD rows %d, its end tick there %s, its last height there %s'%(i,pot,Ld,ts[-1],len(ro),ld(ro)[1] if ro else '-',('%.2f'%ro[max(ro)][0][1]) if ro else '-'))
+    run=None; n=0; lines=0
+    def out(run,t0,t1):
+        print('   ticks %d to %d: N %.2f, %s; laid ahead in OLD %s; OLD drawn %s, %s'%(t0,t1,run[0],run[1],run[2],run[3],run[4]))
+    t0=None; prev=None
+    for t in range(Ld-2,ts[-1]+1):
+        if t not in r: continue
+        o=ro.get(t)
+        cur=(round(r[t][0][1],2),r[t][1] or '-',('%.2f'%o[2]) if o and o[2] is not None else '-',('%.2f'%o[0][1]) if o else '-',(o[1] or '-') if o else '-')
+        if cur!=run:
+            if run is not None and lines<40: out(run,t0,prev); lines+=1
+            run=cur; t0=t
+        prev=t
+    if run is not None and lines<40: out(run,t0,prev)

@@ -260,3 +260,30 @@ FALLEN, written before any further read or run:
     mm under is stack.Vince.4 again). Both among my three
     names: STOOD.
  s1, s5, s7 STOOD.
+
+EIGHTH OF MY ORDER, named 12:41:25 PM MT: THE TWO PIECES RULE R
+LEAVES, TICK BY TICK (the start of B7830 2 is home; nothing
+is open)
+ THE TOOL: /tmp/b7824t.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7824t.py.txt before it is run. It
+ reads my two prints and writes nothing but its own print.
+ For stack.Sal.9 of the pot at 52,447 and stack.Vince.4 of
+ the pot at 62,095, from 2 ticks before the end tick to the
+ last tick printed, in runs of equal lines (40 runs a piece
+ at most): the height on N as printed, N's column 7 (path
+ or not), the height laid ahead that OLD's print holds for
+ that pot, tick and piece, OLD's drawn height and column 7;
+ and the piece's rows, end tick and last height in OLD.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824t.py > b7824t.raw.txt
+ FORECAST
+ t1 on the end tick of each, OLD holds a height laid ahead
+    and it is the height N prints there (845.00; 827.00),
+    so R sees no difference to lay.
+ t2 each reaches its last height on N by 1 to 3 steps of 6
+    mm after its end tick, none other.
+ t3 on the ticks after the end tick where N is off its
+    last height, N's column 7 is not path, or OLD holds no
+    height laid ahead, on at least one run of each piece.
+ t4 2 to 8 runs a piece.
+ t5 EXIT 0 inside 60 s.
