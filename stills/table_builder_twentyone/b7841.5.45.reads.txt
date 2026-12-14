@@ -1,0 +1,33 @@
+MY OWN DEFAULT, ENTRY 45 (set down here; B7905 1 b: a
+sum on prints in hand, forecast first, said in my
+next mail): WHAT THE TOP'S 5,181 PAIR-TICKS WITH NO
+PIECE AHEAD ARE, in the six pots (12c7d57b left it as
+my next). The table's second builder. Written
+3:24:45 PM MT, Monday December 14. No start; no removal;
+nothing typed in any file of record.
+A SMALL MISS, said here: I looked at lines 26 to 52
+ of the tool below as I had just written it (sed -n
+ '26,52p', cut at 200) before this line named the
+ look. It is my own file; nothing rests on it.
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841at.py
+ (pushed with this line as b7841at.py.txt; tool as
+ with one state more; parsed, "parse ok"; a parse is
+ not a start). ONE run: python3 /tmp/b7841at.py >
+ /home/user/prints/b7841at.raw.txt, then the raw's
+ lines whole, at most 30, each cut at 200. Nothing
+ beside it.
+ THE RULE: each pair-tick of the six pots in ONE of
+ three: (1) it holds a piece AHEAD (entry 44's rule);
+ else (2) it holds a piece EARLY: drawn within 1 mm
+ flat of the drawn place of its last row while its
+ thing is more than 1 mm from the thing's place of
+ its last row; else (3) NEITHER.
+ FORECAST
+ t1 the pair-ticks and the AHEAD come again for the
+    six: 23,196 and 18,015 | 1,476 and 0 | 1,489 and 0.
+ t2 on the top more than half of the 5,181 hold a
+    piece EARLY.
+ t3 on OLD more than half of the 1,476 hold a piece
+    EARLY.
+ t4 NEITHER on the top is within 200 of NEITHER on
+    OLD, for the six together.
