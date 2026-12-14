@@ -10750,3 +10750,8 @@ WHAT WOULD MOVE for Sal if 1.122 were 1.3064, by file: the tilt of his fan at re
 NOT READ: whether the stand-in pose is the one drawn today ("when the men's units have not said", cards.ts l.545; layout.ts l.398); a fan that is not at rest (a show, a turn); the men's own files.
 FORECAST (45.519) beside it: Vince 35.8: STOOD. Donnie 33 to 34: STOOD (33.4). Sal 26 to 28: STOOD (26.8). Sal at 1.3064: 45 to 46: STOOD (45.5); 18 to 19 under: STOOD (18.7). "No man shown at either height; no change": STOOD.
 No head's file and no file of the men's opened. No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.522 (2:11:21 PM MT, Dec 14) B7873 4, its open word: who calls holdPoseOf, and whether the men's units say a hold today; named and forecast; no start
+READ, named here: rg -n "holdPoseOf|holdPointOf" src/scenes/table, tests left out (at most 14 lines cut to 220). In my folder alone; no file of the men's.
+FORECAST: holdPoseOf is called in two to four places of cards.ts and index.ts; at one of them a pose given from outside the table (the men's units' hold, handed in) is taken first and holdPoseOf is the fallback where none is given. So whether Sal's fan is drawn by the table's eye height today rides on whether a hold is handed in: by my folder alone that will read "handed in if given"; whether it IS given: the men's, NOT READ. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
