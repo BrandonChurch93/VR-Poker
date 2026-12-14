@@ -20,3 +20,22 @@ SEARCHES, NAMED BEFORE THEY ARE MADE (each prints the
  h1 pileAt is defined in ONE file under src/scenes/
     table/.
  h2 it is called from cards.ts near line 202.
+
+c1 AND c2 MADE 3:56:17 PM MT; written 3:56:29 PM MT.
+ pileAt stands in four files under src/scenes/table/
+ (cards.ts 4 lines, letgo.ts 2, money.ts 4, things.ts
+ 2); c2 gave nine lines: cards.ts 202, 258, 263;
+ letgo.ts 369; money.ts 78, 91, 123, 299; things.ts
+ 446. h2 STOOD. h1 is not told by the searches.
+READS BY FILE ON THE TOP, NAMED BEFORE THEY ARE MADE
+ (git show 07307998:<path> | awk by line; each line
+ cut at 150):
+ r1 src/scenes/table/money.ts lines 70 to 128.
+ r2 src/scenes/table/cards.ts lines 254 to 266.
+ r3 src/scenes/table/things.ts lines 440 to 450.
+ FORECAST
+ h3 pileAt is defined in money.ts at line 78 or 91
+    and reads the things' own places (t.p), not the
+    drawn places.
+ h4 it leaves out no thing for being under way (no
+    word "path" or "mv" in its body).
