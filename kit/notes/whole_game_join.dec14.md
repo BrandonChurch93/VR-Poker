@@ -971,3 +971,17 @@ One read more, named before it is made (4:49 PM by the watch's last clock, not r
 otherwise (src/main.ts line 79, read then on the scratch). My reload page of B7955 left that line out. I
 read it at the joined top: `git show 07307998:src/main.ts | sed -n '70,90p'`, on a pipe, under 1 s, 0 MB.
 Forecast: the same default, a line or two off.
+
+## Clock read 4:49:00 PM MT, Dec 14 — B7970 (3) on paper: the one line and the offer page; a line added to the reload page
+
+/ free 1,691 MB. Paper: `kit/notes/whole_game_join_tools/b7773/b7970_offer_with_a_gate.the_plans_three.md`.
+Reads made, as named: rg in kit/notes; my papers b6986/next_line_order.b7211.md, b6986/seq31.sh and its
+log, b7773 papers; `git show 07307998:src/main.ts | rg -n tier` (8 lines). Read 3 of the list (package.json,
+tools/gate.mjs, tools/gate2.mjs) was NOT made: the gate my notes name for an offer is B446's four commands,
+not the kit's gate tool, so those lines were not needed. Nothing started, fetched, built or published.
+MISSES of mine: (i) the note above that named the main.ts read carries "4:49 PM", a minute I did not read
+(the clock read before it was 4:47:34 PM). (ii) My forecast named B3676 as the ruling behind "I choose no
+value"; my notes hold B3676 as another matter (whole_game_join.md l.4112 to 4115); the words stand beside
+B6268 (3) in my paper. (iii) My reload page of B7955 left out that a page with no tier in its address is
+rough (src/main.ts l.79 at 07307998, MEASURED now); one line ADDED to that page, marked with its clock.
+(a) NOT HELD: no ruling by number in my notes makes the fewer-samples way the lead's alone; the words are mine.
