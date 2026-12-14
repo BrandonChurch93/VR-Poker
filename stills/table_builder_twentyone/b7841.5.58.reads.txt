@@ -1,0 +1,27 @@
+MY OWN DEFAULT, ENTRY 58 (set down here; a sum on a
+print in hand, forecast first, said in my next
+mail): WHAT ON THE TOP'S PRINT OF SEED 1987 TELLS THE
+16 POTS OF "ONE" FROM THE OTHER SEVEN: its fields 8
+(stamp), 9 (alone) and 10 (mvCut) by pot. The
+table's second builder. Written 3:50:32 PM MT, Monday
+December 14. By sum; no start; no removal; nothing
+typed in any file of record.
+ONE SUM, NAMED BEFORE IT IS MADE:
+ m1 ONE awk on /home/user/prints/b7705.potcast.
+    07307998.s1987.ticks.txt: (i) over all rows, the
+    different values of field 8 and of field 9 with
+    their counts of rows, and field 10 as one of
+    "undefined", "null" or a number, with counts; at
+    most 12 lines; (ii) by pot (23 lines): the PUSH
+    line's mark; the pieces; the pieces with field 9
+    not "-" on any row; the pieces with field 10 a
+    number on any row; the first tick after the
+    pot's on which field 10 is not "undefined" (K).
+    Print only.
+ FORECAST
+ c1 in each of the 16 pots of ONE every piece has
+    field 9 not "-" on some row; in the other seven
+    no piece has.
+ c2 in each of the 16 K is the tick the drawn
+    leaves on (2, 3, 4 or 5 after: entry 55); in the
+    other seven K is not.
