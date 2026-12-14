@@ -19936,3 +19936,35 @@ MF, MR NOT BEGUN; least memory 2,162 MB. The start is SPENT.
 Scratch heads in /dev/shm/s1/b7809, NOT placed. Nothing
 chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7816 3 (a), (b): the edge and the red-over-green half, written 11:25 AM MT Dec 14: item 363
+Item 363 (B7816 3 (a), (b)): THE EDGE IS NARROWER THAN ONE 8
+BIT STEP OF THE PAINT; PAINT COULD CARRY ABOUT FIVE SIXTHS OF
+THE RED-OVER-GREEN HALF'S MISS AND NO MORE. By sum on the four
+placed pictures as they stood; no start, nothing painted, no
+copy opened. Forecasts B7816_3_0 at 1885286bb; tool
+b7816.edge.py at 348851a8b; paper B7816_3_1_THE_EDGE_IS_NARROW
+ER_THAN_ONE_STEP_OF_THE_PAINT_AND_PAINT_CARRIES_FIVE_SIXTHS_OF
+_THE_RED_OVER_GREEN_HALFS_MISS.md at c2e0dcbc9; sum
+b7816_edge.reads.json.
+MISSES, first: F158 FELL on the cheek's red (tight side 0.008,
+not under 0.006); F160's place FELL; the paint is carried as a
+factor on px before tone (the sheen's share NOT KNOWN); one 8
+bit step is read at the box's mean level on film only; the sum
+cannot part the light from the laugh and the tier.
+FOUND: (a) each number alone, down and up before a part falls:
+cheek red 0.0080 and 0.0305; cheek green and blue 0.0040 and
+0.0540; jaw red 0.0095 and 0.0050; jaw green and blue 0.0040
+and 0.0020; film rest binds five of the eight ends. One 8 bit
+step of the paint is 0.0123, 0.0236, 0.0094, 0.0149 of the
+factor: every tight side is under one step (0.65, 0.17, 0.53,
+0.14 of a step). The cheek's red stands at level 249.8 of 255.
+(b) The half misses by 0.0124, 0.0162, 0.0336, 0.0125 as they
+stand. Alone, with the jaw's paint free, the least greatest
+miss is 0.0043 (no pair of 1,717 leaves none); with parts one,
+two and three's lightness held, 0.0062 (93 of 12,375 hold the
+three, none all four): the rests miss under, the rough laugh
+over. Paint could carry 0.0274 to 0.0293 of 0.0336; about a
+sixth is left for the light, the laugh or the tier. F159,
+F161, F162 STOOD. Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
