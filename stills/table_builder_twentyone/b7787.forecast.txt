@@ -1,0 +1,33 @@
+B7787 4: THE FORECAST OF THE ONE START, pushed before it. Written
+9:51:02 AM MT, Dec 14. NOT CAST by the first table. Headset: UNKNOWN.
+COMMAND: bash /tmp/b7787.sh (pushed as b7787.sh.txt). In it:
+ ZZ_SEED=2 ZZ_SPANS=31050-31070,57070-57110 ZZ_OUT=... ZZ_PTS=...
+ NO_COLOR=1 npx vitest run --project unit tests/zz_fingers.test.ts
+ on 07307998 detached, unchanged; the probe (pushed as
+ b7787.zz_fingers.test.ts.txt, 400 lines, sha256 72bf584e...5ab8,
+ parsed by esbuild: 0 warnings) is untracked and taken out again.
+ Bound 420 s. No retry. No line under src, config or tests.
+WHAT IT READS that is not the scene's own objects: rowCardPose,
+ fanUpOf, spotOf of cards.ts (called, not changed).
+ f1. EXIT 0, 1 test passed, 20 to 120 s by the wall.
+ f2. 62 lines "ZZF T" (21 and 41); 5 fingers, each with three
+     joints; the last joints' skin points 29, 29, 31, 28, 27.
+ f3. Span 1: 5 cards of Sal's on every tick; card.39 steps 48.708
+     mm on 31,057 to 31,059 with his hold's step 0.000.
+ f4. By the last joint alone (the rule of B6877): a finger THROUGH
+     a card on at least one tick of 31,057 to 31,062, and on none
+     of 31,050 to 31,055.
+ f5. Span 2: at tick 57,091 card.8 steps 55.8 mm (55.75 to 55.85),
+     his hold's step under 5 mm, its share over 0 and under 1, in
+     the spot "row" (on the way down); the steps of that way are
+     nine of the same length within 0.1 mm.
+ AFTER IT, BY SUM on its print (tools named in the reads first):
+ f6. B7787 3 (ii): as it stands, on card.39's way at least one
+     pair of neighbours stands through one another on at least one
+     step. With a lead of 0.0580 of the way between neighbours, in
+     either order: NO, the five are not kept apart (at least one
+     pair of neighbours still through on a step). For card.8's
+     way: the same. My trust in f6 is low.
+ f7. B7787 5, C1: NONE. No bow within card.8's room, level or
+     upward, to either side, takes every finger out of every card
+     on every step. My trust in f7 is low.

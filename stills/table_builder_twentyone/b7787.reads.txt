@@ -38,3 +38,15 @@ ROUND 2, named at 9:49:07 AM MT, before any of it is made
      of nine even steps of its way with his hold standing. Whether
      it is: UNKNOWN until the start of B7787 4 prints that tick.
  Nothing else is read in this round.
+
+ROUND 2 as made, written at 9:51:02 AM MT
+ 2a made: cards.ts l.783. 2b made. 2c made: EXIT 0; the forecast
+  STOOD (55.8 mm; the first and last steps 59.997 mm).
+
+ROUND 3, named at 9:51:02 AM MT: THE ONE START of B7787 4
+ The probe was parsed first (esbuild transformSync: 0 warnings; a
+ parse is not a start). The start: bash /tmp/b7787.sh, its
+ forecast b7787.forecast.txt, the probe and the script pushed with
+ this line. After it: the tail of its raw print, and a search of
+ its print for "ZZF HEAD", "ZZF SKIN", "ZZF SPAN", "ZZF END" and
+ for the lines of ticks 31,056 to 31,063 and 57,085 to 57,095.
