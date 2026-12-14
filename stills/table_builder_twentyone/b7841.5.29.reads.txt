@@ -1,0 +1,17 @@
+MY OWN DEFAULT, ENTRY 29 (set down here; B7901 4 c):
+THE PAIRS DRAWN IN ONE ANOTHER WITH BOTH PIECES AT
+THEIR FIRST PLACE (6d782669 gave 511 | 1,002 | 1,002
+pair-ticks, and did not say which pots or why the top
+has about half). The table's second builder. Written
+2:54:09 PM MT, Monday December 14. A paper by sum on
+three prints in hand; no start; no removal; nothing
+typed in any file of record.
+READS OF MY OWN, NAMED BEFORE THEY ARE MADE:
+ r1 my tool /tmp/b7841aa.py, whole (wc -l first), to
+    carry its rule of "first place" and "end place"
+    into the next tool as written.
+ r2 my paper b7841.5.26.paper.txt, whole (67 lines).
+ r3 my raw /home/user/prints/b7841aa.raw.txt, whole
+    (9 lines).
+No file of record, no source and no print of another
+is read here.
