@@ -1,0 +1,34 @@
+MY OWN DEFAULT, ENTRY 20 (set down here): WHAT THE
+PAIR-TICKS ARE ON WHICH TWO POT PIECES ARE IN ONE
+ANOTHER BY THE DRAWN PLACE (a93b3e8d: 25,832 | 3,850 |
+4,239 on the top | OLD | N). The table's second
+builder. Written 2:39:15 PM MT, Monday December 14. A
+paper by sum on three prints in hand; no start; no
+removal; nothing typed in any file of record.
+A TOOL, /tmp/b7841b.py (pushed beside this as b7841b.
+ py.txt), parsed, not yet run. THE RULE: tool i's
+ pair-ticks by the drawn place, set out by whether
+ each of the two is drawn AT ITS END PLACE FLAT on the
+ tick (within 1 mm flat of the drawn place of its last
+ row); of those with both so, how many have both
+ things, or one, still on a path (column 7), and how
+ many are drawn at one height (under 0.01 mm); by
+ height apart; the pairs so on the last tick of their
+ pot's window, at most 8 shown a print. Run as:
+ python3 /tmp/b7841b.py > /home/user/prints/b7841b.raw
+ .txt; one run.
+ FORECAST
+ d1 the sums are tool i's: 25,832 | 3,850 | 4,239.
+ d2 on the top more than half of the pair-ticks have
+    both drawn at their end place flat.
+ d3 on the top 20,000 or more are under 0.01 mm apart
+    in height.
+ d4 on the top, of those with both at their end place
+    flat, 9 in 10 or more have a thing still on a path.
+ d5 pairs so on the last tick of a window: the top 1
+    (the pair of 1de54887), OLD and N 0 to 4 each.
+ d6 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts (the top's
+by the later rule, OLD's and N's by the earlier); NOT
+CAST by the first table. Headset: UNKNOWN.
