@@ -55,3 +55,21 @@ ROUND 4, named at 11:10:00 AM MT: my own tools, by cat
     else its first 260 lines.
  c. grep -n of /tmp/b7640b.py for the letters ahead, E and T
     as words (-w), lines printed whole, cut at 30 lines.
+
+ROUND 4 as made at 11:10:12 AM MT: a, b, c as named.
+ MISSES in it: (1) beside c I ran one awk count on the print
+ of B7640 that no line had named (rows 14,194; rows with no
+ height laid ahead 2,437; rest rows with one: none). Kept as
+ a reading. (2) c's lines were cut at 330 letters, not whole.
+ A tool, /tmp/b7810f.py, was written and parsed at 11:11:39
+ AM (python3 -m py_compile: PARSED). NOT RUN. Its rule and
+ forecast are not yet pushed; it is not run before they are.
+
+B7817 came at 11:11 AM: the ONE start on 1679c4e3 is granted,
+ and item 6 comes AFTER it. This file rests here until then.
+
+ROUND 5, named at 11:12:04 AM MT, for the start of B7817
+ a. /tmp/b7474.sh (my runner of Dec 12), whole, by cat.
+ b. grep -c of the letters 26.0 in my own paper
+    /home/user/prints/b7810.34.paper.txt (the lead's B7817 1
+    has "26.0 as it stands"), the count alone.
