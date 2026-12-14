@@ -21412,3 +21412,71 @@ the eye. It changes no file of record. Touches the measure's
 sums; no line, no setting proposed, nothing painted toward
 one. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7898 2; B7907 4; B7911; B7917 5; B7920 3, 4: the fill, the laugh, the loop, the map from the marks, the eye, written 3:33 PM MT Dec 14: item 400
+Item 400 (B7898 2, 3; B7907 2, 4; B7911; B7917 5; B7920 3, 4):
+ROUGH'S FILL IS A CARRY; THE LAUGH BY FILE: THE LAYOUT I
+CARRIED ONTO THE LAUGH DOES NOT LIE ON THE SKIN AT THE JAW,
+EVERY LAUGH JAW NUMBER OF MINE IS WITHDRAWN, A WHOLE-PX MOVE
+CANNOT GIVE THE JAW, A SIX-NUMBER MAP OF THE JAW'S OWN MARK
+CAN, AND THE CHEEK'S LAUGH FIGURE IS A SPREAD; A LOOP OF MINE
+FOUND RUNNING AND STOPPED; THE EYE READ BY FILE. Fill:
+48a2d6429, 4093180fa, paper at 8e566a915 (F320 to F323). The
+laugh: dadc0ee30 (rule, F324 to F328), brackets d72b284a2,
+e18580af7, d4258b4db, f9cd69d63 in B7907_4_0 with tools
+b7907.laughwhere.py, b7907.laughseen.py, b7907.laughmove.py,
+b7907.laughflow.py (F329 to F342). The loop: e3d2f226d,
+a5a6842ee, 7a3ddbd66 (F343). B7911 2: 604783eed, 7a3ddbd66
+(F344). Reader (e): a46220197 (F345 to F348). B7917 5: rule
+12c46dcf0 (F349 to F352), count abb2ccfee. B7920 3: 20030f63c
+(F360 to F364), 7b3ba817f. The eye: 202d49a51 (F353 to F359),
+f0dcf7c88 (F365, F366), d23411c21.
+MISSES, first: at 3:02 PM I mailed the laugh layout's miss as
+NEW; it had been mailed at 1:18 and 1:22 PM (I had not read my
+own MAILS_SENT.md; corrected 3:13 PM). A loop of mine
+(/dev/shm/q/run.sh, pid 8819) ran unnamed until mail19;
+stopped at 3:09 PM by the one granted file /dev/shm/q/stop,
+its text copied by read first. My rule for HELD (5 in 100;
+0.005 at rest) was not blind and holds nothing for the cheek.
+The 3:16 PM map (e) and the eye's first tool both had the flow
+in them as a mask; each was read again with none, and the
+masked numbers 0.6, 0.3 and 0.0031 mailed at 3:20 PM changed.
+'0.0016' was typed, not read (bracketed 0.0013). The knee mask
+in my tools lacks the file's z term. Forecasts that fell:
+F325, F330, F331, F336 to F338, F340, F341, F352, F355, F357,
+F359, F360, F362, F365; in part F322, F339, F349, F354, F356,
+F358, F361, F364, F366. Nine drafts of mails ran 150 words or
+over; the gate held each.
+FOUND: rough takes film's fill by the same lines; nothing
+needs typing; by px at most film's share. The one-still sum on
+the laugh: K equals drawn to 0.0023; M's miss sat on the jaw.
+Of the laugh's jaw box px laid painted, 41 in 100 (film) and
+35 (rough) are seen unpainted (44 and 41 with the knee not
+undone); the paint sits 9 px right and 8 up on film, 8 and 5
+on rough, 1 px left at rest; moved by those whole px 22 to 26
+in 100 stay unpainted: NOT HELD; none of eleven flows carries
+the jaw. The 2:40 PM figures were read at rest; 1 px moves
+them 0.0008 at most. The cheek box: 0 in 100 as carried and
+moved 2 px, yet 2 px move part one by 0.018 to 0.026: B7920 2
+rules its laugh figure a spread, two places. The jaw by (e0),
+a six-number affine map fitted to the depth picture of its own
+mark, no flow in it (lit stills do go in: the mark is seen as
+drawn M over twin): count 0.85 in 100 (film), 2.09 (rough from
+film's rest box); trial at rest 0.0036 at most; laid mark
+against seen mark 0.83, 0.85 (0.91 at rest); the two of B7920
+3 (b) agree by construction. Readings on a laid box, drawn M:
+part one 1.07 to 1.09 both tiers; part two 1.08 to 1.05
+(film), 1.07 to 1.05 (rough). The eye, on regions the paint
+gives, in levels, all four cells HELD by my rule (far skin
+seen painted 0.08 to 0.26 in 100): M's cheek patch stands 30
+levels of lightness above the twin's (about 127 there) with
+the rise inside about 6 px, 9 to 12 levels in one px; the
+jaw's is 8.5 to 10 levels of red, 1 to 2.4 of lightness; chalk
+0.8 to 1.3 in 100 of the cheek's mark, NOT BURNT, red's top
+hundredth at the ceiling. Open: what the eye sees (the lead's
+and Brandon's); the under box on a laugh (no mark); the
+cheek's place to 1 px; whether lit stills may stand for 'the
+paint's own marks'; rough's fill unread. It changes no file of
+record; no start; nothing painted toward a setting. No bar
+MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
