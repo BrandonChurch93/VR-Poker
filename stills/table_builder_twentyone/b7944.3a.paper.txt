@@ -1,0 +1,63 @@
+B7944 3, FIRST HALF: ENTRY 63'S SPLIT ON SEED 1987
+FOR OLD AND N. The table's second builder. Written
+4:21:16 PM MT, Monday December 14. No start; no
+removal; nothing typed in any file of record. Sums
+on two prints in hand, cast by my probes and NOT
+CAST by the first table. One seed (1987). My probe
+gives a piece no further row after 8 still counts.
+Headset: UNKNOWN. N, C, OLD and A stay scratch;
+nothing is offered. Looks, tool and forecasts were
+pushed first (b7944.3a.reads.txt, 78 lines; the
+tool whole as b7944a.py.txt in 92385b21).
+
+THE PRINTS (in /home/user/prints/; MEASURED by wc -l
+and the awk of the reads file, l2)
+ OLD cea4e0a2 b7611.potcast.cea4e0a2.s1987.ticks.txt
+     27,517 lines; "path" 23,374; "rest" 4,120
+ N 5a950737   b7622.potcast.5a950737.s1987.ticks.txt
+     27,580 lines; "path" 23,374; "rest" 4,183
+ (the top's, entry 65: 27,588 lines; "path" 23,374;
+ "rest" 4,191.) Each has 22 heads besides its first.
+
+MEASURED (python3 /tmp/b7944a.py, one run, exit 0;
+raw in /home/user/prints/b7944a.raw.txt, not
+pushed). The 16 pots drawn leaving on one tick on
+the top; entry 60's rule of a pair and of BEFORE,
+AFTER and UNDER WAY, unchanged.
+ PAIR-TICKS WITH A PIECE UNDER WAY
+          all     both    one of  both    both
+                  "path"  each    "rest"  "path"
+                                          in 100
+  TOP  61,159   61,001     158       0     99.7
+  OLD   2,447    2,161     286       0     88.3
+  N     2,522    2,236     286       0     88.7
+  (TOP's line is entry 65's. The last column:
+  python3 -c "print(' '.join('%.1f'%(100*a/b) for
+  a,b in ((2161,2447),(2236,2522),(61001,61159))))".)
+ BOTH BEFORE: 1,418 on OLD and on N, all both
+ "path" (TOP 171, all both "path").
+ BOTH AFTER: 423 on OLD and on N: 349 both "rest",
+ 58 one of each, 16 both "path" (TOP 396: 349, 35,
+ 12).
+ PIECE-TICKS by the piece's own state and word
+            BEFORE   UNDER WAY       AFTER
+            "path"   "path" "rest"   "path" "rest"
+  TOP          842   13,577      0    1,689 10,164
+  OLD        8,382    4,571      0    3,155 10,164
+  N          8,382    4,595      0    3,131 10,164
+  Rows with a field 7 that is neither word: 0 on
+  each.
+
+FORECASTS
+ FELL: b3 on both (88.3 and 88.7 in 100, not over
+ nine in ten).
+ STOOD: a1, a2, a3, b1, b2, b4, b5.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Seed 1987 on A (no such print in hand that I
+   know of) or on C.
+ - Whether takeSince is set on any piece.
+ - What is seen from a seat. Nothing is run but the
+   sum.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.

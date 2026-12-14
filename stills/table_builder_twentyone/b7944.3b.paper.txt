@@ -1,0 +1,46 @@
+B7944 3, SECOND HALF: THE THREE "rest" ROWS IN THE
+"air" OF ENTRY 68. The table's second builder.
+Written 4:21:16 PM MT, Monday December 14. No start;
+no removal; nothing typed in any file of record. A
+look at four prints in hand, cast by my probes and
+NOT CAST by the first table. One seed (2). My probe
+gives a piece no further row after 8 still counts.
+Headset: UNKNOWN. The look was pushed whole with
+its forecasts first (b7944.3b.reads.txt, 32 lines,
+fd2ccd7b).
+
+MEASURED (the awk of the reads file, whole there:
+rows whose field 7 is "rest" and field 11 "air",
+with the head of their pot), THE SAME THREE ROWS ON
+ALL FOUR PRINTS (top 07307998, A 1679c4e3, OLD
+cea4e0a2, N 5a950737):
+ pot: "PUSH seed 2 Vince's pot at 52447 [hand]"
+  tick 52,503  stack.Sal.9   nth 6  step 2.008 mm
+  tick 52,504  stack.Sal.13  nth 8  step 2.008 mm
+  tick 52,505  stack.Sal.13  nth 8  step 4.625 mm
+ On each: my field "alone" is "-" and heldBy "-".
+ The pot at 52,447 is one of the six whose pieces
+ the top draws leaving on one tick.
+
+BY FILE, FROM ENTRY 63 (my probe's line 410): "rest"
+is written when the thing's data.path is not set.
+So on those three ticks the thing has no way, is
+in no hand, its where is "air", and it moved 2.008
+or 4.625 mm in the tick. By what rule it moved is
+NOT TOLD here.
+
+FORECASTS
+ FELL: c2 in its second half (the pot is one of the
+ six).
+ STOOD: c1, c3.
+
+WHAT THIS PAPER DOES NOT TELL
+ - The rows of those two pieces before and after
+   the three ticks; where they come to rest.
+ - Why a piece of that pot has no way while in the
+   air; whether a hand let it go (no file of the
+   hands' is opened).
+ - The same look on seed 1987.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.

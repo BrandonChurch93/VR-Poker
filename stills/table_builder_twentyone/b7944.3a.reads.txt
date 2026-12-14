@@ -72,3 +72,7 @@ FALLEN, written before anything further:
 ONE DIVISION, NAMED FIRST
  d1 python3 -c "print(' '.join('%.1f'%(100*a/b) for
     a,b in ((2161,2447),(2236,2522),(61001,61159))))"
+
+d1 MADE 4:20:46 PM MT; written 4:21:16 PM MT: 88.3 (OLD),
+88.7 (N), 99.7 (the top, entry 65's numbers).
+NO LOOK MORE IS NAMED. The paper follows.
