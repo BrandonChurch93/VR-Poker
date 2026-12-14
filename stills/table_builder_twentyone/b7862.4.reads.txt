@@ -27,3 +27,42 @@ my own push helper)
  d2 the row is written in one place alone (line 398).
  d3 my helper checks the 80 columns on names ending
     .txt alone, and adds .txt to names ending .py.
+
+ROUND 1 MADE 1:56:23 PM MT. Written 1:56:56 PM MT.
+FALLEN, written before anything further:
+ d3 FELL in part: my helper checks the 80 columns on
+    names holding "reads" or "paper" (its line 9), not
+    on names ending .txt. Stood: .py gets .txt (line
+    14); other names go as they are.
+ STOOD: d1 (line 380, "if (piece.done) continue;",
+ before the places are read); d2 in the lines read (the
+ row is written on line 398; the rest of the file not
+ searched for it).
+ Also read: the tenth probe is 479 lines; line 406
+ finishes a pot when no piece of it is going; line 271
+ keeps a finished pot from opening again; line 409
+ says how many are "still open at the night's end".
+WHAT THAT LAST LINE MEANS FOR THE CHANGE: if a pot is
+finished only by the cap of 3,000 ticks, a pot pushed
+in the night's last 3,000 ticks is still open at its
+end. On seed 2 the last pot is at 69,812 and the night
+is 71,492 ticks (2a1aed4b part 5). Whether an open pot's
+rows are printed at all: not read yet.
+
+ROUND 2, NAMED BEFORE IT IS MADE (my own kept probe and
+one paper of mine)
+ b4 sed -n '114,116p;160,176p;258,282p;407,440p' /home/
+    user/probes/zz_potcast.print10.test.ts, cut -c1-330
+ b5 grep -n -i -E 'exit|by the wall|MB' /home/user/
+    prints/b7715.paper.txt, cut to name and line number
+    and 120 columns, head -16 (what that start cost)
+ FORECAST
+ d4 the rows of a pot still open at the night's end are
+    NOT printed by the tenth probe (only readPushes
+    are), so the change must also hand the open pots to
+    the print at the night's end.
+ d5 the drawn places (now) are read on every tick, not
+    only while a pot is open, so keeping pots open
+    costs little by the tick.
+ d6 b7715's paper gives its one start's seconds by the
+    wall, between 150 and 400 s.
