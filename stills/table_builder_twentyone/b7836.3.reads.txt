@@ -76,3 +76,4 @@ ROUND 2 MADE 12:50:22 PM MT, as named. No forecast was set
 ROUND 3, named before it is made (my own print alone):
  grep -n of b7836a.raw.txt for the lines whose first
  importer is the test itself (cut at 130 columns).
+ROUND 3 MADE 12:51:06 PM MT, as named: 15 lines.

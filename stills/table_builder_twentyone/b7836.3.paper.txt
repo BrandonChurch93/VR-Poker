@@ -1,0 +1,107 @@
+B7836 (3): THE FILES tests/men.headdrawn.test.ts LOADS, AND
+WHETHER EACH DIFFERS BETWEEN 1679c4e3 AND THE JOINED TOP
+07307998. SOME DIFFER: TWO. LISTED; I STOP THERE.
+By git alone; no start; no fetch; nothing typed in the
+game's files. The table's second builder, written
+12:50:50 PM MT, Monday December 14. NOT CAST by the first
+table. Nothing called MET or NOT MET.
+
+MY MISSES (3)
+ 1. I followed the imports by a tool of mine and not by
+    hand; said in a pushed line before it (08507ead).
+ 2. The tool printed, under "packages and aliases", three
+    strings that are no names (two or three words each, out
+    of three files not mine), against "names and line
+    numbers alone". They stand in the raw print; I name
+    them nowhere else.
+ 3. Forecasts h1 and h3 FELL (below); written and pushed
+    (df15a176) before round 2.
+
+GUARD: nothing in B7836 differs from my papers.
+
+MEASURED, round 1: in /home/user/prints, timeout 600
+ python3 /tmp/b7836a.py > b7836a.raw.txt, EXIT 0, 18 s, 362
+ lines. Round 2, in the clone: git diff --stat 1679c4e3
+ 07307998; git merge-base --is-ancestor each way; git
+ rev-list --count each way; git log of the one commit.
+
+1. WHAT THE TEST LOADS, on 1679c4e3
+ Files of the tree reached by its imports and theirs: 299,
+ the test with them (all named in b7836a.raw.txt, each
+ with its first importer and line). Its imports reach the
+ whole game: worldtake, the world, the systems, and by them
+ every scene.
+ The test's own imports, by line (47 to 65):
+  47 node:child_process       48 node:fs
+  49 three                    50 vitest
+  51 src/capture/worldtake.ts
+  52 src/core/config.ts
+  53 src/core/world.ts
+  54 src/scenes/donnie/built/headdrawn.ts
+  55 src/scenes/donnie/built/head.json
+  56 src/scenes/men/headsum.ts
+  57 src/scenes/men/headtable.tool.ts
+  58 src/scenes/men/latestep.ts
+  59 src/scenes/men/reach.ts
+  60 src/scenes/sal/built/testing.ts
+  61 src/scenes/vince/built/headdrawn.ts
+  62 src/scenes/vince/built/head.json
+  63 src/scenes/table/handsteps.ts
+  64 src/sound/testing/listread.ts
+  65 tests/men.reach.helpers.ts
+ Packages named: node:child_process, node:fs, node:path,
+ node:url, three (and two files of its examples), vitest.
+ Paths in strings that are files of the tree: 26, the 12
+ files public/assets/men/*.glb among them.
+ Lines of the test that read files or run tools: 47, 48,
+ 87, 449 (line numbers alone; not read).
+ Relative imports that resolve to no file of the tree: 3
+ (src/sound/testing/listread.ts:12,
+ src/hands/sources/mouse.ts:14, src/copy.ts:4); what they
+ name: UNKNOWN (not read).
+
+2. WHAT DIFFERS BETWEEN THE TWO TREES, names only
+ git diff --stat 1679c4e3 07307998: 2 files changed, 4
+ insertions, 16 deletions:
+  src/scenes/table/handsteps.ts  16 lines
+  src/scenes/table/money.ts       4 lines
+ 07307998 is an ancestor of 1679c4e3 (exit 0); 1679c4e3 is
+ one commit over it (rev-list --count 1; the other way 0):
+ "Table: SCRATCH, the first table pot mend on 07307998
+ (B7346)".
+ Config: package.json, package-lock.json, vite.config.ts,
+ tsconfig.json the same; vitest.config.ts is not in the
+ tree. Under public/assets/men 0 differ; under tests 0.
+
+3. THE ANSWER
+ SOME DIFFER. Of the 299 files the test's imports reach, 2
+ differ between 1679c4e3 and the joined top 07307998:
+  src/scenes/table/handsteps.ts, imported by the test
+   itself on its line 63;
+  src/scenes/table/money.ts, first reached from
+   src/scenes/table/index.ts line 21.
+ So the result of B7830 2 (EXIT 0, 11 passed, 3 expected
+ fail, 0 red, on 1679c4e3) does NOT hold for the joined top
+ by file. The game as joined stays UNKNOWN for this file.
+ Whether either difference bears on any row of the test:
+ not read; UNKNOWN. I stop there, as ruled. No start.
+ Both files are the first table's builder's (B7575 3); the
+ commit is a scratch of mine laid on his mend; I send him
+ nothing.
+
+THE FORECAST, LINE BY LINE (08507ead)
+ h1 15 to 80 files reached: FELL (299).
+ h2 2 to 40 files differ, all under src/scenes/table, tests
+    or my paths: STOOD (2, both under src/scenes/table).
+ h3 of the files reached, 0 differ: FELL (2).
+ h4 of the paths in strings 0 differ; under
+    public/assets/men 0: STOOD.
+ h5 the config the same: STOOD.
+ h6 EXIT 0 inside 120 s: STOOD (18 s).
+
+STANDING: nothing typed, chosen, named, offered or laid. No
+ file of record changed. No test run by this paper.
+
+STATE at 12:50:50 PM MT: available column 7180 MB; / 7665 MB;
+ the pgrep line 0; the tree 7a5b884d on
+ twentyone/local-fan-fourth, changes 0, zz 0.
