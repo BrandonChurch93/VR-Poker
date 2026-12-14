@@ -1,0 +1,91 @@
+B7841 (5), MY OWN LIST, ENTRIES 5 AND 6: WHICH STEP IS
+THE ONE MORE AT n 3, AND THE STEP ONTO THE END TICK
+UNDER THE SPREAD. The table's second builder. Written
+1:48:15 PM MT, Monday December 14. On paper, by sum on my
+own two kept prints (OLD cea4e0a2 of B7640, N 5a950737
+of B7599), seed 2, one night. No start; nothing typed
+in the game's files; rule R and its spread are laid in
+memory alone and typed nowhere. Reads, tool and
+forecasts named in pushed lines first (b7841.5.5.reads.
+txt beside this: 05562922, 09d4b3f6, b0f0dc70,
+939f8c0f). Tool b7841n.py.txt, raw b7841n.raw.txt (32
+lines): python3 /tmp/b7841n.py, exit 0. Every number
+NOT CAST by the first table. Headset: UNKNOWN. FOUND,
+NOT MENDED, on MY SCRATCH TREE N. Nothing chosen,
+offered or laid.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts (both prints
+close by the first rule: world on no way and the drawn
+step under 1e-9, 8 counts).
+
+WHAT THE TWO WERE (my paper of B7830 (4) the seventh,
+b7830.3iv7.paper.txt, 2 a and 2 b): with rule R's
+difference D on a piece's end tick spread over the
+way's last n ticks, "at n 3 and n 5 one step over 6 mm
+more than as printed; which: UNKNOWN", and "The step
+onto the end tick alone under the spread: not printed
+by this tool; UNKNOWN".
+
+1. WHICH STEP (entry 5)
+   Steps over 6 mm in height on ways with their end
+   tick: N as printed 563; R alone (n 0) 570; n 3 564;
+   n 5 564; n 8 566 (as iv7 has them).
+   n 3 against N as printed: ONE step in n 3 alone, none
+   in N as printed alone. It is stack.Vince.5 of the pot
+   at 22,653, onto its END tick 22,705: 8.81 mm down
+   (5.81 mm as printed on N, by iv7's line N). At n 5
+   the one more is the same step: 7.81 mm down.
+   n 3 against R alone: 6 steps in R alone and none in
+   n 3 alone: stack.Donnie.5 of 22,653 (tick 22,707,
+   11.72 down), stack.Donnie.17 of 48,545 (48,579, 6.33
+   up), stack.Donnie.0 (52,478, 12.29 up), stack.Donnie.
+   18 (52,472, 6.17 up), stack.Vince.5 (52,465, 6.21 up)
+   and stack.You.13 (52,475, 12.24 up) of 52,447: each
+   on its end tick.
+   Which steps are the 3 more at n 8: not printed by the
+   tool; UNKNOWN.
+
+2. THE STEP ONTO THE END TICK (entry 6), the 11 pieces
+   R changes, signed mm (down is less)
+   piece, pot, end tick       D     n 0    n 3   n 5   n 8
+   Donnie.5  22,653 22,707  -12  -11.72  -2.72 -1.72 -1.05
+   Vince.5   22,653 22,705  -12  -17.81  -8.81 -7.81 -7.14
+   Donnie.17 48,545 48,579    6    6.33   1.83  1.33  1.00
+   Donnie.8  48,545 48,571   -6   -5.84  -1.34 -0.84 -0.51
+   Vince.14  48,545 48,575   -6   -5.83  -1.33 -0.83 -0.50
+   Donnie.0  52,447 52,478   12   12.29   3.29  2.29  1.62
+   Donnie.18 52,447 52,472    6    6.17   1.67  1.17  0.84
+   Vince.5   52,447 52,465    6    6.21   1.71  1.21  0.88
+   You.13    52,447 52,475   12   12.24   3.24  2.24  1.57
+   Donnie.18 62,095 62,135   -6   -5.71  -1.21 -0.71 -0.38
+   You.2     62,095 62,115   -6   -5.91  -1.41 -0.91 -0.58
+   Over 6 mm onto the end tick: 7 of 11 under R alone;
+   1 of 11 at n 3, n 5 and n 8, the same piece each
+   time: stack.Vince.5 of 22,653 (8.81, 7.81, 7.14 mm).
+   The largest: 17.81, 8.81, 7.81, 7.14 mm.
+   By hand from the row: that piece's step onto its end
+   tick as printed is 5.81 mm down and R adds 12 mm down
+   to it, of which the spread leaves a share on the end
+   tick (12/4, 12/6, 12/9); 5.81 + 3 = 8.81.
+
+3. WHAT IT SAYS AND DOES NOT
+   The spread takes six of R's seven steps over 6 mm
+   onto an end tick under 6 mm; the seventh stays over
+   at every n summed, because that piece's own step onto
+   its end tick is 5.81 mm before R adds to it. With
+   iv7's line (the largest step WITHIN the spread on the
+   11 is 9.45, 10.45, 11.12 mm at n 3, 5, 8, on the same
+   piece, tick 22,702) the two largest are on one piece
+   of one pot. Not chosen; a sum.
+
+FORECASTS
+ FELL: l1 (which paper), l2 in part, l3 for iv7, l4 in
+ part, l5 in one clause (the tool holds two prints), p2,
+ p3 in its first clause.
+ STOOD: p1; p3's second clause.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. Rule R on the joined top (R takes
+ its height from OLD's print and is laid on N's; neither
+ is the top). The 3 more at n 8. What any of it looks
+ like drawn. Any bar.

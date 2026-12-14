@@ -97,3 +97,14 @@ run.
  p3 the step onto the end tick at n 3 is under 6 mm on
     each of the 11, the largest between 4 and 5 mm; and
     smaller at n 5 and at n 8 than at n 3.
+
+THE TOOL RUN 1:47:43 PM MT: exit 0, 32 lines (raw
+ b7841n.raw.txt beside this). Written 1:48:15 PM MT.
+FALLEN, written before anything further:
+ p2 FELL: n 3 against N as printed IS one step added
+    alone (1 in n 3 alone, 0 in N as printed alone).
+ p3 FELL in its first clause: at n 3 one of the 11 has
+    a step onto its end tick over 6 mm (8.81 mm), so
+    the largest is not between 4 and 5 mm. Its second
+    clause stood (7.81 at n 5, 7.14 at n 8).
+ STOOD: p1 (563, 570, 564, 564, 566; 11 pieces).
