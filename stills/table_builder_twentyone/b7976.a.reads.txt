@@ -47,3 +47,26 @@ ts, draw.ts, ahead.ts, onmove.ts)
     pot's pieces: the piece is DRAWN going with the
     hand's steps while its thing is laid at once.
  d4 handsteps.ts is over 200 lines.
+
+c3, c4 AND r1 MADE 4:49:57 PM MT; written 4:50:19 PM MT.
+ None fell. d3 STOOD IN PART: handsteps.ts 1 to 18
+ on cea4e0a2: "the world says, as before, on which
+ tick a stack or a card begins its way and where it
+ lands. What changes is where the thing is DRAWN on
+ the ticks between"; the reader placeOnMove "says
+ where the thing is on a tick: it STANDS where it
+ lay until the touch, RIDES at the hold until the
+ let go, then GOES to its landing place with no
+ step over 60 mm in a tick" (12 to 13). It does not
+ say the thing is laid at once. d4 STOOD (494
+ lines; draw.ts 2,169; ahead.ts 77; onmove.ts 224).
+ONE SEARCH AND ONE READ, NAMED BEFORE THEY ARE MADE
+ c5 git grep -n -E 'placeOnMove|handStepsOf' cea4e0a2
+    -- src/scenes/table ':!*KEY*' | cut -d: -f2,3 |
+    tr '\n' ' '
+ r2 handsteps.ts lines 66 to 125 on cea4e0a2 (each
+    cut at 230)
+ FORECAST
+ d5 placeOnMove is defined in handsteps.ts past
+    line 350 and asked from draw.ts.
+ d6 STEPS holds a most step of 0.06 m for the go.
