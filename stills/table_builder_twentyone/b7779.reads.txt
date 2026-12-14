@@ -126,3 +126,31 @@ ROUND 5, named at 9:30:40 AM MT, before any of it is made
      hand: h = 88.7 mm, give or take 1.0 mm; the largest steps are
      the first and the last. 48.708 mm is MEASURED Dec 12 (B6877).
  Nothing else is read in this round.
+
+ROUND 5 as made so far, written at 9:32:39 AM MT
+ 5e made: EXIT 0. The forecast STOOD: 88.6 mm (said 88.7, give or
+  take 1.0); the largest steps are the first and the last, 59.980
+  mm. A MISS: I wrote the tool as 17 lines; wc -l says 16.
+ 5a made: b7757.paper.txt l.11 to 19, l.71 to 77, l.97 to 115. 5b,
+  5c and 5d made as named.
+
+ROUND 6, named at 9:32:39 AM MT, before it is made: SUMS, no start
+ python3 /tmp/b7779fan2.py (parsed; pushed with this line as
+ b7779fan2.py.txt). RULES AND FORECASTS, by sums of my hand:
+  a. the bow of 5e on even steps of 57.6 mm (STATED by the comment
+     at table.fansteps.test.ts l.121): 42.5 mm, give or take 1.0.
+  b. an axis this far from a card's middle adds 11.292 mm a tick
+     at 26 degrees: 24.9 mm, give or take 0.1.
+  c. five cards one after another inside the same ticks, each way
+     1 + 4 d as fast, the bar 60 mm on 48.708: d = 0.0580 of the
+     way, give or take 0.0005; 25.4 mm of lead, give or take 0.3.
+  d. a swing of 108.7 degrees (STATED, cards.ts comment) at 26 a
+     tick: 5 steps of 21.74 degrees, begun at share 0.444; a card
+     is "standing" for the test over 25.84 degrees from lying.
+  e. card.39's distance from his left hold along its straight way,
+     fitted to the three printed of Dec 12 (93.9, 125.8, 166.1 mm
+     at shares 0.889, 0.778, 0.667): at the hand 81.0 mm, give or
+     take 1.0; the check at 0.667 gives 166.1, give or take 0.2;
+     the first share from the hand over 250 mm is 0.444 (255.6 mm,
+     give or take 2.0); at share 0.222, 349 mm, give or take 2.
+ Nothing else is read in this round.

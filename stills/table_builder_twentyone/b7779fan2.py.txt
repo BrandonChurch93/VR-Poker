@@ -1,0 +1,29 @@
+# B7779 5: sums, no start. Every number in comes from my prints of Dec 12
+# (B6877: card.39 steps 48.708 mm a tick on 9 steps; 93.9, 125.8, 166.1 mm
+# from his left hold at shares 0.889, 0.778, 0.667, his hold standing) or
+# from a line of the joined top (26 degrees a tick; the bars 60 and 250 mm;
+# 57.6 mm and 108.7 degrees are STATED by comments of the files).
+import math
+N, BAR = 9, 60.0
+def steps(step, h):
+    L = step * N
+    pts = [(L * i / N, 4 * h * (i / N) * (1 - i / N)) for i in range(N + 1)]
+    return [math.dist(pts[i], pts[i + 1]) for i in range(N)]
+def bow(step):
+    h = 0.0
+    while max(steps(step, h + 0.1)) <= BAR: h += 0.1
+    return h
+print('a. largest bow at right angles with no step over 60 mm, even steps of 57.6 mm: %.1f mm' % bow(57.6))
+r = math.radians(26)
+print('b. 26 degrees is %.4f rad; an axis this far from a card\'s middle adds 11.292 mm a tick: %.1f mm' % (r, 11.292 / r))
+d = (BAR / 48.708 - 1) / 4
+print('c. five cards one after another inside the same ticks: each way is 1 + 4 d as fast; d at the most %.4f of the way, %.1f mm of lead on 438.372 mm' % (d, d * 438.372))
+k = math.ceil(108.7 / 26)
+print('d. swing of 108.7 degrees at 26 a tick: %d steps of %.2f degrees; it begins at share %.3f; the test calls a card standing over %.2f degrees from lying' % (k, 108.7 / k, 1 - k / N, math.degrees(math.acos(0.9))))
+u = [48.708 * i for i in range(N + 1)]
+c = ((125.8 ** 2 - 93.9 ** 2) - (u[2] ** 2 - u[1] ** 2)) / (2 * (u[2] - u[1]))
+d0 = math.sqrt(93.9 ** 2 - u[1] ** 2 - 2 * u[1] * c)
+far = lambda i: math.sqrt(d0 * d0 + 2 * u[i] * c + u[i] ** 2)
+print('e. card.39 from his left hold along its straight way: at the hand %.1f mm; check at share 0.667: %.1f mm (printed then: 166.1)' % (d0, far(3)))
+print('   by share: ' + ', '.join('%.3f %.1f' % (1 - i / N, far(i)) for i in range(N + 1)))
+print('   first share from the hand over 250 mm: %.3f' % next(1 - i / N for i in range(N + 1) if far(i) > 250))
