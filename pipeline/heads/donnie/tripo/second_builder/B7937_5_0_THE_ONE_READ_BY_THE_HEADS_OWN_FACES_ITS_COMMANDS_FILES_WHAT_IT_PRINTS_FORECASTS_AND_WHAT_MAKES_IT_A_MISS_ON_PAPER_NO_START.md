@@ -211,4 +211,28 @@ NOT TRIALLED: the write of the head's file itself (its lines
 are b7809.make.py's own, which wrote M's heads at 11:20 AM);
 b7937_start.sh (bash -n alone); b7937.read.py is not written.
 
+## [4:10 PM MT: the read's tool, and a TRIAL of it by file, forecast first]
+
+b7937.read.py is pushed with this bracket, before any start
+and before its trial. It keeps b7920.e0.py's lines down to its
+maps (they lay MY boxes for B2) and reads as (b) and (c) say.
+One thing (b) did not say: B3 prints, beside the figures by
+faces, parts one and two on my own laid boxes.
+A TRIAL, by file, NOT A READING (TRIAL=1): no still of Z is
+read; a made-up Z stands in: the twin's px before tone with my
+own laid boxes (cheek as carried; jaw by (e0); for the under,
+the jaw's moved 20 px down) times 0.5 in their channels. It
+proves the tool runs; its json says it is no reading:
+/dev/shm/s1/b7937_read.trial.json (scratch).
+F398. The trial: cheek and jaw each cover my laid box 0.95 or
+      more with middles under 1 px apart; the ratio inside
+      0.5000; B0 0; drawn M's part one 1.0687 and part two
+      1.0867 to 0.003 (the (e0) figures as carried, mailed
+      3:30 PM); every box "clean" by the rules.
+The read's command after a start, should one be granted:
+/dev/shm/s1/b7937_read.sh (b7920_e0.sh's own arguments, the
+tool b7937.read.py, the json b7937_read.reads.json, and
+Z=/dev/shm/s1/b7937/ZRL.ZRL.rough.night.later.s3.t3671.png
+BOXES=cheek:g,jaw:b,under:r CELL=roughLaugh).
+
 No bar MET. Nothing named, offered or laid.
