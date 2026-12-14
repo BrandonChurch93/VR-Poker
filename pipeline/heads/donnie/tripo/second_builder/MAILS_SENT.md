@@ -2733,3 +2733,17 @@ cheek red by 1.35 (the paint's ceiling), green-and-blue by 1.09; room
 0.0001: a knife edge, the sum cannot say it holds. One owner alone: none
 (least miss: paint 0.027, light 0.023). NOT TYPED, NOT PAINTED. No bar MET.
 By pgrep nothing runs. The next FOUND, NOT MENDED follows.
+
+## Mail on B7803 5, words committed before sending, 10:52 AM MT Dec 14
+(137 words by wc -w)
+
+B7803 5, next FOUND, NOT MENDED, 10:52 AM MT, root 1988 MB free. MISSES
+first: three searches of mine moved the cheek's paint only, one side of a
+ratio; two forecasts fell; a box's px scaled is not a patch painted. Paper
+7a0513e5c, item 768c333e7. By sum, the light as it stands, cheek AND jaw
+paint free: 428 of 134,640 settings hold both parts on all four, one for
+both tiers; 34 with room 0.010 or more. Least: cheek red by 1.15,
+green-and-blue by 1.25, jaw by 0.75 (room 0.0007). Cheek alone 0; jaw alone
+0. With the jaw under a tenth darker nothing holds. So the working measure
+can be held by darkening the clean box and does not see it. NOT PAINTED,
+nothing proposed. No bar MET. By pgrep nothing runs. I stop until ruled.
