@@ -1,0 +1,33 @@
+DISK: 1,840 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7802 3 (xvii), the next paper: the two NOT READ of my mail of 10:45 AM (the drawn stack's own bounds; whether the layout's words say one pile lies on the other in the top view).
+FOUND: the drawn stack is the model's mesh, 6.35 mm high where the kind's box is 6 mm: by bounds each drawn stack's top is 0.35 mm in the one over it. The layout's words give pixels and no word of one pile on the other.
+PAPER: agent/blender-table-trial-payhold0743 a71e4c580dac6b4e7f6f9d9bdc5a415ee898dfa5, entries 45.296 to 45.305.
+GUARD: none.
+
+BY FILE on 8f1ae744. No start, no line typed. Forecast first (45.296); each read named in a pushed line first.
+- parts/PARTS.json l.999 (read, not edited): "table.thing.banded-stack", state "stand-in", files []. src/core/parts.ts l.11 to l.27: standIn is a mark on a shape, not a model.
+- draw.ts l.444 and l.1052 to l.1067: the kind "stack" takes the mesh named "table.thing.banded-stack" of public/models/table/table_props.film.glb or .rough.glb; l.1279 to l.1286: that mesh if loaded, else a box of the kind's size.
+- the model's own numbers (the JSON part of each .glb, opened for reading alone): film -67.50, -3.00, -31.53 to 67.47, 3.35, 31.75 mm: 134.97 by 6.35 by 63.28. Rough -67.50, -3.00, -31.75 to 67.07, 3.35, 31.75: 134.57 by 6.35 by 63.50.
+- a second road: pipeline/blender/table/table_props.film.stats.json and .rough.stats.json l.38 to l.57: the same in all 12 numbers.
+- the kind's box (kinds.ts l.39): 134 by 6 by 63 mm, -3 to +3 in height. The drawn stack is over it by 0.97, 0.35, 0.28 mm (film) and 0.57, 0.35, 0.50 mm (rough); the 0.35 is all on top.
+- layout.ts l.208, l.269, l.288, l.302: "two banded stacks, middles at pixels ... the second turned 14 (or 15) degrees"; no word of one pile on the other. By the words' own pixels the middles are 43.0 to 43.6 pixels apart, 77 to 78.5 mm at 1.8 mm a pixel.
+BY SUM, WEAK, by bounds alone:
+- my sums lay a pile at 6 mm a stack; so 7 pairs in a pile of 8 and 6 in a pile of 7 have the lower drawn top 0.35 mm in the upper: 13 a seat, 52 at four seats as first laid.
+- side by side, the depths of my mail of 10:45 AM grow by under 1 mm.
+NOT READ: whether another line of draw.ts scales the mesh to the box; the mesh's outline within its bounds; the top view itself (NOT OPENED).
+FORECASTS: both STOOD (the words; within 2 mm, 0.97 at the most).
+SLIPS: 12 lines named for the record ended before its "max" (named again, then read); one list of names was cut at 12 and hid names (a narrower read named, then made).
+Files opened outside the table's folder: src/core/parts.ts, parts/PARTS.json l.999, the two .glb (JSON part), the two stats.json. None of the men, of src/hands, of src/shop or of a head; nothing inside references/approved.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:49 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat a71e4c58, 10:49:50 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: a71e4c58, kit/notes/NOTMET.table.md, 131 lines; nothing taken off; one Added, 45.305.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: whether draw.ts scales the mesh; then the next line of NOT MET a paper can move, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:50:14 AM MT, Dec 14.

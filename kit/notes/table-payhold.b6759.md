@@ -8901,3 +8901,8 @@ FORECAST of 45.296: "the words give each spot as a pixel of T and nothing of one
 SLIPS: the 12 lines named for the record ended before "max" (named again, 45.304); 45.299's grep -l was cut at 12 and hid names (a narrower grep named, 45.299).
 Files opened outside the table's folder: src/core/parts.ts (grep lines), parts/PARTS.json l.999 (read, not edited), public/models/table/table_props.film.glb and .rough.glb (the JSON part), the two stats.json. None of the men, of src/hands, of src/shop or of a head; nothing inside references/approved.
 Nothing named, offered or laid. No bar MET.
+
+## 45.306 (10:50:39 AM MT, Dec 14) the mail of 10:50:14 AM as sent (kit/notes/b7798/mail.1050.txt, 3,637 characters by wc -m with the mark, the clock one more); the next paper: does a line scale the stack's mesh, and is a pile's step the box's 6 mm by file
+READS NAMED NOW: draw.ts by grep -n "\.scale|setScalar|makeScale|compose\(|scaleOf|SCALE" (the lines found, cut to 200 characters and to 30 lines) and 12 lines about each that touches a thing of the kind's instance; things.ts l.1178 to l.1192 (layAt) and by grep -n "size\[1\]" in things.ts and money.ts (the lines found, cut to 180 characters and to 16 lines).
+FORECAST, pushed before the reads: no line of draw.ts scales the stack's mesh (an instance's matrix is place and turn, scale 1); a pile's step is the kind's size[1], 6 mm, by things.ts's lines. So the 0.35 mm stands by file.
+Nothing named, offered or laid. No bar MET.
