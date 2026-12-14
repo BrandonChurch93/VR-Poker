@@ -22,3 +22,28 @@ LOOKS, NAMED BEFORE THEY ARE MADE
     leaving on the joined top 07307998 (my strip of
     that was NOT GRANTED): the answer is NONE.
  e5 the branch holds fewer than 40 pictures.
+
+e1, e2 AND e3 MADE 4:51:43 PM MT; written 4:52:05 PM MT.
+ FELL, written before anything further: e5 (the
+ branch holds 124 pictures, not fewer than 40).
+ e4: NOT YET TOLD (40 names of 124 seen).
+ e1 124 names; the first 40 begin b4719 (7), b4760
+    (8), b4795 (4), b4796 (4), b6561.6.strip (2),
+    b6940.2.sheet (2), b6970.4.sheet (2),
+    b6997.2.sheet (1), b7031.1.sheet (2),
+    b7204.3.sheet (8 of them seen).
+ e2 /home/user/prints 2; /home/user/stills 0;
+    /home/user/workspace/stills 0; /tmp 109.
+ e3 20 paper names printed before the cut at 600.
+TWO LOOKS MORE, NAMED BEFORE THEY ARE MADE (names
+alone; no picture is opened)
+ e6 the list of e1, | sed 's/.*\///' | sed -n
+    '41,124p' | cut -d. -f1-3 | sort | uniq -c
+ e7 ls /tmp /home/user/prints | grep -v -i KEY |
+    grep -i -E '\.(png|jpe?g|webp|gif|mp4|webm|mov)$'
+    | cut -d. -f1-3 | sort | uniq -c | head -40
+ FORECAST
+ e8 no name of 41 to 124 holds 07307998 or
+    "potcast".
+ e9 the names past 40 are sheets of b7204 and
+    later, each of one window of ticks.
