@@ -346,3 +346,36 @@ FALLEN, written before any further read or run:
     goes from path to rest on 62,156. The count (3) and
     stack.Vince.4 among them STOOD.
  u2, u4, u5 STOOD.
+
+TENTH OF MY ORDER, named 12:44:41 PM MT: THE WORLD'S HEIGHT BESIDE
+THE DRAWN ON THOSE PIECES, AND HOW FAR APART FLAT THEY LIE
+ THE TOOL: /tmp/b7824v.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7824v.py.txt before it is run. It
+ reads my newest print (N) alone and writes nothing but its
+ own print. For stack.Vince.6, stack.Donnie.18 and
+ stack.Vince.4 of the pot at 62,095 and stack.Donnie.0,
+ stack.Sal.9, stack.Sal.13 and stack.You.14 of the pot at
+ 52,447: from the tick before the end tick to the last
+ tick printed, in runs (14 a piece at most): the WORLD's
+ height (column 4), the drawn height (column 5), column 7.
+ Then the flat distance (drawn) and the two heights of each
+ pair of them on ticks 62,156 and 62,157, and 52,502 and
+ 52,506.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824v.py > b7824v.raw.txt
+ FORECAST
+ v1 on rows at rest the drawn height is the world's on
+    every run but the in-between ticks (842.99; 854.99;
+    850.37), where the world is already at the new height.
+ v2 the world's height of stack.Donnie.18 of 62,095 steps
+    821.00 to 827.00 on tick 62,157 or the tick before; of
+    stack.Sal.9 of 52,447 845.00 to 839.00 on tick 52,503
+    or the tick before.
+ v3 on path rows after the end tick the world's height is
+    the piece's last height (the world has it laid).
+ v4 stack.Vince.6, stack.Donnie.18 and stack.Vince.4 lie
+    within 63 mm of each other flat on tick 62,157; so do
+    stack.Sal.9 and stack.Sal.13 on tick 52,506.
+ v5 stack.Donnie.18 and stack.Vince.6 are both at 821.00 on
+    tick 62,156.
+ v6 EXIT 0 inside 60 s.

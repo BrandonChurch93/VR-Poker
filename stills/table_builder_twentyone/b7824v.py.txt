@@ -1,0 +1,40 @@
+# B7824 3 (iv), tenth of my order: by sum on my newest print alone, no start. For seven pieces of two pots, from the
+# tick before the end tick to the last tick printed, in runs of equal lines: the WORLD's height (column 4), the drawn
+# height (column 5), column 7. Then how far apart flat (drawn) the named pieces of each pot lie on two ticks.
+import math
+from collections import defaultdict
+N='/home/user/prints/b7599.p3.potcast.5a950737.s2.ticks.txt'
+E=0.005
+pots={}; order=[]; cur=None
+for l in open(N):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+    if not c[0].isdigit() or cur is None: continue
+    try: w=tuple(float(v) for v in c[3].split(',')); d=tuple(float(v) for v in c[4].split(','))
+    except ValueError: continue
+    if len(d)!=3 or len(w)!=3: continue
+    cur[c[1]][int(c[0])]=(w,d,c[6] or '-')
+def ld(r):
+    ts=sorted(r); fin=r[ts[-1]][1]
+    return ts,next(t for t in ts if abs(r[t][1][0]-fin[0])<E and abs(r[t][1][2]-fin[2])<E)
+def at(r,t):
+    ts=sorted(r); return r[t] if t in r else (r[ts[-1]] if t>ts[-1] else r[ts[0]])
+for p,ids,ticks in (('62095',('stack.Vince.6','stack.Donnie.18','stack.Vince.4'),(62156,62157)),('52447',('stack.Donnie.0','stack.Sal.9','stack.Sal.13','stack.You.14'),(52502,52506))):
+    name=next(n for n in order if p in n.replace(',',''))
+    for i in ids:
+        r=pots[name][i]; ts,Ld=ld(r); run=None; t0=None; prev=None; lines=0
+        print('%s of %s: end tick %d; last tick printed %d'%(i,p,Ld,ts[-1]))
+        for t in list(range(Ld-1,ts[-1]+1))+[None]:
+            if t is not None and t not in r: continue
+            cur=None if t is None else (round(r[t][0][1],2),round(r[t][1][1],2),r[t][2])
+            if cur!=run:
+                if run is not None and lines<14: print('   ticks %d to %d: world %.2f; drawn %.2f; %s'%(t0,prev,run[0],run[1],run[2])); lines+=1
+                run=cur; t0=t
+            prev=t
+    for t in ticks:
+        out=[]
+        for k,a in enumerate(ids):
+            for b in ids[k+1:]:
+                pa=at(pots[name][a],t)[1]; pb=at(pots[name][b],t)[1]
+                out.append('%s and %s %.2f mm (heights %.2f, %.2f)'%(a.split('stack.')[1],b.split('stack.')[1],math.hypot(pa[0]-pb[0],pa[2]-pb[2]),pa[1],pb[1]))
+        print('   apart flat on tick %d: %s'%(t,'; '.join(out)))
