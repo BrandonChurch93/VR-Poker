@@ -1,0 +1,321 @@
+{
+ "what": "B7876 6, own list: the whole sum with the sheen read (X1 less S3) held out of the paint's factor; film, rest; no fitted number",
+ "the drawn still": "/dev/shm/s1/b7827/MF.MF.film.night.later.s3.t190.png",
+ "PAINT": "/dev/shm/s1/b7809/donnie-head.film.scratch.glb",
+ "GRADE1": "none",
+ "cheek": {
+  "px in the box; read (unburnt in all seven stills)": [
+   356,
+   355
+  ],
+  "THE SHEEN (X1 less S3), the knee undone: lightness, median of the box; over the px's light with the felt at 0, median; mean r, g, b over the px's (felt at 0); share of px where it reads under 0": [
+   0.0,
+   0.0,
+   [
+    0.0026,
+    0.0071,
+    0.0093
+   ],
+   0.0
+  ],
+  "the paint's change under the px (new over old, linear), mean r, g, b": [
+   1.351,
+   1.6513,
+   1.6555
+  ],
+  "the grade's mask: mean before, after; share of px under 0.99 before, after": [
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "the whole factor with the mask, mean r, g, b": [
+   1.351,
+   1.6513,
+   1.6555
+  ],
+  "the gate: mean before, after": [
+   0.8556,
+   0.7872
+  ],
+  "the box over the twin's, in LEVELS: lightness; red over green": {
+   "the plain factor (the paint's change; the grade's change taken whole)": [
+    1.2287,
+    0.8283
+   ],
+   "with the grade's mask": [
+    1.2287,
+    0.8283
+   ],
+   "the mask and the knee": [
+    1.2287,
+    0.8283
+   ],
+   "the mask, the knee and the gate at the floor READ (THE WHOLE SUM)": [
+    1.2193,
+    0.8331
+   ],
+   "THE WHOLE SUM with the sheen held out of the paint's factor": [
+    1.219,
+    0.8334
+   ],
+   "as DRAWN": [
+    1.219,
+    0.8338
+   ]
+  },
+  "THE WHOLE SUM less as DRAWN: lightness; red over green": [
+   0.0003,
+   -0.0007
+  ],
+  "WITH THE SHEEN held out, less as DRAWN: lightness; red over green": [
+   0.0,
+   -0.0004
+  ]
+ },
+ "jaw": {
+  "px in the box; read (unburnt in all seven stills)": [
+   344,
+   344
+  ],
+  "THE SHEEN (X1 less S3), the knee undone: lightness, median of the box; over the px's light with the felt at 0, median; mean r, g, b over the px's (felt at 0); share of px where it reads under 0": [
+   0.0004,
+   0.0011,
+   [
+    0.0053,
+    0.0092,
+    0.0121
+   ],
+   0.0
+  ],
+  "the paint's change under the px (new over old, linear), mean r, g, b": [
+   0.8567,
+   0.9984,
+   1.0093
+  ],
+  "the grade's mask: mean before, after; share of px under 0.99 before, after": [
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "the whole factor with the mask, mean r, g, b": [
+   0.8567,
+   0.9984,
+   1.0093
+  ],
+  "the gate: mean before, after": [
+   0.3874,
+   0.4344
+  ],
+  "the box over the twin's, in LEVELS: lightness; red over green": {
+   "the plain factor (the paint's change; the grade's change taken whole)": [
+    0.982,
+    0.9607
+   ],
+   "with the grade's mask": [
+    0.982,
+    0.9607
+   ],
+   "the mask and the knee": [
+    0.9879,
+    0.9581
+   ],
+   "the mask, the knee and the gate at the floor READ (THE WHOLE SUM)": [
+    0.994,
+    0.9556
+   ],
+   "THE WHOLE SUM with the sheen held out of the paint's factor": [
+    0.9938,
+    0.956
+   ],
+   "as DRAWN": [
+    0.994,
+    0.9563
+   ]
+  },
+  "THE WHOLE SUM less as DRAWN: lightness; red over green": [
+   0.0,
+   -0.0007
+  ],
+  "WITH THE SHEEN held out, less as DRAWN: lightness; red over green": [
+   -0.0002,
+   -0.0003
+  ]
+ },
+ "under": {
+  "px in the box; read (unburnt in all seven stills)": [
+   424,
+   424
+  ],
+  "THE SHEEN (X1 less S3), the knee undone: lightness, median of the box; over the px's light with the felt at 0, median; mean r, g, b over the px's (felt at 0); share of px where it reads under 0": [
+   0.0037,
+   0.0109,
+   [
+    0.0068,
+    0.0122,
+    0.0159
+   ],
+   0.0
+  ],
+  "the paint's change under the px (new over old, linear), mean r, g, b": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "the grade's mask: mean before, after; share of px under 0.99 before, after": [
+   1.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "the whole factor with the mask, mean r, g, b": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "the gate: mean before, after": [
+   0.1461,
+   0.1461
+  ],
+  "the box over the twin's, in LEVELS: lightness; red over green": {
+   "the plain factor (the paint's change; the grade's change taken whole)": [
+    1.0,
+    1.0
+   ],
+   "with the grade's mask": [
+    1.0,
+    1.0
+   ],
+   "the mask and the knee": [
+    1.0,
+    1.0
+   ],
+   "the mask, the knee and the gate at the floor READ (THE WHOLE SUM)": [
+    1.0,
+    1.0
+   ],
+   "THE WHOLE SUM with the sheen held out of the paint's factor": [
+    1.0,
+    1.0
+   ],
+   "as DRAWN": [
+    1.0,
+    1.0
+   ]
+  },
+  "THE WHOLE SUM less as DRAWN: lightness; red over green": [
+   0.0,
+   0.0
+  ],
+  "WITH THE SHEEN held out, less as DRAWN: lightness; red over green": [
+   0.0,
+   0.0
+  ]
+ },
+ "the twin A, nothing changed": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.2761,
+   0.8166,
+   0.9746,
+   1.0373
+  ],
+  "less as DRAWN": [
+   0.1635,
+   -0.1848,
+   0.0058,
+   0.0454
+  ],
+  "the largest miss of the four": 0.1848
+ },
+ "the plain factor (the paint's change; the grade's change taken whole)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1002,
+   1.0217,
+   0.9571,
+   0.9965
+  ],
+  "less as DRAWN": [
+   -0.0124,
+   0.0203,
+   -0.0118,
+   0.0046
+  ],
+  "the largest miss of the four": 0.0203
+ },
+ "with the grade's mask": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1002,
+   1.0217,
+   0.9571,
+   0.9965
+  ],
+  "less as DRAWN": [
+   -0.0124,
+   0.0203,
+   -0.0118,
+   0.0046
+  ],
+  "the largest miss of the four": 0.0203
+ },
+ "the mask and the knee": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1032,
+   1.0156,
+   0.9628,
+   0.9938
+  ],
+  "less as DRAWN": [
+   -0.0094,
+   0.0143,
+   -0.006,
+   0.0019
+  ],
+  "the largest miss of the four": 0.0143
+ },
+ "the mask, the knee and the gate at the floor READ (THE WHOLE SUM)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1124,
+   1.0016,
+   0.9688,
+   0.9913
+  ],
+  "less as DRAWN": [
+   -0.0002,
+   0.0003,
+   -0.0,
+   -0.0007
+  ],
+  "the largest miss of the four": 0.0007
+ },
+ "THE WHOLE SUM with the sheen held out of the paint's factor": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1125,
+   1.0016,
+   0.9686,
+   0.9916
+  ],
+  "less as DRAWN": [
+   -0.0001,
+   0.0003,
+   -0.0002,
+   -0.0003
+  ],
+  "the largest miss of the four": 0.0003
+ },
+ "as DRAWN": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1127,
+   1.0014,
+   0.9688,
+   0.9919
+  ],
+  "less as DRAWN": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.0
+ }
+}
