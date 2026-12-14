@@ -3105,3 +3105,19 @@ not yet checked against the page's; the cheek's gap is neither grade, knee
 nor crown cap (off for Donnie); the felt lamp's shadow gate is left, NOT
 SUMMED. B7842 written 7b9b29e74; its 3 follows. No bar MET. By pgrep
 nothing runs.
+
+## Mail on B7834 2 (c) (my reader carries the jaw box off the painted patch on the laugh stills), words committed before sending, 1:18 PM MT Dec 14
+
+(149 words by wc -w)
+
+B7834 2 (c), a miss changing numbers mailed, 1:17 PM MT, root 1929 MB free.
+MISS, mine and old: my reader carries boxes onto a laughing face by
+matching the picture, never tried against a mark. The jaw's painted patch
+is one: on both laugh stills it lies 10 px across, 7 to 9 up from my
+carried jaw box (22 by 30); 0.41 to 0.43 of that box's px draw red
+unpainted. At rest the reads hold. So the LAUGHS' jaw numbers of my 1:00
+and 1:09 PM mails (red 0.93 to 0.94; 4.9 to 5.1; 1.7 in levels) are my
+reader's, NOT the page's; B7842 1 took two. My laugh cells on carried boxes
+are NOT HELD by me; cheek and under NOT CHECKED. Paper 6dae7f256,
+B7842_3_3. B7842 3: the page's tone is my sums' tone; DOES NOT CLOSE
+(48fc5b9ab). No bar MET. By pgrep nothing runs.
