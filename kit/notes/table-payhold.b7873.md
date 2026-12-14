@@ -367,3 +367,9 @@ READ (named in 45.580): the rg: 1 line: things.ts l.1163 "export const layAt = (
 FORECAST (45.580) beside it: "layAt ... unsets data.path in the same call": NOT SHOWN in the 16 lines read (its body goes on; or the way is taken off by the caller).
 READ, named here: rg -n "delete t\.data\.path|data\.path = " src/scenes/table/cards.ts (at most 6 lines cut to 200). FORECAST: one line in cards.ts near l.360 takes the way off (delete or false) in the block that runs when pathAt says done, the same count as layAt and the "landed" row. Weak.
 No start. Nothing typed under src or tests. Nothing named, offered or laid. No bar MET.
+
+## 45.582 (2:47:32 PM MT, Dec 14) the way is set false in cards.ts at l.69 and l.750 and true at l.134; l.69's block named; no start
+READ (named in 45.581): the rg: 3 lines: cards.ts l.69 "t.data.path = false;", l.134 "t.data.path = true;" (where a way is given), l.750 "t.data.path = false;".
+FORECAST (45.581) beside it: "one line near l.360": FELL: two lines, at l.69 and l.750; none near l.360.
+READ, named here: cards.ts l.56 to l.70 (15 lines cut to 220): the block that ends at l.69. FORECAST: a helper that ends a thing's way: it is called on the count pathAt gives done, lays the thing with layAt and sets the way false in one go. Weak.
+No start. Nothing typed under src or tests. Nothing named, offered or laid. No bar MET.
