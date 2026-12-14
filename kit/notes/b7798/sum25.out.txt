@@ -1,0 +1,9 @@
+to Donnie and Vince        : in the pot 0; both on their way 41 of 91; in a stack of a winner's pile 13
+to Vince and Donnie        : in the pot 0; both on their way 37 of 91; in a stack of a winner's pile 16
+to Donnie and Sal          : in the pot 0; both on their way 38 of 91; in a stack of a winner's pile 13
+to Sal and Donnie          : in the pot 0; both on their way 37 of 91; in a stack of a winner's pile 16
+to Vince and Sal           : in the pot 0; both on their way 40 of 91; in a stack of a winner's pile 15
+to Sal and Vince           : in the pot 0; both on their way 40 of 91; in a stack of a winner's pile 15
+to Donnie and Vince and Sal: in the pot 0; both on their way 35 of 105; in a stack of a winner's pile 15
+bad9bef0 as typed, to Donnie and Vince: in the pot 0; both on their way 42 of 91; in a stack of a winner's pile 14
+LOWEST, to Donnie and Vince: in the pot 0; both on their way 38 of 91; in a stack of a winner's pile 16

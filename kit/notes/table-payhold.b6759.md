@@ -8817,3 +8817,7 @@ Nothing named, offered or laid. No bar MET.
 THE SECOND ROAD: sum21's (sum18's way, sat, the piles laid stack by stack); of sum24 the picks and the rule of shares alone.
 FORECAST, pushed before the sum (8f1ae744's places, the six orders of two men): in a piece that still lies in the pot 0 in all six; both on their way within 1 of 41, 37, 38, 37, 40, 40; in a stack of a winner's other pile within 1 of 13, 16, 13, 16, 15, 15.
 Nothing named, offered or laid. No bar MET.
+
+## 45.293 (10:42:52 AM MT, Dec 14) THE SECOND ROAD for the split pot: kit/notes/b7798/sum25.py, sum25.out.txt. It AGREES with sum24 in all 27 numbers (the six orders of two men, three winners, bad9bef0's and LOWEST's places: in the pot; both on their way; in a stack of a winner's pile). The forecast of 45.292 STOOD in all 18. No line Added: nothing new; NOT MET 129 lines.
+READS NAMED NOW, for choosing the next line: my own kit/notes/NOTMET.table.md by grep "3402|own two piles|piles as the table lays" and its lines 1 to 40 cut to 170 characters; my log l.7950 to l.7958.
+Nothing named, offered or laid. No bar MET.
