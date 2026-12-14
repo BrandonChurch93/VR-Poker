@@ -23,3 +23,8 @@ READS BY FILE, NAMED BEFORE THEY ARE MADE:
  g3 one hunk of it changes WHEN a pot piece's drawn
     way begins (on OLD from the tick its thing
     leaves; on the top from one tick for the pot).
+
+THE READS MADE 3:16:20 PM MT; written 3:16:46 PM MT. No
+ forecast fell: g1, g2, g3 STOOD (three files; the
+ diff of handsteps.ts is 30 lines; its second hunk is
+ the one).

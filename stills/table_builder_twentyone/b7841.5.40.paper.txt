@@ -1,0 +1,61 @@
+MY OWN DEFAULT, ENTRY 40: THE LINE THAT SETS EVERY PIECE
+OF A POT OFF ON ONE TICK ON THE TOP, AND WHAT MY
+SCRATCH TREE OLD HAS IN ITS PLACE. The table's second
+builder. Written 3:16:46 PM MT, Monday December 14. A
+read by file (B7905 1 b); no start; no removal;
+nothing typed in any file of record. The reads and
+the forecasts were pushed first (ab091725: b7841.5.40.
+reads.txt). The file is the first table's builder's;
+I send him nothing; the lead carries. OLD is my
+scratch tree; nothing is offered. Headset: UNKNOWN.
+
+READ, 3:16:20 PM MT:
+ git diff --stat 07307998 cea4e0a2 -- src/scenes/
+ table/ : three files (handsteps.ts 16 lines changed,
+ money.ts 4, onmove.ts 43; 57 in, 6 out).
+ git diff -U2 07307998 cea4e0a2 -- src/scenes/table/
+ handsteps.ts : 30 lines, two hunks.
+
+WHAT THE TWO HUNKS ARE
+ 1. At the top's line 84 to 87: OLD adds a constant,
+    POT_APART_TICKS = 3 ("a pot's pieces start this
+    many ticks apart").
+ 2. At the top's lines 454 to 459, the giver named
+    aloneSteps (the drawn way of a thing that goes
+    alone, with no hand):
+    ON THE TOP (its lines 456 to 457): when the
+     action is known after the move's first tick, the
+     move is given cutAt: known. That is one tick for
+     every piece of the pot: the tick the action was
+     written.
+    ON OLD: for a move of kind "pot" with nth over 0,
+     cutAt is the later of known and move.first + nth
+     x POT_APART_TICKS + 1; else known as before. So
+     each piece is drawn leaving the tick after its
+     own path starts, 3 ticks after the piece before.
+
+HOW THIS GOES WITH THE PRINTS (cd352b9f, e8111989)
+ On the top, in six pots, all the pot's pieces are
+ drawn leaving on one tick (5, 4, 3, 4, 2, 2 after
+ the pot's) while their things leave over 30 to 99
+ ticks; on OLD the drawn leaves on as many ticks as
+ there are pieces. The read gives the line for it:
+ the top's aloneSteps cuts every piece on the one
+ tick "known"; OLD's cuts each on its own. In the
+ pot at 15,661 the things' leaving ticks run 2 to
+ 101 for 34 pieces, which is 3 a piece (python3 -c
+ "print((101-2)/33)" gave 3.0).
+
+WHAT IS NOT READ, AND NOT SAID
+ Whether the six pots are the pots whose pieces go by
+ aloneSteps (my probe marks one pot alone "[alone]";
+ the other five it marks "[hand]"; which giver they
+ go by is not read). The rest of handsteps.ts; money.
+ ts's 4 lines and onmove.ts's 43 beyond what 327d437a
+ read. Whether the top's one tick is meant (the
+ lead's B5402 (3) is named in OLD's comment; I have
+ not read that ruling again). What is seen from a
+ seat. FOUND, NOT MENDED; nothing chosen, offered or
+ laid; no bar called MET.
+
+FORECASTS: none fell (g1, g2, g3 stood).
