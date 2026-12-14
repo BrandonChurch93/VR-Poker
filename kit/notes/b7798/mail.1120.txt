@@ -1,0 +1,25 @@
+DISK: 1,826 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part: NOT MET's line of 45.316 carried on: the drawn feet against the boxes'.
+FOUND: from sum28's kept print: film: 2 of 19 kinds are drawn under their box's foot (card 0.45 mm, bottle_opener 0.20), 1 over it (peanut 0.20), 16 at 0.00.
+PAPER: agent/blender-table-trial-payhold0743 c8ae809c4d05ef96bf50a69d43bd27bc9f1f49bf (45.340; its forecast in 45.338 at 579f90b6, pushed first). File read: kit/notes/b7798/sum28.out.txt (44 lines; no model opened, zero starts).
+GUARD: none found.
+
+- film: under the box's foot: card -0.45 mm, bottle_opener -0.20; over it: peanut +0.20; 16 kinds at +0.00.
+- rough: under: card -0.45, bottle_opener -0.20; over: cigar +0.44, keys +0.24, peanut +0.20; 14 at +0.00.
+A box lying on the felt is so drawn under the felt's top (the two) or clear of it (the others) by those numbers.
+FORECAST ("2 to 5 kinds under by 0.1 mm or more; the card's the most among the flat kinds"): STOOD (2). NOT FORECAST: the kinds drawn over their foot.
+SAID: the card's and the opener's feet were in the 10:56:53 AM mail; new are the 16 and 14 at 0.00 and the kinds drawn over.
+
+NEXT, named in 45.340 with its forecast, the sum made and its paper to follow: do a fold's five discards land in the order sent (11:17:03 AM's sum took it).
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:18 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat c8ae809c4, 11:19:47 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: c8ae809c, kit/notes/NOTMET.table.md, 143 lines; nothing taken off; Added 45.340.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:20:11 AM MT, Dec 14.
