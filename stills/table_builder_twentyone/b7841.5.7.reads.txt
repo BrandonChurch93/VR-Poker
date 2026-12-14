@@ -97,3 +97,32 @@ ROUND 5, NAMED BEFORE IT IS MADE (my own tool)
  s2 as above (a on the tick it is first drawn at its
     end place flat; b already at its end; under 63 mm
     flat).
+
+ROUND 5 MADE 1:49:51 PM MT. Written 1:50:48 PM MT. Nothing fell.
+ s2 STOOD: b7841j.py lines 86 to 92: t is a's end tick
+    (the tick a is first drawn at its end place flat);
+    b is any other piece whose end tick is EARLIER; the
+    two under 63 mm apart flat in the drawn places; in
+    SAME when their heights differ by under 6 mm less
+    the rim, in LAND when b is 6 mm less the rim or more
+    higher. b's place after its last row is its last
+    row's (the list keeps whether b has a row on t).
+WHERE THIS ENTRY STANDS: no paper yet. NEXT, named first:
+a tool of a few lines on the top's print: the 416 by
+pot; how many rest on a row of b on that tick; and for
+how many ticks after it each pair stays under 6 mm in
+height and under 63 mm flat.
+
+A LINE FOR B7854 (2)(i), said here first (it is not in
+3b9e85e3 part 2), from numbers already pushed, no new
+sum: on OLD's and N's prints three pieces were closed by
+the probe with the DRAWN place 309.42, 350.31 and 378.54
+mm short of the world's (stack.Sal.4, stack.Donnie.14,
+stack.Donnie.8; c09d8a6a). What the drawn did on the
+rest of those three ways is in no row. So every count of
+mine on OLD or N that is made of drawn rows on a way
+(steps over 6 mm, pairs from under and over, pairs both
+on their way, the 11 of rule R; among them today's 563
+to 570 and 393 | 443) lacks whatever those three ways
+hold: how many, UNKNOWN. The top's print closes by the
+later rule and has no such piece (1 piece 0.01 mm off).
