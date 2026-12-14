@@ -1,0 +1,105 @@
+MY OWN DEFAULT, ENTRY 32: BY POT, THE LEAD OF THE DRAWN
+OVER THE THING. The table's second builder. Written
+3:03:30 PM MT, Monday December 14. By sum on three
+prints in hand; no start; no removal; nothing typed in
+any file of record. One seed (2). The rules, the tools
+and the forecasts were pushed first (c04a2b33 and
+49c01ace: b7841.5.32.reads.txt, b7841ah.py.txt and
+b7841ai.py.txt). BESIDE EVERY NUMBER: my probe gives a
+piece no further row after 8 still counts (the top's
+by its later rule, OLD's and N's by its earlier, which
+stops three pieces early: e9c5898a); cast by my
+probes' prints; NOT CAST by the first table. Headset:
+UNKNOWN. OLD and N are my scratch trees; nothing is
+offered.
+
+A MISS OF MINE, SAID FIRST
+ My plain page (b7901.4b.paper.txt) says a moved piece
+ is drawn at its end place before the thing is there
+ "on 113 of 200 pieces on TOP and on 116 on OLD". By
+ this entry's rule OLD's 3 more are the three pieces
+ my print of OLD stops following early (e9c5898a):
+ their "end" in my print is a place on their way, not
+ their end. With the three left out it is 113 | 113.
+ The page is put right when this paper is pushed.
+
+THE RULE: a piece has a LEAD TICK when on a row of its
+ own it is drawn within 1 mm flat of the drawn place
+ of its last row while its thing is more than 1 mm
+ flat from the thing's place of its last row. Rows
+ only; no piece is carried.
+
+1. MEASURED: python3 /tmp/b7841ah.py > /home/user/
+   prints/b7841ah.raw.txt, run once 3:02:20 PM MT,
+   exit 0, 42 lines, sha256 70bfb1882f4adeb9fb4c82d0bb
+   c71dba0d25915e4219889d23fd575b3077533d (not pushed).
+
+   pot (pieces)  pieces with a lead   lead ticks
+                 TOP | OLD |   N      TOP |  OLD |    N
+    8,548  (4)     0 |   0 |   0        0 |    0 |    0
+   15,661 (34)    34 |  34 |  34    1,915 |  326 |  321
+   22,653 (14)    14 |  14 |  14      421 |  174 |  173
+   28,736 (11)     0 |   2 |   2        0 |   14 |   14
+   33,632 (20)     0 |   0 |   0        0 |    0 |    0
+   39,446 (17)    17 |  17 |  17      601 |  204 |  202
+   43,848 (14)     3 |   3 |   2       13 |   13 |    8
+   48,545 (15)    15 |  15 |  15      475 |  185 |  183
+   52,447 (11)    11 |  11 |  11      299 |  132 |  132
+   57,687 (22)     7 |   8 |   7       80 |   86 |   71
+   62,095 (12)    12 |  12 |  12      350 |  150 |  150
+   69,812 (26)     0 |   0 |   0        0 |    0 |    0
+   summed        113 | 116 | 114    4,154 | 1,284 | 1,254
+   the longest lead of one piece: 106 | 21 | 19 (by
+   pot on the top: 0, 106, 51, 0, 0, 60, 6, 52, 43,
+   21, 47, 0).
+
+2. THE THREE PIECES. MEASURED: python3 /tmp/b7841ai.py
+   > /home/user/prints/b7841ai.raw.txt, run once
+   3:03:01 PM MT, exit 0, 15 lines, sha256 a2aaf695caa
+   e7bb0c2fc24311443d2ed455d0db0eaf2c4af37873196100e14
+   78 (not pushed).
+                            rows TOP | OLD | N; last
+                            row at; lead ticks
+   28,736 stack.Donnie.14   77 | 44 | 44; 28,813 |
+                            28,780 | 28,780; 0|10|10
+   28,736 stack.Sal.4       76 | 38 | 38; 28,812 |
+                            28,774 | 28,774; 0 | 4 | 4
+   57,687 stack.Donnie.8    78 | 41 | 41; 57,765 |
+                            57,728 | 57,728; 0 | 6 | 6
+   With the three left out (197 pieces): pieces with a
+   lead 113 | 113 | 111; lead ticks 4,154 | 1,264 |
+   1,234; the longest 106 | 21 | 19.
+
+WHAT STANDS FROM THIS
+ a. On the top four pots have no piece with a lead
+    (8,548; 28,736; 33,632; 69,812). Three of them are
+    the three that give the same pair-ticks on the top
+    and OLD (83e4e662); the fourth, 28,736, is one of
+    the two where my print of OLD lacks rows. So where
+    no piece is drawn landed before its thing, the top
+    and OLD give the same in my prints; this goes with
+    the lines read in 327d437a (OLD adds to the height
+    only for stacks still under way).
+ b. In the pots with a lead the same pieces have it on
+    the top and OLD (the three left out), but for
+    longer on the top: 4,154 lead ticks for 1,264; in
+    the pot at 15,661 1,915 for 326.
+ c. On OLD and N the three pieces have 33, 38 and 37
+    rows fewer than on the top (77 less 44; 76 less
+    38; 78 less 41).
+
+FORECASTS
+ FELL: V1 in its ticks and longest (this rule gives
+ 4,154 | 1,284 and 106 | 21, the earlier tool's rule
+ 4,380 | 1,507 and 108 | 23; both stand, each by its
+ rule); V2 in its second clause (43,848: 13 | 13).
+ STOOD: V1's pieces, V2's first clause, V3, V4, K1 to
+ K4.
+
+WHAT THIS PAPER DOES NOT TELL
+ Why four pots have no lead at all (what in the hand's
+ let go or the game's way makes it so: not read).
+ What the earlier tool's rule counts that this one
+ does not (226 and 223 ticks). More than one seed. Any
+ bar. FOUND, NOT MENDED; nothing chosen, offered or
+ laid.

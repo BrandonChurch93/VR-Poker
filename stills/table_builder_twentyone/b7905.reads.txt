@@ -64,3 +64,11 @@ THE READ MADE 3:01:21 PM MT; the part set in 3:01:36 PM
  MT, before the page's last part: six lines on the
  limit of OLD's numbers. No other line of the page is
  changed but the time in its head.
+
+THE PLAIN PAGE PUT RIGHT, written 3:03:50 PM MT (a miss
+ of mine, said first in b7841.5.32.paper.txt): its
+ "116 on OLD" counts the three pieces my print of OLD
+ stops early; the page now says "(113 with the three
+ pieces of the limit below left out)" and its part on
+ the limit names that. Three lines more; the time in
+ its head. No other line is changed.

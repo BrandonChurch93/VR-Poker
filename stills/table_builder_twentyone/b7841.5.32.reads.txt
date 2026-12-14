@@ -64,3 +64,7 @@ A CHECK TOOL, /tmp/b7841ai.py (pushed beside this as
  K3 with the three left out the pieces with a lead
     are the same count on the top and OLD.
  K4 exit 0 the first time.
+
+THE CHECK TOOL RUN 3:03:01 PM MT, exit 0, 15 lines;
+ written 3:03:30 PM MT. No forecast fell: K1 to K4
+ STOOD.
