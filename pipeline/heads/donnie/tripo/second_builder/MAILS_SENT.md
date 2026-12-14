@@ -3511,3 +3511,20 @@ F394 stood: by faces drawn M 1.08, 1.06; part three 0.97, a tie. The twin
 1.20, 0.90, 0.98.
 F395 stood: twin 137, M +30. F396 stood: M's cheek 1.8 in 100, else 0.
 Root 1,880 MB. No bar MET. By pgrep nothing runs.
+
+## Mail on B7948 4 (what the read settles and does not; the ONE next thing asked, its forecast), words committed before sending, 4:26 PM MT Dec 14
+(149 words by wc -w)
+
+B7948 4, on paper, 4:26 PM: bfdc45901, B7948_4_0. No new miss.
+SETTLES, rough at the laugh: the patch's skin is seen whole by faces, 371
+px; on it the twin reads 1.20 and 0.90 against the jaw. My laid boxes were
+not that skin in full, yet the figures moved by 0.01. Two launches give the
+same frame.
+DOES NOT: whether the patch is too red (the bar's, the eye's); rest to
+laugh on the same skin (rest is on my boxes: 1.28, 0.82); film; why green
+reads 0.46; headset.
+ASK: one rough start at rest with the same Z, no make: wall 22 to 31 s,
+bound 100 s, lowest memory 3,250 MB, lowest / 1,870 MB. F402 to F406: by
+faces at rest the twin 1.24 to 1.30, 0.80 to 0.85.
+Default: no start; meanwhile item 403.
+Root 1,879 MB. No bar MET. By pgrep nothing runs.
