@@ -1,0 +1,16 @@
+B7817 (4): READS, each named here and pushed before made
+The gentlest window of B7810 item 3 with the card's turn
+spread over two counts and over three. By sum on my prints.
+The table's second builder. No start. Nothing typed in the
+game's files.
+
+ROUND 1, named at 11:44:32 AM MT: my own paper and tools, by cat
+ a. wc -l of /home/user/prints/b7810.34.paper.txt,
+    /tmp/b7810.py, /tmp/b7799lib.py, /tmp/b7807b.py and
+    /home/user/prints/b7810.raw.txt.
+ b. /home/user/prints/b7810.34.paper.txt, whole.
+ c. /tmp/b7810.py, whole.
+ d. /tmp/b7799lib.py: whole if 150 lines or fewer, else its
+    first 150 lines.
+ e. /home/user/prints/b7810.raw.txt: its first 60 lines,
+    each cut at 200 letters.
