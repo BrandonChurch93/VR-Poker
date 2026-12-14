@@ -1,0 +1,177 @@
+# B7937 5 (a) to (e): the ONE read by the head's own faces: its
+# two commands, every file, what it prints, a forecast of each
+# figure, what makes it a miss. ON PAPER. No make, no start
+
+Written 4:06 PM MT Dec 14. Pushed with b7937.make.py, b7937_env.sh,
+b7937_start.sh and b7937.share.py BEFORE anything of them runs.
+NOT GRANTED AND NOT REFUSED (B7937 4). Two things run now, by
+file, after this push: b7937.share.py (a read of kept stills)
+and the make tool DRY (DRY=1: it writes NO head).
+
+MISSES, first.
+1. My mail of 3:53 PM said the start's wall is 24 to 30 s. The
+   one kept launch of this very kind (MRL: rough, laugh, a
+   scratch head, 12:21 PM) took 30 s by its script and 29.4 s
+   by the tool. The forecast is now 24 to 33 s. Its least
+   memory was 3,264 MB by the tool's own read; "3,200" stands.
+2. The lead asked for the CHEEK'S patch. The cheek's laugh
+   figures are not the cheek's alone: part one is the cheek's
+   red over green OVER THE JAW'S; part two the cheek's
+   lightness OVER THE JAW'S (b7920.e0.py line 46). With the
+   cheek alone by faces the jaw's box stays LAID by a map and
+   same skin holds for half of each figure. So the command
+   below marks THREE boxes (cheek, jaw, under), one channel
+   each: the same make, the same one start, the same seconds.
+   To hold it to the cheek: BOXES=cheek:g. The lead's to say.
+3. Only ROUGH's head is made (TIERS=rough, 4.0 MB): film's Z
+   could not start, so it is not made. My mail said "a make";
+   my paper of 3:50 PM said two heads, 8.2 and 4.0 MB.
+4. The read's tool (b7937.read.py) is NOT yet written; its
+   rule is (b) and (c) below; it is pushed before any start.
+
+## (a) The two commands, each file
+
+A1. THE MAKE (by file; about 2 s; from my folder):
+  python3 -B b7937.make.py b7937_make.reads.json \
+    TREE=/tmp/w/j3 OUT=/dev/shm/s1/b7937 TIERS=rough \
+    BOXES=cheek:g,jaw:b,under:r
+  READS: /tmp/w/j3/public/assets/men/donnie-head.rough.glb
+  (rb) and /tmp/w/j3/pipeline/mouth/glbio.py (imported, -B).
+  WRITES: /dev/shm/s1/b7937/donnie-head.rough.scratch.glb,
+  4.0 MB, in memory (not /), not in git, NOT placed; and
+  b7937_make.reads.json in my folder, under 0.01 MB, pushed.
+  The paint is the head's own but for the three boxes'
+  texels: the cheek's green, the jaw's blue, the under's red,
+  each times 0.5, linear, hard edge.
+A2. THE GATES, then THE START (from my folder, once):
+  (cd /tmp/w/j3/references/approved && sha256sum -c \
+    MANIFEST.sha256 | grep -c ': OK$')        wanted: 15
+  (set -m; timeout 100 bash b7937_start.sh <the ruling> ZRL \
+    > /dev/shm/s1/b7937.ZRL.start.log 2>&1 &)
+  The script's own gates at the begin: pgrep 0; memory 3,000
+  MB or more; / 1,000 MB or more; the scratch head there;
+  no record or still of ZRL there (no retry). Floors read
+  once a second: memory under 3,000 MB or / under 1,000 MB:
+  CUT. Bound 100 s.
+  READS: b7937_env.sh, b7678_env.sh, the tool
+  b7764_one_start_a_scratch_head.tool.mjs (unchanged), the
+  tree /tmp/w/j3 as the page's server serves it (read only),
+  the scratch head. WRITES, all in memory: in
+  /dev/shm/s1/b7937: ZRL.record.json (0.06 MB),
+  ZRL.ZRL.rough.night.later.s3.t3671.png (2.8 MB),
+  start.ZRL.log, watch.ZRL.log (under 0.01 MB each); and
+  /dev/shm/s1/b7937.ZRL.start.log. In all about 7 MB of
+  /dev/shm; on / the page's server took 2 MB while MRL ran
+  (1,953 to 1,951) and gave it back.
+  FORECAST of the start: wall 24 to 33 s; bound 100 s; lowest
+  memory 3,200 to 3,400 MB; lowest / 1,884 MB less 10 or over.
+A3. NO file of record is written. NO head's file of record is
+  written or placed (the tree's head is read; the scratch
+  head is answered to the page from /dev/shm). NOTHING under
+  references/approved is written; its 15 sums are counted by
+  sha256sum -c, no picture viewed. No line under src, no
+  test, nothing in the tree. Nothing is removed.
+
+## (b) What the read prints, and my forecast of each
+
+By file, after the still is home: b7937.read.py on three
+stills of ROUGH AT THE LAUGH (tick 3671, seed 3): Z's (ZRL,
+read ONLY for where the px are), the twin's (kept:
+/dev/shm/s1/b7709/SRL.SRL.rough.night.later.s3.t3671.png) and
+drawn M's (kept: /dev/shm/s1/b7827/MRL.MRL...t3671.png).
+A px is a BOX'S when Z's marked channel over the twin's,
+before tone, is under 0.75 (over half flat), the twin's
+lightness before tone is over 0.02, and no channel is at the
+top on the twin or on M. The FACES: the texels of each box on
+his skull at rest (cheek x 0.050 to 0.090, y -0.056 to
+-0.038; jaw x 0.030 to 0.070, y -0.118 to -0.100; under the
+same x, y -0.142 to -0.124; his left); on rough the cheek's
+lie on 44 faces (b7930_faces.reads.json).
+AT REST: NOTHING is read by faces: the one start is one still,
+the laugh's. At rest the boxes stay by my fit (B7930_4_3_0,
+lines 62 to 65: one more still a tier would give it).
+AT THE LAUGH it prints:
+B0. THE SAME FRAME: of px more than 6 px from every box, in
+    100 whose green is off the twin's by over 8 levels.
+    F391: under 0.5.
+B1. Each box: px picked; px in its largest piece; px of soft
+    edge (0.75 to 0.90); the median ratio 3 px in or deeper.
+    F392: cheek 280 to 400 px; jaw 300 to 420; under 60 to
+    400 (blind); the largest piece 95 in 100 or more of each;
+    the ratio inside 0.50 to 0.62.
+B2. Against my laid boxes: px in both over px in either, and
+    the middles apart. F375, F376 stand as written at 3:38 PM
+    (cheek within 1.5 px of the carried; jaw covers (e0)'s
+    0.85 or more). F393: the cheek covers the carried box
+    0.80 or more.
+B3. THE FIGURES, on the twin and on drawn M, in levels, dark
+    px left out: part one (cheek's red over green over the
+    jaw's), part two (cheek's lightness over the jaw's), part
+    three's lightness (the jaw's over the under's).
+    F394: drawn M: part one 1.06 to 1.08; part two 1.05 to
+    1.09; part three 0.93 to 0.97 (F377). The twin: part one
+    1.20 to 1.25; part two 0.86 to 0.90.
+B4. The cheek box's own levels (lightness, 0 to 255): the
+    twin's median, drawn M's, M less the twin px by px.
+    F395: the twin 118 to 140; M less the twin +24 to +33.
+B5. In each box, in 100 of its px at the top of the scale on
+    the twin and on M (B7827's rule). F396: under 5 on each.
+
+## (c) What makes the read itself a miss (written before it)
+
+C1. The start is cut or draws no still: nothing is read; no
+    retry; the reading of the cut is mailed.
+C2. B0 over 2 in 100: Z's still is not the twin's frame:
+    MISS, no figure is mailed.
+C3. TOO FEW PX. The least I take: cheek 180 px (half of the
+    356 at rest by my fit), jaw 190 (half of (e0)'s laid
+    383), under 60. Under its least, a box's figures are NOT
+    mailed as by faces; I say which box and its count. A face
+    turned from the eye or hidden shows ONLY as px short of
+    the rest count; the read cannot tell turned from hidden.
+C4. SPLIT: a box's largest piece under 90 in 100 of its px:
+    part of it is hidden; its figures are mailed with that.
+C5. ELSEWHERE: over 2 in 100 of a channel's picked px lie
+    over 40 px from that box's largest piece: the paint shows
+    where it should not: MISS for that box.
+C6. BURNT: over 5 in 100 of a box's px at the top (B7827).
+C7. The make: a marked channel that decodes back outside 0.48
+    to 0.52, or any texel outside the boxes moved on rough's
+    PNG, or a teeth point on a marked texel: NO start.
+What the read does NOT settle even if clean: film's laugh;
+rest by faces; the eye; the headset, UNKNOWN.
+
+## (d) "Film: under the floor"
+
+The floor is my start script's own, read where the start runs
+(B7870): MEMORY AVAILABLE 3,000 MB (b7937_start.sh: MEMF=3000,
+as every start of mine since 1:56 PM); under it the launch is
+CUT. Measured now (4:06 PM): 4,875 MB available with nothing
+running: OVER the floor at the begin. But a FILM still takes
+memory while it runs: the kept film laugh launch (ML, 12:19
+PM) read 2,138 MB at its least by the tool and 2,017 MB by the
+script's watch: 860 to 980 MB UNDER the floor: it would be
+cut. A film start at a lower floor is NOT GRANTED (B7876 4).
+Nothing is removed for it and I ask nothing.
+
+## (e) One line for Brandon
+
+The twin is Donnie's head exactly as it is in the game today;
+M is a trial copy of that head, never put in the game, whose
+only change is paint: the red patch on his cheek made lighter
+and less red, and his jaw a little less red.
+
+## Forecasts for the two reads made now
+
+F390. b7937.share.py (deep in the cheek mark, drawn M over the
+      twin before tone, four cells): red 1.30 to 1.37; green
+      and blue 1.55 to 1.68: the share of a px's light that
+      does not ride the paint is -0.05 to 0.15 on each
+      channel; so a x0.5 mark reads 0.50 to 0.58 inside.
+F397. The make DRY on rough: cheek texels within 1 in 100 of
+      4,223; jaw 3,270; under 3,526; marked channel decoded
+      back 0.49 to 0.52, the other two 1.000 (PNG); texels
+      outside the boxes moved 0; teeth points on a marked
+      texel 0; under 3 s; no head written.
+
+No bar MET. Nothing named, offered or laid.
