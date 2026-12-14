@@ -112,3 +112,18 @@ THE RIM
  p6 the largest step under M is 43.50 mm on both files at
     each rim.
  p7 EXIT 0 inside 60 s.
+
+THE RUN, made 12:28:42 PM MT: EXIT 0 in 0 s (b7824p.raw.txt,
+ 7 lines by wc -l). Written 12:29:12 PM MT.
+FALLEN, written before any further read or run:
+ p3 FELL in part: on S_N under M 3 pieces drop, not 1:
+    stack.Sal.10 of 15,661 (12.00 mm), stack.Donnie.5 of
+    22,653 (11.72 mm), stack.Vince.5 of 22,653 (17.81 mm).
+    The rows on S_N (453) lie inside my 430 to 480.
+ p4 FELL in part: at the rim 0.05 S_N has 2 drops, not 0
+    (the two of 22,653). stack.Sal.10 is gone and N has 1
+    (stack.Donnie.17), as forecast.
+ p5 FELL in part: at the rim 0.5 the count from under does
+    not fall on either file (51 and 57 at each rim); the
+    count from over falls (195, 194, 183; 190, 189, 178).
+ p1, p2, p6, p7 STOOD.
