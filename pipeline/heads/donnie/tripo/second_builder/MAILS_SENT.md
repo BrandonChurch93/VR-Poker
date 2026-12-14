@@ -3053,3 +3053,23 @@ degrees round, boxes 16 to 23 px away. Part two reads 0.968 to 0.979 by all
 four ways: not the boxes'. Parts one and three turn on the boxes. No box
 BURNT. F215, F217 fell; F218 to F220 in part. No bar MET. By pgrep nothing
 runs. 5 (iii) follows.
+
+## Mail on B7834 3 (roll-up: B7827 5 (iii), 5 (iv)), words committed before sending, 12:49 PM MT Dec 14
+(148 words by wc -w)
+
+Roll-up, 12:49 PM MT. MISSES first: my scratch make painted the jaw on his
+LEFT alone (not mended); F226, F227, F232 not blind. 5 (iii): 73f3554f2,
+item 9cab68cd3,
+B7827_5_3_1_HIS_RIGHT_CANNOT_BE_READ_FROM_THE_SEATS_STILLS_THE_PAINT_IS_NOT_
+ALIKE_BOTH_SIDES_AND_BY_A_MODEL_HIS_RIGHT_FALLS_ON_PART_ONE.md. FOUND: the
+cheek box's mirror is 0 px on every kept still; by a MODEL (right's paint,
+left's light) his right falls on part one: 1.0505, 0.9998, 0.9928, 1.0541.
+A start NOT YET wanted. F221, F222, F226 stood; F223 in part; F224, F225,
+F227 fell. 5 (iv): 6470630be, item 7e6b6a591,
+B7827_5_4_1_HIS_FRONT_CHEEK_IS_NOT_MY_CHEEK_BOX_BY_THE_FIT_IT_STANDS_IN_THE_
+AIR_BEFORE_THE_JAWS_OUTER_BOX_0_086_M_FROM_MY_BOXS_MIDDLE.md. FOUND: his
+front cheek is one point, 0.72, 1.18, 0.05; by my fit 0.086 m from my cheek
+box's middle (0.7806, 1.2375, 0.0541), 0.068 m forward of the skin. NOT the
+same place; his strengths at my box NOT KNOWN. F228 to F230 stood; F231
+fell; F232 in part. Root 1937 MB free. No bar MET. Nothing named, offered
+or laid. By pgrep nothing runs. 5 (v) follows.
