@@ -1,0 +1,207 @@
+// B7813 (2), (3): the print of PAPER.B7808.5 with its rider. A throwaway copy; removed at once after its one start.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { registerReach } from "../src/scenes/men/reach";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { joinFromDisk, lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { landingTickOf, namedTouchOf } from "../src/scenes/table/handsteps";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+type Tier = "rough" | "film";
+type Side = "L" | "R";
+interface Shown { now?: { name?: string; step?: number }; drawn?: { name?: string; step?: number } }
+interface Drawer { root: THREE.Object3D; drawAt(world: World, tick: number): Shown }
+const file = (man: string, part: string, set: Tier): string => repoPath("public", "assets", "men", `${man}-${part}.${set}.glb`);
+/** Both men joined and seated as tests/men.wrists60.test.ts seats them, with the files of one set; Vince is the one drawn. */
+/** Both men joined and seated as tests/men.wrists60.test.ts seats them, with the files of one set; both are drawn. */
+const seat = async (set: Tier): Promise<{ vince: Drawer; donnie: Drawer; rv: any; rd: any; leave(): void }> => {
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const vb = await parseGlb(file("vince", "body", set)), vh = await parseGlb(file("vince", "head", set));
+  const vince = joinVince({ config, body: vb.scene, animations: vb.animations, tier: set, head: headOf("Vince", set, vh.scene), lines } as never);
+  seatVince(vince, config);
+  const db = await parseGlb(file("donnie", "body", set)), dh = await parseGlb(file("donnie", "head", set));
+  const donnie = joinDonnie({ config, body: db.scene, animations: db.animations, head: headOf("Donnie", set, dh.scene), lines } as never);
+  seatDonnie(donnie, config);
+  const rv = reachVince(vince, config), rd = reachDonnie(donnie, config);
+  if (!rv || !rd) throw new Error("a man's reach was not made");
+  const off = [registerReach(rv), registerReach(rd)];
+  return { vince: vince as unknown as Drawer, donnie: donnie as unknown as Drawer, rv, rd, leave: () => off.forEach((f) => f()) };
+};
+
+// B7813 (2), (3), a read's throwaway copy (the lead's B6248): the print of PAPER.B7808.5 with its rider. It reads; it changes no line of the
+// tree; it has no bar. The night, the two men and their reaches are joined as my b7542 words joined them; Sal is joined for his giver.
+// Each tick: the print's lines first (GE, PU, PS, FT, FP, FE), the rider's (RD, RE) after them in a guard of their own.
+describe("B7813: a man's push of his stacks into the pot, a print", () => {
+  it("rough, seed 1987, to tick 68,460: a read", async () => {
+    await readTheList();
+    const seated = await seat("rough");
+    const said = (e: unknown): string => String((e as Error)?.message ?? e).slice(0, 200);
+    let offSal: (() => void) | null = null, salSaid = "registered";
+    try { const sal = await joinFromDisk("rough"); seatSal(sal as never, config); offSal = registerSalHandSteps(sal as never, config); } catch (e) { salSaid = `NOT READ: threw ${said(e)}`; }
+    try {
+      const f3 = (v: readonly number[]) => v.map((x) => Number(x).toFixed(3)).join(", ");
+      const f4 = (v: readonly number[]) => v.map((x) => Number(x).toFixed(4)).join(", ");
+      const mm = (v: number) => (v * 1000).toFixed(1);
+      const label = (sh: Shown) => `now ${sh.now?.name ?? "?"} step ${sh.now?.step ?? "?"} | drawn ${sh.drawn?.name ?? "?"} step ${sh.drawn?.step ?? "?"}`;
+      const errs: Record<string, number> = {};
+      const fail = (tag: string, e: unknown): void => { errs[tag] = (errs[tag] ?? 0) + 1; if (errs[tag]! <= 12) console.log(`B7813 ${tag} | NOT READ: threw ${said(e)}`); };
+      const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      const TH = Number((config as any).clock?.tickHz) || 60;
+      console.log(`B7813 START Sal's giver ${salSaid}; tickHz ${TH}`);
+      type T = { id: string; kind: string; owner: string | null; where: string; p: number[]; q: number[]; data: Record<string, unknown> };
+      type P = { key: string; seat: string; kind: string; first: number; of: number; ids: string[] };
+      const PUSHK = new Set(["ante", "bet", "call", "raise"]), ALLK = new Set(["ante", "bet", "call", "raise", "top_up"]);
+      const GEK = new Set(["ante_called", "ante_paid", "turn_started", "betting_round_started", "deal_done", "hand_started", "topped_up"]);
+      const pushes = new Map<string, P>(), order: P[] = [], psDone = new Set<string>();
+      const bestOf: Record<string, number> = {}, theOne: Record<string, string> = {};
+      const following = new Map<string, { p: P; quiet: number; potSig: string }>();
+      const rider: Record<string, { since: number; until: number; seen: number; done: boolean }> = { Vince: { since: -1, until: -1, seen: -1, done: false }, Donnie: { since: -1, until: -1, seen: -1, done: false } };
+      let riderOff = false, riderErr = 0;
+      const v3 = new THREE.Vector3();
+      while (!world.game.over && world.tick < 68_460) {
+        night.engine.step(1);
+        const tick = world.tick;
+        const things = (world as unknown as { things: { list: T[] } }).things.list;
+        // GE: the game's own happenings of this tick that bear on a push.
+        try {
+          for (const e of (((world as any).game.happenings ?? []) as any[])) {
+            if (!e) continue;
+            if (typeof e.stacks === "number" || GEK.has(String(e.kind))) console.log(`B7813 GE ${tick} | ${String(e.kind)} | seat ${String(e.seat ?? e.man ?? e.actor ?? "-")} | stacks ${String(e.stacks ?? "-")} | its tick ${String(e.tick ?? "-")}`);
+          }
+        } catch (e) { fail("GE", e); }
+        // PU: a push seen for the first time. PS: each stack of it, once his action is written.
+        try {
+          for (const t of things) {
+            if (!t || t.kind !== "stack" || !t.data || typeof t.data.mvSeat !== "string") continue;
+            const kind = String(t.data.mvKind);
+            if (!ALLK.has(kind)) continue;
+            const seat = String(t.data.mvSeat), first = Number(t.data.mvFirst);
+            const key = `${seat}|${kind}|${first}`;
+            let p = pushes.get(key);
+            if (!p) {
+              p = { key, seat, kind, first, of: Number(t.data.mvOf), ids: [] };
+              pushes.set(key, p); order.push(p);
+              console.log(`B7813 PU ${seat} | ${kind} | of ${p.of} | first ${first} | seen on ${tick}`);
+              if (PUSHK.has(kind) && bestOf[seat] !== 5 && (p.of === 5 || p.of > (bestOf[seat] ?? 0))) { bestOf[seat] = p.of; theOne[seat] = key; following.set(key, { p, quiet: 0, potSig: "?" }); }
+            }
+            if (!p.ids.includes(t.id)) p.ids.push(t.id);
+            const k2 = `${t.id}|${first}`;
+            if (typeof t.data.mvSince !== "number" || psDone.has(k2)) continue;
+            psDone.add(k2);
+            try {
+              const since = Number(t.data.mvSince);
+              const on = stepsOnMove(things as never, t as never) as any;
+              const named = on ? (namedTouchOf(on.move, tick, world as never) as any) : null;
+              const real = !!(on && !on.alone && on.steps.touch < Number.MAX_SAFE_INTEGER);
+              const lands = on ? landingTickOf(on.move, on.steps, TH) : NaN;
+              const nm = named === null || named === undefined ? "none" : typeof named === "number" ? `tick ${named}` : `touch ${named.touch} letGo ${named.letGo ?? "-"} cutAt ${named.cutAt === undefined ? "-" : named.cutAt} hold ${typeof named.holdAt === "function" ? "its own" : "-"}`;
+              const how = real ? `giver touch ${on.steps.touch} (${on.steps.touch - first} from first, ${on.steps.touch - since} from the action) letGo ${on.steps.letGo} (${on.steps.letGo - first}, ${on.steps.letGo - since}) arriveBy ${on.steps.arriveBy ?? "-"} lands ${lands} (${lands - first})` : on ? `no hand at it: goes alone, lands ${lands} (${lands - first})` : "no steps: drawn as the world has it";
+              console.log(`B7813 PS ${seat} | ${kind} | first ${first} | ${t.id} nth ${String(t.data.mvNth)} of ${String(t.data.mvOf)} | pile ${String(t.data.pile)} fromHand ${t.data.mvFromHand === true} | action ${String(t.data.mvAction)} variant ${String(t.data.mvVariant)} since ${since} (${since - first} from first) | known ${String(t.data.mvKnown)} (${Number(t.data.mvKnown) - first}) alone ${t.data.mvAlone === true} | written seen on ${tick} | from ${on ? f4(on.move.from) : "-"} to ${on ? f4(on.move.to) : "-"} | ${how} | cutAt ${on ? String(on.move.cutAt) : "-"} | namer ${nm} | the world's way T0 ${String(t.data.pathT0)} fly ${String(t.data.pathFly)} slide ${String(t.data.pathSlide)}`);
+            } catch (e) { fail("PS", e); }
+          }
+        } catch (e) { fail("PU", e); }
+        // FT: per count and stack of a followed push, the reader's answer as tests/table.touchtick.test.ts l.108 prints it, then the holds. FP: the pot's lying stacks when they change.
+        try {
+          for (const [key, f] of following) {
+            const p = f.p, c = tick - p.first;
+            let live = 0;
+            for (const id of p.ids) {
+              const t = things.find((x) => x && x.id === id);
+              if (!t) continue;
+              const stamped = typeof t.data.mvSeat === "string" && Number(t.data.mvFirst) === p.first;
+              const d = stamped ? (drawnOnMove(world as never, t as never, tick) as any) : null;
+              const on = stamped ? (stepsOnMove(things as never, t as never) as any) : null;
+              if (d || t.data.path) live++;
+              let hold = "-", nh = "-";
+              if (on && !on.alone && on.steps.touch < Number.MAX_SAFE_INTEGER && tick >= on.steps.touch && tick <= on.steps.letGo) hold = f4(on.steps.holdAt(tick));
+              const named = on ? (namedTouchOf(on.move, tick, world as never) as any) : null;
+              if (named && typeof named === "object" && typeof named.holdAt === "function") nh = f4(named.holdAt(tick));
+              console.log(`B7813 FT ${tick} ${t.id} ${d ? `${d.part} ${d.hidden} ${d.p.join(",")} ${d.q.join(",")}` : "as the world has it"} | ${p.seat} ${p.kind} of ${p.of} | count ${c} | nth ${String(t.data.mvNth)} | giver's hold ${hold} | namer's hold ${nh} | world ${t.where} ${String(t.data.spot)} ${f4(t.p)} ${t.data.path ? "path" : "still"}`);
+            }
+            const pot = things.filter((x) => x && x.kind === "stack" && x.data && x.data.spot === "pot" && !x.data.path && !p.ids.includes(x.id));
+            const sig = pot.map((x) => `${x.id} ${f3(x.p)}`).join("; ");
+            if (sig !== f.potSig) { f.potSig = sig; console.log(`B7813 FP ${tick} | ${p.seat} ${p.kind} first ${p.first} | count ${c} | the pot's lying stacks ${pot.length}: ${sig || "none"}`); }
+            if (live === 0 && c > 8) f.quiet++; else f.quiet = 0;
+            if (f.quiet >= 3 || c > 200) { console.log(`B7813 FE ${p.seat} | ${p.kind} of ${p.of} first ${p.first} | followed to count ${c}`); following.delete(key); }
+          }
+        } catch (e) { fail("FT", e); }
+        // THE RIDER, in a guard of its own: Vince and Donnie drawn on every tick until each one's first look at his cards is over; six counts a man.
+        if (!riderOff) {
+          try {
+            for (const [who, drawer] of [["Vince", seated.vince], ["Donnie", seated.donnie]] as const) {
+              const st = rider[who]!;
+              if (st.done) continue;
+              const shown = drawer.drawAt(world, tick);
+              const s = (world.men as any)[who];
+              if (st.since < 0 && s.action === "look at his cards") { st.since = Number(s.actionSince); st.until = Number(s.actionUntil); st.seen = tick; }
+              if (st.since < 0) continue;
+              const inLook = s.action === "look at his cards" && Number(s.actionSince) === st.since;
+              const c = tick - st.since;
+              if (inLook && (tick === st.seen || c === 16 || c === 32 || c === 48 || c === 64 || tick === st.until - 1)) {
+                const o = drawer.root.getObjectByName(`${who.toLowerCase()}_hold_L`) ?? (drawer as any).body?.holds?.L ?? null;
+                drawer.root.updateMatrixWorld(true);
+                if (o) o.getWorldPosition(v3);
+                const cards = things.filter((x) => x && x.kind === "card" && x.data && x.data.seat === who && x.data.spot !== "deck" && x.data.spot !== "discards");
+                let least = Infinity;
+                const cs = cards.map((x) => {
+                  const dd = o ? Math.hypot(x.p[0]! - v3.x, x.p[1]! - v3.y, x.p[2]! - v3.z) : NaN;
+                  if (dd < least) least = dd;
+                  return `${x.id} ${String(x.data.spot)} slot ${String(x.data.slot)} ${x.where} ${f3(x.p)} ${x.data.path ? "path" : "still"} from the hold ${mm(dd)}`;
+                });
+                console.log(`B7813 RD ${who} | tick ${tick} count ${c} | look since ${st.since} until ${st.until} variant ${String(s.variant)} | ${label(shown)} | left hold ${o ? f3([v3.x, v3.y, v3.z]) : "NONE"} | cards ${cards.length}: ${cs.join(" ; ")} | least ${mm(least)} mm`);
+              }
+              if (!inLook || tick >= st.until - 1) { st.done = true; console.log(`B7813 RE ${who} | look since ${st.since} until ${st.until} | read to tick ${tick}, he is in "${String(s.action)}" since ${String(s.actionSince)}`); }
+            }
+            if ((rider.Vince!.done && rider.Donnie!.done) || tick >= 20_000) {
+              riderOff = true;
+              for (const who of ["Vince", "Donnie"]) if (!rider[who]!.done) console.log(`B7813 RD ${who} | NEITHER: no whole look read by tick ${tick} (since ${rider[who]!.since})`);
+              console.log(`B7813 RE the rider's drawing ends on tick ${tick}`);
+            }
+          } catch (e) { fail("RD", e); riderErr++; if (riderErr > 12) riderOff = true; }
+        }
+      }
+      // LG: the least counts between two men's pushes by their first ticks, and any count with three. ONE: the push followed for each man.
+      try {
+        const ps = order.filter((p) => PUSHK.has(p.kind)).sort((a, b) => a.first - b.first);
+        let least = Infinity, at = "none", leastAnte = Infinity, atA = "none";
+        for (let i = 1; i < ps.length; i++) {
+          const b = ps[i]!;
+          for (let j = i - 1; j >= 0; j--) {
+            const a = ps[j]!;
+            if (a.seat === b.seat) continue;
+            const g = b.first - a.first;
+            if (g < least) { least = g; at = `${a.key} then ${b.key}`; }
+            if (a.kind === "ante" && b.kind === "ante" && g < leastAnte) { leastAnte = g; atA = `${a.key} then ${b.key}`; }
+            break;
+          }
+        }
+        const byFirst = new Map<number, Set<string>>();
+        for (const p of ps) { const s = byFirst.get(p.first) ?? new Set<string>(); s.add(p.seat); byFirst.set(p.first, s); }
+        const three = [...byFirst].filter(([, s]) => s.size >= 3).map(([f]) => f), two = [...byFirst].filter(([, s]) => s.size === 2).map(([f]) => f);
+        const kinds = ["ante", "bet", "call", "raise", "top_up"].map((k) => `${k} ${order.filter((p) => p.kind === k).length}`).join(", ");
+        console.log(`B7813 LG pushes seen ${order.length} (${kinds}) | least counts between two men's firsts ${least} (${at}) | between two men's antes ${leastAnte} (${atA}) | counts with three men's firsts ${three.length}${three.length ? `: ${three.join(" ")}` : ""} | with two ${two.length}${two.length ? `: ${two.slice(0, 20).join(" ")}` : ""}`);
+        for (const seat of ["Donnie", "Vince", "Sal"]) {
+          const mine = order.filter((p) => p.seat === seat && PUSHK.has(p.kind));
+          const hist = new Map<number, number>();
+          for (const p of mine) hist.set(p.of, (hist.get(p.of) ?? 0) + 1);
+          console.log(`B7813 ONE ${seat} | the push followed last: ${theOne[seat] ?? "none"} of ${String(bestOf[seat] ?? "-")} | his pushes ${mine.length} by stacks: ${[...hist].sort((a, b) => a[0] - b[0]).map(([o, n]) => `of ${o}: ${n}`).join(", ") || "none"}`);
+        }
+      } catch (e) { fail("LG", e); }
+      console.log(`B7813 END stopped on tick ${world.tick}; game over ${String(world.game.over)}; Sal's giver ${salSaid}; lines not read by tag ${JSON.stringify(errs)}`);
+      expect(world.tick).toBeGreaterThan(0);
+    } finally {
+      seated.leave();
+      if (offSal) offSal();
+    }
+  }, 300_000);
+});
