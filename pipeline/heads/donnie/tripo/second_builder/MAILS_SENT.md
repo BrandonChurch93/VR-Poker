@@ -3453,3 +3453,22 @@ SENT, after the SENT line above: ONE mail, the words under the heading
 no attachment. The words under the heading just before it ("Mail on B7930
 4", 149 words) were NOT sent. By my own log
 (/dev/shm/s1/b7827_sent_times.txt). Written 3:54 PM MT Dec 14.
+
+## Mail on B7937 5 (the one read on paper: commands, files, what it prints, misses, the floor, a line for Brandon), words committed before sending, 4:09 PM MT Dec 14
+(149 words by wc -w)
+
+B7937 5, 4:09 PM. MISS: the start's wall is 24 to 33 s, not 24 to 30 (MRL:
+30).
+(a) 135c27526, B7937_5_0, lines 34 to 73. Rough only; 7 MB in /dev/shm;
+nothing of record, no head's file, nothing under references/approved
+written.
+It marks THREE boxes (parts one and two are cheek OVER JAW); BOXES=cheek:g
+marks the cheek alone.
+(b) Lines 75 to 118. At rest nothing by faces.
+(c) Lines 120 to 142. Least px: cheek 180, jaw 190, under 60.
+(d) Memory floor 3,000 MB; now 4,868; film's still dips to 2,017.
+(e) The twin is Donnie's head as it is in the game today; M is a trial
+copy, never in the game, with his cheek's red patch painted lighter and
+less red and his jaw slightly less red.
+Meanwhile I write the read's tool, unrun.
+Root 1,883 MB. No bar MET. By pgrep nothing runs.
