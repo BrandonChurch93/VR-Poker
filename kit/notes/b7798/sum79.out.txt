@@ -1,0 +1,2 @@
+neighbours of other seats 3022 of the same seat 354
+least gap 30 at 30: 761 at 31 to 44: 0 at 45 to 66: 25
