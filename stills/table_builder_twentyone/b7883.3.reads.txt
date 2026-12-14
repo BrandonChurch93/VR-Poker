@@ -54,3 +54,100 @@ NAMED BEFORE THEY ARE MADE:
  FORECAST: e3 the parse gives 0 warnings; e4 the
  command is "npx vitest run tests/zz_potcast.test.ts"
  or near it, with a time limit flag of its own.
+
+READS (f), (g), (h) MADE 2:21:42 PM MT; written 2:22:54 PM
+ MT. e2, e3 STOOD (sha256 bd7ed022e2ab57c562950c78edde4
+ 64f2e10c9b96040df4e2efba7ef6e962af9, 493 lines; parse
+ 0 warnings, 31,776 characters out). e4 FELL in part:
+ the command is "npx vitest run --project unit tests/
+ zz_potcast.test.ts" with NO time limit flag; the
+ limit is in the probe (line 492, 3,000,000 ms) and
+ the runner's bound.
+
+=== THE FORECAST FOR THE ONE START (B7883 3) ===
+(i) WHAT IT SETTLES THAT PAPERS 4 (36a08f57) AND 8
+ (fade558b) HAVE NOT, ONE LINE: those two tell where
+ each piece's LAST row lies and that on the top the
+ drawn is then within 1 mm of the thing's place; no
+ print of mine tells what a pot piece does AFTER its
+ last row, and the tenth's own rows show such a move is
+ there (stack.Sal.9 of 52,447 goes 845.00 to 839.00 on
+ 52,503 and 52,504 with no row of stack.Donnie.0 under
+ it after 52,500): the start settles, for the top on
+ seed 2, how many pot pieces move again after 8 still
+ counts, when and how far, to 3,000 ticks after the
+ pot, which is the size of the line I write beside
+ every number. By my reading that is new; I start.
+(ii) THE BOUND: 300 s by the wall for the one, read
+ each second by the runner, cut at the bound (TERM,
+ then KILL after 2 s). Also cut under 1,600 MB on the
+ available column. Not started under 5,000 MB on the
+ available column or 2,000 MB free on /, or with a
+ changed tree, or with a vitest, tsc or chrome open.
+(iii) THE COMMAND, whole: from /home/user/workspace/
+ VR-Poker:
+   /tmp/b7883.sh > /home/user/prints/b7883.run.07307998
+   .txt 2>&1
+ (the runner is pushed beside this as b7883.sh.txt; it
+ is /tmp/b7715.sh with 19 lines of diff: the probe, the
+ prints' names, the bound, and its removal line made a
+ check; bash -n exit 0). It checks out 07307998cb2eca1b
+ 0b812caa47e09c7a6c1c002a detached, copies /home/user/
+ probes/zz_potcast.print11.test.ts to tests/zz_potcast
+ .test.ts, and starts ONE process:
+   setsid env ZZ_ALL=1 ZZ_SEED=2 ZZ_OUT=P.ticks.txt
+   ZZ_SUM=P.sum.txt ZZ_WIDE=52440,52520,-0.39886,
+   0.02982,0.075 ZZ_WIDE_OUT=P.wide.txt ZZ_RISE_OUT=
+   P.rise.txt ZZ_LAND_OUT=P.land.txt ZZ_CROSS_OUT=
+   P.cross.txt ZZ_CROSSLAND_OUT=P.crossland.txt
+   NO_COLOR=1 npx vitest run --project unit tests/
+   zz_potcast.test.ts
+ with P = /home/user/prints/b7883.potcast.07307998.s2
+ and its screen to P.raw.txt. Then it takes the copied
+ probe out (rm -f tests/zz_potcast.test.ts, its own
+ copy alone) and checks out twentyone/local-fan-fourth.
+ No build, no browser. No retry.
+(iv) READ AFTER: home at 7a5b884d, changes 0, zz 0,
+ nothing open (the runner's HOME line, and my own
+ read).
+(v) A mail at once when it is home or cut.
+BESIDE IT: the runner's own floor reads each second and
+ nothing else of mine; a heartbeat is made BEFORE it.
+NAMED NOW, MADE ONLY AFTER IT IS HOME:
+ A the run file whole (cat, cut -c1-400).
+ B wc -l and sha256sum of P.ticks.txt, P.sum.txt,
+   P.raw.txt; grep -c '^PUSH' of P.ticks.txt; du -cm
+   of P.*.
+ C the lines of P.raw.txt or P.sum.txt holding "ZZPOT
+   PUSH", cut -c1-330, at most 13.
+ D the tenth's rows (lines beginning with a digit of
+   b7715.potcast.07307998.s2.ticks.txt) that are not
+   in P.ticks.txt, and the other way: two counts (sort
+   and comm).
+ E P.ticks.txt, rows of stack.Donnie.0 in the pot at
+   52,447 after tick 52,500: columns 1, 2, 4, 5, 7, at
+   most 20.
+ F git rev-parse HEAD, git status --short | wc -l, ls
+   tests | grep -c '^zz_', pgrep -fc of vitest, tsc,
+   chrome; free and df.
+ G IF RED OR CUT (B7114 3: no retry): grep -n -E
+   'FAIL|Error|not ok|STOPPED' of P.raw.txt, the first
+   20, cut -c1-300, to name the check and the first
+   step that fails.
+FORECAST
+ n1 EXIT 0; 1 test file passed.
+ n2 205 to 260 s by the wall.
+ n3 available at the least 6,300 MB or more; disk at
+    the least 7,600 MB or more; prints left under 6 MB.
+ n4 12 PUSH lines; 11 pots CAPPED at 3000 ticks; the
+    pot at 69,812 OPEN AT THE NIGHT'S END.
+ n5 every row of the tenth's print is in the
+    eleventh's (0 missing); the eleventh has 50 to
+    3,000 rows more.
+ n6 stack.Donnie.0 of 52,447 has rows after 52,500, on
+    52,502 and 52,503 drawn at 836.99 and 833.00 mm.
+ n7 the pieces that wake again are 1 to 60 of 200.
+ONE SAMPLE: seed 2, one night; the probe has had a
+parse and no type check and has never been started, so
+a red of the probe's own making is possible. Headset:
+UNKNOWN. NOT CAST by the first table. Nothing MET.

@@ -1,0 +1,66 @@
+#!/bin/bash
+# /tmp/b7883.sh: UNDER THE LEAD'S B7883 3: ONE start of my ELEVENTH kept print on the joined top 07307998. It is /tmp/b7715.sh
+# with the probe (print11), the names of its prints (b7883.*), the bound (300 s by the wall, cut at the bound) and its one
+# removal line (now a check that no print of that name is there) changed. The four remark lines below are the tenth's.
+# /tmp/b7715.sh [tree]  UNDER THE LEAD'S B7715 (6) and B7720 (3): ONE start of ONE process: the probe zz_potcast in its TENTH PRINT, ZZ_ALL=1
+# ZZ_SEED=2, untracked, taken out after it, on 07307998 (the joined top) alone, detached, unchanged. It is
+# /tmp/b7679.sh with the probe and the names changed. ONE bound: 590 s. Not started under
+# 5000 MB available or under 2000 MB on /, or with a vitest, tsc or chrome running. No retry. Nothing beside it.
+cd /home/user/workspace/VR-Poker || exit 9
+P=/home/user/prints
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+bounded() { # <tag> <raw> <limit s> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3; shift 3
+  local A0=$(av) D0=$(dk) T0 LEAST LEASTD WHY="" PID X A D E
+  { echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"; echo "COMMAND $*"; echo "BOUNDS stopped after $LIMIT s (what is left of the lead's 300 s for the one); stopped under 1600 MB available; not started under 5000 MB available or 2000 MB free on /"; echo "START $(now) available $A0 MB (the available column), disk $D0 MB free on /"; } > $RAW
+  if [ "$A0" -lt 5000 ] || [ "$D0" -lt 2000 ] || [ "$LIMIT" -lt 1 ]; then echo "NOT STARTED: under a floor or nothing left of the bound" >> $RAW; echo "$TAG NOT STARTED (floor or bound)"; return 3; fi
+  T0=$(date +%s); LEAST=$A0; LEASTD=$D0
+  setsid env "$@" >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    D=$(dk); [ "$D" -lt "$LEASTD" ] && LEASTD=$D
+    E=$(( $(date +%s) - T0 ))
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s): NOT REPORTED"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"; echo "END $(now), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk at the least $LEASTD MB, now $(dk) MB free on /, read each second"; echo "Headset: UNKNOWN"; } >> $RAW
+  echo "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW | cut -c1-200) | $(grep -E 'Duration' $RAW | sed 's/^ *//' | cut -c1-40) | $(grep -E 'Test Files |Tests ' $RAW | sed 's/^ *//' | tr '\n' ' ')"
+  return $X
+}
+Q=/home/user/probes/zz_potcast.print11.test.ts
+ALL=300
+[ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; exit 7; }
+[ "$(pgrep -fc 'still-file|still-strip|flat-file|chrome|vitest|tsc')" = 0 ] || { echo "NOT STARTED: something runs"; exit 6; }
+[ "$(sha256sum $Q | cut -c1-64)" = bd7ed022e2ab57c562950c78edde464f2e10c9b96040df4e2efba7ef6e962af9 ] || { echo "NOT STARTED: the probe is not the eleventh print"; exit 5; }
+echo "BEFORE at $(now): memory $(av) MB on the available column (floor 5000 before the start), $(dk) MB free on / (floor 2000); running of mine: $(pgrep -fc 'vitest|tsc|chrome')"
+[ "$(av)" -ge 5000 ] && [ "$(dk)" -ge 2000 ] || { echo "NOT STARTED: under a floor"; exit 4; }
+TALL=$(date +%s)
+left() { echo $(( ALL - ( $(date +%s) - TALL ) )); }
+DONE=0
+for H in ${1:-07307998cb2eca1b0b812caa47e09c7a6c1c002a}; do
+  S=$(git rev-parse --short=8 $H)
+  git checkout -q --detach $H || { echo "STOP: no checkout of $S; no later launch"; break; }
+  echo "TREE $(git rev-parse HEAD) at $(now), changes $(git status --short | wc -l)"
+  cp $Q tests/zz_potcast.test.ts
+  R=$P/b7883.potcast.$S.s2.raw.txt
+  T=$P/b7883.potcast.$S.s2.ticks.txt
+  if ls $P/b7883.potcast.$S.s2.* >/dev/null 2>&1; then rm -f tests/zz_potcast.test.ts; echo "STOP: a print named b7883.potcast.$S.s2 is there already; no launch"; break; fi
+  bounded "eleventh print seed 2 on $S" $R $(left) ZZ_ALL=1 ZZ_SEED=2 ZZ_OUT=$T ZZ_SUM=$P/b7883.potcast.$S.s2.sum.txt ZZ_WIDE=52440,52520,-0.39886,0.02982,0.075 ZZ_WIDE_OUT=$P/b7883.potcast.$S.s2.wide.txt ZZ_RISE_OUT=$P/b7883.potcast.$S.s2.rise.txt ZZ_LAND_OUT=$P/b7883.potcast.$S.s2.land.txt ZZ_CROSS_OUT=$P/b7883.potcast.$S.s2.cross.txt ZZ_CROSSLAND_OUT=$P/b7883.potcast.$S.s2.crossland.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potcast.test.ts; X=$?
+  rm -f tests/zz_potcast.test.ts
+  echo "PROBE $Q sha256 $(sha256sum $Q | cut -c1-64); after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)" >> $R
+  [ "$X" = 0 ] || { echo "STOP: $S ended with EXIT $X; no later launch"; break; }
+  POTS=$(grep -c '^PUSH' $T 2>/dev/null); echo "$S: pots $POTS, lines $(wc -l < $T 2>/dev/null), sha256 $(sha256sum $T | cut -c1-64)"
+  [ "${POTS:-0}" -gt 0 ] || { echo "STOP: the print gave no pot on seed 2 on $S; no later launch"; break; }
+  DONE=$((DONE+1))
+done
+echo "ALL: $DONE of 1 ended with EXIT 0 and a pot, $(( $(date +%s) - TALL )) s by the wall of $ALL for the one"
+git checkout -q twentyone/local-fan-fourth
+echo "HOME $(git rev-parse HEAD) on $(git rev-parse --abbrev-ref HEAD) at $(now), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|tsc')"
+echo "AFTER at $(now): memory $(av) MB on the available column, $(dk) MB free on /"
+echo ALL DONE
