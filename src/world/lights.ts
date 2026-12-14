@@ -1463,13 +1463,6 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                         "  float sgMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep);",
                       ]),
                   `  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}), sgMask);`,
-                  ...(manKey === "donnie"
-                    ? [
-                        "  float dnNeckY = 1.0 - smoothstep(-0.170, -0.158, vHeadRestPos.y);",
-                        "  float dnNeckMask = dnNeckY * sgMask;",
-                        "  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.554, 0.410, 0.299), dnNeckMask);",
-                      ]
-                    : []),
                   ...(vinceRoughLidCreaseOn
                     ? [
                         "  {",
@@ -1656,7 +1649,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                 : "";
             const donnieHandLift =
               entry.man === "donnie"
-                ? `\n    float bsDonnieL = (1.0 - bsUp) * bsNearFelt * bsSkinMask;\n    vec3 bsDonnieLScale = mix(vec3(1.0), vec3(1.46), bsDonnieL);\n    reflectedLight.directDiffuse *= bsDonnieLScale;\n    reflectedLight.indirectDiffuse *= bsDonnieLScale;\n    float bsDonnieNeck = smoothstep(1.02, 1.10, vBodySkinWorldPos.y) * bsShadow * bsSkinMask;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uBodySkinLamp * ${DONNIE_NECK_FILL_STRENGTH.toFixed(3)}) * bsDonnieNeck;`
+                ? `\n    float bsDonnieL = (1.0 - bsUp) * bsNearFelt * bsSkinMask;\n    vec3 bsDonnieLScale = mix(vec3(1.0), vec3(2.08, 1.26, 1.58), bsDonnieL);\n    reflectedLight.directDiffuse *= bsDonnieLScale;\n    reflectedLight.indirectDiffuse *= bsDonnieLScale;\n    float bsDonnieNeck = smoothstep(1.02, 1.10, vBodySkinWorldPos.y) * bsShadow * bsSkinMask;\n    reflectedLight.indirectDiffuse += diffuseColor.rgb * (uBodySkinLamp * ${DONNIE_NECK_FILL_STRENGTH.toFixed(3)}) * bsDonnieNeck;`
                 : "";
             let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", [
               "uniform vec3 uBodySkinLamp;",
