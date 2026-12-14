@@ -1,0 +1,59 @@
+B7824 (2): THE FORECAST, pushed before the one start
+The table's second builder, written 11:55:54 AM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET.
+
+THE START: tests/men.headdrawn.test.ts ALONE on 1679c4e3,
+ detached in the home tree, no file typed, by /tmp/b7824.sh
+ (sha256 327c7e0c8c4e1c1e1072ae887977844650ace24a0c8a8183
+ f8b1bf93acafe2e1; parsed, bash -n exit 0), which runs
+ NO_COLOR=1 npx vitest run --project unit
+ tests/men.headdrawn.test.ts
+ and ends it at 900 s, or under 2,000 MB on the available
+ column, or under 2,000 MB free on /. Its print:
+ /home/user/prints/b7824.headdrawn.1679c4e3.raw.txt. No
+ retry, no second start: the runner does not start if that
+ print is there.
+
+WHAT MY OWN PRINTS HOLD OF THIS FILE ALONE (STATED by my
+ prints; other commits than 1679c4e3)
+ B6718 4 on e3fcb0cf: 14 rows, 11 passed, 3 expected fail;
+  tests 878,353 ms; 883 s by the wall; least available
+  6,587 MB. The whole nights: seed 2 205.1 s, seed 1987
+  356.5 s, seed 3 300.6 s.
+ B6760 3 on cc4f98b7: 14 rows, 11 passed, 3 expected fail;
+  tests 926,914 ms; 931 s by the wall; least available
+  6,608 MB. Seed 2 217.6 s, seed 1987 376.6 s, seed 3
+  315.8 s; the file's lines grew at 227 s, 603 s and 920 s.
+ In p3 of B7817 (seven files in one process): seed 1987's
+  night took 394.3 s; the cut came after its lines.
+ By the file (1679c4e3, the lines named in the reads): the
+  rows of a whole night carry a limit of 900,000 ms each;
+  the file's own time is the sum of three nights and more.
+
+THE FORECAST
+ f1 ROWS: if it ends, 14 rows: 11 passed, 3 expected fail,
+    0 red.
+ f2 TIME: the file alone needs 880 to 960 s. The bound is
+    900 s. I forecast it is CUT AT THE BOUND, more likely
+    than not, having printed the nights of seed 2 (near 205
+    to 225 s) and of seed 1987 (near 355 to 395 s more) and
+    standing inside the night of seed 3, whose line is not
+    printed. If it ends it ends between 880 and 900 s.
+ f3 the least of the available column over 6,000 MB; the
+    least of / over 7,600 MB.
+ f4 no row red, no row timed out by its own limit, in what
+    is printed before the end or the cut.
+ f5 WHY IT DID NOT END IN p3, my best reading: alone it
+    needs about the whole of a 900 s bound (883 s and 931 s
+    in my two earlier starts), and in p3 it had that bound
+    together with six other files, whose rows' times sum to
+    770 s; at the cut it stood inside the third of its
+    three whole nights. The start can show that only so
+    far: if alone it ends or is cut inside the night of
+    seed 3 with no row red, the reading stands; a row red
+    or a stand-still earlier would speak against it.
+
+SAID BEFORE THE START: the bound ruled, 900 s, lies inside
+ the span the file alone took in my two earlier starts (883
+ and 931 s). I keep 900 s as ruled and start.

@@ -40,3 +40,9 @@ ROUND 2 (for the forecast; nothing is started by it)
     alone, the first 10.
  i. /home/user/prints/b6718.4.result.txt line 18 and
     b6760.3.result.txt line 55, whole.
+
+ROUND 2 AS MADE (11:55:54 AM MT): f, g, h, i read as named; h's
+ search past line 1530 gave one line number, 1566, not read.
+ The runner /tmp/b7824.sh is written and parsed (bash -n,
+ exit 0; a parse is not a start); it is pushed beside this
+ as b7824.sh.txt before it is run.

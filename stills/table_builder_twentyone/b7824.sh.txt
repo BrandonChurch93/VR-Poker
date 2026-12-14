@@ -1,0 +1,60 @@
+#!/bin/bash
+# /tmp/b7824.sh   UNDER THE LEAD'S B7824 (2): ONE start, no retry, no second: tests/men.headdrawn.test.ts ALONE on
+# 1679c4e3, detached in the home tree, no file typed, no probe laid in, ended at 900 s by this runner. Not started
+# if its print is there already, if HEAD, changes, zz or running are not as ruled, or under 2,000 MB on the available
+# column or on /. Stopped under 2,000 MB available or under 2,000 MB free on /, and at 900 s; nothing is removed.
+# Memory and / read each second, the least of each printed; the count of lines the file has written is noted each
+# time it grows. A cut IS reported, as cut, with how far it came. git only before and after.
+cd /home/user/workspace/VR-Poker || exit 9
+P=/home/user/prints
+H=1679c4e3fd34e71cf96f8d71d0fc7d403cced40a
+F=tests/men.headdrawn.test.ts
+RAW=$P/b7824.headdrawn.1679c4e3.raw.txt
+LIMIT=900
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+appr() { echo "$(git status --short references/approved | wc -l) lines, $(cd references/approved && sha256sum -c MANIFEST.sha256 2>/dev/null | grep -c ': OK$') OK"; }
+[ -e "$RAW" ] && { echo "NOT STARTED: its print is there already; no second start"; exit 3; }
+[ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; exit 7; }
+[ "$(pgrep -fc 'still-file|still-strip|flat-file|chrome|vitest|tsc')" = 0 ] || { echo "NOT STARTED: something runs"; exit 6; }
+[ "$(appr)" = "0 lines, 15 OK" ] || { echo "NOT STARTED: approved $(appr)"; exit 5; }
+git cat-file -e $H:$F 2>/dev/null || { echo "NOT STARTED: $F is not on 1679c4e3"; exit 4; }
+A0=$(av); D0=$(dk)
+echo "BEFORE at $(now): approved $(appr); available $A0 MB (the available column); / $D0 MB; $F is on 1679c4e3"
+if [ "$A0" -lt 2000 ] || [ "$D0" -lt 2000 ]; then echo "NOT STARTED: under a floor"; exit 2; fi
+git checkout -q --detach $H || exit 8
+HD=$(git rev-parse HEAD); CH=$(git status --short | wc -l); ZZ=$(ls tests | grep -c '^zz_'); RUN=$(pgrep -fc 'vitest|tsc|chrome')
+echo "TREE $HD at $(now), changes $CH, zz $ZZ, running $RUN"
+if [ "$HD" != "$H" ] || [ "$CH" != 0 ] || [ "$ZZ" != 0 ] || [ "$RUN" != 0 ]; then
+  echo "NOT STARTED: HEAD, changes, zz or running not as ruled"
+else
+  { echo "HEAD $HD changes $CH zz $ZZ running $RUN"; echo "COMMAND NO_COLOR=1 npx vitest run --project unit $F"
+    echo "BOUNDS stopped after $LIMIT s; stopped under 2000 MB available or 2000 MB free on /"
+    echo "START $(now) available $A0 MB (the available column), disk $D0 MB free on /"; echo; } > $RAW
+  BASE=$(wc -l < $RAW); T0=$(date +%s); LEAST=$A0; LEASTD=$D0; WHY=""; GROW=""; LAST=0
+  setsid env NO_COLOR=1 npx vitest run --project unit $F >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    D=$(dk); [ "$D" -lt "$LEASTD" ] && LEASTD=$D
+    E=$(( $(date +%s) - T0 ))
+    L=$(( $(wc -l < $RAW) - BASE )); if [ "$L" != "$LAST" ]; then GROW="$GROW ${E}s:$L"; LAST=$L; fi
+    if [ "$A" -lt 2000 ]; then WHY="CUT BY THE MEMORY FLOOR at $E s: $A MB available"; fi
+    if [ "$D" -lt 2000 ]; then WHY="CUT BY THE DISK FLOOR at $E s: $D MB free on /"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="CUT BY THE TIME BOUND at $E s (bound $LIMIT s)"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"
+    echo "LINES WRITTEN BY THE FILE, as second:count of lines so far (read each second):$GROW"
+    echo "END $(now), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk at the least $LEASTD MB, now $(dk) MB free on /, read each second"
+    echo "Headset: UNKNOWN"; } >> $RAW
+  echo "THE ONE START: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW | cut -c1-220)"
+  echo "LINES:$GROW"
+  echo "ROWS: $(grep -E 'Test Files |Tests |Duration' $RAW | sed 's/^ *//' | cut -c1-90 | tr '\n' '|')"
+fi
+git checkout -q twentyone/local-fan-fourth
+echo "HOME $(git rev-parse HEAD) on $(git rev-parse --abbrev-ref HEAD) at $(now), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|tsc|chrome'), approved $(appr)"
+echo ALL DONE
