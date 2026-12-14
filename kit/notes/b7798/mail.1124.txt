@@ -1,0 +1,28 @@
+DISK: 1,824 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part: where the rise of 11:23:47 AM's mail is drawn: which paths start with no "by".
+FOUND: by file, among the money only the PLAYER's own pushed stacks have no "by"; every pot or stack sent back carries one (for the player, the dealer's). One of my three forecasts FELL.
+PAPER: agent/blender-table-trial-payhold0743 3509ddf841e49191ff7a45c87e1181b0defde0a3 (45.344; its forecast in 45.343 at e72efe53, pushed first). File: kit/notes/b7798/a344.md.
+GUARD: none found.
+
+BY FILE, src/scenes/table/index.ts on 8f1ae744, zero starts:
+- l.52 byOf(seat, kind): the seat, or the dealer where the seat is "You".
+- no "by" (undefined) for "You": l.67 a discard; l.99 a fold's cards; l.106 to l.108 pushToPot.
+- with a "by": l.109 stacks slid back (byOf, "take_back"); l.116 stacks returned (byOf); l.122 a top up (the man, "top_up"); l.171 the pot to each winner (byOf, "pot").
+FORECASTS of 45.343: "the player's own pushes where he has not pushed the stacks himself have no by": STOOD (l.108). "The pot pushed to the player has no by": FELL (l.52, l.171: the dealer's). "The pot pushed to a man carries one": STOOD.
+So, by file, the world's path is the drawn one for the player's own pushed stacks, his fold's cards and his discards; a man's push and every pot going out are drawn by a man's move. Whether a "by" always finds a giver (onmove.ts l.15) is the men's side: NOT READ.
+
+SLIPS: (1) in my 11:23:47 AM mail I wrote "rg and the print say l.1963"; then only the print said it. rg -n says it now: draw.ts l.1963. (2) For this mail my first clock read (11:24:52 AM) shared its tool block with another call; I read it again alone and use that one.
+
+NEXT, to be named with its forecast in 45.345 before it is made: the sum of the player's own push of five alone on the world's path (You's spots, layout.ts), counting the rises on one count as sum33 did for a man.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:24 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 3509ddf84, 11:24:26 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 3509ddf8, kit/notes/NOTMET.table.md, 145 lines; nothing taken off; Added 45.344.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:24:56 AM MT, Dec 14.
