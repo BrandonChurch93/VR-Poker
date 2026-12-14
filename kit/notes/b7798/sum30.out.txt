@@ -1,0 +1,34 @@
+Donnie grabs 1 s 0: over nothing 0 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(1, '14', 58, 30), (2, '12', 59, 33), (3, '13', 60, 36), (5, '10', 60, 39), (7, '11', 61, 42)]
+Vince  grabs 1 s 0: over nothing 0 stacks; under is another man's 3; [level, stack, drawn lands, world rests] [(1, '12', 53, 33), (1, '14', 60, 31), (4, '13', 55, 36), (6, '10', 54, 39), (8, '11', 52, 42)]
+Sal    grabs 1 s 0: over nothing 0 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(2, '14', 64, 31), (3, '12', 65, 34), (5, '13', 57, 36), (6, '10', 60, 39), (7, '11', 60, 42)]
+Donnie grabs 1 s 0.5: over nothing 0 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(1, '14', 51, 30), (2, '12', 52, 33), (3, '13', 53, 36), (5, '10', 52, 39), (7, '11', 54, 42)]
+Vince  grabs 1 s 0.5: over nothing 0 stacks; under is another man's 3; [level, stack, drawn lands, world rests] [(1, '12', 45, 33), (1, '14', 52, 31), (4, '13', 48, 36), (6, '10', 47, 39), (8, '11', 45, 42)]
+Sal    grabs 1 s 0.5: over nothing 1 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(2, '14', 57, 31), (3, '12', 57, 34), (5, '13', 50, 36), (6, '10', 53, 39), (7, '11', 52, 42)]
+         11 (level 7) lands 52, under it 10 lands 53: 1 counts
+Donnie grabs 1 s 1: over nothing 0 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(1, '14', 47, 30), (2, '12', 47, 33), (3, '13', 47, 36), (5, '10', 46, 39), (7, '11', 47, 42)]
+Vince  grabs 1 s 1: over nothing 0 stacks; under is another man's 3; [level, stack, drawn lands, world rests] [(1, '12', 44, 33), (1, '14', 45, 31), (4, '13', 44, 36), (6, '10', 42, 39), (8, '11', 44, 42)]
+Sal    grabs 1 s 1: over nothing 1 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(2, '14', 50, 31), (3, '12', 50, 34), (5, '13', 49, 36), (6, '10', 47, 39), (7, '11', 48, 42)]
+         10 (level 6) lands 47, under it 13 lands 49: 2 counts
+Donnie grabs 2 s 0: over nothing 0 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(1, '14', 58, 30), (2, '12', 59, 33), (3, '13', 60, 36), (5, '10', 104, 39), (7, '11', 105, 42)]
+Vince  grabs 2 s 0: over nothing 0 stacks; under is another man's 3; [level, stack, drawn lands, world rests] [(1, '12', 53, 33), (1, '14', 60, 31), (4, '13', 55, 36), (6, '10', 94, 39), (8, '11', 92, 42)]
+Sal    grabs 2 s 0: over nothing 0 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(2, '14', 64, 31), (3, '12', 65, 34), (5, '13', 57, 36), (6, '10', 104, 39), (7, '11', 104, 42)]
+Donnie grabs 2 s 0.5: over nothing 0 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(1, '14', 51, 30), (2, '12', 52, 33), (3, '13', 53, 36), (5, '10', 96, 39), (7, '11', 98, 42)]
+Vince  grabs 2 s 0.5: over nothing 0 stacks; under is another man's 3; [level, stack, drawn lands, world rests] [(1, '12', 45, 33), (1, '14', 52, 31), (4, '13', 48, 36), (6, '10', 87, 39), (8, '11', 85, 42)]
+Sal    grabs 2 s 0.5: over nothing 1 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(2, '14', 57, 31), (3, '12', 57, 34), (5, '13', 50, 36), (6, '10', 97, 39), (7, '11', 96, 42)]
+         11 (level 7) lands 96, under it 10 lands 97: 1 counts
+Donnie grabs 2 s 1: over nothing 0 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(1, '14', 47, 30), (2, '12', 47, 33), (3, '13', 47, 36), (5, '10', 90, 39), (7, '11', 91, 42)]
+Vince  grabs 2 s 1: over nothing 0 stacks; under is another man's 3; [level, stack, drawn lands, world rests] [(1, '12', 44, 33), (1, '14', 45, 31), (4, '13', 44, 36), (6, '10', 82, 39), (8, '11', 84, 42)]
+Sal    grabs 2 s 1: over nothing 0 stacks; under is another man's 2; [level, stack, drawn lands, world rests] [(2, '14', 50, 31), (3, '12', 50, 34), (5, '13', 49, 36), (6, '10', 91, 39), (7, '11', 92, 42)]
+== three men on one count (the test's case), all fifteen
+grabs 1 s 0: drawn landed over a stack not yet drawn landed: 3 of 12 stacks over level 1; counts [5, 6, 9]; no stack found under: 0
+         (9, 'Vince.11', 8, 52, 'Donnie.11', 61)
+         (6, 'Vince.10', 6, 54, 'Donnie.10', 60)
+         (5, 'Vince.13', 4, 55, 'Donnie.13', 60)
+grabs 1 s 0.5: drawn landed over a stack not yet drawn landed: 4 of 12 stacks over level 1; counts [1, 5, 5, 9]; no stack found under: 0
+grabs 1 s 1: drawn landed over a stack not yet drawn landed: 4 of 12 stacks over level 1; counts [2, 3, 3, 4]; no stack found under: 0
+grabs 2 s 0: drawn landed over a stack not yet drawn landed: 3 of 12 stacks over level 1; counts [5, 10, 13]; no stack found under: 0
+         (13, 'Vince.11', 8, 92, 'Donnie.11', 105)
+         (10, 'Vince.10', 6, 94, 'Donnie.10', 104)
+         (5, 'Vince.13', 4, 55, 'Donnie.13', 60)
+grabs 2 s 0.5: drawn landed over a stack not yet drawn landed: 4 of 12 stacks over level 1; counts [1, 5, 9, 13]; no stack found under: 0
+grabs 2 s 1: drawn landed over a stack not yet drawn landed: 3 of 12 stacks over level 1; counts [3, 7, 8]; no stack found under: 0
