@@ -107,3 +107,20 @@ ONE SEARCH AND TWO READS MORE, NAMED FIRST:
     pileAhead's line 600.
  h9 standsYet is defined in things.ts and reads a
     field of the thing's path (data.path or a tick).
+
+r6, c4 AND r7 MADE 3:57:34 PM MT; written 3:58:00 PM MT.
+FALLEN, written before anything further:
+ h4 FELL: the rule's body does pass a thing by for
+    being under way. Line 652 of things.ts on the
+    top: a thing is passed by when g.heldBy is not
+    null, or it has data.path and does not
+    standsYet(g), or its where is neither "table"
+    nor "floor".
+ STOOD: h8 (line 652 is line 600 word for word);
+    h9 (standsYet is line 169 of things.ts: where is
+    "table", heldBy is null, and either no data.path
+    or data.takeSince is a number); h6 (it leaves
+    out by "path" and by "where"); h2.
+ c4 names standsYet on lines 169, 600, 651, 652 and
+ 1957 of things.ts.
+NO READ MORE IS NAMED. The paper follows.
