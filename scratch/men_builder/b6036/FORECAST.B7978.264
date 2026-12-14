@@ -1,0 +1,9 @@
+FORECAST.B7978.264 (men_builder, 4:53 PM MT, Dec 14). B7978 3 (a), THE SECOND LINE: the words, pushed before the greps. DM1 STOOD: src/scenes/sal/built/index.ts l.59 to 61 builtSal(options) gives back a function (the man's drawer); the imports sit inside that function: l.76 import("./load") when no load is handed in (load.ts imports man.ts by a static import), l.81 import("./man"). So wrist.ts loads only when a drawer made by builtSal() is RUN. clipsteps.tool.ts: l.43 is inside sipsOfFile (called by tableText l.64, 66), l.92 inside armsOfFile.
+READS, by git grep -n at 07307998:
+1. builtSal or makeManSystem over src, tests, tools (cap 120 lines, 200 letters): who calls builtSal, who makes a man's system.
+2. the word drawer over src/scenes and src/core (cap 80): where a system runs the drawer it was given.
+3. In the 51 tests and the 7 links named in FORECAST.B7978.263: builtSal, builtState, builtCigarTip, setStepped, shippedFiles, makeManSystem, sipsOfFile, armsOfFile, tableText, armsText, drawer, scenes/sal followed by a quote or a slash, core/systems, capture/api (cap 400).
+4. In src/scenes/men/clipsteps.tool.ts: its lines that hold export, sipsOfFile( or armsOfFile( (cap 40).
+5. A SUM by python3 over my prints b7969.names.txt and b7969.imports.txt: for each of the 51, whether by static imports at any depth it comes to a file that calls builtSal (the files read 1 names).
+THE RULE I PUT TO EACH TEST: CALLS = by file its own code, or a helper it calls, runs a drawer made by builtSal(), or sipsOfFile, armsOfFile or tableText; DOES NOT = it names none of these and by static imports comes to no file that calls builtSal; NOT TOLD = it comes to a caller of builtSal but whether the drawer is run is not to be read from the lines read.
+FORECAST: DM6 the link files src/scenes/room/shapes.ts, src/scenes/table/draw.ts and src/scenes/sal/puppet/api.ts take from built/index.ts a name other than builtSal (7 in 10).
