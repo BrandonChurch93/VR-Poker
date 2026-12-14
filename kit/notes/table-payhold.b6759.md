@@ -9966,3 +9966,11 @@ FORECAST (45.433) beside it: "money.ts is the one file of src/scenes/table that 
 READ, named here first: git diff --stat 0743e0b4 8f1ae744 (the whole tree; names and counts only; no file of another's folder opened), to say whether src/core/instances.ts (entry 9), src/game or config/showcase.json, read this turn on the scratch tree, differ from the joined tree's.
 FORECAST, before it: the whole diff names money.ts and files under tests or kit only; nothing under src/core, src/game or config.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.435 (1:03:50 PM MT, Dec 14) the whole tree's diff, result; one ancestry read named; no start
+READ: git diff --stat 0743e0b4 8f1ae744: 3 files changed, 125 in, 8 out: src/main.ts (2 in), src/scenes/table/money.ts (44 in, 8 out), tests/table.potpairs.test.ts (79 in, a scratch row of mine, in no list).
+FOUND: nothing under src/core, src/game or config differs, so entry 9 (src/core/instances.ts) and the reads of src/game and config/showcase.json are of the joined tree's own files. src/main.ts differs by 2 lines in: not my folder and not typed by me as far as I hold; 45.426 found the joined top 07307998 to be 0743e0b4 and two commits that change src/main.ts by 2 lines only.
+FORECAST (45.434) beside it: "money.ts and files under tests or kit only": FELL at src/main.ts. "Nothing under src/core, src/game or config": STOOD.
+READ, named here first (no fetch, writes nothing): git merge-base --is-ancestor 07307998 8f1ae744 and 0743e0b4 8f1ae744, each run on its own line with its own exit status printed; git diff --stat 07307998 8f1ae744.
+FORECAST, before it: 07307998 is an ancestor of 8f1ae744 (the scratch tree stands on the joined top), and the diff from 07307998 names money.ts and tests/table.potpairs.test.ts only.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
