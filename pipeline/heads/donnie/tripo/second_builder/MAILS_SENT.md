@@ -3023,3 +3023,18 @@ searches. First texel to clip: 3.85 on the film cheek patch, 4.27 rough,
 1.342 (film), 1.355 (rough); 5 in 100 clip at 1.383 on both. My grids'
 greatest red, 1.35, is at the first clip. No bar MET. By pgrep nothing
 runs. The loader in node follows.
+
+## Mail on B7827 5 (i) (the loader in node), words committed before sending, 12:25 PM MT Dec 14
+(144 words by wc -w)
+
+B7827 5 (i), the loader in node, 12:25 PM MT, root 1948 MB free. MISSES
+first: my B7816_3_4_1 said a broken picture could fail the parse in 19
+files; WRONG for the picture's content; its bracket is OWED. The stand-in
+is SEEN in five places, not line by line in all nineteen. Paper 75a72d424,
+item 29adf025e. FOUND, by file and one trial on plain node: the loader
+decodes NO picture in node. The tests set createImageBitmap to a 1 by 1
+stand-in; three's loader hands it the bytes; no px are made. The page's
+film head, my scratch film head and the page's head with its four pictures'
+bytes zeroed in memory parse alike. So no repaint can fail these parses,
+and no parse in node sees a bad picture. F208 to F212 stood. No bar MET. By
+pgrep nothing runs. 5 (ii) follows.
