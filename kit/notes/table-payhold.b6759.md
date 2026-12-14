@@ -8796,3 +8796,19 @@ FORECAST, pushed before the sum (by sum, weak; the world's way; the pot of the t
 - in a stack of his other pile: 12 to 24 in all.
 No read of the repo is needed beyond those made.
 Nothing named, offered or laid. No bar MET.
+
+## 45.291 (10:41:45 AM MT, Dec 14) THE WAY OUT OF A SPLIT POT, summed: kit/notes/b7798/sum24.py, sum24.out.txt. By sum, weak. No start, no line typed. NOT MET: one line Added (45.291), 129 lines, nothing taken off
+8f1ae744's places, two winners, 7 each, stack.Vince.14 stays (the six orders of two men):
+| to | in a piece that still lies in the pot | taken from under one that still lies over its middle | both on their way of 91 (two men's) | in a stack of a winner's other pile |
+|---|---|---|---|---|
+| Donnie and Vince | 0 | 0 | 41 (5) | 13 |
+| Vince and Donnie | 0 | 0 | 37 (1) | 16 |
+| Donnie and Sal | 0 | 0 | 38 (3) | 13 |
+| Sal and Donnie | 0 | 0 | 37 (2) | 16 |
+| Vince and Sal | 0 | 0 | 40 (4) | 15 |
+| Sal and Vince | 0 | 0 | 40 (4) | 15 |
+Three winners, 5 each: 0; 0; 35 of 105 (7); 15. bad9bef0 as typed, to Donnie and Vince: 0; 0; 42 (6); 14. LOWEST, to Donnie and Vince: 0; 2; 38 (2); 16.
+The 2 of LOWEST: a piece begins its way from under a piece that still lies over its middle; no count sees it IN that piece (its first step up is over a stack's height), so the first column stays 0.
+FORECASTS of 45.290: "2 to 8 in a piece that still lies": FELL by 2 (0). "10 to 25 both on their way": FELL by 12 (37 at the least). "12 to 24 in his other pile": STOOD (13 to 16).
+NO SECOND ROAD for sum24's numbers: one sum.
+Nothing named, offered or laid. No bar MET.
