@@ -1,0 +1,14 @@
+FORECAST.B7813.10 (men_builder, 11:14 AM MT, Dec 14): the next FOUND, NOT MENDED of my own papers, F1 of PAPER.B7813.4 (a payment on the count of the man's top up is stamped "top up" and carries no steps). On paper, by file, no start. Pushed before the reads.
+READS, at most 330 lines, cut at 200 letters:
+- src/scenes/table/handsteps.ts 380-434 (the stamp) and the lines an rg for the words "top up", topUp, top_up, action points at in that file.
+- src/scenes/table/index.ts 100-123 (ante_paid, move, man_tops_up) and the lines an rg for the words byOf, bringStacks, pushStacks, payStacks points at in index.ts and money.ts, at most 60 lines.
+- rg in src/game (browser-named left out) for the words man_tops_up, topUp, tops_up; the lines it points at, at most 60 lines.
+- rg in src/scenes/sal/puppet/respond.ts and system.ts for the words man_tops_up, "top up", ante_paid, must; the lines it points at, at most 70 lines.
+- rg -n in tests (browser-named left out) for the words man_tops_up, "top up", top_up together with ante or call on one line or in one file's title, by rg -l first, at most 40 lines.
+FORECAST
+- W1. The game sends man_tops_up and the payment (ante_paid or move) on ONE tick, the top up first.
+- W2. The men's step answers the top up with the action "top up" (must) and the payment with its own action; on the count the stamp is written the man's action reads "top up", so the payment's stacks take the top up's name.
+- W3. The stamp is written once for a push and not again when the man's action changes.
+- W4. For Vince and Donnie "top up" has no steps (their top up stays on paper, B7042); for Sal the giver gives steps to stacks of kind top_up only, so his ante beside them gets none.
+- W5. No test of record holds a payment on a top up's count.
+- W6. The least change on paper is 6 lines or fewer in ONE file; whose it is is NOT RULED and I name no owner.
