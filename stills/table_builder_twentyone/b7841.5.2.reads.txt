@@ -170,3 +170,23 @@ with KEY left out; a search prints name and line alone)
  g1 more than one kept probe of the pot cast lies there
     (print3 to print10 at the least), and the lines that
     close a piece are not at one line number in them.
+
+ROUND 3 MADE 1:39:30 PM MT. Written 1:39:42 PM MT. Nothing fell.
+ g1 STOOD: print2 to print7 answer in the first 60 lines
+    (the cut; print8 and on not printed); the lines in
+    question: print2 201 to 204; print3 272 to 275;
+    print4 and print5 244 to 247; print6 261 to 264;
+    print10 400 to 403.
+
+ROUND 4, NAMED BEFORE IT IS MADE (my own probes)
+ a8 sed -n '240,256p' /home/user/probes/
+    zz_potcast.print4.test.ts | cut -c1-200
+ a9 sed -n '396,412p' /home/user/probes/
+    zz_potcast.print10.test.ts | cut -c1-200
+ FORECAST
+ h1 print4 closes a piece when the world has it at rest
+    and the drawn has not stepped for 8 ticks, whether
+    or not the drawn is where the world has it.
+ h2 print10 asks one thing more before it closes: that
+    the drawn be at the world's place (within some
+    small measure), or that no hand's step is to come.
