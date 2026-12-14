@@ -50,3 +50,27 @@ ONE READ MORE, NAMED BEFORE IT IS MADE:
     piece with no "alone" can still be cut by
     aloneSteps).
  x2 aloneFrom ends by line 56.
+
+THE READ r2 MADE 3:28:36 PM MT; written 3:28:59 PM MT.
+FALLEN, written before anything further:
+ x1 FELL: line 136 is a comment inside drawnOnMove
+    (lines 127 on) on a card's way from a hand; it
+    asks aloneSteps of nothing.
+ x2 STOOD (aloneFrom is lines 50 to 55; it writes
+    "alone: true" and cuts the move at a tick "at").
+ SEEN IN r2: lines 57 to 64 begin a comment headed
+ "THE DRAWN STACK WAITS FOR THE TICK ITS MAN'S SCENE
+ NAMES (the lead's B2817 (1); handsteps.ts,
+ registerTouchTick)".
+ONE READ MORE, NAMED BEFORE IT IS MADE:
+ r3 git show 07307998:src/scenes/table/onmove.ts,
+    lines 65 to 125, each cut at 260 (the rest of
+    that comment and the function under it).
+ FORECAST
+ y1 the function under it, for a stack with a tick
+    named later than its first move, gives either
+    the giver's steps or aloneFrom(move, a tick): a
+    move that goes alone from ONE tick, with no nth
+    in it.
+ y2 that function is asked by onMoveOf or is onMoveOf
+    (the one drawnOnMove asks in line 128).
