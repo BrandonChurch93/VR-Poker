@@ -98,3 +98,38 @@ ROUND 4, named before it is made:
     the drawn head's own by under 0.1 mm on each seed and
     say what makes it (a step of the sum against the drawn
     head's smoothing, or the like).
+
+ROUND 4 MADE 12:53:11 PM MT, as named: a gave 26 lines or
+ fewer of the commit's words; b the nine ranges. Written
+ 12:53:34 PM MT.
+FALLEN, written before any further read:
+ e9 FELL in part: the ranges I named end at line 346, where
+    the remark on the move row only begins; what makes the
+    difference is not within them. The three differences
+    by the row's own names (line 373): 0.030, 0.067 and
+    0.068 mm (29.724-29.694, 50.812-50.745, 50.805-50.737,
+    sums by hand of the file's STATED numbers): under 0.1
+    mm STOOD.
+ e8 STOOD on the commit's words (3cd51fb6: the 15 mm row's
+    mark off; the move row it.fails, NOT MET, B3413, B3435).
+
+ROUND 5, named before it is made:
+ a. git show 07307998:tests/men.headdrawn.test.ts, lines
+    326 to 358, folded at 190 columns.
+ b. grep -c '\.fails' of the file at 3cd51fb6 and at its
+    first parent (2 counts); git log -1 --format='%h %s'
+    of 3cd51fb6^, cut at 110 columns.
+ c. git log --format='%h %ad %an %s' --date=short
+    -S'B3455 (1); read on the line' 07307998 -- the file,
+    cut at 110 columns, 5 lines at most.
+ d. git log --format='%h %ad %s' --date=short
+    3cd51fb6^..07307998 -- the file, cut at 100 columns,
+    counted, 30 lines at most shown.
+ FORECAST
+ e10 the remark at 344 on names the tick of each largest
+     move and says the two are on the same tick and what
+     the sum lays there that the drawn head does not.
+ e11 the counts of b are 1 and 1 (the mark moves from one
+     row to the other in 3cd51fb6).
+ e12 c gives 1 commit, of December 8, later than 3cd51fb6.
+ e13 d gives 4 to 12 commits.
