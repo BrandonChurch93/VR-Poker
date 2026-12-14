@@ -1,0 +1,38 @@
+B7824 (3)(ii): WHOSE src/scenes/table/index.ts AND cards.ts
+ARE, by the kit
+On paper. No start; nothing typed. The table's second
+builder, written 12:20:01 PM MT, Monday December 14. Nothing
+called MET or NOT MET.
+
+MY MISSES: none new.
+GUARD: nothing in B7824 3 (ii) differs from my papers.
+
+IN A LINE: NOT MINE. By the kit both files lie in one unit
+folder, src/scenes/table/, and a unit folder has one owner
+at a time; by your B7575 (3) that owner is the first
+table's builder.
+
+BY FILE (the joined top 07307998; reads named first in
+b7824.3.reads.txt, rounds 3 to 5):
+ kit/05-ARCHITECTURE.md l.20: "One owner per folder, so
+  agents can work at once."
+ kit/05-ARCHITECTURE.md l.29: "src/scenes/<unit>/ one
+  folder per unit: loading, staging, actions, timing (build
+  team)"
+ kit/05-ARCHITECTURE.md l.55: "One agent per unit folder at
+  a time. The split may be changed if one owner per folder
+  is kept and the change is logged."
+ The kit's lines I read name no builder for the table's
+ folder; parts/PARTS.json holds no line with the word owner
+ (git grep -c, 0). The name is STATED by your B7575 (3),
+ not by a kit line I read. kit/PROGRESS.md holds 1,428
+ lines with the word; I did not read them.
+
+SO, as you ruled for "not yours": I have not opened
+index.ts 244 to 259 or cards.ts 817 to 846; the men's
+builder's reading stays STATED by him, NOT CAST by me; the
+least change and the tests that read those lines are the
+first table's builder's to say. I send him nothing.
+
+STATE at 12:20:01 PM MT: available column 7160 MB; / 7669 MB;
+ home 7a5b884d; changes 0; zz 0; nothing running.

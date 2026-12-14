@@ -149,3 +149,14 @@ ROUND 5, for (ii), named before it is made:
  r. git grep -n -e 'scenes/' 07307998 --
     kit/05-ARCHITECTURE.md: the first 12 lines, each cut at
     300 letters.
+ROUND 5 AS MADE (12:20:01 PM MT): q 6 lines; r 1 line.
+
+ROUND 6, for (iii), named before it is made. Whether I hold
+a print of another start of the kind B7817 4 was summed on:
+ s. ls of /home/user/prints (names with KEY left out) for
+    names holding fingers, or holding .pts., with wc -l of
+    each; the first 30.
+ t. /tmp/b7817d.py and /tmp/b7807.py: a search for the
+    lines that open a file of /home/user/prints (grep -n
+    prints/), the lines themselves cut at 200, the first 12
+    of each.
