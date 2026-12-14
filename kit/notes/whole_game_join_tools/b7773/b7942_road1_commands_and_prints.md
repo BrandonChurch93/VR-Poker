@@ -39,7 +39,7 @@ folder `dist`), and is here a FORECAST of the publisher's print. A fetch would s
 - PASS, exit 0 (line 134): `  served: the game's page`, then `  the game is the top page: …` or `inside a
   frame: …` (line 123), `  the game says: ready` (124), `  xr-spatial-tracking where the game is: <allowed
   or not>; navigator.xr present: <true or false>; canvas …` (125).
-- Exit 2: `  served: a wall or an error, not the game` or `a page with no game canvas found` (line 104),
+- Exit 2: `  served: a wall or an error, not the game` or `a page with no game canvas found` (line 106),
   with `  title:` and `  text:` (127, 128). Exit 3: the game's page served, `the game says:` not `ready`.
   Exit 1: `The check could not run: …` (136), or no address (lines 33, 37).
 - Exit 0 does NOT ask that the permission is allowed: line 134 reads the game's state alone. Line 125 must
@@ -53,7 +53,7 @@ folder `dist`), and is here a FORECAST of the publisher's print. A fetch would s
   `(<url>; served: the game's page)`; or `UNKNOWN (the game was not served to this browser)` with `served:
   not the game (a wall, a bot check or an error)` (line 305); or `UNKNOWN (<error>)` (line 307). Never a
   failure.
-- Last line (421): PASS: `Hostcheck: PASS, N of N lines. Record: <file>`, exit 0 (as held, Dec 12, with
+- Last line (419): PASS: `Hostcheck: PASS, N of N lines. Record: <file>`, exit 0 (as held, Dec 12, with
   `--skip-build --strict`: `Hostcheck: PASS, 13 of 13 lines. Record: out/work/hostcheck/hostcheck.json`).
   FAIL: `Hostcheck: FAIL, k of N lines. Record: <file>`, exit 1. A wrong flag: the usage, exit 2
   (cli.mjs lines 79 to 82). Any other error: `Hostcheck failed: …`, exit 1 (line 84).
