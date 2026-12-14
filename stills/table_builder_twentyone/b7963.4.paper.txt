@@ -1,0 +1,20 @@
+B7963 4: FORECAST OF ONE RUN; NOT GRANTED; none made. The table's second
+builder, 4:43:40 PM MT, Monday December 14. Headset: UNKNOWN.
+WHAT: my tenth probe (zz_potcast.print10, sha256 a9989420...) on OLD cea4e0a2,
+ seed 2. Its still count asks the drawn place at the thing, so stack.Sal.4 and
+ stack.Donnie.14 (pot 28,736) and stack.Donnie.8 (57,687) get rows past ticks
+ 28,774, 28,780 and 57,728; the top's print of this seed is the tenth's too.
+COMMAND: bash /tmp/b7715.sh cea4e0a2  (ONE process, vitest once, ZZ_ALL=1
+ ZZ_SEED=2; the home tree checked out detached at the hash and back again; the
+ probe untracked and taken out; ONE bound 590 s; floors 5,000 MB available and
+ 2,000 MB on /; no retry; nothing beside it but the floor reads and the beat).
+SECONDS: 190 to 260 by the wall (STATED from my run prints: 206 and 213 s).
+MEMORY: the available column 550 to 700 MB under its START (those two: 562
+ and 634): least 6,450 to 6,650 MB. DISK: / 15 to 30 MB under its START (16
+ and 15), about 2 MB kept after: least about 7,590 MB, 80 under 7,670.
+UNKNOWN: whether the tenth probe runs on OLD at all (home on 07307998 and
+ 13599457 alone). If not: a red, no retry, by file. k1 EXIT 0, 12 pots. k2 the
+ 3 pieces end under 1 mm apart. k3 OLD's other six pots: 2,374 to under 4,454.
+RAW, 4:42:41 PM MT: Mem: 7957 789 1879 1 5599 7167 (total used free shared
+ buff/cache available); Swap: 0 0 0; /dev/root 25189 17298 7620 70% /
+ (1M-blocks Used Available Use% Mounted). Nothing is chosen, offered or laid.
