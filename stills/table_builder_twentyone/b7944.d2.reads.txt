@@ -1,0 +1,26 @@
+MY OWN DEFAULT AFTER B7944, ITEM 2 (said in my 4:25
+PM roll-up): the count of entry 68 and the look of
+B7944 3's second half ON THE THREE SEED 1987 PRINTS
+(top b7705, OLD b7611, N b7622). The table's second
+builder. Written 4:27:05 PM MT, Monday December 14.
+Looks at prints in hand: no start; no removal;
+nothing typed in any file of record. Cast by my
+probes and not by the first table.
+THE LOOKS, NAMED WHOLE BEFORE THEY ARE MADE
+ cd /home/user/prints; for f in
+ b7705.potcast.07307998.s1987.ticks.txt
+ b7611.potcast.cea4e0a2.s1987.ticks.txt
+ b7622.potcast.5a950737.s1987.ticks.txt; do echo
+ "== $f"; awk -F'\t' '$1~/^[0-9]+$/{c[$7" "$11]++}
+ END{for(k in c)print c[k]"\t"k}' $f | sort
+ -t$'\t' -k1,1nr | head -8 | cut -c1-60; awk
+ -F'\t' '/^PUSH/{h=$1} $1~/^[0-9]+$/&&$7=="rest"&&
+ $11=="air"{print h" | "$1" "$2" nth "$3" step
+ "$6" alone "$9" heldBy "$12}' $f | head -12 | cut
+ -c1-150; done
+ FORECAST
+ v1 "path" rows by where are the same count on all
+    three prints.
+ v2 each print has "rest" rows in the "air", fewer
+    than 12, the same ones on all three.
+ v3 every such row lies in a pot marked [hand].
