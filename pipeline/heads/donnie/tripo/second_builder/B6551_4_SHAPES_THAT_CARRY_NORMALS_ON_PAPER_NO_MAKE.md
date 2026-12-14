@@ -20289,6 +20289,9 @@ boxes in A, B2 or G4. A paint on the jaw is inside the pressed
 sum and is not a plain factor there. A sum that undoes the
 knee on kept stills is the next paper. F187, F188 (by file),
 F189 stood. Nothing proposed in the light's file. No bar MET.
+[Bracket, 12:54 PM MT Dec 14 (B7827 5 (v)): where this says
+lights.ts, the file is src/world/lights.ts in the home tree;
+no other file of that name is meant.]
 - Tally: 816 cells, 185 not held, 5 not judged.
 
 ### B7827 1: the knee undone by sum, written 12:06 PM MT Dec 14: item 374
@@ -20327,6 +20330,14 @@ lightness: jaw (0.85, 1.00) 1.0061 and 1.0136 under; jaw
 to 0.994. F191, F192, F193 stood. A sum with the knee in on
 all four pictures is OWED. Nothing proposed in the light's
 file. No bar MET.
+[Bracket, 12:54 PM MT Dec 14 (B7827 5 (v)): the sum by hand is
+WRONG on part three. The jaw's patch and my sums' jaw factor
+lie on the JAW BOX ALONE (b7809.make.py lines 8 to 10;
+b7820.rule.py line 16; first said in B7827_3_0, MISSES 1). The
+under-the-jaw figures of the paint lines are of a paint NOT
+LAID. By hand from the jaw box's figures the knee RAISES part
+three's lightness by about 1.006; it does not lower it. Part
+two's 0.994 stands. A sum with the knee in stays OWED.]
 - Tally: 816 cells, 185 not held, 5 not judged.
 
 ### B7827 3: the one start and its drawn boxes, written 12:19 PM MT Dec 14: item 375

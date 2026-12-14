@@ -56,3 +56,7 @@ F189. A line of the head's bends the sum of light (it is not a
       of the head's found is a plain sum.
 
 No bar MET. Nothing named, offered or laid.
+
+[Bracket, 12:54 PM MT Dec 14 (B7827 5 (v)): where this says lights.ts,
+the file is src/world/lights.ts in the home tree; no other file of
+that name is meant.]

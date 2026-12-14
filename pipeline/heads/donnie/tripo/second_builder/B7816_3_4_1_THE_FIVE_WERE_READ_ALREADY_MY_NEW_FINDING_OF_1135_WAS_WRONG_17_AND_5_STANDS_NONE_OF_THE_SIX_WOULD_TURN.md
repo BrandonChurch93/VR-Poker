@@ -51,6 +51,12 @@ WHAT THE READ GIVES.
   READ (B7792_1 says the same): a repaint that broke the picture's
   own bytes could fail the parse in 19 files (the 17, men.headdrawn
   and scene.men.heads, by hand). NOT RUN.
+  [Bracket, 12:54 PM MT Dec 14 (B7827 5 (v)): WRONG for the
+  picture's content. Read and tried since, B7827_5_1_2_1 at
+  75a72d424: the loader decodes NO picture in node; the tests
+  hand it a 1 by 1 stand-in; a head whose four pictures' bytes
+  are zeroed parses the same. So no repaint of the picture can
+  fail these parses.]
 
 MENDED in place, the old words kept (five replaces): item 351's
 bracket twice ("my first count"); item 365 twice and STATE's entry

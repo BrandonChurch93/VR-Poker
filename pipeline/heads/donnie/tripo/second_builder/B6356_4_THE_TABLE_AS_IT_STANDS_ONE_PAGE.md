@@ -11758,6 +11758,9 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   sum and is not a plain factor there. A sum that undoes the
   knee on kept stills is the next paper. F187, F188 (by file),
   F189 stood. Nothing proposed in the light's file. No bar MET.
+  [Bracket, 12:54 PM MT Dec 14 (B7827 5 (v)): where this says
+  lights.ts, the file is src/world/lights.ts in the home tree;
+  no other file of that name is meant.]
 - Tally: 816 cells, 185 not held, 5 not judged.
 374. Added 12:06 PM MT Dec 14: B7827 1: the knee bites as the page stands; the two U agree when it is undone
   (a sum on kept stills; no start; nothing proposed in the light's file)
@@ -11796,6 +11799,14 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   to 0.994. F191, F192, F193 stood. A sum with the knee in on
   all four pictures is OWED. Nothing proposed in the light's
   file. No bar MET.
+  [Bracket, 12:54 PM MT Dec 14 (B7827 5 (v)): the sum by hand is
+  WRONG on part three. The jaw's patch and my sums' jaw factor
+  lie on the JAW BOX ALONE (b7809.make.py lines 8 to 10;
+  b7820.rule.py line 16; first said in B7827_3_0, MISSES 1). The
+  under-the-jaw figures of the paint lines are of a paint NOT
+  LAID. By hand from the jaw box's figures the knee RAISES part
+  three's lightness by about 1.006; it does not lower it. Part
+  two's 0.994 stands. A sum with the knee in stays OWED.]
 - Tally: 816 cells, 185 not held, 5 not judged.
 375. Added 12:19 PM MT Dec 14: B7827 3: the one start, four stills back in 300 s; the least setting as drawn FALLS on part two at rest by 0.021
   (one start SPENT, no retry; scratch heads NOT placed; no setting chosen)

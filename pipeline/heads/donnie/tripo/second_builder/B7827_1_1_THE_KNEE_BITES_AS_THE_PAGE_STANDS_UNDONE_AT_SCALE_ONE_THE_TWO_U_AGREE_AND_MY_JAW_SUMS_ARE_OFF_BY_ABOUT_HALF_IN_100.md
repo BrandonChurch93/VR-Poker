@@ -53,6 +53,13 @@ cheek over the jaw) about 0.994 of what my sums said; part
 three's lightness (the jaw over the box under it) about 0.993 to
 0.994, if the jaw's paint lies on both boxes. Shifts near 0.006;
 the two settings' rooms are 0.000058 and 0.000012.
+[Bracket, 12:54 PM MT Dec 14 (B7827 5 (v)): the sum by hand is WRONG
+on part three. The jaw's patch and my sums' jaw factor lie on the JAW
+BOX ALONE (b7809.make.py lines 8 to 10; b7820.rule.py line 16; first
+said in B7827_3_0, MISSES 1). The under-the-jaw figures of the paint
+lines are of a paint NOT LAID. By hand from the jaw box's figures the
+knee RAISES part three's lightness by about 1.006; it does not lower
+it. Part two's 0.994 stands. A sum with the knee in stays OWED.]
 
 FORECASTS. F190 fell in part (jaw 0.811, over half: stood; under
 the jaw 0.642, not under half: fell). F191 stood (0.0227 and
