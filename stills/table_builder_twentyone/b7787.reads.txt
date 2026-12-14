@@ -203,3 +203,17 @@ ROUND 11, named at 10:00:30 AM MT: listings, no start, no file opened
     prints that hold it (grep -l over /home/user/prints/*.txt,
     names with KEY left out), and the newest two by file time,
     name and TZ=America/Boise date -r '+%b %-d %-I:%M %p'.
+
+ROUND 11 as made, written at 10:01:18 AM MT
+ a made (kept as b7787.table2.raw.txt, 96 lines); b made, 33
+ lines. Two hashes stand in none of my prints by their first 8:
+ 800e0db1 and c8ebbb8e.
+
+ROUND 12, named at 10:01:18 AM MT: reads of my own papers, no start
+ a. ls /home/user/prints | grep -E
+    '^b(7346|7441|7474|7546|7599|7627|7634|7640|7650|7757)\.'
+    | grep -v -i KEY (names alone).
+ b. in those of a whose names end paper.txt or result.txt:
+    grep -n -E '1679c4e3|cea4e0a2|2496666c|5a950737|fb4b3b9c'
+    printing the file, the line number and the line cut at 170
+    characters; the first 160 lines of that at the most.
