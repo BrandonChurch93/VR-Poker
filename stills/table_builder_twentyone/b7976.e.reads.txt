@@ -1,0 +1,20 @@
+MY SECOND DEFAULT AFTER B7976 3: OF THE TOP'S POTS
+WITH EVERY PIECE DRAWN LEAVING ON ONE TICK, HOW
+MANY ARE MARKED [alone] AND HOW MANY [hand]? The
+table's second builder. Written 4:58:05 PM MT, Monday
+December 14. A sum on my own two prints of the top
+in /home/user/prints (cast by my ninth and tenth
+probes): b7705.potcast.07307998.s1987.ticks.txt and
+b7715.potcast.07307998.s2.ticks.txt. No start.
+LOOKS, NAMED BEFORE THEY ARE MADE (P is each of the
+two prints)
+ g1 wc -l < P; grep -c '^PUSH' P; grep '^PUSH' P |
+    awk '{print $NF}' | sort | uniq -c | tr '\n'
+    ' '
+ g2 grep -n -m2 '^PUSH' P | cut -c1-120; and
+    b7705's lines 1 to 6 (cut at 230)
+ FORECAST
+ g3 seed 1987: 23 PUSH lines, 14 [hand] and 9
+    [alone].
+ g4 seed 2: fewer than 23 PUSH lines.
+ g5 a row has 17 fields split by blanks or tabs.
