@@ -1,0 +1,18 @@
+B7922 (the lead, read by me 3:38:49 PM MT, Monday December
+14). The table's second builder. GUARD: no hash, count
+or name in it differs from my papers. Its item 3,
+third: ON PAPER, the forecast of ONE rough strip from
+the seat of the pot at 15,661 on the top, by my
+earlier strips' own lines. NOT GRANTED until ruled:
+no start is made. No removal; nothing typed in any
+file of record.
+SEARCHES OF MY OWN PRINTS, NAMED BEFORE THEY ARE MADE:
+ c1 ls /home/user/prints /home/user/probes | grep -v
+    -i KEY | grep -i -e strip -e seat -e clip : the
+    names, at most 40.
+ c2 grep -l -i -e 'strip' /home/user/prints/*.txt
+    | grep -v -i KEY | tail -25 : the names alone of
+    my papers that hold the word.
+ FORECAST
+ s1 c1 names a probe of mine that made a strip and a
+    paper that holds its seconds and its memory.
