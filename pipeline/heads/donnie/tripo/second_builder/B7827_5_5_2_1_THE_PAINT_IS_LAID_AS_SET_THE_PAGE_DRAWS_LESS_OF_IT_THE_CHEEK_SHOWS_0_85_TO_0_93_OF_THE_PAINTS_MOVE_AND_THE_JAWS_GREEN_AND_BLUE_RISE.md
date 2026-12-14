@@ -148,4 +148,19 @@ lightness, three red over green):
 - B7827_1_1's "about half in 100" bracketed.
 - Then the sums made again from DRAWN px.
 
+[Bracket, 1:46 PM MT Dec 14 (B7847 1, B7852): (1) every ratio of this
+paper is BEFORE tone: the jaw's 1.029 to 1.031 at rest and 1.049
+to 1.051 on the laughs, and the cheek's 0.973. They are not set
+beside a number in levels. In levels, at rest: the drawn jaw
+stands 1.2 in 100 over its paint; the cheek 0.8 under (B7842_3_1,
+B7827_5_5_3_1). So the MISSES line above, that B7827_1_1's knee
+"is far too small against what is drawn", set levels beside
+before-tone and is WRONG as said: in levels the knee gives half.
+(2) The two LAUGH rows of the table read the jaw on my carried
+box, which fails its try against the paint's own mark (0.5675 and
+0.5907 of it inside; B7852_7_1_1): their jaw numbers, 1.0514 and
+1.0487, and what stands on them, 0.9142 and 0.9144, 0.9712 and
+0.9706, are NOT HELD. The cheek box's place on
+the laughs is held; the rest rows stand.]
+
 No bar MET. Nothing named, offered or laid.

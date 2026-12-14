@@ -73,4 +73,14 @@ sum with the knee in, on all four pictures, can be made from the
 kept stills, no start: OWED. The start granted in B7827 3 draws
 boxes with the knee truly in them; its forecast says so.
 
+[Bracket, 1:46 PM MT Dec 14 (B7847 1; owed since B7827_5_5_2_1): the
+"about half in 100" of this paper's title and of (c), the 1.0061
+and 1.0056 on the jaw box, is in LEVELS, dark px out (b7827.knee.py
+lines 55, 56). Like for like, in levels, the drawn jaw at rest
+stands 1.2 in 100 over its paint, and the lip knee by file gives
+0.6 of it, half (B7842_3_1; taken in B7847 1, at rest only). So
+the half in 100 stands as the knee's part and it is half of what
+is drawn; the other half is NOT NAMED. The 1.029 to 1.051 of
+B7827_5_5_2_1 are BEFORE tone and are not set beside this.]
+
 No bar MET. Nothing named, offered or laid.
