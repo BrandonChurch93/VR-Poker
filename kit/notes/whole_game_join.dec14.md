@@ -286,3 +286,8 @@ Goes on from `kit/notes/whole_game_join.dec13.md` (last entry there: the third r
 - (1909) HIGH to the lead, clock read 10:22:08 AM: (v) on paper, commit d75a8c7c76f9c4c2531404b9a84ab27aa429cf18, kit/notes/whole_game_join_tools/b7773/b7795_v_cost_of_a_type_check.07307998.md.
 - (vi) MEASURED, by GitHub's API as text only (no git fetch, no object brought; NOT a reading of record, B6519 (2)): the 17 NOT READ by name and owner in kit/notes/whole_game_join_tools/b7773/b7795_vi_the_17_not_read.07307998.md. Common commit held for 17 of 17. Top-only size (files of the top's tree not held): 4 tops under 1 MB, 7 between 1 and 20 MB, 6 over 20 MB; sum 366.1 MB, 237.5 MB counted once (9,217 files). Whole plain fetch: over 60 MB each (stopped), true size UNKNOWN.
 - NONE MADE. Tip held at 07307998cb2eca1b0b812caa47e09c7a6c1c002a. / free 1,700 MB.
+
+## 10:28:15 AM MT, Dec 14 — (1910) sent; MISS of mine in it, mended on paper
+
+- (1910) HIGH to the lead, clock read 10:27:57 AM: (vi) on paper, commit 4dd17e42f64e785e54fc1ac7d3567d2e9a8fbc4c.
+- MISS: in (1910) the owner counts were typed by hand and summed to 18. MEASURED by command (Counter over the `owner` field of b7795_six.json, 17 rows): scratch/mouth_builder_second 8; agent/head-donnie-second 5; scratch/donnie_head_second 1; agent/mouth-inside 1; agent/mouth-second 1; agent/head-donnie 1; sum 17. The paper's table was right and is unchanged.
