@@ -20250,3 +20250,43 @@ which one way reads 4 of 4 with dark px out, least room
 item 351's lines, sent mails, the lead's ruling. F185 stood.
 No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7820 3 (iii), the next FOUND, NOT MENDED: why the two U differ on the jaw box, written 12:00 PM MT Dec 14: item 373
+Item 373 (B7820 3 (iii), the next FOUND, NOT MENDED): WHY THE
+TWO U DIFFER: BY FILE A KNEE IN THE LIGHT'S FILE PRESSES THE
+SUM OF LIGHT ON THE JAW BOX AND THE BOX UNDER IT AND ON
+NEITHER OTHER BOX. By reading files; no start, no run, no sum,
+no line typed, no mail to the light's builder. Reads, rule and
+forecasts B7820_6_0 at cc7eeb9ec, a read added at 441925b61;
+paper B7820_6_1_WHY_THE_TWO_U_DIFFER_A_KNEE_IN_THE_LIGHTS_FILE
+_PRESSES_THE_SUM_OF_LIGHT_ON_THE_JAW_BOX_AND_UNDER_IT_AND_ON_N
+EITHER_OTHER_BOX.md at 3eaee61f7.
+MISSES, first: this touches the lead's measure and every sum
+of mine with the jaw in it: all took paint and light as plain
+factors on px before tone, and on the jaw box and under it the
+page presses the sum; how weak that makes the 428 of 134,640,
+the least setting, the setting of (b) and B7820 2 and 3 (ii)
+is NOT SUMMED; not checked by a line that the file's
+vHeadRestPos is my boxes' rest position, and the boxes' z NOT
+READ; whether the knee bites as the page stands NOT KNOWN by
+file; reads beyond those first named; other pieces of the
+head's (lines 1393 to 1427) seen by first words only; F186
+fell.
+FOUND: B2 changed bounce.intensity (lights.ts 1092), G4 the
+sky's colour of the same hemisphere light (969); nothing else
+reads either. Lights.ts 1422 to 1424, for Donnie alone
+(donnieLipKneeSnippet): a mask full at |x| 0.048 and under (0
+at 0.064), y from -0.136 to -0.074 (0 at -0.155 and -0.064), z
+from -0.005 forward; the peak channel of direct diffuse +
+indirect diffuse + direct specular, where over 0.550, is
+pressed to 0.550 + over / (1 + 2.2 over) and all three
+channels scaled by it. By hand the jaw box and the box under
+it lie inside the mask, the cheek box (y) and the outer box
+(x) outside: the two inside are the two where the U differ
+(0.877, 0.962, 1.045; 0.902, 1.027, 1.145), the two outside
+the two where they agree. No px at 254 or over in the two
+boxes in A, B2 or G4. A paint on the jaw is inside the pressed
+sum and is not a plain factor there. A sum that undoes the
+knee on kept stills is the next paper. F187, F188 (by file),
+F189 stood. Nothing proposed in the light's file. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

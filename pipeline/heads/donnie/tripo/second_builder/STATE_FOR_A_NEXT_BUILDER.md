@@ -9416,3 +9416,7 @@ Paper B7820_4_1 at 890974215 (rule and forecast 1bb5013a5). My 11:34 AM bracket 
 ## B7820 3 (iii), the next FOUND, NOT MENDED answered (item 365's mixed only bracketed in four places), 11:56 AM MT Dec 14 (B7820; item 372)
 
 Paper B7820_5_1 at 653381716 (rule and forecast e9d104e4f). Four brackets: item 365 twice, STATE's note for B7816 3 (c), B7816_3_3_1. Right for five places (the repaint's two laughs); wrong for the cap alone (one way 4 of 4 dark px out, room 0.0075; 3 of 4 every px; B7796_4_1). F185 stood. Next forecast F186; next item 373.
+
+## B7820 3 (iii), the next FOUND, NOT MENDED answered by file (a knee at lights.ts 1422 to 1424 presses the sum of light on the jaw box and under it), 12:00 PM MT Dec 14 (B7820; item 373)
+
+Paper B7820_6_1 at 3eaee61f7 (reads, rule, forecasts cc7eeb9ec, 441925b61). For Donnie alone the head's light block presses the peak channel of the summed light over 0.550 (new = 0.550 + over / (1 + 2.2 over)) inside a mask: |x| to 0.048 (0 at 0.064), y -0.136 to -0.074 (0 at -0.155, -0.064), z from -0.005 forward. The jaw box and the box under it lie inside, the cheek and outer boxes outside: exactly where the two U differ and agree. Touches the measure (parts two and three) and every jaw-paint sum of mine: NOT SUMMED yet. Nothing proposed in the light's file. F186 fell; F187, F188 (by file), F189 stood. Next forecast F190; next item 374.
