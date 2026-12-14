@@ -8999,3 +8999,14 @@ Nothing named, offered or laid. No bar MET.
 READS NAMED NOW: draw.ts by grep -n "InstancedMesh|InstancedBufferAttribute|Float32Array|matrixWorld|\.count = " (the lines found, cut to 190 characters and to 30 lines), and 24 lines about the line that fills an instance's sixteen numbers for a thing; by grep -n "cardBox|CARD_DRAW|cardLift|cardThick" (the lines found, cut to 190 characters and to 16 lines).
 FORECAST, pushed before the reads: draw.ts fills the instances' numbers by lines of its own (no setMatrixAt) from the thing's place and turn, with no scale and no lift for a stack; so the stack's 0.35 mm stands by file. For a card a line of its own sets how thick or how high it is drawn, and the model's 1.20 mm is not what the page draws for a lying card.
 Nothing named, offered or laid. No bar MET.
+
+## 45.318 (10:57:57 AM MT, Dec 14) HOW draw.ts SETS A THING AT THE DRAW, by file. No start, no line typed. NOT MET: one line Added (45.318), 134 lines, nothing taken off
+READ (draw.ts l.1964 to l.1987 and the greps of 45.317):
+- l.1964, l.1965: pos = sanitizeDrawPos(override ? override.p : t.p); quat = sanitizeDrawQuat(override ? override.q : t.q).
+- l.1973 to l.1977: a thing drawn alone: obj.position.set(pos), obj.quaternion.set(quat).
+- l.1979 to l.1982: else the kind's one shape with many rows: const row = m.put(pos, quat). l.1984 to l.1987: for a card its index is noted beside the row; no other line for a card there.
+- "cardBox" stands at l.232 and l.1286 alone (the shape when no model's prop is loaded); none of CARD_DRAW, cardLift, cardThick in the file. The grep of 45.317's first words found no line that fills sixteen numbers in draw.ts itself (Float32Array lines are of other things: l.503 to l.513, l.917, l.1390 to l.1396, l.1514 to l.1519, l.1626 to l.1645, l.1988 to l.2005).
+NOT READ: put's own body (where m comes from, manyOf); sanitizeDrawPos, sanitizeDrawQuat (by their names guards).
+FORECAST of 45.317: "by lines of its own from the thing's place and turn, no scale and no lift for a stack": STOOD as far as read (the row is put from pos and quat; put's body NOT READ). "For a card a line of its own sets how thick or how high it is drawn, and the model's 1.20 mm is not what the page draws": FELL as far as read (no such line found; a card's row is put like any other).
+BY SUM, WEAK, by bounds alone: a lying card's drawn foot is 0.45 mm under the box's foot; cards piled at 0.3 mm a card are drawn 1.20 mm thick, so each is in the cards over it up to the fourth.
+Nothing named, offered or laid. No bar MET.
