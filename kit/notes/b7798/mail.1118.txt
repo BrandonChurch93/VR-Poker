@@ -1,0 +1,29 @@
+DISK: 1,826 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part, the discards carried on: which line lays a discard, and when.
+FOUND: A SLIP OF MINE in the mails of 11:14:57 and 11:17:03 AM: cards.ts l.258, l.263 are a thing's way HOME, not a discard's path. The line that lays a discard is things.ts l.1191 (layAt), at the landing; the finding of 11:17:03 AM stands on it.
+PAPER: agent/blender-table-trial-payhold0743 1f1d0b634cb79cdd1ba113cff87ea6ef3a13e42a (45.339; the read's forecast in 45.337 at b469df2d0a4a4aaee99c780c6f6a0ee9a3303421, pushed first; the read in 45.338 at 579f90b60dcd903d7ad8340df8af0aa066aa92a1).
+GUARD: none found.
+
+THE SLIP: I gave cards.ts l.258 and l.263 as "a card's end height = ground + pile + its half" for a card on a path (papers 45.332, 45.335, 45.336; NOT MET's line Added 45.336). By file they are homeEndY (l.256 to l.258) and homeWayTicks (l.260 on): a thing's way home from the player's hand.
+READ on 8f1ae744, src/scenes/table (mine), zero starts:
+- cards.ts l.363 to l.365: at a path's end the thing is laid by layAt(things, t, x, z, q).
+- things.ts l.1163 to l.1193 layAt: the thing is set over its place (l.1180), at rest, off its path, and l.1191: its height = min(ceiling - half, ground + pileUnder(list, t) + half); pileUnder (l.420) is the pile's rule at the thing's own place: the highest top of a lying flat thing whose outline holds its middle (l.657, l.668).
+- cards.ts l.120 to l.125 (in startPath) are where a way STARTS; the path's own end height is NOT READ.
+SO: a discard is laid, at the count it lands, by what lies under its middle. 11:17:03 AM's numbers (1, 2, 3, 5 pairs of card boxes at one level crossing at 3, 6, 9, 15 discards; by sum, weak) stand on that line. Still taken, NOT READ: that the discards land in the order they are sent.
+FORECASTS (45.336, 45.337): "the end height is reckoned at the start (l.263) and again at the landing (l.258)": FELL, neither is a path's line. "layAt sets the height at the landing to ground + pile + half": STOOD. "startPath's own end is the felt + half": FELL as worded (l.124 is the start's height).
+A SECOND SLIP, in 45.338 itself: I "set right" a line number there (l.1180 to l.1181) by counting on a print; rg -n says l.1180 was right. Said in 45.339. From here a line number is set right only by rg -n.
+NOT MET: one line Added (45.338) that sets 45.336's line numbers right; 45.336's line stays as written.
+
+NEXT, named in 45.338 with its forecast: NOT MET's line of 45.316: which kinds are drawn with a foot under the felt's top when their box lies on it, and by how much, from sum28's kept print.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:18 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 1f1d0b634, 11:18:44 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 1f1d0b63, kit/notes/NOTMET.table.md, 142 lines; nothing taken off; Added 45.338.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:18:56 AM MT, Dec 14.
