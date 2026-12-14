@@ -1,0 +1,26 @@
+ROLL-UP, 2:15:32 PM MT, Dec 14. Paper branch agent/blender-table-trial-payhold0743, tip 51d435f3.
+DISK FIRST: 1,704 MB (1,703 read at 2:13 PM): at the say-first 1,704 (B7832 4). No removal; I write on. A paper costs about 0.5 MB (the whole 1.4 MB paper file written again). QUESTION, your word alone: may further papers go to a NEW small file on the same paper branch (kit/notes/table-payhold.b7873.md), so that a paper costs kilobytes? DEFAULT meanwhile: the same file, fewer and fuller papers.
+
+MISSES, mine; none changes a mailed number:
+1. Reads not named first: in 45.483, .486, .487; in 45.515 two more. 45.484 wrote a 5.9 MB copy, /tmp/b7838/props.film.copy.glb, where 45.483 said nothing would be written; it lies there.
+2. Read again what the list held: entries 14, 16 in part; 17 whole; 18 (now its second road).
+3. Wrong words in a paper, each said in the next: 45.493, .495, .506. One finding (45.456) had no line on the list: added late, l.185.
+4. An rg under src/game printed 9 lines of src/game/men.ts (whose: UNKNOWN; nothing taken). referee.ts: 43 lines read, 40 named.
+
+B7859 1: l.91 MENDED by words added (df6c97ca).
+B7859 5 and B7873 4 (guard: no difference), a0835f10 a486.md, 87046a91 a521.md, 64c90bf5 a525.md: the table reads a man's eye height in two places: cards.ts 550 to 554 (his fan at rest faces his own eyes) and 1389 to 1398 (who is counted as shown a fan). By sum: VINCE's fan faces 35.8 degrees up, DONNIE's 33.4, SAL's 26.8. Sal at 1.3064 m: 45.5: as laid it would look 18.7 degrees under his eyes. No man is counted as shown a resting fan at either height. In my folder a man's fan is posed by this stand-in alone (cards.ts 762, setup.ts 58); no hold is handed in. What the men's draw does with it: NOT READ. Nothing else rides on the heights.
+Black columns, ac89477b a487.md, 2c3d18f4 a488.md: the room's left wall is 1.3 m out (src/scenes/room/layout.ts 75 to 83); by sum the left wall's cut edge falls at column 467; on the still (weak) the black ends at 455 to 468.
+B7859 8, each waits on: the lid: your word to type one of the two cases on scratch (kit/notes/b7798/lid.two.diff.txt), then a start. The pot's form: your word. D or O: Brandon's answer on the hands at a top up, then your word. The gap: Brandon's eye. The top up's form: Brandon's answer.
+
+PAPERS:
+- ce98061d a484, 53f2d20b a492: the stack is drawn by its loaded shape, 135.0 by 6.3 by 63.3 mm; from above it covers 99.3 in 100 of its bounds, the card 99.7.
+- 9d3c52cb a490, 676738ee a505: no man's payment over 6 pieces in 3,400; the referee (src/game/referee.ts 253 to 271) allows 6 at most.
+- cb878ff8 a503, da3d3796 a518, 51d435f3 a527: one program in my folder moves a drawn point before its row: the whiskey's (draw.ts 813, 814): 0.60 mm inside the glass's outer wall, 4.0 to 4.2 mm into a wall 4.6 to 4.8 mm thick; 1.20 mm inside the bottle's (B598, STATED).
+- b0d81a1b a512, a2b3dec1 a515, NEW: at the PLAYER's fold a card he holds is left out (index.ts 97); it stays in his hand until the gather, where the table takes it out of his closed hand (cards.ts 162). The hands' files: NOT READ. Not ruled.
+Forecasts: 19 fell; each is in its paper.
+
+STATE 1. agent/blender-table 9b6eac12 not moved (read 2:14 PM). 2. Seventeen scratch trees; none moved, named, offered or laid. 3. Approved 0 lines, 15 OK; tree clean; pgrep 0. 4. Last beat 51d435f3, 2:13:44 PM, by hand. 5. ONE start since 11:47 AM, the granted still; no test of record changed, no fetch, no build, no removal, no mail to a builder.
+HEADS: no head's file opened; no head in the two sheets; the still holds the three men from above. Headset: UNKNOWN.
+NOT MET: 51d435f3, kit/notes/NOTMET.table.md, 194 lines; nothing taken off; Added 45.484, .490, .492, .456, .497, .503, .505, .509, .512, .515, .518, .521, .527.
+NOT RULED: the five above. The hold and the wrist's 72.7 mm: FOUND, NOT MENDED. onmove.ts 161, 162 and handsteps.ts 389 to 392: NOT TYPED. No bar MET.
+NEXT: the list on.

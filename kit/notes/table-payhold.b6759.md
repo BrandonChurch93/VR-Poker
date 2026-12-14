@@ -10790,3 +10790,15 @@ READ (kit/notes/b7798/glb72.py, glb72.out.txt; the copy; nothing written but the
 FOUND: the whiskey's column in a glass (the outer wall less 0.60 mm) stands 4.0 to 4.2 mm INTO a wall 4.6 to 4.8 mm thick: it fills the glass's thickness to 0.6 mm of its outer face, from the column's bottom (3.0 mm) up, and so also runs 12.5 mm under the inner floor (15.5 mm) inside the thick foot. That is what the file's comment says it means to do (draw.ts l.733 to l.735, l.757: "under it the whiskey is seen through thick glass"; the lead's B598, STATED). Not a fault by what is read; a number for the list.
 FORECAST (45.526) beside it: "each vessel has an inner wall": the glass STOOD; the bottle NOT SHOWN (my print's own doing). "The glass's wall 1.5 to 3 mm": FELL (4.6 to 4.8). "Overlap 0.9 to 2.4 mm": FELL (4.0 to 4.2). The bottle's: not shown.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.528 (2:16:09 PM MT, Dec 14) the roll-up sent 2:15:32 PM (3,957 characters; kit/notes/b7798/mail.0215.txt), ten minutes before its mark because the disk stood at the say-first level; entries 26 and 27 named and forecast in one paper; no start
+SENT: one mail, the roll-up, with the disk first (1,704 MB; 1,703 read at 2:13 PM), a question (a new small paper file, so that a paper costs kilobytes) and my default meanwhile: the same file, fewer and fuller papers. From here: one paper names an entry's reads and the next gives its result and names the next entry's.
+The clock was read alone, in a block of its own, and the mail went in the next block.
+ENTRY 26, on l.190 and l.191 (a card the player holds at his fold stays in his hand): what the table does when he lets it go AFTER his fold and before the gather.
+SAID first what the list holds: l.190, l.191: held at the fold it is left out; the gather takes it. No line says what a let-go does in between; 45.511: no line of letgo.ts holds the word "fold".
+READ, named here: rg -n "isCard|spotOf|startHomeWay" src/scenes/table/letgo.ts (at most 14 lines cut to 220), and at most 12 lines round the hit that sends a let-go card of the player's on its way.
+FORECAST: a card of the player's hand that he lets go is sent HOME to its own slot of his row (its spot and seat are still his: nothing at his fold changed them, index.ts l.97 to l.100), whether he has folded or not; the table's lines do not ask. So between his fold and the gather a folded player can have cards face down in his row beside an emptied row, and they go at the gather. Weak.
+ENTRY 27, on l.194's "The bottle's inner wall: NOT SHOWN by my print".
+SUM, named here: kit/notes/b7798/glb73.py on the copy (no new copy; writes nothing but its print): table.thing.whiskey-bottle: each separate (height, |x|) of its points with |z| under 1 mm (the cut through its middle), rounded to 0.1 mm, at most 40 lines.
+FORECAST: an inner run of rings stands 2 to 4 mm inside the flat side between about 12 and 176 mm up (the file's floor 12 mm). If none: one skin, said so. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
