@@ -9317,3 +9317,7 @@ Paper B7816_3_1 at c2e0dcbc9 (forecasts 1885286bb, tool 348851a8b, sum b7816_edg
 ## B7816 3 (c) answered on paper (the least setting stands on one px; the three of the 8,910 hold only with a burnt cheek counted), 11:31 AM MT Dec 14 (B7816; item 364)
 
 Paper B7816_3_2_1 at b62059783 (forecasts 6153be03d, tool e2c2e35c7, sum b7816_burnt.reads.json). At the least setting one px of the cheek box is burnt on three of the four pictures; with it left out film rest's part two reads 1.0220 against 1.022 (a tie under the rounding). (b2)'s setting holds both ways. Of 2,673 round it 410 hold, 383 with burnt px out, 370 both ways. The three of the 8,910 burn 0.27 to 0.65 of the cheek box and none of their pairs holds with burnt px out. A rule on burnt px is the lead's, NOT RULED. F163, F165, F167 STOOD; F164 FELL; F166 fell in part. Next forecast F168; next item 365.
+
+## B7816 3 (c), the next FOUND, NOT MENDED answered (three wrong words mended in place), 11:35 AM MT Dec 14 (B7816; item 365)
+
+Paper B7816_3_3_1 at 9f3df1895 (rule and forecasts 248b433c1; the mends 703c169c4). Nine exact replaces in six files: item 351's 16 and 6 now 17 and 5; the repaint's laughs inside part one, six places, by two ways mixed only; B7792_2_0's sent time NOT KNOWN to the minute. Not mended: two lines inside B7796's ruling; a mail as sent; the json and the tool. New, FOUND, NOT MENDED: b7792.tests.py's sort by words missed a test that parses the head through a helper; the other five NOT READ. F168 to F170 STOOD. Next forecast F171; next item 366.

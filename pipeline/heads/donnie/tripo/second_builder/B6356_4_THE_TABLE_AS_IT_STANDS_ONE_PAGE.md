@@ -11479,6 +11479,32 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   rule on burnt px is the lead's, NOT RULED. F163, F165, F167
   STOOD. Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+365. Added 11:35 AM MT Dec 14: B7816 3 (c), the next: three wrong words of my papers mended in
+  place; what was not mine to mend.
+  Item 365 (B7816 3 (c), the next): THREE WRONG WORDS OF MY
+  PAPERS MENDED IN PLACE; WHAT WAS NOT MINE TO MEND. Paper only.
+  Rule and forecasts B7816_3_3_0 at 248b433c1 (before the
+  search); the mends at 703c169c4; paper B7816_3_3_1_THREE_WRONG
+  _WORDS_MENDED_IN_PLACE_NINE_REPLACES_IN_SIX_FILES_AND_WHAT_WAS
+  _NOT_MINE_TO_MEND.md at 9f3df1895.
+  MISSES, first: a look before the rule's paper; the search was
+  by words, so a place that says it in other words is not found;
+  these three stood in my end notes for three rulings and I went
+  on past them.
+  FOUND: nine exact replaces in six files, the old words kept in
+  brackets with the time. (1) Item 351's count of the 25 test
+  files, 16 and 6, now 17 and 5 (the 17th by my reading of
+  tests/men.wrists60.test.ts l.96; the json still says 16 and
+  6). (2) The repaint's laughs inside part one, six places: by
+  two ways mixed only; one way on both, dark px out, 1 of 4. (3)
+  B7792_2_0's sent time: not read from the clock; the minute is
+  NOT KNOWN. NOT mended: two lines inside B7796's ruling
+  verbatim; my mail on B7792 as sent; the json and the tool.
+  NEW, FOUND, NOT MENDED: b7792.tests.py sorts by words on the
+  line and missed a test that parses the head through a helper;
+  the other five that only name the head are NOT READ for the
+  same. F168, F169, F170 STOOD. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
