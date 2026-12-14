@@ -26,3 +26,30 @@ ROUND 1, named before it is made:
     445, 455, 481, 490.
  r3 the 8 named: 2 of line 307, 3 of line 375, 1 of line
     409, 2 of the last five.
+
+ROUND 1 MADE 1:02:05 PM MT, as named. Written 1:02:25 PM MT.
+FALLEN, written before any further read:
+ r2 FELL in part: the print names rows with their ms and
+    leaves out 3 passed rows, but they are the rows at
+    409, 422 and 481: the row at 409 is not one of the
+    last five.
+ r3 FELL in part: the 8 named are 2 of line 307, 3 of
+    line 375, the rows at 445, 455 and 490: none of line
+    409, 3 of the last five.
+ r1 STOOD: line 306 loops the row at 307 over 2 tiers
+    (rough, film); 2 + 3 + 3 + 1 + 5 = 14.
+
+ROUND 2, named before it is made:
+ a. git show 07307998:tests/men.headdrawn.test.ts, line
+    409 whole, folded at 190 columns (its name was cut at
+    200 columns in 0deff434's second read).
+ b. my own print of round 1: by grep -n -o the piece "the
+    <n> ticks he says F1.33: p <x> mm", and the line
+    numbers alone of lines holding "lookTickBefore" or
+    "not listed among".
+ FORECAST
+ r4 the name at 409 ends with the words "box's middle
+    is" or a few words more.
+ r5 b gives 1 line of F1.33, x under 0.05 (the file's
+    remark has 0.013 on 472 ticks); 0 lines of the other
+    two (those rows print nothing).
