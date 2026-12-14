@@ -202,3 +202,34 @@ ROUND 4, NAMED BEFORE IT IS MADE (my own papers)
     names stack.Donnie.0 or the fall to 833.00: what the
     tool shows above I had told before and did not carry
     into the papers of B7824 to B7841.
+
+ROUND 4 MADE 1:33:15 PM MT. Written 1:33:37 PM MT.
+ u1 STOOD so far as names go: papers b7650, b7655, b7660,
+    b7666, b7670, b7674, b7679, b7685, b7688, b7693 lie
+    there (the list cut at 40 names); the first 30 lines
+    of s13 fall in b7655, b7660, b7666, b7670 (lines 42
+    to 62), b7674 and b7679 (lines 34 to 63). What they
+    say is read next.
+B7853 CAME 1:32 PM MT (read 1:33:37 PM MT). Its (2) asks, by
+file, which lines would turn the rows' names of December
+8; its (4): every print cast by my probe says beside its
+number that the probe gives a piece no further row after
+8 still counts at rest.
+
+ROUND 5, NAMED BEFORE IT IS MADE
+ s14 sed -n '38,64p' /home/user/prints/b7670.paper.txt
+ s15 sed -n '30,42p;58,66p' /home/user/prints/
+     b7679.paper.txt
+ s16 git show 07307998:tests/men.headdrawn.test.ts,
+     lines 340 to 392 (read before for 0deff434; now for
+     B7853 (2): which lines hold the numbers)
+ s17 git grep -n -E '71,?632|102,?170|50\.8[0-9]+|41\.8'
+     07307998 -- tests/men.headdrawn.test.ts, cut to the
+     line number alone
+ FORECAST
+ r1 b7670's or b7679's paper says that stack.Donnie.0
+    comes down from 839.00 to 833.00 after tick 52,500 on
+    the joined top, or that the piece under it does.
+ r2 the numbers of the names stand in lines 374 to 392
+    and those of the remark in lines 344 to 357; s17
+    names no line outside 340 to 392.
