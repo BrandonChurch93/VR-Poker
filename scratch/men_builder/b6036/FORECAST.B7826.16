@@ -1,0 +1,9 @@
+FORECAST.B7826.16 (men_builder, 12:13 PM MT, Dec 14): a third and last WIDENING for (xii); pushed before these reads by file. No start. NOT TYPED.
+So far by .15 (41 lines of 80): Q1 STOOD (src/game/gaps.ts 27: manMove [1, 3.5]); Q2 STOOD as far as read (system.ts 735-739: "Two of them on one step (he tops up, then he calls) are done one after the other"; each must's seconds times squeeze = runMostSeconds(seconds) / the sum).
+READS, at most 70 lines, cut at 240 letters:
+- src/game/gaps.ts 14-30 (named in .15); 17 lines.
+- rg -n runMostSeconds in src/scenes/sal/puppet/system.ts, 4 lines; its body, 14 lines at most.
+- src/scenes/sal/puppet/system.ts 340-348 and 544-558 (what clipSteps does to an action's length); 24 lines.
+FORECAST
+- R1. runMostSeconds is the game's own time for a man's move less a margin (near the low end of manMove, 1 s): a run of two musts is fitted into about 1 s, so a top up before a push gets about half: 24 to 28 ticks, as FORECAST.B7350.1 MEASURED (24) and actions.ts 88 says (28).
+- R2. With clipSteps the built man DRAWS an action of the game at its clip's own steps where the engine gives it room, and the engine's "ticks" given to start (751) bound it in a run. So in a run his top-up clip (26 steps for Vince, 21 for Donnie) is drawn for 6 or 7 steps and left: the hand goes toward the pocket and the push begins. UNKNOWN until read whether it is cut at step 6 or its steps are spread.
