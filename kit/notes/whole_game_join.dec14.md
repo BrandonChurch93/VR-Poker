@@ -753,3 +753,21 @@ Clock read 4:04:51 PM in its own step. / free 1,694 MB.
   applied (audio/ 661 MB of it); the build needs a browser on the building machine for the lobby still
   (playwright-core brings none); with no .git the cache's name is `no-commit` for every build; the host's
   tool is on this machine's PATH, not read further.
+
+## 4:09 PM MT, Dec 14 — B7942 taken; its reads named before they are made
+
+Clock read 4:09:39 PM in its own step. / free 1,694 MB. Watch read 4:09:31 PM: both tops 07307998cb2e, the
+three scratch tops and page-built unmoved; chain alive; 0 test runs.
+
+- B7942 (lead, 4:06 PM): (1943) TAKEN as made; my miss of the four calls goes to Brandon; (b) NOT YET RULED.
+  NEXT, one mail of at most 15 lines, by git alone on objects my machine holds, nothing written: Road 1's
+  commands in order, each with the print it must give (sha256 of index.html at 0e46adbc, the count 3,915,
+  the bytes); then by file what tools/signedout.mjs and tools/hostcheck.mjs print on pass and on fail.
+- The reads, named first (in the standing repo and this one; no fetch, no checkout, nothing written):
+  1. `git cat-file -t 0e46adbc9eb78e2746c169167e8841f935b98548`, `-t 3f997f32480ed3b90fbda013f294da0c7b8dbdc6`,
+     `-t e79034dca3b349e9b048468989a4d88262f05a56` in both repos: does my machine hold the page commit at
+     all? (Its store stood in /dev/shm and was removed after the push: I expect NOT.)
+  2. If held: `git ls-tree -r -l 0e46adbc… | wc -l` and the sum of sizes; `git show 0e46adbc…:index.html |
+     sha256sum`; `| wc -c`. If not held: said so; no fetch.
+  3. `git show 07307998…:tools/signedout.mjs` and `:tools/hostcheck.mjs` on a pipe to `grep -n` (the lines
+     that print, the exits).
