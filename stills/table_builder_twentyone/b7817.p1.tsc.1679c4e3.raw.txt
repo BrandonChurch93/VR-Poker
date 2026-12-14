@@ -1,0 +1,7 @@
+HEAD 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a changes 0 zz 0 running 0
+COMMAND node_modules/.bin/tsc --noEmit
+BOUNDS stopped after 30 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 11:13:29 AM available 7175 MB (the available column), disk 7694 MB free on /
+EXIT 0
+END 11:13:36 AM, 7 s by the wall; available at the least 5735 MB, now 7180 MB (the available column), read each second; disk at the least 7694 MB, now 7694 MB free on /, read each second
+Headset: UNKNOWN

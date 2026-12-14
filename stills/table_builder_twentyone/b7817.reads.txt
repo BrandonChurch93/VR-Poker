@@ -1,0 +1,11 @@
+B7817 (2): READS AFTER THE START, each named before made
+The first read (named in b7817.before.paper.txt) was made at
+11:38:27 AM MT; its cut at 60 lines fell before the end of
+the p3 file.
+
+ROUND 2, named at 11:38:39 AM MT
+ a. of b7817.p3.seven.1679c4e3.raw.txt (424 lines): the lines
+    that begin with a mark and |unit| (one a file), and the
+    lines CUT, EXIT, END, by grep -n, each cut at 150 letters;
+    then its lines 371 to 424 by sed, each cut at 150 letters.
+ No file under tests or src is opened.

@@ -1,0 +1,9 @@
+BEFORE at 11:13:28 AM: approved 0 lines, 15 OK; available 7140 MB (the available column); / 7706 MB; the 16 files are on 1679c4e3
+TREE 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a at 11:13:29 AM, changes 0
+p1 type check on 1679c4e3: EXIT 0; END 11:13:36 AM, 7 s by the wall; available at the least 5735 MB, now 7180 MB (the available column), read each second; disk at the least 7694 MB, now 7694 MB free on /, read each second |  | 
+p2 nine files on 1679c4e3: EXIT 0; END 11:23:10 AM, 574 s by the wall; available at the least 5440 MB, now 7164 MB (the available column), read each second; disk at the least 7678 MB, now 7693 MB free on /, read each second | Duration  572.39s (transform 7.11s, setu | Test Files  9 passed (9) Tests  73 passed (73) 
+BEAT 7899d245e75b291407ee4b832149f62103623e2c on a6814cc22e8ad121829ea7a940ccdcaa1efec56f at 11:23:11 AM
+p3 seven files on 1679c4e3: CUT BY THE TIME BOUND at 900 s (bound 900 s); EXIT 143; END 11:38:19 AM, 902 s by the wall; available at the least 5935 MB, now 7157 MB (the available column), read each second; disk at the least 7678 MB, now 7678 MB free on /, read each second |  | 
+ALL THREE: p1 EXIT 0, p2 EXIT 0, p3 EXIT 143, 1490 s by the wall of 1830 over the three
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 11:38:20 AM, changes 0, zz 0, running 0, approved 0 lines, 15 OK
+ALL DONE
