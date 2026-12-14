@@ -1,0 +1,97 @@
+B7841 (5), MY OWN LIST, ENTRIES 10 AND 11. The table's
+second builder. Written 2:10:30 PM MT, Monday December 14.
+On paper, by sum on my kept prints, seed 2, one night;
+no start; nothing typed in the game's files. Tools,
+reads and forecasts named in pushed lines first
+(b7841.5.10.reads.txt beside this: 63680caa, 04f43022,
+b2cc7730, b2e355ed, e9016b48). Every number NOT CAST by
+the first table. Headset: UNKNOWN. FOUND, NOT MENDED.
+Nothing chosen, offered or laid. N is MY SCRATCH TREE;
+rule R and its spread live in my tool's memory alone.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts (the top's
+print by the later rule, N's by the earlier).
+
+ENTRY 10. THE 3 STEPS OVER 6 mm MORE AT n 8 (81652d22:
+566 at n 8 against 563 on N as printed), on N's print.
+MEASURED: python3 /tmp/b7841x.py > b7841x.raw.txt, exit
+0, 28 lines (tool b7841x.py.txt, raw beside this).
+ In n 8 and not in N as printed: 3; the other way: 0.
+  stack.Vince.5 of 22,653, tick 22,705 (its end tick):
+   7.14 mm down (at n 3: 8.81; told in 81652d22).
+  stack.Donnie.17 of 48,545, tick 48,571: 6.34 mm; its
+   end tick is 48,579, its D 6.00 mm.
+  stack.Donnie.0 of 52,447, tick 52,470: 6.32 mm; its
+   end tick is 52,478, its D 12.00 mm.
+ In n 8 and not in n 3: the last two; the other way 0.
+ Both are on the FIRST tick of an n 8 spread (8 ticks
+ before the end tick), a tick n 3 and n 5 do not reach.
+ BY HAND from the raw's numbers: the step onto the end
+ tick of stack.Donnie.0 is 12.29 at n 0 and 1.62 at n
+ 8, 10.67 less = 8/9 of 12; so each of the 8 ticks
+ before takes 1/9 of D: 1.33 mm for D 12, 0.67 for D 6.
+ So in N as printed those two steps were from 4.99 and
+ from 5.67 mm up to 6.00 (by the sum of two moves; the
+ step itself in N as printed is not in the raw).
+ Steps onto the end tick over 6 mm of the 11 spread
+ pieces: n 0: 7 | n 3: 1 | n 5: 1 | n 8: 1; the largest
+ 17.81 | 8.81 | 7.81 | 7.14 mm (stack.Vince.5).
+
+ENTRY 11. stack.Donnie.0 AND stack.Sal.9 OF THE POT AT
+52,447 ON THE JOINED TOP'S PRINT (07307998, B7715).
+MEASURED: python3 /tmp/b7841y.py > b7841y.raw.txt, exit
+0, 45 lines (tool b7841y.py.txt, raw beside this); the
+rows of ticks 52,448 to 52,469 and one awk count, both
+as named in the reads file (e9016b48).
+ WHICH COLUMN IS WHICH, by my own probe's lines (print10
+ lines 245 to 266, 385, 386, 398): column 4 is the
+ thing's place (t.p); column 5 is the drawn: the mesh's
+ row matrix times the mesh's world matrix, or the
+ object's world position. The print has no head line.
+ THE TWO PIECES, tick by tick (mm; thing | drawn):
+  52,448        both at their start, drawn there.
+  52,449 on     the DRAWN of each is on its way; the
+                thing's place stays at the start.
+  52,463        stack.Donnie.0 drawn at its end place
+                flat (-397.32, 23.53), height 809.00;
+                its thing's place leaves the start on
+                52,464.
+  52,466        stack.Sal.9 drawn at its end place flat
+                (-398.86, 29.82), height 809.00; its
+                thing's place leaves on 52,467.
+  52,466 to 52,492  the two drawn 6.48 mm apart flat at
+                ONE height: 809.00 to 52,480, 827.00
+                from 52,481, 833.00 from 52,484, 839.00
+                from 52,490.
+  52,493 on     stack.Donnie.0 839.00 (thing at rest),
+                stack.Sal.9 845.00: 6.00 mm apart in
+                height, 6.48 flat.
+  52,500        stack.Donnie.0's last row; stack.Sal.9
+                has rows to 52,512 and is at 839.00
+                from 52,504 (842.99 on 52,503).
+ COUNTS (ticks with a row of both: 53):
+  the DRAWN of the two under 63 mm apart flat and under
+  6 mm apart in height: 39 ticks, every tick from
+  52,454 to 52,492;
+  the thing's places so: 12 ticks, 52,479 to 52,492
+  (the 12 of 2a1aed4b part 4);
+  on the 12 the drawn of BOTH within 0.01 mm of the
+  thing's place: 0.
+ So, by sum: on the top's print the drawn goes first
+ and the thing's place after it; the pair of 2a1aed4b
+ part 4 is drawn in one place (6.48 mm apart flat, one
+ height) for the 27 ticks 52,466 to 52,492, and within
+ 63 mm flat and 6 mm in height for 39.
+
+FORECASTS
+ FELL: x3 in part (one D is 6.00, not 12); z4 in its
+ first half (39 ticks from 52,454, not 27 from 52,466).
+ STOOD: x1, x2, y1, y2, y3, z1, z2, z3.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. Why the drawn goes before the
+ thing's place on the top (no read of the game's files
+ was made for it). What stack.Sal.9's 845.00 then
+ 839.00 after stack.Donnie.0's last row is (the row of
+ 52,502 and 52,503 of my eleventh probe's forecast).
+ What it looks like. Any bar.
