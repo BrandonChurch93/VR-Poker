@@ -1,0 +1,8 @@
+top keys: ['accessors', 'asset', 'bufferViews', 'buffers', 'extensionsUsed', 'images', 'materials', 'meshes', 'nodes', 'samplers', 'scene', 'scenes', 'textures']
+nodes 20 meshes 20 materials 21
+skins 0 ; nodes with a skin 0 ; animations 0
+meshes with targets 0 ; meshes with weights 0
+attributes: {'POSITION': 22, 'NORMAL': 22, 'TEXCOORD_0': 22, 'TANGENT': 22}
+materials' keys: {'alphaMode': 4, 'doubleSided': 21, 'extensions': 21, 'name': 21, 'normalTexture': 21, 'pbrMetallicRoughness': 21}
+extensions used: ['KHR_materials_clearcoat', 'KHR_materials_specular', 'KHR_materials_ior'] ; required: None
+nodes with scale 0 rotation 0 translation 0 matrix 0
