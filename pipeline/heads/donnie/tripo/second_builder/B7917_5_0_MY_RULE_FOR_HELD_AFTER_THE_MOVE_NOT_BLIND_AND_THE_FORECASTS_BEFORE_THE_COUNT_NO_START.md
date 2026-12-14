@@ -69,4 +69,52 @@ FORECASTS (none blind; what I hold is said beside each)
   1.0699 (rough), and part two within 0.004 of 1.0714 and
   1.0704 (the read with the cheek as carried).
 
+[Added 3:19 PM MT, the count home (json b7917_count.reads.json).
+IN 100 seen unpainted, px read:
+  JAW   (a) as carried        film 44.3 (467)   rough 41.4 (474)
+  JAW   (m) moved by whole px film 22.0 (391)   rough 22.6 (411)
+  JAW   (e) by the mark's map film  0.6 (324)   rough  0.3 (323)
+  CHEEK (a) as carried        film  0.0 (274)   rough  0.0 (255)
+  CHEEK (m) moved 2 px        film  0.0 (257)   rough  0.0 (242)
+F349 FELL: with the knee not undone (a) reads 44 and 41, not
+41 and 35; (m) 22 and 23, not 26 and 22: film's (a) is 3.3 off,
+rough's 6.4, film's (m) 4.3. The way of reading "seen" moves
+the count by up to 6 in 100; it does not move any box across
+the 5.
+F350 STOOD. F351 STOOD. F352 FELL, and it is the finding:
+
+BY MY RULE
+- JAW by the whole-px move the paint gives: 22 and 23 in 100
+  (26 and 22 the other way): NOT HELD. No figure.
+- JAW by (e): 0.6 and 0.3 in 100, trial at rest 0.0031 at most:
+  HELD by my rule; NOT ASKED by B7917 5 (i); the lead's to rule.
+- CHEEK: 0 in 100 as carried AND 0 in 100 moved 2 px: HELD by
+  (1) BOTH ways. And the two ways do not read alike:
+
+  drawn M laugh, jaw by (e):   part one          part two
+    cheek as carried           1.0707, 1.0699    1.0714, 1.0704
+    cheek moved 2 px           1.0885, 1.0880    1.0478, 1.0488
+  the twin, jaw by (e):
+    cheek as carried           1.2144, 1.2123    0.8860, 0.8859
+    cheek moved 2 px           1.2399, 1.2369    0.8606, 0.8637
+  (film, rough in each pair)
+
+A MISS IN MY RULE: for the cheek it holds nothing. The cheek's
+mark is the whole repainted cheek (1,486 px against the box's
+274): any box near it counts 0 in 100. And 2 px of the cheek
+box move part one by 0.018 to 0.026 and part two by 0.022 to
+0.025 on a laugh. The paint places the cheek's mark 0.9 to 1.4
+px off the carried box (1:38 PM) and the band's whole-px fit
+says 2: the cheek's place on a laugh is known to about 1 px,
+and 1 px is worth about 0.01 on parts one and two. So with the
+jaw HELD by (e), the laugh's part one stands between 1.070 and
+1.089 and part two between 1.048 and 1.071 on the drawn M; NO
+figure to the third place. That is the same as 1:38 PM said by
+four other ways ("which side of the ranges; no number to the
+third place"), now with the reason split: the jaw's shape
+(mended by (e)) and the cheek's 1 to 2 px (NOT mended).
+What would mend the cheek: a mark the size of the cheek BOX
+(a make that paints the box alone, or a dot in it): a head
+file and a start; NOT asked, not made.]
+
 No bar MET. Nothing named, offered or laid.

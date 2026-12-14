@@ -57,4 +57,31 @@ FORECASTS
 - F348: the map settles on all six pairs with a likeness of
   0.90 or over.
 
+[Added 3:19 PM MT, the read home (3:16 PM; json
+b7911_bymark.reads.json, in 12c46dcf0). B7917 came while it ran;
+see B7917_5_0 for what the lead then asked and how this stands
+beside it.
+F345 STOOD: the try passes on both laughs: 0.9877 (film),
+0.9938 (rough) of (e)'s box inside the mark as drawn; the
+carried mark 1.05 and 0.97 px from the mark.
+F346 STOOD: the trial at rest, (e) less (a), parts one and two:
+film's box on rough's rest: twin -0.0028, 0.0010; drawn
+-0.0030, 0.0010. Rough's box on film's rest: twin 0.0030,
+-0.0013; drawn 0.0031, -0.0015. Largest 0.0031, under 0.005.
+F347 STOOD: (e)'s drawn M laugh, cheek as carried: part one
+1.0707 (film), 1.0699 (rough); part two 1.0714, 1.0704.
+F348 STOOD: the map settles on all six pairs; likeness 0.9715
+to 0.9980.
+The map on a laugh: stretch 0.94 along x, 1.39 along y (film;
+rough 0.93, 1.36), area 1.005: the jaw's skin is drawn a third
+taller and a little narrower on the laugh: shape, as B7852 7
+said. A second source (the OTHER tier's rest box) gives 1.0721,
+1.0715 (film) and 1.0697, 1.0680 (rough): within 0.0024.
+The twin by (e): 1.2144, 0.8860 (film); 1.2123, 0.8859 (rough).
+The under box rode the jaw's map: part three as shown in the
+json, NOT HELD by name.
+By this paper's rule (try on both laughs AND eight cells) (e)'s
+JAW box on a laugh is HELD BY ME. What that does NOT settle is
+in B7917_5_0's bracket: the CHEEK's 2 px.]
+
 No bar MET. Nothing named, offered or laid.

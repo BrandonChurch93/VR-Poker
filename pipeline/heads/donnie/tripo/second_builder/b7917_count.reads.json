@@ -1,0 +1,135 @@
+{
+ "what": "B7917 5 (iii): the laugh's jaw and cheek with the layout moved: the count in 100 laid painted and seen unpainted, and the figures, for the box as carried, moved by whole px, and laid by the mark's map (e)",
+ "filmLaugh": {
+  "JAW (a) as carried: px read; IN 100 seen unpainted (red over 0.95); share inside the mark as drawn; the seen paint on red, median": [
+   467,
+   44.3255,
+   0.5675,
+   0.934
+  ],
+  "JAW (m) moved by whole px: px read; IN 100 seen unpainted (red over 0.95); share inside the mark as drawn; the seen paint on red, median": [
+   391,
+   21.9949,
+   0.7801,
+   0.8863
+  ],
+  "JAW (e) by the mark's map: px read; IN 100 seen unpainted (red over 0.95); share inside the mark as drawn; the seen paint on red, median": [
+   324,
+   0.6173,
+   0.9877,
+   0.8737
+  ],
+  "CHEEK (a) as carried: px read; IN 100 seen unpainted (red under 1.10); the seen paint on red, median": [
+   274,
+   0.0,
+   1.3352
+  ],
+  "CHEEK (m) moved by whole px: px read; IN 100 seen unpainted (red under 1.10); the seen paint on red, median": [
+   257,
+   0.0,
+   1.3374
+  ],
+  "TWIN: part one, part two: cheek (a) jaw (a); cheek (m) jaw (m); cheek (m) jaw (e); cheek (a) jaw (e)": [
+   [
+    1.2144,
+    0.8572
+   ],
+   [
+    1.2319,
+    0.8652
+   ],
+   [
+    1.2399,
+    0.8606
+   ],
+   [
+    1.2144,
+    0.886
+   ]
+  ],
+  "DRAWN: part one, part two: cheek (a) jaw (a); cheek (m) jaw (m); cheek (m) jaw (e); cheek (a) jaw (e)": [
+   [
+    1.0513,
+    1.0285
+   ],
+   [
+    1.0738,
+    1.0511
+   ],
+   [
+    1.0885,
+    1.0478
+   ],
+   [
+    1.0707,
+    1.0714
+   ]
+  ]
+ },
+ "roughLaugh": {
+  "JAW (a) as carried: px read; IN 100 seen unpainted (red over 0.95); share inside the mark as drawn; the seen paint on red, median": [
+   474,
+   41.3502,
+   0.5907,
+   0.9265
+  ],
+  "JAW (m) moved by whole px: px read; IN 100 seen unpainted (red over 0.95); share inside the mark as drawn; the seen paint on red, median": [
+   411,
+   22.6277,
+   0.7664,
+   0.8889
+  ],
+  "JAW (e) by the mark's map: px read; IN 100 seen unpainted (red over 0.95); share inside the mark as drawn; the seen paint on red, median": [
+   323,
+   0.3096,
+   0.9938,
+   0.8724
+  ],
+  "CHEEK (a) as carried: px read; IN 100 seen unpainted (red under 1.10); the seen paint on red, median": [
+   255,
+   0.0,
+   1.3333
+  ],
+  "CHEEK (m) moved by whole px: px read; IN 100 seen unpainted (red under 1.10); the seen paint on red, median": [
+   242,
+   0.0,
+   1.3381
+  ],
+  "TWIN: part one, part two: cheek (a) jaw (a); cheek (m) jaw (m); cheek (m) jaw (e); cheek (a) jaw (e)": [
+   [
+    1.199,
+    0.8639
+   ],
+   [
+    1.2258,
+    0.8633
+   ],
+   [
+    1.2369,
+    0.8637
+   ],
+   [
+    1.2123,
+    0.8859
+   ]
+  ],
+  "DRAWN: part one, part two: cheek (a) jaw (a); cheek (m) jaw (m); cheek (m) jaw (e); cheek (a) jaw (e)": [
+   [
+    1.0411,
+    1.0351
+   ],
+   [
+    1.0712,
+    1.0446
+   ],
+   [
+    1.088,
+    1.0488
+   ],
+   [
+    1.0699,
+    1.0704
+   ]
+  ]
+ }
+}
