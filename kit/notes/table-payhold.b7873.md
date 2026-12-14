@@ -926,3 +926,8 @@ WHAT STAYS OPEN, each named, none solved:
 (5) The five other askers of pathAt (45.634: onmove.ts l.31, landing.ts l.884, bought.ts l.398, l.401, l.424) get the new number too. For onmove.ts l.31 that is the link of 45.635: the drawn piece's end would stand level. For the other four: NOT READ against this mend.
 (6) Tests: 1 test file holds pathAt( or pileAt( (45.634). Whether a test of record pins a height ON THE WAY: NOT READ. No test of record is changed by this paper.
 NOT CLAIMED: nothing MET; bar 4 untouched; l.144 and l.146 stay on NOT MET as written.
+
+## 45.643 (3:57:11 PM MT, Dec 14) the mail on l.144's rise SENT, delivered (kit/notes/b7798/mail.l144.txt, 14 lines, 2,407 characters; clock read in it 3:56:50 PM); the first mail on B7935 (six lines, after 3:52:33 PM) sent before it
+SENT: what 45.638 to 45.642 hold, in six points: the cause (cards.ts l.202, things.ts l.659, cards.ts l.224); the mend (one line of pathAt, the pile as it WILL lie); it cannot change where a thing rests; the forecast, weak; the two costs; six open points. Misses of steps 7 and 22 said.
+STATUS: tip 70c6d6c8 before this paper; worktree 6ce09820 clean; approved 15 OK. Nothing typed, started or removed.
+NEXT, on paper, no start, unless ruled otherwise: open point (5) of 45.642. READ NAMED, not made: src/scenes/table/landing.ts l.870 to l.900 (31 lines) around its call of pathAt at l.884.

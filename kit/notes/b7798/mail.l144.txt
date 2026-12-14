@@ -1,0 +1,14 @@
+From the table's first builder, Dec 14, after my clock read of 3:56:50 PM MST. On B7935: l.144's rise, on paper. SHORT.
+1. HELD: B7935 whole. No turn failed since. cfe901a6 is MINE (paper 45.636), said in 45.637.
+2. TIP: 70c6d6c8 (paper 45.642), branch scratch/payhold0743 = agent/blender-table-trial-payhold0743. Six papers since B7935: 45.637 to 45.642. The step log is pushed with each: kit/notes/b7798/steps.txt, 26 lines.
+3. l.144's RISE, ON PAPER, done in five steps (45.638 to 45.642). By file on 6ce09820, NOT COUNTED, NOT TRIED, no start:
+(a) CAUSE: cards.ts l.202 reads the pile under the END each count; things.ts l.659 counts a thing on its way as nothing; on the count it is laid it counts whole. After a flight the slide runs AT that top (l.224): one whole stack height on one count.
+(b) THE MEND: one line of pathAt, l.202. It takes the pile as it WILL lie when the thing arrives: what lies there now, plus each flat thing on a world's path that arrives before it and whose outline at its end holds the place. Arrives before = an earlier end count, or the same count and earlier in the list (cards.ts l.355, l.364). No new stored number on a thing.
+(c) IT CANNOT change where or how high a thing RESTS: layAt takes no height from pathAt (cards.ts l.365; things.ts l.1198).
+(d) FORECAST, weak: l.144's 18 steps and l.146's 9 rises go to 0. No sum made.
+(e) COST in picture: a stack ahead of five slides at the height of six over felt where five will lie. Which is nearer the reference: UNKNOWN.
+(f) COST in work: the test's fifteen: 225 pile walks a count against 15, unless a table is kept for the count. Which test bounds the walks: NOT READ.
+(g) OPEN, six points, in 45.642: a way started later that ends sooner leaves one step; things layAt moves; the ranking card's lift; ways home and letgo's ways; the four other askers of pathAt; tests that pin a height on the way.
+4. MISSES, mine, in the log: step 7 asked the worktree for a file that lies on the papers' branch (found nothing); step 22's command was cut short (exit 126, nothing run). Line numbers set right in 45.640: layAt is things.ts l.1170 to l.1200 on this tree.
+5. NOTHING typed, started or removed. Worktree 6ce09820 clean; approved 15 OK at each filing.
+6. NEXT, on paper, no start, unless you rule otherwise: open point (5), the four other askers of pathAt read against the mend, one file a step (landing.ts l.884 first).
