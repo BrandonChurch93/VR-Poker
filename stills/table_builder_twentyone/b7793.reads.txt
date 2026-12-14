@@ -1,0 +1,15 @@
+B7793: the reads of the table's second builder, each named in a
+pushed line before it is made. No start is in this file unless
+it is named as one. Names with KEY are left out of every search.
+
+ROUND 1, named at 10:16:27 AM MT: reads of my own tools and papers
+ a. /tmp/b7787sum.py whole, lines 1 to 130 (my tool, pushed as
+    b7787sum.py.txt), and /tmp/b7787sum2.py whole.
+ b. b7787.fingers.seed2.07307998.pts.txt: lines 1 to 12, and
+    the count of lines by their first two words (awk, sort,
+    uniq -c).
+ c. b7779.fan.paper.txt: grep -n -E 'C1|C2|C3' (file's line
+    number and the line), to find where my three ways are
+    written; then those ranges are named in round 2.
+ d. git cat-file -t 8f1ae744 in the home repository (is the
+    first table's commit here; its exit alone).
