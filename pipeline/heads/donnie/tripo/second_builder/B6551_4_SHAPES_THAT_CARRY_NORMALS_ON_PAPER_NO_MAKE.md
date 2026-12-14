@@ -19804,3 +19804,41 @@ green-and-blue by 0.75 (room 0.0007); with room 0.006: cheek
 boxes, can be held by making the clean box worse and does not
 see it. NOT PROPOSED as a bar. Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7809 3 (ix), (x): a third part on the box under the jaw box; both searches under three parts, written 11:03 AM MT Dec 14: item 359
+Item 359 (B7809 3 (ix) and (x)): A THIRD PART ON THE BOX UNDER
+THE JAW BOX, AND BOTH SEARCHES AGAIN UNDER THREE PARTS: NONE
+HOLDS. By sum, no start, no test run, no line typed, no head
+file made, no fetch, nothing painted; the front copy opened
+for these sums only. Ruling in STATE a29cc0dca; reads, rules,
+forecasts F129 to F135 and the tool b7809.third.py at
+25b8e715b; first sum read, F136 to F139 and b7809.split.py at
+9905455eb; second sum read, the third box by argument, F140 to
+F144 at 80563f520; paper B7809_1_2_A_THIRD_PART_ON_THE_BOX_UND
+ER_THE_JAW_BOX_AND_BOTH_SEARCHES_UNDER_THREE_PARTS_NONE_HOLDS.
+md at 6b376da64, mended 366ea4ccb. Three runs: 19.7 s, 15.5 s,
+18.7 s.
+MISSES, first: the third box I take was chosen after two
+reads, not by the rule pushed first: the rule's box (outside
+the jaw box toward his ear) measures the light's fall-off
+(paint 0.9909, light 1.8469) and under it a darker jaw read as
+a MEND; F129 and F136 FELL, F132 and F141 in their reasons;
+part three's red-over-green half is missed by all four placed
+pictures as they stand (0.012 to 0.034), so I would read it
+and not hold it; the copy's boxes are by marks, not a fit.
+FOUND: (ix) part three: the jaw box's drawn lightness over
+that of the box under it (x 0.030 to 0.070, y -0.142 to
+-0.124), dark px out, inside the front copy's range at 4 px:
+rest 0.9552 to 0.9984, laugh 0.8934 to 1.0659. My four placed
+read 0.9746, 0.9630, 0.9478, 0.9749: all inside (room 0.020 to
+0.070); a jaw darker by 0.75 misses by 0.111. (x) The 8,910: 0
+hold under three (the three miss by 0.017 to 0.021: the felt
+lifts the jaw box over the box under it). The 134,640: 59 hold
+with part three's lightness (least: cheek red by 1.35, green-
+and-blue by 1.65, jaw red by 0.85; room 0.0008), 0 with both
+halves (nearest miss 0.0067). Beside it, the light's: across
+the jaw toward his ear my light falls by 1.70 to 2.05 where
+the copy shows none; G4 (grey bounce by 4) reads nearest the
+copy on all three; NOT SEARCHED. NOT PAINTED. Nothing chosen.
+No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

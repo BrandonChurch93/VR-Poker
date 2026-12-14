@@ -9223,3 +9223,7 @@ Nothing named, offered or laid. No bar MET.
 Mail by 11:27 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
+
+## B7809 3 (ix) and (x) answered on paper (a third part; both searches under three parts), 11:03 AM MT Dec 14 (B7809; item 359)
+
+Paper B7809_1_2 at 6b376da64, mended 366ea4ccb (tools 25b8e715b, 9905455eb, 80563f520; sums b7809_third.reads.json for the rule's box, b7809_split.reads.json, b7809_third_under.reads.json for the box taken). Part three: the jaw box's lightness over the box under it (x 0.030 to 0.070, y -0.142 to -0.124), in the front copy's range at 4 px (rest 0.9552 to 0.9984, laugh 0.8934 to 1.0659); my four placed stand inside; its red-over-green half READ, NOT HELD (all four placed miss it). Under three parts: the 8,910: 0; the 134,640: 59 with lightness, 0 with both halves. The rule's own box measured the light: across the jaw toward his ear my light falls by 1.70 to 2.05 where the copy shows none; G4 (grey bounce by 4) nearest the copy; NOT SEARCHED. The third box was chosen after two reads: WEAK. NOT PAINTED. Nothing chosen. No bar MET.
