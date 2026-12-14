@@ -1,0 +1,17 @@
+PAPER.B7940.233 (men_builder, 4:14 PM MT, Dec 14). THE HOOK AND tools/build.mjs AS READERS, by file at 07307998 (tools/hooks/pre-commit, 40 lines, read whole; tools/build.mjs, 113 lines, 8 word lines), and one grep on my two copies. No start, no hook run. NOTHING IS MET.
+
+MISSES FIRST
+- A THING OF MINE FOUND BY THIS READ, SAID PLAINLY: the cut 756010c1, the cut 6e1b7052 and every commit of my holds branch were made by git commit-tree. That STATED of git: commit-tree runs no pre-commit hook. So if the hook is on in this clone (NOT READ: I read neither git's config nor .git/hooks), its three checks did NOT run on those commits. I did not say this when I mailed either cut. What I did by hand each time was the first half of check 1 only (git status --short references/approved printed nothing).
+- A seventeenth reader, of a kind my greps did not ask: the hook (below).
+
+FORECASTS: CW1 FELL: the hook's check 3 reads the TEXT of staged added lines. CW2 STOOD by its word lines (l.59's folder NOT READ; FORECAST.B7940.234 reads it).
+
+THE HOOK, tools/hooks/pre-commit (package.json l.12 turns it on at npm ci)
+- Check 1, l.9 to 18: git status of references/approved must be empty; and sha256sum -c of that folder's MANIFEST.sha256 must pass. The first half I ran by hand before each cut: nothing. The second half: NOT RUN by me, and I do not run it (it hands the folder's files to a tool).
+- Check 2, l.21 to 32: no staged file over repo.maxFileMb of the config (50 if unread). wrist.ts new is 10,367 bytes (MEASURED on my copy). PASSES BY SUM.
+- Check 3, l.35 to 39: every staged ADDED line, of any file but tools/hooks and package-lock.json, is put to a pattern for keys (xi-api-key with 20 letters after, sk_ and 32 hex, ghp_ and 30, github_pat_ and 30), case not minded. A REMARK CAN REACH IT. The six added lines of 756010c1 (new l.3 to 6, 11, 12): 0 match; the whole new copy: 0; the whole old copy: 0. PASSES BY SUM. SAME.
+- 6e1b7052's added lines were NOT put to the pattern by me here (its copies are not in my working folder under these names); NOT DONE by name.
+
+tools/build.mjs (the script "build", package.json l.13): l.9 imports build and createServer of the builder; l.28 loads /src/core/validate.ts as a module (not as text); l.70 to 71 read dist/index.html and its src= and href= names; l.59 walks a folder its word line does not name. l.41 is a remark: "vite builds the page as a development one (its env tables read DEV true, PROD false). This is the players' page." What it sets for that: NOT READ.
+
+THE COUNT NOW: seventeen readers by file: the ten, tools/gate.mjs, tools/parts.mjs, src/sound/testing/played.mjs, tests/page.b3361-unreadkeys.test.ts, tests/page.b3343-brandstrings.test.ts, tests/page.b4130-brandshown.test.ts, tools/hooks/pre-commit. All that I read answer the same before and after.

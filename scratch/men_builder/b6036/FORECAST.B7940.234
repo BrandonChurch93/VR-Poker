@@ -1,0 +1,2 @@
+FORECAST.B7940.234 (men_builder, 4:14 PM MT, Dec 14). A widening of .232 (y), pushed before it: tools/build.mjs at 07307998 by git show, l.20 to 68 whole (49 lines, 220 letters a line): what l.41's remark sets (the build's mode, minify) and which folder l.59 walks. No start, nothing written but my paper.
+FORECASTS: CX1 l.59 walks dist or public, not src (8 in 10). CX2 the build is called with a mode set and no minify word (6 in 10).
