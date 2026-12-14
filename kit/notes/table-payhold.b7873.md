@@ -882,3 +882,14 @@ WHAT THE SECOND FORM MUST RECKON, from this read: for the end place (x, z) of th
 TWO HARD POINTS, named, not solved here: (a) B's end height itself rests on what lies under B's end when B arrives: the sum must go in the order of arrival, earliest first. (b) footprintHolds reads B where it IS (l.675 gives g); the forecast needs B's outline at its END place and end turn.
 NOT READ YET: NOT_THERE_YET's value and what l.656 does with it; footprintHolds; standsYet; layAt.
 NEXT, one read, one file: things.ts: rg -n of "NOT_THERE_YET =", "const footprintHolds", "const standsYet", "export const layAt" (4 lines), then footprintHolds (20 lines from it) and layAt (32 lines from it).
+
+## 45.640 (3:55:08 PM MT, Dec 14) l.144's rise, step 3: footprintHolds, standsYet and layAt read (things.ts l.176, l.400 to l.421, l.439, l.1170 to l.1200)
+READ (step 17): things.ts on 6ce09820. Cited by number; no line quoted.
+LINE NUMBERS SET RIGHT: layAt is l.1170 to l.1200 on this tree; it sets the way false on l.1191. My 45.632 said l.1184 and 45.338 said l.1163 to l.1193: those were 8f1ae744's numbers. The papers stay as written.
+NUMBERS: NOT_THERE_YET = 1e9 (l.439). layAt sets the thing's height to 1e9 first (l.1187), then asks pileUnder at its own place (l.1198): the same rule and the same "not here" form as pileAt. So on the count a thing is laid, layAt's height and pathAt's topY are one number, by file.
+footprintHolds (l.400 to l.421) reads three things of g: its place p (l.401, l.402), its kind's size, and its turn (l.415, the box alone, and only between the inner circle and the corner). A disc: the distance against half its width (l.406), no turn read.
+standsYet (l.176): on the table, not held, and either no way or a takeSince number (a thing a man has touched and not yet lifted).
+layAt may MOVE the place: a thing too wide for the rail asked for beyond the felt is laid nearer (l.1182 to l.1185); the room's walls bound it (l.1174, l.1175). So "to" and the place laid can differ for such a thing.
+FOR THE SECOND FORM, by this read: hard point (b) of 45.639 is small. A forecast of B's outline at its end needs B's end place (toX, toZ, stored), its kind (known) and, for a box in the ring between circle and corner, its end turn (toYaw, stored). No new stored number. footprintHolds takes g and reads g.p and g.q: the forecast needs the same sum with a place and a turn given: a second small function or two more arguments.
+WHAT STAYS OPEN: (1) hard point (a), the order of arrival; (2) a thing layAt moves from its "to" (rail, wall): the forecast would be off for it; whether any money goes there: NOT READ; (3) which kinds are discs, which boxes, and whether a stack is flat: NOT READ (kinds.ts).
+NEXT, one read: cards.ts l.340 to l.376 (the step: who calls pathAt each count and when layAt is called).

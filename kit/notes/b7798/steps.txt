@@ -14,3 +14,6 @@
 2026-12-14 15:54:19 MST | 14 | about to: read /home/user/wt/src/scenes/table/things.ts l.440 to l.456 (pileAt, pileUnder) and l.620 to l.692 (pileUnderAt), cut at 240 characters a line
 2026-12-14 15:54:45 MST | 15 | about to: draft paper 45.639 (a639.md): pileUnderAt by line, what it counts for a place not yet reached; then file it with paper2.sh and the log
 2026-12-14 15:54:45 MST | 16 | about to: file paper 45.639 with paper2.sh, the log beside it
+2026-12-14 15:54:48 MST | 17 | about to: read things.ts: rg -n of NOT_THERE_YET =, const footprintHolds, const standsYet, export const layAt; then 22 lines from footprintHolds, 8 from standsYet, 34 from layAt (cut at 240 characters)
+2026-12-14 15:55:08 MST | 18 | about to: draft paper 45.640 (a640.md): footprintHolds, standsYet, layAt by line; then file it with paper2.sh and the log
+2026-12-14 15:55:08 MST | 19 | about to: file paper 45.640 with paper2.sh, the log beside it
