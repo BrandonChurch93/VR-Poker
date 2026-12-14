@@ -1,7 +1,7 @@
 ONE PAGE (B7901 4 b): WHAT THE JOINED TOP DRAWS OF A
 POT'S PIECES THAT MY SCRATCH TREE "OLD" DOES NOT. The
 table's second builder. First written 2:49:14 PM MT;
-this print, with one part more, 2:52:13 PM MT, Monday
+this print, with two parts more, 3:01:36 PM MT, Monday
 December 14. For a reader who has not followed the
 entries.
 
@@ -68,6 +68,12 @@ cards.ts after line 215; OLD's changes in handsteps.ts
 and money.ts, so which change gives the shorter lead
 of 1 is not said. Whether any of it is seen from a
 seat; whether it is a fault. FOUND, NOT MENDED.
+A LIMIT OF OLD'S NUMBERS (e9c5898a): my print of OLD
+stops following three of its 200 pieces while they are
+still drawn on their way (142 ticks, in the pots at
+28,736 and 57,687). OLD's counts by the drawn place
+are what that print holds and could be more by an
+amount NOT MEASURED. TOP's print has no such piece.
 EVERY NUMBER: MEASURED by my own tools on my probes'
 prints (e665e0cf, a93b3e8d, 4556138b, 7ba73ea6,
 83e4e662, b7905.3.paper.txt; reads f9d5dee0,
