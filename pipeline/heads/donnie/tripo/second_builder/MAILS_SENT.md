@@ -2828,3 +2828,18 @@ is under ONE 8 bit step of the paint; the cheek's red stands at 250 of 255.
 0.0043; with the three other reads held, 0.0062: the rests miss under, the
 rough laugh over. Paint could carry about five sixths; a sixth is left. No
 bar MET. By pgrep nothing runs. The next FOUND, NOT MENDED follows.
+
+## Mail on B7816 3 (c), words committed before sending, 11:31 AM MT Dec 14
+(149 words by wc -w)
+
+B7816 3 (c) on paper, 11:31 AM MT, root 1977 MB free. MISSES first: I
+forecast the least setting would still hold with burnt px left out; it does
+not, by under 0.00005, a TIE under the range's own rounding. Two old jsons
+were read before the forecast paper named them. Paper b62059783, item
+37b43f164. It touches your measure. FOUND, NOT MENDED: at the least setting
+ONE px of the cheek box is at the top of the scale; left out, film rest's
+part two reads 1.0220 against 1.022. Its whole room is one px. The setting
+of (b), jaw red 0.875, holds both ways. The three of the 8,910 burn 0.27 to
+0.65 of the cheek box; with burnt px out none of their pairs holds. A rule
+on burnt px is yours, NOT RULED. No bar MET. By pgrep nothing runs. The
+next FOUND, NOT MENDED follows.
