@@ -24,3 +24,22 @@ READS BY FILE, NAMED BEFORE THEY ARE MADE:
     a pot's piece is drawn on its way when a hand has
     pushed the pot (on OLD by nth, 3 ticks apart; on
     the top one tick for the pot).
+
+THE READS MADE 3:18:49 PM MT; written 3:19:20 PM MT.
+FALLEN, written before anything further:
+ m3 FELL: no hunk of onmove.ts changes a tick from
+    which a piece is drawn on its way. Its one change
+    (57 lines of diff) is in landingOf: a stack's
+    landing place is raised by what is still on its
+    way to lie under it (underYet).
+ m1 STOOD (the constant for the 3, and its import
+    line); m2 STOOD (57 lines).
+ONE CHECK MORE, NAMED BEFORE IT IS MADE:
+ c2 git diff --name-only 07307998 cea4e0a2 -- .
+    ':!*KEY*' | wc -l, and the same through grep -v
+    '^src/scenes/table/' | wc -l : two counts alone,
+    no name printed, no file opened.
+ FORECAST
+ n1 the first count is 3 and the second 0: OLD
+    differs from the top in the three files read and
+    in no other.
