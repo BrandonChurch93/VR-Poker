@@ -1,0 +1,108 @@
+B7824 (3)(iv) / B7830 (4), THE SIXTH OF MY ORDER: THE STEP
+ONTO THE END TICK, AS PRINTED AND UNDER RULE R
+On paper, by sum on my own kept prints, seed 2 alone. No
+start for it; nothing typed in the game's files. The
+table's second builder, written 12:34:22 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET. The one
+start of B7830 2 ran beside this sum (0 s by python3).
+
+MY MISSES (2)
+ 1. Forecasts r2 and r4 FELL in part (below); written and
+    pushed (a39b7eac) before this paper.
+ 2. The push of a39b7eac came home with the helper's error
+    (exit 143 of the shell helper, its print lost). I read
+    the tip by git ls-remote and git log -1 after it: the
+    commit is on the branch, on 9d2efe05, with both files.
+    The start was not touched (pgrep 4 after it, the tree
+    still on 1679c4e3).
+
+GUARD: nothing in B7830 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824r.py > b7824r.raw.txt, EXIT 0, 0 s, 19 lines;
+ rule and forecast pushed first (9d2efe05). N = 5a950737
+ (B7599's print); S_N = N with rule R of B7810 6 laid in
+ memory. The rule is typed nowhere.
+
+1. THE COUNTS
+ Pieces in the 12 pots: 200, each with a tick before its
+ end tick. Pieces R changes at all: 11; on the end tick
+ itself: the same 11.
+ The step in height onto the end tick over 6 mm:
+  N    0 pieces; the largest 5.81 mm
+  S_N  7 pieces (2 down, 5 up); the largest 17.81 mm
+ These are the 7 more of 0be61a70 (563 to 570).
+ The end tick over the last height, on N: 0 on 188 pieces;
+ 6 mm on 4; 12 mm on 2; under on 6; other 0.
+ The tick before the end tick against the last height:
+ within 1 mm on 183 pieces; over by more than 6 mm on 2
+ (over 12 on 1; the largest 17.81); under by more than 6 mm
+ on 6 (the largest 12.29).
+
+2. THE 11 PIECES R CHANGES ON THE END TICK, BY NAME (mm)
+ piece, pot           before   N       S_N     step under R
+ Donnie.5   22,653    796.72   797.00  785.00  -11.72
+ Vince.5    22,653    790.81   785.00  773.00  -17.81
+ Donnie.17  48,545    814.67   815.00  821.00   +6.33
+ Donnie.0   52,447    826.71   827.00  839.00  +12.29
+ Donnie.18  52,447    820.83   821.00  827.00   +6.17
+ Vince.5    52,447    814.79   815.00  821.00   +6.21
+ You.13     52,447    820.76   821.00  833.00  +12.24
+ Donnie.8   48,545    814.84   815.00  809.00   -5.84
+ Vince.14   48,545    820.83   821.00  815.00   -5.83
+ You.2      62,095    802.91   803.00  797.00   -5.91
+ Donnie.18  62,095    826.71   827.00  821.00   -5.71
+ As printed the step onto the end tick is 0.09 to 0.33 mm
+ on ten of them and -5.81 on stack.Vince.5 of 22,653.
+ Ten of the eleven are put on their last height by R. The
+ eleventh, stack.Donnie.18 of 62,095, stands on its last
+ height (827.00) as printed and is put 6 mm under it by R
+ on its end tick; it is one of the 4 pieces of b66f7bfc
+ whose steps R leaves.
+
+3. WHAT IT SAYS, by sum
+ a. On N as printed no piece of 200 steps over 6 mm onto
+    its end tick: the way comes in at the height drawn on
+    the end tick. On 12 pieces that height is not the last
+    height (6 or 12 mm over on 6, under on 6); the steps of
+    6 after the end tick are what brings them there.
+ b. Rule R, as I summed it, moves the height at and after
+    the end tick and leaves the way. On the 11 pieces it
+    touches it therefore lays one step onto the end tick of
+    5.71 to 17.81 mm, 7 of them over 6 mm, 5 of those UP.
+    It takes 9 steps of 6 down after the end (b66f7bfc)
+    and lays 11 steps at the end tick.
+ c. Two pieces stand off their last height on the end tick
+    on N and are not changed by R (12 less the 10 above):
+    one 6 mm over, one under. Their names: not printed by
+    this tool; UNKNOWN.
+ d. One piece R does not change comes in more than 6 mm
+    under its last height on the tick before its end (6
+    less the 5 above). Its name: UNKNOWN.
+
+THE LEAST CHANGE, by sum: none new. Rule R alone is not
+ without a price at the end tick: 11 steps, the largest
+ 17.81 mm. With the way's last ticks moved to meet it: not
+ summed; UNKNOWN; the next of my order.
+
+THE FORECAST, LINE BY LINE (9d2efe05)
+ r1 7 pieces more over 6 mm on S_N than on N: STOOD (0; 7).
+ r2 over 6 mm on S_N and not on N 7 to 9: STOOD (7); the
+    three names among them: STOOD; the other way 0 to 2:
+    STOOD (0); each a step down: FELL (2 down, 5 up).
+ r3 pieces R changes on the end tick 7 to 20: STOOD (11).
+ r4 0 on most: STOOD (188); 6 or 12 on 7 to 30: FELL (6);
+    under on 0: FELL (6).
+ r5 largest step N under 12 mm, S_N 17.81 mm: STOOD (5.81;
+    17.81).
+ r6 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:34:22 PM MT: available column 6651 MB; / 7641 MB
+ (the start of B7830 2 running since 12:23:26 PM MT; the
+ tree detached on 1679c4e3, changes 0, zz 0).
