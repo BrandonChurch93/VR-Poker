@@ -1,0 +1,10 @@
+FORECAST.B7826.14 (men_builder, 12:12 PM MT, Dec 14): a WIDENING of FORECAST.B7826.13; pushed before these reads by file. No start. NOT TYPED.
+So far by .13 (about 50 lines): my rg in src/scenes/sal/puppet/actions.ts found the uses of P.manMove (10 lines) and not where P or low is made; config/showcase.json holds no word manMove (0 lines): M1 FELL in "P is the config's pacing" as far as that word goes. seconds.json: vince.action.top-up-his-money.1 26, raise.1 35, raise.2 28, raise.3 28; donnie top-up 21, raise 25, 23, 22 (what the number counts, steps or other, is to be read off the file's head).
+READS, at most 120 lines, cut at 240 letters:
+- src/scenes/sal/puppet/actions.ts 1-40 (its imports and the lines that make P and low), and rg -n there for: "P = ", "low = ", "import"; 12 lines at most.
+- rg -n -i in config/showcase.json for: "manMove", "man_move", "pacing", "moveSeconds", "manMoves"; 10 lines at most, 8 lines about the one that is it.
+- src/scenes/vince/built/seconds.json 1-8 (what its numbers are); 8 lines.
+- (named in .13, not yet done) src/scenes/vince/built/played.ts 90-170 is cut to 100-150, 51 lines; the rg in src/scenes/sal/puppet/system.ts stands as named in .13.
+FORECAST
+- N1. P is made in actions.ts from the config (a name like pacing or seconds) and manMove is a pair; low() takes its first.
+- N2. seconds.json's numbers are the clip's STEPS (its drawn poses), not seconds: Vince's top up 26 steps = 104 ticks, his raise.1 35 steps = 140 ticks.
