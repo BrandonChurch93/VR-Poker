@@ -63,4 +63,53 @@ Written before the tool, from my own records:
   24 to 30 s; film as above).
 No start without its forecast mailed and the lead's word.
 
+## [Home, 3:52 PM MT: the read (b7930_faces.reads.json; 0.3 s)]
+
+YES BY FILE, on both tiers. Film, then rough:
+(a) Skins 0, 0; nodes that name a skin 0, 0; animations in the
+    file 0, 0. The head's mesh is one primitive (12,499 points,
+    22,333 faces; 6,785 points, 11,840 faces). Its shapes (67;
+    57) hold POSITION ONLY: none holds a TEXCOORD, so no laugh
+    moves the paint on a face. The shapes that move the box's
+    points most: mouthRight 17.5 mm, noseSneerLeft 16.6,
+    cheekSquintLeft 15.6 (film); cheekSquintLeft 17.0,
+    noseSneerLeft 16.8, mouthSmileLeft 14.2 (rough).
+(b) The box's own texels: 23,630 (cols 1108 to 1311, rows 760
+    to 886 of 2048) and 4,223 (cols 567 to 673, rows 253 to
+    295 of 1024). Faces with a texel in the box: 95, of them
+    38 wholly inside; 44, of them 9. The box CUTS faces: the
+    flat paint would go on the box's texels, not on whole
+    faces (whole faces touched cover 12.8 and 19.3 cm2; the
+    box flat is 7.2). Either way the paint rides its face.
+(c) Of the box's texels, under exactly one face: all (23,630;
+    4,223); under two or more 0, 0; under a head face over 2
+    mm off 0, 0; under a face of another node 0, 0 (three
+    primitives wear the same picture). No other skin wears
+    them.
+(d) The box at rest on still A by my fit: 356 px: 66.4 texels
+    a px on film, 11.9 on rough. The paint is sampled soft
+    with smaller copies (mag 9729, min 9987): so the flat
+    paint's edge in a still is about ONE px wide, not under a
+    px as I wrote above; a px counts as the box's when over
+    half flat (one rule, written now, before any such still).
+    Film's paint is a JPEG (written again by a make: its
+    other texels move a little, as B7816's make read);
+    rough's is a PNG (exact).
+LEFT OPEN by file: how many of the box's px a laugh hides or
+turns away (only a still says); that the page draws nothing
+else on those texels (the make at 11:20 AM and its four
+stills drew the cheek and jaw patches where painted: seen, not
+read here again).
+
+FORECASTS. F385 STOOD on what matters (no skin, one primitive,
+no TEXCOORD) and FELL in a detail: the shapes hold no NORMAL.
+F386 STOOD (23,630; 4,223). F387 STOOD (0, 0). F388 STOOD (356
+px; 66.4; 11.9). F389 FELL for rough: its paint is a PNG.
+
+THE COST of ONE read stands as written above: one make (about
+4 s; 12 MB in memory; nothing on /) and ONE rough start at the
+laugh: wall 24 to 30 s, bound 100 s, lowest memory 3,200 to
+3,400 MB, lowest / 1,880 MB or over. Film: under the floor.
+Not asked; no start without the lead's word.
+
 No bar MET. Nothing named, offered or laid.

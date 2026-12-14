@@ -1,0 +1,199 @@
+{
+ "what": "B7930 4 (3): by file: the cheek box's texels and faces, whether a laugh can move the paint on them, whether another face shares them; no head made, no start",
+ "tiers": {
+  "film": {
+   "(a) skins in the file": 0,
+   "(a) nodes that name a skin": 0,
+   "(a) animations in the file": 0,
+   "(a) the head node's mesh: primitives": 1,
+   "(a) its shapes: count; the keys they hold": [
+    67,
+    [
+     "POSITION"
+    ]
+   ],
+   "(a) the head's own attributes": [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "_PART"
+   ],
+   "(a) points, triangles": [
+    12499,
+    22333
+   ],
+   "(a) the paint: format, width, height; its sampler": [
+    "JPEG",
+    2048,
+    2048,
+    {
+     "magFilter": 9729,
+     "minFilter": 9987,
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "(a) points that the shapes move at all (any shape over 1e-6 m), of the head's": 11268,
+   "(b) the cheek box's texels (a face's middle-of-texel place in the box)": 23630,
+   "(b) their bounds in the paint: cols, rows": [
+    [
+     1108,
+     1311
+    ],
+    [
+     760,
+     886
+    ]
+   ],
+   "(b) faces with a texel in the box; of them with every texel in the box": [
+    95,
+    38
+   ],
+   "(b) those faces' area at rest, cm2 (the box flat is 7.2); their points": [
+    12.81,
+    66
+   ],
+   "(b) the shapes that move those points the most: name, greatest move mm": [
+    [
+     "mouthRight",
+     17.47
+    ],
+    [
+     "noseSneerLeft",
+     16.64
+    ],
+    [
+     "cheekSquintLeft",
+     15.59
+    ],
+    [
+     "cheekPuff",
+     15.54
+    ],
+    [
+     "mouthSmileLeft",
+     12.87
+    ],
+    [
+     "jawOpen",
+     12.39
+    ]
+   ],
+   "(c) primitives on the same paint; faces tried over the box's bounds": [
+    3,
+    107
+   ],
+   "(c) of the box's texels: under exactly one face; under two or more; under none (by the strict test)": [
+    23630,
+    0,
+    0
+   ],
+   "(c) ELSEWHERE: box texels also under a head face whose place there is over 2 mm off; under a face of another node": [
+    0,
+    0
+   ]
+  },
+  "rough": {
+   "(a) skins in the file": 0,
+   "(a) nodes that name a skin": 0,
+   "(a) animations in the file": 0,
+   "(a) the head node's mesh: primitives": 1,
+   "(a) its shapes: count; the keys they hold": [
+    57,
+    [
+     "POSITION"
+    ]
+   ],
+   "(a) the head's own attributes": [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "_FLOW",
+    "_FLOWG",
+    "_PART"
+   ],
+   "(a) points, triangles": [
+    6785,
+    11840
+   ],
+   "(a) the paint: format, width, height; its sampler": [
+    "PNG",
+    1024,
+    1024,
+    {
+     "magFilter": 9729,
+     "minFilter": 9987,
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "(a) points that the shapes move at all (any shape over 1e-6 m), of the head's": 4578,
+   "(b) the cheek box's texels (a face's middle-of-texel place in the box)": 4223,
+   "(b) their bounds in the paint: cols, rows": [
+    [
+     567,
+     673
+    ],
+    [
+     253,
+     295
+    ]
+   ],
+   "(b) faces with a texel in the box; of them with every texel in the box": [
+    44,
+    9
+   ],
+   "(b) those faces' area at rest, cm2 (the box flat is 7.2); their points": [
+    19.32,
+    35
+   ],
+   "(b) the shapes that move those points the most: name, greatest move mm": [
+    [
+     "cheekSquintLeft",
+     17.04
+    ],
+    [
+     "noseSneerLeft",
+     16.82
+    ],
+    [
+     "mouthSmileLeft",
+     14.16
+    ],
+    [
+     "jawOpen",
+     13.97
+    ],
+    [
+     "viseme_U",
+     8.54
+    ],
+    [
+     "mouthLeft",
+     8.47
+    ]
+   ],
+   "(c) primitives on the same paint; faces tried over the box's bounds": [
+    3,
+    54
+   ],
+   "(c) of the box's texels: under exactly one face; under two or more; under none (by the strict test)": [
+    4223,
+    0,
+    0
+   ],
+   "(c) ELSEWHERE: box texels also under a head face whose place there is over 2 mm off; under a face of another node": [
+    0,
+    0
+   ]
+  }
+ },
+ "(d) the cheek box at rest on still A by my fit: px": 356,
+ "(d) texels a px: film, rough": [
+  66.4,
+  11.9
+ ],
+ "seconds": 0.3
+}
