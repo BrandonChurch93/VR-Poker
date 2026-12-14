@@ -1,0 +1,3 @@
+FORECAST.B7843.44 (men_builder, 01:07 PM MT, Dec 14): both typechecks are home (START 3: rc 0, 10.38 s, 0 errors; START 4: rc 0, 6.14 s, 0 errors); one read before the mail, pushed first.
+READ: git show 0743e0b4:tsconfig.json, the lines that hold "include", "exclude", "files" and the 3 after each (14 lines at most, cut at 200): does the typecheck cover tests/ (else START 4 said nothing of the row).
+FORECAST: L1. "include" names src and tests. 7 in 10.
