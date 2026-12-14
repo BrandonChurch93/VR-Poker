@@ -2993,3 +2993,18 @@ stands, on 0.811 of the jaw box's px and 0.642 under it. Undone at scale
 SHOWN. Paint before the knee over after it: jaw box 1.006, under it 1.012
 to 1.014. Nothing proposed in his file. No bar MET. By pgrep nothing runs.
 Item 3's forecast follows.
+
+## Mail on B7827 3 (the one start), words committed before sending, 12:19 PM MT Dec 14
+(148 words by wc -w)
+
+B7827 3, the ONE start, SPENT, 12:19 PM MT, root 1952 MB free. MISSES
+first: my sums were WRONG. The least setting, called A TIE, FALLS as drawn.
+My first reader's boxes moved on the drawn stills; a second read on the
+twins' boxes, forecast not blind. F196, F197 fell. Paper df33b1309, item
+837b0e813. Four stills back, whole 300 s; film stills at 124.0 and 117.1 s,
+rough 28.0 and 23.9; least memory 2,017 MB. Drawn part two: 1.0014, 1.0285,
+1.0351, 1.0021 (rests first and last); my sums 1.0220, 1.0591, 1.0673,
+1.0226. At rest part two is under its floor by 0.021, part one over its
+ceiling by 0.005. Burnt share of the cheek box 0.0028, 0, 0.0039, 0.0029.
+No count of mine of settings that hold is HELD. Why, beyond the knee: NOT
+KNOWN. No setting chosen. No bar MET. By pgrep nothing runs. 5 (i) follows.
