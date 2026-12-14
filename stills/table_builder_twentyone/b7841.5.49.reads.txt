@@ -1,0 +1,24 @@
+MY OWN DEFAULT, ENTRY 49 (set down here; B7905 1 b: a
+paper by sum of papers in hand, forecast first, said
+in my next mail): WHETHER K, THE POT'S ONE TICK, IS THE
+TICK AFTER THE LAST ROW WHOSE FIELD 10 IS "undefined"
+(entry 36 against entry 43). The table's second
+builder. Written 3:31:47 PM MT, Monday December 14. No
+start; no removal; nothing typed in any file of
+record.
+READS, NAMED BEFORE THEY ARE MADE:
+ r1 my own paper /home/user/prints/b7841.5.36.paper.
+    txt, whole (67 lines; pushed as a5e607b0).
+ c1 my own probe /home/user/probes/zz_potcast.print10.
+    test.ts, line 398 whole, cut at 700 (the line
+    that writes a row: what its field 10 is taken
+    from; mine).
+ FORECAST
+ b1 entry 36 gives the ticks of the "undefined" rows
+    after the pot's tick as 1 to 4, 1 to 3, 1 to 2,
+    1 to 3, 1, 1, 1 for the pots at 15,661; 22,653;
+    39,446; 48,545; 52,447; 57,687; 62,095.
+ b2 so in each of the six pots K (5, 4, 3, 4, 2, 2:
+    cd753c7d) is the last such tick and 1.
+ b3 field 10 is written from the thing's own data
+    (t.data.mvCut), as it stands on that tick.
