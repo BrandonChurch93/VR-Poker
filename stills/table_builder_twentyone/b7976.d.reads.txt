@@ -19,3 +19,27 @@ TWO LOOKS, NAMED BEFORE THEY ARE MADE
  f3 both files differ between the two trees.
  f4 the top's onmove.ts holds worldDone on two
     lines, one after the other.
+
+f1 AND f2 MADE 4:56:17 PM MT; written 4:56:30 PM MT.
+ None fell. f3 STOOD (from OLD to the top:
+ handsteps.ts 2 lines added and 14 taken out;
+ onmove.ts 2 added and 41 taken out). f4 STOOD (the
+ top's onmove.ts: onMoveOf at 158, worldDone on 168
+ and 169; handsteps.ts: placeOnMove at 296,
+ landingTickOf at 312).
+THREE READS, NAMED BEFORE THEY ARE MADE (each line
+cut at 200)
+ f5 onmove.ts lines 158 to 172 on 07307998
+ f6 handsteps.ts lines 296 to 309 on 07307998
+ f7 git diff -U0 cea4e0a2 07307998 --
+    src/scenes/table/onmove.ts
+    src/scenes/table/handsteps.ts | grep -E '^[-+@]'
+    | cut -c1-200 | head -75
+ FORECAST
+ f8 the top's onmove.ts 167 to 170 are OLD's 206 to
+    209 but for the line before them.
+ f9 the top's placeOnMove differs from OLD's in the
+    two lines that hold arriveBy alone (308, 311).
+ f10 what OLD has and the top has not is the late
+    let go: withNamedTouch, arriveBy,
+    lateLeastShare.
