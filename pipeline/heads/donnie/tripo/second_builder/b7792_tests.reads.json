@@ -1,0 +1,886 @@
+{
+ "what": "B7792 3 (ii), (iii): the tests that name donnie-head by what they read; the scratch heads' size without the dead picture, by sum in memory",
+ "files": {
+  "faces.config.test.ts": {
+   "lines": 227,
+   "lines naming donnie-head": [
+    221
+   ],
+   "size or bytes": [
+    6,
+    73,
+    86,
+    142,
+    143,
+    145,
+    147,
+    156,
+    158
+   ],
+   "hash or pin": [
+    9,
+    139,
+    143,
+    146,
+    147,
+    156,
+    158
+   ],
+   "picture": [],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [
+    10,
+    224
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/faces"
+   ]
+  },
+  "faces.donnie-chin.test.ts": {
+   "lines": 161,
+   "lines naming donnie-head": [
+    5,
+    72
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [
+    3
+   ],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [
+    9,
+    99
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/faces",
+    "../src/faces/live",
+    "../src/faces/performance",
+    "../src/faces/types"
+   ]
+  },
+  "faces.donnie-laugh-mouth.test.ts": {
+   "lines": 127,
+   "lines naming donnie-head": [
+    7,
+    30
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    45,
+    46,
+    47
+   ],
+   "browser or page": [],
+   "reads a file": [],
+   "imports from src or pipeline": [
+    "../src/faces/live"
+   ]
+  },
+  "faces.donnie-m74-eye-aim.test.ts": {
+   "lines": 246,
+   "lines naming donnie-head": [
+    145
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    40,
+    62,
+    63,
+    64,
+    66,
+    182,
+    183
+   ],
+   "browser or page": [],
+   "reads a file": [
+    10,
+    20,
+    21,
+    34,
+    140,
+    146,
+    147
+   ],
+   "imports from src or pipeline": [
+    "../src/capture/worldtake",
+    "../src/core/config",
+    "../src/core/world",
+    "../src/faces",
+    "../src/faces/head",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/sal/built/testing"
+   ]
+  },
+  "men.actlaugh.test.ts": {
+   "lines": 163,
+   "lines naming donnie-head": [
+    20
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [],
+   "imports from src or pipeline": [
+    "../src/capture/worldtake",
+    "../src/core/config",
+    "../src/core/world",
+    "../src/scenes/men/laughover",
+    "../src/scenes/men/laughs",
+    "../src/scenes/men/nightwrists.tool",
+    "../src/scenes/sal/puppet/actions",
+    "../src/scenes/sal/puppet/api",
+    "../src/scenes/sal/puppet/night",
+    "../src/sound/testing/listread"
+   ]
+  },
+  "men.collarband.test.ts": {
+   "lines": 350,
+   "lines naming donnie-head": [
+    109,
+    209
+   ],
+   "size or bytes": [],
+   "hash or pin": [
+    13
+   ],
+   "picture": [],
+   "points": [
+    245,
+    246
+   ],
+   "browser or page": [],
+   "reads a file": [
+    47,
+    53,
+    108,
+    109,
+    208,
+    209,
+    334,
+    336
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/headset",
+    "../src/faces/body",
+    "../src/faces/head",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/sal/built/testing"
+   ]
+  },
+  "men.collargap.test.ts": {
+   "lines": 144,
+   "lines naming donnie-head": [
+    72
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [
+    52,
+    71,
+    72
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/faces/head",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/sal/built/testing"
+   ]
+  },
+  "men.headdrawn.test.ts": {
+   "lines": 539,
+   "lines naming donnie-head": [
+    329
+   ],
+   "size or bytes": [
+    28,
+    422,
+    435,
+    441
+   ],
+   "hash or pin": [
+    30,
+    38,
+    39,
+    45,
+    55,
+    62,
+    84,
+    87,
+    165,
+    328,
+    329,
+    340,
+    353,
+    402,
+    406,
+    445,
+    455,
+    462,
+    476
+   ],
+   "picture": [],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [
+    48,
+    449
+   ],
+   "imports from src or pipeline": [
+    "../src/capture/worldtake",
+    "../src/core/config",
+    "../src/core/world",
+    "../src/scenes/donnie/built/head.json",
+    "../src/scenes/donnie/built/headdrawn",
+    "../src/scenes/men/headsum",
+    "../src/scenes/men/headtable.tool",
+    "../src/scenes/men/latestep",
+    "../src/scenes/men/reach",
+    "../src/scenes/sal/built/testing",
+    "../src/scenes/table/handsteps",
+    "../src/scenes/vince/built/head.json"
+   ]
+  },
+  "men.neckseen.test.ts": {
+   "lines": 540,
+   "lines naming donnie-head": [
+    123
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    186,
+    195,
+    196,
+    197,
+    199,
+    201,
+    204,
+    217
+   ],
+   "browser or page": [],
+   "reads a file": [
+    41,
+    122,
+    123
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/headset",
+    "../src/faces/body",
+    "../src/faces/head",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/sal/built/testing"
+   ]
+  },
+  "men.outsidesip.test.ts": {
+   "lines": 102,
+   "lines naming donnie-head": [
+    45
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [
+    30,
+    45
+   ],
+   "imports from src or pipeline": [
+    "../src/capture/worldtake",
+    "../src/core/config",
+    "../src/core/world",
+    "../src/faces/head",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/sal/built/testing",
+    "../src/sound/testing/listread"
+   ]
+  },
+  "men.wayin.test.ts": {
+   "lines": 146,
+   "lines naming donnie-head": [
+    62
+   ],
+   "size or bytes": [
+    75,
+    93,
+    138
+   ],
+   "hash or pin": [],
+   "picture": [],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [
+    36,
+    61,
+    62
+   ],
+   "imports from src or pipeline": [
+    "../src/capture/worldtake",
+    "../src/core/config",
+    "../src/core/world",
+    "../src/faces/head",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/men/sip",
+    "../src/scenes/sal/built/testing",
+    "../src/scenes/table/kinds",
+    "../src/sound/testing/listread"
+   ]
+  },
+  "men.wrists60.test.ts": {
+   "lines": 152,
+   "lines naming donnie-head": [
+    21
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [
+    40,
+    93,
+    96
+   ],
+   "imports from src or pipeline": [
+    "../src/capture/worldtake",
+    "../src/core/config",
+    "../src/core/world",
+    "../src/faces/head",
+    "../src/faces/types",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/men/drawn",
+    "../src/scenes/men/reach",
+    "../src/scenes/men/sip",
+    "../src/scenes/sal/built/testing",
+    "../src/scenes/vince/built/man",
+    "../src/sound/testing/listread"
+   ]
+  },
+  "scene.donnie.body.test.ts": {
+   "lines": 305,
+   "lines naming donnie-head": [
+    93
+   ],
+   "size or bytes": [
+    1,
+    22,
+    30,
+    39,
+    66,
+    99,
+    100,
+    124
+   ],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    19,
+    21,
+    43,
+    105,
+    106,
+    108,
+    109,
+    112
+   ],
+   "browser or page": [],
+   "reads a file": [
+    1,
+    3,
+    33,
+    34,
+    64,
+    65,
+    75,
+    76,
+    98,
+    162,
+    203,
+    220,
+    237
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/world",
+    "../src/scenes/donnie/built",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/donnie/built/played",
+    "../src/scenes/donnie/built/shipped",
+    "../src/scenes/donnie/built/wear",
+    "../src/scenes/donnie/character",
+    "../src/scenes/donnie/parts",
+    "../src/world/look"
+   ]
+  },
+  "scene.donnie.loading.test.ts": {
+   "lines": 119,
+   "lines naming donnie-head": [
+    57
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/world",
+    "../src/scenes/donnie",
+    "../src/scenes/donnie/built",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/donnie/built/shipped",
+    "../src/scenes/donnie/character",
+    "../src/scenes/donnie/puppet"
+   ]
+  },
+  "scene.donnie.mouth-inside.test.ts": {
+   "lines": 393,
+   "lines naming donnie-head": [
+    105,
+    353
+   ],
+   "size or bytes": [
+    75
+   ],
+   "hash or pin": [],
+   "picture": [
+    29
+   ],
+   "points": [
+    140,
+    362,
+    363
+   ],
+   "browser or page": [],
+   "reads a file": [
+    47,
+    49,
+    69,
+    74,
+    75,
+    105,
+    353
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/world",
+    "../src/faces/head",
+    "../src/faces/live",
+    "../src/scenes/donnie/built/man"
+   ]
+  },
+  "scene.donnie.mouth-neck.test.ts": {
+   "lines": 342,
+   "lines naming donnie-head": [
+    86
+   ],
+   "size or bytes": [
+    77,
+    269
+   ],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    215,
+    216
+   ],
+   "browser or page": [],
+   "reads a file": [
+    46,
+    48,
+    71,
+    76,
+    77,
+    86,
+    249
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/world",
+    "../src/faces",
+    "../src/faces/head",
+    "../src/faces/live",
+    "../src/faces/performance",
+    "../src/faces/types",
+    "../src/scenes/donnie/built/man"
+   ]
+  },
+  "scene.donnie.mouth-reach.test.ts": {
+   "lines": 340,
+   "lines naming donnie-head": [
+    95
+   ],
+   "size or bytes": [
+    58
+   ],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    143
+   ],
+   "browser or page": [],
+   "reads a file": [
+    23,
+    25,
+    52,
+    57,
+    58,
+    95,
+    306
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/world",
+    "../src/faces/head",
+    "../src/faces/laugh-sound",
+    "../src/faces/live",
+    "../src/scenes/donnie/built/man"
+   ]
+  },
+  "scene.donnie.mouth-rim.test.ts": {
+   "lines": 253,
+   "lines naming donnie-head": [
+    81
+   ],
+   "size or bytes": [
+    51
+   ],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    116
+   ],
+   "browser or page": [],
+   "reads a file": [
+    17,
+    19,
+    45,
+    50,
+    51,
+    81
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/world",
+    "../src/faces/head",
+    "../src/faces/live",
+    "../src/scenes/donnie/built/man"
+   ]
+  },
+  "scene.donnie.mouth-rows.test.ts": {
+   "lines": 288,
+   "lines naming donnie-head": [
+    102
+   ],
+   "size or bytes": [
+    71
+   ],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    18,
+    137
+   ],
+   "browser or page": [],
+   "reads a file": [
+    42,
+    44,
+    65,
+    70,
+    71,
+    102
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/world",
+    "../src/faces/head",
+    "../src/faces/live",
+    "../src/scenes/donnie/built/man"
+   ]
+  },
+  "scene.donnie.mouth-tone.test.ts": {
+   "lines": 53,
+   "lines naming donnie-head": [
+    31
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [
+    13
+   ],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [],
+   "imports from src or pipeline": [
+    "../src/world/lights"
+   ]
+  },
+  "scene.donnie.mouth-tongue-width.test.ts": {
+   "lines": 233,
+   "lines naming donnie-head": [
+    74
+   ],
+   "size or bytes": [
+    44
+   ],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    109
+   ],
+   "browser or page": [],
+   "reads a file": [
+    12,
+    14,
+    38,
+    43,
+    44,
+    74
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/world",
+    "../src/faces/head",
+    "../src/faces/live",
+    "../src/scenes/donnie/built/man"
+   ]
+  },
+  "scene.men.heads.test.ts": {
+   "lines": 318,
+   "lines naming donnie-head": [
+    77,
+    248,
+    249,
+    313,
+    315
+   ],
+   "size or bytes": [
+    12,
+    44,
+    72,
+    121
+   ],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    136,
+    139,
+    264,
+    266,
+    267
+   ],
+   "browser or page": [],
+   "reads a file": [
+    12,
+    14,
+    38,
+    43,
+    44,
+    49,
+    86,
+    230,
+    262
+   ],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/core/headset",
+    "../src/core/world",
+    "../src/faces/head",
+    "../src/scenes/donnie/built",
+    "../src/scenes/donnie/built/load",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/donnie/built/shipped",
+    "../src/scenes/donnie/built/wear",
+    "../src/scenes/donnie/character",
+    "../src/scenes/vince/built",
+    "../src/scenes/vince/built/load"
+   ]
+  },
+  "scene.sal.b707-sip-look.test.ts": {
+   "lines": 562,
+   "lines naming donnie-head": [
+    412
+   ],
+   "size or bytes": [
+    189
+   ],
+   "hash or pin": [],
+   "picture": [],
+   "points": [
+    52,
+    217,
+    451
+   ],
+   "browser or page": [],
+   "reads a file": [
+    14,
+    404,
+    405,
+    411,
+    412
+   ],
+   "imports from src or pipeline": [
+    "../src/capture/worldtake",
+    "../src/core/config",
+    "../src/core/random",
+    "../src/core/world",
+    "../src/faces/face",
+    "../src/faces/head",
+    "../src/scenes/donnie/built/man",
+    "../src/scenes/donnie/character",
+    "../src/scenes/sal/built/glass.json",
+    "../src/scenes/sal/built/man",
+    "../src/scenes/sal/built/testing",
+    "../src/scenes/sal/character"
+   ]
+  },
+  "shop.by-hands.test.ts": {
+   "lines": 1591,
+   "lines naming donnie-head": [
+    187,
+    1137,
+    1177
+   ],
+   "size or bytes": [],
+   "hash or pin": [
+    37,
+    1131,
+    1132,
+    1133,
+    1136,
+    1149,
+    1153
+   ],
+   "picture": [],
+   "points": [
+    1140,
+    1141,
+    1156,
+    1170,
+    1174,
+    1181,
+    1182,
+    1186,
+    1188,
+    1189,
+    1199,
+    1200,
+    1203,
+    1204
+   ],
+   "browser or page": [],
+   "reads a file": [
+    24,
+    1137,
+    1177
+   ],
+   "imports from src or pipeline": [
+    "../src/capture/worldtake",
+    "../src/core/config",
+    "../src/core/world",
+    "../src/hands/math",
+    "../src/hands/reach",
+    "../src/hands/sleeve",
+    "../src/hands/sources/scripted",
+    "../src/hands/table-port",
+    "../src/scenes/donnie/built/head.json",
+    "../src/scenes/table/layout",
+    "../src/scenes/table/peanut",
+    "../src/scenes/table/queries"
+   ]
+  },
+  "ui.faceview.test.ts": {
+   "lines": 62,
+   "lines naming donnie-head": [
+    50
+   ],
+   "size or bytes": [],
+   "hash or pin": [],
+   "picture": [],
+   "points": [],
+   "browser or page": [],
+   "reads a file": [],
+   "imports from src or pipeline": [
+    "../src/core/config",
+    "../src/talk/data",
+    "../src/ui/faceview"
+   ]
+  }
+ },
+ "heads": {
+  "film": {
+   "placed: bytes, sha256 first 8": [
+    7731296,
+    "db9ba1f1"
+   ],
+   "scratch: bytes, sha256 first 8": [
+    8227792,
+    "98373319"
+   ],
+   "the colour picture's view: index, of how many views; placed offset, length; scratch offset, length": [
+    7,
+    190,
+    1171424,
+    469482,
+    7687348,
+    496494
+   ],
+   "views that lie after the old picture in the placed file": 182,
+   "the old picture's bytes in the scratch the same as the placed's": true,
+   "bytes of the scratch's binary that no view names": 469558,
+   "the placed file's own json: as stored, as json.dumps would write it": [
+    43920,
+    43920
+   ],
+   "WOULD-BE SIZE with the old picture out (the placed order, the new picture in its place; by sum, nothing written)": 7758308,
+   "that less the placed": 27012,
+   "the scratch less that": 469484
+  },
+  "rough": {
+   "placed: bytes, sha256 first 8": [
+    3489212,
+    "6d6ee6fb"
+   ],
+   "scratch: bytes, sha256 first 8": [
+    3958392,
+    "9364b63e"
+   ],
+   "the colour picture's view: index, of how many views; placed offset, length; scratch offset, length": [
+    0,
+    167,
+    0,
+    445752,
+    3450904,
+    469175
+   ],
+   "views that lie after the old picture in the placed file": 166,
+   "the old picture's bytes in the scratch the same as the placed's": true,
+   "bytes of the scratch's binary that no view names": 445807,
+   "the placed file's own json: as stored, as json.dumps would write it": [
+    38280,
+    38280
+   ],
+   "WOULD-BE SIZE with the old picture out (the placed order, the new picture in its place; by sum, nothing written)": 3512636,
+   "that less the placed": 23424,
+   "the scratch less that": 445756
+  }
+ }
+}
