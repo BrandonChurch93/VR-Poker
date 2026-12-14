@@ -96,11 +96,12 @@ READS THE FILE'S SIZE, NOT TURNED (1 file):
 - tests/scene.men.heads.test.ts: l.72, each head at most 10,000,000 B;
   it also loads the heads (points, names).
 
-READ THE FILE FOR POINTS, SHAPES OR NODES ONLY, NOT TURNED (16 files):
+READ THE FILE FOR POINTS, SHAPES OR NODES ONLY, NOT TURNED (17 files):
 faces.donnie-chin (l.72); faces.donnie-laugh-mouth (l.30);
 faces.donnie-m74-eye-aim (l.145); men.collarband (l.109, l.209);
 men.collargap (l.72); men.neckseen (l.123); men.outsidesip (l.45);
-men.wayin (l.62); scene.donnie.mouth-inside (l.105, l.353);
+men.wayin (l.62); men.wrists60 (l.96, by its own file()); scene.donnie.
+mouth-inside (l.105, l.353);
 scene.donnie.mouth-neck (l.86); scene.donnie.mouth-reach (l.95);
 scene.donnie.mouth-rim (l.81); scene.donnie.mouth-rows (l.102);
 scene.donnie.mouth-tongue-width (l.74); scene.sal.b707-sip-look
@@ -110,13 +111,13 @@ Six of these (the mouth files) and scene.men.heads parse the file by
 three's GLTFLoader in their own lines; whether that loader decodes a
 picture in node is NOT READ.
 
-NAME IT ONLY, read no head file (6 files): faces.config (l.221, a
-url); men.actlaugh (l.20, a comment); men.wrists60 (l.21, a comment);
+NAME IT ONLY, read no head file (5 files): faces.config (l.221, a
+url); men.actlaugh (l.20, a comment);
 scene.donnie.body (l.93, a name; its size line l.99 is of the body
 files); scene.donnie.loading (l.57, a name); ui.faceview (l.50, a
 url).
 
-1 + 1 + 1 + 16 + 6 = 25.
+1 + 1 + 1 + 17 + 5 = 25.
 
 ## (iv) What else stands between the two and an offer
 
@@ -161,3 +162,7 @@ F79 STOOD: +27,012 and +23,424.
 2. My mail of 9:53 AM gave +27,014 and +23,428; by sum 27,012, 23,424.
 3. "Rough's cap" in that mail was not plain: it read as a byte limit.
 4. The tests are judged by reading their lines, not by a run.
+5. MENDED 10:10 AM MT: this paper first put tests/men.wrists60.test.ts
+   among the files that only name the head (16 and 6). It parses the
+   head file at l.96 for its points: 17 and 5. The one that would
+   turn is unchanged.
