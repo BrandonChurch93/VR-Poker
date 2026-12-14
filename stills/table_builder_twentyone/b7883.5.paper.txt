@@ -1,0 +1,112 @@
+B7883 5: WHY THE DRAWN PLACE GOES BEFORE THE THING'S
+PLACE ON THE JOINED TOP: ONE READ BY FILE OF THE
+TABLE'S OWN LINES. The table's second builder. Written
+2:31:23 PM MT, Monday December 14. A read, no start;
+nothing typed; no file of the men's or the hands'
+opened. Searches, ranges and forecasts named in pushed
+lines first (b7883.5.reads.txt beside this: af8c52e5,
+7ab659a2, dbd1f0cb). The files are the first table's
+builder's; FOUND, NOT MENDED; nothing chosen, offered
+or laid; I send him nothing. Line numbers are those of
+07307998 (git show 07307998:src/scenes/table/<file>).
+STATED below means the file's own remark says it;
+READ means the line of code is there as quoted.
+
+1. WHAT WAS READ
+   src/scenes/table/onmove.ts, lines 1 to 185 (whole).
+   src/scenes/table/handsteps.ts, lines 125 to 170 and
+   450 to 470.
+   NOT READ: placeOnMove, landingTickOf (handsteps.ts);
+   pathAt, pathEnd (cards.ts); where the mesh's row is
+   written (no setMatrixAt in src/scenes/table: 0
+   lines by git grep).
+
+2. WHAT THE LINES SAY
+ a. STATED, onmove.ts lines 3 to 7: "The world moves a
+    stack or a card on its own way from the rules'
+    tick ... that does not change ... A thing that
+    carries a stamp (handsteps.ts) and whose man's
+    scene gives steps for the move is DRAWN elsewhere
+    on the ticks between: it stands where it lay until
+    the hand is at it, rides at the hold, and goes on
+    to its landing place." Line 9: "A closed form of
+    the world and the tick".
+    So that the drawn place is not the thing's place
+    during a move is what the file sets out to do.
+ b. READ, line 170: the drawn place on a tick is
+    placeOnMove(move, steps, tick, tickHz): from the
+    move's stamp, the hand's steps and the tick, not
+    from the thing's own p.
+ c. READ, line 31, landingOf: the landing place of a
+    stamped thing is "t.data.path ? pathAt(list, t,
+    pathEnd(t)).p : [t.p ...]": while the world still
+    moves the thing, the END OF THE WORLD'S WAY, taken
+    anew from the world's list at every drawing; once
+    the world has laid it, where it lies.
+ d. READ, lines 167 to 169: lands = landingTickOf(
+    move, steps, tickHz); worldDone = !t.data.path;
+    "if (tick >= lands && worldDone) return null"
+    (null: drawn where the world has it). So the thing
+    goes back to being drawn at its own place only when
+    BOTH the drawn way has landed AND the world's way
+    is done. If the drawn way lands first, the thing is
+    drawn by placeOnMove until the world's way ends.
+ e. READ, lines 44, 51 to 55, 103, 110 and handsteps.ts
+    456 to 457: a move with no steps of a hand, or one
+    the namer of the touch sends off, "goes alone":
+    touch and let go are set to the largest whole
+    number, the hold is where it lay, and the move is
+    cut at the tick the action was written (aloneSteps:
+    only when that tick is after the move's first).
+    STATED, line 67: such a move takes "0.2 s or more".
+ f. STATED, lines 58 to 68 and handsteps.ts 130 to 134:
+    the drawn stack WAITS where it lay for the tick the
+    man's scene names for the touch ("A stack must
+    never leave the felt before the drawn hand touches
+    it").
+
+3. THE LINES AGAINST MY PRINTS (seed 2, the top; every
+   number NOT CAST by the first table; my probe gives
+   a piece no further row after 8 still counts)
+ - d and b together are what e665e0cf counted: the
+   drawn at its end place flat before the thing on 113
+   of 200 moved pieces, by up to 108 ticks: the drawn
+   way lands (lands) while the world's way is not done.
+ - f is the other side: the THING leaves first on 41
+   pieces and is at its end first on 39 (e665e0cf).
+ - e is the pot at 15,661, whose 34 pieces my probe
+   marks as written to go alone: there the drawn leaves
+   before the thing on 32 of 34 and is at its end 59
+   ticks before it in the middle (614973ef).
+ - c is where the ONE height comes from, so far as a
+   read and a print can say: the pair of 5f4c66e3 is
+   drawn at 809.00, then 827.00, 833.00, 839.00, each
+   step one tick before the thing's own height takes
+   it; the drawn landing height follows the end of the
+   world's way as the pile grows, and two pieces whose
+   world ways end on one pile get the SAME landing
+   height until the world lays one of them (5f4c66e3:
+   27 ticks; 6fffb3fe: 244 pairs; 365340e2: 416).
+   What pathAt gives for a way's end on a pile is NOT
+   READ, so that last sentence is by the print's
+   heights and line 31 together, not by a line.
+ - My scratch OLD changes the top at onmove.ts lines 30
+   to 31 (the landing place, c) and after 13, at
+   handsteps.ts 456 to 457 (aloneSteps, e) and after
+   85, and at money.ts 16 and 312 (hunk heads alone,
+   7ab659a2). Those are the lines c and e stand on.
+
+FORECASTS
+ FELL: v3 (a name was my probe's), v4 (2 hunks, not 4).
+ STOOD: v1, v2 in the letter (0 lines found), v5, w1,
+ w2, w3.
+
+WHAT THIS PAPER DOES NOT TELL
+ What placeOnMove draws after the drawn way has landed
+ (by the print: the end place flat, the height
+ following). What pathAt gives. Whether any of it is a
+ fault: the file states the drawn goes "elsewhere on
+ the ticks between" by rulings it names; this paper
+ says only which lines set it and that two pieces get
+ one landing height. What it looks like. Any bar.
+ Headset: UNKNOWN.

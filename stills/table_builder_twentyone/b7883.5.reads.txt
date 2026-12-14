@@ -77,3 +77,18 @@ cut -c1-220:
     than one in a hand.
  w3 the lines read do not write the mesh's row (that
     is not in src/scenes/table).
+
+THE ONE READ MADE 2:30:18 PM MT and the minute after
+ (onmove.ts 1 to 185; handsteps.ts 125 to 170 and 450
+ to 470; by git show of 07307998; kept on my disk as
+ two view files, NOT pushed). Written 2:31:23 PM MT.
+ No forecast fell: w1, w2, w3 STOOD. w1 with this
+ beside it: the drawn LANDING place is read from the
+ world on every drawing (onmove.ts line 31).
+ handsteps.ts 125 to 170 turned out to be the remark
+ on the namer of the touch (it holds words of a ruling
+ and of a mail in its remark lines); of the lines I
+ named there only 456 and 457 and 459 to 470 bear on
+ the place. placeOnMove and landingTickOf (handsteps.
+ ts) and pathAt and pathEnd (cards.ts) were NOT in my
+ named ranges and are NOT READ.
