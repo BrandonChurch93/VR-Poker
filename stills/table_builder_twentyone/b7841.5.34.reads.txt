@@ -33,3 +33,14 @@ BESIDE EVERY NUMBER: my probe gives a piece no further
 row after 8 still counts (the top's by its later
 rule, OLD's and N's by its earlier); NOT CAST by the
 first table. Headset: UNKNOWN.
+
+THE SEARCH AND THE TOOL MADE 3:07:23 PM MT (tool: exit
+ 0, 9 lines); written 3:07:38 PM MT. No forecast fell:
+ Q1 to Q4 STOOD (on OLD and N no pair-tick at all has
+ one of the three in the pair).
+ The search, counted by awk on its lines ('{n++; if
+ ($2>0){o++; if($3>0)l++}} END{print n,o,l}' gave 45
+ 37 33): 45 tools of mine; 37 open OLD's or N's
+ print; 33 of those have a line that takes a last
+ row (this entry's tool and the six before it among
+ them).

@@ -1,0 +1,74 @@
+MY OWN DEFAULT, ENTRY 34: WHAT THE THREE PIECES MY
+PRINTS OF OLD AND N STOP EARLY CAN CHANGE IN MY OTHER
+NUMBERS. The table's second builder. Written
+3:08:00 PM MT, Monday December 14. By search of my own
+tools and by sum on three prints in hand; no start; no
+removal; nothing typed in any file of record. One
+seed (2). The search, the tool and the forecasts were
+pushed first (11c8238a: b7841.5.34.reads.txt and
+b7841ak.py.txt). BESIDE EVERY NUMBER: my probe gives a
+piece no further row after 8 still counts (the top's
+by its later rule, OLD's and N's by its earlier);
+cast by my probes' prints; NOT CAST by the first
+table. Headset: UNKNOWN. OLD and N are my scratch
+trees; nothing is offered.
+
+1. THE PAIR NUMBERS. MEASURED: python3 /tmp/b7841ak.py
+   > /home/user/prints/b7841ak.raw.txt, run once
+   3:07:23 PM MT, exit 0, 9 lines, sha256 7d3a2d78aafd
+   0452b1618a8b9d1b714fa42b68c85751f4b3ab492a0531c53ad3
+   (the raw is not pushed).
+                                  TOP |   OLD |     N
+   pair-ticks in one another by
+    the drawn place            25,832 | 3,850 | 4,239
+   of them with one of the three
+    in the pair                    91 |     0 |     0
+     by the pair's letters (6d782669): on the top
+     WW 81, EW 10, the rest 0.
+     by piece on the top: stack.Donnie.14 47, stack.
+     Donnie.8 27, stack.Sal.4 24 (98: 7 pair-ticks
+     hold two of the three; python3 -c "print(47+27+
+     24-91)" gave 7).
+   So no pair number of mine for OLD or N counts one
+   of the three at all, in any kind, by any letter:
+   none is counted wrongly. What my prints of OLD and
+   N lack is whatever pair-ticks the three make after
+   their last row; on the top the same three are in
+   91 pair-ticks over all their rows. That 91 is the
+   top's, not a count for OLD.
+
+2. THE NUMBERS BY PIECE. MEASURED: the search named in
+   the reads file (for each tool of mine: grep -c
+   'b7640\|b7599' and grep -c '\[-1\]', counts alone),
+   3:07:23 PM MT: 45 tools; 37 open OLD's or N's
+   print; 33 of those have a line that takes a last
+   row. I have NOT gone through the 33 one by one.
+   What bounds them all: a number of mine for OLD or
+   N that takes a piece's last row for its end can be
+   wrong by the three pieces alone: by 3 pieces of
+   200 at most, in the pots at 28,736 and 57,687, and,
+   where it counts ticks on a piece's own rows, by no
+   more than their rows there, 44, 38 and 41 (123:
+   b7841ai.raw.txt, 63b81417; python3 -c "print(44+38+
+   41)").
+   Put right so far, by their own rules: entry 12's
+   116 | 115 and 1,507 | 1,475 (5d521e6f); entry 30's
+   ends by the drawn place (0f7780f4 c, parted in
+   e9c5898a).
+
+WHAT STANDS FROM THIS
+ a. The pair numbers of OLD and N stand as counts of
+    what my prints hold; none holds one of the three.
+ b. Every other number of mine for OLD or N by piece
+    is within 3 pieces, and where it counts ticks on
+    a piece's own rows within 123 ticks, of what my
+    prints give with the three left out.
+ c. The top's numbers are not touched.
+
+FORECASTS: none fell (Q1 to Q4 stood).
+
+WHAT THIS PAPER DOES NOT TELL
+ The 33 tools one by one. What OLD and N would give
+ by the later rule (a start; none is asked). More than
+ one seed. Any bar. FOUND, NOT MENDED; nothing chosen,
+ offered or laid.
