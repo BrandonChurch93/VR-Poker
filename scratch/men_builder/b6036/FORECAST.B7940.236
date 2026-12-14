@@ -1,0 +1,3 @@
+FORECAST.B7940.236 (men_builder, 4:14 PM MT, Dec 14). By B7875 8, a read by git of MY OWN TWO CUTS, pushed before it: THE HOOK'S CHECKS 2 AND 3 DONE BY HAND on what the hook would have seen, since commit-tree ran no hook. No start, no hook run, nothing under references/approved read, nothing written but my paper.
+READS: for 756010c1 and for 6e1b7052, each against its parent 07307998: git diff --numstat (names and counts); git diff -U0, its lines that begin with + put to the hook's pattern of l.35 by grep -E -i -c (the count alone printed, no line printed); git cat-file -s of each changed file's new blob (bytes).
+FORECASTS: CY1 both cuts: 0 added lines match (9 in 10). CY2 each changed file is under 1 MB (9 in 10).

@@ -1,0 +1,5 @@
+PAPER.B7940.235 (men_builder, 4:14 PM MT, Dec 14). tools/build.mjs l.20 to 68 at 07307998, by git show. No start. NOTHING IS MET.
+MISSES FIRST: none new that I know.
+FORECASTS: CX1 STOOD. CX2 STOOD.
+BY FILE: l.42 sets NODE_ENV to "production" (l.40 to 41 say why: left at development the page builds as a development one); l.43 calls build({ root, logLevel: "warn" }) and names no minify, no mode, no word on remarks; so the script "build" takes vite.config.ts as it stands (PAPER.B7940.229: nothing set on remarks). l.58 to 66 walk dist alone, for sizes. l.28 loads src/core/validate.ts as a module. tools/build.mjs reads no file of src as text.
+WHAT STAYS STATED, NOT RUN: that the builder under NODE_ENV production drops a plain // line. The four tests that build the page call the builder themselves (PAPER.B7940.227), not this script; what mode they build in I did not read.
