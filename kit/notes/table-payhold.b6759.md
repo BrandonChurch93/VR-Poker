@@ -8508,3 +8508,9 @@ Nothing named, offered or laid. No bar MET.
 The sum: kit/notes/b7782/sum16.py.txt (16953eaf24804a54dae943a77c1393fa52c1606d122fb7388b9ec07f4da48e79), sum16.out.txt (ccd5c837ff361378391dd1496f9e50fa2c27c8b5945491208da7b8ea4c574ffa), 5 s of python, no engine. The diff ON PAPER, NOT TYPED: lowest.on352.diff.txt (16 in, 5 out).
 SLIP SAID: "git show 07307998:src/scenes/table/handsteps.ts" was run for a compare without GIT_NO_LAZY_FETCH=1 and was not named in those words; it is the same file as in my tree (cmp: same), so nothing it needs was missing.
 Nothing named, offered or laid. No bar MET.
+
+## 45.256 (9:42:04 AM MT, Dec 14) THE MAIL OF 9:41:36 AM AS SENT (kit/notes/b7782/mail.0941.txt, under 4,000 characters), and B7782 5 BEGUN: reads named
+SLIP SAID: the clock was first read in one block with a print of the mail (9:41:31 AM); it was read again ALONE (9:41:36 AM) and that time is the mail's.
+READS NAMED NOW for item 5, reading only, src/scenes/table alone, no file of src/hands, src/shop, the men's or a head's: by grep in src/scenes/table/*.ts the words "side|SIDE|cigar|lid|sideTable" (the lines found, with their files); then by line what the grep names in layout.ts, things.ts, kinds.ts, landing.ts, letgo.ts, takeoff.ts, onmove.ts (read only; l.161, l.162 NOT TYPED), cards.ts, index.ts, and any other file of src/scenes/table the grep names. kit/blender/build_props.py l.1225 to l.1270 again (the lid). No start, no build, no fetch, no line typed.
+FORECAST, before the reads: no way of the table's sets a thing down on or behind the box; the rule sends home what would lie on the box's body (things.ts l.1462) and reads nothing of the lid; the fewest lines for the rule to read the lid are 3 to 6, in kinds.ts or things.ts.
+Nothing named, offered or laid. No bar MET.

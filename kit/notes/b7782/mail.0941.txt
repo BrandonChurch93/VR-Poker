@@ -1,0 +1,43 @@
+DISK: 1,860 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7782 4 (i) to (iii), on paper, by file, no start, no line typed.
+FOUND: bad9bef0 does NOT read every level true; 8f1ae744 does for the pot's stacks, by line. LOWEST is 16 in, 5 out against the 352. No form bears on pieces drawn through pieces by any line it changes.
+PAPER: agent/blender-table-trial-payhold0743, 674772765c61f0b40857424f419e0d85aa107262, kit/notes/b7782/PAGE.md (the sum and the diff beside it).
+GUARD: your "3 as typed" for the form's pairs on bad9bef0 is not my paper: my sum gives 7 for the fifteen. My paper stands; his sum is NOT OPENED, and my sum ASSUMES the list's order is the order of sending.
+
+Mail of 9:41:36 AM MT, Dec 14.
+
+(i) BY LINE. MEASURED reads of my own files.
+- bad9bef0 money.ts l.229 walks the list; l.235 levels a coming stack over those before it in the list alone; l.238, l.239 read the piece as if it lay last. NOT true.
+- 8f1ae744 money.ts l.236, l.239, l.241: coming stacks sorted by end, levelled in that order; l.244 to l.250: the piece put in at its own end, the later ones levelled again. True for the pot's stacks. NOT READ by it: a holder that is no stack of the pot (l.231); a stack that "stands yet" (things.ts l.652); the ranking card's lift (things.ts l.1192). Each NOT CAST.
+BY SUM, WEAK (pairs, levels):
+- the fifteen: bad9bef0 as typed 7, 6; as true 0, 8; 8f1ae744 0, 8
+- the 34 as sent: 0, 22; 0, 20; 0, 20
+- the 34 turned: 20, 16; 1, 19; 0, 18
+- the keys' 45: 26, 12; 23, 12; 0, 35
+Another road, MEASURED: "as true at 96" for the counting file's five rows gives pairs 0, 0, 0, 3, 0 by sum, the print of 1cf87805 to the number.
+FORECAST of 45.253 (71d3015e): "8f1ae744 typed = true" stood. "bad9bef0 as typed 2 to 4 pairs" FELL: 7. "LOWEST reads 401 places" FELL by 2: the most is 399.
+
+(ii) LOWEST, NOT TYPED, NOT TYPE-CHECKED: 16 in, 5 out, 2 blocks (l.239, l.266 of the 352); the file would be 363 lines.
+Forecasts were it typed, weak: potfree 2 failed of 8 (l.91, l.184), six not red; the counting file 5 passed of 5, pairs 0, 2, 2, 0, 0, levels 5, 7, 7, 7, 8. Its time: NOT CAST.
+Cost by sum, places read (most for a piece; for the pot), FORM A then LOWEST:
+- the fifteen: 75; 208, then 399; 3,817
+- the 34 as sent: 28; 393, then 399; 12,201
+- the 34 turned: 125; 453, then 398; 10,759
+- the keys' 45: 234; 6,231, then 399; 16,011
+
+(iii) NOT BY ANY LINE THEY CHANGE. FORM A and LOWEST change freePotPlace (l.215 to l.283) and toPot (l.286 to l.294); FORM B changes pushToPot (l.149 to l.158). The pot going out is potTo (l.313 to l.352 of the 352; your l.312 of the top is l.348 here). Where a piece is drawn is handsteps.ts l.452 to l.457 (aloneSteps), a file in src/scenes/table, the same on 07307998. The forms bear only through the heap left to be taken (levels 20 for the 34 with FORM A, 12 with LOWEST, 11 today; pairs at one level 0 where today 32). Whether that makes fewer or more pieces drawn through pieces: NOT CAST; my sum has no drawn ways in it.
+
+SLIPS, mine, on paper at 45.254 and 45.255: handsteps.ts l.1 to l.12 read before a pushed line named them; one git show of 07307998 run without the no-fetch guard (the file was there).
+NOT CHECKED: your "money.ts l.231 to 235" on the joined top.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 9:40 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 67477276, 9:40:49 AM, paper branch, by hand; no loop; next by 10:00 AM.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: bfac4038, kit/notes/NOTMET.table.md; nothing taken off; last Added 45.250.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT, at once: item 5, the side table's ways against the lid's lean, on paper.
+Nothing named, offered or laid. No bar MET.
