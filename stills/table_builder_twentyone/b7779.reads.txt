@@ -1,0 +1,21 @@
+B7779 4 AND 5: READS, CHECKS AND TOOLS, EACH NAMED BEFORE IT IS MADE.
+The second table, Dec 14. No start, no fetch, no picture, no line
+typed under src, config or tests. Files with KEY in the name are left
+out of every search and listing. I did not go on while the lead
+stood: my turn of Dec 13 ended with the mail of 11:39 AM.
+
+ROUND 1, named at 9:24:52 AM MT, before any of it is made
+ 1a. a listing, names alone (KEY left out): /tmp/b7474* /tmp/b7441*
+     and /home/user/prints/b7474* /home/user/prints/b7441*, with
+     the byte count of each.
+ 1b. my own paper b7474.paper.txt l.60 to the end, and my own tools
+     /tmp/b7474_read.py and /tmp/b7441_read.py whole, if they are
+     still there.
+ 1c. the first 4 lines, cut at 400 letters, of my kept prints
+     b7441.potcast.07307998.s2.ticks.txt and
+     b7474.p3.potcast.cea4e0a2.s2.ticks.txt (to see their columns).
+ 1d. BY FILE: src/scenes/table/onmove.ts on 07307998, whole (its
+     line count said); git diff 07307998 cea4e0a2 --
+     src/scenes/table/handsteps.ts src/scenes/table/money.ts (the
+     lines that differ, 14 and 2, 2 and 2).
+ Nothing else is read in this round.
