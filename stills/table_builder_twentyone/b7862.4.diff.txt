@@ -1,0 +1,41 @@
+114,115c114,115
+< interface Piece { t: Thing; nth: number; alone: boolean; action: string; layW: V3; layD: V3 | null; worldOff: number; drawnOff: number; wasD: V3 | null; step: number; stepTick: number; stepLine: string; over: string[]; still: number; done: boolean; undrawn: number }
+< interface Push { key: string; seat: string; first: number; seen: number; pieces: Map<string, Piece>; rows: string[]; capped: boolean }
+---
+> interface Piece { t: Thing; nth: number; alone: boolean; action: string; layW: V3; layD: V3 | null; worldOff: number; drawnOff: number; wasD: V3 | null; step: number; stepTick: number; stepLine: string; over: string[]; still: number; done: boolean; undrawn: number; quiet: boolean; rowW: V3 | null; rowD: V3 | null; woke: number }
+> interface Push { key: string; seat: string; first: number; seen: number; pieces: Map<string, Piece>; rows: string[]; capped: boolean; openAtEnd: boolean }
+273c273
+<           if (!push) { push = { key, seat: String(t.data.mvSeat), first: Number(t.data.mvFirst), seen: tick, pieces: new Map(), rows: [], capped: false }; open.set(key, push); }
+---
+>           if (!push) { push = { key, seat: String(t.data.mvSeat), first: Number(t.data.mvFirst), seen: tick, pieces: new Map(), rows: [], capped: false, openAtEnd: false }; open.set(key, push); }
+277c277
+<             push.pieces.set(t.id, { t, nth: Number(t.data.mvNth), alone: false, action: "", layW, layD, worldOff: -1, drawnOff: -1, wasD: layD, step: 0, stepTick: -1, stepLine: "", over: [], still: 0, done: false, undrawn: 0 });
+---
+>             push.pieces.set(t.id, { t, nth: Number(t.data.mvNth), alone: false, action: "", layW, layD, worldOff: -1, drawnOff: -1, wasD: layD, step: 0, stepTick: -1, stepLine: "", over: [], still: 0, done: false, undrawn: 0, quiet: false, rowW: null, rowD: null, woke: 0 });
+386a387,398
+>             // THE ELEVENTH PRINT (B7854 (2)(ii), typed under B7862 (4)): a piece is not closed after 8 still counts, it
+>             // is QUIET: no row while neither its world's place nor its drawn place differs from its last row's; a row
+>             // again, and its count anew, as soon as either does. A pot ends by the cap or at the night's end alone.
+>             if (piece.quiet) {
+>               const sameW = piece.rowW !== null && far(w, piece.rowW) < 1e-9;
+>               const sameD = at === null ? piece.rowD === null : piece.rowD !== null && far(at, piece.rowD) < 1e-9;
+>               if (sameW && sameD) {
+>                 if (tick - push.seen > 3000) { piece.done = true; push.capped = true; } else going = true;
+>                 continue;
+>               }
+>               piece.quiet = false; piece.still = 0; piece.woke += 1;
+>             }
+398a411
+>             piece.rowW = w; piece.rowD = at;
+402,403c415,416
+<             if (piece.still >= 8) piece.done = true;
+<             else if (tick - push.seen > 3000) { piece.done = true; push.capped = true; }
+---
+>             if (piece.still >= 8) piece.quiet = true;
+>             if (tick - push.seen > 3000) { piece.done = true; push.capped = true; }
+411a425
+>       for (const push of open.values()) { push.openAtEnd = true; readPushes.push(push); }
+436c450
+<         say(`ZZPOT PUSH seed ${SEED} ${push.seat}'s pot at ${push.first} (stamp first seen ${push.seen}${push.capped ? ", CAPPED at 3000 ticks" : ""}): pieces ${pieces.length}, written to go alone ${nAlone} [${cls}], action ${[...new Set(pieces.map((p) => p.action))].join("/")}; the world's first tick off ${Math.min(...wOffs)}..${Math.max(...wOffs)}, drawn ${Math.min(...dOffs)}..${Math.max(...dOffs)}; (1) late or early ${late.length}; (2) most off on one drawn tick ${mostHere}; (3) out of order ${order.length}; (4)(5) largest drawn step ${(largest * 1000).toFixed(2)} mm, steps over ${(STEPS.goFirstStepM * 1000).toFixed(0)} mm ${over.length}; ticks a piece was not drawn ${pieces.reduce((s, p) => s + p.undrawn, 0)}`);
+---
+>         say(`ZZPOT PUSH seed ${SEED} ${push.seat}'s pot at ${push.first} (stamp first seen ${push.seen}${push.capped ? ", CAPPED at 3000 ticks" : ""}${push.openAtEnd ? ", OPEN AT THE NIGHT'S END" : ""}, woke again after 8 still counts ${pieces.filter((p) => p.woke > 0).length} pieces ${pieces.reduce((a, p) => a + p.woke, 0)} times): pieces ${pieces.length}, written to go alone ${nAlone} [${cls}], action ${[...new Set(pieces.map((p) => p.action))].join("/")}; the world's first tick off ${Math.min(...wOffs)}..${Math.max(...wOffs)}, drawn ${Math.min(...dOffs)}..${Math.max(...dOffs)}; (1) late or early ${late.length}; (2) most off on one drawn tick ${mostHere}; (3) out of order ${order.length}; (4)(5) largest drawn step ${(largest * 1000).toFixed(2)} mm, steps over ${(STEPS.goFirstStepM * 1000).toFixed(0)} mm ${over.length}; ticks a piece was not drawn ${pieces.reduce((s, p) => s + p.undrawn, 0)}`);

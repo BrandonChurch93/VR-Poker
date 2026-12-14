@@ -1,0 +1,104 @@
+B7862 (4): THE LEAST CHANGE OF B7854 (2)(ii) TYPED AS MY
+ELEVENTH KEPT PROBE; NO START. The table's second
+builder. Written 2:01:15 PM MT, Monday December 14.
+The probe is /home/user/probes/zz_potcast.print11.test.
+ts (493 lines, sha256 bd7ed022e2ab57c562950c78edde464f
+2e10c9b96040df4e2efba7ef6e962af9), pushed beside this as
+zz_potcast.print11.test.ts.txt with its diff against
+the tenth (b7862.4.diff.txt) and the patch tool that
+made it (b7862a.py.txt). It lies in NO tree: it is in
+no file of record, in no commit of the game, and is
+copied into a checkout only for a start, which is NOT
+granted. The tenth is as it stood (sha256 a9989420...
+96bed80 before and after). Reads, forecasts and each
+step named in pushed lines first (b7862.4.reads.txt,
+387049bf to d9cd2d41). Every number NOT CAST by the
+first table. Headset: UNKNOWN.
+
+MY MISSES (2), no number changed
+ 1. Two parse lines of mine threw before they parsed
+    anything (the tree's typescript 7.0.2 gives node no
+    parser); the parse came by the tree's esbuild.
+ 2. My forecast d3 of my own push helper fell in part.
+
+1. WHAT IS TYPED (diff: 21 lines in, 7 out; nine places)
+ a. A piece holds four things more: quiet, the world's
+    and the drawn place of its last row, a count of
+    wakings. A pot holds one more: open at the night's
+    end.
+ b. After 8 still counts a piece is marked QUIET, not
+    done (the tenth's line 402). Done comes by the cap
+    of 3,000 ticks alone, as before (line 403).
+ c. A quiet piece is read on every tick: if its world's
+    place and its drawn place are both within 1e-9 m of
+    its last row's (or it is not drawn now and was not
+    then), no row is written. If either differs, it is
+    quiet no more, its still count is 0, its wakings
+    one more, and the tick is read as any other, with a
+    row. The still rule itself is the tenth's,
+    unchanged.
+ d. At the night's end the pots still open are handed
+    to the print (the tenth printed finished pots
+    alone, its line 413) and marked "OPEN AT THE
+    NIGHT'S END".
+ e. The pot's line says how many pieces woke again
+    after 8 still counts, and how many times.
+ The columns of the ticks print are unchanged.
+
+2. WHAT IS CHECKED AND WHAT IS NOT
+ MEASURED: the patch tool, exit 0, each of nine texts
+ matched once (python3 /tmp/b7862a.py). The diff read
+ back: the nine places and no other. The parse: node,
+ the tree's esbuild 0.28.2, transformSync, loader ts:
+ the eleventh "parsed, chars out 31776, warnings 0";
+ the tenth by the same line "parsed, 30792, 0".
+ NOT CHECKED: types (no type check run); that it does
+ what its words say (it has never been started).
+
+3. WHAT A PRINT OF IT WOULD ASK OF MY SUM TOOLS
+ Its rows have GAPS (a quiet piece has no row). My sum
+ tools take a piece on a tick with no row at its LAST
+ row if the tick is after it, else at its FIRST row; on
+ a gap in the middle that would be wrong. They would
+ need the last row BEFORE the tick. Not typed.
+ The quiet rule compares against the last row, not the
+ tick before; a drift under 1e-9 m a tick could add up
+ to a row with a very small step. How often: UNKNOWN.
+
+4. B7862 (4), WHAT ONE START WOULD COST, by sum from the
+ tenth's start on the same tree (b7715.run.07307998.txt)
+ TREE: the joined top 07307998, checked out in my
+  workspace, the probe copied in as one untracked file
+  under tests/ and taken out, home put back after.
+ NIGHT: seed 2, one night (71,492 ticks).
+ SECONDS: the tenth there took 206 and 213 s by the
+  wall, MEASURED (two starts). The eleventh keeps each
+  pot open to its cap, so the probe's walk of the
+  laying ahead runs on up to 11 x 3,000 + 1,680 =
+  34,680 ticks where the tenth ran it on 1,059; at the
+  tenth's mean of 0.1826 ms that is about 6 s more, by
+  sum. So about 215 to 220 s; not a measure.
+ MEMORY: the tenth took the available column from 7,175
+  to 6,608 MB at the least (567 MB), MEASURED then.
+ DISK: / fell 28 MB at the least during (7,800 to
+  7,772) and stood 2 MB under after; the eight prints
+  of that start are 2,382,192 bytes.
+ BUILDS: nothing (no bundle, no dist; vitest on the one
+  file). REMOVES: nothing but its own copied probe.
+ WRITES: its prints under /home/user/prints.
+
+5. IF A START IS EVER GRANTED, MY FORECAST OF IT, set
+ down now (it would be pushed again before the start)
+ k1 12 pots: 11 marked CAPPED at 3000 ticks, the pot at
+    69,812 marked OPEN AT THE NIGHT'S END.
+ k2 every row of the top's print of B7715 is in it (the
+    night is the same to the tick); it has more rows.
+ k3 stack.Donnie.0 of the pot at 52,447 has rows on
+    52,502 and 52,503 (836.99 and 833.00 mm) and is
+    counted as woken.
+ k4 between 1 and 60 pieces in the night wake.
+
+WHAT THIS PAPER DOES NOT TELL
+ Whether the probe runs. Any number from it. Anything
+ of a move after a pot's cap. Any seed but seed 2 for
+ the cost. Any bar.

@@ -251,3 +251,15 @@ ROUND 6, NAMED BEFORE IT IS MADE
  f4 the whole of /home/user/prints/b7715.run.07307998.
     txt, cut -c1-320 (924 bytes)
  g2 as before.
+
+ROUND 6 MADE 2:00:33 PM MT. Written 2:01:15 PM MT. Nothing fell.
+ g2 STOOD in the main: the runner's lines: "TREE
+    07307998cb2eca1b0b812caa47e09c7a6c1c002a at 9:59:04
+    AM, changes 0"; "EXIT 0; END 10:02:31 AM, 206 s by
+    the wall; available at the least 6608 MB"; "disk at
+    the least 7772 MB"; before it 7,175 MB available
+    and 7,800 MB free on /; after it 7,156 and 7,798;
+    "HOME 7a5b884d... on twentyone/local-fan-fourth ...
+    changes 0, zz 0, running 0"; a bound of 590 s. That
+    the probe was copied in under tests/ and taken out
+    is not in these lines (zz 0 after is).
