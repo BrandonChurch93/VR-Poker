@@ -2978,3 +2978,18 @@ box and the box under it lie INSIDE; cheek and outer boxes OUTSIDE: where
 my two bounce reads differ and agree. Whether it bites as the page stands:
 NOT KNOWN; a sum can say. Nothing proposed in his file. No bar MET. By
 pgrep nothing runs. That sum follows.
+
+## Mail on B7827 1 (the knee undone by sum), words committed before sending, 12:06 PM MT Dec 14
+(145 words by wc -w)
+
+B7827 1, the sum of 12:01 PM, 12:06 PM MT, root 1956 MB free. MISSES first:
+every sum of mine with the jaw in it laid paint AFTER the knee. The setting
+of (b)'s room (0.000058) and the least setting's TIE are far under the
+knee's shift: neither is HELD until summed again with the knee in; NOT
+SUMMED. The file is src/world/lights.ts. The mask's z NOT READ. F190 fell
+in part. Paper db9c49a8e, item cac3fac68. FOUND: the knee BITES as the page
+stands, on 0.811 of the jaw box's px and 0.642 under it. Undone at scale
+1.00 the two U agree within 0.023 (0.145 as read); 0.95 and 1.05 do not:
+SHOWN. Paint before the knee over after it: jaw box 1.006, under it 1.012
+to 1.014. Nothing proposed in his file. No bar MET. By pgrep nothing runs.
+Item 3's forecast follows.
