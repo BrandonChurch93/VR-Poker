@@ -809,3 +809,29 @@ unmoved; chain alive; 0 test runs.
 - Paper: `kit/notes/whole_game_join_tools/b7773/b7945_one_page_for_the_question.md` (38 lines). One read
   made for it: `git show 07307998…:tools/signedout.mjs` lines 45 to 56 on a pipe (the words "allowed" and
   "not allowed"). Nothing started, fetched, written outside this tree.
+
+## 4:26 PM MT, Dec 14 — (1945) sent; B7952 taken; the reader's line of 4:23:54 PM; the reads named first
+
+Clock read 4:26:14 PM in its own step. / free 1,691 MB. Watch read 4:26:05 PM: both tops 07307998cb2e, the
+three scratch tops and page-built unmoved; chain alive; 0 test runs.
+
+- (1945) to the lead 4:22:32 PM: the one page at e5fa2f9b02b645f5880133a55fb7339a5e83877d.
+- B7952 (lead, 4:23 PM): the page read whole by him, drawn on for the question to Brandon; four papers of
+  mine NOT RULED. NEXT: one page of at most 40 lines on its items 6 and 7 (the two red rows of the reload
+  file, the two headset matters that fell once): what each asks, the file and line, the cause as MEASURED,
+  STATED or UNKNOWN, whose files, the ONE read or print that would tell more with seconds and MB. Forecast
+  first. One mail of at most 15 lines when pushed or at about 5:10 PM.
+- Third reader, LOW, 4:23:54 PM (STATED by him): 193 turns ended, turn 194 begun 4:23:54 PM. Film red 193 of
+  193; rough red 11 of 193 (turns 56, 63, 64, 90, 154, 156, 161, 166, 167, 169, 173; prints 5.004 to 5.298);
+  B754 headset row FELL ONCE (turn 107, Target crashed); B754 suite's afterAll hook FELL ONCE (turn 122,
+  10000 ms). With his whole: rough 194 = 183 green, 11 red; film red 194 of 194. Turn 193's headset file not
+  with nothing beside (his miss, said by him). No new red, no second fall: notes only, no answer owed. His
+  next line about 4:54 PM; his next read of the tops about 5:09 PM.
+- The reads for B7952 (3), named here first. None starts, fetches or writes outside this tree:
+  1. My own three papers in `kit/notes/whole_game_join_tools/b7773/`: `film_reload_row.name.by_file.07307998.md`
+     (85 lines), `rough_reload_row.name.by_file.07307998.md` (108), `headset_falls.by_file.07307998.md` (130);
+     and `kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt` (292 lines), by `rg -n` and `sed -n`.
+  2. `git show 07307998…:<file>` on a pipe to `grep -n` or `sed -n`, for the test files and source files
+     those papers name, only where a line number must be read again. FORECAST: under 1 s each, 0 MB.
+  3. `git log -1 --format=%an%n%s 07307998… -- <file>` for whose hand last changed each file (a read of
+     local objects; writes nothing). FORECAST: under 2 s each, 0 MB.
