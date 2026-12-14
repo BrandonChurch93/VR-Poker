@@ -1,0 +1,67 @@
+MY OWN DEFAULT, ENTRY 26: THE DRAWN PAIR-TICKS BY WHERE
+EACH OF THE TWO PIECES IS: AT ITS FIRST PLACE, ON ITS
+DRAWN WAY, OR AT ITS END PLACE. The table's second
+builder. Written 2:50:39 PM MT, Monday December 14. By
+sum on three prints in hand; no start; no removal;
+nothing typed in any file of record. One seed (2). The
+rule, the tool and the forecasts were pushed first
+(8f436088: b7841.5.26.reads.txt and b7841aa.py.txt).
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; cast by my
+probes' prints; NOT CAST by the first table. Headset:
+UNKNOWN. OLD and N are my scratch trees; nothing is
+offered.
+
+THE RULE: the pair-ticks of a93b3e8d on which two
+ pieces of one pot are in one another by the DRAWN
+ place (middles under 63 mm apart flat, under 5.995 mm
+ apart in height). Each piece on the tick is
+   E  drawn within 1 mm flat of the drawn place of its
+      last row (at its end place);
+   F  else within 1 mm flat of that of its first row
+      (still at its first place);
+   W  else (between the two: on its drawn way).
+
+MEASURED: python3 /tmp/b7841aa.py > /home/user/prints/
+ b7841aa.raw.txt, run once 2:50:08 PM MT, exit 0, 9
+ lines, sha256 c7a1114b897f44c1054af43fca433ba8dd6819
+ 4de1602cd1ad069d13a49223c7 (the raw is not pushed).
+
+ TOP 07307998 | OLD cea4e0a2 | N 5a950737
+                          pair-ticks        at one height
+                                           (under 0.01 mm)
+ both at their end (EE) 16,203|   39|   39  16,202| 38| 38
+ one at its end, one on
+  its way (EW)           1,464|  762|  718     259|261|261
+ one at its end, one at
+  its first place (EF)       0|    0|    0       0|  0|  0
+ both on their ways (WW) 7,535|1,825|2,256     750|645|646
+ one on its way, one at
+  its first place (FW)     119|  222|  224       0|  0|  0
+ both at their first
+  place (FF)               511|1,002|1,002     490|981|981
+ summed                 25,832|3,850|4,239
+
+WHAT STANDS FROM THIS
+ Beside the 16,203 with both at their end place, the
+ top has 7,535 pair-ticks with both pieces on their
+ drawn ways and in one another, against 1,825 on OLD
+ and 2,256 on N; at ONE height those are 750 | 645 |
+ 646. With both pieces still at their first place the
+ top has 511 against 1,002 and 1,002.
+
+FORECASTS
+ FELL: R2 (FF is not the same on the top and OLD), R4
+ (FF is not under 500).
+ STOOD: R1, R3, R5.
+
+WHAT THIS PAPER DOES NOT TELL
+ What two pieces in one another at their FIRST place
+ are (two pieces lying in the pot before they move,
+ under 63 mm apart flat at one height; what 63 mm
+ stands for is my earlier rule's and is not read again
+ here). Why the top has half of OLD's there. What the
+ 6,785 of the top's WW not at one height are (7,535
+ less 750). Whether any of it is seen from a seat. More
+ than one seed. Any bar. FOUND, NOT MENDED; nothing
+ chosen, offered or laid.

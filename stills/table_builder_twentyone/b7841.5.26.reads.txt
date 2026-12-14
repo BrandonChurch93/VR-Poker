@@ -27,3 +27,11 @@ A TOOL, /tmp/b7841aa.py (pushed beside this as b7841aa.
 BESIDE EVERY NUMBER: my probe's tenth print gives a
 piece no further row after 8 still counts; NOT CAST
 by the first table. Headset: UNKNOWN.
+
+THE TOOL RUN 2:50:08 PM MT, exit 0, 9 lines; written
+ 2:50:39 PM MT.
+FALLEN, written before anything further:
+ R2 FELL: FF is 511 on the top and 1,002 on OLD (and
+    on N), not the same.
+ R4 FELL: FF is not under 500 on any of the three.
+ R1, R3, R5 STOOD.
