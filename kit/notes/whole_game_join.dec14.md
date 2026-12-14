@@ -576,3 +576,9 @@ Mail (1934) to the lead, HIGH, clock read 2:55:59 PM: the one start as it ended,
 Papers, nothing run:
 - `kit/notes/whole_game_join_tools/b7773/b7909_test_read_against_copy.md`: the 15 `it` of the new test worked through the amended copy by hand, no line found that the copy does not give; 20 things the test still does not show.
 - `kit/notes/whole_game_join_tools/b7773/b7899_tests_one_start.forecast.md`: ONE start of the tests, 3 files, FORECAST 30 s, bound 45 s, 61 rows, 14 runs of the tool with a browser each. NOT GRANTED.
+
+## 3:08:51 PM MT, Dec 14 — (1935) sent; watch, nothing moved
+
+Mail (1935) to the lead, HIGH, clock read 2:58:30 PM: the two papers of commit f2afd6344de98c7fdf4525f9430a8d190a818bb5. No answer yet.
+
+Watch reads at 3:02:04, 3:05:29 and 3:08:51 PM (the watch command, 3 reads): both lines 07307998cb2e, page branch 0e46adbc9eb7, men de06a74eb0de, table 72216020e0bc, Sal ff16c96a485b, all as before; / free 1,695 MB each time; chain alive; 0 test runs. Nothing run by me.
