@@ -1465,9 +1465,8 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
                   `  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}), sgMask);`,
                   ...(manKey === "donnie"
                     ? [
-                        "  float dnNeckY = 1.0 - smoothstep(-0.165, -0.145, vHeadRestPos.y);",
-                        "  float dnNeckZ = 1.0 - smoothstep(-0.045, -0.025, vHeadRestPos.z);",
-                        "  float dnNeckMask = dnNeckY * dnNeckZ * sgMask;",
+                        "  float dnNeckY = 1.0 - smoothstep(-0.170, -0.158, vHeadRestPos.y);",
+                        "  float dnNeckMask = dnNeckY * sgMask;",
                         "  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.554, 0.410, 0.299), dnNeckMask);",
                       ]
                     : []),
