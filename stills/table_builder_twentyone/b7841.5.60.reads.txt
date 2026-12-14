@@ -26,3 +26,12 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841bb.py
  e3 on OLD "both BEFORE" is over 0 on both seeds.
  e4 on the top, in the pots of the first kind, at
     least 30 in 100 hold a piece under way.
+
+THE TOOL RUN 3:54:16 PM MT, exit 0, 8 lines; written
+ 3:54:51 PM MT.
+FALLEN, written before anything further:
+ e2 FELL: on OLD, in the pots of the first kind, the
+    pair-ticks with no piece under way are 563 of
+    1,476 (38.1 in 100) on seed 2 and 1,841 of 4,288
+    (42.9 in 100) on seed 1987, not 60 in 100.
+ e1, e3, e4 STOOD.

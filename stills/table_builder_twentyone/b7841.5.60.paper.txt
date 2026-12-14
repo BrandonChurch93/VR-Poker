@@ -1,0 +1,77 @@
+MY OWN DEFAULT, ENTRY 60: WHAT THE PAIRS ARE. WITH A PIECE
+DRAWN UNDER WAY: 23,124 (the top) | 913 (OLD) ON SEED 2 AND
+61,159 | 2,447 ON SEED 1987, IN THE POTS THE TOP DRAWS
+LEAVING ON ONE TICK. The table's second builder.
+Written 3:54:51 PM MT, Monday December 14. By sum on
+four prints in hand; no start; no removal; nothing
+typed in any file of record. The rule, the tool and
+the forecasts were pushed first (32faf9f6: b7841.5.
+60.reads.txt and b7841bb.py.txt).
+BESIDE EVERY NUMBER: my probe gives a piece no
+further row after 8 still counts (the top's seed 2
+print by its later rule; OLD's by its earlier; by
+which rule the top's seed 1987 print stopped a
+piece is NOT READ here); cast by my probes' prints;
+NOT CAST by the first table. Headset: UNKNOWN. OLD
+is my scratch tree; nothing is offered.
+
+THE RULE. A pair-tick is entry 26's (two pieces of
+ one pot drawn under 63 mm apart flat and under 6
+ mm apart in height). On that tick a piece is BEFORE
+ while its drawn place has not left its first; AFTER
+ once its drawn place is at its last and stays; else
+ UNDER WAY. A pair-tick is one of: both BEFORE; both
+ AFTER; one BEFORE and one AFTER; a piece UNDER WAY.
+
+MEASURED: python3 /tmp/b7841bb.py > /home/user/prints/
+ b7841bb.raw.txt, run once 3:54:16 PM MT, exit 0, 8
+ lines, sha256 8799e8a04ee75117a5238408be4836bf9c64d7
+ 3701f14ac2c93d749359cd76a5 (the raw is not pushed).
+
+ THE POTS THE TOP DRAWS LEAVING ON ONE TICK
+                    seed 2 (6 pots)   1987 (16 pots)
+                     TOP      OLD      TOP      OLD
+  pair-ticks        23,196   1,476    61,726   4,288
+  both BEFORE           60     551       171   1,418
+  both AFTER            12      12       396     423
+  one BEFORE, one
+   AFTER                 0       0         0       0
+  a piece UNDER WAY 23,124     913    61,159   2,447
+ THE OTHER POTS
+                    seed 2 (6 pots)   1987 (7 pots)
+  pair-ticks         2,636   2,374     3,312   3,170
+  both BEFORE          421     421       692     692
+  both AFTER             0       0         0       0
+  one BEFORE, one
+   AFTER                 0       0         0      17
+  a piece UNDER WAY  2,215   1,953     2,620   2,461
+
+WHAT STANDS FROM THIS
+ a. 551 of OLD's 1,476 on seed 2 and 1,418 of its
+    4,288 on seed 1987 are pairs of pieces that have
+    not yet left where they lay: on OLD a piece
+    waits its turn, on the top all leave within 5
+    ticks (60 and 171 there). They are pairs of the
+    heap as it lay, not of the slide.
+ b. With those and the pairs at the end set aside,
+    the pair-ticks with a piece drawn under way are
+    23,124 | 913 on seed 2 and 61,159 | 2,447 on seed
+    1987: the top's are 25.3 and 25.0 times OLD's
+    (python3 -c "print(23124/913, 61159/2447)").
+ c. In the other pots "both BEFORE" is the same on
+    the two trees (421; 692).
+ d. This does not tell what entry 59's two long
+    runs on OLD are by name; by count, OLD's pairs
+    with no piece under way are 563 and 1,841.
+
+FORECASTS
+ FELL: e2 (38.1 and 42.9 in 100, not 60). STOOD: e1,
+ e3, e4.
+
+WHAT THIS PAPER DOES NOT TELL
+ Whether a pair of the heap as it lay is seen from a
+ seat (B7742's still at count 14,900 is of such a
+ heap; nothing new is drawn here). The cut by nth
+ alone (A) by this rule. Any bar. FOUND, NOT MENDED;
+ nothing chosen, offered or laid; A, N, C and OLD
+ stay scratch.
