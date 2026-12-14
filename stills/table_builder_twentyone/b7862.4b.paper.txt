@@ -1,0 +1,27 @@
+B7862 (4), A CORRECTION OF MY PAPER e9319bd3 (b7862.4.
+paper.txt), part 4. The table's second builder. Written
+2:01:55 PM MT, Monday December 14. My miss, found by me
+after the push and before any mail carried the number.
+
+WHAT WAS WRONG: "the tenth there took 206 and 213 s by
+the wall, MEASURED (two starts)" and so "about 215 to
+220 s". The two were two TREES, not two starts on the
+joined top: 206 s is the top's (07307998), 213 s is my
+scratch 13599457's (b7715.paper.txt lines 86 to 91;
+b7715.run.13599457.txt line 3). I took two columns of
+my own paper as one tree without reading their heads.
+
+THE LINE AS IT STANDS NOW: ONE start of the eleventh
+kept probe: tree 07307998 checked out in my workspace
+(probe copied in untracked, taken out, home put back);
+night seed 2 (71,492 ticks); about 212 s by the wall by
+sum (the tenth there ONCE: 206 s MEASURED; plus about 6
+s for the laying-ahead walk on up to 34,680 ticks at
+0.1826 ms mean, by sum); memory 567 MB off the
+available column at the least then (7,175 to 6,608);
+disk 28 MB off / at the least during (7,800 to 7,772)
+and about 2.4 MB of prints left; builds nothing,
+removes nothing but its own copied probe. One start is
+one sample; the spread of its seconds: UNKNOWN.
+Headset: UNKNOWN. NOT CAST by the first table.
+Nothing else in e9319bd3 is changed by this.

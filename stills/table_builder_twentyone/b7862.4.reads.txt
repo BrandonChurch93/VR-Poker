@@ -279,3 +279,10 @@ ROUND 7, NAMED BEFORE IT IS MADE
  g4 the two columns of lines 87 to 91 are the two trees:
     206 s, 6,608 MB and 7,772 MB are the top's; 213 s,
     6,523 MB and 7,770 MB are 13599457's.
+
+ROUND 7 MADE 2:01:40 PM MT. Written 2:01:55 PM MT. Nothing fell.
+ g4 STOOD: b7715.paper.txt lines 86 to 91: the columns
+    are "07307998" and "H 13599457". The top's one
+    start: 206 s, least 6,608 MB available (7,175
+    before, 7,156 after), least 7,772 MB free on /. The
+    213 s, 6,523 MB and 7,770 MB are 13599457's.
