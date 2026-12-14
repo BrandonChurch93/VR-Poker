@@ -24,3 +24,30 @@ THE LOOKS, NAMED WHOLE BEFORE THEY ARE MADE
  v2 each print has "rest" rows in the "air", fewer
     than 12, the same ones on all three.
  v3 every such row lies in a pot marked [hand].
+
+THE LOOKS MADE 4:27:10 PM MT; written 4:27:46 PM MT.
+ FELL, written before anything further: v2 (NO row
+ on any of the three seed 1987 prints is "rest" in
+ the "air"; the second awk printed nothing for
+ each), and v3 with it (there is no such row to lie
+ in a pot).
+ STOOD: v1 ("path table" 12,050 and "path air"
+ 11,324 on each of the three).
+ NOT FORECAST: "rest table" rows are 4,191 on the
+ top, 4,120 on OLD, 4,183 on N.
+ONE LOOK MORE, NAMED WHOLE BEFORE IT IS MADE (the
+ "rest table" rows by pot, each print's pots in
+ the print's order)
+ cd /home/user/prints; for f in
+ b7705.potcast.07307998.s1987.ticks.txt
+ b7611.potcast.cea4e0a2.s1987.ticks.txt
+ b7622.potcast.5a950737.s1987.ticks.txt; do awk
+ -F'\t' '/^PUSH/{p++} $1~/^[0-9]+$/&&$7=="rest"&&
+ $11=="table"{c[p]++} END{printf "%s pots %d:",
+ substr(FILENAME,1,5),p; for(i=1;i<=p;i++)printf "
+ %d",c[i]+0; print ""}' $f | cut -c1-200; done
+ FORECAST
+ v4 each print has 16 pots.
+ v5 the three prints differ in fewer than 6 of the
+    16 pots.
+ v6 no pot's count on OLD is above the top's.
