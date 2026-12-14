@@ -1,0 +1,5 @@
+FORECAST.B7849.101 (men_builder, 01:51 PM MT, Dec 14): the roll-up's misses in their own words, and the first read for B7849 4. Pushed before the reads. No start runs.
+READS:
+(a) my own pushed lines under out/work/men/b6036, files numbered 66 to 86: grep -n -E "FELL|NOT JUDGED|0 lines" (45 lines at most, cut at 330), so that the roll-up words each fallen forecast and does not name it by letter alone.
+(b) on 0743e0b4: git ls-tree -r --name-only, names ending draw.ts or holding "look" under src/scenes/sal and src/scenes/men, names with "head" left out (15 lines at most); git grep -n -E "holdL|holdR|fanHold" -- src/scenes/sal src/scenes/men, names with "head" left out (40 lines at most, cut at 220).
+FORECAST: S1. The fan's hold on a tick is taken in one function of a draw.ts under src/scenes/sal from the drawn left hand's bones after the pose is laid, not from the puppet's state. 6 in 10. S2. (a) prints 12 to 25 lines. 7 in 10.
