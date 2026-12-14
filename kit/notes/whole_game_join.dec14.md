@@ -505,3 +505,9 @@ B7879 (lead, sent after his clock read of 2:14 PM, HIGH), STATED: (4) "hostcheck
 Guard: B7879 (2) reads main at a4d80d681. My last read of main was c65a89d6ffe8b8cddea1009dd6167884bfb25659 at 11:03 AM; main is not mine and not on my watch; no difference to my paper is claimed.
 
 Forecast: `kit/notes/whole_game_join_tools/b7773/b7879_hostcheck_ignore_row.forecast.md`. The changed copy and the diff are in /dev/shm/b7879/ (not root): diff 73 lines added, 0 removed, 4 hunks (`grep -c '^+'` less the header, 1 file); `git apply --check` in the standing tree: applies, tree status 0 after.
+
+## 2:22:17 PM MT, Dec 14 — B7879 (5): the diff's paper
+
+MISS of mine: the forecast gave lines 316 to 322 of tools/hostcheck.mjs for the skip-build branch; by `rg -n` they are 323 to 329.
+
+Paper `kit/notes/whole_game_join_tools/b7773/b7879_hostcheck_ignore_row.md` and the diff beside it, `b7879_hostcheck_ignore_row.diff` (sha256 4dfbe118cc590e342ed3d881de515efd94dd46f53b9b3a14e9e94c23065ffce3; 73 lines added, 0 removed, 4 hunks; applies by `git apply --check`, nothing applied). NOT CHECKED by any run. Eight choices in it named NOT RULED.
