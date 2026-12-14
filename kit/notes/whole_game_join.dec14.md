@@ -696,3 +696,8 @@ three scratch tops and page-built unmoved; chain alive; 0 test runs.
      imports (its restart). `node_modules/vite/package.json` for the version.
   6. `/tmp/n27_c.sh` by line (24 lines), `ls /tmp/n27_insert /tmp/n27_prio /tmp/n27_stop /tmp/n27_queue`.
 - For (ii): no read but `git cat-file -t` of two local objects and the papers I hold.
+- Two more reads, named here before they are made (found needed while reading vite's code): 7. where vite
+  1382's own output goes (`readlink /proc/1382/fd/1 /proc/1382/fd/2`) and, if it is a file, its size, its
+  last 30 lines cut to 200 characters, and `rg -c` in it for `restarting server`, `page reload`, `hmr update`
+  (did it say anything at 3:15, 3:32, 3:43 PM, when the three sittings changed the same 2 files under it);
+  8. `tools/lib/paths.mjs` import lines (what the config pulls in through facts.mjs).
