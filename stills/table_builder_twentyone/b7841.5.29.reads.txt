@@ -53,3 +53,6 @@ FALLEN, written before anything further:
 A READ OF MY OWN, NAMED BEFORE IT IS MADE: lines 41 to
  42 of /home/user/prints/b7841ad.raw.txt (tail -2).
  FORECAST: U3 stands on them (1 and 134).
+
+THE READ MADE 2:55:11 PM MT; written 2:55:36 PM MT. No
+ forecast fell: U3 STOOD on all 11 pots.

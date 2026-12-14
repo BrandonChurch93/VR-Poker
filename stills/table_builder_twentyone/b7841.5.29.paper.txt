@@ -1,0 +1,86 @@
+MY OWN DEFAULT, ENTRY 29: THE PAIRS DRAWN IN ONE ANOTHER
+WITH BOTH PIECES AT THEIR FIRST PLACE, BY POT. The
+table's second builder. Written 2:55:36 PM MT, Monday
+December 14. By sum on three prints in hand; no start;
+no removal; nothing typed in any file of record. One
+seed (2). The rule, the tool and the forecasts were
+pushed first (6f73e1bf: b7841.5.29.reads.txt and
+b7841ad.py.txt; the fallen lines cf0b28db). BESIDE
+EVERY NUMBER: my probe's tenth print gives a piece no
+further row after 8 still counts; cast by my probes'
+prints; NOT CAST by the first table. Headset: UNKNOWN.
+OLD and N are my scratch trees; nothing is offered.
+
+THE RULE: tool aa's FF pair-ticks (6d782669): two
+ pieces of one pot drawn in one another on a tick
+ (drawn middles under 63 mm apart flat and under 5.995
+ mm apart in height), each drawn within 1 mm flat of
+ the drawn place of its FIRST row and not within 1 mm
+ flat of that of its last row.
+
+MEASURED: python3 /tmp/b7841ad.py > /home/user/prints/
+ b7841ad.raw.txt, run once 2:54:52 PM MT, exit 0, 42
+ lines, sha256 f81f35ebebb45dade796ec338fa809f24c76fc
+ c03f2b22cd2a3aa4a532f994b2 (the raw is not pushed).
+ The sums beside it: python3 -c "print(350-32, 45-9,
+ 76-8, 54-9, 25-1, 1002-511, 905-414, 511-414, 1002-
+ 905, 511-408, 1002-899)" gave 318 36 68 45 24 491 491
+ 97 97 103 103.
+
+                        TOP 07307998 | OLD cea4e0a2 | N
+                                               5a950737
+ FF pair-ticks                   511 |  1,002 |  1,002
+ pots with any, of 12             11 |     11 |     11
+ pairs                            44 |     44 |     44
+ with the THINGS in one
+  another too                    414 |    905 |    905
+ the rest (drawn so, things
+  not)                            97 |     97 |     97
+ with each piece drawn within
+  0.01 mm of its thing           408 |    899 |    899
+ the longest stretch of one
+  pair, ticks                     45 |     67 |     67
+   its pot, the pot at        57,687 | 15,661 | 15,661
+   its ticks, from            57,688 | 15,662 | 15,662
+   to                         57,732 | 15,728 | 15,728
+   TOP: stack.Donnie.5 with stack.Vince.14
+   OLD, N: stack.Vince.10 with stack.You.11
+
+ BY POT (pieces): FF pair-ticks TOP | OLD | N; pairs
+  15,661 (34)     32 | 350 | 350;   8
+  22,653 (14)      9 |  45 |  45;   3
+  28,736 (11)      9 |   9 |   9;   3
+  33,632 (20)    106 | 106 | 106;   7
+  39,446 (17)      8 |  76 |  76;   4
+  43,848 (14)     36 |  36 |  36;   1
+  48,545 (15)      9 |  54 |  54;   3
+  52,447 (11)      1 |  25 |  25;   1
+  57,687 (22)    166 | 166 | 166;   8
+  62,095 (12)      1 |   1 |   1;   1
+  69,812 (26)    134 | 134 | 134;   5
+  (the pairs in a pot are the same count on all three)
+
+WHAT STANDS FROM THIS
+ The 491 fewer on the top (1,002 less 511) lie in five
+ pots: 318 in the pot at 15,661, 36 in that at 22,653,
+ 68 in that at 39,446, 45 in that at 48,545 and 24 in
+ that at 52,447; in the other six pots the three trees
+ give the same count. The 491 are all of the kind
+ where the THINGS are in one another too (905 less
+ 414); the 97 where the pieces are drawn in one
+ another and the things are not are the same on all
+ three. So at the first place the top holds a pair in
+ one another for fewer ticks in five pots, and in none
+ for more. WHY the pieces of those five pots leave
+ their first place sooner on the top is NOT READ here.
+
+FORECASTS
+ FELL: U2 on the top (414 of 511, 81 in 100, not 9 in
+ 10); U4 (the top has FF in 11 pots, as OLD).
+ STOOD: U1, U3, U5; U2 on OLD and N (905 of 1,002).
+
+WHAT THIS PAPER DOES NOT TELL
+ Whether the five pots are of one kind (my probe's
+ "[alone]" or "[hand]" mark is not read here). What a
+ camera shows. More than one seed. Any bar. FOUND, NOT
+ MENDED; nothing chosen, offered or laid.
