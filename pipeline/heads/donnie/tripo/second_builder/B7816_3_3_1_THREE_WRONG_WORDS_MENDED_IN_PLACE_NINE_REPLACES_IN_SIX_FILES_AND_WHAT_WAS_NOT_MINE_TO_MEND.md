@@ -27,6 +27,10 @@ time:
     one" for the cap alone. Each now says: by two ways MIXED only;
     one way on both, dark px out, 1 of 4 (B7796_3_1, f87716f7b);
     the cap alone summed one way is B7796_4_1 (602020e27).
+    [B7820_5_1: "MIXED only" is right for five of the six. For
+    the sixth, the cap alone, it is WRONG: B7796_4_1 reads it one
+    way 4 of 4 with dark px out, least room 0.0075, and 3 of 4 on
+    every px. Its bracket in B7796_1 is corrected under it.]
 (3) B7792_2_0 (1 replace): "sent 10:04 AM" now says the time was
     not read from the clock; MAILS_SENT.md's heading has the words
     committed 10:03 AM, its SENT line both mails by 10:10 AM. The

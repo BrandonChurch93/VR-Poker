@@ -11498,7 +11498,11 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   files, 16 and 6, now 17 and 5 (the 17th by my reading of
   tests/men.wrists60.test.ts l.96; the json still says 16 and
   6). (2) The repaint's laughs inside part one, six places: by
-  two ways mixed only; one way on both, dark px out, 1 of 4. (3)
+  two ways mixed only; one way on both, dark px out, 1 of 4.
+  [B7820_5_1: right for five places (the repaint's two
+  laughs). WRONG for the sixth, the cap alone: one way it
+  reads 4 of 4 with dark px out, least room 0.0075, and 3 of
+  4 on every px (B7796_4_1, 602020e27).] (3)
   B7792_2_0's sent time: not read from the clock; the minute is
   NOT KNOWN. NOT mended: two lines inside B7796's ruling
   verbatim; my mail on B7792 as sent; the json and the tool.
