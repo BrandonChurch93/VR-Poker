@@ -39,3 +39,14 @@ A TOOL, /tmp/b7841al.py (pushed beside this as b7841al.
 BESIDE EVERY NUMBER: my probe's tenth print gives a
 piece no further row after 8 still counts; NOT CAST
 by the first table. Headset: UNKNOWN.
+
+THE TOOL RUN 3:09:23 PM MT, exit 0, 13 lines; written
+ 3:09:53 PM MT.
+FALLEN, written before anything further:
+ P1 FELL both ways: of the four pots with no lead,
+    the pot at 69,812 has a number in column 10 (on
+    92 rows, of 8 pieces); and none of the eight pots
+    with a lead has a number there on any row.
+ P2 FELL: column 12 (heldBy) is "-" on every row of
+    all 12 pots.
+ P3 STOOD.

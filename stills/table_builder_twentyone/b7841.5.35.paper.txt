@@ -1,0 +1,76 @@
+MY OWN DEFAULT, ENTRY 35: WHAT MY PRINT'S OWN COLUMNS
+HOLD, BY POT, ON THE TOP. The table's second builder.
+Written 3:09:53 PM MT, Monday December 14. By sum on
+one print in hand (the top's tenth, 07307998); no
+start; no removal; nothing typed in any file of
+record. One seed (2). The read, the tool and the
+forecasts were pushed first (8a9909bd, 89c24e43:
+b7841.5.35.reads.txt and b7841al.py.txt). BESIDE EVERY
+NUMBER: my probe's tenth print gives a piece no
+further row after 8 still counts; cast by my probe's
+print; NOT CAST by the first table. Headset: UNKNOWN.
+
+WHY IT WAS ASKED: 63b81417 found four pots of the top
+ with no piece drawn at its end before its thing
+ (8,548; 28,736; 33,632; 69,812), and did not say what
+ parts them from the eight with such a lead.
+
+MEASURED: python3 /tmp/b7841al.py > /home/user/prints/
+ b7841al.raw.txt, run once 3:09:23 PM MT, exit 0, 13
+ lines, sha256 0c10d1e3ebaea1942bf5e5a0215db397c8b500
+ 65db753c3702d7518a2148dcc7 (the raw is not pushed).
+ The lead ticks beside are 63b81417's (tool ah).
+
+  pot (pieces) rows   column 10 (mvCut) holds, rows  lead
+                      null | "undefined" | a number  ticks
+   8,548  (4)   275    275 |    0 |  0                  0
+  15,661 (34) 2,995  2,859 |  136 |  0              1,915
+  22,653 (14)   805    763 |   42 |  0                421
+  28,736 (11)   871    871 |    0 |  0                  0
+  33,632 (20) 1,350  1,350 |    0 |  0                  0
+  39,446 (17) 1,054  1,020 |   34 |  0                601
+  43,848 (14)   976    976 |    0 |  0                 13
+  48,545 (15)   885    840 |   45 |  0                475
+  52,447 (11)   597    586 |   11 |  0                299
+  57,687 (22) 1,843  1,821 |   22 |  0                 80
+  62,095 (12)   662    650 |   12 |  0                350
+  69,812 (26) 1,989  1,897 |    0 | 92 (8 pieces)       0
+
+ The other columns: column 8 (stamp) "stamped" on
+ every row of all 12; column 12 (heldBy) "-" on every
+ row of all 12; column 9 (alone) "alone" on 2,859
+ rows of the pot at 15,661 and "-" on its other 136
+ and on every row of the other 11; column 11 (where)
+ "table" or "air" in every pot; column 7 "path" or
+ "rest" in every pot.
+
+WHAT STANDS FROM THIS
+ a. Column 10 holds "undefined" on some rows in seven
+    pots and in no other; those seven are the seven
+    pots with 80 lead ticks or more. In the pot at
+    15,661 the 136 rows with "undefined" are the 136
+    rows whose column 9 is not "alone" (the counts
+    are one number; that they are the same rows is
+    NOT MEASURED here).
+ b. The five pots with no "undefined" are the four
+    with no lead and the pot at 43,848, whose lead is
+    13 ticks on 3 pieces.
+ c. A number in column 10 (a cut) is in one pot only,
+    69,812, on 8 of its 26 pieces; that pot has no
+    lead.
+ d. What "undefined" in that column says of the game
+    (my probe wrote the field as the game gave it; my
+    probe's own lines for it are not read again here)
+    is NOT TOLD. So this parts the pots by a mark in
+    my print, and does not say why.
+
+FORECASTS
+ FELL: P1 both ways (a number is in the pot at 69,812
+ alone); P2 (heldBy is "-" everywhere).
+ STOOD: P3.
+
+WHAT THIS PAPER DOES NOT TELL
+ Which rows hold "undefined" (the first of each piece
+ or others). What the field is in the game's lines.
+ OLD and N. More than one seed. Any bar. FOUND, NOT
+ MENDED; nothing chosen, offered or laid.
