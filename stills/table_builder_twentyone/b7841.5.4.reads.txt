@@ -67,3 +67,19 @@ ROUND 3, NAMED BEFORE IT IS MADE. Written 1:44:29 PM MT.
     (b7824 and a letter) and says the pairs are counted
     on rows of both pieces with column 7 reading "path";
     that tool lies in /tmp still.
+
+ROUND 3 MADE 1:44:33 PM MT. Written 1:44:45 PM MT. Nothing fell.
+ j4 STOOD for the tool: /tmp/b7824k.py (1acc604d), which
+    lies in /tmp still, on OLD's and N's prints. On N:
+    443 pairs in the drawn places, 240 in the world's,
+    160 in both on one tick. Its rule's words on column
+    7 are not in the lines I read.
+
+ROUND 4, NAMED BEFORE IT IS MADE (my own tool)
+ q6 wc -l /tmp/b7824k.py; sed -n '1,16p' of it, cut
+    -c1-200; grep -n -E "^[a-z]+\(|^for |OLD|load\(" of
+    it, cut -c1-170, head -30
+ FORECAST
+ j5 the tool names OLD and N on one line and calls one
+    function for each at its end, so the top's print is
+    added by one line, as for b7836b.py.
