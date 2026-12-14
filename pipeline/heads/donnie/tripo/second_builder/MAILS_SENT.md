@@ -3403,3 +3403,11 @@ HELD. Cheek patch +30 levels in 127, inside 6 px; jaw -9 red. Above the
 patch the twin's cheekbone red is at top on 32 to 49 px in 100; M adds 99
 to 161 px.
 No bar MET. By pgrep nothing runs.
+
+SENT, the mails whose words stand above under the headings from 11:03 AM
+to 3:43 PM MT Dec 14, each high priority, delivered, no attachment, each
+within about a minute of its heading's time (the lead stamps some a minute
+earlier or later): thirty-nine, by count of the forty headings less ONE: the words
+under the 2:08 PM heading were NOT sent; the 2:09 PM words were. The last
+five by my own log (/dev/shm/s1/b7827_sent_times.txt): 3:03, 3:14, 3:20,
+3:30, 3:43 PM. Written 3:44 PM MT Dec 14.

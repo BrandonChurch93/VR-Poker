@@ -10285,3 +10285,71 @@ the read. No start without its forecast and my word.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; no start granted; no removal granted; headset
 UNKNOWN, an emulator is not a headset.
+
+## End of turn, 3:44 PM MT Dec 14 (B7809 to B7924 answered; I stop until ruled)
+
+By pgrep 0 run; the loop (q/run.sh) 0. Root free 1891 MB; memory
+available 4854 MB; /dev/shm used 2304 MB. The join's tree /tmp/w/j3 at
+0743e0b4e, status 0 lines, diff 0 bytes. /dev/shm/q/stop present: 1
+(it STAYS; nothing in /dev/shm/q is removed); files in q/todo: 0.
+NO FETCH was made (the remote is read by git ls-remote). No start
+was made since the rough bounce start of 2:40 PM (SPENT). NO start
+stands granted. No removal is granted. Next item is 401; next
+forecast is F382; next mail file /dev/shm/s1/b7827_mail25.txt.
+Rulings B7809 to B7924 stand verbatim above, each under its own
+heading. The last, B7924 (3:38 PM): 3 RULES the laugh's figures
+"readings and no more", said always with three things: the box is
+LAID by a map; the rule and the allowance were written AFTER SIGHT;
+SAME SKIN IS NOT SHOWN. Part one 1.07 to 1.09; part two 1.08 to
+1.05 on film, 1.07 to 1.05 on rough; a spread, two places.
+WHERE THE LAUGH STANDS (item 400, 5e8c4e479, has the hashes):
+- Every laugh jaw number mailed before 3:07 PM is WITHDRAWN (list
+  in 7a3ddbd66). The carried layout (carry(): ride and flow) is off
+  the skin at the jaw on a laugh; mp['sp'] from it must NOT mask a
+  mark (it did, twice: b7911.bymark.py and b7917.eye.py; use
+  b7920.e0.py and b7917.eye0.py).
+- The jaw's box on a laugh: laid by a six-number map of the jaw's
+  own seen mark (e0, 7b3ba817f). HELD by my rule, a read after
+  sight. Lit stills go in. The map follows the SEEN MARK, not skin:
+  at rest, film to rough, it lays the cheek's mark 4.6 px off where
+  nothing moved (58ba95017). The paint holds NO second mark on the
+  jaw's skin. A half-hidden check was NOT made (ECC with a mask
+  does not move in this OpenCV).
+- The cheek's box on a laugh: carried; its place known to 1 to 2
+  px; mailed as two ends (B7920 2).
+- The under box on a laugh: no mark; part three NOT HELD by name.
+- What would mend all three: a marked scratch head (paper
+  f6ee0ef3f; F375 to F377 blind): a make and a rough start; NOT
+  asked. Film cannot start under the floor (least memory 2,017 MB
+  against 3,000; B7876 4).
+THE EYE (B7917_5_1_0, to b3e2192bd; by file, NOT the eye): on
+regions the paint gives, all four cells HELD by my rule. M's cheek
+patch +30 levels of lightness where the twin stands about 127, the
+rise inside 6 px; the jaw's -8.5 to -10 of red. Above the patch
+the twin's cheekbone is at the top of the scale on red on 32 to 49
+in 100 of an 8 px band and M adds 99 to 161 px: the mark's upper
+rim is a burn rim. Sheets in /dev/shm/s1/b7917_eye (scratch, not
+offered). The eye is the lead's and Brandon's.
+ASKED OF THE LEAD AND NOT YET RULED: mail 24 (3:43 PM): my guard
+that the map lays the JAW's box (B7924 3 and 4 say the cheek's);
+B7924 4's answer (none); the eye's reading.
+OWED, by no grant: the bar, the cheek's mend, the repaint, what
+"under-jaw" means (the lead's); rough's fill (a carry, unread); the
+lamp's level at tick 3671; the cheek paint's 0.0012 to 0.0016 of
+red over green; /dev/shm/s1/v pngs; the turning fit; a bracket on
+B7796_2_1 (iv); where skin faces down; the rims side by side by a
+better split than 45 degree sectors; and all the earlier end notes
+list.
+MISSES since the last end note that the mails carry: see item
+400's second paragraph. Since item 400: the eye's first tool had
+the flow in it as a mask; my rule for a sector was too strict (two
+of eight HELD); check (B) of B7924 4 was not made; F355, F357,
+F359, F365, F367 to F369 fell; F372 fell on one cell; F378 fell on
+its third part; a line over 76 columns went into one commit and
+was folded in the next; three drafts of mail 24 ran over 150
+words. In no paper until this line: I opened the masked rims sheet
+once at 3:31 PM to check the tool; the SENT line above counts
+headings, I did not check each of the thirty-nine against a log.
+Nothing typed in a file of record; no line under src; no head file
+made or placed; nothing inside references/approved opened; no mail
+to another builder. Nothing named, offered or laid. No bar MET.
