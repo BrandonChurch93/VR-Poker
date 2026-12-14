@@ -94,3 +94,35 @@ ROUND 4 (B7779 5, Sal's five cards on the way down), named at
      src/ for "FAN_WAY_TICKS", "WAY_TURN_STEPS" and "fanWayPose"
      (name and line number alone).
  Nothing else is read in this round.
+
+ROUND 4 as made, written at 9:30:40 AM MT
+ 4a made (my paper whole). 4b made: no line printed, so cards.ts,
+  draw.ts and table.fansteps.test.ts are the same on 0743e0b4 and
+  07307998 and the line numbers of Dec 12 hold. 4c and 4d made as
+  named. 4e made IN PART: 787 lines; l.62 to 112, l.185 to 200 and
+  l.286 to 462 printed, each cut at 300 letters. 4f made.
+ FOUND by 4f: FAN_WAY_TICKS is named in SIX files of tests/, not
+  three: the three of Sal's scene and table.carryfan,
+  table.fansteps, table.heldcards.
+
+ROUND 5, named at 9:30:40 AM MT, before any of it is made
+ 5a. my own paper b7757.paper.txt: a search for "fan" (line numbers
+     alone), then the lines found and 3 on each side, 60 at most.
+ 5b. tests/table.fansteps.test.ts l.112 to 184 on 07307998 (inside
+     4e as named).
+ 5c. on 07307998: tests/scene.sal.actions-props.test.ts l.570 to
+     592; tests/scene.sal.smoke-track.test.ts l.364 to 388;
+     tests/scene.sal.transitions.test.ts l.1010 to 1020;
+     tests/table.carryfan.test.ts l.100 to 107;
+     tests/table.heldcards.test.ts l.182 to 186.
+ 5d. on 07307998, src/scenes/table/cards.ts l.1192 to 1200, l.1240
+     to 1256, l.1298 to 1312 (the other lines that read
+     FAN_WAY_TICKS).
+ 5e. A SUM, no start: python3 /tmp/b7779bow.py (17 lines, parsed;
+     pushed with this line as b7779bow.py.txt). RULE: a way of 9
+     even shares on a straight chord of 9 x 48.708 mm, with a bow
+     4 h s (1 - s) at right angles to it; the largest h by 0.1 mm
+     for which no step is over 60 mm. FORECAST, by a sum of my
+     hand: h = 88.7 mm, give or take 1.0 mm; the largest steps are
+     the first and the last. 48.708 mm is MEASURED Dec 12 (B6877).
+ Nothing else is read in this round.
