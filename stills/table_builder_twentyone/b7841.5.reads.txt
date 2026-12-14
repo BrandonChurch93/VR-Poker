@@ -47,3 +47,38 @@ FALLEN, written before anything further:
  UNKNOWN" stands until these prints are summed.
 
 s3 and s4 are made next, as named above.
+
+s3 AND s4 MADE 1:30:24 PM MT. Written 1:30:44 PM MT.
+FALLEN, written before anything further:
+ w3 FELL: 07307998 is itself among the hashes. The others
+    (git, as named): 13599457 1 over, 1 file, 28 in 3 out;
+    1679c4e3 1 over, 2 files, 16 in 4 out; cea4e0a2 3
+    over, 3 files, 57 in 6 out; 2496666c 4 over, 3 files,
+    100 in 9 out; 5a950737 5 over, 3 files, 102 in 9 out;
+    34cd2458 not over it (2 over, 1,915 behind, 92 files).
+ w4 FELL: s4 printed 20 lines, the cap: lines 1 and 2 of
+    ten .raw.txt files (b7441, b7655, b7660, b7670, b7679,
+    b7688, b7693, b7697, b7705, b7715) hold the hash.
+
+ROUND 2, NAMED BEFORE IT IS MADE (my own prints; names
+with KEY left out)
+ s5 ls /home/user/prints | grep -v -i KEY | grep -i
+    potcast | tail -39          (the names past the cut)
+ s6 for each name holding potcast.07307998 and ending
+    .ticks.txt: wc -l; grep -c '^PUSH'; the count of tab
+    columns of its first row that begins with a digit;
+    grep -n 'pot at 52447 ' cut to the line number;
+    grep -c -P '\tstack\.Donnie\.0\t' and the same for
+    stack.Sal.9
+ s7 lines 1 to 2 of each .raw.txt of those, cut -c1-160
+ FORECAST
+ x1 the names past the cut carry 07307998 in 33 and
+    13599457 in 6 or 8 (48 less the 15 seen; s2).
+ x2 every seed-2 ticks file on 07307998 holds a pot at
+    52,447 and rows of both stack.Donnie.0 and stack.Sal.9;
+    no seed-1987 file holds that pot.
+ x3 the ticks files have 12 PUSH lines for seed 2 where
+    they are whole nights; their columns are 9 to 17, not
+    one count for all.
+ x4 lines 1 and 2 of each raw hold the tree's hash and
+    the probe's name, no number of a bar.
