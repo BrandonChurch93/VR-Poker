@@ -10116,3 +10116,10 @@ So ALL THREE men's rows step 22 mm, under half of a card's 63.5 mm: each next ca
 READ, named here first: rg -n "const pileUnderAt" src/scenes/table/things.ts and the 40 lines from it: which things it counts (by where, by path, asleep or not) and whether by the middle.
 FORECAST (45.451) stands as written: it counts a card that waits lying in the row and not one in the air. Then, of a man's five folded 4 counts apart on one count, by my reckoning before the read: the first (no delay) slides; the second is laid beside nothing that lies (the first is in the air) and slides; the third and on are laid on a waiting card and FLY: 2 slide, 3 fly, at each man's seat.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.453 (1:18:33 PM MT, Dec 14) entry 12: pileUnderAt read; standsYet named; no start
+READ, things.ts l.628 to l.668 (pileUnderAt): it walks the list; l.652 leaves out a thing that a hand holds, OR that has a path and does not "stand yet" (standsYet), OR whose where is neither "table" nor "floor"; l.656 only flat kinds hold up; l.668 the thing must hold the place (x, z) asked (footprintHolds): the place is the laid thing's own middle (l.420).
+So a card that WAITS in the row with a path on it (its delay running, where "table") is left out unless standsYet says it lies there still. If standsYet is false for it, each of a man's five is laid on the felt itself and ALL FIVE are asked to slide and keep the slide.
+READ, named here first: rg -n "const standsYet" src/scenes/table and the 8 lines from it.
+FORECAST (45.451, 45.452) beside it, before that read: "counts a card that waits lying in the row": likely FELL (a path leaves it out); my "2 slide, 3 fly" falls with it to "5 slide" unless standsYet holds for a waiting card. standsYet I forecast to be a stamp's matter (a man's touch not yet come), true for a stamped card before its touch: then a man's fold, which is stamped (index.ts l.99), would count the waiting cards after all. I do not know which; the read says.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
