@@ -1,0 +1,51 @@
+MY OWN DEFAULT, ENTRY 25: ENTRY 19'S SUM (1de54887) ON
+THE CUT OF THE ELEVENTH PRINT. The table's second
+builder. Written 2:45:33 PM MT, Monday December 14. By
+sum on a print in hand; no start; no removal; nothing
+typed in any file of record. One seed (2), the joined
+top 07307998. The tool and the forecasts were pushed
+first (f0102e7d: b7841.5.25.reads.txt). BESIDE EVERY
+NUMBER: cast by my probes' prints (the tenth gives a
+piece no further row after 8 still counts; the
+eleventh does; the cut is the eleventh to the end of
+each pot's window in the tenth, 72e490cb); NOT CAST by
+the first table. Headset: UNKNOWN.
+
+MEASURED: python3 /tmp/b7841d18.py > /home/user/prints
+ /b7841d18.raw.txt (tool d, the top's file name
+ swapped for the cut's by sed, 1 line), run once
+ 2:45:16 PM MT, exit 0, 8 lines, sha256 b1c9e89c9c9580
+ 222a25a88b83f2f33f61be387b83141e2928dc4e5a6b58e072;
+ diff with b7841d.raw.txt (the raws are not pushed).
+
+BY THE THING'S PLACE, the tenth | the cut
+ pair-ticks in one another       4,573 | 4,565
+ pairs                             526 |   527
+ both on a path                  4,171 | 4,171
+ one on a path, one at rest        389 |   390
+ both at rest                       13 |     4
+ after both pieces' last rows        3 |     0
+ under 0.01 mm apart in height   4,479 | 4,471
+ 0.01 to under 3 mm                 40 |    40
+ 3 to under 5.995 mm                54 |    54
+ under 10 mm apart flat            520 |   512
+ by pot: 48,545: 347 | 349; 52,447: 189 | 179; the
+  other ten pots as they were.
+ pairs so on the last tick of
+  their pot's window                 1 |     0
+
+WHAT STANDS FROM THIS
+ With the rows the eleventh print gives after 8 still
+ counts, no two things of a pot are in one another by
+ the thing's place on the last tick of a window, and
+ the pair-ticks with both at rest go from 13 to 4.
+ The one pair of 1de54887 part 2 is my probe's cut-off
+ by sum too.
+
+FORECASTS: none of P1 to P3 fell.
+
+WHAT THIS PAPER DOES NOT TELL
+ What the 4 pair-ticks with both at rest are. OLD and
+ N by the later rule (no such print is in hand). More
+ than one seed. Any bar. FOUND, NOT MENDED; nothing
+ chosen, offered or laid.
