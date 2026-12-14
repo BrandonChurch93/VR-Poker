@@ -10678,3 +10678,11 @@ SAID first what the list holds: l.190 alone (added 45.512): the gather picks a c
 READS, named here, both for this entry: (1) rg -n "const lieForPath" src/scenes/table, tests left out (at most 2 lines). (2) Its body from that line, at most 30 lines.
 FORECAST: for a thing a hand holds, lieForPath takes it out of the hand (heldBy set to null, where set to the table's) and keeps its place and turn as the way's start, so the gather's way begins in the air where the hand had it, with no step; for a thing that lies it changes little or nothing. So at the gather a card leaves the player's closed hand by the table's doing, on one count. Weak.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.514 (2:04:47 PM MT, Dec 14) entry 23, result: lieForPath does nothing to a held card; forecast fell; a second read named; no start
+READ (1): one line, cards.ts l.1178. READ (2): cards.ts l.1178 to l.1207 (30 lines; the body is l.1178 to l.1184, the rest another part): l.1179: it returns at once unless the card carries fanUp and fanDx, is of the "row", has no way and is NOT held; else it lays the card at its row's place (l.1182, l.1183).
+FOUND: lieForPath is for a man's card on its way between row and fan; a held card passes it untouched. So at the gather a card the player holds gets the deck's spot, seat, slot and owner (cards.ts l.502 to l.505) while a hand still holds it, and then startPath (l.524) with slideOnly false. What startPath does with heldBy: NOT READ.
+FORECAST (45.513) beside it: "takes it out of the hand (heldBy set to null ...)": FELL. "For a thing that lies it changes little or nothing": stood for all but a man's card between row and fan.
+SECOND READ, named here: rg -n "heldBy = " src/scenes/table/cards.ts (at most 12 lines cut to 200), and where a hit stands in startPath, its 6 lines round.
+FORECAST of it: startPath (or the way's first step) writes heldBy = null for the thing it sends, so the card leaves the hand on the count the gather begins. If no line of cards.ts writes it, then by file the card is on a way AND held at once, and which of the two the world and the draw follow is NOT READ. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
