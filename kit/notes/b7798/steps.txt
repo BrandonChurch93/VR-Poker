@@ -34,3 +34,10 @@
 2026-12-14 16:20:13 MST | 34 | about to: read /home/user/wt/src/scenes/table/bought.ts l.380 to l.432 (its calls of pathAt; cut at 260 characters a line)
 2026-12-14 16:20:37 MST | 35 | about to: draft paper 45.645 (a645.md): bought.ts l.398, l.401, l.424 against the mend; file it with paper2.sh and the log
 2026-12-14 16:20:37 MST | 36 | about to: file paper 45.645 with paper2.sh, the log beside it
+2026-12-14 16:20:41 MST | 37 | about to: git grep -c -E of pathAt(, pileAt(, stepPaths(, startPath(, servePoseAt(, serveWayOf(, arcOver( on 6ce09820 -- tests: counts by file (names alone); and ls tests | wc -l
+2026-12-14 16:20:51 MST | 38 | about to: git grep on 6ce09820 -- tests: (a) the 39 lines of step 37's hit, by file and line (cut at 170 characters); (b) files that hold p[1] AND one of pathT0, pathEnd, pathFly, pathSlide, data.path (names and counts)
+2026-12-14 16:21:00 MST | 39 | about to: git grep on 6ce09820 -- tests, narrower: the test TITLES (lines of it( or test() that hold rise, rises, rose, climb, or 'in a tick'/'in one tick' with pile, stack or way (names, lines, cut at 230 characters)
+2026-12-14 16:21:07 MST | 40 | about to: read my own grep file /dev/shm/b7798/grep39.txt: the titles in table.cards, table.stackband, table.slideback, table.handsteps, table.serve.arcs, table.loosesteps, table.potfree, table.dealfrom, shop.nomoney, shop.onestill (cut at 330 characters)
+2026-12-14 16:21:22 MST | 41 | about to: git grep on 6ce09820 -- tests, last grep: lines that hold expect( and p[1] (or .p[1]) within the 14 files of step 37 and tests/table.loosesteps.test.ts (names, lines, cut at 210 characters); and the count over all tests
+2026-12-14 16:21:45 MST | 42 | about to: draft paper 45.646 (a646.md): the tests that may pin a height on the way, by git grep alone (steps 37 to 41); file it with paper2.sh, the three grep files and the log
+2026-12-14 16:21:45 MST | 43 | about to: file paper 45.646 with paper2.sh, the grep files and the log beside it

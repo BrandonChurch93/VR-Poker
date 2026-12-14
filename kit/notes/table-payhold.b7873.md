@@ -952,3 +952,18 @@ WHERE NOTHING IS ON ITS WAY to the bought thing's end: the mend's number is toda
 SO, by file: for bought.ts the mend changes nothing in the plain case and steadies the hand's way in the other. Whether a serve's end ever has a flat thing on its way to it in a night: NOT COUNTED. Who reads ServeWay.rest and .down (Sal's hand, the draw): NOT READ.
 THE FOUR OTHER ASKERS, summed: landing.ts l.884: place and turn unchanged; the height read on 1 line (l.961), where a search's choice can change (45.644). bought.ts l.398, l.401, l.424: steadier or the same. onmove.ts l.31 (the fifth, 45.635): the drawn piece's end stands level.
 NEXT: the tests that pin a height on the way, by git grep alone on 6ce09820's tests folder: names and lines, no start. GREP NAMED: git grep -n -E "pathAt\(|pileAt\(|stepPaths\(|startPath\(|servePoseAt\(|serveWayOf\(|arcOver\(" 6ce09820 -- tests, counted by file first.
+
+## 45.646 (4:21:45 PM MT, Dec 14) the tests that may pin a height on the way: by git grep alone on 6ce09820's tests folder (875 files); names and lines; no start, no test run, none changed
+GREPS MADE (steps 37 to 41), four: (1) the calls of pathAt(, pileAt(, stepPaths(, startPath(, servePoseAt(, serveWayOf(, arcOver(; (2) files that hold p[1] and a path word (pathT0, pathEnd, pathFly, pathSlide, data.path); (3) test titles that hold rise, rose, climb, pile, "in a tick", "on one tick"; (4) lines that hold expect( and p[1]. Kept: kit/notes/b7798/grep38b.txt, grep39.txt, grep41.txt.
+NUMBERS: (1) 39 lines in 14 files. (2) 48 files: too wide a net to name a test by. (3) 81 titles in 40 files. (4) 136 lines in 55 files; 20 of them in the 14 files of (1).
+WHAT GREP CANNOT TELL, said first: whether a number a test compares is a height ON THE WAY of a world's path with a flat thing coming under its end. That needs each test read, or run. So the list below is of CANDIDATES, not of tests found to pin it.
+BY NAME AND LINE, the calls of (1): scene.sal.serve l.90, l.158, l.232, l.467, l.733, l.764, l.1000, l.1025; table.serve.arcs l.81, l.120, l.127, l.129, l.131, l.148; table.bought l.253, l.267, l.277, l.278, l.283; table.bought.spread l.60, l.206, l.241, l.252, l.335; table.serve.promises l.182, l.234, l.258, l.316; shop.nomoney l.405, l.535; shop.cap l.98, l.341; table.letgo l.777; table.landing l.59; table.dealfrom l.26; table.cards l.30; shop.waitcomes l.47; shop.takeoff l.395; shop.tablewait l.55. (All under tests/, each ending .test.ts.)
+THE NEAREST CANDIDATES, by their own lines:
+(a) table.serve.promises l.326: the things of one order at one height at each tick of the way. A height on the way, compared thing with thing.
+(b) table.bought l.267 and table.serve.promises l.258, scene.sal.serve l.764, l.1025: servePoseAt at a tick, compared further on (the compare itself NOT READ).
+(c) table.landing l.59 and table.serve.arcs l.81: arc toBe arcOver(...) of the same list: both sides read the same heights; the mend moves both alike, by the line alone.
+(d) table.cards l.181 (the flight's highest point over felt + 30 mm) and l.368 (a stack "stayed on the felt", 1e-9): a height on a way; whether a flat thing comes under its end there: NOT READ.
+(e) table.dealfrom l.117: a height against another's, 1e-9.
+(f) the whole-step bars of 60 mm (45.347): table.loosesteps l.48, l.115; table.handsteps l.200, l.222, l.413. The mend makes steps smaller, not larger, but for a wrong forecast's last count (45.641).
+NOT A CANDIDATE, by the line: table.letgo l.777 asks pileAt twice for one place; the mend leaves pileAt as it is.
+SO: 0 tests FOUND to pin a height the mend changes; 6 groups of candidates named; the answer would come from a run, and no start is granted.
