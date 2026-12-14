@@ -148,4 +148,33 @@ skin's true place.
 - F338: after the move under 5 in 100 of the jaw box's px are
   laid painted but seen unpainted, film and rough.]
 
+[Added after the fourth read came home and BEFORE the fifth.
+Home: F335 STOOD (the cheek band's move 2 px right, 0 film; 2
+right, 1 up rough; no cheek px laid painted and seen
+unpainted). F336 FELL (jaw and under moved alone: the drawn M
+laugh's part one moves 0.0010 film, 0.0105 rough; it is part
+two that moves, 0.0541 and 0.0373). F337 FELL (the twin's four
+move by up to 0.0397 film: unpainted skin is NOT even over 9
+px). F338 FELL: after the whole-px move 0.2634 (film), 0.2173
+(rough) of the jaw box's px are still laid painted and seen
+unpainted. A whole-px move does not mend the layout.
+
+Fifth read, tool b7907.laughflow.py (pushed with this): eleven
+ways to carry the rest layout into the laugh, each scored by
+where M's paint is seen. THE PICK, ruled before the run: the
+way with the highest jaw patch overlap on film's laugh; rough's
+score and the cheek's are then checks. NOT blind to the four
+reads above; blind to every way but the one as now.
+- F339: the way as now: jaw patch overlap under 0.60 in the
+  laugh, film and rough; over 0.90 at rest.
+- F340: some way reaches 0.85 or over in the laugh on BOTH
+  tiers. A guess, even odds.
+- F341: the pick is a flow run on the drawn stills (the paint
+  itself as texture). A guess.
+- F342: the ride alone scores under the way as now on the jaw.
+A caveat written first: a way picked BY M's jaw paint and then
+scored ON M's jaw paint is circular on film; rough is half a
+check (another still, the same paint). A true check needs a
+paint the pick never saw.]
+
 No bar MET. Nothing named, offered or laid.
