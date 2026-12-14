@@ -233,3 +233,34 @@ ROUND 5, NAMED BEFORE IT IS MADE
  r2 the numbers of the names stand in lines 374 to 392
     and those of the remark in lines 344 to 357; s17
     names no line outside 340 to 392.
+
+ROUND 5 MADE 1:33:41 PM MT. Written 1:34:03 PM MT.
+FALLEN, written before anything further:
+ r2 FELL in part: s17 names lines 331, 335, 347, 348,
+    349, 351, 373 and 397; three of them (331, 335, 397)
+    lie outside 340 to 392. The names' numbers are not
+    in the names' lines: line 373 holds a map, MOVE_OVER,
+    of the three texts (seed 2 "Vince 29.724 against
+    29.694 mm", 1987 "Vince 50.812 against 50.745 mm", 3
+    "Vince 50.805 against 50.737 mm"), and the row's name
+    (line 386) takes its number from that map.
+ r1 STOOD: my paper of B7670 (lines 39 to 63) says it,
+    from the same wide print's first cast: "The three it
+    left fall 6 mm in turn: You.13 awake 52,500, 830.99
+    on 52,501, 827.00 on 52,502. Donnie.0 awake 52,501,
+    836.99 on 52,502, 833.00 on 52,503. Sal.9 awake
+    52,502, 842.99 on 52,503, 839.00 on 52,504", and why:
+    "Donnie.18 under You.13 was raised by the world from
+    the pile's foot to its top". My paper of B7679 (lines
+    30 to 41) traces that rising to a tie at one height
+    after a way's end and counts 27 risings in the night.
+
+ROUND 6, NAMED BEFORE IT IS MADE
+ s18 git grep -n over 07307998:tests/men.headdrawn.test.ts
+     for each of these alone, cut to the line number:
+     '71,?632'; '102,?170'; '29\.724'; '50\.805';
+     '50\.812'; '41\.855'; '27\.344'; 'MOVE_OVER'
+ FORECAST
+ q1 the nights' lengths stand in lines 331, 335 or 397
+    alone; 29.724 and 50.805 in lines 347, 349 and 373
+    alone; MOVE_OVER in lines 373 and 386 alone.
