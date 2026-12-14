@@ -19733,3 +19733,43 @@ B7796_1's pair (1.35, 1.56) reads 4 of 4 dark out with room
 rough 1.57 to 1.75, none for all four. Five forecasts of five
 STOOD. Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7803 4 (vii) and (viii): what the light's two lines would have to read, the least change of the three, written 10:47 AM MT Dec 14: item 357
+Item 357 (B7803 4 (vii) and (viii)): WHAT THE LIGHT'S TWO
+LINES WOULD HAVE TO READ, AND THE LEAST CHANGE OF THE THREE
+TOGETHER: BY SUM A KNIFE EDGE AT THE PAINT'S CEILING. By sum
+on kept stills of Dec 13, no start, no test run, no line
+typed, no head file made, no fetch, no copy opened, no mail to
+the light. Forecasts F108 to F111 at da963861e; the file read
+and F112 to F117 with the tool b7803.light.py at f75a9da19;
+first run read, the tool's grid by argument, F118 to F120 at
+ba2fe6c76; finer run read, F121 to F123 at 4f5bf8cb6; paper B7
+803_1_3_WHAT_THE_LIGHTS_TWO_LINES_WOULD_HAVE_TO_READ_AND_THE_L
+EAST_CHANGE_OF_THE_THREE_A_KNIFE_EDGE_AT_THE_PAINTS_CEILING.md
+at ac5f1d608. Three runs: 66.1 s, 47.7 s, 37.1 s.
+MISSES, first: eight forecasts fell whole or in half (F108,
+F110, F112, F113, F114, F115, F118, F122) and half of F109 is
+NOT JUDGED: the felt and the wrap both favour the CHEEK box,
+not the jaw; the felt alone can bring the rest to 1.00; the
+felt is not a line in its strength (the line reads 3.3 and 2.6
+in 100 under A at 0.14), so every number on it is WEAK; the
+finest grid's lines named the paint as it stands read red 1.25
+and are not to be used; the tool was changed once after its
+push (pushed again before the second run); film at rest only,
+the carry to rough and to the laughs WEAK.
+FOUND: (vii) by file alone no number. By kept stills the rest
+reads 1.00 at feltStrength about 0.25 (l.160, now 0.14) with
+the wrap as it stands, or at HEAD_WRAP about 0.25 (l.890, now
+0.05) with the felt as it stands; but the rest at 1.00 holds
+neither part: with the paint as it stands no light of the grid
+holds all four (least miss 0.0229). (viii) Of 8,910 settings
+on the finest grid three hold both parts on all four: felt
+0.48 or 0.52 with the wrap as it stands, or felt 0.51 with
+wrap 0.075, each with ONE paint pair, red by 1.35 (the ceiling
+I set) and green-and-blue by 1.0875; room 0.0001, far inside
+the sum's 3 in 100: a knife edge, the sum does not say a
+setting holds. The light alone 0 (least miss 0.0268), the
+paint alone 0 (0.0229), the felt as it stands 0 (0.0032).
+Rough binds (one pair; film 5 to 28). NOT TYPED, NOT PAINTED.
+Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

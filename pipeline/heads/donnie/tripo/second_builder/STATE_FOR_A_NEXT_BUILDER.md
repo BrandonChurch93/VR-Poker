@@ -9079,3 +9079,7 @@ Guards on it: its "10:32 AM" mail is the one whose words I made at 10:31 AM (pap
 ## B7796 4, the next FOUND, NOT MENDED (the cap alone summed one way) answered on paper, 10:34 AM MT Dec 14 (B7796; item 356)
 
 Paper B7796_4_1 at 602020e27 (forecasts and tool 4d99c208b; sums b7796_cap.reads.json). Dark out on both: film's window of strength 1.23 to 1.49, rough's 1.49 to 1.74; all four at 1.49 alone, a knife edge, WEAK. A strength a tier (film 1.36, rough 1.62) holds part one on all four by sum with room 0.011 to 0.022; part two unmoved at every strength. One K or two is the lead's. No bar MET.
+
+## B7803 4 (vii) and (viii) answered on paper (the light's two lines; the least change of the three together), 10:47 AM MT Dec 14 (B7803; item 357)
+
+Paper B7803_1_3 at ac5f1d608 (forecasts da963861e, f75a9da19, ba2fe6c76, 4f5bf8cb6; sums b7803_light.reads.json, b7803_light_fine.reads.json, b7803_light_finest.reads.json; in the finest the lines named the paint as it stands read red 1.25, NOT to be used). (vii) By file no number; by kept stills the rest reads 1.00 at feltStrength about 0.25 (l.160) or HEAD_WRAP about 0.25 (l.890), two-point lines, WEAK, and the rest at 1.00 holds neither part. (viii) Three of 8,910 settings hold all four: felt 0.48 or 0.52 at wrap 0.05, or 0.51 at 0.075, red by 1.35 (ceiling), green-and-blue by 1.0875; room 0.0001 inside a sum off by 3 in 100: a knife edge. One owner alone: none. NOT TYPED, NOT PAINTED. Nothing chosen. No bar MET.
