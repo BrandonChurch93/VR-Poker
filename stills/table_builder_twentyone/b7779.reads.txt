@@ -78,3 +78,19 @@ ROUND 3 as made, written at 9:28:04 AM MT
  path UNLESS it "stands yet" (one Sal has touched and not lifted);
  the paper's "a thing still on a path holds nothing up" is short
  by that. The paper is not changed.
+
+ROUND 4 (B7779 5, Sal's five cards on the way down), named at
+ 9:28:48 AM MT, before any of it is made. All BY FILE; no start.
+ 4a. my own paper b6883.way.paper.txt whole.
+ 4b. git diff --numstat 0743e0b4 07307998 -- src/scenes/table/cards.ts
+     src/scenes/table/draw.ts tests/table.fansteps.test.ts (whether
+     the line numbers of Dec 12 hold on the joined top).
+ 4c. on 07307998, src/scenes/table/cards.ts l.905 to 916, l.978 to
+     1036, l.1140 to 1152, l.1268 to 1284.
+ 4d. on 07307998, src/scenes/table/draw.ts l.1852 to 1904.
+ 4e. on 07307998, tests/table.fansteps.test.ts whole (its line
+     count said when made).
+ 4f. a search of tests/ on 07307998 for "FAN_WAY_TICKS" and of
+     src/ for "FAN_WAY_TICKS", "WAY_TURN_STEPS" and "fanWayPose"
+     (name and line number alone).
+ Nothing else is read in this round.
