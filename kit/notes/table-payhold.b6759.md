@@ -8486,3 +8486,16 @@ Nothing named, offered or laid. No bar MET.
 ## 45.252 (9:31:20 AM MT, Dec 14) the mail of 9:31:01 AM as sent: kit/notes/b7777/mail.0931.txt (clock read alone in its own block, then the send). B7777 4 and 5 are both mailed; nothing more is asked
 Standing: worktree 8f1ae744, status 0 lines; approved 0 lines, 15 OK; agent/blender-table 9b6eac12 as read at 9:27 AM; seventeen scratch trees, none moved; no start, no line typed, no eighteenth tree. The beat is by hand and lasts only while my turn lasts; no loop runs.
 Nothing named, offered or laid. No bar MET.
+
+## 45.253 (9:37:32 AM MT, Dec 14) B7782 RECEIVED (9:36 AM MT). Item 4 (i) to (iii) on paper, by file and by sum; no start, no line typed. Mail owed by 10:09 AM
+GUARD: no hash, count or name in B7782 differs from my paper. The second table's papers (16e44384, 0f4dd3d9, 5608c462) are NOT OPENED by me; what B7782 3 says of them is STATED.
+READS NAMED BEFORE THEY ARE MADE, reading only, no fetch:
+ a. money.ts as on bad9bef0 (git show of my own scratch commit, held here), the form's lines about l.215 to l.245; money.ts as on 8f1ae744 l.222 to l.262 (read before) and l.296 to l.352 (the taking of the heap); money.ts as on 07307998 (my copy) l.225 to l.240 and l.296 to l.316.
+ b. cards.ts l.100 to l.175 (startPath, pathEnd, ticks) and l.350 to l.368 (stepPaths), for whether an end is a whole count and in what order one count's stacks are laid; a grep of "const ticks" over src/scenes/table/*.ts.
+ c. things.ts l.628 to l.670 and l.1163 to l.1195 (read before) against the form's level lines.
+ d. my own paper: a grep of "bad9bef0" in kit/notes/table-payhold.b6759.md for what was MEASURED on it.
+ e. a sum in python under /dev/shm (sum16: sum15 with the levels read as typed on bad9bef0 and as true, and a count of places read and pair-tests for a piece and a pot), its sha256 on paper.
+ f. for (iii): a grep of "drawn", "pathPose", "posOnPath" over cards.ts and money.ts (counts first), then the lines that say where a stack on its way is drawn. handsteps.ts is the hands' or the men's: NOT OPENED.
+THE FORECAST, BEFORE THE SUM (weak): on 8f1ae744 the form sorts the coming by end before it levels them, so its levels are true wherever ends differ: as typed = as true, the numbers of 43906084 unchanged. On bad9bef0 (list order): the fifteen as typed leave pairs (2 to 4), as true 0. LOWEST's cost: 401 places read for each piece that finds none at level 1, about 10 of the fifteen and 28 of the 34.
+Tree 8f1ae744, status 0 lines. Approved 0 lines, 15 OK.
+Nothing named, offered or laid. No bar MET.
