@@ -71,3 +71,8 @@ ROUND 3, named at 11:06:13 AM MT
     alone, the first 40: which tests of record name the
     function or the number that 1679c4e3 changes.
  No file under src, config or tests is opened.
+
+ROUND 3 as made at 11:06:17 AM MT: two lines, both in
+ tests/table.handsteps.test.ts (20 and 386). No other test of
+ record on J names aloneSteps, POT_APART or delayTicks.
+ No further read is named in this file.

@@ -1,0 +1,117 @@
+B7810 item 5: THE ONE START I WOULD ASK FOR ON 1679c4e3
+A paper and a forecast. NOT GRANTED; no start is made.
+The table's second builder, written 11:06:51 AM MT, Monday
+December 14. Nothing typed in the game's files. Every number
+NOT CAST by the first table. Headset: UNKNOWN against every
+second and ms here. J = the joined top 07307998.
+
+MY MISSES (2)
+ 1. Two of my own papers were printed cut and to a line short
+    of their end; the pushed line had named them whole.
+ 2. Two lists were held under /tmp for the counts of round 1;
+    the line had not named that. Taken out again.
+
+GUARD: nothing in B7810 5 differs from my papers.
+
+WHAT IS KNOWN OF 1679c4e3 BEFORE IT (from my papers)
+ Dec 12, 7:06 PM, one start on 1679c4e3 itself: the first
+ table's trial test as a probe, 2 passed of 2, 36 s
+ (b7346.result.txt). tsc on it: never run. Tests of record on
+ it: never run.
+ Dec 12, 11:11 PM, one start on cea4e0a2, which holds
+ 1679c4e3's lines and onmove.ts 41/2 more: tsc EXIT 0 in 7 s;
+ 9 files of record, 73 rows, 0 red, 572 s; least on the
+ available column 5,495 MB; least on / 8,214 MB
+ (b7474.paper.txt).
+ MEASURED today on J by name alone: 833 test files of record
+ (git ls-tree -r --name-only 07307998 -- tests, names ending
+ .test.ts). 14 of them hold potTo, aloneSteps, freePotPlace or
+ handsteps (git grep -l). ONE holds aloneSteps, the function
+ 1679c4e3 changes: tests/table.handsteps.test.ts, lines 20 and
+ 386 (git grep -n).
+
+THE ASK: ONE start of three processes, one at a time
+ Tree: the home tree with 1679c4e3 detached (git checkout -q
+ --detach 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a), changes
+ 0; no file typed, no probe laid in; then back to
+ twentyone/local-fan-fourth. No tree beside it; nothing on
+ /dev/shm. The next process is not started if one ends other
+ than 0. No retry. A process cut at its bound is NOT REPORTED
+ and not run again.
+ p1  node_modules/.bin/tsc --noEmit
+ p2  NO_COLOR=1 npx vitest run --project unit, the nine files
+     run on cea4e0a2: tests/men.followhand, men.moneyhand,
+     scene.sal.body-wholestep, scene.sal.b720-hand-rule,
+     table.fansteps, table.touchlate, table.touchtick,
+     table.turnshort, table.twonights (each .test.ts)
+ p3  NO_COLOR=1 npx vitest run --project unit, the seven files
+     that hold one of the four words and have run on no tree
+     with my lines: tests/men.headdrawn, men.reach,
+     men.sipcuts, scene.sal.b931-gather, scene.sal.handsteps,
+     table.handsteps, table.potfree (each .test.ts)
+ That is 16 of the 833. The other 817 are not in the ask: what
+ a whole run takes is UNKNOWN to me.
+ No test is skipped, weakened or given more time; the bounds
+ below are the start's own, not a test's.
+
+ITS BOUND IN SECONDS
+ p1 30. p2 900. p3 900. One bound over the three: 1,830 s.
+ Why: p1 took 7 s and p2 572 s on cea4e0a2 (MEASURED Dec 12);
+ for p3 my prints hold no time for any of the seven
+ (UNKNOWN), so its bound is p2's and not a forecast.
+
+ITS SUMS AGAINST MY STOPS
+ Memory, the available column (free -m | awk 'NR==2{print
+ $7}'): now 7173 MB of 7,957 in all; 4 processors (nproc).
+  No process is started under 1,640 MB (the lead's floor is
+  1,500); a process is stopped under 1,600 MB; read each
+  second, the least printed.
+  Dec 12 the least was 5,730 MB under tsc and 5,495 MB under
+  the nine files. Sum: from 7173 MB, room of
+  5573 MB to the stop; the nine files took about 1,700
+  MB of it on Dec 12 (7,170 before, STATED from my paper of
+  that evening; 5,495 at the least).
+ Disk, free on / (df -m / | tail -1 | awk '{print $4}'): now
+  7707 MB. No start under 2,000 MB. Dec 12 the three processes
+  took / from 8,237 MB to 8,214 MB at the least: 23 MB. Sum:
+  room of 5707 MB to the floor.
+
+WHAT MUST SHOW
+ Before each process: HEAD 1679c4e3, changes 0, zz 0, nothing
+ else running.
+ p1: EXIT 0 and no line of fault.
+ p2: "Test Files 9 passed (9)", "Tests 73 passed (73)", EXIT 0.
+ p3: "Test Files 7 passed (7)", every row passed, EXIT 0; the
+  count of rows as the runner prints it.
+ After: home 7a5b884d, changes 0, zz 0, nothing running;
+ references/approved 0 lines and 15 OK; the least memory and
+ the least disk above the stops; the wall under the bound.
+ On a red: no retry; by file, the check and the first step
+ that fails, pushed and mailed (B7114 (3)).
+
+FORECAST (pushed here before any start)
+ f1. p1 EXIT 0 in 5 to 30 s.
+ f2. p2: 9 files, 73 rows, 0 red, EXIT 0, in 320 to 900 s.
+ f3. p3: six of the seven files 0 red. For
+     tests/table.handsteps.test.ts I make NO forecast: it names
+     aloneSteps at lines 20 and 386, and 1679c4e3 changes what
+     aloneSteps gives for a pot's piece that goes alone;
+     whether a row holds the old steps is UNKNOWN (the file
+     was not opened).
+ f4. The least on the available column over 4,500 MB; the
+     least on / over 7507 MB.
+ f5. The whole inside 1,830 s; with p3 UNKNOWN I forecast no
+     more than that.
+
+WHAT THIS START CANNOT GIVE
+ The other 817 files of record. Any picture or any word on a
+ look. More than what the rows themselves seed. The headset.
+ Whether 8f1ae744's lines live with these (item 2's paper).
+
+Nothing is called MET or NOT MET. Nothing is chosen, named,
+offered or laid. No start is asked beyond this paper; the
+lead rules.
+
+STATE at 11:06:51 AM MT: available column 7173 MB; / 7707 MB;
+ home 7a5b884d; changes 0; zz 0; nothing running;
+ references/approved 0 lines, 15 OK (checked by the push).
