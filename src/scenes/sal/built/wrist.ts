@@ -1,15 +1,15 @@
 // ANATOMICAL WRIST GUARD AND HAND-TO-HAND CLEARANCE FOR THE BUILT SAL (Call 252 / M162 pt 8(b)).
 //
-// In some body performances (most visibly `sal.action.deal.3` at steps 22-24, where `hand_R` reaches
-// +79.6 deg ulnar deviation), extreme radial/ulnar wrist bend folds the ulnar or radial edge of the
-// palm up to 5.4 cm proximal to the wrist pivot, swallowing the fist into the shirt cuff (-7 mm) and
-// jacket cuff (-21 mm).
+// In some body performances (most visibly, on the body of Dec 3 this guard was typed for,
+// `sal.action.deal.3` at steps 22-24, where `hand_R` reached +79.6 deg ulnar deviation), extreme
+// radial/ulnar wrist bend folds the ulnar or radial edge of the palm proximal to the wrist pivot
+// (then up to 5.4 cm), swallowing the fist into the shirt cuff (then -7 mm) and jacket cuff (then -21 mm).
 //
 // Two-stage pure-rotation guard (zero bone stretching, zero frame-to-frame history):
 //   1. Clamp `hand_R` and `hand_L` local rotation in intrinsic `YXZ` order (axial forearm twist Y
 //      preserved; flexion/extension X clamped to +/-45 deg; radial deviation toward thumb clamped
-//      to 15 deg; ulnar deviation toward pinky clamped to 35.5 deg, preserving the home pose's
-//      35.2 deg ulnar rest to 0.000 mm).
+//      to 15 deg; ulnar deviation toward pinky clamped to `ulnarMaxDeg`, 32.5 deg since Dec 4
+//      (d09423c04); the idle clips' stored rest, 26.1 deg right and 13.3 left, is under it).
 //   2. When a wrist was clamped AND the left and right hand bone chains come within collision range
 //      (`handClearanceM`), transfer the minimal fraction alpha in (0, 1] of the clamped excess
 //      rotation (`qExcess = qRaw * qClamped^-1`) onto the parent forearm bone so the two hands clear
