@@ -69,3 +69,11 @@ MY ROLL-UP IS SENT (after my clock read of 2:45:38 PM
  D). Written 2:46:54 PM MT. The read is made next, the
  two ranges as named above, to two view files on my
  disk, NOT pushed.
+
+THE READ MADE 2:46:58 PM and 2:47:03 PM MT (handsteps.
+ ts 280 to 345; cards.ts 160 to 215; of 07307998 by git
+ show). Written 2:47:41 PM MT.
+ No forecast fell: z1, z2, z3 STOOD, each with what was
+ not read said in the paper (goTicksBy, firstStepOf,
+ goAt, pileAt, groundAt, and cards.ts after line 215,
+ where pathAt goes on).

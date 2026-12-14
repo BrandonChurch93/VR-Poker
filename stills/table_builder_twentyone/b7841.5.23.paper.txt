@@ -1,0 +1,102 @@
+MY OWN DEFAULT, ENTRY 23: A SECOND READ BY FILE OF THE
+TABLE'S OWN LINES, those left not read in f9d5dee0:
+placeOnMove and landingTickOf (handsteps.ts), pathEnd
+and pathAt (cards.ts), on the joined top 07307998. The
+table's second builder. Written 2:47:41 PM MT, Monday
+December 14. A read, no start; nothing typed. Said to
+the lead in my roll-up before it was made; ranges and
+forecasts pushed first (b7841.5.23.reads.txt beside
+this: 55976693, 61306e07, 35b8c27a). The files are the
+first table's builder's; FOUND, NOT MENDED; nothing
+chosen, offered or laid; I send him nothing. No file
+of the men's, the hands' or the world's opened.
+MEASURED below means the line is there as quoted (git
+show 07307998:src/scenes/table/<file> | nl -ba);
+STATED means the file's own remark says it.
+
+1. WHAT WAS READ
+   src/scenes/table/handsteps.ts, lines 280 to 345.
+   src/scenes/table/cards.ts, lines 160 to 215.
+   NOT READ: goTicksBy, firstStepOf, goAt, goPower
+   (handsteps.ts); pileAt, groundAt, halfOf, and
+   cards.ts after line 215, where pathAt goes on (the
+   slide and the way's end).
+
+2. WHAT THE LINES SAY
+ a. placeOnMove, handsteps.ts 296 to 309, MEASURED:
+    before the touch (and any cut) the place is
+    move.from, part "stands" (299); from the touch to
+    the let go or the cut it is the hold's place with
+    how the thing sat in it, "rides" (300); after that
+    it "goes" from where it left to move.to in a count
+    of ticks from goTicksBy (305, 308); and once that
+    count is over, line 307: "if (n >= ticks) return {
+    p: [move.to[0], move.to[1], move.to[2]], part:
+    \"landed\" }". So from its landing tick on the
+    drawn place IS move.to, all three numbers, the
+    height with them.
+ b. move.to is what onmove.ts hands it: line 40,
+    moveOf(t, landingOf(list, t)), and landingOf (31)
+    is pathAt(list, t, pathEnd(t)).p while the thing
+    has a path (f9d5dee0, 2 c).
+ c. landingTickOf, handsteps.ts 312 to 317, MEASURED:
+    "leaves + goTicksBy(at, move.to, ...)", where
+    leaves is the let go or the cut. The drawn landing
+    tick is made from the hand's let go (or the cut)
+    and a count of ticks of the drawn way; the world's
+    way's own end (pathEnd) is not in it. A move with
+    a cut takes Math.ceil(STEPS.aloneLeastSeconds *
+    tickHz) ticks at the least (305, 316).
+ d. pathEnd, cards.ts 171, MEASURED: pathT0 + pathFly +
+    pathSlide of the thing's own data: the world's
+    way's end tick.
+ e. pathAt, cards.ts 179 to 215 (its first part),
+    MEASURED: line 202 "const pile = Math.min(pileAt(
+    list, t, to[0], to[1]), 1)"; line 203 "const topY
+    = restY(to[0], to[1]) + pile". STATED, lines 198
+    to 201: "What lies under its place now (the stacks
+    of a pile ...): it lands on their top ... The pile
+    is read from the world each tick." So the height a
+    way ends at is the top of what lies under its end
+    place in the world's list ON THE TICK IT IS ASKED,
+    not on the tick the way ends.
+    (The same remark gives, as STATED by the file, why:
+    before, "a stack rose 60 mm and more in a tick".)
+
+3. PUT TOGETHER, with f9d5dee0 (onmove.ts 31, 167 to
+   170)
+   On the top the drawn way of a stamped thing lands
+   by the hand's clock (c); from then until the
+   world's way is done the thing is drawn at move.to
+   (a), which is the end of the world's way with the
+   height of the pile's top as the world's list has it
+   on that drawing (b, e). Two things whose world ways
+   end on one pile, both landed in the drawn and both
+   still on their paths in the world, are handed the
+   same top: one drawn height, their end places flat a
+   pile's spread apart. As each thing before them is
+   laid by the world the top goes up and both drawn
+   heights go up with it.
+   The sums beside it (seed 2, NOT CAST by the first
+   table; my probe's tenth print gives a piece no
+   further row after 8 still counts): 4556138b, on the
+   top 16,203 pair-ticks with both drawn at their end
+   place flat, 16,202 of them at one height, a thing
+   of the two still on its path on 16,190; 5f4c66e3
+   and 8d309532, one pair drawn at 809.00, 827.00,
+   833.00, 839.00 together over 27 ticks.
+   This is a read and sums set side by side. That the
+   lines of e are what gives the two one height is
+   not proven by a line: pileAt was not read (whether
+   it leaves out a thing that is itself on a path to
+   the pile is the point, and is NOT READ).
+
+FORECASTS: none of x1, x2, z1, z2, z3 fell; c3 stood.
+
+WHAT THIS PAPER DOES NOT TELL
+ Whether any of it is a fault, or whose: the drawn's
+ own way is by rulings the file names, and the pile's
+ height read each tick is there by a measure the file
+ names. What my scratch OLD does at lines 30 to 31
+ instead is in my earlier papers on OLD, not here.
+ What it looks like. Any bar. Headset: UNKNOWN.
