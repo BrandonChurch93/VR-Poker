@@ -1,0 +1,14 @@
+THE MEN ONE AFTER ANOTHER, finer gaps: gap, spread: both on their way; in a piece that lies (pairs)
+  spread 18: gap 16: 8, 5; gap 17: 2, 4; gap 18: 0, 5; gap 19: 0, 5; gap 20: 0, 5
+  spread 27: gap 16: 4, 10; gap 17: 1, 7; gap 18: 0, 7; gap 19: 0, 7; gap 20: 0, 7
+  spread 36: gap 16: 4, 1; gap 17: 1, 0; gap 18: 0, 0; gap 19: 0, 0; gap 20: 0, 0
+THREE MEN ON ONE COUNT, finer gaps, spread 18 and 27: gap 17 spread 18: 8, 7; gap 18 spread 18: 7, 7; gap 19 spread 18: 7, 7; gap 17 spread 27: 10, 8; gap 18 spread 27: 8, 8; gap 19 spread 27: 6, 8
+THE SECOND ROAD: gap, spread, men | sum22 (both on their way; in a piece that lies) | sum18's road
+  gap  3 spread 18 on one count      | 79; 19 | 81; 19
+  gap  3 spread 54 on one count      | 68; 12 | 68; 12
+  gap 20 spread 27 on one count      |  6;  8 | 6; 8
+  gap 16 spread 18 one after another |  8;  5 | 8; 5
+  gap 20 spread 18 one after another |  0;  5 | 0; 5
+  gap 20 spread 36 one after another |  0;  0 | 0; 0
+  gap 18 spread 18 one after another |  0;  5 | 0; 5
+  gap 19 spread 18 one after another |  0;  5 | 0; 5

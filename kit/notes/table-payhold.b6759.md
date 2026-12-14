@@ -8744,3 +8744,13 @@ FORECAST for (xv), pushed before any sum (by sum, weak; the world's way in; the 
 - gap and spread together: on a grid of gaps to 30 counts and spreads to 54 mm, 0 is NOT reached while three men push on one count; the least left is 1 to 4. With the men pushing one after another (each man's push begun when the last man's has landed) 0 is reached at a gap of 12 to 20 counts with today's spread or one step wider.
 - at a spread of 36 mm the farthest of fifteen ends lies over 125 mm from the middle (the pot's disc, layout.ts l.54).
 Nothing named, offered or laid. No bar MET.
+
+## 45.284 (10:36:18 AM MT, Dec 14) (xv) SUMMED: kit/notes/b7798/PAGE4.md, sum22.py, sum22.out.txt, sum23.py, sum23.out.txt. By sum, weak. No start, no line typed
+- The form's places do not change with the gap (the same fifteen picks at 3, 6, 9, 12 counts): the gap's numbers of 10:29 AM stand as the true places' (41, 20, 20).
+- The spread alone at today's gap, three men on one count: 79 at 18 mm; 77 at 27; 70 at 36; 68 at 54. The ring's cap (money.ts l.111, 93.5 mm) is kept.
+- Gap and spread together, three men on one count: 0 NOT reached to 30 counts and 54 mm; the least left 6.
+- The men one after another: 0 from a gap of 18 counts at today's spread (+60 counts to a push of five); with a spread of 36 mm besides, 0 of both kinds.
+- A second road agrees at 7 of 8 points (the eighth is the 79 against 81 mailed before).
+- Forecasts: 6 STOOD, 3 FELL (54 mm by 8; the least left by 2; the farthest end, by file).
+READS NAMED NOW for (xvi), in the table's own file alone: handsteps.ts l.110 to l.235 on 8f1ae744 (the types HandMove, HandSteps, the giver's shape and how the table asks it). No file of the men is opened: the men's lines are named only as my paper 45.169 holds them.
+Nothing named, offered or laid. No bar MET.
