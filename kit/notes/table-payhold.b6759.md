@@ -8846,3 +8846,8 @@ NOT READ: the drawn model's own bounds (the box is the kind's); whether the appr
 THE FIRST PRINT took each stack at the level of its pile's count and said "middles held by the other pile's stack 1" for Donnie and Vince by a test of its own; laid by the rule, no stack is raised (the second print). Both kept.
 FORECASTS of 45.294: "7 a seat, 28; fewer for Sal if some do not meet": STOOD (27, Sal 6). The areas: all four FELL (Donnie over by 258, Vince by 262, You by 616, Sal by 180). The strip: all four FELL (Donnie by 16.3, Vince by 17.3, You by 11.0, Sal by 8.8 mm). "3402 is a count over the ticks of whole nights": FELL in its words: it is over every world of the file at its row's end.
 Nothing named, offered or laid. No bar MET.
+
+## 45.296 (10:45:39 AM MT, Dec 14) the mail of 10:45:10 AM as sent (kit/notes/b7798/mail.1045.txt, 3,196 characters by wc -m with the mark, the clock one more); the next paper: 45.295's two NOT READ
+READS NAMED NOW: layout.ts l.195 to l.215 and l.262 to l.310 (the seats' parts with their own words on how T was read; l.205 to l.213 and the rest were named in 45.294 and not yet made); under src/scenes/table by grep "banded-stack" (the lines found) and the line that names the model's file; that file's bounds by a read that writes nothing (its own numbers of least and most, or a kept record beside it), if it lies outside references/approved; nothing inside references/approved is opened.
+FORECAST, pushed before the reads: layout.ts's words give each stack spot as a pixel of T and say nothing of one pile lying on the other; the drawn stack's bounds are within 2 mm of the kind's 134 by 6 by 63 mm.
+Nothing named, offered or laid. No bar MET.

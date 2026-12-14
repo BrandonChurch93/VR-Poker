@@ -1,0 +1,32 @@
+DISK: 1,844 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7802 3 (xvii), the next papers. Done: the second road for the split pot; then a line NOT MET did not hold: a seat's two piles lying in one another.
+FOUND: the split pot's second road agrees in all 27 numbers. As first laid, 27 pairs of stacks at one height have their outlines met, one of each of a seat's two piles; Donnie's and Vince's by 28 to 39 mm.
+PAPER: agent/blender-table-trial-payhold0743 f6165b701dfe448f31ffc123b1fe03889a157c92, entries 45.292 to 45.295; kit/notes/b7798/sum25.py, sum26.py and their prints.
+GUARD: none.
+
+THE SPLIT POT, second road (sum18's way, sat): the same as sum24 in all 27 numbers. Forecast STOOD in all 18.
+
+A SEAT'S TWO PILES. By file on 8f1ae744 and by sum, weak. No start, no line typed. Forecast first (45.294).
+- BY FILE: layout.ts gives each seat two spots for stacks (l.210, l.211; l.271, l.272; l.290, l.291; l.304, l.305), 68 to 78 mm apart middle to middle; a stack's box is 134 by 63 mm (kinds.ts l.39); makeMoney (money.ts l.86 to l.96) lays each on what lies under its MIDDLE, and no middle lies over the other pile's stack. So the piles rise side by side at the same heights, outlines met.
+- BY SUM (15 stacks a seat, the scatter of money.ts l.52, seed 1987): pairs at one height whose outlines meet: Donnie 7, You 7, Vince 7, Sal 6; 27 in all.
+- one in the other by: Donnie 28.4 to 38.3 mm; Vince 29.4 to 39.3; You 12.8 to 31.0; Sal 3.5 to 14.8.
+- the area shared, square mm: Donnie 1,398 to 2,258; Vince 1,444 to 2,312; You 430 to 1,866; Sal 23 to 480.
+- a second road for "meet" (sat): the same 27. The area and the depth stand on one road each.
+- the test of record knows it: tests/table.slideback.test.ts l.121 prints such pairs "counted apart ... of a man's own two piles as the table lays them". No row is red by it.
+- NOT READ: the drawn model's own bounds; whether the approved top view shows one pile lying on the other.
+- it is where 45.280's and 45.291's "in a stack of his other pile" come from.
+- FORECASTS: "7 a seat, fewer for Sal if some do not meet": STOOD (27). The four areas: all FELL (over by 258, 262, 616, 180). The four depths: all FELL (by 16.3, 17.3, 11.0, 8.8 mm). "3402 is counted over the ticks of nights": FELL in its words (over every world of that file at its row's end).
+- SLIP: my paper 45.295 says "68 to 79 mm apart"; by sum 67.9 to 78.0.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:44 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat f6165b70, 10:44:47 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: f6165b70, kit/notes/NOTMET.table.md, 130 lines; nothing taken off; one Added, 45.295.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: the next line of NOT MET a paper can move, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:45:10 AM MT, Dec 14.
