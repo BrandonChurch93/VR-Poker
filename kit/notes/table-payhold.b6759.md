@@ -8570,3 +8570,10 @@ FORECASTS: (ix) in the true order bad9bef0 as typed gives: the fifteen 7 (unchan
  (xi) 1679c4e3 and cea4e0a2 are NOT on my machine. If they are: the lines that meet are in freePotPlace, l.225 to l.283 of the 352.
  (xii) by my paper the lid's diff names ONE case NOT MENDED (let go inside the lid); I take the second to be the body's last 38 mm at each end (NOT MET 45.257). Case 1: 3 to 6 lines in letgo.ts, the five kinds. Case 2: 2 to 4 lines in things.ts, the cigar box alone.
 Nothing named, offered or laid. No bar MET.
+
+## 45.267 (10:15:44 AM MT, Dec 14) (xi): 1679c4e3 and cea4e0a2 are NOT ON MY MACHINE (git cat-file, no lazy fetch: "Not a valid object name" for both). No fetch is granted to me: (xi) is NOT TO BE HAD by me as asked. The forecast of 45.266 stood
+The joiner's "8f1ae744 (123 in, 8 out)" AGREES with my tree: git diff --shortstat 07307998 8f1ae744 = 2 files, 123 in, 8 out (money.ts 44 in, 8 out; tests/table.potpairs.test.ts 79 in, a file of scratch, not of record).
+SLIP: a grep of "makeMoney(" over src/scenes/table/*.ts and of "const MEN" in the two test files was made before a pushed line named it (it printed setup.ts l.35 and layout.ts l.393, l.395).
+READS NAMED NOW: src/scenes/table/setup.ts l.25 to l.40; layout.ts l.381 to l.400 and by grep "kind: \"stack\"" (count for each seat); config/*.json by grep "startStacks|startRolls" (the lines found); src/scenes/table by grep "SEAT_NAMES =" (the line found, any file under src/scenes/table or src/core named by its import).
+SEEN for (ix): the tests send by pushToPot, man by man, 5 each on one count (tests/table.potfree.test.ts l.51; MEN = SEAT_NAMES without You, l.34). The sum's true order is then: for each man the five HIGHEST of his piles, then by id (money.ts l.156); the list holds them in the order made (setup.ts l.35: seat by seat).
+Nothing named, offered or laid. No bar MET.
