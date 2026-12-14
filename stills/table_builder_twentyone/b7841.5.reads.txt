@@ -82,3 +82,45 @@ with KEY left out)
     one count for all.
  x4 lines 1 and 2 of each raw hold the tree's hash and
     the probe's name, no number of a bar.
+
+ROUND 2 MADE 1:30:48 PM MT. Written 1:31:15 PM MT.
+FALLEN, written before anything further:
+ x1 FELL in part: past the cut 31 names carry 07307998,
+    not 33 (I had seen 17 before the cut, not 15), and 8
+    carry 13599457.
+ x2 FELL in part: b7441's seed-2 ticks file (2,996 lines,
+    1 PUSH line, 12 columns) holds no pot at 52,447 and
+    neither piece. The other six seed-2 ticks files on
+    07307998 (b7660, b7670, b7679, b7693, b7697, b7715:
+    each 14,314 lines, 12 PUSH lines, 17 columns) hold
+    the pot at 52,447 at line 9,220, with 242 rows naming
+    stack.Donnie.0 and 288 naming stack.Sal.9 in the
+    whole file. No seed-1987 file holds that pot: stood.
+ STOOD: x3, x4 (line 1 "HEAD 07307998cb2e... changes 1
+ zz 1", line 2 the COMMAND; no bar's number).
+ SEEN, NOT FORECAST: the commands of b7670 to b7715 hold
+ ZZ_WIDE=52440...; beside the ticks lie files named wide,
+ rise, land, cross, crossland.
+
+ROUND 3, NAMED BEFORE IT IS MADE (my own prints)
+ s8 sha256sum of the six seed-2 ticks files on 07307998
+    of 14,314 lines, and of OLD's (b7640...cea4e0a2.s2.
+    ticks.txt) and wc -l of OLD's
+ s9 line 2 of b7715.potcast.07307998.s2.raw.txt whole
+ s10 for b7715...07307998.s2.wide.txt: wc -l; lines 1 to
+    6 cut -c1-220; the count of tab columns of line 3;
+    grep -n -P 'stack\.Donnie\.0\t' cut to the line number
+    alone, first 3 and last 3, and the count; awk of the
+    least and most of column 1 where it is a number
+ s11 grep -n -E '52,?447' over the names in /home/user/
+    prints holding "paper" (KEY left out), cut to name
+    and line number, head -40
+ FORECAST
+ y1 the six ticks files are one and the same by sum; OLD's
+    differs from them.
+ y2 the command's ZZ_WIDE names a span of ticks about
+    52,440 to 52,520 or so.
+ y3 the wide file holds rows of stack.Donnie.0 on ticks
+    after 52,500.
+ y4 at least three of my papers name the pot at 52,447;
+    the summary I work from kept none of what they found.
