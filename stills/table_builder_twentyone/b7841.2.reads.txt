@@ -39,3 +39,34 @@ ROUND 1, named before it is made:
     stepped by the table (a height or a place of a pot's
     pieces); no line of it names a man's head, the men's
     sum, or the night's list.
+
+ROUND 1 MADE 1:06:04 and 1:06:12 PM MT, as named. Written
+ 1:06:51 PM MT.
+FALLEN, written before any further read:
+ d1 FELL in part: 16 lines in and 4 out STOOD (git diff
+    --stat 07307998 1679c4e3: 2 files changed, 16
+    insertions, 4 deletions); but most are in
+    handsteps.ts (16 in, 2 out), not in money.ts (2 in, 2
+    out).
+ d2 STOOD: see the forecast paper for what the lines do.
+ The floors of the last start, by its script: not started
+ and cut under 2,000 MB on the available column or under
+ 2,000 MB free on /, each read each second; cut at 1,200
+ s. It ran in my home tree, detached.
+
+ROUND 2, named before it is made, for B7841 (4)(i), BY
+GIT, names and counts alone, BEFORE the start (B7841 (2)
+lets nothing stand beside it):
+ for X in cea4e0a2 (OLD), 2496666c (C), 5a950737 (N):
+ a. git log -1 --format='%h %ad %s' --date=short X, cut at
+    110 columns.
+ b. git merge-base --is-ancestor X 07307998 and the other
+    way about: yes or no each.
+ c. git diff --stat 07307998 X -- src, its last line and
+    the names, 14 lines at most; and the count of names
+    under src/scenes/table.
+ FORECAST
+ f1 none of the three is an ancestor of 07307998; 07307998
+    is an ancestor of none or of all three.
+ f2 each differs from 07307998 in 1 to 6 files under
+    src/scenes/table and in none elsewhere under src.
