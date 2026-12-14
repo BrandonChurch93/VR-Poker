@@ -1,0 +1,4 @@
+Donnie 30 top_up stamps; 30 with a payment on the count; payments under top up 30 , under their own 0
+Sal 19 top_up stamps; 19 with a payment on the count; payments under top up 19 , under their own 0
+Vince 14 top_up stamps; 14 with a payment on the count; payments under top up 14 , under their own 0
+63 top_up stamps; of: [(20, 63)]
