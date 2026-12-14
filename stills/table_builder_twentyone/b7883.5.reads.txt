@@ -1,0 +1,21 @@
+B7883 5: WHY THE DRAWN GOES BEFORE THE THING'S PLACE ON
+THE JOINED TOP: ONE READ BY FILE OF THE TABLE'S OWN
+LINES THAT SET THE DRAWN PLACE FROM THE THING'S PLACE.
+The table's second builder. Written 2:29:24 PM MT, Monday
+December 14. No start. No file of the men's or the
+hands' is opened; nothing is typed; the files are the
+first table's builder's (B7575 3) and I send him
+nothing.
+BEFORE THE ONE READ, TO FIND ITS LINES, NAMED BEFORE
+THEY ARE MADE (names, counts and line numbers alone,
+no line's words):
+ (a) git diff --stat 07307998 cea4e0a2 -- src/scenes/
+     table (my scratch OLD against the top: file names
+     and counts of lines).
+ (b) git grep -n -E 'setMatrixAt|aheadOf|getMatrixAt'
+     07307998 -- src/scenes/table: file name and line
+     number alone (cut -d: -f2,3), at most 40.
+ FORECAST: v1 the diff names three files (handsteps.ts,
+ money.ts, onmove.ts). v2 setMatrixAt is in at most 3
+ files of the table. v3 "aheadOf" is a name in the
+ top's table files.
