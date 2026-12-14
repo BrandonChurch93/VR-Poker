@@ -29,3 +29,14 @@ A TOOL, /tmp/b7841ab.py (pushed beside this as b7841ab.
 BESIDE EVERY NUMBER: my probe's tenth print gives a
 piece no further row after 8 still counts; NOT CAST
 by the first table. Headset: UNKNOWN.
+
+THE TOOL RUN 2:51:24 PM MT, exit 0, 5 lines; written
+ 2:51:54 PM MT.
+FALLEN, written before anything further:
+ S2 FELL: the stretch ends on 15,787, 4 ticks before
+    15,791, not within 2.
+ S1, S3, S4 STOOD.
+THE PLAIN PAGE (058639a8) is touched next: one part
+ put in, "WHERE THE LONGEST STRETCH FALLS", and its
+ words part shortened by lines so that it stays a
+ page; no number of it changed.

@@ -1,0 +1,57 @@
+B7905 3 (ENTRY 27): WHERE IN THE NIGHT THE LONGEST
+STRETCH OF 122 TICKS FALLS. The table's second
+builder. Written 2:51:54 PM MT, Monday December 14. By
+sum on the top's tenth print; no start; no removal;
+nothing typed in any file of record. Seed 2, the
+joined top 07307998. The tool and the forecasts were
+pushed first (d9664562: b7905.reads.txt and b7841ab.
+py.txt). BESIDE EVERY NUMBER: my probe's tenth print
+gives a piece no further row after 8 still counts;
+cast by my probe's print; NOT CAST by the first table.
+Headset: UNKNOWN. Places are in mm as my probe prints
+them: across, height, along.
+
+MEASURED: python3 /tmp/b7841ab.py > /home/user/prints/
+ b7841ab.raw.txt, run once 2:51:24 PM MT, exit 0, 5
+ lines, sha256 862d513090d0be9b42d916cf3d325777bd1ec9
+ 938ad86a3238624c7911ebb1c6 (the raw is not pushed).
+
+ The longest stretch is 122 ticks; ONE pair has it; 6
+ pairs have 112 or more.
+ The pair: pot at 15,661 (the PUSH line of my print:
+ "PUSH seed 2 Sal's pot at 15661 [alone]"), stack.
+ Donnie.12 with stack.You.12, ticks 15,666 to 15,787.
+ On 105 of the 122 ticks both are drawn at their end
+ place flat.
+   tick 15,666  stack.Donnie.12 drawn -28.95, 744.94,
+                36.79; its thing 0.00, 743.00, 0.00
+                stack.You.12 drawn -21.70, 750.37,
+                65.24; its thing 10.72, 749.00, 29.28
+   tick 15,726  stack.Donnie.12 drawn -267.99, 779.00,
+                340.55; its thing 0.00, 743.00, 0.00
+                stack.You.12 drawn -273.20, 779.00,
+                344.27; its thing 10.72, 749.00, 29.28
+   tick 15,787  stack.Donnie.12 drawn -267.99, 845.00,
+                340.55; its thing -265.59, 845.00,
+                337.50
+                stack.You.12 drawn -273.20, 845.00,
+                344.27; its thing -273.04, 845.00,
+                344.09
+ So on tick 15,726, the middle of the stretch, the two
+ are drawn at ONE height (779.00) with their middles
+ 6.40 mm apart flat (5.21 across, 3.72 along), while
+ both things are still where they lay (the same
+ places as on 15,666).
+
+FORECASTS
+ FELL: S2 (the stretch ends on 15,787, not within 2
+ ticks of 15,791).
+ STOOD: S1, S3, S4.
+
+WHAT THIS PAPER DOES NOT TELL
+ What a camera at any seat shows on those ticks: no
+ still and no clip was made, and none is asked here.
+ The other 5 pairs with 112 or more. OLD's and N's
+ longest (68, a pair of the same pot, 7ba73ea6). More
+ than one seed. Any bar. FOUND, NOT MENDED; nothing
+ chosen, offered or laid.

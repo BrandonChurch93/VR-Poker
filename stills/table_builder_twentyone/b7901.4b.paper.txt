@@ -1,19 +1,20 @@
 ONE PAGE (B7901 4 b): WHAT THE JOINED TOP DRAWS OF A
 POT'S PIECES THAT MY SCRATCH TREE "OLD" DOES NOT. The
-table's second builder, 2:49:14 PM MT, Monday December
-14. For a reader who has not followed the entries.
+table's second builder. First written 2:49:14 PM MT;
+this print, with one part more, 2:52:13 PM MT, Monday
+December 14. For a reader who has not followed the
+entries.
 
 THE WORDS. A piece is a stack of chips a man pushes to
 the pot. The game moves each piece on a way of its own:
 "the thing's place". The table draws it elsewhere while
-it moves (it stands until the hand is at it, rides in
-the hand, then goes to its landing place): "the drawn
-place". A tick is one step of the game's clock; a pair-
-tick is one tick of one pair of pieces. Two pieces are
-"in one another" when their middles are under 63 mm
-apart flat and under 6 mm apart in height. TOP is the
-joined tree 07307998; OLD is my scratch tree cea4e0a2
-(three of the table's files changed; offered to none).
+it moves (it stands, rides in the hand, then goes to
+its landing place): "the drawn place". A tick is one
+step of the game's clock; a pair-tick is one tick of
+one pair. Two pieces are "in one another" when their
+middles are under 63 mm apart flat and under 6 mm apart
+in height. TOP is the joined tree 07307998; OLD is my
+scratch tree cea4e0a2 (offered to none).
 
 WHAT BOTH DO. A moved piece is drawn at its end place
 before the thing is there on 113 of 200 pieces on TOP
@@ -34,6 +35,14 @@ WHAT TOP DOES AND OLD DOES NOT (TOP | OLD)
 3. In all, drawn in one another 25,832 | 3,850 pair-
    ticks, a pair for up to 122 | 68 ticks at a
    stretch. By the thing's own place: 4,573 on both.
+
+WHERE THE LONGEST STRETCH FALLS (B7905 3):
+ TOP, seed 2, the pot at tick 15,661, stack.Donnie.12
+ with stack.You.12, ticks 15,666 to 15,787. On 15,726
+ both are drawn at height 779.00, 6.40 mm apart flat
+ (at -267.99, 340.55 and -273.20, 344.27 mm), while
+ both things still lie where they lay (0.00, 0.00 and
+ 10.72, 29.28). No still or clip is made or asked.
 
 THE LINES IT IS READ FROM, on TOP (git show 07307998:)
  onmove.ts 170: the drawn place is placeOnMove(...).
@@ -61,6 +70,7 @@ of 1 is not said. Whether any of it is seen from a
 seat; whether it is a fault. FOUND, NOT MENDED.
 EVERY NUMBER: MEASURED by my own tools on my probes'
 prints (e665e0cf, a93b3e8d, 4556138b, 7ba73ea6,
-83e4e662; reads f9d5dee0, 327d437a); seed 2, one night;
-my probe gives a piece no further row after 8 still
-counts; NOT CAST by the first table. Headset: UNKNOWN.
+83e4e662, b7905.3.paper.txt; reads f9d5dee0,
+327d437a); seed 2, one night; my probe gives a piece
+no further row after 8 still counts; NOT CAST by the
+first table. Headset: UNKNOWN.
