@@ -510,3 +510,16 @@ CASE 2a and 2b: NOT TYPED. Nothing named, offered or laid. No bar MET: this star
 (1) rg -n "roll" src/scenes/table/layout.ts (13 lines): l.207 "money.You" at [-0.29, 0.335] on the felt; l.212 { kind: "roll", at: [-0.172, 0.292], yaw: 0 }. The roll's rest in the run: (-172.0, 767.0, 292.0) mm, both sides. FORECAST "at rest at the player's roll spot": STOOD.
 (2) "git diff --numstat 07307998 8f1ae744 -- src/scenes/table/money.ts": 44 in, 8 out. B7902's "44 in, 8 out": STANDS, by my tree. The rg over a588.md to a590.md, sum74.out.txt and sum75.out.txt (of a234.md to a260.md only four files lie under /dev/shm/b7798): "210 mm at 45" and "29 at 45" are in NONE of them but as my own words that they are not yet set beside my papers (a588.md l.5). sum74.out.txt l.6: no pot of the 410 is over 45 ("over 45: 0"; greatest 40). So those two: NOT FOUND in the files read; neither is leaned on. READ NAMED for item 6's paper: rg -n "at 45|45 stacks|210" over kit/notes/table-payhold.b7873.md and the older note of Dec 13 on my paper branch (by git grep on scratch/payhold0743, kit/notes), the first 40 lines.
 NEXT: the one mail of the start; then item 6's ONE paper, parts (a) to (g), by file and by sum, nothing typed, no start.
+
+## 45.599 (3:09:30 PM MT, Dec 14) the start's mail went at 3:08:47 PM (3,988 characters, kit/notes/b7798/mail.0308.txt); item 6's ONE paper begun: its reads named here before any is made
+THE MAIL: case (a) and (b) of B7834 in one: the start come home, the push's red and its one mend, the two misses, the three figures (one stands, two not found yet).
+ITEM 6 (B7902 6, parts (a) to (g)), by file and by sum, nothing typed, no start. READS NAMED, none made yet; each capped as said:
+1. Names only: "git ls-tree --name-only scratch/payhold0743 kit/notes/" (first 60), to find the note that holds my entries of Dec 13.
+2. In that note and in kit/notes/table-payhold.b7873.md, by git grep on scratch/payhold0743: -n "^## 45\.(234|240|248|578|579|580)" for the entries' lines; then each of those six entries read whole where it lies, capped at 40 lines an entry and 400 characters a line.
+3. git grep -n -E "at 45|45 stacks|210 mm" scratch/payhold0743 -- kit/notes, the first 40 lines: for "210 mm at 45" and "29 at 45".
+4. Names only: rg -l "potPlace|freePotPlace|lowest free" /dev/shm -g '*.py' -g '*.txt' (first 30): my own sums of the pot's layings; then the head (40 lines) of any that reckons pairs, levels and mm.
+5. src/scenes/table/money.ts as it lies in 07307998 (git show, l.95 to l.300) and "git diff 07307998 8f1ae744 -- src/scenes/table/money.ts" whole (44 in, 8 out); "git show --stat" and the diff of 531ca571 and 43906084 (FORM B, A+B), capped at 150 lines each.
+6. tests/table.potfree.test.ts l.80 to l.100 and l.175 to l.195 (the words of l.91 and l.184), in my tree as it stands (6ce09820; the file is the joined top's).
+7. For (g): src/scenes/table/onmove.ts l.20 to l.45 and l.150 to l.170; src/scenes/table/handsteps.ts l.300 to l.320 and l.380 to l.395; src/scenes/table/cards.ts l.195 to l.205. All three are the table's own files.
+No men's file, no head's file, no file of src/hands or src/shop, nothing under references/approved.
+A sum, if one is wanted for (a), is forecast in a paper before it is run.

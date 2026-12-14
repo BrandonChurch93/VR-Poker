@@ -1,0 +1,26 @@
+TABLE, 3:08:47 PM MT. THE LID'S ONE START CAME HOME (B7902 8, B7908 3). Disk 1,700 MB. Memory 7,355 MB.
+B7908: TAKEN. No guard's difference.
+
+1. BEFORE IT. No line wanted but l.49's. ONE patch: 32 in, 9 out, four files (lid 29 in, 8 out; CASE 1 3 in, 1 out). Against 07307998's blobs in the one scratch index (2,528,807 bytes): exit 0, whole. The index removed (listings in 45.595). Forecast pushed first (3d30464b).
+2. THE TREE: 6ce098204fafbc9de8107392906c838fab98e624 = 07307998 + that patch + tests/table.lidcase1.test.ts (56 lines). Branch agent/blender-table-trial-lid0730. git apply --check on the tree: exit 0.
+3. TYPECHECK: exit 0, 7.237 s, no line printed. Least memory 5,934 MB. Disk 1,701 MB throughout.
+4. TEST RUN: exit 0, 44.062 s. Least memory 6,866 MB. Disk 1,701 before, least 1,689, 1,701 after. Tail: "Test Files 2 passed (2) / Tests 18 passed (18) / Duration 42.36s". handsteps 16 tests, 39,091 ms; the new file 2 tests, 274 ms.
+5. THE NEW FILE'S PRINT (MEASURED):
+"side -1: let go at (717.0, 862.8, 600.5) mm; first place of its way (717.0, 865.1, 599.4) mm; counts with its middle inside the lid 3; at rest after 37 counts at (-172.0, 767.0, 292.0) mm; rule: no fall is let: let go with no speed, its middle would leave the table"
+side 1: from z 613.2 mm, first place z 614.2 mm, inside the lid 3, at rest after 38 counts, the same place and rule.
+The way starts where the roll is (2.3 mm up, 1.1 mm along). Rest is the player's roll spot (layout.ts l.212). NOT shown: the roll clear of the lid. Its middle is inside the lid's solid 3 counts each side; the test counts the middle alone.
+6. FORECASTS: all STOOD (both green; seconds; memory; disk; the rule; the rest and its place) but one. FELL: "inside the lid 0 to 2 counts": 3.
+7. VITEST'S CACHE wrote ONE file: node_modules/.vite/vitest/da39a3ee.../results.json, 23,682 bytes. .vite 24 KB, .vite-temp 4 KB, before and after. Tree: 0 lines after.
+8. Built nothing, removed nothing. After the script's end the tool printed "asi_exec: stopped background processes this command left running"; both runs had ended by their own exits.
+
+RED, NOT FORECAST, before the start: the push of 6ce09820 failed four times: "fatal: could not fetch 3c9cd413... from promisor remote" from my own side's pack-objects (--thin --shallow); with --no-thin, f15e986f. No fetch was made. 3c9cd413 is a landing.ts of another commit, not held here; the 11 objects to send were all held. ONE try named first (a8fdc332): GIT_SHALLOW_FILE set to a path that does not exist: exit 0, the branch is at 6ce09820. A later push may end the same.
+MISSES: (i) git apply in lidwork/b had --unidiff-zero, not named first. (ii) push tries 2 to 4 and their flags (GIT_TRACE=1, timeout 60, --no-thin) not named first.
+THE THREE FIGURES: "44 in, 8 out" STANDS (numstat 07307998..8f1ae744, money.ts). "210 mm at 45" and "29 at 45": NOT FOUND in the files read so far; not leaned on; a wider read is named for item 6's paper.
+
+PAPERS, kit/notes/table-payhold.b7873.md: 45.594 c7874b65; .595 3d30464b; .596 a8fdc332; .597 d2b6075f; .598 aa892087. Prints: kit/notes/b7798/lid.tsc.out.txt, lid.vitest.out.txt.
+
+STATE: 1. agent/blender-table 9b6eac12, not moved. 2. Eighteen scratch trees; none named, offered, laid or moved. 3. approved 0 lines, 15 OK; tree clean; pgrep 0. 4. Last beat aa892087, 3:07:51 PM, by hand. 5. Starts since 11:47 AM: the granted still and this ONE; no test of record changed; no fetch; no build; no mail to a builder; removals: the granted file, the scratch index, the paper.sh miss said before.
+HEADS: no head's file opened; no head in the two sheets; the still holds the three men from above. Headset: UNKNOWN.
+NOT MET: a55a2276, kit/notes/NOTMET.table.md, 209 lines, nothing taken off; none added.
+NOT RULED: D or O; the gap; the top up's form. The hold and the wrist's 72.7 mm: FOUND, NOT MENDED. onmove.ts 161, 162 and handsteps.ts 389 to 392: NOT TYPED. CASE 2a, 2b: NOT TYPED. No bar MET.
+NEXT: item 6's ONE paper, (a) to (g).
