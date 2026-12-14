@@ -207,3 +207,35 @@ FALLEN, written before any further read or run:
     6 or 12 on 6 pieces (I wrote 7 to 30) and UNDER on 6 (I
     wrote 0). 0 on most STOOD (188 of 200).
  r1, r3, r5, r6 STOOD.
+
+SEVENTH OF MY ORDER, named 12:36:04 PM MT: RULE R WITH ITS STEP
+SPREAD OVER THE WAY'S LAST TICKS
+ THE TOOL: /tmp/b7824s.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7824s.py.txt before it is run. It
+ reads my two prints and writes nothing but its own print.
+ Rule R laid on N in memory; the difference D it makes on a
+ piece's end tick is spread over the way's last n ticks
+ before it in even shares (tick end-k gets D*(n+1-k)/(n+1),
+ k = 1..n), for n = 0 (R alone), 3, 5, 8. For each n: the
+ pairs from under and from over as it then is (rim 0.005),
+ the steps over 6 mm on ways with the end tick, the largest
+ step, the largest step on the 11 pieces from the spread to
+ the end tick. Then the names left UNKNOWN by 0d20846b.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824s.py > b7824s.raw.txt
+ FORECAST
+ s1 n 0: 11 pieces; 57 and 190; 570 steps over 6 mm; the
+    largest step 25.19 mm; on the 11 17.81 mm.
+ s2 steps over 6 mm: n 3 563 to 566; n 5 and n 8 563 to
+    565; not under 563 at any n.
+ s3 the largest step on the 11 from the spread to the end
+    tick: stack.Vince.5 of 22,653 at each n; 8.81 mm at n
+    3, 7.81 mm at n 5, 7.14 mm at n 8 (its own 5.81 mm and
+    a share of 12).
+ s4 the pairs from under and from over stay within 6 of 57
+    and of 190 at each n.
+ s5 the largest step of all stays 25.19 mm at each n.
+ s6 the names: 3 lines; at least 2 of them among
+    stack.Sal.13 and stack.Sal.9 of 52,447 and stack.Vince.4
+    of 62,095.
+ s7 EXIT 0 inside 60 s.
