@@ -1,0 +1,102 @@
+B7824 (3)(iv) / B7830 (4), THE SEVENTH OF MY ORDER: RULE R
+WITH ITS STEP SPREAD OVER THE WAY'S LAST TICKS
+On paper, by sum on my own kept prints, seed 2 alone. No
+start for it; nothing typed in the game's files. The
+table's second builder, written 12:37:13 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET. The one
+start of B7830 2 ran beside this sum (1 s by python3).
+
+MY MISSES (2)
+ 1. Forecasts s2, s3, s4 and s6 FELL, each in part or whole
+    (below); written and pushed (a4c03d48) before this
+    paper.
+ 2. CORRECTION of 0d20846b part 3: its lines c and d count
+    three pieces with names UNKNOWN. There are two: the
+    piece of line d is one of the two of line c.
+
+GUARD: nothing in B7830 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824s.py > b7824s.raw.txt, EXIT 0, 1 s, 7 lines;
+ rule and forecast pushed first (336209d0). N = 5a950737
+ (B7599's print). Rule R of B7810 6 laid on N in memory;
+ the difference D it makes on a piece's end tick spread
+ over the way's last n ticks before it in even shares
+ (tick end-k gets D*(n+1-k)/(n+1), k = 1..n). The rim
+ 0.005 mm. Neither is typed anywhere.
+
+1. THE TABLE (11 pieces spread at each n)
+ n   from   from   steps over   largest   largest on the 11
+     under  over   6 mm, ways   step of   from the spread
+                   with end     all       to the end tick
+ N   51     195    563          25.19     5.81 (0d20846b)
+ 0   57     190    570          25.19     17.81
+ 3   59     196    564          25.19     9.45
+ 5   59     197    564          25.19     10.45
+ 8   58     198    566          25.19     11.12
+ The line N is N as printed (0be61a70; 0d20846b); n 0 is
+ rule R alone. The largest step of all is on stack.You.7 of
+ the pot at 33,632 on every line. The largest on the 11 is
+ on stack.Vince.5 of 22,653 on every line: at n 0 on its
+ end tick 22,705; at n 3, 5 and 8 on tick 22,702.
+
+2. WHAT IT SAYS, by sum
+ a. Spreading takes R's one step apart: 17.81 mm at the end
+    tick becomes 9.45, 10.45, 11.12 mm at most on those 11
+    pieces. What is left is the way's own step of
+    stack.Vince.5 on tick 22,702 (776.87 to 789.32 as
+    printed, 12.45 mm), less a share; the longer the
+    spread, the smaller the share, so the largest grows
+    with n. The step onto the end tick alone under the
+    spread: not printed by this tool; UNKNOWN.
+ b. Steps over 6 mm: 570 under R alone; 564, 564, 566 with
+    the spread; N as printed has 563. So at n 3 and n 5 one
+    step over 6 mm more than as printed; which: UNKNOWN.
+ c. The spread is not free in pairs. From over: 190 under R
+    alone, then 196, 197, 198. From under: 57, then 59, 59,
+    58. A piece moved in height on its last ticks comes
+    into the height of pieces at their end on those ticks.
+ d. So none of n 0, 3, 5, 8 gives fewer pairs than N as
+    printed (51 and 195) and fewer steps over 6 mm than N
+    as printed (563) at once.
+
+3. THE TWO NAMES LEFT UNKNOWN BY 0d20846b
+ Pieces off their last height on the end tick on N that R
+ does not change on it:
+  stack.Sal.9 of 52,447: end tick 52,484; the tick before
+   844.74; end tick 845.00; last height 839.00 (6 over);
+   last tick printed 52,512.
+  stack.Vince.4 of 62,095: end tick 62,144; the tick before
+   826.63; end tick 827.00; last height 833.00 (6 under;
+   it comes in 6.37 mm under); last tick printed 62,166.
+ Both are among the 4 pieces of b66f7bfc whose steps R
+ leaves. stack.Sal.9 of 52,447 is also one of the pair the
+ world lays into one another (18393b95).
+
+THE LEAST CHANGE, by sum: none new. R with a spread of 3
+ ticks: 11 pieces, largest step on them 9.45 mm, 564 steps
+ over 6 mm, pairs 59 and 196. Not chosen; a sum.
+
+THE FORECAST, LINE BY LINE (336209d0)
+ s1 n 0: 11; 57 and 190; 570; 25.19; 17.81: STOOD.
+ s2 n 3 563 to 566: STOOD (564); n 5 563 to 565: STOOD
+    (564); n 8 563 to 565: FELL (566); not under 563:
+    STOOD.
+ s3 stack.Vince.5 of 22,653 at each n: STOOD; 8.81, 7.81,
+    7.14 mm: FELL (9.45, 10.45, 11.12 on tick 22,702).
+ s4 within 6 of 57: STOOD (59, 59, 58); within 6 of 190:
+    STOOD at n 3 (196), FELL at n 5 (197) and n 8 (198).
+ s5 largest step of all 25.19 mm: STOOD.
+ s6 3 lines: FELL (2); at least 2 among my three names:
+    STOOD.
+ s7 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:37:13 PM MT: available column 6651 MB; / 7640 MB
+ (the start of B7830 2 running since 12:23:26 PM MT; the
+ tree detached on 1679c4e3, changes 0, zz 0).
