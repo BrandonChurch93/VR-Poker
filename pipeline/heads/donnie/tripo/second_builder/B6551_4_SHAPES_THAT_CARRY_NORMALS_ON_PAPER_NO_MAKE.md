@@ -20196,3 +20196,30 @@ only the line's form (the sandbox's word at 8 s) and polls of
 the log. Which of those or the machine did it is NOT KNOWN.
 F183 stood. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7820 3 (iii), the next FOUND, NOT MENDED: other wordings of the repaint inside part one, written 11:55 AM MT Dec 14: item 371
+Item 371 (B7820 3 (iii), the next FOUND, NOT MENDED): THE CAP
+ALONE'S 4 OF 4 INSIDE PART ONE STANDS ONE WAY TOO; MY BRACKET
+OF 11:34 AM SAID MIXED ONLY AND WAS WRONG IN THAT WORD; FIVE
+BRACKETS IN FOUR FILES. No start, no run, no sum. Rule and
+forecast B7820_4_0 at 1bb5013a5; paper B7820_4_1_THE_CAP_ALONE
+S_FOUR_OF_FOUR_STANDS_ONE_WAY_TOO_MY_BRACKET_OF_11_34_SAID_MIX
+ED_ONLY_AND_WAS_WRONG_FOUR_LINES_BRACKETED.md at 890974215.
+MISSES, first: a wrong word in a mend of mine: at 11:34 AM I
+bracketed B7796_1's 4 of 4 for the cap alone as by two ways
+mixed only; B7796_4_1 summed the same pair one way: 4 of 4
+with dark px out, least room 0.0075, and 3 of 4 on every px;
+B7796_1's figures were mixed, its count stands by the working
+measure. My mail of 11:35 AM and item 365 carry mixed only for
+six places: right for five (the repaint's two laughs, one way
+1 of 4), wrong for the sixth; the mail stands as sent; item
+365 and B7816_3_3_1's lines are FOUND, NOT MENDED. A read
+before its paper.
+FOUND: 200 lines matched and read. Bracketed in place: B7796_1
+under my 11:34 bracket and under F90 STOOD; item 353 in both
+copies; STATE's note for B7796_1. Listed, not mended: a
+ruling's words (STATE 9044 to 9045), two sent mails (10:21 AM,
+11:35 AM), a forecast's text. Held: the cap alone holds part
+one alone, 4 of 4 with dark px out, by sum, WEAK; part two
+unmoved. F184 stood. Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

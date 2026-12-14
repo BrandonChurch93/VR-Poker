@@ -9408,3 +9408,7 @@ Paper B7820_3 at 16ed115e0 (forecasts 269f4f9b9, tool 21d220e53, sum b7820_rule.
 ## B7820 3 (iii), the next FOUND, NOT MENDED answered (a wrong charge of mine against B7816_2 bracketed; the still slow from its first seconds), 11:52 AM MT Dec 14 (B7820; item 370)
 
 Paper B7820_2_2_1 at 6bdcea8cf (rule and forecast a5a8d62d5). B7820_2_1's miss 2, item 368 and the mail of 11:48 AM wrongly called B7816_2's line too wide; bracketed in place (the mail stands as sent). The second browser process climbed to 1,127 MB in 10 s in the kept start and to 1,123 MB in 35 s in the spent one; the first process alike in both: the still was slow by 21 s, before the paper, commit and tool beside it (60 s and after). F183 stood. Next forecast F184; next item 371.
+
+## B7820 3 (iii), the next FOUND, NOT MENDED answered (the cap alone's 4 of 4 stands one way too; a wrong word in my 11:34 AM bracket; five brackets in four files), 11:55 AM MT Dec 14 (B7820; item 371)
+
+Paper B7820_4_1 at 890974215 (rule and forecast 1bb5013a5). My 11:34 AM bracket called B7796_1's cap alone 4 of 4 mixed only: wrong in that word; B7796_4_1 has it one way, 4 of 4 dark px out (least room 0.0075), 3 of 4 every px. Bracketed: B7796_1 twice, item 353 twice, STATE's note for B7796_1. Not mended: a ruling's words, two sent mails, item 365 and B7816_3_3_1's lines 24 to 29 (FOUND, NOT MENDED, next). F184 stood. Next forecast F185; next item 372.
