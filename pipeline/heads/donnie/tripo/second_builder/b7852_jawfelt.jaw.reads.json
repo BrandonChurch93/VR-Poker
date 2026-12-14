@@ -1,0 +1,255 @@
+{
+ "box": "jaw",
+ "what": "B7852 7, own list: the felt gate on a box at rest, film, with the gap by thirds: the felt's share by the kept still at 0; the gate by its own line; L bracketed; no start, nothing painted",
+ "the exposure, config/look.json by key": 1.0,
+ "box px: in the box; read (unburnt in A, drawn, F0); of those dark and left out; burnt in F10": [
+  344,
+  344,
+  0,
+  50
+ ],
+ "the felt's SHARE of the box's light before tone (A less F0, over A): r, g, b, lightness": [
+  0.115,
+  0.1146,
+  0.1149,
+  0.1148
+ ],
+ "side check, px unburnt at 1.40: (F10 less F0) over 10 times (A less F0), r, g, b": [
+  0.6957,
+  0.7124,
+  0.7087
+ ],
+ "lightness of the px with the felt at 0, over the exposure (the most L can be): least, 0.1, median, 0.9, most": [
+  0.1973,
+  0.2302,
+  0.2801,
+  0.3432,
+  0.3799
+ ],
+ "share of the px where that is under 0.24; under 0.015": [
+  0.189,
+  0.0
+ ],
+ "the paint laid's factor on the lightness of the F0 px (m): median; r, g, b mean of f": [
+  0.9428,
+  [
+   0.8567,
+   0.9984,
+   1.0093
+  ]
+ ],
+ "AS DRAWN over the paint laid, before tone r, g, b ": [
+  1.0321,
+  1.03,
+  1.0299
+ ],
+ "AS DRAWN over the paint laid, in LEVELS, lightness ; r, g, b": [
+  1.0123,
+  [
+   1.0087,
+   1.0134,
+   1.0179
+  ]
+ ],
+ "the gate summed at lam = L over the F0 px's lightness": {
+  "lam 0.00": {
+   "L at the box's median": 0.0,
+   "the gate drawn over the gate as it stands, median": 1.0,
+   "gate model over paint laid: before tone lightness; in LEVELS lightness": [
+    1.0,
+    1.0
+   ],
+   "share of the gap it closes: before tone; in LEVELS": [
+    0.0,
+    0.0
+   ]
+  },
+  "lam 0.05": {
+   "L at the box's median": 0.014,
+   "the gate drawn over the gate as it stands, median": 1.0,
+   "gate model over paint laid: before tone lightness; in LEVELS lightness": [
+    1.0,
+    1.0
+   ],
+   "share of the gap it closes: before tone; in LEVELS": [
+    0.0,
+    0.0
+   ]
+  },
+  "lam 0.10": {
+   "L at the box's median": 0.028,
+   "the gate drawn over the gate as it stands, median": 1.0023,
+   "gate model over paint laid: before tone lightness; in LEVELS lightness": [
+    1.0002,
+    1.0001
+   ],
+   "share of the gap it closes: before tone; in LEVELS": [
+    0.0066,
+    0.0073
+   ]
+  },
+  "lam 0.15": {
+   "L at the box's median": 0.042,
+   "the gate drawn over the gate as it stands, median": 1.0071,
+   "gate model over paint laid: before tone lightness; in LEVELS lightness": [
+    1.0006,
+    1.0003
+   ],
+   "share of the gap it closes: before tone; in LEVELS": [
+    0.0211,
+    0.0235
+   ]
+  },
+  "lam 0.20": {
+   "L at the box's median": 0.056,
+   "the gate drawn over the gate as it stands, median": 1.0142,
+   "gate model over paint laid: before tone lightness; in LEVELS lightness": [
+    1.0013,
+    1.0006
+   ],
+   "share of the gap it closes: before tone; in LEVELS": [
+    0.0427,
+    0.0475
+   ]
+  },
+  "lam 0.30": {
+   "L at the box's median": 0.084,
+   "the gate drawn over the gate as it stands, median": 1.0361,
+   "gate model over paint laid: before tone lightness; in LEVELS lightness": [
+    1.0034,
+    1.0015
+   ],
+   "share of the gap it closes: before tone; in LEVELS": [
+    0.1095,
+    0.1216
+   ]
+  },
+  "lam 0.50": {
+   "L at the box's median": 0.1401,
+   "the gate drawn over the gate as it stands, median": 1.1349,
+   "gate model over paint laid: before tone lightness; in LEVELS lightness": [
+    1.0124,
+    1.0054
+   ],
+   "share of the gap it closes: before tone; in LEVELS": [
+    0.403,
+    0.442
+   ]
+  },
+  "lam 0.75": {
+   "L at the box's median": 0.2101,
+   "the gate drawn over the gate as it stands, median": 1.3666,
+   "gate model over paint laid: before tone lightness; in LEVELS lightness": [
+    4.8985,
+    1.0484
+   ],
+   "share of the gap it closes: before tone; in LEVELS": [
+    126.896,
+    3.9391
+   ]
+  },
+  "lam 1.00": {
+   "L at the box's median": 0.2801,
+   "the gate drawn over the gate as it stands, median": 1.0,
+   "gate model over paint laid: before tone lightness; in LEVELS lightness": [
+    18.0768,
+    1.0498
+   ],
+   "share of the gap it closes: before tone; in LEVELS": [
+    555.8532,
+    4.0579
+   ]
+  }
+ },
+ "the least lam at which the gate ALONE closes the whole gap in LEVELS: lam; L at the median; the gate's ratio at the median; then r, g, b before tone over paint laid": [
+  0.625,
+  0.1751,
+  1.299,
+  [
+   1.0291,
+   1.0287,
+   1.0293
+  ]
+ ],
+ "at the top of the bracket (lam 1): px whose gate would be SHUT as it stands (L at or over 0.24), and of those the share that still show felt light (over 2 in 100 of their own)": [
+  279,
+  0.8674
+ ],
+ "BY THIRDS of the px' lightness with the felt at 0": {
+  "darkest third": {
+   "px": 115,
+   "lightness with the felt at 0, median": 0.2387,
+   "the felt's share": 0.2071,
+   "the paint laid r, g, b": [
+    0.8619,
+    0.9994,
+    1.0081
+   ],
+   "drawn over paint laid before tone r, g, b": [
+    1.0168,
+    1.0117,
+    1.0126
+   ],
+   "in LEVELS r, g, b": [
+    1.0055,
+    1.0059,
+    1.0083
+   ],
+   "the gate model at lam 1, before tone r, g, b": [
+    55.1688,
+    56.1279,
+    56.2378
+   ]
+  },
+  "middle third": {
+   "px": 114,
+   "lightness with the felt at 0, median": 0.2801,
+   "the felt's share": 0.1165,
+   "the paint laid r, g, b": [
+    0.854,
+    0.9968,
+    1.0095
+   ],
+   "drawn over paint laid before tone r, g, b": [
+    1.0261,
+    1.0271,
+    1.0253
+   ],
+   "in LEVELS r, g, b": [
+    1.0075,
+    1.0127,
+    1.0158
+   ],
+   "the gate model at lam 1, before tone r, g, b": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "lightest third": {
+   "px": 115,
+   "lightness with the felt at 0, median": 0.3314,
+   "the felt's share": 0.0336,
+   "the paint laid r, g, b": [
+    0.854,
+    0.999,
+    1.0103
+   ],
+   "drawn over paint laid before tone r, g, b": [
+    1.0508,
+    1.0483,
+    1.0488
+   ],
+   "in LEVELS r, g, b": [
+    1.013,
+    1.0209,
+    1.0285
+   ],
+   "the gate model at lam 1, before tone r, g, b": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  }
+ }
+}

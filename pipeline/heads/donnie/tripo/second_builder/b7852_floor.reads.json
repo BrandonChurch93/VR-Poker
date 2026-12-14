@@ -1,0 +1,851 @@
+{
+ "what": "B7852 7, own list: the felt gate with L = the px's lightness with the felt at 0 less a floor c, both boxes, film at rest; no start, nothing painted",
+ "the exposure, config/look.json by key": 1.0,
+ "cheek": {
+  "px read; dark left out": [
+   355,
+   0
+  ],
+  "drawn over paint laid: before tone r, g, b; in LEVELS lightness": [
+   [
+    0.9756,
+    0.9716,
+    0.9729
+   ],
+   0.9921
+  ],
+  "drawn over paint laid before tone, green, by thirds (darkest, middle, lightest)": [
+   1.0012,
+   0.9973,
+   0.9374
+  ],
+  "by c": {
+   "c 0.060": {
+    "L at the median": 0.0587,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     309,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.7411,
+     0.7524,
+     0.7556
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9173,
+      0.9167,
+      0.9167
+     ],
+     0.964
+    ],
+    "share of the gap in LEVELS the gate gives": 4.5815,
+    "model over paint laid before tone, green, by thirds": [
+     0.9492,
+     0.9258,
+     0.8913
+    ],
+    "model less drawn, green, by thirds": [
+     -0.052,
+     -0.0715,
+     -0.0461
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     34,
+     0.7353
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.080": {
+    "L at the median": 0.0387,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     316,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.6809,
+     0.6973,
+     0.6951
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9428,
+      0.9421,
+      0.9422
+     ],
+     0.9777
+    ],
+    "share of the gap in LEVELS the gate gives": 2.8291,
+    "model over paint laid before tone, green, by thirds": [
+     0.9829,
+     0.967,
+     0.9017
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0183,
+     -0.0303,
+     -0.0357
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     27,
+     0.6667
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.090": {
+    "L at the median": 0.0287,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     321,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.6639,
+     0.6775,
+     0.6756
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9525,
+      0.9519,
+      0.9519
+     ],
+     0.9828
+    ],
+    "share of the gap in LEVELS the gate gives": 2.1886,
+    "model over paint laid before tone, green, by thirds": [
+     0.9937,
+     0.9818,
+     0.9076
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0075,
+     -0.0155,
+     -0.0298
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     21,
+     0.5714
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.100": {
+    "L at the median": 0.0187,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     324,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.6536,
+     0.6678,
+     0.6588
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9604,
+      0.9599,
+      0.9599
+     ],
+     0.9866
+    ],
+    "share of the gap in LEVELS the gate gives": 1.7002,
+    "model over paint laid before tone, green, by thirds": [
+     0.9996,
+     0.9924,
+     0.9152
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0016,
+     -0.0049,
+     -0.0222
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     19,
+     0.5263
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.105": {
+    "L at the median": 0.0137,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     326,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.643,
+     0.6538,
+     0.6496
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9632,
+      0.9626,
+      0.9626
+     ],
+     0.9879
+    ],
+    "share of the gap in LEVELS the gate gives": 1.5414,
+    "model over paint laid before tone, green, by thirds": [
+     1.0,
+     0.9958,
+     0.919
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0012,
+     -0.0015,
+     -0.0184
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     16,
+     0.4375
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.110": {
+    "L at the median": 0.0087,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     327,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.6401,
+     0.6483,
+     0.6436
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9655,
+      0.965,
+      0.9649
+     ],
+     0.9889
+    ],
+    "share of the gap in LEVELS the gate gives": 1.4158,
+    "model over paint laid before tone, green, by thirds": [
+     1.0,
+     0.9976,
+     0.9232
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0012,
+     0.0003,
+     -0.0143
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     13,
+     0.3077
+    ],
+    "px whose light with the felt at 0 is under the floor": 10
+   },
+   "c 0.115": {
+    "L at the median": 0.0037,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     332,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.64,
+     0.6425,
+     0.6423
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9672,
+      0.9667,
+      0.9666
+     ],
+     0.9896
+    ],
+    "share of the gap in LEVELS the gate gives": 1.3197,
+    "model over paint laid before tone, green, by thirds": [
+     1.0,
+     0.9986,
+     0.9263
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0012,
+     0.0012,
+     -0.0111
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     11,
+     0.1818
+    ],
+    "px whose light with the felt at 0 is under the floor": 125
+   },
+   "c 0.120": {
+    "L at the median": 0.0,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     334,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.6368,
+     0.6385,
+     0.637
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9692,
+      0.9687,
+      0.9687
+     ],
+     0.9904
+    ],
+    "share of the gap in LEVELS the gate gives": 1.218,
+    "model over paint laid before tone, green, by thirds": [
+     1.0,
+     0.9992,
+     0.9304
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0012,
+     0.0019,
+     -0.007
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     9,
+     0.0
+    ],
+    "px whose light with the felt at 0 is under the floor": 191
+   },
+   "c 0.130": {
+    "L at the median": 0.0,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     336,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.6173,
+     0.6229,
+     0.6253
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9731,
+      0.9726,
+      0.9726
+     ],
+     0.9919
+    ],
+    "share of the gap in LEVELS the gate gives": 1.029,
+    "model over paint laid before tone, green, by thirds": [
+     1.0,
+     0.9999,
+     0.9387
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0012,
+     0.0026,
+     0.0013
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     7,
+     0.0
+    ],
+    "px whose light with the felt at 0 is under the floor": 222
+   },
+   "c 0.140": {
+    "L at the median": 0.0,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     341,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.6162,
+     0.6206,
+     0.6193
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9765,
+      0.9761,
+      0.9763
+     ],
+     0.9932
+    ],
+    "share of the gap in LEVELS the gate gives": 0.8674,
+    "model over paint laid before tone, green, by thirds": [
+     1.0,
+     1.0,
+     0.9465
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0012,
+     0.0027,
+     0.0091
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     5,
+     0.0
+    ],
+    "px whose light with the felt at 0 is under the floor": 228
+   },
+   "c 0.160": {
+    "L at the median": 0.0,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     348,
+     355
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.5988,
+     0.608,
+     0.6145
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      0.9831,
+      0.9828,
+      0.9832
+     ],
+     0.9954
+    ],
+    "share of the gap in LEVELS the gate gives": 0.5871,
+    "model over paint laid before tone, green, by thirds": [
+     1.0,
+     1.0,
+     0.9614
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0012,
+     0.0027,
+     0.024
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     4,
+     0.0
+    ],
+    "px whose light with the felt at 0 is under the floor": 241
+   }
+  }
+ },
+ "jaw": {
+  "px read; dark left out": [
+   344,
+   0
+  ],
+  "drawn over paint laid: before tone r, g, b; in LEVELS lightness": [
+   [
+    1.0321,
+    1.03,
+    1.0299
+   ],
+   1.0123
+  ],
+  "drawn over paint laid before tone, green, by thirds (darkest, middle, lightest)": [
+   1.0117,
+   1.0271,
+   1.0483
+  ],
+  "by c": {
+   "c 0.060": {
+    "L at the median": 0.2201,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     147,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     1.5029,
+     1.4898,
+     1.495
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.0366,
+      1.0367,
+      1.0367
+     ],
+     1.016
+    ],
+    "share of the gap in LEVELS the gate gives": 1.3069,
+    "model over paint laid before tone, green, by thirds": [
+     1.0606,
+     1.0541,
+     1.0003
+    ],
+    "model less drawn, green, by thirds": [
+     0.0489,
+     0.027,
+     -0.048
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     130,
+     0.7154
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.080": {
+    "L at the median": 0.2001,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     189,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.9599,
+     0.9599,
+     0.9557
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.031,
+      1.031,
+      1.0309
+     ],
+     1.0135
+    ],
+    "share of the gap in LEVELS the gate gives": 1.0972,
+    "model over paint laid before tone, green, by thirds": [
+     1.0369,
+     1.0537,
+     1.0053
+    ],
+    "model less drawn, green, by thirds": [
+     0.0252,
+     0.0266,
+     -0.043
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     85,
+     0.5647
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.090": {
+    "L at the median": 0.1901,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     214,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.7854,
+     0.7925,
+     0.783
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.0287,
+      1.0287,
+      1.0286
+     ],
+     1.0124
+    ],
+    "share of the gap in LEVELS the gate gives": 1.0083,
+    "model over paint laid before tone, green, by thirds": [
+     1.0295,
+     1.0495,
+     1.0091
+    ],
+    "model less drawn, green, by thirds": [
+     0.0178,
+     0.0224,
+     -0.0391
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     62,
+     0.4032
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.100": {
+    "L at the median": 0.1801,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     235,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.6604,
+     0.6589,
+     0.6547
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.026,
+      1.0259,
+      1.0259
+     ],
+     1.0111
+    ],
+    "share of the gap in LEVELS the gate gives": 0.9058,
+    "model over paint laid before tone, green, by thirds": [
+     1.0236,
+     1.0407,
+     1.0145
+    ],
+    "model less drawn, green, by thirds": [
+     0.0119,
+     0.0136,
+     -0.0337
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     38,
+     0.1053
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.105": {
+    "L at the median": 0.1751,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     242,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.6046,
+     0.6068,
+     0.6054
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.0244,
+      1.0243,
+      1.0243
+     ],
+     1.0104
+    ],
+    "share of the gap in LEVELS the gate gives": 0.8469,
+    "model over paint laid before tone, green, by thirds": [
+     1.0212,
+     1.0354,
+     1.017
+    ],
+    "model less drawn, green, by thirds": [
+     0.0095,
+     0.0083,
+     -0.0313
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     32,
+     0.0
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.110": {
+    "L at the median": 0.1701,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     257,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.5629,
+     0.5576,
+     0.5605
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.0231,
+      1.023,
+      1.0231
+     ],
+     1.0098
+    ],
+    "share of the gap in LEVELS the gate gives": 0.7994,
+    "model over paint laid before tone, green, by thirds": [
+     1.019,
+     1.031,
+     1.0193
+    ],
+    "model less drawn, green, by thirds": [
+     0.0073,
+     0.0039,
+     -0.0289
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     22,
+     0.0
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.115": {
+    "L at the median": 0.1651,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     269,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.5214,
+     0.5155,
+     0.516
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.0217,
+      1.0217,
+      1.0218
+     ],
+     1.0092
+    ],
+    "share of the gap in LEVELS the gate gives": 0.7488,
+    "model over paint laid before tone, green, by thirds": [
+     1.017,
+     1.0273,
+     1.0205
+    ],
+    "model less drawn, green, by thirds": [
+     0.0053,
+     0.0002,
+     -0.0277
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     17,
+     0.0
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.120": {
+    "L at the median": 0.1601,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     282,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.4768,
+     0.4777,
+     0.4746
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.0201,
+      1.0202,
+      1.0202
+     ],
+     1.0085
+    ],
+    "share of the gap in LEVELS the gate gives": 0.6947,
+    "model over paint laid before tone, green, by thirds": [
+     1.0152,
+     1.0242,
+     1.0209
+    ],
+    "model less drawn, green, by thirds": [
+     0.0035,
+     -0.0029,
+     -0.0273
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     11,
+     0.0
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.130": {
+    "L at the median": 0.1501,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     303,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.4001,
+     0.4082,
+     0.4077
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.0166,
+      1.0167,
+      1.0168
+     ],
+     1.007
+    ],
+    "share of the gap in LEVELS the gate gives": 0.5725,
+    "model over paint laid before tone, green, by thirds": [
+     1.0121,
+     1.0192,
+     1.0184
+    ],
+    "model less drawn, green, by thirds": [
+     0.0004,
+     -0.0079,
+     -0.0299
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     7,
+     0.0
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.140": {
+    "L at the median": 0.1401,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     322,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.3417,
+     0.3429,
+     0.3397
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.0133,
+      1.0132,
+      1.0133
+     ],
+     1.0056
+    ],
+    "share of the gap in LEVELS the gate gives": 0.4547,
+    "model over paint laid before tone, green, by thirds": [
+     1.0095,
+     1.0154,
+     1.0144
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0022,
+     -0.0118,
+     -0.0339
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     0,
+     null
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   },
+   "c 0.160": {
+    "L at the median": 0.1201,
+    "px well-set (gate as it stands 0.05 or over), of": [
+     336,
+     344
+    ],
+    "the open felt as a share of the F0 px, r, g, b (median of the well-set)": [
+     0.2514,
+     0.25,
+     0.2521
+    ],
+    "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+     [
+      1.008,
+      1.0079,
+      1.0081
+     ],
+     1.0034
+    ],
+    "share of the gap in LEVELS the gate gives": 0.2748,
+    "model over paint laid before tone, green, by thirds": [
+     1.0055,
+     1.0099,
+     1.0082
+    ],
+    "model less drawn, green, by thirds": [
+     -0.0062,
+     -0.0173,
+     -0.0401
+    ],
+    "px the gate would hold SHUT as it stands, and of those the share that still show felt (over 2 in 100)": [
+     0,
+     null
+    ],
+    "px whose light with the felt at 0 is under the floor": 0
+   }
+  }
+ },
+ "the misfit by c: root mean square of model less drawn, green before tone, over the six thirds of the two boxes": {
+  "c 0.060": 0.0506,
+  "c 0.080": 0.0309,
+  "c 0.090": 0.0243,
+  "c 0.100": 0.0182,
+  "c 0.105": 0.0157,
+  "c 0.110": 0.0136,
+  "c 0.115": 0.0124,
+  "c 0.120": 0.0117,
+  "c 0.130": 0.0127,
+  "c 0.140": 0.0152,
+  "c 0.160": 0.0205
+ }
+}
