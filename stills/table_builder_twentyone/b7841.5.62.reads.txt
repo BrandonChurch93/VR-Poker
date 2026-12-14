@@ -64,3 +64,20 @@ ONE SEARCH AND ONE READ MORE, NAMED FIRST:
     place (t.p).
  h6 it leaves out a thing by a word of its way
     ("path" or "where") or leaves out none.
+
+c3 AND r4 MADE 3:56:56 PM MT; written 3:57:07 PM MT.
+FALLEN, written before anything further:
+ h5 FELL: pileUnderAt is not defined in lines 384 to
+    439 (they hold footprintHolds, which asks by a
+    lying thing's own place g.p, lines 393 to 414;
+    pileUnder, 420; NOT_THERE_YET = 1e9, 432; upOf
+    and baseY, 434 to 439). c3 names it on lines
+    420, 440, 446, 573, 577, 628 and 1873.
+ h6 is not told yet.
+ONE READ MORE, NAMED FIRST:
+ r5 src/scenes/table/things.ts lines 556 to 640 on
+    the top, each cut at 190.
+ FORECAST
+ h7 pileUnderAt is defined at line 573 or 577 and
+    its body ends before line 640.
+ h6 stands as forecast above.
