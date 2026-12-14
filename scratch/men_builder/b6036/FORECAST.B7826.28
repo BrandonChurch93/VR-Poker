@@ -1,0 +1,10 @@
+FORECAST.B7826.28 (men_builder, 12:24 PM MT, Dec 14): for B7826 4 (xii), the one left that neither of my lists held: READ.B6742 line 47 (Road 1; W1's first ask); pushed before the reads. No start. NOT TYPED. My OWN papers only (out/work/men/b6036, not committed); the repo's file gets a forecast of its own, which names its lines from what these say.
+READS, at most 130 lines, cut at 520 letters:
+- wc -l READ.B6742.md; READ.B6742.md 1-60 (or its whole, if shorter); 60 lines at most.
+- rg -n --max-depth 1 there for: "Road 1", "throws the payment"; 30 lines at most, sorted.
+- rg -n --max-depth 1 there for: "first \+ 4"; 15 lines at most.
+FORECAST
+- R1. READ.B6742 is of Dec 11 or 12, a read by file for the held payments (the waiting payment, the lead's B6742). "The list" is the kit's list of things known and not mended, or the lead's own; "Road 1" is one of two or more roads named for what happens to a payment's stacks when the PLAYER goes all in while a man's top up before his payment is still playing: the payment is dropped (thrown away), 24 or 28 ticks being the top up's squeezed length in a run (as PAPER.B7826.18 reckoned: 24 by whole steps, 27.7 with a raise).
+- R2. It is the GAME's or the TABLE's (src/game or src/scenes/table/handsteps.ts), not the men's: a find about what is asked, not about a hand. 7 in 10.
+- R3. "(c) under W1" is about WAY ONE (W1), the scratch way for the held payments of Dec 11 to 12: the giver first asked 4 ticks after the payment's first tick (line 432 of table/handsteps.ts on that line). Way one is scratch; whether line 432 is the same on de06a74e NOT READ here (F1 of today is "before 433": near it).
+- R4. A later paper of mine says more of Road 1 (the rg finds 3 or more files). If a later paper says it was mended or ruled, the find is closed by my own paper and no repo read is owed.
