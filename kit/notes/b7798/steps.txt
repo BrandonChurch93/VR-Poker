@@ -21,3 +21,5 @@
 2026-12-14 15:55:58 MST | 21 | about to: draft paper 45.641 (a641.md): the step (cards.ts l.354 to l.375) by line: the order of arrival; then file it with paper2.sh and the log
 2026-12-14 15:55:58 MST | 22 | about to: file paper 45.641 with paper2.sh, the log beside it
 2026-12-14 15:56:05 MST | 23 | about to: step 22's command was cut short by me (bash given the folder alone; exit 126; nothing run, nothing filed). Now: file paper 45.641 with paper2.sh, the log beside it
+2026-12-14 15:56:30 MST | 24 | about to: draft paper 45.642 (a642.md), no read: the second form of l.144's mend written out in words, its cost, what stays open; then file it with paper2.sh and the log
+2026-12-14 15:56:30 MST | 25 | about to: file paper 45.642 with paper2.sh, the log beside it

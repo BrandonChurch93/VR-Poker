@@ -904,3 +904,25 @@ SO, by file, hard point (a) of 45.639 has a plain rule: thing B is under thing A
 TWO THINGS THAT FOLLOW: (1) the mend cannot change where or how high anything comes to REST: layAt takes no height from pathAt. It changes heights on the way alone. (2) If a forecast is wrong on a count, the fault shows as a step on the last count, up or down, of the size of the error: the same kind of fault as today, not a new kind.
 OUTSIDE the mend, named: ways home, letgo's ways and ways in Sal's hand are stepped elsewhere; a thing on one of them that is laid under A's end is not in a forecast built on the world's paths alone. Whether that happens to money in a night: NOT READ.
 NEXT: one paper, no read: the second form written out in words, with what it costs and what stays open.
+
+## 45.642 (3:56:30 PM MT, Dec 14) l.144's rise, step 5: the second form of the mend WRITTEN OUT, on paper; NOT TYPED, NOT TRIED, no start
+FROM: 45.638 (pathAt), 45.639 (pileUnderAt), 45.640 (footprintHolds, layAt), 45.641 (the step). No new read.
+THE MEND, in words. One line of pathAt changes: l.202. In place of "the pile under the end as it lies now" it takes "the pile under the end as it WILL lie when this thing arrives". l.203, l.208, l.224, l.227 stay as they are.
+THE NEW NUMBER, for thing A with end place E:
+1. Start with today's number: pileAt at E (what lies at rest there now).
+2. Take each thing B of the list that: is on a world's path (a way, with no homeN, goN or takeSince); is of a flat kind; does not end "away"; and arrives before A (45.641: an earlier end count, or the same count and earlier in the list).
+3. For each such B, earliest first: B's own height at rest = the ground at B's end + B's new number + B's half. B's top = that + its half.
+4. If B's outline AT ITS END (its end place, its kind, its end turn: the sum of footprintHolds l.400 to l.421 with place and turn given) holds E, and B's top is over the top so far: the top is B's.
+5. The new number = the top so far over the ground at E, capped at 1 m as l.202 caps it.
+NO NEW STORED NUMBER on a thing: toX, toZ, toYaw, pathT0, pathFly, pathSlide are stored today (cards.ts l.171, l.185, l.189).
+WHAT IT GIVES, by file, NOT COUNTED: while no way is started or ended early, the new number for A does not move from A's start to its end. The flight comes down onto the level it will rest at (l.208). The slide after a flight runs level (l.224). On the last count the number equals layAt's (45.640). l.144's 18 steps and l.146's 9 rises are of this kind: FORECAST, they go to 0. Weak: no sum made, no start.
+WHAT IT COSTS IN PICTURE: a stack that flies ahead of five still on their way lands and slides at the height of six, over felt where five will lie. Today it slides at a height that steps up as each is laid. Which is nearer the reference: UNKNOWN; no picture, an emulator is not a headset.
+WHAT IT COSTS IN WORK: step 3 asks B's number before A's: for m things on a way to one place, m pileAt walks for each call, where today there is 1. The test's fifteen: 15 x 15 = 225 walks a count against 15. PILE_TALLY counts walks (things.ts l.637); which test of record bounds it: NOT READ. A table kept for one count (as pileThing l.448 is kept) would bring it back to m; that is a stored thing of the file, not of a thing.
+WHAT STAYS OPEN, each named, none solved:
+(1) A way started LATER that ends SOONER than A's raises A's number on the count it starts: one step is left there, whole in a slide after a flight, shared in a flight. How often in a night: NOT COUNTED.
+(2) A thing at rest under E that is taken away, or laid there by a man, moves the number on that count, as today. That is true to the world.
+(3) A thing layAt moves from its "to" (rail, wall, things.ts l.1174 to l.1185) and a thing lifted over the ranking card (liftOverCard l.1199): the forecast reads neither. NOT READ for money.
+(4) Things on a way home, a way of letgo.ts or in Sal's hand are not in step 2 (45.641).
+(5) The five other askers of pathAt (45.634: onmove.ts l.31, landing.ts l.884, bought.ts l.398, l.401, l.424) get the new number too. For onmove.ts l.31 that is the link of 45.635: the drawn piece's end would stand level. For the other four: NOT READ against this mend.
+(6) Tests: 1 test file holds pathAt( or pileAt( (45.634). Whether a test of record pins a height ON THE WAY: NOT READ. No test of record is changed by this paper.
+NOT CLAIMED: nothing MET; bar 4 untouched; l.144 and l.146 stay on NOT MET as written.
