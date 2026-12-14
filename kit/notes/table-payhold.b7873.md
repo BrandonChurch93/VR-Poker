@@ -1068,3 +1068,29 @@ NOT CLAIMED: nothing MET; no bar read as MET; l.144 and l.146 stay on NOT MET as
 SENT: three misses first (a grep too wide; four files in one step; arcOver read unnamed by (a)); (a) the helpers play no game, the three YES play the game's nights, red or not NOT TOLD BY FILE; (b) 192 test files of 840 start the game's night; (c) the least form L (pathAt's forecast on for the world's step alone, off for a bought thing): it leaves the serve's landing, serve.arcs l.87 and Sal's come-down as they are; NOT FOUND for the two 60 mm bars.
 STATUS: tip bead2a0a before this paper; worktree 6ce09820 clean; approved 15 OK. Nothing typed, started or removed. L is on paper alone; I do not ask for it to be typed.
 NEXT: nothing of mine is named; I wait on the lead's word.
+
+## 45.656 (4:38:44 PM MT, Dec 14) B7960 taken (a restart note, the fourth today); B7957 NOT HELD; ONE paper: the grep of heights; the two 60 mm tests under L by file; the ONE run as a forecast, NOT RUN
+TAKEN: B7960 (4:36 PM): my turn on B7957 failed at 4:34 PM by the system's stamp; cause UNKNOWN. One mail of eight lines (SENT after 4:36:31 PM, delivered), then B7957's item 3.
+NOT HELD: B7957's text. I work from B7960 2(b) and my log's lines 86 to 90. Said in the mail; if B7957 3 held more, it is not done here.
+THE FAILED TURN, by the log: it made the grep (line 86, 4:33:47 PM), read my grep file (87), read table.loosesteps (88, 89) and named a read of table.handsteps (90, 4:34:32 PM). It left no draft. Nothing pushed was lost.
+MISSES of mine: my first log line this turn is numbered 86 a second time (line 91 of the file); said in line 92. This turn I read the same two tests again in small pieces (steps 96, 97, 99): a second reading, said.
+1. THE ONE GREP (made by the failed turn, step 86): git grep -n --all-match -e 'p\[1\]' -e 'data?*\.path\b' 6ce09820 -- src. Kept: kit/notes/b7798/grep.heights.txt, 344 lines.
+NUMBERS: 20 files of src hold both a height read and data.path. 274 of the lines hold p[1]: things.ts 61, letgo.ts 56, ui/system.ts 42, cards.ts 24, landing.ts 19, queries.ts 18, takeoff.ts 8, bought.ts 6, 12 others 40.
+READ from my file: the p[1] lines of 9 of the 14 small files (44 lines; steps 94, 95). NOT READ: the 230 others.
+LINES THAT DECIDE SOMETHING BY A HEIGHT of a thing of the list, by the line alone: money.ts l.154 and l.311 (the highest first); hands/table-port.ts l.246 (a sort); queries.ts l.139, l.190, l.844, l.854 (the player's hand: how far, which of two, what his palm meets); takeoff.ts l.162, l.196, l.266 (what lies over a thing taken off). 10 lines in 5 files.
+WHETHER A THING ON A WAY REACHES ANY OF THE 10: NOT TOLD BY THE GREP. Each needs its function read. So for L: "nothing else of the world reads the height of a thing in its way" is NOT SHOWN.
+2. THE TWO TESTS UNDER L, by git show 6ce09820.
+tests/table.loosesteps.test.ts: the bars are l.233 (the table's largest step under 0.1 m, l.50) and l.234 (the table's steps over 60 mm at most TABLE_OVER_MOST, which is 0, l.55). l.235 is a man's glass in his hand (16, l.65): not a world's path; L does not reach it. The night must be played to its end (l.224).
+tests/table.handsteps.test.ts: l.162, l.163: a thing drawn on a move is read where the move draws it; any other where the WORLD has it. l.201 to l.209 count a step over 60 mm; l.229 asks 0. Under L the first kind is as today (onmove.ts l.31 asks with the forecast off). The second kind gets L's heights.
+SO under L both tests read L's heights only for things drawn where the world has them. Red needs one such step to cross 60 mm.
+3. BY SUM, weak, no file made, from cards.ts l.81 to l.92 and the clock's 60 counts a second (45.635):
+- A flight goes 1 m in 0.55 s: 30.3 mm a count along; it lasts 13 counts or more (0.22 s). Its arc is 0.12 m a metre: for 1 m, 33 counts, the height's largest step 14.5 mm: a whole step near 34 mm.
+- A slide alone goes 1 m in 1.6 s: 10.4 mm a count on the mean, 20.8 at its first; 15 counts or more.
+- L ADDS to a step at most: in a flight, the pile's growth over 13 counts: 2.3 mm for a growth of 30 mm; in a slide alone, 0.19 of the growth: 5.7 mm for 30 mm; in a slide after a flight, 0.
+- L TAKES AWAY the rises of 6 to 30 mm on one count.
+So by sum a step of a world's path stands near 34 mm at most and L adds under 6 mm: under 60 mm.
+4. THE ONE RUN, AS A FORECAST ONLY. NOT RUN; no start granted; none asked for here.
+The run that would tell most: tests/table.loosesteps.test.ts alone, once, with L typed on a scratch tree: the whole night of seed 2, every thing as drawn.
+FORECAST, weak, by the sum of 3: GREEN. l.234: 0 table steps over 60 mm. l.233: the largest table step as today, for it is not a step of a world's path that L grows. l.235 as today. What would make it wrong: a thing drawn where the world has it whose step stands within 6 mm of 60 mm today (NOT COUNTED), or one of the 10 lines of 1 changing the night.
+tests/table.handsteps.test.ts l.229, l.413 by the same sum: FORECAST green, weak. Not the ONE run.
+NOT CLAIMED: nothing MET; L not typed; no test of record changed; l.144 and l.146 stay on NOT MET as written.

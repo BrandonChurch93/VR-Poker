@@ -1,0 +1,344 @@
+src/hands/table-port.ts:69:const lyingRow = (world: Readonly<World>) => playersCards(world).filter((t) => spotOf(t) === "row" && !t.data.path && t.heldBy === null);
+src/hands/table-port.ts:71:const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.path;
+src/hands/table-port.ts:194:    if (row.length === 0 || playersCards(world).some((t) => t.data.path)) return null;
+src/hands/table-port.ts:209:    atRest: t.asleep && !t.data.path,
+src/hands/table-port.ts:227:      if (isFree(t) || (t.data.path && t.where === "air")) out.push(shapeOf(t));
+src/hands/table-port.ts:246:        .sort((a, b) => a.d - b.d || b.s.p[1] - a.s.p[1] || (a.s.id < b.s.id ? -1 : 1))
+src/hands/table-port.ts:296:        if (t.heldBy === "left" || t.heldBy === "right" || t.where === "air" || t.data.path === true) return true;
+src/hands/table-port.ts:375:        const was = [t.p[0], t.p[1], t.p[2]];
+src/hands/table-port.ts:377:        still = t.asleep || (t.p[0] === was[0] && t.p[1] === was[1] && t.p[2] === was[2]) ? still + 1 : 0;
+src/hands/table-port.ts:379:      return [t.p[0], t.p[1], t.p[2]];
+src/hands/table-port.ts:389:        if (b.data.path || typeof b.data.takeSince === "number" || b.data.tip === true || rot(b.q, [0, 1, 0])[1] < 0.99) continue;
+src/scenes/sal/built/moneyway.ts:59:    if (!t || !t.data || t.data.path !== true || t.heldBy !== null || !isMoney(t.kind)) continue;
+src/scenes/sal/built/moneyway.ts:85:      if (!Number.isFinite(at.p[0]) || !Number.isFinite(at.p[1]) || !Number.isFinite(at.p[2])) continue;
+src/scenes/sal/built/moneyway.ts:132:    const y = under + (m.p[1] + moneyTopOver(m.kind) - under) * m.share;
+src/scenes/sal/built/serve.ts:277:  if (t.data.path === true && t.heldBy === null) return null;
+src/scenes/sal/built/serve.ts:336:  if (p[1] >= SAL_GLASS_TOP_Y + 0.055) return p;
+src/scenes/sal/built/serve.ts:344:  return [SAL_GLASS_XZ[0] + dx * scale, p[1], SAL_GLASS_XZ[1] + dz * scale];
+src/scenes/sal/built/serve.ts:618:        clampHoldY(pose.p[1] + off[1], pose.p[1]),
+src/scenes/sal/built/serve.ts:1782:          if (p) setChain(chain, p[0], p[1], p[2], p[3], p[4]);
+src/scenes/sal/puppet/system.ts:135:  return wanted > 0 && mine.length >= wanted && mine.every((t) => !t.data.path);
+src/scenes/sal/puppet/system.ts:139:  !!p && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+src/scenes/sal/puppet/system.ts:163:    return !isFiniteV3(p) || (p[0] === 0 && p[1] === 0 && p[2] === 0)
+src/scenes/sal/puppet/system.ts:165:      : tidy3([p[0], p[1], p[2]]);
+src/scenes/sal/puppet/system.ts:872:      const body = [world.hands.head.p, world.hands.left.wrist.p, world.hands.right.wrist.p].flatMap((p) => tidy3([p[0], p[1], p[2]]));
+src/scenes/table/ahead.ts:49:const onAWay = (data: Record<string, unknown>): boolean => data.path === true || GO_WAY_KEYS.some((key) => key in data);
+src/scenes/table/ahead.ts:66:    const was: Vec3 = [t.p[0], t.p[1], t.p[2]];
+src/scenes/table/ahead.ts:71:    still = t.p[0] === was[0] && t.p[1] === was[1] && t.p[2] === was[2] ? still + 1 : 0;
+src/scenes/table/ahead.ts:74:    if (!onAWay(t.data) && !marked && (t.asleep || still >= REST_AHEAD.stillTicks) && still >= 1) return { at: [t.p[0], t.p[1], t.p[2]], flew, ticks: i + 1, atRest: true, where: t.where, rule: ruleOf(t) };
+src/scenes/table/ahead.ts:76:  return { at: [t.p[0], t.p[1], t.p[2]], flew, ticks: REST_AHEAD.mostTicks, atRest: false, where: t.where, rule: ruleOf(t) };
+src/scenes/table/bought.ts:208:    const at: Vec3 = [from.p[0] + along[0] * step, from.p[1] + along[1] * step + n * kind.size[1], from.p[2] + along[2] * step];
+src/scenes/table/bought.ts:215:      t.p = [from.p[0] + off[0] * far + off[2] * row2, from.p[1], from.p[2] + off[2] * far - off[0] * row2];
+src/scenes/table/bought.ts:295:    return { ...l, at: [l.at[0] + step[0], l.at[1] + step[1]] as Flat, down: [l.down[0] + step[0], l.down[1] + step[1]] as Flat };
+src/scenes/table/bought.ts:320:    const data: Thing["data"] = { bought: uid, item, orderN: n, orderOf: ids.length, stepX: step[0], stepZ: step[1] };
+src/scenes/table/bought.ts:324:      const t = makeThing(things, row.kind, [start[0] + step[0], start[1], start[2] + step[1]], { id, q, owner: "You", where: "air", data });
+src/scenes/table/bought.ts:342:      t.p[1] = halfOf(t);
+src/scenes/table/bought.ts:393:  if (!t || typeof t.data?.bought !== "string" || t.data.path !== true || t.heldBy !== null) return null;
+src/scenes/table/bought.ts:452:      if (t.data.path) t.data.path = false;
+src/scenes/table/cards.ts:69:    t.data.path = false;
+src/scenes/table/cards.ts:115:  if (t.data.path && "fanDx" in t.data) dropWay(t);
+src/scenes/table/cards.ts:130:  const slideOnly = options.slideOnly === true && options.from === undefined && Math.abs(t.p[1] - halfOf(t) - groundAt(t.p[0], t.p[2]).y) < 1e-6 && groundAt(safeTo[0], safeTo[1]).y === groundAt(t.p[0], t.p[2]).y;
+src/scenes/table/cards.ts:134:  t.data.path = true;
+src/scenes/table/cards.ts:145:    t.data.waitY = t.p[1];
+src/scenes/table/cards.ts:241: * way it is on a computed way as a dealt card is (`data.path`: not free, not lying, a hand may take it out of
+src/scenes/table/cards.ts:264:  const far = hyp3(to[0] - t.p[0], endY - t.p[1], to[1] - t.p[2]);
+src/scenes/table/cards.ts:288:  d.fromY = t.p[1];
+src/scenes/table/cards.ts:345:  const from: Vec3 = [fin(d.fromX, t.p[0]), fin(d.fromY, t.p[1]), fin(d.fromZ, t.p[2])];
+src/scenes/table/cards.ts:356:    if (!t || !hasKind(t.kind) || !t.data?.path) continue;
+src/scenes/table/cards.ts:508:    if (!onTable && !t.data.path) {
+src/scenes/table/cards.ts:510:      const was: Vec3 = [t.p[0], t.p[1], t.p[2]];
+src/scenes/table/cards.ts:573:  const x = cross(faces, [-up[0], -up[1], -up[2]]);
+src/scenes/table/cards.ts:574:  const pivot: Vec3 = [hold.p[0], hold.p[1], hold.p[2]];
+src/scenes/table/cards.ts:577:    p: [pivot[0] + up[0] * lift + faces[0] * i * FAN.layerM, pivot[1] + up[1] * lift + faces[1] * i * FAN.layerM, pivot[2] + up[2] * lift + faces[2] * i * FAN.layerM],
+src/scenes/table/cards.ts:578:    q: qFromAxes(x, faces, [-up[0], -up[1], -up[2]]),
+src/scenes/table/cards.ts:612:    FAN_SAT[3 * i + 1] = pose.p[1];
+src/scenes/table/cards.ts:637:    FAN_WAS[1] = lead.p[1];
+src/scenes/table/cards.ts:691:    const h = there ? hyp3(hold.p[0] - Number(d.roundHx), hold.p[1] - Number(d.roundHy), hold.p[2] - Number(d.roundHz)) : 0;
+src/scenes/table/cards.ts:692:    const mean = there && typeof d.roundN === "number" ? hyp3(hold.p[0] - Number(d.roundAx), hold.p[1] - Number(d.roundAy), hold.p[2] - Number(d.roundAz)) / (d.roundN + 1) : h;
+src/scenes/table/cards.ts:697:    FAN_OUT[1] = lead.p[1];
+src/scenes/table/cards.ts:718:        d.roundAy = hold.p[1];
+src/scenes/table/cards.ts:726:      d.roundHy = hold.p[1];
+src/scenes/table/cards.ts:748:    if (t.data.seat === seat && spotOf(t) === "row" && !t.data.path) {
+src/scenes/table/cards.ts:750:      t.data.path = false;
+src/scenes/table/cards.ts:761:  const taken = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "row" && !t.data.path);
+src/scenes/table/cards.ts:889:    holdL[1] + up[1] * 0.005 + n[1] * 0.012,
+src/scenes/table/cards.ts:1030:  const p: Vec3 = [row.p[0] + (inHand.p[0] - row.p[0]) * s, row.p[1] + (inHand.p[1] - row.p[1]) * s, row.p[2] + (inHand.p[2] - row.p[2]) * s];
+src/scenes/table/cards.ts:1070:  return { p: [lying.p[0], lying.p[1] + (CARD_WIDE / 2) * Math.sin(angle), lying.p[2]], q: qUnit(qMul(qAxis([0, 1, 0], ROWS[seat].yaw), qAxis([0, 0, 1], showTurnSign(seat) * angle))) };
+src/scenes/table/cards.ts:1079:  if (t.kind !== "card" || spotOf(t) !== "row" || t.data.path || t.heldBy !== null || t.where === "away") return;
+src/scenes/table/cards.ts:1087:  if (spotOf(t) !== "row" || t.data.path || t.heldBy !== null || t.where === "away" || t.data.faceUp !== true || !(seat in ROWS)) return null;
+src/scenes/table/cards.ts:1148:  const p: Vec3 = [base.p[0] + (inHand.p[0] - worldHand[0]) * s, base.p[1] + (inHand.p[1] - worldHand[1]) * s, base.p[2] + (inHand.p[2] - worldHand[2]) * s];
+src/scenes/table/cards.ts:1179:  if (typeof t.data.fanUp !== "number" || typeof t.data.fanDx !== "number" || spotOf(t) !== "row" || t.data.path || t.heldBy !== null) return;
+src/scenes/table/cards.ts:1224:    if (t.data.path) {
+src/scenes/table/cards.ts:1232:        t.p = [t.p[0] + ride[0], t.p[1] + ride[1], t.p[2] + ride[2]];
+src/scenes/table/cards.ts:1262:      .filter((t) => t.data.seat === seat && !t.data.path && t.where !== "away" && t.heldBy === null && (spotOf(t) === "fan" || (spotOf(t) === "row" && typeof t.data.fanUp === "number")))
+src/scenes/table/cards.ts:1365:  if (seat !== "You") for (const t of cardsAt(things, "fan", seat)) was.set(t, [t.p[0], t.p[1], t.p[2]]);
+src/scenes/table/cards.ts:1397:      const to = unit([eyes[0] - t.p[0], eyes[1] - t.p[1], eyes[2] - t.p[2]]);
+src/scenes/table/draw.ts:92:  const dx = front.p[0] - card.p[0], dy = front.p[1] - card.p[1], dz = front.p[2] - card.p[2];
+src/scenes/table/draw.ts:130:  camera.up.set(view.up[0], view.up[1], view.up[2]);
+src/scenes/table/draw.ts:1838:        .filter((t) => t && t.kind === "card" && t.data?.seat === name && (inFan(t) || (spotOf(t) === "row" && !t.data.path && t.where !== "away" && t.heldBy === null && fanUpOf(t) > 0)))
+src/scenes/table/draw.ts:1968:      const atRest = !override && t.where !== "hand" && t.where !== "air" && t.where !== "man" && !t.data?.path && t.asleep !== false;
+src/scenes/table/draw.ts:2020:            held.p[0] = pos[0]; held.p[1] = pos[1]; held.p[2] = pos[2];
+src/scenes/table/draw.ts:2092:          const apart = hyp3(other.p[0] - card.p[0], other.p[1] - card.p[1], other.p[2] - card.p[2]);
+src/scenes/table/index.ts:146:      if (e.seat !== "You" && cardsAt(things, "row", e.seat).some((t) => !t.data.path)) takeRowUp(things, e.seat);
+src/scenes/table/index.ts:155:          if (t.data.path) continue;
+src/scenes/table/index.ts:255:    if (row.length > 0 && row.every((t) => !t.data.path && t.data.faceUp !== true)) {
+src/scenes/table/index.ts:372:      const rawV: Vec3 = was.byGrip && more ? [more.v[0], more.v[1], more.v[2]] : [(now[0] - was.p[0]) * clock.tickHz, (now[1] - was.p[1]) * clock.tickHz, (now[2] - was.p[2]) * clock.tickHz];
+src/scenes/table/index.ts:395:      if (hand.holds !== null) carry(things, hand.holds, side, grip, headsOf(world.men), Math.sqrt((now[0] - was.p[0]) ** 2 + (now[1] - was.p[1]) ** 2 + (now[2] - was.p[2]) ** 2));
+src/scenes/table/landing.ts:171:      p[1] = z + out * ROUND_SIN[i]!;
+src/scenes/table/landing.ts:294:      const len = hyp2(q[0] - p[0], q[1] - p[1]);
+src/scenes/table/landing.ts:296:      const nx = (q[1] - p[1]) / len;
+src/scenes/table/landing.ts:378:  for (const p of poly) { sx += p[0]; sz += p[1]; }
+src/scenes/table/landing.ts:381:  for (const p of poly) r = Math.max(r, hyp2(p[0] - c[0], p[1] - c[1]));
+src/scenes/table/landing.ts:486:  for (const p of outline) r = Math.max(r, hyp2(p[0] - c[0], p[1] - c[1]));
+src/scenes/table/landing.ts:608:  for (const p of poly) { cx += p[0]; cz += p[1]; }
+src/scenes/table/landing.ts:612:  for (const p of poly) r = Math.max(r, hyp2(p[0] - cx, p[1] - cz));
+src/scenes/table/landing.ts:856:          edge = Math.min(edge, TABLE.feltRadius - hyp2(p[0], p[1]));
+src/scenes/table/landing.ts:883:  if (t.data?.path !== true || !Number.isFinite(Number(t.data.toX)) || !Number.isFinite(Number(t.data.toZ))) return t;
+src/scenes/table/landing.ts:902:      const len = hyp2(q[0] - p[0], q[1] - p[1]);
+src/scenes/table/landing.ts:904:      const nx = (q[1] - p[1]) / len;
+src/scenes/table/landing.ts:961:    const top = t.p[1] + Math.max((upright ? k.size[1] : Math.max(k.size[0], k.size[1], k.size[2])) / 2, upright && k.also ? k.also.at[1] + k.also.size[1] / 2 : 0);
+src/scenes/table/landing.ts:1036:    for (const p of swept) { cx += p[0]; cz += p[1]; }
+src/scenes/table/landing.ts:1040:    for (const p of swept) r = Math.max(r, hyp2(p[0] - cx, p[1] - cz));
+src/scenes/table/landing.ts:1066:  for (const p of poly) room = Math.min(room, insideReach(p) ? TABLE.feltRadius - hyp2(p[0], p[1]) : 0);
+src/scenes/table/landing.ts:1128:    if (p[1] < r.z0) r.z0 = p[1];
+src/scenes/table/landing.ts:1129:    if (p[1] > r.z1) r.z1 = p[1];
+src/scenes/table/landing.ts:1179:  const far = (p: Flat) => hyp2(p[0] - LANDING.floorAt[0], p[1] - LANDING.floorAt[1]);
+src/scenes/table/landing.ts:1191:    else if (t.where === "away" && t.data?.path === true && typeof t.data.bought === "string" && typeof t.data.toX === "number" && typeof t.data.toZ === "number") out.push({ what: t.id, rect: rectOf(footprintOf({ ...t, p: [t.data.toX, t.p[1], t.data.toZ] })) });
+src/scenes/table/letgo.ts:156:  for (const p of footprintOf(t)) r = Math.max(r, hyp2(p[0] - t.p[0], p[1] - t.p[2]));
+src/scenes/table/letgo.ts:178:    const top = alsoOf(g)?.y1 ?? g.p[1] + halfOf(g);
+src/scenes/table/letgo.ts:181:      if (t.p[1] - halfOf(t) >= top - 1e-4 && gapBetween(keptOutlineOf(g).b.poly, [[t.p[0], t.p[2]], [t.p[0] + 1e-6, t.p[2]], [t.p[0], t.p[2] + 1e-6]]) === 0) continue;
+src/scenes/table/letgo.ts:188:    for (const p of poly) r = Math.max(r, hyp2(p[0] - g.p[0], p[1] - g.p[2]));
+src/scenes/table/letgo.ts:387:  const copy: Thing = { ...t, p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]], v: [0, 0, 0], w: [0, 0, 0], data: { ...t.data }, heldBy: null };
+src/scenes/table/letgo.ts:396:    ? things.list.filter((g) => g && g !== t && hasKind(g.kind) && isFlat(g) && standsYet(g)).map((g) => ({ r: reachOf(g), g, poly: footprintOf(g), top: g.p[1] + halfOf(g) }))
+src/scenes/table/letgo.ts:427:    const under = copy.p[1] - tall;
+src/scenes/table/letgo.ts:429:    const whole = (): boolean => (flat ? footprintOf(copy).every((p) => hyp2(p[0], p[1]) <= TABLE.feltRadius + 1e-6) : onFelt(copy.p[0], copy.p[2], r));
+src/scenes/table/letgo.ts:567:  const all: Pt[] = [[t.p[0], t.p[1], t.p[2], 0], ...pts];
+src/scenes/table/letgo.ts:591:  d.fromY = t.p[1];
+src/scenes/table/letgo.ts:637:    if (at[3] === 1) y = Math.max(supportY(things.list, t, at[0], at[2]) + half, t.p[1] - LET_GO.downStepM);
+src/scenes/table/letgo.ts:651:const ghostAt = (t: Thing, at: Flat, q: Quat): Thing => ({ ...t, p: [at[0], t.p[1], at[1]], q, data: { ...t.data, tip: false } });
+src/scenes/table/letgo.ts:676: * Whether a corner of `poly` lies farther from the table's middle than `most`: `hyp2(p[0], p[1]) > most` of
+src/scenes/table/letgo.ts:689:    const b = p[1];
+src/scenes/table/letgo.ts:714:    const b = p[1] - z;
+src/scenes/table/letgo.ts:771:  for (const p of poly) if (hyp2(p[0], p[1]) > TABLE.feltRadius + 1e-6) return false;
+src/scenes/table/letgo.ts:779:  for (const p of poly) if (hyp2(p[0], p[1]) > TABLE.feltRadius + 1e-6) return "a corner of it lies off the felt";
+src/scenes/table/letgo.ts:975:  for (const p of base) r = Math.max(r, hyp2(p[0], p[1]));
+src/scenes/table/letgo.ts:1019:            if (poly === null) poly = base.map((p): Flat => [p[0] + x, p[1] + z]);
+src/scenes/table/letgo.ts:1045:  for (const p of base) r = Math.max(r, hyp2(p[0], p[1]));
+src/scenes/table/letgo.ts:1061:    const poly = base.map((p): Flat => [p[0] + c.x, p[1] + c.z]);
+src/scenes/table/letgo.ts:1174:    const c: Flat = [poly.reduce((s, p) => s + p[0], 0) / poly.length, poly.reduce((s, p) => s + p[1], 0) / poly.length];
+src/scenes/table/letgo.ts:1175:    standing.push({ what: "kept free", poly: [...poly], c, r: Math.max(...poly.map((p) => hyp2(p[0] - c[0], p[1] - c[1]))) });
+src/scenes/table/letgo.ts:1208:    if (isFlat(g) && ((room === 0 && !(typeof pilesStand === "function" ? pilesStand(g) : pilesStand)) || isLow(g.kind) || g.p[1] + halfOf(g) - groundYAt(g.p[0], g.p[2]) < LET_GO.pileM)) continue;
+src/scenes/table/letgo.ts:1480:  for (const p of poly) if (hyp2(p[0], p[1]) > TABLE.feltRadius + 1e-6) return false;
+src/scenes/table/letgo.ts:1482:  for (const p of poly) reach = Math.max(reach, hyp2(p[0] - at[0], p[1] - at[1]));
+src/scenes/table/letgo.ts:1484:  const inner = poly.map((p): Flat => [at[0] + (p[0] - at[0]) * k, at[1] + (p[1] - at[1]) * k]);
+src/scenes/table/letgo.ts:1783:      const a0 = Math.atan2(p[1] - c[1], p[0] - c[0]);
+src/scenes/table/letgo.ts:1813:  const from: Vec3 = start ? [start[0], start[1], start[2]] : [t.p[0], t.p[1], t.p[2]];
+src/scenes/table/letgo.ts:1861:  for (const p of roundMen([from[0], from[2]], to, r)) pts.push([p[0], level, p[1], 0]);
+src/scenes/table/letgo.ts:1913:    if (headTopOnLeg(heads, px, py, pz, p[0], p[1], p[2], half, r, LET_GO.sampleM) !== -Infinity) return true;
+src/scenes/table/letgo.ts:1915:    py = p[1];
+src/scenes/table/letgo.ts:1942:  const tight = headTopOnLeg(heads, t.p[0], t.p[1], t.p[2], t.p[0], t.p[1], t.p[2], half, r, LET_GO.sampleM) !== -Infinity;
+src/scenes/table/letgo.ts:1995:  const over = liftedWay(list, t, st, goal.at, goal.q, heads, -Infinity, [t.p[0], t.p[1], t.p[2]]);
+src/scenes/table/letgo.ts:2089:  there.p[1] = supportY(list, t, down[0], down[1]) + halfOf(there);
+src/scenes/table/letgo.ts:2094:      if (way) for (const p of way) pts.push([p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]);
+src/scenes/table/letgo.ts:2114:  startGoWay(things, t, [[t.p[0], t.p[1], t.p[2], 0]], t.q);
+src/scenes/table/letgo.ts:2129:  const lid = things.list.map(alsoOf).find((l) => l && t.p[1] - halfOf(t) < l.y1 && t.p[1] + halfOf(t) > l.y0 && Math.abs(t.p[0] - l.x) < l.hx + reachOf(t) && Math.abs(t.p[2] - l.z) < l.hz + reachOf(t));
+src/scenes/table/letgo.ts:2130:  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads, -Infinity, lid ? [t.p[0], t.p[1], lid.z + (t.p[2] < lid.z ? -1 : 1) * (lid.hz + reachOf(t) + LET_GO.standClearM)] : undefined);
+src/scenes/table/letgo.ts:2218:      const top = alsoOf(g)?.y1 ?? g.p[1] + halfOf(g);
+src/scenes/table/letgo.ts:2259:  let way = wayFrom(t.p[0], t.p[1], t.p[2]);
+src/scenes/table/letgo.ts:2268:    const sy = t.p[1];
+src/scenes/table/letgo.ts:2285:          if (g.p[1] + halfOf(g) <= sy - half) continue;
+src/scenes/table/letgo.ts:2341:    n[k] = g.p[0]; n[k + 1] = g.p[1]; n[k + 2] = g.p[2];
+src/scenes/table/letgo.ts:2344:    n[k + 8] = i * 32 + (g.where === "table" ? 1 : 0) + (g.heldBy === null ? 2 : 0) + (g.data?.path ? 4 : 0) + (typeof g.data?.takeSince === "number" ? 8 : 0) + (g.data?.tip === true ? 16 : 0);
+src/scenes/table/letgo.ts:2347:  n[k] = t.p[0]; n[k + 1] = t.p[1]; n[k + 2] = t.p[2];
+src/scenes/table/letgo.ts:2383:    if (!t || t.kind !== what || t.where !== "table" || t.heldBy !== null || t.data.path || GO_WAY_KEYS.some((key) => key in t.data)) continue;
+src/scenes/table/letgo.ts:2423:      if (t.heldBy !== null || t.where !== "air" || !t.data.path || typeof t.data.goN !== "number" || !(next >= 1) || !(next < LET_GO.shares.length) || said.length !== 6 || !said.every(Number.isFinite)) continue;
+src/scenes/table/letgo.ts:2425:      t.data.path = false;
+src/scenes/table/letgo.ts:2436:    if (t.heldBy !== null || t.where === "hand" || t.data.path || !t.asleep) {
+src/scenes/table/letgo.ts:2514:      startGoWay(things, t, way.map((p): Pt => [p[0], supportY(list, t, p[0], p[1]) + halfOf(there), p[1], 1]), goal.q);
+src/scenes/table/letgo.ts:2576:  if (t.where !== "table" || t.heldBy !== null || t.data?.path) return false;
+src/scenes/table/letgo.ts:2583: * `to`, the place the hand waits at, turned as it lies. From the next tick on it is on a way (`data.path`), and
+src/scenes/table/letgo.ts:2601:  const top = t.p[1] + halfOf(t);
+src/scenes/table/letgo.ts:2604:    const under = g.p[1] - halfOf(g);
+src/scenes/table/letgo.ts:2617:      poly ??= mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]);
+src/scenes/table/letgo.ts:2646:  const restsNow = t.p[1] - halfOf(t);
+src/scenes/table/letgo.ts:2660:    for (const p of mine) far = Math.max(far, hyp2(p[0] - from[0] + x, p[1] - from[1] + z));
+src/scenes/table/letgo.ts:2677:  const low = list.filter((g) => g && g !== t && (g.kind === "ranking_card" || g.kind === "house_card") && g.where === "table" && g.heldBy === null && !g.data?.path).map((g) => ({ id: g.id, poly: footprintOf(g) }));
+src/scenes/table/letgo.ts:2678:  const laidAt = (x: number, z: number): Flat[] => mine.map((p): Flat => [p[0] - from[0] + x, p[1] - from[1] + z]);
+src/scenes/table/letgo.ts:2693:  const ownTop = t.p[1] + halfOf(t);
+src/scenes/table/letgo.ts:2694:  const ownUnder = t.p[1] - halfOf(t);
+src/scenes/table/letgo.ts:2696:  for (const g of list) if (g && hasKind(g.kind)) underOf.set(g.id, g.p[1] - halfOf(g));
+src/scenes/table/letgo.ts:2754:      const ticks = startGoWay(things, t, way.map((p): Pt => [p[0], supportY(list, t, p[0], p[1]) + halfOf(t), p[1], 1]), qUnit(t.q));
+src/scenes/table/money.ts:154:  const take = loose().sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1)).slice(0, stacks);
+src/scenes/table/money.ts:208:      if (g.where === "table" && g.data.path !== true) lows.push(footprintOf(g));
+src/scenes/table/money.ts:213:    if (g.data.path === true) {
+src/scenes/table/money.ts:226:  const outlineAt = (place: { at: Flat; yaw: number }): Flat[] => footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
+src/scenes/table/money.ts:311:  const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
+src/scenes/table/onmove.ts:31:const landingOf = (list: readonly Thing[], t: Thing): Vec3 => (t.data.path ? pathAt(list, t, pathEnd(t)).p : [t.p[0], t.p[1], t.p[2]]);
+src/scenes/table/onmove.ts:150:  return { ...drawn, p: [drawn.p[0] + ride[0] * k, drawn.p[1] + ride[1] * k, drawn.p[2] + ride[2] * k], way };
+src/scenes/table/onmove.ts:168:  const worldDone = !t.data.path;
+src/scenes/table/peanut.ts:46:  return [p[0] + d[0] * u, p[1] + d[1] * u, p[2] + d[2] * u];
+src/scenes/table/peanut.ts:56:const standsOpen = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data.path && typeof g.data.takeSince !== "number" && !tipped(g) && qTurn(g.q, [0, 1, 0])[1] >= 0.99;
+src/scenes/table/peanut.ts:70:    const off = qTurn([-x, -y, -z, w], [at[0] - b.p[0], at[1] - b.p[1], at[2] - b.p[2]]);
+src/scenes/table/peanut.ts:124:      if (mouth.every(Number.isFinite) && hyp3(t.p[0] - mouth[0], t.p[1] - mouth[1], t.p[2] - mouth[2]) <= PEANUT.mouthM) {
+src/scenes/table/peanut.ts:133:    if (t.data.path || t.v[1] > 0.01) continue;
+src/scenes/table/peanut.ts:136:      const rim = g.p[1] + halfOf(g);
+src/scenes/table/peanut.ts:137:      if (hyp2(t.p[0] - g.p[0], t.p[2] - g.p[2]) > Math.min(PEANUT.inGlassM, radiusOf(g)) || t.p[1] < rim - 0.01 || t.p[1] - halfOf(t) > rim + PEANUT.overGlassM) continue;
+src/scenes/table/queries.ts:77:  return [wrist.p[0] + o[0], wrist.p[1] + o[1], wrist.p[2] + o[2]];
+src/scenes/table/queries.ts:98:const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.path;
+src/scenes/table/queries.ts:139:  const tall = Math.max(0, Math.abs(point[1] - t.p[1]) - halfOf(t));
+src/scenes/table/queries.ts:147:    if (!inPlayersFan && !(isFree(t) || (t.data.path && t.where === "air"))) continue;
+src/scenes/table/queries.ts:153:    const row = isCard(t) && spotOf(t) === "row" && t.data.seat === "You" && (!t.data.path || typeof t.data.homeN === "number");
+src/scenes/table/queries.ts:156:    out.push({ id, distance, grip: row ? "card fan" : kindOf(t.kind).grip, y: t.p[1] });
+src/scenes/table/queries.ts:190:      if (d > HAND.grabRadiusM || d > best || (d === best && his !== null && t.p[1] <= his.p[1])) continue;
+src/scenes/table/queries.ts:202:  things.happened.push({ what: "grabbed", id: his.id, at: [his.p[0], his.p[1], his.p[2]], speed: 0, on: his.owner as string });
+src/scenes/table/queries.ts:216:        t.data.path = false;
+src/scenes/table/queries.ts:218:      if (!t.data.path) t.data.spot = "fan";
+src/scenes/table/queries.ts:231:  t.data.path = false;
+src/scenes/table/queries.ts:259:  return { p: [thing.p[0] + d[0], thing.p[1] + d[1], thing.p[2] + d[2]], q: qMul(thing.q, qAxis([1, 0, 0], -Math.PI / 2)) };
+src/scenes/table/queries.ts:283:  const ran = lagging ? HELD_ROUND.gain * hyp3(pose.p[0] - Number(d.roundHx), pose.p[1] - Number(d.roundHy), pose.p[2] - Number(d.roundHz)) : 0;
+src/scenes/table/queries.ts:290:    d.roundHy = pose.p[1];
+src/scenes/table/queries.ts:363:  const step = hyp2(own.step[0], own.step[1]);
+src/scenes/table/queries.ts:411:  const len = hyp2(own.step[0], own.step[1]);
+src/scenes/table/queries.ts:412:  const u: Flat = [own.step[0] / len, own.step[1] / len];
+src/scenes/table/queries.ts:419:      const a = p[0] * u[0] + p[1] * u[1];
+src/scenes/table/queries.ts:420:      const b = p[0] * v[0] + p[1] * v[1];
+src/scenes/table/queries.ts:470:  const there: Thing = { ...t, p: [x, t.p[1], z], q, data };
+src/scenes/table/queries.ts:490:      return fanPlaces(cards, mid).map((p, i): Thing => ({ ...cards[i]!, p: [p[0], TABLE.feltY, p[1]], q: lying }));
+src/scenes/table/queries.ts:779:  const out: Vec3 = [p[0], p[1], p[2]];
+src/scenes/table/queries.ts:844:    if (t.p[1] + halfOf(t) < palm || t.p[1] - halfOf(t) > now[1] + HAND.palmBelowM) continue;
+src/scenes/table/queries.ts:854:    const wasAtIt = hyp2(wx, wz) <= reach + 1e-3 && t.p[1] + halfOf(t) >= was[1] - HAND.palmBelowM && t.p[1] - halfOf(t) <= was[1] + HAND.palmBelowM;
+src/scenes/table/takeoff.ts:114:    [TAKE_WAY.dropTicks, [drop[0], low(TAKE_WAY.drop[1]), drop[1]]],
+src/scenes/table/takeoff.ts:133:  Boolean(g && typeof g === "object" && hasKind(g.kind) && Array.isArray(g.p) && g.where === "table" && g.heldBy === null && !g.data?.path);
+src/scenes/table/takeoff.ts:136:  for (const p of footprintOf(t)) r = Math.max(r, hyp2(p[0] - t.p[0], p[1] - t.p[2]));
+src/scenes/table/takeoff.ts:162:    const gTop = g.p[1] + halfOf(g);
+src/scenes/table/takeoff.ts:183:  if (![thing.p[0], thing.p[1], thing.p[2]].every(Number.isFinite)) return false;
+src/scenes/table/takeoff.ts:187:  for (const p of poly) if (hyp2(p[0], p[1]) > TABLE.feltRadius) return false;
+src/scenes/table/takeoff.ts:196:    if (!(g.p[1] > thing.p[1])) continue;
+src/scenes/table/takeoff.ts:227:        t.data.takeY = t.p[1];
+src/scenes/table/takeoff.ts:231:        t.data.path = true;
+src/scenes/table/takeoff.ts:265:        if (!g || g === t || g.asleep !== true || g.where !== "table" || g.heldBy !== null || g.data?.path) continue;
+src/scenes/table/takeoff.ts:266:        if (g.p[1] > t.p[1] && Math.abs(g.p[0] - t.p[0]) <= 0.13 && Math.abs(g.p[2] - t.p[2]) <= 0.13) wake(g);
+src/scenes/table/things.ts:165:  return { x: g.p[0] + a.at[0] * c, z: g.p[2] + a.at[2] * c, hx: a.size[0] / 2, hz: a.size[2] / 2, y0: g.p[1] + a.at[1] - a.size[1] / 2, y1: g.p[1] + a.at[1] + a.size[1] / 2 };
+src/scenes/table/things.ts:167:export const undersideOf = (t: Thing): number => t.p[1] - halfOf(t);
+src/scenes/table/things.ts:176:export const standsYet = (g: Thing): boolean => g.where === "table" && g.heldBy === null && (!g.data?.path || typeof g.data.takeSince === "number");
+src/scenes/table/things.ts:178:  Boolean(t && hasKind(t.kind) && t.heldBy === null && (t.where === "table" || t.where === "floor" || t.where === "air") && !t.data?.path);
+src/scenes/table/things.ts:245:  if (!(n > 1e-12) || !(hx > 1e-6) || !(hy > 1e-6) || !(hz > 1e-6) || !Number.isFinite(n + hx + hy + hz + d.p[0] + d.p[1] + d.p[2])) return;
+src/scenes/table/things.ts:282:  row.y = d.p[1];
+src/scenes/table/things.ts:382:  const under = p[1] - half;
+src/scenes/table/things.ts:385:  if (p[0] < ROOM.x0 - tol || p[0] > ROOM.x1 + tol || p[2] < ROOM.z0 - tol || p[2] > ROOM.z1 + tol || p[1] + half > ROOM.ceiling + tol) return "wall";
+src/scenes/table/things.ts:391:    if (hd !== null && headMeets(hd, p[0], p[2], under, p[1] + half, radius, HEAD_SLACK)) return m.name;
+src/scenes/table/things.ts:443:  return d && typeof d.up === "number" && d.upY === t.p[1] ? d.up : 0;
+src/scenes/table/things.ts:446:const baseY = (t: Thing): number => (upOf(t) > 0 && typeof t.data.upFrom === "number" ? t.data.upFrom : t.p[1]);
+src/scenes/table/things.ts:539:      if ((g.data?.path && typeof g.data.takeSince !== "number") || !hasKind(g.kind) || isFlat(g)) continue;
+src/scenes/table/things.ts:602:      if (!g || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
+src/scenes/table/things.ts:607:      if (g.heldBy !== null || (g.data?.path && !standsYet(g)) || (g.where !== "table" && g.where !== "floor")) continue;
+src/scenes/table/things.ts:621:    if (here && isLow(g.kind) && !g.data?.path) continue;
+src/scenes/table/things.ts:622:    const gy = here ? baseY(g) : g.p[1];
+src/scenes/table/things.ts:645:    if (!g || g === self || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
+src/scenes/table/things.ts:654:    if (here && isLow(g.kind) && !g.data?.path) continue;
+src/scenes/table/things.ts:655:    const gy = here ? baseY(g) : g.p[1];
+src/scenes/table/things.ts:659:    if (g.heldBy !== null || (g.data?.path && !standsYet(g)) || (g.where !== "table" && g.where !== "floor")) continue;
+src/scenes/table/things.ts:683:    const flats = things.list.filter((t) => isFlat(t) && isFree(t) && t.asleep).sort((a, b) => a.p[1] - b.p[1]);
+src/scenes/table/things.ts:686:      if (Math.abs(y + upOf(t) - t.p[1]) > 1e-9) { dropUp(t); t.p[1] = y; liftOverCard(things.list, [t]); moved = true; }
+src/scenes/table/things.ts:785:  const py = Array.isArray(p) ? p[1] : NaN;
+src/scenes/table/things.ts:882:    PART_AT[1] = p[1] + parts[k + 1];
+src/scenes/table/things.ts:1145:const q3 = (p: Vec3): Vec3 => [p[0], p[1], p[2]];
+src/scenes/table/things.ts:1191:  t.data.path = false;
+src/scenes/table/things.ts:1198:  t.p[1] = Math.min(ROOM.ceiling - halfOf(t), ground.y + pileUnder(things.list, t) + halfOf(t));
+src/scenes/table/things.ts:1223:  const under = t.p[1] - half;
+src/scenes/table/things.ts:1392:  let y = t.p[1] + (onMan >= 0 && dy < 0 ? 0 : dy);
+src/scenes/table/things.ts:1511:      if ((g.data?.path && typeof g.data.takeSince !== "number") || !hasKind(g.kind) || isFlat(g)) continue;
+src/scenes/table/things.ts:1515:      const gTop = g.p[1] + halfOf(g);
+src/scenes/table/things.ts:1557:  t.p[1] = y;
+src/scenes/table/things.ts:1590:  !Number.isFinite(p[1]) ||
+src/scenes/table/things.ts:1593:  Math.abs(p[1]) > 1e3 ||
+src/scenes/table/things.ts:1669:const lies = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data?.path;
+src/scenes/table/things.ts:1731:const side = (a: Flat2, b: Flat2, p: Flat2): number => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+src/scenes/table/things.ts:1746:  const k = len2 > 0 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dz) / len2)) : 0;
+src/scenes/table/things.ts:1747:  return hyp2(p[0] - a[0] - dx * k, p[1] - a[1] - dz * k);
+src/scenes/table/things.ts:1758:      const len = hyp2(q[0] - p[0], q[1] - p[1]);
+src/scenes/table/things.ts:1760:      const nx = (q[1] - p[1]) / len;
+src/scenes/table/things.ts:1797:      const len = hyp2(q[0] - p[0], q[1] - p[1]);
+src/scenes/table/things.ts:1799:      const nx = (q[1] - p[1]) / len;
+src/scenes/table/things.ts:1844:    if (t.p[1] - h >= g.p[1] + hg - 1e-4 || g.p[1] - hg >= t.p[1] + h - 1e-4) continue;
+src/scenes/table/things.ts:1893:  if (d.upY === t.p[1] && typeof d.upFrom === "number") t.p[1] = d.upFrom;
+src/scenes/table/things.ts:1908:    const cardTop = card.p[1] + cardHalf;
+src/scenes/table/things.ts:1909:    if (under >= cardTop - 1e-9 || card.p[1] - cardHalf > under + 1e-6 || cardTop - under <= up) continue;
+src/scenes/table/things.ts:1935:  const own = (t: Thing): number => liftBy(cards, t, t.p[1] - halfOf(t));
+src/scenes/table/things.ts:1944:      if (g && pile > 0 && Math.abs(t.p[1] - halfOf(t) - (groundYAt(t.p[0], t.p[2]) + pile)) <= SIM.eps) up = stepped.includes(g) ? liftOf(g, deep + 1) : upOf(g);
+src/scenes/table/things.ts:1956:    t.data.upFrom = t.p[1];
+src/scenes/table/things.ts:1957:    t.p[1] += up;
+src/scenes/table/things.ts:1959:    t.data.upY = t.p[1];
+src/scenes/table/things.ts:2010:    if (!Number.isFinite(p[0]) || !Number.isFinite(p[1]) || !Number.isFinite(p[2])) continue;
+src/scenes/table/things.ts:2013:    if (p[1] >= t.p[1] + halfOf(t)) continue;
+src/scenes/table/things.ts:2021:    out.push({ y: p[1], x: p[0], z: p[2], r: HAND_FLAT.radiusM, hg: HAND_FLAT.belowM });
+src/scenes/table/things.ts:2036:    out.push({ y: g.p[1], x, z, r: radiusOf(g), hg: halfOf(g) });
+src/scenes/table/things.ts:2057:    if (t.p[1] - h >= s.y + s.hg || s.y - s.hg >= t.p[1] + h) continue;
+src/scenes/table/things.ts:2344:  const onSomething = t.p[1] - half <= top + SIM.eps && t.v[1] <= 0;
+src/scenes/table/things.ts:2346:    t.p[1] = Math.min(ROOM.ceiling - half, top + half);
+src/scenes/table/things.ts:2362:      const inward = t.v[0] * slip[0] + t.v[2] * slip[1];
+src/scenes/table/things.ts:2365:        t.v[2] += (SIM.railSlipSpeed - inward) * slip[1];
+src/scenes/table/things.ts:2424:        if (!lid || o.p[1] - halfOf(o) >= lid.y1 || o.p[1] + halfOf(o) <= lid.y0 || Math.abs(o.p[0] - lid.x) >= lid.hx + radiusOf(o) || Math.abs(o.p[2] - lid.z) >= lid.hz + radiusOf(o)) continue;
+src/scenes/table/things.ts:2430:      if (a.p[1] - ha >= b.p[1] + hb || b.p[1] - hb >= a.p[1] + ha) continue;
+src/scenes/table/things.ts:2476:  t.p[1] = Number.isFinite(under) ? under + halfOf(t) : TABLE.feltY + halfOf(t);
+src/scenes/table/things.ts:2494:  t.p[1] = under + halfOf(t);
+src/scenes/table/things.ts:2529:  (t.asleep ? 1 : 0) + (t.heldBy !== null ? 2 : 0) + (t.data?.path ? 4 : 0) + (t.data?.tip === true ? 8 : 0) + 16 * (WHERE_CODE[t.where] ?? 7) + (upOf(t) > 0 ? 128 : 0);
+src/scenes/table/things.ts:2573:    if (p && q && n[o] === p[0] && n[o + 1] === p[1] && n[o + 2] === p[2] && n[o + 3] === q[0] && n[o + 4] === q[1] && n[o + 5] === q[2] && n[o + 6] === q[3] && n[o + 7] === flags) continue;
+src/scenes/table/things.ts:2665:        t.p[1] = Math.min(ROOM.ceiling - halfOf(t), restOf(list, t) + halfOf(t));
+src/scenes/table/things.ts:2760:    topsOf[topsN + 3] = g.p[1] + (size[0] > size[1] ? size[0] : size[1]) / 2;
+src/scenes/table/things.ts:2805:  if (!(copy.p[1] + half + (vy > 0 ? vy : 0) * dt < ROOM.ceiling - IN_AIR_OVER_M)) return false;
+src/scenes/table/things.ts:2810:  if (!(copy.p[1] - half - fall > highestTopNear(x0, z0, r + side) + IN_AIR_OVER_M)) return false;
+src/scenes/table/things.ts:2838:      t.p[1] = t.p[1] + t.v[1] * h / pieces;
+src/scenes/table/things.ts:2850:  t.data.path = false;
+src/scenes/table/things.ts:2852:  if (!Number.isFinite(t.p[0]) || !Number.isFinite(t.p[1]) || !Number.isFinite(t.p[2])) {
+src/shop/cap.ts:42:  const d = [at[0] - head.p[0], at[1] - head.p[1], at[2] - head.p[2]];
+src/shop/cap.ts:112:    if (held || t.data.path === true || (viewCounts && capSees(head, t.p))) row.mayGo = false;
+src/shop/draw3d.ts:2258:      centre: [t.p[0], t.p[1], t.p[2]] as [number, number, number],
+src/shop/draw3d.ts:2435:    now[1] = t.p[1];
+src/shop/draw3d.ts:2443:    return t.asleep === true && t.heldBy === null && !(t.data && t.data.path) && (t.where === "table" || t.where === "floor");
+src/shop/draw3d.ts:2542:      holder.position.set(t.p[0] - scratchMiddle.x, t.p[1] - scratchMiddle.y, t.p[2] - scratchMiddle.z);
+src/shop/draw3d.ts:2704:        cardMesh.position.set(heldPose.p[0], heldPose.p[1], heldPose.p[2]);
+src/shop/draw3d.ts:2711:          OPEN_CARD_FELT_POSE.p[1],
+src/ui/system.ts:106:        min: [hp[0] - r, hp[1] - r, hp[2] - r],
+src/ui/system.ts:107:        max: [hp[0] + r, hp[1] + r + topExtra, hp[2] + r],
+src/ui/system.ts:121:        min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+src/ui/system.ts:122:        max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+src/ui/system.ts:145:      min: [thing.p[0] - hx, thing.p[1] - hy, thing.p[2] - hz],
+src/ui/system.ts:146:      max: [thing.p[0] + hx, thing.p[1] + hy, thing.p[2] + hz],
+src/ui/system.ts:174:    const palm: Vec3 = [p[0] + fwd[0], p[1] + fwd[1], p[2] + fwd[2]];
+src/ui/system.ts:176:      { min: [p[0] - r, p[1] - r, p[2] - r], max: [p[0] + r, p[1] + r, p[2] + r] },
+src/ui/system.ts:186:      min: [thing.p[0] - hx, thing.p[1] - hy, thing.p[2] - hz],
+src/ui/system.ts:187:      max: [thing.p[0] + hx, thing.p[1] + hy, thing.p[2] + hz],
+src/ui/system.ts:198:      if (p[1] - pad < y0) y0 = p[1] - pad;
+src/ui/system.ts:201:      if (p[1] + pad > y1) y1 = p[1] + pad;
+src/ui/system.ts:215:      playerHandCards.some((card) => Math.hypot(card.p[0] - wp[0], card.p[1] - wp[1], card.p[2] - wp[2]) < 0.20);
+src/ui/system.ts:218:      activeSig += `|${side}:c:${Math.round(wp[0] * 50)},${Math.round(wp[1] * 50)}`;
+src/ui/system.ts:222:    const distFromRest = Math.hypot(wp[0] - rp[0], wp[1] - rp[1], wp[2] - rp[2]);
+src/ui/system.ts:232:      activeSig += `|${side}:r:${Math.round(wp[0] * 50)},${Math.round(wp[1] * 50)}`;
+src/ui/system.ts:247:        const tip: Vec3 = [wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]];
+src/ui/system.ts:252:          const d = Math.hypot(t.p[0] - tip[0], t.p[1] - tip[1], t.p[2] - tip[2]);
+src/ui/system.ts:289:      pts.push([wp[0] + fwd[0], wp[1] + fwd[1], wp[2] + fwd[2]]);
+src/ui/system.ts:306:          const inRoom = turn([inHand[0] + pose.p[0], inHand[1] + pose.p[1], inHand[2] + pose.p[2]], h.wrist.q);
+src/ui/system.ts:307:          const wx = inRoom[0] + wp[0], wy = inRoom[1] + wp[1], wz = inRoom[2] + wp[2];
+src/ui/system.ts:327:      min: [thing.p[0] - pad, thing.p[1] - pad, thing.p[2] - pad],
+src/ui/system.ts:328:      max: [thing.p[0] + pad, thing.p[1] + pad, thing.p[2] + pad],
+src/ui/system.ts:356:  const to: Vec3 = [eye[0] - wrist.p[0], eye[1] - wrist.p[1], eye[2] - wrist.p[2]];
+src/ui/system.ts:653:        min: [hp[0] - r, hp[1] - r, hp[2] - r],
+src/ui/system.ts:654:        max: [hp[0] + r, hp[1] + r + topExtra, hp[2] + r],
+src/ui/system.ts:685:    if (t.kind !== "card" || !t.data.path || t.where === "away") continue;
+src/ui/system.ts:929:  const ay = from.p[1] - eye[1];
+src/ui/system.ts:932:  const by = to.p[1] - eye[1];
+src/ui/system.ts:943:    from.p[1] + (to.p[1] - from.p[1]) * t,
+src/ui/system.ts:1115:        cache.headP = [hp[0], hp[1], hp[2]];
+src/ui/system.ts:1254:                  Math.hypot(pre.prevP[0] - prevSpk.p[0], pre.prevP[1] - prevSpk.p[1], pre.prevP[2] - prevSpk.p[2]) < 0.01);
+src/ui/system.ts:1255:              const eyeDist = Math.hypot(hp[0] - pre.eyeP[0], hp[1] - pre.eyeP[1], hp[2] - pre.eyeP[2]);
+src/ui/system.ts:1292:                  Math.hypot(slot.place.p[0] - prevSpk.p[0], slot.place.p[1] - prevSpk.p[1], slot.place.p[2] - prevSpk.p[2]) < 0.01);
+src/ui/system.ts:1294:                const eyeDist = Math.hypot(hp[0] - slot.eyeP[0], hp[1] - slot.eyeP[1], hp[2] - slot.eyeP[2]);
+src/ui/system.ts:1368:                prevSpkFinal.p[1] - found.p[1],
+src/ui/system.ts:1374:                found.p[1] - eyes.eye[1],
+src/ui/system.ts:1379:                prevSpkFinal.p[1] - eyes.eye[1],
+src/ui/system.ts:1619:          eyeP: [hp[0], hp[1], hp[2]],
+src/ui/system.ts:1621:          prevP: lastPlace ? [lastPlace.p[0], lastPlace.p[1], lastPlace.p[2]] : null,
+src/ui/system.ts:1657:      const palm: Vec3 = [reachWrist.p[0] + fwd[0], reachWrist.p[1] + fwd[1], reachWrist.p[2] + fwd[2]];
+src/ui/system.ts:1690:            min: [hp[0] - r, hp[1] - r, hp[2] - r],
+src/ui/system.ts:1691:            max: [hp[0] + r, hp[1] + r + topExtra, hp[2] + r],
