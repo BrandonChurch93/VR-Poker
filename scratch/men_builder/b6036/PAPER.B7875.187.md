@@ -1,0 +1,19 @@
+PAPER.B7875.187: my own default under B7875 8, third and last. C129, and the tests that import the reach: which ran on the chain, with their seconds. It sets PAPER.B7904.179 (e) 5 right.
+The men's builder. 03:01 PM MT, Dec 14 (TZ=America/Boise date). From my own RUN papers of Dec 12 and by git on my clone (forecasts .184, .185, .186 each pushed first). No start. It calls nothing MET.
+
+MISSES, MINE, FIRST
+- C129. PAPER.B7904.179 (e) 5, PAPER.B7875.181 3 and 4 and my 2:57 PM mail say tests/scene.vince.body-wholestep.test.ts was never run on f7018a58 and name it a red risk. WRONG. It WAS run there on Dec 12, 10:25:39 to 10:30:06 AM MT (RUN.B7087.2, checkout f7018a58, tree clean): 264.53 s, exit 0, 6 passed and 3 expected fail of 9 (the three talk rows are marked so of record). The reach's row GREEN on the three nights: the share changes on 249, 514 and 494 whole-step ticks and on 0 off-step ticks; his right hold over 0.01 mm with it: 0. "Every such change falls on a whole-step tick." RUN.B7075.2, eight minutes older, said NOT READ, and I read no further.
+- PAPER.B7875.181's by-file reasoning stands as reasoning; its 3 in 10 is answered: NOT RED, MEASURED on scratch on Dec 12. Its mend on paper is not needed.
+- BV2 FELL; BW1 STOOD (47016648, Dec 9, 8:43 PM MT, is 48 commits UNDER 0743e0b4; so 0743e0b4 stays the newest joined commit my clone holds). BU1, BU3 STOOD; BU2 STOOD by the lines read (below).
+- My read of the RUN papers was cut at 60 lines; it ended inside RUN.B7142.2. Papers after it were not read for this.
+
+THE TESTS THAT IMPORT THE REACH on f7018a58 (git grep): 14 test files and 3 helpers or scratch (tests/men.reach.helpers.ts, tests/men.padsin.helpers.ts, my scratch row tests/men.heldpush.test.ts). Between 0743e0b4 and f7018a58 the folder tests differs by four files added and nothing else.
+RUN ON THE CHAIN, from the gate on (MEASURED, Dec 12)
+- tests/men.wrists60.test.ts: on 8e8ca908 402.35 s, on 6f4e741c 398.49 s, on f7018a58 402.08 s; 6 passed of 6, no line over 60 mm.
+- tests/men.reach.test.ts: on the lift 327 s, on 8e8ca908 327.89 s, on 6f4e741c 322.08 s; 10 passed of 10. NOT run on f7018a58 itself.
+- tests/men.reach-aftertopup.test.ts: on 6f4e741c 4.98 s, 2 passed of 2. NOT run on f7018a58.
+- tests/scene.vince.body-wholestep.test.ts: on f7018a58 264.53 s, green as above.
+- Beside them, no importer but of the men's rows: tests/men.rowswhole.test.ts on 8e8ca908 157.04 s and on 6f4e741c 154.21 s, 3 passed of 3. The count tests/men.padsin.test.ts 275.03 to 283.83 s. The type check 6 s.
+NEVER RUN ON THE CHAIN from the gate on, by the lines read (10 of the 14): tests/men.followhand, men.headdrawn, men.joinread, men.moneyhand, men.pacebefore, men.pacejoin, men.reachjoins, men.reachlook, men.sipcuts, scene.donnie.body-wholestep. Seconds I hold for some, on ANOTHER base (beff21c1 over 47016648, Dec 12): men.moneyhand 487.42 s (15 passed); men.reachlook 14.89 s; men.reachjoins 25.77 s; men.pacejoin 60.83 s; men.sipcuts about 237 s (STATED in my paper). men.followhand, men.headdrawn, men.joinread, men.pacebefore, scene.donnie.body-wholestep: NOT IN HAND.
+A HISTORY THAT BEARS ON THEM: R2 058b0574 ALONE was red on tests/men.reach.test.ts line 108 (6 failed, 4 passed; Vince's nearest pad at the touch 36.5 mm against 30); with way one over it the file read 10 passed. So way one is not only the look: the test of record read green with it and red without (on R2 alone; whether the red was way one's to mend or trial A's order is in RUN.B6841 and RUN.B6886.2, not re-read here).
+SO (e) reads now: priced on f7018a58 itself: type check 6, the count 281, wrists60 402, Vince's wholestep 265: 954 s by this sum. Priced on the chain under it: men.reach 322 to 342, reach-aftertopup 5. Priced on another base: 826 s for five more. Unpriced: five files and the table's row.
