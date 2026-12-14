@@ -27,7 +27,7 @@ nothing painted, no setting chosen.
    352 of 356; there 355). That three px move parts one and two
    by 0.002 is my guess of the cause, NOT read.
 5. [Mended in place after the push at 525c462e3: eight table
-   rows stood over 76 columns; I had left table rows out of my
+   rows stood over 76 columns (a ninth mended after); I had left table rows out of my
    own width check. The lights' table is now two, cheek and jaw;
    one row's label is shortened. No number changed.]
 
@@ -88,7 +88,7 @@ In levels, dark px out; each row LESS as drawn.
 |---|---|---|---|---|---|
 | as DRAWN | 1.1145 | 0.9993 | 0.9688 | 0.9919 | |
 | the plain paint laid | -0.0124 | 0.0204 | -0.0118 | 0.0046 | 0.0204 |
-| floor READ, no fitted number | -0.0001 | 0.0002 | 0.0000 | -0.0007 | 0.0007 |
+| floor READ, none fitted | -0.0001 | 0.0002 | 0.0000 | -0.0007 | 0.0007 |
 | floor = the bounce alone | 0.0048 | -0.0076 | 0.0034 | -0.0021 | 0.0076 |
 | floor 0.13 (a fit) | 0.0008 | -0.0012 | 0.0010 | -0.0012 | 0.0012 |
 | floor 0.14 (a fit) | -0.0008 | 0.0013 | -0.0002 | -0.0007 | 0.0013 |

@@ -12740,6 +12740,50 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   file). Touches the measure's sums; no line and no setting
   proposed. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+397. Added 2:22 PM MT Dec 14: B7876 6, own list, why 0.14: the gate's floor read in film at rest.
+  The floor is the lamp's bounce and the fill by their own kept stills; with no fitted number the sum gives the measure's four as drawn to 0.0007; one setting, no blind trial.
+  Item 397 (B7876 6, own list, why 0.14): IN FILM AT REST THE
+  GATE'S FLOOR IS THE LAMP'S BOUNCE AND THE FILL, READ BY THEIR
+  OWN KEPT STILLS; THE SUM WITH NO FITTED NUMBER GIVES THE
+  MEASURE'S FOUR AS DRAWN TO 0.0007. Rule, tool b7876.floor.py
+  and F298 to F301 at c5e306de8; paper B7876_6_1_1_IN_FILM_AT_RE
+  ST_THE_GATES_FLOOR_IS_THE_BOUNCE_AND_THE_FILL_READ_BY_THEIR_OW
+  N_KEPT_STILLS_THE_SUM_WITH_NO_FITTED_NUMBER_GIVES_THE_MEASURES
+  _FOUR_AS_DRAWN_TO_0_0007_ONE_SETTING_NO_BLIND_TRIAL.md with
+  b7876_floor.reads.json (sha 61588379) at 525c462e3, mended in
+  place for width at 60bc08007 and after.
+  MISSES, first: I fitted a floor (0.13 to 0.15) and scaled the
+  bounce by 1.2 in three papers today without listing my own
+  folders, while B7355's four stills (Dec 12), each with one
+  light at 0, lay in /dev/shm/s1/b7355; the rule paper's 'found
+  at 2:18 PM' was not read from a clock; nine table rows stood
+  over 76 columns because I left tables out of my own width
+  check (mended, no number changed); not blind (I held 0.13 to
+  0.14 and the bounce's medians), and the sum's shape was chosen
+  with the drawn in hand, so no trial; the drawn's four read
+  1.1145, 0.9993 here against 1.1127, 1.0014 in B7869_4_2_1 on
+  three cheek px fewer (px burnt in any of eight stills out):
+  the cause is my guess, NOT read.
+  FOUND: by file a hemisphere light adds to irradiance, not to
+  the direct light the gate reads (three's lights_fragment_begin
+  line 190; lights.ts 967, 969, 1504): the fill and the lamp's
+  bounce are both hemisphere lights. Lightness on the px, the
+  knee undone, box medians: the bounce (A less N) 0.1005 cheek,
+  0.1160 jaw (by B2 less A 0.1008, 0.1203; box means agree to
+  1.0002, 0.9742); the fill (A less H) 0.0183, 0.0212, 0.18 of
+  the bounce in every box; THE FLOOR READ 0.1185, 0.1372. With
+  that floor px by px and no fitted number: cheek 0.9923 (drawn
+  0.9921), jaw 1.0123 (1.0123), in levels; the measure's four
+  less as drawn -0.0001, 0.0002, 0.0000, -0.0007. The bounce
+  alone: 0.0048, -0.0076, 0.0034, -0.0021; fitted 0.13: largest
+  0.0012; 0.14: 0.0013; plain paint: 0.0204. On two thirds of
+  the cheek box the light with the felt at 0 IS the floor. F298
+  to F301 STOOD. Open: laughing; rough (a fit still); which
+  light gives the rest of the jaw's direct light (0.0846 of
+  0.1437 is the top and the man's fill); a setting the sum has
+  not seen. Touches the measure's sums; no line and no setting
+  proposed. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
