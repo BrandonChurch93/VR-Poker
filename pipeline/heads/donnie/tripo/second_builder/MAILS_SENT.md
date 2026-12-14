@@ -2652,3 +2652,22 @@ No bar MET. Root free 1999 MB. By pgrep nothing runs. I stop until ruled.
 SENT, both mails on B7792, by 10:10 AM MT Dec 14, high priority, delivered, no
 attachment: the first (item 3, 149 words by wc -w, words at df3851169);
 the second (item 4 (v) to (vii), 149 words, words at 990d12036).
+
+## Mail on B7796, words committed before sending, 10:21 AM MT Dec 14
+
+(149 words by wc -w)
+
+B7796 3, 10:21 AM MT. MISSES FIRST: three of six forecasts FELL; part two's
+range at 4 px NOT HELD. Paper b2cafe50e.
+(i) PART TWO: cheek box's drawn lightness over jaw box's reads the front
+copy's 1.054 rest, 1.080 laugh. Placed 0.82 to 0.87; repaint 0.83 to 0.88:
+0 of 8.
+(ii) WHY: first the PICTURE, the head's: paint under the cheek box is 0.80
+of the jaw's; red the same, green 0.66, blue 0.74. The rest, light and
+normals, 0.90 at rest, 1.02 to 1.04 laughing; lights.ts l.1504, l.1511, the
+light's. NOT PARTED without a start.
+(iii) Cap alone at 1.35 film, 1.56 rough: four inside part one by sum,
+WEAK; part two unmoved. Wanted: green and blue raised, a weaker cap. A
+search follows with (iv), (v); the front copy opened again for part two's
+range.
+No bar MET. Root free 1996 MB. By pgrep nothing runs.
