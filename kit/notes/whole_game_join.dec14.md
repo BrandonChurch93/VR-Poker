@@ -965,3 +965,9 @@ on a pipe for a tool my papers name; no start, no fetch, no object written; unde
 Forecast: (a) NOT HELD as a ruling on that way by name; my line of Dec 11 rests on my standing rule
 that I choose no value (B3676) and on B6252 (5)'s own bounds. (b) the gate is the kit's own tool run by
 the builder on his branch; its seconds for these three: UNKNOWN to me unless a builder stated them.
+
+One read more, named before it is made (4:49 PM by the watch's last clock, not read again): my Dec 11 paper
+(film_rows_scratch_b6268.a6f6f697.print.txt l.41) says the live page's tier is rough unless the address says
+otherwise (src/main.ts line 79, read then on the scratch). My reload page of B7955 left that line out. I
+read it at the joined top: `git show 07307998:src/main.ts | sed -n '70,90p'`, on a pipe, under 1 s, 0 MB.
+Forecast: the same default, a line or two off.
