@@ -2798,3 +2798,18 @@ holds. Nearest: grey bounce by 3, red at ceiling, miss 0.0077, with 58 in
 burnt px; a burnt cheek reads toward the ranges. Guard: your ruling names
 my (xi) mail at 11:07 AM; my paper has 11:06 AM. No bar MET. By pgrep
 nothing runs. The start's tool follows.
+
+## Mail on B7816 2 (the one start), words committed before sending, 11:23 AM MT Dec 14
+(146 words by wc -w)
+
+B7816 2, the one start, 11:23 AM MT, root 1980 MB free. MISSES first: NO
+still was drawn; none of the twelve reads exists; the start is SPENT. My
+command line was written wrongly (the sandbox said it stopped background
+processes; by ps it ran on) and I worked beside it (a paper, a push; no
+sum). Why it was slow is NOT KNOWN. Gates before: 15 OK, pgrep 0, memory
+4,888 MB, root 1,981. How far: the film laugh served the scratch head,
+ready at 13.8 s, the page named the laugh at tick 3671, then the tool's
+wall at 140 s during the still; exit 1; the other three NOT BEGUN; no
+retry. Least memory 2,162 MB. The make: paintable, 2 in 100 texels clipped.
+Papers 1c2cb4117, 6b7197f1c, 348851a8b; item 0ec157804. Nothing placed. No
+bar MET. By pgrep nothing runs. 3 (a), (b) follow.
