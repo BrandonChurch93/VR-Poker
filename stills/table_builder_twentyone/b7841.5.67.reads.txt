@@ -23,3 +23,31 @@ SEARCH AND READ, NAMED BEFORE THEY ARE MADE
  s2 cards.ts 364 to 388: when the way is done the
     thing is laid by layAt and its data.path is
     taken off within those lines.
+
+c1 AND r1 MADE 4:06:29 PM MT; written 4:06:45 PM MT.
+FALLEN, written before anything further:
+ s2 FELL in its second half: at line 364 to 365 the
+    thing whose way is done is laid by layAt(things,
+    t, at.p[0], at.p[2], at.q); no line of 364 to
+    388 takes data.path off (377 to 388 begin the
+    deal).
+ s1: goTicksBy is named in ONE file, handsteps.ts,
+    on lines 263, 305 and 316; where it is defined
+    is not told by the search.
+ ALSO READ: line 370: while the way is not done and
+ the tick is past the thing's data.pathT0, its
+ where is set to "air"; 371 to 372: its place and
+ turn are set to the way's.
+READS MORE, NAMED BEFORE THEY ARE MADE (the top)
+ c2 git grep -n -E '(const|function) layAt' 07307998
+    -- src/scenes/table/things.ts | cut -d: -f2,3
+ r2 things.ts, 16 lines from the line c2 names,
+    each cut at 200.
+ r3 src/scenes/table/handsteps.ts lines 256 to 272,
+    each cut at 220.
+ FORECAST
+ s3 layAt takes data.path off the thing and sets
+    its where to "table" within its first 16 lines.
+ s4 goTicksBy is defined at handsteps.ts 263 and
+    gives a count of ticks from a move's own
+    numbers.
