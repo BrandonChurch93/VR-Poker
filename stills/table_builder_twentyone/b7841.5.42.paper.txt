@@ -1,0 +1,67 @@
+MY OWN DEFAULT, ENTRY 42: MY SCRATCH TREE OLD DIFFERS
+FROM THE TOP IN THREE FILES AND NO OTHER, AND ONE
+CHANGE ALONE OF THEIRS MOVES A LEAVING TICK. The
+table's second builder. Written 3:19:56 PM MT, Monday
+December 14. Reads by file and one count (B7905 1 b);
+no start; no removal; nothing typed in any file of
+record. The reads, the count and the forecasts were
+pushed first (966e654b, fbfbe87a: b7841.5.42.reads.
+txt). The files are the first table's builder's; I
+send him nothing; the lead carries. OLD is my scratch
+tree; nothing is offered. Headset: UNKNOWN.
+
+READ AND COUNTED
+ git diff -U2 07307998 cea4e0a2 -- src/scenes/table/
+ money.ts (3:18:49 PM MT): two hunks, 2 lines changed
+ each way.
+ git diff -U2 07307998 cea4e0a2 -- src/scenes/table/
+ onmove.ts (3:18:49 PM MT): 57 lines of diff, two
+ hunks.
+ git diff --name-only 07307998 cea4e0a2 -- .
+ ':!*KEY*' | wc -l gave 3; the same through grep -v
+ '^src/scenes/table/' | wc -l gave 0 (3:19:25 PM MT).
+
+ALL THAT OLD CHANGES AGAINST THE TOP (with fa3b09b2)
+ 1. handsteps.ts: a constant POT_APART_TICKS = 3.
+ 2. handsteps.ts, aloneSteps: for a move of kind
+    "pot" with nth over 0 the drawn way is cut at the
+    later of known and move.first + nth x 3 + 1; on
+    the top at known for every piece.
+ 3. money.ts, potTo: the constant where a 3 stood in
+    delayTicks (k x 3 on both: the things' ways are
+    not changed), and its import line.
+ 4. onmove.ts, landingOf: a stack's landing place is
+    raised by what is still on its way to lie under
+    it (a new underYet, marked SCRATCH: typed, not
+    run, not type-checked, in its own comment), and
+    one import line for it.
+ No other file differs between the two trees.
+
+WHAT STANDS FROM THIS
+ a. Of the four changes one alone moves the tick a
+    piece is drawn leaving: number 2, aloneSteps.
+    Number 4 moves a height at the landing place.
+ b. So the top's one tick for the whole pot against
+    OLD's tick a piece, in all six pots of cd352b9f,
+    lies between these two trees in that one change
+    or in nothing: the trees differ in nothing else.
+    This is by count of what differs, NOT a reading
+    of which giver each pot goes by.
+ c. ONE CORRECTION LINE to 378b6ae0 (b7841.5.41.
+    paper.txt): "by my probe's field they do not go
+    by it" says more than the field tells. The field
+    marks one pot; what it is taken from was not read
+    there; the count above stands against it for the
+    other five. No number mailed rests on that line.
+
+FORECASTS
+ FELL: m3 (onmove.ts changes no leaving tick).
+ STOOD: m1, m2, n1.
+
+WHAT THIS PAPER DOES NOT TELL
+ By which giver the five pots marked "[hand]" go on
+ either tree (not read). Whether OLD's ticks follow
+ change 2's sum piece by piece (a sum on prints in
+ hand; my next). Whether the top's one tick is meant.
+ What is seen from a seat. Any bar. FOUND, NOT
+ MENDED; nothing chosen, offered or laid.

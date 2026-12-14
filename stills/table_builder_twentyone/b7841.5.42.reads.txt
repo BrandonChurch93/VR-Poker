@@ -43,3 +43,6 @@ ONE CHECK MORE, NAMED BEFORE IT IS MADE:
  n1 the first count is 3 and the second 0: OLD
     differs from the top in the three files read and
     in no other.
+
+THE CHECK c2 MADE 3:19:25 PM MT; written 3:19:56 PM MT.
+ No forecast fell: n1 STOOD (3 and 0).
