@@ -11538,6 +11538,36 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   new finding was wrong. F171, F173 STOOD; F172, F174 FELL. No
   bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+367. Added 11:44 AM MT Dec 14: B7820 2: by the rule on burnt px the least setting is a TIE; the
+  setting of (b) holds the three by 0.000058; falls on all four.
+  Item 367 (B7820 2): BY THE WORKING RULE ON BURNT PX THE LEAST
+  SETTING IS A TIE; THE SETTING OF (b) HOLDS THE THREE BY
+  0.000058 AND FALLS ON ALL FOUR. By sum; no start, nothing
+  painted, no copy opened. Rule and forecasts B7820_0 at
+  269f4f9b9; tool b7820.rule.py at 21d220e53; paper B7820_1_THE_
+  RULE_ON_BURNT_PX_THE_LEAST_SETTING_IS_A_TIE_THE_SETTING_OF_B_H
+  OLDS_THE_THREE_BY_58_MILLIONTHS_AND_FALLS_ON_ALL_FOUR.md at
+  1b99e1a12; sum b7820_rule.reads.json.
+  MISSES, first: the setting of (b) clears the tie's line
+  (0.00005) by eight millionths and my mail of 11:31 AM said it
+  holds both ways with no such word; the top of the scale read
+  as 255 (254.5 or over in the sum); burnt counted after the
+  sum's tone, not on a drawn still; a working rule, not the
+  measure of record.
+  FOUND: burnt share of the cheek box, the same at both
+  settings: film rest 0.0028 (1 of 356), film laugh 0, rough
+  laugh 0.0039 (1 of 256), rough rest 0.0029 (1 of 347); the jaw
+  box and the box under it none; no box BURNT. The least
+  setting: the three A TIE (least room -0.000012, film rest's
+  part two with burnt px out; 0.000759 with them in); all four
+  FALLS (the half under by 0.0202 on the rests). The setting of
+  (b): the three HOLDS both ways, least room 0.000058 (rough
+  laugh's part one, 1.0274 against 1.0273); all four FALLS (the
+  half under by 0.0062 on the rests, over by 0.0053 on the rough
+  laugh). Of 30,375 settings round them 742 hold the three by
+  the rule (greatest room 0.0100) and none all four (least miss
+  of the half 0.0056). F175 STOOD. Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

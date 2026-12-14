@@ -9392,3 +9392,7 @@ your own paper, your paper stands and you say which in your next mail.
 ## B7820 3 (iii), first half, answered on paper (the five were read already; my finding of 11:35 AM was wrong), 11:39 AM MT Dec 14 (B7820; item 366)
 
 Paper B7816_3_4_1 at a2d896d00 (reads, rule and forecasts 2f4879daf), pushed before B7820 was read. The tool sorts nothing; B7792_1's table read all 25 one by one. Of the six files whose four lists are empty three parse the head (collargap l.72, outsidesip l.45, wrists60 l.96) and three only name it. 17 and 5 stands. None of the six would turn under a repaint of the picture's texels alone. Five replaces say the finding of item 365 was wrong. F171, F173 STOOD; F172, F174 FELL. Next forecast F175; next item 367.
+
+## B7820 2 answered on paper (the least setting a TIE; the setting of (b) holds the three by 0.000058 and falls on all four), 11:44 AM MT Dec 14 (B7820; item 367)
+
+Paper B7820_1 at 1b99e1a12 (rule and forecasts 269f4f9b9, tool 21d220e53, sum b7820_rule.reads.json). Burnt share of the cheek box 0.0028, 0, 0.0039, 0.0029 (one px each), the same at both settings; no box BURNT. The least setting: the three a TIE (-0.000012), all four FALLS (the half by 0.0202). The setting of (b): the three HOLDS both ways by 0.000058, all four FALLS (the half by 0.0062). Of 30,375 round them 742 hold the three, none all four. F175 STOOD. Next forecast F179; next item 368.
