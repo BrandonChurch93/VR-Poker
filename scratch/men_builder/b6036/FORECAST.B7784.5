@@ -1,0 +1,5 @@
+FORECAST.B7784.5, the men's builder, 9:40 AM MT, Dec 14. A fourth and last WIDENING for B7784 (4)(ii). On paper; no start; nothing typed.
+Of FORECAST.B7784.4: C1 STOOD in part: frameOf (pose.ts l.31 to 35) gives seat [x, 0, z] and forward = toward (0, 0); the numbers come from seatPlace, not yet read. V2 read: in the file's space, idle-at-the-table.1 holds hand_L at 0.195, 0.835, 0.299 (middle fingertip bone 0.087, 0.815, 0.394) and hand_R at -0.147, 0.812, 0.260 (tip -0.029, 0.789, 0.342), the same on every key; push-a-bet.1, call.1 and raise.1 carry hand_R out to about -0.04, 0.80 to 0.84, 0.42 to 0.43 (tip 0.04, 0.73 to 0.78, 0.52 to 0.54) and back.
+READS on fc90fc8d: W1. git grep -n -B3 -A14 'const seatPlace' -- src/scenes/sal/puppet/pose.ts (cut 240). W2. config/showcase.json l.622 to 664 (cut 220).
+SUM after: world z = seat z - (file x)(forward x) + (file z)(forward z), python3 on typed numbers.
+FORECAST (5 in 10): D1. Donnie's seat has world z over 0 (he sits on the player's side of the table's middle). D2. his left hand takes the lift whole (z over 0.24) and his right hand a part at rest; at a bet the right hand goes toward the middle and loses lift.
