@@ -1,0 +1,39 @@
+DISK: 1,836 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7802 3 (xvii), the next paper: every drawn kind of the table's loose things against its kind's box (my mail of 10:50 AM read the stack alone); and menInOrder's order, left NOT READ at 10:54 AM.
+FOUND: by two reads that agree to 0.005 mm, six kinds are drawn over their box by more than 1 mm, three under it by more than 2 mm; the card is drawn 1.20 mm thick where its box is 0.3 mm. menInOrder is Donnie, Vince, Sal.
+PAPER: agent/blender-table-trial-payhold0743 834231aa8e1fe440daa24f6615d52b40fd635adb, entries 45.315, 45.316; kit/notes/b7798/sum28.py, sum28.out.txt.
+GUARD: none.
+
+BY FILE on 8f1ae744. No start, no line typed, nothing written by the read. Forecast first (45.315).
+- src/game/numbers.ts l.67: menInOrder is the config's order without "You". So my 10:54 AM order of the antes stands by file.
+- the boxes: kinds.ts l.37 to l.62. The drawn: draw.ts l.442 to l.462 names 20 meshes of public/models/table/table_props.film.glb and .rough.glb.
+- road 1: pipeline/blender/table/table_props.film.stats.json and .rough.stats.json (boundsYUp). Road 2: the JSON part of each .glb. 19 kinds read by both; worst difference 0.005 mm.
+FILM, drawn less box, mm (long, high, across):
+- cigar_box 0.00, +145.45, +44.63 (the lid, already on the list).
+- beer_case -27.00, +18.00, -34.00.
+- peanut_bowl 0.00, +9.84, 0.00.
+- cigar_cutter +8.80, 0.00, +1.00.
+- bottle_opener +3.20, +4.60, -0.40; its foot 0.20 mm under the box's foot.
+- matchbook 0.00, +3.06, 0.00.
+- card 0.00, +0.90, 0.00: top +0.45, foot -0.45 mm.
+- stack +0.97, +0.35, +0.28; lighter -0.70, +0.96, 0.00; cap +0.61, 0.00, +0.68.
+- keys -9.32, -2.60, -30.08; peanut 0.00, -0.40, -4.40; whiskey_bottle -1.84, 0.00, -1.84.
+- roll, glass, beer_bottle, ashtray, die, cigar: 0.00 in all three.
+ROUGH differs from film in 9 kinds, each by under 2 mm (the list is in 45.316).
+BY BOUNDS ALONE. NOT READ: whether draw.ts fits, lifts or scales a kind at the draw (cards have a way of their own there); the meshes' outlines; what any of it shows from the seat. Whether a bar asks otherwise: UNKNOWN.
+FORECASTS: "Donnie, Vince, Sal": STOOD. "3 or more over by more than 1 mm": STOOD (6). "The card within 0.5 mm": FELL (+0.90 high). "The roll within 2 mm": STOOD. "None under by more than 2 mm": FELL (keys, beer_case, peanut). "The roads agree to 0.01 mm": STOOD.
+SLIP: the NOT MET line Added 45.316 says rough differs "in 8 kinds"; it is 9. I set a note beside it in the next paper; nothing is taken off.
+Files opened outside the table's folder: src/game/numbers.ts (4 lines), the two .glb (JSON part), the two stats.json. None of the men, of src/hands, of src/shop or of a head; nothing inside references/approved.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:56 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 834231aa, 10:56:25 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 834231aa, kit/notes/NOTMET.table.md, 133 lines; nothing taken off; one Added, 45.316.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: how draw.ts sets a card and a stack at the draw (the writer of an instance), by file; then the next line of NOT MET a paper can move.
+Nothing named, offered or laid. No bar MET.
+Sent 10:56:53 AM MT, Dec 14.
