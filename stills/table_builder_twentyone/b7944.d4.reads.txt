@@ -36,3 +36,32 @@ THE SUM, NAMED WHOLE BEFORE IT IS MADE
  t3 C's seed 1987 print has as many as OLD's.
  t4 OLD's, N's and A's seed 2 prints have 1 or
     more each.
+
+THE SUM MADE 4:36:00 PM MT; written 4:36:23 PM MT.
+ FELL, written before anything further: t1 (the
+ top's seed 1987 print has 2 such pieces, stack.
+ Sal.19 in the 11th pot, last tick 62,833, and
+ stack.Vince.27 in the 16th, 89,998; its seed 2
+ print has 1, stack.Vince.9 in the 12th, 69,872).
+ STOOD: t2 (OLD 4, N 4, in 4 pots), t3 (C 4), t4
+ (OLD, N and A 4 each, in 3 pots).
+ Pieces, a pot: 388 on each seed 1987 print, 200 on
+ each seed 2 print; none undrawn at its last row.
+ MY SUM COUNTS "apart" BY THE PRINT'S FIGURES (two
+ places of a mm): it does not tell how far.
+ONE SUM MORE, NAMED WHOLE BEFORE IT IS MADE (the
+ same eight prints in the same order; the gap at
+ each such piece's last row)
+ for f in (the eight); do awk -F'\t' '/^PUSH/{p++;
+ next} $1~/^[0-9]+$/{k=p" "$2; ap[k]=($5~/[0-9]/&&
+ $4!=$5); split($4,w,","); split($5,d,","); g[k]=
+ sqrt((w[1]-d[1])^2+(w[2]-d[2])^2+(w[3]-d[3])^2);
+ la[k]=$1; c[k]++} END{printf "%s:",substr(FILENAME
+ ,1,9); for(k in ap)if(ap[k])printf " [%s last %s
+ rows %d gap %.2f]",k,la[k],c[k],g[k]; print ""}'
+ $f | cut -c1-250; done
+ FORECAST
+ u1 the pieces that are on the top's prints too
+    (stack.Sal.19, stack.Vince.27, stack.Vince.9)
+    have a gap under 1 mm on every print.
+ u2 the others have a gap over 100 mm.
