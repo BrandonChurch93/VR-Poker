@@ -1,0 +1,505 @@
+{
+ "what": "B7796 3 (iii), 4 (iv): both parts on the copies as placed and moved 4 px; a search over a second repaint on paper; no start, no head file",
+ "copies": {
+  "P3side": {
+   "sha256, first 8": "c88eacf0",
+   "as placed": {
+    "one, every px": 1.0525,
+    "one, dark px out": 1.0577,
+    "two, every px": 1.001,
+    "two, dark px out": 0.9707,
+    "red alone, dark px out": 1.0108
+   },
+   "moved 4 px, 13 readings: least, most": {
+    "one, every px": [
+     1.0364,
+     1.0638
+    ],
+    "one, dark px out": [
+     1.0458,
+     1.065
+    ],
+    "two, every px": [
+     0.9611,
+     1.056
+    ],
+    "two, dark px out": [
+     0.9562,
+     0.9925
+    ],
+    "red alone, dark px out": [
+     1.0012,
+     1.0245
+    ]
+   }
+  },
+  "F3rest": {
+   "sha256, first 8": "0fdc9fa0",
+   "as placed": {
+    "one, every px": 1.0828,
+    "one, dark px out": 1.0915,
+    "two, every px": 1.1727,
+    "two, dark px out": 1.0541,
+    "red alone, dark px out": 1.1183
+   },
+   "moved 4 px, 13 readings: least, most": {
+    "one, every px": [
+     1.0639,
+     1.1004
+    ],
+    "one, dark px out": [
+     1.0731,
+     1.1081
+    ],
+    "two, every px": [
+     1.0799,
+     1.2675
+    ],
+    "two, dark px out": [
+     1.022,
+     1.0896
+    ],
+    "red alone, dark px out": [
+     1.0913,
+     1.1482
+    ]
+   }
+  },
+  "F3laugh": {
+   "sha256, first 8": "0fdc9fa0",
+   "as placed": {
+    "one, every px": 1.0484,
+    "one, dark px out": 1.0641,
+    "two, every px": 1.2407,
+    "two, dark px out": 1.0795,
+    "red alone, dark px out": 1.1238
+   },
+   "moved 4 px, 13 readings: least, most": {
+    "one, every px": [
+     1.0164,
+     1.0749
+    ],
+    "one, dark px out": [
+     1.0273,
+     1.0934
+    ],
+    "two, every px": [
+     1.1202,
+     1.3703
+    ],
+    "two, dark px out": [
+     0.9624,
+     1.1951
+    ],
+    "red alone, dark px out": [
+     1.0217,
+     1.2221
+    ]
+   }
+  }
+ },
+ "do the copies agree: for each part and each two copies: the greater least, the lesser most, whether they share a number": {
+  "one, dark px out": {
+   "P3side and F3rest": [
+    1.0731,
+    1.065,
+    false
+   ],
+   "P3side and F3laugh": [
+    1.0458,
+    1.065,
+    true
+   ],
+   "F3rest and F3laugh": [
+    1.0731,
+    1.0934,
+    true
+   ]
+  },
+  "two, dark px out": {
+   "P3side and F3rest": [
+    1.022,
+    0.9925,
+    false
+   ],
+   "P3side and F3laugh": [
+    0.9624,
+    0.9925,
+    true
+   ],
+   "F3rest and F3laugh": [
+    1.022,
+    1.0896,
+    true
+   ]
+  },
+  "red alone, dark px out": {
+   "P3side and F3rest": [
+    1.0913,
+    1.0245,
+    false
+   ],
+   "P3side and F3laugh": [
+    1.0217,
+    1.0245,
+    true
+   ],
+   "F3rest and F3laugh": [
+    1.0913,
+    1.1482,
+    true
+   ]
+  }
+ },
+ "part two's ranges used (the front copy at 4 px): rest, laugh": [
+  [
+   1.022,
+   1.0896
+  ],
+  [
+   0.9624,
+   1.1951
+  ]
+ ],
+ "cells": {
+  "filmRest": {
+   "the first repaint as a pair, by this cell's px before tone (r, g, b)": [
+    0.8603,
+    1.1317,
+    1.1383
+   ],
+   "CHECK: the model at that pair (red; the mean of green and blue): part one, part two; the still with the repaint reads": [
+    [
+     1.1382,
+     0.8353
+    ],
+    [
+     1.1379,
+     0.835
+    ]
+   ],
+   "as it stood by the model (1, 1): part one, part two": [
+    1.275,
+    0.8175
+   ],
+   "pairs of the grid inside part one; inside part two; inside both": [
+    169,
+    778,
+    0
+   ]
+  },
+  "filmLaugh": {
+   "the first repaint as a pair, by this cell's px before tone (r, g, b)": [
+    0.8609,
+    1.132,
+    1.1412
+   ],
+   "CHECK: the model at that pair (red; the mean of green and blue): part one, part two; the still with the repaint reads": [
+    [
+     1.0803,
+     0.875
+    ],
+    [
+     1.0805,
+     0.8744
+    ]
+   ],
+   "as it stood by the model (1, 1): part one, part two": [
+    1.2028,
+    0.8579
+   ],
+   "pairs of the grid inside part one; inside part two; inside both": [
+    328,
+    1981,
+    132
+   ]
+  },
+  "roughLaugh": {
+   "the first repaint as a pair, by this cell's px before tone (r, g, b)": [
+    0.8866,
+    1.1071,
+    1.1093
+   ],
+   "CHECK: the model at that pair (red; the mean of green and blue): part one, part two; the still with the repaint reads": [
+    [
+     1.0901,
+     0.8795
+    ],
+    [
+     1.0882,
+     0.8789
+    ]
+   ],
+   "as it stood by the model (1, 1): part one, part two": [
+    1.1873,
+    0.8657
+   ],
+   "pairs of the grid inside part one; inside part two; inside both": [
+    315,
+    2061,
+    130
+   ]
+  },
+  "roughRest": {
+   "the first repaint as a pair, by this cell's px before tone (r, g, b)": [
+    0.8856,
+    1.1088,
+    1.1097
+   ],
+   "CHECK: the model at that pair (red; the mean of green and blue): part one, part two; the still with the repaint reads": [
+    [
+     1.1634,
+     0.8327
+    ],
+    [
+     1.1615,
+     0.8329
+    ]
+   ],
+   "as it stood by the model (1, 1): part one, part two": [
+    1.2754,
+    0.8181
+   ],
+   "pairs of the grid inside part one; inside part two; inside both": [
+    171,
+    784,
+    0
+   ]
+  }
+ },
+ "film: both cells, both parts": {
+  "pairs that hold": 0,
+  "no pair holds: the pair with the least worst miss; that miss": [
+   1.4,
+   1.64,
+   0.0157
+  ],
+  "at that pair: part one, part two by cell": {
+   "filmRest": [
+    1.067,
+    1.0063
+   ],
+   "filmLaugh": [
+    1.0125,
+    1.0417
+   ]
+  }
+ },
+ "rough: both cells, both parts": {
+  "pairs that hold": 0,
+  "no pair holds: the pair with the least worst miss; that miss": [
+   1.4,
+   1.62,
+   0.0217
+  ],
+  "at that pair: part one, part two by cell": {
+   "roughLaugh": [
+    1.0053,
+    1.0467
+   ],
+   "roughRest": [
+    1.0731,
+    1.0034
+   ]
+  }
+ },
+ "filmRest alone": {
+  "pairs that hold": 0,
+  "no pair holds: the pair with the least worst miss; that miss": [
+   1.4,
+   1.66,
+   0.0122
+  ],
+  "at that pair: part one, part two by cell": {
+   "filmRest": [
+    1.0612,
+    1.0098
+   ]
+  }
+ },
+ "filmLaugh alone": {
+  "pairs that hold": 132,
+  "a_r from, to; a_g from, to": [
+   1.06,
+   1.4,
+   1.32,
+   1.58
+  ],
+  "the pair nearest their middle": [
+   1.28,
+   1.44
+  ],
+  "at that pair: part one, part two by cell": {
+   "filmLaugh": [
+    1.0552,
+    0.9945
+   ]
+  }
+ },
+ "roughLaugh alone": {
+  "pairs that hold": 130,
+  "a_r from, to; a_g from, to": [
+   1.06,
+   1.4,
+   1.28,
+   1.54
+  ],
+  "the pair nearest their middle": [
+   1.26,
+   1.4
+  ],
+  "at that pair: part one, part two by cell": {
+   "roughLaugh": [
+    1.0526,
+    0.9928
+   ]
+  }
+ },
+ "roughRest alone": {
+  "pairs that hold": 0,
+  "no pair holds: the pair with the least worst miss; that miss": [
+   1.4,
+   1.66,
+   0.0116
+  ],
+  "at that pair: part one, part two by cell": {
+   "roughRest": [
+    1.0614,
+    1.0104
+   ]
+  }
+ },
+ "all four cells, both parts": {
+  "pairs that hold": 0,
+  "no pair holds: the pair with the least worst miss; that miss": [
+   1.4,
+   1.62,
+   0.0217
+  ],
+  "at that pair: part one, part two by cell": {
+   "filmRest": [
+    1.0729,
+    1.0028
+   ],
+   "filmLaugh": [
+    1.0178,
+    1.0383
+   ],
+   "roughLaugh": [
+    1.0053,
+    1.0467
+   ],
+   "roughRest": [
+    1.0731,
+    1.0034
+   ]
+  }
+ },
+ "part one alone, all four": {
+  "pairs": 61,
+  "a_r from, to; a_g from, to": [
+   0.6,
+   1.4,
+   0.96,
+   1.54
+  ],
+  "part two there, least and most over the four cells": [
+   0.7386,
+   1.0327
+  ]
+ },
+ "the paint at the pair nearest the middle of all four (or of the least worst miss)": {
+  "film": {
+   "the pair": [
+    1.4,
+    1.62
+   ],
+   "the patch's paint there, linear means r, g, b; as drawn levels": [
+    [
+     0.9899,
+     0.3192,
+     0.3114
+    ],
+    [
+     253.9,
+     153.1,
+     151.4
+    ]
+   ],
+   "the jaw box's paint, the same": [
+    [
+     0.7104,
+     0.2972,
+     0.2614
+    ],
+    [
+     219.3,
+     148.2,
+     139.8
+    ]
+   ],
+   "as it stood, the cheek box's paint": [
+    [
+     0.7071,
+     0.1971,
+     0.1922
+    ],
+    [
+     218.8,
+     122.7,
+     121.3
+    ]
+   ],
+   "share of the cheek box's texels with a channel over 1.0 there; red's 95 in 100": [
+    0.2556,
+    1.0123
+   ]
+  },
+  "rough": {
+   "the pair": [
+    1.4,
+    1.62
+   ],
+   "the patch's paint there, linear means r, g, b; as drawn levels": [
+    [
+     0.99,
+     0.3192,
+     0.3114
+    ],
+    [
+     253.9,
+     153.1,
+     151.4
+    ]
+   ],
+   "the jaw box's paint, the same": [
+    [
+     0.7096,
+     0.2967,
+     0.2611
+    ],
+    [
+     219.2,
+     148.1,
+     139.7
+    ]
+   ],
+   "as it stood, the cheek box's paint": [
+    [
+     0.7071,
+     0.197,
+     0.1922
+    ],
+    [
+     218.8,
+     122.7,
+     121.3
+    ]
+   ],
+   "share of the cheek box's texels with a channel over 1.0 there; red's 95 in 100": [
+    0.264,
+    1.0123
+   ]
+  }
+ }
+}
