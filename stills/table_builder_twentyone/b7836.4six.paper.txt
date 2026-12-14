@@ -1,0 +1,101 @@
+B7836 (4), after (iii): THE SIX ROWS THE PRINT OF B7830 (2)
+DOES NOT NAME, BY NAME, FROM THE FILE. ON PAPER; NO START.
+The table's second builder. Written 1:02:59 PM MT, Monday
+December 14.
+Reads: b7836.4six.reads.txt beside this paper (07d2f10c,
+f850c33f), each named in a pushed line first. The file is
+tests/men.headdrawn.test.ts at 07307998 (the same file on
+1679c4e3, 256b90da); the print is /home/user/prints/
+b7830.headdrawn.1679c4e3.raw.txt (74 lines) of the one
+start of B7830 (2) on 1679c4e3. NOT CAST by the first
+table. Headset: UNKNOWN.
+
+1. THE 14 ROWS, BY FILE
+ line 307, in a loop over 2 tiers (line 306)       2 rows
+ line 375, in a loop over seeds 2, 1987, 3 (374)   3 rows
+ line 386, the same loop, under it.fails           3 rows
+ lines 409, 422, 445, 455, 481, 490                6 rows
+                                                  14 rows
+ The print: "(14 tests)", 11 passed, 3 expected fail
+ (27666ed3).
+
+2. THE 8 THE PRINT NAMES (its lines 57 to 64), each with
+   its ms as printed
+ line 307, rough   2,883 ms      line 307, film   2,182 ms
+ line 375, seed 2    220,104 ms
+ line 375, seed 1987 376,381 ms
+ line 375, seed 3    315,892 ms
+ line 445 (each man's head.json is what the tool
+  gives ...)                     1,256 ms
+ line 455 (head.json's late steps' table ...)   335 ms
+ line 490 (MEASURED, no bar: what the sum leaves
+  out ...)                       9,910 ms
+
+3. THE SIX IT DOES NOT NAME, BY NAME FROM THE FILE
+ EXPECTED FAIL, 3 (line 386; 0deff434 has them whole):
+  1. NOT MET (B3413, B3435, B3455 (1); read on the line:
+     Vince 29.724 against 29.694 mm): the whole night of
+     seed 2 (night.first, rough, list read), drawn smooth:
+     the slice's largest move in a tick no more than the
+     drawn head's own
+  2. the same for seed 1987, "Vince 50.812 against 50.745
+     mm"
+  3. the same for seed 3, "Vince 50.805 against 50.737 mm"
+ PASSED, 3:
+  4. line 409: Donnie's line F1.33 on the whole night of
+     seed 3 (night.first, rough, list read), drawn smooth:
+     on every tick he says it p stands within 0.05 mm of
+     the drawn head's point where the table's box's middle
+     is (B3525 (2); it was NOT MET until the sum was given
+     the line's nods, lifts and beats: 2.867 mm at the
+     most on the 472 ticks, tick 27588)
+  5. line 422: the read is not listed among his row's
+     fields, the state's bytes are the same before and
+     after it is read, asked twice in a tick it says the
+     same, and its sizes are the head's table's
+  6. line 481: the sum's copy of the reach's
+     lookTickBefore gives what the reach's gives
+
+4. WHAT THE PRINT HOLDS OF THEM ALL THE SAME
+ Row 4 printed its own line (print line 33): "the 472
+ ticks he says F1.33: p 0.013 mm", against its bar of 0.05
+ mm (file line 72). MEASURED today on 1679c4e3: grep -n -o
+ on the print. The file's remark of December 8 has the
+ same two numbers (472 ticks, 0.013 mm).
+ Rows 1 to 3: the nights' own lines hold their numbers
+ (0deff434 part 3c).
+ Rows 5 and 6: no number of theirs was looked for; 3 lines
+ of the print (35, 49, 50) hold one of their words and
+ were not read.
+ That rows 4, 5 and 6 PASSED is by count alone: 11 passed,
+ 8 of them named with a tick mark, no row red; the print
+ has no line that says of each of the three that it
+ passed.
+
+5. WHY THESE SIX, UNKNOWN BUT FOR A GUESS
+ The least ms the print shows beside a name is 335. The
+ runner names a passed row only when it took long (STATED,
+ from what I know of vitest; I read no file of the package
+ and ran nothing for it). Rows 1 to 4 read a night the row
+ at 375 had read already (file lines 357 and 404 to 405),
+ so they take little; rows 5 and 6 are small. The bound at
+ which the runner begins to name a row: UNKNOWN here.
+
+6. FORECASTS
+ FELL in part: r2 (the 3 passed rows not named are 409,
+ 422, 481; I had them among the last five), r3 (none of
+ line 409 named; 3 of the last five), r4 (the name at 409
+ runs on with a bracket), r5 (3 lines of the print hold
+ the other rows' words; I wrote 0).
+ STOOD: r1; the F1.33 line of r5.
+
+7. A LINE THAT TOUCHES A NUMBER OF 27666ed3
+ That paper said "8 rows printed by name, the other 6 (3
+ passed, 3 expected fail) not named". It stands: this
+ paper gives the six their names.
+
+NEXT, my default, no ruling awaited: B7836 (4) says the
+line does not run out; I go on with my own list: what ends
+a piece's rows in my probe 8 to 30 ticks after its end
+tick (a search of my own probe, named first), then the 9
+rows of stack.Vince.9 off the world's place.

@@ -53,3 +53,14 @@ ROUND 2, named before it is made:
  r5 b gives 1 line of F1.33, x under 0.05 (the file's
     remark has 0.013 on 472 ticks); 0 lines of the other
     two (those rows print nothing).
+
+ROUND 2 MADE 1:02:29 PM MT, as named. Written 1:02:59 PM MT.
+FALLEN, written before anything further:
+ r4 FELL in part: the name at 409 goes on after "box's
+    middle is" with a bracket of 30 words or so (B3525
+    (2) and the numbers before the mend).
+ r5 FELL in part: 3 lines of the print (35, 49, 50) hold
+    "lookTickBefore" or "not listed among"; I wrote 0.
+    What they say is not read. The F1.33 line STOOD: 1
+    line (33), 472 ticks, p 0.013 mm.
+No further read is made for this paper.
