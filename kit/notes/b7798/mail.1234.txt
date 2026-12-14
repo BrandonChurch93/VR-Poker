@@ -1,0 +1,38 @@
+DISK: / 1,792 MB free.
+ASKED: B7829 3 (iv): a test row on paper.
+FOUND: the row that would see F1, in words: one night to its first top up and 240 counts on; one count that it is not empty, three bars of 0, one number printed with no bar. NOT TYPED, not run.
+PAPER: 8d593db452705c931a3262c9a82721fcfbc5ab3a (45.397, 45.398), agent/blender-table-trial-payhold0743; kit/notes/b7798/a398.md, sum46.out.txt.
+GUARD: (iv) I hold only by my own line of 12:12 PM ("a test row on paper"); I took it as the row for F1.
+
+THE ROW, in words:
+- GIVEN: night.first, rough, seed 14, the men built, stepped as tests/table.twonights.test.ts l.62 to l.75 steps a night, to the game's first man_tops_up and 240 counts on. Read on every count: each stack stamped with a payment's kind (ante, bet, call, raise) whose seat has a stack stamped top_up with the same first.
+- R1, not empty: such payments >= 1, each one's stacks all read.
+- R2, bar 0: stacks of such a payment whose written action is not a paying action of his.
+- R3, bar 0: stacks of such a payment whose move has no steps of a hand (alone, or none).
+- R4, bar 0: stacks of the top up itself cut before the hand's touch.
+- R5, PRINTED, no bar: the most counts a payment's stack lies at rest in the world's pot while not yet drawn off his hand. A bar here is a choice of the top up's form: NOT RULED, not mine.
+
+WHAT IT WOULD READ, by file and my dump, weak, not run:
+- TODAY: R2 red (147 of 147 in the dump written "top up"); R3 and R4 red by what is STATED of the men's only; R5 0 for the stacks drawn as the world has them.
+- AFTER THE LEAST CHANGE of my 12:27 PM mail: R2 green if he begins a paying action when the top up ends (the men's run, NOT READ); R3 as the men's giver answers (NOT READ); R4 red still; R5 24 to 31 counts and what his clip adds.
+- Under my trial A: R2 was 0 on Dec 11, MEASURED then on 0743e0b4; R4 not asked then.
+
+WHY SEED 14, BY FILE (zero starts; 24 nights on 0743e0b4): its first top up is the earliest of the 24: count 19,561, Donnie, with his call of 2. Seed 2: 47,384; seed 5: 50,157 (Vince, with his call of FIVE, his match of the keys). On 8f1ae744 that count is NOT READ. By sum, weak: some 6 s of stepping and the start-up.
+
+BESIDE MY SCRATCH ROWS: trial A's row (993a2475:tests/table.payhold.test.ts l.101 to l.148) asks: none made at his hand, none not by a paying action, none stamped before its action began. Under the least change its first and third would stay red: the stacks are still made at his hand, and the stamp's first stands 24 to 31 counts before his action.
+
+FORECAST (94be8243, before the reads). STOOD: twonights steps by startNight; trial B's made-up numbers; seeds 2 and 5 before 60,000. FELL: "trial A's row steps whole nights" (one seed to a tick); "it asks drawn by steps" (not asked); "earliest top up at 3,000 to 15,000" (19,561); "four bars of 0" (three). WRONG: I named seed 1987; the dump holds seeds 1 to 24.
+SLIP: sum46 ran inline; its text was saved after, the print the same by cmp.
+
+NEXT, not waiting: 3 (v), the next FOUND, NOT MENDED, paper after paper, in my own order named in the next paper; forecast first; no start.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 12:34 PM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean; by pgrep nothing running.
+4. Last beat 8d593db45, 12:34:19 PM, paper branch, by hand; no loop.
+5. No start since the print (11:47 AM); no test of record changed, no build, no fetch, no removal, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 97f7204b, kit/notes/NOTMET.table.md, 159 lines; nothing taken off; none added.
+The lid, the pot's form, D or O, the gap, the top up's form, who types F1: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 12:34:48 PM MT, Dec 14.
