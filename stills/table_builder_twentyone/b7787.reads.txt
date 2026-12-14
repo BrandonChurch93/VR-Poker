@@ -164,3 +164,23 @@ ROUND 9, named at 9:58:33 AM MT: for the table of B7787 (5), no start
     number alone:
     grep -n -E '<the hashes, first 8>' /home/user/prints/*.txt
     | grep -v -i KEY | cut -d: -f1,2 (counted by file).
+
+ROUND 9 as made, written at 9:59:41 AM MT
+ a: 19 local names. b: 35 names on origin, of which 33 are
+ pieces (stills and sheets left out). c: made as named, 33
+ headers. For a branch that does not hold the joined top the
+ two-tree numstat printed the whole difference of the trees,
+ names and counts alone, some hundreds of names of files that
+ are not mine; the table does not need them and I use none of
+ them. d: NOT made yet. A piece I had not counted: 5a950737.
+
+ROUND 10, named at 9:59:41 AM MT: the same listings, narrower, no start
+ a. the 33 header lines of round 9 c again, alone.
+ b. for each of the 33: MB = git merge-base 07307998 <h>; its
+    first 8; git rev-list --count MB..<h>; git diff --numstat MB
+    <h>, for src, config and tests the names and counts, for
+    other paths the count of files alone. (The piece's own
+    lines over the place it left the joined top's line.)
+ c. round 9 d as named there, counted by file and hash:
+    for the first 8 of each of the 33 hashes, grep -l over
+    /home/user/prints/*.txt less names with KEY; names alone.
