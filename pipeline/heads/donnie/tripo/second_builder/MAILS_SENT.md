@@ -3170,3 +3170,23 @@ inside the laugh ranges either way. Jaw 1.7 on the laughs: NOT borne out;
 by hand 0.9. Part three, laughs: NOT HELD by name. B7847 5, NAMED, not
 asked: one start, two laughs, a patch on the under box, under 240 s. F258,
 F259 fell. No bar MET. By pgrep nothing runs.
+
+## Mail on B7834 3 (the roll-up of about :55), words committed before sending, 1:52 PM MT Dec 14
+(149 words by wc -w)
+
+Roll-up, 1:52 PM. MISSES: B7852's order crossed (list before trial); second
+reader not blind; F258-261, F263, F265, F273 fell; one mail gate failed; rm
+typed twice unlooked: __pycache__ in my folder 1:24 PM,
+/dev/shm/s1/b7847_felt_probe.json 1:43 PM.
+99ab1dc85: trial fails one cell by 0.0009: NO START.
+283717976: cheek box HELD on four; jaw at rest only; second reader fails by
+0.0003: no jaw laugh number HELD. Default: no third reader.
+86f3ac3d0: the list, 33 lines; laugh RANGES stand on boxes laid by my look.
+707327769: felt is 0.29 of the cheek's light; its whole gap in its lit
+third.
+6a12aae64: one FITTED floor, 0.13, lets the gate close 1.03 of the cheek's
+0.8, 0.57 of the jaw's rise: no proof. ONE start NAMED, not made: drawn
+head, felt 0, 100 s.
+a86438867: brackets; items 388-390.
+Root 1919 MB. No bar MET. Nothing named, offered or laid. By pgrep nothing
+runs.
