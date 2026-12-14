@@ -1,0 +1,102 @@
+B7824 (3)(iv) / B7830 (4), THE FIFTH OF MY ORDER: THE TWO
+PIECES OF THE POT AT 22,653
+On paper, by sum on my own kept prints, seed 2 alone. No
+start for it; nothing typed in the game's files. The
+table's second builder, written 12:31:55 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET. The one
+start of B7830 2 ran beside this sum (0 s by python3).
+
+MY MISSES (2)
+ 1. Forecasts q2, q4 and q5 FELL (below); written and
+    pushed (5bb354ee) before this paper.
+ 2. CORRECTION of 0be61a70. Its table gives S_N 3, 2 and 2
+    pieces under "drops on end tick" under rule M, and its
+    part 2 says "under it two pieces of the pot at 22,653
+    drop". The two drops of 22,653 are rule R's own: M
+    changes nothing on those pieces. My tool counted a drop
+    on the heights after M whether M had made it or not.
+    Read that column for S_N as: under M alone 1, 0 and 0
+    (stack.Sal.10 at the rim 0.005); in S_N as it is 2 more.
+
+GUARD: nothing in B7830 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824q.py > b7824q.raw.txt, EXIT 0, 0 s, 24 lines;
+ rule and forecast pushed first (564e06a1). N = 5a950737
+ (B7599's print); S_N = N with rule R of B7810 6 laid in
+ memory. Neither rule is typed anywhere.
+
+1. WHAT RULE R CHANGES IN THE POT AT 22,653 (14 pieces)
+ 13 rows on 2 pieces, and on no other:
+  stack.Donnie.5: 7 rows, ticks 22,707 to 22,719; the first
+   797.00 to 785.00, the last 791.00 to 785.00; its end
+   tick 22,707.
+  stack.Vince.5: 6 rows, ticks 22,705 to 22,710; the first
+   785.00 to 773.00, the last 779.00 to 773.00; its end
+   tick 22,705.
+
+2. THE HEIGHTS, TICK BY TICK (mm; M on N is the height as
+ printed on every line, M after R the height under R)
+ stack.Donnie.5          as printed   under R
+  22,703                 796.33       796.33
+  22,704                 798.73       798.73
+  22,705                 795.90       795.90
+  22,706                 796.72       796.72
+  22,707 (its end tick)  797.00       785.00
+  22,708 to 22,710       791.00       785.00
+  22,711                 785.00       785.00
+ stack.Vince.5
+  22,701                 776.87       776.87
+  22,702                 789.32       789.32
+  22,703                 790.25       790.25
+  22,704                 790.81       790.81
+  22,705 (its end tick)  785.00       773.00
+  22,706, 22,707         785.00       773.00
+  22,708, 22,709         779.00       773.00
+ So as printed each comes in 12 mm over its last height and
+ goes down by 6 and 6 after its end tick (the steps down of
+ b7810's papers). Under R each stands at its last height
+ from its end tick, and the step onto the end tick is then
+ 11.72 mm (796.72 to 785.00) for stack.Donnie.5 and 17.81
+ mm (790.81 to 773.00) for stack.Vince.5, in one tick. As
+ printed those steps are 0.28 mm and 5.81 mm.
+ The rows of stack.Donnie.5 that R changes after 22,711 (up
+ to 22,719): which ticks, not printed by this tool; UNKNOWN.
+
+3. WHAT FOLLOWS, by sum
+ Rule R as I summed it changes the height at and after the
+ end tick and leaves the way before it as it is. Where the
+ way comes in over the last height, R puts the whole fall
+ into the one tick: 11.72 and 17.81 mm here, 6.33 mm for
+ stack.Donnie.17 of 48,545 (dcf885fd). 0be61a70 has it in a
+ count: steps over 6 mm on ways with the end tick, N 563,
+ S_N 570, 7 more. Which 7: not summed; UNKNOWN.
+ M takes no part in it: on these ticks M lifts neither
+ piece over any piece, on N or on S_N.
+
+THE LEAST CHANGE, by sum: none new. For R to leave no such
+ step the way before the end tick would have to come in at
+ the height R gives; that is the way's form, not mended in
+ any of my sums (9f5d3b95).
+
+THE FORECAST, LINE BY LINE (564e06a1)
+ q1 R changes 3 to 40 rows on 1 to 6 pieces: STOOD (13 on
+    2).
+ q2 M after R lifts each over a piece R changed: FELL (M
+    lifts neither).
+ q3 on N M does not lift it: STOOD.
+ q4 that piece under 20 mm apart flat: FELL (no such
+    piece).
+ q5 neither is itself a piece R changes: FELL (both are,
+    and they alone).
+ q6 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:31:55 PM MT: available column 6651 MB; / 7641 MB
+ (the start of B7830 2 running since 12:23:26 PM MT; the
+ tree detached on 1679c4e3, changes 0, zz 0).
