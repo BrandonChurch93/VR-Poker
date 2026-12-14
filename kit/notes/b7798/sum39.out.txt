@@ -1,0 +1,6 @@
+pots 410
+Sal 202 {'alone by the stamp': 101, 'already in it': 20, 'begun late': 81}
+Donnie 106 {'already in it': 33, 'begun late': 73}
+Vince 102 {'already in it': 19, 'begun late': 83}
+Donnie and Vince together 208 ; begun late 156 (75 in 100) ; already in it 52 (25 in 100)
+since - first, known - first by seat (the six most): [(('Sal', 'alone by the stamp', 0, 4), 101), (('Donnie', 'already in it', 0, 0), 33), (('Vince', 'begun late', 2, 2), 32), (('Sal', 'begun late', 2, 2), 31), (('Sal', 'begun late', 3, 3), 30), (('Donnie', 'begun late', 1, 1), 29), (('Vince', 'begun late', 1, 1), 28), (('Vince', 'begun late', 3, 3), 23)]
