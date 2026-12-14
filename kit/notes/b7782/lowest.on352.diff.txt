@@ -1,0 +1,48 @@
+--- money.352.ts	2026-12-14 16:39:17.669653783 +0000
++++ money.LOW.ts	2026-12-14 16:39:17.685653783 +0000
+@@ -239,17 +239,24 @@
+   coming.sort((a, b) => a.end - b.end);
+   const lain = heap.length;
+   for (const c of coming) heap.push({ g: c.at, o: footprintOf(c.at), lv: levelAt(c.at.p[0], c.at.p[2]) });
++  // LOWEST (on paper, not typed): where the piece read last would come to lie, and the heap's top with it there.
++  let lvRead = 0;
++  let topRead = 0;
+   const crossesAtItsLevel = (place: { at: Flat; yaw: number }, outline: Flat[]): boolean => {
+     if (end) {
+       const e = end(place) + things.list.indexOf(t) * 1e-6;
+       const k = lain + coming.filter((c) => c.end < e).length;
+       const now = heap.slice(0, k);
+       const over = (x: number, z: number): number => 1 + now.reduce((m, h) => (footprintHolds(h.g, x, z) ? Math.max(m, h.lv) : m), 0);
+-      now.push({ g: { ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) }, o: outline, lv: over(place.at[0], place.at[1]) });
++      lvRead = over(place.at[0], place.at[1]);
++      now.push({ g: { ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) }, o: outline, lv: lvRead });
+       for (const h of heap.slice(k)) now.push({ ...h, lv: over(h.g.p[0], h.g.p[2]) });
++      topRead = now.reduce((m, h) => Math.max(m, h.lv), 0);
+       return now.some((a, i) => i >= k && now.some((b, j) => j < i && a.lv === b.lv && gapBetween(a.o, b.o) <= 0));
+     }
+     const lv = levelAt(place.at[0], place.at[1]);
++    lvRead = lv;
++    topRead = heap.reduce((m, h) => Math.max(m, h.lv), lv);
+     return heap.some((h) => h.lv >= lv && gapBetween(outline, h.o) <= 0);
+   };
+   if (notTheHeaps.length === 0 && lows.length === 0 && heap.length === 0) return first;
+@@ -266,11 +273,15 @@
+   };
+   // A place a piece went on to is held: the next piece's n-th place may be that one.
+   const held = (place: { at: Flat }): boolean => heapAt.some((at) => hyp2(place.at[0] - at[0], place.at[1] - at[1]) <= HEAP_AT_M);
+-  if (!held(first) && free(first)) return first;
+-  for (let k = n + 1; k <= n + HEAP_TRIES; k++) {
+-    const place = potPlace(k);
+-    if (!held(place) && free(place)) return place;
++  // LOWEST: of the free places, the one where the piece comes to lie lowest, then the lowest top, then the first.
++  let low: { place: { at: Flat; yaw: number }; lv: number; top: number } | null = null;
++  for (let k = n; k <= n + HEAP_TRIES; k++) {
++    const place = k === n ? first : potPlace(k);
++    if (held(place) || !free(place)) continue;
++    if (lvRead <= 1) return place;
++    if (!low || lvRead < low.lv || (lvRead === low.lv && topRead < low.top)) low = { place, lv: lvRead, top: topRead };
+   }
++  if (low) return low.place;
+   // None is free of what the heap did not lay: the first that no piece holds and that is clear of the two cards.
+   for (const ring of [true, false]) for (let k = n; k <= n + HEAP_TRIES; k++) {
+     const place = k === n ? first : potPlace(k);

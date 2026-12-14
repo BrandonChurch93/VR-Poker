@@ -8503,3 +8503,8 @@ Nothing named, offered or laid. No bar MET.
 ## 45.254 (9:39:34 AM MT, Dec 14) A WORD OF 45.253 PUT RIGHT, AND A SLIP: handsteps.ts stands in src/scenes/table (the table's own folder), not the hands' or the men's. Its l.1 to l.12 were read by me before this line named them
 READS NAMED NOW, reading only: src/scenes/table/handsteps.ts l.1 to l.40 (its head), l.430 to l.475 (about the l.456, l.457 the lead carries from the second table), and by grep its "placeOnMove" and "stampTop" (the lines found); money.ts on 8f1ae744 l.312 to l.352 (potTo). The sum made: sum16 (kit/notes/b7782, pushed with the page). The LOWEST diff is made on a copy under /dev/shm, the tree not touched.
 Nothing named, offered or laid. No bar MET.
+
+## 45.255 (9:40:48 AM MT, Dec 14) B7782 4 (i) to (iii) ON PAPER: kit/notes/b7782/PAGE.md. No start; no line typed; no eighteenth tree
+The sum: kit/notes/b7782/sum16.py.txt (16953eaf24804a54dae943a77c1393fa52c1606d122fb7388b9ec07f4da48e79), sum16.out.txt (ccd5c837ff361378391dd1496f9e50fa2c27c8b5945491208da7b8ea4c574ffa), 5 s of python, no engine. The diff ON PAPER, NOT TYPED: lowest.on352.diff.txt (16 in, 5 out).
+SLIP SAID: "git show 07307998:src/scenes/table/handsteps.ts" was run for a compare without GIT_NO_LAZY_FETCH=1 and was not named in those words; it is the same file as in my tree (cmp: same), so nothing it needs was missing.
+Nothing named, offered or laid. No bar MET.
