@@ -99,3 +99,6 @@
 2026-12-14 16:38:13 MST | 99 | about to: (b) 1, a small piece: tests/table.loosesteps.test.ts by git show 6ce09820 alone: only the lines that hold console.log, toBe(, toBeLessThan or timeout (rg on the piped text), cut at 230 characters; and the same for flyLeastSeconds, dragLeastSeconds, dragSecondsPerMetre in cards.ts l.81 to l.92; no file made
 2026-12-14 16:38:44 MST | 100 | about to: draft the ONE paper 45.656 (a656.md): B7960 taken, B7957 not held; the grep; the two tests under L by file; the ONE run as a forecast, not run; count its lines; no read
 2026-12-14 16:39:04 MST | 101 | about to: file paper 45.656 (26 lines) with paper2.sh; grep.heights.txt and the log beside it
+2026-12-14 16:39:07 MST | 102 | about to: write the ONE mail to /dev/shm/b7798/mail.b7960.txt, count its lines, read the clock; then send it
+2026-12-14 16:39:28 MST | 103 | about to: the ONE mail on B7960 2(b) SENT and delivered (clock read in it 4:39:07 PM). Now: draft and file paper 45.657 with the mail as sent (mail.b7960.txt) and the log (file made: a657.md alone)
+2026-12-14 16:39:28 MST | 104 | about to: file paper 45.657 with paper2.sh, the mail and the log beside it
