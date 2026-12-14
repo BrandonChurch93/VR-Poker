@@ -1,0 +1,8 @@
+by the table's heights:
+  Sal: eyes 1.1218 m, 0.1818 over the hold; fan faces 26.8 degrees up; the others: You -0.795, Vince -0.320, Donnie -0.332
+  Vince: eyes 1.2000 m, 0.2600 over the hold; fan faces 35.8 degrees up; the others: You -0.238, Sal -0.295, Donnie -0.698
+  Donnie: eyes 1.1770 m, 0.2370 over the hold; fan faces 33.4 degrees up; the others: You -0.257, Sal -0.312, Vince -0.717
+with Sal's eyes at 1.3064 m:
+  Sal: eyes 1.3064 m, 0.3664 over the hold; fan faces 45.5 degrees up; the others: You -0.559, Vince -0.160, Donnie -0.177
+  Vince: eyes 1.2000 m, 0.2600 over the hold; fan faces 35.8 degrees up; the others: You -0.238, Sal -0.179, Donnie -0.698
+  Donnie: eyes 1.1770 m, 0.2370 over the hold; fan faces 33.4 degrees up; the others: You -0.257, Sal -0.202, Vince -0.717
