@@ -1,0 +1,915 @@
+{
+ "what": "B7827 5 (v), third entry, second step: the cheek and jaw boxes by the paint laid (T), the skin grade's mask (G), the lip knee with z in (K) and both (M), beside the drawn (D); no start, nothing painted, no setting chosen",
+ "the material's base colour factor": {
+  "film placed": "none (1)",
+  "film scratch": "none (1)",
+  "rough placed": "none (1)",
+  "rough scratch": "none (1)"
+ },
+ "filmRest": {
+  "the boxes' px: cheek, jaw": [
+   356,
+   344
+  ],
+  "cheek": {
+   "px read": 355,
+   "the paint (texel, linear) as it stood, mean r, g, b; its lightness: least, median, most; r less b: least, median, most": [
+    [
+     0.7071,
+     0.197,
+     0.1921
+    ],
+    [
+     0.2959,
+     0.3045,
+     0.3253
+    ],
+    [
+     0.4815,
+     0.5166,
+     0.5364
+    ]
+   ],
+   "the paint laid: the same": [
+    [
+     0.9553,
+     0.3253,
+     0.3181
+    ],
+    [
+     0.4425,
+     0.4588,
+     0.493
+    ],
+    [
+     0.5938,
+     0.6415,
+     0.6675
+    ]
+   ],
+   "the grade's mask: mean before, mean after the paint; share of px under 0.99 before, after": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "the grade's change (after over before), mean r, g, b": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the knee's mask (z in): mean, least, most; share of px the knee bites in the twin; its factor's mean in the twin, after the paint (K), after the paint and grade (M)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the twin's peak channel before tone: least, median, most": [
+    0.3699,
+    0.4666,
+    0.955
+   ],
+   "the box before tone over the twin's, r, g, b: T, G, K, M, D": [
+    [
+     1.3509,
+     1.6511,
+     1.6552
+    ],
+    [
+     1.3509,
+     1.6511,
+     1.6552
+    ],
+    [
+     1.3509,
+     1.6511,
+     1.6552
+    ],
+    [
+     1.3509,
+     1.6511,
+     1.6552
+    ],
+    [
+     1.3179,
+     1.6042,
+     1.6103
+    ]
+   ],
+   "greatest miss from the DRAWN, of r, g, b: T, G, K, M": [
+    0.0469,
+    0.0469,
+    0.0469,
+    0.0469
+   ],
+   "M by SCALE 0.80, 1.25: greatest miss from the DRAWN": [
+    0.0469,
+    0.0469
+   ],
+   "lightness in LEVELS (after tone, dark px out): T, K, M, D; D over T, D over K, D over M": [
+    163.8013,
+    163.8013,
+    163.8013,
+    162.5128,
+    0.9921,
+    0.9921,
+    0.9921
+   ]
+  },
+  "jaw": {
+   "px read": 344,
+   "the paint (texel, linear) as it stood, mean r, g, b; its lightness: least, median, most; r less b: least, median, most": [
+    [
+     0.7104,
+     0.2972,
+     0.2614
+    ],
+    [
+     0.3386,
+     0.3848,
+     0.4017
+    ],
+    [
+     0.4099,
+     0.442,
+     0.5023
+    ]
+   ],
+   "the paint laid: the same": [
+    [
+     0.6086,
+     0.2967,
+     0.2639
+    ],
+    [
+     0.33,
+     0.3629,
+     0.3864
+    ],
+    [
+     0.3075,
+     0.3358,
+     0.4872
+    ]
+   ],
+   "the grade's mask: mean before, mean after the paint; share of px under 0.99 before, after": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "the grade's change (after over before), mean r, g, b": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the knee's mask (z in): mean, least, most; share of px the knee bites in the twin; its factor's mean in the twin, after the paint (K), after the paint and grade (M)": [
+    0.6282,
+    0.0,
+    1.0,
+    0.811,
+    0.9835,
+    0.9974,
+    0.9974
+   ],
+   "the twin's peak channel before tone: least, median, most": [
+    0.5158,
+    0.5966,
+    0.7406
+   ],
+   "the box before tone over the twin's, r, g, b: T, G, K, M, D": [
+    [
+     0.8565,
+     0.9984,
+     1.0094
+    ],
+    [
+     0.8565,
+     0.9984,
+     1.0094
+    ],
+    [
+     0.87,
+     1.0139,
+     1.0251
+    ],
+    [
+     0.87,
+     1.0139,
+     1.0251
+    ],
+    [
+     0.884,
+     1.0283,
+     1.0396
+    ]
+   ],
+   "greatest miss from the DRAWN, of r, g, b: T, G, K, M": [
+    0.0302,
+    0.0302,
+    0.0145,
+    0.0145
+   ],
+   "M by SCALE 0.80, 1.25: greatest miss from the DRAWN": [
+    0.0338,
+    0.03
+   ],
+   "lightness in LEVELS (after tone, dark px out): T, K, M, D; D over T, D over K, D over M": [
+    160.3207,
+    161.2799,
+    161.2799,
+    162.2894,
+    1.0123,
+    1.0063,
+    1.0063
+   ]
+  }
+ },
+ "filmLaugh": {
+  "the boxes' px: cheek, jaw": [
+   274,
+   467
+  ],
+  "cheek": {
+   "px read": 274,
+   "the paint (texel, linear) as it stood, mean r, g, b; its lightness: least, median, most; r less b: least, median, most": [
+    [
+     0.7076,
+     0.198,
+     0.1931
+    ],
+    [
+     0.2959,
+     0.3045,
+     0.3242
+    ],
+    [
+     0.4815,
+     0.5166,
+     0.5364
+    ]
+   ],
+   "the paint laid: the same": [
+    [
+     0.9561,
+     0.3271,
+     0.3196
+    ],
+    [
+     0.4425,
+     0.4588,
+     0.4882
+    ],
+    [
+     0.5938,
+     0.6369,
+     0.6675
+    ]
+   ],
+   "the grade's mask: mean before, mean after the paint; share of px under 0.99 before, after": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "the grade's change (after over before), mean r, g, b": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the knee's mask (z in): mean, least, most; share of px the knee bites in the twin; its factor's mean in the twin, after the paint (K), after the paint and grade (M)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the twin's peak channel before tone: least, median, most": [
+    0.3746,
+    0.5692,
+    0.9982
+   ],
+   "the box before tone over the twin's, r, g, b: T, G, K, M, D": [
+    [
+     1.351,
+     1.6517,
+     1.6551
+    ],
+    [
+     1.351,
+     1.6517,
+     1.6551
+    ],
+    [
+     1.351,
+     1.6517,
+     1.6551
+    ],
+    [
+     1.351,
+     1.6517,
+     1.6551
+    ],
+    [
+     1.3027,
+     1.5832,
+     1.5893
+    ]
+   ],
+   "greatest miss from the DRAWN, of r, g, b: T, G, K, M": [
+    0.0684,
+    0.0684,
+    0.0684,
+    0.0684
+   ],
+   "M by SCALE 0.80, 1.25: greatest miss from the DRAWN": [
+    0.0684,
+    0.0684
+   ],
+   "lightness in LEVELS (after tone, dark px out): T, K, M, D; D over T, D over K, D over M": [
+    169.9313,
+    169.9313,
+    169.9313,
+    167.8171,
+    0.9876,
+    0.9876,
+    0.9876
+   ]
+  },
+  "jaw": {
+   "px read": 467,
+   "the paint (texel, linear) as it stood, mean r, g, b; its lightness: least, median, most; r less b: least, median, most": [
+    [
+     0.7083,
+     0.2958,
+     0.2604
+    ],
+    [
+     0.3386,
+     0.3842,
+     0.3966
+    ],
+    [
+     0.4099,
+     0.442,
+     0.5023
+    ]
+   ],
+   "the paint laid: the same": [
+    [
+     0.6066,
+     0.2952,
+     0.263
+    ],
+    [
+     0.33,
+     0.3608,
+     0.3858
+    ],
+    [
+     0.3075,
+     0.3358,
+     0.4872
+    ]
+   ],
+   "the grade's mask: mean before, mean after the paint; share of px under 0.99 before, after": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "the grade's change (after over before), mean r, g, b": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the knee's mask (z in): mean, least, most; share of px the knee bites in the twin; its factor's mean in the twin, after the paint (K), after the paint and grade (M)": [
+    0.7746,
+    0.0,
+    1.0,
+    0.6531,
+    0.9367,
+    0.9583,
+    0.9583
+   ],
+   "the twin's peak channel before tone: least, median, most": [
+    0.0673,
+    0.6087,
+    0.9102
+   ],
+   "the box before tone over the twin's, r, g, b: T, G, K, M, D": [
+    [
+     0.8559,
+     0.9983,
+     1.0099
+    ],
+    [
+     0.8559,
+     0.9983,
+     1.0099
+    ],
+    [
+     0.8869,
+     1.03,
+     1.0431
+    ],
+    [
+     0.8869,
+     1.03,
+     1.0431
+    ],
+    [
+     0.939,
+     1.0223,
+     1.0286
+    ]
+   ],
+   "greatest miss from the DRAWN, of r, g, b: T, G, K, M": [
+    0.0831,
+    0.0831,
+    0.0521,
+    0.0521
+   ],
+   "M by SCALE 0.80, 1.25: greatest miss from the DRAWN": [
+    0.0495,
+    0.0756
+   ],
+   "lightness in LEVELS (after tone, dark px out): T, K, M, D; D over T, D over K, D over M": [
+    160.4613,
+    162.3955,
+    162.3955,
+    163.1661,
+    1.0169,
+    1.0047,
+    1.0047
+   ]
+  }
+ },
+ "roughLaugh": {
+  "the boxes' px: cheek, jaw": [
+   256,
+   474
+  ],
+  "cheek": {
+   "px read": 255,
+   "the paint (texel, linear) as it stood, mean r, g, b; its lightness: least, median, most; r less b: least, median, most": [
+    [
+     0.7073,
+     0.1984,
+     0.1933
+    ],
+    [
+     0.2961,
+     0.3045,
+     0.3247
+    ],
+    [
+     0.4851,
+     0.5141,
+     0.5433
+    ]
+   ],
+   "the paint laid: the same": [
+    [
+     0.9548,
+     0.3274,
+     0.3189
+    ],
+    [
+     0.4443,
+     0.4585,
+     0.4884
+    ],
+    [
+     0.5977,
+     0.6363,
+     0.6769
+    ]
+   ],
+   "the grade's mask: mean before, mean after the paint; share of px under 0.99 before, after": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "the grade's change (after over before), mean r, g, b": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the knee's mask (z in): mean, least, most; share of px the knee bites in the twin; its factor's mean in the twin, after the paint (K), after the paint and grade (M)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the twin's peak channel before tone: least, median, most": [
+    0.3746,
+    0.5695,
+    0.9437
+   ],
+   "the box before tone over the twin's, r, g, b: T, G, K, M, D": [
+    [
+     1.3496,
+     1.6497,
+     1.6494
+    ],
+    [
+     1.3496,
+     1.6497,
+     1.6494
+    ],
+    [
+     1.3496,
+     1.6497,
+     1.6494
+    ],
+    [
+     1.3496,
+     1.6497,
+     1.6494
+    ],
+    [
+     1.2964,
+     1.5798,
+     1.5792
+    ]
+   ],
+   "greatest miss from the DRAWN, of r, g, b: T, G, K, M": [
+    0.0702,
+    0.0702,
+    0.0702,
+    0.0702
+   ],
+   "M by SCALE 0.80, 1.25: greatest miss from the DRAWN": [
+    0.0702,
+    0.0702
+   ],
+   "lightness in LEVELS (after tone, dark px out): T, K, M, D; D over T, D over K, D over M": [
+    169.9603,
+    169.9603,
+    169.9603,
+    167.7318,
+    0.9869,
+    0.9869,
+    0.9869
+   ]
+  },
+  "jaw": {
+   "px read": 474,
+   "the paint (texel, linear) as it stood, mean r, g, b; its lightness: least, median, most; r less b: least, median, most": [
+    [
+     0.7076,
+     0.2955,
+     0.2608
+    ],
+    [
+     0.2727,
+     0.3842,
+     0.3966
+    ],
+    [
+     0.3203,
+     0.442,
+     0.4988
+    ]
+   ],
+   "the paint laid: the same": [
+    [
+     0.6055,
+     0.2955,
+     0.2608
+    ],
+    [
+     0.2579,
+     0.3617,
+     0.3785
+    ],
+    [
+     0.2506,
+     0.34,
+     0.4042
+    ]
+   ],
+   "the grade's mask: mean before, mean after the paint; share of px under 0.99 before, after": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "the grade's change (after over before), mean r, g, b": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the knee's mask (z in): mean, least, most; share of px the knee bites in the twin; its factor's mean in the twin, after the paint (K), after the paint and grade (M)": [
+    0.8385,
+    0.0,
+    1.0,
+    0.7089,
+    0.9232,
+    0.9475,
+    0.9475
+   ],
+   "the twin's peak channel before tone: least, median, most": [
+    0.0513,
+    0.6103,
+    0.9071
+   ],
+   "the box before tone over the twin's, r, g, b: T, G, K, M, D": [
+    [
+     0.8554,
+     1.0,
+     1.0
+    ],
+    [
+     0.8554,
+     1.0,
+     1.0
+    ],
+    [
+     0.8914,
+     1.0357,
+     1.0373
+    ],
+    [
+     0.8914,
+     1.0357,
+     1.0373
+    ],
+    [
+     0.9327,
+     1.0227,
+     1.0218
+    ]
+   ],
+   "greatest miss from the DRAWN, of r, g, b: T, G, K, M": [
+    0.0773,
+    0.0773,
+    0.0413,
+    0.0413
+   ],
+   "M by SCALE 0.80, 1.25: greatest miss from the DRAWN": [
+    0.0533,
+    0.0674
+   ],
+   "lightness in LEVELS (after tone, dark px out): T, K, M, D; D over T, D over K, D over M": [
+    159.3772,
+    161.8089,
+    161.8087,
+    162.044,
+    1.0167,
+    1.0015,
+    1.0015
+   ]
+  }
+ },
+ "roughRest": {
+  "the boxes' px: cheek, jaw": [
+   347,
+   344
+  ],
+  "cheek": {
+   "px read": 346,
+   "the paint (texel, linear) as it stood, mean r, g, b; its lightness: least, median, most; r less b: least, median, most": [
+    [
+     0.7071,
+     0.1971,
+     0.1923
+    ],
+    [
+     0.2936,
+     0.3045,
+     0.3247
+    ],
+    [
+     0.4851,
+     0.5166,
+     0.5433
+    ]
+   ],
+   "the paint laid: the same": [
+    [
+     0.9545,
+     0.3251,
+     0.3171
+    ],
+    [
+     0.4411,
+     0.4585,
+     0.4884
+    ],
+    [
+     0.5977,
+     0.641,
+     0.6769
+    ]
+   ],
+   "the grade's mask: mean before, mean after the paint; share of px under 0.99 before, after": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "the grade's change (after over before), mean r, g, b": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the knee's mask (z in): mean, least, most; share of px the knee bites in the twin; its factor's mean in the twin, after the paint (K), after the paint and grade (M)": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the twin's peak channel before tone: least, median, most": [
+    0.37,
+    0.4716,
+    0.9474
+   ],
+   "the box before tone over the twin's, r, g, b: T, G, K, M, D": [
+    [
+     1.3497,
+     1.6494,
+     1.6492
+    ],
+    [
+     1.3497,
+     1.6494,
+     1.6492
+    ],
+    [
+     1.3497,
+     1.6494,
+     1.6492
+    ],
+    [
+     1.3497,
+     1.6494,
+     1.6492
+    ],
+    [
+     1.3165,
+     1.6048,
+     1.6037
+    ]
+   ],
+   "greatest miss from the DRAWN, of r, g, b: T, G, K, M": [
+    0.0455,
+    0.0455,
+    0.0455,
+    0.0455
+   ],
+   "M by SCALE 0.80, 1.25: greatest miss from the DRAWN": [
+    0.0455,
+    0.0455
+   ],
+   "lightness in LEVELS (after tone, dark px out): T, K, M, D; D over T, D over K, D over M": [
+    163.8332,
+    163.8332,
+    163.8332,
+    162.576,
+    0.9923,
+    0.9923,
+    0.9923
+   ]
+  },
+  "jaw": {
+   "px read": 344,
+   "the paint (texel, linear) as it stood, mean r, g, b; its lightness: least, median, most; r less b: least, median, most": [
+    [
+     0.7096,
+     0.2967,
+     0.2611
+    ],
+    [
+     0.2727,
+     0.3848,
+     0.3966
+    ],
+    [
+     0.3203,
+     0.442,
+     0.4992
+    ]
+   ],
+   "the paint laid: the same": [
+    [
+     0.6074,
+     0.2967,
+     0.2611
+    ],
+    [
+     0.2579,
+     0.3626,
+     0.3785
+    ],
+    [
+     0.2506,
+     0.34,
+     0.4042
+    ]
+   ],
+   "the grade's mask: mean before, mean after the paint; share of px under 0.99 before, after": [
+    1.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "the grade's change (after over before), mean r, g, b": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the knee's mask (z in): mean, least, most; share of px the knee bites in the twin; its factor's mean in the twin, after the paint (K), after the paint and grade (M)": [
+    0.6282,
+    0.0,
+    1.0,
+    0.814,
+    0.9848,
+    0.9981,
+    0.9981
+   ],
+   "the twin's peak channel before tone: least, median, most": [
+    0.524,
+    0.5965,
+    0.76
+   ],
+   "the box before tone over the twin's, r, g, b: T, G, K, M, D": [
+    [
+     0.8559,
+     1.0,
+     1.0
+    ],
+    [
+     0.8559,
+     1.0,
+     1.0
+    ],
+    [
+     0.8687,
+     1.0147,
+     1.0147
+    ],
+    [
+     0.8687,
+     1.0147,
+     1.0147
+    ],
+    [
+     0.882,
+     1.0284,
+     1.0281
+    ]
+   ],
+   "greatest miss from the DRAWN, of r, g, b: T, G, K, M": [
+    0.0284,
+    0.0284,
+    0.0137,
+    0.0137
+   ],
+   "M by SCALE 0.80, 1.25: greatest miss from the DRAWN": [
+    0.0346,
+    0.0283
+   ],
+   "lightness in LEVELS (after tone, dark px out): T, K, M, D; D over T, D over K, D over M": [
+    160.3624,
+    161.2779,
+    161.2778,
+    162.2345,
+    1.0117,
+    1.0059,
+    1.0059
+   ]
+  }
+ },
+ "SHOWN by M (within 0.010 on r, g, b on all four pictures): cheek, jaw": [
+  false,
+  false
+ ],
+ "by picture, M within 0.010: cheek, jaw": {
+  "cheek": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "jaw": [
+   false,
+   false,
+   false,
+   false
+  ]
+ }
+}
