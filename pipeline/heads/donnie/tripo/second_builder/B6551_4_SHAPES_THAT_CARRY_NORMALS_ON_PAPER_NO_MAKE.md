@@ -19968,3 +19968,40 @@ over. Paint could carry 0.0274 to 0.0293 of 0.0336; about a
 sixth is left for the light, the laugh or the tier. F159,
 F161, F162 STOOD. Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7816 3 (c): the settings read for px at the top of the scale, written 11:31 AM MT Dec 14: item 364
+Item 364 (B7816 3 (c)): THE LEAST SETTING STANDS ON ONE PX OF
+THE CHEEK BOX; THE THREE OF THE 8,910 HOLD ONLY WITH A BURNT
+CHEEK COUNTED. The next FOUND, NOT MENDED of my list (item
+361: the settings never read for px at the top of the scale).
+By sum; no start, nothing painted, no copy opened. Forecasts
+B7816_3_2_0 at 6153be03d; tool b7816.burnt.py at e2c2e35c7;
+paper B7816_3_2_1_THE_LEAST_SETTING_STANDS_ON_ONE_PX_AND_THE_T
+HREE_OF_THE_8910_HOLD_ONLY_WITH_A_BURNT_CHEEK_COUNTED.md at
+b62059783; sum b7816_burnt.reads.json.
+MISSES, first: F164 FELL (I wrote that the least setting still
+holds with burnt px out); F166 FELL in part (0.275 at felt
+0.48, not over 0.30); the fall is under 0.00005, smaller than
+the rounding of the range's own end, so I call it a TIE; two
+old jsons and a run script read before the forecast paper
+named them; burnt is counted after the sum's tone, not on a
+drawn still; a read with burnt px out is not the measure of
+record.
+FOUND: (1) at the least setting one px of the cheek box is at
+254 or over on film rest (0.0028 of 356), rough laugh (0.0039
+of 256) and rough rest (0.0029 of 347), none on film laugh,
+none in the jaw box or under it. With that px left out film
+rest's part two reads 1.0220 against 1.022: the room 0.0008 is
+one px's weight. The setting of (b2) (jaw red 0.875, jaw green
+and blue 0.9875) holds both ways (0.0001, 0.0006). (2) Of
+2,673 settings round it 410 hold with dark px out, 383 with
+burnt px out too, 370 both ways; the greatest room 0.0071 lies
+at the grid's far corner (cheek 1.40, 1.70). (3) The three of
+the 8,910: the check stands (one pair each); the cheek box is
+0.27 to 0.35 burnt on the rests and 0.51 to 0.65 on the
+laughs; with burnt px out none of the three pairs holds (film
+rest's part two 1.009 to 1.011); other pairs hold at felt 0.51
+(3 of 99) and 0.52 (6 of 99). It touches the lead's measure: a
+rule on burnt px is the lead's, NOT RULED. F163, F165, F167
+STOOD. Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
