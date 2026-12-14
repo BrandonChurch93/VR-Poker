@@ -1,0 +1,8 @@
+FORECAST.B7818.16 (men_builder, 11:47 AM MT, Dec 14): a widening of FORECAST.B7818.15 for (iv), pushed before its reads. MISS: my words kind: " and "pot" spent 40 of the first rg's 60 lines on src/scenes/table/layout.ts and money.ts; src/scenes/table/index.ts and handsteps.ts were cut off after handsteps.ts 206. 130 lines read so far.
+SO FAR, BY FILE: src/scenes/table/handsteps.ts 27 names the kinds of a hand's move: deal, gather, pot, take_back, ante, bet, call, raise, fold, discard, show, pick_up, lay_down, top_up; 117-124 one giver a man in a map (set, and taken out again by the one who set it). src/scenes/table/onmove.ts 38-46: a stamped thing asks handStepsOf(move, ...); with no steps, at a seat with a giver, it goes alone (aloneSteps).
+WIDENED READS, at most 190 lines more (320 in all), cut at 230 letters:
+- rg -n in src/scenes/table/index.ts only for: byOf, kind: ; 25 lines at most.
+- src/scenes/table/handsteps.ts 110-130, and rg -n there for: handStepsOf, hasGiver, giver(, givers.get; 15 lines; the body of handStepsOf, 30 lines at most.
+- rg -n in src/scenes/men, src/scenes/sal, src/scenes/vince, src/scenes/donnie (ts) for: registerGiver, registerStepsGiver, StepsGiver, "take_back", "top_up", case "pot"; 35 lines at most.
+- src/scenes/men/reach.ts 1070-1095; src/scenes/sal/built/handsteps.ts 268-284; tests/men.reach.test.ts 208-222.
+FORECAST: V1 to V4 stand as pushed. Added: V5. the table's index.ts sends take_back on stacks slid back and stacks returned (lines 109, 116, seen), pot on a share, top_up on a man's top up, each by byOf(seat, kind).
