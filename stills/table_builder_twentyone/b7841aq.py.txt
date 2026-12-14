@@ -1,0 +1,23 @@
+# My default, entry 41: by sum on two prints in hand (seed 2), no start. Field 9 of a row ("alone" in the PUSH
+# line's head) by pot: each different value it takes, the rows that carry it and the pieces with one row or more
+# that carries it; and the pieces whose FIRST row carries it. All pieces counted (the three are not left out:
+# this counts rows, not ticks to an end). At most 6 values a pot are printed. Print only.
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'))
+for LABEL,F in FILES:
+    pots={}; pot=None; mark={}
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            pot=int(c[0].split(' pot at ')[1].split()[0]); mark[pot]=c[0].split()[-1]; continue
+        if pot is None or not c[0].isdigit() or len(c)<9: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append(c[8])
+    print('=== '+LABEL)
+    for pot in sorted(pots):
+        rows={}; pcs={}; first={}
+        for pid,vs in pots[pot].items():
+            for v in vs: rows[v]=rows.get(v,0)+1
+            for v in set(vs): pcs[v]=pcs.get(v,0)+1
+            first[vs[0]]=first.get(vs[0],0)+1
+        out=['"%s": %d rows, %d pieces, first row of %d'%(v[:12],rows[v],pcs[v],first.get(v,0)) for v in sorted(rows)[:6]]
+        print('  pot at %d %s (%d pieces, %d values): %s'%(pot,mark[pot],len(pots[pot]),len(rows),'; '.join(out)))

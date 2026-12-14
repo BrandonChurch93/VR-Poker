@@ -23,3 +23,31 @@ READS AND CHECKS, NAMED BEFORE THEY ARE MADE:
  h1 c1 gives 12 lines; one carries "[alone]", at tick
     15,661.
  h2 the other 11 carry "[hand]" (the word I wrote).
+
+THE READ AND THE CHECK MADE 3:17:26 PM MT; written
+ 3:17:49 PM MT. No forecast fell: h1 and h2 STOOD (12
+ lines; "[alone]" at 15,661 alone; the other 11 carry
+ "[hand]"). The word I wrote stands by command now:
+ grep -n PUSH on the top's print.
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841aq.py
+ (pushed with this line as b7841aq.py.txt; parsed,
+ "parse ok"; a parse is not a start). ONE run: python3
+ /tmp/b7841aq.py > /home/user/prints/b7841aq.raw.txt,
+ then the raw's lines whole, at most 30, each cut at
+ 400.
+ THE RULE: field 9 of a row (headed "alone") on the
+ top's print and OLD's, by pot: each value it takes,
+ the rows and the pieces that carry it, and the
+ pieces whose first row carries it. All pieces
+ counted.
+ FORECAST
+ k1 the field takes 3 values or fewer on each print.
+ k2 in the pot at 15,661 all 34 pieces carry one same
+    value in some row, a value no piece of the pots
+    at 33,632 and 69,812 carries.
+ k3 in the five others of the six (22,653; 39,446;
+    48,545; 52,447; 62,095) every piece carries that
+    value in some row too, though their PUSH lines
+    say "[hand]".
+ k4 the top and OLD give the same rows and pieces by
+    value in every pot.
