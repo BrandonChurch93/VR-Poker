@@ -3311,3 +3311,22 @@ needs typing; by px at most 0.1818 of the bounce (film 0.1815); /dev/shm a
 line a folder. F316 to F321, F323 stood. Items 398, 399.
 NEXT: the laugh, by file.
 No bar MET. Nothing named, offered or laid. By pgrep nothing runs.
+
+## Mail on B7907 (a miss that changes numbers mailed: the laugh layout; the loop facts), words committed before sending, 3:02 PM MT Dec 14
+
+(149 words by wc -w)
+
+MISS, new (3:01 PM, root 1,898 MB): in the laugh my layout sits off the
+skin. By M's jaw paint the skin is 9 px right, 8 up of where laid (film;
+rough 8, 5; rest 1, 0). Of the laugh's jaw-box px 41 in 100 film, 35 rough
+are laid painted, seen unpainted. Every laugh jaw number I mailed stood on
+it. Cheek unread.
+Laugh by file (e18580af7): one-still sum's lightness within 0.0025; red
+over green 0.02 off, the layout's. F325, F330, F331 fell.
+LOOP (e3d2f226d), by read: 3 MB resident; CPU 59 s; run.sh each 3 s runs
+the first file in /dev/shm/q/todo until q/stop exists; idle it writes
+nothing, a job writes q/log.txt, q/log; yes, it starts whatever is laid in
+todo.
+Next: the cheek's move. No bar MET.
+One loop of mine (pid 8819, my idle queue) runs until ruled; by pgrep
+nothing else runs.

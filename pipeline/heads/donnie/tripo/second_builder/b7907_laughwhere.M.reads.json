@@ -1,0 +1,2105 @@
+{
+ "what": "B7907 4: where the laugh's one-still sum misses the drawn: by box and by half, lightness and red over green over the drawn; the paint under the px; the knee's z term",
+ "film, at rest: the maps": {
+  "px of the head read at rest; of those with the gate open enough to read the felt's light (0.25 or over)": [
+   9307,
+   6992
+  ],
+  "the floor read, lightness: 5, 50, 95 in 100": [
+   0.0254,
+   0.127,
+   0.1879
+  ],
+  "the felt's light with the gate wide, lightness: 5, 50, 95 in 100": [
+   0.0,
+   0.0319,
+   0.098
+  ]
+ },
+ "filmRest (CHECK, circular)": {
+  "cheek": {
+   "px in the box; read": [
+    356,
+    355
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.1186,
+    0.0011,
+    1.0,
+    1.0,
+    0.0801
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.707,
+    0.0254
+   ],
+   "CHECK at rest: the px with the felt at 0, solved less read, lightness: median, largest": [
+    0.0,
+    0.0058
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      1.0079,
+      0.9934
+     ],
+     "the knee alone": [
+      1.0079,
+      0.9934
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0005,
+      0.9989
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      1.0149,
+      0.9884
+     ],
+     "the knee alone": [
+      1.0149,
+      0.9884
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0009,
+      0.9982
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      1.0,
+      0.9998
+     ],
+     "the knee alone": [
+      1.0,
+      0.9998
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      0.9998
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      1.0079,
+      0.9936
+     ],
+     "the knee alone": [
+      1.0079,
+      0.9936
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0001,
+      0.9993
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      1.008,
+      0.9932
+     ],
+     "the knee alone": [
+      1.008,
+      0.9932
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0008,
+      0.9985
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     1.351,
+     1.6513,
+     1.6555
+    ],
+    [
+     1.3512,
+     1.6477,
+     1.6533
+    ],
+    [
+     0.9887,
+     0.907
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     0.995,
+     0.9926
+    ],
+    [
+     0.9693,
+     1.0008,
+     0.9944,
+     0.9957
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.0225,
+    -0.0015,
+    0.3859
+   ]
+  },
+  "jaw": {
+   "px in the box; read": [
+    344,
+    344
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.1372,
+    0.1437,
+    0.3924,
+    0.4501,
+    0.1019
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.0,
+    0.061
+   ],
+   "CHECK at rest: the px with the felt at 0, solved less read, lightness: median, largest": [
+    0.0,
+    0.0104
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      0.9879,
+      1.0046
+     ],
+     "the knee alone": [
+      0.9938,
+      1.0019
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9998,
+      0.9995
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      0.9832,
+      1.0072
+     ],
+     "the knee alone": [
+      0.9938,
+      1.0023
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9998,
+      0.9998
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      0.9926,
+      1.002
+     ],
+     "the knee alone": [
+      0.9937,
+      1.0015
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9999,
+      0.9991
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      0.9872,
+      1.0048
+     ],
+     "the knee alone": [
+      0.9928,
+      1.0024
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9995,
+      0.9999
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      0.9886,
+      1.0044
+     ],
+     "the knee alone": [
+      0.9947,
+      1.0014
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0001,
+      0.9991
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     0.8567,
+     0.9984,
+     1.0093
+    ],
+    [
+     0.8527,
+     1.0,
+     1.0155
+    ],
+    [
+     0.9622,
+     0.9942
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     1.0166,
+     1.0133
+    ],
+    [
+     1.0178,
+     1.0145,
+     1.0181,
+     1.0135
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.0087,
+    0.0073,
+    0.0436
+   ]
+  },
+  "under": {
+   "px in the box; read": [
+    424,
+    424
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.124,
+    0.2104,
+    0.0474,
+    0.0474,
+    0.085
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.0,
+    0.5071
+   ],
+   "CHECK at rest: the px with the felt at 0, solved less read, lightness: median, largest": [
+    0.0,
+    0.0088
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      1.0,
+      1.0
+     ],
+     "the knee alone": [
+      1.0,
+      1.0
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      1.0,
+      1.0
+     ],
+     "the knee alone": [
+      1.0,
+      1.0
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      1.0,
+      1.0
+     ],
+     "the knee alone": [
+      1.0,
+      1.0
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      1.0,
+      1.0
+     ],
+     "the knee alone": [
+      1.0,
+      1.0
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      1.0,
+      1.0
+     ],
+     "the knee alone": [
+      1.0,
+      1.0
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.1532,
+    0.0029,
+    0.3208
+   ]
+  },
+  "the plain paint laid": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1002,
+    1.0217,
+    0.9571,
+    0.9965
+   ],
+   "less as DRAWN": [
+    -0.0124,
+    0.0203,
+    -0.0118,
+    0.0046
+   ],
+   "the largest miss of the four": 0.0203
+  },
+  "the knee alone": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1032,
+    1.0156,
+    0.9628,
+    0.9938
+   ],
+   "less as DRAWN": [
+    -0.0094,
+    0.0143,
+    -0.006,
+    0.0019
+   ],
+   "the largest miss of the four": 0.0143
+  },
+  "THE ONE-STILL SUM (the felt and the floor carried)": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.112,
+    1.002,
+    0.9687,
+    0.9914
+   ],
+   "less as DRAWN": [
+    -0.0006,
+    0.0006,
+    -0.0002,
+    -0.0005
+   ],
+   "the largest miss of the four": 0.0006
+  },
+  "the same, the felt's light times 0.8": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1117,
+    1.0026,
+    0.968,
+    0.9917
+   ],
+   "less as DRAWN": [
+    -0.0009,
+    0.0012,
+    -0.0008,
+    -0.0002
+   ],
+   "the largest miss of the four": 0.0012
+  },
+  "the same, the felt's light times 1.2": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1111,
+    1.0036,
+    0.9678,
+    0.9917
+   ],
+   "less as DRAWN": [
+    -0.0015,
+    0.0022,
+    -0.001,
+    -0.0002
+   ],
+   "the largest miss of the four": 0.0022
+  },
+  "the same, the floor times 0.9": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1126,
+    1.001,
+    0.969,
+    0.9913
+   ],
+   "less as DRAWN": [
+    -0.0,
+    -0.0004,
+    0.0001,
+    -0.0006
+   ],
+   "the largest miss of the four": 0.0006
+  },
+  "the same, the floor times 1.1": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1106,
+    1.0046,
+    0.9672,
+    0.992
+   ],
+   "less as DRAWN": [
+    -0.0021,
+    0.0032,
+    -0.0016,
+    0.0001
+   ],
+   "the largest miss of the four": 0.0032
+  },
+  "as DRAWN": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1127,
+    1.0014,
+    0.9688,
+    0.9919
+   ],
+   "less as DRAWN": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the largest miss of the four": 0.0
+  },
+  "the twin (CHECK)": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.2761,
+    0.8166,
+    0.9746,
+    1.0373
+   ],
+   "less as DRAWN": [
+    0.1635,
+    -0.1848,
+    0.0058,
+    0.0454
+   ],
+   "the largest miss of the four": 0.1848
+  }
+ },
+ "filmLaugh: the carry": {
+  "marks moving as one, their miss": [
+   49,
+   0.92
+  ],
+  "the flow past the ride on the head's px: median, nine tenths, most (px)": [
+   3.815,
+   12.9122,
+   19.4147
+  ]
+ },
+ "filmLaugh": {
+  "cheek": {
+   "px in the box; read": [
+    274,
+    274
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.1212,
+    0.0414,
+    0.9618,
+    0.887,
+    0.0805
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.5255,
+    0.062
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      1.0126,
+      0.9898
+     ],
+     "the knee alone": [
+      1.0126,
+      0.9898
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0009,
+      0.9981
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      1.022,
+      0.9833
+     ],
+     "the knee alone": [
+      1.022,
+      0.9833
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0019,
+      0.9967
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      1.0016,
+      0.9984
+     ],
+     "the knee alone": [
+      1.0016,
+      0.9984
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9996,
+      0.9997
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      1.015,
+      0.9883
+     ],
+     "the knee alone": [
+      1.015,
+      0.9883
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0007,
+      0.9983
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      1.0102,
+      0.9913
+     ],
+     "the knee alone": [
+      1.0102,
+      0.9913
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.001,
+      0.9979
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     1.3511,
+     1.6519,
+     1.6553
+    ],
+    [
+     1.3495,
+     1.6494,
+     1.6533
+    ],
+    [
+     0.9891,
+     0.8905
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     0.9876,
+     0.9804
+    ],
+    [
+     0.9351,
+     0.9987,
+     0.9749,
+     0.9918
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.0225,
+    0.0003,
+    0.3321
+   ]
+  },
+  "jaw": {
+   "px in the box; read": [
+    467,
+    467
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.1384,
+    0.1789,
+    0.1812,
+    0.237,
+    0.1033
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.2334,
+    0.3233
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      0.9834,
+      0.9887
+     ],
+     "the knee alone": [
+      0.9953,
+      0.9821
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9985,
+      0.9808
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      0.9826,
+      0.9827
+     ],
+     "the knee alone": [
+      0.9997,
+      0.9723
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0019,
+      0.9713
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      0.9841,
+      0.994
+     ],
+     "the knee alone": [
+      0.9915,
+      0.9906
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9955,
+      0.9889
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      0.9838,
+      0.9808
+     ],
+     "the knee alone": [
+      0.9913,
+      0.977
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9946,
+      0.9757
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      0.983,
+      0.9977
+     ],
+     "the knee alone": [
+      0.9998,
+      0.9879
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0029,
+      0.9865
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     0.8564,
+     0.9981,
+     1.0097
+    ],
+    [
+     0.8524,
+     1.0,
+     1.0156
+    ],
+    [
+     0.9679,
+     0.9936
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     1.0757,
+     1.0087
+    ],
+    [
+     1.1243,
+     1.0378,
+     1.1029,
+     1.0444
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.0087,
+    0.0109,
+    0.0364
+   ]
+  },
+  "under": {
+   "px in the box; read": [
+    404,
+    404
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.1281,
+    0.2069,
+    0.0587,
+    0.0587,
+    0.0837
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.0,
+    0.4851
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      1.0,
+      1.0
+     ],
+     "the knee alone": [
+      1.0,
+      1.0
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      1.0,
+      1.0001
+     ],
+     "the knee alone": [
+      1.0,
+      1.0001
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0001
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      1.0,
+      1.0
+     ],
+     "the knee alone": [
+      1.0,
+      1.0
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      1.0,
+      1.0
+     ],
+     "the knee alone": [
+      1.0,
+      1.0
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      1.0,
+      1.0001
+     ],
+     "the knee alone": [
+      1.0,
+      1.0001
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0001
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.1532,
+    0.0053,
+    0.3243
+   ]
+  },
+  "the plain paint laid": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0525,
+    1.059,
+    0.9453,
+    1.0232
+   ],
+   "less as DRAWN": [
+    0.0012,
+    0.0305,
+    -0.0159,
+    -0.0117
+   ],
+   "the largest miss of the four": 0.0305
+  },
+  "the knee alone": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0595,
+    1.0464,
+    0.9567,
+    1.0164
+   ],
+   "less as DRAWN": [
+    0.0082,
+    0.0179,
+    -0.0045,
+    -0.0185
+   ],
+   "the largest miss of the four": 0.0185
+  },
+  "THE ONE-STILL SUM (the felt and the floor carried)": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0699,
+    1.031,
+    0.9598,
+    1.015
+   ],
+   "less as DRAWN": [
+    0.0186,
+    0.0025,
+    -0.0015,
+    -0.0199
+   ],
+   "the largest miss of the four": 0.0199
+  },
+  "the same, the felt's light times 0.8": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0698,
+    1.031,
+    0.9596,
+    1.0151
+   ],
+   "less as DRAWN": [
+    0.0185,
+    0.0025,
+    -0.0017,
+    -0.0198
+   ],
+   "the largest miss of the four": 0.0198
+  },
+  "the same, the felt's light times 1.2": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0692,
+    1.032,
+    0.9598,
+    1.015
+   ],
+   "less as DRAWN": [
+    0.0179,
+    0.0035,
+    -0.0015,
+    -0.0199
+   ],
+   "the largest miss of the four": 0.0199
+  },
+  "the same, the floor times 0.9": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0704,
+    1.0299,
+    0.9597,
+    1.0151
+   ],
+   "less as DRAWN": [
+    0.0191,
+    0.0014,
+    -0.0015,
+    -0.0199
+   ],
+   "the largest miss of the four": 0.0199
+  },
+  "the same, the floor times 1.1": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0689,
+    1.0327,
+    0.9596,
+    1.015
+   ],
+   "less as DRAWN": [
+    0.0176,
+    0.0042,
+    -0.0016,
+    -0.0199
+   ],
+   "the largest miss of the four": 0.0199
+  },
+  "as DRAWN": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0513,
+    1.0285,
+    0.9613,
+    1.0349
+   ],
+   "less as DRAWN": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the largest miss of the four": 0.0
+  },
+  "the twin (CHECK)": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.2144,
+    0.8572,
+    0.963,
+    1.0628
+   ],
+   "less as DRAWN": [
+    0.1631,
+    -0.1713,
+    0.0018,
+    0.0278
+   ],
+   "the largest miss of the four": 0.1713
+  }
+ },
+ "rough, at rest: the maps": {
+  "px of the head read at rest; of those with the gate open enough to read the felt's light (0.25 or over)": [
+   9326,
+   6953
+  ],
+  "the floor read, lightness: 5, 50, 95 in 100": [
+   0.0218,
+   0.1267,
+   0.188
+  ],
+  "the felt's light with the gate wide, lightness: 5, 50, 95 in 100": [
+   0.0,
+   0.0326,
+   0.0986
+  ]
+ },
+ "roughRest (CHECK, circular)": {
+  "cheek": {
+   "px in the box; read": [
+    347,
+    346
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.119,
+    0.0006,
+    1.0,
+    1.0,
+    0.0803
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.7139,
+    0.026
+   ],
+   "CHECK at rest: the px with the felt at 0, solved less read, lightness: median, largest": [
+    0.0,
+    0.0049
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      1.0077,
+      0.9939
+     ],
+     "the knee alone": [
+      1.0077,
+      0.9939
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0004,
+      0.9994
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      1.0144,
+      0.9891
+     ],
+     "the knee alone": [
+      1.0144,
+      0.9891
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0006,
+      0.9989
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      1.0001,
+      0.9999
+     ],
+     "the knee alone": [
+      1.0001,
+      0.9999
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0001,
+      0.9999
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      1.008,
+      0.9942
+     ],
+     "the knee alone": [
+      1.008,
+      0.9942
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0003,
+      0.9999
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      1.0075,
+      0.9936
+     ],
+     "the knee alone": [
+      1.0075,
+      0.9936
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0005,
+      0.9989
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     1.3499,
+     1.6495,
+     1.6492
+    ],
+    [
+     1.3495,
+     1.6477,
+     1.6477
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     0.9961,
+     0.9939
+    ],
+    [
+     0.9739,
+     1.0006,
+     0.9957,
+     0.9971
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.0225,
+    -0.0013,
+    0.3699
+   ]
+  },
+  "jaw": {
+   "px in the box; read": [
+    344,
+    344
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.1365,
+    0.1433,
+    0.3952,
+    0.4507,
+    0.1036
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.0,
+    0.0465
+   ],
+   "CHECK at rest: the px with the felt at 0, solved less read, lightness: median, largest": [
+    0.0,
+    0.0098
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      0.9885,
+      1.0044
+     ],
+     "the knee alone": [
+      0.9941,
+      1.0019
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0003,
+      0.9993
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      0.9844,
+      1.0067
+     ],
+     "the knee alone": [
+      0.9944,
+      1.0021
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0005,
+      0.9995
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      0.9927,
+      1.0021
+     ],
+     "the knee alone": [
+      0.9938,
+      1.0017
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0001,
+      0.9992
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      0.9879,
+      1.0038
+     ],
+     "the knee alone": [
+      0.9935,
+      1.0014
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0002,
+      0.9988
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      0.989,
+      1.005
+     ],
+     "the knee alone": [
+      0.9947,
+      1.0023
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0004,
+      0.9999
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     0.856,
+     1.0,
+     1.0
+    ],
+    [
+     0.853,
+     1.0,
+     1.0
+    ],
+    [
+     0.9535,
+     1.0
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     1.0144,
+     1.013
+    ],
+    [
+     1.0157,
+     1.0138,
+     1.019,
+     1.0122
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.0087,
+    0.0073,
+    0.0436
+   ]
+  },
+  "under": {
+   "px in the box; read": [
+    424,
+    424
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.1225,
+    0.212,
+    0.0427,
+    0.0444,
+    0.0877
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.0,
+    0.5118
+   ],
+   "CHECK at rest: the px with the felt at 0, solved less read, lightness: median, largest": [
+    0.0,
+    0.0074
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      0.9997,
+      1.0003
+     ],
+     "the knee alone": [
+      0.9999,
+      1.0002
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9999,
+      1.0002
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      0.9995,
+      1.0005
+     ],
+     "the knee alone": [
+      0.9999,
+      1.0003
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9999,
+      1.0003
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      1.0,
+      1.0001
+     ],
+     "the knee alone": [
+      1.0,
+      1.0001
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      1.0,
+      1.0
+     ],
+     "the knee alone": [
+      1.0,
+      1.0
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      0.9995,
+      1.0006
+     ],
+     "the knee alone": [
+      0.9999,
+      1.0004
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9999,
+      1.0004
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     0.9989,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.9788,
+     1.0
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.1532,
+    0.0029,
+    0.3208
+   ]
+  },
+  "the plain paint laid": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1019,
+    1.0216,
+    0.9576,
+    0.9959
+   ],
+   "less as DRAWN": [
+    -0.0117,
+    0.0195,
+    -0.0109,
+    0.0041
+   ],
+   "the largest miss of the four": 0.0195
+  },
+  "the knee alone": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1047,
+    1.0158,
+    0.9629,
+    0.9935
+   ],
+   "less as DRAWN": [
+    -0.0089,
+    0.0137,
+    -0.0056,
+    0.0017
+   ],
+   "the largest miss of the four": 0.0137
+  },
+  "THE ONE-STILL SUM (the felt and the floor carried)": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1136,
+    1.0022,
+    0.9689,
+    0.991
+   ],
+   "less as DRAWN": [
+    0.0,
+    0.0001,
+    0.0004,
+    -0.0009
+   ],
+   "the largest miss of the four": 0.0009
+  },
+  "the same, the felt's light times 0.8": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1132,
+    1.0028,
+    0.9682,
+    0.9913
+   ],
+   "less as DRAWN": [
+    -0.0004,
+    0.0007,
+    -0.0003,
+    -0.0006
+   ],
+   "the largest miss of the four": 0.0007
+  },
+  "the same, the felt's light times 1.2": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1128,
+    1.0037,
+    0.9679,
+    0.9914
+   ],
+   "less as DRAWN": [
+    -0.0008,
+    0.0016,
+    -0.0006,
+    -0.0005
+   ],
+   "the largest miss of the four": 0.0016
+  },
+  "the same, the floor times 0.9": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1141,
+    1.0013,
+    0.9692,
+    0.9909
+   ],
+   "less as DRAWN": [
+    0.0005,
+    -0.0009,
+    0.0007,
+    -0.001
+   ],
+   "the largest miss of the four": 0.001
+  },
+  "the same, the floor times 1.1": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1122,
+    1.0048,
+    0.9668,
+    0.9918
+   ],
+   "less as DRAWN": [
+    -0.0014,
+    0.0027,
+    -0.0018,
+    0.0
+   ],
+   "the largest miss of the four": 0.0027
+  },
+  "as DRAWN": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.1136,
+    1.0021,
+    0.9685,
+    0.9918
+   ],
+   "less as DRAWN": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the largest miss of the four": 0.0
+  },
+  "the twin (CHECK)": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.2765,
+    0.8172,
+    0.9749,
+    1.0374
+   ],
+   "less as DRAWN": [
+    0.1629,
+    -0.1849,
+    0.0064,
+    0.0455
+   ],
+   "the largest miss of the four": 0.1849
+  }
+ },
+ "roughLaugh: the carry": {
+  "marks moving as one, their miss": [
+   12,
+   0.95
+  ],
+  "the flow past the ride on the head's px: median, nine tenths, most (px)": [
+   4.5646,
+   12.9082,
+   18.1864
+  ]
+ },
+ "roughLaugh": {
+  "cheek": {
+   "px in the box; read": [
+    256,
+    255
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.1234,
+    0.0435,
+    0.9559,
+    0.8725,
+    0.0808
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.5059,
+    0.0745
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      1.0133,
+      0.99
+     ],
+     "the knee alone": [
+      1.0133,
+      0.99
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0002,
+      0.9994
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      1.0233,
+      0.9834
+     ],
+     "the knee alone": [
+      1.0233,
+      0.9834
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0008,
+      0.9987
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      1.0013,
+      0.9989
+     ],
+     "the knee alone": [
+      1.0013,
+      0.9989
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9994,
+      1.0003
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      1.0166,
+      0.9879
+     ],
+     "the knee alone": [
+      1.0166,
+      0.9879
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9998,
+      0.9997
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      1.01,
+      0.9921
+     ],
+     "the knee alone": [
+      1.01,
+      0.9921
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0006,
+      0.9991
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     1.3499,
+     1.6498,
+     1.6493
+    ],
+    [
+     1.3495,
+     1.6494,
+     1.6477
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     0.9874,
+     0.9834
+    ],
+    [
+     0.9224,
+     0.9989,
+     0.9753,
+     0.9944
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.0225,
+    0.0013,
+    0.3294
+   ]
+  },
+  "jaw": {
+   "px in the box; read": [
+    474,
+    474
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.1422,
+    0.1607,
+    0.285,
+    0.3417,
+    0.1055
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.2257,
+    0.2806
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      0.9842,
+      0.991
+     ],
+     "the knee alone": [
+      0.9981,
+      0.983
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0013,
+      0.9816
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      0.9849,
+      0.9837
+     ],
+     "the knee alone": [
+      1.0028,
+      0.9724
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0045,
+      0.9716
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      0.9835,
+      0.9974
+     ],
+     "the knee alone": [
+      0.9939,
+      0.9923
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9983,
+      0.9904
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      0.9854,
+      0.9861
+     ],
+     "the knee alone": [
+      0.9961,
+      0.98
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      0.9991,
+      0.9786
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      0.9828,
+      0.9966
+     ],
+     "the knee alone": [
+      1.0004,
+      0.9865
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0038,
+      0.9849
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     0.8557,
+     1.0,
+     1.0
+    ],
+    [
+     0.8524,
+     1.0,
+     1.0
+    ],
+    [
+     0.9705,
+     1.0
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     1.0595,
+     1.0072
+    ],
+    [
+     1.1147,
+     1.0313,
+     1.0815,
+     1.038
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.0087,
+    0.0127,
+    0.0232
+   ]
+  },
+  "under": {
+   "px in the box; read": [
+    371,
+    371
+   ],
+   "miss of the carry to the nearest place read at rest, median (m)": 0.0,
+   "medians: the floor carried; the direct light solved; the gate solved; the gate under the new paint; the felt's light carried (lightness)": [
+    0.1317,
+    0.2154,
+    0.0333,
+    0.0333,
+    0.0877
+   ],
+   "share of the px with the gate wide open (over 0.95); shut (under 0.05)": [
+    0.0,
+    0.5606
+   ],
+   "over the DRAWN, on the px the drawn keeps: lightness, red over green": {
+    "the whole box": {
+     "the plain paint laid": [
+      0.9998,
+      0.9999
+     ],
+     "the knee alone": [
+      1.0001,
+      0.9997
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0001,
+      0.9997
+     ]
+    },
+    "inner half by x": {
+     "the plain paint laid": [
+      0.9996,
+      0.9999
+     ],
+     "the knee alone": [
+      1.0002,
+      0.9995
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0002,
+      0.9995
+     ]
+    },
+    "outer half by x": {
+     "the plain paint laid": [
+      1.0,
+      0.9999
+     ],
+     "the knee alone": [
+      1.0,
+      0.9999
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      0.9999
+     ]
+    },
+    "lower half by y": {
+     "the plain paint laid": [
+      1.0,
+      1.0
+     ],
+     "the knee alone": [
+      1.0,
+      1.0
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0,
+      1.0
+     ]
+    },
+    "upper half by y": {
+     "the plain paint laid": [
+      0.9996,
+      0.9998
+     ],
+     "the knee alone": [
+      1.0002,
+      0.9994
+     ],
+     "THE ONE-STILL SUM (the felt and the floor carried)": [
+      1.0002,
+      0.9994
+     ]
+    }
+   },
+   "the paint laid over the paint as it stood: mean r, g, b; median r, g, b; share of the px within 0.02 of the median on red, on green": [
+    [
+     0.9987,
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0
+    ],
+    [
+     0.965,
+     1.0
+    ]
+   ],
+   "(the drawn px over the twin's px) over the paint's factor: median red, green; by halves (inner, outer, lower, upper) red": [
+    [
+     1.0,
+     1.0
+    ],
+    [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ],
+   "the rest place's z: least, median; share of the px where the knee's z term is under 1": [
+    -0.1532,
+    0.0073,
+    0.2938
+   ]
+  },
+  "the plain paint laid": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0404,
+    1.0664,
+    0.9304,
+    1.0398
+   ],
+   "less as DRAWN": [
+    -0.0007,
+    0.0313,
+    -0.0154,
+    -0.0097
+   ],
+   "the largest miss of the four": 0.0313
+  },
+  "the knee alone": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.049,
+    1.0504,
+    0.9443,
+    1.0315
+   ],
+   "less as DRAWN": [
+    0.0079,
+    0.0153,
+    -0.0015,
+    -0.018
+   ],
+   "the largest miss of the four": 0.018
+  },
+  "THE ONE-STILL SUM (the felt and the floor carried)": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0605,
+    1.0335,
+    0.9473,
+    1.03
+   ],
+   "less as DRAWN": [
+    0.0194,
+    -0.0016,
+    0.0015,
+    -0.0195
+   ],
+   "the largest miss of the four": 0.0195
+  },
+  "the same, the felt's light times 0.8": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0601,
+    1.0339,
+    0.9472,
+    1.03
+   ],
+   "less as DRAWN": [
+    0.019,
+    -0.0012,
+    0.0015,
+    -0.0195
+   ],
+   "the largest miss of the four": 0.0195
+  },
+  "the same, the felt's light times 1.2": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0596,
+    1.035,
+    0.947,
+    1.0301
+   ],
+   "less as DRAWN": [
+    0.0186,
+    -0.0001,
+    0.0012,
+    -0.0194
+   ],
+   "the largest miss of the four": 0.0194
+  },
+  "the same, the floor times 0.9": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0611,
+    1.0322,
+    0.9475,
+    1.0299
+   ],
+   "less as DRAWN": [
+    0.02,
+    -0.0029,
+    0.0018,
+    -0.0197
+   ],
+   "the largest miss of the four": 0.02
+  },
+  "the same, the floor times 1.1": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0587,
+    1.0364,
+    0.9468,
+    1.0302
+   ],
+   "less as DRAWN": [
+    0.0176,
+    0.0013,
+    0.001,
+    -0.0193
+   ],
+   "the largest miss of the four": 0.0193
+  },
+  "as DRAWN": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.0411,
+    1.0351,
+    0.9457,
+    1.0495
+   ],
+   "less as DRAWN": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "the largest miss of the four": 0.0
+  },
+  "the twin (CHECK)": {
+   "THE MEASURE: one, two, three lightness, three red over green": [
+    1.199,
+    0.8639,
+    0.9478,
+    1.0802
+   ],
+   "less as DRAWN": [
+    0.1579,
+    -0.1712,
+    0.0021,
+    0.0307
+   ],
+   "the largest miss of the four": 0.1712
+  }
+ }
+}
