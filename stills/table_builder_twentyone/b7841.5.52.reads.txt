@@ -1,0 +1,24 @@
+MY OWN DEFAULT, ENTRY 52 (set down here; B7905 1 b: a
+read by file and a search of names, forecast first,
+said in my next mail): WHAT MY SCRATCH TREE C CHANGES
+AGAINST THE TOP AND AGAINST OLD, AND WHETHER A PRINT
+OF C IS IN HAND, so that OLD's two changes (the cut
+by nth; the landing place raised) might be told
+apart by a print. The table's second builder.
+Written 3:36:03 PM MT, Monday December 14. No start; no
+removal; nothing typed in any file of record.
+SEARCH, COUNTS AND READS, NAMED BEFORE THEY ARE MADE:
+ c1 ls /home/user/prints | grep -v -i KEY | grep -i
+    potcast | grep ticks : the names, at most 30.
+ c2 git diff --name-only 07307998 2496666c -- .
+    ':!*KEY*' | wc -l, and through grep -v
+    '^src/scenes/table/' | wc -l : two counts alone.
+ r1 git diff --stat 07307998 2496666c -- src/scenes/
+    table/ and git diff --stat cea4e0a2 2496666c --
+    src/scenes/table/ : names and counts, at most 6
+    lines each.
+ FORECAST
+ g1 c1 names a print whose name holds 2496666c.
+ g2 c2 gives 3 or fewer and 0.
+ g3 C differs from OLD in onmove.ts and handsteps.ts
+    (as N does: b5d25f70), in no third file.
