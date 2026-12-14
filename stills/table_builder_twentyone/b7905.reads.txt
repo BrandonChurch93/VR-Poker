@@ -181,3 +181,12 @@ written 4:08:27 PM MT, Monday December 14).
  read: 7b7f65f4, 1533bbcf). 156 lines; its lines 132
  to 137 were printed after the edit to see the
  seam. The head's time is not touched.
+
+THE PLAIN PAGE TOUCHED A FOURTH TIME (my own default;
+written 4:10:32 PM MT, Monday December 14).
+ NAMED BEFORE IT IS MADE: one edit, no read (its
+ lines 132 to 137 were printed at the third touch):
+ six lines after line 132 by entry 69's reads alone
+ (3722d46f), and "where data.path and pathT0 are
+ set;" taken out of NOT READ, "who calls potTo and
+ with what by;" put in its place.
