@@ -43,8 +43,6 @@ export const PART_OF: Readonly<Record<string, string>> = {
 export const BUSINESS_OF: Readonly<Record<string, string>> = {
   "fix his hair": "donnie.action.idle-at-the-table.2",
   "play with his chain": "donnie.action.idle-at-the-table.3",
-  "drum the rail": "donnie.action.idle-at-the-table.4",
-  "eat a peanut": "donnie.action.idle-at-the-table.5",
 };
 
 /** Line id -> puppet action that is its act (matching src/scenes/donnie/parts.ts ACTS). */
