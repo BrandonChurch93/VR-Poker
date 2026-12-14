@@ -118,3 +118,16 @@ ROUND 6, named at 9:55:05 AM MT: one line of sum, no start
  RULE: card.8's last step (55.826 mm, tick 57,091) is the step on
  which a bow 4 h s (1 - s) moves most (0.3951 h); the largest h
  that keeps it at 60 mm. FORECAST: 55.6 mm, give or take 0.1.
+
+ROUND 6 as made, written at 9:55:39 AM MT
+ Printed 55.65629498141781. The forecast STOOD (55.6, give or
+ take 0.1).
+
+ROUND 7, named at 9:55:39 AM MT: reads of my own prints, no start
+ wc -l b7787.sum.raw.txt, then the whole of it, lines 1 to the
+ end, cut at 400 characters a line; and of the start's print
+ b7787.fingers.seed2.07307998.out.txt a search that prints the
+ line number and the first 14 characters alone, for the lines
+ that begin "ZZF G" or "ZZF L" (the least gap lines, if any):
+ grep -n -E '^ZZF [A-Z]' <that file> | cut -c1-14 | sort -t: -k2
+  | awk -F: '{print $2}' | cut -c1-5 | uniq -c
