@@ -133,3 +133,31 @@ ROUND 5, named before it is made:
      row to the other in 3cd51fb6).
  e12 c gives 1 commit, of December 8, later than 3cd51fb6.
  e13 d gives 4 to 12 commits.
+
+ROUND 5 MADE 12:53:39 PM MT, as named. Written 12:54:12 PM MT.
+FALLEN, written before any further read:
+ e10 FELL in part: the remark (lines 344 to 356) names the
+     tick of each seed and says both moves are on the same
+     tick; its cause is not a thing the sum lays that the
+     drawn head does not, it is the POINT read: the sum's
+     point is the film head's box's middle, the row reads
+     the rough head's own middle, 1.14 mm from it.
+ e11 STOOD: 1 and 1; 3cd51fb6's first parent is 8ff99f92.
+ e12 STOOD: 1 commit, 72608c07, December 8, above 3cd51fb6
+     in d's order. e13 STOOD: 5 commits.
+
+ROUND 6, named before it is made:
+ a. a search of my own print of the one start,
+    /home/user/prints/b7830.headdrawn.1679c4e3.raw.txt (74
+    lines; no name with KEY), giving LINE NUMBERS and, by
+    grep -o, these pieces alone: "MEASURED night.first seed
+    <n>"; "its largest move in a tick <x> mm (tick <t>),
+    the drawn head's <y> mm (tick <u>)"; and the first 8
+    letters of each line that holds the second piece.
+ b. the file at 07307998: the line number of "const MEN"
+    and that line, cut at 120 columns.
+ FORECAST
+ e14 a gives 3 seed lines and 6 move lines; on each seed
+     Vince's x over his y by 0.030, 0.067, 0.068 mm (seeds
+     2, 1987, 3) and Donnie's x under his y; t = u on all.
+ e15 MEN holds Vince first, then Donnie.
