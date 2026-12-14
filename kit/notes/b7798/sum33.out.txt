@@ -1,0 +1,36 @@
+stacks with an end level over 1: 12 of 15; sliding with the foot 3 mm or more over what lies under their middle: 1; by mm: [6]
+  Sal    11: end level 7; worst (6.0, 'middle', 12, 6, 19.6)
+  Vince  14: end level 1; worst (0, None)
+  Vince  13: end level 4; worst (0, None)
+  Vince  12: end level 1; worst (0, None)
+  Vince  11: end level 8; worst (0, None)
+  Vince  10: end level 6; worst (0, None)
+  Sal    14: end level 2; worst (0, None)
+  Sal    13: end level 5; worst (0, None)
+  Sal    12: end level 3; worst (0, None)
+  Sal    10: end level 6; worst (0, None)
+  Donnie 14: end level 1; worst (0, None)
+  Donnie 13: end level 3; worst (0, None)
+  Donnie 12: end level 2; worst (0, None)
+  Donnie 11: end level 7; worst (0, None)
+  Donnie 10: end level 5; worst (0, None)
+sm, the slide's length (mm): [70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
+three men on one count (the test's case): steps of height on one count: 18 (18 in a slide, 0 in a flight); sizes mm [6, 12, 18, 24, 30]; stacks stepped 10
+      ('Donnie', 12, 'slide', 30, 6)
+      ('Donnie', 13, 'slide', 30, 6)
+      ('Donnie', 13, 'slide', 33, 6)
+      ('Donnie', 10, 'slide', 33, 12)
+Donnie alone: steps of height on one count: 9 (9 in a slide, 0 in a flight); sizes mm [6, 12]; stacks stepped 4
+      ('Donnie', 12, 'slide', 30, 6)
+      ('Donnie', 13, 'slide', 30, 6)
+      ('Donnie', 13, 'slide', 33, 6)
+      ('Donnie', 10, 'slide', 33, 12)
+Vince alone: steps of height on one count: 3 (3 in a slide, 0 in a flight); sizes mm [6]; stacks stepped 2
+      ('Vince', 10, 'slide', 36, 6)
+      ('Vince', 11, 'slide', 33, 6)
+      ('Vince', 11, 'slide', 39, 6)
+Sal alone: steps of height on one count: 4 (4 in a slide, 0 in a flight); sizes mm [6]; stacks stepped 3
+      ('Sal', 12, 'slide', 31, 6)
+      ('Sal', 10, 'slide', 36, 6)
+      ('Sal', 11, 'slide', 31, 6)
+      ('Sal', 11, 'slide', 39, 6)

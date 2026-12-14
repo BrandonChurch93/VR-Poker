@@ -1,0 +1,27 @@
+DISK: 1,825 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part, the discards' footing: do a fold's five land in the order sent; and the path's own end height against layAt's.
+FOUND: by sum the five land in the order sent; by file the path reads the pile under its end EACH count and slides at that top's height, so there is no step at the landing. My forecast of a step FELL.
+PAPER: agent/blender-table-trial-payhold0743 816ce132d483be4fb5c4ed09babdb8495688ef14 (45.342; before it 45.341 at b351109144ea233008a4aa09f3d6ba368fc23c8a; forecasts in 45.340 and 45.341, each pushed first). Files: kit/notes/b7798/sum32.py, sum32.out.txt.
+GUARD: none found.
+
+1. BY SUM, weak, one road (the path as sum19 wrote it again; the place the cards leave from TAKEN, a man's row's place NOT READ): a fold's five discards, 4 counts apart (index.ts l.99), land at counts 30, 34, 38, 42, 46 (Donnie, Sal) and 34, 39, 42, 46, 51 (Vince): in the order sent; least gap 4, 3, 4. Forecast "yes for all three": STOOD. So 11:17:03 AM's "each landed before the next" holds for one man's fold; two men's discards at once are not summed. No line added to NOT MET for this.
+2. BY FILE, src/scenes/table/cards.ts l.197 to l.227 (in pathAt), zero starts:
+- l.202: pile = min(pileAt(list, t, to), 1), read from the world each count; l.203 topY = the ground + half + pile.
+- its words l.198 to l.201: "Before, the way ran at the height of the felt to the end and the pile's height was added on that one tick: a stack rose 60 mm and more in a tick (MEASURED Dec 5, 2026, the joiner's probe ...)".
+- the flight comes down to the pile's top (l.208, l.211) at a point short of the end; the slide after a flight runs at max(ground + half, topY) (l.224); a thing that only slides climbs over the second half of its way; the end is [to, topY] (l.227).
+Forecast ("no pile in the path; a step of (level - 1) x 0.3 mm or x 6 mm on the landing count"): FELL.
+SLIP: the pattern I ran over cards.ts was wider than the one I had named (it held endY and .y1 beside toY); hits l.208, l.211, l.263, l.264; said in 45.342.
+
+NEXT, named in 45.342 with its forecast, its sum made and its paper to follow at once: what "the pile read each count" gives a stack in its slide when a stack lands under its end.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:18 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 816ce132d, 11:21:22 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 816ce132, kit/notes/NOTMET.table.md, 143 lines; nothing taken off; last Added 45.340.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:22:44 AM MT, Dec 14.

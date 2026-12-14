@@ -1,0 +1,17 @@
+stacks with an end level over 1: 10 of 15; sliding with the foot 3 mm or more over what lies under their middle: 1; by mm: [6]
+  Sal    11: end level 7; worst (6.0, 'middle', 12, 6, 19.6)
+  Vince  14: end level 1; worst (0, None)
+  Vince  13: end level 2; worst (0, None)
+  Vince  12: end level 1; worst (0, None)
+  Vince  11: end level 7; worst (0, None)
+  Vince  10: end level 5; worst (0, None)
+  Sal    14: end level 1; worst (0, None)
+  Sal    13: end level 1; worst (0, None)
+  Sal    12: end level 3; worst (0, None)
+  Sal    10: end level 6; worst (0, None)
+  Donnie 14: end level 1; worst (0, None)
+  Donnie 13: end level 3; worst (0, None)
+  Donnie 12: end level 2; worst (0, None)
+  Donnie 11: end level 7; worst (0, None)
+  Donnie 10: end level 5; worst (0, None)
+sm, the slide's length (mm): [70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70, 70]
