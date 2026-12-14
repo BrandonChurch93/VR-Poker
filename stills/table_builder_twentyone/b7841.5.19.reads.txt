@@ -15,3 +15,32 @@ NAMED BEFORE IT IS MADE
      it is run.
  FORECAST
  p1 column 7 has 2 to 4 values on the rows.
+
+(a) MADE 2:36:40 PM MT; written 2:37:13 PM MT.
+ No forecast fell: p1 STOOD (2 values on the rows: path
+ 11,757; rest 2,545).
+ A MISS OF MINE: beside (a) I showed the print's first
+ PUSH line with its column heads (grep -m1), which I
+ had not named. A read of my own print's head; no
+ number changes.
+ (b) A TOOL, /tmp/b7841d.py (pushed beside this as
+ b7841d.py.txt), parsed, not yet run. THE RULE: tool
+ i's pair-ticks by the thing's place on the top's
+ tenth print, set out by what the two are doing (column
+ 7 of each one's last row at or before the tick), by
+ height apart (under 0.01; to under 3; to under 5.995
+ mm), by flat apart (under 10; to under 30; to under 63
+ mm), by pot; the ticks a pair is so; the pairs so on
+ the last tick of their pot's window, at most 12 shown.
+ Run as: python3 /tmp/b7841d.py > /home/user/prints/
+ b7841d.raw.txt; one run.
+ FORECAST
+ q1 the sum is 4,573, of 526 pairs (as tool i).
+ q2 pair-ticks with both at rest: under 500.
+ q3 pairs so on the last tick of their window: 0.
+ q4 pair-ticks with one or both on a path: 4,000 or
+    more.
+ q5 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN.

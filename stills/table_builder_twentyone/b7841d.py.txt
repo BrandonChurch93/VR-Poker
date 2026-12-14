@@ -1,0 +1,55 @@
+# My default, entry 19: by sum on the top's tenth print (seed 2), no start. The pair-ticks on which two pieces of
+# a pot are IN ONE ANOTHER BY THE THING'S PLACE (column 5 of the row as split by tabs is the drawn, column 4 the
+# thing's; middles under 63 mm apart flat and under 5.995 mm apart in height), as tool i counts them, set out by
+# what the two are doing (column 7 of each one's last row at or before the tick: path or rest), by how far apart
+# they are, by pot, and which pairs are so on the last tick of their pot's window. Print only.
+import math, bisect
+F='/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+pots={}; pot=None
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+    if pot is None or not c[0].isdigit() or len(c)<7: continue
+    w=v3(c[3])
+    if w is None: continue
+    pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),w,c[6]))
+tot=0; cls={}; hb={}; fb={}; bypot={}; runs={}; atend=[]; past=0
+def band(v,cuts,names):
+    for c,n in zip(cuts,names):
+        if v<c: return n
+    return names[-1]
+for pot in sorted(pots):
+    ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+    a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks); n0=tot
+    for t in range(a,b+1):
+        pl=[]
+        for k,i in enumerate(ids):
+            j=bisect.bisect_right(ticks[k],t)-1
+            pl.append((pots[pot][i][j],t>ticks[k][-1]) if j>=0 else None)
+        for x in range(len(ids)):
+            if pl[x] is None: continue
+            for y in range(x+1,len(ids)):
+                if pl[y] is None: continue
+                p,q=pl[x][0][1],pl[y][0][1]; fl=math.hypot(p[0]-q[0],p[2]-q[2]); h=abs(p[1]-q[1])
+                if not (fl<63 and h<6-0.005): continue
+                tot+=1; s=sorted((pl[x][0][2],pl[y][0][2])); k='%s and %s'%tuple(s); cls[k]=cls.get(k,0)+1
+                if pl[x][1] and pl[y][1]: past+=1
+                n=band(h,(0.01,3),('under 0.01 mm','0.01 to under 3 mm','3 to under 5.995 mm')); hb[n]=hb.get(n,0)+1
+                n=band(fl,(10,30),('under 10 mm','10 to under 30 mm','30 to under 63 mm')); fb[n]=fb.get(n,0)+1
+                runs[(pot,ids[x],ids[y])]=runs.get((pot,ids[x],ids[y]),0)+1
+                if t==b: atend.append((pot,ids[x],ids[y],fl,h,k))
+    bypot[pot]=tot-n0
+print('=== TOP 07307998, the tenth (B7715): pair-ticks in one another BY THE THING\'S PLACE: %d, of %d pairs'%(tot,len(runs)))
+print('by what the two are doing (column 7 of each one\'s last row at or before the tick): '+' | '.join('%s: %d'%(k,cls[k]) for k in sorted(cls)))
+print('of them on ticks after BOTH pieces\' last rows: %d'%past)
+print('by height apart: '+' | '.join('%s: %d'%(k,hb.get(k,0)) for k in ('under 0.01 mm','0.01 to under 3 mm','3 to under 5.995 mm')))
+print('by flat apart: '+' | '.join('%s: %d'%(k,fb.get(k,0)) for k in ('under 10 mm','10 to under 30 mm','30 to under 63 mm')))
+print('by pot: '+' | '.join('%d: %d'%(p,bypot[p]) for p in sorted(bypot)))
+rv=sorted(runs.values())
+print('ticks a pair is so: least %d, middle %s, most %d; pairs so on 10 ticks or more: %d'%(rv[0],rv[len(rv)//2],rv[-1],sum(1 for v in rv if v>=10)))
+print('pairs so on the LAST tick of their pot\'s window: %d'%len(atend))
+for r in atend[:12]: print('  pot %d %s with %s: flat %.2f mm, height apart %.2f mm (%s)'%r)
