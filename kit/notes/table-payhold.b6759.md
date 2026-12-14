@@ -10368,3 +10368,11 @@ FORECAST (45.478) beside it: "the cut is by NAME, not by a plane; no height pass
 READ, named here, my folder and the config only: rg -n "tableHeightM|eyeHeightM" src/scenes/table/layout.ts and the config file it reads the seat from, at most 8 lines: the felt's height from the floor and the player's eye height, to say the plane's height from the floor and how it stands against the one eye height my files hold.
 FORECAST: the felt about 0.74 to 0.78 m; the plane 1.44 to 1.48 m from the floor; the player's eye 1.15 to 1.25 m, under the plane by 0.2 to 0.3 m. A man's crown is 0.10 to 0.13 m over his eyes, so a crown is cut only if the men sit 0.1 m or more taller than the player's eye: UNKNOWN by my files.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.480 (1:44:51 PM MT, Dec 14) B7856 7: the felt 0.74 m, the plane 1.44 m from the floor; a read on from the hits named; no start
+READ: layout.ts l.36, l.141, l.402, l.405, l.437 (5 hits); config/showcase.json l.622, l.624 ("tableHeightM": 0.74), l.626 ("eyeHeightM": 1.2), l.637 (a note: "the heights were read roughly from picture L by the planner").
+FOUND: the felt 0.74 m from the floor; so table.top draws nothing higher than 1.44 m from the floor. The player's eye 1.2 m: 0.24 m under the plane.
+FORECAST (45.479) beside it: felt 0.74 to 0.78: STOOD (0.74). Plane 1.44 to 1.48: STOOD (1.44). Player's eye 1.15 to 1.25, under the plane by 0.2 to 0.3: STOOD (1.2; 0.24).
+SEEN in the hits: layout.ts l.405 gives the other seats' eyes as the table's height + seat.eyeAboveTableM x a number of the seat's. READ, named here: layout.ts l.394 to l.406 and config/showcase.json l.622 to l.636 (the seat's block): the men's eye heights as MY file holds them.
+FORECAST: eyeAboveTableM 0.46 (0.40 to 0.55); the seats' numbers 0.9 to 1.2; so the men's eyes 1.15 to 1.40 m from the floor by my file; with 0.10 to 0.13 m of skull over the eyes, a crown at 1.25 to 1.53 m: the plane at 1.44 m MAY pass through the crown of the tallest. Weak; my file holds where the table LOOKS for a man's eyes, not where his head is built.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
