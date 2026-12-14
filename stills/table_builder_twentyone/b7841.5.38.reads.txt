@@ -1,0 +1,32 @@
+MY OWN DEFAULT, ENTRY 38 (set down here; B7901 4 c):
+BY POT, WHEN THE THING AND THE DRAWN LEAVE AND LAND,
+ON THE TOP, OLD AND N: whether the top's longer lead
+is the drawn come sooner or the thing come later. The
+table's second builder. Written 3:12:41 PM MT, Monday
+December 14. By sum on three prints in hand; no
+start; no removal; nothing typed in any file of
+record.
+A TOOL, /tmp/b7841ao.py (pushed beside this as b7841ao.
+ py.txt), parsed, not yet run. THE RULE: tool z's four
+ ticks per piece (entry 12: L and E, for the thing
+ and for the drawn), each taken after the pot's tick;
+ by pot the MEAN over the pot's moved pieces, the
+ three pieces left out on all three prints. Run as:
+ python3 /tmp/b7841ao.py > /home/user/prints/b7841ao.
+ raw.txt; one run; on the screen at most 40 lines,
+ each cut at 220.
+ FORECAST
+ O1 in all 12 pots the thing's mean leaving tick and
+    mean end tick are the same on the top and OLD to
+    within half a tick.
+ O2 in the seven pots with the mark (bfb8dd80) the
+    drawn's mean end tick is 5 ticks or more sooner
+    on the top than on OLD; in the other five it is
+    within 1 tick.
+ O3 in those seven the drawn's mean leaving tick is
+    sooner on the top than on OLD.
+ O4 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's by its later
+rule, OLD's and N's by its earlier); NOT CAST by the
+first table. Headset: UNKNOWN.
