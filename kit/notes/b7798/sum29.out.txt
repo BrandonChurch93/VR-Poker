@@ -1,0 +1,74 @@
+== the go's first step: 0.05
+Donnie grabs 1 s 0: go counts [14, 15, 16, 16, 17]; way-in-way 10 of 10 (across grabs 0); in lying 2; in his landed 0; in his standing 0; last lands 61 (world's rest 42: +19; after the last let go +17)
+       way: 10/11:20-48(gg,rr) 12/10:45-48(gg) 12/11:45-46(gg) 12/13:20-53(gg,rr) 13/10:45-50(gg) 13/11:45-47(gg) 14/10:46-47(gg) 14/11:45-46(gg) 14/12:45-53(gg) 14/13:45-48(gg)
+       lying: 10/8:45-45 12/8:46-46
+       landed:   standing: 
+Vince  grabs 1 s 0: go counts [20, 13, 15, 14, 12]; way-in-way 9 of 10 (across grabs 0); in lying 3; in his landed 0; in his standing 0; last lands 60 (world's rest 42: +18; after the last let go +20)
+       way: 10/11:12-43(gg,rr) 12/10:41-42(gg) 12/11:41-41(gg) 12/13:12-42(gg,rr) 13/10:41-46(gg) 13/11:41-43(gg) 14/10:42-44(gg) 14/11:42-43(gg) 14/13:41-47(gg)
+       lying: 12/7:43-43 12/8:42-42 12/9:42-43
+       landed:   standing: 
+Sal    grabs 1 s 0: go counts [20, 21, 13, 16, 16]; way-in-way 10 of 10 (across grabs 0); in lying 2; in his landed 0; in his standing 0; last lands 65 (world's rest 42: +23; after the last let go +21)
+       way: 10/11:20-57(gg,rr) 12/10:45-50(gg) 12/11:45-48(gg) 12/13:20-53(gg,rr) 13/10:45-55(gg) 13/11:45-49(gg) 14/10:46-49(gg) 14/11:46-48(gg) 14/12:45-59(gg) 14/13:45-51(gg)
+       lying: 12/9:47-48 14/9:48-48
+       landed:   standing: 
+Donnie grabs 1 s 0.5: go counts [7, 8, 9, 8, 10]; way-in-way 10 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 54 (world's rest 42: +12; after the last let go +10)
+Vince  grabs 1 s 0.5: go counts [12, 5, 8, 7, 5]; way-in-way 7 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 52 (world's rest 42: +10; after the last let go +12)
+Sal    grabs 1 s 0.5: go counts [13, 13, 6, 9, 8]; way-in-way 10 of 10 (across grabs 0); in lying 0; in his landed 1; in his standing 0; last lands 57 (world's rest 42: +15; after the last let go +13)
+Donnie grabs 1 s 1: go counts [3, 3, 3, 2, 3]; way-in-way 5 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 47 (world's rest 42: +5; after the last let go +3)
+Vince  grabs 1 s 1: go counts [5, 4, 4, 2, 4]; way-in-way 5 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 45 (world's rest 42: +3; after the last let go +5)
+Sal    grabs 1 s 1: go counts [6, 6, 5, 3, 4]; way-in-way 10 of 10 (across grabs 0); in lying 0; in his landed 2; in his standing 0; last lands 50 (world's rest 42: +8; after the last let go +6)
+Donnie grabs 2 s 0: go counts [14, 15, 16, 16, 17]; way-in-way 4 of 10 (across grabs 0); in lying 2; in his landed 0; in his standing 3; last lands 105 (world's rest 42: +63; after the last let go +17)
+       way: 10/11:64-92(gg,rr) 12/13:20-53(gg,rr) 14/12:45-53(gg) 14/13:45-48(gg)
+       lying: 10/8:89-89 12/8:46-46
+       landed:   standing: 12/10:45-46 13/10:45-46 13/11:45-45
+Vince  grabs 2 s 0: go counts [20, 13, 15, 14, 12]; way-in-way 3 of 10 (across grabs 0); in lying 3; in his landed 0; in his standing 4; last lands 94 (world's rest 42: +52; after the last let go +14)
+       way: 10/11:52-83(gg,rr) 12/13:12-42(gg,rr) 14/13:41-47(gg)
+       lying: 12/7:43-43 12/8:42-42 12/9:42-43
+       landed:   standing: 12/10:41-42 12/11:41-42 13/11:41-42 14/11:42-42
+Sal    grabs 2 s 0: go counts [20, 21, 13, 16, 16]; way-in-way 4 of 10 (across grabs 0); in lying 2; in his landed 0; in his standing 5; last lands 104 (world's rest 42: +62; after the last let go +16)
+       way: 10/11:64-101(gg,rr) 12/13:20-53(gg,rr) 14/12:45-59(gg) 14/13:45-51(gg)
+       lying: 12/9:47-48 14/9:48-48
+       landed:   standing: 12/10:45-46 12/11:45-48 13/11:45-46 14/10:46-46 14/11:46-48
+Donnie grabs 2 s 0.5: go counts [7, 8, 9, 8, 10]; way-in-way 4 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 98 (world's rest 42: +56; after the last let go +10)
+Vince  grabs 2 s 0.5: go counts [12, 5, 8, 7, 5]; way-in-way 3 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 87 (world's rest 42: +45; after the last let go +7)
+Sal    grabs 2 s 0.5: go counts [13, 13, 6, 9, 8]; way-in-way 4 of 10 (across grabs 0); in lying 0; in his landed 1; in his standing 0; last lands 97 (world's rest 42: +55; after the last let go +9)
+Donnie grabs 2 s 1: go counts [3, 3, 3, 2, 3]; way-in-way 4 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 91 (world's rest 42: +49; after the last let go +3)
+Vince  grabs 2 s 1: go counts [5, 4, 4, 2, 4]; way-in-way 3 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 84 (world's rest 42: +42; after the last let go +4)
+Sal    grabs 2 s 1: go counts [6, 6, 5, 3, 4]; way-in-way 4 of 10 (across grabs 0); in lying 0; in his landed 1; in his standing 0; last lands 92 (world's rest 42: +50; after the last let go +4)
+== the go's first step: hold
+Donnie grabs 1 s 0: go counts [70, 72, 80, 76, 85]; way-in-way 10 of 10 (across grabs 0); in lying 4; in his landed 0; in his standing 0; last lands 129 (world's rest 42: +87; after the last let go +85)
+       way: 10/11:20-67(gg,rr) 12/10:45-64(gg) 12/11:45-57(gg) 12/13:20-81(gg,rr) 13/10:45-78(gg) 13/11:45-62(gg) 14/10:51-64(gg) 14/11:49-58(gg) 14/12:45-102(gg) 14/13:45-68(gg)
+       lying: 10/8:45-52 10/9:45-47 12/8:52-53 13/8:55-56
+       landed:   standing: 
+Vince  grabs 1 s 0: go counts [98, 61, 74, 69, 60]; way-in-way 9 of 10 (across grabs 0); in lying 3; in his landed 0; in his standing 0; last lands 138 (world's rest 42: +96; after the last let go +98)
+       way: 10/11:12-57(gg,rr) 12/10:41-51(gg) 12/11:41-48(gg) 12/13:12-49(gg,rr) 13/10:41-70(gg) 13/11:41-55(gg) 14/10:48-63(gg) 14/11:46-55(gg) 14/13:41-75(gg)
+       lying: 12/7:52-55 12/8:46-49 12/9:46-55
+       landed:   standing: 
+Sal    grabs 1 s 0: go counts [99, 101, 61, 79, 76]; way-in-way 10 of 10 (across grabs 0); in lying 2; in his landed 0; in his standing 0; last lands 145 (world's rest 42: +103; after the last let go +101)
+       way: 10/11:20-110(gg,rr) 12/10:45-73(gg) 12/11:45-65(gg) 12/13:20-91(gg,rr) 13/10:45-99(gg) 13/11:45-71(gg) 14/10:53-72(gg) 14/11:52-67(gg) 14/12:45-129(gg) 14/13:45-81(gg)
+       lying: 12/9:58-67 14/9:63-67
+       landed:   standing: 
+Donnie grabs 1 s 0.5: go counts [34, 36, 44, 40, 48]; way-in-way 10 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 92 (world's rest 42: +50; after the last let go +48)
+Vince  grabs 1 s 0.5: go counts [60, 25, 38, 31, 22]; way-in-way 9 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 100 (world's rest 42: +58; after the last let go +60)
+Sal    grabs 1 s 0.5: go counts [61, 63, 26, 41, 39]; way-in-way 10 of 10 (across grabs 0); in lying 0; in his landed 1; in his standing 0; last lands 107 (world's rest 42: +65; after the last let go +63)
+Donnie grabs 1 s 1: go counts [8, 7, 9, 4, 8]; way-in-way 10 of 10 (across grabs 0); in lying 0; in his landed 2; in his standing 0; last lands 53 (world's rest 42: +11; after the last let go +9)
+Vince  grabs 1 s 1: go counts [18, 13, 13, 7, 13]; way-in-way 9 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 58 (world's rest 42: +16; after the last let go +18)
+Sal    grabs 1 s 1: go counts [16, 16, 16, 8, 10]; way-in-way 10 of 10 (across grabs 0); in lying 0; in his landed 2; in his standing 0; last lands 60 (world's rest 42: +18; after the last let go +16)
+Donnie grabs 2 s 0: go counts [70, 72, 80, 76, 85]; way-in-way 4 of 10 (across grabs 0); in lying 4; in his landed 0; in his standing 5; last lands 173 (world's rest 42: +131; after the last let go +85)
+       way: 10/11:64-111(gg,rr) 12/13:20-81(gg,rr) 14/12:45-102(gg) 14/13:45-68(gg)
+       lying: 10/8:89-96 10/9:89-91 12/8:52-53 13/8:55-56
+       landed:   standing: 12/10:45-53 12/11:45-47 13/10:45-56 13/11:45-52 14/10:50-50
+Vince  grabs 2 s 0: go counts [98, 61, 74, 69, 60]; way-in-way 4 of 10 (across grabs 1); in lying 3; in his landed 0; in his standing 6; last lands 149 (world's rest 42: +107; after the last let go +69)
+       way: 10/11:52-97(gg,rr) 12/13:12-49(gg,rr) 14/11:52-53(gr) 14/13:41-75(gg)
+       lying: 12/7:52-55 12/8:46-49 12/9:46-55
+       landed:   standing: 12/10:41-49 12/11:41-51 13/10:41-42 13/11:41-50 14/10:48-48 14/11:48-51
+Sal    grabs 2 s 0: go counts [99, 101, 61, 79, 76]; way-in-way 6 of 10 (across grabs 2); in lying 2; in his landed 0; in his standing 5; last lands 167 (world's rest 42: +125; after the last let go +79)
+       way: 10/11:64-154(gg,rr) 12/11:64-67(gr) 12/13:20-91(gg,rr) 14/11:64-67(gr) 14/12:45-129(gg) 14/13:45-81(gg)
+       lying: 12/9:58-67 14/9:63-67
+       landed:   standing: 12/10:45-57 12/11:45-63 13/11:45-55 14/10:53-56 14/11:53-63
+Donnie grabs 2 s 0.5: go counts [34, 36, 44, 40, 48]; way-in-way 4 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 136 (world's rest 42: +94; after the last let go +48)
+Vince  grabs 2 s 0.5: go counts [60, 25, 38, 31, 22]; way-in-way 3 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 111 (world's rest 42: +69; after the last let go +31)
+Sal    grabs 2 s 0.5: go counts [61, 63, 26, 41, 39]; way-in-way 4 of 10 (across grabs 0); in lying 0; in his landed 1; in his standing 0; last lands 129 (world's rest 42: +87; after the last let go +41)
+Donnie grabs 2 s 1: go counts [8, 7, 9, 4, 8]; way-in-way 4 of 10 (across grabs 0); in lying 0; in his landed 1; in his standing 0; last lands 96 (world's rest 42: +54; after the last let go +8)
+Vince  grabs 2 s 1: go counts [18, 13, 13, 7, 13]; way-in-way 3 of 10 (across grabs 0); in lying 0; in his landed 0; in his standing 0; last lands 93 (world's rest 42: +51; after the last let go +13)
+Sal    grabs 2 s 1: go counts [16, 16, 16, 8, 10]; way-in-way 4 of 10 (across grabs 0); in lying 0; in his landed 1; in his standing 0; last lands 98 (world's rest 42: +56; after the last let go +10)
