@@ -69,3 +69,10 @@ ROUND 2, named before it is made (git alone; my own print):
  c. git log --format='%h %an %s' cut at 100 columns for
     07307998..1679c4e3 and 1679c4e3..07307998, 12 lines
     each at most.
+
+ROUND 2 MADE 12:50:22 PM MT, as named. No forecast was set
+ for it. Written 12:50:50 PM MT.
+
+ROUND 3, named before it is made (my own print alone):
+ grep -n of b7836a.raw.txt for the lines whose first
+ importer is the test itself (cut at 130 columns).
