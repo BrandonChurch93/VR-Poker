@@ -1,0 +1,22 @@
+B7883 3: THE ONE START OF MY ELEVENTH KEPT PROBE ON THE
+JOINED TOP 07307998. The table's second builder.
+Written 2:20:28 PM MT, Monday December 14. THIS FILE IS
+NOT YET THE FORECAST; no start is made on it.
+NAMED BEFORE THEY ARE MADE, to say the command whole
+and as it was for the tenth (B7715):
+ (a) ls /home/user/prints, names holding b7715 or
+     b7862 (no name B7539 bars): names alone.
+ (b) /home/user/prints/b7715.run.07307998.txt: wc -l,
+     its first 25 and last 12 lines, cut -c1-300.
+ (c) a search of my own papers and reads files named
+     b7715* for "vitest", "timeout " and "ZZ_OUT": name
+     and line number alone, at most 12; then those
+     lines, at most 12, cut -c1-300.
+ (d) my eleventh probe /home/user/probes/zz_potcast.
+     print11.test.ts: sha256sum, wc -l, and a grep -n
+     of ZZ_OUT, ZZ_SEED, process.env and the cap's
+     number: name and line number alone, then those
+     lines, at most 14, cut -c1-220.
+ FORECAST: e1 the run file holds the command whole;
+ e2 the eleventh's sha256 is bd7ed022...2af9 and it
+ has 493 lines.

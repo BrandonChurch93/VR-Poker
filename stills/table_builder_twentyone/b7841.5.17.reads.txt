@@ -27,3 +27,19 @@ NAMED BEFORE IT IS MADE: of those, b7506.paper.txt
  lines 33 to 41, b7584.paper.txt lines 93 to 101,
  b7817.4.paper.txt lines 63 to 71, b4827.potreads.
  6571bae1.txt lines 3 to 5; cut -c1-200 each.
+
+THE FOUR READS MADE 2:19:50 PM MT; written 2:20:28 PM MT.
+ None is this sum. The nearest is b7506.paper.txt: by
+ pot, on another tree of mine, the pairs "where the
+ lower is drawn through the higher meanwhile (middles
+ under 63 mm flat and under 6 mm apart in height)" with
+ a sum of ticks; one rule's pairs, not all pairs. The
+ others are other things (b7584: one pair's landing
+ heights; b7817.4: a card's turn; b4827: stacks at
+ rest). So entry 17 is not yet told; its tool is NOT
+ yet written. It waits behind B7883's items.
+B7883 CAME 2:19 PM MT (the lead's clock). GUARD: it
+ differs from my papers in no hash, count or name
+ compared (its "paper 4" and "paper 8" are 36a08f57 and
+ fade558b of my roll-up; 0 of 200; 416 | 3; 109 | 13 |
+ 13; 108 | 23 | 21; 27 ticks; 316 | 75 | 0).
