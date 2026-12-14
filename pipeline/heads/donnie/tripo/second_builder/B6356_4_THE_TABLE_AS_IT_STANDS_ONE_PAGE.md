@@ -11581,7 +11581,10 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   log, script or paper and is not rebuilt from memory; B7816_2's
   line that the launch was about 25 s late before any work of
   mine is too wide (up to the step it was 0.9 s behind the kept
-  one; the lateness is inside the still) and is not mended; a
+  one; the lateness is inside the still) and is not mended
+  [B7820_2_2_1: a WRONG CHARGE of mine; B7816_2's line speaks
+  of the second browser process's memory, stands as written
+  and is not too wide]; a
   read beyond the three logs (the kept starts' records KL, KF,
   SL); F180 fell, F179 and F182 fell in part.
   FOUND: ML alone ran: run begun 4.5 s, ready 13.8 s, stepped to
