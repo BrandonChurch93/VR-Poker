@@ -201,3 +201,14 @@ THE TOOL FOR (iv): /tmp/b7824k.py, parsed (ast.parse, exit
  k5 fewer than half have their middles under 25 mm apart
     flat on a counted tick.
  k6 EXIT 0 inside 60 s.
+
+ROUND 7 AS MADE (12:21:31 PM MT): u: the paper carries
+ 12:20:01 PM MT on its lines 4 and 37.
+THE RUN OF (iv), made 12:21:31 PM MT: EXIT 0 in 1 s
+ (b7824k.raw.txt, 36 lines by wc -l).
+FALLEN, written before any further read or run:
+ k1 FELL: at the last tick 4 pieces are drawn at a place
+    that is not the world's, on both files, not 0.
+ k4 FELL: of the pairs in the drawn places 0 have both held
+    by one holder on a counted tick, not more than half.
+ k2, k3, k5, k6 STOOD.

@@ -1,0 +1,105 @@
+B7824 (3)(iv), THE FIRST OF MY ORDER: the pair at rest in
+one another, and the pairs of two pieces both on their way:
+IN THE WORLD'S PLACES OR IN THE DRAWN ALONE
+On paper, by sum on my own kept prints, seed 2 alone. No
+start; nothing typed in the game's files. The table's
+second builder, written 12:22:16 PM MT, Monday December 14.
+Every number NOT CAST by the first table. Headset: UNKNOWN.
+Nothing called MET or NOT MET.
+
+MY MISSES (2)
+ 1. Forecasts k1 and k4 FELL (below); written and pushed
+    before this paper.
+ 2. In my mail on (ii) I typed "12:19 PM MT" for that
+    paper's clock without reading it; its own lines say
+    12:20:01 PM MT (read after, named first, round 7).
+
+GUARD: nothing in B7824 3 (iv) differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824k.py > b7824k.raw.txt, EXIT 0, 1 s, 36 lines;
+ rule and forecast pushed first (1acc604d). The prints: OLD
+ = cea4e0a2 (B7640's), N = 5a950737 (B7599's); 200 pieces,
+ 12 pots each. Each row holds the world's place and the
+ drawn place; no row lacks a world place (0 on both).
+
+1. THE PAIR AT REST IS IN THE WORLD
+ stack.Donnie.0 and stack.Sal.9 of the pot at 52,447: at the
+ last tick the WORLD has them 6.48 mm apart flat, both at
+ 839.00 mm; the drawn heights are the same 839.00 and
+ 839.00. On OLD and on N alike. It is the only pair of the
+ 12 pots under 63 mm apart flat and under 6 mm apart in
+ height in the world at the last tick (under 25 mm: 1; 25
+ to under 63: 0; 63 or more: 90, the least 63.23 mm).
+ So no change of the draw mends it: the world itself lays
+ two stacks into one another on that pot. The least change:
+ UNKNOWN; it is in the world's rule that moves a stack
+ after its rest (B7640), which I have not read and which is
+ not in my folder. FOUND, NOT MENDED.
+
+2. AT THE LAST TICK 4 PIECES ARE DRAWN WHERE THE WORLD DOES
+ NOT HAVE THEM, on OLD and on N alike (k1 fell). Which 4:
+ not printed; UNKNOWN. My B7640 paper named three pieces
+ whose drawn place is not the world's (Donnie.14 and Sal.4
+ of 28,736; Donnie.8 of 57,687); whether these are among
+ the 4: not summed. FOUND, NOT MENDED.
+
+3. THE PAIRS OF TWO PIECES BOTH ON THEIR WAY (under 63 mm
+ apart flat, under 6 mm apart in height; the way taken from
+ the drawn places)
+                                        OLD      N
+  in the drawn places                   393    443
+  in the world's places                 240    240
+  in both on one tick                   158    160
+  of those in the drawn places:
+   both held by one holder                0      0
+   both on the table (column where)      98    112
+   middles under 25 mm apart flat       141    178
+  ticks with any, summed over the pots  484    496
+ By pot on N (drawn | world | both on one tick):
+   8,548    5 |  0 |  0      43,848   75 | 31 |  8
+  15,661   25 | 30 | 20      48,545   11 |  4 |  3
+  22,653    5 |  6 |  3      52,447    8 |  3 |  1
+  28,736   36 | 17 |  0      57,687  155 | 31 | 12
+  33,632   38 | 38 | 38      62,095    5 |  5 |  2
+  39,446   12 |  7 |  5      69,812   68 | 68 | 68
+ On OLD the same but 22,653 (6 | 6 | 4), 28,736 (35 | 17 |
+ 0), 43,848 (69 | 31 | 8), 57,687 (111 | 31 | 9).
+ WHAT IT SAYS: 240 pairs stand in the world's own places
+ while both pieces are on their way, the same count on OLD
+ and N; order C and the one condition do not touch them.
+ On two pots (33,632 and 69,812) every pair is in both. The
+ draw adds pairs of its own: 443 less 160 = 283 pairs on N
+ are in the drawn places on ticks where the world's places
+ are free; order C raised the drawn count from 393 to 443
+ (the pot at 57,687: 111 to 155).
+ WHAT IT DOES NOT SAY: what the world's place of a piece on
+ its way stands for (a body there, or a place kept for the
+ sum): my prints do not hold that. If the world's place on
+ a way is no body, the 240 are no fault and the 283 are the
+ draw's. UNKNOWN.
+
+THE LEAST CHANGE, by sum: none summed for 1, 2 or 3. For 3
+ a lift of one piece against another moving piece needs an
+ order between the two; no such rule is summed, and rule M
+ of 9f5d3b95 left them (447 on N).
+
+THE FORECAST, LINE BY LINE (1acc604d)
+ k1 no piece drawn off the world's place at the last tick:
+    FELL (4 on each file).
+ k2 the pair at rest stands in the world too, and alone:
+    STOOD.
+ k3 drawn 393 and 443; the world's fewer and over 0: STOOD
+    (240 and 240).
+ k4 more than half with both held by one holder: FELL (0).
+ k5 fewer than half with middles under 25 mm apart: STOOD
+    (141 of 393; 178 of 443).
+ k6 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:22:16 PM MT: available column 7163 MB; / 7669 MB;
+ home 7a5b884d; changes 0; zz 0; nothing running.
