@@ -47,3 +47,31 @@ alone; no picture is opened)
     "potcast".
  e9 the names past 40 are sheets of b7204 and
     later, each of one window of ticks.
+
+e6 AND e7 MADE 4:52:26 PM MT; written 4:52:44 PM MT.
+ FELL, written before anything further: e9 (the
+ names past 40 are not sheets alone: b7204.3.sheet
+ 9, b7226.2.sheet 1, b7267.5.sheet 1, b7295.clipS 3,
+ b7369.strip.s1 1, b7417.strip.s2 1, darts 10, heap
+ 18, piles 24, made.cut 2, strip.t121xx.w12138 14).
+ e8 NOT TOLD: my cut at three fields took off the
+ part of a name where a hash would stand.
+ e7 printed 40 groups of /tmp and prints names
+    (corners, darts, cuts of b4719, b7369 begin,
+    end, part and small, drawnroad s2 t12949 and
+    t13710, and others); the rest is cut by head.
+THREE LOOKS MORE, NAMED BEFORE THEY ARE MADE (names
+and my own papers; no picture is opened)
+ e10 the list of e1 | sed 's/.*\///' | grep -E
+     '^b(7295|7369|7417)|potcast|07307998' | cut
+     -c1-78
+ e11 ls /home/user/prints | grep -v -i KEY | grep -E
+     '^b(7295|7369|7417)' | cut -c1-78 | head -30
+ e12 the list of e1 | grep -c -E
+     'cea4e0a2|2496666c|5a950737|1679c4e3|13599457'
+ FORECAST
+ e13 e10 gives 5 names and none holds potcast or
+     07307998.
+ e14 the two strips are of a hand's move at Sal's
+     seat on a scratch tree, not of a pot on the
+     top.
