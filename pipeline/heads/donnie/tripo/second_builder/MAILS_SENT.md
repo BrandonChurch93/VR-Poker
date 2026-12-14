@@ -2747,3 +2747,8 @@ green-and-blue by 1.25, jaw by 0.75 (room 0.0007). Cheek alone 0; jaw alone
 0. With the jaw under a tenth darker nothing holds. So the working measure
 can be held by darkening the clean box and does not see it. NOT PAINTED,
 nothing proposed. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT, six mails on B7796 and B7803, by 10:53 AM MT Dec 14, high priority,
+delivered, no attachment: on B7796 four (149, 145, 142, 132 words by wc
+-w; words at 64e9ad247, a1177dc92, 99f220547, ba10969e0); on B7803
+two (147 words, words at 3b2e1f051; 137 words, words at a30854622).

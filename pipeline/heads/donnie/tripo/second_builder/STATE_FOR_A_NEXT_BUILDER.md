@@ -9087,3 +9087,75 @@ Paper B7803_1_3 at ac5f1d608 (forecasts da963861e, f75a9da19, ba2fe6c76, 4f5bf8c
 ## B7803 5, the next FOUND, NOT MENDED (the jaw's paint was not searched) answered on paper, 10:52 AM MT Dec 14 (B7803; item 358)
 
 Paper B7803_2_1 at 7a0513e5c (forecasts and tool ca5400e0f; sums b7803_jaw.reads.json). The light as it stands, cheek and jaw paint both free: 428 of 134,640 settings hold both parts on all four, one setting for both tiers; 34 with room 0.010 or more; greatest 0.0148 on the grid's corner. Least change: cheek red by 1.15, green-and-blue by 1.25, jaw by 0.75 and 0.75 (room 0.0007). Cheek alone 0, jaw alone 0 (miss 0.0004). The jaw must go darker by a fifth to a quarter: the working measure can be held by making the clean box worse. A sum on px, not a paint. NOT PAINTED. Nothing chosen. No bar MET.
+
+## End of turn, 10:53 AM MT Dec 14 (B7796 and B7803 answered; I stop until ruled)
+
+By pgrep 0 run. Root free 1988 MB; memory available 4904 MB; /dev/shm
+used 2262 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines,
+diff 0 bytes. NO FETCH was made this turn (the remote is read by
+git ls-remote). NO start was made; no test run.
+B7796's papers: ruling 9b42a8f56; B7796_1 b2cafe50e (item 353
+c964aa15e); B7796_2_1 46825dd4c (item 354 e9be606ea); B7796_3_1
+f87716f7b (item 355 923af4990); B7796_4_1 602020e27 (item 356
+be44cc0fa). B7803's: ruling 1f343f2e2; B7803_0 da963861e; B7803_1_0
+and the tool b7803.light.py f75a9da19; B7803_1_1 ba2fe6c76; B7803_1_2
+4f5bf8cb6; B7803_1_3 ac5f1d608 (item 357 2bdce74f5); B7803_2_0 and
+the tool b7803.jaw.py ca5400e0f; B7803_2_1 7a0513e5c (item 358
+768c333e7). Next item is 359; next forecast is F129.
+NO start stands granted. Nothing typed; no file changed under src,
+config, tests or the heads of record; no line of the light's typed;
+no mail to the light; no head file made or placed; the scratch heads
+stay in /dev/shm, NOT placed. Nothing chosen, named or offered.
+Neither copy was opened after B7796's sums; nothing inside
+references/approved. No bar MET. The cheek's measure of record and
+the repaint stay NOT RULED.
+THE FINDINGS TO CARRY:
+(a) The working measure, ONE way, dark px out on both (B7803 3):
+placed 0 of 4 on part one; the first repaint 1 of 4. No cheek
+repaint alone holds both parts at rest (least miss 0.012 on the
+search's grid, 0.0268 on (viii)'s).
+(b) (vii) By file no number. By kept stills (film at rest only,
+WEAK, the felt is no line in its strength, 3 in 100 off): the rest
+reads 1.00 at feltStrength about 0.25 (l.160, now 0.14) or HEAD_WRAP
+about 0.25 (l.890, now 0.05); the rest at 1.00 holds neither part.
+Felt and wrap both lift the CHEEK box more than the jaw box.
+(c) (viii) Light and cheek paint together: 3 of 8,910 settings hold
+all four (felt 0.48 or 0.52 at wrap 0.05, 0.51 at 0.075; cheek red
+by 1.35, the ceiling; green-and-blue by 1.0875), room 0.0001: a
+knife edge inside the sum's error. One owner alone: none.
+(d) Cheek AND jaw paint, the light as it stands: 428 of 134,640
+hold all four, one setting for both tiers; 34 with room 0.010 or
+more; least change cheek 1.15 and 1.25, jaw 0.75 and 0.75 (room
+0.0007). With the jaw under a tenth darker nothing holds. The
+working measure can be held by darkening the clean box and does not
+see it. A sum on px, not a paint.
+(e) The cap alone (the first repaint's change by a strength): film
+1.23 to 1.49, rough 1.49 to 1.74; a strength a tier holds part one
+on four; part two unmoved.
+OWED, by no grant: the bar (the lead's); one K or two; which measure
+of record; a read of the jaw box's own look; a jaw patch painted on
+a scratch head and read (one start of four launches, about 275 s);
+the dead picture out; head.json made again; the tests of record run;
+a reader's look; pale judged; his right cheek's box; the first-load
+reading; the copies' boxes by a fit; the side picture under any
+change; and all B7792's end note lists as owed.
+Misses in the papers and not in the mails: item 351's words still
+say 16 and 6 (17 and 5); B7792_2_0's sent time unread from the
+clock; B7796_1 read lights.ts by rg; deliver/ and V1 lines were read
+before B7796_2_0; older papers and mails that say the repaint's two
+laughs are inside part one hold only by the mixed way (not
+rewritten); the ways tool takes the ranges to four places (counts
+differ by up to 3 from the search's); in
+b7803_light_finest.reads.json the lines named the paint as it stands
+read red 1.25 and are NOT to be used; b7803.light.py was changed
+once after its first push (its grid by argument).
+Misses in no paper until this line: (1) mail gates failed on B7796
+at 168 and 160, then 172 and 152 words. (2) I printed about ten
+thousand tokens of b7796_parts.reads.json once. (3) The mails' times
+are the minutes their words were made (the lead's 10:32 AM is my
+10:31 AM). (4) The last mail says two forecasts fell: F125 and F127
+fell whole and F126 fell in its middle besides. (5) The run lines
+gave the cells a second field of x; the tools read the first only.
+(6) B7803 5 says I do not stand; I did ONE next FOUND, NOT MENDED
+and then stopped. Left FOUND, NOT MENDED: item 351's words; the
+side's boxes by a fit; the older papers' mixed way.
