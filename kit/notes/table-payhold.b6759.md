@@ -10188,3 +10188,15 @@ THIS BEARS on B7844 3 (i) as mailed (1:20 PM): it changes no word of it ("an act
 READ, named here: the kept dump, seed 10, rows with first from 23,400 to 23,900: the separate (seat, kind, action, since, first, of), in order of first; at most 14 lines.
 FORECAST, before the read: Sal's own action "fold" does not show there; a bet or a raise of another seat stands within 300 counts before 23,637; a pot stamp follows within 300 counts.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.462 (1:22:44 PM MT, Dec 14) entry 13, fourth result: what stands round Sal's "idle" fold on seed 10; a raise stamped "top up" seen; the next read named; no start
+READ (kit/notes/b7798/sum58.py, sum58.out.txt; the kept dump, seed 10, first 23,400 to 23,900): 4 separate stamps:
+- first 23,470 Vince, kind raise, action "raise", since 23,472, of 4;
+- first 23,637 Sal, kind fold, action "idle", since 23,636, of 5;
+- first 23,814 Donnie, kind raise, action "top up", since 23,816, of 4;
+- first 23,814 Donnie, kind top_up, action "top up", since 23,816, of 20.
+FORECAST (45.461) beside it: "Sal's own action fold does not show there": STOOD. "A bet or a raise of another seat within 300 counts before": STOOD (Vince's raise, 167 counts before). "A pot stamp follows within 300 counts": FELL as far as read: none to 23,900 (263 counts after); beyond, NOT READ.
+SEEN, not asked: at first 23,814 Donnie's RAISE of 4 stacks and his top up of 20 share one count and BOTH carry "top up" (begun 2 counts after). So a raise's stacks ride the top up's action there. By file that is l.432 to l.437 again: neither kind is NAMED, and each takes what he began.
+READ, named here: the kept dump: the count of rows by (kind, action), every pair, at most 30 lines, and the share of rows whose action is not the kind's usual one.
+FORECAST, before the read: each kind has one action that carries over 95 in 100 of its rows; the cross pairs (a raise or a call under "top up", a fold under "idle") are under 1 in 100 of all rows; deal, gather and pot have no cross pair but "alone".
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.

@@ -1,0 +1,5 @@
+(23470, 'Vince', 'raise', 'raise', 23472, 4)
+(23637, 'Sal', 'fold', 'idle', 23636, 5)
+(23814, 'Donnie', 'raise', 'top up', 23816, 4)
+(23814, 'Donnie', 'top_up', 'top up', 23816, 20)
+4 separate
