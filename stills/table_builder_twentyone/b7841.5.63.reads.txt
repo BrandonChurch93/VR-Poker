@@ -47,3 +47,31 @@ ONE READ OF MY OWN TOOL, NAMED FIRST
     and of UNDER WAY from it unchanged).
  FORECAST
  i4 the tool is under 90 lines.
+
+l4 MADE 3:59:27 PM MT; written 4:00:00 PM MT.
+ i4 STOOD: the tool of entry 60 is 56 lines.
+ONE SEARCH OF MY OWN PROBES AND ONE TOOL, NAMED FIRST
+ l5 grep -n -E "'path'|'rest'" /home/user/probes/
+    zz_potcast.print10.test.ts /home/user/probes/
+    zz_potcast.print11.test.ts | cut -c1-230 (my own
+    probes: by what my row's word "path" is given).
+ TOOL /tmp/b7841bd.py (pushed whole beside this
+ line as b7841bd.py.txt; parsed, a parse is not a
+ start). ONE run: python3 /tmp/b7841bd.py >
+ /home/user/prints/b7841bd.raw.txt, then cat of it
+ (at most 12 lines). The top's seed 2 print alone.
+ RULE: entry 60's pair and its BEFORE, AFTER and
+ UNDER WAY, unchanged. Each pair-tick of the six
+ pots is put besides in ONE of three by the word in
+ field 7 on each piece's last row at or before the
+ tick: both "path"; one of each; both "rest". And
+ the piece-ticks of the six pots by the piece's own
+ state and word.
+ FORECAST
+ j1 the four sums are entry 60's: 60, 12, 0 and
+    23,124.
+ j2 of the 23,124, more than 20,000 are both "path".
+ j3 of the 23,124, none is both "rest".
+ j4 the 12 both AFTER are all both "rest".
+ j5 my probe gives the word "path" when the thing's
+    data.path is set.
