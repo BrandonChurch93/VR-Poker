@@ -1,0 +1,145 @@
+{
+ "what": "my boxes' normals from the mesh itself, on the seen skin of still A by the fit; a MODEL",
+ "check": {
+  "seenPxToNearestVertex_m_median_max": [
+   0.00182,
+   0.00751
+  ],
+  "vertices": 12499,
+  "triangles": 22333
+ },
+ "boxes": {
+  "cheek": {
+   "triangles": 67,
+   "inBoxFlatAll": 80,
+   "area_cm2": 9.404,
+   "vertexNormalHead": [
+    0.6231,
+    -0.011,
+    0.7821
+   ],
+   "vertexNormalRoom": [
+    -0.7872,
+    -0.0779,
+    0.6117
+   ],
+   "faceNormalHead": [
+    0.6227,
+    -0.0121,
+    0.7824
+   ],
+   "faceNormalRoom": [
+    -0.7875,
+    -0.079,
+    0.6112
+   ],
+   "vertexToFace_deg": 0.07,
+   "vertexToPlane_deg": 2.24,
+   "faceToPlane_deg": 2.18,
+   "vertexNormalToSeat_deg": 9.79,
+   "spreadOfTrianglesAboutTheMean_deg_median_max": [
+    12.6,
+    22.43
+   ]
+  },
+  "jaw": {
+   "triangles": 92,
+   "inBoxFlatAll": 160,
+   "area_cm2": 8.744,
+   "vertexNormalHead": [
+    0.5576,
+    -0.1306,
+    0.8197
+   ],
+   "vertexNormalRoom": [
+    -0.8196,
+    -0.1948,
+    0.5388
+   ],
+   "faceNormalHead": [
+    0.5549,
+    -0.1295,
+    0.8218
+   ],
+   "faceNormalRoom": [
+    -0.8216,
+    -0.1936,
+    0.5362
+   ],
+   "vertexToFace_deg": 0.2,
+   "vertexToPlane_deg": 1.41,
+   "faceToPlane_deg": 1.33,
+   "vertexNormalToSeat_deg": 19.38,
+   "spreadOfTrianglesAboutTheMean_deg_median_max": [
+    6.09,
+    17.98
+   ]
+  },
+  "under": {
+   "triangles": 145,
+   "inBoxFlatAll": 158,
+   "area_cm2": 10.925,
+   "vertexNormalHead": [
+    0.697,
+    -0.2084,
+    0.6861
+   ],
+   "vertexNormalRoom": [
+    -0.6844,
+    -0.2756,
+    0.675
+   ],
+   "faceNormalHead": [
+    0.6997,
+    -0.2028,
+    0.685
+   ],
+   "faceNormalRoom": [
+    -0.6836,
+    -0.2701,
+    0.678
+   ],
+   "vertexToFace_deg": 0.36,
+   "vertexToPlane_deg": 48.28,
+   "faceToPlane_deg": 48.6,
+   "vertexNormalToSeat_deg": 18.56,
+   "spreadOfTrianglesAboutTheMean_deg_median_max": [
+    12.9,
+    34.45
+   ]
+  },
+  "outer": {
+   "triangles": 111,
+   "inBoxFlatAll": 119,
+   "area_cm2": 26.566,
+   "vertexNormalHead": [
+    0.9668,
+    -0.2376,
+    0.0943
+   ],
+   "vertexNormalRoom": [
+    -0.0947,
+    -0.2981,
+    0.9498
+   ],
+   "faceNormalHead": [
+    0.9665,
+    -0.2377,
+    0.0964
+   ],
+   "faceNormalRoom": [
+    -0.0967,
+    -0.2983,
+    0.9496
+   ],
+   "vertexToFace_deg": 0.12,
+   "vertexToPlane_deg": 33.73,
+   "faceToPlane_deg": 33.72,
+   "vertexNormalToSeat_deg": 42.87,
+   "spreadOfTrianglesAboutTheMean_deg_median_max": [
+    13.53,
+    42.64
+   ]
+  }
+ }
+}
