@@ -19842,3 +19842,34 @@ the copy shows none; G4 (grey bounce by 4) reads nearest the
 copy on all three; NOT SEARCHED. NOT PAINTED. Nothing chosen.
 No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7809 3 (xi): the one read start I would ask for, NOT GRANTED, written 11:06 AM MT Dec 14: item 360
+Item 360 (B7809 3 (xi)): THE ONE READ START I WOULD ASK FOR:
+WHAT IT RUNS, ITS BOUND, ITS SUMS AGAINST MY STOPS, WHAT MUST
+SHOW. NOT GRANTED. On paper; no start made, no head made,
+nothing painted, nothing typed. Paper B7809_2_THE_ONE_READ_STA
+RT_I_WOULD_ASK_FOR_WHAT_IT_RUNS_ITS_BOUND_ITS_SUMS_AND_WHAT_MU
+ST_SHOW_NOT_GRANTED.md at 8bb3ebae5; forecasts F145 to F149 in
+it.
+MISSES, first: (x) found no setting that holds three parts
+with both halves, so the setting asked is the least that holds
+parts one, two and three's lightness (cheek red by 1.35, green
+and blue by 1.65, jaw red by 0.85; room 0.0008, red at its
+ceiling); no tool of mine paints a jaw patch (a new one, NOT
+WRITTEN, its seconds NOT HELD); memory read 4,894 MB at 11:02
+AM, under my own launch gate of 4,900; the reads for the paper
+were not named first.
+FOUND: ONE start of four launches (film laugh, rough laugh,
+film rest, rough rest), b7764_start.sh's lines, the tier's
+scratch head answered in place of the page's, the tree not
+written; as it stands from the kept stills, no launch. Bound
+420 s (the kept start took 275 s). Memory: a launch takes
+2,875 MB at most by hand; from 4,910 the least is about 2,035
+MB, 435 over the tool's stop of 1,600; /dev/shm about 24 MB of
+1,718 free, and it is memory, so against my gate of 4,900 the
+start most likely does not launch today: I would ask the gate
+at 4,850 with it. Root 1,985 against 1,640. Stand: twelve
+reads within 0.015 of the sum's; fall: one off by over 0.030,
+or film rest's part two under 1.00, or the make stops on
+clipped texels (over 5 in 100). Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
