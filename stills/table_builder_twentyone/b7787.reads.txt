@@ -86,3 +86,23 @@ ROUND 4, named at 9:53:20 AM MT: SUMS on the start's print, no start
  FORECASTS: f6 and f7 of b7787.forecast.txt, as pushed. And: the
  check line (my place by share against the printed place) is off
  by under 0.05 mm.
+
+ROUND 4 as made, written at 9:54:20 AM MT
+ EXIT 0; print kept as b7787.sum.raw.txt. f6 STOOD (as it stands a
+ neighbour pair through on six ticks of each way; with the lead,
+ in either order, pairs still through). f7 STOOD for the bow as I
+ summed it (4 h s (1 - s), four directions, every 2 mm to 60).
+ The check line FELL: I said under 0.05 mm; it is 0.147 and 0.169
+ mm. The share is printed to three places (0.667 for 0.666667),
+ which on a line of 438 mm is 0.146 mm. Kept with that said.
+ A CORRECTION to round 3 as made: by the last joint a finger is
+ through on 31,057 (1 pair) and 31,058 (2), not "31,056 to 31,062".
+
+ROUND 5, named at 9:54:20 AM MT: A SECOND SUM on the same print, no start
+ python3 /tmp/b7787sum2.py (parsed; pushed as b7787sum2.py.txt).
+ RULE: on each of the first two steps of each way, every card
+ moved off its own line at right angles by x mm, in 24 directions
+ round the line, x every 2 mm up to what the 60 mm bar leaves on
+ that step (the root of 60 squared less the step squared); pairs
+ through by the whole finger counted. FORECAST: on the first step
+ of each way no direction and no x takes the pairs to 0.

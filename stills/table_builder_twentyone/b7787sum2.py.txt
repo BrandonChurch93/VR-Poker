@@ -1,0 +1,29 @@
+# B7787 5: a second sum on the same print. No start. Step by step: which finger stands through which card as it
+# stands, and whether ANY move of the card off its line that the 60 mm bar allows on that step takes it clear.
+import io, contextlib, math
+with contextlib.redirect_stdout(io.StringIO()): exec(open('/tmp/b7787sum.py').read())
+for name,ts in ways.items():
+    on=[t for t in ts if any(0<k['up']<1 for k in cards[t].values())]
+    ids=sorted(cards[on[0]],key=lambda i:cards[on[0]][i]['slot']); t0=on[0]
+    print('WAY OF',name)
+    rest=[t for t in ts if t<on[0]]
+    print('  before the way (ticks %d to %d, the fan in his hand): pairs through by the whole finger: %d; by the last joint: %d'%(rest[0],rest[-1],sum(len(fingers(t,cards[t],'whole')[0]) for t in rest),sum(len(fingers(t,cards[t],'last')[0]) for t in rest)))
+    for t in on[:4]:
+        thr,least,ins=fingers(t,{i:cards[t][i] for i in ids},'whole')
+        print('  %d share %.3f, through by the whole finger: %s'%(t,cards[t][name]['up'],', '.join('%s by %s'%(f,c) for c,f in thr) or 'none'))
+    def dirs(i):
+        k=cards[t0][i]; a=unit(sub(k['H'],k['R'])); up=[0,1,0]; w=unit(sub(up,mul(a,dot(up,a)))); l=cross(a,w); return l,w
+    for t in on[:2]:
+        stepmm=max(float(cards[t][i]['step']) for i in ids); room=math.sqrt(max(0,3600-stepmm**2))
+        print('  %d: the largest step of the five %.3f mm; off the line at right angles the 60 mm bar leaves %.1f mm on this step'%(t,stepmm,room))
+        best=(99,None)
+        for ang in range(0,360,15):
+            row=[]
+            for x in range(0,int(room)+1,2):
+                cs={}
+                for i in ids:
+                    l,w=dirs(i); k=dict(cards[t][i]); k['c']=add(k['c'],add(mul(l,x*math.cos(math.radians(ang))),mul(w,x*math.sin(math.radians(ang))))); cs[i]=k
+                thr,least,ins=fingers(t,cs,'whole'); row.append(len(thr)+ (1 if ins else 0)*0)
+                if (len(thr),) < (best[0],): best=(len(thr),'%d degrees, %d mm'%(ang,x))
+            if ang%90==0: print('     moved %s (0 level +, 90 upward, 180 level -, 270 downward), every 2 mm from 0: pairs through %s'%(ang,' '.join(map(str,row))))
+        print('     the fewest pairs through over 24 directions (every 15 degrees round the line) and every 2 mm to that room: %d (first at %s)'%best)
