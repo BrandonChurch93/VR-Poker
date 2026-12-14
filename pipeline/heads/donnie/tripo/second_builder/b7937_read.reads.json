@@ -1,0 +1,230 @@
+{
+ "what": "B7937 5 (b): the read by the head's own faces, rough at the laugh: where Z's marks are, against my laid boxes, and the figures on the twin and on drawn M | was: B7920 3: the jaw's box laid by a six-number map of its painted mark with no flow in it anywhere (e0): the six numbers, the px fitted, the count in 100, the laid box's area over rest beside the mark's px over rest, the trial at rest, the figures with the cheek's two ends",
+ "mark filmRest": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   466,
+   462,
+   473,
+   660,
+   4
+  ],
+  "the mark's middle x, y": [
+   963.0303,
+   586.2727
+  ]
+ },
+ "mark filmLaugh": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   484,
+   471,
+   479,
+   705,
+   30
+  ],
+  "the mark's middle x, y": [
+   994.4395,
+   577.9087
+  ]
+ },
+ "mark roughLaugh": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   503,
+   501,
+   507,
+   814,
+   37
+  ],
+  "the mark's middle x, y": [
+   994.511,
+   578.1457
+  ]
+ },
+ "mark roughRest": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   503,
+   500,
+   505,
+   746,
+   10
+  ],
+  "the mark's middle x, y": [
+   962.96,
+   586.03
+  ]
+ },
+ "box cheek": {
+  "channel": "g",
+  "px picked (unburnt); px in the largest piece; pieces; the largest in 100 of picked": [
+   371,
+   371,
+   1,
+   100.0
+  ],
+  "px of soft edge (0.75 to 0.90) within 3 px of the picked": 47,
+  "the ratio 3 px in or deeper: px; median; 10th and 90th of 100": [
+   150,
+   0.4583,
+   0.4464,
+   0.5071
+  ],
+  "ELSEWHERE: picked px over 40 px from the largest piece: px; in 100 of picked": [
+   0,
+   0.0
+  ],
+  "BURNT: px inside the box's outline (the largest piece closed over 6 px, burnt or not); in 100 of them at the top on the twin; on drawn M": [
+   381,
+   0.0,
+   1.8373
+  ],
+  "beside, unruled: px within 3 px of the picked; of them at the top on the twin; on drawn M": [
+   729,
+   16,
+   76
+  ],
+  "the largest piece's middle x, y; its bounds x0, x1, y0, y1": [
+   [
+    1005.496,
+    527.7493
+   ],
+   [
+    989,
+    1021,
+    519,
+    537
+   ]
+  ],
+  "B2 against my laid box (as carried): its px; px in both over px in either; the middles apart, px": [
+   255,
+   0.4292,
+   3.1999
+  ],
+  "BY THE RULES WRITTEN BEFORE": [
+   "clean"
+  ]
+ },
+ "box jaw": {
+  "channel": "b",
+  "px picked (unburnt); px in the largest piece; pieces; the largest in 100 of picked": [
+   358,
+   358,
+   1,
+   100.0
+  ],
+  "px of soft edge (0.75 to 0.90) within 3 px of the picked": 69,
+  "the ratio 3 px in or deeper: px; median; 10th and 90th of 100": [
+   148,
+   0.5042,
+   0.4973,
+   0.5103
+  ],
+  "ELSEWHERE: picked px over 40 px from the largest piece: px; in 100 of picked": [
+   0,
+   0.0
+  ],
+  "BURNT: px inside the box's outline (the largest piece closed over 6 px, burnt or not); in 100 of them at the top on the twin; on drawn M": [
+   362,
+   0.0,
+   0.0
+  ],
+  "beside, unruled: px within 3 px of the picked; of them at the top on the twin; on drawn M": [
+   710,
+   0,
+   0
+  ],
+  "the largest piece's middle x, y; its bounds x0, x1, y0, y1": [
+   [
+    994.6285,
+    577.6732
+   ],
+   [
+    982,
+    1006,
+    566,
+    592
+   ]
+  ],
+  "B2 against my laid box (by (e0) from film's rest box): its px; px in both over px in either; the middles apart, px": [
+   383,
+   0.7899,
+   0.2504
+  ],
+  "BY THE RULES WRITTEN BEFORE": [
+   "clean"
+  ]
+ },
+ "box under": {
+  "channel": "r",
+  "px picked (unburnt); px in the largest piece; pieces; the largest in 100 of picked": [
+   508,
+   508,
+   1,
+   100.0
+  ],
+  "px of soft edge (0.75 to 0.90) within 3 px of the picked": 130,
+  "the ratio 3 px in or deeper: px; median; 10th and 90th of 100": [
+   241,
+   0.5155,
+   0.4518,
+   0.5501
+  ],
+  "ELSEWHERE: picked px over 40 px from the largest piece: px; in 100 of picked": [
+   0,
+   0.0
+  ],
+  "BURNT: px inside the box's outline (the largest piece closed over 6 px, burnt or not); in 100 of them at the top on the twin; on drawn M": [
+   510,
+   0.0,
+   0.0
+  ],
+  "beside, unruled: px within 3 px of the picked; of them at the top on the twin; on drawn M": [
+   924,
+   0,
+   0
+  ],
+  "the largest piece's middle x, y; its bounds x0, x1, y0, y1": [
+   [
+    994.5059,
+    601.2776
+   ],
+   [
+    974,
+    1012,
+    589,
+    612
+   ]
+  ],
+  "BY THE RULES WRITTEN BEFORE": [
+   "clean"
+  ]
+ },
+ "the frame and the figures": {
+  "B0 THE SAME FRAME: px more than 6 px from every box; in 100 whose green is off the twin's by over 8 levels": [
+   2070232,
+   0.0
+  ],
+  "BY THE RULE WRITTEN BEFORE (C2: over 2 in 100 is a MISS)": "the same frame",
+  "B3 the twin: part one (cheek's red over green over the jaw's), part two (cheek's lightness over the jaw's), in levels, boxes BY FACES": [
+   1.2024,
+   0.8966
+  ],
+  "B3 the twin: part three's lightness (the jaw's over the under's), in levels, boxes BY FACES": 0.9805,
+  "beside, the twin: parts one and two on MY laid boxes (cheek as carried, jaw by (e0))": [
+   1.2122,
+   0.8872
+  ],
+  "B3 drawn M: part one (cheek's red over green over the jaw's), part two (cheek's lightness over the jaw's), in levels, boxes BY FACES": [
+   1.0771,
+   1.0606
+  ],
+  "B3 drawn M: part three's lightness (the jaw's over the under's), in levels, boxes BY FACES": 0.9709,
+  "beside, drawn M: parts one and two on MY laid boxes (cheek as carried, jaw by (e0))": [
+   1.0687,
+   1.0716
+  ],
+  "B4 the cheek box's own levels (lightness, 0 to 255): the twin's median; drawn M's; M less the twin px by px, median": [
+   137.3788,
+   166.6924,
+   29.6036
+  ]
+ }
+}
