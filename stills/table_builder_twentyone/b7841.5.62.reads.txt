@@ -81,3 +81,29 @@ ONE READ MORE, NAMED FIRST:
  h7 pileUnderAt is defined at line 573 or 577 and
     its body ends before line 640.
  h6 stands as forecast above.
+
+r5 MADE 3:57:15 PM MT; written 3:57:29 PM MT.
+FALLEN, written before anything further:
+ h7 FELL: pileUnderAt is defined at line 628 and its
+    body runs past line 640 (lines 573 and 577 are
+    words in the head of pileAhead, 580 to 627,
+    which says it is "pileUnderAt's rule test for
+    test").
+ pileAhead's line 600 passes a thing by when it is
+ held, or has data.path and does not standsYet(g),
+ or is not on the table or the floor. Whether
+ pileUnderAt's own body says the same is in the
+ lines not yet read.
+ONE SEARCH AND TWO READS MORE, NAMED FIRST:
+ r6 src/scenes/table/things.ts lines 641 to 672 on
+    the top, each cut at 190.
+ c4 git grep -n 'standsYet' 07307998 -- src/scenes/
+    table/things.ts | cut -d: -f2,3 : name and line
+    number alone, at most 12.
+ r7 things.ts, 14 lines from the first line c4
+    names (the definition's), each cut at 190.
+ FORECAST
+ h8 pileUnderAt's body has the same pass-by as
+    pileAhead's line 600.
+ h9 standsYet is defined in things.ts and reads a
+    field of the thing's path (data.path or a tick).
