@@ -1,0 +1,88 @@
+B7824 (3)(iv) / B7830 (4), THE EIGHTH OF MY ORDER: THE TWO
+PIECES RULE R LEAVES, TICK BY TICK
+On paper, by sum on my own kept prints, seed 2 alone. No
+start for it; nothing typed in the game's files. The
+table's second builder, written 12:42:14 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET.
+
+MY MISSES (1)
+ 1. Forecasts t2 and t3 FELL, each for one piece (below);
+    written and pushed before this paper.
+
+GUARD: nothing in B7830 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824t.py > b7824t.raw.txt, EXIT 0, 0 s, 13 lines;
+ rule and forecast pushed first (f2dea654). N = 5a950737
+ (B7599's print); OLD = cea4e0a2 (B7640's print), which
+ holds the height laid ahead on path rows. On every run
+ printed N's drawn height and OLD's are the same.
+
+1. stack.Sal.9 OF THE POT AT 52,447 (end tick 52,484 on
+ both prints; last tick printed 52,512; last height 839.00)
+  ticks              N, mm    column 7   laid ahead in OLD
+  52,482             843.96   path       845.00
+  52,483             844.74   path       845.00
+  52,484 to 52,495   845.00   path       845.00
+  52,496 to 52,502   845.00   rest       none
+  52,503             842.99   rest       none
+  52,504 to 52,512   839.00   rest       none
+ It stands at 845.00 on its way's end and for 7 ticks of
+ its rest, and goes down 6 mm at rest over two ticks (2.01
+ and 3.99 mm), with no path row and no height laid ahead.
+ Tick 52,503 is the tick from which stack.Donnie.0 and
+ stack.Sal.9 stand at one height (dcf885fd). So this fall
+ is of the rest and not of the way; rule R, which reads
+ path rows, has nothing to read there.
+
+2. stack.Vince.4 OF THE POT AT 62,095 (end tick 62,144 on
+ both prints; last tick printed 62,166; last height 833.00)
+  ticks              N, mm    column 7   laid ahead in OLD
+  62,142             825.51   path       827.00
+  62,143             826.63   path       827.00
+  62,144 to 62,156   827.00   path       827.00
+  62,157 to 62,158   833.00   path       833.00
+  62,159 to 62,166   833.00   rest       none
+ It stands at 827.00 from its end tick for 13 ticks and
+ goes UP 6 mm in one tick on a path row; the height laid
+ ahead goes with it on the same tick (827.00, then 833.00).
+ So here the height laid ahead is itself not the last
+ height until tick 62,157; rule R sees no difference on any
+ row and changes none.
+
+3. WHAT IT SAYS, by sum
+ The two pieces R leaves are two different things:
+  a. one comes down at REST (the world's or the rest's own
+     laying; which of them, UNKNOWN from these prints);
+  b. on one the height laid ahead is reckoned anew 13 ticks
+     after its end, upward by one piece's height.
+ Neither is reached by a rule that lays the height laid
+ ahead on path rows. Why the height laid ahead changes on
+ tick 62,157 (which other piece's row changes there): not
+ summed; UNKNOWN.
+ The other two of the 4 pieces of b66f7bfc (stack.Sal.13
+ of 52,447, stack.Donnie.18 of 62,095): not summed here.
+
+THE LEAST CHANGE, by sum: none new.
+
+THE FORECAST, LINE BY LINE (f2dea654)
+ t1 on the end tick OLD holds a height laid ahead and it is
+    what N prints (845.00; 827.00): STOOD.
+ t2 1 to 3 steps of 6 mm after the end tick: STOOD for
+    stack.Vince.4 (1, up); FELL for stack.Sal.9 (2.01 and
+    3.99 mm).
+ t3 off its last height where column 7 is not path or no
+    height is laid ahead: STOOD for stack.Sal.9; FELL for
+    stack.Vince.4.
+ t4 2 to 8 runs a piece: STOOD (6; 5).
+ t5 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:42:14 PM MT: available column 7173 MB; / 7666 MB;
+ the pgrep line 0; the tree 7a5b884d on
+ twentyone/local-fan-fourth, changes 0, zz 0.
