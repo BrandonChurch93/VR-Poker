@@ -69,8 +69,10 @@ The range I would set, and why:
 The 8,910 (felt, wrap, cheek paint):
 
 - NONE holds. The three that held two parts miss part three by
-  0.0174 to 0.0207: the felt at 0.48 lifts the jaw box over the box
-  under it (film rest 1.0132, rough rest 1.0145 against 0.9984).
+  0.0174 to 0.0207 (both halves): the felt at 0.48 lifts the jaw box
+  over the box under it (film rest 1.0132, rough rest 1.0145 against
+  0.9984: 0.016 by hand on lightness alone), and the first of them
+  misses more on rough laugh's red over green (0.0174).
 - Nearest: felt 0.45, wrap 0.075, cheek red by 1.25, green-and-blue
   by 1.075: miss 0.0168. No least change: nothing holds.
 - What each owner would change: nothing found that holds. The light
