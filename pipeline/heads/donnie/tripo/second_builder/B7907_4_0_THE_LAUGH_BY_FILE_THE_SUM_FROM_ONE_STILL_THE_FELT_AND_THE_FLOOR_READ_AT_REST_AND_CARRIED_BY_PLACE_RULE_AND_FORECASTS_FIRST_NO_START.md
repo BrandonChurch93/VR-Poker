@@ -89,4 +89,36 @@ knee's z term. NOT blind: I hold the first read.
 - F331: the knee's z term is 1 on every px of every box, rest
   and laugh: leaving it out changed nothing.]
 
+[Added after the second read came home and BEFORE the third.
+Home: F329 STOOD (the sum over the drawn, red over green, on the
+jaw 0.9808 film, 0.9816 rough; cheek 0.9981, 0.9994; under
+1.0000, 0.9997). F330 FELL (the paint laid under the jaw's px is
+as even in the laugh as at rest: 0.97 against 0.96 and 0.95).
+F331 FELL: the knee's z term is under 1 on 2 to 4 in 100 of the
+jaw's px and on about a third of the cheek's and the under's
+(where the knee's own mask is 0 or the paint is not changed);
+what it moves is NOT read yet.
+What the second read shows and I did not forecast: in the laugh,
+on the jaw, the drawn red over the twin's red is over the
+paint's factor by 0.0757 film, 0.0595 rough (median), and by
+0.1243, 0.1147 on the inner half; at rest 0.0166, 0.0144, the
+same on every half. By my layout the paint under those px is
+even. So either the paint under those px is NOT what my layout
+says (the laugh's layout is laid by my look), or a light in the
+laugh adds red that the paint does not scale.
+
+Third read, tool b7907.laughseen.py (pushed with this). NOT
+blind.
+- F332: it is my layout. In the laugh over 15 in 100 of the
+  jaw's px are laid as painted (factor on red under 0.90) but
+  SEEN unpainted (drawn over twin on red over 0.95), film and
+  rough; at rest under 3 in 100. If this falls the cause is in
+  the light, not in the layout.
+- F333: over the lower face the laid map must move 3 px or more
+  (one way or the other) to fit the seen in the laugh; 1 px or
+  less at rest.
+- F334: on the jaw's px where both say painted, the one-still
+  sum over the drawn, red over green, is within 0.005 of 1 in
+  the laugh, film and rough.]
+
 No bar MET. Nothing named, offered or laid.
