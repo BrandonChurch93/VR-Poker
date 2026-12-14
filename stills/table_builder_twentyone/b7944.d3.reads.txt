@@ -266,3 +266,38 @@ ONE SEARCH MORE OF MY OWN PAPERS, NAMED BEFORE IT
     by a probe earlier than the eleventh.
  r2 Q4: print11's time is after b7705's and
     b7715's.
+
+Q3 AND Q4 MADE 4:34:10 PM MT; written 4:34:35 PM MT.
+ None fell. r1 STOOD: my b7705.reads.txt 11 says
+ the start of B7705 was "the ninth"; my
+ b7841.5.17.reads.txt 94 says "top's tenth
+ (b7715.potcast.07307998.s2.ticks.txt)". r2 STOOD
+ (print11's file time is the latest of all).
+ SO THE PAPER b7944.d3.paper.txt IS WRONG IN TWO
+ PLACES, to be corrected in the next paper:
+  - the top's seed 1987 print is the NINTH probe's
+    and its seed 2 print the tenth's, not the
+    eleventh's; its MISS paragraph falls (the ninth
+    closes a piece at 8 still counts, lines 322 to
+    324).
+  - what stands: the ninth's still count asks the
+    drawn place at the thing; the count of print2
+    to print4 does not.
+ By the files' own times b7611 and b7622 were
+ written after print3 and before print4.
+ ALSO: Q4 names b7611.potcast.2496666c.s1987.
+ ticks.txt: a print of C on seed 1987 IS in hand;
+ b7944.d2.paper.txt's line "Anything of A or C on
+ seed 1987 (no print in hand)" is wrong for C.
+ ALSO: Q3 names my b7841.5.55.reads.txt 38, "By
+ which rule b7705's probe stopped a piece's rows":
+ the matter was before me in entry 55.
+ONE READ OF MY OWN PAPER, NAMED BEFORE IT IS MADE
+ Q5 cd /home/user/prints; wc -l < b7841.5.55.paper.
+    txt; cut -c1-80 b7841.5.55.paper.txt | head -110
+ FORECAST
+ s1 entry 55's paper says that the older probes
+    stop a piece's rows while its drawn place is
+    away from its thing.
+ s2 it names ONE as the 16 pots where that does not
+    come about.
