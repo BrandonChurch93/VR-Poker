@@ -51,3 +51,24 @@ READS MORE, NAMED BEFORE THEY ARE MADE (the top)
  s4 goTicksBy is defined at handsteps.ts 263 and
     gives a count of ticks from a move's own
     numbers.
+
+c2, r2 AND r3 MADE 4:06:49 PM MT; written 4:07:00 PM MT.
+FALLEN, written before anything further:
+ s3 FELL: layAt is things.ts 1163; its first 16
+    lines (to 1178) set the turn and keep the place
+    in the room and off the rail; none takes
+    data.path off or sets where.
+ STOOD: s4 (handsteps.ts 263 to 267: goTicksBy(a, b,
+    least, firstStepM, leaves, arriveBy) gives the
+    slide's own length goTicks(...) unless arriveBy
+    is given and less than that is left after the
+    let go on tick leaves: then what is left, no
+    less than STEPS.lateLeastShare of its own length
+    and no less than 1; its head, 258 to 262).
+ONE READ MORE, NAMED FIRST
+ r4 src/scenes/table/things.ts lines 1179 to 1204 on
+    the top, each cut at 200.
+ FORECAST
+ s5 within those lines layAt takes data.path off
+    (or calls a rule that drops the way) and sets
+    where to "table" or to the ground's own name.
