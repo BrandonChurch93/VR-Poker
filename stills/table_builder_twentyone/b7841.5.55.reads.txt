@@ -1,0 +1,21 @@
+MY OWN DEFAULT, ENTRY 55 (set down here; a sum on
+prints in hand, forecast first, said in my next
+mail): A SECOND SEED (1987) BY THE PRINTS IN HAND:
+entries 44 and 53's counts on the top's, OLD's and
+N's prints of seed 1987. The table's second builder.
+Written 3:44:47 PM MT, Monday December 14. No start; no
+removal; nothing typed in any file of record.
+LOOKS, NAMED BEFORE THEY ARE MADE:
+ c1 ls /home/user/prints | grep -v -i KEY | grep
+    's1987' | grep 'ticks' : the names, at most 20.
+ c2 for each of those names: wc -l; grep -c PUSH; the
+    count of tab fields of the first row under the
+    first PUSH line; and for the first name of each
+    tree the PUSH lines' first field alone, cut at
+    60, at most 30.
+ FORECAST
+ v1 there is a ticks print of seed 1987 for the top,
+    for OLD, for N and for C.
+ v2 the top's has more PUSH lines than seed 2's 12.
+ v3 OLD's and the top's name the same pots (the same
+    ticks).
