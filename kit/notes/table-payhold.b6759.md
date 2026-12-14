@@ -10232,3 +10232,11 @@ FORECAST (45.464) beside it: "56 to 70 top_up stamps": STOOD (63). "Every one ha
 READ, named here: the kept dump, seed 10, Donnie, first 23,814: the ids of the rows of kind top_up and of kind raise, their counts, whether an id is in both, and how many separate ids in all; at most 6 lines.
 FORECAST, before: 16 top_up rows and 4 raise rows, no id in both, 20 separate ids.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.466 (1:24:37 PM MT, Dec 14) entry 13, eighth result: one case by its ids: the payment is the first four of the twenty brought; the file's read named; no start
+READ (kit/notes/b7798/sum62.py, sum62.out.txt; the kept dump, seed 10, Donnie, first 23,814): kind raise 4 rows: stack.Donnie.20 to .23, nth 0 to 3, of 4; kind top_up 16 rows: stack.Donnie.24 on, nth 4 on, of 20; 20 rows, 20 separate ids, none in both.
+FOUND: the raise is paid with the FIRST FOUR of the twenty stacks brought at that top up, on the count they are brought; their stamp is the raise's (of 4) and its action "top up". That fits 45.465's sum (1,260 - 1,113 = 147) in this one case.
+FORECAST (45.465) beside it: "16 top_up rows and 4 raise rows, no id in both, 20 separate ids": STOOD, all three.
+READS, named here, my folder: (a) index.ts l.102 to l.126 (the pot's way back and the top up, again, with the lines between); (b) rg -n "mvKind = |mvFirst = " src/scenes/table, tests left out, at most 10 lines: where a stamp's kind and first are written.
+FORECAST, before: the stamp's kind, nth, of and first are written where a thing's path is started; a second path on the same count writes over them; the action is written later by stampMen (handsteps.ts l.406 to l.440), so both sets take the one action he begins. The top up is brought (index.ts l.122) before the payment in the same count.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
