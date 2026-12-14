@@ -209,3 +209,29 @@ out, or the first 3 findings. The same on the tenth as
 a check of the line itself. No file written; no start.
  FORECAST t2 as before; and t4: the tenth parses by the
  same line.
+
+e5 MADE 1:59:44 PM MT. Written 2:00:12 PM MT.
+FALLEN, written before anything further:
+ t2 FELL in its tool: the parse could not be had from
+    typescript (7.0.2 gives node no parser). By the
+    tree's esbuild 0.28.2, transformSync with loader
+    ts: the eleventh "parsed, chars out 31776, warnings
+    0". So: it parses, by another tool than I forecast.
+ STOOD: t4 (the tenth by the same line: parsed, 30,792
+ chars, 0 warnings). Available column before: 7,159 MB.
+ NO TYPE CHECK is made by this; none is run.
+
+ROUND 5, NAMED BEFORE IT IS MADE
+ f1 diff of the tenth and the eleventh, cut -c1-230 (my
+    own typing read back)
+ f2 grep -n -E 'worktree|checkout|ZZ_|vitest|START' /home
+    /user/prints/b7715.paper.txt, cut -c1-150, head -16
+    (how that start was run, on which checkout)
+ f3 ls -l of the names in /home/user/prints that begin
+    b7715 (KEY left out), sizes and names alone
+ FORECAST
+ g1 the diff shows the nine places and no other.
+ g2 b7715's start ran in my workspace with the tree
+    checked out at 07307998 and the probe copied in as
+    tests/zz_potcast.test.ts, taken out after.
+ g3 the top's ticks print is between 1 and 3 MB.
