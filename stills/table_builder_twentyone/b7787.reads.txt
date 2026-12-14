@@ -1,0 +1,14 @@
+B7787: THE SECOND TABLE'S READS, each named here and pushed before
+it is made. Begun 9:42:51 AM MT, Dec 14. Names with KEY are left out of
+every listing and search.
+
+ROUND 1, named at 9:42:51 AM MT, before any of it is made
+ 1a. a listing (names and byte counts alone): /home/user/probes,
+     /tmp/b6877*, /tmp/b6883*, /home/user/prints/b6877*; and git
+     worktree list in the home tree.
+ 1b. my own start script /tmp/b7474.sh whole (how a probe of mine
+     was laid into a scratch tree and taken out again).
+ 1c. the probe and the start script of B6877 (Sal's fingers against
+     his cards, Dec 12), whole, where 1a finds them; and the first
+     40 lines of its raw print.
+ Nothing else is read in this round.
