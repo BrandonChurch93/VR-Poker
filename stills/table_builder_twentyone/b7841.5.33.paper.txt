@@ -1,0 +1,93 @@
+MY OWN DEFAULT, ENTRY 33: ENTRY 12'S NUMBERS (THE PLAIN
+PAGE'S ITEM 1) WITH AND WITHOUT THE THREE PIECES MY
+PRINTS OF OLD AND N STOP EARLY. The table's second
+builder. Written 3:06:13 PM MT, Monday December 14.
+By sum on three prints in hand; no start; no removal;
+nothing typed in any file of record. One seed (2). The
+reads, the tool and the forecasts were pushed first
+(e647302a, 419eeb3f, b03e700f: b7841.5.33.reads.txt
+and b7841aj.py.txt). BESIDE EVERY NUMBER: my probe
+gives a piece no further row after 8 still counts
+(the top's by its later rule, OLD's and N's by its
+earlier, which stops three pieces early: e9c5898a);
+cast by my probes' prints; NOT CAST by the first
+table. Headset: UNKNOWN. OLD and N are my scratch
+trees; nothing is offered.
+
+A MISS OF MINE, SAID FIRST (the same miss as in
+e9c5898a and 63b81417, now with its size in entry
+12's own rule): entry 12 (e665e0cf) and the plain
+page gave for OLD "116" pieces and "1,507" ticks, and
+entry 12 for N "115" and "1,475". Each counts the
+three pieces whose last row in my print is not their
+end. With the three left out: 113 and 1,490 on OLD;
+112 and 1,458 on N. The page is put right with this
+paper.
+
+THE RULE: tool z's (entry 12), word for word: per
+ piece on its own rows, L = the first tick a place is
+ over 1 mm from its first row's; E = the first tick a
+ place is within 0.01 mm flat of its last row's flat
+ place; each for the thing's place and the drawn. The
+ three: stack.Donnie.14 and stack.Sal.4 of the pot at
+ 28,736; stack.Donnie.8 of the pot at 57,687.
+
+MEASURED: python3 /tmp/b7841aj.py > /home/user/prints/
+ b7841aj.raw.txt, run once 3:05:17 PM MT, exit 0, 48
+ lines, sha256 09819ddc5465308db37ab77f76f77680860c6d
+ 4d6d763cd62aa1674f12f80b3e (the raw is not pushed).
+
+                         AS IT WAS      THE THREE OUT
+                       TOP | OLD |  N   TOP | OLD |  N
+ pieces that moved     200 | 200 | 200  197 | 197 | 197
+ LEAVES FIRST
+  the drawn            109 |  13 |  13  109 |  13 |  13
+  both on one tick      50 | 146 | 146   50 | 146 | 146
+  the thing             41 |  41 |  41   38 |  38 |  38
+ AT ITS END FLAT FIRST
+  the drawn            113 | 116 | 115  113 | 113 | 112
+  both on one tick      48 |  48 |  47   48 |  48 |  47
+  the thing             39 |  36 |  38   36 |  36 |  38
+  the most ticks the
+   drawn is ahead      108 |  23 |  21  108 |  23 |  21
+  summed where over 0
+   AS IT WAS         4,380 | 1,507 | 1,475
+   THE THREE OUT     4,380 | 1,490 | 1,458
+  of that, the pot at
+   28,736 AS IT WAS      0 |  12 |  12
+          THREE OUT      0 |   0 |   0
+   57,687 AS IT WAS     94 |  99 |  82
+          THREE OUT     94 |  94 |  77
+  (the other ten pots give the same both ways.)
+
+WHAT STANDS FROM THIS
+ a. As it was, every number of entry 12 comes out
+    again.
+ b. On the top the three are pieces whose THING goes
+    first, at leaving and at the end (41 to 38; 39 to
+    36). On OLD and N my print stops them before the
+    drawn has come to its end, and the rule then
+    takes a place on the way for the end: 3 pieces
+    and 17 ticks too many on each (12 and 5).
+ c. With the three out the drawn is at its end first
+    on the same count of pieces on the top and OLD
+    (113 | 113), and in the pots at 28,736 and 57,687
+    the summed ticks are the same on the top and OLD
+    (0 | 0; 94 | 94).
+ d. What differs between the top and OLD stands as
+    it did: the drawn LEAVES first on 109 | 13 pieces;
+    it is at its end up to 108 | 23 ticks before the
+    thing; summed 4,380 | 1,490.
+
+FORECASTS
+ FELL: J6 in its letter (on the top "the thing first"
+ is 38 for 41 and 36 for 39 with the three out).
+ STOOD: J1 to J5, J7.
+
+WHAT THIS PAPER DOES NOT TELL
+ Where the three are drawn after their last row on
+ OLD and N. Whether other papers of mine hold a
+ number for OLD or N that takes a last row for an
+ end (a search of my own tools for that is my next
+ item). More than one seed. Any bar. FOUND, NOT
+ MENDED; nothing chosen, offered or laid.

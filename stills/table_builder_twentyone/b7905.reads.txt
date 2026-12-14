@@ -72,3 +72,10 @@ THE PLAIN PAGE PUT RIGHT, written 3:03:50 PM MT (a miss
  pieces of the limit below left out)" and its part on
  the limit names that. Three lines more; the time in
  its head. No other line is changed.
+
+THE PLAIN PAGE PUT RIGHT A SECOND TIME, written 3:06:13 PM
+ MT (the same miss, b7841.5.33.paper.txt): its "1,507"
+ for OLD now has "(1,490 with those three out)" beside
+ it, and its part on the limit names both numbers.
+ Two lines more; the time in its head. No other line
+ is changed.

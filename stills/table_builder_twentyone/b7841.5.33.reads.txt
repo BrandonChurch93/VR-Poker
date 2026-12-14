@@ -69,3 +69,6 @@ A READ OF MY OWN, NAMED BEFORE IT IS MADE: lines 45 to
  48 of /home/user/prints/b7841aj.raw.txt (tail -4, cut
  at 330).
  FORECAST: J2 stands on N (112).
+
+THE READ MADE 3:05:34 PM MT; written 3:06:13 PM MT. No
+ forecast fell: J2 STOOD on N (112).
