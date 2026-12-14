@@ -1,0 +1,102 @@
+B7817 (2): THE ONE START ON 1679c4e3, AGAINST THE FORECAST
+The table's second builder, written 11:39:34 AM MT, Monday
+December 14. Every number MEASURED by the runner
+(bash /tmp/b7817.sh; b7817.run.txt and the three raw prints)
+unless marked. NOT CAST by the first table. Headset: UNKNOWN
+against every second and ms. Nothing called MET or NOT MET.
+
+MY MISSES (3)
+ 1. p3 was CUT at its bound of 900 s with one file of the
+    seven not ended. I set that bound with no time for any of
+    the seven in hand, and said so; it was too short for them.
+ 2. After the start one grep of mine printed nothing and I
+    made a second, with two counts, not named first.
+ 3. The two misses of the before paper (0f6b5664) stand.
+
+GUARD: nothing in B7817 differs from my papers.
+
+THE START: ONE, 11:13:28 AM to 11:38:20 AM MT. No retry, no
+ second start. Tree 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a
+ detached in the home tree, changes 0, no file typed, no
+ probe. Before each process HEAD 1679c4e3, changes 0, zz 0,
+ running 0 (line 1 of each raw print). Before the first:
+ approved 0 lines, 15 OK.
+            end       wall s  least available MB  least / MB
+ p1 tsc     EXIT 0         7               5,735       7,694
+ p2 nine    EXIT 0       574               5,440       7,678
+ p3 seven   CUT, 143     902               5,935       7,678
+ all three              1,490 of 1,830
+ (available: the available column, read each second.)
+ p1 node_modules/.bin/tsc --noEmit: EXIT 0, no line of fault.
+ p2 the nine files: Test Files 9 passed (9), Tests 73 passed
+    (73), 572.39 s by its own clock. RED ROWS: NONE. By file,
+    rows and ms by the runner's own line:
+     table.fansteps             6   310,378
+     scene.sal.body-wholestep  27   418,930
+     men.moneyhand             15   494,638
+     table.twonights            2   209,080
+     table.touchlate            6   108,343
+     men.followhand             5     4,000
+     table.touchtick            5    49,119
+     table.turnshort            2    36,926
+     scene.sal.b720-hand-rule   5    47,438
+ p3 the seven files: CUT BY THE TIME BOUND at 900 s, EXIT 143
+    (the runner's own stop). Reported as cut (B7817 2). How
+    far it came: SIX files ended, each with the runner's mark
+    of a file passed; rows and ms by the runner's own line:
+     table.handsteps           16    42,631
+     men.sipcuts               42   272,777
+     scene.sal.handsteps       10    76,773
+     men.reach                 10   337,822
+     table.potfree              8       714
+     scene.sal.b931-gather      6    39,310
+    That is 92 rows in six files; marks of a fall in the
+    print: 0 (grep -c).
+    NOT ENDED: tests/men.headdrawn.test.ts. Its last lines in
+    the print: "MEASURED night.first seed 1987, rough, list
+    read: over at tick 122309, 394.3 s" and one line each for
+    Vince and Donnie, rough. No row of it is printed passed
+    or fallen. How many rows it has and how long it takes:
+    UNKNOWN. The runner's lines "Test Files" and "Tests" were
+    not printed.
+ tests/table.handsteps.test.ts, the one test of record that
+    names aloneSteps: 16 rows, the file's mark passed, no row
+    red. So no row of it holds the old steps red on 1679c4e3.
+    Which rows read aloneSteps: not read (the file not opened).
+ After: home 7a5b884dd1eeaa767d390ed864043ad6140d20a9,
+ changes 0, zz 0, running 0, approved 0 lines, 15 OK.
+
+WHAT MUST SHOW, LINE BY LINE (b7810.5.paper.txt)
+ p1 EXIT 0, no line of fault: SHOWN.
+ p2 9 passed (9), 73 passed (73), EXIT 0: SHOWN.
+ p3 7 passed (7), every row passed, EXIT 0: NOT SHOWN. Six of
+    seven files shown passed; the seventh cut.
+ After, home and approved; the least memory and disk above
+ the stops: SHOWN. The wall under the bound: 1,490 of 1,830
+ over the three; p3 stopped AT its own bound.
+
+THE FORECAST, LINE BY LINE (7ad6e731)
+ f1 p1 EXIT 0 in 5 to 30 s: 7 s. STOOD.
+ f2 p2 9 files, 73 rows, 0 red, 320 to 900 s: 574 s. STOOD.
+ f3 six of the seven files 0 red, none forecast for
+    table.handsteps: five of those six ended 0 red; the sixth,
+    men.headdrawn, was cut: NOT ANSWERED. table.handsteps
+    (no forecast): 16 rows, 0 red.
+ f4 least available over 4,500 MB: 5,440. STOOD. Least on /
+    over 7,507 MB: 7,678. STOOD.
+ f5 the whole inside 1,830 s: 1,490 s. STOOD by its letter;
+    p3 did not end inside its own 900.
+
+WHAT THIS START DOES NOT GIVE
+ men.headdrawn on 1679c4e3. The other 817 files. Any picture,
+ any look, the headset. 8f1ae744's lines with these.
+
+HEARTBEATS: a6814cc2 on 3e7cfa3f at 11:13:20 AM (before the
+ start); 7899d245 on a6814cc2 at 11:23:11 AM (between p2 and
+ p3, nothing running).
+
+Not asked, not made: a second start, a retry. Nothing chosen,
+named, offered or laid. No test of record changed.
+
+STATE at 11:39:34 AM MT: available column 7176 MB; / 7690 MB;
+ home 7a5b884d; changes 0; zz 0; nothing running.

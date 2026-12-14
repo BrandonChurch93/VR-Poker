@@ -9,3 +9,9 @@ ROUND 2, named at 11:38:39 AM MT
     lines CUT, EXIT, END, by grep -n, each cut at 150 letters;
     then its lines 371 to 424 by sed, each cut at 150 letters.
  No file under tests or src is opened.
+
+ROUND 2 as made at 11:38:47 AM MT, and a count at 11:39:03 AM
+ MISS: my grep for the file lines printed none (the mark is
+ not one letter to it); I made it again with the word |unit|
+ tests/ and counted the marks of a fall (grep -c). The second
+ grep and the counts were not named first. Kept as readings.
