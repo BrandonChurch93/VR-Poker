@@ -8724,3 +8724,11 @@ THE SECOND ROAD: sum18's own way ("at", written before sum19 and apart from it),
 FORECAST, pushed before the sum (8f1ae744's places): to Donnie: in the pot 0; in a stack of his other pile 18 to 22; both on their way 35 to 39. To Vince 0; 20 to 24; 45 to 49. To Sal 0; 19 to 23; 42 to 46.
 No read of the repo is needed for it.
 Nothing named, offered or laid. No bar MET.
+
+## 45.282 (10:33:20 AM MT, Dec 14) THE SECOND ROAD for the way out: kit/notes/b7798/sum21.py, sum21.out.txt. By sum, weak. It AGREES with sum20 in 26 of 27 numbers
+8f1ae744's places: to Donnie 0; 20; 37. To Vince 0; 22; 47. To Sal 0; 21; 44. The same as sum20 in all nine.
+bad9bef0 as typed: 0, 0, 0; 15, 22, 21; 50, 52, 46: the same in all nine. LOWEST: 0, 0, 0; 17, 22, 22; 48, 51, 43: one parts, both on their way to Donnie 48 where sum20 says 47.
+FORECASTS of 45.281: all nine STOOD (0; 20 in 18 to 22; 37 in 35 to 39; 0; 22 in 20 to 24; 47 in 45 to 49; 0; 21 in 19 to 23; 44 in 42 to 46).
+SLIP: the sum's first run ended on a fault of its own writing (a list of four where three were read); mended in the sum; no number came of the first run.
+NOT MET: no line Added: the second road finds nothing new; 45.280's line stands as written. 127 lines.
+Nothing named, offered or laid. No bar MET.
