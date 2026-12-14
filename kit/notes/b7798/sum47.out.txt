@@ -1,0 +1,8 @@
+top up stamps 1113 ; top ups 63 ; with no payment on the count 0 ; actions {'top up': 1113}
+Donnie : stamps 532 ; since less first {0: 102, 1: 186, 2: 123, 3: 121} ; cut less since {24: 436, 28: 96} ; known less first {0: 102, 1: 186, 2: 123, 3: 121}
+Vince : stamps 249 ; since less first {0: 92, 1: 55, 2: 50, 3: 52} ; cut less since {24: 215, 28: 34} ; known less first {0: 92, 1: 55, 2: 50, 3: 52}
+Sal : stamps 332 ; since less first {0: 46, 1: 70, 2: 93, 3: 123} ; cut less since {24: 214, 28: 118} ; known less first {0: 46, 1: 70, 2: 93, 3: 123}
+nth of the stamped {1: 23, 2: 44, 3: 44, 4: 59, 5: 61, 6: 63, 7: 63, 8: 63, 9: 63, 10: 63, 11: 63, 12: 63, 13: 63, 14: 63, 15: 63, 16: 63, 17: 63, 18: 63, 19: 63}
+{'way begun by the cut': 295, 'way begins after the cut': 818}
+of those after: counts from the cut to the way's first 1 to 53
+top ups by the action's length in counts {(28,): 15, (24,): 48} ; by seat {'Donnie': {(28,): 6, (24,): 24}, 'Vince': {(28,): 2, (24,): 12}, 'Sal': {(24,): 12, (28,): 7}}
