@@ -1,0 +1,115 @@
+MY OWN DEFAULT, ITEM 3: THE FOUR POTS OF SEED 1987
+WHERE THE THREE PRINTS DIFFER IN ROWS AT REST ON THE
+TABLE, AND WHY TWO PIECES DIFFER BY 34 AND 37. The
+table's second builder. Written 4:32:57 PM MT, Monday
+December 14. Looks at prints in hand and at my own
+probes: no start; no removal; nothing typed in any
+file of record. Each look is named whole in a
+pushed line first (b7944.d3.reads.txt, 218 lines,
+commits 75ca4521 to this one's parent).
+Every number here is cast by my probes' prints and
+NOT CAST by the first table. Headset: UNKNOWN. OLD
+and N are my scratch trees; nothing is offered.
+The prints are those of b7944.d2.paper.txt (top
+b7705, OLD b7611, N b7622, seed 1987).
+
+A MISS OF MINE, said here: b7944.d2.paper.txt says
+over all three prints "My probe gives a piece no
+further row after 8 still counts". By my probes'
+own lines (5 below) that does not hold for a print
+of the eleventh probe. That the top's prints (17
+fields a row) are the eleventh probe's is STATED
+from my earlier papers. Whether earlier papers of
+mine carry the line over the top's prints I have
+not re-read.
+
+MEASURED (the awks named whole in the reads file;
+run 4:29:29, 4:29:55, 4:30:37 and 4:31:12 PM MT)
+ 1 The four pots are Sal's, each [hand]: the 1st at
+   8,369, the 4th at 25,057, the 19th at 104,125,
+   the 22nd at 118,871.
+ 2 Pieces whose rows at rest on the table are not
+   level on the three: 5 in the 1st, 10 in the 4th,
+   9 in the 19th, 8 in the 22nd. In all but two the
+   top and OLD are level and N is 1 to 5 over. The
+   two: stack.Sal.10 in the 4th, top 42 | OLD 8 |
+   N 8; stack.Sal.47 in the 19th, top 45 | 8 | 8.
+ 3 ROWS AT REST WITH THE THING'S PLACE AND THE DRAWN
+   PLACE APART (field 4 not field 5):
+                      TOP      OLD        N
+    rows              991      938    1,000
+    of rows at rest 4,191    4,120    4,183
+    pieces, a pot      52       52       54
+   in six pots, each [hand], the same six on each;
+   rows / pieces:
+    POT      TOP      OLD        N
+    1st    197/12   197/12   205/12
+    4th    276/13   251/13   271/13
+    11th     8/1      8/1      8/1
+    16th     9/1      9/1      9/1
+    19th   330/14   302/14   317/15
+    22nd   171/11   171/11   190/12
+ 4 The two pieces: on each of the three the first
+   such row has the drawn place 314.14 mm (stack.
+   Sal.10) and 349.23 mm (stack.Sal.47) from the
+   thing, which is at its end and does not move in
+   the rows printed. On the top the rows run 33
+   ticks (25,091 to 25,123) and 36 ticks (104,162
+   to 104,197): the drawn place stands 6 rows or
+   more, then steps (30.862, 17.754, 5.145 mm in
+   the rows printed, then 25.602 and 36.492) until
+   it is the thing's. On OLD and N the rows END at
+   the 8th (25,098; 104,169).
+
+READ IN MY OWN PROBES (/home/user/probes)
+ 5 print2, print3, print4, .test, .v1: a still
+   count when the thing has no path and the DRAWN
+   place's step is under 1e-9 (print3 263 to 265,
+   272); at 8 the piece is closed. Nothing asks
+   that the drawn place be the thing's.
+   print5 to print10: the same and "far(at, w) <
+   1e-3"; at 8 closed.
+   print11 (387 to 397, 413 to 415): not closed; at
+   8 QUIET, a row again when either place moves.
+
+WHAT IS FOUND
+ a. OLD's and N's 8 rows of the two pieces, the
+    drawn place standing 314 and 349 mm from the
+    thing, FIT the rule of print2 to print4 and, by
+    the lines read, do NOT fit that of print5 to
+    print10. Which probe wrote each print is not
+    said in the prints.
+ b. SO the 34 and 37 rows by which the top's print
+    is over OLD's are NOT SHOWN to be a difference
+    of the trees: a probe that closes a piece at 8
+    rows of a standing drawn place prints no more
+    of it, whatever the tree then draws.
+ c. The same holds for any count of mine that sets
+    a print of the eleventh probe beside a print of
+    an older one, wherever a [hand] pot's drawn
+    place stands 8 ticks away from its thing: the
+    columns are not by one rule. Which of my
+    numbers already mailed that touches is NOT
+    READ here.
+
+FORECASTS
+ FELL: w2, w3, x2, y1, y2, z4. FELL IN PART: p2.
+ NOT TOLD by the print I named: y3, y4.
+ STOOD: w1, x1 as far as the sample tells, x3, z1,
+ z2, z3, p1, p3, p4.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Which probe wrote OLD's and N's prints, on
+   either seed.
+ - What OLD and N draw after the 8th row of a piece
+   whose drawn place stands away from its thing:
+   no print in hand holds it; a matter of a run.
+   No start is asked.
+ - Which earlier numbers of mine (the pair-ticks of
+   entries 57 to 69 and of B7944 3) are touched by
+   c, and by how much.
+ - Why N is 1 to 5 rows over the top and OLD in 30
+   pieces.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.

@@ -204,3 +204,15 @@ TWO LOOKS MORE AT MY OWN PROBES AND PRINTS, NAMED
  p3 in print3 "step" is the step of the DRAWN place
     from tick to tick.
  p4 P4 does not say which probe wrote a print.
+
+P3 AND P4 MADE 4:32:24 PM MT; written 4:32:57 PM MT.
+ None fell. p3 STOOD (print3 263 to 265: "step =
+ far(at, piece.wasD)", the drawn place against the
+ drawn place of the tick before). p4 STOOD (P4
+ prints no line for any of the three).
+ print11 387 to 397: at 8 still counts a piece is
+ QUIET, "no row while neither its world's place
+ nor its drawn place differs from its last row's;
+ a row again, and its count anew, as soon as either
+ does".
+NO LOOK MORE IS NAMED. The paper follows.
