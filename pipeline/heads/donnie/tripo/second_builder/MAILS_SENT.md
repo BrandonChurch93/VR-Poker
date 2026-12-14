@@ -2905,7 +2905,7 @@ it. Whether it gives the still: NOT KNOWN. No bar MET. By pgrep nothing
 runs. More follows.
 
 ## Mail on B7820 3 (ii), words committed before sending, 11:50 AM MT Dec 14
-(146 words by wc -w)
+(148 words by wc -w)
 
 B7820 3 (ii) on paper, 11:50 AM MT, root 1967 MB free. MISSES first: my sum
 CANNOT say which light; it scales the light on the box's px as one number.
@@ -2913,8 +2913,8 @@ Whether his front cheek is my cheek box is NOT KNOWN. Paper 16ed115e0, item
 10d751f86. THE NUMBER TO CARRY: 0.938 on the sum of light at the cheek box,
 the setting of (b) held, for no px burnt on all four (film rest alone
 0.971); checked. THE SIXTH: not brought in. Of 30,375 settings none holds
-all four at any factor. Least miss of the half: as it stands 0.0056; the
-cheek box alone darker by 0.938, 0.0121 (98 hold the three; at 0.90 none);
-all three boxes darker alike, 0.0066 (797 hold the three). The setting of
-(b) itself falls under any factor. No bar MET. By pgrep nothing runs. The
-next FOUND follows.
+all four at any factor tried. Least miss of the half: as it stands 0.0056;
+the cheek box alone darker by 0.938, 0.0121 (98 hold the three; at 0.90
+none); all three boxes darker alike, 0.0066 (797 hold the three). The
+setting of (b) itself falls at each under 1. No bar MET. By pgrep nothing
+runs. The next FOUND follows.
