@@ -71,3 +71,41 @@ FURTHER READS OF MY OWN, NAMED BEFORE THEY ARE MADE:
     writes one picture a count.
  s5 b7295's out gives a clip's count of pictures and
     its seconds.
+
+r5 TO r8 MADE 3:40:06 and 3:40:16 PM MT; written
+ 3:40:48 PM MT.
+FALLEN, written before anything further:
+ s5 FELL in half: b7295's out gives a clip's count of
+    pictures (14, steps 12,138 to 12,151, each 1656
+    by 404 px) and its files' bytes, not its seconds.
+ s4 STOOD: my page script takes --takes a.json,b.json
+    , loads each in ONE page and writes one PNG a
+    take (lines 13, 23, 36 to 38, 86 to 90).
+ r7: the still of B7728 as made: two trees, each
+    takes 8 s and page 27 s; 74 s of 214; least
+    5,651 and 5,509 MB available.
+LAST READS AND ONE SUM, NAMED BEFORE THEY ARE MADE:
+ r9  /tmp/b7742still.sh lines 1 to 75 (my own
+     script; 5,456 bytes): how the takes are made.
+ r10 ls -l, sizes and names alone, of /home/user/
+     stills/b7728 and /home/user/stills/b7742 (names
+     with KEY left out), at most 30.
+ r11 grep -n -o -e 'drawn in [0-9.]* s' -e 'page
+     loaded in [0-9.]* s' -e 'renders [0-9]*' on
+     /home/user/prints/b7720.page.07307998.raw.txt,
+     b7728.page.07307998.raw.txt and b7742.page.
+     bad9bef0.raw.txt, at most 12 lines each.
+ m1  ONE awk on the top's print (b7715.potcast.
+     07307998.s2.ticks.txt), rows between the PUSH
+     line at 15661 and the next: the least and the
+     most tick; the least and the most tick with
+     field 6 (step) over 0; the count of different
+     ticks. Print only.
+ FORECAST
+ s6 the takes come from a probe of mine that runs
+    the night to a count and writes a JSON a count.
+ s7 a whole rough PNG is between 2 and 6 MB.
+ s8 b7720's page raw holds two draws; the second is
+    drawn in under half the first's seconds.
+ s9 m1: rows from 15,662; the drawn moves from
+    15,666; the last moving tick is under 15,800.
