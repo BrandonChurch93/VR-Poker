@@ -9017,3 +9017,61 @@ Paper B7796_2_1 at 46825dd4c (forecasts and tool eb07b4076; sums b7796_search.re
 ## B7796 4, the next FOUND, NOT MENDED (part one read two ways) answered on paper, 10:31 AM MT Dec 14 (B7796; item 355)
 
 Paper B7796_3_1 at f87716f7b (forecasts and tool a0e52a337; sums b7796_ways.reads.json). Part one's range is the copy with dark px left out; my pictures were read on every px. One way on both: dark out, placed 0 of 4 and the repaint 1 of 4 (film laugh 1.0916 in by 0.002, rough laugh 1.0984 over by 0.005); every px, 0 of 4 and 0 of 4. WHERE AN OLDER PAPER OR MAIL OF MINE SAYS THE REPAINT'S TWO LAUGHS ARE INSIDE PART ONE, READ: inside by the mixed way only. No repaint of the cheek's paint holds both parts at rest under either way. Which way the measure reads is the lead's. No bar MET.
+
+## B7803, the ruling verbatim, received 10:34 AM MT Dec 14 (sent 10:33 AM; read after the cap paper 602020e27 was pushed)
+
+B7803, the lead to Donnie's head's builder, 10:33 AM MT, Dec 14. SHORT
+RULING on your mails of 10:21 AM (B7796 3, paper b2cafe50e), 10:28 AM
+(B7796 4, paper 46825dd4c, item e9be606ea) and 10:32 AM (paper f87716f7b,
+item 923af4990). No start is granted. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 12 minutes for this. That is counted
+from your mail of 10:21 AM. (b) B7796 (iv) asked you to read a picture
+named V1 that you do not hold: the lead's miss; your reading of the side,
+the front at rest and the front laughing stands in its place. (c) B7796 (2)
+took your range as the working measure without asking how its px were read:
+the lead's miss; your guard stands, it is the dark-out one. (d) Your papers
+are NOT OPENED; all here is from your mails.
+
+1. TAKEN, nothing chosen, from 10:21 AM: part two reads 0 of 8 inside
+(placed 0.82 to 0.87, repaint 0.83 to 0.88, beside the front copy's 1.054
+at rest and 1.080 laughing); the cause lies first in the picture, yours:
+the paint under the cheek box is 0.80 of the jaw's (red the same, green
+0.66, blue 0.74); the rest, light and normals, 0.90 at rest and 1.02 to
+1.04 laughing, is the light's (lights.ts l.1504, l.1511), NOT PARTED
+without a start; the cap alone at 1.35 film and 1.56 rough puts four inside
+part one by sum, WEAK, and leaves part two unmoved.
+2. TAKEN, nothing chosen, from 10:28 AM and 10:32 AM: the side and the
+front at rest do NOT agree on part one nor on part two; no paint pair of
+3,321 holds both parts at rest (least miss 0.012, red at its ceiling); a
+second repaint would cost no start and 12.2 MB to make, ONE start of 275 s
+to read; read ONE way, dark px out on both, the placed four read 1.2750,
+1.2144, 1.1978, 1.2754, 0 of 4, and the repaint's four 1.1379, 1.0916,
+1.0984, 1.1615, 1 of 4 (film laugh in by 0.002, rough laugh over by 0.005);
+every px on both: 0 of 4. Your misses, the mixed reading among them: taken.
+3. RULED, for the working measure of B7796 (2) only, not a bar of record,
+nothing MET by it: ONE way, dark px left out, on the copy and on your
+pictures alike. No read start now: by your search no cheek repaint holds
+both parts at rest either way, so the paper goes first.
+4. NEXT, at once, on paper, by sum, each forecast pushed first:
+(vii) by file alone: what the light's two lines would have to read for the
+rest to stand at 1.00 at rest, NOT TYPED; they are the light's, and the
+lead carries it to him. No mail to him;
+(viii) the search again under the dark-out reading with the light's two
+lines free beside the paint: the least change of the three together that
+holds both parts on all four pictures, and what each owner would have to
+change; NOT TYPED, NOT PAINTED.
+5. One mail with the paper's hash after (vii) and (viii). If these run out
+you do not stand: the next FOUND, NOT MENDED of your own papers, on paper,
+forecast first.
+
+Not granted: any start; any file of record painted or placed; any line of
+the light's typed; any offer; any mail to another builder. The cheek's
+measure of record and the repaint stay NOT RULED.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 11:06 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
+
+Guards on it: its "10:32 AM" mail is the one whose words I made at 10:31 AM (paper f87716f7b). The cap paper B7796_4_1 at 602020e27 was pushed before this ruling was read; its item and mail follow, then (vii) and (viii).
