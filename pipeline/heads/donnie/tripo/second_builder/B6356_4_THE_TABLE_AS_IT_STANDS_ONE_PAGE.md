@@ -12833,6 +12833,54 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   not read. Touches the measure's sums; no line, no setting
   proposed, nothing painted toward one. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+399. Added 2:41 PM MT Dec 14: B7876 6, own list: the sheen read; B7888 4: the ONE rough bounce start granted, home.
+  The sheen is small and leaves the cheek paint's red over green open; rough's bounce is film's, and with film's fill carried the rough sum needs no fitted floor (largest 0.0010); rough's fill unread.
+  Item 399 (B7876 6, own list; B7888 4): THE SHEEN READ IS SMALL
+  AND DOES NOT CLOSE THE CHEEK PAINT'S RED OVER GREEN; THE ONE
+  ROUGH BOUNCE START GRANTED CAME HOME: ROUGH'S BOUNCE IS
+  FILM'S, AND WITH FILM'S FILL CARRIED THE ROUGH SUM NEEDS NO
+  FITTED FLOOR. Sheen: rule, tool b7876.sheen.py, F310 to F312
+  at db46e5784; paper B7876_6_4_1_THE_SHEEN_READ_IS_SMALL_UNDER_
+  1_IN_100_OF_THE_PX_AND_HELD_OUT_IT_CLOSES_THE_GRADE_SETTINGS_R
+  ED_OVER_GREEN_BUT_NOT_THE_CHEEK_PAINTS_KF_0_0016_C_0_0012_STAY
+  .md with five jsons at d22a7b901. Start: rule, F313 to F315,
+  b7888_start.sh, b7888_env.sh, tool b7888.roughfloor.py at
+  a23b07d11, BEFORE the start; mail18's words and
+  b7888_roughfloor.reads.json (sha 045cc4fa) at 93bdc69fa; paper
+  B7888_4_1_THE_ROUGH_BOUNCE_START_HOME_ROUGHS_BOUNCE_IS_FILMS_A
+  ND_WITH_FILMS_FILL_CARRIED_THE_ROUGH_SUM_NEEDS_NO_FIT_THE_FILL
+  _IN_ROUGH_STAYS_UNREAD.md at 468f5df07.
+  MISSES, first: F310 and F311 FELL (the sheen is far smaller
+  than I forecast; my guess that it leans the cheek's red over
+  green was right in way and wrong in size); the env's pattern
+  for the start was typed with doubled backslashes and would
+  have spent the start on nothing (caught by file before the
+  push); three drafts of mail18 ran 150 words or over (the gate
+  held them); not blind on the start (I held the fitted floors,
+  film's bounce and the rough drawn's numbers); the fill in
+  rough is a CARRY from film, not a read.
+  FOUND: the sheen (X1 less S3, film, rest), lightness over the
+  px's light, median: cheek 0.0000, jaw 0.0011, under 0.0109;
+  held out of the paint's factor the sum's largest miss of the
+  measure's four is MF 0.0003, KF 0.0020, C 0.0015, X8 0.0006,
+  X67 0.0005; the cheek's red over green on KF (-0.0016) and C
+  (-0.0012) stays, NOT explained (F312 STOOD). The start: SRN,
+  rough, rest, the bounce at 0 as served (found once, replaced):
+  exit 0, 26 s, least memory 3,368 MB, no cut, no retry (F313
+  STOOD). Rough's bounce (SR less SRN, px by px, the knee
+  undone), lightness median: cheek 0.1008, jaw 0.1155, under
+  0.1037 (film 0.1005, 0.1160): F314 STOOD. The measure's four
+  less as drawn (MR), largest: plain paint 0.0195; the knee
+  alone 0.0137; the gate with floor = the bounce read 0.0080;
+  the same with film's fill carried (0.1816 of the bounce)
+  0.0010; the fit 0.14 0.0009; the felt's light as read 0.0011
+  (F315 STOOD). So the fitted 0.14 is explained in rough as in
+  film, on a carry. Open: rough's fill (unread); laughing (no
+  still with a light at 0); 0.0010 on three's red over green;
+  the eye. It changes no file of record. Touches the measure's
+  sums; no line, no setting proposed, nothing painted toward
+  one. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
