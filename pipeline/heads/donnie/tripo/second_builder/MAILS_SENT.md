@@ -3121,3 +3121,18 @@ reader's, NOT the page's; B7842 1 took two. My laugh cells on carried boxes
 are NOT HELD by me; cheek and under NOT CHECKED. Paper 6dae7f256,
 B7842_3_3. B7842 3: the page's tone is my sums' tone; DOES NOT CLOSE
 (48fc5b9ab). No bar MET. By pgrep nothing runs.
+
+## Mail on B7834 2 (c) (the 1:17 PM mail's 10 px across, 7 to 9 up, by a second way), words committed before sending, 1:22 PM MT Dec 14
+
+(149 words by wc -w)
+
+B7834 2 (c), a miss changing a number mailed, 1:22 PM MT, root 1927 MB
+free. B7847 written 17d7c0215. MISS: my 1:17 PM "10 px across, 7 to 9 up"
+falls by a second way. By the patch's own piece the jaw patch on the laughs
+lies 6.4 to 6.5 px across and 0.9 to 3.2 up (edges 4 to 9 across, 0 to 3
+up). Standing: 0.41 to 0.43 of the carried jaw box off it. B7847 4 (i),
+first part, paper f2b9fd927, trial at rest passed: CHEEK box HELD in place
+on the laughs (within 1.2 px of its paint as drawn). JAW box NOT HELD.
+UNDER box: the paint gives no mark, NOT HELD by name (part three, laughs).
+On the jaw patch as drawn the laughs read as rest: red 0.883, green and
+blue up 0.026 to 0.038. No bar MET. By pgrep nothing runs.
