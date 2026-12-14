@@ -154,3 +154,9 @@ ROUND 6, named at 9:32:39 AM MT, before it is made: SUMS, no start
      the first share from the hand over 250 mm is 0.444 (255.6 mm,
      give or take 2.0); at share 0.222, 349 mm, give or take 2.
  Nothing else is read in this round.
+
+ROUND 6 as made, written at 9:33:34 AM MT
+ EXIT 0; print kept as b7779.sums.raw.txt. Every forecast STOOD:
+ a 42.5; b 24.9; c 0.0580 and 25.4; d 5 steps of 21.74, share
+ 0.444, 25.84 degrees; e 81.0 at the hand, 166.1 at the check,
+ first over 250 at share 0.444 (255.6), 349.3 at 0.222.

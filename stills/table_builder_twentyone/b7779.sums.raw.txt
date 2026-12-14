@@ -1,0 +1,7 @@
+a. largest bow at right angles with no step over 60 mm, even steps of 57.6 mm: 42.5 mm
+b. 26 degrees is 0.4538 rad; an axis this far from a card's middle adds 11.292 mm a tick: 24.9 mm
+c. five cards one after another inside the same ticks: each way is 1 + 4 d as fast; d at the most 0.0580 of the way, 25.4 mm of lead on 438.372 mm
+d. swing of 108.7 degrees at 26 a tick: 5 steps of 21.74 degrees; it begins at share 0.444; the test calls a card standing over 25.84 degrees from lying
+e. card.39 from his left hold along its straight way: at the hand 81.0 mm; check at share 0.667: 166.1 mm (printed then: 166.1)
+   by share: 1.000 81.0, 0.889 93.9, 0.778 125.8, 0.667 166.1, 0.556 209.9, 0.444 255.6, 0.333 302.2, 0.222 349.3, 0.111 396.9, 0.000 444.7
+   first share from the hand over 250 mm: 0.444

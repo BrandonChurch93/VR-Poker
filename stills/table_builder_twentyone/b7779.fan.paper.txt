@@ -1,0 +1,177 @@
+B7779 5: SAL'S FIVE CARDS ON THE WAY DOWN. THE SECOND TABLE'S PAPER,
+written 9:33:34 AM MT, Dec 14
+On paper only. No start, no test run, no picture, no line typed
+under src, config or tests; no diff typed. Every number is NOT CAST
+by the first table. Headset: UNKNOWN against every number of time.
+Nothing is called met. NOTHING IS CHOSEN, named, offered or laid.
+Both faults stay FOUND, NOT MENDED. Read on the joined top 07307998;
+cards.ts, draw.ts and table.fansteps.test.ts are the same there as
+on 0743e0b4 (git diff --numstat 0743e0b4 07307998 -- <the three>
+prints nothing), so the line numbers of Dec 12 hold. Each read and
+each sum was named in b7779.reads.txt and pushed before it was made.
+"A count" of lines below is my reckoning of lines not typed: STATED
+by me, not MEASURED.
+
+A. MY MISSES AND THE GUARD, FIRST
+ 1. GUARD. B7779 5 has "the three files that read FAN_WAY_TICKS".
+    My papers said three. A search today (git grep -n on the
+    joined top, tests/) names it in SIX files: the three of Sal's
+    scene (scene.sal.actions-props, scene.sal.transitions,
+    scene.sal.smoke-track) and table.carryfan, table.fansteps,
+    table.heldcards. My paper was short; all six are in D.
+ 2. I wrote my first sum's tool as 17 lines; wc -l says 16.
+ 3. table.fansteps.test.ts was named whole (787 lines) and read in
+    part: l.62 to 200 and l.286 to 462.
+ 4. Not read, and so UNKNOWN wherever D leans on them: layFanOnItsWay
+    in cards.ts; scene.sal.smoke-track.test.ts after l.388;
+    scene.sal.transitions.test.ts after l.1020; the bodies of
+    table.carryfan and table.heldcards beyond the lines in the reads.
+
+B. WHAT STANDS (MEASURED Dec 12, B6877, my prints; one laying-down
+   of Sal's, ticks 31,057 to 31,062, seed 2)
+ FAULT 1: a card on its way down goes through where his fingers
+  stand. FAULT 2: the five go through one another on the way down.
+ By file the pose of a card on the way is a function of its share
+ alone (fanWayPose, cards.ts l.1026 to 1033). Its place is the
+ straight line (l.1030; the world's twin l.1279). Its turn is
+ qWayTurn (l.992 to 1013): the swing of the face is kept for the
+ hand's end. MEASURED today by sum (round 6, d): a swing of 108.7
+ degrees (STATED by the file's comment) at 26 a tick is 5 steps of
+ 21.74 degrees, begun at share 0.444. The fault's ticks have shares
+ 0.889 to 0.444: the same five steps. So by file the cards swing
+ down while they are still nearly a fan's step apart.
+ Because the pose is by share alone, the way UP goes through the
+ same poses the other way round: by file the same on the way up.
+ MEASURED only on the way down.
+
+C. THE THREE PLACES A MEND WOULD FALL, EACH AT ITS LEAST
+ The sums: python3 /tmp/b7779bow.py and python3 /tmp/b7779fan2.py
+ (both pushed as .py.txt; the second's print is b7779.sums.raw.txt;
+ EXIT 0; every forecast stood). They rest on card.39, the largest
+ of the five: 9 steps of 48.708 mm, a way of 438.372 mm.
+
+ C1. THE PLACE (cards.ts l.1030, its twin l.1279, with l.1031): for
+  FAULT 1. The least: a bow added to the straight line, the same
+  sum in both places so the world's place and the drawn place stay
+  one. A count: one small function, about 6 lines in; l.1030 and
+  l.1279 each 1 out, 1 in; l.1271 1 out, 1 in if the bow's
+  direction is read from the card's turn in the hand (stepFanWays
+  keeps only the place today); l.1031 stays or goes. About 9 in, 3
+  or 4 out, cards.ts alone.
+  WHAT IT CANNOT SAY BY FILE: which way the bow must go and how high
+  to clear his fingers. No line of the table reads a finger; they
+  are Sal's scene's (src/scenes/sal/built/man.ts). UNKNOWN.
+  FORECAST BY TEST:
+  - table.fansteps, the bar of 60 mm (l.403 and 433 as drawn, l.301
+    and 442 the world's; 80 mm at l.432). A bow at right angles to
+    the way, highest at its middle: up to 88.6 mm high no step of
+    card.39 is over 60 (the first and last 59.980); higher, RED at
+    l.433 and l.442 together. That is this card only. The file's
+    own comment (l.119 to 121, STATED, an older tree) has the
+    night's largest step at 57.6 mm; on even steps of 57.6 the same
+    bow has room for 42.5 mm. The night's largest today: UNKNOWN.
+  - table.fansteps, the bar of 30 degrees (l.449, 453, 457): the
+    turn is not touched; 26 a tick by the rule, as today.
+  - table.fansteps, a THIRD bar in the same row (l.378, 435; ON_WAY_M
+    250 mm): a standing card on its way no farther than 250 mm from
+    his left hold. A bow moves the card off the line; card.39 is
+    166.1 mm at share 0.667, the last share it stands at. The
+    night's farthest: UNKNOWN (the row prints it; I hold no print).
+  - scene.sal.actions-props l.577 to 584: on the way UP every drawn
+    height is no lower than the tick before. A bow with a part
+    upward keeps that only while that part is a quarter of the
+    way's own rise or less (the slope at the hand's end is the rise
+    less four times the bow's height). The rise is over 120 mm by
+    that test's l.590; each card's own: UNKNOWN. So a bow's upward
+    part over about 30 mm may turn it; a level bow does not.
+  - scene.sal.smoke-track l.379 to 388 (its comment, STATED): the
+    world's place of a laid card goes "never up and never more than
+    60 mm in a tick". The twin at l.1279 falls under it the same.
+  - scene.sal.transitions l.1014 to 1020: reads a card flat on the
+    felt or off it at the way's ends; the ends are not moved.
+  - table.carryfan, table.heldcards: whether they hold a place ON
+    the way against the straight line: UNKNOWN (A 4).
+  The change is for all three men: carryFan is one (draw.ts l.1889,
+  l.1894), and stepFanWays one.
+
+ C2. WHEN THE SWING FALLS (cards.ts l.1007 to 1012): for FAULT 2.
+  The least, "swing only when they are apart": the swing moved from
+  the hand's end of the way to the row's end. A count: l.1007,
+  l.1010 and l.1011, 3 out, 3 in, cards.ts alone.
+  FORECAST BY TEST: table.fansteps RED at l.435 (the third bar). By
+  sum (round 6, e, fitted to the three distances printed Dec 12; his
+  hold stands on those ticks): card.39 is 81.0 mm from his left
+  hold at the hand, 209.9 at share 0.556, 255.6 at 0.444, 349.3 at
+  0.222, 444.7 in the row. Today it stands (over 25.84 degrees from
+  lying, the test's own line) at shares 0.667 and up: 166.1 mm at
+  the most. With the swing at the row's end it would stand from
+  about share 0.222 up: over 250 mm on shares 0.444 to 0.222.
+  The bar of 30 degrees: the same steps the other way round, 26 a
+  tick. The bar of 60 mm: the place is not touched. The faces (l.443,
+  461, 462): a card would go standing over the table: UNKNOWN.
+  A card that leaves his hand on a path turns by the same rule
+  (rideWayPose, l.1150): it would change too; its rows: UNKNOWN.
+  So the least by lines is forecast RED on a bar of record. No bar
+  is moved without the lead's word; I ask for none.
+  The other form of my paper of Dec 12, "as one stack about one
+  axis": not least (a count: 12 to 20 lines in cards.ts and the
+  call at draw.ts l.1886). By sum (round 6, b): a card swung about
+  an axis off its own middle is moved by it; at 26 degrees a tick,
+  an axis 24.9 mm from card.39's middle uses all its room of 11.292
+  mm under the bar of 60.
+
+ C3. EACH CARD'S SHARE (draw.ts l.1859): for FAULT 2, "one after
+  another". The least: the drawn share of the i-th card set back by
+  its place in the fan, 1 out, 1 or 2 in, draw.ts alone.
+  By file l.1859 is the DRAWN share only. The world's share is
+  data.fanUp (cards.ts l.1245 to 1255, l.1278), one count for all
+  five from one tick. So:
+  - inside the same ticks (each card's way made shorter in time):
+    by sum (round 6, c) each neighbour can lead by 0.0580 of the
+    way at the most, 25.4 mm on card.39, before its step is over
+    60: RED at l.433 beyond that. Whether 25.4 mm of lead keeps the
+    five apart: UNKNOWN by file.
+  - past the same ticks (a later card still on its way when the
+    world's count is gone): the card is drawn at its end on that
+    tick (fanUpOf, l.1300 to 1304): one step of what is left. RED
+    at l.433, and at l.432 where that is 80 mm or more.
+  - the drawn place and the world's place would no longer be one.
+    No row I read holds them one: UNKNOWN whether another does.
+  A stagger in the world itself is not at the five lines named: it
+  is layFanOnItsWay and stepFanWays (A 4), and it makes the fan's
+  whole way longer than FAN_WAY_TICKS: see D.
+
+D. THE SIX FILES THAT READ FAN_WAY_TICKS (12, cards.ts l.912)
+ None of C1, C2 or C3 inside the same ticks changes the number.
+ If it were changed, or the fan's whole way made longer:
+ - cards.ts l.1016: the moving steps are three in four of it (9);
+   by 16 they would be 12 and card.39's step 36.531 mm (438.372
+   over 12, a sum of this line, not run): more room under 60.
+ - table.fansteps l.186: asks 6 or more. Stands.
+ - scene.sal.actions-props l.577, l.589, 590: reads the number
+   itself, so a changed number is followed; but at that tick EVERY
+   card must be over 120 mm above the felt: a stagger past it, RED.
+ - scene.sal.smoke-track l.368: its ceiling is the number times
+   4 / 3 (16 steps of the world): followed if the number changes; a
+   stagger past it: RED by its comment (STATED; A 4).
+ - scene.sal.transitions l.1018: the number over k, rounded up:
+   followed; a stagger past it: UNKNOWN (A 4).
+ - table.carryfan l.105, table.heldcards l.184: the share by the
+   number, as fanWayShare (cards.ts l.914): followed.
+ What a longer way does to what the men play (salFanUp looks back
+ three times the number, l.1307; Vince's and Donnie's fanFlipTicks
+ in the men's holds.ts): UNKNOWN.
+
+E. AS IT STANDS, IN FOUR LINES
+ - The place (C1): room for a bow by sum, its direction UNKNOWN.
+ - The swing at the row's end (C2): forecast RED on the 250 mm bar.
+ - The drawn share (C3): room for 25.4 mm of lead, no more.
+ - Neither fault has a row of record; no row is written here.
+ By file alone none of the three is forecast to end a fault. A
+ measure would need a typed scratch and the probe of B6877: a start,
+ not granted, not asked here.
+
+F. STATE
+ Home 7a5b884d, changes 0, zz 0, nothing running. No file, test,
+ bar or pin of record changed. Nothing sent to anyone but the lead.
+ references/approved: status 0 lines, 15 OK.
