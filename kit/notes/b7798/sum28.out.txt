@@ -1,0 +1,44 @@
+== film: 20 entries in the record; 20 plain one-mesh nodes in the model
+card           box  box 63.5 by 0.3 by 89; drawn 63.50 by 1.20 by 89.00; over the box by +0.00, +0.90, +0.00; top +0.45, foot -0.45 against the box's; the model's own numbers differ by 0.000 mm at the most
+stack          box  box 134 by 6 by 63; drawn 134.97 by 6.35 by 63.28; over the box by +0.97, +0.35, +0.28; top +0.35, foot +0.00 against the box's; the model's own numbers differ by 0.004 mm at the most
+roll           disc box 66 by 54 by 54; drawn 66.00 by 54.00 by 54.00; over the box by +0.00, +0.00, +0.00; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+glass          disc box 78 by 85 by 78; drawn 78.00 by 85.00 by 78.00; over the box by +0.00, +0.00, +0.00; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+liquid         no kind of that name in kinds.ts (table.thing.liquid)
+whiskey_bottle disc box 92 by 280 by 92; drawn 90.16 by 280.00 by 90.16; over the box by -1.84, +0.00, -1.84; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+beer_bottle    disc box 60 by 230 by 60; drawn 60.00 by 230.00 by 60.00; over the box by +0.00, +0.00, +0.00; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+beer_case      box  box 267 by 240 by 200; drawn 240.00 by 258.00 by 166.00; over the box by -27.00, +18.00, -34.00; top +18.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+ashtray        disc box 138 by 30 by 138; drawn 138.00 by 30.00 by 138.00; over the box by +0.00, +0.00, +0.00; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+lighter        box  box 68.4 by 69.4 by 13; drawn 67.70 by 70.36 by 13.00; over the box by -0.70, +0.96, +0.00; top +0.96, foot +0.00 against the box's; the model's own numbers differ by 0.003 mm at the most
+die            box  box 16 by 16 by 16; drawn 16.00 by 16.00 by 16.00; over the box by +0.00, +0.00, +0.00; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+keys           disc box 90 by 8 by 90; drawn 80.68 by 5.40 by 59.92; over the box by -9.32, -2.60, -30.08; top -2.60, foot +0.00 against the box's; the model's own numbers differ by 0.005 mm at the most
+peanut_bowl    disc box 128 by 50 by 128; drawn 128.00 by 59.84 by 128.00; over the box by +0.00, +9.84, +0.00; top +9.84, foot +0.00 against the box's; the model's own numbers differ by 0.004 mm at the most
+peanut         disc box 16 by 12 by 16; drawn 16.00 by 11.60 by 11.60; over the box by +0.00, -0.40, -4.40; top -0.20, foot +0.20 against the box's; the model's own numbers differ by 0.000 mm at the most
+cigar          box  box 18 by 18 by 130; drawn 18.00 by 18.00 by 130.00; over the box by +0.00, +0.00, +0.00; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+cigar_box      box  box 218 by 50 by 142; drawn 218.00 by 195.45 by 186.63; over the box by +0.00, +145.45, +44.63; top +145.45, foot +0.00 against the box's; the model's own numbers differ by 0.003 mm at the most
+cigar_cutter   box  box 60 by 6 by 30; drawn 68.80 by 6.00 by 31.00; over the box by +8.80, +0.00, +1.00; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+matchbook      box  box 40 by 5 by 50; drawn 40.00 by 8.06 by 50.00; over the box by +0.00, +3.06, +0.00; top +3.06, foot +0.00 against the box's; the model's own numbers differ by 0.004 mm at the most
+bottle_opener  box  box 90 by 4 by 30; drawn 93.20 by 8.60 by 29.60; over the box by +3.20, +4.60, -0.40; top +4.40, foot -0.20 against the box's; the model's own numbers differ by 0.000 mm at the most
+cap            disc box 26 by 6 by 26; drawn 26.61 by 6.00 by 26.68; over the box by +0.61, +0.00, +0.68; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.003 mm at the most
+   nodes read by both roads 19; the worst difference 0.005 mm
+== rough: 20 entries in the record; 20 plain one-mesh nodes in the model
+card           box  box 63.5 by 0.3 by 89; drawn 63.50 by 1.20 by 89.00; over the box by +0.00, +0.90, +0.00; top +0.45, foot -0.45 against the box's; the model's own numbers differ by 0.000 mm at the most
+stack          box  box 134 by 6 by 63; drawn 134.57 by 6.35 by 63.50; over the box by +0.57, +0.35, +0.50; top +0.35, foot +0.00 against the box's; the model's own numbers differ by 0.005 mm at the most
+roll           disc box 66 by 54 by 54; drawn 66.00 by 54.00 by 52.64; over the box by +0.00, +0.00, -1.36; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.003 mm at the most
+glass          disc box 78 by 85 by 78; drawn 78.00 by 85.00 by 76.82; over the box by +0.00, +0.00, -1.18; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.002 mm at the most
+liquid         no kind of that name in kinds.ts (table.thing.liquid)
+whiskey_bottle disc box 92 by 280 by 92; drawn 90.16 by 280.00 by 90.16; over the box by -1.84, +0.00, -1.84; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+beer_bottle    disc box 60 by 230 by 60; drawn 60.00 by 230.00 by 58.50; over the box by +0.00, +0.00, -1.50; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.002 mm at the most
+beer_case      box  box 267 by 240 by 200; drawn 240.00 by 258.00 by 166.00; over the box by -27.00, +18.00, -34.00; top +18.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+ashtray        disc box 138 by 30 by 138; drawn 138.00 by 30.00 by 138.00; over the box by +0.00, +0.00, +0.00; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+lighter        box  box 68.4 by 69.4 by 13; drawn 67.96 by 70.36 by 13.00; over the box by -0.44, +0.96, +0.00; top +0.96, foot +0.00 against the box's; the model's own numbers differ by 0.003 mm at the most
+die            box  box 16 by 16 by 16; drawn 16.00 by 16.00 by 16.00; over the box by +0.00, +0.00, +0.00; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+keys           disc box 90 by 8 by 90; drawn 80.68 by 5.16 by 59.92; over the box by -9.32, -2.84, -30.08; top -2.60, foot +0.24 against the box's; the model's own numbers differ by 0.005 mm at the most
+peanut_bowl    disc box 128 by 50 by 128; drawn 128.00 by 59.84 by 126.06; over the box by +0.00, +9.84, -1.94; top +9.84, foot +0.00 against the box's; the model's own numbers differ by 0.004 mm at the most
+peanut         disc box 16 by 12 by 16; drawn 16.00 by 11.60 by 11.04; over the box by +0.00, -0.40, -4.96; top -0.20, foot +0.20 against the box's; the model's own numbers differ by 0.004 mm at the most
+cigar          box  box 18 by 18 by 130; drawn 18.00 by 17.12 by 130.00; over the box by +0.00, -0.88, +0.00; top -0.44, foot +0.44 against the box's; the model's own numbers differ by 0.000 mm at the most
+cigar_box      box  box 218 by 50 by 142; drawn 218.00 by 195.45 by 186.63; over the box by +0.00, +145.45, +44.63; top +145.45, foot +0.00 against the box's; the model's own numbers differ by 0.003 mm at the most
+cigar_cutter   box  box 60 by 6 by 30; drawn 68.80 by 6.00 by 31.00; over the box by +8.80, +0.00, +1.00; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.000 mm at the most
+matchbook      box  box 40 by 5 by 50; drawn 40.00 by 8.06 by 50.00; over the box by +0.00, +3.06, +0.00; top +3.06, foot +0.00 against the box's; the model's own numbers differ by 0.004 mm at the most
+bottle_opener  box  box 90 by 4 by 30; drawn 93.20 by 8.60 by 29.60; over the box by +3.20, +4.60, -0.40; top +4.40, foot -0.20 against the box's; the model's own numbers differ by 0.000 mm at the most
+cap            disc box 26 by 6 by 26; drawn 26.61 by 6.00 by 26.68; over the box by +0.61, +0.00, +0.68; top +0.00, foot +0.00 against the box's; the model's own numbers differ by 0.003 mm at the most
+   nodes read by both roads 19; the worst difference 0.005 mm

@@ -8969,3 +8969,28 @@ FORECAST, pushed before the reads:
 - of the kinds drawn from table_props, 3 or more have drawn bounds over the kind's box by more than 1 mm on some axis (film); the card is within 0.5 mm on all three; the roll within 2 mm; no kind is drawn under its box by more than 2 mm on any axis.
 - the two roads agree to 0.01 mm for every node read by both.
 Nothing named, offered or laid. No bar MET.
+
+## 45.316 (10:56:25 AM MT, Dec 14) EVERY DRAWN KIND OF table_props AGAINST ITS BOX, by file: kit/notes/b7798/sum28.py, sum28.out.txt (a read that writes nothing; tree status 0 after). No start, no line typed. NOT MET: one line Added (45.316), 133 lines, nothing taken off
+READ: src/game/numbers.ts l.67: menInOrder is the config's order without "You": Donnie, Vince, Sal. draw.ts l.442 to l.462: 20 names; kinds.ts l.37 to l.62: the boxes; the record holds 20 entries, the model 20 plain one-mesh nodes; 19 kinds read by both ("liquid" is no kind of kinds.ts).
+FILM, drawn size less the box's, mm (long, high, across); top and foot against the box's:
+| kind | over the box by | top | foot |
+|---|---|---|---|
+| cigar_box | 0.00, +145.45, +44.63 | +145.45 | 0.00 |
+| beer_case | -27.00, +18.00, -34.00 | +18.00 | 0.00 |
+| peanut_bowl | 0.00, +9.84, 0.00 | +9.84 | 0.00 |
+| cigar_cutter | +8.80, 0.00, +1.00 | 0.00 | 0.00 |
+| bottle_opener | +3.20, +4.60, -0.40 | +4.40 | -0.20 |
+| matchbook | 0.00, +3.06, 0.00 | +3.06 | 0.00 |
+| stack | +0.97, +0.35, +0.28 | +0.35 | 0.00 |
+| lighter | -0.70, +0.96, 0.00 | +0.96 | 0.00 |
+| card | 0.00, +0.90, 0.00 | +0.45 | -0.45 |
+| cap | +0.61, 0.00, +0.68 | 0.00 | 0.00 |
+| keys | -9.32, -2.60, -30.08 | -2.60 | 0.00 |
+| peanut | 0.00, -0.40, -4.40 | -0.20 | +0.20 |
+| whiskey_bottle | -1.84, 0.00, -1.84 | 0.00 | 0.00 |
+roll, glass, beer_bottle, ashtray, die, cigar: 0.00 in all three (film).
+ROUGH differs from film in: stack (+0.57, +0.35, +0.50), roll (across -1.36), glass (across -1.18), beer_bottle (across -1.50), lighter (long -0.44), keys (high -2.84, foot +0.24), peanut_bowl (across -1.94), peanut (across -4.96), cigar (high -0.88).
+THE TWO ROADS: the record (pipeline/blender/table/table_props.*.stats.json, boundsYUp) and the model's own numbers (the .glb's JSON part): 19 nodes each, the worst difference 0.005 mm.
+BY BOUNDS ALONE. NOT READ: whether draw.ts fits, lifts or scales a kind at the draw (the card: draw.ts has a way of its own for cards); the meshes' outlines; what each difference shows from the seat (no picture made).
+FORECASTS of 45.315: "menInOrder is Donnie, Vince, Sal": STOOD. "3 or more over the box by more than 1 mm (film)": STOOD (6). "The card within 0.5 mm on all three": FELL (+0.90 high). "The roll within 2 mm": STOOD. "No kind under its box by more than 2 mm": FELL (keys, beer_case, peanut). "The two roads agree to 0.01 mm": STOOD (0.005).
+Nothing named, offered or laid. No bar MET.
