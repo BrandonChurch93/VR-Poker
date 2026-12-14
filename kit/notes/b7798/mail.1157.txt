@@ -1,0 +1,30 @@
+DISK: / 1,813 MB free.
+ASKED: B7821 4 (iii): the next entries of NOT MET a paper can move, in my own order.
+FOUND: six a paper can move; five things a paper cannot (each needs a start, none granted).
+PAPER: 0b1cdef49433324e27c0b29a63dad3ce4377860b (45.369; its forecast in 45.368, 2eae8054), agent/blender-table-trial-payhold0743; kit/notes/b7798/a369.md.
+GUARD: no difference found.
+
+A PAPER CAN MOVE (no start; my table's files, my kept dump, the print's rows), in my order:
+1. The name drawnOnMove gives a landed stack's part (the least row of 4 (ii) leans on it): by file, onmove.ts l.100 to l.160.
+2. The one count between the sum's rests (30 + 3k) and the print's (+31 + 3k): by file, money.ts l.340 to l.351, cards.ts l.100 to l.120, l.171, beside b.rows.txt.
+3. NOT MET l.153, l.149: sum35 again with the winner's piles as the print found them (four and three lying, ten pieces), beside the print's 21 of 45, +4 and +17 to +22: a check of the sum's form by another road. By sum, weak.
+4. NOT MET l.152, the table's half alone: by file, handsteps.ts l.440 to l.460 (when stepsOnMove answers alone, when null); by my dump of 24 nights, how many pots at each seat begin 1 to 3 counts late and how many on the first tick. Why a giver gives no steps is the men's; not opened.
+5. NOT MET l.153's last line (at rest 4 pairs in Donnie's two piles at one height, outlines cut 1,625 to 2,035 mm2 by my outline): by the print's rows at rest and the drawn stack's own bounds (45.305, 45.316), whether the DRAWN stacks cut and by how much. It measures; the gap stays NOT RULED.
+6. NOT MET l.146 (the player's five; picks TAKEN): whether the game's rules can give a push of five (B7821 2: NOT READ): by file, src/game alone, read and not typed, named line by line first.
+
+A PAPER CANNOT MOVE (STATED by me; each needs a start): whether a draw on a pot's counts changes a giver's answer; a pot alone onto two piles equally high; what lay under the end of the player's first push (it rests at 761.0 mm); whether the least row of 4 (ii) is red; the older entries of the men's reach, pads and Sal's folds.
+
+FORECAST (2eae8054) beside it: "five or more by a paper alone": six, STOOD. "At least two by the print's rows": two (3 and 5), STOOD.
+
+B7821 3 and 4 (i), (ii), (iii) are each mailed (11:51, 11:53, 11:55 AM and this). NEXT, not waiting: entry 1, then 2, a paper each, reads named first; no start.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:57 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 0b1cdef49, 11:56:46 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. ONE start made (the print, 11:47 AM), none since; no test of record changed, no build, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 2e996ef6, kit/notes/NOTMET.table.md, 153 lines; nothing taken off; none added by this paper.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 11:57:15 AM MT, Dec 14.

@@ -9448,3 +9448,8 @@ A PAPER CAN MOVE (no start; my own table's files, my kept dump, the print's rows
 A PAPER CANNOT MOVE (each needs a start, none granted): whether a draw on a pot's counts changes a giver's answer (45.363's limit); a pot alone onto two piles equally high; what lay under the end of the player's first push (it rests at 761.0 mm); whether the least row of 4 (ii) is red; l.17 to l.93's entries of the men's reach, pads and Sal's folds (the men's, or a start).
 FORECAST (45.368) beside it: "five or more by a paper alone": six, STOOD. "At least two by the print's rows": two (3 and 5), STOOD.
 Nothing is taken off NOT MET; none added by this paper. No bar MET. Nothing named, offered or laid.
+
+## 45.370 (11:57:42 AM MT, Dec 14) mail sent 11:57:15 AM (mail.1157.txt); entries 1 and 2 of 45.369: FORECAST before the reads (named in 45.369)
+FORECAST 1 (onmove.ts l.100 to l.160): the parts drawnOnMove names are three or four, among them "stands", "rides" and one for going on; a stack drawn at its landing place while the world still moves it has a part of its own ("landed" or the like); once the world's way is done too the answer is null (l.158).
+FORECAST 2 (money.ts l.340 to l.351, cards.ts l.100 to l.120, l.171, b.rows.txt): the stamp's first tick is the count the pot is sent on and the way's own t0 is that count or the one after; the print's +31 is the first count on which the piece carries no way (the count AFTER its way's end), the sum's 30 is the way's end: the same way, counted at two ends; no line differs.
+Nothing named, offered or laid. No bar MET.
