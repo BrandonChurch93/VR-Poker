@@ -13,3 +13,32 @@ READ, NAMED BEFORE IT IS MADE:
     with entry 26). Then the new tool is written by
     that rule, named and pushed with its forecast
     before its one run.
+
+THE READ r1 MADE 3:22:42 PM MT (45 lines); written
+ 3:23:19 PM MT.
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841as.py
+ (pushed with this line as b7841as.py.txt; parsed,
+ "parse ok"; a parse is not a start). ONE run: python3
+ /tmp/b7841as.py > /home/user/prints/b7841as.raw.txt,
+ then the raw's lines whole, at most 50, each cut at
+ 200. Nothing beside it.
+ THE RULE: tool aa's pair-ticks by the drawn place
+ (two pieces of a pot under 63 mm apart flat and
+ under 5.995 mm apart in height), and of them those
+ that hold a piece AHEAD on that tick: its drawn has
+ left its first place by more than 1 mm and its thing
+ has not. By pot, and for the six pots of entry 39
+ and the other six.
+ FORECAST
+ s1 the pair-ticks of all 12 pots come again as entry
+    26's kinds sum: 25,832 | 3,850 | 4,239 (python3
+    -c "print(16203+1464+7535+119+511, 39+762+1825+
+    222+1002, 39+718+2256+224+1002)").
+ s2 on the top, in the six pots, more than 8 pair-
+    ticks in 10 hold a piece AHEAD.
+ s3 on OLD and on N no pair-tick of any pot holds a
+    piece AHEAD (0 and 0).
+ s4 on the top, in the other six pots, no pair-tick
+    holds a piece AHEAD (0).
+ s5 on the top the pair-ticks of all 12 pots with NO
+    piece AHEAD are fewer than 7,700.
