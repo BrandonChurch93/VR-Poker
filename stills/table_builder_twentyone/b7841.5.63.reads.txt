@@ -1,0 +1,28 @@
+MY OWN DEFAULT, ENTRY 63 (set down here; a sum on a
+print in hand, forecast first, said in my next
+mail): ON THE TOP'S SEED 2 PRINT, what field 7 (the
+path or rest field of my probe) holds, so that a
+later sum can say whether a piece under way carries
+a path at the ticks of entry 60's pairs. The table's
+second builder. Written 3:59:03 PM MT, Monday
+December 14. No start; no removal; nothing typed in
+any file of record. Cast by my probe and not by the
+first table.
+CORRECTION to entry 62's paper, item 3 (one line):
+ the list of passes left out lines 647, 662 and 663
+ to 667 of things.ts, which pass a thing by only
+ when the height asked at is the thing's own; pileAt
+ asks at 1e9, so they do not bear on item 5.
+LOOKS AT MY OWN PRINT, NAMED BEFORE THEY ARE MADE
+ P = /home/user/prints/
+     b7715.potcast.07307998.s2.ticks.txt
+ l1 wc -l < P ; head -2 P | cut -c1-240
+ l2 awk -F'\t' 'NR>1{c[$7]++}END{n=0;for(k in c)n++;
+    print "distinct "n;for(k in c)print c[k]"\t"k}' P
+    | sort -t$'\t' -k1,1nr | head -14 | cut -c1-70
+ l3 the same with $6 (the step field), head -14.
+ FORECAST
+ i1 field 7 holds fewer than 10 distinct values.
+ i2 one of them stands for rest and is on more than
+    half of the rows.
+ i3 field 6 holds more than 10 distinct values.
