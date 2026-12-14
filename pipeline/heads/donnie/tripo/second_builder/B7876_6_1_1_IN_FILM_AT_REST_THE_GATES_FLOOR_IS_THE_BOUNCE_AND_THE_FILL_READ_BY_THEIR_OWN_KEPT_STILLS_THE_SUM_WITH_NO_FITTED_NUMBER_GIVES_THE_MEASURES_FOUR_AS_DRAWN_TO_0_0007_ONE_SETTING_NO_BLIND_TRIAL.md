@@ -26,6 +26,10 @@ nothing painted, no setting chosen.
    px differ: here px burnt in ANY of eight stills are out (cheek
    352 of 356; there 355). That three px move parts one and two
    by 0.002 is my guess of the cause, NOT read.
+5. [Mended in place after the push at 525c462e3: eight table
+   rows stood over 76 columns; I had left table rows out of my
+   own width check. The lights' table is now two, cheek and jaw;
+   one row's label is shortened. No number changed.]
 
 ## Read by file besides (no number)
 
@@ -40,15 +44,25 @@ the fill or the bounce.
 Median of the box; then its thirds (darkest, middle, lightest by
 the light with the felt at 0).
 
-| | cheek (352 px) | jaw (344 px) |
-|---|---|---|
-| the bounce (A less N) | 0.1005; 0.0949, 0.1008, 0.1165 | 0.1160; 0.1102, 0.1136, 0.1307 |
-| the bounce again (B2 less A) | 0.1008; 0.0950, 0.1008, 0.1163 | 0.1203; 0.1115, 0.1195, 0.1341 |
-| the fill (A less H) | 0.0183; 0.0172, 0.0182, 0.0210 | 0.0212; 0.0205, 0.0208, 0.0232 |
-| THE FLOOR READ (both) | 0.1185; 0.1121, 0.1187, 0.1376 | 0.1372; 0.1306, 0.1345, 0.1537 |
-| the light, felt at 0 | 0.1187; 0.1127, 0.1190, 0.2453 | 0.2801; 0.2387, 0.2801, 0.3363 |
-| what is left | 0.0011; 0.0000, 0.0007, 0.1065 | 0.1437; 0.1082, 0.1437, 0.1876 |
-| the top and the man's fill | 0.0000; 0.0000, 0.0000, 0.0776 | 0.0846; 0.0738, 0.0855, 0.0978 |
+| cheek (352 px) | median | darkest | middle | lightest |
+|---|---|---|---|---|
+| the bounce (A less N) | 0.1005 | 0.0949 | 0.1008 | 0.1165 |
+| the bounce again (B2 less A) | 0.1008 | 0.0950 | 0.1008 | 0.1163 |
+| the fill (A less H) | 0.0183 | 0.0172 | 0.0182 | 0.0210 |
+| THE FLOOR READ (both) | 0.1185 | 0.1121 | 0.1187 | 0.1376 |
+| the light, felt at 0 | 0.1187 | 0.1127 | 0.1190 | 0.2453 |
+| what is left | 0.0011 | 0.0000 | 0.0007 | 0.1065 |
+| the top and the man's fill | 0.0000 | 0.0000 | 0.0000 | 0.0776 |
+
+| jaw (344 px) | median | darkest | middle | lightest |
+|---|---|---|---|---|
+| the bounce (A less N) | 0.1160 | 0.1102 | 0.1136 | 0.1307 |
+| the bounce again (B2 less A) | 0.1203 | 0.1115 | 0.1195 | 0.1341 |
+| the fill (A less H) | 0.0212 | 0.0205 | 0.0208 | 0.0232 |
+| THE FLOOR READ (both) | 0.1372 | 0.1306 | 0.1345 | 0.1537 |
+| the light, felt at 0 | 0.2801 | 0.2387 | 0.2801 | 0.3363 |
+| what is left | 0.1437 | 0.1082 | 0.1437 | 0.1876 |
+| the top and the man's fill | 0.0846 | 0.0738 | 0.0855 | 0.0978 |
 
 Box means: the bounce by N over the bounce by B2: cheek 1.0002,
 jaw 0.9742, under 0.9860. The fill over the bounce: 0.1812,
@@ -61,7 +75,7 @@ felt at 0 (taken as no direct light there).
 | | cheek | jaw |
 |---|---|---|
 | as DRAWN | 0.9921 | 1.0123 |
-| knee and gate, floor = the bounce and the fill, READ | 0.9923 | 1.0123 |
+| knee and gate, floor READ (bounce and fill) | 0.9923 | 1.0123 |
 | floor = the bounce alone | 0.9880 | 1.0158 |
 | floor 0.13 (a fit, check) | 0.9918 | 1.0133 |
 | floor 0.14 (a fit, check) | 0.9931 | 1.0121 |
