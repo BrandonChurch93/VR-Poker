@@ -9347,3 +9347,9 @@ FORECASTS of 45.355: "under 1 in 10 of the pot moves is written alone": FELL (10
 NOT FORECAST: all 101 are at one seat, Sal's, and they are half of his.
 NEXT, NAMED before they are made, zero starts, no fetch (GIT_NO_LAZY_FETCH=1 so that a missing object is said and not fetched): (1) rg -n '"dealer"' config/showcase.json; (2) git diff --stat 0743e0b4 8f1ae744 -- src/scenes/table/handsteps.ts src/scenes/table/onmove.ts src/scenes/table/money.ts, and if handsteps.ts differs, whether its lines l.416 to l.437 do. FORECAST: the dealer is Sal; handsteps.ts differs between the two but stampMen's branch for a named move does not.
 Nothing named, offered or laid. No bar MET.
+
+## 45.357 (11:38:01 AM MT, Dec 14) 45.356's two reads made; the forecasts; one more read NAMED
+READ: (1) config/showcase.json l.557: "dealer": "Sal". FORECAST "the dealer is Sal": STOOD. (2) GIT_NO_LAZY_FETCH=1 git diff --stat 0743e0b4 8f1ae744 over the three files: handsteps.ts and onmove.ts do NOT differ; money.ts differs (44 insertions, 8 deletions). FORECAST "handsteps.ts differs but stampMen's branch does not": its first half FELL (the file is the same), its second STOOD.
+SO: 45.356's rule is by file the same on 0743e0b4 as on 8f1ae744: "TAKEN" there is now BY FILE. The 101 pots written alone are at the DEALER's seat. A pot the player wins is stamped to the dealer (index.ts l.52, l.171), and the dealer's own for it are "pull in the pot" and "gather the cards" (handsteps.ts l.391). Whether the 101 are the player's pots or Sal's own: the dump does not say who won; NOT READ.
+NEXT, NAMED before it is made: git diff -U0 0743e0b4 8f1ae744 -- src/scenes/table/money.ts, the hunks' heads and whether any lies in potTo (l.313 to l.351 on 8f1ae744). FORECAST: none changes potTo's sends (the 3 counts, the stamp); the change is in the lay (makeMoney) or the push.
+Nothing named, offered or laid. No bar MET.
