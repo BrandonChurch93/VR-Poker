@@ -98,3 +98,41 @@ THREE SUMS MORE, NAMED WHOLE BEFORE THEY ARE MADE
     19th.
  y3 their rows are 34 and 37.
  y4 the first gap is over 300 mm for both.
+
+L1 TO L3 MADE 4:30:37 PM MT; written 4:31:07 PM MT.
+ FELL, written before anything further: y1 (rows
+ at rest with the world and the drawn apart: OLD
+ 938 of 4,120, N 1,000 of 4,183, top 991 of 4,191;
+ L3 gives 52 pieces on OLD and 54 on N, a piece
+ counted once a pot), y2 (L2's first 12 lines are
+ 12 pieces of the 1st pot alone: Donnie's 10, 12,
+ 13, 14, Sal's 10, 12, 13, 14, Vince's 12, 14,
+ You's 12, 14).
+ NOT TOLD by the print: y3 and y4 (the head -12 I
+ named cut L2 off inside the 1st pot; the two
+ pieces are not among the 12).
+ In the 12 printed: rows 1 to 32 a piece; first
+ gap 2.36 to 393.28 mm.
+TWO SUMS MORE, NAMED WHOLE BEFORE THEY ARE MADE
+ L4 for f in (the three); do awk -F'\t' '/^PUSH/{
+    p++; m[p]=($0~/\[hand\]/)?"h":"a"; next}
+    $7=="rest"&&$4!=$5{k=p" "$2; if(!(k in c)){q[p]
+    ++; t++}; c[k]++; r[p]++} END{printf "%s pieces
+    %d;",substr(FILENAME,1,5),t; for(i=1;i<=p;i++)
+    if(r[i])printf " %d%s:%d/%d",i,m[i],r[i],q[i];
+    print ""}' $f | cut -c1-260; done
+    (by pot: its place in the print, h or a, rows /
+    pieces)
+ L5 for f in (the three); do awk -F'\t' (L2's
+    program, whole as pushed in 0a19fe98) $f | grep
+    -E '^(4 stack\.Sal\.10|19 stack\.Sal\.47) ' |
+    cut -c1-110; echo "-- $(echo $f | cut -c1-5)";
+    done
+ FORECAST
+ z1 every pot with such rows is marked h, on each
+    of the three.
+ z2 the three have such rows in the same pots.
+ z3 the top has 52 to 56 pieces.
+ z4 L5: on the top stack.Sal.10 in the 4th pot has
+    34 rows and stack.Sal.47 in the 19th has 37;
+    on OLD and N neither has one.
