@@ -123,7 +123,12 @@ In levels, dark px out; each row LESS as drawn.
 
 - No trial: one setting, one pose, the shape chosen with the
   drawn in hand. A setting the sum has not seen is not drawn.
+  [WRONG, typed without an ls: b7308's C and three grade
+  settings (K, X, X) are kept, drawn at rest in film:
+  B7876_6_2_1. A trial needs no start.]
 - Laughing: NOT READ (no laugh still with a light at 0 is kept).
+  [Typed WITHOUT an ls: a miss. HELD after, by the census of
+  B7876_6_2_1: 14 laugh stills, none with a light at 0.]
 - Rough: N and H are film stills; in rough the floor is still a
   fit (0.13, 0.15). B7876 5's start would read the bounce there,
   not the fill.

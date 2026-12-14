@@ -1,0 +1,2791 @@
+pngs in folders one deep under /dev/shm/s1: 122
+## /dev/shm/s1/b7203
+  png   3282582  stills_at_a_line.film.night.later.s3.E3.04.t100.png
+  png   3276324  stills_at_a_line.film.night.later.s3.E3.04.t71.png
+  png   1618031  view.film.t100.png
+  png   1612591  view.film.t71.png
+  json stills_at_a_line.record.json
+     what = B7203 (5): stills of ONE tier at the seat's own view at ticks of a named line, the page as it stands
+     tier = film
+     ticksAfter/0 = 71
+     ticksAfter/1 = 100
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 83
+     stills/0/night/tick = 83
+     stills/0/file/sha256 = efd0c78c
+     stills/0/file/tickAfter = 83
+     stills/1/tick = 112
+     stills/1/night/tick = 112
+     stills/1/file/sha256 = 0a09f52b
+     stills/1/file/tickAfter = 112
+  json walk.s2_s5.record.json
+     what = B7203 (5): a walk of whole nights for Donnie's lines, rough page as it stands, no still
+     tier = rough
+     stepTicks = 20
+     mostTicks = 400000
+     nights/0/headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     nights/0/headAnswers/0/status = 200
+     nights/0/headAnswers/0/bytes = 3489212
+     nights/0/headAnswers/0/sha256 = 6d6ee6fb
+     nights/0/lines/0/seenAtTick = 20
+     nights/0/lines/1/seenAtTick = 380
+     nights/0/lines/2/seenAtTick = 1240
+     nights/0/lines/3/seenAtTick = 1560
+     nights/0/lines/4/seenAtTick = 1880
+     nights/0/lines/5/seenAtTick = 2540
+     nights/0/ended/tick = 71500
+     nights/1/headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     nights/1/headAnswers/0/status = 200
+     nights/1/headAnswers/0/bytes = 3489212
+     nights/1/headAnswers/0/sha256 = 6d6ee6fb
+     nights/1/lines/0/seenAtTick = 20
+     nights/1/lines/1/seenAtTick = 380
+     nights/1/lines/2/seenAtTick = 1240
+     nights/1/lines/3/seenAtTick = 1560
+     nights/1/lines/4/seenAtTick = 1880
+     nights/1/lines/5/seenAtTick = 2540
+     nights/1/ended/tick = 97600
+  json walk.s3_s1987.record.json
+     what = B7203 (5): a walk of whole nights for Donnie's lines, rough page as it stands, no still
+     tier = rough
+     stepTicks = 20
+     mostTicks = 400000
+     nights/0/headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     nights/0/headAnswers/0/status = 200
+     nights/0/headAnswers/0/bytes = 3489212
+     nights/0/headAnswers/0/sha256 = 6d6ee6fb
+     nights/0/lines/0/seenAtTick = 20
+     nights/0/lines/1/seenAtTick = 640
+     nights/0/lines/2/seenAtTick = 1140
+     nights/0/lines/3/seenAtTick = 1360
+     nights/0/lines/4/seenAtTick = 2240
+     nights/0/lines/5/seenAtTick = 2840
+     nights/0/ended/tick = 98100
+     nights/1/headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     nights/1/headAnswers/0/status = 200
+     nights/1/headAnswers/0/bytes = 3489212
+     nights/1/headAnswers/0/sha256 = 6d6ee6fb
+     nights/1/lines/0/seenAtTick = 20
+     nights/1/lines/1/seenAtTick = 1300
+     nights/1/lines/2/seenAtTick = 2280
+     nights/1/lines/3/seenAtTick = 2580
+     nights/1/lines/4/seenAtTick = 3440
+     nights/1/lines/5/seenAtTick = 4380
+     nights/1/ended/tick = 118360
+     nights/2/headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     nights/2/headAnswers/0/status = 200
+     nights/2/headAnswers/0/bytes = 3489212
+     nights/2/headAnswers/0/sha256 = 6d6ee6fb
+     nights/2/lines/0/seenAtTick = 20
+     nights/2/lines/1/seenAtTick = 380
+     nights/2/lines/2/seenAtTick = 1240
+     nights/2/lines/3/seenAtTick = 1560
+     nights/2/lines/4/seenAtTick = 1880
+     nights/2/lines/5/seenAtTick = 2540
+     nights/2/ended/tick = 101820
+     nights/3/headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     nights/3/headAnswers/0/status = 200
+     nights/3/headAnswers/0/bytes = 3489212
+## /dev/shm/s1/b7219
+  png     17293  b7219_mouth_ends_x8.film.E3.04.t100.png
+  png     17584  b7219_mouth_ends_x8.film.E3.04.t71.png
+  png     41489  set_box.t100.x4.png
+  png     41605  set_box.t71.x4.png
+  json film_db9ba1f1_far_frame.json
+     toolSha256 = 6b52662d83fe08b8eb5e41a24b5b8a9de4abc226b9d021b0b5cf55a7fd8738d0
+     file/sha256 = db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c
+     given/sha256 = 567b45206420e4838fa436e7eba03221c7944410cd69674c70240e36708acfaa
+     rowsOf/sha256 = 1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17
+     headDraw/points = 12499
+     headDraw/triangles = 22333
+     headDraw/skinTrianglesAllPointsUnder = 8527
+     headDraw/skinTriangles = 14844
+     headDraw/material/name = donnie_clay_face
+     ticks/rest/named/0/row = 9867
+     ticks/rest/named/0/rowInThisFile = 9867
+     ticks/rest/named/0/dotWithTheWayToTheEye = 0.499
+     ticks/rest/named/0/turnedFromRestDeg = 0.0
+     ticks/rest/named/1/row = 10160
+     ticks/rest/named/1/rowInThisFile = 10160
+     ticks/rest/named/1/dotWithTheWayToTheEye = 0.6
+     ticks/rest/named/1/turnedFromRestDeg = 0.0
+     ticks/rest/named/2/row = 10161
+     ticks/rest/named/2/rowInThisFile = 10161
+     ticks/rest/named/2/dotWithTheWayToTheEye = 0.617
+     ticks/rest/named/2/turnedFromRestDeg = 0.0
+     ticks/rest/named/3/row = 10167
+     ticks/rest/named/3/rowInThisFile = 10167
+     ticks/rest/named/3/dotWithTheWayToTheEye = 0.85
+     ticks/rest/named/3/turnedFromRestDeg = 0.0
+     ticks/rest/named/4/row = 10222
+     ticks/rest/named/4/rowInThisFile = 10222
+     ticks/rest/named/4/dotWithTheWayToTheEye = 0.566
+     ticks/rest/named/4/turnedFromRestDeg = 0.0
+     ticks/rest/named/5/row = 10298
+     ticks/rest/named/5/rowInThisFile = 10298
+     ticks/rest/named/5/dotWithTheWayToTheEye = 0.433
+     ticks/rest/named/5/turnedFromRestDeg = 0.0
+     ticks/rest/places/0/ofTick = 71
+     ticks/rest/places/1/ofTick = 71
+     ticks/rest/places/2/ofTick = 100
+     ticks/rest/places/3/ofTick = 100
+     ticks/rest/places/4/ofTick = 71
+     ticks/rest/aroundTheMouth/skinTrianglesInTheBox = 1319
+     ticks/rest/aroundTheMouth/frameLeftOfPx640/skinTrianglesBackToTheEye = 85
+  json given_seat_view_by_file.json
+     ticks/71/eyeBlinkLeft = 0.092
+     ticks/71/eyeLookDownLeft = 0.0595
+     ticks/71/eyeLookInLeft = 0.0164
+     ticks/71/eyeSquintLeft = 0.1176
+     ticks/71/eyeBlinkRight = 0.092
+     ticks/71/eyeLookDownRight = 0.0595
+     ticks/71/eyeLookInRight = 0.1242
+     ticks/71/eyeSquintRight = 0.1176
+     ticks/71/jawOpen = 0.1094
+     ticks/71/mouthSmileLeft = 0.4667
+     ticks/71/mouthSmileRight = 0.4667
+     ticks/71/browInnerUp = 0.2941
+     ticks/71/browOuterUpLeft = 0.3529
+     ticks/71/browOuterUpRight = 0.3529
+     ticks/71/cheekSquintLeft = 0.4078
+     ticks/71/cheekSquintRight = 0.4078
+     ticks/71/viseme_E = 0.3176
+     ticks/71/viseme_I = 0.3608
+     ticks/100/eyeBlinkLeft = 0.092
+     ticks/100/eyeLookDownLeft = 0.0595
+     ticks/100/eyeLookInLeft = 0.0164
+     ticks/100/eyeSquintLeft = 0.1176
+     ticks/100/eyeBlinkRight = 0.092
+     ticks/100/eyeLookDownRight = 0.0595
+     ticks/100/eyeLookInRight = 0.1242
+     ticks/100/eyeSquintRight = 0.1176
+     ticks/100/jawOpen = 0.1775
+     ticks/100/mouthSmileLeft = 0.4667
+     ticks/100/mouthSmileRight = 0.4667
+     ticks/100/browInnerUp = 0.2941
+     ticks/100/browOuterUpLeft = 0.3529
+     ticks/100/browOuterUpRight = 0.3529
+     ticks/100/cheekSquintLeft = 0.4078
+     ticks/100/cheekSquintRight = 0.4078
+     ticks/100/viseme_SS = 0.8353
+     ticks/100/viseme_I = 0.0157
+  json probe.json
+     toolSha256 = 6b52662d83fe08b8eb5e41a24b5b8a9de4abc226b9d021b0b5cf55a7fd8738d0
+     file/sha256 = db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c
+     given/sha256 = 0a2ca8186ced06adac8b395adddb6b972b692dd6df6c0c0c3ad2a93ddc0ff336
+     rowsOf/sha256 = 1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17
+     headDraw/points = 12499
+     headDraw/triangles = 22333
+     headDraw/skinTrianglesAllPointsUnder = 8527
+     headDraw/skinTriangles = 14844
+     headDraw/material/name = donnie_clay_face
+     ticks/rest/named/0/row = 9867
+     ticks/rest/named/0/rowInThisFile = 9867
+     ticks/rest/named/0/dotWithTheWayToTheEye = 0.531
+     ticks/rest/named/0/turnedFromRestDeg = 0.0
+     ticks/rest/named/1/row = 10160
+     ticks/rest/named/1/rowInThisFile = 10160
+     ticks/rest/named/1/dotWithTheWayToTheEye = 0.602
+     ticks/rest/named/1/turnedFromRestDeg = 0.0
+     ticks/rest/named/2/row = 10161
+     ticks/rest/named/2/rowInThisFile = 10161
+     ticks/rest/named/2/dotWithTheWayToTheEye = 0.617
+     ticks/rest/named/2/turnedFromRestDeg = 0.0
+     ticks/rest/named/3/row = 10167
+     ticks/rest/named/3/rowInThisFile = 10167
+     ticks/rest/named/3/dotWithTheWayToTheEye = 0.843
+     ticks/rest/named/3/turnedFromRestDeg = 0.0
+     ticks/rest/named/4/row = 10222
+     ticks/rest/named/4/rowInThisFile = 10222
+     ticks/rest/named/4/dotWithTheWayToTheEye = 0.571
+     ticks/rest/named/4/turnedFromRestDeg = 0.0
+     ticks/rest/named/5/row = 10298
+     ticks/rest/named/5/rowInThisFile = 10298
+     ticks/rest/named/5/dotWithTheWayToTheEye = 0.469
+     ticks/rest/named/5/turnedFromRestDeg = 0.0
+     ticks/rest/aroundTheMouth/skinTrianglesInTheBox = 10538
+     ticks/rest/aroundTheMouth/frameLeftOfPx640/skinTrianglesBackToTheEye = 0
+     ticks/rest/aroundTheMouth/frameLeftOfPx640/theirPxArea = 0.0
+     ndTheMouth/frameLeftOfPx640/ofThemFirstOnTheEyesLineThroughTheirMiddle = 0
+     ticks/rest/aroundTheMouth/frameLeftOfPx640/thosePxArea = 0.0
+     ticks/rest/aroundTheMouth/frameRightOfPx640/skinTrianglesBackToTheEye = 1729
+     ticks/rest/aroundTheMouth/frameRightOfPx640/theirPxArea = 46819.5
+## /dev/shm/s1/b7232
+  png    116382  set_box.t21644.x4.png
+  png    108554  set_box.t21659.x4.png
+  png   1448656  view.film.s2.t21659.png
+  png   1472242  view.rough.s2.t21659.png
+  json seat_trial.left.json
+     toolSha256 = 6b52662d83fe08b8eb5e41a24b5b8a9de4abc226b9d021b0b5cf55a7fd8738d0
+     file/sha256 = db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c
+     given/sha256 = 0a2ca8186ced06adac8b395adddb6b972b692dd6df6c0c0c3ad2a93ddc0ff336
+     rowsOf/sha256 = 1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17
+     headDraw/points = 12499
+     headDraw/triangles = 22333
+     headDraw/skinTrianglesAllPointsUnder = 8527
+     headDraw/skinTriangles = 14844
+     headDraw/material/name = donnie_clay_face
+     ticks/rest/named/0/row = 9867
+     ticks/rest/named/0/rowInThisFile = 9867
+     ticks/rest/named/0/dotWithTheWayToTheEye = 0.531
+     ticks/rest/named/0/turnedFromRestDeg = 0.0
+     ticks/rest/named/1/row = 10160
+     ticks/rest/named/1/rowInThisFile = 10160
+     ticks/rest/named/1/dotWithTheWayToTheEye = 0.602
+     ticks/rest/named/1/turnedFromRestDeg = 0.0
+     ticks/rest/named/2/row = 10161
+     ticks/rest/named/2/rowInThisFile = 10161
+     ticks/rest/named/2/dotWithTheWayToTheEye = 0.617
+     ticks/rest/named/2/turnedFromRestDeg = 0.0
+     ticks/rest/named/3/row = 10167
+     ticks/rest/named/3/rowInThisFile = 10167
+     ticks/rest/named/3/dotWithTheWayToTheEye = 0.843
+     ticks/rest/named/3/turnedFromRestDeg = 0.0
+     ticks/rest/named/4/row = 10222
+     ticks/rest/named/4/rowInThisFile = 10222
+     ticks/rest/named/4/dotWithTheWayToTheEye = 0.571
+     ticks/rest/named/4/turnedFromRestDeg = 0.0
+     ticks/rest/named/5/row = 10298
+     ticks/rest/named/5/rowInThisFile = 10298
+     ticks/rest/named/5/dotWithTheWayToTheEye = 0.469
+     ticks/rest/named/5/turnedFromRestDeg = 0.0
+     ticks/rest/aroundTheMouth/skinTrianglesInTheBox = 2026
+     ticks/rest/aroundTheMouth/frameLeftOfPx640/skinTrianglesBackToTheEye = 0
+     ticks/rest/aroundTheMouth/frameLeftOfPx640/theirPxArea = 0.0
+     ndTheMouth/frameLeftOfPx640/ofThemFirstOnTheEyesLineThroughTheirMiddle = 0
+     ticks/rest/aroundTheMouth/frameLeftOfPx640/thosePxArea = 0.0
+     ticks/rest/aroundTheMouth/frameRightOfPx640/skinTrianglesBackToTheEye = 358
+     ticks/rest/aroundTheMouth/frameRightOfPx640/theirPxArea = 6085.4
+  json seat_trial.right.json
+     toolSha256 = 6b52662d83fe08b8eb5e41a24b5b8a9de4abc226b9d021b0b5cf55a7fd8738d0
+     file/sha256 = db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c
+     given/sha256 = 0a2ca8186ced06adac8b395adddb6b972b692dd6df6c0c0c3ad2a93ddc0ff336
+     rowsOf/sha256 = 1b847a62d9b9b9ce50b893218debac781aaa76a0521e8597c22513367f866e17
+     headDraw/points = 12499
+     headDraw/triangles = 22333
+     headDraw/skinTrianglesAllPointsUnder = 8527
+     headDraw/skinTriangles = 14844
+     headDraw/material/name = donnie_clay_face
+     ticks/rest/named/0/row = 9867
+     ticks/rest/named/0/rowInThisFile = 9867
+     ticks/rest/named/0/dotWithTheWayToTheEye = 0.531
+     ticks/rest/named/0/turnedFromRestDeg = 0.0
+     ticks/rest/named/1/row = 10160
+     ticks/rest/named/1/rowInThisFile = 10160
+     ticks/rest/named/1/dotWithTheWayToTheEye = 0.602
+     ticks/rest/named/1/turnedFromRestDeg = 0.0
+     ticks/rest/named/2/row = 10161
+     ticks/rest/named/2/rowInThisFile = 10161
+     ticks/rest/named/2/dotWithTheWayToTheEye = 0.617
+     ticks/rest/named/2/turnedFromRestDeg = 0.0
+     ticks/rest/named/3/row = 10167
+     ticks/rest/named/3/rowInThisFile = 10167
+     ticks/rest/named/3/dotWithTheWayToTheEye = 0.843
+     ticks/rest/named/3/turnedFromRestDeg = 0.0
+     ticks/rest/named/4/row = 10222
+     ticks/rest/named/4/rowInThisFile = 10222
+     ticks/rest/named/4/dotWithTheWayToTheEye = 0.571
+     ticks/rest/named/4/turnedFromRestDeg = 0.0
+     ticks/rest/named/5/row = 10298
+     ticks/rest/named/5/rowInThisFile = 10298
+     ticks/rest/named/5/dotWithTheWayToTheEye = 0.469
+     ticks/rest/named/5/turnedFromRestDeg = 0.0
+     ticks/rest/aroundTheMouth/skinTrianglesInTheBox = 1442
+     ticks/rest/aroundTheMouth/frameLeftOfPx640/skinTrianglesBackToTheEye = 0
+     ticks/rest/aroundTheMouth/frameLeftOfPx640/theirPxArea = 0.0
+     ndTheMouth/frameLeftOfPx640/ofThemFirstOnTheEyesLineThroughTheirMiddle = 0
+     ticks/rest/aroundTheMouth/frameLeftOfPx640/thosePxArea = 0.0
+     ticks/rest/aroundTheMouth/frameRightOfPx640/skinTrianglesBackToTheEye = 172
+     ticks/rest/aroundTheMouth/frameRightOfPx640/theirPxArea = 5590.6
+## /dev/shm/s1/b7243
+  png    570280  B7243_A_spoken_E3.04_t71.png
+  png    437536  B7243_B_laugh_F1.33_t21659.png
+  png    164001  B7243_C_rest_NOT_HELD_nearest_only.png
+  png    286894  reaimed.laugh.t21659.png
+  png    272917  reaimed.spoken.t100.png
+  png    271977  reaimed.spoken.t71.png
+  png    702767  set.F3.laugh.x1.png
+  png    701234  set.F3.rest.x1.png
+  png    577400  set.laugh.film.t21659.x2.png
+  png    193546  set.neck.x4.png
+  png    391157  set.reaimed.spoken.t71.x2.png
+  png    534566  set.rest.rough.x4.png
+  png    531070  set.spoken.film.t71.x2.png
+  png    760690  set.three.1to1.png
+  png    460125  view.T.1430.png
+  png   1427318  view.t71.1430.png
+  json reaimed.laugh.t21659.json
+     stillSha256_8 = a4428364
+     outSha256_8 = c2ea04fe
+  json reaimed.spoken.t100.json
+     stillSha256_8 = 0a09f52b
+     outSha256_8 = 9e970ad0
+  json reaimed.spoken.t71.json
+     stillSha256_8 = efd0c78c
+     outSha256_8 = b2a7c3de
+## /dev/shm/s1/b7255
+  png    273008  B7255_rest_t190_and_the_deep_red_by_part.png
+  png     14239  deep_by_part.rest.t190.x6.png
+  png     19496  deep_by_part.t71.x6.png
+  png     87429  set.deep.t71.x6.png
+  png    566461  set.rest.x4.png
+  png   2781166  still_at_rest.film.night.later.s3.t190.png
+  png   1136782  view.rest.1430.png
+  json still_at_rest.record.json
+     what = B7255 (1): one still of Donnie at rest, the eye at the seat's place and turned to face him, the page as it stands
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 76ae4be2
+     stills/0/file/tickAfter = 190
+     walk/0/tick = 100
+     walk/0/heldTicks = 0
+     walk/1/tick = 110
+     walk/1/heldTicks = 0
+     walk/2/tick = 120
+     walk/2/heldTicks = 0
+     walk/3/tick = 130
+     walk/3/heldTicks = 0
+     walk/4/tick = 140
+     walk/4/heldTicks = 10
+     walk/5/tick = 150
+     walk/5/heldTicks = 20
+## /dev/shm/s1/b7291
+  png   1754339  face-colour.SCRATCH_cheeks.png
+  json rest.record.json
+     what = B7291 (1): one start of three runs at rest from the seat: A as it stands, B the felt's strength at 0 at run time, C a scratch head with the cheeks' texels chang
+     runs/A/walk/0/tick = 100
+     runs/A/walk/0/heldTicks = 0
+     runs/A/walk/1/tick = 110
+     runs/A/walk/1/heldTicks = 0
+     runs/A/walk/2/tick = 120
+     runs/A/walk/2/heldTicks = 0
+     runs/A/walk/3/tick = 130
+     runs/A/walk/3/heldTicks = 0
+     runs/A/walk/4/tick = 140
+     runs/A/walk/4/heldTicks = 10
+     runs/A/walk/5/tick = 150
+     runs/A/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = A
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+  json scratch.report.json
+     what = B7291 (1): a scratch film head; the cheeks' green and blue raised in its one colour picture; red kept
+     from/sha256_8 = db9ba1f1
+     foreheadRedOverGreenLinear = 2.4015
+     sides/cheekHisLeft/redOverGreenTimesTheForeheadsBefore = 1.3349
+     sides/cheekHisLeft/redOverGreenTimesTheForeheadsAfter = 1.1196
+     sides/cheekHisRight/redOverGreenTimesTheForeheadsBefore = 1.2815
+     sides/cheekHisRight/redOverGreenTimesTheForeheadsAfter = 1.1217
+     picture/texelsChanged = 405523
+     picture/redChangedTexels = 0
+     picture/png/sha256_8 = 865c66f7
+     scratchHead/file = /dev/shm/s1/b7291/donnie-head.film.SCRATCH_cheeks.glb
+     scratchHead/bytes = 9485692
+     scratchHead/sha256_8 = fbb5e51c
+## /dev/shm/s1/b7308
+  png   2781166  rest.A.film.night.later.s3.t190.png
+  png   2782438  rest.B.film.night.later.s3.t190.png
+  png   2781068  rest.C.film.night.later.s3.t190.png
+  json rest.record.json
+     what = B7291 (1): one start of three runs at rest from the seat: A as it stands, B the felt's strength at 0 at run time, C a scratch head with the cheeks' texels chang
+     runs/A/walk/0/tick = 100
+     runs/A/walk/0/heldTicks = 0
+     runs/A/walk/1/tick = 110
+     runs/A/walk/1/heldTicks = 0
+     runs/A/walk/2/tick = 120
+     runs/A/walk/2/heldTicks = 0
+     runs/A/walk/3/tick = 130
+     runs/A/walk/3/heldTicks = 0
+     runs/A/walk/4/tick = 140
+     runs/A/walk/4/heldTicks = 10
+     runs/A/walk/5/tick = 150
+     runs/A/walk/5/heldTicks = 20
+     runs/B/felt/asked = the one text feltStrength: 0.14 of the page's answer for /src/world/lights.ts replaced by feltStrength: 0
+     runs/B/walk/0/tick = 100
+     runs/B/walk/0/heldTicks = 0
+     runs/B/walk/1/tick = 110
+     runs/B/walk/1/heldTicks = 0
+     runs/B/walk/2/tick = 120
+     runs/B/walk/2/heldTicks = 0
+     runs/B/walk/3/tick = 130
+     runs/B/walk/3/heldTicks = 0
+     runs/B/walk/4/tick = 140
+     runs/B/walk/4/heldTicks = 10
+     runs/B/walk/5/tick = 150
+     runs/B/walk/5/heldTicks = 20
+     runs/C/scratch/file = /dev/shm/s1/b7291/donnie-head.film.SCRATCH_cheeks.glb
+     runs/C/scratch/bytes = 9485692
+     runs/C/scratch/sha256 = fbb5e51c
+     runs/C/walk/0/tick = 100
+     runs/C/walk/0/heldTicks = 0
+     runs/C/walk/1/tick = 110
+     runs/C/walk/1/heldTicks = 0
+     runs/C/walk/2/tick = 120
+     runs/C/walk/2/heldTicks = 0
+     runs/C/walk/3/tick = 130
+     runs/C/walk/3/heldTicks = 0
+     runs/C/walk/4/tick = 140
+     runs/C/walk/4/heldTicks = 10
+     runs/C/walk/5/tick = 150
+## /dev/shm/s1/b7355
+  png   2778628  rest.F.film.night.later.s3.t190.png
+  png   2777874  rest.H.film.night.later.s3.t190.png
+  png   2741320  rest.N.film.night.later.s3.t190.png
+  png   2712098  rest.T.film.night.later.s3.t190.png
+  json reads.json
+     boxes/head/0 = 880
+     boxes/head/1 = 1110
+     boxes/head/2 = 400
+     boxes/head/3 = 700
+     runs/A/meanOfTheHeadBox/0 = 142.9
+     runs/A/meanOfTheHeadBox/1 = 104.2
+     runs/A/meanOfTheHeadBox/2 = 83.1
+     runs/T/meanOfTheHeadBox/0 = 121.8
+     runs/T/meanOfTheHeadBox/1 = 84.4
+     runs/T/meanOfTheHeadBox/2 = 63.3
+     runs/T/differingFromA/by8OrMoreOutsideTheHeadBox = 82812
+     runs/F/meanOfTheHeadBox/0 = 137.3
+     runs/F/meanOfTheHeadBox/1 = 98.9
+     runs/F/meanOfTheHeadBox/2 = 78.0
+     runs/F/differingFromA/by8OrMoreOutsideTheHeadBox = 21995
+     runs/H/meanOfTheHeadBox/0 = 140.8
+     runs/H/meanOfTheHeadBox/1 = 102.6
+     runs/H/meanOfTheHeadBox/2 = 81.7
+     runs/H/differingFromA/by8OrMoreOutsideTheHeadBox = 49273
+     runs/N/meanOfTheHeadBox/0 = 128.9
+     runs/N/meanOfTheHeadBox/1 = 93.5
+     runs/N/meanOfTheHeadBox/2 = 73.7
+     runs/N/differingFromA/by8OrMoreOutsideTheHeadBox = 540248
+  json rest.record.json
+     what = B7355 (4): one start of four runs at rest from the seat, each with one light at 0 at run time: T man-top-donnie, F man-fill-donnie, H fill, N lamp-bounce
+     runs/T/zero/asked = the scale of man-top-donnie 0: seatScale of the top's call becomes seat === "donnie" ? 0 : seatScale
+     runs/T/walk/0/tick = 100
+     runs/T/walk/0/heldTicks = 0
+     runs/T/walk/1/tick = 110
+     runs/T/walk/1/heldTicks = 0
+     runs/T/walk/2/tick = 120
+     runs/T/walk/2/heldTicks = 0
+     runs/T/walk/3/tick = 130
+     runs/T/walk/3/heldTicks = 0
+     runs/T/walk/4/tick = 140
+     runs/T/walk/4/heldTicks = 10
+     runs/T/walk/5/tick = 150
+     runs/T/walk/5/heldTicks = 20
+     runs/F/zero/asked = the scale of man-fill-donnie 0: seatScale of the fill's call becomes seat === "donnie" ? 0 : seatScale
+     runs/F/walk/0/tick = 100
+     runs/F/walk/0/heldTicks = 0
+     runs/F/walk/1/tick = 110
+     runs/F/walk/1/heldTicks = 0
+     runs/F/walk/2/tick = 120
+     runs/F/walk/2/heldTicks = 0
+     runs/F/walk/3/tick = 130
+     runs/F/walk/3/heldTicks = 0
+     runs/F/walk/4/tick = 140
+     runs/F/walk/4/heldTicks = 10
+     runs/F/walk/5/tick = 150
+     runs/F/walk/5/heldTicks = 20
+     runs/H/zero/asked = fill.intensity = live.fill becomes fill.intensity = 0
+     runs/H/walk/0/tick = 100
+     runs/H/walk/0/heldTicks = 0
+     runs/H/walk/1/tick = 110
+     runs/H/walk/1/heldTicks = 0
+     runs/H/walk/2/tick = 120
+     runs/H/walk/2/heldTicks = 0
+     runs/H/walk/3/tick = 130
+     runs/H/walk/3/heldTicks = 0
+     runs/H/walk/4/tick = 140
+     runs/H/walk/4/heldTicks = 10
+     runs/H/walk/5/tick = 150
+     runs/H/walk/5/heldTicks = 20
+  json two_head_files.json
+## /dev/shm/s1/b7372
+  png   2780670  rest.G.film.night.later.s3.t190.png
+  png   2783225  rest.K.film.night.later.s3.t190.png
+  json reads.json
+     c/shareMaskOver0.99 = 0.9349
+     c/shareMaskUnder0.01 = 0.0557
+     forecast/onAs2144MedianLightSumRedOverGreen/A = 2.4131
+     forecast/onAs2144MedianLightSumRedOverGreen/N = 2.6659
+     forecast/onAs2144MedianLightSumRedOverGreen/bouncePartAminusN = 2.3678
+     forecast/onAs2144MedianLightSumRedOverGreen/run1Forecast = 1.9875
+     forecast/bouncePartShareOfGreenLightSum = 0.8378
+     chainAtGreen90/asItStands_sky_x_gradedTexel/lightSumRedOverGreen = 2.5081
+     chainAtGreen90/greyLight_x_gradedTexel/lightSumRedOverGreen = 1.9846
+     chainAtGreen90/greyLight_x_gradedTexel/still/0 = 145.7
+     chainAtGreen90/greyLight_x_gradedTexel/still/1 = 90.0
+     chainAtGreen90/greyLight_x_gradedTexel/still/2 = 80.1
+     chainAtGreen90/greyLight_x_gradedTexel/stillLinearRedOverGreen = 2.7991
+     chainAtGreen90/sky_x_texelNoGradeMultiply/lightSumRedOverGreen = 3.2389
+     chainAtGreen90/sky_x_greySkin/lightSumRedOverGreen = 1.2637
+  json rest.record.json
+     what = B7355 (4): one start of four runs at rest from the seat, each with one light at 0 at run time: T man-top-donnie, F man-fill-donnie, H fill, N lamp-bounce
+     runs/G/zero/asked = the lamp-bounce's sky colour a grey of the same linear level: new THREE.Color(g.lamp.bounce.sky) becomes new THREE.Color(0.817487, 0.817487, 0.817487)
+     runs/G/walk/0/tick = 100
+     runs/G/walk/0/heldTicks = 0
+     runs/G/walk/1/tick = 110
+     runs/G/walk/1/heldTicks = 0
+     runs/G/walk/2/tick = 120
+     runs/G/walk/2/heldTicks = 0
+     runs/G/walk/3/tick = 130
+     runs/G/walk/3/heldTicks = 0
+     runs/G/walk/4/tick = 140
+     runs/G/walk/4/heldTicks = 10
+     runs/G/walk/5/tick = 150
+     runs/G/walk/5/heldTicks = 20
+     runs/K/zero/asked = the men's skin grade off, all men: const skinGradeOn = !MEN_GRADE_OFF becomes const skinGradeOn = false
+     runs/K/walk/0/tick = 100
+     runs/K/walk/0/heldTicks = 0
+     runs/K/walk/1/tick = 110
+     runs/K/walk/1/heldTicks = 0
+     runs/K/walk/2/tick = 120
+     runs/K/walk/2/heldTicks = 0
+     runs/K/walk/3/tick = 130
+     runs/K/walk/3/heldTicks = 0
+     runs/K/walk/4/tick = 140
+     runs/K/walk/4/heldTicks = 10
+     runs/K/walk/5/tick = 150
+     runs/K/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = G
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     headAnswers/1/run = K
+     headAnswers/1/url = /assets/men/donnie-head.film.glb
+     headAnswers/1/status = 200
+     headAnswers/1/bytes = 7731296
+## /dev/shm/s1/b7412
+  png   1252241  p3_eye.png
+  png   2781859  rest.X.film.night.later.s3.t190.png
+  json read.json
+  json rest.record.json
+     what = B7412 (5): one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_T
+     runs/X/zero/asked = Donnie's row of the men's skin grade: the red becomes itself times 0.8; green and blue as they stand
+     runs/X/walk/0/tick = 100
+     runs/X/walk/0/heldTicks = 0
+     runs/X/walk/1/tick = 110
+     runs/X/walk/1/heldTicks = 0
+     runs/X/walk/2/tick = 120
+     runs/X/walk/2/heldTicks = 0
+     runs/X/walk/3/tick = 130
+     runs/X/walk/3/heldTicks = 0
+     runs/X/walk/4/tick = 140
+     runs/X/walk/4/heldTicks = 10
+     runs/X/walk/5/tick = 150
+     runs/X/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = X
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = e32fb595
+     stills/0/file/tickAfter = 190
+## /dev/shm/s1/b7423
+  png   2781911  rest.X.film.night.later.s3.t190.png
+  json model.first_run_unrounded.json
+     named/frontCheekMeansScaledToTheCopysGreen/0 = 180.4
+     named/frontCheekMeansScaledToTheCopysGreen/1 = 122.4
+     named/frontCheekMeansScaledToTheCopysGreen/2 = 96.3
+     asItStands_f1/frontCheekMeansScaledToTheCopysGreen/0 = 200.9
+     asItStands_f1/frontCheekMeansScaledToTheCopysGreen/1 = 122.4
+     asItStands_f1/frontCheekMeansScaledToTheCopysGreen/2 = 96.5
+     at0.8/frontCheekMeansScaledToTheCopysGreen/0 = 190.7
+     at0.8/frontCheekMeansScaledToTheCopysGreen/1 = 122.4
+     at0.8/frontCheekMeansScaledToTheCopysGreen/2 = 96.5
+     theHeadsPicture/sha256_8 = b0983c35
+     theHeadsPicture/size/0 = 2048
+     theHeadsPicture/size/1 = 2048
+     theHeadsPicture/texels = 4194304
+     theHeadsPicture/maskOver0.5 = 3547603
+     theHeadsPicture/maskUnder0.01 = 635832
+     theHeadsPicture/darkTexelsLevelUnder0.14 = 633624
+     theHeadsPicture/ofTheDarkWithMaskOver0.01 = 0
+     theHeadsPicture/meshes/0 = eyeball_L
+     theHeadsPicture/meshes/1 = eyeball_R
+     theHeadsPicture/meshes/2 = hair
+     theHeadsPicture/meshes/3 = head
+     theHeadsPicture/meshes/4 = gums
+     theHeadsPicture/meshes/5 = teeth_lower
+     theHeadsPicture/materialOfHead = donnie_clay_face
+  json model.json
+     named/frontCheekMeansScaledToTheCopysGreen/0 = 180.5
+     named/frontCheekMeansScaledToTheCopysGreen/1 = 122.4
+     named/frontCheekMeansScaledToTheCopysGreen/2 = 96.3
+     asItStands_f1/frontCheekMeansScaledToTheCopysGreen/0 = 200.9
+     asItStands_f1/frontCheekMeansScaledToTheCopysGreen/1 = 122.4
+     asItStands_f1/frontCheekMeansScaledToTheCopysGreen/2 = 96.5
+     at0.8/frontCheekMeansScaledToTheCopysGreen/0 = 190.8
+     at0.8/frontCheekMeansScaledToTheCopysGreen/1 = 122.4
+     at0.8/frontCheekMeansScaledToTheCopysGreen/2 = 96.5
+     theHeadsPicture/sha256_8 = b0983c35
+     theHeadsPicture/size/0 = 2048
+     theHeadsPicture/size/1 = 2048
+     theHeadsPicture/texels = 4194304
+     theHeadsPicture/maskOver0.5 = 3547603
+     theHeadsPicture/maskUnder0.01 = 635832
+     theHeadsPicture/darkTexelsLevelUnder0.14 = 633624
+     theHeadsPicture/ofTheDarkWithMaskOver0.01 = 0
+     theHeadsPicture/meshes/0 = eyeball_L
+     theHeadsPicture/meshes/1 = eyeball_R
+     theHeadsPicture/meshes/2 = hair
+     theHeadsPicture/meshes/3 = head
+     theHeadsPicture/meshes/4 = gums
+     theHeadsPicture/meshes/5 = teeth_lower
+     theHeadsPicture/materialOfHead = donnie_clay_face
+  json rest.record.json
+     what = B7412 (5): one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_T
+     runs/X/zero/asked = Donnie's row of the men's skin grade: the red becomes itself times 0.67; green and blue as they stand
+     runs/X/walk/0/tick = 100
+     runs/X/walk/0/heldTicks = 0
+     runs/X/walk/1/tick = 110
+     runs/X/walk/1/heldTicks = 0
+     runs/X/walk/2/tick = 120
+     runs/X/walk/2/heldTicks = 0
+     runs/X/walk/3/tick = 130
+     runs/X/walk/3/heldTicks = 0
+     runs/X/walk/4/tick = 140
+     runs/X/walk/4/heldTicks = 10
+     runs/X/walk/5/tick = 150
+     runs/X/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = X
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 77619e7d
+     stills/0/file/tickAfter = 190
+## /dev/shm/s1/b7477
+  png   2790884  rest.X.film.night.later.s3.t190.png
+  png   2781387  rest.Y.film.night.later.s3.t190.png
+  json rest.record.json
+     what = B7477 (4): one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_T
+     runs/X/zero/asked = R2, the head's felt term at 0: uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs) becomes uHeadFeltLamp.value.set(0, 0, 0)
+     runs/X/walk/0/tick = 100
+     runs/X/walk/0/heldTicks = 0
+     runs/X/walk/1/tick = 110
+     runs/X/walk/1/heldTicks = 0
+     runs/X/walk/2/tick = 120
+     runs/X/walk/2/heldTicks = 0
+     runs/X/walk/3/tick = 130
+     runs/X/walk/3/heldTicks = 0
+     runs/X/walk/4/tick = 140
+     runs/X/walk/4/heldTicks = 10
+     runs/X/walk/5/tick = 150
+     runs/X/walk/5/heldTicks = 20
+     runs/Y/zero/asked = R3, no light casts a shadow: lamp.castShadow = live.lamp > 0 becomes lamp.castShadow = false; const menCast = Boolean(topShadowCfg) becomes const menCast = fals
+     runs/Y/walk/0/tick = 100
+     runs/Y/walk/0/heldTicks = 0
+     runs/Y/walk/1/tick = 110
+     runs/Y/walk/1/heldTicks = 0
+     runs/Y/walk/2/tick = 120
+     runs/Y/walk/2/heldTicks = 0
+     runs/Y/walk/3/tick = 130
+     runs/Y/walk/3/heldTicks = 0
+     runs/Y/walk/4/tick = 140
+     runs/Y/walk/4/heldTicks = 10
+     runs/Y/walk/5/tick = 150
+     runs/Y/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = X
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     headAnswers/1/run = Y
+     headAnswers/1/url = /assets/men/donnie-head.film.glb
+     headAnswers/1/status = 200
+     headAnswers/1/bytes = 7731296
+## /dev/shm/s1/b7515
+  png   2780212  b7522.rest.X.film.night.later.s3.t190.png
+  png   2780161  b7522.rest.Y.film.night.later.s3.t190.png
+  png   2779010  rest.X.film.night.later.s3.t190.png
+  png   2779490  rest.Y.film.night.later.s3.t190.png
+  json b7522.rest.record.json
+     what = B7522 3: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO 
+     runs/X/zero/asked = man-fill-donnie on the patch's side, times 2
+     runs/X/walk/0/tick = 100
+     runs/X/walk/0/heldTicks = 0
+     runs/X/walk/1/tick = 110
+     runs/X/walk/1/heldTicks = 0
+     runs/X/walk/2/tick = 120
+     runs/X/walk/2/heldTicks = 0
+     runs/X/walk/3/tick = 130
+     runs/X/walk/3/heldTicks = 0
+     runs/X/walk/4/tick = 140
+     runs/X/walk/4/heldTicks = 10
+     runs/X/walk/5/tick = 150
+     runs/X/walk/5/heldTicks = 20
+     runs/Y/zero/asked = the same, times 3.5
+     runs/Y/walk/0/tick = 100
+     runs/Y/walk/0/heldTicks = 0
+     runs/Y/walk/1/tick = 110
+     runs/Y/walk/1/heldTicks = 0
+     runs/Y/walk/2/tick = 120
+     runs/Y/walk/2/heldTicks = 0
+     runs/Y/walk/3/tick = 130
+     runs/Y/walk/3/heldTicks = 0
+     runs/Y/walk/4/tick = 140
+     runs/Y/walk/4/heldTicks = 10
+     runs/Y/walk/5/tick = 150
+     runs/Y/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = X
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     headAnswers/1/run = Y
+     headAnswers/1/url = /assets/men/donnie-head.film.glb
+     headAnswers/1/status = 200
+     headAnswers/1/bytes = 7731296
+  json rest.record.json
+     what = B7536 4: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO 
+     runs/X/zero/asked = man-fill-donnie on the patch's side, times 0.8
+     runs/X/walk/0/tick = 100
+     runs/X/walk/0/heldTicks = 0
+     runs/X/walk/1/tick = 110
+     runs/X/walk/1/heldTicks = 0
+     runs/X/walk/2/tick = 120
+     runs/X/walk/2/heldTicks = 0
+     runs/X/walk/3/tick = 130
+     runs/X/walk/3/heldTicks = 0
+     runs/X/walk/4/tick = 140
+     runs/X/walk/4/heldTicks = 10
+     runs/X/walk/5/tick = 150
+     runs/X/walk/5/heldTicks = 20
+     runs/Y/zero/asked = the same, times 1.2
+     runs/Y/walk/0/tick = 100
+     runs/Y/walk/0/heldTicks = 0
+     runs/Y/walk/1/tick = 110
+     runs/Y/walk/1/heldTicks = 0
+     runs/Y/walk/2/tick = 120
+     runs/Y/walk/2/heldTicks = 0
+     runs/Y/walk/3/tick = 130
+     runs/Y/walk/3/heldTicks = 0
+     runs/Y/walk/4/tick = 140
+     runs/Y/walk/4/heldTicks = 10
+     runs/Y/walk/5/tick = 150
+     runs/Y/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = X
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     headAnswers/1/run = Y
+     headAnswers/1/url = /assets/men/donnie-head.film.glb
+     headAnswers/1/status = 200
+     headAnswers/1/bytes = 7731296
+## /dev/shm/s1/b7550
+  png   2693708  rest.X.film.night.later.s3.t190.png
+  png   2763003  rest.Y.film.night.later.s3.t190.png
+  json rest.record.json
+     what = B7550 4: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO 
+     runs/X/zero/asked = man-fill-donnie on the patch's side, times 0.8, and man-top-donnie times 0
+     runs/X/walk/0/tick = 100
+     runs/X/walk/0/heldTicks = 0
+     runs/X/walk/1/tick = 110
+     runs/X/walk/1/heldTicks = 0
+     runs/X/walk/2/tick = 120
+     runs/X/walk/2/heldTicks = 0
+     runs/X/walk/3/tick = 130
+     runs/X/walk/3/heldTicks = 0
+     runs/X/walk/4/tick = 140
+     runs/X/walk/4/heldTicks = 10
+     runs/X/walk/5/tick = 150
+     runs/X/walk/5/heldTicks = 20
+     runs/Y/zero/asked = the same, with man-top-donnie times 0.5
+     runs/Y/walk/0/tick = 100
+     runs/Y/walk/0/heldTicks = 0
+     runs/Y/walk/1/tick = 110
+     runs/Y/walk/1/heldTicks = 0
+     runs/Y/walk/2/tick = 120
+     runs/Y/walk/2/heldTicks = 0
+     runs/Y/walk/3/tick = 130
+     runs/Y/walk/3/heldTicks = 0
+     runs/Y/walk/4/tick = 140
+     runs/Y/walk/4/heldTicks = 10
+     runs/Y/walk/5/tick = 150
+     runs/Y/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = X
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     headAnswers/1/run = Y
+     headAnswers/1/url = /assets/men/donnie-head.film.glb
+     headAnswers/1/status = 200
+     headAnswers/1/bytes = 7731296
+## /dev/shm/s1/b7555
+  png   2727333  rest.X.film.night.later.s3.t190.png
+  png   2740893  rest.Y.film.night.later.s3.t190.png
+  json rest.record.json
+     what = B7555 5: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO 
+     runs/X/zero/asked = man-fill-donnie on the patch's side, times 0.8, and man-top-donnie times 0.1
+     runs/X/walk/0/tick = 100
+     runs/X/walk/0/heldTicks = 0
+     runs/X/walk/1/tick = 110
+     runs/X/walk/1/heldTicks = 0
+     runs/X/walk/2/tick = 120
+     runs/X/walk/2/heldTicks = 0
+     runs/X/walk/3/tick = 130
+     runs/X/walk/3/heldTicks = 0
+     runs/X/walk/4/tick = 140
+     runs/X/walk/4/heldTicks = 10
+     runs/X/walk/5/tick = 150
+     runs/X/walk/5/heldTicks = 20
+     runs/Y/zero/asked = the same, with man-top-donnie times 0.2
+     runs/Y/walk/0/tick = 100
+     runs/Y/walk/0/heldTicks = 0
+     runs/Y/walk/1/tick = 110
+     runs/Y/walk/1/heldTicks = 0
+     runs/Y/walk/2/tick = 120
+     runs/Y/walk/2/heldTicks = 0
+     runs/Y/walk/3/tick = 130
+     runs/Y/walk/3/heldTicks = 0
+     runs/Y/walk/4/tick = 140
+     runs/Y/walk/4/heldTicks = 10
+     runs/Y/walk/5/tick = 150
+     runs/Y/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = X
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     headAnswers/1/run = Y
+     headAnswers/1/url = /assets/men/donnie-head.film.glb
+     headAnswers/1/status = 200
+     headAnswers/1/bytes = 7731296
+## /dev/shm/s1/b7577
+  png   2760250  rest.S04.film.night.later.s3.t190.png
+  png   2771259  rest.S06.film.night.later.s3.t190.png
+  png   2776620  rest.S08.film.night.later.s3.t190.png
+  png   2781166  rest.S10.film.night.later.s3.t190.png
+  json rest.record.json
+     what = B7577 3: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO 
+     runs/S04/zero/asked = seats.donnie (config/look.json 42, 1.0) times 0.4 where lights.ts 1072 reads it; all else as shipped
+     runs/S04/walk/0/tick = 100
+     runs/S04/walk/0/heldTicks = 0
+     runs/S04/walk/1/tick = 110
+     runs/S04/walk/1/heldTicks = 0
+     runs/S04/walk/2/tick = 120
+     runs/S04/walk/2/heldTicks = 0
+     runs/S04/walk/3/tick = 130
+     runs/S04/walk/3/heldTicks = 0
+     runs/S04/walk/4/tick = 140
+     runs/S04/walk/4/heldTicks = 10
+     runs/S04/walk/5/tick = 150
+     runs/S04/walk/5/heldTicks = 20
+     runs/S06/zero/asked = seats.donnie (config/look.json 42, 1.0) times 0.6 where lights.ts 1072 reads it; all else as shipped
+     runs/S06/walk/0/tick = 100
+     runs/S06/walk/0/heldTicks = 0
+     runs/S06/walk/1/tick = 110
+     runs/S06/walk/1/heldTicks = 0
+     runs/S06/walk/2/tick = 120
+     runs/S06/walk/2/heldTicks = 0
+     runs/S06/walk/3/tick = 130
+     runs/S06/walk/3/heldTicks = 0
+     runs/S06/walk/4/tick = 140
+     runs/S06/walk/4/heldTicks = 10
+     runs/S06/walk/5/tick = 150
+     runs/S06/walk/5/heldTicks = 20
+     runs/S08/zero/asked = seats.donnie (config/look.json 42, 1.0) times 0.8 where lights.ts 1072 reads it; all else as shipped
+     runs/S08/walk/0/tick = 100
+     runs/S08/walk/0/heldTicks = 0
+     runs/S08/walk/1/tick = 110
+     runs/S08/walk/1/heldTicks = 0
+     runs/S08/walk/2/tick = 120
+     runs/S08/walk/2/heldTicks = 0
+     runs/S08/walk/3/tick = 130
+     runs/S08/walk/3/heldTicks = 0
+     runs/S08/walk/4/tick = 140
+     runs/S08/walk/4/heldTicks = 10
+     runs/S08/walk/5/tick = 150
+     runs/S08/walk/5/heldTicks = 20
+## /dev/shm/s1/b7591
+  png   2816227  rest.C.film.night.later.s3.t190.png
+  png   2779944  rest.W.film.night.later.s3.t190.png
+  json rest.record.json
+     what = B7591 3: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO 
+     runs/W/zero/asked = Donnie's wrap (lights.ts 890, HEAD_WRAP_BY_MAT.donnie_clay_face) 0.05 becomes 0.5; him alone
+     runs/W/walk/0/tick = 100
+     runs/W/walk/0/heldTicks = 0
+     runs/W/walk/1/tick = 110
+     runs/W/walk/1/heldTicks = 0
+     runs/W/walk/2/tick = 120
+     runs/W/walk/2/heldTicks = 0
+     runs/W/walk/3/tick = 130
+     runs/W/walk/3/heldTicks = 0
+     runs/W/walk/4/tick = 140
+     runs/W/walk/4/heldTicks = 10
+     runs/W/walk/5/tick = 150
+     runs/W/walk/5/heldTicks = 20
+     runs/C/zero/asked = the men's spots' cone (lights.ts 989, spot.angle of placeMenSpot) becomes 60 degrees; three men, top and fill
+     runs/C/walk/0/tick = 100
+     runs/C/walk/0/heldTicks = 0
+     runs/C/walk/1/tick = 110
+     runs/C/walk/1/heldTicks = 0
+     runs/C/walk/2/tick = 120
+     runs/C/walk/2/heldTicks = 0
+     runs/C/walk/3/tick = 130
+     runs/C/walk/3/heldTicks = 0
+     runs/C/walk/4/tick = 140
+     runs/C/walk/4/heldTicks = 10
+     runs/C/walk/5/tick = 150
+     runs/C/walk/5/heldTicks = 20
+     runs/B2/zero/asked = lamp-bounce times 2 (lights.ts 1092): bounce.intensity = live.bounce becomes live.bounce * 2; the whole room
+     runs/B2/walk/0/tick = 100
+     runs/B2/walk/0/heldTicks = 0
+     runs/B2/walk/1/tick = 110
+     runs/B2/walk/1/heldTicks = 0
+     runs/B2/walk/2/tick = 120
+     runs/B2/walk/2/heldTicks = 0
+     runs/B2/walk/3/tick = 130
+     runs/B2/walk/3/heldTicks = 0
+     runs/B2/walk/4/tick = 140
+     runs/B2/walk/4/heldTicks = 10
+     runs/B2/walk/5/tick = 150
+     runs/B2/walk/5/heldTicks = 20
+## /dev/shm/s1/b7598
+  png   2790047  B2.B2.film.night.later.s3.t190.png
+  png   2797103  G4.G4.film.night.later.s3.t190.png
+  json B2.record.json
+     what = B7603 3: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO 
+     runs/B2/zero/asked = lamp-bounce times 2 (lights.ts 1092): bounce.intensity = live.bounce becomes live.bounce * 2; the whole room
+     runs/B2/walk/0/tick = 100
+     runs/B2/walk/0/heldTicks = 0
+     runs/B2/walk/1/tick = 110
+     runs/B2/walk/1/heldTicks = 0
+     runs/B2/walk/2/tick = 120
+     runs/B2/walk/2/heldTicks = 0
+     runs/B2/walk/3/tick = 130
+     runs/B2/walk/3/heldTicks = 0
+     runs/B2/walk/4/tick = 140
+     runs/B2/walk/4/heldTicks = 10
+     runs/B2/walk/5/tick = 150
+     runs/B2/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = B2
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 29a181f7
+     stills/0/file/tickAfter = 190
+  json G4.record.json
+     what = B7603 3: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO 
+     runs/G4/zero/asked = lamp-bounce's sky a grey at four times its linear level (lights.ts 969): new THREE.Color(g.lamp.bounce.sky) becomes new THREE.Color(3.269948, 3.269948, 3.269948
+     runs/G4/walk/0/tick = 100
+     runs/G4/walk/0/heldTicks = 0
+     runs/G4/walk/1/tick = 110
+     runs/G4/walk/1/heldTicks = 0
+     runs/G4/walk/2/tick = 120
+     runs/G4/walk/2/heldTicks = 0
+     runs/G4/walk/3/tick = 130
+     runs/G4/walk/3/heldTicks = 0
+     runs/G4/walk/4/tick = 140
+     runs/G4/walk/4/heldTicks = 10
+     runs/G4/walk/5/tick = 150
+     runs/G4/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = G4
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = a40411df
+     stills/0/file/tickAfter = 190
+## /dev/shm/s1/b7610
+  png   2781830  L20.L20.film.night.later.s3.t190.png
+  json L20.record.json
+     what = B7614: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/L20/zero/asked = the light's builder's line for lights.ts 1511: hw = 0.20 * uHeadWrapScale and the divisor ( 1.0 + hw ) * 1.05; line 890 left at 0.05
+     runs/L20/walk/0/tick = 100
+     runs/L20/walk/0/heldTicks = 0
+     runs/L20/walk/1/tick = 110
+     runs/L20/walk/1/heldTicks = 0
+     runs/L20/walk/2/tick = 120
+     runs/L20/walk/2/heldTicks = 0
+     runs/L20/walk/3/tick = 130
+     runs/L20/walk/3/heldTicks = 0
+     runs/L20/walk/4/tick = 140
+     runs/L20/walk/4/heldTicks = 10
+     runs/L20/walk/5/tick = 150
+     runs/L20/walk/5/heldTicks = 20
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = L20
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = c71e6b55
+     stills/0/file/tickAfter = 190
+## /dev/shm/s1/b7638
+  png   2782438  F0.F0.film.night.later.s3.t190.png
+  png   2779538  F10.F10.film.night.later.s3.t190.png
+  json F0.record.json
+     what = B7638: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/F0/zero/asked = Donnie's feltStrength (lights.ts 160) served as 0.00; all else as shipped
+     runs/F0/walk/0/tick = 100
+     runs/F0/walk/0/heldTicks = 0
+     runs/F0/walk/1/tick = 110
+     runs/F0/walk/1/heldTicks = 0
+     runs/F0/walk/2/tick = 120
+     runs/F0/walk/2/heldTicks = 0
+     runs/F0/walk/3/tick = 130
+     runs/F0/walk/3/heldTicks = 0
+     runs/F0/walk/4/tick = 140
+     runs/F0/walk/4/heldTicks = 10
+     runs/F0/walk/5/tick = 150
+     runs/F0/walk/5/heldTicks = 20
+     runs/F0/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.000) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = F0
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = e2e7c8b0
+     stills/0/file/tickAfter = 190
+  json F10.record.json
+     what = B7638: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/F10/zero/asked = Donnie's feltStrength (lights.ts 160) served as 1.40; all else as shipped
+     runs/F10/walk/0/tick = 100
+     runs/F10/walk/0/heldTicks = 0
+     runs/F10/walk/1/tick = 110
+     runs/F10/walk/1/heldTicks = 0
+     runs/F10/walk/2/tick = 120
+     runs/F10/walk/2/heldTicks = 0
+     runs/F10/walk/3/tick = 130
+     runs/F10/walk/3/heldTicks = 0
+     runs/F10/walk/4/tick = 140
+     runs/F10/walk/4/heldTicks = 10
+     runs/F10/walk/5/tick = 150
+     runs/F10/walk/5/heldTicks = 20
+     runs/F10/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 1.400) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = F10
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = f9e9f36d
+     stills/0/file/tickAfter = 190
+  json read.record.json
+     what = B7638 3: one read of the served text of /src/world/lights.ts; Vite alone, no browser, one fetch
+     sha256 = 5140b92f847974706836e310a6f4146e5e3570496a00fdeb2383dd3a4b85da57
+## /dev/shm/s1/b7649
+  png   2766638  T5.T5.film.night.later.s3.t190.png
+  png   2777353  T5B2.T5B2.film.night.later.s3.t190.png
+  json T5.record.json
+     what = B7649: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/T5/zero/asked = Donnie's top at half: seatScale of the top's call becomes (seat === "donnie" ? seatScale * 0.5 : seatScale)
+     runs/T5/walk/0/tick = 100
+     runs/T5/walk/0/heldTicks = 0
+     runs/T5/walk/1/tick = 110
+     runs/T5/walk/1/heldTicks = 0
+     runs/T5/walk/2/tick = 120
+     runs/T5/walk/2/heldTicks = 0
+     runs/T5/walk/3/tick = 130
+     runs/T5/walk/3/heldTicks = 0
+     runs/T5/walk/4/tick = 140
+     runs/T5/walk/4/heldTicks = 10
+     runs/T5/walk/5/tick = 150
+     runs/T5/walk/5/heldTicks = 20
+     runs/T5/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = T5
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 82f0d38b
+     stills/0/file/tickAfter = 190
+  json T5B2.record.json
+     what = B7649: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/T5B2/zero/asked = Donnie's top at half AND lamp-bounce times 2: one spanning text from the top's call to bounce.intensity = live.bounce
+     runs/T5B2/walk/0/tick = 100
+     runs/T5B2/walk/0/heldTicks = 0
+     runs/T5B2/walk/1/tick = 110
+     runs/T5B2/walk/1/heldTicks = 0
+     runs/T5B2/walk/2/tick = 120
+     runs/T5B2/walk/2/heldTicks = 0
+     runs/T5B2/walk/3/tick = 130
+     runs/T5B2/walk/3/heldTicks = 0
+     runs/T5B2/walk/4/tick = 140
+     runs/T5B2/walk/4/heldTicks = 10
+     runs/T5B2/walk/5/tick = 150
+     runs/T5B2/walk/5/heldTicks = 20
+     runs/T5B2/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = T5B2
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = d33b0d6c
+     stills/0/file/tickAfter = 190
+## /dev/shm/s1/b7659
+  png   2765121  Q1.Q1.film.night.later.s3.t190.png
+  png   2776453  Q2.Q2.film.night.later.s3.t190.png
+  json Q1.record.json
+     what = B7659: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/Q1/zero/asked = Donnie's reach 0.5 AND his top at half: one spanning text from donnie_clay_face to the top's call
+     runs/Q1/walk/0/tick = 100
+     runs/Q1/walk/0/heldTicks = 0
+     runs/Q1/walk/1/tick = 110
+     runs/Q1/walk/1/heldTicks = 0
+     runs/Q1/walk/2/tick = 120
+     runs/Q1/walk/2/heldTicks = 0
+     runs/Q1/walk/3/tick = 130
+     runs/Q1/walk/3/heldTicks = 0
+     runs/Q1/walk/4/tick = 140
+     runs/Q1/walk/4/heldTicks = 10
+     runs/Q1/walk/5/tick = 150
+     runs/Q1/walk/5/heldTicks = 20
+     runs/Q1/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = Q1
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = a2f3b212
+     stills/0/file/tickAfter = 190
+  json Q2.record.json
+     what = B7659: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/Q2/zero/asked = Donnie's reach 0.5 AND his top at half AND lamp-bounce times 2: one spanning text to bounce.intensity = live.bounce
+     runs/Q2/walk/0/tick = 100
+     runs/Q2/walk/0/heldTicks = 0
+     runs/Q2/walk/1/tick = 110
+     runs/Q2/walk/1/heldTicks = 0
+     runs/Q2/walk/2/tick = 120
+     runs/Q2/walk/2/heldTicks = 0
+     runs/Q2/walk/3/tick = 130
+     runs/Q2/walk/3/heldTicks = 0
+     runs/Q2/walk/4/tick = 140
+     runs/Q2/walk/4/heldTicks = 10
+     runs/Q2/walk/5/tick = 150
+     runs/Q2/walk/5/heldTicks = 20
+     runs/Q2/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = Q2
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = d576ba95
+     stills/0/file/tickAfter = 190
+## /dev/shm/s1/b7664
+  png   2761770  V1.V1.film.night.later.s3.t190.png
+  png   2759726  V2.V2.film.night.later.s3.t190.png
+  json V1.record.json
+     what = B7664: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/V1/zero/asked = Donnie's reach 1.5 AND his top at half (strength 0.14): one spanning text from donnie_clay_face to the top's call
+     runs/V1/walk/0/tick = 100
+     runs/V1/walk/0/heldTicks = 0
+     runs/V1/walk/1/tick = 110
+     runs/V1/walk/1/heldTicks = 0
+     runs/V1/walk/2/tick = 120
+     runs/V1/walk/2/heldTicks = 0
+     runs/V1/walk/3/tick = 130
+     runs/V1/walk/3/heldTicks = 0
+     runs/V1/walk/4/tick = 140
+     runs/V1/walk/4/heldTicks = 10
+     runs/V1/walk/5/tick = 150
+     runs/V1/walk/5/heldTicks = 20
+     runs/V1/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = V1
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 6c7f50f0
+     stills/0/file/tickAfter = 190
+  json V2.record.json
+     what = B7664: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/V2/zero/asked = Donnie's strength 0.60 AND reach 1.5 AND his top at half: one spanning text from his row's feltStrength to the top's call
+     runs/V2/walk/0/tick = 100
+     runs/V2/walk/0/heldTicks = 0
+     runs/V2/walk/1/tick = 110
+     runs/V2/walk/1/heldTicks = 0
+     runs/V2/walk/2/tick = 120
+     runs/V2/walk/2/heldTicks = 0
+     runs/V2/walk/3/tick = 130
+     runs/V2/walk/3/heldTicks = 0
+     runs/V2/walk/4/tick = 140
+     runs/V2/walk/4/heldTicks = 10
+     runs/V2/walk/5/tick = 150
+     runs/V2/walk/5/heldTicks = 20
+     runs/V2/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.600) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = V2
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 6da17adc
+     stills/0/file/tickAfter = 190
+  json quick.json
+     PATCH/felt per unit strength, level = 0.0575
+     PATCH/felt's linear means per unit/0 = 0.1257
+     PATCH/felt's linear means per unit/1 = 0.0405
+     PATCH/felt's linear means per unit/2 = 0.0243
+     PATCH/Q1 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/0/0 = 0.2179
+     PATCH/Q1 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/0/1 = 0
+     PATCH/Q1 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/1/0 = 0.2247
+     PATCH/Q1 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/1/1 = 0
+     PATCH/Q1 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/2/0 = 0.2351
+     PATCH/Q1 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/2/1 = 15
+     PATCH/Q1 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/3/0 = 0.2489
+     PATCH/Q1 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/3/1 = 66
+     PATCH/Q1 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/4/0 = 0.2696
+     PATCH/Q1 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/4/1 = 137
+     PATCH/Q1 + felt x0.8: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/0/0 = 0.222
+     PATCH/Q1 + felt x0.8: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/0/1 = 0
+     PATCH/Q1 + felt x0.8: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/1/0 = 0.2312
+     PATCH/Q1 + felt x0.8: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/1/1 = 1
+     PATCH/Q1 + felt x0.8: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/2/0 = 0.245
+     PATCH/Q1 + felt x0.8: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/2/1 = 51
+     PATCH/Q1 + felt x0.8: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/3/0 = 0.2634
+     PATCH/Q1 + felt x0.8: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/3/1 = 119
+     PATCH/Q1 + felt x0.8: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/4/0 = 0.291
+     PATCH/Q1 + felt x0.8: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/4/1 = 183
+     PATCH/Q1 + felt x1.0: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/0/0 = 0.2261
+     PATCH/Q1 + felt x1.0: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/0/1 = 0
+     PATCH/Q1 + felt x1.0: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/1/0 = 0.2376
+     PATCH/Q1 + felt x1.0: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/1/1 = 25
+     PATCH/Q1 + felt x1.0: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/2/0 = 0.2549
+     PATCH/Q1 + felt x1.0: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/2/1 = 94
+     PATCH/Q1 + felt x1.0: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/3/0 = 0.2779
+     PATCH/Q1 + felt x1.0: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/3/1 = 155
+     PATCH/Q1 + felt x1.0: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/4/0 = 0.3123
+     PATCH/Q1 + felt x1.0: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/4/1 = 224
+     PATCH/T5 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/0/0 = 0.1463
+     PATCH/T5 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/0/1 = 0
+     PATCH/T5 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/1/0 = 0.1532
+     PATCH/T5 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/1/1 = 0
+     PATCH/T5 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/2/0 = 0.1636
+     PATCH/T5 + felt x0.6: level; clipped at s 0.5, 0.7, 1.0, 1.4, 2.0/2/1 = 0
+## /dev/shm/s1/b7669
+  png   2762257  R1.R1.film.night.later.s3.t190.png
+  png   2762536  R2.R2.film.night.later.s3.t190.png
+  json R1.record.json
+     what = B7669: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/R1/zero/asked = V1 (reach 1.5, top at half, strength 0.14) AND the head's colour: red x0.90, green and blue x1.08 (grade 1.728, 2.678, 2.462)
+     runs/R1/walk/0/tick = 100
+     runs/R1/walk/0/heldTicks = 0
+     runs/R1/walk/1/tick = 110
+     runs/R1/walk/1/heldTicks = 0
+     runs/R1/walk/2/tick = 120
+     runs/R1/walk/2/heldTicks = 0
+     runs/R1/walk/3/tick = 130
+     runs/R1/walk/3/heldTicks = 0
+     runs/R1/walk/4/tick = 140
+     runs/R1/walk/4/heldTicks = 10
+     runs/R1/walk/5/tick = 150
+     runs/R1/walk/5/heldTicks = 20
+     runs/R1/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = R1
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 411a196c
+     stills/0/file/tickAfter = 190
+  json R2.record.json
+     what = B7669: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/R2/zero/asked = V1 (reach 1.5, top at half, strength 0.14) AND the head's colour: red x0.80, green and blue x1.15 (grade 1.536, 2.852, 2.622)
+     runs/R2/walk/0/tick = 100
+     runs/R2/walk/0/heldTicks = 0
+     runs/R2/walk/1/tick = 110
+     runs/R2/walk/1/heldTicks = 0
+     runs/R2/walk/2/tick = 120
+     runs/R2/walk/2/heldTicks = 0
+     runs/R2/walk/3/tick = 130
+     runs/R2/walk/3/heldTicks = 0
+     runs/R2/walk/4/tick = 140
+     runs/R2/walk/4/heldTicks = 10
+     runs/R2/walk/5/tick = 150
+     runs/R2/walk/5/heldTicks = 20
+     runs/R2/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = R2
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = e33cde1e
+     stills/0/file/tickAfter = 190
+## /dev/shm/s1/b7678
+  png   2774490  X1.X1.film.night.later.s3.t190.png
+  png   2774445  X2.X2.film.night.later.s3.t190.png
+  json X1.record.json
+     what = B7678: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/X1/zero/asked = reach 5.0, the top's call WHOLE, strength 0.14, R1's grade (1.728, 2.678, 2.462)
+     runs/X1/walk/0/tick = 100
+     runs/X1/walk/0/heldTicks = 0
+     runs/X1/walk/1/tick = 110
+     runs/X1/walk/1/heldTicks = 0
+     runs/X1/walk/2/tick = 120
+     runs/X1/walk/2/heldTicks = 0
+     runs/X1/walk/3/tick = 130
+     runs/X1/walk/3/heldTicks = 0
+     runs/X1/walk/4/tick = 140
+     runs/X1/walk/4/heldTicks = 10
+     runs/X1/walk/5/tick = 150
+     runs/X1/walk/5/heldTicks = 20
+     runs/X1/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = X1
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 8af3d657
+     stills/0/file/tickAfter = 190
+  json X2.record.json
+     what = B7678: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/X2/zero/asked = reach 5.0, the top's call WHOLE, strength 0.14, grade G5 (1.584, 2.728, 2.964), interpolated
+     runs/X2/walk/0/tick = 100
+     runs/X2/walk/0/heldTicks = 0
+     runs/X2/walk/1/tick = 110
+     runs/X2/walk/1/heldTicks = 0
+     runs/X2/walk/2/tick = 120
+     runs/X2/walk/2/heldTicks = 0
+     runs/X2/walk/3/tick = 130
+     runs/X2/walk/3/heldTicks = 0
+     runs/X2/walk/4/tick = 140
+     runs/X2/walk/4/heldTicks = 10
+     runs/X2/walk/5/tick = 150
+     runs/X2/walk/5/heldTicks = 20
+     runs/X2/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = X2
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 39042c67
+     stills/0/file/tickAfter = 190
+## /dev/shm/s1/b7696
+  png   2775894  S1.S1.film.night.later.s3.t190.png
+  png   2771817  S2.S2.film.night.later.s3.t190.png
+  png   2774211  S3.S3.film.night.later.s3.t190.png
+  json S1.record.json
+     what = B7696: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/S1/zero/asked = X1's texts (reach 5.0, R1's grade) and the top's castShadow false (lights.ts 1074)
+     runs/S1/walk/0/tick = 100
+     runs/S1/walk/0/heldTicks = 0
+     runs/S1/walk/1/tick = 110
+     runs/S1/walk/1/heldTicks = 0
+     runs/S1/walk/2/tick = 120
+     runs/S1/walk/2/heldTicks = 0
+     runs/S1/walk/3/tick = 130
+     runs/S1/walk/3/heldTicks = 0
+     runs/S1/walk/4/tick = 140
+     runs/S1/walk/4/heldTicks = 10
+     runs/S1/walk/5/tick = 150
+     runs/S1/walk/5/heldTicks = 20
+     runs/S1/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = S1
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 12f51f65
+     stills/0/file/tickAfter = 190
+  json S2.record.json
+     what = B7696: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/S2/zero/asked = X1's texts (reach 5.0, R1's grade) and the lamp's castShadow false on every frame (lights.ts 1052)
+     runs/S2/walk/0/tick = 100
+     runs/S2/walk/0/heldTicks = 0
+     runs/S2/walk/1/tick = 110
+     runs/S2/walk/1/heldTicks = 0
+     runs/S2/walk/2/tick = 120
+     runs/S2/walk/2/heldTicks = 0
+     runs/S2/walk/3/tick = 130
+     runs/S2/walk/3/heldTicks = 0
+     runs/S2/walk/4/tick = 140
+     runs/S2/walk/4/heldTicks = 10
+     runs/S2/walk/5/tick = 150
+     runs/S2/walk/5/heldTicks = 20
+     runs/S2/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = S2
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = f5315ea0
+     stills/0/file/tickAfter = 190
+  json S3.record.json
+     what = B7696: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/S3/zero/asked = X1's texts (reach 5.0, R1's grade) and the lights' sheen off on his face material (inside the wrap's text, lights.ts 1511)
+     runs/S3/walk/0/tick = 100
+     runs/S3/walk/0/heldTicks = 0
+     runs/S3/walk/1/tick = 110
+     runs/S3/walk/1/heldTicks = 0
+     runs/S3/walk/2/tick = 120
+     runs/S3/walk/2/heldTicks = 0
+     runs/S3/walk/3/tick = 130
+     runs/S3/walk/3/heldTicks = 0
+     runs/S3/walk/4/tick = 140
+     runs/S3/walk/4/heldTicks = 10
+     runs/S3/walk/5/tick = 150
+     runs/S3/walk/5/heldTicks = 20
+     runs/S3/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = S3
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 705eb1bc
+     stills/0/file/tickAfter = 190
+## /dev/shm/s1/b7704
+  png   2774234  W.W.film.night.later.s3.t190.png
+  png   2744626  XL.XL.film.night.later.s3.t3671.png
+  png   2832410  XR.XR.rough.night.later.s3.t190.png
+  png   2804892  XRL.XRL.rough.night.later.s3.t3671.png
+  json W.record.json
+     what = B7704: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/W/zero/asked = (iv) film, at rest: the reach 5.0 ALONE, the grade as it stands (1.92, 2.48, 2.28)
+     runs/W/walk/0/tick = 100
+     runs/W/walk/0/heldTicks = 0
+     runs/W/walk/1/tick = 110
+     runs/W/walk/1/heldTicks = 0
+     runs/W/walk/2/tick = 120
+     runs/W/walk/2/heldTicks = 0
+     runs/W/walk/3/tick = 130
+     runs/W/walk/3/heldTicks = 0
+     runs/W/walk/4/tick = 140
+     runs/W/walk/4/heldTicks = 10
+     runs/W/walk/5/tick = 150
+     runs/W/walk/5/heldTicks = 20
+     runs/W/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = W
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 73e9648f
+     stills/0/file/tickAfter = 190
+  json XL.record.json
+     what = B7704: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/XL/zero/asked = (ii) film, at his laugh's hold (tick 3671, F1.34): X1's texts
+     runs/XL/walk/0/tick = 400
+     runs/XL/walk/0/heldTicks = 0
+     runs/XL/walk/1/tick = 800
+     runs/XL/walk/1/heldTicks = 0
+     runs/XL/walk/2/tick = 1200
+     runs/XL/walk/2/heldTicks = 0
+     runs/XL/walk/3/tick = 1600
+     runs/XL/walk/3/heldTicks = 0
+     runs/XL/walk/4/tick = 2000
+     runs/XL/walk/4/heldTicks = 0
+     runs/XL/walk/5/tick = 2400
+     runs/XL/walk/5/heldTicks = 0
+     runs/XL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = XL
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = ed365946
+     stills/0/file/tickAfter = 3671
+  json XR.record.json
+     what = B7704: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/XR/zero/asked = (i) rough, at rest: X1's texts (reach 5.0, R1's grade 1.728, 2.678, 2.462)
+     runs/XR/walk/0/tick = 100
+     runs/XR/walk/0/heldTicks = 0
+     runs/XR/walk/1/tick = 110
+     runs/XR/walk/1/heldTicks = 0
+     runs/XR/walk/2/tick = 120
+     runs/XR/walk/2/heldTicks = 0
+     runs/XR/walk/3/tick = 130
+     runs/XR/walk/3/heldTicks = 0
+     runs/XR/walk/4/tick = 140
+     runs/XR/walk/4/heldTicks = 10
+     runs/XR/walk/5/tick = 150
+     runs/XR/walk/5/heldTicks = 20
+     runs/XR/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = XR
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3489212
+     headAnswers/0/sha256 = 6d6ee6fb
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 755e706c
+     stills/0/file/tickAfter = 190
+  json XRL.record.json
+     what = B7704: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/XRL/zero/asked = (iii) rough, at his laugh's hold (tick 3671, F1.34): X1's texts
+     runs/XRL/walk/0/tick = 400
+     runs/XRL/walk/0/heldTicks = 0
+     runs/XRL/walk/1/tick = 800
+     runs/XRL/walk/1/heldTicks = 0
+     runs/XRL/walk/2/tick = 1200
+     runs/XRL/walk/2/heldTicks = 0
+     runs/XRL/walk/3/tick = 1600
+     runs/XRL/walk/3/heldTicks = 0
+     runs/XRL/walk/4/tick = 2000
+     runs/XRL/walk/4/heldTicks = 0
+     runs/XRL/walk/5/tick = 2400
+     runs/XRL/walk/5/heldTicks = 0
+     runs/XRL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = XRL
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3489212
+     headAnswers/0/sha256 = 6d6ee6fb
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 9633d64e
+     stills/0/file/tickAfter = 3671
+## /dev/shm/s1/b7709
+  png   2751069  SL.SL.film.night.later.s3.t3671.png
+  png   2844477  SR.SR.rough.night.later.s3.t190.png
+  png   2817511  SRL.SRL.rough.night.later.s3.t3671.png
+  json SL.record.json
+     what = B7709: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/SL/zero/asked = (ii) film, at his laugh's hold (tick 3671, F1.34): the page AS IT STANDS (0.05 given back as 0.050)
+     runs/SL/walk/0/tick = 400
+     runs/SL/walk/0/heldTicks = 0
+     runs/SL/walk/1/tick = 800
+     runs/SL/walk/1/heldTicks = 0
+     runs/SL/walk/2/tick = 1200
+     runs/SL/walk/2/heldTicks = 0
+     runs/SL/walk/3/tick = 1600
+     runs/SL/walk/3/heldTicks = 0
+     runs/SL/walk/4/tick = 2000
+     runs/SL/walk/4/heldTicks = 0
+     runs/SL/walk/5/tick = 2400
+     runs/SL/walk/5/heldTicks = 0
+     runs/SL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = SL
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 89939843
+     stills/0/file/tickAfter = 3671
+  json SR.record.json
+     what = B7709: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/SR/zero/asked = (i) rough, at rest: the page AS IT STANDS (the reach's own 0.05 given back as 0.050)
+     runs/SR/walk/0/tick = 100
+     runs/SR/walk/0/heldTicks = 0
+     runs/SR/walk/1/tick = 110
+     runs/SR/walk/1/heldTicks = 0
+     runs/SR/walk/2/tick = 120
+     runs/SR/walk/2/heldTicks = 0
+     runs/SR/walk/3/tick = 130
+     runs/SR/walk/3/heldTicks = 0
+     runs/SR/walk/4/tick = 140
+     runs/SR/walk/4/heldTicks = 10
+     runs/SR/walk/5/tick = 150
+     runs/SR/walk/5/heldTicks = 20
+     runs/SR/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = SR
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3489212
+     headAnswers/0/sha256 = 6d6ee6fb
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 2603d339
+     stills/0/file/tickAfter = 190
+  json SRL.record.json
+     what = B7709: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/SRL/zero/asked = (iii) rough, at his laugh's hold (tick 3671, F1.34): the page AS IT STANDS (0.05 given back as 0.050)
+     runs/SRL/walk/0/tick = 400
+     runs/SRL/walk/0/heldTicks = 0
+     runs/SRL/walk/1/tick = 800
+     runs/SRL/walk/1/heldTicks = 0
+     runs/SRL/walk/2/tick = 1200
+     runs/SRL/walk/2/heldTicks = 0
+     runs/SRL/walk/3/tick = 1600
+     runs/SRL/walk/3/heldTicks = 0
+     runs/SRL/walk/4/tick = 2000
+     runs/SRL/walk/4/heldTicks = 0
+     runs/SRL/walk/5/tick = 2400
+     runs/SRL/walk/5/heldTicks = 0
+     runs/SRL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = SRL
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3489212
+     headAnswers/0/sha256 = 6d6ee6fb
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 1d74f4c4
+     stills/0/file/tickAfter = 3671
+## /dev/shm/s1/b7735
+  png   2774393  ZF.ZF.film.night.later.s3.t190.png
+  json ZF.record.json
+     what = B7735: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/ZF/zero/asked = film, at rest: X2's texts (reach 5.0, grade 1.728, 2.519, 2.316)
+     runs/ZF/walk/0/tick = 100
+     runs/ZF/walk/0/heldTicks = 0
+     runs/ZF/walk/1/tick = 110
+     runs/ZF/walk/1/heldTicks = 0
+     runs/ZF/walk/2/tick = 120
+     runs/ZF/walk/2/heldTicks = 0
+     runs/ZF/walk/3/tick = 130
+     runs/ZF/walk/3/heldTicks = 0
+     runs/ZF/walk/4/tick = 140
+     runs/ZF/walk/4/heldTicks = 10
+     runs/ZF/walk/5/tick = 150
+     runs/ZF/walk/5/heldTicks = 20
+     runs/ZF/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = ZF
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = a53946ed
+     stills/0/file/tickAfter = 190
+  json ZR.record.json
+     what = B7735: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+  json boxes.json
+     what = B7709 5 (i): PATCH and CHEEK riding ONE similarity of his head's marks, still to still; kept px; the copy not opened
+     sets at rest, px/PATCH = 2011
+     sets at rest, px/CHEEK = 1527
+     chains/zFilmRest/hops/0/scale = 1.0003
+     chains/zFilmRest/skin clipped under the head's mask = 0
+  json table.after.json
+     what = B7735: one table; kept px and sums; the copy not opened
+     cells/0/tier = film
+     cells/0/pose = rest
+     cells/0/sets = asFilmRest
+     cells/1/tier = film
+     cells/1/pose = rest
+     cells/1/sets = x1FilmRest
+     cells/2/tier = film
+     cells/2/pose = rest
+     cells/2/sets = zFilmRest
+     cells/3/tier = film
+     cells/3/pose = rest
+     cells/3/sets = x1FilmRest
+  json table.before.json
+     what = B7735: one table; kept px and sums; the copy not opened
+     cells/0/tier = film
+     cells/0/pose = rest
+     cells/0/sets = asFilmRest
+     cells/1/tier = rough
+     cells/1/pose = rest
+     cells/1/sets = asRoughRest
+     cells/2/tier = film
+     cells/2/pose = laugh
+     cells/2/sets = asFilmLaugh
+     cells/3/tier = rough
+     cells/3/pose = laugh
+     cells/3/sets = asRoughLaugh
+     cells/4/tier = film
+     cells/4/pose = rest
+     cells/4/sets = x1FilmRest
+     cells/5/tier = rough
+     cells/5/pose = rest
+     cells/5/sets = x1RoughRest
+     red is cut at 1 on his chin's paint down to a grade of (rough, film)/0 = 1.397
+     red is cut at 1 on his chin's paint down to a grade of (rough, film)/1 = 1.403
+  json table.trials.json
+     what = B7735: one table; kept px and sums; the copy not opened
+     cells/0/tier = film
+     cells/0/pose = rest
+     cells/0/sets = asFilmRest
+     cells/1/tier = film
+     cells/1/pose = rest
+     cells/1/sets = asFilmRest
+     cells/2/tier = film
+     cells/2/pose = rest
+     cells/2/sets = asFilmRest
+     cells/3/tier = film
+     cells/3/pose = rest
+     cells/3/sets = asFilmRest
+     cells/4/tier = film
+     cells/4/pose = rest
+     cells/4/sets = asFilmRest
+     cells/5/tier = film
+     cells/5/pose = rest
+     cells/5/sets = asFilmRest
+## /dev/shm/s1/b7743
+  png   2744370  WL.WL.film.night.later.s3.t3671.png
+  png   2832189  WR.WR.rough.night.later.s3.t190.png
+  png   2804704  WRL.WRL.rough.night.later.s3.t3671.png
+  png   2744397  ZL.ZL.film.night.later.s3.t3671.png
+  png   2832403  ZR.ZR.rough.night.later.s3.t190.png
+  png   2805359  ZRL.ZRL.rough.night.later.s3.t3671.png
+  json WL.record.json
+     what = B7743: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/WL/zero/asked = film, at his laugh's hold (tick 3671, F1.34): the reach 5.0 ALONE, the grade as it stands
+     runs/WL/walk/0/tick = 400
+     runs/WL/walk/0/heldTicks = 0
+     runs/WL/walk/1/tick = 800
+     runs/WL/walk/1/heldTicks = 0
+     runs/WL/walk/2/tick = 1200
+     runs/WL/walk/2/heldTicks = 0
+     runs/WL/walk/3/tick = 1600
+     runs/WL/walk/3/heldTicks = 0
+     runs/WL/walk/4/tick = 2000
+     runs/WL/walk/4/heldTicks = 0
+     runs/WL/walk/5/tick = 2400
+     runs/WL/walk/5/heldTicks = 0
+     runs/WL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = WL
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = d24ed9ed
+     stills/0/file/tickAfter = 3671
+  json WR.record.json
+     what = B7743: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/WR/zero/asked = rough, at rest: the reach 5.0 ALONE, the grade as it stands (1.92, 2.48, 2.28)
+     runs/WR/walk/0/tick = 100
+     runs/WR/walk/0/heldTicks = 0
+     runs/WR/walk/1/tick = 110
+     runs/WR/walk/1/heldTicks = 0
+     runs/WR/walk/2/tick = 120
+     runs/WR/walk/2/heldTicks = 0
+     runs/WR/walk/3/tick = 130
+     runs/WR/walk/3/heldTicks = 0
+     runs/WR/walk/4/tick = 140
+     runs/WR/walk/4/heldTicks = 10
+     runs/WR/walk/5/tick = 150
+     runs/WR/walk/5/heldTicks = 20
+     runs/WR/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = WR
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3489212
+     headAnswers/0/sha256 = 6d6ee6fb
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 20abe54e
+     stills/0/file/tickAfter = 190
+  json WRL.record.json
+     what = B7743: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/WRL/zero/asked = rough, at his laugh's hold (tick 3671, F1.34): the reach 5.0 ALONE, the grade as it stands
+     runs/WRL/walk/0/tick = 400
+     runs/WRL/walk/0/heldTicks = 0
+     runs/WRL/walk/1/tick = 800
+     runs/WRL/walk/1/heldTicks = 0
+     runs/WRL/walk/2/tick = 1200
+     runs/WRL/walk/2/heldTicks = 0
+     runs/WRL/walk/3/tick = 1600
+     runs/WRL/walk/3/heldTicks = 0
+     runs/WRL/walk/4/tick = 2000
+     runs/WRL/walk/4/heldTicks = 0
+     runs/WRL/walk/5/tick = 2400
+     runs/WRL/walk/5/heldTicks = 0
+     runs/WRL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = WRL
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3489212
+     headAnswers/0/sha256 = 6d6ee6fb
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 0ff9c863
+     stills/0/file/tickAfter = 3671
+  json ZL.record.json
+     what = B7743: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/ZL/zero/asked = film, at his laugh's hold (tick 3671, F1.34): X2's texts
+     runs/ZL/walk/0/tick = 400
+     runs/ZL/walk/0/heldTicks = 0
+     runs/ZL/walk/1/tick = 800
+     runs/ZL/walk/1/heldTicks = 0
+     runs/ZL/walk/2/tick = 1200
+     runs/ZL/walk/2/heldTicks = 0
+     runs/ZL/walk/3/tick = 1600
+     runs/ZL/walk/3/heldTicks = 0
+     runs/ZL/walk/4/tick = 2000
+     runs/ZL/walk/4/heldTicks = 0
+     runs/ZL/walk/5/tick = 2400
+     runs/ZL/walk/5/heldTicks = 0
+     runs/ZL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = ZL
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 21bddc8a
+     stills/0/file/tickAfter = 3671
+  json ZR.record.json
+     what = B7743: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/ZR/zero/asked = rough, at rest: X2's texts (reach 5.0, grade 1.728, 2.519, 2.316)
+     runs/ZR/walk/0/tick = 100
+     runs/ZR/walk/0/heldTicks = 0
+     runs/ZR/walk/1/tick = 110
+     runs/ZR/walk/1/heldTicks = 0
+     runs/ZR/walk/2/tick = 120
+     runs/ZR/walk/2/heldTicks = 0
+     runs/ZR/walk/3/tick = 130
+     runs/ZR/walk/3/heldTicks = 0
+     runs/ZR/walk/4/tick = 140
+     runs/ZR/walk/4/heldTicks = 10
+     runs/ZR/walk/5/tick = 150
+     runs/ZR/walk/5/heldTicks = 20
+     runs/ZR/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = ZR
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3489212
+     headAnswers/0/sha256 = 6d6ee6fb
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = f51833c1
+     stills/0/file/tickAfter = 190
+  json ZRL.record.json
+     what = B7743: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/ZRL/zero/asked = rough, at his laugh's hold (tick 3671, F1.34): X2's texts
+     runs/ZRL/walk/0/tick = 400
+     runs/ZRL/walk/0/heldTicks = 0
+     runs/ZRL/walk/1/tick = 800
+     runs/ZRL/walk/1/heldTicks = 0
+     runs/ZRL/walk/2/tick = 1200
+     runs/ZRL/walk/2/heldTicks = 0
+     runs/ZRL/walk/3/tick = 1600
+     runs/ZRL/walk/3/heldTicks = 0
+     runs/ZRL/walk/4/tick = 2000
+     runs/ZRL/walk/4/heldTicks = 0
+     runs/ZRL/walk/5/tick = 2400
+     runs/ZRL/walk/5/heldTicks = 0
+     runs/ZRL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = ZRL
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3489212
+     headAnswers/0/sha256 = 6d6ee6fb
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 5d7ad075
+     stills/0/file/tickAfter = 3671
+  json boxes.json
+     what = B7709 5 (i): PATCH and CHEEK riding ONE similarity of his head's marks, still to still; kept px; the copy not opened
+     sets at rest, px/PATCH = 2011
+     sets at rest, px/CHEEK = 1527
+     chains/zRoughRest/hops/0/scale = 0.9995
+     chains/zRoughRest/skin clipped under the head's mask = 23
+     chains/zFilmLaugh/hops/0/scale = 0.9823
+     chains/zFilmLaugh/skin clipped under the head's mask = 0
+     chains/zRoughLaugh/hops/0/scale = 0.9995
+     chains/zRoughLaugh/hops/1/scale = 0.9784
+     chains/zRoughLaugh/skin clipped under the head's mask = 0
+     chains/wRoughRest/hops/0/scale = 0.9993
+     chains/wRoughRest/skin clipped under the head's mask = 35
+     chains/wFilmLaugh/hops/0/scale = 0.9919
+     chains/wFilmLaugh/skin clipped under the head's mask = 0
+     chains/wRoughLaugh/hops/0/scale = 0.9993
+     chains/wRoughLaugh/hops/1/scale = 0.9762
+     chains/wRoughLaugh/skin clipped under the head's mask = 0
+  json clip.after.json
+     what = B7743 3 (ii): red and level over the copy's, all px and with the clipped px left out
+     cells/0/sets = asFilmRest
+     cells/1/sets = x1FilmRest
+     cells/2/sets = zFilmRest
+     cells/3/sets = asFilmLaugh
+     cells/4/sets = wFilmLaugh
+     cells/5/sets = zFilmLaugh
+  json clip.json
+     what = B7743 3 (ii): red and level over the copy's, all px and with the clipped px left out
+     cells/0/sets = asFilmRest
+     cells/1/sets = asRoughRest
+     cells/2/sets = asFilmLaugh
+     cells/3/sets = asRoughLaugh
+     cells/4/sets = x1FilmRest
+     cells/5/sets = zFilmRest
+  json table.after.json
+     what = B7735: one table; kept px and sums; the copy not opened
+     cells/0/tier = film
+     cells/0/pose = rest
+     cells/0/sets = asFilmRest
+     cells/1/tier = film
+     cells/1/pose = rest
+     cells/1/sets = x1FilmRest
+     cells/2/tier = film
+     cells/2/pose = rest
+     cells/2/sets = zFilmRest
+     cells/3/tier = film
+     cells/3/pose = laugh
+     cells/3/sets = asFilmLaugh
+     cells/4/tier = film
+     cells/4/pose = laugh
+     cells/4/sets = wFilmLaugh
+     cells/5/tier = film
+     cells/5/pose = laugh
+     cells/5/sets = zFilmLaugh
+## /dev/shm/s1/b7753
+  png   2774947  QF.QF.film.night.later.s3.t190.png
+  png   2744987  QL.QL.film.night.later.s3.t3671.png
+  png   2805660  QRL.QRL.rough.night.later.s3.t3671.png
+  json QF.record.json
+     what = B7753: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/QF/zero/asked = film, at rest: the reach 5.0, the grade 1.2, 2.579, 2.371
+     runs/QF/walk/0/tick = 100
+     runs/QF/walk/0/heldTicks = 0
+     runs/QF/walk/1/tick = 110
+     runs/QF/walk/1/heldTicks = 0
+     runs/QF/walk/2/tick = 120
+     runs/QF/walk/2/heldTicks = 0
+     runs/QF/walk/3/tick = 130
+     runs/QF/walk/3/heldTicks = 0
+     runs/QF/walk/4/tick = 140
+     runs/QF/walk/4/heldTicks = 10
+     runs/QF/walk/5/tick = 150
+     runs/QF/walk/5/heldTicks = 20
+     runs/QF/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = QF
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 74f36381
+     stills/0/file/tickAfter = 190
+  json QL.record.json
+     what = B7753: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/QL/zero/asked = film, at his laugh's hold (tick 3671, F1.34): the reach 5.0, the grade 1.2, 2.579, 2.371
+     runs/QL/walk/0/tick = 400
+     runs/QL/walk/0/heldTicks = 0
+     runs/QL/walk/1/tick = 800
+     runs/QL/walk/1/heldTicks = 0
+     runs/QL/walk/2/tick = 1200
+     runs/QL/walk/2/heldTicks = 0
+     runs/QL/walk/3/tick = 1600
+     runs/QL/walk/3/heldTicks = 0
+     runs/QL/walk/4/tick = 2000
+     runs/QL/walk/4/heldTicks = 0
+     runs/QL/walk/5/tick = 2400
+     runs/QL/walk/5/heldTicks = 0
+     runs/QL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = QL
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 7731296
+     headAnswers/0/sha256 = db9ba1f1
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 1b70d520
+     stills/0/file/tickAfter = 3671
+  json QRL.record.json
+     what = B7753: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/QRL/zero/asked = rough, at his laugh's hold (tick 3671, F1.34): the reach 5.0, the grade 1.2, 2.579, 2.371
+     runs/QRL/walk/0/tick = 400
+     runs/QRL/walk/0/heldTicks = 0
+     runs/QRL/walk/1/tick = 800
+     runs/QRL/walk/1/heldTicks = 0
+     runs/QRL/walk/2/tick = 1200
+     runs/QRL/walk/2/heldTicks = 0
+     runs/QRL/walk/3/tick = 1600
+     runs/QRL/walk/3/heldTicks = 0
+     runs/QRL/walk/4/tick = 2000
+     runs/QRL/walk/4/heldTicks = 0
+     runs/QRL/walk/5/tick = 2400
+     runs/QRL/walk/5/heldTicks = 0
+     runs/QRL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = QRL
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3489212
+     headAnswers/0/sha256 = 6d6ee6fb
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = b4f8d03c
+     stills/0/file/tickAfter = 3671
+  json boxes.json
+     what = B7709 5 (i): PATCH and CHEEK riding ONE similarity of his head's marks, still to still; kept px; the copy not opened
+     sets at rest, px/PATCH = 2011
+     sets at rest, px/CHEEK = 1527
+     chains/qFilmRest/hops/0/scale = 1.0003
+     chains/qFilmRest/skin clipped under the head's mask = 0
+     chains/qFilmLaugh/hops/0/scale = 0.9817
+     chains/qFilmLaugh/skin clipped under the head's mask = 0
+     chains/qRoughLaugh/hops/0/scale = 0.9768
+     chains/qRoughLaugh/skin clipped under the head's mask = 0
+  json p4_res.json
+  json sum.json
+     what = B7753 2 (i) to (iv): sums; nothing drawn, no test run
+     partings/rough/shapes on the node head = 57
+     partings/film/shapes on the node head = 67
+      = 1 on the carried means of the light's builder's box/rough/carried/0 = 176.7
+      = 1 on the carried means of the light's builder's box/rough/carried/1 = 113.9
+      = 1 on the carried means of the light's builder's box/rough/carried/2 = 83.5
+     w = 1 on the carried means of the light's builder's box/rough/by sum/0 = 126.8
+     w = 1 on the carried means of the light's builder's box/rough/by sum/1 = 59.6
+     w = 1 on the carried means of the light's builder's box/rough/by sum/2 = 32.0
+     = 1 on the carried means of the light's builder's box/rough/the fall/0 = 49.9
+     = 1 on the carried means of the light's builder's box/rough/the fall/1 = 54.3
+     = 1 on the carried means of the light's builder's box/rough/the fall/2 = 51.5
+     w = 1 on the carried means of the light's builder's box/film/carried/0 = 175.3
+     w = 1 on the carried means of the light's builder's box/film/carried/1 = 114.9
+     w = 1 on the carried means of the light's builder's box/film/carried/2 = 85.5
+      w = 1 on the carried means of the light's builder's box/film/by sum/0 = 125.5
+      w = 1 on the carried means of the light's builder's box/film/by sum/1 = 60.4
+      w = 1 on the carried means of the light's builder's box/film/by sum/2 = 33.0
+      = 1 on the carried means of the light's builder's box/film/the fall/0 = 49.8
+      = 1 on the carried means of the light's builder's box/film/the fall/1 = 54.5
+      = 1 on the carried means of the light's builder's box/film/the fall/2 = 52.5
+     /the page, film/the rest px scaled to the laugh's level and toned: red = 1.268
+     the page, rough/the rest px scaled to the laugh's level and toned: red = 1.296
+     ach alone, film/the rest px scaled to the laugh's level and toned: red = 1.386
+     ch alone, rough/the rest px scaled to the laugh's level and toned: red = 1.404
+      laugh/X2, film/the rest px scaled to the laugh's level and toned: red = 1.288
+     laugh/X2, rough/the rest px scaled to the laugh's level and toned: red = 1.298
+## /dev/shm/s1/b7756
+  png    355850  page_laugh.png
+  png    347978  page_rest.png
+  png    182886  paint_beside_still.png
+## /dev/shm/s1/b7764
+  png   2781015  KF.KF.film.night.later.s3.t190.png
+  png   2750737  KL.KL.film.night.later.s3.t3671.png
+  png   2844490  KR.KR.rough.night.later.s3.t190.png
+  png   2817321  KRL.KRL.rough.night.later.s3.t3671.png
+  json KF.record.json
+     what = B7764: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/KF/zero/asked = film, at rest: the page as it stands, the head a scratch head (the blotch repainted)
+     runs/KF/scratch/file = /dev/shm/s1/b7764/donnie-head.film.scratch.glb
+     runs/KF/scratch/bytes = 8227792
+     runs/KF/scratch/sha256 = 98373319
+     runs/KF/walk/0/tick = 100
+     runs/KF/walk/0/heldTicks = 0
+     runs/KF/walk/1/tick = 110
+     runs/KF/walk/1/heldTicks = 0
+     runs/KF/walk/2/tick = 120
+     runs/KF/walk/2/heldTicks = 0
+     runs/KF/walk/3/tick = 130
+     runs/KF/walk/3/heldTicks = 0
+     runs/KF/walk/4/tick = 140
+     runs/KF/walk/4/heldTicks = 10
+     runs/KF/walk/5/tick = 150
+     runs/KF/walk/5/heldTicks = 20
+     runs/KF/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = KF
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 8227792
+     headAnswers/0/sha256 = 98373319
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 31c63744
+     stills/0/file/tickAfter = 190
+  json KL.record.json
+     what = B7764: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/KL/zero/asked = film, at his laugh's hold (tick 3671, F1.34): the page as it stands, the head a scratch head (the blotch repainted)
+     runs/KL/scratch/file = /dev/shm/s1/b7764/donnie-head.film.scratch.glb
+     runs/KL/scratch/bytes = 8227792
+     runs/KL/scratch/sha256 = 98373319
+     runs/KL/walk/0/tick = 400
+     runs/KL/walk/0/heldTicks = 0
+     runs/KL/walk/1/tick = 800
+     runs/KL/walk/1/heldTicks = 0
+     runs/KL/walk/2/tick = 1200
+     runs/KL/walk/2/heldTicks = 0
+     runs/KL/walk/3/tick = 1600
+     runs/KL/walk/3/heldTicks = 0
+     runs/KL/walk/4/tick = 2000
+     runs/KL/walk/4/heldTicks = 0
+     runs/KL/walk/5/tick = 2400
+     runs/KL/walk/5/heldTicks = 0
+     runs/KL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = KL
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 8227792
+     headAnswers/0/sha256 = 98373319
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = b034f392
+     stills/0/file/tickAfter = 3671
+  json KR.record.json
+     what = B7764: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/KR/zero/asked = rough, at rest: the page as it stands, the head a scratch head (the blotch repainted)
+     runs/KR/scratch/file = /dev/shm/s1/b7764/donnie-head.rough.scratch.glb
+     runs/KR/scratch/bytes = 3958392
+     runs/KR/scratch/sha256 = 9364b63e
+     runs/KR/walk/0/tick = 100
+     runs/KR/walk/0/heldTicks = 0
+     runs/KR/walk/1/tick = 110
+     runs/KR/walk/1/heldTicks = 0
+     runs/KR/walk/2/tick = 120
+     runs/KR/walk/2/heldTicks = 0
+     runs/KR/walk/3/tick = 130
+     runs/KR/walk/3/heldTicks = 0
+     runs/KR/walk/4/tick = 140
+     runs/KR/walk/4/heldTicks = 10
+     runs/KR/walk/5/tick = 150
+     runs/KR/walk/5/heldTicks = 20
+     runs/KR/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = KR
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3958392
+     headAnswers/0/sha256 = 9364b63e
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 947cce62
+     stills/0/file/tickAfter = 190
+  json KRL.record.json
+     what = B7764: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/KRL/zero/asked = rough, at his laugh's hold (tick 3671, F1.34): the page as it stands, the head a scratch head (the blotch repainted)
+     runs/KRL/scratch/file = /dev/shm/s1/b7764/donnie-head.rough.scratch.glb
+     runs/KRL/scratch/bytes = 3958392
+     runs/KRL/scratch/sha256 = 9364b63e
+     runs/KRL/walk/0/tick = 400
+     runs/KRL/walk/0/heldTicks = 0
+     runs/KRL/walk/1/tick = 800
+     runs/KRL/walk/1/heldTicks = 0
+     runs/KRL/walk/2/tick = 1200
+     runs/KRL/walk/2/heldTicks = 0
+     runs/KRL/walk/3/tick = 1600
+     runs/KRL/walk/3/heldTicks = 0
+     runs/KRL/walk/4/tick = 2000
+     runs/KRL/walk/4/heldTicks = 0
+     runs/KRL/walk/5/tick = 2400
+     runs/KRL/walk/5/heldTicks = 0
+     runs/KRL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = KRL
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3958392
+     headAnswers/0/sha256 = 9364b63e
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 5e5a7149
+     stills/0/file/tickAfter = 3671
+## /dev/shm/s1/b7827
+  png   2781208  MF.MF.film.night.later.s3.t190.png
+  png   2750917  ML.ML.film.night.later.s3.t3671.png
+  png   2844645  MR.MR.rough.night.later.s3.t190.png
+  png   2817509  MRL.MRL.rough.night.later.s3.t3671.png
+  png    860702  sidefit.A.look.png
+  png   1864507  sidefit.copy.look.png
+  png   1456749  sidefit.trial.look.png
+  json MF.record.json
+     what = B7827: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/MF/zero/asked = film, at rest: the page as it stands, the head a scratch head (cheek patch red by 1.35, green and blue by 1.65; jaw patch red by 0.85)
+     runs/MF/scratch/file = /dev/shm/s1/b7809/donnie-head.film.scratch.glb
+     runs/MF/scratch/bytes = 8231364
+     runs/MF/scratch/sha256 = 7e75aed7
+     runs/MF/walk/0/tick = 100
+     runs/MF/walk/0/heldTicks = 0
+     runs/MF/walk/1/tick = 110
+     runs/MF/walk/1/heldTicks = 0
+     runs/MF/walk/2/tick = 120
+     runs/MF/walk/2/heldTicks = 0
+     runs/MF/walk/3/tick = 130
+     runs/MF/walk/3/heldTicks = 0
+     runs/MF/walk/4/tick = 140
+     runs/MF/walk/4/heldTicks = 10
+     runs/MF/walk/5/tick = 150
+     runs/MF/walk/5/heldTicks = 20
+     runs/MF/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = MF
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 8231364
+     headAnswers/0/sha256 = 7e75aed7
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 07283d00
+     stills/0/file/tickAfter = 190
+  json ML.record.json
+     what = B7827: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/ML/zero/asked = film, at his laugh's hold (tick 3671, F1.34): the page as it stands, the head a scratch head (cheek patch red by 1.35, green and blue by 1.65; jaw patch red by 
+     runs/ML/scratch/file = /dev/shm/s1/b7809/donnie-head.film.scratch.glb
+     runs/ML/scratch/bytes = 8231364
+     runs/ML/scratch/sha256 = 7e75aed7
+     runs/ML/walk/0/tick = 400
+     runs/ML/walk/0/heldTicks = 0
+     runs/ML/walk/1/tick = 800
+     runs/ML/walk/1/heldTicks = 0
+     runs/ML/walk/2/tick = 1200
+     runs/ML/walk/2/heldTicks = 0
+     runs/ML/walk/3/tick = 1600
+     runs/ML/walk/3/heldTicks = 0
+     runs/ML/walk/4/tick = 2000
+     runs/ML/walk/4/heldTicks = 0
+     runs/ML/walk/5/tick = 2400
+     runs/ML/walk/5/heldTicks = 0
+     runs/ML/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = film
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = ML
+     headAnswers/0/url = /assets/men/donnie-head.film.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 8231364
+     headAnswers/0/sha256 = 7e75aed7
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 6e3f904a
+     stills/0/file/tickAfter = 3671
+  json MR.record.json
+     what = B7827: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/MR/zero/asked = rough, at rest: the page as it stands, the head a scratch head (cheek patch red by 1.35, green and blue by 1.65; jaw patch red by 0.85)
+     runs/MR/scratch/file = /dev/shm/s1/b7809/donnie-head.rough.scratch.glb
+     runs/MR/scratch/bytes = 3964904
+     runs/MR/scratch/sha256 = be5fdd6f
+     runs/MR/walk/0/tick = 100
+     runs/MR/walk/0/heldTicks = 0
+     runs/MR/walk/1/tick = 110
+     runs/MR/walk/1/heldTicks = 0
+     runs/MR/walk/2/tick = 120
+     runs/MR/walk/2/heldTicks = 0
+     runs/MR/walk/3/tick = 130
+     runs/MR/walk/3/heldTicks = 0
+     runs/MR/walk/4/tick = 140
+     runs/MR/walk/4/heldTicks = 10
+     runs/MR/walk/5/tick = 150
+     runs/MR/walk/5/heldTicks = 20
+     runs/MR/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = MR
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3964904
+     headAnswers/0/sha256 = be5fdd6f
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = efd4f59f
+     stills/0/file/tickAfter = 190
+  json MRL.record.json
+     what = B7827: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/MRL/zero/asked = rough, at his laugh's hold (tick 3671, F1.34): the page as it stands, the head a scratch head (cheek patch red by 1.35, green and blue by 1.65; jaw patch red by
+     runs/MRL/scratch/file = /dev/shm/s1/b7809/donnie-head.rough.scratch.glb
+     runs/MRL/scratch/bytes = 3964904
+     runs/MRL/scratch/sha256 = be5fdd6f
+     runs/MRL/walk/0/tick = 400
+     runs/MRL/walk/0/heldTicks = 0
+     runs/MRL/walk/1/tick = 800
+     runs/MRL/walk/1/heldTicks = 0
+     runs/MRL/walk/2/tick = 1200
+     runs/MRL/walk/2/heldTicks = 0
+     runs/MRL/walk/3/tick = 1600
+     runs/MRL/walk/3/heldTicks = 0
+     runs/MRL/walk/4/tick = 2000
+     runs/MRL/walk/4/heldTicks = 0
+     runs/MRL/walk/5/tick = 2400
+     runs/MRL/walk/5/heldTicks = 0
+     runs/MRL/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.140) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = MRL
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3964904
+     headAnswers/0/sha256 = be5fdd6f
+     stills/0/tick = 3671
+     stills/0/night/tick = 3671
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 69c80710
+     stills/0/file/tickAfter = 3671
+  json light_paper.json
+     sha = 035dd21f00561bd1752b06700bee90e76af74a3f
+     url = https://api.github.com/repos/BrandonChurch93/VR-Poker/contents/scratch/world_light_b7675/PAPER_b7825_item2_ii.md?ref=agent/world-light-b7768-neck
+     html_url = https://github.com/BrandonChurch93/VR-Poker/blob/agent/world-light-b7768-neck/scratch/world_light_b7675/PAPER_b7825_item2_ii.md
+     git_url = https://api.github.com/repos/BrandonChurch93/VR-Poker/git/blobs/035dd21f00561bd1752b06700bee90e76af74a3f
+     download_url = https://raw.githubusercontent.com/BrandonChurch93/VR-Poker/agent/world-light-b7768-neck/scratch/world_light_b7675/PAPER_b7825_item2_ii.md
+  json sidefit_trial.reads.json
+     what = B7827 5 (ii): the side picture's boxes by a fit on item 4's copy: five ways beside the marks; the reads by the measure of record on burnt px; no start, nothing 
+     sha256, first 8 = none (made in memory)
+     the marks' own map (A px to copy px): scale x, y; shift/0 = 1.1395
+     the marks' own map (A px to copy px): scale x, y; shift/1 = 1.2143
+     the marks' own map (A px to copy px): scale x, y; shift/2 = 25.6047
+     the marks' own map (A px to copy px): scale x, y; shift/3 = -366.7143
+     ways/M, the marks (as of record)/scale x, y/0 = 1.1395
+     ways/M, the marks (as of record)/scale x, y/1 = 1.2143
+     ays/M, the marks (as of record)/score (the two greys on the head's px) = 0.977
+     rks (as of record)/burnt share (a channel at 255): cheek, jaw, under/0 = 0.0
+     rks (as of record)/burnt share (a channel at 255): cheek, jaw, under/1 = 0.0
+     rks (as of record)/burnt share (a channel at 255): cheek, jaw, under/2 = 0.0
+     ways/M, the marks (as of record)/share left out as dark/0 = 0.0
+     ways/M, the marks (as of record)/share left out as dark/1 = 0.0
+     ways/M, the marks (as of record)/share left out as dark/2 = 0.005
+     f record)/as placed: one, two, three lightness, three red over green/0 = 1.3676
+     f record)/as placed: one, two, three lightness, three red over green/1 = 0.7729
+     f record)/as placed: one, two, three lightness, three red over green/2 = 0.9779
+     f record)/as placed: one, two, three lightness, three red over green/3 = 1.0399
+     s, least and most: one, two, three lightness, three red over green/0/0 = 1.3139
+     s, least and most: one, two, three lightness, three red over green/0/1 = 1.42
+     s, least and most: one, two, three lightness, three red over green/1/0 = 0.7325
+     s, least and most: one, two, three lightness, three red over green/1/1 = 0.811
+     s, least and most: one, two, three lightness, three red over green/2/0 = 0.952
+     s, least and most: one, two, three lightness, three red over green/2/1 = 1.0294
+     s, least and most: one, two, three lightness, three red over green/3/0 = 1.0073
+     s, least and most: one, two, three lightness, three red over green/3/1 = 1.0622
+     ways/F, features (SIFT, a 2D affine by RANSAC)/scale x, y/0 = 1.1373
+     ways/F, features (SIFT, a 2D affine by RANSAC)/scale x, y/1 = 1.2149
+     s (SIFT, a 2D affine by RANSAC)/score (the two greys on the head's px) = 0.9767
+      affine by RANSAC)/burnt share (a channel at 255): cheek, jaw, under/0 = 0.0
+      affine by RANSAC)/burnt share (a channel at 255): cheek, jaw, under/1 = 0.0
+      affine by RANSAC)/burnt share (a channel at 255): cheek, jaw, under/2 = 0.0
+     ays/F, features (SIFT, a 2D affine by RANSAC)/share left out as dark/0 = 0.0
+     ays/F, features (SIFT, a 2D affine by RANSAC)/share left out as dark/1 = 0.0
+     ays/F, features (SIFT, a 2D affine by RANSAC)/share left out as dark/2 = 0.0156
+     y RANSAC)/as placed: one, two, three lightness, three red over green/0 = 1.3755
+     y RANSAC)/as placed: one, two, three lightness, three red over green/1 = 0.765
+     y RANSAC)/as placed: one, two, three lightness, three red over green/2 = 0.9904
+     y RANSAC)/as placed: one, two, three lightness, three red over green/3 = 1.0329
+## /dev/shm/s1/b7869
+  png   2845980  MR0.MR0.rough.night.later.s3.t190.png
+  png   2845764  SR0.SR0.rough.night.later.s3.t190.png
+  json MR0.record.json
+     what = B7869: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/MR0/zero/asked = rough, at rest: Donnie's feltStrength (lights.ts 160) served as 0.00; the head a scratch head (cheek patch red by 1.35, green and blue by 1.65; jaw patch red by
+     runs/MR0/scratch/file = /dev/shm/s1/b7809/donnie-head.rough.scratch.glb
+     runs/MR0/scratch/bytes = 3964904
+     runs/MR0/scratch/sha256 = be5fdd6f
+     runs/MR0/walk/0/tick = 100
+     runs/MR0/walk/0/heldTicks = 0
+     runs/MR0/walk/1/tick = 110
+     runs/MR0/walk/1/heldTicks = 0
+     runs/MR0/walk/2/tick = 120
+     runs/MR0/walk/2/heldTicks = 0
+     runs/MR0/walk/3/tick = 130
+     runs/MR0/walk/3/heldTicks = 0
+     runs/MR0/walk/4/tick = 140
+     runs/MR0/walk/4/heldTicks = 10
+     runs/MR0/walk/5/tick = 150
+     runs/MR0/walk/5/heldTicks = 20
+     runs/MR0/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.000) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = MR0
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3964904
+     headAnswers/0/sha256 = be5fdd6f
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = 0c2d65ae
+     stills/0/file/tickAfter = 190
+  json SR0.record.json
+     what = B7869: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO an
+     runs/SR0/zero/asked = rough, at rest: Donnie's feltStrength (lights.ts 160) served as 0.00; all else as shipped; the page's own head
+     runs/SR0/walk/0/tick = 100
+     runs/SR0/walk/0/heldTicks = 0
+     runs/SR0/walk/1/tick = 110
+     runs/SR0/walk/1/heldTicks = 0
+     runs/SR0/walk/2/tick = 120
+     runs/SR0/walk/2/heldTicks = 0
+     runs/SR0/walk/3/tick = 130
+     runs/SR0/walk/3/heldTicks = 0
+     runs/SR0/walk/4/tick = 140
+     runs/SR0/walk/4/heldTicks = 10
+     runs/SR0/walk/5/tick = 150
+     runs/SR0/walk/5/heldTicks = 20
+     runs/SR0/feltLines/kept = 2
+     /sal | diffuseColor.rgb * (uHeadFeltLamp * 0.190) * (hfShadow * hfFelt = 1
+     nnie | diffuseColor.rgb * (uHeadFeltLamp * 0.000) * (hfShadow * hfFelt = 1
+     tier = rough
+     fromTick = 100
+     lastTick = 600
+     holdTicks = 60
+     headAnswers/0/run = SR0
+     headAnswers/0/url = /assets/men/donnie-head.rough.glb
+     headAnswers/0/status = 200
+     headAnswers/0/bytes = 3489212
+     headAnswers/0/sha256 = 6d6ee6fb
+     stills/0/tick = 190
+     stills/0/night/tick = 190
+     stills/0/heldTicks = 60
+     stills/0/file/sha256 = cf19ebc3
+     stills/0/file/tickAfter = 190
+## /dev/shm/s1/v
+  png   1006612  first.png
+  png    468785  map.png
+  png   1472016  seat.off.png
+  png   1472008  seat.on.png
+  png    938957  sixteen.off.png
+  png    939908  sixteen.on.png
+  png   1006178  twin.png
