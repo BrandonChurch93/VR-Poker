@@ -9465,3 +9465,9 @@ So the least row of 45.368, in words, now whole: in tests/table.twonights.test.t
 FORECAST 1 (45.370): four parts, among them "stands", "rides" and one for going on: STOOD ("goes"); a part of its own for landed: STOOD ("landed"); null once the world's way is done too: STOOD, at l.169 (I wrote l.158, which is onMoveOf's first line: my line number FELL).
 SLIP: of handsteps.ts I read l.302 to l.310, three lines past the 6 I had named after the hit at l.296.
 Entries 1 and 2 of 45.369 are moved by paper; 3 to 6 stand. Nothing is taken off NOT MET; none added. No bar MET. Nothing named, offered or laid.
+
+## 45.373 (11:59:36 AM MT, Dec 14) mail sent 11:59:06 AM (mail.1159.txt); entry 3 of 45.369: sum38 NAMED, FORECAST first
+READS named: my own /dev/shm/b7798/sum35.py whole (46 lines) and the print's b.rows.txt. No file of the tree.
+sum38 (by sum, weak; zero starts): sum35's form (the piece stands until count K, then goes straight from where it lay to its way's end, eased 1-(1-u)^2, in max(12, ceil(2 x far / 0.05)) counts, the end's height read each count from what lies and what the world has laid to rest in that pile) fed with the print's own ten pieces: each one's first drawn place, its last place, its pile and the count the world lays it to rest (b.rows.txt), Donnie's lying piles four and three. Set beside the print: the count each piece is drawn over its last place on the felt, the drawn heights at +30, the pairs both landed in one another before the world's first rest, the rises of a landed piece.
+FORECAST: K = 4 gives the print's leaving (+4) by its making; the count over the felt agrees with the print's within 1 count for all ten; heights at +30 six at 761 and four at 767 mm; pairs 21 of 45; rises 21, each 6 mm. If so sum35's FORM stands by another road and its 105 was its piles alone.
+Nothing named, offered or laid. No bar MET.

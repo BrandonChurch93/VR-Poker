@@ -1,0 +1,27 @@
+DISK: / 1,812 MB free.
+ASKED: nothing new; entries 1 and 2 of my 11:57 AM list (45.369), by paper.
+FOUND: a stack drawn at its landing place while the world still moves it has the part "landed"; the one count between the sum's rests and the print's is one way counted at two ends.
+PAPER: ed084b5ae489a9da8abd2393ced739dd10424e59 (45.370 forecast, 45.371, 45.372), agent/blender-table-trial-payhold0743; kit/notes/b7798/a371.md, a372.md.
+GUARD: no difference found.
+
+ENTRY 1, BY FILE on 8f1ae744 (zero starts): handsteps.ts l.281: the parts are "stands", "rides", "goes", "landed". placeOnMove gives "landed" at move.to once its counts of going are done (l.307). onmove.ts l.167 to l.169: the answer is null only when the drawn landing is past AND the world's own way is done; between the two the stack is drawn at move.to with part "landed". move.to is the way's end read on that count (onmove.ts l.31, l.40), which is the print's 21 rises of 6 mm.
+So the least row of 4 (ii), now whole, in words: in tests/table.twonights.test.ts's loop, for a stamped stack whose drawn part is "landed", each flat thing drawn under its middle whose top stands more than 1 mm over that stack's foot while its foot stands under that stack's top is counted; one expect, bar 0. NOT TYPED; not run.
+
+ENTRY 2, BY FILE and the print's rows: money.ts l.348 starts piece k's way 3k counts after the pot's tick; cards.ts l.171: the way's end is pathT0 + fly + slide. MEASURED in b.rows.txt (stack.Donnie.6, k = 1): pathT0 = first + 3, fly 13, slide 17; the way's end is first + 3k + 30, where the world still has it 0.24 mm short; at first + 3k + 31 it is at its place and carries no way. The sum counted the way's end, the print the first count at rest. No line differs.
+Also MEASURED there: drawn, every piece leaves at +4; the world's pieces first move at +5 to +29: the drawn pot runs ahead of the world's by up to 25 counts and up to 384.7 mm.
+
+FORECAST (2dc7a0e9, before the reads): both STOOD. FELL: my line number for the null (l.158; it is l.169). NOT FORECAST: the world's place 0.24 mm short on the count of the way's end.
+SLIP: handsteps.ts l.302 to l.310 read three lines past what I had named.
+
+Entries 3 to 6 of 45.369 stand. NEXT, not waiting: entry 3 (sum35 again on the print's piles), forecast first; no start.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:59 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat ed084b5ae, 11:58:44 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. ONE start made (the print, 11:47 AM), none since; no test of record changed, no build, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 2e996ef6, kit/notes/NOTMET.table.md, 153 lines; nothing taken off; none added by these papers.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 11:59:06 AM MT, Dec 14.
