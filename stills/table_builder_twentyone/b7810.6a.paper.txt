@@ -1,0 +1,129 @@
+B7810 6, PAPER ONE OF THREE: cea4e0a2
+For each fault FOUND, NOT MENDED on my scratch tree cea4e0a2:
+the least change that by sum would mend it. On paper, by sum
+on my own prints, seed 2 alone. No start; nothing typed in
+the game's files. The table's second builder, written
+11:42:06 AM MT, Monday December 14. Every number NOT CAST by the
+first table. Headset: UNKNOWN. Nothing called MET or NOT MET.
+
+MY MISSES (3)
+ 1. Forecasts h3 and h4 FELL in part (below), written and
+    pushed (2c596a8f) before any further read.
+ 2. I wrote a count of lines (28) that I had not counted; it
+    is 29. Corrected in the reads file.
+ 3. One awk count and one cut not named first (round 4).
+
+GUARD: nothing in B7810 6 differs from my papers.
+
+READS AND TOOL, each named in a pushed line first, but miss
+ 3: b7810.6.reads.txt, rounds 1 to 6. The rule and forecast
+ were pushed (c7dbc619, 11:40:28 AM) before the one run
+ (11:40:37 AM). MEASURED: in /home/user/prints, timeout 600
+ python3 /tmp/b7810f.py, EXIT 0, 1 s; print b7810f.raw.txt
+ (29 lines) and five prints b7810f.read.<name>.raw.txt of my
+ read of B7474 (/tmp/b7474_read.py).
+
+THE FILES SUMMED (each 200 pieces, 12 pots)
+ OLD    cea4e0a2, the rows of B7474 (print of B7640)
+ C      2496666c = cea4e0a2 + order C (print of B7546)
+ N      5a950737 = C + one condition (print of B7599)
+ S_OLD  OLD with rule R, a sum, typed nowhere
+ S_N    N with rule R, a sum, typed nowhere
+ RULE R: a stack drawn at its end place, still on its way,
+  stands at the height the top rule laid ahead gives on that
+  tick (the print of B7640 holds it beside each path row),
+  in place of the sum of onmove.ts l.66 to 70 (pathAt(end)
+  + underYet). R changed 79 rows on 11 pieces; 1,411 rows
+  were already at that height; 17 rows of 3 pieces were left
+  out by the guard (Donnie.14 and Sal.4 of 28,736, Donnie.8
+  of 57,687, whose drawn place is not the world's: B7640).
+
+                            OLD     C     N  S_OLD   S_N
+ steps of +6.000 mm           7     7     7      3     3
+ steps of -6.000 mm           9     9     9      0     0
+ steps of another size        7     7     7      5     5
+ ends below the last height   6     6     6      2     2
+ ends above the last height   6     6     6      1     1
+ pairs at one height          7     7     7      1     1
+ pairs higher first          75     0     0     75     0
+ pairs from under            58    52    51     64    57
+ pairs from over            205   195   195    200   190
+ (steps: after a piece is first drawn at its end place flat.
+ My read of B7474 printed "another size 16": its 16 are the
+ 9 of -6.000 and these 7.)
+
+FAULT 1: the steps after the end (7 of +6.000, 16 of another
+ size on 4 of 11 pots), the 6 high and 6 low ends, the 7
+ pairs at one height
+ THE LEAST CHANGE I CAN SHOW BY SUM: rule R, one change in
+ onmove.ts where the end height is made (l.40 to 58 and l.66
+ to 70 on cea4e0a2). Typed: NO. Its count of lines: UNKNOWN.
+ By the sum S_OLD: steps of -6.000 9 to 0; of +6.000 7 to 3;
+ of another size 7 to 5; low ends 6 to 2; high ends 6 to 1;
+ pairs at one height 7 to 1.
+ IT DOES NOT BRING THEM TO 0. The 8 steps left, on 4 pieces:
+  Sal.13, pot 52,447: +6.00 on 52,501, a path row (the
+   height laid ahead moves on the last tick of its way);
+   -2.01, -4.62, +0.63 on 52,504 to 52,506, rest rows.
+  Sal.9, pot 52,447: -2.01, -3.99 on 52,503 and 52,504, rest
+   rows.
+  Donnie.18, pot 62,095: +6.00 on 62,157, a rest row.
+  Vince.4, pot 62,095: +6.00 on 62,157, a path row (the
+   height laid ahead follows the lift under it).
+ Six of the 8 are on rest rows, where the drawn height is
+ the world's; two are on path rows. All 8 stand on the two
+ pots where B7640 found the world moving a stack after its
+ rest. A change for those is not in onmove.ts's end height:
+ UNKNOWN which line; not summed.
+ WHAT R MAKES WORSE BY THE SUM: pairs from under 58 to 64
+ (pot 48,545: 14 to 18; 52,447: 13 to 14; 62,095: 12 to 13).
+ Pairs from over 205 to 200 (52,447: 23 to 18).
+ NOT IN THE SUM: R moves no row of a slide before its end; a
+ slide toward another end height would itself differ. The
+ cost of a laying ahead in each draw: NOT MEASURED.
+
+FAULT 2: 75 pairs, the higher at its end before the lower
+ THE LEAST CHANGE THAT BRINGS 0, by lines already typed on
+ scratch and by a start each (MEASURED then, not a sum):
+ order C and one condition, cea4e0a2 to 5a950737: handsteps
+ .ts 11 lines in, 2 out; onmove.ts 34 in, 1 out (MEASURED:
+ git diff --numstat cea4e0a2 5a950737). Order C alone (11 in
+ 2 out; 32 in 1 out) also brings 0 pairs but draws the step
+ of 97.68 mm (paper two).
+ MEASURED today by my read on the prints: C 0 pairs, N 0
+ pairs, on each of the 12 pots. A lesser change than order C
+ that brings 0: none summed; UNKNOWN. Order B: not typed.
+ What it costs by the prints: 36 pieces end later, 90 ticks
+ in sum, 6 the most (b7599 paper).
+
+FAULT 3: 58 pairs from under, 205 from over (5.79 mm the
+ most from under)
+ NO SUM OF MINE MENDS IT. The counts stay over 0 on all five
+ files: C 52 and 195; N 51 and 195; S_OLD 64 and 200; S_N 57
+ and 190. Order C takes 6 or 7 from under and 10 from over
+ (pots 15,661; 22,653; 28,736; 43,848; 57,687); R adds 6
+ from under and takes 5 from over. The least change that
+ would mend it: UNKNOWN. What a sum would need that my prints
+ do not hold: the outline of each stack on each tick against
+ the other's (the read takes middles under 63 mm apart flat).
+
+THE FORECAST, LINE BY LINE (c7dbc619)
+ h0 OLD reads as B7474; 9 of the 16 are of -6.000: STOOD.
+ h1 C: higher first 0, 9 down, 7 up: STOOD.
+ h2 N: higher first 0, 9 down, 7 up: STOOD.
+ h3 S_OLD: 0 down STOOD; "+6.000: 2, at the most 3" FELL on
+    the 2 (3: the third is Sal.13 on 52,501); another size 5
+    to 7 STOOD (5); ends above 0 FELL (1: on pot 52,447, 10
+    of 11 at the last height); higher first 75 STOOD.
+ h4 S_N: 0 down STOOD; "+6.000: 2" FELL (3); higher first as
+    N STOOD (0).
+ h5 pairs at one height 0 to 3: STOOD (1).
+ h6 neither from under nor from over 0 on any file: STOOD.
+ h7 the guard leaves out rows of the three pieces alone:
+    STOOD (17 rows).
+ h8 EXIT 0 inside 300 s: STOOD (1 s).
+
+STANDING: all of it a sum on prints of MY SCRATCH TREES, one
+ seed; FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.

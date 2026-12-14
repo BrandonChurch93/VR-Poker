@@ -150,3 +150,9 @@ ROUND 6, named at 11:41:22 AM MT
     and cea4e0a2 5a950737 (my own scratch commits): the rows
     of numbers and names alone.
  c. wc -l of b7810f.raw.txt and of the five read prints.
+
+ROUND 6 as made at 11:41:27 AM MT: a, b, c as named; the
+ awk's column of the largest from under came out empty (my
+ awk's fault) and is not used.
+ MISS: above I wrote "b7810f.raw.txt, 28 lines" with no
+ count made. It is 29 (wc -l).
