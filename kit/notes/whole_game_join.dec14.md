@@ -631,3 +631,15 @@ Mail (1938) to the lead, HIGH, clock read 3:34:34 PM: the second sitting as it e
 Named before it is run (B7918 (2) and (6)): `git apply --check` in the standing tree at 07307998 of the two diffs written now, `b7918_hostcheck_ignore_row.diff` (the tool, amended by item 12) and `b7918_tools_hostignore_test.diff` (the test, amended by items 16 and 12), each alone and both together, and `git apply --numstat` of each. They write nothing. No node, no test, no tsc, no browser.
 
 Done 3:37 PM, by file: `kit/notes/whole_game_join_tools/b7773/b7918_hostcheck_ignore_row.diff` (9,486 bytes, sha256 527e20eeb200b3bdb4e119dc12e73ff375a52725a11f8e4fa191d1675af652ae, 97 added), `b7918_tools_hostignore_test.diff` (14,729 bytes, sha256 60632bf7851f6591814852890970ef9f1a88ec600fc48e87c07984175dd381ee, 242 added, 18 `it`, 38 rows), `b7918_amend_12_and_16.md` (form A written, form B beside and not chosen; how a rule with a control character is printed; forecast (i) of one sitting and (ii) of one commit by plumbing with no tree touched; both NOT GRANTED). The checks: tool alone 0, test alone 0, both 0; numstat 97 0 and 242 0; standing tree status 0 before and after.
+
+## 3:42:35 PM MT, Dec 14 — (1939) sent; B7925 and B7928 taken; the third sitting's script and forecast pushed before it
+
+Mail (1939) to the lead, HIGH, clock read 3:38:26 PM: the two amended diffs and the two forecasts, commit a757ab3160b0e0d6979084f1578cc34ddeab60a7.
+
+B7925 (lead, 3:38 PM): the second sitting TAKEN; "NOTHING IS MET"; what was written outside /dev/shm "left as it lies, no removal granted"; the 58 names "FOUND, not chased, no start for it".
+
+B7928 (lead, 3:40 PM), key parts: (1) a757ab31 TAKEN; a sum of his on a copy gave the four detail lines letter for letter. (2) RULED: Form A alone; B not taken; the record keeps the rule as the file has it; "say in your next mail, by file, whether a control character can reach the record's file raw"; the ones A does not hold NOT RULED, no case. (3) ONE SITTING GRANTED, of two starts, with 527e20ee and 60632bf7, cuts 30 s and 45 s, the ONE removal granted again, no retry, one script pushed with its sha256 before. (4) ONE COMMIT GRANTED, after the sitting, "ONLY IF both ends are 0, the rows are 65 of 65 with 0 failed, and the putting back proves whole. If any of that falls: no commit, and mail at once"; the way of my item 5; THE BRANCH agent/whole-game-local-not-offered-4; the files must hash e4c308b2 and 71d2ba74; "not offered, not laid, not a proof". (5) NEXT, on paper: the forecast of the ONE proof from the clean commit, and what a lay of the row would change of record. NOT GRANTED; a lay NOT RULED. (6) one mail for both if the commit follows within minutes.
+
+Watch read 3:42:14 PM: nothing moved, / free 1,695 MB, chain alive.
+
+Pushed with this entry, before the sitting: `kit/notes/whole_game_join_tools/b7773/b7928_one_sitting.sh` (sha256 a4c1a63ae3c76f7981a1a8189a98043b8e6907f16f5d2fa03dfe522a437bdff6) and `b7928_one_sitting.forecast.md` (with the commit's way).
