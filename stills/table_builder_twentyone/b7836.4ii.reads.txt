@@ -161,3 +161,29 @@ ROUND 6, named before it is made:
      Vince's x over his y by 0.030, 0.067, 0.068 mm (seeds
      2, 1987, 3) and Donnie's x under his y; t = u on all.
  e15 MEN holds Vince first, then Donnie.
+
+ROUND 6 MADE 12:54:16 PM MT, as named. Written 12:54:35 PM MT.
+FALLEN, written before any further read:
+ e14 FELL in part: 3 seed lines STOOD; 10 move lines (I
+     wrote 6: lines 10, 11, 14, 15 stand before the first
+     night and are other rows'). On the nights, x against y
+     in mm, MEASURED on 1679c4e3 by the start of B7830 (2):
+      seed 2    Vince 50.884 against 50.816, tick 32212;
+                Donnie 41.881 against 41.906, tick 4360.
+      seed 1987 Vince 50.812 against 50.745, tick 35200;
+                Donnie 35.311 against 35.316, tick 38952.
+      seed 3    Vince 50.821 against 50.753, tick 85724;
+                Donnie 27.192 against 27.207, tick 27864.
+     Vince over by 0.068, 0.067, 0.068 mm (sums by hand):
+     seed 2's is NOT the 0.030 I wrote. Donnie under on all
+     three and t = u on all STOOD.
+ e15 FELL: no line of the file holds "const MEN"; the order
+     of the men is not read by this search.
+
+ROUND 7, named before it is made:
+ the file at 07307998: the line numbers of lines holding
+ the word MEN, numbers alone; then the first of them whole,
+ cut at 160 columns.
+ FORECAST
+ e16 8 to 20 line numbers; the first is an import under
+     line 66 or a line giving Vince before Donnie.
