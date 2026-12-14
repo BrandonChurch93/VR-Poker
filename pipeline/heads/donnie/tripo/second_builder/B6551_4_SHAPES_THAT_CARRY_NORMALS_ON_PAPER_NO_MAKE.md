@@ -21609,3 +21609,67 @@ figures on my laid boxes stay readings on a laid box (B7930
 2). No start without the lead's word. Nothing named, offered
 or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7948 3 and 4: the one start spent, the read by faces, what it settles, the next ask, written 4:27 PM MT Dec 14: item 403
+Item 403 (B7948 3 and 4): THE ONE START GRANTED IS SPENT:
+ROUGH AT THE LAUGH READ BY THE HEAD'S OWN FACES; WHAT IT
+SETTLES AND DOES NOT FOR THE CHEEK'S RED PATCH ON THE TWIN;
+ONE NEXT THING ASKED (REST BY FACES), NOT GRANTED. Papers:
+B7937_5_0's last bracket (53582c06b);
+B7948_4_0_WHAT_THE_READ_SETTLES_...md (3fb33b7e3; trial
+bracket bfdc45901). Jsons b7937_make.reads.json (103a0013d),
+b7937_read.reads.json (3995aff7b). Tool b7937.read.py at
+771b16c0a, unchanged after the still. Mails 4:23 PM (148
+words) and 4:27 PM (149 words).
+MISSES, first: F392 fell in two (the under has 508 px, I said
+60 to 400; the cheek's green ratio inside is 0.46, I said 0.50
+to 0.62). F375 fell in its first half (my carried cheek box
+lies 3.2 px from the faces', I said within 1.5), and its
+'nearer than the one moved 2 px' the tool does not print:
+unread. F393 fell (px in both over px in either 0.43, I said
+0.80; my word 'covers' was loose). F376 fell (the jaw's 0.79,
+I said 0.85; the parts moved by +0.008 and -0.011, I said
+under 0.006). F377's part three reads 0.9709 against 0.93 to
+0.97: a tie by rounding. So the laid cheek box of the 3:16 PM
+and 3:30 PM mails was NOT the patch's skin in full. The first
+words of the 4:27 PM mail said 'seen whole', which the read
+cannot tell (px short is its only sign); they were committed
+and NOT sent; the words sent say 'in one piece'. Drafts over
+the gate, not committed: 152 words (the 4:23 PM mail), 154
+(the 4:27 PM mail).
+FOUND. The make (0.7 s): rough only; C7 clean (decoded 0.4994,
+0.5004, 0.4999; outside texels moved 0; teeth 0 of 308); Z =
+/dev/shm/s1/b7937/donnie-head.rough.scratch.glb, 3,957,020
+bytes, sum 023332a1, NOT placed. The start ZRL (4:20:34 PM):
+exit 0; 29 s; least memory 3,214 MB; least / 1,878 MB;
+forecast stood; 15 sums OK before and after; the tree as
+found. The still:
+/dev/shm/s1/b7937/ZRL.ZRL.rough.night.later.s3.t3671.png,
+2,818,493 bytes, sum 46823618. The read, all boxes clean, the
+same frame (0.0 in 100 of 2,070,232 px; F391 stood): cheek 371
+px, jaw 358, under 508, one piece each. BY FACES, in levels,
+dark px left out: the twin's part one 1.2024, part two 0.8966,
+part three's lightness 0.9805; drawn M's 1.0771, 1.0606,
+0.9709 (F394 stood for parts one and two). The cheek box: the
+twin 137.4, M 166.7, M less the twin +29.6 (F395 stood). At
+the top inside the outlines: the twin 0.0 everywhere; M 1.84
+in 100 in the cheek (F396 stood); within 3 px of the cheek's
+px 16 on the twin, 76 on M. On my laid boxes, beside: the twin
+1.2122, 0.8872; M 1.0687, 1.0716. SETTLES, rough at the laugh:
+where the patch's skin is, by no map of mine; the twin's
+figures on it; that my laid boxes were off yet the figures
+moved by about 0.01; what M's paint does on the same px; that
+two launches give the same frame. A trial of the tool at the
+rest cell (NOT a reading) ran clean (F400 stood).
+LEFT OPEN: whether the patch is too red (the bar's and the
+eye's; nothing MET); rest to laugh on the SAME SKIN (rest is
+on my boxes: the twin 1.2733, 0.8186; M 1.1105, 1.0032); film
+(under the floor); any other tick, seed, light, seat; why the
+cheek's green reads 0.46; the burnt field beside the cheek;
+the headset, UNKNOWN. ASKED, NOT GRANTED: ONE rough start at
+rest with the same Z, no make (b7948_start.sh, b7948_env.sh:
+bash -n alone); F401 (wall 22 to 31 s, bound 100 s, lowest
+memory 3,250 to 3,450 MB, lowest / 1,870 MB or over); F402 to
+F406 typed blind. No start without the lead's word. Nothing
+named, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

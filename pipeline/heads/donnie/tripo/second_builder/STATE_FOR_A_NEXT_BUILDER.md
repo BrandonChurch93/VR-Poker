@@ -10625,3 +10625,13 @@ STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; ONE start granted, this one, spent when it ends;
 no removal granted; M stays a trial copy, not placed; headset UNKNOWN, an
 emulator is not a headset.
+
+## B7948 3 and 4: the ONE start granted is SPENT (ZRL home); the read by the head's own faces; what it settles and does not for the cheek's red patch on the twin; one next thing asked, not granted, 4:27 PM MT Dec 14 (B7948; item 403)
+
+Item 403 in B6356_4 and B6551_4 has the hashes, the misses first, what was
+found and what is left open. The still is
+/dev/shm/s1/b7937/ZRL.ZRL.rough.night.later.s3.t3671.png (2,818,493 bytes,
+in memory only). The read's json is b7937_read.reads.json. My laid cheek box
+was NOT the patch's skin in full (3.2 px off; 0.43). The next ask (one rough
+start at rest with the same Z, no make) is in B7948_4_0 with F401 to F406;
+NOT GRANTED. No bar MET.
