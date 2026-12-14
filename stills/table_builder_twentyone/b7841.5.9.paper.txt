@@ -1,0 +1,86 @@
+B7841 (5), MY OWN LIST, ENTRY 9: THE PAIRS "first drawn
+at its end UNDER one already at its end": WHAT THEY ARE
+AND HOW LONG THEY LAST, ON THE JOINED TOP'S PRINT AND ON
+MY TWO SCRATCH TREES' PRINTS. The table's second
+builder. Written 2:06:40 PM MT, Monday December 14. On
+paper, by sum on my kept prints (the top 07307998 of
+B7715; OLD cea4e0a2 of B7640; N 5a950737 of B7599), seed
+2, one night, drawn places. No start; nothing typed in
+the game's files. Tool and forecasts named in pushed
+lines first (b7841.5.9.reads.txt beside this, 4045bb22,
+d13c0280). Tool b7841w.py.txt, raw b7841w.raw.txt (58
+lines): python3 /tmp/b7841w.py, exit 0. Every number
+NOT CAST by the first table. Headset: UNKNOWN. FOUND,
+NOT MENDED. Nothing chosen, offered or laid. OLD and N
+are MY SCRATCH TREES.
+BESIDE EVERY NUMBER BELOW (B7853 (4)): my probe gives a
+piece no further row after 8 still counts (the top's
+print by the later rule, OLD's and N's by the earlier);
+a move after that is not seen. "To the pot's last tick"
+and "by last rows" below rest on last rows (B7854 (2)).
+
+THE RULE (b7841j.py line 91): a has moved; t is a's end
+tick, the tick it is first drawn at its end place flat;
+b's end tick is earlier; the two drawn under 63 mm
+apart flat; b 6 mm less the rim or more HIGHER than a.
+A stack is 134 by 63 mm and 6 mm high.
+
+1. THE THREE PRINTS
+                             TOP      OLD       N
+   pairs                      97       77        2
+   with a row of b on t       97       77        2
+   b higher by 6 mm           52       22        1
+    by 12 | 18 | 24 mm   12|7|13 14|10|11    1|0|0
+    by 30 mm or more          13       20        0
+   flat apart under 6.5 mm    51       57        1
+    6.5 to under 25 mm        17       19        0
+    25 to under 63 mm         29        1        1
+   column 7 of a: rest|path 66|31    65|12     0|2
+   column 7 of b: rest|path 40|57    39|38     0|2
+   stays so to the pot's
+    last tick                 69       76        1
+   ends before it             28        1        1
+    by a stepping up 6 mm     28        0        0
+    by b stepping down 6 mm    0        1        1
+   by last rows: a ends
+    under b | over b        88|9     76|1      1|1
+   By pot on the top: 57,687: 39 | 15,661: 29 | 43,848:
+   17 | 28,736: 10 | 62,095: 2. On OLD: 57,687: 42 |
+   43,848: 17 | 28,736: 10 | 15,661: 3 | 39,446: 2 |
+   48,545: 2 | 22,653: 1.
+   The 28 that end on the top last 9 to 20 ticks.
+   The first by name on the top: in the pot at 15,661
+   stack.Vince.11 on its end tick 15,686 is drawn at
+   755.00 mm, with stack.Donnie.12, stack.Donnie.14 and
+   stack.Donnie.6 at their ends at 761.00 mm, 61.23 to
+   62.96 mm from it flat; so for 14 ticks. On OLD:
+   stack.You.9 on 15,693 at 767.00 with stack.Donnie.4
+   at 773.00, 7.01 mm from it flat, to the pot's last
+   tick 15,798 (106 ticks).
+
+2. WHAT IT SAYS, by sum
+   On the joined top's print 97 times a pot piece is
+   first drawn at its end place flat LOWER than a piece
+   that was drawn at its end place before it and lies
+   within 63 mm of it flat; on 88 of them it is still
+   the lower by last rows. On 66 of the 97 the world
+   has that later piece at rest already (column 7), so
+   the piece that belongs lower is DRAWN to its place
+   after the one above it. My paper of B7494 told this
+   as "pairs, higher first" (73 on the four pots it
+   names). The three commits of OLD leave it (77); the
+   two more of N take it to 2.
+   On the top 28 of the 97 are another thing: both at
+   one pile's foot, the later 6 mm under, 9 to 20 ticks,
+   until it is stepped up 6 mm (the laying of 365340e2,
+   seen from its other side); OLD has none of those.
+
+FORECASTS
+ FELL: w4. STOOD: w1, w2, w3.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. Whether a piece drawn to its
+ place under one already there is drawn THROUGH it (the
+ rows hold the middle's place, not the way's shape, and
+ this sum takes no turn). What it looks like. Which of
+ N's two commits takes the 77 to 2. Any bar.
