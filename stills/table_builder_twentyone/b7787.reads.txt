@@ -217,3 +217,13 @@ ROUND 12, named at 10:01:18 AM MT: reads of my own papers, no start
     grep -n -E '1679c4e3|cea4e0a2|2496666c|5a950737|fb4b3b9c'
     printing the file, the line number and the line cut at 170
     characters; the first 160 lines of that at the most.
+
+ROUND 12 as made, written at 10:01:34 AM MT
+ a: 68 names. b: 79 lines printed, file and line number and the
+ line, from 12 papers.
+
+ROUND 13, named at 10:01:34 AM MT: reads of my own papers, by range
+ b7346.result.txt 26-56; b7474.paper.txt 30-75 and 125-146;
+ b7546.paper.txt 1-12 and 40-70 and 140-147; b7599.paper.txt
+ 40-75 and 116-124; b7650.paper.txt 20-50; b7757.paper.txt
+ 60-90 and 110-120. By sed -n 'a,bp'.
