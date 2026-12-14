@@ -1,0 +1,59 @@
+B7830 (2): THE FORECAST AND THE COMMAND, pushed before the
+one start
+The table's second builder, written 12:23:13 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET.
+
+GUARD: nothing in B7830 differs from my papers.
+
+THE START: tests/men.headdrawn.test.ts ALONE on 1679c4e3,
+ detached in the home tree, no file typed, by
+  bash /tmp/b7830.sh
+ (sha256 82d1222555ce8f9b84f934f9a42c0fcaf2ff1751fb289c9b
+ 896dde5b5505abce; parsed, bash -n exit 0; it is
+ /tmp/b7824.sh with the bound at 1,200 s and the print's
+ name changed, nothing else: the diff is 5 lines of
+ comment, name and bound), which runs
+  NO_COLOR=1 npx vitest run --project unit
+  tests/men.headdrawn.test.ts
+ and ends it at 1,200 s, or under 2,000 MB on the available
+ column, or under 2,000 MB free on /. Its print:
+ /home/user/prints/b7830.headdrawn.1679c4e3.raw.txt. The
+ runner does not start if that print is there, if anything
+ of vitest, tsc or chrome runs, or if the tree has changes.
+ No retry and no further start, whatever it gives.
+
+THE FORECAST
+ g1 it ENDS before the bound, EXIT 0, between 915 and 975 s
+    by the wall.
+ g2 rows 14: 11 passed, 3 expected fail, 0 red; 1 file
+    passed.
+ g3 the file's time as the runner of tests prints it,
+    910,000 to 970,000 ms. The whole nights: seed 2 in 205
+    to 230 s, seed 1987 in 355 to 395 s, seed 3 in 300 to
+    335 s.
+ g4 the least of the available column over 6,000 MB; the
+    least of / over 7,550 MB.
+ g5 the file's lines grow near 1, 8 and 10 s, then near 220
+    to 245 s, 600 to 645 s and 910 to 970 s.
+ g6 if it is cut at 1,200 s after all, seed 3's night is
+    printed and what stands after it is not.
+
+BESIDE IT, my call under B7830 3: item 3 goes on by light
+ reads (git show, grep, wc), by the pushes of my papers and
+ the heartbeat (git plumbing; no fetch unless the beat's
+ tip is not held here), and by my sums on my own prints
+ (python3, 1 s each so far, named first). By my judgement
+ these do not move the timing in a way that can be told:
+ with nothing beside it the two nights took 205.1 and 356.5
+ s, 217.6 and 376.6 s, 222.6 and 387.9 s in my three
+ starts, a spread of 8 in 100 by the machine alone. No
+ vitest, tsc, chrome, build or fetch beside it. If a sum of
+ mine is not a light read by your meaning, say so; my
+ default is that it is.
+ THE HEARTBEAT falls due inside the run. It is made by git
+ plumbing alone, with its message saying a start is open.
+
+A READ NAMED HERE FIRST: my own helper /tmp/stpush.sh, wc -l
+ and whole, cut at 200 letters, to see that it types nothing
+ into the tree while the start runs.
