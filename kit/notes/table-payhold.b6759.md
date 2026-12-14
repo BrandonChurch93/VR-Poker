@@ -8702,3 +8702,19 @@ FORECAST, pushed before the sum (by sum, weak; the world's way alone; the pot of
 - pieces that go by the slide alone (they lie on the felt at level 1, cards.ts l.130): 3 to 8 of the fifteen, and they account for over half of the first number.
 If potTo is not as taken, I say what it is and forecast again before the sum.
 Nothing named, offered or laid. No bar MET.
+
+## 45.280 (10:31:51 AM MT, Dec 14) THE WAY OUT (place 1, potTo), summed: kit/notes/b7798/sum20.py, sum20.out.txt. By sum, weak. No start, no line typed. NOT MET: one line Added (45.280), 127 lines, nothing taken off
+BY FILE FIRST (money.ts l.313 to l.351): the pot's pieces are chosen by id as a string (l.321), each given the pile of his that holds fewer (l.333), and sent the highest first (l.347), 3 counts apart, by startPath with NO slideOnly (l.348): every piece FLIES, the lowest too. So the forecast's third line ("3 to 8 go by the slide alone") FELL BY FILE before the sum: 0.
+SEEN besides, by sum on layout.ts's spots (l.210, l.211; l.271, l.272; l.290, l.291; l.304, l.305) and the stack's box (kinds.ts l.39): the outlines of a seat's two piles MEET from above: You 959 square mm, Sal 77, Vince 1,759, Donnie 1,711. NOT NEW: the counting file prints it apart ("3402 of a man's own two piles as the table lays them", my log l.7954). No line Added for it.
+THE SUM (the pot of the test's fifteen as the way in laid it; all fifteen to ONE man who holds ten):
+| places of | to | in a piece that lies in the pot | in a stack of his other pile (pairs; piece-counts) | both on their way, of 105 |
+|---|---|---|---|---|
+| 8f1ae744 | Donnie | 0 | 20; 84 | 37 |
+| 8f1ae744 | Vince | 0 | 22; 104 | 47 |
+| 8f1ae744 | Sal | 0 | 21; 101 | 44 |
+| bad9bef0 as typed | Donnie, Vince, Sal | 0, 0, 0 | 15, 22, 21 | 50, 52, 46 |
+| LOWEST | Donnie, Vince, Sal | 0, 0, 0 | 17, 22, 22 | 47, 51, 43 |
+None is in a stack of the pile it goes to. THE GAP, 8f1ae744 to Donnie, at 3, 6, 12, 20 counts: both on their way 37, 19, 8, 0; in his other pile 20, 13, 8, 7; the last piece lands on count 72, 114, 198, 310.
+FORECASTS of 45.279: "5 to 20 pairs in a piece that lies (pot or piles)": 20 for Donnie: STOOD at its edge (Vince 22, Sal 21 lie over it); all of them in his other pile, none in the pot. "Both on their way 60 to 95": 37: FELL by 23. "3 to 8 by the slide alone, over half of the first number": FELL (0).
+NO SECOND ROAD yet for sum20's numbers: they stand on one sum.
+Nothing named, offered or laid. No bar MET.

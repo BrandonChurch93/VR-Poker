@@ -1,0 +1,17 @@
+bad9bef0 as typed
+  all fifteen to Donnie: in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 15 (56 piece-counts; of the pile it goes to 0, of the other 15); both on their way 50 of 105; the last lands on count 72; his piles then 13 and 12 high
+  all fifteen to Vince : in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 22 (82 piece-counts; of the pile it goes to 0, of the other 22); both on their way 52 of 105; the last lands on count 72; his piles then 13 and 12 high
+  all fifteen to Sal   : in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 21 (79 piece-counts; of the pile it goes to 0, of the other 21); both on their way 46 of 105; the last lands on count 72; his piles then 13 and 12 high
+8f1ae744 (FORM A at 400)
+  all fifteen to Donnie: in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 20 (84 piece-counts; of the pile it goes to 0, of the other 20); both on their way 37 of 105; the last lands on count 72; his piles then 13 and 12 high
+  all fifteen to Vince : in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 22 (104 piece-counts; of the pile it goes to 0, of the other 22); both on their way 47 of 105; the last lands on count 73; his piles then 13 and 12 high
+  all fifteen to Sal   : in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 21 (101 piece-counts; of the pile it goes to 0, of the other 21); both on their way 44 of 105; the last lands on count 72; his piles then 13 and 12 high
+LOWEST
+  all fifteen to Donnie: in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 17 (66 piece-counts; of the pile it goes to 0, of the other 17); both on their way 47 of 105; the last lands on count 72; his piles then 13 and 12 high
+  all fifteen to Vince : in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 22 (94 piece-counts; of the pile it goes to 0, of the other 22); both on their way 51 of 105; the last lands on count 73; his piles then 13 and 12 high
+  all fifteen to Sal   : in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 22 (83 piece-counts; of the pile it goes to 0, of the other 22); both on their way 43 of 105; the last lands on count 73; his piles then 13 and 12 high
+THE GAP on the way out, 8f1ae744's places, to Donnie:
+  gap  3: in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 20 (84 piece-counts; of the pile it goes to 0, of the other 20); both on their way 37 of 105; the last lands on count 72; his piles then 13 and 12 high
+  gap  6: in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles 13 (93 piece-counts; of the pile it goes to 0, of the other 13); both on their way 19 of 105; the last lands on count 114; his piles then 13 and 12 high
+  gap 12: in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles  8 (83 piece-counts; of the pile it goes to 0, of the other 8); both on their way  8 of 105; the last lands on count 198; his piles then 13 and 12 high
+  gap 20: in a piece that lies in the pot  0 pairs (0 piece-counts); in a stack of his piles  7 (83 piece-counts; of the pile it goes to 0, of the other 7); both on their way  0 of 105; the last lands on count 310; his piles then 13 and 12 high
