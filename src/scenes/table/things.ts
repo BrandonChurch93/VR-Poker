@@ -157,6 +157,13 @@ export const halfOf = (t: Thing): number => {
   return tipped(t) ? kind.size[0] / 2 : kind.size[1] / 2;
 };
 export const radiusOf = (t: Thing): number => plainRadius(kindOf(t.kind));
+/** The kind's second solid as it stands in the room, seen from above as a box about its own middle; null when the kind has none or the thing is tipped. (As the box stands, yaw 0 or a half turn: a quarter turn is not read.) */
+export const alsoOf = (g: Thing): { x: number; z: number; hx: number; hz: number; y0: number; y1: number } | null => {
+  const a = kindOf(g.kind).also;
+  if (!a || tipped(g)) return null;
+  const c = Math.cos(yawOf(g.q));
+  return { x: g.p[0] + a.at[0] * c, z: g.p[2] + a.at[2] * c, hx: a.size[0] / 2, hz: a.size[2] / 2, y0: g.p[1] + a.at[1] - a.size[1] / 2, y1: g.p[1] + a.at[1] + a.size[1] / 2 };
+};
 export const undersideOf = (t: Thing): number => t.p[1] - halfOf(t);
 /** A thing the solver moves: not held, not with a man, not put away, not on a computed path. */
 /**
@@ -1502,6 +1509,9 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       const gz = z - g.p[2];
       if (gx > EDGE_FAR_M || gx < -EDGE_FAR_M || gz > EDGE_FAR_M || gz < -EDGE_FAR_M) continue;
       if ((g.data?.path && typeof g.data.takeSince !== "number") || !hasKind(g.kind) || isFlat(g)) continue;
+      // The second solid's top (the lid's upper edge): what comes down on it is stopped there and put off it to the nearer side.
+      const lid = alsoOf(g);
+      if (lid && steep && under >= lid.y1 - SIM.eps && low < lid.y1 && lid.y1 > stop && Math.abs(x - lid.x) < lid.hx + r - EDGE_RIM_M && Math.abs(z - lid.z) < lid.hz + r - EDGE_RIM_M) { stop = lid.y1 + SIM.eps; ox = 0; oz = z < lid.z ? -1 : 1; onWhat = g.id; continue; }
       const gTop = g.p[1] + halfOf(g);
       if (under < gTop - SIM.eps || low >= gTop || gTop <= stop || !(steep || (stood === g.id && under <= gTop + EDGE_ON_M))) continue;
       const d = hyp2(gx, gz);
@@ -2408,6 +2418,13 @@ const pushApart = (things: ThingsSlice, tick: number | undefined, heads: readonl
     for (let j = i + 1; j < list.length; j++) {
       const b = list[j];
       if (a.asleep && b.asleep) continue;
+      // The second solid: the other is put out of it along z, the way the lid faces, and keeps its own speed otherwise.
+      for (const [g, o] of [[a, b], [b, a]] as const) {
+        const lid = alsoOf(g);
+        if (!lid || o.p[1] - halfOf(o) >= lid.y1 || o.p[1] + halfOf(o) <= lid.y0 || Math.abs(o.p[0] - lid.x) >= lid.hx + radiusOf(o) || Math.abs(o.p[2] - lid.z) >= lid.hz + radiusOf(o)) continue;
+        wake(o);
+        movePiece(things, o, 0, 0, (o.p[2] < lid.z ? -1 : 1) * (lid.hz + radiusOf(o) - Math.abs(o.p[2] - lid.z)), kindOf(o.kind), tick, heads);
+      }
       const ha = halfOf(a);
       const hb = halfOf(b);
       if (a.p[1] - ha >= b.p[1] + hb || b.p[1] - hb >= a.p[1] + ha) continue;

@@ -46,7 +46,7 @@ import { clockNumbers } from "../../core/config";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, type Flat } from "./layout";
 import { type Kind, hasKind, kindOf, qLying, qTurn, qUnit, yawOf } from "./kinds";
 import { LANDING, blockersOf, depthBetween, footprintInto, footprintOf, gapBetween, keptFoot, keptOutlineOf, type Blocker, type KeptFoot } from "./landing";
-import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, stepAloneInAir, topsBegin, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake } from "./things";
+import { type HeadsSaid, MEN_SOLIDS, OFF_THE_CARD, PILE_TALLY, SIM, aheadBegins, aheadEnds, stepAloneInAir, topsBegin, clampVelocity, clearOfCard, deepInCard, depthInCard, footprintHolds, gapToCard, groundAt, groundYAt, halfOf, headTopOnLeg, isFlat, isLow, layAt, letFly, pileAt, radiusOf, standsYet, stepAlone, wake, alsoOf } from "./things";
 import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
@@ -174,8 +174,8 @@ const standingOf = (list: readonly Thing[], t: Thing, piles = false): Standing[]
     if (!g || g === t || g.id === t.id || !hasKind(g.kind)) continue;
     // On no way; but a thing Sal has touched to take off stands until he lifts it (things.ts, standsYet; B1428, 2 e).
     if (!standsYet(g)) continue;
-    if (hyp2(g.p[0], g.p[2]) > TABLE.radius + 0.2) continue;
-    const top = g.p[1] + halfOf(g);
+    if (hyp2(g.p[0], g.p[2]) > TABLE.radius + 0.2 && groundAt(g.p[0], g.p[2]).name !== "side table") continue;
+    const top = alsoOf(g)?.y1 ?? g.p[1] + halfOf(g);
     if (isFlat(g)) {
       if (!piles || top - groundAt(g.p[0], g.p[2]).y < LET_GO.pileM) continue;
       if (t.p[1] - halfOf(t) >= top - 1e-4 && gapBetween(keptOutlineOf(g).b.poly, [[t.p[0], t.p[2]], [t.p[0] + 1e-6, t.p[2]], [t.p[0], t.p[2] + 1e-6]]) === 0) continue;
@@ -2125,7 +2125,9 @@ const goHomeUnlet = (things: ThingsSlice, t: Thing, why: string | null, home: Ho
     dropAs(t, [0, 0, 0], [0, 0, 0]);
     return;
   }
-  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads);
+  // Let go inside the lid: its way begins at the nearest place out of the lid along z, at its own height.
+  const lid = things.list.map(alsoOf).find((l) => l && t.p[1] - halfOf(t) < l.y1 && t.p[1] + halfOf(t) > l.y0 && Math.abs(t.p[0] - l.x) < l.hx + reachOf(t) && Math.abs(t.p[2] - l.z) < l.hz + reachOf(t));
+  const way = liftedWay(things.list, t, st, goal.at, goal.q, heads, -Infinity, lid ? [t.p[0], t.p[1], lid.z + (t.p[2] < lid.z ? -1 : 1) * (lid.hz + reachOf(t) + LET_GO.standClearM)] : undefined);
   if (kindOf(t.kind).tips) t.data.tip = false;
   startGoWay(things, t, way.pts, goal.q, way.turnOn);
 };
@@ -2213,9 +2215,9 @@ export const sendTo = (things: ThingsSlice, t: Thing, asked: Flat, q: Quat, head
     let most = TABLE.feltY + LET_GO.pileM;
     for (const g of list) {
       if (!g || g === t || !hasKind(g.kind) || g.where !== "table" || g.heldBy !== null) continue;
-      const top = g.p[1] + halfOf(g);
+      const top = alsoOf(g)?.y1 ?? g.p[1] + halfOf(g);
       if (top <= most) continue;
-      const reach = radiusOf(g) + r + LET_GO.standClearM;
+      const reach = (alsoOf(g) ? reachOf(g) : radiusOf(g)) + r + LET_GO.standClearM;
       for (let i = 1; i < legs.length; i++) {
         if (farFromLeg([g.p[0], g.p[2]], legs[i - 1]!, legs[i]!) >= reach) continue;
         most = top;

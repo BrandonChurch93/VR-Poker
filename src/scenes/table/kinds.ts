@@ -26,6 +26,8 @@ export interface Kind {
   grip: string;
   /** The stand-in's flat colour. */
   colour: number;
+  /** One more solid that stands on it, in the thing's own frame, its middle from the thing's middle (the cigar box's open lid). */
+  also?: { size: Vec3; at: Vec3 };
 }
 
 const k = (part: string, shape: Kind["shape"], size: Vec3, mass: number, grip: string, colour: number, more: Partial<Kind> = {}): Kind => ({
@@ -51,7 +53,7 @@ export const KINDS: Record<string, Kind> = {
   keys: k("table.thing.car-keys", "disc", [0.09, 0.008, 0.09], 0.06, "car keys", 0xc9c6c0, { drag: 0.55, bounce: 0.15 }),
   ranking_card: k("table.words.ranking-card", "box", [0.105, 0.0008, 0.1454], 0.005, "ranking card", 0xb6aa92, { flat: true, drag: 0.5, bounce: 0, air: 1.2 }),
   house_card: k("shop.house-card", "box", [0.19, 0.001, 0.125], 0.03, "house card", 0xe8dfc4, { flat: true, drag: 0.5, bounce: 0, air: 0.8 }),
-  cigar_box: k("table.thing.cigars", "box", [0.218, 0.05, 0.142], 0.4, "fist", 0x8a5a36, { bounce: 0.05 }),
+  cigar_box: k("table.thing.cigars", "box", [0.218, 0.05, 0.142], 0.4, "fist", 0x8a5a36, { bounce: 0.05, also: { size: [0.218, 0.1455, 0.0383], at: [0, 0.09775, -0.09015] } }),
   cigar: k("table.thing.cigars", "box", [0.018, 0.018, 0.13], 0.012, "cigar", 0x7a4a24, { bounce: 0.1 }),
   cigar_cutter: k("table.thing.cigar-cutter", "box", [0.06, 0.006, 0.03], 0.05, "cigar cutter", 0xbfc3cc, { bounce: 0.15 }),
   matchbook: k("table.thing.matchbook", "box", [0.04, 0.005, 0.05], 0.005, "pinch", 0xece6d6, { flat: true, bounce: 0, air: 0.6 }),

@@ -338,12 +338,14 @@ export const footprintOf = (t: Thing): Poly => {
   const w = kind.size[0];
   const h = kind.size[1];
   const d = kind.size[2];
+  // The second solid lengthens the outline to its back (the lid is as wide as the body).
+  const back = kind.also ? kind.also.size[2] / 2 - kind.also.at[2] - d / 2 : 0;
   const corners: Flat[] = kept ? kept.box : [];
   let n = 0;
   for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) {
     const v0 = (i === 0 ? -0.5 : 0.5) * w;
     const v1 = (j === 0 ? -0.5 : 0.5) * h;
-    const v2 = (k === 0 ? -0.5 : 0.5) * d;
+    const v2 = k === 0 ? -0.5 * d - back : 0.5 * d;
     const tx = 2 * (y * v2 - z * v1);
     const ty = 2 * (z * v0 - x * v2);
     const tz = 2 * (x * v1 - y * v0);
@@ -956,7 +958,7 @@ export const arcOver = (list: readonly Thing[], kind: Kind, from: Vec3, down: Fl
     // Beside it still as it comes down: what counts is the stretch it is truly over it.
     if (over && over[1] >= far) over = overStretch(own, other, ux, uz, 0);
     if (!over) continue;
-    const top = t.p[1] + (upright ? k.size[1] : Math.max(k.size[0], k.size[1], k.size[2])) / 2;
+    const top = t.p[1] + Math.max((upright ? k.size[1] : Math.max(k.size[0], k.size[1], k.size[2])) / 2, upright && k.also ? k.also.at[1] + k.also.size[1] / 2 : 0);
     // The thing's underside must be over this top for as long as it is over the outline: at both ends of it.
     for (const at of over) {
       const s = at / far;
