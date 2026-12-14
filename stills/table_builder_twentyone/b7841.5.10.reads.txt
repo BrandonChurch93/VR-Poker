@@ -99,3 +99,20 @@ NAMED BEFORE THEY ARE MADE, two more of my own:
  its end place flat (-397.32, 23.53) on a tick before
  52,470 already; z3 lines 256 and 266 read a mesh's
  own matrix or its world position, not the thing's p.
+
+READS (d) AND (e) MADE 2:09:20 PM MT; written 2:09:56 PM
+ MT. z2 STOOD: the drawn column of stack.Donnie.0 is at
+ its end place flat from tick 52,463 (stack.Sal.9's
+ from 52,466), while the thing's place stays at its
+ start to 52,463 (52,466) and is on its way after. z3
+ STOOD: line 252 reads the mesh's row matrix (line 253
+ times the mesh's world matrix), line 265 an object's
+ world position. No forecast fell.
+NAMED BEFORE IT IS MADE: one awk on the top's ticks
+ print, the pot at 52,447, the two pieces: the count of
+ ticks with a row of both whose DRAWN places are under
+ 63 mm apart flat and under 5.995 mm apart in height,
+ the first and last such tick, and the same count for
+ the thing's places. One print line.
+ FORECAST: z4 drawn: 27 ticks, 52,466 to 52,492; the
+ thing's places: 12.
