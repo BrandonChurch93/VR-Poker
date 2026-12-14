@@ -8754,3 +8754,7 @@ Nothing named, offered or laid. No bar MET.
 - Forecasts: 6 STOOD, 3 FELL (54 mm by 8; the least left by 2; the farthest end, by file).
 READS NAMED NOW for (xvi), in the table's own file alone: handsteps.ts l.110 to l.235 on 8f1ae744 (the types HandMove, HandSteps, the giver's shape and how the table asks it). No file of the men is opened: the men's lines are named only as my paper 45.169 holds them.
 Nothing named, offered or laid. No bar MET.
+
+## 45.285 (10:36:58 AM MT, Dec 14) (xvi) THE LIST for the lead to carry: kit/notes/b7798/PAGE5.md. No mail to the men's builder; no file of the men opened
+Files: src/scenes/men/reach.ts (as 45.169 holds its lines, STATED); the namer's file and Sal's giver's file UNKNOWN to me by name. Numbers, for one push of five by each of the three men, each piece: touch, letGo, arriveBy; holdAt on every count from touch to let go; whether the five ride one hold; move.ride; one from and to a seat; mvKnown where no steps are given; whether three men ever push on one count. Or instead one kept print in the form of tests/table.touchtick.test.ts l.108 with the pot's lying stacks.
+Nothing named, offered or laid. No bar MET.
