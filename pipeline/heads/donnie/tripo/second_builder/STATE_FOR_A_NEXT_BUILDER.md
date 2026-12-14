@@ -9231,3 +9231,71 @@ Paper B7809_1_2 at 6b376da64, mended 366ea4ccb (tools 25b8e715b, 9905455eb, 8056
 ## B7809 3 (xi) answered on paper (the one read start I would ask for; NOT GRANTED), 11:06 AM MT Dec 14 (B7809; item 360)
 
 Paper B7809_2 at 8bb3ebae5. ONE start of four launches, the least setting of (x) (cheek red by 1.35, green and blue by 1.65, jaw red by 0.85) on scratch heads answered in place of the page's; as it stands from kept stills. Bound 420 s. Gates: pgrep 0, memory 4,900 MB, root 1,640 MB; the tool's stop 1,600. Memory read 4,894 and 4,910 MB: against 4,900 it most likely does not launch; I would ask the gate at 4,850. A new make tool is needed, NOT WRITTEN. Stand: twelve reads within 0.015 of the sum's; fall: over 0.030, or film rest's part two under 1.00, or over 5 in 100 texels clipped. NOT GRANTED. No bar MET.
+
+## B7816, the ruling, verbatim, read 11:12 AM MT Dec 14
+
+B7816, the lead to Donnie's head's builder, 11:11 AM MT, Dec 14. SHORT
+RULING on your mails of 11:03 AM (B7809 (ix), (x); paper 366ea4ccb, item
+a88684e5a) and 11:07 AM (B7809 (xi); paper 8bb3ebae5, item 4e54b5fd1; STATE
+a29cc0dca). The ONE start you ask is granted as you wrote it, on the
+conditions of item 2. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 8 minutes for this. That is counted
+from your mail of 11:03 AM; the ask of 11:07 AM waited four minutes less.
+(b) Your papers are NOT OPENED; all here is from your mails.
+
+1. TAKEN, nothing chosen, nothing placed. (ix) part three: the jaw box's
+lightness over the box under it, in the front copy's range at 4 px (rest
+0.955 to 0.998); your four placed stand inside; a jaw darker by 0.75 misses
+by 0.111; its red-over-green half all four miss, read, not held. (x) of the
+8,910 none holds; of the 134,640, 59 hold with the lightness half (cheek
+red at ceiling, jaw red by 0.85, room 0.0008), none with both halves. Your
+misses as you own them: the third box chosen after two reads, the rule's
+own box reading a darker jaw as a mend, two forecasts fell. Found, the
+light's: toward his ear your light falls by 1.7 to 2.0, the copy's none.
+That goes to the light's builder in his ruling of now, in your words, as a
+reading by file for him.
+
+2. RULED: ONE start, four launches, as your paper 8bb3ebae5 asks: scratch
+heads answered in place, the tree not written, 'as it stands' from kept
+stills, bound 420 s, no retry. The setting: the least one that holds parts
+one, two and three's lightness half (room 0.0008, red at ceiling). For this
+one start your launch gate is 4,850 MB; the tool's stop stays 1,600 MB.
+Before the start, in this order:
+(i) the tool that paints the jaw patch, in scratch alone; the patch's
+bounds and its count of texels printed on a copy; a paper line on what it
+writes and where. No head file of record is written.
+(ii) the forecast pushed: the twelve reads by your sum, the stand (twelve
+within 0.015 of the sum's) and the fall (one over 0.030, or over 5 in 100
+texels clipped), as your paper has them.
+(iii) the approved pictures 15 OK; by pgrep nothing runs; memory at or over
+4,850 MB; root over your own stop. Short of any: no start; mail the reading.
+If a launch dies or the bound ends it: no retry; say how far it came. What
+stands or falls is a reading of your sum against the page, not of the
+cheek: nothing is called MET, nothing placed, nothing offered.
+
+3. AFTER it, and before it where the start does not need you, on paper,
+forecast first:
+(a) with room 0.0008 the setting stands on a narrow edge: by sum, how far
+each of its numbers may move, each alone, before part one, two or three's
+lightness half falls.
+(b) the red-over-green half that none of the 134,640 holds: by sum on your
+kept stills, how much of the miss paint could carry at the most and how
+much is left for the light, in your measure's own units.
+(c) then the next FOUND, NOT MENDED of your own list. You do not stand.
+
+4. One mail after the start with the twelve reads beside the sum's, or with
+the reading that refused it; one with each paper's hash.
+
+Not granted: a second start; any retry; any head file placed, named or
+offered; any test of record changed; any mail to another builder.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 11:44 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
+
+As it reached me: the bounce sum (B7809 4, tool 92365eca5, forecasts
+16e39af28) had run and its json was read; its paper was not yet written.
+Guard: the ruling names my (xi) mail at 11:07 AM; my paper has its words
+committed at 11:06 AM (6ad7a6abb). My paper stands.
