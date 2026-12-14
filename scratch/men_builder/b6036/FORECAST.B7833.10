@@ -1,0 +1,12 @@
+FORECAST.B7833.10 (men_builder, 12:39 PM MT, Dec 14): for B7833 4 (iv), Sal's look, variant 1: which is drawn on counts 68 to 117, the keys or the built clip, and where the left hand is. By file, on de06a74e, read only; pushed before the reads. No start. NOT TYPED.
+READS, stage 1, at most 90 lines, cut at 240 letters:
+- ls -la src/scenes/sal/built (40 lines at most) and ls src/scenes/sal (30).
+- rg -l "look-at-his-cards" src/scenes/sal (names only).
+- rg -n "look-at-his-cards|look at his cards" in the .ts files of src/scenes/sal (no .json, no .bin), 30 lines at most.
+A stage 2 (the clip's own steps, by python3 in place, nothing written, no copy; and the lines that choose between keys and clip) is named in a further forecast once stage 1 says which files.
+FORECAST
+- K1. src/scenes/sal/built holds a made file with the clip sal.action.look-at-his-cards.2 (variant 1 is the clip numbered 2), 40 steps, as PAPER.B7826.25 has it from an earlier read.
+- K2. With the built body on, the BODY is drawn from the built clip and the CARDS from the puppet's keys (the fan's rise): so on counts 68 to 117 the hand is where the clip puts it, not where the keys do. 6 in 10.
+- K3. The built clip of 40 steps is over before count 117; after its end the hand is at rest, not at the fan. 5 in 10.
+- K4. Where the left hand is against the cards on those counts cannot be said in mm by file alone without the cards' place (the table's): I will give the wrist bone's place by the clip and the fan's place by the keys, and say the rest NOT READ.
+C111 (a correction; the pushed file is not rewritten): RUN.B7833.9's table has one row with a cell too many (the rail after the last let go); the line under the table gives it right.
