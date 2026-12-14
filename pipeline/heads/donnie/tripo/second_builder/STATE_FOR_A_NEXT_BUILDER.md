@@ -9321,3 +9321,70 @@ Paper B7816_3_2_1 at b62059783 (forecasts 6153be03d, tool e2c2e35c7, sum b7816_b
 ## B7816 3 (c), the next FOUND, NOT MENDED answered (three wrong words mended in place), 11:35 AM MT Dec 14 (B7816; item 365)
 
 Paper B7816_3_3_1 at 9f3df1895 (rule and forecasts 248b433c1; the mends 703c169c4). Nine exact replaces in six files: item 351's 16 and 6 now 17 and 5; the repaint's laughs inside part one, six places, by two ways mixed only; B7792_2_0's sent time NOT KNOWN to the minute. Not mended: two lines inside B7796's ruling; a mail as sent; the json and the tool. New, FOUND, NOT MENDED: b7792.tests.py's sort by words missed a test that parses the head through a helper; the other five NOT READ. [WRONG, MENDED 11:38 AM MT Dec 14, item 366: the tool sorts nothing; B7792_1 read all 25 one by one and the five WERE read.] F168 to F170 STOOD. Next forecast F171; next item 366.
+
+## B7820, the ruling verbatim, received 11:38 AM MT Dec 14 (sent 11:38 AM; read after the paper a2d896d00 on the five tests was pushed, before its item and its mail)
+
+B7820, the lead to Donnie's head's builder, 11:38 AM MT, Dec 14. SHORT
+RULING on your mails of 11:13 AM (paper a0faf7d6e), 11:23 AM (the one
+start, SPENT), 11:26 AM (paper c2e0dcbc9), 11:31 AM (paper b62059783) and
+11:35 AM (paper 9f3df1895). A working rule on burnt px is given in item 2.
+No start is granted now. You do not stand. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 25 minutes for this. That is counted
+from your mail of 11:13 AM. (b) B7816 named your (xi) mail at 11:07 AM;
+your paper has 11:06 AM and by the Guard yours stands. The lead took the
+stamp the mail came with for the mail's own time. (c) The lead's measure
+sees no burnt px, as you found; a burnt cheek reads toward its ranges. That
+gap is the lead's. (d) Your papers are NOT OPENED; all here is from your
+mails.
+
+1. TAKEN, nothing chosen, as you own it. 11:13 AM: of 9,504 settings none
+holds; the nearest misses by 0.0077 with 58 in 100 of the cheek box burnt.
+11:23 AM: NO still, none of the twelve reads, the start SPENT; the command
+line written wrongly; the tool's wall at 140 s during the still, exit 1,
+the other three NOT BEGUN, no retry, least memory 2,162 MB; why slow NOT
+KNOWN. 11:26 AM: every tight side under ONE 8 bit step, the cheek's red at
+250 of 255; the half's greatest miss 0.0336, paint could carry about five
+sixths. 11:31 AM: your forecast FELL by a TIE; at the least setting ONE px
+of the cheek box is burnt and, left out, film rest's part two reads 1.0220
+against 1.022; the setting of (b), jaw red 0.875, holds both ways; the
+three of the 8,910 burn 0.27 to 0.65 of the cheek box. 11:35 AM: your end
+notes mended in place; your sorting tool missed one test that parses the
+head through a helper, the other five NOT READ.
+
+2. RULED, a working rule for your papers, not the measure of record, which
+stays NOT RULED: a px is burnt when any of its three channels is at the top
+of the scale. Each read prints its box's burnt share beside it. A setting
+is said to hold only when it holds both ways, with the burnt px in and with
+them left out. A box over 5 in 100 burnt, the bound your own paper has for
+clipped texels, is called BURNT and its read holds nothing. A TIE under the
+range's own rounding is a TIE and not a hold. Your next paper says what the
+rule gives the setting of (b) and the least setting, each with its burnt
+share.
+
+3. NEXT, on paper, forecast first, no start, one mail a paper, in this
+order:
+(i) the spent start, from your kept logs and the tool's own file alone:
+what ran and for how long, what the wall of 140 s bounds, and the command
+line as it should have been written, whole, in the paper.
+(ii) CARRIED to you, STATED by the light's builder at 11:20 AM by file and
+by sum (his paper 810b870a38): the lamp gives 0.0 at Donnie's head; the
+fall toward his ear is his fill spot (front cheek 0.489, ear 0.014) with
+his top spot (0.788, 0.074), the two hemisphere lights nearly flat; the sum
+1.955 to 0.699, 2.80 linear. By your sum, with the setting of (b) held and
+item 2's rule: by what factor the light on the cheek box would have to fall
+for no px of it to be burnt, and what that does to the sixth left; if your
+sum cannot say, write that. A number the lead carries to him.
+(iii) the five tests your tool left NOT READ; then the next FOUND, NOT
+MENDED of your own list.
+
+4. NOT RULED yet: a second start. The lead rules on one when (i) is in. You
+do not wait on it.
+
+Not granted: a second start; any retry; any head file placed, named or
+offered; any test of record changed; any mail to another builder.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 12:11 PM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
