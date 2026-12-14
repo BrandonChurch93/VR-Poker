@@ -1,0 +1,57 @@
+MY OWN DEFAULT, ENTRY 61: WITH A PIECE DRAWN UNDER WAY, IN
+THE SIX POTS, SEED 2: 23,124 (the top) | 3,086 (the cut by
+nth alone) | 913 (OLD) | 926 (N). The table's second
+builder. Written 3:55:53 PM MT, Monday December 14. By
+sum on four prints in hand; no start; no removal;
+nothing typed in any file of record. The tool and
+the forecasts were pushed first (3b1f789c: b7841.5.
+61.reads.txt and b7841bc.py.txt).
+BESIDE EVERY NUMBER: my probe gives a piece no
+further row after 8 still counts (the top's by its
+later rule; A's, OLD's and N's by its earlier:
+e9c5898a); cast by my probes' prints; NOT CAST by
+the first table. Headset: UNKNOWN. A (1679c4e3), OLD
+(cea4e0a2) and N (5a950737) are my scratch trees;
+nothing is offered.
+
+MEASURED: python3 /tmp/b7841bc.py > /home/user/prints/
+ b7841bc.raw.txt, run once 3:55:34 PM MT, exit 0, 8
+ lines, sha256 ba8e6110d4752fa8942a697cc9d7733ba67622
+ 8c2afb8791137f284add17a0cb (the raw is not pushed).
+ Entry 60's rule (1a943bd2), whole.
+
+ THE SIX POTS         TOP       A      OLD      N
+  pair-ticks         23,196   3,649   1,476   1,489
+  both BEFORE            60     551     551     551
+  both AFTER             12      12      12      12
+  one BEFORE, one
+   AFTER                  0       0       0       0
+  a piece UNDER WAY  23,124   3,086     913     926
+ THE OTHER SIX
+  pair-ticks          2,636   2,545   2,374   2,750
+  both BEFORE           421     421     421     421
+  both AFTER              0       0       0       0
+  a piece UNDER WAY   2,215   2,124   1,953   2,329
+
+WHAT STANDS FROM THIS
+ a. The pairs of the heap as it lay (both BEFORE) are
+    551 on A, on OLD and on N alike; the pairs at the
+    end 12 on the four.
+ b. Of the 22,211 between the top and OLD with a
+    piece under way (23,124 - 913), 20,038 go with
+    the cut by nth alone (23,124 - 3,086) and 2,173
+    more with the raised landing place: nine in ten
+    with the cut (python3 -c "print((23124-3086)/
+    (23124-913))": 0.902).
+ c. With the cut alone 3,086 stay, 3.4 times OLD's
+    913.
+ d. N's 926 is 13 more than OLD's 913.
+
+FORECASTS
+ None fell (g1 to g3).
+
+WHAT THIS PAPER DOES NOT TELL
+ The same on seed 1987 (no print of A on it is in
+ hand). What is seen from a seat. Any bar. FOUND, NOT
+ MENDED; nothing chosen, offered or laid; A, N, C
+ and OLD stay scratch.

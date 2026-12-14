@@ -20,3 +20,7 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841bc.py
     UNDER WAY 3,086.
  g3 on N, in the six pots: pair-ticks 1,489; both
     BEFORE 551; a piece UNDER WAY 920 to 930.
+
+THE TOOL RUN 3:55:34 PM MT, exit 0, 8 lines; written
+ 3:55:53 PM MT. NONE FELL: g1, g2 (3,649; 551; 12; 3,086),
+ g3 (1,489; 551; 926) STOOD.
