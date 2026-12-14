@@ -1,0 +1,10 @@
+FORECAST.B7818.20 (men_builder, 11:50 AM MT, Dec 14): a widening of FORECAST.B7818.19 for (v), pushed before its reads. W1 FELL: src/scenes/table/moneydrop.ts 1-8 says its sound (money.drop) is for money LET GO that lands at a speed, and that "a bet pushed" is said with speed 0 and is not of this kind: "the game's own money sounds are the sound system's (money.push, money.rake)". So the unit is src/sound, not the table. 75 lines read so far.
+WIDENED READS, at most 200 lines more, cut at 230 letters:
+- ls src/sound (names only).
+- rg -n in src/sound (ts, no test) for: money.push, money.rake, moneyPush, touchTick, namedTouch, cue, delay; 40 lines at most; the bodies around where money.push is started, 90 lines at most.
+- rg -n in config/showcase.json for: money.push; 8 lines at most.
+- still owed from .19: src/scenes/men/reach.ts 28-46 and its sound and cue lines (15); the men's scenes' sound and cue lines (20).
+FORECAST
+- W4. The sound system starts money.push from the GAME's happening (ante_paid, move with stacks, keys_matched) on that happening's tick, or a fixed delay after it; it does not read the drawn hand.
+- W5. If it reads a tick the man's scene names (the touch, reach.ts 35 "the sound's cue stays keyed to the touch"), then the sound is at the touch and W2 FALLS: named so either end is forecast.
+- W3 stands as pushed (the gap by my print's PS lines).
