@@ -67,3 +67,33 @@ ROUND 3, NAMED BEFORE IT IS MADE (my own tool)
     the 11 pieces' places under R in memory, and counts
     steps over 6 mm in one loop that can print the
     (pot, piece, tick) of each.
+
+ROUND 3 MADE 1:46:56 PM MT. Written 1:47:33 PM MT.
+FALLEN, written before anything further:
+ l5 FELL in one clause: the tool holds TWO prints, not N
+    alone: rule R takes its height from OLD's print
+    (the 17th column on rows marked "path", by pot, tick
+    and piece) and lays it on N's rows. Stood: 95 lines;
+    built in memory; one loop over the steps.
+
+A TOOL, /tmp/b7841n.py (pushed beside this as
+b7841n.py.txt), parsed, not yet run. THE RULE: load, ld
+and lay of /tmp/b7824s.py as they were; the survey keeps
+each step over 6 mm (pot, piece, tick, mm) and each
+spread piece's step onto its end tick; n -1 is N as
+printed, nothing laid. It prints the steps in one set
+and not the other (n 3 against N as printed; n 5
+against N as printed; n 3 against n 0) and the 11 steps
+onto the end tick at n 0, 3, 5, 8. Run as: python3
+/tmp/b7841n.py > /home/user/prints/b7841n.raw.txt; one
+run.
+ FORECAST
+ p1 the counts come out as iv7 has them: 563 as printed,
+    570 at n 0, 564 at n 3 and n 5, 566 at n 8; 11
+    pieces spread.
+ p2 n 3 against N as printed is not one step added
+    alone: at least 2 in n 3 alone and at least 1 in N
+    as printed alone.
+ p3 the step onto the end tick at n 3 is under 6 mm on
+    each of the 11, the largest between 4 and 5 mm; and
+    smaller at n 5 and at n 8 than at n 3.
