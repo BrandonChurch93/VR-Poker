@@ -187,3 +187,25 @@ ROUND 7, named before it is made:
  FORECAST
  e16 8 to 20 line numbers; the first is an import under
      line 66 or a line giving Vince before Donnie.
+
+ROUND 7 MADE 12:54:40 PM MT, as named. Written 12:55:32 PM MT.
+ e16 STOOD: 15 line numbers (65 117 181 191 276 309 310 365
+     378 388 426 459 501 506 532); line 65 is an import of
+     MEN from ./men.reach.helpers. Nothing fell.
+The first roll-up of B7834 (3) went to the lead after this
+round, with the clock of 12:54:40 PM.
+
+ROUND 8, named before it is made:
+ a. my own print of the one start (the path of round 6),
+    lines 18, 23 and 28 alone: by grep -o the piece
+    "at tick <n>, <s> s" of each.
+ b. git show 07307998:tests/men.reach.helpers.ts: the line
+    number of the line holding "const MEN" and that line,
+    cut at 160 columns. (A file I have not read before in
+    this paper; one line of it.)
+ FORECAST
+ e17 seed 1987's night ends at tick 122,309 as the file's
+     remark says; seed 2's and seed 3's do NOT end at
+     71,632 and 102,170 (their largest moves stand on
+     other ticks than the titles').
+ e18 MEN gives Vince first, then Donnie.
