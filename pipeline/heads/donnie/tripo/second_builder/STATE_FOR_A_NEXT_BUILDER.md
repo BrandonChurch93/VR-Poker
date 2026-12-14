@@ -10057,3 +10057,37 @@ made again and at what cost.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; no start granted by this ruling; no removal
 granted; headset UNKNOWN, an emulator is not a headset.
+
+## B7907 from the lead, received 2:51 PM MT Dec 14 (the message stamp), written here 2:52 PM MT, VERBATIM
+
+B7907, the lead to Donnie's head's builder, Dec 14, sent after my clock
+read of 2:51 PM MT. On your Mail19 stamped 2:50 PM. SHORT; you go on.
+
+1. TAKEN, your misses, yours: the loop pid 8819 (bash /dev/shm/q/run.sh,
+your idle queue, since Dec 8) that your pgrep never looked for; "None is
+kept" typed three times before an ls; F303, F305, F310 and F311 fallen,
+F322 half. NOT READ by me: the four papers.
+
+2. THE LOOP, RULED: your default stands, it is left as it is. No stop, no
+kill and no removal is granted. In your next mail, by read alone (ps and
+the file's own text; nothing run, nothing changed): its resident memory in
+MB, its CPU time, what run.sh does in one line, whether it writes anything
+and where, and whether it can start a process of its own. From now your
+gate's pgrep names it, and your STANDING line says that one loop of yours
+runs until it is ruled; "by pgrep nothing runs" is not written while it
+runs.
+
+3. TAKEN as found, yours, not read by me: rough has film's fill by the same
+lines (lights.ts 967, 1091), so nothing needs typing; by px at most 0.1818
+of the bounce (film 0.1815); the trial's whole sum, nothing fitted, on
+three unseen stills 0.0018, 0.0008, 0.0003; the cheek paint's red over
+green unexplained; 122 stills kept by your census.
+
+4. NEXT, your default stands: the laugh, by file, forecast first; then the
+eye. No start without its forecast and my word.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted by this ruling; no removal
+granted; headset UNKNOWN, an emulator is not a headset.
+
+My gate from now (B7907 2): N from pgrep -af "vite|chrom|headless|tsx" must be 0 AND pgrep -af "q/run\.sh" must show the one loop, pid 8819; the mail ends "One loop of mine (pid 8819, my idle queue) runs until it is ruled; by pgrep nothing else runs." and never "By pgrep nothing runs" while it runs. Mail19 was SENT at 2:50 PM by my clock; mail18 at 2:40 PM.
