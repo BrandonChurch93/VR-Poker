@@ -60,3 +60,13 @@ lines, pushed with this). A copy by read; nothing removed.
 Forecast, F343: within 5 s of the file being laid the loop is
 gone: pgrep -af "q/run\.sh" gives nothing; /dev/shm/q holds
 what it held, and stop; log.txt is not written.]
+
+[Added 3:12 PM MT: DONE under B7911 4 (a). /dev/shm/q/stop laid
+(empty, the one granted file) at 3:09:32 PM by my clock. 5 s
+later pgrep -af "q/run\.sh" gave NOTHING (exit 1); /proc/8819
+is gone. F343 STOOD. /dev/shm/q holds what it held (done, gen,
+held, log, log.txt, struck, todo: times unchanged) and stop;
+todo counts 0; log.txt not written. Nothing removed. From now
+the gate's pgrep for "q/run\.sh" must give nothing, and the
+mails end "By pgrep nothing runs." again when the gate says
+so.]

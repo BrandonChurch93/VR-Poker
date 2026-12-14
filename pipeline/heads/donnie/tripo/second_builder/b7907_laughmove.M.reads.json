@@ -1,0 +1,289 @@
+{
+ "what": "B7907 4: the laugh's layout moved to where the paint is seen: the move by band (jaw, cheek), the boxes' px after it, the measure's four as laid and as moved",
+ "filmLaugh": {
+  "the JAW band": {
+   "px of the band read": 5458,
+   "the move of the laid paint that fits the seen best: px right, px down": [
+    9,
+    -8
+   ],
+   "mean miss, seen less laid, red: at no move; at the best move": [
+    0.0127,
+    0.0082
+   ],
+   "the best move sits at the edge of the 14 px searched": false
+  },
+  "the CHEEK band": {
+   "px of the band read": 3751,
+   "the move of the laid paint that fits the seen best: px right, px down": [
+    2,
+    0
+   ],
+   "mean miss, seen less laid, red: at no move; at the best move": [
+    0.0275,
+    0.0255
+   ],
+   "the best move sits at the edge of the 14 px searched": false
+  },
+  "as laid": {
+   "cheek: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    274,
+    274,
+    0.0,
+    1.3352,
+    1.3495
+   ],
+   "jaw: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    467,
+    467,
+    0.4069,
+    0.9183,
+    0.8524
+   ],
+   "under: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    404,
+    404,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "THE MEASURE of the DRAWN (M): one, two, three lightness, three red over green": [
+    1.0513,
+    1.0285,
+    0.9613,
+    1.0349
+   ],
+   "THE MEASURE of the TWIN: the same": [
+    1.2144,
+    0.8572,
+    0.963,
+    1.0628
+   ]
+  },
+  "moved (cheek by the cheek band's, jaw and under by the jaw band's)": {
+   "cheek: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    274,
+    274,
+    0.0,
+    1.3392,
+    1.3495
+   ],
+   "jaw: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    467,
+    467,
+    0.2634,
+    0.8733,
+    0.8524
+   ],
+   "under: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    404,
+    404,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "THE MEASURE of the DRAWN (M): one, two, three lightness, three red over green": [
+    1.0733,
+    1.0534,
+    0.9505,
+    1.0145
+   ],
+   "THE MEASURE of the TWIN: the same": [
+    1.2347,
+    0.864,
+    0.9583,
+    1.0514
+   ]
+  },
+  "moved, the jaw and under alone": {
+   "cheek: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    274,
+    274,
+    0.0,
+    1.3352,
+    1.3495
+   ],
+   "jaw: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    467,
+    467,
+    0.2634,
+    0.8733,
+    0.8524
+   ],
+   "under: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    404,
+    404,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "THE MEASURE of the DRAWN (M): one, two, three lightness, three red over green": [
+    1.0523,
+    1.0826,
+    0.9505,
+    1.0145
+   ],
+   "THE MEASURE of the TWIN: the same": [
+    1.203,
+    0.8969,
+    0.9583,
+    1.0514
+   ]
+  },
+  "moved less as laid, THE MEASURE of the DRAWN (M)": [
+   0.022,
+   0.0249,
+   -0.0108,
+   -0.0204
+  ],
+  "moved less as laid, THE MEASURE of the TWIN": [
+   0.0203,
+   0.0068,
+   -0.0047,
+   -0.0114
+  ]
+ },
+ "roughLaugh": {
+  "the JAW band": {
+   "px of the band read": 5395,
+   "the move of the laid paint that fits the seen best: px right, px down": [
+    8,
+    -5
+   ],
+   "mean miss, seen less laid, red: at no move; at the best move": [
+    0.0124,
+    0.0081
+   ],
+   "the best move sits at the edge of the 14 px searched": false
+  },
+  "the CHEEK band": {
+   "px of the band read": 3759,
+   "the move of the laid paint that fits the seen best: px right, px down": [
+    2,
+    -1
+   ],
+   "mean miss, seen less laid, red: at no move; at the best move": [
+    0.0247,
+    0.0221
+   ],
+   "the best move sits at the edge of the 14 px searched": false
+  },
+  "as laid": {
+   "cheek: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    256,
+    255,
+    0.0,
+    1.3333,
+    1.3495
+   ],
+   "jaw: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    474,
+    474,
+    0.346,
+    0.9047,
+    0.8524
+   ],
+   "under: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    371,
+    371,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "THE MEASURE of the DRAWN (M): one, two, three lightness, three red over green": [
+    1.0411,
+    1.0351,
+    0.9457,
+    1.0495
+   ],
+   "THE MEASURE of the TWIN: the same": [
+    1.199,
+    0.8639,
+    0.9478,
+    1.0802
+   ]
+  },
+  "moved (cheek by the cheek band's, jaw and under by the jaw band's)": {
+   "cheek: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    256,
+    256,
+    0.0,
+    1.3404,
+    1.3495
+   ],
+   "jaw: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    474,
+    474,
+    0.2173,
+    0.8733,
+    0.8524
+   ],
+   "under: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    371,
+    371,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "THE MEASURE of the DRAWN (M): one, two, three lightness, three red over green": [
+    1.0728,
+    1.0457,
+    0.9551,
+    1.0169
+   ],
+   "THE MEASURE of the TWIN: the same": [
+    1.2319,
+    0.8592,
+    0.9626,
+    1.056
+   ]
+  },
+  "moved, the jaw and under alone": {
+   "cheek: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    256,
+    255,
+    0.0,
+    1.3333,
+    1.3495
+   ],
+   "jaw: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    474,
+    474,
+    0.2173,
+    0.8733,
+    0.8524
+   ],
+   "under: px in the box; read; share laid painted but seen unpainted; the seen paint on red, median; the laid, median": [
+    371,
+    371,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "THE MEASURE of the DRAWN (M): one, two, three lightness, three red over green": [
+    1.0516,
+    1.0724,
+    0.9551,
+    1.0169
+   ],
+   "THE MEASURE of the TWIN: the same": [
+    1.1997,
+    0.8903,
+    0.9626,
+    1.056
+   ]
+  },
+  "moved less as laid, THE MEASURE of the DRAWN (M)": [
+   0.0317,
+   0.0106,
+   0.0094,
+   -0.0326
+  ],
+  "moved less as laid, THE MEASURE of the TWIN": [
+   0.0329,
+   -0.0047,
+   0.0148,
+   -0.0242
+  ]
+ }
+}

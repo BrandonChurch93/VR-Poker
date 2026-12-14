@@ -10135,3 +10135,12 @@ STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; granted by name here: the one file q/stop under
 4 (a), nothing else; no start granted; no removal granted; headset UNKNOWN,
 an emulator is not a headset.
+
+GATE from 3:09 PM (B7911 4 (a) done, the loop is gone): the mail
+gate is again words under 150, pgrep for vite|chrom|headless|tsx
+counts 0, "No bar MET" in the words, AND pgrep -af "q/run\.sh"
+gives nothing, AND /dev/shm/q/todo counts 0. Mails end "By pgrep
+nothing runs." /dev/shm/q/stop STAYS (granted; not removed).
+BEFORE calling a miss NEW: grep MAILS_SENT.md for it (the 3:02 PM
+mail called the laugh layout's miss new; it was mailed 1:18 PM).
+

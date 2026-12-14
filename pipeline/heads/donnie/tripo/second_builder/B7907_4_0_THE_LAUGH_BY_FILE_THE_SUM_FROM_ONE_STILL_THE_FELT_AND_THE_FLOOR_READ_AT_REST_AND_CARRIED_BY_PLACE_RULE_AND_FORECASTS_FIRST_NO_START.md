@@ -177,4 +177,41 @@ scored ON M's jaw paint is circular on film; rough is half a
 check (another still, the same paint). A true check needs a
 paint the pick never saw.]
 
+[Added 3:12 PM MT, the fifth read home (json
+b7907_laughflow.M.reads.json). F339 HALF FELL: the way as now
+scores 0.3688 (film), 0.4405 (rough) on the jaw patch in the
+laugh, under 0.60 as forecast; but at rest it scores 0.8377 and
+0.8142, not over 0.90 (the patch's soft edge: 449 and 502 px
+seen against 389 and 416 laid). F340 FELL: the best way reaches
+0.4663 on film (DIS medium, finest scale 0, patch 12, stride 3:
+the pick by the rule) and 0.6303 on rough (the flow on the
+drawn stills, plain grey): no way reaches the rest's 0.81 to
+0.84. F341 FELL. F342 STOOD (the ride alone 0.2948, 0.3310).
+The cheek patch: as now 0.8386, 0.7880 (rest 0.8423, 0.8261).
+FOUND: no flow of the eleven carries the jaw into the laugh;
+across them the drawn M laugh's four swing: part one 1.0175 to
+1.0577 (film), part two 1.0260 to 1.0617, three lightness
+0.9203 to 0.9799, three red over green 1.0200 to 1.0680. The
+laugh's jaw is not to be had by a flow of mine. NO way is
+adopted: the pick scores too low to be a layout.
+
+A MISS of mine, found 3:12 PM MT by reading MAILS_SENT.md: my mail
+of 3:02 PM called the laugh layout's miss NEW. It was NOT new.
+I mailed it at 1:18 PM (paper 6dae7f256: 10 px across, 7 to 9
+up; 0.41 to 0.43 of the carried jaw box off the patch) and at
+1:22 PM (paper f2b9fd927: by the patch's own piece 6.4 to 6.5
+across, 0.9 to 3.2 up; CHEEK box HELD within 1.2 px; JAW box
+NOT HELD; UNDER NOT HELD by name), and read the laugh on the
+patch at 1:27 PM (79fc92e6c: part one 1.0765, 1.0749; part two
+1.0562, 1.0533; NOT HELD, the trial at rest failed one cell of
+eight) and again (283717976). Today's third, fourth and fifth
+reads are the same finding by a third way, made because I did
+not read my own mails before I began. What is new since: the
+one-still sum (lightness within 0.0025 on the laugh), the
+whole-px move (does not mend), the eleven flows (none mends).
+The band move's read (cheek by 2 px, jaw by 9, 8 and 8, 5)
+gives the drawn M laugh part one 1.0733, 1.0728 and part two
+1.0534, 1.0457: within 0.0032 and 0.0076 of the 1:27 PM read
+on the patch. Two ways, near; NOT HELD either way.]
+
 No bar MET. Nothing named, offered or laid.

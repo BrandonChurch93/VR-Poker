@@ -1,0 +1,211 @@
+{
+ "what": "B7911 2: the bounce's lightness medians at rest (mailed 2:40 PM: rough cheek 0.1008, jaw 0.1155; film 0.1005, 0.1160) with the rest layout as laid and moved by whole px",
+ "film": {
+  "as laid": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    356,
+    0.1008,
+    0.1048
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.116,
+    0.1181
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.1061,
+    0.1121
+   ]
+  },
+  "moved 1 px LEFT (what the paint gives at rest)": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    356,
+    0.101,
+    0.1058
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1159,
+    0.1177
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.108,
+    0.1143
+   ]
+  },
+  "moved 1 px right": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    356,
+    0.0995,
+    0.1038
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1162,
+    0.1184
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.1032,
+    0.1099
+   ]
+  },
+  "moved 1 px up": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    356,
+    0.1005,
+    0.1053
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1156,
+    0.1176
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.1103,
+    0.1144
+   ]
+  },
+  "moved 1 px down": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    356,
+    0.1008,
+    0.1043
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1164,
+    0.1185
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.0984,
+    0.1085
+   ]
+  },
+  "moved 2 px left": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    356,
+    0.1021,
+    0.1068
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1158,
+    0.1171
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.1096,
+    0.1164
+   ]
+  }
+ },
+ "rough": {
+  "as laid": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    347,
+    0.1008,
+    0.1048
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1155,
+    0.1178
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.1037,
+    0.1124
+   ]
+  },
+  "moved 1 px LEFT (what the paint gives at rest)": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    347,
+    0.1016,
+    0.1059
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1154,
+    0.1174
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.1071,
+    0.1145
+   ]
+  },
+  "moved 1 px right": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    347,
+    0.1,
+    0.1038
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1157,
+    0.118
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.1024,
+    0.1102
+   ]
+  },
+  "moved 1 px up": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    347,
+    0.1005,
+    0.1053
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1153,
+    0.1175
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.1098,
+    0.1152
+   ]
+  },
+  "moved 1 px down": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    347,
+    0.1009,
+    0.1043
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1163,
+    0.1182
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.099,
+    0.1088
+   ]
+  },
+  "moved 2 px left": {
+   "cheek: px read; the bounce's lightness, median; mean": [
+    347,
+    0.1021,
+    0.1068
+   ],
+   "jaw: px read; the bounce's lightness, median; mean": [
+    344,
+    0.1154,
+    0.1168
+   ],
+   "under: px read; the bounce's lightness, median; mean": [
+    424,
+    0.1097,
+    0.117
+   ]
+  }
+ }
+}
