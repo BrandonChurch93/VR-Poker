@@ -26,3 +26,8 @@
 2026-12-14 15:56:50 MST | 26 | about to: draft the mail to the lead on l.144's rise (/dev/shm/b7798/mail.l144.txt), read the clock, send it; then paper 45.643 with the mail as sent and the log
 2026-12-14 15:57:11 MST | 27 | about to: the mail SENT and delivered (clock read in it 3:56:50 PM). Now: draft and file paper 45.643 with the mail as sent (mail.l144.txt) and the log
 2026-12-14 15:57:11 MST | 28 | about to: file paper 45.643 with paper2.sh, the mail and the log beside it
+2026-12-14 16:19:30 MST | 29 | about to: B7949 held (4:19 PM). Read /home/user/wt/src/scenes/table/landing.ts l.866 to l.902 (around its call of pathAt at l.884; cut at 260 characters a line)
+2026-12-14 16:19:37 MST | 30 | about to: same file, landing.ts: rg -n of asCounted (its callers), then 8 lines about each caller (cut at 240 characters), to see whether the end's HEIGHT is used
+2026-12-14 16:19:46 MST | 31 | about to: same file, landing.ts: the lines that read a height p[1] within l.519 to l.600, l.940 to l.1012, l.1020 to l.1075 (rg -n, cut at 240 characters); and the names of the three functions that hold the callers
+2026-12-14 16:20:09 MST | 32 | about to: draft paper 45.644 (a644.md): B7949 taken; landing.ts l.884 (asCounted) against the mend; my (c) of the mail was too wide, said; file it with paper2.sh and the log
+2026-12-14 16:20:09 MST | 33 | about to: file paper 45.644 with paper2.sh, the log beside it
