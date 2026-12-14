@@ -11111,6 +11111,42 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   and blue towards the jaw's with a weaker cap: a search
   follows. Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+354. Added 10:27 AM MT Dec 14: B7796 4: the three copy readings; the search for a second
+  repaint; its cost; nothing chosen.
+  Item 354 (B7796 4 (iv), (v) and the search owed to 3 (iii)):
+  THE THREE COPY READINGS DO NOT AGREE; NO REPAINT OF THE
+  CHEEK'S PAINT HOLDS BOTH PARTS AT REST; WHAT A SECOND REPAINT
+  WOULD COST. By sum, no start, no test run, no line typed, no
+  head file made, no fetch; the two copies opened for the named
+  sum. Reads, rules, forecasts F91 to F96 and the tool
+  b7796.search.py at eb07b4076 (ran once, 25.2 s; output
+  b7796_search.reads.json); paper B7796_2_1_THE_THREE_COPY_READI
+  NGS_THE_SEARCH_FOR_A_SECOND_REPAINT_AND_ITS_COST.md at
+  46825dd4c.
+  MISSES, first: I hold no copy of a picture named V1 (V1 on my
+  papers is a light setting); the three readings are the side
+  picture and the front picture's two faces. Part one's range is
+  the copy with dark px left out while my four pictures' part
+  one is read on every px: FOUND, NOT MENDED, the next paper.
+  The search does not hold the paint's ceiling, stops red at
+  1.40 with its least miss on that edge, and does not search the
+  jaw's paint. The make's seconds and memory NOT HELD. F92 and
+  F93 FELL, F91 fell in part, F94 NOT JUDGED as written.
+  FOUND: (iv) at 4 px, dark px out: part one side 1.046 to
+  1.065, front rest 1.073 to 1.108, front laugh 1.027 to 1.093;
+  part two side 0.956 to 0.993, rest 1.022 to 1.090, laugh 0.962
+  to 1.195. Side and front rest share no number on either part:
+  on the side the cheek box is darker than the jaw box, on the
+  front at rest lighter. The laugh's part two is 0.233 wide.
+  (iii) Of 3,321 pairs (red factor, green-and-blue factor) none
+  holds both parts at rest on either tier (least miss 0.012,
+  there the red paint at 0.990 with 26 in 100 texels over 1.0);
+  the laughs alone hold (132 and 130 pairs); part one alone
+  holds on all four at 61 pairs. (v) To make: no start, 12.2 MB
+  of /dev/shm. To read: ONE start of four launches, 275 s the
+  first time, least memory free 2,071 MB, then a sum of 21 to 25
+  s. Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
