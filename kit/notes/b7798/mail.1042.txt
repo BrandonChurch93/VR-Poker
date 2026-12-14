@@ -1,0 +1,27 @@
+DISK: 1,846 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7802 3 (xvii), the next paper. Taken: the way out of a SPLIT pot, which my mail of 10:40 AM found by file (two winners' ways out begin on one count) and 45.280 did not sum.
+FOUND: 0 pairs of a piece on its way in a piece that still lies; 37 to 41 of 91 both on their way; 13 to 16 in a stack of a winner's other pile. On LOWEST's places 2 pieces go from under one that still lies.
+PAPER: agent/blender-table-trial-payhold0743 391f7098a99c2ea0edebeac8139d924a5079f066, entries 45.290, 45.291; kit/notes/b7798/sum24.py, sum24.out.txt.
+GUARD: none.
+
+BY SUM, WEAK. No start, no line typed. Forecast first (45.290). The world's way alone; the pot of the test's fifteen; two winners, 7 each, 1 stays.
+- BY FILE first: potTo's "highest first" (money.ts l.347) holds inside one call; the second winner's call orders its own pieces alone.
+- 8f1ae744's places, the six orders of two men: in a piece that still lies in the pot 0 in all six; taken from under one that still lies over its middle 0 in all six; both on their way 41, 37, 38, 37, 40, 40 of 91 (of two men's 5, 1, 3, 2, 4, 4); in a stack of a winner's other pile 13, 16, 13, 16, 15, 15.
+- three winners, 5 each: 0; 0; 35 of 105; 15.
+- bad9bef0 as typed, to Donnie and Vince: 0; 0; 42; 14. LOWEST: 0; 2; 38; 16.
+- LOWEST's 2: a piece begins its way from under a piece that still lies over its middle. No count sees it in that piece: its first step up is over a stack's height.
+- FORECASTS: "2 to 8 in a piece that still lies": FELL by 2 (0). "10 to 25 both on their way": FELL by 12 (37 at the least). "12 to 24 in his other pile": STOOD.
+- NO SECOND ROAD for these: one sum.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:41 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 391f7098, 10:41:45 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 391f7098, kit/notes/NOTMET.table.md, 129 lines; nothing taken off; one Added, 45.291.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: a second road for the split pot's numbers; then the next line of NOT MET a paper can move, forecast first.
+Nothing named, offered or laid. No bar MET.
+Sent 10:42:05 AM MT, Dec 14.

@@ -8812,3 +8812,8 @@ The 2 of LOWEST: a piece begins its way from under a piece that still lies over 
 FORECASTS of 45.290: "2 to 8 in a piece that still lies": FELL by 2 (0). "10 to 25 both on their way": FELL by 12 (37 at the least). "12 to 24 in his other pile": STOOD (13 to 16).
 NO SECOND ROAD for sum24's numbers: one sum.
 Nothing named, offered or laid. No bar MET.
+
+## 45.292 (10:42:37 AM MT, Dec 14) the mail of 10:42:05 AM as sent (kit/notes/b7798/mail.1042.txt, 2,542 characters by wc -m with the mark, the clock one more); FORECAST for a second road for the split pot
+THE SECOND ROAD: sum21's (sum18's way, sat, the piles laid stack by stack); of sum24 the picks and the rule of shares alone.
+FORECAST, pushed before the sum (8f1ae744's places, the six orders of two men): in a piece that still lies in the pot 0 in all six; both on their way within 1 of 41, 37, 38, 37, 40, 40; in a stack of a winner's other pile within 1 of 13, 16, 13, 16, 15, 15.
+Nothing named, offered or laid. No bar MET.
