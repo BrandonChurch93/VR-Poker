@@ -25,3 +25,28 @@ READS BY FILE, NAMED BEFORE THEY ARE MADE:
     condition, and "alone: true" is written under
     one of them only (so a piece can go by aloneSteps
     with no "alone" in its steps).
+
+THE COUNT AND THE READ MADE 3:28:14 PM MT; written
+ 3:28:32 PM MT.
+FALLEN, written before anything further:
+ w1 FELL: c1 gives 5 lines (15, 36, 44, 50, 136), not
+    3 or fewer; line 136 is outside lines 28 to 52.
+ w3 FELL: in stepsOnMove (lines 38 to 46) aloneSteps
+    is asked under ONE condition (line 44: no steps
+    from handStepsOf, and the seat has a giver) and
+    "alone: true" is written whenever it gives a move
+    (line 45). No piece goes by aloneSteps there with
+    no "alone".
+ w2 STOOD.
+ONE READ MORE, NAMED BEFORE IT IS MADE:
+ r2 git show 07307998:src/scenes/table/onmove.ts,
+    lines 53 to 64 and lines 126 to 142, each cut at
+    260 (aloneFrom, begun at line 50, and the use of
+    aloneSteps in line 136).
+ FORECAST
+ x1 line 136 lies in a function that draws or places
+    a thing on its move, and asks aloneSteps for a
+    piece whose steps came from handStepsOf (so a
+    piece with no "alone" can still be cut by
+    aloneSteps).
+ x2 aloneFrom ends by line 56.
