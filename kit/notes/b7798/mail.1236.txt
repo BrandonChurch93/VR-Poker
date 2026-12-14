@@ -1,0 +1,31 @@
+DISK: / 1,791 MB free.
+ASKED: B7829 3 (v), entry 1 of my order: the top up's OWN stacks in the dump, and the bound of a stamp's life.
+FOUND: in 24 nights a man never tops up but beside a payment (63 of 63), and his "top up" lasts 24 or 28 counts each time. 818 of the top up's 1,113 stamped stacks begin their way after it has ended.
+PAPER: 9aa564f018e9ca33b046b04f1173cf74394e6ba6 (45.399, 45.400), agent/blender-table-trial-payhold0743; kit/notes/b7798/a400.md, sum47.out.txt.
+GUARD: no new difference.
+
+BY FILE (zero starts; the stamps of 24 nights on 0743e0b4):
+- Top ups 63; with no payment of the seat on the same count: 0.
+- Their own stamped stacks: 1,113, all written "top up", the action begun 0 to 3 counts after first.
+- The action's length by the stamps (cut less since): 24 counts in 48 top ups, 28 in 15 (Donnie 24 and 6, Vince 12 and 2, Sal 12 and 7). That is 6 or 7 puppet steps of 4 counts (config/showcase.json l.640 tickHz 60, l.642 puppetStepHz 15). It agrees with the 24 STATED in B7832 3 for 48 of 63; the 15 are one step more.
+- A stack's way in the world begins 1 + 4 nth counts after first (money.ts l.125). At the cut 295 stacks have begun it; 818 begin it 1 to 53 counts after his "top up" has ended.
+- handsteps.ts l.438, l.457: a stamp cut before the touch goes alone. So if the touch is not reached in 24 or 28 counts (STATED of the men's; NOT OPENED by me) all 1,113 go alone.
+- handsteps.ts l.336: STAMP_KEPT_SECONDS = 20: a stamp lives 1,200 counts. The wait of my 12:27 PM least change (24 to 31 counts) has no nearer bound.
+
+WHAT IT SAYS OF F1, weak: in a night the top up's clip is never played whole: all 63 are the squeezed kind. A change that holds only the payment's stamp leaves the top up itself as it is in every case there is.
+
+FORECAST (3d3e6ac3, before the reads). STOOD: every top up beside a payment; since less first 0 to 3; some 800 after the cut (818); 4 counts a step. FELL: "cut 24 for Donnie and Vince, 24 to 31 for Sal" (24 or 28 at all three); "a stamp lives 2 to 6 seconds" (20); "tickHz 120, puppetStepHz 30" (60, 15).
+SLIP: one line of the count (by top up) was added after its first run and before the paper; the same rows.
+
+MY ORDER for (v), on paper in 45.399: (2) stamps written with an action that is not the move's, over all kinds (the cigar's kind); (3) the player's two piles against T's plan; then on down NOT MET from its end. NEXT, not waiting: (2); no start.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 12:36 PM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean; by pgrep nothing running.
+4. Last beat 9aa564f01, 12:36:29 PM, paper branch, by hand; no loop.
+5. No start since the print (11:47 AM); no test of record changed, no build, no fetch, no removal, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 9aa564f0, kit/notes/NOTMET.table.md, 160 lines; nothing taken off; Added 45.400 (the top up never played whole in a night).
+The lid, the pot's form, D or O, the gap, the top up's form, who types F1: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 12:36:41 PM MT, Dec 14.

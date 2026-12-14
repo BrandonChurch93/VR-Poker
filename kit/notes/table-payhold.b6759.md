@@ -9693,3 +9693,8 @@ WHAT THIS SAYS OF F1, by file, weak (the men's files NOT OPENED): in a night the
 FORECAST (45.399) beside it: "every top up beside a payment": STOOD (0 without). "Since less first 0 to 3": STOOD. "Cut 24 for Donnie and Vince, 24 to 31 for Sal": FELL: 24 or 28 at all three. "Stacks 0 to 5 begun, some 800 after": STOOD (818). "STAMP_KEPT_SECONDS 2 to 6": FELL (20). "tickHz 120, puppetStepHz 30": FELL (60, 15); 4 counts a step STOOD.
 SLIP: the last line of sum47 (by top up) was added after the first run and before this paper; the same rows.
 No bar MET. Nothing named, offered or laid.
+
+## 45.401 (12:37:18 PM MT, Dec 14) mail sent 12:36:41 PM (mail.1236.txt); 3 (v) entry 2: stamps written with an action that is not the move's: read NAMED, FORECAST first
+READ named before it is made: the dump by python (sum48): the table of the stamp's kind against the action written on it, over all 42,074 rows; then, with my own pairing of kind and action said in the script (ante: ante; bet: push a bet; call: call, match the keys; raise: raise; deal: deal, deal the draw, dealer draws; discard: ask for cards, dealer draws; fold: fold; pot: pull in the pot; gather: gather the cards; top_up: top up; take_back: take stacks back), the rows outside it: by kind and action, by seat, and for each its since less first and known less first.
+FORECAST: outside the pairing: the 147 payments written "top up" (45.389) and under 60 more: the cigar's 7, idle's 5, some 5 folds and a few discards. Of those not at a top up every one has since less first of -1 (an action begun the count before, taken by handsteps.ts l.432 as the move's) or known less first of 4 (the wait run out, l.432). Sal has most of them (he alone puffs).
+Nothing named, offered or laid. No bar MET.
