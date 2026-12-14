@@ -8930,3 +8930,6 @@ FORECAST, pushed before the reads:
 - config/showcase.json holds a number of seconds for a man's wait before his action, and the game (src/game) uses it: the least wait between two men's actions is 60 counts (1 s) or more.
 - by sum from my kept numbers (weak): a push of five at today's gap lasts 40 to 60 counts from its first piece's start to its last piece's rest. So with a wait of 60 counts or more no two men's pieces are both on their way in a night; under it some are.
 Nothing named, offered or laid. No bar MET.
+
+## 45.312 (10:52:31 AM MT, Dec 14) READ so far: config/showcase.json's "Seconds" lines hold no man's wait by that name (l.558 commitSeconds 1.2 is the player's; l.654 gapSeconds is of the talk). src/game/night.ts l.184 to l.209 waits seconds(paceSeconds.X) before each step (beforeAnteCall, manAnte, manMatchesKeys, beforeShuffle, shuffle, deal, beforeBetting), and l.16 takes paceSeconds from src/game/gaps.ts. Named now: src/game/gaps.ts by grep -n "paceSeconds" and 34 lines from the line that makes it (cut to 170 characters); src/game/night.ts l.176 to l.183 and l.209 to l.236 (cut to 200 characters).
+Nothing named, offered or laid. No bar MET.
