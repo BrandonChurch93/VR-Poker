@@ -39,8 +39,10 @@ WHAT THE LINES SAY (handsteps.ts, the top's numbers)
 WHAT FOLLOWS, set beside the prints
  a. The "undefined" rows of b353c59b (1 to 4 ticks)
     are the ticks a pot's stamp WAITS for the man to
-    begin its action. K is the tick it is written:
-    mvKnown.
+    begin its action. K is the first tick my print
+    shows it written (whether mvKnown is K or the
+    tick before, my print does not hold: it has no
+    field for mvKnown).
  b. In the pot at 15,661 he had not begun it by the
     wait's end: written with mvAlone (my probe's
     "[alone]", "alone" from its fifth tick). No

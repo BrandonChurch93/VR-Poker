@@ -44,3 +44,9 @@ THE READ r2 MADE 3:32:59 PM MT; written 3:33:27 PM MT.
  to 440: mvKnown = tick and mvCut = null are written
  together, lines 427 to 428 and 436 to 437; nothing
  in the lines read writes mvCut before that).
+
+ONE LINE OF THE PAPER SET RIGHT, written 3:33:53 PM MT:
+ item a said "K is the tick it is written: mvKnown".
+ My print has no field for mvKnown; K is the first
+ tick the print shows mvCut written. The paper says
+ so now. No number is changed.
