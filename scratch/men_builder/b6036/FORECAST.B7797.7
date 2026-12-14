@@ -1,0 +1,14 @@
+FORECAST.B7797.7, the men's builder, 10:28 AM MT Dec 14. Pushed before any read. The next FOUND, NOT MENDED of my own papers (PAPER.B7797.6): src/scenes/donnie/built/played.ts l.46, 47 name idle-at-the-table.4 and .5, which the rough body does not hold. On paper: no start, no fetch, no line typed, nothing removed. Root 1,680 MB, memory 6,788 MB at 10:27 AM.
+READS NAMED (git with no fetch, sed, rg, wc, cut, awk; python3 in place, nothing written):
+J1 src/scenes/donnie/built/played.ts whole by sed (wc first; 200 lines at most).
+J2 rg in src, tests, pipeline and tools for the words BUSINESS_OF, HOME_PERFORMANCE, "drum the rail", "eat a peanut", idle-at-the-table.4, idle-at-the-table.5 (file and line numbers); sed 25 lines at each hit in src/scenes/donnie and src/scenes/men, 300 lines at most in all; in tests, pipeline and tools the hit's line only.
+J3 src/scenes/donnie/parts.ts l.1 to 45 by sed; rg standIn in src/scenes/donnie and src/scenes/men with sed 25 lines at its definition.
+J4 python3 in place on public/assets/men/donnie-body.film.glb, sal-body.rough.glb, sal-body.film.glb, vince-body.rough.glb, vince-body.film.glb: the names of the clips alone (json heading), nothing written: which idle-at-the-table numbers each body holds.
+J5 rg "idle-at-the-table\.[0-9]" in src/scenes/sal and src/scenes/vince (file and line numbers; the hit's line only).
+J6 git log -3 with titles on src/scenes/donnie/built/played.ts (who laid l.44 to 47 and when).
+FORECASTS
+K1: BUSINESS_OF is read in one place in the game, where a name the body does not hold falls back to the first rest clip or to the rest's own pick; nothing throws. So "drum the rail" and "eat a peanut" draw a rest clip of .1 to .3, not business of their own.
+K2: the film body holds .1 to .3 too, no .4 or .5. Sal's and Vince's bodies hold .1 to .3 and their files name no .4 or .5.
+K3: no test of record names .4 or .5.
+K4: what it costs the night: two of his eight fidgets are drawn as plain rest. No bar of mine hangs on it.
+COST: root 0 MB beside papers; each read under 30 s; python3 once; no node.
