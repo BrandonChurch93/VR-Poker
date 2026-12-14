@@ -1,0 +1,10 @@
+FORECAST.B7818.28 (men_builder, 11:56 AM MT, Dec 14): a WIDENING of FORECAST.B7818.27 for B7818 (4)(vii), Vince's lean back; pushed before these reads by file. No start. NOT TYPED.
+So far by .27 (153 lines read): L1 STOOD ("lean back" is kind react, 1.5 s, 3 variants, src/scenes/sal/puppet/actions.ts 604-615). L2 FELL: src/scenes/sal/puppet/respond.ts 64-65 answers a man's own move with that move's action only; no line makes a lean back after a raise. What starts a lean back, by file: night_ended for a man who is not the dealer (respond.ts 36); pot_ended for a man who lost at the end (88); a laugh that finds no line to say (system.ts 782, "pleased"); and Vince's business list, weight 1 of 8 (src/scenes/vince/character.ts 21-26, businessSeconds 11 to 22).
+READS, at most 130 lines, cut at 220 letters:
+- rg -n in src/scenes/sal/puppet/system.ts for: business, 30 lines at most.
+- the body of the business picker in system.ts that those find (when a business may start, what it waits on, what may cut it), 70 lines at most.
+- the "raise" action's entry in src/scenes/sal/puppet/actions.ts as the .27 rg finds it, 30 lines at most.
+FORECAST
+- W1. A business starts only when the man's action is idle and its own wait (a chance draw between businessSeconds' two ends, by the unit's random stream) has run out; so a business lean back cannot cut a raise's action, and it follows a raise only by chance.
+- W2. A raise's action ends after its stacks' let go (my print: Vince's let go 40 to 95 counts after the push's first tick), so by file his hand is free when any lean back by business begins. If the raise's seconds are shorter than the let go, W2 FALLS and I say by how many counts.
+- W3. A lean back by pot_ended or night_ended is no "must": it may be dropped when he is busy.
