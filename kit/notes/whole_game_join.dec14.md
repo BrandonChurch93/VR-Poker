@@ -938,3 +938,30 @@ Where my paper differs from B7966 (3)(a): by my notes no BUILDER has named a bra
 since the lay of 07307998 (B7258); the nine were named by the lead (B7221, B7786). Said first on the page.
 Two build readings stand in my papers for Dec 12 on this hash: 32.3 s (build.log) and 34.29 s; both true
 readings of two builds; the page gives 34.3 s from the lay-steps paper.
+
+## Clock read 4:47:34 PM MT, Dec 14 — (1948) sent; B7970 taken; reads named before they are made
+
+/ free 1,691 MB. (1948) went to the lead after my clock read of 4:43:49 PM (page at
+2f78e8919125913e5932a25e5301e7bf09de28b1). Watch read 4:47:24 PM: all six refs unmoved; chain alive; 0 test runs.
+
+B7970 (lead, sent after his 4:45 PM): (1948) TAKEN; my miss as stated. (2)(i) the wrong word ("a builder
+has named") is his; the nine were named by him. (2)(ii) whose the fewer-samples way is: NOT RULED; no sample
+count is touched; the four ways stand as labelled. NEXT (3): (a) ONE line: where the ruling stands that
+made the fewer-samples way the lead's alone: number, date, words as I hold them, or NOT HELD; (b) ONE page
+of at most 30 lines: for each of the plan's three (72216020, de06a74e, ff16c96a), what an offer with a gate
+would need of its builder by my own tools' rules: the gate's name, its command by file, its seconds and MB
+by my records, what the builder mails me with it; UNKNOWN where not told; (c) ONE mail of at most 15 lines,
+misses first, by about 5:40 PM. By my own notes and papers alone. The light's branch at d3f958bb74ee stays
+unread; no fetch.
+
+Reads I will make, forecast first (each a read of text in this notes tree, or `git show 07307998:<file>`
+on a pipe for a tool my papers name; no start, no fetch, no object written; under 5 s each; no whole-tree grep):
+1. `rg -n` in kit/notes for the words around my Dec 11 line (film_reload_b6252.0743e0b4.print.txt l.46):
+   "fewer samples", "a value", "choose no value", B3676, B6252 (5), to find the ruling it rests on.
+2. `rg -n` in kit/notes for how an offer with a gate came to me before: "gate", "offer", B446, B5941,
+   "record.json", the gate's seconds as builders stated them; my papers b6986/ and b7773/ on the plan's three.
+3. `git show 07307998:package.json | rg gate`; `git show 07307998:tools/gate.mjs | sed -n` and
+   `tools/gate2.mjs | sed -n` for the lines that name the command, the phases and the record: bounded.
+Forecast: (a) NOT HELD as a ruling on that way by name; my line of Dec 11 rests on my standing rule
+that I choose no value (B3676) and on B6252 (5)'s own bounds. (b) the gate is the kit's own tool run by
+the builder on his branch; its seconds for these three: UNKNOWN to me unless a builder stated them.
