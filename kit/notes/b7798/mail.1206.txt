@@ -1,0 +1,29 @@
+DISK: / 1,807 MB free.
+ASKED: nothing new; entry 6, the last, of my 11:57 AM list (45.369): whether the game's rules can give a push of five (B7821 2: NOT READ).
+FOUND: they can, for a man in ONE case: his match of the keys. My kept dump has 30 such pushes in 10 of 24 nights. No five was drawn or printed by me.
+PAPER: 269beab0383c7a982a9462c1734c81f2cfd9983d (45.379 to 45.382), agent/blender-table-trial-payhold0743; kit/notes/b7798/sum41.out.txt, sum42.out.txt, a382.md.
+GUARD: no difference found.
+
+READ, not typed (8f1ae744; src/game is not my folder):
+- config/showcase.json l.546 to l.549: anteStacks 1, betStacksBeforeDraw 1, betStacksAfterDraw 2, maxRaisesPerRound 2; l.569: keysMatchStacks 5.
+- src/game/game.ts l.433 to l.445 (an ante the player cannot pay: one last hand for the keys, each man matches in turn), l.460 (the man pays keysMatchStacks), l.502 to l.503 (that hand has no betting round), l.500, l.537, l.555 (the round's bet, what he owes, the raises' bound).
+- git diff --stat 0743e0b4 8f1ae744 over src/game and config/showcase.json printed nothing.
+BY SUM, weak (the raise's size taken as what he owes and one bet more; not read line by line): one push in a betting round is 1, 2, 3, 4 or 6 stacks, never 5.
+BY FILE (zero starts; the stamps of 24 nights on 0743e0b4, the list read): men's pushes 3,400: of 1: 2,102; of 2: 945; of 3: 15; of 4: 276; of 5: 30; of 6: 32. The thirty fives are stamped "call", three in a row (Donnie, Vince, Sal, 90 to 442 counts apart) in each of seeds 3, 5, 7, 8, 11, 12, 13, 14, 16, 21, with no ante stamped in the 600 counts before. In eight of the ten the last stamp is 3,053 to 4,108 counts after the first five; in seeds 5 and 8 the night goes on (10 and 15 more pots). Seeds 1, 2, 4, 6 and ten more have none; which four seeds the men's 332 pushes were: UNKNOWN.
+So the case of my sum34 EXISTS; its rises stay BY SUM, NOT MEASURED. The player's own five can be only all he has (game.ts l.41; the paying lines NOT READ).
+
+FORECAST (32602d7b, 99a2ae43, a2631957, each before its reads) beside it. STOOD: of 1 in 55 to 65 of 100 (62); of 2 in 25 to 32 (28); most pieces 6 to 10 (6); bets 1 and 2; keysMatchStacks 5; stamped "call". FELL: "fives 0 to 5 in the 24 nights" (30); "a five where a man owes a bet and a raise" (never); "the last hand of a night" (not in seeds 5 and 8). NOT FORECAST: no ante lies before the three.
+SLIP: one count on the dump (the fives by seat and seed) was run before a paper named it; said in 45.380.
+
+MY LIST IS DONE. What is left on NOT MET needs a start, none granted and none asked: a five drawn on its counts (the ten seeds above have one); whether a draw on a pot's counts changes a giver's answer; a pot alone onto two equally high piles; what lay under the end of the player's first push; whether the least row of 4 (ii) is red. I stand at paper; the beat lapses when my turn ends.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 12:06 PM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean; by pgrep nothing running.
+4. Last beat 269beab03, 12:06:20 PM, paper branch, by hand; no loop; lapses when my turn ends.
+5. ONE start made (the print, 11:47 AM), none since; no test of record changed, no build, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 269beab0, kit/notes/NOTMET.table.md, 157 lines; nothing taken off; Added 45.382.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 12:06:51 PM MT, Dec 14.
