@@ -1,0 +1,24 @@
+MY OWN DEFAULT, ENTRY 50 (set down here; B7905 1 b: a
+read by file, forecast first, said in my next mail):
+THE TOP'S handStepsOf, AND WHERE mvCut AND mvKnown ARE
+WRITTEN (entries 48 and 49 left both NOT READ:
+f16aac0c, b353c59b). The table's second builder.
+Written 3:32:37 PM MT, Monday December 14. No start; no
+removal; nothing typed in any file of record; the
+files are the first table's builder's and I send him
+nothing. No file of the men's or the hands' is
+opened; the search is held to src/scenes/table/.
+SEARCH AND READS, NAMED BEFORE THEY ARE MADE:
+ c1 git grep -n -e 'mvCut' -e 'mvKnown' 07307998 --
+    src/scenes/table ':!*KEY*' | cut -d: -f2,3 : the
+    file's name and the line number alone, at most
+    40 lines; and the count of them.
+ r1 handsteps.ts on the top: 30 lines from 10 lines
+    before the line grep -n 'export const handStepsOf'
+    gives, each cut at 260.
+ FORECAST
+ d1 handStepsOf asks the seat's giver (a map by seat)
+    and gives null when its second word is false or
+    the giver gives null.
+ d2 c1 names 4 files or fewer of src/scenes/table/,
+    handsteps.ts among them.
