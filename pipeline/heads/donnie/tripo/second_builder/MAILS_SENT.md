@@ -3274,3 +3274,22 @@ B7876 5: one rough bounce start: 28 s, least 3,300 MB, still, record, logs
 in /dev/shm/s1; settles rough's bounce only. Default: not asked.
 Root 1,905 MB. No bar MET. Nothing named, offered or laid. By pgrep nothing
 runs.
+
+## Mail on B7888 4 and 5 (the one rough bounce start home; the shared line), words committed before sending, 2:40 PM MT Dec 14
+
+(149 words by wc -w)
+
+Mail18, B7888 4 and 5, 2:40 PM MT. Root free 1902 MB.
+MISSES: three drafts of this mail ran 150 words or over. I typed the env's
+pattern with doubled backslashes; it would have spent the start on nothing;
+caught by file before the push.
+START (forecast a23b07d11 pushed first): SRN, rough, rest, bounce at 0,
+found once. Exit 0, 26 s, least memory 3,368 MB, no cut, no retry. F313
+stood.
+READ: rough's bounce, lightness median: cheek 0.1008, jaw 0.1155 (film
+0.1005, 0.1160). F314 stood. The sum's four less drawn, largest: bounce
+alone 0.0080; with film's fill CARRIED 0.0010 (the fit: 0.0009). F315
+stood. Open: rough's fill, a carry; laughing; the eye.
+ITEM 5: /dev/shm's files, 2,298 MB by df: x 747, f 549, s1 (mine) 348, t
+330, g 121, o 77, others 126; no segments by ipcs. Nothing removed.
+No bar MET. By pgrep nothing runs.
