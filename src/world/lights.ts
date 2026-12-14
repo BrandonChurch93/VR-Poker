@@ -118,6 +118,19 @@ export const DONNIE_FOREHEAD_KNEE = {
   slope: 1.5,
 } as const;
 
+/**
+ * B7835 (1): mid-face-gated soft highlight knee on Donnie's head (vHeadRestPos.y in [-0.074,-0.064] to [0.022,0.038]).
+ * Separate from DONNIE_FOREHEAD_KNEE so forehead collateral guard stays untouched.
+ */
+export const DONNIE_MIDFACE_KNEE = {
+  yLo: -0.074,
+  yLoFull: -0.064,
+  yHiFull: 0.022,
+  yHi: 0.038,
+  knee: 0.60,
+  slope: 2.0,
+} as const;
+
 /** B1570 (4) / B1615 (4): RGB direct+indirect multiplier on Donnie's hair (film donnie_clay_hair & rough hair mask). */
 export const DONNIE_HAIR_HUE_SCALE: readonly [number, number, number] = [0.695, 1.5, 2.08];
 
@@ -197,8 +210,8 @@ export const MEN_BODY_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", Me
     shadowBounce: [0.52, 0.72, 1.15],
     shadowLo: 0.01,
     shadowHi: 0.16,
-    capStart: 0,
-    capKnee: 0,
+    capStart: 0.30,
+    capKnee: 0.20,
     roughComp: [1.0, 0.96, 0.95],
   },
   vince: {
@@ -1423,6 +1436,11 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               manKey === "donnie"
                 ? `\n  {\n    float dlpX = 1.0 - smoothstep(0.048, 0.064, abs(vHeadRestPos.x));\n    float dlpY = smoothstep(-0.155, -0.136, vHeadRestPos.y) * (1.0 - smoothstep(-0.074, -0.064, vHeadRestPos.y));\n    float dlpZ = smoothstep(-0.025, -0.005, vHeadRestPos.z);\n    float dlpM = dlpX * dlpY * dlpZ;\n    vec3 dlpTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular;\n    float dlpPeak = max(dlpTot.r, max(dlpTot.g, dlpTot.b));\n    if (dlpPeak > 0.550 && dlpM > 0.0001) {\n      float dlpOver = dlpPeak - 0.550;\n      float dlpNew = 0.550 + dlpOver / (1.0 + dlpOver * 2.200);\n      float dlpS = mix(1.0, dlpNew / dlpPeak, dlpM);\n      reflectedLight.directDiffuse *= dlpS;\n      reflectedLight.indirectDiffuse *= dlpS;\n      reflectedLight.directSpecular *= dlpS;\n    }\n  }`
                 : "";
+            const dmfk = DONNIE_MIDFACE_KNEE;
+            const donnieMidfaceKneeSnippet =
+              manKey === "donnie"
+                ? `\n  {\n    float dmfM = smoothstep(${dmfk.yLo.toFixed(3)}, ${dmfk.yLoFull.toFixed(3)}, vHeadRestPos.y) * (1.0 - smoothstep(${dmfk.yHiFull.toFixed(3)}, ${dmfk.yHi.toFixed(3)}, vHeadRestPos.y));\n    vec3 dmfTot = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular;\n    float dmfPeak = max(dmfTot.r, max(dmfTot.g, dmfTot.b));\n    if (dmfPeak > ${dmfk.knee.toFixed(3)} && dmfM > 0.0001) {\n      float dmfOver = dmfPeak - ${dmfk.knee.toFixed(3)};\n      float dmfNew = ${dmfk.knee.toFixed(3)} + dmfOver / (1.0 + dmfOver * ${dmfk.slope.toFixed(3)});\n      float dmfS = mix(1.0, dmfNew / dmfPeak, dmfM);\n      reflectedLight.directDiffuse *= dmfS;\n      reflectedLight.indirectDiffuse *= dmfS;\n      reflectedLight.directSpecular *= dmfS;\n    }\n  }`
+                : "";
             const donnieHairSnippet = donnieHairMaskOn
               ? `\n  if (uDonnieHairGain > 0.0001) {\n    float dhL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float dhRegion = max(smoothstep(0.050, 0.062, vHeadLocalPos.y), smoothstep(-0.035, -0.055, vHeadLocalPos.z));\n    float dhMask = dhRegion * (1.0 - smoothstep(0.08, 0.14, dhL));\n    vec3 dhScale = mix(vec3(1.0), vec3(${DONNIE_HAIR_HUE_SCALE[0].toFixed(3)}, ${DONNIE_HAIR_HUE_SCALE[1].toFixed(3)}, ${DONNIE_HAIR_HUE_SCALE[2].toFixed(3)}), uDonnieHairGain * dhMask);\n    reflectedLight.directDiffuse *= dhScale;\n    reflectedLight.indirectDiffuse *= dhScale;\n  }`
               : "";
@@ -1501,7 +1519,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               fs,
               "#include <lights_fragment_end>",
               "world.lights:headSkinLight",
-              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.toFixed(3)}, 1.0, smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt)))` : `smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt))`};\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltExpr}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieLowerLidSnippet}${donnieForeheadKneeSnippet}${donnieLipKneeSnippet}${donnieHairSnippet}${vinceMouthSnippet}${salUpperLipSnippet}\n}`,
+              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.toFixed(3)}, 1.0, smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt)))` : `smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt))`};\n  float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};\n  float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);\n  vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});\n  float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltExpr}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieLowerLidSnippet}${donnieForeheadKneeSnippet}${donnieLipKneeSnippet}${donnieMidfaceKneeSnippet}${donnieHairSnippet}${vinceMouthSnippet}${salUpperLipSnippet}\n}`,
             );
             if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
               fs = fs.replace(
