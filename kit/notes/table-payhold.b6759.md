@@ -8913,3 +8913,6 @@ Nothing named, offered or laid. No bar MET.
 
 ## 45.308 (10:51:14 AM MT, Dec 14) READ: draw.ts holds none of ".translate(", ".center(", "setMatrixAt", "applyMatrix4"; "ensureBounds = " at l.180 alone. The line that writes a kind's instance was not found by those words. Named now: draw.ts by grep -n "instanceMatrix|writeMat|matOf|\.matrix\b|\.elements|writeInstance" (the lines found, cut to 200 characters and to 24 lines), l.180 to l.186, and 14 lines about the first line found that writes an instance's sixteen numbers.
 Nothing named, offered or laid. No bar MET.
+
+## 45.309 (10:51:29 AM MT, Dec 14) READ: in draw.ts "instanceMatrix" stands in shader text alone (l.384, l.796, l.817, l.824); ensureBounds (l.180 to l.183) reckons a shape's box and ball and moves nothing. The writer of an instance is not in draw.ts by these words. Named now: under src/scenes/table and src/core by grep -n "setMatrixAt" (the lines found, cut to 200 characters and to 12 lines) and 14 lines before the first found in the table's folder.
+Nothing named, offered or laid. No bar MET.
