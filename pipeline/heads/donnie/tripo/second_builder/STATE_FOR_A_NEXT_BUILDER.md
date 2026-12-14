@@ -8569,3 +8569,10 @@ Nothing named, offered or laid. No bar MET.
 Mail by 9:54 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
+
+## B7776 4 answered on paper, 9:30 AM MT Dec 14 (B7776; item 347)
+
+Paper B7776_1 at 22ff66a79; rules 2170a7360; marks and mend
+fcd121823; output b7776_boxes.reads.json. No start; copies only. The
+mail is next; item 5's paper (one paint for rest and one for the
+laugh, by file) follows the mail without waiting.

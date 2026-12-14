@@ -10885,6 +10885,39 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   from the copy, whose cheek is redder than its face. Nothing
   chosen.
 - Tally: 816 cells, 185 not held, 5 not judged.
+347. Added 9:30 AM MT Dec 14: B7776: boxes that hold, his measure on eight cells and
+  two copies; no start; four of six forecasts fell.
+  Item 347 (B7776): BOXES THAT HOLD, HIS MEASURE ON MY EIGHT
+  CELLS AND ON MY TWO COPIES. No start. Ruling verbatim at
+  484bc30ee; rules, forecasts and tool b7776.boxes.py at
+  2170a7360 before the sum; the copies' marks and the tool's one
+  mend at fcd121823 before the copies' sum (output
+  b7776_boxes.reads.json); paper B7776_1_BOXES_THAT_HOLD_HIS_MEA
+  SURE_ON_MY_EIGHT_CELLS_AND_ON_MY_TWO_COPIES.md at 22ff66a79.
+  Copies only; nothing inside references/approved opened.
+  MISSES, first: four of six forecasts FELL (F62 to F65): I
+  forecast a clean box on paint at 1.00 K and had not looked for
+  one; none lies below the blotch (of 270 places, 44 clean by
+  the rule, the nearest to K at 0.872 K on film, 0.829 on
+  rough). The tool was mended after the look at the copies,
+  before their sum. I hold both a copy named F3 (four front
+  faces) and one named P3 (front, side, back): B7772's F3 may
+  have been no slip. The copies' boxes are by marks of my look,
+  COARSE.
+  FOUND: by rest position the blotch box is x 0.050 to 0.090, y
+  -0.056 to -0.038; the clean box x 0.030 to 0.070, y -0.118 to
+  -0.100. Carried by a dense flow after the ride, the blotch
+  box's px are repainted skin by the mark at 1.000 and the clean
+  box's at 0.000 in all four pairs (the ride alone: 0.756, 0.577
+  at the laugh). His measure, drawn, as it stood to with the
+  repaint: film rest 1.2750 to 1.1379, film laugh 1.2028 to
+  1.0805, rough laugh 1.1873 to 1.0882, rough rest 1.2754 to
+  1.1615 (over his stated 1.16; his bars NOT RULED). Rest and
+  laugh part even on boxes that hold. On the copies, without
+  dark px: P3 side 1.0577, F3 front at rest 1.0915, F3 front at
+  the laugh 1.0641: the approved pictures carry a blush. Nothing
+  chosen.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
