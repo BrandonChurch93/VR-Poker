@@ -20835,3 +20835,52 @@ as drawn (a trial at rest first); a still that would mark the
 under box is NAMED (a start with a patch painted on the under
 box), not asked, not made. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7847 4 (i), second part: the laugh numbers again on the jaw's patch, written 1:27 PM MT Dec 14: item 387
+Item 387 (B7847 4 (i), second part): THE LAUGH NUMBERS READ
+AGAIN ON THE JAW'S PATCH AS DRAWN: THE TRIAL AT REST FAILED ON
+ONE CELL OF EIGHT, SO BY MY OWN RULE NOT HELD; AND MY PATCH
+RATIOS OF 1:22 PM WERE BEFORE TONE. A sum on the kept stills;
+no start, no line typed, nothing painted, no setting chosen.
+Rule, b7847.again.py and F258 to F260 at 0e2e4db86; paper B784
+7_4_1_2_THE_LAUGH_NUMBERS_READ_AGAIN_ON_THE_JAWS_PATCH_AS_DRAW
+N_THE_TRIAL_AT_REST_FAILED_ON_ONE_CELL_OF_EIGHT_SO_NOT_HELD_AN
+D_MY_PATCH_RATIOS_OF_1_22_PM_WERE_BEFORE_TONE.md with
+b7847_again.reads.json (sha 46d0ad7d) at 79fc92e6c,
+B7847_4_1_0 bracketed there; mailed at once 1:27 PM under
+B7834 2 (c) (words 40b08e840).
+MISSES, first: B7847_4_1_0 and my 1:22 PM mail gave the
+patch's drawn over twin (red 0.883, green and blue up 0.026 to
+0.038) BEFORE tone and did not say so, 13 minutes after my own
+mail on that very miss; in levels red 0.9601 to 0.9630, green
+up 0.0045 to 0.0076, blue up 0.0069 to 0.0156; F258 FELL (the
+trial); F259 FELL (forecast 1.10 to 1.14, read 1.0765, 1.0749:
+my hand sum put a before-tone ratio into a measure in levels,
+the same miss in a forecast); F260 fell on the move, stood on
+the range; the patch is picked by the drawn px themselves,
+which leans the read; the mail's gate failed at 152 before
+148.
+FOUND: part one, part two, in levels, dark and burnt px out,
+the jaw (a) on my carried box, (b) on the patch as drawn: film
+rest twin 1.2761, 0.8166 and 1.2780, 0.8126; drawn 1.1127,
+1.0014 and 1.1150, 0.9955; rough rest twin 1.2765, 0.8172 and
+1.2766, 0.8141; drawn 1.1136, 1.0021 and 1.1133, 0.9972; film
+laugh twin 1.2144, 0.8572 and 1.2205, 0.8749; drawn 1.0513,
+1.0285 and 1.0765, 1.0562; rough laugh twin 1.1990, 0.8639 and
+1.2173, 0.8742; drawn 1.0411, 1.0351 and 1.0749, 1.0533. The
+trial (rest, (b) within 0.005 of (a), both parts, twin and
+drawn) FAILED on film rest, drawn, part two (0.0059); by part,
+part one's passes (greatest 0.0023). So every laugh number on
+the patch is NOT HELD. Either way no laugh cell changes side
+of its range. The 1:09 PM mail's jaw 1.7 in 100 over its paint
+on the laughs is NOT borne out (by hand about 0.9: on the
+patch the laughs' drawn over twin in levels is 0.997 of
+rest's). Part three on the laughs NOT HELD by name (no mark;
+the nearest is the jaw patch's lower edge 6 mm above, 3 and 2
+px above its carried place). The cheek's laugh numbers stand
+on a box whose place holds within 1.2 px. B7847 5: the ONE
+start NAMED, not asked, not made: two laugh launches on a
+scratch head with a hard-edged patch on the under box alone,
+under 240 s; it needs a make, barred by B7809 until ruled. No
+bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
