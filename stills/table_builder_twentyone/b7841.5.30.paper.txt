@@ -1,0 +1,90 @@
+MY OWN DEFAULT, ENTRY 30: BY POT, MY PROBE'S MARK AND
+HOW THE PIECES END. The table's second builder.
+Written 2:57:47 PM MT, Monday December 14. By sum and
+by search on three prints in hand; no start; no
+removal; nothing typed in any file of record. One
+seed (2). The check, the rule, the tool and the
+forecasts were pushed first (9cf062d8 and the push
+after it: b7841.5.30.reads.txt and b7841ae.py.txt). BESIDE EVERY
+NUMBER: my probe gives a piece no further row after 8
+still counts (the top's by its later rule, OLD's and
+N's by its earlier); cast by my probes' prints; NOT
+CAST by the first table. Headset: UNKNOWN. OLD and N
+are my scratch trees; nothing is offered.
+
+WHY IT WAS ASKED: 83e4e662 left untold why three pots
+ (8,548; 33,632; 69,812) give the same pair-ticks on
+ the top and OLD.
+
+1. THE MARK. MEASURED: grep -n '^PUSH' FILE | cut -f1
+   on each of the three prints, 2:56:21 PM MT: 12
+   lines on each, at the same 12 ticks, with the same
+   marks: the pot at 15,661 is "[alone]", the other 11
+   are "[hand]". Whose pot, as my probe prints it:
+   Sal's 8,548; 15,661; 28,736; 43,848; 57,687.
+   Donnie's 22,653; 48,545; 62,095; 69,812. Vince's
+   33,632; 39,446; 52,447.
+
+2. HOW THE PIECES END. THE RULE: two pieces of a pot
+   END OVER ONE ANOTHER when the places of their last
+   rows are under 63 mm apart flat; of those, IN ONE
+   ANOTHER when under 5.995 mm apart in height, else
+   PILED. MEASURED: python3 /tmp/b7841ae.py > /home/
+   user/prints/b7841ae.raw.txt, run once, home 2:57:10
+   PM MT, exit 0, 42 lines, sha256 f70fe268d06127c5fa
+   5ba33ef3ee38e395cf5c2aced200b159b54d36e1cf9a16 (the
+   raw is not pushed).
+
+   pot (pieces)  pairs ending over one another
+                 by the DRAWN place   by the THING's
+                 TOP | OLD |   N      TOP | OLD |   N
+    8,548  (4)     2 |   2 |   2        2 |   2 |   2
+   15,661 (34)   302 | 302 | 302      302 | 302 | 302
+   22,653 (14)    42 |  42 |  42       42 |  42 |  42
+   28,736 (11)    25 |  19 |  19       25 |  25 |  25
+   33,632 (20)    91 |  91 |  91       91 |  91 |  91
+   39,446 (17)    64 |  64 |  64       64 |  64 |  64
+   43,848 (14)    42 |  42 |  42       42 |  42 |  42
+   48,545 (15)    49 |  49 |  49       49 |  49 |  49
+   52,447 (11)    25 |  25 |  25       25 |  25 |  25
+   57,687 (22)   110 | 100 | 100      110 | 110 | 110
+   62,095 (12)    31 |  31 |  31       31 |  31 |  31
+   69,812 (26)   156 | 156 | 156      156 | 156 | 156
+   summed        939 | 923 | 923      939 | 939 | 939
+   of them IN ONE ANOTHER: 1 | 1 | 1 by the drawn place
+   and 1 | 1 | 1 by the thing's, all in the pot at
+   52,447; the rest PILED (938 | 922 | 922; 938 each).
+   Pieces in some such pair by the drawn place: 200 |
+   199 | 199 (in the pot at 57,687: 22 | 21 | 21).
+
+WHAT STANDS FROM THIS
+ a. Neither the mark nor the way of ending parts the
+    three pots that give the same on the top and OLD
+    from the rest: all three are "[hand]", as eight
+    others are, and all three end with pieces piled
+    (2, 91 and 156 pairs). Why they give the same is
+    still NOT TOLD.
+ b. By the thing's place the 12 pots end alike on the
+    three trees (939 pairs over one another, 938
+    piled, 1 in one another).
+ c. By the DRAWN place of the last row OLD and N give
+    fewer than the top in two pots (28,736: 19 for 25;
+    57,687: 100 for 110, and one piece fewer in any
+    such pair). So in those two pots the last row my
+    probe gives for some piece on OLD and N has it
+    drawn away from where its thing ends. Whether that
+    is the tree (the piece still on its drawn way when
+    the rows stop) or my probe's earlier rule for
+    stopping the rows is NOT PARTED here. On MY SCRATCH
+    TREES: FOUND, NOT MENDED.
+
+FORECASTS
+ FELL: X1 (the three pots do end with pairs over one
+ another); X3 by the drawn place in two pots.
+ STOOD: W1, W2, W3, X2, X4, X5.
+
+WHAT THIS PAPER DOES NOT TELL
+ Why three pots give the same on the top and OLD.
+ Which pieces of the two pots are drawn away at their
+ last row on OLD and N, and by how much. More than one
+ seed. Any bar. Nothing chosen, offered or laid.
