@@ -1,0 +1,11 @@
+FORECAST.B7804.5 (men_builder, 10:40 AM MT, Dec 14) - for B7804 (ix): f7018a58 without the rise, by git and by file alone, NOT TYPED, no start, no checkout, no fetch.
+READS NAMED (git reads of objects already in my store; nothing written under the tree):
+ G1 git log --oneline 0743e0b4..f7018a58 (titles, 40 at most); git diff --numstat for 8e8ca908..6f4e741c, 6f4e741c..f7018a58 and 0743e0b4..f7018a58.
+ G2 git grep -n at f7018a58 over src and tests for: RISES, risenInTopUp, risenAsPosed, risenHome, padsShort, "rise", "risen" (hit lines; 150 at most), and git show f7018a58:src/scenes/men/reach.ts by sed, 40 lines round each hit, 400 lines at most.
+ G3 git diff 8e8ca908..6f4e741c and 6f4e741c..f7018a58 -- src/scenes/men/reach.ts (the lines themselves, 500 at most).
+ G4 git show f7018a58: tests/men.heldpush.test.ts, tests/table.payhold.test.ts, tests/men.padsin.helpers.ts, tests/men.padsin.test.ts: rg for the words of G2 and for expect lines within 15 lines of a hit (300 lines at most).
+ C92 said now: PAPER.B7804.4 names src/scenes/men/holds.ts "85" for DONNIE_FAN; that line number was typed from the order of a print, not counted.
+FORECASTS
+ R1 the rise lives in src/scenes/men/reach.ts alone under src: de06a74e's 29 lines and the way home after them; what would come out is between 29 and 90 lines of reach.ts and no line of any other src file.
+ R2 of f7018a58's four tests, at least one names the rise (its names or its numbers) and would NOT read the same without it; tests/table.payhold.test.ts does not name it and would. Whether a row would then go red is by file only, NOT RUN.
+ R3 lines that would come out of the tests: between 0 and 120.
