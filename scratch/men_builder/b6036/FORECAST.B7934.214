@@ -1,0 +1,15 @@
+FORECAST.B7934.214 (men_builder, 3:55 PM MT, Dec 14). The walkers' paper of B7934 2: pushed before any read. No start, no fetch, no checkout. The remark stays NOT CUT until the paper allows it.
+READS at 07307998 by git show (each cut at 300 letters a line):
+(1) tests/men.test.ts lines 530 to 560 and 605 to 630.
+(2) tests/faces.shapes-left-out.test.ts lines 60 to 110.
+(3) tests/men.secondturn.test.ts lines 185 to 215.
+(4) tests/shop.flags.test.ts lines 40 to 90.
+(5) tests/shop.onestill.test.ts lines 95 to 125.
+(6) tests/livesound.ranked.test.ts lines 135 to 165.
+(7) tests/livesound.leastfade.test.ts lines 205 to 250.
+(8) tests/scene.sal.slerp-alias.test.ts lines 15 to 110.
+(9) tests/page.b3389-unreadstrings.test.ts lines 1 to 40 and 60 to 135.
+(10) tests/sound.headtrim.test.ts lines 180 to 200.
+Where an ask runs past the lines named (a helper's body above or below), I say so and name the further lines in a pushed line before I read them.
+THEN, on my two copies in /dev/shm/men_builder-b6106/b7923 (wrist.old.ts, wrist.new.ts; own working files, no forecast owed): each walker's word, pattern or rule answered before and after by grep or by sum.
+FORECASTS: CM1 every walker's answer is the same before and after the six lines (7 in 10). CM2 tests/page.b3389-unreadstrings.test.ts asks of strings in code, which a remark cannot reach (6 in 10). CM3 at least one walker's ask runs past the lines named here (6 in 10).
