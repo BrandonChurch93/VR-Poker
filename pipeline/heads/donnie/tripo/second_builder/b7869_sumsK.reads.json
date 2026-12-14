@@ -1,0 +1,122 @@
+{
+ "what": "B7869 4, own list: the measure's four numbers at rest in FILM by the plain paint laid, the knee, the knee and the gate (a fitted floor), and as drawn",
+ "px in the box; read: cheek, jaw, under": [
+  [
+   356,
+   356
+  ],
+  [
+   344,
+   344
+  ],
+  [
+   424,
+   424
+  ]
+ ],
+ "the plain paint laid": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1356,
+   0.8355,
+   0.9746,
+   1.0373
+  ],
+  "less as DRAWN": [
+   -0.0023,
+   0.0005,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.0023
+ },
+ "the knee alone": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1356,
+   0.8355,
+   0.9746,
+   1.0373
+  ],
+  "less as DRAWN": [
+   -0.0023,
+   0.0005,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.0023
+ },
+ "the knee and the gate, floor 0.13 (a FIT)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1356,
+   0.8356,
+   0.9746,
+   1.0373
+  ],
+  "less as DRAWN": [
+   -0.0023,
+   0.0005,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.0023
+ },
+ "the knee and the gate, floor 0.14 (a FIT)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1356,
+   0.8356,
+   0.9746,
+   1.0373
+  ],
+  "less as DRAWN": [
+   -0.0023,
+   0.0005,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.0023
+ },
+ "the knee and the gate, floor 0.15 (a FIT)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1356,
+   0.8356,
+   0.9746,
+   1.0373
+  ],
+  "less as DRAWN": [
+   -0.0023,
+   0.0005,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.0023
+ },
+ "as DRAWN": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.1379,
+   0.835,
+   0.9746,
+   1.0373
+  ],
+  "less as DRAWN": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.0
+ },
+ "the twin (CHECK)": {
+  "THE MEASURE: one, two, three lightness, three red over green": [
+   1.275,
+   0.8175,
+   0.9746,
+   1.0373
+  ],
+  "less as DRAWN": [
+   0.1371,
+   -0.0176,
+   0.0,
+   0.0
+  ],
+  "the largest miss of the four": 0.1371
+ }
+}
