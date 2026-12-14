@@ -10575,3 +10575,9 @@ FORECAST (45.500) beside it: "the whiskey in a glass or a bottle, a level and a 
 LAST READ, named here: rg -n "asWhiskey\(" src/scenes/table, tests left out (at most 6 lines cut to 200).
 FORECAST of it: one to three calls, each making a whiskey's own material; none for a stack, a card or a prop of the loaded file. Weak.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.502 (1:59:36 PM MT, Dec 14) entry 19: asWhiskey is called once (draw.ts l.994); which material it is given, named as the entry's last read; no start
+READ (the rg named in 45.501): one line, draw.ts l.994 "asWhiskey(mat);". The line does not show which material.
+READ, named here: draw.ts l.984 to l.996.
+FORECAST: l.994 stands under a test of the material's or the kind's NAME for whiskey (the liquid of a glass or a bottle), in the loop that makes a material a kind; no other kind passes it. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
