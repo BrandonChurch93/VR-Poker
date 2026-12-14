@@ -51,3 +51,30 @@ ONE LOOK MORE, NAMED WHOLE BEFORE IT IS MADE (the
  v5 the three prints differ in fewer than 6 of the
     16 pots.
  v6 no pot's count on OLD is above the top's.
+
+THE LOOK MADE 4:27:50 PM MT; written 4:28:12 PM MT.
+ FELL, written before anything further: v4 (each
+ print has 23 lines that begin PUSH, not 16).
+ STOOD: v5 (the three differ in 4 of the 23: the
+ 1st, 4th, 19th and 22nd), v6 (OLD is under the top
+ in the 4th and 19th and level in the rest).
+ The counts, pot by pot in the print's order:
+ top 305 80 297 393 104 40 272 72 192 160 288 160
+     152 160 128 189 80 88 496 80 104 311 40
+ OLD 305 80 297 359 104 40 272 72 192 160 288 160
+     152 160 128 189 80 88 459 80 104 311 40
+ N   313 80 297 379 104 40 272 72 192 160 288 160
+     152 160 128 189 80 88 475 80 104 330 40
+TWO SMALL LOOKS MORE, NAMED BEFORE THEY ARE MADE
+ (why 23 and not the 16 of my entries 57 to 61)
+ k1 cd /home/user/prints; for f in (the three); do
+    grep '^PUSH' $f | grep -o -E '\[(alone|hand)\]'
+    | sort | uniq -c | tr '\n' ' '; echo; done
+ k2 a search of my own papers: cd /home/user/prints;
+    ls | grep -v -i KEY | grep paper | xargs grep -n
+    -i -E '16 pots|sixteen' | cut -c1-150 | head -6
+ FORECAST
+ v7 on each print 16 of the 23 are marked [hand]
+    and 7 [alone].
+ v8 k2 finds a line of mine that says the 16 are
+    the pots of one kind.
