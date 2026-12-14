@@ -1,0 +1,50 @@
+GATE commit 6ce098204fafbc9de8107392906c838fab98e624 changes 0; / free 1701 MB; available 7345 MB; runs alive 0; START 3:05:39 PM
+COMMAND timeout 120 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 tests/table.lidcase1.test.ts tests/table.handsteps.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 2, made-up giver): 41 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Vince fold card":5,"Sal call stack":1,"Donnie call stack":1,"Donnie discard card":1,"Sal discard card":3}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 59.3 mm: card.8, Donnie discard, tick 5939, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 5, made-up giver): 45 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Donnie bet stack":3,"Vince fold card":5,"Sal raise stack":2,"Donnie call stack":1,"Donnie discard card":3,"Sal discard card":1}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 56.7 mm: card.1, Sal discard, tick 7154, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 9, made-up giver): 49 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":30,"Donnie discard card":1,"Vince discard card":3,"Sal discard card":3,"Vince call stack":2,"Sal call stack":2,"Donnie fold card":5}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.9, Donnie fold, tick 8576, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's
+Hand steps, MEASURED (hand.whole, seed 2, no giver): drawn elsewhere than the world has it 0; no steps {"Donnie ante":1,"Vince ante":1,"Sal ante":1,"Sal deal":299,"Vince fold":11,"Sal call":1,"Donnie call":1,"Donnie discard":1,"Sal discard":6}.
+
+stdout | tests/table.handsteps.test.ts > every thing of one move carries the place of the highest of them (HandMove.top) > hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own
+The window, MEASURED (hand.whole, seed 2): the preset's 6840 ticks and 300 more, to tick 9005; the pot first read on a hand's move at tick 8713.
+Top of a move, MEASURED (hand.whole, seed 2, made-up giver): 12 stamped moves of stacks, each with the place of the highest of its move; 6 of them are not the highest themselves.
+
+stdout | tests/table.handsteps.test.ts > a card that goes alone with a way from a man's hand still on it (HandMove.ride) > night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them
+A card alone with a way from the hand, MEASURED (night.first, seed 2, 14,000 ticks, givers with no answer at the three seats, dealt cards left out): steps of a card as drawn over 60 mm 0; the longest 48.9 mm, card.9 at tick 8309, Sal gather; 9 cards went alone with a way from a hand on them, their longest step 44.6 mm
+
+stdout | tests/table.handsteps.test.ts > a man's push is stamped on the tick the game says it > night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before
+A man's push stamped on the game's own tick, MEASURED (night.first, seed 2, 14,000 ticks): pushes by Vince or Donnie with stacks of their own 11; stamped at the end of the tick the game said them 11
+
+ ✓ |unit| tests/table.handsteps.test.ts (16 tests) 39091ms
+     ✓ seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  8253ms
+     ✓ seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  7109ms
+     ✓ seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  6126ms
+     ✓ with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's  5900ms
+     ✓ hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own  5901ms
+     ✓ night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them  3291ms
+     ✓ night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before  2492ms
+stdout | tests/table.lidcase1.test.ts > the lid, CASE 1: the roll let go with no speed inside the open lid (scratch, of no record) > let go behind the lid's middle: counted, printed
+side -1: let go at (717.0, 862.8, 600.5) mm; first place of its way (717.0, 865.1, 599.4) mm; counts with its middle inside the lid 3; at rest after 37 counts at (-172.0, 767.0, 292.0) mm; rule: no fall is let: let go with no speed, its middle would leave the table
+
+stdout | tests/table.lidcase1.test.ts > the lid, CASE 1: the roll let go with no speed inside the open lid (scratch, of no record) > let go before the lid's middle: counted, printed
+side 1: let go at (717.0, 862.8, 613.2) mm; first place of its way (717.0, 865.0, 614.2) mm; counts with its middle inside the lid 3; at rest after 38 counts at (-172.0, 767.0, 292.0) mm; rule: no fall is let: let go with no speed, its middle would leave the table
+
+ ✓ |unit| tests/table.lidcase1.test.ts (2 tests) 274ms
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  22:05:41
+   Duration  42.36s (transform 1.99s, setup 0ms, import 2.62s, tests 39.37s, environment 0ms)
+
+exit 0 seconds 44.0616; / free 1701 MB; END 3:06:23 PM; available 7352 MB
+LOWS in 44 reads a second apart: memory available 6866 MB, / free 1689 MB
