@@ -709,3 +709,12 @@ A MISS OF MINE: the command as given wrote a third file, /dev/shm/b7798/sum80.do
 THE MEND: a second file, /dev/shm/b7798/sum80b.py (sum80.py kept as it is), sha256 7ada23cd3a9b5325b8ba738693ca9346686176c7b0339b1b465a1e6bf3017212, 2 lines changed (l.10, l.12): the first string is asked with the line's ends about it, which counts 1. Nothing else differs (diff: 2 lines).
 THE COMMAND, not yet given: cd /dev/shm/b7798 && timeout 900 python3 sum80b.py > sum80b.out.txt 2> sum80b.err.txt; then "exit N" written to sum80b.done. Set apart from the shell so that a cut turn does not lose it. Three files made there. Bound 900 s. Builds nothing, removes nothing.
 THE FORECAST K1 to K7 of 45.618: NOT re-worded; it stands for this run.
+
+## 45.620 (3:26:36 PM MT, Dec 14) sum80b given and running (no print yet: the print is held until the end or a full block); the reads for parts (b), (c), (d), (e), (f), (g) named, none made yet
+THE RUN: given at once after 45.619; 12 s later sum80b.out.txt 0 lines, sum80b.err.txt 0 bytes, no sum80b.done. I look again by wc -l and by the done file; nothing else is done to it.
+READS NAMED (all with GIT_NO_LAZY_FETCH=1, nothing written to my tree):
+(d) git diff --numstat 07307998 8f1ae744; git diff 07307998 8f1ae744 -- src/scenes/table/money.ts (first 120 lines, 230 characters).
+(e) tests/table.potfree.test.ts l.80 to l.100 and l.175 to l.195 (my tree; the blob is 07307998's); /dev/shm/b7798/oldnote.read.txt l.8355 to l.8358, l.8409 to l.8414, l.8465 to l.8470 (1,600 characters a line), for my four parts of Dec 13.
+(g) src/scenes/table/onmove.ts l.20 to l.45 and l.150 to l.170; handsteps.ts l.300 to l.320, l.380 to l.395 and l.446 to l.462; cards.ts l.195 to l.205 (260 characters). B5402 (3) in my notes: rg -n "B5402" /dev/shm/b7798/oldnote.read.txt (first 8, 400 characters) and rg -n "B5402" src/scenes/table --glob '*.ts' (first 8, 260 characters).
+(c) src/scenes/table/layout.ts: rg -n "key: [0-9]+, id:" (first 40, 150 characters): what lies nearest the pot's middle.
+(f) my own papers for a start's cost: the lid's start (45.597, in hand) and the granted still: rg -n -i "still.*(seconds| s[,;]).*MB" /home/user/wt-none is NOT asked; instead rg -n -i "the still" /dev/shm/b7798/a5*.md (first 10, 300 characters).
