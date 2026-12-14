@@ -3588,3 +3588,9 @@ By file the tree's grade mixes each channel with a lightness, green 0.72 of
 it; whether this page runs it is unread.
 Item 404: 40dfd2854. No start stands.
 Root 1,875 MB. No bar MET. By pgrep nothing runs.
+
+SENT, after the SENT line above: TWO mails, each high priority,
+delivered, no attachment: the words under the heading "Mail on B7962 2"
+at 4:42 PM MT Dec 14, and the words under the heading "Mail on my own
+default after B7962" at 4:46 PM MT Dec 14. By my own log
+(/dev/shm/s1/b7827_sent_times.txt). Written 4:47 PM MT Dec 14.

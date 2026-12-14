@@ -10739,3 +10739,56 @@ found and what is left open. Every ratio of mine named 'before tone' holds
 only where the channels move together; figures in levels are untouched.
 Whether the page's launch runs the grade of src/core/headsetgrade.ts is
 unread. No bar MET.
+
+## End of turn, 4:47 PM MT Dec 14 (B7962 answered; both starts of this hour SPENT; I stop until ruled)
+
+By pgrep 0 run; the loop (q/run.sh) 0. Root free 1873 MB; memory
+available 4848 MB; /dev/shm used 2314 MB. The join's tree /tmp/w/j3 at
+0743e0b4e, status 0 lines, diff 0 bytes; the 15 sums OK: 15.
+/dev/shm/q/stop present: 1 (it STAYS; nothing in /dev/shm/q is
+removed); files in q/todo: 0. NO FETCH was made (the remote is
+read by git ls-remote). NO start stands granted: ZRL (4:20:34 PM,
+by B7948 3) and ZR (4:39:58 PM, by B7962 2) are SPENT; no retry.
+No removal is granted. Next item is 406; next forecast is F409;
+next mail file /dev/shm/s1/b7827_mail32.txt.
+B7962 (4:39 PM) stands verbatim above. Its 2 is DONE (mail 4:42
+PM; item 404, 40dfd2854); its 3's "item 403" was already pushed
+at 4:27 PM (said as a Guard). Then my own default (N5), by file
+(mail 4:46 PM; item 405).
+- IN /dev/shm/s1/b7937 (memory only, not in git, NOTHING removed):
+  Z donnie-head.rough.scratch.glb (3,957,020 bytes, 023332a1, NOT
+  placed); ZRL.ZRL.rough.night.later.s3.t3671.png (2,818,493
+  bytes); ZR.ZR.rough.night.later.s3.t190.png (2,845,231 bytes);
+  the two records, start and watch logs.
+- BOTH ENDS BY FACES ON ROUGH (seed 3; rest tick 190, laugh tick
+  3671; the same texels; b7948_rest.reads.json and
+  b7937_read.reads.json; tool b7937.read.py at 771b16c0a), in
+  levels, dark px left out:
+    the twin   1.2642 to 1.2024; 0.8288 to 0.8966; 0.9932 to
+               0.9805
+    drawn M    1.1055 to 1.0771; 1.0120 to 1.0606; 0.9874 to
+               0.9709
+  px: cheek 398 to 371; jaw 373 to 358; under 389 to 508.
+  READINGS; nothing MET; whether either end is too red is the
+  eye's. Verdicts on F401 to F406: B7948_4_0's last bracket
+  (a1abb4d69).
+- N5 (B7962_OWN_N5..., ae37fd26a): painting the cheek's green
+  alone moved its red and blue as drawn by 4 to 7 levels;
+  something crosses the channels. MY WAY BACK "BEFORE TONE"
+  (backl(lin())) IS BY CHANNEL: a ratio "before tone" holds only
+  where the channels move together. Say so wherever one goes.
+  Figures in levels are untouched. Unread: whether the page's
+  launch runs the grade of src/core/headsetgrade.ts (lines 39 to
+  49).
+ASKED OF THE LEAD AND NOT YET RULED: nothing. I ask no start.
+OWED, by no grant: all the 3:44 PM end note lists; film (under the
+floor); why the cheek shows 27 px fewer at the laugh; why the
+under's ratio leans with its level.
+MISSES since the last end note: items 404 and 405, second
+paragraphs. In no paper until this line: the 4:46 PM mail went
+at once, not in a :55 roll-up, because it touches figures already
+mailed (B7834 2 (c)); item 404's first paragraph says the start
+script b7948_start.sh "ran once": so it did, at 4:39:58 PM.
+Nothing typed in a file of record; no line under src; no head file
+placed; nothing inside references/approved opened; no mail to
+another builder. Nothing named, offered or laid. No bar MET.
