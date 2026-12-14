@@ -83,8 +83,9 @@ As it stands (twin): (a) 1.2144, 0.8572 and 1.1990, 0.8639; (c)
 0.8841.
 
 The three ways off the carried box differ among themselves, on
-the drawn laughs, by up to 0.015 on part one and 0.031 on part
-two. Every one lies inside the laugh ranges (part one 1.0273 to
+the drawn laughs, by up to 0.013 on part one and 0.031 on part
+two [0.013: first pushed as 0.015, a slip of my hand sum, mended
+at once]. Every one lies inside the laugh ranges (part one 1.0273 to
 1.0934; part two 0.9624 to 1.1951) on the drawn stills, and
 outside them as it stands. That is all I hold of the jaw on a
 laugh: which side of the ranges, by four ways that agree; no

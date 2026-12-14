@@ -9762,3 +9762,11 @@ stands.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; ONE start granted on ONE condition, in 3;
 headset UNKNOWN, an emulator is not a headset.
+
+## B7847 4 (ii) answered on paper (the list, 33 lines), 1:39 PM MT Dec 14 (B7847; item 388)
+
+Paper B7847_4_2 at 86f3ac3d0. Four ways a box came onto a laugh still (W0 rest px; W1 the skull's ride, Dec 13; W2 the carry, Dec 14; W3 the copies by my look). 33 lines with hashes and numbers. Every Dec 13 laugh cell NOT HELD; on Dec 14 the cheek box's place HELD, every cell that reads the jaw or the under box NOT HELD. Touches the measure (said COARSE at 9:31 AM, not new): the laugh ranges stand on boxes laid on the front laugh copy by four marks by my look.
+
+## B7852 3 and 7 answered on paper (no start; no jaw number on a laugh is HELD), 1:39 PM MT Dec 14 (B7852; item 389)
+
+Papers B7852_3_1 at 99ab1dc85 and B7852_7_1_1 at 283717976 (rule, tool b7852.tried.py, F264 to F266 at 33af59583; sum b7852_tried.reads.json, sha cfeccaa3; run script /dev/shm/s1/b7852_tried.sh). The first trial fails one cell of eight by 0.0009 (film rest, drawn, part two): B7852 3's condition NOT met, NO START made. The try: cheek box HELD on all four pictures; jaw box HELD at rest, NOT on the laughs, as carried or moved by whole px (wrong shape). The second reader (the mark filled) fails two cells by 0.0003. Four ways read the drawn laughs inside the ranges; none is HELD. No third reader without a word. Next forecast F267; next item 390. OWED: B7847 4 (iii) the felt gate (rule and F261 to F263 at 8c0acae9c; one rg of lights.ts made).

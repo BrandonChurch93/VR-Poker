@@ -12353,6 +12353,82 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   under 240 s; it needs a make, barred by B7809 until ruled. No
   bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+388. Added 1:39 PM MT Dec 14: B7847 4 (ii): the list of laugh cells on carried boxes since Dec 13.
+  33 lines, each with its numbers; the laugh ranges themselves stand on boxes laid by my look.
+  Item 388 (B7847 4 (ii)): THE LIST: EVERY MAIL AND PAPER OF
+  MINE SINCE DEC 13 WHOSE LAUGH CELLS STOOD ON CARRIED BOXES,
+  WITH THE NUMBERS IT GAVE, ONE LINE EACH. By reading my own
+  MAILS_SENT.md and tools; no sum, no start. Paper B7847_4_2_THE
+  _LIST_EVERY_MAIL_AND_PAPER_SINCE_DEC_13_WHOSE_LAUGH_CELLS_STOO
+  D_ON_CARRIED_BOXES_WITH_THE_NUMBERS_IT_GAVE_ONE_LINE_EACH.md
+  at 86f3ac3d0.
+  MISSES, first: the numbers are the mails' as sent, the papers'
+  jsons were not opened again; the papers were found by a search
+  for the word; it was pushed before B7852 was read, which puts
+  it after the trial. TOUCHES THE LEAD'S MEASURE, said COARSE on
+  Dec 14 at 9:31 AM, not new: the laugh RANGES of all three
+  parts are read on the front laugh copy on boxes laid there
+  from my REST still's boxes by four marks by my look, moved 4
+  px; no carry, no mark of paint.
+  FOUND: four ways a box came onto a laugh still: W0 the rest
+  still's px (to 9:33 AM Dec 13); W1 the skull's ride by picture
+  marks, b7709.boxes.py (Dec 13, 9:50 AM to 12:23 PM), every
+  laugh cell NOT HELD; W2 the ride then a flow, b7776.boxes.py's
+  carry, in 21 tools (Dec 14 from 9:31 AM): the cheek box's
+  place HELD, the jaw box NOT HELD, the under box no mark; W3
+  the copies, by my look. 33 lines: 9 of Dec 13, 24 of Dec 14,
+  each with its hash and its numbers; 27 rule-and-forecast
+  papers named without a line. What stands of a laugh by me: the
+  cheek box's place; nothing that reads the jaw or the under box
+  on a laugh, on my stills or on the copy. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
+389. Added 1:39 PM MT Dec 14: B7852 3 and 7: the trial at rest does not hold, no start; each box tried against its mark.
+  The cheek holds on all four, the jaw at rest only; a second reader fails by 0.0003: no jaw number on a laugh is HELD.
+  Item 389 (B7852 3 and 7): THE TRIAL AT REST DOES NOT HOLD, SO
+  NO START; EACH BOX TRIED AGAINST ITS MARK: THE CHEEK HOLDS ON
+  ALL FOUR, THE JAW AT REST ONLY; A SECOND READER FAILS ITS
+  TRIAL ON TWO CELLS BY 0.0003: NO JAW NUMBER ON A LAUGH IS
+  HELD. B7852 in STATE at 0ff57eb19. Paper B7852_3_1_THE_TRIAL_A
+  T_REST_DOES_NOT_HOLD_ON_ALL_EIGHT_CELLS_ONE_FAILS_BY_0_0009_SO
+  _NO_START_WHICH_CELL_AND_WHICH_STEP_I_THINK_MOVES_IT.md at
+  99ab1dc85; rule, b7852.tried.py and F264 to F266 at 33af59583;
+  paper B7852_7_1_1_EACH_BOX_TRIED_AGAINST_ITS_MARK_THE_CHEEK_HO
+  LDS_ON_ALL_FOUR_THE_JAW_HOLDS_AT_REST_ONLY_AND_THE_SECOND_READ
+  ER_FAILS_ITS_TRIAL_ON_TWO_CELLS_BY_0_0003_NO_JAW_NUMBER_ON_A_L
+  AUGH_IS_HELD.md with b7852_tried.reads.json (sha cfeccaa3) at
+  283717976.
+  MISSES, first: the second reader was set NOT BLIND, after the
+  first failed by 0.0009; F265 FELL (the trial); F266 fell on
+  part two; I had the jaw's patch with hard edges: WRONG, the
+  make laid a soft edge (8 texels film, 4 rough), and the mark
+  as drawn, cut at half the paint, is larger than my box at rest
+  (469 and 495 px against 344, the box wholly inside); a hand
+  sum in the paper read 0.015 for 0.013, mended at once; B7847 4
+  (ii) and the rule of 4 (iii) were pushed before B7852 was
+  read, out of its order.
+  FOUND: the first trial's eight numbers (the patch 1 px inside
+  its edge less the box): film rest one 0.0019, 0.0023, two
+  -0.0040, -0.0059; rough rest one 0.0001, -0.0003, two -0.0031,
+  -0.0049 (twin, drawn): ONE fails, film rest, drawn, part two,
+  by 0.0009: B7852 3's condition is NOT met, NO START. THE TRY
+  (share inside the mark, px off): cheek (a) 1.0000 and 1.23,
+  1.39, 0.87, 1.44 px: HELD on all four; jaw (a) 1.0000 and
+  1.28, 1.29 px at rest: HELD; on the laughs 0.5675, 7.20 px and
+  0.5907, 6.59 px: NOT; the jaw moved by whole px (c) 0.7029,
+  0.7647: NOT (the carry gives the jaw box the wrong SHAPE on a
+  laugh, not only the wrong place). The second reader (d), the
+  mark's filled region, less (a) at rest: film twin -0.0016,
+  0.0000; drawn -0.0053, -0.0012; rough twin -0.0010, -0.0011;
+  drawn -0.0053, -0.0028: TWO cells fail by 0.0003. Drawn laughs
+  as read, part one, part two: (a) 1.0513, 1.0285 and 1.0411,
+  1.0351; (b) 1.0765, 1.0562 and 1.0749, 1.0533; (c) 1.0646,
+  1.0427 and 1.0617, 1.0471; (d) 1.0651, 1.0738 and 1.0673,
+  1.0652: NONE HELD; they differ by up to 0.013 and 0.031; all
+  four inside the laugh ranges drawn, all outside as it stands.
+  F264 stood. What it wants, NOT tried: a box laid by its mark's
+  corners, place and shape; a third reader, not tried without a
+  word. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
