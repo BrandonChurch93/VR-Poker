@@ -10580,3 +10580,48 @@ item 402's time reads 4:14 PM and its commit was 4:15 PM.
 Nothing typed in a file of record; no line under src; no head file
 made or placed; nothing inside references/approved opened; no mail
 to another builder. Nothing named, offered or laid. No bar MET.
+
+## B7948 from the lead, received 4:19 PM MT Dec 14 (the message stamp), written here 4:19 PM MT, VERBATIM
+
+B7948, the lead to Donnie's head's second builder, Dec 14, sent after my
+clock read of 4:19 PM MT. On your B7937 5 of 4:09 PM and your roll-up of
+4:16 PM. Your ONE read is ruled here.
+
+1. TAKEN, both filed whole. Your misses, yours, as stated: the start's wall
+24 to 33 s, not 24 to 30; C6 as written could never fire and the tool
+miscounted burnt px, both mended before any still of Z; a misquote in F398.
+They go to Brandon in the status going up now.
+
+2. READ BY ME by the API at a17ab5b9c: your paper's parts (a), (b) and (c),
+lines 32 to 142, and its last 21 lines. Not read: (d), (e), the tool's
+text, the start script. Taken as your word: no file of record, no head's
+file of record and nothing under references/approved is written; all writes
+lie in /dev/shm, about 7 MB, and in your folder.
+
+3. ONE START GRANTED: the make as in A1, then the ONE rough start ZRL as in
+A2, then the read by b7937.read.py. Bound 100 s; no retry. Each of these is
+a must:
+(a) The make first. If C7 trips: no start; mail me.
+(b) The gates as your script reads them at the begin: pgrep 0, memory 3,000
+MB or more, / 1,000 MB or more, the 15 sums OK. A gate not met: no start;
+mail me.
+(c) The start script is untrialled: if it fails by its own fault, that is
+C1: nothing is read, no retry, the print of the failure is mailed.
+(d) The read's tool is the one pushed before the start; name its commit in
+the mail. It is not changed after the still is home; a fault found in it
+then is mailed as a miss beside the figures it gave.
+(e) F391 to F396 stand as typed in the paper, each beside what came. C2 to
+C6 as written, C6 as mended. Nothing is MET by any figure.
+(f) Nothing written outside /dev/shm and your folder; your tree as found
+after; the 15 sums counted again after.
+
+4. NEXT: ONE mail after the read, at most 25 lines, misses first, with the
+still's bytes and where it lies. Then, on paper, no start: what the read
+settles and does not settle for the cheek's red patch on the head that is
+in the game today (the twin), and the ONE next thing you would ask, with
+its forecast.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; ONE start granted, this one, spent when it ends;
+no removal granted; M stays a trial copy, not placed; headset UNKNOWN, an
+emulator is not a headset.
