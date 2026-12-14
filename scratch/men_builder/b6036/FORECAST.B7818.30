@@ -1,0 +1,11 @@
+FORECAST.B7818.30 (men_builder, 11:58 AM MT, Dec 14): for B7818 (4)(vii), third of three: THE EYE THAT LEANS; pushed before the reads. No start is granted: the name stays NOT READ as a picture and as a headset. NOT TYPED. src/faces is read and not touched; headsum.ts is touched in no way (every rg below shuts it out by name: -g '!**/headsum.ts'); no head's file is opened.
+READS, at most 200 lines, cut at 220 letters:
+- rg -n in my own working papers (out/work/men/b6036, not committed) for: "eye that leans", "eye leans", "leaning eye", "leans"; 25 lines at most: how the name was first worded and what it was set against.
+- rg -n -i in src/main.ts, src/capture, src/core, src/world and src/faces (ts only, headsum.ts shut out) for: leans, leaning, "seated eye", eyeHeight, "the eye", headPose; 50 lines at most.
+- rg -n -i in tests (names only, -l, then -n on 3 files at most) for: leans, leaning, "seated eye"; 30 lines at most.
+- the bodies around what those find, 95 lines at most.
+FORECAST
+- E1. The name is the PLAYER's eye when he leans (his head off the seated place, forward over the table or to a side), set against the seated eye my trials read from; it is not a man's eye. If it is a man's drawn eye, E1 FALLS and I say whose.
+- E2. By file a test's eye is a fixed seated point (a camera placed once); no test of record of mine moves the eye by a lean, and the rise trial de06a74e read the hand and the stack from places in the world, not from an eye at all. So "an eye that leans" was never read by me in any form: neither by sum nor by picture.
+- E3. In the page, the eye is the headset's own pose (WebXR), not written by the men's side; what a lean shows (the gap under a pad, a stack seen from above, a man's face from near) is geometry any eye may see, so by file there is no line that draws differently for a leaning eye, unless a unit turns a thing toward the eye (a billboard, a look at "You"). If one does, E3 FALLS in that and I name the unit.
+- E4. The men's look at "You" follows the player's head: where it reads the head from (file, line) I forecast is src/world or src/core, a place written each tick from the camera; UNKNOWN until read.
