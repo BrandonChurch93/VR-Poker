@@ -264,3 +264,14 @@ ROUND 6, NAMED BEFORE IT IS MADE
  q1 the nights' lengths stand in lines 331, 335 or 397
     alone; 29.724 and 50.805 in lines 347, 349 and 373
     alone; MOVE_OVER in lines 373 and 386 alone.
+
+ROUND 6 MADE 1:34:08 PM MT. Written 1:35:20 PM MT.
+FALLEN, written before anything further:
+ q1 FELL in part: 29.724 stands in line 355 too (with
+    347 and 373), and MOVE_OVER in lines 68 and 315 too
+    (with 373 and 386). The rest stood: 71,632 in line
+    331; 102,170 in lines 335 and 397; 50.805 in 349 and
+    373; 50.812 in 348 and 373; 41.855 in 347; 27.344 in
+    349. Lines 68, 315, 331, 335, 355 beyond its number,
+    and 397 are not read by me in this round.
+ y3 STOOD (the tool: Donnie.0's wide rows run to 52,520).

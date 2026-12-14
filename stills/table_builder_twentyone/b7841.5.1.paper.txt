@@ -1,0 +1,145 @@
+B7841 (5), MY OWN LIST, ENTRY 1: THE ONE PAIR ON THE
+JOINED TOP ITSELF, BY PRINT; AND B7853 (2), WHICH LINES.
+The table's second builder. Written 1:35:20 PM MT, Monday
+December 14. No start: searches and sums of my own
+prints and papers, and git reads of one test file at
+07307998; each named in a pushed line first
+(b7841.5.reads.txt beside this: ba25a5e0, 9e30d202,
+34064832, d86bfcdf, cb03397f, 4cc3e05c, 41ae56b5,
+ed8934cc). Tool /tmp/b7841f.py (b7841f.py.txt), parsed,
+rule and forecast pushed before its one run; raw
+b7841f.raw.txt, 172 lines. Every number NOT CAST by the
+first table. Headset: UNKNOWN. One seed (seed 2). FOUND,
+NOT MENDED. Nothing chosen, offered or laid.
+BESIDE EVERY NUMBER OF A "ticks" PRINT BELOW (B7853 (4)):
+my probe gives a piece no further row after 8 still
+counts at rest; a piece that moves after that is not
+seen by it. The "wide" print is not so bound: it holds
+the world's own row of every piece within 75 mm of
+-398.86, 29.82 mm on each tick from 52,440 to 52,520.
+
+MY MISSES
+ m1 My paper of B7841 (4) (6796bb61), part (i): "I hold
+    no start of my pot probe on 07307998 that I know
+    of". I hold prints of it under 48 names (MEASURED:
+    ls /home/user/prints | grep -v -i KEY | grep -i
+    potcast | sed ... | sort | uniq -c): seed 2, whole
+    nights, B7660, B7670, B7679, B7693, B7697, B7715
+    (each 14,314 lines, 12 pots; five the same file by
+    sha256, B7693's not); seed 1987, B7655, B7688, B7705;
+    B7441, one pot. Line 1 of each raw: "HEAD 07307998...
+    changes 1 zz 1" (the tree and my one untracked
+    probe).
+ m2 The same paper, part (ii) d, leaves two readings
+    "UNKNOWN", and 8cefb5dc counts "1 pair by last rows".
+    My own paper of B7670 (b7670.paper.txt, lines 39 to
+    63) had told it from the top's wide print: "Donnie.0
+    awake 52,501, 836.99 on 52,502, 833.00 on 52,503.
+    Sal.9 awake 52,502, 842.99 on 52,503, 839.00 on
+    52,504". I did not carry it into the papers of B7824
+    to B7841. The counts of 8cefb5dc stand as counts by
+    last rows; what they mean for this pair is below.
+
+1. THE PAIR ON 07307998, BY THE WORLD'S OWN ROWS (wide
+   print of B7715; python3 /tmp/b7841f.py)
+   stack.Donnie.0: 45 rows, 52,476 to 52,520, none
+   missing. stack.Sal.9: 42 rows, 52,479 to 52,520, none
+   missing. Height in mm; flat place does not change at
+   rest (Donnie.0 -397.32, 23.53; Sal.9 -398.86, 29.82).
+    ticks           Donnie.0          Sal.9     apart
+    52,493-52,495   839.00 asleep     on its way
+    52,496-52,500   839.00 asleep     845.00     6.00
+    52,501          839.00 AWAKE      845.00     6.00
+    52,502          836.99 "air"      845.00     8.01
+    52,503          833.00            842.99     9.99
+    52,504-52,520   833.00            839.00     6.00
+   Flat 6.48 mm on every one of those ticks; the turns
+   from q 91.17 and 88.48 degrees (so OLD's yaw column is
+   in degrees); the plan two boxes of 134 by 63 mm share
+   so: 7,808 mm2 of 8,442 (the 134 mm side along x at no
+   turn: my assumption).
+   SO, ON THE JOINED TOP, AT THE END (52,504 to 52,520,
+   17 ticks, both asleep from 52,509): stack.Sal.9 lies
+   ON stack.Donnie.0, 6.00 mm over it; they do NOT stand
+   in one another. On no tick from 52,493 on, with
+   Donnie.0 at rest, are they under 5.995 mm apart in
+   height.
+   "From which count on": at rest, from none.
+
+2. WHAT "1 PAIR BY LAST ROWS" WAS
+   The top's ticks print (B7715) ends the pair as OLD's
+   and N's do: Donnie.0's last row is tick 52,500 at
+   839.00; Sal.9's are 52,504 to 52,512 at 839.00. Laid
+   side by side these give 0.00 mm apart. But Donnie.0
+   came down 6 mm on 52,502 to 52,503, two and three
+   ticks after my probe had closed it. The pair by last
+   rows is my probe's closing, not the world's laying.
+   ON OLD AND N: no wide print of theirs lies among my
+   prints (wide files: 07307998 and 13599457 alone, by
+   name). Their rows of the pair are the same as the
+   top's from 52,491 (Donnie.0) and 52,494 (Sal.9) to
+   the last, columns 1 to 7. Whether Donnie.0 comes down
+   there too: UNKNOWN by print.
+
+3. WHY THE TWO CAME DOWN (STATED from my papers of B7670
+   and B7679; this run's part C shows the piece under
+   them, stack.You.13, at 833.00 on 52,500 and at 827.00
+   on 52,502): the world raised stack.Donnie.18 from
+   under the three (827.00 to 839.00 on 52,500, to
+   851.00 on 52,501), and the three fell 6 mm in turn.
+   B7679 traced the rising to a tie at one height after
+   a way's end and counted 27 risings in that night.
+   That was FOUND, NOT MENDED then, on 07307998 itself;
+   nothing is added to it here.
+
+4. FOUND ON THE WAY IN, NOT AT REST (z3 fell on it): on
+   12 ticks (52,479, 52,480, 52,482 to 52,489, 52,491,
+   52,492) the WORLD's rows of the two are at one height
+   and 6.23 to 20.86 mm apart flat (plan shared 5,565 to
+   7,791 mm2); on each both read where "air", way
+   "path", awake. What is DRAWN of the two on those
+   ticks is not summed here (an entry of my list: the
+   pairs both on their way).
+
+5. B7853 (2): WHICH LINES WOULD TURN THE NAMES' NUMBERS.
+   By file, tests/men.headdrawn.test.ts at 07307998 (git
+   show, lines 340 to 392; git grep for the numbers).
+   NOTHING CHOSEN, NOTHING TYPED; the file is not mine.
+   - Line 373, the map MOVE_OVER: the row's name (line
+     386) takes its number from it. Its texts: seed 2
+     "Vince 29.724 against 29.694 mm", seed 1987 "Vince
+     50.812 against 50.745 mm", seed 3 "Vince 50.805
+     against 50.737 mm". Today's lines (0deff434, from
+     the start's print): seed 2 50.884 against 50.816
+     (tick 32212); seed 1987 50.812 against 50.745 (tick
+     35200), the same; seed 3 50.821 against 50.753
+     (tick 85724). So the texts of seeds 2 and 3 in line
+     373 are what would turn the three names.
+   - The remark over it, "MEASURED 5:23 to 5:40 AM MT,
+     Dec 8": line 347 (seed 2: Vince 29.724 against
+     29.694, tick 33592; Donnie 41.855 against 41.879),
+     line 348 (seed 1987: Donnie 31.725 against 31.732),
+     line 349 (seed 3: Vince 50.805 against 50.737, tick
+     50784; Donnie 27.344 against 27.359). Today's
+     Donnie: 41.881 against 41.906; 35.311 against
+     35.316; 27.192 against 27.207.
+   - Lines 350 to 355 hold measures dated December 8
+     (before the mend; the cause on seed 2's tick 33592,
+     with 29.724 again in line 355): a dated record, not
+     a name.
+   - The nights' lengths: 71,632 in line 331; 102,170 in
+     lines 335 and 397. Today's: 71,492 and 101,814.
+   - MOVE_OVER is named in lines 68 and 315 too. Lines
+     68, 315, 331, 335 and 397 are named by search alone;
+     I have not read what they say in this round.
+
+FORECASTS
+ FELL: w1, w2, w3, w4; x1, x2 in part; y1 in part; z3;
+ z5 in part; r2 in part; q1 in part (each written in
+ the reads file before anything further).
+ STOOD: x3, x4, y2, y3, y4, z1, z2, z4, u1, r1.
+
+WHAT THIS PAPER DOES NOT TELL
+ Any seed but seed 2. OLD and N after tick 52,500 for
+ Donnie.0. Any other pair. What is drawn on the 12
+ ticks of part 4. Any tick past 52,520.
