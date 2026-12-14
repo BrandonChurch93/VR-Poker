@@ -200,3 +200,21 @@ tree before my scratch commits)
  s5 at least three of those papers hold such a line
     (the pieces drawn in one another on their way were
     told before OLD was made).
+
+ROUND 7 MADE 1:53:41 PM MT. Written 1:53:51 PM MT. Nothing fell.
+ s5 STOOD by count: such lines stand in b7474.paper.txt
+    (15, 133, 134, 138), b7494.paper.txt (49, 104, 127,
+    132), b7514.paper.txt (47), b7525.paper.txt (113),
+    b7593.paper.txt (60, 61). What they say: not read.
+
+ROUND 8, NAMED BEFORE IT IS MADE (my own papers)
+ r11 sed -n '1,4p;13,17p;130,139p' b7474.paper.txt
+ r12 sed -n '1,4p;47,50p;102,105p;125,133p' b7494.paper.
+     txt
+ r13 sed -n '45,48p' b7514.paper.txt; sed -n '111,114p'
+     b7525.paper.txt; sed -n '58,62p' b7593.paper.txt
+ FORECAST
+ s6 b7474 or b7494 tells of pot pieces DRAWN at one
+    height in one another on their way or at the pile,
+    on a tree at or before 07307998, with a count of
+    pairs or of ticks; neither gives 416.
