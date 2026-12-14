@@ -36,3 +36,23 @@ ROUND 2, NAMED BEFORE IT IS MADE
     b7841k.py, cut -c1-210, head -14
  FORECAST
  s1 and s2 as above, unchanged.
+
+ROUND 2 MADE 1:49:01 PM MT. Written 1:49:15 PM MT.
+ r3: the word 416 stands in b7575.paper.txt line 77,
+    b7593.paper.txt line 37, b7606.paper.txt line 128
+    and b7757.paper.txt lines 33 and 137. s1 not yet
+    told: what the 416 is on those lines is not read.
+ r4: b7841k.py holds the pairs by last rows and the
+    carried rows, not this count; the wrong tool
+    searched; mine. s2 NOT TOLD.
+
+ROUND 3, NAMED BEFORE IT IS MADE
+ r5 sed -n '76,78p' b7575.paper.txt; sed -n '36,38p'
+    b7593.paper.txt; sed -n '127,129p' b7606.paper.txt;
+    sed -n '32,34p;136,138p' b7757.paper.txt
+ r6 grep -n -i -E 'at its end|6 mm' /tmp/b7841j.py, cut
+    -c1-210, head -14
+ FORECAST
+ s1 as above: on none of those five lines is 416 a
+    count of pairs of pot pieces.
+ s2 as above, of b7841j.py.
