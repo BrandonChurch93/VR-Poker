@@ -1,0 +1,364 @@
+{
+ "what": "B7809 3 (ix), second sum: part three parted into paint and light on A; the kept light stills; other third boxes; by sum; no start, nothing painted",
+ "the third box of the first sum": [
+  0.07,
+  0.11,
+  -0.11,
+  -0.092
+ ],
+ "the first sum's third box on A": {
+  "px": 645,
+  "part three on A: lightness, red over green": [
+   1.3959,
+   0.8985
+  ],
+  "the paint, jaw over this box: lightness (linear), red over green": [
+   0.9909,
+   1.0456
+  ],
+  "the px before tone, jaw over this box, lightness": 1.8301,
+  "THE LIGHT: px before tone over paint": 1.8469
+ },
+ "the cheek box read the same way (jaw over CHEEK) on A": {
+  "px": 356,
+  "part three on A: lightness, red over green": [
+   1.2233,
+   0.7843
+  ],
+  "the paint, jaw over this box: lightness (linear), red over green": [
+   1.2528,
+   0.6668
+  ],
+  "the px before tone, jaw over this box, lightness": 1.3966,
+  "THE LIGHT: px before tone over paint": 1.1148
+ },
+ "the kept light stills, part three on A's boxes: lightness, red over green": {
+  "A": [
+   [
+    1.3959,
+    0.8985
+   ],
+   1.8469
+  ],
+  "F0": [
+   [
+    1.4467,
+    0.8874
+   ],
+   1.9673
+  ],
+  "F10": [
+   [
+    1.1876,
+    0.9687
+   ],
+   1.1849
+  ],
+  "W": [
+   [
+    1.173,
+    0.9426
+   ],
+   1.4624
+  ],
+  "L20": [
+   [
+    1.4049,
+    0.8916
+   ],
+   1.9174
+  ],
+  "S04": [
+   [
+    1.3739,
+    0.9091
+   ],
+   1.7551
+  ],
+  "B2": [
+   [
+    1.1806,
+    0.9369
+   ],
+   1.453
+  ],
+  "G4": [
+   [
+    1.0436,
+    1.0004
+   ],
+   1.1451
+  ],
+  "C": [
+   [
+    1.278,
+    0.9017
+   ],
+   1.8742
+  ]
+ },
+ "other third boxes": {
+  "candidate 1": {
+   "px": 645,
+   "part three on A: lightness, red over green": [
+    1.3959,
+    0.8985
+   ],
+   "the paint, jaw over this box: lightness (linear), red over green": [
+    0.9909,
+    1.0456
+   ],
+   "the px before tone, jaw over this box, lightness": 1.8301,
+   "THE LIGHT: px before tone over paint": 1.8469,
+   "box": [
+    0.07,
+    0.11,
+    -0.11,
+    -0.092
+   ],
+   "px off the paint's skin, in the repaint, of the box's skin px": [
+    0,
+    0,
+    645
+   ],
+   "the copy at rest as placed: lightness, red over green": [
+    0.984,
+    1.0354
+   ]
+  },
+  "candidate 2": {
+   "px": 636,
+   "part three on A: lightness, red over green": [
+    1.3178,
+    0.9275
+   ],
+   "the paint, jaw over this box: lightness (linear), red over green": [
+    0.989,
+    1.0689
+   ],
+   "the px before tone, jaw over this box, lightness": 1.6834,
+   "THE LIGHT: px before tone over paint": 1.7021,
+   "box": [
+    0.07,
+    0.11,
+    -0.13,
+    -0.112
+   ],
+   "px off the paint's skin, in the repaint, of the box's skin px": [
+    0,
+    0,
+    636
+   ],
+   "the copy at rest as placed: lightness, red over green": [
+    0.9882,
+    1.0406
+   ]
+  },
+  "candidate 3": {
+   "px": 604,
+   "part three on A: lightness, red over green": [
+    1.4362,
+    0.8894
+   ],
+   "the paint, jaw over this box: lightness (linear), red over green": [
+    0.9936,
+    1.0459
+   ],
+   "the px before tone, jaw over this box, lightness": 1.9289,
+   "THE LIGHT: px before tone over paint": 1.9413,
+   "box": [
+    0.074,
+    0.114,
+    -0.11,
+    -0.092
+   ],
+   "px off the paint's skin, in the repaint, of the box's skin px": [
+    0,
+    0,
+    604
+   ],
+   "the copy at rest as placed: lightness, red over green": [
+    0.9831,
+    1.0379
+   ]
+  },
+  "candidate 4": {
+   "px": 591,
+   "part three on A: lightness, red over green": [
+    1.3674,
+    0.9161
+   ],
+   "the paint, jaw over this box: lightness (linear), red over green": [
+    0.9946,
+    1.0664
+   ],
+   "the px before tone, jaw over this box, lightness": 1.7968,
+   "THE LIGHT: px before tone over paint": 1.8066,
+   "box": [
+    0.074,
+    0.114,
+    -0.13,
+    -0.112
+   ],
+   "px off the paint's skin, in the repaint, of the box's skin px": [
+    0,
+    0,
+    591
+   ],
+   "the copy at rest as placed: lightness, red over green": [
+    0.9853,
+    1.043
+   ]
+  },
+  "candidate 5": {
+   "px": 562,
+   "part three on A: lightness, red over green": [
+    1.4789,
+    0.8799
+   ],
+   "the paint, jaw over this box: lightness (linear), red over green": [
+    0.995,
+    1.0467
+   ],
+   "the px before tone, jaw over this box, lightness": 2.0384,
+   "THE LIGHT: px before tone over paint": 2.0486,
+   "box": [
+    0.078,
+    0.118,
+    -0.11,
+    -0.092
+   ],
+   "px off the paint's skin, in the repaint, of the box's skin px": [
+    0,
+    0,
+    562
+   ],
+   "the copy at rest as placed: lightness, red over green": [
+    0.9782,
+    1.0422
+   ]
+  },
+  "candidate 6": {
+   "px": 533,
+   "part three on A: lightness, red over green": [
+    1.4333,
+    0.9015
+   ],
+   "the paint, jaw over this box: lightness (linear), red over green": [
+    1.0018,
+    1.0637
+   ],
+   "the px before tone, jaw over this box, lightness": 1.9545,
+   "THE LIGHT: px before tone over paint": 1.951,
+   "box": [
+    0.078,
+    0.118,
+    -0.13,
+    -0.112
+   ],
+   "px off the paint's skin, in the repaint, of the box's skin px": [
+    0,
+    0,
+    533
+   ],
+   "the copy at rest as placed: lightness, red over green": [
+    0.9807,
+    1.0451
+   ]
+  },
+  "under the jaw box": {
+   "px": 424,
+   "part three on A: lightness, red over green": [
+    0.9746,
+    1.0373
+   ],
+   "the paint, jaw over this box: lightness (linear), red over green": [
+    0.9719,
+    1.0727
+   ],
+   "the px before tone, jaw over this box, lightness": 0.9235,
+   "THE LIGHT: px before tone over paint": 0.9502,
+   "box": [
+    0.03,
+    0.07,
+    -0.142,
+    -0.124
+   ],
+   "px off the paint's skin, in the repaint, of the box's skin px": [
+    0,
+    0,
+    424
+   ],
+   "the copy at rest as placed: lightness, red over green": [
+    0.9784,
+    1.0203
+   ]
+  },
+  "between cheek and jaw": {
+   "px": 180,
+   "part three on A: lightness, red over green": [
+    1.0405,
+    0.9582
+   ],
+   "the paint, jaw over this box: lightness (linear), red over green": [
+    1.0559,
+    0.9042
+   ],
+   "the px before tone, jaw over this box, lightness": 1.0238,
+   "THE LIGHT: px before tone over paint": 0.9696,
+   "box": [
+    0.04,
+    0.08,
+    -0.088,
+    -0.07
+   ],
+   "px off the paint's skin, in the repaint, of the box's skin px": [
+    111,
+    54,
+    345
+   ],
+   "the copy at rest as placed: lightness, red over green": [
+    0.9537,
+    0.9403
+   ]
+  },
+  "inside of the jaw box": {
+   "px": 192,
+   "part three on A: lightness, red over green": [
+    1.1169,
+    0.9225
+   ],
+   "the paint, jaw over this box: lightness (linear), red over green": [
+    1.0679,
+    0.9297
+   ],
+   "the px before tone, jaw over this box, lightness": 1.2325,
+   "THE LIGHT: px before tone over paint": 1.1541,
+   "box": [
+    -0.012,
+    0.028,
+    -0.118,
+    -0.1
+   ],
+   "px off the paint's skin, in the repaint, of the box's skin px": [
+    2,
+    6,
+    200
+   ],
+   "the copy at rest as placed: lightness, red over green": [
+    1.2032,
+    0.9231
+   ]
+  },
+  "his right jaw (the mirror)": {
+   "box": [
+    -0.07,
+    -0.03,
+    -0.118,
+    -0.1
+   ],
+   "px": 28,
+   "read": null
+  }
+ }
+}

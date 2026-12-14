@@ -19,6 +19,7 @@ ok.sort(key=lambda c: (round(float(np.hypot(0.5 * (c[2][0] + c[2][1]) - cc[0], 0
 if ok: TB = ok[0][2]; how = "by the rule"
 else:
     fb = [(CB[0], CB[1], round(CB[2] - 0.024, 4), round(CB[3] - 0.024, 4)), (round(CB[1] + 0.002, 4), round(CB[1] + 0.042, 4), CB[2], CB[3])]; fb.sort(key=lambda q: -int((skinpaint & inbox(X, Y, q) & ~rep).sum())); TB = fb[0]; how = "FALLBACK: no candidate; under the jaw box or outside it, the one with more px"
+if "TB" in arg: TB = tuple(float(t) for t in arg["TB"].split(",")); how = "GIVEN BY ARGUMENT after the first and second sums were read (B7809_1_1): not by the rule"
 Tm = skinpaint & inbox(X, Y, TB) & ~rep
 out["the third box"] = {"how": how, "candidates in all, with no bad px, and apart from both boxes": [len(cands), int(sum(1 for c in cands if not c[0])), len(ok)], "x least, most, y least, most (m, rest position)": [float(t) for t in TB], "the jaw box": [float(t) for t in CB], "the cheek box": [float(t) for t in BB],
                         "px on A: cheek, jaw, third": [int(Bm.sum()), int(Cm.sum()), int(Tm.sum())], "the three nearest: box, distance to the jaw box's centre (m), its paint's red over green over the face's": [[list(map(float, c[2])), round(float(np.hypot(0.5 * (c[2][0] + c[2][1]) - cc[0], 0.5 * (c[2][2] + c[2][3]) - cc[1])), 4), c[5]] for c in ok[:3]]}
