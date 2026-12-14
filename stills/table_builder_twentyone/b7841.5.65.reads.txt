@@ -1,0 +1,33 @@
+MY OWN DEFAULT, ENTRY 65 (set down here; a sum on a
+print in hand, forecast first, said in my next
+mail): entry 63's split by my row's word, on the
+TOP'S SEED 1987 PRINT and its 16 pots drawn leaving
+on one tick. The table's second builder. Written
+4:03:51 PM MT, Monday December 14. No start; no
+removal; nothing typed in any file of record. Cast
+by my probe and not by the first table.
+LOOKS AT MY OWN PRINT, NAMED BEFORE THEY ARE MADE
+ P = /home/user/prints/
+     b7705.potcast.07307998.s1987.ticks.txt
+ (its name was looked for in the list of my prints,
+ a count alone, as this file was written: 1.)
+ l1 awk -F'\t' 'NR>1{c[$7]++}END{for(k in c)print
+    c[k]"\t"k}' P | sort -t$'\t' -k1,1nr | head -6
+    | cut -c1-70 ; wc -l < P
+ TOOL /tmp/b7841be.py (pushed whole beside this
+ line as b7841be.py.txt; parsed, a parse is not a
+ start): entry 63's tool with four lines changed
+ (its head's line, the print, the pots, the word
+ "seed 2 TOP, six pots"). ONE run: python3
+ /tmp/b7841be.py > /home/user/prints/
+ b7841be.raw.txt, then cat of it (at most 12
+ lines).
+ FORECAST
+ m1 field 7 holds "path", "rest" and the 22 heads'
+    "step mm", nothing else.
+ m2 the four sums are entry 60's for seed 1987:
+    171, 396, 0 and 61,159.
+ m3 of the 61,159, more than 60,000 are both
+    "path".
+ m4 the 171 both BEFORE are all both "path".
+ m5 the 396 both AFTER are all both "rest".
