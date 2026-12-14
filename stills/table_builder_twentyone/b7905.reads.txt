@@ -98,3 +98,15 @@ THE PLAIN PAGE TO BE TOUCHED AGAIN, written 3:25:33 PM
  /home/user/prints/b7901.4b.paper.txt, whole (93
  lines), to set into it what entries 40 to 45 give
  (fa3b09b2 to a1c2a07c) and keep it a page.
+ THE READ MADE 3:25:37 PM MT. THE PAGE CHANGED, written
+ 3:26:43 PM MT (a first try at 3:26:03 PM MT changed
+ nothing): the six lines of item 1 on the six pots
+ are taken out and said again in one part more, THE
+ CHANGE THAT MOVES THE TICK (from fa3b09b2, 4c26a9c9,
+ cd352b9f, cd753c7d, 12c7d57b, a1c2a07c); NOT READ
+ loses "OLD's changes in handsteps.ts and money.ts"
+ (read since) and gains two things not read; one
+ broken line in the limit part is set whole; the
+ head's time. No number already in the page is
+ changed. Each number set in is in a pushed paper.
+ The page is 106 lines now, 13 more than it was.

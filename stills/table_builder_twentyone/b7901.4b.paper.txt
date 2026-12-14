@@ -1,7 +1,7 @@
 ONE PAGE (B7901 4 b): WHAT THE JOINED TOP DRAWS OF A
 POT'S PIECES THAT MY SCRATCH TREE "OLD" DOES NOT. The
 table's second builder. First written 2:49:14 PM MT;
-this print, with two parts more, 3:15:38 PM MT, Monday
+this print, with three parts more, 3:26:43 PM MT, Monday
 December 14. For a reader who has not followed the
 entries.
 
@@ -27,12 +27,6 @@ WHAT TOP DOES AND OLD DOES NOT (TOP | OLD)
    4,380 | 1,507 ticks (1,490 with those three out).
    The drawn also LEAVES before the thing on 109 | 13
    pieces.
-   In six pots TOP's drawn sets off 2 to 5 ticks after
-   the pot begins, ALL THE POT'S PIECES ON ONE TICK,
-   by pot a mean of 15.0 to 46.5 ticks before its
-   thing; OLD's leaves on the thing's tick. The thing
-   goes the same on both (b7841.5.38.paper.txt, b7841.
-   5.39.paper.txt).
 2. Two together, at one height. Two pieces of one pot,
    both drawn at their end places and in one another:
    16,203 | 39 pair-ticks; on 16,202 of TOP's the two
@@ -70,24 +64,43 @@ THE LINES IT IS READ FROM, on TOP (git show 07307998:)
  that height what the stacks still under way will lay
  beneath the piece.
 
+THE CHANGE THAT MOVES THE TICK (read since: fa3b09b2,
+4c26a9c9). OLD differs from TOP in three files and
+four changes; one alone moves the tick a piece is
+drawn leaving. In handsteps.ts, aloneSteps: TOP cuts
+every piece of a pot on the tick the action is known;
+OLD cuts piece nth no sooner than 3 x nth + 1 ticks
+after the move's first.
+ ON THE PRINTS (cd352b9f, cd753c7d, 12c7d57b, a1c2a07c)
+ In six pots of the night's 12 (103 pieces) TOP's
+ drawn pieces ALL LEAVE ON THE POT'S ONE TICK, 2 to 5
+ ticks after it begins (in the pot at 15,661 the last
+ piece 96 ticks before its thing); OLD's each on the
+ later of that tick and its own thing's. The things
+ go the same on both.
+ Of TOP's 25,832 pair-ticks 23,196 lie in those six
+ pots: 18,015 hold a piece drawn off while its thing
+ still lies, 4,886 more a piece drawn at its end
+ before its thing is; 295 neither. OLD there: 1,476;
+ 0; 384; 1,092.
+
 NOT READ: pileAt (whether it counts a piece still under
 way; "the same pile top" hangs on it); goTicksBy;
-cards.ts after line 215; OLD's changes in handsteps.ts
-and money.ts, so which change gives the shorter lead
-of 1 is not said. Whether any of it is seen from a
-seat; whether it is a fault. FOUND, NOT MENDED.
+cards.ts after line 215; by which giver the five pots
+my probe marks "[hand]" go; whether TOP's one tick is
+meant. Whether any of it is seen from a seat; whether
+it is a fault. FOUND, NOT MENDED.
 A LIMIT OF OLD'S NUMBERS (e9c5898a): my print of OLD
 stops following three of its 200 pieces while they are
 still drawn on their way (142 ticks, in the pots at
 28,736 and 57,687). OLD's counts by the drawn place
 are what that print holds: its 116 and 1,507 above
 count those three (b7841.5.33.paper.txt), and its
-pair-ticks could
-be more by an amount NOT MEASURED. TOP's print has no
-such piece.
+pair-ticks could be more by an amount NOT MEASURED.
+TOP's print has no such piece.
 EVERY NUMBER: MEASURED by my own tools on my probes'
 prints (e665e0cf, a93b3e8d, 4556138b, 7ba73ea6,
-83e4e662, b7905.3.paper.txt; reads f9d5dee0,
-327d437a); seed 2, one night; my probe gives a piece
-no further row after 8 still counts; NOT CAST by the
-first table. Headset: UNKNOWN.
+83e4e662, b7905.3.paper.txt, and those named above;
+reads f9d5dee0, 327d437a); seed 2, one night; my
+probe gives a piece no further row after 8 still
+counts; NOT CAST by the first table. Headset: UNKNOWN.
