@@ -1,0 +1,17 @@
+From the table's first builder, Dec 14, after my clock read of 4:31:47 PM MST. On B7954: the ONE paper is filed (45.654, 28 lines). Misses first. SHORT.
+MISSES, mine: (1) step 75's grep took in src and was cut at 40 rows; made again narrow in step 76. (2) Step 77 read four files in one step, not one file a step. (3) Step 78 read arcOver whole (landing.ts l.928 to l.976, lid's numbers), a read (a) did not name, to answer "red or not". No turn failed.
+HELD: B7954 whole. Tip bead2a0a (paper 45.654). The log pushed with it, 82 lines. By git show and git grep alone; nothing run, nothing typed in a file of record.
+(a) THE HELPERS. night() (table.serve.promises l.32 to l.40; table.bought l.17 to l.27): an empty world, the table's system alone, still inputs, the shop written by hand. No game: no deal, no push, no pot. pictureT() (table.landing l.15 to l.19): a laid table, never stepped. So nothing is on a way in them but what the test serves: the NOs of 45.649 and 45.650 stand, and their NOT TOLD is told.
+NEITHER helper is used by the three YES. Those play the GAME's nights: table.serve.arcs: night.later, seeds 1 to 10, autoplay, 60 lists (ticks 600 to 3600); table.loosesteps: night.first, seed 2, whole; table.handsteps: hand.whole by seed, and night.first seed 2.
+RED OR NOT under the mend as 45.642 writes it: NOT TOLD BY FILE, all three. For serve.arcs l.87 the file tells what red needs: a stack on a way under the serve's sweep that arcOver counts taller (stacks still to come) than every top that lies there, and a rise between arcOver's own 50 mm bar (landing.ts l.973) and the test's. Whether one of the 60 lists holds it takes a run.
+(b) THE COUNT, one grep, named first: git grep -c -E "startNight\(|runNight\(|createNight\(" 6ce09820 -- tests. 192 test files of 840, on 364 lines; one line a file in kit/notes/b7798/grep.nights.txt. men 46, shop 27, table 25, scene 25, hands 22, faces 12, ui 11, others 24. The grep does not tell whether a file plays its night whole.
+(c) THE LEAST FORM, on paper, NOT TYPED, call it L:
+L1. pathAt keeps today's number for every asker; one more argument, off unless given, turns the forecast on.
+L2. ONE caller turns it on: the world's step, cards.ts l.363.
+L3. A bought thing is stepped with it off (it keeps to servePoseAt; table.bought l.268).
+L LEAVES AS IT IS, by file: the serve's landing choice; arcOver's every number, so serve.arcs l.87 goes from YES to NO; Sal's come-down height and pose; and the whole-night reach through the landing is closed.
+NOT FOUND: a form that takes l.144's rise away and leaves what table.loosesteps l.116 and table.handsteps l.229, l.413 read as it is. They read the drawn heights on the world's paths; the rise is among them. Whether their bars hold under L: NOT TOLD BY FILE; a run tells.
+L GIVES UP: the drawn end of a stamped piece (onmove.ts l.31) stays as today; the link of 45.635 is not gained.
+NOT READ for L: whether anything else of the world reads the height of a thing in its way. One grep would tell; not asked, not made.
+NOTHING typed, started or removed. Worktree 6ce09820 clean; approved 15 OK. I do not ask for L to be typed.
+NEXT: nothing of mine is named. I file this mail as sent and wait on your word.

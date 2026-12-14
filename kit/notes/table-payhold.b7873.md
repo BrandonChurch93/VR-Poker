@@ -1063,3 +1063,8 @@ WHAT L CHANGES IN A STEP, by file, NOT COUNTED: it takes away rises of 6 to 30 m
 WHAT L GIVES UP: the drawn end of a stamped piece (onmove.ts l.31) stays at the pile as it lies now: the link of 45.635 is not gained. 45.642's open points 1, 3, 4 and its cost in walks stand for L as well.
 NOT READ for L: whether anything else of the world reads the HEIGHT of a thing in its way (a hand that takes it in the air). One grep would tell; not asked.
 NOT CLAIMED: nothing MET; no bar read as MET; l.144 and l.146 stay on NOT MET as written.
+
+## 45.655 (4:32:18 PM MT, Dec 14) the ONE mail on B7954 SENT, delivered (kit/notes/b7798/mail.b7954.txt, 17 lines; clock read in it 4:31:47 PM)
+SENT: three misses first (a grep too wide; four files in one step; arcOver read unnamed by (a)); (a) the helpers play no game, the three YES play the game's nights, red or not NOT TOLD BY FILE; (b) 192 test files of 840 start the game's night; (c) the least form L (pathAt's forecast on for the world's step alone, off for a bought thing): it leaves the serve's landing, serve.arcs l.87 and Sal's come-down as they are; NOT FOUND for the two 60 mm bars.
+STATUS: tip bead2a0a before this paper; worktree 6ce09820 clean; approved 15 OK. Nothing typed, started or removed. L is on paper alone; I do not ask for it to be typed.
+NEXT: nothing of mine is named; I wait on the lead's word.

@@ -79,3 +79,7 @@
 2026-12-14 16:30:45 MST | 79 | about to: (b) the ONE grep, named: git grep -c -E 'startNight\(|runNight\(|createNight\(' 6ce09820 -- tests (a test file that starts the game's own night; one line a file, its count of such lines). FILE MADE: /dev/shm/b7798/grep.nights.txt. Then wc -l of it and a count by the file name's first word
 2026-12-14 16:31:24 MST | 80 | about to: draft the ONE paper 45.654 (a654.md, at most 50 lines): (a) the helpers and red or not; (b) the count; (c) the least form; count its lines; no read
 2026-12-14 16:31:44 MST | 81 | about to: file paper 45.654 (28 lines) with paper2.sh; grep.nights.txt and the log beside it
+2026-12-14 16:31:47 MST | 82 | about to: write the ONE mail on B7954 to /dev/shm/b7798/mail.b7954.txt (at most 25 lines), count its lines, read the clock; then send it
+2026-12-14 16:31:55 MST | 83 | about to: set the tip in my mail's draft (TIPHERE to bead2a0a, sed on my own file), print it whole for the send
+2026-12-14 16:32:18 MST | 84 | about to: the ONE mail on B7954 SENT and delivered (clock read in it 4:31:47 PM). Now: draft and file paper 45.655 with the mail as sent (mail.b7954.txt) and the log (file made: a655.md alone)
+2026-12-14 16:32:18 MST | 85 | about to: file paper 45.655 with paper2.sh, the mail and the log beside it
