@@ -291,3 +291,11 @@ Goes on from `kit/notes/whole_game_join.dec13.md` (last entry there: the third r
 
 - (1910) HIGH to the lead, clock read 10:27:57 AM: (vi) on paper, commit 4dd17e42f64e785e54fc1ac7d3567d2e9a8fbc4c.
 - MISS: in (1910) the owner counts were typed by hand and summed to 18. MEASURED by command (Counter over the `owner` field of b7795_six.json, 17 rows): scratch/mouth_builder_second 8; agent/head-donnie-second 5; scratch/donnie_head_second 1; agent/mouth-inside 1; agent/mouth-second 1; agent/head-donnie 1; sum 17. The paper's table was right and is unchanged.
+
+## 10:30:59 AM MT, Dec 14 — (1911) sent; next open thing of my notes on paper: the next line's gates in seconds
+
+- (1911) HIGH to the lead, clock read 10:28:27 AM: the owner counts of the 17 by command (8, 5, 1, 1, 1, 1; sum 17).
+- Paper, nothing run: kit/notes/whole_game_join_tools/b7773/b7795_next_line_gates_by_reach.07307998.md. It closes two open points of b6986/next_line_order.b7211.md (the seconds not summed; the files that reach a change through another file not counted).
+- MEASURED (import lines as text at 07307998; seconds from the held unit whole's record, 728 files, 14,148 s summed): files that NAME the change: 72216020 17 (16 unit, 217 s); de06a74e 12 (12 unit, 3,401 s); ff16c96a 59 (51 unit, 2,710 s; 7 nights; 1 browser). Files that REACH it: 376, 507, 498 of 839 test files; in the unit whole 340, 468, 459 files, 13,112 s, 13,520 s, 13,477 s.
+- MISSES of mine in the Dec 12 paper, found: "18 unit files" is 16 unit test files (1 helper, 1 nights); "13" is 12 (1 helper); "8 of them browser" is 1 browser and 7 nights.
+- NONE MADE. Tip held at 07307998cb2eca1b0b812caa47e09c7a6c1c002a. / free 1,700 MB.
