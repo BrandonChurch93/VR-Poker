@@ -49,3 +49,7 @@ A CHECK NAMED BEFORE IT IS MADE, written 2:52:30 PM MT:
  first field alone), at most 3 lines.
  FORECAST: h3 the first field is "PUSH seed 2 Sal's
  pot at 15661 [alone]", as quoted.
+
+THE CHECK MADE 2:52:34 PM MT; written 2:53:02 PM MT. No
+ forecast fell: h3 STOOD (line 277 of the print, its
+ first field as quoted).

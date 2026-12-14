@@ -1,0 +1,28 @@
+MY OWN DEFAULT, ENTRY 28 (set down here; B7901 4 c):
+THE TICK OF THE NIGHT WITH THE MOST PAIRS OF POT PIECES
+DRAWN IN ONE ANOTHER (a93b3e8d gave the most as 338 |
+64 | 102, not where). The table's second builder.
+Written 2:53:02 PM MT, Monday December 14. A paper by
+sum on three prints in hand; no start; no removal;
+nothing typed in any file of record.
+A TOOL, /tmp/b7841ac.py (pushed beside this as b7841ac.
+ py.txt), parsed, not yet run. THE RULE: tool i's pairs
+ by the drawn place, counted tick by tick; the tick
+ with the most, its pot, the pieces in some pair, the
+ pairs at one height, the pot's pieces drawn at their
+ end place flat and the things at their end place flat
+ on that tick; the ticks of that pot with half the
+ most or more. Run as: python3 /tmp/b7841ac.py > /home
+ /user/prints/b7841ac.raw.txt; one run.
+ FORECAST
+ T1 the most is 338 | 64 | 102 (tool i).
+ T2 the top's tick is of the pot at 15,661 and lies
+    from 15,683 to 15,790.
+ T3 on it 30 or more of that pot's pieces are in some
+    pair.
+ T4 on it fewer than 10 things of the pot are at
+    their end place flat.
+ T5 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN.

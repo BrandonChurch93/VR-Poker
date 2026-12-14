@@ -1,0 +1,48 @@
+# My default, entry 28: by sum on three prints in hand (seed 2), no start. THE TICK OF THE NIGHT WITH THE MOST PAIRS
+# of pot pieces drawn in one another (tool i's rule: drawn middles under 63 mm apart flat, under 5.995 mm apart in
+# height): the tick, its pot, the pairs, the pieces in some pair, the pairs at one height (under 0.01 mm), how many
+# of the pot's pieces are drawn at their end place flat (within 1 mm of the last row's drawn place) and how many
+# THINGS are within 1 mm flat of their last row's place on that tick; and the first and last tick with half the
+# most or more. Print only.
+import math, bisect
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,w))
+    per={}
+    for pot in sorted(pots):
+        ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+        last=[pots[pot][i][-1] for i in ids]
+        a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks)
+        for t in range(a,b+1):
+            pl=[]
+            for k,i in enumerate(ids):
+                j=bisect.bisect_right(ticks[k],t)-1
+                pl.append(pots[pot][i][j] if j>=0 else None)
+            n=one=0; inp=set()
+            for x in range(len(ids)):
+                if pl[x] is None: continue
+                for y in range(x+1,len(ids)):
+                    if pl[y] is None: continue
+                    p,q=pl[x][1],pl[y][1]; h=abs(p[1]-q[1])
+                    if math.hypot(p[0]-q[0],p[2]-q[2])<63 and h<6-0.005: n+=1; one+=h<0.01; inp.add(x); inp.add(y)
+            de=sum(1 for k in range(len(ids)) if pl[k] is not None and math.hypot(pl[k][1][0]-last[k][1][0],pl[k][1][2]-last[k][1][2])<1)
+            te=sum(1 for k in range(len(ids)) if pl[k] is not None and math.hypot(pl[k][2][0]-last[k][2][0],pl[k][2][2]-last[k][2][2])<1)
+            per[t]=(n,pot,len(inp),one,de,te,len(ids))
+    most=max(v[0] for v in per.values()); tk=sorted(t for t,v in per.items() if v[0]==most)
+    v=per[tk[0]]; half=sorted(t for t,u in per.items() if u[1]==v[1] and u[0]*2>=most)
+    print('=== '+LABEL)
+    print('the most pairs drawn in one another on one tick: %d, on %d tick(s), the first %d, of the pot at %d (%d pieces)'%(most,len(tk),tk[0],v[1],v[6]))
+    print('  on that tick: pieces in some pair %d; pairs at one height %d; pieces drawn at their end place flat %d; things at their end place flat %d'%(v[2],v[3],v[4],v[5]))
+    print('  ticks of that pot with half the most or more: %d, from %d to %d'%(len(half),half[0],half[-1]))
