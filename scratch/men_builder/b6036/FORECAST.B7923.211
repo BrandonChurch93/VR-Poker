@@ -1,0 +1,7 @@
+FORECAST.B7923.211 (men_builder, 3:51 PM MT, Dec 14). NEXT 3 of B7923 8, ONE paper on T5, T7 and U1: pushed before any read. No start, no fetch, no checkout, no head's file opened. NEXT 2 stays NOT CUT (PAPER.B7923.210), the lead's word awaited; by B7923 8 and "you never wait" I go on.
+READS:
+(1) my own papers under out/work/men/b6036 and its sister folders under out/work/men, FORECAST files left out: lines holding T5 or T7 together with "build" (cap 30, cut 320); "third build" (cap 10); "head.json" (cap 25); "U1" (cap 30); a build's seconds ("build" beside a number and " s", cap 20). Where a word is crowded by today's papers I ask it again of the papers numbered under 150 and say so.
+(2) by git, no object written: the merge base of 6e1b7052 with f05f71d3 and with 9ffd9250; git diff --numstat of each base against its tip (cap 30 each); the names in common with the cut's ten files; where one is in common, the old three-way git merge-tree (prints, writes nothing) and its count of conflict marks.
+(3) names alone, no file opened: paths ending head.json in the tree at 07307998 and in my checkout de06a74e (cap 12 each).
+(4) src/scenes/table/onmove.ts lines 153 to 165 on 6e1b7052 (cap 13), and whatever file and lines my papers name for U1 (cap 30).
+FORECASTS: CL1 my papers hold the third build's command and a seconds line of an earlier build (6 in 10). CL2 a head.json for Donnie is in the tree at 07307998 by name (7 in 10). CL3 neither f05f71d3 nor 9ffd9250 touches any of the cut's ten files (6 in 10). CL4 my papers hold U1's file and lines (7 in 10).
