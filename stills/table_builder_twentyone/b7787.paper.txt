@@ -17,9 +17,9 @@ A. MY MISSES, first
     and pushed (d9040292) before anything further: tick 57,091 is
     the last tick of card.8's way, not a step in its middle; and
     the steps of a way are not one length (part C).
- 3. My sum of 9:4x AM for the bow (round 2c, 55.8 mm) rested on
-    nine even steps of 55.8 mm. That is not so. Round 6 replaces
-    it (part C).
+ 3. My sum for the bow in round 2c (55.8 mm) rested on nine even
+    steps of 55.8 mm. That is not so. Round 6 replaces it (part
+    C).
  4. The check line of the sums FELL: I said my place by share
     would stand within 0.05 mm of the printed place; it is 0.147
     and 0.169 mm. The share is printed to three places.
@@ -32,6 +32,9 @@ A. MY MISSES, first
  8. Faults of my sums tool, kept: on card.39's way the two lines
     for a second lead repeat 0.0580; the counts of fingers through
     leave out the last tick of each way (share 0.000).
+ 9. The first pushing of this paper (bb9f823f) put a time to
+    round 2c that I had not read from the clock. It is taken out
+    here; this pushing is the paper.
 
 B. GUARD
  B7787 (4) names "tick 57,091, card.8". By my print card.8's way
