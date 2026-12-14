@@ -1,0 +1,45 @@
+DISK: 1,857 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7790 4 (i) to (v), on paper, by file, no start, no line typed.
+FOUND: the lid's lines are 28 in, 7 out, not about 14. The three NOT CAST: one case by arithmetic, two none found. The order sent is NOT the list's.
+PAPER: agent/blender-table-trial-payhold0743, abd17d837fcc7eb4334e12b8762fcb5b306f1731, kit/notes/b7790/PAGE.md (the two diffs beside it).
+GUARD: your "about 14" and "about 10" are from my mail and FELL on my paper: 28 in, 7 out; 18 in, 4 out.
+
+Mail of 10:05:26 AM MT, Dec 14. BY FILE on 8f1ae744; diffs on copies, NOT TYPED, NOT TYPE-CHECKED; nothing run.
+
+(i) THE LID'S LINES (one import line more, letgo.ts l.49):
+- kinds.ts 3 in, 1 out: l.29 a field `also`; l.54 the lid, 218 x 145.5 x 38.3 mm
+- things.ts 17 in: l.159 alsoOf (7); l.1505 the fall on the lid's upper edge (3); l.2410 pushApart (7)
+- landing.ts 4 in, 2 out: l.340, l.346 footprintOf; l.959 arcOver's top
+- letgo.ts 4 in, 4 out: l.177, l.178 standingOf; l.2216, l.2218 sendTo
+- the fall alone 13 in; the home way alone 15 in; the two 18 in, 4 out
+It reads the lid as an upright slab, the box unturned.
+FORECAST, three cases, were it typed (weak):
+- let go over the lid: the way home goes level over 195.5 mm. Let go lower, inside the lid, it begins in the lid: NOT MENDED.
+- falls over the 46 mm strip: stopped on the lid's upper edge and put off it, forward into the open box (50 mm) or back, where 7.7 mm of top are left; a thing with a radius over 7.7 mm goes to the floor.
+- sent home from the side table: lifted over 195.5 mm inside a circle of 154 mm about the box, in front of it too.
+
+(iii) THE THREE NOT CAST:
+- a holder that is no stack of the pot: NO CASE in sum16 (free() bars such places, money.ts l.264). A CASE BY ARITHMETIC: l.204 passes over cards; a pot stack lain on 11 cards (3.3 mm) reads level 2 at l.237, and a piece crossing it at level 1 is not barred though they overlap 2.7 mm in height. Whether 11 cards lie there: NOT CAST.
+- a stack that stands yet: NO CASE FOUND. Only data.takeSince makes it (things.ts l.169); takeoff.ts gives that to a bought thing; BOUGHT has no stack.
+- the ranking card's lift: NO CASE FOUND. Only l.283 lays a piece on it; 0.8 or 1 mm moves no level.
+
+(ii) WHAT FALLS THERE: every kind a hand lets go but the five (queries.ts l.637, l.676; letgo.ts l.146); the throw, index.ts l.376 to l.378. 22 of 27 kinds read. Which a hand may take: NOT READ.
+
+(iv) LOWEST by line of the 352, 16 in, 5 out: out l.248, l.269 to l.272; in after l.241 (3), at l.248 (2), after l.249 (1), l.252 (2), at l.269 (7), after l.273 (1).
+
+(v) THE ORDER SENT: money.ts l.156, the highest first, then by id as a string; l.157, 3 counts apart. The list is the order of making (l.119 to l.126; things.ts l.1157). They are NOT the same inside one man's push. So my bad9bef0 "as typed" column (7, 0, 20, 26 pairs) rested on a false assumption; "list turned" (7, 5, 20, 26) is nearer; the true order NOT CAST. On 8f1ae744 the list is only the tie-break in one count (l.236).
+
+FORECASTS of 45.260 (974abc4b): FELL: "12 to 18 in" (28), "over 4 mm" (7.7), "stands yet: a case", "inside one push the two agree". Stood: "the card's lift: no case". NOT SETTLED: "8 to 14 kinds".
+SLIP, mine: letgo.ts l.1805 to l.2232 read before named (45.261).
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:04 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat abd17d83, 10:04:26 AM, paper branch, by hand; no loop; next by 10:24 AM.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 260cd4d3, kit/notes/NOTMET.table.md; nothing taken off; last Added 45.257.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: (vi), (vii), (viii) on paper.
+Nothing named, offered or laid. No bar MET.

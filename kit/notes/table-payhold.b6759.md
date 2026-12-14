@@ -8547,3 +8547,8 @@ PUT RIGHT: my "about 14 lines" and "about 10" of 9:46 AM FELL: written out they 
 PUT RIGHT: my sum's "as typed" column for bad9bef0 rested on the list's order being the order sent; money.ts l.156 sends the highest first: it is not.
 No sum17 was made: (iii) is by line and by arithmetic.
 Nothing named, offered or laid. No bar MET.
+
+## 45.263 (10:06:00 AM MT, Dec 14) THE MAIL OF 10:05:26 AM AS SENT (kit/notes/b7790/mail.1005.txt, under 4,000 characters). B7790 5 (vi), (vii), (viii) BEGUN: reads named, forecasts
+READS NAMED NOW, reading only: my own papers on this branch (kit/notes/table-payhold.b6759.md by grep "onmove.ts" and "161", the lines found; kit/notes/NOTMET.table.md whole, with line numbers); src/scenes/table/onmove.ts l.140 to l.175; every file of src/scenes/table by grep "aloneSteps|placeOnMove|handStepsOf|delayTicks: k|cutAt" (the lines found); handsteps.ts l.380 to l.460; cards.ts the lines the grep names with 12 about each; tests/ by grep -l, FILE NAMES ONLY and counts, of "cigar_box", "standingOf|standingFor", "footprintOf", "arcOver", "sendTo", "pushApart", "KINDS"; no test file's lines are printed and none is changed.
+FORECASTS: (vi) the two lines of onmove.ts would take off 1 to 3 lines of the NOT MET list (the hold's, the wrist's). (vii) 3 to 8 test files name the cigar box together with a reader the diff changes; which would go red cannot be said without a start: said by file name as "names it", not as "turns". (viii) 4 to 7 places by file and line bear on pieces drawn through pieces, in handsteps.ts, money.ts, cards.ts and onmove.ts.
+Nothing named, offered or laid. No bar MET.
