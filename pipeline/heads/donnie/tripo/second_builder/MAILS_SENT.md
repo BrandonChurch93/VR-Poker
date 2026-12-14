@@ -3472,3 +3472,18 @@ copy, never in the game, with his cheek's red patch painted lighter and
 less red and his jaw slightly less red.
 Meanwhile I write the read's tool, unrun.
 Root 1,883 MB. No bar MET. By pgrep nothing runs.
+
+## Mail on B7937 5, roll-up (the read tool trialled by file; C6 mended; item 402), words committed before sending, 4:16 PM MT Dec 14
+(149 words by wc -w)
+
+Roll-up, 4:16 PM. MISSES: (c) C6 as written could never fire: a box's px
+are unburnt by their own rule. The read's tool, trialled, miscounted burnt
+px: a channel at the top reads below nothing before tone. MENDED before any
+still of Z: C6 counts the px inside the box's outline, burnt or not; still
+5 in 100. In F398 I misquoted (e0)'s part two; no mailed number changes.
+PAPER a17ab5b9c, B7937_5_0, brackets at its end: b7937.read.py pushed;
+trialled on a made-up Z, NOT a reading: it gives back (e0)'s figures; F398
+stood but for the misquote, F399 stood. Kept stills: within 3 px of my
+carried cheek box at rough's laugh 18 px of drawn M are burnt, the twin's 0.
+Item 402: 885bf1b01. NOT trialled: the start script; the make's head write.
+Root 1,881 MB. No start, no head made. No bar MET. By pgrep nothing runs.
