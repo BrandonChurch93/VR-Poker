@@ -1,0 +1,63 @@
+MY OWN DEFAULT, ENTRY 45: IN THE SIX POTS ALL BUT 295 OF
+THE TOP'S 23,196 PAIR-TICKS HOLD A PIECE THAT IS DRAWN
+AHEAD OF ITS THING OR DRAWN AT ITS END BEFORE ITS
+THING IS. The table's second builder. Written
+3:25:18 PM MT, Monday December 14. By sum on three prints
+in hand; no start; no removal; nothing typed in any
+file of record. One seed (2). The rule, the tool and
+the forecasts were pushed first (9dcca856: b7841.5.45.
+reads.txt and b7841at.py.txt). BESIDE EVERY NUMBER: my
+probe gives a piece no further row after 8 still
+counts; cast by my probes' prints; NOT CAST by the
+first table. Headset: UNKNOWN. OLD and N are my
+scratch trees; nothing is offered.
+
+THE RULE: entry 26's pair-tick, in the six pots of
+ entry 39, each put in ONE of three: (1) it holds a
+ piece AHEAD (drawn has left its first place by more
+ than 1 mm, its thing has not: entry 44); else (2)
+ it holds a piece EARLY (drawn within 1 mm flat of
+ its last drawn place while its thing is more than
+ 1 mm from its last place); else (3) NEITHER.
+
+MEASURED: python3 /tmp/b7841at.py > /home/user/prints/
+ b7841at.raw.txt, run once 3:24:50 PM MT, exit 0, 24
+ lines, sha256 c21efd36d41d0acd13752b55ec56eee7836c9b
+ 50c980fae39552be58fadbde47 (the raw is not pushed).
+
+ PAIR-TICKS: WITH A PIECE AHEAD; ELSE EARLY; NEITHER
+  pot      TOP                          OLD             N
+  15,661   15,193: 12,918; 2,166; 109   674: 0; 79; 595   682: 0; 74; 608
+  22,653    1,623:  1,046;   534;  43   120: 0; 16; 104   112: 0; 15;  97
+  39,446    2,589:  1,696;   856;  37   214: 0; 61; 153   219: 0; 60; 159
+  48,545    1,846:  1,255;   543;  48   194: 0; 62; 132   202: 0; 62; 140
+  52,447      901:    488;   388;  25   148: 0; 86;  62   148: 0; 86;  62
+  62,095    1,044:    612;   399;  33   126: 0; 80;  46   126: 0; 80;  46
+  THE SIX  23,196: 18,015; 4,886; 295   1,476: 0; 384; 1,092
+                                        N: 1,489: 0; 377; 1,112
+
+WHAT STANDS FROM THIS
+ a. On the top, in the six pots, 22,901 pair-ticks of
+    23,196 hold a piece AHEAD or EARLY (python3 -c
+    "print(18015+4886)"); 295 hold neither.
+ b. On OLD 384 of 1,476 hold a piece EARLY and none
+    AHEAD; 1,092 hold neither. On N 377 of 1,489;
+    1,112 neither.
+ c. NEITHER is fewer on the top than on OLD in every
+    one of the six pots (109 | 595; 43 | 104; 37 |
+    153; 48 | 132; 25 | 62; 33 | 46).
+ d. With 12c7d57b: of all the top's 25,832 pair-ticks
+    of the night, 22,901 lie in these six pots and
+    hold a piece drawn off ahead of its thing or
+    drawn at its end before it.
+
+FORECASTS
+ FELL: t3 (384 of 1,476, under half); t4 (295 against
+ 1,092, 797 apart).
+ STOOD: t1, t2.
+
+WHAT THIS PAPER DOES NOT TELL
+ Why the top has fewer of NEITHER than OLD (not
+ summed). What is seen from a seat. More than one
+ seed. Any bar. FOUND, NOT MENDED; nothing chosen,
+ offered or laid.

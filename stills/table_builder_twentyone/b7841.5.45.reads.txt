@@ -31,3 +31,12 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841at.py
     EARLY.
  t4 NEITHER on the top is within 200 of NEITHER on
     OLD, for the six together.
+
+THE TOOL RUN 3:24:50 PM MT, exit 0, 24 lines; written
+ 3:25:18 PM MT.
+FALLEN, written before anything further:
+ t3 FELL: on OLD 384 of the 1,476 hold a piece EARLY,
+    fewer than half.
+ t4 FELL: NEITHER is 295 on the top and 1,092 on OLD
+    for the six together: 797 apart, not within 200.
+ t1, t2 STOOD (4,886 of the 5,181).
