@@ -2630,3 +2630,21 @@ my first mail's words were made 9:48 AM.
 pin. None run.
 (iv) Fourteen lines in the paper.
 No bar MET. Root free 2000 MB. By pgrep nothing runs. (v) to (vii) follow.
+
+## Mail on B7792 4 (v) to (vii), words committed before sending, 10:09 AM MT Dec 14
+
+(149 words by wc -w)
+
+B7792 4 (v) to (vii), 10:09 AM MT. MISSES FIRST: three reads before naming;
+my table named B4698 for c1 (it is B4673) and called three readings NOT
+FOUND after STATE alone. Paper 31af87760.
+(v) PALE, proposed, NOT JUDGED: his measure under the front copy's least
+(1.073 rest, 1.027 laugh). By sum, WEAK: at 1.5 film laugh, and film rest
+by 0.0005; at 2 all four. By hand film's two lie inside the band 1.23 to
+1.46, rough's 1.49 to 1.64: no one strength serves four.
+Beside it: the copy's cheek is LIGHTER than its jaw (1.05, 1.08); mine
+darker (0.82 to 0.93) at every strength: a dull patch his measure does not
+see.
+(vi) All three found, in commits' words.
+(vii) Normals, ears, rim, d1 hold things the two lack, on older heads.
+No bar MET. Root free 1999 MB. By pgrep nothing runs. I stop until ruled.
