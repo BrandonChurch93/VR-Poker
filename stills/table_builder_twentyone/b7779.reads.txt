@@ -64,3 +64,17 @@ ROUND 3, named at 9:27:47 AM MT, before any of it is made: a check of my
      07307998 1679c4e3 and for 1679c4e3 cea4e0a2; git merge-base
      --is-ancestor 07307998 1679c4e3.
  Nothing else is read in this round.
+
+ROUND 3 as made, written at 9:28:04 AM MT
+ 3a made: one line found, b7441.paper.txt l.60 ("first tick off
+  the drawn place 15,666 on 34"). 3b made: cards.ts l.190 to 230,
+  things.ts l.640 to 660. 3c made: 07307998 to cea4e0a2 is
+  handsteps.ts 14 in 2 out, money.ts 2 in 2 out, onmove.ts 41 in 2
+  out; 07307998 to 1679c4e3 is the first two alone; 1679c4e3 to
+  cea4e0a2 is onmove.ts alone; 07307998 is an ancestor of 1679c4e3
+  (exit 0).
+ The four lines of the paper 5608c462 stand as written, with one
+ thing to add to its C 2: things.ts l.652 leaves out a thing on a
+ path UNLESS it "stands yet" (one Sal has touched and not lifted);
+ the paper's "a thing still on a path holds nothing up" is short
+ by that. The paper is not changed.
