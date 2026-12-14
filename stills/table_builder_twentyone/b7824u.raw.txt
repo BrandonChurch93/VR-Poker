@@ -1,0 +1,26 @@
+stack.Sal.13 of 52447: end tick 52489 on N; last tick printed 52514; last height 851.00; in OLD rows 67
+   ticks 52487 to 52487: N 849.59, path; laid ahead in OLD 851.00; OLD drawn 849.59
+   ticks 52488 to 52488: N 850.65, path; laid ahead in OLD 851.00; OLD drawn 850.65
+   ticks 52489 to 52500: N 851.00, path; laid ahead in OLD 851.00; OLD drawn 851.00
+   ticks 52501 to 52501: N 857.00, path; laid ahead in OLD 857.00; OLD drawn 857.00
+   ticks 52502 to 52503: N 857.00, rest; laid ahead in OLD -; OLD drawn 857.00
+   ticks 52504 to 52504: N 854.99, rest; laid ahead in OLD -; OLD drawn 854.99
+   ticks 52505 to 52505: N 850.37, rest; laid ahead in OLD -; OLD drawn 850.37
+   ticks 52506 to 52514: N 851.00, rest; laid ahead in OLD -; OLD drawn 851.00
+stack.Donnie.18 of 62095: end tick 62135 on N; last tick printed 62165; last height 827.00; in OLD rows 70
+   ticks 62133 to 62133: N 825.83, path; laid ahead in OLD 821.00; OLD drawn 825.83
+   ticks 62134 to 62134: N 826.71, path; laid ahead in OLD 821.00; OLD drawn 826.71
+   ticks 62135 to 62137: N 827.00, path; laid ahead in OLD 821.00; OLD drawn 827.00
+   ticks 62138 to 62149: N 821.00, path; laid ahead in OLD 821.00; OLD drawn 821.00
+   ticks 62150 to 62156: N 821.00, rest; laid ahead in OLD -; OLD drawn 821.00
+   ticks 62157 to 62165: N 827.00, rest; laid ahead in OLD -; OLD drawn 827.00
+the pot at 62095, ticks 62155 to 62158: pieces with a change of column 7, of height by over 0.5 mm, or of the height laid ahead in OLD:
+   stack.Donnie.18 (end tick 62135): 62155 821.00 rest -; 62156 821.00 rest -; 62157 827.00 rest -; 62158 827.00 rest -
+   stack.Vince.4 (end tick 62144): 62155 827.00 path 827.00; 62156 827.00 path 827.00; 62157 833.00 path 833.00; 62158 833.00 path 833.00
+   stack.Vince.6 (end tick 62142): 62155 821.00 path 821.00; 62156 821.00 rest -; 62157 821.00 rest -; 62158 821.00 rest -
+   pieces so: 3 of 12
+the pot at 52447, ticks 52501 to 52505: pieces with a change of column 7, of height by over 0.5 mm, or of the height laid ahead in OLD:
+   stack.Sal.13 (end tick 52489): 52501 857.00 path 857.00; 52502 857.00 rest -; 52503 857.00 rest -; 52504 854.99 rest -; 52505 850.37 rest -
+   stack.Sal.9 (end tick 52484): 52501 845.00 rest -; 52502 845.00 rest -; 52503 842.99 rest -; 52504 839.00 rest -; 52505 839.00 rest -
+   stack.You.14 (end tick 52490): 52501 833.00 path 833.00; 52502 833.00 path 833.00; 52503 833.00 path 833.00; 52504 833.00 path 833.00; 52505 833.00 rest -
+   pieces so: 3 of 11
