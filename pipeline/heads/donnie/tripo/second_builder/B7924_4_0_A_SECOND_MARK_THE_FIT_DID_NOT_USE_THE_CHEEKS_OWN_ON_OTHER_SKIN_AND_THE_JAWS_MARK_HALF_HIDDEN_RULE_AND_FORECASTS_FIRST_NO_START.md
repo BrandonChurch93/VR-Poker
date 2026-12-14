@@ -64,4 +64,47 @@ F380. (B): parts one and two move by under 0.012 on every
       half, both laughs.
 F381. At rest (film to rough) all four halves pass.
 
+[Added 3:42 PM MT, the read home (json b7924_second.reads.json).
+
+A MISS IN THE TOOL, first: check (B) was NOT made. In this
+build (OpenCV 5.1.0) ECC with a mask does not move from its
+start: all four "half hidden" fits came back as the starting
+shift by the marks' middles (1, 0, 31.4092; 0, 1, -8.3640 on
+film's laugh, the same four times; found by printing them,
+/dev/shm/s1/b7924_dbg2.py, scratch). Every "(B) ... half
+hidden" line in the json is the START, not a fit, and is NOT A
+READING. F379, F380, F381: NOT READ. On a made-up blob the same
+call fails outright with half hidden: half a soft rim does not
+pin six numbers. A check of that kind would need a fit of my
+own; not written.
+
+(A) THE CHEEK'S OWN MARK, which the fit did not use (1,640 px
+at film's rest; 1,512 on film's laugh, 1,208 on rough's, 1,323
+at rough's rest), about 40 px up from the jaw's:
+                      laid by the JAW's map    merely shifted
+  film's laugh        covers 0.25, 21.2 px off   covers 0.68
+  rough's laugh       covers 0.26, 19.5 px off   covers 0.62
+  rough's REST        covers 0.65,  4.6 px off   covers 0.75
+F378: the first two parts STOOD (under 0.5; over 6 px); the
+third FELL (shifted it covers 0.62 to 0.68, not 0.75: the
+cheek's mark changes shape in the laugh, or its burn rim does).
+
+WHAT IT SAYS
+- On the laughs (A) fails as forecast, and by itself that says
+  nothing: the cheek is other skin.
+- AT REST it says something I had not written: film to rough,
+  the same seat, nothing moved (the jaw's mark's middle moved
+  0.07 and 0.24 px), yet the jaw's map lays the cheek's mark
+  4.6 px off. The map there stretches 1.10 along y, because
+  rough's jaw mark READS taller (a softer edge), not because
+  skin moved. So the map is a map of the SEEN MARK, not of
+  skin, shown where the truth is known. Inside the jaw's box
+  that costs under 1 px at its edges and 0.0036 on the parts
+  (the trial at rest); 40 px away it costs 4.6 px.
+- On the laugh the same fault cannot be sized: there is no
+  second mark on the jaw's skin. THE PAINT HOLDS NONE. Beside
+  the jaw's mark it holds only the cheek's own.
+So, to B7924 4: none that can check it. SAME SKIN IS NOT
+SHOWN, and by file it cannot be.]
+
 No bar MET. Nothing named, offered or laid.

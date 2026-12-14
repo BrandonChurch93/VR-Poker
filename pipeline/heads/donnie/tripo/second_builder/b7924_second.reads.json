@@ -1,0 +1,259 @@
+{
+ "what": "B7924 4: a second mark the fit did not use: (A) the cheek's own mark under the jaw's map; (B) the jaw's mark with one half hidden from the fit, the map checked on the hidden half | was B7920 3: the jaw's box laid by a six-number map of its painted mark with no flow in it anywhere (e0): the six numbers, the px fitted, the count in 100, the laid box's area over rest beside the mark's px over rest, the trial at rest, the figures with the cheek's two ends",
+ "mark filmRest": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   466,
+   462,
+   473,
+   660,
+   4
+  ],
+  "the mark's middle x, y": [
+   963.0303,
+   586.2727
+  ]
+ },
+ "mark filmLaugh": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   484,
+   471,
+   479,
+   705,
+   30
+  ],
+  "the mark's middle x, y": [
+   994.4395,
+   577.9087
+  ]
+ },
+ "mark roughLaugh": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   503,
+   501,
+   507,
+   814,
+   37
+  ],
+  "the mark's middle x, y": [
+   994.511,
+   578.1457
+  ]
+ },
+ "mark roughRest": {
+  "THE MARK, whole frame: px picked in all; px in the largest piece; px filled; px of the depth picture fitted (over 0); px of the largest piece the carried layout does NOT call skin": [
+   503,
+   500,
+   505,
+   746,
+   10
+  ],
+  "the mark's middle x, y": [
+   962.96,
+   586.03
+  ]
+ },
+ "filmRest to filmLaugh": {
+  "(A) THE CHEEK'S MARK (not used by the fit): px at FROM, at TO; laid by the JAW's map against the seen one, px in both over px in either; its middle off the seen one's, px; the same mark merely SHIFTED onto the seen one's middle, px in both over px in either; that shift dx, dy": [
+   1640,
+   1512,
+   0.2514,
+   21.2,
+   0.6838,
+   [
+    25.2154,
+    -13.4114
+   ]
+  ],
+  "the jaw's mark, for scale: its middle moved dx, dy from FROM to TO": [
+   31.4092,
+   -8.364
+  ],
+  "(B) the full fit: the laid jaw mark against the seen one, px in both over px in either; drawn M part one, part two (cheek as carried)": [
+   0.8298,
+   [
+    1.0686,
+    1.0774
+   ]
+  ],
+  "(B) the LEFT half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   231,
+   0.475,
+   0.8409,
+   0.7,
+   0.4662,
+   [
+    -0.025,
+    0.0032
+   ]
+  ],
+  "(B) the RIGHT half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   240,
+   0.4968,
+   0.8182,
+   0.7,
+   0.4662,
+   [
+    -0.025,
+    0.0032
+   ]
+  ],
+  "(B) the UPPER half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   219,
+   0.404,
+   0.8285,
+   0.7,
+   0.4662,
+   [
+    -0.025,
+    0.0032
+   ]
+  ],
+  "(B) the LOWER half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   252,
+   0.5613,
+   0.8309,
+   0.7,
+   0.4662,
+   [
+    -0.025,
+    0.0032
+   ]
+  ]
+ },
+ "filmRest to roughLaugh": {
+  "(A) THE CHEEK'S MARK (not used by the fit): px at FROM, at TO; laid by the JAW's map against the seen one, px in both over px in either; its middle off the seen one's, px; the same mark merely SHIFTED onto the seen one's middle, px in both over px in either; that shift dx, dy": [
+   1640,
+   1208,
+   0.2624,
+   19.51,
+   0.6228,
+   [
+    27.5443,
+    -14.7831
+   ]
+  ],
+  "the jaw's mark, for scale: its middle moved dx, dy from FROM to TO": [
+   31.4807,
+   -8.127
+  ],
+  "(B) the full fit: the laid jaw mark against the seen one, px in both over px in either; drawn M part one, part two (cheek as carried)": [
+   0.8494,
+   [
+    1.0687,
+    1.0716
+   ]
+  ],
+  "(B) the LEFT half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   245,
+   0.4862,
+   0.8445,
+   0.41,
+   0.5052,
+   [
+    -0.0226,
+    0.005
+   ]
+  ],
+  "(B) the RIGHT half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   256,
+   0.5487,
+   0.8545,
+   0.41,
+   0.5052,
+   [
+    -0.0226,
+    0.005
+   ]
+  ],
+  "(B) the UPPER half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   252,
+   0.4583,
+   0.8448,
+   0.41,
+   0.5052,
+   [
+    -0.0226,
+    0.005
+   ]
+  ],
+  "(B) the LOWER half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   249,
+   0.5819,
+   0.854,
+   0.41,
+   0.5052,
+   [
+    -0.0226,
+    0.005
+   ]
+  ]
+ },
+ "filmRest to roughRest": {
+  "(A) THE CHEEK'S MARK (not used by the fit): px at FROM, at TO; laid by the JAW's map against the seen one, px in both over px in either; its middle off the seen one's, px; the same mark merely SHIFTED onto the seen one's middle, px in both over px in either; that shift dx, dy": [
+   1640,
+   1323,
+   0.6494,
+   4.63,
+   0.7512,
+   [
+    1.664,
+    -0.412
+   ]
+  ],
+  "the jaw's mark, for scale: its middle moved dx, dy from FROM to TO": [
+   -0.0703,
+   -0.2427
+  ],
+  "(B) the full fit: the laid jaw mark against the seen one, px in both over px in either; drawn M part one, part two (cheek as carried)": [
+   0.905,
+   [
+    1.1105,
+    1.0032
+   ]
+  ],
+  "(B) the LEFT half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   244,
+   0.9228,
+   0.9167,
+   0.52,
+   0.9173,
+   [
+    0.0031,
+    -0.0011
+   ]
+  ],
+  "(B) the RIGHT half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   256,
+   0.8953,
+   0.8938,
+   0.52,
+   0.9173,
+   [
+    0.0031,
+    -0.0011
+   ]
+  ],
+  "(B) the UPPER half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   267,
+   0.8843,
+   0.9149,
+   0.52,
+   0.9173,
+   [
+    0.0031,
+    -0.0011
+   ]
+  ],
+  "(B) the LOWER half hidden: px of the seen mark hidden; ON THE HIDDEN HALF the laid mark against the seen one, px in both over px in either: this fit, the full fit; the laid BOX's middle off the full fit's, px; box against the full fit's box, px in both over px in either; part one, part two less the full fit's": [
+   233,
+   0.9364,
+   0.8941,
+   0.52,
+   0.9173,
+   [
+    0.0031,
+    -0.0011
+   ]
+  ]
+ }
+}
