@@ -1,0 +1,4 @@
+Sal: joined paper 18632 mm2 in 1 pieces; (4) 110 in 100 of the union; (5) middles apart 3.3 mm (-3.0 across, -1.5 down); touches the window's edge: False
+left: joined paper 16802 mm2 in 2 pieces; (4) 110 in 100 of the union; (5) middles apart 3.8 mm (-3.7 across, -0.7 down); touches the window's edge: False
+right: joined paper 16616 mm2 in 1 pieces; (4) 109 in 100 of the union; (5) middles apart 0.8 mm (+0.4 across, -0.7 down); touches the window's edge: False
+player: joined paper 15431 mm2 in 5 pieces; (4) 96 in 100 of the union; (5) middles apart 6.6 mm (-6.6 across, -0.1 down); touches the window's edge: False
