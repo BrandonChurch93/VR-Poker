@@ -1,0 +1,22 @@
+B7841 (5), MY OWN LIST, ENTRY 7: THE 416 PAIRS ON THE
+JOINED TOP'S PRINT "first drawn at its end under 6 mm
+from one at its end" (3b9e85e3: 416 | 3 | 3 | 0 on TOP,
+OLD, N, S_N). The table's second builder. Written
+1:48:37 PM MT, Monday December 14. Reads of my own papers
+and tools named here before they are made; no start, no
+source read. Names with KEY left out; a search prints
+name and line number alone.
+
+ROUND 1, NAMED BEFORE IT IS MADE
+ r1 grep -n -w -E '416|97' over the names in /home/user/
+    prints that hold "paper" and begin b74, b75, b76 or
+    b77, cut to name and line number, head -40
+ r2 grep -n -E 'under 6 mm from|first drawn at its end'
+    /tmp/b7841k.py, cut -c1-200, head -12
+ FORECAST
+ s1 no paper of mine before today's 3b9e85e3 holds the
+    number 416 as a count of pairs.
+ s2 the tool counts a pair when piece a, on the tick it
+    is first drawn at its end place flat, is under 63 mm
+    flat and under 6 mm in height from a piece b already
+    at its end; it keeps no names.
