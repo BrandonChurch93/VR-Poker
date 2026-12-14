@@ -1,0 +1,38 @@
+MY OWN DEFAULT, ITEM 4 (B7905 3 b: a sum on prints
+in hand, begun at once, said in my next mail): HOW
+MANY PIECES' ROWS END WITH THE DRAWN PLACE AWAY FROM
+THE THING, on each print in hand of the two seeds
+(what b7944.d3c.paper.txt does not tell, lines 1,
+3 and 4 of its last part). The table's second
+builder. Written 4:35:55 PM MT, Monday December 14.
+No start; no removal; nothing typed in any file of
+record. Cast by my probes and not by the first
+table.
+THE SUM, NAMED WHOLE BEFORE IT IS MADE
+ cd /home/user/prints; for f in
+ b7705.potcast.07307998.s1987.ticks.txt
+ b7611.potcast.cea4e0a2.s1987.ticks.txt
+ b7622.potcast.5a950737.s1987.ticks.txt
+ b7611.potcast.2496666c.s1987.ticks.txt
+ b7715.potcast.07307998.s2.ticks.txt
+ b7640.potcast.cea4e0a2.s2.ticks.txt
+ b7599.p3.potcast.5a950737.s2.ticks.txt
+ b7494.p4.potcast.1679c4e3.s2.ticks.txt; do awk
+ -F'\t' '/^PUSH/{p++; next} $1~/^[0-9]+$/{k=p" "$2;
+ seen[k]=1; und[k]=($5!~/[0-9]/); ap[k]=($4!=$5);
+ la[k]=$1" "$7" "$11} END{for(k in seen){n++; if(
+ und[k])u++; else if(ap[k]){m++; split(k,z," ");
+ if(!(z[1] in pots)){pots[z[1]]=1; q++}; if(m<=3)
+ ex=ex" ["k" "la[k]"]"}}; print FILENAME": pieces "
+ n" last row apart "m+0" undrawn "u+0" pots "q+0 ex}
+ ' $f | cut -c1-230; done
+ (a piece is counted once a pot; its LAST row: the
+ drawn place given and not the thing's; up to 3
+ named with their last tick, state and where)
+ FORECAST
+ t1 the top's two prints have 0 such pieces.
+ t2 OLD's and N's seed 1987 prints have 2 to 6
+    each.
+ t3 C's seed 1987 print has as many as OLD's.
+ t4 OLD's, N's and A's seed 2 prints have 1 or
+    more each.
