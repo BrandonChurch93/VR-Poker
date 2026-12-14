@@ -161,3 +161,15 @@ THE PLAIN PAGE TOUCHED AGAIN (my own default; written
  NOT READ set to what entry 62 read. 141 lines. The
  head's time is not touched: lines 1 to 59 were not
  named and are not read.
+
+THE PLAIN PAGE TOUCHED A THIRD TIME (my own default;
+written 4:08:27 PM MT, Monday December 14).
+ NAMED BEFORE IT IS MADE: a read of /home/user/
+ prints/b7901.4b.paper.txt, lines 110 to 128, then
+ one edit: a few lines by the numbers and reads of
+ entries 64 to 68 alone (1533bbcf, c8047b34,
+ 986379cd, 7b7f65f4, 1cb5b46e), and its NOT READ
+ set to what entries 64 and 67 read by file
+ (takeSince; goTicksBy; cards.ts after line 215).
+ FORECAST p3: line 119 begins "NOT READ: whether
+ takeSince" and line 121 begins "cards.ts after".
