@@ -1,0 +1,133 @@
+{
+ "what": "B7937 5 (a): the head as it stands with the texels of named boxes MARKED FLAT in one channel each (linear times FAC, hard edge), on scratch copies; NOT placed; no start, no test run; with DRY=1 NO head is written",
+ "tiers": {
+  "rough": {
+   "the file": [
+    "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+    "6d6ee6fb",
+    3489212
+   ],
+   "the paint": [
+    "donnie_clay_face-colour.rough",
+    "PNG",
+    445752,
+    "383c5e5e",
+    [
+     1024,
+     1024
+    ]
+   ],
+   "FAC": 0.5,
+   "boxes": {
+    "cheek": {
+     "channel": "g",
+     "texels": 4223,
+     "bounds: cols, rows": [
+      [
+       567,
+       673
+      ],
+      [
+       253,
+       295
+      ]
+     ],
+     "the old paint there, 8 bit, median by channel": [
+      219,
+      122,
+      121
+     ],
+     "texels whose marked channel is under 8 of 255 in the old paint": 0,
+     "AS DECODED BACK, new over old by channel (linear means)": [
+      1.0,
+      0.4994,
+      1.0
+     ]
+    },
+    "jaw": {
+     "channel": "b",
+     "texels": 3270,
+     "bounds: cols, rows": [
+      [
+       517,
+       626
+      ],
+      [
+       125,
+       164
+      ]
+     ],
+     "the old paint there, 8 bit, median by channel": [
+      219,
+      149,
+      141
+     ],
+     "texels whose marked channel is under 8 of 255 in the old paint": 0,
+     "AS DECODED BACK, new over old by channel (linear means)": [
+      1.0,
+      1.0,
+      0.5004
+     ]
+    },
+    "under": {
+     "channel": "r",
+     "texels": 3526,
+     "bounds: cols, rows": [
+      [
+       519,
+       672
+      ],
+      [
+       74,
+       121
+      ]
+     ],
+     "the old paint there, 8 bit, median by channel": [
+      217,
+      152,
+      143
+     ],
+     "texels whose marked channel is under 8 of 255 in the old paint": 0,
+     "AS DECODED BACK, new over old by channel (linear means)": [
+      0.4999,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "texels outside the boxes moved by the writing again: count, greatest 8 bit step, mean step": [
+    0,
+    0,
+    0.0
+   ],
+   "teeth points on a marked texel (of)": [
+    0,
+    308
+   ],
+   "the paint written again: bytes, sha": [
+    467802,
+    "f123904f"
+   ],
+   "the scratch head": {
+    "file": "/dev/shm/s1/b7937/donnie-head.rough.scratch.glb",
+    "bytes": 3957020,
+    "sha": "023332a1",
+    "accessors the same as the file's": [
+     105,
+     105
+    ],
+    "accessors that differ": [],
+    "other pictures' bytes the same": [
+     true,
+     true
+    ],
+    "the paint read back decodes": [
+     1024,
+     1024,
+     3
+    ]
+   }
+  }
+ },
+ "seconds": 0.7
+}
