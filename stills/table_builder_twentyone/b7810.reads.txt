@@ -31,3 +31,20 @@ by B7810 2 and the reads by git show
     lines whole (cut at 220, the first 60 lines of each).
  Under src only M and S are opened; nothing under config or
  tests.
+
+ROUND 1 as made, 10:55:38 and 10:55:56 AM MT (a to f made)
+ a. the fetch: exit 0; X is a commit; changes 0. Beside it the
+    short hash of my home tree was printed (7a5b884d), which
+    the line did not name.
+ b. the base of X with 1679c4e3 and with J is J itself. X's
+    parent is 1cf87805; its subject begins "SCRATCH, not
+    offered: the pot's place-seeking asks 400 places".
+ c. J to X: M 44 in, 8 out; S not changed. X to 1679c4e3: M 10
+    in, 46 out; S 14 in, 2 out.
+ d. M at X: 352 lines. The lines of 309 to 315 were printed cut
+    at 100, a cut the line did not name.
+ e. made on three copies under /tmp (taken out again), not in
+    a pipe as named; only the heads of the blocks were printed.
+ f. the word is in no file under src/scenes/table at X or at
+    J; at 1679c4e3 it is at S 87, 462, 467 and M 16, 312.
+ No checkout and no merge was made.

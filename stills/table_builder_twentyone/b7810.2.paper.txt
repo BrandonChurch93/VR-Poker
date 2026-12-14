@@ -1,0 +1,78 @@
+B7810 item 2: item 4 of B7807 finished, on paper
+The table's second builder, written 10:56:23 AM MT, Monday
+December 14. One fetch as granted; no start, no checkout, no
+merge. Nothing typed in the game's files. NOT CAST by the first
+table. M = src/scenes/table/money.ts. S =
+src/scenes/table/handsteps.ts. J = the joined top 07307998.
+X = 8f1ae744. Mine = 1679c4e3 (cea4e0a2 holds the same M).
+
+MY MISSES (3)
+ 1. Beside the fetch I printed the short hash of my home tree;
+    the line had not named it.
+ 2. I printed lines 309 to 315 of M cut at 100; the line had
+    named no cut.
+ 3. The comparison of three copies was named as piped; I made
+    it on three copies under /tmp, taken out again.
+
+GUARD: nothing in B7810 differs from my papers.
+
+MEASURED (each command whole; reads named first at a86444f8)
+ git fetch origin agent/blender-table-trial-ask1205: exit 0.
+ git merge-base 8f1ae744 1679c4e3 and git merge-base 8f1ae744
+ 07307998: both give J. The two sides part at J.
+ git diff --numstat 07307998 8f1ae744 -- M S: M 44 in, 8 out;
+ S not changed. X's S is J's S.
+ git diff --numstat 07307998 1679c4e3 -- M S (this morning): M
+ 2/2; S 14/2.
+ diff3 <mine's M> <J's M> <X's M>, heads of blocks alone:
+  ====   lines 14 to 16 in all three: BOTH sides change here
+  ====3  J 163, 193, 225, 232a, 244, 246, 254: X alone
+  ====1  J 312 (X's 348): mine alone
+
+WHICH LINES MEET: ONE block, lines 14 to 16, three lines
+ against three.
+  X changes line 14 (takes footprintHolds from "./things") and
+  line 15 (takes pathEnd from "./cards"); its line 16 is J's.
+  Mine changes line 16 (takes POT_APART_TICKS from
+  "./handsteps"); its lines 14 and 15 are J's.
+ No one line is changed by both. The three lines lie side by
+ side, so they fall in one block.
+ Nothing else meets: X's seven other blocks touch lines mine
+ leaves as J's; my line 312 (348 in X) is J's in X.
+
+HELD AGAINST THE JOINER'S READING (STATED by him: one block
+ each at line 14, 3 lines against 3, the import lines only):
+ MEASURED the same here: one block, beginning at line 14,
+ three lines each side, import lines only.
+
+WHAT ONE FILE HOLDING BOTH SIDES WOULD READ (by the two
+ diffs; no such file was made)
+ X's M of 352 lines with two lines changed:
+  line 16:  import { POT_APART_TICKS, stampTop, type MoveBy }
+            from "./handsteps";      (one line in the file)
+  line 348: ... { delayTicks: k * POT_APART_TICKS, ...
+ so lines 14 to 16 read
+  import { footprintHolds, isLow, layAt, makeThing } from
+   "./things";
+  import { holdPointOf, pathEnd, startPath } from "./cards";
+  import { POT_APART_TICKS, stampTop, type MoveBy } from
+   "./handsteps";
+ Against J that file is 46 in, 10 out by the two counts added
+ (44/8 and 2/2); not counted on a file, since none was made.
+
+DOES X's handsteps.ts GIVE POT_APART_TICKS: NO.
+ git show 8f1ae744:S | grep -c 'POT_APART_TICKS' gives 0, and
+ git grep -n 'POT_APART_TICKS' 8f1ae744 -- src/scenes/table
+ prints nothing. In mine it is given at S line 87 ("export
+ const POT_APART_TICKS = 3;") and used at S 462 and 467 and at
+ M 16 and 312. One tree holding both sides of M needs my S
+ (14 in, 2 out over J) with it; X leaves S as J's, so S meets
+ nothing.
+ Whether such a tree compiles: UNKNOWN; it takes a start.
+
+Nothing is called MET or NOT MET. Nothing is chosen, named,
+offered or laid. No file of record changed.
+
+STATE at 10:56:23 AM MT: available column 7186 MB; / 7708 MB;
+ home 7a5b884d; changes 0; zz 0; nothing running;
+ references/approved 0 lines, 15 OK (checked by the push).
