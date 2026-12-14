@@ -1,0 +1,10 @@
+rows 42074 ; keys {'seed': 42074, 'id': 42074, 'seat': 42074, 'kind': 42074, 'action': 42074, 'variant': 42074, 'since': 42074, 'first': 42074, 'known': 42074, 'cut': 42074, 'nth': 42074, 'of': 42074}
+seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24] ; kinds {'ante': 1200, 'deal': 11778, 'bet': 924, 'call': 2110, 'discard': 2702, 'pot': 7199, 'gather': 11778, 'fold': 2015, 'raise': 1249, 'top_up': 1113, 'take_back': 6}
+take_back rows 6 ; alone 0 ; by seat {'Donnie': 3, 'Vince': 1, 'Sal': 2}
+by action {'take stacks back': 6}
+stamps (seed, thing, first) 6 ; moves (seed, seat, first) 6
+stamps by seat and action {'Donnie: take stacks back': 3, 'Vince: take stacks back': 1, 'Sal: take stacks back': 2}
+known less first {1: 2, 2: 3, 3: 1}
+action began {'first-1 or later': 6}
+those begun before first-1, by seat and action {}
+cut written 6 of 6 ; cut less first: least 53 median 54 most 55
