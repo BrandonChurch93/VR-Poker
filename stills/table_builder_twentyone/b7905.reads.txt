@@ -40,3 +40,12 @@ THE PLAIN PAGE (058639a8) is touched next: one part
  put in, "WHERE THE LONGEST STRETCH FALLS", and its
  words part shortened by lines so that it stays a
  page; no number of it changed.
+
+A CHECK NAMED BEFORE IT IS MADE, written 2:52:30 PM MT:
+ my paper bcdc5f9e (b7905.3.paper.txt) quotes my
+ print's PUSH line of the pot at 15,661 from my notes,
+ with no command beside it. The check: grep -n 'pot at
+ 15661' on the top's tenth print, cut -f1 (the line's
+ first field alone), at most 3 lines.
+ FORECAST: h3 the first field is "PUSH seed 2 Sal's
+ pot at 15661 [alone]", as quoted.
