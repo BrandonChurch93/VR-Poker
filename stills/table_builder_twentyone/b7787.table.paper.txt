@@ -1,0 +1,218 @@
+B7787 (5), after the mail: ONE TABLE of every scratch piece of
+the table's second builder that is not on the joined top 07307998
+Written at 10:03:13 AM MT, Monday December 14 (clock read by
+TZ=America/Boise date '+%-I:%M:%S %p' just before). On paper; no
+start; no file under src, config or tests opened or typed.
+NOT CAST by the first table. Headset: UNKNOWN against every ms
+and seconds number. Nothing is called MET. Nothing is chosen,
+named, offered or laid. Faults are FOUND, NOT MENDED.
+
+A. MY MISSES, first
+ 1. Round 9 c, as I had named it, printed for the branches that
+    do not hold the joined top the whole difference of two trees:
+    names and counts of some hundreds of files that are not mine.
+    No file was opened. I use none of it; round 10 is narrower.
+ 2. Round 10 c was named and not made; round 11 b stands for it.
+ 3. In round 13 the file times of nine papers were printed
+    without being named first.
+ 4. For 28 of the 32 pieces the last readings are NOT read again
+    today: the table gives the newest paper of mine that holds
+    the hash and its file time, no more. UNKNOWN here.
+ 5. A piece I had not counted before the listing: 5a950737.
+
+B. GUARD
+ B7787 (5) names 1679c4e3 and cea4e0a2; both are in the table.
+ Nothing in the ruling differs from my listing.
+
+C. HOW IT WAS COUNTED (all MEASURED today in the home repository;
+ J = 07307998cb2eca1b0b812caa47e09c7a6c1c002a)
+ git ls-remote origin | grep -i twentyone | grep -v -i KEY: 35
+  names; less stills and sheets: 33 pieces.
+ git merge-base --is-ancestor <h> J: exit 0 for ONE (6114557f,
+  twentyone/local-donnie-fan: on the joined top, left out);
+  exit 1 for 32. These 32 are the table.
+ git merge-base --is-ancestor J <h>: exit 0 for FOUR (group 1).
+ "own" = git diff --numstat <merge-base of J and h> <h>, lines
+  in/out, paths under src, config and tests.
+ "vs J" = git diff --numstat J <h> -- <path>, the same file on
+  the two trees. "new" = git cat-file -e J:<path> fails.
+ Dates are the commit's, Mountain Time (git log -1, TZ set).
+ Prints: b7787.table.raw.txt (110 lines), b7787.table2.raw.txt
+ (96 lines). The reads: b7787.reads.txt rounds 9 to 13.
+ A TEST OF RECORD here = a file under tests that is on J.
+
+D. GROUP 1: the four that HOLD the joined top (own = vs J)
+ 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a, Dec 12 7:06 PM
+  twentyone/scratch-potapart-b7346-on-0730; 1 commit over J.
+  src: scenes/table/handsteps.ts 14/2; money.ts 2/2. config: 0.
+  Tests of record touched: 0. New test files: 0.
+  Last readings (my paper b7346.result.txt, Dec 12 7:08 PM, read
+  again today l.26-56): one start 7:06:50 to 7:07:26 PM, a probe
+  of 2 rows, EXIT 0, 36 s; seeds 2 | 1987: 12 | 13 pots of 2
+  pieces or more, 200 | 247 pieces. Paper b7650 (Dec 13 5:27 AM,
+  l.20-50): seed 2, its own drawn height at the end = its last
+  drawn height on 108 of 200 pieces.
+  Between it and an offer: no test of record was run on it
+  (UNKNOWN); tsc on it: UNKNOWN here; its lines are the first
+  table's trial by name (the blobs 34cd2458 has), laid on J by
+  me; src/scenes/table has one owner (B7575 (3)); not cast.
+ cea4e0a2e40120d78feac39d937323b3aaa19a4a, Dec 12 10:36 PM
+  twentyone/scratch-lastheight-b7441; 3 commits over J
+  (1679c4e3 is the first of them).
+  src: handsteps.ts 14/2; money.ts 2/2; onmove.ts 41/2.
+  Tests of record touched: 0. New test files: 0.
+  Last readings (b7474.paper.txt, Dec 12 11:26 PM, l.30-75): one
+  start 11:11:09 to 11:24:19 PM, 789 s: tsc EXIT 0 (7 s); 9
+  files of record, 73 rows, 0 red, 572 s (table.fansteps,
+  scene.sal.body-wholestep, men.moneyhand, table.twonights,
+  table.touchlate, men.followhand, table.touchtick,
+  table.turnshort, scene.sal.b720-hand-rule); my probe, seed 2,
+  EXIT 0, 204 s, 12 pots, 200 pieces. By b7757.paper.txt (Dec 13
+  11:38 AM, l.60-90, l.110-120): 7 steps of +6.000 mm and 16 of
+  another size on 4 of the 11 pots pulled in by a hand; 75 pairs
+  where the higher is at its end before the lower; 58 pairs from
+  under and 205 from over, 5.79 mm the most.
+  Between it and an offer: those faults, FOUND, NOT MENDED; the
+  other files of record not run (UNKNOWN); one seed; B7640 (3)
+  "N, C and OLD stay scratch"; one owner of the files; not cast.
+ 2496666c380ff8c0d04d80aee21d116714f63caf, Dec 13 12:54 AM
+  twentyone/scratch-orderc-b7546-on-cea4; 4 commits over J.
+  src: handsteps.ts 25/4; money.ts 2/2; onmove.ts 73/3.
+  Tests of record touched: 0. New test files: 0.
+  Last readings (b7546.paper.txt, Dec 13 1:04 AM, l.1-12, 40-70,
+  140-147): one start 12:56:35 to 1:00:21 AM, 224 s: tsc EXIT 0;
+  probe, seed 2, EXIT 0; pairs with the higher first 0 on each
+  of 12 pots (75 before it); ONE drawn step of 97.68 mm where
+  the longest was 48.59 mm. No row of record was run.
+  Between it and an offer: the step of 97.68 mm, FOUND, NOT
+  MENDED; no test of record run (UNKNOWN); one seed; the same
+  ruling; one owner; not cast.
+ 5a950737e7eacff3ee725ec586239aba5d18cd02, Dec 13 3:02 AM
+  twentyone/scratch-passlater-b7599-on-2496; 5 commits over J.
+  src: handsteps.ts 25/4; money.ts 2/2; onmove.ts 75/3.
+  Tests of record touched: 0. New test files: 0.
+  Last readings (b7599.paper.txt, Dec 13 3:08 AM, l.40-75,
+  116-124): one start, 219 s: tsc EXIT 0 (4 s); probe, seed 2,
+  EXIT 0, 215 s; drawn steps over 50.005 mm: 0; the longest
+  48.590 mm; 9 steps down of 6.000 mm, as in the two before it.
+  Its count of pairs: not read again today, UNKNOWN here.
+  Between it and an offer: the 9 steps down, FOUND, NOT MENDED;
+  no test of record run (UNKNOWN); one seed; the same ruling;
+  one owner; not cast.
+
+E. GROUP 2: trials on 0743e0b4 (13). own; newest paper of mine
+ that holds the hash, with its file time. Readings: in that
+ paper, NOT read again today.
+ 3bb48983 (a)     Dec 12 3:55 AM  draw.ts 60/1   b7290.fit.out
+                                                 Dec 12 6:08 PM
+ 75d3ae2f (a2)    Dec 12 5:18 AM  draw.ts 79/1   b7114.result
+                                                 Dec 12 11:47 AM
+ 0e336246 (a2r90) Dec 12 6:05 AM  draw.ts 80/1   b7290.fit.out
+                                                 Dec 12 6:08 PM
+ 0aee6cdf (a3)    Dec 12 10:05 AM draw.ts 99/2   b7072.result
+                                                 Dec 12 10:10 AM
+ 0ec9a052 (a4)    Dec 12 10:30 AM draw.ts 92/2   b7226.result
+                                                 Dec 12 3:14 PM
+ 20934d6d (a5)    Dec 12 10:44 AM draw.ts 98/3   b7140.2.bynight
+                                                 Dec 12 12:10 PM
+ 13a0411f (a6)    Dec 12 11:10 AM draw.ts 98/3   b7114.result
+                                                 Dec 12 11:47 AM
+ 58f784af (a7)    Dec 12 11:51 AM draw.ts 96/2,  b7132.result
+                                  cards.ts 4/4   Dec 12 11:57 AM
+ 72216020 (a8)    Dec 12 1:10 PM  draw.ts 12/1   b7314.paper
+                                                 Dec 12 6:33 PM
+ 584b454a (a9)    Dec 12 4:59 PM  draw.ts 26/1   b7329.paper
+                                                 Dec 12 6:46 PM
+ 225b1c44 (b)     Dec 12 3:22 AM  draw.ts 9/2    b6929.2.paper
+                                                 Dec 12 4:02 AM
+ b6f774e2 (h)     Dec 12 2:59 AM  draw.ts 4/1    b6929.2.paper
+                                                 Dec 12 4:02 AM
+ fb4b3b9c (w, form A of a row) Dec 11 11:44 PM   b7757.reads
+   src/core/world.ts 22/0;                       Dec 13 11:38 AM
+   src/scenes/sal/puppet/system.ts 19/0;
+   src/scenes/table/draw.ts 38/10;
+   new test files: tests/table.cutalone.test.ts 204,
+   tests/table.thenhold.test.ts 210.
+ All files are under src/scenes/table but fb4b3b9c's two.
+ For each, vs J equals own (the same counts). Tests of record
+ touched: 0 on all 13.
+ Between each and an offer: its base is 0743e0b4, not J; each
+ was typed as a trial and ruled scratch, not offered; its
+ readings are of Dec 11 and 12 and of trees on 0743e0b4; no test
+ of record run on J with it (UNKNOWN); one owner of the files;
+ fb4b3b9c also types under src/core and in Sal's puppet, which
+ are not mine to type in; not cast.
+
+F. GROUP 3: trials on ab14c7dc (2)
+ c8ebbb8e (c) Dec 11 3:57 PM  draw.ts 33/3 (vs J 37/8); new test
+  file tests/table.cutalone.test.ts 204. In none of my prints
+  by its first 8: last readings UNKNOWN here.
+ e3fcb0cf (w) Dec 11 4:44 PM  src/core/world.ts 22/0 (vs J
+  22/11); src/scenes/sal/puppet/system.ts 19/0 (vs J 20/16);
+  draw.ts 38/10 (vs J 42/15); new test file table.cutalone 204.
+  Newest paper: b6820.3.page.paper (Dec 11 11:29 PM).
+ Tests of record touched: 0. Between each and an offer: as
+ group 2, and its base is ab14c7dc, not J or 0743e0b4.
+
+G. GROUP 4: pieces of December 9 (13)
+ With lines under src or tests (9):
+ 93f44f0d agent/blender-table-trial-dartflights-twentyone, 2:39
+  AM, on 26d2d379: kinds.ts 4/2; serve-places.json 1/1; new
+  test file table.dartflights 123. b4819.1.group (2:59 AM).
+ 2c524364 ...trial-dartsbeside-twentyone, 3:13 AM, on 26d2d379:
+  bought.ts 5/2; kinds.ts 8/2; serve-places.json 1/1; new
+  table.dartflights 198. b4913.3.wayaleft (5:04 AM).
+ 800e0db1 ...trial-dartsheadtail-twentyone, 5:17 AM, on
+  26d2d379: bought.ts 6/4; kinds.ts 9/2; new
+  table.asdrawn.helpers 78, table.dartflights 131; TEST OF
+  RECORD touched: tests/table.serve.promises.test.ts 110/1.
+  In none of my prints by its first 8.
+ 1fd89aa0 ...trial-vincecorner-twentyone, 4:59 AM, on 26d2d379:
+  layout.ts 44/10; money.ts 13/2; serve-places.json 13/13; new
+  table.pilespart 143, table.vincecorner 190; TESTS OF RECORD
+  touched: table.letgorule 20/2, table.refusedkeys 9/3.
+  b4926.2.ridehead.rows.laidon (5:27 AM).
+ 62c36c5a twentyone/local-rideover-heading, 5:28 AM, on
+  26d2d379: 1fd89aa0's lines and TEST OF RECORD touched:
+  table.rideover 37/5. table.NOTMET paper (12:59 PM).
+ 922ffe2b twentyone/local-darts-thirdway, 6:14 AM, on 26d2d379:
+  bought.ts 5/3; kinds.ts 5/2; TEST OF RECORD touched:
+  table.serve.promises 11/2. table.NOTMET paper (12:59 PM).
+ 2763b634 twentyone/local-read3-over-9752b6f9, 8:24 AM, on
+  9752b6f9: cards.ts 35/4 (vs J 2/9); things.ts 41/5 (vs J 0/0:
+  the same file as J's). table.NOTMET paper (12:59 PM).
+ 59f93420 twentyone/local-firsttick, 11:23 AM, on ab14c7dc:
+  cards.ts 21/4 (vs J 23/44); TEST OF RECORD touched:
+  table.loosesteps 68/0. b6853.5.faults.paper (Dec 12 1:05 AM).
+ 7a5b884d twentyone/local-fan-fourth, 3:13 PM, on ab14c7dc (MY
+  HOME TREE): cards.ts 41/13 (vs J 43/53); TESTS OF RECORD
+  touched: table.fansteps 47/2, table.loosesteps 151/0.
+ With no line under src, config or tests, papers alone (4):
+ 189c4bd0 twentyone/local-darts-sight, 1:58 PM;
+ 3eaf5724 twentyone/local-fan-narrow, 4:20 PM;
+ 6ee8abea twentyone/local-pot-fifties, 3:18 PM;
+ e34275bb twentyone/local-pot-third, 12:58 PM. All on ab14c7dc.
+ Between each of the 9 and an offer: its base is not J (it is
+ 26d2d379, 9752b6f9 or ab14c7dc); where its files stand against
+ J is given by count alone (vs J), and what part of its lines
+ reached J by another commit is UNKNOWN (no file opened); its
+ readings are of Dec 9 and not read again; six of them change
+ tests of record, which is not mine to do without the lead's
+ word; one owner of the files; not cast. The 4 of papers alone
+ carry nothing to offer.
+
+H. COUNTS
+ 32 pieces not on J: 4 hold J; 13 on 0743e0b4; 2 of December 11
+ on ab14c7dc; 13 of December 9. With lines under src: 28. That change a test of
+ record: 6 (800e0db1, 1fd89aa0, 62c36c5a, 922ffe2b, 59f93420,
+ 7a5b884d). That hold a test file not on J: 8 (93f44f0d,
+ 2c524364, 800e0db1, 1fd89aa0, 62c36c5a, c8ebbb8e, e3fcb0cf,
+ fb4b3b9c).
+ My probes (untracked test files kept outside the tree) are
+ tools, in no tree, and are not in the table.
+
+I. STATE at 10:03:13 AM MT
+ Available column 7180 MB (free -m | awk 'NR==2{print $7}'); / 7710
+ MB (df -m / | tail -1 | awk '{print $4}'). Home 7a5b884d,
+ changes 0, zz 0, nothing running. No start was made for this
+ paper. I stop here and stand.

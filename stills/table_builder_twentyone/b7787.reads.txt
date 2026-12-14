@@ -227,3 +227,8 @@ ROUND 13, named at 10:01:34 AM MT: reads of my own papers, by range
  b7546.paper.txt 1-12 and 40-70 and 140-147; b7599.paper.txt
  40-75 and 116-124; b7650.paper.txt 20-50; b7757.paper.txt
  60-90 and 110-120. By sed -n 'a,bp'.
+
+ROUND 13 as made, written at 10:03:13 AM MT
+ The eleven ranges read as named, and the file times of nine of
+ my papers printed beside them (date -r), which round 13 did not
+ name: a miss. Nothing further is named.
