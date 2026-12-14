@@ -1,0 +1,243 @@
+{
+ "what": "B7842 3, owed: where the jaw's painted patch truly lies on the drawn stills against where my reader carries the jaw box; drawn over twin, red over green, set beside the paint laid's, by shifts of whole px; no start, nothing painted, no setting chosen",
+ "filmRest": {
+  "the jaw box on the still: px, height, width (px)": [
+   344,
+   13,
+   33
+  ],
+  "window's px read; grown box's px": [
+   2513,
+   758
+  ],
+  "in the jaw box: mean rhoT (paint laid), mean rhoD (drawn); share of px with rho over 0.93 (as if red unpainted): by the paint laid, as drawn": [
+   0.8581,
+   0.8599,
+   0.0116,
+   0.0116
+  ],
+  "the miss at no shift; the least miss; its shift dx, dy (px; +x right, +y DOWN the still)": [
+   0.0143,
+   0.0109,
+   -1,
+   0
+  ],
+  "the three next least: miss, dx, dy": [
+   [
+    0.0137,
+    -2,
+    0
+   ],
+   [
+    0.0143,
+    0,
+    0
+   ],
+   [
+    0.0164,
+    -1,
+    -1
+   ]
+  ],
+  "the jaw box, drawn over paint laid, r, g, b; px: at no shift": [
+   [
+    1.0321,
+    1.03,
+    1.0299
+   ],
+   344
+  ],
+  "the same with the paint laid shifted by the least-miss shift": [
+   [
+    1.0306,
+    1.0303,
+    1.0301
+   ],
+   341
+  ],
+  "red's factor less green's: at no shift, shifted": [
+   0.0021,
+   0.0003
+  ]
+ },
+ "filmLaugh": {
+  "the jaw box on the still: px, height, width (px)": [
+   467,
+   30,
+   22
+  ],
+  "window's px read; grown box's px": [
+   2920,
+   971
+  ],
+  "in the jaw box: mean rhoT (paint laid), mean rhoD (drawn); share of px with rho over 0.93 (as if red unpainted): by the paint laid, as drawn": [
+   0.858,
+   0.9219,
+   0.0107,
+   0.4347
+  ],
+  "the miss at no shift; the least miss; its shift dx, dy (px; +x right, +y DOWN the still)": [
+   0.0586,
+   0.0236,
+   10,
+   -9
+  ],
+  "the three next least: miss, dx, dy": [
+   [
+    0.0237,
+    9,
+    -9
+   ],
+   [
+    0.0238,
+    9,
+    -8
+   ],
+   [
+    0.0239,
+    10,
+    -10
+   ]
+  ],
+  "the jaw box, drawn over paint laid, r, g, b; px: at no shift": [
+   [
+    1.0971,
+    1.024,
+    1.0186
+   ],
+   467
+  ],
+  "the same with the paint laid shifted by the least-miss shift": [
+   [
+    1.003,
+    1.0228,
+    1.0256
+   ],
+   467
+  ],
+  "red's factor less green's: at no shift, shifted": [
+   0.0731,
+   -0.0198
+  ]
+ },
+ "roughLaugh": {
+  "the jaw box on the still: px, height, width (px)": [
+   474,
+   29,
+   23
+  ],
+  "window's px read; grown box's px": [
+   2909,
+   963
+  ],
+  "in the jaw box: mean rhoT (paint laid), mean rhoD (drawn); share of px with rho over 0.93 (as if red unpainted): by the paint laid, as drawn": [
+   0.8557,
+   0.9139,
+   0.0,
+   0.4093
+  ],
+  "the miss at no shift; the least miss; its shift dx, dy (px; +x right, +y DOWN the still)": [
+   0.0576,
+   0.0274,
+   10,
+   -7
+  ],
+  "the three next least: miss, dx, dy": [
+   [
+    0.0274,
+    9,
+    -7
+   ],
+   [
+    0.0275,
+    9,
+    -6
+   ],
+   [
+    0.0276,
+    8,
+    -6
+   ]
+  ],
+  "the jaw box, drawn over paint laid, r, g, b; px: at no shift": [
+   [
+    1.0904,
+    1.0227,
+    1.0218
+   ],
+   474
+  ],
+  "the same with the paint laid shifted by the least-miss shift": [
+   [
+    1.008,
+    1.0227,
+    1.0218
+   ],
+   474
+  ],
+  "red's factor less green's: at no shift, shifted": [
+   0.0677,
+   -0.0147
+  ]
+ },
+ "roughRest": {
+  "the jaw box on the still: px, height, width (px)": [
+   344,
+   13,
+   33
+  ],
+  "window's px read; grown box's px": [
+   2513,
+   758
+  ],
+  "in the jaw box: mean rhoT (paint laid), mean rhoD (drawn); share of px with rho over 0.93 (as if red unpainted): by the paint laid, as drawn": [
+   0.856,
+   0.8576,
+   0.0,
+   0.0
+  ],
+  "the miss at no shift; the least miss; its shift dx, dy (px; +x right, +y DOWN the still)": [
+   0.0124,
+   0.0091,
+   -1,
+   0
+  ],
+  "the three next least: miss, dx, dy": [
+   [
+    0.0124,
+    0,
+    0
+   ],
+   [
+    0.0125,
+    -1,
+    -1
+   ],
+   [
+    0.0126,
+    -2,
+    0
+   ]
+  ],
+  "the jaw box, drawn over paint laid, r, g, b; px: at no shift": [
+   [
+    1.0304,
+    1.0284,
+    1.0281
+   ],
+   344
+  ],
+  "the same with the paint laid shifted by the least-miss shift": [
+   [
+    1.0296,
+    1.0285,
+    1.0283
+   ],
+   341
+  ],
+  "red's factor less green's: at no shift, shifted": [
+   0.002,
+   0.0011
+  ]
+ }
+}
