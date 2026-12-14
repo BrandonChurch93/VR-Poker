@@ -98,5 +98,9 @@ if any(k.startswith("COPY.") for k in arg):
             cx = sorted(int(round(mc[2] + (c - ma[2]) / (ma[3] - ma[2]) * (mc[3] - mc[2]))) for c in r[0]); cy = sorted(int(round(mc[0] + (c - ma[0]) / (ma[1] - ma[0]) * (mc[1] - mc[0]))) for c in r[1]); return cx, cy
         (bx_, by_), (cx_, cy_) = to(rB), to(rC); Bc = np.zeros(C.shape[:2], bool); Bc[by_[0]:by_[1] + 1, bx_[0]:bx_[1] + 1] = True; Cc = np.zeros(C.shape[:2], bool); Cc[cy_[0]:cy_[1] + 1, cx_[0]:cx_[1] + 1] = True
         o = {"the copy": spec[0], "sha256, first 8": hashlib.sha256(open(spec[0], "rb").read()).hexdigest()[:8], "size": [int(C.shape[1]), int(C.shape[0])], "marks on the copy, by my look": mc, "BLOTCH box: cols, rows, px": [bx_, by_, int(Bc.sum())], "CLEAN box: cols, rows, px": [cx_, cy_, int(Cc.sum())]}
-        o.update(measure(C, Bc, Cc)); out["copies"][name] = o; print(name, json.dumps(o))
+        o.update(measure(C, Bc, Cc))
+        # MEND before the copies' sum (after the one look at the copies, B7776_0's last part): px whose drawn G is under 0.75 of their box's median G (hair, the mouth's dark) are counted, and the measure given again without them.
+        kB = Bc & (C[..., 1] >= 0.75 * np.median(C[Bc][:, 1])); kC = Cc & (C[..., 1] >= 0.75 * np.median(C[Cc][:, 1]))
+        o["px left out as dark: blotch box, clean box"] = [int(Bc.sum() - kB.sum()), int(Cc.sum() - kC.sum())]; o["WITHOUT THE DARK PX"] = measure(C, kB, kC)
+        out["copies"][name] = o; print(name, json.dumps(o))
 json.dump(out, open(fout, "w"), indent=1); print("seconds", round(time.time() - t0, 1))

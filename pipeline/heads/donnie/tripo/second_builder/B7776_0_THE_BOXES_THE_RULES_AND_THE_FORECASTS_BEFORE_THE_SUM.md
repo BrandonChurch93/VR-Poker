@@ -80,3 +80,30 @@ F65 ON THE COPIES, linear: P3 1.04 (0.98 to 1.10): its blotch place
   copy 1.04 (0.95 to 1.12): NO ground, a guess.
 
 No bar MET. Nothing chosen.
+
+## Added 9:28 AM MT, after the stills' sum and ONE look at the two copies,
+## before the copies' sum
+
+The stills' sum ran once (exit 0, 13.6 s); its numbers are in
+b7776_boxes.reads.json and go into B7776_1, not here.
+THE LOOK (two grids and two zooms made under /dev/shm/s1/b7776, not in
+the repo): the copy named P3 is a turnaround of three figures: front,
+SIDE and back, the mouth open in a laugh. The copy named F3 is a sheet
+of four FRONT faces: top left at rest, top right at the laugh, two
+more below (a frown, a smirk; not summed). By my reckoning the cheek in
+my stills (rest x over 0) is his left: at the right of a front picture.
+MARKS BY MY LOOK (eye's row, mouth corner's row, moustache's end col,
+ear's front col), COARSE:
+  P3 side:   255, 340, 1115, 1213 (B7764's, as before)
+  F3 rest:   360, 518,  693,  778
+  F3 laugh:  352, 506, 1900, 1978
+WHAT THE LOOK SHOWED BEFORE THE SUM: on the front pictures the
+moustache's tip droops below the mouth's corner, where the clean box
+will fall; so the tool is MENDED before the copies' sum: px whose
+drawn G is under 0.75 of their box's median G are counted as dark and
+the measure is given with and without them. The marks and the boxes
+are not moved for it.
+The front view squeezes the cheek's cols (moustache's end to ear's
+front is 86 px on A beside 70 px eye to mouth; 85 beside 158 on F3):
+the box keeps its shares between the marks, NOT its place by rest x.
+P3's small front figure is NOT summed.
