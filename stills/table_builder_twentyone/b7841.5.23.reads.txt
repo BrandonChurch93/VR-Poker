@@ -53,3 +53,13 @@ A CHECK OF MY OWN PAPER f9d5dee0, NAMED BEFORE IT IS
  FORECAST
  c3 113, 41 and 39 are each found in the entry 12
     paper as counts of pieces.
+
+THE CHECK MADE 2:42:29 PM MT; written 2:43:06 PM MT.
+ No forecast fell: c3 STOOD. In b7841.5.12.paper.txt
+ (e665e0cf): pieces that moved 200 (line 30); the
+ thing leaves first 41 | 41 | 41 (line 35); the drawn
+ at its end flat first 113 | 116 | 115 (line 39); the
+ thing at its end first 39 | 36 | 38 (lines 41, 75).
+ The three counts in f9d5dee0 are as that paper has
+ them. The miss stands as a miss (no command beside
+ them when written); no number changes.

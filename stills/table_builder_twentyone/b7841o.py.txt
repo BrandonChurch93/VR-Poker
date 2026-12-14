@@ -1,0 +1,37 @@
+# My default, entry 24: by sum on the top's tenth print (seed 2), no start. Tool d's pair-ticks by the THING'S
+# place that are under 0.01 mm apart in height: at which heights (the lower of the two, to 0.01 mm), and how many
+# of them have both things, one or neither on a path (column 7). Print only.
+import math, bisect
+F='/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+pots={}; pot=None
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+    if pot is None or not c[0].isdigit() or len(c)<7: continue
+    w=v3(c[3])
+    if w is None: continue
+    pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),w,c[6]))
+tot=0; hs={}
+for pot in sorted(pots):
+    ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+    a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks)
+    for t in range(a,b+1):
+        pl=[]
+        for k,i in enumerate(ids):
+            j=bisect.bisect_right(ticks[k],t)-1
+            pl.append(pots[pot][i][j] if j>=0 else None)
+        for x in range(len(ids)):
+            if pl[x] is None: continue
+            for y in range(x+1,len(ids)):
+                if pl[y] is None: continue
+                p,q=pl[x][1],pl[y][1]
+                if not (math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<0.01): continue
+                tot+=1; n=(pl[x][2]=='path')+(pl[y][2]=='path'); h='%.2f'%min(p[1],q[1])
+                r=hs.setdefault(h,[0,0,0,0]); r[0]+=1; r[1+2-n]+=1
+print('=== TOP 07307998, the tenth (B7715): pair-ticks by the THING\'S place under 0.01 mm apart in height (and under 63 mm flat): %d, at %d heights'%(tot,len(hs)))
+for h,r in sorted(hs.items(),key=lambda kv:-kv[1][0])[:12]: print('  height %s mm: %d (both on a path %d | one %d | neither %d)'%(h,r[0],r[1],r[2],r[3]))
+print('heights with 100 or more: %d; the 12 heights shown hold %d'%(sum(1 for r in hs.values() if r[0]>=100),sum(r[0] for h,r in sorted(hs.items(),key=lambda kv:-kv[1][0])[:12])))

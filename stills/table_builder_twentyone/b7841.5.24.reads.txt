@@ -1,0 +1,25 @@
+MY OWN DEFAULT, ENTRY 24 (set down here): AT WHICH
+HEIGHTS TWO THINGS OF A POT ARE AT ONE HEIGHT AND UNDER
+63 mm APART FLAT (1de54887 left it untold: 4,479 pair-
+ticks under 0.01 mm apart by the thing's place). The
+table's second builder. Written 2:43:06 PM MT, Monday
+December 14. A paper by sum on the top's tenth print;
+no start; no removal; nothing typed in any file of
+record.
+A TOOL, /tmp/b7841o.py (pushed beside this as b7841o.
+ py.txt), parsed, not yet run. THE RULE: tool d's pair-
+ ticks by the thing's place that are under 0.01 mm
+ apart in height, counted by that height (the lower of
+ the two, to 0.01 mm), each with how many have both
+ things, one or neither on a path; the 12 heights
+ with the most shown. Run as: python3 /tmp/b7841o.py >
+ /home/user/prints/b7841o.raw.txt; one run.
+ FORECAST
+ N1 the sum is 4,479 (tool d).
+ N2 the two heights with the most hold 9 in 10 of it.
+ N3 761.00 mm (where the pieces of 5f4c66e3 lie before
+    the move) is among the heights with 100 or more.
+ N4 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe's tenth print gives a
+piece no further row after 8 still counts; NOT CAST
+by the first table. Headset: UNKNOWN.
