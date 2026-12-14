@@ -1,0 +1,25 @@
+B7841 (5), MY OWN LIST, ENTRY 1: DOES ANY PRINT OF MY POT
+PROBE STAND ON 07307998? The table's second builder.
+Written 1:29:51 PM MT, Monday December 14. Searches of my own
+prints, named here before they are made; no start, no
+source read. Names with KEY are left out of every one.
+
+ROUND 1, NAMED BEFORE IT IS MADE
+ s1 ls /home/user/prints | grep -v -i KEY | grep -i
+    potcast | head -60     (names alone; count beside)
+ s2 the same list cut to the eight-letter hash in each
+    name: sed -E 's/.*potcast\.([0-9a-f]{8}).*/\1/' |
+    sort | uniq -c
+ s3 for each hash of s2: git merge-base --is-ancestor
+    07307998 <hash>; git rev-list --count 07307998..<hash>
+    and <hash>..07307998; git diff --stat 07307998 <hash>
+    -- src | tail -1       (git alone, nothing run)
+ s4 grep -n 07307998 over the files of s1, cut to name and
+    line number alone, head -20
+ FORECAST
+ w1 no name of s1 carries 07307998.
+ w2 the hashes are cea4e0a2, 2496666c, 5a950737 and at
+    most four more, each of them my scratch.
+ w3 no hash of s2 has the same src as 07307998 (each
+    differs in a file under src/scenes/table/ at least).
+ w4 s4 prints nothing.
