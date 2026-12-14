@@ -1,0 +1,67 @@
+MY OWN DEFAULT, ENTRY 28: THE TICK OF THE NIGHT WITH THE
+MOST PAIRS OF POT PIECES DRAWN IN ONE ANOTHER. The
+table's second builder. Written 2:53:29 PM MT, Monday
+December 14. By sum on three prints in hand; no start;
+no removal; nothing typed in any file of record. One
+seed (2). The rule, the tool and the forecasts were
+pushed first (696637d0: b7841.5.28.reads.txt and
+b7841ac.py.txt). BESIDE EVERY NUMBER: my probe's tenth
+print gives a piece no further row after 8 still
+counts; cast by my probes' prints; NOT CAST by the
+first table. Headset: UNKNOWN. OLD and N are my
+scratch trees; nothing is offered.
+
+THE RULE: two pieces of one pot are in one another on a
+ tick when their DRAWN middles are under 63 mm apart
+ flat and under 5.995 mm apart in height (a93b3e8d);
+ the pairs so are counted tick by tick.
+
+MEASURED: python3 /tmp/b7841ac.py > /home/user/prints/
+ b7841ac.raw.txt, run once 2:53:06 PM MT, exit 0, 12
+ lines, sha256 97a862160a93523cd8be028f524f0ae030bb49
+ 45d84ec1b86a14e550d3fce161 (the raw is not pushed).
+
+                        TOP 07307998 | OLD cea4e0a2 | N
+                                               5a950737
+ the most pairs on one tick      338 |     64 |    102
+ that tick                    15,679 | 57,751 | 57,751
+ its pot, the pot at          15,661 | 57,687 | 57,687
+ pieces of that pot               34 |     22 |     22
+ ON THAT TICK
+  pieces in some pair             34 |     20 |     21
+  pairs at one height (under
+   0.01 mm)                        5 |      0 |      1
+  pieces drawn at their end
+   place flat                      0 |      1 |      1
+  things at their end place
+   flat                            0 |     12 |     12
+ ticks of that pot with half
+  the most or more                42 |      4 |      5
+   from                       15,673 | 57,749 | 57,750
+   to                         15,714 | 57,752 | 57,754
+
+WHAT STANDS FROM THIS
+ On the top the tick with the most is 15,679, 18 ticks
+ after the pot at 15,661 begins in my print: all 34
+ pieces of that pot are in some pair, 338 pairs of the
+ 561 that 34 pieces make, none of the 34 drawn at its
+ end place and no thing at its end place; 169 pairs or
+ more hold for 42 ticks on end (15,673 to 15,714). This
+ is not the kind of 4556138b (both at their end
+ place): it is pieces on their drawn ways (6d782669:
+ 7,535 pair-ticks with both on their ways on the top).
+ On OLD and N the tick with the most is in another
+ pot (at 57,687), with 64 and 102 pairs, half or more
+ of that for 4 and 5 ticks.
+
+FORECASTS
+ FELL: T2 in its second clause (15,679, not from
+ 15,683 on).
+ STOOD: T1, T3, T4, T5.
+
+WHAT THIS PAPER DOES NOT TELL
+ What a camera at any seat shows on tick 15,679: no
+ still and no clip was made, and none is asked here.
+ Why the 34 go as they do there (the pot my probe
+ marks "[alone]"). More than one seed. Any bar. FOUND,
+ NOT MENDED; nothing chosen, offered or laid.
