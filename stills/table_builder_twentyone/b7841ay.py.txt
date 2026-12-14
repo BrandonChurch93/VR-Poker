@@ -1,0 +1,55 @@
+# My default, entry 56: tool aw with its last print changed alone: of the pairs of the pot at 57,687 it prints
+# those where the TOP's count differs from A's (entry 54 left six of the 8 unprinted), all of them, and the sum of
+# the differences. Rules unchanged. Print only.
+import math, bisect
+P='/home/user/prints/'
+FILES=(('TOP',P+'b7715.potcast.07307998.s2.ticks.txt'),('A',P+'b7494.p4.potcast.1679c4e3.s2.ticks.txt'),('OLD',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'))
+POT=57687
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+PAIRS={}
+for LABEL,F in FILES:
+    rowsof={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot!=POT or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        rowsof.setdefault(c[1],[]).append((int(c[0]),d,w))
+    ids=sorted(rowsof); ticks=[[r[0] for r in rowsof[i]] for i in ids]
+    Ld=[]; Lw=[]
+    for i in ids:
+        rows=rowsof[i]; d0=rows[0][1]; w0=rows[0][2]
+        Ld.append(next((t for t,d,w in rows if math.dist(d,d0)>1),None)); Lw.append(next((t for t,d,w in rows if math.dist(w,w0)>1),None))
+    a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks)
+    per={}; bytick={}
+    for t in range(a,b+1):
+        pl=[]
+        for k,i in enumerate(ids):
+            j=bisect.bisect_right(ticks[k],t)-1
+            pl.append(rowsof[i][j][1] if j>=0 else None)
+        for x in range(len(ids)):
+            if pl[x] is None: continue
+            for y in range(x+1,len(ids)):
+                if pl[y] is None: continue
+                p,q=pl[x],pl[y]
+                if not (math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005): continue
+                per[(ids[x],ids[y])]=per.get((ids[x],ids[y]),0)+1; bytick[t]=bytick.get(t,0)+1
+    PAIRS[LABEL]=per
+    tot=sum(per.values()); tm=max(bytick,key=lambda t:(bytick[t],-t)) if bytick else None
+    early=[(ids[k],Ld[k]-POT,Lw[k]-POT) for k in range(len(ids)) if Ld[k] is not None and Lw[k] is not None and Ld[k]<Lw[k]]
+    print('=== %s: pieces %d; rows from %d to %d after the pot; pair-ticks %d; different pairs %d; ticks with a pair %d, first %s last %s after the pot; most on a tick %s at %s after'%(LABEL,len(ids),a-POT,b-POT,tot,len(per),len(bytick),min(bytick)-POT if bytick else '-',max(bytick)-POT if bytick else '-',bytick[tm] if bytick else '-',tm-POT if bytick else '-'))
+    print('  last row of a piece, after the pot: least %d most %d; pieces with no drawn leaving %d; with no thing leaving %d'%(min(t[-1] for t in ticks)-POT,max(t[-1] for t in ticks)-POT,sum(1 for x in Ld if x is None),sum(1 for x in Lw if x is None)))
+    print('  drawn leaving before its thing: %d pieces: %s'%(len(early),'; '.join('%s %d<%d'%e for e in early)))
+keys=set().union(*[set(PAIRS[k]) for k in PAIRS])
+dif=[(k,PAIRS['TOP'].get(k,0),PAIRS['A'].get(k,0),PAIRS['OLD'].get(k,0)) for k in keys]
+dif=[d for d in dif if not (d[1]==d[2]==d[3])]
+dif.sort(key=lambda d:(-abs(d[1]-d[3]),-abs(d[2]-d[3]),d[0]))
+print('=== pairs in all %d; with the three counts the same %d; not the same %d; of those TOP differs from A in %d, A from OLD in %d'%(len(keys),len(keys)-len(dif),len(dif),sum(1 for d in dif if d[1]!=d[2]),sum(1 for d in dif if d[2]!=d[3])))
+print('  sums over the pairs not the same: TOP %d A %d OLD %d'%(sum(d[1] for d in dif),sum(d[2] for d in dif),sum(d[3] for d in dif)))
+ta=[d for d in dif if d[1]!=d[2]]
+print('=== TOP differs from A in %d pairs; TOP less A summed %d; pairs of them that hold stack.Donnie.8: %d'%(len(ta),sum(d[1]-d[2] for d in ta),sum(1 for d in ta if 'stack.Donnie.8' in d[0])))
+for d in ta: print('  %s + %s: TOP %d | A %d | OLD %d'%(d[0][0],d[0][1],d[1],d[2],d[3]))

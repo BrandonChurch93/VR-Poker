@@ -1,0 +1,17 @@
+MY OWN DEFAULT, ENTRY 56 (set down here; a sum on
+prints in hand, forecast first, said in my next
+mail): THE SIX PAIRS ENTRY 54 LEFT UNPRINTED: all 8
+pairs of the pot at 57,687 where the top's count
+differs from A's. The table's second builder.
+Written 3:47:36 PM MT, Monday December 14. No start; no
+removal; nothing typed in any file of record.
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841ay.py
+ (pushed with this line as b7841ay.py.txt; tool aw
+ with its last print changed alone; parsed, "parse
+ ok"; a parse is not a start). ONE run: python3
+ /tmp/b7841ay.py > /home/user/prints/b7841ay.raw.txt
+ , then the raw's lines from the one that begins
+ "=== TOP differs", at most 12, each cut at 120.
+ FORECAST
+ y1 the 8 pairs sum to 27 (TOP less A).
+ y2 each of the 8 holds stack.Donnie.8.
