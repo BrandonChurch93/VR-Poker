@@ -1,0 +1,7 @@
+keys of a ante row: ['action', 'cut', 'first', 'id', 'kind', 'known', 'nth', 'of', 'seat', 'seed', 'since', 'variant'] {'seed': 1, 'id': 'stack.Donnie.14', 'seat': 'Donnie', 'kind': 'ante', 'action': 'ante', 'variant': 0, 'since': 3512, 'first': 3509, 'known': 3512}
+keys of a pot row: ['action', 'cut', 'first', 'id', 'kind', 'known', 'nth', 'of', 'seat', 'seed', 'since', 'variant'] {'seed': 1, 'id': 'stack.Donnie.10', 'seat': 'Sal', 'kind': 'pot', 'action': 'pull in the pot', 'variant': 1, 'since': 7644, 'first': 7644, 'known': 7644}
+keys of a gather row: ['action', 'cut', 'first', 'id', 'kind', 'known', 'nth', 'of', 'seat', 'seed', 'since', 'variant'] {'seed': 1, 'id': 'card.1', 'seat': 'Sal', 'kind': 'gather', 'action': 'gather the cards', 'variant': 0, 'since': 7764, 'first': 7764, 'known': 7764}
+seeds 24
+men's payment pieces between two pot takings (a hand): 410; least 3, middle 13, 95th in 100 24, greatest 30; over 15: 129, over 34: 0, over 45: 0
+rows of kind pot at one first count (a pot's pieces as taken): 410; least 4, middle 16, 95th in 100 28, greatest 40; over 15: 232, over 34: 4, over 45: 0
+sum of payments 5483 ; sum of pot rows 7199
