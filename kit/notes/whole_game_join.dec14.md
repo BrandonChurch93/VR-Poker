@@ -454,3 +454,8 @@ Goes on from `kit/notes/whole_game_join.dec13.md` (last entry there: the third r
 - The third reader's line, LOW, his clock 12:52:46 PM, all STATED by him: 358 files ended of the turns (359 begun). Turn 179: headset 8 of 8 (A 134.6, B 126.9, B754 73.2 s); reload 4 of 5 (B4478 100.2, B4561 295.4, rough green 4.97, film red 62.67; the file 570 s). Green and out of the common: B4561 at 295.4 s, his longest so far (before: turns 20, 25, 67, 113, 157, 171), cause UNKNOWN. Film red 179 of 179 turns; rough red 11 of 179 (the same eleven turns); B754 headset row 1 of 179 (turn 107), FELL ONCE; the suite 1 of 179 (turn 122), FELL ONCE; since the falls 72 and 57 readings. With his whole: rough 180 readings, 169 green, 11 red; film red 180 of 180. His next tops read about 1:08 PM; his next line about 1:22 PM.
 - He names a ruling B7834 of the lead's to him ((2a) to (2f), (3)): I hold no B7834; it is his, STATED by him only. By his words a further rough red still comes to me the minute it is seen.
 - Mine: no new red in this line: no answer owed to him (B6124 (4)); a long green row and a green print near the bar are not reds; no limit is raised and no bar moved by me (B4914 (4), B700). No second fall of either headset matter: nothing to mail the lead at once; the tip stays held at 07307998. The count stays 33 against 36.
+
+## 1:07:19 PM MT, Dec 14 — the watch
+
+- Watch, MEASURED 12:57:11 PM, 1:00:32, 1:03:53 and 1:07:15 PM: both lines 07307998cb2e; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page branch 0e46adbc9eb7; chain alive; `pgrep -fc 'vitest run'` 0; / free 1,696 MB each time.
+- No mail from the lead to me since B7812 (10:58 AM); none from the reader since 12:52:46 PM. Nothing run, nothing laid. The tip stays held at 07307998.
