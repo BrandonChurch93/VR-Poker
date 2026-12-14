@@ -1,0 +1,58 @@
+# My default, entry 55: by sum on three prints in hand of a SECOND SEED (1987), no start. Tool av's rules unchanged
+# (a pair on a tick: the two DRAWN places under 63 mm apart on the ground and under 5.995 mm apart in height; a
+# piece's place on a tick is its last row at or before it; "leaves" = the first row over 1 mm from the piece's
+# first row; AHEAD on a tick = drawn left and its thing not yet). All pieces counted. By pot, a tree: the pieces,
+# the pair-ticks, those with a piece AHEAD, with both AHEAD, and the ticks after the pot's on which the drawn
+# leaves (least, most, how many different). Then the sums over ONE (the pots where the top's drawn leaves on one
+# tick and OLD's on more than one), over the other pots, and over all. Print only.
+import math, bisect
+P='/home/user/prints/'
+FILES=(('TOP',P+'b7705.potcast.07307998.s1987.ticks.txt'),('OLD',P+'b7611.potcast.cea4e0a2.s1987.ticks.txt'),('N',P+'b7622.potcast.5a950737.s1987.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+R={}; MARK={}
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            pot=int(c[0].split(' pot at ')[1].split()[0]); MARK.setdefault(pot,{})[LABEL]=c[0].split('[')[-1].rstrip(']') if '[' in c[0] else '-'; continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d,w))
+    for pot in sorted(pots):
+        ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+        Ld=[]; Lw=[]
+        for i in ids:
+            rows=pots[pot][i]; d0=rows[0][1]; w0=rows[0][2]
+            Ld.append(next((t for t,d,w in rows if math.dist(d,d0)>1),None)); Lw.append(next((t for t,d,w in rows if math.dist(w,w0)>1),None))
+        a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks); n=[0,0,0]
+        for t in range(a,b+1):
+            pl=[]
+            for k,i in enumerate(ids):
+                j=bisect.bisect_right(ticks[k],t)-1
+                pl.append(pots[pot][i][j][1] if j>=0 else None)
+            ah=[Ld[k] is not None and t>=Ld[k] and (Lw[k] is None or t<Lw[k]) for k in range(len(ids))]
+            for x in range(len(ids)):
+                if pl[x] is None: continue
+                for y in range(x+1,len(ids)):
+                    if pl[y] is None: continue
+                    p,q=pl[x],pl[y]
+                    if not (math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005): continue
+                    n[0]+=1; n[1]+=ah[x] or ah[y]; n[2]+=ah[x] and ah[y]
+        dl=[x-pot for x in Ld if x is not None]
+        R[(LABEL,pot)]=(len(ids),n[0],n[1],n[2],min(dl) if dl else None,max(dl) if dl else None,len(set(dl)))
+L=[f[0] for f in FILES]; allp=sorted(set(p for (_,p) in R))
+ONE=[p for p in allp if ('TOP',p) in R and ('OLD',p) in R and R[('TOP',p)][6]==1 and R[('OLD',p)][6]>1]
+for p in allp:
+    print('pot at %d%s marks %s'%(p,' ONE' if p in ONE else '','/'.join(MARK.get(p,{}).get(x,'?') for x in L)))
+    for x in L:
+        r=R.get((x,p))
+        if r is None: print('   %-3s no rows'%x); continue
+        print('   %-3s pieces %d; pair-ticks %d; with a piece AHEAD %d; both AHEAD %d; drawn leaves %s to %s on %d different ticks'%((x,)+r))
+for name,ps in (('ONE (%d pots)'%len(ONE),ONE),('THE OTHER (%d pots)'%(len(allp)-len(ONE)),[p for p in allp if p not in ONE]),('ALL (%d pots)'%len(allp),allp)):
+    print('SUM %s: '%name+' | '.join('%s pair-ticks %d, a piece AHEAD %d, both %d'%(x,sum(R[(x,p)][1] for p in ps if (x,p) in R),sum(R[(x,p)][2] for p in ps if (x,p) in R),sum(R[(x,p)][3] for p in ps if (x,p) in R)) for x in L))
+print('ONE: '+', '.join(str(p) for p in ONE))

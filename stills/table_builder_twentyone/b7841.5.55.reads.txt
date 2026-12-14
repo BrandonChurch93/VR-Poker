@@ -19,3 +19,33 @@ LOOKS, NAMED BEFORE THEY ARE MADE:
  v2 the top's has more PUSH lines than seed 2's 12.
  v3 OLD's and the top's name the same pots (the same
     ticks).
+
+THE LOOKS MADE 3:44:52 PM MT; written 3:45:26 PM MT.
+ v1, v2, v3 STOOD: nine names; the top's three
+ (b7655, b7688, b7705: 27,588 lines, 23 PUSH lines,
+ 17 fields each), OLD's b7611 (27,517; 23; 12), N's
+ b7622 (27,580; 23; 12), C's b7611 (27,580; 23; 12);
+ the top's and OLD's name the same 23 pots (8,369 to
+ 121,438), nine of them marked "[alone]".
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841ax.py
+ (pushed with this line as b7841ax.py.txt; tool av's
+ rules on the seed 1987 prints of the top (b7705,
+ the last of its three), OLD and N; parsed, "parse
+ ok"; a parse is not a start). ONE run: python3
+ /tmp/b7841ax.py > /home/user/prints/b7841ax.raw.txt
+ , then the raw's lines, at most 100, each cut at
+ 200. Nothing beside it.
+ By which rule b7705's probe stopped a piece's rows:
+ NOT READ here.
+ FORECAST
+ x1 ONE (the pots where the top's drawn leaves on
+    one tick and OLD's on more than one) holds 9 to
+    20 of the 23 pots.
+ x2 in ONE the top's pair-ticks are at least 5 times
+    OLD's.
+ x3 in ONE OLD has 0 pair-ticks with a piece AHEAD
+    and the top has over half of its own so.
+ x4 in ONE N's pair-ticks are within 5 in 100 of
+    OLD's.
+ x5 in the other pots the top's pair-ticks are
+    within 15 in 100 of OLD's.
