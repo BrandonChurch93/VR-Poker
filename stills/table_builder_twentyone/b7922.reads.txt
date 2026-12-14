@@ -109,3 +109,21 @@ LAST READS AND ONE SUM, NAMED BEFORE THEY ARE MADE:
     drawn in under half the first's seconds.
  s9 m1: rows from 15,662; the drawn moves from
     15,666; the last moving tick is under 15,800.
+
+r9 TO r11 AND m1 MADE 3:40:53 PM MT; written 3:41:27 PM
+ MT.
+FALLEN, written before anything further:
+ s7 FELL: a whole rough PNG is 6,574,855 to
+    6,579,438 bytes (three of them), over 6 MB.
+ s8 FELL: b7720's page drew two; the first in 20.58
+    s, the second in 12.96 s, more than half.
+ s6 STOOD (zz_donnietake, ZZ_TICKS, one JSON a count
+ of about 82,000 bytes). s9 STOOD (rows 15,662 to
+ 15,798 on 137 ticks; moving 15,666 to 15,788).
+ONE SEARCH MORE OF MY OWN RAWS, NAMED FIRST:
+ r12 grep -h -o -e 'available at the least [0-9]* MB'
+     -e '[0-9]* s by the wall' on /home/user/prints/
+     b7720.page.07307998.raw.txt and b7720.takes.
+     07307998.raw.txt (if there), at most 6 lines.
+ FORECAST
+ s10 the page of two had its least over 5,000 MB.
