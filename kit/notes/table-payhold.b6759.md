@@ -9581,3 +9581,13 @@ The rg of 45.387 printed: tests/table.handsteps.test.ts 32 lines, table.touchtic
 READS named before they are made: tests/table.handsteps.test.ts l.140 to l.250 (the whole night's row and its typed sums) and l.296 to l.330, by sed.
 FORECAST: the whole night's row types bounds (0 over 60 mm, no steps {} with a made-up giver that answers every move) and no count by action; a made-up giver answers a payment stamped "top up" too, so that row does not see F1 today and a later stamp for those stacks moves only the counts it prints, not a typed bound, unless a drawn step over 60 mm arises where the stack joins late.
 Nothing named, offered or laid. No bar MET.
+
+## 45.389 (12:22:44 PM MT, Dec 14) B7832 received (12:22 PM); begun again after the failed turn; sum44 on paper beside its forecast
+WHERE THE FAILED TURN STOPPED: last paper b84d5c60 (45.388, 12:17:25 PM). On this machine after it and not yet pushed: sum44.py and sum44.out.txt (written 12:17:47 PM), kept whole. LOST: whatever I read between 12:17:47 PM and the failure and had not written down; I hold none of it, so the reads named in 45.386 (1), (2), (4), (6) and 45.388 are made again from their pushed names. No file lost; tree clean; no start was running (pgrep 0).
+GUARD: B7832 names my mail's paper 7d7f7796 (45.385); my last paper before the failure is b84d5c60 (45.388).
+sum44, BY FILE (zero starts; the dump of 24 nights on 0743e0b4), read (5) of 45.386:
+- AT a top up: 63 payments, 147 stacks, all written "top up"; known less first 0 (40), 1 (29), 2 (34), 3 (44); the action began within 7 counts after first for all 147; cut less first 24 to 31 for all 147.
+- NOT at a top up: 3,337 payments, 5,336 stacks; actions call 1,904, raise 1,197, ante 1,187, push a bet 907, match the keys 140, puff his cigar 1; known less first 0 to 3; cut less first 48 to 143 for 5,335, 0 to 7 for 1.
+- After each of the 63, his next OTHER action written on any stamp begins 200 to 2,619 counts later: no stamp in the dump carries the paying action that follows the top up.
+FORECAST beside it: "all 147 at known less first 0 or 1" (45.386, 45.387): FELL (0 to 3; 78 of 147 at 2 or 3). "The 3,337 others at 0 to 4": STOOD (0 to 3). NOT FORECAST: the cut of all 147 stands 24 to 31 counts after first, which agrees with the 24 counts the men's builder STATES for a squeezed top up (B7832 3); and one stack not at a top up is written "puff his cigar" with its action begun before first.
+Nothing named, offered or laid. No bar MET.
