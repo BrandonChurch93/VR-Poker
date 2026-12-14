@@ -97,6 +97,21 @@ f = the paint laid over the paint as it stood, px by px.
 - F286: each launch home in 22 to 34 s; least memory 3,100 to
   3,500 MB; no cut.
 
+[BASE, added 2:05 PM MT, after the tool's run on the two KEPT rough
+stills only (b7863_felt0.base.reads.json, sha 979075f3, 11.2 s) and
+BEFORE either start. Cheek box (346 px read of 347): the drawn
+over the paint laid, before tone 0.9754, 0.9730, 0.9724; in levels
+0.9923; green before tone by thirds 0.9996, 0.9987, 0.9405; with
+the knee undone the gap is -0.0259 before tone (thirds -0.0001,
+-0.0008, -0.0582). Jaw box (344 of 344; the knee's mask 0.6282):
+before tone 1.0304, 1.0284, 1.0281; in levels 1.0117; thirds
+1.0136, 1.0241, 1.0455; with the knee undone 0.0146 before tone
+(thirds 0.0130, 0.0161, 0.0145). So rough stands as film stood
+(film in levels: 0.9921 and 1.0123). By hand, if the felt's share
+in rough is the film's (0.287, 0.115): G = 1 - 0.0259 / 0.287 =
+0.91 on the cheek, 1 + 0.0146 / 0.115 = 1.13 on the jaw: inside
+F283's bands, which stand as pushed.]
+
 ## What a rough reading leaves open for film
 
 The 0.8 under (cheek) and 1.2 over (jaw) in 100 in levels were
