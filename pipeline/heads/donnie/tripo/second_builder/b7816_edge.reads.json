@@ -1,0 +1,295 @@
+{
+ "what": "B7816 3 (a), (b): how far each number of the least setting may move alone; how much of the red-over-green half's miss paint could carry; by sum; no start, nothing painted, no copy opened",
+ "ranges used, dark px out: part one rest, laugh; part two rest, laugh": [
+  [
+   1.0731,
+   1.1081
+  ],
+  [
+   1.0273,
+   1.0934
+  ],
+  [
+   1.022,
+   1.0896
+  ],
+  [
+   0.9624,
+   1.1951
+  ]
+ ],
+ "the paint's lightness, cheek over jaw": {
+  "film": 0.7979,
+  "rough": 0.7989
+ },
+ "the ranges used": {
+  "Rest": [
+   [
+    1.0731,
+    1.1081
+   ],
+   [
+    1.022,
+    1.0896
+   ],
+   [
+    0.9552,
+    0.9984
+   ],
+   [
+    1.0139,
+    1.0249
+   ]
+  ],
+  "Laugh": [
+   [
+    1.0273,
+    1.0934
+   ],
+   [
+    0.9624,
+    1.1951
+   ],
+   [
+    0.8934,
+    1.0659
+   ],
+   [
+    1.0145,
+    1.0466
+   ]
+  ]
+ },
+ "the setting": {
+  "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+   1.35,
+   1.65,
+   0.85,
+   1.0
+  ],
+  "reads by picture: one, two, three lightness, three red over green": {
+   "filmRest": [
+    1.1029,
+    1.0228,
+    0.9564,
+    0.9937
+   ],
+   "filmLaugh": [
+    1.0557,
+    1.0591,
+    0.9448,
+    1.0205
+   ],
+   "roughLaugh": [
+    1.0414,
+    1.0682,
+    0.9295,
+    1.0377
+   ],
+   "roughRest": [
+    1.1032,
+    1.0234,
+    0.9567,
+    0.9937
+   ]
+  },
+  "room (one, two, three's lightness) and what binds": [
+   0.0008,
+   "filmRest",
+   "two"
+  ],
+  "as they stand (no paint): the same reads; the half's miss": {
+   "filmRest": [
+    [
+     1.275,
+     0.8175,
+     0.9746,
+     1.0373
+    ],
+    0.0124
+   ],
+   "filmLaugh": [
+    [
+     1.2138,
+     0.8579,
+     0.963,
+     1.0628
+    ],
+    0.0162
+   ],
+   "roughLaugh": [
+    [
+     1.1971,
+     0.8657,
+     0.9478,
+     1.0802
+    ],
+    0.0336
+   ],
+   "roughRest": [
+    [
+     1.2754,
+     0.8181,
+     0.9749,
+     1.0374
+    ],
+    0.0125
+   ]
+  }
+ },
+ "(a) each number alone": {
+  "cheek red": {
+   "at": 1.35,
+   "may move down by, and what falls beyond": [
+    -0.008,
+    [
+     "filmRest",
+     "two"
+    ]
+   ],
+   "may move up by, and what falls beyond": [
+    0.0305,
+    [
+     "roughRest",
+     "one"
+    ]
+   ],
+   "the paint there after the factor: 8 bit level, and one 8 bit step as a move of the factor": [
+    249.8,
+    0.01231
+   ],
+   "the tight side in 8 bit steps": 0.65
+  },
+  "cheek green-and-blue": {
+   "at": 1.65,
+   "may move down by, and what falls beyond": [
+    -0.004,
+    [
+     "filmRest",
+     "two"
+    ]
+   ],
+   "may move up by, and what falls beyond": [
+    0.054,
+    [
+     "roughLaugh",
+     "one"
+    ]
+   ],
+   "the paint there after the factor: 8 bit level, and one 8 bit step as a move of the factor": [
+    154.5,
+    0.0236
+   ],
+   "the tight side in 8 bit steps": 0.169
+  },
+  "jaw red": {
+   "at": 0.85,
+   "may move down by, and what falls beyond": [
+    -0.0095,
+    [
+     "filmRest",
+     "three, lightness"
+    ]
+   ],
+   "may move up by, and what falls beyond": [
+    0.005,
+    [
+     "filmRest",
+     "two"
+    ]
+   ],
+   "the paint there after the factor: 8 bit level, and one 8 bit step as a move of the factor": [
+    204.0,
+    0.00939
+   ],
+   "the tight side in 8 bit steps": 0.532
+  },
+  "jaw green-and-blue": {
+   "at": 1.0,
+   "may move down by, and what falls beyond": [
+    -0.004,
+    [
+     "filmRest",
+     "three, lightness"
+    ]
+   ],
+   "may move up by, and what falls beyond": [
+    0.002,
+    [
+     "filmRest",
+     "two"
+    ]
+   ],
+   "the paint there after the factor: 8 bit level, and one 8 bit step as a move of the factor": [
+    148.2,
+    0.01486
+   ],
+   "the tight side in 8 bit steps": 0.135
+  }
+ },
+ "(b1) the half alone, the jaw's paint free": {
+  "the miss as they stand, by picture": {
+   "filmRest": 0.0124,
+   "filmLaugh": 0.0162,
+   "roughLaugh": 0.0336,
+   "roughRest": 0.0125
+  },
+  "the greatest": 0.0336,
+  "least of the greatest miss, at jaw red, jaw green-and-blue": [
+   0.0043,
+   1.045,
+   1.0875
+  ],
+  "the miss there by picture": {
+   "filmRest": 0.0043,
+   "filmLaugh": 0.0,
+   "roughLaugh": 0.0039,
+   "roughRest": 0.0042
+  },
+  "with the jaw's green-and-blue at 1.00: least, at jaw red": [
+   0.0059,
+   0.895
+  ],
+  "pairs of the grid with no miss": 0,
+  "of": 1717
+ },
+ "(b2) with one, two and three's lightness held": {
+  "settings": 12375,
+  "that hold the three": 93,
+  "that hold all four": 0,
+  "the least miss of the half among those that hold the three": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    1.35,
+    1.65,
+    0.875,
+    0.9875
+   ],
+   "room of one, two, three's lightness": 0.0001,
+   "the half's miss (under 0: it holds)": 0.0062,
+   "the half's room by picture": {
+    "filmRest": -0.0062,
+    "filmLaugh": 0.0121,
+    "roughLaugh": -0.0053,
+    "roughRest": -0.0062
+   }
+  },
+  "the nearest to all four (least greatest miss)": {
+   "cheek red, cheek green-and-blue, jaw red, jaw green-and-blue": [
+    1.35,
+    1.65,
+    0.895,
+    1.0
+   ],
+   "room of one, two, three's lightness": -0.0053,
+   "the half's miss (under 0: it holds)": 0.0059,
+   "the half's room by picture": {
+    "filmRest": -0.0059,
+    "filmLaugh": 0.0121,
+    "roughLaugh": -0.0052,
+    "roughRest": -0.0058
+   }
+  },
+  "its greatest miss over all four reads": 0.0059
+ },
+ "seconds": 16.3
+}
