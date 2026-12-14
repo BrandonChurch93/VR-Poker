@@ -1,0 +1,39 @@
+# B7862 (4): makes my eleventh kept probe from the tenth by exact replacements, each asked to match ONCE. The tenth
+# is opened for reading alone. Nothing of the game's files is touched. No start.
+import sys
+SRC='/home/user/probes/zz_potcast.print10.test.ts'; DST='/home/user/probes/zz_potcast.print11.test.ts'
+s=open(SRC).read()
+def rep(old,new):
+    global s
+    n=s.count(old)
+    if n!=1: print('NOT ONCE (%d): %s'%(n,old[:70])); sys.exit(1)
+    s=s.replace(old,new)
+rep('still: number; done: boolean; undrawn: number }','still: number; done: boolean; undrawn: number; quiet: boolean; rowW: V3 | null; rowD: V3 | null; woke: number }')
+rep('rows: string[]; capped: boolean }','rows: string[]; capped: boolean; openAtEnd: boolean }')
+rep('rows: [], capped: false }','rows: [], capped: false, openAtEnd: false }')
+rep('still: 0, done: false, undrawn: 0 }','still: 0, done: false, undrawn: 0, quiet: false, rowW: null, rowD: null, woke: 0 }')
+rep('            const w = nowW.get(t.id)!;\n','''            const w = nowW.get(t.id)!;
+            // THE ELEVENTH PRINT (B7854 (2)(ii), typed under B7862 (4)): a piece is not closed after 8 still counts, it
+            // is QUIET: no row while neither its world's place nor its drawn place differs from its last row's; a row
+            // again, and its count anew, as soon as either does. A pot ends by the cap or at the night's end alone.
+            if (piece.quiet) {
+              const sameW = piece.rowW !== null && far(w, piece.rowW) < 1e-9;
+              const sameD = at === null ? piece.rowD === null : piece.rowD !== null && far(at, piece.rowD) < 1e-9;
+              if (sameW && sameD) {
+                if (tick - push.seen > 3000) { piece.done = true; push.capped = true; } else going = true;
+                continue;
+              }
+              piece.quiet = false; piece.still = 0; piece.woke += 1;
+            }
+''')
+rep('            piece.wasD = at;\n','            piece.rowW = w; piece.rowD = at;\n            piece.wasD = at;\n')
+rep('''            if (piece.still >= 8) piece.done = true;
+            else if (tick - push.seen > 3000) { piece.done = true; push.capped = true; }
+            else going = true;
+''','''            if (piece.still >= 8) piece.quiet = true;
+            if (tick - push.seen > 3000) { piece.done = true; push.capped = true; }
+            else going = true;
+''')
+rep('      const detail: string[] = [];\n','      for (const push of open.values()) { push.openAtEnd = true; readPushes.push(push); }\n      const detail: string[] = [];\n')
+rep('${push.capped ? ", CAPPED at 3000 ticks" : ""}','${push.capped ? ", CAPPED at 3000 ticks" : ""}${push.openAtEnd ? ", OPEN AT THE NIGHT\'S END" : ""}, woke again after 8 still counts ${pieces.filter((p) => p.woke > 0).length} pieces ${pieces.reduce((a, p) => a + p.woke, 0)} times')
+open(DST,'w').write(s); print('written',DST)

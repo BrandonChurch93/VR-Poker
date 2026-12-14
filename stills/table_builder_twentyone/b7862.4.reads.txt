@@ -146,3 +146,27 @@ not opened for writing. WHAT IS CHANGED, in words:
     syntax findings. (No type check is made by that; a
     type check of the tree is not run.)
  t3 the tenth's sha256 is the same before and after.
+
+ROUND 4 MADE 1:58:17 PM MT. Written 1:59:00 PM MT. Nothing fell.
+ d9 STOOD: b7670.paper.txt lines 84 to 87 (the top's
+    tree, seed 2): "the laying ahead on 1059 ticks with
+    a pot open: mean 0.1826 ms, the middle 0.1760 ms,
+    95 in 100 at or under 0.3983 ms, the most 1.8541
+    ms"; "the draw: mean 2.2875 ms a tick over 71492
+    ticks". Headset: UNKNOWN.
+ The tenth's sha256 before: a9989420c17f821197503cacf7f
+ 8058122cd2e88c1a25794d91188b9d96bed80.
+
+THE PATCH TOOL, /tmp/b7862a.py (pushed beside this as
+b7862a.py.txt), parsed, not yet run: nine exact texts
+replaced, each asked to match once, or it stops and
+writes nothing. Then, each named here before it is made:
+ e1 python3 /tmp/b7862a.py
+ e2 diff of the tenth and the eleventh, counted (lines
+    in, lines out); sha256 of both
+ e3 the parse: the available column read first; then
+    node -e with the tree's own typescript,
+    transpileModule with reportDiagnostics, on the
+    eleventh's text; the count of findings printed. No
+    file is written by it; it is no start.
+ Forecasts t1, t2, t3 as pushed in f3f770bf.
