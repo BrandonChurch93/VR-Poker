@@ -1,0 +1,5 @@
+FORECAST.B7833.68 (men_builder, 01:26 PM MT, Dec 14): for (vii)'s paper (B7833 4 (vii): each other pair of actions the game may ask of one man on one count; what the run gives each and what is cut). Pushed before the reads. No start. NOT TYPED.
+PAPER.B7837.67 is pushed (d9d972db): T5, T7 and the rail in words.
+OF .66: C1 STOOD in part, C2 STOOD as I worded it (both said in the paper).
+READS on 0743e0b4, at most 200 lines, cut at 200: git grep -n "this.emit({" -- src/game/game.ts (90 lines at most): the order the game says its happenings in; git grep -n "seconds" -- src/scenes/sal/puppet/actions.ts (70 lines at most): each action's seconds; git show src/scenes/sal/puppet/actions.ts lines 70 to 84 (runMostSeconds); git show src/scenes/sal/puppet/respond.ts lines 78 to 92 (pot_ended and its neighbours).
+FORECAST: D1. By the game's file the happenings that can fall on one tick and each give ONE man a must are 4 to 8 pairs, the top up's pairs among them. 5 in 10. D2. runMostSeconds gives the run the seconds of its longest or its last, and every pair is squeezed to that. 6 in 10.
