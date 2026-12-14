@@ -1,0 +1,15 @@
+moves 3400 {'Donnie': 1337, 'Vince': 1007, 'Sal': 1056}
+pairs of one move and the next by another seat 3022
+all: 3022 pairs; gap least 30, 5th in 100 30, middle 197, most 6684; still on its way 0 = 0.0 in 100; under 18: 0
+ante then ante: 806 pairs; gap least 30, 5th in 100 30, middle 30, most 6684; still on its way 0 = 0.0 in 100; under 18: 0
+bet, call or raise then any: 1889 pairs; gap least 60, 5th in 100 87, middle 358, most 3863; still on its way 0 = 0.0 in 100; under 18: 0
+ante then bet, call or raise: 327 pairs; gap least 911, 5th in 100 963, middle 1258, most 5622; still on its way 0 = 0.0 in 100; under 18: 0
+still on its way, by (first kind, its pieces, next kind): []
+least: 30 (1, 3509, 'Donnie', 'ante', 1) (1, 3539, 'Vince', 'ante', 1)
+least: 30 (1, 8078, 'Donnie', 'ante', 1) (1, 8108, 'Vince', 'ante', 1)
+least: 30 (1, 8108, 'Vince', 'ante', 1) (1, 8138, 'Sal', 'ante', 1)
+least: 30 (1, 17007, 'Donnie', 'ante', 1) (1, 17037, 'Vince', 'ante', 1)
+least: 30 (1, 17037, 'Vince', 'ante', 1) (1, 17067, 'Sal', 'ante', 1)
+next by the SAME seat: 354 least 494
+second count: gap == 30: 761 ; 31 to 44: 0 ; 45 to 66: 25 ; over 66: 2236
+gap==30 by kinds: Counter({('ante', 'ante'): 761})
