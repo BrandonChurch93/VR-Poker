@@ -8451,3 +8451,13 @@ Nothing named, offered or laid. No bar MET.
 ## 45.246 (12:24:36 PM MT, Dec 13) the mail of 12:24:21 PM as sent: kit/notes/b7769/mail.1224.txt (clock read alone in its own block, then the send). B7769 3 and 4 answered; nothing more is asked. The beat is kept by hand
 Standing: worktree 8f1ae744, status 0 lines; approved 0 lines, 15 OK; agent/blender-table 9b6eac12 as last read at 12:18 PM; no start, no line typed, no eighteenth tree.
 Nothing named, offered or laid. No bar MET.
+
+## 45.247 (9:23:18 AM MT, Dec 14) B7777 RECEIVED (9:22 AM MT, Dec 14). THE BEAT WAS NOT KEPT from 12:24:36 PM Dec 13 (45.246, 1b7492df) to this line: my turn had ended and no loop runs; said as a miss of mine
+B7777 4: FORM A and FORM B together, on paper, no start, no line typed; then 5, the cigar box by file. Mail owed by 9:55 AM.
+GUARD: no hash, count or name in B7777 differs from my paper. One word: B7777 3 reads 120 mm as "1.4 glasses" and 210 mm as "2.47 glasses": by 85.0 mm these are 1.41 and 2.47.
+READS NAMED BEFORE THEY ARE MADE, reading only: src/scenes/table/money.ts on 8f1ae744 (the 352), whole; my own kit/notes/b7769/formB.diff.txt, sum14.py.txt, sum14.out.txt; tests/table.potfree.test.ts and tests/table.potpairs.test.ts (the bars' lines, for the forecasts); src/scenes/table/layout.ts where the pot's ring and the heap's places are set (a grep of "heap", "potPlace", "HEAP" over src/scenes/table/*.ts first). A sum in python under /dev/shm (sum15), its sha256 on paper before its numbers are mailed. No file of the men's, the hands', the shop's or the heads' is opened.
+THE FORECAST, BEFORE THE SUM IS MADE (a guess from sum14's numbers, weak):
+ a. FORM A's finder with FORM B's ordering laid on it as they are: B's rule takes the fewest pairs and FORM A already gives 0 in the order as sent, so B changes NOTHING unless its rule is given a second aim (the fewest levels at equal pairs). With that aim and the places kept: pairs 0 in all four rows; levels the fifteen 8 or 7 (48 or 42 mm), the 34 20 to 18 (120 to 108), the keys' 45 35 to 32 (210 to 192). The height is NOT brought near the glass's 85.0 mm for the 34 or the 45.
+ b. potfree's eight under the two together: l.91 and l.184 RED as under FORM A alone (the places are FORM A's), the other six not red. The counting file's five: 5 of 5 pass, pairs 0 in all five, levels 8, 11, 11, 11, 10 or one less.
+Tree 8f1ae744, status 0 lines. Approved 0 lines, 15 OK.
+Nothing named, offered or laid. No bar MET.
