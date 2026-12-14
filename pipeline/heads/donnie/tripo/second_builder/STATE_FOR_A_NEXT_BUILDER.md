@@ -10722,3 +10722,12 @@ STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; ONE start granted, this one, spent when it ends;
 no removal granted; M stays a trial copy, not placed; headset UNKNOWN, an
 emulator is not a headset.
+
+## B7962 2: the ONE start at rest is SPENT (ZR home); both ends are now by the head's own faces on rough; readings, nothing MET, 4:42 PM MT Dec 14 (B7962; item 404)
+
+Item 404 in B6356_4 and B6551_4 has the hashes, the misses first, what was
+found and what is left open. The still is
+/dev/shm/s1/b7937/ZR.ZR.rough.night.later.s3.t190.png (2,845,231 bytes, in
+memory only). The read's json is b7948_rest.reads.json. Both ends by faces,
+the twin: part one 1.2642 to 1.2024, part two 0.8288 to 0.8966. NO start
+stands granted. No bar MET.

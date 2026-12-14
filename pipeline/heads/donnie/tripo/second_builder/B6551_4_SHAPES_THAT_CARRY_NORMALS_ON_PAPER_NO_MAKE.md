@@ -21673,3 +21673,52 @@ memory 3,250 to 3,450 MB, lowest / 1,870 MB or over); F402 to
 F406 typed blind. No start without the lead's word. Nothing
 named, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7962 2: the one start at rest spent, the read by faces, both ends by faces on rough, written 4:42 PM MT Dec 14: item 404
+Item 404 (B7962 2): THE ONE START AT REST IS SPENT: ROUGH AT
+REST READ BY THE HEAD'S OWN FACES; BOTH ENDS ARE NOW BY FACES
+ON ROUGH: ON THE SAME SKIN THE TWIN'S CHEEK PATCH READS LESS
+RED AGAINST THE JAW AT THE LAUGH THAN AT REST, AND LIGHTER.
+READINGS; NOTHING MET. Paper: B7948_4_0's last bracket
+(a1abb4d69). Json b7948_rest.reads.json (dbe044a41). Tool
+b7937.read.py at 771b16c0a, unchanged after the still. Start
+script b7948_start.sh (3fb33b7e3), ran once. Mail 4:42 PM (142
+words, 8 lines).
+MISSES, first: F401 fell in one, by 4 MB (least memory 3,246
+MB, I said 3,250 to 3,450; the mail of 4:27 PM said 3,250).
+F404 fell in one (the cheek's middle by faces lies 2.19 px
+from my box's at rest, I said under 2). The bracket's heading
+was 78 columns and its first commit did not go; mended to 71
+and pushed, a minute later. B7962 3 says 'Then item 403': item
+403 was pushed at 4:27 PM (d9be03656); said to the lead as a
+Guard; this is item 404.
+FOUND. No make: Z as made at 4:20 PM (sum 023332a1). The start
+ZR (4:39:58 PM): exit 0; 28 s; least memory 3,246 MB; least /
+1,875 MB; 15 sums OK before and after; the tree as found. The
+still: /dev/shm/s1/b7937/ZR.ZR.rough.night.later.s3.t190.png,
+2,845,231 bytes, sum 39ff05ec, in memory only. The read at
+rest: all boxes clean; the same frame (0.0 in 100 of 2,070,467
+px; F402 stood); cheek 398 px, jaw 373, under 389, one piece
+each; the ratio inside 0.4597, 0.5076, 0.5136 (F403 stood);
+against my boxes at rest the cheek 0.6245 and 2.19 px, the jaw
+0.8889 and 0.80 px; at the top inside the outlines the twin
+0.0, drawn M 0.995 in 100 in the cheek (F406 stood). BY FACES
+AT REST, in levels, dark px left out: the twin's part one
+1.2642, part two 0.8288, part three's lightness 0.9932; drawn
+M's 1.1055, 1.0120, 0.9874 (F405 stood). BOTH ENDS BY FACES
+(rough, seed 3, rest tick 190 to laugh tick 3671, the same
+texels): the twin's part one 1.2642 to 1.2024 (down 0.062),
+part two 0.8288 to 0.8966 (up 0.068), part three 0.9932 to
+0.9805; drawn M's 1.1055 to 1.0771, 1.0120 to 1.0606, 0.9874
+to 0.9709. The cheek box's lightness: the twin 125 to 137; M
+156 to 167. Px seen: cheek 398 to 371, jaw 373 to 358, under
+389 to 508.
+LEFT OPEN: whether either end is too red (the bar's and the
+eye's); film (under the floor; a rough reading is a rough
+reading); any other tick, seed, light, seat; why the cheek's
+green reads 0.46 of the twin's at both ends where 0.50 was
+painted; why the cheek shows 27 px fewer at the laugh (turned,
+hidden or cut by the burnt field: the read cannot tell); the
+headset, UNKNOWN. NO start stands granted; both starts of this
+hour are SPENT. Nothing named, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
