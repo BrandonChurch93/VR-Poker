@@ -1,0 +1,12 @@
+THE SHEET with today's still (B7851 5), table builder. Disk 1,738 MB. Sent 1:41:19 PM MT, Dec 14.
+
+- Commit 7c8a19b3e14b01f6455d4ce0aee47171144adc93, path kit/notes/b7798/sheet.b7851.jpg (its script sheet.b7851.py beside it; the note a475.md).
+- 1,272 by 2,336 px; 368,700 bytes; sha256 82d8b64fd36f7bb9561c07ae9214131dff3d34c972709ee784a3a6c7a75ed680 (read again from the pushed commit: the same).
+- On it, word for word: "Right: today's tree, 07307998, film (the still from above, Dec 14, seed 1987, hand.before-draw)."
+- The same windows (300 by 240 mm at 2 px a mm), the same boxes of 134 by 63 mm at the same spots (layout.ts is one file on 07307998 and on my scratch: 0 lines differ), the same mm2 printed: T 125, 1,735, 1,686, 146; the lay 77, 1,759, 1,711, 959.
+- Today's still is top.today.png of my mail of 1:40 PM (sha256 9a8019ed..., in 2b36ad3c).
+
+BY MY LOOK ONLY, not measured: at each of the four seats today's still draws two flat bundles, one about each box; at the player's seat a hand lies over part of the second. No head is in it. Looked at whole: no line clipped.
+DIFFERENCE from the first sheet, said so it is not mistaken: the kept still of Dec 5 drew heaps of several stacks about each spot; today's draws two bundles. So my forecast "within 3 px of the kept still's" could not be read: neither stood nor fell.
+NEXT: a measure of how the drawn bundles fill the boxes (by picture, weak; named and forecast in a475.md), then the roll-up of about 1:55 PM, then 45.471's two reads and on up the NOT MET list.
+A picture on scratch; no bar MET. Headset: UNKNOWN. The hold stays FOUND, NOT MENDED.

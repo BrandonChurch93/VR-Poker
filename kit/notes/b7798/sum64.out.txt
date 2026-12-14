@@ -1,0 +1,4 @@
+Sal: union 16943 mm2; paper in window 23580 mm2; (1) union that is paper 95 in 100; (2) paper inside union 68 in 100; (3) middles apart 23.4 mm
+left: union 15278 mm2; paper in window 19132 mm2; (1) union that is paper 94 in 100; (2) paper inside union 75 in 100; (3) middles apart 10.7 mm
+right: union 15301 mm2; paper in window 18746 mm2; (1) union that is paper 95 in 100; (2) paper inside union 78 in 100; (3) middles apart 14.0 mm
+player: union 16016 mm2; paper in window 17279 mm2; (1) union that is paper 84 in 100; (2) paper inside union 78 in 100; (3) middles apart 7.8 mm

@@ -10323,3 +10323,16 @@ A MEASURE, named here before it is made (by picture, weak): in each of the four 
 FORECAST: (1) Sal 80 to 95 in 100, left 80 to 95, right 80 to 95, the player 55 to 85 (the hand); (2) 75 to 95 in 100 at each (skin and cuffs may read as paper: then lower); (3) under 8 mm at the three men's seats, under 25 mm at the player's.
 45.473's "within 3 px of the kept still's" is NOT the thing to measure: the kept still drew heaps of several stacks about each spot, today's draws two bundles; the two do not hold the same things. Said as a forecast that could not be read: neither stood nor fell.
 A picture on scratch; it calls no bar MET. Nothing typed under src. Nothing named, offered or laid.
+
+## 45.476 (1:42:04 PM MT, Dec 14) the measure of 45.475 made (sum64, by picture, weak); a narrower one named and forecast; no start
+READ (sum64.py on /tmp/b7838/top.today.png, the right windows of the sheet):
+- Sal: boxes' union 16,943 mm2; paper in the window 23,580 mm2; (1) 95 in 100 of the union is paper; (2) 68 in 100 of the paper lies in the union; (3) middles 23.4 mm apart.
+- the left seat: 15,278; 19,132; (1) 94; (2) 75; (3) 10.7 mm.
+- the right seat: 15,301; 18,746; (1) 95; (2) 78; (3) 14.0 mm.
+- the player: 16,016; 17,279; (1) 84; (2) 78; (3) 7.8 mm.
+A CHECK of the unions by another road (two boxes of 8,442 mm2 less the common area the sheet prints): 16,807; 15,125; 15,173; 15,925: the picture's are 0.6 to 1.0 in 100 over (the outline's own pixels).
+FORECAST (45.475) beside it: (1) 80 to 95, 80 to 95, 80 to 95, 55 to 85: STOOD at all four (95, 94, 95, 84). (2) 75 to 95 at each: FELL at Sal's (68); STOOD at the other three (75, 78, 78). (3) under 8 mm at the men's: FELL at all three (23.4, 10.7, 14.0); under 25 mm at the player's: STOOD (7.8).
+WHAT (2) AND (3) HOLD: all the window's paper colour, also what is not the two bundles (by my look: a roll with a band beside the left and the right seat's piles, a hand and a cuff, other paper near Sal's). So (3) is not the bundles' own middle. Cause beyond that not named.
+A NARROWER MEASURE, named here first (sum65): only the paper that is joined to the boxes' union through paper pixels (4-neighbours); (4) its area against the union's, in 100; (5) its middle against the union's middle, in mm.
+FORECAST: (4) Sal 105 to 130, left 105 to 125, right 105 to 125, the player 90 to 115; (5) under 6 mm at the men's seats, under 12 mm at the player's.
+A picture on scratch; it calls no bar MET. Nothing typed under src. Nothing named, offered or laid.
