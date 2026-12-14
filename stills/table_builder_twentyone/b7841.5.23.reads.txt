@@ -63,3 +63,9 @@ THE CHECK MADE 2:42:29 PM MT; written 2:43:06 PM MT.
  The three counts in f9d5dee0 are as that paper has
  them. The miss stands as a miss (no command beside
  them when written); no number changes.
+
+MY ROLL-UP IS SENT (after my clock read of 2:45:38 PM
+ MT); it says this read before it is made (its item
+ D). Written 2:46:54 PM MT. The read is made next, the
+ two ranges as named above, to two view files on my
+ disk, NOT pushed.
