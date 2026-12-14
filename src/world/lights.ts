@@ -1630,11 +1630,14 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
             );
             shader.vertexShader = vs;
             const isSalRough = entry.man === "sal" && isRoughTier;
+            const isSalFilm = entry.man === "sal" && !isRoughTier;
             const maskExpr = entry.painted
               ? "float bsMask = smoothstep(0.54, 0.60, diffuseColor.r) * smoothstep(0.20, 0.25, diffuseColor.r - diffuseColor.g) * smoothstep(0.30, 0.36, diffuseColor.r - diffuseColor.b);"
               : isSalRough
                 ? "float bsMask = smoothstep(0.22, 0.28, diffuseColor.r) * smoothstep(0.16, 0.21, diffuseColor.r - diffuseColor.g) * smoothstep(0.18, 0.23, diffuseColor.r - diffuseColor.b) * (1.0 - smoothstep(0.16, 0.22, diffuseColor.g));"
-                : "float bsMask = 1.0;";
+                : isSalFilm
+                  ? "float bsSalG = clamp((diffuseColor.g - 0.096) / (0.231 - 0.096), 0.0, 1.0); float bsMask = (1.0 - bsSalG) / (1.0 + 0.525 * bsSalG);"
+                  : "float bsMask = 1.0;";
             const donnieCompExpr = isDonniePainted
               ? `vec3 bsGrade = vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}) * mix(vec3(1.16, 1.02, 1.02), vec3(${spec.roughComp[0].toFixed(4)}, ${spec.roughComp[1].toFixed(4)}, ${spec.roughComp[2].toFixed(4)}), smoothstep(0.94, 1.02, vBodySkinWorldPos.y));`
               : `vec3 bsGrade = vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)});`;
