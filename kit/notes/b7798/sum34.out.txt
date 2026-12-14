@@ -1,0 +1,14 @@
+(a) into an empty pot, picks 0, 1, 2, 4, 6: flights (counts) [13, 13, 13, 13, 13]; far (mm) [437, 420, 460, 417, 394]; rests at counts [30, 33, 36, 39, 42]
+   rises on one count: 9 (9 in a slide, 0 in a flight); sizes mm [6, 12]; stacks risen 4
+      (12, 'slide', 30, 6)
+      (13, 'slide', 30, 6)
+      (13, 'slide', 33, 6)
+      (10, 'slide', 33, 12)
+      (10, 'slide', 36, 6)
+      (11, 'slide', 30, 6)
+      (11, 'slide', 33, 6)
+      (11, 'slide', 36, 6)
+      (11, 'slide', 39, 6)
+(b) the first man's five at rest, picks 31, 43, 7, 9, 14: flights (counts) [15, 13, 13, 13, 13]; far (mm) [528, 376, 470, 401, 379]; rests at counts [32, 33, 36, 39, 42]
+   rises on one count: 1 (1 in a slide, 0 in a flight); sizes mm [6]; stacks risen 1
+      (11, 'slide', 33, 6)
