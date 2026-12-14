@@ -20,3 +20,38 @@ SEARCH, NAMED BEFORE IT IS MADE
  g1 every line c1 names is under src/scenes/table/.
  g2 the askers outside money.ts are on fewer than
     25 lines.
+
+c1 MADE 4:23:03 PM MT; written 4:23:30 PM MT.
+ None fell. STOOD: g1 (all 14 lines are under src/
+ scenes/table/); g2 (outside money.ts 91, 123, 299,
+ its own pileAt: 11 lines: cards.ts 202, 258, 263;
+ letgo.ts 369; things.ts 420, 446, 685, 1191, 1383,
+ 1916, 1932).
+ KNOWN FROM ENTRIES 62, 64 AND 67: things.ts 420
+ and 446 are pileUnder's and pileAt's own lines;
+ 1191 is layAt (of the place a thing is laid at);
+ cards.ts 202 is pathAt (of the END place of a
+ thing's way, each tick); 258 and 263 are the way
+ home of a thing the player lets go (of its home).
+A CORRECTION to b7944.4a.paper.txt (one line): its
+ head says "Two files were opened"; ONE was, index.ts.
+READS, NAMED BEFORE THEY ARE MADE (the first
+ table's files; git show 07307998:<path> | awk by
+ line, each cut at 230)
+ r1 src/scenes/table/cards.ts lines 168 to 196 (what
+    pathAt gives a thing still waiting).
+ r2 src/scenes/table/things.ts lines 678 to 688.
+ r3 src/scenes/table/things.ts lines 1374 to 1386.
+ r4 src/scenes/table/things.ts lines 1906 to 1934.
+ r5 src/scenes/table/letgo.ts lines 362 to 372.
+ FORECAST
+ g3 pathAt gives a thing whose tick is not past its
+    pathT0 the place it waits at, before line 202 is
+    reached (so the rule is not asked for it while
+    it waits).
+ g4 things.ts 1383 is in the step of ONE free thing
+    and asks of that thing's own place.
+ g5 things.ts 1916 and 1932 ask of a lying thing's
+    own place after something near it has moved.
+ g6 letgo.ts 369 asks of a place a let-go thing is
+    bound for.
