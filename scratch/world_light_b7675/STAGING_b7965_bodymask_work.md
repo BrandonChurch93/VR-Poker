@@ -19,3 +19,13 @@
 - tests/world.sal.bodymask.test.ts:23-27 -> public/assets/men/sal-{body,head}.film.glb, public/models/{room/room,table/table}.film.glb, config/look.json [PRESENT]
 - tools/lib/frozen.mjs:50,63,110 -> index.html (test -f TRUE, test -L FALSE), vite.config.ts, public/ (served via serveDirs) [PRESENT]
 - tools/lib/paths.mjs:62 -> .tools/browsers [PRESENT]; vite.config.ts:95 -> config/showcase.json [PRESENT]
+
+## B7968 Item 3(b) Amendment (after cp -r references/approved)
+- Added by cp alone (real copy, never symlink): references/approved/ (75 MB); all 16 config-driven paths in CONFIG_PATHS_b7968.md now PRESENT by test -e.
+- Home references/approved check BEFORE and AFTER cp: git status --short references/approved printed nothing; all 15 MANIFEST.sha256 sums printed OK.
+- Staging work folder total: 105 MB (/dev/shm/b7965_bodymask_out/work).
+- Raw df -m /dev/shm: tmpfs               3979   430      3549  11% /dev/shm
+
+## B7968 Item 3(c): pipeline/ reads and all-except-pipeline staging rule
+- By file (non-comment rg 'pipeline/' over src/, tests/world.sal.bodymask*, tools/lib/, vite.config.ts): ONLY 2 files under pipeline/ are read: (1) src/faces/rest.ts:4 imports pipeline/blender/sal/sal.json (build); (2) tests/world.sal.bodymask.helpers.ts:17 reads pipeline/look/film-lab-record.json (test runtime).
+- Staging holding every top-level entry EXCEPT pipeline/ (MEASURED by du -smc): 1,263 MB (plus <0.01 MB for those 2 pipeline/ JSONs) vs 3,549 MB free in /dev/shm (fits with ~2,286 MB spare — a clean 1-folder-exclusion rule instead of hand-picked lists).
