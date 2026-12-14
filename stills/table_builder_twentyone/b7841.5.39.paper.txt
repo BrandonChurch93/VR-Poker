@@ -1,0 +1,90 @@
+MY OWN DEFAULT, ENTRY 39: ON THE TOP, IN SIX POTS, ALL
+THE PIECES OF THE POT ARE DRAWN SETTING OFF ON ONE
+TICK. The table's second builder. Written 3:15:20 PM
+MT, Monday December 14. By sum on three prints in
+hand; no start; no removal; nothing typed in any file
+of record. One seed (2). The rule, the tool and the
+forecasts were pushed first (b2515239: b7841.5.39.
+reads.txt and b7841ap.py.txt). BESIDE EVERY NUMBER: my
+probe gives a piece no further row after 8 still
+counts (the top's by its later rule, OLD's and N's by
+its earlier; the three pieces that rule stops early
+are left out on all three: e9c5898a); cast by my
+probes' prints; NOT CAST by the first table. Headset:
+UNKNOWN. OLD and N are my scratch trees; nothing is
+offered.
+
+THE RULE: entry 38's ticks per piece (e8111989), after
+ the pot's tick; by pot the least and the most over
+ its pieces, and on how many different ticks the
+ drawn leaves.
+
+MEASURED: python3 /tmp/b7841ap.py > /home/user/prints/
+ b7841ap.raw.txt, run once 3:14:52 PM MT, exit 0, 39
+ lines, sha256 9b2fc573cd4e9be52c6603e5c377c0f92b7029
+ 8aa6bc61833ad22d1c522c6f4b (the raw is not pushed).
+ The thing's ticks are the same on the three prints.
+
+ THE SIX POTS (ticks after the pot's tick, least to
+ most)
+  pot      THING     THING AT   DRAWN LEAVES        DRAWN AT ITS END
+ (pieces)  LEAVES    ITS END    TOP      | OLD      TOP      | OLD
+  15,661   2 to 101  33 to 130  5 to 5   | 5 to 101 19 to 26 | 24 to 118
+   (34)                         1 tick   | 33 ticks
+  22,653   2 to 41   31 to 70   4 to 4   | 4 to 41  16 to 22 | 17 to 54
+   (14)                         1 tick   | 14 ticks
+  39,446   2 to 50   31 to 79   3 to 3   | 3 to 50  14 to 21 | 21 to 65
+   (17)                         1 tick   | 17 ticks
+  48,545   2 to 44   31 to 73   4 to 4   | 4 to 44  15 to 21 | 19 to 60
+   (15)                         1 tick   | 15 ticks
+  52,447   2 to 32   31 to 61   2 to 2   | 2 to 32  15 to 19 | 18 to 47
+   (11)                         1 tick   | 11 ticks
+  62,095   2 to 35   31 to 64   2 to 2   | 2 to 35  14 to 19 | 17 to 49
+   (12)                         1 tick   | 12 ticks
+  N gives OLD's numbers in these six but one: in the
+  pot at 48,545 its drawn is at its end 21 to 60.
+
+ THE OTHER SIX (the same on the top, OLD and N, but
+ N's drawn end in the pot at 57,687: 73 to 77)
+   8,548  (4)  2 to 11   31 to 40   37 to 37  60 to 62
+  28,736  (9)  5 to 32   34 to 61   25 to 45  69 to 74
+  33,632 (20)  2 to 59   31 to 88    2 to 59  31 to 88
+  43,848 (14)  2 to 41   31 to 70   37 to 37  57 to 63
+  57,687 (21)  2 to 65   31 to 94   26 to 46  69 to 77
+  69,812 (26)  2 to 77   31 to 106   2 to 77  31 to 106
+  the drawn leaves on 1, 2, 20, 1, 2 and 26 different
+  ticks in these.
+
+WHAT STANDS FROM THIS
+ a. On the top, in the six pots, every piece of the
+    pot is drawn leaving on ONE tick (5, 4, 3, 4, 2, 2
+    after the pot's tick) and all are drawn at their
+    end by tick 26, 22, 21, 21, 19, 19, while their
+    things leave one after another over 30 to 99
+    ticks and are at their ends from tick 31 or 33 to
+    tick 61 to 130.
+ b. On OLD and N in the same six the drawn leaves on
+    as many ticks as the pot has pieces (33 for 34 in
+    the pot at 15,661), the last on the tick the last
+    thing leaves; and the drawn ends spread over 29
+    to 94 ticks, where the top's spread over 4 to 7.
+ c. This goes with cc506ca0: the tick of the night
+    with the most pairs drawn in one another on the
+    top, 15,679 with all 34 pieces of the pot at
+    15,661 in some pair, is 18 ticks after that pot's
+    tick: after all 34 have been drawn leaving (5)
+    and before the first is drawn at its end (19).
+ d. In four of the other six pots the drawn leaves on
+    1 or 2 ticks as well, but AFTER the things have
+    begun (25 to 46), on all three trees alike.
+
+FORECASTS
+ FELL: R3 in its least in three pots (5, 4, 4 for 2).
+ STOOD: R1, R2, R4.
+
+WHAT THIS PAPER DOES NOT TELL
+ Which line sets all the drawn off on one tick on
+ the top, or holds each to its thing on OLD (not
+ read). What is seen from a seat. More than one seed.
+ Any bar. FOUND, NOT MENDED; nothing chosen, offered
+ or laid.

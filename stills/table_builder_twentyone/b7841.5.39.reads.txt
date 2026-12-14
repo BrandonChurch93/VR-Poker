@@ -27,3 +27,13 @@ row after 8 still counts (the top's by its later
 rule, OLD's and N's by its earlier; the three pieces
 left out); NOT CAST by the first table. Headset:
 UNKNOWN.
+
+THE TOOL RUN 3:14:52 PM MT, exit 0, 39 lines; written
+ 3:15:20 PM MT.
+FALLEN, written before anything further:
+ R3 FELL in its least in three pots: on OLD the
+    drawn's first leaving tick is 5, 4 and 4 where
+    the thing's is 2 (15,661; 22,653; 48,545), more
+    than 1 apart; the most are the thing's in all
+    six (101, 41, 50, 44, 32, 35).
+ R1, R2, R4 STOOD.

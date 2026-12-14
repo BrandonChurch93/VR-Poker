@@ -87,3 +87,8 @@ THE PLAIN PAGE, FIVE LINES MORE, written 3:14:14 PM MT:
  ticks before its thing; OLD's leaves on the thing's
  tick; the thing goes the same on both. No other line
  is changed but the time in its head.
+
+THE PLAIN PAGE, ONE LINE MORE, written 3:15:38 PM MT:
+ into the five lines of 182110a1, from b7841.5.39.
+ paper.txt: "ALL THE POT'S PIECES ON ONE TICK". No
+ other line is changed but the time in its head.
