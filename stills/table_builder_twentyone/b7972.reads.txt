@@ -51,3 +51,20 @@ ONE LOOK MORE, NAMED BEFORE IT IS MADE
  FORECAST
  a4 neither is a copy of a mail of mine to the
     lead.
+
+A4 MADE 4:46:24 PM MT; written 4:46:59 PM MT.
+ a4 STOOD (each is 32 lines and begins "RUN v4.1.12
+ /home/user/workspace/VR-Poker": a run print). SO
+ a1 STANDS: no copy of a mail of mine is kept as a
+ file; which mail carried which row is not told by
+ anything in my hand.
+FOR 3 (b), ONE SEARCH OF MY OWN PAPERS, NAMED BEFORE
+IT IS MADE (has a paper of mine the MB of a tree
+laid apart from the home tree)
+ B1 cd /home/user/prints; ls | grep -v -i KEY | grep
+    -E 'paper|reads' | xargs grep -n -i -E
+    'worktree|work tree|tree apart|second tree' |
+    cut -c1-150 | head -12
+ FORECAST
+ b1 no paper of mine gives the MB of a tree laid
+    apart.
