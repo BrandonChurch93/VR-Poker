@@ -1,0 +1,32 @@
+MY OWN DEFAULT, ENTRY 48 (set down here; B7905 1 b: a
+read by file, forecast first, said in my next mail):
+WHETHER THE TOP'S onMoveOf HANDS stepsOnMove's ANSWER
+TO withNamedTouch, AND WHAT namedTouchOf NAMES (entry
+47 left both NOT READ: 90ee9145). The table's second
+builder. Written 3:30:37 PM MT, Monday December 14. No
+start; no removal; nothing typed in any file of
+record; the files are the first table's builder's
+and I send him nothing. No file of the men's or the
+hands' is opened.
+READS BY FILE, NAMED BEFORE THEY ARE MADE:
+ c1 git show 07307998:src/scenes/table/onmove.ts |
+    grep -n -e 'onMoveOf' -e 'withNamedTouch' | cut
+    -d: -f1 : line numbers alone.
+ r1 the same file from line 143 to line 178, each
+    line cut at 260 (my page reads its lines 167 to
+    170 already; onMoveOf is forecast inside).
+ c2 git show 07307998:src/scenes/table/handsteps.ts |
+    grep -n -e 'namedTouchOf' -e 'registerTouchTick'
+    | cut -d: -f1 : line numbers alone.
+ r2 handsteps.ts on the top: 26 lines from 12 lines
+    before the line c2 gives for "export const
+    namedTouchOf" (found by grep -n 'export const
+    namedTouchOf' | cut -d: -f1), each cut at 260.
+ FORECAST
+ a1 onMoveOf lies inside lines 143 to 178, and it
+    hands stepsOnMove's answer to withNamedTouch.
+ a2 withNamedTouch is named on 3 lines or fewer in
+    onmove.ts.
+ a3 namedTouchOf asks a namer kept by seat (set by
+    registerTouchTick) and gives null where no namer
+    is kept.
