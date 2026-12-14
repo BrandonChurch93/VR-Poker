@@ -1,0 +1,24 @@
+MY OWN DEFAULT, ENTRY 23 (set down here): A FURTHER
+READ BY FILE OF THE TABLE'S OWN LINES LEFT NOT READ IN
+f9d5dee0: placeOnMove and landingTickOf (handsteps.ts)
+and pathAt and pathEnd (cards.ts), on the joined top
+07307998, by git show. The table's second builder.
+Written 2:41:57 PM MT, Monday December 14.
+ B7883 5 granted ONE read by file; that one is made
+ (f9d5dee0). This would be a second. By B7525 2 it is
+ SAID TO THE LEAD BEFORE IT IS MADE: it goes in my
+ roll-up as my default, and the read is not made
+ before that mail is sent; a NOT GRANTED stops it.
+ The files are the first table's builder's; I send
+ him nothing; no file of the men's or the hands'.
+NAMED BEFORE IT IS MADE: a SEARCH alone (name and line
+ number, no line shown): git grep -n -o -E on 07307998
+ in src/scenes/table/handsteps.ts and src/scenes/table
+ /cards.ts for: export const placeOnMove, export const
+ landingTickOf, export const pathAt, export const
+ pathEnd, export const wayLeftOf, export const
+ wayShareOf; and the line count of cards.ts.
+ FORECAST
+ x1 each of the first four names is found once.
+ x2 placeOnMove and landingTickOf lie between lines
+    170 and 450 of handsteps.ts.
