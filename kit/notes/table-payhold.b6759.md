@@ -8541,3 +8541,9 @@ Nothing named, offered or laid. No bar MET.
 SEEN: the home way of a thing let go is goHomeUnlet (l.2121) to liftedWay (l.1805), which reads standingOf's list (l.2146, l.177): my word of 9:46 AM stands for it. sendTo (l.2185) is another way: it reads every thing on the table (l.2214 to l.2222), the box as top 50 mm in a circle of 71 mm, not the lid.
 READS NAMED NOW: letgo.ts whole, by line as needed; queries.ts by grep "release|letGo\(|sendTo\(|heldBy" and the lines found.
 Nothing named, offered or laid. No bar MET.
+
+## 45.262 (10:04:25 AM MT, Dec 14) B7790 4 (i) to (v) ON PAPER: kit/notes/b7790/PAGE.md, lid.diff.txt (28 in, 7 out, four files; NOT TYPED, NOT TYPE-CHECKED), lowest.on352.diff.txt. No start; no line typed under src
+PUT RIGHT: my "about 14 lines" and "about 10" of 9:46 AM FELL: written out they are 28 in, 7 out, and 18 in, 4 out for the fall and the home way.
+PUT RIGHT: my sum's "as typed" column for bad9bef0 rested on the list's order being the order sent; money.ts l.156 sends the highest first: it is not.
+No sum17 was made: (iii) is by line and by arithmetic.
+Nothing named, offered or laid. No bar MET.
