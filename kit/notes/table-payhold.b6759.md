@@ -9147,3 +9147,9 @@ SAID: 45.316 and the 10:58:20 AM mail already hold "the drawn card 1.20 mm high,
 NAMED before the read: rg -n of "deck" over src/scenes/table/draw.ts (is a card of the deck drawn by its own row, or the deck as one piece), and the lines found.
 NAMED before the sum (by hand, weak): a deck of 52 at a step of 0.3 mm, each drawn 1.20 mm high about its middle (45.316). FORECAST: if drawn one by one, 51 + 50 + 49 = 150 pairs of cards in one another in height by 0.9, 0.6 and 0.3 mm over the whole face; the two lowest cards' feet 0.45 and 0.15 mm under the felt's top; the drawn deck's top 16.05 mm over the felt against the boxes' 15.6. If draw.ts draws the deck as one piece or draws only its top card, the count is 0 and the forecast FELL.
 Nothing named, offered or laid. No bar MET.
+
+## 45.333 (11:13:51 AM MT, Dec 14) the read of 45.332 made: no line of draw.ts holds "deck" (rg -n -i, 0 hits). A further read named
+So by that word draw.ts has no case of its own for the deck. Whether every card of the list gets its own row is not shown by a word that is absent.
+NAMED before the read: src/scenes/table/draw.ts l.1925 to l.1990 (which things of the list get a row and which are passed over), and rg -n of "spotOf|\.where|faceUp|isCard" over that file.
+FORECAST: every thing of the list whose where is not "away" gets a row at its own place; a card in the deck is not passed over; so the deck is drawn as 52 rows.
+Nothing named, offered or laid. No bar MET.
