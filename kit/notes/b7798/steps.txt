@@ -55,3 +55,7 @@
 2026-12-14 16:24:38 MST | 55 | about to: (b) test 4: tests/scene.sal.serve.test.ts by git show 6ce09820 alone: l.756 to l.778 and l.1018 to l.1040 (about l.764 and l.1025, servePoseAt; cut at 240 characters); rev-parse of its blob at both tops; no file made
 2026-12-14 16:25:03 MST | 56 | about to: draft paper 45.649 (a649.md): (b) the serve group, four tests read (steps 52 to 55): YES, NO or NOT TOLD BY FILE with the line; file it with paper2.sh and the log (file made: a649.md alone)
 2026-12-14 16:25:03 MST | 57 | about to: file paper 45.649 with paper2.sh, the log beside it
+2026-12-14 16:25:06 MST | 58 | about to: (b) test 5: tests/table.landing.test.ts by git show 6ce09820 alone: l.20 to l.62 (the test that holds l.59, arcOver; cut at 230 characters); rev-parse of its blob at both tops; no file made
+2026-12-14 16:25:13 MST | 59 | about to: (b) test 6: tests/table.serve.arcs.test.ts by git show 6ce09820 alone: l.40 to l.100 (about l.73 and l.81; cut at 260 characters); rev-parse of its blob at both tops; no file made
+2026-12-14 16:25:41 MST | 60 | about to: draft paper 45.650 (a650.md): (b) the arcs group, two tests read (steps 58, 59): table.landing l.59 NO; table.serve.arcs l.87 YES (it can change; red or not NOT TOLD); file it with paper2.sh and the log (file made: a650.md alone)
+2026-12-14 16:25:41 MST | 61 | about to: file paper 45.650 with paper2.sh, the log beside it
