@@ -3,7 +3,7 @@
 The seam-interpolation line below (Case B: skin-to-cuff mixed triangles) is **CORRECTED** by direct GLB binary parse (see `PAPER_b7858_item5_cuff_reconciliation_and_bsmask.md`, commit `74cf5f94f6`):
 - **Donnie (`public/assets/men/donnie-body.rough.glb`, `donnie_painted`)**: **CORRECTED — `0` mixed triangles of `8,362`** (`1,660` all-1, `6,702` all-0, `0` mixed).
 - **Vince (`public/assets/men/vince-body.rough.glb`, `vince_painted`)**: **CORRECTED — `0` mixed triangles of `6,456`** (`2,492` all-1, `3,964` all-0, `0` mixed).
-- The sRGB-vs-linear fork (Case A) remains open with the men's builder per B7874 Item 4.
+- **Case A (B7877 Item 2 & 6)**: the paint is read as stored, by file, on `0743e0b4` (`three 0.185.0` `GLTFLoader` + `color_vertex`/`color_fragment`), so `bsMask = 1.0` on all painted skin of Donnie (`1,338` verts) and Vince (`1,784` verts); our branch's `lights.ts` does not differ from `0743e0b4` in `menBodySkinV3` (`bsMask` / `color_fragment` / `lights_fragment_end`).
 
 ---
 
