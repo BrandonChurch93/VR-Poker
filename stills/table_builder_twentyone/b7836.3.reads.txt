@@ -38,3 +38,34 @@ ROUND 1, named before it is made:
     public/assets/men differing: 0.
  h5 the config files named: the same.
  h6 EXIT 0 inside 120 s.
+
+ROUND 1 MADE 12:49:47 PM MT: EXIT 0 in 18 s (b7836a.raw.txt,
+ 362 lines by wc -l); read by me in two cuts of my own
+ print (the first 150 lines; then from line 301, the lines
+ not naming a src file reached). Written 12:50:17 PM MT.
+FALLEN, written before any further read:
+ h1 FELL: 299 files reached by imports (I wrote 15 to 80).
+    The test's imports reach the whole game.
+ h3 FELL: of the files reached, 2 DIFFER between 1679c4e3
+    and 07307998: src/scenes/table/handsteps.ts and
+    src/scenes/table/money.ts.
+ h2 STOOD (2 files differ in all, both under
+    src/scenes/table); h4 STOOD (0; 0); h5 STOOD (the same;
+    vitest.config.ts is not in the tree); h6 STOOD.
+ A MISS OF THE TOOL: under "packages and aliases" it prints
+ three strings that are no names (matched in a string or a
+ remark at src/ui/cards.ts:441, src/faces/live.ts:624,
+ src/shop/roughthing.ts:668): two or three words each of
+ files not mine, against "names and line numbers alone".
+ They stand in the raw print as printed; I name them in no
+ paper or mail.
+
+ROUND 2, named before it is made (git alone; my own print):
+ a. grep -n of my own print b7836a.raw.txt for the two
+    names (the lines "first from").
+ b. git diff --stat 1679c4e3 07307998 (2 names and the
+    counts of lines); git merge-base --is-ancestor each
+    way (exit codes); git rev-list --count each way.
+ c. git log --format='%h %an %s' cut at 100 columns for
+    07307998..1679c4e3 and 1679c4e3..07307998, 12 lines
+    each at most.
