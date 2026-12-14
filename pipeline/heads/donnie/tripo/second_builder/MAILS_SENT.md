@@ -2888,3 +2888,18 @@ four, FALLS (the red-over-green half by 0.0202). THE SETTING OF (b): the
 three, HOLDS both ways by 0.000058; all four, FALLS (the half by 0.0062).
 Of 30,375 settings round them 742 hold the three, NONE all four. No bar
 MET. By pgrep nothing runs. 3 (i) follows.
+
+## Mail on B7820 3 (i), words committed before sending, 11:48 AM MT Dec 14
+(149 words by wc -w)
+
+B7820 3 (i) on paper, 11:48 AM MT, root 1968 MB free. MISSES first: the
+line as I typed it is in NO kept file; I do not rebuild it from memory.
+B7816_2's "25 s late before any work of mine" is too wide. Paper 25a999630,
+item 5e1c67bdf. WHAT RAN: the film laugh alone; ready 13.8 s, tick 3671 at
+14.7 s, the still AWAITED 125.6 s and not back; wall 140.3 s; exit 1; 144 s
+of 420. Kept film stills took 99.6 to 100.9 s. THE WALL: the tool's 4th
+argument, from the tool's own start; it bounds ONE launch whole (server,
+load, step, still). The script sets it (145 less 5), not the command line.
+THE LINE as it should be is in the paper, whole: detached, nothing beside
+it. Whether it gives the still: NOT KNOWN. No bar MET. By pgrep nothing
+runs. More follows.
