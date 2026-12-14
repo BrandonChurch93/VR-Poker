@@ -179,3 +179,18 @@ ROUND 7 as made, written at 9:34:38 AM MT
   straight line within 0.01 mm (Vince's and Donnie's). Written into
   the fan's paper as its part G; two of its forecasts are changed
   by it and marked there.
+
+ROUND 8, named at 9:35:02 AM MT, before it is made: two numbers the
+ fan's paper has as UNKNOWN (the night's largest step and the
+ night's farthest standing card on its way), from a kept print
+ of mine, no start
+ 8a. my kept print b7474.p2.nine.cea4e0a2.raw.txt (371,924 bytes,
+     the nine files run on my scratch cea4e0a2 on Dec 12, among
+     them table.fansteps): a search for "ON ITS WAY" and for
+     "steps of the men's cards in fan and row" (line numbers
+     alone), then those lines, each cut at 1,400 letters, 4 lines
+     at the most.
+ FORECAST: each is found once; the largest step by the table is
+ under 60.0 mm and at or over 48.7; Sal's farthest on its way is
+ under 250.0 mm and at or over 166.1.
+ Nothing else is read in this round.
