@@ -1,0 +1,19 @@
+pieces in the 12 pots: 200; with a tick before the end tick: 200; pieces R changes at all: 11; pieces R changes on the end tick itself: 11
+step onto the end tick over 6 mm: N 0 pieces (down 0, up 0); S_N 7 pieces (down 2, up 5)
+largest step onto the end tick: N 5.81 mm; S_N 17.81 mm
+over 6 mm on S_N and not on N: 7 pieces
+   stack.Donnie.5 of 22653, end tick 22707: before 796.72; N 797.00 (step +0.28); S_N 785.00 (step -11.72); last height 785.00
+   stack.Vince.5 of 22653, end tick 22705: before 790.81; N 785.00 (step -5.81); S_N 773.00 (step -17.81); last height 773.00
+   stack.Donnie.17 of 48545, end tick 48579: before 814.67; N 815.00 (step +0.33); S_N 821.00 (step +6.33); last height 821.00
+   stack.Donnie.0 of 52447, end tick 52478: before 826.71; N 827.00 (step +0.29); S_N 839.00 (step +12.29); last height 839.00
+   stack.Donnie.18 of 52447, end tick 52472: before 820.83; N 821.00 (step +0.17); S_N 827.00 (step +6.17); last height 827.00
+   stack.Vince.5 of 52447, end tick 52465: before 814.79; N 815.00 (step +0.21); S_N 821.00 (step +6.21); last height 821.00
+   stack.You.13 of 52447, end tick 52475: before 820.76; N 821.00 (step +0.24); S_N 833.00 (step +12.24); last height 833.00
+over 6 mm on N and not on S_N: 0 pieces
+R changes the end tick and the step is over 6 mm on both or on neither: 4 pieces
+   stack.Donnie.8 of 48545, end tick 48571: before 814.84; N 815.00 (step +0.16); S_N 809.00 (step -5.84); last height 809.00
+   stack.Vince.14 of 48545, end tick 48575: before 820.83; N 821.00 (step +0.17); S_N 815.00 (step -5.83); last height 815.00
+   stack.Donnie.18 of 62095, end tick 62135: before 826.71; N 827.00 (step +0.29); S_N 821.00 (step -5.71); last height 827.00
+   stack.You.2 of 62095, end tick 62115: before 802.91; N 803.00 (step +0.09); S_N 797.00 (step -5.91); last height 797.00
+the tick before the end tick over the last height: over 6 mm on 2 pieces; over 12 mm on 1; under by over 6 mm on 6; within 1 mm on 183; the largest over 17.81 mm; the largest under 12.29 mm
+the end tick itself over the last height on N: 0 on 188 pieces; 6 on 4; 12 on 2; 18 or more on 0; under on 6; other 0

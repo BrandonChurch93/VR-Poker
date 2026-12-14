@@ -195,3 +195,15 @@ TICK, ON N AND UNDER R
  r5 the largest step onto the end tick: N under 12 mm; S_N
     17.81 mm.
  r6 EXIT 0 inside 60 s.
+
+THE RUN, made 12:33:08 PM MT: EXIT 0 in 0 s (b7824r.raw.txt,
+ 19 lines by wc -l). Written 12:33:22 PM MT.
+FALLEN, written before any further read or run:
+ r2 FELL in part: of the 7 pieces over 6 mm on S_N and not
+    on N, 2 step down and 5 step UP (I wrote each a step
+    down). The count 7, the three names and the 0 the other
+    way STOOD.
+ r4 FELL in part: the end tick over the last height on N is
+    6 or 12 on 6 pieces (I wrote 7 to 30) and UNDER on 6 (I
+    wrote 0). 0 on most STOOD (188 of 200).
+ r1, r3, r5, r6 STOOD.
