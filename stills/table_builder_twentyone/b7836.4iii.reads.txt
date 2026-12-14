@@ -19,3 +19,28 @@ not in the repo; no name with KEY):
     and of af18aafd (57/190, 59/196, 59/197, 58/198) come
     of two tools, n or p and r; each holds a "last" that
     carries a piece's last row forward.
+
+ROUND 1 MADE 12:57:53 PM MT, as named: 14 tools. Written
+ 12:58:06 PM MT.
+FALLEN, written before any further read:
+ x1 FELL in part: by their own first lines the counts of
+    0be61a70 are tool p's and those of af18aafd tool s's
+    (I wrote r); p holds NO line with "pairs", "last" or
+    "carr", so how it counts is not told by this search.
+    The pairs from under and from over are first counted
+    in tool i ("as the read counts them"), the pairs at
+    one height at a pot's last tick in tool j.
+
+ROUND 2, named before it is made (my own tools):
+ /tmp/b7824i.py lines 1 to 103, /tmp/b7824j.py lines 1 to
+ 54, /tmp/b7824p.py lines 1 to 95, each cut at 170 columns.
+ FORECAST
+ x2 tool i counts a pair on a tick only against pieces "at
+    their end", taking each such piece's place from a
+    table held by piece (its last row seen), with no test
+    that the piece has a row ON that tick: carried.
+ x3 tool j takes each piece's last row of the pot as its
+    place "at the last tick": carried for every piece
+    whose rows end before the pot's last tick.
+ x4 tool p takes its counting from tool i's lines or the
+    same lines copied.
