@@ -1,0 +1,9 @@
+PAPER.B7940.231 (men_builder, 4:12 PM MT, Dec 14). A LINTER OR A FORMATTER AS A READER OF REMARK LINES, by file at 07307998 (git ls-tree of the top level, git show of package.json l.10 to 70 and of word lines of tools/gate.mjs), and awk on my two copies. No start. NOTHING IS MET.
+MISSES FIRST: none new that I know. The word "max" in (v) matched only maxBuffer (5 lines of tools/gate.mjs printed, l.103, 159, 178, 238, 317); a poor word, it told nothing.
+FORECASTS: CV1 STOOD. CV2 not put to the proof (no such tool).
+BY FILE
+- Top level (27 names): no file named for eslint, prettier, biome, dprint, oxlint or editorconfig. So (u) had nothing to read.
+- package.json scripts, l.10 to 70 (59 scripts): none runs a linter or a formatter; of the words eslint, prettier, biome, dprint, oxlint, lint, format: 0 lines in package.json. The checks by script are "test" (vitest run, l.68), "typecheck" (tsc --noEmit, l.69), "gate" (node tools/gate.mjs, l.14), "parts" (l.48), "sound:played" (l.58) and their like.
+- tools/gate.mjs: of lint, prettier, eslint, format: 0 lines.
+- The twelve lines' lengths, old then new: l.3 101, 90; l.4 100, 97; l.5 101, 97; l.6 24, 107; l.11 95, 94; l.12 41, 93. The longest line of each copy is l.95, 153 letters, a code line the cut does not touch. So no rule on a line's length, if one stood anywhere, could tell the copies apart by their longest line: the new remark's longest line (107) is under the file's longest (153) in both.
+SEEN BESIDE IT, NOT READ: package.json l.12 "prepare" sets git's hooks path to tools/hooks. A hook is a reader my greps did not ask by name. It is the next read (FORECAST.B7940.232).
