@@ -46,3 +46,15 @@ ROUND 2 AS MADE (11:55:54 AM MT): f, g, h, i read as named; h's
  The runner /tmp/b7824.sh is written and parsed (bash -n,
  exit 0; a parse is not a start); it is pushed beside this
  as b7824.sh.txt before it is run.
+
+AFTER THE START (12:12:29 PM MT). The turn ended on the system's
+ notice at about 12:08 PM while the start ran; it ran on by
+ itself and ended at 12:11:19 PM.
+ A MISS: on coming back I printed b7824.run.txt whole and
+ the last 8 lines of the start's print, with the line count,
+ before a line here named them.
+ROUND 3 (the start's own print; nothing is started)
+ j. /home/user/prints/b7824.headdrawn.1679c4e3.raw.txt, 31
+    lines, whole, each line cut at 330 letters.
+ k. In it: grep -c for lines holding a check mark, a cross,
+    FAIL, Error or Timeout; counts alone.

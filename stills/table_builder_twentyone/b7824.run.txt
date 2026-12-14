@@ -1,0 +1,7 @@
+BEFORE at 11:56:16 AM: approved 0 lines, 15 OK; available 7169 MB (the available column); / 7686 MB; tests/men.headdrawn.test.ts is on 1679c4e3
+TREE 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a at 11:56:17 AM, changes 0, zz 0, running 0
+THE ONE START: CUT BY THE TIME BOUND at 900 s (bound 900 s); EXIT 143; END 12:11:19 PM, 902 s by the wall; available at the least 6569 MB, now 7150 MB (the available column), read each second; disk at the least 7659 MB, now 7660 MB free on /, read each second
+LINES: 1s:3 8s:7 10s:11 232s:16 620s:21
+ROWS: 
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 12:11:20 PM, changes 0, zz 0, running 0, approved 0 lines, 15 OK
+ALL DONE
