@@ -1,0 +1,10 @@
+FORECAST.B7843.42 (men_builder, 01:06 PM MT, Dec 14): item 2 of B7843 DONE; a widening of .41's read for item 3. Pushed before the read.
+ITEM 2, MEASURED 1:05 PM: ls-remote shows 07307998cb2eca1b0b812caa47e09c7a6c1c002a as the tip of THREE refs: refs/heads/agent/whole-game-local-not-offered-3, agent/whole-game-upper and agent/whole-game-upper-unread-2. I fetched agent/whole-game-upper alone, depth 1, no blobs, into the throwaway bare repo /dev/shm/men_builder-b6106/b7843/top.git: rc 0, 1 s, 1 MB in /dev/shm, / 1,672 MB before and after, my clone untouched (no promisor key, git status 0 lines). FETCH_HEAD is 07307998, committed 2026-12-12 6:26 AM MT.
+ - src/scenes/donnie/built/played.ts at 07307998: blob 84eaa8227e32. THE SAME as on my base.
+ - src/scenes/sal/puppet/system.ts at 07307998: blob 9c842bd31c84. THE SAME as on my base.
+ - tests/men.keptpay.test.ts does not exist at 07307998 (the name is free there).
+ So the two changes, typed on 0743e0b4, touch files that are byte for byte the top's. What else differs between 0743e0b4 and 07307998 (the tests around them, the men's folder) is NOT READ: only two blob names were asked. I1 STOOD (three refs, one tip; not main, which is 370d6d73). I2 STOOD. I3 STOOD for both.
+ MISS: 07307998 is of Dec 12; main (370d6d73) is another line and NOT READ. I do not know which is "today's top"; B7843 names 07307998 and I read that.
+OF .41, item 3: J1 STOOD (package.json 69: "typecheck": "tsc --noEmit"). J2 FELL on the number: the one print my B7 papers hold is 8.915 s (PAPER.B7755.7 13: timeout -k 5 300 npm run typecheck, 11:29 AM Dec 13, on scratch/men_builder-b7750-p3w by a switch in place, exit 0).
+READ, a widening, at most 30 lines: in out/work/men/b6036, rg -n "typecheck" over every paper of mine, only lines that also hold a number of seconds (30 lines at most, cut at 260): is there a longer print than 8.915 s.
+FORECAST: K1. An older paper holds a typecheck of 20 to 120 s (a cold one). 4 in 10. If the longest is 8.915 s the bound is twice that, 17.83 s, which I round UP to 18 s and say so; a cold typecheck on a tree switched in place may be cut by it: 3 in 10.
