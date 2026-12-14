@@ -10302,3 +10302,15 @@ FORECAST, before the start:
 - the record names 07307998 in full with no +changes; exit code 0.
 - the picture: the four seats' piles as the kept still has them within 3 px at 536.9 px a metre, if the camera of table.top and the pile spots are today what they were on Dec 5 (layout.ts not compared between the two trees: UNKNOWN).
 A picture on scratch; it calls no bar MET.
+
+## 45.474 (1:39:44 PM MT, Dec 14) B7851 5: THE ONE START CAME HOME: one try, exit 0, no cut; the numbers; the forecast beside them
+RUN: /dev/shm/b7798/run.today.sh as pushed in 9b942176. Floors at the start: disk 1,747 MB, memory 7,333 MB, pgrep 0, tree clean. /home/user/wt at 07307998cb2eca1b0b812caa47e09c7a6c1c002a detached, status 0 lines before and after; back on scratch/ask1205 8f1ae744, status 0 lines; no ref written.
+BEGUN 1:36:20 PM, ENDED 1:39:06 PM: 165.6 s for the whole command, exit code 0, not cut, not stopped. Its print: "loaded 19.9 s, first drawing 138.0 s" (the 19.9 s holds the build and the load). Least disk 1,733 MB; least memory 4,745 MB free; disk after 1,744 MB; pgrep 0 after; out/work/site holds 0 names after.
+WRITTEN: /tmp/b7838/top.today.png, 2,720 by 1,530, 3,869,742 bytes, sha256 9a8019edb094962da41ba5d82190630c8910341082b951e0a45016bf02041808; its record: commit "07307998c" (nine characters), no "+changes", view table.top, film, 16 samples, seed 1987, preset hand.before-draw, frame 33, made Dec 14, 2026, 1:39 PM MT; the log; my watch. Copies pushed with this paper under kit/notes/b7798/ (top.today.png, top.today.png.record.json, top.today.log, top.today.watch.txt).
+FORECAST (45.473) beside it:
+- seconds 150 (80 to 330): 165.6: STOOD. Build 15 to 45 and load 5 to 15 (together 20 to 60): 19.9: FELL by 0.1 s. First drawing 50 to 250: 138.0: STOOD. A cut 1 in 8: none.
+- least memory 4,900 (3,800 to 6,300): 4,745: STOOD. Least disk 1,725 (1,690 to 1,742): 1,733: STOOD. After 1,735 to 1,746: 1,744: STOOD.
+- exit code 0: STOOD. "The record names 07307998 in full": FELL (it holds nine characters; the full hash is my script's print). No +changes: STOOD.
+- "the piles within 3 px of the kept still's": NOT MEASURED yet; it comes with the sheet.
+SAID: the start held a build of the site into out/work/site and the removal of that copy at its end, by the file's own lines (45.473); nothing else was built or removed.
+A picture on scratch; it calls no bar MET. Nothing typed under src. Nothing named, offered or laid.

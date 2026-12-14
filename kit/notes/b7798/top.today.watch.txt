@@ -1,0 +1,6 @@
+floors: disk 1747 mem 7333 pgrep 0 status 0
+at 07307998cb2eca1b0b812caa47e09c7a6c1c002a status 0
+begun 1:36:20 PM
+ended 1:39:06 PM rc 0 seconds 165.635385650 least disk 1733 least mem 4745 stopped 0
+status after run 0
+back at 8f1ae74424488a8ab1e6cb10cb2056ceaf8edd8b scratch/ask1205 status 0 disk 1744 pgrep 0

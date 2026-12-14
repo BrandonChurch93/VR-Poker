@@ -1,0 +1,6 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+Still: ../../../tmp/b7838/top.today.png (2720x1530, film); loaded 19.9 s, first drawing 138.0 s.
+Stats: {"calls":4513,"triangles":26883202,"points":0,"lines":0,"samples":16,"geometries":109,"textures":152,"programs":90,"perSample":{"calls":281,"triangles":1680198}}
+World: {"names":["wool.1024","clay.1024","leather.1024","knit.1024","denim.1024","satin.1024","plaster.1024","floor.1024","plain.1024","wood.1024","enamel.1024","steel.1024","smoke.1024"],"bytes":72701265}
