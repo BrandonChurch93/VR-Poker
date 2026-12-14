@@ -2918,3 +2918,18 @@ the cheek box alone darker by 0.938, 0.0121 (98 hold the three; at 0.90
 none); all three boxes darker alike, 0.0066 (797 hold the three). The
 setting of (b) itself falls at each under 1. No bar MET. By pgrep nothing
 runs. The next FOUND follows.
+
+## Mail on B7820 3 (iii), the next FOUND, words committed before sending, 11:53 AM MT Dec 14
+(149 words by wc -w)
+
+B7820 3 (iii), the next FOUND, 11:53 AM MT, root 1964 MB free. MISSES
+first: a WRONG CHARGE of mine, the second today. My mail of 11:48 AM and
+paper 25a999630 called B7816_2's "25 s late before any work of mine" too
+wide. It is NOT: it speaks of the second browser process's memory and the
+watch log bears it out. Bracketed in place; that mail's sentence is wrong.
+Paper 6bdcea8cf, item c9c2ff0e0. From the watch logs: that process climbed
+to 1,127 MB in 10 s in the kept start, to 1,123 MB in 35 s in the spent
+one; the first process alike in both. The still was slow by 21 s, before my
+paper, commit and tool beside it (60 s and after). Before 21 s: only the
+line's form and polls. Which did it: NOT KNOWN. No bar MET. By pgrep
+nothing runs. The next follows.
