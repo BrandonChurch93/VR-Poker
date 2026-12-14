@@ -3493,3 +3493,21 @@ delivered, no attachment: the words under the heading "Mail on B7937 5
 (the one read on paper ...)" at 4:09 PM MT Dec 14, and the words under
 the heading "Mail on B7937 5, roll-up" at 4:16 PM MT Dec 14. By my own log
 (/dev/shm/s1/b7827_sent_times.txt). Written 4:16 PM MT Dec 14.
+
+## Mail on B7948 3 (the ONE start ZRL home; the read by faces; forecasts each beside what came), words committed before sending, 4:23 PM MT Dec 14
+(148 words by wc -w)
+
+B7948 3, ZRL home, 4:23 PM. MISSES: F392 fell twice (under 508 px, forecast
+60 to 400; cheek's ratio 0.46, forecast 0.50 to 0.62). F375, F393, F376
+fell: my carried cheek box lies 3.2 px off the faces' and shares 0.43 (255
+px against 371); my laid jaw box shares 0.79.
+START: exit 0, 29 s, least memory 3,214 MB, least / 1,878 MB. Gates held;
+15 sums OK before and after; tree as found. Make: C7 clean.
+STILL: /dev/shm/s1/b7937/ZRL.ZRL.rough.night.later.s3.t3671.png, 2,818,493
+bytes.
+READ, tool 771b16c0a unchanged; paper 53582c06b. C2 to C6 clean. F391
+stood: 0.0. Px: cheek 371, jaw 358, under 508; one piece each.
+F394 stood: by faces drawn M 1.08, 1.06; part three 0.97, a tie. The twin
+1.20, 0.90, 0.98.
+F395 stood: twin 137, M +30. F396 stood: M's cheek 1.8 in 100, else 0.
+Root 1,880 MB. No bar MET. By pgrep nothing runs.
