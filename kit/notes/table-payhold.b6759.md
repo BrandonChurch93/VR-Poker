@@ -8536,3 +8536,8 @@ FORECASTS, before the reads:
  (iii) a holder that is no stack of the pot: A CASE FOUND, levels +1, pairs 0 to 1 or more. A stack that stands yet: A CASE FOUND. The ranking card's lift: NO CASE FOUND that changes a pair of stacks.
  (v) the list's order is the order the stacks were MADE, not the order sent; inside one man's push the two agree; the assumption does not hold whole.
 Nothing named, offered or laid. No bar MET.
+
+## 45.261 (10:01:39 AM MT, Dec 14) BEAT, by hand. Read so far for B7790 (i): letgo.ts l.1805 to l.1850 (liftedWay), l.2121 to l.2135, l.2186 to l.2232 (sendTo); these lines of letgo.ts were read past what 45.260 named (l.140 to l.200 and greps): SLIP, said
+SEEN: the home way of a thing let go is goHomeUnlet (l.2121) to liftedWay (l.1805), which reads standingOf's list (l.2146, l.177): my word of 9:46 AM stands for it. sendTo (l.2185) is another way: it reads every thing on the table (l.2214 to l.2222), the box as top 50 mm in a circle of 71 mm, not the lid.
+READS NAMED NOW: letgo.ts whole, by line as needed; queries.ts by grep "release|letGo\(|sendTo\(|heldBy" and the lines found.
+Nothing named, offered or laid. No bar MET.
