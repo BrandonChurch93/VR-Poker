@@ -1,0 +1,17 @@
+FORECAST.B7833.1 (men_builder, 12:29 PM MT, Dec 14): B7833 arrived 12:27 PM. For its item 3 and 4 (i): the reads I need to WRITE THE PLAN of the one start; pushed before the reads. No start in this forecast. NOT TYPED.
+GUARD, one thing differs: B7833 1 says "the top up cut at 24 counts, 6 steps". My read of 12:26 PM (FORECAST.B7826.31, src/scenes/sal/puppet/system.ts 141-144 and 525) makes it 24 counts (6 steps) before a CALL and 28 counts (7 steps) before a RAISE. My paper stands; C109 below.
+C109 (a correction; the pushed file is not rewritten): PAPER.B7826.18's found line says "is given 24 ticks (6 steps)". By system.ts 525 the squeezed ticks are rounded, then floored to whole steps: a top up before a call 24 ticks (steps 0 to 5 drawn), before a raise 28 ticks (steps 0 to 6 drawn: the pocket's pose is step 6 for Vince and for Donnie, reached on the last drawn step and left). And Donnie's keys were NOT "not read": my PAPER.B7667.1 28 holds them (home 0, pocket_reach 6, money_reach 14, home 20).
+FORECAST.B7826.32's read, for the record (its paper follows the plan): B1 STOOD (raise.1 sums 35, .2 and .3 28). B2 FELL in a number: each ends with "home" 9 steps and 1 held (I said 5 to 8); B3 not met: the tail is the way home.
+READS, at most 120 lines, cut at 220 letters, by git and by rg; nothing written, the tree not changed:
+- git log -1 --format='%h %ad %p %s' (Mountain Time) for 6e61bdeb, da1d50ed, f7018a58, fe7fa5a5, de06a74e, 186b70d5, 0743e0b4, 47016648, refs/remotes/origin/main; 9 lines.
+- git show --stat --format= for 6e61bdeb, da1d50ed, f7018a58; 15 lines.
+- git merge-base --is-ancestor for: 6e61bdeb in f7018a58; f7018a58^ in de06a74e; 0743e0b4 in de06a74e; 47016648 in de06a74e; 186b70d5 in de06a74e; one word each.
+- git ls-tree -r --name-only de06a74e tests | rg padsin; ls tests/men.padsin*; 4 lines.
+- git diff 37c5b713 6e61bdeb -- src/scenes/men/reach.ts | git apply --check (says only whether the lift's 29 lines lay themselves on de06a74e's file with no hand; writes nothing); and the same for f7018a58's own change of reach.ts against its parent, if it has one; 10 lines.
+- my own papers: rg -n --max-depth 1 "padsin" (25 lines at most, cut at 300); rg -n --max-depth 1 "15 OK" (6 lines); PAPER.B7784.10.md 76-96 (21 lines).
+- gates, read only: df -BM /, free -m, pgrep -c, nproc.
+FORECAST
+- P1. tests/men.padsin.test.ts is NOT in de06a74e; it lives on scratch (fe7fa5a5, da1d50ed, f7018a58), with one helper beside it ("the two files"). Its runs: 277 s on da1d50ed (Dec 12, 3:26 AM, MEASURED then); on f7018a58 a time near it.
+- P2. The lift's 29 lines do NOT lay themselves on de06a74e's reach.ts (the rise changed the same stretch): 6 in 10. If they do, the plan carries the lift; if they do not, the plan does not carry it by hand (no typecheck is granted and there is no retry) and counts de06a74e as it is.
+- P3. The newest joined line I hold is under de06a74e (186b70d5 or its parent); origin main 1ab43d15 is not in my clone and no fetch is granted, so "a line of today" I cannot count; said in the plan.
+- P4. Gates hold: root 1,674 MB, memory over 6,000 MB, pgrep 0.
