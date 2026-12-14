@@ -1,0 +1,20 @@
+B7944 4 (a): WHO CALLS potTo AND WITH WHAT "by", BY
+FILE ON 07307998. The table's second builder.
+Written 4:21:37 PM MT, Monday December 14. git grep
+and git show alone; no start; no removal; nothing
+typed in any file of record.
+MY RULE FOR "a file of the men's or the hands'": a
+path outside src/scenes/table/ that holds "men",
+"man" or "hand" in any letter case, in its folder
+or its name. Such a file is not opened; it is named
+and stays NOT READ. Any other file is named in a
+pushed line before it is opened.
+SEARCH, NAMED BEFORE IT IS MADE
+ c1 git grep -n 'potTo' 07307998 -- src ':!*KEY*' |
+    cut -d: -f2,3 | head -40 : name and line number
+    alone.
+ FORECAST
+ f1 potTo is named in money.ts and in at most four
+    other files.
+ f2 at least one line that names it outside
+    money.ts is under src/scenes/table/.
