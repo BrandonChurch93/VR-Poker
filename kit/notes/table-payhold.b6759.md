@@ -10761,3 +10761,9 @@ READ (the rg named in 45.522; 14 lines, the cap; more may stand beyond it): hold
 FORECAST (45.522) beside it: "two to four places of cards.ts and index.ts": cards.ts l.746, l.762 and setup.ts l.58 shown; index.ts not shown. "A pose handed in is taken first and holdPoseOf is the fallback": STOOD in form at l.746 (a default). "Whether it is given: the men's": open.
 ONE READ MORE, named here: rg -n "holdPoseOf\(|pickUpRow\(|poseFan\(" src/scenes/table/index.ts (at most 10 lines cut to 240). FORECAST: index.ts calls holdPoseOf where a man takes up his cards or where a hold from the men's giver is absent (two to four lines), and a line there reads a hold handed in from outside (a giver's answer) before it. Weak.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.524 (2:11:54 PM MT, Dec 14) B7873 4: index.ts calls none of the three by those words; forecast fell; the last read named; no start
+READ (the rg named in 45.523): no line. So index.ts does not write "holdPoseOf(", "pickUpRow(" or "poseFan(". FORECAST (45.523): FELL: no such line of index.ts.
+LAST READ, named here: rg -n "holdPoseOf" src/scenes/table/index.ts (at most 6 lines cut to 260); and rg -n "pickUpRow\(|poseFan\(" src/scenes/table, tests left out (at most 12 lines cut to 220): where a fan is taken up or posed and what hold it is given.
+FORECAST: index.ts hands holdPoseOf on as a name (to a step that poses the men's fans), one or two lines; pickUpRow and poseFan are called in cards.ts and queries.ts with a hold that comes from a man's hand's place where a hand holds the fan (heldBy), and from holdPoseOf where none does. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
