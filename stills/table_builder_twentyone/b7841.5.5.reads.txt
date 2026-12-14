@@ -37,3 +37,33 @@ ROUND 2, NAMED BEFORE IT IS MADE (my own papers)
     (the board or a hand laid), not of the pot's pieces.
  l4 line 115 of 4iii is my list's own line and gives no
     number.
+
+ROUND 2 MADE 1:46:28 PM MT. Written 1:46:52 PM MT.
+FALLEN, written before anything further:
+ l2 FELL in part: the one more is against N AS PRINTED
+    (563 steps over 6 mm; 564 at n 3 and at n 5), not
+    against a rule. Stood: "which: UNKNOWN" (iv7 2 b).
+ l3 FELL for iv7: its spread is rule R's difference on
+    a pot piece's end tick spread over the way's last n
+    ticks (tick end-k gets D*(n+1-k)/(n+1)), laid on N
+    in memory, typed nowhere. It stood for b7817.4 (a
+    card's turn over counts), which is another thing
+    and is left here.
+ l4 FELL in part: line 115 is not my list's line; it
+    says the counts with the step spread "were not
+    counted again here". It gives no number: stood.
+WHAT THE TWO ENTRIES ARE, from iv7 (102 lines; tool
+/tmp/b7824s.py, rule 336209d0, on N's print):
+ 5: at n 3, 564 steps over 6 mm on ways with an end
+    against 563 on N as printed: which step.
+ 6: "The step onto the end tick alone under the spread:
+    not printed by this tool; UNKNOWN" (iv7 2 a).
+
+ROUND 3, NAMED BEFORE IT IS MADE (my own tool)
+ k5 wc -l /tmp/b7824s.py; the whole of it, cut -c1-230,
+    head -140
+ FORECAST
+ l5 under 140 lines; it holds N's print alone, builds
+    the 11 pieces' places under R in memory, and counts
+    steps over 6 mm in one loop that can print the
+    (pot, piece, tick) of each.
