@@ -59,3 +59,42 @@ ONE LOOK MORE, NAMED WHOLE BEFORE IT IS MADE (the
     each piece.
  x3 the world and the drawn are not the same on
     some of the rows printed.
+
+THE LOOK MADE 4:29:55 PM MT; written 4:30:32 PM MT.
+ FELL, written before anything further: x2 (of the
+ last 8 rows printed of each piece the step is 0 on
+ 4 in the 4th pot and 3 in the 19th; the others
+ step 30.862, 17.754, 5.145, 25.602 mm and 30.862,
+ 17.754, 5.145, 36.492, 7.298 mm).
+ STOOD: x1 as far as the sample tells (the 6th,
+ 12th ... 42nd rows printed lie 5, 11 ... 41 ticks
+ after the first: 25,091 to 25,132 and 104,162 to
+ 104,203), x3 (on the first ten rows printed of
+ each piece the thing's place does not change, the
+ 4th pot's at -231.78, 779.00, -261.68 and the
+ 19th's at -279.88, 761.00, -323.59, while the
+ drawn place is another and moves).
+THREE SUMS MORE, NAMED WHOLE BEFORE THEY ARE MADE
+ L1 cd /home/user/prints; for f in (the three seed
+    1987 prints, top, OLD, N); do awk -F'\t'
+    '$1~/^[0-9]+$/&&$7=="rest"{n++; if($4!=$5)m++}
+    END{print substr(FILENAME,1,5)" rest "n" world
+    not drawn "m+0}' $f; done
+ L2 awk -F'\t' '/^PUSH/{p++; next} $7=="rest"&&
+    $4!=$5{k=p" "$2; c[k]++; if(!(k in a))a[k]=$1;
+    b[k]=$1; if(!(k in g)){split($4,w,","); split(
+    $5,d,","); g[k]=sqrt((w[1]-d[1])^2+(w[2]-d[2])^2
+    +(w[3]-d[3])^2)}} END{for(k in c)printf "%s rows
+    %d ticks %d to %d first gap %.2f mm\n",k,c[k],
+    a[k],b[k],g[k]}' b7705.potcast.07307998.s1987.
+    ticks.txt | sort -k1,1n | head -12 | cut -c1-110
+ L3 the same awk as L2 on OLD's and N's prints,
+    | wc -l alone.
+ FORECAST
+ y1 on OLD and N no row at rest has the world and
+    the drawn apart (L1 gives 0; L3 gives 0).
+ y2 on the top L2 prints two pieces alone, stack.
+    Sal.10 in the 4th pot and stack.Sal.47 in the
+    19th.
+ y3 their rows are 34 and 37.
+ y4 the first gap is over 300 mm for both.
