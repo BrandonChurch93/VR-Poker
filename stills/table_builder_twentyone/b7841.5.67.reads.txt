@@ -72,3 +72,11 @@ ONE READ MORE, NAMED FIRST
  s5 within those lines layAt takes data.path off
     (or calls a rule that drops the way) and sets
     where to "table" or to the ground's own name.
+
+r4 MADE 4:07:04 PM MT; written 4:07:25 PM MT.
+ None fell. STOOD: s5 (things.ts 1184: t.data.path =
+ false; 1187: t.where = "floor" or "table" by the
+ ground under it; 1191: its height is the ground's
+ + pileUnder(things.list, t) + its half; layAt ends
+ at 1193).
+NO READ MORE IS NAMED. The paper follows.

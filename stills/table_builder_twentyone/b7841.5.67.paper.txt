@@ -1,0 +1,62 @@
+ENTRY 67, MY OWN DEFAULT: ON THE JOINED TOP, BY
+FILE: goTicksBy, AND THE END OF A THING'S WAY. The
+table's second builder. Written 4:07:25 PM MT, Monday
+December 14. No start; no removal; nothing typed in
+any file of record. The reads are of the first
+table's files under src/scenes/table/ on 07307998,
+by git show and awk by line, each named in a pushed
+line first (b7841.5.67.reads.txt, 82 lines, commits
+bd7839db to this one's parent). No file of the
+men's or the hands' is opened, and nothing outside
+src/scenes/table/ is searched. Headset: UNKNOWN.
+NOT CAST by the first table: nothing here is cast;
+it is a read.
+
+READ BY FILE
+ 1 goTicksBy. MEASURED (git grep -n 'goTicksBy'
+   07307998 -- src/scenes/table ':!*KEY*' | cut -d:
+   -f2,3): named in ONE file, handsteps.ts, lines
+   263, 305, 316. Defined at 263 to 267: the ticks
+   of the slide after a let go on tick "leaves":
+   the slide's own length, goTicks(a, b, least,
+   firstStepM), unless arriveBy is given and fewer
+   ticks than that are left: then what is left, no
+   less than STEPS.lateLeastShare of its own length
+   and no less than 1.
+ 2 A THING ON ITS WAY (cards.ts 363 to 373). Each
+   tick its place is asked of pathAt (363). While
+   the way is not done: once the tick is past its
+   data.pathT0 its where is set to "air" (370), and
+   its place and turn are set to the way's (371 to
+   372).
+ 3 THE END (cards.ts 364 to 368; things.ts 1163 to
+   1193). When the way is done the thing is laid by
+   layAt at the way's last place: its data.path is
+   set false (1184), its where "table" or "floor"
+   (1187), its height the ground's + pileUnder(
+   list, t) + its half (1191).
+ 4 BESIDE ENTRY 62: the pile's rule passes a thing
+   by when its where is neither "table" nor
+   "floor", or its data.path is set and it does not
+   stand yet (things.ts 652). By 2 a thing past its
+   pathT0 and not yet laid has where "air" and is
+   passed by on both counts; by 3 it is counted
+   from the tick it is laid.
+
+FORECASTS
+ FELL: s2 in its second half (cards.ts 364 to 388
+ take no data.path off; layAt does); s3 (not in
+ layAt's first 16 lines).
+ STOOD: s1 as far as the search tells, s4, s5.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Where data.path and data.pathT0 are SET (the
+   start of a way) and what pathT0 is for a piece
+   of a pot: not read here.
+ - Who asks goTicksBy at 305 and 316 with what
+   arriveBy: those lines are as the plain page
+   holds them and are not read again here.
+ - Whether the same lines stand on OLD, N, C or A.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
