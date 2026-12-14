@@ -1,0 +1,54 @@
+MY OWN DEFAULT, ENTRY 37: THE MARK IN COLUMN 10 ON ALL
+THREE PRINTS. The table's second builder. Written
+3:12:09 PM MT, Monday December 14. By sum on three
+prints in hand; no start; no removal; nothing typed in
+any file of record. One seed (2). The check, the tool
+and the forecasts were pushed first (b33dcd26,
+5950fd2a: b7841.5.37.reads.txt and b7841an.py.txt).
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's by its later
+rule, OLD's and N's by its earlier); cast by my
+probes' prints; NOT CAST by the first table. Headset:
+UNKNOWN. OLD and N are my scratch trees; nothing is
+offered.
+
+MEASURED: python3 /tmp/b7841an.py > /home/user/prints/
+ b7841an.raw.txt, run once 3:11:51 PM MT, exit 0, 27
+ lines, sha256 307e21ba8a9ec75f4b4899b50f4b7e3ea4cbb4
+ 7b8ed6644a9d28a40fc0453d3b (the raw is not pushed).
+ Rows whose column 10 holds "undefined", the same on
+ the top, OLD and N in every line:
+  pot (pieces)   rows   pieces   ticks after the pot's
+  15,661 (34)     136     34     1 to 4
+  22,653 (14)      42     14     1 to 3
+  39,446 (17)      34     17     1 to 2
+  48,545 (15)      45     15     1 to 3
+  52,447 (11)      11     11     1
+  57,687 (22)      22     22     1
+  62,095 (12)      12     12     1
+  summed          302    125
+  pots with none: 8,548; 28,736; 33,632; 43,848;
+  69,812. On each print every such row is among its
+  piece's first rows on end (125 of 125).
+ ALSO MEASURED (awk -F'\t' 'NR==2{print NF}' on each
+ print, 3:11:23 PM MT): a row of OLD's print has 17
+ fields as the top's; a row of N's has 12.
+
+WHAT STANDS FROM THIS
+ The mark falls on the same seven pots, the same
+ pieces and the same count of first rows on the top,
+ OLD and N. So it does not part the top from OLD: it
+ goes with the pot, the same on all three trees. With
+ 63b81417 and 5d521e6f: the pots where the drawn has
+ a lead of size are the same seven on the top and
+ OLD; what differs between the trees is how long the
+ lead is in them (4,380 | 1,490 ticks).
+
+FORECASTS
+ FELL: c1 on N (12 fields a row, not 17).
+ STOOD: c1 on OLD, N1, N2, N3.
+
+WHAT THIS PAPER DOES NOT TELL
+ What the mark is in the game's lines or my probe's.
+ Why those seven pots. More than one seed. Any bar.
+ FOUND, NOT MENDED; nothing chosen, offered or laid.
