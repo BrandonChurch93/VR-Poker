@@ -1,0 +1,732 @@
+{
+ "what": "B7796 4, next FOUND NOT MENDED: both parts read two ways on eight stills against the copy read the same way; the search counted under each way; no start, no head file, no copy opened",
+ "the front copy's ranges at 4 px: rest, laugh, by key": {
+  "one, every px": [
+   [
+    1.0639,
+    1.1004
+   ],
+   [
+    1.0164,
+    1.0749
+   ]
+  ],
+  "one, dark px out": [
+   [
+    1.0731,
+    1.1081
+   ],
+   [
+    1.0273,
+    1.0934
+   ]
+  ],
+  "two, every px": [
+   [
+    1.0799,
+    1.2675
+   ],
+   [
+    1.1202,
+    1.3703
+   ]
+  ],
+  "two, dark px out": [
+   [
+    1.022,
+    1.0896
+   ],
+   [
+    0.9624,
+    1.1951
+   ]
+  ]
+ },
+ "cells": {
+  "filmRest": {
+   "as it stood": {
+    "one, every px": 1.275,
+    "one, dark px out": 1.275,
+    "two, every px": 0.8175,
+    "two, dark px out": 0.8175,
+    "dark px left out: cheek box of, jaw box of": [
+     0,
+     356,
+     0,
+     344
+    ],
+    "inside the copy's range, by way: part one, part two": {
+     "EVERY": [
+      false,
+      false
+     ],
+     "DARK OUT": [
+      false,
+      false
+     ],
+     "AS USED": [
+      false,
+      false
+     ]
+    },
+    "dark out less every px: part one, part two": [
+     0.0,
+     0.0
+    ]
+   },
+   "with the repaint": {
+    "one, every px": 1.1379,
+    "one, dark px out": 1.1379,
+    "two, every px": 0.835,
+    "two, dark px out": 0.835,
+    "dark px left out: cheek box of, jaw box of": [
+     0,
+     356,
+     0,
+     344
+    ],
+    "inside the copy's range, by way: part one, part two": {
+     "EVERY": [
+      false,
+      false
+     ],
+     "DARK OUT": [
+      false,
+      false
+     ],
+     "AS USED": [
+      false,
+      false
+     ]
+    },
+    "dark out less every px: part one, part two": [
+     0.0,
+     0.0
+    ]
+   },
+   "pairs of the grid, by way: inside part one; inside part two; inside both": {
+    "EVERY": [
+     182,
+     161,
+     0
+    ],
+    "DARK OUT": [
+     167,
+     778,
+     0
+    ],
+    "AS USED": [
+     167,
+     778,
+     0
+    ]
+   }
+  },
+  "filmLaugh": {
+   "as it stood": {
+    "one, every px": 1.2028,
+    "one, dark px out": 1.2144,
+    "two, every px": 0.8984,
+    "two, dark px out": 0.8572,
+    "dark px left out: cheek box of, jaw box of": [
+     1,
+     274,
+     31,
+     467
+    ],
+    "inside the copy's range, by way: part one, part two": {
+     "EVERY": [
+      false,
+      false
+     ],
+     "DARK OUT": [
+      false,
+      false
+     ],
+     "AS USED": [
+      false,
+      false
+     ]
+    },
+    "dark out less every px: part one, part two": [
+     0.0117,
+     -0.0412
+    ]
+   },
+   "with the repaint": {
+    "one, every px": 1.0805,
+    "one, dark px out": 1.0916,
+    "two, every px": 0.9171,
+    "two, dark px out": 0.8744,
+    "dark px left out: cheek box of, jaw box of": [
+     0,
+     274,
+     31,
+     467
+    ],
+    "inside the copy's range, by way: part one, part two": {
+     "EVERY": [
+      false,
+      false
+     ],
+     "DARK OUT": [
+      true,
+      false
+     ],
+     "AS USED": [
+      true,
+      false
+     ]
+    },
+    "dark out less every px: part one, part two": [
+     0.011,
+     -0.0428
+    ]
+   },
+   "pairs of the grid, by way: inside part one; inside part two; inside both": {
+    "EVERY": [
+     304,
+     707,
+     0
+    ],
+    "DARK OUT": [
+     340,
+     1981,
+     149
+    ],
+    "AS USED": [
+     326,
+     1981,
+     132
+    ]
+   }
+  },
+  "roughLaugh": {
+   "as it stood": {
+    "one, every px": 1.1873,
+    "one, dark px out": 1.1978,
+    "two, every px": 0.9029,
+    "two, dark px out": 0.8649,
+    "dark px left out: cheek box of, jaw box of": [
+     1,
+     256,
+     32,
+     474
+    ],
+    "inside the copy's range, by way: part one, part two": {
+     "EVERY": [
+      false,
+      false
+     ],
+     "DARK OUT": [
+      false,
+      false
+     ],
+     "AS USED": [
+      false,
+      false
+     ]
+    },
+    "dark out less every px: part one, part two": [
+     0.0105,
+     -0.0379
+    ]
+   },
+   "with the repaint": {
+    "one, every px": 1.0882,
+    "one, dark px out": 1.0984,
+    "two, every px": 0.9183,
+    "two, dark px out": 0.8789,
+    "dark px left out: cheek box of, jaw box of": [
+     0,
+     256,
+     32,
+     474
+    ],
+    "inside the copy's range, by way: part one, part two": {
+     "EVERY": [
+      false,
+      false
+     ],
+     "DARK OUT": [
+      false,
+      false
+     ],
+     "AS USED": [
+      true,
+      false
+     ]
+    },
+    "dark out less every px: part one, part two": [
+     0.0102,
+     -0.0394
+    ]
+   },
+   "pairs of the grid, by way: inside part one; inside part two; inside both": {
+    "EVERY": [
+     295,
+     767,
+     0
+    ],
+    "DARK OUT": [
+     319,
+     2061,
+     144
+    ],
+    "AS USED": [
+     318,
+     2061,
+     132
+    ]
+   }
+  },
+  "roughRest": {
+   "as it stood": {
+    "one, every px": 1.2754,
+    "one, dark px out": 1.2754,
+    "two, every px": 0.8181,
+    "two, dark px out": 0.8181,
+    "dark px left out: cheek box of, jaw box of": [
+     0,
+     347,
+     0,
+     344
+    ],
+    "inside the copy's range, by way: part one, part two": {
+     "EVERY": [
+      false,
+      false
+     ],
+     "DARK OUT": [
+      false,
+      false
+     ],
+     "AS USED": [
+      false,
+      false
+     ]
+    },
+    "dark out less every px: part one, part two": [
+     0.0,
+     0.0
+    ]
+   },
+   "with the repaint": {
+    "one, every px": 1.1615,
+    "one, dark px out": 1.1615,
+    "two, every px": 0.8329,
+    "two, dark px out": 0.8329,
+    "dark px left out: cheek box of, jaw box of": [
+     0,
+     347,
+     0,
+     344
+    ],
+    "inside the copy's range, by way: part one, part two": {
+     "EVERY": [
+      false,
+      false
+     ],
+     "DARK OUT": [
+      false,
+      false
+     ],
+     "AS USED": [
+      false,
+      false
+     ]
+    },
+    "dark out less every px: part one, part two": [
+     0.0,
+     0.0
+    ]
+   },
+   "pairs of the grid, by way: inside part one; inside part two; inside both": {
+    "EVERY": [
+     183,
+     165,
+     0
+    ],
+    "DARK OUT": [
+     171,
+     784,
+     0
+    ],
+    "AS USED": [
+     171,
+     784,
+     0
+    ]
+   }
+  }
+ },
+ "the search by way": {
+  "EVERY": {
+   "film: both cells, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.82,
+     0.0468,
+     {
+      "filmRest": [
+       1.019,
+       1.0359
+      ],
+      "filmLaugh": [
+       0.9696,
+       1.1226
+      ]
+     }
+    ]
+   },
+   "rough: both cells, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.78,
+     0.0499,
+     {
+      "roughLaugh": [
+       0.9665,
+       1.1208
+      ],
+      "roughRest": [
+       1.0291,
+       1.0302
+      ]
+     }
+    ]
+   },
+   "filmRest alone, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.82,
+     0.0449,
+     {
+      "filmRest": [
+       1.019,
+       1.0359
+      ]
+     }
+    ]
+   },
+   "filmLaugh alone, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.7,
+     0.0191,
+     {
+      "filmLaugh": [
+       0.9973,
+       1.103
+      ]
+     }
+    ]
+   },
+   "roughLaugh alone, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.66,
+     0.0215,
+     {
+      "roughLaugh": [
+       0.9949,
+       1.1007
+      ]
+     }
+    ]
+   },
+   "roughRest alone, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.82,
+     0.0446,
+     {
+      "roughRest": [
+       1.0193,
+       1.0365
+      ]
+     }
+    ]
+   },
+   "all four, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.78,
+     0.0503,
+     {
+      "filmRest": [
+       1.0289,
+       1.0296
+      ],
+      "filmLaugh": [
+       0.9784,
+       1.1162
+      ],
+      "roughLaugh": [
+       0.9665,
+       1.1208
+      ],
+      "roughRest": [
+       1.0291,
+       1.0302
+      ]
+     }
+    ]
+   },
+   "all four, part one alone": {
+    "pairs that hold": 87,
+    "a_r from, to; a_g from, to": [
+     0.6,
+     1.4,
+     0.98,
+     1.56
+    ]
+   }
+  },
+  "DARK OUT": {
+   "film: both cells, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.66,
+     0.0122,
+     {
+      "filmRest": [
+       1.0612,
+       1.0098
+      ],
+      "filmLaugh": [
+       1.0176,
+       1.045
+      ]
+     }
+    ]
+   },
+   "rough: both cells, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.64,
+     0.0178,
+     {
+      "roughLaugh": [
+       1.0095,
+       1.0501
+      ],
+      "roughRest": [
+       1.0672,
+       1.0069
+      ]
+     }
+    ]
+   },
+   "filmRest alone, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.66,
+     0.0122,
+     {
+      "filmRest": [
+       1.0612,
+       1.0098
+      ]
+     }
+    ]
+   },
+   "filmLaugh alone, both parts": {
+    "pairs that hold": 149,
+    "a_r from, to; a_g from, to": [
+     1.06,
+     1.4,
+     1.34,
+     1.62
+    ]
+   },
+   "roughLaugh alone, both parts": {
+    "pairs that hold": 144,
+    "a_r from, to; a_g from, to": [
+     1.06,
+     1.4,
+     1.3,
+     1.56
+    ]
+   },
+   "roughRest alone, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.66,
+     0.0117,
+     {
+      "roughRest": [
+       1.0614,
+       1.0104
+      ]
+     }
+    ]
+   },
+   "all four, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.64,
+     0.0178,
+     {
+      "filmRest": [
+       1.067,
+       1.0063
+      ],
+      "filmLaugh": [
+       1.0229,
+       1.0417
+      ],
+      "roughLaugh": [
+       1.0095,
+       1.0501
+      ],
+      "roughRest": [
+       1.0672,
+       1.0069
+      ]
+     }
+    ]
+   },
+   "all four, part one alone": {
+    "pairs that hold": 108,
+    "a_r from, to; a_g from, to": [
+     0.6,
+     1.4,
+     0.96,
+     1.56
+    ]
+   }
+  },
+  "AS USED": {
+   "film: both cells, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.64,
+     0.0157,
+     {
+      "filmRest": [
+       1.067,
+       1.0063
+      ],
+      "filmLaugh": [
+       1.0125,
+       1.0417
+      ]
+     }
+    ]
+   },
+   "rough: both cells, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.62,
+     0.022,
+     {
+      "roughLaugh": [
+       1.0053,
+       1.0467
+      ],
+      "roughRest": [
+       1.0731,
+       1.0034
+      ]
+     }
+    ]
+   },
+   "filmRest alone, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.66,
+     0.0122,
+     {
+      "filmRest": [
+       1.0612,
+       1.0098
+      ]
+     }
+    ]
+   },
+   "filmLaugh alone, both parts": {
+    "pairs that hold": 132,
+    "a_r from, to; a_g from, to": [
+     1.06,
+     1.4,
+     1.32,
+     1.58
+    ]
+   },
+   "roughLaugh alone, both parts": {
+    "pairs that hold": 132,
+    "a_r from, to; a_g from, to": [
+     1.06,
+     1.4,
+     1.28,
+     1.54
+    ]
+   },
+   "roughRest alone, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.66,
+     0.0117,
+     {
+      "roughRest": [
+       1.0614,
+       1.0104
+      ]
+     }
+    ]
+   },
+   "all four, both parts": {
+    "pairs that hold": 0,
+    "no pair holds: the pair of least worst miss; that miss; part one, part two there by cell": [
+     1.4,
+     1.62,
+     0.022,
+     {
+      "filmRest": [
+       1.0729,
+       1.0028
+      ],
+      "filmLaugh": [
+       1.0178,
+       1.0383
+      ],
+      "roughLaugh": [
+       1.0053,
+       1.0467
+      ],
+      "roughRest": [
+       1.0731,
+       1.0034
+      ]
+     }
+    ]
+   },
+   "all four, part one alone": {
+    "pairs that hold": 61,
+    "a_r from, to; a_g from, to": [
+     0.6,
+     1.4,
+     0.96,
+     1.54
+    ]
+   }
+  }
+ }
+}
