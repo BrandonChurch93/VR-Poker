@@ -248,4 +248,50 @@ F374. Mark and band above together, drawn M: over 5 in 100 at
       the top on film at rest: BURNT by B7827's rule where the
       mark alone is not.]
 
+[Added 3:36 PM MT, the burn read home (json
+b7917_eyeburn.reads.json). Px with any channel at the top of
+the scale (254.5 or over). Cells: film rest, film laugh, rough
+laugh, rough rest.
+
+THE BAND 1 to 8 px outside the cheek's mark, ABOVE its middle
+row (974, 902, 764, 787 px):
+  at the top in the twin          345   446   352   254
+  at the top in drawn M           506   563   459   353
+  in drawn M and NOT the twin     161   117   107    99
+  in 100, the twin               35.4  49.4  46.1  32.3
+  in 100, drawn M                52.0  62.4  60.1  44.9
+Every one of the new px has RED at the top; the twin's red on
+them, median, 253. None is at the top in the twin and not in
+drawn.
+THE BAND BELOW: new px 6, 12, 1, 1.
+IN THE MARK: the twin 0, 1, 0, 0; drawn M 20, 12, 11, 17.
+9 to 30 px out, above: new px 0, 6, 5, 0 (the twin 329 to 433).
+MARK AND BAND ABOVE TOGETHER, in 100 at the top: the twin
+13.0, 18.4, 17.7, 11.9; drawn M 19.9, 23.6, 23.6, 17.4.
+
+F371 STOOD (161 on film at rest; all red; the twin's red 253).
+F372 fell on one cell (12 on film's laugh). F373 STOOD (345).
+F374 STOOD (19.9 in 100).
+
+WHAT IT SAYS, plainly
+- Above the patch his cheekbone is ALREADY at the top of the
+  scale on red in the twin: a third to a half of the band's
+  px, on every cell. That is the head as it stands, not M.
+- M's cheek paint reaches into that band: it pushes 99 to 161
+  more px to the top on red. The mark as I pick it (px not
+  burnt) therefore STOPS at the burn: its upper rim is a rim
+  of burnt px, and the paint's own upper rim is NOT READ.
+- So "chalk, 0.8 to 1.3 in 100 of the mark, NOT BURNT" above
+  is true of the mark and misses the point: taken with the
+  band above, the painted cheek is BURNT by B7827's rule
+  (over 5 in 100) on every cell, and so is the twin's.
+- It touches the lead's measure only thus: the measure's
+  cheek box lies inside the mark (burnt share 0 to 0.0039,
+  in the mail whose words went in at 12:19 PM); px above it, where the eye would see chalk, are
+  seen by no part of the measure.
+- For the eye: the upper edge of the patch against the
+  cheekbone, at rest and laughing: red at 255 there.
+What it does not say: how a burnt px looks in a headset; the
+headset is UNKNOWN.]
+
 No bar MET. Nothing named, offered or laid.
