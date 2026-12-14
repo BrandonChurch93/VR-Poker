@@ -10255,3 +10255,10 @@ READ: rg -n "export const stepsOnMove" src/scenes/table/handsteps.ts: printed no
 READ, named here: rg -n "stepsOnMove" src/scenes/table, tests left out, at most 8 lines cut to 170 characters; then the 24 lines from the line that makes it, in the file that makes it (in my folder only).
 FORECAST, unchanged from 45.467: picked by the stamp's KIND and counted from the action's since; the action's name is not looked at there.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.469 (1:25:30 PM MT, Dec 14) entry 13: stepsOnMove read; it hands on to handStepsOf; that read named; no start
+READ: rg "stepsOnMove": onmove.ts l.38 (made), l.139, l.163 (used). onmove.ts l.38 to l.61: l.40 the move is made from the thing's stamp and its landing (moveOf); l.42 the steps come from handStepsOf(move, not alone); l.44 with no steps, at a seat with a giver, aloneSteps from mvKnown. Whether the steps are picked by the kind or the action's name is in handStepsOf, not in these lines.
+FORECAST (45.467) beside it: not yet stood or fallen.
+READ, named here: rg -n "export const handStepsOf" src/scenes/table/handsteps.ts and the 16 lines from it; if it prints no line, rg -n "handStepsOf = " src/scenes/table, tests left out.
+FORECAST, unchanged: picked by the stamp's KIND; the action's name not looked at.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
