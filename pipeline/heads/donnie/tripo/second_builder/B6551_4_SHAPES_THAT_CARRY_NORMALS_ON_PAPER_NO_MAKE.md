@@ -19510,3 +19510,31 @@ laugh 1.022, rough laugh 1.040, rough rest 1.107; at 2: 1.008,
 Whether an eye sees a pale patch is NOT JUDGED. Nothing
 chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7788 3: every scratch piece of mine not on the joined top 07307998, one table, written 9:53 AM MT Dec 14: item 350
+Item 350 (B7788 3): EVERY SCRATCH PIECE OF MINE THAT IS NOT ON
+THE JOINED TOP 07307998, ONE TABLE. On paper, no start, no
+line typed, no head file made or placed. Reads named at
+38a77a881; paper B7788_3_1_EVERY_SCRATCH_PIECE_OF_MINE_NOT_ON_
+THE_JOINED_TOP_ONE_TABLE.md at 15061997e.
+MISSES, first: three reads were made before the reads were
+named. B7788_3_0 named head.json at a wrong path (it is
+src/scenes/donnie/built/head.json). F75 FELL: 25 files under
+tests name donnie-head, NOT READ one by one, so the tests
+touched are NOT COMPLETE for any head file. For pieces 5 to 8
+lines, tests and most last readings were NOT FOUND or NOT READ
+today.
+FOUND: ten head files and four settings of the light. The
+placed heads are the same blobs at 07307998 as at 0743e0b4e
+(film db9ba1f1, 7,731,296 B; rough 6d6ee6fb, 3,489,212 B),
+pinned by blob in head.json l.6, l.7. Only the repaint's two
+(98373319, +496,496 B; 9364b63e, +469,180 B) are built on the
+placed heads and read this week; the old picture lies dead in
+both (+27,014 and +23,428 B without it, by subtraction). The
+cheeks-lifted film (fbb5e51c) is on the placed head and
+superseded. Five more head files lie on five scratch branches,
+made on older heads; my branch's own two heads are older than
+the top's. Every setting of the light needs l.158 or l.890 of
+src/world/lights.ts, the light's file. Nothing offered. No bar
+MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
