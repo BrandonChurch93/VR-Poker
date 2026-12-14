@@ -23,3 +23,27 @@ ROUND 1, NAMED BEFORE IT IS MADE
  w3 no hash of s2 has the same src as 07307998 (each
     differs in a file under src/scenes/table/ at least).
  w4 s4 prints nothing.
+
+s1 AND s2 MADE 1:29:55 PM MT. Written 1:30:17 PM MT.
+FALLEN, written before anything further:
+ w1 FELL: 99 names hold "potcast"; 48 of them carry
+    07307998 (MEASURED: s2). Of the 60 names s1 printed,
+    these carry it: b7441 (s2: raw, sum, ticks), b7655
+    (s1987: raw, sum, ticks), b7660 (s2: raw, sum, ticks),
+    b7670 (s2: raw, sum, ticks, wide), b7679 (s2: raw,
+    rise, sum, ticks). 39 names lie past the cut of
+    head -60 and are not yet seen.
+ w2 FELL: the hashes in the names are 07307998 (48),
+    cea4e0a2 (12), 2496666c (10), 13599457 (8), 5a950737
+    (8), 1679c4e3 (6) and 34cd2458 (6, behind the word
+    "trial", which my sed did not cut); one name carries
+    no hash (b5487.2.potcast.print.txt).
+ MY MISS, said here and first in the next roll-up: the
+ paper of B7841 (4) (6796bb61, part (i)) says "I hold no
+ start of my pot probe on 07307998 that I know of". I
+ hold prints of it under 48 names. Part (i)'s answer
+ (NONE of OLD, N, S_N is the table at 07307998) stands;
+ its line "whether the one pair stands on the joined top:
+ UNKNOWN" stands until these prints are summed.
+
+s3 and s4 are made next, as named above.
