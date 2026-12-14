@@ -1,0 +1,127 @@
+--- a/tools/hostcheck.mjs
++++ b/tools/hostcheck.mjs
+@@ -25,6 +25,12 @@
+ //      is carried when the text holds it whole, or holds what src/copy.ts makes it from (music.creditPattern,
+ //      the piece's title, and the call that puts a title into the pattern). And no text file of the build may
+ //      hold the words "supplied by Brandon Church". Both are failures with and without --strict.
++//   4c. What must not ship (kit/09-QA-GAUNTLET.md, Hosting and the machine: "nothing listed in `.vercelignore`
++//      is in `dist/`"). The rules of the repo's .vercelignore are read and held against every file of the
++//      site by its path inside the site. A file that a rule names, a rule in a form this check does not
++//      read, a folder rule that does not start with a slash (kit/05-ARCHITECTURE.md, Hosting and the live
++//      address: "each folder rule starting with a slash"), an ignore file with no rule in it, and no ignore
++//      file at all are each a failure, with and without --strict.
+ //   5. The page that holds the game is asked whether the browser feature host.xrCheck is allowed there.
+ //      With --live the same question is put at the live address of kit/PROGRESS.md (or --url); a wall or a
+ //      bot check there is recorded as UNKNOWN and is not a failure of this command.
+@@ -207,6 +213,91 @@
+ /** The same, read from a built folder on disk. */
+ export const creditRowsOf = (dist, music, files = walk(dist)) => creditRows(files, files.filter((f) => TEXT_FILE.test(f.file)).map((f) => ({ file: f.file, text: readFileSync(join(dist, f.file), "utf8") })), music);
+ 
++/** The file at the top of the repo that lists what must not ship (kit/05-ARCHITECTURE.md, Hosting and the live address). */
++export const IGNORE_FILE = ".vercelignore";
++
++/** A control character: a code under 32, or 127. */
++const CONTROL = /[\x00-\x1f\x7f]/;
++
++/**
++ * A rule as it is printed. Pure. A control character is never printed raw: a carriage return is written \r,
++ * a tab \t, any other \x and its two hex digits; and the codes follow in words, so that the line cannot be
++ * taken for a rule that holds a backslash.
++ */
++export const ruleShown = (rule) => {
++  const codes = [...new Set([...rule].filter((c) => CONTROL.test(c)).map((c) => c.charCodeAt(0)))];
++  if (codes.length === 0) return rule;
++  const shown = rule.replace(/[\x00-\x1f\x7f]/g, (c) => (c === "\r" ? "\\r" : c === "\t" ? "\\t" : `\\x${c.charCodeAt(0).toString(16).padStart(2, "0")}`));
++  return `${shown} (control character, code ${codes.join(", ")})`;
++};
++
++/**
++ * The rules of the ignore file. Pure: the file's text. A blank line and a line that starts with # are not
++ * rules. The forms read here are the ones the file holds today: names joined by slashes, a * inside a name,
++ * a slash at the start (the rule is held to the top) and a slash at the end (the rule names a folder).
++ * A rule with !, ?, [, ], a backslash or ** in it is marked `read: false`: it is said, never passed over.
++ * So is a rule that still holds a control character after the trim (a code under 32, or 127): a carriage
++ * return alone is not taken as a line end here, and a tab is not a space.
++ */
++export const ignoreRules = (text) =>
++  String(text)
++    .split(/\r?\n/)
++    .map((raw, i) => ({ line: i + 1, rule: raw.trim() }))
++    .filter((r) => r.rule !== "" && !r.rule.startsWith("#"))
++    .map(({ line, rule }) => {
++      const parts = rule.replace(/^\/+/, "").replace(/\/+$/, "").split("/");
++      const read = !/[!?[\]\\]|\*\*/.test(rule) && !CONTROL.test(rule) && parts.every((p) => p !== "" && p !== "." && p !== "..");
++      return { line, rule, top: rule.startsWith("/"), folder: rule.endsWith("/"), parts, read };
++    });
++
++/** One name of a rule as a test of one name of a path: a * is any run of characters that are not a slash. */
++const nameTest = (part) => new RegExp(`^${part.split("*").map((s) => s.replace(/[.+^$(){}|]/g, "\\$&")).join("[^/]*")}$`);
++
++/**
++ * True when a rule of ignoreRules names this file of the site or a folder it lies in. Pure. `file` is the
++ * path inside the site, with forward slashes. A rule with a slash at its start or in its middle is held to
++ * the top of the site; a rule of one name is tried at every depth. A rule that ends in a slash names a
++ * folder only: at least one more name of the path must follow what it matched.
++ */
++export const ignoredBy = (file, rule) => {
++  const names = file.split("/");
++  const tests = rule.parts.map(nameTest);
++  const last = names.length - tests.length - (rule.folder ? 1 : 0); // the last place the rule can start
++  const starts = rule.top || tests.length > 1 ? [0] : names.map((_, i) => i);
++  return starts.some((i) => i <= last && tests.every((t, j) => t.test(names[i + j])));
++};
++
++/**
++ * "Nothing listed in `.vercelignore` is in `dist/`" (kit/09-QA-GAUNTLET.md, Hosting and the machine). Pure:
++ * the ignore file's text (null: there is no such file) and the site's files. Each rule is held against the
++ * site's own paths: /kit/ is a folder kit at the top of the site, *.blend a file or folder of that name at
++ * any depth. A rule that ends in a slash and does not start with one fails by name (kit/05-ARCHITECTURE.md,
++ * Hosting and the live address: "each folder rule starting with a slash"). What this cannot show: that a
++ * file of the site is a copy, under another name, of something an ignored folder holds; and that the upload
++ * itself was made with the ignore file applied.
++ */
++export const ignoreRow = (text, files, { where = IGNORE_FILE } = {}) => {
++  const name = `nothing listed in ${where} is in the site`;
++  if (text === null || text === undefined) return { name, pass: false, detail: `there is no ${where} at the top of the repo: what must not ship is listed nowhere (kit/05-ARCHITECTURE.md, Hosting and the live address)`, rules: 0, unread: [], noSlash: [], listed: 0, matched: [] };
++  const rules = ignoreRules(text);
++  const unread = rules.filter((r) => !r.read);
++  const readable = rules.filter((r) => r.read);
++  const folders = rules.filter((r) => r.folder);
++  const noSlash = folders.filter((r) => !r.top);
++  const matched = [];
++  for (const f of files) {
++    const by = readable.find((r) => ignoredBy(f.file, r));
++    if (by) matched.push({ file: f.file, rule: by.rule, line: by.line });
++  }
++  const problems = [];
++  if (rules.length === 0) problems.push(`${where} holds no rule`);
++  if (unread.length) problems.push(`${unread.length} of ${rules.length} rules are in a form this check does not read: ${unread.slice(0, 5).map((r) => `line ${r.line}, ${ruleShown(r.rule)}`).join("; ")}`);
++  if (noSlash.length) problems.push(`${noSlash.length} of ${folders.length} folder rules do not start with a slash: ${noSlash.slice(0, 5).map((r) => `line ${r.line}, ${ruleShown(r.rule)}`).join("; ")}`);
++  if (matched.length) problems.push(`${matched.length} of ${files.length} files of the site are listed: ${matched.slice(0, 5).map((m) => `${m.file} (line ${m.line}, ${m.rule})`).join("; ")}`);
++  const top = rules.filter((r) => r.top).length;
++  return { name, pass: problems.length === 0, detail: problems.length ? problems.join(". ") : `${rules.length} rules read (${top} with a slash at the start, ${rules.length - top} without); ${files.length} files of the site, none listed`, rules: rules.length, unread: unread.map((r) => r.rule), noSlash: noSlash.map((r) => r.rule), listed: matched.length, matched: matched.slice(0, 50) };
++};
++
+ export const absolutePaths = (html) => [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((u) => /^(\/|[a-z][a-z0-9+.-]*:)/i.test(u) && !/^(data|blob|#)/i.test(u));
+ 
+ const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".wasm": "application/wasm", ".glb": "model/gltf-binary", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", ".ktx2": "image/ktx2" };
+@@ -388,6 +479,11 @@
+   }
+   l.say(headerOk, "the deploy settings leave the headset permission alone", header);
+ 
++  // What must not ship (kit/09-QA-GAUNTLET.md, Hosting and the machine): a failure with and without --strict.
++  const ignoreFile = at(IGNORE_FILE);
++  const ignore = ignoreRow(existsSync(ignoreFile) ? readFileSync(ignoreFile, "utf8") : null, files);
++  l.say(ignore.pass, ignore.name, ignore.detail);
++
+   let live = { asked: null, result: "not asked in this run (give --live); tools/signedout.mjs asks it after every publish" };
+   if (o.live) {
+     const progress = existsSync(at("kit", "PROGRESS.md")) ? readFileSync(at("kit", "PROGRESS.md"), "utf8") : "";
+@@ -413,6 +509,7 @@
+     untilReady: sums ? sums.untilReady : null,
+     sound: { strict: !!o.strict, manifest: manifestFile?.file ?? null, shipped: !!manifest, warn: sound.warn, sets: sound.sets, named: sound.named, missing: sound.missing },
+     credits: { read: "the text of the built JavaScript: every .js, .mjs and .html file of the build", music: credits[0].music, lines: credits[0].lines, oldSentence: { words: OLD_SENTENCE, files: credits[1].files } },
++    ignore: { file: IGNORE_FILE, there: existsSync(ignoreFile), rules: ignore.rules, unread: ignore.unread, noSlash: ignore.noSlash, listed: ignore.listed, matched: ignore.matched },
+     xrCheck: { feature, servedAsItsOwnPage: seen ? seen.probe : null, liveAddress: live },
+     lines: l.all,
+   }, { browser: true }));

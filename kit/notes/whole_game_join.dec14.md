@@ -623,3 +623,11 @@ Pushed with this entry, before the sitting: `kit/notes/whole_game_join_tools/b77
 ## 3:33:56 PM MT, Dec 14 — B7918 (4): the second sitting made, once; result
 
 Script pushed first in 8d4c73a51931c420c5e2cf692a82fad2193946a6. Sitting 3:32:25 to 3:33:06 PM. Type check: exit 0, 8.631 s, 0 error lines. Tests: exit 0, 27.776 s, 64 rows, 64 passed, 0 failed. Put back: tool 9020625a, new test out of the tree, status 0, HEAD 07307998, dist 3,915 files with the same digest, 0 files in the temporary folder, 0 chrome. / 1,694 MB at the lowest, 1,695 after. Whole: `kit/notes/whole_game_join_tools/b7773/b7918_one_sitting.result.md` and the four files beside it.
+
+## 3:36:45 PM MT, Dec 14 — (1938) sent; B7918 (6) on paper; the check named before it is run
+
+Mail (1938) to the lead, HIGH, clock read 3:34:34 PM: the second sitting as it ended, commits 8d4c73a51931c420c5e2cf692a82fad2193946a6 and 249cd0c8502e9bef13bc69950a251b18e394079f.
+
+Named before it is run (B7918 (2) and (6)): `git apply --check` in the standing tree at 07307998 of the two diffs written now, `b7918_hostcheck_ignore_row.diff` (the tool, amended by item 12) and `b7918_tools_hostignore_test.diff` (the test, amended by items 16 and 12), each alone and both together, and `git apply --numstat` of each. They write nothing. No node, no test, no tsc, no browser.
+
+Done 3:37 PM, by file: `kit/notes/whole_game_join_tools/b7773/b7918_hostcheck_ignore_row.diff` (9,486 bytes, sha256 527e20eeb200b3bdb4e119dc12e73ff375a52725a11f8e4fa191d1675af652ae, 97 added), `b7918_tools_hostignore_test.diff` (14,729 bytes, sha256 60632bf7851f6591814852890970ef9f1a88ec600fc48e87c07984175dd381ee, 242 added, 18 `it`, 38 rows), `b7918_amend_12_and_16.md` (form A written, form B beside and not chosen; how a rule with a control character is printed; forecast (i) of one sitting and (ii) of one commit by plumbing with no tree touched; both NOT GRANTED). The checks: tool alone 0, test alone 0, both 0; numstat 97 0 and 242 0; standing tree status 0 before and after.
