@@ -31,3 +31,6 @@
 2026-12-14 16:19:46 MST | 31 | about to: same file, landing.ts: the lines that read a height p[1] within l.519 to l.600, l.940 to l.1012, l.1020 to l.1075 (rg -n, cut at 240 characters); and the names of the three functions that hold the callers
 2026-12-14 16:20:09 MST | 32 | about to: draft paper 45.644 (a644.md): B7949 taken; landing.ts l.884 (asCounted) against the mend; my (c) of the mail was too wide, said; file it with paper2.sh and the log
 2026-12-14 16:20:09 MST | 33 | about to: file paper 45.644 with paper2.sh, the log beside it
+2026-12-14 16:20:13 MST | 34 | about to: read /home/user/wt/src/scenes/table/bought.ts l.380 to l.432 (its calls of pathAt; cut at 260 characters a line)
+2026-12-14 16:20:37 MST | 35 | about to: draft paper 45.645 (a645.md): bought.ts l.398, l.401, l.424 against the mend; file it with paper2.sh and the log
+2026-12-14 16:20:37 MST | 36 | about to: file paper 45.645 with paper2.sh, the log beside it
