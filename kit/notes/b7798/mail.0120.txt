@@ -1,0 +1,27 @@
+ROLL-UP, table builder. Disk 1,757 MB.
+GUARD: "T1" is not a name on my paper; I answer for my trial A. B7844's 1,000 MB: my 1,704 (say first) and 1,600 (stop) stand, and 1,000 too.
+
+MISSES
+1. Mailed at once, 1:07 PM (c3e8fcc2, a440.md).
+2. In papers not mailed before: 45.423's toPot lines were 4 to 6 low (right: money.ts l.288, l.294); 45.430's "6 counts" is 2.
+3. Two slips: a folder's names and three lines of a Sal test printed before the read was named.
+4. Seventeen forecasts FELL, each said in its result paper. Of vite.config.ts "printed no line" is all I hold.
+
+B7838 3 (bde98f82939cff8c77f93de3813fc8759ff8a470, kit/notes/b7798/a426.md)
+(i) Trial A: code 993a2475a6cac9b76fc90ac0adf4c8357927b463 on 0743e0b4. 07307998 is 0743e0b4 and 2 lines of src/main.ts; no file of A's differs, so A's three commits lay on it. In the way: A adds 14 lines to src/core/world.ts (not my folder); its 30 puppet steps against 24 counts (B7832 3); Dec 11's two fallen forecasts; its row shows on no line of vite.config.ts; a start, not granted.
+(ii) onmove.ts l.161: for a thing in no hand, asks whether its stamp still waits for his action. l.162: if so, at a seat with a giver the thing "stands" where it lay, hidden if a top up's or from a hand (l.157); with no giver, nothing.
+
+B7838 4: ONE sheet, no start: fbfd47400ca4c46e0b0cbc6c6f48f35f212d3370, kit/notes/b7798/sheet.b7838.jpg. Four seats at 2 pixels a mm; T (a copy) left; right the kept still from above (pipeline/look/bench/table_pass24/top_film_lamp1.jpg: Dec 5, tree 119a6184, seed 1987; the stack then a stand-in; heaps; hands over some). Both boxes at each seat; mm2 written in: T 125, 1,735, 1,686, 146; the build 77, 1,759, 1,711, 959. A still of today's tree would need a start: named, NOT run, in de9f168e, a439.md (time UNKNOWN, bound 600 s).
+
+B7844 3 (204db98576d305d31160f19c0b3a6f64ee8fc13d, a443.md; 0ea5cc2d, a457.md), by file
+(i) handsteps.ts l.389 to l.392 is the table NAMED: gather and pot. A NAMED stamp is written with the move's own action: at once if he is in it, else after 4 counts ALONE (no giver, the world's way). take_back is not in it: its stamp takes an action begun at first - 1 or later, else after 4 counts WHATEVER he is doing (l.432 to l.437).
+(ii) Naming changes only take_back stamps (index.ts l.109, l.116: the pot's stacks to a seat; at the player's seat the man is the dealer). Tests: none found by file that reads a take_back stamp's action. Drawn then: they ride only the named action; if he is not in it by count 4 they go alone, flown.
+(iii) Advice (B7848 taken: the men's part larger, not sized): leave it NOT NAMED until that part is in, then NAMED with it; named alone is the worse (a late start has no hand). Reds forecast, weak: 0 by file; 0 to 2 in whole-night rows; the men's rows NOT READ. BY THE KEPT DUMP (24 nights, e63bf869, a445.md): 6 take_back stamps, all written "take stacks back" within 3 counts; the late case is by file only. In my folder the top up's own stacks are kind top_up (index.ts l.122).
+
+PAPERS: 3134e2a6, a421.md: instances.ts l.14 STATES no headset run. 4bfae31e, a431.md: my sums of the pot's ways stand. 27db69fb, a454.md: by file a man's five folded cards are laid in his row and all slide.
+
+STATE 1. agent/blender-table 9b6eac12 not moved (read 1:19 PM). 2. Seventeen scratch trees; none moved, named, offered or laid. 3. Approved 0 lines, 15 OK; tree clean; pgrep 0. 4. Last beat 0ea5cc2d, 1:20:18 PM, paper branch, by hand; no loop. 5. No start since 11:47 AM; no test of record changed, no build, no fetch, no removal, no mail to a builder.
+HEADS: one sheet made; no head in it. Headset: UNKNOWN.
+NOT MET: 27db69fb, kit/notes/NOTMET.table.md, 176 lines; nothing taken off; Added 45.421, .423, .428, .431, .433, .440, .445, .450, .454.
+The lid, the pot's form, D or O, the gap, the top up's form: NOT RULED. The hold, the wrist's 72.7 mm: FOUND, NOT MENDED. onmove.ts 161, 162 and handsteps.ts 389 to 392 NOT TYPED. No bar MET.
+Sent 1:20:38 PM MT, Dec 14.
