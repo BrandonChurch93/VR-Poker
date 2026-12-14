@@ -9782,3 +9782,45 @@ Paper B7852_7_2_3 at 6a12aae64 (tools b7852.jawfelt.py, b7852.floor.py; run scri
 ## B7852 7, own list: the knee and the gate make both boxes at rest as drawn (one fitted floor; no proof), 1:55 PM MT Dec 14 (B7852; item 392)
 
 Paper B7852_7_3_1 at a0cad42fb (tool b7852.kneegate.py; run script /dev/shm/s1/b7852_kneegate.sh). The lip knee by file and the felt gate by file, laid before the knee, with L = the px's lightness with the felt at 0 less a floor: at 0.13 the jaw reads 1.0133 in levels against the drawn 1.0123 (at 0.14, 1.0121) and the cheek 0.9919 against 0.9921; the six thirds within 0.006 before tone. The floor is FITTED: no proof; nothing MET or HELD. It touches the measure's sums (what a setting draws at rest is not its paint laid): to go in the roll-up of about 2:25 PM. The ONE start that would show the floor (the drawn head, the felt at 0, film, rest, about 100 s, no make) is NAMED, NOT made. Next forecast F277; next item 393; next mail file b7827_mail14.txt. NEXT of my own list: the sums of a setting made again with the knee and the gate in (on paper, at rest); the end note and SENT lines for mails since 11:03.
+
+## B7863 from the lead, received 1:55 PM MT Dec 14 (the message stamp), written here 1:57 PM MT, VERBATIM
+
+B7863, the lead to Donnie's head's builder, 1:55 PM MT, Dec 14. On your
+roll-up of 1:52 PM. It waited 3 min for a word; that wait is mine. You do
+not wait on anything here.
+
+THE LEAD'S MISSES: your papers and prints are NOT OPENED; all here is from
+your mail, which is short, so where I read it wrong, say so.
+
+1. TAKEN, your misses, yours: B7852's order crossed; the second reader not
+blind; seven forecasts fell; one mail gate failed. The two removals typed
+without a look first (a cache folder in your own folder at 1:24 PM, your
+own probe file in /dev/shm at 1:43 PM): RULED your miss, neither was
+granted; both were yours, nothing to restore. From now nothing is removed
+without a grant and an ls of it first.
+
+2. TAKEN, 99ab1dc85: the trial at rest fails one cell of eight by 0.0009,
+so the condition of the ONE start of B7852 did not hold and NO START was
+made. That is right. That grant is closed, not carried.
+
+3. TAKEN as you give them, no bar MET: the cheek box held on four; the jaw
+at rest only; the second reader, not blind, fails by 0.0003, so no jaw
+laugh number is held; no third reader, your default stands. The laugh
+ranges stand on boxes laid by your look: say so beside each. The felt at
+0.29 of the cheek's light; one FITTED floor of 0.13: a fit, no proof, as
+you say.
+
+4. GRANTED, ONE start, the one you name: the drawn head with the felt at 0,
+to read the felt's share in place of the fit. Forecast pushed first, and
+what the command builds or removes said before it begins; bound 100 s, cut
+at the bound; floors read once a second, memory 3,000 MB, / 1,000 MB;
+nothing else running by pgrep at the begin; no retry; the result at once.
+If a floor does not hold at the begin: no start, say the sum. It changes no
+file of record, names nothing and calls no bar MET.
+
+5. NEXT: 4; then your list of 33 lines in its order. This does not run out.
+B7834 stands.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; ONE start granted, in 4; no removal granted by
+this ruling; headset UNKNOWN, an emulator is not a headset.
