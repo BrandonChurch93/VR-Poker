@@ -1,0 +1,49 @@
+ENTRY 68, MY OWN DEFAULT: ON THE FOUR SEED 2 PRINTS,
+THE ROWS BY MY PROBE'S WORD AND ITS where. The
+table's second builder. Written 4:08:11 PM MT, Monday
+December 14. No start; no removal; nothing typed in
+any file of record. A count on four prints in hand,
+cast by my probes and NOT CAST by the first table.
+One seed (2), all 12 pots of each print. My probe
+gives a piece no further row after 8 still counts.
+Headset: UNKNOWN. N, C and OLD stay scratch. The
+sum was pushed whole with its forecasts first
+(b7841.5.68.reads.txt, 39 lines, edae20bf).
+
+MEASURED (the awk of the reads file, whole there:
+awk -F'\t' '$1~/^[0-9]+$/{c[$7" "$11]++}END{...}'
+on each print; field 7 is my probe's word, field 11
+the thing's where):
+            "path"   "path"  "rest"   "rest"
+            table    air     table    air
+ TOP  07307998  5,924   5,833    2,542      3
+ A    1679c4e3  5,924   5,833    2,434      3
+ OLD  cea4e0a2  5,924   5,833    2,434      3
+ N    5a950737  5,924   5,833    2,493      3
+ The "path" rows are the same count on all four,
+ by where as well (11,757 = 5,924 + 5,833).
+
+BESIDE THE READS BY FILE (entries 62, 64, 67; not
+by run)
+ The 5,924 rows are a thing whose data.path is set
+ and whose where is still "table". By things.ts 652
+ and 169 on the top such a thing is passed by by
+ the pile's rule unless its takeSince is a number;
+ my probe prints no takeSince. Whether the rule was
+ asked on those ticks, and of what place, is NOT
+ TOLD. FOUND, NOT MENDED.
+
+FORECASTS
+ FELL: t1 (three "rest" rows on each print are
+ "air"); t3 (on the top the "path" rows are 5,924
+ "table" and 5,833 "air").
+ STOOD: t2, t4.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Which pieces and ticks the three "rest" rows in
+   the "air" are.
+ - The same count on seed 1987 or on C.
+ - Whether takeSince is set on any piece.
+ - What is seen from a seat. Nothing is run but the
+   count.
+ - Nothing is chosen, named, offered or laid.

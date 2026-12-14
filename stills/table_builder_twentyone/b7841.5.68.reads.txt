@@ -28,3 +28,12 @@ by its first field not being a number):
     "table".
  t4 the count of "path" rows with where "table" is
     the same on all four prints.
+
+THE SUM MADE 4:07:53 PM MT; written 4:08:11 PM MT.
+FALLEN, written before anything further:
+ t1 FELL: three "rest" rows on each print have
+    where "air".
+ t3 FELL: on the top 5,924 "path" rows are "table"
+    and 5,833 are "air".
+ STOOD: t2; t4 (5,924 on all four).
+NO LOOK MORE IS NAMED. The paper follows.
