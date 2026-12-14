@@ -10134,3 +10134,8 @@ FOUND, by file, on the joined top, for a man's fold of five on one count (index.
 NOT READ: where takeSince is written (if a fold's card carries it, the waiting ones are counted and the later cards fly).
 FORECAST beside it: 45.451's "pileUnder counts a card that waits in the row": FELL (it leaves out a thing with a path, but for takeSince). 45.451's "of Sal's five only the first slides and four fly": FELL. 45.452's "2 slide, 3 fly": FELL. 45.453's "standsYet is a stamp's matter, true for a stamped card before its touch": FELL as worded (it is takeSince, not the stamp). By file: five slide.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.455 (1:19:17 PM MT, Dec 14) entry 12, the last NOT READ: where takeSince is written; named and forecast first; no start
+READ, named here: rg -n "takeSince" src/scenes/table, tests left out (every line, cut to 200 characters).
+FORECAST, before the read: takeSince is written for a thing the DEALER's hand is to take (a gather, or a pot pulled in), not at a fold or a discard; so 45.454's "five slide" stands for a man's fold.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
