@@ -1,0 +1,2 @@
+seed 2: pots 12 by seat {'Sal': 5, 'Donnie': 4, 'Vince': 3}; alone by the stamp 1 (seats {'Sal': 1}, pieces [34]); action begun 1 to 3 counts late 6 (seats {'Donnie': 3, 'Vince': 2, 'Sal': 1}, pieces [11, 12, 14, 15, 17, 22]); first alone by the stamp at tick 15661
+seed 5: pots 18 by seat {'Donnie': 5, 'Sal': 9, 'Vince': 4}; alone by the stamp 5 (seats {'Sal': 5}, pieces [4, 15, 15, 18, 19]); action begun 1 to 3 counts late 12 (seats {'Donnie': 4, 'Sal': 4, 'Vince': 4}, pieces [7, 12, 13, 13, 13, 14, 14, 18, 22, 24, 28, 30]); first alone by the stamp at tick 32918
