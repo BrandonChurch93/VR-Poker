@@ -46,3 +46,28 @@ FIRST
  FORECAST
  n3 l2 gives four names, the top's one of them.
  n1 stands as forecast above.
+
+l2 AND l3 MADE 4:05:19 PM MT; written 4:05:33 PM MT.
+ None fell. STOOD: n3 (four names, the top's one);
+ n1 for the three: OLD (b7640, 14,206 lines) and A
+ (b7494.p4, 14,206 lines) each 11,757 "path", 2,437
+ "rest", 11 heads; N (b7599.p3, 14,265 lines) 11,757
+ "path", 2,496 "rest", 11 heads.
+TOOL, NAMED FIRST
+ /tmp/b7841bf.py (pushed whole beside this line as
+ b7841bf.py.txt; parsed, a parse is not a start; it
+ was written before l0 with the three names as I
+ held them, and l2 gives the same three): entry
+ 63's tool, its body unchanged, inside one loop
+ over the three prints. ONE run: python3
+ /tmp/b7841bf.py > /home/user/prints/
+ b7841bf.raw.txt, then cat of it (at most 36
+ lines, each cut at 150).
+ FORECAST
+ q1 the sums are entry 61's: both BEFORE 551 on
+    each; a piece UNDER WAY OLD 913, N 926, A 3,086.
+ q2 both AFTER is 12 on each of the three.
+ q3 on each, more than nine in ten of the pair-
+    ticks with a piece UNDER WAY are both "path".
+ q4 on each, the 551 both BEFORE are all both
+    "path".
