@@ -1,0 +1,286 @@
+{
+ "what": "B7852 7, own list: the jaw box at rest, film: the lip knee by file and the felt gate with a floor, in one sum, beside the drawn still; no start, nothing painted",
+ "jaw px read; dark left out; past the knee's ceiling in A or F0 (left out)": [
+  344,
+  0,
+  0
+ ],
+ "the mask on the px: mean, least, most": [
+  0.6282,
+  0.0,
+  1.0
+ ],
+ "share of the px the knee bites: as it stands; with the felt at 0; the knee's factor on A's px, mean": [
+  0.811,
+  0.407,
+  0.9835
+ ],
+ "DRAWN over paint laid: before tone r, g, b; in LEVELS lightness; green before tone by thirds": [
+  [
+   1.0321,
+   1.03,
+   1.0299
+  ],
+  1.0123,
+  [
+   1.0117,
+   1.0271,
+   1.0483
+  ]
+ ],
+ "the knee's mask by thirds, mean; the peak channel as it stands by thirds, median": [
+  [
+   0.2858,
+   0.6584,
+   0.9407
+  ],
+  [
+   0.5582,
+   0.5956,
+   0.6343
+  ]
+ ],
+ "rows": {
+  "the KNEE alone (the paint laid before the knee; the gate not moved)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.0158,
+     1.0155,
+     1.0156
+    ],
+    1.006
+   ],
+   "share of the rise in LEVELS": 0.4872,
+   "green before tone by thirds": [
+    1.0009,
+    1.0082,
+    1.0347
+   ],
+   "model less drawn, green, by thirds": [
+    -0.0108,
+    -0.0189,
+    -0.0135
+   ]
+  },
+  "the GATE alone, floor 0.11 (the paint and the gate laid after the knee; CHECK against b7852.floor.py)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.0231,
+     1.023,
+     1.0231
+    ],
+    1.0098
+   ],
+   "share of the rise in LEVELS": 0.7994,
+   "green before tone by thirds": [
+    1.019,
+    1.031,
+    1.0193
+   ],
+   "model less drawn, green, by thirds": [
+    0.0073,
+    0.0039,
+    -0.0289
+   ],
+   "px well-set": 257
+  },
+  "the KNEE and the GATE, floor 0.11 (both laid before the knee)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.0389,
+     1.0386,
+     1.0387
+    ],
+    1.0157
+   ],
+   "share of the rise in LEVELS": 1.2784,
+   "green before tone by thirds": [
+    1.02,
+    1.0417,
+    1.0518
+   ],
+   "model less drawn, green, by thirds": [
+    0.0083,
+    0.0145,
+    0.0035
+   ],
+   "px well-set": 251
+  },
+  "the GATE alone, floor 0.12 (the paint and the gate laid after the knee; CHECK against b7852.floor.py)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.0201,
+     1.0202,
+     1.0202
+    ],
+    1.0085
+   ],
+   "share of the rise in LEVELS": 0.6947,
+   "green before tone by thirds": [
+    1.0152,
+    1.0242,
+    1.0209
+   ],
+   "model less drawn, green, by thirds": [
+    0.0035,
+    -0.0029,
+    -0.0273
+   ],
+   "px well-set": 282
+  },
+  "the KNEE and the GATE, floor 0.12 (both laid before the knee)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.0363,
+     1.036,
+     1.0362
+    ],
+    1.0145
+   ],
+   "share of the rise in LEVELS": 1.1838,
+   "green before tone by thirds": [
+    1.0162,
+    1.0344,
+    1.0546
+   ],
+   "model less drawn, green, by thirds": [
+    0.0045,
+    0.0072,
+    0.0063
+   ],
+   "px well-set": 270
+  },
+  "the GATE alone, floor 0.13 (the paint and the gate laid after the knee; CHECK against b7852.floor.py)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.0166,
+     1.0167,
+     1.0168
+    ],
+    1.007
+   ],
+   "share of the rise in LEVELS": 0.5725,
+   "green before tone by thirds": [
+    1.0121,
+    1.0192,
+    1.0184
+   ],
+   "model less drawn, green, by thirds": [
+    0.0004,
+    -0.0079,
+    -0.0299
+   ],
+   "px well-set": 303
+  },
+  "the KNEE and the GATE, floor 0.13 (both laid before the knee)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.0333,
+     1.0332,
+     1.0332
+    ],
+    1.0133
+   ],
+   "share of the rise in LEVELS": 1.0812,
+   "green before tone by thirds": [
+    1.013,
+    1.029,
+    1.0543
+   ],
+   "model less drawn, green, by thirds": [
+    0.0013,
+    0.0018,
+    0.006
+   ],
+   "px well-set": 288
+  },
+  "the GATE alone, floor 0.14 (the paint and the gate laid after the knee; CHECK against b7852.floor.py)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.0133,
+     1.0132,
+     1.0133
+    ],
+    1.0056
+   ],
+   "share of the rise in LEVELS": 0.4547,
+   "green before tone by thirds": [
+    1.0095,
+    1.0154,
+    1.0144
+   ],
+   "model less drawn, green, by thirds": [
+    -0.0022,
+    -0.0118,
+    -0.0339
+   ],
+   "px well-set": 322
+  },
+  "the KNEE and the GATE, floor 0.14 (both laid before the knee)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.0303,
+     1.0303,
+     1.0305
+    ],
+    1.0121
+   ],
+   "share of the rise in LEVELS": 0.9819,
+   "green before tone by thirds": [
+    1.0104,
+    1.0248,
+    1.0523
+   ],
+   "model less drawn, green, by thirds": [
+    -0.0013,
+    -0.0023,
+    0.0041
+   ],
+   "px well-set": 305
+  },
+  "the GATE alone, floor 0.16 (the paint and the gate laid after the knee; CHECK against b7852.floor.py)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.008,
+     1.0079,
+     1.0081
+    ],
+    1.0034
+   ],
+   "share of the rise in LEVELS": 0.2748,
+   "green before tone by thirds": [
+    1.0055,
+    1.0099,
+    1.0082
+   ],
+   "model less drawn, green, by thirds": [
+    -0.0062,
+    -0.0173,
+    -0.0401
+   ],
+   "px well-set": 336
+  },
+  "the KNEE and the GATE, floor 0.16 (both laid before the knee)": {
+   "model over paint laid: before tone r, g, b; in LEVELS lightness": [
+    [
+     1.0252,
+     1.0249,
+     1.0251
+    ],
+    1.0098
+   ],
+   "share of the rise in LEVELS": 0.8015,
+   "green before tone by thirds": [
+    1.0064,
+    1.0189,
+    1.0461
+   ],
+   "model less drawn, green, by thirds": [
+    -0.0053,
+    -0.0082,
+    -0.0021
+   ],
+   "px well-set": 324
+  }
+ }
+}
