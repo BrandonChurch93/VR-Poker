@@ -1,0 +1,25 @@
+B7878 (the lead's, come after my clock read of 2:14:20
+PM MT): THE GUARD, AND WHAT IS NAMED BEFORE IT IS MADE.
+The table's second builder. Written 2:14:52 PM MT, Monday
+December 14.
+SAID BEFORE ANY CHECK: B7878 3 takes the two tools of
+63680caa as not yet run. By my pushed lines both were
+run ONCE at 2:07:35 PM MT, forecast pushed first
+(04f43022), under B7862 6 ("then your list"); and since
+then, in the same way, the tools of entries 12, 14 and
+13 (2:11:28, 2:12:27, 2:13:46 PM). Each reads prints in
+hand; no start of the game, no browser, nothing built.
+NAMED BEFORE THEY ARE MADE, for the guard:
+ (a) git show -s --format of the commit time (Mountain)
+     of my own 05562922 and 63680caa (B7878 1 gives
+     1:45 PM and 2:07 PM).
+ (b) a search of my own papers and reads files in
+     /home/user/prints (names holding paper or reads;
+     no name with the three letters B7539 bars) for
+     32212, 32,212, 50.884, 50.816: name and line
+     number alone; then the lines found, at most 6, cut
+     -c1-200 (B7878 4 gives "night 2: 50.884 against
+     50.816 at tick 32212").
+ FORECAST: g1 the two times agree with B7878 1 to the
+ minute. g2 the three numbers of B7878 4 stand in a
+ paper of mine as given.
