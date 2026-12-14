@@ -1,0 +1,28 @@
+pot moves by seat {'Sal': 202, 'Vince': 102, 'Donnie': 106}
+  Donnie  not alone  a payment at this seat             100
+  Donnie  not alone  no later stamp                     6
+  Sal     alone      no later stamp                     5
+  Sal     alone      no payment before the next pot     96
+  Sal     not alone  a payment at this seat             94
+  Sal     not alone  no later stamp                     7
+  Vince   not alone  a payment at this seat             96
+  Vince   not alone  no later stamp                     6
+pieces, the next stamp of each (seat, alone, kind, where):
+  Donnie  not alone  ante       here   253
+  Donnie  not alone  bet        here   478
+  Donnie  not alone  call       here   360
+  Donnie  not alone  none              410
+  Donnie  not alone  raise      here   161
+  Sal     alone      none              404
+  Sal     alone      pot        here   754
+  Sal     alone      pot        other  606
+  Sal     not alone  ante       here   261
+  Sal     not alone  bet        here   65
+  Sal     not alone  call       here   504
+  Sal     not alone  none              649
+  Sal     not alone  raise      here   349
+  Vince   not alone  ante       here   269
+  Vince   not alone  bet        here   27
+  Vince   not alone  call       here   506
+  Vince   not alone  none              890
+  Vince   not alone  raise      here   253
