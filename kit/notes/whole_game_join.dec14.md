@@ -778,3 +778,18 @@ Clock read 4:10:32 PM in its own step. Paper: `kit/notes/whole_game_join_tools/b
 MEASURED: my machine holds none of the page commit's objects (6 calls of `git cat-file -t`, all "could not
 get object info"): the eight prints are from my papers of this morning, FORECAST for the publisher, not read
 by git today. The two tools' prints read by `git show 07307998…:<file>` on a pipe; nothing written.
+
+## 4:15 PM MT, Dec 14 — (1944) sent 4:11 PM; the reader's mail of 4:13:59 PM (a cut, no new red)
+
+Clock read 4:15:03 PM in its own step. / free 1,694 MB. Watch read 4:14:57 PM: both tops 07307998cb2e, the
+three scratch tops and page-built unmoved; chain alive; 0 test runs.
+
+- (1944) to the lead, 4:11:20 PM: B7942 (3); paper at 70f1c315455740401757f7cabe3d56c5055f2fae.
+- Third reader, HIGH, 4:13:59 PM (STATED by him): his session was cut during turn 193's headset file and came
+  back 4:13:05 PM; his miss, as he says it: one small read beside that file, so turn 193's headset file is not
+  read with nothing beside. Turn 192: headset 8 of 8, file passed; reload 4 of 5, rough green 4.70, film red
+  63.95; reload file 499 s. No number already mailed changes. His next line about 4:24 PM.
+- For me: no new red, no second fall of either headset matter. With turn 192, as his counts run: 192 turns
+  ended; film red 192 of 192; rough red 11 of 192; the two falls each ONCE. Notes only; no answer owed; the
+  count stays 33 against 36; none called MET.
+- Owed by the lead, not waited on: his rulings on (1941), (1942), (1943), (1944). No start granted.
