@@ -771,3 +771,10 @@ three scratch tops and page-built unmoved; chain alive; 0 test runs.
      sha256sum`; `| wc -c`. If not held: said so; no fetch.
   3. `git show 07307998…:tools/signedout.mjs` and `:tools/hostcheck.mjs` on a pipe to `grep -n` (the lines
      that print, the exits).
+
+## 4:11 PM MT, Dec 14 — B7942 (3) on paper
+
+Clock read 4:10:32 PM in its own step. Paper: `kit/notes/whole_game_join_tools/b7773/b7942_road1_commands_and_prints.md`.
+MEASURED: my machine holds none of the page commit's objects (6 calls of `git cat-file -t`, all "could not
+get object info"): the eight prints are from my papers of this morning, FORECAST for the publisher, not read
+by git today. The two tools' prints read by `git show 07307998…:<file>` on a pipe; nothing written.
