@@ -173,3 +173,11 @@ written 4:08:27 PM MT, Monday December 14).
  (takeSince; goTicksBy; cards.ts after line 215).
  FORECAST p3: line 119 begins "NOT READ: whether
  takeSince" and line 121 begins "cards.ts after".
+ The read made 4:08:31 PM MT; p3 STOOD. The edit
+ made 4:08:45 PM MT: 15 lines after line 117 (takeSince
+ by file; a thing on its way; the words on the
+ prints) and the first three lines of NOT READ set
+ anew (goTicksBy and cards.ts after line 215 are
+ read: 7b7f65f4, 1533bbcf). 156 lines; its lines 132
+ to 137 were printed after the edit to see the
+ seam. The head's time is not touched.

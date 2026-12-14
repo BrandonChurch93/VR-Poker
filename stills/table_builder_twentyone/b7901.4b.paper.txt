@@ -115,10 +115,25 @@ to 111, 163; 90ee9145 and the paper of entry 48).
  PRINT (cbfbe46f): 22,967 of TOP's 23,124 have my
  probe's word "path" on both pieces; my probe prints
  no takeSince.
+ takeSince, BY FILE (1533bbcf): the one line of the
+ first table's files that sets it by "=" (takeoff.ts
+ 225) does so on a bought thing Sal takes off; the
+ word "bought" is not in money.ts, onmove.ts or
+ handsteps.ts. A THING ON ITS WAY (7b7f65f4): past
+ its pathT0 its where is "air" (cards.ts 370); at
+ the way's end layAt sets data.path false and where
+ "table" (things.ts 1184, 1187). So a stack on its
+ way is passed by by the pile's rule until laid.
+ ON THE PRINTS (c8047b34, 986379cd, 1cb5b46e): both
+ pieces "path" in 61,001 of TOP's 61,159 on seed
+ 1987; on seed 2 in 2,690 of A's 3,086, 842 of OLD's
+ 913, 855 of N's 926. On each of the four seed 2
+ prints 5,924 rows are a thing with data.path set
+ and where still "table".
 
-NOT READ: whether takeSince is set on a piece of a pot
-(the pile's rule hangs on it: e14e6878); goTicksBy;
-cards.ts after line 215; whether the hand gives the
+NOT READ: whether a file outside src/scenes/table/
+sets takeSince; where data.path and pathT0 are set;
+whether the hand gives the
 five pots my probe marks "[hand]" no steps (on the
 prints they go as the one marked "[alone]" does:
 cd753c7d); what tick a seat's scene names; whether
