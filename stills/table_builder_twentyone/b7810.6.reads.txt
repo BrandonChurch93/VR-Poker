@@ -12,3 +12,17 @@ ROUND 1, named at 11:07:32 AM MT
     stills/table_builder_twentyone, KEY left out): names and
     line numbers alone, cut at 40 lines.
  No file under src, config or tests is opened.
+
+ROUND 1 as made at 11:07:39 AM MT: a. 60 names listed (the cut
+ fell at 60; names past b7660's ticks file not seen). b. 40
+ lines, the cut fell at 40 (the last seen b7546.paper.txt:87).
+
+ROUND 2, named at 11:07:50 AM MT: my own papers, whole, by cat
+ a. /home/user/prints/b7627.paper.txt (151 lines), whole.
+ b. /home/user/prints/b7634.paper.txt (161 lines), whole.
+ c. /home/user/prints/b7640.paper.txt (121 lines), whole.
+ d. /home/user/prints/b7599.paper.txt (125 lines), whole.
+ e. /home/user/prints/b7546.paper.txt (150 lines), whole.
+ f. /home/user/prints/b7474.paper.txt (147 lines), lines 95
+    to 147.
+ Printed in two commands (a to c, then d to f), none cut.
