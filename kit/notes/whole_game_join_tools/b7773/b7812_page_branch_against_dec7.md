@@ -41,7 +41,7 @@ The two sides:
 
 ## The changed files by name, where they are few (bytes OLD to NEW, MB)
 
-- assets/men: donnie-head.film.glb 9.88 to 7.73; donnie-head.rough.glb 3.42 to 3.49; sal-head.film.glb 9.45 to 5.45; sal-head.rough.glb 3.38 to 3.40; vince-head.film.glb 9.98 to 9.99; vince-head.rough.glb 3.53 to 3.54; sal-body.film.glb 6.70 to 6.70; sal-body.rough.glb 4.39 to 4.39. The same in both, 4 files: the other bodies.
+- assets/men: donnie-head.film.glb 9.88 to 7.73; donnie-head.rough.glb 3.42 to 3.49; sal-head.film.glb 9.45 to 5.45; sal-head.rough.glb 3.38 to 3.40; vince-head.film.glb 9.98 to 9.99; vince-head.rough.glb 3.53 to 3.54; sal-body.film.glb 6.70 to 6.70; sal-body.rough.glb 4.39 to 4.39. The same in both, 4 files: donnie-body.film.glb, donnie-body.rough.glb, vince-body.film.glb, vince-body.rough.glb.
 - assets/ui: portrait-donnie.png, portrait-sal.png, portrait-vince.png, portraits.json.
 - models/hands: left-hand.film.glb 9.92 to 9.10; left-hand.rough.glb 2.14 to 1.83; right-hand.film.glb 9.52 to 8.70; right-hand.rough.glb 2.10 to 1.78; build.film.json; build.rough.json.
 - models/table: table_props.film.glb 5.89 to 5.89; table_props.rough.glb 2.36 to 2.36 (other bytes, the size the same to two places).
@@ -51,7 +51,7 @@ The two sides:
 ## The added files
 
 - audio: 134 voice files and 2 sfx files in each of the two sets (mp3 and opus): 272 files.
-- packs: 8 audio packs (audio-0 to audio-7, .bin, 39.93 MB), audio-index json, faces json, faces-later json, manifest.json: 12 files, none on Dec 7.
+- packs: 8 audio packs (audio-0 to audio-7, .bin, 39.92 MB), audio-index json, faces json, faces-later json, manifest.json: 12 files, none on Dec 7.
 - sw.js; lobby-still.png and lobby-still.json; the page's code as one file where Dec 7 had 28 more .js files.
 
 ## UNKNOWN
