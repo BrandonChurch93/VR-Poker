@@ -1,0 +1,93 @@
+B7824 (2): THE ONE START, tests/men.headdrawn.test.ts ALONE
+on 1679c4e3: CUT AT ITS BOUND OF 900 s
+The table's second builder, written 12:13:18 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET. No retry,
+no second start; none is asked.
+
+MY MISSES (2)
+ 1. On coming back after the system's notice I printed the
+    runner's lines and the last 8 lines of the start's
+    print before a line named them; named after, in the
+    reads.
+ 2. The turn ended on the system's notice at about 12:08 PM
+    with the start still open. It ran on by itself, came
+    home and left nothing running (below).
+
+GUARD: nothing in B7824 differs from my papers.
+
+MEASURED, by: bash /tmp/b7824.sh (pushed first as
+ b7824.sh.txt, ad12a879; parsed), which ran, detached on
+ 1679c4e3 with no file typed,
+ NO_COLOR=1 npx vitest run --project unit
+ tests/men.headdrawn.test.ts
+ Gates just before, 11:56:16 AM: available column 7,169 MB;
+  / 7,686 MB; approved 0 lines, 15 OK; changes 0, zz 0,
+  nothing running.
+ START 11:56:17 AM. CUT BY THE TIME BOUND at 900 s; EXIT
+  143; END 12:11:19 PM, 902 s by the wall.
+ The least of the available column 6,569 MB; the least of /
+  7,659 MB; each read every second.
+ HOME 7a5b884d at 12:11:20 PM, changes 0, zz 0, running 0,
+  approved 0 lines, 15 OK.
+
+HOW FAR IT CAME (its print, 31 lines)
+ Printed, each with its men's lines:
+  ticks 1 to 400 of night.later, seed 1987, rough (by 8 s)
+  the same, film (by 10 s)
+  the whole night of seed 2: over at tick 71,492, 222.6 s
+   (its lines by 232 s)
+  the whole night of seed 1987: over at tick 122,309,
+   387.9 s (its lines by 620 s)
+ NOT printed: the whole night of seed 3, and all after it.
+ From 620 s to the cut at 900 s, 280 s, the file wrote no
+ line.
+ Rows: the runner of tests prints a file's rows at the
+ file's end; there was no end. Rows passed, rows red, the
+ file's time: UNKNOWN. Marks in the print (grep -c): check
+ mark 0, cross 0, FAIL 0, Error 0, Timeout 0.
+
+THE FORECAST (ad12a879), LINE BY LINE
+ f1 rows 14 if it ends: there was no end; neither stood nor
+    fallen.
+ f2 cut at the bound, seed 2 printed (205 to 225 s: 222.6),
+    seed 1987 printed (355 to 395 s: 387.9), seed 3's line
+    not printed: STOOD. That it stood INSIDE seed 3's night
+    is by the order of my earlier prints, not printed here.
+ f3 least available over 6,000 MB (6,569), least / over
+    7,600 MB (7,659): STOOD.
+ f4 no row red or timed out in what is printed: STOOD (the
+    marks above; no row's end is printed at all).
+ f5 the reading, below: stands so far as this start shows.
+
+WHY IT DID NOT END IN p3, my best reading
+ This file ALONE does not end inside 900 s on this machine
+ today. Three starts of it alone or first:
+  B6718 4, e3fcb0cf: ended, 883 s by the wall (STATED by my
+   print)
+  B6760 3, cc4f98b7: ended, 931 s by the wall (STATED by my
+   print)
+  B7824 2, 1679c4e3: cut at 900 s, seed 3's night not
+   printed (MEASURED)
+ In p3 of B7817 it had the same 900 s together with six
+ other files (their rows' times sum to 770 s), and was cut
+ after seed 1987's lines, as here. So the cut in p3 says
+ nothing against the file: a bound of 900 s is too short
+ for it, alone or beside others.
+ By sum, NOT RUN: seed 3's night took 300.6 s and 315.8 s
+ in the two earlier starts, and the end came about 11 s
+ after its lines; from 620 s that gives an end near 930 to
+ 950 s. What it takes on 1679c4e3: UNKNOWN.
+ The fault is in my bound of B7817 and the bound of this
+ start, FOUND, NOT MENDED; no test of record is changed and
+ no test's own limit was reached in what is printed.
+
+WHAT STAYS UNKNOWN: whether tests/men.headdrawn.test.ts
+ passes on 1679c4e3. The other fifteen files and the type
+ check are as in 57c7d8b5.
+
+Nothing chosen, named, offered or laid. No file of record
+changed. Nothing sent to any other builder.
+
+STATE at 12:13:18 PM MT: available column 7171 MB; / 7670 MB;
+ home 7a5b884d; changes 0; zz 0; running 0.

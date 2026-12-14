@@ -58,3 +58,7 @@ ROUND 3 (the start's own print; nothing is started)
     lines, whole, each line cut at 330 letters.
  k. In it: grep -c for lines holding a check mark, a cross,
     FAIL, Error or Timeout; counts alone.
+ROUND 3 AS MADE (12:13:18 PM MT): j 31 lines read whole; k: check
+ mark 0, cross 0, FAIL 0, Error 0, Timeout 0.
+FALLEN: none of f2 to f5. f1 was said for an end; there was
+ no end, so f1 is neither stood nor fallen.
