@@ -36,6 +36,8 @@ before tone:
   rough jaw    as laid 0.1155   1 px left 0.1154   (mailed 0.1155)
 The 1 px moves them by 0.0008 at most; one px any way by 0.0013
 at most (film cheek, 1 px right); 2 px left by 0.0016 at most.
+[0.0016 is WRONG, typed not read: 2 px left moves them by 0.0013
+at most (both cheeks, 0.1008 to 0.1021).]
 The row as laid gives film's cheek 0.0003 over the mailed
 0.1005 (another tool's px: 356 here). The UNDER box, not among
 the four: 0.1061 to 0.1080 film, 0.1037 to 0.1071 rough at 1 px

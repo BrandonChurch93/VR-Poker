@@ -3330,3 +3330,21 @@ todo.
 Next: the cheek's move. No bar MET.
 One loop of mine (pid 8819, my idle queue) runs until ruled; by pgrep
 nothing else runs.
+
+## Mail on B7911 (a miss: the 3:02 PM "new" was mailed at 1:18 PM; B7911 2 and 4 answered), words committed before sending, 3:13 PM MT Dec 14
+
+(149 words by wc -w)
+
+MISSES (3:12 PM, root 1,897 MB): my 3:02 PM "new" was NOT new. The laugh
+layout's miss was mailed 1:18 and 1:22 PM (jaw NOT HELD; cheek HELD); the
+patch read 1:27 PM (1.0765, 1.0749; NOT HELD). I had not read my own mails.
+Five drafts over-long.
+B7911 2, stood on it (7a3ddbd66): Dec 13 12:23 PM 1.146 to 1.108, 1.156 to
+1.131; 9:31 AM 1.203 to 1.081, 1.187 to 1.088; 10:31 AM 1.2144, 1.1978,
+1.0916, 1.0984; 11:26 AM 0.0336; 1:00 PM 4.9 to 5.1, 0.93 to 0.94; 1:09 PM
+1.7; 1:27 PM 1.0513, 1.0411, 1.0285, 1.0351; 3:02 PM 0.0025, 0.02.
+The 2:40 PM four: AT REST; 1 px moves them 0.0008 at most.
+B7911 4: (a); no start of mine goes through it. q/stop laid 3:09 PM; pgrep
+gave nothing.
+Cheek's move: 2 px. Eleven flows tried: none carries the jaw.
+No bar MET. By pgrep nothing runs.

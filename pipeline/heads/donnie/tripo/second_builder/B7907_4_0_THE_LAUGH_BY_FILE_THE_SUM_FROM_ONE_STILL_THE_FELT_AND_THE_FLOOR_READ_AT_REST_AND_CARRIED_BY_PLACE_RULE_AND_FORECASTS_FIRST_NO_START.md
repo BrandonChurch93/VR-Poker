@@ -191,7 +191,8 @@ The cheek patch: as now 0.8386, 0.7880 (rest 0.8423, 0.8261).
 FOUND: no flow of the eleven carries the jaw into the laugh;
 across them the drawn M laugh's four swing: part one 1.0175 to
 1.0577 (film), part two 1.0260 to 1.0617, three lightness
-0.9203 to 0.9799, three red over green 1.0200 to 1.0680. The
+0.9203 to 0.9799, three red over green 1.0200 to 1.0680. [Film,
+the ten flows; the ride alone left out.] The
 laugh's jaw is not to be had by a flow of mine. NO way is
 adopted: the pick scores too low to be a layout.
 
