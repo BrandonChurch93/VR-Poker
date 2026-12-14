@@ -1,0 +1,69 @@
+MY OWN DEFAULT, ENTRY 51: THE PIECES DRAWN LEAVING
+BEFORE THEIR THING, BY POT: 96 OF THE TOP'S 109 LIE IN
+THE SIX POTS; THE OTHER 13 ARE THE SAME ON ALL THREE
+TREES. The table's second builder. Written 3:35:09 PM
+MT, Monday December 14. By sum on three prints in
+hand; no start; no removal; nothing typed in any file
+of record. One seed (2). The rule, the tool and the
+forecasts were pushed first (a3f2f093: b7841.5.51.
+reads.txt and b7841au.py.txt). BESIDE EVERY NUMBER: my
+probe gives a piece no further row after 8 still
+counts; the three pieces of e9c5898a left out on all
+three; cast by my probes' prints; NOT CAST by the
+first table. Headset: UNKNOWN. OLD and N are my
+scratch trees; nothing is offered.
+
+THE RULE: a piece is counted when its drawn leaves
+ its first place by more than 1 mm on an earlier
+ tick than its thing does; "by" is the ticks between.
+
+MEASURED: python3 /tmp/b7841au.py > /home/user/prints/
+ b7841au.raw.txt, run once 3:34:45 PM MT, exit 0, 75
+ lines, sha256 f0757956534580e79c7fdbc10fb6d40955ab7a
+ d679fe382986436de7baf792e6 (the raw is not pushed).
+
+  pot       TOP: pieces; the most by; summed   OLD and N
+  15,661    32; 96; 1,584                      0
+  22,653    13; 37;   247                      0
+  39,446    16; 47;   392                      0
+  48,545    14; 40;   287                      0
+  52,447    10; 30;   165                      0
+  62,095    11; 33;   198                      0
+  THE SIX   96 pieces, 2,873 ticks             0
+  28,736     1;  1;     1                      1; 1; 1
+  43,848     2;  4;     5                      2; 4; 5
+  57,687    10; 30;   163                      10; 30; 163
+  8,548; 33,632; 69,812: none on any tree.
+  THE OTHER SIX  13 pieces, 169 ticks          13; 169
+  ALL 12   109 pieces, 3,042 ticks             13; 169
+
+ THE POT AT 57,687 (the same on the three prints):
+ the drawn leaves on tick 26 or 46 after the pot's;
+ the ten are nth 10, 12, 13, 15, 17, 18 (drawn 26;
+ things 32 to 56) and nth 16, 19, 20, 21 (drawn 46;
+ things 50 to 65). In the pot at 28,736: one piece,
+ nth 8, drawn 25, thing 26.
+
+WHAT STANDS FROM THIS
+ a. The top's 109 pieces drawn leaving before their
+    thing are 96 in the six pots and 13 in three
+    pots where the pieces go by a hand; OLD's and N's
+    13 are those 13, by the same ticks.
+ b. So between the top and OLD the whole difference
+    in pieces drawn leaving first is the six pots:
+    96 pieces, 2,873 ticks, the most 96 ticks.
+ c. In the pot at 57,687 ten pieces are drawn
+    leaving up to 30 ticks before their things on
+    every tree: the drawn sets off with a hand on
+    two ticks while the things leave 3 ticks apart.
+    That is the 74 | 85 | 85 pair-ticks with a piece
+    AHEAD of 12c7d57b.
+
+FORECASTS
+ FELL: f4 (three pots, not two).
+ STOOD: f1, f2, f3.
+
+WHAT THIS PAPER DOES NOT TELL
+ What is seen from a seat. More than one seed. Any
+ bar. FOUND, NOT MENDED; nothing chosen, offered or
+ laid.

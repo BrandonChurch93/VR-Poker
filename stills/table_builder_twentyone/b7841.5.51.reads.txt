@@ -26,3 +26,12 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841au.py
  f4 the 13 of the other six lie in the pots at 28,736
     and 57,687 alone, the same pieces on the three
     trees.
+
+THE TOOL RUN 3:34:45 PM MT, exit 0, 75 lines; written
+ 3:35:09 PM MT.
+FALLEN, written before anything further:
+ f4 FELL: the 13 lie in THREE pots, not two: 28,736
+    (1), 43,848 (2), 57,687 (10). The counts are the
+    same on the three trees, and the pieces listed
+    for 28,736 and 57,687 are the same pieces.
+ f1, f2, f3 STOOD.
