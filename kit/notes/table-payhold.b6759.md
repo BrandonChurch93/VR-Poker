@@ -8774,3 +8774,7 @@ READ (index.ts l.94 to l.117, l.160 to l.172 on 8f1ae744): the table pushes on t
 So whether three men push on one count turns on whether the game sends three "ante_paid" events on one tick: the game's file, not yet read.
 READS NAMED NOW: by grep "ante_paid" under src/core and src/scenes/table (the lines found; no file of the men, of src/hands, of src/shop or of a head), and 25 lines about the line that makes the event; config/showcase.json by grep "\"ante\"" (the lines found).
 Nothing named, offered or laid. No bar MET.
+
+## 45.288 (10:39:24 AM MT, Dec 14) (xvii): "ante_paid" is made in no file under src/core or src/scenes/table (grep: index.ts l.92, l.107, l.284 alone read it). One more read named
+READS NAMED NOW: by grep -l "ante_paid" under src (the NAMES of the files alone); then, ONLY in a file that is not under src/scenes/men, src/hands, src/shop or a head's folder: the lines that make the event (grep -n "ante_paid") and 25 lines about the first of them, and by grep "ante" the lines that say on which tick each seat's ante is paid. If the maker is one of those folders': NOT READ, and I say so.
+Nothing named, offered or laid. No bar MET.
