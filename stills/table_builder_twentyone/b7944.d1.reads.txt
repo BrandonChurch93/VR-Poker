@@ -1,0 +1,21 @@
+MY OWN DEFAULT AFTER B7944, ITEM 1 (said in my 4:25
+PM roll-up; B7878 5): BY FILE ON 07307998, src/
+scenes/table/money.ts ALONE: pushToPot's body and
+potPlace's askers, left open in the paper of 4 (b).
+The table's second builder. Written 4:25:39 PM MT,
+Monday December 14. git grep and git show alone; no
+start; no removal; nothing typed in any file of
+record. The housekeeping is as named in
+b7944.3a.reads.txt.
+SEARCH, NAMED BEFORE IT IS MADE
+ c1 git grep -n -E 'export const [A-Za-z]+ = '
+    07307998 -- src/scenes/table/money.ts | cut -d:
+    -f3 | tr '\n' ' ' : the line numbers alone of
+    the rules money.ts sends out.
+ c2 git grep -n -E '(const|function) (pushToPot|
+    toPot|potOf|potPlace) ' 07307998 -- src/scenes/
+    table/money.ts | cut -d: -f2,3
+ FORECAST
+ h1 pushToPot is defined between lines 130 and 262
+    of money.ts.
+ h2 potOf is defined in money.ts.
