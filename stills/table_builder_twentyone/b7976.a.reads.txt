@@ -70,3 +70,27 @@ ONE SEARCH AND ONE READ, NAMED BEFORE THEY ARE MADE
  d5 placeOnMove is defined in handsteps.ts past
     line 350 and asked from draw.ts.
  d6 STEPS holds a most step of 0.06 m for the go.
+
+c5 AND r2 MADE 4:50:23 PM MT; written 4:50:38 PM MT.
+ FELL, written before anything further: d5 (the two
+ names are on handsteps.ts 8, 12, 222 and 299 and
+ on onmove.ts 16, 81 and 209: defined before line
+ 350, and asked from onmove.ts, not draw.ts).
+ d6 STOOD (STEPS 94 to 118: stepMostM 0.06,
+ touchMostM 0.03, goFirstStepM 0.05; and 86 to 87,
+ POT_APART_TICKS = 3, "A pot's pieces start this
+ many ticks apart, the highest first").
+ HandSteps (67 to 81): touch, letGo, holdAt(tick),
+ and arriveBy for a late let go.
+TWO READS, NAMED BEFORE THEY ARE MADE (on cea4e0a2,
+each cut at 230)
+ r3 handsteps.ts lines 284 to 349
+ r4 onmove.ts lines 150 to 224
+ FORECAST
+ d7 placeOnMove is at 299: move.from before the
+    touch, holdAt(tick) to the let go, then a slide
+    to move.to that slows to a stop.
+ d8 it gives move.to on every tick after the slide.
+ d9 onmove.ts 209 lies in a rule that gives a
+    thing's drawn place whether or not the thing's
+    own path in the world is over.
