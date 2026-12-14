@@ -1,0 +1,123 @@
+{
+ "what": "B7827 5 (i): whether three's GLTFLoader decodes a picture in node, by a trial on plain node with the tests' own stand-ins; no test file imported, no start, no file written but this",
+ "node": "v20.20.2",
+ "createImageBitmapBefore": "undefined",
+ "runs": [
+  {
+   "name": "the page's film head",
+   "bytes": 7731296,
+   "sha256": "db9ba1f1",
+   "parses": true,
+   "meshes": 6,
+   "picturesOnMaterials": 4,
+   "pictureSizes": [
+    [
+     1,
+     1,
+     "no px"
+    ],
+    [
+     1,
+     1,
+     "no px"
+    ],
+    [
+     1,
+     1,
+     "no px"
+    ],
+    [
+     1,
+     1,
+     "no px"
+    ]
+   ],
+   "standInCalls": 4,
+   "standInBytes": [
+    67309,
+    474638,
+    469482,
+    1289411
+   ],
+   "errorsPrinted": []
+  },
+  {
+   "name": "my scratch film head",
+   "bytes": 8231364,
+   "sha256": "7e75aed7",
+   "parses": true,
+   "meshes": 6,
+   "picturesOnMaterials": 4,
+   "pictureSizes": [
+    [
+     1,
+     1,
+     "no px"
+    ],
+    [
+     1,
+     1,
+     "no px"
+    ],
+    [
+     1,
+     1,
+     "no px"
+    ],
+    [
+     1,
+     1,
+     "no px"
+    ]
+   ],
+   "standInCalls": 4,
+   "standInBytes": [
+    67309,
+    474638,
+    500066,
+    1289411
+   ],
+   "errorsPrinted": []
+  },
+  {
+   "name": "the page's film head, every picture's bytes set to 0 in memory",
+   "bytes": 7731296,
+   "sha256": "2cb2e91f",
+   "parses": true,
+   "meshes": 6,
+   "picturesOnMaterials": 4,
+   "pictureSizes": [
+    [
+     1,
+     1,
+     "no px"
+    ],
+    [
+     1,
+     1,
+     "no px"
+    ],
+    [
+     1,
+     1,
+     "no px"
+    ],
+    [
+     1,
+     1,
+     "no px"
+    ]
+   ],
+   "standInCalls": 4,
+   "standInBytes": [
+    67309,
+    474638,
+    469482,
+    1289411
+   ],
+   "errorsPrinted": [],
+   "picturesZeroed": 4,
+   "bytesZeroed": 2300840
+  }
+ ]
+}
