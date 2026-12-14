@@ -55,3 +55,25 @@ READS, NAMED BEFORE THEY ARE MADE (the first
     own place after something near it has moved.
  g6 letgo.ts 369 asks of a place a let-go thing is
     bound for.
+
+r1 TO r5 MADE 4:23:35 PM MT; written 4:24:29 PM MT.
+FALLEN, written before anything further:
+ g5 FELL in part: things.ts 1916 (heldUpStill, 1910
+    to 1921) and 1932 (liftOverCard, 1922 on) do ask
+    pileUnder(list, t) of a thing's OWN place, but
+    in the rules of the ranking card's lift, not
+    "after something near it has moved".
+ STOOD: g3 (cards.ts 192 to 196: n = the tick less
+    pathT0; when n is 0 or less pathAt gives the
+    waiting place, done false, and line 202 is not
+    reached); g4 as far as the lines tell (1381 to
+    1383: the stepped thing's place is set, then top
+    += pileUnder(things.list, t); the rule's head is
+    above the lines read); g6 as far as the lines
+    tell (letgo.ts 369: supportY(list, t, x, z) =
+    the ground's height + the lesser of pileAt(list,
+    t, x, z) and 1, of a place its askers give).
+ ALSO READ: things.ts 685: restOf(list, t) = the
+ ground under t + pileUnder(list, t), of t's own
+ place; asked at 678 and by supportOf (687).
+NO READ MORE IS NAMED. The paper follows.

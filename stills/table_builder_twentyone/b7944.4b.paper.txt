@@ -1,0 +1,93 @@
+B7944 4 (b): WHETHER THE PILE'S RULE IS ASKED OF A
+PLACE THAT A WAITING PIECE COVERS, BY FILE ON THE
+JOINED TOP 07307998. The table's second builder.
+Written 4:24:29 PM MT, Monday December 14. git grep
+and git show alone; no start; no removal; nothing
+typed in any file of record. Each file was named in
+a pushed line before it was opened
+(b7944.4b.reads.txt, 79 lines, commits ea53e37c to
+this one's parent). Three files were opened, all
+the first table's: src/scenes/table/cards.ts (168
+to 196), things.ts (678 to 688, 1374 to 1386, 1906
+to 1934), letgo.ts (362 to 372). No file of the
+men's or the hands' is opened. Headset: UNKNOWN.
+NOT CAST by the first table: nothing here is cast.
+"A waiting piece": a piece of the pot whose way
+potTo has started with a delay and whose tick is
+not yet past its pathT0 (entry 69).
+
+A CORRECTION to b7944.4a.paper.txt (one line): its
+head says "Two files were opened"; ONE was, index.ts.
+
+THE SHORT OF IT: BY FILE ALONE IT IS NOT SETTLED.
+What the lines read tell is below; what they leave
+open is at the end.
+
+READ BY FILE
+ 1 THE ASKERS. MEASURED (git grep -n -E
+   'pile(Under|UnderAt|At)\(' 07307998 -- src
+   ':!*KEY*' | cut -d: -f2,3): 14 lines, all under
+   src/scenes/table/. Three are money.ts's own
+   pileAt (91, 123, 299; entry 62). The pile's rule
+   is asked on the other 11: cards.ts 202, 258, 263;
+   letgo.ts 369; things.ts 420, 446, 685, 1191,
+   1383, 1916, 1932.
+ 2 NOT FOR THE WAITING PIECE ITSELF. cards.ts 192
+   to 196: while the tick is not past pathT0, pathAt
+   gives the thing its waiting place and returns
+   before line 202; the rule is not asked for it.
+ 3 OF WHAT PLACES THE RULE IS ASKED
+   a the END place of a thing's way, each tick once
+     it has started (cards.ts 202, entry 64);
+   b the place a thing is laid at (things.ts 1191,
+     layAt, entry 67);
+   c a thing's OWN place: as it is stepped (1383);
+     restOf (685, asked at 678 and by supportOf);
+     and the ranking card's lift (1916, 1932);
+   d a place a let-go thing may go to (letgo.ts
+     369) and the home of a thing the player lets
+     go (cards.ts 258, 263).
+ 4 FOR THE POT'S OWN PIECES (potTo, entry 69): the
+   end place of each one's way is in the SEAT'S
+   pile or beside its rolls (money.ts 295, 299 to
+   300), and a waiting piece still lies in the pot.
+   So by 3 a and b the rule is asked, for the
+   pot's pieces, of places at the seat, not of the
+   pot where the waiting ones lie.
+ 5 WHERE IT COULD BE ASKED OF SUCH A PLACE, by the
+   lines read:
+   - by 3 c, for a thing that lies ON a waiting
+     piece and is stepped while it waits. potTo
+     sends the highest first (money.ts 307 to 312),
+     so among the pieces it sends none waits under
+     one that goes later; a piece it does NOT send
+     (money.ts 288, 305) could lie on one.
+   - by 3 a, for another thing whose way ENDS in
+     the pot while a piece waits there. index.ts
+     108 to 109 call pushToPot and then potTo
+     (kind "take_back") on ONE tick for a move
+     with stacks slid back.
+   In either, entry 62's item 5 holds: the waiting
+   piece has data.path set and is passed by.
+
+FORECASTS
+ FELL: g5 in part (1916 and 1932 are the ranking
+ card's lift).
+ STOOD: g1, g2, g3; g4 and g6 as far as the lines
+ tell.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Whether, on any tick of a night, a thing does
+   lie on a waiting piece, or a way does end in the
+   pot while one waits: that is a matter of a run
+   or of a print that holds the pieces NOT sent; my
+   prints hold the sent pieces alone.
+ - Whether a thing that lies is stepped at all
+   while asleep; the head of the rule about line
+   1383; the askers of supportY and of restOf
+   beyond the lines named.
+ - pushToPot's body and potPlace's askers.
+ - Whether OLD, N, C or A hold the same lines.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
