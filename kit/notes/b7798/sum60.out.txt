@@ -1,0 +1,15 @@
+('Donnie', 'ante', 'top up') 6 rows 6 stamps; with a top_up on the same count 6 ; since-first 0 to 3
+('Donnie', 'bet', 'top up') 13 rows 9 stamps; with a top_up on the same count 9 ; since-first 0 to 3
+('Donnie', 'call', 'top up') 25 rows 9 stamps; with a top_up on the same count 9 ; since-first 0 to 3
+('Donnie', 'raise', 'top up') 24 rows 6 stamps; with a top_up on the same count 6 ; since-first 0 to 3
+('Sal', 'ante', 'puff his cigar') 1 rows 1 stamps; with a top_up on the same count 0 ; since-first -1 to -1
+('Sal', 'ante', 'top up') 4 rows 4 stamps; with a top_up on the same count 4 ; since-first 2 to 3
+('Sal', 'call', 'top up') 22 rows 8 stamps; with a top_up on the same count 8 ; since-first 0 to 3
+('Sal', 'deal', 'puff his cigar') 6 rows 2 stamps; with a top_up on the same count 0 ; since-first -1 to -1
+('Sal', 'fold', 'idle') 5 rows 1 stamps; with a top_up on the same count 0 ; since-first -1 to -1
+('Sal', 'raise', 'top up') 22 rows 7 stamps; with a top_up on the same count 7 ; since-first 0 to 3
+('Vince', 'ante', 'top up') 2 rows 2 stamps; with a top_up on the same count 2 ; since-first 0 to 1
+('Vince', 'bet', 'top up') 4 rows 2 stamps; with a top_up on the same count 2 ; since-first 0 to 1
+('Vince', 'call', 'top up') 19 rows 8 stamps; with a top_up on the same count 8 ; since-first 0 to 3
+('Vince', 'raise', 'top up') 6 rows 2 stamps; with a top_up on the same count 2 ; since-first 0 to 2
+159 rows 67 stamps
