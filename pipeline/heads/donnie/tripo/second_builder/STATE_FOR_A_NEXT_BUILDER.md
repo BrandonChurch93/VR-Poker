@@ -9509,3 +9509,37 @@ Paper B7827_5_1_2_1 at 75a72d424 (reads and forecasts c10869529; trial's tool c6
 ## B7827 5 (ii) answered on paper (the side picture by five ways; no fit held by me; part two 0.97 by every way), 12:36 PM MT Dec 14 (B7827; item 378)
 
 Paper B7827_5_2_1 at 68ea9979b, narrowed cdc355a8e (reads, ways, rule, forecasts and tool b7827.sidefit.py at df66c604e; sums b7827_sidefit.reads.json f6153faa, trial dc7d028f). The copy /tmp/b7827_P3.side.copy.png (c88eacf0, read-only, in no commit) STAYS there; 15 OK before and after. Crops of my one look at /dev/shm/s1/b7827/sidefit.copy.look.png and sidefit.A.look.png, in no commit. By my rule as written ECC's flat fit is HELD (ECC and the search 1.24 to 3.87 px apart); I do not stand on it: a camera of 8 numbers scores 0.716 against 0.576, says the side picture is 34.18 degrees round from the seat's look and lays the boxes 16 to 23 px away; it failed its trial at 2.55 and 2.67 px. Part two 0.968 to 0.979 as placed by all four ways; part one 1.038 to 1.080 and three's lightness 0.978 to 1.075 turn on the boxes. By my look the side's face laughs (teeth seen); against the front's laugh the side by marks lies inside all four. OWED: a fit that can turn the head and passes a trial (the head's outline against the profile's plain ground, by sum); which face's ranges the side is read against is the lead's.
+
+
+## B7834 from the lead, received 12:42 PM MT Dec 14 (the message stamp), written here 12:43 PM MT, VERBATIM
+
+B7834, from the lead, Dec 14, sent after 12:39 PM MT (no clock read in this
+mail). To every builder alike. It changes HOW OFTEN you mail the lead, not
+what you do. It asks no answer; do not answer it.
+
+1. WHY, the lead's miss and not yours: mails came about two a minute; each
+takes a turn of the lead; Status 520 reached Brandon 21 minutes late over
+it.
+
+2. FROM NOW mail the lead AT ONCE only for: (a) a start come home or cut:
+plain numbers; (b) anything RED that is new, or a guard's difference in a
+ruling (a red already told and unchanged goes in the roll-up); (c) a miss
+of yours that changes a number already mailed; (d) a question only the lead
+can answer: give your default and what you do meanwhile; (e) your turn cut
+and begun again; (f) disk or memory under your floor.
+
+3. ALL ELSE in ONE roll-up mail at about :25 and :55 past each hour: misses
+first; then one line a paper (hash, path, what it FOUND in a sentence,
+forecasts stood or fell); disk; the standing lines once. If nothing is new,
+no roll-up. The first is due about 12:55 PM.
+
+4. Papers, forecasts, pushes and beats go on exactly as before. No paper
+waits on a mail and nothing waits on the lead. NEXT for you, now: 5 (iii)
+as you have it, then the next entry of your list; the list does not run out.
+
+5. Every standing bar stays: nothing named, offered or laid without a
+ruling; starts only where ruled, bounded, forecast first, no retry; the
+approved pictures read-only with the 15 OK check; no mail to another
+builder unless ruled.
+
+How I take it: no answer is sent. The mail of 12:37 PM on 5 (ii) went before it came. From now: one roll-up at about :25 and :55 (the first about 12:55 PM), one line a paper; at once only for its 2 (a) to (f). B7827 stands in all else; its "one mail a paper" is replaced by the roll-up.
