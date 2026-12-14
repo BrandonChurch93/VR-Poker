@@ -30,3 +30,30 @@ BEFORE THEY ARE MADE
     entry 55's "OTHER (7)" and "ALL (23)" rows.
  f3 seed 2's 4th and 10th pots are not among the
     six pots of entries 44 and 53.
+
+R1 TO R3 MADE 4:39:51 PM MT; written 4:40:21 PM MT.
+ None fell. f1 STOOD (b7841ax.py 2 to 4: "a pair on
+ a tick: the two DRAWN places under 63 mm apart on
+ the ground and under 5.995 mm apart in height; a
+ piece's place on a tick is its last row at or
+ before it"). f2 STOOD (R3: the 4th pot is at
+ 25,057 and the 19th at 104,125; entry 55's list of
+ ONE, read at 4:34:39 PM, holds neither; its rows
+ OTHER (7) and ALL (23) count every pot).
+ f3 NOT TOLD yet: seed 2's 4th pot is at 28,736 and
+ its 10th at 57,687; R2 names b7841.5.39.paper.txt
+ 28 "THE SIX POTS" and does not print them.
+ NOTED: by b7841ax.py 3 a piece whose rows have
+ ended is HELD at its last row's drawn place on
+ later ticks.
+TWO READS MORE OF MY OWN, NAMED BEFORE THEY ARE MADE
+ R4 cat -n /tmp/b7841ax.py | cut -c1-330 (58 lines,
+    whole: to carry its pair rule into the sum
+    unchanged)
+ R5 awk 'NR>=26&&NR<=40' /home/user/prints/
+    b7841.5.39.paper.txt | cut -c1-80
+ FORECAST
+ f4 the tool counts a pot's ticks from its first
+    row to its last row, on each print by itself.
+ f5 the six pots of seed 2 do not hold 28,736 or
+    57,687.
