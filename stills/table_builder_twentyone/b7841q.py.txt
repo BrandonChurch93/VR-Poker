@@ -1,0 +1,30 @@
+# B7841 5, entry 14: by sum on my three kept ticks prints (seed 2), no start. For every pot piece: on its LAST row,
+# how far the drawn place (column 5) is from the thing's place (column 4). Print only.
+# BESIDE EVERY NUMBER: my probe gives a piece no further row after 8 still counts.
+import math
+from collections import Counter
+FILES=(('TOP 07307998 (B7715)','/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2','/home/user/prints/b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737','/home/user/prints/b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+for LABEL,F in FILES:
+    last={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            w=c[0].split(' pot at ')
+            pot=int(w[1].split()[0]) if len(w)>1 else None; continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        last[(pot,c[1])]=(int(c[0]),v3(c[3]),v3(c[4]),c[6])
+    C=Counter(); far=[]
+    for (pot,pid),(t,w,d,way) in sorted(last.items()):
+        if d is None or w is None: C['no drawn place on the last row']+=1; continue
+        x=math.dist(w,d)
+        C['within 0.01 mm' if x<0.01 else '0.01 to 1 mm' if x<=1 else 'over 1 mm']+=1
+        if x>1: far.append((x,pid,pot,t,way,w,d))
+    print('=== '+LABEL)
+    print('pieces with rows %d; on the last row the drawn is from the thing: '%len(last)+' | '.join('%s: %d'%kv for kv in C.most_common()))
+    far.sort(reverse=True)
+    for x,pid,pot,t,way,w,d in far[:6]:
+        print('   %s of %d, last row %d (%s): %.2f mm; thing %s, drawn %s'%(pid,pot,t,way,x,','.join('%.2f'%v for v in w),','.join('%.2f'%v for v in d)))

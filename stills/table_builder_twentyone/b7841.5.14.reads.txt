@@ -1,0 +1,20 @@
+B7841 (5), MY OWN LIST, ENTRY 14 (taken before 13, the
+smaller): ON EACH PIECE'S LAST ROW, HOW FAR THE DRAWN
+PLACE IS FROM THE THING'S PLACE, on my three kept
+prints. The table's second builder. Written 2:12:23 PM
+MT, Monday December 14. By sum; no start.
+A TOOL, /tmp/b7841q.py (pushed beside this as
+b7841q.py.txt), parsed, not yet run: for each print,
+every pot piece with rows; on its last row the
+distance of column 5 from column 4; counts within 0.01
+mm, 0.01 to 1 mm, over 1 mm; the 6 farthest by name.
+Run as: python3 /tmp/b7841q.py > /home/user/prints/
+b7841q.raw.txt; one run.
+ FORECAST
+ q1 on the top: none over 1 mm (its closing rule asks
+    the drawn within 1 mm of the thing's place), unless
+    a piece ran to the cap.
+ q2 on OLD and on N: at least 1 piece over 1 mm each.
+ q3 200 pieces with rows on each print.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts.
