@@ -1,0 +1,22 @@
+MY OWN DEFAULT, ENTRY 62 (set down here; a read by
+file, forecast first, said in my next mail): pileAt
+ON THE JOINED TOP 07307998: whether it counts a
+piece still under way. The plain page holds it as
+NOT READ ("the same pile top" hangs on it). The
+table's second builder. Written 3:56:13 PM MT, Monday
+December 14. No start; no removal; nothing typed in
+any file of record. No file of the men's or the
+hands' is opened: if pileAt is defined in one, it
+stays NOT READ.
+SEARCHES, NAMED BEFORE THEY ARE MADE (each prints the
+ file's name and line numbers alone):
+ c1 git grep -c 'pileAt' 07307998 -- src ':!*KEY*' :
+    names and counts, at most 20.
+ c2 git grep -n -E '(function pileAt|const pileAt|
+    pileAt *[:=] *\(|pileAt\()' 07307998 -- src
+    ':!*KEY*' | cut -d: -f2,3 : name and line number
+    alone, at most 40.
+ FORECAST
+ h1 pileAt is defined in ONE file under src/scenes/
+    table/.
+ h2 it is called from cards.ts near line 202.
