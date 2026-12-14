@@ -1,0 +1,35 @@
+MY OWN LIST, ENTRY 18 (set down here): WHICH OF MY
+COUNTS ON THE TOP CHANGE WITH THE ELEVENTH PRINT
+(B7883, b51f25ee), which gives a piece its rows after
+8 still counts too. The table's second builder.
+Written 2:34:30 PM MT, Monday December 14. By sum on
+prints in hand; no start; nothing typed in any file of
+record.
+WHY A CUT: counts by a piece's LAST row are not to be
+ set beside the tenth's where the eleventh follows a
+ piece on into a later move (24 pieces end over 100 mm
+ away, b51f25ee). So the eleventh is first CUT to the
+ tenth's windows, pot by pot, and my tools are run on
+ the cut.
+NAMED BEFORE THEY ARE MADE
+ (a) a tool, /tmp/b7841c.py (pushed beside this as
+     b7841c.py.txt), parsed, not yet run: writes the
+     cut to /home/user/prints/b7841.18.cut.ticks.txt
+     (a row of a pot is kept when its tick is at or
+     before the pot's last row's tick in the tenth;
+     other lines as they are) and prints the rows
+     more in the cut by pot and piece. One run, to
+     b7841c.raw.txt.
+ (b) a search of my six tools /tmp/b7841{w,z,q,r,h,g}.
+     py for the lines holding b7715.potcast, bisect,
+     [-1] or sorted(: name and line number alone, at
+     most 60 lines; to know how each takes the top's
+     file and a piece's place on a tick.
+ FORECAST
+ u1 pieces with rows more in the cut: 3 to 6.
+ u2 rows more in the cut: 20 to 200.
+ u3 all of them in the pots 48,545 and 52,447.
+ u4 rows of the tenth not in the cut: 0.
+ u5 each of the six tools names the top's file once.
+BESIDE EVERY NUMBER: cast by my probes' prints; NOT
+CAST by the first table. Headset: UNKNOWN.

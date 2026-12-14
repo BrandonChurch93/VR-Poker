@@ -1,0 +1,27 @@
+# My list, entry 18, first step: THE CUT. The top's eleventh print (B7883) cut to the tenth's windows: a row of a
+# pot is kept when its tick is at or before the last row's tick of that pot in the tenth print; every other line
+# (PUSH lines, heads) is kept as it is. Written to /home/user/prints/b7841.18.cut.ticks.txt. Print only; no start.
+P='/home/user/prints/'
+T=P+'b7715.potcast.07307998.s2.ticks.txt'; E=P+'b7883.potcast.07307998.s2.ticks.txt'; O=P+'b7841.18.cut.ticks.txt'
+def rows(F):
+    pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); yield (None,pot,l); continue
+        if pot is not None and c[0].isdigit() and len(c)>=7: yield ((int(c[0]),c[1]),pot,l)
+        else: yield (None,None,l)
+end={}; ten=set(); nt=0
+for k,pot,l in rows(T):
+    if k: nt+=1; ten.add((pot,)+k); end[pot]=max(end.get(pot,0),k[0])
+ne=nc=0; more={}; out=open(O,'w'); miss=set(ten)
+for k,pot,l in rows(E):
+    if k:
+        ne+=1
+        if k[0]>end.get(pot,-1): continue
+        nc+=1; miss.discard((pot,)+k)
+        if (pot,)+k not in ten: more.setdefault((pot,k[1]),[]).append(k[0])
+    out.write(l)
+out.close()
+print('rows: the tenth %d; the eleventh %d; the cut %d; rows of the tenth not in the cut %d'%(nt,ne,nc,len(miss)))
+print('rows more in the cut: %d, on %d pieces of %d pots'%(sum(len(v) for v in more.values()),len(more),len({p for p,_ in more})))
+for (pot,i),v in sorted(more.items()): print('  pot %d %s: %d rows more, ticks %d to %d (the pot\'s window ends %d)'%(pot,i,len(v),min(v),max(v),end[pot]))
