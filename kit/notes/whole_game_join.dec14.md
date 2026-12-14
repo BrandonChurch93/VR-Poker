@@ -1015,3 +1015,29 @@ the address alone (`?tier=`), default rough (src/main.ts l.79); no stored value 
 memory of nights); no control in the page; no choice by the device; an immersive session draws by its own
 road (drawHeadset, one sample) whatever the tier, and does not change the tier; the tier cannot change
 once seated without a new address (a reload). Whether (a) changes my page on decision (1): forecast NO CHANGE.
+
+## Clock read 4:54:57 PM MT, Dec 14 — B7977 (3) on paper: how the tier is set; one line added to the page for the question; the reader's two mails
+
+/ free 1,691 MB. Paper: `kit/notes/whole_game_join_tools/b7773/b7977_how_the_tier_is_set.07307998.md` (18 lines).
+Reads made, as named, all at 07307998 on a pipe, bounded to src (and one count under tests): git grep 7
+calls (each under 1 s; the first, names only, 0.135 s by `time`); git show of src/main.ts (l.60 to 84,
+l.412 to 436, l.452 to 462, and its lines with "tier"), src/core/address.ts (lines with "tier"),
+src/capture/api.ts (l.400 to 408, l.712 to 740, l.862 to 912), src/ui/page/page.ts (lines with tier,
+isPhone), src/capture/headset.ts l.80 to 90; my page b7945 (38 lines). Nothing started, fetched, built.
+Against my forecast: held (address alone, default rough, no stored value, no control, no device rule, the
+session sets no tier and draws by its own road); MISSED in one point: I forecast the tier cannot change
+without a new address; by file `window.vrPoker.setTier` can change it from outside the page's own code
+(src/capture/api.ts l.720 to 732); no caller in src, two test files call it; a player has no button.
+(b): B7977 says "your page on decision (1)". I hold no page by that name; I took it to be
+b7945_one_page_for_the_question.md (the yes for a site of its own). ONE line added to it at item 14,
+marked with its clock (now 39 lines): on the plain address the page is rough. It changes nothing of the
+folder; it says which tier a yes would put before Brandon on the plain address.
+
+Third reader, LOW, his clock 4:53:37 PM, and HIGH after it (a correction), STATED by him, none read by me:
+195 turns ended; film red 195 of 195; rough red 11 of 195 (the same eleven turns); B754 headset row FELL
+ONCE (turn 107); the suite's afterAll hook FELL ONCE (turn 122); no second fall. Turn 194: rough green
+4.72, film red 64.07, reload file 493 s. Turn 195: rough green 4.61, film red 62.23, reload file 485 s.
+With his whole: rough 196 = 185 green, 11 red; film red 196 of 196. His correction: the slow hours'
+range is 495 to 519 s for turns 154 to 187 (569 to 570 s in turns 157, 171, 179 where B4561 ran long),
+turn 153 491 s; not "497 to 519". His next line about 5:24 PM; his tops read about 5:08 PM.
+No new red: notes only, no answer owed. My page of B7952 quotes "about 491 to 519"; it holds by his correction.

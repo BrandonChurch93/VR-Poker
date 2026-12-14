@@ -1,0 +1,18 @@
+# B7977 (3)(a): every way the page's tier is set, by file at 07307998
+Paper only; clock read 4:54:57 PM MT, Dec 14; / free 1,691 MB. By git show and git grep at 07307998cb2eca1b0b812caa47e09c7a6c1c002a, bounded to src and tests. No start, nothing fetched, built or published. MEASURED by file unless marked. By file is not by a headset: nothing here was run on one, and nothing here was run at all.
+## The ways
+- The address: `?tier=`, read once when the page starts. src/core/address.ts l.123 (`name("tier", known.tiers, d.tier)`); called at src/main.ts l.70; the names are rough, preview, film (src/capture/api.ts l.56). A bad value is repaired to a good one with a console note (src/main.ts l.69).
+- No tier in the address: ROUGH. src/main.ts l.79 (`defaults: { mode: "live", tier: "rough", …`).
+- A stored value: NONE. One file of src names the browser's storage (src/core/storage.ts; `git grep` of localStorage and sessionStorage in src: 1 file), and its head says it keeps the memory of nights only (l.1 to 4). The tier is not in it.
+- A control in the page: NONE found. `git grep` of setTier in src: its one definition (src/capture/api.ts l.720) and one comment (src/capture/tierscenes.ts l.2); no caller. src/ui/page/page.ts l.243 reads the tier only to print it.
+- A call from outside the page's own code: `window.vrPoker.setTier(name)` exists (src/capture/api.ts l.720 to 732; the interface is put on the window at src/main.ts l.193). It builds the game's scene again at the new tier (its own comment, l.726 to 727). Two test files call it (tests/page.firstframe.test.ts, tests/page.settier.test.ts). A player has no button for it.
+- A choice by the device: NONE for the tier. The page reads the screen's width, the pointer and the browser's name (src/ui/page/page.ts l.189 to 192) only to choose the phone's first screen (l.194 to 195). Whether an immersive session is offered is asked of the browser (src/core/headset.ts l.36 to 38; src/main.ts l.417 to 421): that sets no tier.
+- The begin of an immersive session: sets NO tier. The word tier stands in none of src/capture/headset.ts, src/core/headset.ts, src/capture/emulated.ts, src/core/headsetgrade.ts (`git grep -c`: 0 in each). The session is asked for in the press of Sit down (src/main.ts l.431 to 436) and started at l.459.
+## A headset's browser on the page's plain address
+- It gets ROUGH (the default above): the rough tier's scene, materials and men's files. What a system builds reads the tier (src/capture/api.ts l.726).
+- In the session the picture is drawn by a road of its own, whatever the tier: one sample, no lens, no shutter, the grade at the end of every material (src/capture/api.ts l.401 to 407, l.900 to 906). The code's own words there: "FOR NOW for that one point" and "Open item for the Look lock (Phase 3): the look in the headset, seen in a headset."
+- With `?tier=film` in the address a headset would get the film tier's scene drawn by that same road. What either looks like in a headset: UNKNOWN; "Never run on a headset: proven in the emulator only" (src/main.ts l.416).
+## Can the tier change once seated
+- Not by anything the page offers a player: no control, no stored value, no device rule. Only by a new address (a load) or by the outside call above. Whether that call is safe during a session: UNKNOWN; I found no guard for a session in its lines and no row that reads it there (not searched beyond the two test files' names).
+## Not read
+- The names in the page's list of headset browsers (where the list lies: not found under config/ in one bounded grep). Any file outside src and the two test names. No row was run.
