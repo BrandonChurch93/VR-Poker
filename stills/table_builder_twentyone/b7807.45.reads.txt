@@ -1,0 +1,29 @@
+B7807 items 4 and 5: the reads of the table's second builder,
+each named in a pushed line before it is made. No start, no
+merge, no fetch, nothing typed in the game's files. Names with
+KEY are left out of every search. Begun at 10:49:41 AM MT,
+Monday December 14.
+
+ROUND 1, named at 10:49:41 AM MT
+ Item 4, the file src/scenes/table/money.ts, called M below.
+ a. git cat-file -t for 8f1ae744, 1679c4e3 and cea4e0a2: is
+    each in my repository (it opens no file).
+ b. git merge-base of 8f1ae744 with 1679c4e3 and with cea4e0a2
+    (not git show; it opens no file; it only names the commit
+    both sides come from). If 8f1ae744 is absent: not made.
+ c. For each of the three and for each base: git show <c>:M
+    piped to wc -l and to sed -n '1,40p' (the top 40 lines).
+ d. git show <c>:M for base and each side piped to diff -U0
+    (the sides against the base, and my two sides against
+    8f1ae744), printing the changed lines whole. Copies are
+    held only in the pipe or under /tmp, not in the tree.
+ e. If a changed block lies below line 40: git show <c>:M
+    piped to sed -n for that block with 3 lines either side.
+ Item 5, my own papers only.
+ f. my b7787.table.paper.txt, whole (cat), and my
+    b7799.2i.paper.txt is not opened.
+ g. git cat-file -t for 72216020, de06a74e and ff16c96a, and
+    git log -1 --format='%h %p %s' (cut at 110) for each that
+    is in my repository, to hold the joiner's stated line
+    against my table. No file of theirs is opened.
+ No file under config or tests is opened; under src only M.
