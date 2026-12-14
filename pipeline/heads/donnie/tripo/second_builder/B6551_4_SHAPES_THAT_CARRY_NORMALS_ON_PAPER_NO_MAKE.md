@@ -20099,3 +20099,35 @@ laugh). Of 30,375 settings round them 742 hold the three by
 the rule (greatest room 0.0100) and none all four (least miss
 of the half 0.0056). F175 STOOD. Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7820 3 (i): the spent start from the kept logs, written 11:47 AM MT Dec 14: item 368
+Item 368 (B7820 3 (i)): THE SPENT START FROM THE KEPT LOGS:
+THE WALL OF 140 s BOUNDS ONE LAUNCH FROM THE TOOL'S OWN START;
+THE STILL WAS AWAITED 125.6 s; THE LINE AS TYPED IS NOT KEPT.
+No start, no run. Forecasts B7820_2_0 at 5a9a707da; paper B782
+0_2_1_THE_SPENT_START_THE_WALL_BOUNDS_ONE_LAUNCH_FROM_THE_TOOL
+S_OWN_START_THE_STILL_WAS_AWAITED_125_S_AND_THE_LINE_AS_TYPED_
+IS_NOT_KEPT.md at 25a999630.
+MISSES, first: the command line as I typed it is in no kept
+log, script or paper and is not rebuilt from memory; B7816_2's
+line that the launch was about 25 s late before any work of
+mine is too wide (up to the step it was 0.9 s behind the kept
+one; the lateness is inside the still) and is not mended; a
+read beyond the three logs (the kept starts' records KL, KF,
+SL); F180 fell, F179 and F182 fell in part.
+FOUND: ML alone ran: run begun 4.5 s, ready 13.8 s, stepped to
+tick 3671 at 14.7 s (F1.34, laugh, as named), the still
+awaited 125.6 s and not back, the wall at 140.3 s, the tool's
+end 143.9 s exit 1, the script 144 s of 420; MRL, MF, MR not
+begun. Kept film stills took 100.9, 99.6 and 100.1 s (KL, KF,
+SL). The wall is the tool's 4th argument, counted from the
+tool's own start (line 69), a new tool each launch: it bounds
+one launch whole (server, load, step, still), not the four and
+not the still alone; the script sets it, the film bound 145
+less 5; it is not in the command line. The line as it should
+have been: from this folder, (set -m; RUNS="ML MRL MF MR"
+BOUND=420 timeout 420 bash b7809_start.sh "B7816" >
+/dev/shm/s1/b7809/start.log 2>&1 &) and nothing of mine beside
+it. Whether that line would have given the still is NOT KNOWN.
+No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

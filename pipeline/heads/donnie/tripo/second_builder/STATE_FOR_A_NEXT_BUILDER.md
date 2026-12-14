@@ -9396,3 +9396,7 @@ Paper B7816_3_4_1 at a2d896d00 (reads, rule and forecasts 2f4879daf), pushed bef
 ## B7820 2 answered on paper (the least setting a TIE; the setting of (b) holds the three by 0.000058 and falls on all four), 11:44 AM MT Dec 14 (B7820; item 367)
 
 Paper B7820_1 at 1b99e1a12 (rule and forecasts 269f4f9b9, tool 21d220e53, sum b7820_rule.reads.json). Burnt share of the cheek box 0.0028, 0, 0.0039, 0.0029 (one px each), the same at both settings; no box BURNT. The least setting: the three a TIE (-0.000012), all four FALLS (the half by 0.0202). The setting of (b): the three HOLDS both ways by 0.000058, all four FALLS (the half by 0.0062). Of 30,375 round them 742 hold the three, none all four. F175 STOOD. Next forecast F179; next item 368.
+
+## B7820 3 (i) answered on paper (the wall of 140 s bounds one launch from the tool's own start; the still was awaited 125.6 s; the line as typed is not kept), 11:47 AM MT Dec 14 (B7820; item 368)
+
+Paper B7820_2_1 at 25a999630 (forecasts 5a9a707da). ML alone: ready 13.8 s, stepped to tick 3671 at 14.7 s, the still awaited 125.6 s and not back, wall at 140.3 s, exit 1 at 143.9 s; kept film stills took 99.6 to 100.9 s. The wall is the tool's 4th argument from the tool's own start, set by the script (film bound 145 less 5), not in the command line. The line as typed is in no kept file; the line as it should have been is in the paper, whole. F179 fell in part, F180 fell, F181 stood, F182 fell in part. Next forecast F183; next item 369.
