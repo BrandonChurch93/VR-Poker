@@ -9603,3 +9603,7 @@ encf); b7827.why.py and b7809 and b7776 before it. So 2 names a curve my
 sums already pass. Said in the next roll-up, with the file's lines.
 Guard: none on a hash; 1b055d289 is my paper as named. "B7834 stands": no
 answer mail at once; the roll-up at about 1:25 PM carries this.
+
+## B7827 5 (v), third entry, answered on paper (the head's light block read; the two gaps by sum), 1:10 PM MT Dec 14 (B7827; item 383)
+
+Paper B7827_5_5_3_1 at 0de1731ac (rule and forecasts 03787f78a, c035c38e8, 2df84455c; sum b7827_gaps.reads.json 1ff42731; run script /dev/shm/s1/b7827_gaps.sh). By file every term the head's block adds is times the paint; the crown's cap is off for Donnie; the grade's mask is 1.0000 on both boxes. The lip knee (one factor from the peak channel) carries half of the jaw box's drawn rise at rest (in levels 1.006 of 1.012); the other half and the laughs' red are NOT NAMED. The cheek's gap is neither grade nor knee; the felt lamp's shadow gate is the one line left by file, NOT SUMMED. MISS mailed at once 1:09 PM (words adc072e99): the 1:00 PM mail's 2.9 to 3.1 in 100 is BEFORE tone; in levels the drawn jaw is 1.2 in 100 over its paint at rest, 1.7 on the laughs. OWED: B7842 3 (i) to (iii); the felt gate summed; brackets on B7827_1_1, B7827_5_5_2_1.

@@ -12115,6 +12115,57 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Which line of the page does it is NOT KNOWN. F236, F237 fell;
   F238 stood; F239 fell in part; F240 fell on red. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+383. Added 1:10 PM MT Dec 14: B7827 5 (v), third entry: the head's light block read and the two gaps summed.
+  The lip knee names half the jaw's rise at rest; the cheek's gap is neither grade nor knee.
+  Item 383 (B7827 5 (v), third entry, owed by B7827_5_5_2_1): BY
+  FILE AND BY SUM THE LIP KNEE NAMES HALF THE JAW'S RISE AT
+  REST; THE CHEEK'S GAP IS NEITHER THE GRADE NOR THE KNEE; MY
+  MAILED 2.9 TO 3.1 IN 100 IS BEFORE TONE. The head's light
+  block in src/world/lights.ts on 0743e0b4e read (1380 to 1640
+  and the numbers behind it, read only) and a sum on the kept
+  stills; no start, no line typed, nothing painted, no copy
+  opened, no setting chosen. Reads, rule and F241 to F244 at
+  03787f78a and c035c38e8; verdicts by file, the sum's rule,
+  b7827.gaps.py and F245 to F248 at 2df84455c, before the sum;
+  paper B7827_5_5_3_1_BY_FILE_AND_SUM_THE_LIP_KNEE_NAMES_HALF_TH
+  E_JAWS_RISE_AT_REST_THE_CHEEKS_GAP_IS_NEITHER_THE_GRADE_NOR_TH
+  E_KNEE_AND_MY_MAILED_2_9_TO_3_1_IS_BEFORE_TONE.md with
+  b7827_gaps.reads.json (sha256 1ff42731) at 0de1731ac; mailed
+  at once 1:09 PM under B7834 2 (c) (words adc072e99).
+  MISSES, first: my 1:00 PM mail set the jaw box's 2.9 to 3.1 in
+  100 (lightness BEFORE tone) beside my 12:06 PM half in 100
+  (lightness in LEVELS, after tone); like for like in levels the
+  drawn jaw box stands over its paint laid by 1.2 in 100 at rest
+  (1.0123, 1.0117) and 1.7 on the laughs (1.0169, 1.0167); one
+  rg over all of src ran before it was named; F244 was forecast
+  before its number was read; F245 took a fit by hand for the
+  knee's size; the px before tone is taken as the knee's own sum
+  (scale 1.00), three's indirect specular not sized.
+  FOUND: by file every term the head's block adds is times the
+  paint; the crown's soft cap is OFF for Donnie (crownSoftCap 0,
+  line 167); the forehead knee, brow band and lower lid reach
+  neither box; the skin grade (1.92, 2.48, 2.28) has its mask at
+  1.0000 on every px of both boxes before and after the paint, a
+  plain factor; the lip knee (1424) takes ONE factor from the
+  peak channel and lays it on all three, with mask 0 on the
+  cheek box and mean 0.63 on the jaw box at rest. By sum, jaw
+  box before tone over the twin's, r, g, b, film rest: paint
+  laid 0.8565, 0.9984, 1.0094; with the knee 0.8700, 1.0139,
+  1.0251; drawn 0.8840, 1.0283, 1.0396: the knee carries 0.49,
+  0.52, 0.52 of the drawn move, the same on rough rest; in
+  levels the knee gives 1.0060 and 1.0057 (B7827_1_1's 1.0061
+  holds as a sum) against 1.0123 and 1.0117 drawn. The other
+  half at rest is ONE factor more, NOT NAMED. On the laughs it
+  is not one factor (the knee overshoots green and blue, reaches
+  0.37 to 0.47 of red's move): NOT NAMED. The cheek's gap
+  (greatest miss 0.0469, 0.0684, 0.0702, 0.0455) has neither the
+  grade nor any knee in it; by file the felt lamp's shadow gate
+  (1504: smoothstep(0.24, 0.015, lightness of direct diffuse))
+  is the one line left that reaches it and bends with the paint:
+  NAMED BY FILE only, NOT SUMMED. F241 first half stood, second
+  fell; F242, F244 fell; F243 not shown; F245 fell at rest,
+  stood on the laughs; F246, F247, F248 stood. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
