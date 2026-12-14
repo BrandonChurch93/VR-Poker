@@ -1,0 +1,40 @@
+B7841 (5), MY OWN LIST, A NEW ENTRY 12 (set down here;
+entries 9 to 11 are on paper: dfb46def, 5f4c66e3): WHICH
+GOES FIRST, THE DRAWN PLACE OR THE THING'S PLACE, FOR
+EVERY POT PIECE THAT MOVED, ON THE TOP'S PRINT AND ON MY
+TWO SCRATCH TREES' PRINTS. The table's second builder.
+Written 2:11:24 PM MT, Monday December 14. On paper, by
+sum on my kept prints (seed 2); no start.
+WHY: 5f4c66e3 found for ONE pair on the top that the
+drawn is at its end place flat 27 to 30 ticks before
+the thing's place. Is that so for all pieces, and on
+OLD and N?
+A TOOL, /tmp/b7841z.py (pushed beside this as
+b7841z.py.txt), parsed, not yet run. THE RULE, per
+piece on its own rows: L = the first tick a place is
+over 1 mm from its first row's; E = the first tick a
+place is within 0.01 mm flat of its last row's flat
+place; each for the thing's place (column 4) and the
+drawn (column 5). A piece moved when its thing's last
+place is over 1 mm from its first. It prints, for each
+print: pieces that moved; which leaves first; which is
+at its end flat first; the ticks between (least,
+middle, most; summed; by pot); the most by name. Run
+as: python3 /tmp/b7841z.py > /home/user/prints/
+b7841z.raw.txt; one run.
+ FORECAST
+ r1 on the top the drawn is at its end flat first on
+    at least 90 in 100 of the moved pieces, middle at
+    least 20 ticks.
+ r2 on OLD and on N the middle is under the top's.
+ r3 on all three the drawn leaves first on at least 90
+    in 100 of the moved pieces.
+ r4 the tool runs through the first time, exit 0.
+MY LIST AFTER THIS (each named and forecast first, no
+start): 13 the 39 pairs of the top's pot at 15,661 of
+entry 9 by pile; 14 which pieces of the top's print
+have a last row with the drawn off the thing's place
+(the later closing rule's edge).
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's print by the later
+rule, OLD's and N's by the earlier).
