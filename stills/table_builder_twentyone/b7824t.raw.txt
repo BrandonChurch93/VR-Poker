@@ -1,0 +1,13 @@
+stack.Sal.9 of 52447: end tick 52484 on N; last tick printed 52512; in OLD rows 65, its end tick there 52484, its last height there 839.00
+   ticks 52482 to 52482: N 843.96, path; laid ahead in OLD 845.00; OLD drawn 843.96, path
+   ticks 52483 to 52483: N 844.74, path; laid ahead in OLD 845.00; OLD drawn 844.74, path
+   ticks 52484 to 52495: N 845.00, path; laid ahead in OLD 845.00; OLD drawn 845.00, path
+   ticks 52496 to 52502: N 845.00, rest; laid ahead in OLD -; OLD drawn 845.00, rest
+   ticks 52503 to 52503: N 842.99, rest; laid ahead in OLD -; OLD drawn 842.99, rest
+   ticks 52504 to 52512: N 839.00, rest; laid ahead in OLD -; OLD drawn 839.00, rest
+stack.Vince.4 of 62095: end tick 62144 on N; last tick printed 62166; in OLD rows 71, its end tick there 62144, its last height there 833.00
+   ticks 62142 to 62142: N 825.51, path; laid ahead in OLD 827.00; OLD drawn 825.51, path
+   ticks 62143 to 62143: N 826.63, path; laid ahead in OLD 827.00; OLD drawn 826.63, path
+   ticks 62144 to 62156: N 827.00, path; laid ahead in OLD 827.00; OLD drawn 827.00, path
+   ticks 62157 to 62158: N 833.00, path; laid ahead in OLD 833.00; OLD drawn 833.00, path
+   ticks 62159 to 62166: N 833.00, rest; laid ahead in OLD -; OLD drawn 833.00, rest

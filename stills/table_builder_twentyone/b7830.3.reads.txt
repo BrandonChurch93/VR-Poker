@@ -287,3 +287,16 @@ is open)
     height laid ahead, on at least one run of each piece.
  t4 2 to 8 runs a piece.
  t5 EXIT 0 inside 60 s.
+
+THE RUN, made 12:41:30 PM MT: EXIT 0 in 0 s (b7824t.raw.txt,
+ 13 lines by wc -l). Written 12:42:10 PM MT.
+FALLEN, written before any further read or run:
+ t2 FELL for stack.Sal.9: it reaches its last height by two
+    steps of 2.01 and 3.99 mm (845.00, 842.99, 839.00), not
+    by steps of 6. For stack.Vince.4 one step of 6 up:
+    STOOD.
+ t3 FELL for stack.Vince.4: it is off its last height on
+    path rows alone, and OLD holds a height laid ahead on
+    each of them (827.00). For stack.Sal.9 STOOD (at rest,
+    no height laid ahead, ticks 52,496 to 52,503).
+ t1, t4, t5 STOOD.
