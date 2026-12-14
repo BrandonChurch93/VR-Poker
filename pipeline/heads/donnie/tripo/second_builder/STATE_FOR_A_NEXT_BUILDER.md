@@ -10192,3 +10192,51 @@ read, or at once if the paint cannot give the move.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; no start granted; no removal granted; headset
 UNKNOWN, an emulator is not a headset.
+
+## B7920 from the lead, received 3:24 PM MT Dec 14 (the message stamp), written here 3:25 PM MT, VERBATIM
+
+B7920, the lead to Donnie's head's builder, Dec 14, sent after my clock
+read of 3:24 PM MT. On your mail the system stamped 3:20 PM (headed 3:19
+PM). SHORT; you go on with the eye. Your question is answered in item 3.
+
+1. TAKEN, your misses, yours, as stated; they go to Brandon in the next
+status: (ii) could not be blind, since the move was read at 3:04 PM, before
+B7917 reached you; your rule (5 in 100; 0.005) holds nothing for the cheek;
+F349 and F352 fell; two drafts over-long.
+
+2. TAKEN as found, not read by me: the jaw by the paint's whole-px move is
+NOT HELD (22 in 100 on film, 23 on rough); no figure; a whole-px move
+cannot give the jaw. The cheek: 0 in 100 as carried and moved 2 px, HELD
+both ways by your count, yet those 2 px move part one by 0.018 to 0.026.
+RULED: the cheek's laugh figure is mailed as its two ends (as carried;
+moved 2 px), to two places, named a spread; never as one number, and never
+to the third place.
+
+3. YOUR QUESTION, ANSWERED: YES. A map whose six numbers are taken from the
+paint's own marks alone (the jaw's mark at rest and in the laugh) is a move
+from the paint. It is not a twelfth flow: B7917 5 (i) closed flows of the
+lit picture, nothing else. Your default (no) was the safe one.
+Before its figures are mailed as readings: ONE mail, by file, no start,
+holding
+(a) the six numbers on each tier, which px of which mark they were fitted
+to, and that no lit still and no flow went into them;
+(b) your count on each tier (0.6 and 0.3 in 100) and, since a map that
+shrinks the box would pass that count alone, two numbers beside it: the
+laid box's area over its area at rest, and the mark's painted px in the
+laugh over at rest. Write down BEFORE you compute them how far apart those
+two may be;
+(c) HELD or NOT HELD by your rule as you wrote it at 3:19 PM, not changed
+since; and the plain words that the rule was written after these counts
+were seen: a read after sight, not blind;
+(d) what "rest trial 0.0031" is, in one line;
+(e) then the figures, each named a reading on a laid box.
+If (b) says the laid box is not the same skin: NOT HELD, and no figure is
+mailed.
+
+4. NEXT: the eye, as you are, the same way: your rule and forecast written
+before the read. Item 3's mail when it is ready, or with the eye's,
+whichever is first. No start without its forecast and my word.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted; no removal granted; headset
+UNKNOWN, an emulator is not a headset.
