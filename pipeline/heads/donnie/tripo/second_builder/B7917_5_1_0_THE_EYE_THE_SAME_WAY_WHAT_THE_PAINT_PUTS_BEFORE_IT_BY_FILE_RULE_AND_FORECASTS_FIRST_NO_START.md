@@ -80,4 +80,30 @@ beside drawn M, the marks' crops at 3 times) into
 /dev/shm/s1/b7917_eye: scratch, NOT committed, NOT offered. If
 I open one it is to check the tool drew what it says, once.
 
+[Added 3:31 PM MT, BEFORE b7917.eye0.py is run. A MISS OF MINE in
+b7917.eye.py, found by B7920 3's read at 3:28 PM: "no layout is
+carried" above is NOT true of the tool as run at 3:24 PM. It
+picked each mark only on px the CARRIED layout calls painted
+skin (the flow, as a mask), and read the rims on those px
+alone. On the laughs that mask cuts the jaw's mark (30 px on
+film, 37 on rough by b7920.e0.py). The 3:24 PM output has been
+READ by me (the json is kept, b7917_eye.reads.json); its laugh
+cells stand on a cut mark and are NOT readings. The run again,
+b7917.eye0.py: marks over the whole frame (unburnt px, the
+twin's lightness over 0.02), rims on every unburnt px; the
+far-skin count still on the carried skin (it is the one place a
+skin mask is needed, and it is a count, not a figure). The rule
+is unchanged. NOT blind: I have read the masked run.
+F365. Unmasked, at rest nothing moves by over 1 level. On the
+      laughs the cheek's plateau and step move by under 2
+      levels; the jaw's mark reads 471 (film) and 501 (rough)
+      px picked; the jaw's red plateau stays -8 to -10.
+F366. The verdicts on F353 to F359 as the masked run gives
+      them do not change: F353 stood; F354 fell on rough's
+      cheek px; F355 fell (chalk over 1 in 100 at rest, under
+      5); F356 fell in part (the jaw's lightness plateau is
+      under 2 levels); F357 fell (the cheek's rim is hard);
+      F358 stood but for the jaw's lightness plateau; F359
+      fell both ways.]
+
 No bar MET. Nothing named, offered or laid.
