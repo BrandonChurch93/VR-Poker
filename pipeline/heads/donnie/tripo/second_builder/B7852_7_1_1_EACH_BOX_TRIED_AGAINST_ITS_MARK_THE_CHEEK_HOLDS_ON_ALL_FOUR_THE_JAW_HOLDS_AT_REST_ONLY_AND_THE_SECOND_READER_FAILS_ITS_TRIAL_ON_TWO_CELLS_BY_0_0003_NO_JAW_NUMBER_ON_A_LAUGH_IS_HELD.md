@@ -90,6 +90,9 @@ at once]. Every one lies inside the laugh ranges (part one 1.0273 to
 outside them as it stands. That is all I hold of the jaw on a
 laugh: which side of the ranges, by four ways that agree; no
 number to the third place.
+[B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on boxes
+laid by MY LOOK (four marks by my look on the copy; W3 of B7847_4_2), so
+said beside each.]
 
 ## What I think it wants, NOT tried
 

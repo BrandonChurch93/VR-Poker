@@ -11,6 +11,9 @@ front copy read with its dark px LEFT OUT (px whose green is under
 0.75 of the box's median green). My four pictures' part one has been
 read on EVERY px. That is two ways in one measure. The copy on every
 px reads rest 1.064 to 1.100, laugh 1.016 to 1.075.
+[B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on boxes
+laid by MY LOOK (four marks by my look on the copy; W3 of B7847_4_2), so
+said beside each.]
 
 By hand, from numbers already held: against the copy's every-px range
 the first repaint's two laughs (1.0805 and 1.0882, every px) lie OVER

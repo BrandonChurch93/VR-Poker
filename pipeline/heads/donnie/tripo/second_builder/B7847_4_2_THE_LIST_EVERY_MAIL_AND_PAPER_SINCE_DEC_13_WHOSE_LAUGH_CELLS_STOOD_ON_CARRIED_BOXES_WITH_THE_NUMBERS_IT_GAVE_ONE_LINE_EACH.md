@@ -144,6 +144,9 @@ laugh, rough rest.
     PM). 1:22 PM, f2b9fd927: patch ratios before tone, unsaid
     (1:27 PM). 1:27 PM, 79fc92e6c: on the patch 1.0765, 1.0749;
     1.0562, 1.0533: NOT HELD by the trial.
+    [B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on
+    boxes laid by MY LOOK (four marks by my look on the copy; W3 of
+    B7847_4_2), so said beside each.]
 
 ## Papers with no line above
 

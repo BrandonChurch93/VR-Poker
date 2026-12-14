@@ -43,6 +43,9 @@ that box's read beside it.
     film laugh, placed   0.9630  in 0.0696   1.0628  out 0.0162
     rough laugh, placed  0.9478  in 0.0544   1.0802  out 0.0336
     rough rest, placed   0.9749  in 0.0197   1.0374  out 0.0125
+    [B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on
+    boxes laid by MY LOOK (four marks by my look on the copy; W3 of
+    B7847_4_2), so said beside each.]
 
 The range I would set, and why:
 

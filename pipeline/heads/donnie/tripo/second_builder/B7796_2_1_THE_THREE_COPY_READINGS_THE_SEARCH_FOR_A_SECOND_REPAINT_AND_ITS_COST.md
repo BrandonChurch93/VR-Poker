@@ -31,6 +31,9 @@ b7796_search.reads.json beside this paper. Nothing MET by any of it.
 - Reading b7796_parts.reads.json for one line, I printed some ten
   thousand tokens of it. No number of it is used here that was not in
   B7796_1.
+  [B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on
+  boxes laid by MY LOOK (four marks by my look on the copy; W3 of
+  B7847_4_2), so said beside each.]
 
 ## (iv) Do the three copy readings agree: NO, on neither part
 
@@ -41,6 +44,9 @@ dark px out. As placed in brackets.
     side          1.046 to 1.065 (1.058) 0.956 to 0.993 (0.971)
     front rest    1.073 to 1.108 (1.092) 1.022 to 1.090 (1.054)
     front laugh   1.027 to 1.093 (1.064) 0.962 to 1.195 (1.080)
+    [B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on
+    boxes laid by MY LOOK (four marks by my look on the copy; W3 of
+    B7847_4_2), so said beside each.]
 
 - Part one: side and front rest share NO number (side's most 1.065,
   rest's least 1.073: 0.008 apart, by hand). Side and laugh share;

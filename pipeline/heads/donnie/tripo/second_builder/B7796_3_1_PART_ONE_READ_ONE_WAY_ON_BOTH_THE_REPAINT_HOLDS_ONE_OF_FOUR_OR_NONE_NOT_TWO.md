@@ -22,11 +22,17 @@ tool b7796.ways.py were pushed first at a0e52a337. The tool ran once,
   from B7796_2_1's by up to 3 pairs (167 for 169; 132 for 130).
 - Which way is the measure's is not mine to choose. The range the
   lead TOOK is the dark-out one.
+  [B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on
+  boxes laid by MY LOOK (four marks by my look on the copy; W3 of
+  B7847_4_2), so said beside each.]
 
 ## What the two ways read (part one)
 
 The copy's range at 4 px: every px rest 1.064 to 1.100, laugh 1.016
 to 1.075; dark px out rest 1.073 to 1.108, laugh 1.027 to 1.093.
+[B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on boxes
+laid by MY LOOK (four marks by my look on the copy; W3 of B7847_4_2), so
+said beside each.]
 
     picture, state         every px  dark out  inside: every, dark out
     film rest, placed      1.2750    1.2750    no, no

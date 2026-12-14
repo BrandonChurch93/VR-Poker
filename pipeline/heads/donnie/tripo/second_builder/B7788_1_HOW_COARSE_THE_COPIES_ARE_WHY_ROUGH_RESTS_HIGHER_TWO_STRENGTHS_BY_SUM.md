@@ -17,6 +17,9 @@ B7776's rule, taken again in each moved box.
     side (P3)     1.0577            1.0458 1.0650      0.0192
     front, rest   1.0915            1.0731 1.1081      0.0350
     front, laugh  1.0641            1.0273 1.0934      0.0661
+    [B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on
+    boxes laid by MY LOOK (four marks by my look on the copy; W3 of
+    B7847_4_2), so said beside each.]
 
 The five "together" readings give the same least and most as all 13.
 Over the three copies at 4 px: 1.027 to 1.108. Every copy reads higher

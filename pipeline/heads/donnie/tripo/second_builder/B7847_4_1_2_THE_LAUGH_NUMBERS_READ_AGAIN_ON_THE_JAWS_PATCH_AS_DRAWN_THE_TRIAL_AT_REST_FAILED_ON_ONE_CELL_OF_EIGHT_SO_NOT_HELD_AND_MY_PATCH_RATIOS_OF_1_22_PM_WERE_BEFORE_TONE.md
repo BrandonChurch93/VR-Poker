@@ -63,6 +63,9 @@ Either way of reading, no laugh cell changes side: drawn, both
 parts are inside by (a) and by (b); as it stands (twin), part one
 is over and part two under by (a) and by (b). A reading; no bar is
 MET by it.
+[B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on boxes
+laid by MY LOOK (four marks by my look on the copy; W3 of B7847_4_2), so
+said beside each.]
 
 ## Each laugh number again, by name
 

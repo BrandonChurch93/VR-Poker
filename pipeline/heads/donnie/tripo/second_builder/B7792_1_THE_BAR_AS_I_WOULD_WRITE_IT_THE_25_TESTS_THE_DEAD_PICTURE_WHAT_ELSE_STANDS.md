@@ -15,6 +15,9 @@ to -0.100), both carried by the ride and the flow, reads inside the
 range my copy of the approved FRONT picture (F3) gives with its boxes
 moved 4 px: at rest 1.073 to 1.108, at the laugh 1.027 to 1.093; on
 film and on rough.
+[B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on boxes
+laid by MY LOOK (four marks by my look on the copy; W3 of B7847_4_2), so
+said beside each.]
 
 Read from the seat, night.later seed 3, tick 190 (rest) and 3671 (the
 laugh); his left cheek. What each reads under it:

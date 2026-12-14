@@ -36,6 +36,9 @@ The four twins and the four drawn stills (the least setting, 1.35,
 - The laugh numbers again are (b)'s. Set against the laugh ranges
   (part one 1.0273 to 1.0934; part two 0.9624 to 1.1951). No bar
   is MET by this.
+  [B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on
+  boxes laid by MY LOOK (four marks by my look on the copy; W3 of
+  B7847_4_2), so said beside each.]
 
 ## Forecasts
 

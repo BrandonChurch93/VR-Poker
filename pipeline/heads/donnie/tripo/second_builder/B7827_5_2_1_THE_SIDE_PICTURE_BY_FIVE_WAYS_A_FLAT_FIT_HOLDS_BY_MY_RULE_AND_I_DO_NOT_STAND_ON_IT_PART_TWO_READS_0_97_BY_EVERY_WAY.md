@@ -118,6 +118,9 @@ out reads the same as in.
   all four; D inside all four; E and T inside parts one and two and
   outside both of part three. If the side's face is a laugh, as my
   look has it, the side by marks does NOT disagree with the front.
+  [B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on
+  boxes laid by MY LOOK (four marks by my look on the copy; W3 of
+  B7847_4_2), so said beside each.]
 
 ## My one look (a check of the fit; not the eye that judges)
 

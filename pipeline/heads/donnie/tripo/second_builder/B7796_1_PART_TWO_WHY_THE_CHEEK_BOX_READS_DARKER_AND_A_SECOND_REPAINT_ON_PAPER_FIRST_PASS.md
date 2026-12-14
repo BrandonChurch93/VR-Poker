@@ -92,6 +92,9 @@ A. THE RED CAP ALONE, a strength for each tier: film at 1.35, rough
     film, laugh     1.039      1.027 to 1.093     0.923
     rough, laugh    1.035      1.027 to 1.093     0.925
     rough, rest     1.101      1.073 to 1.108     0.840
+    [B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on
+    boxes laid by MY LOOK (four marks by my look on the copy; W3 of
+    B7847_4_2), so said beside each.]
 
    4 of 4 inside part one, with 0.007 to 0.016 of room at the nearest
    edge. Part two does not move (the cap holds lightness): 0 of 4.

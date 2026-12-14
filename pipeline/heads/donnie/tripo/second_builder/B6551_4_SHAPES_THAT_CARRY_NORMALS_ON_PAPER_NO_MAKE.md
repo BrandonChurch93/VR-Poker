@@ -19509,6 +19509,9 @@ laugh 1.022, rough laugh 1.040, rough rest 1.107; at 2: 1.008,
 0.964, 0.993, 1.054. At 2 both laugh cells read under 1.00.
 Whether an eye sees a pale patch is NOT JUDGED. Nothing
 chosen. No bar MET.
+[B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on boxes
+laid by MY LOOK (four marks by my look on the copy; W3 of B7847_4_2), so
+said beside each.]
 - Tally: 816 cells, 185 not held, 5 not judged.
 
 ### B7788 3: every scratch piece of mine not on the joined top 07307998, one table, written 9:53 AM MT Dec 14: item 350
@@ -19572,6 +19575,9 @@ of tests/men.wrists60.test.ts l.96].
 (iv) Fourteen lines of what else stands,
 each with whose it is. All four forecasts STOOD. Nothing
 chosen. No bar MET.
+[B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on boxes
+laid by MY LOOK (four marks by my look on the copy; W3 of B7847_4_2), so
+said beside each.]
 - Tally: 816 cells, 185 not held, 5 not judged.
 
 ### B7792 4 (v) to (vii): a measure for pale, the three old readings, the eight others, written 10:08 AM MT Dec 14: item 352
@@ -19684,6 +19690,9 @@ holds on all four at 61 pairs. (v) To make: no start, 12.2 MB
 of /dev/shm. To read: ONE start of four launches, 275 s the
 first time, least memory free 2,071 MB, then a sum of 21 to 25
 s. Nothing chosen. No bar MET.
+[B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on boxes
+laid by MY LOOK (four marks by my look on the copy; W3 of B7847_4_2), so
+said beside each.]
 - Tally: 816 cells, 185 not held, 5 not judged.
 
 ### B7796 4: part one read one way on both, the repaint holds 1 of 4 or none, written 10:31 AM MT Dec 14: item 355
@@ -19848,6 +19857,9 @@ the jaw toward his ear my light falls by 1.70 to 2.05 where
 the copy shows none; G4 (grey bounce by 4) reads nearest the
 copy on all three; NOT SEARCHED. NOT PAINTED. Nothing chosen.
 No bar MET.
+[B7863 3, added 2:11 PM MT Dec 14: every LAUGH range here stands on boxes
+laid by MY LOOK (four marks by my look on the copy; W3 of B7847_4_2), so
+said beside each.]
 - Tally: 816 cells, 185 not held, 5 not judged.
 
 ### B7809 3 (xi): the one read start I would ask for, NOT GRANTED, written 11:06 AM MT Dec 14: item 360
