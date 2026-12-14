@@ -47,3 +47,9 @@ ONE COUNT MORE, NAMED BEFORE IT IS MADE:
     onmove.ts, or onmove.ts and not handsteps.ts (so
     it holds one of OLD's two changes without the
     other).
+
+THE COUNT c3 MADE 3:36:34 PM MT; written 3:37:00 PM MT.
+ No forecast fell: h1, h2, h3 STOOD (1679c4e3: 2
+ files, handsteps.ts 16 lines and money.ts 4, none
+ outside; 13599457: 1 file, things.ts 31 lines, none
+ outside).

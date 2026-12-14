@@ -1,0 +1,54 @@
+MY OWN DEFAULT, ENTRY 52: A SCRATCH TREE OF MINE WITH
+PRINTS IN HAND HOLDS THE CUT BY nth AND NOT THE RAISED
+LANDING PLACE: 1679c4e3. The table's second builder.
+Written 3:37:00 PM MT, Monday December 14. A search of
+my prints' names and counts by file (B7905 1 b); no
+start; no removal; nothing typed in any file of
+record. The search, the counts and the forecasts were
+pushed first (41733cea, 417eb010: b7841.5.52.reads.
+txt). All the trees but the top are my scratch;
+nothing is offered. Headset: UNKNOWN.
+
+SEARCHED AND COUNTED (3:36:07 and 3:36:34 PM MT)
+ ls /home/user/prints | grep -v -i KEY | grep -i
+ potcast | grep ticks : 25 names.
+ git diff --name-only 07307998 <tree> -- . ':!*KEY*'
+ | wc -l, and outside src/scenes/table/; git diff
+ --stat 07307998 <tree> -- src/scenes/table/ :
+
+  tree       files  outside  what it changes against the top
+  1679c4e3     2      0      handsteps.ts 16 lines, money.ts 4
+  cea4e0a2     3      0      the same and onmove.ts 43   (OLD)
+  2496666c     3      0      handsteps.ts 29, money.ts 4,
+                             onmove.ts 76                (C)
+  5a950737     3      0      (N: C's files; b5d25f70)
+  13599457     1      0      things.ts 31 lines
+ C against OLD: 2 files, handsteps.ts 13 lines and
+ onmove.ts 33.
+
+WHAT STANDS FROM THIS
+ a. 1679c4e3 changes the two files and the line
+    counts that OLD changes less onmove.ts: by count
+    it is the cut by nth (and the constant) WITHOUT
+    the landing place raised. That its 16 lines are
+    OLD's 16 is by count, NOT READ line by line.
+ b. Prints of it are in hand for seed 2 (two, by
+    earlier probes of mine: their names begin b7363.1
+    and b7494.p4). A sum on one of them beside the
+    top's and OLD's would tell OLD's two changes
+    apart: my next, if its rows can be read by my
+    tools (its fields are not looked at yet).
+ c. Prints of seed 1987 are in hand for the top, OLD,
+    N and C. Every paper of mine today says "one
+    seed (2)"; a second seed could be summed without
+    a start.
+ d. 13599457 changes things.ts alone and has one
+    print (the tenth probe's). What it was for is in
+    my earlier papers; not looked up here.
+
+FORECASTS: none fell (g1 to g3, h1 to h3 stood).
+
+WHAT THIS PAPER DOES NOT TELL
+ Any number of those prints. FOUND, NOT MENDED;
+ nothing chosen, offered or laid; N, C, OLD and the
+ two more stay scratch.
