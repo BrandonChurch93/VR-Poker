@@ -1,0 +1,74 @@
+MY OWN DEFAULT, ENTRY 41: BY MY PROBE'S FIELD ONLY ONE
+POT OF THE NIGHT GOES ALONE; THE LINE READ IN ENTRY 40
+IS SHOWN FOR THAT POT AND NOT FOR THE OTHER FIVE. The
+table's second builder. Written 3:18:25 PM MT, Monday
+December 14. By sum on two prints in hand; no start;
+no removal; nothing typed in any file of record. One
+seed (2). The check, the rule, the tool and the
+forecasts were pushed first (d6fed447, 2b27e77a:
+b7841.5.41.reads.txt and b7841aq.py.txt). BESIDE EVERY
+NUMBER: my probe gives a piece no further row after 8
+still counts; cast by my probes' prints; NOT CAST by
+the first table. Headset: UNKNOWN. OLD is my scratch
+tree; nothing is offered.
+
+A MISS OF MINE AND ONE CORRECTION LINE
+ In fa3b09b2 (b7841.5.40.paper.txt) I wrote "the
+ other five it marks [hand]" with no command beside
+ it. Checked since by command, it stands (below).
+ But the same paper's part HOW THIS GOES WITH THE
+ PRINTS wrote "the read gives the line for it" of
+ all six pots. CORRECTION: the line read there
+ (aloneSteps) is shown by this entry for ONE pot of
+ the six, the pot at 15,661; for the other five it is
+ not shown, and by my probe's field they do not go
+ by it. No number mailed rests on either line.
+
+MEASURED
+ grep -n PUSH /home/user/prints/b7715.potcast.
+ 07307998.s2.ticks.txt : 12 lines; the pot at 15,661
+ carries "[alone]"; the other 11 carry "[hand]".
+ python3 /tmp/b7841aq.py > /home/user/prints/b7841aq.
+ raw.txt, run once 3:17:58 PM MT, exit 0, 26 lines,
+ sha256 f81d8870611bb49aae158cd5a2523e0038aaa26446877
+ 4e92b5aa3b65df5f92b (the raw is not pushed).
+
+ FIELD 9 OF A ROW (headed "alone"), the top and OLD
+ alike but where said:
+  the pot at 15,661 (34 pieces): "-" in 136 rows,
+   the first row of all 34 pieces; "alone" in 2,859
+   rows, of all 34 pieces.
+  the other 11 pots: "-" in every row of every piece
+   (4, 14, 11, 20, 17, 14, 15, 11, 22, 12, 26 pieces).
+  rows differ between the top and OLD in two pots
+   alone: 28,736 (871 | 800) and 57,687 (1,843 |
+   1,806).
+
+WHAT STANDS FROM THIS
+ a. By my probe's field one pot of the 12 goes alone:
+    the pot at 15,661, all 34 of its pieces. That is
+    the pot with the night's longest stretch (122
+    ticks) and the tick with the most pairs (338).
+ b. For that pot entry 40's read gives the line: the
+    top's aloneSteps cuts every piece on the tick the
+    action was written; OLD's cuts each 3 ticks after
+    the one before.
+ c. The other five pots where the top's drawn pieces
+    all leave on one tick (22,653; 39,446; 48,545;
+    52,447; 62,095: cd352b9f) carry "-" in every row
+    on both trees, and their PUSH lines say "[hand]".
+    Which line sets their drawn off on one tick on
+    the top, and each on its own on OLD, is NOT READ.
+    OLD changes two files more against the top
+    (money.ts 4 lines, onmove.ts 43: fa3b09b2).
+
+FORECASTS
+ FELL: k3 (the five carry no "alone"); k4 in the rows
+ of two pots (871 | 800; 1,843 | 1,806).
+ STOOD: h1, h2, k1, k2.
+
+WHAT THIS PAPER DOES NOT TELL
+ What my probe's field is taken from in the game (not
+ read again here). The line for the five pots. What
+ is seen from a seat. More than one seed. Any bar.
+ FOUND, NOT MENDED; nothing chosen, offered or laid.

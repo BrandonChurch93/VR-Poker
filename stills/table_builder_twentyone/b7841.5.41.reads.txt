@@ -51,3 +51,16 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841aq.py
     say "[hand]".
  k4 the top and OLD give the same rows and pieces by
     value in every pot.
+
+THE TOOL RUN 3:17:58 PM MT, exit 0, 26 lines; written
+ 3:18:25 PM MT.
+FALLEN, written before anything further:
+ k3 FELL: in the five others of the six no piece
+    carries the value "alone" in any row; every row
+    of theirs carries "-".
+ k4 FELL in the rows of two pots: 28,736 has 871 rows
+    on the top and 800 on OLD; 57,687 has 1,843 and
+    1,806 (the pots of the three pieces OLD's print
+    stops early: e9c5898a). The pieces by value are
+    the same in all 12 pots, and the rows in ten.
+ k1, k2 STOOD.
