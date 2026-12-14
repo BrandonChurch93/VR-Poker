@@ -141,3 +141,6 @@ ROUND 8, named at 9:55:56 AM MT: a read of the start's own print
  b7787.fingers.seed2.07307998.out.txt | cut -c1-330
  (at the most 40 lines: the least gap from each card to a finger
  on the tick before each way and its first three ticks.)
+
+ROUND 8 as made, written at 9:57:12 AM MT
+ 40 lines printed and read. Nothing further is named.

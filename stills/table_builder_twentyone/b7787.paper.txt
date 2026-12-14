@@ -1,0 +1,180 @@
+B7787, items 3, 4 and 5: the paper of the table's second builder
+Written at 9:57:12 AM MT, Monday December 14 (clock read by
+TZ=America/Boise date '+%-I:%M:%S %p' just before).
+Every number is MEASURED today by me unless marked otherwise; the
+command stands at the head of its part. NOT CAST by the first
+table. Headset: UNKNOWN against every ms and seconds number.
+Nothing is called MET. Nothing is chosen, named, offered or laid.
+Findings are FOUND, NOT MENDED. No line typed under src, config
+or tests in any tree; no test of record changed or run; no still.
+
+A. MY MISSES, first
+ 1. The start was made in my home tree by a detached checkout of
+    07307998, as my earlier starts were, not in a separate work
+    tree as B7787 (4) says. The home tree is back on 7a5b884d,
+    changes 0, zz 0.
+ 2. Forecast f5 of the start FELL in two parts and was written
+    and pushed (d9040292) before anything further: tick 57,091 is
+    the last tick of card.8's way, not a step in its middle; and
+    the steps of a way are not one length (part C).
+ 3. My sum of 9:4x AM for the bow (round 2c, 55.8 mm) rested on
+    nine even steps of 55.8 mm. That is not so. Round 6 replaces
+    it (part C).
+ 4. The check line of the sums FELL: I said my place by share
+    would stand within 0.05 mm of the printed place; it is 0.147
+    and 0.169 mm. The share is printed to three places.
+ 5. Two lines "ZZF S" of the start's print were printed inside
+    round 5 without being named first.
+ 6. Round 1 named the first 40 lines of an older print of mine;
+    they were not read.
+ 7. Round 3 as made said "31,056 to 31,062" for fingers through by
+    the last joint; it is 31,057 and 31,058 (round 4 as made).
+ 8. Faults of my sums tool, kept: on card.39's way the two lines
+    for a second lead repeat 0.0580; the counts of fingers through
+    leave out the last tick of each way (share 0.000).
+
+B. GUARD
+ B7787 (4) names "tick 57,091, card.8". By my print card.8's way
+ is ticks 57,081 to 57,091 and 57,091 is its last; I read the
+ whole way. My paper stands. B7787 (b): my six stand, as ruled.
+ Nothing else differs.
+
+C. ITEM 3, by sum
+ The ways as printed by the start (python3 /tmp/b7787sum.py):
+  card.39: shares 0.889 0.778 0.667 0.667 0.556 0.444 0.333 0.333
+   0.222 0.111 0.000 on ticks 31,057 to 31,067; steps in mm
+   48.708 x3, 22.098, 46.162 x3, 26.108, 39.942 x3.
+  card.8: the same shares on ticks 57,081 to 57,091; steps in mm
+   55.148 x3, 16.174, 54.816 x3, 6.726, 55.826 x3.
+  On the two ticks where the share holds, the hand's place moves
+  (33.147 and 78.323 mm; 24.260 and 20.177 mm).
+  Sal's five by slot: card.5 card.40 card.38 card.10 card.39; and
+  card.0 card.12 card.4 card.48 card.8. Card 63.5 x 1 x 89 mm.
+ (i) The bow card.8 has room for under the 60 mm bar: 55.66 mm
+  (python3 -c "import math;print(math.sqrt(3600-55.826**2)/
+  (4*(1/9)*(8/9)))" printed 55.65629498141781; forecast 55.6,
+  give or take 0.1, pushed first, STOOD). The rule: a bow of
+  height h, 4 h s (1 - s), moves the card 0.3951 h off its line
+  on the first and on the last step; the last step is the longer
+  (55.826 mm). The same for level and for upward, both being at
+  right angles to the line. STATED, by hand from that line: that
+  bow is 22.0 mm off the line at the first step.
+ (ii) The least gap between neighbours on the way down:
+  AS IT STANDS, both ways alike: 0.00 mm on all ten ticks; 1 of
+  the 4 neighbour pairs through each other on the first six
+  ticks (shares 0.889 to 0.444), 0 after; any two of the five
+  through (of 10 pairs): 4 4 4 4 5 6 0 0 0 0.
+  WITH A LEAD OF 0.0580 (each way 1.2320 as fast):
+   card.39's way: largest step 60.008 mm. Lowest slot first:
+    least gap by step 0.10 0.00 0.00 0.00 0.00 8.06 8.60 0.00 mm;
+    pairs through 0 1 6 6 1 0 0 0, 14 in all. Highest slot first:
+    0.00 x5, 2.32, 8.48, 0.00 mm; 1 3 2 2 2 0 0 0, 10 in all.
+   card.8's way: largest step 67.942 mm, which is over 60 mm.
+    Lowest first: 0 0 3 7 1 0 0 0, 11 in all. Highest first:
+    0 3 2 2 2 0 0 0, 9 in all.
+   card.8's way at the lead its first step has room for, 0.0220
+    (largest step 60.001 mm): 15 and 20 pairs through in all.
+  DOES THAT LEAD KEEP FIVE APART: NO, on either way, in either
+  order (forecast f6, pushed first, STOOD).
+  Limits: the cards' turn between the hand and the felt is taken
+  by share from the printed poses; one laying-down each, seed 2.
+
+D. ITEM 4, the print
+ The one start: bash /tmp/b7787.sh (whole in b7787.sh.txt and
+ b7787.run.txt), 9:51:16 to 9:51:39 AM MT, EXIT 0, 1 row of my
+ own probe, 20 s by the wall of 420 s granted, rough tier, joined
+ top 07307998, seed 2. Before it: references/approved 0 lines and
+ 15 OK; 7,174 MB on the available column; 7,712 MB on /. The
+ least on the available column during it: 6,593 MB. The probe
+ (zz_fingers.test.ts, 400 lines, untracked, taken out again)
+ reads; it types no line under src.
+ The print: b7787.fingers.seed2.07307998.pts.txt, 11,904 lines
+ (the world places of his finger ends and knuckles and of the
+ five cards' corners, each tick), and ...out.txt, 1,117 lines:
+ 310 lines G (least gap from each card to each finger), 310 C,
+ 310 K, 123 S (side of the line), 62 T, 1 E, 1 H.
+ What a finger is here: three joints for each of five fingers of
+ his left hand; skin points 43 39 39 36 35 by finger, of which
+ 29 29 31 28 27 on the last joint. The palm is not read.
+ A finger is THROUGH a card when its skin points stand on both
+ faces of the card within the card's edge.
+ AS IT STANDS, card-and-finger pairs through (tick: pairs):
+  card.39's way, the tick before (31,056, share 1.000): 0.
+   Least gap by card 17.16 to 28.24 mm.
+   31,057 (0.889): 3 by the whole finger (index by card.38,
+    middle by card.10, middle by card.39); 1 by the last joint.
+    Least gap 0.00 mm (card.10 to index, 7 skin points inside
+    the card; card.38 to middle, 1 inside).
+   31,058 (0.778): 8 by the whole finger (index and middle by
+    card.5, card.40 and card.38; middle by card.10 and card.39);
+    2 by the last joint.
+   31,059 (0.667): 0. Least gap by card 4.04 to 20.36 mm.
+   31,060: 1 (index by card.5). 31,061 to 31,066: 0.
+  card.8's way, the tick before (57,080): 0. Least gap by card
+   20.63 to 28.04 mm.
+   57,081 (0.889): 5 by the whole finger (middle by card.4,
+    card.48 and card.8; ring by card.48 and card.8); 3 by the
+    last joint. Least gap 0.00 mm (card.4 and card.8 to middle,
+    2 and 1 points inside).
+   57,082 (0.778): 6 (index and middle by card.0 and card.12;
+    middle by card.4 and card.48); 2 by the last joint.
+   57,083 (0.667): 0. Least gap by card 11.69 to 43.86 mm.
+   57,084 to 57,090: 0.
+  The last ticks (31,067 and 57,091, share 0.000) are in the
+  print and are not read into this paper: UNKNOWN here.
+ ON WHICH SIDE OF THE STRAIGHT LINE THE FINGERS LIE (two lines S
+ read, the last card's line at the first step; mm off the line,
+ level then upward):
+  31,057 card.39, line 438.4 mm: thumb +69.3 +18.3; index +8.9
+   +28.8; middle -20.3 +11.7; ring -46.1 -22.4; little -57.5
+   -51.8; their shares along the line 1.009 to 0.816.
+  57,081 card.8, line 496.3 mm: thumb +77.5 +12.3; index +23.9
+   +24.7; middle -4.8 +9.3; ring -31.7 -23.2; little -44.8 -51.8;
+   shares 1.025 to 0.836.
+  So: on both sides. Thumb and index on the + side and above;
+  middle on the - side and above; ring and little on the - side
+  and below. The line runs between index and middle.
+
+E. ITEM 5, for C1: the way and the height that clear his fingers
+ within card.8's room: NONE, by two sums on the start's print.
+ 1. python3 /tmp/b7787sum.py: a bow 4 h s (1 - s), all five
+    cards alike, turn kept, level +, level -, upward, downward,
+    h every 2 mm from 0 to 60 mm, pairs through by the whole
+    finger summed over the way. At h 0: 12 (card.39's way) and
+    11 (card.8's). Never 0. The fewest: card.39's way 7 (level
+    +, 60 mm); card.8's way 5 (upward, 54 and 60 mm). Forecast
+    f7 (NONE), pushed first, STOOD.
+ 2. python3 /tmp/b7787sum2.py: on the first step alone, every
+    card moved off its line at right angles by x, 24 directions
+    round the line, x every 2 mm to what the 60 mm bar leaves on
+    that step (35.0 mm at 31,057; 23.6 mm at 57,081). Fewest
+    pairs through: 2 on each way (150 degrees, 32 mm; 150
+    degrees, 22 mm). Forecast (never 0), pushed first, STOOD.
+    On the second step: 31,058 comes to 0 at 30 degrees, 34 mm;
+    57,082 does not (fewest 2, at 0 degrees, 10 mm).
+ Limits, so UNKNOWN beyond them: all five moved alike; the cards'
+ turn kept; the hand as printed; no move along the line; no
+ change to when the fingers open; seed 2, one laying-down each.
+
+F. FOUND, NOT MENDED, on the joined top 07307998 as it stands
+ On the first two steps of both ways read, fingers of Sal's
+ holding hand stand through cards of his five (part D), and on
+ the first six ticks cards of the five stand through each other
+ (part C). The fingers and the line: part D.
+
+G. WHERE IT LIES
+ Branch stills/table_builder_twentyone, path
+ stills/table_builder_twentyone/: b7787.reads.txt (rounds 1 to
+ 8, each named before it was made), b7787.forecast.txt,
+ b7787.zz_fingers.test.ts.txt, b7787.sh.txt, b7787.run.txt,
+ b7787.fingers.seed2.07307998.out.txt, ...pts.txt (sha256
+ 942ba808ee9c99b8e6c419b8d64bb0441c5cb2ccc61bde73dd8add62882341dd),
+ b7787sum.py.txt, b7787sum2.py.txt, b7787.sum.raw.txt,
+ b7787.sum2.raw.txt, this paper.
+
+H. STATE at 9:57:12 AM MT
+ Available column 7182 MB (free -m | awk 'NR==2{print $7}'); / 7711
+ MB (df -m / | tail -1 | awk '{print $4}'). Home 7a5b884d,
+ changes 0, zz 0, nothing running. The one start is used; no
+ second is asked. NEXT, on paper, without a start: the table of
+ my scratch pieces that are not on 07307998 (B7787 5).
