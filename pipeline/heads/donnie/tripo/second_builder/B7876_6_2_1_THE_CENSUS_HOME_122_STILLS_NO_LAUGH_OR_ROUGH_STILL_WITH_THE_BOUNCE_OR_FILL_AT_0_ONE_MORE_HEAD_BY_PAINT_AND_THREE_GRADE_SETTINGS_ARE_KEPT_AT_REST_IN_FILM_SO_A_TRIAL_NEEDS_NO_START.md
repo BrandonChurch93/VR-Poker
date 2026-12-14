@@ -26,6 +26,8 @@ px). No start, nothing removed or moved, no px of a still read.
    (b7827_gaps.reads.json), so those sums stand. On B7764's head
    (the hue turned) it is NOT READ: it may be the part-one miss
    of 0.0023 that B7869_4_3_1 calls not explained. Next, by file.
+   [READ after, B7876_6_3_1: the mask is 1.0 there too. This
+   guess is WRONG; the 0.0023 stays not explained.]
 4. /dev/shm/s1/v holds seven pngs and no json: what they are is
    NOT READ.
 
