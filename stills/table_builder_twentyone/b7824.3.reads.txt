@@ -122,3 +122,17 @@ kit. Reads beyond those granted, said here first:
     two lines on each side, cut at 240 letters; at the most
     60 lines in all. Named by number in round 4 if more is
     needed.
+ROUND 3 AS MADE (12:19:15 PM MT): k printed its cap of 40 lines:
+ FILMING.md 152, 153 and 38 lines of kit/PROGRESS.md from
+ 44 on; more lie past the cap. l not made.
+
+ROUND 4, for (ii), named before it is made:
+ m. git ls-tree --name-only 07307998 kit/ parts/ (names
+    with KEY left out), the first 40 names.
+ n. git grep -c -i -e owner -e owns 07307998 --
+    parts/PARTS.json 'kit/*' ':!*KEY*': the count by file.
+ o. git grep -n -e 'scenes/table' 07307998 --
+    parts/PARTS.json 'kit/*' ':!kit/PROGRESS.md' ':!*KEY*',
+    names and line numbers alone, the first 30.
+ p. git show 07307998:kit/PROGRESS.md lines 42 to 46, cut at
+    240 letters.
