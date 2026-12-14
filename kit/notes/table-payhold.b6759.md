@@ -10630,3 +10630,8 @@ FOUND: by these lines a way's place across the felt (x, z) cannot be not finite 
 FORECAST (45.506) beside it: "one to three divisions by the way's counts": STOOD (two). "A way of 0 counts is guarded": STOOD. "No root of a number that can be under 0": STOOD (none at all). "Cannot, as far as these 70 lines": STOOD for x and z; the height I did not foresee as riding on two bodies outside the lines.
 ONE READ MORE, named here: rg -n "const fin = " src/scenes/table, tests left out (at most 3 lines cut to 200). FORECAST: one line in cards.ts or a file it takes from: "Number.isFinite(v) ? v : fallback" in those or like words.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.508 (2:02:21 PM MT, Dec 14) entry 21: fin stands in two files, its body under its first line; that body named; no start
+READ (the rg named in 45.507): two lines: cards.ts l.173 and onmove.ts l.17, each "const fin = (v: unknown, fallback = 0): number => {". The body is under the line, not on it. FORECAST beside it: "one line ... in cards.ts": FELL in form (two files, each its own; the body not on the line).
+READ, named here: cards.ts l.174 to l.177. FORECAST: a number that is finite is returned, anything else gives the fallback. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
