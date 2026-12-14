@@ -1,0 +1,26 @@
+export const liesFree = (list: readonly Thing[], t: Thing): boolean => {
+  if (groundAt(t.p[0], t.p[2]).name !== "felt") return false;
+  const poly = footprintOf(t);
+  for (const p of poly) if (hyp2(p[0], p[1]) > TABLE.feltRadius + 1e-6) return false;
+  return leastGapTo(poly, [t.p[0], t.p[2]], reachOf(t), blockersOf(list, false, new Set([t.id])), LANDING.clearM - 1e-6) >= LANDING.clearM - 1e-6;
+};
+/** The same reading by name (B1865, 2): null when `t` may stay as it lies, else what it lies on, off or too near. Read only when a thing is sent on. */
+export const whyNotFree = (list: readonly Thing[], t: Thing): string | null => {
+  if (liesFree(list, t)) return null;
+  if (groundAt(t.p[0], t.p[2]).name !== "felt") return `its middle lies on the ${groundAt(t.p[0], t.p[2]).name}`;
+  const poly = footprintOf(t);
+  for (const p of poly) if (hyp2(p[0], p[1]) > TABLE.feltRadius + 1e-6) return "a corner of it lies off the felt";
+  let what = "";
+  let least = Infinity;
+  for (const b of blockersOf(list, false, new Set([t.id]))) {
+    const g = gapBetween(poly, b.poly);
+    if (g < least) { least = g; what = b.what; }
+  }
+  return `it lies ${(least * 1000).toFixed(1)} mm from ${what}, under ${LANDING.clearM * 1000} mm`;
+};
+/**
+ * FOR THE CALL THAT SAYS WHERE A THING IS LAID (queries.ts, freePlaceNear; the lead's B1658 (1), Dec 6, 2026:
+ * "for the five let-go things the call answers only a place where the let-go lets the thing stay"). A reading
+ * for `t`, one of the five, of a place it would be laid at (`there`: the thing as it would lie): 0 where the
+ * let-go leaves it, by the rules of this file as they stand:
+ *   - the roll and the keys past the player's line: his move, they stay (stepLetGoRest);
