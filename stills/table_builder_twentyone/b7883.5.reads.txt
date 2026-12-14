@@ -19,3 +19,30 @@ no line's words):
  money.ts, onmove.ts). v2 setMatrixAt is in at most 3
  files of the table. v3 "aheadOf" is a name in the
  top's table files.
+
+SEARCHES (a), (b) MADE 2:29:28 PM MT; written 2:29:49 PM
+ MT.
+FALLEN, written before anything further:
+ v3 FELL: "aheadOf" is in no file of src/scenes/table
+    on the top (0 lines); it is a name of my own probe.
+ v2 STOOD only in the letter: setMatrixAt and
+    getMatrixAt are in NO file of src/scenes/table (0
+    lines): the mesh's rows are not written there.
+ v1 STOOD: the diff names handsteps.ts (16 lines in,
+    2 out by its count "16 ++++"), money.ts (4),
+    onmove.ts (43): 57 in, 6 out.
+NAMED BEFORE THEY ARE MADE (names, counts and line
+numbers alone):
+ (c) git show 07307998:<each of the three files> | wc
+     -l.
+ (d) git diff -U0 07307998 cea4e0a2 -- src/scenes/
+     table: the file heads (+++ lines) and the hunk
+     heads cut to their numbers alone (sed to the "@@
+     -a,b +c,d @@" part): where my scratch OLD changes
+     the top's lines.
+ (e) git grep -n -E '\bdrawn\b|drawAt|shown|ahead'
+     07307998 -- src/scenes/table/onmove.ts src/scenes/
+     table/handsteps.ts src/scenes/table/money.ts: file
+     and line number alone, at most 60.
+ FORECAST: v4 onmove.ts has 4 hunks or more; v5 (e)
+ finds lines in onmove.ts.
