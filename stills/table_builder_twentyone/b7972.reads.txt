@@ -68,3 +68,20 @@ laid apart from the home tree)
  FORECAST
  b1 no paper of mine gives the MB of a tree laid
     apart.
+
+B1 MADE 4:47:03 PM MT; written 4:47:15 PM MT.
+ b1 STOOD as far as the lines tell (no MB on any).
+ b7611.reads.txt 22 and b7787.reads.txt 18 say "one
+ worktree, the home tree". b7836.5.reads.txt 137 is
+ a forecast line of mine, "the start of B7830 (2)
+ ran in a worktree of its own", and 147 holds "a
+ worktree of its own. A script /tmp/b7830.sh"; what
+ was found is not on the lines printed.
+ONE READ OF MY OWN READS FILE, NAMED BEFORE IT IS
+MADE
+ B2 awk 'NR>=136&&NR<=156' /home/user/prints/
+    b7836.5.reads.txt | cut -c1-80
+ FORECAST
+ b2 the lines say that forecast FELL: the start of
+    B7830 (2) ran in the home tree.
+ b3 they give no MB of a tree.
