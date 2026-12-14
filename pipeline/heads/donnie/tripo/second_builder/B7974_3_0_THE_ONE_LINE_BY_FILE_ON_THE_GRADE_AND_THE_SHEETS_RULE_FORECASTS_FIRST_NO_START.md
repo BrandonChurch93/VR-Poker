@@ -145,4 +145,39 @@ F412 (the probe, by file, no start): through the header as
   way back's RED changes when GREEN alone changes in the px
   (so it is not by channel).
 
+## [The probe home, 4:58 PM MT: MISS 3 is TRUE; my 4:46 PM words FALL]
+
+A miss in the probe first: its first run FAULTED (the header
+wants its own arguments); no figure came of it. Mended
+(45df37723): it runs b7610.driver.py's lines 32 to 40 as they
+stand. The chain by file: b7962.green.py 23 to 25 loads
+b7852.tried.py's header; that (10 to 12) loads b7776.boxes.py;
+that (line 8) runs b7610.driver.py lines 14 to 41. So today's
+tools reach THAT backl.
+F412 STOOD. backl(fwd(x)) less x is 0.0 in all three channels
+for both x. px (0.80, 0.40, 0.30) turned back: 0.73999,
+0.33674, 0.23782; with green alone at 0.20: 0.67282, 0.16163,
+0.25537: red and blue change, so the way back is NOT by
+channel. A colour (0.4, 0.2, 0.1) before tone and the same
+with green alone halved, each drawn by fwd and turned back:
+the second over the first is 1.0, 0.5, 1.0.
+Beside it, by the same sum: drawn, the tone would put that red
+UP (0.5417 to 0.5479 of the scale) where green alone is
+halved. On the stills the cheek's red is DOWN 4 to 5 levels.
+SO, plainly:
+- My 4:46 PM mail's "my way back before tone is BY CHANNEL" is
+  FALSE, and with it "every ratio I mailed as before tone
+  holds only where the channels move together". The way back
+  is the page's pass turned back whole (my 1:14 PM paper said
+  so). B7974 2 took a correction that was wrong.
+- What STANDS is the reading: where green alone was painted
+  (x0.5), red reads 0.93 and blue 0.93 of the twin's BEFORE
+  tone, green 0.46; in levels -4 to -5, -44, -7. The crossing
+  lies BEFORE the tone: between the paint and the light's sum
+  on the head. WHERE: NOT TOLD. (By hand, not a finding: one
+  factor of about 0.92 to 0.94 on all three channels would
+  give 0.938, 0.458, 0.926.)
+- Item 405 and the N5 paper's "WHAT FOLLOWS (2)" carry the
+  false words; they are bracketed next, old words kept.
+
 No bar MET. Nothing named, offered or laid.
