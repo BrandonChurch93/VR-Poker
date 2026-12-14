@@ -1,0 +1,16 @@
+OLD cea4e0a2
+   DRAWN OFF THE WORLD'S PLACE AT THE LAST TICK: 4 pieces
+      28736 [hand] | stack.Donnie.14 | tick 28780 | world -228.77,761.00,-262.70 | drawn -33.48,768.94,28.02 | apart 350.31 mm (flat 350.22, height +7.94) | path word rest, where table, held by - | rows of it drawn off the world's place 37 of 44
+      28736 [hand] | stack.Sal.4 | tick 28774 | world -227.94,755.00,-258.00 | drawn -54.27,774.94,-2.69 | apart 309.42 mm (flat 308.78, height +19.94) | path word rest, where table, held by - | rows of it drawn off the world's place 37 of 38
+      57687 [hand] | stack.Donnie.8 | tick 57728 | world -276.21,767.00,-324.68 | drawn -84.69,786.94,1.23 | apart 378.54 mm (flat 378.02, height +19.94) | path word rest, where table, held by - | rows of it drawn off the world's place 37 of 41
+      69812 [hand] | stack.Vince.9 | tick 69872 | world 384.15,827.00,67.57 | drawn 384.16,827.00,67.57 | apart 0.01 mm (flat 0.01, height +0.00) | path word rest, where table, held by - | rows of it drawn off the world's place 9 of 60
+   FIRST DRAWN AT ITS END UNDER ONE ALREADY AT ITS END: 77 pairs | by pot: 15661 [alone]: 3; 22653 [hand]: 1; 28736 [hand]: 10; 39446 [hand]: 2; 43848 [hand]: 17; 48545 [hand]: 2; 57687 [hand]: 42
+N 5a950737
+   DRAWN OFF THE WORLD'S PLACE AT THE LAST TICK: 4 pieces
+      28736 [hand] | stack.Donnie.14 | tick 28780 | world -228.77,761.00,-262.70 | drawn -33.48,768.94,28.02 | apart 350.31 mm (flat 350.22, height +7.94) | path word rest, where table, held by - | rows of it drawn off the world's place 37 of 44
+      28736 [hand] | stack.Sal.4 | tick 28774 | world -227.94,755.00,-258.00 | drawn -54.27,774.94,-2.69 | apart 309.42 mm (flat 308.78, height +19.94) | path word rest, where table, held by - | rows of it drawn off the world's place 37 of 38
+      57687 [hand] | stack.Donnie.8 | tick 57728 | world -276.21,767.00,-324.68 | drawn -84.69,786.94,1.23 | apart 378.54 mm (flat 378.02, height +19.94) | path word rest, where table, held by - | rows of it drawn off the world's place 37 of 41
+      69812 [hand] | stack.Vince.9 | tick 69872 | world 384.15,827.00,67.57 | drawn 384.16,827.00,67.57 | apart 0.01 mm (flat 0.01, height +0.00) | path word rest, where table, held by - | rows of it drawn off the world's place 9 of 60
+   FIRST DRAWN AT ITS END UNDER ONE ALREADY AT ITS END: 2 pairs | by pot: 15661 [alone]: 1; 48545 [hand]: 1
+      15661 [alone] | stack.You.6 first at its end on tick 15711 at 773.00 mm (the tick before at 773.07; its last height 773.00) UNDER stack.Vince.11, at its end since tick 15704, at 785.00 mm on that tick (its last height 785.00); middles 60.65 mm apart flat
+      48545 [hand] | stack.Donnie.17 first at its end on tick 48579 at 815.00 mm (the tick before at 814.67; its last height 821.00) UNDER stack.Vince.14, at its end since tick 48575, at 821.00 mm on that tick (its last height 815.00); middles 6.10 mm apart flat

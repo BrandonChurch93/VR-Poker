@@ -29,3 +29,14 @@ SECOND OF MY ORDER: THE NAMES TWO PAPERS LEFT UNKNOWN
     than half of its rows.
  m4 the 2 pairs of N stand on the pots at 52,447 or 62,095.
  m5 EXIT 0 inside 60 s.
+
+THE RUN, made 12:24:36 PM MT: EXIT 0 in 0 s (b7824m.raw.txt,
+ 16 lines by wc -l).
+FALLEN, written before any further read or run:
+ m2 FELL: none of the 4 is held at the last tick (heldBy is
+    "-" for each; where is "table"; path word rest).
+ m3 FELL for one: stack.Vince.9 of the pot at 69,812 is off
+    the world's place on 9 of its 60 rows, not over half.
+ m4 FELL: the 2 pairs of N stand on the pots at 15,661 and
+    48,545, not on 52,447 or 62,095.
+ m1, m5 STOOD.

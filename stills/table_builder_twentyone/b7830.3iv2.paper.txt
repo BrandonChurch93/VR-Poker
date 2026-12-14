@@ -1,0 +1,101 @@
+B7824 (3)(iv) / B7830 (4), THE SECOND OF MY ORDER: THE NAMES
+TWO PAPERS OF MINE LEFT UNKNOWN
+On paper, by sum on my own kept prints, seed 2 alone. No
+start for it; nothing typed in the game's files. The
+table's second builder, written 12:25:25 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET. The one
+start of B7830 2 ran beside this sum (0 s by python3).
+
+MY MISSES (2)
+ 1. Forecasts m2 and m4 FELL and m3 fell for one piece
+    (below); written and pushed before this paper.
+ 2. A CORRECTION TO MY PAPER 9f5d3b95, part 2 a. I wrote of
+    the pieces first drawn at their end under one already
+    at its end: "Lifted on its way, such a piece drops
+    through the other on the end tick." The sum did not
+    show that. It counted two things apart: such pieces (2
+    on N), and pieces with a drop over 6 mm on the end tick
+    under rule M (2 on N). That they are the same pieces
+    was my reading, not a number. By the names below one of
+    the two (stack.You.6) lies 12 mm lower than the piece
+    over it and comes in at its own height: no lift, no
+    drop. Which pieces drop under M: not printed; UNKNOWN.
+
+GUARD: nothing in B7830 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824m.py > b7824m.raw.txt, EXIT 0, 0 s, 16 lines;
+ rule and forecast pushed first (c0f2a950). Prints: OLD =
+ cea4e0a2, N = 5a950737.
+
+1. THE 4 PIECES DRAWN OFF THE WORLD'S PLACE AT THE LAST TICK
+ OF THEIR ROWS, the same on OLD and N (mm; world | drawn):
+  stack.Donnie.14, pot 28,736, tick 28,780:
+   -228.77, 761.00, -262.70 | -33.48, 768.94, 28.02
+   350.31 mm apart; off on 37 of its 44 rows
+  stack.Sal.4, pot 28,736, tick 28,774:
+   -227.94, 755.00, -258.00 | -54.27, 774.94, -2.69
+   309.42 mm apart; off on 37 of its 38 rows
+  stack.Donnie.8, pot 57,687, tick 57,728:
+   -276.21, 767.00, -324.68 | -84.69, 786.94, 1.23
+   378.54 mm apart; off on 37 of its 41 rows
+  stack.Vince.9, pot 69,812, tick 69,872:
+   384.15, 827.00, 67.57 | 384.16, 827.00, 67.57
+   0.01 mm apart; off on 9 of its 60 rows
+ Each has the path word rest, where "table", heldBy "-".
+ The first three are those of my B7640 paper: their rows
+ end before the pot's (the pots' rows run to 28,818 and
+ 57,788) with the drawn piece over 300 mm from the world's.
+ The fourth is 0.01 mm at the last tick, the print's own
+ rounding to 0.01; its 9 rows off: not printed which.
+ FOUND, NOT MENDED (the three: B7640's finding, named
+ again; nothing new but the distances).
+
+2. THE 2 PAIRS OF N: a piece first drawn at its end UNDER
+ one already at its end within 63 mm flat
+  a. pot 15,661 [alone]: stack.You.6, first at its end on
+     tick 15,711 at 773.00 mm (the tick before 773.07; its
+     last height 773.00), under stack.Vince.11, at its end
+     since 15,704 at 785.00 mm; middles 60.65 mm apart flat.
+     12 mm lower: its top at 779.00 is under the other's
+     underside at 785.00. It goes in under an edge that
+     stands 2.35 mm over it flat (63 less 60.65) and 6 mm
+     clear in height. By these numbers the two do not cross.
+  b. pot 48,545 [hand]: stack.Donnie.17, first at its end on
+     tick 48,579 at 815.00 mm (the tick before 814.67), under
+     stack.Vince.14, at its end since 48,575 at 821.00 mm;
+     middles 6.10 mm apart flat. THEIR LAST HEIGHTS ARE THE
+     OTHER WAY ROUND: Donnie.17 ends at 821.00, Vince.14 at
+     815.00. So the two change places in height after both
+     are at their end. It is the step down of stack.Vince.14
+     on tick 48,582 (821 to 815), one of the 9 steps of
+     -6.000 mm of my paper b66f7bfc, seen from the other
+     piece. By the sum of that paper rule R takes the 9 to
+     0; whether R takes this pair with them: not summed
+     here; UNKNOWN.
+ On OLD the 77 pairs by pot: 15,661: 3; 22,653: 1; 28,736:
+ 10; 39,446: 2; 43,848: 17; 48,545: 2; 57,687: 42.
+
+THE LEAST CHANGE, by sum: none new. For 2 b it is rule R's
+ matter (b66f7bfc); for 2 a none is needed by these numbers;
+ for 1 it is B7640's finding and not the draw's height.
+
+THE FORECAST, LINE BY LINE (c0f2a950)
+ m1 the same 4 on both, three of them B7640's: STOOD.
+ m2 each held at the last tick: FELL (none).
+ m3 each off on more than half of its rows: STOOD for three,
+    FELL for stack.Vince.9 (9 of 60).
+ m4 the 2 pairs on the pots at 52,447 or 62,095: FELL
+    (15,661 and 48,545).
+ m5 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:25:25 PM MT: available column 6663 MB; / 7642 MB
+ (the start of B7830 2 running: tests/men.headdrawn.test.ts
+ on 1679c4e3 since 12:23:26 PM MT; the tree detached there,
+ changes 0, zz 0).
