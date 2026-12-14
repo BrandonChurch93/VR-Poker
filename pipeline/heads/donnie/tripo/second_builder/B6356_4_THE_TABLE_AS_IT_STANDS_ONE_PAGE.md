@@ -11242,6 +11242,37 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Rough binds (one pair; film 5 to 28). NOT TYPED, NOT PAINTED.
   Nothing chosen. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+358. Added 10:52 AM MT Dec 14: B7803 5, next FOUND, NOT MENDED: the jaw's paint free beside
+  the cheek's, by sum; holds by darkening the jaw; nothing chosen.
+  Item 358 (B7803 5, the next FOUND, NOT MENDED): THE JAW'S
+  PAINT FREE BESIDE THE CHEEK'S: SETTINGS HOLD BOTH PARTS ON ALL
+  FOUR WITH THE LIGHT AS IT STANDS, BUT BY DARKENING THE CLEAN
+  BOX. By sum, no start, no test run, no line typed, no head
+  file made, no fetch, no copy opened, nothing painted. Reads,
+  rules, forecasts F124 to F128 and the tool b7803.jaw.py at
+  ca5400e0f (ran once, 12.9 s; output b7803_jaw.reads.json);
+  paper B7803_2_1_THE_JAWS_PAINT_FREE_BESIDE_THE_CHEEKS_SETTINGS
+  _HOLD_ALL_FOUR_WITH_THE_LIGHT_AS_IT_STANDS_BUT_BY_DARKENING_TH
+  E_CLEAN_BOX.md at 7a0513e5c.
+  MISSES, first: three searches of mine moved the cheek's paint
+  only, one side of a ratio; F125 FELL (the jaw alone holds at
+  no setting, nearest miss 0.0004), F126 in its middle and F127
+  FELL (34 settings have room 0.010 or more, the greatest
+  0.0148, on the grid's corner); a box's px scaled is not a
+  patch painted: no edge, no texel ceiling for green and blue,
+  the jaw's own look NOT JUDGED.
+  FOUND: of 134,640 settings 428 hold both parts on all four
+  with the light as it stands, one setting for both tiers; 171
+  with room 0.005 or more, 34 with 0.010, none with 0.020. Least
+  change: cheek red by 1.15, green-and-blue by 1.25, jaw red and
+  green-and-blue by 0.75 (room 0.0007); with room 0.006: cheek
+  1.20 and 1.35, jaw 0.75 and 0.80. With the jaw's factors at
+  0.9 or more nothing holds; at 0.8 or more room under 0.010.
+  211 keep the cheek's red at or under what it is. Rough binds
+  (432 against film's 785). The working measure, a ratio of two
+  boxes, can be held by making the clean box worse and does not
+  see it. NOT PROPOSED as a bar. Nothing chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
