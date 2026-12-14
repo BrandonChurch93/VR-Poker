@@ -10774,3 +10774,10 @@ FOUND: in my folder a man's fan is taken up in the WORLD with holdPoseOf at both
 FORECAST (45.524) beside it: "index.ts hands holdPoseOf on as a name": FELL (an import alone). "A hold from a man's hand's place where a hand holds the fan": FELL for a man (holdPoseOf at both calls); the player's is by his grip.
 B7873 4, in one place: 45.521 (the sums), 45.520 and this (the lines).
 No head's file and no file of the men's opened. No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.526 (2:13:16 PM MT, Dec 14) entry 25, on l.192's "the wall's thickness: NOT READ" (how far into the glass the whiskey's column stands); the roll-up's draft said; named and forecast; no start
+THE ROLL-UP's draft (mail.next.txt) now holds B7873 4 too; it goes at about 2:25 PM.
+SAID first what the list holds: l.192 alone (added 45.518): the column stands 0.60 mm inside the glass's OUTER wall and 1.20 mm inside the bottle's; how thick the wall is there: NOT READ.
+A SUM, named here: kit/notes/b7798/glb72.py on the copy /tmp/b7838/props.film.copy.glb (no new copy; writes nothing but its print): for table.thing.whiskey-glass and table.thing.whiskey-bottle: the rings of the shape: each separate (height over the foot, distance from the axis) of its points rounded to 0.1 mm, for the glass; for the bottle each separate (height, largest |x|) rounded to 0.1 mm; at most 40 lines each; and the materials' names of each.
+FORECAST: each vessel has an inner wall (a second run of rings inside the outer one); the glass's wall is 1.5 to 3 mm thick between 15 and 80 mm up, so the column overlaps the glass's wall by 0.9 to 2.4 mm; the bottle's wall 2 to 4 mm: overlap 0.8 to 2.8 mm. If a vessel has one skin alone, there is no inner wall to overlap and I say so. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
