@@ -1,0 +1,29 @@
+MY OWN DEFAULT, ENTRY 46 (set down here; B7905 1 b: a
+read by file, forecast first, said in my next mail):
+WHAT MY SCRATCH TREE N CHANGES AGAINST MY SCRATCH TREE
+OLD, so that the numbers where N's print leaves OLD's
+(a1c2a07c: 1,489 for 1,476 in the six pots) have their
+lines beside them. The table's second builder. Written
+3:27:20 PM MT, Monday December 14. No start; no removal;
+nothing typed in any file of record. Both trees are
+my own scratch; the files they change are the first
+table's builder's and I send him nothing.
+READS AND COUNTS, NAMED BEFORE THEY ARE MADE:
+ c1 git diff --name-only cea4e0a2 5a950737 -- .
+    ':!*KEY*' | wc -l, and the same through grep -v
+    '^src/scenes/table/' | wc -l : two counts alone.
+ c2 git diff --name-only 07307998 5a950737 -- .
+    ':!*KEY*' | wc -l, and the same through grep -v
+    '^src/scenes/table/' | wc -l : two counts alone.
+ r1 git diff --stat cea4e0a2 5a950737 -- src/scenes/
+    table/ : names and counts, at most 6 lines.
+ r2 git diff -U2 cea4e0a2 5a950737 -- src/scenes/
+    table/ : whole, at most 110 lines, each cut at
+    200.
+ FORECAST
+ u1 c1 gives 1 and 0: N differs from OLD in one file,
+    onmove.ts.
+ u2 c2 gives 3 and 0.
+ u3 r2 is under 110 lines and changes nothing in
+    aloneSteps: the cut by nth is the same on N and
+    OLD.
