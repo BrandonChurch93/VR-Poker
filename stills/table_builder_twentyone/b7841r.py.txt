@@ -1,0 +1,53 @@
+# B7841 5, entry 13: by sum on my three kept ticks prints (seed 2), no start. PILES by last rows: in each pot the
+# pieces that moved are put in piles by their last row's DRAWN flat place (a piece joins the first pile whose first
+# piece is under 25 mm from it flat, else opens one). In each pile, for every two pieces with the one LOWER by last
+# rows (6 mm less the rim 0.005 or more): is the lower at its end place flat AFTER the higher (E, the first tick
+# within 0.01 mm flat of the last row's flat place), by the drawn (column 5) and by the thing's place (column 4).
+# BESIDE EVERY NUMBER: my probe gives a piece no further row after 8 still counts.
+import math
+from collections import Counter
+FILES=(('TOP 07307998 (B7715)','/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2','/home/user/prints/b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737','/home/user/prints/b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+def flat(a,b): return math.hypot(a[0]-b[0],a[2]-b[2])
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            w=c[0].split(' pot at ')
+            pot=int(w[1].split()[0]) if len(w)>1 else None; continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        w=v3(c[3]); d=v3(c[4])
+        if w is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),w,d))
+    npile=0; sizes=Counter(); pairs=0; dinv=0; winv=0; both=0; dtie=0; wtie=0; bypot=Counter(); off=0
+    for pot in sorted(pots):
+        piles=[]
+        for pid,rows in sorted(pots[pot].items()):
+            w0=rows[0][1]; w1=rows[-1][1]; d1=rows[-1][2]
+            if math.dist(w0,w1)<=1: continue
+            if math.dist(w1,d1)>1: off+=1; continue
+            Ed=next(t for t,w,d in rows if flat(d,d1)<0.01); Ew=next(t for t,w,d in rows if flat(w,w1)<0.01)
+            for p in piles:
+                if flat(p[0][1],d1)<25: p.append((pid,d1,Ed,Ew)); break
+            else: piles.append([(pid,d1,Ed,Ew)])
+        npile+=len(piles)
+        for p in piles:
+            sizes[len(p)]+=1
+            for i in range(len(p)):
+                for j in range(len(p)):
+                    lo=p[i]; hi=p[j]
+                    if not hi[1][1]>=lo[1][1]+6-0.005: continue
+                    pairs+=1
+                    di=lo[2]>hi[2]; wi=lo[3]>hi[3]
+                    dinv+=di; winv+=wi; both+=(di and wi); dtie+=(lo[2]==hi[2]); wtie+=(lo[3]==hi[3])
+                    if di: bypot[pot]+=1
+    print('=== '+LABEL)
+    print('piles %d (pieces in a pile: %s); moved pieces left out for a last row with the drawn over 1 mm from the thing: %d'%(npile,' | '.join('%d: %d'%(k,sizes[k]) for k in sorted(sizes)),off))
+    print('pairs in one pile, one lower by last rows: %d'%pairs)
+    print('  the LOWER at its end flat AFTER the higher: by the drawn %d; by the thing\'s place %d; by both %d'%(dinv,winv,both))
+    print('  the two at their ends on one tick: by the drawn %d; by the thing\'s place %d'%(dtie,wtie))
+    print('  by the drawn, by pot: '+' | '.join('%d: %d'%(p,bypot[p]) for p in sorted(pots)))

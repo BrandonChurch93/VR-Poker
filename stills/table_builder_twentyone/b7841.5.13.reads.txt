@@ -1,0 +1,30 @@
+B7841 (5), MY OWN LIST, ENTRY 13, set wider than its
+line in aec1b0a8 (corrected in fade558b): IN ONE PILE,
+HOW OFTEN IS THE LOWER PIECE AT ITS END AFTER A HIGHER
+ONE, BY THE DRAWN AND BY THE THING'S PLACE, on my three
+kept prints, all 12 pots. The table's second builder.
+Written 2:13:41 PM MT, Monday December 14. By sum; no
+start.
+A TOOL, /tmp/b7841r.py (pushed beside this as
+b7841r.py.txt), parsed, not yet run. THE RULE: in each
+pot the moved pieces are put in piles by their last
+row's drawn flat place (a piece joins the first pile
+whose first piece is under 25 mm from it flat); a
+moved piece whose last row has the drawn over 1 mm from
+the thing is left out (fade558b: 3 on OLD and N). In a
+pile, for every two pieces with one LOWER by last rows
+(6 mm less the rim or more): is the lower at its end
+place flat AFTER the higher (E as in e665e0cf), by the
+drawn and by the thing's place. Run as: python3 /tmp/
+b7841r.py > /home/user/prints/b7841r.raw.txt; one run.
+ FORECAST
+ p1 on the top, by the drawn: at least 45 pairs with
+    the lower after the higher.
+ p2 on the top, by the thing's place: fewer than by the
+    drawn.
+ p3 on OLD by the drawn: at least 45; on N by the
+    drawn: under 10.
+ p4 the tool runs through the first time, exit 0.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's print by the later
+rule, OLD's and N's by the earlier).
