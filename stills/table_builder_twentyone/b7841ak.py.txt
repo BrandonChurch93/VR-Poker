@@ -1,0 +1,49 @@
+# My default, entry 34: by sum on three prints in hand (seed 2), no start. Tool aa's pair-ticks by the DRAWN place
+# and its letters (E: drawn within 1 mm flat of the drawn place of the piece's last row; else F: within 1 mm flat of
+# that of its first row; else W), and of them the pair-ticks in which one of the two is one of the three pieces my
+# prints of OLD and N stop early (e9c5898a), by the letter that piece has on the tick and by the pair's letters.
+import math, bisect
+from collections import Counter
+P='/home/user/prints/'
+FILES=(('TOP 07307998, the tenth (B7715)',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+THREE={(28736,'stack.Donnie.14'),(28736,'stack.Sal.4'),(57687,'stack.Donnie.8')}
+def v3(s):
+    try: d=tuple(float(v) for v in s.split(','))
+    except ValueError: return None
+    return d if len(d)==3 else None
+def st(p,first,last):
+    if math.hypot(p[0]-last[0],p[2]-last[2])<1: return 'E'
+    if math.hypot(p[0]-first[0],p[2]-first[2])<1: return 'F'
+    return 'W'
+for LABEL,F in FILES:
+    pots={}; pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=int(c[0].split(' pot at ')[1].split()[0]); continue
+        if pot is None or not c[0].isdigit() or len(c)<7: continue
+        d=v3(c[4])
+        if v3(c[3]) is None or d is None: continue
+        pots.setdefault(pot,{}).setdefault(c[1],[]).append((int(c[0]),d))
+    tot=0; mine=Counter(); kinds=Counter(); per=Counter()
+    for pot in sorted(pots):
+        ids=sorted(pots[pot]); ticks=[[r[0] for r in pots[pot][i]] for i in ids]
+        last=[pots[pot][i][-1][1] for i in ids]; first=[pots[pot][i][0][1] for i in ids]
+        a=min(t[0] for t in ticks); b=max(t[-1] for t in ticks)
+        for t in range(a,b+1):
+            pl=[]
+            for k,i in enumerate(ids):
+                j=bisect.bisect_right(ticks[k],t)-1
+                pl.append(pots[pot][i][j][1] if j>=0 else None)
+            for x in range(len(ids)):
+                if pl[x] is None: continue
+                for y in range(x+1,len(ids)):
+                    if pl[y] is None: continue
+                    p,q=pl[x],pl[y]
+                    if not (math.hypot(p[0]-q[0],p[2]-q[2])<63 and abs(p[1]-q[1])<6-0.005): continue
+                    tot+=1; sx=st(p,first[x],last[x]); sy=st(q,first[y],last[y])
+                    for z,s in ((x,sx),(y,sy)):
+                        if (pot,ids[z]) in THREE: mine[s]+=1; per[ids[z]]+=1
+                    if (pot,ids[x]) in THREE or (pot,ids[y]) in THREE: kinds[''.join(sorted(sx+sy))]+=1
+    print('=== '+LABEL+': pair-ticks in one another BY THE DRAWN PLACE: %d'%tot)
+    print('  of them with one of the three in the pair: %d; by the pair\'s letters: %s'%(sum(kinds.values()),' | '.join('%s: %d'%(k,kinds[k]) for k in ('EE','EF','EW','FF','FW','WW'))))
+    print('  by the letter the piece of the three has on the tick: '+' | '.join('%s: %d'%(k,mine[k]) for k in 'EFW')+'; by piece: '+' | '.join('%s: %d'%kv for kv in sorted(per.items())))

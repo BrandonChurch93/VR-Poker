@@ -1,0 +1,35 @@
+MY OWN DEFAULT, ENTRY 34 (set down here; B7901 4 c):
+WHETHER ANY OTHER NUMBER OF MINE FOR OLD OR N TAKES A
+LAST ROW FOR AN END (the limit of e9c5898a). The
+table's second builder. Written 3:07:11 PM MT, Monday
+December 14. By search of my own tools and by sum on
+prints in hand; no start; no removal; nothing typed in
+any file of record.
+A SEARCH OF MY OWN TOOLS, NAMED BEFORE IT IS MADE:
+ s1 for f in /tmp/b7841*.py /tmp/*18.py /tmp/b7883a.py:
+    the name, whether it opens OLD's or N's print
+    (grep -c 'b7640\|b7599'), and how many lines of it
+    take a last row (grep -c '\[-1\]'); names with KEY
+    left out; counts alone, no line printed; at most
+    60 lines.
+A TOOL, /tmp/b7841ak.py (pushed beside this as b7841ak.
+ py.txt), parsed, not yet run. THE RULE: tool aa's
+ pair-ticks by the drawn place and its letters (E, F,
+ W: 6d782669); of them the pair-ticks in which one of
+ the two is one of the three pieces, by the pair's
+ letters and by the letter that piece has on the tick
+ (its E is a place on its way on OLD and N, not its
+ end). Run as: python3 /tmp/b7841ak.py > /home/user/
+ prints/b7841ak.raw.txt; one run; at most 12 lines.
+ FORECAST
+ Q1 the totals are 25,832 | 3,850 | 4,239.
+ Q2 on OLD and on N fewer than 100 pair-ticks have
+    one of the three in the pair, and in fewer than
+    20 of them that piece has the letter E.
+ Q3 on OLD and on N none of them is of the letters
+    EE.
+ Q4 exit 0 the first time.
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's by its later
+rule, OLD's and N's by its earlier); NOT CAST by the
+first table. Headset: UNKNOWN.
