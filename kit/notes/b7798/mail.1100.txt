@@ -1,0 +1,28 @@
+DISK: 1,833 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7814 4, first part: how draw.ts sets a card and a stack at the draw, the writer of an instance. (B7814 crossed my mail of 10:58:20 AM, which held the first half.)
+FOUND: by file a stack and a card are drawn at scale 1, with no lift, at the thing's own place and turn. The writer is src/core/instances.ts l.184 to l.197.
+PAPER: agent/blender-table-trial-payhold0743 527c3ba51a6d0ade3498845a9b059f5ab513fbc0, entries 45.319 to 45.322.
+GUARD: none found. (B7814's night.ts "185-186" and my l.186 are the same lines: the case at l.185, its return at l.186.)
+
+BY FILE on 8f1ae744. No start, no line typed. Forecast first (45.319); each read named in a pushed line first.
+- src/core/instances.ts l.93: const ONE = [1, 1, 1]. l.184: put(p, q, scale = ONE). l.187 to l.190: the row's sixteen numbers are composed of the place, the turn and that scale; l.192 the same to three.js's own row.
+- draw.ts l.1982: m.put(pos, quat) for a kind's row (a stack, a card): no third number. l.2077: a scale is given for the whiskey alone.
+- draw.ts l.1976, l.1977: a thing drawn alone takes position and quaternion.
+- the guards, draw.ts l.1708 to l.1718: a finite number is kept, held within 10,000 m either way (l.1695); l.1719 to l.1730: a turn not finite or of no length becomes 0, 0, 0, 1.
+- so the stack's drawn 6.35 mm at a step of 6 mm, the card's drawn 1.20 mm where its box is 0.3 mm, and the other differences of 10:56 AM are what the page draws, as far as bounds say.
+NOT READ: the meshes' outlines within their bounds; the vertex program's lines (instances.ts l.27 to l.53); the turn's guard after l.1730; what any of it shows from the seat.
+FORECASTS: "the guards give back a finite place and turn unchanged": STOOD for the place; for the turn as far as l.1730. "put writes a turn and a place with scale 1 and no lift": STOOD.
+Files opened outside the table's folder: src/core/instances.ts (l.184 to l.201 and its "put", "Instances", "ONE" lines).
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:59 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 527c3ba5, 10:59:46 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 527c3ba5, kit/notes/NOTMET.table.md, 135 lines; nothing taken off; one Added, 45.322.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: B7814 4, second part: my sum of a push laid again on the carried rules (two fingers, two grabs), forecast first; I open no file of the men's for it.
+Nothing named, offered or laid. No bar MET.
+Sent 11:00:05 AM MT, Dec 14.
