@@ -1,0 +1,87 @@
+B7963 3: WHETHER THE 4 POTS ARE AMONG THE POTS
+COUNTED IN MY ENTRIES 44 TO 69, AND THE MOST
+PAIR-TICKS THE 5 PIECES COULD ADD. The table's
+second builder. Written 4:42:06 PM MT, Monday December
+14. A sum on prints in hand; no start; no removal;
+nothing typed in any file of record. The looks,
+the tool and the forecasts were pushed first
+(b7963.3.reads.txt, 107 lines; b7963a.py.txt;
+commits b943341d to this one's parent).
+Every number here is cast by my probes' prints and
+NOT CAST by the first table. Headset: UNKNOWN.
+OLD, N, C and A are my scratch trees; nothing is
+offered. Each probe gives a piece no further row
+after 8 still counts, the scratch prints by the
+earlier count (b7944.d3c.paper.txt, a).
+
+MEASURED: python3 /tmp/b7963a.py > /home/user/
+ prints/b7963a.raw.txt, run once 4:41:27 PM MT,
+ exit 0, 48 lines, sha256 9a2cdc1d1fb3... (whole in
+ the reads file). The pair rule is b7841ax.py's,
+ unchanged; the run gives entry 55's sums again
+ (ALL 65,038 | 7,458 | 7,792).
+ ONE (the top's drawn leaves on one tick, OLD's on
+ more): 16 of 23 pots on seed 1987; 6 of 12 on seed
+ 2 (15,661; 22,653; 39,446; 48,545; 52,447;
+ 62,095).
+ THE 4 POTS: seed 1987 at 25,057 and 104,125; seed
+ 2 at 28,736 and 57,687. NONE is of ONE.
+ PAIR-TICKS OF THE POTS NOT OF ONE
+  seed 1987 (7)  TOP 3,312 | OLD 3,170 | N 3,429 |
+                 C 3,429
+  seed 2 (6)     TOP 2,636 | OLD 2,374 | N 2,750 |
+                 A 2,545
+ THE 5 PIECES, on each scratch print of the seed
+ (the same on each); L its last row, b the pot's
+ last row on that print, the same tick as the
+ top's:
+  PIECE (pot)            L      b    PAIRS  HELD  MOST
+  Sal.10 (25,057)     25,098 25,138    41     2    480
+  Sal.47 (104,125)   104,169 104,217   61    11    864
+  Sal.4 (28,736)      28,774 28,818     0     0    440
+  Donnie.14 (28,736)  28,780 28,818     0     0    380
+  Donnie.8 (57,687)   57,728 57,788     0     0  1,260
+  PAIRS: pair-ticks with the piece up to L. HELD:
+  pair-ticks counted with it after L, where my tool
+  holds it at its last row's drawn place. MOST: (b
+  - L) x (the pot's pieces - 1), every tick after L
+  with every other piece: 13, 19, 11, 11 and 22
+  pieces.
+ ON THE TOP the same pieces have 95, 115, 24, 47
+ and 27 pair-ticks in all (a pair of two of them
+ would be in both counts).
+
+WHAT IS FOUND
+ a. The 4 pots are counted in no number of mine
+    that is of ONE's pots alone: the splits of
+    entries 57 to 69 and of B7944 3 are of ONE (the
+    six pots of seed 2, the sixteen of seed 1987).
+ b. They ARE counted in the rows over the other
+    pots and over all: entry 55's and entry 57's
+    "OTHER (7)" and "ALL (23)", and any such row on
+    seed 2.
+ c. The most the 5 pieces could add there, by MOST:
+    1,344 on a scratch print of seed 1987 (to 3,170
+    or 3,429) and 2,080 on one of seed 2 (to 2,374,
+    2,750 or 2,545). MOST is a ceiling by count of
+    ticks and pieces; it is not a forecast.
+ d. The most they could take out, by HELD: 13 on
+    seed 1987, 0 on seed 2.
+ e. Beside it, the top's own count with the same
+    pieces: 210 on seed 1987 for the scratch
+    prints' 115; 98 on seed 2 for 0.
+
+FORECASTS
+ FELL: g4 for seed 2. STOOD: f1, f2, f4, g1, g2,
+ g3, g5; f5 as far as told, then by g2.
+
+WHAT THIS PAPER DOES NOT TELL
+ - What a scratch tree draws after L: a matter of
+   a run; B7963 4's paper forecasts it; the run is
+   NOT GRANTED.
+ - Which of my mails carried a row over the other
+   pots of seed 2.
+ - Why N and C are level in every sum of seed 1987.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.

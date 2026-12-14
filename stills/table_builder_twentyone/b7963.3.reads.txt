@@ -91,3 +91,17 @@ ONE RUN OF IT, NAMED BEFORE IT IS MADE
     pieces, is under 2,000 on each scratch print.
  g5 on the top each of the 5 pieces has more
     pair-ticks in all than on any scratch print.
+
+THE RUN MADE 4:41:27 PM MT, exit 0, 48 lines, sha256
+9a2cdc1d1fb3202286361321d13fdd037e5a30e4e33eb41a817c
+2a7571c075eb (the raw is not pushed); written
+4:42:06 PM MT.
+ FELL, written before anything further: g4 for seed
+ 2 (440 + 380 + 1,260 = 2,080 on each scratch
+ print; seed 1987's 480 + 864 = 1,344 is under).
+ STOOD: g1 (ALL 65,038 | 7,458 | 7,792; OTHER 3,312
+ | 3,170 | 3,429), g2 (15,661; 22,653; 39,446;
+ 48,545; 52,447; 62,095), g3 (2, 11, 0, 0, 0), g5
+ (95, 115, 24, 47, 27 on the top for 43, 72, 0, 0,
+ 0).
+NO LOOK MORE IS NAMED. The paper follows.
