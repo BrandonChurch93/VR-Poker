@@ -886,3 +886,39 @@ reads: one git grep over the whole tree at 07307998 took about a minute where I 
 Ways on the page: four, each as a ruling or the test's head names it; I chose none and added none. Ways
 M2 to M4 are from my own paper for B6252 (5) and no ruling I hold took them up: said so on the page.
 B6322's words: as I hold them (my paper l.98, notes Dec 13 l.54); the lead's own mail is no file of the repo.
+
+## Clock read 4:41:02 PM MT, Dec 14 — (1947) sent; the reader's correction; B7966 taken; reads named before they are made
+
+/ free 1,691 MB. (1947) went to the lead after my clock read of 4:37:11 PM (page at
+ba4c740ee39ca05d0940663bce56ba3b3e0318d0). Watch read 4:40:48 PM: all six refs unmoved; chain alive; 0 test runs.
+
+Third reader, HIGH, his clock 4:38:51 PM (STATED by him, none of it read by me): a miss of his in his line
+of 4:23:54 PM: turn 193's reload file (486 s) is the first at the night's length since turn 149, not 148
+(turn 148 481 s, 149 488 s, 150 500 s). Turn 194: headset 8 of 8, reload 4 of 5, rough green 4.72, film red
+64.07, reload file 493 s; no new fall. Turn 195 began 4:38:51 PM. No new red: notes only, no answer owed.
+Counts as he states them now: 194 turns ended; film red 194 of 194; rough red 11 of 194; each headset
+matter FELL ONCE (turns 107 and 122), no second fall.
+
+B7966 (lead, sent after his 4:39 PM): (1947) TAKEN; my two misses taken as stated; the page at ba4c740e not
+yet read by him; the four ways go to Brandon as labelled, none chosen. NOT RULED: any way; my papers.
+One name differs: B7966 says fewer samples for film under software is "Brandon's alone"; my paper of Dec 11
+(film_reload_b6252.0743e0b4.print.txt l.46) and my (1947) say the lead's alone. I say which in my next mail.
+NEXT (3): ONE page of at most 40 lines on what stands between 07307998 and a next lay: (a) every branch a
+builder has named to me as a candidate since the last lay, its tip, files, whose, offered or not; (b) for
+each, which other candidate touches the same files; (c) what a lay of each would need of me by my tools'
+rules: reads, and starts with seconds and MB by forecast. By file, my notes and git ls-remote alone; parts
+a paper of mine holds are named by line. ONE mail of at most 20 lines, misses first, by about 5:40 PM.
+
+Reads I will make, forecast first (no start, no fetch, no checkout, no object written; each bounded):
+1. `rg -n` and `ls` in this notes tree for the lay of 07307998 (B7258) and every hash named to me since
+   (72216020, de06a74e, ff16c96a, 476df052, e705dfa1, c999a1d6, 34accaf9, and any other my notes hold),
+   and for my papers on them (b7221 and after). Under 5 s each.
+2. `git ls-remote origin <the named branches>`: one call, the refs of the candidates. Under 5 s, 0 MB.
+3. `git cat-file -t <sha>` for each candidate in the standing tree: says whether my machine holds the
+   commit; writes nothing. Under 1 s each.
+4. For each commit my machine holds: `git diff --stat` / `--name-only 07307998...<sha>` and
+   `git merge-base`, on a pipe, bounded; writes nothing. Forecast under 5 s each; if one runs over 20 s
+   I say so as a miss. No whole-tree grep.
+5. My tools' rules by file: `git show 07307998:<tool> | sed -n` only for lines my papers do not already name.
+Forecast of what I will find: three candidates of the plan of record (B7221) with papers of mine already
+holding files and overlaps; the others held or not laid by ruling; whether my machine holds each: UNKNOWN.
