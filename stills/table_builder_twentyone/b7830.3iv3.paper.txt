@@ -1,0 +1,109 @@
+B7824 (3)(iv) / B7830 (4), THE THIRD OF MY ORDER: RULE R AND
+RULE M BY NAME ON THE NEWEST SCRATCH PRINT
+On paper, by sum on my own kept prints, seed 2 alone. No
+start for it; nothing typed in the game's files. The
+table's second builder, written 12:27:25 PM MT, Monday
+December 14. Every number NOT CAST by the first table.
+Headset: UNKNOWN. Nothing called MET or NOT MET. The one
+start of B7830 2 ran beside this sum (0 s by python3).
+
+MY MISSES (1)
+ 1. Forecast n5 FELL in part (below); written and pushed
+    before this paper.
+
+GUARD: nothing in B7830 differs from my papers.
+
+MEASURED: in /home/user/prints, timeout 600 python3
+ /tmp/b7824n.py > b7824n.raw.txt, EXIT 0, 0 s, 27 lines;
+ rule and forecast pushed first (4c420644). N = 5a950737
+ (B7599's print); S_N = N with rule R of B7810 6 laid in
+ memory (79 rows changed, as that paper had it); rule M as
+ in 9f5d3b95. Neither rule is typed anywhere.
+
+1. WHAT RULE R DOES TO THE NAMED PAIRS (N | S_N)
+ Pairs of one pile both at their end under 6 mm apart in
+ height: 7 | 1. The 7 of N:
+  48,545  Donnie.17 and Donnie.8    3 ticks, 48,579 to 581
+  48,545  Donnie.17 and Vince.14    3 ticks, 48,582 to 584
+  52,447  Donnie.0 and Donnie.18    3 ticks, 52,478 to 480
+  52,447  Donnie.0 and Sal.9       13 ticks, 52,503 to 515,
+                                    still so at the last tick
+  52,447  Donnie.18 and You.13      3 ticks, 52,475 to 477
+  52,447  Vince.5 and You.13        3 ticks, 52,478 to 480
+  62,095  You.2 and You.5          11 ticks, 62,115 to 125
+ The 1 left under R: stack.Donnie.0 and stack.Sal.9 of the
+ pot at 52,447, the pair the WORLD lays into one another
+ (18393b95). R does not touch it; six of seven go.
+ Pairs of one pile that stand the other way round in
+ height, both at their end, before the last tick: 2 | 0.
+ The 2 of N: Donnie.17 and Vince.14 of 48,545 (3 ticks,
+ 48,579 to 581; last heights 821.00 and 815.00); Donnie.18
+ and You.13 of 52,447 (3 ticks, 52,478 to 480; last heights
+ 827.00 and 833.00). Under R neither.
+ First drawn at its end under one already at its end: 2 |
+ 1. Under R the pair of 48,545 goes; stack.You.6 of 15,661
+ stays, 12 mm lower than the piece over it (no crossing by
+ its numbers, d446c761).
+ The pair of 48,545 under R, heights by tick 48,574 to 584:
+  Donnie.17  806.67 809.67 812.00 813.67 814.67 821.00 ...
+             821.00 to the end
+  Vince.14   820.83 815.00 815.00 ... 815.00 to the end
+ So under R Vince.14 stands at its last height from its
+ end tick, and Donnie.17 comes to rest on it at 821.00. Its
+ last step is then 6.33 mm in a tick (814.67 to 821.00);
+ as printed it is 0.33 mm and a step of 6 later.
+ THE ANSWER TO d446c761's UNKNOWN: rule R takes the pair of
+ the pot at 48,545 with the 9 steps down.
+
+2. THE 2 PIECES OF N THAT DROP OVER 6 mm ON THE END TICK
+ UNDER RULE M
+  a. pot 15,661: stack.Sal.10. On tick 15,716 as printed at
+     779.03 mm, lifted to 791.00 over stack.Vince.11 (at
+     785.00, 62.67 mm apart flat); on its end tick 15,717
+     at 779.00: a drop of 12.00 mm. As printed its top is
+     0.03 mm above the other's underside on that one tick,
+     at the rim of the 63 mm. Rule M makes 12 mm of 0.03.
+  b. pot 48,545: stack.Donnie.17. On tick 48,578 as printed
+     at 814.67 mm, lifted to 827.00 over stack.Donnie.8 (at
+     815.00, 7.10 mm apart flat) and stack.Vince.14 (at
+     821.00, 7.37 mm apart flat), both of its own pile; on
+     its end tick 48,579 at 815.00: a drop of 12.00 mm. It
+     is the pair of part 1 again: Vince.14 is drawn 6 mm too
+     high on those ticks. With R laid first Vince.14 stands
+     at 815.00 and Donnie.17 ends at 821.00; M on S_N: not
+     summed; UNKNOWN.
+ So neither drop is a piece going in under another that was
+ there first; the correction of d446c761 stands, and the
+ line of 9f5d3b95 it corrects was wrong for both pieces.
+
+3. WHAT STAYS, by name, with R laid on N in the sum
+ the world's pair at rest: Donnie.0 and Sal.9 of 52,447;
+ the 8 steps on 4 pieces of b66f7bfc (Sal.13, Sal.9 of
+ 52,447; Donnie.18, Vince.4 of 62,095);
+ the pairs from under and from over (57 and 190 on S_N) and
+ the pairs both on their way: not summed again here.
+
+THE LEAST CHANGE, by sum: none new; this paper names what
+ rule R of b66f7bfc takes with it and what it leaves.
+
+THE FORECAST, LINE BY LINE (4c420644)
+ n1 R changes 79 rows of N: STOOD.
+ n2 at one height N 7, S_N 1, the one left Donnie.0 and
+    Sal.9 of 52,447: STOOD.
+ n3 the other way round: N 2 to 9 with the pair of 48,545,
+    S_N 0 to 2 without it: STOOD (2; 0).
+ n4 under one at its end: N 2, S_N 1 or 2 with You.6: STOOD
+    (1).
+ n5 2 pieces drop under M, You.6 not one: STOOD; each lifted
+    over a piece of another pile: FELL for Donnie.17 (its
+    own pile).
+ n6 EXIT 0 inside 60 s: STOOD.
+
+STANDING: a sum on prints of MY SCRATCH TREES, one seed;
+ FOUND, NOT MENDED; the game as joined UNKNOWN. Nothing
+ typed, chosen, named, offered or laid. N, C and OLD stay
+ scratch. No file of record changed.
+
+STATE at 12:27:25 PM MT: available column 6643 MB; / 7642 MB
+ (the start of B7830 2 running since 12:23:26 PM MT; the
+ tree detached on 1679c4e3, changes 0, zz 0).

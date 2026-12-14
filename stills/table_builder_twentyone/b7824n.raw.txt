@@ -1,0 +1,27 @@
+N 5a950737 as printed
+   PAIRS OF ONE PILE BOTH AT THEIR END UNDER 6 mm APART IN HEIGHT: 7
+      48545 [hand] | stack.Donnie.17 and stack.Donnie.8 | on 3 ticks (48579 to 48581)
+      48545 [hand] | stack.Donnie.17 and stack.Vince.14 | on 3 ticks (48582 to 48584)
+      52447 [hand] | stack.Donnie.0 and stack.Donnie.18 | on 3 ticks (52478 to 52480)
+      52447 [hand] | stack.Donnie.0 and stack.Sal.9 | on 13 ticks (52503 to 52515) | still so at the last tick
+      52447 [hand] | stack.Donnie.18 and stack.You.13 | on 3 ticks (52475 to 52477)
+      52447 [hand] | stack.Vince.5 and stack.You.13 | on 3 ticks (52478 to 52480)
+      62095 [hand] | stack.You.2 and stack.You.5 | on 11 ticks (62115 to 62125)
+   PAIRS OF ONE PILE THAT STAND THE OTHER WAY ROUND IN HEIGHT, both at their end, before the last tick: 2
+      48545 [hand] | stack.Donnie.17 and stack.Vince.14 | the other way round in height on 3 ticks (48579 to 48581); last heights 821.00 and 815.00
+      52447 [hand] | stack.Donnie.18 and stack.You.13 | the other way round in height on 3 ticks (52478 to 52480); last heights 827.00 and 833.00
+   FIRST DRAWN AT ITS END UNDER ONE ALREADY AT ITS END: 2 pairs
+      15661 [alone] | stack.You.6 on tick 15711 at 773.00 under stack.Vince.11 at 785.00; middles 60.65 mm apart flat
+      48545 [hand] | stack.Donnie.17 on tick 48579 at 815.00 under stack.Vince.14 at 821.00; middles 6.10 mm apart flat
+   UNDER RULE M, A DROP OVER 6 mm ON THE END TICK: 2 pieces
+      15661 [alone] | stack.Sal.10 | tick 15716: as printed 779.03, lifted to 791.00; on its end tick 15717 at 779.00: a drop of 12.00 mm | lifted over stack.Vince.11 (at 785.00, 62.67 mm apart flat)
+      48545 [hand] | stack.Donnie.17 | tick 48578: as printed 814.67, lifted to 827.00; on its end tick 48579 at 815.00: a drop of 12.00 mm | lifted over stack.Donnie.8 (at 815.00, 7.10 mm apart flat); stack.Vince.14 (at 821.00, 7.37 mm apart flat)
+rule R laid on N: rows changed 79
+S_N (N with rule R)
+   PAIRS OF ONE PILE BOTH AT THEIR END UNDER 6 mm APART IN HEIGHT: 1
+      52447 [hand] | stack.Donnie.0 and stack.Sal.9 | on 13 ticks (52503 to 52515) | still so at the last tick
+   PAIRS OF ONE PILE THAT STAND THE OTHER WAY ROUND IN HEIGHT, both at their end, before the last tick: 0
+   FIRST DRAWN AT ITS END UNDER ONE ALREADY AT ITS END: 1 pairs
+      15661 [alone] | stack.You.6 on tick 15711 at 773.00 under stack.Vince.11 at 785.00; middles 60.65 mm apart flat
+   S_N, pot 48,545, stack.Donnie.17, heights on ticks 48574 to 48584: 806.67 809.67 812.00 813.67 814.67 821.00 821.00 821.00 821.00 821.00 821.00
+   S_N, pot 48,545, stack.Vince.14, heights on ticks 48574 to 48584: 820.83 815.00 815.00 815.00 815.00 815.00 815.00 815.00 815.00 815.00 815.00

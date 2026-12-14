@@ -74,3 +74,12 @@ THIRD OF MY ORDER, named 12:26:40 PM MT: RULE R AND RULE M BY NAME
     stack.You.6 is not one; each was lifted over a piece of
     ANOTHER pile (middles 25 mm or more apart flat).
  n6 EXIT 0 inside 60 s.
+
+THE RUN, made 12:26:46 PM MT: EXIT 0 in 0 s (b7824n.raw.txt,
+ 27 lines by wc -l).
+FALLEN, written before any further read or run:
+ n5 FELL in part: of the 2 pieces that drop under M,
+    stack.Donnie.17 of the pot at 48,545 was lifted over
+    two pieces of its OWN pile (7.10 and 7.37 mm apart
+    flat), not over one of another pile.
+ n1, n2, n3, n4, n6 STOOD.
