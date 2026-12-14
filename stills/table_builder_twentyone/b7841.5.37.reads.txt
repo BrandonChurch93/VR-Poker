@@ -1,0 +1,15 @@
+MY OWN DEFAULT, ENTRY 37 (set down here; B7901 4 c):
+WHETHER MY PRINTS OF OLD AND N HOLD THE SAME MARK IN
+COLUMN 10 ON THE SAME ROWS AS THE TOP'S (a5e607b0).
+The table's second builder. Written 3:11:18 PM MT,
+Monday December 14. By sum on three prints in hand;
+no start; no removal; nothing typed in any file of
+record.
+A CHECK OF MY OWN PRINTS, NAMED BEFORE IT IS MADE:
+ c1 on OLD's and N's print: the count of fields of
+    line 2 (awk -F'\t' 'NR==2{print NF}') and line 2
+    itself, cut at 330, tabs shown as " | ", to see
+    that the columns are the top's before a tool is
+    run on them.
+ FORECAST: c1 gives 17 fields on each, column 10
+ "null" or "undefined".
