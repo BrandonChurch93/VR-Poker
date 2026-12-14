@@ -39,3 +39,35 @@ ROUND 2, named before it is made:
  e3 a remark within lines 376 to 408 says why it is
     expected to fail and names a ruling of the lead's.
  e4 b gives 1 or 2 commits, none of them mine.
+
+ROUND 2 MADE 12:52:11 PM MT, as named: 61 lines of the
+ file; 3 lines of git log. Written 12:52:41 PM MT.
+FALLEN, written before any further read:
+ e3 FELL in part: within lines 376 to 408 no remark speaks
+    of the row at 386; the remark at 395 to 408 is of the
+    row at 409 (Donnie's line F1.33). The row at 386 says
+    it in its own name (NOT MET, with three rulings of the
+    lead's and the two numbers of its seed): so far STOOD.
+ e4 FELL in its count: 3 commits (I wrote 1 or 2). None has
+    a table's subject: STOOD so far as subjects tell.
+ e2 STOOD: line 386 stands in a loop over the seeds 2,
+    1987, 3 (line 374).
+
+ROUND 3, named before it is made:
+ a. git show 07307998:tests/men.headdrawn.test.ts, lines
+    386 and 390 whole (no cut), and lines 372 to 373 again.
+ b. a search of that file printing LINE NUMBERS ALONE for
+    lines holding B3413, B3435, moveSlice or MOVE_OVER.
+ c. grep -c '\.fails' of the file at ec777dc5, fab04de4,
+    8ff99f92 and at the first parent of each (6 counts).
+ d. git log --format='%h %ad %an %s' --date=short
+    -S'B3413, B3435' 07307998 -- the file, cut at 110
+    columns, 5 lines at most.
+ FORECAST
+ e5 line 390 asks that the slice's largest move in a tick
+    be no more than the drawn head's own, or its own and a
+    small allowance in mm.
+ e6 the count of .fails is 1 at 07307998's file; the row at
+    386 came in marked so with 8ff99f92 or with a later
+    commit named by d.
+ e7 b gives 4 to 14 line numbers, some under line 300.
