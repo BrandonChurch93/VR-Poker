@@ -1,0 +1,51 @@
+{
+ "tree": "e3f7bc7db04bd1808a0e0e6bbe49c10c56fca263",
+ "base": "07307998cb2eca1b0b812caa47e09c7a6c1c002a",
+ "tops": [
+  "72216020e0bc411bb94adf5055831f0e3708d7e1",
+  "de06a74eb0de3a74bcb5018bb782707dc51cdf6b",
+  "ff16c96a485b0334fda4c5d30cebbd7f64983f07"
+ ],
+ "bound": 30.0,
+ "begun": "10:36:35 AM MT, Dec 14",
+ "root_before": 1699,
+ "shm_before": 3558,
+ "mem_before": 6263,
+ "trees": [
+  [
+   "092159c00962e1dfe83bc45bdf6d7cf8bd993766",
+   0
+  ],
+  [
+   "5e53729b3540dad92dcbb40aa268e75be822a0a8",
+   0
+  ],
+  [
+   "e3f7bc7db04bd1808a0e0e6bbe49c10c56fca263",
+   0
+  ]
+ ],
+ "files_written": 7210,
+ "files_of_the_first_list": 1747,
+ "mb_written": 81.3,
+ "symlinks_skipped": 0,
+ "git_secs": 2.32,
+ "mem_before_tsc": 6142,
+ "tsc_exit": 0,
+ "tsc_secs": 24.58,
+ "all_secs": 26.9,
+ "timed_out": false,
+ "mem_low_while": 4718,
+ "rss_high_mb": 1549,
+ "mem_reads": 96,
+ "error_lines": 0,
+ "errors_by_file": {},
+ "out_lines": 0,
+ "out": "/dev/shm/b7795/b7801_tsc.out.txt",
+ "stopped": null,
+ "ended": "10:37:02 AM MT, Dec 14",
+ "folder_removed": true,
+ "root_after": 1699,
+ "shm_after": 3558,
+ "mem_after": 6266
+}
