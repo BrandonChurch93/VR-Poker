@@ -81,3 +81,23 @@ A TOOL, /tmp/b7841i.py (pushed beside this as
 BESIDE EVERY NUMBER: my probe's tenth print gives a
 piece no further row after 8 still counts (the top's
 by the later rule, OLD's and N's by the earlier).
+
+THE TOOL RUN 2:32:16 PM MT, exit 0, 24 lines; its
+ print not yet set on paper. Written 2:32:47 PM MT.
+A MISS OF MINE, said before anything further: the
+ heights (809.00, 827.00, 833.00, 839.00) in part 3 of
+ f9d5dee0 and the ticks (52,481, 52,484, 52,485,
+ 52,490) in my correction above were written with NO
+ COMMAND beside them in this turn. They stand as
+ UNKNOWN until the check below.
+NAMED BEFORE IT IS MADE: one read of my own print, the
+ top's tenth (b7715.potcast.07307998.s2.ticks.txt):
+ the rows of stack.Donnie.0 and stack.Sal.9 with tick
+ 52,460 to 52,495, columns 1, 2, 4 and 5 (tick, id,
+ the thing's place, the drawn place), by awk; at most
+ 80 rows on screen, to a file b7841i.pair.txt.
+ FORECAST
+ c1 at least one of those eight numbers is NOT as I
+    wrote it.
+ c2 the two are drawn at one height on 27 ticks,
+    52,466 to 52,492 (5f4c66e3).
