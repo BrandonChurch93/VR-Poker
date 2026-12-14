@@ -1,0 +1,10 @@
+FORECAST.B7826.31 (men_builder, 12:26 PM MT, Dec 14): after my list (decided and said in my 12:26 PM mail, no order names it): the names today's papers left NOT READ that a file can say. FIRST: how the engine rounds an action's ticks; and WHERE the keys of Donnie's top-up clip and Vince's raise clips are written (file names only, for a forecast of their own). Pushed before the reads. No start. NOT TYPED. Files of others read, not touched.
+READS, at most 110 lines, cut at 240 letters:
+- rg -n "ticksOf" src/scenes/sal/puppet; 15 lines at most; and the line of its definition with the 7 after it, in the file the rg names (8 lines).
+- src/scenes/sal/puppet/system.ts 526-560 (where an action's length is made for a built man; 548-551 read before); 35 lines.
+- rg -l "pocket_reach|top_up_pocket" in src/scenes/donnie, src/scenes/vince, tools, pipeline (file NAMES only; json and all); 20 names at most. And the same two words by rg -n --max-depth 1 in my own papers out/work/men/b6036, 12 lines at most, cut at 300.
+FORECAST
+- T1. ticksOf(seconds, ctx) = a whole number of ticks made from seconds x tickHz (60) by Math.round or Math.max(1, round): NOT floored to a step. So 27 ticks stay 27 for the ENGINE's end (orderedUntil), and my "6 whole steps = 24 ticks" is where the DRAWN steps fall (a step every 4 ticks from the action's first), not the engine's length. If so the payment begins 27 ticks (call) or 28 (27.7 rounded, raise) after the top up, and my row's MEASURED 68,312 to 68,335 (24 ticks) does NOT fit: then one of T1 or my reading of the run FALLS and I say which number stands (the MEASURED one).
+- T2. Or ticksOf floors to whole steps (k = 4): 27 -> 24, 27.7 -> 24, 29.3 -> 28. Then "24 or 28" of READ.B6742 is 24 for the top up before either, and 28 is something else. 5 in 10 each; I do not know.
+- T3. 526-560: with the key false the built man's action length is the engine's ticks; clipSteps (548-551) only says how long the DRAWING goes on.
+- T4. The two key names are in a python file under pipeline or tools (the builder's keys), 1 to 4 files; my own paper of Dec 13 names it.
