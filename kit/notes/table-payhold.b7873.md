@@ -701,3 +701,11 @@ K4. Today's at 125: 16: 5 to 7 levels, 10 to 16 pairs; 28: 9 to 11, 22 to 28; 40
 K5. With the ends turned round (B), the lowest free shows a pair in at least one row of 16, 28, 34, 40 at some bound, each such pair by a fall-back.
 K6. At the keys' 45 no rule at any bound gives 0 pairs under 85 mm (14 levels); the lowest free of 400 at 145: 18 to 24 levels; at 165: 14 to 20.
 K7. The second count differs in 0 rows. The run ends inside 600 s.
+
+## 45.619 (3:25:49 PM MT, Dec 14) sum80's first try ENDED AT ITS OWN CHECK, no row printed; a miss of mine (a file not named); the mended copy named; the forecast stands as written
+THE TRY (the command of 45.618): exit 1 inside 8 s; sum80.err.txt: "File /dev/shm/b7798/sum80.py, line 11 ... assert src.count(a)==1 and src.count(b)==1 and src.count(c)==1 ... AssertionError"; sum80.out.txt 0 lines. No row was cast; no number came of it.
+WHY, by a count of the strings in sum15.py's text (a re-read of a file read whole at 45.616): the string 'if __name__=="__main__":' is there 2 times (sum15's own l.11 holds it as the words it changes in sum11); the two other strings 1 time each. My line asked for 1.
+A MISS OF MINE: the command as given wrote a third file, /dev/shm/b7798/sum80.done ("exit 1", 7 bytes), which 45.618 did not name. It lies where it is. Also: I gave the command as a job set apart from the shell, which 45.618 did not say.
+THE MEND: a second file, /dev/shm/b7798/sum80b.py (sum80.py kept as it is), sha256 7ada23cd3a9b5325b8ba738693ca9346686176c7b0339b1b465a1e6bf3017212, 2 lines changed (l.10, l.12): the first string is asked with the line's ends about it, which counts 1. Nothing else differs (diff: 2 lines).
+THE COMMAND, not yet given: cd /dev/shm/b7798 && timeout 900 python3 sum80b.py > sum80b.out.txt 2> sum80b.err.txt; then "exit N" written to sum80b.done. Set apart from the shell so that a cut turn does not lose it. Three files made there. Bound 900 s. Builds nothing, removes nothing.
+THE FORECAST K1 to K7 of 45.618: NOT re-worded; it stands for this run.
