@@ -1,11 +1,11 @@
 # B7974, MISS 3's probe (F412 in B7974_3_0_...md, pushed BEFORE this is run): is the backl that today's tools reach the whole
 # way back (matrices turned back) or by channel? By file; no start; reads no still. Loads the header exactly as b7962.green.py does.
 import os, sys, json
-sys.argv = [sys.argv[0], "/dev/null"]
-here = os.path.dirname(os.path.abspath(__file__)); b5 = open(os.path.join(here, "b7852.tried.py")).read().split("\n")
-q0 = next(i for i, l in enumerate(b5) if l.startswith("import os, sys, math")); q1 = next(i for i, l in enumerate(b5) if l.startswith("for name, spec in ((k[5:]"))
-try: exec("\n".join(b5[q0 + 1:q1]))
-except Exception as e_: print("header stopped at:", type(e_).__name__, str(e_)[:120])
+# MENDED after its first run FAULTED (the header wants its own arguments; NO figure came of that run): the chain is read by file
+# instead (b7962.green.py 23 to 25 -> b7852.tried.py 10 to 12 -> b7776.boxes.py 8 -> b7610.driver.py lines 14 to 41) and the probe
+# runs b7610.driver.py's lines 32 to 40 alone, as they stand: GAIN, W, Min, Mout, irrt, rrt, backl, fwd.
+import numpy as np
+here = os.path.dirname(os.path.abspath(__file__)); src = open(os.path.join(here, "b7610.driver.py")).read().split("\n"); exec("\n".join(src[31:40]))
 import numpy as _np
 o = {}
 for x in ([0.5, 0.2, 0.1], [0.3, 0.3, 0.3]):
