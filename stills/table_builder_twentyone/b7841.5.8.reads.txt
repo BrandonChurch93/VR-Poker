@@ -1,0 +1,36 @@
+B7841 (5), MY OWN LIST, THE NEXT ENTRIES, set down here
+before any is begun. The table's second builder. Written
+1:55:11 PM MT, Monday December 14. All on paper, by sum on
+prints I hold; no start; no file of record touched.
+ 8. WHICH PART OF THE TOP'S LARGER COUNTS IS THE TREE'S
+    AND WHICH THE LATER CLOSING (left UNKNOWN in
+    3b9e85e3, 0fb284ba and 365340e2): lay the EARLIER
+    closing rule on the top's rows in memory (cut each
+    piece where the earlier probe would have closed it)
+    and count again.
+ 9. The 97 pairs "first drawn at its end UNDER one at
+    its end" on the top (77 on OLD, 2 on N, 1 on S_N):
+    what they are and how long they last.
+ 10. Which are the 3 steps more at n 8 (81652d22).
+ 11. What is DRAWN of stack.Donnie.0 and stack.Sal.9 on
+    the 12 ticks of 2a1aed4b part 4.
+
+ENTRY 8, ROUND 1, NAMED BEFORE IT IS MADE (my own kept
+probes, read before for c09d8a6a; names with KEY left
+out)
+ a1 sed -n '236,250p' /home/user/probes/zz_potcast.
+    print4.test.ts, cut -c1-210
+ a2 sed -n '394,404p' /home/user/probes/zz_potcast.
+    print10.test.ts, cut -c1-210
+ a3 sed -n '1,3p' and the PUSH line of the pot at 15661
+    of /home/user/prints/b7715.potcast.07307998.s2.
+    ticks.txt, cut -c1-260 (the columns' names)
+ FORECAST
+ c1 print4 counts a tick still when the world's thing
+    is on no way and the drawn step is under 1e-9, and
+    closes the piece when the count reaches 8, the 8th
+    still row written; a row that is not still sets the
+    count to 0.
+ c2 both conditions can be read from the top's own
+    rows: column 6 (step mm) and column 7 (path or
+    rest), so the earlier rule can be laid on them.
