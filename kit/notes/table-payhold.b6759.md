@@ -10437,3 +10437,15 @@ READS for the black columns (B7859 5, second half), named here: rg -n "room" con
 BY SUM first, from the view's own numbers: the picture is 2,720 by 1,530 px, 48 degrees up and down; the eye 3.94 m over the floor. At the floor it shows 3.508 m by 6.237 m (436.1 px a metre; 3.119 m to each side); at the felt 2.849 by 5.066 m (536.9 px a metre); at the cut, 1.44 m, 2.226 by 3.958 m (687.3 px a metre; 1.979 m to each side). The black begins 905 px left of the middle: 2.075 m at the floor, 1.686 m at the felt, 1.317 m at the cut.
 FORECAST: the room's wall on that side stands 1.3 to 1.4 m from the table's middle: a wall cut at 1.44 m shows its top edge 1.317 m out at 905 px, and beyond a wall nothing is drawn. If the file gives the wall at 2.0 to 2.1 m, the black begins at its foot instead and the wall is not drawn at all from above. Weak.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.487 (1:52:02 PM MT, Dec 14) B7859 5, the black columns: BY FILE the left wall's inner face is 1.3 m from the table's middle; a measure on the still named and forecast; no start
+READ: config/showcase.json by rg "room" (no sizes there: 2 blocks of names); rg -l "wall" in src/scenes/room (8 files, names only); a second rg for sizes (10 lines; the pattern not named first: a slip); src/scenes/room/layout.ts l.72 to l.90 (the shell). A read, nothing changed; the room is not mine.
+FOUND, by file: shell (layout.ts l.75 to l.83): the inner faces: xLeft -1.3 m (Vince's side), xRight 2.5 m (Donnie's side), zBack -2.0 m (behind Sal), zOutside 2.0 m (behind the player); ceiling 2.6 m; wallThick 0.2 m. The table's middle is the room's 0, 0 (the view's eye is at x 0, z 0).
+BY SUM with the view's numbers (45.486): the picture reaches 3.119 m to each side at the floor and 1.979 m at the cut; 1.754 m up and down at the floor.
+- the LEFT wall, inner face at 1.3 m: its foot 567 px left of the middle (column 793), its edge at the cut (1.44 m) 893 px left (column 467); its outer face at the cut 1,031 px left (column 329). Left of column 467 lies the wall's cut top and what is outside the room.
+- the RIGHT wall at 2.5 m: its foot 1,090 px right (column 2,450), in the picture; its edge at the cut 1,718 px right: outside the picture. So the right wall's inner face fills columns 2,450 to 2,720.
+- the BACK and the OUTSIDE wall at 2.0 m: their feet 872 px from the middle: outside the picture's 765. Not in it.
+FORECAST (45.486) beside it: "the wall stands 1.3 to 1.4 m out; its cut top edge at 905 px": STOOD by file (1.3 m; by sum 893 px, 12 px from the lead's 905 by his look).
+A MEASURE, named here (sum67, by picture, on /tmp/b7838/top.today.png, weak): in rows 100, 400, 765, 1,100, 1,430: the first column from the left whose red + green + blue is over 24.
+FORECAST: column 467 within 8 px in each row (the wall's cut edge is a straight line down the picture); the lead's 455 was by his look.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
