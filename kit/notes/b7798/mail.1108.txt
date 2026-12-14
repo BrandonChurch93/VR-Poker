@@ -1,0 +1,27 @@
+DISK: 1,831 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4: what 11:06:30 AM's sum still lacked on the table's side (firstStepOf, landingOf, arriveBy), by file.
+FOUND: after a hand the go's first step is 0.05 by rule, so the sum's first case is the rule's and the case I added is none; arriveBy is not the world's last count. Forecast: one STOOD, two FELL.
+PAPER: agent/blender-table-trial-payhold0743 68c2881ff2285b11a7de1746b77b4e919fe3e635 (45.327; its forecast in 45.326 at 5fc79f45, pushed before the read).
+GUARD: none found.
+
+READ on 8f1ae744, src/scenes/table (mine), zero starts:
+- handsteps.ts l.250, l.251 firstStepOf: 0.05 (STEPS.goFirstStepM) for a thing that goes on from a hand; only a thing going alone before its touch with a ride on it has 0.05 less the ride, not under 0.01.
+- handsteps.ts l.244 goTicks = max(least, ceil(2 x far / first step)); l.305 least 1 with no cut, 12 with a cut; l.308 the ease's power 2, or goPower where arriveBy is set (goPower NOT READ).
+- onmove.ts l.31 landingOf: the world's path's end while the thing has a path, else where it lies.
+- onmove.ts l.88 to l.99: touch = max(named, move.first); arriveBy is written only where the namer's own let go is later than the giver's and the count is past it; it is the count the stack would land on the GIVER's own steps (landingTickOf on on.steps), and then the go is cut to not under 0.75 of its own counts (handsteps.ts l.263 to l.266).
+FORECAST (45.326): firstStepOf "the hold's last step": FELL. landingOf "the world's end": STOOD. arriveBy "the world's last count": FELL.
+SO: of 11:06:30 AM's numbers the "first step 0.05" lines stand as the rule's for a push with no cut. The lines of the added case (+87, +96, +103; across the grabs 0, 1, 2) fall away. No line read ties the drawn landing to the world's rest: the +18 to +23 counts (one grab, the hold not moving, by sum, weak) have nothing that takes them up. Still cases: the hold's way and the second grab's counts (the men's, not carried).
+SLIP: before the 11:06:30 AM mail I read the clock in a block that held a second call; I read it again alone and sent on that reading.
+NEXT, named in 45.327 with its forecast: NOT MET l.35 "the payment's money leaves on the game's tick and not with his hand": who reads the drawn landing and who the world's, by file in the table's, the core's and the game's folders alone.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:05 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 68c2881ff, 11:07:40 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 68c2881f, kit/notes/NOTMET.table.md, 137 lines; nothing taken off; Added 45.327.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:08:10 AM MT, Dec 14.
