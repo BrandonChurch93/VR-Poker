@@ -202,24 +202,24 @@ export const MEN_BODY_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", Me
     roughComp: [1.0, 0.96, 0.95],
   },
   vince: {
-    grade: [0.71, 0.79, 1.05],
+    grade: [1.194, 1.102, 1.356],
     roughMin: 0.94,
     shadowBounce: [0.92, 0.78, 0.88],
     shadowLo: 0.02,
     shadowHi: 0.36,
     capStart: 0.120,
     capKnee: 0.055,
-    roughComp: [1.04, 0.96, 0.90],
+    roughComp: [0.812, 0.665, 0.665],
   },
   donnie: {
-    grade: [0.65, 0.72, 0.76],
+    grade: [1.211, 1.133, 1.416],
     roughMin: 0.94,
     shadowBounce: [0.45, 0.30, 0.36],
     shadowLo: 0.01,
     shadowHi: 0.28,
     capStart: 0.04,
     capKnee: 0.068,
-    roughComp: [0.88, 0.86, 0.82],
+    roughComp: [0.848, 0.762, 0.810],
   },
 };
 
@@ -1606,10 +1606,9 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
           salHandTaggedCount++;
           const spec = MEN_BODY_SKIN_GRADE[entry.man];
           const isRoughTier = frame.tier === "rough";
-          const isDonniePainted = entry.man === "donnie" && entry.painted;
-          const gr = spec.grade[0] * (isRoughTier && !isDonniePainted ? spec.roughComp[0] : 1);
-          const gg = spec.grade[1] * (isRoughTier && !isDonniePainted ? spec.roughComp[1] : 1);
-          const gb = spec.grade[2] * (isRoughTier && !isDonniePainted ? spec.roughComp[2] : 1);
+          const gr = spec.grade[0] * (isRoughTier ? spec.roughComp[0] : 1);
+          const gg = spec.grade[1] * (isRoughTier ? spec.roughComp[1] : 1);
+          const gb = spec.grade[2] * (isRoughTier ? spec.roughComp[2] : 1);
           const [sbr, sbg, sbb] = spec.shadowBounce;
           const prevCompile = mat.onBeforeCompile;
           const prevKey = mat.customProgramCacheKey?.bind(mat);
@@ -1635,9 +1634,7 @@ export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, nu
               : isSalRough
                 ? "float bsMask = smoothstep(0.22, 0.28, diffuseColor.r) * smoothstep(0.16, 0.21, diffuseColor.r - diffuseColor.g) * smoothstep(0.18, 0.23, diffuseColor.r - diffuseColor.b) * (1.0 - smoothstep(0.16, 0.22, diffuseColor.g));"
                 : "float bsMask = 1.0;";
-            const donnieCompExpr = isDonniePainted
-              ? `vec3 bsGrade = vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}) * mix(vec3(1.16, 1.02, 1.02), vec3(${spec.roughComp[0].toFixed(4)}, ${spec.roughComp[1].toFixed(4)}, ${spec.roughComp[2].toFixed(4)}), smoothstep(0.94, 1.02, vBodySkinWorldPos.y));`
-              : `vec3 bsGrade = vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)});`;
+            const donnieCompExpr = `vec3 bsGrade = vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)});`;
             const upExpr =
               entry.man === "donnie"
                 ? "float bsUp = smoothstep(0.24, 0.04, vBodySkinWorldPos.z) * bsNearFelt;"
