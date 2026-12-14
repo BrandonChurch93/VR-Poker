@@ -1,0 +1,14 @@
+files before: 3915
+index entries: 3915
+tree: 3f997f32480ed3b90fbda013f294da0c7b8dbdc6
+commit: 0e46adbc9eb78e2746c169167e8841f935b98548
+parents: 0
+trailers: 1
+new loose objects in the store: 20, 38 MB
+push exit: 0
+Writing objects: 100% (3299/3299), 208.48 MiB | 22.37 MiB/s
+Writing objects: 100% (3299/3299), 214.62 MiB | 24.39 MiB/s, done.
+Total 3299 (delta 721), reused 2119 (delta 140), pack-reused 0 (from 0)
+ * [new branch]          0e46adbc9eb78e2746c169167e8841f935b98548 -> agent/page-built-07307998c
+dist: the same bytes before and after, 3915 files
+seconds: add 2.242481792, tree and commit .188512122, push 23.753599790
