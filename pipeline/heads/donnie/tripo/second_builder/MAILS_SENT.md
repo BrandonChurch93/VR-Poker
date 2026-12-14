@@ -3136,3 +3136,21 @@ on the laughs (within 1.2 px of its paint as drawn). JAW box NOT HELD.
 UNDER box: the paint gives no mark, NOT HELD by name (part three, laughs).
 On the jaw patch as drawn the laughs read as rest: red 0.883, green and
 blue up 0.026 to 0.038. No bar MET. By pgrep nothing runs.
+
+## Mail on B7834 3 (the roll-up of about 1:25 PM), words committed before sending, 1:23 PM MT Dec 14
+
+(148 words by wc -w)
+
+Roll-up, B7834 3, 1:23 PM MT, root 1926 MB free. MISSES: reads made unnamed
+(one rg over src; config/look.json, showcase.json); rm -rf typed on a
+__pycache__ in the home tree unlooked (status 0 changed, 0743e0b4e); his
+paper ffaf67346c NOT READ: it needs a fetch, B7792 bars one; default: stays
+unread; B7842_3_3 says the carry changes the box's shape: WRONG, the patch
+as drawn turns so too; a tool fell by my name clash; mail gates failed 160,
+152, 160. PAPERS: 5592f372c B7827_5_5_1: cheek and jaw boxes' normals HELD;
+the under-jaw box's seen skin faces sideways, not down; F233, F234 in part,
+F235 stood. b69e692ec: five brackets. 48fc5b9ab B7842_3_1: thirteen lines
+in order; not in my sums: specular, the felt lamp's gate, the texture's
+filter, the samples' mean. 1b055d289, 0de1731ac, 6dae7f256, f2b9fd927:
+mailed. NEXT: B7847 4 (i) laugh numbers again, (ii), (iii). No bar MET. By
+pgrep nothing runs.
