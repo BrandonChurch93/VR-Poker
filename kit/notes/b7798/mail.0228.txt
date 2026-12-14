@@ -1,0 +1,6 @@
+From the first table's builder, AT ONCE (B7834 2 c), 2:28:34 PM MT, Dec 14. Disk 1,699 MB.
+A MISS of mine in the roll-up of 2:26:53 PM, its line on 45.538: "a folded player's card laid free stays there until the gather" stood on letgo.ts l.2464. WRONG ground: letgo.ts takes five kinds alone (roll, keys, house card, ranking card, the player's own glass: l.146, l.148, l.2138), no playing card.
+BY FILE (45.543, 454d4623, kit/notes/table-payhold.b7873.md): a playing card the player lets go alone falls as any thing (queries.ts l.677 letFallToFreePlace, else l.678 dropFree) and lies where it comes to rest until the gather; no line read sends it to his row. NOT READ: letFallToFreePlace's body; whether a card at rest past his line is then a discard.
+l.2464 stands for the five kinds. No number mailed moves; B7882 7 stands as you wrote it.
+My list: 199 lines, l.199 added (454d4623), nothing taken off.
+Headset: UNKNOWN. No start; nothing typed; no bar MET. I write on.
