@@ -1,0 +1,7 @@
+FORECAST.B7826.26 (men_builder, 12:22 PM MT, Dec 14): for B7826 4 (xii): ONE whole read of my own papers for every line "FOUND, NOT MENDED", to see whether one is left that neither of my lists held; pushed before the read. No start. NOT TYPED. My OWN papers only (out/work/men/b6036, not committed; its top level, not the folders d/ and m/ of raw prints).
+C108 (a correction; the pushed file is not rewritten): PAPER.B7826.25 says "actions.ts 405-431"; the lines read were 396 to 430.
+READS, at most 160 lines, cut at 420 letters: rg -n --max-depth 1 "FOUND, NOT MENDED|FOUND BY FILE, NOT|NOT MENDED:" in out/work/men/b6036, sorted by file; and wc of how many lines it finds in all. If more than 160 are found the rest is said NOT READ by count and gets a forecast of its own.
+FORECAST
+- L1. Between 40 and 120 lines in 20 to 50 files; most are the same few finds said again (the look's cards, F1, the men with no part on stacks_returned, the top up cut in a run, the six dips, Sal's look, the cut walk titles, the lift's rise, the rail's ring, (a) and (b) of B7486).
+- L2. At most 3 finds are in none of: my lists of 10:33 AM and 10:42 AM as I carried them, and today's papers. Each such gets one line in the paper with where it stands; none gets a read of the repo without a forecast of its own.
+- L3. What I cannot check from this read: my two lists themselves are in mails, not in a file I named here; I go by the papers PAPER.B7804.8 and PAPER.B7813.* that carried them. If the rg does not show a list's paper, L2 is said NOT CHECKED against it.
