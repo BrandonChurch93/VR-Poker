@@ -2767,3 +2767,19 @@ read, not held. (x) The 8,910: none holds. The 134,640: 59 with lightness
 (cheek red at ceiling, jaw red by 0.85, room 0.0008), none with both
 halves. Found, the light's: toward his ear my light falls by 1.7 to 2.0,
 the copy's none. No bar MET. By pgrep nothing runs. (xi) follows.
+
+## Mail on B7809 (xi), words committed before sending, 11:06 AM MT Dec 14
+(148 words by wc -w)
+
+B7809 (xi) on paper, 11:06 AM MT, root 1984 MB free. MISSES first: (x)
+found no setting holding three parts with both halves, so the setting asked
+is the least holding one, two and three's lightness (room 0.0008, red at
+ceiling); no tool of mine paints a jaw patch yet; memory read 4,894 MB at
+11:02 AM, under my own launch gate of 4,900. Paper 8bb3ebae5, item
+4e54b5fd1. ONE start, four launches, scratch heads answered in place, the
+tree not written; as it stands from kept stills. Bound 420 s; the kept one
+took 275. Least memory about 2,035 MB by hand against the tool's stop
+1,600; I would ask my gate at 4,850. Stand: twelve reads within 0.015 of
+the sum's. Fall: one over 0.030, or over 5 in 100 texels clipped. NOT
+GRANTED. No bar MET. By pgrep nothing runs. The next FOUND, NOT MENDED
+follows.
