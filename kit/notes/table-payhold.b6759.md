@@ -10249,3 +10249,9 @@ FORECAST (45.466) beside it: "kind, nth, of and first written where a path is st
 READ, named here, my folder: rg -n "export const stepsOnMove" src/scenes/table/handsteps.ts and the 24 lines from it: by what a stamped thing's hand steps are picked (its kind, or the action's name).
 FORECAST, before: picked by the stamp's KIND and counted from the action's since; the action's name is not looked at there.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.468 (1:25:12 PM MT, Dec 14) entry 13: 45.467's read printed no line; a wider one named; no start
+READ: rg -n "export const stepsOnMove" src/scenes/table/handsteps.ts: printed no line. So stepsOnMove is not made there under that form. 45.467's forecast is neither stood nor fallen yet.
+READ, named here: rg -n "stepsOnMove" src/scenes/table, tests left out, at most 8 lines cut to 170 characters; then the 24 lines from the line that makes it, in the file that makes it (in my folder only).
+FORECAST, unchanged from 45.467: picked by the stamp's KIND and counted from the action's since; the action's name is not looked at there.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
