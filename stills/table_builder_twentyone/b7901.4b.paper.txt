@@ -1,7 +1,7 @@
 ONE PAGE (B7901 4 b): WHAT THE JOINED TOP DRAWS OF A
 POT'S PIECES THAT MY SCRATCH TREE "OLD" DOES NOT. The
 table's second builder. First written 2:49:14 PM MT;
-this print, with three parts more, 3:31:07 PM MT, Monday
+this print, with three parts more, 3:35:37 PM MT, Monday
 December 14. For a reader who has not followed the
 entries.
 
@@ -26,7 +26,8 @@ WHAT TOP DOES AND OLD DOES NOT (TOP | OLD)
    ticks before the thing; summed over the pieces
    4,380 | 1,507 ticks (1,490 with those three out).
    The drawn also LEAVES before the thing on 109 | 13
-   pieces.
+   pieces: 96 of TOP's in the six pots below, the 13
+   the same on both (b7841.5.51.paper.txt).
 2. Two together, at one height. Two pieces of one pot,
    both drawn at their end places and in one another:
    16,203 | 39 pair-ticks; on 16,202 of TOP's the two
@@ -44,7 +45,10 @@ WHERE THE LONGEST STRETCH FALLS (B7905 3):
  both are drawn at height 779.00, 6.40 mm apart flat
  (at -267.99, 340.55 and -273.20, 344.27 mm), while
  both things still lie where they lay (0.00, 0.00 and
- 10.72, 29.28). No still or clip is made or asked.
+ 10.72, 29.28). The tick with the most pairs in one
+ another: 15,679, 338 pairs, all 34 pieces of that pot
+ (b7841.5.28.paper.txt). No still or clip is made or
+ asked.
 
 THE LINES IT IS READ FROM, on TOP (git show 07307998:)
  onmove.ts 170: the drawn place is placeOnMove(...).

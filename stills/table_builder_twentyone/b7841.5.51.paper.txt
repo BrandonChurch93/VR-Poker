@@ -56,8 +56,10 @@ WHAT STANDS FROM THIS
     leaving up to 30 ticks before their things on
     every tree: the drawn sets off with a hand on
     two ticks while the things leave 3 ticks apart.
-    That is the 74 | 85 | 85 pair-ticks with a piece
-    AHEAD of 12c7d57b.
+    Pieces of this kind are what 12c7d57b's rule
+    counts as AHEAD in that pot (74 | 85 | 85 pair-
+    ticks; that entry counts all 22 pieces of the
+    pot, this one 21).
 
 FORECASTS
  FELL: f4 (three pots, not two).

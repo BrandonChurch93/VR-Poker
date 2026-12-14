@@ -116,3 +116,9 @@ THE PLAIN PAGE, SIX LINES MORE, written 3:31:07 PM MT:
  later of the cut and the named tick: entries 47 and
  48); NOT READ says now what is left not read of the
  five pots (three lines more). No number is changed.
+
+THE PLAIN PAGE, FOUR LINES MORE, written 3:35:37 PM MT:
+ item 1 says where the 109 | 13 lie (b7841.5.51.paper.
+ txt, 5c565c61); the part on the longest stretch
+ names the tick with the most pairs (15,679, 338
+ pairs: cc506ca0). No number already in it changed.
