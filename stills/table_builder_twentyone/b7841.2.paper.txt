@@ -1,0 +1,77 @@
+B7841 (2): THE ONE START ON THE JOINED TOP ITSELF, HOME.
+The table's second builder. Written 1:25:37 PM MT, Monday
+December 14. Forecast and command pushed first (93072d72);
+reads b7841.2.reads.txt; the runner b7841.sh.txt; its 7
+lines b7841.run.txt; the print b7841.headdrawn.
+07307998.raw.txt (74 lines), all beside this paper. Every
+number NOT CAST by the first table. Headset: UNKNOWN
+against every ms and seconds number. Nothing called MET
+or NOT MET. One start, one machine.
+
+1. WHAT RAN
+ tests/men.headdrawn.test.ts ALONE on
+ 07307998cb2eca1b0b812caa47e09c7a6c1c002a, detached in my
+ home tree, no file typed, no probe laid in:
+  NO_COLOR=1 npx vitest run --project unit
+  tests/men.headdrawn.test.ts
+ by bash /tmp/b7841.sh; bound 1,200 s; floors 2,000 MB on
+ the available column and 2,000 MB free on /, each read
+ each second.
+
+2. WHAT CAME (MEASURED; b7841.run.txt and the print)
+ EXIT 0. Not cut. 981 s by the wall, 1:08:01 PM to 1:24:22
+ PM MT. 1 file passed. 11 passed, 3 expected fail (14), 0
+ red. Duration 979.70 s; the file 976,533 ms.
+ The whole nights (print lines 18, 23, 28): seed 2 over
+ at tick 71,492 in 226.4 s; seed 1987 at 122,309 in 398.0
+ s; seed 3 at 101,814 in 334.0 s.
+ The file's lines grew at 1, 7, 10, 236, 634, 969, 970 s.
+ Least of the available column 6,602 MB; least of / 7,635
+ MB. Before: approved 0 lines, 15 OK, changes 0, zz 0,
+ running 0. After: the same, home at 7a5b884d.
+ Beside it: the runner's floor reads; one heartbeat by
+ plumbing (4d740ce6, 1:08:42 PM); three reads of the two
+ gates by me; one paper written by hand, not pushed until
+ home. No push, search or sum.
+
+3. AGAINST THE START ON 1679c4e3 (B7830 (2), 27666ed3)
+                     1679c4e3     07307998
+  by the wall        933 s        981 s
+  the file           929,074 ms   976,533 ms
+  seed 2 night       219.9 s      226.4 s
+  seed 1987 night    376.2 s      398.0 s
+  seed 3 night       315.7 s      334.0 s
+  passed / exp fail  11 / 3       11 / 3
+ With clock times and run times struck out the two prints
+ differ in 10 lines, all the runner's own (HEAD, START,
+ Start at, LINES WRITTEN, END of each); no line of a test
+ differs. So every figure the file prints of the men is
+ the same on the two trees: the nights' ends, Vince 50.884
+ against 50.816 (tick 32212), 50.812 against 50.745
+ (35200), 50.821 against 50.753 (85724); Donnie 41.881
+ against 41.906, 35.311 against 35.316, 27.192 against
+ 27.207; Donnie's F1.33 on 472 ticks, p 0.013 mm.
+ The 48 s more by the wall (5 in 100): one start each,
+ one machine; my five timings of this file now read 883,
+ 931, cut at 900, 933, 981 s. What the difference is of:
+ UNKNOWN.
+
+4. WHAT IT SETTLES AND WHAT IT DOES NOT
+ SETTLES, for this one file, one start: on the joined top
+ itself 11 rows pass, the 3 of file line 386 fail as
+ marked, none is red. 256b90da's "UNKNOWN for the joined
+ top" is now MEASURED.
+ SETTLES f3 of 0deff434: the rows' names of December 8
+ (Vince 29.724 against 29.694 for seed 2; 50.805 against
+ 50.737 for seed 3) and the remark's nights (71,632 and
+ 102,170 ticks) differ from today's lines ON 07307998
+ ITSELF, so the one scratch commit did not make the
+ difference. FOUND, NOT MENDED, not mine.
+ DOES NOT SETTLE: any other test; the headset; why the
+ nights of seeds 2 and 3 are 140 and 356 ticks shorter
+ than on December 8.
+
+5. FORECASTS: k1 to k6 STOOD; k7 (if cut) did not come to
+ bear. In the reads before it: d1 FELL in part (most of
+ the 20 lines are in handsteps.ts, not money.ts); s1 FELL
+ in part (the last start ran in my home tree).

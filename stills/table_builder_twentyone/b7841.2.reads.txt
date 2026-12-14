@@ -104,3 +104,15 @@ b7841.headdrawn.07307998.raw.txt):
     figures followed by "ms" or " s" and every clock time
     struck out by sed: the count of lines that differ and
     the first 12 of them, cut at 200 columns.
+
+ROUND 3 MADE 1:24:46 PM MT, as named. Written 1:25:37 PM MT.
+ The print has 74 lines. No forecast fell. The command of
+ c, whole:
+  S='s/[0-9]+(\.[0-9]+)? ?m?s\b/Xs/g;
+     s/[0-9]+:[0-9]+:[0-9]+ [AP]M/CLOCK/g'
+  diff <(sed -E "$S" b7830.headdrawn.1679c4e3.raw.txt)
+       <(sed -E "$S" b7841.headdrawn.07307998.raw.txt)
+  | grep -c '^[<>]'      (both in /home/user/prints)
+ It gave 10: the lines HEAD, START, "Start at", LINES
+ WRITTEN and END of each print.
+ The result went to the lead at once, clock 1:24:46 PM.
