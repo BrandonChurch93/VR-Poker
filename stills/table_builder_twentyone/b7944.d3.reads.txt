@@ -1,0 +1,32 @@
+MY OWN DEFAULT, ITEM 3 (B7905 3 b: a sum on prints
+in hand, begun at once, said in my next mail): THE
+FOUR POTS OF SEED 1987 WHERE THE THREE PRINTS DIFFER
+IN ROWS AT REST ON THE TABLE (the paper
+b7944.d2.paper.txt, c): whose pots, and which
+pieces. The table's second builder. Written
+4:29:24 PM MT, Monday December 14. A look at prints
+in hand: no start; no removal; nothing typed in any
+file of record. Cast by my probes and not by the
+first table.
+THE LOOK, NAMED WHOLE BEFORE IT IS MADE
+ cd /home/user/prints; awk -F'\t' 'FNR==1{f++;p=0}
+ /^PUSH/{p++; if(f==1&&(p==1||p==4||p==19||p==22)){
+ s=$0; gsub(/\t/," ",s); print "pot "p": "
+ substr(s,1,70)}; next} $1~/^[0-9]+$/&&$7=="rest"&&
+ $11=="table"&&(p==1||p==4||p==19||p==22){
+ c[p" "$2" "f]++; k[p" "$2]=1} END{for(x in k){
+ a=c[x" 1"]+0; b=c[x" 2"]+0; d=c[x" 3"]+0; n[
+ substr(x,1,index(x," ")-1)]++; if(a!=b||a!=d)
+ print x"\t"a"\t"b"\t"d}; for(y in n)print "pot "y
+ " pieces with such rows "n[y]}'
+ b7705.potcast.07307998.s1987.ticks.txt
+ b7611.potcast.cea4e0a2.s1987.ticks.txt
+ b7622.potcast.5a950737.s1987.ticks.txt | sort |
+ head -48 | cut -c1-100
+ (the three columns are top, OLD, N; a piece is
+ printed only where the three are not level)
+ FORECAST
+ w1 the four pots are all marked [hand].
+ w2 in each of the four fewer than 6 pieces are not
+    level.
+ w3 no piece's counts lie more than 20 apart.
