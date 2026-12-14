@@ -1,0 +1,393 @@
+TOP 07307998: no line of column names
+   stack.Vince.12 of the pot at 28736: rows 28737 to 28813 (77 rows); from 28771:
+      28771 to 28771: drawn -9.41,768.94,-47.75 | world -229.51,761.00,-254.99 | col6 0.000 | path | where air | heldBy -
+         step onto 28772: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -1.58 dy 0.00 dz -1.50 whole 2.179
+      28772 to 28772: drawn -9.41,768.94,-47.75 | world -231.09,761.00,-256.49 | col6 0.000 | path | where air | heldBy -
+         step onto 28773: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -1.24 dy 6.00 dz -1.16 whole 6.236
+      28773 to 28773: drawn -9.41,768.94,-47.75 | world -232.33,767.00,-257.65 | col6 0.000 | path | where air | heldBy -
+         step onto 28774: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.88 dy 0.00 dz -0.84 whole 1.217
+      28774 to 28774: drawn -9.41,768.94,-47.75 | world -233.21,767.00,-258.49 | col6 0.000 | path | where air | heldBy -
+         step onto 28775: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.53 dy 0.00 dz -0.50 whole 0.729
+      28775 to 28775: drawn -9.41,768.94,-47.75 | world -233.74,767.00,-258.99 | col6 0.000 | path | where air | heldBy -
+         step onto 28776: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.17 dy 0.00 dz -0.16 whole 0.233
+      28776 to 28780: drawn -9.41,768.94,-47.75 | world -233.91,767.00,-259.15 | col6 0.000 | rest | where table | heldBy -
+         step onto 28781: drawn dx -0.49 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28781 to 28781: drawn -9.90,767.26,-78.56 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28782: drawn dx -0.48 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28782 to 28782: drawn -10.38,765.58,-109.37 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28783: drawn dx -0.49 dy -1.69 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28783 to 28783: drawn -10.87,763.89,-140.18 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28784: drawn dx -0.49 dy -1.68 dz -30.82 whole 30.870; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28784 to 28784: drawn -11.36,762.21,-171.00 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28785: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28785 to 28785: drawn -11.50,762.28,-188.75 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28786: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28786 to 28786: drawn -11.64,762.35,-206.50 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28787: drawn dx -0.14 dy 0.07 dz -17.76 whole 17.761; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28787 to 28787: drawn -11.78,762.42,-224.26 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28788: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28788 to 28788: drawn -11.92,762.49,-242.01 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28789: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28789 to 28789: drawn -10.81,762.44,-254.15 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28790: drawn dx 1.12 dy -0.05 dz -12.14 whole 12.192; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28790 to 28790: drawn -9.69,762.39,-266.29 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28791: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28791 to 28791: drawn -8.58,762.34,-278.43 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28792: drawn dx 1.11 dy -0.05 dz -12.13 whole 12.181; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28792 to 28792: drawn -7.47,762.29,-290.56 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28793: drawn dx -0.47 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28793 to 28793: drawn -7.94,762.31,-285.44 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28794: drawn dx -0.48 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28794 to 28794: drawn -8.42,762.33,-280.32 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28795: drawn dx -0.47 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28795 to 28795: drawn -8.89,762.35,-275.20 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28796: drawn dx -0.48 dy 0.02 dz 5.13 whole 5.152; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28796 to 28796: drawn -9.37,762.37,-270.07 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28797: drawn dx -47.12 dy 0.98 dz 2.29 whole 47.186; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28797 to 28797: drawn -56.49,763.35,-267.78 | world -233.91,767.00,-259.15 | col6 47.192 | rest | where table | heldBy -
+         step onto 28798: drawn dx -41.59 dy 0.85 dz 2.02 whole 41.648; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28798 to 28798: drawn -98.08,764.20,-265.76 | world -233.91,767.00,-259.15 | col6 41.640 | rest | where table | heldBy -
+         step onto 28799: drawn dx -36.03 dy 0.74 dz 1.75 whole 36.080; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28799 to 28799: drawn -134.11,764.94,-264.01 | world -233.91,767.00,-259.15 | col6 36.088 | rest | where table | heldBy -
+         step onto 28800: drawn dx -30.50 dy 0.63 dz 1.49 whole 30.543; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28800 to 28800: drawn -164.61,765.57,-262.52 | world -233.91,767.00,-259.15 | col6 30.536 | rest | where table | heldBy -
+         step onto 28801: drawn dx -24.95 dy 0.52 dz 1.21 whole 24.985; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28801 to 28801: drawn -189.56,766.09,-261.31 | world -233.91,767.00,-259.15 | col6 24.984 | rest | where table | heldBy -
+         step onto 28802: drawn dx -19.40 dy 0.40 dz 0.94 whole 19.427; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28802 to 28802: drawn -208.96,766.49,-260.37 | world -233.91,767.00,-259.15 | col6 19.432 | rest | where table | heldBy -
+         step onto 28803: drawn dx -13.86 dy 0.28 dz 0.68 whole 13.879; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28803 to 28803: drawn -222.82,766.77,-259.69 | world -233.91,767.00,-259.15 | col6 13.880 | rest | where table | heldBy -
+         step onto 28804: drawn dx -8.32 dy 0.17 dz 0.40 whole 8.331; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28804 to 28804: drawn -231.14,766.94,-259.29 | world -233.91,767.00,-259.15 | col6 8.328 | rest | where table | heldBy -
+         step onto 28805: drawn dx -2.77 dy 0.06 dz 0.14 whole 2.774; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28805 to 28805: drawn -233.91,767.00,-259.15 | world -233.91,767.00,-259.15 | col6 2.776 | rest | where table | heldBy -
+         step onto 28806: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28806 to 28813: drawn -233.91,767.00,-259.15 | world -233.91,767.00,-259.15 | col6 0.000 | rest | where table | heldBy -
+      rows at rest 38; of them with a drawn place other than the row before (also at rest): 25: ticks 28781, 28782, 28783, 28784, 28785, 28786, 28787, 28788, 28789, 28790, 28791, 28792
+   stack.You.9 of the pot at 57687: rows 57688 to 57765 (78 rows); from 57723:
+      57723 to 57723: drawn -58.15,786.94,-69.94 | world -269.54,773.00,-320.56 | col6 0.000 | path | where air | heldBy -
+         step onto 57724: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -1.10 dy 0.00 dz -1.30 whole 1.703
+      57724 to 57724: drawn -58.15,786.94,-69.94 | world -270.64,773.00,-321.86 | col6 0.000 | path | where air | heldBy -
+         step onto 57725: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.77 dy 0.00 dz -0.93 whole 1.207
+      57725 to 57725: drawn -58.15,786.94,-69.94 | world -271.41,773.00,-322.79 | col6 0.000 | path | where air | heldBy -
+         step onto 57726: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.47 dy 0.00 dz -0.55 whole 0.723
+      57726 to 57726: drawn -58.15,786.94,-69.94 | world -271.88,773.00,-323.34 | col6 0.000 | path | where air | heldBy -
+         step onto 57727: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.16 dy 0.00 dz -0.19 whole 0.248
+      57727 to 57732: drawn -58.15,786.94,-69.94 | world -272.04,773.00,-323.53 | col6 0.000 | rest | where table | heldBy -
+         step onto 57733: drawn dx -0.49 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57733 to 57733: drawn -58.64,785.26,-100.75 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57734: drawn dx -0.49 dy -1.68 dz -30.82 whole 30.870; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57734 to 57734: drawn -59.13,783.58,-131.57 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57735: drawn dx -0.48 dy -1.69 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57735 to 57735: drawn -59.61,781.89,-162.38 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57736: drawn dx -0.49 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57736 to 57736: drawn -60.10,780.21,-193.19 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57737: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57737 to 57737: drawn -60.24,780.28,-210.94 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57738: drawn dx -0.14 dy 0.07 dz -17.76 whole 17.761; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57738 to 57738: drawn -60.38,780.35,-228.70 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57739: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57739 to 57739: drawn -60.52,780.42,-246.45 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57740: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57740 to 57740: drawn -60.66,780.49,-264.20 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57741: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57741 to 57741: drawn -59.55,780.44,-276.34 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57742: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57742 to 57742: drawn -58.44,780.39,-288.48 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57743: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57743 to 57743: drawn -57.33,780.34,-300.62 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57744: drawn dx 1.12 dy -0.05 dz -12.14 whole 12.192; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57744 to 57744: drawn -56.21,780.29,-312.76 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57745: drawn dx -0.48 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57745 to 57745: drawn -56.69,780.31,-307.64 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57746: drawn dx -0.47 dy 0.02 dz 5.13 whole 5.152; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57746 to 57746: drawn -57.16,780.33,-302.51 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57747: drawn dx -0.48 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57747 to 57747: drawn -57.64,780.35,-297.39 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57748: drawn dx -0.47 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57748 to 57748: drawn -58.11,780.37,-292.27 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57749: drawn dx -44.90 dy -1.54 dz -6.56 whole 45.403; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57749 to 57749: drawn -103.01,778.83,-298.83 | world -272.04,773.00,-323.53 | col6 45.402 | rest | where table | heldBy -
+         step onto 57750: drawn dx -39.62 dy -1.37 dz -5.79 whole 40.064; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57750 to 57750: drawn -142.63,777.46,-304.62 | world -272.04,773.00,-323.53 | col6 40.060 | rest | where table | heldBy -
+         step onto 57751: drawn dx -34.33 dy -1.18 dz -5.02 whole 34.715; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57751 to 57751: drawn -176.96,776.28,-309.64 | world -272.04,773.00,-323.53 | col6 34.719 | rest | where table | heldBy -
+         step onto 57752: drawn dx -29.05 dy -1.00 dz -4.24 whole 29.375; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57752 to 57752: drawn -206.01,775.28,-313.88 | world -272.04,773.00,-323.53 | col6 29.378 | rest | where table | heldBy -
+         step onto 57753: drawn dx -23.77 dy -0.82 dz -3.47 whole 24.036; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57753 to 57753: drawn -229.78,774.46,-317.35 | world -272.04,773.00,-323.53 | col6 24.036 | rest | where table | heldBy -
+         step onto 57754: drawn dx -18.49 dy -0.64 dz -2.71 whole 18.698; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57754 to 57754: drawn -248.27,773.82,-320.06 | world -272.04,773.00,-323.53 | col6 18.695 | rest | where table | heldBy -
+         step onto 57755: drawn dx -13.20 dy -0.46 dz -1.93 whole 13.348; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57755 to 57755: drawn -261.47,773.36,-321.99 | world -272.04,773.00,-323.53 | col6 13.353 | rest | where table | heldBy -
+         step onto 57756: drawn dx -7.93 dy -0.27 dz -1.15 whole 8.017; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57756 to 57756: drawn -269.40,773.09,-323.14 | world -272.04,773.00,-323.53 | col6 8.012 | rest | where table | heldBy -
+         step onto 57757: drawn dx -2.64 dy -0.09 dz -0.39 whole 2.670; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57757 to 57757: drawn -272.04,773.00,-323.53 | world -272.04,773.00,-323.53 | col6 2.671 | rest | where table | heldBy -
+         step onto 57758: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57758 to 57765: drawn -272.04,773.00,-323.53 | world -272.04,773.00,-323.53 | col6 0.000 | rest | where table | heldBy -
+      rows at rest 39; of them with a drawn place other than the row before (also at rest): 25: ticks 57733, 57734, 57735, 57736, 57737, 57738, 57739, 57740, 57741, 57742, 57743, 57744
+OLD cea4e0a2: no line of column names
+   stack.Vince.12 of the pot at 28736: rows 28737 to 28813 (77 rows); from 28771:
+      28771 to 28771: drawn -9.41,768.94,-47.75 | world -229.51,761.00,-254.99 | col6 0.000 | path | where air | heldBy -
+         step onto 28772: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -1.58 dy 0.00 dz -1.50 whole 2.179
+      28772 to 28772: drawn -9.41,768.94,-47.75 | world -231.09,761.00,-256.49 | col6 0.000 | path | where air | heldBy -
+         step onto 28773: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -1.24 dy 6.00 dz -1.16 whole 6.236
+      28773 to 28773: drawn -9.41,768.94,-47.75 | world -232.33,767.00,-257.65 | col6 0.000 | path | where air | heldBy -
+         step onto 28774: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.88 dy 0.00 dz -0.84 whole 1.217
+      28774 to 28774: drawn -9.41,768.94,-47.75 | world -233.21,767.00,-258.49 | col6 0.000 | path | where air | heldBy -
+         step onto 28775: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.53 dy 0.00 dz -0.50 whole 0.729
+      28775 to 28775: drawn -9.41,768.94,-47.75 | world -233.74,767.00,-258.99 | col6 0.000 | path | where air | heldBy -
+         step onto 28776: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.17 dy 0.00 dz -0.16 whole 0.233
+      28776 to 28780: drawn -9.41,768.94,-47.75 | world -233.91,767.00,-259.15 | col6 0.000 | rest | where table | heldBy -
+         step onto 28781: drawn dx -0.49 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28781 to 28781: drawn -9.90,767.26,-78.56 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28782: drawn dx -0.48 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28782 to 28782: drawn -10.38,765.58,-109.37 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28783: drawn dx -0.49 dy -1.69 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28783 to 28783: drawn -10.87,763.89,-140.18 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28784: drawn dx -0.49 dy -1.68 dz -30.82 whole 30.870; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28784 to 28784: drawn -11.36,762.21,-171.00 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28785: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28785 to 28785: drawn -11.50,762.28,-188.75 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28786: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28786 to 28786: drawn -11.64,762.35,-206.50 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28787: drawn dx -0.14 dy 0.07 dz -17.76 whole 17.761; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28787 to 28787: drawn -11.78,762.42,-224.26 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28788: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28788 to 28788: drawn -11.92,762.49,-242.01 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28789: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28789 to 28789: drawn -10.81,762.44,-254.15 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28790: drawn dx 1.12 dy -0.05 dz -12.14 whole 12.192; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28790 to 28790: drawn -9.69,762.39,-266.29 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28791: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28791 to 28791: drawn -8.58,762.34,-278.43 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28792: drawn dx 1.11 dy -0.05 dz -12.13 whole 12.181; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28792 to 28792: drawn -7.47,762.29,-290.56 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28793: drawn dx -0.47 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28793 to 28793: drawn -7.94,762.31,-285.44 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28794: drawn dx -0.48 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28794 to 28794: drawn -8.42,762.33,-280.32 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28795: drawn dx -0.47 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28795 to 28795: drawn -8.89,762.35,-275.20 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28796: drawn dx -0.48 dy 0.02 dz 5.13 whole 5.152; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28796 to 28796: drawn -9.37,762.37,-270.07 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28797: drawn dx -47.12 dy 0.98 dz 2.29 whole 47.186; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28797 to 28797: drawn -56.49,763.35,-267.78 | world -233.91,767.00,-259.15 | col6 47.192 | rest | where table | heldBy -
+         step onto 28798: drawn dx -41.59 dy 0.85 dz 2.02 whole 41.648; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28798 to 28798: drawn -98.08,764.20,-265.76 | world -233.91,767.00,-259.15 | col6 41.640 | rest | where table | heldBy -
+         step onto 28799: drawn dx -36.03 dy 0.74 dz 1.75 whole 36.080; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28799 to 28799: drawn -134.11,764.94,-264.01 | world -233.91,767.00,-259.15 | col6 36.088 | rest | where table | heldBy -
+         step onto 28800: drawn dx -30.50 dy 0.63 dz 1.49 whole 30.543; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28800 to 28800: drawn -164.61,765.57,-262.52 | world -233.91,767.00,-259.15 | col6 30.536 | rest | where table | heldBy -
+         step onto 28801: drawn dx -24.95 dy 0.52 dz 1.21 whole 24.985; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28801 to 28801: drawn -189.56,766.09,-261.31 | world -233.91,767.00,-259.15 | col6 24.984 | rest | where table | heldBy -
+         step onto 28802: drawn dx -19.40 dy 0.40 dz 0.94 whole 19.427; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28802 to 28802: drawn -208.96,766.49,-260.37 | world -233.91,767.00,-259.15 | col6 19.432 | rest | where table | heldBy -
+         step onto 28803: drawn dx -13.86 dy 0.28 dz 0.68 whole 13.879; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28803 to 28803: drawn -222.82,766.77,-259.69 | world -233.91,767.00,-259.15 | col6 13.880 | rest | where table | heldBy -
+         step onto 28804: drawn dx -8.32 dy 0.17 dz 0.40 whole 8.331; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28804 to 28804: drawn -231.14,766.94,-259.29 | world -233.91,767.00,-259.15 | col6 8.328 | rest | where table | heldBy -
+         step onto 28805: drawn dx -2.77 dy 0.06 dz 0.14 whole 2.774; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28805 to 28805: drawn -233.91,767.00,-259.15 | world -233.91,767.00,-259.15 | col6 2.776 | rest | where table | heldBy -
+         step onto 28806: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28806 to 28813: drawn -233.91,767.00,-259.15 | world -233.91,767.00,-259.15 | col6 0.000 | rest | where table | heldBy -
+      rows at rest 38; of them with a drawn place other than the row before (also at rest): 25: ticks 28781, 28782, 28783, 28784, 28785, 28786, 28787, 28788, 28789, 28790, 28791, 28792
+   stack.You.9 of the pot at 57687: rows 57688 to 57765 (78 rows); from 57723:
+      57723 to 57723: drawn -58.15,786.94,-69.94 | world -269.54,773.00,-320.56 | col6 0.000 | path | where air | heldBy -
+         step onto 57724: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -1.10 dy 0.00 dz -1.30 whole 1.703
+      57724 to 57724: drawn -58.15,786.94,-69.94 | world -270.64,773.00,-321.86 | col6 0.000 | path | where air | heldBy -
+         step onto 57725: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.77 dy 0.00 dz -0.93 whole 1.207
+      57725 to 57725: drawn -58.15,786.94,-69.94 | world -271.41,773.00,-322.79 | col6 0.000 | path | where air | heldBy -
+         step onto 57726: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.47 dy 0.00 dz -0.55 whole 0.723
+      57726 to 57726: drawn -58.15,786.94,-69.94 | world -271.88,773.00,-323.34 | col6 0.000 | path | where air | heldBy -
+         step onto 57727: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.16 dy 0.00 dz -0.19 whole 0.248
+      57727 to 57732: drawn -58.15,786.94,-69.94 | world -272.04,773.00,-323.53 | col6 0.000 | rest | where table | heldBy -
+         step onto 57733: drawn dx -0.49 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57733 to 57733: drawn -58.64,785.26,-100.75 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57734: drawn dx -0.49 dy -1.68 dz -30.82 whole 30.870; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57734 to 57734: drawn -59.13,783.58,-131.57 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57735: drawn dx -0.48 dy -1.69 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57735 to 57735: drawn -59.61,781.89,-162.38 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57736: drawn dx -0.49 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57736 to 57736: drawn -60.10,780.21,-193.19 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57737: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57737 to 57737: drawn -60.24,780.28,-210.94 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57738: drawn dx -0.14 dy 0.07 dz -17.76 whole 17.761; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57738 to 57738: drawn -60.38,780.35,-228.70 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57739: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57739 to 57739: drawn -60.52,780.42,-246.45 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57740: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57740 to 57740: drawn -60.66,780.49,-264.20 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57741: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57741 to 57741: drawn -59.55,780.44,-276.34 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57742: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57742 to 57742: drawn -58.44,780.39,-288.48 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57743: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57743 to 57743: drawn -57.33,780.34,-300.62 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57744: drawn dx 1.12 dy -0.05 dz -12.14 whole 12.192; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57744 to 57744: drawn -56.21,780.29,-312.76 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57745: drawn dx -0.48 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57745 to 57745: drawn -56.69,780.31,-307.64 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57746: drawn dx -0.47 dy 0.02 dz 5.13 whole 5.152; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57746 to 57746: drawn -57.16,780.33,-302.51 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57747: drawn dx -0.48 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57747 to 57747: drawn -57.64,780.35,-297.39 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57748: drawn dx -0.47 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57748 to 57748: drawn -58.11,780.37,-292.27 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57749: drawn dx -44.90 dy -1.54 dz -6.56 whole 45.403; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57749 to 57749: drawn -103.01,778.83,-298.83 | world -272.04,773.00,-323.53 | col6 45.402 | rest | where table | heldBy -
+         step onto 57750: drawn dx -39.62 dy -1.37 dz -5.79 whole 40.064; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57750 to 57750: drawn -142.63,777.46,-304.62 | world -272.04,773.00,-323.53 | col6 40.060 | rest | where table | heldBy -
+         step onto 57751: drawn dx -34.33 dy -1.18 dz -5.02 whole 34.715; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57751 to 57751: drawn -176.96,776.28,-309.64 | world -272.04,773.00,-323.53 | col6 34.719 | rest | where table | heldBy -
+         step onto 57752: drawn dx -29.05 dy -1.00 dz -4.24 whole 29.375; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57752 to 57752: drawn -206.01,775.28,-313.88 | world -272.04,773.00,-323.53 | col6 29.378 | rest | where table | heldBy -
+         step onto 57753: drawn dx -23.77 dy -0.82 dz -3.47 whole 24.036; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57753 to 57753: drawn -229.78,774.46,-317.35 | world -272.04,773.00,-323.53 | col6 24.036 | rest | where table | heldBy -
+         step onto 57754: drawn dx -18.49 dy -0.64 dz -2.71 whole 18.698; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57754 to 57754: drawn -248.27,773.82,-320.06 | world -272.04,773.00,-323.53 | col6 18.695 | rest | where table | heldBy -
+         step onto 57755: drawn dx -13.20 dy -0.46 dz -1.93 whole 13.348; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57755 to 57755: drawn -261.47,773.36,-321.99 | world -272.04,773.00,-323.53 | col6 13.353 | rest | where table | heldBy -
+         step onto 57756: drawn dx -7.93 dy -0.27 dz -1.15 whole 8.017; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57756 to 57756: drawn -269.40,773.09,-323.14 | world -272.04,773.00,-323.53 | col6 8.012 | rest | where table | heldBy -
+         step onto 57757: drawn dx -2.64 dy -0.09 dz -0.39 whole 2.670; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57757 to 57757: drawn -272.04,773.00,-323.53 | world -272.04,773.00,-323.53 | col6 2.671 | rest | where table | heldBy -
+         step onto 57758: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57758 to 57765: drawn -272.04,773.00,-323.53 | world -272.04,773.00,-323.53 | col6 0.000 | rest | where table | heldBy -
+      rows at rest 39; of them with a drawn place other than the row before (also at rest): 25: ticks 57733, 57734, 57735, 57736, 57737, 57738, 57739, 57740, 57741, 57742, 57743, 57744
+N 5a950737: no line of column names
+   stack.Vince.12 of the pot at 28736: rows 28737 to 28813 (77 rows); from 28771:
+      28771 to 28771: drawn -9.41,768.94,-47.75 | world -229.51,761.00,-254.99 | col6 0.000 | path | where air | heldBy -
+         step onto 28772: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -1.58 dy 0.00 dz -1.50 whole 2.179
+      28772 to 28772: drawn -9.41,768.94,-47.75 | world -231.09,761.00,-256.49 | col6 0.000 | path | where air | heldBy -
+         step onto 28773: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -1.24 dy 6.00 dz -1.16 whole 6.236
+      28773 to 28773: drawn -9.41,768.94,-47.75 | world -232.33,767.00,-257.65 | col6 0.000 | path | where air | heldBy -
+         step onto 28774: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.88 dy 0.00 dz -0.84 whole 1.217
+      28774 to 28774: drawn -9.41,768.94,-47.75 | world -233.21,767.00,-258.49 | col6 0.000 | path | where air | heldBy -
+         step onto 28775: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.53 dy 0.00 dz -0.50 whole 0.729
+      28775 to 28775: drawn -9.41,768.94,-47.75 | world -233.74,767.00,-258.99 | col6 0.000 | path | where air | heldBy -
+         step onto 28776: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.17 dy 0.00 dz -0.16 whole 0.233
+      28776 to 28780: drawn -9.41,768.94,-47.75 | world -233.91,767.00,-259.15 | col6 0.000 | rest | where table | heldBy -
+         step onto 28781: drawn dx -0.49 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28781 to 28781: drawn -9.90,767.26,-78.56 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28782: drawn dx -0.48 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28782 to 28782: drawn -10.38,765.58,-109.37 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28783: drawn dx -0.49 dy -1.69 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28783 to 28783: drawn -10.87,763.89,-140.18 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28784: drawn dx -0.49 dy -1.68 dz -30.82 whole 30.870; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28784 to 28784: drawn -11.36,762.21,-171.00 | world -233.91,767.00,-259.15 | col6 30.862 | rest | where table | heldBy -
+         step onto 28785: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28785 to 28785: drawn -11.50,762.28,-188.75 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28786: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28786 to 28786: drawn -11.64,762.35,-206.50 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28787: drawn dx -0.14 dy 0.07 dz -17.76 whole 17.761; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28787 to 28787: drawn -11.78,762.42,-224.26 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28788: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28788 to 28788: drawn -11.92,762.49,-242.01 | world -233.91,767.00,-259.15 | col6 17.754 | rest | where table | heldBy -
+         step onto 28789: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28789 to 28789: drawn -10.81,762.44,-254.15 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28790: drawn dx 1.12 dy -0.05 dz -12.14 whole 12.192; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28790 to 28790: drawn -9.69,762.39,-266.29 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28791: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28791 to 28791: drawn -8.58,762.34,-278.43 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28792: drawn dx 1.11 dy -0.05 dz -12.13 whole 12.181; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28792 to 28792: drawn -7.47,762.29,-290.56 | world -233.91,767.00,-259.15 | col6 12.190 | rest | where table | heldBy -
+         step onto 28793: drawn dx -0.47 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28793 to 28793: drawn -7.94,762.31,-285.44 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28794: drawn dx -0.48 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28794 to 28794: drawn -8.42,762.33,-280.32 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28795: drawn dx -0.47 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28795 to 28795: drawn -8.89,762.35,-275.20 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28796: drawn dx -0.48 dy 0.02 dz 5.13 whole 5.152; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28796 to 28796: drawn -9.37,762.37,-270.07 | world -233.91,767.00,-259.15 | col6 5.145 | rest | where table | heldBy -
+         step onto 28797: drawn dx -47.12 dy 0.98 dz 2.29 whole 47.186; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28797 to 28797: drawn -56.49,763.35,-267.78 | world -233.91,767.00,-259.15 | col6 47.192 | rest | where table | heldBy -
+         step onto 28798: drawn dx -41.59 dy 0.85 dz 2.02 whole 41.648; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28798 to 28798: drawn -98.08,764.20,-265.76 | world -233.91,767.00,-259.15 | col6 41.640 | rest | where table | heldBy -
+         step onto 28799: drawn dx -36.03 dy 0.74 dz 1.75 whole 36.080; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28799 to 28799: drawn -134.11,764.94,-264.01 | world -233.91,767.00,-259.15 | col6 36.088 | rest | where table | heldBy -
+         step onto 28800: drawn dx -30.50 dy 0.63 dz 1.49 whole 30.543; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28800 to 28800: drawn -164.61,765.57,-262.52 | world -233.91,767.00,-259.15 | col6 30.536 | rest | where table | heldBy -
+         step onto 28801: drawn dx -24.95 dy 0.52 dz 1.21 whole 24.985; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28801 to 28801: drawn -189.56,766.09,-261.31 | world -233.91,767.00,-259.15 | col6 24.984 | rest | where table | heldBy -
+         step onto 28802: drawn dx -19.40 dy 0.40 dz 0.94 whole 19.427; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28802 to 28802: drawn -208.96,766.49,-260.37 | world -233.91,767.00,-259.15 | col6 19.432 | rest | where table | heldBy -
+         step onto 28803: drawn dx -13.86 dy 0.28 dz 0.68 whole 13.879; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28803 to 28803: drawn -222.82,766.77,-259.69 | world -233.91,767.00,-259.15 | col6 13.880 | rest | where table | heldBy -
+         step onto 28804: drawn dx -8.32 dy 0.17 dz 0.40 whole 8.331; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28804 to 28804: drawn -231.14,766.94,-259.29 | world -233.91,767.00,-259.15 | col6 8.328 | rest | where table | heldBy -
+         step onto 28805: drawn dx -2.77 dy 0.06 dz 0.14 whole 2.774; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28805 to 28805: drawn -233.91,767.00,-259.15 | world -233.91,767.00,-259.15 | col6 2.776 | rest | where table | heldBy -
+         step onto 28806: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      28806 to 28813: drawn -233.91,767.00,-259.15 | world -233.91,767.00,-259.15 | col6 0.000 | rest | where table | heldBy -
+      rows at rest 38; of them with a drawn place other than the row before (also at rest): 25: ticks 28781, 28782, 28783, 28784, 28785, 28786, 28787, 28788, 28789, 28790, 28791, 28792
+   stack.You.9 of the pot at 57687: rows 57688 to 57768 (81 rows); from 57723:
+      57723 to 57723: drawn -58.15,786.94,-69.94 | world -269.54,773.00,-320.56 | col6 0.000 | path | where air | heldBy -
+         step onto 57724: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -1.10 dy 0.00 dz -1.30 whole 1.703
+      57724 to 57724: drawn -58.15,786.94,-69.94 | world -270.64,773.00,-321.86 | col6 0.000 | path | where air | heldBy -
+         step onto 57725: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.77 dy 0.00 dz -0.93 whole 1.207
+      57725 to 57725: drawn -58.15,786.94,-69.94 | world -271.41,773.00,-322.79 | col6 0.000 | path | where air | heldBy -
+         step onto 57726: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.47 dy 0.00 dz -0.55 whole 0.723
+      57726 to 57726: drawn -58.15,786.94,-69.94 | world -271.88,773.00,-323.34 | col6 0.000 | path | where air | heldBy -
+         step onto 57727: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx -0.16 dy 0.00 dz -0.19 whole 0.248
+      57727 to 57732: drawn -58.15,786.94,-69.94 | world -272.04,773.00,-323.53 | col6 0.000 | rest | where table | heldBy -
+         step onto 57733: drawn dx -0.49 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57733 to 57733: drawn -58.64,785.26,-100.75 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57734: drawn dx -0.49 dy -1.68 dz -30.82 whole 30.870; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57734 to 57734: drawn -59.13,783.58,-131.57 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57735: drawn dx -0.48 dy -1.69 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57735 to 57735: drawn -59.61,781.89,-162.38 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57736: drawn dx -0.49 dy -1.68 dz -30.81 whole 30.860; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57736 to 57736: drawn -60.10,780.21,-193.19 | world -272.04,773.00,-323.53 | col6 30.862 | rest | where table | heldBy -
+         step onto 57737: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57737 to 57737: drawn -60.24,780.28,-210.94 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57738: drawn dx -0.14 dy 0.07 dz -17.76 whole 17.761; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57738 to 57738: drawn -60.38,780.35,-228.70 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57739: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57739 to 57739: drawn -60.52,780.42,-246.45 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57740: drawn dx -0.14 dy 0.07 dz -17.75 whole 17.751; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57740 to 57740: drawn -60.66,780.49,-264.20 | world -272.04,773.00,-323.53 | col6 17.754 | rest | where table | heldBy -
+         step onto 57741: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57741 to 57741: drawn -59.55,780.44,-276.34 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57742: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57742 to 57742: drawn -58.44,780.39,-288.48 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57743: drawn dx 1.11 dy -0.05 dz -12.14 whole 12.191; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57743 to 57743: drawn -57.33,780.34,-300.62 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57744: drawn dx 1.12 dy -0.05 dz -12.14 whole 12.192; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57744 to 57744: drawn -56.21,780.29,-312.76 | world -272.04,773.00,-323.53 | col6 12.190 | rest | where table | heldBy -
+         step onto 57745: drawn dx -0.48 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57745 to 57745: drawn -56.69,780.31,-307.64 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57746: drawn dx -0.47 dy 0.02 dz 5.13 whole 5.152; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57746 to 57746: drawn -57.16,780.33,-302.51 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57747: drawn dx -0.48 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57747 to 57747: drawn -57.64,780.35,-297.39 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57748: drawn dx -0.47 dy 0.02 dz 5.12 whole 5.142; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57748 to 57748: drawn -58.11,780.37,-292.27 | world -272.04,773.00,-323.53 | col6 5.145 | rest | where table | heldBy -
+         step onto 57749: drawn dx -34.17 dy -1.17 dz -4.99 whole 34.552; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57749 to 57749: drawn -92.28,779.20,-297.26 | world -272.04,773.00,-323.53 | col6 34.552 | rest | where table | heldBy -
+         step onto 57750: drawn dx -31.20 dy -1.08 dz -4.56 whole 31.550; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57750 to 57750: drawn -123.48,778.12,-301.82 | world -272.04,773.00,-323.53 | col6 31.548 | rest | where table | heldBy -
+         step onto 57751: drawn dx -28.22 dy -0.97 dz -4.12 whole 28.536; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57751 to 57751: drawn -151.70,777.15,-305.94 | world -272.04,773.00,-323.53 | col6 28.543 | rest | where table | heldBy -
+         step onto 57752: drawn dx -25.26 dy -0.87 dz -3.70 whole 25.544; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57752 to 57752: drawn -176.96,776.28,-309.64 | world -272.04,773.00,-323.53 | col6 25.538 | rest | where table | heldBy -
+         step onto 57753: drawn dx -22.28 dy -0.77 dz -3.25 whole 22.529; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57753 to 57753: drawn -199.24,775.51,-312.89 | world -272.04,773.00,-323.53 | col6 22.534 | rest | where table | heldBy -
+         step onto 57754: drawn dx -19.32 dy -0.67 dz -2.82 whole 19.536; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57754 to 57754: drawn -218.56,774.84,-315.71 | world -272.04,773.00,-323.53 | col6 19.529 | rest | where table | heldBy -
+         step onto 57755: drawn dx -16.34 dy -0.56 dz -2.39 whole 16.523; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57755 to 57755: drawn -234.90,774.28,-318.10 | world -272.04,773.00,-323.53 | col6 16.525 | rest | where table | heldBy -
+         step onto 57756: drawn dx -13.37 dy -0.46 dz -1.96 whole 13.521; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57756 to 57756: drawn -248.27,773.82,-320.06 | world -272.04,773.00,-323.53 | col6 13.520 | rest | where table | heldBy -
+         step onto 57757: drawn dx -10.40 dy -0.36 dz -1.52 whole 10.517; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57757 to 57757: drawn -258.67,773.46,-321.58 | world -272.04,773.00,-323.53 | col6 10.516 | rest | where table | heldBy -
+         step onto 57758: drawn dx -7.43 dy -0.26 dz -1.08 whole 7.513; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57758 to 57758: drawn -266.10,773.20,-322.66 | world -272.04,773.00,-323.53 | col6 7.511 | rest | where table | heldBy -
+         step onto 57759: drawn dx -4.45 dy -0.15 dz -0.65 whole 4.500; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57759 to 57759: drawn -270.55,773.05,-323.31 | world -272.04,773.00,-323.53 | col6 4.507 | rest | where table | heldBy -
+         step onto 57760: drawn dx -1.49 dy -0.05 dz -0.22 whole 1.507; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57760 to 57760: drawn -272.04,773.00,-323.53 | world -272.04,773.00,-323.53 | col6 1.502 | rest | where table | heldBy -
+         step onto 57761: drawn dx 0.00 dy 0.00 dz 0.00 whole 0.000; world dx 0.00 dy 0.00 dz 0.00 whole 0.000
+      57761 to 57768: drawn -272.04,773.00,-323.53 | world -272.04,773.00,-323.53 | col6 0.000 | rest | where table | heldBy -
+      rows at rest 42; of them with a drawn place other than the row before (also at rest): 28: ticks 57733, 57734, 57735, 57736, 57737, 57738, 57739, 57740, 57741, 57742, 57743, 57744

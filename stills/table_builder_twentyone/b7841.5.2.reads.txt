@@ -35,3 +35,38 @@ ROUND 1, NAMED BEFORE IT IS MADE
     whole count of 6 mm.
  b4 after the step each piece has exactly 8 more rows
     at rest and no further move.
+
+ROUND 1 MADE 1:36:34 PM MT: the tool exit 0, 393 lines
+(raw b7841g.raw.txt beside this). Written 1:37:14 PM MT.
+FALLEN, written before anything further:
+ b3 FELL: the step is of the DRAWN place alone. The
+    world's place does not move on it (0.000): the world
+    has stack.Vince.12 at rest from tick 28,776, where
+    "table"; what is drawn stands still to 28,780 and
+    goes 30.86 mm on 28,781 (dx -0.49, dy -1.68, dz
+    -30.81). No whole count of 6 mm in height.
+ b4 FELL: after that step the piece has 32 more rows on
+    the top's print, 24 of them with the drawn place
+    still going; the drawn reaches the world's place on
+    28,805; 8 still rows follow (28,806 to 28,813).
+ STOOD: b1 (a1: b7650.paper.txt line 19; b7836.5.
+ paper.txt lines 45, 51, 67, 68, 69).
+ b2: on the top and on N the rows about the step read as
+ forecast; OLD's block ran past what my screen kept, so
+ it is checked below before I write "the same".
+
+ROUND 2, NAMED BEFORE IT IS MADE (my own raw and papers)
+ a3 the raw cut in three by its lines beginning TOP, OLD
+    and N (awk into /tmp/b7841g.top, .old, .n, the label
+    line left out); wc -l of each; diff of top against
+    old and of top against n, the count of differing
+    lines and the first 6 of each (cut -c1-150)
+ a4 sed -n '15,23p' /home/user/prints/b7650.paper.txt
+ a5 sed -n '43,52p;65,70p' /home/user/prints/
+    b7836.5.paper.txt
+ FORECAST
+ c1 top and OLD are the same in every line; top and N
+    differ only in stack.You.9's rows from 57,749 on.
+ c2 my paper of B7836 (5) names the two rows as rows at
+    rest that step, without saying that it is the drawn
+    place alone that goes while the world's stands.
