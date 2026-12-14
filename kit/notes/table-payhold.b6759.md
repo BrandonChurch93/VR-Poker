@@ -10462,3 +10462,16 @@ No start. Nothing typed under src. Nothing named, offered or laid. No bar MET. A
 READS, named here: (a) the kept dump (/dev/shm/b6484/dump.night.list.on0743e0b4.jsonl, 42,074 rows): for the men's stamps of kind ante, bet, call, raise (one stamp = one seed, seat, kind, first): the count of stamps by kind and by "of" (the pieces in the push); (b) rg -n "Stacks" config/showcase.json (at most 14 lines cut to 160): the sizes the rules are given; (c) only if (a) and (b) do not agree: rg -n "raise" src/game/game.ts (at most 12 lines), a read, not mine.
 FORECAST, before: (a) ante: all of 1; bet: 1 and 2; call: 1, 2, 3, 4, 6 and the 30 of five (keys); raise: 2, 3, 4, 6, never 1 and never 5; the 3,400 men's pushes of 45.382 come again as the sum of the four kinds; (b) the config gives an ante of 1, a bet of 1 and 2 (before and after the draw), a raise that doubles, and keysMatchStacks 5.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.490 (1:53:07 PM MT, Dec 14) entry 15, result: the kept dump's 3,400 men's pushes by kind and size; l.157's sizes stand by a second road; no start
+READ (a) (kit/notes/b7798/sum68.py, sum68.out.txt; the kept dump, 24 nights on 0743e0b4): 3,400 stamps, 5,483 rows (Donnie 1,337, Vince 1,007, Sal 1,056):
+- ante: 1,200, all of 1.
+- bet: 606: 288 of 1, 318 of 2.
+- call: 1,221: 614 of 1, 485 of 2, 88 of 4, 30 of 5, 4 of 6. None of 3.
+- raise: 373: 142 of 2, 15 of 3, 188 of 4, 28 of 6. None of 1, none of 5.
+Each stamp's rows equal its "of" (no push is cut in two).
+READ (b) config/showcase.json: l.546 anteStacks 1; l.547 betStacksBeforeDraw 1; l.548 betStacksAfterDraw 2; l.569 keysMatchStacks 5 (and l.545 startStacks 15, l.1295 fineStacks 1). (c) not made: (a) and (b) agree.
+FOUND: a man's push holds 1, 2, 3, 4 or 6 pieces at a betting round and 5 only at the keys (30 calls of 5 in 24 nights): l.157's sizes stand, now by the dump's own count and not by the rules read weakly. The largest push is 6: 32 in 24 nights (28 raises, 4 calls). A push of 3 is a raise only (15). The 3,400 and the 5,483 of 45.382 and 45.393 come again.
+FORECAST (45.489) beside it: ante all of 1: STOOD. Bet 1 and 2: STOOD. "Call: 1, 2, 3, 4, 6 and the 30 of five": FELL for 3 (no call of 3); the rest STOOD. Raise 2, 3, 4, 6, never 1, never 5: STOOD. The 3,400 again: STOOD. Config ante 1, bet 1 and 2, keys 5: STOOD; "a raise that doubles": not in these lines, NOT READ.
+STAYS: no push of five or six has been drawn or printed; their rises are BY SUM (sum34), NOT MEASURED.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
