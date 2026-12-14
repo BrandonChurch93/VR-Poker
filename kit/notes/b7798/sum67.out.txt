@@ -1,0 +1,6 @@
+row 100 first column over 24: 462 ; sum at 440, 460, 470, 480, 500: [0, 0, 199, 191, 178]
+row 400 first column over 24: 463 ; sum at 440, 460, 470, 480, 500: [0, 0, 113, 158, 194]
+row 765 first column over 24: 461 ; sum at 440, 460, 470, 480, 500: [0, 0, 214, 219, 223]
+row 1100 first column over 24: 455 ; sum at 440, 460, 470, 480, 500: [0, 231, 230, 234, 240]
+row 1430 first column over 24: 460 ; sum at 440, 460, 470, 480, 500: [0, 125, 274, 276, 269]
+all rows: least 455 most 468 median 461
