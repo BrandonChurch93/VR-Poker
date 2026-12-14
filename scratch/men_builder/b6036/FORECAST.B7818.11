@@ -1,0 +1,13 @@
+FORECAST.B7818.11 (men_builder, 11:44 AM MT, Dec 14): for B7822 (ii-c), why 3 of Sal's 12 looks differ (C99); pushed before the reads by file. No start. NOT TYPED.
+C101 (a correction, the pushed file is not rewritten): C100 in PAPER.B7818.10 is WITHDRAWN. The 332 pushes of PAPER.B7818.3 held no top up (SUM on my print's ONE lines: 105 + 103 + 107 + 17 = 332); the 3 top ups of 20 stand beside them. PAPER.B7818.3 and my mail of 11:37 AM stand as they were.
+SUM ALREADY MADE on my own print (no repo file read): Sal's cards reach his hand at count 37 on looks 1, 2, 4, 5, 7, 8, 9, 11, 12 and at count 117 on looks 3, 6, 10. The three are exactly his looks of variant 1; the nine are variants 0 (looks 2, 5, 7, 9, 11) and 2 (looks 1, 4, 8, 12). Every look is 80 counts long. Also on look 9: fan at 37, back in the row at count 93, in the air at 94, lying at 103, in the hand again at 365.
+READS, at most 200 lines, cut at 230 letters:
+- rg -n in src/scenes/sal (no json) for: "look at his cards", lookVariant, variant === 1, pickUp, picks up, takeCards, cardsUp, fanAt; 40 lines at most.
+- rg -n in src/scenes/table/index.ts and src/scenes/table/cards.ts for: toFan, manFan, takesUp, pickUp, "look at his cards", 37, isActing, actionOf; 40 lines at most.
+- the bodies around what those find, 100 lines at most.
+- rg -n in config/showcase.json or the men's actions list for the three variants of "look at his cards" (the file that names them, 20 lines at most).
+FORECAST
+- G1. The count is made from the variant: variants 0 and 2 of Sal's look lift the cards (a mark or a step 37 counts in); variant 1 looks at them where they lie (a peek) and has no such mark, so the cards go to his hand 37 counts after the look ENDS (80 + 37 = 117).
+- G2. So C99 is a made thing of the variant, not a slip of the seed: it comes on every look of variant 1, on any night.
+- G3. Look 9's laying down (93 to 103) and taking up again (365) is another action of Sal's between (he is the dealer); UNKNOWN which until read; by this forecast it may stay NOT READ.
+- The other side, named so it is no unforecast end: if the three variants are one clip and the 80 comes from a gate (the rows gate, Sal alone), G1 FALLS and the why is the gate.
