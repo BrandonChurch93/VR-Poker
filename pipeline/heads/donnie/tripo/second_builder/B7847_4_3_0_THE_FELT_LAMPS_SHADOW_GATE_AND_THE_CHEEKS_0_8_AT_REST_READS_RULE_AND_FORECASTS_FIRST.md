@@ -68,4 +68,33 @@ F263. Summed, the gate closes SOME of the 0.8 and not all: 0.2 to
 0.6 of it at the middle of the bracket; the bracket's two ends
 do not both lie on one side of "all".
 
+[Added 1:42 PM MT, BEFORE the sum is run; the words above kept.
+MISSES, first: (1) F261 is ALREADY SEEN TO FALL, before the tool
+ran: my own kept json of B7803 (read 3) prints the cheek box's
+light with the felt at 0 as 0.715 of as it stands, so the felt's
+share is near 0.285 in lightness, not 0.02 to 0.10. I leave F261
+as written and FALLEN. So F263 is no longer blind either: with a
+share that large the gate CAN carry far more than the 0.8, and
+the bracket will be wide. (2) A read I did not name: the gate's
+bounds (0.015, 0.24) are in the shader's own units, and my px
+before tone are those times the page's exposure. So:
+read 5. The exposure, by key, from config/look.json on the tree.
+Reads 1 and 2 are made: line 1504 as I had it; Donnie's
+feltStrength 0.14, shadowHi 0.24, shadowLo 0.015 (lines 160 to
+164); the lamp's colour #ffe6c2 (config/look.json line 9); the
+uniform is that colour times the least of 1 and the lamp's
+level (line 1527), the lamp's strength (9.0) is NOT in it.
+THE TOOL: b7847.felt.py, pushed with this bracket, before it
+runs. The stills: A (the film twin at rest, felt 0.14), F0 and
+F10 of B7638 (felt 0 and 1.40), MF (drawn, film, rest). The px:
+the cheek box at rest, unburnt in A, MF and F0; dark px out by
+the twin's green, one set for every read. L = lam times the
+lightness of the px with the felt at 0, over the exposure; lam
+0 to 1 printed at nine steps; and the least lam at which the
+gate alone closes the whole gap in levels. The paint's factor on
+L: the paint truly laid under each px, weighted by the F0 px's
+own channels. NOT in the sum, by name: the specular light; the
+wrap and the other lines the block adds after the felt; whether
+the direct light's channels are the F0 px's.]
+
 No bar MET. Nothing named, offered or laid.
