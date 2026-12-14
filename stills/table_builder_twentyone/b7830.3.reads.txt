@@ -40,3 +40,37 @@ FALLEN, written before any further read or run:
  m4 FELL: the 2 pairs of N stand on the pots at 15,661 and
     48,545, not on 52,447 or 62,095.
  m1, m5 STOOD.
+
+THIRD OF MY ORDER, named 12:26:40 PM MT: RULE R AND RULE M BY NAME
+ THE TOOL: /tmp/b7824n.py, parsed (ast.parse, exit 0),
+ pushed beside this as b7824n.py.txt before it is run. It
+ reads my two prints and writes nothing but its own print.
+ (a) Rule R of B7810 6 laid on N again in memory, as
+     /tmp/b7810f.py lays it (79 rows by that paper). On N
+     as printed and on S_N: the pairs of one pile both at
+     their end under 6 mm apart in height; the pairs of one
+     pile that stand the other way round in height before
+     the last tick; the pieces first drawn at their end
+     under one already at its end. The heights of
+     stack.Donnie.17 and stack.Vince.14 of the pot at 48,545
+     on ticks 48,574 to 48,584 under R.
+ (b) Rule M of 9f5d3b95 on N as printed: the pieces with a
+     drop over 6 mm on the end tick, and the piece each was
+     lifted over on the tick before.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824n.py > b7824n.raw.txt
+ FORECAST
+ n1 rule R changes 79 rows of N.
+ n2 pairs of one pile at one height: N 7, S_N 1; the one
+    left is stack.Donnie.0 and stack.Sal.9 of the pot at
+    52,447, still so at the last tick.
+ n3 pairs the other way round before the last tick: N 2 to
+    9, among them Donnie.17 and Vince.14 of 48,545; S_N 0
+    to 2, and that pair not among them.
+ n4 first drawn at its end under one already at its end: N
+    2 (as c0f2a950's print); S_N 1 or 2, stack.You.6 of
+    15,661 among them.
+ n5 under M on N 2 pieces drop over 6 mm on the end tick;
+    stack.You.6 is not one; each was lifted over a piece of
+    ANOTHER pile (middles 25 mm or more apart flat).
+ n6 EXIT 0 inside 60 s.
