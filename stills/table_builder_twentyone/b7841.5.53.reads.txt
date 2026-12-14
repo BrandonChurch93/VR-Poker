@@ -25,3 +25,34 @@ LOOKS AND ONE COUNT, NAMED BEFORE THEY ARE MADE:
  i3 fields 1 to 5 of a row are tick, id, nth, the
     thing's place in mm and the drawn place in mm,
     as in the three prints my tools read.
+
+THE COUNT AND THE LOOKS MADE 3:37:25 PM MT; written
+ 3:37:52 PM MT.
+FALLEN, written before anything further:
+ i2 FELL for one of the two prints: b7363.1's has 1
+    PUSH line (the pot at 15,661 alone; 2,996 lines).
+    b7494.p4's has the 12 (14,206 lines).
+ i1 STOOD (1679c4e3 against OLD: onmove.ts alone, 43
+ lines). i3 STOOD (12 fields; the first five as
+ forecast).
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841av.py
+ (pushed with this line as b7841av.py.txt; tool as on
+ other prints, with the drawn's leaving ticks by pot;
+ parsed, "parse ok"; a parse is not a start). ONE
+ run: python3 /tmp/b7841av.py > /home/user/prints/
+ b7841av.raw.txt, then the raw's lines whole, at most
+ 50, each cut at 220. Nothing beside it.
+ THE PRINTS: the top's tenth; A, /home/user/prints/
+ b7494.p4.potcast.1679c4e3.s2.ticks.txt; OLD's.
+ FORECAST
+ j1 on A, in the six pots, the drawn leaves on OLD's
+    ticks: the same least, most and count of
+    different ticks in each (5 to 101 on 33; 4 to 41
+    on 14; 3 to 50 on 17; 4 to 44 on 15; 2 to 32 on
+    11; 2 to 35 on 12).
+ j2 on A no pair-tick of the six pots holds a piece
+    AHEAD.
+ j3 on A the pair-ticks of the six pots are between
+    2,000 and 8,000 (the top 23,196; OLD 1,476).
+ j4 on A the pair-ticks of the other six pots are
+    within 100 of OLD's 2,374.
