@@ -27,7 +27,8 @@ nothing painted, no setting chosen.
    352 of 356; there 355). That three px move parts one and two
    by 0.002 is my guess of the cause, NOT read.
 5. [Mended in place after the push at 525c462e3: eight table
-   rows stood over 76 columns (a ninth mended after); I had left table rows out of my
+   rows stood over 76 columns (a ninth mended after, and this
+   line itself a third time); I had left table rows out of my
    own width check. The lights' table is now two, cheek and jaw;
    one row's label is shortened. No number changed.]
 
