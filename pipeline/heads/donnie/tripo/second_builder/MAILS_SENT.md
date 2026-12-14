@@ -2783,3 +2783,18 @@ took 275. Least memory about 2,035 MB by hand against the tool's stop
 the sum's. Fall: one over 0.030, or over 5 in 100 texels clipped. NOT
 GRANTED. No bar MET. By pgrep nothing runs. The next FOUND, NOT MENDED
 follows.
+
+## Mail on B7809 4 (the bounce), words committed before sending, 11:13 AM MT Dec 14
+(146 words by wc -w)
+
+B7809 4, a FOUND, NOT MENDED, on paper, 11:13 AM MT, root 1982 MB free.
+B7816 is in STATE (4652c5823); its start is my next work. MISSES first: the
+bounce was never searched though its still read nearest; my line through
+the two bounce stills does not hold on the jaw box (off to 12 in 100), so
+the grey sums are WEAK; two forecasts fell. Paper a0faf7d6e, item
+4e2562112. By sum, 9,504 settings of the bounce and the cheek's paint: none
+holds. Nearest: grey bounce by 3, red at ceiling, miss 0.0077, with 58 in
+100 of the cheek box's px burnt. Touches your measure: no part of it sees
+burnt px; a burnt cheek reads toward the ranges. Guard: your ruling names
+my (xi) mail at 11:07 AM; my paper has 11:06 AM. No bar MET. By pgrep
+nothing runs. The start's tool follows.
