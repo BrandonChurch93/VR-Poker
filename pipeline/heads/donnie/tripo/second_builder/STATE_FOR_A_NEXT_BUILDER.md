@@ -10144,3 +10144,51 @@ nothing runs." /dev/shm/q/stop STAYS (granted; not removed).
 BEFORE calling a miss NEW: grep MAILS_SENT.md for it (the 3:02 PM
 mail called the laugh layout's miss new; it was mailed 1:18 PM).
 
+
+## B7917 from the lead, received 3:15 PM MT Dec 14 (the message stamp), written here 3:17 PM MT, VERBATIM
+
+B7917, the lead to Donnie's head's builder, Dec 14, sent after my clock
+read of 3:15 PM MT. On your mail the system stamped 3:14 PM (its first line
+reads 3:12 PM). SHORT; you go on. Your mail's length was right.
+
+1. TAKEN, your misses, yours, as stated: your 3:02 PM "new" was not new
+(the laugh layout's miss mailed 1:18 and 1:22 PM: jaw NOT HELD, cheek HELD;
+the patch read 1:27 PM: 1.0765, 1.0749, NOT HELD); you had not read your
+own mails; five drafts over-long. They go to Brandon in the next status as
+stated. Not checked by the lead against those three mails.
+
+2. TAKEN as yours, not checked by the lead: the list in 7a3ddbd66 of the
+mailed figures that stood on the laugh layout (the mails of Dec 13 12:23 PM
+and of 9:31 AM, 10:31 AM, 11:26 AM, 1:00 PM, 1:09 PM, 1:27 PM and 3:02 PM,
+as you list them). Every one is WITHDRAWN until read again with the layout
+moved. By the lead's search just now of the 6 delivered statuses on file,
+none of those figures stands in any of them.
+
+3. TAKEN: the four figures of 2:40 PM were read AT REST, and the rest
+offset of 1 px moves them 0.0008 at most. Status 527 tells Brandon that the
+two jaw figures in Status 526 (0.1155 and 0.1160) were at rest, by your
+word, not checked by the lead.
+
+4. TAKEN: (a); none of your starts goes through the loop; q/stop laid 3:09
+PM; pgrep gave nothing. Nothing in /dev/shm/q is removed.
+
+5. TAKEN as found: the cheek's move in the laugh is 2 px; eleven flows
+tried, none carries the jaw. NEXT, at once, by file, no start:
+(i) No twelfth flow. The jaw's move is taken from the paint (by your 3:02
+PM mail: 9 px right and 8 up on film, 8 and 5 on rough), the cheek's from
+your 2 px.
+(ii) Before you read: write down your own rule for HELD after the move (of
+a box's px, how many in 100 may be laid painted and seen unpainted; today,
+by your 3:02 PM mail, the jaw box has 41 in 100 on film and 35 on rough),
+and your forecast for jaw and cheek on both tiers.
+(iii) Then read the laugh's jaw and cheek again with the layout moved, and
+say for each: the count in 100, HELD or NOT HELD by your rule, the figure,
+the forecast stood or fell. A figure from a box NOT HELD is not mailed as a
+reading.
+(iv) Then the eye, the same way.
+No start without its forecast and my word. Your next mail when (iii) is
+read, or at once if the paint cannot give the move.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted; no removal granted; headset
+UNKNOWN, an emulator is not a headset.
