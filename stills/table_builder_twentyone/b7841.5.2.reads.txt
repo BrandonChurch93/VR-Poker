@@ -70,3 +70,36 @@ ROUND 2, NAMED BEFORE IT IS MADE (my own raw and papers)
  c2 my paper of B7836 (5) names the two rows as rows at
     rest that step, without saying that it is the drawn
     place alone that goes while the world's stands.
+
+ROUND 2 MADE 1:37:18 PM MT. Written 1:38:00 PM MT. Nothing fell.
+ c1 STOOD: top against OLD: 0 differing lines of 128;
+    top against N: 50 differing lines, the first 6 of
+    them stack.You.9's (its count of rows, and its rows
+    from 57,749); the other 44 were not printed.
+ c2 STOOD: 66619fa3 FOUND c says "Two pieces AT REST
+    step 30.862 mm in one tick" and no word that the
+    world's place stands. My paper of B7650 (lines 15 to
+    22) HAD told it: "the drawn stands where it lay",
+    "Vince.12 of the same pot stands alike, goes on from
+    28,781 and ends drawn at the world's place", and
+    that my probe cut three pieces (Sal.4 from tick
+    28,738, Donnie.14 from 28,744, Donnie.8 from 57,692)
+    "at rest + 7, before the hand came. Where they are
+    drawn after: UNKNOWN by a print."
+
+A SECOND TOOL, /tmp/b7841h.py (pushed beside this as
+b7841h.py.txt), parsed, not yet run. THE RULE: on the
+three ticks prints (top B7715, OLD B7640, N B7599), over
+every piece of every pot: the pieces whose LAST row has
+a drawn place other than the world's, each with its
+pot, last tick, both places, how far apart, at most 20
+a print. Run as: python3 /tmp/b7841h.py >
+/home/user/prints/b7841h.raw.txt; one run.
+ FORECAST
+ d1 200 pieces and 12 pots on each print.
+ d2 three such pieces on each print, the same three:
+    stack.Sal.4 and stack.Donnie.14 of the pot at
+    28,736, stack.Donnie.8 of the pot at 57,687; each
+    over 100 mm from where the world has it.
+ d3 neither stack.Vince.12 nor stack.You.9 is among
+    them.

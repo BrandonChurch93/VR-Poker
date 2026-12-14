@@ -1,0 +1,26 @@
+# B7841 5, my list, entry 2: by sum on my own prints, no start. Over every piece of every pot on the ticks prints of the
+# joined top (07307998, B7715), OLD (cea4e0a2, B7640) and N (5a950737, B7599): the pieces whose LAST row has a drawn place
+# other than the world's (my probe closed the piece with what is drawn not yet where the world has it), each with its pot,
+# last tick, the two places, how far apart, and the count of its last rows with no step of the drawn. BESIDE EVERY NUMBER:
+# my probe gives a piece no further row after 8 still counts at rest. Print only.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+FILES=(('TOP 07307998',P+'b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+def xyz(s): return [float(v) for v in s.split(',')]
+for label,F in FILES:
+    rows=defaultdict(dict); pot=None; pots=0
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            w=c[0].split(' pot at '); pot=w[1].split(' ')[0] if len(w)>1 else '?'; pots+=1; continue
+        if pot and c[0].isdigit() and len(c)>10: rows[(pot,c[1])][int(c[0])]=c
+    off=[]
+    for k,r in rows.items():
+        t=max(r); c=r[t]
+        if c[4]!=c[3]:
+            a=xyz(c[4]); b=xyz(c[3]); still=0; u=t
+            while u-1 in r and r[u-1][4]==r[u][4]: still+=1; u-=1
+            off.append((int(k[0]),k[1],t,c[4],c[3],math.dist(a,b),still,c[6],c[10]))
+    print('%s: %d pots, %d pieces; pieces whose last row has a drawn place other than the world\'s: %d'%(label,pots,len(rows),len(off)))
+    for o in sorted(off)[:20]: print('   pot %d %s: last row %d, drawn %s, world %s, %.2f mm apart, %d rows before it with the same drawn place, %s, where %s'%o)
