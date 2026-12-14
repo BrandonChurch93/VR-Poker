@@ -21003,3 +21003,45 @@ light; this sum cannot part them. ONE start NAMED, NOT made:
 film, rest, the drawn head, the felt at 0, about 100 s, no
 make. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7852 7, own list: the gate with a floor, both boxes, written 1:52 PM MT Dec 14: item 391
+Item 391 (B7852 7, own list; B7847 4 (iii) again): WITH ONE
+FLOOR OF 0.13 UNDER THE DIRECT LIGHT THE FELT GATE MAKES THE
+CHEEK'S WHOLE 0.8 AT REST, PLACE AND SIZE, AND 0.57 OF THE
+JAW'S RISE. FITTED, NOT BLIND: NO PROOF. Film, at rest. Rules
+911474f37 (b7852.jawfelt.py, F267 to F270) and a77ed1310
+(b7852.floor.py, F271 to F273); paper B7852_7_2_3_WITH_ONE_FLO
+OR_OF_0_13_UNDER_THE_DIRECT_LIGHT_THE_FELT_GATE_MAKES_THE_CHEE
+KS_WHOLE_0_8_AT_REST_AND_0_57_OF_THE_JAWS_RISE_FITTED_NOT_BLIN
+D_NO_PROOF.md with three jsons at 6a12aae64; brackets on
+B7827_1_1 and B7827_5_5_2_1 at a86438867; the roll-up of 1:52
+PM, words 240f66b91, SENT.
+MISSES, first: the floor is one free number set after two
+outputs were read; F269 fell in part, F273 FELL (no floor
+makes the jaw's lightest third, short by 0.027 to 0.048 before
+tone); F268 stood as worded and holds nothing (the even
+model's ratio blows up on the jaw, 55 on a third:
+b7852.jawfelt.py's lam rows on the jaw are not to be used);
+the knee, the specular light and the wrap are not in the sums;
+at a floor of 0.13, 222 of the cheek's 355 px read under it
+with the felt at 0, so it is not one light under every px; the
+roll-up's first two tries failed the word gate (163, 156, 150)
+and were not sent.
+FOUND: the jaw box at rest: the felt is 0.1150, 0.1146, 0.1149
+of its light; its px read 0.1973 to 0.3799 with the felt at 0
+(lit); drawn over paint laid before tone 1.0321, 1.0300,
+1.0299, in levels 1.0123. By thirds of the px's light the move
+grows with the light on BOTH boxes: jaw green 1.0117, 1.0271,
+1.0483; cheek 1.0012, 0.9973, 0.9374. With L = the px's
+lightness with the felt at 0 less c: the stills bound c from
+below at 0.12 (under it, cheek px the gate would hold shut
+still show felt); at c 0.13 the cheek's model in levels is
+0.9919 against the drawn 0.9921 (1.03 of the gap) and by
+thirds 1.0000, 0.9999, 0.9387; the jaw's is 1.0070 against
+1.0123 (0.57). At c 0.12: 1.22 and 0.69; at 0.14: 0.87 and
+0.45; at 0.16: 0.59 and 0.27. By hand the gate's 0.7 in 100
+and the knee's 0.6 by file make 1.3 against the jaw's 1.2; not
+summed together. OWED, next: the knee by thirds with the gate
+in. ONE start NAMED, not made (the drawn head, the felt at 0,
+film, rest, about 100 s). No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
