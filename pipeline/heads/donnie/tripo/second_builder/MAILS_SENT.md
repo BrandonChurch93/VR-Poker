@@ -2718,3 +2718,18 @@ alone, a knife edge, WEAK. A strength a tier (film 1.36, rough 1.62) holds
 four with room 0.011 to 0.022. Part two unmoved at every strength. Five
 forecasts of five stood. No bar MET. By pgrep nothing runs. (vii) and
 (viii) follow.
+
+## Mail on B7803, words committed before sending, 10:47 AM MT Dec 14
+(147 words by wc -w)
+
+B7803 4 done on paper, 10:47 AM MT, root 1990 MB free. MISSES first: eight
+forecasts fell, whole or half: felt and wrap both favour the CHEEK box; the
+felt is no line in its strength (3 in 100 off), so all below is WEAK; film
+at rest only. Paper ac5f1d608, item 2bdce74f5. (vii) By file: no number. By
+kept stills the rest reads 1.00 at l.160 feltStrength about 0.25, or l.890
+wrap about 0.25; but the rest at 1.00 holds neither part. (viii) Three of
+8,910 settings hold all four: felt 0.48 (now 0.14), wrap as it stands,
+cheek red by 1.35 (the paint's ceiling), green-and-blue by 1.09; room
+0.0001: a knife edge, the sum cannot say it holds. One owner alone: none
+(least miss: paint 0.027, light 0.023). NOT TYPED, NOT PAINTED. No bar MET.
+By pgrep nothing runs. The next FOUND, NOT MENDED follows.
