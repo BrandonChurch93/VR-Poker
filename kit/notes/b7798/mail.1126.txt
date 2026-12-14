@@ -1,0 +1,26 @@
+DISK: 1,823 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part: the player's own push of five on the world's path, which by file (11:24:56 AM's mail) is the drawn one.
+FOUND: by sum, weak: into an empty pot 9 rises of the pile under a stack's end on one count, on 4 of the 5 stacks, of 6 mm (8) and 12 mm (1), all in the slide; into a pot where five lie at rest, 1 rise of 6 mm. One of three forecasts FELL.
+PAPER: agent/blender-table-trial-payhold0743 e6b0bc333a589f455218f7e4f353246f67a25346 (45.346; the sum named with its forecast in 45.345 at 2d3c9b5d9a5629e45bb4a017cf1aa9f0d1d6548e, pushed first). Files: kit/notes/b7798/sum34.py, sum34.out.txt.
+GUARD: none found.
+
+THE SUM (one road; zero starts; no file of the men's opened). TAKEN: You's spots (-0.32, 0.298), (-0.27, 0.344) from layout.ts; the five stacks 14, 12, 13, 10, 11 and 3 counts apart, as a man's; the picks, known to me only for the test's fifteen: (a) the first man's there, (b) the second man's.
+- (a) empty pot: flights 13 counts each; rests at counts 30, 33, 36, 39, 42; rises: stack 12 one (6 mm, count 30); 13 two (6, 6); 10 two (12 mm at count 33, 6 at 36); 11 four (6 each, counts 30, 33, 36, 39).
+- (b) five at rest: flights 15, 13, 13, 13, 13; rests at 32, 33, 36, 39, 42; one rise: stack 11, 6 mm, count 33.
+FORECASTS of 45.345: (a) "8 to 10 rises on 4 stacks, 6 mm and perhaps 12 mm, all in a slide": STOOD. (b) "2 to 4 rises on 2 stacks": FELL (1 on 1). "The flight 13 counts for most": STOOD (9 of 10).
+NOT FORECAST: the 12 mm rise comes with ONE stack landing on that count (itself lying at level 2), not with two landing together.
+Not said: how it looks. No picture, no start.
+
+NEXT, named in 45.346 with its forecast: a read of the tests for a bar on a thing's rise in one count (the pattern is in the paper), to see whether a test of record reads these rises.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:26 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat e6b0bc333, 11:26:35 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: e6b0bc33, kit/notes/NOTMET.table.md, 146 lines; nothing taken off; Added 45.346.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:26:54 AM MT, Dec 14.
