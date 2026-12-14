@@ -1,0 +1,107 @@
+B7841 (4): THE TWO THINGS ADDED TO (4)(iii) (8cefb5dc), BY
+FILE AND BY PRINT; NO START. The table's second builder.
+Written 1:29:14 PM MT, Monday December 14.
+Reads, tool and forecasts: b7841.4.reads.txt beside this
+paper (4476360a, a55e2a09, 9e9f385c), and round 2 of
+b7841.2.reads.txt (cb20a497) for (i); each named in a
+pushed line first. Tool /tmp/b7841e.py (b7841e.py.txt),
+parsed, rule and forecast pushed before its one run; raw
+b7841e.raw.txt, 104 lines. Every number NOT CAST by the
+first table. Headset: UNKNOWN. One seed (seed 2), MY
+SCRATCH TREES. FOUND, NOT MENDED. Nothing chosen, offered
+or laid.
+
+(i) WHICH OF OLD, N, S_N IS THE TABLE AT 07307998: NONE.
+ MEASURED by git (git merge-base --is-ancestor; git diff
+ --stat 07307998 X -- src; git rev-list --count):
+  OLD cea4e0a2  3 commits over 07307998; 3 files differ,
+                57 lines in, 6 out
+  C   2496666c  4 commits over; 3 files, 100 in, 9 out
+  N   5a950737  5 commits over; 3 files, 102 in, 9 out
+ The 3 files are the same for each: src/scenes/table/
+ handsteps.ts, money.ts, onmove.ts; nothing else under src
+ differs. 07307998 is an ancestor of all three; none is an
+ ancestor of it. S_N is no tree: it is N's print with a
+ rule laid on it in my tool's memory.
+ The sizes are the same: kinds.ts and config/look.json do
+ not differ between 07307998 and N (git diff --stat prints
+ nothing).
+ SO: the joined top carries none of these prints by file.
+ Whether the one pair stands on the joined top: UNKNOWN.
+ I hold no start of my pot probe on 07307998 that I know
+ of; whether a print of one lies among my prints is not
+ yet searched (next on my list, named first).
+
+(ii) THE ONE PAIR: stack.Donnie.0 and stack.Sal.9 of the
+     pot at 52,447
+ a. THE SIZES, BY FILE (git show 07307998:src/scenes/
+    table/kinds.ts, line 39): the kind "stack" is a box of
+    size [0.134, 0.006, 0.063] m, "A banded stack as T
+    draws it: 134 by 63 mm"; 6 mm thick. (My measure of 63
+    mm flat is its SHORT side; my 6 mm its thickness. My
+    tool b7474_read.py holds both as bare numbers.)
+ b. AGAINST 6.48 mm FLAT AND 0 mm IN HEIGHT. If each piece
+    lies where its LAST ROW has it (dx -1.54, dz 6.29 mm;
+    839.00 and 839.00 mm):
+    - in height they share all 6 mm of 6;
+    - in plan, two boxes of 134 by 63 mm with middles 6.48
+      mm apart share at the least 3,969 mm2 of 8,442
+      whatever their turn (crossed at 90 degrees), at the
+      most 8,034 (python3 /tmp/b7841e.py; grid of 1 degree
+      of turn, 5 of direction);
+    - with the yaws OLD's print holds for them (91.174 and
+      88.477 as printed): 7,809 mm2, 92.5 in 100, read as
+      degrees; 6,498 mm2, 77.0 in 100, read as radians.
+      The unit is not read from my probe, and that the 134
+      mm side lies along x at yaw 0 is my assumption. N's
+      print holds no yaw.
+    So BY LAST ROWS they stand in one another, by nearly
+    the whole of one piece.
+ c. FROM WHICH COUNT ON, tick by tick, the same on OLD and
+    on N (the rows are in the raw):
+     52,481          Donnie.0 first DRAWN at 839.00
+     52,484          Sal.9 first DRAWN at 845.00
+     52,484-52,500   rows of BOTH: 6.48 mm flat, 6.00 mm
+                     apart in height: Sal.9 lies ON
+                     Donnie.0, not in it
+     52,493-52,500   Donnie.0: rest, where "table", 8
+                     still rows; MY PROBE CLOSES IT HERE
+     52,496-52,502   Sal.9: rest, where "table", 845.00
+     52,503          Sal.9: rest, where "AIR", 842.99
+     52,504-52,512   Sal.9: rest, where "table", 839.00;
+                     closed at 8 still rows
+    So "in one another" begins at tick 52,503 (3.99 mm
+    apart in height, 2.01 mm into it) and is whole from
+    52,504, BUT ONLY IF Donnie.0 still lies where its last
+    row of 52,500 has it. On no tick with a row of both
+    do they stand in one another.
+ d. WHAT THE ROWS SAY BESIDE IT. On 52,503 the world's
+    place of Sal.9 is the drawn one and its "where" reads
+    "air": the world had it FALL, 2.01 mm and then 3.99 mm
+    more in two ticks, after 7 ticks of rest on "table" at
+    845.00. It came to rest at 839.00, the very height of
+    the piece it lay on. Two readings, and these prints
+    tell neither:
+     1. Donnie.0 still lies at 839.00 and the world let
+        Sal.9 fall into it: then the pair is laid in one
+        another by the world, from 52,504.
+     2. Donnie.0 left its place after tick 52,500 (my
+        probe had closed it; 66619fa3) and Sal.9 fell to
+        where it had lain: then there is no pair at all.
+    Reading 2 fits a piece that rests 7 ticks and then
+    falls; that is my judgement, not a measure. UNKNOWN.
+
+WHAT WOULD TELL IT. NOTHING OFFERED, NOTHING STARTED: the
+rows of stack.Donnie.0 after tick 52,500, which my probe
+does not write (66619fa3, part 5).
+
+FORECASTS
+ FELL: t1 (my tool names no file for its 63 and 6), v4 in
+ part (the yaws are 2.697 apart as printed; over 7,000
+ mm2 only if they are degrees).
+ STOOD: f1, f2 (of (i)); t2, t3, t4; v1, v2, v3, v5.
+
+WHAT THIS PAPER DOES NOT TELL
+ The joined top. Any seed but seed 2. The unit of the yaw
+ column. Where stack.Donnie.0 is after tick 52,500. What
+ lies under the two at 833.00.

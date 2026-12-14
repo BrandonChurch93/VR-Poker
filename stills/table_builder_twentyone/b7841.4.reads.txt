@@ -83,3 +83,22 @@ b7841e.raw.txt; one run.
     shared is over 7,000 mm2.
  v5 where and heldBy do not change for either piece in
     its last 8 rows.
+
+THE TOOL RUN 1:28:19 PM MT: exit 0, 104 lines (raw
+ b7841e.raw.txt beside this). Written 1:29:14 PM MT.
+FALLEN, written before anything further:
+ v4 FELL in part: OLD's yaws at the last rows are 91.174
+    and 88.477 as printed, 2.697 apart, not within 0.2;
+    they read like degrees, but the unit is not read from
+    my probe. The plan shared with them: 7,809 mm2 (92.5
+    in 100) read as degrees, over 7,000 as I wrote; 6,498
+    mm2 (77.0 in 100) read as radians, under it.
+ STOOD: v1 (52,484 to 52,500, rows of both: 6.00 mm
+ apart in height, 6.48 mm flat), v2 (52,501 to 52,502:
+ 6.00; 52,503: 3.99; 52,504 to 52,512: 0.00; Donnie.0
+ CARRIED from 52,500 on all of them), v3 (the least 3,969
+ mm2 of 8,442), v5.
+ NOT FORECAST, seen in the rows: stack.Sal.9's row of tick
+ 52,503 reads "rest" with where "air" (its rows before and
+ after read where "table"), the world's place the same as
+ the drawn.

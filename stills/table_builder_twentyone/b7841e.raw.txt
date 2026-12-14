@@ -1,0 +1,104 @@
+OLD cea4e0a2
+   stack.Donnie.0: rows 52448 to 52500
+      52476 to 52476: drawn -390.88,825.83,22.99 | world -327.57,809.00,17.61 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52477 to 52477: drawn -395.71,826.71,23.40 | world -335.53,809.00,18.29 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52478 to 52478: drawn -397.32,827.00,23.53 | world -343.01,809.00,18.92 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52479 to 52479: drawn -397.32,827.00,23.53 | world -350.01,809.00,19.52 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52480 to 52480: drawn -397.32,827.00,23.53 | world -356.53,809.00,20.07 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52481 to 52481: drawn -397.32,839.00,23.53 | world -362.56,809.00,20.58 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52482 to 52482: drawn -397.32,839.00,23.53 | world -368.11,827.00,21.05 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52483 to 52483: drawn -397.32,839.00,23.53 | world -373.18,827.00,21.48 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52484 to 52484: drawn -397.32,839.00,23.53 | world -377.77,827.00,21.87 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52485 to 52485: drawn -397.32,839.00,23.53 | world -381.87,833.00,22.22 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52486 to 52486: drawn -397.32,839.00,23.53 | world -385.49,833.00,22.53 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52487 to 52487: drawn -397.32,839.00,23.53 | world -388.63,833.00,22.80 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52488 to 52488: drawn -397.32,839.00,23.53 | world -391.28,833.00,23.02 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52489 to 52489: drawn -397.32,839.00,23.53 | world -393.45,833.00,23.21 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52490 to 52490: drawn -397.32,839.00,23.53 | world -395.14,833.00,23.35 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52491 to 52491: drawn -397.32,839.00,23.53 | world -396.35,839.00,23.45 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52492 to 52492: drawn -397.32,839.00,23.53 | world -397.07,839.00,23.51 | path | where air | heldBy - | yaw 91.174 toYaw 91.174
+      52493 to 52500: drawn -397.32,839.00,23.53 | world -397.32,839.00,23.53 | rest | where table | heldBy - | yaw 91.174 toYaw -
+   stack.Sal.9: rows 52448 to 52512
+      52476 to 52476: drawn -313.06,818.78,20.20 | world -245.11,849.37,12.58 | path | where air | heldBy - | yaw 57.062 toYaw 88.477
+      52477 to 52477: drawn -333.17,822.11,22.46 | world -273.17,839.34,15.73 | path | where air | heldBy - | yaw 67.534 toYaw 88.477
+      52478 to 52478: drawn -350.60,825.00,24.41 | world -301.24,825.89,18.87 | path | where air | heldBy - | yaw 78.005 toYaw 88.477
+      52479 to 52479: drawn -365.35,827.44,26.06 | world -329.30,809.00,22.02 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52480 to 52480: drawn -377.41,829.44,27.42 | world -337.24,809.00,22.91 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52481 to 52481: drawn -386.80,842.67,28.47 | world -344.71,827.00,23.75 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52482 to 52482: drawn -393.50,843.96,29.22 | world -351.69,827.00,24.53 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52483 to 52483: drawn -397.52,844.74,29.67 | world -358.19,827.00,25.26 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52484 to 52484: drawn -398.86,845.00,29.82 | world -364.20,827.00,25.94 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52485 to 52485: drawn -398.86,845.00,29.82 | world -369.74,833.00,26.56 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52486 to 52486: drawn -398.86,845.00,29.82 | world -374.79,833.00,27.12 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52487 to 52487: drawn -398.86,845.00,29.82 | world -379.37,833.00,27.64 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52488 to 52488: drawn -398.86,845.00,29.82 | world -383.46,833.00,28.10 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52489 to 52489: drawn -398.86,845.00,29.82 | world -387.07,833.00,28.50 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52490 to 52490: drawn -398.86,845.00,29.82 | world -390.20,839.00,28.85 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52491 to 52491: drawn -398.86,845.00,29.82 | world -392.85,839.00,29.15 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52492 to 52492: drawn -398.86,845.00,29.82 | world -395.01,839.00,29.39 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52493 to 52493: drawn -398.86,845.00,29.82 | world -396.70,845.00,29.58 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52494 to 52494: drawn -398.86,845.00,29.82 | world -397.90,845.00,29.72 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52495 to 52495: drawn -398.86,845.00,29.82 | world -398.62,845.00,29.80 | path | where air | heldBy - | yaw 88.477 toYaw 88.477
+      52496 to 52502: drawn -398.86,845.00,29.82 | world -398.86,845.00,29.82 | rest | where table | heldBy - | yaw 88.477 toYaw -
+      52503 to 52503: drawn -398.86,842.99,29.82 | world -398.86,842.99,29.82 | rest | where air | heldBy - | yaw 88.477 toYaw -
+      52504 to 52512: drawn -398.86,839.00,29.82 | world -398.86,839.00,29.82 | rest | where table | heldBy - | yaw 88.477 toYaw -
+   the two together, tick: flat mm, Sal.9 less Donnie.0 in height mm:
+      52484 to 52500: flat 6.48, height apart 6.00
+      52501 to 52502: flat 6.48, height apart 6.00 (Donnie.0 CARRIED from 52500)
+      52503 to 52503: flat 6.48, height apart 3.99 (Donnie.0 CARRIED from 52500)
+      52504 to 52512: flat 6.48, height apart 0.00 (Donnie.0 CARRIED from 52500)
+   by last rows: flat 6.48 mm (dx -1.54, dz 6.29)
+   with the yaws as printed (91.174 and 88.477) read as radians: the plan they share 6498 mm2 of 8442 (77.0 in 100)
+   with the yaws as printed (91.174 and 88.477) read as degrees: the plan they share 7809 mm2 of 8442 (92.5 in 100)
+N 5a950737
+   stack.Donnie.0: rows 52448 to 52500
+      52476 to 52476: drawn -390.88,825.83,22.99 | world -327.57,809.00,17.61 | path | where air | heldBy -
+      52477 to 52477: drawn -395.71,826.71,23.40 | world -335.53,809.00,18.29 | path | where air | heldBy -
+      52478 to 52478: drawn -397.32,827.00,23.53 | world -343.01,809.00,18.92 | path | where air | heldBy -
+      52479 to 52479: drawn -397.32,827.00,23.53 | world -350.01,809.00,19.52 | path | where air | heldBy -
+      52480 to 52480: drawn -397.32,827.00,23.53 | world -356.53,809.00,20.07 | path | where air | heldBy -
+      52481 to 52481: drawn -397.32,839.00,23.53 | world -362.56,809.00,20.58 | path | where air | heldBy -
+      52482 to 52482: drawn -397.32,839.00,23.53 | world -368.11,827.00,21.05 | path | where air | heldBy -
+      52483 to 52483: drawn -397.32,839.00,23.53 | world -373.18,827.00,21.48 | path | where air | heldBy -
+      52484 to 52484: drawn -397.32,839.00,23.53 | world -377.77,827.00,21.87 | path | where air | heldBy -
+      52485 to 52485: drawn -397.32,839.00,23.53 | world -381.87,833.00,22.22 | path | where air | heldBy -
+      52486 to 52486: drawn -397.32,839.00,23.53 | world -385.49,833.00,22.53 | path | where air | heldBy -
+      52487 to 52487: drawn -397.32,839.00,23.53 | world -388.63,833.00,22.80 | path | where air | heldBy -
+      52488 to 52488: drawn -397.32,839.00,23.53 | world -391.28,833.00,23.02 | path | where air | heldBy -
+      52489 to 52489: drawn -397.32,839.00,23.53 | world -393.45,833.00,23.21 | path | where air | heldBy -
+      52490 to 52490: drawn -397.32,839.00,23.53 | world -395.14,833.00,23.35 | path | where air | heldBy -
+      52491 to 52491: drawn -397.32,839.00,23.53 | world -396.35,839.00,23.45 | path | where air | heldBy -
+      52492 to 52492: drawn -397.32,839.00,23.53 | world -397.07,839.00,23.51 | path | where air | heldBy -
+      52493 to 52500: drawn -397.32,839.00,23.53 | world -397.32,839.00,23.53 | rest | where table | heldBy -
+   stack.Sal.9: rows 52448 to 52512
+      52476 to 52476: drawn -313.06,818.78,20.20 | world -245.11,849.37,12.58 | path | where air | heldBy -
+      52477 to 52477: drawn -333.17,822.11,22.46 | world -273.17,839.34,15.73 | path | where air | heldBy -
+      52478 to 52478: drawn -350.60,825.00,24.41 | world -301.24,825.89,18.87 | path | where air | heldBy -
+      52479 to 52479: drawn -365.35,827.44,26.06 | world -329.30,809.00,22.02 | path | where air | heldBy -
+      52480 to 52480: drawn -377.41,829.44,27.42 | world -337.24,809.00,22.91 | path | where air | heldBy -
+      52481 to 52481: drawn -386.80,842.67,28.47 | world -344.71,827.00,23.75 | path | where air | heldBy -
+      52482 to 52482: drawn -393.50,843.96,29.22 | world -351.69,827.00,24.53 | path | where air | heldBy -
+      52483 to 52483: drawn -397.52,844.74,29.67 | world -358.19,827.00,25.26 | path | where air | heldBy -
+      52484 to 52484: drawn -398.86,845.00,29.82 | world -364.20,827.00,25.94 | path | where air | heldBy -
+      52485 to 52485: drawn -398.86,845.00,29.82 | world -369.74,833.00,26.56 | path | where air | heldBy -
+      52486 to 52486: drawn -398.86,845.00,29.82 | world -374.79,833.00,27.12 | path | where air | heldBy -
+      52487 to 52487: drawn -398.86,845.00,29.82 | world -379.37,833.00,27.64 | path | where air | heldBy -
+      52488 to 52488: drawn -398.86,845.00,29.82 | world -383.46,833.00,28.10 | path | where air | heldBy -
+      52489 to 52489: drawn -398.86,845.00,29.82 | world -387.07,833.00,28.50 | path | where air | heldBy -
+      52490 to 52490: drawn -398.86,845.00,29.82 | world -390.20,839.00,28.85 | path | where air | heldBy -
+      52491 to 52491: drawn -398.86,845.00,29.82 | world -392.85,839.00,29.15 | path | where air | heldBy -
+      52492 to 52492: drawn -398.86,845.00,29.82 | world -395.01,839.00,29.39 | path | where air | heldBy -
+      52493 to 52493: drawn -398.86,845.00,29.82 | world -396.70,845.00,29.58 | path | where air | heldBy -
+      52494 to 52494: drawn -398.86,845.00,29.82 | world -397.90,845.00,29.72 | path | where air | heldBy -
+      52495 to 52495: drawn -398.86,845.00,29.82 | world -398.62,845.00,29.80 | path | where air | heldBy -
+      52496 to 52502: drawn -398.86,845.00,29.82 | world -398.86,845.00,29.82 | rest | where table | heldBy -
+      52503 to 52503: drawn -398.86,842.99,29.82 | world -398.86,842.99,29.82 | rest | where air | heldBy -
+      52504 to 52512: drawn -398.86,839.00,29.82 | world -398.86,839.00,29.82 | rest | where table | heldBy -
+   the two together, tick: flat mm, Sal.9 less Donnie.0 in height mm:
+      52484 to 52500: flat 6.48, height apart 6.00
+      52501 to 52502: flat 6.48, height apart 6.00 (Donnie.0 CARRIED from 52500)
+      52503 to 52503: flat 6.48, height apart 3.99 (Donnie.0 CARRIED from 52500)
+      52504 to 52512: flat 6.48, height apart 0.00 (Donnie.0 CARRIED from 52500)
+   by last rows: flat 6.48 mm (dx -1.54, dz 6.29)
+two boxes 134 by 63 mm, middles 6.48 mm apart, any turn and direction: the plan they share is at the least 3969 mm2 (turn 90 deg, direction 5 deg), at the most 8034 mm2, of 8442
+check of the sum: same place and turn 8442; crossed at 90 deg on one middle 3969; 200 mm apart 0
