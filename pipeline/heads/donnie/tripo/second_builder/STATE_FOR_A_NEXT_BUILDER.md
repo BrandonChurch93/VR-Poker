@@ -9400,3 +9400,7 @@ Paper B7820_1 at 1b99e1a12 (rule and forecasts 269f4f9b9, tool 21d220e53, sum b7
 ## B7820 3 (i) answered on paper (the wall of 140 s bounds one launch from the tool's own start; the still was awaited 125.6 s; the line as typed is not kept), 11:47 AM MT Dec 14 (B7820; item 368)
 
 Paper B7820_2_1 at 25a999630 (forecasts 5a9a707da). ML alone: ready 13.8 s, stepped to tick 3671 at 14.7 s, the still awaited 125.6 s and not back, wall at 140.3 s, exit 1 at 143.9 s; kept film stills took 99.6 to 100.9 s. The wall is the tool's 4th argument from the tool's own start, set by the script (film bound 145 less 5), not in the command line. The line as typed is in no kept file; the line as it should have been is in the paper, whole. F179 fell in part, F180 fell, F181 stood, F182 fell in part. Next forecast F183; next item 369.
+
+## B7820 3 (ii) answered on paper (the cheek box's light to 0.938 for no px burnt; the sixth not brought in), 11:49 AM MT Dec 14 (B7820; item 369)
+
+Paper B7820_3 at 16ed115e0 (forecasts 269f4f9b9, tool 21d220e53, sum b7820_rule.reads.json). Factor 0.938 for all four (film rest alone 0.971; at 254 or over 0.9169). Of 30,375 settings: as it stands 742 hold the three, none all four, least miss of the half 0.0056; the cheek alone darker by 0.938: 98, none, 0.0121; all three boxes alike: 797, none, 0.0066. My sum cannot part the lights. F176 stood; F177 (A) fell in part, (B) stood. Next forecast F183; next item 370.

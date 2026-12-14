@@ -20131,3 +20131,34 @@ BOUND=420 timeout 420 bash b7809_start.sh "B7816" >
 it. Whether that line would have given the still is NOT KNOWN.
 No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7820 3 (ii): the fall of light at which no px of the cheek box is burnt, written 11:49 AM MT Dec 14: item 369
+Item 369 (B7820 3 (ii)): WITH THE SETTING OF (b) HELD THE
+LIGHT ON THE CHEEK BOX WOULD HAVE TO FALL TO 0.938 OF ITSELF
+FOR NO PX OF IT TO BE BURNT; THE SIXTH IS NOT BROUGHT IN BY
+IT. By sum; no start, nothing painted, no line of the light's
+typed, no mail to its builder. Forecasts 269f4f9b9; tool
+21d220e53; sum b7820_rule.reads.json; paper B7820_3_THE_CHEEK_
+BOXS_LIGHT_WOULD_HAVE_TO_FALL_TO_0_938_FOR_NO_PX_OF_IT_TO_BE_B
+URNT_AND_THE_SIXTH_IS_NOT_BROUGHT_IN_BY_IT.md at 16ed115e0.
+MISSES, first: my sum cannot say which light: it scales the
+light on the box's px as one number before tone and does not
+part his fill spot, his top spot and the hemisphere lights;
+whether his front cheek is my cheek box is NOT KNOWN (his
+paper not opened by me); the factor stands on one px in each
+of three pictures; the same weak sum; F177 (A) fell in its
+third part.
+FOUND: the factor at 255 (at 254 or over): film rest 0.9708
+(0.9487), film laugh 1.0, rough laugh 0.9688 (0.9470), rough
+rest 0.9380 (0.9169); all four 0.938 (0.9169); checked. Of
+30,375 settings, hold the three / all four / least miss of the
+half: as it stands 742 / 0 / 0.0056; the cheek box alone
+darker by 0.938: 98 / 0 / 0.0121 (at 0.90 none holds the
+three); all three boxes darker alike by 0.938: 797 / 0 /
+0.0066. The setting of (b) itself falls at every factor under
+1. At no factor does a setting hold all four. On the carried
+numbers, if his front cheek is my box: his fill spot alone to
+0.752, or his top spot alone to 0.846, or both to 0.905 (a
+line of python on carried numbers, not my sum, not proposed).
+F176 stood; F177 (A) fell in part, (B) stood. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
