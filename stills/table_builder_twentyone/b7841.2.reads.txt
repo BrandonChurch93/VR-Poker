@@ -1,0 +1,41 @@
+B7841 (2): ONE START GRANTED, tests/men.headdrawn.test.ts
+alone on 07307998cb2eca1b0b812caa47e09c7a6c1c002a ITSELF.
+THE READS BEFORE ITS FORECAST, named before each. The
+table's second builder. Named 1:06:00 PM MT, Monday
+December 14. Not yet started.
+
+GUARD on B7841, said here and in my next mail:
+ - B7841 (2) and (4) speak of the (4)(iii) paper as yet to
+   be written. It was pushed at 1:01:39 PM (8cefb5dc, 137
+   lines). The two things of B7841 (4) go into a paper of
+   their own after the start.
+ - B7841 (5), the six rows: pushed at 1:03:03 PM
+   (4bb53f62, 101 lines).
+ - No hash, count or name in B7841 differs from my papers.
+MY DEFAULT for "you write (4)(iii) by hand meanwhile":
+beside the start I write by hand the paper of my list's
+entry now open (what ends a piece's rows; its tool is
+home, 22a4f648) and the two things of B7841 (4) so far as
+my papers at hand tell them; no search, sum or push beside
+the start.
+
+ROUND 1, named before it is made:
+ a. /tmp/b7830.sh whole (60 lines), cut at 400 columns: my
+    own script of the last start.
+ b. /home/user/prints/b7830.2.forecast.txt whole (59
+    lines): my own forecast of it, for its floors.
+ c. BY GIT, AS B7841 (2) GRANTS ("read that diff by hand
+    first ... no tool but git"): git diff --stat 07307998
+    1679c4e3 -- src/scenes/table/handsteps.ts
+    src/scenes/table/money.ts, and that diff whole (20
+    changed lines and git's 3 lines of context about
+    each), folded at 190 columns. The two files have one
+    owner, the first table's builder; I read this diff
+    alone, not the files, and send him nothing.
+ FORECAST
+ d1 the diff, read from 07307998 to 1679c4e3: 16 lines
+    in, 4 out; most of them in money.ts.
+ d2 it changes how the pieces of a pot are laid or
+    stepped by the table (a height or a place of a pot's
+    pieces); no line of it names a man's head, the men's
+    sum, or the night's list.

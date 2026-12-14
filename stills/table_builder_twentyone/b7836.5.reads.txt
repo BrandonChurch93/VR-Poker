@@ -138,3 +138,15 @@ tree, its command and its floors from them):
     outside my home tree, by one script in /tmp, under
     timeout 1200, with a floor of 1,500 MB on the
     available column and 2,000 MB on /.
+
+ROUND 4 MADE 1:05:38 PM MT, as named. Written 1:06:00 PM MT.
+FALLEN, written before any further read:
+ s1 FELL in part: the start of B7830 (2) ran in MY HOME
+    TREE, detached at 1679c4e3 and brought home to
+    7a5b884d after (b7830.run.txt, lines 2 and 6), not in
+    a worktree of its own. A script /tmp/b7830.sh (60
+    lines, pushed then as b7830.sh.txt) and a forecast
+    b7830.2.forecast.txt (59 lines) stand; its floors are
+    not told by this search.
+The reads for B7841 (2) go on in a file of their own,
+b7841.2.reads.txt.
