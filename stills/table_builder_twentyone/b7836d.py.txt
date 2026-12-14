@@ -1,0 +1,54 @@
+# B7836 4, my list: what ends a piece's rows. My probe (zz_potcast.print3, lines 272 to 274; print10, lines 400 to 402)
+# counts a piece STILL on a tick when it has left its place (world and drawn), its row is not a path row and its drawn step
+# is under 1e-9 m (print10: and drawn within 1 mm of the world's), and closes the piece at 8 still ticks in a row. By sum on
+# the prints OLD and N: (1) how many pieces end on exactly 8 rows that read "rest" with step 0.000, the row before them not
+# so; (2) after a piece's first move, the runs of such rows that are FOLLOWED by a further row of the piece, by length;
+# (3) for the runs of 4 or more, the row that follows (path or rest, step mm, change of drawn height). Print only.
+import math
+from collections import defaultdict
+P='/home/user/prints/'
+FILES=(('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+E=0.005
+def load(F):
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        try: w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: w=None
+        cur[c[1]][int(c[0])]=(d,c[5],c[6],w)
+    return pots,order
+for label,F in FILES:
+    pots,order=load(F); T=defaultdict(int); H=defaultdict(int); after=[]; tails=defaultdict(int)
+    for name in order:
+        pn=name.split(' pot at ')[1]
+        for i in sorted(pots[name]):
+            r=pots[name][i]; ts=sorted(r); p0=r[ts[0]][0]; T['pieces']+=1
+            still=[r[t][2]=='rest' and r[t][1]=='0.000' for t in ts]
+            k=0
+            while k<len(ts) and still[len(ts)-1-k]: k+=1
+            tails[k if k<12 else 12]+=1
+            if k==8: T['tail8']+=1
+            off=next((n for n,t in enumerate(ts) if math.dist(r[t][0],p0)>E),None)
+            if off is None: T['nomove']+=1; continue
+            n=off; 
+            while n<len(ts):
+                if not still[n]: n+=1; continue
+                m=n
+                while m<len(ts) and still[m]: m+=1
+                if m<len(ts):
+                    L=m-n; H[L if L<8 else 8]+=1
+                    if L>=4:
+                        a=r[ts[m]]; b=r[ts[m-1]]
+                        after.append('      %s | %s | still %d ticks to %d, then tick %d: %s, step %s mm, drawn height %.2f > %.2f mm'%(pn,i,L,ts[m-1],ts[m],a[2],a[1],b[0][1],a[0][1]))
+                n=m
+    print(label)
+    print('   pieces %d; with no move in their rows %d; ending on exactly 8 rows "rest, step 0.000": %d | by the count of such rows at the end (12 = 12 or more): %s'%(T['pieces'],T['nomove'],T['tail8'],', '.join('%d: %d'%(k,tails[k]) for k in sorted(tails))))
+    print('   after the first move, runs of such rows FOLLOWED by a further row, by length (8 = 8 or more): %s'%(', '.join('%d: %d'%(k,H[k]) for k in sorted(H)) or 'none'))
+    print('   the runs of 4 or more, %d:'%len(after))
+    for x in after[:40]: print(x)
+    if len(after)>40: print('      (%d more not printed)'%(len(after)-40))

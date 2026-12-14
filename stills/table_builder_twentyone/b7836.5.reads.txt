@@ -71,3 +71,38 @@ ROUND 3, named before it is made (my own probes):
     constant is named in the lines read.
  p6 N's 12 columns are print3's header (line 319) or one
     of print10's two.
+
+ROUND 3 MADE 1:04:06 PM MT, as named. Written 1:04:57 PM MT.
+FALLEN, written before any further read:
+ p5 FELL in part: the rows stop on a count of quiet ticks,
+    but the count is a bare 8 in the line, no named
+    constant, and it is one count, at the low end of what
+    I wrote. BY MY PROBE'S OWN LINES (print3, 272 to 274):
+    a piece is STILL on a tick when it has left its place
+    in the world and as drawn, its row is not a path row,
+    and its drawn step is under 1e-9 m; at 8 still ticks
+    in a row the piece is DONE and gets no further row.
+    (Line 275: or at 3,000 ticks after the push was seen.)
+    print10 (lines 400 to 402): the same, and the drawn
+    place within 1 mm of the world's.
+ p6 STOOD: print3's header (line 319) is N's 12 columns;
+    print10's (line 447) goes on past heldBy as OLD's
+    does. The other probes' headers were not read.
+
+A TOOL, /tmp/b7836d.py (pushed beside this as
+b7836d.py.txt), parsed, not yet run. THE RULE: on OLD and
+N, by piece: how many end on exactly 8 rows that read
+"rest" with step 0.000; and, after a piece's first move,
+the runs of such rows that are FOLLOWED by a further row,
+by their length, with the row that follows a run of 4 or
+more. (The print holds the step to 0.001 mm; the probe
+tests it to 1e-6 mm: the print's test is the wider.)
+Run as: python3 /tmp/b7836d.py > /home/user/prints/
+b7836d.raw.txt; one run.
+ FORECAST
+ q1 on N and on OLD, 190 or more of 200 pieces end on
+    exactly 8 such rows; none on fewer.
+ q2 runs followed by a further row: on each print 10 to
+    200 of length 1 to 7; 0 of 8 or more.
+ q3 runs of 4 or more followed by a further row: 0 to 10
+    on each print.
