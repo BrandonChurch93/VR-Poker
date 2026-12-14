@@ -8626,3 +8626,16 @@ READ (as named in 45.271): PAGE2's (viii); handsteps.ts l.290 to l.315 (placeOnM
 SEEN, by file: a piece is drawn on one of three ways: (a) no giver or no stamp: where the WORLD has it (cards.ts, its path); (b) alone (aloneSteps, a cut before the touch): from where it lay to its landing place by goAt; (c) with the hand: at the hand's hold place (the men's giver: NOT OPENED, not mine) and from the let go to its landing place by goAt. My sum can hold (a) and (b) alone; (c) from the let go only with a let-go place TAKEN by me, which I say where I take it.
 READS NAMED NOW: handsteps.ts, the functions goAt, goTicksBy, goPower, firstStepOf and inHold, each whole, found by grep of its name; STEPS' lines in handsteps.ts or config by grep "aloneLeastSeconds|goFirstStepM"; cards.ts l.160 to l.215 (pathAt, pathEnd) and l.340 to l.370 (stepPaths), and the way's lift by grep "arc|lift|liftM" in cards.ts (the lines found); money.ts l.284 to l.300 (toPot); sum11.py by grep "^def |^[A-Z_]+ ?=" (the lines found).
 Nothing named, offered or laid. No bar MET.
+
+## 45.273 (10:22:22 AM MT, Dec 14) (xiii), (xiv): FORECASTS, pushed before any sum; reads named
+SEEN by file (8f1ae744): toPot (money.ts l.284 to l.295) starts a path that slides only. pathAt's slide (cards.ts l.215 to l.226) draws the piece at the felt's height along a straight line and has it climb to its end's pile "over the second half of its way" (l.224): on its way it reads the pile under its END alone (l.203), never what lies under it where it is. goAt (handsteps.ts l.253 to l.257) is a straight line from the let go to the landing place, x, y, z by one share: it reads no other piece.
+SLIP: cards.ts l.215 to l.232 was read under a naming that ended at l.215.
+FORECAST (xiii), by sum, weak, the world's way (a) alone, the test's fifteen on one count, the places of 8f1ae744:
+- pairs (a piece on its way, a piece lying in the pot) that are in one another on some count, as the lines stand: 20 to 60.
+- with the least change at place 8 (ONE line in pathAt's slide: its height no lower than the top under its middle on that count): 5 to 25 left.
+- pairs of two pieces both on their way: 0 to 6, the same with and without the line.
+- places 1, 2 (the order, the 3 counts), 3, 4, 5 (which steps, which tick): NO change there has a piece read the levels: 0 lines; a change of order there changes the count and leaves some.
+- place 6 (placeOnMove) reads no list: it cannot without a new argument (2 files); place 7 (onMoveOf has the list): 1 to 3 lines lift the DRAWN place on ways (b) and (c); not summed for (c), whose hold places are the men's.
+FORECAST (xiv): O first, as my paper 45.173 said; O agrees with 11 test lines in 6 files, D parts from 6 of them with no row to show it.
+READS NAMED NOW: cards.ts l.95 to l.160 (startPath); things.ts l.440 to l.470 (pileAt) and l.1178 to l.1194 (layAt); layout.ts l.200 to l.310 (the seats' spots) and by grep "feltY|radius" its TABLE lines; money.ts by grep "PILE_SCATTER_M|POT_" (the lines found) and l.184 to l.283 as needed for the places (my copy /dev/shm/b7782/money.352.ts); config/showcase.json by grep "tickHz|slideSeconds|slide" (the lines found); kinds.ts by grep "stack:" (the line); sum11.py and sum16.py whole (mine); my paper's log by grep "45.173" and "45.170" (the entries' lines).
+Nothing named, offered or laid. No bar MET.
