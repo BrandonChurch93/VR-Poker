@@ -55,6 +55,10 @@ F294 STOOD (0.0143).
   Shown on ONE setting. Another setting would try it; that needs
   a drawn still of another setting, and none other is kept at
   this paint.
+  [MENDED 2:16 PM MT, my miss: WRONG. Another setting IS kept,
+  drawn at rest in both tiers: B7764's scratch heads (the blotch
+  repainted), stills KF and KR in /dev/shm/s1/b7764. I wrote the
+  line before I listed that folder. The trial is B7869_4_3.]
 - It TOUCHES THE MEASURE's sums. No line and no setting proposed.
 
 No bar MET. Nothing named, offered or laid.
