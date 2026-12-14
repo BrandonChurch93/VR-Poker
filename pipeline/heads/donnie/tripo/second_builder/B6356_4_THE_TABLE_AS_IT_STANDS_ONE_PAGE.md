@@ -12695,6 +12695,51 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   (F0 is kept: the same sum by file, next); another setting;
   laughs; why 0.14. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+396. Added 2:18 PM MT Dec 14: B7869 4, own list: the same sum in film at rest; and tried on B7764's head.
+  Film: as drawn to 0.0012 at a floor of 0.13, the plain sum 0.0203 off on part two; on B7764's head no trial of the gate, a part-one miss of 0.0023 not explained.
+  Item 396 (B7869 4, own list): THE SAME SUM IN FILM AT REST
+  GIVES THE MEASURE'S FOUR NUMBERS AS DRAWN TO 0.0012 AT A FLOOR
+  OF 0.13 (0.0013 AT 0.14); THE PLAIN SUM MISSES PART TWO BY
+  0.0203. TRIED ON B7764'S HEAD IT IS NO TRIAL OF THE GATE. Film
+  rule, tool b7869.sumsfilm.py and F291 to F294 at 9c1f6061d;
+  paper B7869_4_2_1_IN_FILM_AT_REST_THE_SAME_SUM_GIVES_THE_MEASU
+  RES_FOUR_NUMBERS_AS_DRAWN_TO_0_0012_AT_A_FLOOR_OF_0_13_AND_0_0
+  013_AT_0_14_THE_PLAIN_SUM_MISSES_PART_TWO_BY_0_0203_A_FIT_THE_
+  FELT_ON_THE_DRAWN_FILM_HEAD_NOT_READ.md with
+  b7869_sumsfilm.reads.json at 4d97ea155 (mended dd6b8662f). The
+  other head: rule and F295 to F297 at dd6b8662f; paper B7869_4_
+  3_1_ON_B7764S_HEAD_THE_SUM_HOLDS_TO_0_0023_BUT_IT_IS_NO_TRIAL_
+  OF_THE_GATE_THE_REPAINT_MOVES_THE_LIGHT_TOO_LITTLE_AND_THE_GAT
+  ES_ROWS_EQUAL_THE_PLAIN_ROW_A_PART_ONE_MISS_OF_0_0023_NEITHER_
+  LINE_EXPLAINS.md with b7869_sumsK.reads.json at 3f4044ebb.
+  MISSES, first: B7869_4_2_1 said no other setting is kept:
+  WRONG (B7764's scratch heads are, drawn at rest in both tiers;
+  written before I listed the folder; mended in place); I called
+  the sum on B7764's head a TRIAL before I knew the size of that
+  head's paint, and it tries nothing of the gate; F295 FELL (the
+  plain sum misses part two there by 0.0005, not 0.0040 to
+  0.0150); F296 stood emptily; in film the felt's light on the
+  drawn head is NOT READ, so every film row with the gate in is
+  a fit of one floor picked after the sum; none of it blind but
+  F295 to F297 nearly.
+  FOUND: film at rest, B7809's head (355, 344, 424 px): as DRAWN
+  1.1127, 1.0014, 0.9688, 0.9919; the plain paint laid less
+  drawn -0.0124, 0.0203, -0.0118, 0.0046; the knee alone
+  -0.0094, 0.0143, -0.0060, 0.0019; the knee and the gate at
+  0.13: 0.0007, -0.0012, 0.0010, -0.0012; at 0.14: -0.0009,
+  0.0013, -0.0002, -0.0007; at 0.15: -0.0024, 0.0036, -0.0014,
+  -0.0001. F291 to F294 STOOD. Film and rough agree. B7764's
+  head (the blotch repainted; KF; 356, 344, 424 px): as drawn
+  1.1379, 0.8350, 0.9746, 1.0373; EVERY row less drawn -0.0023,
+  0.0005, 0.0000, 0.0000: that repaint turns the cheek's hue and
+  lifts its lightness 2 in 100 only, so the gate moves 0.0001
+  and the knee nothing; part one is drawn 0.0023 over the paint
+  laid and neither line gives it: NOT explained. A true trial
+  needs a drawn still of a third setting that moves the
+  lightness; whether one is kept is not read yet (next, by
+  file). Touches the measure's sums; no line and no setting
+  proposed. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
