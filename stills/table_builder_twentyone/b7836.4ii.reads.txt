@@ -1,0 +1,18 @@
+B7836 (4)(ii): THE THREE EXPECTED FAILS OF
+tests/men.headdrawn.test.ts, BY FILE. THE READS, named
+before each. The table's second builder. Named 12:51:38 PM
+MT, Monday December 14. By git alone; no start. The file
+is the same on 1679c4e3 and on 07307998 (it is not among
+the 2 names of 256b90da's diff); I read it at 07307998.
+(4)(i), the two sums, stand done as 67b7db95 (the eighth
+of my order), c08cb251, 19fa9ca8 and a3eb6864.
+
+ROUND 1, named before it is made:
+ git show 07307998:tests/men.headdrawn.test.ts: wc -l; and
+ a search printing LINE NUMBERS ALONE with a mark of mine
+ beside each (F for a line holding .fails, I for a line
+ opening it( or test(, D for describe(, S for .skip or
+ .todo or .only), no word of the line.
+ FORECAST
+ e1 3 lines F; 14 lines I and F together; 2 lines D; 0
+    lines S.
