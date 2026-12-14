@@ -1,0 +1,41 @@
+nodes with glass or bottle: ['table.thing.beer-bottle', 'table.thing.bottle-caps', 'table.thing.bottle-opener', 'table.thing.whiskey-bottle', 'table.thing.whiskey-glass']
+table.thing.whiskey-glass points 632 tall 85.0 mm; widest radius 39.0
+  band   0 to  10: outermost point at height   2.5 radius  31.60; the wall's line there  31.60; the column's  31.00; model less column  0.60  (outside the column's heights)
+  band  10 to  20: outermost point at height  15.5 radius  32.80; the wall's line there  32.80; the column's  32.20; model less column  0.60
+  band 20 none
+  band 30 none
+  band  40 to  50: outermost point at height  46.5 radius  35.64; the wall's line there  35.64; the column's  35.04; model less column  0.60
+  band 50 none
+  band 60 none
+  band 70 none
+  band  80 to  90: outermost point at height  83.0 radius  39.00; the wall's line there  39.00; the column's  38.40; model less column  0.60  (outside the column's heights)
+table.thing.beer-bottle points 375 tall 230.0 mm; half widths 30.0 30.0
+  band   0 to  20: largest |x|  30.00, |z|  30.00; the column's flat side 43.88; model less column -13.88, -13.88
+  band 20 none
+  band 40 none
+  band 60 none
+  band 80 none
+  band 100 to 120: largest |x|  30.00, |z|  30.00; the column's flat side 43.88; model less column -13.88, -13.88
+  band 120 to 140: largest |x|  28.20, |z|  28.20; the column's flat side 43.88; model less column -15.68, -15.68
+  band 140 to 160: largest |x|  22.20, |z|  22.20; the column's flat side 43.88; model less column -21.68, -21.68
+  band 160 to 180: largest |x|  14.40, |z|  14.40; the column's flat side 43.88; model less column -29.48, -29.48
+table.thing.bottle-caps points 926 tall 6.0 mm; half widths 13.31 13.34
+  band   0 to  20: largest |x|  13.31, |z|  13.34; the column's flat side 43.88; model less column -30.57, -30.54
+  band 20 none
+  band 40 none
+  band 60 none
+  band 80 none
+  band 100 none
+  band 120 none
+  band 140 none
+  band 160 none
+table.thing.whiskey-bottle points 703 tall 280.0 mm; half widths 45.08 45.08
+  band   0 to  20: largest |x|  45.08, |z|  45.08; the column's flat side 43.88; model less column  1.20,  1.20
+  band 20 none
+  band 40 none
+  band 60 none
+  band 80 none
+  band 100 none
+  band 120 none
+  band 140 none
+  band 160 to 180: largest |x|  45.08, |z|  45.08; the column's flat side 43.88; model less column  1.20,  1.20
