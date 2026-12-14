@@ -11,3 +11,24 @@ A READ OF MY OWN TOOL, NAMED BEFORE IT IS MADE:
  FORECAST
  k1 it has under 80 lines and holds one function
     that tells the pairs on a tick.
+
+r1 MADE 3:43:03 PM MT; written 3:43:38 PM MT.
+FALLEN, written first: k1 FELL in half: the tool has
+ 52 lines, and it holds no function for the pairs;
+ the rule is written in its loop (lines 38 to 46).
+THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841aw.py
+ (pushed with this line as b7841aw.py.txt; tool av's
+ rules, the pot at 57,687 alone, by pair and by
+ piece; parsed, "parse ok"; a parse is not a start).
+ ONE run: python3 /tmp/b7841aw.py > /home/user/
+ prints/b7841aw.raw.txt, then the raw's lines, at
+ most 45, each cut at 330. Nothing beside it.
+ FORECAST
+ n1 the pair-ticks are 964 | 937 | 762 (the top | A |
+    OLD), as tool av gave.
+ n2 on each of the three, 10 pieces are drawn
+    leaving before their thing, the same 10.
+ n3 A and OLD differ in at most 10 pairs.
+ n4 the top and A differ in at most 5 pairs.
+ n5 on each tree the first tick with a pair is
+    within 30 ticks after the pot's.
