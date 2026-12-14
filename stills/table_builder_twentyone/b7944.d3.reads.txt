@@ -216,3 +216,21 @@ P3 AND P4 MADE 4:32:24 PM MT; written 4:32:57 PM MT.
  a row again, and its count anew, as soon as either
  does".
 NO LOOK MORE IS NAMED. The paper follows.
+
+AFTER THE PAPER (pushed aecdd51e, 115 lines, sha256
+9a34bbfc5ae0...); written 4:33:37 PM MT.
+ONE SEARCH OF MY OWN PAPERS, NAMED BEFORE IT IS
+ MADE (does an earlier paper of mine say which
+ probe wrote which print, and that the probes'
+ rules differ)
+ Q1 cd /home/user/prints; ls | grep -v -i KEY | grep
+    -E 'paper|reads' | xargs grep -l -i -E
+    'eleventh|print11' | head -12
+ Q2 ls | grep -v -i KEY | grep -E 'paper|reads' |
+    xargs grep -n -E 'b7611|b7622|b7640|b7599' |
+    grep -i -E 'print ?[0-9]+|probe|quiet|closed' |
+    cut -c1-150 | head -10
+ FORECAST
+ q1 Q1 names at least one earlier paper of mine.
+ q2 Q2 gives a line that says which probe wrote
+    b7611 or b7622.
