@@ -136,3 +136,40 @@ TWO SUMS MORE, NAMED WHOLE BEFORE THEY ARE MADE
  z4 L5: on the top stack.Sal.10 in the 4th pot has
     34 rows and stack.Sal.47 in the 19th has 37;
     on OLD and N neither has one.
+
+L4 AND L5 MADE 4:31:12 PM MT; written 4:31:37 PM MT.
+ FELL, written before anything further: z4 (on the
+ top stack.Sal.10 in the 4th pot has 33 such rows,
+ ticks 25,091 to 25,123, and stack.Sal.47 in the
+ 19th has 36, ticks 104,162 to 104,197; on OLD and
+ on N each of the two HAS such rows, 8, ticks
+ 25,091 to 25,098 and 104,162 to 104,169; the first
+ gap is 314.14 and 349.23 mm on all three).
+ STOOD: z1, z2 (such rows lie in the 1st, 4th,
+ 11th, 16th, 19th and 22nd pots, each marked h, on
+ each of the three), z3 (the top has 52 pieces; OLD
+ 52; N 54).
+ By pot, rows / pieces:
+  top 197/12 276/13 8/1 9/1 330/14 171/11
+  OLD 197/12 251/13 8/1 9/1 302/14 171/11
+  N   205/12 271/13 8/1 9/1 317/15 190/12
+ SO on OLD and N the two pieces' rows END 8 rows
+ in, with the drawn place 314.14 and 349.23 mm
+ from the thing at the first of them. The top's
+ print is by a later probe of mine (17 fields
+ against 12). Whether the 34 and 37 rows are a
+ difference of the trees or of my probes' rule for
+ ending a piece's rows is not told by the prints.
+ONE SEARCH OF MY OWN PROBES, NAMED BEFORE IT IS
+ MADE (B7670 1)
+ P1 ls /home/user/probes | grep -v -i KEY | grep -i
+    potcast
+ P2 cd /home/user/probes; for f in $(ls | grep -v
+    -i KEY | grep -i potcast); do echo "== $f";
+    grep -n -i -E 'still' $f | cut -c1-150 | head
+    -12; done
+ FORECAST
+ p1 more than one potcast probe is there.
+ p2 the older probes end a piece's rows on the
+    THING's stillness alone; print11 reads the
+    drawn place too.
