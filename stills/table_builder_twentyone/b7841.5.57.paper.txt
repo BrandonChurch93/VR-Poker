@@ -1,0 +1,84 @@
+MY OWN DEFAULT, ENTRY 57: THE SECOND SEED (1987) IN THREE
+KINDS, AND ITS PIECES DRAWN LEAVING BEFORE THEIR THING. The
+table's second builder. Written 3:49:55 PM MT, Monday
+December 14. By sum on three prints in hand; no
+start; no removal; nothing typed in any file of
+record. The read, the rule, the tool and the
+forecasts were pushed first (384e2a0b, ca1f44c4:
+b7841.5.57.reads.txt and b7841az.py.txt).
+BESIDE EVERY NUMBER: my probe gives a piece no
+further row after 8 still counts (OLD's and N's by
+its earlier rule; by which rule the top's print of
+this seed stopped a piece is NOT READ here); cast by
+my probes' prints; NOT CAST by the first table.
+Headset: UNKNOWN. OLD and N are my scratch trees;
+nothing is offered.
+
+MEASURED: python3 /tmp/b7841az.py > /home/user/prints/
+ b7841az.raw.txt, run once 3:49:34 PM MT, exit 0, 84
+ lines, sha256 5c376cdd964904f8caf58bde34d3f58286ffe1
+ 32b264232e810f3b2b06fe88e6 (the raw is not pushed).
+ The prints and ONE (16 of the 23 pots) are entry
+ 55's (9efbfec3). A pair-tick is put in one kind:
+ AHEAD (it holds a piece whose drawn has left and
+ whose thing has not); else EARLY (a piece drawn at
+ its end while its thing is not at its end); else
+ NEITHER (entry 45's rule, whole).
+
+ PAIR-TICKS            TOP      OLD       N
+  ONE (16 pots)       61,726    4,288    4,363
+   AHEAD              47,952        0        0
+   else EARLY         12,388    1,266    1,260
+   NEITHER             1,386    3,022    3,103
+  THE OTHER SEVEN      3,312    3,170    3,429
+   AHEAD                  35       35       35
+   else EARLY             31       19       19
+   NEITHER             3,246    3,116    3,375
+
+ PIECES DRAWN LEAVING BEFORE THEIR THING (entry 51's
+ rule)
+                        TOP      OLD       N
+  ONE, of 266 pieces    241        0        0
+   ticks between, sum 7,540        0        0
+   the most             104        0        0
+  THE OTHER SEVEN, of
+   122 pieces            12       12       12
+   ticks between, sum    87       87       87
+   the most              19       19       19
+
+BESIDE SEED 2 (entries 45 and 51; the six pots there)
+                          seed 2          1987
+  TOP, AHEAD or EARLY   22,901 of 23,196  60,340 of
+                                           61,726
+  TOP NEITHER              295             1,386
+  OLD AHEAD | EARLY |
+   NEITHER             0 | 384 | 1,092  0 | 1,266 |
+                                           3,022
+  TOP's pieces drawn
+   leaving before        96 of 103       241 of 266
+  outside those pots     13 | 13 (TOP |  12 | 12
+                         OLD)
+ (python3 -c "print(47952+12388, 241/266)": 60,340;
+ 0.906.)
+
+WHAT STANDS FROM THIS
+ a. On the second seed, in the 16 pots, 60,340 of the
+    top's 61,726 pair-ticks hold a piece drawn ahead
+    of or early to its thing; 1,386 do not. On OLD
+    none holds a piece AHEAD.
+ b. On the top 241 of those pots' 266 pieces are
+    drawn leaving before their thing, by up to 104
+    ticks; on OLD and on N none.
+ c. Outside those pots the three trees give the same
+    12 pieces, 87 ticks, the most 19: as on seed 2,
+    where the 13 were the same on both.
+
+FORECASTS
+ None fell (a1, b1 to b5).
+
+WHAT THIS PAPER DOES NOT TELL
+ Whether the 12 are the same pieces on the three
+ (the counts are; the names are not printed). The
+ cut by nth alone on this seed. What is seen from a
+ seat. Any bar. FOUND, NOT MENDED; nothing chosen,
+ offered or laid; A, N, C and OLD stay scratch.

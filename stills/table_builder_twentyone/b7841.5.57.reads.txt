@@ -38,3 +38,8 @@ THE TOOL, NAMED BEFORE IT IS RUN: /tmp/b7841az.py
     OLD and on N in ONE, none.
  b5 in the other seven pots that count is the same
     on the three trees.
+
+THE TOOL RUN 3:49:34 PM MT, exit 0, 84 lines; written
+ 3:49:55 PM MT. NONE FELL: b1; b2 (20.1 and 2.2 in 100); b3
+ (0; 3,022 over 1,266); b4 (241 of 266, 90.6 in 100;
+ 0 and 0); b5 (12, 12, 12) STOOD.
