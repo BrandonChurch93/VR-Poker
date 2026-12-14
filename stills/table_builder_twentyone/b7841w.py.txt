@@ -1,0 +1,71 @@
+# B7841 5, entry 7: by sum on the joined top's own print (B7715, 07307998, seed 2), no start. The 416 pairs "first
+# drawn at its end with one already at its end under 6 mm from it" of 3b9e85e3: counted again by the rule of
+# /tmp/b7841j.py lines 86 to 92 (a on its end tick t = the tick it is first drawn at its end place flat; b any other
+# piece whose end tick is earlier; drawn places under 63 mm apart flat; heights under 6 mm less the rim apart), with
+# at() and has() written here anew (a piece's place after its last row is its last row's). Then for each pair: for how
+# many ticks from t on it stays so, and what ends it. Print only.
+# BESIDE EVERY NUMBER: my probe gives a piece no further row after 8 still counts with the drawn within 1 mm of the
+# world's place; a move after that is not seen.
+import math
+from collections import defaultdict, Counter
+FILES=(('TOP 07307998 (B7715)','/home/user/prints/b7715.potcast.07307998.s2.ticks.txt'),('OLD cea4e0a2','/home/user/prints/b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737','/home/user/prints/b7599.p3.potcast.5a950737.s2.ticks.txt'))
+E=0.005
+for LABEL,F in FILES:
+    print('=== '+LABEL)
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        cur[c[1]][int(c[0])]=(d,c[6])
+    tot=0; hasb=0; RUN=Counter(); DY=Counter(); FL=Counter(); END=Counter(); BYPOT=[]; AST=Counter(); BST=Counter(); shown=0; STEP=Counter(); FIN=Counter()
+    def rl(n,toend):
+        if toend: return 'to the pot\'s last tick'
+        return '1 tick' if n==1 else '2 to 4' if n<5 else '5 to 8' if n<9 else '9 to 20' if n<21 else '21 or more'
+    out=[]
+    for name in order:
+        rows=pots[name]; ids=sorted(rows); info={}; pot=name.split(' pot at ')[1].split(' ')[0]
+        for i in ids:
+            r=rows[i]; ts=sorted(r); fin=r[ts[-1]][0]; p0=r[ts[0]][0]
+            Ld=next(t for t in ts if abs(r[t][0][0]-fin[0])<E and abs(r[t][0][2]-fin[2])<E)
+            off=next((t for t in ts if math.dist(r[t][0],p0)>E),None)
+            info[i]=(ts,Ld,off)
+        last=max(info[i][0][-1] for i in ids)
+        def at(i,t):
+            r=rows[i]; ts=info[i][0]; return r[t][0] if t in r else (r[ts[-1]][0] if t>ts[-1] else r[ts[0]][0])
+        def so(a,b,t):
+            pa=at(a,t); pb=at(b,t); return math.hypot(pa[0]-pb[0],pa[2]-pb[2])<63 and pb[1]>=pa[1]+6-E
+        n=0
+        for a in ids:
+            ts,t,off=info[a]
+            if off is None: continue
+            pa=at(a,t)
+            for b in ids:
+                if b==a or info[b][1]>=t: continue
+                pb=at(b,t); fl=math.hypot(pa[0]-pb[0],pa[2]-pb[2]); dy=pb[1]-pa[1]
+                if not (fl<63 and dy>=6-E): continue
+                n+=1; tot+=1; hb=t in rows[b]; hasb+=hb
+                DY['b %d mm higher'%round(dy) if abs(dy-round(dy))<0.01 and round(dy)%6==0 else 'b higher by another measure']+=1
+                FL['under 6.5 mm' if fl<6.5 else '6.5 to under 25 mm' if fl<25 else '25 to under 63 mm']+=1; FIN['a ends under b' if at(a,last)[1]<at(b,last)[1]-E else 'a ends over b' if at(a,last)[1]>at(b,last)[1]+E else 'at one height']+=1
+                AST[rows[a][t][1]]+=1; BST[rows[b][t][1] if hb else 'no row']+=1
+                u=t
+                while u<=last and so(a,b,u): u+=1
+                run=u-t; toend=u>last; RUN[rl(run,toend)]+=1
+                if not toend:
+                    qa=at(a,u-1); qb=at(b,u-1); ra=at(a,u); rb=at(b,u)
+                    ma=abs(ra[1]-qa[1])>E; mb=abs(rb[1]-qb[1])>E; mf=math.hypot(ra[0]-rb[0],ra[2]-rb[2])>=63
+                    END['flat distance 63 mm or more' if mf else 'a stepped in height, b not' if ma and not mb else 'b stepped in height, a not' if mb and not ma else 'both stepped in height' if ma and mb else 'neither']+=1
+                    if not mf: STEP['a %+.0f, b %+.0f'%(ra[1]-qa[1],rb[1]-qb[1])]+=1
+                if shown<10:
+                    shown+=1; out.append('   %s | %s on its end tick %d (%s) | %s at its end since %d (%s) | flat %.2f mm | heights %.2f and %.2f | stays so %d ticks%s'%(pot,a,t,rows[a][t][1],b,info[b][1],rows[b][t][1] if hb else 'no row',fl,pa[1],pb[1],run,' (to the pot\'s last tick %d)'%last if toend else ''))
+        BYPOT.append('%s: %d'%(pot,n))
+    print('PAIRS first drawn at its end UNDER one already at its end (6 mm or more higher): %d; with a row of b on that tick: %d'%(tot,hasb))
+    print('BY POT: '+' | '.join(BYPOT))
+    def show(t,C): print(t+': '+' | '.join('%s: %d'%(k,v) for k,v in sorted(C.items(),key=lambda kv:-kv[1])))
+    show('HEIGHTS APART on that tick',DY); show('FLAT APART on that tick',FL); show('a\'s way on that tick (column 7)',AST); show('b\'s way on that tick',BST)
+    show('FOR HOW MANY TICKS FROM THAT TICK ON THE PAIR STAYS SO',RUN); show('WHAT ENDS IT (first tick no longer so)',END); show('BY LAST ROWS',FIN)
+    print('STEPS IN HEIGHT on that first tick (mm, whole), the 8 most: '+' | '.join('%s: %d'%(k,v) for k,v in STEP.most_common(8)))
+    print('THE FIRST 10 BY NAME:'); print('\n'.join(out))

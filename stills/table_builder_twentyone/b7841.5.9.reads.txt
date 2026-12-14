@@ -1,0 +1,38 @@
+B7841 (5), MY OWN LIST, ENTRY 9: THE PAIRS "first drawn
+at its end UNDER one already at its end" (3b9e85e3: 97
+on the top, 77 on OLD, 2 on N, 1 on S_N): WHAT THEY ARE
+AND HOW LONG THEY LAST. The table's second builder.
+Written 2:05:49 PM MT, Monday December 14. On paper, by
+sum on my kept prints; no start.
+FROM AN EARLIER PAPER (read in entry 7, round 8): my
+paper of B7494 counted "pairs, higher first" ("the
+higher at its end first"): 73 with and 73 without the
+change on the four pots it names. So the thing is
+told; this entry gives its measure on the top's print.
+
+A TOOL, /tmp/b7841w.py (pushed beside this as
+b7841w.py.txt), made from /tmp/b7841p.py by exact
+replacements (each asked to match once) and parsed, not
+yet run. THE RULE (b7841j.py line 91): a has moved; t is
+a's end tick; b's end tick is earlier; the two drawn
+under 63 mm apart flat; b 6 mm less the rim (0.005) or
+more HIGHER than a. For each of the three prints (top,
+OLD, N): the count; by pot; how much higher b is; flat
+apart; for how many ticks from t it stays so; what ends
+it; and, by last rows, whether a ends under b, over b
+or at one height. Its head's remark lines are those of
+b7841p.py and speak of the other count; the rule is as
+written HERE. Run as: python3 /tmp/b7841w.py > /home/
+user/prints/b7841w.raw.txt; one run.
+ FORECAST
+ w1 the counts are 97, 77 and 2.
+ w2 on the top b is exactly 6 mm higher on over half of
+    the 97.
+ w3 on the top at least 30 of the 97 stay so to the
+    pot's last tick, and by last rows a ends under b on
+    at least 30.
+ w4 on OLD the 77 look like the top's 97 in what ends
+    them (the same kind first).
+BESIDE EVERY NUMBER: my probe gives a piece no further
+row after 8 still counts (the top's print by the later
+rule, OLD's and N's by the earlier).
