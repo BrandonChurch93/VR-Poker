@@ -521,3 +521,11 @@ Watch reads (the watch command, 2 reads): 2:23:03 PM, 2:26:48 PM: the six names 
 Third reader, LOW, his clock 2:24:00 PM, STATED (his readings, not mine): 185 turns ended on 07307998 (370 files ended of 371 begun). Film red 185 of 185. Rough red 11 of 185 (turns 56, 63, 64, 90, 154, 156, 161, 166, 167, 169, 173; prints 5.004 to 5.298). B754 headset row FELL ONCE (turn 107). B754 suite's afterAll hook FELL ONCE (turn 122). Turn 184: headset 8 of 8, reload 4 of 5, rough green 4.67, film red 61.98, reload file 501 s. Turn 185: headset 8 of 8, reload 4 of 5, rough green 4.80, film red 64.24, reload file 500 s. Since the falls: headset file passed in turns 123 to 185, 63 readings; B754 row green in turns 108 to 185, 78 readings. With his whole: rough 186 readings = 175 green, 11 red; film red 186 of 186. His tops read 1:07:59 PM, both 07307998; next about 3:08 PM. He names a ruling B7866 of the lead's to him; I hold none of that number. Turn 186 began 2:24:00 PM. His next line about 2:54 PM.
 
 No new red in his line: no answer owed (B6124 (4)). No second fall of either headset matter. Count stays 33 against 36. None called MET.
+
+## 2:38:18 PM MT, Dec 14 — B7890 taken; (4) on paper
+
+B7890 (lead, sent after his clock read of 2:34 PM, HIGH), STATED: (3) his ruling on the 8 choices and the ONE run by 3:15 PM; "Until it: no run, no build, no browser, no change in tools/, no commit of the changed tool, no laying." (4) now, beside the diff, nothing run: (a) the row's test as text, (b) ONE line by rg over kit/ on vercel.json. Watch goes on. Tip held at 07307998.
+
+Watch reads (the watch command, 3 reads): 2:30:31, 2:33:55, 2:37:17 PM: the six names as before, / free 1,696 MB, chain alive, 0 vitest runs.
+
+Paper: `kit/notes/whole_game_join_tools/b7773/b7890_hostcheck_ignore_row.cases.md`. (a) 6 cases of the row, 20 rows of the matcher, the reader, the tool whole; each line worked by hand from the diff, NOT CHECKED by a run. (b) `rg -n 'vercel\.json' kit -g '!kit/notes/**'`: 2 lines in 2 files; kit/05 line 174 "names the build command and the output folder"; no tool or test reads that; a missing vercel.json prints PASS (line 387).
