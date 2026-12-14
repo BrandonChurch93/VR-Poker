@@ -547,3 +547,11 @@ B7899 (lead, sent after his clock read of 2:46 PM, HIGH), STATED, the parts I ac
 - (8) then mail: the print whole, exit, seconds, least MemAvailable, / before and after, proof of putting back, each forecast stood or fell; and the forecast of ONE start of the tests, NOT GRANTED.
 
 Where his mail differs from a standing ruling (B6619 (7): his mail stands): B7018 has "No start under 1,640 MB on /"; B7899 (7) has "/ at least 1,600 MB". Root is 1,696 MB; both hold now.
+
+## 2:52:51 PM MT, Dec 14 — B7899 (6): both diffs on paper, before the one start
+
+Paper `kit/notes/whole_game_join_tools/b7773/b7899_amend_and_test.md`.
+- First diff amended (item 3): `b7879_hostcheck_ignore_row.diff`, 8,482 bytes, sha256 5b92e4bfd7eeefd7e79459ec84278e85373062649bdbfd8f91d98363c64c5b82, 80 added, 0 removed, 4 hunks; tool after 503 lines, sha256 23e8f532575d833ccac35583b5ecc1a86cecf2eb7cc07c85e372abce98724334. `git apply --check`: applies.
+- Second diff (item 4): `b7899_tools_hostignore_test.diff`, NEW tests/tools.hostignore.test.ts, 10,589 bytes, sha256 f0681f3b046157afa8dcdbe1a022e6a0af4c27b3b3420dc6c510c405aae84963, 190 added, 0 removed, 1 hunk. `git apply --check`: applies. Not applied. NOT RUN.
+- `node --check` of the amended copy in /dev/shm: 1 of at most 3, exit 0.
+- The one start's script `b7899_one_start.sh`, sha256 a2eb5daf7a02a952892f26b7337d1ac581fc0c44d560df52d6ead2546e41b81f, and its forecast, in the same paper. The start is made after this push and no sooner.
