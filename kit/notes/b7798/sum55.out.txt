@@ -1,0 +1,11 @@
+2010 ('fold', 'fold')
+1799 ('discard', 'ask for cards')
+903 ('discard', 'dealer draws')
+{'deal': 11778, 'gather': 11778, 'pot': 7199, 'discard': 2702, 'call': 2110, 'fold': 2015, 'raise': 1249, 'ante': 1200, 'top_up': 1113, 'bet': 924, 'take_back': 6}
+{'seat': 'Vince', 'id': 'card.2', 'kind': 'fold', 'action': 'fold', 'since': 5216, 'first': 5215, 'known': 5216, 'nth': 3, 'of': 5}
+{'seat': 'Vince', 'id': 'card.7', 'kind': 'fold', 'action': 'fold', 'since': 5216, 'first': 5215, 'known': 5216, 'nth': 2, 'of': 5}
+{'seat': 'Vince', 'id': 'card.18', 'kind': 'fold', 'action': 'fold', 'since': 5216, 'first': 5215, 'known': 5216, 'nth': 4, 'of': 5}
+{'seat': 'Vince', 'id': 'card.36', 'kind': 'fold', 'action': 'fold', 'since': 5216, 'first': 5215, 'known': 5216, 'nth': 1, 'of': 5}
+{'seat': 'Vince', 'id': 'card.45', 'kind': 'fold', 'action': 'fold', 'since': 5216, 'first': 5215, 'known': 5216, 'nth': 0, 'of': 5}
+{'seat': 'Donnie', 'id': 'card.33', 'kind': 'discard', 'action': 'ask for cards', 'since': 6156, 'first': 6154, 'known': 6156, 'nth': 0, 'of': 3}
+{'seat': 'Donnie', 'id': 'card.46', 'kind': 'discard', 'action': 'ask for cards', 'since': 6156, 'first': 6154, 'known': 6156, 'nth': 2, 'of': 3}

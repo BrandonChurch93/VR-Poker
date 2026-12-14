@@ -10159,3 +10159,13 @@ SAID HERE: the roll-up went at 1:20:38 PM, some 4 minutes before the :25 asked. 
 ENTRY 13, a second road for 45.454 (a check of a thing found by file is another road): what the KEPT DUMP holds of a man's fold. READ, named here: /dev/shm/b6484/dump.night.list.on0743e0b4.jsonl (kept, 42,074 rows; no start): the count of rows by kind and action where kind is "discard" or the action names a fold, and for seed 5 the first fold's rows (seat, id, since, first, known, nth, of). I print at most 20 lines.
 FORECAST, before the read: a man's fold shows as 5 rows of one kind with of = 5, nth 0 to 4, "first" 4 counts apart (0, 4, 8, 12, 16 after the fold's count). The dump holds no path and no height, so it cannot say slide or fly: that stays by file.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.459 (1:21:33 PM MT, Dec 14) entry 13, result: the kept dump's fold rows; one forecast stood, one fell; the next read named; no start
+READ (kit/notes/b7798/sum55.py, its print sum55.out.txt; the kept dump, 24 nights, on 0743e0b4): rows of kind "fold" with action "fold": 2,010 (402 folds of five, if all are fives); kind "discard": 1,799 with "ask for cards", 903 with "dealer draws"; all kinds: deal 11,778, gather 11,778, pot 7,199, discard 2,702, call 2,110, fold 2,015, raise 1,249, ante 1,200, top_up 1,113, bet 924, take_back 6.
+Seed 5's first fold: Vince, five rows (card.2, .7, .18, .36, .45), of 5, nth 0 to 4, ALL with first 5,215, since 5,216, known 5,216.
+FORECAST (45.458) beside it: "5 rows of one kind, of = 5, nth 0 to 4": STOOD (one fold seen). "'first' 4 counts apart": FELL: all five carry the one first; the 4 counts between cards are the path's delay (index.ts l.97 to l.99), which the dump does not hold. "No path, no height in the dump; slide or fly stays by file": STOOD.
+So the dump neither holds up nor knocks down 45.454; it stays BY FILE, weak, NOT RUN.
+SEEN, not asked: kind fold counts 2,015 and fold-with-action-fold 2,010: 5 rows of kind fold carry another action.
+READ, named here: the same dump: the rows where kind is "fold" and action is not "fold" (seed, seat, id, action, since, first, known, nth, of), at most 6 lines.
+FORECAST, before the read: they are ONE fold of five at one seat on one seed, written after the wait (since - first = 4) with whatever action he was then in (fold is not NAMED: handsteps.ts l.432 to l.437).
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
