@@ -37,3 +37,13 @@ ROUND 2, named at 10:25:37 AM MT: a first sum on the start's print
  ways (a guess of mine from the 4 on the first step).
  h2 by my poses by share the three counts are the printed
  poses' on every tick, the place off under 0.05 mm.
+
+AFTER B7806, named at 10:34:12 AM MT: reads of my own papers, no start
+ Two turns of mine ended on the system's filter and what I had
+ in hand of B7799 went with them. So, before anything else:
+ wc -l and then the whole, lines 1 to the end, cut at 200
+ characters a line, of my own b7793.reads.txt, b7799.reads.txt
+ and b7799.a.raw.txt (all three in /home/user/prints; my own
+ writing). No file under src, config or tests; no start.
+ B7806 (2) asks item 2 (i) of B7799 alone; these reads are to
+ find what I wrote of that item.
