@@ -1,0 +1,47 @@
+DISK: 1,856 MB free on / (stop 1,600; no start under 1,640). MEASURED.
+ASKED: B7790 5 (vi), (vii), (viii), on paper, by file, no start, no line typed.
+FOUND: no line was ever written out for onmove.ts l.161 or l.162; the lines forecast beside them take no NOT MET line off wholly. One test file names the box with a changed reader; four are likeliest. Eight places bear on pieces drawn through pieces.
+PAPER: agent/blender-table-trial-payhold0743, ca7de9ae6142ad14bcc76e01f1635706f41f1c1d, kit/notes/b7790/PAGE2.md.
+GUARD: your (vi) asks for "onmove.ts 161, 162 NOT TYPED beside their forecast". By my paper those two lines are the ones that STAY as they are; the forecast lines are at l.164 (O), at draw.ts l.1,961 (D) and at l.158 (never written out). My paper stands.
+
+Mail of 10:08:08 AM MT, Dec 14. BY FILE on 8f1ae744 and from my papers; nothing run.
+
+(vi)
+- l.161, l.162 as they stand: a thing whose man's action is not written yet, at a seat with a giver, stands where it lay, hidden if it is a top up's or from his hand (l.157).
+- O (45.170), l.164 in place of `if (!on) return null;`: a top up's stack not drawn while it waits with the man. Forecast: table.twonights' and table.touchtick's prints move; reds UNKNOWN; the stack is drawn again in the air once its way starts.
+- D (45.169), draw.ts l.1,961: the drawer alone leaves it out. Forecast: no row red (weak); six test lines and the drawer part with no row to show it.
+- "hidden while held", at l.158: 1 or 2 lines, NEVER WRITTEN OUT; no forecast of rows.
+- NOT MET lines taken off, by number of kit/notes/NOTMET.table.md: NONE WHOLLY. O or D: l.121 (Added 45.169) in part, the waiting alone. "Hidden while held" bears on l.113 (Added 45.117): NOT CAST. None bears on the wrist's l.111, l.115.
+O and D stand in full on the page.
+
+(vii) BY FILE NAME (grep -l and counts; no test line printed or changed). Which would turn red cannot be said without a start.
+- likeliest: tests/table.landing.test.ts, tests/table.peanutreach.test.ts, tests/table.restcast.test.ts, tests/table.freeplace.test.ts
+- name the box (4) or the side table (3): on the page
+- counts footprintOf's lists: tests/table.steady-alloc.test.ts; forecast not red, weak
+- 15 files walk KINDS; the others forecast not red, weak
+Files naming: cigar_box 5; footprintOf 29; pushApart 5; arcOver 2.
+
+(viii) THE LIST:
+1. money.ts l.338 to l.348, potTo: the highest first, 3 counts apart
+2. money.ts l.156, l.157, pushToPot: the same on the way in
+3. onmove.ts l.38 to l.46, stepsOnMove: l.42 asks the giver; l.44 takes aloneSteps
+4. handsteps.ts l.456, l.457, aloneSteps: one count for every piece of the move
+5. handsteps.ts l.427, l.436: where that count (mvKnown) is written
+6. handsteps.ts l.296 to l.313, placeOnMove: where a thing is DRAWN; reads no other piece
+7. onmove.ts l.158 to l.185, onMoveOf; draw.ts l.1,961 draws it
+8. cards.ts l.355, l.364 and things.ts l.1180 to l.1192: where the world lays a piece; levels are read there, nowhere on the way
+Not on it: freePotPlace (money.ts l.184 to l.283), so no form. The men's giver decides at 3 whether a move has steps: NOT OPENED.
+
+FORECASTS of 45.263 (dcb3b4b6), all FELL as worded: "1 to 3 lines taken off" (none wholly); "3 to 8 files name the box with a changed reader" (1); "4 to 7 places" (8).
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 10:07 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat ca7de9ae, 10:07:31 AM, paper branch, by hand; no loop; the beat lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 260cd4d3, kit/notes/NOTMET.table.md, 124 lines; nothing taken off; last Added 45.257.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: nothing is asked past (viii); I start nothing.
+Nothing named, offered or laid. No bar MET.

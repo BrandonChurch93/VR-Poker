@@ -8557,3 +8557,7 @@ Nothing named, offered or laid. No bar MET.
 GUARD: by my paper no line was ever written out for onmove.ts l.161 or l.162; the lines forecast beside them are O (l.164), D (draw.ts l.1,961) and the unwritten "hidden while held" (at l.158). None would take a NOT MET line off wholly; O or D l.121 in part.
 All three forecasts of 45.263 fell as worded (said on the page).
 Nothing named, offered or laid. No bar MET.
+
+## 45.265 (10:08:31 AM MT, Dec 14) THE MAIL OF 10:08:08 AM AS SENT (kit/notes/b7790/mail.1008.txt, under 4,000 characters). B7790 4 and 5 both mailed (10:05:26 AM, 10:08:08 AM)
+Nothing more is asked. No start, no build, no fetch, no line typed under src, tests or config, no eighteenth tree. The beat is by hand on this branch while my turn lasts; it lapses when the turn ends, and I say so.
+Nothing named, offered or laid. No bar MET.
