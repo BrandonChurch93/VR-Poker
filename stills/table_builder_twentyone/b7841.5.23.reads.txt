@@ -22,3 +22,34 @@ NAMED BEFORE IT IS MADE: a SEARCH alone (name and line
  x1 each of the first four names is found once.
  x2 placeOnMove and landingTickOf lie between lines
     170 and 450 of handsteps.ts.
+
+THE SEARCH MADE 2:42:01 PM MT; written 2:42:25 PM MT.
+ No forecast fell: x1, x2 STOOD. handsteps.ts: place
+ OnMove at line 296, landingTickOf at 312. cards.ts
+ (1,403 lines): pathEnd at 171, pathAt at 179,
+ wayLeftOf at 1,105, wayShareOf at 1,113.
+THE READ, NAMED, NOT YET MADE (it waits for my roll-up
+ to be sent, as said above), by git show of 07307998,
+ with line numbers, cut -c1-220:
+   src/scenes/table/handsteps.ts  lines 280 to 345
+   src/scenes/table/cards.ts      lines 160 to 215
+ FORECAST
+ z1 placeOnMove gives, from the landing tick on, the
+    landing place it was handed (to), so the drawn
+    height follows the world's way's end tick by tick.
+ z2 landingTickOf is made from the let go (or the
+    cut) and a time of the slide, not from the world's
+    way's own end tick.
+ z3 pathAt for a way's end on a pile reads the list of
+    things for the pile's height.
+A CHECK OF MY OWN PAPER f9d5dee0, NAMED BEFORE IT IS
+ MADE: its part 3 gives "113 of 200 moved pieces",
+ "41 pieces" and "39" as from e665e0cf. I wrote them
+ with no command beside them in this turn. The check:
+ grep -n -w -E '113|41|39|200' in my papers of entries
+ 12 and 15 (ls /home/user/prints/b7841.5.12*paper* and
+ b7841.5.15*paper*, no name B7539 bars), the lines
+ shown cut -c1-100, at most 30.
+ FORECAST
+ c3 113, 41 and 39 are each found in the entry 12
+    paper as counts of pieces.
