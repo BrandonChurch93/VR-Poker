@@ -14,3 +14,15 @@ ROUND 1, named at 11:44:32 AM MT: my own paper and tools, by cat
     first 150 lines.
  e. /home/user/prints/b7810.raw.txt: its first 60 lines,
     each cut at 200 letters.
+
+ROUND 1 as made at 11:44:39 and 11:45:02 AM MT: a to d as
+ named (b7799lib.py is 71 lines, read whole, its lines cut
+ at 260 letters: a cut not named).
+ MISSES: e was printed as lines 1 to 12 and 45 to 49 of the
+ 49, not the first 60; and I counted the lines of
+ /tmp/b7807.py (138) that no line had named.
+
+ROUND 2, named at 11:45:11 AM MT
+ a. /tmp/b7807.py (138 lines), whole, by cat, its lines cut
+    at 330 letters. It holds the rules of the card's turn
+    that /tmp/b7810.py reads.
