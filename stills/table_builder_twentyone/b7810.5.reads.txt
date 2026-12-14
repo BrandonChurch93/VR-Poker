@@ -55,3 +55,19 @@ ROUND 2, named at 11:05:40 AM MT
     there; if not, my print b7474.run.txt lines 1 to 40: the
     shape of the earlier start's commands.
  No file under src, config or tests is opened.
+
+ROUND 2 as made at 11:05:45 AM MT (a, b, c made as named; c
+printed /tmp/b7474.sh to its line 70)
+ a. no match: none of the seven files has a time in my prints.
+ b. nproc 4; memory in all 7,957 MB.
+ c. the earlier start ran in the home tree with the commit
+    detached, one process at a time, each watched each second
+    against 1,640 MB to start and 1,600 MB to stop on the
+    available column and 2,000 MB on /, and went back home.
+
+ROUND 3, named at 11:06:13 AM MT
+ a. git grep -n -E 'aloneSteps|POT_APART|delayTicks'
+    07307998 -- tests ':!*KEY*': file names and line numbers
+    alone, the first 40: which tests of record name the
+    function or the number that 1679c4e3 changes.
+ No file under src, config or tests is opened.
