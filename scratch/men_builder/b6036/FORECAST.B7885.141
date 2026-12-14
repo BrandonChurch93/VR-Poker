@@ -1,0 +1,4 @@
+FORECAST.B7885.141 (men_builder, 02:21 PM MT, Dec 14): B7885 2, the last widening, my own files, Sal's side. Pushed before the read. No start runs.
+OF .140: AR1 STOOD. holds.ts 86 to 103: the fan's frame for Vince and Donnie is the left hold's pose with ONE FIXED step and turn (constants VINCE_FAN, DONNIE_FAN; Vince's tilt chosen by B772 and B799 against a corner of the seat's box, not against his own eyes). No eye height is read there.
+READ on 0743e0b4: the lines holding "fan" (any case) in src/scenes/sal/puppet/pose.ts (14), src/scenes/sal/puppet/system.ts (5), src/scenes/sal/built/man.ts (2) and src/scenes/men/lookhold.ts (3): 24 lines, cut at 240 characters.
+FORECAST: AS1. Sal's lines name arm places ("fan", "fanUp": where a hand goes) and a hold's name; none sets the fan's turn and none reads an eye height. 7 in 10. AS2. One of them places a fan mesh of Sal's own in his hand with a fixed turn, as Vince's props did. 3 in 10.
