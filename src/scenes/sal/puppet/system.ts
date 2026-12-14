@@ -746,7 +746,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (inRow) {
         s.queue = [...s.queue, ...run];
       } else {
-        const all = keeps ? [...s.queue, ...run] : run;
+        const all = keeps || run.some((r) => r.action === "take stacks back") ? [...s.queue, ...run] : run;
         s.queue = all.slice(1);
         start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
       }
