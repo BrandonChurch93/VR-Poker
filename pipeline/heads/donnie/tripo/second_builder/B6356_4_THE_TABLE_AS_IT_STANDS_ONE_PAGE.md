@@ -11797,6 +11797,50 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   all four pictures is OWED. Nothing proposed in the light's
   file. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+375. Added 12:19 PM MT Dec 14: B7827 3: the one start, four stills back in 300 s; the least setting as drawn FALLS on part two at rest by 0.021
+  (one start SPENT, no retry; scratch heads NOT placed; no setting chosen)
+  Item 375 (B7827 3, the ONE start granted, SPENT, no retry):
+  FOUR STILLS BACK IN 300 S; THE LEAST SETTING AS DRAWN FALLS:
+  PART TWO AT REST UNDER ITS FLOOR BY 0.021. The scratch heads
+  of the least setting, NOT placed; wall 240 s in a scratch copy
+  of the script; no file of record typed, no copy opened. Line,
+  gates and forecasts F194 to F198 at 08807ed31 before the
+  start; the second read's rule and forecasts F199 to F203 at
+  924bd351d before its run; paper B7827_3_1_THE_ONE_START_FOUR_S
+  TILLS_BACK_IN_300_S_THE_LEAST_SETTING_AS_DRAWN_FALLS_ON_PART_T
+  WO_AT_REST_BY_0_021.md with records and logs at df33b1309.
+  MISSES, first: the pushed reader's boxes moved on the drawn
+  stills (cheek box 505, 439, 383, 437 px for 356, 274, 256,
+  347), its read holds nothing for the cheek, and the second
+  read was forecast not blind to it; my sums of the least
+  setting were wrong on part two by 0.021 at rest and 0.031 to
+  0.032 at the laughs where B7820_1 called A TIE at 0.000012;
+  two waiting lines sent in one step while the start ran;
+  B7827_1_1 (d) and item 374 say the jaw's paint may lie on both
+  boxes where it lies on the jaw box alone, not mended yet; the
+  knee's 0.006 is by hand and from film at rest alone; F196 and
+  F197 fell.
+  FOUND: gates 12:09:56 PM pgrep 0, memory 4,887 MB, root 1,955
+  MB. Still drawn on each tool's clock: film laugh 124.0 s,
+  rough laugh 28.0, film rest 117.1, rough rest 23.9; whole 300
+  s; least memory 2,017 MB; heads 7e75aed7 and be5fdd6f
+  answered. Drawn on the twin's boxes, burnt px left out (one,
+  two, three's lightness, three's red over green): film rest
+  1.1127, 1.0014, 0.9688, 0.9919; film laugh 1.0513, 1.0285,
+  0.9613, 1.0349; rough laugh 1.0411, 1.0351, 0.9457, 1.0495;
+  rough rest 1.1136, 1.0021, 0.9685, 0.9918. Drawn less my sum
+  on part two: -0.0206, -0.0306, -0.0322, -0.0205. Burnt share
+  of the cheek box 0.0028, 0, 0.0039, 0.0029; no box BURNT. By
+  the measure of record the three FALL (least room -0.0206, film
+  rest, part two; part one over its ceiling at rest by 0.0046
+  and 0.0055); the film laugh holds all four. The jaw box's
+  green and blue rise where the red is painted down (the knee
+  giving back); the box under it is unchanged. No count of mine
+  of settings that hold is HELD. Why the drawn cheek is darker
+  than summed beyond the knee: NOT KNOWN, OWED by a sum on the
+  scratch head's texels. F194, F195, F198 to F203 stood. No
+  setting chosen. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
