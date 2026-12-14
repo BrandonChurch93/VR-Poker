@@ -1,0 +1,39 @@
+PAPER.B7923.213 (men_builder, 3:54 PM MT, Dec 14). NEXT 3 of B7923 8: ONE paper on T5, T7 and U1. By my own papers and kept prints, by git on hashes in my clone, and by file on the cut 6e1b7052. No start, no fetch, no checkout, no head's file opened. Nothing here is MET; T5 and T7 stay NOT MET by name; U1 NOT TYPED.
+
+MISSES FIRST
+- Two forecasts where one was owed (.211, widened by .212).
+- .212 named the runner at out/work/men/b6614/runt.sh, a path typed from my paper WORDS.B6614 and not looked at first. That folder is not there; the runner is not in /dev/shm/men_builder-b6106/b6614 either. I searched no further. So the builds' exact command line is NOT IN HAND; what follows is from the runs' own begin and end lines (done.t.txt, done.t2.txt, done.t3.txt), kept in /dev/shm.
+- PAPER.B7894.167 (B) 3 said the build's cost was NOT IN HAND. It is in hand, in those three kept files: C132 corrects that line.
+
+STOOD / FELL: CL1 STOOD IN PART (seconds found, the command line not). CL2 STOOD by name. CL3 STOOD. CL4 STOOD. CL5 STOOD. CL6 STOOD.
+
+1. THE THIRD BUILD
+WHAT A BUILD WAS (STATED by WORDS.B6614, READ.B6614, READ.B6651, Dec 11): a scratch commit on scratch/men_builder-b6614-topup off c080ba3b, one file, src/scenes/men/reach.ts: a small table of the two top up clips' keys and, in the giver, an answer for a move of kind top_up. First build 6cf665f0 (30 lines in); second 7fcdc5b3 (two keys changed; MEASURED today by git: the numstat of c080ba3b against 7fcdc5b3 prints 30 in, 0 out, src/scenes/men/reach.ts alone). Then ONE read: tsc with a throwaway copy tests/zz_*.test.ts, then one process playing three nights (seeds 1987, 2, 1) and printing, for every stack of a top up, first tick, action, touch, let go, landing, mm from hold to stack, longest step. Bars T1 to T8 named before the run.
+ITS COMMAND: tsc, then one test process on the throwaway copy; the exact line NOT IN HAND (miss above).
+WHAT IT WROTE AND WHERE: the throwaway copy under tests/, removed at once (git status 0 lines after, by the runs' own lines); the raw print under /dev/shm (t.raw.txt, 159,610 bytes, 697 lines; the folder is 1 MB).
+MB: on / nothing by the runs' own lines (disk 1,858 before, lowest sampled 1,858; and 1,857, 1,857). Memory: NOT IN HAND for those runs. Today's sitting on the cut for scale: the type check took memory from 6,704 to 5,281 MB free (1,423), the three nights' count to 6,207 at the least.
+SECONDS, the builds' own lines: 435 s (6cf665f0), 440 s and 443 s (7fcdc5b3, two reads); tsc before each 5 to 9 s then, 74.30 s today on the cut.
+WHAT A THIRD WOULD BE TODAY, and why it is not the same thing: (i) BY GIT neither 6cf665f0 nor 7fcdc5b3 is an ancestor of f7018a58 or of the cut 6e1b7052; the top up's giver is in neither. Today's print on the cut reads "top ups drawn 0" for both men on both tiers. (ii) So a third build needs the 30 lines typed again in src/scenes/men/reach.ts on a base you name: typing a giver there is NOT granted (B7826). (iii) By READ.B6670 and READ.B6692 nothing in my files alone reads T5 or T7 met: the hold was 243.2 mm (Vince) and 437.6 mm (Donnie) from the stack against 30, the nearest pass 123.3 and 161.2 mm. MY FORECAST: a third build with my files alone reads T5 and T7 NOT MET again, 9 in 10. T5 wants H1, the table's (money.ts bringStacks, handsteps.ts); T7 wants U1, the puppet's. (iv) Its read could be the count that already stands in the cut (tests/men.padsin.test.ts prints TOP UPS lines: drawn, under the felt, under the rail), 289.03 s today, in place of the old throwaway; that count does not print T5's mm nor T7's ride.
+
+2. DONNIE'S TOP UP AND head.json
+PATH: src/scenes/donnie/built/head.json. MY TREE HOLDS IT: by name in the tree at 07307998 and in my checkout de06a74e (Vince's too). NOT OPENED today.
+WHOSE: a head's file (B7042); made by src/scenes/men/headtable.tool.ts, not by hand (STATED, PAPER.B7716.4, PAPER.B7721.4).
+THE FIELDS IT WOULD READ, STATED from my papers, not read by file today: (a) its l.4 to 5, the body files' blobs (l.5 "body.rough ... blob 1d932e15..."), which change when a clip of Donnie's body file changes; (b) its late table: one home and, for each top up clip, the way from each step of that clip to the lifted wrist at a push clip's first step, by the rail's corner (PAPER.B6823 3, PAPER.B6841.0, PAPER.B7608.3). Readers: src/scenes/men/latestep.ts lateOnTop l.75 to 84 and lateDrawn l.136 to 154; tests/men.headdrawn.test.ts l.445 and l.455 to 479 (holds the late table equal to reach.lateTable()); tests/shop.by-hands.test.ts l.37, l.1136.
+WHY HIS TOP UP NEEDS IT: his top up's hand goes to a pocket under the table's top (FOUND, NOT MENDED, B7142 (3)). A top up drawn another way is a pose, keys and a body file (pipeline/blender/donnie, not my folders; B7042 keeps it on paper); then the blob line and the late table's rows for that clip are made again by the head's tool, and tests/men.headdrawn l.445 is red until they are.
+The field names inside the late table (beyond "home" and "late") are NOT READ by file. If you want them by file, that is the read you rule.
+
+3. U1
+FILE AND LINES: src/scenes/sal/puppet/system.ts, 754 to 757 on the cut (BY FILE today, the same lines as my Dec 11 read): "else if (T >= orderedUntil(s) && s.queue.length > 0)" starts the next of his queue when the GIVEN ticks are over. Lines 736 to 739 give each of a run its share (squeeze); l.743 keeps = config.game.orderedRowsWhole === true && gatesByRows.
+WHAT IT CHANGES: the payment that waits behind a top up starts at the top up's let go step, not at the end of its given 24 or 28 ticks. RECKONED 3 to 6 lines. It moves ticks: every payment after a top up starts 40 or 36 ticks later for Vince and 32 or 28 for Donnie (STATED, READ.B6651). The other way to it is the config key orderedRowsWhole with ROWS_WHOLE_MEN in src/core/world.ts (config and core, not mine).
+AGAINST THE CUT, new here (RECKONED, on the kept push ticks and the let go at 64 and 56 ticks): the table's hold would run to about 72, 71, 71 ticks for Vince's three and 68, 64, 58 for Donnie's, against the 30's 120: 48 ticks in hand at the least. So U1 does not by itself end a hold by the 30; it does make every hold longer.
+ITS PROOF'S COST: the type check 74.30 s; tests/men.pacebefore 262 s; the three nights' count 289.03 s: 625.33 s in hand (SUM). NOT IN HAND: the seconds of tests/men.squeeze, men.secondturn, men.pacestep, men.moneyfar, tests/scene.sal.ended-pace and tests/men.test.ts (its l.418), each of which holds a payment's start after a top up or the 24. FORECAST as PAPER.B7755.9 had it: red likely in those that pin a tick.
+A LEAN TO SAY: 9ffd9250 (kept) changes l.749 of the same file, five lines over U1's place. If both were ever laid the hunks would meet.
+
+4. THE CUT AGAINST f05f71d3 AND 9ffd9250 (MEASURED by git)
+- f05f71d3: one commit over 0743e0b4; src/scenes/donnie/built/played.ts, 0 in, 2 out (two rows of BUSINESS_OF: "drum the rail", "eat a peanut").
+- 9ffd9250: two commits over 0743e0b4; src/scenes/sal/puppet/system.ts 1 in 1 out (l.749: a run holding "take stacks back" keeps the queue), tests/men.keptpay.test.ts 81 in.
+- THE CUT CARRIES NEITHER: the base of each with the cut is 0743e0b4, and neither is an ancestor of it.
+- NO CLASH BY FILE: no file of either is one of the cut's ten; 0743e0b4 to 07307998 is src/main.ts alone.
+- BY MEANING, not run together: 9ffd9250's test asks that a call that waited behind a top up is begun; the cut's table waits for that same call's start before it pushes. They lean the same way; whether the two together print the same six held payments is NOT READ (it would be a start).
+
+STANDING: nothing named, offered, laid, joined or mended; no bar MET; a read by file, a sum and a kept print call nothing MET; no test of record changed; no giver typed; the cut 6e1b7052 not offered, not joined; f05f71d3 and 9ffd9250 scratch. Headset: UNKNOWN by name; the emulator is not a headset.
