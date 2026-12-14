@@ -1,0 +1,35 @@
+B7901 CAME 2:47 PM MT (the lead's clock). The table's
+second builder. Written 2:48:11 PM MT, Monday December
+14.
+GUARD: its counts (25,832 | 3,850 | 4,239; 4,573;
+ 16,203 | 39 | 39; 122 | 68 | 68; twelve papers; the
+ read's two ranges) are as my papers and my mail have
+ them. It names a ruling B7875 8: my notes hold no
+ ruling of that number; I take item 2 as it is written.
+ ONE WORD OF ITS ITEM 4 (b) DIFFERS FROM MY PAPER: "what
+ the top draws that OLD does not (a moved piece shown
+ at its end place before it is there)". By e665e0cf
+ the drawn is at its end place flat before the thing
+ on 113 | 116 | 115 of 200 moved pieces: OLD and N do
+ that too, on as many pieces. What differs is for how
+ long and that two are so together. My paper stands;
+ the page of 4 (b) says it so.
+ITEM 4 (a) is made: 327d437af16033730fe90ef4841006e477
+ 552475, b7841.5.23.paper.txt, 102 lines, sha256 a1f7df
+ 467203599b825c58d973e6c846218dae95cad1c71a6b06c27e444f
+ be82.
+FOR ITEM 4 (b), NAMED BEFORE THEY ARE MADE
+ (a) my own paper b7841.5.12.paper.txt (e665e0cf),
+     lines 26 to 80, cut -c1-100.
+ (b) my own scratch tree OLD against the top, onmove.ts
+     alone: git diff -U0 07307998 cea4e0a2 -- src/
+     scenes/table/onmove.ts, cut -c1-227, at most 60
+     lines (its hunks are after line 13 and at 30 to
+     31, 7ab659a2). So that the page says what OLD has
+     at those lines from the lines and not from memory.
+ FORECAST
+ g2 OLD's landingOf does not take the height of the
+    way's end from the world anew at each drawing (it
+    keeps one, or takes the thing's own).
+ g3 the paper's lines give 108 | 23 | 21 as the most
+    ticks and 4,380 | 1,507 | 1,475 as the sums.
