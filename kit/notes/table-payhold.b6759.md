@@ -10819,3 +10819,12 @@ FORECAST (45.529) beside it: "sends it home to its slot of his row": STOOD by ho
 READS, named here: (1) rg -n -i "fold" src/scenes/table/queries.ts (at most 8 lines cut to 200). FORECAST: none, or a comment alone.
 (2) ENTRY 28, my own list alone: rg -n -o of the open words (NOT READ, NOT SUMMED, NOT MEASURED, NOT SEEN, NOT RUN) on kit/notes/NOTMET.table.md l.80 to l.119, each with 170 characters before it (at most 60 lines cut to 250), to sort them as 45.495 sorted l.120 on: answered by a later line; mine to read; another's; a start. FORECAST: 25 to 45 open words on those 40 lines; more than half need a start or another's file; 3 to 8 are mine to read by file or by the kept dump. Weak.
 No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
+
+## 45.531 (2:17:40 PM MT, Dec 14) entry 26 closed; entry 28: l.80 to l.119 hold 10 open words and none is mine to read by file; the same read of l.1 to l.79 named; no start
+READ (1): the word "fold" in queries.ts: one line, l.251, a comment ("This folder's hold of a fan"): not the matter. So no line of queries.ts, letgo.ts, things.ts or index.ts beyond index.ts l.94 to l.99 knows that the player has folded. FORECAST: STOOD.
+ENTRY 26 CLOSED, with its list line (l.196).
+READ (2), entry 28: 10 open words on l.80 to l.119 of my list: l.81, l.85, l.87, l.89 "the seat's px NOT READ" (a hand at a seat, as drawn: a start); l.83 "whether they are drawn under the felt's top on 0743e0b4" (a start); l.91 the folds of variants 0 and 2 under the felt's top, and the seat's px of a fold (a start; the men's clips); l.93 "132 of his 136 folds", "the seat's px of a fold" (a start); l.95 "as drawn there" (a start).
+SORTED: answered by a later line: none found by me; mine to read by file or by the kept dump: NONE; another's file: l.91 in part (the clips); a start: all ten.
+FORECAST (45.530) beside it: "25 to 45 open words": FELL (10). "More than half need a start or another's file": STOOD (all). "3 to 8 are mine to read": FELL (none).
+READ, named here, entry 29, my own list alone: the same rg of the open words on l.1 to l.79 (at most 60 lines cut to 250). FORECAST: 10 to 30 open words; none to two mine to read by file; the rest a start, a picture or another's file. Weak.
+No start. Nothing typed under src. Nothing named, offered or laid. No bar MET.
