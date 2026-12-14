@@ -35,3 +35,22 @@ NAMED BEFORE IT IS MADE, besides (c) and (d) above:
      name B7539 bars): names alone; then, if a runner
      of B7715 is there, wc -l of it and the whole of it
      (at most 90 lines, cut -c1-400).
+
+READS (c) AND (e) MADE 2:20:50 PM MT and after; written
+ 2:21:38 PM MT. The runner of the tenth is /tmp/b7715.sh
+ (63 lines): floors, one bound, the probe copied to
+ tests/zz_potcast.test.ts and taken out, floor reads
+ each second beside the start, home put back and read.
+ My screen cut its command line at column 400.
+NAMED BEFORE THEY ARE MADE:
+ (f) the line of /tmp/b7715.sh that begins "  bounded"
+     (grep -n '^  bounded'), from column 380 to its end.
+ (g) read (d) above, of my eleventh probe.
+ (h) A PARSE of the eleventh probe (not a start): from
+     the repo's directory, node -e with require(
+     'esbuild').transformSync(src,{loader:'ts'}),
+     printing the warnings' count and the output's
+     length.
+ FORECAST: e3 the parse gives 0 warnings; e4 the
+ command is "npx vitest run tests/zz_potcast.test.ts"
+ or near it, with a time limit flag of its own.
