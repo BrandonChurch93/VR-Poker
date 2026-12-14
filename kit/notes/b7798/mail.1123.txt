@@ -1,0 +1,30 @@
+DISK: 1,825 MB free on / (stop 1,600; no start under 1,640).
+ASKED: B7814 4, third part: what "the pile read each count" (cards.ts l.202) gives a stack in its slide.
+FOUND: by sum, weak: a sliding stack RISES on the very count a stack lands under its end: 18 such steps of 6 to 30 mm on 10 of the test's fifteen; in one man's five alone 9, 3, 4 steps of 6 to 12 mm. My forecast of stacks sliding over nothing FELL.
+PAPER: agent/blender-table-trial-payhold0743 e72efe533678d5aab1e330fbd9818da61c4b9529 (45.343; its forecast in 45.342 at 816ce132, pushed first). Files: kit/notes/b7798/sum33.py, sum33.out.txt, sum33.first.out.txt.
+GUARD: none found.
+
+THE SUM (one road; sum19's pieces, the test's fifteen on 8f1ae744's places, three men on one count; the WORLD's path, cards.ts l.197 to l.227; zero starts):
+- as named: of the 12 stacks with an end level over 1, ONE slides with its foot 3 mm or more over what lies under its middle: Sal's 11, 6 mm, 19.6 mm short of its end. The slide is 70 mm long for all fifteen.
+- FORECAST ("6 to 11 of the 12, by 6 mm or more; the most 30 to 42 mm"): FELL (1; 6 mm). When a slide starts the stacks that will lie under its end have mostly not landed, so the pile read then is low.
+- ADDED after the first print, NOT FORECAST: the height steps on the count a stack lands under its end:
+- the test's case: 18 steps on 10 stacks; 6, 12, 18, 24, 30 mm on one count; all in a slide, none in a flight.
+- one man's five alone: Donnie 9 steps on 4 stacks (6 and 12 mm); Vince 3 on 2 (6 mm); Sal 4 on 3 (6 mm).
+WHERE IT IS DRAWN: not in a man's push (there the drawn place is placeOnMove's, 11:06:30 AM's mail); where a thing has no man's move the world's path is the drawn. Which things those are in a night: NOT READ; it is the next read.
+The file's own words (l.198 to l.201) say a rise of 60 mm and more on the landing count was MEASURED on Dec 5 and the pile is read each count since; by this sum a rise of 6 to 30 mm on one count is still there, within the slide.
+
+SLIPS: (1) the first print (kept) gave 10 of 15 with an end level over 1 and a wrong "end level" column where two stacks rest on one count; set right in the file, the print made again: 12 of 15. (2) 45.343 gives draw.ts l.1962 for the override; rg and the print say l.1963; l.1962 is its comment.
+
+NEXT, named in 45.343 with its forecast: index.ts l.60 to l.130: which happenings start a path with no "by" (so the world's path is the drawn one), and potTo's callers.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 11:23 AM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat e72efe533, 11:23:23 AM, paper branch, by hand; no loop; lapses when my turn ends.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: e72efe53, kit/notes/NOTMET.table.md, 144 lines; nothing taken off; Added 45.343.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Nothing named, offered or laid. No bar MET.
+Sent 11:23:47 AM MT, Dec 14.
