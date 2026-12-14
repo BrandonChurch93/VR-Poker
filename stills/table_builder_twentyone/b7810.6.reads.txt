@@ -26,3 +26,19 @@ ROUND 2, named at 11:07:50 AM MT: my own papers, whole, by cat
  f. /home/user/prints/b7474.paper.txt (147 lines), lines 95
     to 147.
  Printed in two commands (a to c, then d to f), none cut.
+
+ROUND 2 as made at 11:07:59 AM MT: a to f read as named, none
+ cut.
+
+ROUND 3, named at 11:08:52 AM MT: my own prints and tools
+ a. /home/user/prints/b7474.paper.txt lines 1 to 94, by sed.
+ b. /home/user/prints/b7474.read.raw.txt (98 lines), whole.
+ c. head -5 of each of b7640.potcast.cea4e0a2.s2.ticks.txt,
+    b7599.p3.potcast.5a950737.s2.ticks.txt and
+    b7546.p3.potcast.2496666c.s2.ticks.txt, each line cut at
+    200 letters; head -12 of b7640.read.raw.txt.
+ d. ls of /tmp and of /home/user/probes, names alone, KEY left
+    out, kept to names holding b7474, b7546, b7599, b7634,
+    b7640 or potcast, cut at 40 names each.
+ e. /home/user/prints/b7599.scratch.diff.txt (13 lines) and
+    b7546.pairs.raw.txt (41 lines), whole.
