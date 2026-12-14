@@ -1,0 +1,16 @@
+# B7779 5: a sum, no start. A way of N even shares on a straight chord of
+# L mm, with a bow b(s) = 4 h s (1 - s) at right angles to the chord (h the
+# bow's height at the middle). The largest h, by 0.1 mm, for which no step
+# of the N is over BAR mm; and each step's length at that h.
+import math
+STEP, N, BAR = 55.8, 9, 60.0
+L = STEP * N
+def steps(h):
+    pts = [(L * i / N, 4 * h * (i / N) * (1 - i / N)) for i in range(N + 1)]
+    return [math.dist(pts[i], pts[i + 1]) for i in range(N)]
+h = 0.0
+while max(steps(h + 0.1)) <= BAR: h += 0.1
+print('chord %.3f mm, %d steps of %.3f mm, bar %.1f mm' % (L, N, STEP, BAR))
+print('largest bow height with no step over the bar: %.1f mm' % h)
+print('steps at that height, mm:', ' '.join('%.3f' % s for s in steps(h)))
+print('whole way at that height: %.1f mm (straight %.1f)' % (sum(steps(h)), L))

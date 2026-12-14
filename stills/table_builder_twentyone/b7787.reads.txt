@@ -12,3 +12,29 @@ ROUND 1, named at 9:42:51 AM MT, before any of it is made
      his cards, Dec 12), whole, where 1a finds them; and the first
      40 lines of its raw print.
  Nothing else is read in this round.
+
+ROUND 1 as made, written at 9:49:07 AM MT
+ 1a made: the listing of /home/user/probes (names and bytes), 6
+  prints of b6877, /tmp/b6877.sh; one work tree, the home tree. 1b
+  made: /tmp/b7474.sh whole. 1c made: /tmp/b6877.sh whole and the
+  probe /home/user/probes/zz_tipcard.test.ts whole (30,051 bytes).
+  The first 40 lines of its raw print were NOT read.
+
+ROUND 2, named at 9:49:07 AM MT, before any of it is made
+ 2a. on 07307998, src/scenes/table/cards.ts: a search for "export
+     const rowCardPose" (line number alone) and that one line.
+ 2b. my kept print b6877.tipcard.seed2.0743e0b4.out.txt: its first
+     3 lines, each cut at 700 letters (the card's box in mm and
+     how the skin was found).
+ 2c. B7787 3 (i), A SUM, no start: python3 /tmp/b7787bow.py (the
+     rule of b7779bow.py with the step 55.8 mm in place of 48.708).
+     RULE: nine even steps of 55.8 mm on a straight chord, a bow
+     4 h s (1 - s) at right angles to it; a bow that is level and
+     at right angles is the same sum (a level line at right angles
+     to the chord is there for any chord not straight up). The
+     largest h by 0.1 mm with no step over 60 mm. FORECAST by a
+     sum of my hand: 55.8 mm, give or take 0.2. WHAT IT RESTS ON
+     AND DOES NOT KNOW: that card.8's 55.8 mm at tick 57,091 is one
+     of nine even steps of its way with his hold standing. Whether
+     it is: UNKNOWN until the start of B7787 4 prints that tick.
+ Nothing else is read in this round.
