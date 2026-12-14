@@ -122,3 +122,13 @@ THE PLAIN PAGE, FOUR LINES MORE, written 3:35:37 PM MT:
  txt, 5c565c61); the part on the longest stretch
  names the tick with the most pairs (15,679, 338
  pairs: cc506ca0). No number already in it changed.
+
+3:46:33 PM MT: THE PLAIN PAGE TOUCHED AGAIN (my default; a
+ paper of my own; no start). NAMED BEFORE IT IS MADE:
+ a read of /home/user/prints/b7901.4b.paper.txt, wc
+ -l and lines 1 to 120 (or its end), then one edit:
+ a short part on the second seed (entry 55: 9efbfec3)
+ and on the two changes told apart (entry 53:
+ 8107f0a0), by the numbers of those papers alone.
+ FORECAST p1: the page has 116 lines and a part
+ headed "THE CHANGE THAT MOVES THE TICK".
