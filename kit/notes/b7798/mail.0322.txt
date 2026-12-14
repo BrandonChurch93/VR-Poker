@@ -1,0 +1,40 @@
+ROLL-UP, table unit, 3:22:03 PM MT (clock read just before sending). Disk 1,699 MB free on / (MEASURED); memory 7,345 MB free.
+Papers: agent/blender-table-trial-payhold0743, kit/notes/table-payhold.b7873.md. Tip c33fb0eb.
+
+MISSES, first.
+(i) 45.610's read 1 was named too wide; re-named narrower in 45.611 before it was made.
+(ii) My 3:08:47 PM mail said "the way starts where the roll is". By file that is half true: the way is REASONED from the nearest place outside the lid (letgo.ts l.2128 to l.2130, liftedWay l.1805, l.1813); the roll TRAVELS from where it was let go (startGoWay l.567). No number mailed changes.
+(iii) In 45.613 I cited things.ts "l.170 to l.174" without a read. Taken back in 45.614 before any mail; the read then made (45.615): isFree is l.177 to l.178.
+
+B7913 2, ANSWERED by file, no start (all on my tree 6ce09820):
+- The lid IS drawn, by the layout's word: layout.ts l.310 "Cigar box, open", made by the table; draw.ts l.458 part "table.thing.cigar-box". STATED; the model's shape not opened by me.
+- The lid acts on NO thing on a set way. stepGoWays (letgo.ts l.617 to l.648) puts the thing along its way each count and asks no solid; cards.ts l.361 leaves such a way to it. pushApart pairs free things alone (things.ts l.2415); isFree is false with data.path set (l.177 to l.178). The step at l.1512 lies in movePiece, which a set way does not call.
+- The lid acts on a free thing (falls, pushes) and on the MAKING of a way (letgo.ts l.178, l.2218, l.2220, l.2129).
+- So I cannot write that the 3 counts change no picture. By file a roll let go inside the open lid travels its first leg through the lid's board. MEASURED in the start: middle inside 3 counts each side (50 ms at 60 a second); first step 1.1 mm along z, 2.3 mm up.
+- NOT COUNTED: how long the roll's BODY overlaps the lid (the test reads its middle); from which eye it shows.
+- No mend typed or proposed; it would want a ruling on what a thing let go INSIDE a solid is seen to do.
+
+PAPERS, one line each.
+45.610 d952b1fa: reads and forecasts I1 to I4 named.
+45.611 961756e8: read 1 re-named narrower.
+45.612 812a375c: every reader of the lid's solid (12 lines, 3 files); sizes: lid 218 by 145.5 by 38.3 mm, z 587.7 to 626.0 mm; miss (ii) found.
+45.613 08a4879a: B7913 2 answered as above; NOT MET l.210 added. I1, I2, I3, I4: STOOD (I2 by the layout's word; I4 as far as the two printed places go).
+45.614 be2a3a1f: miss (iii) said; isFree's read named, forecast.
+45.615 c33fb0eb: forecast STOOD; reads for B7902 6's paper named.
+
+PUSHES since 6ce09820: every paper push (45.597 to 45.615) went the plain way, exit 0. Only 6ce09820 itself went by GIT_SHALLOW_FILE. No try by that way since.
+
+STATE.
+1. agent/blender-table 9b6eac12, not moved.
+2. Eighteen scratch trees; none named, offered or laid.
+3. Approved: 0 lines, 15 OK. Tree clean. pgrep 0.
+4. Beat by hand, on the paper branch; last c33fb0eb. No fetch.
+5. Starts: the granted still and the lid's ONE (spent). No test of record changed. No build. No mail to a builder. Removals: the granted file, the scratch index, the paper.sh miss, the empty menpush folder (all said). None since.
+HEADS: no head's file opened; no head in the two sheets; the still holds the three men from above.
+Headset: UNKNOWN.
+NOT MET: on the paper branch at 08a4879a, kit/notes/NOTMET.table.md, 210 lines, nothing taken off. Added: l.210, the lid's 3 counts.
+NOT RULED: D or O; the gap; the top up's form.
+The hold and the wrist's 72.7 mm: FOUND, NOT MENDED. The lid's 3 counts: FOUND, NOT MENDED.
+onmove.ts 161, 162 and handsteps.ts 389 to 392: NOT TYPED. CASE 2a, 2b: NOT TYPED. No bar MET.
+
+NEXT: B7902 6's ONE paper, (a) to (g), by file and by sum, nothing typed, no start. Forecast pushed before the sum.
