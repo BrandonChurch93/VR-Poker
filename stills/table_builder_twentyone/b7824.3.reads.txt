@@ -110,3 +110,15 @@ A SECOND SUM FOR (i), because i1 fell: /tmp/b7824j.py,
 THE RUN OF THE SECOND SUM, made 12:17:18 PM MT: EXIT 0 in
  1 s (b7824j.raw.txt, 8 lines by wc -l).
  j1, j2, j3 STOOD. None fell.
+
+ROUND 3, for (ii), named 12:18:57 PM MT before it is made. Whose
+files src/scenes/table/index.ts and cards.ts are, by the
+kit. Reads beyond those granted, said here first:
+ k. A search on the joined top 07307998, names and line
+    numbers alone: git grep -n -e 'scenes/table' 07307998
+    -- parts/PARTS.json '*.md' ':!references' ':!*KEY*',
+    printed by cut -d: -f2,3, the first 40 lines.
+ l. Of the file or files it names, the lines it names and
+    two lines on each side, cut at 240 letters; at the most
+    60 lines in all. Named by number in round 4 if more is
+    needed.
