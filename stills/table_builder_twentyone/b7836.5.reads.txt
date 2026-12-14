@@ -17,3 +17,28 @@ ROUND 1, named before it is made:
  p1 a gives 1 to 4 files, one with b7599 in its name.
  p2 the print's first lines name its columns and say
     nothing of when a piece's rows stop.
+
+ROUND 1 MADE 1:03:24 PM MT, as named. Written 1:03:38 PM MT.
+FALLEN, written before any further read:
+ p1 FELL: 11 files (I wrote 1 to 4), all named
+    zz_potcast...test.ts (262 to 479 lines), none with
+    b7599 in its name. Which of them made print N is not
+    told by their names.
+ p2 STOOD: the print's lines beginning PUSH name the
+    columns (tick, id, nth, world mm, drawn mm, step mm,
+    path, stamp, alone, mvCut, where, heldBy) and say
+    nothing of when a piece's rows stop.
+
+ROUND 2, named before it is made (my own probes in
+/home/user/probes, the 11 of round 1):
+ in each, the LINE NUMBERS ALONE of lines holding "world
+ mm"; of lines holding "heldBy"; of lines holding "laid
+ ahead" or "ahead"; and of lines holding "break" or
+ "quiet" or "still" or "settle".
+ FORECAST
+ p3 print10 (479 lines) is the newest and holds "ahead"
+    (OLD's column 17); N's print, 12 columns, came of an
+    earlier one (print8 or print9) or of print10 with the
+    column left out; this search does not settle which.
+ p4 each holds 1 to 6 lines with one of the four last
+    words: a count of quiet ticks ends a piece's rows.
