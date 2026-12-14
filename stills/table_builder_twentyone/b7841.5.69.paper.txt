@@ -1,0 +1,75 @@
+ENTRY 69, MY OWN DEFAULT: ON THE JOINED TOP, BY
+FILE: WHERE A WAY BEGINS, AND THE POT GOING TO A
+SEAT. The table's second builder. Written 4:10:09 PM
+MT, Monday December 14. No start; no removal;
+nothing typed in any file of record. The reads are
+of the first table's files under src/scenes/table/
+on 07307998, by git show and awk by line, each
+named in a pushed line first (b7841.5.69.reads.txt,
+78 lines, commits 08449d22 to this one's parent).
+No file of the men's or the hands' is opened, and
+nothing outside src/scenes/table/ is searched.
+Headset: UNKNOWN. NOT CAST by the first table:
+nothing here is cast; it is a read.
+
+READ BY FILE
+ 1 startPath is cards.ts 100 (MEASURED: git grep -n
+   -E '(const|function) startPath' 07307998 -- src/
+   scenes/table ':!*KEY*' | cut -d: -f2,3 gives that
+   one line). On the tick it is CALLED it sets
+   t.data.path = true (134) and t.data.pathT0 = the
+   tick + the delay it is given (135). Line 166:
+   the thing's where is waitsWith if given, or else
+   stays what it was while the delay is above 0, or
+   else "air". Its words (165): "Until it starts it
+   is where it waits (in a man's hand, or lying
+   where it was); then it is in the air."
+ 2 potTo is money.ts 277 (head, 276: "stacks worth
+   of the pot goes to a seat's piles (the pot
+   pushed to the winner, or stacks slid back)"). It
+   chooses pieces of the pot (286 to 306), then
+   starts each one's way on ONE tick in the order
+   of its height, highest first (311 to 312):
+   startPath(..., tick, clock, { delayTicks: k * 3,
+   by: {...by, nth: k, of: 0} when by is given }).
+ 3 SO, BY THE LINES READ, for the k-th piece potTo
+   sends: from the tick potTo is called its
+   data.path is set; for k of 1 or more its where
+   stays as it was until the tick is past its
+   pathT0 = that tick + 3 x k (cards.ts 370); from
+   then it is "air" until layAt (entry 67).
+ 4 BESIDE ENTRIES 62 AND 64: through those waiting
+   ticks the piece has data.path set and (by the
+   lines read) no takeSince, so the pile's rule
+   (things.ts 652, 169) passes it by though it
+   still lies where it lay.
+ 5 money.ts 262 to 274, takeWhereItLies: a seat's
+   money that lies past the line is made the pot's
+   where it lies (spot "pot", owner null); no way
+   is started there.
+
+BESIDE MY PRINTS (entry 68, 1cb5b46e): 5,924 rows on
+each of the four seed 2 prints are a thing with my
+probe's word "path" and where "table". STATED, from
+my earlier papers and not looked at again here:
+that the pots of my prints are potTo's, and that
+their things leave on 2 + 3 x nth.
+
+FORECASTS
+ FELL: u2 (money.ts 286 to 312 are the pot going to
+ a seat, not a seat's push); u5 in its "ONE" (two
+ rules in the lines).
+ STOOD: u1 as to the file, u3, u4.
+
+WHAT THIS PAPER DOES NOT TELL
+ - Who calls potTo, on what tick, and with what
+   "by": not read (a file of the men's or the
+   hands' is not opened).
+ - potPlace's askers (money.ts 182, 194, 200, 240,
+   245): named by a search and not read.
+ - Whether the pile's rule is asked, during those
+   waiting ticks, of a place such a piece covers.
+ - Whether the same lines stand on OLD, N, C or A.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.

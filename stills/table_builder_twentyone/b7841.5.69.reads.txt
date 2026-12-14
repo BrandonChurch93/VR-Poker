@@ -61,3 +61,18 @@ READS MORE, NAMED BEFORE THEY ARE MADE (the top)
     delay.
  u5 money.ts 262 to 285 hold the head of ONE rule
     that gives the pot, or a share of it, to a seat.
+
+r3 AND r4 MADE 4:09:38 PM MT; written 4:10:09 PM MT.
+FALLEN, written before anything further:
+ u5 FELL in its "ONE": lines 262 to 274 are another
+    rule (takeWhereItLies: a seat's money past the
+    line is made the pot's where it lies); 276 to
+    285 are the head of potTo: "stacks worth of the
+    pot goes to a seat's piles (the pot pushed to
+    the winner, or stacks slid back)".
+ STOOD: u4 (cards.ts 134: t.data.path = true; 135:
+    t.data.pathT0 = safeTick + safeDelay; and 166:
+    t.where = options.waitsWith, or else its own
+    where while the delay is above 0, or else
+    "air").
+NO READ MORE IS NAMED. The paper follows.
