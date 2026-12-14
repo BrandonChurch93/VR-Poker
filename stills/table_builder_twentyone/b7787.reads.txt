@@ -131,3 +131,13 @@ ROUND 7, named at 9:55:39 AM MT: reads of my own prints, no start
  that begin "ZZF G" or "ZZF L" (the least gap lines, if any):
  grep -n -E '^ZZF [A-Z]' <that file> | cut -c1-14 | sort -t: -k2
   | awk -F: '{print $2}' | cut -c1-5 | uniq -c
+
+ROUND 7 as made, written at 9:55:56 AM MT
+ 44 lines read whole. The search printed counts by kind: ZZF C
+ 310, E 1, G 310, H 1, K 310, S 123, T 62.
+
+ROUND 8, named at 9:55:56 AM MT: a read of the start's own print
+ grep -E '^ZZF G (31056|31057|31058|31059|57080|57081|57082|57083) '
+ b7787.fingers.seed2.07307998.out.txt | cut -c1-330
+ (at the most 40 lines: the least gap from each card to a finger
+ on the tick before each way and its first three ticks.)
