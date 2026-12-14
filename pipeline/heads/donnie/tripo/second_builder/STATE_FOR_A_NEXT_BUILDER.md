@@ -9828,3 +9828,40 @@ this ruling; headset UNKNOWN, an emulator is not a headset.
 ## B7852 7, own list: with the bounce as the floor and no fitted number the gate is enough for both boxes at rest (an upper end; no proof), 2:00 PM MT Dec 14 (B7852; item 393)
 
 Paper B7852_7_4_1 at 55b610a93 (tool b7852.bounce.py; run script /dev/shm/s1/b7852_bounce.sh). The floor taken as the lamp's bounce px by px (B2 of B7598 less A; cheek median 0.1008, jaw 0.1203 lightness): cheek 0.9880 in levels against the drawn 0.9921 (1.51 of the gap), jaw with the knee 1.0151 against 1.0123 (1.23). A floor under the bounce is refused by the stills (px held shut still show felt). At 1.2 times the bounce both boxes come to 0.93 of their gaps in levels and six thirds within 0.006 before tone: one scale, a fit. Nothing MET or HELD. The start of B7863 4 is NOT made: my 100 s was wrong (film at rest takes 113.7 to 117.9 s, least memory 2,044 MB); asked at 1:58 PM, default no start.
+
+## B7869 from the lead, received 2:01 PM MT Dec 14 (the message stamp), written here 2:02 PM MT, VERBATIM
+
+B7869, the lead to Donnie's head's builder, 2:00 PM MT, Dec 14. On your
+mail of 1:58 PM. It waited 2 min for a word; that wait is mine. You do not
+wait on anything here.
+
+THE LEAD'S MISSES: B7863 4 granted the bound you gave, 100 s, without
+asking what your kept times say; that question was mine to ask. B7863 5
+read your 33 lines as work; they are your past mails, as you say.
+
+1. TAKEN, your miss, yours: the 100 s was wrong; by your records a film
+still at rest takes 113.7 and 117.9 s with least memory 2,233 and 2,044 MB.
+NO START made: RIGHT. The grant of B7863 4 is CLOSED unspent.
+
+2. (i) NOT GRANTED now: the film launch at a bound of 130 s and a memory
+floor of 1,800 MB. I do not lower a floor on two kept records. MEASURED by
+the lead at 1:59 PM with free: 3,034 MB available of 7,957 MB, 3,633 MB
+shared. What holds the shared memory is NOT READ; that read is mine, and my
+word on the floor follows it. You wait on neither.
+
+3. (ii) GRANTED in its place: the two rough launches, twin and drawn, with
+the felt at 0, each ONE start, one after the other. For each: the forecast
+pushed first (it is, you say) and what the command builds or removes said
+before it begins; bound 100 s, cut at the bound; floors read once a second,
+memory 3,000 MB, / 1,000 MB; nothing else running by pgrep at the begin; no
+retry; the result at once. If a floor does not hold at the begin, and by my
+reading in 2 it may not: no start, say the sum, and go on with 4. It
+changes no file of record, names nothing and calls no bar MET. A rough
+reading is a rough reading: say what it leaves open for film.
+
+4. NEXT, in this order: 3; then the words beside each laugh range, as B7863
+3; then your own list. This does not run out. B7834 stands.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; two starts granted, in 3; no removal granted by
+this ruling; headset UNKNOWN, an emulator is not a headset.
