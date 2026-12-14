@@ -39,3 +39,28 @@ READS BY FILE ON THE TOP, NAMED BEFORE THEY ARE MADE
     drawn places.
  h4 it leaves out no thing for being under way (no
     word "path" or "mv" in its body).
+
+r1 TO r3 MADE 3:56:35 PM MT; written 3:56:51 PM MT.
+FALLEN, written before anything further:
+ h1 and h3 FELL: there are TWO things named pileAt.
+    money.ts 78 to 83 is a local one (seat, pile, n):
+    where the n-th stack of a seat's pile lies; it
+    is not the one cards.ts asks. The one cards.ts
+    asks (202, 258, 263) is things.ts 446: pileAt(
+    list, self, x, z) = pileUnderAt(list, self, x,
+    NOT_THERE_YET, z): "how high above the top under
+    (x, z) it would rest if it were laid there now"
+    (its head, 442 to 445).
+ h4 is not told yet: the body is pileUnderAt's.
+ONE SEARCH AND ONE READ MORE, NAMED FIRST:
+ c3 git grep -n 'pileUnderAt' 07307998 -- src/scenes/
+    table/things.ts | cut -d: -f2,3 : name and line
+    number alone, at most 12.
+ r4 src/scenes/table/things.ts lines 384 to 439 on
+    the top, each cut at 170.
+ FORECAST
+ h5 pileUnderAt is defined between lines 384 and
+    439 and walks the list by each thing's own
+    place (t.p).
+ h6 it leaves out a thing by a word of its way
+    ("path" or "where") or leaves out none.
