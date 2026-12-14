@@ -1,0 +1,15 @@
+FORECAST.B7813.5 (men_builder, 11:09 AM MT, Dec 14): B7813 (6), on paper, by file, NOT TYPED: whose change the look's cards are. Pushed before any read.
+
+READS, by file, no start, nothing written under the repo's tree but out/work:
+- R1. src/scenes/table/index.ts 120-175 and 230-270.
+- R2. rg in src/scenes/table (browser-named left out) for the words: "fan", "row", spot, takeUp, pickUp, carry, heldBy, turn_started, look, syncSalFan, syncFan; the lines it points at in cards.ts, index.ts, held.ts or the file it names, at most 160 lines.
+- R3. rg in src/scenes/men, src/scenes/vince, src/scenes/donnie, src/scenes/sal, src/game and src/core/world.ts for the words: "look at his cards", look-at-his-cards, lookAt, turn_started, cards_looked, emit(; the lines it points at, at most 160 lines.
+- R4. rg in tests (browser-named left out) for the words: "fan", "row", look at his cards, look-at-his-cards, turn_started, syncSalFan; and of tests/table.carryfan.test.ts, table.heldcards.test.ts, table.dealjoin.test.ts, scene.vince.actions.test.ts, scene.donnie.actions.test.ts, scene.sal.sync-fan*.test.ts, men.test.ts the lines it points at, at most 240 lines.
+- A widening is pushed first as FORECAST.B7813.6.
+
+FORECAST
+- Y1. The least change on the table's side (the row taken up when the look begins) is in ONE file, src/scenes/table/index.ts, 12 lines or fewer, and reads the man's action from his state without a new happening.
+- Y2. The least change on the game's or the men's side is 10 lines or fewer in at most 2 files, and still needs 3 lines or more on the table's side to take the row up: no way lies on one side only.
+- Y3. By reading, the table's way turns red at most 3 tests of record, table.dealjoin among them; the men's actions tests stay.
+- Y4. By reading, no test of record holds that the row lies on the felt while the man looks; men.test 474 stays in both ways.
+- Y5. Sal's fan (syncSalFan) is untouched by both ways.
