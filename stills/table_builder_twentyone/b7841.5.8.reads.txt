@@ -34,3 +34,30 @@ out)
  c2 both conditions can be read from the top's own
     rows: column 6 (step mm) and column 7 (path or
     rest), so the earlier rule can be laid on them.
+
+ROUND 1 MADE 1:55:16 PM MT. Written 1:55:40 PM MT.
+FALLEN, written before anything further:
+ c1 FELL in part: the still count asks two things more
+    than I forecast: piece.worldOff >= 0 and piece.
+    drawnOff >= 0 (print4 line 244; print10 line 400).
+    Stood: world on no way (!t.data.path), step >= 0
+    and under 1e-9, else the count is 0; done at 8; the
+    row is written before the count, so the 8th is in
+    the print; the cap of 3,000 ticks beside it.
+ c2 STOOD for the two columns (the 6th "step mm", the
+    7th "path"); whether worldOff and drawnOff can be
+    had from the rows: not yet told.
+ The top's print has 17 columns: tick, id, nth, world
+ mm, drawn mm, step mm, path, stamp, alone, mvCut,
+ where, heldBy, yaw, toYaw, end, list, ahead mm.
+
+ROUND 2, NAMED BEFORE IT IS MADE (my own kept probe)
+ a4 grep -n -E 'worldOff|drawnOff' /home/user/probes/
+    zz_potcast.print4.test.ts, cut -c1-220, head -12;
+    the same of zz_potcast.print10.test.ts
+ FORECAST
+ c3 each is set once, to the first tick on which the
+    world's place (the drawn place) is off the piece's
+    first place by more than a rim; so both can be had
+    from columns 4 and 5 of the rows; the two probes
+    set them alike.
