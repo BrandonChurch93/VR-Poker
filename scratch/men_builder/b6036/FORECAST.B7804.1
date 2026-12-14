@@ -1,0 +1,17 @@
+FORECAST.B7804.1, the men's builder, 10:34 AM MT Dec 14. Pushed before any read of B7804 (5) (viii) and (x). On paper: no start, no fetch, no line typed, nothing removed. Root 1,680 MB, memory 6,786 MB at 10:33 AM.
+READS NAMED (git with no fetch, sed, rg, wc, cut, awk; python3 in place, nothing written):
+(viii)
+N1 python3 on public/assets/men/donnie-body.rough.glb in place: the names of every node and mesh holding card, fan, hold, prop; what hangs under hand_L and donnie_hold_L; in look-at-his-cards.1, .2, .3 the keys on donnie_hold_L and on any such node (turn, place, size), and the room place of the left wrist and of donnie_hold_L on every key.
+N2 rg in src/scenes/donnie, src/scenes/men, src/scenes/table and src/scenes/sal/puppet for the words donnie_hold_L, hold_L, holdPointOf, MAN_HOLD, "look at his cards", fanOf, manFan, "prop.cards" (file and line numbers); sed 30 lines at each hit, 400 lines at most in all.
+N3 rg in src/game and src/scenes/sal/puppet for "look at his cards" and the event names beside it (file and line numbers); sed 30 lines at each hit in src/scenes/sal/puppet/system.ts and actions.ts, 300 lines at most. src/game is read, not touched.
+N4 my own kept prints in /dev/shm/men_builder-b6106 (outside the tree): rg for "look at his cards" and "look-at-his-cards" with a count by file, and where a print holds a man's action by tick, a sum of the ticks between such clips in one hand.
+(x)
+N5 src/scenes/donnie/character.ts whole by sed (wc first; 120 lines at most); rg "weight" in src/scenes/sal/character.ts and src/scenes/vince/character.ts (hit lines).
+N6 rg in src/scenes/sal/puppet for the words weight, business, pickBusiness, nextBusiness (file and line numbers); sed 40 lines at the place a business is picked, 200 lines at most.
+N7 src/sound/system.ts l.230 to 275 by sed (read, not touched); tests/sound.businessmark.test.ts l.40 to 140 by sed; rg in tests for "weight" beside donnie, and for "drum the rail", "eat a peanut" (hit lines).
+N8 rg in script for F1.44 and "drumming" (hit lines only; the script is read, never touched).
+FORECASTS
+M1 (viii): the body file holds no cards; donnie_hold_L is a bare point under hand_L with no key of its own. The fan is the table's, drawn at a point before his chest (0.36 m from his seat, 0.2 m over the felt), and does not ride his hand: at rest his left hand is 0.15 to 0.25 m from it; in look-at-his-cards the left wrist comes within 0.12 m of it. So by file the fan is NOT in his left hand at rest, and is near it, not held by it, in those clips.
+M2 (viii): the game starts "look at his cards" on his own cards coming (the deal's end, and after his draw): 1 to 3 times a hand. Between them he is at the low rest or in another clip that begins and ends on it. How long in ticks: by a kept print if one holds it, else NOT READ.
+M3 (x): a business is picked by weight among the character's list; a weight of 0 is never picked and nothing divides by it. With the two at 0 Donnie's businesses are "fix his hair" and "play with his chain" alone (3 and 3). His six taps then never start. tests/sound.businessmark.test.ts goes red if it needs Donnie's drumming in its night, or stays green if another man drums: I say red, 6 in 10. The file is src/scenes/donnie/character.ts, in my folders, changed only by a builder you name (B6419). The script's F1.44 would have no occasion left.
+COST: root 0 MB beside papers; each read under 30 s; python3 up to twice; no node.
