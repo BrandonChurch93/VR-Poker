@@ -16,3 +16,25 @@ SEARCHES OF MY OWN PRINTS, NAMED BEFORE THEY ARE MADE:
  FORECAST
  s1 c1 names a probe of mine that made a strip and a
     paper that holds its seconds and its memory.
+
+THE TWO SEARCHES MADE 3:38:58 PM MT; written 3:39:30 PM
+ MT. A system notice ended my turn; the short mail of
+ plain numbers went first (d39902fa; 7,633 MB).
+ s1: c1 named 28 names, among them probes of mine
+ that made strips (still-strip-pot.mjs, strip7204.py)
+ ; whether a paper holds the seconds and the memory
+ is NOT TOLD by names. c2 named 25 files.
+READS OF MY OWN PAPERS, NAMED BEFORE THEY ARE MADE:
+ r1 wc -l of /home/user/prints/b7728.paper.txt,
+    b7740.paper.txt, b7883.sh.txt, b7295.clip.out.txt
+    and /home/user/probes/still-strip-pot.mjs.
+ r2 b7728.paper.txt lines 1 to 130 (or its end).
+ r3 b7740.paper.txt lines 1 to 110 (or its end).
+ r4 b7883.sh.txt lines 1 to 70 (or its end): the
+    form of my last bounded start.
+ Each line cut at 100 on the screen.
+ FORECAST
+ s2 b7728's paper gives a strip's seconds, its least
+    memory and the MB it wrote.
+ s3 b7883's script holds a floor read on the
+    available column and a bound by timeout.
