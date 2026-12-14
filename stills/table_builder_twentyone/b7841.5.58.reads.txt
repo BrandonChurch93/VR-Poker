@@ -54,3 +54,8 @@ ONE SUM MORE, NAMED BEFORE IT IS MADE:
  c3 in each of the other seven pots some piece has
     field 12 set on some row; in the 16 of ONE no
     piece has.
+
+m2 MADE 3:51:04 PM MT; written 3:51:38 PM MT.
+FALLEN, written before anything further:
+ c3 FELL: field 12 (heldBy) is set on no row of any
+    piece in any of the 23 pots.

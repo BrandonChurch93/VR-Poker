@@ -1,0 +1,20 @@
+THE AWKS OF ENTRY 58 AND OF B7922 3'S PAPER, WHOLE, AS RUN (the table's second builder). Each was named in words, with its forecast, in a pushed line before it was run; the lines themselves are set down here after their runs.
+
+ENTRY 58, m1 (run 3:50:36 PM MT; piped to head -40):
+awk -F'\t' '/^PUSH/{pot=$0; sub(/.* pot at /,"",pot); mk=pot; sub(/ .*/,"",pot); pot=pot+0; sub(/^[0-9]+ /,"",mk); order[++np]=pot; mark[pot]=mk; next} pot&&$1~/^[0-9]+$/&&NF>=10{f8[$8]++; f9[$9]++; k=($10=="undefined"||$10=="null")?$10:"number"; f10[k]++; if(!((pot,$2) in seen)){seen[pot,$2]=1; pc[pot]++} if($9!="-"&&!((pot,$2) in a9)){a9[pot,$2]=1; n9[pot]++} if(k=="number"&&!((pot,$2) in a10)){a10[pot,$2]=1; n10[pot]++} if($10!="undefined"&&!(pot in K))K[pot]=$1-pot} END{for(v in f8)print "field 8", v, f8[v]; for(v in f9)print "field 9", v, f9[v]; for(v in f10)print "field 10", v, f10[v]; for(i=1;i<=np;i++){p=order[i]; print "pot", p, mark[p], "pieces", pc[p]+0, "with field 9 set", n9[p]+0, "with field 10 a number", n10[p]+0, "K", (p in K)?K[p]:"-"}}' /home/user/prints/b7705.potcast.07307998.s1987.ticks.txt
+
+ENTRY 58, m2 (run 3:51:04 PM MT; piped to cut -c1-200 | head -25):
+awk -F'\t' '/^PUSH/{pot=$1; sub(/.* pot at /,"",pot); mk=pot; sub(/ .*/,"",pot); pot=pot+0; sub(/^[0-9]+ /,"",mk); order[++np]=pot; mark[pot]=mk; next} pot&&$1~/^[0-9]+$/&&NF>=12{if(!((pot,$2) in seen)){seen[pot,$2]=1; pc[pot]++} if($12!="-"&&!((pot,$2) in h)){h[pot,$2]=1; nh[pot]++} v7[pot,$7]++; s7[$7]=1; v11[pot,$11]++; s11[$11]=1} END{for(i=1;i<=np;i++){p=order[i]; a=""; for(v in s7) if((p,v) in v7) a=a" "v"="v7[p,v]; b=""; for(v in s11) if((p,v) in v11) b=b" "v"="v11[p,v]; print "pot", p, mark[p], "pieces", pc[p]+0, "held", nh[p]+0, "| f7:"a, "| f11:"b}}' /home/user/prints/b7705.potcast.07307998.s1987.ticks.txt
+
+B7922 3, m1 (run 3:40:53 PM MT):
+awk -F'\t' '/^PUSH/{on=($0 ~ / at 15661 /);next} on{t=$1+0; if(!(t in s)){n++;s[t]=1} if(lo==""||t<lo)lo=t; if(t>hi)hi=t; if($6+0>0){if(ml==""||t<ml)ml=t; if(t>mh)mh=t}} END{print "ticks",lo,"to",hi,"different",n,"; moving",ml,"to",mh}' /home/user/prints/b7715.potcast.07307998.s2.ticks.txt
+
+B7922 3, m2 (run 3:42:26 PM MT):
+awk -F'\t' '/^PUSH/{on=($0 ~ / at 15661 /);next} on{id=$2; if(!(id in a)){a[id]=$4;b[id]=$5;n++} if(!(id in ta)&&$4!=a[id])ta[id]=$1+0; if(!(id in tb)&&$5!=b[id])tb[id]=$1+0} END{split("15664 15668 15679 15700 15730 15762",T," "); for(i=1;i<=6;i++){x=0;y=0; for(id in ta) if(ta[id]<=T[i])x++; for(id in tb) if(tb[id]<=T[i])y++; print T[i], "thing", x, "drawn", y, "of", n}}' /home/user/prints/b7715.potcast.07307998.s2.ticks.txt
+
+THE CHECK OF THE ROWS AT REST (entry 58; run after m2, on the pairs m2 printed: pieces, rows at rest):
+python3 -c "
+one=[(10,80),(13,104),(5,40),(34,272),(24,192),(20,160),(36,288),(20,160),(19,152),(20,160),(16,128),(10,80),(11,88),(10,80),(13,104),(5,40)]
+oth=[(12,305),(33,297),(13,393),(8,72),(21,189),(19,496),(16,311)]
+print(sum(r==8*p for p,r in one), len(one), sum(r==8*p for p,r in oth), [round(r/p,2) for p,r in oth], sum(p for p,r in one), sum(p for p,r in oth))"
+It printed: 16 16 0 [25.42, 9.0, 30.23, 9.0, 9.0, 26.11, 19.44] 266 122
