@@ -33,3 +33,39 @@ NAMED BEFORE THEY ARE MADE
  u5 each of the six tools names the top's file once.
 BESIDE EVERY NUMBER: cast by my probes' prints; NOT
 CAST by the first table. Headset: UNKNOWN.
+
+(a) AND (b) MADE 2:34:34 PM MT; written 2:34:58 PM MT.
+ No forecast fell: u1 to u5 STOOD.
+ (a) python3 /tmp/b7841c.py, exit 0, 7 lines. Rows:
+     the tenth 14,302; the eleventh 16,001; the cut
+     14,354; rows of the tenth not in the cut 0. Rows
+     more in the cut: 52, on 5 pieces of 2 pots:
+     pot 48,545 stack.Donnie.19, 9 rows, ticks 48,617
+       to 48,625; stack.You.10, 9 rows, 48,616 to
+       48,624 (the pot's window ends 48,625);
+     pot 52,447 stack.Donnie.0, 10 rows, 52,502 to
+       52,511; stack.Donnie.18, 14 rows, 52,500 to
+       52,513; stack.You.13, 10 rows, 52,501 to 52,510
+       (the window ends 52,515).
+ (b) each of the six names the top's file once (g 8,
+     h 6, q 6, r 9, w 11, z 9); none holds bisect; [-1]
+     is in g (33), h (28, 31), r (30), w (32, 36, 38),
+     z (30, 35), not in q. So five of the six take a
+     piece's LAST row; how each takes a gap between
+     two rows of a piece is not read further.
+NAMED BEFORE IT IS MADE
+ (c) each of the six tools copied with the top's file
+     name swapped for the cut's by sed (to /tmp/b7841
+     {w,z,q,r,h,g}18.py; nothing else changed), parsed,
+     run once, its print to b7841{..}18.raw.txt, and
+     set against the tool's earlier raw (b7841{..}.raw
+     .txt in /home/user/prints) by diff: the count of
+     lines that differ, and the lines, at most 40 on
+     screen, cut -c1-200.
+ FORECAST
+ y1 all six parse and exit 0.
+ y2 q (entry 14) differs in no line.
+ y3 three or more of the six differ in some line.
+ y4 none differs in more than 8 lines.
+ y5 in every line that differs, only the top's number
+    differs (OLD's and N's are as they were).
