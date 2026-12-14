@@ -93,3 +93,18 @@ FIRST
  FORECAST
  j6 l7 gives a line where the word "path" hangs on
     the thing's data.path.
+
+l6 AND l7 MADE 4:00:20 PM MT; written 4:00:29 PM MT.
+FALLEN, written before anything further:
+ j6 FELL: the 16 lines l7 shows hold no line that
+    gives the row's word (they are the probe's head,
+    its imports and its rows at rest). j5 stays NOT
+    TOLD.
+ONE SEARCH MORE OF MY OWN PROBE, NAMED FIRST
+ l8 grep -n -E '"path"|"rest"' /home/user/probes/
+    zz_potcast.print11.test.ts | cut -c1-260 | head
+    -8
+ FORECAST
+ j7 l8 gives ONE line or two where "path" is given
+    when the thing's data.path is set and "rest"
+    otherwise.
