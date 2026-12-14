@@ -1,0 +1,52 @@
+scratch/payhold0743:kit/PROGRESS.md:71:differ in a box of 20 by 21 px, every one darker with the eyeballs and toothpick casting, largest step 15 of 255)
+scratch/payhold0743:kit/PROGRESS.md:72:C6.21 on film): with Vince's eyeballs and toothpick casting, 15 px of 921,600 differ, the largest step 11 of 255, for 48 draws more
+scratch/payhold0743:kit/PROGRESS.md:91: slanted streak under Vince's hairline is in the head's own colour picture (colour alone: largest step 50 against his file's 5) and goes to Vince's head's builder (B2055). The eyes' whites (MEAS
+scratch/payhold0743:kit/PROGRESS.md:111:of 190 frames read on a06ad906, 6 differ with the heads in the lamp's pass (up to 678 px, largest step 18 of 255) where src/faces/headcast.ts says the same bytes on all 343
+scratch/payhold0743:kit/PROGRESS.md:113: 1024 (sheet g1) read blind by both readers, FIRM: not told in any of the four pairs, the largest step 4 levels of 255
+scratch/payhold0743:kit/PROGRESS.md:150:y hand, and Sal's old whole-night file passes alone in 58.2 s of its 60 s with the head's largest step 0.2966 rad of 0.30
+scratch/payhold0743:kit/PROGRESS.md:151:hole-night file of Sal's fails on it (`tests/scene.sal.b707-sip-look.test.ts`: the head's largest step 0.419 rad on seed 1987 against the bar 0.30), and by his 4:06 PM MT mail its mover is Sal's
+scratch/payhold0743:kit/PROGRESS.md:178: first push (`179fc3f7`): Sal's depth head (`99a6d8f3`): the brows' stepped edge is gone (largest step 0.54 / 0.53 mm against 10.46 / 10.94)
+scratch/payhold0743:kit/PROGRESS.md:816:RE 2 (its bake on look 8 against a mix on look 9): lamp 7,450 of 4,194,304 texels differ, largest step 22 of 255
+scratch/payhold0743:kit/PROGRESS.md:816:; neon 952,545, largest step 33
+scratch/payhold0743:kit/PROGRESS.md:1191:pairs, not blind, no score. The lead's rulings: (1) the brows' edge is taken as measured (largest step 0.54 / 0.53 mm against 10.46 / 10.94
+scratch/payhold0743:kit/PROGRESS.md:2146:ie's head's builder. a5 withdrawn, a10 in its place, a11. (1) a5 is withdrawn by you (its largest step 10.99 mm, 2 rows turned, a slit of skin): taken as withdrawn. a10 takes its place (nearer i
+scratch/payhold0743:kit/PROGRESS.md:2146:n all three views at both framings by your count; its largest step 2.45 mm
+scratch/payhold0743:kit/PROGRESS.md:2597:ghest +2.666 dB; 23 stretches, 0 with no voice; deepest -3.666 dB; longest back 310.7 ms; largest step 0.0147 dB
+scratch/payhold0743:kit/PROGRESS.md:2869:at 0a525d89, bench tool, the one see-through shape 40 triangles): seat 285 pixels differ, largest step 86 of 255, 237 over 16 steps
+scratch/payhold0743:kit/PROGRESS.md:2871:anking card's box 1); redrawn on a60eb4d3 with table merged: seat 167 / 12, bottle now 8 (largest step 96), glass 2 (lower edge of the bottle's dark neck band). (e) (beyond the list, said so): a
+scratch/payhold0743:kit/PROGRESS.md:2879:s. SAL'S SHARE: his deal: 5,303 card moves, 0 with a step over 60 mm (470 with no giver), largest step 49.4 mm (258.5), 1,918 within 30 mm of his hold (21). His gather: 52 over 60 mm (146). His 
+scratch/payhold0743:kit/PROGRESS.md:2907: 87 / 2 against today (trial on vs off, same files: seat 0 / 0; 3x 5 / 5 on three stacks, largest step 106, cause UNKNOWN)
+scratch/payhold0743:kit/PROGRESS.md:2920:189.0 s): Sal 15,216 moves, 2,409 within 30 mm of his hold, 2,685 with a step over 60 mm, largest step 342.7 mm (card.24 while he idles, seed 2 tick 12,381)
+scratch/payhold0743:kit/PROGRESS.md:2942:draws in the lamp's pass; at one thing 818 pixels differ at the seat and 5,202 in the 3x, largest step 114
+scratch/payhold0743:kit/PROGRESS.md:3026: draws and 2,604 triangles fewer. The ashtray in one pass: 5,039 pixels differ at 3x, the largest step 122.
+scratch/payhold0743:kit/PROGRESS.md:3180:topped it). Rough v1 to v3 at 3x against 4a1e7ed3's committed files: v1 99,857 px differ, largest step 51, 132 over 8
+scratch/payhold0743:kit/PROGRESS.md:3180:; v2 50,405, 67, 50; v3 291,454, 39, 148; the whole change 441,716 px of 24,883,200, largest step 67, 330 over 8, 4 over 32
+scratch/payhold0743:kit/PROGRESS.md:3209:1,180. Rough v1 to v3 at 3x against the parent 69534531: 441,708 of 24,883,200 px differ, largest step 12, 322 over 8, 0 over 32 (one load each, nothing subtracted for load-to-load difference). 
+scratch/payhold0743:kit/PROGRESS.md:3278:s so far (0 to 440), 10 to 36 s a frame; 44 the same bytes; frame 260 differed by 406 px (largest step 88) because his tool had switched Sal's cigar with his head (the cigar's four shapes hang u
+scratch/payhold0743:kit/PROGRESS.md:3288:ghts.ts line 642, on both tiers): ?salrim=0 removes 735 px on x 673 to 690, y 191 to 304 (largest step 203 of 255
+scratch/payhold0743:kit/PROGRESS.md:3290:t, the heads' castShadow off against on with Sal's cigar left as it is: 53,922 px differ, largest step 62, 38,412 px over 8, 7,885 over 32, in the box x 0 to 1244, y 97 to 494
+scratch/payhold0743:kit/PROGRESS.md:3408:beside the other 21 and passed alone, 4 of 4, seed 1987 in 58.2 s of its 60 s, the head's largest step 0.2966 rad of 0.30. Named before the eleventh as near their time: that file, tests/shop.eco
+scratch/payhold0743:kit/PROGRESS.md:3440: the two JPEGs are written again, so colour texels outside the ear move at 27,042 places (largest step 17, 780 over 4) and normal texels at 430,889 (largest 32, 7,757 over 4, mean 0.08)
+scratch/payhold0743:kit/PROGRESS.md:4010:0.00 mm. A row that needs more, with the flag on: the last stroke: the empty left wrist's largest step 51.4 mm (the keys) and 75.0 mm (a stack) in the tick after the thing is let go, unchanged b
+scratch/payhold0743:kit/notes/NOTMET.table.md:19:(tick 5,965, card.8, 7.347 mm at the deepest), 0 with a card of his seat, the palm 0, the largest step 59.720 mm
+scratch/payhold0743:kit/notes/NOTMET.table.md:19:rd, the palm through a card on the way on 16 and 10 pairs (41.495 mm at the deepest), the largest step 41.313 mm
+scratch/payhold0743:kit/notes/b6759/d.37c5b713.loosesteps.out.txt:9:29 of those a card with some of its way from a hand left): over 60 mm by the table 0, its largest step 58.6 mm at tick 16096, stack.Vince.5, Vince doing "ante"
+scratch/payhold0743:kit/notes/b6759/loosesteps.993a2475.out.txt:7:29 of those a card with some of its way from a hand left): over 60 mm by the table 0, its largest step 58.6 mm at tick 16096, stack.Vince.5, Vince doing "ante"
+scratch/payhold0743:kit/notes/b7798/a363.md:9:n = world on every count (0.00 mm); the end's height one value on all 34 counts: rises 0; largest step 34.7 mm.
+scratch/payhold0743:kit/notes/b7798/a656.md:17:s 13 counts or more (0.22 s). Its arc is 0.12 m a metre: for 1 m, 33 counts, the height's largest step 14.5 mm: a whole step near 34 mm.
+scratch/payhold0743:kit/notes/b7798/mail.1151.txt:14:ck, no stamp; a flight of 13 counts and a slide of 17; drawn = world each count; rises 0; largest step 34.7 mm.
+scratch/payhold0743:kit/notes/blind-ui-words-pass6.md:150:3. Caption letters: softer in view_01 (largest step 0.44) than in view_02 (0.57)
+scratch/payhold0743:kit/notes/blind-ui-words-pass6.md:174:1. Letters: fat, soft, "Th" fused, largest step 0.43 at the higher
+scratch/payhold0743:kit/notes/blind-ui-words-pass6.md:174:; crisp, stroke about 3 px, largest step 0.71 at the lower (MEASURED).
+scratch/payhold0743:kit/notes/mgr/M193.txt:13:aimed at, as the men's rig does. From the seat at rest (rough) B4c changes 15,103 px, the largest step 12 of 255, nearly all in the frame's lower right corner, and none with the lamp out. B4c as
+scratch/payhold0743:kit/notes/sal2/NOTES.sal2.md:53:h mend (the solved turn cloned before the slerp, three lines): the row 6 of 6; the hand's largest step 40.5 mm
+scratch/payhold0743:kit/notes/sal2/NOTES.sal2.md:82:his hand's largest step 40.5 mm). The row that reads src for the same form: tests/scene.sal.slerp-alias.test.ts,
+scratch/payhold0743:kit/notes/table-payhold.b6759.md:975:  steps of drawn things (90,012 on a path); over 60 mm by the table 0; the table's largest step 58.6 mm at
+scratch/payhold0743:kit/notes/table-payhold.b6759.md:1445:  for hidden). Named rightly and reread: largest step 54.5 at 38,952, first tick off 38,932, 100 riding lines,
+scratch/payhold0743:kit/notes/table-payhold.b6759.md:1882:  in hand 8 and 35, 3 and 15; all 47 and 18; largest step 58.593 (5,966 card.31) and 59.720 (4,699 card.31)
+scratch/payhold0743:kit/notes/table-payhold.b6759.md:6895: 6. hand_R: 72.7 mm on 28,652, 28,656, 28,660; 22.4 on 28,649; the largest step 72.7. FALLS at any other number.
+scratch/payhold0743:kit/notes/table-payhold.b6759.md:9397:n = world on every count (0.00 mm); the end's height one value on all 34 counts: rises 0; largest step 34.7 mm.
+scratch/payhold0743:kit/notes/table-payhold.b7873.md:1087:s 13 counts or more (0.22 s). Its arc is 0.12 m a metre: for 1 m, 33 counts, the height's largest step 14.5 mm: a whole step near 34 mm.
+scratch/payhold0743:kit/notes/whole_game_join.md:1165:17` 373.3 mm from the table to the man in one tick; the antes' stacks took 30 ticks each, largest step 29 to 35 mm, and were 430 to 600 mm from the hold when they left
+scratch/payhold0743:kit/notes/whole_game_join.md:1379:  Sal's deal with his giver: 5,303 card moves, 0 over 60 mm (470), largest step 49.4 mm (258.5), 1,918 within 30 mm of the hold (21). Left without steps for Sal: gather 33
+scratch/payhold0743:kit/notes/whole_game_join.md:2054: of 9; table.loosesteps 1 of 1 (a man's glass in his hand 0 steps over 60 mm; the table's largest step 58.6 mm)
