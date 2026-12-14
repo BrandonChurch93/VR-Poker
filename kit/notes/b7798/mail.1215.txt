@@ -1,0 +1,31 @@
+DISK: / 1,804 MB free.
+ASKED: B7829 3 (i): does my held-payments trial already hold a payment at a top up, and at which stamp.
+FOUND: YES. Two scratch trials of mine hold it, both on 0743e0b4, neither laid, neither on 8f1ae744. Each writes the stamp in a function of its own AFTER stampMen's end; neither types a line before handsteps.ts 433.
+PAPER: 7d7f77962238550474ef761790263810b9dcd48f (45.384 forecast, 45.385), agent/blender-table-trial-payhold0743; kit/notes/b7798/a385.md, sum43.out.txt.
+GUARD: the ruling names my paper 269beab0; my last before it was 5abc1507 (45.383). "Before 433": my file reads so too (l.432 the wait, l.433 writes mvAction).
+
+BY FILE (git diff of my own scratch commits; zero starts):
+TRIAL A (B6759, Dec 11), code 993a2475a6cac9b76fc90ac0adf4c8357927b463, under the paper branch itself. src/core/world.ts 14/0 (NOT MINE), index.ts 68/5, money.ts 5/3, handsteps.ts 13/0, a scratch row 153/0.
+- Holds: a man's payment the game says on the tick of his top up is kept in the world and pushed on the first tick his paying action has begun AND enough of his stacks lie at rest on his piles; or after 30 puppet steps (a stand-in number); or at once when the game next speaks of him or the pot.
+- Stamp: written when the payment is pushed, and his action is written on it at once by stampActionNow (trial's handsteps.ts l.442 to l.453). stampMen not typed.
+- My paper of Dec 11, re-read, not re-run (seeds 1987 and 2): stamped for a push 436 and 436; by steps / alone / as the world has it 425 / 3 / 8 standing, 436 / 0 / 0 on the trial; 11 held stacks; five table files green. STOPPED then: two forecasts fell (420 rows the same, not 425; the drawn end -7 to 18 counts after the world's).
+TRIAL B (Dec 12, B7436 to B7597), five commits, tip scratch/payc30743 d8ea58d19. handsteps.ts 16/0, money.ts 108 lines changed, cards.ts 5/0, onmove.ts 1/1.
+- Holds: the STACKS, and only for a seat given numbers in TOPUP_TRIAL, which the table leaves empty: as it stands it holds NOTHING. Its own test gives made-up numbers to Vince.
+- Stamp: stampMen writes it on the payment's tick with his top up, as today; restampFor (l.442 to l.456) writes it ANEW, first tick too, when his push is seen begun.
+BOTH: handsteps.ts is one file in 0743e0b4 and 8f1ae744 (the diff printed money.ts 44/8 alone). Whether either trial lays on 8f1ae744: NOT READ.
+THE DUMP (24 nights, standing 0743e0b4, no trial): 63 top ups (Donnie 30, Sal 19, Vince 14), every night has one; each has a payment of the same seat on the SAME count (call 25, raise 15, ante 12, bet 11); those payments' 147 stacks are all stamped "top up".
+
+FORECAST (9392312d, before the reads) beside it. FELL: "the trial knows nothing of a top up; NO"; "the stamp is in stampMen, before 433". STOOD: 63 top ups, each with a payment within 3 counts (0). The forecast was from my head and wrong about my own trials.
+SLIPS: reads past the named ones (handsteps.ts l.386 to l.440 and my paper's l.1 to l.60 by sed; rg over the trial's test; git log and diff --stat over five scratch branches; the diff printed my trial's lines of src/core/world.ts). Nothing typed.
+NEXT, not waiting: 3 (ii), F1's least change in words.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved (read 12:15 PM).
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean; by pgrep nothing running.
+4. Last beat 7d7f77962, 12:15:06 PM, paper branch, by hand; no loop.
+5. No start since the print (11:47 AM); no test of record changed, no build, no fetch, no removal, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 269beab0, kit/notes/NOTMET.table.md, 157 lines; nothing taken off; none added.
+The lid, the pot's form, D or O, the gap: NOT RULED. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. Nothing named, offered or laid. No bar MET.
+Sent 12:15:34 PM MT, Dec 14.
