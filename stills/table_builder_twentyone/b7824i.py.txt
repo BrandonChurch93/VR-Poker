@@ -1,0 +1,103 @@
+# B7824 3 (i): by sum on my own prints, no start. The pairs FROM UNDER and FROM OVER are counted as /tmp/b7474_read.py
+# counts them: a piece on its way (from its first move to the tick before it is first drawn at its end place flat)
+# against a piece at its end, their middles under 63 mm apart flat, their heights under 6 mm apart.
+# RULE M (the least lift): on each tick of its way a piece is drawn at the lowest height at or above its own at which
+# no piece at its end within 63 mm flat is under 6 mm from it in height. RULE L: at or above the top of every such piece.
+# Only rows of a way before the end are changed, in height alone. Nothing is written but the print.
+import sys, math
+from collections import defaultdict
+P='/home/user/prints/'
+FILES=(('OLD cea4e0a2',P+'b7640.potcast.cea4e0a2.s2.ticks.txt'),('N 5a950737',P+'b7599.p3.potcast.5a950737.s2.ticks.txt'))
+E=0.005
+def load(F):
+    pots={}; order=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots[c[0]]=cur; order.append(c[0]); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        if len(d)!=3: continue
+        cur[c[1]][int(c[0])]=d
+    return pots,order
+def run(label,F):
+    pots,order=load(F)
+    T=defaultdict(int); big=defaultdict(float); rest=1e9; restn=0; worst={}
+    for name in order:
+        rows=pots[name]; ids=sorted(rows); info={}
+        for i in ids:
+            r=rows[i]; ts=sorted(r); fin=r[ts[-1]]; p0=r[ts[0]]
+            Ld=next(t for t in ts if abs(r[t][0]-fin[0])<E and abs(r[t][2]-fin[2])<E)
+            off=next((t for t in ts if math.dist(r[t],p0)>E),None)
+            info[i]=dict(Ld=Ld,off=off,fin=fin,ts=ts)
+        def at(i,t):
+            r=rows[i]; ts=info[i]['ts']; return r[t] if t in r else (r[ts[-1]] if t>ts[-1] else r[ts[0]])
+        for a in ids:
+            for b in ids:
+                if a<b:
+                    fa=info[a]['fin']; fb=info[b]['fin']
+                    if abs(fa[1]-fb[1])<6-E:
+                        restn+=1; rest=min(rest,math.hypot(fa[0]-fb[0],fa[2]-fb[2]))
+        Y={'A':{},'M':{},'L':{}}
+        for a in ids:
+            A=info[a]
+            if A['off'] is None: continue
+            for t in range(A['off'],A['Ld']):
+                pa=at(a,t); Bs=[]
+                for b in ids:
+                    if b==a or t<info[b]['Ld']: continue
+                    pb=at(b,t)
+                    if math.hypot(pa[0]-pb[0],pa[2]-pb[2])<63: Bs.append((b,pb[1]))
+                y=pa[1]
+                while True:
+                    c=[yb for _,yb in Bs if abs(y-yb)<6-E]
+                    if not c: break
+                    y=max(c)+6
+                Y['A'][(a,t)]=(pa[1],Bs); Y['M'][(a,t)]=(y,Bs); Y['L'][(a,t)]=(max([pa[1]]+[yb+6 for _,yb in Bs]),Bs)
+        for R in 'AML':
+            under=set(); over=set(); ch=0; pcs=set()
+            for (a,t),(y,Bs) in Y[R].items():
+                if abs(y-Y['A'][(a,t)][0])>E: ch+=1; pcs.add(a); big[R+'lift']=max(big[R+'lift'],y-Y['A'][(a,t)][0])
+                for b,yb in Bs:
+                    dy=y-yb
+                    if dy<0 and dy+6>E: under.add((a,b))
+                    elif dy>=0 and 6-dy>E: over.add((a,b))
+            T[R+'under']+=len(under); T[R+'over']+=len(over); T[R+'rows']+=ch; T[R+'pcs']+=len(pcs)
+            ww=set()
+            for a in ids:
+                A=info[a]
+                if A['off'] is None: continue
+                st=0.0; n6=0
+                for t in range(A['off']+1,A['Ld']+1):
+                    y1=Y[R][(a,t)][0] if t<A['Ld'] else at(a,t)[1]
+                    y0=Y[R][(a,t-1)][0]
+                    s=abs(y1-y0); st=max(st,s)
+                    if s>6+E: n6+=1
+                    if t==A['Ld'] and y0-y1>6+E: T[R+'drop']+=1; big[R+'drop']=max(big[R+'drop'],y0-y1)
+                if st>big[R+'step']: big[R+'step']=st; worst[R]='%s of the pot at %s'%(a,name.split(' pot at ')[1])
+                T[R+'n6']+=n6
+                if n6: T[R+'p6']+=1
+                for b in ids:
+                    if b<=a or info[b]['off'] is None: continue
+                    for t in range(max(A['off'],info[b]['off']),min(A['Ld'],info[b]['Ld'])):
+                        pa=at(a,t); pb=at(b,t)
+                        if math.hypot(pa[0]-pb[0],pa[2]-pb[2])<63 and abs(Y[R][(a,t)][0]-Y[R][(b,t)][0])<6-E: ww.add((a,b))
+            T[R+'ww']+=len(ww)
+        for a in ids:
+            A=info[a]; t=A['Ld']; pa=at(a,t); u=0; s=0
+            for b in ids:
+                if b==a or info[b]['Ld']>=t: continue
+                pb=at(b,t)
+                if math.hypot(pa[0]-pb[0],pa[2]-pb[2])<63:
+                    if pb[1]>=pa[1]+6-E: u+=1
+                    elif abs(pb[1]-pa[1])<6-E: s+=1
+            T['landpairs']+=u; T['landpcs']+=1 if u else 0; T['samepairs']+=s; T['pieces']+=1
+            if A['off'] is not None: T['moved']+=1
+    print('%s | pieces %d, with a way %d'%(label,T['pieces'],T['moved']))
+    print('   at the last tick: pairs of pieces under 6 mm apart in height %d; the least flat distance of such a pair %.2f mm'%(restn,rest))
+    print('   first drawn at its end UNDER a piece already at its end within 63 mm flat (that one 6 mm or more higher): pieces %d, pairs %d | with one under 6 mm from it in height: pairs %d'%(T['landpcs'],T['landpairs'],T['samepairs']))
+    for R,nm in (('A','AS PRINTED'),('M','RULE M, the least lift'),('L','RULE L, over all')):
+        print('   %s: pairs from under %d, from over %d | rows changed %d on %d pieces, the largest lift %.2f mm | on the ways: the largest step of height in a tick %.2f mm (%s); steps over 6 mm %d on %d pieces; at the end tick a drop over 6 mm on %d pieces, the largest %.2f mm | pairs of two pieces both on their way %d'%(nm,T[R+'under'],T[R+'over'],T[R+'rows'],T[R+'pcs'],big[R+'lift'],big[R+'step'],worst.get(R,'-'),T[R+'n6'],T[R+'p6'],T[R+'drop'],big[R+'drop'],T[R+'ww']))
+import time; t0=time.time()
+for label,F in FILES: run(label,F)
+print('seconds %d'%(time.time()-t0))

@@ -21,3 +21,54 @@ ROUND 2, for (i). My own tool and prints only:
     count of lines that begin with PUSH.
  h. /home/user/prints/b7810f.read.N.raw.txt, 74 lines,
     whole, cut at 240 letters.
+ROUND 2 AS MADE (12:16:17 PM MT): f 65 lines; g 14,265 lines, 12
+ lines begin with PUSH; h 74 lines.
+
+THE TOOL FOR (i): /tmp/b7824i.py, parsed (ast.parse, exit 0;
+ a parse is not a run), pushed beside this as b7824i.py.txt
+ before it is run. It reads two prints of mine and writes
+ nothing but its own print:
+  OLD  b7640.potcast.cea4e0a2.s2.ticks.txt
+  N    b7599.p3.potcast.5a950737.s2.ticks.txt
+ THE RULE OF THE COUNT, as /tmp/b7474_read.py has it: a
+  piece on its way (from its first move to the tick before
+  it is first drawn at its end place flat) against a piece
+  at its end, their middles under 63 mm apart flat, their
+  heights under 6 mm apart; from under if its middle is the
+  lower, from over if not.
+ RULE M, the least lift, a sum, typed nowhere: on each tick
+  of its way a piece is drawn at the lowest height at or
+  above its own at which no piece at its end within 63 mm
+  flat is under 6 mm from it in height.
+ RULE L, over all, a sum, typed nowhere: at or above the top
+  of every piece at its end within 63 mm flat.
+ Rows of a way before the end alone are changed, in height
+  alone. Beside the pairs it prints what the lift costs: the
+  largest step of height in a tick on a way, the steps over
+  6 mm, the drop on the end tick, the pairs of two pieces
+  both on their way (not in the read), and the pieces first
+  drawn at their end UNDER one already at its end.
+ Run: cd /home/user/prints; timeout 600 python3
+  /tmp/b7824i.py > b7824i.raw.txt
+
+THE FORECAST FOR (i)
+ i0 as printed the tool gives the read's counts: OLD 58 from
+    under, 205 from over; N 51 and 195.
+ i1 the least flat distance of two pieces at rest under 6 mm
+    apart in height is 63 mm or more on both files.
+ i2 rule M and rule L each leave 0 from under and 0 from
+    over on both files (by their making).
+ i3 rule M changes 250 to 700 rows on 90 to 170 pieces of N;
+    rule L more rows than M.
+ i4 the cost: under M the largest step of height in a tick
+    on a way is over 6 mm and larger than as printed; steps
+    over 6 mm grow in count; a drop over 6 mm on the end
+    tick on 20 pieces or more of N. Under L all three larger
+    again.
+ i5 pieces first drawn at their end UNDER one already at its
+    end within 63 mm flat: 10 or more on N. For these no
+    lift of the piece on its way leaves none without a pass
+    through on the end tick.
+ i6 pairs of two pieces both on their way: over 0 as
+    printed, and not 0 under M or L.
+ i7 EXIT 0 inside 120 s.
