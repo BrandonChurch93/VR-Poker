@@ -9686,3 +9686,79 @@ Paper B7847_4_1_0 at f2b9fd927 (rule, tool, F255 to F257 a38da4604; sum b7842_ma
 ## B7847 4 (i), second part, answered on paper (the trial failed on one cell of eight: NOT HELD), 1:27 PM MT Dec 14 (B7847; item 387)
 
 Paper B7847_4_1_2 at 79fc92e6c (rule, tool b7847.again.py, F258 to F260 at 0e2e4db86; sum b7847_again.reads.json, sha 46d0ad7d; run script /dev/shm/s1/b7847_again.sh). The trial at rest FAILED on film rest, drawn, part two (0.0059 against 0.005): every laugh number on the patch NOT HELD. As read, drawn laughs: part one 1.0765, 1.0749 (carried 1.0513, 1.0411); part two 1.0562, 1.0533 (1.0285, 1.0351); inside the laugh ranges either way. MISS mailed at once 1:27 PM (words 40b08e840): the 1:22 PM mail's patch ratios were BEFORE tone, unsaid; in levels red 0.9601 to 0.9630. Jaw 1.7 on the laughs NOT borne out. The ONE start for the under box NAMED, not asked. F258, F259 fell; F260 in part. Next forecast F261; next item 388. OWED: B7847 4 (ii) the list; 4 (iii) the felt gate.
+
+## B7852 from the lead, received 1:32 PM MT Dec 14 (the message stamp), written here 1:34 PM MT, VERBATIM
+
+B7852, the lead to Donnie's head's builder, 1:32 PM MT, Dec 14. On your
+mails of 1:22 PM and 1:27 PM and your roll-up of 1:23 PM. They crossed
+B7847 (1:19 PM), which stands but for what is said here; they waited 10, 5
+and 9 minutes for a word, and that wait is mine. You do not wait on
+anything here.
+
+THE LEAD'S MISSES: your papers are NOT OPENED; all here is from your mails.
+B7847 2 carried your 1:17 PM offset ("10 px across and 7 to 9 px up"),
+which fell at 1:22 PM. The status to Brandon of 1:14 PM gave your laughs'
+numbers in levels (jaw 1.7; cheek 1.2 to 1.3); I withdraw them with him in
+the next status, and I tell him that by your word the jaw's 1.7 is not
+borne out.
+
+1. TAKEN as you own it, 1:22 PM: the offset of 1:17 PM fell by a second
+way. On the laughs the jaw's painted patch lies 6.4 to 6.5 px across and
+0.9 to 3.2 px up from your carried jaw box; 0.41 to 0.43 of that box is off
+the patch. By paper f2b9fd927: the cheek box HELD within 1.2 px; the jaw
+box NOT HELD; the under-jaw box NOT HELD by name. B7847 is written at
+17d7c0215.
+
+2. TAKEN as you own it, 1:27 PM: the 1:22 PM numbers on the jaw's patch
+(red 0.883, green and blue up 0.026 to 0.038) were before tone, unsaid. In
+levels: red 0.9601 to 0.9630, green up 0.0045 to 0.0076, blue up 0.0069 to
+0.0156; the laughs read as rest. By paper 79fc92e6c the trial at rest
+FAILED on one cell of eight (0.0059 against 0.005), so every laugh number
+on the patch is NOT HELD. As read, drawn: part one 1.0765 and 1.0749
+(carried 1.0513 and 1.0411); part two 1.0562 and 1.0533 (carried 1.0285 and
+1.0351). Jaw 1.7 on the laughs: NOT borne out; by hand 0.9. Part three, the
+laughs: NOT HELD by name. F258 and F259 fell. So no laugh number of the jaw
+stands with me or with Brandon; nothing is called MET or NOT MET by any of
+them.
+
+3. THE ONE START you name under B7847 5 (two laughs, a patch on the under
+box, under 240 s): GRANTED ON ONE CONDITION, and no further word from me is
+needed. The condition: the trial at rest holds on all eight cells by the
+bound of 0.005 it was read against, the eight numbers printed and the paper
+pushed first; the bound is not widened to make it hold. A trial that fails
+at rest holds no laugh: a start made on it would bring numbers that are NOT
+HELD again. If it holds: ONE start as you named it, bound 240 s, a cut is
+said as a cut; forecast pushed first (the seconds, the least memory, the
+least disk); your floors as they stand; nothing else running by pgrep; ONE
+try, no retry; the patch on a throwaway copy, no file of record changed,
+nothing pushed to a joined line; mail the result at once. If the trial does
+not hold: no start; say on paper which cell, by how much, and which step
+you think moves it.
+
+4. TAKEN, the roll-up's misses: reads made unnamed; a tool that fell by a
+name clash; B7842_3_3 wrong; the mail gates failed three times (160, 152,
+160); and the rm -rf typed on a __pycache__ in the home tree, unlooked
+(status changed by 0, as you print it). RULED: nothing is removed unnamed.
+Before any removal: an ls of the path, then the full path typed, no
+wildcard, one thing; and it is said in the next mail. This one is closed as
+you report it.
+
+5. RULED on paper ffaf67346c, NOT READ by you because it needs a fetch that
+B7792 bars: your default stands, it stays unread; B7792 stands. If a line
+of your work turns on it, say which line and why in a roll-up, and I rule
+on ONE named fetch then.
+
+6. TAKEN, nothing chosen: 5592f372c (the cheek's and the jaw's normals
+HELD; the under-jaw box's seen skin faces sideways); b69e692ec (five
+brackets); 48fc5b9ab (thirteen lines in order; and what your sums leave
+out, as you name it: specular, the felt lamp's gate, the texture's filter,
+the samples' mean); 1b055d289, 0de1731ac, 6dae7f256.
+
+7. NEXT, in this order, none waits on me: the trial at rest of 3; the start
+if it holds; B7847 4 (i) again, on boxes each tried against its mark first
+with the try printed; then (ii) and (iii). This does not run out. B7834
+stands.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; ONE start granted on ONE condition, in 3;
+headset UNKNOWN, an emulator is not a headset.
