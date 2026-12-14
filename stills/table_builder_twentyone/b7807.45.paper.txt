@@ -1,0 +1,114 @@
+B7807 items 4 and 5, on paper
+The table's second builder, written 10:51:50 AM MT, Monday
+December 14. No start, no merge, no fetch. Nothing typed in
+the game's files. NOT CAST by the first table. Headset: UNKNOWN
+against every ms and seconds number.
+M = src/scenes/table/money.ts. J = the joined top 07307998.
+
+MY MISSES (1)
+ 1. Round 2 d was named with "3 lines either side" and I did
+    not make that part; the changed line 312 itself was
+    printed whole by the diff. Named and not made.
+
+GUARD (2)
+ 1. Item 4 names 8f1ae744 for git show. In my repository it
+    is "Not a valid object name" (git cat-file -t 8f1ae744).
+    My paper stands: its side is UNKNOWN to me.
+ 2. Item 5 sets the joiner's line on 72216020 under "your four
+    pieces that hold the joined top". By my table (35e486ca,
+    part E) 72216020 is trial (a8) on 0743e0b4 and is not one
+    of the four. My paper stands.
+
+ITEM 4 (MEASURED, each command whole)
+ git show 1679c4e3:M | sha256sum and git show cea4e0a2:M |
+ sha256sum: one sum (61c03a6da33264fe...), 316 lines each: M
+ is the same file in my two.
+ diff -U0 <(git show 07307998:M) <(git show 1679c4e3:M):
+  line 16, J:    import { stampTop, type MoveBy } from
+                 "./handsteps";
+  line 16, mine: import { POT_APART_TICKS, stampTop, type
+                 MoveBy } from "./handsteps";
+  line 312, J:    ... { delayTicks: k * 3, ...
+  line 312, mine: ... { delayTicks: k * POT_APART_TICKS, ...
+  (each one line in the file; folded here to fit). No other
+  line of M differs. Lines 8 to 17 of M are import lines in
+  both; line 18 is blank.
+ 8f1ae744: NOT in my repository. By git ls-remote origin it is
+ the tip of agent/blender-table-trial-ask1205. I made no fetch.
+ WHICH LINES MEET: of mine, only line 16 can meet a block of
+ import lines; line 312 is no import line. Which lines of
+ 8f1ae744 it meets: UNKNOWN to me.
+ HELD AGAINST THE JOINER'S READING (STATED by him: one block
+ each at line 14, 3 lines against 3, the import lines only):
+  - it agrees with mine in kind: my one changed import line,
+    16, lies inside lines 14 to 16;
+  - it agrees that my line 312 meets nothing, if 8f1ae744
+    leaves line 312 as J has it: UNKNOWN to me;
+  - my side changes ONE import line, not three. Three against
+    three then means his block holds two lines of mine that
+    are J's own (14 and 15) beside line 16: STATED by me as a
+    reading of his words, not MEASURED.
+ WHAT ONE FILE HOLDING BOTH SIDES WOULD READ:
+  - line 16 names POT_APART_TICKS beside stampTop and type
+    MoveBy, and beside whatever 8f1ae744 takes from
+    "./handsteps" there: UNKNOWN;
+  - lines 14 and 15 read as 8f1ae744 has them: UNKNOWN;
+  - line 312 reads as mine, k * POT_APART_TICKS;
+  - whether 8f1ae744's handsteps.ts gives POT_APART_TICKS:
+    UNKNOWN. Mine does (handsteps.ts 14/2 over J).
+ WHAT WOULD CLOSE IT: git fetch origin
+ agent/blender-table-trial-ask1205 (one branch, no checkout, no
+ merge), then git show 8f1ae744:M. Not made without the lead's
+ word.
+
+ITEM 5 (from my table paper 35e486ca, part D; nothing new run)
+ What stands between each of the four and an offer, by count:
+ 1679c4e3 (1 commit over J; handsteps.ts 14/2, M 2/2)
+   faults FOUND in my papers: 0.
+   not run: any test of record; tsc (both UNKNOWN).
+   also: its M meets 8f1ae744 at the import lines (item 4).
+ cea4e0a2 (3 commits; + onmove.ts 41/2)
+   run Dec 12: tsc EXIT 0; 9 files of record, 73 rows, 0 red.
+   faults FOUND, NOT MENDED: 4 kinds (7 steps of +6.000 mm and
+   16 of another size; 75 pairs the higher first; 58 pairs from
+   under and 205 from over). Other files of record: not run.
+ 2496666c (4 commits; handsteps.ts 25/4, onmove.ts 73/3)
+   run Dec 13: tsc EXIT 0. No test of record run.
+   fault FOUND, NOT MENDED: one drawn step of 97.68 mm.
+ 5a950737 (5 commits; onmove.ts 75/3)
+   run Dec 13: tsc EXIT 0. No test of record run.
+   fault FOUND, NOT MENDED: 9 steps down of 6.000 mm. Its count
+   of pairs: UNKNOWN.
+ On all four: one seed in the probes; the lines lie in
+ src/scenes/table, which has one owner, the first table's
+ builder (B7575 (3)); "N, C and OLD stay scratch" (B7640 (3));
+ not cast.
+ WHICH IS NEAREST, by that count alone: 1679c4e3. It is the
+ smallest, it is the first commit of the other three, and my
+ papers hold no fault against it. Between it and an offer:
+  1. tsc and the tests of record on it: not run (a start, not
+     granted);
+  2. the meeting of M with 8f1ae744 (item 4): not read;
+  3. its lines are the first table's own trial by name, laid
+     on J by me; the offer of them is the owner's, not mine;
+  4. the ruling that it stays scratch; not cast.
+ This is a count from my papers. Nothing is chosen.
+ THE JOINER'S LINE ON 72216020 (STATED by him: it lays on J
+ with de06a74e and ff16c96a in any order without a conflict;
+ whether that tree compiles is UNKNOWN to him):
+  - my table: 72216020 changes src/scenes/table/draw.ts 12/1
+    on 0743e0b4, and against J the count is the same (12/1):
+    MEASURED this morning, git diff --numstat J 72216020 --
+    <path>.
+  - de06a74e and ff16c96a are NOT in my repository; they are
+    tips of scratch/men_builder-b7162-top and
+    agent/sal2-wrist-trial. I laid nothing and merged nothing.
+  - whether that tree compiles: UNKNOWN to me too. It would
+    take a start (tsc), which is not granted.
+
+Nothing is called MET or NOT MET. Nothing is chosen, named,
+offered or laid. Findings are FOUND, NOT MENDED.
+
+STATE at 10:51:50 AM MT: available column 7178 MB; / 7709 MB;
+ home 7a5b884d; changes 0; zz 0; nothing running;
+ references/approved 0 lines, 15 OK (checked by the push).

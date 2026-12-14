@@ -54,3 +54,19 @@ ROUND 2, named at 10:50:13 AM MT
     that block with 3 lines either side, at each of the two.
  e. (f of round 1) my b7787.table.paper.txt, whole (cat).
  Under src only M is opened; nothing under config or tests.
+
+ROUND 2 as made at 10:50:24 AM MT (a, b, c, e made as named; d
+not needed in full: the second changed line, 312, was printed
+whole by the diff of c, and its 3 lines either side were not
+read)
+ a. 8f1ae744 is the tip of agent/blender-table-trial-ask1205;
+    ff16c96a of agent/sal2-wrist-trial; de06a74e of
+    scratch/men_builder-b7162-top. No fetch was made.
+ b. 1679c4e3's parent is 07307998; cea4e0a2's is 4b34fd8d; the
+    base of each with the joined top is 07307998.
+ c. M at 07307998: 316 lines. Against it M at 1679c4e3 changes
+    line 16 and line 312, one line for one each.
+ e. my table paper read whole (223 lines).
+ Beside c the diff printed its two header lines with a time of
+ the pipe; no file's time.
+ No further read is named in this file.
