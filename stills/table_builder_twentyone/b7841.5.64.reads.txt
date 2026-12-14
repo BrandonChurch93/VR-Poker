@@ -56,3 +56,31 @@ READS MORE, NAMED BEFORE THEY ARE MADE (the top;
  k5 things.ts 164 is in the head of standsYet.
  k6 cards.ts 362 takes takeSince off or reads it;
     it does not set it.
+
+r2 TO r4 MADE 4:02:41 PM MT; written 4:02:59 PM MT.
+ None fell. STOOD: k5 (164 is in the head of
+ standsYet, 162 to 168); k6 (cards.ts 362 reads it:
+ a thing whose takeSince is a number is not stepped
+ by pathAt there; "a way off the table in Sal's hand
+ in takeoff.ts (stepTakenOff)", line 361).
+ k4 STOOD AS FAR AS THE LINES READ TELL: takeoff.ts
+ 225 sets takeSince, in stepTakenOff (215 to 237),
+ on the ONE thing named by the take-off, and only
+ when it lies, its data.bought is a string and it
+ is not taken already (222). Whether a piece of a
+ pot can carry data.bought, and whether another
+ line of the six files sets takeSince, the lines
+ read do not tell.
+ things.ts 532 and 1504 are the like pass-by in two
+ other rules (a standing thing's edge).
+TWO SEARCHES MORE, NAMED BEFORE THEY ARE MADE
+ c2 git grep -n -E 'takeSince *= *[^=]' 07307998 --
+    src/scenes/table ':!*KEY*' | cut -d: -f2,3 :
+    name and line number alone, at most 10.
+ c3 git grep -c 'bought' 07307998 -- src/scenes/
+    table/money.ts src/scenes/table/onmove.ts src/
+    scenes/table/handsteps.ts : names and counts.
+ FORECAST
+ k7 c2 gives ONE line: takeoff.ts 225.
+ k8 c3 gives no line (the word is in none of the
+    three).
