@@ -79,3 +79,28 @@ ROUND 2 MADE 1:06:57 PM MT, as named. Written 1:07:37 PM MT.
     under src/scenes/table (handsteps.ts, money.ts,
     onmove.ts: 57 in 6 out; 100 in 9 out; 102 in 9 out),
     none elsewhere under src. Nothing fell.
+
+THE ONE START IS HOME (b7841.run.txt, 7 lines, beside
+this): EXIT 0; began 1:08:01 PM, ended 1:24:22 PM MT, 981
+s by the wall, not cut; 1 file passed; 11 passed, 3
+expected fail (14), 0 red; least of the available column
+6,602 MB, least of / 7,635 MB; home at 7a5b884d, changes
+0, zz 0, running 0, approved 0 lines, 15 OK. Heartbeat
+4d740ce6 on f2c668bd made 1:08:42 PM beside it, by
+plumbing. Written 1:24:41 PM MT.
+
+ROUND 3, named before it is made, to hold the forecast
+against the print (my own print /home/user/prints/
+b7841.headdrawn.07307998.raw.txt):
+ a. wc -l; by grep -n -o the pieces "MEASURED night.first
+    seed <n>", "at tick <n>, <s> s", "its largest move in
+    a tick <x> mm (tick <t>), the drawn head's <y> mm
+    (tick <u>)", "the <n> ticks he says F1.33: p <x> mm".
+ b. its lines holding a tick mark or "Test Files", "Tests
+    ", "Duration", "EXIT", "END", "CUT", "(14 tests)", cut
+    at 150 columns.
+ c. diff of the two prints (this and
+    b7830.headdrawn.1679c4e3.raw.txt) with every run of
+    figures followed by "ms" or " s" and every clock time
+    struck out by sed: the count of lines that differ and
+    the first 12 of them, cut at 200 columns.
