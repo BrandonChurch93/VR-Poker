@@ -40,4 +40,19 @@ F187. The CHECK shows no px at 254 or over in the jaw box or the
 F188. The paper ends with the cause NAMED by file. Falls if it
       ends NOT KNOWN.
 
+A READ ADDED, 11:59 AM MT, before it is made. The places that name
+the bounce turn out to be the one hemisphere light (lines 969 to
+971, 1092) and the BODY's skin (hands and neck; lines 1541 to
+1683), not the head's. Added: lights.ts lines 1480 to 1530 (the
+head's own lines, the felt at 1504 and the wrap at 1511), and one
+rg for "indirectDiffuse" and "irradiance", read only, to see
+whether any line of the head's reads the SUM of light and bends
+it (a cap, a knee, a step). Read so far: F186 is falling (B2
+changes bounce.intensity at 1092, G4 the sky's colour at 969;
+both the one light). F187: no px at 254 or over in the jaw box
+or under it in A, B2 or G4.
+F189. A line of the head's bends the sum of light (it is not a
+      plain sum), and that names the cause. Falls if every line
+      of the head's found is a plain sum.
+
 No bar MET. Nothing named, offered or laid.
