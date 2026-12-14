@@ -46,3 +46,11 @@ rho over 0.93; at rest under 0.10. With the shift, red's factor
 less green's falls from 0.07 to under 0.015: SHOWN.
 
 No bar MET. Nothing named, offered or laid.
+
+## Added 1:16 PM MT: the tool fell; mended before any reading
+
+MISS: the first run fell on the second picture: my loop's names
+yy, xx overwrote the carry's own px grid. Only the first picture
+(film rest) printed; of it I saw one line's end: red's factor less
+green's 0.0021 at no shift, 0.0003 shifted. The two names are
+renamed, no sum changed; the forecasts stand as pushed.

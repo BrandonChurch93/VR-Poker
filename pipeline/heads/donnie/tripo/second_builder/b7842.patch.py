@@ -5,6 +5,7 @@
 # skin, unburnt: rhoD = (drawn over twin, red) over (drawn over twin, green), before tone (a one-factor knee cancels in it);
 # rhoT = the paint laid's red factor over its green factor at the px's carried place. The patch is where rho is near 0.857.
 # For whole-px shifts (dx, dy) from -12 to 12: the mean of |rhoD(x, y) - rhoT(x - dx, y - dy)| on the jaw box grown by 4 px.
+# MENDED after its first run fell on the second picture: my loop's names yy, xx overwrote the carry's own px grid. Renamed; no sum changed.
 # usage: as b7827.why.py's.
 import os, sys, math
 here = os.path.dirname(os.path.abspath(__file__)); b6 = open(os.path.join(here, "b7776.boxes.py")).read().split("\n")
@@ -36,13 +37,13 @@ for name, spec in ((k[5:], c.split("|")) for k, c in arg.items() if k.startswith
     core = cv2.dilate(jb.astype(np.uint8), np.ones((9, 9), np.uint8)) > 0; core &= ok; cy, cx = np.nonzero(core); best = None; grid = {}
     for dy in range(-12, 13):
         for dx in range(-12, 13):
-            yy, xx = cy - dy, cx - dx; inb = (yy >= 0) & (yy < H_) & (xx >= 0) & (xx < W_); v = np.full(len(cy), np.nan); v[inb] = rT[yy[inb], xx[inb]]; fin = np.isfinite(v)
+            sy_, sx_ = cy - dy, cx - dx; inb = (sy_ >= 0) & (sy_ < H_) & (sx_ >= 0) & (sx_ < W_); v = np.full(len(cy), np.nan); v[inb] = rT[sy_[inb], sx_[inb]]; fin = np.isfinite(v)
             if fin.mean() < 0.90: continue
             sc = float(np.abs(rD[cy, cx][fin] - v[fin]).mean()); grid[(dx, dy)] = sc
             if best is None or sc < best[0]: best = (sc, dx, dy)
     sc, bx, by = best; inj = jb & ok; jy, jx = np.nonzero(inj)
     def over(dx, dy):
-        yy, xx = jy - dy, jx - dx; fs = F3[np.clip(yy, 0, H_ - 1), np.clip(xx, 0, W_ - 1)]; fin = np.isfinite(fs).all(1); tT = pt[jy[fin], jx[fin]] * fs[fin]; return r4(pd_[jy[fin], jx[fin]].mean(0) / tT.mean(0)), int(fin.sum())
+        sy_, sx_ = jy - dy, jx - dx; fs = F3[np.clip(sy_, 0, H_ - 1), np.clip(sx_, 0, W_ - 1)]; fin = np.isfinite(fs).all(1); tT = pt[jy[fin], jx[fin]] * fs[fin]; return r4(pd_[jy[fin], jx[fin]].mean(0) / tT.mean(0)), int(fin.sum())
     o = {"the jaw box on the still: px, height, width (px)": [int(inj.sum()), int(ys.max() - ys.min() + 1), int(xs.max() - xs.min() + 1)], "window's px read; grown box's px": [int(ok.sum()), int(core.sum())],
          "in the jaw box: mean rhoT (paint laid), mean rhoD (drawn); share of px with rho over 0.93 (as if red unpainted): by the paint laid, as drawn": r4([np.nanmean(rT[inj]), np.nanmean(rD[inj]), (rT[inj] > 0.93).mean(), (rD[inj] > 0.93).mean()]),
          "the miss at no shift; the least miss; its shift dx, dy (px; +x right, +y DOWN the still)": [round(grid[(0, 0)], 4), round(sc, 4), bx, by],
