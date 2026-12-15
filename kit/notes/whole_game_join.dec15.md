@@ -20,3 +20,9 @@
 - agent/whole-game-upper = 3249b48c443e6c1f6d6bf3f31c21d3110adc9c07: the light's room rows 1fcad9ba, his Offer 1 50b1f425, count lines by make-parts. MEASURED there: parts 60 of 1,838 (room 16 of 17), flags 83, make-parts --check exit 0; 32 test files one at a time, 31 exit 0, 298 tests passed, 1 failed (tools.media: this machine's 1.6 GB of disk against the 5 it asks).
 - The top named to the light, the third reader, the sound, the shop and the gates (LOW, 12:53 AM).
 - Work line scratch/joiner-b8022-b at c709d709 (the top merged in): reload rows by frames (a frame is one time stamp, bar 15), the three mends of (b) with one row each. The seat-again row: green with the mend, red without (MEASURED in the sparse tree). Running now on c709d709: build, then 5 files one at a time.
+
+## 1:15 AM MT: the candidate top with eight joins and the joiner's own line
+- Candidate 6c813533ce1cc46bbe7f3e57e157ac42e6ed2cf3 (branch scratch/joiner-b8037-candidate), on the top 3249b48c: the sound's e08e3003 then a91d8914, the first table's 3fb703e1a9, the light's smoke abeca49ab0, the men's df07a046d, the second table's 699c4ad6, the third reader's re-cut 736e347956 (PARTS.json by rows: 26 ours, 1,417 theirs, 0 by both), the shop's 1266336a, the joiner's a13a5f88. MEASURED there: make-parts --check exit 0; npm run parts 1,383 of 1,838; room 17 of 17; code 7 of 7; 76 flags in src.
+- The joiner's line at c709d709, MEASURED one file at a time: capture.headset.seatagain 1 of 1, copy.seated 3 of 3, page.test 18 of 18, page.b3635-reload 5 of 5 (511 s; 1 and 2 frames against a bar of 15), engine.headset 8 of 8.
+- tests/tools.media on 07307998 in a sparse tree, same hour: the clip row red with "Only 1.6 GB of disk is free": red before, the machine's.
+- Running: 61 focus files on the candidate in two streams.
