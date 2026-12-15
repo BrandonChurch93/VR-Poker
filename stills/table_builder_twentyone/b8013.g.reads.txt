@@ -1,0 +1,17 @@
+MY DEFAULT, SECOND PART: THE TIMES IN MY OWN RAWS
+AGAINST THE LIMITS. Second table builder. Begun
+5:55:05 PM MT. No start. Reads of my own prints alone.
+SEARCH, NAMED BEFORE IT IS MADE
+ h1 of /home/user/prints/b7995.five.before.raw.txt
+    (the five at once, 5:29 to 5:33 PM),
+    b8013.touchlate.raw.txt and b8013.touchtick.
+    raw.txt (alone): every line of a test passed
+    or failed that shows milliseconds, as its mark,
+    its first 44 letters and its milliseconds; and
+    the count of such lines in each
+ FORECAST
+ k1 five at once: among tests under the project's
+    30,000 ms, 2 or more that PASSED took over
+    20,000 ms.
+ k2 alone: no test under the 30,000 ms limit took
+    over 20,000 ms.
