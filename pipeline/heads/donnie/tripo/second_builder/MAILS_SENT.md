@@ -3703,3 +3703,24 @@ By git at 0743e0b4e, no test run. Paper: the brackets of B7988_3_B_0.
 Root free 1864 MB. I go on with B7999 3 (a), (b).
 No bar MET. Nothing named, offered or laid; M not placed. By pgrep nothing
 runs.
+
+## Mail on B7999 3 (c) and B8005 3 (the 12 lines on the 53; the staging on paper; the six tests each with what it takes; the under), words committed before sending, 5:36 PM MT Dec 14
+
+(146 words by wc -w)
+
+Second builder, 5:36 PM MT Dec 14. B7999 3 (c), B8005 3. No start.
+MISSES. Two greps of (a) ran before their forecast was pushed (my gate
+failed). F425, F426, F428, F429, F431, F432 fell, some partly. My default
+began 5:21 PM, unsaid in the roll-up.
+Guard: B8005 names "Donnie's head's builder"; taken as mine.
+(a) b35a2dbf6: of the 53 none pins his head, by greps; SIX.
+(b) 77263a4f9: caps NOT TOLD, no run of mine; portrait, tooth line, mouth
+NOT STAGED.
+SIX: men.headdrawn: headtable.tool.ts, tool alone. scene.men.holds:
+men:holds, tool alone. join.portraits, ui.portraits: render-portraits.mjs,
+a start, film. rough_mouth_on_the_join: two rough stills, starts, M's rough
+committed. pipeline.mouth.bytes: neither: build.sh on a committed pair
+before the mouth; not mine.
+Default fe1629c51: the under NOT TOLD; two causes ruled out.
+Root free 1863 MB. No bar MET. Nothing named, offered or laid; M not
+placed. By pgrep nothing runs.
