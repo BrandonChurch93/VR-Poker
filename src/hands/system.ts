@@ -564,9 +564,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
       const pads = isPadded(heldShape) && grip.core !== undefined;
-      const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), k) : from.q;
+      // (a plate between the pads is in its place by `thingInBy` of the blend, and the fingers close on it where it then is)
+      const kPads = pads && grip.thingInBy !== undefined ? smooth(clamp01(st.gripBlend / grip.thingInBy)) : k;
+      const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : from.q;
       // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
-      const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : k;
+      const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : kPads;
       m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, kThing)), q: tidyQ(turn) };
       // the thumb goes on round the thing from wherever it had got ready
       m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;

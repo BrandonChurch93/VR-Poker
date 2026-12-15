@@ -7,7 +7,9 @@
 // Then the page's own night: a hand led into the bowl takes a peanut, and it is held in the same grip.
 // All by ticks; no wall clock is read. MEASURED in Node on the hands' own skeleton and skin (grips.ts, SKIN); the
 // clay model's two tiers are not measured here. Headset: UNKNOWN.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { readGlb } from "../src/faces/glb";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
@@ -140,6 +142,7 @@ const CASES: [kind: string, core: string][] = [
   ["peanut", "peanut"],
   ["die", "dice"],
   ["cigar_cutter", "cigar cutter"],
+  ["bottle_opener", "bottle opener"],
 ];
 /** A thing of the table as the hands' port gives its shape (src/hands/table-port.ts, shapeOf). */
 const shapeOfKind = (kind: string) => {
@@ -203,6 +206,35 @@ describe("the peanut, the die and the cigar cutter between the pads of the thumb
         expect(lagAfter * 1000).toBeLessThanOrEqual(checks.returnToleranceMm);
       });
     }
+
+  it("a cigar cutter and a bottle opener lying at 8 turns on the bench, each hand: taken, looked at, held and put down in the core grip, every tick inside hands.checks whatever way the thing lay", () => {
+    for (const [kind, core] of CASES.filter(
+      ([k]) => PAD_GRIPS[k]!.body === "plate",
+    ))
+      for (const hand of ["right", "left"] as const) {
+        const worst = { deepest: -Infinity, thumb: 0, blendTicks: 0 };
+        for (let i = 0; i < 8; i++) {
+          const { seen, source, restMm } = run(
+            kind,
+            hand,
+            qAxis([0, 1, 0], (i * Math.PI) / 4),
+          );
+          expect(source.skipped).toEqual([]);
+          expect(seen.held).toBeGreaterThan(30);
+          expect([...seen.cores]).toEqual([core]);
+          expect(seen.deepest * 1000).toBeLessThanOrEqual(checks.skinDeepMm);
+          expect(seen.thumb * 1000).toBeLessThanOrEqual(checks.thumbSeatMm);
+          expect(seen.blendTicks).toBeLessThanOrEqual(BLEND_TICKS);
+          expect(restMm).toBeLessThanOrEqual(checks.returnToleranceMm);
+          worst.deepest = Math.max(worst.deepest, seen.deepest);
+          worst.thumb = Math.max(worst.thumb, seen.thumb);
+          worst.blendTicks = Math.max(worst.blendTicks, seen.blendTicks);
+        }
+        console.log(
+          `MEASURED ${kind}, ${hand} hand, lying at 8 turns of 45 degrees: the worst of them skin deepest ${(worst.deepest * 1000).toFixed(2)} mm (the bar ${checks.skinDeepMm}); thumb from seat ${(worst.thumb * 1000).toFixed(2)} mm (${checks.thumbSeatMm}); grip in over ${worst.blendTicks} ticks (${BLEND_TICKS}). Headset: UNKNOWN.`,
+        );
+      }
+  });
 
   it("the grip itself: the two pads stand the thing's thickness apart, the last three fingers are clear of it, and the generic pinch is not what holds it", () => {
     for (const [kind, core] of CASES)
@@ -282,7 +314,10 @@ describe("the peanut, the die and the cigar cutter between the pads of the thumb
       const k = KINDS[kind === "dice" ? "die" : kind]!;
       const shape = { ...shapeOfKind(kind === "dice" ? "die" : kind), kind };
       expect(PAD_FOUND[kind]!.half).toEqual(padHalf(shape));
-      expect(padHalf(shape)[1]).toBeCloseTo(k.size[1] / 2, 9);
+      // (a thing held on boxes read from its model has the model's thickness between the pads, not the table's box's:
+      // the test of the opener's boxes, below, holds them to the model)
+      if (!PAD_GRIPS[kind]!.boxes)
+        expect(padHalf(shape)[1]).toBeCloseTo(k.size[1] / 2, 9);
       for (const side of ["right", "left"] as const) {
         const t0 = performance.now();
         const found = padSearch(side, shape);
@@ -472,4 +507,112 @@ describe("the page's own night: a peanut taken out of the bowl and a die taken o
     expect(seen.deepest * 1000).toBeLessThanOrEqual(checks.skinDeepMm);
     expect(seen.blendTicks).toBeLessThanOrEqual(BLEND_TICKS);
   }, 60000);
+  it('night.later, seed 1987: the right hand led by its grip point to 60 mm over the bottle opener and closed takes it, holds it in the grip "bottle opener", and at every tick it is held the skin is no deeper in the model\'s own outline than hands.checks.skinDeepMm', () => {
+    const seen = nightTake("bottle_opener", 0.06);
+    console.log(
+      `MEASURED the page's night (night.later, seed 1987): the right hand held ${[...seen.ids].join(", ")} for ${seen.held} ticks in the grip ${[...seen.cores].join(", ")}; skin deepest ${(seen.deepest * 1000).toFixed(2)} mm (the bar ${checks.skinDeepMm}); grip in over ${seen.blendTicks} ticks (${BLEND_TICKS}). Headset: UNKNOWN.`,
+    );
+    expect(seen.ids.size).toBe(1);
+    expect(seen.held).toBeGreaterThan(30);
+    expect([...seen.cores]).toEqual(["bottle opener"]);
+    expect(seen.deepest * 1000).toBeLessThanOrEqual(checks.skinDeepMm);
+    expect(seen.blendTicks).toBeLessThanOrEqual(BLEND_TICKS);
+  }, 60000);
+});
+
+// THE BOTTLE OPENER IS HELD BY ITS HANDLE, AND THE HANDLE IS THE MODEL'S. The table's own box of an opener is 90 x 4 x
+// 30 mm; the model the page draws is a handle 16.4 mm wide and 8.6 mm thick with a wider, thinner head. The pads hold
+// what is drawn, so the grip's body is two boxes read from the model (PAD_GRIPS.bottle_opener.boxes), and the skin is
+// measured against those boxes. This test reads both tiers of the model and holds the boxes to them.
+describe("the bottle opener's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.bottle-opener)", () => {
+  const boxes = PAD_GRIPS.bottle_opener?.boxes ?? [];
+  const outside = (p: Vec3) =>
+    Math.min(
+      ...boxes.map(([at, h]) =>
+        Math.max(
+          Math.abs(p[0] - at[0]) - h[0],
+          Math.abs(p[1] - at[1]) - h[1],
+          Math.abs(p[2] - at[2]) - h[2],
+        ),
+      ),
+    );
+  for (const tier of ["rough", "film"])
+    it(`${tier}: every point of every triangle of the model is inside the two boxes, and the boxes are no wider, longer or thicker than the model by more than 0.1 mm`, () => {
+      expect(boxes.length).toBe(2);
+      const part = readGlb(
+        new Uint8Array(
+          readFileSync(`public/models/table/table_props.${tier}.glb`),
+        ),
+      ).parts.get("table.thing.bottle-opener")!;
+      expect(part.translation).toEqual([0, 0, 0]);
+      expect(part.rotation).toEqual([0, 0, 0, 1]);
+      expect(part.scale).toEqual([1, 1, 1]);
+      let worst = -Infinity;
+      let points = 0;
+      const low: Vec3 = [Infinity, Infinity, Infinity];
+      const high: Vec3 = [-Infinity, -Infinity, -Infinity];
+      let handleWide = 0;
+      let handleTop = -Infinity;
+      const handleEnd = boxes[0]![0][0] + boxes[0]![1][0];
+      for (const prim of part.primitives) {
+        const at = (i: number): Vec3 => [
+          prim.positions[i * 3]!,
+          prim.positions[i * 3 + 1]!,
+          prim.positions[i * 3 + 2]!,
+        ];
+        for (let t = 0; t + 2 < prim.indices.length; t += 3) {
+          const [a, b, c] = [
+            at(prim.indices[t]!),
+            at(prim.indices[t + 1]!),
+            at(prim.indices[t + 2]!),
+          ];
+          // the triangle's corners and a grid of points across it (tenths of each side)
+          for (let u = 0; u <= 10; u++)
+            for (let v = 0; u + v <= 10; v++) {
+              const p: Vec3 = [0, 1, 2].map(
+                (k) =>
+                  a[k]! +
+                  ((b[k]! - a[k]!) * u) / 10 +
+                  ((c[k]! - a[k]!) * v) / 10,
+              ) as Vec3;
+              worst = Math.max(worst, outside(p));
+              points++;
+              for (let k = 0; k < 3; k++) {
+                low[k] = Math.min(low[k]!, p[k]!);
+                high[k] = Math.max(high[k]!, p[k]!);
+              }
+              if (p[0] < handleEnd - 0.001) {
+                handleWide = Math.max(handleWide, Math.abs(p[2]));
+                handleTop = Math.max(handleTop, p[1]);
+              }
+            }
+        }
+      }
+      const [handle, head] = [boxes[0]!, boxes[1]!];
+      console.log(
+        `MEASURED the opener's model, ${tier}: ${points} points on its triangles; the farthest outside the two boxes ${(worst * 1000).toFixed(3)} mm; the model x ${(low[0] * 1000).toFixed(1)} to ${(high[0] * 1000).toFixed(1)}, y ${(low[1] * 1000).toFixed(1)} to ${(high[1] * 1000).toFixed(1)}, z ${(low[2] * 1000).toFixed(1)} to ${(high[2] * 1000).toFixed(1)} mm; its handle ${(handleWide * 2000).toFixed(1)} mm wide, top at ${(handleTop * 1000).toFixed(1)} mm`,
+      );
+      expect(points).toBeGreaterThan(1000);
+      // nothing of the model is outside the boxes
+      expect(worst * 1000).toBeLessThanOrEqual(0.05);
+      // and the boxes are the model's size: the handle's end, width, top and bottom; the head's end and width
+      expect((handle[0][0] - handle[1][0]) * 1000).toBeCloseTo(
+        low[0] * 1000,
+        1,
+      );
+      expect((handle[0][1] - handle[1][1]) * 1000).toBeCloseTo(
+        low[1] * 1000,
+        1,
+      );
+      expect((handle[0][1] + handle[1][1]) * 1000).toBeCloseTo(
+        handleTop * 1000,
+        1,
+      );
+      expect(handle[1][2] * 1000).toBeCloseTo(handleWide * 1000, 1);
+      expect((head[0][0] + head[1][0]) * 1000).toBeCloseTo(high[0] * 1000, 1);
+      expect(head[1][2] * 1000).toBeCloseTo(high[2] * 1000, 1);
+      expect((head[0][1] - head[1][1]) * 1000).toBeCloseTo(low[1] * 1000, 1);
+      // the handle is the thicker of the two, and it is what the pads hold
+      expect(handle[1][1]).toBeGreaterThan(head[1][1]);
+    });
 });
