@@ -46,6 +46,10 @@ export const actOfThrownThing = (thing: Pick<Thing, "kind" | "data">, man: ManNa
       return { use: { item: "ball", kind: "throw_at_man", man } };
     case "peanut":
       return { hand: { kind: "throw_peanut", man } };
+    case "quarter":
+      // One loose quarter out of a cracked roll ("flick them ... throw a handful", section 5): the roll's own use,
+      // use.quarters.hit.<man>. The paper roll itself, thrown whole, is any other thing (below).
+      return { use: { item: "quarters", kind: "throw_at_man", man } };
     case "glass":
       // A glass with drink in it: the drink is in his face. An empty one bounces off him.
       return typeof thing.data?.fill === "number" && thing.data.fill > 0 ? { hand: { kind: "drink_splash", man } } : { hand: { kind: "throw_other", man } };
@@ -767,14 +771,21 @@ export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number,
 //                   (NOISE.shakeTurns turns of its way, each at NOISE.shakeSpeedMps or faster, within
 //                   NOISE.shakeWindowSeconds), or the can come down on anything but the floor at NOISE.dropSpeedMps
 //                   or faster (on the floor it is drop.can_floor's).
+// Four more are asked for by a use that only a press gives (src/shop/items.ts, the ball's "bounce") or by none:
+//   ball.floor, ball.table, ball.wall   "the pink rubber ball bounces on the floor", "on the felt or the rail", "off
+//                   the wall": the table's row "landed" or "hit" of the ball on "floor", on "felt" or "rail", on
+//                   "wall", at NOISE.ballSpeedMps or faster (slower it rolls: no bounce is heard);
+//   darts.bounce    "a dart bounces out and lands on the floor": the table's row of a dart on "floor" at
+//                   NOISE.dropSpeedMps or faster. (No dart sticks yet: the table bounces it off the wall and the
+//                   board, so darts.board and darts.wall, "a dart sticks", are asked for by no hand.)
 // Each number is this builder's (Dec 15, 2026), the lead's to move. Counted in ticks.
 
-export const NOISE = { shakeSpeedMps: 0.9, shakeTurns: 3, shakeWindowSeconds: 0.7, shakeRestSeconds: 0.5, dropSpeedMps: 0.5 } as const;
+export const NOISE = { shakeSpeedMps: 0.9, shakeTurns: 3, shakeWindowSeconds: 0.7, shakeRestSeconds: 0.5, dropSpeedMps: 0.5, ballSpeedMps: 0.3 } as const;
 
 /** One sound heard: its id in the sound's plan, the shop's thing it comes from (its place is the thing's), and the thing. */
 export interface HeardNoise {
-  readonly id: "drop.can_floor" | "ext.down" | "spray.shake";
-  readonly source: "hairspray" | "tonic" | "extinguisher";
+  readonly id: "drop.can_floor" | "ext.down" | "spray.shake" | "ball.floor" | "ball.table" | "ball.wall" | "darts.bounce";
+  readonly source: "hairspray" | "tonic" | "extinguisher" | "ball" | "floor";
   readonly thing: string;
 }
 
@@ -797,6 +808,10 @@ export const noisesHeard = (world: Readonly<World>, tick: number, tickHz: number
     if ((thing.kind === "hairspray" || thing.kind === "tonic") && row.on === "floor") out.push({ id: "drop.can_floor", source: thing.kind, thing: thing.id });
     else if (thing.kind === "hairspray" && !isManName(row.on) && speed >= NOISE.dropSpeedMps) out.push({ id: "spray.shake", source: "hairspray", thing: thing.id });
     else if (thing.kind === "extinguisher" && row.what === "landed") out.push({ id: "ext.down", source: "extinguisher", thing: thing.id });
+    else if (thing.kind === "ball" && speed >= NOISE.ballSpeedMps) {
+      const id = row.on === "floor" ? "ball.floor" : row.on === "wall" ? "ball.wall" : row.on === "felt" || row.on === "rail" ? "ball.table" : null;
+      if (id) out.push({ id, source: "ball", thing: thing.id });
+    } else if (thing.kind === "dart" && row.on === "floor" && speed >= NOISE.dropSpeedMps) out.push({ id: "darts.bounce", source: "floor", thing: thing.id });
   }
   // The can shaken in the hand.
   const seen = new Set<string>();

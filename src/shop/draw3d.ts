@@ -2571,7 +2571,7 @@ export const buildShopScene = (
   const flareFx = buildFlareFx(group, TABLE.feltY, cfg);
   // What the other used things show: the lighter's flame, the spray, the ball of fire, the flash, the crackers,
   // the extinguisher's blast (src/shop/uses.ts), from the world alone.
-  const usesFx = buildUsesFx(group, cfg);
+  const usesFx = buildUsesFx(group, flareFx.pictures, cfg);
 
   return {
     group,

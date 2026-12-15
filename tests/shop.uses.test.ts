@@ -16,6 +16,7 @@ import type { HouseCardState } from "../src/shop/menu";
 import { pointInThingMesh } from "../src/shop/props3d";
 import { WORKING_END, workingEnd } from "../src/shop/things";
 import { flameAtOf, stringPopTick, usePieces, USES_LOOK, USES_MOST_PIECES, type UsesShown } from "../src/shop/uses";
+import { USES_REST_ROUND_M } from "../src/shop/uses3d";
 
 const HZ = config.clock.tickHz;
 const ticksOf = (seconds: number): number => Math.round(seconds * HZ);
@@ -404,16 +405,29 @@ describe("drawn in the room (src/shop/uses3d.ts)", () => {
     const world = newWorld();
     world.tick = 100;
     drawer.draw(world, frame(1), closed, 500);
-    const drawn = (): number => (meshes[0].visible && group.visible ? ((meshes[0] as unknown as { count?: number }).count ?? meshes[0].geometry.drawRange.count) : 0);
+    // what the shape hands to the draw: the corners of its pieces (the shape itself stays in the draw: src/shop/uses3d.ts)
+    const drawn = (): number => (meshes[0].visible && group.visible ? meshes[0].geometry.drawRange.count : 0);
     expect(drawn()).toBe(0);
     makeThing(world.things, "lighter", [0.1, TABLE.feltY + 0.035, 0.2], { id: "t.lighter" });
     world.shop.lighterLit = true;
     drawer.draw(world, frame(2), closed, 500);
     expect(drawn()).toBeGreaterThan(0);
     expect(meshes[0].castShadow).toBe(false);
+    // its round holds every piece, each with its width, so the lens leaves it out only when it sees none of it
+    const round = meshes[0].geometry.boundingSphere as THREE.Sphere;
+    expect(meshes[0].frustumCulled).toBe(true);
+    const lit = meshes[0].geometry.getAttribute("position");
+    let widest = 0;
+    for (let v = 0; v < lit.count; v++) widest = Math.max(widest, Math.hypot(lit.getX(v), lit.getY(v), lit.getZ(v)));
+    expect(widest).toBeGreaterThan(0);
+    expect(widest).toBeLessThanOrEqual(round.radius + 1e-6);
     world.shop.lighterLit = false;
     drawer.draw(world, frame(3), closed, 500);
     expect(drawn()).toBe(0);
+    // at rest: the small round again, and no corner of an old piece outside it
+    expect(round.radius).toBe(USES_REST_ROUND_M);
+    const points = meshes[0].geometry.getAttribute("position");
+    for (let v = 0; v < points.count; v++) expect(Math.hypot(points.getX(v), points.getY(v), points.getZ(v))).toBeLessThanOrEqual(USES_REST_ROUND_M);
     drawer.dispose();
     expect(drawer.group.getObjectByName("shop.uses")).toBeUndefined();
   });

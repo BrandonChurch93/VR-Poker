@@ -113,6 +113,8 @@ export interface FlareFx {
   last(): { light: number; smoke: number; puffs: number; sparks: number; tip: [number, number, number] | null };
   /** Every piece drawn last, by its name (`shop.flare.glare`, `shop.flare.spark.3`, ...), where it is, how wide and how thin: for the tools and the tests. */
   pieces(): readonly { name: string; at: [number, number, number]; size: number; alpha: number }[];
+  /** The flare's two pictures (`shop.flare.spot`, `shop.flare.smoke`), for the shop's other burning shape to wear too (src/shop/uses3d.ts). They are this build's: let go of here. */
+  readonly pictures: { readonly soft: THREE.Texture; readonly lumpy: THREE.Texture };
   dispose(): void;
 }
 
@@ -358,6 +360,7 @@ export const buildFlareFx = (parent: THREE.Object3D, feltY: number, cfg: Showcas
     },
     last: () => drawn,
     pieces: () => (glareDrawn ? [glareDrawn, ...flat.list()] : flat.list()),
+    pictures: { soft, lumpy },
     dispose(): void {
       hideAll();
       glareMaterial.dispose();
