@@ -1464,3 +1464,27 @@ the session is asked and nothing sets it false when the session is refused; it i
 (the probe's text). So after a refused session a probe's text would say a headset. Not in the patch.
 MISSES of mine: read and NOT named: tests/page.test.ts l.214 to 262, src/ui/page/page.ts l.232 to 300,
 src/ui/index.ts by a grep; named and NOT made: tools/still.mjs head.
+
+## Clock read 5:44:07 PM MT, Dec 14 — a turn of mine was cut at about 5:43 PM; B8015 and B8016 taken; the paper of B8002 (4); reads NAMED for B8015 (4)(b)
+
+A turn of mine ended unsent (the lead's B8016: the system told him "Response blocked by safety filter";
+cause UNKNOWN to me too). State read after it, 5:43:32 PM: / 1,689 MB free; MemAvailable 6,338 MB; the
+standing tree at 07307998, status 0; the notes tree at 1b286953bd8cbdfb63638955054c4edd5c79869d with ONE
+file not yet committed (the paper below, written 5:42:55 PM by its file time); chain 26565 and vite 1382
+alive; 0 chrome, 0 test runs; remote: both tops 07307998, men de06a74e, table 72216020, sal ff16c96a,
+page-built 0e46adbc, my scratch branch scratch/joiner-b7998-refused-sentence at f5509995bc77: none moved.
+(1958) is not in my notes as sent; the lead's B8015 answers it, so it reached him (STATED by him).
+B8015 reached me whole (4 items and STANDING). What I was doing when the turn ended: the paper of B8002
+(4) was written and not committed; I hold no memory of the words that were being written after it.
+THE PAPER of B8002 (4): `kit/notes/whole_game_join_tools/b7773/b8002_limit_on_the_wait_for_the_head.on_
+paper.07307998.md`, 8 lines. Read again line by line against the files after the cut; three words mended
+by me before the commit: the sentence named as the like case is copy.page.over (src/copy.ts l.32), not
+"The night is over." (that is copy.seated.over, l.109); the session's begin is api.ts l.883 to 898, not
+885; the B754 seconds are the reader's, STATED. The other line numbers read again and stand.
+READS NAMED for B8015 (4)(b), by file at 07307998, none a run: my own paper b7991a_the_new_row.on_paper
+.07307998.md whole; tests/page.test.ts l.1 to 60 and l.190 to 270 (the made-up Page; the rows that press
+Sit and read the seated page) and a grep there for "sitDown", "seated", "noSession", "panel"; a
+`git grep -l` in tests for "noSession", "requestSession", "sessionRefused", "headset.start", then the
+lines of at most three files where a session is asked of src/main.ts itself (not of a made-up Page) and
+how the emulator could be made to refuse (a grep for "reject", "NotSupported", "SecurityError" in
+tools/lib/xr* or the emulator's file by name). No test typed, no start.
