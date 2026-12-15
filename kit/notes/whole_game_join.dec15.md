@@ -81,3 +81,8 @@
 - MEASURED: agent/whole-game-upper = 11c25ea0199a0b0e620e0842813ef4938b115fca, a fast-forward of fe82f60b: sound 38f2df70, gates 8735aa9b8. Approved guard 0 lines, 15 OK.
 - MEASURED on it: 125 test files, 121 exit 0; 1,299 passed, 5 failed (the same 5 rows as on fe82f60b), 1 expected fail. Parts that pass 1,472 of 1,838.
 - In test: scratch/joiner-n12-candidate 88738e93 (the head 3fa270beb, men 937d34b2e); 136 files queued. A headset: UNKNOWN.
+
+## 7:21 AM MT
+- MEASURED: tests/men.pacestep on the top 11c25ea0 alone: 2 failed, 12 passed, 7 expected fail (79 of 549 against 64; 78 of 550 against 63): the same 2 rows as on 88738e93.
+- The men's builder took ca8db9d36 back (STATED, 7:17 AM). scratch/joiner-n13-candidate cfad71d2 held it and is dropped. New: scratch/joiner-n14-candidate b13d5370 = 88738e93 + gates b2c268cd1 + sound 14afe16c; untested.
+- n12 run at 7:20 AM: 37 of 136 files, 35 exit 0. A headset: UNKNOWN.
