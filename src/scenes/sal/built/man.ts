@@ -2670,8 +2670,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         // neither the mix nor `was`. This draw's own list alone; nothing is kept from one draw to the next.
         const watch: RightWatch = { things: way, from: 0, first: way.length };
         ask(undefined, _clearWas, watch);
-        const standingLeft = n / 2; // his left arm's three bones come first: kept as the standing things leave them
-        for (let b = 0; b < standingLeft; b++) clearPoses[n + b]!.copy(clearBones[b]!.quaternion);
+        // His left arm's three bones come first: kept as the standing things leave them, and with them the things
+        // on a way that are read whole (a share by step of 1; `way` is sorted, they come first), which the mix and
+        // the guard below already read as standing (B4620). Kept from the standing things alone, a stack that
+        // landed between two steps of his body changed the first asking on that tick, and his left arm with it
+        // (the wrist guard's turn of his forearms where the clear moved his right arm): on the table's places of
+        // Dec 15, 2026 (7df684ca), seed 3, tick 81,931, stack.Vince.32 landed at 81,930 and his left hold went
+        // 6.65 mm with his body standing (tests/men.salholdstands). An asking left out would leave the pose of
+        // the asking made before it (the same six numbers), which is whole too or the first: kept already.
+        const standingLeft = n / 2;
+        const keepLeft = (): void => {
+          for (let b = 0; b < standingLeft; b++) clearPoses[n + b]!.copy(clearBones[b]!.quaternion);
+        };
+        keepLeft();
         for (let k = 0; k < 6; k++) _clearMix[k] = _clearWas[k]!;
         for (let i = 0; i < way.length; i++) {
           if (i < watch.first) {
@@ -2698,6 +2709,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             _clearMix[k] = _clearMix[k]! + (_clearNow[k]! - _clearWas[k]!) * way[i]!.share;
             _clearWas[k] = _clearNow[k]!;
           }
+          if (way[i]!.share >= 1) keepLeft();
         }
         // The things on a way the mix already reads whole (a share by step of 1: a stack coming from his last step
         // before its path ends, a stack leaving until his first step after its path begins). The guard below asks
