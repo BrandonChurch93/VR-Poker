@@ -9,6 +9,7 @@ import { STAND_IN_COLOUR, STAND_IN_MARK, markStandIn, standInsSeen } from "../co
 import type { Ctx, FrameInfo, Stage, System, World } from "../core/world";
 import { useFilesTimer } from "../scenes/sal/puppet/limit";
 import { preloadBakedPictures } from "../world/baked";
+import { paintStandIns } from "./standinspaint";
 import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
 
 export interface GameScene {
@@ -67,6 +68,9 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
   const flagged = new THREE.MeshBasicMaterial({ color: STAND_IN_COLOUR });
   // The same colour for the shapes that draw many things at once (src/core/instances.ts): their places come by the row.
   const flaggedMany = forInstances(flagged);
+  // What is not flagged is black in the `standins` view (src/core/CONTRACT.md, section F; ./standinspaint.ts).
+  const unflagged = new THREE.MeshBasicMaterial({ color: 0x000000, fog: false });
+  const standInPaints = { flagged, flaggedMany, black: unflagged, blackMany: forInstances(unflagged) };
   const normals = new THREE.MeshNormalMaterial();
   const normalsMany = forInstances(normals, true);
   normalsMany.allowOverride = false;
@@ -123,17 +127,7 @@ export const buildGameScene = async (systems: readonly System[], ctx: Ctx, tier:
         };
       }
       if (diagnostic !== "standins") return () => {};
-      // Every flagged shape in the one colour of src/core/parts.ts; what is not flagged keeps its own.
-      const was: [THREE.Mesh, THREE.Material | THREE.Material[]][] = [];
-      root.traverse((o) => {
-        const mesh = o as THREE.Mesh;
-        if (!mesh.material || o.userData[STAND_IN_MARK] === undefined) return;
-        was.push([mesh, mesh.material]);
-        mesh.material = mesh.geometry?.getAttribute(INSTANCES_ROW) ? flaggedMany : flagged;
-      });
-      return () => {
-        for (const [mesh, material] of was) mesh.material = material;
-      };
+      return paintStandIns(scene, root, standInPaints);
     },
     draws(renderer) {
       // Every shape the renderer could draw, with the part it belongs to. A shape is left out of a drawing

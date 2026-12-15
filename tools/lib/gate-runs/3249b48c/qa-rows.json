@@ -1,0 +1,720 @@
+{
+  "made": "Dec 15, 2026, 1:45 AM MT",
+  "commit": "5d18afe3+changes",
+  "gate": "tools/lib/gate-runs/3249b48c/phase8.txt",
+  "seconds": 944,
+  "pass": 1,
+  "fail": 0,
+  "notMeasured": 21,
+  "rows": [
+    {
+      "n": 1,
+      "path": "Open the live address signed out, in a fresh browser",
+      "verdict": "NOT MEASURED",
+      "gate": [
+        {
+          "status": "NOT MEASURED",
+          "line": "the game opens from the deployed address signed out: `node tools/signedout.mjs` exit 2: the host's bot check stopped this machine's headless browser (HTTP 403, page title \"Just a moment...\"). What a visitor is served is not measured from this machine"
+        },
+        {
+          "status": "PASS",
+          "line": "`hostcheck --strict`: the shipped site fits `budgets.site`, the headset permission, the sound that ships: run with --strict (public/audio/manifest.json is in the tree); pass, a clean build, commit c0d9bd55+changes; 14 lines."
+        }
+      ],
+      "tests": [
+        {
+          "file": "tests/page.test.ts",
+          "ran": true,
+          "passed": 16,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/copy.credits.test.ts",
+          "ran": true,
+          "passed": 3,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/copy.note.test.ts",
+          "ran": true,
+          "passed": 3,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a still of the first view at the live address",
+        "the first load's bytes at the live address (the hostcheck figure is of a build served from this machine)"
+      ]
+    },
+    {
+      "n": 2,
+      "path": "\"Sit down\" at a desktop, first night ever",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/talk-moments.test.ts",
+          "ran": true,
+          "passed": 21,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/talk-system.test.ts",
+          "ran": true,
+          "passed": 26,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/engine.captions.test.ts",
+          "ran": true,
+          "passed": 1,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/page.seatpress.test.ts",
+          "ran": true,
+          "passed": 2,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a clip of the first night from \"Sit down\"",
+        "the line ids played, read from a first night at the live address"
+      ]
+    },
+    {
+      "n": 3,
+      "path": "One whole hand by mouse hands",
+      "verdict": "NOT MEASURED",
+      "gate": [
+        {
+          "status": "NOT MEASURED",
+          "line": "one visitor pass in a desktop browser with mouse hands: this gate knows no tool of the repo that plays a whole visitor pass with mouse hands at the live address and records it"
+        },
+        {
+          "status": "NOT MEASURED",
+          "line": "a hand played at the live address, signed out: the signed-out check above opens the address and waits for the game to say it is ready; nobody played a hand there in this run"
+        }
+      ],
+      "tests": [
+        {
+          "file": "tests/hands.mouse.test.ts",
+          "ran": true,
+          "passed": 18,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/hands.moves.test.ts",
+          "ran": true,
+          "passed": 36,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/engine.mousecards.test.ts",
+          "ran": true,
+          "passed": 8,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/game.rules.test.ts",
+          "ran": true,
+          "passed": 75,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a clip of one whole hand by mouse hands",
+        "`state()` before and after, from the page"
+      ]
+    },
+    {
+      "n": 4,
+      "path": "Out of turn, too many stacks, too few, taking too long",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/game.rules.test.ts",
+          "ran": true,
+          "passed": 75,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/game.sim.test.ts",
+          "ran": true,
+          "passed": 5,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/hands.player.test.ts",
+          "ran": true,
+          "passed": 8,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a test report with the line ids of the answers, from the page"
+      ]
+    },
+    {
+      "n": 5,
+      "path": "Every row of \"What the player can do, and what they notice\"",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/hands.moves.test.ts",
+          "ran": true,
+          "passed": 36,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/hands.mouse.test.ts",
+          "ran": true,
+          "passed": 18,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/talk-moments.test.ts",
+          "ran": true,
+          "passed": 21,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a report of every row done once by scripted hands and once by mouse hands with the line id that answered"
+      ]
+    },
+    {
+      "n": 6,
+      "path": "The help",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/ui.help-card.test.ts",
+          "ran": true,
+          "passed": 3,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/ui.watch-seat.test.ts",
+          "ran": true,
+          "passed": 3,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/ui.watch-time.test.ts",
+          "ran": true,
+          "passed": 3,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/ui.ranking-card.test.ts",
+          "ran": true,
+          "passed": 2,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/ui.ranking.held.test.ts",
+          "ran": true,
+          "passed": 5,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "stills of the card open, the name of the hand under the fan, the two held presses, the ranking card held"
+      ]
+    },
+    {
+      "n": 7,
+      "path": "Running out",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/engine.keysnight.test.ts",
+          "ran": true,
+          "passed": 3,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/engine.keysread.test.ts",
+          "ran": true,
+          "passed": 4,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/game.night.test.ts",
+          "ran": true,
+          "passed": 23,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "three kept takes (keys won, keys lost, keys kept) with `state()`"
+      ]
+    },
+    {
+      "n": 8,
+      "path": "The end of a night, and sitting down again",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/table.twonights.test.ts",
+          "ran": true,
+          "passed": 2,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/game.night.test.ts",
+          "ran": true,
+          "passed": 23,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/talk-system.test.ts",
+          "ran": true,
+          "passed": 26,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a clip of the lamp going down, the page's one offer and the next night's welcome back"
+      ]
+    },
+    {
+      "n": 9,
+      "path": "Coming back after closing the browser",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/engine.test.ts",
+          "ran": true,
+          "passed": 23,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a report of a real browser closed and opened again; of storage removed and of storage broken"
+      ]
+    },
+    {
+      "n": 10,
+      "path": "A whole night by the scripted player, three seeds, in `capture` and in `autopilot`",
+      "verdict": "PASS",
+      "gate": [
+        {
+          "status": "PASS",
+          "line": "the scripted whole night plays to its end in `capture`, 3 seeds: no stuck turn, no line twice against the rules of the script, exactly 52 cards throughout: seed 1987: ended (left) after 23 hands, 113921 ticks, 52 cards on 113921 ticks, 653 lines and none twice; seed 1988: ended (left) after 16 hands, 87740 ticks, 52 cards on 87740 ticks, 501 lines and none twice; seed 1989: ended (left) after 17 hands, 96944 ticks, 52 cards on 96944 ticks, 547 lines and none twice"
+        },
+        {
+          "status": "PASS",
+          "line": "the scripted whole night plays to its end in `autopilot`, 3 seeds: no stuck turn, no line twice against the rules of the script, exactly 52 cards throughout: seed 1987: ended (left) after 23 hands, 113921 ticks, 52 cards on 113921 ticks, 653 lines and none twice; seed 1988: ended (left) after 16 hands, 87740 ticks, 52 cards on 87740 ticks, 501 lines and none twice; seed 1989: ended (left) after 17 hands, 96944 ticks, 52 cards on 96944 ticks, 547 lines and none twice"
+        }
+      ],
+      "tests": [],
+      "lacks": []
+    },
+    {
+      "n": 11,
+      "path": "The buy menu",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/shop.wiring.test.ts",
+          "ran": true,
+          "passed": 5,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/shop.comeback.test.ts",
+          "ran": true,
+          "passed": 4,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/shop.economy-stress.test.ts",
+          "ran": true,
+          "passed": 12,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/shop.onestill.test.ts",
+          "ran": true,
+          "passed": 21,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "one still for each of the eighteen things, bought, slid over and used"
+      ]
+    },
+    {
+      "n": 12,
+      "path": "Hands on the men",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/hands.mans-thing.test.ts",
+          "ran": true,
+          "passed": 2,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/shop.wiring.test.ts",
+          "ran": true,
+          "passed": 5,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a report of every row of kit/13-SHOP.md, section 6, for each man",
+        "three clips"
+      ]
+    },
+    {
+      "n": 13,
+      "path": "Captions",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/ui.captions.clear.test.ts",
+          "ran": true,
+          "passed": 1,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/engine.captions.test.ts",
+          "ran": true,
+          "passed": 1,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/ui.lettering.test.ts",
+          "ran": true,
+          "passed": 20,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/ui.caption-first-place.test.ts",
+          "ran": true,
+          "passed": 2,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "the caption measure over a whole scripted night",
+        "the reading test's answers (kit/07, R8)"
+      ]
+    },
+    {
+      "n": 14,
+      "path": "The headset emulator",
+      "verdict": "NOT MEASURED",
+      "gate": [
+        {
+          "status": "PASS",
+          "line": "one visitor pass in the headset emulator: a hand played to its end (an emulator, not a headset): emulator, not a headset (Meta Quest 3). node tools/emulator/hands-play.mjs exit 0; 6 of 6 hands reached their end by emulated tracked hands (seed 2 at tick 5058, seed 4 at tick 4763, seed 5 at tick 6220, seed 7 at tick 7681, seed 3 at tick 8147, seed 8 at tick 4409); commit c0d9bd55+changes."
+        }
+      ],
+      "tests": [
+        {
+          "file": "tests/emulator.hands.test.ts",
+          "ran": true,
+          "passed": 6,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/engine.headset.test.ts",
+          "ran": true,
+          "passed": 8,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/hands.xr-switch.test.ts",
+          "ran": true,
+          "passed": 5,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a whole hand played with controllers in the emulator",
+        "stills of the session and the seat's height read against `seat.eyeAboveTableM`"
+      ]
+    },
+    {
+      "n": 15,
+      "path": "The page permission for a headset",
+      "verdict": "NOT MEASURED",
+      "gate": [
+        {
+          "status": "PASS",
+          "line": "`hostcheck --strict`: the shipped site fits `budgets.site`, the headset permission, the sound that ships: run with --strict (public/audio/manifest.json is in the tree); pass, a clean build, commit c0d9bd55+changes; 14 lines."
+        }
+      ],
+      "tests": [],
+      "lacks": [
+        "not measured at the live address",
+        "`host.xrCheck` read at the address given for headsets (the hostcheck record is of the build served as its own page from this machine)"
+      ]
+    },
+    {
+      "n": 16,
+      "path": "A phone-width window; a browser without WebGL",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/page.test.ts",
+          "ran": true,
+          "passed": 16,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/page.contextlost.test.ts",
+          "ran": true,
+          "passed": 3,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "two stills: a phone-width window, a browser without WebGL"
+      ]
+    },
+    {
+      "n": 17,
+      "path": "The page by keyboard only",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/page.test.ts",
+          "ran": true,
+          "passed": 16,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/ui.lettering.test.ts",
+          "ran": true,
+          "passed": 20,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/copy.credits.test.ts",
+          "ran": true,
+          "passed": 3,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/copy.seated.test.ts",
+          "ran": true,
+          "passed": 3,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/copy.note.test.ts",
+          "ran": true,
+          "passed": 3,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a report of every control reached and worked by keyboard only in a real browser"
+      ]
+    },
+    {
+      "n": 18,
+      "path": "The review menu",
+      "verdict": "NOT MEASURED",
+      "gate": [
+        {
+          "status": "PASS",
+          "line": "`README.md` lists every review parameter with one example: all 9 review parameters have an example: tier, seed, preset, cards, line, gag, captions, stats, view"
+        },
+        {
+          "status": "PASS",
+          "line": "`FILMING.md` exists and every event it names plays from an address: 35 of 35 addresses of FILMING.md play: each read by the page's own reader and started by the game's own start, stepped by ticks with no browser (tools/lib/gate-plays.ts); among them a line, a gag, a hand of chosen cards, a thing bought and a thing used"
+        }
+      ],
+      "tests": [
+        {
+          "file": "tests/engine.test.ts",
+          "ran": true,
+          "passed": 23,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "each README example opened in a browser, and a bad value's console note read there"
+      ]
+    },
+    {
+      "n": 19,
+      "path": "`?mode=probe` and `?mode=face`",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/ui.faceview.test.ts",
+          "ran": true,
+          "passed": 5,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "stills of `probe` ending in text that can be copied and of the face viewer, stepped and smooth"
+      ]
+    },
+    {
+      "n": 20,
+      "path": "Loading",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/page.defer-load.test.ts",
+          "ran": true,
+          "passed": 10,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/livesound.loader.test.ts",
+          "ran": true,
+          "passed": 23,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/talk.startreading.test.ts",
+          "ran": true,
+          "passed": 11,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a test with the network slowed, in a real browser"
+      ]
+    },
+    {
+      "n": 21,
+      "path": "Comfort",
+      "verdict": "NOT MEASURED",
+      "gate": [
+        {
+          "status": "NOT MEASURED",
+          "line": "the game in a real headset: nobody in the build has a headset; an emulator is not a headset (UNKNOWN)"
+        }
+      ],
+      "tests": [],
+      "lacks": [
+        "not measured at the live address",
+        "frame runs of the fireball, the flare and the lamp",
+        "a check that nothing moves the player or the horizon"
+      ]
+    },
+    {
+      "n": 22,
+      "path": "Words",
+      "verdict": "NOT MEASURED",
+      "gate": [],
+      "tests": [
+        {
+          "file": "tests/ui.words3d.test.ts",
+          "ran": true,
+          "passed": 8,
+          "failed": 0,
+          "failedNames": []
+        },
+        {
+          "file": "tests/ui.lettering.test.ts",
+          "ran": true,
+          "passed": 20,
+          "failed": 0,
+          "failedNames": []
+        }
+      ],
+      "lacks": [
+        "not measured at the live address",
+        "a sheet of frames from a whole night",
+        "the reading test of row 13"
+      ]
+    }
+  ]
+}
