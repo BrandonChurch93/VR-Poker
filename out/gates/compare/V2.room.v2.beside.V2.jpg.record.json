@@ -1,7 +1,7 @@
 {
-  "made": "Dec 15, 2026, 11:31 AM MT",
+  "made": "Dec 15, 2026, 1:56 PM MT",
   "agent": "lead",
-  "commit": "dc6f95538",
+  "commit": "b7cf893f9",
   "code": {
     "tools/compare.mjs": "d93ee0963114b1b65e48a391dcbdac7e7df2157193d21950aa8c917eb7c0f5f8",
     "tools/lib/cli.mjs": "fd52153d0efd129196abd277b293598e9bded420839e83f0b5f01298b6156241"
@@ -21,8 +21,8 @@
   "view": "room.v2",
   "key": "V2",
   "frame": {
-    "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V2.room.v2.s1987.f0.png",
-    "sha256": "e7c4e4e370b89caabf401354f5fb6bea989a008cc2b3548ec65ec1c79326f67d",
+    "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V2.room.v2.s1987.f0.png",
+    "sha256": "09852d3be064a809143bffcd9ddd4f0bd048ccff4bfcb9e5e5d9e3dc360890b3",
     "codec": "png",
     "width": 2720,
     "height": 1530,
@@ -41,20 +41,20 @@
   "sameSizeOnTheSheet": true,
   "title": "room.v2 beside approved picture V2",
   "labels": [
-    "the build, room.v2, 2720x1530, commit dc6f95538",
+    "the build, room.v2, 2720x1530, commit b7cf893f9",
     "approved V2: the room from the seat, right, to Donnie and the side table, 2720x1530"
   ],
   "output": {
-    "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V2.room.v2.beside.V2.png",
+    "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V2.room.v2.beside.V2.png",
     "width": 2400,
     "height": 816,
-    "bytes": 3041071,
-    "sha256": "d006658c09e413b77bf74d9428bd41166980517b5de553f0cbb970200ae74655"
+    "bytes": 3042266,
+    "sha256": "b96761c4dc0ea40861ab4dfb74d0882bb4af1f18cdecac84c8e0b27ee426c784"
   },
   "sheet": {
     "tool": "sheet",
-    "time": "Dec 15, 2026, 11:31 AM MT",
-    "commit": "dc6f95538",
+    "time": "Dec 15, 2026, 1:56 PM MT",
+    "commit": "b7cf893f9",
     "machine": {
       "host": "space-sandbox",
       "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
@@ -75,7 +75,7 @@
         "height": 1792
       },
       "labels": [
-        "the build, room.v2, 2720x1530, commit dc6f95538",
+        "the build, room.v2, 2720x1530, commit b7cf893f9",
         "approved V2: the room from the seat, right, to Donnie and the side table, 2720x1530"
       ],
       "bg": "141110",
@@ -86,13 +86,13 @@
     },
     "inputs": [
       {
-        "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V2.room.v2.s1987.f0.png",
-        "bytes": 5922985,
-        "sha256": "e7c4e4e370b89caabf401354f5fb6bea989a008cc2b3548ec65ec1c79326f67d",
+        "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V2.room.v2.s1987.f0.png",
+        "bytes": 5924118,
+        "sha256": "09852d3be064a809143bffcd9ddd4f0bd048ccff4bfcb9e5e5d9e3dc360890b3",
         "width": 2720,
         "height": 1530,
-        "label": "the build, room.v2, 2720x1530, commit dc6f95538",
-        "labelDrawn": "the build, room.v2, 2720x1530, commit dc6f95538",
+        "label": "the build, room.v2, 2720x1530, commit b7cf893f9",
+        "labelDrawn": "the build, room.v2, 2720x1530, commit b7cf893f9",
         "drawn": {
           "x": 24,
           "y": 96,
@@ -149,19 +149,19 @@
       }
     },
     "output": {
-      "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V2.room.v2.beside.V2.png",
+      "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V2.room.v2.beside.V2.png",
       "width": 2400,
       "height": 816,
-      "bytes": 3041071,
-      "sha256": "d006658c09e413b77bf74d9428bd41166980517b5de553f0cbb970200ae74655"
+      "bytes": 3042266,
+      "sha256": "b96761c4dc0ea40861ab4dfb74d0882bb4af1f18cdecac84c8e0b27ee426c784"
     }
   },
   "kept": {
     "path": "out/gates/compare/V2.room.v2.beside.V2.jpg",
-    "bytes": 333801,
-    "sha256": "5b2a4d84f9dc535adc5182a8fcba55b25c0bd5d5d7ef98379316d8f8c7fbdce8",
-    "from": "out/work/keyimages/V2.room.v2.beside.V2.png",
-    "fromSha256": "d006658c09e413b77bf74d9428bd41166980517b5de553f0cbb970200ae74655",
+    "bytes": 333430,
+    "sha256": "2fe058a1f6d5ddd5ec993af395e10fbbf891dad4796f037e12b03550b64030b6",
+    "from": "out/work/qa68f/keyimages/V2.room.v2.beside.V2.png",
+    "fromSha256": "b96761c4dc0ea40861ab4dfb74d0882bb4af1f18cdecac84c8e0b27ee426c784",
     "how": "the sheet as a JPEG (ffmpeg -q:v 3), nothing else changed"
   },
   "still": {

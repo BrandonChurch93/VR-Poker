@@ -1,0 +1,29 @@
+P1, sal.sheet: not drawn (12.2 s)
+P2, vince.sheet: not drawn (13.5 s)
+P3, donnie.sheet: not drawn (16.0 s)
+F1, sal.faces: not drawn (15.4 s)
+F2, vince.faces: not drawn (15.9 s)
+F3, donnie.faces: not drawn (15.8 s)
+L, men.lineup: not drawn (14.9 s)
+V1, room.v1: drawn and set beside its picture (402.7 s)
+V2, room.v2: drawn and set beside its picture (317.1 s)
+V3, room.v3: drawn and set beside its picture (302.1 s)
+T, table.top: drawn and set beside its picture (249.6 s)
+H3, hands.h3: not drawn (15.8 s)
+H4, hands.h4: not drawn (15.4 s)
+H5, hands.seat: not drawn (14.8 s)
+NOT MADE  key P1, sal.sheet beside P1 (Sal, front, side and back): Still failed: the page has no view named sal.sheet for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes
+NOT MADE  key P2, vince.sheet beside P2 (Vince, front, side and back): Still failed: the page has no view named vince.sheet for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes
+NOT MADE  key P3, donnie.sheet beside P3 (Donnie, front, side and back): Still failed: the page has no view named donnie.sheet for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes
+NOT MADE  key F1, sal.faces beside F1 (Sal's face, four expressions): Still failed: the page has no view named sal.faces for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes
+NOT MADE  key F2, vince.faces beside F2 (Vince's face, four expressions): Still failed: the page has no view named vince.faces for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes
+NOT MADE  key F3, donnie.faces beside F3 (Donnie's face, four expressions): Still failed: the page has no view named donnie.faces for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes
+NOT MADE  key L, men.lineup beside L (the three men side by side, for their heights): Still failed: the page has no view named men.lineup for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes
+MADE  key V1, room.v1 beside V1 (the room from the seat, straight ahead to Sal): out/gates/compare/V1.room.v1.beside.V1.jpg; 402.7 s. How near it is to the picture is judged by eye, not by this tool.
+MADE  key V2, room.v2 beside V2 (the room from the seat, right, to Donnie and the side table): out/gates/compare/V2.room.v2.beside.V2.jpg; 317.1 s. How near it is to the picture is judged by eye, not by this tool.
+MADE  key V3, room.v3 beside V3 (the room from the seat, left, to Vince, the crate and the shelf): out/gates/compare/V3.room.v3.beside.V3.jpg; 302.1 s. How near it is to the picture is judged by eye, not by this tool.
+MADE  key T, table.top beside T (the table and both side spots from above, drawn in code, with a numbered key): out/gates/compare/T.table.top.beside.T.jpg; 249.6 s. How near it is to the picture is judged by eye, not by this tool.
+NOT MADE  key H3, hands.h3 beside H3 (the player's hand: open, pinch, card fan, glass, cigar): Still failed: the page has no view named hands.h3 for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes
+NOT MADE  key H4, hands.h4 beside H4 (the player's hand: pushing a stack, roll, lighter, peanut, beer bottle): Still failed: the page has no view named hands.h4 for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes
+NOT MADE  key H5, hands.seat beside H5 (both hands at the table from the seat): Still failed: the page has no view named hands.seat for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes
+Key images: 4 of 14 made; not made: P1, P2, P3, F1, F2, F3, L, H3, H4, H5. Record: out/work/qa68f/keyimages/keyimages.json.

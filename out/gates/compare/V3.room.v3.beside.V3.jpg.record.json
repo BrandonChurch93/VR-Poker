@@ -1,7 +1,7 @@
 {
-  "made": "Dec 15, 2026, 11:34 AM MT",
+  "made": "Dec 15, 2026, 2:01 PM MT",
   "agent": "lead",
-  "commit": "dc6f95538",
+  "commit": "b7cf893f9",
   "code": {
     "tools/compare.mjs": "d93ee0963114b1b65e48a391dcbdac7e7df2157193d21950aa8c917eb7c0f5f8",
     "tools/lib/cli.mjs": "fd52153d0efd129196abd277b293598e9bded420839e83f0b5f01298b6156241"
@@ -21,7 +21,7 @@
   "view": "room.v3",
   "key": "V3",
   "frame": {
-    "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V3.room.v3.s1987.f0.png",
+    "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V3.room.v3.s1987.f0.png",
     "sha256": "95f171f02df254ebd1a77f88b3f41c8cf7bbdd4213a0d4e94c734347755542e3",
     "codec": "png",
     "width": 2720,
@@ -41,20 +41,20 @@
   "sameSizeOnTheSheet": true,
   "title": "room.v3 beside approved picture V3",
   "labels": [
-    "the build, room.v3, 2720x1530, commit dc6f95538",
+    "the build, room.v3, 2720x1530, commit b7cf893f9",
     "approved V3: the room from the seat, left, to Vince, the crate and the shelf, 2720x1530"
   ],
   "output": {
-    "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V3.room.v3.beside.V3.png",
+    "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V3.room.v3.beside.V3.png",
     "width": 2400,
     "height": 816,
-    "bytes": 2936218,
-    "sha256": "9d25c0711c0a58e4c720b3201344aa71a8da05316065287813b4ec833b5bc085"
+    "bytes": 2939087,
+    "sha256": "d4da484cf0c4028d859df4a74704c497d0f87eefa98c58f520887a23774d4534"
   },
   "sheet": {
     "tool": "sheet",
-    "time": "Dec 15, 2026, 11:34 AM MT",
-    "commit": "dc6f95538",
+    "time": "Dec 15, 2026, 2:01 PM MT",
+    "commit": "b7cf893f9",
     "machine": {
       "host": "space-sandbox",
       "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
@@ -75,7 +75,7 @@
         "height": 1792
       },
       "labels": [
-        "the build, room.v3, 2720x1530, commit dc6f95538",
+        "the build, room.v3, 2720x1530, commit b7cf893f9",
         "approved V3: the room from the seat, left, to Vince, the crate and the shelf, 2720x1530"
       ],
       "bg": "141110",
@@ -86,13 +86,13 @@
     },
     "inputs": [
       {
-        "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V3.room.v3.s1987.f0.png",
+        "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V3.room.v3.s1987.f0.png",
         "bytes": 5385888,
         "sha256": "95f171f02df254ebd1a77f88b3f41c8cf7bbdd4213a0d4e94c734347755542e3",
         "width": 2720,
         "height": 1530,
-        "label": "the build, room.v3, 2720x1530, commit dc6f95538",
-        "labelDrawn": "the build, room.v3, 2720x1530, commit dc6f95538",
+        "label": "the build, room.v3, 2720x1530, commit b7cf893f9",
+        "labelDrawn": "the build, room.v3, 2720x1530, commit b7cf893f9",
         "drawn": {
           "x": 24,
           "y": 96,
@@ -149,19 +149,19 @@
       }
     },
     "output": {
-      "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V3.room.v3.beside.V3.png",
+      "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V3.room.v3.beside.V3.png",
       "width": 2400,
       "height": 816,
-      "bytes": 2936218,
-      "sha256": "9d25c0711c0a58e4c720b3201344aa71a8da05316065287813b4ec833b5bc085"
+      "bytes": 2939087,
+      "sha256": "d4da484cf0c4028d859df4a74704c497d0f87eefa98c58f520887a23774d4534"
     }
   },
   "kept": {
     "path": "out/gates/compare/V3.room.v3.beside.V3.jpg",
-    "bytes": 308668,
-    "sha256": "ed820b3ea64975a489818779cdae7ff46e8b1b17c062edb4d9b535c00e50e9e4",
-    "from": "out/work/keyimages/V3.room.v3.beside.V3.png",
-    "fromSha256": "9d25c0711c0a58e4c720b3201344aa71a8da05316065287813b4ec833b5bc085",
+    "bytes": 308509,
+    "sha256": "7fc74f945fefa3ab165440aae81bfd3ef1ca7c62f60b4c5300bcab226037448b",
+    "from": "out/work/qa68f/keyimages/V3.room.v3.beside.V3.png",
+    "fromSha256": "d4da484cf0c4028d859df4a74704c497d0f87eefa98c58f520887a23774d4534",
     "how": "the sheet as a JPEG (ffmpeg -q:v 3), nothing else changed"
   },
   "still": {
