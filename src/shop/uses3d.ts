@@ -60,7 +60,7 @@ export const buildUsesFx = (parent: THREE.Object3D, pictures: { readonly soft: T
     }
   };
   const from: [number, number, number] = [at[0], at[1], at[2]];
-  let shown: Readonly<UsesShown> = { flame: false, spray: false, fire: 0, flash: 0, pops: 0, blast: false, cloud: 0 };
+  let shown: Readonly<UsesShown> = { flame: false, spray: false, fire: 0, flash: 0, pops: 0, blast: false, cloud: 0, rocket: 0 };
   return {
     group,
     draw(world, frame): void {

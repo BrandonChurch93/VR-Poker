@@ -185,6 +185,9 @@ export const WORKING_END: Readonly<Record<string, { at: Vec3; toward: Vec3 }>> =
   extinguisher: { at: [-0.641, -0.155, 0.373], toward: [0, 0, 1] },
   // the string of firecrackers lies along its own z.
   firecrackers: { at: [0, 0, 0], toward: [0, 0, 1] },
+  // the bottle rocket's motor burns at the back of its red tube, where the stick begins, and sends its fire back
+  // along the stick (the head is toward +x).
+  bottle_rocket: { at: [0.036, 0, 0], toward: [-1, 0, 0] },
 };
 
 /** The working end of a thing in the room and which way it points, or null for a kind that has none. */

@@ -74,7 +74,8 @@ export type ItemUseAction =
   | { readonly item: "hairspray"; readonly kind: "spray_through_flame"; readonly men: readonly ManName[] }
   | { readonly item: "flare"; readonly kind: "strike" }
   | { readonly item: "firecrackers"; readonly kind: "light_string"; readonly nearbyProtectedIds?: readonly { id: string; kind: string }[] }
-  | { readonly item: "firecrackers"; readonly kind: "throw_single"; readonly man: ManName }
+  | { readonly item: "firecrackers"; readonly kind: "pull_single" }
+  | { readonly item: "firecrackers"; readonly kind: "throw_single"; readonly man: ManName; readonly cracker?: string }
   | { readonly item: "bottle_rocket"; readonly kind: "launch" }
   | { readonly item: "bottle_rocket"; readonly kind: "spent" }
   | { readonly item: "extinguisher"; readonly kind: "pull_pin" }
@@ -533,6 +534,10 @@ export const applyItemUseAction = (
         }
         return { events: [{ event: "use.firecrackers.string" }], sounds, notes };
       }
+      if (action.kind === "pull_single") {
+        // One cracker off the string: nothing is heard and nothing is raised until it is thrown.
+        return { events: [], sounds, notes: ["cracker_pulled_off"] };
+      }
       sounds.push({ id: "crackers.single", tick, source: action.man });
       recovery.room.startledAtTick = tick;
       return { events: [{ event: `use.firecrackers.single.${manKey(action.man)}` }], sounds, notes };
@@ -542,6 +547,7 @@ export const applyItemUseAction = (
         sounds.push({ id: "rocket.launch", tick, source: "bottle_rocket" });
         sounds.push({ id: "rocket.skitter", tick, source: "bottle_rocket" });
         recovery.room.startledAtTick = tick;
+        recovery.room.rocketLaunchedAtTick = tick;
         recovery.room.betweenHandsMess.knockedOver = true;
         return { events: [{ event: "use.bottle_rocket.launch" }], sounds, notes };
       }
