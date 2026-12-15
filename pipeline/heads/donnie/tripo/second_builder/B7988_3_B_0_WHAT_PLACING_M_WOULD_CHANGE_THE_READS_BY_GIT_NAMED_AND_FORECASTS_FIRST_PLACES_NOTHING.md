@@ -251,4 +251,61 @@ for lips.measured, measureLips, holds.measured, measureMan,
 headTableText, headtable.tool, holds.tool, with the hit lines
 of the 53 printed.
 
+## [5:24 PM MT: P1, P2, P4 home; a miss in a line; next reads named; F428]
+
+P1 (a kept record read, by a line with ".json"): of the 53, 13
+files hit; none names holds.measured, lips.measured, head.json,
+portraits.json, bytes.json or line_above. What they read:
+public/faces/*.json (5 files), Vince's presets and shape_pins
+(faces.head.vince), Sal's sheets and records (look.lip, look.
+clay, head.sal-b2936, head.sal-b4038, table.levelwhiskey l.85),
+public/audio/manifest.json (talk.mouth-drawn), and two records
+of the men's sips: src/scenes/men/sipcuts.rows.json (men.
+sipcuts l.45: sums of BODIES, read above) and src/scenes/men/
+sipyaw.rows.json (men.sipcuthome l.162: what it holds NOT READ).
+P2 (a byte count or kept picture): no statSync size, no
+toMatchSnapshot, no kept picture read in the 53; byteLength
+only inside readers of a glb's own parts; ".png" once, in a
+comment (faces.laugh-squeeze l.86).
+P4: of the 53, holds.tool is imported by men.lipsplace l.15,
+table.carryfan l.20, table.carryglass l.16, table.heldcards
+l.26, table.levelwhiskey l.22 (joinHeld, mouthOf, glassFileOf:
+no measureMan, no measureLips, no record set beside them by
+the grep); faces.eye-disc-drawn's measureMan (l.115) is its
+own function of that name.
+MISS IN A LINE, mine, in the bracket of 5:13 PM above and in my
+12 lines (d7ac33bd2): tests/men.headdrawn.test.ts's expect is
+l.449 and the test begins l.445 (git show, l.441 to 450, read
+now). B7792_1's l.449 was RIGHT; my "l.445" was the test's
+first line. The count is untouched.
+FOUND OUTSIDE BOTH MY LISTS by P4: tests/men.sipaim.test.ts
+(l.71 reads src/scenes/men/lips.measured.json; l.73 a type
+with lipsFile.sha256 and headOfTheLipsFile; l.75 pipeline/
+blender/<man>/sip_aim.record.json). It holds no "donnie-head"
+and no built name of my grep: so "25 and 57" did not hold
+every test that reads a record built from his head.
+
+NEXT, named before they are opened, by git alone:
+ R1 tests/men.sipaim.test.ts l.76 to l.165;
+ R2 git ls-tree and git grep -n of sha256, Sha256, headOf in
+    pipeline/blender/donnie/sip_aim.record.json;
+ R3 the P3 lines of the six files of the 53 that hold no
+    "donnie" (faces.head.vince, faces.sal-whole-blink, head.
+    sal-b2960c, -b3303, -b4149, -b4038);
+ R4 P5: git grep -l in tests for the records' names (holds
+    .measured, lips.measured, built/head.json, portraits.json,
+    mouth/built/bytes.json, line_above, sip_aim.record,
+    sipcuts.rows, sipyaw.rows) and for headSha, headOf,
+    lipsFile: each file found, and whether it is in the 25,
+    the 4, the 53 or NONE;
+ R5 git grep -n of sha256, bodies, head in src/scenes/men/
+    sipyaw.rows.json (first 12 hits).
+
+F428. men.sipaim sets sip_aim.record.json's lipsFile.sha256
+      or its headOfTheLipsFile beside the tree's lips.measured
+      .json: so a SIXTH test turns once that file is built
+      again for M (2 in 3). P5 finds at most 3 test files
+      outside the 25, the 4 and the 53. sipyaw.rows.json
+      holds no sum of a head.
+
 No bar MET. Nothing named, offered or laid.
