@@ -125,4 +125,37 @@ knee's read and sum are NOT RUN and stand behind it; F418
 stands as written, unread. My own B7820_6_1 and B7827_1_0 are
 on that knee already: to be read before the knee is summed.]
 
+## [5:15 PM MT: B7988 3 (b) is pushed (d7ac33bd2). The knee, before its run]
+
+Read first, my own B7820_6_1 (noon) and lights.ts 1422 to 1424
+by git: the knee takes tot = direct diffuse + indirect diffuse
++ direct specular; where its peak channel is over 0.550, new =
+0.550 + over / (1 + 2.2 over) and all three channels are scaled
+by new / peak, by a mask of place (x 1 to 0.048, 0 from 0.064;
+y 0 at -0.155, 1 from -0.136 to -0.074, 0 from -0.064; z). So
+F418's first sentence is my own paper's, not a forecast.
+MISS in F418: "N5's thirds" are thirds of the twin's own LEVEL
+(b7962.green.py), not of place: its last sentence cannot be
+told from that json, and falls as written. What the thirds do
+say: the under's red ratio rises with the twin's level (0.467,
+0.518, 0.535 at rest), as a knee on the twin's peak would do.
+CHANGED WAY, said before the run: not a forward sum on texels
+(it needs the light on them: a fitted number) but the knee
+UNDONE on the kept stills, px by px, in Z's own boxes, at a
+mask of 0, 0.5, 0.76 and 1, scale one: b7984.knee.py (pushed
+with this, parsed; b7962.green.py's lines kept to its pick).
+Run by /dev/shm/s1/b7984_knee_rest.sh and _laugh.sh (b7962's
+own lines, the tool and the json's name alone changed).
+NOT BLIND: by hand, a light of 0.6 on the under's median texel
+gives a lift of 1.125 where the stills show 1.135.
+
+F423. Under, the knee undone at mask 1, rest and laugh: Z over
+      the twin, median, before tone: red 0.44 to 0.48, green
+      and blue 0.86 to 0.93 (the sum's 0.454, 0.889, 0.895
+      within 0.03). At mask 0: as N5 read. The twin's peak
+      there is red, over 0.550 on over 90 in 100 px; Z's peak
+      is over 0.550 on under 30 in 100. Jaw: its three ratios
+      move under 0.01 from mask 0 to 1. Cheek (outside the
+      knee's place; undone only to show it): under 0.02.
+
 No bar MET. Nothing named, offered or laid.
