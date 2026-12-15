@@ -30,8 +30,8 @@ const topUnder = (x: number, z: number): number | null => {
   return r < TABLE.feltRadius ? TABLE.feltY : r < TABLE.radius ? TABLE.feltY + TABLE.railRise : null;
 };
 
-/** Every step of every clip of `m` whose name holds `part` (".top-up-his-money"), both hands, as drawn. */
-export const readClipSteps = (seated: SeatedMen, m: Man, part = ".top-up-his-money", seed = 2): TopUpStep[] => {
+/** Every step of every clip of `m` whose name holds `part` (".top-up-his-money"), both hands, as drawn; `how` "file": as the file alone holds it (`pose`). */
+export const readClipSteps = (seated: SeatedMen, m: Man, part = ".top-up-his-money", seed = 2, how: "drawn" | "file" = "drawn", tick = 0): TopUpStep[] => {
   const man = seated.men[m];
   const world = freshWorld(seed);
   const list: { s: THREE.SkinnedMesh; i: number; side: "L" | "R" }[] = [];
@@ -51,7 +51,8 @@ export const readClipSteps = (seated: SeatedMen, m: Man, part = ".top-up-his-mon
   const prefix = `${m.toLowerCase()}.`;
   for (const clip of Object.keys(seated.steps).filter((n) => n.startsWith(prefix) && n.includes(part)).sort()) {
     for (let step = 0; step < seated.steps[clip]!; step++) {
-      man.drawAt(world, 0, { play: { name: clip, step } });
+      if (how === "file") (man as unknown as { pose(name: string, step: number): void }).pose(clip, step);
+      else man.drawAt(world, tick, { play: { name: clip, step } });
       man.root.updateMatrixWorld(true);
       const seen = new Set<THREE.Skeleton>();
       for (const side of ["L", "R"] as const) {
