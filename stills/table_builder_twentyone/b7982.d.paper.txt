@@ -1,0 +1,50 @@
+MY DEFAULT AFTER THE LAST ITEM: WHICH FILES DIFFER
+BETWEEN OLD (cea4e0a2, my scratch tree) AND THE
+JOINED TOP (07307998). The table's second builder.
+Written 5:05:41 PM MT, Monday December 14. git diff
+alone, by names, counts and hunk heads; no file is
+opened for it; each look named in a pushed line
+first (b7982.d.reads.txt, 39 lines). No start, no
+checkout. Headset: UNKNOWN. OLD is scratch; nothing
+is offered.
+
+FOUND BY NAMES AND COUNTS
+ 1 The whole of the two trees differs in 3 files,
+   all under src/scenes/table (git diff --numstat
+   cea4e0a2 07307998, names counted by folder).
+ 2 From OLD to the top:
+    handsteps.ts  2 lines added, 14 taken out
+    money.ts      2 added, 2 taken out, in two
+                  hunks of one line, at 16 and 312
+    onmove.ts     2 added, 41 taken out
+ 3 With my reads of before (b7976.d and b7982.b):
+   handsteps.ts is hunk a and its const; money.ts
+   16 and 312 are the import of that const and its
+   use in place of the top's bare 3; onmove.ts is
+   hunk b and its import. So OLD is the top with
+   hunk a, hunk b and the const's name, and nothing
+   else, by file.
+ 4 So what my prints of the two trees hold apart
+   (b7976.e: Sal's 10 pots marked [alone] and
+   Donnie's and Vince's 12 marked [hand], every
+   piece drawn leaving on one tick on the top and
+   not on OLD) lies between those hunks, by file.
+   Hunk b speaks of a stack's landing place and
+   hunk a of the tick a piece goes from: that it is
+   hunk a alone is RECKONED from their words, not
+   run and not shown.
+
+WHAT THIS PAPER DOES NOT TELL
+ - My prints of the top and of OLD are by unlike
+   forms of my probe (my ninth and tenth against
+   earlier ones); what that alone would move in
+   the count of b7976.e is NOT READ.
+ - Whether either hunk passes the tests of record:
+   nothing is run. Hunk b says of itself "typed,
+   not run, not type-checked".
+ - What is seen from a seat.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
+
+FORECASTS
+ FELL: none. STOOD: q1, q2, q3, q4, q5.

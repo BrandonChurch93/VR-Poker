@@ -30,3 +30,10 @@ heads, names and counts alone; no file is opened)
     line each.
  q5 no file outside src/scenes/table differs
     between the two trees.
+
+p2 AND p3 MADE 5:05:13 PM MT; written 5:05:41 PM MT.
+ None fell. q4 STOOD (hunk heads "@@ -16 +16" and
+ "@@ -312 +312"). q5 STOOD (the whole diff of the
+ two trees names 3 files, all under
+ src/scenes/table).
+NO LOOK MORE IS NAMED. The paper follows.
