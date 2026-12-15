@@ -39,7 +39,8 @@ describe("the string in the hand (worksHeard)", () => {
     expect(tick(0)).toEqual(["firecrackers.light_string"]);
     expect(tick(1)).toEqual([]);
     world.hands.left.holds = null;
-    expect(tick(0)).toEqual([]);
+    // The lighter let go of with its flame up: its lid shuts (tests/shop.lightershut.test.ts). No cracker comes off the lit string.
+    expect(tick(0)).toEqual(["lighter.shut"]);
     expect(tick(1)).toEqual([]);
   });
 });

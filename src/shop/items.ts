@@ -29,7 +29,11 @@ export type HandOnManAction =
   | { readonly kind: "head_pat"; readonly man: "Sal" }
   | { readonly kind: "hair_ruffle"; readonly man: ManName }
   | { readonly kind: "drink_splash"; readonly man: ManName; readonly soundId?: string }
-  | { readonly kind: "throw_peanut"; readonly man: ManName }
+  // `atHit`: a peanut that flew and hit him (src/shop/hears.ts, the table's own hit row). The sound's system then
+  // sounds it at the place of the hit (src/sound/peanutman.ts, STATED by the sound builder, Dec 15, 2026, 9:44 AM MT:
+  // peanut.head, peanut.leather or peanut.land by where it lands), and the shop asks for no sound: both sounded twice.
+  // Left out (a gag's press, no peanut in the air and no hit row): the shop asks for peanut.land at the man, as before.
+  | { readonly kind: "throw_peanut"; readonly man: ManName; readonly atHit?: boolean }
   | { readonly kind: "throw_cards"; readonly man: ManName }
   | { readonly kind: "throw_cash"; readonly man: ManName; readonly stacks: number }
   | { readonly kind: "throw_other"; readonly man: ManName; readonly caught?: boolean }
@@ -41,6 +45,8 @@ export type ClippersZone = "mullet" | "mustache" | "hair" | "sides" | "bald" | "
 export type ItemUseAction =
   // Buy it again (6)
   | { readonly item: "lighter"; readonly kind: "flick" }
+  // The lid shut: the flame is out (the hand that held it lit lets go of it: src/shop/hears.ts).
+  | { readonly item: "lighter"; readonly kind: "shut" }
   | { readonly item: "lighter"; readonly kind: "flame_at_man"; readonly man: ManName }
   | { readonly item: "whiskey_bottle"; readonly kind: "pour_on_man"; readonly man: ManName }
   | { readonly item: "whiskey_bottle"; readonly kind: "break" }
@@ -167,7 +173,7 @@ export const applyHandOnManAction = (
       return { events: [{ event: `hands.drink.${manKey(action.man)}` }], sounds, notes };
 
     case "throw_peanut":
-      sounds.push({ id: "peanut.land", tick, source: action.man });
+      if (action.atHit !== true) sounds.push({ id: "peanut.land", tick, source: action.man });
       return { events: [{ event: `hands.peanut.${manKey(action.man)}` }], sounds, notes };
 
     case "throw_cards":
@@ -242,6 +248,12 @@ export const applyItemUseAction = (
       if (action.kind === "flick") {
         recovery.room.lighterLit = true;
         return { events: [], sounds, notes: ["lighter_lit"] };
+      }
+      if (action.kind === "shut") {
+        // No sound is asked here: the sound's own system strikes the lighter where world.shop.lighterLit turns true
+        // (src/sound, STATED by the sound builder), and the lid's sound is its to play the same way.
+        recovery.room.lighterLit = false;
+        return { events: [], sounds, notes: ["lighter_shut"] };
       }
       recovery.room.lighterLit = true;
       return {
