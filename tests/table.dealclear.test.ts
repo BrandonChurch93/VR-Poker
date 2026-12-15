@@ -18,6 +18,10 @@
 //   6. (the same) a dealt card is not lifted for a pile its reach does not come to: beside one that stands
 //      57 mm from its straight way (the card reaches 54.7 mm) it is on that way, or no higher than what the
 //      other things there clear (row 5's sum without the pile).
+//   8. (the same) nor for a pile its outline, turned as it is where it passes, comes no nearer than 2 mm: a
+//      dealt card makes a whole turn on its way, so it was asked by its reach all round. Beside a pile of 15
+//      set down so that the turned outline comes within 2.5 to 3 mm of the pile's and no nearer, it is on its
+//      straight way, or no higher than what the other things there clear.
 // Ticks are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers } from "../src/core/config";
@@ -27,7 +31,7 @@ import { startNight } from "../src/capture/worldtake";
 import { gamePresets } from "../src/capture/presets";
 import { STEPS, forgetNoSteps, registerHandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
 import { drawnOnMove } from "../src/scenes/table/onmove";
-import { kindOf, qTurn, qUnit } from "../src/scenes/table/kinds";
+import { kindOf, qLying, qTurn, qUnit } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
 
 const clock = clockNumbers();
@@ -423,6 +427,144 @@ describe("a dealt card is not lifted for a thing its reach does not come to (B80
       expect(seen.size, "cards dealt to the player's first place").toBeGreaterThan(0);
       expect(besideTicks, "card-ticks beside the pile").toBeGreaterThan(0);
       expect(nearest, "the card's reach does not come to the pile").toBeGreaterThan(CARD_REACH_M);
+      expect(lifted.slice(0, 8), "card-ticks lifted beside the pile").toEqual([]);
+      expect(inside.slice(0, 8), "card-ticks inside a thing").toEqual([]);
+      expect(over.slice(0, 8), "steps over 60 mm").toEqual([]);
+    });
+  }
+});
+
+describe("a dealt card is not lifted for a pile its turned outline passes beside (B8040, 2)", () => {
+  // MEASURED on a trial join of 79ef6b66 with the first table's 7df684ca (the player's two piles apart),
+  // night.first of seed 2 with the three men built, as drawn (a probe, not in the repo): card.17, dealt to the
+  // player's first place (-148, 418 mm), 116.5 mm off its straight way and 118.2 mm over the felt at tick
+  // 16841, 22 mm from that place, then down 118 mm in six ticks, beside his pile of 19 banded stacks.
+  // Made up here: Donnie's 15 banded stacks in one pile beside the last of the made-up dealer's way to that
+  // place, its long side along the way and its middle 30 mm beyond the way's end, as near the way as the
+  // card's outline, turned as the card is turned where it passes (a whole turn, even with the way gone), comes
+  // within `NEAR_M` of the pile's and no nearer.
+  const STACK = kindOf("stack");
+  const NEAR_M = 0.003;
+  /** The pile's middle is this far beyond the end of the way, along it. */
+  const ALONG_M = 0.03;
+  const PLACE: [number, number] = [-0.148, 0.418];
+  /** The card's outline at (x, z) turned by `yaw`, a point every 2 mm or less, as `qLying` turns it. */
+  const outlineOf = (x: number, z: number, yaw: number): [number, number][] => {
+    const q = qLying(yaw, false);
+    const out: [number, number][] = [];
+    const n = 48;
+    for (let i = 0; i <= n; i++) {
+      for (const [a, b] of [[i / n - 0.5, -0.5], [i / n - 0.5, 0.5], [-0.5, i / n - 0.5], [0.5, i / n - 0.5]] as const) {
+        const l = qTurn(q, [CARD.size[0] * a, 0, CARD.size[2] * b]);
+        out.push([x + l[0], z + l[2]]);
+      }
+    }
+    return out;
+  };
+  for (const seed of [2, 5, 9]) {
+    it(`8. hand.whole, seed ${seed}, the made-up dealer, a pile of banded stacks beside the last of the straight way to the player's first place, the card's turned outline within ${NEAR_M * 1000} mm of the pile's and no nearer: a card dealt there is not over 1 mm off that way beside the pile (nor over what the other things there clear), is in no thing, and none steps over 60 mm in a tick`, () => {
+      for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
+      const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
+      const world: World = night.engine.world;
+      night.engine.step(1);
+      const list = world.things.list as Thing[];
+      const pile = list.filter((t) => t.kind === "stack" && t.owner === "Donnie" && t.data.spot === "pile" && t.where === "table").sort((a, b) => a.p[1] - b.p[1] || (a.id < b.id ? -1 : 1));
+      expect(pile.length, "Donnie's banded stacks").toBeGreaterThanOrEqual(12);
+      const whole = Math.hypot(PLACE[0] - LET_GO_AT[0], PLACE[1] - LET_GO_AT[2]);
+      const ux = (PLACE[0] - LET_GO_AT[0]) / whole;
+      const uz = (PLACE[1] - LET_GO_AT[2]) / whole;
+      // The pile's near end is 37 mm short of the way's end: the card passes it in the last tenth of its turn.
+      const along = whole + ALONG_M;
+      const yaw = Math.atan2(-uz, ux);
+      const set = (side: number) => {
+        // To the right of the way as the card goes (the player's left: his second card lands on the other side).
+        const at: [number, number] = [LET_GO_AT[0] + ux * along - uz * side, LET_GO_AT[2] + uz * along + ux * side];
+        pile.forEach((t, i) => {
+          t.p = [at[0], TABLE.feltY + STACK.size[1] * (i + 0.5), at[1]];
+          t.q = [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)];
+          t.v = [0, 0, 0];
+          t.w = [0, 0, 0];
+          t.asleep = true;
+        });
+        return at;
+      };
+      /** The least way from the pile's outline to the card's, turned by `turn` evenly with the way gone, read every 0.5 mm of the way. */
+      const gapOf = (turn: number): number => {
+        let least = Infinity;
+        for (let gone = whole - 0.2; gone <= whole; gone += 0.0005) for (const [x, z] of outlineOf(LET_GO_AT[0] + ux * gone, LET_GO_AT[2] + uz * gone, turn * (gone / whole))) least = Math.min(least, outside(pile[0]!, x, z));
+        return least;
+      };
+      let side = 0.14;
+      let at = set(side);
+      // A dealt card makes its whole turn one way or the other: the pile is set for the nearer of the two.
+      const nearer = (): number => Math.min(gapOf(Math.PI * 2), gapOf(-Math.PI * 2));
+      while (nearer() > NEAR_M && side > 0.03) { side -= 0.00025; at = set(side); }
+      const gap = nearer();
+      let turned = 0;
+      const top = TABLE.feltY + STACK.size[1] * pile.length;
+      const lifted: string[] = [];
+      const inside: string[] = [];
+      const over: string[] = [];
+      const turns: string[] = [];
+      const was = new Map<string, { p: Vec3; key: string }>();
+      const seen = new Set<string>();
+      let besideTicks = 0;
+      let most = 0;
+      let drawnGap = Infinity;
+      const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
+      for (let n = 0; n < ticks; n++) {
+        night.engine.step(1);
+        const tick = world.tick;
+        let going = 0;
+        for (const t of list) {
+          if (t.kind !== "card" || t.data.mvKind !== "deal" || t.data.seat !== "You") { was.delete(t.id); continue; }
+          const key = `${t.id}|${String(t.data.mvFirst)}`;
+          const d = drawnOnMove(world, t, tick);
+          const before = was.get(t.id);
+          if (!d) { was.delete(t.id); continue; }
+          going++;
+          if (before && before.key === key && (d.part === "goes" || d.part === "landed")) {
+            const step = Math.hypot(d.p[0] - before.p[0], d.p[1] - before.p[1], d.p[2] - before.p[2]);
+            if (step > STEPS.stepMostM + 1e-9) over.push(`${key} at tick ${tick}: ${(step * 1000).toFixed(2)} mm`);
+          }
+          was.set(t.id, { p: [d.p[0], d.p[1], d.p[2]], key });
+          if (d.part !== "goes") continue;
+          const pts = pointsOf(d.p, d.q);
+          for (const g of list) {
+            if (!atRest(g) || Math.hypot(g.p[0] - d.p[0], g.p[2] - d.p[2]) > 0.3) continue;
+            const deep = deepIn(pts, g);
+            if (deep > INSIDE_M) inside.push(`${key} in ${g.id} at tick ${tick}: ${(deep * 1000).toFixed(2)} mm`);
+          }
+          if (!(Math.hypot(Number(t.data.toX) - PLACE[0], Number(t.data.toZ) - PLACE[1]) <= 0.001)) continue;
+          if (!seen.has(key)) turned = Number(t.data.turns);
+          if (!seen.has(key) && !(Number(t.data.fromYaw) === 0 && Number(t.data.toYaw) === 0 && Math.abs(Number(t.data.turns)) === 1)) turns.push(`${key}: from ${String(t.data.fromYaw)} to ${String(t.data.toYaw)}, turns ${String(t.data.turns)}`);
+          seen.add(key);
+          for (const point of pts) drawnGap = Math.min(drawnGap, outside(pile[0]!, point[0], point[2]));
+          const gone = (d.p[0] - LET_GO_AT[0]) * ux + (d.p[2] - LET_GO_AT[2]) * uz;
+          if (gone < along - STACK.size[0] / 2) continue;
+          besideTicks++;
+          // What the other things there clear (row 5's sum; his roll stands near): the pile itself adds nothing to it.
+          let clears = -Infinity;
+          for (const g of list) {
+            const K = kindOf(g.kind);
+            if (!atRest(g) || pile.includes(g) || (K.flat && K.size[1] < 0.002) || Math.hypot(g.p[0] - d.p[0], g.p[2] - d.p[2]) > 0.3) continue;
+            clears = Math.max(clears, g.p[1] + K.size[1] / 2 + CLEAR_M + CARD.size[1] / 2 - DOWN_M_PER_M * Math.max(0, outside(g, d.p[0], d.p[2]) - CARD_REACH_M));
+          }
+          const lift = Math.min(typeof d.lift === "number" ? d.lift : 0, d.p[1] - clears);
+          if (lift > most) most = lift;
+          if (lift > 0.001) lifted.push(`${key} at tick ${tick}: ${(lift * 1000).toFixed(1)} mm off its straight way and over what the other things clear, ${((d.p[1] - TABLE.feltY) * 1000).toFixed(1)} mm over the felt`);
+        }
+        if (seen.size > 0 && going === 0 && tick > 600) break;
+      }
+      console.log(
+        `MEASURED hand.whole, seed ${seed}, the made-up dealer, a pile of ${pile.length} banded stacks ${((top - TABLE.feltY) * 1000).toFixed(0)} mm high at ${(at[0] * 1000).toFixed(1)}, ${(at[1] * 1000).toFixed(1)} mm, its middle ${(side * 1000).toFixed(2)} mm from the way (its outline ${((side - STACK.size[2] / 2) * 1000).toFixed(2)} mm; the card reaches ${(CARD_REACH_M * 1000).toFixed(1)} mm all round) and ${(ALONG_M * 1000).toFixed(0)} mm beyond its end: the card's outline, turned a whole turn evenly with the way, comes within ${(gap * 1000).toFixed(2)} mm of the pile's the nearer way round and ${(gapOf(turned * Math.PI * 2) * 1000).toFixed(2)} mm as it was dealt (turns ${turned}; read every 0.5 mm of the last 200 mm of the way); ${seen.size} cards dealt to the player's first place, ${besideTicks} card-ticks beside the pile, the nearest of 35 drawn points ${(drawnGap * 1000).toFixed(2)} mm from the pile's outline; lifted off the straight way there and over what the other things clear, the most ${(most * 1000).toFixed(1)} mm on ${lifted.length} card-ticks${lifted.length ? ` (first: ${lifted[0]})` : ""}; ${inside.length} card-ticks inside a thing; ${over.length} steps over 60 mm. Headset: UNKNOWN.`,
+      );
+      expect(seen.size, "cards dealt to the player's first place").toBeGreaterThan(0);
+      expect(turns, "cards dealt there that do not make one whole turn from 0 to 0").toEqual([]);
+      expect(besideTicks, "card-ticks beside the pile").toBeGreaterThan(0);
+      expect(gap, "the turned outline comes within 3 mm of the pile's").toBeLessThanOrEqual(NEAR_M);
+      expect(gap, "and no nearer than 2.5 mm").toBeGreaterThan(0.0025);
+      expect(side - STACK.size[2] / 2, "the pile's outline is within the card's reach all round of the way").toBeLessThan(CARD_REACH_M);
       expect(lifted.slice(0, 8), "card-ticks lifted beside the pile").toEqual([]);
       expect(inside.slice(0, 8), "card-ticks inside a thing").toEqual([]);
       expect(over.slice(0, 8), "steps over 60 mm").toEqual([]);

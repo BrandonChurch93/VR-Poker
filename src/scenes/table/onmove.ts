@@ -144,8 +144,15 @@ const withNamedTouch = (world: Readonly<World>, t: Thing, on: { move: HandMove; 
  * at the most (20 mm; with the step across, under 54 mm), and is nothing at the landing place itself. A thing
  * that stands nearer its landing place than that (MEASURED here: the player's roll, 54 mm high, its outline
  * 50 mm from his first card's) is still gone over.
+ *
+ * TO THE SIDE IT KEEPS `sideM`, NOT `clearM` (the lead's B8040 (2), Dec 15, 2026: "lower the arc to what
+ * clears"). MEASURED on a trial join of 79ef6b66 with the first table's 7df684ca (the player's two piles
+ * apart), night.first of seed 2 with the three men built, as drawn (a probe): card.17, dealt to the player's
+ * first place (-148, 418 mm), was drawn 116.5 mm over its straight way and 118.2 mm over the felt at tick
+ * 16841, 22 mm from that place, then down 118 mm in six ticks; the nearest corner of his pile of 19 banded
+ * stacks (114 mm high) is 2.6 mm from the card's outline where it comes nearest, as the card is turned there.
  */
-export const OVER = { clearM: 0.004, riseMPerM: 0.5, fallShare: 0.4, stepM: 0.058 } as const;
+export const OVER = { clearM: 0.004, sideM: 0.002, riseMPerM: 0.5, fallShare: 0.4, stepM: 0.058 } as const;
 /**
  * HOW FAR A THING THAT GOES ON FROM A HAND, OR ALONE, MAY HAVE RISEN when it has gone `goneM` across (the lead's
  * B8026 item 4, Dec 15, 2026). `riseMPerM` of the way across, and on its FIRST step what is left under `stepM`:
@@ -464,7 +471,7 @@ const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>,
   return Math.max(base, Math.min(need, risen));
 };
 /**
- * Does the outline of a card that goes straight from `from` to `to` come within `OVER.clearM` of `g`'s on that
+ * Does the outline of a card that goes straight from `from` to `to` come within `OVER.sideM` of `g`'s on that
  * way, seen from above? The card is asked as it is turned where it passes the thing: it turns by `turnBy` from
  * `fromYaw` evenly with the way it has gone (a slide's turn and its way slow together: cards.ts, pathAt; a go
  * from a hand's the same, `drawnOnMove`). Read every 4 mm of the way on which its reach can touch the thing's.
@@ -486,7 +493,7 @@ const comesOverOnWay = (from: Vec3, to: Vec3, whole: number, fromYaw: number, tu
   const n = Math.max(1, Math.ceil((b - a) / WAY_READ_M));
   for (let i = 0; i <= n; i++) {
     const s = a + ((b - a) * i) / n;
-    if (meets(from[0] + ux * s, from[2] + uz * s, fromYaw + turnBy * (s / whole), g, OVER.clearM)) return true;
+    if (meets(from[0] + ux * s, from[2] + uz * s, fromYaw + turnBy * (s / whole), g, OVER.sideM)) return true;
   }
   return false;
 };
@@ -726,7 +733,7 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     const ride = leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? move.ride : 0;
     const firstMost = !isCard && leaves >= steps.touch ? FIRST_RISE_FROM_HAND_M : ride > 0 ? Math.max(OVER.riseMPerM * across, Math.sqrt(Math.max(0, (OVER.stepM - ride) * (OVER.stepM - ride) - across * across))) : Infinity;
     // A card that goes on by its own slide (not late on a push's clock) turns evenly with its way, as it is drawn above.
-    const turnBy = isCard && fin(t.data.turns, 0) === 0 && !(move.cutAt === null && steps.arriveBy !== undefined) ? turnOnWay(toYaw - fromYaw, 0) : null;
+    const turnBy = isCard && !(move.cutAt === null && steps.arriveBy !== undefined) ? turnOnWay(toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0)) : null;
     at.p[1] = overWhatStands(list, t, start, move.to, at.p, false, 0, across, firstMost, turnBy);
   }
   // A piece of money a hand has, or that goes on, is drawn over the cards that lie under it (`overLyingCards`),
