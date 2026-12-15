@@ -1380,7 +1380,7 @@ export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
   // Each flag is a plain id, one call a row, so that tools/parts.mjs reads every one of them (it reads the id only
   // where it is written out after `standIn(`; the two ids chosen by a test were a call it did not see).
   // (the fist is no stand-in: it holds a thing by its own outline, fistOn; tests/hands.fist-outline.test.ts)
-  // (nor the generic pinch: a flat thing held level, any other by its own outline, pinchOn; tests/hands.pinch-outline.test.ts)
+  // (nor the generic pinch: a flat thing level, a small one between the pads, a thick one where it lies: tests/hands.pinch-outline.test.ts)
   flagCoreGripNotAuthored(shape.kind);
   const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${shape.count ?? ""}|${shape.step ?? ""}`;
   let made = generic.get(key);
