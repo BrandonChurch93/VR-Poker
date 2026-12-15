@@ -3800,3 +3800,12 @@ READ. F439 stood.
 I stop until ruled.
 Root free 1857 MB. No bar MET. Nothing named, offered or laid; M not
 placed. By pgrep nothing runs.
+
+SENT, after the SENT line above: TEN mails, each high priority,
+delivered, by my own log (/dev/shm/s1/b7827_sent_times.txt), the words
+under the ten headings above from "Mail on B7834 2 (c) (my 4:46 PM
+words" to "Mail on B8017 (its default done": at 5:00 PM, 5:02 PM (ONE
+attachment, the whole sheet), 5:12 PM, 5:20 PM, 5:28 PM (headed 5:27 PM),
+5:37 PM (headed 5:36 PM), 5:44 PM (headed 5:43 PM), 5:46 PM (headed 5:45
+PM), 5:56 PM and 6:01 PM MT Dec 14. No other attachment. Written 6:02 PM MT
+Dec 14.

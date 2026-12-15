@@ -11131,3 +11131,50 @@ found and what is left open. SHORT, for a next builder: B8017_DEFAULT_1
 start is granted, no removal; M is a trial copy, not placed. Next item 409,
 next forecast F439, next mail file mail41. No bar MET. Nothing named,
 offered or laid.
+
+## End of turn, 6:02 PM MT Dec 14 (B7974 to B8017 answered; no start)
+
+READ FIRST, 29 lines: B8017_DEFAULT_1_THE_STATE_FOR_A_NEXT_BUILDER_SHORT...
+(537bcfcb4). Then item 408 (ff1a9b784) and, for the rulings verbatim,
+the headings B7974 to B8017 above.
+By pgrep 0 run; the loop (q/run.sh) 0. Root free 1856 MB; memory
+available 4825 MB; /dev/shm used 2321 MB. The join's tree /tmp/w/j3 at
+0743e0b4e, status 0 lines, diff 0 bytes; the 15 sums OK: 15.
+/dev/shm/q/stop present: 1 (it STAYS; nothing in /dev/shm/q is
+removed); files in q/todo: 0. NO FETCH was made (the remote is
+read by git ls-remote). NO start was made since 4:39:58 PM and none
+stands granted; no retry. No removal is granted. Next item is 409;
+next forecast is F440; next mail file /dev/shm/s1/b7827_mail42.txt.
+- A CORRECTION OF THE 4:47 PM END NOTE ABOVE: its 'MY WAY BACK
+  "BEFORE TONE" ... IS BY CHANNEL' is FALSE (mailed 5:00 PM; item
+  406): the way back is the page's pass turned back whole; every
+  ratio named 'before tone' stands as read.
+- B7974, B7984, B7988 (item 406); B7999, B8005 (item 407); B8012,
+  B8017 (item 408): each answered by paper and mail; B8017 4 (a) to
+  (d) and its 30-line default are DONE.
+- AFTER ITEM 408, my own default by B7876 6, by file: B8017_OWN_0
+  and B8017_OWN_1, 8 lines (f2bcf1f5f; mail 6:01 PM): my kept
+  felt-at-0 reads (b7863_felt0.*.reads.json) hold ROUGH at rest, the
+  twin and M, not Z, on the cheek's and jaw's boxes, none on the
+  under. Before tone, with the felt lamp at 0, M is the paint laid
+  with the knee pressed again, within 0.003; the gap there is the
+  felt lamp's gate (0.91 on the lighter cheek, 1.11 on the darker
+  jaw). The under on Z: NOT READ there. F439 stood.
+- THE UNDER, as it stands: Z over the twin reads 1.13 over my sum at
+  rest, before tone; the lip knee carries 1.04; the picture's
+  smaller copies 1.02 to 1.03, an edge bleed OUT; about 1.06 is
+  left, between the felt lamp's gate (CAN) and rough's scale (NOT
+  CHECKED on the under). A start with the felt at 0 on Z would
+  tell; it is NOT ASKED.
+- IN /dev/shm/s1 (memory only, not in git, NOTHING removed): M in
+  b7809, Z and its two stills in b7937, the twin's stills in b7709,
+  M's in b7827, the whole sheet in b7974.
+ASKED OF THE LEAD AND NOT YET RULED: nothing. I ask no start.
+MISSES since item 408, in no paper until this line: a third heading
+over 76 columns failed my gate before a commit (B8017_OWN_0); the
+6:01 PM mail took three drafts over the limit and the 5:56 PM mail
+one, none committed (both mailed 6:01 PM).
+Nothing typed in a file of record; no line under src; no head file
+placed; nothing inside references/approved opened; no mail to
+another builder. M not placed. Nothing named, offered or laid. No
+bar MET.
