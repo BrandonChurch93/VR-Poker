@@ -155,3 +155,8 @@
 - MEASURED: n30 74b3fd4dd06e = n29 + the shop's offer 8 b2dd4bfd; make-parts --check OK, 1838 parts, 360 stand-in rows.
 - MEASURED: n31 4ce1f9449886 = n30 + the third reader's offer 11 5142b5e500fa; three hands files conflicted (offers 8 to 10 replayed), taken as offered since ours equalled the replay; 359 stand-in rows.
 - UNKNOWN: any test on n30 or n31; a headset.
+
+## 12:44 PM Dec 15: n29 run; n31 dropped; first table held
+- MEASURED: n29 e562500bab16: files 129, exit 0 124; tests passed 1323, failed 7, skipped 0, todo 0, expected fail 8; red files so far men.pacestep, scene.donnie.mouth-inside, tools.media, world.donnie.eyewhite (all red on the top 68f01c26).
+- n31 4ce1f9449886 DROPPED: the third reader took offer 11 back at 12:31 PM.
+- First table offer 7df684ca79 HELD: STATED by him red men.salholdstands, shop.nomoney; tests/table.rankingput looser. Mail (1990) 12:38 PM.
