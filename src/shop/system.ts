@@ -34,7 +34,7 @@ import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_P
 import { crackersLanded, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt } from "./rocket";
-import { newStickMemory, STICK, sticksStep } from "./stuck";
+import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
@@ -671,6 +671,9 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         for (const thrown of throwsHeard(world, safeTick, engine.config.clock.tickHz, heardThrows)) {
           note("throw", "hand" in thrown.act ? thrown.act.hand : thrown.act.use);
           if ("hand" in thrown.act) engine.handOnMan(thrown.act.hand);
+          // A dart at a man who catches (Sal, Vince; src/shop/stuck.ts, CATCH): the dart is asked of the table on
+          // this tick and the use is given on the next, caught or not, when the table has answered.
+          else if (thrown.act.use.item === "darts" && thrown.act.use.kind === "throw_at_man" && CATCH.men.includes(thrown.man) && usableNow(engine, "darts")) askCatch(stickMemory, thrown.thing, thrown.man);
           else if (usableNow(engine, thrown.act.use.item)) giveUse(engine, thrown.act.use);
           else engine.handOnMan({ kind: "throw_other", man: thrown.man });
         }
@@ -735,6 +738,13 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // The darts (src/shop/stuck.ts): one that hit hard and straight is asked of the table; one the table has set away is stuck.
       const darts = sticksStep(world, safeTick, engine.config.clock.tickHz, stickMemory);
       if (darts.ask.length > 0 || darts.stuck.length > 0) engine.dartsOfTick(darts.ask, darts.stuck, STICK.most, !gate.nightOver);
+      // The catches asked on the tick before: the use of the dart at the man, caught (catch.palm) or not (darts.bounce).
+      if (!gate.nightOver) {
+        for (const c of darts.caught) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName, caught: true });
+        for (const c of darts.missed) giveUse(engine, { item: "darts", kind: "throw_at_man", man: c.man as ManName });
+      }
+      // Vince's dart stands in the bull: the board's sound from the dart, and no bull of the player's.
+      for (const row of darts.landed) engine.dartLanded(row.id);
 
       // The table's count is taken on every tick, said or not: a peanut eaten once the night is over is never said.
       peanutsEatenSeen = peanutsEatenCount(world);
