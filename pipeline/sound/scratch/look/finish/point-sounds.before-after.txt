@@ -1,0 +1,33 @@
+TWO SOUNDS AT A POINT OF A MAN'S ACTION, BEFORE AND AFTER (rule k of the finishing order; the sound's builder's own call).
+MEASURED Dec 15, 2026, 1:55 to 2:03 AM MT. Nobody has listened: every number below is a tool's, not an ear's.
+
+WHAT: src/sound/system.ts MARK_SOUNDS, two rows with a point (`at`) in place of a mark:
+  chair.creak at 0.1 of "lean back" (1.5 s; any man), cigar.draw at 0.05 of "puff his cigar" (2 s; Sal alone).
+  The men's state is read (action, actionSince, actionUntil); no file of the men's is touched.
+
+THE NIGHTS, by nightguard.mjs --seeds N --take-only --stand-up (the list read). The end tick does not move, and the
+other rows equal the old take's one for one (compared by script):
+  seed   rows before -> after   chair.creak   cigar.draw   end tick (both)   minutes
+  1987   3,658 -> 3,763         51            54           122,309           34.0
+  2      2,079 -> 2,149         29            41            71,492           19.9
+  3      3,046 -> 3,154         53            55           101,814           28.3
+  Seed 2 without --stand-up: 2,149 rows (chair.creak Sal 12, Donnie 11, Vince 6; cigar.draw Sal 41); silent
+  lengths 1,992 -> 2,067 (chair.creak 39, cigar.draw 36), end tick 67,059 as before.
+
+THROUGH THE PAGE, by npm run sound:takepeak -- --take FILE --stand-up, each exit 0, 0 too late to start:
+  seed   true peak before -> after   loudness before -> after (LUFS)
+  1987   -1.0202 -> -1.0202 dB       -17.692 -> -17.696
+  2      -1.0347 -> -1.0347 dB       -17.432 -> -17.432
+  3      -1.0843 -> -1.0843 dB       -17.768 -> -17.776
+  No true peak moved; no night moved 0.01 LUFS.
+
+THE FILES (public/audio/manifest.json, the list's own peaks): chair.creak 4 pieces, 0.74 to 0.93 s, peaks -4.2 to
+  -7.2 dB; cigar.draw 3 pieces, 1.15 to 1.48 s, peaks -24.2 to -31.8 dB. The tobacco is very quiet in its file;
+  whether it is heard under the room in the seat is UNKNOWN.
+
+THE LOADER: both ids are of the list's order 2, so their 7 files stand at rank 2, ahead of the 22 files of rank 3,
+  which each come 7 places later (the street's four: 57th to 60th -> 64th to 67th). Last played file 76th -> 83rd;
+  on a line held to 0.35 files a second, 205,714 -> 225,714 ms after the first file.
+
+THE PLAN: src/sound/plan.json 57 -> 55 entries; src/sound/PLAYED.md 32 -> 34 played of 89.
+A headset: UNKNOWN. Nothing is called MET.

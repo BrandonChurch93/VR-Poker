@@ -184,7 +184,7 @@ describe("the order of loading", () => {
       expect(loadRank(id, "sound").ahead, id).toBe(true);
     }
   });
-  it("asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 177,143 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))", async () => {
+  it("asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 225,714 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))", async () => {
     // The list as it ships (public/audio/manifest.json), with made bytes of each file's own length.
     const text = readFileSync("public/audio/manifest.json", "utf8");
     const list = JSON.parse(text) as { sets: { first: { probe: string } }; items: Record<string, { kind: string; pieces: { file: string; seconds: number }[] }> };
@@ -231,7 +231,9 @@ describe("the order of loading", () => {
     // 49 since the lead's B4285 (3), Dec 8, 2026: the join's 48 and the one file of table.fingertap.
     // 59 since Dec 15, 2026: the ten files of the four sounds the men's marks now play (cigar.ash 3,
     // money.jacket 2, money.handle 3, keys.handle 2; MARK_SOUNDS of src/sound/system.ts).
-    expect([beds, ahead.length]).toEqual([8, 59]);
+    // 66 since later that day: the seven files of the two sounds at a point of a man's action (chair.creak 4,
+    // cigar.draw 3; the same table).
+    expect([beds, ahead.length]).toEqual([8, 66]);
     const place = (file: string) => order.indexOf(file) + 1;
     const last = ahead.reduce((a, b) => (place(a) > place(b) ? a : b));
     // The time of the last of them, from the first file's asking, at 0.35 files a second from the first file
@@ -256,20 +258,28 @@ describe("the order of loading", () => {
     //   and the first line that is not of the opening was the 67th.
     // SINCE THE FOUR MARK SOUNDS (Dec 15, 2026): ten played files more, so the last played file is the
     // 76th, asked for 205,714 ms after the first file, 28,571 ms later; every line but the nine waits those ten.
-    expect(Math.round(askedMs.get(last) as number)).toBe(205714);
-    expect(place(last)).toBe(76);
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(205714); expect(place(last)).toBe(76);
+    //   and the first line that is not of the opening was the 77th.
+    // SINCE THE TWO AT A POINT OF AN ACTION (Dec 15, 2026; chair.creak, cigar.draw): seven played files more, so the
+    // last played file is the 83rd, asked for 225,714 ms after the first file, 20,000 ms later; every line but the
+    // nine waits those seven.
+    expect(Math.round(askedMs.get(last) as number)).toBe(225714);
+    expect(place(last)).toBe(83);
     const opening = order.slice(beds, beds + 9);
     expect(opening.every((f) => /^voice\/(E1\.01|E3\.\d+|A1\.\d+)$/.test(f)), opening.join(" ")).toBe(true);
     expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(9);
     // The first line that is not of the opening comes after the last played file.
-    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(77);
+    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(84);
     // What the street's builder measured on the page in the sandbox (his Report 12): 239 audio requests by
     // the seat, 79 s after the page was opened, and 16 to 24 files a minute after it; his four files were
     // asked for 996 to 1,009 s after the page was opened. Here they are the 57th to the 60th file (the 44th
     // to the 47th before the nine lines of the opening went ahead of them, the lead's B2946 (2); the 53rd to
     // the 56th before money.drop's four files went ahead of them), and every played sound's file is inside
     // the 239, the list and the probe counted with them.
-    expect(["sfx/street.car_pass.1", "sfx/street.car_pass.2", "sfx/street.horn_far", "sfx/street.siren_pass"].map(place)).toEqual([57, 58, 59, 60]);
+    // The 64th to the 67th since Dec 15, 2026 (57th to 60th until then): chair.creak and cigar.draw are of the list's
+    // order 2 (rank 2), so their seven files stand with the cards' and the money's, ahead of the 22 files of rank 3
+    // (the neon, the street, the lamp, the beads, the tap, the four mark sounds), which each come seven places later.
+    expect(["sfx/street.car_pass.1", "sfx/street.car_pass.2", "sfx/street.horn_far", "sfx/street.siren_pass"].map(place)).toEqual([64, 65, 66, 67]);
     expect(place(last) + 2).toBeLessThanOrEqual(239);
     // Nothing is lost: every file of the list but the music's comes in the end.
     expect(loader.stats().waiting).toBe(0);
