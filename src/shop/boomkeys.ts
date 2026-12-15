@@ -1,0 +1,118 @@
+// THE BOOMBOX'S KEYS (kit/13-SHOP.md, section 5: "Press play, stop, eject | It plays Donnie's tape (music.tape).
+// While it plays the radio is down").
+//
+// The boombox stands where Sal put it (on the floor by the player's chair: no place on the felt is wide enough) or
+// is held by its handle. Its three keys are on the top bar, in front of the handle. A key is pressed by the index
+// fingertip of a hand that does not hold that boombox: the fingertip comes onto the key's top and the key's use is
+// heard ONCE; the fingertip has to leave the keys before it presses again.
+//   play   the tape plays (src/shop/items.ts, the boombox's row). Pressed while it plays: nothing, the key is down.
+//   stop   the tape stops.
+//   eject  the tape stops (the rule's own word: `tape_ejected`). THE TAPE DOES NOT COME OUT: nothing in the world
+//          says a tape is out, so play after eject plays again.
+// What is here needs no page: where the keys are, which key a fingertip is on, and what a press is. The keys as
+// drawn are in src/shop/boomkeys3d.ts, laid by the same numbers.
+import type { HandSide, Quat, Thing, Vec3, World } from "../core/world";
+import { HAND } from "../hands/skeleton";
+import type { ItemUseAction } from "./items";
+import { indexTipOf } from "./touch";
+
+export type BoomKey = "play" | "stop" | "eject";
+export const BOOM_KEY_NAMES: readonly BoomKey[] = ["play", "stop", "eject"];
+
+/**
+ * The keys in the boombox thing's own space (the middle of the table's kind box, the speakers toward +z), metres.
+ * `topY` is the top of the bar the keys stand on: MEASURED on the model as the shop draws it on the thing (the
+ * bar's top 85.1 mm over the middle, its front edge at z +36.5 mm, the handle's front at z +1.5 mm;
+ * tests/shop.boomkeys.test.ts casts the drawn model against these).
+ */
+export const BOOM_KEYS = {
+  /** The top of the control bar, over the thing's middle. */
+  topY: 0.0851,
+  /** A key's width (x), depth (z) and how far it stands out of the bar, up and pressed down. */
+  wideM: 0.04,
+  deepM: 0.024,
+  upM: 0.007,
+  downM: 0.003,
+  /** The keys' middles across (x) and their one middle along z. */
+  x: { play: -0.05, stop: 0, eject: 0.05 } as Readonly<Record<BoomKey, number>>,
+  z: 0.02,
+  /** A fingertip is on a key from this far over its top (its skin, not its middle) to this far under it. */
+  touchM: 0.003,
+  throughM: 0.03,
+} as const;
+
+const finite = (v: unknown, n: number): v is number[] => Array.isArray(v) && v.length >= n && v.slice(0, n).every((x) => typeof x === "number" && Number.isFinite(x));
+
+/** A point of the room in a thing's own space. */
+export const inThing = (thing: Readonly<Pick<Thing, "p" | "q">>, at: Readonly<Vec3>, out: Vec3 = [0, 0, 0]): Vec3 => {
+  const q = thing.q as Quat;
+  const x = -q[0], y = -q[1], z = -q[2], w = q[3];
+  const vx = at[0] - thing.p[0], vy = at[1] - thing.p[1], vz = at[2] - thing.p[2];
+  const tx = 2 * (y * vz - z * vy), ty = 2 * (z * vx - x * vz), tz = 2 * (x * vy - y * vx);
+  out[0] = vx + w * tx + (y * tz - z * ty);
+  out[1] = vy + w * ty + (z * tx - x * tz);
+  out[2] = vz + w * tz + (x * ty - y * tx);
+  return out;
+};
+
+/** The key a point of a fingertip's middle is on, the point in the boombox's own space; null when on none. */
+export const keyAt = (local: Readonly<Vec3>): BoomKey | null => {
+  const gap = local[1] - (BOOM_KEYS.topY + BOOM_KEYS.upM) - HAND.tipRadius;
+  if (!(gap <= BOOM_KEYS.touchM && gap >= -BOOM_KEYS.throughM)) return null;
+  if (Math.abs(local[2] - BOOM_KEYS.z) > BOOM_KEYS.deepM / 2) return null;
+  for (const key of BOOM_KEY_NAMES) if (Math.abs(local[0] - BOOM_KEYS.x[key]) <= BOOM_KEYS.wideM / 2) return key;
+  return null;
+};
+
+/** A boombox in the room: where the table has it. */
+const isBoombox = (t: Thing | null | undefined): t is Thing => !!t && t.kind === "boombox" && t.where !== "away" && finite(t.p, 3) && finite(t.q, 4);
+
+const tipScratch: Vec3 = [0, 0, 0];
+const localScratch: Vec3 = [0, 0, 0];
+
+/**
+ * The key of a boombox the index fingertip of one hand is on this tick, as "<thing id>:<key>"; null when on none.
+ * A hand is not read against the boombox it holds (its fingers are round the handle).
+ */
+export const keyUnder = (world: Readonly<World>, side: HandSide): { thing: string; key: BoomKey } | null => {
+  const hand = world.hands?.[side];
+  const list = world.things?.list;
+  if (!hand || !Array.isArray(list) || !hand.wrist || !finite(hand.wrist.p, 3) || !finite(hand.wrist.q, 4) || !finite(hand.curl, 5) || !Number.isFinite(hand.pinch)) return null;
+  let tip: Vec3 | null = null;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!isBoombox(t) || hand.holds === t.id) continue;
+    if (tip === null) {
+      tip = indexTipOf(side, hand.wrist, hand.pinch, hand.curl, tipScratch);
+      if (!finite(tip, 3)) return null;
+    }
+    const key = keyAt(inThing(t, tip, localScratch));
+    if (key !== null) return { thing: t.id, key };
+  }
+  return null;
+};
+
+/** What the reading keeps between ticks: the key each hand's fingertip was on, as "<thing id>:<key>". */
+export type KeysOn = Record<HandSide, string | null>;
+export const newKeysOn = (): KeysOn => ({ left: null, right: null });
+
+const SIDES: readonly HandSide[] = ["left", "right"];
+
+/**
+ * The presses of this tick: one use for each fingertip that came onto a key it was not on the tick before. Play
+ * pressed while the tape plays is no use (the key is down already). Writes `on` alone.
+ */
+export const keysPressed = (world: Readonly<World>, on: KeysOn): ItemUseAction[] => {
+  let out: ItemUseAction[] | null = null;
+  for (const side of SIDES) {
+    const under = keyUnder(world, side);
+    const name = under === null ? null : `${under.thing}:${under.key}`;
+    const was = on[side];
+    on[side] = name;
+    if (under === null || name === was) continue;
+    if (under.key === "play" && world.shop?.boomboxPlaying === true) continue;
+    (out ??= []).push({ item: "boombox", kind: under.key });
+  }
+  return out ?? NONE;
+};
+const NONE: ItemUseAction[] = [];

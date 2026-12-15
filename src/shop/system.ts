@@ -721,7 +721,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           note("pour", "hand" in act ? act.hand : act.use);
           if ("hand" in act) engine.handOnMan(act.hand);
           else if (usableNow(engine, act.use.item)) giveUse(engine, act.use);
-          else engine.handOnMan({ kind: "drink_splash", man });
+          else engine.handOnMan({ kind: "drink_splash", man, soundId: "liquid.poured" });
         }
       }
 
