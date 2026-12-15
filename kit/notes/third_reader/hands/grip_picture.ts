@@ -1,4 +1,4 @@
-// REPO=$PWD node_modules/.bin/tsx kit/notes/third_reader/hands/grip_picture.ts OUT.json
+// REPO=$PWD [KINDS=cigar_cutter] node_modules/.bin/tsx kit/notes/third_reader/hands/grip_picture.ts OUT.json
 // The numbers of a drawing by script (grip_picture.py draws it): for the peanut and the die at the table's own size,
 // the right hand's skin (the points and half thicknesses the hands' own measure reads) and the thing as each grip
 // holds it: BEFORE, the generic pinch (genericGripFor: the fingertips closed on a ball, the thing unturned); AFTER,
@@ -62,7 +62,7 @@ const outDisc = (d: V, h: V) => {
   );
 };
 const rows: unknown[] = [];
-for (const kind of ["peanut", "die"]) {
+for (const kind of (process.env.KINDS ?? "peanut,die").split(",")) {
   const k = KINDS[kind];
   const shape = {
     id: "x",
@@ -73,9 +73,15 @@ for (const kind of ["peanut", "die"]) {
     halfHeight: k.size[1] / 2,
     flat: false,
     where: "table",
+    ...(k.shape === "box" && k.size[0] !== k.size[2]
+      ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] }
+      : {}),
   };
-  const half: V = [shape.radius, shape.halfHeight, shape.radius];
   const body = PAD_GRIPS[kind].body;
+  const half: V =
+    body === "plate"
+      ? [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2]
+      : [shape.radius, shape.halfHeight, shape.radius];
   for (const [when, grip] of [
     ["before: the generic pinch", genericGripFor("right", shape)],
     ["after: the core grip", gripFor("right", shape)],
@@ -86,7 +92,7 @@ for (const kind of ["peanut", "die"]) {
         ...p,
         deep:
           p.skin -
-          (body === "box"
+          (body === "box" || body === "plate"
             ? outBox(rot(back, sub(p.at, grip.thingInHand.p)), half)
             : outDisc(rot(back, sub(p.at, grip.thingInHand.p)), half)),
       })),

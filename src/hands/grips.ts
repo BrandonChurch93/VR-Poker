@@ -30,7 +30,7 @@ export interface Grip {
   core?: string;
   /** 1 where the thumb holds the thing from round its far side (skeleton.ts, HAND.thumbAround); left out: 0. */
   around?: number;
-  /** A grip between the pads (padGrip): how deep the skin of each finger, thumb first, goes in the thing on its way closed onto it at the grip's own hold, metres (0 for a finger clear of it). The fingers close that far in the thing as it comes into the grip, and no further. */
+  /** A grip between the pads (padGrip): how deep the skin of each finger, thumb first, is in the thing at the grip's own hold, metres (0 for a finger clear of it). The fingers of a hand that holds a plate close that far in it as it comes into the grip, and no further. */
   padDeep?: FiveFingers;
   /** A grip between the pads (padGrip): the point of the thing, in its own frame, that sits between the two pads; left out: its middle. */
   padsAt?: Vec3;

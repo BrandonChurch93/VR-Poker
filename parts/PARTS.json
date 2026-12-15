@@ -4,8 +4,8 @@
  "counts": {
   "rows": 1838,
   "byState": {
-   "stand-in": 1776,
-   "built": 62
+   "stand-in": 1775,
+   "built": 63
   },
   "byUnit": {
    "sal": 398,
@@ -1042,7 +1042,7 @@
   {"id":"hands.grip.ranking-card","unit":"hands","group":"grip","what":"Grip: ranking card","from":"config hands.coreGrips and hands.genericGrips","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
   {"id":"hands.grip.house-card","unit":"hands","group":"grip","what":"Grip: house card","from":"config hands.coreGrips and hands.genericGrips","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
   {"id":"hands.grip.cigar","unit":"hands","group":"grip","what":"Grip: cigar","from":"config hands.coreGrips and hands.genericGrips","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
-  {"id":"hands.grip.cigar-cutter","unit":"hands","group":"grip","what":"Grip: cigar cutter","from":"config hands.coreGrips and hands.genericGrips","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
+  {"id":"hands.grip.cigar-cutter","unit":"hands","group":"grip","what":"Grip: cigar cutter","from":"config hands.coreGrips and hands.genericGrips","state":"built","files":["src/hands/grips.ts","tests/hands.padgrips.test.ts"],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"},{"state":"built","at":"Dec 15, 2026, 2:04 AM MT","by":"whole_read_third_reader (the hands' unit), rulings B8028 and B8034","commit":"57197082a0","note":"padGrip: the cutter held as a plate, its thickness between the pads of the thumb and the forefinger, core \"cigar cutter\". (a) the file is real: src/hands/grips.ts:426 (PAD_GRIPS), :602 (PAD_FOUND) and :628 (gripFor). (b) the page reaches it: src/hands/system.ts:276 (gripOf calls gripFor), read by script (grep) and run by tests/hands.padgrips.test.ts on the page's own night (night.later, seed 1987: cigar_cutter held 60 ticks in the grip cigar cutter, skin deepest 3.89 mm of 4, grip in over 6 ticks of 7; MEASURED in Node). The margin is 0.11 mm, on the table's own box 60 x 6 x 30 mm, not on the model's outline. Read in the code and measured by ticks, not seen in a game by a person. Headset: UNKNOWN."}]},
   {"id":"hands.grip.pinch","unit":"hands","group":"grip","what":"Grip: pinch","from":"config hands.coreGrips and hands.genericGrips","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
   {"id":"hands.grip.fist","unit":"hands","group":"grip","what":"Grip: fist","from":"config hands.coreGrips and hands.genericGrips","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},
   {"id":"shop.house-card","unit":"shop","group":"model","what":"The house card","from":"kit/03-METHOD.md, the parts table","state":"stand-in","files":[],"standInHash":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","history":[{"state":"stand-in","at":"Dec 2, 2026, 12:56 AM MT","by":"rules_builder"}]},

@@ -17,7 +17,7 @@ def rot(q, v):
     return v + w * t + np.cross(u, t)
 def outline(row):
     hx, hy, hz = row["half"]
-    if row["body"] == "box":
+    if row["body"] in ("box", "plate"):
         pts = [[sx * hx, sy * hy, sz * hz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
     else:
         pts = [[hx * np.cos(a), sy * hy, hz * np.sin(a)] for a in np.linspace(0, 2 * np.pi, 48) for sy in (-1, 1)]
@@ -40,6 +40,8 @@ for c, row in enumerate(rows):
         if r == 0:
             ax.set_title("%s, %s\n%s\nskin in the thing, thumb first, mm:\n%s" % (row["kind"], row["when"], ("grip \"%s\"" % row["core"]) if row["core"] else "no core grip (generic %s)" % row["name"], ", ".join("%.2f" % d for d in row["deepestMm"])), fontsize=8.5)
         ax.set_xlabel(title, fontsize=7)
-fig.suptitle("The right hand's skin (circles; red: inside the thing) and the thing at the table's own size. A drawing by script of the hands' own measure; not a still of the game. Headset: UNKNOWN.", fontsize=9)
-fig.tight_layout(rect=(0, 0, 1, 0.97), h_pad=2.5)
+import textwrap
+head = textwrap.fill("The right hand's skin (circles; red: inside the thing) and the thing at the table's own size. A drawing by script of the hands' own measure; not a still of the game. Headset: UNKNOWN.", 48 * len(rows))
+fig.suptitle(head, fontsize=9)
+fig.tight_layout(rect=(0, 0, 1, 0.97 if "\n" not in head else 0.95), h_pad=2.5)
 fig.savefig(sys.argv[2])
