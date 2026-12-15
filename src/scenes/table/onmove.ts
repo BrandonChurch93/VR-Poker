@@ -12,9 +12,9 @@ import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { hyp2 } from "./hyp";
 import { kindOf, qLying } from "./kinds";
-import { halfOf, tipped } from "./things";
+import { groundAt, halfOf, tipped } from "./things";
 import type { ManName } from "../../game/events";
-import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
+import { STEPS, aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
 const fin = (v: unknown, fallback = 0): number => {
   const n = Number(v);
@@ -135,9 +135,49 @@ const reachOf = (g: Readonly<Thing>): number => {
   const kind = kindOf(g.kind);
   return kind.shape === "disc" && !tipped(g as Thing) ? kind.size[0] / 2 : hyp2(kind.size[0], kind.size[2]) / 2;
 };
-/** The height a card that goes from `from` to `to` is drawn at when the straight way has it at `p`: `p`'s own, or over what stands there. */
-const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3): number => {
+/** How far the point (x, z) lies from the straight way `from` to `to`, seen from above. */
+const offWay = (from: Vec3, to: Vec3, x: number, z: number): number => {
+  const dx = to[0] - from[0];
+  const dz = to[2] - from[2];
+  const len2 = dx * dx + dz * dz;
+  const u = len2 > 0 ? Math.min(1, Math.max(0, ((x - from[0]) * dx + (z - from[2]) * dz) / len2)) : 0;
+  return hyp2(x - from[0] - dx * u, z - from[2] - dz * u);
+};
+/**
+ * How far a card's outline reaches to the side of its straight way `from` to `to`, seen from above, at the
+ * widest of its turn on that way (from `fromYaw` to `toYaw`, nine turns between read): half its width when it
+ * goes long side on, more as it turns. A card that makes whole turns on its way reaches by half its diagonal.
+ */
+const acrossOf = (t: Readonly<Thing>, from: Vec3, to: Vec3): number => {
+  const dx = to[0] - from[0];
+  const dz = to[2] - from[2];
+  const len = hyp2(dx, dz);
+  const turns = fin(t.data.turns, 0);
+  if (!(len > 0) || turns !== 0) return CARD_REACH_M;
+  const size = kindOf("card").size;
+  const fromYaw = fin(t.data.fromYaw, 0);
+  const by = turnOnWay(fin(t.data.toYaw, 0) - fromYaw, 0);
+  let most = 0;
+  for (let i = 0; i <= 8; i++) {
+    const yaw = fromYaw + (by * i) / 8;
+    const c = Math.cos(yaw);
+    const sn = Math.sin(yaw);
+    // The card's own x lies along (c, -sn) on the felt, its own z along (sn, c); the way's side is (-dz, dx).
+    const side = (size[0] / 2) * Math.abs(-dz * c - dx * sn) + (size[2] / 2) * Math.abs(-dz * sn + dx * c);
+    if (side > most) most = side;
+  }
+  return Math.min(CARD_REACH_M, most / len + OVER.clearM);
+};
+/**
+ * The height a card that goes from `from` to `to` is drawn at when the straight way has it at `p`: `p`'s own,
+ * or over what stands there. Only a thing the card's outline can reach on that straight way is gone over
+ * (B8040 (2): "lower the arc to what clears"): a bottle that stands beside the way lifts nothing. `lay` says
+ * the card lay on the felt at `from`: a thing its outline reached there it lay under or against, and it comes
+ * out from under it as it lay, not up through it.
+ */
+const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3, lay = false, ticksOn = 0): number => {
   const half = halfOf(t);
+  const across = acrossOf(t, from, to);
   let need = p[1];
   for (const g of list) {
     if (g === t || g.heldBy !== null || g.where !== "table" || g.data.path) continue;
@@ -146,13 +186,19 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
     if (kind.flat && kind.size[1] < 0.002) continue;
     const over = g.p[1] + halfOf(g) + OVER.clearM + half;
     if (!(over > need)) continue;
-    const y = over - OVER.riseMPerM * Math.max(0, hyp2(p[0] - g.p[0], p[2] - g.p[2]) - reachOf(g) - CARD_REACH_M);
+    const reach = reachOf(g) + CARD_REACH_M;
+    if (offWay(from, to, g.p[0], g.p[2]) > reachOf(g) + across + OVER.clearM) continue;
+    if (lay && hyp2(from[0] - g.p[0], from[2] - g.p[2]) <= reach) continue;
+    const y = over - OVER.riseMPerM * Math.max(0, hyp2(p[0] - g.p[0], p[2] - g.p[2]) - reach);
     if (y > need) need = y;
   }
   if (!(need > p[1])) return p[1];
   const left = hyp2(to[0] - p[0], to[2] - p[2]);
   const whole = hyp2(to[0] - from[0], to[2] - from[2]);
-  const most = Math.min(from[1] + OVER.riseMPerM * hyp2(p[0] - from[0], p[2] - from[2]), to[1] + 2 * OVER.fallShare * Math.sqrt(left * whole));
+  // From a hand it rises by the way across it has gone; a card the world slides alone (`lay`) by its ticks on
+  // the way, as much a tick as a card let go by a hand rises at its fastest (`riseMPerM` of STEPS.goFirstStepM).
+  const rise = lay ? OVER.riseMPerM * STEPS.goFirstStepM * ticksOn : OVER.riseMPerM * hyp2(p[0] - from[0], p[2] - from[2]);
+  const most = Math.min(from[1] + rise, to[1] + 2 * OVER.fallShare * Math.sqrt(left * whole));
   return Math.max(p[1], Math.min(need, most));
 };
 
@@ -163,6 +209,8 @@ export interface DrawnOnMove extends Pose {
   hidden: boolean;
   /** A card that left a man's hand onto its path: the share of its way from that hand that is on `p` (cards.ts, wayShareOf). */
   way?: number;
+  /** A card that goes over what stands: how far over its straight way it is drawn, metres (`overWhatStands`). */
+  lift?: number;
 }
 
 /**
@@ -171,7 +219,7 @@ export interface DrawnOnMove extends Pose {
  * rest too.
  */
 export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
-  const drawn = onMoveOf(world, t, tick);
+  const drawn = onMoveOf(world, t, tick) ?? aloneOver(world, t, tick);
   // A card put on a path from a man's hand (a fold, a discard, a gather): it is not at the path's start at
   // once. What is left of its way from the hand rides on the place (cards.ts, wayLeftOf).
   const ride = drawn ? wayLeftOf(t) : null;
@@ -194,6 +242,29 @@ export const drawnOnMove = (world: Readonly<World>, t: Thing, tick: number): Dra
   }
   const k = whole > 0 ? way / whole : 0;
   return { ...drawn, p: [drawn.p[0] + ride[0] * k, drawn.p[1] + ride[1] * k, drawn.p[2] + ride[2] * k], way };
+};
+/**
+ * A CARD THE WORLD MOVES WITH NO HAND GOES OVER WHAT STANDS TOO (the lead's B8026 item 4 (ii), Dec 15, 2026). A
+ * card the player gave up lies where he threw it and is slid to the discards on the felt, in a straight line,
+ * by no man's stamp (cards.ts, discard): MEASURED on 699c4ad6, night.first of seed 2 with the three men built,
+ * as drawn (a probe): such cards were in the player's roll on 9 ways (to 10.2 mm), his ashtray on 9 (to
+ * 24.07 mm), a die on 25, the pot's stacks on 20. A slide slows as a card let go does (pathAt: the step is the
+ * first step times the root of the share of the way left), so the same sum holds: `overWhatStands` from the
+ * way's start to its end, the rise counted by its ticks on the way (a slide may be slow). Null when it needs
+ * no lift (it is drawn where the world has it, as before), while it waits to start, for one that flies (the
+ * world's own arc), and for a card with a way from a hand still on it (`wayLeftOf`: drawn as before).
+ */
+const aloneOver = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
+  // With no man's scene the drawing is the world's, for this as for a dealt card (tests/table.handsteps, "with no giver").
+  if (!hasGiver("Sal") && !hasGiver("Vince") && !hasGiver("Donnie")) return null;
+  if (t.kind !== "card" || !t.data.path || t.heldBy !== null || (t.where !== "air" && t.where !== "table") || typeof t.data.mvSeat === "string") return null;
+  if (!(tick > fin(t.data.pathT0, 0)) || wayLeftOf(t)) return null;
+  const list = world.things.list;
+  const from: Vec3 = [fin(t.data.fromX, t.p[0]), fin(t.data.fromY, t.p[1]), fin(t.data.fromZ, t.p[2])];
+  // Only a card that lay on the top it slides on: one that flies from a pile or a hand has the world's own arc.
+  if (fin(t.data.pathFly, 0) > 0 || Math.abs(from[1] - halfOf(t) - groundAt(from[0], from[2]).y) > 1e-6) return null;
+  const y = overWhatStands(list, t, from, pathAt(list, t, pathEnd(t)).p, t.p, true, tick - fin(t.data.pathT0, 0));
+  return y > t.p[1] ? { p: [t.p[0], y, t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]], part: "goes", hidden: false, lift: y - t.p[1] } : null;
 };
 /**
  * A stack that is not on the table before a hand brings it: one he tops up with (B567, 2), and one he pulls
@@ -227,10 +298,19 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     const e = 1 - (1 - u) * (1 - u);
     q = qLying(fromYaw + turnOnWay(toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0)) * e, isCard ? t.data.toFaceUp === true : true);
   }
+  // A card that goes on from a hand is never drawn under the top it is over (B8026, 4 ii): MEASURED on
+  // 699c4ad6, night.first of seed 2, Sal's gather of Vince's row: card.12 was let go at 729.5 mm, the felt at
+  // 740. While it rides it is drawn at the hold as before, wherever the hand's scene has that.
+  if (isCard && at.part === "goes") {
+    const floor = groundAt(at.p[0], at.p[2]).y + halfOf(t);
+    if (at.p[1] < floor) at.p[1] = floor;
+  }
   // A card that goes on from the hand goes over what stands on the felt (`overWhatStands`).
   if (isCard && at.part === "goes") {
     const leaves = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
+    const straight = at.p[1];
     at.p[1] = overWhatStands(list, t, placeOnMove(move, steps, leaves, tickHz).p, move.to, at.p);
+    if (at.p[1] > straight) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - straight };
   }
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
