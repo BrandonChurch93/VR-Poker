@@ -84,3 +84,23 @@ donnie are left OUT of the search itself)
     head -30
  FORECAST
  v9 five names or fewer; none under tools/lib.
+
+u8 MADE 5:21:40 PM MT; written 5:21:58 PM MT.
+ FELL, written before anything further: v9 (30
+ names printed and the list cut by head: config/
+ look.json, config/showcase.json, 12 of src/faces,
+ 6 of src/scenes/room, 4 of src/scenes/table
+ (bought.ts, draw.ts, serve-list.ts,
+ serve-places.json), 6 of src/shop, and more not
+ printed; none under tools/lib, as said). Whether
+ a name there is a word in a comment or a file
+ asked is NOT TOLD by names.
+ONE SEARCH MORE, NAMED BEFORE IT IS MADE (the same
+paths and the same leaving out; name and line
+number alone)
+ u9 git grep -n -E "(from |import |import\(|new
+    URL\(|fetch\(|readFileSync\(|require\().*
+    (pipeline|references)/" 07307998 -- [as u8] |
+    cut -d: -f2,3 | head -40; and its count
+ FORECAST
+ v10 fewer than 5 lines.
