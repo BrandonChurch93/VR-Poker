@@ -3,7 +3,7 @@
 // the men, the knock, the watch. All of it is a stand-in for the authored poses of the real rig.
 import type { ShowcaseConfig } from "../core/config";
 import type { FiveFingers, HandSide, Pose, Quat, Vec3 } from "../core/world";
-import { CARD_LOOSE, gripFor, type Grip } from "./grips";
+import { CARD_LOOSE, carriedAt, gripFor, type Grip } from "./grips";
 import { add, cross, dot, len, norm, qAxis, qConj, qMul, rot, scale, sub } from "./math";
 import type { ThingShape } from "./port";
 import { HAND, handPoints, qFacing } from "./skeleton";
@@ -67,13 +67,13 @@ export const closedFor = (grip: Grip): { pinch: number; curl: FiveFingers } => (
 export const graspPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, q?: Quat): HandPose => {
   const grip = gripFor(side, shape);
   const turn = q ?? turnFor(grip, side, c, shape.p);
-  return { p: wristFor(turn, grip.thingInHand.p, shape.p), q: turn, pinch: 0, curl: CURLS.open };
+  return { p: wristFor(turn, carriedAt(grip), shape.p), q: turn, pinch: 0, curl: CURLS.open };
 };
 /** The wrist that has a held thing's centre at `at`, the palm down or up. */
 export const carryPose = (side: HandSide, c: ShowcaseConfig, shape: ThingShape, at: Vec3, palm: "down" | "up" = "down"): HandPose => {
   const grip = gripFor(side, shape);
   const q = turnFor(grip, side, c, at, palm);
-  return { p: wristFor(q, grip.thingInHand.p, at), q, ...closedFor(grip) };
+  return { p: wristFor(q, carriedAt(grip), at), q, ...closedFor(grip) };
 };
 /**
  * THE FAN HELD UP (ruling B417, 2c). The hand is placed by the fan it holds: where the plate of a fan of five is in the

@@ -15,7 +15,6 @@ import { handsTuning } from "./tuning";
 import { KINDS, plainRadius } from "../scenes/table/kinds";
 
 const SIZES: Record<string, { radius: number; halfHeight: number; flat: boolean }> = {
-  stack: { radius: 0.022, halfHeight: 0.012, flat: false },
   roll: { radius: 0.02, halfHeight: 0.03, flat: false },
   card: { radius: 0.032, halfHeight: 0.0004, flat: true },
   fan: { radius: 0.06, halfHeight: 0.002, flat: true },
