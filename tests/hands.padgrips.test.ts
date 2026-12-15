@@ -143,6 +143,7 @@ const CASES: [kind: string, core: string][] = [
   ["die", "dice"],
   ["cigar_cutter", "cigar cutter"],
   ["bottle_opener", "bottle opener"],
+  ["lighter", "lighter"],
 ];
 /** A thing of the table as the hands' port gives its shape (src/hands/table-port.ts, shapeOf). */
 const shapeOfKind = (kind: string) => {
@@ -615,4 +616,219 @@ describe("the bottle opener's boxes are the model's own outline (public/models/t
       // the handle is the thicker of the two, and it is what the pads hold
       expect(handle[1][1]).toBeGreaterThan(head[1][1]);
     });
+});
+
+/** The page's own night, a scripted take and then a rest (the scripted hands' own way to a thing that stands): the thing bought by `press`, or standing on the table already as `id`; what the hand held, tick by tick, over 480 ticks. */
+const nightScriptedTake = (
+  press: string | null,
+  id: string | null,
+  side: "right" | "left",
+) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  let n = 0;
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (
+        hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }
+      ).at(tick, w);
+      if (press !== null && n === 30) inputs.presses.push(press);
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  const before = new Set(world.things.list.map((t) => t.id));
+  let thing = id;
+  for (let i = 0; i < 2400 && thing === null; i++) {
+    night.engine.step(1);
+    const made = world.things.list.find(
+      (t) => !before.has(t.id) && t.id.startsWith("bought"),
+    );
+    if (made && made.asleep) thing = made.id;
+  }
+  expect(thing).not.toBeNull();
+  night.engine.step(120);
+  const at = (): Vec3 =>
+    [...world.things.list.find((t) => t.id === thing)!.p] as Vec3;
+  const stood = at();
+  hands.add([
+    { do: "take", hand: side, thing: thing! },
+    { do: "rest", hand: side },
+  ]);
+  const seen = {
+    thing: thing!,
+    kind: world.things.list.find((t) => t.id === thing)!.kind,
+    held: 0,
+    deepest: -Infinity,
+    cores: new Set<string>(),
+    blendTicks: 0,
+    grabbedAt: -1,
+    movedBeforeM: 0,
+    skipped: [] as string[],
+  };
+  for (let i = 0; i < 480; i++) {
+    night.engine.step(1);
+    const h = world.hands[side];
+    if (h.holds !== thing) {
+      if (seen.held === 0) {
+        const now = at();
+        seen.movedBeforeM = Math.max(
+          seen.movedBeforeM,
+          Math.hypot(now[0] - stood[0], now[1] - stood[1], now[2] - stood[2]),
+        );
+      }
+      continue;
+    }
+    const shape = tablePort.shape(world, thing!);
+    const m = moreOf(world)[side];
+    if (!shape || !m.thingInHand) continue;
+    seen.held++;
+    seen.cores.add(gripFor(side, shape).core ?? `generic ${h.grip}`);
+    if (seen.grabbedAt < 0) seen.grabbedAt = world.tick;
+    if (h.gripBlend < 1) seen.blendTicks = world.tick - seen.grabbedAt + 1;
+    seen.deepest = Math.max(
+      seen.deepest,
+      depthInHeld(
+        side,
+        shownCurls(h.pinch, h.curl),
+        m.thingInHand,
+        shape,
+        m.wrapped === true,
+        m.around ?? 0,
+      ),
+    );
+  }
+  seen.skipped = [...(hands as unknown as { skipped: string[] }).skipped];
+  return seen;
+};
+
+describe("the page's own night: the lighter that stands on the table, and a bought one, taken by the scripted hands are held in the core grip", () => {
+  for (const [name, press, id] of [
+    ["the table's own lighter", null, "lighter"],
+    ["a bought lighter", "shop.buy:lighter", null],
+  ] as const)
+    for (const side of ["right", "left"] as const)
+      it(`night.later, seed 1987: ${name}, the ${side} hand: a scripted take holds it in the grip "lighter", not pushed first, and at every tick it is held the skin is no deeper in the model's own outline than hands.checks.skinDeepMm`, () => {
+        const seen = nightScriptedTake(press, id, side);
+        console.log(
+          `MEASURED the page's night (night.later, seed 1987), ${name}, the ${side} hand: held ${seen.thing} (kind ${seen.kind}) for ${seen.held} of 480 ticks in the grip ${[...seen.cores].join(", ")}; skin deepest ${(seen.deepest * 1000).toFixed(2)} mm (the bar ${checks.skinDeepMm}); grip in over ${seen.blendTicks} ticks (${BLEND_TICKS}); moved ${(seen.movedBeforeM * 1000).toFixed(2)} mm before it was held; lines skipped ${seen.skipped.length}. Headset: UNKNOWN.`,
+        );
+        expect(seen.kind).toBe("lighter");
+        expect(seen.skipped).toEqual([]);
+        expect(seen.held).toBeGreaterThanOrEqual(360);
+        expect([...seen.cores]).toEqual(["lighter"]);
+        expect(seen.deepest * 1000).toBeLessThanOrEqual(checks.skinDeepMm);
+        expect(seen.blendTicks).toBeLessThanOrEqual(BLEND_TICKS);
+        expect(seen.movedBeforeM).toBeLessThanOrEqual(0.001);
+      }, 120000);
+});
+
+// THE LIGHTER IS HELD BY ITS CASE, ACROSS ITS 13 MM, AND THE CASE IS THE MODEL'S. It stands on the table with its lid
+// open: three boxes read from the model (PAD_GRIPS.lighter.boxes), the case the pads hold, the works over it and the
+// open lid, written in a frame a quarter turn about x from the lighter's own (PAD_GRIPS.lighter.frame), so that the
+// held box is thin along y as every plate's is. This test reads both tiers of the model and holds the boxes to them.
+describe("the lighter's boxes are the model's own outline (public/models/table/table_props.{rough,film}.glb, node table.thing.lighter)", () => {
+  const boxes = PAD_GRIPS.lighter?.boxes ?? [];
+  const frame = PAD_GRIPS.lighter?.frame ?? ([0, 0, 0, 1] as Quat);
+  const outside = (p: Vec3) =>
+    Math.min(
+      ...boxes.map(([at, h]) =>
+        Math.max(
+          Math.abs(p[0] - at[0]) - h[0],
+          Math.abs(p[1] - at[1]) - h[1],
+          Math.abs(p[2] - at[2]) - h[2],
+        ),
+      ),
+    );
+  for (const tier of ["rough", "film"])
+    it(`${tier}: every point of every triangle of the model is inside the three boxes, the boxes are no larger than the model by more than 0.2 mm, and the case is as thick as the table's own lighter`, () => {
+      expect(boxes.length).toBe(3);
+      const part = readGlb(
+        new Uint8Array(
+          readFileSync(`public/models/table/table_props.${tier}.glb`),
+        ),
+      ).parts.get("table.thing.lighter")!;
+      expect(part.translation).toEqual([0, 0, 0]);
+      expect(part.rotation).toEqual([0, 0, 0, 1]);
+      expect(part.scale).toEqual([1, 1, 1]);
+      const back = qConj(frame);
+      let worst = -Infinity;
+      let points = 0;
+      const low: Vec3 = [Infinity, Infinity, Infinity];
+      const high: Vec3 = [-Infinity, -Infinity, -Infinity];
+      for (const prim of part.primitives) {
+        const at = (i: number): Vec3 => [
+          prim.positions[i * 3]!,
+          prim.positions[i * 3 + 1]!,
+          prim.positions[i * 3 + 2]!,
+        ];
+        for (let t = 0; t + 2 < prim.indices.length; t += 3) {
+          const [a, b, c] = [
+            at(prim.indices[t]!),
+            at(prim.indices[t + 1]!),
+            at(prim.indices[t + 2]!),
+          ];
+          for (let u = 0; u <= 4; u++)
+            for (let v = 0; u + v <= 4; v++) {
+              // a point of the model, in the frame the boxes are written in
+              const p = rot(
+                back,
+                [0, 1, 2].map(
+                  (k) =>
+                    a[k]! +
+                    ((b[k]! - a[k]!) * u) / 4 +
+                    ((c[k]! - a[k]!) * v) / 4,
+                ) as Vec3,
+              );
+              worst = Math.max(worst, outside(p));
+              points++;
+              for (let k = 0; k < 3; k++) {
+                low[k] = Math.min(low[k]!, p[k]!);
+                high[k] = Math.max(high[k]!, p[k]!);
+              }
+            }
+        }
+      }
+      const boxLow = [0, 1, 2].map((k) =>
+        Math.min(...boxes.map(([at, h]) => at[k]! - h[k]!)),
+      );
+      const boxHigh = [0, 1, 2].map((k) =>
+        Math.max(...boxes.map(([at, h]) => at[k]! + h[k]!)),
+      );
+      console.log(
+        `MEASURED the lighter's model, ${tier}: ${points} points on its triangles; the farthest outside the three boxes ${(worst * 1000).toFixed(3)} mm; the model, in the boxes' frame, x ${(low[0] * 1000).toFixed(2)} to ${(high[0] * 1000).toFixed(2)}, y ${(low[1] * 1000).toFixed(2)} to ${(high[1] * 1000).toFixed(2)}, z ${(low[2] * 1000).toFixed(2)} to ${(high[2] * 1000).toFixed(2)} mm; the boxes x ${(boxLow[0]! * 1000).toFixed(2)} to ${(boxHigh[0]! * 1000).toFixed(2)}, y ${(boxLow[1]! * 1000).toFixed(2)} to ${(boxHigh[1]! * 1000).toFixed(2)}, z ${(boxLow[2]! * 1000).toFixed(2)} to ${(boxHigh[2]! * 1000).toFixed(2)} mm`,
+      );
+      expect(points).toBeGreaterThan(1000);
+      // nothing of the model is outside the boxes
+      expect(worst * 1000).toBeLessThanOrEqual(0.05);
+      // and the boxes together are the model's size
+      for (let k = 0; k < 3; k++) {
+        expect(Math.abs(boxLow[k]! - low[k]!) * 1000).toBeLessThanOrEqual(0.2);
+        expect(Math.abs(boxHigh[k]! - high[k]!) * 1000).toBeLessThanOrEqual(
+          0.2,
+        );
+      }
+      // the case is what the pads hold, and it is as thick as the table's own lighter (its z)
+      expect(boxes[0]![1][1] * 2).toBeCloseTo(KINDS.lighter!.size[2], 6);
+    });
+
+  it("the lighter stands in the hand with its top to the thumb's side, each hand, held by the case's wide faces", () => {
+    for (const side of ["right", "left"] as const) {
+      const grip = gripFor(side, shapeOfKind("lighter"));
+      expect(grip.core).toBe("lighter");
+      const top = rot(grip.thingInHand.q, [0, 1, 0]);
+      const thin = rot(grip.thingInHand.q, [0, 0, 1]);
+      console.log(
+        `MEASURED the lighter in the ${side} hand: its top points ${top.map((x) => x.toFixed(2)).join(", ")} in the hand (the thumb's side is ${side === "right" ? "-x" : "+x"}); its thin way ${thin.map((x) => x.toFixed(2)).join(", ")}; the pads on the case at ${grip.padsAt!.map((x) => (x * 1000).toFixed(1)).join(", ")} mm of the boxes' frame`,
+      );
+      expect(top[0] * (side === "right" ? -1 : 1)).toBeGreaterThanOrEqual(0.5);
+      // the pads are on the case: inside its wide face
+      const [at, h] = boxes[0]!;
+      expect(Math.abs(grip.padsAt![0] - at[0])).toBeLessThan(h[0]);
+      expect(Math.abs(grip.padsAt![2] - at[2])).toBeLessThan(h[2]);
+    }
+  });
 });
