@@ -53,6 +53,10 @@ export const ACT_OF_LINE: Readonly<Record<string, string>> = {
   "E1.06": "nod",
 };
 
+/** His asks for cards and the swap that is drawn after one (`BOOK.thenOf`). */
+const ASK = "vince.action.ask-for-cards.";
+export const SWAP = "vince.action.swap-cards.1";
+
 /** Home pose: first step of his table idle performance. */
 export const HOME_PERFORMANCE = "vince.action.idle-at-the-table.1";
 
@@ -153,6 +157,10 @@ export const BOOK: Book = {
   // The row a laugh began with is read from his slice (the puppet's record of the start holds the row before it).
   sliceOf: (s, k) => breathSliceOf(s, k),
   stepsOf: (name) => CLIP_STEPS[name] ?? null,
+  // THE SWAP AFTER THE ASK (the register's row vince.action.swap-cards; the lead's B8028, "the next unbuilt thing"): the
+  // puppet has one action for the two ("ask for cards"), as long as his ask's performance. Where his rest follows
+  // it, the file's one swap is drawn first and his rest begins on its last step (src/scenes/men/drawn.ts, `Book.thenOf`).
+  thenOf: (name) => (name.startsWith(ASK) && CLIP_STEPS[SWAP] !== undefined ? SWAP : null),
   sipOf: (name) => SIPS[name] ?? null,
   arms: arms.chain,
   armsOf: (name, step) => ARMS(name, step),

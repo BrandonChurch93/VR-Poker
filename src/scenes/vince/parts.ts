@@ -48,7 +48,9 @@ const ACTION: Record<string, () => string> = {
   sip: () => standIn("vince.action.sip"), // 2 of 3
   "lean in": () => standIn("vince.action.look-at-the-player"), // 1 of 3
 };
-// Asking for cards is also the swap: his discards go down and the new cards come up. The file's one clip of the swap is started by no code.
+// Asking for cards is also the swap: his discards go down and the new cards come up. The file's one clip of the swap is drawn
+// after his ask where his rest follows it (./built/played.ts, BOOK.thenOf; src/scenes/men/drawn.ts). The flag stays until the
+// register's row is brought true with the nights' count (the next commit).
 const swap = ACTION["ask for cards"] ?? NOOP_STR;
 ACTION["ask for cards"] = () => (standIn("vince.action.swap-cards"), swap());
 
