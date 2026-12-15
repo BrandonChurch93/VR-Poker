@@ -1,0 +1,27 @@
+The sound's levels and guards, MEASURED by the sound builder with the repo's own tools on the joined top 07307998, Dec 15, 2026 (Mountain Time), 12:35 to 12:57 AM.
+A real headset is UNKNOWN. Nobody in the build can hear. Nothing here is called MET. Seconds are measures.
+
+npm run take -- --preset review.hand                 exit 0  seed 27, 9,600 ticks, 431 sound rows
+node tools/mix.mjs --take <that take> --shipped      exit 0  -21.92 LUFS (mix.programLufs -18, held by the peak limit); true peak -1.01 dB; program gain -1.37 dB
+                                                             voices 15.73 dB over the rest; 24 of 24 lines 10 dB or more over everything else (lowest A7.01, 12.49 dB)
+                                                             duck 10 dB (ramp 0.08 s, 84 rows); voice -19, bed -43, radio -37 LUFS; room tail -18 dB; every check true
+takepeak (the page's limiter on that take)           exit 0  highest sample -1.00 dB; 16 holds, 556 ms, deepest -2.29 dB; -20.8 LUFS
+                                                             true peak -0.77 dB: OVER mix.truePeakMaxDb (-1 dB) by 0.23 dB; under the page's -0.1 dB by 0.67 dB
+guardtone (tone 3.4 dB over the limit)               exit 0  fixed curve alone: harmonics -17.0 dB; limiter alone -138.2 dB (110 Hz), -149.1 dB (1 kHz); the page's guard -137.3 / -136.3 dB
+mouthguard                                           exit 0  Vince A6.34 +2.79 dB, change -3.79 dB; Donnie A5.16 +2.13 dB, change -3.13 dB
+nightguard, whole night, seed 1987, --page --stand-up exit 0 122,429 ticks (34.0 min); 3,647 rows, 3,624 started; 0 ids off the list; 0 files not fetched; 0 rows late
+                                                             two renders of one take differ by 1.192e-7 at most (-138.5 dB)
+                                                             samples over -1 dB: before the limiter 4,605, after 0; highest before +2.917 dB (tick 115602), after -1.0000 dB
+                                                             160 stretches, deepest -3.917 dB, longest time back 351.2 ms; the page's guard: highest -0.999997 dB, 180 holds
+node tools/sampler.mjs --no-deliver                  exit 0  01 Beds -19.79 LUFS / tp -1.18; 02 Cards -30.39 / -1.23; 03 Drinks -23.26 / -1.47; 04 Fire -25.46 / -1.14;
+                                                             05 Small -27.16 / -1.09; 06 Room -25.23 / -1.01; 07 Hands -28.99 / -1.06; 09 Shop -18.1 / -2.65; cardsWhole true in all 8
+node tools/radiosampler.mjs --no-deliver             exit 0  Sampler 10: 4 pieces, 96.5 s, -20.37 LUFS, tp -1.5 dB; pieces at game level -33.85 / -35.82 / -35.14 / -35.12 LUFS; 14 checks true
+node tools/talkreview.mjs --take <that take> --all   exit 0  9 files, one gain -1.46 dB; 01: 23 rows, 86.57 s, -20.79 LUFS, tp -5.38; 09 (in the room): 23 rows, 190 s, -22.12 LUFS, tp -1.21,
+                                                             236 sounds played, 0 skipped; beside the 23: Vince's D2.r04, the game's own laugh (B8035 (2)); every check true in all 9
+                                                             held by its peak: 129 voice lines of the list (57 by more than 1 dB), 17 of them in the test talking
+The sound's own tests                                exit 0  98 files, 1,431 passed
+node pipeline/sound/sound.mjs check                  exit 0  ledger 842 rows, 25,407 of 26,400 credits, adds up; 840 take files, each with its line
+
+Open, not chased: the take's true peak through the page's limiter is 0.23 dB over the kit's -1 dB (the mix tool's own render holds -1.01).
+Open: src/sound/tuning.ts still names two stand-in numbers (STAND_IN_SEAT_IN_FROM_RIM_M 0.2; the STAND_IN_MOUTH fallback).
+Open: the page's take and Node's take of review.hand still differ in slice `things` only, by last-bit floats (4.441e-16 at most); cause UNKNOWN.
