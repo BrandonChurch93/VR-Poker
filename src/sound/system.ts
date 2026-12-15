@@ -30,7 +30,7 @@ import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
-import { stepThings, type ThingSound } from "./things";
+import { stepLighter, stepThings, type ThingSound } from "./things";
 import { stepWatch } from "./watch";
 import { trimGainOf } from "./levels";
 import { indexOf, quiet, resound, sounding } from "./log";
@@ -408,6 +408,8 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     takeDealt(world, ctx);
     // The loose things (src/sound/things.ts): read on every tick, for the same reason.
     stepThings(world, ctx, options.thingSounds);
+    // The lighter's flame (the same file): the shop's one row of it, read on every tick.
+    stepLighter(world, ctx);
     stepWatch(world, ctx);
     stepMarks(world, ctx, options.markSounds ?? MARK_SOUNDS);
     stepTalk(world, ctx, tick);

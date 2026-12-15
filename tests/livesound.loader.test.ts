@@ -176,13 +176,13 @@ describe("the order of loading", () => {
       expect(PLAYED_AHEAD, id).not.toContain(id);
       expect(loadRank(id, "sound").ahead, id).toBeUndefined();
     }
-    // Nineteen more are played where a loose thing lands or is taken (THING_SOUNDS and peanut.bowl of src/sound/things.ts) and by no other line of
+    // Twenty-one more are played where a loose thing lands, is taken or is worked (THING_SOUNDS, peanut.bowl and the lighter's two of src/sound/things.ts) and by no other line of
     // the game's own; the shop's hooks may play one beside it (peanut.land). They wait on the player letting a thing go,
     // so they left the plan and keep their place too (PLAYED_BY_A_LOOSE_THING); asked for, one goes to the front. The
     // list is held to the code: every line that plays one of them is in src/sound/things.ts or a hook under src/shop/.
     const looseThing = table.filter((r) => r.plays.some((p) => p.file === "src/sound/things.ts") && r.plays.every((p) => p.file === "src/sound/things.ts" || p.file.startsWith("src/shop/"))).map((r) => r.id);
     expect([...looseThing].sort()).toEqual([...PLAYED_BY_A_LOOSE_THING].sort());
-    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(19);
+    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(21); // 19 until the lighter's wheel and flame (stepLighter), Dec 15, 2026
     for (const id of PLAYED_BY_A_LOOSE_THING) {
       expect(planned.has(id), id).toBe(false);
       expect(PLAYED_AHEAD, id).not.toContain(id);

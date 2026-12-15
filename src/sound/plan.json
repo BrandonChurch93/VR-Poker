@@ -197,17 +197,6 @@
    "why": "the row says \"the lighter\""
   },
   {
-   "id": "lighter.strike",
-   "thing": "the lighter",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the lighter",
-   "holds": "lighter",
-   "why": "the row says \"the lighter\""
-  },
-  {
    "id": "lighter.miss",
    "thing": "the lighter",
    "mark": "RULED",
@@ -217,17 +206,6 @@
    "says": "the lighter",
    "holds": "lighter",
    "why": "the row says \"the lighter\""
-  },
-  {
-   "id": "lighter.flame",
-   "thing": "the flame",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "while the lighter burns",
-   "holds": "lighter",
-   "why": "the row says \"while the lighter burns\""
   },
   {
    "id": "lighter.close",

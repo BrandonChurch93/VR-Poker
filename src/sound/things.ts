@@ -23,10 +23,20 @@
 //                          of the table and no row is said, so it stays silent here. A second glass, a
 //                          man's glass that is knocked and every other loose thing fall free and are said.
 //
+// THE LIGHTER'S FLAME (the same builder, the same day; `stepLighter` at the foot of this file). The shop says
+// when the flame is up in one row of its own, `world.shop.lighterLit` (src/core/world.ts: "True while the
+// lighter's flame is up"): true from the tick the player works the lighter in his hand, false again when the
+// extinguisher puts it out (src/shop/items.ts), and the shop gives no sound to either. Here the wheel is
+// struck on the tick the row turns true (lighter.strike: "the wheel is struck and the flame catches") and
+// the flame's own loop runs while it is true (lighter.flame: "while the lighter burns; very quiet"), both
+// from the lighter itself, so that the mix follows it in the hand. What is remembered is the log (the open
+// loop). NOT HERE: lighter.open and lighter.close (the lighter is shown with its lid open and nothing shuts
+// it) and lighter.miss (every working of it lights it): no row says any of the three.
+//
 // MEASURED in Node with the table's own step (tests/sound.things.test.ts). How any of it sounds, and a
 // headset: UNKNOWN.
 import type { Ctx, SoundEvent, Thing, ThingHappening, Vec3, World } from "../core/world";
-import { sounding } from "./log";
+import { isSounding, quiet, sounding } from "./log";
 
 export interface ThingSound {
   /** What happened to the thing (the table's word). */
@@ -200,4 +210,48 @@ export const stepThings = (world: World, ctx: Ctx, table: readonly ThingSound[] 
     }
   }
   return written;
+};
+
+// ---- the lighter's flame ----
+
+/** The key of the flame's loop in the log. */
+export const LIGHTER_FLAME_KEY = "lighter.flame";
+
+/**
+ * The lighter whose flame is up, as the shop shows it (`litLighterOf`, src/shop/uses.ts; tests/sound.lighter.test.ts
+ * holds the two to one answer): the one a hand of the player holds, else the first in the room. Null when the
+ * flame is down or no lighter is in the room. Pure.
+ */
+export const litLighter = (world: Readonly<World>): Thing | null => {
+  if (world.shop?.lighterLit !== true) return null;
+  const list = world.things?.list;
+  if (!Array.isArray(list)) return null;
+  let first: Thing | null = null;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || typeof t !== "object" || typeof t.id !== "string" || t.kind !== "lighter" || t.where === "away") continue;
+    if (!Array.isArray(t.p) || t.p.length < 3 || !Number.isFinite(t.p[0]) || !Number.isFinite(t.p[1]) || !Number.isFinite(t.p[2])) continue;
+    if (t.heldBy === "left" || t.heldBy === "right") return t;
+    first ??= t;
+  }
+  return first;
+};
+
+/** Called once a tick by the sound system, after the shop has stepped. Returns the rows it wrote. */
+export const stepLighter = (world: World, ctx: Ctx): SoundEvent[] => {
+  const lit = world.shop?.lighterLit === true;
+  const burning = isSounding(world, LIGHTER_FLAME_KEY);
+  if (lit === burning) return [];
+  if (!lit) {
+    const stop = quiet(world, ctx, LIGHTER_FLAME_KEY);
+    return stop ? [stop] : [];
+  }
+  const lighter = litLighter(world);
+  // With no lighter in the room (a made-up world) the flame is at the player's place.
+  const source = lighter ? `thing:${lighter.id}` : "seat:You";
+  const flame = sounding(world, ctx, { id: "lighter.flame", key: LIGHTER_FLAME_KEY, source });
+  // No loop on the list, no flame in the log: the wheel would be struck again on every tick, so it is not struck.
+  if (!flame) return [];
+  const strike = sounding(world, ctx, { id: "lighter.strike", source });
+  return strike ? [flame, strike] : [flame];
 };
