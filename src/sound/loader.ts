@@ -236,6 +236,9 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   "peanut.bowl",
   // The lighter worked in the player's hand (stepLighter of src/sound/things.ts): the wheel struck.
   "lighter.strike",
+  // A peanut on a man's head or jacket (stepPeanutsOnMen of src/sound/peanutman.ts): the table's hit row.
+  "peanut.head",
+  "peanut.leather",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 
