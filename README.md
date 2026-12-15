@@ -64,6 +64,7 @@ npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989   # every caption of a
 npx tsx tools/lib/gate-night.ts --seeds 1987,1988,1989      # the whole night by the scripted player: its end, the cards, the lines (the sound's list read, as on the page)
 node tools/lib/qa-rows.mjs --gate GATE8.txt --nightsheet FILE --captions FILE,FILE --reading DIR   # the 22 rows of kit/09 "The product" from a printed Phase 8 gate, their tests and those records
 npm run emulator:hands                # one hand played in the headset emulator (an emulator, not a headset)
+node tools/emulator/hands-play.mjs --input controller   # the same hands again with emulated controllers
 ```
 
 Every flag, the camera interface and every event the game can be told to play: `FILMING.md`.
@@ -104,6 +105,7 @@ MEASURED on commit 0854e852 (the joined top 363cec55 with this branch's tools), 
 - A whole scripted night, in `capture` and in `autopilot`, seeds 1987, 1988 and 1989: it ends after 23, 16 and 17 hands, with 52 cards on every tick, no stuck turn and no line twice against the rules of the script.
 - `npm run -s determinism -- --preset hand.whole`: exit 0. The take of one whole hand (6,840 ticks) is the same file on two fresh loads, and a frame drawn alone equals the same frame drawn in a run.
 - `npm run emulator:hands`: exit 0. 6 of 6 hands were played to their end by emulated tracked hands in the headset emulator. An emulator is not a headset.
+- `node tools/emulator/hands-play.mjs --input controller`: exit 0 on 217e68fec (the joined top 88738e93 with this branch's tools). The same 6 hands played to their end again with emulated controllers, read by the page's own controller reader; each ends on the tick it ends on with tracked hands, but seed 8 (4,408 against 4,409): `tools/emulator/records/emulator_controllers.json`. An emulator is not a headset.
 - One film frame costs 123.9 s at 1920x1080 and 367.6 s at 3840x2160 on this machine (`FILMING.md`, section 5; measured on baa9cb42 with the changes that became d9651f8e).
 - `node tools/visitor.mjs --seed 1987`, as the gates of Phases 7 and 8 run it: exit 0. "Sit down" by a real click, one whole hand by mouse hands (ante, check, keep all five, call, show; ticks 0 to 9,848; 800 dollars before and after), the help opened on the watch, the table left. A build served from this machine: not the live address.
 - `node tools/nightsheet.mjs --seed 1987`: exit 0. 34 frames of one whole night (ticks 0 to 122,400, 23 hands) on three sheets, with the help open on the raised watch in one and the house card open in one; 0 page errors. What the sheets show is read by eye, and nobody has scored them: `tools/lib/gate-runs/363cec55/nightsheet/`.

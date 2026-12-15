@@ -1,0 +1,456 @@
+{
+  "what": "One whole hand of poker for each seed, played by emulated controllers (IWER, Meta Quest 3 profile) against the real game and the real table of src/scenes/table (read through src/hands/table-port.ts). The emulator is not a headset: what a real Quest 3 does is UNKNOWN.",
+  "gate": {
+    "line": "emulator, not a headset",
+    "input": "controllers (the tracked hands' record is emulator_hands.json)",
+    "aWholeHandReachedItsEnd": true,
+    "seedsPlayed": [
+      2,
+      4,
+      5,
+      7,
+      3,
+      8
+    ],
+    "seedsEnded": [
+      2,
+      4,
+      5,
+      7,
+      3,
+      8
+    ],
+    "deviceProfile": "Meta Quest 3",
+    "emulator": "iwer 2.9.2",
+    "table": "real",
+    "game": "real (src/game/system.ts)",
+    "commit": "217e68fec",
+    "everyTick": {
+      "ticksWithoutJoints": 0,
+      "minBetweenHandsM": -0.01332,
+      "minHandToHeadM": 0.2411,
+      "maxUnderFeltM": 0,
+      "skippedSteps": 0
+    }
+  },
+  "label": "MEASURED on this machine by tools/emulator/hands-play.mjs",
+  "when": "Dec 15, 2026, 9:13 AM MT",
+  "commit": "217e68fec",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "browser": {
+    "path": "/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "version": "Google Chrome for Testing 159.0.8154.6"
+  },
+  "packages": {
+    "iwer": "2.9.2",
+    "vite": "8.4.1",
+    "playwright-core": "1.65.2"
+  },
+  "how": "Each tick: the scripted player's hands and head are set on the emulated device (each hand as the controller it would hold: the grip that puts the wrist where the script has it, the trigger at the pinch, the squeeze at the mean curl of the last three fingers), one XR frame is stepped, the grips, triggers, squeezes and the viewer pose are read from the XRFrame with the page's own reader (readHeadsetFrame) and go through the page's own headset source (controllerHand of src/hands) into the hands system; then the real game and the hands step that tick. The page steps every frame itself; no wall clock is read. A hand is not driven by its fingers: what a controller cannot say is lost, as in a headset with controllers.",
+  "emulator": {
+    "profile": "Meta Quest 3",
+    "version": "2.9.2",
+    "xrFrames": 4415,
+    "tickHz": 60,
+    "table": "real",
+    "input": "controller"
+  },
+  "fit": {
+    "what": "Where the emulator's grip is from the pose that is set on a controller (it sets the origin of the pointing ray), each side, and the check of that measure on a second, turned pose.",
+    "sides": {
+      "left": {
+        "gripFromSetPose": {
+          "p": [
+            -0.003979802131652832,
+            -0.01585787534713745,
+            0.049641883373260476
+          ],
+          "q": [
+            0.3819696001449764,
+            0.05640149850190611,
+            -0.023362250951463992,
+            0.922156332062144
+          ]
+        },
+        "checkGripErrorM": 2.811545473147e-8,
+        "checkGripTurnRad": 0,
+        "triggerSet": 0.5,
+        "triggerRead": 0.5,
+        "squeezeSet": 0.25,
+        "squeezeRead": 0.25
+      },
+      "right": {
+        "gripFromSetPose": {
+          "p": [
+            0.00397983193397522,
+            -0.01585787534713745,
+            0.0496418237686157
+          ],
+          "q": [
+            0.38196962551886,
+            -0.05640150157329469,
+            0.023362250680609223,
+            0.9221563213709464
+          ]
+        },
+        "checkGripErrorM": 2.9108799596610586e-8,
+        "checkGripTurnRad": 0.00012002296959772871,
+        "triggerSet": 0.5,
+        "triggerRead": 0.5,
+        "squeezeSet": 0.25,
+        "squeezeRead": 0.25
+      }
+    }
+  },
+  "hands": [
+    {
+      "seed": 2,
+      "handEnded": true,
+      "endedAtTick": 5058,
+      "ticks": 5059,
+      "xrFramesStepped": 5065,
+      "happenings": [
+        "546:ante_paid",
+        "1865:move:bet",
+        "3255:cards_swapped",
+        "4038:move:check",
+        "5058:hand_ended"
+      ],
+      "movesRead": [
+        "546:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1865:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3255:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
+        "4038:{\"do\":\"knock\"}",
+        "4578:{\"do\":\"show\"}",
+        "4580:{\"do\":\"show_cards_to\",\"men\":[\"Donnie\",\"Sal\"]}"
+      ],
+      "plans": [
+        "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1362:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2534:draw:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
+        "3576:turn:{\"do\":\"knock\"}",
+        "4381:show:{\"do\":\"show\"}"
+      ],
+      "skipped": [],
+      "notScripted": [],
+      "held": [
+        "left:stack.You.10",
+        "right:fan.You",
+        "left:stack.You.13",
+        "left:card.15",
+        "left:card.26",
+        "left:card.11",
+        "right:fan.You"
+      ],
+      "everyTick": {
+        "minBetweenHandsM": 0.0321,
+        "minHandToHeadM": 0.2411,
+        "maxUnderFeltM": 0,
+        "maxWristErrorM": 1e-7,
+        "ticksWithoutJoints": 0,
+        "kinds": {
+          "controller": 10118
+        },
+        "maxTriggerError": 0,
+        "maxSqueezeError": 0
+      },
+      "console": [
+        "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "seed": 4,
+      "handEnded": true,
+      "endedAtTick": 4763,
+      "ticks": 4764,
+      "xrFramesStepped": 4770,
+      "happenings": [
+        "583:ante_paid",
+        "1836:move:check",
+        "2733:move:fold",
+        "4763:hand_ended"
+      ],
+      "movesRead": [
+        "583:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1836:{\"do\":\"knock\"}",
+        "2733:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3,4]}"
+      ],
+      "plans": [
+        "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1356:turn:{\"do\":\"knock\"}",
+        "2283:turn:{\"do\":\"cards_past_line\",\"cards\":[]}"
+      ],
+      "skipped": [],
+      "notScripted": [],
+      "held": [
+        "left:stack.You.10",
+        "right:fan.You"
+      ],
+      "everyTick": {
+        "minBetweenHandsM": 0.05954,
+        "minHandToHeadM": 0.33143,
+        "maxUnderFeltM": 0,
+        "maxWristErrorM": 1e-7,
+        "ticksWithoutJoints": 0,
+        "kinds": {
+          "controller": 9528
+        },
+        "maxTriggerError": 0,
+        "maxSqueezeError": 0
+      },
+      "console": [
+        "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "seed": 5,
+      "handEnded": true,
+      "endedAtTick": 6220,
+      "ticks": 6221,
+      "xrFramesStepped": 6227,
+      "happenings": [
+        "579:ante_paid",
+        "1860:move:call",
+        "2664:move:call",
+        "3727:cards_swapped",
+        "5088:move:call",
+        "6220:hand_ended"
+      ],
+      "movesRead": [
+        "579:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1860:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2664:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3727:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
+        "5088:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "5740:{\"do\":\"show\"}",
+        "5743:{\"do\":\"show_cards_to\",\"men\":[\"Donnie\",\"Sal\"]}"
+      ],
+      "plans": [
+        "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1378:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2308:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2960:draw:{\"do\":\"cards_past_line\",\"cards\":[0,1,2]}",
+        "4097:turn:{\"do\":\"push_stacks\",\"stacks\":4}",
+        "5504:show:{\"do\":\"show\"}"
+      ],
+      "skipped": [],
+      "notScripted": [],
+      "held": [
+        "left:stack.You.10",
+        "right:fan.You",
+        "left:stack.You.13",
+        "left:stack.You.12",
+        "left:card.32",
+        "left:card.9",
+        "right:fan.You",
+        "left:card.21",
+        "left:stack.You.11",
+        "left:stack.You.8",
+        "left:stack.You.9",
+        "right:fan.You"
+      ],
+      "everyTick": {
+        "minBetweenHandsM": 0.0321,
+        "minHandToHeadM": 0.2411,
+        "maxUnderFeltM": 0,
+        "maxWristErrorM": 1e-7,
+        "ticksWithoutJoints": 0,
+        "kinds": {
+          "controller": 12442
+        },
+        "maxTriggerError": 0,
+        "maxSqueezeError": 0
+      },
+      "console": [
+        "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "seed": 7,
+      "handEnded": true,
+      "endedAtTick": 7681,
+      "ticks": 7682,
+      "xrFramesStepped": 7688,
+      "happenings": [
+        "935:ante_paid",
+        "3488:move:call",
+        "4127:move:call",
+        "5265:move_refused:too_many_cards",
+        "5716:cards_swapped",
+        "6658:move:call",
+        "7681:hand_ended"
+      ],
+      "movesRead": [
+        "935:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3488:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "4127:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "5265:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3]}",
+        "5716:{\"do\":\"cards_past_line\",\"cards\":[1,2,3]}",
+        "6658:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "7201:{\"do\":\"show\"}",
+        "7203:{\"do\":\"show_cards_to\",\"men\":[\"Donnie\",\"Sal\"]}"
+      ],
+      "plans": [
+        "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1715:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3827:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "4375:draw:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3]}",
+        "5298:draw:{\"do\":\"cards_past_line\",\"cards\":[1,2,3]}",
+        "6092:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "7029:show:{\"do\":\"show\"}"
+      ],
+      "skipped": [],
+      "notScripted": [],
+      "held": [
+        "left:stack.You.10",
+        "right:fan.You",
+        "left:stack.You.13",
+        "left:stack.You.8",
+        "left:card.22",
+        "left:card.40",
+        "right:fan.You",
+        "left:card.6",
+        "left:card.19",
+        "left:card.22",
+        "left:stack.You.11",
+        "right:fan.You",
+        "left:stack.You.6"
+      ],
+      "everyTick": {
+        "minBetweenHandsM": 0.0148,
+        "minHandToHeadM": 0.2411,
+        "maxUnderFeltM": 0,
+        "maxWristErrorM": 1e-7,
+        "ticksWithoutJoints": 0,
+        "kinds": {
+          "controller": 15364
+        },
+        "maxTriggerError": 0,
+        "maxSqueezeError": 0
+      },
+      "console": [
+        "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "seed": 3,
+      "handEnded": true,
+      "endedAtTick": 8147,
+      "ticks": 8148,
+      "xrFramesStepped": 8154,
+      "happenings": [
+        "499:ante_paid",
+        "2853:move:call",
+        "4166:cards_swapped",
+        "5325:move_refused:too_few",
+        "5754:move:call",
+        "6626:move_refused:too_few",
+        "7064:move:call",
+        "8147:hand_ended"
+      ],
+      "movesRead": [
+        "499:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "2853:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "4166:{\"do\":\"cards_past_line\",\"cards\":[2,3,4]}",
+        "5325:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "5754:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "6626:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "7064:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "7547:{\"do\":\"show\"}",
+        "7550:{\"do\":\"show_cards_to\",\"men\":[\"Donnie\",\"Sal\"]}"
+      ],
+      "plans": [
+        "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1260:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "3354:draw:{\"do\":\"cards_past_line\",\"cards\":[2,3,4]}",
+        "4754:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "5380:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "6169:turn:{\"do\":\"push_stacks\",\"stacks\":2}",
+        "6760:turn:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "7275:show:{\"do\":\"show\"}"
+      ],
+      "skipped": [],
+      "notScripted": [],
+      "held": [
+        "left:stack.You.10",
+        "right:fan.You",
+        "left:stack.You.13",
+        "left:card.3",
+        "left:card.10",
+        "left:card.31",
+        "right:fan.You",
+        "left:stack.You.8",
+        "left:stack.You.11",
+        "left:stack.You.12",
+        "left:stack.You.14",
+        "right:fan.You"
+      ],
+      "everyTick": {
+        "minBetweenHandsM": -0.01332,
+        "minHandToHeadM": 0.2411,
+        "maxUnderFeltM": 0,
+        "maxWristErrorM": 1e-7,
+        "ticksWithoutJoints": 0,
+        "kinds": {
+          "controller": 16296
+        },
+        "maxTriggerError": 0,
+        "maxSqueezeError": 0
+      },
+      "console": [
+        "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "seed": 8,
+      "handEnded": true,
+      "endedAtTick": 4408,
+      "ticks": 4409,
+      "xrFramesStepped": 4415,
+      "happenings": [
+        "611:ante_paid",
+        "1832:move:check",
+        "2597:move:fold",
+        "4408:hand_ended"
+      ],
+      "movesRead": [
+        "611:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1832:{\"do\":\"knock\"}",
+        "2597:{\"do\":\"cards_past_line\",\"cards\":[0,1,2,3,4]}"
+      ],
+      "plans": [
+        "211:ante:{\"do\":\"push_stacks\",\"stacks\":1}",
+        "1487:turn:{\"do\":\"knock\"}",
+        "2147:turn:{\"do\":\"cards_past_line\",\"cards\":[]}"
+      ],
+      "skipped": [],
+      "notScripted": [],
+      "held": [
+        "left:stack.You.10",
+        "right:fan.You"
+      ],
+      "everyTick": {
+        "minBetweenHandsM": 0.05954,
+        "minHandToHeadM": 0.33092,
+        "maxUnderFeltM": 0,
+        "maxWristErrorM": 1e-7,
+        "ticksWithoutJoints": 0,
+        "kinds": {
+          "controller": 8818
+        },
+        "maxTriggerError": 0,
+        "maxSqueezeError": 0
+      },
+      "console": [
+        "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    }
+  ]
+}
