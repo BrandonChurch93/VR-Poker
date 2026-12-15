@@ -260,4 +260,34 @@ F431. sgMouthKeep is a gate by place round the mouth, near 1
       on BOTH heads and green reads 1.0 (1 in 2). My sum gave
       it 0 (never wrote it): a fault in my tool (3 in 4).
 
+## [5:34 PM MT: sgMouthKeep read: 0 on the boxes. F431 FELL. Next named]
+
+src/world/lights.ts, by git: l.1453 sgMouthD = (vHeadRestPos -
+the mouth box's middle) / its three half widths; l.1454
+sgMouthKeep = 1.0 - smoothstep(0.75, 1.15, length(sgMouthD));
+l.1344 takes the six numbers from skinSpec.mouthBox; Donnie's
+(l.168, in the block "donnie:" of l.164, grade 1.92, 2.48,
+2.28): middle (0.0, -0.084, 0.010), half widths (0.036, 0.012,
+0.018). vHeadRestPos is the point's own rest place (l.1388,
+"vHeadRestPos = position"), the frame of my boxes. By hand, on
+y alone: the under (y -0.142 to -0.124) stands 3.3 to 4.8 half
+widths off; the jaw (y -0.118 to -0.100) 1.3 to 2.8; the cheek
+(y -0.056 to -0.038) 2.3 to 3.8: all over 1.15, so the keep is
+0 on all three. My tool b7984.mask.py took it 0 and said so
+(its l.6, "NOT read for these places"): right by place.
+F431. FELL, both halves: the keep is 0 there on both heads;
+      my sum's 0 was no fault.
+FOUND by the grep: a SECOND block at the same hook uses the
+keep: l.1474 "lcMask = lcX * lcY * lcZ * lcDark * lcRed * (1.0
+- sgMouthKeep)". None of my papers holds the word lcMask (git
+grep, 0 files): it was in no sum of mine.
+NEXT, named: git show of src/world/lights.ts l.1464 to l.1484
+(the lc block: its place, lcRed, what it does to the colour).
+
+F432. The lc block's place (lcX, lcY, lcZ) holds the under's
+      box and not the cheek's; lcRed rises where red less blue
+      is high; it changes green and blue by the mask. If so
+      the read that tells the under is this block summed on
+      the 3,526 texels (1 in 2).
+
 No bar MET. Nothing named, offered or laid.
