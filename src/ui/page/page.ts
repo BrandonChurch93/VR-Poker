@@ -169,7 +169,7 @@ export const buildPage = (): PageHandle => {
       sit.disabled = false;
       hideLoading();
     }
-    panel.hidden = next === "seated";
+    panel.hidden = next === "seated" && sentence === "";
     if (!playable) for (const box of [howTo, credits]) if (box.open) box.close();
   };
   const now = (): PageState => state;
@@ -209,8 +209,8 @@ export const buildPage = (): PageHandle => {
   });
 
   // ---- Sit down ----
-  const seated = () => {
-    set("seated");
+  const seated = (answer?: { sessionRefused?: boolean }) => {
+    set("seated", answer?.sessionRefused ? copy.seated.noSession : "");
     sit.blur();
     if (probing) startProbe();
   };
