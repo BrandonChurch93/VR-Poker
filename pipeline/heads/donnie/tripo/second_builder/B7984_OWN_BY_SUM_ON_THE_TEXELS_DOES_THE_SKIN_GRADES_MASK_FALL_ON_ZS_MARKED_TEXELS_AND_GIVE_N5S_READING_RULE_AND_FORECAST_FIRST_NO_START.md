@@ -158,4 +158,57 @@ F423. Under, the knee undone at mask 1, rest and laugh: Z over
       move under 0.01 from mask 0 to 1. Cheek (outside the
       knee's place; undone only to show it): under 0.02.
 
+## [5:17 PM MT: the knee undone is home: it does NOT close the under]
+
+Two runs, 5:16 PM, by file on kept stills: b7984_knee.rest.
+reads.json and b7984_knee.laugh.reads.json, as the tool was
+pushed. All ratios BEFORE TONE, Z over the twin, medians of px.
+
+UNDER (138 px at rest, 241 at the laugh):
+    mask    rest                     laugh
+    0       0.514, 1.008, 1.014      0.516, 1.008, 1.016
+    0.5     0.511, 0.996, 1.001      0.513, 1.007, 1.013
+    0.76    0.505, 0.992, 0.999      0.512, 1.003, 1.007
+    1       0.494, 0.968, 0.971      0.507, 0.992, 1.000
+    the sum of texels: 0.454, 0.889, 0.895.
+The twin's peak channel there is red on 100 in 100 px, median
+0.580 at rest and 0.561 at the laugh, over 0.550 on 62 and 54
+in 100 px. Z's peak is red too on 100 in 100 px, median 0.298
+and 0.287, over 0.550 on 0.7 and 0.0 in 100.
+JAW: from mask 0 to 1 its ratios move 0.002 at the most.
+CHEEK: 0.002 at the most.
+
+F423. Under at mask 1: FELL (red 0.494 and 0.507, I wrote 0.44
+      to 0.48; green and blue 0.968 to 1.000, I wrote 0.86 to
+      0.93). At mask 0 as N5 read: STOOD. The twin's peak red:
+      STOOD; over 0.550 on over 90 in 100: FELL (62, 54). Z's
+      under 30 in 100: STOOD. Jaw and cheek: STOOD.
+F418. Its sum at full was NOT RUN (the way was changed, said
+      above); by the undo it would have FALLEN: the knee at
+      scale one lifts the under's green by 0.04 at rest and
+      0.016 at the laugh, of the 0.12 wanted.
+
+WHAT STANDS: the cheek's crossing is the skin grade's mask, by
+the sum of texels and the stills together (within 0.011).
+WHAT IS NOT TOLD: the under. By the lines as I read them the
+mask falls there to 0.81 and green and blue should read 0.89;
+the stills read 1.01; the lip knee at scale one does not carry
+it. Not read: the scale on rough; the felt lamp's gate (it
+adds where the direct light is low; the under faces sideways);
+the vertex colour under the jaw; whether I misread the mask's
+second term. The face's material holds no baseColorFactor in
+either head file (read 5:16 PM): that is not it.
+
+## Next, by file, forecast first
+
+(1) lights.ts 1452 to 1465 by git, read AGAIN word by word for
+the mask's second term. (2) The vertex colour (COLOR_0) of the
+points in each box on his skull, the page's rough head, by
+b7984.vcol.py (pushed with this, parsed).
+
+F424. The mask's second term is smoothstep(0.03, 0.09, red less
+      blue) of the paint as the 12 lines say; the vertex colour
+      is 1.000 on every point of the three boxes. So neither
+      tells the under, and it stays NOT TOLD.
+
 No bar MET. Nothing named, offered or laid.

@@ -1,0 +1,224 @@
+{
+ "what": "B7984 own: the lip knee undone on the twin's and Z's kept rough stills in Z's own boxes, at four masks, scale one; Z over the twin BEFORE TONE with the knee undone, beside the sum of texels",
+ "cell": "roughRest",
+ "Z": "/dev/shm/s1/b7937/ZR.ZR.rough.night.later.s3.t190.png",
+ "box cheek": {
+  "marked channel": "g",
+  "px 3 px in or deeper": 166,
+  "the sum of texels, median r, g, b (b7984_mask.reads.json)": [
+   0.9425,
+   0.4619,
+   0.9327
+  ],
+  "the peak channel BEFORE TONE as drawn: the twin (10th, median, 90th); Z": [
+   [
+    0.4356,
+    0.4653,
+    0.7497
+   ],
+   [
+    0.4041,
+    0.4337,
+    0.7551
+   ]
+  ],
+  "in 100 of px whose peak is over 0.550 as drawn: the twin; Z": [
+   27.1084,
+   26.506
+  ],
+  "which channel is the peak, in 100 of px (r, g, b): the twin; Z": [
+   [
+    100.0,
+    0.0,
+    0.0
+   ],
+   [
+    100.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "mask 0.00: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    0.9315,
+    0.4597,
+    0.9273
+   ],
+   0.4653,
+   0.4337
+  ],
+  "mask 0.50: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    0.9315,
+    0.4597,
+    0.9273
+   ],
+   0.4653,
+   0.4337
+  ],
+  "mask 0.76: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    0.9315,
+    0.4597,
+    0.9271
+   ],
+   0.4653,
+   0.4337
+  ],
+  "mask 1.00: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    0.9315,
+    0.4597,
+    0.927
+   ],
+   0.4653,
+   0.4337
+  ]
+ },
+ "box jaw": {
+  "marked channel": "b",
+  "px 3 px in or deeper": 149,
+  "the sum of texels, median r, g, b (b7984_mask.reads.json)": [
+   1.0,
+   1.0,
+   0.5014
+  ],
+  "the peak channel BEFORE TONE as drawn: the twin (10th, median, 90th); Z": [
+   [
+    0.5693,
+    0.5981,
+    0.6466
+   ],
+   [
+    0.5735,
+    0.6014,
+    0.6513
+   ]
+  ],
+  "in 100 of px whose peak is over 0.550 as drawn: the twin; Z": [
+   99.3289,
+   99.3289
+  ],
+  "which channel is the peak, in 100 of px (r, g, b): the twin; Z": [
+   [
+    100.0,
+    0.0,
+    0.0
+   ],
+   [
+    100.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "mask 0.00: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    1.0082,
+    1.0014,
+    0.5076
+   ],
+   0.5981,
+   0.6014
+  ],
+  "mask 0.50: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    1.0095,
+    1.0023,
+    0.5079
+   ],
+   0.6006,
+   0.6043
+  ],
+  "mask 0.76: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    1.01,
+    1.0025,
+    0.5079
+   ],
+   0.6022,
+   0.6061
+  ],
+  "mask 1.00: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    1.0103,
+    1.0029,
+    0.5077
+   ],
+   0.6038,
+   0.608
+  ]
+ },
+ "box under": {
+  "marked channel": "r",
+  "px 3 px in or deeper": 138,
+  "the sum of texels, median r, g, b (b7984_mask.reads.json)": [
+   0.4535,
+   0.8887,
+   0.8953
+  ],
+  "the peak channel BEFORE TONE as drawn: the twin (10th, median, 90th); Z": [
+   [
+    0.4996,
+    0.5799,
+    0.6873
+   ],
+   [
+    0.2302,
+    0.2983,
+    0.3686
+   ]
+  ],
+  "in 100 of px whose peak is over 0.550 as drawn: the twin; Z": [
+   62.3188,
+   0.7246
+  ],
+  "which channel is the peak, in 100 of px (r, g, b): the twin; Z": [
+   [
+    100.0,
+    0.0,
+    0.0
+   ],
+   [
+    100.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "mask 0.00: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    0.5136,
+    1.0084,
+    1.0138
+   ],
+   0.5799,
+   0.2983
+  ],
+  "mask 0.50: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    0.5106,
+    0.9963,
+    1.0014
+   ],
+   0.5809,
+   0.2983
+  ],
+  "mask 0.76: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    0.5048,
+    0.9923,
+    0.9985
+   ],
+   0.5815,
+   0.2983
+  ],
+  "mask 1.00: Z over the twin BEFORE TONE, the knee undone: median r, g, b; the twin's peak undone, median; Z's": [
+   [
+    0.4935,
+    0.9676,
+    0.9712
+   ],
+   0.582,
+   0.2983
+  ]
+ }
+}
