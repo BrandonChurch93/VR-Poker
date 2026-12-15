@@ -185,3 +185,7 @@
 ## 2:19 PM Dec 15: n32 run; n34 cut behind n33
 - MEASURED: n32 99d370ca73d0: files 279, exit 0 276; tests passed 2636, failed 4, skipped 0, todo 0, expected fail 8; red files so far: shop.flareglow.browser men.pacestep scene.donnie.mouth-inside (each red on the top 68f01c26).
 - MEASURED: n34 77c42089e9fa = n33 + Donnie head mend 9 4e920f414; no conflict; make-parts --check OK, 359 stand-in rows. UNTESTED.
+
+## 2:37 PM Dec 15: n32 run
+- MEASURED: n32 99d370ca73d0: files 344, exit 0 337; tests passed 3400, failed 10, skipped 0, todo 0, expected fail 9; red files so far: shop.flareglow.browser men.pacestep scene.donnie.mouth-inside tools.media world.donnie.eyewhite world.donnie.laugh-lip-r255.browser world.donnie.forehead-r240.browser 
+- MEASURED: tests/world.donnie.laugh-lip-r255.browser 2 failed in 29 s with "Target page, context or browser has been closed" (2 of 2 on n29 and on the top); to run again alone. Mail (1992) 2:27 PM.
