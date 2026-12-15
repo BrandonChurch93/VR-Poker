@@ -55,3 +55,9 @@
 - MEASURED on it: 113 test files, 111 exit 0; 1,165 passed, 2 failed (the old two), 1 expected fail. Parts that pass 1,470 of 1,838.
 - In test: scratch/joiner-n7-candidate d6a40107 (third reader 9874feee70, gates bac7d0b1, Donnie's head 62bda055f, sound 8a7f3afe, second table dcf7b2c1); parts 1,472 of 1,838; 116 files queued.
 - Open with the lead: dec71767d (three head rows; B480 (5) against B8030). A headset: UNKNOWN.
+
+## 5:08 AM MT: the lighter held back, the fifth candidate in test
+- MEASURED: candidate d6a40107 turned tests/shop.rocketlow red (1 failed of 3). Read back: cb27236b + the third reader's 9874feee70 alone (058e29860b) 1 failed, 2 passed; cb27236b alone 3 of 3. The lighter's hold is not joined. STATED by the third reader: the row's place LOW stands 2 cm from a side table's keep-out; the shop moved the place in a75f0742, which sits on a commit he does not offer yet; asked for it on its own branch.
+- MEASURED: scratch/joiner-n8-candidate 8899b3238b8c = cb27236b + gates bac7d0b1, Donnie's head 62bda055f (skin), second table dcf7b2c1 (offer 3 mended), sound 8a7f3afe; the PLAYED files made again. Build exit 0; make-parts --check exit 0; parts that pass 1,471 of 1,838 (table 29 of 30). 116 files queued; at this hour 47 run, all exit 0, 463 passed, 1 expected fail; men.reach 10 of 10.
+- Behind it: scratch/joiner-n9-candidate e0a204eb (Donnie's head 822f8d705, mend 4).
+- Free disk 1,297 MB (floor 1,000). A headset: UNKNOWN.
