@@ -12,6 +12,7 @@ import type { ManName } from "../game/events";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { eyesOf } from "../scenes/table/layout";
+import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { isManName, secondsToTicks } from "./catalog";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 import { lensOf, manInLens } from "./printpicture";
@@ -60,7 +61,7 @@ export const actOfThrownThing = (thing: Pick<Thing, "kind" | "data">, man: ManNa
       return { use: { item: "firecrackers", kind: "throw_single", man, ...(typeof thing.data?.made === "string" && thing.data.made.length > 0 ? { cracker: thing.data.made } : {}) } };
     case "glass":
       // A glass with drink in it: the drink is in his face. An empty one bounces off him.
-      return typeof thing.data?.fill === "number" && thing.data.fill > 0 ? { hand: { kind: "drink_splash", man } } : { hand: { kind: "throw_other", man } };
+      return typeof thing.data?.fill === "number" && thing.data.fill > 0 ? { hand: { kind: "drink_splash", man, soundId: "liquid.thrown" } } : { hand: { kind: "throw_other", man } };
     default:
       // "Throws a thing that bounces off him" (section 6): any other thing of the room or of the eighteen.
       return { hand: { kind: "throw_other", man } };
@@ -90,8 +91,11 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
     const key = `${row.id}@${letGoAt}`;
     if (heard.has(key)) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
-    const act = thing ? actOfThrownThing(thing, row.on) : null;
+    let act = thing ? actOfThrownThing(thing, row.on) : null;
     if (!act) continue;
+    // The ball off Sal's HEAD is its own row of the rule (use.ball.head.sal; src/shop/items.ts): the place the
+    // table says it hit him is on his head as drawn, grown by the ball's own radius and BALL_ON_HEAD_M.
+    if ("use" in act && act.use.item === "ball" && act.use.kind === "throw_at_man" && row.on === "Sal" && ballOnHead(world, "Sal", row.at)) act = { use: { ...act.use, hitHead: true } };
     heard.add(key);
     out.push({ thing: row.id, letGoAt, man: row.on, act });
   }
@@ -332,6 +336,22 @@ const outOfHead = (h: DrawnHead, at: Vec3, margin: number): number => {
   return Math.hypot(d[0] / (h.halfM[0] + margin), d[1] / (h.halfM[1] + margin), d[2] / (h.halfM[2] + margin));
 };
 
+/** How far outside a man's head as drawn the place a ball hit him may be and still be on his head, over the ball's radius, metres. */
+export const BALL_ON_HEAD_M = 0.03;
+/** The pink ball's radius (the table's kind `ball` is 60 mm across; tests/shop.ballhead.test.ts holds the two equal). */
+export const BALL_RADIUS_M = 0.03;
+/**
+ * Whether the place a ball hit a man is on his head AS DRAWN (world.men.<man>.headDrawn): inside its ellipsoid
+ * grown by the ball's radius and BALL_ON_HEAD_M. A man whose system writes no drawn head has no head here: the
+ * hit is on his body.
+ */
+export const ballOnHead = (world: Readonly<World>, man: ManName, at: unknown): boolean => {
+  if (!isPlace(at)) return false;
+  const h = drawnHeadOf(world, man, at);
+  if (h === null || h === FAR) return false;
+  return outOfHead(h, at, BALL_RADIUS_M + BALL_ON_HEAD_M) <= 1;
+};
+
 /**
  * The man at whom a thing at this place is: the nearest whose head is within HEAD_REACH_M, or null. A man's head
  * here is the middle of his head AS DRAWN where his system writes one (headDrawn.p; all three since Dec 8, 2026),
@@ -382,6 +402,8 @@ export interface WorkMemory {
   /** What each hand held on the last tick, and the tick each man's thing was last heard taken hold of, by thing id. */
   heldWas: Record<HandSide, string | null>;
   grabbedAt: Map<string, number>;
+  /** The boombox's key each hand's index fingertip was on at the last tick (src/shop/boomkeys.ts): a press is heard once. */
+  keyOn: KeysOn;
 }
 export const newWorkMemory = (): WorkMemory => ({
   armed: { left: null, right: null },
@@ -398,6 +420,7 @@ export const newWorkMemory = (): WorkMemory => ({
   slowOn: { left: null, right: null },
   heldWas: { left: null, right: null },
   grabbedAt: new Map(),
+  keyOn: newKeysOn(),
 });
 
 /**
@@ -665,6 +688,9 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     }
     mem.at.set(id, man);
   }
+  // The boombox's keys under a fingertip (kit/13-SHOP.md, section 5: "Press play, stop, eject").
+  const pressed = keysPressed(world, mem.keyOn);
+  for (let i = 0; i < pressed.length; i++) out.push(pressed[i]);
   return out;
 };
 
@@ -687,7 +713,7 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): { man: ManN
     const key = `${row.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
     if (mem.poured.has(key)) continue;
     mem.poured.add(key);
-    out.push({ man, act: thing.kind === "whiskey_bottle" ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man } } });
+    out.push({ man, act: thing.kind === "whiskey_bottle" ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
   }
   return out;
 };

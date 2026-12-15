@@ -14,6 +14,8 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { root, at, git, config } from "./paths.mjs";
+import { NAMES as PREVIEW_NAMES } from "./previewcheck-plan.mjs";
+import { checkPreview } from "../previewcheck.mjs";
 import { sectionOf, determinismLine, hostcheckLine, emulatorFresh, emulatorLine, asItWas } from "./gate2.mjs";
 
 const short = (s, n = 220) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
@@ -54,6 +56,33 @@ export const keptLine = (tracked, cfg, key, fill = {}) => {
   if (!pattern) return r3(FAIL, `config export.files has no name "${key}"`);
   const found = keptOf(tracked, pattern, fill);
   return found.length ? r3(PASS, `${found.length} kept: ${short(found.slice(-2).join("; "), 200)}`) : r3(FAIL, `no tracked file is named "${String(pattern).replace(/<([^>]+)>/g, (m, n) => (fill[n] !== undefined && !(fill[n] instanceof RegExp) ? fill[n] : m))}" (export.files.${key})`);
+};
+
+/**
+ * kit/09-QA-GAUNTLET.md, "The film, sound and card": "frames equal length times rate; H.264 with AAC; plays on a
+ * phone; captions on; the mixed sound of its take", of "the last preview of a whole hand" (kit/08, Phase 8): one
+ * line for each, with kit/08's "one whole hand with banter and several gags" and kit/07's tier, size and length.
+ * `check(file)` reads one tracked file (tools/previewcheck.mjs). With no preview tracked every line fails.
+ */
+export const previewCheckLines = (tracked, cfg, check) => {
+  const head = "the last preview of a whole hand";
+  const pattern = cfg.export?.files?.previewWholeHand;
+  const found = pattern ? keptOf(tracked, pattern).sort() : [];
+  const all = (words) => PREVIEW_NAMES.map((n) => [`${head}: ${n}`, r3(FAIL, words)]);
+  if (!found.length) return all(`no tracked file is named "${pattern}" (export.files.previewWholeHand): there is no preview to check`);
+  const file = found[found.length - 1];
+  let lines;
+  try {
+    lines = check(file);
+  } catch (e) {
+    return all(short(`${file}: not read: ${String(e?.message ?? e).split("\n")[0]}`, 300));
+  }
+  const by = new Map(lines.map((l) => [l.name, l]));
+  return PREVIEW_NAMES.map((n) => {
+    const l = by.get(n);
+    if (!l) return [`${head}: ${n}`, r3(FAIL, `${file}: the check printed no such line`)];
+    return [`${head}: ${n}`, r3(l.state === "PASS" ? PASS : l.state === "FAIL" ? FAIL : NONE, short(`${file.split("/").pop()}: ${l.words}`, 440))];
+  });
 };
 
 /** True when a parsed record names the approved picture `key` (the `key` of a tools/compare.mjs record, at any depth). */
@@ -736,6 +765,7 @@ export const laterPhase = (phase, ctx) => {
     put("each unit's final number and state from the frozen build", finalScoresLine(ctx.progress, Object.keys(cfg.units)));
     put("gauntlet evidence: a result for every row of kit/09-QA-GAUNTLET.md", gauntletLine(ctx.progress, gauntletRows(text(at("kit", "09-QA-GAUNTLET.md")))));
     put("`parts/PARTS.json`: every part `built` or `fallback`", registerLine(json(at("parts", "PARTS.json"))));
+    for (const [name, r] of previewCheckLines(tracked, cfg, (f) => checkPreview({ file: at(f) }))) put(name, r);
     const delivered = ["previewWholeHand", "unitStill"].flatMap((k) => keptOf(tracked, cfg.export?.files?.[k] || "\u0000", {}));
     const sized = delivered.filter((f) => tracked.includes(`${f}.record.json`) && statSync(at(f)).size > 0);
     ctx.say(delivered.length > 0 && sized.length === delivered.length && existsSync(at("FILMING.md")), "files delivered with measured sizes", delivered.length ? `${sized.length} of ${delivered.length} delivered files have a record beside them; FILMING.md ${existsSync(at("FILMING.md")) ? `${statSync(at("FILMING.md")).size} bytes` : "missing"}` : "no preview of a whole hand and no unit still is tracked, so nothing is delivered to measure");

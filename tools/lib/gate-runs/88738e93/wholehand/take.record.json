@@ -1,0 +1,85 @@
+{
+  "made": "Dec 15, 2026, 8:14 AM MT",
+  "agent": "lead",
+  "commit": "155351976",
+  "code": {
+    "tools/wholehand.mjs": "89885b9a0e150a78308811d97ccc274950a9e7d2d10ac36d3cf453e09ac16ae3",
+    "tools/lib/cli.mjs": "fd52153d0efd129196abd277b293598e9bded420839e83f0b5f01298b6156241"
+  },
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "the take of one whole hand with banter and several gags",
+  "preset": "hand.whole",
+  "seed": 1987,
+  "takeSha256": "0ddfa64a3d0cb58814193992e1e88b7a06eac34f780e9fe0da5d63503a1e2c4f",
+  "bytes": 130335125,
+  "seconds": 126,
+  "sameAsTheGamesWriterWithNoGag": true,
+  "handEndedAt": 7240,
+  "handStarted": 0,
+  "gagsEndAt": 6960,
+  "ticks": 7560,
+  "tickHz": 60,
+  "gags": [
+    {
+      "done": 2,
+      "steps": 2,
+      "name": "use.darts.bull",
+      "tick": 480
+    },
+    {
+      "done": 2,
+      "steps": 2,
+      "name": "hands.peanut.vince",
+      "tick": 1800
+    },
+    {
+      "done": 2,
+      "steps": 2,
+      "name": "use.camera.shot.donnie",
+      "tick": 3120
+    },
+    {
+      "done": 1,
+      "steps": 1,
+      "name": "hands.pat.sal",
+      "tick": 4440
+    },
+    {
+      "done": 2,
+      "steps": 2,
+      "name": "use.boombox.play",
+      "tick": 5400
+    }
+  ],
+  "events": [
+    "buy.card",
+    "buy.darts",
+    "use.darts.bull",
+    "buy.peanuts",
+    "hands.peanut.vince",
+    "buy.camera",
+    "use.camera.shot.donnie",
+    "hands.pat.sal",
+    "buy.boombox",
+    "use.boombox.play"
+  ],
+  "bought": [
+    "darts",
+    "peanuts",
+    "camera",
+    "boombox"
+  ],
+  "lines": 41,
+  "refused": 0,
+  "notes": [],
+  "faults": []
+}
