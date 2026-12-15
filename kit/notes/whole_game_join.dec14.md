@@ -1563,3 +1563,8 @@ the emulator's package by name only as package.json names it (no file of node_mo
 one option's name must be checked: then that one file's lines by grep with `timeout 8`); a grep of
 "setHead", "pump", "installEmulator" in tests/tools.emulator.test.ts and tests/engine.headset.test.ts
 for the calls a test has. No start, no test typed.
+
+One more read NAMED before it is made (no new clock read; after the push of dde3d8e6): the emulator's
+own file is of the repo, not of a package: tools/emulator/xr-emulator.ts (331 lines; copied out by
+`git show` to /dev/shm/b7998, not yet read) and tools/emulator/README.md by grep for "pose", "head",
+"visibility", "session". Read by `sed -n` and grep; none a run.
