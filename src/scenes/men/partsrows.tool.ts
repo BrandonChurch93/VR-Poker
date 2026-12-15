@@ -89,6 +89,8 @@ type Answer = { state: "built" | "stand-in"; kind: string; files: string[]; note
 const answers = new Map<string, Answer>();
 /** Rows a test of record holds as they are: tests/scene.men.heads.test.ts, "the parts list keeps the two heads' rows at stand-in". */
 const HELD_BY_A_TEST: ReadonlySet<string> = new Set(["vince.head", "donnie.head"]);
+/** The three head rows are the head builder's by the lead's word (B8028 rule i, B8030; his mail of 2:44 AM MT, Dec 15, 2026). */
+const THE_HEAD_BUILDERS: ReadonlySet<string> = new Set(["sal.head", "vince.head", "donnie.head"]);
 const untouched: { id: string; why: string }[] = [];
 
 const registerText = readFileSync("parts/PARTS.json", "utf8");
@@ -140,8 +142,12 @@ for (const [unit, { man, played, own }] of Object.entries(UNITS)) {
       untouched.push({ id: row.id, why: `group ${row.group}: the world's (src/world), not the men's builder's` });
       continue;
     }
+    if (THE_HEAD_BUILDERS.has(row.id) && !HELD_BY_A_TEST.has(row.id)) {
+      untouched.push({ id: row.id, why: "the head builder's row (the lead gave him the three head rows): not the men's builder's to write" });
+      continue;
+    }
     if (HELD_BY_A_TEST.has(row.id)) {
-      untouched.push({ id: row.id, why: "the real head is what the game loads and no call flags it, but tests/scene.men.heads.test.ts (a test of record, B480 (5), not the men's builder's file) holds this row at stand-in with no file until the joiner's check has passed: the joiner's to move, with that test" });
+      untouched.push({ id: row.id, why: "the head builder's row; the real head is what the game loads and no call flags it, but tests/scene.men.heads.test.ts (a test of record, B480 (5), not the men's builder's file) holds this row at stand-in with no file until the joiner's check has passed: the joiner's to move, with that test" });
       continue;
     }
     if (row.state !== "stand-in" || row.files.length) throw new Error(`${row.id} is not an untouched stand-in: this tool writes a row once`);
