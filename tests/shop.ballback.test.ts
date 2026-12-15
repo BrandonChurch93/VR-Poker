@@ -3,11 +3,11 @@
 // has said it", G3.m09 Vince "he rolls it back across the felt"; kit/addenda/001-shop-lines.md: within reach of a
 // free hand, Sal never).
 //
-// THE TABLE'S HALF OF THE GIVING BACK IS NOT BUILT on this tree: the shop names the caught ball for one tick in
-// world.shop.back with the place and the speed it leaves the man with, and the table of this tree reads no such
-// list. Row (4) MEASURES the table as it is. In rows (5) and (6) THE TEST'S OWN HAND plays that half (it sets the
-// named ball in the air at the row's place with the row's speed, by the table's own wake), and the table's own
-// rules carry the ball from there. The taking away of the caught ball is the table's own (its 519fbec2f8).
+// THE TABLE'S HALF OF THE GIVING BACK is the table's own (src/scenes/table/bought.ts, stepBought, its bc714a3941 of
+// Dec 15, 2026): the shop names the caught ball for one tick in world.shop.back with the place and the speed it
+// leaves the man with; the table sets it in the air there on its next step, and the table's own rules carry the
+// ball from there. No hand of the test plays any of it in rows (4) to (6). The taking away of the caught ball is
+// the table's own too (its 519fbec2f8).
 // NO MAN'S ARM MOVES for a catch or a throw in any row: the men's bodies are not the shop's.
 // Asserted by ticks; no wall time.
 import { describe, expect, it } from "vitest";
@@ -18,7 +18,7 @@ import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { TABLE } from "../src/scenes/table/layout";
 import { KINDS, qLying, yawOf } from "../src/scenes/table/kinds";
-import { footprintHolds, SIM, wake } from "../src/scenes/table/things";
+import { footprintHolds, SIM } from "../src/scenes/table/things";
 import { askBallCatch, BALL_CATCH, BALL_FALL_MPS2, ballBackOf, ballCatchHand, ballStep, feltThingsOf, freeRun, heldBallsOf, newBallMemory, placeHeldBallsInList, type BallBack, type FeltKinds, type FeltThing } from "../src/shop/ballback";
 import { drawnThings, MAX_DRAWN_THINGS } from "../src/shop/things";
 
@@ -178,9 +178,9 @@ describe("the catch and the giving back by their own steps (no night)", () => {
 /**
  * The real night (night.later, seed 1987): the ball is bought by the card's own press, the left hand takes it by
  * the hands' own take and tosses it at the man by the hands' own toss (as tests/shop.catch.test.ts does the dart).
- * `tableHalf`: the test's hand sets a ball named in world.shop.back in the air at the row's place and speed.
+ * The table's read of world.shop.back is the table's own: the test sets nothing.
  */
-const thrownAt = (man: Man, tableHalf: boolean, ticks = 900) => {
+const thrownAt = (man: Man, ticks = 900) => {
   const night = startNight({ preset: "night.later", seed: 1987 });
   const world = night.engine.world as World;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
@@ -247,15 +247,6 @@ const thrownAt = (man: Man, tableHalf: boolean, ticks = 900) => {
       const felt = feltThingsOf(world, id!, TABLE.feltY, TABLE.feltRadius, kindSizeOf);
       const flat = Math.hypot(row.v[0], row.v[2]);
       backs.push({ tick: now, row: { id: row.id, p: [...row.p] as Vec3, v: [...row.v] as Vec3 }, freeM: flat > 0 ? freeRun([row.p[0], row.p[2]], [row.v[0] / flat, row.v[2] / flat], BALL_CATCH.roll.farM, felt) : 0, onFelt: felt.length });
-      if (tableHalf && t.where === "away") {
-        // The table's part, played: in the air there, with that speed, awake, in no hand.
-        t.where = "air";
-        t.p = [...row.p] as Vec3;
-        t.v = [...row.v] as Vec3;
-        t.w = [0, 0, 0];
-        t.heldBy = null;
-        wake(t);
-      }
     }
   }
   const events = night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => ({ event: e.event, tick: e.raisedTick }));
@@ -355,9 +346,9 @@ describe("Vince's roll finds the way that runs farthest free", () => {
 });
 
 describe("the catch in the real night: the player's own hand throws the bought ball at a man", () => {
-  it("(4) the table AS IT IS: the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, and the giving back is said once; this table reads no world.shop.back, so the ball stays in his hand", () => {
-    const got = thrownAt("Donnie", false);
-    const told = `the table as it is, ${toldOf("Donnie", got)}`;
+  it("(4) the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, the giving back is said once, and BY THE TABLE'S OWN READ it is in the air again on the next tick, where the shop said, a thing of the room; it is drawn in his hand no tick longer", () => {
+    const got = thrownAt("Donnie");
+    const told = toldOf("Donnie", got);
     console.log(`MEASURED ${told}`);
     const hit = got.hits.find((h) => h.on === "Donnie")!;
     expect(hit, told).toBeDefined();
@@ -367,15 +358,21 @@ describe("the catch in the real night: the player's own hand throws the bought b
     expect(got.events.some((e) => e.event === "use.ball.hit.donnie"), told).toBe(false);
     expect(got.sounds.filter((s) => s.id === "catch.palm").map((s) => s.tick), told).toEqual([hit.tick + 1]);
     expect(got.backs.length, told).toBe(1);
-    // NOT BUILT on this tree (the table's half): the day the table reads world.shop.back this row turns and is made firm.
-    expect(got.ended, told).toBe("away");
+    const back = got.backs[0]!;
+    // The table's read: on its next step the ball is in the air, one step of the table's own on from the place said.
+    expect(got.airAt, told).toBe(back.tick + 1);
+    const first = got.way.find((w) => w.tick === back.tick + 1)!;
+    expect(first.where, told).toBe("air");
+    const stepM = Math.hypot(...back.row.v) / hz;
+    expect(Math.hypot(first.p[0] - back.row.p[0], first.p[1] - back.row.p[1], first.p[2] - back.row.p[2]), told).toBeLessThanOrEqual(stepM * 1.5);
+    expect(got.ended, told).not.toBe("away");
     expect(got.drawn.length, told).toBeGreaterThan(0);
-    expect(got.drawn[got.drawn.length - 1]!.tick, told).toBe(got.world.tick - 1);
+    expect(got.drawn[got.drawn.length - 1]!.tick, told).toBe(back.tick);
   });
 
-  it("(5) the table's half played: Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way", () => {
-    const got = thrownAt("Donnie", true);
-    const told = `the table's half played, ${toldOf("Donnie", got)}`;
+  it("(5) Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way", () => {
+    const got = thrownAt("Donnie");
+    const told = toldOf("Donnie", got);
     console.log(`MEASURED ${told}`);
     const hit = got.hits.find((h) => h.on === "Donnie")!;
     expect(hit, told).toBeDefined();
@@ -414,9 +411,9 @@ describe("the catch in the real night: the player's own hand throws the bought b
     expect(got.endP[2], told).toBeGreaterThan(0.3);
   });
 
-  it("(6) the table's half played: Vince catches it, has it holdSeconds and rolls it on the felt from before him toward the player, meeting no man; A LACK: on this night's full felt it stops among the things on it and does not come to the player's edge", () => {
-    const got = thrownAt("Vince", true);
-    const told = `the table's half played, ${toldOf("Vince", got)}`;
+  it("(6) Vince catches it, has it holdSeconds and rolls it on the felt from before him toward the player, meeting no man; A LACK: on this night's full felt it stops among the things on it and does not come to the player's edge", () => {
+    const got = thrownAt("Vince");
+    const told = toldOf("Vince", got);
     console.log(`MEASURED ${told}`);
     const hit = got.hits.find((h) => h.on === "Vince")!;
     expect(hit, told).toBeDefined();
@@ -453,7 +450,7 @@ describe("the catch in the real night: the player's own hand throws the bought b
   });
 
   it("(7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before", () => {
-    const got = thrownAt("Sal", false, 300);
+    const got = thrownAt("Sal", 300);
     const told = toldOf("Sal", got);
     console.log(`MEASURED ${told}`);
     expect(got.hits.some((h) => h.on === "Sal"), told).toBe(true);

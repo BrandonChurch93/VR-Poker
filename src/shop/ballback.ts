@@ -15,9 +15,9 @@
 // use.ball.catch.<man>, src/shop/items.ts), else it bounced off him as before (hit.body, use.ball.hit.<man>).
 // While he has it the shop draws it in his hand (world.shop.ballHeld, placeHeldBallsInList). Then it is given
 // back: named for one tick in world.shop.back with the place and the speed it leaves him with.
-// THE TABLE'S HALF (asked of the table's builder Dec 15, 2026, 1:24 PM MT): a thing named in world.shop.back that
-// is bought and away is set in the air at `p` with speed `v`, awake, in no hand. The shop keeps the ball in his
-// hand as drawn until the table has done so; with no such table the ball stays in his hand.
+// THE TABLE'S HALF (src/scenes/table/bought.ts, stepBought; the table's bc714a3941 of Dec 15, 2026): a thing named
+// in world.shop.back that is bought and away is set in the air at `p` with speed `v`, awake, in no hand, on the
+// table's next step. The shop keeps the ball in his hand as drawn until the table has done so.
 // NOT HERE: no man's arm moves for the catch or the throw (the men's); which of his hands holds a thing of his own
 // is not read (a hand at rest on the rail is taken as free).
 import type { Thing, Vec3, World } from "../core/world";
