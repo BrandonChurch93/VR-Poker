@@ -1,5 +1,5 @@
 // The 22 rows of "The product" in kit/09-QA-GAUNTLET.md, each with what this machine measured on one commit.
-// Run it as: node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/<top>/phase8.txt [--nightsheet FILE] [--captions FILE,FILE] [--reading DIR] [--emulator FILE,FILE] [--no-browser] [--out DIR]
+// Run it as: node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/<top>/phase8.txt [--nightsheet FILE] [--captions FILE,FILE] [--reading DIR] [--emulator FILE,FILE] [--page FILE,FILE] [--no-browser] [--out DIR]
 //
 // It measures nothing by eye and nothing at the live address. For a row it gathers:
 //   - the lines of a Phase 8 gate run that are the row's own check (given with --gate, read by their names);
@@ -13,6 +13,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { emulatorEvidence, CONTROLLERS_LACK, SEAT_LACK } from "./qa-emulator.mjs";
+import { pageEvidence, rowOf, PAGE_ROWS } from "./qa-page.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const LIVE = "not measured at the live address";
@@ -174,7 +175,7 @@ const run = () => {
   const value = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : "");
   const gateFile = value("--gate");
   if (!gateFile || !existsSync(resolve(root, gateFile))) {
-    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--captions <caption-night records, with commas>] [--reading <the folder of tools/reading.mjs>] [--emulator <records of tools/emulator/hands-play.mjs --input controller and tools/emulator/seat.mjs, with commas>] [--no-browser] [--out DIR]");
+    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--captions <caption-night records, with commas>] [--reading <the folder of tools/reading.mjs>] [--emulator <records of tools/emulator/hands-play.mjs --input controller and tools/emulator/seat.mjs, with commas>] [--page <records of tools/pagestills.mjs, tools/keyboardpass.mjs and tools/reviewmenu.mjs, with commas>] [--no-browser] [--out DIR]");
     return 2;
   }
   const noBrowser = args.includes("--no-browser");
@@ -215,6 +216,9 @@ const run = () => {
   const emulatorRecords = value("--emulator").split(",").filter(Boolean).map((f) => readJson(resolve(root, f))).filter(Boolean);
   const emuControllers = emulatorRecords.find((r) => r.emulator?.input === "controller") ?? null;
   const emuSeat = emulatorRecords.find((r) => Array.isArray(r.sessions)) ?? null;
+  // --page FILE[,FILE]: the records of tools/pagestills.mjs (row 16), tools/keyboardpass.mjs (row 17) and
+  // tools/reviewmenu.mjs (row 18).
+  const pageRecords = value("--page").split(",").filter(Boolean).map((f) => ({ file: f, record: readJson(resolve(root, f)) })).filter((x) => x.record);
   // A record made on an earlier commit is read as this commit's only when git says the game's own files (src,
   // public, config, script) are the same in both: then only papers and tools were committed since.
   const sameGameAs = (commit) => {
@@ -264,6 +268,15 @@ const run = () => {
       out.lacks = [...out.lacks.filter((l) => l !== CONTROLLERS_LACK && l !== SEAT_LACK), ...e.lacks];
       const of = [emuControllers, emuSeat].filter((r) => r && sameGameAs(r.commit) && !head.startsWith(r.commit) && !String(r.commit).startsWith(head)).map((r) => r.commit);
       if (e.lines.length) out.evidence = [...e.lines.map((l) => short(l, 700)), ...(of.length ? [`the emulator's records were made on commit ${[...new Set(of)].join(" and ")}, whose src, public, config and script are the same as this commit's`] : [])];
+      if (e.red) out.verdict = "FAIL";
+    }
+    if (PAGE_ROWS[row.n]) {
+      const kept = pageRecords.find((x) => rowOf(x.record) === row.n) ?? null;
+      const given = kept ? kept.record : null;
+      const e = pageEvidence(row.n, given && sameGameAs(given.commit) ? { ...given, commit: head } : given, head, kept ? kept.file : "");
+      out.lacks = [...out.lacks.filter((l) => l !== PAGE_ROWS[row.n].lack), ...e.lacks];
+      const older = given && sameGameAs(given.commit) && !head.startsWith(given.commit) && !String(given.commit).startsWith(head);
+      if (e.lines.length) out.evidence = [...e.lines.map((l) => short(l, 700)), ...(older ? [`the record was made on commit ${given.commit}, whose src, public, config and script are the same as this commit's`] : [])];
       if (e.red) out.verdict = "FAIL";
     }
     return out;

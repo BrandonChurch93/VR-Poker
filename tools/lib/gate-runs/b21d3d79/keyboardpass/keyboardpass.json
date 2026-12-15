@@ -1,0 +1,271 @@
+{
+ "what": "kit/09-QA-GAUNTLET.md, row 17: the page by keyboard only",
+ "label": "MEASURED on this machine by tools/keyboardpass.mjs",
+ "when": "Dec 15, 2026, 10:45 AM MT",
+ "commit": "337004f2b",
+ "from": "this tree at 337004f2b, its dist as `npm run -s build` left it (Dec 15, 2026, 10:44 AM MT) and served from this machine: not the live address",
+ "liveAddress": false,
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "browser": {
+  "path": "/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "version": "Google Chrome for Testing 159.0.8154.6"
+ },
+ "keys": [
+  "Tab",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Enter",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Escape",
+  "Tab",
+  "Space",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Tab",
+  "Enter",
+  "Shift+Tab",
+  "Shift+Tab",
+  "Enter",
+  "KeyW",
+  "KeyH",
+  "KeyL held"
+ ],
+ "stills": [
+  "out/work/keyboardpass/keyboard.first.png",
+  "out/work/keyboardpass/keyboard.how-to.png",
+  "out/work/keyboardpass/keyboard.credits-box.png",
+  "out/work/keyboardpass/keyboard.seated.png",
+  "out/work/keyboardpass/keyboard.help.png",
+  "out/work/keyboardpass/keyboard.left.png"
+ ],
+ "lines": [
+  {
+   "state": "PASS",
+   "name": "every control reached",
+   "words": "Tab reached all 3 controls of the first view (sit, how-open, credits-open) and 3 inside the two cards"
+  },
+  {
+   "state": "PASS",
+   "name": "every control worked",
+   "words": "Enter opened how-open and Escape closed it; Space opened credits-open and Enter on its Close closed it; Enter on \"Sit down\" seated the player; in the seat W, then H opened the help and L held left the table (left); the page shows \"Sit down\" again with the focus on it; no mouse was used"
+  },
+  {
+   "state": "PASS",
+   "name": "each has an accessible name",
+   "words": "sit: \"Sit down at the table and start the night\"; how-open: \"How to play\"; credits-open: \"Credits\"; how-to close: \"Close\"; how-to: \"How to play\"; credits-box close: \"Close\""
+  },
+  {
+   "state": "PASS",
+   "name": "each shows focus",
+   "words": "6 controls, each with a solid outline when the keyboard is on it (3px)"
+  },
+  {
+   "state": "PASS",
+   "name": "no surface pure black or pure white",
+   "words": "none in the first view, the card how-to, the card credits-box, the seated page: every colour of every shown part of the page was read (the game's own picture is not a page surface and is not read)"
+  },
+  {
+   "state": "PASS",
+   "name": "no em dash or exclamation point in `src/copy.ts`",
+   "words": "none in the 169 texts of src/copy.ts, and no em dash in the file"
+  }
+ ],
+ "last": "Keyboard pass: PASS, 6 lines.",
+ "read": {
+  "first": {
+   "controls": [
+    {
+     "id": "sit",
+     "name": "Sit down at the table and start the night"
+    },
+    {
+     "id": "how-open",
+     "name": "How to play"
+    },
+    {
+     "id": "credits-open",
+     "name": "Credits"
+    }
+   ],
+   "tabbed": [
+    {
+     "id": "sit",
+     "name": "Sit down at the table and start the night",
+     "ring": {
+      "style": "solid",
+      "width": "3px",
+      "colour": "rgb(255, 217, 138)"
+     }
+    },
+    {
+     "id": "how-open",
+     "name": "How to play",
+     "ring": {
+      "style": "solid",
+      "width": "3px",
+      "colour": "rgb(255, 217, 138)"
+     }
+    },
+    {
+     "id": "credits-open",
+     "name": "Credits",
+     "ring": {
+      "style": "solid",
+      "width": "3px",
+      "colour": "rgb(255, 217, 138)"
+     }
+    },
+    {
+     "id": "sit",
+     "name": "Sit down at the table and start the night",
+     "ring": {
+      "style": "solid",
+      "width": "3px",
+      "colour": "rgb(255, 217, 138)"
+     }
+    },
+    {
+     "id": "how-open",
+     "name": "How to play",
+     "ring": {
+      "style": "solid",
+      "width": "3px",
+      "colour": "rgb(255, 217, 138)"
+     }
+    },
+    {
+     "id": "credits-open",
+     "name": "Credits",
+     "ring": {
+      "style": "solid",
+      "width": "3px",
+      "colour": "rgb(255, 217, 138)"
+     }
+    }
+   ]
+  },
+  "dialogs": [
+   {
+    "opener": "how-open",
+    "key": "Enter",
+    "opened": true,
+    "focusInside": true,
+    "controls": [
+     {
+      "id": "how-to close",
+      "name": "Close",
+      "ring": {
+       "style": "solid",
+       "width": "3px",
+       "colour": "rgb(255, 217, 138)"
+      }
+     },
+     {
+      "id": "how-to",
+      "name": "How to play",
+      "ring": {
+       "style": "solid",
+       "width": "3px",
+       "colour": "rgb(255, 217, 138)"
+      }
+     }
+    ],
+    "closedBy": "Escape",
+    "closed": true,
+    "focusBack": true,
+    "dialog": "how-to",
+    "shownInside": [
+     {
+      "id": "how-to close",
+      "name": "Close"
+     }
+    ]
+   },
+   {
+    "opener": "credits-open",
+    "key": "Space",
+    "opened": true,
+    "focusInside": true,
+    "controls": [
+     {
+      "id": "credits-box close",
+      "name": "Close",
+      "ring": {
+       "style": "solid",
+       "width": "3px",
+       "colour": "rgb(255, 217, 138)"
+      }
+     }
+    ],
+    "closedBy": "Enter on its Close",
+    "closed": true,
+    "focusBack": true,
+    "dialog": "credits-box",
+    "shownInside": [
+     {
+      "id": "credits-box close",
+      "name": "Close"
+     }
+    ]
+   }
+  ],
+  "sit": {
+   "key": "Enter",
+   "seated": true,
+   "state": "seated",
+   "canvasShown": true,
+   "controls": []
+  },
+  "seat": {
+   "helpOpen": true,
+   "helpTick": 242,
+   "left": true,
+   "reason": "left",
+   "leftTick": 464,
+   "stateAfter": "first",
+   "focusAfter": "sit",
+   "sitShown": true
+  },
+  "pure": [
+   {
+    "where": "the first view",
+    "found": []
+   },
+   {
+    "where": "the card how-to",
+    "found": []
+   },
+   {
+    "where": "the card credits-box",
+    "found": []
+   },
+   {
+    "where": "the seated page",
+    "found": []
+   }
+  ],
+  "errors": [],
+  "copy": [],
+  "copyStrings": 169
+ },
+ "console": []
+}
