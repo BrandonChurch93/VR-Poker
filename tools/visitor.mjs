@@ -5,7 +5,7 @@
 // Then the help is opened on the watch (W, H) and the table is left (L held): a visit from sitting down to leaving.
 // The keys that name a move outright (A, B, D, S, Y, 1 to 5 of src/main.ts) are never pressed.
 //
-//   node tools/visitor.mjs                    builds this tree and serves it from this machine
+//   node tools/visitor.mjs                    serves this tree's dist as `npm run build` leaves it, from this machine
 //   node tools/visitor.mjs --address <url>    opens that address as it is (the live address, a preview)
 //   --seed <n>     asks the page for that night (?seed=n); left out, the page draws its own, as for a visitor
 //   --hand <n>     the hand is over when hand n is (default 1; 0 plays no hand, a trial of the help and the leaving alone: never a pass)
@@ -19,11 +19,12 @@
 // Exit code 0: the hand was played whole by mouse hands, the money held, the help opened, the night ended at
 // the leaving, the page threw nothing.
 // 1: it was not. 2: bad options. 3: the page did not say it was ready.
-import { mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { spawnSync } from "node:child_process";
 import { launch, browserVersion } from "./lib/browser.mjs";
-import { frozenSite, serveDirs, dropSite } from "./lib/frozen.mjs";
+import { serveDirs } from "./lib/frozen.mjs";
+import { builtSite, builtWords } from "./lib/builtsite.mjs";
 import { main, parse, whole, shown, oneLine } from "./lib/cli.mjs";
 import { root, config as readConfig, commit, dirty, mountainTime } from "./lib/paths.mjs";
 import { fromSrc } from "./lib/src.mjs";
@@ -52,10 +53,10 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
   let address = o.address;
   let builtFrom = null;
   if (!address) {
-    const site = await frozenSite(root);
-    served = await serveDirs([site.dir, ...(existsSync(site.publicDir) ? [site.publicDir] : [])]);
+    const site = builtSite();
+    served = await serveDirs([site.dir]);
     address = served.address;
-    builtFrom = `this tree at ${commit()}${dirty() ? " with changes not committed" : ""}, built in ${site.seconds.toFixed(1)} s and served from this machine`;
+    builtFrom = builtWords(site, `${commit()}${dirty() ? " with changes not committed" : ""}`);
   }
   const url = new URL(address);
   if (o.seed !== undefined) url.searchParams.set("seed", String(whole(o.seed, "seed")));
@@ -353,7 +354,6 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     writeFileSync(join(outDir, "visitor.json"), JSON.stringify(record, null, 1) + "\n");
     await opened.close().catch(() => {});
     if (served) await served.close().catch(() => {});
-    await dropSite(root).catch(() => {});
   }
   return code;
 });

@@ -302,9 +302,11 @@ describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
     const planned = new Set((JSON.parse(readFileSync("src/sound/plan.json", "utf8")) as { entries: { id: string }[] }).entries.map((e) => e.id));
     for (const id of IDS) expect(planned.has(id), `${id} left the plan`).toBe(false);
     // peanut.bowl is the one that is no row of the table's: the peanut made says it (`takenFromTheBowl`). The lighter's wheel
-    // is read from the shop's row of its flame (`stepLighter`; tests/sound.lighter.test.ts).
+    // is read from the shop's row of its flame (`stepLighter`; tests/sound.lighter.test.ts). A peanut on a man's head or
+    // jacket (peanut.head, peanut.leather) is read from the table's "hit" row in src/sound/peanutman.ts
+    // (tests/sound.peanutman.test.ts; Dec 15, 2026).
     for (const id of PLAYED_BY_A_LOOSE_THING) {
-      expect(IDS.has(id) || id === "peanut.bowl" || id === "lighter.strike", id).toBe(true);
+      expect(IDS.has(id) || ["peanut.bowl", "lighter.strike", "lighter.flame", "lighter.close", "peanut.head", "peanut.leather"].includes(id), id).toBe(true);
       expect(PLAYED_AHEAD, id).not.toContain(id);
       expect(loadRank(id, "sound").ahead, id).toBeUndefined();
     }
