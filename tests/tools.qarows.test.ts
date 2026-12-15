@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of the tools, with no types of its own
-import { ROWS, gateLines, verdictOf, sheetEvidence, captionEvidence } from "../tools/lib/qa-rows.mjs";
+import { ROWS, gateLines, verdictOf, sheetEvidence, captionEvidence, readingEvidence, READING_LACKS } from "../tools/lib/qa-rows.mjs";
 
 interface Row { n: number; path: string; gate: RegExp[]; tests: string[]; whole?: boolean; lacks: string[] }
 const rows = ROWS as Row[];
@@ -72,5 +72,36 @@ describe("the gauntlet's rows (tools/lib/qa-rows.mjs)", () => {
     expect(red.red).toBe(true);
     expect(red.made).toBe(true);
     expect(captionEvidence([on, { ...off, nights: [{ seed: 1987, ended: true, line: "x" }] }], "abc12345").red).toBe(true); // no `ok`: not passed
+  });
+  it("rows 13 and 22: the reading test's frames are evidence, and only a fresh reviewer's answers read them", () => {
+    const key = { what: "reading", commit: "abc12345", tier: "rough", pixelsPerDegree: 25, whole: true, frames: [{ n: 1, what: "the help card" }, { n: 2, what: "a caption" }] };
+    const read = (fresh: boolean, verdicts: string[]) => ({ what: "reading.read", keyCommit: "abc12345", reader: fresh ? "a visitor" : "tesseract", fresh, lines: verdicts.map((verdict) => ({ verdict, faults: verdict === "PASS" ? 0 : 1 })) });
+    // The rows name the reading test in words this evidence takes the place of.
+    expect(ROWS.find((r) => r.n === 13)!.lacks.some((l) => READING_LACKS.includes(l))).toBe(true);
+    expect(ROWS.find((r) => r.n === 22)!.lacks.some((l) => READING_LACKS.includes(l))).toBe(true);
+    // No frames, or frames of another commit or of a changed tree: nothing is read.
+    expect(readingEvidence(null, [], "abc12345").made).toBe(false);
+    expect(readingEvidence(null, [], "abc12345").lack).toMatch(/no frames/);
+    expect(readingEvidence({ ...key, commit: "ffff0000" }, [read(true, ["PASS", "PASS"])], "abc12345").read).toBe(false);
+    expect(readingEvidence({ ...key, commit: "abc12345+changes" }, [], "abc12345").lines.join(" ")).toMatch(/not of this commit/);
+    expect(readingEvidence({ ...key, whole: false }, [read(true, ["PASS", "PASS"])], "abc12345").read).toBe(false);
+    // Frames and no reader: made, not read, not red.
+    const bare = readingEvidence(key, [], "abc12345");
+    expect([bare.made, bare.read, bare.red]).toEqual([true, false, false]);
+    expect(bare.lack).toMatch(/no fresh reviewer/);
+    // A machine's reading, or a reader who is not fresh, passes nothing and fails nothing.
+    const machine = readingEvidence(key, [read(false, ["NOT MEASURED", "NOT MEASURED"])], "abc12345");
+    expect([machine.read, machine.red]).toEqual([false, false]);
+    expect(machine.lines.join(" ")).toMatch(/a measure only/);
+    expect(readingEvidence(key, [{ ...read(false, ["PASS", "PASS"]) }], "abc12345").read).toBe(false);
+    // A fresh reviewer: every frame right reads the test; one wrong or missing word is red; a frame not answered is neither.
+    const good = readingEvidence(key, [read(true, ["PASS", "PASS"])], "abc12345");
+    expect([good.read, good.red, good.lack]).toEqual([true, false, ""]);
+    const bad = readingEvidence(key, [read(true, ["PASS", "FAIL"])], "abc12345");
+    expect([bad.read, bad.red]).toEqual([false, true]);
+    expect(readingEvidence(key, [read(true, ["PASS", "PASS"]), read(true, ["FAIL", "PASS"])], "abc12345").red).toBe(true);
+    expect(readingEvidence(key, [read(true, ["PASS"])], "abc12345").read).toBe(false);
+    // Answers to another commit's frames are not read.
+    expect(readingEvidence(key, [{ ...read(true, ["PASS", "PASS"]), keyCommit: "ffff0000" }], "abc12345").read).toBe(false);
   });
 });
