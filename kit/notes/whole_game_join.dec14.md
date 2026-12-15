@@ -1517,3 +1517,15 @@ line that sets or reads the mark, and what the probe does with it); a bounded `g
 "inHeadset" in src, tests and tools; the probe's own file under src/ui (by the name the import at the
 head of page.ts gives): where the text is made and which of its words turn on the mark; a grep in tests
 for the probe's headset words. No start.
+
+## Clock read 5:46:39 PM MT, Dec 14 — the default of B8015: the headset mark, 6 lines
+
+Paper: `kit/notes/whole_game_join_tools/b7773/b8015_the_headset_mark_after_a_refusal.07307998.md` (6
+lines). Reads made as named in d8ffc12048235970ca1797bdbef64f129f4e93ab: the grep (9 lines in 4 files:
+src/copy.ts 1, src/ui/page/meter.ts 2, src/ui/page/page.ts 5, tests/page.test.ts 1 and its next line
+466 by the phrase's name), page.ts l.66 to 72 and l.232 to 300 and l.384 to 398, meter.ts l.50 to 80,
+src/copy.ts l.124 to 138, tests/page.test.ts l.459 to 467.
+MISSES of mine: (i) a clock read at 5:46:35 PM was made in the same step as a file read (B486); read
+again in its own step, 5:46:39 PM, and only that one is written as a heading; (ii) the grep in tests
+"for the probe's headset words" was made only as the grep of the mark's name; (iii) page.ts l.384 to 398
+was read and not named.
