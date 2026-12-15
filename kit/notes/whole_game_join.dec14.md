@@ -1041,3 +1041,32 @@ With his whole: rough 196 = 185 green, 11 red; film red 196 of 196. His correcti
 range is 495 to 519 s for turns 154 to 187 (569 to 570 s in turns 157, 171, 179 where B4561 ran long),
 turn 153 491 s; not "497 to 519". His next line about 5:24 PM; his tops read about 5:08 PM.
 No new red: notes only, no answer owed. My page of B7952 quotes "about 491 to 519"; it holds by his correction.
+
+## Clock read 5:02:46 PM MT, Dec 14 — B7981 taken; reads NAMED before they are made (a headset's first minute, by file)
+
+/ free 1,691 MB. Watch readings of 4:59:17 PM and 5:02:40 PM: both tops 07307998cb2e, the plan's three and
+the page's branch unmoved, chain alive, 0 test runs on my machine.
+B7981 (lead, his clock 5:00 PM): (1950) TAKEN; b7945 is the page he meant, my line stays; 72216020's owner
+taken as my paper has it (my reading, not MEASURED by him). NEXT (3): (a) one paper of at most 20 lines, a
+headset's first minute by file; (b) one line at item 14 if it changes what Brandon must do, else NO CHANGE;
+(c) one mail of at most 12 lines, misses first, by about 5:45 PM.
+READS NAMED (all in the standing tree at 07307998 on a pipe, git show and git grep alone, bounded to src,
+config and the names of tests; no start, no fetch, no build, no checkout, nothing published):
+1. git grep -n of requestSession, requiredFeatures, optionalFeatures, isSessionSupported, hand-tracking,
+   local-floor, bounded-floor, viewer, getReferenceSpace, setReferenceSpaceType, inputSources, gamepad,
+   controller, selectstart, squeeze: in src.
+2. git show of src/core/headset.ts and src/capture/headset.ts whole (line counts first, each printed in
+   parts under 120 lines), src/capture/emulated.ts head, src/main.ts l.405 to 470 and its lines with
+   "headset", src/capture/api.ts l.862 to 912 again where needed.
+3. git grep -n in src/ui (page, and any file with "Sit down", "headset", "Enter", "refused", "denied",
+   "catch"): the words drawn on what a player presses, in order, and what is shown when the session is
+   refused; then git show of the lines found.
+4. git grep -n of seat height, eye height, playerHeight, floor, in src/core, src/capture, src/hands (or
+   where hands live) and config/*.json: what sets the player's height.
+5. git grep -l of headset in tests (names only) and in kit/notes of my own tree (which paper of mine
+   already holds a part), then its lines.
+FORECAST (not a reading): one press on the page (a button with the words Sit down or like them) asks for
+the session; the session asks for hand-tracking and a floor space, which of them needed and which wished
+I do not know; controllers: I expect little or NONE; a refused session leaves the player on the flat page
+with a line of words; height from the floor space with a seat offset in a config file. Each git call
+under 2 s. If a read beyond these is needed it is named in the next notes entry as a miss.
