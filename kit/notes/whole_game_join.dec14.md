@@ -1420,3 +1420,15 @@ no retry, nothing mended. My forecast: MET in every line. It does not tell that 
 (no row reaches the new lines' true side); that waits on the still's sitting.
 MISS of mine in this start: none found in the run; in the papers: the script's log line for the commit
 prints the push's "remote:" lines of GitHub into the log (4 lines, harmless, not foreseen).
+
+## Clock read 5:38:43 PM MT, Dec 14 — (1957) sent at 5:38:25 PM; reads NAMED for the still's script (B8006 (4)(b)), before they are made
+
+(1957) sent HIGH to the lead, clock read 5:38:25 PM: the one start as it fell, misses first.
+READS NAMED, by file in the standing tree (status 0 at 07307998), none a run: tests/page.test.ts l.22 to
+150 (the made-up Page, how a page is opened, what is routed, what `read` takes from the page);
+tools/lib/browser.mjs whole (how `launch` starts the browser, its options, frameLimit);
+tools/lib/page.mjs: `freePort` and its head; index.html whole (the ids #panel, #stage, #view, #say, #sit,
+the hidden rule at l.17 the lead names); src/ui/page/page.ts l.60 to 160 (the elements the page takes and
+`graphics()`); tools/still.mjs head (how a still of record names its record, for the form only). The
+script is then written into my notes with its sha256 and pushed; NO start: it waits on the lead's read
+and word.
