@@ -100,3 +100,8 @@
 - MEASURED on it: 137 test files, 131 exit 0; 1,347 passed, 8 failed, 8 expected fail. Red by file: table.loosesteps 1, men.pacestep 2, world.donnie.eyewhite 2, scene.donnie.mouth-inside 1, tools.media 1 (the machine's disk), world.donnie.forehead-r240.browser 1 beside another worker and 2 of 2 alone.
 - MISS, mine: tests/table.loosesteps and tests/men.pacestep were in no run of mine before; both MEASURED red on 11c25ea0 too (8 red rows there, not 5).
 - In test: scratch/joiner-n17-candidate b21d3d79 (gates b2c268cd1, sound 14afe16c, head mend 6 3f0d11bef, third reader offer 7 9d77740152, shop offer 4 aca3b95d); 222 files; build exit 0; make-parts --check OK, 364 stand-in rows; parts 1,474 of 1,838. tsc in the sparse tree: 8 lines, all of a pipeline file that tree does not hold; in the full tree not yet run. A headset: UNKNOWN.
+
+## 8:45 AM MT
+- n17 run (b21d3d79) MEASURED so far: 44 of 222 files, 43 exit 0; 418 passed, 2 failed (tests/men.pacestep 2, the top's own). The last entry's head said 8:15 AM; the clock read 8:14 AM.
+- Cut behind it, untested: scratch/joiner-n18-candidate 4242a8d6 (n17 + gates 631a3903c: tools, README, FILMING, tests/tools.wholehand, records only); scratch/joiner-n19-candidate 996c6df8 (n18 + sound 069b6c40; PLAYED-SHOP-MUSIC.md taken from the sound's side, to be made again in the full tree).
+- Held: sound de902c706a88 (STATED: to be joined only with the shop's offer of 4cf6f290, not yet offered). A headset: UNKNOWN.
