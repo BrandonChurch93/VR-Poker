@@ -20,7 +20,7 @@ let base = "";
 const open: Browser[] = [];
 
 /** Stands in for src/main.ts: hands the page a Page whose calls the test can read. */
-const fakeMain = (ready = "Promise.resolve()") => `
+const fakeMain = (ready = "Promise.resolve()", answer = "{ seed: 1, nightNumber: 1 }") => `
 import { mountPage, showNoSound, showFailedStart, showGameFrame, noteFrame } from "/src/ui/index.ts";
 const calls = [];
 const world = { ui: { screen: "page" } };
@@ -29,7 +29,7 @@ mountPage({
   mode: "live",
   ready: ${ready},
   canHeadset: async () => false,
-  sitDown: async (options) => { calls.push(["sitDown", options]); world.ui.screen = "seated"; return { seed: 1, nightNumber: 1 }; },
+  sitDown: async (options) => { calls.push(["sitDown", options]); world.ui.screen = "seated"; return ${answer}; },
   standUp: () => { calls.push(["standUp"]); world.ui.screen = "page"; },
   onSessionEnd: (listener) => { window.fake.sessionEnd = listener; },
   world: () => world,
@@ -139,6 +139,8 @@ const read = (page: BrowserPage) =>
       controls: controls.map((c) => ({ id: c.id || c.className, name: (c.getAttribute("aria-label") ?? c.textContent ?? "").trim(), box: box(c) })),
       openDialogs: [...document.querySelectorAll("dialog[open]")].map((d) => d.id),
       stage: box(document.getElementById("stage")),
+      sayBox: box(document.getElementById("say")),
+      window: { width: window.innerWidth, height: window.innerHeight },
       still: {
         shown: !!document.getElementById("still") && shown(document.getElementById("still")!),
         imgSrc: document.querySelector("#still img")?.getAttribute("src") ?? null,
@@ -302,6 +304,36 @@ describe("the page, by keyboard only", () => {
     await page.evaluate(() => (window as unknown as { fake: { sessionEnd(): void } }).fake.sessionEnd());
     expect((await read(page)).calls).toHaveLength(4);
     await page.context().browser()!.close();
+  }, 120000);
+
+
+  // B8022 (b), Dec 15, 2026: a headset session that was asked for and not given. src/main.ts answers sitDown
+  // with sessionRefused, and the seated page then keeps its one sentence (copy.seated.noSession) where it can
+  // be read: inside the window, under the picture, nothing to press beside it. With no such field in the
+  // answer the seated page shows no sentence, as before.
+  it("after a refused headset session the seated page shows the sentence that the game plays on the page; with no refusal it shows none", async () => {
+    const refused = await openPage({ main: fakeMain(undefined, "{ seed: 1, nightNumber: 1, sessionRefused: true }") });
+    await refused.page.click("#sit");
+    let p = await read(refused.page);
+    expect(p.calls).toEqual([["sitDown", { headset: false }]]);
+    expect(p.state).toBe("seated");
+    expect(p.say).toBe(copy.seated.noSession);
+    expect(p.sayShown).toBe(true);
+    expect(p.controls).toEqual([]);
+    expect(p.viewShown).toBe(true);
+    // Where it is: wholly inside the window, and not over the picture.
+    expect(p.sayBox!.x0).toBeGreaterThanOrEqual(0);
+    expect(p.sayBox!.x1).toBeLessThanOrEqual(p.window.width);
+    expect(p.sayBox!.y1).toBeLessThanOrEqual(p.window.height);
+    expect(p.sayBox!.y0).toBeGreaterThanOrEqual(p.stage!.y1);
+
+    const given = await openPage({ main: fakeMain(undefined, "{ seed: 1, nightNumber: 1, sessionRefused: false }") });
+    await given.page.click("#sit");
+    p = await read(given.page);
+    expect(p.state).toBe("seated");
+    expect(p.say).toBe("");
+    expect(p.sayShown).toBe(false);
+    expect(p.controls).toEqual([]);
   }, 120000);
 
   it("swaps the stand-in still for the game's frame when the game says it has drawn the first view", async () => {
