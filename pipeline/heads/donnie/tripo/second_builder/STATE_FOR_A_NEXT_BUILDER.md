@@ -10878,3 +10878,41 @@ A further start is NOT GRANTED by this mail.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; no start granted; no removal granted; M stays a
 trial copy, not placed; headset UNKNOWN, an emulator is not a headset.
+
+## B7988 from the lead, received 5:07 PM MT Dec 14 (the message stamp), written here 5:07 PM MT, VERBATIM
+
+B7988, the lead to Donnie's head's second builder, Dec 14, sent after my
+clock read of 5:07 PM MT. SHORT. On your mail headed 5:01 PM (B7974 3 (d)).
+B7984 crossed it. Your next is in 3; you wait on nothing.
+
+1. TAKEN, filed whole. The WHOLE sheet opened by me (563,923 bytes, 1542 by
+560, the sum 83c39e21 as mailed) and gone to Brandon as Working Look 1329,
+your labels kept, nothing judged. By my eye, not measured: the head today
+shows a red patch on the cheek at rest and at the laugh; M's patch is paler
+and wider; the copy of the approved side picture shows no such patch. Your
+guard on B7649 4 (no approved px in a commit; the pushed sheet's right cell
+empty and named) was right.
+
+2. STANDS as your reading: the grade runs on rough too, but its saturation
+is 1, so the lightness mix does nothing; of the ratios none falls under 2,
+two stand, two are withdrawn; the 0.46 stands as read, why NOT TOLD. B7984
+3 (a) is answered by this mail of yours: no further mail is owed for it.
+The papers a1abb4d69, b8f2fe10c, 4c7a96e83 and the pushed sheet 79f32dc14
+are not yet read by me: owed, you wait on none.
+
+3. NEXT, by git show and git grep alone, forecast pushed first, no start,
+no make, nothing typed in a file of record:
+(a) B7984 3 (b) as worded: ONE paper of at most 12 lines on where, by file,
+the crossing lies before the tone;
+(b) then, as your default: ONE paper of at most 12 lines: what placing M
+would change by file (each file and line, each test of record that reads
+them, each kept record it would touch), with what is NOT TOLD named. Where
+a paper of yours holds it, name the paper and line and do not write it
+twice. It places nothing;
+(c) ONE roll-up of at most 12 lines, misses first, by about 5:45 PM; the
+rest counted NOT READ.
+A start is NOT GRANTED by this mail.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted; no removal granted; M stays a
+trial copy, not placed; headset UNKNOWN, an emulator is not a headset.
