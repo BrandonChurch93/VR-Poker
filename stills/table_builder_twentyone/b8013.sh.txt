@@ -1,0 +1,109 @@
+#!/bin/bash
+# /tmp/b8013.sh  UNDER THE LEAD'S B8013 3: the second start, in this
+# form and no other: in the folder D as it stands, the top's own
+# files, NOTHING laid: the two files that went over the limit, each
+# ALONE, each ONCE, the second whatever the first's exit, each under
+# a bound of 300 s. No retry. No hunk, no print step, no page. The
+# helpers are those of /tmp/b7995.sh, unchanged but for the log's name.
+H=/home/user/workspace/VR-Poker
+D=/home/user/scratch/hunk-a
+P=/home/user/prints
+S=/home/user/stills/b7995
+K=/home/user/stills/b7369
+TOP=07307998cb2eca1b0b812caa47e09c7a6c1c002a
+Q=/home/user/probes/zz_potcast.print10.test.ts
+QS=a9989420c17f821197503cacf7f8058122cd2e88c1a25794d91188b9d96bed80
+G=/home/user/probes/still-strip-pot.mjs
+F=src/scenes/table/handsteps.ts
+LOG=$P/b8013.run.txt
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+say() { echo "$*" | tee -a $LOG; }
+home() { # <when>
+  cd $H || return
+  say "HOME $1 at $(now): $(git rev-parse --short=8 HEAD);" \
+    "git status --short lines $(git status --short | wc -l);" \
+    "of references/approved" \
+    "$(git status --short references/approved | wc -l);" \
+    "approved OK $(cd references/approved &&
+      sha256sum -c MANIFEST.sha256 2>/dev/null | grep -c ': OK$');" \
+    "zz $(ls tests | grep -c '^zz_')"
+  say "GATES $1: available column $(av) MB; free on / $(dk) MB;" \
+    "D $(du -sm $D 2>/dev/null | cut -f1) MB;" \
+    "S $(du -sm $S 2>/dev/null | cut -f1) MB"
+}
+stop() { say "STOP at $(now): $*"; home AFTER; say "ALL DONE"; exit 1; }
+bounded() { # <tag> <raw> <limit s> <dir> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3 DIR=$4; shift 4
+  local A0=$(av) D0=$(dk) T0 LEAST LEASTD WHY="" PID X A DD E
+  { echo "FOLDER $DIR"; echo "COMMAND $*"
+    echo "BOUNDS stopped after $LIMIT s; stopped under 1600 MB" \
+      "available or under 6100 MB free on /; not started under" \
+      "5000 MB available or 6150 MB free on /"
+    echo "START $(now) available $A0 MB (the available column)," \
+      "disk $D0 MB free on /"; } > $RAW
+  if [ "$A0" -lt 5000 ] || [ "$D0" -lt 6150 ]; then
+    echo "NOT STARTED: under a floor" >> $RAW
+    say "$TAG NOT STARTED (floor): $A0 MB available, $D0 MB on /"
+    return 3
+  fi
+  T0=$(date +%s); LEAST=$A0; LEASTD=$D0
+  ( cd $DIR && exec setsid env "$@" ) >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    DD=$(dk); [ "$DD" -lt "$LEASTD" ] && LEASTD=$DD
+    E=$(( $(date +%s) - T0 ))
+    [ "$A" -lt 1600 ] &&
+      WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"
+    [ "$DD" -lt 6100 ] &&
+      WHY="STOPPED BY THE DISK BOUND at $E s: $DD MB free on /"
+    [ "$E" -ge "$LIMIT" ] &&
+      WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s)"
+    if [ -n "$WHY" ]; then
+      kill -TERM -- -$PID 2>/dev/null; sleep 2
+      kill -KILL -- -$PID 2>/dev/null; break
+    fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  [ -n "$WHY" ] && [ "$X" = 0 ] && X=99
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"
+    echo "END $(now), $(( $(date +%s) - T0 )) s by the wall;" \
+      "available at the least $LEAST MB, now $(av) MB (the available" \
+      "column); disk at the least $LEASTD MB, now $(dk) MB free on /;" \
+      "each read each second"
+    echo "Headset: UNKNOWN"; } >> $RAW
+  say "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW)"
+  say " $(grep -E 'Test Files |Tests |Duration' $RAW |
+    sed 's/^ *//' | tr '\n' ' ')"
+  return $X
+}
+one() { # <test file> <short name>
+  local R=$P/b8013.$2.raw.txt X
+  bounded "$1 alone" $R 300 $D NO_COLOR=1 npx vitest run \
+    --project unit $1; X=$?
+  grep -E '^ +(✓|×) ' $R | cut -c1-78 | tee -a $LOG
+  grep -E 'timed out|AssertionError' $R | sort | uniq -c |
+    cut -c1-78 | tee -a $LOG
+  return $X
+}
+: > $LOG
+cd $H || exit 9
+[ "$(git status --short | wc -l)" = 0 ] || stop "the home tree has changes"
+[ "$(pgrep -fc 'still-strip|chrome|vitest|tsc')" = 0 ] ||
+  stop "something runs"
+[ -d $D/tests ] || stop "the folder does not stand"
+[ "$(git hash-object $D/$F)" = "$(git rev-parse $TOP:$F)" ] ||
+  stop "D's handsteps.ts is not the top's"
+[ "$(ls $D/tests | grep -c '^zz_')" = 0 ] || stop "a probe lies in D"
+home BEFORE
+say "ALL START $(now)"
+one tests/table.touchlate.test.ts touchlate
+say "FIRST: exit $?"
+one tests/table.touchtick.test.ts touchtick
+say "SECOND: exit $?"
+home AFTER
+say "ALL END $(now)"
+say "ALL DONE"

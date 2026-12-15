@@ -1,0 +1,30 @@
+B8013 3 and 4 (a): THE NOTE BEFORE THE SECOND START. Second table
+builder, 5:44:01 PM MT. By /tmp/b8013.sh (109 lines, pushed here as
+b8013.sh.txt, parsed: bash -n exit 0). NOT CAST by the first table.
+THE FORM, as ruled and no other: in D=/home/user/scratch/hunk-a as it
+ stands, the top's own files, NOTHING laid (the script stops unless
+ D's handsteps.ts is the top's blob and no probe lies in D): the
+ control's own command with ONE file named in place of the five,
+ NO_COLOR=1 npx vitest run --project unit tests/table.touchlate.test.ts
+ and then the same with tests/table.touchtick.test.ts, each ALONE,
+ each ONCE, the second whatever the first's exit, each under a bound
+ of 300 s. No retry. No hunk, no print step, no page.
+FLOORS as the note of 24fc47e8: not started under 5,000 MB on the
+ available column or 6,150 MB free on /; stopped under 1,600 MB or
+ under 6,100 MB, read each second. HOME BEFORE and HOME AFTER lines
+ in b8013.run.txt, both in my mail.
+BESIDE IT: floor reads, the heartbeat if one falls due, the tail of
+ the run's own b8013.run.txt. INSIDE the script after each of the
+ two: a search of that one's raw for its lines of tests passed or
+ failed and for "timed out" or "AssertionError", written into the
+ run's print. Pushes wait until the start is home.
+FORECAST
+ g1 touchlate alone: EXIT 0, 6 tests passed, 50 to 140 s by the wall.
+ g2 touchtick alone: EXIT 0, 5 tests passed, 30 to 90 s by the wall.
+ g3 least on the available column over 5,500 MB; / stays within 20 MB
+    of 6,649; HOME AFTER: 0 lines, 0 lines, 15 OK.
+WHAT IT TELLS AND NOT, in the lead's words of B8013 3: both green
+ alone: the red was five at once against the tests' own limit, not
+ the folder. One or both red alone: the folder or the machine is too
+ slow for that limit, which of the two NOT TOLD. Nothing about the
+ hunk. Headset: UNKNOWN. An emulator is not a headset.
