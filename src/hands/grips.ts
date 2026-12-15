@@ -361,7 +361,7 @@ export const closeLimitsHeld = (side: HandSide, held: Pose, shape: Pick<ThingSha
   // die stands clear of the skin until it is in its place: with the same leave the night's peanut was MEASURED 2.46 mm
   // deep on its way in, without it 1.31)
   if (isPadded(shape)) return closeOnPadded(side, held, shape, PAD_GRIPS[shape.kind]?.body === "plate" ? padGripOf(side, shape)?.padDeep : undefined);
-  if (!isWrapped(shape)) return closeLimits(side, held.p, shape);
+  if (!isWrapped(shape)) return isFistOutlined(shape) ? closeOnBody(side, held, shape) : closeLimits(side, held.p, shape);
   const found = closeOnRound(side, held, shape.radius, shape.halfHeight, 1, around);
   const most = Math.max(0.3, ...found.slice(1).filter((c) => c >= 0));
   return [found[0]! >= 0 ? found[0]! : 0.6, ...found.slice(1).map((c) => (c >= 0 ? c : most))] as FiveFingers;
@@ -371,8 +371,155 @@ export const depthInHeld = (side: HandSide, curl: FiveFingers, held: Pose, shape
   if (flatCoreHolds(side, shape)) return Math.max(...curl.map((c, f) => fingerDepthInFlat(side, f, c, held, shape)));
   if (wrapped && isWrapped(shape)) return Math.max(...curl.map((c, f) => fingerDepthInRound(side, f, c, held, shape.radius, shape.halfHeight, around)));
   if (isPadded(shape)) return Math.max(...curl.map((c, f) => fingerDepthInPadded(side, f, c, held, shape)));
+  if (isFistOutlined(shape)) return Math.max(...curl.map((c, f) => fingerDepthInBody(side, f, c, held, shape)));
   const tips = [thumbChain(side, curl[0])[3]!, ...[1, 2, 3, 4].map((f) => fingerChain(side, f, curl[f]!)[3]!)];
   return Math.max(...tips.map((tip) => depthInThing(tip, held.p, gripBody(shape))));
+};
+
+// ---- the generic fist on the thing's own outline ----
+// THE GENERIC FIST HOLDS A THING BY ITS OWN OUTLINE (kit/03-METHOD.md, The hands: "hands.genericGrips with the thing
+// held firmly and nothing passing through"). Before this the fist closed the five fingertips on a ball of at most
+// 40 mm at the palm, whatever the thing: MEASURED on the hands' bench, the whole skin of the fingers against each
+// thing's own box or round (the table's size of it), taken, looked at and put down by the made-up player: the ashtray
+// 19.61 mm in it, the cigar box 29.61, the peanut bowl 27.57, the camera 37.45, the tonic 31.70, the beer case 104.00,
+// while the engine's own measure, fingertips against the ball, read -0.01.
+// Now the thing lies under the open hand, its highest point FIST_TOP_Y under the hand's plane whatever turn it was
+// taken at (it keeps that turn), and each finger and the thumb close until their skin, the whole length of it, meets
+// the thing's own box or round. Nothing of an open hand is lower than FIST_TOP_Y, so no finger is in the thing at any
+// curl it stops at. The hand lies on a thing wider than it can close round (the cigar box, the beer case): the
+// fingers are on its top and the thumb at its side or on its top, and that is all a generic grip can say of it.
+/** The highest point of a thing in the generic fist, in the hand's frame, metres: under the skin of the open hand's thumb, the lowest of an open hand (MEASURED 36.0 mm under the hand's plane). */
+export const FIST_TOP_Y = -0.0365;
+type BodyShape = Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat" | "boxHalf">;
+/** Is this a thing the generic fist holds by its own outline: any thing that is not flat and that the whole hand takes. */
+export const isFistOutlined = (shape: Pick<ThingShape, "kind" | "radius" | "flat">): boolean => !shape.flat && (FIST_KINDS.has(shape.kind) || shape.radius > 0.024);
+/** How far a point (in the thing's own frame) is outside the thing's own box, where the port says one, or its round, metres (below 0: inside). */
+const outsideBody = (d: Vec3, shape: BodyShape): number => (shape.boxHalf ? outsideBox(d, shape.boxHalf[0], shape.boxHalf[1], shape.boxHalf[2]) : outsideRound(d, shape.radius, shape.halfHeight));
+/** How deep the skin of one finger (0 the thumb, 1 to 4), the whole length of it, is in a thing held at `thing` in the hand's frame, metres (0 or less: clear). */
+export const fingerDepthInBody = (side: HandSide, finger: number, curl: number, thing: Pose, shape: BodyShape): number => {
+  const back = qConj(thing.q);
+  let deepest = -Infinity;
+  for (const pnt of skinPoints(side, finger, curl, 0)) deepest = Math.max(deepest, pnt.skin - outsideBody(rot(back, sub(pnt.at, thing.p)), shape));
+  return deepest;
+};
+/** How far the pad of the thumb's tip is from the thing's own outline, metres. */
+const thumbPadOff = (side: HandSide, curl: number, thing: Pose, shape: BodyShape): number => outsideBody(rot(qConj(thing.q), sub(thumbChain(side, curl)[3]!, thing.p)), shape) - HAND.tipRadius;
+/** One finger (0 the thumb, 1 to 4) closed from open, in `steps` steps, until its skin meets the thing's own outline: the last curl clear of it; -1 where it never meets it. */
+const closeOneOnBody = (side: HandSide, f: number, thing: Pose, shape: BodyShape, steps = 200): number => {
+  let last = 0;
+  for (let i = 0; i <= steps; i++) {
+    const c = i / steps;
+    if (fingerDepthInBody(side, f, c, thing, shape) > 0) return last;
+    last = c;
+  }
+  return -1;
+};
+/** The thumb's curl on the thing: where its skin meets the outline; where it never does, the curl that brings its pad nearest to it. */
+const thumbOnBody = (side: HandSide, thing: Pose, shape: BodyShape, steps = 200): number => {
+  const met = closeOneOnBody(side, 0, thing, shape, steps);
+  if (met >= 0) return met;
+  let best = 0, least = Infinity;
+  for (let i = 0; i <= steps; i++) {
+    const off = thumbPadOff(side, i / steps, thing, shape);
+    if (off < least - 1e-9) (least = off), (best = i / steps);
+  }
+  return best;
+};
+/** How far each finger (thumb first) closes before its skin meets the thing's own outline where it is in the hand; a finger that never meets it lies beside those that do. */
+export const closeOnBody = (side: HandSide, thing: Pose, shape: BodyShape): FiveFingers => {
+  const found = [1, 2, 3, 4].map((f) => closeOneOnBody(side, f, thing, shape));
+  const most = Math.max(0.3, ...found.filter((c) => c >= 0));
+  return [thumbOnBody(side, thing, shape), ...found.map((c) => (c >= 0 ? c : most))] as FiveFingers;
+};
+/** How far a thing reaches along the hand's up (its own +y) from its middle, at the turn `q` in the hand's frame, metres. */
+const reachUp = (q: Quat, shape: BodyShape): number => {
+  const x = rot(q, [1, 0, 0]), y = rot(q, [0, 1, 0]), z = rot(q, [0, 0, 1]);
+  if (shape.boxHalf) return Math.abs(x[1]) * shape.boxHalf[0] + Math.abs(y[1]) * shape.boxHalf[1] + Math.abs(z[1]) * shape.boxHalf[2];
+  return Math.abs(y[1]) * shape.halfHeight + Math.sqrt(Math.max(0, 1 - y[1] * y[1])) * shape.radius;
+};
+/**
+ * The skin of the open hand that a thing under it has to stay clear of, in the hand's frame: the whole length of the
+ * four open fingers and the open thumb (skinPoints), the ball of the thumb round its first bone, and the palm's skin
+ * (PALM_SKIN_Y) from the heel to the knuckles.
+ */
+const openSkin: Partial<Record<HandSide, { at: Vec3; skin: number }[]>> = {};
+const openSkinOf = (side: HandSide): { at: Vec3; skin: number }[] => {
+  const have = openSkin[side];
+  if (have) return have;
+  const out: { at: Vec3; skin: number }[] = [];
+  for (let f = 0; f <= 4; f++) for (const pnt of skinPoints(side, f, 0, 0)) out.push({ at: pnt.at, skin: pnt.skin });
+  const thumb = thumbChain(side, 0);
+  for (let i = 2; i <= 4; i++) out.push({ at: lerp3(thumb[0]!, thumb[1]!, i / 4), skin: BALL_SKIN });
+  for (let x = -0.04; x <= 0.0401; x += 0.01) for (let z = -0.012; z >= -0.0721; z -= 0.01) out.push({ at: [x, PALM_SKIN_Y, z], skin: 0 });
+  return (openSkin[side] = out);
+};
+/** How deep the open hand's skin is in a thing at `thing` in the hand's frame, metres (0 or less: clear). */
+const openHandIn = (side: HandSide, thing: Pose, shape: BodyShape): number => {
+  const back = qConj(thing.q);
+  let deepest = -Infinity;
+  for (const pnt of openSkinOf(side)) deepest = Math.max(deepest, pnt.skin - outsideBody(rot(back, sub(pnt.at, thing.p)), shape));
+  return deepest;
+};
+/**
+ * The generic fist on a thing at the turn `q` it has in the hand's frame: where its middle is in the hand, the five
+ * curls, and the thumb's seat (the point of the thing's skin nearest the thumb's tip).
+ * The thing is under the palm's grip point, as high under the open hand as it can be with the open hand's skin clear
+ * of it (searched down in steps of 0.5 mm from the palm's skin; at FIST_TOP_Y it is clear whatever it is). Where the
+ * thumb's pad does not come within FIST_THUMB_M of it there (a narrow thing high in the palm, which the thumb goes
+ * past), it is held lower, in steps of 2 mm and no lower than FIST_LOWER_M under FIST_TOP_Y: at the height that
+ * brings the thumb's pad nearest.
+ * A narrow thing is held nearer the thumb's side too (fistToThumb): by the one distance at every turn, so that the
+ * hand that reaches for it and the hand that lays it (which know its place in the hand by its shape alone: the grip's
+ * own thingInHand) are over the place it is held at. MEASURED with that distance chosen turn by turn: the clippers
+ * came to rest 20.0 mm from where the made-up player laid them.
+ */
+const FIST_THUMB_M = 0.004;
+/** The lowest a thing is held for the thumb's sake: its highest point this far under FIST_TOP_Y, metres. */
+const FIST_LOWER_M = 0.03;
+const FIST_TO_THUMB_M = [0, 0.01, 0.02] as const;
+/** The turn, in the hand's frame, of a thing that stands on the table under a hand come to it from above (poses.ts, reachTurn: the fingers 0.15 radians up off the level). */
+const FIST_REACH_Q: Quat = qAxis([1, 0, 0], -0.15);
+/** The thing's place under the hand, `toThumb` nearer the thumb's side, at the turn `q`; and how far the thumb's pad is from it there, metres. */
+const fistPlace = (side: HandSide, shape: BodyShape, q: Quat, toThumb: number): { held: Pose; off: number } => {
+  const palm = palmPointLocal(side);
+  const up = reachUp(q, shape);
+  const lowest = FIST_TOP_Y - up;
+  const at = (y: number): Pose => ({ p: [palm[0] + THUMB_SIDE(side) * toThumb, y, palm[2] - 0.012], q });
+  const padOff = (y: number): number => thumbPadOff(side, thumbOnBody(side, at(y), shape, 50), at(y), shape);
+  let y = Math.max(lowest, PALM_SKIN_Y - 0.0005 - up);
+  while (y > lowest && openHandIn(side, at(y), shape) > 0) y = Math.max(lowest, y - 0.0005);
+  let held = at(y), off = padOff(y);
+  for (y -= 0.002; off > FIST_THUMB_M && y >= lowest - FIST_LOWER_M - 1e-9; y -= 0.002) {
+    const there = padOff(y);
+    if (there < off - 1e-9) (off = there), (held = at(y));
+  }
+  return { held, off };
+};
+const toThumbs = new Map<string, number>();
+/** How far nearer the thumb's side than the palm's grip point a thing is held in the generic fist, metres: the least of FIST_TO_THUMB_M that brings the thumb's pad within FIST_THUMB_M of it upright in the hand and at the reaching hand's turn, or the one that brings it nearest at the worse of the two. */
+const fistToThumb = (side: HandSide, shape: BodyShape): number => {
+  const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.boxHalf?.[0] ?? ""}|${shape.boxHalf?.[2] ?? ""}`;
+  const have = toThumbs.get(key);
+  if (have !== undefined) return have;
+  let best = 0, least = Infinity;
+  for (const toThumb of FIST_TO_THUMB_M) {
+    const off = Math.max(fistPlace(side, shape, [0, 0, 0, 1], toThumb).off, fistPlace(side, shape, FIST_REACH_Q, toThumb).off);
+    if (off < least - 1e-9) (least = off), (best = toThumb);
+    if (least <= FIST_THUMB_M) break;
+  }
+  toThumbs.set(key, best);
+  return best;
+};
+export const fistOn = (side: HandSide, shape: BodyShape, q: Quat): { thingInHand: Pose; curl: FiveFingers; thumbSeat: Vec3 } => {
+  const held = fistPlace(side, shape, q, fistToThumb(side, shape)).held;
+  const curl = closeOnBody(side, held, shape);
+  const tip = thumbChain(side, curl[0])[3]!;
+  const d = rot(qConj(q), sub(tip, held.p));
+  // the nearest point of the outline: from the tip, back along the way the distance to the outline grows (by differences)
+  const far = outsideBody(d, shape);
+  const e = 1e-5;
+  const g = norm([outsideBody([d[0] + e, d[1], d[2]], shape) - far, outsideBody([d[0], d[1] + e, d[2]], shape) - far, outsideBody([d[0], d[1], d[2] + e], shape) - far]);
+  return { thingInHand: held, curl, thumbSeat: add(held.p, rot(q, sub(d, scale(g, far)))) };
 };
 
 /**
@@ -892,7 +1039,9 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
     const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flatHalf?.[0]}|${shape.flatHalf?.[1]}`;
     let taken = flatTaken.get(key);
     if (!taken) {
-      const low = genericGripMade(side, shape, flat.name).thingInHand.p;
+      // (the keys, the one thing here the whole hand takes: the place under the palm their take was measured from,
+      // below, which was the generic fist's before that fist held a thing by its outline: fistOn)
+      const low: Vec3 = flat.name === "fist" ? add(palmPointLocal(side), [0, -Math.min(shape.radius, 0.04) * 0.55, -0.012]) : genericGripMade(side, shape, flat.name).thingInHand.p;
       // (a thing with an outline of its own for this hold lies straight under its place in the hold as it is taken
       // and laid: the hand that lays it asks the table for the place it will lie at. MEASURED with the keys taken at
       // the generic grip's own place, under the palm, 46 mm from under the hold: the place the mouse's hand asked was
@@ -946,8 +1095,8 @@ export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
   const name = gripNameFor(shape);
   // Each flag is a plain id, one call a row, so that tools/parts.mjs reads every one of them (it reads the id only
   // where it is written out after `standIn(`; the two ids chosen by a test were a call it did not see).
+  // (the fist is no stand-in: it holds a thing by its own outline, fistOn; tests/hands.fist-outline.test.ts)
   if (name === "pinch") standIn("hands.grip.pinch");
-  else standIn("hands.grip.fist");
   flagCoreGripNotAuthored(shape.kind);
   const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${shape.count ?? ""}|${shape.step ?? ""}`;
   let made = generic.get(key);
@@ -1061,19 +1210,11 @@ const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Gri
       thumbSeat: add(tip, scale(norm(sub(held, tip)), HAND.tipRadius)),
     };
   }
-  const body = gripBody(shape);
-  const r = body.radius;
-  const centre = add(palmPointLocal(side), [0, -r * 0.55, -0.012]);
-  const curls: number[] = [closeOnto((c) => thumbChain(side, c)[3], 0, 1, centre, body)];
-  for (let f = 1; f <= 4; f++) curls.push(closeOnto((c) => fingerChain(side, f, c)[3], 0, 1, centre, body));
-  const tip = thumbChain(side, curls[0])[3];
-  return {
-    name,
-    twoStage: false,
-    thingInHand: { p: centre, q: [0, 0, 0, 1] },
-    curl: curls as FiveFingers,
-    pinch: 0,
-    reach: "over",
-    thumbSeat: add(tip, scale(norm(sub(centre, tip)), Math.max(0, Math.min(HAND.tipRadius, dist(centre, tip) - r)))),
-  };
+  // The whole hand: on the thing's own outline (fistOn). The engine holds the thing at the turn it was taken at and
+  // reckons its place for that turn (system.ts); this is its place as it stands on the table under a hand come to it
+  // from above, which is where the hands that reach for it and lay it take it to be. MEASURED with the place of a
+  // thing upright in the hand here: the hairspray came to rest 4.6 mm from where the made-up player laid it, the
+  // clippers 3.1, the tonic 2.5 (held 17 mm lower in a hand 0.15 radians off the level than this said).
+  const on = fistOn(side, shape, FIST_REACH_Q);
+  return { name, twoStage: false, thingInHand: { p: on.thingInHand.p, q: [0, 0, 0, 1] }, curl: on.curl, pinch: 0, reach: "over", thumbSeat: on.thumbSeat };
 };

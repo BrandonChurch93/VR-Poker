@@ -6,7 +6,7 @@
 // table can carry it and throw it.
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { closeLimits, closeLimitsHeld, flatMidY, flatTurnInto, genericGripFor, gripFor, heldAs, isFlatCore, isPadded, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
+import { closeLimits, closeLimitsHeld, fistOn, flatMidY, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -300,6 +300,19 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
   let lastValidTick = 0;
   /** Grips are a pure function of the thing's shape, so this cache can be thrown away at any time. */
   const grips = new Map<string, Grip>();
+  /**
+   * The generic fist on the thing each hand holds, at the turn the thing was taken at (grips.ts, fistOn): reckoned once
+   * a hold, a pure function of the hand, the thing's shape and that turn, so it can be thrown away at any time.
+   */
+  const fists: Partial<Record<HandSide, { key: string; q: Quat; on: ReturnType<typeof fistOn> }>> = {};
+  const fistOf = (side: HandSide, shape: ThingShape, q: Quat): ReturnType<typeof fistOn> => {
+    const key = `${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.boxHalf?.[0] ?? ""}|${shape.boxHalf?.[2] ?? ""}`;
+    const have = fists[side];
+    if (have && have.key === key && have.q[0] === q[0] && have.q[1] === q[1] && have.q[2] === q[2] && have.q[3] === q[3]) return have.on;
+    const on = fistOn(side, shape, q);
+    fists[side] = { key, q: [q[0], q[1], q[2], q[3]], on };
+    return on;
+  };
   /** `wrapped` false: the generic grip, for a thing a whole-hand core grip cannot take the way the hand has come to it. */
   const gripOf = (side: HandSide, shape: ThingShape, wrapped = true): Grip => {
     const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${wrapped}|${shape.count ?? ""}`;
@@ -599,7 +612,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // the thing moves from where it was taken into the grip's own place, turning with it
       const from = m.thingFrom ?? m.thingInHand;
       // the card fan's place in the hand and its curls go with the wrist's turn (grips.ts, heldAs); every other grip's are its own
-      const as = heldAs(grip, nextReal.q);
+      // (a thing in the generic fist keeps the turn it was taken at: its place under the hand and the curls are that turn's: grips.ts, fistOn)
+      const fist = grip.core === undefined && grip.name === "fist" && isFistOutlined(heldShape);
+      const as = fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
       const pads = isPadded(heldShape) && grip.core !== undefined;
@@ -608,7 +623,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // (a flat thing in a level hold of its own is not turned over: it comes to the nearest turn that fills the hold's space: grips.ts, flatTurnInto)
       // (and it is turned, level, while it still lies low under the open hand, in the first LEVEL_TURNED_BY of the blend; then it comes up to the fingers and the thumb closes under it. MEASURED with turn and rise together, the left hand, the page's night: the stack's corner swept 4.9 mm through the open thumb)
       const level = isFlatCore(heldShape) && grip.core !== undefined;
-      const byOutline = wrap || pads || level;
+      const byOutline = wrap || pads || level || fist;
       m.levelHeld = level;
       m.openFrom = undefined;
       const turn = level ? qSlerp(from.q, flatTurnInto(from.q, as.thingInHand.q, flatMidY(heldShape) !== 0), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : from.q;
