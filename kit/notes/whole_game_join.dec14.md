@@ -1642,3 +1642,13 @@ again (src/capture/headset.ts l.70) and the press is not tried again; nothing te
 often a headset gives no pose then: UNKNOWN. FOUND, NOT MENDED.
 MISSES of mine: read and NOT named: src/core/world.ts by a grep of "presses" (l.77, l.222 to 223),
 tests/hands.gestures.test.ts l.634 to 636, `seatedAgainAt` by grep in my copy of api.ts (l.238).
+
+## Clock read 6:45:45 PM MT, Dec 14 — (1964) sent at 6:32:05 PM; the watch, none moved
+
+(1964) sent LOW to the lead, clock read 6:32:05 PM: the paper on "Set my seat again" with no head.
+The watch, MEASURED by ls-remote at 6:35:34, 6:38:56, 6:42:19 and 6:45:41 PM: both tops 07307998cb2e;
+men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page-built 0e46adbc9eb7; my scratch branch
+f5509995bc77: none moved. / free 1,688 MB each time; chain 26565 alive; 0 test runs.
+No word of the lead's since B8016 (5:43 PM). Unanswered so far: (1959), (1960), (1961), (1963), (1964).
+I wait on nobody; no start is granted and none is made. STANDING: nothing offered, laid, joined, built
+or published; the still's start NOT GRANTED (B8015 (3)); the reload choice NOT RULED.
