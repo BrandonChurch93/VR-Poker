@@ -1,0 +1,55 @@
+PAPER.B7994.285 (men_builder, 5:21 PM MT, Dec 14). B7994 4 (b), FIRST PATCH, ON PAPER: CHANGE 1, a hold given for a top up. A diff against 07307998, applied to no tree. By git on my Dec 11 scratch builds and by file at 07307998 (FORECAST .282, .283, .284, each pushed first). No start, nothing typed in a file of record. Typing a giver there is NOT GRANTED. NOTHING IS MET.
+MISSES FIRST: 1. C136 and C137, mailed at once at 5:19 and 5:20 PM: tests/men.reach.test.ts l.218 STAYS GREEN under this patch; the giver is src/scenes/men/reach.ts l.1053 to 1057, not l.979 to 980. 2. Three forecast lines for this list. 3. One git read not in a forecast: git rev-parse of the blob of src/scenes/men/reach.ts at three hashes (one line).
+WHY IT IS THIS DIFF AND NOT A NEW ONE: the blob of src/scenes/men/reach.ts is the SAME at 07307998 and at c080ba3b, the base of the Dec 11 builds (d7ff98efe, MEASURED by git). So the Dec 11 patch (c080ba3b to 7fcdc5b3, that file alone, 30 lines in, 0 out) is a diff against 07307998 as it stands, line for line. It is given below whole and unchanged, its own remarks with it. It was built and played on Dec 11 (three nights, 103 of 103 top up stacks answered: READ.B6651 l.50); it was never type-checked or played on 07307998.
+ITS PLACES at 07307998: after l.58 (PUSH_KINDS), 11 lines: the two clips' keys. At l.1053 to 1054, the head of the giver, 19 lines: the answer.
+WHAT IT GIVES: for a stack of kind top_up of his own seat, written with his own top up action (the action "top up": src/scenes/sal/puppet/actions.ts l.384; its clip by src/scenes/vince/built/played.ts l.21, src/scenes/donnie/built/played.ts l.20): touch on step 6 of the clip (24 ticks after the action began, the hand at his pocket), let go on step 16 (Vince, 64 ticks) or 14 (Donnie, 56 ticks), k = 4 ticks a step (l.372). THE HOLD IS THE WRIST's joint as the body's file poses the drawn step. It is NOT the nearest pad point (B7473 (2) says the node is not the hold): reach.ts makes pad tracks for push clips alone (l.373), so a pad's hold for a top up is more lines and is NOT WRITTEN.
+THE TESTS OF RECORD IT TURNS RED, by file, with odds: FOR CERTAIN: NONE KNOWN. tests/men.reach.test.ts l.218: green (its move is written with "push a bet", l.208; the patch answers nothing for that). The same file l.106 to 115: 3 in 10 (C134). l.117: green (it allows rows with no steps where his action was a top up). Of the 16 files under tests that hold the words top_up, top up or top-up, these of the men's and the table's read a top up or a stack's drawn place and are NOT READ today for what they hold: tests/men.moneyhand.test.ts, tests/men.wriststeps.test.ts, tests/scene.men.holds.test.ts, tests/scene.vince.body.test.ts, tests/men.squeeze.test.ts, tests/table.dynamics.test.ts, tests/table.perf-and-culling.test.ts: 2 in 10 each, a guess. tests/men.reach-aftertopup.test.ts holds counts of cases and three empty lists about the push AFTER a top up (l.62, 63, 103 to 106): green, 7 in 10. The whole suite was never run on the Dec 11 builds.
+THE DIFF (unified, a/ and b/ as git prints it; 30 lines in):
+diff --git a/src/scenes/men/reach.ts b/src/scenes/men/reach.ts
+index d7ff98efe..f8cc1724a 100644
+--- a/src/scenes/men/reach.ts
++++ b/src/scenes/men/reach.ts
+@@ -57,6 +57,17 @@ export { PUSH_STEPS } from "./pushsteps";
+ /** The kinds of move this reach is for: a man's stacks to the pot. */
+ export const PUSH_KINDS: ReadonlySet<HandMoveKind> = new Set<HandMoveKind>(["ante", "bet", "call", "raise"]);
+ 
++/**
++ * TRIAL (the lead's B6614 (4), Dec 11, 2026; scratch only, not offered, not laid). The steps of each man's
++ * top-up clip on which the hand is at his pocket (the touch) and at the clip's grab pose over his money (the
++ * let go), from the builders' own keys: Vince's beats of pipeline/blender/vince/actions.json (top_up_pocket,
++ * bet_grab), Donnie's keys of pipeline/blender/donnie/actions.json (pocket_reach, money_reach).
++ */
++export const TOP_UP_STEPS: Readonly<Record<string, readonly [touch: number, letGo: number]>> = {
++  "vince.action.top-up-his-money.1": [6, 16],
++  "donnie.action.top-up-his-money.1": [6, 14],
++};
++
+ /** TUNING. */
+ export const REACH = {
+   /** A stack's height, metres (src/scenes/table/money.ts lays one every 6 mm). */
+@@ -1051,6 +1062,25 @@ export const makeReach = (
+   };
+ 
+   const giver: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => {
++    // TRIAL (B6614 (4)): a stack of his top up, written with his top up's own action: the touch on the clip's
++    // pocket step, the let go on its grab step, the hold the wrist as the file poses the drawn step. A stack of
++    // a top up written with any other action is answered as before (null).
++    if (move.seat === seat && move.kind === "top_up") {
++      const up = clipOf(move.action, move.variant);
++      const pair = up ? TOP_UP_STEPS[up] : undefined;
++      const clip = up ? man.clips.get(up) : undefined;
++      if (!up || !pair || !clip) return null;
++      const touch = Math.max(move.first, move.actionSince + pair[0] * k);
++      const letGo = Math.max(touch, move.actionSince + pair[1] * k);
++      return {
++        touch,
++        letGo,
++        holdAt: (tick: number): Vec3 => {
++          const w = wristOfFile(up, Math.min(clip.steps - 1, Math.max(0, Math.floor((tick - move.actionSince) / k))));
++          return [w.x, w.y, w.z];
++        },
++      };
++    }
+     if (move.seat !== seat || !PUSH_KINDS.has(move.kind)) return null;
+     const name = clipOf(move.action, move.variant);
+     const track = name ? tracks.get(name) : undefined;
