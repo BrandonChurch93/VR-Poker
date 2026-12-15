@@ -1316,3 +1316,15 @@ object is in the standing clone already (`git cat-file -e`, no fetch): `git show
 a6f6f69793876ba083fc989fb476906756a49786` and its two files' names; (e) at the top, by `git show
 07307998:` and bounded `git grep`: the reload rows' own lines in the test file the page names, and the
 lines of src the four ways would touch. No fetch, no checkout, no start.
+
+## Clock read 5:28:57 PM MT, Dec 14 — two more reads NAMED for the reload paper, before they are made
+
+Made so far, as named in c14a6d1afc2e817fb3efe275dd1fc92f4444fa50: my reload page whole; my two film
+reload prints (l.30 to 47 and l.23 to 39); `git cat-file -e` and `git show --stat` of the trial a6f6f697
+(the object is in the standing clone: 2 files, 52 lines in, 16 out, MEASURED again).
+NAMED NOW, to be made after this push, both in the standing tree, both writing nothing: (1) `git diff
+--stat 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 07307998 -- src/core/sampler.ts src/capture/api.ts` (did
+the trial's two files change between its parent and today's top); (2) the trial's own diff, already
+pushed on its scratch branch, on a pipe: `git diff 0743e0b4 a6f6f697 | git apply --check -` (B7918 (2):
+a check, no file changed), then `git status --short | wc -l` (0 awaited). Forecast: (1) UNKNOWN; (2)
+exit 0 if (1) shows no change in the lines the trial touches.
