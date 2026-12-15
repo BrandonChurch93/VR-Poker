@@ -1734,3 +1734,14 @@ nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
 - No line from the third reader since 7:53:07 PM; no new red known to me. Both headset matters stand FELL ONCE, CAUSE UNKNOWN; the count stays 33 against 36.
 - No word from the lead since B8016 (5:43 PM). Unanswered: (1959), (1960), (1961), (1963), (1964).
 - No run, build, browser, test, fetch, checkout or lay made. Nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
+
+## Clock read 8:19:45 PM MT, Dec 14 — reads NAMED for one more open thing of my own notes (B7795 (2)): what takes the MB on /
+
+The open thing, from my own notes: / read 1,690 MB free at 5:27 PM and 1,685 MB since; "what took the MB not read". The gate is 1,640 MB (B7909 (2)), so the room over it is 45 MB.
+Reads NAMED, to be made after this is pushed; all read only, none writes an object, no fetch, no checkout, no start:
+1. `git rev-parse --git-common-dir` in the notes tree and in the standing tree (one line each).
+2. `git count-objects -v` in each (loose count and size, packs).
+3. `wc -c` of this notes file; `git rev-list --count` of my notes commits since the 5:27 PM read, by `--since`.
+4. A bounded `grep -n "MB free"` of this notes file alone, for the times each reading was written.
+5. `df -m /` once more.
+What I will NOT do: no `du` over /, no gc, no prune, no removal (B7918 (2): what lies stays as it lies).
