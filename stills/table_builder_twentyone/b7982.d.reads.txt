@@ -1,0 +1,14 @@
+MY DEFAULT AFTER B7982 3: WHICH FILES OF THE TABLE
+DIFFER BETWEEN OLD (cea4e0a2, scratch) AND THE
+JOINED TOP (07307998). The table's second builder.
+Written 5:04:46 PM MT, Monday December 14. Names and
+counts alone; no file is opened; no start; no
+checkout.
+ONE LOOK, NAMED BEFORE IT IS MADE
+ p1 git diff --numstat cea4e0a2 07307998 --
+    src/scenes/table ':!*KEY*'
+ FORECAST
+ q1 handsteps.ts 2 and 14, onmove.ts 2 and 41, as
+    read before.
+ q2 money.ts differs (OLD's 16, 312 and 314).
+ q3 no more than 6 files differ.
