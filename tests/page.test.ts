@@ -20,7 +20,7 @@ let base = "";
 const open: Browser[] = [];
 
 /** Stands in for src/main.ts: hands the page a Page whose calls the test can read. */
-const fakeMain = (ready = "Promise.resolve()", answer = "{ seed: 1, nightNumber: 1 }") => `
+const fakeMain = (ready = "Promise.resolve()", answer = "{ seed: 1, nightNumber: 1 }", canHeadset = "false") => `
 import { mountPage, showNoSound, showFailedStart, showGameFrame, noteFrame } from "/src/ui/index.ts";
 const calls = [];
 const world = { ui: { screen: "page" } };
@@ -28,7 +28,7 @@ window.fake = { calls, world, showNoSound, showFailedStart, showGameFrame, noteF
 mountPage({
   mode: "live",
   ready: ${ready},
-  canHeadset: async () => false,
+  canHeadset: async () => ${canHeadset},
   sitDown: async (options) => { calls.push(["sitDown", options]); world.ui.screen = "seated"; return ${answer}; },
   standUp: () => { calls.push(["standUp"]); world.ui.screen = "page"; },
   onSessionEnd: (listener) => { window.fake.sessionEnd = listener; },
@@ -450,6 +450,25 @@ describe("the frame-time readout and the probe", () => {
     expect(await plain.page.evaluate(() => document.getElementById("stats"))).toBe(null);
     await page.context().browser()!.close();
     await plain.page.context().browser()!.close();
+  }, 120000);
+
+  // B8022 (b), Dec 15, 2026: the mark of where the frames were measured. The press asks for a headset session
+  // (the browser said it can give one); the session is refused and the game plays on the page: the probe's
+  // text then says the frames are the page's. With the session given it says a headset session.
+  it("?mode=probe after a refused headset session says the frames were measured on the page, not in a headset session", async () => {
+    const where = async (answer: string) => {
+      const { page } = await openPage({ query: "?mode=probe&tier=rough", main: fakeMain(undefined, answer, "true") });
+      await press(page, "Tab", "Enter");
+      const p = await read(page);
+      expect(p.calls).toEqual([["sitDown", { headset: true }]]);
+      expect(p.state).toBe("seated");
+      await page.evaluate((frames) => (window as unknown as { pump(n: number, ms: number): void }).pump(frames, 12.5), ui.probe.settle + ui.probe.frames + 1);
+      expect(await page.evaluate(() => document.getElementById("probe-say")!.textContent)).toBe(copy.probe.done);
+      const text = await page.evaluate(() => (document.getElementById("probe-text") as HTMLTextAreaElement).value);
+      return text.split("\n").filter((line) => line.startsWith(`${copy.probe.rowWhere}: `));
+    };
+    expect(await where("{ seed: 1, nightNumber: 1, sessionRefused: true }")).toEqual([`${copy.probe.rowWhere}: ${copy.probe.onPage}`]);
+    expect(await where("{ seed: 1, nightNumber: 1, sessionRefused: false }")).toEqual([`${copy.probe.rowWhere}: ${copy.probe.inHeadset}`]);
   }, 120000);
 
   it("?mode=probe ends in text to copy, reached by keyboard, and says the emulator is not a headset", async () => {

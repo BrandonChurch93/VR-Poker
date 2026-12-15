@@ -16,7 +16,8 @@ import type { Pose } from "../core/world";
 
 export interface HeadsetSession {
   /**
-   * The top of every frame of the session: places the seat when it is not placed (or `again` is true), and
+   * The top of every frame of the session: places the seat when it is not placed (or `again` is true, or was
+   * true on an earlier frame that had no head: the ask is kept until a frame has one), and
    * reads the head and the hands in room space. False on a frame that must not be stepped or drawn: the
    * headset gave no head yet, or the seat was placed in this very frame (its cameras still have the old space).
    */
@@ -59,15 +60,20 @@ export const startHeadsetSession = async (o: { xr: XRLike; renderer: THREE.WebGL
   let latest: HeadsetFrame | null = null;
   let frames = 0;
   let seated = 0;
+  // B8022 (b): "Set my seat again" asked for and not yet done. The press lasts one tick; a frame in which the
+  // headset gives no head cannot place the seat, so the ask is kept and tried again on the next frame.
+  let owed = false;
 
   return {
     frame(given, again = false) {
       const frame = given as XRHeadsetFrameLike;
       frames++;
       let fresh = false;
-      if (!room || again) {
+      if (again) owed = true;
+      if (!room || owed) {
         const head = headFromXR(frame, base);
         if (!head) return false;
+        owed = false;
         seat = seatFromHead(head, config);
         // The offset is the pose of the new space's origin in the base space: the room's origin, by the seat.
         room = base.getOffsetReferenceSpace(new XRRigidTransform({ x: seat.p[0], y: seat.p[1], z: seat.p[2] }, { x: seat.q[0], y: seat.q[1], z: seat.q[2], w: seat.q[3] }));
