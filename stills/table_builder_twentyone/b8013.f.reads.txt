@@ -89,3 +89,15 @@ READS, NAMED BEFORE THEY ARE MADE (cut at 200)
     money alone; isMoney asks kind "stack" or a
     chip's kind, never "card".
  t9 the test closed at 127 is the film's.
+
+s10 AND s11 MADE 5:54:09 PM MT; written 5:54:43 PM MT.
+ FELL, written first: t9 (twonights 127 closes a
+ block that holds the for of line 123, under the
+ describe of 118 and before the it(...) of 130: no
+ test by name; what it is, NOT READ. The tests
+ are the it(...) of 130 inside the for of 129,
+ closed at 187 with 300000: both tiers).
+ t8 STOOD (money.ts 277 potTo; 285, 286 walks
+ potOf; 30 potOf: isMoney and spot "pot"; 21
+ isMoney: kind "stack" or "roll". index.ts 52 byOf
+ gives seat and kind).

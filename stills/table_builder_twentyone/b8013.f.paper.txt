@@ -1,0 +1,10 @@
+MY DEFAULT after B8013, 5:54:43 PM MT. By file on 07307998, no start. NOT CAST.
+1 The move's kind "pot" is given at ONE line found: src/scenes/table/
+  index.ts 171 (case "pot_pushed"): byOf(seat, "pot") handed to potTo.
+2 money.ts 277 to 300 potTo walks potOf (30), which keeps isMoney (21):
+  kind "stack" or "roll". By these lines no card is stamped "pot": hunk
+  a's line (OLD handsteps.ts 467) acts on stacks and rolls of a pushed pot.
+3 Own limits in the five: touchlate 342 600_000; turnshort 158 60_000;
+  twonights 187 300000 (127 has 120000, on no test by name: NOT READ).
+  Every other test of the five: the project's 30,000 (vite.config.ts 329).
+4 Fell: t4, t5 in part, t7, t9; t3 not told. Other "pot" lines: NOT READ.
