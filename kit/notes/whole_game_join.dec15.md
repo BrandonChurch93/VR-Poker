@@ -166,3 +166,7 @@
 - MEASURED: bodymask row 1 is a sha256 mismatch of src/scenes/sal/built/man.ts; only the men's 06f20bb2c line touches that file in 68f01c26..n29. Told the men's builder 12:50 PM.
 - n32 99d370ca73d0 = n29 without the men's 06f20bb2c, with the shop's offer 8 b2dd4bfd; PLAYED made again. MEASURED: build exit 0; make-parts --check OK (1838, 360 stand-in rows); parts 1,478 of 1,838. Run of 421 files begun 12:55 PM (the 212 not run on n29 first).
 - HELD: first table 7df684ca79 (his run not ended, STATED redder); second table offers 5 to 9 (the lead's word); third reader offer 11 taken back.
+
+## 1:13 PM Dec 15: n32 run; n33 cut behind it
+- MEASURED: n32 99d370ca73d0: files 63, exit 0 63; tests passed 372, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
+- MEASURED: n33 ca4f37005594 = n32 + the third reader offer 12 ffb20239820f (replaces offer 11); three hands files taken as offered; make-parts --check OK, 359 stand-in rows. UNTESTED.
