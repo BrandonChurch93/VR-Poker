@@ -22,6 +22,7 @@ import { aheadOf, faceBodyOf, frameOf, poseOf } from "../puppet/pose";
 import { seatedHead } from "../puppet/rest";
 import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
+import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
@@ -310,6 +311,52 @@ export interface BuiltSal {
   dispose(): void;
 }
 
+/** How far over the table's top a point of his left hand's skin is held at the least, metres (the guard in `buildSal`). */
+export const SKIN_OVER_M = 0.0015;
+/**
+ * THE RISE OF HIS LEFT HAND OVER THE RAIL, metres (Dec 15, 2026). At rest on the rail his palm stood to 5.7 mm in
+ * it, by the keys of every clip that rests it there. Held on a floor over the top instead (tried), the hand lost
+ * its own rise and fall and turned about its heel: its hold of his cards went down 0.06 mm in one tick of their way
+ * up to it (tests/scene.sal.actions-props, "no lower than a tick before"). So the hand is not held: with its wrist
+ * over the rail the whole hand is carried up by this much, as one step of the wrist with the hand's turn kept, and
+ * it rises and falls there as its keys have it. The share goes from 0 with the wrist over the felt's edge to 1 at
+ * REST_RISE_RAMP_M outside it (the rail is a step of 12 mm there; a ramp begun inside the felt put 7.4 mm more into
+ * one step of the wrist on its way out, 60.4 mm of the 60 of tests/scene.sal.idle-start). The guard lets the skin
+ * stand under the rail's top by what the rise then gives back less SKIN_OVER_M, so that it ends over the top.
+ */
+export const REST_RISE_M = 0.0075;
+export const REST_RISE_RAMP_M = 0.03;
+/**
+ * Toward a sip's grab and from its setting back the rise goes and comes over this many steps of his body: from the
+ * grab to the setting back his hand is the glass's place (lifted there it took the glass up off the felt: 18.2 mm
+ * at the handing over, tests/scene.sal.sip-glass and scene.sal.walkhome), and there the keys stand it to 9.4 mm in
+ * the rail, which is left. GLASS_SINK_M: what the guard lets the skin stand under the top by, more, as the rise goes.
+ */
+export const GLASS_EASE_STEPS = 4;
+export const GLASS_SINK_M = 0.012;
+/** A point of his skin for the table's guard: for each joint that carries it, the joint's place in the room (its matrix's numbers), its weight, and the point in the joint's axes. */
+type SkinPoint = { e: ArrayLike<number>; w: number; x: number; y: number; z: number }[];
+/**
+ * The points of his left hand's skin for the table's guard: the made table (./handskin.json, by ./handskin.tool.ts
+ * from the two bodies' files; the same points on both tiers) laid on this body's bones as the skin itself is laid
+ * (each point by the joints that carry it and their weights). A point with a joint the body has not is left out.
+ */
+const handSkinOn = (bones: readonly THREE.Object3D[]): SkinPoint[] => {
+  const table = handSkin as unknown as { joints?: string[]; L?: number[][] };
+  const joints = (table.joints ?? []).map((name) => bones.find((b) => b.name === name));
+  const out: SkinPoint[] = [];
+  // (An empty table makes a man with no points of skin asked: the tool that makes the table makes him first.)
+  for (const row of Array.isArray(table.L) ? table.L : []) {
+    const point: SkinPoint = [];
+    for (let i = 0; i + 4 < row.length; i += 5) {
+      const bone = joints[row[i]!];
+      if (bone) point.push({ e: bone.matrixWorld.elements, w: row[i + 1]!, x: row[i + 2]!, y: row[i + 3]!, z: row[i + 4]! });
+    }
+    if (point.length * 5 === row.length) out.push(point);
+  }
+  return out;
+};
+
 const _man = new THREE.Quaternion();
 const _back = new THREE.Quaternion();
 const _about = new THREE.Quaternion();
@@ -470,6 +517,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const keptObjs: THREE.Object3D[] = [];
 
   // Stateless table-surface clearance guard so hand/finger bones and fingertips never dip through the felt or rail.
+  // THE SKIN OF HIS LEFT HAND TOO (Dec 15, 2026, the men's builder, after the lead's B8024 (4)(i)). The probes below
+  // are joints and fingertips; his hand is thick, and stood on its edge its skin hangs to 75 mm under the wrist's
+  // joint. MEASURED before (src/scenes/men/handsunder.tool.ts, night.first seed 1987, every 4th tick): his left
+  // hand's skin under the top on 8,651 of 30,577 reads, to 28.6 mm (tick 112,688, the palm's edge in the rail on the
+  // way between two poses), his right on 3, to 0.8 mm. So the points of the left hand's skin are asked as well
+  // (`handSkinOn`: the points of the skin of the hand and its fingers, laid on the bones as the skin is; a made
+  // table), in the draw's last call for that hand (`withSkin`), and are held SKIN_OVER_M over the top; over the rail
+  // they may stand under it by `railSink`, which the rise of the hand there gives back (REST_RISE_M). Nothing is kept
+  // by a draw.
   const tableRadius = c.seat.tableDiameterM / 2;
   const feltRadius = tableRadius - 0.083;
   const feltY = c.seat.tableHeightM;
@@ -482,6 +538,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       ...bones.filter((b) => new RegExp(`^(?:hand|index_[23]|middle_[23]|ring_[23]|little_[23]|thumb_3)_${side}$`).test(b.name)),
     ],
     tips: bones.filter((b) => new RegExp(`^(?:index|middle|ring|little|thumb)_3_${side}$`).test(b.name)),
+    skin: side === "L" ? handSkinOn(bones) : [],
   }));
   /**
    * What the standing glass's guard moved his left wrist on the steps before, of which a share is kept by a
@@ -559,16 +616,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
   /** How much of the lift over his money there is on this draw (B2905 (A); `moneyLiftShare`): 1 with money standing in his place. */
   let salMoneyShare = 1;
-  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1): void => {
+  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1, withSkin = false, railSink = 0): void => {
     root.updateMatrixWorld(true);
-    for (const { side, arm, probes, tips } of blendArms) {
+    for (const { side, arm, probes, tips, skin } of blendArms) {
       if (!arm || (onlySide && side !== onlySide)) continue;
       for (let iter = 0; iter < 5; iter++) {
         let maxDip = 0;
         let worstX = 0;
         let worstY = 0;
         let worstZ = 0;
-        const checkPoint = (x: number, y: number, z: number): void => {
+        const checkPoint = (x: number, y: number, z: number, ofSkin = false): void => {
           const r = Math.hypot(x, z);
           if (r > tableRadius) return;
           let top = r <= feltRadius ? feltY : railY;
@@ -590,7 +647,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           // smoothly to 32 mm (covering ~18 mm skinned finger pad + padded rail crest) so pads clear both the
           // drawn table top and Sal's stacks with 0 ticks > 2 mm and zero step jump at clip boundaries.
           const margin = side === "R" ? 0.002 + 0.03 * Math.max(stackW, restRightWeight) : 0.002;
-          const dip = top + margin - y;
+          // A point of his skin stands SKIN_OVER_M over the top (over the rail less `railSink`); a joint or a fingertip stands its margin over it.
+          const dip = ofSkin ? top + SKIN_OVER_M - (r <= feltRadius ? 0 : railSink) - y : top + margin - y;
           if (dip > maxDip) {
             maxDip = dip;
             worstX = x;
@@ -605,6 +663,22 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         for (const t of tips) {
           _v.set(0, 0.035, 0).applyMatrix4(t.matrixWorld);
           checkPoint(_v.x, _v.y, _v.z);
+        }
+        if (withSkin) {
+          // The height first: a point over the rail's top by its margin is under no top, and most are.
+          const lim = railY + SKIN_OVER_M;
+          for (const q of skin) {
+            let y = 0;
+            for (const c of q) y += c.w * (c.e[1]! * c.x + c.e[5]! * c.y + c.e[9]! * c.z + c.e[13]!);
+            if (y >= lim) continue;
+            let x = 0;
+            let z = 0;
+            for (const c of q) {
+              x += c.w * (c.e[0]! * c.x + c.e[4]! * c.y + c.e[8]! * c.z + c.e[12]!);
+              z += c.w * (c.e[2]! * c.x + c.e[6]! * c.y + c.e[10]! * c.z + c.e[14]!);
+            }
+            checkPoint(x, y, z, true);
+          }
         }
         if (maxDip <= 1e-4) break;
         arm.getWorldPosition(_a);
@@ -623,6 +697,31 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         arm.updateMatrixWorld(true);
       }
     }
+  };
+
+  const _riseAt = new THREE.Vector3();
+  const _riseQ = new THREE.Quaternion();
+  const _riseP = new THREE.Quaternion();
+  /** The share of REST_RISE_M his left hand has where its wrist stands now: 0 inside the felt's edge, 1 from REST_RISE_RAMP_M outside it. */
+  const restRiseShare = (): number => {
+    const hand = reachArms[0]!.hand;
+    if (!hand) return 0;
+    root.updateMatrixWorld(true);
+    hand.getWorldPosition(_riseAt);
+    return smoothstep01((Math.hypot(_riseAt.x, _riseAt.z) - feltRadius) / REST_RISE_RAMP_M);
+  };
+  /** Carries his left hand up by `riseM`: one step of the wrist (the arm follows as in `reachWrist`), the hand's turn in the room kept. */
+  const riseLeft = (riseM: number): void => {
+    const arm = reachArms[0]!;
+    if (!arm.hand || !arm.hand.parent || riseM <= 0) return;
+    root.updateMatrixWorld(true);
+    arm.hand.getWorldPosition(_riseAt);
+    arm.hand.getWorldQuaternion(_riseQ);
+    _riseAt.y += riseM;
+    reachWrist(arm, _riseAt);
+    arm.hand.parent.getWorldQuaternion(_riseP);
+    arm.hand.quaternion.copy(_riseP.invert()).multiply(_riseQ);
+    arm.hand.updateMatrixWorld(true);
   };
 
   const poseRaw = (name: string, step: number): void => {
@@ -1567,10 +1666,30 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       };
       let share = 1;
       for (let bi = 0; bi < blendChain.length; bi++) {
-        if (reaching(blendChain[bi]!.pose)) return share;
+        if (reaching(blendChain[bi]!.pose)) return share * (cutReachMixed() ?? 1);
         share *= 1 - (bi === 0 && newest !== null ? newest : blendChain[bi]!.weight);
       }
       return reaching(blendBase) ? share : 0;
+    };
+    /**
+     * B5498 (1) row 1: the reaching sip that `cutReachShare` counts, where it was itself still in its mix out of
+     * an idle when it was cut (a pose lies under it in the chain, and the row under it in `befores` is an idle):
+     * its share of that mix on its last step, which is what its own guard was told on that step, with the wide
+     * turn (B2798, B4555: `sipMixed` below). Null for every other sip and where no sip is counted. The guard
+     * after the cut is then told the same share times what the newer poses leave of it, and the wide turn, so
+     * it does not go from 0.200 of the grip's side to 0.978 in the step of the cut ("shuffle" variant 1, an
+     * idle of 5 steps, a sip cut on its step 3: his left wrist 84.1 mm on that step, the plain cut's own 0.7).
+     */
+    const cutReachMixed = (): number | null => {
+      if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return null;
+      if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return null;
+      const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
+      for (let bi = 1; bi < blendChain.length; bi++) {
+        const p = blendChain[bi]!.pose;
+        const row = p.as === "PLAYS" ? SIP_GLASS_WINDOWS[p.name] : undefined;
+        if (row && p.step < row.grab) return history[bi]?.action === "idle" ? blendChain[bi]!.weight : null;
+      }
+      return null;
     };
     /**
      * Whether the reaching sip that `cutReachShare` counts was cut `back` steps before this one at most
@@ -1580,6 +1699,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const cutReachJust = (back = 0): boolean => {
       if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return false;
       if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return false;
+      // A sip cut in its mix out of an idle: its guard had the wide turn, and keeps it (`cutReachMixed`).
+      if (cutReachMixed() !== null) return false;
       const reaching = (p: Now): boolean => {
         const row = p.as === "PLAYS" ? SIP_GLASS_WINDOWS[p.name] : undefined;
         return !!row && p.step < row.grab;
@@ -1822,9 +1943,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           root.updateMatrixWorld(true);
           leftArm.hand.getWorldPosition(glassFrom);
           const justBack = cutReachJust(back);
-          if (sipRig.clearStandingGlass(safeWorld, shareBack, justBack)) {
+          const wideBack = cutReachMixed() !== null;
+          if (sipRig.clearStandingGlass(safeWorld, shareBack, justBack, wideBack)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, shareBack, justBack);
+            sipRig.clearStandingGlass(safeWorld, shareBack, justBack, wideBack);
             liftBlendClearance("L");
             root.updateMatrixWorld(true);
             leftArm.hand.getWorldPosition(_v).sub(glassFrom);
@@ -1885,6 +2007,23 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       mixPoses(null);
       const w0 = blendChain[0]!.weight;
       const bell = 4 * w0 * (1 - w0);
+      // B5498 (1) row 1, his right hand: a start in the middle of a mix begins the newest pose's share again,
+      // and its bell with it (0.640 on a sip's step 2, 0.087 on the step an idle cut it). Where his money is
+      // cleared only by the mix's share (`moneyOffAtBase`: the lift does not hold his hand over it whole) the
+      // half's reading is what keeps his hand over his piles: with the bell fallen it stood 20 mm lower in one
+      // step, in a pile's box, and the clear of his standing things swung his elbow for that one step (after
+      // "pull in the pot" variant 2, an idle of 3 steps, a sip cut on its step 3: his right wrist 60.1 mm on
+      // the cut's step and 78.8 mm back on the next, the plain cut's own 8.8). There his right hand keeps the
+      // bell the mixes under the newest had on their last steps, by what the poses over each leave of it.
+      let bellRight = bell;
+      if (moneyOffAtBase) {
+        let left = 1 - w0;
+        for (let bi = 1; bi < blendChain.length; bi++) {
+          const wi = blendChain[bi]!.weight;
+          bellRight = Math.max(bellRight, 4 * wi * (1 - wi) * left);
+          left *= 1 - wi;
+        }
+      }
       // The half was read with the glass's guard on the far side. Where a cut sip's reaching pose still holds
       // the mix the guard is on the sip's side by that share, so his left wrist takes the half's reading only
       // by the rest (it lifted the wrist 19.6 mm on the step after the cut, against a push that was not made).
@@ -1892,7 +2031,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       root.updateMatrixWorld(true);
       for (const arm of reachArms) {
         if (!arm.hand || arm.shed.lengthSq() < 1e-8) continue;
-        reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bell));
+        reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bellRight));
       }
       const blendRestW = idleNow ? (blendChain[0]?.weight ?? 1) : restRightNow;
       const moneyCarried = moneyCarry.y > 1e-4 && !!rightArm.hand;
@@ -2336,9 +2475,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // Keep the resting non-serving hand above the felt/rail as the spine leans forward,
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
-      liftBlendClearance(offSide);
+      liftBlendClearance(offSide, 0, 0, 1, true);
       if (!isTakeOffPlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
-        liftBlendClearance(servePlan.side);
+        liftBlendClearance(servePlan.side, 0, 0, 1, true);
       }
       order.push("serve");
     }
@@ -2425,6 +2564,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle" && o.sipGuardByShare !== false;
       const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
       const justCut = !sipRowNow && cutReachJust();
+      const wideTurn = sipMixed || (!sipRowNow && cutReachMixed() !== null);
       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
       const leftHand = reachArms[0]!.hand;
       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
@@ -2432,9 +2572,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         root.updateMatrixWorld(true);
         leftHand!.getWorldPosition(glassFrom);
       }
-      if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed)) {
+      if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
         wristGuard.apply();
-        sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed);
+        sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
         liftBlendClearance("L");
       }
       if (carried) {
@@ -2442,12 +2582,26 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         if (leftHand!.getWorldPosition(_v).sub(glassFrom).lengthSq() < glassCarry.lengthSq()) {
           reachWrist(reachArms[0]!, _v.copy(glassFrom).add(glassCarry));
           liftBlendClearance("L");
-          if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed)) {
+          if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed);
+            sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
             liftBlendClearance("L");
           }
         }
+      }
+    }
+    // The table's top once more for his left hand, after the turn of his shoulders and his breath have carried it
+    // (B8024 (4)(i)), and here the points of its skin are asked with the joints (`withSkin`; here and in a serve's
+    // own calls above, nowhere else: once a draw), and then the hand's rise over the rail (REST_RISE_M). Not in a
+    // serve: its own calls stand, and a reach under the table is under it by its meaning. Not from a sip's grab to
+    // its setting back either: his hand is the glass's place then (GLASS_EASE_STEPS).
+    if (!servePlan) {
+      const fromGlass = !sipRowNow ? 1 : now.step < sipRowNow.grab ? (sipRowNow.grab - now.step) / Math.min(GLASS_EASE_STEPS, Math.max(1, sipRowNow.grab)) : now.step > sipRowNow.back ? (now.step - sipRowNow.back) / GLASS_EASE_STEPS : 0;
+      const share = smoothstep01(Math.min(1, fromGlass));
+      if (share > 0) {
+        const riseM = REST_RISE_M * restRiseShare() * share;
+        liftBlendClearance("L", 0, 0, 1, true, riseM + (1 - share) * GLASS_SINK_M);
+        riseLeft(riseM);
       }
     }
     if (stepRead) {
@@ -2516,8 +2670,19 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         // neither the mix nor `was`. This draw's own list alone; nothing is kept from one draw to the next.
         const watch: RightWatch = { things: way, from: 0, first: way.length };
         ask(undefined, _clearWas, watch);
-        const standingLeft = n / 2; // his left arm's three bones come first: kept as the standing things leave them
-        for (let b = 0; b < standingLeft; b++) clearPoses[n + b]!.copy(clearBones[b]!.quaternion);
+        // His left arm's three bones come first: kept as the standing things leave them, and with them the things
+        // on a way that are read whole (a share by step of 1; `way` is sorted, they come first), which the mix and
+        // the guard below already read as standing (B4620). Kept from the standing things alone, a stack that
+        // landed between two steps of his body changed the first asking on that tick, and his left arm with it
+        // (the wrist guard's turn of his forearms where the clear moved his right arm): on the table's places of
+        // Dec 15, 2026 (7df684ca), seed 3, tick 81,931, stack.Vince.32 landed at 81,930 and his left hold went
+        // 6.65 mm with his body standing (tests/men.salholdstands). An asking left out would leave the pose of
+        // the asking made before it (the same six numbers), which is whole too or the first: kept already.
+        const standingLeft = n / 2;
+        const keepLeft = (): void => {
+          for (let b = 0; b < standingLeft; b++) clearPoses[n + b]!.copy(clearBones[b]!.quaternion);
+        };
+        keepLeft();
         for (let k = 0; k < 6; k++) _clearMix[k] = _clearWas[k]!;
         for (let i = 0; i < way.length; i++) {
           if (i < watch.first) {
@@ -2544,6 +2709,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             _clearMix[k] = _clearMix[k]! + (_clearNow[k]! - _clearWas[k]!) * way[i]!.share;
             _clearWas[k] = _clearNow[k]!;
           }
+          if (way[i]!.share >= 1) keepLeft();
         }
         // The things on a way the mix already reads whole (a share by step of 1: a stack coming from his last step
         // before its path ends, a stack leaving until his first step after its path begins). The guard below asks
