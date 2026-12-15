@@ -1,0 +1,14 @@
+STAGING ON PAPER OF ONE RUN, NOT STARTED. Second table builder, 5:16:07 PM MT.
+PLACE D=/home/user/scratch/hunk-a, plain: git archive 07307998 less pipeline/
+(4,183 MB) and references/ (308) | tar -x -C D, about 1,020 MB (whole 5,511);
+ln -s home node_modules. Home tree not moved. ONE AT A TIME, next on exit 0:
+1 tenth print of my probe, seed 1987, D as the top (seed 2 kept): bound 590 s,
+forecast 190-260. 2 cp git show cea4e0a2:.../handsteps.ts (= top + hunk a +
+const). 3 npx vitest run --project unit, the five tests once: bound 600 s,
+seconds UNKNOWN. 4 tenth print, seeds 1987 and 2: 590 s each. 5 page of 14,
+seat, Sal's pot of 15,661, kept takes: bound 285 s (183-187 before). 6 my tool
+on 4 prints; strip, kept top row above, D below. About 25 min and the tests.
+MEMORY: start at 5,000 MB available, stop under 1,600 (least 5,549 before).
+DISK: free "7957 796 297 1 7175 7161"; df "25189 17302 7616 70%"; D, pictures,
+prints about 1,120 MB, / to about 6,500. STOPS: floor, bound, exit not 0, or
+vitest not running in D (UNKNOWN). NOT TOLD: headset; other tests; hunk b.

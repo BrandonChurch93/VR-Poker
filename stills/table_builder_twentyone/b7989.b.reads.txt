@@ -52,3 +52,32 @@ sizes of the tree's listing alone; no file opened)
  FORECAST
  t4 two folders hold over 5,000 MB of it; src and
     tests together are under 100 MB.
+
+s6 MADE 5:15:05 PM MT; written 5:15:41 PM MT.
+ FELL IN PART, written before anything further: t4
+ (the two largest folders hold 4,812 MB, not over
+ 5,000: pipeline 4,183.0 and audio 628.8; src 9.2
+ and tests 12.4 are under 100 together, as said).
+ The rest: references 308.2, public 222.4, kit
+ 40.4, out 24.3, tools 4.3, script 0.8, parts 0.7,
+ sound 0.2 MB. Without pipeline and references the
+ top is about 1,020 MB.
+ SAID BESIDE: the push before s6 took from about
+ 5:09:20 to 5:14:59 PM, in "git write-tree" at full
+ work (seen by ps at 5:13:04 PM, 2 min 50 s of
+ processor time); why: UNKNOWN. Nothing else ran.
+NO LOOK MORE IS NAMED. The paper follows.
+BESIDE THE PAPER (it has 14 lines and no room):
+ - A red of step 3 in D would not tell hunk from
+   folder: the five are run once, after the hunk,
+   in a folder with no pipeline/, no references/
+   and node_modules by a link.
+ - Whether git archive takes the two folders out
+   by a pathspec, and whether the page tool runs in
+   D: UNKNOWN until tried.
+ - The seconds: 190-260 is my forecast of a tenth
+   print (b7963.4.paper.txt), not measured in D;
+   183 to 187 s and 5,549 MB are my pages of Dec 12
+   (b7369.result.txt 24 to 29, b7417.result.txt 25
+   to 28).
+ - No removal of D after is asked; it would stay.
