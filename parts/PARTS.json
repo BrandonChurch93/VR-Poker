@@ -4,8 +4,8 @@
  "counts": {
   "rows": 1838,
   "byState": {
-   "stand-in": 1794,
-   "built": 44
+   "stand-in": 1778,
+   "built": 60
   },
   "byUnit": {
    "sal": 398,
