@@ -1,0 +1,19 @@
+B8013 DEFAULT (the lead's own, named in B8013 4):
+the 367 names not searched, by my grep widened.
+Second table builder. Begun 5:51:05 PM MT. No start. On
+07307998. By name and line number alone: no file
+of the men's, the hands' or the three players' is
+opened or read. Names holding KEY stay left out.
+SEARCHES, NAMED BEFORE THEY ARE MADE
+ q1 R="scenes/table/(handsteps|money|onmove)
+    (\.ts|\.js)?['\"]"; git grep -n -E "$R"
+    07307998 -- tests ':(exclude,icase)*KEY*' | cut
+    -d: -f2,3 (all of tests but KEY: the 367 and,
+    for the wider words, the 507 searched before)
+ q2 the same with (\.ts|\.js) asked, not optional
+ q3 a count alone: names under tests holding KEY
+    in any case
+ FORECAST
+ p1 beyond the five and tests/table.fansteps: 2
+    names or more (b7982.b found 2 by name).
+ p2 q2: 0 lines. p3 q3: 0 to 3.
