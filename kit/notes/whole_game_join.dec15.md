@@ -75,3 +75,4 @@
 - In test: scratch/joiner-n11-candidate 11c25ea0 (sound 38f2df70, gates 8735aa9b8); 125 files queued.
 - Held: Donnie's head's mends 3 and 4; dec71767d with the lead. A headset: UNKNOWN.
 - 6:36 AM MT, MEASURED: on 11c25ea0, 54 of 125 files run, 52 exit 0; the two Donnie world files red as on the top.
+- 6:57 AM MT, MEASURED: on 11c25ea0, 98 of 125 files run, 95 exit 0; red: the two Donnie world files and scene.donnie.mouth-inside, as on the top. Held for the lead: the second table 4e62a6ca (typing in the first table draw.ts; two changed asserts). Merged behind: scratch/joiner-n12-candidate 35a149ca (the head 3fa270beb).
