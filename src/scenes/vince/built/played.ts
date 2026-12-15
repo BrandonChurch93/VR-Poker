@@ -41,7 +41,6 @@ export const PART_OF: Readonly<Record<string, string>> = {
 
 /** Parts parts.ts flags beside an action's own, or for a look or a tell. */
 export const SIDE_PARTS: Readonly<Record<string, string>> = {
-  "vince.action.swap-cards": 'flagged with "ask for cards" (parts.ts): the puppet has one action for the ask and the swap',
   "vince.action.look-at-the-player": 'flagged by a look at the player (parts.ts, look) and by "lean in"',
   "vince.action.look-at-another-man": "flagged by a look at another man (parts.ts, look)",
   "vince.action.his-tell": "flagged when a tell shows (parts.ts, tell)",

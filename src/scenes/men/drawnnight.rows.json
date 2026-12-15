@@ -1,7 +1,7 @@
 {
  "note": "MEASURED by src/scenes/men/drawnnight.tool.ts: for each whole night, the ticks on which each man's own drawAt drew each performance of his body's file (the three built men seated, rough files, the page's clock with the list read). Each list is in the order of `nights`. Made by the tool, not by hand.",
- "commit": "4518e48a294b6b104f068ac52d42932b087fa455",
- "at": "Dec 15, 2026, 2:34 AM MT",
+ "commit": "0f28bc17cee37d798fc2892334f7b156083116cf",
+ "at": "Dec 15, 2026, 12:49 PM MT",
  "nights": [
   {
    "preset": "night.first",
@@ -351,10 +351,10 @@
     580
    ],
    "vince.action.idle-at-the-table.1": [
-    107657,
-    89246,
-    64051,
-    104581
+    106225,
+    87746,
+    63551,
+    103141
    ],
    "vince.action.lean-back.1": [
     1920,
@@ -433,6 +433,12 @@
     688,
     0,
     216
+   ],
+   "vince.action.swap-cards.1": [
+    1432,
+    1500,
+    500,
+    1440
    ],
    "vince.action.top-up-his-money.1": [
     48,
