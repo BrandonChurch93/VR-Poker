@@ -1184,3 +1184,28 @@ rejects; whose the file is: I expect NOT FOUND as a rule by file and line. (b) 1
 is reachable only if the panel is left shown, or a paragraph of its own is very short: I do not know which
 is fewer before I write them. (c) one line changed at page.ts l.192; red forecast: none at a desk, since
 the desk's browser carries neither name. Each git call under 2 s. A read beyond these is a miss, named.
+
+## Clock read 5:17:12 PM MT, Dec 14 — B7991 (3) (a), (b), (c) on paper: the new row; the patch; the width half
+
+/ free 1,690 MB. Papers, all in kit/notes/whole_game_join_tools/b7773/, applied to nothing:
+`b7991a_the_new_row.on_paper.07307998.md` (11 lines), `b7991b_refused_session_patch.on_paper.07307998.md`
+(64 lines; 8 changed lines in 4 files: 3 new, 5 changed), `b7991c_the_width_half.on_paper.07307998.md`
+(10 lines). Reads named first in 1dbddb86dcfbe2c90487dacb853495c1a0471a30. Nothing started, compiled,
+typed into a file of the game, fetched, built or published; no `git apply` made.
+Reads made at 07307998 on a pipe: git show of tests/page.test.ts l.1 to 160, l.262 to 300, l.358 to 400
+(692 lines in all), tests/engine.headset.test.ts l.34 to 48 and l.196 to 216, kit/05-ARCHITECTURE.md l.20
+to 56, index.html l.20 to 46 and l.78 to 84; the patch's lines "as they stand" read again one by one after
+the papers were written (src/main.ts l.456, l.460 to 462, l.466; src/core/world.ts l.1136;
+src/ui/page/page.ts l.172, l.192, l.212 to 213, l.218, l.220; index.html l.17, l.27): they are as the
+papers hold them. git grep 12 calls, bounded.
+MISSES of mine: (i) made and NOT named: a grep of userAgent, hasTouch, isMobile in tools/lib/browser.mjs,
+tools/lib/page.mjs and src/capture/emulated.ts (0 lines); tests/page.test.ts l.358 to 400; a list of the
+names under kit/ (git ls-tree, names only, kit/ alone); (ii) named and NOT made: the heads of
+tests/emulator.hands.test.ts and tests/hands.xr-switch.test.ts; tests/page.test.ts l.161 to 261; the grep
+in src/ui/NOTES.md for whose a test is; (iii) the patch's lines were written from the read of 5:03 PM and
+read again only after the paper stood: the order was wrong, the lines agree.
+Against my forecast: (a) HELD: the row would live in tests/page.test.ts; no stand-in of record rejects the
+session call; the owner of a test file by file and line NOT FOUND. (b) HELD: the panel left shown is the
+fewer (8 lines against 11 by my count). (c) HELD: one line at page.ts l.192; no red forecast.
+The default of B7991 (3)(d) (every other rule between the load and the first drawn picture that can hide
+the button or end the session) is begun after this mail; its reads are those named as 9 in 1dbddb86.

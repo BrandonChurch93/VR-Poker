@@ -1,0 +1,10 @@
+# B7991 (3)(c): the smallest form that would let a named browser past the WIDTH half, ON PAPER ONLY, at 07307998
+Paper only; clock read 5:17:12 PM MT, Dec 14. It chooses nothing: whether to let it past is NOT RULED; no line of the game was typed; nothing run. "As it stands" is MEASURED by git show; "as it would read" is mine, on paper.
+- As it stands, src/ui/page/page.ts l.192: `  const isPhone = () => narrow.matches || (touchOnly.matches && !headsetBrowser);`
+- As it would read, 1 line changed in 1 file: `  const isPhone = () => !headsetBrowser && (narrow.matches || touchOnly.matches);`
+- For a browser with neither name the two lines give the same answer in all four cases of narrow and touch-only. For a browser named at src/ui/tuning.ts l.89 the new line is always false: the button at every width.
+- Rows of record that read l.192: tests/page.test.ts l.335 to 356 (390 and 820 wide: the sentence; 821: the first page) and no other (`git grep` in tests of toBe("phone"): 3 lines, all in that row). tests/page.contextlost.test.ts l.97 only says in a comment why its window stays 1280 wide.
+- FORECAST of red: NONE. `git grep` in tests of userAgent, OculusBrowser, headsetBrowsers, hasTouch, isMobile: 1 line, a made-up fact in tests/page.test.ts l.463 that reaches no browser. So every row of record runs under a browser's name that holds neither name, where the line's answer is unchanged. Not run.
+- For the same reason NO row of record would read the new half: green would tell nothing of it. A row that did would have to give the browser a name string with "Quest" in it; none does (the same grep).
+- What it does not tell: the width a headset's browser gives the page (UNKNOWN); whether the first page's panel, laid out in three columns (index.html l.36), can be read and pressed in a named browser at 820 px or less: the one-column rules are for the phone's state only (index.html l.76 to 77) and no such page was ever drawn; whether any phone's or tablet's browser carries the word "Quest" in its name.
+- Another form, named only: a number of its own for named browsers in src/ui/tuning.ts. More lines, and a value to choose: not mine.
