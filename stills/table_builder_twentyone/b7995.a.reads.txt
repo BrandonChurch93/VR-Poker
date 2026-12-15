@@ -152,3 +152,30 @@ READS AND LOOKS, NAMED BEFORE THEY ARE MADE
      draws the root of the tools/lib it imports.
  v15 a chromium stands under the home tree's
      .tools/browsers.
+
+u11 TO u14 MADE 5:23:17 PM MT; written 5:24:10 PM MT.
+ FELL, written before anything further: v15 (no
+ .tools/browsers in the home tree; chromium-1255
+ stands under ~/.cache/ms-playwright, which
+ paths.mjs 63 scans from any root).
+ FELL IN PART: v13 (tools/lib/frozen.mjs, 148
+ lines, 101 to 111: the copy is built into
+ out/work/site/p<pid>.* of the TOOLS' root, not of
+ the tree given; 47 to 50: a tree other than the
+ tools' own is built with configFile false, so
+ without its vite.config.ts; public/ is served
+ from the tree given, not copied).
+ NOT TOLD: v14 (line 31 of my page tool was cut at
+ 160 before its end).
+ v12 STOOD: 57,183 and 2,448 bytes (git ls-tree -l
+ 07307998 on the two paths): 0.06 MB together.
+ My page tool 29 prints HEAD by git() of its
+ root; in a folder that is no repo that is empty.
+LOOKS AT MY OWN PAPERS AND TOOLS, NAMED BEFORE
+ u15 sed -n 31p of my page tool | grep -c 'from'
+ u16 cat of my b7989.b.paper.txt (14 lines), of
+     /tmp/b7369.sh (66) and of /tmp/b7715.sh (63)
+ u17 ls -d /home/user/scratch /home/user/scratch/*
+     | grep -v -i KEY
+ FORECAST
+ v16 u15 prints 0. v17 no /home/user/scratch.
