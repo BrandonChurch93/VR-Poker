@@ -3744,3 +3744,20 @@ lamp's gate; the picture's filter.
 Default begun: the mouth's bytes test.
 Root free 1861 MB. No bar MET. Nothing named, offered or laid; M not
 placed. By pgrep nothing runs.
+
+## Mail on B7834 2 (c) (the mouth's bytes test: l.78 alone) and B8017 4 (a), words committed before sending, 5:45 PM MT Dec 14
+
+(129 words by wc -w)
+
+Second builder, 5:45 PM MT Dec 14. B7834 2 (c), a miss in a line mailed;
+B8017 4 (a) done. No start.
+MISS. Of the mouth's bytes test I mailed "l.77, l.78" as what would turn.
+By the test's lines at 07307998 it is l.78 ALONE: l.52 reads the pair
+before the mouth out of git (readAt 9deed3b5), l.68 and l.72 build it, l.77
+holds that to the record; the placed head is read only at l.75 and held at
+l.78, where "landed" is true. The test still turns: SIX stands. Whose: the
+mouth's (9dab85513).
+Paper 60508aecd, 8 lines. F434 fell in part.
+I go on to B8017 4 (b).
+Root free 1860 MB. No bar MET. Nothing named, offered or laid; M not
+placed. By pgrep nothing runs.
