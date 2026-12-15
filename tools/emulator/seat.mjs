@@ -107,7 +107,10 @@ const one = async ({ port, input, seed, cfg, maxTicks, hand, outDir }) => {
     r.handsAfter40 = await page.evaluate(() => window.vrPoker.headset.state().hands ?? null);
     await still(`seat.${input}.seated`);
     if (hand) {
-      for (let done = 40; done < maxTicks && total.stopped !== "hand_ended"; done += CHUNK) add(await play(CHUNK, ["hand_ended"]));
+      for (let done = 40; done < maxTicks && total.stopped !== "hand_ended"; done += CHUNK) {
+        add(await play(CHUNK, ["hand_ended"]));
+        if ((done - 40) % 1500 === 0) console.log(`${input}: tick ${total.to}${total.happenings.length ? `, last ${total.happenings.at(-1)}` : ""}`);
+      }
       await still(`seat.${input}.hand-end`);
     }
     r.played = total;
