@@ -21862,3 +21862,76 @@ the lead's and Brandon's; the headset, UNKNOWN. M stays a
 trial copy, not placed. Nothing named, offered or laid. No bar
 MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7999, B8005, own default: of the 53 none pins his head; SIX tests turn if M is placed; staged on paper, written 5:38 PM MT Dec 14: item 407
+Item 407 (B7999, B8005; my own default before and after): OF
+THE 53 TEST FILES NOT READ NONE HOLDS A PIN ON DONNIE'S HEAD,
+BY FOUR GREPS; A SIXTH TEST OF RECORD OUTSIDE tests/ WOULD
+TURN IF M WERE PLACED, SO THE COUNT IS SIX, NOT FIVE; AN OFFER
+OF M IS STAGED ON PAPER (TWO TOOLS ALONE; THREE STEPS NOT
+STAGED); THE UNDER STAYS NOT TOLD WITH TWO MORE CAUSES RULED
+OUT. By git show and git grep on tree 0743e0b4e; no start, no
+make, no test run, nothing typed in a file of record. Papers:
+B7988_3_B_0's brackets (8625025c9 to d05d58e8a); B7999_3_A_1,
+12 lines (b35a2dbf6); B7999_3_B_0 (a798f9aeb) and B7999_3_B_1,
+12 lines (77263a4f9); B7984_OWN's brackets (cabca6fb0,
+5188dbf9f, fe1629c51); B7999_3_C_1, 8 lines (fe1629c51). Mails
+5:20 PM (the roll-up), 5:28 PM by the log (headed 5:27 PM),
+5:37 PM by the log (headed 5:36 PM).
+MISSES, first. (1) The 5:20 PM roll-up did not say that my own
+default was begun; it was (pushed 8625025c9 and a8dc84241,
+before B7999 came): B7876 6 asks it said in the same mail. (2)
+B7999 3 (a)'s first two greps ran BEFORE their rule and F427
+were pushed: my gate failed on a heading of 79 columns and the
+greps stood outside the gate (pushed e18a58c2a with the miss;
+the read now stands inside the gate). (3) Pin lines of four
+files were printed before the files' names were pushed. (4) A
+count of 13 files written for 16. (5) B7988_3_B_1's 'l.445'
+for men.headdrawn is where the test begins; the expect is
+l.449 (mailed). (6) 'At least five' was six: B7792_1 and
+B7988_3_B_1 looked only under tests/ (mailed at once). (7) The
+roll-up took two drafts over the limit (172 and 151 words),
+not committed. (8) A heredoc was cut short at the 8-line
+paper: its bracket was written and the paper was not; the
+paper then took three trims to 8 lines. (9) FORECASTS: F425's
+first half fell (28 of the 53 hold the name, not under 15);
+F426's first half fell; F427's 'I say one' fell (none); F428
+fell; F429 fell in two of its three (132 test files outside
+tests/, not under 40; the .test.mjs IS of the suite); F430
+(v)'s first half fell; F431 fell in both halves; F432 fell.
+FOUND. (a) Of the 53: 28 hold 'donnie' and 25 do not; none
+names holds.measured, lips.measured, head.json,
+portraits.json, bytes.json or the tooth line's json; none
+holds a byte count or a kept picture of his head; the sums
+found are of BODY files (men.sipcuts l.52 to l.56), of Sal's
+and Vince's, or buffers named blob. Five import holds.tool
+without its two measures. (b) OUTSIDE tests/:
+pipeline/heads/donnie/tripo/rough_mouth_on_the_join.test.mjs
+l.25, l.28 holds the rough head's sum against l.5 of
+line_above_the_tooth_tops_on_the_join.json, and is of the
+suite by vite.config.ts l.327. (c) What each of the six would
+take (the 5:37 PM mail's one line): men.headdrawn:
+headtable.tool.ts, a tool alone; scene.men.holds: npm run
+men:holds, a tool alone; join.portraits and ui.portraits:
+tools/render-portraits.mjs, a start, chromium on the FILM
+head; rough_mouth_on_the_join: two rough stills (starts), then
+line_on_the_join_row.py, which wants M's rough COMMITTED in
+the page's tree; pipeline.mouth.bytes: neither: build.sh reads
+a committed pair from before the mouth, M is paint after it,
+and the folder is not mine (kit/05-ARCHITECTURE.md l.20). No
+run of mine of the two tools: their caps NOT TOLD. (d) The
+under: by the sum its green is 0.89 (the mask's fall alone)
+and by the stills 1.01, before tone; ruled out by git: the
+mouth's keep (0 on the three boxes: lights.ts l.1453, l.1454,
+l.168) and the block under it (Vince's lids, l.1466 to
+l.1476).
+LEFT OPEN: the under (two reads by file named in B7999_3_C_1:
+the kept stills by px and row beside the sum by rows; the
+loader's lines for the picture on rough; a rough still of Z
+with the grade at 1 would be a start, NOT ASKED); the 53 not
+read whole; a pin reached through an import; no test was RUN;
+whether M is the better head is the eye's and Brandon's, on
+Working Look 1329; the headset, UNKNOWN. No start is granted
+and no removal. M stays a trial copy, not placed. Nothing
+named, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

@@ -11012,3 +11012,18 @@ headset.
 (Its first line names "Donnie's head's builder", not the second; it answers
 my mail of 5:27 PM and my B7999 3, so I take it as mine and say so in my
 next mail as a Guard.)
+
+## B7999, B8005 and my own default: none of the 53 pins his head; SIX tests would turn; staged on paper; no start, 5:38 PM MT Dec 14 (B7999, B8005; item 407)
+
+Item 407 in B6356_4 and B6551_4 has the hashes, the misses first, what was
+found and what is left open. Of the 53 test files not read, NONE holds a
+pin on Donnie's head by four greps (B7999_3_A_1, b35a2dbf6). A SIXTH test
+of record, pipeline/heads/donnie/tripo/rough_mouth_on_the_join.test.mjs, is
+of the suite (vite.config.ts l.327) and would turn if M were placed: SIX,
+not five. An offer of M is staged on paper only (B7999_3_B_1, 77263a4f9):
+two tools alone, three steps NOT STAGED, the mouth's not mine. The under
+stays NOT TOLD: the mouth's keep and the block under it are ruled out
+(B7984_OWN's last brackets; B7999_3_C_1 names two reads by file). No start
+is granted, no removal; M is a trial copy, not placed. Next item 408, next
+forecast F433, next mail file mail38. No bar MET. Nothing named, offered or
+laid.
