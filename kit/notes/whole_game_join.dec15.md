@@ -202,3 +202,6 @@
 - Parts: 1,478 of 1,838; 360 stand-in rows. Mails (1993) 3:10 PM, (1994) 3:13 PM; the top named to 9 builders.
 - Disk: loose git objects packed in 9 batches, 1,070 to 1,631 MB free.
 - n36 08d54891b2cb = top + third reader offer 12 + head mends 9, 10 + gates 5089fcb7d: build exit 0; make-parts --check OK (359 stand-in rows); parts 1,479 of 1,838 (hands 21 of 27). Run of 436 files begun 3:16 PM.
+
+## 3:33 PM Dec 15: n36 run
+- MEASURED: n36 08d54891b2cb: files 50, exit 0 50; tests passed 327, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
