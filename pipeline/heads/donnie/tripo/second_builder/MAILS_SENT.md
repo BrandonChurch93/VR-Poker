@@ -3664,3 +3664,22 @@ roll-up by 5:45 PM.
 
 Root free 1,868 MB. No bar MET. Nothing named, offered or laid. By pgrep
 nothing runs.
+
+## Mail on B7988 3 (c) (the roll-up: the 12 lines on placing M; the sum on the texels; item 406), words committed before sending, 5:20 PM MT Dec 14
+
+(149 words by wc -w; two drafts of 172 and 151 words were not committed)
+
+Second builder, 5:20 PM MT Dec 14. Roll-up, B7988 3 (c). No start.
+MISSES. B7792_1's "one test turns" (mailed 5:11 PM; its l.74, l.75 are
+l.77, l.78). Two of my 12 lines on B7984 3 (b) were 77 columns, mended.
+F416, F420, F421, F423 fell in part.
+Guard: B7988 3 (a)'s paper stood pushed at 5:03 PM (e3efee152): not written
+twice.
+d7ac33bd2, 12 lines: placing M turns five tests by five pins; the mouth's
+bytes test builds from the pair before the mouth: no record alone mends it.
+98a7fc15d: by a sum of texels the skin grade's mask falls from 1.00 to 0.88
+on Z's cheek and gives N5's ratios within 0.011, before tone. On the under
+the sum says green 0.89, the stills 1.01: NOT TOLD.
+Item 406, 382b63986. Root free 1866 MB.
+No bar MET. Nothing named, offered or laid; M not placed. By pgrep nothing
+runs.
