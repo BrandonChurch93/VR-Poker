@@ -43,8 +43,25 @@ export const stepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove;
   if (!move) return null;
   const steps = handStepsOf(move, t.data.mvAlone !== true);
   if (steps) return { move, steps };
-  const alone = hasGiver(move.seat) ? aloneSteps(move, Number(t.data.mvKnown)) : null;
+  const alone = hasGiver(move.seat) ? aloneSteps(move, aloneAt(t, move)) : null;
   return alone ? { ...alone, alone: true } : null;
+};
+
+/**
+ * THE TICK A PIECE OF MONEY WITH NO HAND AT IT GOES ALONE FROM (the lead's B8026 item 4 (iii), Dec 15, 2026:
+ * "the pot's push and gather in step with the hands that move it"). The world sends the pieces of one move
+ * one after another, the highest first (money.ts, potTo and pushToPot: three ticks apart, `pathT0`). The move
+ * that goes alone went from the tick the man's action was written for EVERY piece: MEASURED on ba229385,
+ * night.first of seed 2 with the three men built, as drawn (a probe): 34 pieces of a pot first moved on tick
+ * 15666, 14 on 22657, 17 on 39449, no hand bone within 400 mm. Now each piece that waits for a late-written
+ * action leaves as many ticks after that tick as the world starts its way after the move's first tick: one
+ * after another, in the world's order, none before the world starts it. A card goes as before.
+ */
+const aloneAt = (t: Readonly<Thing>, move: Readonly<HandMove>): number => {
+  const known = Number(t.data.mvKnown);
+  if (!(known > move.first) || (t.kind !== "stack" && t.kind !== "roll")) return known;
+  const starts = fin(t.data.pathT0, 0);
+  return starts > move.first ? known + (starts - move.first) : known;
 };
 
 const isPlace = (v: Vec3 | undefined): boolean => !!v && v.length === 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
