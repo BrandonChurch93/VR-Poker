@@ -234,6 +234,7 @@ const main = async (): Promise<void> => {
   const rows: Record<string, Row & { other?: Row }> = {};
   const r6 = (x: number) => Math.round(x * 1e6) / 1e6;
   let none = 0;
+  const worldMoves: Record<string, THREE.Vector3[]> = {};
   for (const g of guardedOf(tiers)) {
     const steps = g.steps;
     let p = plan(steps, g.clip, g.side);
@@ -257,23 +258,38 @@ const main = async (): Promise<void> => {
       out[k] = [0, Math.ceil((under + END_OVER_M) * 1e4 - 1e-9) / 1e4, 0];
       console.log(`  ${g.clip} ${g.side}: step ${k}, an end, is ${(under * 1000).toFixed(1)} mm under the top in the file: lifted ${(out[k]![1] * 1000).toFixed(1)} mm`);
     }
+    // The moves as they are written, in the room: the near rows below are read at the place a row moves the hand to.
+    worldMoves[`${g.clip} ${g.side}`] = p.moves.map((m, k) => (k === 0 || k === steps.length - 1 ? new THREE.Vector3(0, out[k]![1], 0) : m.clone()));
     const row = rows[g.clip];
     if (row) row.other = { side: g.side, steps: out };
     else rows[g.clip] = { side: g.side, steps: out };
   }
-  // THE NEAR ROWS: how far the lowest point of each hand stands over the table's top on each step as the file has it,
-  // where that is under NEAR_M: what the breath's sink of the chest may take before the hand is in the table.
-  const near: Record<string, Partial<Record<GuardSide, (number | null)[]>>> = {};
+  // THE NEAR ROWS: how far the lowest point of each hand stands over the table's top on each step, at the place the
+  // file has it or its row moves it to, where that is under NEAR_M: [as it stands, carried along the top]. The second
+  // is read with the rail's top taken from NEAR_RAIL_IN_M inside the felt's edge: what the room is when the look's
+  // turn of the shoulders carries the hand that far along.
+  const near: Record<string, Partial<Record<GuardSide, ([number, number] | null)[]>>> = {};
   let nearSteps = 0;
+  // Rounded down to a tenth of a millimetre: never said further over the top than it is.
+  const down = (c: number) => Math.floor(c * 1e4 + 1e-6) / 1e4;
   for (const man of ["Vince", "Donnie"] as const) {
     const prefix = `${man.toLowerCase()}.`;
     for (const clip of Object.keys(tiers[0]!.steps).filter((n) => n.startsWith(prefix)).sort()) {
       for (const side of ["R", "L"] as const) {
-        const over = readSteps(tiers, man, clip, side).map((s) => -underOf(s, NEAR_RAIL_IN_M));
-        if (!over.some((c) => c < NEAR_M)) continue;
-        // Rounded down to a tenth of a millimetre: never said further over the top than it is.
-        (near[clip] ??= {})[side] = over.map((c) => (c < NEAR_M ? Math.floor(c * 1e4) / 1e4 : null));
-        nearSteps += over.filter((c) => c < NEAR_M).length;
+        const moves = worldMoves[`${clip} ${side}`];
+        const rooms = readSteps(tiers, man, clip, side).map((st, k): [number, number] => {
+          const m = moves?.[k];
+          if (m && m.lengthSq() > 0) {
+            const a = m.x * st.out.x + m.z * st.out.z, b = -m.x * st.out.z + m.z * st.out.x;
+            const verts = new Float32Array(st.verts.length);
+            for (let i = 0; i < verts.length; i += 3) { verts[i] = st.verts[i]! + a; verts[i + 1] = st.verts[i + 1]! + b; verts[i + 2] = st.verts[i + 2]! + m.y; }
+            st = { ...st, verts };
+          }
+          return [-underOf(st), -underOf(st, NEAR_RAIL_IN_M)];
+        });
+        if (!rooms.some((c) => c[1] < NEAR_M)) continue;
+        (near[clip] ??= {})[side] = rooms.map((c) => (c[1] < NEAR_M ? [down(Math.min(c[0], NEAR_M)), down(c[1])] : null));
+        nearSteps += rooms.filter((c) => c[1] < NEAR_M).length;
       }
     }
   }
@@ -286,9 +302,9 @@ const main = async (): Promise<void> => {
     writeFileSync(file, `// Made by \`npx tsx src/scenes/men/tableguard.tool.ts --write\`. Do not edit by hand.\n// By clip: the wrist's move on each step, in the man's own frame, metres (src/scenes/men/tableguard.ts); \`other\`: the other hand's, where both are moved.\nimport type { GuardRows } from "./tableguard";\n\nexport const TABLE_GUARD_ROWS: GuardRows = {\n${body}\n};\n`);
     console.log(`written: ${file}`);
     const nearFile = repoPath("src", "scenes", "men", "tableguard.near.ts");
-    const sideOf = (a: (number | null)[] | undefined) => (a ? `[${a.map((c) => (c === null ? "null" : String(r6(c)))).join(", ")}]` : "");
+    const sideOf = (a: ([number, number] | null)[] | undefined) => (a ? `[${a.map((c) => (c === null ? "null" : `[${r6(c[0])}, ${r6(c[1])}]`)).join(", ")}]` : "");
     const nearBody = Object.entries(near).map(([clip, r]) => `  ${JSON.stringify(clip)}: { ${(["R", "L"] as const).filter((sd) => r[sd]).map((sd) => `${sd}: ${sideOf(r[sd])}`).join(", ")} },`).join("\n");
-    writeFileSync(nearFile, `// Made by \`npx tsx src/scenes/men/tableguard.tool.ts --write\`. Do not edit by hand.\n// By clip and hand: how far the hand's lowest point stands over the table's top on each step as the file has it, metres, where under ${NEAR_M} (null: further, or outside the table's edge); src/scenes/men/tableguard.ts.\nimport type { NearRows } from "./tableguard";\n\nexport const TABLE_NEAR_ROWS: NearRows = {\n${nearBody}\n};\n`);
+    writeFileSync(nearFile, `// Made by \`npx tsx src/scenes/men/tableguard.tool.ts --write\`. Do not edit by hand.\n// By clip and hand: [as it stands, carried along the top]: how far the hand's lowest point stands over the table's top on each step, where the file has it or its row moves it to, metres, where the second is under ${NEAR_M} (null: further, or outside the table's edge). The second: with the rail's top taken from ${NEAR_RAIL_IN_M} m inside the felt's edge. src/scenes/men/tableguard.ts.\nimport type { NearRows } from "./tableguard";\n\nexport const TABLE_NEAR_ROWS: NearRows = {\n${nearBody}\n};\n`);
     console.log(`written: ${nearFile}`);
   }
   for (const t of tiers) t.leave();

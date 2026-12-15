@@ -6,8 +6,8 @@
 // Donnie's on 1,431: Vince's check to 68.6 mm under the felt, Donnie showing his cards 67.1 mm, and Vince's resting
 // hand under the rail with his breath on 1,967. The files' own poses hold it; the bodies are not made again here.
 // What holds it now is src/scenes/men/tableguard.ts: a row of wrist moves for every clip whose hand is under the
-// top (both hands), and the hold of a hand that lies near the top: along the top it stays where the pose alone has
-// it (the look's turn of the shoulders does not carry it onto the rail), and the breath sinks it by its room alone.
+// top (both hands), and a floor under a hand that lies near the top: it goes with the chest, down by its room and
+// no further, and where the look's turn of the shoulders carries it onto the rail it is lifted to over the rail.
 //
 // What this file holds, by ticks and steps alone (no wall time is read):
 //   1. every clip of the two files, both hands, every step, drawn at ticks through his breath: no point of a hand
@@ -16,8 +16,8 @@
 //   2. every row: as many steps as its clip, the first and the last where the file has them (or straight up from
 //      there by under 5 mm where the file itself has an end under the top), and the moved wrist takes no step over
 //      60 mm that the file does not take;
-//   3. the hold: a hand with little room over the top stays along the top where the pose alone has it when the
-//      chest turns, sinks with the chest by its room and no further, and a far one goes with the chest;
+//   3. the floor: a hand with little room over the top goes along the top and up with the chest, sinks with it by
+//      its room and no further, is lifted where it is carried to a place with no room, and a far one goes with the chest;
 //   4. a whole night as drawn: no read of a hand of theirs under the top, but on a going-over of the reach's into
 //      a push, which is printed with its depth (the reach's own: not this mend's).
 // The table is read as the men's tests of record read it (tests/men.resthands.test.ts): the felt's top inside
@@ -27,7 +27,7 @@ import { describe, expect, it } from "vitest";
 import { seatThree, type Man, type SeatedMen, type Tier } from "../src/scenes/men/nightwrists.tool";
 import { nightUnder, sayNight, sumOf } from "../src/scenes/men/handsunder.tool";
 import { PUSH_STEPS } from "../src/scenes/men/pushsteps";
-import { holdOf, makeGuard, NEAR_HOLD_M, NEAR_OVER_M, type Guard, type GuardRow } from "../src/scenes/men/tableguard";
+import { makeGuard, NEAR_OVER_M, type Guard, type GuardRow } from "../src/scenes/men/tableguard";
 import { TABLE_NEAR_ROWS } from "../src/scenes/men/tableguard.near";
 import { TABLE_GUARD_ROWS } from "../src/scenes/men/tableguard.rows";
 import { readClipSteps } from "../src/scenes/men/topuphands.tool";
@@ -118,19 +118,16 @@ for (const tier of ["rough", "film"] as const satisfies readonly Tier[]) {
         expect(over).toEqual([]);
       }, 300_000);
 
-      it(`${m}: a hand with little room is held along the top where the pose alone has it and sinks no further than its room; a far one rides the chest`, async () => {
+      it(`${m}: a hand with little room goes with the chest, sinks no further than its room and is lifted where it is carried to no room; a far one rides the chest`, async () => {
         const s = await get();
         const man = s.men[m] as unknown as Posed;
         const clip = `${m.toLowerCase()}.action.idle-at-the-table.1`;
         const at = (step: number) => ({ name: clip, step, as: clip }) as Parameters<Guard["apply"]>[0];
-        // Rows of this test's own: the right hand has 9 mm of room on step 0, 4 mm on step 1, is far on step 2; the left has none.
-        const guard = makeGuard(man, new Set(Object.keys(s.steps)), {}, { [clip]: { R: [0.009, 0.004, null] } })!;
-        expect(holdOf(0.012)).toBe(0);
-        expect(holdOf(0.009)).toBeCloseTo(0.5, 9);
-        expect(holdOf(NEAR_HOLD_M)).toBe(1);
-        expect(holdOf(-0.003)).toBe(1);
-        // With no place marked the sink is the caller's word: it is taken by the hand's room, or lifted off, and
-        // never by more than the sink.
+        // Rows of this test's own, [as it stands, carried]: the right hand has 9 mm of room on step 0 wherever it
+        // is; 4 mm on step 1 and is 3 mm under the top where it is carried to; is far on step 2; the left has none.
+        const guard = makeGuard(man, new Set(Object.keys(s.steps)), {}, { [clip]: { R: [[0.009, 0.009], [0.004, -0.003], null] } })!;
+        // With no place marked the sink is the caller's word and the hand is not carried: the sink is taken by the
+        // hand's room, or lifted off, and never by more than the sink.
         expect(guard.liftOf(at(0), "R", 0)).toBe(0);
         expect(guard.liftOf(at(0), "R", 0.008)).toBe(0);
         expect(guard.liftOf(at(0), "R", 0.03)).toBeCloseTo(0.03 - 0.009 + NEAR_OVER_M, 9);
@@ -139,39 +136,52 @@ for (const tier of ["rough", "film"] as const satisfies readonly Tier[]) {
         expect(guard.liftOf(at(1), "R", 0.03)).toBeCloseTo(0.03 - 0.004 + NEAR_OVER_M, 9);
         expect(guard.liftOf(at(2), "R", 0.03)).toBe(0);
         expect(guard.liftOf(at(0), "L", 0.03)).toBe(0);
-        // Laid on the bones with the place marked, the chest sunk and turned under the hand: a hand with 4 mm of
-        // room stays along the top where the pose alone has it and goes down by its room and no further (3.5 mm:
-        // NEAR_OVER_M is left); it goes up with the chest; a far hand goes with the chest.
+        // Laid on the bones with the place marked, the chest turned by `turn` and sunk by `downM` under the hand.
         const hand = man.bones.find((o) => o.name === "hand_R")!;
         const chest = man.root.getObjectByName("chest")!;
-        const gone = (step: number, downM: number): { flat: number; up: number; carried: number } => {
+        const gone = (step: number, downM: number, turn: number): { flat: number; up: number; chestFlat: number; chestUp: number } => {
           man.pose(clip, step);
           man.root.updateMatrixWorld(true);
           const before = hand.getWorldPosition(new THREE.Vector3());
           guard.mark(at(step));
-          chest.rotateY(0.03);
-          man.root.updateMatrixWorld(true);
-          const turnedTo = hand.getWorldPosition(new THREE.Vector3());
+          chest.rotateY(turn);
           // The sink as the men's breath lays it: straight down in the room, whatever the bone's own frame is.
           const down = chest.parent!.worldToLocal(chest.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0, -downM, 0)));
           chest.position.copy(down);
           man.root.updateMatrixWorld(true);
-          const carried = hand.getWorldPosition(new THREE.Vector3()).distanceTo(before);
+          const rode = hand.getWorldPosition(new THREE.Vector3());
           guard.apply(at(step), downM);
           man.root.updateMatrixWorld(true);
           const now = hand.getWorldPosition(new THREE.Vector3());
-          expect(Math.hypot(turnedTo.x - before.x, turnedTo.z - before.z)).toBeGreaterThan(0.002);
-          return { flat: Math.hypot(now.x - before.x, now.z - before.z), up: now.y - before.y, carried };
+          return { flat: Math.hypot(now.x - rode.x, now.z - rode.z), up: now.y - before.y, chestFlat: Math.hypot(rode.x - before.x, rode.z - before.z), chestUp: rode.y - before.y };
         };
-        const sunk = gone(1, 0.01);
-        expect(sunk.carried).toBeGreaterThan(0.009);
-        expect(sunk.flat).toBeLessThan(2e-4);
+        // Not turned, sunk 10 mm: down by its room and no further (3.5 mm: NEAR_OVER_M is left), along the top where it was.
+        const sunk = gone(1, 0.01, 0);
+        expect(sunk.chestFlat).toBeLessThan(2e-4);
+        expect(sunk.chestUp).toBeLessThan(-0.009);
         expect(sunk.up).toBeCloseTo(-(0.004 - NEAR_OVER_M), 4);
-        const risen = gone(1, -0.01);
+        // Turned: it goes along the top with the chest (no hold), and is lifted to NEAR_OVER_M over the top it has
+        // no room over there (3 mm under: 3.5 mm up), sunk or not.
+        const carried = gone(1, 0.01, 0.03);
+        expect(carried.chestFlat).toBeGreaterThan(0.002);
+        expect(carried.flat).toBeLessThan(2e-4);
+        expect(carried.up).toBeCloseTo(0.003 + NEAR_OVER_M, 4);
+        const turned = gone(1, 0, 0.03);
+        expect(turned.flat).toBeLessThan(2e-4);
+        expect(turned.up).toBeCloseTo(Math.max(turned.chestUp, 0.003 + NEAR_OVER_M), 4);
+        // Risen: it goes up with the chest.
+        const risen = gone(1, -0.01, 0.03);
         expect(risen.flat).toBeLessThan(2e-4);
+        expect(risen.up).toBeCloseTo(risen.chestUp, 4);
         expect(risen.up).toBeGreaterThan(0.009);
-        const far = gone(2, 0.01);
-        expect(far.flat).toBeGreaterThan(0.002);
+        // Room wherever it is carried: turned and sunk it goes down by that room.
+        const roomy = gone(0, 0.02, 0.03);
+        expect(roomy.flat).toBeLessThan(2e-4);
+        expect(roomy.up).toBeCloseTo(-(0.009 - NEAR_OVER_M), 4);
+        // A far hand goes with the chest whole.
+        const far = gone(2, 0.01, 0.03);
+        expect(far.flat).toBeLessThan(1e-6);
+        expect(far.up).toBeCloseTo(far.chestUp, 6);
         expect(far.up).toBeLessThan(-0.009);
         // The made rows hold his rest: the right hand of his idle's first step has a near row.
         expect(TABLE_NEAR_ROWS[clip]?.R?.[0] ?? null).not.toBeNull();
