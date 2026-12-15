@@ -22,6 +22,7 @@ import { aheadOf, faceBodyOf, frameOf, poseOf } from "../puppet/pose";
 import { seatedHead } from "../puppet/rest";
 import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
+import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
@@ -310,6 +311,34 @@ export interface BuiltSal {
   dispose(): void;
 }
 
+/**
+ * How far over the table's top a point of his left hand's skin is held, metres (the guard in `buildSal`): half a
+ * millimetre and the millimetre his hand may ride his breath inside one step of his body (STEP_BREATH_RIDE_M).
+ */
+export const SKIN_OVER_M = 0.0015;
+/** A point of his skin for the table's guard: for each joint that carries it, the joint's place in the room (its matrix's numbers), its weight, and the point in the joint's axes. */
+type SkinPoint = { e: ArrayLike<number>; w: number; x: number; y: number; z: number }[];
+/**
+ * The points of his left hand's skin for the table's guard: the made table (./handskin.json, by ./handskin.tool.ts
+ * from the two bodies' files; the same points on both tiers) laid on this body's bones as the skin itself is laid
+ * (each point by the joints that carry it and their weights). A point with a joint the body has not is left out.
+ */
+const handSkinOn = (bones: readonly THREE.Object3D[]): SkinPoint[] => {
+  const table = handSkin as unknown as { joints?: string[]; L?: number[][] };
+  const joints = (table.joints ?? []).map((name) => bones.find((b) => b.name === name));
+  const out: SkinPoint[] = [];
+  // (An empty table makes a man with no points of skin asked: the tool that makes the table makes him first.)
+  for (const row of Array.isArray(table.L) ? table.L : []) {
+    const point: SkinPoint = [];
+    for (let i = 0; i + 4 < row.length; i += 5) {
+      const bone = joints[row[i]!];
+      if (bone) point.push({ e: bone.matrixWorld.elements, w: row[i + 1]!, x: row[i + 2]!, y: row[i + 3]!, z: row[i + 4]! });
+    }
+    if (point.length * 5 === row.length) out.push(point);
+  }
+  return out;
+};
+
 const _man = new THREE.Quaternion();
 const _back = new THREE.Quaternion();
 const _about = new THREE.Quaternion();
@@ -470,6 +499,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const keptObjs: THREE.Object3D[] = [];
 
   // Stateless table-surface clearance guard so hand/finger bones and fingertips never dip through the felt or rail.
+  // THE SKIN OF HIS LEFT HAND TOO (Dec 15, 2026, the men's builder, after the lead's B8024 (4)(i)). The probes below
+  // are joints and fingertips; his hand is thick, and stood on its edge its skin hangs to 75 mm under the wrist's
+  // joint. MEASURED before (src/scenes/men/handsunder.tool.ts, night.first seed 1987, every 4th tick): his left
+  // hand's skin under the top on 8,651 of 30,577 reads, to 28.6 mm (tick 112,688, the palm's edge in the rail on the
+  // way between two poses; at rest on the rail his palm stood to 5.7 mm in it), his right on 3, to 0.8 mm. So the
+  // points of the left hand's skin are asked as well (`handSkinOn`: the points of the skin of the hand and its
+  // fingers, laid on the bones as the skin is; a made table), in the draw's last call for that hand (`withSkin`),
+  // and are held SKIN_OVER_M over the top. Nothing is kept by a draw.
   const tableRadius = c.seat.tableDiameterM / 2;
   const feltRadius = tableRadius - 0.083;
   const feltY = c.seat.tableHeightM;
@@ -482,6 +519,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       ...bones.filter((b) => new RegExp(`^(?:hand|index_[23]|middle_[23]|ring_[23]|little_[23]|thumb_3)_${side}$`).test(b.name)),
     ],
     tips: bones.filter((b) => new RegExp(`^(?:index|middle|ring|little|thumb)_3_${side}$`).test(b.name)),
+    skin: side === "L" ? handSkinOn(bones) : [],
   }));
   /**
    * What the standing glass's guard moved his left wrist on the steps before, of which a share is kept by a
@@ -559,16 +597,16 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
   /** How much of the lift over his money there is on this draw (B2905 (A); `moneyLiftShare`): 1 with money standing in his place. */
   let salMoneyShare = 1;
-  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1): void => {
+  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1, withSkin = false): void => {
     root.updateMatrixWorld(true);
-    for (const { side, arm, probes, tips } of blendArms) {
+    for (const { side, arm, probes, tips, skin } of blendArms) {
       if (!arm || (onlySide && side !== onlySide)) continue;
       for (let iter = 0; iter < 5; iter++) {
         let maxDip = 0;
         let worstX = 0;
         let worstY = 0;
         let worstZ = 0;
-        const checkPoint = (x: number, y: number, z: number): void => {
+        const checkPoint = (x: number, y: number, z: number, over = 0): void => {
           const r = Math.hypot(x, z);
           if (r > tableRadius) return;
           let top = r <= feltRadius ? feltY : railY;
@@ -590,7 +628,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           // smoothly to 32 mm (covering ~18 mm skinned finger pad + padded rail crest) so pads clear both the
           // drawn table top and Sal's stacks with 0 ticks > 2 mm and zero step jump at clip boundaries.
           const margin = side === "R" ? 0.002 + 0.03 * Math.max(stackW, restRightWeight) : 0.002;
-          const dip = top + margin - y;
+          // A point of his skin (`over` given) stands that far over the top; a joint or a fingertip stands its margin over it.
+          const dip = over > 0 ? top + over - y : top + margin - y;
           if (dip > maxDip) {
             maxDip = dip;
             worstX = x;
@@ -605,6 +644,22 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         for (const t of tips) {
           _v.set(0, 0.035, 0).applyMatrix4(t.matrixWorld);
           checkPoint(_v.x, _v.y, _v.z);
+        }
+        if (withSkin) {
+          // The height first: a point over the rail's top by its margin is under no top, and most are.
+          const lim = railY + SKIN_OVER_M;
+          for (const q of skin) {
+            let y = 0;
+            for (const c of q) y += c.w * (c.e[1]! * c.x + c.e[5]! * c.y + c.e[9]! * c.z + c.e[13]!);
+            if (y >= lim) continue;
+            let x = 0;
+            let z = 0;
+            for (const c of q) {
+              x += c.w * (c.e[0]! * c.x + c.e[4]! * c.y + c.e[8]! * c.z + c.e[12]!);
+              z += c.w * (c.e[2]! * c.x + c.e[6]! * c.y + c.e[10]! * c.z + c.e[14]!);
+            }
+            checkPoint(x, y, z, SKIN_OVER_M);
+          }
         }
         if (maxDip <= 1e-4) break;
         arm.getWorldPosition(_a);
@@ -2336,9 +2391,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // Keep the resting non-serving hand above the felt/rail as the spine leans forward,
       // and keep the serving hand above the felt/rail whenever it is not reaching under or carrying.
       const offSide = servePlan.side === "L" ? "R" : "L";
-      liftBlendClearance(offSide);
+      liftBlendClearance(offSide, 0, 0, 1, true);
       if (!isTakeOffPlan && !servePlan.underTable && (!servePlan.carrying || (servePlan.grip && servePlan.grip.weight < 0.99))) {
-        liftBlendClearance(servePlan.side);
+        liftBlendClearance(servePlan.side, 0, 0, 1, true);
       }
       order.push("serve");
     }
@@ -2450,6 +2505,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         }
       }
     }
+    // The table's top once more for his left hand, after the turn of his shoulders and his breath have carried it
+    // (B8024 (4)(i)), and here the points of its skin are asked with the joints (`withSkin`; here and in a serve's
+    // own calls above, nowhere else: once a draw). Not in a serve: its own calls stand, and a reach under the table
+    // is under it by its meaning. Not from a sip's grab to its setting back either: his hand is the glass's place
+    // then, and lifted it took the glass up off the felt with it (18.2 mm at the handing over: sip.1's step 12 in
+    // tests/scene.sal.sip-glass, the walk home of a cut sip in tests/scene.sal.walkhome).
+    const atGlass = !!sipRowNow && now.step >= sipRowNow.grab && now.step <= sipRowNow.back;
+    if (!servePlan && !atGlass) liftBlendClearance("L", 0, 0, 1, true);
     if (stepRead) {
       // The live face again: his chest as the live face has it (his arms ride it) and the live shapes on his head.
       chest.quaternion.copy(_chestLiveQ);
