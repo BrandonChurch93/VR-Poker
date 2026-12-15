@@ -11,7 +11,7 @@ import { config } from "../../core/config";
 import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { hyp2 } from "./hyp";
-import { kindOf, qLying, qTurn, qUnit } from "./kinds";
+import { kindOf, qLying } from "./kinds";
 import { groundAt, halfOf, tipped } from "./things";
 import type { ManName } from "../../game/events";
 import { STEPS, aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
@@ -342,46 +342,91 @@ const topOfPile = (list: readonly Thing[], g: Readonly<Thing>): Readonly<Thing> 
  * the felt with no hand on it, and through what stands there: 190 card-ticks while it rides in Sal's stacks
  * and glass and the player's ashtray, die and roll on that one gather, and 35 more as it goes on.
  * Such a card goes over what stands in its way, in height only: it is `clearM` over a thing's top on every
- * tick its outline is within `sideM` of the thing's seen from above (`outlinesMeet`), comes up to that and
- * down from it by `RIDE_UP.mPerTick` a tick at the most, and has not risen before the touch. A thing its
+ * tick it has moved (`stillM`) and its outline is within `sideM` of the thing's seen from above
+ * (`outlinesMeet`), comes up to that and down from it by `RIDE_UP.mPerTick` a tick at the most, and has not
+ * risen before the touch. A thing its
  * outline was over where it lay it lay under or against, and comes out from under as it lay. A card whose
  * hold IS at it is the hand's to carry, as before: this lifts none out of a hand. MEASURED after, the same
  * gather as drawn: 0 card-ticks in a thing while it rides or goes; the highest 89.2 mm over the felt (over
  * Sal's glass); the longest step 58.0 mm.
  */
-export const RIDE_UP = { mPerTick: 0.025, sideM: 0.012 } as const;
+export const RIDE_UP = { mPerTick: 0.025, sideM: 0.002, stillM: 0.001 } as const;
+/** How far (px, pz) lies from the piece of line (ax, az) to (bx, bz). */
+const fromPiece = (px: number, pz: number, ax: number, az: number, bx: number, bz: number): number => {
+  const dx = bx - ax;
+  const dz = bz - az;
+  const len2 = dx * dx + dz * dz;
+  const u = len2 > 0 ? Math.min(1, Math.max(0, ((px - ax) * dx + (pz - az) * dz) / len2)) : 0;
+  return hyp2(px - ax - dx * u, pz - az - dz * u);
+};
 /**
- * Does the outline of a card that lies at `p`, turned by `q`, come over the outline of `g` seen from above,
- * `g`'s grown by `byM`? Read at 35 places of the card (5 by 7, no two further apart than 16 mm: `sideM`, 12
- * mm, is more than half of that and the clear way beside a thing). A thing that has gone over is asked by
- * its reach from its middle.
+ * Does the outline of a card that lies flat at `p`, turned by `yaw`, come within `byM` of the outline of `g`,
+ * seen from above? The card is its own four-sided outline as it is turned, the thing a round one by its radius, a
+ * thing that has gone over by its reach from its middle, any other its box as it is turned on the felt (the
+ * lead's B8040 (2), Dec 15, 2026: "lower the arc to what clears"). Until this the card was asked at 35
+ * places and the thing's outline grown 12 mm for the places between, so a card 12 mm BESIDE a thing was
+ * lifted over it. MEASURED on 849624d2, night.first of seed 2 with the three men built, as drawn (a probe):
+ * card.20 lay at Donnie's fifth place (255, -51 mm) at Sal's gather, 9 mm beside Donnie's pile of banded
+ * stacks and never over it; from the touch it rose where it lay, 25 mm a tick, to 130.0 mm over the felt at
+ * tick 69962, hung there 14 ticks until the hold pulled, and came down as it went. No list is made here.
  */
-const outlinesMeet = (p: Vec3, q: Quat, g: Readonly<Thing>, byM: number): boolean => {
-  const kind = kindOf(g.kind);
-  const lying = tipped(g as Thing);
-  const u = qUnit(g.q);
-  const back: Quat = [-u[0], -u[1], -u[2], u[3]];
-  for (let a = 0; a <= 4; a++)
-    for (let b = 0; b <= 6; b++) {
-      const l = qTurn(q, [CARD_SIZE[0] * (a / 4 - 0.5), 0, CARD_SIZE[2] * (b / 6 - 0.5)]);
-      const dx = p[0] + l[0] - g.p[0];
-      const dz = p[2] + l[2] - g.p[2];
-      if (lying) {
-        if (hyp2(dx, dz) <= reachOf(g) + byM) return true;
-        continue;
-      }
-      const m = qTurn(back, [dx, 0, dz]);
-      if (kind.shape === "disc" ? hyp2(m[0], m[2]) <= kind.size[0] / 2 + byM : Math.abs(m[0]) <= kind.size[0] / 2 + byM && Math.abs(m[2]) <= kind.size[2] / 2 + byM) return true;
-    }
-  return false;
+const outlinesMeet = (p: Vec3, yaw: number, g: Readonly<Thing>, byM: number): boolean => {
+  // The card's two half sides on the felt, turned by `yaw` as `qLying` turns it (either face: the same outline).
+  const c = Math.cos(yaw);
+  const sn = Math.sin(yaw);
+  const e1x = c * (CARD_SIZE[0] / 2);
+  const e1z = -sn * (CARD_SIZE[0] / 2);
+  const e2x = sn * (CARD_SIZE[2] / 2);
+  const e2z = c * (CARD_SIZE[2] / 2);
+  // The thing's middle from the card's.
+  const dx = g.p[0] - p[0];
+  const dz = g.p[2] - p[2];
+  let ax = 0;
+  let az = 0;
+  if (boxed(g)) {
+    const gq = g.q;
+    ax = 1 - 2 * (gq[1] * gq[1] + gq[2] * gq[2]);
+    az = 2 * (gq[0] * gq[2] - gq[1] * gq[3]);
+    const len = Math.sqrt(ax * ax + az * az);
+    ax = len > 1e-6 ? ax / len : 0;
+    az = len > 1e-6 ? az / len : 0;
+  }
+  if (ax === 0 && az === 0) {
+    // Round, or asked as round: its middle within its radius and `byM` of the card's outline.
+    const r = (kindOf(g.kind).shape === "disc" && !tipped(g as Thing) ? kindOf(g.kind).size[0] / 2 : reachOf(g)) + byM;
+    const det = e1x * e2z - e1z * e2x;
+    if (Math.abs(det) > 1e-12 && Math.abs((dx * e2z - dz * e2x) / det) <= 1 && Math.abs((e1x * dz - e1z * dx) / det) <= 1) return true;
+    return (
+      fromPiece(dx, dz, e1x + e2x, e1z + e2z, e1x - e2x, e1z - e2z) <= r ||
+      fromPiece(dx, dz, e1x - e2x, e1z - e2z, -e1x - e2x, -e1z - e2z) <= r ||
+      fromPiece(dx, dz, -e1x - e2x, -e1z - e2z, -e1x + e2x, -e1z + e2z) <= r ||
+      fromPiece(dx, dz, -e1x + e2x, -e1z + e2z, e1x + e2x, e1z + e2z) <= r
+    );
+  }
+  // A box, grown by `byM` each way: the two outlines are apart when one of their four sides' lines parts them.
+  const size = kindOf(g.kind).size;
+  const h1 = size[0] / 2 + byM;
+  const h2 = size[2] / 2 + byM;
+  const bx = -az;
+  const bz = ax;
+  if (Math.abs(dx * ax + dz * az) > h1 + Math.abs(e1x * ax + e1z * az) + Math.abs(e2x * ax + e2z * az)) return false;
+  if (Math.abs(dx * bx + dz * bz) > h2 + Math.abs(e1x * bx + e1z * bz) + Math.abs(e2x * bx + e2z * bz)) return false;
+  // Across the card's first side, and across its second.
+  if (Math.abs(dz * e1x - dx * e1z) > Math.abs(e2z * e1x - e2x * e1z) + h1 * Math.abs(az * e1x - ax * e1z) + h2 * Math.abs(bz * e1x - bx * e1z)) return false;
+  if (Math.abs(dz * e2x - dx * e2z) > Math.abs(e1z * e2x - e1x * e2z) + h1 * Math.abs(az * e2x - ax * e2z) + h2 * Math.abs(bz * e2x - bx * e2z)) return false;
+  return true;
 };
 const notAtHold = (move: Readonly<HandMove>, steps: HandSteps): boolean => {
   const h = steps.holdAt(steps.touch);
   return Math.hypot(h[0] - move.from[0], h[1] - move.from[1], h[2] - move.from[2]) > STEPS.touchMostM;
 };
 /** The height such a card is drawn at on `tick` of its ride (`lands`: the tick it lands on). */
-const carriedOver = (list: readonly Thing[], t: Thing, q: Quat, move: Readonly<HandMove>, steps: HandSteps, tick: number, lands: number, tickHz: number): number => {
+const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>, steps: HandSteps, tick: number, lands: number, tickHz: number): number => {
   const half = halfOf(t);
+  // It rides as it lay and turns as it goes on (as `drawnOnMove` turns it): each tick is asked as it is drawn.
+  const fromYaw = fin(t.data.fromYaw, 0);
+  const turn = turnOnWay(fin(t.data.toYaw, 0) + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0));
+  const leaves = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
   const own = reachOf(t);
   const here = placeOnMove(move, steps, tick, tickHz).p;
   const base = Math.max(here[1], groundAt(here[0], here[2]).y + half);
@@ -395,6 +440,10 @@ const carriedOver = (list: readonly Thing[], t: Thing, q: Quat, move: Readonly<H
   let need = base;
   for (let k = a; k <= b; k++) {
     const p = k === tick ? here : placeOnMove(move, steps, k, tickHz).p;
+    // A card that is still where it lay is lifted for nothing: it rises for a thing as it comes to it.
+    if (hyp2(p[0] - move.from[0], p[2] - move.from[2]) <= RIDE_UP.stillM) continue;
+    const u = Math.min(1, Math.max(0, (k - leaves) / Math.max(1, lands - leaves)));
+    const yaw = fromYaw + turn * (1 - (1 - u) * (1 - u));
     for (const g of list) {
       if (g === t || g.heldBy !== null || g.where !== "table" || g.data.path) continue;
       const kind = kindOf(g.kind);
@@ -403,8 +452,8 @@ const carriedOver = (list: readonly Thing[], t: Thing, q: Quat, move: Readonly<H
       if (!(over > need)) continue;
       const reach = reachOf(g) + own + RIDE_UP.sideM;
       if (hyp2(p[0] - g.p[0], p[2] - g.p[2]) > reach) continue;
-      if (hyp2(move.from[0] - g.p[0], move.from[2] - g.p[2]) <= reach && outlinesMeet(move.from, q, g, 0)) continue;
-      if (!outlinesMeet(p, q, g, RIDE_UP.sideM)) continue;
+      if (hyp2(move.from[0] - g.p[0], move.from[2] - g.p[2]) <= reach && outlinesMeet(move.from, fromYaw, g, 0)) continue;
+      if (!outlinesMeet(p, yaw, g, RIDE_UP.sideM)) continue;
       need = over;
     }
   }
@@ -586,14 +635,12 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
   // from as high as the hold left it, coming down evenly on its way.
   let from: Vec3 | null = null;
   if (carried && hadIt >= steps.touch && notAtHold(move, steps)) {
-    // It rides as it lay (above: `qLying` of `fromYaw`).
-    const lay = qLying(fromYaw, t.data.mvFace === true);
     if (at.part === "rides") {
-      at.p[1] = carriedOver(list, t, lay, move, steps, tick, lands, tickHz);
+      at.p[1] = carriedOver(list, t, move, steps, tick, lands, tickHz);
       return { p: at.p, q, part: at.part, hidden: false, ...(at.p[1] > flat ? { lift: at.p[1] - flat } : {}) };
     }
     from = placeOnMove(move, steps, hadIt, tickHz).p;
-    const up = carriedOver(list, t, lay, move, steps, hadIt, lands, tickHz) - from[1];
+    const up = carriedOver(list, t, move, steps, hadIt, lands, tickHz) - from[1];
     const whole = hyp2(move.to[0] - from[0], move.to[2] - from[2]);
     const left = hyp2(move.to[0] - at.p[0], move.to[2] - at.p[2]);
     from[1] += up;

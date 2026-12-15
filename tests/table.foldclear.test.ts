@@ -34,6 +34,7 @@ import { discard } from "../src/scenes/table/cards";
 import { kindOf, qTurn, qUnit } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
 import { groundAt } from "../src/scenes/table/things";
+import { halfOf } from "../src/scenes/table";
 
 const clock = clockNumbers();
 const MEN: ManName[] = ["Sal", "Vince", "Donnie"];
@@ -89,6 +90,15 @@ const deepIn = (pts: readonly Vec3[], g: Thing): number => {
     deep = Math.max(deep, Math.min(under, side));
   }
   return deep;
+};
+/** How far (x, z) lies outside `g`'s outline seen from above: a round thing by its radius, a thing on its side by half its diagonal, a box as it is turned. */
+const outside = (g: Thing, x: number, z: number): number => {
+  const K = kindOf(g.kind);
+  if (K.shape === "disc" && g.data.tip !== true) return Math.max(0, Math.hypot(x - g.p[0], z - g.p[2]) - K.size[0] / 2);
+  if (g.data.tip === true) return Math.max(0, Math.hypot(x - g.p[0], z - g.p[2]) - Math.hypot(K.size[0], K.size[2]) / 2);
+  const q = qUnit(g.q);
+  const l = qTurn([-q[0], -q[1], -q[2], q[3]], [x - g.p[0], 0, z - g.p[2]]);
+  return Math.hypot(Math.max(0, Math.abs(l[0]) - K.size[0] / 2), Math.max(0, Math.abs(l[2]) - K.size[2] / 2));
 };
 /** A thing that stands at rest on the table and is no card, bill or card of words (those a card comes to lie on). */
 const stands = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data.path && !(kindOf(g.kind).flat && kindOf(g.kind).size[1] < 0.002);
@@ -267,27 +277,29 @@ describe("a card a hand carries is never drawn under the felt (B8026, 4 ii)", ()
   }
 });
 
+/** Sal's two holds on his gather, made up to the measure written in the rows below. */
+const HOLD_TICKS = 20;
+const PULL_TICKS = 16;
+const sweep: StepsGiver = (move) => {
+  if (move.kind !== "gather") return madeUp(move);
+  const touch = move.first + 2;
+  const x = move.from[0] < 0 ? -0.142 : 0.142;
+  return {
+    touch,
+    letGo: touch + HOLD_TICKS + PULL_TICKS,
+    holdAt: (tick) => {
+      const u = Math.min(1, Math.max(0, (tick - touch - HOLD_TICKS) / PULL_TICKS));
+      const e = u * u * (3 - 2 * u);
+      return [x, TABLE.feltY + 0.078 - 0.008 * e, -0.147 - 0.222 * e];
+    },
+  };
+};
+
 describe("a card that rides a hold that is not at it goes over what stands in its way (B8040, 3)", () => {
   // Sal's two holds on his gather as MEASURED on 0ba8e5fb (a probe, night.first of seed 2, tick 8692 on): at
   // (-142, 820, -146) and (142, 816, -147) mm at the touch, 76 to 80 mm over the felt and 53 to 581 mm from
   // the 28 cards; they stand 20 ticks and pull 222 mm to Sal in 16, 7 to 10 mm lower. Made up here to that
   // measure; every other move is the made-up hand's of the rows above.
-  const HOLD_TICKS = 20;
-  const PULL_TICKS = 16;
-  const sweep: StepsGiver = (move) => {
-    if (move.kind !== "gather") return madeUp(move);
-    const touch = move.first + 2;
-    const x = move.from[0] < 0 ? -0.142 : 0.142;
-    return {
-      touch,
-      letGo: touch + HOLD_TICKS + PULL_TICKS,
-      holdAt: (tick) => {
-        const u = Math.min(1, Math.max(0, (tick - touch - HOLD_TICKS) / PULL_TICKS));
-        const e = u * u * (3 - 2 * u);
-        return [x, TABLE.feltY + 0.078 - 0.008 * e, -0.147 - 0.222 * e];
-      },
-    };
-  };
   for (const seed of [2, 5, 9]) {
     it(`hand.whole, seed ${seed}, the dealer's two holds 78 mm over the felt and not at the cards: no gathered card is over ${INSIDE_M * 1000} mm in a thing at rest on the table while it rides or goes, and none steps over ${STEPS.stepMostM * 1000} mm in a tick`, () => {
       for (const man of MEN) takeAway.push(registerHandSteps(man, sweep));
@@ -350,6 +362,82 @@ describe("a card that rides a hold that is not at it goes over what stands in it
       expect(cards.size, "gathered cards read").toBeGreaterThan(10);
       expect(inside.slice(0, 12), `gathered cards in a thing (${inside.length} card-ticks)`).toEqual([]);
       expect(over, "steps over the most").toEqual([]);
+    });
+  }
+});
+
+describe("a card that rides a hold is lifted only for a thing its outline comes over (B8040, 2)", () => {
+  // MEASURED on 849624d2, night.first of seed 2 with the three men built, as drawn (a probe, not in the repo):
+  // card.20 lay at Donnie's fifth place (255, -51 mm) at the gather, his pile of banded stacks beside it and
+  // not under it. From the touch it rose where it lay, 25 mm a tick, to 130.2 mm over the felt at tick 69962,
+  // hung there 14 ticks until the hold pulled, and came down as it went away from the pile. The card was
+  // asked at 35 places and the thing's outline grown 12 mm for the places between.
+  /** The card is read every 2.6 mm; it is over a thing when one of those places is within this of the thing's outline. */
+  const OVER_M = 0.005;
+  const CLEAR_M = 0.004;
+  const UP_M_PER_TICK = 0.025;
+  const comesOver = (p: Vec3, q: Thing["q"], g: Thing): boolean => {
+    if (Math.hypot(p[0] - g.p[0], p[2] - g.p[2]) > reachOf(g) + CARD_REACH + OVER_M) return false;
+    const u = qUnit(q);
+    for (let a = 0; a <= 24; a++)
+      for (let b = 0; b <= 34; b++) {
+        const l = qTurn(u, [CARD.size[0] * (a / 24 - 0.5), 0, CARD.size[2] * (b / 34 - 0.5)]);
+        if (outside(g, p[0] + l[0], p[2] + l[2]) <= OVER_M) return true;
+      }
+    return false;
+  };
+  for (const seed of [2, 5, 9]) {
+    it(`hand.whole, seed ${seed}, the dealer's two holds not at the cards: no gathered card that rides is over 1 mm higher than ${CLEAR_M * 1000} mm over the top of a thing its outline comes within ${OVER_M * 1000} mm of on its way, less ${UP_M_PER_TICK * 1000} mm for each tick from there`, () => {
+      for (const man of MEN) takeAway.push(registerHandSteps(man, sweep));
+      const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
+      const world: World = night.engine.world;
+      const ways = new Map<string, { tick: number; y: number; lift: number; rides: boolean; over: number }[]>();
+      let ended = -1;
+      for (let n = 0; n < 20000; n++) {
+        night.engine.step(1);
+        const tick = world.tick;
+        for (const ev of world.game.happenings) if (ev.kind === "hand_ended" && ended < 0) ended = tick;
+        const list = world.things.list as Thing[];
+        for (const t of list) {
+          if (t.kind !== "card" || t.data.mvKind !== "gather" || t.where === "away") continue;
+          const d = drawnOnMove(world, t, tick);
+          if (!d || d.hidden || (d.part !== "rides" && d.part !== "goes")) continue;
+          const key = `${t.id}|${String(t.data.mvFirst)}`;
+          let over = -Infinity;
+          for (const g of list) {
+            if (g.kind === "card" || !stands(g)) continue;
+            const top = g.p[1] + halfOf(g) + CLEAR_M + CARD.size[1] / 2;
+            if (top > over && comesOver(d.p, d.q, g)) over = top;
+          }
+          const way = ways.get(key) ?? [];
+          ways.set(key, way);
+          way.push({ tick, y: d.p[1], lift: typeof d.lift === "number" ? d.lift : 0, rides: d.part === "rides", over });
+        }
+        if (ended >= 0 && tick >= ended + 180) break;
+      }
+      const tooHigh: string[] = [];
+      let rides = 0;
+      let lifted = 0;
+      let most = 0;
+      let highest = 0;
+      for (const [key, way] of ways) {
+        for (const at of way) {
+          if (!at.rides) continue;
+          rides++;
+          if (!(at.lift > 0.001)) continue;
+          lifted++;
+          highest = Math.max(highest, at.y - TABLE.feltY);
+          let may = at.y - at.lift;
+          for (const o of way) may = Math.max(may, o.over - UP_M_PER_TICK * Math.abs(o.tick - at.tick));
+          const off = at.y - may;
+          if (off > most) most = off;
+          if (off > 0.001) tooHigh.push(`${key} at tick ${at.tick}: ${(off * 1000).toFixed(1)} mm higher, ${((at.y - TABLE.feltY) * 1000).toFixed(1)} mm over the felt`);
+        }
+      }
+      console.log(`MEASURED hand.whole, seed ${seed}, the dealer's holds not at the cards: ${ways.size} gathered cards, ${rides} card-ticks riding, ${lifted} of them lifted over 1 mm, the highest ${(highest * 1000).toFixed(1)} mm over the felt; ${tooHigh.length} card-ticks over 1 mm higher than what the card comes over, the most ${(most * 1000).toFixed(1)} mm. Headset: UNKNOWN.`);
+      expect(ended, "the hand ended").toBeGreaterThan(0);
+      expect(ways.size, "gathered cards read").toBeGreaterThan(10);
+      expect(tooHigh.slice(0, 8), `card-ticks higher than what the card comes over (${tooHigh.length})`).toEqual([]);
     });
   }
 });
