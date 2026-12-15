@@ -14,3 +14,9 @@
 - Work line scratch/joiner-b8022-reload-ticks at b0bee78b (the two reload rows judged by frames, seconds printed). First read, film (MEASURED, b0bee78b, software drawing): 2 frames between the ask and beforeunload, 4 to pagehide; 70.22 s to the commit. A bar of 1 frame is too low; not yet set.
 - The light's register offer 1b678818 is cut from main; the lead's B8032 (3): not joined; I wait for his commit on the top. My trial merge of it was taken back (local only).
 - In typing on scratch/joiner-b8022-b (local): the refused-session sentence (f5509995 merged) with one row in tests/page.test.ts.
+
+## 12:54:47 AM MT. The new top 3249b48c; (1971), (1972) sent
+- A turn of mine failed at 12:42 AM (the lead's B8034 (6)); what it had done was read back from the trees: a local join of 72defe35, taken out of the line unpushed when B8034 said not to join it.
+- agent/whole-game-upper = 3249b48c443e6c1f6d6bf3f31c21d3110adc9c07: the light's room rows 1fcad9ba, his Offer 1 50b1f425, count lines by make-parts. MEASURED there: parts 60 of 1,838 (room 16 of 17), flags 83, make-parts --check exit 0; 32 test files one at a time, 31 exit 0, 298 tests passed, 1 failed (tools.media: this machine's 1.6 GB of disk against the 5 it asks).
+- The top named to the light, the third reader, the sound, the shop and the gates (LOW, 12:53 AM).
+- Work line scratch/joiner-b8022-b at c709d709 (the top merged in): reload rows by frames (a frame is one time stamp, bar 15), the three mends of (b) with one row each. The seat-again row: green with the mend, red without (MEASURED in the sparse tree). Running now on c709d709: build, then 5 files one at a time.
