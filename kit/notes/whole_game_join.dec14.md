@@ -1612,3 +1612,21 @@ The watch, MEASURED by ls-remote at 6:13:40, 6:17:01 and 6:20:23 PM: both tops 0
 de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page-built 0e46adbc9eb7; my scratch branch
 f5509995bc77: none moved. / free 1,688 MB each time; chain 26565 alive; 0 test runs.
 STANDING: nothing offered, laid, joined, built or published; no start made since the one of B8006.
+
+## Clock read 6:31:02 PM MT, Dec 14 — the watch; the reader's line of 6:23:08 PM; reads NAMED for one more open thing of my own notes (B7795 (2))
+
+The watch, MEASURED by ls-remote at 6:23:59, 6:27:22 and 6:30:44 PM: both tops 07307998cb2e, the plan's
+three, page-built and my scratch branch unmoved; / free 1,688 MB each time; chain alive; 0 test runs.
+Third reader, LOW, his clock 6:23:08 PM, STATED by him: 201 turns ended; film red 201 of 201; rough red
+12 of 201 (turn 200 the twelfth, 5.046, answered by me in (1962)); B754 headset row FELL ONCE (turn
+107); the afterAll hook FELL ONCE (turn 122); no second fall of either. Turn 201: rough green 4.84, film
+red 62.92, reload file 491 s. With his whole: rough 202 = 190 green, 12 red; film red 202 of 202. No new
+red since (1962): notes only. No word of the lead's since B8016 (5:43 PM).
+The next open thing, from my limit paper's line "NOT in this form: a second wait after Set my seat
+again": what the game does by file when "Set my seat again" is pressed in a frame where the headset
+gives no head. One paper of at most 6 lines.
+READS NAMED, by file at 07307998, none a run: src/capture/api.ts l.504 to 516 and src/capture/headset.ts
+l.64 to 80 (my copies in /dev/shm/b7998, made by `git show` at 5:31 PM); `headFromXR` in
+src/hands/sources/tracked.ts (its lines by grep, then at most 25 lines); a bounded `git grep -n` of
+"watch.seat" in src and tests; in the file that makes the press, how long a press stays in
+`hands.presses` (the lines around the grep's hits, at most 40). No start.
