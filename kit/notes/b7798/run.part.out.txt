@@ -1,0 +1,15 @@
+
+ RUN  v4.1.12 /dev/shm/b7798/wtL
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place
+[L part] the fifteen: read 555 steps; differ 312 on 12 of 15, most 30.0 mm; rises of 5 mm or more in the slide: today's 24, L's 4; ticks 48
+[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: stack.Donnie.14 38.9, stack.Donnie.12 29.9, stack.Donnie.13 70.3, stack.Donnie.10 6.9, stack.Donnie.11 44.6, stack.Vince.14 56.7, stack.Vince.12 13.9, stack.Vince.13 94.9, stack.Vince.10 14.4, stack.Vince.11 37.2, stack.Sal.14 78.9, stack.Sal.12 102.2, stack.Sal.13 43.4, stack.Sal.10 17.0, stack.Sal.11 100.4
+
+ ✓ |unit| tests/table.potfree.test.ts (8 tests | 7 skipped) 313ms
+     ✓ the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place  311ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 7 skipped (8)
+   Start at  00:44:20
+   Duration  1.17s (transform 542ms, setup 0ms, import 666ms, tests 313ms, environment 0ms)
+

@@ -1,0 +1,35 @@
+--- wtL/src/scenes/table/cards.ts (as the first run left it)
++++ wtL/src/scenes/table/cards.ts (the 7 lines typed, B8014 3)
+@@ -206,6 +206,7 @@
+ /** How far L's place stood over the world's own at the last step of the paths: by the thing's id. */
+ const L_NOW = new Map<string, { tick: number; x: number; z: number; d: number }>();
+ let L_TICK = -1;
++export const L_PART = { read: 0, differ: 0, mostMm: 0, risesNow: 0, risesL: 0, ids: new Set<string>(), was: new Map<string, { now: number; l: number }>() }; (globalThis as unknown as { L_PART?: unknown }).L_PART = L_PART;
+ /** On a way of the world, the kind stepped at stepPaths' own call of pathAt: no way home, no way of letgo.ts, not in Sal's hand. */
+ const onWorldsWay = (g: Thing): boolean => Boolean(g && hasKind(g.kind) && g.data?.path && typeof g.data.homeN !== "number" && typeof g.data.goN !== "number" && typeof g.data.takeSince !== "number");
+ /** How far L's height of `t` stands over its height now; 0 for one not yet stepped on its way; null on no way of the world. */
+@@ -459,6 +460,12 @@
+     const at = pathAt(things.list, t, tick);
+     if (at.done) L_NOW.delete(t.id);
+     else L_NOW.set(t.id, { tick, x: at.p[0], z: at.p[2], d: lAt.p[1] - at.p[1] });
++    const lSlide = fin(t.data.pathFly, 0) > 0 && tick - fin(t.data.pathT0, 0) > fin(t.data.pathFly, 0), lWas = lSlide ? L_PART.was.get(t.id) : undefined, lMm = (lAt.p[1] - at.p[1]) * 1000;
++    L_PART.read++;
++    if (Math.abs(lMm) > 1e-6) { L_PART.differ++; L_PART.ids.add(t.id); L_PART.mostMm = Math.max(L_PART.mostMm, Math.abs(lMm)); }
++    if (lWas && (at.p[1] - lWas.now) * 1000 >= 5) L_PART.risesNow++;
++    if (lWas && (lAt.p[1] - lWas.l) * 1000 >= 5) L_PART.risesL++;
++    if (at.done) L_PART.was.delete(t.id); else L_PART.was.set(t.id, { now: at.p[1], l: lAt.p[1] });
+     if (at.done) {
+       layAt(things, t, at.p[0], at.p[2], at.q);
+       if (t.kind === "card") t.data.faceUp = t.data.toFaceUp === true;
+--- tests/table.potfree.test.ts (6ce09820)
++++ wtL/tests/table.potfree.test.ts (the 2 lines typed, B8014 3)
+@@ -117,7 +117,9 @@
+   it("the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place", () => {
+     const n = setUp(7);
+     n.step(5);
++    const lp = (globalThis as unknown as { L_PART: { read: number; differ: number; mostMm: number; risesNow: number; risesL: number; ids: Set<string>; was: Map<string, unknown> } }).L_PART; Object.assign(lp, { read: 0, differ: 0, mostMm: 0, risesNow: 0, risesL: 0 }); lp.ids.clear(); lp.was.clear();
+     const { sent, to } = push(n);
++    console.log("[L part] the fifteen: read " + lp.read + " steps; differ " + lp.differ + " on " + lp.ids.size + " of " + sent.length + ", most " + lp.mostMm.toFixed(1) + " mm; rises of 5 mm or more in the slide: today's " + lp.risesNow + ", L's " + lp.risesL + "; ticks " + n.tick());
+     const gaps = sent.map((t, k) => fromTheCards(n.things, t, { at: to[k]!, yaw: 2 * Math.atan2(t.q[1], t.q[3]) }));
+     const said = sent.map((t, k) => `${t.id} ${mm(gaps[k]!)}`).join(", ");
+     console.log(`[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: ${said}`);
