@@ -146,12 +146,20 @@ void main() {
   // Two slow pictures sliding over each other: the smoke's shapes come and go, and no sheet shows the same one.
   float a = texture2D(uShapes, p + uShift.xy + vec2(n * 0.173, n * 0.291) + vec2(uTime.x, 0.0)).b;
   float b = texture2D(uShapes, p * 2.3 + uShift.zw - vec2(n * 0.119, n * 0.07) - vec2(0.0, uTime.x * 1.7)).b;
-  float thick = smoothstep(uSheet.z * 0.5, uSheet.z * 0.5 + 0.45, a * 0.65 + b * 0.35);
-  float edge = 1.0 - smoothstep(0.55, 1.0, length(vDisc) / uSheet.w);
-  // Thickest in the middle of the layer, thin at its top and bottom.
-  float band = 4.0 * vSheet.y * (1.0 - vSheet.y);
+  float thick = smoothstep(uSheet.z * 0.58, uSheet.z * 0.58 + 0.40, a * 0.65 + b * 0.35);
+  vec3 toBulb = vRoom - uBulb;
+  float d2 = dot(toBulb, toBulb);
+  vec3 dirBulb = d2 > 1e-8 ? toBulb * inversesqrt(d2) : uDown;
+  float cone = smoothstep(uSoft.z - uSoft.w, uSoft.z + uSoft.w, dot(dirBulb, uDown));
+  float rNorm = length(vDisc) / uSheet.w;
+  float edge = (1.0 - smoothstep(0.26, 0.96, rNorm)) * mix(0.18, 1.0, cone);
+  // Softly fade to zero at the bottom (no straight level edge) and peak in the upper lamp cone above the dartboard.
+  float ySoft = clamp(vSheet.y + (thick - 0.5) * 0.16, 0.0, 1.0);
+  float botFade = smoothstep(0.0, 0.62, ySoft);
+  float topFade = 1.0 - smoothstep(0.84, 1.0, ySoft);
+  float vertBand = botFade * botFade * (0.25 + 0.75 * topFade);
   float wakeMod = clamp(1.0 - wakePart * 0.55 + wakePart * 0.35 * thick, 0.2, 1.35);
-  float alpha = uSheet.x * thick * edge * (0.35 + 0.65 * band) * wakeMod;
+  float alpha = uSheet.x * thick * edge * vertBand * wakeMod;
   vec3 lit = uColour * smokeLight(vRoom);
   gl_FragColor = vec4(mix(lit, uFlagColour, flagged), mix(alpha, 0.5 * edge, flagged));
   #include <tonemapping_fragment>
