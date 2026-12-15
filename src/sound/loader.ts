@@ -204,7 +204,17 @@ export const PLAYED_AHEAD: readonly string[] = [
  * the first night's lines and before the shop's own group, as it had while it was planned. No file moves by this
  * list; tests/livesound.loader.test.ts holds it to the table. The sound builder's call; the lead may rule otherwise.
  */
-export const PLAYED_BY_THE_SHOP_ALONE: readonly string[] = ["hit.slap", "hit.pat", "hit.head_pat", "hit.body", "hair.ruffle", "catch.palm"];
+export const PLAYED_BY_THE_SHOP_ALONE: readonly string[] = [
+  "hit.slap",
+  "hit.pat",
+  "hit.head_pat",
+  "hit.body",
+  "hair.ruffle",
+  "catch.palm",
+  // A drink on a man (the shop's hooks of src/shop/items.ts, Dec 15, 2026: a full glass thrown at him, a glass or a bottle poured over him).
+  "liquid.thrown",
+  "liquid.poured",
+];
 /**
  * The game's own sounds that only a loose thing plays, where it lands (THING_SOUNDS of src/sound/things.ts, Dec 15,
  * 2026), or where it is taken (peanut.bowl: fingers in the bowl; beer.crate: the case bumped), with or without a
