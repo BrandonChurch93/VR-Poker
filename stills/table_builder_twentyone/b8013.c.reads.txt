@@ -1,0 +1,31 @@
+B8013 4 (b), (c): READS. Second table builder. Begun
+5:48:31 PM MT. No start. On 07307998 unless said.
+y1 TO y4 MADE 5:47:59 PM MT (named at b62d43da).
+ FELL: none. z1 STOOD (onmove.ts 6, 113, 127; the
+ test 97 and 560: 2 lines). z2 STOOD (handsteps.ts:
+ after top 85 come OLD 86 to 88; top 456, 457
+ become OLD 459 to 469; onmove.ts: after top 13
+ comes OLD 14; top 30, 31 become OLD 31 to 70).
+ z3 STOOD in part (127 is under 150, not below it
+ in number; names of y3 at 128, 136, 139 within 20
+ lines under it). z4 STOOD (touchlate's 17,180 ms;
+ touchtick's 15,176 ms). Seen beside: touchlate's
+ "night.first played to its end" took 81,702 ms
+ alone and passed.
+READS, NAMED BEFORE THEY ARE MADE (cut at 200)
+ y5 src/scenes/table/onmove.ts 108 to 145 and 26
+    to 52
+ y6 tests/table.fansteps.test.ts 540 to 575: a
+    test beyond the five, said here before the read
+ y7 git grep -n -E 'landingOf|underYet|aloneSteps|
+    stepsOnMove|drawnOnMove' cea4e0a2 --
+    src/scenes/table/onmove.ts | cut -d: -f2,3
+ FORECAST
+ z5 drawnOnMove asks onMoveOf or stepsOnMove, and
+    through that aloneSteps: hunk a's lines can be
+    reached through it, for a pot's piece after the
+    first.
+ z6 the test's line 560 asks drawnOnMove of a card
+    of a fan, not of a pot's piece.
+ z7 on OLD landingOf and underYet are asked in the
+    function drawnOnMove asks.
