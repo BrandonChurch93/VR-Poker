@@ -1,0 +1,13 @@
+# B8026 4 (ii), the steps: a card Vince gives up from his hand. Rows 1, 2: his fold, ticks 25831 to 25836, before (2da828cb) and after (dab682dd). Rows 3, 4: his discard, ticks 6459 to 6464, before and after. night.first seed 2, from the seat, rough. No label is drawn.
+import sys
+from PIL import Image
+d = '/home/user/stills/b8026/'
+box = tuple(int(x) for x in sys.argv[1].split(',')); g = 6; grey = (128, 128, 128)
+rows = [([25831, 25832, 25833, 25834, 25835, 25836], 'ix.before'), ([25831, 25832, 25833, 25834, 25835, 25836], 'ix.after'), ([6459, 6460, 6461, 6462, 6463, 6464], 'ix.before'), ([6459, 6460, 6461, 6462, 6463, 6464], 'ix.after')]
+w = box[2] - box[0]; h = box[3] - box[1]
+out = Image.new('RGB', (g + 6 * (w + g), g + len(rows) * (h + g)), grey)
+for r, (ticks, tag) in enumerate(rows):
+    for i, t in enumerate(ticks):
+        im = Image.open(d + 'strip.t%d.%s.rough.png' % (t, tag)).convert('RGB')
+        out.paste(im.crop(box), (g + i * (w + g), g + r * (h + g)))
+out.save(d + sys.argv[2]); print(sys.argv[2], out.size)
