@@ -453,6 +453,20 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
       wake(t);
     }
   }
+  // A BOUGHT THING THE SHOP NAMES IN `usedUp` BY ITSELF, WHERE NO HAND HOLDS IT, IS TAKEN AWAY (the shop's
+  // builder's ask, Dec 15, 2026, 10:19 and 11:18 AM MT: a dart that sticks in the board is the shop's to show
+  // from then, src/shop/stuck.ts; its order's other darts stay). Before, a named thing went only when its whole
+  // order was in `gone` on that tick too. One in a hand named so stays in the hand (tests/table.usedup).
+  for (const id of usedUp) {
+    if (typeof id !== "string") continue;
+    const t = things.list.find((x) => x && x.id === id);
+    if (!t || t.where === "away" || t.heldBy !== null || typeof t.data?.bought !== "string") continue;
+    t.where = "away";
+    t.v = [0, 0, 0];
+    t.w = [0, 0, 0];
+    if (t.data.path) t.data.path = false;
+    wake(t);
+  }
   const serve = feed.serve;
   const row = serve && typeof serve.uid === "string" ? BOUGHT[serve.item] : undefined;
   // No serve, a serve of nothing on the menu, or its things made already: nothing to do.

@@ -200,9 +200,10 @@ describe("picture T: the framing checks", () => {
       .map((o) => ({ id: o.id, mm: gapBetween(outline, footprintOf(o)) * 1000 }))
       .sort((a, b) => a.mm - b.mm);
     for (const g of gaps) expect(g.mm, `the ranking card and ${g.id}`).toBeGreaterThanOrEqual(5 - 1e-6);
-    // A row of record. Dec 15, 2026 (B8025 4 i): the pot's pieces lie on its four piles (money.ts, POT_PILES) and
-    // the nearest of T's antes is 9.3 mm from the card; before, on the spiral, 6.9.
-    expect(gaps.slice(0, 3).map((g) => `${g.id} ${g.mm.toFixed(1)}`)).toEqual(["dice.0 6.0", "ashtray 8.9", "stack.Sal.14 9.3"]);
+    // A row of record. Dec 15, 2026 (B8037 item 4): the pot's pieces lie in the heap's row (potheap.ts), whose
+    // places are 6 mm or more from the card, and T's four antes are none of the card's three nearest. Before,
+    // on the pot's four piles (B8025 4 i), the nearest ante was 9.3 mm from the card; on the spiral, 6.9.
+    expect(gaps.slice(0, 3).map((g) => `${g.id} ${g.mm.toFixed(1)}`)).toEqual(["dice.0 6.0", "ashtray 8.9", "house_card 10.0"]);
   });
   it("measures a laid card as it lies: cases that must fail, and the one the old arithmetic passed wrongly", () => {
     const things = pictureT();

@@ -413,6 +413,57 @@ export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kind
   return Math.abs(lx) <= kind.size[0] / 2 && Math.abs(lz) <= kind.size[2] / 2;
 };
 /**
+ * THE POT'S RULE (the lead's B8037 item 4, Dec 15, 2026: in the pot "a stack may rest ON another and never IN
+ * it"). A banded stack of the pot rests on the highest pot stack its OUTLINE lies over, not only on what is
+ * under its middle: by the middle's rule two pot stacks whose outlines cross and whose middles lie outside one
+ * another lay at one height through one another (MEASURED on 0e33b7f5 by tests/table.pilesapart, night.first
+ * seed 2: 152 pairs at rest in one another), which is why the pot was four squared piles. By this rule a pot
+ * stack laid anywhere over others lies ON them, whatever order they land in. Only a pair of pot stacks is
+ * read so; every other pair is read by the middle as before.
+ */
+const isPotStack = (t: Thing): boolean => t.kind === "stack" && t.data !== undefined && t.data.spot === "pot";
+/** Two pot stacks' outlines can meet when their middles are this near along x and along z (a stack's corner is 74.1 mm from its middle). */
+const POT_FAR = 0.149;
+/** The turn a pot stack is asked about: on a way, the turn it will lie at (its way's end is what `pathAt` asks of). */
+const lyingYawOf = (t: Thing): number => (t.data.path === true && typeof t.data.toYaw === "number" && Number.isFinite(t.data.toYaw) ? t.data.toYaw : yawOf(t.q));
+/**
+ * Do the outlines of two banded stacks meet, one with its middle at (ax, az) turned `ayaw`, the other at
+ * (bx, bz) turned `byaw`? Two boxes of one size: they meet unless one of their four sides' ways parts them.
+ * Outlines that only touch do not meet.
+ */
+export const stacksMeet = (ax: number, az: number, ayaw: number, bx: number, bz: number, byaw: number): boolean => {
+  const size = KINDS.stack!.size;
+  const hx = size[0] / 2;
+  const hz = size[2] / 2;
+  const dx = bx - ax;
+  const dz = bz - az;
+  // Nearer than a stack is wide: they meet, however they are turned. Farther than two corners reach: they do not.
+  const d2 = dx * dx + dz * dz;
+  if (d2 < 4 * hz * hz) return true;
+  if (d2 >= 4 * (hx * hx + hz * hz)) return false;
+  // As `footprintHolds` turns a box: its long side lies along (c, -s), its short side along (s, c).
+  const ac = Math.cos(ayaw);
+  const as = Math.sin(ayaw);
+  const bc = Math.cos(byaw);
+  const bs = Math.sin(byaw);
+  // The other's two sides seen along each one's own two ways (the same four numbers, both ways round).
+  const ll = Math.abs(ac * bc + as * bs);
+  const ls = Math.abs(ac * bs - as * bc);
+  if (Math.abs(dx * ac - dz * as) >= hx + hx * ll + hz * ls) return false;
+  if (Math.abs(dx * as + dz * ac) >= hz + hx * ls + hz * ll) return false;
+  if (Math.abs(dx * bc - dz * bs) >= hx + hx * ll + hz * ls) return false;
+  if (Math.abs(dx * bs + dz * bc) >= hz + hx * ls + hz * ll) return false;
+  return true;
+};
+/** The pile rule's question of one thing under another: a pot stack over a pot stack by their outlines, every other pair by the middle. */
+const holdsUnder = (self: Thing, selfPot: boolean, g: Thing, x: number, z: number, kind: Kind): boolean => {
+  if (selfPot && isPotStack(g)) {
+    PILE_TALLY.holds++;
+    return stacksMeet(x, z, lyingYawOf(self), g.p[0], g.p[2], yawOf(g.q));
+  }
+  return footprintHolds(g, x, z, kind);
+};
+/**
  * How high above the top under its middle a flat thing rests: up to the top of the highest flat thing that
  * lies lower than it and covers its middle. (The highest top, not a sum: the answer does not change when a
  * thing is laid somewhere else in the pile.)
@@ -500,6 +551,8 @@ let nearZ = NaN;
 /** The place (x, z) the pile's rule was last asked at in this fall. */
 let askedX = NaN;
 let askedZ = NaN;
+/** The turn a pot stack was last asked at there (the pot's rule reads its outline); 0 for every other thing. */
+let askedYaw = 0;
 // What covers the place last asked at: the flat things of `nearList` that lie (in no hand, on the table or the
 // floor, on no way unless they stand yet) and whose outline holds (askedX, askedZ), in the list's own order.
 // None of that changes with the height asked at, nor while the fall is played; so the rule asked again at that
@@ -595,7 +648,7 @@ const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): read
   // Read anew about this place (the one walk of the whole list; counted as one).
   PILE_TALLY.walks++;
   PILE_TALLY.things += list.length;
-  const most = FAR + NEAR_REACH_M + 1e-9;
+  const most = (isPotStack(self) ? POT_FAR : FAR) + NEAR_REACH_M + 1e-9;
   nearX = x;
   nearZ = z;
   nearList.length = 0;
@@ -615,7 +668,9 @@ const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): read
  */
 const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
   PILE_TALLY.walks++;
-  if (x === askedX && z === askedZ) {
+  const selfPot = isPotStack(self);
+  const yawNow = selfPot ? lyingYawOf(self) : 0;
+  if (x === askedX && z === askedZ && yawNow === askedYaw) {
     PILE_TALLY.sameAsks++;
   } else {
     const list = nearTo(all, self, x, z);
@@ -629,17 +684,19 @@ const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: 
         continue;
       }
       if (!g || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
+      const far = selfPot && isPotStack(g) ? POT_FAR : FAR;
       const dx = x - g.p[0];
-      if (dx > FAR || dx < -FAR) continue;
+      if (dx > far || dx < -far) continue;
       const dz = z - g.p[2];
-      if (dz > FAR || dz < -FAR) continue;
+      if (dz > far || dz < -far) continue;
       if (g.heldBy !== null || (g.data?.path && !standsYet(g)) || (g.where !== "table" && g.where !== "floor")) continue;
       const kind = hasKind(g.kind) ? KINDS[g.kind] : undefined;
       if (!kind || !kind.flat) continue;
-      if (footprintHolds(g, x, z, kind)) coverList.push(g);
+      if (holdsUnder(self, selfPot, g, x, z, kind)) coverList.push(g);
     }
     askedX = x;
     askedZ = z;
+    askedYaw = yawNow;
   }
   PILE_TALLY.things += coverList.length;
   let top = -Infinity;
@@ -668,14 +725,16 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
   let top = -Infinity;
   let selfAt = -1;
   const here = y !== NOT_THERE_YET;
+  const selfPot = isPotStack(self);
   pileThing = undefined;
   for (let i = 0; i < list.length; i++) {
     const g = list[i];
     if (!g || g === self || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
+    const far = selfPot && isPotStack(g) ? POT_FAR : FAR;
     const dx = x - g.p[0];
-    if (dx > FAR || dx < -FAR) continue;
+    if (dx > far || dx < -far) continue;
     const dz = z - g.p[2];
-    if (dz > FAR || dz < -FAR) continue;
+    if (dz > far || dz < -far) continue;
     // Where a thing IS, the ranking card holds up nothing by this rule and no height is read with the card's
     // lift in it (`liftOverCard` adds the lift after the step): what slides over the card goes as it would
     // with no card. Where a thing is to be LAID, the card and what lies on it are read as they lie.
@@ -701,7 +760,7 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
       if (selfAt < 0) selfAt = list.indexOf(self);
       if (i > selfAt) continue;
     }
-    if (footprintHolds(g, x, z, kind)) { top = gTop; pileThing = g; }
+    if (holdsUnder(self, selfPot, g, x, z, kind)) { top = gTop; pileThing = g; }
   }
   return Math.max(0, top - groundYAt(x, z));
 };

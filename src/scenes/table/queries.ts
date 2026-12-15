@@ -512,7 +512,12 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   // on it, 12 mm high). Money is not barred from the pot's money (B2029, 6: "stacks are not barred").
   const own = t.owner ?? (typeof t.data.seat === "string" ? t.data.seat : "You");
   const notMoney = !isMoney(t);
-  const menPile = (g: Thing): boolean => (g.owner !== null && g.owner !== own && g.data.spot === "pile") || (notMoney && isMoney(g) && moneySpotOf(g) === "pot");
+  // HIS OWN PILES TOO, FOR WHAT IS NOT MONEY (Dec 15, 2026). His own piles were read by no lying thing, so that
+  // a stack is laid on his own money; a card of his was then answered a place IN his own pile. MEASURED
+  // (tests/table.namedplace, seeds 2, 5, 9, 1987, his piles where layout.ts has them since Dec 15): his card
+  // named (-0.3228, 0.0901) was answered (-0.2779, 0.2057) and came to lie on the felt there with its outline
+  // in that of stack.You.12, whose top is 42 mm up. Money is laid on his own money as before.
+  const menPile = (g: Thing): boolean => (g.owner !== null && (notMoney || g.owner !== own) && g.data.spot === "pile") || (notMoney && isMoney(g) && moneySpotOf(g) === "pot");
   const ready = standingFor(things.list, only, keptFree, room, isFlat(t) ? menPile : true);
   let homeReady: typeof ready | null = isFlat(t) ? ready : null;
   const readyAtHome = (): typeof ready => (homeReady ??= standingFor(things.list, only, keptFree, room));

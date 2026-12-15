@@ -28,7 +28,9 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type World } from "../src/core/world";
 import type { SeatName } from "../src/game/events";
-import { REST_CLEAR_M, SEAT_NAMES, footprintOf, freePotPlace, gapBetween, groundAt, halfOf, isPastTheLine, potOf, potPlace, pushToPot, qLying, stacksWorth, system, takeWhereItLies } from "../src/scenes/table";
+import { REST_CLEAR_M, SEAT_NAMES, TABLE, footprintOf, freePotPlace, gapBetween, groundAt, halfOf, isPastTheLine, kindOf, potOf, potPlace, pushToPot, qLying, stacksWorth, system, takeWhereItLies } from "../src/scenes/table";
+import type { Flat } from "../src/scenes/table/layout";
+import { sharedArea } from "../src/scenes/table/potheap";
 
 const clock = clockNumbers();
 const MEN = (SEAT_NAMES as readonly SeatName[]).filter((s) => s !== "You");
@@ -64,6 +66,32 @@ const layHis = (n: ReturnType<typeof setUp>, x: number, z: number, yaw: number):
   return his;
 };
 const mm = (m: number) => (m * 1000).toFixed(1);
+/**
+ * How the stacks sent lie on one another at rest, by tests/table.pilesapart's definitions: IN one another is two
+ * that share more than 0.5 mm of height and more than 4 mm2 from above; a stack off the felt is carried by the
+ * share of its outline that lies on stacks whose top is within 0.5 mm of its underside.
+ */
+const howTheyLie = (sent: readonly Thing[]) => {
+  const high = kindOf("stack").size[1];
+  const outlines = sent.map((t) => footprintOf(t).map((c) => [c[0], c[1]] as Flat));
+  const inPairs: string[] = [];
+  let levels = 0;
+  let leastCarried = 1;
+  const area = high === 0 ? 0 : kindOf("stack").size[0] * kindOf("stack").size[2];
+  sent.forEach((s, a) => {
+    const under = s.p[1] - high / 2;
+    levels = Math.max(levels, Math.round((under - TABLE.feltY) / high) + 1);
+    let carried = 0;
+    sent.forEach((o, b) => {
+      if (a === b) return;
+      const shared = sharedArea(outlines[a]!, outlines[b]!);
+      if (b > a && Math.abs(s.p[1] - o.p[1]) <= high - 0.0005 && shared > 4e-6) inPairs.push(`${s.id} in ${o.id}`);
+      if (Math.abs(o.p[1] + high / 2 - under) <= 0.0005) carried += shared;
+    });
+    if (under - TABLE.feltY > 0.0005) leastCarried = Math.min(leastCarried, carried / area);
+  });
+  return { inPairs, levels, leastCarried };
+};
 /** The two cards that lie flat and low on this table, as they lie. */
 const lowCards = (things: World["things"]): Thing[] => things.list.filter((t) => (t.kind === "ranking_card" || t.kind === "house_card") && t.where === "table");
 /** The least gap from the outline of `t` laid at the place, turned as the heap turns it, to the two cards' outlines, metres. */
@@ -183,11 +211,18 @@ describe("the heap's places are free of what lies in the player's ring (the lead
       const said = sent.map((t, k) => `${t.id} ${mm(gaps[k]!)}`).join(", ");
       console.log(`[potfree] ${taken ? "taken where it lies" : "his own"}: his ${his.id} at (${mm(his.p[0])}, ${mm(his.p[2])}) mm; each piece's outline from his, mm: ${said}`);
       expect(Math.min(...gaps), `the least gap from a piece's outline to his stack's, metres (${said})`).toBeGreaterThanOrEqual(REST_CLEAR_M - 1e-9);
-      // each piece was sent to a place of the heap, and no two to one place
-      const places = Array.from({ length: 140 }, (_, i) => potPlace(i).at);
-      to.forEach((at, k) => {
-        expect(places.some((p) => Math.hypot(p[0] - at[0], p[1] - at[1]) < 1e-9), `${sent[k]!.id} was sent to a place of the heap`).toBe(true);
-        to.slice(k + 1).forEach((other, j) => expect(Math.hypot(other[0] - at[0], other[1] - at[1]), `${sent[k]!.id} and ${sent[k + 1 + j]!.id} sent to one place`).toBeGreaterThan(1e-4));
-      });
+      // RESTATED Dec 15, 2026 (the lead's B8037 item 4: "a stack may rest ON another and never IN it"). Before:
+      // "each piece was sent to a place of the heap, and no two to one place"; that held on the pot's four
+      // piles, where a place was a pile's n-th and two were one place 0.1 mm apart. With his stack in the ring
+      // the heap's row does not serve and the pieces lie as loose piles (money.ts, `freePotPlace`): on the felt
+      // where it is free, then squarely ON a piece. So: each lies where it was sent, none IN another, each
+      // off the felt carried whole or nearly, and the piles no higher than 8 stacks (MEASURED: 5 and 8 levels;
+      // with the row's next free place instead, 14 and 12, one tower).
+      sent.forEach((t, k) => expect(Math.hypot(t.p[0] - to[k]![0], t.p[2] - to[k]![1]), `${t.id} lies where it was sent, metres`).toBeLessThan(1e-6));
+      const lie = howTheyLie(sent);
+      console.log(`[potfree] ${taken ? "taken where it lies" : "his own"} at (${mm(x)}, ${mm(z)}) mm: the 15 stacks lie on ${lie.levels} levels; in one another ${lie.inPairs.length} pairs; off the felt the least share carried ${lie.leastCarried.toFixed(2)}`);
+      expect(lie.inPairs, "pairs in one another").toEqual([]);
+      expect(lie.leastCarried, "the least share carried of a stack off the felt").toBeGreaterThanOrEqual(0.6);
+      expect(lie.levels, "levels").toBeLessThanOrEqual(8);
     });
 });
