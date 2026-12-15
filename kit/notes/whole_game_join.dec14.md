@@ -1745,3 +1745,12 @@ Reads NAMED, to be made after this is pushed; all read only, none writes an obje
 4. A bounded `grep -n "MB free"` of this notes file alone, for the times each reading was written.
 5. `df -m /` once more.
 What I will NOT do: no `du` over /, no gc, no prune, no removal (B7918 (2): what lies stays as it lies).
+
+## Clock read 8:20:20 PM MT, Dec 14 — the five reads made; one more read NAMED before it is made
+
+MEASURED (the five reads named in 5afe1518, made once):
+- Both trees share ONE store: the notes tree's common dir is /home/user/workspace/VR-Poker/.git.
+- `git count-objects -v`: loose 25,945 objects, 1,318,027 KiB; 120 packs, 136,022 objects, 9,941,270 KiB; prune-packable 2,634. It warned of 3 "garbage" names under .git/worktrees/VR-Poker-hb (info, info/sparse-checkout, refs): left as they lie.
+- This notes file: 221,367 bytes. My commits on this branch today: 153 (`git rev-list --count --since` midnight, 1 file read: none, the log); since 5:27 PM: 32.
+- / free as my notes wrote it today (bounded grep of this file alone): 1,699 at 11:02 AM; 1,697 at 12:20 PM; 1,696 at 2:09 PM; 1,695 at 3:12 PM; 1,694 at 3:51 PM; 1,692 at 4:21 PM; 1,691 at 4:26 PM; 1,690 at 5:25 PM; 1,689 at 5:33 PM; 1,685 at 7:48 PM; 1,685 now.
+One more read NAMED, to be made after this is pushed: the size on disk of the ONE loose file that holds this notes file at the last commit (`git rev-parse HEAD:<this file>`, then `stat` of that one file under .git/objects), and `git cat-file -s` of the same. Read only.
