@@ -1133,7 +1133,7 @@ export interface Page {
    * earlier nights, starts the night at tick 0 and the loop, and, if `headset` is true, asks for the session.
    * Resolves with the seed once the first tick has been stepped. Must be called from the press itself.
    */
-  sitDown(options?: { headset?: boolean }): Promise<{ seed: number; nightNumber: number }>;
+  sitDown(options?: { headset?: boolean }): Promise<{ seed: number; nightNumber: number; sessionRefused?: boolean }>;
   /** The night is over or the player left: back to the page. */
   standUp(): void;
   /**

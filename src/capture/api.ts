@@ -236,6 +236,8 @@ export const createStage = (o: StageOptions) => {
   /** Asked for once: the picture on the canvas at the end of the next frame of the session (a session's picture is gone after its frame). */
   let wantStill: ((png: string) => void) | null = null;
   let seatedAgainAt = -1;
+  // B8022 (b): "Set my seat again" pressed and not yet handed to the session (no frame of the session came on that tick).
+  let seatAgainOwed = false;
   const liveSource: InputSource = {
     get name() {
       return headset && headsetHands ? headsetHands.name : ("mouse" as const);
@@ -507,9 +509,16 @@ export const createStage = (o: StageOptions) => {
           // "Set my seat again" on the watch (src/hands, watch.seat): the room is placed again from the head now.
           const world = night?.engine.world;
           const again = !!world && world.hands.presses.includes("watch.seat") && seatedAgainAt !== world.tick;
-          if (again) seatedAgainAt = world.tick;
+          if (again) {
+            seatedAgainAt = world.tick;
+            seatAgainOwed = true;
+          }
           // No tick is stepped and nothing is drawn until the room is placed under the player's own eyes.
-          if (!xrFrame || !session.frame(xrFrame, again)) {
+          // B8022 (b): the ask is handed over on the first frame the session gives; from then on the session
+          // keeps it until a frame has a head (src/capture/headset.ts).
+          const handOver = !!xrFrame && seatAgainOwed;
+          if (handOver) seatAgainOwed = false;
+          if (!xrFrame || !session.frame(xrFrame, handOver)) {
             before = ms;
             return;
           }
@@ -910,6 +919,7 @@ export const createStage = (o: StageOptions) => {
         sampler.releaseTargets();
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
         headset = started;
+        seatAgainOwed = false;
         return api.headset.state();
       },
       /** Ends the session; the player stands up. */

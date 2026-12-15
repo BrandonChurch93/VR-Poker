@@ -65,14 +65,17 @@ const byTheShop = (root: THREE.Object3D, id: string): THREE.Object3D[] => {
 };
 const millimetres = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * 1000;
 
-/** The table's own things of kinds that are also bought: none carries `data.bought`. */
+/**
+ * The table's own things of kinds that are also bought: none carries `data.bought`. (A camera stood here until
+ * Dec 15, 2026, drawn by the table as the flagged plain shape of a part with no model. The part is built now and
+ * the table makes no shape for its kind: tests/shop.flags.test.ts holds that it fails by the part's name.)
+ */
 const ownThings = (world: World): Thing[] => {
   const y = (kind: string) => TABLE.feltY + KINDS[kind].size[1] / 2;
   const made = [
     makeThing(world.things, "lighter", [-0.18, y("lighter"), 0.25], { id: "own.lighter", owner: "You" }),
     makeThing(world.things, "die", [-0.12, y("die"), 0.25], { id: "own.die", owner: "You" }),
     makeThing(world.things, "die", [-0.1, y("die"), 0.25], { id: "own.die.2", owner: "You" }),
-    makeThing(world.things, "camera", [-0.3, y("camera"), 0.2], { id: "own.camera", owner: "You" }),
   ];
   const glass = world.things.list.find((t) => t.kind === "glass" && boughtUidOf(t) === null && t.where !== "away") ?? makeThing(world.things, "glass", [0.3, y("glass"), 0.3], { id: "own.glass", owner: "You" });
   const bottle = world.things.list.find((t) => t.kind === "whiskey_bottle" && boughtUidOf(t) === null && t.where !== "away") ?? makeThing(world.things, "whiskey_bottle", [-0.26, y("whiskey_bottle"), 0.22], { id: "own.bottle", owner: "You" });
@@ -156,7 +159,8 @@ describe("one copy of a bought thing: the shop's model, at the pose of its thing
 
   it("with the shop's scene taken down the table draws the bought things itself, and with it up again it does not", async () => {
     const { world, root, shop, draw } = await build("rough");
-    world.shop.bought = [{ uid: "bought.1", item: "lighter", tick: 0 }, { uid: "bought.2", item: "camera", tick: 1 }];
+    // Two things of kinds the table has a model of its own for (a kind that only the shop draws fails by its part's name: tests/shop.flags.test.ts).
+    world.shop.bought = [{ uid: "bought.1", item: "lighter", tick: 0 }, { uid: "bought.2", item: "glass", tick: 1 }];
     tableStandIn(world);
     draw(1);
     expect(root.userData.shopDrawsBought).toBe(true);

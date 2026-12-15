@@ -1,0 +1,6 @@
+
+> vr-poker@0.0.0 gate
+> node tools/gate.mjs --phase 7
+
+PASS  the approved pictures: 15 of 15 files match the manifest and git sees no change
+PASS  the build: `npm run -s build` exit 0. Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings

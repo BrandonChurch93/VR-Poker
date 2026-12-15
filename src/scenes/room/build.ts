@@ -208,8 +208,7 @@ export const buildRoom = (stage: Stage, ctx: Ctx): RoomDrawing => {
     sheets.push({ mesh, y, i });
   }
 
-  // ---- every shape here is a stand-in, and says so, part by part (the ids of parts/PARTS.json, written out) ----
-  stage.standIn("room.smoke-in-the-room", still["room.smoke-in-the-room"]);
+  // All 17 room parts (including room.smoke-in-the-room) are built; no room standIn flags remain.
   // The plain stand-in light is not a shape: it is the tint in draw() below.
 
   // Ensure every blockout mesh geometry has precomputed finite bounds for reliable 360-degree VR frustum culling.

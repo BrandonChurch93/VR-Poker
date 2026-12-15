@@ -1,0 +1,39 @@
+id	group	class	evidence
+shop.house-card	model	FLAGGED	src/scenes/table/draw.ts:324
+shop.buying	behaviour	NOT-MEASURED	
+shop.item.lighter	model	NOT-MEASURED	
+shop.behaviour.lighter	behaviour	NOT-MEASURED	
+shop.item.whiskey-bottle	model	NOT-MEASURED	
+shop.behaviour.whiskey-bottle	behaviour	NOT-MEASURED	
+shop.item.glass	model	NOT-MEASURED	
+shop.behaviour.glass	behaviour	NOT-MEASURED	
+shop.item.beer	model	NOT-MEASURED	
+shop.behaviour.beer	behaviour	NOT-MEASURED	
+shop.item.dice	model	NOT-MEASURED	
+shop.behaviour.dice	behaviour	NOT-MEASURED	
+shop.item.peanuts	model	NOT-MEASURED	
+shop.behaviour.peanuts	behaviour	NOT-MEASURED	
+shop.item.darts	model	NOT-MEASURED	
+shop.behaviour.darts	behaviour	NOT-MEASURED	
+shop.item.ball	model	NOT-MEASURED	
+shop.behaviour.ball	behaviour	NOT-MEASURED	
+shop.item.quarters	model	FLAGGED	src/scenes/table/draw.ts:331
+shop.behaviour.quarters	behaviour	NOT-MEASURED	
+shop.item.camera	model	FLAGGED	src/scenes/table/draw.ts:332
+shop.behaviour.camera	behaviour	NOT-MEASURED	
+shop.item.boombox	model	NOT-MEASURED	
+shop.behaviour.boombox	behaviour	NOT-MEASURED	
+shop.item.hairspray	model	NOT-MEASURED	
+shop.behaviour.hairspray	behaviour	NOT-MEASURED	
+shop.item.flare	model	NOT-MEASURED	
+shop.behaviour.flare	behaviour	NOT-MEASURED	
+shop.item.firecrackers	model	FLAGGED	src/scenes/table/draw.ts:336
+shop.behaviour.firecrackers	behaviour	NOT-MEASURED	
+shop.item.bottle-rocket	model	NOT-MEASURED	
+shop.behaviour.bottle-rocket	behaviour	NOT-MEASURED	
+shop.item.extinguisher	model	NOT-MEASURED	
+shop.behaviour.extinguisher	behaviour	NOT-MEASURED	
+shop.item.clippers	model	NOT-MEASURED	
+shop.behaviour.clippers	behaviour	NOT-MEASURED	
+shop.item.tonic	model	NOT-MEASURED	
+shop.behaviour.tonic	behaviour	NOT-MEASURED	
