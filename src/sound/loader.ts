@@ -168,6 +168,11 @@ export const PLAYED_AHEAD: readonly string[] = [
   "money.jacket",
   "money.handle",
   "keys.handle",
+  // Two more at a point of a man's action (the same table, the same day): a chair creaks when a man leans back,
+  // and the tobacco sounds when Sal draws on his cigar. Both are of the list's order 2, so their seven files stand
+  // with the cards' and the money's (rank 2) and the 22 files of rank 3 above each come seven places later.
+  "chair.creak",
+  "cigar.draw",
 ];
 /**
  * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:

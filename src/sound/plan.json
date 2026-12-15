@@ -385,17 +385,6 @@
    "why": "the row says \"the lighter\""
   },
   {
-   "id": "cigar.draw",
-   "thing": "the tip of Sal's cigar",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "sal",
-   "phase": 3,
-   "says": "the tip of Sal's cigar",
-   "holds": "cigar",
-   "why": "the row says \"the tip of Sal's cigar\""
-  },
-  {
    "id": "cigar.cut",
    "thing": "the cutter",
    "mark": "RULED",
@@ -553,17 +542,6 @@
    "says": "the watch on the player's wrist",
    "holds": "the watch and its help",
    "why": "the row says \"the watch on the player's wrist\" and \"the help button\"; the kit's table gives \"the watch and its help\" to the table. The fifth owner proposed the hands from the word \"wrist\"; that was against the kit's table (B215)"
-  },
-  {
-   "id": "chair.creak",
-   "thing": "the man's chair",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the man's chair",
-   "holds": "chairs",
-   "why": "the row says \"the man's chair\"; the kit's table gives \"chairs\" to the table; the man who leans back is not named"
   },
   {
    "id": "chair.scrape",
