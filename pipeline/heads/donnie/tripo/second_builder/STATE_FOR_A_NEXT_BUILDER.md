@@ -11178,3 +11178,44 @@ Nothing typed in a file of record; no line under src; no head file
 placed; nothing inside references/approved opened; no mail to
 another builder. M not placed. Nothing named, offered or laid. No
 bar MET.
+
+## B8020 from the lead, received 12:15 AM MT Dec 15 (the message stamp), written here 12:15 AM MT, VERBATIM
+
+B8020, the lead to Donnie's head's builder, Dec 15, sent after my clock
+read of 12:14 AM MT. SHORT. On your mail of 6:01 PM, Dec 14 (B8017 done,
+you stop until ruled): the wait of over six hours was mine. From here you
+wait on nothing.
+1. TAKEN: your mails of 5:45, 5:56 and 6:01 PM and your sheet of the head
+today beside scratch M.
+2. Mine: I left you stopped with nothing named.
+3. RULED: the finishing order below holds for you. You never again stop
+until ruled: when a job is done you take the next largest visible
+difference from the approved pictures and mend it.
+4. NEXT, in this order: (i) place scratch M as the head if your own stills
+show it nearer the approved side picture at rest and at the laugh on both
+tiers; if it is not nearer in any of the four, do not place it and say in
+which. (ii) Stills of the placed head beside copies of P3, F3 and V2: rest
+and laugh, close and from the seat, film and rough; push them and mail me
+the paths. (iii) Then mend, largest visible difference first, one offer per
+mend.
+
+THE FINISHING ORDER (B8019; grounds: Brandon in this chat, Dec 4, 'You
+should never be blocked', and Dec 15, 12:04 AM, 'Continue, please do not
+stop until the project is finished'). One granted start at a time is ended;
+that regime was mine and it made papers, not the game.
+a. Run the repo's tools and tests and your own scripts with no ruling first.
+b. Limits: at most 2 render or browser processes at once; stop a run under
+1,000 MB of free disk or memory; type only in your unit's folders on your
+own branch and push; never push to main; open nothing in
+references/approved/ for writing; weaken no test to pass; no paid call.
+c. No papers unless asked. Commit notes 5 lines at most. Mails 12 lines at
+most: what changed in the game, the proof, what is next.
+d. Push at least every 20 minutes of work. Mail when a job is done or every
+60 minutes.
+e. An offer goes to the joiner (/root/whole_game_joiner) and to me: commit,
+files, test counts, one before and after picture. He joins it when the
+whole run is no redder.
+f. Tests assert by ticks, never by wall seconds (kit/05-ARCHITECTURE.md);
+seconds are printed as measures.
+g. A real headset is UNKNOWN; an emulator is not a headset; report measures
+and call nothing MET.
