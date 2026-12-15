@@ -177,6 +177,9 @@ export const PLAYED_AHEAD: readonly string[] = [
   "cloth.wool",
   "cloth.leather",
   "cloth.satin",
+  // A man's glass set down on the felt after a sip (the same table, the same day). Of the list's order 2, so its
+  // four files stand at rank 2 and the files of rank 3 each come four places later.
+  "glass.down_felt",
 ];
 /**
  * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:

@@ -104,17 +104,6 @@
    "why": "the row says \"the hand-ranking card\"; the kit's table gives \"the ranking card\" to the table"
   },
   {
-   "id": "glass.down_felt",
-   "thing": "the glass",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the glass",
-   "holds": "glasses",
-   "why": "the row says \"the glass\""
-  },
-  {
    "id": "glass.down_wood",
    "thing": "the glass",
    "mark": "RULED",

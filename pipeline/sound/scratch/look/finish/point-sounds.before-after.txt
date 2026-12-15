@@ -57,3 +57,36 @@ THE LOADER: 12 files more ahead, of the list's order 3, so last: no played file 
   opening waits those 12.
 
 THE PLAN: src/sound/plan.json 55 -> 52 entries; src/sound/PLAYED.md 34 -> 37 played of 89.
+
+THE GLASS SET DOWN, BEFORE AND AFTER (the same rule, the same call). MEASURED Dec 15, 2026, 3:14 to 3:22 AM MT, on
+5642754b. Nobody has listened.
+
+WHAT: MARK_SOUNDS row { action "sip", mark "release", id glass.down_felt }: a man's sip ends with his glass let go at
+  its place on the felt. A sip cut short before that mark sounds nothing. Nothing else in src/ names the id; if the
+  table's own things come to sound a glass's landing, this row goes.
+
+THE NIGHTS (as above; the end tick does not move, the other rows equal one for one by script):
+  seed   rows before -> after   glass.down_felt (Donnie, Vince, Sal)
+  1987   3,831 -> 3,867         36 (26, 8, 2)
+  2      2,193 -> 2,217         24 (19, 4, 1)
+  3      3,229 -> 3,262         33 (26, 6, 1)
+  Seed 2 without --stand-up: 2,217; silent lengths 2,120 -> 2,135 (15), end tick 67,059.
+
+THROUGH THE PAGE (sound:takepeak --stand-up, each exit 0, 0 too late to start):
+  seed   true peak before -> after   loudness before -> after (LUFS)
+  1987   -1.0202 -> -1.0202 dB       -17.6962 -> -17.7158
+  2      -1.0347 -> -1.0347 dB       -17.4319 -> -17.4627
+  3      -1.0843 -> -1.0843 dB       -17.7763 -> -17.7973
+  No true peak moved. Each night reads 0.02 to 0.03 LUFS lower with the glass in it. Why lower, with sound added:
+  not measured; my reading is the measure's gate (a stretch that was under the gate now counts, and it is quieter
+  than the night's mean).
+
+THE FILES: four pieces, 0.41 to 0.46 s, peaks -1.7 to -4.2 dB; the row's gain at the seat about 0.35.
+
+THE LOADER: glass.down_felt is of the list's order 2: four files more at rank 2, the files of rank 3 each four
+  places later (the street's four: 64th to 67th -> 68th to 71st). Last played file 95th -> 99th; on a line held to
+  0.35 files a second, 260,000 -> 271,429 ms. Two rows of tests/livesound.loader.test.ts that used glass.down_felt
+  as "a sound of rank 2 that nothing plays yet" now use peanut.crack (four pieces, order 2, nothing plays it); the
+  rows' numbers are the same (the asked piece 14,286 ms from the asking, all four 22,857 ms).
+
+THE PLAN: src/sound/plan.json 52 -> 51 entries; src/sound/PLAYED.md 37 -> 38 played of 89.

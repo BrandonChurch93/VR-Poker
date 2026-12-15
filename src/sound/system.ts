@@ -283,6 +283,11 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   { action: "lean back", at: 0.05, id: "cloth.satin", man: "Donnie" },
   // "smooth his jacket" (1.6 s; Vince's business alone): his hand is on the jacket at its key 0.3 and drags down it to 0.65.
   { action: "smooth his jacket", at: 0.3, id: "cloth.leather", man: "Vince" },
+  // THE GLASS SET DOWN, Dec 15, 2026 (the same call). "sip" (2.2 s; every man): each of its three variants ends with his
+  // hand back at his glass's place and lets it go (`release`). His glass stands on the felt (`onFelt("glass.<man>")`,
+  // src/scenes/sal/puppet/pose.ts). The list: "a tumbler set down on the felt", "a soft low thud". If the table's own
+  // things come to sound a glass's landing, this row goes, so that no glass sounds twice.
+  { action: "sip", mark: "release", id: "glass.down_felt" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
