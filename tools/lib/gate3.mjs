@@ -458,9 +458,15 @@ export const laterPhase = (phase, ctx) => {
   };
 
   // The standins view from the seat, drawn once, for the parts check of a unit.
+  // The measure counts every pixel that is not black, so it is a true one only where the page's
+  // standins view paints what is not flagged black (src/core/CONTRACT.md, the standins view). Where the
+  // tree has not that mend the line reads NOT MEASURED: a count of the room's own colours is no measure.
+  const standinsMended = existsSync(at("src", "capture", "standinspaint.ts"));
+  const notMended = "this tree's standins view leaves unflagged shapes in their own colour, so a count of pixels that are not black measures nothing; until src/capture/standinspaint.ts is in the tree a unit's proof is each still record's standIns list";
   let standins = null;
   const standinsStill = () => {
     if (standins !== null) return standins;
+    if (!standinsMended) return (standins = "");
     const out = `${dir}/phase${phase}.standins.seat.${head}.png`;
     if (!existsSync(out)) sh("node", ["tools/still.mjs", "--preset", "night.first", "--tier", "rough", "--format", "preview", "--diagnostic", "standins", "--out", out], { timeout: 15 * 60 * 1000 });
     standins = existsSync(out) ? out : "";
@@ -471,7 +477,7 @@ export const laterPhase = (phase, ctx) => {
     const rec = `${dir}/phase${phase}.parts.${unit}.json`;
     const r = sh("node", ["tools/parts.mjs", "--unit", unit, "--record", rec, ...(still ? ["--standins", still] : [])]);
     const flagged = r.out.split("\n").find((l) => /no flagged pixel/.test(l)) || "";
-    ctx.say(r.exit === 0, `the parts check, unit ${unit}: built with no stand-in left`, `\`node tools/parts.mjs --unit ${unit}${still ? " --standins <the seat's standins view>" : ""}\` exit ${r.exit}. ${short(r.tail, 120)}${flagged ? ` ${short(flagged.replace(/^\w+\s+/, "").replace(/^.*?, no flagged pixel in the standins view, [^:]*:/, "standins view:"), 120)}` : still ? "" : " The standins view could not be drawn."}`);
+    ctx.say(r.exit === 0, `the parts check, unit ${unit}: built with no stand-in left`, `\`node tools/parts.mjs --unit ${unit}${still ? " --standins <the seat's standins view>" : ""}\` exit ${r.exit}. ${short(r.tail, 120)}${flagged ? ` ${short(flagged.replace(/^\w+\s+/, "").replace(/^.*?, no flagged pixel in the standins view, [^:]*:/, "standins view:"), 120)}` : still ? "" : standinsMended ? " The standins view could not be drawn." : ` Standins view NOT MEASURED: ${notMended}.`}`);
   };
 
   const facts = () => json2(sh("npx", ["tsx", "tools/lib/gate-facts.ts"]).out) || { presets: [], gags: [], creditsPage: [], musicCredits: [] };
@@ -621,7 +627,7 @@ export const laterPhase = (phase, ctx) => {
     if (still) {
       const flagged = sh("node", ["tools/parts.mjs", "--unit", "room", "--standins", still]).out.split("\n").find((l) => /no flagged pixel/.test(l)) || "";
       ctx.say(/^PASS/.test(flagged.trim()), "the parts check: no flagged pixel in the standins view from the seat", flagged ? short(flagged.replace(/^\w+\s+[^:]*:\s*/, ""), 160) : "tools/parts.mjs printed no line for the standins view");
-    } else ctx.none("the parts check: no flagged pixel in the standins view from the seat", "the standins view could not be drawn on this machine");
+    } else ctx.none("the parts check: no flagged pixel in the standins view from the seat", standinsMended ? "the standins view could not be drawn on this machine" : notMended);
     // every core grip
     grips(cfg.hands.coreGrips);
     // the scripted whole night
