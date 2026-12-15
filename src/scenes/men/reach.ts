@@ -1058,6 +1058,14 @@ export const makeReach = (
     last: number;
     lastStep: number;
     liftLast: number;
+    /**
+     * The wrist's height on each step after the way in, through the step of the last let go: the clip's own,
+     * no lower than `needY`, and on a step a stack left the wad since the step before, no lower than holds the
+     * wad's underside where it was. A stack that has just left is still under his hand on its first tick: the
+     * wad came down 18 mm onto it (MEASURED, Vince's top up of tick 28623, seed 3: 2 pairs through one another
+     * 53 ticks in).
+     */
+    heldY: number[];
     /** The tick the push's drawn clip is cut, as his slice last said it (null: not cut). */
     cutAt: number | null;
   }
@@ -1140,7 +1148,7 @@ export const makeReach = (
       return;
     }
     liftedAt(b.track, stepAfterTopUp(b.track, b.name, step, b.late), w, turn);
-    if (step <= b.lastStep) w.y = Math.max(w.y, needY(b, step, turn));
+    if (step <= b.lastStep) w.y = Math.max(w.y, needY(b, step, turn), b.heldY[step - b.cameStep - b.steps] ?? -Infinity);
     else w.y += Math.max(0, b.liftLast - (step - b.lastStep) * BRING.downM);
   };
   /** Where a stack of the wad is on a tick: `down` stacks under its top. */
@@ -1172,7 +1180,7 @@ export const makeReach = (
       since, push: s.actionSince, name: now.name, track, cameStep: after.came.step, steps: after.steps, late: after.late,
       cameWrist: cameWrist.clone(), cameTurn: cameTurn.clone(), corner: null, end: wF.clone(), endTurn: tF.clone(),
       pile: money.pile, pileOf: money.pileOf, pushN: money.pushN, lying: money.lying, laidAt: money.laidAt,
-      dropAt: [], goes: [], pileSlot: [], pushSlot: [], letGoOf: [], last: 0, lastStep: 0, liftLast: 0, cutAt: null,
+      dropAt: [], goes: [], pileSlot: [], pushSlot: [], letGoOf: [], last: 0, lastStep: 0, liftLast: 0, heldY: [], cutAt: null,
     };
     // The top up's stacks are let go from the first tick of the way's last step, one a tick, the lowest first;
     // none before the world has laid the one under it on its pile (the table lands a stack on its pile as
@@ -1222,7 +1230,19 @@ export const makeReach = (
       b.corner = new THREE.Vector3(cameWrist.x * out, cornerY, cameWrist.z * out);
     }
     liftedAt(track, stepAfterTopUp(track, now.name, b.lastStep, b.late), wB, tB);
-    b.liftLast = b.lastStep > b.cameStep + b.steps - 1 ? Math.max(0, needY(b, b.lastStep, tB) - wB.y) : Math.max(0, b.end.y - wF.y);
+    // The wad's underside does not come down on the step after a stack left it.
+    let underWas = b.end.y + offOf(tF, _o).y - BRING.underM - inHandAt(b, tickOfStep(b, b.cameStep + b.steps - 1)) * REACH.stackM;
+    for (let step = b.cameStep + b.steps; step <= b.lastStep; step++) {
+      const tick = tickOfStep(b, step);
+      liftedAt(track, stepAfterTopUp(track, now.name, step, b.late), wB, tB);
+      const hangs = BRING.underM + inHandAt(b, tick) * REACH.stackM - offOf(tB, _o).y;
+      let y = Math.max(wB.y, needY(b, step, tB));
+      if (inHandAt(b, tick) < inHandAt(b, tick - k)) y = Math.max(y, underWas + hangs);
+      b.heldY.push(y);
+      underWas = y - hangs;
+    }
+    liftedAt(track, stepAfterTopUp(track, now.name, b.lastStep, b.late), wB, tB);
+    b.liftLast = b.lastStep > b.cameStep + b.steps - 1 ? Math.max(0, b.heldY[b.heldY.length - 1]! - wB.y) : Math.max(0, b.end.y - wF.y);
 
     if (brought.size > 32 && !kept) brought.clear();
     brought.set(since, b);
