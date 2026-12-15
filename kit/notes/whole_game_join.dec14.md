@@ -1432,3 +1432,35 @@ the hidden rule at l.17 the lead names); src/ui/page/page.ts l.60 to 160 (the el
 `graphics()`); tools/still.mjs head (how a still of record names its record, for the form only). The
 script is then written into my notes with its sha256 and pushed; NO start: it waits on the lead's read
 and word.
+
+## Clock read 5:41:04 PM MT, Dec 14 — B8006 (4)(b): the still's script, pushed; NO start
+
+Two files in `kit/notes/whole_game_join_tools/b7773/`, neither run (only `sh -n` and `node --check`, which
+start nothing of the game):
+- `b8006_still.mjs`, 86 lines, sha256 6feddf7aaa3d0399686a58c07063adc344601059d9c721793d7777305f6af11a:
+  the folder's own vite server (as tests/page.test.ts l.163 to 168), one headless browser by
+  tools/lib/browser.mjs `launch({ width: 1280, height: 720, frameLimit: true })`, src/main.ts stood in
+  for by the made-up Page of tests/page.test.ts l.23 to 36 with two changes (canHeadset true; sitDown's
+  answer carries `sessionRefused: true`), a press on #sit, ONE picture `seated_refused.png`, and a json
+  with the state, the words and the boxes of #page, #stage, #view, #still, #panel, #title, #say,
+  #controls, #sit, #load-label, #note before and after the press. Then, as a CONTROL, numbers only and
+  NO picture: the same page once more with the answer as it is today (no field), in a second browser
+  start. That control is mine, beyond the lead's "ONE still": his to strike.
+- `b8006_still.sh`, 89 lines, sha256 50840d98b05acb8044e282015d9a498cb18da868c9c87f66a3b787282a74eb58:
+  the form of b8006_one_start.sh: the trap set before the diff is put in (EXIT, INT, TERM); the 4 files'
+  hashes before and after; the folder must be the scratch commit f5509995 (`git diff --quiet`), else
+  nothing started; the still once, cap 120 s (the run it comes from: NONE; nearest, the page file's rows
+  of this shape took 1.0 to 3.5 s each today, with one browser start each; forecast 10 to 30 s); floors
+  as before (3,000 MB memory, 1,640 MB on /, stop under 1,600, 0 chrome, 0 test runs); no commit, no
+  test, no retry; out to /dev/shm/b7998/still.
+FORECAST by file, UNKNOWN until read: with the field, state "seated", #panel drawn under the stage as a
+block with the title and the sentence "The headset session did not start; the game plays on the page.",
+#controls not drawn, the stage shorter by the panel's height; without the field, #panel not drawn and the
+stage the window's whole height. In a block the sentence's box is at most 46em wide and lies at the
+left with its words centred in it (index.html l.42: `justify-self` holds in a grid only): how that
+reads is for the picture, I say nothing of how it looks.
+FOUND BY FILE, NOT MENDED, for the lead's list: src/ui/page/page.ts l.219 sets `inHeadset` true before
+the session is asked and nothing sets it false when the session is refused; it is read at l.255 alone
+(the probe's text). So after a refused session a probe's text would say a headset. Not in the patch.
+MISSES of mine: read and NOT named: tests/page.test.ts l.214 to 262, src/ui/page/page.ts l.232 to 300,
+src/ui/index.ts by a grep; named and NOT made: tools/still.mjs head.
