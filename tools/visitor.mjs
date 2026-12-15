@@ -9,7 +9,8 @@
 //   node tools/visitor.mjs --address <url>    opens that address as it is (the live address, a preview)
 //   --seed <n>     asks the page for that night (?seed=n); left out, the page draws its own, as for a visitor
 //   --hand <n>     the hand is over when hand n is (default 1; 0 plays no hand, a trial of the help and the leaving alone: never a pass)
-//   --every <n>    a picture every n ticks for the clip (default 120; 0 keeps no pictures and makes no clip)
+//   --every <n>    a picture for the clip where the pass stops to look, no two nearer than n ticks (default
+//                  120; 0 keeps no pictures and makes no clip)
 //   --out <dir>    where the record goes (default out/work/visitor)
 //
 // The game's ticks are stepped by the tool (vrPoker.step); every wait is a count of ticks and a state read,
@@ -333,7 +334,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       const clip = join(outDir, "hand.mp4");
       const made = spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(hz / every), "-i", join(outDir, "pictures", "p%05d.png"), "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", clip], { encoding: "utf8" });
       record.clip = made.status === 0 ? { file: shown(clip), pictures: shots, everyTicks: every, picturesASecond: hz / every } : { failed: oneLine(made.stderr || made.error) };
-      console.log(made.status === 0 ? `  clip: ${shown(clip)}, ${shots} pictures, one every ${every} ticks (${hz / every} a second: a record of the pass, not a film)` : `  clip: not made (${record.clip.failed})`);
+      console.log(made.status === 0 ? `  clip: ${shown(clip)}, ${shots} pictures, no two nearer than ${every} ticks, shown ${hz / every} a second (a record of the pass, not a film)` : `  clip: not made (${record.clip.failed})`);
     }
     record.passed = good;
     record.whole = Boolean(whole);
