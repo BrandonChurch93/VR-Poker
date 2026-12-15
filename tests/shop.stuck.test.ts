@@ -157,13 +157,17 @@ describe("a dart that sticks: the shop's half", () => {
     const { world, said, hits, sounds } = fly([AT_BOARD()], 90, false);
     expect(said.length).toBe(1);
     expect(said[0]!.ids).toEqual(["bought.7"]);
-    const hit = hits[0]!;
-    console.log(`MEASURED: named at tick ${said[0]!.tick}; the dartboard's face is at z ${DARTBOARD.faceZ.toFixed(3)}, the room's back wall at z ${shell.zBack.toFixed(3)}. THE TABLE'S OWN ROW: hit on "${hit.on}" at tick ${hit.tick}, ${hit.speed.toFixed(2)} m/s, at ${hit.at.map((n) => n.toFixed(3)).join(" ")}: ${(DARTBOARD.faceZ - hit.at[2]).toFixed(3)} m behind the board's face`);
-    expect(hit.on).toBe("wall");
-    expect(said[0]!.tick).toBeLessThanOrEqual(hit.tick);
     const thing = world.things.list.find((t) => t.id === "bought.7")!;
-    const stuck = stuckDartsOf(world);
     const tableTakesIt = thing.where === "away";
+    const hit = hits[0];
+    // The table's own wall, read where the table lets the dart come to it (a table that takes the named dart stops it before).
+    if (hit) {
+      console.log(`MEASURED: named at tick ${said[0]!.tick}; the dartboard's face is at z ${DARTBOARD.faceZ.toFixed(3)}, the room's back wall at z ${shell.zBack.toFixed(3)}. THE TABLE'S OWN ROW: hit on "${hit.on}" at tick ${hit.tick}, ${hit.speed.toFixed(2)} m/s, at ${hit.at.map((n) => n.toFixed(3)).join(" ")}: ${(DARTBOARD.faceZ - hit.at[2]).toFixed(3)} m behind the board's face`);
+      expect(hit.on).toBe("wall");
+      expect(said[0]!.tick).toBeLessThanOrEqual(hit.tick);
+    }
+    expect(Boolean(hit), "the dart comes to the table's own wall only where the table did not take it").toBe(!tableTakesIt);
+    const stuck = stuckDartsOf(world);
     console.log(`MEASURED the table of this tree: a dart named in world.shop.usedUp alone is ${tableTakesIt ? "taken away: the dart sticks" : "NOT taken away: NO DART STICKS IN THE GAME; it went on, bounced, and lies on the " + thing.where}`);
     if (tableTakesIt) {
       expect(stuck.map((r) => r.id)).toEqual(["bought.7"]);
@@ -264,8 +268,9 @@ describe("a dart that sticks: the shop's half", () => {
     expect(stuckDartsOf(off3.world)[0]!.on).toBe("dartboard");
     expect("bull" in stuckDartsOf(off3.world)[0]!).toBe(false);
     expect(off3.events.filter((e) => e.event.startsWith("use.darts"))).toEqual([]);
-    // With the table as it is (the test's hand does nothing): no event either.
-    expect(fly([dart("bought.7", [DARTBOARD.at[0], DARTBOARD.at[1] + 0.003, DARTBOARD.faceZ + 0.9], [0, 0.35, -12])], 40, false).events.filter((e) => e.event === "use.darts.bull")).toEqual([]);
+    // With the table as it is (the test's hand does nothing): the event only where the table itself took the dart.
+    const asIs = fly([dart("bought.7", [DARTBOARD.at[0], DARTBOARD.at[1] + 0.003, DARTBOARD.faceZ + 0.9], [0, 0.35, -12])], 40, false);
+    expect(asIs.events.filter((e) => e.event === "use.darts.bull").length).toBe(asIs.world.things.list.find((t) => t.id === "bought.7")!.where === "away" ? 1 : 0);
   });
 
   it("(7) thrown by the player's own hand in the real night: the dart leaves the hand point first at over 6 m/s, comes to the dartboard's face and is named ONCE; with the table's half played by the test's hand it sticks in the board with the roll it flew with, and the other two of the order stay", () => {
