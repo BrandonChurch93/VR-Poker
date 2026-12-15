@@ -1145,3 +1145,42 @@ touch half only; the window made wider than 820 px). (b) MISSED in part: I forec
 of the page; by file it is 4 files, because the page is never told of the refusal (the answer's type lies
 in src/core/world.ts l.1136) and no place shown while seated holds words. HELD: one test file reads
 copy.seated (tests/copy.seated.test.ts); and FOUND: no test of record makes a session be refused.
+
+## Clock read 5:15:00 PM MT, Dec 14 — B7991 taken; reads NAMED before they are made (a new row on paper; the patch on paper; the width half on paper)
+
+/ free 1,690 MB. Watch reading of 5:14:55 PM: both tops 07307998cb2e, the plan's three and the page's
+branch unmoved, chain alive, 0 test runs on my machine.
+B7991 (lead, his clock 5:12 PM): (1952) TAKEN, both papers read by him. NEXT (3), all on paper, nothing
+under src, tests or index.html changed, no start: (a) one paper of at most 14 lines: the new row that
+would show the sentence drawn; (b) one paper: my smallest form written out as a patch on paper, at most 12
+changed lines in all, applied to nothing; (c) one paper of at most 12 lines: the smallest form that would
+let a named browser past the WIDTH half; (d) one mail of at most 12 lines, misses first, by about 5:50 PM.
+Default after: one paper of at most 12 lines of every other rule between the load and a session's first
+drawn picture that can hide the button or end the session.
+READS NAMED (all in the standing tree at 07307998 on a pipe, git show and git grep alone):
+For (a): 1. git show of tests/page.test.ts l.1 to 120 (how its made-up Page and openPage are built) and
+l.196 to 300; 2. git grep -n in tests (bounded with head, and by names with -l) of: isSessionSupported,
+"xr", navigator.xr, addInitScript, xr=emulator, installEmulated, makeXr, fakeXr, reject; then git show of
+the lines found in at most three files (tests/engine.headset.test.ts l.30 to 60; the head of
+tests/emulator.hands.test.ts and tests/hands.xr-switch.test.ts, 60 lines each); 3. whose a test file is by
+the kit's rules: git grep -n of "tests/" with owner, owns, belongs, "whose", in kit/*.md (names of files
+first, with -l, bounded), src/core/CONTRACT.md, src/ui/NOTES.md, vite.config.ts (its browser list: the
+lines that name tests/page), and parts/PARTS.json (git grep -n of "tests/page" and "src/ui/page" only).
+For (b): 4. git show of src/main.ts l.454 to 468, src/core/world.ts l.1131 to 1137, src/ui/page/page.ts
+l.86 to 101, l.160 to 174, l.211 to 221, index.html l.20 to 46 and l.76 to 84; 5. git grep -n of
+"#panel", "hidden", "[hidden]" in index.html; 6. git grep -n in tests of `"say"`, "#say", "panel",
+"noteShown", "p.text" (bounded): the rows that read the page's words while seated.
+For (c): 7. git show of src/ui/page/page.ts l.186 to 199 again and src/ui/tuning.ts l.84 to 90;
+8. git grep -n in tests of isPhone, phoneMaxWidthPx, headsetBrowsers, OculusBrowser, userAgent,
+"hover: none", "pointer: coarse", "state).toBe(\"phone\")" (bounded).
+For the default, if reached: 9. git show of src/main.ts l.84 to 160 and l.212 to 404 in parts under 120
+lines, src/ui/index.ts whole, src/capture/api.ts l.486 to 530; git grep -n of fail\(, showNoWebgl,
+showFailedStart, showNoSound, session.end, \.end\(\), visibilitychange, contextlost in src/main.ts,
+src/ui, src/capture (bounded).
+FORECAST (not a reading): (a) the row would live in tests/page.test.ts beside its made-up Page; a refusal
+would be made by a made-up Page whose sitDown answers with the new field, since no test of record puts a
+stand-in for the browser's session call into the real page: NONE FOUND is what I expect for a stand-in that
+rejects; whose the file is: I expect NOT FOUND as a rule by file and line. (b) 12 changed lines or fewer
+is reachable only if the panel is left shown, or a paragraph of its own is very short: I do not know which
+is fewer before I write them. (c) one line changed at page.ts l.192; red forecast: none at a desk, since
+the desk's browser carries neither name. Each git call under 2 s. A read beyond these is a miss, named.
