@@ -29,3 +29,27 @@ READS, NAMED BEFORE THEY ARE MADE (cut at 200)
     of a fan, not of a pot's piece.
  z7 on OLD landingOf and underYet are asked in the
     function drawnOnMove asks.
+
+y5 TO y7 MADE 5:48:39 PM MT; written 5:49:02 PM MT.
+ FELL: none. z5 STOOD (onmove.ts 127 drawnOnMove;
+ 128 asks onMoveOf; 139 asks stepsOnMove; 38 to 46
+ stepsOnMove: 40 asks landingOf, 44 asks aloneSteps
+ at a seat with a giver when no steps are given).
+ z6 STOOD (the test 556 to 560: only a thing of
+ kind "card" not away, with a way from a hand at
+ a seat with a hold, is given to drawnOnMove).
+ z7 NOT TOLD by y7 (names alone: OLD onmove.ts 6,
+ 16, 40, 62, 66, 69, 75, 77, 79, 83, 89, 121, 152,
+ 166, 175, 178, 202).
+ Seen: on the TOP landingOf is one line, 31; OLD
+ has 40 lines in its place (31 to 70).
+READS, NAMED BEFORE THEY ARE MADE (on cea4e0a2, cut
+at 200)
+ y8 src/scenes/table/handsteps.ts 84 to 89 and 456
+    to 470
+ y9 src/scenes/table/onmove.ts 28 to 90
+ FORECAST
+ z8 hunk a's lines change cutAt only for a move of
+    kind "pot" whose nth is over 0.
+ z9 OLD's landingOf gives a card the same place as
+    the top's line 31; what differs is for a stack.
