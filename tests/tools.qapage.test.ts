@@ -2,7 +2,7 @@
 // or tools/keyboardpass.mjs counts only when it is of this commit; a red line fails the row; none makes it PASS.
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of tools/
-import { pageEvidence, rowOf, STILLS_LACK, KEYBOARD_LACK, REVIEW_LACK } from "../tools/lib/qa-page.mjs";
+import { pageEvidence, rowOf, STILLS_LACK, KEYBOARD_LACK, REVIEW_LACK, MODES_LACK, MODES_STILLS } from "../tools/lib/qa-page.mjs";
 // @ts-expect-error a plain module of tools/
 import { ROWS } from "../tools/lib/qa-rows.mjs";
 
@@ -90,5 +90,32 @@ describe("rows 16 and 17's evidence from the page tools' records", () => {
   it("one still of two leaves row 16's lack standing", () => {
     const e = pageEvidence(16, stills({ views: [{ still: { file: "out/page.phone.png" } }, { failed: "timeout" }] }), HEAD);
     expect(e.lacks).toEqual([STILLS_LACK]);
+  });
+
+  it("row 19: a whole green record of the modes takes the lack away; a line not measured or a still short leaves it, and fails nothing", () => {
+    const modes = (over = {}) => ({
+      what: "kit/09-QA-GAUNTLET.md, row 19: `?mode=probe` and `?mode=face`",
+      commit: HEAD,
+      from: "this tree's dist",
+      liveAddress: false,
+      stills: Array.from({ length: MODES_STILLS }, (_, i) => `out/still.${i}.png`),
+      lines: [{ state: "PASS", name: "`probe` ends in text that can be copied", words: "17 lines" }, { state: "PASS", name: "the face viewer plays any line of Sal, stepped", words: "294 rows" }],
+      ...over,
+    });
+    expect(ROWS.find((r: { n: number }) => r.n === 19).lacks).toContain(MODES_LACK);
+    expect(rowOf(modes())).toBe(19);
+    expect(pageEvidence(19, null, HEAD)).toEqual({ lines: [], lacks: [MODES_LACK], red: false });
+    const e = pageEvidence(19, modes(), HEAD);
+    expect(e).toMatchObject({ lacks: [], red: false });
+    expect(e.lines[2]).toContain("not run at the live address");
+    const none = pageEvidence(19, modes({ lines: [{ state: "NOT MEASURED", name: "`probe` ends in text that can be copied", words: "the clipboard was not read back" }] }), HEAD);
+    expect(none).toMatchObject({ lacks: [MODES_LACK], red: false });
+    expect(none.lines[0]).toBe("`probe` ends in text that can be copied: NOT MEASURED, the clipboard was not read back");
+    expect(pageEvidence(19, modes({ stills: ["out/one.png"] }), HEAD).lacks).toEqual([MODES_LACK]);
+    const red = pageEvidence(19, modes({ lines: [{ state: "FAIL", name: "the face viewer plays any line of Sal, smooth", words: "3 of 294 rows not played" }] }), HEAD);
+    expect(red.red).toBe(true);
+    expect(red.lines[0]).toMatch(/: FAIL\s/);
+    // The other rows keep their rule: a line that is not PASS fails the row.
+    expect(pageEvidence(17, keyboard({ lines: [{ state: "NOT MEASURED", name: "x", words: "y" }] }), HEAD).red).toBe(true);
   });
 });

@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { emulatorEvidence, CONTROLLERS_LACK, SEAT_LACK } from "./qa-emulator.mjs";
-import { pageEvidence, rowOf, PAGE_ROWS } from "./qa-page.mjs";
+import { pageEvidence, rowOf, PAGE_ROWS, MODES_LACK } from "./qa-page.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const LIVE = "not measured at the live address";
@@ -42,7 +42,7 @@ export const ROWS = [
   { n: 16, path: "A phone-width window; a browser without WebGL", gate: [], tests: ["tests/page.test.ts", "tests/page.contextlost.test.ts"], lacks: ["two stills: a phone-width window, a browser without WebGL"] },
   { n: 17, path: "The page by keyboard only", gate: [], tests: ["tests/page.test.ts", "tests/ui.lettering.test.ts", "tests/copy.credits.test.ts", "tests/copy.seated.test.ts", "tests/copy.note.test.ts"], lacks: ["a report of every control reached and worked by keyboard only in a real browser"] },
   { n: 18, path: "The review menu", gate: [/README\.md` lists every review parameter/, /every event it names plays from an address/], tests: ["tests/engine.test.ts"], lacks: ["each README example opened in a browser, and a bad value's console note read there"] },
-  { n: 19, path: "`?mode=probe` and `?mode=face`", gate: [], tests: ["tests/ui.faceview.test.ts"], lacks: ["stills of `probe` ending in text that can be copied and of the face viewer, stepped and smooth"] },
+  { n: 19, path: "`?mode=probe` and `?mode=face`", gate: [], tests: ["tests/ui.faceview.test.ts"], lacks: [MODES_LACK] },
   { n: 20, path: "Loading", gate: [], tests: ["tests/page.defer-load.test.ts", "tests/livesound.loader.test.ts", "tests/talk.startreading.test.ts"], lacks: ["a test with the network slowed, in a real browser"] },
   { n: 21, path: "Comfort", gate: [/game in a real headset/], tests: [], lacks: ["frame runs of the fireball, the flare and the lamp", "a check that nothing moves the player or the horizon"] },
   { n: 22, path: "Words", gate: [], tests: ["tests/ui.words3d.test.ts", "tests/ui.lettering.test.ts"], lacks: ["a sheet of frames from a whole night", "the reading test of row 13"] },
