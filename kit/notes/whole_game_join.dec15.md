@@ -181,3 +181,7 @@
 
 ## 2:05 PM Dec 15: n32 run
 - MEASURED: n32 99d370ca73d0: files 248, exit 0 246; tests passed 2434, failed 3, skipped 0, todo 0, expected fail 8; red files so far: shop.flareglow.browser men.pacestep (both red on the top 68f01c26).
+
+## 2:19 PM Dec 15: n32 run; n34 cut behind n33
+- MEASURED: n32 99d370ca73d0: files 279, exit 0 276; tests passed 2636, failed 4, skipped 0, todo 0, expected fail 8; red files so far: shop.flareglow.browser men.pacestep scene.donnie.mouth-inside (each red on the top 68f01c26).
+- MEASURED: n34 77c42089e9fa = n33 + Donnie head mend 9 4e920f414; no conflict; make-parts --check OK, 359 stand-in rows. UNTESTED.
