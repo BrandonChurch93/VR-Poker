@@ -77,8 +77,10 @@ describe("the gauntlet's rows (tools/lib/qa-rows.mjs)", () => {
     const key = { what: "reading", commit: "abc12345", tier: "rough", pixelsPerDegree: 25, whole: true, frames: [{ n: 1, what: "the help card" }, { n: 2, what: "a caption" }] };
     const read = (fresh: boolean, verdicts: string[]) => ({ what: "reading.read", keyCommit: "abc12345", reader: fresh ? "a visitor" : "tesseract", fresh, lines: verdicts.map((verdict) => ({ verdict, faults: verdict === "PASS" ? 0 : 1 })) });
     // The rows name the reading test in words this evidence takes the place of.
-    expect(ROWS.find((r) => r.n === 13)!.lacks.some((l) => READING_LACKS.includes(l))).toBe(true);
-    expect(ROWS.find((r) => r.n === 22)!.lacks.some((l) => READING_LACKS.includes(l))).toBe(true);
+    const rows = ROWS as readonly { n: number; lacks: readonly string[] }[];
+    const lacksOf = (n: number): string[] => [...(rows.find((r) => r.n === n)?.lacks ?? [])];
+    expect(lacksOf(13).some((l) => READING_LACKS.includes(l))).toBe(true);
+    expect(lacksOf(22).some((l) => READING_LACKS.includes(l))).toBe(true);
     // No frames, or frames of another commit or of a changed tree: nothing is read.
     expect(readingEvidence(null, [], "abc12345").made).toBe(false);
     expect(readingEvidence(null, [], "abc12345").lack).toMatch(/no frames/);
