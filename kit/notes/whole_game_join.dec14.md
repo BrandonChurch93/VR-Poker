@@ -1761,3 +1761,12 @@ MEASURED (the one read named in 3299f6af, made once): the loose file that holds 
 MEASURED (one more count, the same command as named in 5afe1518 with another time): 105 commits of mine on this branch since 11:02 AM.
 Miss of mine: that second count was not named apart before it was made; it is the named command with a new time.
 Paper: kit/notes/whole_game_join_tools/b7773/b7795_what_takes_the_mb_on_root.md, 8 lines (`wc -l`, 1 file). Three ways on it, none taken.
+
+## Clock read 8:34:58 PM MT, Dec 14 — (1965) sent; the reader's line of 8:22:29 PM; watch, heartbeat
+
+- (1965) sent LOW to the lead after a clock read of 8:21:17 PM in its own step (/ read 1,684 MB then): the paper on what takes the MB on /, commit 81f73510.
+- MEASURED (watch reads at 8:24:49 PM, 8:28:10 PM, 8:31:31 PM, 8:34:53 PM): both tops 07307998cb2e; page-built 0e46adbc9eb7; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; my scratch f5509995bc77. None moved. / 1,685 MB free at each. Chain alive; 0 test runs.
+- STATED by the third reader (his line of 8:22:29 PM, LOW, his machine, not read by me): 209 turns ended; film red 209 of 209; rough red 12 of 209, the same 12 turns as before (56, 63, 64, 90, 154, 156, 161, 166, 167, 169, 173, 200); turns 208 and 209 rough green 4.62 and 4.50, film red 60.78 and 62.71; B754 headset row FELL ONCE (turn 107); afterAll hook FELL ONCE (turn 122); no second fall of either. With the whole's reading: rough 210 = 198 green, 12 red; film red 210 of 210. His next line about 8:52 PM; his next read of the tops about 9:07 PM.
+- By B6124 (4): no new red in that line; every red in it is ON THE LIST, answered before ((1962) the last). No answer owed; none sent.
+- No word from the lead since B8016 (5:43 PM). Unanswered: (1959), (1960), (1961), (1963), (1964), (1965).
+- No run, build, browser, test, fetch, checkout or lay made. Nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
