@@ -104,3 +104,19 @@ number alone)
     cut -d: -f2,3 | head -40; and its count
  FORECAST
  v10 fewer than 5 lines.
+
+u9 MADE 5:22:02 PM MT; written 5:22:16 PM MT.
+ FELL, written before anything further: v10 (11
+ lines, not fewer than 5: config/look.json 17;
+ src/faces/rest.ts 4 and 5; src/faces/strand-tile.ts
+ 2; src/sound/player.ts 649; and 6 lines of four
+ .md files).
+READS, NAMED BEFORE THEY ARE MADE (on 07307998, cut
+at 220)
+ u10 src/faces/rest.ts lines 3 to 6;
+     src/faces/strand-tile.ts lines 1 to 3;
+     src/sound/player.ts lines 648 to 650;
+     config/look.json lines 16 to 18
+ FORECAST
+ v11 one or more of the four lines of code asks a
+     file under pipeline/ by an import.
