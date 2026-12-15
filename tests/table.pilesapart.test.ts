@@ -10,16 +10,15 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import { emptyWorld, type World } from "../src/core/world";
+import { emptyWorld, type Thing, type World } from "../src/core/world";
 import { SEAT_NAMES, setPictureT } from "../src/scenes/table";
 import { footprintOf, gapBetween } from "../src/scenes/table/landing";
 import { kindOf, qLying } from "../src/scenes/table/kinds";
 import { LINE, ROWS, TABLE, rowPlace } from "../src/scenes/table/layout";
 import { makeMoney, pilesApart } from "../src/scenes/table/money";
-import type { Thing } from "../src/scenes/table/things";
 import { readTheList } from "../src/sound/testing/listread";
 
-type Flat = readonly [number, number];
+type Flat = [number, number];
 const HEIGHT_SHARED_M = 0.0005;
 const AREA_SHARED_M2 = 4e-6;
 const AIR_M = 0.0005;

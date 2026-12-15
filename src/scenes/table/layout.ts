@@ -208,9 +208,9 @@ export const PLACES: Place[] = [
     read: "two banded stacks, middles at pixels (608, 977.5) and (633, 1012.5), the second turned 15 degrees; one roll at pixel (675, 968); each stack 0.134 by 0.063 m as drawn (Pass 10: nudged inward within layoutToleranceM so neither stack pile clips the padded leather rail and the roll stays clear of ashtray and stacks)",
     parts: [
       // PILES_APART (see there): as read from T, [-0.32, 0.298], [-0.27, 0.344] and the roll [-0.172, 0.292].
-      { kind: "stack", at: [-0.284, 0.27], yaw: 0 },
-      { kind: "stack", at: [-0.253, 0.351], yaw: deg(15) },
-      { kind: "roll", at: [-0.156, 0.294], yaw: 0 },
+      { kind: "stack", at: [-0.3313, 0.2845], yaw: 0 },
+      { kind: "stack", at: [-0.2555, 0.3535], yaw: deg(15) },
+      { kind: "roll", at: [-0.1608, 0.292], yaw: 0 },
     ],
   },
   {
@@ -401,9 +401,9 @@ export const rowPlace = (name: SeatName, slot: number): Flat => {
  * tests/table.pilesapart, night.first seed 2: 112 pairs of one seat's stacks at rest, from tick 1). So each
  * seat's two stack spots are laid apart, 7 mm between the outlines, by the least moves that keep the stacks
  * and the roll clear of the felt's edge, the keys, the ashtray, the roll, the player's cards and the men's
- * rows (found by search, not by eye: the player's first pile 45.9 mm and second 18.4, his roll 15.9; Sal's
- * 5.5 and 8.0; Vince's 21.0 and 20.5, his roll 3.0; Donnie's second 43.2, his roll 15.5). Each is inside
- * seat.layoutToleranceM of T's place (tests/table.layout). The turns are T's. Headset: UNKNOWN.
+ * rows, and the group's middle inside seat.layoutToleranceM of T's place (tests/table.layout). Found by search,
+ * not by eye: the player's first pile 17.6 mm and second 17.3, his roll 11.2; Sal's 5.5 and 8.0; Vince's 21.0
+ * and 20.5, his roll 3.0; Donnie's second 43.2, his roll 15.5. The turns are T's. Headset: UNKNOWN.
  */
 /** Where a seat's money lies: the two stack spots and the roll spot of its place in T. */
 export const moneySpots = (name: SeatName): { stacks: PartSpot[]; roll: PartSpot } => {
