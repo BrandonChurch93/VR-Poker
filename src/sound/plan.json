@@ -49,17 +49,6 @@
    "why": "the row says \"Sal's hands\"; the shuffle is an action of Sal; the deck is the table's"
   },
   {
-   "id": "cards.pickup",
-   "thing": "the player's or a man's hand",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "five cards picked up",
-   "holds": "cards",
-   "why": "the row says \"five cards picked up\"; the cards are the table's; the hand that lifts them is the player's or a man's"
-  },
-  {
    "id": "cards.floor",
    "thing": "the cards on the floor",
    "mark": "RULED",
@@ -69,17 +58,6 @@
    "says": "the cards on the floor",
    "holds": "cards",
    "why": "the row says \"the cards on the floor\"; the cards are the table's; the floor is the room's"
-  },
-  {
-   "id": "money.roll",
-   "thing": "the roll",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "a roll of bills",
-   "holds": "money",
-   "why": "the row says \"a roll of bills\""
   },
   {
    "id": "table.slap",

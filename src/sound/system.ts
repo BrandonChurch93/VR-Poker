@@ -288,6 +288,14 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // src/scenes/sal/puppet/pose.ts). The list: "a tumbler set down on the felt", "a soft low thud". If the table's own
   // things come to sound a glass's landing, this row goes, so that no glass sounds twice.
   { action: "sip", mark: "release", id: "glass.down_felt" },
+  // THE CARDS PICKED UP AND THE ROLL SET DOWN, Dec 15, 2026 (the same call).
+  // "look at his cards": each of its three variants takes his five cards off the felt (`grab`) and brings them up into
+  // a fan. The list: "the player's or a man's hand", "five cards picked up and squared into a fan".
+  { action: "look at his cards", mark: "grab", id: "cards.pickup" },
+  // "top up": the roll from his jacket (money.jacket above, on `grab`) is laid at his money at the key 0.55, where it
+  // turns into a stack. The list: "a roll of bills set down or tossed in". The key's own mark is `release`, and so is
+  // the next key's (the stack at the line), so the row names the point and not the mark.
+  { action: "top up", at: 0.55, id: "money.roll" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
