@@ -1528,7 +1528,14 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       oz = ox !== 0 ? 0 : least === outZ0 ? -1 : 1;
       onWhat = name;
     }
-    const list = nearOf === null ? things.list : edgesFor(things.list, t, x, z, r);
+    // A FLAT THING COMES DOWN ON A STANDING THING BY ITS OWN OUTLINE (B1439, 4; see WHAT FALLS, at `stepOne`).
+    // The round of `radiusOf` is a stack's short half (31.5 mm of 67): a stack that came down with a die under
+    // its long end was held up by nothing and lay with the die inside it. What lies flat and is not low is
+    // asked by its outline as it lies, and needs no steep fall: its underside is over the top and this piece
+    // would take it under.
+    const flatOne = thickFlat(kind);
+    let own: Flat2[] | null = null;
+    const list = nearOf === null ? things.list : edgesFor(things.list, t, x, z, flatOne ? hyp2(kind.size[0], kind.size[2]) / 2 : r);
     PILE_TALLY.edgeWalks++;
     PILE_TALLY.edgeThings += list.length;
     for (let i = 0; i < list.length; i++) {
@@ -1539,9 +1546,15 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
       if (gx > EDGE_FAR_M || gx < -EDGE_FAR_M || gz > EDGE_FAR_M || gz < -EDGE_FAR_M) continue;
       if ((g.data?.path && typeof g.data.takeSince !== "number") || !hasKind(g.kind) || isFlat(g)) continue;
       const gTop = g.p[1] + halfOf(g);
-      if (under < gTop - SIM.eps || low >= gTop || gTop <= stop || !(steep || (stood === g.id && under <= gTop + EDGE_ON_M))) continue;
+      if (under < gTop - SIM.eps || low >= gTop || gTop <= stop) continue;
       const d = hyp2(gx, gz);
-      if (d >= r + radiusOf(g) - EDGE_RIM_M) continue;
+      if (flatOne) {
+        own ??= outlineAt(t, kind, x, z);
+        if (deepIn(own, outlineAt(g, kindOf(g.kind), g.p[0], g.p[2])) <= EDGE_RIM_M) continue;
+      } else {
+        if (!(steep || (stood === g.id && under <= gTop + EDGE_ON_M))) continue;
+        if (d >= r + radiusOf(g) - EDGE_RIM_M) continue;
+      }
       // (A hair over its top: `pushApart` reads two things at the same height as one in the other.)
       stop = gTop + SIM.eps;
       if (d > 1e-9) { ox = gx / d; oz = gz / d; } else { ox = 1; oz = 0; }
@@ -1685,6 +1698,9 @@ const RANKING = "ranking_card";
 const HOUSE = "house_card";
 /** The two cards that lie low and are ridden over: one rule for both (the lead's B1461, 5). */
 export const isLow = (kind: string): boolean => kind === RANKING || kind === HOUSE;
+/** A flat thing with a side to it (a stack 6 mm, a matchbook 5, a cap 6), not a sheet (a card 0.3, a quarter 1.75). */
+const FLAT_THICK_M = 0.004;
+const thickFlat = (kind: Kind): boolean => kind.flat === true && kind.size[1] >= FLAT_THICK_M;
 /**
  * A round thing is read as wide as landing.ts draws it: the 16-sided outline AROUND its circle (roundPoly,
  * LANDING.roundSides), whose corners stand out 1.96 % of the radius (1.35 mm on the ashtray). So the gap the
@@ -2417,6 +2433,16 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick: number | undefi
       t.v[0] *= keep;
       t.v[2] *= keep;
       if (kind.flat && t.v[1] < 0) t.v[1] *= Math.max(0, 1 - kind.air * 2 * h);
+      // WHAT FALLS (the lead's B1439, 4, NOT MET by name until Dec 15, 2026). MEASURED before this
+      // (tests/table.rideover, the bottle's row, Donnie's first pile 9 mm from the whiskey bottle): a hand
+      // driving that pile at the bottle at 2.4 m/s threw stacks off the pile's top and they fell through the
+      // bottle's outline, 8 stack-ticks in it, to 24.6 mm, in each of four seeds. `stopAtStanding` was asked
+      // for what slides and not for what flies. Now for both: a flat thing in the air goes about a thing that
+      // stands at its own height, or loses its speed along the table there and falls straight down. One that
+      // comes down over a standing thing's top is held up by it and slips off (movePiece, the edge of a top).
+      // Not a sheet (a card, a bill, a print): it is put down by the nearest way off what lies
+      // (tests/table.rankingput: a card put on the ranking card kept 5.0 mm where 3 is the rest gap).
+      if (thickFlat(kind)) stopAtStanding(things, t, kind, h);
       // Tumbling in the air.
       const wn = hyp3(t.w[0], t.w[1], t.w[2]);
       if (wn > 0) t.q = qUnit(qMul(qAxis([t.w[0] / wn, t.w[1] / wn, t.w[2] / wn], wn * h), t.q));
