@@ -1,0 +1,61 @@
+2c2
+< # /tmp/b7995.sh  UNDER THE LEAD'S B7995 3 (b): ONE start, the run of my
+---
+> # /tmp/b8013c.sh  FOR A THIRD START, NOT GRANTED: the run of my
+17c17
+< LOG=$P/b7995.run.txt
+---
+> LOG=$P/b8013c.run.txt
+84a85
+> BOUNDS="150 300 150 150 450"
+86c87,90
+<   bounded "$1" $P/$2 600 $D NO_COLOR=1 npx vitest run --project unit $FIVE
+---
+>   local T I=0; for T in $FIVE; do I=$((I+1))
+>     bounded "$1, $T" $P/$2.$I.txt $(echo $BOUNDS | cut -d' ' -f$I) $D \
+>       NO_COLOR=1 npx vitest run --project unit $T || return $?
+>   done
+89c93
+<   local B=$P/b7995.potcast.$3.s$2 X
+---
+>   local B=$P/b8013c.potcast.$3.s$2 X
+110d113
+< [ ! -e $D ] || stop "the folder stands already"
+121c124
+< bounded "make" $P/b7995.make.raw.txt 300 $H bash -c \
+---
+> bounded "make" $P/b8013c.make.raw.txt 300 $H bash -c \
+124c127
+< ln -s $H/node_modules $D/node_modules
+---
+> [ -e $D/node_modules ] || ln -s $H/node_modules $D/node_modules
+132c135
+< five "control, five tests, D as the top" b7995.five.before.raw.txt ||
+---
+> five "control, five tests, D as the top" b8013c.five.before.raw.txt ||
+145c148
+< five "step 3, five tests, OLD's file" b7995.five.after.raw.txt ||
+---
+> five "step 3, five tests, OLD's file" b8013c.five.after.raw.txt ||
+154c157
+<   $P/b7995.potcast.Dtop.s1987.ticks.txt \
+---
+>   $P/b8013c.potcast.Dtop.s1987.ticks.txt \
+156,158c159,161
+<   $P/b7995.potcast.Dold.s1987.ticks.txt \
+<   $P/b7995.potcast.Dold.s2.ticks.txt > $P/b7995.sums.txt 2>&1
+< say "sums: exit $?, lines $(wc -l < $P/b7995.sums.txt)"
+---
+>   $P/b8013c.potcast.Dold.s1987.ticks.txt \
+>   $P/b8013c.potcast.Dold.s2.ticks.txt > $P/b8013c.sums.txt 2>&1
+> say "sums: exit $?, lines $(wc -l < $P/b8013c.sums.txt)"
+166c169
+< bounded "step 5, page of 14, OLD's file" $P/b7995.page.raw.txt 285 $D \
+---
+> bounded "step 5, page of 14, OLD's file" $P/b8013c.page.raw.txt 285 $D \
+172,173c175,176
+< python3 /tmp/b7995.strip.py > $P/b7995.strip.txt 2>&1
+< say "strip: exit $?; $(tail -1 $P/b7995.strip.txt)"
+---
+> python3 /tmp/b7995.strip.py > $P/b8013c.strip.txt 2>&1
+> say "strip: exit $?; $(tail -1 $P/b8013c.strip.txt)"

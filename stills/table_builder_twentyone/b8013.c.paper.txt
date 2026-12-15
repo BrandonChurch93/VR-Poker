@@ -1,0 +1,8 @@
+B8013 4 (c), 5:50:12 PM MT. By file, nothing run. NOT CAST by the first table.
+1 tests/table.fansteps.test.ts 556 to 560 gives drawnOnMove cards alone.
+2 Top onmove.ts 127 drawnOnMove asks onMoveOf (128) and stepsOnMove (139);
+  stepsOnMove asks landingOf (40) and, with no steps given, aloneSteps (44).
+3 Hunk a, OLD handsteps.ts 467: cutAt differs from the top's only when
+  move.kind is "pot" and nth is over 0. Can a card be so stamped: NOT READ.
+4 OLD onmove.ts 66 to 70: landingOf adds underYet, 0 unless kind "stack"
+  (41): a card gets the top's own three numbers. Fell: none; z7 not told.

@@ -1,0 +1,12 @@
+B8013 4 (b), 5:50:12 PM MT. b7995.sh.txt to b8013c.sh.txt: parsed, NOT RUN.
+-[ ! -e $D ] || stop "the folder stands already"
+-ln -s $H/node_modules $D/node_modules
++[ -e $D/node_modules ] || ln -s $H/node_modules $D/node_modules
++BOUNDS="150 300 150 150 450"
+-  bounded "$1" $P/$2 600 $D NO_COLOR=1 npx vitest run --project unit $FIVE
++  local T I=0; for T in $FIVE; do I=$((I+1))
++    bounded "$1, $T" $P/$2.$I.txt $(echo $BOUNDS | cut -d' ' -f$I) $D \
++      NO_COLOR=1 npx vitest run --project unit $T || return $?
++  done
+Also 13 lines by name alone: prints b8013c.* (none written over), the head.
+Whole: b8013.b.diff.txt (61). The make lays the top's files over D again.
