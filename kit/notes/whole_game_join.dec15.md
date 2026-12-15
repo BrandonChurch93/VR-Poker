@@ -189,3 +189,9 @@
 ## 2:37 PM Dec 15: n32 run
 - MEASURED: n32 99d370ca73d0: files 344, exit 0 337; tests passed 3400, failed 10, skipped 0, todo 0, expected fail 9; red files so far: shop.flareglow.browser men.pacestep scene.donnie.mouth-inside tools.media world.donnie.eyewhite world.donnie.laugh-lip-r255.browser world.donnie.forehead-r240.browser 
 - MEASURED: tests/world.donnie.laugh-lip-r255.browser 2 failed in 29 s with "Target page, context or browser has been closed" (2 of 2 on n29 and on the top); to run again alone. Mail (1992) 2:27 PM.
+
+## 3:09 PM Dec 15: n32 run ended; a turn of mine was cut by the filter
+- MEASURED: n32 99d370ca73d0 run ended 2:54 PM: 421 files, 413 exit 0; 4,355 passed, 11 failed, 4 skipped, 17 expected fail.
+- Red files: shop.flareglow.browser 1, men.pacestep 2, scene.donnie.mouth-inside 1, tools.media 1, world.donnie.eyewhite 2, table.loosesteps 1 (each red on the top 68f01c26); world.donnie.forehead-r240.browser 1 (beside a worker); world.donnie.laugh-lip-r255.browser 2 (browser closed after 29 s). The last two run alone now.
+- MEASURED: n35 deb6068b2d33 = n34 + the gates' 5089fcb7d, cut 2:45 PM, on scratch/joiner-n35-candidate. UNTESTED.
+- To come: Donnie head mend 10 9bbc75f376ec (3:08 PM).
