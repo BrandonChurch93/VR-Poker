@@ -100,15 +100,42 @@ const outside = (g: Thing, x: number, z: number): number => {
 const CLEAR_M = 0.004;
 const DOWN_M_PER_M = 0.5;
 const CARD_REACH_M = Math.hypot(CARD.size[0], CARD.size[2]) / 2;
-interface Read { ways: number; goingTicks: number; inside: string[]; deepest: number; deepestIn: string; longest: number; over: string[]; notLanded: string[]; lift: number; high: number; tooHigh: string[]; highestOff: number; highestOffAt: string }
+/** Row 7: a way is read that is this far over its place at its last tick over a thing; a tick's fall may be this much over the even one. */
+const EVEN_FROM_M = 0.01;
+const EVEN_SLACK_M = 0.001;
+interface Read { ways: number; goingTicks: number; inside: string[]; deepest: number; deepestIn: string; longest: number; over: string[]; notLanded: string[]; lift: number; high: number; tooHigh: string[]; highestOff: number; highestOffAt: string; downs: number; fallMost: number; fallMostAt: string; plops: string[] }
 const readNight = (seed: number): Read => {
   for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
   const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
   const world: World = night.engine.world;
   const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
-  const r: Read = { ways: 0, goingTicks: 0, inside: [], deepest: 0, deepestIn: "", longest: 0, over: [], notLanded: [], lift: 0, high: 0, tooHigh: [], highestOff: 0, highestOffAt: "" };
+  const r: Read = { ways: 0, goingTicks: 0, inside: [], deepest: 0, deepestIn: "", longest: 0, over: [], notLanded: [], lift: 0, high: 0, tooHigh: [], highestOff: 0, highestOffAt: "", downs: 0, fallMost: 0, fallMostAt: "", plops: [] };
   const was = new Map<string, { p: Vec3; key: string; part: string }>();
   const seen = new Set<string>();
+  // Row 7: each way's drawn heights tick by tick, and which of them was the last with its reach over a thing.
+  const downs = new Map<string, { y: number[]; x: number[]; z: number[]; over: number }>();
+  /** The way `key` has ended at the height `end`: how it came down after the last thing it was over. */
+  const cameDown = (key: string, endX: number, end: number, endZ: number, tick: number) => {
+    const w = downs.get(key);
+    downs.delete(key);
+    if (!w || w.over < 0) return;
+    const y = [...w.y.slice(w.over), end];
+    const x = [...w.x.slice(w.over), endX];
+    const z = [...w.z.slice(w.over), endZ];
+    const left = y.length - 1;
+    const high = y[0]! - end;
+    if (left < 2 || !(high > EVEN_FROM_M)) return;
+    r.downs++;
+    let most = 0;
+    for (let i = 1; i < y.length; i++) {
+      const fall = y[i - 1]! - y[i]!;
+      // Beside a thing it may come down as it goes across (row 5's measure); else no more than it has, or evenly.
+      const may = Math.max(most, high / (left - 1), DOWN_M_PER_M * Math.hypot(x[i]! - x[i - 1]!, z[i]! - z[i - 1]!)) + EVEN_SLACK_M;
+      if (fall > r.fallMost) { r.fallMost = fall; r.fallMostAt = `${key}, ${y.length - 1 - i} ticks before the way's end at tick ${tick}, from ${(high * 1000).toFixed(1)} mm over its place ${left} ticks before`; }
+      if (fall > may) r.plops.push(`${key}: ${(fall * 1000).toFixed(1)} mm down in the tick ${y.length - 1 - i} before its end at tick ${tick}; ${(high * 1000).toFixed(1)} mm over its place ${left} ticks before, the most in a tick until then ${(most * 1000).toFixed(1)} mm`);
+      if (fall > most) most = fall;
+    }
+  };
   for (let n = 0; n < ticks; n++) {
     night.engine.step(1);
     const tick = world.tick;
@@ -121,6 +148,7 @@ const readNight = (seed: number): Read => {
       if (!d) {
         // The reader says nothing more: the card is drawn where the world has it, and that is where it was going.
         if (before && before.key === key && before.part === "goes" && Math.hypot(before.p[0] - t.p[0], before.p[1] - t.p[1], before.p[2] - t.p[2]) > STEPS.stepMostM) r.notLanded.push(`${key} at tick ${tick}`);
+        if (before && before.key === key && before.part === "goes") cameDown(key, t.p[0], t.p[1], t.p[2], tick);
         was.delete(t.id);
         continue;
       }
@@ -134,12 +162,18 @@ const readNight = (seed: number): Read => {
         if (step > r.longest) r.longest = step;
         if (step > STEPS.stepMostM + 1e-9) r.over.push(`${key} at tick ${tick}: ${(step * 1000).toFixed(2)} mm`);
       }
+      if (d.part === "landed" && before && before.key === key && before.part === "goes") cameDown(key, d.p[0], d.p[1], d.p[2], tick);
       was.set(t.id, { p: [d.p[0], d.p[1], d.p[2]], key, part: d.part });
       if (d.part !== "goes") continue;
       if (!seen.has(key)) { seen.add(key); r.ways++; }
       r.goingTicks++;
       const pts = pointsOf(d.p, d.q);
       let clears = -Infinity;
+      const down = downs.get(key) ?? { y: [], x: [], z: [], over: -1 };
+      downs.set(key, down);
+      down.x.push(d.p[0]);
+      down.y.push(d.p[1]);
+      down.z.push(d.p[2]);
       for (const g of list) {
         if (!atRest(g) || Math.hypot(g.p[0] - d.p[0], g.p[2] - d.p[2]) > 0.3) continue;
         const deep = deepIn(pts, g);
@@ -147,6 +181,7 @@ const readNight = (seed: number): Read => {
         if (deep > INSIDE_M) r.inside.push(`${key} in ${g.id} at tick ${tick}: ${(deep * 1000).toFixed(2)} mm`);
         const K = kindOf(g.kind);
         if (K.flat && K.size[1] < 0.002) continue;
+        if (outside(g, d.p[0], d.p[2]) <= CARD_REACH_M) down.over = down.y.length - 1;
         clears = Math.max(clears, g.p[1] + K.size[1] / 2 + CLEAR_M + CARD.size[1] / 2 - DOWN_M_PER_M * Math.max(0, outside(g, d.p[0], d.p[2]) - CARD_REACH_M));
       }
       // Row 5: off its straight way, no higher than what it clears there.
@@ -187,6 +222,22 @@ describe("a dealt card is nowhere higher than what it clears (B8040, 2)", () => 
       console.log(`MEASURED hand.whole, seed ${seed}, the made-up dealer: ${r.goingTicks} card-ticks of ${r.ways} dealt cards; ${r.tooHigh.length} card-ticks over 1 mm higher than what the card clears there; the most ${(r.highestOff * 1000).toFixed(1)} mm${r.highestOffAt ? ` (${r.highestOffAt})` : ""}; most added over the straight way ${(r.lift * 1000).toFixed(1)} mm. Headset: UNKNOWN.`);
       expect(r.ways, "dealt cards read").toBeGreaterThan(10);
       expect(r.tooHigh.slice(0, 8), "card-ticks higher than what the card clears").toEqual([]);
+    });
+  }
+});
+
+describe("a dealt card comes down evenly from the last thing it goes over to its place (B8040, 2)", () => {
+  // MEASURED on 54f2c5ca, night.first of seed 2 with the three men built, as drawn (a probe, not in the repo):
+  // card.9, dealt to the player's first place over his roll (54 mm high), was 58.2 mm over the felt at tick
+  // 31427, came down 2.8, 4.0, 3.5, 3.0, 2.5, 2.0 and 1.4 mm in the seven ticks after, and then 19.1 and 19.8
+  // mm in its last two: it was held up beside the roll by so much a metre across the felt, and a card slows
+  // as it goes.
+  for (const seed of [2, 5, 9]) {
+    it(`7. hand.whole, seed ${seed}, the made-up dealer: after its last tick over a thing no dealt card comes down more in a tick than ${EVEN_SLACK_M * 1000} mm over the largest of its most in a tick until then, its height there shared over the ticks left less one, and ${DOWN_M_PER_M} of its step across`, () => {
+      const r = readNight(seed);
+      console.log(`MEASURED hand.whole, seed ${seed}, the made-up dealer: ${r.downs} dealt cards over ${EVEN_FROM_M * 1000} mm above their place at their last tick over a thing, two ticks or more before the end; the most one came down in a tick after it ${(r.fallMost * 1000).toFixed(1)} mm${r.fallMostAt ? ` (${r.fallMostAt})` : ""}; ${r.plops.length} ticks over the even fall. Headset: UNKNOWN.`);
+      expect(r.downs, "dealt cards that came down from over a thing").toBeGreaterThan(0);
+      expect(r.plops.slice(0, 8), "ticks a card came down more than evenly").toEqual([]);
     });
   }
 });

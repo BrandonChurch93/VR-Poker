@@ -277,6 +277,42 @@ const cannotClear = (from: Vec3, to: Vec3, whole: number, g: Readonly<Thing>, re
   return true;
 };
 /**
+ * IT COMES DOWN EVENLY FROM THE LAST THING IT GOES OVER (the lead's B8040 (2), Dec 15, 2026: "if a deal reads
+ * as a lob from the seat in motion, lower the arc to what clears"). How far along its straight way from `from`
+ * (`ux`, `uz` its way on the felt, `whole` across) the outline of the thing that goes, `own` from its middle,
+ * is last over `g`'s: a round thing's by its reach, a box's read at 16 places and then halved eight times; or
+ * under 0 where it is over it nowhere. Beside a thing a card was held up by `riseMPerM` of how far it was
+ * from it, and a card slows as it goes: MEASURED on 54f2c5ca, night.first of seed 2 with the three men built,
+ * as drawn (a probe): card.9, dealt to the player's first place over his roll, 58.2 mm over the felt at tick
+ * 31427, came down 2.8, 4.0, 3.5, 3.0, 2.5, 2.0 and 1.4 mm in the next seven ticks and 19.1 and 19.8 mm in
+ * its last two.
+ */
+const leavesAt = (from: Vec3, ux: number, uz: number, whole: number, g: Readonly<Thing>, own: number): number => {
+  const along = (g.p[0] - from[0]) * ux + (g.p[2] - from[2]) * uz;
+  const off = Math.abs((g.p[0] - from[0]) * uz - (g.p[2] - from[2]) * ux);
+  const reach = reachOf(g) + own;
+  if (off > reach) return -1;
+  const span = Math.sqrt(reach * reach - off * off);
+  const a = Math.min(whole, Math.max(0, along - span));
+  const b = Math.min(whole, Math.max(0, along + span));
+  if (!boxed(g)) return along - span > whole ? -1 : b;
+  const places = 16;
+  for (let i = places; i >= 0; i--) {
+    const s = a + ((b - a) * i) / places;
+    if (outsideOf(g, from[0] + ux * s, from[2] + uz * s) > own) continue;
+    if (i === places) return b;
+    let inS = s;
+    let outS = a + ((b - a) * (i + 1)) / places;
+    for (let k = 0; k < 8; k++) {
+      const mid = (inS + outS) / 2;
+      if (outsideOf(g, from[0] + ux * mid, from[2] + uz * mid) > own) outS = mid;
+      else inS = mid;
+    }
+    return outS;
+  }
+  return -1;
+};
+/**
  * A PILE OF MONEY IS ONE THING TO A CARD THAT GOES BY IT (the lead's B8040 (2), Dec 15, 2026: "if a deal reads
  * as a lob from the seat in motion, lower the arc to what clears"). Each banded stack of a pile was asked alone,
  * so a card that could get over the lower ones and not the upper ones was lifted for the lower ones, beside a
@@ -411,7 +447,19 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
       const top = topOfPile(list, g);
       if (top !== g && cannotClear(from, to, whole, top, reachOf(top) + own, top.p[1] + halfOf(top as Thing) + half, lay ? -1 : firstM, firstMostM)) continue;
     }
-    const y = over - OVER.riseMPerM * Math.max(0, outsideOf(g, p[0], p[2]) - own);
+    let y = over - OVER.riseMPerM * Math.max(0, outsideOf(g, p[0], p[2]) - own);
+    // Past the thing it comes down to its place evenly (`leavesAt`): a thing that goes on from a hand slows by
+    // the root of the share of its way left, so that root is its ticks left, and the height goes with it.
+    if (!lay && y > need && whole > 0) {
+      const ux = (to[0] - from[0]) / whole;
+      const uz = (to[2] - from[2]) / whole;
+      const gone = (p[0] - from[0]) * ux + (p[2] - from[2]) * uz;
+      const leaves = leavesAt(from, ux, uz, whole, g, own);
+      if (leaves >= 0 && leaves < whole && gone > leaves) {
+        const even = to[1] + (over - to[1]) * Math.sqrt(Math.max(0, whole - gone) / (whole - leaves));
+        if (even < y) y = even;
+      }
+    }
     if (y > need) need = y;
   }
   if (!(need > p[1])) return p[1];
