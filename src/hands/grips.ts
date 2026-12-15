@@ -1018,13 +1018,25 @@ export const isFlatCore = (shape: Pick<ThingShape, "kind" | "flat" | "flatHalf">
 // height), its length turned LEVEL_YAW_DEG from across the hand (the stack's own turn), its middle at each of
 // LEVEL_ACROSS_M to the thumb's side and LEVEL_ALONG_M along the fingers; of the places at which the open hand is
 // clear of it, the thumb stops on its under face and the forefinger on its top, the one with the most fingers on its
-// top, and of those the one with the thumb's pad nearest it. A small thing (a cap, a quarter) lies between the
-// thumb's pad and the side of the forefinger. A finger that never meets it is tucked (PINCH_REST).
+// top, and of those the one with the thumb's pad nearest it. A finger that never meets it is tucked (PINCH_REST).
+// A THING AS WIDE AS IT IS DEEP (a bottle cap, a quarter: the table's discs; the port gives a flat thing its box) is
+// held to the round within that box: of the same places, the one at which the skin of the thumb and of the
+// forefinger is nearest that round (roundOff). It lies between the thumb's pad and the forefinger.
+// Not held by its two faces between the pads, as a peanut is: MEASURED by that grip's own search (padSearch) on a cap
+// and a quarter, the thumb's skin 2.73 mm at the least in the cap on its way closed, the forefinger's 6.03 mm in the
+// quarter; and the matchbook the thumb's 6.27 mm.
 /** The flat kinds the generic pinch does not hold level: those with a branch of their own in genericGripMade, and the ranking card (its own row of the register, held by its bottom margin). */
 const LEVEL_NOT = new Set(["fan", "card", "chip", "house_card", "ranking_card"]);
 /** Is this a flat thing the generic pinch holds level: any flat thing with no grip of its own. */
 export const isLevelGeneric = (shape: Pick<ThingShape, "kind" | "flat" | "flatHalf">): boolean => shape.flat === true && shape.flatHalf !== undefined && !LEVEL_NOT.has(shape.kind) && !(shape.kind in FLAT_GRIPS);
-const LEVEL_UNDER_Y = [-0.018, -0.021, -0.024] as const;
+const LEVEL_UNDER_Y = [-0.018, -0.021, -0.024, -0.027] as const;
+/** How far the skin of one finger at `curl` is from the round within a flat thing's box (its radius by its half height), metres. */
+const roundOff = (side: HandSide, finger: number, curl: number, thing: Pose, shape: FlatShape): number => {
+  const back = qConj(thing.q);
+  let least = Infinity;
+  for (const pnt of skinPoints(side, finger, curl, 0)) least = Math.min(least, outsideRound(rot(back, sub(pnt.at, thing.p)), shape.radius, flatBox(shape)[1]) - pnt.skin);
+  return least;
+};
 const LEVEL_YAW_DEG = 25;
 const LEVEL_ACROSS_M = [0.016, 0.019, 0.022, 0.025, 0.028, 0.031, 0.034] as const;
 const LEVEL_ALONG_M = Array.from({ length: 19 }, (_, i) => 0.086 + 0.002 * i);
@@ -1074,6 +1086,48 @@ export const flatHoldAt = (side: HandSide, shape: FlatShape, thing: Pose): { cur
   return { curl, under, onTop, index: meets[1]! > half[1] - 1e-6, open };
 };
 const flats = new Map<string, Grip | null>();
+/**
+ * THE SEARCH for the generic level hold of a flat thing (isLevelGeneric): the thing's middle in the hand's frame, x to
+ * the thumb's side; null where the thumb comes under it and the forefinger onto it at no place of the search.
+ */
+export const levelSearch = (side: HandSide, shape: FlatShape): Vec3 | null => {
+  const half = flatBox(shape);
+  const q = qAxis([0, 1, 0], (THUMB_SIDE(side) * LEVEL_YAW_DEG * Math.PI) / 180);
+  let best: Vec3 | null = null, most = 0, least = Infinity;
+  for (const under of LEVEL_UNDER_Y)
+    for (const across of LEVEL_ACROSS_M)
+      for (const along of LEVEL_ALONG_M) {
+        const thing: Pose = { p: [THUMB_SIDE(side) * across, under + half[1], -along], q };
+        // (the thumb first: most places fail by it)
+        const thumb = closeOnFlatOne(side, 0, thing, shape);
+        if (thumb >= 1 || fingerInFlat(side, 0, Math.min(1, thumb + 1 / 200), thing, shape).where[1] >= -half[1] + 1e-6) continue;
+        const at = flatHoldAt(side, shape, thing);
+        if (!at.under || !at.index || !at.open) continue;
+        if (half[0] === half[2]) {
+          // as wide as it is deep: by the round within its box
+          const off = Math.max(roundOff(side, 0, at.curl[0], thing, shape), roundOff(side, 1, at.curl[1], thing, shape));
+          if (off < least - 1e-9) (least = off), (best = [across, thing.p[1], thing.p[2]]);
+          continue;
+        }
+        const d = rot(qConj(q), sub(thumbChain(side, at.curl[0])[3]!, thing.p));
+        const off = outsideBox(d, half[0], half[1], half[2]) - HAND.tipRadius;
+        if (at.onTop > most || (at.onTop === most && off < least - 1e-9)) (most = at.onTop), (least = off), (best = [across, thing.p[1], thing.p[2]]);
+      }
+  return best;
+};
+/**
+ * THE PLACES THE SEARCH FINDS for the things at the table's own size (src/scenes/table/kinds.ts), written out so that
+ * the game reckons no search on the tick a hand first closes on one (MEASURED in Node: 38 to 80 ms a thing, several
+ * ticks of the game). tests/hands.pinch-outline.test.ts holds every row here to the search's own answer for both
+ * hands, so a table that changes a size turns that test red. A thing of any other size is searched.
+ */
+export const LEVEL_FOUND: Readonly<Record<string, { half: Vec3; at: Vec3 }>> = {
+  bill: { half: [0.067, 0.00005, 0.0315], at: [0.034, -0.01795, -0.108] },
+  print: { half: [0.044, 0.00025, 0.0535], at: [0.016, -0.01775, -0.118] },
+  matchbook: { half: [0.02, 0.0025, 0.025], at: [0.022, -0.0185, -0.106] },
+  cap: { half: [0.013, 0.003, 0.013], at: [0.034, -0.018, -0.104] },
+  quarter: { half: [0.01215, 0.000875, 0.01215], at: [0.034, -0.023125, -0.104] },
+};
 /** The level hold of a flat thing of FLAT_GRIPS; null where the thumb does not come under it or fewer than three fingers lie on it. Kept once made. */
 const flatGripOf = (side: HandSide, shape: FlatShape): Grip | null => {
   if (!isFlatCore(shape)) return null;
@@ -1082,26 +1136,18 @@ const flatGripOf = (side: HandSide, shape: FlatShape): Grip | null => {
   const have = flats.get(key);
   if (have !== undefined) return have;
   if (isLevelGeneric(shape)) {
-    // the generic level hold: the place is searched (see isLevelGeneric, above)
-    const q = qAxis([0, 1, 0], (THUMB_SIDE(side) * LEVEL_YAW_DEG * Math.PI) / 180);
-    let best: { thing: Pose; curl: FiveFingers } | null = null, most = 0, least = Infinity;
-    for (const under of LEVEL_UNDER_Y) for (const across of LEVEL_ACROSS_M)
-      for (const along of LEVEL_ALONG_M) {
-        const thing: Pose = { p: [THUMB_SIDE(side) * across, under + half[1], -along], q };
-        // (the thumb first: most places fail by it)
-        const thumb = closeOnFlatOne(side, 0, thing, shape);
-        if (thumb >= 1 || fingerInFlat(side, 0, Math.min(1, thumb + 1 / 200), thing, shape).where[1] >= -half[1] + 1e-6) continue;
-        const at = flatHoldAt(side, shape, thing);
-        if (!at.under || !at.index || !at.open) continue;
-        const d = rot(qConj(q), sub(thumbChain(side, at.curl[0])[3]!, thing.p));
-        const off = outsideBox(d, half[0], half[1], half[2]) - HAND.tipRadius;
-        if (at.onTop > most || (at.onTop === most && off < least - 1e-9)) (most = at.onTop), (least = off), (best = { thing, curl: at.curl });
-      }
+    // the generic level hold: at the place written out for the table's own size of it, or searched
+    const found = LEVEL_FOUND[shape.kind];
+    const at = found && sameHalf(found.half, half) ? found.at : levelSearch(side, shape);
     let made: Grip | null = null;
-    if (best) {
-      const curl = best.curl.map((c) => (c >= 1 ? PINCH_REST : c)) as FiveFingers;
-      const tip = thumbChain(side, curl[0])[3]!;
-      made = { name: "pinch", twoStage: true, thingInHand: best.thing, curl, pinch: 0, thumbSeat: [tip[0], best.thing.p[1] - half[1], tip[2]], reach: "over", level: true };
+    if (at) {
+      const thing: Pose = { p: [THUMB_SIDE(side) * at[0], at[1], at[2]], q: qAxis([0, 1, 0], (THUMB_SIDE(side) * LEVEL_YAW_DEG * Math.PI) / 180) };
+      const curl = closeOnFlat(side, thing, shape).map((c) => (c >= 1 ? PINCH_REST : c)) as FiveFingers;
+      // the thumb's seat: the point of the thing's under face nearest the thumb's tip (of the round within it, where it is as wide as it is deep)
+      const d = rot(qConj(thing.q), sub(thumbChain(side, curl[0])[3]!, thing.p));
+      const far = Math.hypot(d[0], d[2]);
+      const on: Vec3 = half[0] === half[2] && far > shape.radius ? [(d[0] * shape.radius) / far, -half[1], (d[2] * shape.radius) / far] : [d[0], -half[1], d[2]];
+      made = { name: "pinch", twoStage: true, thingInHand: thing, curl, pinch: 0, thumbSeat: add(thing.p, rot(thing.q, on)), reach: "over", level: true };
     }
     flats.set(key, made);
     return made;
