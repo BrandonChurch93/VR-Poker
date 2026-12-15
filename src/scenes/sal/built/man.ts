@@ -311,13 +311,29 @@ export interface BuiltSal {
   dispose(): void;
 }
 
+/** How far over the table's top a point of his left hand's skin is held at the least, metres (the guard in `buildSal`). */
+export const SKIN_OVER_M = 0.0015;
 /**
- * How far under the table's top a point of his left hand's skin may stand, metres (the guard in `buildSal`). At rest
- * on the rail his palm stands to 5.7 mm in it, in every clip that rests it there, and that is left: held over the
- * top instead (tried, 1.5 mm over), the hand lay on a floor through every rest and its hold of his cards went down
- * 0.06 mm in one tick of their way up to it (tests/scene.sal.actions-props, "no lower than a tick before").
+ * THE RISE OF HIS LEFT HAND OVER THE RAIL, metres (Dec 15, 2026). At rest on the rail his palm stood to 5.7 mm in
+ * it, by the keys of every clip that rests it there. Held on a floor over the top instead (tried), the hand lost
+ * its own rise and fall and turned about its heel: its hold of his cards went down 0.06 mm in one tick of their way
+ * up to it (tests/scene.sal.actions-props, "no lower than a tick before"). So the hand is not held: with its wrist
+ * over the rail the whole hand is carried up by this much, as one step of the wrist with the hand's turn kept, and
+ * it rises and falls there as its keys have it. The share goes from 0 with the wrist over the felt's edge to 1 at
+ * REST_RISE_RAMP_M outside it (the rail is a step of 12 mm there; a ramp begun inside the felt put 7.4 mm more into
+ * one step of the wrist on its way out, 60.4 mm of the 60 of tests/scene.sal.idle-start). The guard lets the skin
+ * stand under the rail's top by what the rise then gives back less SKIN_OVER_M, so that it ends over the top.
  */
-export const SKIN_SINK_M = 0.006;
+export const REST_RISE_M = 0.0075;
+export const REST_RISE_RAMP_M = 0.03;
+/**
+ * Toward a sip's grab and from its setting back the rise goes and comes over this many steps of his body: from the
+ * grab to the setting back his hand is the glass's place (lifted there it took the glass up off the felt: 18.2 mm
+ * at the handing over, tests/scene.sal.sip-glass and scene.sal.walkhome), and there the keys stand it to 9.4 mm in
+ * the rail, which is left. GLASS_SINK_M: what the guard lets the skin stand under the top by, more, as the rise goes.
+ */
+export const GLASS_EASE_STEPS = 4;
+export const GLASS_SINK_M = 0.012;
 /** A point of his skin for the table's guard: for each joint that carries it, the joint's place in the room (its matrix's numbers), its weight, and the point in the joint's axes. */
 type SkinPoint = { e: ArrayLike<number>; w: number; x: number; y: number; z: number }[];
 /**
@@ -507,8 +523,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // hand's skin under the top on 8,651 of 30,577 reads, to 28.6 mm (tick 112,688, the palm's edge in the rail on the
   // way between two poses), his right on 3, to 0.8 mm. So the points of the left hand's skin are asked as well
   // (`handSkinOn`: the points of the skin of the hand and its fingers, laid on the bones as the skin is; a made
-  // table), in the draw's last call for that hand (`withSkin`), and may stand SKIN_SINK_M under the top and no
-  // deeper. Nothing is kept by a draw.
+  // table), in the draw's last call for that hand (`withSkin`), and are held SKIN_OVER_M over the top; over the rail
+  // they may stand under it by `railSink`, which the rise of the hand there gives back (REST_RISE_M). Nothing is kept
+  // by a draw.
   const tableRadius = c.seat.tableDiameterM / 2;
   const feltRadius = tableRadius - 0.083;
   const feltY = c.seat.tableHeightM;
@@ -599,7 +616,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   };
   /** How much of the lift over his money there is on this draw (B2905 (A); `moneyLiftShare`): 1 with money standing in his place. */
   let salMoneyShare = 1;
-  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1, withSkin = false): void => {
+  const liftBlendClearance = (onlySide?: "L" | "R", salStacksTopY = 0, restRightWeight = 0, stackShare = 1, withSkin = false, railSink = 0): void => {
     root.updateMatrixWorld(true);
     for (const { side, arm, probes, tips, skin } of blendArms) {
       if (!arm || (onlySide && side !== onlySide)) continue;
@@ -608,7 +625,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         let worstX = 0;
         let worstY = 0;
         let worstZ = 0;
-        const checkPoint = (x: number, y: number, z: number, sink = 0): void => {
+        const checkPoint = (x: number, y: number, z: number, ofSkin = false): void => {
           const r = Math.hypot(x, z);
           if (r > tableRadius) return;
           let top = r <= feltRadius ? feltY : railY;
@@ -630,8 +647,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           // smoothly to 32 mm (covering ~18 mm skinned finger pad + padded rail crest) so pads clear both the
           // drawn table top and Sal's stacks with 0 ticks > 2 mm and zero step jump at clip boundaries.
           const margin = side === "R" ? 0.002 + 0.03 * Math.max(stackW, restRightWeight) : 0.002;
-          // A point of his skin (`sink` given) may stand that far under the top; a joint or a fingertip stands its margin over it.
-          const dip = sink > 0 ? top - sink - y : top + margin - y;
+          // A point of his skin stands SKIN_OVER_M over the top (over the rail less `railSink`); a joint or a fingertip stands its margin over it.
+          const dip = ofSkin ? top + SKIN_OVER_M - (r <= feltRadius ? 0 : railSink) - y : top + margin - y;
           if (dip > maxDip) {
             maxDip = dip;
             worstX = x;
@@ -648,8 +665,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           checkPoint(_v.x, _v.y, _v.z);
         }
         if (withSkin) {
-          // The height first: a point no lower than the rail's top less the sink is too deep in no top, and most are.
-          const lim = railY - SKIN_SINK_M;
+          // The height first: a point over the rail's top by its margin is under no top, and most are.
+          const lim = railY + SKIN_OVER_M;
           for (const q of skin) {
             let y = 0;
             for (const c of q) y += c.w * (c.e[1]! * c.x + c.e[5]! * c.y + c.e[9]! * c.z + c.e[13]!);
@@ -660,7 +677,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               x += c.w * (c.e[0]! * c.x + c.e[4]! * c.y + c.e[8]! * c.z + c.e[12]!);
               z += c.w * (c.e[2]! * c.x + c.e[6]! * c.y + c.e[10]! * c.z + c.e[14]!);
             }
-            checkPoint(x, y, z, SKIN_SINK_M);
+            checkPoint(x, y, z, true);
           }
         }
         if (maxDip <= 1e-4) break;
@@ -680,6 +697,31 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         arm.updateMatrixWorld(true);
       }
     }
+  };
+
+  const _riseAt = new THREE.Vector3();
+  const _riseQ = new THREE.Quaternion();
+  const _riseP = new THREE.Quaternion();
+  /** The share of REST_RISE_M his left hand has where its wrist stands now: 0 inside the felt's edge, 1 from REST_RISE_RAMP_M outside it. */
+  const restRiseShare = (): number => {
+    const hand = reachArms[0]!.hand;
+    if (!hand) return 0;
+    root.updateMatrixWorld(true);
+    hand.getWorldPosition(_riseAt);
+    return smoothstep01((Math.hypot(_riseAt.x, _riseAt.z) - feltRadius) / REST_RISE_RAMP_M);
+  };
+  /** Carries his left hand up by `riseM`: one step of the wrist (the arm follows as in `reachWrist`), the hand's turn in the room kept. */
+  const riseLeft = (riseM: number): void => {
+    const arm = reachArms[0]!;
+    if (!arm.hand || !arm.hand.parent || riseM <= 0) return;
+    root.updateMatrixWorld(true);
+    arm.hand.getWorldPosition(_riseAt);
+    arm.hand.getWorldQuaternion(_riseQ);
+    _riseAt.y += riseM;
+    reachWrist(arm, _riseAt);
+    arm.hand.parent.getWorldQuaternion(_riseP);
+    arm.hand.quaternion.copy(_riseP.invert()).multiply(_riseQ);
+    arm.hand.updateMatrixWorld(true);
   };
 
   const poseRaw = (name: string, step: number): void => {
@@ -2509,12 +2551,18 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     }
     // The table's top once more for his left hand, after the turn of his shoulders and his breath have carried it
     // (B8024 (4)(i)), and here the points of its skin are asked with the joints (`withSkin`; here and in a serve's
-    // own calls above, nowhere else: once a draw). Not in a serve: its own calls stand, and a reach under the table
-    // is under it by its meaning. Not from a sip's grab to its setting back either: his hand is the glass's place
-    // then, and lifted it took the glass up off the felt with it (18.2 mm at the handing over: sip.1's step 12 in
-    // tests/scene.sal.sip-glass, the walk home of a cut sip in tests/scene.sal.walkhome).
-    const atGlass = !!sipRowNow && now.step >= sipRowNow.grab && now.step <= sipRowNow.back;
-    if (!servePlan && !atGlass) liftBlendClearance("L", 0, 0, 1, true);
+    // own calls above, nowhere else: once a draw), and then the hand's rise over the rail (REST_RISE_M). Not in a
+    // serve: its own calls stand, and a reach under the table is under it by its meaning. Not from a sip's grab to
+    // its setting back either: his hand is the glass's place then (GLASS_EASE_STEPS).
+    if (!servePlan) {
+      const fromGlass = !sipRowNow ? 1 : now.step < sipRowNow.grab ? (sipRowNow.grab - now.step) / Math.min(GLASS_EASE_STEPS, Math.max(1, sipRowNow.grab)) : now.step > sipRowNow.back ? (now.step - sipRowNow.back) / GLASS_EASE_STEPS : 0;
+      const share = smoothstep01(Math.min(1, fromGlass));
+      if (share > 0) {
+        const riseM = REST_RISE_M * restRiseShare() * share;
+        liftBlendClearance("L", 0, 0, 1, true, riseM + (1 - share) * GLASS_SINK_M);
+        riseLeft(riseM);
+      }
+    }
     if (stepRead) {
       // The live face again: his chest as the live face has it (his arms ride it) and the live shapes on his head.
       chest.quaternion.copy(_chestLiveQ);
