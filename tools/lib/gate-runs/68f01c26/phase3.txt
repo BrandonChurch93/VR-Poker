@@ -1,0 +1,22 @@
+PASS  the approved pictures: 15 of 15 files match the manifest and git sees no change
+FAIL  comparison images committed: one for each of Sal's approved pictures: 1 of 4 keys have a committed comparison image; none for P1, F1, L
+FAIL  Review stop 1: Sal beside his sheet (export.files.lookSampleStill): no tracked file is named "VR Poker - Sal Beside His Sheet <NN> - <Resolution>" (export.files.lookSampleStill)
+FAIL  Review stop 1: the room from the seat (export.files.roomStill): no tracked file is named "VR Poker - The Room From The Seat <NN> - <Resolution>" (export.files.roomStill)
+FAIL  Review stop 1: a clip of Sal talking, stepped and smooth side by side (export.files.salTalking): no tracked file is named "VR Poker - Preview <NN> - Sal Talking - <Resolution>" (export.files.salTalking)
+FAIL  Review stop 1: Sal's four faces beside F1 (export.files.facesStill): no tracked file is named "VR Poker - Sal Four Faces <NN> - <Resolution>" (export.files.facesStill)
+FAIL  "Look lock" written: the section says so itself: Begun Dec 2, 2026, 4:06 AM MT. Not yet written: the settings, what worked and its cost, the mouth route, the step rates, and the recipes for clay, cloth, hair, eyes, the lamp's light and the smoke.
+FAIL  score and faults in kit/FAULTS.md, for Sal: kit/FAULTS.md, "## sal", holds no score (it says "none")
+PASS  faces, section 9: every row has a performance file and its shapes are shapes of its man (faces.shapes): 657 of 657 rows
+NOT MEASURED  faces, section 9: every shape of Sal's files exists on Sal's head: out/work/look/ict_facekit/sal-head.film.glb is not built on this machine
+NOT MEASURED  faces, section 9: closures reached: 0 of 0 = null (min 0.98); 0 voiced line(s) on checked timing; 0 on timing that did not pass the check (left out, not final); 598 with no head
+NOT MEASURED  faces, section 9: lip-to-teeth sounds reached, by height on the mesh: 0 of 0 = null (min 0.95); on 0 of them the lips were also shut. Read on the mesh by height only: the top of the lower lip stands at or above the edge of the upper teeth. This does not prove the lip touches the teeth. Whether the head's F shape touches the tee…
+NOT MEASURED  faces, section 9: the jaw follows the loudness: 0 of 0 lines at or over 0.5 = null; lowest null, median null
+NOT MEASURED  faces, section 9: nothing past the top of a shape's range: top value null (max 1)
+PASS  faces, section 9: after stepping every closure still has its step: 644 closures in 657 files, each start of the line on the step grid tried (4)
+PASS  faces, section 9: the same input gives the same file: 657 rows made again in memory, each the same bytes as its file
+PASS  faces, section 9: the lids close fully in every blink: 1 of 1 passed: blinks every blink shuts the lids fully for a whole step, and goes through a line that holds the eyes wide
+PASS  faces, section 9: the same seed and the same input give the same faces, tick for tick: 4 of 4 passed: the live layer's numbers come from config.faces.live the same seed and input give the same faces as before the move, tick for tick, byte for byte; the same seed and input give the same faces tick for…
+PASS  faces, section 9: every frequent action has its variants (section 4): 1 of 1 passed: the men: what they do each frequent action has at least acting.actionVariantsMin performances, and no man does one the same way twice running
+FAIL  faces, section 9: every action of section 4 exists for Sal: 20 of 90 action parts of Sal pass the parts check (node tools/parts.mjs --unit sal)
+NOT MEASURED  faces, section 9: no hand passes through what it holds, and no tooth, tongue or eyeball through lips, cheeks or lids: this gate knows no tool of the repo that reads these with a bar on every man's built head and hands; `faces check` prints what it can run above
+Phase 3 gate: FAIL, 14 of 21 lines not passed: 8 FAIL, 6 NOT MEASURED.
