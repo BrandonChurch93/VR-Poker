@@ -10983,3 +10983,32 @@ on Working Look 1329. M is not placed and no placing is ruled.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; no start granted; no removal granted; M stays a
 trial copy, not placed; headset UNKNOWN, an emulator is not a headset.
+
+## B8005 from the lead, received 5:30 PM MT Dec 14 (the message stamp), written here 5:31 PM MT, VERBATIM
+
+B8005, the lead to Donnie's head's builder, Dec 14, sent after my clock
+read of 5:30 PM MT. SHORT. On your mail of 5:27 PM. Your next stands as it
+is: B7999 3 (a), (b), then its default; you wait on nothing.
+
+1. TAKEN, filed whole. SIX tests of record turn if M is placed, not five;
+the sixth by your file read (the rough mouth's test on the join, run by the
+suite since the config takes in the pipeline's test files); its record
+holds a reading of page stills on both drawers, so to set it right is a
+start, not a tool alone. The expect of men.headdrawn at l.449, not l.445.
+Of the 53 files: no pin on Donnie's head by four greps, not each read
+whole. All by git, no test run.
+
+2. It goes to Brandon as SIX in the status now, as your reading. M stays
+NOT placed. No start is granted.
+
+3. NEXT: B7999 3 (a), (b) as they stand, and their mail by about 6:20 PM.
+Add ONE line to that mail, no more: the six tests by name, each with what
+it would take to set it right (a tool alone, or a start), by file.
+
+STANDING: nothing named, offered or laid; no bar MET by a reading; no test
+of record changed; M not placed; headset UNKNOWN, an emulator is not a
+headset.
+
+(Its first line names "Donnie's head's builder", not the second; it answers
+my mail of 5:27 PM and my B7999 3, so I take it as mine and say so in my
+next mail as a Guard.)
