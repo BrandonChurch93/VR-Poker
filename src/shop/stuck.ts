@@ -29,8 +29,8 @@
 // reading src/scenes/table/bought.ts, stepBought). No dart sticks in the game until the table takes away a thing
 // that `usedUp` names by itself. tests/shop.stuck.test.ts plays the table's half by the test's own hand and says so.
 //
-// NOT HERE: a stuck dart cannot be pulled out (it is no thing of the table's any more); no man catches a dart;
-// a slow or glancing dart bounces as before. Every number is this builder's (Dec 15, 2026), the lead's to move.
+// NOT HERE: a stuck dart cannot be pulled out (it is no thing of the table's any more); a slow or glancing dart
+// bounces as before. A DART AT A MAN: see CATCH below (Sal and Vince catch it, Vince throws it into the bull). Every number is this builder's (Dec 15, 2026), the lead's to move.
 import type { Quat, Thing, Vec3, World } from "../core/world";
 import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
 import { MAX_DRAWN_THINGS } from "./things";
@@ -55,6 +55,30 @@ export const STICK = {
   bullShare: 0.078,
 } as const;
 
+/**
+ * A DART THROWN AT A MAN (kit/13-SHOP.md, section 5: "A dart thrown at a man never sticks in him: he catches it, or
+ * it bounces off his jacket"; script/moments.json, G3.m03 to G3.m05: Sal "he catches it"; Vince "he catches it and
+ * throws it into the bullseye without looking, then says it"; Donnie "it bounces off his jacket").
+ * THE SHOP'S HALF, as the stick's: the dart that hit Sal or Vince is named to the table in world.shop.usedUp; on the
+ * next tick, IF THE TABLE HAS SET IT AWAY, it is caught (the sound catch.palm in place of darts.bounce). Vince's is
+ * then thrown: after CATCH.holdSeconds it flies CATCH.flySeconds from where he caught it and stands in the bull
+ * (a row of world.shop.stuck with `by`, `from` and `fromTick`; the sound darts.board; no use.darts.bull: kit/addenda/
+ * 001-shop-lines.md, "the dart Vince throws in the act of G3.05 does not raise it"). His line G3.05 lands "a beat"
+ * after the hit (config talk gapSeconds, 0.75 s): hold and flight together are under it.
+ * NOT HERE: no man's hand or arm moves for the catch or the throw (the men's); Sal keeps what he caught (it is not
+ * drawn again). Every number is this builder's (Dec 15, 2026), the lead's to move.
+ */
+export const CATCH = {
+  /** Who catches a dart thrown at him. */
+  men: ["Sal", "Vince"] as readonly string[],
+  /** Vince throws it this long after he caught it, seconds. */
+  holdSeconds: 0.4,
+  /** His throw flies this long, seconds. */
+  flySeconds: 0.2,
+  /** How far from the board's middle his dart stands, metres (the painted inner bull is 8.6 mm). */
+  offM: 0.005,
+} as const;
+
 export type StuckIn = "dartboard" | "wall" | "crate" | "rail";
 /** One stuck dart: its id in world.things (where it is `away`), where it stands, what it is in, since when. */
 export interface StuckDart {
@@ -65,6 +89,18 @@ export interface StuckDart {
   tick: number;
   /** Only on a dart in the dartboard's bullseye (its point within STICK.bullShare of the board's radius of its middle). */
   bull?: true;
+  /**
+   * Only on the dart Vince caught and threw (CATCH): `from` where its middle was when he threw it, on tick
+   * `fromTick`; it is drawn on the straight way from there and stands at `p` from `tick` on.
+   */
+  by?: "Vince";
+  from?: Vec3;
+  fromTick?: number;
+}
+/** A dart a man was asked to catch, and what came of it. */
+export interface DartCatch {
+  id: string;
+  man: string;
 }
 /** What is kept between ticks: where each loose dart was on the tick before, and the darts asked of the table. */
 export interface StickMemory {
@@ -72,8 +108,32 @@ export interface StickMemory {
   asked: Map<string, StuckDart>;
   /** Darts asked of the table that it did not set away: not asked again while they are still in the air. */
   refused: Set<string>;
+  /** Catches to ask on this tick (askCatch), and the ones asked on the tick before. */
+  toCatch: DartCatch[];
+  catching: DartCatch[];
+  /** Darts Vince holds, each with the tick he throws it on and where he has it; and his darts in the air. */
+  held: { id: string; from: Vec3; throwTick: number }[];
+  flying: StuckDart[];
 }
-export const newStickMemory = (): StickMemory => ({ was: new Map(), asked: new Map(), refused: new Set() });
+export const newStickMemory = (): StickMemory => ({ was: new Map(), asked: new Map(), refused: new Set(), toCatch: [], catching: [], held: [], flying: [] });
+/** A bought dart the player threw hit a man who catches (CATCH.men): asked of the table on this tick's sticksStep. */
+export const askCatch = (mem: StickMemory, id: string, man: string): void => {
+  if (CATCH.men.includes(man) && !mem.toCatch.some((c) => c.id === id)) mem.toCatch.push({ id, man });
+};
+/** Where Vince's dart stands: its point CATCH.offM from the board's middle (turned by the tick), come straight from `from`. */
+export const vinceThrowPose = (from: Vec3, tick: number): { p: Vec3; q: Quat } => {
+  const a = tick * 2.399963;
+  const at: Vec3 = [BOARD.at[0] + CATCH.offM * Math.cos(a), BOARD.at[1] + CATCH.offM * Math.sin(a), BOARD.faceZ];
+  let d: Vec3 = [0, 0, -1];
+  if (finite3(from)) {
+    const way: Vec3 = [at[0] - from[0], at[1] - from[1], at[2] - from[2]];
+    const far = len(way);
+    // From behind the face or from no distance: straight in.
+    if (far > 1e-6 && way[2] / far < -0.2) d = [way[0] / far, way[1] / far, way[2] / far];
+  }
+  const back = STICK.halfLongM - STICK.deepM;
+  return { p: [at[0] - d[0] * back, at[1] - d[1] * back, at[2] - d[2] * back], q: turnPointTo(d) };
+};
 
 const BOARD: { at: Vec3; radius: number; faceZ: number } = (() => {
   const row = roomPlaces.find((p) => p.id === "dartboard") as { at?: readonly number[]; size?: readonly number[] } | undefined;
@@ -201,12 +261,25 @@ export const stuckDartsOf = (world: Readonly<World>): readonly StuckDart[] => st
 // Nothing asked and nothing stuck: the same empty answer on every such tick (no array is made). Never written into.
 const NO_IDS: string[] = [];
 const NO_DARTS: StuckDart[] = [];
-const NOTHING: { ask: string[]; stuck: StuckDart[] } = { ask: NO_IDS, stuck: NO_DARTS };
-export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number, mem: StickMemory): { ask: string[]; stuck: StuckDart[] } => {
+const NO_CATCHES: DartCatch[] = [];
+/**
+ * What a tick of the darts says. `caught`: the catches asked on the tick before that the table has set away;
+ * `missed`: the ones it has not (the dart bounced off him, as before); `landed`: Vince's darts that stand in the
+ * bull from this tick on.
+ */
+export interface DartsOfTick {
+  ask: string[];
+  stuck: StuckDart[];
+  caught: DartCatch[];
+  missed: DartCatch[];
+  landed: StuckDart[];
+}
+const NOTHING: DartsOfTick = { ask: NO_IDS, stuck: NO_DARTS, caught: NO_CATCHES, missed: NO_CATCHES, landed: NO_DARTS };
+export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number, mem: StickMemory): DartsOfTick => {
   const list = Array.isArray(world.things?.list) ? world.things.list : [];
   const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
   // A room with no dart in it (most ticks of most nights): nothing is read further and nothing is made.
-  let any = mem.asked.size > 0;
+  let any = mem.asked.size > 0 || mem.toCatch.length > 0 || mem.catching.length > 0 || mem.held.length > 0 || mem.flying.length > 0;
   for (let i = 0; !any && i < list.length; i++) any = list[i]?.kind === "dart" && list[i]!.where !== "away";
   if (!any) return NOTHING;
   let stuck: StuckDart[] = NO_DARTS;
@@ -220,6 +293,58 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
     mem.asked.clear();
   }
   let ask: string[] = NO_IDS;
+  // The catches asked on the tick before: caught where the table has set the dart away. Vince holds his to throw it.
+  let caught: DartCatch[] = NO_CATCHES;
+  let missed: DartCatch[] = NO_CATCHES;
+  if (mem.catching.length > 0) {
+    for (const c of mem.catching) {
+      const t = list.find((x) => x && x.id === c.id);
+      if (t && t.where === "away") {
+        if (caught === NO_CATCHES) caught = [];
+        caught.push(c);
+        if (c.man === "Vince") mem.held.push({ id: c.id, from: finite3(t.p) ? [t.p[0], t.p[1], t.p[2]] : [BOARD.at[0], BOARD.at[1], BOARD.faceZ + 1], throwTick: tick + Math.max(1, Math.round(CATCH.holdSeconds * tickHz)) });
+      } else {
+        if (missed === NO_CATCHES) missed = [];
+        missed.push(c);
+      }
+    }
+    mem.catching.length = 0;
+  }
+  // The catches of this tick: the dart is named to the table.
+  if (mem.toCatch.length > 0) {
+    for (const c of mem.toCatch) {
+      const t = list.find((x) => x && x.id === c.id);
+      if (!t || t.kind !== "dart" || t.where === "away" || t.heldBy !== null || typeof t.data?.bought !== "string") {
+        if (missed === NO_CATCHES) missed = [];
+        missed.push(c);
+        continue;
+      }
+      if (ask === NO_IDS) ask = [];
+      ask.push(c.id);
+      mem.catching.push(c);
+    }
+    mem.toCatch.length = 0;
+  }
+  // Vince throws: the dart is in the air from this tick, a row of the world's from now, and stands flySeconds on.
+  let landed: StuckDart[] = NO_DARTS;
+  for (let i = mem.held.length - 1; i >= 0; i--) {
+    const h = mem.held[i]!;
+    if (tick < h.throwTick) continue;
+    mem.held.splice(i, 1);
+    const stands = tick + Math.max(1, Math.round(CATCH.flySeconds * tickHz));
+    const pose = vinceThrowPose(h.from, stands);
+    const row: StuckDart = { id: h.id, p: pose.p, q: pose.q, on: "dartboard", tick: stands, by: "Vince", from: h.from, fromTick: tick };
+    if (stuck === NO_DARTS) stuck = [];
+    stuck.push(row);
+    mem.flying.push(row);
+  }
+  for (let i = mem.flying.length - 1; i >= 0; i--) {
+    const row = mem.flying[i]!;
+    if (tick < row.tick) continue;
+    mem.flying.splice(i, 1);
+    if (landed === NO_DARTS) landed = [];
+    landed.push(row);
+  }
   const asks = (t: Thing, pose: { p: Vec3; q: Quat; at?: Vec3 }, on: StuckIn): void => {
     if (ask === NO_IDS) ask = [];
     ask.push(t.id);
@@ -239,7 +364,7 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
   const loose = (t: Thing | undefined): t is Thing => Boolean(t) && t!.kind === "dart" && t!.where !== "away" && t!.heldBy === null && typeof t!.data?.bought === "string" && finite3(t!.p) && !mem.refused.has(t!.id);
   // Through a face of the room as it is drawn.
   for (const t of list) {
-    if (!loose(t) || t.where !== "air") continue;
+    if (!loose(t) || t.where !== "air" || ask.includes(t.id)) continue;
     const from = wasOf(t);
     if (!from || !(Math.hypot(t.p[0] - from[0], t.p[1] - from[1], t.p[2] - from[2]) * tickHz >= STICK.speedMps)) continue;
     const pose = stuckInRoom(from, t.p);
@@ -264,23 +389,30 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
     if (have) (have.p[0] = t.p[0]), (have.p[1] = t.p[1]), (have.p[2] = t.p[2]), (have.tick = tick);
     else mem.was.set(t.id, { p: [t.p[0], t.p[1], t.p[2]], tick });
   }
-  return ask === NO_IDS && stuck === NO_DARTS ? NOTHING : { ask, stuck };
+  return ask === NO_IDS && stuck === NO_DARTS && caught === NO_CATCHES && missed === NO_CATCHES && landed === NO_DARTS ? NOTHING : { ask, stuck, caught, missed, landed };
 };
 
 /**
  * Puts the stuck darts into the drawer's list of things, each at the pose it stuck at (as the launched rocket is
- * put there, src/shop/rocket.ts): a dart is shown only while its row in world.things is `away`. `list` is the
+ * put there, src/shop/rocket.ts): a dart is shown only while its row in world.things is `away`. `tick`: the tick
+ * drawn (Vince's thrown dart is on its way until it stands; with no tick it is shown where it stands). `list` is the
  * list of this draw (it is written into; the thing in world.things is not); `all` is world.things.list. Returns
  * how many were put in.
  */
-export const placeStuckInList = (list: Thing[], stuck: readonly StuckDart[], all?: readonly Thing[] | null): number => {
+export const placeStuckInList = (list: Thing[], stuck: readonly StuckDart[], all?: readonly Thing[] | null, tick?: number): number => {
   if (stuck.length === 0 || !Array.isArray(all)) return 0;
   let put = 0;
   for (const row of stuck) {
     if (!row || !finite3(row.p) || list.length >= MAX_DRAWN_THINGS || list.some((t) => t.id === row.id)) continue;
     const t = all.find((x) => x && x.id === row.id);
     if (!t || t.where !== "away" || t.kind !== "dart") continue;
-    list.push({ ...t, p: row.p, q: row.q, v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
+    // Vince's dart in the air (CATCH): on the straight way from where he threw it, until the tick it stands.
+    let p: Vec3 = row.p;
+    if (row.by === "Vince" && finite3(row.from) && typeof row.fromTick === "number" && typeof tick === "number" && tick < row.tick && row.tick > row.fromTick) {
+      const u = Math.max(0, Math.min(1, (tick - row.fromTick) / (row.tick - row.fromTick)));
+      p = [row.from[0] + (row.p[0] - row.from[0]) * u, row.from[1] + (row.p[1] - row.from[1]) * u, row.from[2] + (row.p[2] - row.from[2]) * u];
+    }
+    list.push({ ...t, p, q: row.q, v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
     put += 1;
   }
   return put;

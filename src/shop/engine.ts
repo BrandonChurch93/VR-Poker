@@ -678,11 +678,21 @@ export class ShopEngine {
     const tick = this.ensureValidTick();
     for (const row of stuck) {
       this.dartsNew.push(row);
+      // The dart Vince threw (src/shop/stuck.ts, CATCH) is in the air yet: its sound is the caller's, when it stands.
+      if (row.by !== undefined) continue;
       this.sounds.push({ id: row.on === "dartboard" ? "darts.board" : "darts.wall", tick, source: `${THING_SOURCE}${row.id}` });
       // In the bullseye, while the night is on: the event of the use `throw_board` with a bullseye by the player
       // (src/shop/items.ts), without that use's own sound (the dart's is asked for above).
       if (row.bull === true && nightOn) this.resolveEffectEvents({ events: [{ event: "use.darts.bull" }], sounds: [], notes: [] });
     }
+  }
+
+  /**
+   * The dart Vince caught and threw stands in the board (src/shop/stuck.ts, CATCH): "a dart sticks" is asked for
+   * from the dart on this tick. No event (the bull is the player's throw only), no temper, nothing spent.
+   */
+  dartLanded(id: string): void {
+    this.sounds.push({ id: "darts.board", tick: this.ensureValidTick(), source: `${THING_SOURCE}${id}` });
   }
 
   /**
