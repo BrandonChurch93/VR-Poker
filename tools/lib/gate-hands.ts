@@ -18,7 +18,7 @@ import { clearances, handsBench, skinDepth, thumbFromSeat, underFelt } from "../
 import { scriptedHands, type ScriptStep } from "../../src/hands/sources/scripted";
 import { genericGripFor, gripFor } from "../../src/hands/grips";
 import { moreOf } from "../../src/hands/system";
-import { KINDS } from "../../src/scenes/table/kinds";
+import { KINDS, plainRadius, type Kind } from "../../src/scenes/table/kinds";
 
 /**
  * The thing each core grip holds, by its kind in src/scenes/table/kinds.ts. "fan": the player's dealt row, taken up as
@@ -59,6 +59,17 @@ export interface GripResult {
   numbers: Record<string, number | string | null>;
 }
 
+
+/**
+ * A kind's size as the table's real port gives it to the hands (src/hands/table-port.ts, shapeOf): the radius is
+ * half of its smaller side seen from above (plainRadius), and a flat thing's half height is capped at 4 mm.
+ */
+export const asThePortReads = (kind: Kind): { radius: number; halfHeight: number } => ({ radius: plainRadius(kind), halfHeight: kind.flat ? Math.min(kind.size[1] / 2, 0.004) : kind.size[1] / 2 });
+/** Is a thing on the bench the size the table's port would give it, to the millimetre? */
+export const isTablesOwn = (onBench: { radius: number; halfHeight: number }, kind: Kind): boolean => {
+  const port = asThePortReads(kind);
+  return Math.abs(onBench.radius - port.radius) <= 0.001 && Math.abs(onBench.halfHeight - port.halfHeight) <= 0.001;
+};
 export const measureGrip = (grip: string): GripResult => {
   const kind = THINGS[grip] ?? null;
   if (kind === null) return { grip, kind, measured: false, pass: false, why: [`the hands' bench has no thing for the grip "${grip}" to hold`], numbers: {} };
@@ -82,8 +93,8 @@ export const measureGrip = (grip: string): GripResult => {
     // own few sizes and a 20 mm stand-in for the rest; hands.checks read on a stand-in are not a measure of the thing.
     const first = bench.table.port.shape(bench.world, thing.id);
     const real = KINDS[kind];
-    const sizeTrue = !fan && !!first && !!real && Math.abs(first.radius - real.size[0] / 2) <= 0.001 && Math.abs(first.halfHeight - real.size[1] / 2) <= 0.001;
-    numbers.benchSize = fan ? "the bench's stand-in disc for a fan" : !first ? "none" : `${(first.radius * 2000).toFixed(0)} x ${(first.halfHeight * 2000).toFixed(1)} mm${sizeTrue ? ", the table's own" : real ? `, not the table's ${(real.size[0] * 1000).toFixed(0)} x ${(real.size[1] * 1000).toFixed(1)} mm` : ", and the table has no such kind"}`;
+    const sizeTrue = !fan && !!first && !!real && isTablesOwn(first, real);
+    numbers.benchSize = fan ? "the bench's stand-in disc for a fan" : !first ? "none" : `${(first.radius * 2000).toFixed(0)} x ${(first.halfHeight * 2000).toFixed(1)} mm${sizeTrue ? ", the table's own" : real ? `, not the table's ${(asThePortReads(real).radius * 2000).toFixed(0)} x ${(asThePortReads(real).halfHeight * 2000).toFixed(1)} mm as its port reads it` : ", and the table has no such kind"}`;
     const seen = { deepest: -Infinity, thumb: 0, blendTicks: 0, grabbedAt: -1, hands: Infinity, head: Infinity, under: -Infinity, held: 0 };
     const grips = new Set<string>();
     let ticks = 0;
