@@ -191,7 +191,7 @@ const thrownAt = (man: Man, tableHalf: boolean) => {
 };
 
 describe("the catch in the real night: the player's own hand throws a bought dart at a man", () => {
-  it("(4) the table AS IT IS: the dart is named once, is not taken, and bounces off the man as before (use.darts.hit.<man> once, darts.bounce, no catch.palm, no row)", () => {
+  it("(4) the table AS IT IS (from the table's 519fbec2f8): the dart is named once and taken away, use.darts.hit.<man> once, and the catch is heard (catch.palm)", () => {
     for (const man of ["Sal", "Vince"] as const) {
       const got = thrownAt(man, false);
       const hit = got.hits.find((h) => h.on === man);
@@ -201,6 +201,8 @@ describe("the catch in the real night: the player's own hand throws a bought dar
       const key = `use.darts.hit.${man.toLowerCase()}`;
       expect(got.events.filter((e) => e.event === key).length, told).toBe(1);
       expect(got.said.length, told).toBe(1);
+      // From the table's 519fbec2f8 the table of the tree takes the named dart: the catch is in the game.
+      expect(got.ended, told).toBe("away");
       if (got.ended !== "away") {
         expect(got.sounds.some((s) => s.id === "darts.bounce"), told).toBe(true);
         expect(got.sounds.some((s) => s.id === "catch.palm"), told).toBe(false);

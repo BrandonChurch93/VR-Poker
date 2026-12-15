@@ -20,6 +20,7 @@ import { qAxis, qMul, rot } from "../src/hands/math";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { shell } from "../src/scenes/room/index";
+import { TABLE } from "../src/scenes/table/layout";
 import { DARTBOARD, STICK, inBull, newStickMemory, onDartboard, placeStuckInList, sticksStep, stuckDartsOf, stuckInRoom, stuckPose, turnDartTo, turnPointTo, type StuckDart } from "../src/shop/stuck";
 import { drawnThings } from "../src/shop/things";
 
@@ -159,6 +160,9 @@ describe("a dart that sticks: the shop's half", () => {
     expect(said[0]!.ids).toEqual(["bought.7"]);
     const thing = world.things.list.find((t) => t.id === "bought.7")!;
     const tableTakesIt = thing.where === "away";
+    // From the table's 519fbec2f8 (src/scenes/table/bought.ts, stepBought: a bought thing named in usedUp by itself,
+    // in no hand, is set away) the table of the tree DOES take it: held here, so that a table that stops is seen.
+    expect(tableTakesIt, "the table takes a dart the shop names in world.shop.usedUp by itself").toBe(true);
     const hit = hits[0];
     // The table's own wall, read where the table lets the dart come to it (a table that takes the named dart stops it before).
     if (hit) {
@@ -307,6 +311,37 @@ describe("a dart that sticks: the shop's half", () => {
     // Already on the way: nothing is turned, the roll stays.
     const same = qMul(qAxis([0, 1, 0], Math.PI), rolled);
     expect(Math.abs(kept[0] * same[0] + kept[1] * same[1] + kept[2] * same[2] + kept[3] * same[3])).toBeCloseTo(1, 9);
+  });
+
+  it("(8) a crate, on the real table with nothing played by the test: a dart thrown low into the side of the crate at the player's left is hit there by the table's own row, named, taken away and stands in the crate; darts.wall is asked for once", () => {
+    const side = dart("bought.7", [0.1, 0.25, 0.8], [-9, 0.3, 0]);
+    const { world, said, hits, sounds } = fly([side], 60, false);
+    const stuck = stuckDartsOf(world);
+    console.log(`MEASURED a dart at the crate's side (9 m/s from 0.1 0.25 0.8): the table's rows ${hits.map((h) => `hit on "${h.on}" at tick ${h.tick}, ${h.speed.toFixed(2)} m/s, at ${h.at.map((n) => n.toFixed(3)).join(" ")}`).join("; ") || "none"}; named ${said.map((x) => `${x.ids.join(",")}@${x.tick}`).join("; ") || "never"}; stuck ${stuck.map((r) => `${r.id} in ${r.on} at ${r.p.map((n) => n.toFixed(3)).join(" ")}`).join("; ") || "none"}; sounds ${sounds.map((x) => `${x.id}@${x.tick}`).join(", ") || "none"}`);
+    expect(hits[0]?.on).toBe("crate");
+    expect(said.map((x) => x.ids)).toEqual([["bought.7"]]);
+    expect(stuck.map((r) => `${r.id} ${r.on}`)).toEqual(["bought.7 crate"]);
+    expect(world.things.list.find((t) => t.id === "bought.7")!.where).toBe("away");
+    expect(sounds.map((x) => x.id)).toEqual(["darts.wall"]);
+    // Its point is in the crate's side, its middle outside it.
+    const point = pointOf(stuck[0]!);
+    expect(point[0]).toBeLessThan(stuck[0]!.p[0]);
+  });
+
+  it("(9) the rail, on the real table with nothing played by the test: a dart thrown down into the rail at 6 m/s is named by the table's own row (landed on rail), taken away and stands in the rail point down; one let fall from 0.3 m over the rail (2.4 m/s) is not asked and lies there", () => {
+    const rail = dart("bought.7", [0.3, 1.2, 0.47], [0, -6, 0]);
+    const fall = dart("bought.7.3", [-0.3, TABLE.feltY + 0.3, 0.47], [0, 0, 0]);
+    const { world, said, sounds } = fly([rail, fall], 90, false);
+    const stuck = stuckDartsOf(world);
+    const fell = world.things.list.find((t) => t.id === "bought.7.3")!;
+    console.log(`MEASURED a dart thrown down into the rail (6 m/s): named ${said.map((x) => `${x.ids.join(",")}@${x.tick}`).join("; ") || "never"}; stuck ${stuck.map((r) => `${r.id} in ${r.on} at ${r.p.map((n) => n.toFixed(3)).join(" ")}, its point at y ${pointOf(r)[1].toFixed(3)}`).join("; ") || "none"}; sounds ${sounds.map((x) => `${x.id}@${x.tick}`).join(", ") || "none"}; the one let fall is ${fell.where} on "${String(fell.data?.on)}" at ${fell.p.map((n) => n.toFixed(3)).join(" ")}; the rail's top is at y ${(TABLE.feltY + TABLE.railRise).toFixed(3)}. (The top of the crate at the player's left is not played: MEASURED, a dart thrown down over it at -0.7 0.8 hits the beer case that stands on it, the table's row "hit on beer_case", and falls.)`);
+    expect(stuck.map((r) => `${r.id} ${r.on}`)).toEqual(["bought.7 rail"]);
+    // Its point is deepM under the rail's top, the shaft straight up over it.
+    expect(pointOf(stuck[0]!)[1]).toBeCloseTo(TABLE.feltY + TABLE.railRise - STICK.deepM, 3);
+    expect(stuck[0]!.p[1]).toBeGreaterThan(pointOf(stuck[0]!)[1]);
+    expect(said.flatMap((x) => x.ids)).toEqual(["bought.7"]);
+    expect(sounds.filter((x) => x.id !== "darts.bounce").map((x) => x.id)).toEqual(["darts.wall"]);
+    expect(fell.where).not.toBe("away");
   });
 
   it("(5) a night in which no dart flies: world.shop has no `stuck` and no `usedUp` on any of 300 ticks", () => {
