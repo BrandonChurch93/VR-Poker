@@ -1,0 +1,244 @@
+import { writeFileSync } from "node:fs";
+import type { Thing } from "../src/core/world";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem, groundAt, halfOf } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/** The lead's bar for the largest step of all (B785, 4): under this, metres. */
+const LARGEST_UNDER_M = 0.1;
+/** A thing this near a man's hold that itself went over STEP_MOST_M in the tick went with his hand, metres. */
+const WITH_HOLD_M = 0.3;
+
+/** The table's steps over 60 mm in the night of every thing but a man's glass. */
+const TABLE_OVER_MOST = 0;
+/**
+ * A HOLDING LINE, NOT THE BAR (what is asked is 0, as the lead's B832 (3) has it for the fan): the steps over
+ * 60 mm of a man's glass that the table draws in his hand at a sip (draw.ts, carryGlass). MEASURED Dec 5, 2026
+ * on this night, 16: 8 of Donnie's while he sips; 8 of Sal's, of which 6 on the tick his sip is cut by another
+ * action with the glass still up (it is drawn back at its place on the felt at once: the largest, 407.4 mm at
+ * tick 27536, as he calls for the cards). When a glass may be in the hand is the gate's (`mayCarryGlass` of
+ * the holds' builder, ruling B818: it waits for the join's tip); this goes to 0 in the gate's commit or is
+ * said again there with what is left.
+ */
+const GLASS_OVER_MOST = 16;
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    // The table's own group: its instanced meshes and the objects of the things that have one are its children.
+    root: (every! as THREE.InstancedMesh).parent as THREE.Object3D,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+import { kindOf, qTurn, qUnit } from "../src/scenes/table/kinds";
+
+// ZZ probe, never committed: B8026 item 4 (i) and (ii). The night as drawn with the three men built; each tick
+// every card's drawn outline (the instanced mesh's own box through its row's matrix, a 5 by 7 grid of points) is
+// asked against every other thing's solid at its drawn place (the kind's size, turned as the world has it).
+import { drawnOnMove } from "../src/scenes/table/onmove";
+const SEED = Number(process.env.ZZ_SEED ?? 2);
+type V3 = [number, number, number];
+const qInv = (q: readonly number[]): [number, number, number, number] => [-q[0]!, -q[1]!, -q[2]!, q[3]!];
+describe("zz cardclear", () => {
+  it(`rough, night.first seed ${SEED}, the three men built, as drawn`, async () => {
+    await readTheList();
+    const scene = await sceneOf();
+    const out: string[] = [];
+    try {
+      const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const m = new THREE.Matrix4();
+      const v = new THREE.Vector3();
+      const many: THREE.InstancedMesh[] = [];
+      const alone = new Map<string, THREE.Object3D>();
+      let before = new Map<string, V3>();
+      const sums = new Map<string, { ticks: number; cards: Set<string>; deep: number; deepTick: number; first: number; last: number }>();
+      const rest = new Map<string, { since: number; with: Map<string, number> }>();
+      let ticks = 0;
+      const lift = { most: 0, tick: -1, card: "" };
+      const added = { deal: 0, dealAt: "", other: 0, otherAt: "", alone: 0, aloneAt: "", under: 0, underAt: "" };
+      const MARGIN = 0.001;
+      for (let i = 0; i < Number(process.env.ZZ_TICKS ?? 400000) && !world.game.over; i++) {
+        n.engine.step(1);
+        scene.draw(world, SEED);
+        ticks += 1;
+        const tick = world.tick;
+        many.length = 0;
+        for (const o of scene.root.children) {
+          if ((o as THREE.InstancedMesh).isInstancedMesh && Array.isArray(o.userData.rows)) many.push(o as THREE.InstancedMesh);
+          else if (o.name && !alone.has(o.name)) alone.set(o.name, o);
+        }
+        const now = new Map<string, V3>();
+        const cardPts = new Map<string, V3[]>();
+        for (const mesh of many) {
+          if (!mesh.visible) continue;
+          const rows = mesh.userData.rows as string[];
+          const isCards = mesh.name === "every card";
+          if (isCards && !mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+          const bb = mesh.geometry.boundingBox;
+          for (let r = 0; r < mesh.count; r++) {
+            const id = rows[r];
+            if (!id) continue;
+            mesh.getMatrixAt(r, m);
+            m.premultiply(mesh.matrixWorld);
+            const e = m.elements;
+            if (Math.hypot(e[4]!, e[5]!, e[6]!) <= 0) continue;
+            now.set(id, [e[12]!, e[13]!, e[14]!]);
+            if (isCards && bb) {
+              const pts: V3[] = [];
+              const cy = (bb.min.y + bb.max.y) / 2;
+              for (let a = 0; a <= 4; a++) for (let b = 0; b <= 6; b++) {
+                v.set(bb.min.x + ((bb.max.x - bb.min.x) * a) / 4, cy, bb.min.z + ((bb.max.z - bb.min.z) * b) / 6).applyMatrix4(m);
+                pts.push([v.x, v.y, v.z]);
+              }
+              cardPts.set(id, pts);
+            }
+          }
+        }
+        const list = world.things.list as Thing[];
+        for (const t of list) {
+          if (now.has(t.id) || t.where === "away") continue;
+          const o = alone.get(t.id);
+          if (!o || !o.visible) continue;
+          o.getWorldPosition(v);
+          now.set(t.id, [v.x, v.y, v.z]);
+        }
+        if (tick % 4000 === 0 && process.env.ZZ_SIZE) {
+          const c = list.find((t) => t.kind === "card" && cardPts.has(t.id));
+          if (c) { const p = cardPts.get(c.id)!; out.push(`SIZE tick ${tick} ${c.id} corner-to-corner ${(Math.hypot(p[0]![0] - p[34]![0], p[0]![1] - p[34]![1], p[0]![2] - p[34]![2]) * 1000).toFixed(2)} mm (kind ${(Math.hypot(0.0635, 0.089) * 1000).toFixed(2)})`); }
+        }
+        if (process.env.ZZ_TRACE && tick >= Number(process.env.ZZ_T0) && tick <= Number(process.env.ZZ_T1)) {
+          for (const id of process.env.ZZ_TRACE.split(",")) {
+            const c = list.find((t) => t.id === id); const at = now.get(id);
+            if (!c || !at) continue;
+            const dr = drawnOnMove(world, c, tick);
+            out.push(`TRACE ${tick} ${id} drawn ${at.map((x) => (x * 1000).toFixed(1)).join(",")} world ${c.p.map((x) => (x * 1000).toFixed(1)).join(",")} part ${dr ? dr.part : "null"} spot ${String(c.data.spot)} path ${String(c.data.path)} t0 ${String(c.data.pathT0)} held ${String(c.heldBy)} where ${c.where} mv ${String(c.data.mvKind)}/${String(c.data.mvSeat)}/first ${String(c.data.mvFirst)}/alone ${String(c.data.mvAlone)}/cut ${String(c.data.mvCut)} from ${[c.data.fromX, c.data.fromY, c.data.fromZ].map((x) => (Number(x) * 1000).toFixed(0)).join(",")} to ${[c.data.toX, c.data.toZ].map((x) => (Number(x) * 1000).toFixed(0)).join(",")} slide ${String(c.data.pathSlide)} fly ${String(c.data.pathFly)} arc ${String(c.data.arc)} fanUp ${String(c.data.fanUp)}`);
+          }
+        }
+        const solids = list.filter((g) => g.kind !== "card" && now.has(g.id) && g.where !== "away");
+        for (const c of list) {
+          if (c.kind !== "card") continue;
+          const pts = cardPts.get(c.id);
+          const at = now.get(c.id);
+          if (!pts || !at) continue;
+          const was = before.get(c.id);
+          const moved = was ? Math.hypot(at[0] - was[0], at[1] - was[1], at[2] - was[2]) > 1e-7 : false;
+          const spot = String(c.data.spot ?? "-");
+          const lying = !moved && !c.data.path && c.heldBy === null && c.where === "table";
+          if (!moved && !(lying && (spot === "discards"))) { rest.delete(c.id); continue; }
+          { const dd = drawnOnMove(world, c, tick);
+            if (dd && typeof dd.lift === "number") {
+              const k = c.data.mvKind === "deal" ? "deal" : typeof c.data.mvSeat === "string" ? "other" : "alone";
+              if (dd.lift > added[k]) { added[k] = dd.lift; (added as any)[k + "At"] = `${c.id} at tick ${tick}, ${String(c.data.mvKind)} by ${String(c.data.mvSeat)}, ${((dd.p[1] - 0.74) * 1000).toFixed(1)} mm over the felt`; }
+            }
+            if (dd && (dd.part === "rides" || dd.part === "goes") && 0.74 - dd.p[1] > added.under) { added.under = 0.74 - dd.p[1]; added.underAt = `${c.id} at tick ${tick} ${dd.part}`; }
+          }
+          if (moved && c.data.mvKind === "deal") { const dd = drawnOnMove(world, c, tick); if (dd && dd.part === "goes" && at[1] - 0.74 > lift.most) { lift.most = at[1] - 0.74; lift.tick = tick; lift.card = c.id; } }
+          for (const g of solids) {
+            const gp = now.get(g.id)!;
+            const K = kindOf(g.kind);
+            if (K.size[1] < 0.002) continue;
+            const reach = Math.hypot(K.size[0], K.size[1], K.size[2]) / 2 + 0.06;
+            if (Math.hypot(at[0] - gp[0], at[1] - gp[1], at[2] - gp[2]) > reach) continue;
+            const qi = qInv(qUnit(g.q));
+            let deep = 0;
+            for (const p of pts) {
+              const l = qTurn(qi, [p[0] - gp[0], p[1] - gp[1], p[2] - gp[2]]);
+              // B8026 (ii): a thing stands on the felt, so a card is in it wherever it is under its top (not only near a face).
+              const dy = l[1] < -K.size[1] / 2 - 0.001 ? -1 : K.size[1] / 2 - l[1];
+              const side = K.shape === "disc" ? K.size[0] / 2 - Math.hypot(l[0], l[2]) : Math.min(K.size[0] / 2 - Math.abs(l[0]), K.size[2] / 2 - Math.abs(l[2]));
+              const d = Math.min(dy, side);
+              if (d > deep) deep = d;
+            }
+            if (deep <= MARGIN) continue;
+            const dr = moved ? drawnOnMove(world, c, tick) : null;
+            const part = dr ? dr.part : c.data.path ? "path" : c.heldBy ? "held" : "-";
+            const how = moved ? `moving|${spot}|${String(c.data.mvKind ?? "-")}|${String(c.data.mvSeat ?? c.data.seat ?? "-")}|${part}` : `lying|${spot}`;
+            const key = `${how} IN ${g.kind}${g.owner ? "." + g.owner : ""}`;
+            let s = sums.get(key);
+            if (!s) { s = { ticks: 0, cards: new Set(), deep: 0, deepTick: -1, first: tick, last: tick }; sums.set(key, s); }
+            const fresh = !moved && rest.get(c.id)?.with.has(g.id);
+            if (!fresh) {
+              s.ticks += 1; s.cards.add(`${c.id}@${moved ? String(c.data.pathT0 ?? c.data.mvFirst ?? "") : tick}`); s.last = tick;
+              if (deep > s.deep) { s.deep = deep; s.deepTick = tick; }
+              if (out.length < 4000) out.push(`${tick}\t${c.id}\t${how}\t${g.id}\t${g.kind}\t${(deep * 1000).toFixed(2)}\tcard ${at.map((x) => (x * 1000).toFixed(1)).join(",")}\tthing ${gp.map((x) => (x * 1000).toFixed(1)).join(",")}\tpath ${String(c.data.path === true)} t0 ${String(c.data.pathT0 ?? "-")}`);
+            }
+            if (!moved) { let r = rest.get(c.id); if (!r) { r = { since: tick, with: new Map() }; rest.set(c.id, r); } r.with.set(g.id, deep); }
+          }
+        }
+        before = now;
+      }
+      const lines = [...sums.entries()].sort((a, b) => b[1].ticks - a[1].ticks).map(([k, s]) => `SUM ${k}: ${s.ticks} card-ticks, ${s.cards.size} card-ways, deepest ${(s.deep * 1000).toFixed(2)} mm at tick ${s.deepTick}, ticks ${s.first} to ${s.last}`);
+      const head = `MEASURED zz cardclear, night.first seed ${SEED}, ${ticks} ticks, the three men built, rough, as drawn; margin ${MARGIN * 1000} mm`;
+      lines.unshift(`ADDED over the straight way, the most: dealt ${(added.deal * 1000).toFixed(1)} mm (${added.dealAt}); other stamped ${(added.other * 1000).toFixed(1)} mm (${added.otherAt}); alone ${(added.alone * 1000).toFixed(1)} mm (${added.aloneAt}); UNDER the felt, a card that rides or goes: ${(added.under * 1000).toFixed(2)} mm (${added.underAt})`);
+      lines.unshift(`LIFT the highest a dealt card is drawn over the felt (0.74 m) after a hand lets it go: ${(lift.most * 1000).toFixed(1)} mm, ${lift.card} at tick ${lift.tick}`);
+      console.log([head, ...lines].join("\n"));
+      if (process.env.ZZ_OUT) writeFileSync(process.env.ZZ_OUT, [head, ...lines, ...out].join("\n") + "\n");
+      expect(ticks).toBeGreaterThan(0);
+    } finally {
+      scene.dispose();
+    }
+  }, 900_000);
+});
