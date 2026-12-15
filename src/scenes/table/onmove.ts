@@ -370,7 +370,9 @@ const fromPiece = (px: number, pz: number, ax: number, az: number, bx: number, b
  * stacks and never over it; from the touch it rose where it lay, 25 mm a tick, to 130.0 mm over the felt at
  * tick 69962, hung there 14 ticks until the hold pulled, and came down as it went. No list is made here.
  */
-const outlinesMeet = (p: Vec3, yaw: number, g: Readonly<Thing>, byM: number): boolean => {
+const outlinesMeet = (p: Vec3, yaw: number, g: Readonly<Thing>, byM: number): boolean => meets(p[0], p[2], yaw, g, byM);
+/** `outlinesMeet` for a card whose middle is over (px, pz). */
+const meets = (px: number, pz: number, yaw: number, g: Readonly<Thing>, byM: number): boolean => {
   // The card's two half sides on the felt, turned by `yaw` as `qLying` turns it (either face: the same outline).
   const c = Math.cos(yaw);
   const sn = Math.sin(yaw);
@@ -379,8 +381,8 @@ const outlinesMeet = (p: Vec3, yaw: number, g: Readonly<Thing>, byM: number): bo
   const e2x = sn * (CARD_SIZE[2] / 2);
   const e2z = c * (CARD_SIZE[2] / 2);
   // The thing's middle from the card's.
-  const dx = g.p[0] - p[0];
-  const dz = g.p[2] - p[2];
+  const dx = g.p[0] - px;
+  const dz = g.p[2] - pz;
   let ax = 0;
   let az = 0;
   if (boxed(g)) {
@@ -462,13 +464,40 @@ const carriedOver = (list: readonly Thing[], t: Thing, move: Readonly<HandMove>,
   return Math.max(base, Math.min(need, risen));
 };
 /**
+ * Does the outline of a card that goes straight from `from` to `to` come within `OVER.clearM` of `g`'s on that
+ * way, seen from above? The card is asked as it is turned where it passes the thing: it turns by `turnBy` from
+ * `fromYaw` evenly with the way it has gone (a slide's turn and its way slow together: cards.ts, pathAt; a go
+ * from a hand's the same, `drawnOnMove`). Read every 4 mm of the way on which its reach can touch the thing's.
+ * Until this it was asked by the widest it is on its whole way, with the room counted twice (B8040 (2): "lower
+ * the arc to what clears"). MEASURED on 90867ef1, night.first of seed 2 with the three men built, as drawn (a
+ * probe): card.1, given up from the player's fifth place (148, 418 mm) at tick 12569, slid along x = 148 mm;
+ * his glass stood at (238, 328 mm), its side 19.5 mm clear of the card's as it passed, and the card rose 25
+ * mm a tick to 89.0 mm over the felt beside it. Numbers only, nothing made.
+ */
+const WAY_READ_M = 0.004;
+const comesOverOnWay = (from: Vec3, to: Vec3, whole: number, fromYaw: number, turnBy: number, g: Readonly<Thing>, own: number): boolean => {
+  const ux = (to[0] - from[0]) / whole;
+  const uz = (to[2] - from[2]) / whole;
+  const at = (g.p[0] - from[0]) * ux + (g.p[2] - from[2]) * uz;
+  const reach = reachOf(g) + own + OVER.clearM;
+  const a = Math.max(0, at - reach);
+  const b = Math.min(whole, at + reach);
+  if (a > b) return false;
+  const n = Math.max(1, Math.ceil((b - a) / WAY_READ_M));
+  for (let i = 0; i <= n; i++) {
+    const s = a + ((b - a) * i) / n;
+    if (meets(from[0] + ux * s, from[2] + uz * s, fromYaw + turnBy * (s / whole), g, OVER.clearM)) return true;
+  }
+  return false;
+};
+/**
  * The height a card that goes from `from` to `to` is drawn at when the straight way has it at `p`: `p`'s own,
  * or over what stands there. Only a thing the card's outline can reach on that straight way is gone over
  * (B8040 (2): "lower the arc to what clears"): a bottle that stands beside the way lifts nothing. `lay` says
  * the card lay on the felt at `from`: a thing its outline reached there it lay under or against, and it comes
  * out from under it as it lay, not up through it.
  */
-const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3, lay = false, ticksOn = 0, firstM: number = STEPS.goFirstStepM, firstMostM: number = Infinity): number => {
+const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3, lay = false, ticksOn = 0, firstM: number = STEPS.goFirstStepM, firstMostM: number = Infinity, turnBy: number | null = null): number => {
   const half = halfOf(t);
   const across = acrossOf(t, from, to);
   const own = reachOf(t);
@@ -486,6 +515,8 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
     if (!(over > need)) continue;
     const reach = reachOf(g) + own;
     if (offWay(from, to, g.p[0], g.p[2]) > reachOf(g) + across + OVER.clearM) continue;
+    // A card whose turn on the way is known (`turnBy`) is asked as it is turned where it passes (`comesOverOnWay`).
+    if (turnBy !== null && whole > 0 && !comesOverOnWay(from, to, whole, fin(t.data.fromYaw, 0), turnBy, g, own)) continue;
     if (lay && hyp2(from[0] - g.p[0], from[2] - g.p[2]) <= reach) continue;
     // What it cannot get over it is not thrown up at (B8040 (2): "lower the arc to what clears"): MEASURED on
     // the trial join, night.first of seed 2: a pot piece bound for Donnie was drawn 184.0 mm over its straight
@@ -583,7 +614,9 @@ const aloneOver = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove 
   // stands on it: it is drawn on that arc, and over what stands where the arc is lower. MEASURED on a trial
   // join with the first table's four piles of the pot (727536b9), hand.whole of seeds 2, 5, 9: a card the
   // player gave up lay on a pile of the pot, flew, and came down 1.4 to 5.6 mm in a pot stack by the discards.
-  const y = overWhatStands(list, t, from, pathAt(list, t, pathEnd(t)).p, t.p, true, tick - fin(t.data.pathT0, 0));
+  // A card that only slides turns evenly with its way (cards.ts, pathAt): it is asked as it is turned where it passes a thing.
+  const turnBy = !(fin(t.data.pathFly, 0) > 0) && fin(t.data.turns, 0) === 0 ? fin(t.data.toYaw, 0) - fin(t.data.fromYaw, 0) : null;
+  const y = overWhatStands(list, t, from, pathAt(list, t, pathEnd(t)).p, t.p, true, tick - fin(t.data.pathT0, 0), STEPS.goFirstStepM, Infinity, turnBy);
   return y > t.p[1] ? { p: [t.p[0], y, t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]], part: "goes", hidden: false, lift: y - t.p[1] } : null;
 };
 /**
@@ -663,7 +696,9 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     // in its first tick and was drawn 61.4 to 65.7 mm from the tick before, 8 times in the night.
     const ride = leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? move.ride : 0;
     const firstMost = !isCard && leaves >= steps.touch ? FIRST_RISE_FROM_HAND_M : ride > 0 ? Math.max(OVER.riseMPerM * across, Math.sqrt(Math.max(0, (OVER.stepM - ride) * (OVER.stepM - ride) - across * across))) : Infinity;
-    at.p[1] = overWhatStands(list, t, start, move.to, at.p, false, 0, across, firstMost);
+    // A card that goes on by its own slide (not late on a push's clock) turns evenly with its way, as it is drawn above.
+    const turnBy = isCard && fin(t.data.turns, 0) === 0 && !(move.cutAt === null && steps.arriveBy !== undefined) ? turnOnWay(toYaw - fromYaw, 0) : null;
+    at.p[1] = overWhatStands(list, t, start, move.to, at.p, false, 0, across, firstMost, turnBy);
     if (at.p[1] > flat) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - flat };
   }
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };

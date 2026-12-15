@@ -112,13 +112,28 @@ const CARD_REACH = Math.hypot(CARD.size[0], CARD.size[2]) / 2;
 /** Did the card that lay at `p` reach `g`'s outline there? */
 const tooNear = (p: Vec3, g: Thing): boolean => Math.hypot(p[0] - g.p[0], p[2] - g.p[2]) <= reachOf(g) + CARD_REACH;
 
-interface Read { ways: number; wayTicks: number; inside: string[]; deepest: number; deepestIn: string; longest: number; over: string[]; notLanded: string[]; lying: string[]; lyingTicks: number; most: number; lift: number; near: number; nearIn: number }
+/** The card is read every 2.6 mm; it is over a thing when one of those places is within this of the thing's outline. */
+const OVER_M = 0.005;
+const comesOver = (p: Vec3, q: Thing["q"], g: Thing): boolean => {
+  if (Math.hypot(p[0] - g.p[0], p[2] - g.p[2]) > reachOf(g) + CARD_REACH + OVER_M) return false;
+  const u = qUnit(q);
+  for (let a = 0; a <= 24; a++)
+    for (let b = 0; b <= 34; b++) {
+      const l = qTurn(u, [CARD.size[0] * (a / 24 - 0.5), 0, CARD.size[2] * (b / 34 - 0.5)]);
+      if (outside(g, p[0] + l[0], p[2] + l[2]) <= OVER_M) return true;
+    }
+  return false;
+};
+
+interface Read { ways: number; wayTicks: number; inside: string[]; deepest: number; deepestIn: string; longest: number; over: string[]; notLanded: string[]; lying: string[]; lyingTicks: number; most: number; lift: number; near: number; nearIn: number; higher: string[]; highest: number; lifted: number }
 const readNight = (seed: number, fromRow: boolean | "pile" = false): Read => {
   for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
   const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
   const world: World = night.engine.world;
   const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
-  const r: Read = { ways: 0, wayTicks: 0, inside: [], deepest: 0, deepestIn: "", longest: 0, over: [], notLanded: [], lying: [], lyingTicks: 0, most: 0, lift: 0, near: 0, nearIn: 0 };
+  const r: Read = { ways: 0, wayTicks: 0, inside: [], deepest: 0, deepestIn: "", longest: 0, over: [], notLanded: [], lying: [], lyingTicks: 0, most: 0, lift: 0, near: 0, nearIn: 0, higher: [], highest: 0, lifted: 0 };
+  /** For each way: the ticks it was drawn lifted on, and the highest top (with the room over it) of a thing its outline came over. */
+  const liftsOf = new Map<string, { ticks: { tick: number; y: number; lift: number }[]; over: number }>();
   const was = new Map<string, { p: Vec3; key: string; onWay: boolean }>();
   const seen = new Set<string>();
   /** For each way, the things that stood too near where the card lay when it was given up. */
@@ -190,6 +205,14 @@ const readNight = (seed: number, fromRow: boolean | "pile" = false): Read => {
         if (!seen.has(key)) { seen.add(key); r.ways++; }
         r.wayTicks++;
         r.most = Math.max(r.most, p[1] - TABLE.feltY);
+        const lifts = liftsOf.get(key) ?? { ticks: [], over: -Infinity };
+        liftsOf.set(key, lifts);
+        if (d && typeof d.lift === "number" && d.lift > 0.001) lifts.ticks.push({ tick, y: p[1], lift: d.lift });
+        for (const g of list) {
+          if (g.kind === "card" || !stands(g)) continue;
+          const top = g.p[1] + halfOf(g) + 0.004 + CARD.size[1] / 2;
+          if (top > lifts.over && comesOver(p, q, g)) lifts.over = top;
+        }
       } else r.lyingTicks++;
       const pts = pointsOf(p, q);
       for (const g of list) {
@@ -204,6 +227,13 @@ const readNight = (seed: number, fromRow: boolean | "pile" = false): Read => {
       }
     }
   }
+  for (const [key, lifts] of liftsOf)
+    for (const at of lifts.ticks) {
+      r.lifted++;
+      const off = at.y - Math.max(at.y - at.lift, lifts.over);
+      if (off > r.highest) r.highest = off;
+      if (off > 0.001) r.higher.push(`${key} at tick ${at.tick}: ${(off * 1000).toFixed(1)} mm higher, ${((at.y - TABLE.feltY) * 1000).toFixed(1)} mm over the felt`);
+    }
   return r;
 };
 
@@ -372,20 +402,8 @@ describe("a card that rides a hold is lifted only for a thing its outline comes 
   // not under it. From the touch it rose where it lay, 25 mm a tick, to 130.2 mm over the felt at tick 69962,
   // hung there 14 ticks until the hold pulled, and came down as it went away from the pile. The card was
   // asked at 35 places and the thing's outline grown 12 mm for the places between.
-  /** The card is read every 2.6 mm; it is over a thing when one of those places is within this of the thing's outline. */
-  const OVER_M = 0.005;
   const CLEAR_M = 0.004;
   const UP_M_PER_TICK = 0.025;
-  const comesOver = (p: Vec3, q: Thing["q"], g: Thing): boolean => {
-    if (Math.hypot(p[0] - g.p[0], p[2] - g.p[2]) > reachOf(g) + CARD_REACH + OVER_M) return false;
-    const u = qUnit(q);
-    for (let a = 0; a <= 24; a++)
-      for (let b = 0; b <= 34; b++) {
-        const l = qTurn(u, [CARD.size[0] * (a / 24 - 0.5), 0, CARD.size[2] * (b / 34 - 0.5)]);
-        if (outside(g, p[0] + l[0], p[2] + l[2]) <= OVER_M) return true;
-      }
-    return false;
-  };
   for (const seed of [2, 5, 9]) {
     it(`hand.whole, seed ${seed}, the dealer's two holds not at the cards: no gathered card that rides is over 1 mm higher than ${CLEAR_M * 1000} mm over the top of a thing its outline comes within ${OVER_M * 1000} mm of on its way, less ${UP_M_PER_TICK * 1000} mm for each tick from there`, () => {
       for (const man of MEN) takeAway.push(registerHandSteps(man, sweep));
@@ -439,5 +457,25 @@ describe("a card that rides a hold is lifted only for a thing its outline comes 
       expect(ways.size, "gathered cards read").toBeGreaterThan(10);
       expect(tooHigh.slice(0, 8), `card-ticks higher than what the card comes over (${tooHigh.length})`).toEqual([]);
     });
+  }
+});
+
+describe("a given-up card is lifted only for a thing its outline comes over (B8040, 2)", () => {
+  // MEASURED on 90867ef1, night.first of seed 2 with the three men built, as drawn (a probe, not in the repo):
+  // card.1, given up from the player's fifth place (148, 418 mm) at tick 12569, slid to the discards along
+  // x = 148 mm. His glass stood at (238, 328 mm), its side 19.5 mm clear of the card's as it passed. The card
+  // rose 25 mm a tick to 89.0 mm over the felt, level with the glass's top and beside it, and came down by
+  // tick 12586. The card was asked by the widest it is on its whole way (it turns 17 degrees by the end) and
+  // the 4 mm of room was counted twice.
+  for (const seed of [2, 5, 9]) {
+    for (const fromRow of [false, true] as const) {
+      const which = fromRow ? "the player's five cards given up from his row" : "the hand as the preset plays it";
+      it(`hand.whole, seed ${seed}, made-up hands, ${which}: no given-up card on its way is over 1 mm higher than 4 mm over the top of the highest thing its outline comes within ${OVER_M * 1000} mm of on that way`, () => {
+        const r = readNight(seed, fromRow);
+        console.log(`MEASURED hand.whole, seed ${seed}, made-up hands, ${which}: ${r.ways} given-up cards on their way, ${r.lifted} card-ticks lifted over 1 mm, the highest ${(r.most * 1000).toFixed(1)} mm over the felt; ${r.higher.length} card-ticks over 1 mm higher than what the card comes over, the most ${(r.highest * 1000).toFixed(1)} mm. Headset: UNKNOWN.`);
+        expect(r.ways, "given-up cards read").toBeGreaterThan(2);
+        expect(r.higher.slice(0, 8), `card-ticks higher than what the card comes over (${r.higher.length})`).toEqual([]);
+      });
+    }
   }
 });
