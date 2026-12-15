@@ -204,6 +204,8 @@ const cloneGroupZeroAlloc = (src: THREE.Group): THREE.Group => {
   return cloneNode(src) as THREE.Group;
 };
 
+/** How thick a loose bill is drawn, metres: a sheet thinner than a millimetre is drawn a millimetre thick (geometryOf). */
+const BILL_DRAWN_M = 0.001;
 /** Pre-allocated instance capacities per prop kind so draw() never grows buffers mid-game. */
 const DEFAULT_ROOM: Readonly<Record<string, number>> = {
   card: 52,
@@ -280,6 +282,7 @@ export const BUILT_PARTS: ReadonlySet<string> = new Set([
   "table.side-table",
   "table.side-crate",
   "table.thing.cards",
+  "table.thing.banded-stack",
   "table.thing.roll",
   "table.thing.whiskey-glass",
   "table.thing.whiskey-bottle",
@@ -324,7 +327,6 @@ export const SHOP_DRAWN_PARTS: ReadonlySet<string> = SHOP_DRAWS;
  * written out in its own call: the parts check reads the source for them.
  */
 const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
-  "table.thing.banded-stack": (s, o) => s.standIn("table.thing.banded-stack", o),
   "shop.item.darts": shopDrawsIt("shop.item.darts"),
   // The bought things that are not a second copy of a thing of the table (the lead's ruling, Dec 4, 2026,
   // 4:27 PM MT): the shop's builder writes their rows in kinds.ts; a thing of such a kind draws as its
@@ -1103,6 +1105,21 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
         });
         props.set(kindName, { group: grp });
       }
+    }
+    // A LOOSE BILL IS ONE SHEET OF THE BANDED STACK'S OWN MODEL (Dec 15, 2026; the lead's B8030: "where the real
+    // thing is in the game, take the call out so that the real thing is what loads"). The stack's model is in both
+    // props files (node table.thing.banded-stack) and is what a stack draws; the kind `bill` is of the same part
+    // and had no model, so its plain box was flagged as that part's stand-in on every page. It is drawn from the
+    // stack's shape, pressed to the millimetre a sheet is drawn at, in the stack's own paper. NOT A BILL OF ITS
+    // OWN: the band's print is on the sheet as it is on the stack. No thing of the kind `bill` is made anywhere
+    // under src/ today (searched Dec 15, 2026: kinds.ts has the row, draw() keeps room for 64, nothing makes one),
+    // so no player sees this sheet until something does.
+    const stackProp = props.get("stack");
+    if (stackProp?.geometry && stackProp.material && !props.has("bill")) {
+      const sheet = stackProp.geometry.clone();
+      sheet.scale(1, BILL_DRAWN_M / KINDS.stack.size[1], 1);
+      ensureBounds(sheet);
+      props.set("bill", { geometry: sheet, material: stackProp.material });
     }
     // Dispose temporary source geometries/materials (and any unreferenced textures) from propsGltf.scene.
     propsGltf.scene.traverse((obj) => {
