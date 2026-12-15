@@ -27,6 +27,17 @@
 // asked against every thing that stands at rest on the table and is no money, card, bill or card of words. A
 // point is IN a thing when it is inside the thing's outline seen from above and under its top.
 //   6. no piece of the pot on its way is over 1 mm in such a thing.
+//
+// AND WHAT STANDS ONE STEP FROM THE POT, AND WHAT THEY CANNOT GET OVER (the same item; seen on a trial join with
+// the first table's four piles of the pot, 727536b9, where rows of 6 went red: a piece was 6.5 mm in the
+// ashtray on its first step, and in night.first of seed 2 a piece bound for Donnie was drawn 184.0 mm over its
+// straight way beside his whiskey bottle, 280 mm high, and was still under its top). Two more nights a seed,
+// the pot pushed to the player, a thing set down by this file on the tick of the push:
+//   7. the ashtray, on the pieces' way, as near the pot as it stands 2 mm clear of every piece that lies in
+//      it: no piece on its way is over 1 mm in it or in any thing;
+//   8. the whiskey bottle, beside the way, 2 mm clear of every place a piece is drawn at on a night without
+//      it: every piece is drawn on every tick where it is drawn on the night without it (it is not thrown up
+//      at what it cannot get over), and none is over 1 mm in a thing.
 // Ticks are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -39,6 +50,7 @@ import { drawnOnMove } from "../src/scenes/table/onmove";
 import { potOf, potTo, stacksWorth } from "../src/scenes/table/money";
 import { kindOf, qTurn, qUnit } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
+import { groundAt } from "../src/scenes/table/things";
 
 const clock = clockNumbers();
 const MEN: ManName[] = ["Sal", "Vince", "Donnie"];
@@ -98,15 +110,27 @@ const stands = (g: Thing): boolean => g.where === "table" && g.heldBy === null &
 
 interface Piece { nth: number; t0: number; left: number; alone: boolean; last: Vec3; ended: boolean }
 interface Move { key: string; first: number; pieces: Map<string, Piece> }
-interface Read { moves: Move[]; over: string[]; longest: number; notLanded: string[]; pushedAt: number; inside: string[]; deepest: number; deepestIn: string; wayTicks: number; highest: number }
+interface Read { moves: Move[]; over: string[]; longest: number; notLanded: string[]; pushedAt: number; inside: string[]; deepest: number; deepestIn: string; wayTicks: number; highest: number; drawn: Map<string, Vec3>; under: [number, number][]; setAt: string }
+/** A thing this file sets down on the tick of the push: the ashtray one step from the pot, or the whiskey bottle at a place given. */
+type SetDown = { ashtray: true } | { bottleAt: [number, number] };
+/** Sets a thing that stands at rest down at (x, z) on the top there, at rest. */
+const setDown = (g: Thing, x: number, z: number) => {
+  g.p = [x, groundAt(x, z).y + kindOf(g.kind).size[1] / 2, z];
+  g.q = [0, 0, 0, 1];
+  g.v = [0, 0, 0];
+  g.w = [0, 0, 0];
+  g.asleep = true;
+  g.where = "table";
+  g.heldBy = null;
+};
 
-const readNight = (seed: number, to: "You" | "Vince"): Read => {
+const readNight = (seed: number, to: "You" | "Vince", set?: SetDown): Read => {
   for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
   const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
   const world: World = night.engine.world;
   const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
   const moves = new Map<string, Move>();
-  const r: Read = { moves: [], over: [], longest: 0, notLanded: [], pushedAt: -1, inside: [], deepest: 0, deepestIn: "", wayTicks: 0, highest: 0 };
+  const r: Read = { moves: [], over: [], longest: 0, notLanded: [], pushedAt: -1, inside: [], deepest: 0, deepestIn: "", wayTicks: 0, highest: 0, drawn: new Map(), under: [], setAt: "" };
   for (let n = 0; n < ticks; n++) {
     night.engine.step(1);
     const tick = world.tick;
@@ -116,6 +140,30 @@ const readNight = (seed: number, to: "You" | "Vince"): Read => {
       if (pot.length >= 6 && pot.every((t) => t.where === "table" && t.heldBy === null && !t.data.path)) {
         potTo(world.things, to, pot.reduce((sum, t) => sum + stacksWorth(t), 0), tick, clock, { seat: to === "You" ? (config.game.dealer as ManName) : to, kind: "pot" });
         r.pushedAt = tick;
+        if (set && "ashtray" in set) {
+          // On the pieces' way (from the middle of where they lie toward the middle of where they go), as near
+          // as its outline is 2 mm clear of every point of every piece where it lies.
+          const g = list.find((x) => x.kind === "ashtray")!;
+          const cx = pot.reduce((sum, t) => sum + t.p[0], 0) / pot.length;
+          const cz = pot.reduce((sum, t) => sum + t.p[2], 0) / pot.length;
+          const lx = pot.reduce((sum, t) => sum + Number(t.data.toX), 0) / pot.length;
+          const lz = pot.reduce((sum, t) => sum + Number(t.data.toZ), 0) / pot.length;
+          const len = Math.hypot(lx - cx, lz - cz);
+          const pts = pot.flatMap((t) => pointsOf(t, t.p, t.q));
+          const radius = kindOf("ashtray").size[0] / 2;
+          for (let d = 0.03; d < len; d += 0.001) {
+            const x = cx + ((lx - cx) / len) * d;
+            const z = cz + ((lz - cz) / len) * d;
+            if (pts.every((p) => Math.hypot(p[0] - x, p[2] - z) >= radius + 0.002)) {
+              setDown(g, x, z);
+              r.setAt = `the ashtray ${(d * 1000).toFixed(0)} mm from the middle of the pot's pieces`;
+              break;
+            }
+          }
+        } else if (set) {
+          setDown(list.find((x) => x.kind === "whiskey_bottle")!, set.bottleAt[0], set.bottleAt[1]);
+          r.setAt = `the whiskey bottle at ${(set.bottleAt[0] * 1000).toFixed(0)}, ${(set.bottleAt[1] * 1000).toFixed(0)} mm`;
+        }
       }
     } else if (tick > r.pushedAt + 400) break;
     for (const t of list) {
@@ -143,6 +191,8 @@ const readNight = (seed: number, to: "You" | "Vince"): Read => {
         r.wayTicks++;
         r.highest = Math.max(r.highest, p[1] - TABLE.feltY);
         const pts = pointsOf(t, p, d ? d.q : t.q);
+        r.drawn.set(`${t.id} ${tick - r.pushedAt}`, p);
+        for (const point of pts) r.under.push([point[0], point[2]]);
         for (const g of list) {
           if (!stands(g) || Math.hypot(g.p[0] - p[0], g.p[2] - p[2]) > 0.3) continue;
           const deep = deepIn(pts, g);
@@ -218,5 +268,59 @@ describe("the pot's pieces go over what stands on the felt (B8026, 4 iii)", () =
         expect(r.over.slice(0, 8), "steps over 60 mm").toEqual([]);
       });
     }
+  }
+});
+
+describe("the pot's pieces by what stands one step from the pot and by what they cannot get over (B8026, 4 iii)", () => {
+  for (const seed of [2, 5, 9]) {
+    it(`hand.whole, seed ${seed}, a made-up giver with no steps for a pot, the pot pushed to the player, the ashtray set down on the pieces' way 2 mm clear of the pieces that lie in the pot: no piece on its way is over 1 mm in a thing, and none steps over 60 mm in a tick`, () => {
+      const r = readNight(seed, "You", { ashtray: true });
+      const things = new Set(r.inside.map((s) => s.split(" in ")[1]!.split(" at ")[0]));
+      console.log(`MEASURED hand.whole, seed ${seed}, the pot pushed to the player on tick ${r.pushedAt}, ${r.setAt}: ${r.wayTicks} piece-ticks on the way; ${r.inside.length} piece-ticks over 1 mm in a thing (${[...things].join(", ") || "none"}); deepest ${(r.deepest * 1000).toFixed(2)} mm${r.deepestIn ? ` in ${r.deepestIn}` : ""}; longest step ${(r.longest * 1000).toFixed(2)} mm; highest over the felt ${(r.highest * 1000).toFixed(1)} mm`);
+      expect(r.setAt, "the ashtray was set down").not.toBe("");
+      expect(r.wayTicks, "piece-ticks read").toBeGreaterThan(6);
+      expect(r.inside.slice(0, 8), "piece-ticks in a thing on the way").toEqual([]);
+      expect(r.over.slice(0, 8), "steps over 60 mm").toEqual([]);
+    });
+    it(`hand.whole, seed ${seed}, a made-up giver with no steps for a pot, the pot pushed to the player, the whiskey bottle set down beside the way 2 mm clear of every place a piece is drawn at without it: every piece is drawn where it is drawn without the bottle, and none is over 1 mm in a thing`, () => {
+      const without = readNight(seed, "You");
+      while (takeAway.length) takeAway.pop()!();
+      forgetNoSteps();
+      // Beside the middle of the longest way, on its left, as near as the bottle's outline is 2 mm clear of every point of every piece on every tick.
+      const ids = [...new Set([...without.drawn.keys()].map((k) => k.split(" ")[0]!))];
+      let best: Vec3[] = [];
+      for (const id of ids) {
+        const way = [...without.drawn.entries()].filter(([k]) => k.split(" ")[0] === id).sort((a, b) => Number(a[0].split(" ")[1]) - Number(b[0].split(" ")[1])).map(([, p]) => p);
+        if (way.length > 1 && (best.length < 2 || Math.hypot(way[way.length - 1]![0] - way[0]![0], way[way.length - 1]![2] - way[0]![2]) > Math.hypot(best[best.length - 1]![0] - best[0]![0], best[best.length - 1]![2] - best[0]![2]))) best = way;
+      }
+      expect(best.length, "ticks of the longest way").toBeGreaterThan(3);
+      const a = best[0]!, b = best[best.length - 1]!;
+      const len = Math.hypot(b[0] - a[0], b[2] - a[2]);
+      const mid: [number, number] = [(a[0] + b[0]) / 2, (a[2] + b[2]) / 2];
+      const side: [number, number] = [-(b[2] - a[2]) / len, (b[0] - a[0]) / len];
+      const radius = kindOf("whiskey_bottle").size[0] / 2;
+      let at: [number, number] | null = null;
+      for (let d = 0.02; d < 0.4 && !at; d += 0.001) {
+        const x = mid[0] + side[0] * d;
+        const z = mid[1] + side[1] * d;
+        if (without.under.every((p) => Math.hypot(p[0] - x, p[1] - z) >= radius + 0.002)) at = [x, z];
+      }
+      expect(at, "a place for the bottle beside the way").not.toBeNull();
+      const r = readNight(seed, "You", { bottleAt: at! });
+      const moved: string[] = [];
+      let most = 0;
+      for (const [key, p] of r.drawn) {
+        const was = without.drawn.get(key);
+        const off = was ? Math.hypot(p[0] - was[0], p[1] - was[1], p[2] - was[2]) : Infinity;
+        if (off > most) most = off;
+        if (off > 1e-9) moved.push(`${key.split(" ")[0]} at tick ${r.pushedAt + Number(key.split(" ")[1])}: ${Number.isFinite(off) ? (off * 1000).toFixed(2) + " mm from where it is drawn without the bottle" : "not on its way without the bottle"}`);
+      }
+      console.log(`MEASURED hand.whole, seed ${seed}, the pot pushed to the player on tick ${r.pushedAt}, ${r.setAt} (${(Math.min(...without.under.map((p) => Math.hypot(p[0] - at![0], p[1] - at![1]))) * 1000 - radius * 1000).toFixed(2)} mm clear of the nearest place a piece is drawn at): ${r.drawn.size} piece-ticks on the way, ${without.drawn.size} without the bottle; ${moved.length} drawn elsewhere than without it, the furthest ${Number.isFinite(most) ? (most * 1000).toFixed(2) : "-"} mm; highest over the felt ${(r.highest * 1000).toFixed(1)} mm, without the bottle ${(without.highest * 1000).toFixed(1)} mm; ${r.inside.length} piece-ticks over 1 mm in a thing; longest step ${(r.longest * 1000).toFixed(2)} mm`);
+      expect(r.pushedAt, "the tick of the push").toBe(without.pushedAt);
+      expect(r.drawn.size, "piece-ticks on the way").toBe(without.drawn.size);
+      expect(moved.slice(0, 8), "pieces drawn elsewhere than without the bottle").toEqual([]);
+      expect(r.inside.slice(0, 8), "piece-ticks in a thing on the way").toEqual([]);
+      expect(r.over.slice(0, 8), "steps over 60 mm").toEqual([]);
+    });
   }
 });
