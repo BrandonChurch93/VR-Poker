@@ -3780,3 +3780,23 @@ edge bleed 5 px in.
 Default begun: the 30-line state.
 Root free 1859 MB. No bar MET. Nothing named, offered or laid; M not
 placed. By pgrep nothing runs.
+
+## Mail on B8017 (its default done; my own default: the kept felt-at-0 reads), words committed before sending, 6:01 PM MT Dec 14
+
+(147 words by wc -w)
+
+Second builder, 6:01 PM MT Dec 14. B8017's list and default done; then my
+own default, by file. No start.
+MISSES. A third heading over 76 columns failed my gate, before a commit.
+This mail took three drafts over the limit and the 5:56 PM one took one;
+none committed.
+Default: 537bcfcb4, 29 lines: the state for a next builder. Item 408:
+ff1a9b784.
+Own default, f2bcf1f5f, 8 lines: my kept felt-at-0 reads hold ROUGH at
+rest, the twin and M, not Z; boxes on cheek and jaw, none on the under.
+Before tone, felt at 0, M is the paint laid with the knee pressed again,
+within 0.003: the gap there is the felt lamp's gate. The under on Z: NOT
+READ. F439 stood.
+I stop until ruled.
+Root free 1857 MB. No bar MET. Nothing named, offered or laid; M not
+placed. By pgrep nothing runs.
