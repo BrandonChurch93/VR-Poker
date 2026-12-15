@@ -2,7 +2,7 @@
 // or tools/keyboardpass.mjs counts only when it is of this commit; a red line fails the row; none makes it PASS.
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of tools/
-import { pageEvidence, rowOf, STILLS_LACK, KEYBOARD_LACK, REVIEW_LACK, MODES_LACK, MODES_STILLS } from "../tools/lib/qa-page.mjs";
+import { pageEvidence, rowOf, STILLS_LACK, KEYBOARD_LACK, REVIEW_LACK, MODES_LACK, MODES_STILLS, SLOW_LACK } from "../tools/lib/qa-page.mjs";
 // @ts-expect-error a plain module of tools/
 import { ROWS } from "../tools/lib/qa-rows.mjs";
 
@@ -117,5 +117,31 @@ describe("rows 16 and 17's evidence from the page tools' records", () => {
     expect(red.lines[0]).toMatch(/: FAIL\s/);
     // The other rows keep their rule: a line that is not PASS fails the row.
     expect(pageEvidence(17, keyboard({ lines: [{ state: "NOT MEASURED", name: "x", words: "y" }] }), HEAD).red).toBe(true);
+  });
+
+  it("row 20: the slowed-network test takes the lack away; what it does not measure stands as a lack in its own words", () => {
+    const slow = (over = {}) => ({
+      what: "kit/09-QA-GAUNTLET.md, row 20: Loading, a test with the network slowed",
+      commit: HEAD,
+      from: "this tree's dist",
+      liveAddress: false,
+      stills: ["out/slow.loading.1.png"],
+      lines: [
+        { state: "PASS", name: "the network was slowed, in a real browser", words: "1579 kbit/s" },
+        { state: "PASS", name: "No line is called before its sound and face are loaded", words: "41 lines" },
+        { state: "NOT MEASURED", name: "no man is seen frozen while something loads", words: "for an eye" },
+      ],
+      ...over,
+    });
+    expect(ROWS.find((r: { n: number }) => r.n === 20).lacks).toContain(SLOW_LACK);
+    expect(rowOf(slow())).toBe(20);
+    expect(pageEvidence(20, null, HEAD)).toEqual({ lines: [], lacks: [SLOW_LACK], red: false });
+    const e = pageEvidence(20, slow(), HEAD);
+    expect(e.red).toBe(false);
+    expect(e.lacks).toEqual(["no man is seen frozen while something loads (not measured by tools/slownet.mjs)"]);
+    expect(e.lines[2]).toBe("no man is seen frozen while something loads: NOT MEASURED, for an eye");
+    const red = pageEvidence(20, slow({ lines: [{ state: "FAIL", name: "No line is called before its sound and face are loaded", words: "3 called too soon" }] }), HEAD);
+    expect(red.red).toBe(true);
+    expect(red.lines[0]).toMatch(/: FAIL\s/);
   });
 });

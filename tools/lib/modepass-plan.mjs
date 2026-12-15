@@ -36,7 +36,7 @@ export const probeLine = (p, words = { title: "VR Poker frame-time probe", mean:
   }
   if (p.clipboard !== text) return { state: FAIL, name, words: `after a real click on "${p.buttonBefore ?? "the button"}" the clipboard holds ${p.clipboard.length} characters, not the field's ${text.length}` };
   if (p.button !== words.copied) return { state: FAIL, name, words: `the text was copied, but the button says "${p.button}", not "${words.copied}"` };
-  return { state: PASS, name, words: `after a real click on "Sit down" the page says "${p.say}"; the field holds ${lines.length} lines of plain text ("${mean}"), read-only ${p.readOnly ? "yes" : "no"}, and selects whole (${p.selected} characters); a real click on "${p.buttonBefore}" put the same ${text.length} characters on the clipboard and the button says "${p.button}"` };
+  return { state: PASS, name, words: `${p.query ?? "?mode=probe"} opened${/tier=/.test(p.query ?? "") ? " (a tier named in the address: the probe of the tier the page takes of itself was not run to its end)" : ""}; after a real click on "Sit down" the page says "${p.say}"${p.probeSeconds ? ` (${p.probeSeconds} s after the press, a measure)` : ""}; the field holds ${lines.length} lines of plain text ("${mean}"), read-only ${p.readOnly ? "yes" : "no"}, and selects whole (${p.selected} characters); a real click on "${p.buttonBefore}" put the same ${text.length} characters on the clipboard and the button says "${p.button}"` };
 };
 
 /**

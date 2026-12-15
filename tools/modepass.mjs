@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node tools/modepass.mjs [--address URL] [--men Sal,Vince,Donnie] [--rows N] [--out DIR]
+// node tools/modepass.mjs [--address URL] [--tier NAME] [--probe-minutes N] [--men Sal,Vince,Donnie] [--rows N] [--out DIR]
 // kit/09-QA-GAUNTLET.md, row 19: "`?mode=probe` and `?mode=face` | `probe` ends in text that can be copied;
 // the face viewer plays any line of any man, stepped and smooth | Stills".
 //
@@ -7,7 +7,9 @@
 // machine; with one it opens that address.
 //   probe: `?mode=probe` is opened, "Sit down" is pressed by a real click, and the tool waits for the page to say
 //     the probe is done. The text is read from its field; the field is selected; the page's own "Copy the text"
-//     is pressed by a real click and the clipboard is read back. A still.
+//     is pressed by a real click and the clipboard is read back. A still. The probe measures its frames at the
+//     speed this machine draws them: --probe-minutes N (30) is how long the tool waits for its end, and --tier
+//     NAME adds &tier=NAME to the address (the record says so) where the tier the page takes is too slow here.
 //   face: `?mode=face&man=<man>` is opened for each man. EVERY row the viewer's own list holds for him is set
 //     through the viewer (window.vrPoker.viewer(): setLine, setStepped, at, draw, face), stepped and smooth, and
 //     read at a quarter, a half and three quarters of its length and at two ticks that follow each other inside
@@ -26,7 +28,7 @@ import { UsageError, main, parse, whole, shown, oneLine } from "./lib/cli.mjs";
 import { machine, mountainTime, commit, dirty, workDir, config as readConfig } from "./lib/paths.mjs";
 import { MEN, modeLines, lastLine } from "./lib/modepass-plan.mjs";
 
-export const USAGE = "Usage: node tools/modepass.mjs [--address URL] [--men Sal,Vince,Donnie] [--rows N] [--out DIR]";
+export const USAGE = "Usage: node tools/modepass.mjs [--address URL] [--tier NAME] [--probe-minutes N] [--men Sal,Vince,Donnie] [--rows N] [--out DIR]";
 const CHUNK = 30;
 
 /** In the page: sets each row and reads the face the viewer shows. Runs inside the browser. */
@@ -68,12 +70,15 @@ const sweep = async ({ ids, tickHz, lengths }) => {
 };
 
 const run = async (argv) => {
-  const o = parse(argv, { valued: ["address", "men", "rows", "out"] });
+  const o = parse(argv, { valued: ["address", "tier", "probe-minutes", "men", "rows", "out"] });
   if (o._.length) throw new UsageError(`Not understood: ${o._.join(" ")}`);
   const men = o.men ? String(o.men).split(",").map((s) => s.trim()).filter(Boolean) : MEN;
   const strangers = men.filter((m) => !MEN.includes(m));
   if (strangers.length) throw new UsageError(`--men takes ${MEN.join(", ")}, not ${strangers.join(", ")}.`);
   const most = o.rows === undefined ? null : whole(o.rows, "rows", 1);
+  const probeMinutes = o["probe-minutes"] === undefined ? 30 : whole(o["probe-minutes"], "probe-minutes", 1, 600);
+  if (o.tier !== undefined && !/^[a-z]+$/.test(String(o.tier))) throw new UsageError(`--tier is a tier's name, not ${o.tier}.`);
+  const probeQuery = `mode=probe${o.tier ? `&tier=${o.tier}` : ""}`;
   const config = readConfig();
   const tickHz = config.clock.tickHz;
   const outDir = o.out ? resolve(o.out) : workDir("modepass");
@@ -103,7 +108,7 @@ const run = async (argv) => {
     page.setDefaultTimeout(240000);
     const errors = [];
     page.on("pageerror", (e) => errors.push(oneLine(e)));
-    const p = { asked: urlOf("mode=probe"), errors };
+    const p = { asked: urlOf(probeQuery), query: `?${probeQuery}`, errors };
     try {
       await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch((e) => void (p.permission = oneLine(e)));
       await page.goto(p.asked, { waitUntil: "load", timeout: 120000 });
@@ -111,7 +116,9 @@ const run = async (argv) => {
       await page.evaluate(() => window.vrPoker.ready);
       await page.waitForFunction(() => document.getElementById("sit") && document.getElementById("sit").disabled !== true && document.body.dataset.page === "first");
       await page.click("#sit");
-      await page.waitForFunction(() => document.getElementById("probe")?.dataset.done === "1", null, { timeout: 600000 });
+      const pressed = Date.now();
+      await page.waitForFunction(() => document.getElementById("probe")?.dataset.done === "1", null, { timeout: probeMinutes * 60000, polling: 1000 });
+      p.probeSeconds = Math.round((Date.now() - pressed) / 100) / 10;
       Object.assign(
         p,
         await page.evaluate(() => {
@@ -228,10 +235,16 @@ const run = async (argv) => {
           const viewer = await window.vrPoker.viewer();
           const list = [];
           const from = performance.now();
+          // Until the press is answered the viewer still shows the instant the still was taken at: that is
+          // not the row playing, and it is left out. The row plays from its start once its sound has answered.
+          const held = viewer.face();
+          const heldAt = held ? `${held.line.state} ${held.line.frame}` : "";
+          let let_go = false;
           let was = false;
           while (performance.now() - from < ms) {
             const f = viewer.face();
-            if (f) {
+            if (f && (let_go || `${f.line.state} ${f.line.frame}` !== heldAt)) {
+              let_go = true;
               const s = { state: f.line.state, frame: Math.round(f.line.frame * 100) / 100 };
               const last = list[list.length - 1];
               if (!last || last.state !== s.state || last.frame !== s.frame) list.push(s);
