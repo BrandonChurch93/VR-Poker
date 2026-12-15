@@ -1,17 +1,21 @@
 # B8020 4 (iii), mend 2: THE HAIR'S COLOUR (his hair, brows and moustache are aubergine in the game; the approved pictures show a warm
 # dark brown, lighter). Reads a tree's built head pair (IN=, with _PART), writes OUT/donnie-head.{film,rough}.scratch.glb and <out.json>.
-# Types nothing in a tree. HOW (linear light): a hair texel's colour is multiplied by G = (r, g, b).
+# Types nothing in a tree. HOW (linear light): a hair texel's colour is multiplied by G = (r, g, b); a hair-coloured texel of the face's
+# own triangles (brows, moustache, scalp) by G0: the page draws the same paint redder there (measured on stills), so it takes its own.
+# GF is the film hair picture's own gain (the film's hair mesh draws a little darker than the rough's hair under the same gain).
 #   film: the hair's own picture (donnie_clay_hair-colour.film), every texel; and in the face's picture the brows, moustache and scalp;
 #   rough: in the face's picture, the dark texels under the hair's triangles (_PART 6, grown by 2), and the brows, moustache and scalp.
 # In the face's picture a texel's share of hair is a = dark(lum) * purple(blue over green): dark = 1 under LUM0, 0 over LUM1; purple = 0 under
 # 0.92, 1 over 1.06 (his skin's blue over green is under 0.95, every dark patch of his paint is over 1.04). A texel that is part hair
-# (an edge) gets that share of the change: new = old + a * (G - 1) * (a * old + (1 - a) * H0), H0 = the median hair texel.
-# usage: python3 -B b8020.hair.py <out.json> TREE= IN= OUT= G=2.2,2.6,2.4 [LUM0=0.09] [LUM1=0.20]
+# (an edge: within EDGE texels at 1024 of an all-hair texel, its share read from its lightness between the hair's and the lightest texel
+# near it) gets that share of the change: new = old + a * (G - 1) * h, h = old where old is no lighter than 1.5 times the median hair
+# texel, else old scaled down to that lightness. So no dark rim is left and no light one is made.
+# usage: python3 -B b8020.hair.py <out.json> TREE= IN= OUT= G=2.2,2.6,2.4 [G0=as G] [GF=as G] [LUM0=0.09] [LUM1=0.20]
 import io, os, sys, json, struct, hashlib
 import numpy as np, cv2
 from PIL import Image, JpegImagePlugin
 fout = sys.argv[1]; arg = dict(a.split("=", 1) for a in sys.argv[2:]); sys.path.insert(0, os.path.join(arg["TREE"], "pipeline/mouth")); import glbio
-G = np.array([float(t) for t in arg["G"].split(",")]); LUM0 = float(arg.get("LUM0", "0.09")); LUM1 = float(arg.get("LUM1", "0.20"))
+G = np.array([float(t) for t in arg["G"].split(",")]); G0 = np.array([float(t) for t in arg.get("G0", arg["G"]).split(",")]); GF = np.array([float(t) for t in arg.get("GF", arg["G"]).split(",")]); LUM0 = float(arg.get("LUM0", "0.09")); LUM1 = float(arg.get("LUM1", "0.20")); EDGE = float(arg.get("EDGE", "2"))
 lin = lambda s: np.where(s / 255.0 <= 0.04045, s / 255.0 / 12.92, ((s / 255.0 + 0.055) / 1.055) ** 2.4); W = np.array([0.2126, 0.7152, 0.0722]); sha = lambda b: hashlib.sha256(b).hexdigest()
 def ss(a, b, x):
     t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -34,7 +38,7 @@ def swap(raw, new):
     O += b"\0" * ((-len(O)) % 4); J["buffers"][0]["byteLength"] = len(O); js = json.dumps(J, separators=(",", ":")).encode(); js += b" " * ((-len(js)) % 4)
     return b"glTF" + struct.pack("<II", 2, 12 + 8 + len(js) + 8 + len(O)) + struct.pack("<I", len(js)) + b"JSON" + js + struct.pack("<I", len(O)) + b"BIN\x00" + bytes(O)
 if __name__ == "__main__":
-    out = {"what": "B8020 4 (iii) mend 2: the hair's colour: hair, brows, moustache and scalp texels multiplied by G in linear light", "G": list(G), "LUM0, LUM1": [LUM0, LUM1], "tiers": {}}; os.makedirs(arg["OUT"], exist_ok=True)
+    out = {"what": "B8020 4 (iii) mend 2: the hair's colour: hair, brows, moustache and scalp texels multiplied by G in linear light", "G (the hair, rough: the face's picture under _PART 6)": list(G), "GF (the hair, film: its own picture)": list(GF), "G0 (brows, moustache, scalp: the face's own triangles)": list(G0), "LUM0, LUM1": [LUM0, LUM1], "tiers": {}}; os.makedirs(arg["OUT"], exist_ok=True)
     for tier in ("film", "rough"):
         path = os.path.join(arg["IN"], f"public/assets/men/donnie-head.{tier}.glb"); raw = open(path, "rb").read(); g, b = glbio.load(path); D = glbio.read_draw(g, b, "head"); At = D["attrs"]
         uv = At["TEXCOORD_0"]; part = np.round(At["_PART"][:, 0]).astype(int); idx = np.asarray(glbio.acc(g, b, D["prim"]["indices"])).reshape(-1, 3).astype(np.int64)
@@ -42,7 +46,11 @@ if __name__ == "__main__":
         im = Image.open(io.BytesIO(bytes(glbio.image_bytes(g, b, ii)))); a8 = np.asarray(im.convert("RGB")).copy(); H, Wd = a8.shape[:2]; L = lin(a8.astype(np.float64)); lum = L @ W
         a = (1 - ss(LUM0, LUM1, lum)) * ss(0.92, 1.06, L[..., 2] / np.maximum(L[..., 1], 1e-4)); m6 = np.zeros((H, Wd), np.uint8); t6 = idx[(part[idx] == 6).all(1)]
         if len(t6): cv2.fillPoly(m6, [np.round(p).astype(np.int32) for p in np.stack([uv[t6, 0] * Wd, uv[t6, 1] * H], -1)], 1); m6 = cv2.dilate(m6, np.ones((5, 5), np.uint8)); a = np.maximum(a, m6 * (1 - ss(LUM0, LUM1, lum)))
-        H0 = np.median(L[a > 0.98], 0); A = a[..., None]; nl = L + A * (G - 1) * (A * L + (1 - A) * H0); ch = a > 0.004; n8 = a8.copy(); n8[ch] = enc(nl[ch]); nb = save(im, n8); new[ii] = nb
+        GG = np.where(m6[..., None] > 0, G, G0); H0 = np.median(L[a > 0.98], 0); lH = float(H0 @ W); sc = Wd / 1024.0
+        # an edge texel (within EDGE texels of an all-hair texel) is part hair by its lightness alone, between the hair's and the lightest texel near it
+        near = cv2.dilate((a > 0.98).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(round(EDGE * sc)) + 1,) * 2)) > 0; k = 2 * int(round(3 * sc)) + 1; top = cv2.dilate(lum.astype(np.float32), np.ones((k, k), np.uint8)).astype(np.float64)
+        a = np.maximum(a, near * np.clip((top - lum) / np.maximum(top - lH, 1e-3), 0, 1) * (top > 2 * lH)); A = a[..., None]
+        nl = L + A * (GG - 1) * L * np.minimum(1, 1.5 * lH / np.maximum(lum, 1e-4))[..., None]; ch = a > 0.004; n8 = a8.copy(); n8[ch] = enc(nl[ch]); nb = save(im, n8); new[ii] = nb
         d8 = np.asarray(Image.open(io.BytesIO(nb)).convert("RGB")); dL = lin(d8.astype(np.float64)); full = a > 0.98
         o["the face's picture"] = {"name": g["images"][ii].get("name"), "px": [Wd, H], "texels: all hair (share over 0.98), part hair, under the hair's triangles": [int(full.sum()), int((ch & ~full).sum()), int(m6.sum())],
                                   "the median hair texel, 0 to 255: before, after": [[int(v) for v in np.median(a8[full], 0)], [int(v) for v in np.median(d8[full], 0)]], "its lightness: after over before": round(float(np.median(dL[full] @ W) / np.median(L[full] @ W)), 4),
@@ -50,8 +58,8 @@ if __name__ == "__main__":
         ys, xs = np.nonzero(ch); Image.fromarray(np.concatenate([a8, d8, np.repeat((a[..., None] * 255).astype(np.uint8), 3, 2)], 1)).resize((1536 * 3 // 2, 768), Image.LANCZOS).save(os.path.join(arg["OUT"], f"face-paint.{tier}.png"))
         for i, x in enumerate(g["images"]):
             if "hair-colour" in (x.get("name") or ""):
-                hm = Image.open(io.BytesIO(bytes(glbio.image_bytes(g, b, i)))); h8 = np.asarray(hm.convert("RGB")); hn = enc(lin(h8.astype(np.float64)) * G); hb = save(hm, hn); new[i] = hb; e8 = np.asarray(Image.open(io.BytesIO(hb)).convert("RGB"))
-                o["the hair's picture"] = {"name": x.get("name"), "px": list(hm.size), "median, 0 to 255: before, after": [[int(v) for v in np.median(h8.reshape(-1, 3), 0)], [int(v) for v in np.median(e8.reshape(-1, 3), 0)]], "texels with a channel over 1.0 before the clip": int(((lin(h8.astype(np.float64)) * G).max(-1) > 1).sum())}
+                hm = Image.open(io.BytesIO(bytes(glbio.image_bytes(g, b, i)))); h8 = np.asarray(hm.convert("RGB")); hn = enc(lin(h8.astype(np.float64)) * GF); hb = save(hm, hn); new[i] = hb; e8 = np.asarray(Image.open(io.BytesIO(hb)).convert("RGB"))
+                o["the hair's picture"] = {"name": x.get("name"), "px": list(hm.size), "median, 0 to 255: before, after": [[int(v) for v in np.median(h8.reshape(-1, 3), 0)], [int(v) for v in np.median(e8.reshape(-1, 3), 0)]], "texels with a channel over 1.0 before the clip": int(((lin(h8.astype(np.float64)) * GF).max(-1) > 1).sum())}
         glb = swap(raw, new); dst = os.path.join(arg["OUT"], f"donnie-head.{tier}.scratch.glb"); open(dst, "wb").write(glb); g2, b2 = glbio.load(dst)
         o["out"] = [sha(glb)[:12], len(glb)]; o["accessors the same"] = [int(sum(np.array_equal(np.asarray(glbio.acc(g, b, i)), np.asarray(glbio.acc(g2, b2, i))) for i in range(len(g["accessors"])))), len(g["accessors"])]
         o["pictures the same"] = [bytes(glbio.image_bytes(g, b, i)) == bytes(glbio.image_bytes(g2, b2, i)) for i in range(len(g["images"]))]; out["tiers"][tier] = o; print(tier, json.dumps(o))
