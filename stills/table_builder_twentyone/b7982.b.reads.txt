@@ -140,3 +140,13 @@ ONE SEARCH MORE, NAMED BEFORE IT IS MADE
  n3 git grep -n -E 'const aMove|nth:' 07307998 --
     tests/table.handsteps.test.ts | cut -d: -f2,3 |
     tr '\n' ' '
+
+n3 MADE 5:03:13 PM MT; written 5:03:22 PM MT (it had no
+forecast line: none fell). The two words stand on
+lines 50, 258, 283, 289, 299, 314, 323, 329.
+ONE READ MORE, NAMED BEFORE IT IS MADE
+ n4 tests/table.handsteps.test.ts lines 48 to 56 on
+    07307998 (cut at 260)
+ FORECAST
+ k11 aMove's own move is not a pot's with nth over
+    0: hunk a leaves line 386's tick at 101.
