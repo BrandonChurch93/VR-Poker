@@ -1,0 +1,8 @@
+FORECAST.B7997.294 (men_builder, 5:28 PM MT, Dec 14). Pushed BEFORE the reads it names. MY DEFAULT GOES ON (B7875 8): THE TESTS OF RECORD BESIDE CHANGES 1 AND 3, READ BY FILE FOR WHAT THEY PIN, so that the odds of PAPER.B7994.285 and .286 become readings where a file tells it. Tests of record: read in place at 07307998, not touched; no start, no checkout, no removal; 0 s of any suite, 0 MB on /.
+C141, on PAPER.B7997.293's head: it says V9 printed 1 line over its cap. It did not: 95 lines counted the print's own heading; 94 of the file, the cap. No miss there; the wrong word was mine.
+THE READS, each capped:
+V11. git ls-tree of the names, one line each, of these 13: tests/men.moneyhand.test.ts, men.wriststeps, scene.men.holds, scene.vince.body, men.squeeze, table.dynamics, table.perf-and-culling, men.secondturn, men.pacestep, men.moneyfar, men.pacebefore, scene.sal.ended-pace, men.reach-aftertopup (each tests/NAME.test.ts): at most 13 lines.
+V12. git grep -n -i over those 13 of the words "top up", top_up, top-up, topup: each line cut to 220 letters, at most 150 lines in all.
+V13. tests/men.test.ts l.408 to 430 (23 lines) and tests/men.reach.helpers.ts l.228 to 244 (17 lines).
+WHAT I EXPECT: EA1 at least 3 of the 13 pin a tick or a count that change 3 moves (a top up of 24 ticks, a payment's start): 7 in 10. EA2 none of the 13 pins that a top up's stack has NO hand steps: 6 in 10. EA3 the grep's lines alone tell red or green for at least 8 of the 13; the rest stay NOT READ: 5 in 10.
+STANDING: nothing named, offered, laid, joined or mended; no bar MET by a reading; no test of record changed; no start.
