@@ -44,4 +44,59 @@ F433. (i) kit/05's lines name no unit for any of the six
       folder is second_builder alone. (iv) No cost is added by
       these reads: the caps stay NOT TOLD.
 
+## [5:41 PM MT: T0 to T3 home, by git alone at 07307998; F433]
+
+T0 the records' paths: src/scenes/donnie/built/head.json;
+   src/scenes/men/holds.measured.json and lips.measured.json;
+   public/assets/ui/portraits.json and portrait-donnie.png;
+   pipeline/mouth/built/bytes.json;
+   pipeline/heads/donnie/tripo/line_above_the_tooth_tops_on_the_join.json.
+T1 kit/05-ARCHITECTURE.md l.14 to l.60: 'One owner per folder';
+   its list gives src/scenes/<unit>/ to the build team, 'one
+   folder per unit'; tools/ ('helper commands') and public/
+   carry no owner; pipeline/mouth and pipeline/heads are not in
+   the list. No unit is named.
+T2 by the log's subjects. head.json: 7b9bc8c5c 'Join's own
+   (upper line): made files made again by their commands (the
+   lead's B1222 (2))'; its tool headtable.tool.ts: three commits
+   headed 'men:' (ec777dc5e, 4ad13974d, 242aa7f23).
+   holds.measured.json and lips.measured.json: 40bf68435 'MADE
+   FILES: the men's measured holds and lips, made again by
+   command on ea76e03e (B5871 (2))', 5cbfe8340 'Join's own made
+   files'; the tool holds.tool.ts: three commits of Dec 6 that
+   name no unit. portraits.json: ea76e03e5 'Z130 made files,
+   made again by command', 077151a5a 'Join's own';
+   portrait-donnie.png: 86530d11b 'Join: made files made again
+   by command with the lay of the second mouth's 3022cca1
+   (Donnie's head pair)'; the tool render-portraits.mjs:
+   c5b8599fd 'The words' 43dd65b6 (agent/ui-words-phase7)',
+   134037186 'Join:'. bytes.json: a523cca8b, dd89fee53 'mouth
+   fit, Sal', 08a699f2a 'into the mouth's fit branch'; build.sh:
+   3022cca13 'mouth: Donnie's second mouth for the join (the
+   files of ca0c64e49 of agent/mouth-inside)'. The tooth line's
+   json: 34b2992a2, 94874d688, dcc8bd3f3 'Donnie's rough head on
+   the join: ... through this line's own mouth build'; its tool:
+   171257b72, the same heading: no unit named.
+T3 the headers: tests/join.portraits.test.ts l.2 calls
+   render-portraits.mjs 'the words' tool' and the tool's l.6
+   says 'Re-run whenever any built head or body changes';
+   bytes_record.py l.4: 'by its own command, in the same commit
+   as the new pair, never by hand' (B3464 (2));
+   line_on_the_join_row.py l.4: the reader 'byte for byte as
+   agent/head-donnie holds it'; tests/scene.men.holds.test.ts
+   l.8: 'No browser'. The others name rulings, no unit.
+FOUND beyond the forecast: by the log each of the five made
+   files under src/ and public/ was last MADE AGAIN BY THE JOIN,
+   by command, after a head landed; the tools are the men's and
+   the words'. So if M were placed, by that pattern the making
+   again is the join's, not the tool's unit's and not mine. I
+   say this from commit subjects alone; B1222 (2) and B5871 (2)
+   are not rulings I hold.
+F433. (i) STOOD as to a unit (it names a team, the build team,
+   for src/scenes/<unit>/ alone). (ii) STOOD in its count (five
+   of the seven record files name the join; the mouth's names
+   its branch) and FELL on the tooth line (no unit in a subject;
+   the folder is the first builder's, agent/head-donnie by the
+   tool's header). (iii) STOOD. (iv) STOOD.
+
 No bar MET. Nothing named, offered or laid.
