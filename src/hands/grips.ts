@@ -342,6 +342,7 @@ export const wrapAxis = (side: HandSide, q: Quat): { q: Quat; angle: number } =>
 };
 /** How far each finger (thumb first) can close on a held thing where it is in the hand now, by its real shape where the grip is authored. */
 export const closeLimitsHeld = (side: HandSide, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat">, around = 1): FiveFingers => {
+  if (isPadded(shape)) return closeOnPadded(side, held, shape);
   if (!isWrapped(shape)) return closeLimits(side, held.p, shape);
   const found = closeOnRound(side, held, shape.radius, shape.halfHeight, 1, around);
   const most = Math.max(0.3, ...found.slice(1).filter((c) => c >= 0));
@@ -350,6 +351,7 @@ export const closeLimitsHeld = (side: HandSide, held: Pose, shape: Pick<ThingSha
 /** How deep, metres, the hand's skin is in a held thing where it is in the hand now (0 or less: clear): the fingers' whole length for an authored grip, the fingertips for a generic one. */
 export const depthInHeld = (side: HandSide, curl: FiveFingers, held: Pose, shape: Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat">, wrapped = true, around = 1): number => {
   if (wrapped && isWrapped(shape)) return Math.max(...curl.map((c, f) => fingerDepthInRound(side, f, c, held, shape.radius, shape.halfHeight, around)));
+  if (isPadded(shape)) return Math.max(...curl.map((c, f) => fingerDepthInPadded(side, f, c, held, shape)));
   const tips = [thumbChain(side, curl[0])[3]!, ...[1, 2, 3, 4].map((f) => fingerChain(side, f, curl[f]!)[3]!)];
   return Math.max(...tips.map((tip) => depthInThing(tip, held.p, gripBody(shape))));
 };
@@ -398,10 +400,130 @@ export const HOUSE_CARD_HOLD: { edge: Vec3; tiltDeg: number; halfLongM: number; 
   curl: [0.463, 0.124, 0.112, 0.125, 0.187],
 };
 
-/** The grip of a thing for one hand: its whole-hand core grip where one is authored, else a generic grip. */
+// ---- the pads of the thumb and the forefinger on a small thing (the peanut, a die) ----
+// The thing is held by two opposite faces (its own +y and -y: a peanut's two ends, two faces of a die) between the pad
+// of the thumb and the pad of the forefinger, its middle half way between the two tips; the last three fingers stay
+// half closed, clear of it. The two curls are found by search on the thing's own shape and size as the table gives
+// them (a disc or a box of radius by half height; src/scenes/table/kinds.ts), not on a ball: the pads stand the
+// thing's thickness apart and the skin of all five fingers, along their whole length, is as little in the thing as it
+// can be. The thing turns into the grip by the shortest way its own shape allows (turnInto), so a die keeps the face
+// it showed as nearly as it can.
+/** The core grips authored this way: the table's kind (and the bench's "dice"), the grip's name in config hands.coreGrips, and the thing's own shape. */
+export const PAD_GRIPS: Readonly<Record<string, { core: string; body: "disc" | "box" }>> = {
+  peanut: { core: "peanut", body: "disc" },
+  die: { core: "dice", body: "box" },
+  dice: { core: "dice", body: "box" },
+};
+export const isPadded = (shape: Pick<ThingShape, "kind" | "flat">): boolean => !shape.flat && shape.kind in PAD_GRIPS;
+/** How far a point is outside a box of half sizes hx, hy, hz (negative: inside), in the box's own frame. */
+const outsideBox = (d: Vec3, hx: number, hy: number, hz: number): number => {
+  const x = Math.abs(d[0]) - hx, y = Math.abs(d[1]) - hy, z = Math.abs(d[2]) - hz;
+  return Math.hypot(Math.max(x, 0), Math.max(y, 0), Math.max(z, 0)) + Math.min(Math.max(x, y, z), 0);
+};
+type PadShape = Pick<ThingShape, "kind" | "radius" | "halfHeight">;
+const outsidePadded = (shape: PadShape, d: Vec3): number =>
+  PAD_GRIPS[shape.kind]!.body === "box" ? outsideBox(d, shape.radius, shape.halfHeight, shape.radius) : outsideRound(d, shape.radius, shape.halfHeight);
+/** How deep the skin of one finger (0 the thumb, 1 to 4), along its whole length, is in a thing of PAD_GRIPS held at `thing` in the hand's frame, metres (0 or less: clear). */
+export const fingerDepthInPadded = (side: HandSide, finger: number, curl: number, thing: Pose, shape: PadShape): number => {
+  const back = qConj(thing.q);
+  let deepest = -Infinity;
+  for (const pnt of skinPoints(side, finger, curl, 0)) deepest = Math.max(deepest, pnt.skin - outsidePadded(shape, rot(back, sub(pnt.at, thing.p))));
+  return deepest;
+};
+/** How far each finger (thumb first) can close before its skin meets a thing of PAD_GRIPS held at `thing` in the hand's frame; 1 for one that never meets it. */
+const closeOnPadded = (side: HandSide, thing: Pose, shape: PadShape): FiveFingers => {
+  const out: number[] = [];
+  for (let f = 0; f <= 4; f++) {
+    let last = 0, met = false;
+    for (let i = 0; i <= 200; i++) {
+      const c = i / 200;
+      if (fingerDepthInPadded(side, f, c, thing, shape) > 0) { met = true; break; }
+      last = c;
+    }
+    out.push(met ? last : 1);
+  }
+  return out as FiveFingers;
+};
+/** The turns that leave a thing of PAD_GRIPS looking as it did: quarter turns about its own y and the flip (a box of radius by half height), every turn of a cube. A disc's are not listed: turnInto reckons them. */
+const sameTurns = (cube: boolean): Quat[] => {
+  const about = (axis: Vec3, quarters: number) => qAxis(axis, (quarters * Math.PI) / 2);
+  const out: Quat[] = [];
+  const add1 = (q: Quat) => {
+    if (!out.some((o) => Math.abs(o[0] * q[0] + o[1] * q[1] + o[2] * q[2] + o[3] * q[3]) > 0.9999)) out.push(q);
+  };
+  const tops: Quat[] = cube ? [about([1, 0, 0], 0), about([1, 0, 0], 1), about([1, 0, 0], 2), about([1, 0, 0], 3), about([0, 0, 1], 1), about([0, 0, 1], 3)] : [about([1, 0, 0], 0), about([1, 0, 0], 2)];
+  for (const top of tops) for (let k = 0; k < 4; k++) add1(qMul(top, about([0, 1, 0], k)));
+  return out;
+};
+const SAME_TURNS = { cube: sameTurns(true), box: sameTurns(false) };
+/**
+ * The turn a thing of PAD_GRIPS comes to in the hand, given the turn it was taken at and the grip's own (both in the
+ * hand's frame): of all the turns at which the thing fills the same space as at the grip's, the nearest to the one it
+ * was taken at. A disc: its own axis is laid on the grip's by the shortest way, either end to the thumb.
+ */
+export const turnInto = (shape: PadShape, from: Quat, to: Quat): Quat => {
+  if (PAD_GRIPS[shape.kind]!.body === "disc") {
+    const axis = norm(rot(from, [0, 1, 0]));
+    const goal = norm(rot(to, [0, 1, 0]));
+    const d = dot(axis, goal);
+    const want: Vec3 = d >= 0 ? goal : scale(goal, -1);
+    const angle = Math.acos(Math.max(-1, Math.min(1, Math.abs(d))));
+    if (angle < 1e-6) return from;
+    return qMul(qAxis(norm(cross(axis, want)), angle), from);
+  }
+  let best = to, most = -1;
+  for (const same of Math.abs(shape.radius - shape.halfHeight) < 1e-6 ? SAME_TURNS.cube : SAME_TURNS.box) {
+    const q = qMul(to, same);
+    const near = Math.abs(q[0] * from[0] + q[1] * from[1] + q[2] * from[2] + q[3] * from[3]);
+    if (near > most + 1e-12) (most = near), (best = q);
+  }
+  return best;
+};
+/** The last three fingers in a pad grip: half closed, as a hand that holds a peanut has them. */
+const PAD_REST = 0.5;
+/** How near the two pads must stand to the thing's thickness for a pair of curls to be a hold of it, metres. */
+const PAD_FIT_M = 0.00025;
+const padded = new Map<string, Grip>();
+const padGrip = (side: HandSide, shape: ThingShape): Grip => {
+  const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}`;
+  const have = padded.get(key);
+  if (have) return have;
+  const pad = HAND.tipRadius;
+  let best: { thing: Pose; curl: FiveFingers; deep: number; axis: Vec3 } | null = null;
+  for (let a = 30; a <= 80; a++) {
+    const thumbTip = thumbChain(side, a / 100)[3]!;
+    const thumbAt: Vec3 = [thumbTip[0], thumbTip[1], thumbTip[2]];
+    for (let b = 60; b <= 180; b++) {
+      const indexTip = fingerChain(side, 1, b / 200)[3]!;
+      const between = sub(indexTip, thumbAt);
+      if (Math.abs(len(between) - 2 * pad - 2 * shape.halfHeight) > PAD_FIT_M) continue;
+      const axis = norm(between);
+      const thing: Pose = { p: scale(add(thumbAt, indexTip), 0.5), q: qFromUp(axis) };
+      const curl: FiveFingers = [a / 100, b / 200, PAD_REST, PAD_REST, PAD_REST];
+      const free = closeOnPadded(side, thing, shape);
+      for (let f = 2; f <= 4; f++) curl[f] = Math.min(PAD_REST, free[f]!);
+      const deep = Math.max(...curl.map((c, f) => fingerDepthInPadded(side, f, c, thing, shape)));
+      if (!best || deep < best.deep - 1e-9) best = { thing, curl, deep, axis };
+    }
+  }
+  if (!best) {
+    // no pair of curls holds a thing this thick between the pads: the generic grip, flagged as the stand-in it is
+    return genericGripFor(side, shape);
+  }
+  const tip = thumbChain(side, best.curl[0])[3]!;
+  // the thumb's seat: the middle of the thing's face under the thumb's pad
+  const grip: Grip = { name: "pinch", twoStage: false, thingInHand: best.thing, curl: best.curl, pinch: 0, thumbSeat: add(tip, scale(best.axis, pad)), reach: "over", core: PAD_GRIPS[shape.kind]!.core };
+  padded.set(key, grip);
+  return grip;
+};
+
+/** The grip of a thing for one hand: its core grip where one is authored, else a generic grip. */
 export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
   if (isWrapped(shape)) {
     return wrapGrip(side, shape);
+  }
+  if (isPadded(shape)) {
+    return padGrip(side, shape);
   }
   return genericGripFor(side, shape);
 };
@@ -418,7 +540,7 @@ const generic = new Map<string, Grip>();
  * A thing of the table that config hands.coreGrips gives a grip of its own, held in a generic grip because that grip
  * is not authored yet: the row of parts/PARTS.json it stands in for is flagged, by the thing's kind (the kinds of
  * src/scenes/table/kinds.ts and the hands' bench). A row leaves this list on the day its core grip is authored and
- * passes hands.checks at every tick. The lamp's chain is no thing of the table and no grip here holds it: the room
+ * passes hands.checks at every tick (the peanut and the die left it with padGrip, above). The lamp's chain is no thing of the table and no grip here holds it: the room
  * reads a pinch near its handle (src/scenes/room/room.ts), so its row has no call here and stays a stand-in.
  */
 const flagCoreGripNotAuthored = (kind: string): void => {
@@ -434,13 +556,6 @@ const flagCoreGripNotAuthored = (kind: string): void => {
       break;
     case "lighter":
       standIn("hands.grip.lighter");
-      break;
-    case "peanut":
-      standIn("hands.grip.peanut");
-      break;
-    case "die":
-    case "dice":
-      standIn("hands.grip.dice");
       break;
     case "keys":
       standIn("hands.grip.car-keys");
