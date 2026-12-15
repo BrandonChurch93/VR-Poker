@@ -189,6 +189,35 @@ const offWay = (from: Vec3, to: Vec3, x: number, z: number): number => {
   const u = len2 > 0 ? Math.min(1, Math.max(0, ((x - from[0]) * dx + (z - from[2]) * dz) / len2)) : 0;
   return hyp2(x - from[0] - dx * u, z - from[2] - dz * u);
 };
+/** Does `g` stand with a box's outline seen from above (not a round thing, not a thing on its side)? */
+const boxed = (g: Readonly<Thing>): boolean => kindOf(g.kind).shape !== "disc" && !tipped(g as Thing);
+/**
+ * How far the place (x, z) lies outside `g`'s outline, seen from above (0 on it or inside): a round thing and
+ * a thing on its side by their reach from the middle, any other by its box as it is turned on the felt (the
+ * lead's B8040 (2), Dec 15, 2026: "lower the arc to what clears"). Until this a box was asked by half its
+ * diagonal all round: a banded stack is 134 by 63 mm and reached 74 mm to its long side, 42.5 mm more than it
+ * is. MEASURED with the pile rule below in, night.first of seed 2 with the three men built, as drawn (a
+ * probe): card.26, dealt to the player's place at (-148, 418 mm) at tick 24241, was 84.0 mm over its straight
+ * way and 86.2 mm over the felt for the eight ticks before its last four, 30 to 60 mm from its place, for one
+ * stack in the middle of his pile of 17 whose middle is 140 mm from that place. Numbers only, nothing made.
+ */
+const outsideOf = (g: Readonly<Thing>, x: number, z: number): number => {
+  const dx = x - g.p[0];
+  const dz = z - g.p[2];
+  if (!boxed(g)) return Math.max(0, Math.sqrt(dx * dx + dz * dz) - reachOf(g));
+  // The box's own x on the felt: its turn's first column, laid flat.
+  const q = g.q;
+  let ax = 1 - 2 * (q[1] * q[1] + q[2] * q[2]);
+  let az = 2 * (q[0] * q[2] - q[1] * q[3]);
+  const len = Math.sqrt(ax * ax + az * az);
+  if (!(len > 1e-6)) return Math.max(0, Math.sqrt(dx * dx + dz * dz) - reachOf(g));
+  ax /= len;
+  az /= len;
+  const size = kindOf(g.kind).size;
+  const ox = Math.max(0, Math.abs(dx * ax + dz * az) - size[0] / 2);
+  const oz = Math.max(0, Math.abs(dz * ax - dx * az) - size[2] / 2);
+  return Math.sqrt(ox * ox + oz * oz);
+};
 /**
  * How far a card's outline (or a piece of money's) reaches to the side of its straight way `from` to `to`, seen from above, at the
  * widest of its turn on that way (from `fromYaw` to `toYaw`, nine turns between read): half its width when it
@@ -231,12 +260,41 @@ const cannotClear = (from: Vec3, to: Vec3, whole: number, g: Readonly<Thing>, re
   const span = Math.sqrt(Math.max(0, reach * reach - off * off));
   const a = Math.min(whole, Math.max(0, along - span));
   const b = Math.min(whole, Math.max(0, along + span));
-  for (let i = 0; i <= 8; i++) {
-    const s = a + ((b - a) * i) / 8;
+  // A box is asked by its own outline (`outsideOf`), at twice the places: where the thing's reach from its
+  // middle does not come to it, it is not beside it, and one it is beside at no place is not gone over.
+  // `clearM` is kept over a thing's top, not to its side: MEASURED with the outline in (the same night, a
+  // probe): card.9 to the player's first place, 83.4 mm off its straight way at tick 31428 for the corner
+  // of his pile of 14, 57.6 mm from that way (the card reaches 54.7).
+  const box = boxed(g);
+  const own = reach - reachOf(g);
+  const places = box ? 16 : 8;
+  for (let i = 0; i <= places; i++) {
+    const s = a + ((b - a) * i) / places;
+    if (box && outsideOf(g, from[0] + ux * s, from[2] + uz * s) > own) continue;
     const most = Math.min(firstM < 0 ? Infinity : from[1] + riseBy(s, firstM, firstMostM), to[1] + 2 * OVER.fallShare * Math.sqrt((whole - s) * whole));
     if (most >= top) return false;
   }
   return true;
+};
+/**
+ * A PILE OF MONEY IS ONE THING TO A CARD THAT GOES BY IT (the lead's B8040 (2), Dec 15, 2026: "if a deal reads
+ * as a lob from the seat in motion, lower the arc to what clears"). Each banded stack of a pile was asked alone,
+ * so a card that could get over the lower ones and not the upper ones was lifted for the lower ones, beside a
+ * pile it never got over. MEASURED on dab682dd, night.first of seed 2 with the three men built, as drawn (a
+ * probe): card.12, dealt to Donnie's fifth place, 84.2 mm over its straight way and 88.2 mm over the felt at
+ * tick 49558, 26 mm from that place, then down 88 mm in five ticks; beside it his pile of 18, 108 mm high.
+ * The piece of money that lies highest over `g` (their middles no further apart, seen from above, than half a
+ * banded stack's short side), or `g` itself.
+ */
+const PILE_NEAR_M = kindOf("stack").size[2] / 2;
+const topOfPile = (list: readonly Thing[], g: Readonly<Thing>): Readonly<Thing> => {
+  let top = g;
+  for (const h of list) {
+    if (h === g || !isMoneyPiece(h) || h.heldBy !== null || h.where !== "table" || h.data.path) continue;
+    if (!(h.p[1] > top.p[1]) || hyp2(h.p[0] - g.p[0], h.p[2] - g.p[2]) > PILE_NEAR_M) continue;
+    top = h;
+  }
+  return top;
 };
 /**
  * A CARD THAT RIDES A HOLD THAT IS NOT AT IT (the lead's B8040 (3), Dec 15, 2026: "the cards carried in the
@@ -348,7 +406,12 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
     // the trial join, night.first of seed 2: a pot piece bound for Donnie was drawn 184.0 mm over its straight
     // way beside his whiskey bottle (280 mm high) and was still under its top.
     if (cannotClear(from, to, whole, g, reach, over - OVER.clearM, lay ? -1 : firstM, firstMostM)) continue;
-    const y = over - OVER.riseMPerM * Math.max(0, hyp2(p[0] - g.p[0], p[2] - g.p[2]) - reach);
+    // Nor at the lower pieces of a pile whose top it cannot get over (`topOfPile`).
+    if (isMoneyPiece(g)) {
+      const top = topOfPile(list, g);
+      if (top !== g && cannotClear(from, to, whole, top, reachOf(top) + own, top.p[1] + halfOf(top as Thing) + half, lay ? -1 : firstM, firstMostM)) continue;
+    }
+    const y = over - OVER.riseMPerM * Math.max(0, outsideOf(g, p[0], p[2]) - own);
     if (y > need) need = y;
   }
   if (!(need > p[1])) return p[1];
