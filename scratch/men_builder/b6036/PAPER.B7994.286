@@ -1,0 +1,22 @@
+PAPER.B7994.286 (men_builder, 5:21 PM MT, Dec 14). B7994 4 (b), SECOND PATCH, ON PAPER: CHANGE 3 (U1), the payment waits for the top up's let go. A diff against 07307998, applied to no tree, WRITTEN BY READING, never type-checked, never played. By file at 07307998 (FORECAST .282, .283, .284). No start, nothing typed in a file of record. U1 stays NOT TYPED. NOTHING IS MET.
+MISSES FIRST: C138, on PAPER.B7923.213 l.26 to 27, PAPER.B7946.252 l.19, PAPER.B7986.278 and my mails: I named U1's place "src/scenes/sal/puppet/system.ts l.754 to 757, 3 to 6 lines". l.754 to 757 is where the wait ENDS; by the lines read today the line to TYPE is l.739, with a small table after l.340: 9 lines in (6 of them a remark), 1 out, and l.754 to 757 stay as they are.
+WHY l.739, BY FILE: l.734 to 739: two orders of the game on one step (the file's own remark: "he tops up, then he calls") are a run; each gets its share of the run's seconds as ticks. l.751 starts the first with those ticks. In start, l.525: the ticks given become engineTicks; l.531 and l.547: busyUntil = T + engineTicks for a game's action; l.548 to 551: with a drawer, actionUntil is the clip's whole length. l.346 to 347: orderedUntil is the lesser of the two, so busyUntil. l.754: the next of his queue starts when T >= orderedUntil(s). So the top up's ticks made longer at l.739 hold the payment back, and by l.716 he is not free while his queue holds an order, so nothing of his own cuts in between. The top up clip goes on being drawn (l.551).
+THE DIFF:
+--- a/src/scenes/sal/puppet/system.ts
++++ b/src/scenes/sal/puppet/system.ts
+@@ -340,2 +340,10 @@
+   const gatesByRows = ROWS_WHOLE_MEN.includes(me);
++  /**
++   * TRIAL (U1; scratch only, not offered, not laid). The step of a man's top up clip on which his hand lets
++   * the money go: the second number of TOP_UP_STEPS in src/scenes/men/reach.ts. A top up with an order of
++   * the game behind it in the same run is given no fewer steps than that, so the order behind it (his
++   * payment) starts at the let go and not at the end of the top up's squeezed share. Sal is not in it.
++   */
++  const TOP_UP_LET_GO_STEP: Readonly<Record<string, number>> = { Vince: 16, Donnie: 14 };
++  const wholeTopUp = (action: string, behind: boolean, k: number): number => (behind && action === "top up" ? (TOP_UP_LET_GO_STEP[me] ?? 0) * k : 0);
+   /**
+@@ -739 +747 @@
+-      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
++      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: Math.max(ticksOf(seconds[i] * squeeze, ctx), wholeTopUp(r.action as string, i < musts.length - 1, k)) }));
+WHAT IT DOES NOT DO, said plainly: 1. It repeats change 1's two numbers (16, 14) in a second file; one source for both would be an import from src/scenes/men into the puppet, whose way round is NOT READ. 2. A payment ordered on a LATER step than the top up is not in the run: by l.745 to 751 it cuts the top up at once unless the rows are kept whole; how often that happens in a night is NOT READ. 3. l.474 reads an ended squeezed top up back "at the pace it was": whether that line minds a top up no longer squeezed is NOT READ. 4. That me is "Vince" or "Donnie" there is by l.340 and l.798 (me === "Sal"); that k is in reach at l.739 is by l.751, which passes it.
+THE TESTS OF RECORD IT TURNS RED, with odds: FOR CERTAIN: NONE READ TODAY. tests/men.squeeze.test.ts (its l.77 reads the 24, STATED by READ.B6651 l.42): 7 in 10 if that is Vince's or Donnie's. tests/scene.sal.ended-pace.test.ts (Sal's top up of 24 ticks): GREEN, 8 in 10, for Sal is not in the table. tests/men.secondturn, men.pacestep, men.moneyfar, men.pacebefore and tests/men.test.ts l.418 (named by PAPER.B7923.213 l.29): each red where it pins a payment's tick after a top up of Vince's or Donnie's, 5 in 10 each, NOT READ by line. Every payment after a top up in a run starts 40 or 36 ticks later for Vince, 32 or 28 for Donnie (READ.B6651 l.42).
