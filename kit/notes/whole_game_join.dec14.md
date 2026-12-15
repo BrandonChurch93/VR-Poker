@@ -1856,3 +1856,11 @@ Paper: kit/notes/whole_game_join_tools/b7773/b7795_what_takes_the_mb_on_root.md,
 - No line from the third reader since 10:51:07 PM; no red known to me beside the thirteen rough and the film row, all ON THE LIST. Both headset matters stand FELL ONCE, CAUSE UNKNOWN; the count stays 33 against 36. His next line was STATED for about 11:21 PM.
 - No word from the lead since B8016 (5:43 PM). Unanswered: (1959), (1960), (1961), (1963), (1964), (1965), (1967).
 - No run, build, browser, test, fetch, checkout or lay made. Nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
+
+## Clock read 11:25:48 PM MT, Dec 14 — the reader's line of 11:21:43 PM; watch, heartbeat
+
+- MEASURED (watch reads at 11:15:39 PM, 11:19:00 PM, 11:22:22 PM, 11:25:44 PM, one `git ls-remote` of 7 named refs each, 0 files written): both tops 07307998cb2e; page-built 0e46adbc9eb7; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; my scratch f5509995bc77. None moved. / 1,684 MB free at each. Chain alive; 0 test runs.
+- STATED by the third reader (his line of 11:21:43 PM, LOW, his machine, not read by me): 221 turns ended; film red 221 of 221; rough red 13 of 221 (the 12 before and turn 219); turns 220 and 221 rough green 4.41 and 4.30, film red 62.99 and 60.96; B4561 green at 279.8 s in turn 221, its reload file 542 s, "green, not a fall", the same kind as turn 204; B754 headset row FELL ONCE (turn 107); afterAll hook FELL ONCE (turn 122); no second fall of either. With the whole's reading: rough 222 = 209 green, 13 red; film red 222 of 222. His check at 11:06:03 PM: both tops 07307998, his clone clean, approved 15 OK. His next line about 11:51 PM; his next check about 1:06 AM.
+- By B6124 (4): no new red in that line; every red in it is ON THE LIST. No answer owed; none sent.
+- No word from the lead since B8016 (5:43 PM). Unanswered: (1959), (1960), (1961), (1963), (1964), (1965), (1967).
+- No run, build, browser, test, fetch, checkout or lay made. Nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
