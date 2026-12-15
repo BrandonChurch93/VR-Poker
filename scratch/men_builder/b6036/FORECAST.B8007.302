@@ -1,0 +1,9 @@
+FORECAST.B8007.302 (men_builder, 5:36 PM MT, Dec 14). Pushed BEFORE the reads it names. MY OWN DEFAULT GOES ON (B7875 8): PAPER.B8007.301 line 5 says, on the tests' remarks alone, that the payment after a top up leaves his pile with no hand on it. It bears on the lead's default (the money from the man's hand), so it is read in the BODY before it stands. By file in place at 07307998; the table's and the game's files read, not touched; nothing typed, no start, no checkout, no removal; 0 s of any suite, 0 MB on /.
+C143, on PAPER.B8007.301's head: "80 lines printed" is 79 (27, 20 and 32).
+THE READS, each capped:
+V25. src/scenes/table/handsteps.ts l.402 to 442 (the stamp: which action a move is written with): 41 lines.
+V26. src/scenes/men/reach.ts l.804 to 816 (afterTopUp) and l.1053 to 1066 (the giver's first lines): 27 lines.
+V27. tests/men.reach.test.ts l.100 to 118 and tests/men.reach-aftertopup.test.ts l.1 to 12: 31 lines.
+V28. src/game/gaps.ts l.12 to 40 (the game's waits): 29 lines.
+WHAT I EXPECT: EE1 a payment's stack made on the tick the top up is asked is written with the action "top up" (the one he is doing on its first tick), and the giver answers null for it, so it goes with no hand steps: 7 in 10. EE2 or it waits for his push and rides with it: 2 in 10. EE3 an ante's wait in the game is under 60 ticks at the least: 4 in 10. EE4 one paper of at most 8 lines: 8 in 10.
+STANDING: nothing named, offered, laid, joined or mended; no bar MET by a reading; no test of record changed; no start; I choose no way.
