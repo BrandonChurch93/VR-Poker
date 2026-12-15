@@ -1,0 +1,50 @@
+B7995 3 (b): THE RUN STOPPED AT ITS CONTROL. Second table builder,
+5:34:06 PM MT. ONE start, /tmp/b7995.sh as pushed at 24fc47e8, 5:28:29 PM
+to 5:33:08 PM MT. No retry. NOT CAST by the first table. FOUND, NOT
+MENDED. Headset: UNKNOWN.
+MISS: after the stop I searched the control's raw (my own print,
+ b7995.five.before.raw.txt, 440 lines) with no line pushed before it.
+FORECASTS, fallen first
+ f2 FELL: the control ended with EXIT 1.
+ f1 FELL IN PART: make EXIT 0 in 40 s, but D is 965 MB (I said 1,000
+    to 1,050) and / stood at 6,650 MB after (I said 6,540 to 6,620).
+ f3 to f6: NOT RUN. f7: least on the available column 5,136 MB; / at
+    the end 6,650 MB; HOME AFTER 0 lines, 0 lines, 15 OK: stood.
+THE CONTROL (ii), MEASURED: in D as the top (D's handsteps.ts is the
+ top's blob by git hash-object; 9,685 files; pipeline in D 60 kB; no
+ references), the command
+ NO_COLOR=1 npx vitest run --project unit tests/table.handsteps.test.ts
+ tests/table.touchlate.test.ts tests/table.touchtick.test.ts
+ tests/table.turnshort.test.ts tests/table.twonights.test.ts
+ once, bound 600 s: EXIT 1 in 239 s by the wall (vitest: Duration
+ 235.52 s, tests 500.48 s). Test Files 2 failed, 3 passed (5); Tests 2
+ failed, 29 passed (31).
+THE TWO RED, by file, each the first step that fails
+ 1 tests/table.touchlate.test.ts:210 "hand.whole, seed 2, the made-up
+   giver at the three seats, every move of a stack drawn late by 16,
+   40 or 72 ticks in turn with the drawn clip not cut ...":
+   "Error: Test timed out in 30000ms." (file: 6 tests, 131,376 ms).
+ 2 tests/table.touchtick.test.ts:274 "hand.whole, seed 2, the made-up
+   giver, each move of chips named 0, 8, 20 or 72 ticks after the
+   giver's touch or not at all ...": "Error: Test timed out in
+   30000ms." (file: 5 tests, 75,168 ms).
+ Both are the time limit (30,000 is the unit project's testTimeout,
+ vite.config.ts 329); no expect of either is printed as failed. The
+ three other files passed: handsteps 16 tests in 39,781 ms, turnshort
+ 2 in 33,300 ms, twonights 2 in 220,855 ms. The same test of touchtick
+ on seeds 5 and 9 passed; its first test took 24,921 ms.
+WHAT IT TELLS AND NOT: the five files run together once in the folder
+ are red by two time limits, with the top's own files. Whether the
+ same two go over the limit in the home tree with the five run
+ together: UNKNOWN (no reading of mine). The hunk was not laid in the
+ folder: step 2 was not reached. Nothing about the hunk is told.
+NOT RUN: step 1 (D-top print), step 2, step 3, step 4, the sums, step
+ 5 (the page), step 6 (the strip). No count of pots by this run. No
+ strip was built or pushed.
+(iii) HOME BEFORE at 5:28:29 PM: 7a5b884d; git status --short lines 0;
+ of references/approved 0; approved OK 15; zz 0.
+ HOME AFTER at 5:33:08 PM: 7a5b884d; git status --short lines 0; of
+ references/approved 0; approved OK 15; zz 0.
+(iv) / at the least 6,636 MB free (floor 6,000). Now, 5:34:06 PM: 7165 MB
+ on the available column; 6650 MB free on /. D stands, 965 MB, scratch;
+ nothing removed.
