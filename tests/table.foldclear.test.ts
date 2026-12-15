@@ -216,3 +216,53 @@ describe("a given-up card goes and lies clear of what stands on the felt (B8026,
     }
   }
 });
+
+// A CARD A HAND CARRIES IS NOT DRAWN UNDER THE FELT (the lead's B8026 item 4 (ii)). MEASURED as drawn on a
+// trial join, night.first of seed 2, the three men built, Sal's gather at tick 8713 to 8728: his holds went
+// 6.5 and 10.2 mm under the felt with Donnie's and Vince's rows in them, and the cards were drawn there
+// (card.14 at 733.5 mm, card.22 at 729.8; the felt at 740): gone from the seat for 16 ticks. The giver here is
+// made up: its hold dips 10 mm under where the card lay, half way through the carry.
+describe("a card a hand carries is never drawn under the felt (B8026, 4 ii)", () => {
+  const DIP_M = 0.01;
+  const under: StepsGiver = (move) => {
+    const touch = move.first + 2 + 4 * (move.nth % 5);
+    const from = move.from;
+    const to: Vec3 = [from[0] + (move.to[0] - from[0]) * 0.5, from[1], from[2] + (move.to[2] - from[2]) * 0.5];
+    return {
+      touch,
+      letGo: touch + RIDE,
+      holdAt: (tick) => {
+        const u = Math.min(1, Math.max(0, (tick - touch) / RIDE));
+        return [from[0] + (to[0] - from[0]) * u, from[1] - DIP_M * Math.sin(Math.PI * u), from[2] + (to[2] - from[2]) * u];
+      },
+    };
+  };
+  for (const seed of [2, 5]) {
+    it(`hand.whole, seed ${seed}, made-up hands whose hold dips ${DIP_M * 1000} mm under where the card lay: no carried card is drawn lower than it lies on the felt there`, () => {
+      for (const man of MEN) takeAway.push(registerHandSteps(man, under));
+      const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
+      const world: World = night.engine.world;
+      const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
+      const low: string[] = [];
+      let rides = 0;
+      let lowest = 0;
+      const cards = new Set<string>();
+      for (let n = 0; n < ticks; n++) {
+        night.engine.step(1);
+        for (const t of world.things.list as Thing[]) {
+          if (t.kind !== "card" || t.where === "away") continue;
+          const d = drawnOnMove(world, t, world.tick);
+          if (!d || d.part !== "rides" || d.hidden) continue;
+          rides += 1;
+          cards.add(t.id);
+          const below = groundAt(d.p[0], d.p[2]).y + CARD.size[1] / 2 - d.p[1];
+          if (below > lowest) lowest = below;
+          if (below > 1e-6 && low.length < 8) low.push(`${t.id} at tick ${world.tick}: ${(below * 1000).toFixed(2)} mm under`);
+        }
+      }
+      console.log(`MEASURED hand.whole, seed ${seed}, made-up hands that dip ${DIP_M * 1000} mm: ${rides} card-ticks of ${cards.size} cards carried by a hand; the lowest under where a card lies on the felt there ${(lowest * 1000).toFixed(2)} mm`);
+      expect(cards.size, "cards carried by a hand that were read").toBeGreaterThan(10);
+      expect(low, "carried cards drawn under the felt").toEqual([]);
+    });
+  }
+});

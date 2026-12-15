@@ -379,8 +379,11 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
   }
   // A card that goes on from a hand is never drawn under the top it is over (B8026, 4 ii): MEASURED on
   // 699c4ad6, night.first of seed 2, Sal's gather of Vince's row: card.12 was let go at 729.5 mm, the felt at
-  // 740. While it rides it is drawn at the hold as before, wherever the hand's scene has that.
-  if (isCard && at.part === "goes") {
+  // 740. Nor is one a hand carries (B8040, 3): MEASURED as drawn on a trial join, the same night, Sal's gather
+  // at ticks 8713 to 8728: his holds went 6.5 and 10.2 mm under the felt with Donnie's and Vince's rows in
+  // them and the cards were drawn there, gone from the seat for 16 ticks. Across it is at the hold as before,
+  // wherever the hand's scene has that.
+  if (isCard && (at.part === "goes" || at.part === "rides")) {
     const floor = groundAt(at.p[0], at.p[2]).y + halfOf(t);
     if (at.p[1] < floor) at.p[1] = floor;
   }
