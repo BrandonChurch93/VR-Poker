@@ -30,11 +30,11 @@ const SIZES: Record<string, { radius: number; halfHeight: number; flat: boolean 
  * height (a flat thing's at most 4 mm), and a flat thing's own rectangle. So a grip measured here on such a kind is
  * measured on the thing's size, not on a 20 mm ball. A kind the table does not have either keeps the 20 mm ball.
  */
-const tableSize = (kind: string): { radius: number; halfHeight: number; flat: boolean; flatHalf?: [number, number] } | null => {
+const tableSize = (kind: string): { radius: number; halfHeight: number; flat: boolean; flatHalf?: [number, number]; boxHalf?: Vec3 } | null => {
   const k = KINDS[kind];
   if (!k) return null;
   const half = k.size[1] / 2;
-  return { radius: plainRadius(k), halfHeight: k.flat ? Math.min(half, 0.004) : half, flat: k.flat, ...(k.flat ? { flatHalf: [k.size[0] / 2, k.size[2] / 2] as [number, number] } : {}) };
+  return { radius: plainRadius(k), halfHeight: k.flat ? Math.min(half, 0.004) : half, flat: k.flat, ...(k.flat ? { flatHalf: [k.size[0] / 2, k.size[2] / 2] as [number, number] } : {}), ...(!k.flat && k.shape === "box" && k.size[0] !== k.size[2] ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] as Vec3 } : {}) };
 };
 const sizeOf = (kind: string) => SIZES[kind] ?? tableSize(kind) ?? { radius: 0.02, halfHeight: 0.02, flat: false };
 const FACE_DOWN: Quat = qAxis([0, 0, 1], Math.PI);

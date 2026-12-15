@@ -32,7 +32,10 @@ import {
   genericGripFor,
   gripFor,
   isPadded,
+  PAD_FOUND,
   PAD_GRIPS,
+  padHalf,
+  padSearch,
   turnInto,
 } from "../src/hands/grips";
 import { qAxis, qConj, qMul, rot } from "../src/hands/math";
@@ -136,9 +139,27 @@ const run = (kind: string, hand: HandSide, turned?: Quat) => {
 const CASES: [kind: string, core: string][] = [
   ["peanut", "peanut"],
   ["die", "dice"],
+  ["cigar_cutter", "cigar cutter"],
 ];
+/** A thing of the table as the hands' port gives its shape (src/hands/table-port.ts, shapeOf). */
+const shapeOfKind = (kind: string) => {
+  const k = KINDS[kind]!;
+  return {
+    id: "x",
+    kind,
+    p: [0, 0, 0] as Vec3,
+    q: [0, 0, 0, 1] as Quat,
+    radius: plainRadius(k),
+    halfHeight: k.size[1] / 2,
+    flat: false,
+    where: "table",
+    ...(k.shape === "box" && k.size[0] !== k.size[2]
+      ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] as Vec3 }
+      : {}),
+  };
+};
 
-describe("the peanut and the die between the pads of the thumb and the forefinger: their core grips, at every tick", () => {
+describe("the peanut, the die and the cigar cutter between the pads of the thumb and the forefinger: their core grips, at every tick", () => {
   for (const [kind, core] of CASES)
     for (const hand of ["right", "left"] as const) {
       it(`${kind}, the ${hand} hand: reach, grab, look, wait and put down in the core grip "${core}", on the table's own size, every tick inside hands.checks`, () => {
@@ -155,7 +176,15 @@ describe("the peanut and the die between the pads of the thumb and the forefinge
         expect(k.grip).toBe(core);
         expect(first.radius).toBeCloseTo(plainRadius(k), 9);
         expect(first.halfHeight).toBeCloseTo(k.size[1] / 2, 9);
-        expect(PAD_GRIPS[kind]!.body).toBe(k.shape);
+        expect(
+          PAD_GRIPS[kind]!.body === "plate" ? "box" : PAD_GRIPS[kind]!.body,
+        ).toBe(k.shape);
+        if (PAD_GRIPS[kind]!.body === "plate")
+          expect(first.boxHalf).toEqual([
+            k.size[0] / 2,
+            k.size[1] / 2,
+            k.size[2] / 2,
+          ]);
         // held, and in its own grip at every tick it was held
         expect(source.skipped).toEqual([]);
         expect(seen.held).toBeGreaterThan(30);
@@ -178,17 +207,7 @@ describe("the peanut and the die between the pads of the thumb and the forefinge
   it("the grip itself: the two pads stand the thing's thickness apart, the last three fingers are clear of it, and the generic pinch is not what holds it", () => {
     for (const [kind, core] of CASES)
       for (const side of ["right", "left"] as const) {
-        const k = KINDS[kind]!;
-        const shape = {
-          id: "x",
-          kind,
-          p: [0, 0, 0] as Vec3,
-          q: [0, 0, 0, 1] as Quat,
-          radius: plainRadius(k),
-          halfHeight: k.size[1] / 2,
-          flat: false,
-          where: "table",
-        };
+        const shape = shapeOfKind(kind);
         expect(isPadded(shape)).toBe(true);
         const grip = gripFor(side, shape);
         expect(grip.core).toBe(core);
@@ -256,6 +275,75 @@ describe("the peanut and the die between the pads of the thumb and the forefinge
     expect(
       angleBetween(got.seen.takenAt!, got.seen.inHand!) * (180 / Math.PI),
     ).toBeLessThanOrEqual(63);
+  });
+
+  it("the holds written out in PAD_FOUND are the search's own answers at the table's sizes, both hands, so the game reckons no search on the tick a hand first closes on one", () => {
+    for (const kind of Object.keys(PAD_FOUND)) {
+      const k = KINDS[kind === "dice" ? "die" : kind]!;
+      const shape = { ...shapeOfKind(kind === "dice" ? "die" : kind), kind };
+      expect(PAD_FOUND[kind]!.half).toEqual(padHalf(shape));
+      expect(padHalf(shape)[1]).toBeCloseTo(k.size[1] / 2, 9);
+      for (const side of ["right", "left"] as const) {
+        const t0 = performance.now();
+        const found = padSearch(side, shape);
+        const searchMs = performance.now() - t0;
+        expect(found).not.toBeNull();
+        expect([...found!].map((x) => Math.round(x * 1e6))).toEqual(
+          [...PAD_FOUND[kind]![side]].map((x) => Math.round(x * 1e6)),
+        );
+        const t1 = performance.now();
+        const grip = gripFor(side, shape);
+        // a measure, printed and not asserted: wall time is the machine's
+        console.log(
+          `MEASURED ${kind}, ${side} hand: the search ${searchMs.toFixed(1)} ms; gripFor ${(performance.now() - t1).toFixed(2)} ms (the first call of this run is the written hold, later ones the kept grip); hold ${JSON.stringify(PAD_FOUND[kind]![side])}`,
+        );
+        expect(grip.curl[0]).toBe(PAD_FOUND[kind]![side][0]);
+        expect(grip.curl[1]).toBe(PAD_FOUND[kind]![side][1]);
+      }
+    }
+  });
+
+  it("a cigar cutter taken at 24 turns comes to rest in the hand at a turn that fills the grip's space and keeps the held point between the pads: as the grip has it or turned half about its own depth, the nearer of the two", () => {
+    const shape = shapeOfKind("cigar_cutter");
+    const grip = gripFor("right", shape);
+    expect(grip.padsAt).toEqual([0, 0, (2 / 3) * 0.015]);
+    let worst = 0;
+    for (let i = 0; i < 24; i++) {
+      const from: Quat = qMul(
+        qAxis([0, 1, 0], i * 0.41),
+        qMul(qAxis([1, 0, 0], i * 0.77), qAxis([0, 0, 1], i * 1.3)),
+      );
+      const to = turnInto(shape, from, grip.thingInHand.q, grip.padsAt);
+      const rel = qMul(qConj(grip.thingInHand.q), to);
+      // each of the cutter's own axes lies along the same axis of the grip, and the held point is where it was
+      (
+        [
+          [1, 0, 0],
+          [0, 1, 0],
+          [0, 0, 1],
+        ] as Vec3[]
+      ).forEach((axis, n) =>
+        expect(Math.abs(rot(rel, axis)[n]!)).toBeCloseTo(1, 6),
+      );
+      const held = rot(rel, grip.padsAt!);
+      for (let n = 0; n < 3; n++)
+        expect(held[n]!).toBeCloseTo(grip.padsAt![n]!, 9);
+      const other = angleBetween(
+        from,
+        qMul(grip.thingInHand.q, qAxis([0, 0, 1], Math.PI)),
+      );
+      expect(angleBetween(from, to)).toBeLessThanOrEqual(
+        Math.min(angleBetween(from, grip.thingInHand.q), other) + 1e-9,
+      );
+      worst = Math.max(worst, angleBetween(from, to));
+    }
+    console.log(
+      `MEASURED a cigar cutter taken at 24 turns: the farthest it turns into the grip is ${((worst * 180) / Math.PI).toFixed(1)} degrees`,
+    );
+    // on the bench: a cutter lying turned comes to the hand, and the whole skin is still inside the check at every tick
+    const got = run("cigar_cutter", "right", qAxis([0, 1, 0], 0.6));
+    expect([...got.seen.cores]).toEqual(["cigar cutter"]);
+    expect(got.seen.deepest * 1000).toBeLessThanOrEqual(checks.skinDeepMm);
   });
 });
 
@@ -370,6 +458,17 @@ describe("the page's own night: a peanut taken out of the bowl and a die taken o
     expect([...seen.ids]).toEqual(["dice.0"]);
     expect(seen.held).toBeGreaterThan(30);
     expect([...seen.cores]).toEqual(["dice"]);
+    expect(seen.deepest * 1000).toBeLessThanOrEqual(checks.skinDeepMm);
+    expect(seen.blendTicks).toBeLessThanOrEqual(BLEND_TICKS);
+  }, 60000);
+  it('night.later, seed 1987: the right hand led by its grip point to 60 mm over the cigar cutter and closed takes it, holds it in the grip "cigar cutter", and at every tick it is held the skin is no deeper in it than hands.checks.skinDeepMm', () => {
+    const seen = nightTake("cigar_cutter", 0.06);
+    console.log(
+      `MEASURED the page's night (night.later, seed 1987): the right hand held ${[...seen.ids].join(", ")} for ${seen.held} ticks in the grip ${[...seen.cores].join(", ")}; skin deepest ${(seen.deepest * 1000).toFixed(2)} mm (the bar ${checks.skinDeepMm}); grip in over ${seen.blendTicks} ticks (${BLEND_TICKS}). Headset: UNKNOWN.`,
+    );
+    expect(seen.ids.size).toBe(1);
+    expect(seen.held).toBeGreaterThan(30);
+    expect([...seen.cores]).toEqual(["cigar cutter"]);
     expect(seen.deepest * 1000).toBeLessThanOrEqual(checks.skinDeepMm);
     expect(seen.blendTicks).toBeLessThanOrEqual(BLEND_TICKS);
   }, 60000);
