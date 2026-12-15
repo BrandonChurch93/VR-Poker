@@ -50,7 +50,7 @@ for c, row in enumerate(rows):
             ax.set_title("%s, %s\n%s\nskin in the thing, thumb first, mm:\n%s" % (row["kind"], row["when"], ("grip \"%s\"" % row["core"]) if row["core"] else "no core grip (generic %s)" % row["name"], ", ".join("%.2f" % d for d in row["deepestMm"])) + ("\n(the thing: the model's own outline, %d boxes)" % len(row["boxes"]) if row.get("boxes") else ""), fontsize=8.5)
         ax.set_xlabel(title, fontsize=7)
 import textwrap
-head = textwrap.fill("The right hand's skin (circles; red: inside the thing) and the thing at the table's own size. A drawing by script of the hands' own measure; not a still of the game. Headset: UNKNOWN.", 48 * len(rows))
+head = textwrap.fill("The right hand's skin (circles; red: inside the thing) and the thing " + ("as the model's own outline" if any(r.get("boxes") for r in rows) else "at the table's own size") + ". A drawing by script of the hands' own measure; not a still of the game. Headset: UNKNOWN.", 48 * len(rows))
 fig.suptitle(head, fontsize=9)
 fig.tight_layout(rect=(0, 0, 1, 0.97 if "\n" not in head else 0.95), h_pad=2.5)
 fig.savefig(sys.argv[2])

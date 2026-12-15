@@ -546,8 +546,13 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (st.holds !== null && heldShape && m.thingInHand) {
       const wrap = m.wrapped === true && isWrapped(heldShape);
       const grip = gripOf(side, heldShape, wrap || !isWrapped(heldShape));
-      const stageT = clamp01((tick + 1 - m.stageSince) / blendTicks);
-      // A flat thing on the felt: stage 1, the fingertips slide it up off the felt; stage 2, they close on it.
+      // A flat thing on the felt: stage 1, the fingertips slide it up off the felt; stage 2, they close on it. The two
+      // stages share hands.checks.blendInSeconds between them (the slide the lesser half of its ticks, the close the
+      // rest), so that the grip is in within it as every other grip is. MEASURED before this, each stage with the
+      // whole of it to itself: a card, a ranking card, a house card and the fan were in over 13 ticks of the 7.
+      const slideTicks = Math.max(1, Math.floor(blendTicks / 2));
+      const stageTicks = !m.twoStage ? blendTicks : m.stage === 1 ? slideTicks : Math.max(1, blendTicks - slideTicks);
+      const stageT = clamp01((tick + 1 - m.stageSince) / stageTicks);
       st.gripBlend = tidy(m.stage === 0 ? 1 : m.twoStage ? (m.stage === 1 ? 0.5 * stageT : 0.5 + 0.5 * stageT) : stageT);
       if (m.stage === 1 && stageT >= 1) {
         m.stage = 2;
