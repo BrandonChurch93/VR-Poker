@@ -18,6 +18,8 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
+import { fanUpAt } from "../men/holds";
+import { CLIP_NAMES as VINCE_CLIP_NAMES, performanceAt as vincePerformanceAt } from "../vince/built/played";
 import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
@@ -258,6 +260,37 @@ const syncSalFan = (world: World, tick: number) => {
   }
 };
 
+/**
+ * VINCE'S ROW COMES UP WHEN HIS HAND IS AT IT (the men's builder's ask of Dec 15, 2026, 6:26 AM MT, and the
+ * table's YES of 10:24). After his swap the game's new cards lie face down in his row; the men draw his swap of
+ * cards after his ask for them (src/scenes/men/drawn.ts, `Book.thenOf`), and `fanUpAt` (src/scenes/men/holds.ts)
+ * says true from the step of it on which his left hand is down at the row. On the first such tick the row is
+ * taken up (`takeRowUp`: each card goes its way from where it lies). It was taken up in one go on his turn
+ * (`turn_started`, below), hundreds of ticks after his hand had come up from the row empty; that call stays for
+ * every case this one does not reach (a start that cuts the swap before that step, Donnie, a man with no swap).
+ * A function of his slice, the cards and the tick. The whole asking, as the men's builder has it (his mail of
+ * Dec 15, 2026, 12:47 PM MT): his row lies whole and face down with no card on a way, his hand holds none, and
+ * `fanUpAt` says true; it is false on every other performance of his and on a hold. The cards are read first, in
+ * one pass that makes nothing, so his performance is read only on the ticks his row lies there.
+ */
+const syncSwapFan = (world: World, tick: number, k: number) => {
+  const vince = world.men.Vince;
+  if (!vince) return;
+  const things = world.things;
+  let lying = 0;
+  for (let i = 0; i < things.list.length; i++) {
+    const t = things.list[i]!;
+    if (t.kind !== "card" || t.data.seat !== "Vince") continue;
+    const spot = spotOf(t);
+    if (spot === "fan") return;
+    if (spot !== "row") continue;
+    if (t.data.path || t.data.faceUp === true) return;
+    lying += 1;
+  }
+  if (lying === 0) return;
+  if (fanUpAt("Vince", vincePerformanceAt(vince, tick, k, VINCE_CLIP_NAMES))) takeRowUp(things, "Vince");
+};
+
 const handPoint = (world: World, side: HandSide): Vec3 => gripPointOf(world.hands[side].wrist);
 /**
  * The place a hand names for the thing `id` it lets go on the tick `tick` (the hands' system writes
@@ -348,6 +381,7 @@ export const system: System = {
     for (let i = from; i < world.game.happenings.length; i++) show(world, world.game.happenings[i]!, safeTick, clock);
     dealWaiting(world, safeTick, clock);
     syncSalFan(world, safeTick);
+    syncSwapFan(world, safeTick, clock.tickHz / clock.puppetStepHz);
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
