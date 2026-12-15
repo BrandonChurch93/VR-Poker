@@ -1770,3 +1770,11 @@ Paper: kit/notes/whole_game_join_tools/b7773/b7795_what_takes_the_mb_on_root.md,
 - By B6124 (4): no new red in that line; every red in it is ON THE LIST, answered before ((1962) the last). No answer owed; none sent.
 - No word from the lead since B8016 (5:43 PM). Unanswered: (1959), (1960), (1961), (1963), (1964), (1965).
 - No run, build, browser, test, fetch, checkout or lay made. Nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
+
+## Clock read 8:51:58 PM MT, Dec 14 — the reader's line of 8:51:39 PM; watch, heartbeat
+
+- MEASURED (watch reads at 8:38:32 PM, 8:41:53 PM, 8:45:13 PM, 8:48:33 PM, 8:51:54 PM): both tops 07307998cb2e; page-built 0e46adbc9eb7; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; my scratch f5509995bc77. None moved. / 1,685 MB free at each. Chain alive; 0 test runs.
+- STATED by the third reader (his line of 8:51:39 PM, LOW, his machine, not read by me): 211 turns ended; film red 211 of 211; rough red 12 of 211, the same 12 turns; turns 210 and 211 rough green 4.90 and 4.63, film red 61.27 and 63.26; B754 headset row FELL ONCE (turn 107); afterAll hook FELL ONCE (turn 122); no second fall of either. With the whole's reading: rough 212 = 200 green, 12 red; film red 212 of 212. His next line about 9:21 PM; his next read of the tops about 9:06 PM.
+- By B6124 (4): no new red in that line; every red in it is ON THE LIST. No answer owed; none sent.
+- No word from the lead since B8016 (5:43 PM). Unanswered: (1959), (1960), (1961), (1963), (1964), (1965).
+- No run, build, browser, test, fetch, checkout or lay made. Nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
