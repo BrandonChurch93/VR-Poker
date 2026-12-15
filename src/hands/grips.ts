@@ -32,6 +32,8 @@ export interface Grip {
   around?: number;
   /** A grip between the pads (padGrip): how deep the skin of each finger, thumb first, is in the thing at the grip's own hold, metres (0 for a finger clear of it). The fingers of a hand that holds a plate close that far in it as it comes into the grip, and no further. */
   padDeep?: FiveFingers;
+  /** A plate between the pads: the share of the blend by which the thing is in its place in the hand (system.ts); the fingers close on it over the rest. */
+  thingInBy?: number;
   /** A grip between the pads (padGrip): the point of the thing, in its own frame, that sits between the two pads; left out: its middle. */
   padsAt?: Vec3;
   /**
@@ -416,7 +418,7 @@ export const HOUSE_CARD_HOLD: { edge: Vec3; tiltDeg: number; halfLongM: number; 
 // can be. The thing turns into the grip by the shortest way its own shape allows (turnInto), so a die keeps the face
 // it showed as nearly as it can.
 /** The core grips authored this way: the table's kind (and the bench's "dice"), the grip's name in config hands.coreGrips, and the thing's own shape (a plate: a box whose across and deep differ, held by its two wide faces). */
-export const PAD_GRIPS: Readonly<Record<string, { core: string; body: "disc" | "box" | "plate"; holds?: readonly (readonly [number, number])[] }>> = {
+export const PAD_GRIPS: Readonly<Record<string, { core: string; body: "disc" | "box" | "plate"; holds?: readonly (readonly [number, number])[]; boxes?: readonly (readonly [at: Vec3, half: Vec3])[] }>> = {
   peanut: { core: "peanut", body: "disc" },
   die: { core: "dice", body: "box" },
   dice: { core: "dice", body: "box" },
@@ -424,6 +426,21 @@ export const PAD_GRIPS: Readonly<Record<string, { core: string; body: "disc" | "
   // The cutter (the model is the same at both ends and both edges; MEASURED in table_props.rough.glb): by its middle, or
   // a third or two thirds of the way out to a long edge (the pads keep 5 mm of the 30 mm under them).
   cigar_cutter: { core: "cigar cutter", body: "plate", holds: [[0, 0], [0, 1 / 3], [0, 2 / 3]] },
+  // The opener is held by its handle, and the handle is the model's, not the table's box of 90 x 4 x 30 mm: `boxes` are
+  // the model's own outline in the thing's frame (middle and half sizes, metres; MEASURED in table_props.rough.glb and
+  // .film.glb, node table.thing.bottle-opener, and held to both by tests/hands.padgrips.test.ts): the handle, 58.2 mm
+  // long, 8.6 mm thick and 16.4 mm wide, then the head, 35 mm long, 5.5 mm thick and 29.6 mm wide. The pads hold the
+  // FIRST box by its two wide faces, and the skin is measured against both. Holds: on the handle's middle line, 0.3,
+  // 0.5 or 0.7 of its half length from its middle toward its free end.
+  bottle_opener: {
+    core: "bottle opener",
+    body: "plate",
+    boxes: [
+      [[-0.0191, 0.0021, 0], [0.0291, 0.0043, 0.0082]],
+      [[0.0275, 0.00055, 0], [0.0175, 0.00275, 0.0148]],
+    ],
+    holds: [[-0.3, 0], [-0.5, 0], [-0.7, 0]],
+  },
 };
 export const isPadded = (shape: Pick<ThingShape, "kind" | "flat">): boolean => !shape.flat && shape.kind in PAD_GRIPS;
 /** How far a point is outside a box of half sizes hx, hy, hz (negative: inside), in the box's own frame. */
@@ -432,10 +449,17 @@ const outsideBox = (d: Vec3, hx: number, hy: number, hz: number): number => {
   return Math.hypot(Math.max(x, 0), Math.max(y, 0), Math.max(z, 0)) + Math.min(Math.max(x, y, z), 0);
 };
 type PadShape = Pick<ThingShape, "kind" | "radius" | "halfHeight" | "boxHalf">;
-/** The half sizes of a thing of PAD_GRIPS in its own frame: a plate's own, where the port says them (boxHalf). */
-export const padHalf = (shape: PadShape): Vec3 => (PAD_GRIPS[shape.kind]!.body === "plate" && shape.boxHalf ? shape.boxHalf : [shape.radius, shape.halfHeight, shape.radius]);
+/** The half sizes of a thing of PAD_GRIPS in its own frame: a plate's own, where the port says them (boxHalf); of a thing held on boxes read from its model, the half sizes of the box the pads hold. */
+export const padHalf = (shape: PadShape): Vec3 => PAD_GRIPS[shape.kind]!.boxes?.[0]![1] ?? (PAD_GRIPS[shape.kind]!.body === "plate" && shape.boxHalf ? shape.boxHalf : [shape.radius, shape.halfHeight, shape.radius]);
 const outsidePadded = (shape: PadShape, d: Vec3): number => {
   if (PAD_GRIPS[shape.kind]!.body === "disc") return outsideRound(d, shape.radius, shape.halfHeight);
+  const boxes = PAD_GRIPS[shape.kind]!.boxes;
+  if (boxes) {
+    // the nearest of the model's boxes
+    let least = Infinity;
+    for (const [at, h] of boxes) least = Math.min(least, outsideBox(sub(d, at), h[0], h[1], h[2]));
+    return least;
+  }
   const half = padHalf(shape);
   return outsideBox(d, half[0], half[1], half[2]);
 };
@@ -485,7 +509,8 @@ const SAME_TURNS = { cube: sameTurns("cube"), box: sameTurns("box"), plate: same
  * The turn a thing of PAD_GRIPS comes to in the hand, given the turn it was taken at and the grip's own (both in the
  * hand's frame): of all the turns at which the thing fills the same space as at the grip's, the nearest to the one it
  * was taken at. A disc: its own axis is laid on the grip's by the shortest way, either end to the thumb. A plate: its
- * half turns fill the grip's space; of them, those that leave the point held between the pads (`padsAt`) where it is.
+ * half turns fill the grip's space; of them, those that leave the point held between the pads (`padsAt`) where it is
+ * (an opener, held off its middle by a handle that is not its head, has one: the grip's own turn).
  */
 export const turnInto = (shape: PadShape, from: Quat, to: Quat, padsAt?: Vec3): Quat => {
   const body = PAD_GRIPS[shape.kind]!.body;
@@ -510,6 +535,13 @@ export const turnInto = (shape: PadShape, from: Quat, to: Quat, padsAt?: Vec3): 
   }
   return best;
 };
+/**
+ * A plate comes into its place in the hand over the first half of the blend, and the fingers close on it over the
+ * rest. MEASURED on the bench, an opener lying at 8 turns, both hands: with the plate and the fingers arriving
+ * together the thumb, stopped by a handle still turning under it, was up to 15.69 mm from its seat on the first tick
+ * of the hold (hands.checks.thumbSeatMm 8); with the plate in by half, 0.00 mm at every turn, and the cutter likewise.
+ */
+const PLATE_IN_BY = 0.5;
 /** The last three fingers in a pad grip: half closed, as a hand that holds a peanut has them. */
 const PAD_REST = 0.5;
 /** How near the two pads must stand to the thing's thickness for a pair of curls to be a hold of it, metres. */
@@ -543,8 +575,10 @@ const padAt = (side: HandSide, shape: PadShape, hold: PadHold, under = Infinity)
   const q = hold[2] === 0 ? up : qMul(up, qAxis([0, 1, 0], (hold[2] * Math.PI) / 180));
   const mid = scale(add(thumbAt, indexTip), 0.5);
   const half = padHalf(shape);
-  const padsAt: Vec3 = [hold[3] * half[0], 0, hold[4] * half[2]];
-  const thing: Pose = { p: hold[3] === 0 && hold[4] === 0 ? mid : sub(mid, rot(q, padsAt)), q };
+  // (the middle of the box the pads hold: the thing's own, or the first of the model's boxes)
+  const held = PAD_GRIPS[shape.kind]!.boxes?.[0]![0];
+  const padsAt: Vec3 = held ? [held[0] + hold[3] * half[0], held[1], held[2] + hold[4] * half[2]] : [hold[3] * half[0], 0, hold[4] * half[2]];
+  const thing: Pose = { p: !held && hold[3] === 0 && hold[4] === 0 ? mid : sub(mid, rot(q, padsAt)), q };
   const curl: FiveFingers = [hold[0], hold[1], PAD_REST, PAD_REST, PAD_REST];
   const way: FiveFingers = [0, 0, 0, 0, 0];
   let deep = Math.max(fingerDepthInPadded(side, 0, curl[0], thing, shape), fingerDepthInPadded(side, 1, curl[1], thing, shape));
@@ -600,6 +634,7 @@ export const PAD_FOUND: Readonly<Record<string, { half: Vec3; right: PadHold; le
   die: { half: [0.008, 0.008, 0.008], right: [0.6, 0.64, 0, 0, 0], left: [0.6, 0.64, 0, 0, 0] },
   dice: { half: [0.008, 0.008, 0.008], right: [0.6, 0.64, 0, 0, 0], left: [0.6, 0.64, 0, 0, 0] },
   cigar_cutter: { half: [0.03, 0.003, 0.015], right: [0.6, 0.775, 155, 0, 2 / 3], left: [0.6, 0.775, 205, 0, 2 / 3] },
+  bottle_opener: { half: [0.0291, 0.0043, 0.0082], right: [0.6, 0.73, 180, -0.7, 0], left: [0.6, 0.73, 0, -0.7, 0] },
 };
 const sameHalf = (a: Vec3, b: Vec3) => Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9 && Math.abs(a[2] - b[2]) < 1e-9;
 const padded = new Map<string, Grip | null>();
@@ -617,7 +652,7 @@ const padGripOf = (side: HandSide, shape: PadShape): Grip | null => {
     return null;
   }
   // the thumb's seat: the middle of the thing's face under the thumb's pad
-  const grip: Grip = { name: "pinch", twoStage: false, thingInHand: best.thing, curl: best.curl, pinch: 0, thumbSeat: add(best.thumbAt, scale(best.axis, HAND.tipRadius)), reach: "over", core: PAD_GRIPS[shape.kind]!.core, padsAt: best.padsAt, padDeep: best.curl.map((c, f) => Math.max(0, fingerDepthInPadded(side, f, c, best.thing, shape))) as FiveFingers };
+  const grip: Grip = { name: "pinch", twoStage: false, thingInHand: best.thing, curl: best.curl, pinch: 0, thumbSeat: add(best.thumbAt, scale(best.axis, HAND.tipRadius)), reach: "over", core: PAD_GRIPS[shape.kind]!.core, padsAt: best.padsAt, ...(PAD_GRIPS[shape.kind]!.body === "plate" ? { thingInBy: PLATE_IN_BY } : {}), padDeep: best.curl.map((c, f) => Math.max(0, fingerDepthInPadded(side, f, c, best.thing, shape))) as FiveFingers };
   padded.set(key, grip);
   return grip;
 };
@@ -657,9 +692,6 @@ const flagCoreGripNotAuthored = (kind: string): void => {
       break;
     case "stack":
       standIn("hands.grip.banded-stack");
-      break;
-    case "bottle_opener":
-      standIn("hands.grip.bottle-opener");
       break;
     case "lighter":
       standIn("hands.grip.lighter");
