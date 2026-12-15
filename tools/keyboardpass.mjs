@@ -31,8 +31,23 @@ const readPage = () => {
     const s = getComputedStyle(e);
     return r.width > 0 && r.height > 0 && s.visibility !== "hidden" && s.display !== "none";
   };
-  const nameOf = (c) => (c.getAttribute("aria-label") ?? c.textContent ?? "").trim();
-  const idOf = (c) => c.id || c.className || c.tagName.toLowerCase();
+  // The name a screen reader says: aria-label, else the texts aria-labelledby names, else a button's or link's
+  // own words, else a field's label. A card or region with neither aria attribute has no name.
+  const nameOf = (c) => {
+    const label = c.getAttribute("aria-label");
+    if (label && label.trim()) return label.trim();
+    const by = c.getAttribute("aria-labelledby");
+    if (by) return by.split(/\s+/).map((id) => document.getElementById(id)?.textContent ?? "").join(" ").trim();
+    if (c.matches("button, a, summary")) return (c.textContent ?? "").trim();
+    if (c.matches("input, select, textarea")) return [...(c.labels ?? [])].map((l) => l.textContent ?? "").join(" ").trim();
+    return "";
+  };
+  // A control inside a card is named with its card, so the two Close buttons are two controls.
+  const idOf = (c) => {
+    const own = c.id || c.className || c.tagName.toLowerCase();
+    const card = c.closest("dialog");
+    return card && card !== c ? `${card.id} ${own}` : own;
+  };
   const a = document.activeElement;
   const focus = a && a !== document.body ? getComputedStyle(a) : null;
   const open = [...document.querySelectorAll("dialog[open]")];
@@ -153,7 +168,7 @@ const run = async (argv) => {
       d.shownInside = q.controls;
       if (closeBy === "Escape") await press("Escape");
       else {
-        for (let i = 0; i < 12 && (await read()).active?.id !== "close"; i++) await press("Tab");
+        for (let i = 0; i < 12 && !/(^| )close$/.test((await read()).active?.id ?? ""); i++) await press("Tab");
         await press("Enter");
       }
       q = await read();
