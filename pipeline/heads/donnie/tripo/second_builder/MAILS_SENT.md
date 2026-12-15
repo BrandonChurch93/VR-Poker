@@ -3724,3 +3724,23 @@ before the mouth; not mine.
 Default fe1629c51: the under NOT TOLD; two causes ruled out.
 Root free 1863 MB. No bar MET. Nothing named, offered or laid; M not
 placed. By pgrep nothing runs.
+
+## Mail on B8012 3 (c) (the six: whose, and whether a start; the under: two out, two next), words committed before sending, 5:43 PM MT Dec 14
+
+(148 words by wc -w)
+
+Second builder, 5:43 PM MT Dec 14. B8012 3 (c). No start.
+MISSES. F433 fell on the tooth line: its commits name no unit. Two papers
+took seven trims.
+Guard: B8012 2: item 407 was pushed at 5:38 PM (8e5f3637f), no wait.
+07307998 differs from 0743e0b4e in src/main.ts alone; my lines stand.
+(a) eb8da8c09: NONE of the six is mine. By the log the JOIN last made each
+made file again, by command. Tools: the men's (head.json; holds, lips: no
+start), the words' (portraits: a start), the mouth's (bytes.json: none
+gives it for M), the first head builder's folder (tooth line: two starts).
+Costs NOT TOLD.
+(b) e44fd54ea: out: the mouth's keep; Vince's lid block. Next: the felt
+lamp's gate; the picture's filter.
+Default begun: the mouth's bytes test.
+Root free 1861 MB. No bar MET. Nothing named, offered or laid; M not
+placed. By pgrep nothing runs.
