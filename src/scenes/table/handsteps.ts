@@ -73,6 +73,13 @@ export interface HandMove {
    * (Asked for by the men's builder, Dec 15, 2026, 2:13 PM MT: Sal's top up of 24 ticks was counted as 54.)
    */
   actionUntil?: number;
+  /**
+   * That action's args, as world.men had them when the action was written on the move (`mvArgs`), or absent as
+   * `actionUntil` is. A copy: no giver writes in it. Sal's "push the pot" has three performances and which one
+   * plays hangs on who wins (args[0]); his body has the args, his giver has only the move.
+   * (Asked for by the men's builder, Dec 15, 2026, 4:06 PM MT.)
+   */
+  args?: readonly (string | number)[];
   /** The first tick on which he was doing another action than that one, or null: his action was cut there. Written by the table. */
   cutAt: number | null;
 }
@@ -216,7 +223,7 @@ const asked = new Map<string, HandSteps | null>();
 // Everything of a move a giver may read but `cutAt` (it must answer the same after a cut): two moves of two
 // nights played in one process that share a thing, a tick and an action's start are still two moves when
 // his action, its variant or the places differ (the lead's B844, 1).
-const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.actionUntil ?? ""}`;
+const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}`;
 /** A new night begins (the table's `init`): no answer of the night before is kept. The givers stay. */
 export const forgetSteps = () => {
   asked.clear();
@@ -339,6 +346,7 @@ export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz
 //   mvFx, mvFy, mvFz, mvFace                where the thing lay, and (a card) whether its face was up
 //   mvAction, mvVariant, mvSince, mvKnown   his action for the move, and the tick it was written (stampMen)
 //   mvUntil                                 the tick that action ends as he had it then (stampMen; none where he is not doing it)
+//   mvArgs                                  that action's args as he had them then, as JSON text (thing.data holds no list)
 //   mvCut                                   the first tick he was doing another, or null (stampMen)
 // The landing place is the way's own (toX, toZ of the path).
 
@@ -353,7 +361,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvKnown", "mvCut", "mvAlone", "mvRide"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -443,6 +451,7 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
         t.data.mvVariant = doing ? man.variant : 0;
         t.data.mvSince = doing ? man.actionSince : first;
         if (doing && typeof man.actionUntil === "number") t.data.mvUntil = man.actionUntil;
+        if (doing && Array.isArray(man.args)) t.data.mvArgs = JSON.stringify(man.args);
         t.data.mvKnown = tick;
         t.data.mvCut = null;
         if (!doing) t.data.mvAlone = true;
@@ -453,6 +462,7 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
       t.data.mvVariant = man.variant;
       t.data.mvSince = man.actionSince;
       if (typeof man.actionUntil === "number") t.data.mvUntil = man.actionUntil;
+      if (Array.isArray(man.args)) t.data.mvArgs = JSON.stringify(man.args);
       t.data.mvKnown = tick;
       t.data.mvCut = null;
     } else if (t.data.mvCut === null && t.data.mvAlone !== true && man.actionSince !== t.data.mvSince) t.data.mvCut = tick;
@@ -476,6 +486,27 @@ export const hasGiver = (seat: ManName): boolean => givers.has(seat);
 export const aloneSteps = (move: Readonly<HandMove>, known: number): { move: HandMove; steps: HandSteps } | null =>
   known > move.first ? { move: { ...move, cutAt: known }, steps: { touch: Number.MAX_SAFE_INTEGER, letGo: Number.MAX_SAFE_INTEGER, holdAt: () => [move.from[0], move.from[1], move.from[2]] } } : null;
 
+/** A tree whose moves give their action's args (`HandMove.args`): a giver reads this word by name. */
+export const MOVE_GIVES_ARGS = true;
+
+// One list for each text written, made once and frozen: every stack of one action reads the same list.
+const ARGS_READ = new Map<string, readonly (string | number)[]>();
+const argsOf = (text: string): readonly (string | number)[] => {
+  let list = ARGS_READ.get(text);
+  if (!list) {
+    let read: unknown = [];
+    try {
+      read = JSON.parse(text);
+    } catch {
+      read = [];
+    }
+    list = Object.freeze(Array.isArray(read) ? read.filter((a): a is string | number => typeof a === "string" || typeof a === "number") : []);
+    if (ARGS_READ.size >= 64) ARGS_READ.clear();
+    ARGS_READ.set(text, list);
+  }
+  return list;
+};
+
 /** The move a thing carries, with its landing place `to`, or null: no stamp, or one whose man's action is not written yet. */
 export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
   const d = t.data;
@@ -497,6 +528,7 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     variant: Number(d.mvVariant),
     actionSince: d.mvSince,
     ...(typeof d.mvUntil === "number" ? { actionUntil: d.mvUntil } : {}),
+    ...(typeof d.mvArgs === "string" ? { args: argsOf(d.mvArgs) } : {}),
     cutAt: typeof d.mvCut === "number" ? d.mvCut : null,
     ...(typeof d.mvRide === "number" && d.mvRide > 0 ? { ride: d.mvRide } : {}),
     ...(d.mvFromHand === true || d.mvKind === "top_up" ? { fromHand: true as const } : {}),
