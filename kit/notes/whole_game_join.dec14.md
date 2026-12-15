@@ -1094,3 +1094,33 @@ first frame, not from the floor (I forecast a seat offset from the floor).
 (b): ONE line added to b7945 at item 14, marked with its clock (40 lines now): what Brandon does there by
 file: wait for the loading line to go, press Sit down once seated and facing where the table should be;
 the 820 px window; a refused session draws no words.
+
+## Clock read 5:08:59 PM MT, Dec 14 — B7990 taken; reads NAMED before they are made (the 820 px rule; a refused session's sentence)
+
+/ free 1,690 MB. Watch reading of 5:08:55 PM: both tops 07307998cb2e, the plan's three and the page's
+branch unmoved, chain alive, 0 test runs on my machine.
+B7990 (lead, his clock 5:07 PM): (1951) TAKEN; my b7981 paper not yet read by him; the refused session's
+missing words are FOUND, NOT MENDED on his list, NOT RULED. NEXT (3): (a) one paper of at most 12 lines on
+the 820 px rule; (b) one paper of at most 12 lines, on paper only, the smallest form that would draw the
+refused session's sentence; it mends nothing and chooses nothing; (c) one mail of at most 12 lines, misses
+first, by about 5:50 PM.
+READS NAMED (all in the standing tree at 07307998 on a pipe, git show and git grep alone; no start, nothing
+typed into a file of the game, no fetch, no build, no checkout, nothing published):
+For (a): 1. git show of src/ui/page/page.ts l.1 to 60 and l.76 to 150 (the parts not yet read: how `say`,
+`controls`, `sit`, `panel` are made) and l.186 to 204 again; 2. git show of src/ui/tuning.ts l.80 to 92;
+3. git grep -n of phoneMaxWidthPx, headsetBrowsers, data-page, dataset.page, "phone" in src (ts and css) and
+index.html; then git show of the css lines found; 4. git grep -n of phoneMaxWidthPx, headsetBrowsers,
+"phone" in tests (names and lines, bounded with head).
+For (b): 5. git grep -n of noSession and of copy.seated in src and tests; 6. git show of src/copy.ts l.96 to
+112; 7. git grep -n of where words are drawn once seated: copy.seated.keys, copy.seated.over, pagewords,
+`say.textContent`, in src/main.ts, src/ui, src/capture (bounded with head), then git show of the lines found
+(src/capture/pagewords.ts whole if under 120 lines); 8. git show of tests/copy.seated.test.ts (line count
+first, in parts under 120 lines) and the lines of tests/page.test.ts and tests/page.seatpress.test.ts that
+read a refused session or the seated words (by grep of noSession, refuse, reject, sitDown); 9. git grep -n
+of onSessionEnd, inHeadset in src/ui/page/page.ts and src/main.ts.
+FORECAST (not a reading): the width is read by matchMedia with listeners on change, so on every change of
+size and not only at load; a browser named at l.89 is let past the touch-only half of the rule and NOT past
+the width half; to get the button back a player makes the window wider than 820 px. For (b): the smallest
+form touches src/main.ts near l.461 and one place of the page that draws words once seated, with the words
+of src/copy.ts l.106 as they stand; one test file reads copy.seated; what turns red I do not know before
+the read. Each git call under 2 s. A read beyond these is named in the next notes entry as a miss.
