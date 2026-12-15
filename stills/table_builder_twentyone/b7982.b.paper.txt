@@ -1,0 +1,15 @@
+HUNK a AS A CUT OF ITS OWN, BY FILE. The second table builder, 5:04:04 PM MT,
+Dec 14. git show, grep and ls-tree alone; nothing typed, run or offered.
+LINES. Top 07307998: handsteps.ts 456-457 (aloneSteps: every piece goes from
+"known"). Scratch cea4e0a2: handsteps.ts 459-469 (a pot's nth piece goes from
+the later of known and first + nth x 3 + 1) with the 3's name at 86-88.
+NEEDS of the scratch tree: by import NOTHING; by name its own 3 at 86-88 only.
+Its money.ts 16 and 312 use that name where the top's 312 has a bare 3: not
+needed. TESTS on the top: 868 names; 183 of the men's or the hands' NOT
+SEARCHED; of 685 searched 7 import handsteps: tests/table.handsteps,
+.touchlate, .touchtick, .turnshort, .twonights, and 2 of Sal's scene (by name
+alone, not read). aloneSteps: table.handsteps 20 (import) and 386 (a card's
+go on an ante of nth 0: the cut gives it the same tick). Lines with "pot" in
+the five: 20, 1, 4, 1, 0; which bar a pot's leaving: NOT READ. A [hand] POT:
+the top's onmove.ts 38-46 sends by aloneSteps any stamped thing whose man's
+giver answers no steps, so the cut changes such a pot. Which givers: NOT READ.

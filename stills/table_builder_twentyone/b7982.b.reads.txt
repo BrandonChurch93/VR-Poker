@@ -150,3 +150,10 @@ ONE READ MORE, NAMED BEFORE IT IS MADE
  FORECAST
  k11 aMove's own move is not a pot's with nth over
     0: hunk a leaves line 386's tick at 101.
+
+n4 MADE 5:03:26 PM MT; written 5:04:04 PM MT.
+ None fell. k11 STOOD (line 50: aMove gives seat
+ Vince, kind "ante", first 100, nth 0, of 1: hunk a
+ touches a pot's piece of nth over 0 alone, so line
+ 386's tick stays 101, by file; nothing is run).
+NO LOOK MORE IS NAMED. The paper follows.
