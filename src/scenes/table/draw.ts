@@ -1959,6 +1959,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // A thing on a man's move stands, rides at his hold and goes on, by his scene's steps (B528, B572; onmove.ts).
       const onMove = salPropPoses.has(t.id) || !frame || !Number.isFinite(frame.tick) ? null : drawnOnMove(world, t, frame.tick);
       if (onMove?.hidden) continue;
+      // A stack still in a man's hand as the world has it (made where "man", its way not begun: a top up, a roll
+      // broken) is not out yet. With no hand's steps to draw it by it is not drawn: before, it was drawn hanging
+      // at his hold point, 1 to 77 ticks, each of a top up's 20 in the one place (the lead's B8025 item 4 (ii)).
+      if (!onMove && !salPropPoses.has(t.id) && t.kind === "stack" && t.where === "man") continue;
       // A card the game turns face up where it lies in a man's row is drawn on its turn (cards.ts, `showTurnOf`).
       const override = salPropPoses.get(t.id) ?? onMove ?? (t.kind === "card" ? showTurnOf(t) : null);
       const pos = sanitizeDrawPos(override ? override.p : t.p);
