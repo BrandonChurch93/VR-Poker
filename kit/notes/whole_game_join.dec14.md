@@ -1548,3 +1548,18 @@ Third reader, LOW, his clock 5:53:28 PM, STATED by him: 199 turns ended; film re
 Turn 199: rough green 4.96 (near the bar, green), film red 65.92, reload file 492 s. With his whole:
 rough 200 = 189 green, 11 red; film red 200 of 200. None called MET; an emulator's reading. No new red:
 notes only, no answer owed (B6124 (4)). The count stays 33 against 36.
+
+## Clock read 5:57:59 PM MT, Dec 14 — the watch; the next open thing of my own notes (B7795 (2)), its reads NAMED before they are made
+
+The watch at 5:57:51 PM, MEASURED: both tops 07307998cb2e, the plan's three and my scratch branch
+unmoved, / free 1,688 MB, chain alive, 0 test runs. No word of the lead's since B8016 (5:43 PM).
+My list is at its end; by B7795 (2) I take the next open thing of my own notes, on paper, one mail a
+paper. Two UNKNOWNs of my papers of this hour turn on ONE file not read whole: (1) the limit paper: "can
+the emulator hold a head back"; (2) the rows paper: "does a swap of the session call come before or
+after the emulator's own wrap". One paper of at most 8 lines on both.
+READS NAMED, by file at 07307998, none a run: src/capture/emulated.ts whole; where it is brought in
+(a grep of "emulated" and "xr=emulator" in src/main.ts, src/capture/api.ts, src/core/address.ts);
+the emulator's package by name only as package.json names it (no file of node_modules opened, unless
+one option's name must be checked: then that one file's lines by grep with `timeout 8`); a grep of
+"setHead", "pump", "installEmulator" in tests/tools.emulator.test.ts and tests/engine.headset.test.ts
+for the calls a test has. No start, no test typed.
