@@ -19,6 +19,14 @@
 //   3. none leaves before the tick the world starts its way;
 //   4. none goes further than 60 mm in a tick while it goes alone (STEPS.stepMostM);
 //   5. each is drawn where the world has it when the move is over.
+//
+// AND THEY GO OVER WHAT STANDS ON THE FELT (the same item, and item 4 (i) for the pot's pieces). MEASURED on
+// cbd3891a with the same made-up giver (a probe, seeds 2, 5, 9): the six pieces of a pot pushed to the player
+// went through his ashtray (33 to 39 piece-ticks, to 15.8 mm deep) and a die; one or two of Vince's through it
+// too (to 10.8 mm). Each tick a piece is on its way, 35 points of its underside, turned as it is drawn, are
+// asked against every thing that stands at rest on the table and is no money, card, bill or card of words. A
+// point is IN a thing when it is inside the thing's outline seen from above and under its top.
+//   6. no piece of the pot on its way is over 1 mm in such a thing.
 // Ticks are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -29,6 +37,8 @@ import { gamePresets } from "../src/capture/presets";
 import { STEPS, forgetNoSteps, registerHandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
 import { drawnOnMove } from "../src/scenes/table/onmove";
 import { potOf, potTo, stacksWorth } from "../src/scenes/table/money";
+import { kindOf, qTurn, qUnit } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
 
 const clock = clockNumbers();
 const MEN: ManName[] = ["Sal", "Vince", "Donnie"];
@@ -55,9 +65,40 @@ afterEach(() => {
   forgetNoSteps();
 });
 
+/** Deeper than this inside a thing is a pass through it, metres. */
+const INSIDE_M = 0.001;
+/** 35 points of a piece's underside, at `p`, turned by `q`. */
+const pointsOf = (t: Thing, p: Vec3, q: Thing["q"]): Vec3[] => {
+  const K = kindOf(t.kind);
+  const out: Vec3[] = [];
+  const u = qUnit(q);
+  for (let a = 0; a <= 6; a++)
+    for (let b = 0; b <= 4; b++) {
+      const l = qTurn(u, [K.size[0] * (a / 6 - 0.5), -K.size[1] / 2, K.size[2] * (b / 4 - 0.5)]);
+      out.push([p[0] + l[0], p[1] + l[1], p[2] + l[2]]);
+    }
+  return out;
+};
+/** How deep the deepest of the points lies in `g`: inside its outline seen from above and under its top, metres (0 or less: none). */
+const deepIn = (pts: readonly Vec3[], g: Thing): number => {
+  const K = kindOf(g.kind);
+  const q = qUnit(g.q);
+  const back: Thing["q"] = [-q[0], -q[1], -q[2], q[3]];
+  let deep = -Infinity;
+  for (const p of pts) {
+    const l = qTurn(back, [p[0] - g.p[0], p[1] - g.p[1], p[2] - g.p[2]]);
+    const under = K.size[1] / 2 - l[1];
+    const side = K.shape === "disc" ? K.size[0] / 2 - Math.hypot(l[0], l[2]) : Math.min(K.size[0] / 2 - Math.abs(l[0]), K.size[2] / 2 - Math.abs(l[2]));
+    deep = Math.max(deep, Math.min(under, side));
+  }
+  return deep;
+};
+/** A thing that stands at rest on the table and is no money, card, bill or card of words. */
+const stands = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data.path && g.kind !== "card" && g.kind !== "stack" && g.kind !== "roll" && !(kindOf(g.kind).flat && kindOf(g.kind).size[1] < 0.002);
+
 interface Piece { nth: number; t0: number; left: number; alone: boolean; last: Vec3; ended: boolean }
 interface Move { key: string; first: number; pieces: Map<string, Piece> }
-interface Read { moves: Move[]; over: string[]; longest: number; notLanded: string[]; pushedAt: number }
+interface Read { moves: Move[]; over: string[]; longest: number; notLanded: string[]; pushedAt: number; inside: string[]; deepest: number; deepestIn: string; wayTicks: number; highest: number }
 
 const readNight = (seed: number, to: "You" | "Vince"): Read => {
   for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
@@ -65,7 +106,7 @@ const readNight = (seed: number, to: "You" | "Vince"): Read => {
   const world: World = night.engine.world;
   const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
   const moves = new Map<string, Move>();
-  const r: Read = { moves: [], over: [], longest: 0, notLanded: [], pushedAt: -1 };
+  const r: Read = { moves: [], over: [], longest: 0, notLanded: [], pushedAt: -1, inside: [], deepest: 0, deepestIn: "", wayTicks: 0, highest: 0 };
   for (let n = 0; n < ticks; n++) {
     night.engine.step(1);
     const tick = world.tick;
@@ -97,6 +138,18 @@ const readNight = (seed: number, to: "You" | "Vince"): Read => {
         if (step > STEPS.stepMostM + 1e-9) r.over.push(`${t.id} of ${key} at tick ${tick}: ${(step * 1000).toFixed(2)} mm`);
       }
       piece.last = p;
+      // On its way: the reader says it goes, or the world has it on its path and the reader says nothing.
+      if (d ? d.part === "goes" : t.data.path === true && tick > Number(t.data.pathT0)) {
+        r.wayTicks++;
+        r.highest = Math.max(r.highest, p[1] - TABLE.feltY);
+        const pts = pointsOf(t, p, d ? d.q : t.q);
+        for (const g of list) {
+          if (!stands(g) || Math.hypot(g.p[0] - p[0], g.p[2] - p[2]) > 0.3) continue;
+          const deep = deepIn(pts, g);
+          if (deep > r.deepest) { r.deepest = deep; r.deepestIn = `${g.id} at tick ${tick} (${t.id})`; }
+          if (deep > INSIDE_M) r.inside.push(`${t.id} of ${key} in ${g.id} at tick ${tick}: ${(deep * 1000).toFixed(2)} mm`);
+        }
+      }
       // The move is over for this piece: the world has it at rest and the reader says nothing or that it has landed.
       const over = !t.data.path && t.where === "table" && (!d || d.part === "landed");
       if (over && !piece.ended) {
@@ -147,6 +200,22 @@ describe("the pot's pieces go one after another when no hand has them (B8026, 4 
         expect(early.slice(0, 8), "pieces that left before the world starts them").toEqual([]);
         expect(r.over.slice(0, 8), "steps over 60 mm").toEqual([]);
         expect(r.notLanded.slice(0, 8), "pieces not where the world has them at the end").toEqual([]);
+      });
+    }
+  }
+});
+
+describe("the pot's pieces go over what stands on the felt (B8026, 4 iii)", () => {
+  for (const seed of [2, 5, 9]) {
+    for (const to of ["You", "Vince"] as const) {
+      const which = to === "You" ? "the pot pushed to the player by the dealer's stamp" : "the pot pushed to Vince by his own stamp";
+      it(`hand.whole, seed ${seed}, a made-up giver with no steps for a pot, ${which}: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick`, () => {
+        const r = readNight(seed, to);
+        const things = new Set(r.inside.map((s) => s.split(" in ")[1]!.split(" at ")[0]));
+        console.log(`MEASURED hand.whole, seed ${seed}, made-up giver with no steps for a pot, ${which} (pushed on tick ${r.pushedAt}): ${r.wayTicks} piece-ticks on the way; ${r.inside.length} piece-ticks over 1 mm in a thing (${[...things].join(", ") || "none"}); deepest ${(r.deepest * 1000).toFixed(2)} mm${r.deepestIn ? ` in ${r.deepestIn}` : ""}; highest over the felt as it goes ${(r.highest * 1000).toFixed(1)} mm; longest step ${(r.longest * 1000).toFixed(2)} mm.`);
+        expect(r.wayTicks, "piece-ticks read").toBeGreaterThan(6);
+        expect(r.inside.slice(0, 8), "piece-ticks in a thing on the way").toEqual([]);
+        expect(r.over.slice(0, 8), "steps over 60 mm").toEqual([]);
       });
     }
   }

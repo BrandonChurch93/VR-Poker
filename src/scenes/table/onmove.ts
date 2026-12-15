@@ -161,7 +161,7 @@ const offWay = (from: Vec3, to: Vec3, x: number, z: number): number => {
   return hyp2(x - from[0] - dx * u, z - from[2] - dz * u);
 };
 /**
- * How far a card's outline reaches to the side of its straight way `from` to `to`, seen from above, at the
+ * How far a card's outline (or a piece of money's) reaches to the side of its straight way `from` to `to`, seen from above, at the
  * widest of its turn on that way (from `fromYaw` to `toYaw`, nine turns between read): half its width when it
  * goes long side on, more as it turns. A card that makes whole turns on its way reaches by half its diagonal.
  */
@@ -170,8 +170,8 @@ const acrossOf = (t: Readonly<Thing>, from: Vec3, to: Vec3): number => {
   const dz = to[2] - from[2];
   const len = hyp2(dx, dz);
   const turns = fin(t.data.turns, 0);
-  if (!(len > 0) || turns !== 0) return CARD_REACH_M;
-  const size = kindOf("card").size;
+  if (!(len > 0) || turns !== 0) return reachOf(t);
+  const size = kindOf(t.kind).size;
   const fromYaw = fin(t.data.fromYaw, 0);
   const by = turnOnWay(fin(t.data.toYaw, 0) - fromYaw, 0);
   let most = 0;
@@ -183,8 +183,10 @@ const acrossOf = (t: Readonly<Thing>, from: Vec3, to: Vec3): number => {
     const side = (size[0] / 2) * Math.abs(-dz * c - dx * sn) + (size[2] / 2) * Math.abs(-dz * sn + dx * c);
     if (side > most) most = side;
   }
-  return Math.min(CARD_REACH_M, most / len + OVER.clearM);
+  return Math.min(reachOf(t), most / len + OVER.clearM);
 };
+/** A piece of money: a banded stack or a roll. */
+const isMoneyPiece = (t: Readonly<Thing>): boolean => t.kind === "stack" || t.kind === "roll";
 /**
  * The height a card that goes from `from` to `to` is drawn at when the straight way has it at `p`: `p`'s own,
  * or over what stands there. Only a thing the card's outline can reach on that straight way is gone over
@@ -195,15 +197,19 @@ const acrossOf = (t: Readonly<Thing>, from: Vec3, to: Vec3): number => {
 const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3, lay = false, ticksOn = 0): number => {
   const half = halfOf(t);
   const across = acrossOf(t, from, to);
+  const own = reachOf(t);
+  const money = isMoneyPiece(t);
   let need = p[1];
   for (const g of list) {
     if (g === t || g.heldBy !== null || g.where !== "table" || g.data.path) continue;
     const kind = kindOf(g.kind);
     // A card, a bill, a card of words: a card comes to lie on those, it does not go over them.
     if (kind.flat && kind.size[1] < 0.002) continue;
+    // A piece of money comes from a heap or a pile of money and goes to one: it is not lifted over money.
+    if (money && isMoneyPiece(g)) continue;
     const over = g.p[1] + halfOf(g) + OVER.clearM + half;
     if (!(over > need)) continue;
-    const reach = reachOf(g) + CARD_REACH_M;
+    const reach = reachOf(g) + own;
     if (offWay(from, to, g.p[0], g.p[2]) > reachOf(g) + across + OVER.clearM) continue;
     if (lay && hyp2(from[0] - g.p[0], from[2] - g.p[2]) <= reach) continue;
     const y = over - OVER.riseMPerM * Math.max(0, hyp2(p[0] - g.p[0], p[2] - g.p[2]) - reach);
@@ -322,8 +328,11 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     const floor = groundAt(at.p[0], at.p[2]).y + halfOf(t);
     if (at.p[1] < floor) at.p[1] = floor;
   }
-  // A card that goes on from the hand goes over what stands on the felt (`overWhatStands`).
-  if (isCard && at.part === "goes") {
+  // A card that goes on from the hand goes over what stands on the felt (`overWhatStands`). So does a piece of
+  // money that goes on from a hand or alone (B8026, 4 iii): MEASURED on cbd3891a with a made-up giver (a
+  // probe, hand.whole of seeds 2, 5, 9): the six pieces of a pot pushed to the player went through his
+  // ashtray, to 15.8 mm deep, and a die; one or two of a pot pushed to Vince too (to 10.8 mm).
+  if ((isCard || isMoneyPiece(t)) && at.part === "goes") {
     const leaves = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
     const straight = at.p[1];
     at.p[1] = overWhatStands(list, t, placeOnMove(move, steps, leaves, tickHz).p, move.to, at.p);
