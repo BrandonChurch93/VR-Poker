@@ -10,7 +10,7 @@ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { Vec3 } from "../../../core/world";
 import { registerHandSteps, type HandMove, type HandSteps, type StepsGiver } from "../../table/handsteps";
 import type { BuiltSal } from "./man";
-import { HOME_PERFORMANCE, playedFor } from "./played";
+import { HOME_PERFORMANCE, playedFor, stepTicksOf } from "./played";
 import recordData from "./record.seated.film.json";
 
 type HandSide = "L" | "R";
@@ -150,6 +150,12 @@ const closerHand = (track: BakedTrack, step: number, target: Vec3, sides: readon
   return best;
 };
 
+/**
+ * TUNING. The wad of a top up in his right hand: the farthest it goes in a tick after his hold (under the
+ * table's own 60 mm of STEPS.stepMostM; his hold's track steps 114 mm between two steps of the clip).
+ */
+export const WAD = { stepMostM: 0.055 } as const;
+
 /** Builds Sal's StepsGiver from pre-baked world-space hold tracks and clip keys. */
 export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, cfg: ShowcaseConfig): StepsGiver => {
   const clk = clockNumbers(cfg);
@@ -279,6 +285,68 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       const touchStep = heldStepOf(keys, (p) => p === "wallet_out");
       const letGoStep = heldStepOf(keys, (p) => p === "chips_grab");
       if (touchStep < 0 || letGoStep < touchStep) return null;
+      // THE ACTION'S OWN LENGTH (the table's mail of Dec 15, 2026, 1:56 PM MT, 5; MEASURED night.later of seed
+      // 1987: his top up is 24 ticks there, the count below said 54, the touch fell ten ticks after his body had
+      // gone on to the push, and 19 stacks showed 197 to 202 mm from his hold with no hand). Where the move
+      // says the tick his action ends (`actionUntil`, the table's 4930a5c0a3), the steps are counted as his body
+      // counts them (`performanceAt`): the touch is the puppet step on which his body first shows `wallet_out`,
+      // and the hold is his hold on the step drawn. A move that does not say it is counted as before.
+      //
+      // THE WAD (the lead's B8024 (4)(ii), "the stacks drawn through stacks"): the stacks of one top up ride as
+      // they will lie. Each is in his hand where it lands (`to`), carried by how far his hold is from where it
+      // stands at `chips_grab`, over his piles: so with his hold there each stack is at its own place, the wad is
+      // put down whole, and no two of its stacks are ever in one place. The wad goes after his hold by
+      // WAD.stepMostM a tick at the most. It is let go on the first tick, from the one his body shows
+      // `chips_grab` on, that the wad is at his hold; an action too short to show it lets go on its last tick.
+      const until = (move as { actionUntil?: number }).actionUntil;
+      if (typeof until === "number" && Number.isFinite(until) && until > move.actionSince) {
+        const kEff = stepTicksOf(clipName, until - move.actionSince, k);
+        const last = until - 1;
+        const stepAt = (tick: number): number => {
+          const t = Math.max(move.actionSince, Math.min(last, tick));
+          return Math.min(track.steps, Math.floor((Math.floor((t - move.actionSince) / k) * k) / kEff));
+        };
+        const firstAt = (step: number): number => {
+          for (let t = move.actionSince; t < until; t += k) if (stepAt(t) >= step) return t;
+          return -1;
+        };
+        const shows = firstAt(touchStep);
+        if (shows < 0) return null;
+        const touch = Math.max(move.first, shows);
+        const grabs = firstAt(letGoStep);
+        const grab = track.R[letGoStep]!;
+        // The wad's own place on a tick: at his hold on the touch, then after his hold, a tick at a time.
+        const wadAt = (tick: number): Vec3 => {
+          const end = Math.min(Math.max(last, touch), tick);
+          const first = track.R[stepAt(touch)]!;
+          let x = first[0], y = first[1], z = first[2];
+          for (let t = touch + 1; t <= end; t++) {
+            const h = track.R[stepAt(t)]!;
+            const dx = h[0] - x, dy = h[1] - y, dz = h[2] - z;
+            const d = Math.hypot(dx, dy, dz);
+            const share = d > WAD.stepMostM ? WAD.stepMostM / d : 1;
+            x += dx * share;
+            y += dy * share;
+            z += dz * share;
+          }
+          return [x, y, z];
+        };
+        let letGo = Math.max(touch, last);
+        if (grabs >= 0)
+          for (let t = Math.max(touch, grabs); t <= last; t++)
+            if (dist3(wadAt(t), track.R[stepAt(t)]!) < 1e-9) {
+              letGo = t;
+              break;
+            }
+        return {
+          touch,
+          letGo,
+          holdAt: (tick: number): Vec3 => {
+            const at = wadAt(tick);
+            return [at[0] + move.to[0] - grab[0], at[1] + move.to[1] - grab[1], at[2] + move.to[2] - grab[2]];
+          },
+        };
+      }
       const squeezeTicks = Math.max(1, Math.round(0.9 * clk.tickHz) - 2);
       return makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks);
     }
