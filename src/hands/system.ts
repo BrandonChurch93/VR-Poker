@@ -6,7 +6,7 @@
 // table can carry it and throw it.
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { closeLimits, closeLimitsHeld, fistOn, flatMidY, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
+import { bodyTurnInto, closeLimits, closeLimitsHeld, fistOn, flatMidY, flatTurnInto, genericGripFor, gripFor, heldAs, isFistOutlined, isFlatCore, isPadded, isPinchOutlined, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -619,14 +619,16 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
       const pads = isPadded(heldShape) && grip.core !== undefined;
       // (a plate between the pads is in its place by `thingInBy` of the blend, and the fingers close on it where it then is)
-      const kPads = pads && grip.thingInBy !== undefined ? smooth(clamp01(st.gripBlend / grip.thingInBy)) : k;
+      // (a thing that is not flat in the generic pinch comes to the pinch's own turn, by the shortest way its outline allows, and is held by that outline: grips.ts, pinchOn, bodyTurnInto)
+      const pinched = grip.core === undefined && grip.name === "pinch" && isPinchOutlined(heldShape);
+      const kPads = (pads || pinched) && grip.thingInBy !== undefined ? smooth(clamp01(st.gripBlend / grip.thingInBy)) : k;
       // (a flat thing in a level hold of its own is not turned over: it comes to the nearest turn that fills the hold's space: grips.ts, flatTurnInto)
       // (and it is turned, level, while it still lies low under the open hand, in the first LEVEL_TURNED_BY of the blend; then it comes up to the fingers and the thumb closes under it. MEASURED with turn and rise together, the left hand, the page's night: the stack's corner swept 4.9 mm through the open thumb)
       const level = isFlatCore(heldShape) && grip.core !== undefined;
-      const byOutline = wrap || pads || level || fist;
+      const byOutline = wrap || pads || level || fist || pinched;
       m.levelHeld = level;
       m.openFrom = undefined;
-      const turn = level ? qSlerp(from.q, flatTurnInto(from.q, as.thingInHand.q, flatMidY(heldShape) !== 0), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : from.q;
+      const turn = level ? qSlerp(from.q, flatTurnInto(from.q, as.thingInHand.q, flatMidY(heldShape) !== 0), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : pinched ? qSlerp(from.q, bodyTurnInto(heldShape, from.q, as.thingInHand.q), kPads) : from.q;
       // (how far up into the level hold the thing is: LEVEL_LAID; what is under it: the felt or the rail, and every thing of the table its outline lies over)
       let levelUp = 1;
       if (level && grip.takeAt) {
