@@ -104,7 +104,7 @@ export const pilesApart = (seat: SeatName): { way: Flat; gapM: number } => {
     for (let i = 0; i < 2; i++) {
       const ex = poly[i + 1][0] - poly[i][0];
       const ez = poly[i + 1][1] - poly[i][1];
-      const len = Math.hypot(ex, ez);
+      const len = hyp2(ex, ez);
       for (const sign of [1, -1]) {
         const way: Flat = [(sign * ez) / len, (-sign * ex) / len];
         const gapM = Math.min(...b.map((p) => p[0] * way[0] + p[1] * way[1])) - Math.max(...a.map((p) => p[0] * way[0] + p[1] * way[1]));
@@ -119,7 +119,7 @@ const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: numbe
   let dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
   let dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
   // No further than PILE_SCATTER_M any way (a round scatter, not a square one: the corners were 5.7 mm out).
-  const out = Math.hypot(dx, dz);
+  const out = hyp2(dx, dz);
   if (out > PILE_SCATTER_M) {
     dx *= PILE_SCATTER_M / out;
     dz *= PILE_SCATTER_M / out;

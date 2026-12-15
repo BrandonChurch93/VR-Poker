@@ -5,7 +5,9 @@
 //   - IN ONE ANOTHER: two stacks whose heights share more than HEIGHT_SHARED_M and whose outlines from above
 //     share more than AREA_SHARED_M2;
 //   - IN THE AIR: a stack whose underside is more than AIR_M over the felt and over every flat thing at rest
-//     whose outline shares more than AREA_SHARED_M2 with its own.
+//     whose outline shares more than AREA_SHARED_M2 with its own;
+//   - HALF IN THE AIR: a stack off the felt of whose outline less than CARRIED_SHARE lies on the flat things
+//     right under it (their tops within AIR_M of its underside): it rests on a corner or an edge of a heap.
 // Asserted by ticks and counts; seconds are printed as measures. Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -22,6 +24,7 @@ type Flat = [number, number];
 const HEIGHT_SHARED_M = 0.0005;
 const AREA_SHARED_M2 = 4e-6;
 const AIR_M = 0.0005;
+const CARRIED_SHARE = 0.5;
 const NIGHTS: readonly { preset: string; seed: number }[] = [
   { preset: "night.first", seed: 2 },
   { preset: "night.later", seed: 1987 },
@@ -73,6 +76,7 @@ interface Read {
   ticks: number;
   inPairs: Map<string, { ticks: number; first: number; mm2: number; kind: string }>;
   inAir: Map<string, { ticks: number; first: number; mm: number; kind: string }>;
+  halfAir: Map<string, { ticks: number; first: number; share: number; kind: string }>;
   manTicks: number;
   seconds: number;
 }
@@ -81,8 +85,9 @@ const readNight = async (preset: string, seed: number): Promise<Read> => {
   const t0 = Date.now();
   const n = startNight({ preset, seed, mode: "capture", autoplay: true });
   const world: World = n.engine.world;
-  const r: Read = { ticks: 0, inPairs: new Map(), inAir: new Map(), manTicks: 0, seconds: 0 };
+  const r: Read = { ticks: 0, inPairs: new Map(), inAir: new Map(), halfAir: new Map(), manTicks: 0, seconds: 0 };
   const half = kindOf("stack").size[1] / 2;
+  const STACK_SIZE = kindOf("stack").size;
   for (let i = 0; i < 400000 && !world.game.over; i++) {
     n.engine.step(1);
     r.ticks += 1;
@@ -113,11 +118,20 @@ const readNight = async (preset: string, seed: number): Promise<Read> => {
       // in the air
       const under = s.p[1] - half;
       let top = TABLE.feltY;
+      let carried = 0;
       for (const g of flats) {
         if (g === s || Math.hypot(s.p[0] - g.p[0], s.p[2] - g.p[2]) > 0.2) continue;
         const gTop = g.p[1] + kindOf(g.kind).size[1] / 2;
-        if (gTop <= top || gTop > under + HEIGHT_SHARED_M) continue;
-        if (shared(of(s), of(g)) > AREA_SHARED_M2) top = gTop;
+        if (gTop <= TABLE.feltY || gTop > under + HEIGHT_SHARED_M) continue;
+        const area = shared(of(s), of(g));
+        if (area > AREA_SHARED_M2 && gTop > top) top = gTop;
+        if (Math.abs(gTop - under) <= AIR_M) carried += area;
+      }
+      const share = under - TABLE.feltY <= AIR_M ? 1 : Math.min(1, carried / (STACK_SIZE[0] * STACK_SIZE[2]));
+      if (share < CARRIED_SHARE) {
+        const was = r.halfAir.get(s.id);
+        if (was) { was.ticks += 1; was.share = Math.min(was.share, share); }
+        else r.halfAir.set(s.id, { ticks: 1, first: world.tick, share, kind: whose(s) });
       }
       if (under - top > AIR_M) {
         const was = r.inAir.get(s.id);
@@ -143,9 +157,11 @@ const told = (name: string, r: Read): string => {
     k.n += 1; k.ticks += v.ticks; k.mm = Math.max(k.mm, v.mm);
     air.set(v.kind, k);
   }
-  const lines = [`[piles apart] ${name}: ${r.ticks} ticks, ${r.seconds.toFixed(1)} s (a measure); in one another ${r.inPairs.size} pairs; in the air ${r.inAir.size} stacks; stack-ticks where "man" ${r.manTicks}`];
+  const lines = [`[piles apart] ${name}: ${r.ticks} ticks, ${r.seconds.toFixed(1)} s (a measure); in one another ${r.inPairs.size} pairs; in the air ${r.inAir.size} stacks; half in the air ${r.halfAir.size} stacks; stack-ticks where "man" ${r.manTicks}`];
   for (const [k, v] of [...kinds].sort()) lines.push(`  in one another, ${k}: ${v.pairs} pairs, ${v.ticks} pair-ticks, most ${v.mm2.toFixed(0)} mm2`);
   for (const [k, v] of [...air].sort()) lines.push(`  in the air, ${k}: ${v.n} stacks, ${v.ticks} stack-ticks, most ${v.mm.toFixed(1)} mm`);
+  const thin = [...r.halfAir.values()];
+  if (thin.length) lines.push(`  half in the air: ${thin.length} stacks (${thin.filter((v) => v.kind === "pot").length} of the pot), ${thin.reduce((a, v) => a + v.ticks, 0)} stack-ticks, the least carried ${(Math.min(...thin.map((v) => v.share)) * 100).toFixed(0)} in 100; first ${[...r.halfAir].sort((a, b) => a[1].first - b[1].first).slice(0, 4).map(([k, v]) => `${k} @${v.first} x${v.ticks} ${(v.share * 100).toFixed(0)}`).join("; ")}`);
   const firstPairs = [...r.inPairs].sort((a, b) => a[1].first - b[1].first).slice(0, 6).map(([k, v]) => `${k} @${v.first} x${v.ticks} ${v.mm2.toFixed(0)}mm2`);
   const firstAir = [...r.inAir].sort((a, b) => a[1].first - b[1].first).slice(0, 6).map(([k, v]) => `${k} @${v.first} x${v.ticks} ${v.mm.toFixed(1)}mm`);
   if (firstPairs.length) lines.push(`  first pairs: ${firstPairs.join("; ")}`);
@@ -200,12 +216,12 @@ describe("a seat's two piles lie apart and clear of what else T lays (B8025 4 i)
 
 describe("no pile or stack stands in another and no banded stack rests in the air (B8025 4 i, ii)", () => {
   for (const night of NIGHTS) {
-    it(`${night.preset}, seed ${night.seed}, the world alone, every tick: 0 pairs of stacks at rest in one another, 0 stacks at rest in the air`, async () => {
+    it(`${night.preset}, seed ${night.seed}, the world alone, every tick: 0 pairs of stacks at rest in one another, 0 stacks at rest in the air or half in the air`, async () => {
       await readTheList();
       const r = await readNight(night.preset, night.seed);
       console.log(told(`${night.preset} seed ${night.seed}`, r));
       expect(r.ticks).toBeGreaterThan(1000);
-      expect({ inOneAnother: r.inPairs.size, inTheAir: r.inAir.size }).toEqual({ inOneAnother: 0, inTheAir: 0 });
+      expect({ inOneAnother: r.inPairs.size, inTheAir: r.inAir.size, halfInTheAir: r.halfAir.size }).toEqual({ inOneAnother: 0, inTheAir: 0, halfInTheAir: 0 });
     }, 900_000);
   }
 });
