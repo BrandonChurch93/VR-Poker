@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of the tools, with no types of its own
-import { ROWS, gateLines, verdictOf, sheetEvidence } from "../tools/lib/qa-rows.mjs";
+import { ROWS, gateLines, verdictOf, sheetEvidence, captionEvidence } from "../tools/lib/qa-rows.mjs";
 
 interface Row { n: number; path: string; gate: RegExp[]; tests: string[]; whole?: boolean; lacks: string[] }
 const rows = ROWS as Row[];
@@ -47,5 +47,30 @@ describe("the gauntlet's rows (tools/lib/qa-rows.mjs)", () => {
       expect(b.lacks).toEqual(["a sheet of frames from a whole night"]);
     }
     expect(sheetEvidence({ ...whole, commit: "ffff0000" }, "abc12345").line).toMatch(/not of this commit/);
+  });
+  it("row 13: the caption measure's records are evidence; a red night fails the row, a green measure still leaves the reading test", () => {
+    const LACK = "the caption measure over a whole scripted night";
+    const night = (seed: number, ok = true) => ({ seed, ok, ended: true, line: `${ok ? "PASS" : "FAIL"}  seed ${seed}, capture: words` });
+    const on = { what: "caption-night", commit: "abc12345", mode: "capture", switchedOff: false, nights: [night(1987), night(1988), night(1989)] };
+    const off = { what: "caption-night", commit: "abc12345", mode: "capture", switchedOff: true, nights: [night(1987)] };
+    const e = captionEvidence([on, off], "abc12345");
+    expect(e.made).toBe(true);
+    expect(e.red).toBe(false);
+    expect(e.lines.length).toBe(4);
+    expect(e.lacks).toEqual([]);
+    // No record, a record of another commit, or a night with no verdict of the tool: the row lacks the measure as before.
+    expect(captionEvidence([], "abc12345")).toEqual({ made: false, red: false, lines: [], lacks: [LACK] });
+    expect(captionEvidence([{ ...on, commit: "ffff0000" }, off], "abc12345").made).toBe(false);
+    expect(captionEvidence([{ ...on, commit: "ffff0000" }, off], "abc12345").lines.join(" ")).toMatch(/not of this commit/);
+    // The switch was not measured: the measure is not whole, and the row says which half is missing.
+    const half = captionEvidence([on], "abc12345");
+    expect(half.made).toBe(false);
+    expect(half.lacks).toEqual(["the caption measure with the capture switch (`captions.captureSwitch`): not run"]);
+    expect(captionEvidence([off], "abc12345").lacks).toEqual(["the caption measure over a whole scripted night with captions on: not run"]);
+    // A red night is a red measure, whichever record it is in.
+    const red = captionEvidence([{ ...on, nights: [night(1987), night(1988, false)] }, off], "abc12345");
+    expect(red.red).toBe(true);
+    expect(red.made).toBe(true);
+    expect(captionEvidence([on, { ...off, nights: [{ seed: 1987, ended: true, line: "x" }] }], "abc12345").red).toBe(true); // no `ok`: not passed
   });
 });

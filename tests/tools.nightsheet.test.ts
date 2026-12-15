@@ -52,6 +52,17 @@ describe("the night sheet: when the tool opens the help and the house card", () 
     expect(scriptOf({ every: 3600, settle: 120, helpFrame: -1, cardFrame: -1 })).toEqual([]);
     expect(() => scriptOf({ every: 100, settle: 120, helpFrame: 0, cardFrame: 1 })).toThrow(/settle/);
   });
+  it("with a pose for the watch, the left hand is raised to be read before the help opens and laid down again after", () => {
+    const up = { wrist: { p: [0, 1, 0.6], q: [0, 0, 0, 1] }, pinch: 0, curl: [0.2, 0.3, 0.3, 0.3, 0.3] };
+    const down = { wrist: { p: [-0.18, 0.78, 0.42], q: [0, 0, 0, 1] }, pinch: 0, curl: [0, 0, 0, 0, 0] };
+    const rows = scriptOf({ every: 3600, settle: 120, helpFrame: 1, cardFrame: -1, watch: { up, down } });
+    expect(rows).toEqual([
+      { tick: 7080, presses: ["watch.help"], left: up },
+      { tick: 7201, presses: ["watch.help"], left: down },
+    ]);
+    // The house card's rows carry no hand: nothing of the scripted player moves for it.
+    expect(scriptOf({ every: 3600, settle: 120, helpFrame: -1, cardFrame: 0, watch: { up, down } }).every((r: object) => !("left" in r))).toBe(true);
+  });
   it("a frame number under 0 opens nothing, and the two are never asked on one frame", () => {
     expect(pressesAt(0, { helpFrame: -1, cardFrame: -1 })).toEqual({ before: [], after: [], what: null });
     expect(() => pressesAt(2, { helpFrame: 2, cardFrame: 2 })).toThrow(/one frame/);
