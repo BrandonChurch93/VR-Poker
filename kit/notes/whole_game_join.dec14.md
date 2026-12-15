@@ -1506,3 +1506,14 @@ stands in 7313e86f holds those three slips. (ii) Read and NOT named: tests/page.
 .test.ts l.176 to 222, src/capture/emulated.ts l.48 to 64. (iii) Named and NOT made: the grep in tests
 for "reject", "NotSupported", "SecurityError"; `git grep -l` for "sessionRefused" (the field is in no
 file of record; it is in the scratch alone).
+
+## Clock read 5:46:09 PM MT, Dec 14 — (1959) sent at 5:45:48 PM; reads NAMED for the default of B8015 (the headset mark), before they are made
+
+(1959) sent HIGH to the lead, clock read 5:45:48 PM: both papers, misses first, the line on the cut turn.
+The default: one paper of at most 6 lines: what else reads `inHeadset` beside the probe's text, and what
+a player would meet after a refusal with it left true.
+READS NAMED, by file at 07307998, none a run: src/ui/page/page.ts l.60 to 75 and l.232 to 330 (every
+line that sets or reads the mark, and what the probe does with it); a bounded `git grep -n` of
+"inHeadset" in src, tests and tools; the probe's own file under src/ui (by the name the import at the
+head of page.ts gives): where the text is made and which of its words turn on the mark; a grep in tests
+for the probe's headset words. No start.
