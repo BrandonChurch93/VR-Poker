@@ -2,8 +2,8 @@
  "man": "donnie",
  "tier": "film",
  "in": "donnie-head.film.glb",
- "inSha256": "c64e6277b97bbfbc8fe3dfbe4846036cf76a772343d44ce3f26f56276245c95a",
- "inFromCommit": "100eea0b5948e127cd477b14300995f92ccf83a9",
+ "inSha256": "2481d0d0658238254cd2efef6358493313e8dc6f0ec04642bdc5e5043f935d9d",
+ "inFromCommit": "4f2e86013bce9b2fd9b1c0ecee61d859abf4736e",
  "liningByRows": {
   "rows": [
    [
@@ -1114,9 +1114,9 @@
    0.2634
   ],
   "hintSrgb": [
-   219,
+   207,
    136,
-   130
+   142
   ],
   "palestEvenTexel": true,
   "uv": [
@@ -1216,7 +1216,7 @@
  "after": {
   "triangles": 25237,
   "points": 14107,
-  "bytes": 7810568,
+  "bytes": 7804376,
   "pieceTriangles": 4241,
   "piecePoints": 2376,
   "bandTriangles": 129,
