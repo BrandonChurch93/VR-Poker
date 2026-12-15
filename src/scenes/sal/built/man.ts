@@ -2007,6 +2007,23 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       mixPoses(null);
       const w0 = blendChain[0]!.weight;
       const bell = 4 * w0 * (1 - w0);
+      // B5498 (1) row 1, his right hand: a start in the middle of a mix begins the newest pose's share again,
+      // and its bell with it (0.640 on a sip's step 2, 0.087 on the step an idle cut it). Where his money is
+      // cleared only by the mix's share (`moneyOffAtBase`: the lift does not hold his hand over it whole) the
+      // half's reading is what keeps his hand over his piles: with the bell fallen it stood 20 mm lower in one
+      // step, in a pile's box, and the clear of his standing things swung his elbow for that one step (after
+      // "pull in the pot" variant 2, an idle of 3 steps, a sip cut on its step 3: his right wrist 60.1 mm on
+      // the cut's step and 78.8 mm back on the next, the plain cut's own 8.8). There his right hand keeps the
+      // bell the mixes under the newest had on their last steps, by what the poses over each leave of it.
+      let bellRight = bell;
+      if (moneyOffAtBase) {
+        let left = 1 - w0;
+        for (let bi = 1; bi < blendChain.length; bi++) {
+          const wi = blendChain[bi]!.weight;
+          bellRight = Math.max(bellRight, 4 * wi * (1 - wi) * left);
+          left *= 1 - wi;
+        }
+      }
       // The half was read with the glass's guard on the far side. Where a cut sip's reaching pose still holds
       // the mix the guard is on the sip's side by that share, so his left wrist takes the half's reading only
       // by the rest (it lifted the wrist 19.6 mm on the step after the cut, against a push that was not made).
@@ -2014,7 +2031,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       root.updateMatrixWorld(true);
       for (const arm of reachArms) {
         if (!arm.hand || arm.shed.lengthSq() < 1e-8) continue;
-        reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bell));
+        reachWrist(arm, arm.hand.getWorldPosition(arm.at).addScaledVector(arm.shed, arm === reachArms[0] ? bellLeft : bellRight));
       }
       const blendRestW = idleNow ? (blendChain[0]?.weight ?? 1) : restRightNow;
       const moneyCarried = moneyCarry.y > 1e-4 && !!rightArm.hand;
