@@ -1,0 +1,52 @@
+B7995 3 (b): THE NOTE BEFORE THE FIRST STEP. Second table builder,
+5:28:11 PM MT. The run of b7989.b.paper.txt as read at 4e725d6b, in the plain
+folder D=/home/user/scratch/hunk-a alone, ONE start, by /tmp/b7995.sh
+(176 lines, pushed here as b7995.sh.txt, parsed: bash -n exit 0) and
+/tmp/b7995.strip.py (21 lines, compiled). NOT CAST by the first table.
+THE FOUR CHANGES
+ (i) The folder is widened by the two paths 3 (a) found alone:
+     pipeline/blender/sal/sal.json and pipeline/heads/vince/
+     presets.json, 0.06 MB (git ls-tree -l). Written in all: forecast
+     about 1,200 MB (D 1,020, pictures 91, prints under 100): under
+     2,000. The script stops if D is over 1,500 MB.
+ (ii) A control: the five tests once in D as the top, BEFORE step 1
+     and so before step 2, bound 600 s. Red or not running: STOP, mail:
+     that is the folder, not the hunk.
+ (iii) git status --short of the home tree and of references/approved,
+     and the 15 OK, before the first step and after the last (lines
+     HOME BEFORE and HOME AFTER of b7995.run.txt), both in my mail.
+ (iv) / is not to fall under 6,000 MB free: no step starts under 6,150
+     and a step is stopped under 6,100, read each second.
+ALL ELSE AS THE PAPER: one at a time, the next only on exit 0, no
+ retry; each step not started under 5,000 MB on the available column
+ and stopped under 1,600; bounds: make 300 s, five tests 600, a print
+ 590, the page 285.
+TWO THINGS THE PAPER DID NOT SAY, FOUND BY 3 (a), MY DEFAULT
+ 1 The page of step 5 is drawn by a COPY of my page tool laid in D
+   (D/zz_still-strip-pot.mjs), its two import lines 17 and 18 turned
+   from the home tree's tools/lib to D's (sed; the script stops unless
+   2 lines differ). As it stands the tool would build and draw the
+   HOME tree. The copy builds D into D/out/work/site and takes its own
+   copy away when it ends (tools/lib/frozen.mjs 96 to 98).
+ 2 D/node_modules is a link to the home tree's: vitest writes its own
+   cache under the home tree's node_modules (ignored by git). Nothing
+   else is written in the home tree.
+BESIDE THE RUN: floor reads, the heartbeat (its words say a run is
+ open), and the tail of the run's own b7995.run.txt. BETWEEN STEPS,
+ inside the script: git show, git hash-object, git diff --numstat, du,
+ find, and my tool /tmp/b7976e.py on five prints (b7705 and the D-top
+ print of seed 1987, b7715 of seed 2, D with OLD's file on both).
+ Pushes wait until the run is home.
+FORECAST
+ f1 make: exit 0; D 1,000 to 1,050 MB; / at 6,540 to 6,620 MB after.
+ f2 control: exit 0, 5 files passed; seconds UNKNOWN.
+ f3 step 1: exit 0 in 190 to 260 s; 23 pots; by my tool the same
+    counts as b7705: [alone] ONE 9, [hand] ONE 9, not 5.
+ f4 step 3: exit 0, the same count of tests passed as the control.
+ f5 step 4: exit 0 twice; by my tool, seed 1987: [alone] ONE 0, [hand]
+    ONE 2, not 21; seed 2: 0, 2, 10: the counts of OLD's own prints.
+ f6 step 5: whether D builds without the paths not searched is
+    UNKNOWN; my forecast: exit 0 in 180 to 230 s, 14 pictures.
+ f7 least on the available column over 5,000 MB; / at the end over
+    6,350 MB; HOME AFTER: 0 lines, 0 lines, 15 OK.
+Headset: UNKNOWN. An emulator is not a headset. It lays nothing.

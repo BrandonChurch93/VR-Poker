@@ -25,3 +25,14 @@ LOOKS AT MY OWN PROBE AND PICTURES, NAMED BEFORE
      alone; the others are asked only if set.
  v20 PIL is there. v21 no name with a space; under
      40 names.
+
+u19 TO u21 MADE 5:26:12 PM MT; written 5:28:11 PM MT.
+ v19 STOOD as far as the lines seen (176: ZZ_WIDE
+ is "" when not set; 470, 473: an out is written
+ only if named). I give the run the whole line of
+ /tmp/b7715.sh all the same, its window too, as
+ the one form that has ended with exit 0 before.
+ v20 STOOD (PIL 13.0.0). The kept strip is named
+ b7369.strip.s1.png; its size was not read.
+ v21 STOOD (27 names, none with a space; no
+ .gitattributes at the top).

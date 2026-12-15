@@ -1,0 +1,21 @@
+# B7995 3 (b) step 6: the strip. Upper row: the kept pictures of the
+# top (07307998); lower row: the folder's with OLD's handsteps.ts.
+# Ticks 15,662 to 15,675 left to right. The cut of b7369: (736,578) to
+# (1542,1099) px; 6 px of grey between; no label is drawn.
+from PIL import Image
+top = '/home/user/stills/b7369/strip.t%d.s1.07307998.rough.png'
+new = '/home/user/stills/b7995/strip.t%d.s1.hunka.rough.png'
+box = (736, 578, 1542, 1099); g = 6; grey = (128, 128, 128)
+w = box[2] - box[0]; h = box[3] - box[1]
+ticks = list(range(15662, 15676))
+out = Image.new('RGB', (g + len(ticks) * (w + g), g + 2 * (h + g)), grey)
+size = None
+for r, pat in enumerate((top, new)):
+    for i, t in enumerate(ticks):
+        im = Image.open(pat % t).convert('RGB')
+        size = size or im.size
+        assert im.size == size, (pat % t, im.size, size)
+        out.paste(im.crop(box), (g + i * (w + g), g + r * (h + g)))
+name = '/home/user/stills/b7995/b7995.strip.s1.png'
+out.save(name)
+print('strip', name, out.size, 'from pictures of', size)

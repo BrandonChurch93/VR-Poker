@@ -1,0 +1,176 @@
+#!/bin/bash
+# /tmp/b7995.sh  UNDER THE LEAD'S B7995 3 (b): ONE start, the run of my
+# b7989.b.paper.txt in the plain folder D alone, with the four changes
+# of the ruling. One process at a time, the next only on exit 0, no
+# retry. Nothing is written in the home tree but vitest's own cache
+# under its node_modules (ignored), reached by D's link.
+H=/home/user/workspace/VR-Poker
+D=/home/user/scratch/hunk-a
+P=/home/user/prints
+S=/home/user/stills/b7995
+K=/home/user/stills/b7369
+TOP=07307998cb2eca1b0b812caa47e09c7a6c1c002a
+Q=/home/user/probes/zz_potcast.print10.test.ts
+QS=a9989420c17f821197503cacf7f8058122cd2e88c1a25794d91188b9d96bed80
+G=/home/user/probes/still-strip-pot.mjs
+F=src/scenes/table/handsteps.ts
+LOG=$P/b7995.run.txt
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+say() { echo "$*" | tee -a $LOG; }
+home() { # <when>
+  cd $H || return
+  say "HOME $1 at $(now): $(git rev-parse --short=8 HEAD);" \
+    "git status --short lines $(git status --short | wc -l);" \
+    "of references/approved" \
+    "$(git status --short references/approved | wc -l);" \
+    "approved OK $(cd references/approved &&
+      sha256sum -c MANIFEST.sha256 2>/dev/null | grep -c ': OK$');" \
+    "zz $(ls tests | grep -c '^zz_')"
+  say "GATES $1: available column $(av) MB; free on / $(dk) MB;" \
+    "D $(du -sm $D 2>/dev/null | cut -f1) MB;" \
+    "S $(du -sm $S 2>/dev/null | cut -f1) MB"
+}
+stop() { say "STOP at $(now): $*"; home AFTER; say "ALL DONE"; exit 1; }
+bounded() { # <tag> <raw> <limit s> <dir> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3 DIR=$4; shift 4
+  local A0=$(av) D0=$(dk) T0 LEAST LEASTD WHY="" PID X A DD E
+  { echo "FOLDER $DIR"; echo "COMMAND $*"
+    echo "BOUNDS stopped after $LIMIT s; stopped under 1600 MB" \
+      "available or under 6100 MB free on /; not started under" \
+      "5000 MB available or 6150 MB free on /"
+    echo "START $(now) available $A0 MB (the available column)," \
+      "disk $D0 MB free on /"; } > $RAW
+  if [ "$A0" -lt 5000 ] || [ "$D0" -lt 6150 ]; then
+    echo "NOT STARTED: under a floor" >> $RAW
+    say "$TAG NOT STARTED (floor): $A0 MB available, $D0 MB on /"
+    return 3
+  fi
+  T0=$(date +%s); LEAST=$A0; LEASTD=$D0
+  ( cd $DIR && exec setsid env "$@" ) >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    DD=$(dk); [ "$DD" -lt "$LEASTD" ] && LEASTD=$DD
+    E=$(( $(date +%s) - T0 ))
+    [ "$A" -lt 1600 ] &&
+      WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"
+    [ "$DD" -lt 6100 ] &&
+      WHY="STOPPED BY THE DISK BOUND at $E s: $DD MB free on /"
+    [ "$E" -ge "$LIMIT" ] &&
+      WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s)"
+    if [ -n "$WHY" ]; then
+      kill -TERM -- -$PID 2>/dev/null; sleep 2
+      kill -KILL -- -$PID 2>/dev/null; break
+    fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  [ -n "$WHY" ] && [ "$X" = 0 ] && X=99
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"
+    echo "END $(now), $(( $(date +%s) - T0 )) s by the wall;" \
+      "available at the least $LEAST MB, now $(av) MB (the available" \
+      "column); disk at the least $LEASTD MB, now $(dk) MB free on /;" \
+      "each read each second"
+    echo "Headset: UNKNOWN"; } >> $RAW
+  say "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW)"
+  say " $(grep -E 'Test Files |Tests |Duration' $RAW |
+    sed 's/^ *//' | tr '\n' ' ')"
+  return $X
+}
+FIVE="tests/table.handsteps.test.ts tests/table.touchlate.test.ts"
+FIVE="$FIVE tests/table.touchtick.test.ts tests/table.turnshort.test.ts"
+FIVE="$FIVE tests/table.twonights.test.ts"
+five() { # <tag> <raw name>
+  bounded "$1" $P/$2 600 $D NO_COLOR=1 npx vitest run --project unit $FIVE
+}
+print10() { # <tag> <seed> <name part>
+  local B=$P/b7995.potcast.$3.s$2 X
+  cp $Q $D/tests/zz_potcast.test.ts
+  bounded "$1" $B.raw.txt 590 $D ZZ_ALL=1 ZZ_SEED=$2 \
+    ZZ_OUT=$B.ticks.txt ZZ_SUM=$B.sum.txt \
+    ZZ_WIDE=52440,52520,-0.39886,0.02982,0.075 \
+    ZZ_WIDE_OUT=$B.wide.txt ZZ_RISE_OUT=$B.rise.txt \
+    ZZ_LAND_OUT=$B.land.txt ZZ_CROSS_OUT=$B.cross.txt \
+    ZZ_CROSSLAND_OUT=$B.crossland.txt NO_COLOR=1 \
+    npx vitest run --project unit tests/zz_potcast.test.ts; X=$?
+  rm -f $D/tests/zz_potcast.test.ts
+  say " probe out again: zz in D $(ls $D/tests | grep -c '^zz_');" \
+    "pots $(grep -c '^PUSH' $B.ticks.txt 2>/dev/null);" \
+    "lines $(wc -l < $B.ticks.txt 2>/dev/null)"
+  return $X
+}
+: > $LOG
+cd $H || exit 9
+[ "$(git status --short | wc -l)" = 0 ] || stop "the home tree has changes"
+[ "$(pgrep -fc 'still-strip|chrome|vitest|tsc')" = 0 ] ||
+  stop "something runs"
+[ "$(sha256sum $Q | cut -c1-64)" = $QS ] || stop "not the tenth print"
+[ ! -e $D ] || stop "the folder stands already"
+OLD=$(git rev-parse --verify -q cea4e0a2^{commit}) || stop "no OLD"
+[ "$(git rev-parse $TOP^{commit})" = $TOP ] || stop "no top"
+home BEFORE
+say "ALL START $(now)"
+# MAKE the folder: the top's own names less pipeline and references,
+# and the two files src/faces/rest.ts 4 and 5 ask (0.06 MB).
+NAMES=$(git ls-tree --name-only $TOP | grep -v -x -e pipeline \
+  -e references | tr '\n' ' ')
+ADD="pipeline/blender/sal/sal.json pipeline/heads/vince/presets.json"
+mkdir -p $D $S
+bounded "make" $P/b7995.make.raw.txt 300 $H bash -c \
+  "set -o pipefail; git archive $TOP $NAMES $ADD | tar -x -C $D" ||
+  stop "the folder was not made"
+ln -s $H/node_modules $D/node_modules
+say " D $(du -sm $D | cut -f1) MB, files $(find $D -type f | wc -l);" \
+  "pipeline in D $(du -sk $D/pipeline | cut -f1) kB; references in D:" \
+  "$(ls -d $D/references 2>/dev/null | wc -l)"
+[ "$(git hash-object $D/$F)" = "$(git rev-parse $TOP:$F)" ] ||
+  stop "D's handsteps.ts is not the top's"
+[ "$(du -sm $D | cut -f1)" -le 1500 ] || stop "D is over 1,500 MB"
+# CONTROL (ii): the five tests once in the folder as the top.
+five "control, five tests, D as the top" b7995.five.before.raw.txt ||
+  stop "CONTROL: the five tests are red or do not run in the folder"
+# STEP 1: tenth print, seed 1987, D as the top.
+print10 "step 1, tenth print s1987, D as the top" 1987 Dtop ||
+  stop "step 1 did not end with exit 0"
+# STEP 2: OLD's handsteps.ts into the folder.
+git show $OLD:$F > $D/$F
+[ "$(git hash-object $D/$F)" = "$(git rev-parse $OLD:$F)" ] ||
+  stop "D's handsteps.ts is not OLD's"
+say "step 2: D/$F is OLD's ($(git rev-parse --short=8 $OLD:$F));" \
+  "lines other than the top's:" \
+  "$(git diff --numstat $TOP $OLD -- $F | cut -f1,2 | tr '\t' ' ')"
+# STEP 3: the five tests once with OLD's file.
+five "step 3, five tests, OLD's file" b7995.five.after.raw.txt ||
+  stop "step 3: the five tests did not end with exit 0"
+# STEP 4: tenth print, seeds 1987 and 2, with OLD's file.
+print10 "step 4, tenth print s1987, OLD's file" 1987 Dold ||
+  stop "step 4 s1987 did not end with exit 0"
+print10 "step 4, tenth print s2, OLD's file" 2 Dold ||
+  stop "step 4 s2 did not end with exit 0"
+# SUM (named in the note): my tool on the prints, a read.
+python3 /tmp/b7976e.py $P/b7705.potcast.07307998.s1987.ticks.txt \
+  $P/b7995.potcast.Dtop.s1987.ticks.txt \
+  $P/b7715.potcast.07307998.s2.ticks.txt \
+  $P/b7995.potcast.Dold.s1987.ticks.txt \
+  $P/b7995.potcast.Dold.s2.ticks.txt > $P/b7995.sums.txt 2>&1
+say "sums: exit $?, lines $(wc -l < $P/b7995.sums.txt)"
+# STEP 5: the page of 14 from the seat, drawn from the folder: a copy
+# of my page tool with its two import lines turned to D's tools/lib.
+sed "s|$H/tools/lib/|$D/tools/lib/|" $G > $D/zz_still-strip-pot.mjs
+[ "$(diff $G $D/zz_still-strip-pot.mjs | grep -c '^>')" = 2 ] ||
+  stop "the copy of my page tool differs in other than two lines"
+T14=$(seq 15662 15675 | sed "s|^|$K/first.t|; s|\$|.07307998.take.json|" |
+  paste -sd,)
+bounded "step 5, page of 14, OLD's file" $P/b7995.page.raw.txt 285 $D \
+  VRPOKER_AGENT=table_builder_twentyone node $D/zz_still-strip-pot.mjs \
+  --takes $T14 --tier rough --format seatStill --outdir $S \
+  --tag s1.hunka || stop "step 5 did not end with exit 0"
+say " pictures in S: $(ls $S | grep -c 'strip.t.*hunka.rough.png')"
+# STEP 6: the strip: the kept top's row above, the folder's below.
+python3 /tmp/b7995.strip.py > $P/b7995.strip.txt 2>&1
+say "strip: exit $?; $(tail -1 $P/b7995.strip.txt)"
+home AFTER
+say "ALL END $(now)"
+say "ALL DONE"
