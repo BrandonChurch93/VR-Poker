@@ -82,19 +82,23 @@ for (const kind of (process.env.KINDS ?? "peanut,die").split(",")) {
     body === "plate"
       ? [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2]
       : [shape.radius, shape.halfHeight, shape.radius];
+  // a thing held on boxes read from its model (the opener): the boxes, each its middle and half sizes
+  const boxes: [V, V][] | null = PAD_GRIPS[kind].boxes ?? null;
+  const outside = (d: V) =>
+    boxes
+      ? Math.min(...boxes.map(([at, h]) => outBox(sub(d, at), h)))
+      : body === "box" || body === "plate"
+        ? outBox(d, half)
+        : outDisc(d, half);
   for (const [when, grip] of [
-    ["before: the generic pinch", genericGripFor("right", shape)],
+    ["before: the generic grip", genericGripFor("right", shape)],
     ["after: the core grip", gripFor("right", shape)],
   ] as const) {
     const back = qConj(grip.thingInHand.q);
     const skin = [0, 1, 2, 3, 4].flatMap((f) =>
       pts("right", f, grip.curl[f]).map((p) => ({
         ...p,
-        deep:
-          p.skin -
-          (body === "box" || body === "plate"
-            ? outBox(rot(back, sub(p.at, grip.thingInHand.p)), half)
-            : outDisc(rot(back, sub(p.at, grip.thingInHand.p)), half)),
+        deep: p.skin - outside(rot(back, sub(p.at, grip.thingInHand.p))),
       })),
     );
     const deepest = [0, 1, 2, 3, 4].map((f) =>
@@ -107,6 +111,7 @@ for (const kind of (process.env.KINDS ?? "peanut,die").split(",")) {
       name: grip.name,
       body,
       half,
+      boxes,
       thing: grip.thingInHand,
       curl: grip.curl,
       skin,

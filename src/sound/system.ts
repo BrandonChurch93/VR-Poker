@@ -235,6 +235,8 @@ export interface MarkSound {
   /** In place of a mark, for an action whose keys carry none: a point of the action's own length, 0 its first
    *  tick and 1 its last, counted as the men's engine counts a key (`actionSince + round(at * length)`). */
   at?: number;
+  /** The one man whose action it is, where the sound is of his own things (his cloth). Left out: any man. */
+  man?: "Sal" | "Vince" | "Donnie";
   /** The row of sound/sounds.json played once on each such mark. Not on the list: asked for, and silent. */
   id: string;
   /** How hard each mark of one run of the action sounds, 0 to 1, in the order of its marks. A mark the list
@@ -268,6 +270,24 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // "puff his cigar" (2 s): each of its three variants draws first (`puff: 1` at its key 0.2 or 0.25). The list:
   // "Sal draws on the cigar (the breath is his voice; this is the tobacco)". Only Sal has this business.
   { action: "puff his cigar", at: 0.05, id: "cigar.draw" },
+  // THE THREE CLOTHS, Dec 15, 2026 (the same call). The list: "Sal moves" (his suit, wool), "Vince moves" (his
+  // jacket, leather), "Donnie moves" (his jacket, satin). "lean in" (1 s) is the move every man has: his body goes
+  // forward to its key at 0.3; the cloth starts as he starts, at 0.1. Each man sounds his own cloth and no other's.
+  { action: "lean in", at: 0.1, id: "cloth.wool", man: "Sal" },
+  { action: "lean in", at: 0.1, id: "cloth.leather", man: "Vince" },
+  { action: "lean in", at: 0.1, id: "cloth.satin", man: "Donnie" },
+  // "lean back" (1.5 s) is the move the men make most (seed 2: Sal 12, Donnie 11, Vince 6 in a night; "lean in" 0 to 2
+  // each): the cloth goes first, at 0.05, and the chair's creak above follows at 0.1.
+  { action: "lean back", at: 0.05, id: "cloth.wool", man: "Sal" },
+  { action: "lean back", at: 0.05, id: "cloth.leather", man: "Vince" },
+  { action: "lean back", at: 0.05, id: "cloth.satin", man: "Donnie" },
+  // "smooth his jacket" (1.6 s; Vince's business alone): his hand is on the jacket at its key 0.3 and drags down it to 0.65.
+  { action: "smooth his jacket", at: 0.3, id: "cloth.leather", man: "Vince" },
+  // THE GLASS SET DOWN, Dec 15, 2026 (the same call). "sip" (2.2 s; every man): each of its three variants ends with his
+  // hand back at his glass's place and lets it go (`release`). His glass stands on the felt (`onFelt("glass.<man>")`,
+  // src/scenes/sal/puppet/pose.ts). The list: "a tumbler set down on the felt", "a soft low thud". If the table's own
+  // things come to sound a glass's landing, this row goes, so that no glass sounds twice.
+  { action: "sip", mark: "release", id: "glass.down_felt" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
@@ -279,14 +299,14 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
     const now = world.men[man];
     if (now.action !== "idle") {
       for (const row of table) {
-        if (row.at === undefined || row.action !== now.action) continue;
+        if (row.at === undefined || row.action !== now.action || (row.man && row.man !== man)) continue;
         if (world.tick === now.actionSince + Math.round(row.at * (now.actionUntil - now.actionSince))) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[0] ?? TUNING.plainForce });
       }
     }
     const marks = actionMarks(world, man);
     if (!marks.length) continue;
     for (const row of table) {
-      if (row.mark === undefined) continue;
+      if (row.mark === undefined || (row.man && row.man !== man)) continue;
       // The n-th mark of this name in the action takes the n-th level of the list.
       const same = marks.filter((m) => m.action === row.action && m.mark === row.mark);
       same.forEach((m, n) => {

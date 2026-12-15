@@ -46,6 +46,7 @@ import {
   type ShopSoundHook,
 } from "./catalog";
 import { BLAST_CLOUD_CLEAR_SECONDS, FLARE_SMOKE_CLEAR_SECONDS } from "./flare";
+import { ROCKET_FLIGHT, type ShopRocket } from "./rocket";
 import {
   isValidTick,
   readShopMemory,
@@ -178,7 +179,11 @@ const keptEmpty = <T>(list: T[], was: T[] | undefined): T[] =>
   list.length === 0 && Array.isArray(was) && was.length === 0 ? was : list.splice(0, list.length);
 
 /** How many quarters a paper roll holds (the table's row of kinds: "a paper roll of forty quarters"). Of them, at most config shop.maxLooseOfAKind are made loose things. */
+/** A sound asked for from one thing of the room: `thing:<its id in world.things>` (resolveSoundPlacement). */
+export const THING_SOURCE = "thing:";
 export const QUARTERS_OUT_OF_A_ROLL = 40;
+/** How many crackers one string holds: as many as go off when it is lit (src/shop/uses.ts, USES_LOOK.stringPops). */
+export const CRACKERS_ON_A_STRING = 14;
 
 export class ShopEngine {
   readonly config: ShowcaseConfig;
@@ -226,11 +231,22 @@ export class ShopEngine {
   private nextMadeSeq = 1;
   /** How many loose quarters cracked rolls have made tonight: with one or more, a quarter can be thrown though no roll is left. */
   private quartersMade = 0;
+  /** How many crackers were pulled off each string tonight, by the string's id in world.things. */
+  private readonly crackersPulled = new Map<string, number>();
   /** The `made` name of each kept print's thing, by the print's id: a print no longer kept is named in `gone`. */
   private readonly printThings = new Map<string, string>();
   private flareShown: ShopFlare | null = null;
   /** The flare a hand struck since world.shop.flare was last written: its id in world.things. */
   private flareStruckThing: string | null = null;
+  /** The launched rocket as the world is told of it (src/shop/rocket.ts), and the launch it was last looked for on. */
+  private rocketShown: ShopRocket | null = null;
+  private rocketLookedTick: number | null = null;
+  /**
+   * The thing a launch named (the hands' launch says which rocket the hand held to the flame; the lead's B6023 (3)),
+   * kept from the use to the one look for the launched rocket in `syncWorld`. Null: no thing was named (a press),
+   * and the newest rocket bought tonight is the one.
+   */
+  private rocketNamed: string | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
   /** The play hooks of the loops stopped at a gag's end (onGagEnd), to be asked for again if the night goes on. */
@@ -597,7 +613,7 @@ export class ShopEngine {
     return { effect, resolutions };
   }
 
-  useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null): ShopActionOutcome {
+  useItem(action: ItemUseAction, heldItem: HeldItemContext | null = null, namedThing: string | null = null): ShopActionOutcome {
     const tick = this.ensureValidTick();
     this.ensureValidWallet();
     if (!action || typeof action !== "object") {
@@ -623,6 +639,8 @@ export class ShopEngine {
     }
     const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config);
     if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
+    // A launch that names its thing (the hands'; B6023 (3)) is said for that thing; one that names none, for the newest bought.
+    if (effect.blocked !== true && action.item === "bottle_rocket" && action.kind === "launch") this.rocketNamed = typeof namedThing === "string" && namedThing !== "" ? namedThing : null;
     const resolutions = this.resolveEffectEvents(effect);
     for (const s of effect.sounds) {
       this.sounds.push(s);
@@ -637,6 +655,18 @@ export class ShopEngine {
    */
   heardNoise(id: HeardNoise["id"], source: HeardNoise["source"]): void {
     this.sounds.push({ id, tick: this.ensureValidTick(), source });
+  }
+
+  /**
+   * One pulled-off cracker that came down thrown and went off where it is (src/shop/hears.ts, crackersLanded): its
+   * bang is asked for from the cracker itself, the room hears a bang on this tick (world.shop.bangTick), and the
+   * cracker is sent away (world.shop.gone names the row that made it). No man is named, so no event is raised.
+   */
+  crackerWentOff(made: string, thing: string): void {
+    const tick = this.ensureValidTick();
+    this.sounds.push({ id: "crackers.single", tick, source: `${THING_SOURCE}${thing}` });
+    this.recovery.room.startledAtTick = tick;
+    this.gone.push(made);
   }
 
   /**
@@ -655,6 +685,14 @@ export class ShopEngine {
   /** How many loose quarters cracked rolls have made tonight. */
   get looseQuartersMade(): number {
     return this.quartersMade;
+  }
+
+  /**
+   * True from the step the shop says a launched rocket (world.shop.rocket): its thing is gone from the table and
+   * the rocket lies spent where its flight ends, by the shop's word alone (the lead's B4028 (2)).
+   */
+  get rocketLaunchedTonight(): boolean {
+    return this.rocketShown !== null;
   }
 
   /**
@@ -688,8 +726,18 @@ export class ShopEngine {
         this.gone.push(madeId);
         this.printThings.delete(printId);
       }
-    } else if (action.item === "firecrackers" && action.kind === "throw_single") {
+    } else if (action.item === "firecrackers" && action.kind === "pull_single") {
+      // One cracker pulled off the string by the hand: made where the string is, to be taken up and thrown. A string
+      // gives no more than it holds.
+      const pulled = this.crackersPulled.get(from) ?? 0;
+      if (pulled >= CRACKERS_ON_A_STRING) return;
+      this.crackersPulled.set(from, pulled + 1);
       this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "firecracker", count: 1, from });
+    } else if (action.item === "firecrackers" && action.kind === "throw_single") {
+      // A cracker the hand threw (it names the row that made it) went off at the man: that one is sent away and no
+      // other is made. A use that names none (a press) makes the one it throws.
+      if (typeof action.cracker === "string" && action.cracker.length > 0) this.gone.push(action.cracker);
+      else this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "firecracker", count: 1, from });
     }
   }
 
@@ -853,6 +901,7 @@ export class ShopEngine {
     this.made.length = 0;
     this.nextMadeSeq = 1;
     this.quartersMade = 0;
+    this.crackersPulled.clear();
     this.printThings.clear();
     this.lastBuyShortTick = null;
     this.fullAt.clear();
@@ -864,6 +913,9 @@ export class ShopEngine {
     resetRecoveryForNewNight(this.recovery);
     resetTemperForNewNight(this.temper);
     this.flareShown = null;
+    this.rocketShown = null;
+    this.rocketLookedTick = null;
+    this.rocketNamed = null;
     this.blastShown = null;
   }
 
@@ -943,6 +995,7 @@ export class ShopEngine {
     this.made.length = 0;
     this.nextMadeSeq = 1;
     this.quartersMade = 0;
+    this.crackersPulled.clear();
     this.printThings.clear();
     for (const entry of snap.bought) {
       const item = getShopItem(entry.item, this.config);
@@ -1052,7 +1105,44 @@ export class ShopEngine {
       if (serving === null && (o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding")) serving = o;
     }
     shop.orders = keptRows(this.nowOrders, orders, shop.orders);
+    // The launched rocket is looked for here, before this tick's `gone` is written (the lead's B4028 (2), ONE
+    // SOURCE OF TRUTH): on the step the shop first says the launch it names the rocket's order gone, by the word
+    // the table already reads (world.shop.gone; src/scenes/table/bought.ts sets a thing that is in no hand
+    // away). From then the rocket is no thing of the table's: no hand can take it, and it is drawn by the shop's
+    // word alone (src/shop/rocket.ts, placeRocketInList). A rocket that is in a hand at the launch is left there
+    // by the table's rule for `gone`; for that one the shop says a second word on the same step,
+    // world.shop.usedUp: the ids of the things this step's `gone` takes even from a hand (the table reads it in
+    // stepBought, its builder's cd132732). Said on that one step and absent on every other. Not yet a field of
+    // ShopSlice (the engine's owner's file).
+    let usedUp: string | null = null;
+    const launched = this.recovery.room.rocketLaunchedAtTick;
+    if (launched === null) {
+      this.rocketShown = null;
+      this.rocketLookedTick = null;
+    } else if (this.rocketLookedTick !== launched) {
+      this.rocketLookedTick = launched;
+      this.rocketShown = null;
+      // Which rocket: the one the launch named (the thing the hand held to the flame; B6023 (3)), kept for this
+      // one look; with no name, the newest one bought tonight.
+      let uid: string | null = this.rocketNamed;
+      this.rocketNamed = null;
+      if (uid === null) for (const h of this.buying.purchaseHistory) if (h.itemId === "bottle_rocket") uid = h.uid;
+      const things = world.things?.list;
+      if (uid !== null && Array.isArray(things)) {
+        for (const t of things) {
+          if (t.id !== uid || t.where === "away") continue;
+          this.rocketShown = { thing: uid, since: launched, until: launched + secondsToTicks(ROCKET_FLIGHT.seconds, this.config), from: { p: [t.p[0], t.p[1], t.p[2]], q: [t.q[0], t.q[1], t.q[2], t.q[3]] } };
+        }
+        if (this.rocketShown !== null) {
+          this.gone.push(uid);
+          usedUp = uid;
+        }
+      }
+    }
     shop.gone = keptEmpty(this.gone, shop.gone);
+    const withUsedUp = shop as typeof shop & { usedUp?: string[] };
+    if (usedUp !== null) withUsedUp.usedUp = [usedUp];
+    else if (withUsedUp.usedUp !== undefined) delete withUsedUp.usedUp;
     shop.held = keptRows(this.nowHeld, held, shop.held);
     // The orders the guard dropped, each kept while its thing's plate says TABLE'S FULL (B930, 3; src/shop/plate.ts).
     this.plateTicks = secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config);
@@ -1121,6 +1211,17 @@ export class ShopEngine {
     shop.blast = this.blastShown ? keptRecord(this.blastShown, shop.blast) : null;
     shop.flashTick = this.recovery.room.lastCameraFlashTick;
     shop.bangTick = this.recovery.room.startledAtTick;
+    // The launched rocket (src/shop/rocket.ts, the lead's B3662 (2)): said on the tick of the launch, kept for
+    // the night. Which rocket: the newest one bought tonight, where it is in world.things on that tick (looked
+    // for above, where `gone` is written). Not yet a field of ShopSlice (the engine's owner's file): absent from
+    // the slice until a rocket is lit.
+    const withRocket = shop as typeof shop & { rocket?: ShopRocket | null };
+    const shownRocket = this.rocketShown;
+    if (shownRocket === null) {
+      if (withRocket.rocket !== undefined) delete withRocket.rocket;
+    } else if (!withRocket.rocket || withRocket.rocket.since !== shownRocket.since || withRocket.rocket.thing !== shownRocket.thing) {
+      withRocket.rocket = { thing: shownRocket.thing, since: shownRocket.since, until: shownRocket.until, from: { p: [shownRocket.from.p[0], shownRocket.from.p[1], shownRocket.from.p[2]], q: [shownRocket.from.q[0], shownRocket.from.q[1], shownRocket.from.q[2], shownRocket.from.q[3]] } };
+    }
     const prints = this.recovery.room.prints;
     for (let i = 0; i < prints.length; i++) {
       const row = rowAt(this.nowPrints, i, blankPrint);
@@ -1364,6 +1465,12 @@ export const resolveSoundPlacement = (
   if (source === "Sal" || source === "Vince" || source === "Donnie") {
     const at = placeOf(`seat:${source}`, world, c) ?? tableFallback;
     return { source, at: clampInRoom(at, tableFallback) };
+  }
+  if (source !== undefined && source.startsWith(THING_SOURCE)) {
+    // One thing of the room by its id in world.things: the sound is where the thing is, under its kind's name.
+    const one = world.things.list.find((t) => t.id === source.slice(THING_SOURCE.length));
+    const raw: Vec3 = one && isFiniteVec3(one.p) ? [one.p[0], one.p[1], one.p[2]] : tableFallback;
+    return { source: one ? one.kind : null, at: clampInRoom(raw, tableFallback) };
   }
   if (source === "dartboard") {
     return { source: "dartboard", at: clampInRoom([DARTBOARD_AT[0], DARTBOARD_AT[1], DARTBOARD_AT[2]], tableFallback) };
