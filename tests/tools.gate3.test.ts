@@ -114,17 +114,27 @@ describe("gate3: the measures", () => {
   });
   it("the whole night: not ended, stuck, a wrong card count, cards never counted, a line twice, lines never read or a missing seed is not PASS", () => {
     const night = { seed: 1, mode: "capture", ended: true, ticks: 90000, reason: "bust", handsPlayed: 17, stuck: false, longestQuietTicks: 700, cardsWrong: null, cardsWrongAtTick: null, cardTicks: 80000, linesSaid: 400, linesTwice: [], threw: null };
-    expect((g.nightLine({ nights: [night] }, [1], "capture") as Line).status).toBe("pass");
-    expect((g.nightLine({ nights: [{ ...night, ended: false }] }, [1], "capture") as Line).status).toBe("fail");
-    expect((g.nightLine({ nights: [{ ...night, stuck: true }] }, [1], "capture") as Line).status).toBe("fail");
-    expect((g.nightLine({ nights: [{ ...night, cardsWrong: "51 cards", cardsWrongAtTick: 9 }] }, [1], "capture") as Line).status).toBe("fail");
-    expect((g.nightLine({ nights: [{ ...night, cardTicks: 0 }] }, [1], "capture") as Line).status).toBe("fail");
-    expect((g.nightLine({ nights: [{ ...night, linesTwice: ["the once line B1.04 twice in the night at tick 700"] }] }, [1], "capture") as Line).status).toBe("fail");
-    expect((g.nightLine({ nights: [{ ...night, linesSaid: 0 }] }, [1], "capture") as Line).status).toBe("fail");
-    expect((g.nightLine({ nights: [{ ...night, linesTwice: undefined }] }, [1], "capture") as Line).status).toBe("fail");
-    expect((g.nightLine({ nights: [night] }, [1, 2], "capture") as Line).status).toBe("none");
-    expect((g.nightLine({ nights: [night] }, [1], "autopilot") as Line).status).toBe("none");
+    expect((g.nightLine({ timed: "the list read", nights: [night] }, [1], "capture") as Line).status).toBe("pass");
+    expect((g.nightLine({ timed: "the list read", nights: [{ ...night, ended: false }] }, [1], "capture") as Line).status).toBe("fail");
+    expect((g.nightLine({ timed: "the list read", nights: [{ ...night, stuck: true }] }, [1], "capture") as Line).status).toBe("fail");
+    expect((g.nightLine({ timed: "the list read", nights: [{ ...night, cardsWrong: "51 cards", cardsWrongAtTick: 9 }] }, [1], "capture") as Line).status).toBe("fail");
+    expect((g.nightLine({ timed: "the list read", nights: [{ ...night, cardTicks: 0 }] }, [1], "capture") as Line).status).toBe("fail");
+    expect((g.nightLine({ timed: "the list read", nights: [{ ...night, linesTwice: ["the once line B1.04 twice in the night at tick 700"] }] }, [1], "capture") as Line).status).toBe("fail");
+    expect((g.nightLine({ timed: "the list read", nights: [{ ...night, linesSaid: 0 }] }, [1], "capture") as Line).status).toBe("fail");
+    expect((g.nightLine({ timed: "the list read", nights: [{ ...night, linesTwice: undefined }] }, [1], "capture") as Line).status).toBe("fail");
+    expect((g.nightLine({ timed: "the list read", nights: [night] }, [1, 2], "capture") as Line).status).toBe("none");
+    expect((g.nightLine({ timed: "the list read", nights: [night] }, [1], "autopilot") as Line).status).toBe("none");
     expect((g.nightLine(null, [1], "capture") as Line).status).toBe("none");
+  });
+  it("the whole night is the page's: a night of silent lengths, or one that does not say how its lines were timed, is NOT MEASURED", () => {
+    const night = { seed: 1, mode: "capture", ended: true, ticks: 90000, reason: "bust", handsPlayed: 17, stuck: false, longestQuietTicks: 700, cardsWrong: null, cardsWrongAtTick: null, cardTicks: 80000, linesSaid: 400, linesTwice: [], threw: null };
+    const page: Line = g.nightLine({ timed: "the list read", nights: [night] }, [1], "capture");
+    expect(page.status).toBe("pass");
+    expect(page.detail).toContain("the list read");
+    const silent: Line = g.nightLine({ timed: "silent lengths", nights: [night] }, [1], "capture");
+    expect(silent.status).toBe("none");
+    expect(silent.detail).toContain("silent lengths");
+    expect((g.nightLine({ nights: [night] }, [1], "capture") as Line).status).toBe("none");
   });
 });
 
