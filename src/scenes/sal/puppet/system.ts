@@ -494,7 +494,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     s.lineAtStart = askedNow ?? s.lineId ?? s.lastLineId ?? null;
     s.lineSinceAtStart = askedNow !== null ? T - 1 : s.lineSince;
     let v = 0;
-    if (def.variants > 1) {
+    // An action whose variant is its arguments' (actions.ts, `variantOf`: the pot, by whom it goes to) draws
+    // nothing: no stream is read and `lastVariant` does not turn it.
+    if (def.variantOf) v = Math.max(0, Math.min(def.variants - 1, Math.trunc(def.variantOf(args)) || 0));
+    else if (def.variants > 1) {
       // A run of the laugh begun by the row's beats (below) draws from a stream nothing else reads (B1920 (2)), as
       // his rest's own draw does (B237 (3)): the game never asked for that run, and no other draw of the night
       // moves by it. MEASURED on 2fbdb30f, seed 3: with those runs drawing from `.variant`, Sal's seven sips

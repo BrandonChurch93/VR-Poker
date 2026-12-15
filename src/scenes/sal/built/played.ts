@@ -8,6 +8,10 @@
 //      performance, "sal.act.<line>.1".
 //   4. Where the puppet has one of an action and the file has several, no word says which: the row stays
 //      UNKNOWN and number 1 plays until it is ruled (the lead, Dec 2, 2026).
+//   4b. Where the puppet has several of an action and the file has ONE performance of its part, that one is
+//      the only one it can be and it plays for every variant ("knock": sal.action.check.1), as the lead's
+//      ruling B520 (Dec 5, 2026) has it for Vince: no action of his that the file holds is left at the home
+//      pose. One row waits (NOT_YET below): "show his cards", until his cards ride his hand through it.
 //   5. Everything else is UNKNOWN (the code and the file do not say which) or NONE (no part): he then holds
 //      the home pose, the first step of HOME_PERFORMANCE. Nothing is guessed in between.
 import type { ManState } from "../../../core/world";
@@ -83,6 +87,17 @@ export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> =
   ],
 };
 
+/**
+ * Rule 4b's rows that wait, each with what it waits for. MEASURED Dec 15, 2026 (night.first, seed 1987, the
+ * show at tick 8,104, from the seat, rough): the table lays his cards down on the first ticks of "show his
+ * cards" and the action lasts 18 puppet steps; the performance lays them at its step 25 of 45. Played so, he
+ * lifts and turns an empty left hand before his mouth.
+ */
+export const NOT_YET: Readonly<Record<string, string>> = {
+  "show his cards":
+    "It waits: the table lays his cards down on the action's first ticks and the action lasts 18 puppet steps, and the performance lays them at its step 25 of 45, so he would lift and turn an empty hand before his mouth (MEASURED Dec 15, 2026). It takes his fan riding his left hold to that step (the table's) and the action lasting the performance (the night's pace)",
+};
+
 /** He holds its first step when nothing else is named: the home pose (the body's own word: every performance starts there). */
 export const HOME_PERFORMANCE = "sal.action.idle-at-the-table.1";
 
@@ -130,6 +145,12 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
             ? `not ruled which: the puppet has 1 of it, the file has ${inFile} of ${part}. ${looked}. The first step of number 1 is held (the home pose): the puppet's idle has no end, and the breath on top is the face player's`
             : `not ruled which: the puppet has 1 of it, the file has ${inFile} of ${part}. ${looked}. Number 1 plays until it is ruled`,
       };
+    // Rule 4b: several in the puppet, one in the file: that one plays, whichever variant the puppet drew.
+    if (inFile === 1) {
+      const waits = ownProp(NOT_YET, action);
+      if (waits) return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has one of ${part}. ${waits}. He holds the home pose` };
+      return { kind: "PLAYS", name: `${part}.1`, why: `the puppet has ${variants} of it, the file has one of ${part}: that one plays for each (B520)` };
+    }
     return { kind: "UNKNOWN", name: null, why: `the puppet has ${variants} of it, the file has ${inFile} of ${part}. ${looked}. He holds the home pose` };
   }
   const clampedVariant = Math.min(inFile - 1, safeVariant);

@@ -65,6 +65,11 @@ export interface ActionDef {
   seconds(args: readonly (string | number)[], drawn?: Drawn): number;
   /** How many performances there are. */
   variants: number;
+  /**
+   * Where given, the variant is not drawn: it is this, by the action's arguments (whom the pot goes to). No
+   * stream is read for it, so no other draw of the night moves (Dec 15, 2026).
+   */
+  variantOf?(args: readonly (string | number)[]): number;
   keys(variant: number, args: readonly (string | number)[], ch: Character): Key[];
   /** Where he looks while he does it: a look target, or "arg0" for the seat named first in the arguments. */
   look?: string;
@@ -112,6 +117,12 @@ export const pushVariantFor = (action: string, picked: number, ticks: number): n
   }
   return picked;
 };
+
+/**
+ * "push the pot" by whom it goes to. The dealer is Sal (config.game.dealer), at -z, facing +z: the man on his
+ * left is Donnie (+x) and the man on his right is Vince (-x) (pose.ts, frameOf). Anybody else: variant 0.
+ */
+const POT_VARIANT_BY_SEAT: Readonly<Record<string, number>> = { Donnie: 1, Vince: 2 };
 
 function low(v: number | readonly [number, number]): number {
   return typeof v === "number" ? v : v[0];
@@ -275,7 +286,10 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   "push the pot": {
     kind: "game",
     seconds: fixed(P.potPush * 0.92),
-    variants: 1,
+    // Three, by whom the pot goes to (the built dealer's three performances: to the player and to himself,
+    // both hands; to the man on his left; to the man on his right). Of several winners, the first.
+    variants: 3,
+    variantOf: (args) => POT_VARIANT_BY_SEAT[String(seatsOf(args)[0] ?? "")] ?? 0,
     look: "pot",
     keys: (_v, args) => {
       const to = seatsOf(args);
