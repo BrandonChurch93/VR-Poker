@@ -1,0 +1,6 @@
+# B7996 3(b) Donnie Far Box [925,375,1020,460] Rough 4x & Skin Cap Analysis
+1. Cut (`scratch/world_light_b7675/cut_b7996_donnie_far_4x.jpg`, `MEASURED` from `/dev/shm/b7921_way2_out/v1_base_07307998.png`): `121/8075` px (`1.50%`) are at 255.
+2. What stuff they lie on (by eye on 4x cut): ALL `121` magenta px lie on Donnie's **white jacket sleeve cuff rim** and **white jacket lapel edge** (cloth), NOT on his hand skin (`0` burnt px on tan hand skin).
+3. By file (`src/world/lights.ts:214-223`, `STATED`): Donnie ALREADY has a skin cap at `l.220-221`: `capStart: 0.04,` and `capKnee: 0.068,`, injected via `capSnippet` (`l.1603-1606`) gated by `if (bsSkinMask > 0.001)` and `bsUp > 0.001`.
+4. On paper only (nothing typed), a Sal-style cap for Donnie at `src/world/lights.ts:220-221` would read `capStart: 0.30,` / `capKnee: 0.20,` (actually LOOSER than his current `0.04 / 0.068`), or tighter e.g. `capStart: 0.03,` / `capKnee: 0.05,`.
+5. Forecast for Donnie's two boxes under any skin-cap change (`RECKONED`): far box `[925,375,1020,460]` stays `121` rough / `23` film and near box `[815,395,925,485]` stays `~54` rough / `28` film, because `bsSkinMask` (`l.1590-1591`) is `0.0` on white cuff/lapel cloth (`r ~ g ~ b`).
