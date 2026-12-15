@@ -53,6 +53,7 @@ import type { FrameInfo, HandSide, Thing, World } from "../core/world";
 import { KINDS } from "../scenes/table/kinds";
 import { buildLensKeep, type LensKeepTold } from "./lenskeep3d";
 import { leaveOutOfView, showAgain } from "./lensview3d";
+import { LENS_DRAW } from "./pieces3d";
 import { HAND_ROOT, PRINT_FILM, PRINT_PICTURE, PictureSlots, developShare, holdingHand, lensOf, snapInTime, thingOfPrint } from "./printpicture";
 
 export interface PrintPicturesLast {
@@ -92,6 +93,16 @@ export interface PrintPictures {
   px(row: string): { w: number; h: number; rgba: Uint8Array } | null;
   dispose(): void;
 }
+
+/** The shape the shop draws a thing with (src/shop/draw3d.ts: `userData.thingId`), found by a walk with nothing made; null when it has none. */
+const shapeOfThing = (o: THREE.Object3D, id: string): THREE.Object3D | null => {
+  if (o.userData.thingId === id) return o;
+  for (let i = 0; i < o.children.length; i++) {
+    const found = shapeOfThing(o.children[i], id);
+    if (found) return found;
+  }
+  return null;
+};
 
 export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig = config): PrintPictures => {
   const group = new THREE.Group();
@@ -158,6 +169,12 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
   let pendingTick = 0;
   /** The hand that holds the camera on the tick the lens's draw is asked for, or null: left out of that draw. */
   let pendingHand: HandSide | null = null;
+  /**
+   * The snap's own print as the table has it on the tick the lens's draw is asked for, by its thing's id, or null:
+   * the paper that comes out of the camera is not in its own picture. It stood a hand's width before the lens on
+   * the snap's frame and was the lower half of every picture (MEASURED Dec 15, 2026, the target read at D).
+   */
+  let pendingThing: string | null = null;
   /** Whether the first part is drawn; the tick of the part last drawn; whether the frame in hand may hold a part. */
   let begun = false;
   let partTick = -1;
@@ -442,6 +459,8 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
     const shown = field.visible;
     const hand = first && pendingHand ? (scene.getObjectByName(HAND_ROOT[pendingHand]) ?? null) : null;
     const handShown = hand ? hand.visible : false;
+    const ownPrint = first && pendingThing !== null ? shapeOfThing(scene, pendingThing) : null;
+    const ownPrintShown = ownPrint ? ownPrint.visible : false;
     let told: PrintPicturesLast["parts"][number] | null = null;
     try {
       r.xr.enabled = false;
@@ -450,6 +469,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       if (first) {
         field.visible = false;
         if (hand) hand.visible = false;
+        if (ownPrint) ownPrint.visible = false;
         const far = (eye as THREE.PerspectiveCamera).far;
         if (Number.isFinite(far) && far > PRINT_PICTURE.nearM) lensCamera.far = far;
         lensCamera.layers.mask = eye.layers.mask;
@@ -515,7 +535,10 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         }
         r.setRenderTarget(targetOf(job.slot));
         if (first) r.clear();
+        // The camera's own flash is not in its picture (src/shop/pieces3d.ts): told for this draw alone.
+        LENS_DRAW.value = 1;
         r.render(scene, lensCamera);
+        LENS_DRAW.value = 0;
         const calls = count.calls - keep.calls;
         const triangles = count.triangles - keep.triangles;
         lensCost!.calls += calls;
@@ -541,6 +564,9 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
       masked.length = 0;
       masks.length = 0;
       if (!first) keeper.handBack();
+      // After the kept room is handed back (the keeper holds every number of the shapes' materials as the lens's draw
+      // had them, this one too, and hands back what it met): the eye's draws are no lens's.
+      LENS_DRAW.value = 0;
       scene.matrixWorldAutoUpdate = keep.walk;
       r.autoClear = keep.clear;
       scene.background = keep.back;
@@ -549,6 +575,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
         field.visible = shown;
         showAgain(outOfView);
         if (hand) hand.visible = handShown;
+        if (ownPrint) ownPrint.visible = ownPrintShown;
       }
       r.xr.enabled = keep.xr;
       r.shadowMap.autoUpdate = keep.shadows;
@@ -662,6 +689,7 @@ export const buildPrintPictures = (parent: THREE.Object3D, cfg: ShowcaseConfig =
           }
         }
         const thing = thingOfPrint(world, row);
+        if (pending === e && !begun) pendingThing = thing ? thing.id : null;
         const share = developShare(world.tick, row);
         let laid = 0;
         if ((e.pictured || pending === e) && e.slot >= 0 && thing) {

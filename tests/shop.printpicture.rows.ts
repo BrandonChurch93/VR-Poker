@@ -253,10 +253,33 @@ export const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[
             ownSaid = `failed: no shape named ${hide} is in the scene to leave out of the row's own draw`;
             return;
           }
+          // The camera's own flash is not in its picture (src/shop/pieces3d.ts, LENS_DRAW: the one number every set of
+          // flat pieces reads): this draw is told a lens's, as the print's own lens's draw is.
+          const lensDraw = a[1].getObjectByName("shop.uses.pieces")?.material?.uniforms?.lensDraw ?? null;
+          if (!lensDraw) {
+            ownSaid = "failed: the used things' flat pieces hold no lensDraw number to tell this draw a lens's";
+            return;
+          }
+          // The snap's own print is not in its own picture: the print's thing made last (its data.made the greatest
+          // number), by the shape the shop draws it with (userData.thingId), as the print's own lens's draw leaves it out.
+          const thingsNow = ((): any[] => {
+            const s = v.state();
+            return (Array.isArray(s?.things) ? s.things : (s?.things?.list ?? [])) as any[];
+          })();
+          let newest: any = null;
+          for (const t of thingsNow) {
+            if (t.kind !== "print" || t.where === "away" || typeof t.data?.made !== "string") continue;
+            if (!newest || Number(String(t.data.made).slice(5)) > Number(String(newest.data.made).slice(5))) newest = t;
+          }
+          let ownPrint: any = null;
+          if (newest) a[1].traverse((o: any) => { if (!ownPrint && o.userData?.thingId === newest.id) ownPrint = o; });
+          const ownPrintShown = ownPrint ? ownPrint.visible : false;
           try {
             // The snap's own field is left out, as it is from the print's own lens's draw; at the first snap no other field is in the room.
             for (const f of fields) f.visible = false;
             if (hidden) hidden.visible = false;
+            if (ownPrint) ownPrint.visible = false;
+            lensDraw.value = 1;
             r.xr.enabled = false;
             r.shadowMap.autoUpdate = false;
             r.setRenderTarget(target);
@@ -289,6 +312,8 @@ export const shot = async (page: Page, ask: Ask, lens: { p: number[]; q: number[
               for (const o of sheets) o.visible = true;
             }
           } finally {
+            lensDraw.value = 0;
+            if (ownPrint) ownPrint.visible = ownPrintShown;
             for (const [i, f] of fields.entries()) f.visible = shown[i];
             if (hidden) hidden.visible = hiddenShown;
             r.xr.enabled = keep.xr;

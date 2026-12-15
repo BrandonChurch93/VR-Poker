@@ -60,8 +60,8 @@ export const buildUsesFx = (parent: THREE.Object3D, pictures: { readonly soft: T
     from[1] = y;
     from[2] = z;
   };
-  const put: PutPiece = (name, x, y, z, size, alpha, r, g, b, picture, adds) => {
-    if (!flat.put(name, x, y, z, size, alpha, r, g, b, picture, adds)) return;
+  const put: PutPiece = (name, x, y, z, size, alpha, r, g, b, picture, adds, notForLens) => {
+    if (!flat.put(name, x, y, z, size, alpha, r, g, b, picture, adds, false, false, notForLens === true)) return;
     // How far this piece reaches from the place the pieces of this draw are written from (`from`).
     reach = Math.max(reach, Math.hypot(x - from[0], y - from[1], z - from[2]) + size);
   };

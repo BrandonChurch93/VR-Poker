@@ -33,8 +33,9 @@ import { axisOfThing, inTheRoom, pointOfThing, WORKING_END, workingEnd } from ".
  * THE COLOURS OF THE FIRES ARE LINEAR NUMBERS, as the drawn shape takes them (the flare gives its own through
  * THREE.Color, which makes them linear). Until Dec 15, 2026 the fires here were written as screen numbers and read
  * pale: an orange of 1, 0.5, 0.1 is drawn as a cream. An orange is 1, 0.2, 0.02 here.
- * One flat piece, as src/shop/pieces3d.ts takes it: `picture` 0 the soft spot, 1 the lumpy one; `adds` its light or covers. */
-export type PutPiece = (name: string, x: number, y: number, z: number, size: number, alpha: number, r: number, g: number, b: number, picture: 0 | 1, adds: boolean) => void;
+ * One flat piece, as src/shop/pieces3d.ts takes it: `picture` 0 the soft spot, 1 the lumpy one; `adds` its light or
+ * covers; `notForLens` true for a piece the camera's own lens does not draw (its flash). */
+export type PutPiece = (name: string, x: number, y: number, z: number, size: number, alpha: number, r: number, g: number, b: number, picture: 0 | 1, adds: boolean, notForLens?: boolean) => void;
 
 /** The seconds and sizes of what is shown. Each is a number of this builder's (Dec 15, 2026), the lead's to move. */
 export const USES_LOOK = {
@@ -326,9 +327,10 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
       if (end) {
         const level = age < L.flashSeconds ? 1 : Math.pow(1 - (age - L.flashSeconds) / L.flashAfterSeconds, 2) * 0.35;
         shown.flash = level;
-        put("shop.camera.flash.room", end.at[0] + end.toward[0] * 0.25, end.at[1] + end.toward[1] * 0.25, end.at[2] + end.toward[2] * 0.25, L.flashWideM, 0.42 * level, 1, 0.98, 0.94, 0, true);
-        put("shop.camera.flash.core", end.at[0], end.at[1], end.at[2], L.flashCoreM, level, 1, 1, 1, 0, true);
-        put("shop.camera.flash.window", end.at[0], end.at[1], end.at[2], 0.05, Math.min(1, level * 3), 1, 1, 1, 0, true);
+        // Seen by the eye; not in the camera's own picture (the last `true`: src/shop/pieces3d.ts, LENS_DRAW).
+        put("shop.camera.flash.room", end.at[0] + end.toward[0] * 0.25, end.at[1] + end.toward[1] * 0.25, end.at[2] + end.toward[2] * 0.25, L.flashWideM, 0.42 * level, 1, 0.98, 0.94, 0, true, true);
+        put("shop.camera.flash.core", end.at[0], end.at[1], end.at[2], L.flashCoreM, level, 1, 1, 1, 0, true, true);
+        put("shop.camera.flash.window", end.at[0], end.at[1], end.at[2], 0.05, Math.min(1, level * 3), 1, 1, 1, 0, true, true);
       }
     }
   }
