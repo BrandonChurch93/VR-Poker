@@ -11,7 +11,7 @@ import { loadGlb } from "../../core/prefetch";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { config, look } from "../../core/config";
 import { sendIfChanged } from "../../core/sendonce";
-import { STAND_IN_COLOUR, standIn } from "../../core/parts";
+import { STAND_IN_COLOUR } from "../../core/parts";
 import { valueAt } from "../../core/random";
 import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
@@ -575,24 +575,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip());
 
   // Every part is still a stand-in, and says so (the ids of parts/PARTS.json, written out).
-  stage.standIn("room.walls", parts["room.walls"]);
-  stage.standIn("room.floor", parts["room.floor"]);
-  stage.standIn("room.door", parts["room.door"]);
-  stage.standIn("room.beads", parts["room.beads"]);
-  stage.standIn("room.neon-sign", parts["room.neon-sign"]);
-  stage.standIn("room.fan", parts["room.fan"]);
-  stage.standIn("room.lamp", parts["room.lamp"]);
-  stage.standIn("room.lamp-chain", parts["room.lamp-chain"]);
-  stage.standIn("room.shelf", parts["room.shelf"]);
-  stage.standIn("room.crates", parts["room.crates"]);
-  stage.standIn("room.kegs", parts["room.kegs"]);
-  stage.standIn("room.radio", parts["room.radio"]);
-  stage.standIn("room.phone", parts["room.phone"]);
-  stage.standIn("room.calendar", parts["room.calendar"]);
-  stage.standIn("room.dartboard", parts["room.dartboard"]);
   stage.standIn("room.smoke-in-the-room", parts["room.smoke-in-the-room"]);
   // The plain stand-in light is not a shape: it is the plain material's uniforms, set in draw() below.
-  standIn("room.light-bake");
 
   // Ensure every room mesh geometry (including merged & procedural geometries) has precomputed finite bounds
   // for reliable 360-degree VR frustum culling.
