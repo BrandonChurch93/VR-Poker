@@ -14,8 +14,10 @@
 // WHAT IS NOT HERE, and why:
 //   money on the felt      the table says it (money.drop). No row below names a roll, a stack or a bill.
 //   a thing ON A MAN       the shop says it on its own road (src/shop/items.ts: peanut.land, hit.body,
-//                          catch.palm). A second sound for the same hit is not written here; whether a
-//                          peanut on a head should be peanut.head (src/sound/peanut.ts) is the shop's line.
+//                          catch.palm). A second sound for the same hit is not written here. One thing
+//                          is heard on a man by the sound's own line: a peanut on his head or jacket
+//                          (peanut.head, peanut.leather), in src/sound/peanutman.ts, passed back by the
+//                          shop's builder, Dec 15, 2026.
 //   a thing that breaks    the table breaks nothing yet (bottle.smash, glass.smash, beer.smash wait).
 //   the ranking card       MEASURED: let go over the felt it goes home by a way and the table says no row,
 //                          so card.ranking ("picked up or put down") waits on a row of the table's.
