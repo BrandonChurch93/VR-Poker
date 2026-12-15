@@ -31,7 +31,7 @@ Line 3, now: the film of the whole hand with gags stands paused at 242 of 3,780 
 Still with no owner:
 
 - The five fixed test views `sal.seat`, `hands.seat`, `vince.seat`, `donnie.seat`, `shop.things` (line 4): `src/capture/views.ts` and each unit's folder. Without them 5 of 7 unit stills cannot be made.
-- The 14 comparison images of the judged views from the frozen top (line 5): about 4 to 6 minutes a still at the film tier here.
+- The 14 comparison images (line 5): `node tools/keyimages.mjs --keep-in out/gates/compare` (new) made 4 on b21d3d79's game (V1, V2, V3, T; 135 s to 232 s each; `out/gates/compare/`, record `b21d3d79/keyimages/`). The ten views of the other keys have no owner: `sal.sheet`, `vince.sheet`, `donnie.sheet`, `sal.faces`, `vince.faces`, `donnie.faces`, `men.lineup`, `hands.h3`, `hands.h4`, `hands.seat` (`src/capture/views.ts` and each unit's folder). All 14 are made again from the frozen top.
 - The fresh reader of the reading test's four frames (line 7): a person who has not seen the game.
 - A whole hand in the emulated seat on the game's own page (line 8): a machine with a graphics card, or a night of this one.
 - Every "at the live address" of the 22 rows (21 rows name it): from this machine the host answers HTTP 403. The lead checks the address himself (B8041); `node tools/visitor.mjs`, `node tools/pagestills.mjs`, `node tools/keyboardpass.mjs` and `node tools/reviewmenu.mjs`, each with `--address <live address>`, are the tools once a machine is let in.
