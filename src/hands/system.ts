@@ -742,7 +742,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     // tick ago, the fingers close only as far this tick as keeps it to that; they end where they ended.
     if (st.holds !== null && heldShape && !strokeTo && kept.p[1] - m.real.p[1] > liftWas + CLOSE_RISE_M + 1e-6 && st.curl.some((c, i) => c !== curlWas[i])) {
       const to = st.curl;
-      const at = (u: number) => curlWas.map((c, i) => tidy(lerp(c, to[i], u))) as FiveFingers;
+      // (a finger that opens is not held back: it goes to its curl at once. MEASURED before this on the hands' bench, a
+      // quarter laid from the generic level hold by a hand that comes down fast: the thing was a tick on along its way
+      // down (grips.ts, levelWayOf), the forefinger, which opens there from 0.090 to 0.055 to lie on it, was kept at
+      // 0.090 for that tick, and its skin was 2.77 mm in the quarter)
+      const at = (u: number) => curlWas.map((c, i) => tidy(to[i] < c ? to[i] : lerp(c, to[i], u))) as FiveFingers;
       const lift = (u: number) => keepOut(toward, offsetsOf(at(u)), layout.feltY, layout.tableRadius, solids, rail).p[1] - m.real.p[1];
       let lo = 0;
       if (lift(0) <= liftWas + CLOSE_RISE_M + 1e-6) {

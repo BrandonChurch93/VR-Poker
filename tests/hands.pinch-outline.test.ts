@@ -11,6 +11,13 @@
 // THE BARS. A flat thing and a thick one: the whole skin out of its outline to 0.1 mm at every tick. A thing between
 // the pads (the dart, the firecracker, the roll of quarters): hands.checks.skinDeepMm, the bar of every grip between
 // the pads (the peanut's own hold has the flesh of the thumb's pad 1.31 mm in it); what is measured is printed.
+// UNDER A FLAT THING. The thumb's pad is under it: the middle of the thumb's tip, seen from above, on or inside its
+// edge (a disc: its rim), and the pad within LEVEL_PAD_M of its under face; and the forefinger's nearest skin is over
+// its top face. This file reckons both from the kind's own sizes. (The hold first offered did not do this and its
+// test did not measure it: it read only on which side of the thing's middle plane the two tips were. MEASURED on
+// that hold: the thumb's tip 2.8 mm (the bill) to 9.2 mm (the quarter) outside the edge seen from above, its pad
+// against the under edge from outside, and nothing under the thing.) The pad is under it by a millimetre or two and
+// no more: the numbers are printed.
 // WHAT IT DOES NOT SAY. The flare and the bottle rocket (38 and 40 mm thick) are not between the thumb and the
 // forefinger: both stop on the same side of them, the hand lies on them, and nothing passes through; that is all.
 // And that a person would call any of these a good hold: that is seen in a game, and no test sees it.
@@ -22,7 +29,7 @@ import { config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import type { InputSource, Inputs, Quat, Vec3, World } from "../src/core/world";
 import { handsBench, skinDepth, thumbFromSeat } from "../src/hands/bench";
-import { LEVEL_FOUND, LYING_ROUNDS, PINCH_FOUND, flatBox, gripFor, isLevelGeneric, isPadPinched, isPinchOutlined, levelSearch, padHalf, padSearch, skinPoints } from "../src/hands/grips";
+import { LEVEL_FOUND, LEVEL_PAD_M, LYING_ROUNDS, PINCH_FOUND, flatBox, gripFor, isLevelGeneric, isPadPinched, isPinchOutlined, levelSearch, padHalf, padSearch, skinPoints } from "../src/hands/grips";
 import { dist, qAxis, qConj, rot, sub } from "../src/hands/math";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { HAND, shownCurls, thumbChain } from "../src/hands/skeleton";
@@ -70,14 +77,21 @@ const outside = (k: Kind, d: Vec3): number => {
 /** How deep the skin of the five fingers, the whole length of each, is in the kind's outline held at `p`, `q` in the hand's frame, metres (0 or less: clear), which finger is deepest, and how far the forefinger's skin is from it (0 or more). */
 const skinIn = (k: Kind, side: Side, curl: readonly number[], p: Vec3, q: Quat) => {
   const back = qConj(q);
-  let deep = -Infinity, finger = 0, fore = Infinity;
+  let deep = -Infinity, finger = 0, fore = Infinity, foreAt: Vec3 = [0, 0, 0];
   for (let f = 0; f <= 4; f++)
     for (const pnt of skinPoints(side, f, curl[f]!, 0)) {
       const out = outside(k, rot(back, sub(pnt.at, p)) as Vec3) - pnt.skin;
       if (-out > deep) (deep = -out), (finger = f);
-      if (f === 1) fore = Math.min(fore, out);
+      if (f === 1 && out < fore) (fore = out), (foreAt = rot(back, sub(pnt.at, p)) as Vec3);
     }
-  return { deep, finger, fore };
+  return { deep, finger, fore, foreAt };
+};
+/** How far a point, in a flat kind's own frame, is in from the kind's edge seen from above (a disc: from its rim; under 0: outside it), metres. */
+const inFromEdge = (k: Kind, d: Vec3): number => (k.shape === "box" ? Math.min(k.size[0] / 2 - Math.abs(d[0]), k.size[2] / 2 - Math.abs(d[2])) : k.size[0] / 2 - Math.hypot(d[0], d[2]));
+/** Where the thumb's tip is under a flat kind held at `p`, `q` in the hand's frame: how far its middle is in from the kind's edge seen from above, and how far its pad is below the under face, metres. */
+const thumbBelow = (k: Kind, side: Side, curl: number, p: Vec3, q: Quat) => {
+  const d = rot(qConj(q), sub(thumbChain(side, curl)[3]!, p)) as Vec3;
+  return { inside: inFromEdge(k, d), off: -d[1] - k.size[1] / 2 - HAND.tipRadius };
 };
 /** How far the pad of the thumb's tip is from the kind's outline, metres. */
 const thumbOff = (k: Kind, side: Side, curl: number, p: Vec3, q: Quat) => outside(k, rot(qConj(q), sub(thumbChain(side, curl)[3]!, p)) as Vec3) - HAND.tipRadius;
@@ -164,10 +178,10 @@ describe("the generic pinch between the pads: the holds written out", () => {
 
 describe("the generic pinch on the hands' bench: taken, looked at, held a second and put down", () => {
   for (const kind of PINCH)
-    it(`${kind}: lying at twelve turns, each hand: at every tick it is held the whole skin of the fingers is ${PADS.includes(kind) ? "no deeper in its own outline than hands.checks.skinDeepMm" : "out of its own outline to 0.1 mm"}; in the hold the thumb's pad is within hands.checks.thumbSeatMm of it and the forefinger's skin too${LAIN_ON.includes(kind) ? "" : ", on another side of it"}; the grip is in within the blend's ticks; it is laid where it was aimed`, () => {
+    it(`${kind}: lying at twelve turns, each hand: at every tick it is held the whole skin of the fingers is ${PADS.includes(kind) ? "no deeper in its own outline than hands.checks.skinDeepMm" : "out of its own outline to 0.1 mm"}; in the hold the thumb's pad is within hands.checks.thumbSeatMm of it and the forefinger's skin too${LAIN_ON.includes(kind) ? "" : KINDS[kind]!.flat ? ", the thumb's tip seen from above on or inside its edge with the pad within LEVEL_PAD_M of its under face, the forefinger's nearest skin over its top face" : ", on another side of it"}; the grip is in within the blend's ticks; it is laid where it was aimed`, () => {
       const k = KINDS[kind]!;
       for (const side of SIDES) {
-        const seen = { held: 0, inHold: 0, deepest: -Infinity, finger: 0, at: "", engine: -Infinity, thumb: 0, fore: 0, seat: 0, blendTicks: 0, rest: 0, between: 1, names: new Set<string>() };
+        const seen = { held: 0, inHold: 0, deepest: -Infinity, finger: 0, at: "", engine: -Infinity, thumb: 0, fore: 0, seat: 0, blendTicks: 0, rest: 0, between: 1, tipIn: Infinity, padOff: -Infinity, padIn: Infinity, foreOver: Infinity, foreIn: Infinity, names: new Set<string>() };
         let ticks = 0;
         for (let yaw = 0; yaw < 360; yaw += 30) {
           const bench = handsBench({ seed: 11 });
@@ -205,11 +219,20 @@ describe("the generic pinch on the hands' bench: taken, looked at, held a second
               seen.thumb = Math.max(seen.thumb, thumbOff(k, side, h.curl[0], m.thingInHand.p, m.thingInHand.q));
               seen.fore = Math.max(seen.fore, mine.fore);
               seen.seat = Math.max(seen.seat, thumbFromSeat(w, side, bench.table) ?? 0);
+              if (k.flat) {
+                // the thumb's pad is under it and the forefinger's nearest skin over its top face
+                const below = thumbBelow(k, side, shownCurls(h.pinch, h.curl)[0]!, m.thingInHand.p, m.thingInHand.q);
+                seen.tipIn = Math.min(seen.tipIn, below.inside);
+                seen.padOff = Math.max(seen.padOff, below.off);
+                seen.padIn = Math.min(seen.padIn, below.off);
+                seen.foreOver = Math.min(seen.foreOver, mine.foreAt[1] - k.size[1] / 2);
+                seen.foreIn = Math.min(seen.foreIn, inFromEdge(k, mine.foreAt));
+              }
               // the thing is between them: from its middle, the way to the thumb's tip and the way to the forefinger's
               // tip, less what of each lies along the thing's longest side, point apart (the cosine of the angle between them)
               const back = qConj(m.thingInHand.q);
               const long = k.size[0] >= k.size[2] ? 0 : 2;
-              const across = (v: Vec3): Vec3 => (k.flat ? [0, v[1], 0] : long === 0 ? [0, v[1], v[2]] : [v[0], v[1], 0]);
+              const across = (v: Vec3): Vec3 => (long === 0 ? [0, v[1], v[2]] : [v[0], v[1], 0]);
               const a = across(rot(back, sub(thumbChain(side, h.curl[0])[3]!, m.thingInHand.p)) as Vec3);
               const b = across(rot(back, sub(skinPoints(side, 1, shownCurls(h.pinch, h.curl)[1]!, 0).at(-1)!.at, m.thingInHand.p)) as Vec3);
               const cos = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b));
@@ -226,7 +249,7 @@ describe("the generic pinch on the hands' bench: taken, looked at, held a second
           ticks += run;
         }
         console.log(
-          `MEASURED the generic pinch on the bench, ${kind} (${k.shape}, ${k.size.map((v) => (v * 1000).toFixed(1)).join(" x ")} mm), the ${side} hand, lying at 12 turns: held ${seen.held} of ${ticks} ticks, ${seen.inHold} of them in the hold; the skin deepest in its own outline ${(seen.deepest * 1000).toFixed(2)} mm (above 0: in it), the ${FINGERS[seen.finger]}, ${seen.at}; the engine's own measure ${(seen.engine * 1000).toFixed(2)} mm; in the hold the thumb's pad at most ${(seen.thumb * 1000).toFixed(2)} mm off its outline and ${(seen.seat * 1000).toFixed(2)} mm from its seat, the forefinger's skin at most ${(seen.fore * 1000).toFixed(2)} mm off it; the thumb and the forefinger apart about it by a cosine of ${(-seen.between).toFixed(2)} at the nearest (-1: straight across it); the grip in by tick ${seen.blendTicks} of ${BLEND_TICKS}; laid at most ${(seen.rest * 1000).toFixed(1)} mm from the aim.`,
+          `MEASURED the generic pinch on the bench, ${kind} (${k.shape}, ${k.size.map((v) => (v * 1000).toFixed(1)).join(" x ")} mm), the ${side} hand, lying at 12 turns: held ${seen.held} of ${ticks} ticks, ${seen.inHold} of them in the hold; the skin deepest in its own outline ${(seen.deepest * 1000).toFixed(2)} mm (above 0: in it), the ${FINGERS[seen.finger]}, ${seen.at}; the engine's own measure ${(seen.engine * 1000).toFixed(2)} mm; in the hold the thumb's pad at most ${(seen.thumb * 1000).toFixed(2)} mm off its outline and ${(seen.seat * 1000).toFixed(2)} mm from its seat, the forefinger's skin at most ${(seen.fore * 1000).toFixed(2)} mm off it; ${k.flat ? `the middle of the thumb's tip, seen from above, at least ${(seen.tipIn * 1000).toFixed(2)} mm in from its edge (under 0: outside it) and its pad ${(seen.padIn * 1000).toFixed(2)} to ${(seen.padOff * 1000).toFixed(2)} mm below its under face; the forefinger's nearest skin point at least ${(seen.foreOver * 1000).toFixed(2)} mm over its top face and ${(seen.foreIn * 1000).toFixed(2)} mm in from its edge` : `the thumb and the forefinger apart about it by a cosine of ${(-seen.between).toFixed(2)} at the nearest (-1: straight across it)`}; the grip in by tick ${seen.blendTicks} of ${BLEND_TICKS}; laid at most ${(seen.rest * 1000).toFixed(1)} mm from the aim.`,
         );
         expect([...seen.names]).toEqual(["pinch"]);
         expect(seen.inHold).toBeGreaterThanOrEqual(12 * 30);
@@ -238,7 +261,13 @@ describe("the generic pinch on the hands' bench: taken, looked at, held a second
         expect(seen.fore * 1000).toBeLessThanOrEqual(checks.thumbSeatMm);
         expect(seen.seat * 1000).toBeLessThanOrEqual(checks.thumbSeatMm);
         // the thumb and the forefinger are on two sides of it, not on one (but for the two the hand lies on)
-        if (!LAIN_ON.includes(kind)) expect(seen.between).toBeGreaterThan(0.5);
+        if (k.flat) {
+          // a flat thing: the thumb's pad under it, the forefinger's skin over its top
+          expect(seen.tipIn).toBeGreaterThanOrEqual(0);
+          expect(seen.padOff).toBeLessThanOrEqual(LEVEL_PAD_M + 1e-9);
+          expect(seen.padIn).toBeGreaterThanOrEqual(-0.0001);
+          expect(seen.foreOver).toBeGreaterThan(0);
+        } else if (!LAIN_ON.includes(kind)) expect(seen.between).toBeGreaterThan(0.5);
         else expect(seen.between).toBeLessThan(0);
         expect(seen.blendTicks).toBeLessThanOrEqual(BLEND_TICKS);
         expect(seen.rest * 1000).toBeLessThanOrEqual(1);
