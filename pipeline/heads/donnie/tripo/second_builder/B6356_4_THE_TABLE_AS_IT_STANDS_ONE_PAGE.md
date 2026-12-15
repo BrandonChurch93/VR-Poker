@@ -13404,6 +13404,67 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   and no removal. M stays a trial copy, not placed. Nothing
   named, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+408. Added 5:58 PM MT Dec 14: B8012, B8017 and my own default: none of the six tests is mine; of the mouth's bytes test l.78 alone reads the placed head;
+  on the under the felt lamp's gate CAN and the picture's filter is OUT as the whole; a 30-line state pushed; by file, no start.
+  Item 408 (B8012, B8017; my own default between): NONE OF THE
+  SIX TESTS IS MINE AND THE JOIN LAST MADE EACH MADE FILE AGAIN;
+  OF THE MOUTH'S BYTES TEST l.78 ALONE READS THE PLACED HEAD; ON
+  THE UNDER THE FELT LAMP'S GATE CAN (NOT OUT) AND THE PICTURE'S
+  FILTER AND MIPS CANNOT MAKE THE WHOLE (OUT, A PART OF 1.02 TO
+  1.03 STAYS); A 30-LINE STATE IS PUSHED. By git show at
+  07307998 and by file on kept stills; no start, no make, no
+  test run, nothing typed in a file of record. Papers:
+  B8012_3_A_0 (4d0036198) and B8012_3_A_1, 10 lines (eb8da8c09);
+  B8012_3_B_1, 8 lines (e44fd54ea); B8012_DEFAULT_0 (f181f15e3)
+  and B8012_DEFAULT_1, 8 lines (60508aecd); B8017_4_B_0
+  (30fa1c873, 3e984ec2f) and B8017_4_B_1, 8 lines (4239eac19);
+  B8017_4_C_0 (b59a1d965, 476a4feee, 6600c1a27) and B8017_4_C_1,
+  8 lines (bae1d604e); B8017_DEFAULT_1, 29 lines (537bcfcb4).
+  Tools b8017.felt.py, b8017.mips.py, b8017.depth.py, each
+  pushed before its one run, each exit 0. Mails by the log 5:44
+  PM (headed 5:43 PM), 5:46 PM (headed 5:45 PM), 5:56 PM.
+  MISSES, first. (1) 'l.77, l.78' of the mouth's bytes test, in
+  B7988_3_B_1 and the 5:37 PM mail, is l.78 ALONE (mailed at
+  once, 5:46 PM by the log); the test still turns. (2) A named
+  grep (W1 of B8017 4 (c)) was printed cut by head at 50 of 81
+  lines; the rest was read after. (3) Twice a heading of 77
+  columns failed my gate: once before a read, which stood inside
+  the gate and did not run; once before a commit. (4) Trims and
+  drafts: B8012_3_A_1 and B8012_3_B_1 seven trims; B8017_4_B_1
+  four (one draft dropped 'offered' from the closing line); the
+  5:44 PM mail three drafts over the limit and the 5:56 PM mail
+  one (168 words), none committed. (5) FORECASTS: F433 fell on
+  the tooth line (its commits name no unit); F434 fell on the
+  key's name (readAt) and on 'l.77, l.78'; F435 (ii) fell (the
+  felt light is the lamp's colour, red highest, not green); F436
+  (iii) fell for Z; F437 (iii) fell at copy 2 (0.858, 0.045
+  off). F438 stood.
+  FOUND. (a) The six: B8012_3_A_1 names each made file, its tool
+  and whether a start; costs NOT TOLD; the tooth line's folder
+  is the first head builder's and its log names no unit. (b) The
+  mouth's bytes test builds the head from a committed pair
+  before the mouth (l.52 to l.77) and reads the placed file at
+  l.75, held at l.78 where 'landed' is true. (c) The under, 138
+  px 3 px in, rest, before tone: the stills over my sum are ONE
+  lift, 1.133, 1.135, 1.132. The lip knee carries 1.04 at scale
+  one. The felt lamp's gate (lights.ts l.1504) adds paint times
+  the lamp's colour times 0.14 times a shadow term that holds
+  the graded paint: it CAN, needing 0.41, only if under 0.62 of
+  the light there is direct: NOT TOLD. The picture: no line of
+  src sets a filter on a head's picture; the file's sampler
+  stands (mips, three way linear, anisotropy 1); a px spans 2.5
+  to 3.7 texels; the copies lift 1.02 to 1.03; an edge bleed
+  would close the mask but green does not fall with depth in the
+  patch (1.001, 1.008, 1.023 from 3 px in): OUT as the whole.
+  LEFT OPEN: about 1.06 of the under's lift, between the felt
+  lamp's gate and rough's scale (NOT CHECKED), not told apart by
+  file; my kept felt-at-0 reads (which head and tier NOT READ);
+  a start with felt at 0, NOT ASKED; which way the long spread
+  lies; each cost of the six; whose the tooth line's json is;
+  what mends the mouth's test. No start is granted and no
+  removal. M stays a trial copy, not placed. Nothing named,
+  offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

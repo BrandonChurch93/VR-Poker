@@ -11118,3 +11118,16 @@ Brandon's; headset UNKNOWN, an emulator is not a headset.
 (Its 4 (a), the default paper of B8012, was pushed at 5:45 PM, 60508aecd,
 as this came. It holds a miss in a line already mailed: of the mouth's
 bytes test l.78 alone reads the placed head, not l.77 and l.78.)
+
+## B8012, B8017 and my own default: none of the six is mine; l.78 alone; the felt gate CAN, the filter OUT as the whole; a 30-line state; no start, 5:58 PM MT Dec 14 (B8012, B8017; item 408)
+
+Item 408 in B6356_4 and B6551_4 has the hashes, the misses first, what was
+found and what is left open. SHORT, for a next builder: B8017_DEFAULT_1
+(537bcfcb4), 29 lines: read that first. None of the six tests is mine
+(B8012_3_A_1); of the mouth's bytes test l.78 alone reads the placed head
+(B8012_DEFAULT_1). On the under the felt lamp's gate CAN, not out
+(B8017_4_B_1); the picture's filter and mips are OUT as the whole, a part of
+1.02 to 1.03 stays (B8017_4_C_1); about 1.06 of the 1.13 is NOT TOLD. No
+start is granted, no removal; M is a trial copy, not placed. Next item 409,
+next forecast F439, next mail file mail41. No bar MET. Nothing named,
+offered or laid.
