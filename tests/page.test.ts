@@ -387,6 +387,23 @@ describe("the page where the game cannot be played", () => {
     await page.context().browser()!.close();
   }, 120000);
 
+  it("B8044 (7): a headset's browser in a window as narrow as a phone's gets the first view, not the phone's picture: its name wins over the width", async () => {
+    // The name is one of the tuning's; the page reads it from navigator.userAgent before its own code runs.
+    expect(ui.page.headsetBrowsers).toContain("OculusBrowser");
+    const headsetName = () => {
+      Object.defineProperty(Navigator.prototype, "userAgent", { get: () => "Mozilla/5.0 (X11; Linux x86_64; Quest 3) AppleWebKit/537.36 (KHTML, like Gecko) OculusBrowser/33.0 Chrome/124.0 VR Safari/537.36" });
+    };
+    const { page } = await openPage({ width: 390, height: 844, init: [headsetName] });
+    expect(await page.evaluate(() => navigator.userAgent)).toMatch(/OculusBrowser/);
+    expect(await page.evaluate((w) => matchMedia(`(max-width: ${w}px)`).matches, ui.page.phoneMaxWidthPx)).toBe(true);
+    expect((await read(page)).state).toBe("first");
+    await page.context().browser()!.close();
+    // The control: the same window with no headset's name is a phone's (and the row above reads it whole).
+    const plain = await openPage({ width: 390, height: 844 });
+    expect((await read(plain.page)).state).toBe("phone");
+    await plain.page.context().browser()!.close();
+  }, 120000);
+
   it("with no WebGL, with the game's own start code: the picture and one sentence", async () => {
     const { page } = await openPage({ main: null, init: [noWebgl] });
     const p = await read(page);
