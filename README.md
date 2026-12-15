@@ -55,6 +55,7 @@ npm run determinism -- --preset hand.whole
 npm run signedout                     # opens the live address with no account, as a visitor would
 node tools/visitor.mjs --seed 1987    # a visit of a build of this commit: Sit down, one hand by mouse hands, the help, leaving
 node tools/nightsheet.mjs --seed 1987 # sheets of frames from one whole scripted night, a frame a minute of the game's time
+node tools/fit.mjs --from CLIP.mp4    # a copy of a clip under repo.maxFileMb (50 MB): the picture encoded again, every frame and the sound kept
 npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989   # every caption of a whole night against the view, the men's faces and the player's cards
 npx tsx tools/lib/gate-night.ts --seeds 1987,1988,1989      # the whole night by the scripted player: its end, the cards, the lines (the sound's list read, as on the page)
 npm run emulator:hands                # one hand played in the headset emulator (an emulator, not a headset)
