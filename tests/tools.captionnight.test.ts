@@ -1,0 +1,75 @@
+// The caption measure over a scripted night (kit/09-QA-GAUNTLET.md, row 13; kit/07-QUALITY-BAR.md, Measures:
+// "Captions over a scripted night"): tools/lib/caption-night.ts. What is held here: the reading of one tick's
+// boxes, the wording of the line (it fails on a caption over a face, over the cards, outside the view, on a line
+// that was never drawn, on a night that drew none), and a short real stretch of the game's own night.
+import { describe, expect, it } from "vitest";
+import { captionLine, emptyNight, faultsOf, measureNight } from "../tools/lib/caption-night";
+
+const view = { x0: -1, y0: -0.7, x1: 1, y1: 0.7 };
+const sal = { man: "Sal", rect: { x0: -0.6, y0: 0.1, x1: -0.3, y1: 0.5 } };
+const vince = { man: "Vince", rect: null }; // behind the eyes: no rectangle
+describe("the caption measure: one tick's boxes", () => {
+  it("a caption clear of every face and of the cards, inside the view, has no fault", () => {
+    expect(faultsOf(view, { x0: -0.2, y0: 0.2, x1: 0.2, y1: 0.3 }, [sal, vince], { x0: -0.2, y0: -0.6, x1: 0.2, y1: -0.4 })).toEqual([]);
+  });
+  it("a caption over a man's face is named with the man", () => {
+    expect(faultsOf(view, { x0: -0.4, y0: 0.2, x1: 0, y1: 0.3 }, [sal, vince], null)).toEqual(["over Sal's face"]);
+  });
+  it("a caption over the player's cards is named", () => {
+    expect(faultsOf(view, { x0: -0.2, y0: -0.5, x1: 0.2, y1: -0.3 }, [sal], { x0: -0.2, y0: -0.6, x1: 0.2, y1: -0.4 })).toEqual(["over the player's cards"]);
+  });
+  it("a caption that leaves the view by any edge is outside the view; one behind the eyes too", () => {
+    expect(faultsOf(view, { x0: 0.8, y0: 0, x1: 1.01, y1: 0.1 }, [sal], null)).toEqual(["outside the view"]);
+    expect(faultsOf(view, null, [sal], null)).toEqual(["outside the view"]);
+  });
+  it("boxes that only touch are not over each other", () => {
+    expect(faultsOf(view, { x0: -0.3, y0: 0.2, x1: 0, y1: 0.3 }, [sal], null)).toEqual([]);
+  });
+});
+
+describe("the caption measure: the line it prints", () => {
+  const good = () => ({ ...emptyNight(1987, "capture"), ended: true, ticks: 1000, onAtStart: true, linesSaid: 4, linesDrawn: 4, captionTicks: 400, drawnTicks: 400 });
+  it("passes a night that ended, drew every line said, and has no caption at fault", () => {
+    expect(captionLine(good()).startsWith("PASS  seed 1987, capture: ")).toBe(true);
+  });
+  it("fails on a caption over a face, over the cards, or outside the view, and says where first", () => {
+    for (const kind of ["over Sal's face", "over the player's cards", "outside the view"]) {
+      const n = good();
+      n.faults[kind] = { ticks: 3, first: { tick: 77, lineId: "sal.x.1" } };
+      const line = captionLine(n);
+      expect(line.startsWith("FAIL")).toBe(true);
+      expect(line).toContain(`${kind} in 3 ticks (first at tick 77, sal.x.1)`);
+    }
+  });
+  it("fails when a line that was said was never drawn, when captions were off at the start, when the night did not end, when it threw", () => {
+    expect(captionLine({ ...good(), linesDrawn: 3, neverDrawn: ["sal.x.2"] }).startsWith("FAIL")).toBe(true);
+    expect(captionLine({ ...good(), onAtStart: false }).startsWith("FAIL")).toBe(true);
+    expect(captionLine({ ...good(), ended: false }).startsWith("FAIL")).toBe(true);
+    expect(captionLine({ ...good(), threw: "boom" }).startsWith("FAIL")).toBe(true);
+  });
+  it("a night with no caption drawn proves nothing and fails", () => {
+    expect(captionLine({ ...good(), linesSaid: 0, linesDrawn: 0, captionTicks: 0, drawnTicks: 0 }).startsWith("FAIL")).toBe(true);
+  });
+  it("with the capture switch, any caption in the world is the fault and none is the pass", () => {
+    const off = { ...good(), switchedOff: true, onAtStart: false, linesDrawn: 0, captionTicks: 0, drawnTicks: 0 };
+    expect(captionLine(off).startsWith("PASS")).toBe(true);
+    expect(captionLine({ ...off, captionTicks: 5 }).startsWith("FAIL")).toBe(true);
+    expect(captionLine({ ...off, linesSaid: 0 }).startsWith("FAIL")).toBe(true); // no line was said: the switch hid nothing
+  });
+});
+
+describe("the caption measure: a stretch of the game's own night", () => {
+  it("plays the ticks it is given by the game's own steps, with captions on at the start", () => {
+    const n = measureNight(1987, { ceiling: 600 });
+    expect(n.threw).toBe(null);
+    expect(n.ticks).toBe(600);
+    expect(n.ended).toBe(false);
+    expect(n.onAtStart).toBe(true);
+    expect(n.drawnTicks).toBeLessThanOrEqual(n.captionTicks);
+  });
+  it("with the capture switch no caption is counted", () => {
+    const n = measureNight(1987, { ceiling: 600, captions: false });
+    expect(n.switchedOff).toBe(true);
+    expect(n.captionTicks).toBe(0);
+  });
+});

@@ -1,5 +1,5 @@
 // The 22 rows of "The product" in kit/09-QA-GAUNTLET.md, each with what this machine measured on one commit.
-// Run it as: node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/<top>/phase8.txt [--nightsheet FILE] [--no-browser] [--out DIR]
+// Run it as: node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/<top>/phase8.txt [--nightsheet FILE] [--captions FILE,FILE] [--no-browser] [--out DIR]
 //
 // It measures nothing by eye and nothing at the live address. For a row it gathers:
 //   - the lines of a Phase 8 gate run that are the row's own check (given with --gate, read by their names);
@@ -84,6 +84,34 @@ export const sheetEvidence = (record, head) => {
   return { made: true, line, lacks: [`the sheet of frames is made (${sheets.join(", ")}) but nobody has read it by eye`] };
 };
 
+/**
+ * Row 13's evidence, "The caption measure over a scripted night", from records of tools/lib/caption-night.ts. Pure.
+ * The measure is whole when records of this commit hold a night with captions on and a night with the capture
+ * switch. `red`: a night the tool did not pass (its own `ok`), which fails the row. A green measure does not pass
+ * the row: the reading test's answers are a reader's.
+ */
+export const captionEvidence = (records, head) => {
+  const LACK = "the caption measure over a whole scripted night";
+  const mine = [];
+  const lines = [];
+  for (const r of records ?? []) {
+    if (!r || r.what !== "caption-night") continue;
+    const of = String(r.commit ?? "").replace(/\+changes$/, "");
+    if (of.length >= 7 && head && (String(head).startsWith(of) || of.startsWith(String(head)))) mine.push(r);
+    else lines.push(`a caption measure of commit ${r.commit ?? "none"} was given: not of this commit, not read`);
+  }
+  const nightsOf = (off) => mine.filter((r) => (r.switchedOff === true) === off).flatMap((r) => (Array.isArray(r.nights) ? r.nights : []));
+  const on = nightsOf(false);
+  const off = nightsOf(true);
+  if (!on.length && !off.length) return { made: false, red: false, lines, lacks: [LACK] };
+  for (const n of [...on, ...off]) lines.push(`\`npx tsx tools/lib/caption-night.ts\`: ${n.line ?? `seed ${n.seed}: no line`}`);
+  const red = [...on, ...off].some((n) => n.ok !== true);
+  const lacks = [];
+  if (!on.length) lacks.push(`${LACK} with captions on: not run`);
+  if (!off.length) lacks.push("the caption measure with the capture switch (`captions.captureSwitch`): not run");
+  return { made: lacks.length === 0, red, lines, lacks };
+};
+
 const short = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 /** Runs test files in one vitest project; gives { file: { passed, failed, ran } }. */
@@ -115,7 +143,7 @@ const run = () => {
   const value = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : "");
   const gateFile = value("--gate");
   if (!gateFile || !existsSync(resolve(root, gateFile))) {
-    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--no-browser] [--out DIR]");
+    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--captions <caption-night records, with commas>] [--no-browser] [--out DIR]");
     return 2;
   }
   const noBrowser = args.includes("--no-browser");
@@ -133,6 +161,20 @@ const run = () => {
   } catch {
     sheetRecord = null;
   }
+  // --captions FILE[,FILE]: records of tools/lib/caption-night.ts (captions on; with the capture switch).
+  const captionRecords = value("--captions").split(",").filter(Boolean).map((f) => {
+    try {
+      return JSON.parse(readFileSync(resolve(root, f), "utf8"));
+    } catch {
+      return null;
+    }
+  });
+  // A record made on an earlier commit is read as this commit's only when git says the game's own files (src,
+  // public, config, script) are the same in both: then only papers and tools were committed since.
+  const sameGameAs = (commit) => {
+    const of = String(commit ?? "").replace(/\+changes$/, "");
+    return /^[0-9a-f]{7,40}$/.test(of) && of === String(commit ?? "") && spawnSync("git", ["diff", "--quiet", of, "HEAD", "--", "src", "public", "config", "script"], { cwd: root }).status === 0;
+  };
   const config = readFileSync(resolve(root, "vite.config.ts"), "utf8");
   const all = [...new Set(ROWS.flatMap((r) => r.tests))];
   const gone = all.filter((f) => !existsSync(resolve(root, f)));
@@ -156,6 +198,12 @@ const run = () => {
       const e = sheetEvidence(sheetRecord, sameGame ? of : head);
       out.lacks = [...out.lacks.filter((l) => l !== "a sheet of frames from a whole night"), ...e.lacks];
       if (e.line) out.evidence = [sameGame && !head.startsWith(of) && !of.startsWith(head) ? `${e.line}; made on commit ${of}, whose src, public, config and script are the same as this commit's` : e.line];
+    }
+    if (row.n === 13) {
+      const e = captionEvidence(captionRecords.map((r) => (sameGameAs(r?.commit) ? { ...r, commit: head } : r)), head);
+      out.lacks = [...out.lacks.filter((l) => l !== "the caption measure over a whole scripted night"), ...e.lacks];
+      if (e.lines.length) out.evidence = e.lines.map((l) => short(l, 700));
+      if (e.red) out.verdict = "FAIL";
     }
     return out;
   });
