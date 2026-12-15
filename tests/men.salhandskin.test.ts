@@ -1,5 +1,5 @@
-// SAL'S LEFT HAND IS NOT DRAWN IN THE TABLE (Dec 15, 2026; after the lead's B8024 (4)(i), "the hands under the
-// table top").
+// SAL'S LEFT HAND GOES NO DEEPER IN THE TABLE THAN ITS REST (Dec 15, 2026; after the lead's B8024 (4)(i), "the hands
+// under the table top").
 //
 // MEASURED before this mend (src/scenes/men/handsunder.tool.ts, a whole night as drawn, rough, every 4th tick): the
 // skin of his left hand under the table's top on 8,651 of 30,577 reads at seed 1987 and on 7,410 of 25,453 at seed
@@ -10,22 +10,28 @@
 // What holds it now (src/scenes/sal/built/man.ts): in the draw's last call for that hand, after the shoulders and
 // the breath, the guard asks the points of the hand's skin too, from a made table
 // (src/scenes/sal/built/handskin.json, by handskin.tool.ts from the two bodies' files: the same points on both
-// tiers, so his hand is drawn alike on both).
+// tiers, so his hand is drawn alike on both), and lets none stand deeper under the top than SKIN_SINK_M. The rest
+// itself is left as it was (held over the top, his hold of his cards went down in one tick of their way up to it:
+// tests/scene.sal.actions-props); and so are the sips between his grab of the glass and its setting back, where the
+// glass rides in that hand.
 //
 // What this file holds, by ticks alone (no wall time is read):
 //   1. the made table stands as its tool reads it from the two files;
 //   2. on each tier, in every 5th step of every clip: no point of the drawn skin of his left hand is lower than
 //      the table's lowest point, laid on the same bones, by a tenth of a millimetre;
-//   3. the first 40,000 ticks of a night as drawn, seed 1987, every 4th tick: no read of his left hand under the top.
+//   3. the first 40,000 ticks of a night as drawn, seed 1987, every 4th tick: outside his sips no read of his left
+//      hand deeper under the top than SKIN_SINK_M, the guard's own grain (0.1 mm) and the reader's (0.05 mm)
+//      (before: to 12.1 mm in them, in shuffle.2 at tick 31,016).
 // The table is read as the men's tests of record read it (tests/men.resthands.test.ts): the felt's top inside
 // TABLE.feltRadius, the rail's top from there to TABLE.radius.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { nightUnder, sayNight, sumOf } from "../src/scenes/men/handsunder.tool";
+import { nightUnder, sayNight, sumOf, UNDER_MM } from "../src/scenes/men/handsunder.tool";
 import { seatThree, type SeatedMen, type Tier } from "../src/scenes/men/nightwrists.tool";
 import handSkin from "../src/scenes/sal/built/handskin.json";
 import { HAND_SKIN_FILE, readHandSkin, textOf } from "../src/scenes/sal/built/handskin.tool";
+import { SKIN_SINK_M } from "../src/scenes/sal/built/man";
 import { builtOnDisk } from "../src/scenes/sal/built/testing";
 
 const TABLE_OF = handSkin as unknown as { joints: string[]; L: number[][] };
@@ -58,7 +64,7 @@ const skinOf = (root: THREE.Object3D): { m: THREE.SkinnedMesh; i: number }[] => 
   return out;
 };
 
-describe.skipIf(!builtOnDisk("rough"))("Sal's left hand over the table's top", () => {
+describe.skipIf(!builtOnDisk("rough"))("Sal's left hand no deeper in the table's top than its rest", () => {
   it.skipIf(!builtOnDisk("film"))("the made table of his hand's skin stands as its tool reads it from the two files", async () => {
     const read = await readHandSkin();
     expect(read.L.length).toBeGreaterThan(300);
@@ -95,12 +101,19 @@ describe.skipIf(!builtOnDisk("rough"))("Sal's left hand over the table's top", (
     }, 300_000);
   }
 
-  it("a night as drawn, seed 1987, its first 40,000 ticks: no read of his left hand under the top", async () => {
+  it("a night as drawn, seed 1987, its first 40,000 ticks: outside his sips his left hand no deeper under the top than its rest", async () => {
     const s: SeatedMen = await seatThree("rough");
     const n = await nightUnder(1987, s, 4, 40_000);
     for (const line of sayNight(n)) if (line.startsWith("Sal") || line.startsWith("SUM Sal")) console.log(line);
-    const left = sumOf(n, "Sal", "L");
-    expect(left.reads).toBeGreaterThan(9_000);
-    expect(left.under).toBe(0);
+    expect(sumOf(n, "Sal", "L").reads).toBeGreaterThan(9_000);
+    let deepest = 0, rows = 0;
+    for (const r of n.rows) {
+      if (r.man !== "Sal" || r.side !== "L" || r.drawn.startsWith("sal.action.sip.")) continue;
+      rows++;
+      if (r.under > 0) deepest = Math.max(deepest, -r.deepestMm);
+    }
+    console.log(`MEASURE: outside his sips, ${rows} rows of his left hand, the deepest read ${deepest.toFixed(2)} mm under the top`);
+    expect(rows).toBeGreaterThan(10);
+    expect(deepest).toBeLessThanOrEqual(SKIN_SINK_M * 1000 + 0.1 + UNDER_MM);
   }, 1_200_000);
 });

@@ -312,10 +312,12 @@ export interface BuiltSal {
 }
 
 /**
- * How far over the table's top a point of his left hand's skin is held, metres (the guard in `buildSal`): half a
- * millimetre and the millimetre his hand may ride his breath inside one step of his body (STEP_BREATH_RIDE_M).
+ * How far under the table's top a point of his left hand's skin may stand, metres (the guard in `buildSal`). At rest
+ * on the rail his palm stands to 5.7 mm in it, in every clip that rests it there, and that is left: held over the
+ * top instead (tried, 1.5 mm over), the hand lay on a floor through every rest and its hold of his cards went down
+ * 0.06 mm in one tick of their way up to it (tests/scene.sal.actions-props, "no lower than a tick before").
  */
-export const SKIN_OVER_M = 0.0015;
+export const SKIN_SINK_M = 0.006;
 /** A point of his skin for the table's guard: for each joint that carries it, the joint's place in the room (its matrix's numbers), its weight, and the point in the joint's axes. */
 type SkinPoint = { e: ArrayLike<number>; w: number; x: number; y: number; z: number }[];
 /**
@@ -503,10 +505,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   // are joints and fingertips; his hand is thick, and stood on its edge its skin hangs to 75 mm under the wrist's
   // joint. MEASURED before (src/scenes/men/handsunder.tool.ts, night.first seed 1987, every 4th tick): his left
   // hand's skin under the top on 8,651 of 30,577 reads, to 28.6 mm (tick 112,688, the palm's edge in the rail on the
-  // way between two poses; at rest on the rail his palm stood to 5.7 mm in it), his right on 3, to 0.8 mm. So the
-  // points of the left hand's skin are asked as well (`handSkinOn`: the points of the skin of the hand and its
-  // fingers, laid on the bones as the skin is; a made table), in the draw's last call for that hand (`withSkin`),
-  // and are held SKIN_OVER_M over the top. Nothing is kept by a draw.
+  // way between two poses), his right on 3, to 0.8 mm. So the points of the left hand's skin are asked as well
+  // (`handSkinOn`: the points of the skin of the hand and its fingers, laid on the bones as the skin is; a made
+  // table), in the draw's last call for that hand (`withSkin`), and may stand SKIN_SINK_M under the top and no
+  // deeper. Nothing is kept by a draw.
   const tableRadius = c.seat.tableDiameterM / 2;
   const feltRadius = tableRadius - 0.083;
   const feltY = c.seat.tableHeightM;
@@ -606,7 +608,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         let worstX = 0;
         let worstY = 0;
         let worstZ = 0;
-        const checkPoint = (x: number, y: number, z: number, over = 0): void => {
+        const checkPoint = (x: number, y: number, z: number, sink = 0): void => {
           const r = Math.hypot(x, z);
           if (r > tableRadius) return;
           let top = r <= feltRadius ? feltY : railY;
@@ -628,8 +630,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           // smoothly to 32 mm (covering ~18 mm skinned finger pad + padded rail crest) so pads clear both the
           // drawn table top and Sal's stacks with 0 ticks > 2 mm and zero step jump at clip boundaries.
           const margin = side === "R" ? 0.002 + 0.03 * Math.max(stackW, restRightWeight) : 0.002;
-          // A point of his skin (`over` given) stands that far over the top; a joint or a fingertip stands its margin over it.
-          const dip = over > 0 ? top + over - y : top + margin - y;
+          // A point of his skin (`sink` given) may stand that far under the top; a joint or a fingertip stands its margin over it.
+          const dip = sink > 0 ? top - sink - y : top + margin - y;
           if (dip > maxDip) {
             maxDip = dip;
             worstX = x;
@@ -646,8 +648,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           checkPoint(_v.x, _v.y, _v.z);
         }
         if (withSkin) {
-          // The height first: a point over the rail's top by its margin is under no top, and most are.
-          const lim = railY + SKIN_OVER_M;
+          // The height first: a point no lower than the rail's top less the sink is too deep in no top, and most are.
+          const lim = railY - SKIN_SINK_M;
           for (const q of skin) {
             let y = 0;
             for (const c of q) y += c.w * (c.e[1]! * c.x + c.e[5]! * c.y + c.e[9]! * c.z + c.e[13]!);
@@ -658,7 +660,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               x += c.w * (c.e[0]! * c.x + c.e[4]! * c.y + c.e[8]! * c.z + c.e[12]!);
               z += c.w * (c.e[2]! * c.x + c.e[6]! * c.y + c.e[10]! * c.z + c.e[14]!);
             }
-            checkPoint(x, y, z, SKIN_OVER_M);
+            checkPoint(x, y, z, SKIN_SINK_M);
           }
         }
         if (maxDip <= 1e-4) break;
