@@ -1,0 +1,10 @@
+# B7990 (3)(a): the 820 px rule, by file at 07307998
+Paper only; clock read 5:10:33 PM MT, Dec 14; / free 1,690 MB. By git show and git grep at 07307998cb2eca1b0b812caa47e09c7a6c1c002a; no start, nothing fetched, built or published. MEASURED by file. By file is not by a headset.
+- The rule: src/ui/page/page.ts l.192: `isPhone = narrow.matches || (touchOnly.matches && !headsetBrowser)`. `narrow` is the browser's own test "(max-width: 820px)" (l.189; the number at src/ui/tuning.ts l.87, its words l.86: "At or under this width"). The width is the page's own in CSS px (index.html l.5: `width=device-width, initial-scale=1`).
+- When it is read: at load (l.204); on every change of the width test or of the touch test, by a listener on each (l.197 to 198); and when a headset session ends (l.321). So on every change of size, not once.
+- It acts in two states only, "first" and "phone" (l.194 to 195). After the press of "Sit down" the width changes nothing.
+- The one sentence as drawn, in the paragraph under the picture (l.155, l.163): "VR Poker is played in a VR headset or at a desktop computer with a mouse and keyboard." (src/copy.ts l.26). The three buttons are hidden (l.164 to 165); the picture stays.
+- A browser named at tuning.ts l.89 ("OculusBrowser", "Quest") is let past the TOUCH half only. It is NOT let past the width half: `narrow.matches ||` stands outside the name's test (l.192). The name is read once, at load, from the browser's own name string (l.191).
+- To get the button back: make the window wider than 820 px (821 or more). The page changes by itself, no reload (l.195, l.197). No button, link or address word of the page does it.
+- A test of record reads this at a desktop: tests/page.test.ts l.335 to 356 (390 wide: the sentence, no control; 820: still the sentence; 821: the first page). Not run by me today.
+- UNKNOWN till a headset: the width in CSS px its browser gives the page, as it opens and after its window is made smaller or the page is made larger; whether its name string holds either name; whether it says it is touch-only; whether a player there can make the window wider at all.

@@ -1124,3 +1124,24 @@ the width half; to get the button back a player makes the window wider than 820 
 form touches src/main.ts near l.461 and one place of the page that draws words once seated, with the words
 of src/copy.ts l.106 as they stand; one test file reads copy.seated; what turns red I do not know before
 the read. Each git call under 2 s. A read beyond these is named in the next notes entry as a miss.
+
+## Clock read 5:10:33 PM MT, Dec 14 — B7990 (3) on paper: the 820 px rule; the refused session's sentence, on paper only
+
+/ free 1,690 MB. Papers, both in kit/notes/whole_game_join_tools/b7773/:
+`b7990a_the_820_px_rule.07307998.md` (10 lines), `b7990b_refused_session_sentence.on_paper.07307998.md`
+(11 lines). Reads named first in 54622ed2eb57238ffceeeb666e8cf5c76f93f8b9. Nothing started, typed into a
+file of the game, fetched, built or published.
+Reads made at 07307998 on a pipe: git show of src/ui/page/page.ts l.1 to 59 and l.76 to 150, src/main.ts
+l.160 to 212, tests/page.test.ts l.262 to 272 and l.326 to 358, tests/copy.seated.test.ts l.74 to 90,
+src/core/world.ts l.1128 to 1140; line count of src/capture/pagewords.ts (50); git grep 9 calls, bounded.
+MISSES of mine: (i) made and NOT named: src/core/world.ts l.1128 to 1140 (the type of sitDown's answer),
+the lines of index.html with viewport, #note, #say, and two greps in tests of requestSession and
+canHeadset; (ii) named and NOT made: src/capture/pagewords.ts whole (its line count only), src/copy.ts
+l.96 to 112 and src/ui/tuning.ts l.80 to 92 a second time (read at l.100 to 110 and l.84 to 90 in the read
+before this one), the grep of onSessionEnd and inHeadset (their lines were read in the read before);
+(iii) one grep in tests was cut at 14 lines by my `head`; made again by names only (1 file).
+Against my forecast: (a) HELD in all three (read on every change of size; a named browser let past the
+touch half only; the window made wider than 820 px). (b) MISSED in part: I forecast main.ts and one place
+of the page; by file it is 4 files, because the page is never told of the refusal (the answer's type lies
+in src/core/world.ts l.1136) and no place shown while seated holds words. HELD: one test file reads
+copy.seated (tests/copy.seated.test.ts); and FOUND: no test of record makes a session be refused.
