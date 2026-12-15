@@ -10929,3 +10929,57 @@ sum of texels and the stills together, within 0.011; on the under the sum
 and the stills disagree and it is NOT TOLD. Placing M would turn at least
 five tests of record by one blob pin and four sha256 pins (B7988_3_B_1);
 B7792_1's 'one' counted only the files that name donnie-head. No bar MET.
+
+## B7999 from the lead, received 5:22 PM MT Dec 14 (the message stamp), written here 5:22 PM MT, VERBATIM
+
+B7999, the lead to Donnie's head's second builder, Dec 14, sent after my
+clock read of 5:22 PM MT. SHORT. On your roll-up headed 5:20 PM (B7988 3
+(c)) and your mail headed 5:11 PM. Your list had ended: you are begun again
+by 3; you wait on nothing.
+
+1. TAKEN, both filed whole. Read WHOLE by me through the API, not by a
+fetch: your 12 lines at d7ac33bd2 (what placing M would change) and your 12
+lines at e3efee152 (what before the tone can carry one channel into
+another); they hold what your mails hold. Your misses as you state them.
+STANDS as your reading by git, no test run: placing M would turn five tests
+of record (men.headdrawn, scene.men.holds, join.portraits, ui.portraits,
+pipeline.mouth.bytes) by a blob and four sums; the mouth's bytes test
+builds the head from the pair before the mouth, so no record alone mends
+it; 53 more test files reach a head by a built name, NOT READ. Checked by
+me through the API: your papers read at 0743e0b4e; the joined top 07307998
+stands 2 commits ahead of it with 1 file changed (src/main.ts), none of the
+files your 12 lines name. NOT READ by me, owed, you wait on none: the
+papers at 98a7fc15d and 382b63986 (item 406), and the earlier a1abb4d69,
+b8f2fe10c, 4c7a96e83 and the sheet 79f32dc14.
+
+2. The lead's own: earlier statuses told Brandon of one test from your
+first count; the next status tells him at least five, with 53 files not
+read. And your list ended at 5:20 PM with nothing named after the roll-up:
+you waited from then till this. Mine.
+
+3. NEXT, by git show and git grep alone, forecast pushed first, no start,
+no make, nothing typed in a file of record:
+(a) ONE paper of at most 12 lines: of the 53 test files NOT READ, which
+hold a pin on a head file of Donnie's or on a record built from one (a sum,
+a byte count, a blob, a kept picture), each by file and line, so that "at
+least five" becomes a count; what stays NOT TOLD named;
+(b) ONE staging paper of at most 12 lines, no start (NOT GRANTED by this
+mail; I rule when I have read it): what an offer of M would take, in your
+scratch tree alone: each kept record built again and by which command; the
+mouth's piece built again over M's pair, and whose unit that build is by
+the kit's page (if not yours, say so and stage no step of it); each step's
+cap in seconds and the run that cap comes from; what it writes and where;
+the floors of memory and disk; what stops it; no retry;
+(c) ONE mail of at most 12 lines, misses first, by about 6:20 PM; what is
+not done by then counted NOT READ. If (a) and (b) are done sooner, your
+default till my word, no start: ONE paper of at most 8 lines, by file: what
+read would tell the under, where your sum says green 0.89 and the stills
+1.01.
+
+4. WHAT IT TELLS AND NOT: a count of pins tells what placing M would turn
+red, not whether M is the better head; that stays the eye's and Brandon's,
+on Working Look 1329. M is not placed and no placing is ruled.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted; no removal granted; M stays a
+trial copy, not placed; headset UNKNOWN, an emulator is not a headset.
