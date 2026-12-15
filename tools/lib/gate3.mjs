@@ -187,9 +187,13 @@ export const nightLine = (record, seeds, mode) => {
   const nights = (record?.nights || []).filter((n) => n.mode === mode);
   const missing = seeds.filter((s) => !nights.some((n) => n.seed === s));
   if (!nights.length || missing.length) return r3(NONE, `tools/lib/gate-night.ts gave no night for seed ${missing.join(", ") || seeds.join(", ")} in ${mode}`);
+  // The page reads the sound's list before a night, so a line lasts its voice file's length there; a night made
+  // with no list read gives every line its silent length and is another night, with other ticks
+  // (src/sound/testing/listread.ts). Only the page's night is the game's whole night.
+  if (record.timed !== "the list read") return r3(NONE, `the nights were made with ${record.timed || "no word of how their lines were timed"}: not the page's night, where a line lasts its voice file's length (the list read)`);
   const words = nights.map((n) => `seed ${n.seed}: ${n.threw ? `threw: ${n.threw}` : n.ended ? `ended (${n.reason ?? "no reason given"}) after ${n.handsPlayed ?? "?"} hands, ${n.ticks} ticks` : `not ended in ${n.ticks} ticks`}${n.stuck ? `, stuck ${n.longestQuietTicks} ticks with no happening` : ""}${n.cardsWrong ? `, cards wrong at tick ${n.cardsWrongAtTick}: ${n.cardsWrong}` : n.cardTicks > 0 ? `, 52 cards on ${n.cardTicks} ticks` : ", cards never counted"}${linesOf(n)}`);
   const ok = nights.every((n) => n.ended && !n.stuck && n.cardsWrong === null && n.cardTicks > 0 && n.linesSaid > 0 && Array.isArray(n.linesTwice) && n.linesTwice.length === 0 && !n.threw);
-  return r3(ok ? PASS : FAIL, short(words.join("; "), 420));
+  return r3(ok ? PASS : FAIL, short(`${record.timed}; ${words.join("; ")}`, 440));
 };
 
 /** The rows of `node pipeline/sound/sound.mjs plan` above the stop: { name, stillToMake, failed, state, failedLine }. */
