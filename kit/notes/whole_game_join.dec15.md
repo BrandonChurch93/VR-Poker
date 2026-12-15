@@ -105,3 +105,7 @@
 - n17 run (b21d3d79) MEASURED so far: 44 of 222 files, 43 exit 0; 418 passed, 2 failed (tests/men.pacestep 2, the top's own). The last entry's head said 8:15 AM; the clock read 8:14 AM.
 - Cut behind it, untested: scratch/joiner-n18-candidate 4242a8d6 (n17 + gates 631a3903c: tools, README, FILMING, tests/tools.wholehand, records only); scratch/joiner-n19-candidate 996c6df8 (n18 + sound 069b6c40; PLAYED-SHOP-MUSIC.md taken from the sound's side, to be made again in the full tree).
 - Held: sound de902c706a88 (STATED: to be joined only with the shop's offer of 4cf6f290, not yet offered). A headset: UNKNOWN.
+
+## 9:03 AM MT
+- n17 run (b21d3d79) MEASURED so far: 113 of 222 files, 110 exit 0; 1,207 passed, 4 failed: tests/men.pacestep 2, tests/scene.donnie.mouth-inside 1 (the top's own), tests/tools.media 1 (the machine's disk).
+- Second table's offer 6 dab682dd57de held on the lead's word (2 lines replaced in the first table's draw.ts; changed asserts in tests/table.fansteps and tests/table.carryfan). Mail (1986) sent. A headset: UNKNOWN.
