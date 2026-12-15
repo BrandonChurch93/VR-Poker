@@ -1,0 +1,32 @@
+THE LIGHTER'S FLAME AND ITS LID SHUT: BEFORE AND AFTER (the sound builder, Dec 15, 2026, 10:19 AM MT)
+Rows: lighter.flame (a loop), lighter.close. They left src/sound/plan.json (22 entries -> 20). Code: stepLighter of
+src/sound/things.ts, off the shop's row world.shop.lighterLit, which the shop now turns false on the tick the hand
+that held the lighter lit lets go of it (the shop builder's ce8a77b9, merged in this branch).
+Every number is MEASURED in Node (no headset). How it sounds: UNKNOWN. A headset: UNKNOWN. Nothing is called MET.
+
+THE WHOLE GAME (night.later, seed 1987; the hands' own scripted source: the left hand takes the room's lighter,
+closes its index finger on it twice, holds it, drops it; tests/sound.lighter.test.ts):
+BEFORE (8f311827): one row, lighter.strike on the tick the shop's row turns true (tick 277). No loop, no lid.
+AFTER:
+MEASURED, night.later seed 1987: the shop's row true on tick 277; lighter.strike on tick 277, gain 0.420, piece 1, at (0.41, 0.79, 0.26), 0.131 m from the left wrist
+MEASURED, the same night: the hand let go on tick 470; the flame's stop row on tick 470; the shop's row false and lighter.close on tick 470, gain 0.405; the loop sounded 193 ticks (3.22 s on the clock), gain 1.000
+  rows: 277 play lighter.strike (thing:lighter); 277 play lighter.flame, key lighter.flame, loop (thing:lighter);
+        470 stop lighter.flame, key lighter.flame; 470 play lighter.close (thing:lighter).
+
+THE RULES (unit rows of the same test file):
+  a flame up with no hand on a lighter (a script's flame): no loop (nothing would stop it); the lid shuts where it goes down.
+  the extinguisher blasting on the tick the row turns false: a stop row and NO lighter.close.
+  the lighter passed from hand to hand: one loop.
+DECIDED: lighter.open and lighter.miss stay planned (the world has no tick for the lid ahead of the flame; every
+working of the lighter lights it). The loop's level: its file's own (made very quiet), a starting number.
+
+NOTHING ELSE MOVED (MEASURED): three whole nights (seeds 1987, 2, 3: 3,945 / 2,254 / 3,321 rows) byte-equal to the
+takes before the peanut and the merges (nightguard.mjs --take-only --stand-up, exit 0; cmp). The shop's 125 gag takes:
+5,593 rows, 122 byte-equal to the takes of 53f127b7; the three that differ are hands.drink.donnie/sal/vince, one row
+more each (liquid.poured, liquid.thrown, liquid.poured: the shop's drinks, joined here); no lighter.flame or
+lighter.close row in any gag take. Those three through the real player in the headless browser
+(gagpeaks.mjs --gags hands.drink.donnie,hands.drink.sal,hands.drink.vince, exit 0): no fault; true peaks
+-1.350, -1.314, -2.420 dB; the guard held once, 0.012 s, 0.06 dB.
+TESTS (MEASURED): 108 files, 1,532 of 1,532 pass, exit 0 (the sound's 104, sound.peanutman, sound.drinks, the shop's
+shop.peanutsound and shop.lightershut; browser file among them: tests/livesound.browser.test.ts). tsc: no output.
+npm run sound:played -- --check: exit 0 (89 rows: 69 played, 20 planned, 0 UNKNOWN).

@@ -3,6 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of the tools, with no types of its own
 import { ROWS, gateLines, verdictOf, sheetEvidence, captionEvidence, readingEvidence, READING_LACKS } from "../tools/lib/qa-rows.mjs";
+// @ts-expect-error a plain module of the tools, with no types of its own
+import { CONTROLLERS_LACK, SEAT_LACK } from "../tools/lib/qa-emulator.mjs";
 
 interface Row { n: number; path: string; gate: RegExp[]; tests: string[]; whole?: boolean; lacks: string[] }
 const rows = ROWS as Row[];
@@ -105,5 +107,12 @@ describe("the gauntlet's rows (tools/lib/qa-rows.mjs)", () => {
     expect(readingEvidence(key, [read(true, ["PASS"])], "abc12345").read).toBe(false);
     // Answers to another commit's frames are not read.
     expect(readingEvidence(key, [{ ...read(true, ["PASS", "PASS"]), keyCommit: "ffff0000" }], "abc12345").read).toBe(false);
+  });
+  it("row 14 lacks, before a record of the emulator is given, just what the emulator's records can bring", () => {
+    const row = rows.find((r) => r.n === 14)!;
+    expect(row.lacks).toEqual([CONTROLLERS_LACK, SEAT_LACK]);
+    // The row is run at the live address like the others: no record of a build on this machine makes it PASS.
+    expect(row.whole).toBeUndefined();
+    expect(verdictOf(row, [{ status: "PASS", line: "one visitor pass in the headset emulator" }], [])).toBe("NOT MEASURED");
   });
 });
