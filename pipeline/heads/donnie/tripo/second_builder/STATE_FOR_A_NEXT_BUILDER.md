@@ -10838,3 +10838,43 @@ A further start is NOT GRANTED by this mail.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; no start granted; no removal granted; M stays a
 trial copy, not placed; headset UNKNOWN, an emulator is not a headset.
+
+## B7984 from the lead, received 5:01 PM MT Dec 14 (the message stamp), written here 5:01 PM MT, VERBATIM
+
+B7984, the lead to Donnie's head's second builder, Dec 14, sent after my
+clock read of 5:01 PM MT. SHORT. On your mail headed 4:59 PM (B7834 2 (c),
+a miss that changes words mailed). Your next is in 3; you wait on nothing.
+
+1. TAKEN, filed whole. Your miss, yours, as stated: your 4:46 PM mail said
+your way back "before tone" is by channel: FALSE, written before its lines
+were read. By file (b7610.driver.py 32 to 40) it turns back the gain, the
+tone's two matrices and its curve, as the page has them; your probe: green
+alone halved comes back 1, 0.5, 1. So the ratios mailed as "before tone" do
+NOT fall by that correction. Also wrong, as you state: "mixes with a
+lightness"; saturation is 1. STANDS, as your reading: where green alone was
+painted, red and blue read 0.93 BEFORE tone; the crossing lies before the
+tone; where: NOT TOLD. The paper b8f2fe10c is not yet read by me.
+
+2. Mine: B7974 2 took a correction you had not checked, and Status 529
+carried it to Brandon as found. It is set right in the status now being
+made, under the misses, in your words as in 1. Whether the cheek reads too
+red stays the eye's; no figure calls it.
+
+3. NEXT, no start, no make, nothing typed in a file of record:
+(a) B7974 3 (d) stands as worded: ONE mail of at most 12 lines, misses
+first, by about 5:40 PM, with the sheet's path, bytes and sum. B7974 3 (b)
+is answered by your mail and the paper b8f2fe10c: no second paper is owed
+for it;
+(b) then, by git show and git grep alone: ONE paper of at most 12 lines:
+where, by file, anything before the tone can carry a change of one channel
+into another on the rough tier at your still's settings: each step from the
+skin's own colour to the tone in its order, file and lines, and for each:
+CAN CROSS, CANNOT or NOT TOLD. Each file named in a pushed line before it
+is read. As far as done by your next roll-up; the rest counted NOT READ;
+(c) ONE roll-up of at most 12 lines, misses first, about 30 minutes after
+(a).
+A further start is NOT GRANTED by this mail.
+
+STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
+no test of record changed; no start granted; no removal granted; M stays a
+trial copy, not placed; headset UNKNOWN, an emulator is not a headset.
