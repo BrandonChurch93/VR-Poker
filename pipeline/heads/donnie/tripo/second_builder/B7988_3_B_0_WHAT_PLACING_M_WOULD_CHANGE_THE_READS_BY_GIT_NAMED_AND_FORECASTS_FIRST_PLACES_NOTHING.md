@@ -357,4 +357,41 @@ F429. R6: no such line outside the tools (3 in 4). R7: under
       a record of it (the .mjs I hold is one). R8: the suite
       takes tests/ alone, so the .mjs is NOT of the suite.
 
+## [5:27 PM MT: R6 to R8 home: a SIXTH test is of the suite; F429]
+
+R8 vite.config.ts l.327 (the project "unit"): include
+   ["tests/**/*.test.ts", "pipeline/**/*.test.mjs"]. So
+   pipeline/heads/donnie/tripo/rough_mouth_on_the_join.test.mjs
+   IS of the suite (npm test is "vitest run", package.json
+   l.68). F429's last sentence FELL. Its lines (33 in all, read
+   now): l.25 the sha256 of public/assets/men/donnie-head.rough
+   .glb; l.28 expects line_above_the_tooth_tops_on_the_join
+   .json's headSha256 (its l.5: 6d6ee6fb...) to be that sum.
+   With M's rough at the path l.28 fails: a SIXTH test turns.
+   MY MISS: the bracket of 5:13 PM and my 12 lines (d7ac33bd2)
+   wrote it "not a test of record by its place" and left
+   "whether vitest runs it: NOT READ"; my mails said five.
+   What mends it is not a record made again by a tool alone:
+   the json holds a reading of the page's stills at his
+   laugh's peak on both drawers (gl and ss; sums of two files
+   at its l.9, l.127), read by line_above_the_tooth_tops.py:
+   new stills are STARTS. How it is made: NOT READ yet.
+R7 132 files hold ".test." or ".spec." outside tests/ (F429
+   said under 40: FELL): tools/table-scratch 91, pipeline/
+   sound 20, kit/notes 16, pipeline/look 3, pipeline/heads 1,
+   pipeline/format 1. Under pipeline with the ending .test.mjs
+   (the suite's): 2, pipeline/format/lib.test.mjs and the one
+   above. Of the 132, the one above alone names donnie-head or
+   a record of my 12 lines: "at most 2" STOOD.
+R6 sha256 in src, less json, tools, md and src/capture: Sal's
+   cap (src/scenes/sal/built/cap.ts l.55 to l.66), two types.
+   No line sets a sum of Donnie's head beside a record: STOOD.
+
+THE COUNT, by git, no test run: SIX tests of record turn:
+the five of my 12 lines and rough_mouth_on_the_join.test.mjs.
+In the 53: none by P1 to P4 (greps and the lines printed; not
+each file read whole). NOT TOLD: the 25 outside my lists that
+P5 found are read only at their hit lines; a test that reaches
+a pin through an import I did not grep.
+
 No bar MET. Nothing named, offered or laid.
