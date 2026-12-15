@@ -17,3 +17,26 @@ number alone)
     handsteps.ts.
  t2 s3: 3 to 12 lines; touchlate and twonights have
     one or more each.
+
+s1 TO s3 MADE 5:52:54 PM MT; written 5:53:10 PM MT.
+ FELL IN PART: t1 ("pot" in quotes stands in
+ money.ts at 26, 27, 30, 211, 255, 268, none near
+ 312; and in handsteps.ts 27, index.ts 171,
+ layout.ts 239, letgo.ts 2577, queries.ts 515,
+ 892, setup.ts 19, 70). mvKind: 3 files
+ (handsteps.ts 321, 338, 350, 417, 467; index.ts
+ 71; onmove.ts 157): stood.
+ t2 STOOD (4 lines: touchlate 342, turnshort 158,
+ twonights 127, 187; none in handsteps, touchtick).
+READS, NAMED BEFORE THEY ARE MADE (cut at 220)
+ s4 src/scenes/table/handsteps.ts 22 to 30 and 314
+    to 352
+ s5 src/scenes/table/money.ts 205 to 214 and 250
+    to 270
+ s6 one line each: tests/table.touchlate.test.ts
+    342; turnshort 158; twonights 127 and 187
+ FORECAST
+ t3 kind "pot" is stamped from money.ts on stacks
+    alone; no line read stamps it on a card.
+ t4 touchlate's limit is 120,000 or more; each of
+    twonights' is 240,000 or more.
