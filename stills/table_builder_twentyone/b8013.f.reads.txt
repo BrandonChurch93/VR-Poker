@@ -68,3 +68,24 @@ READS, NAMED BEFORE THEY ARE MADE
     a call of toPot. t6 touchlate's limit is
     120,000 or more; turnshort's 60,000 or more.
  t7 s9: 1 to 4 lines, all under src/scenes/table.
+
+s7 TO s9 MADE 5:53:42 PM MT; written 5:54:05 PM MT.
+ FELL, written first: t7 (s9: 0 lines, not 1 to
+ 4). t5 in part (index.ts 171, in the case
+ "pot_pushed", gives the kind by byOf(seat, "pot")
+ to potTo, not to toPot).
+ t6 STOOD (touchlate 342: timeout 600_000;
+ turnshort 158: timeout 60_000).
+READS, NAMED BEFORE THEY ARE MADE (cut at 200)
+ s10 in src/scenes/table/money.ts: from the line of
+     "export const potTo" 24 lines; from "export
+     const potOf" 4 lines; from "const isMoney" or
+     "export const isMoney" 3 lines; in index.ts
+     from "const byOf" 4 lines
+ s11 tests/table.twonights.test.ts: grep -n -E
+     '^ *(it|describe|for)\b' | cut -c1-70
+ FORECAST
+ t8 potTo walks the pot's pieces (potOf), which are
+    money alone; isMoney asks kind "stack" or a
+    chip's kind, never "card".
+ t9 the test closed at 127 is the film's.
