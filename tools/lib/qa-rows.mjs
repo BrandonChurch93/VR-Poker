@@ -149,9 +149,13 @@ const run = () => {
     const tests = row.tests.map((file) => ({ file, ...results[file] }));
     const out = { n: row.n, path: row.path, verdict: verdictOf(row, gate, tests), gate, tests, lacks: [...(row.whole ? [] : [LIVE]), ...row.lacks] };
     if (row.n === 22) {
-      const e = sheetEvidence(sheetRecord, head);
+      // A sheet made on an earlier commit is read as this commit's only when git says the game's own files
+      // (src, public, config, script) are the same in both: then only papers and tools were committed since.
+      const of = String(sheetRecord?.commit ?? "").replace(/\+changes$/, "");
+      const sameGame = /^[0-9a-f]{7,40}$/.test(of) && spawnSync("git", ["diff", "--quiet", of, "HEAD", "--", "src", "public", "config", "script"], { cwd: root }).status === 0;
+      const e = sheetEvidence(sheetRecord, sameGame ? of : head);
       out.lacks = [...out.lacks.filter((l) => l !== "a sheet of frames from a whole night"), ...e.lacks];
-      if (e.line) out.evidence = [e.line];
+      if (e.line) out.evidence = [sameGame && !head.startsWith(of) && !of.startsWith(head) ? `${e.line}; made on commit ${of}, whose src, public, config and script are the same as this commit's` : e.line];
     }
     return out;
   });
