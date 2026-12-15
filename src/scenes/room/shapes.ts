@@ -7,9 +7,11 @@
 // script read), and what moves was made about the point it turns on. draw() places everything from the world alone.
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadGlb } from "../../core/prefetch";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { config, look } from "../../core/config";
-import { STAND_IN_COLOUR, standIn } from "../../core/parts";
+import { sendIfChanged } from "../../core/sendonce";
+import { STAND_IN_COLOUR } from "../../core/parts";
 import { valueAt } from "../../core/random";
 import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
@@ -54,6 +56,8 @@ import {
 } from "./surfaces";
 import { addGroups, bakedLight, benchAsk, buildBench, buildLights, buildSmoke, showBench, showLights, groupGains, flagMaterial, worldMaterial, type MaterialName } from "../../world";
 import { builtCigarTip } from "../sal/built";
+import { flareLight } from "../../shop/flare";
+import { FLARE_LOOK, flareTipOf } from "../../shop/flare3d";
 
 export type ShapeSet = "rough" | "film";
 /** The smaller set runs live and in tests; preview and film draw the film set (config.tiers). */
@@ -160,7 +164,7 @@ export interface RoomShapes {
 /** Reads a room file: its bytes (a test, with no page) or its address (a page). Throws if an object is missing. */
 export const loadShapes = async (source: ArrayBuffer | string, set: ShapeSet): Promise<RoomShapes> => {
   const loader = new GLTFLoader();
-  const gltf = typeof source === "string" ? await loader.loadAsync(source) : await loader.parseAsync(source, "");
+  const gltf = typeof source === "string" ? await loadGlb(source, loader) : await loader.parseAsync(source, "");
   const meshes = new Map<string, THREE.Mesh>();
   const triangles: Record<string, number> = {};
   let total = 0;
@@ -571,24 +575,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip());
 
   // Every part is still a stand-in, and says so (the ids of parts/PARTS.json, written out).
-  stage.standIn("room.walls", parts["room.walls"]);
-  stage.standIn("room.floor", parts["room.floor"]);
-  stage.standIn("room.door", parts["room.door"]);
-  stage.standIn("room.beads", parts["room.beads"]);
-  stage.standIn("room.neon-sign", parts["room.neon-sign"]);
-  stage.standIn("room.fan", parts["room.fan"]);
-  stage.standIn("room.lamp", parts["room.lamp"]);
-  stage.standIn("room.lamp-chain", parts["room.lamp-chain"]);
-  stage.standIn("room.shelf", parts["room.shelf"]);
-  stage.standIn("room.crates", parts["room.crates"]);
-  stage.standIn("room.kegs", parts["room.kegs"]);
-  stage.standIn("room.radio", parts["room.radio"]);
-  stage.standIn("room.phone", parts["room.phone"]);
-  stage.standIn("room.calendar", parts["room.calendar"]);
-  stage.standIn("room.dartboard", parts["room.dartboard"]);
   stage.standIn("room.smoke-in-the-room", parts["room.smoke-in-the-room"]);
   // The plain stand-in light is not a shape: it is the plain material's uniforms, set in draw() below.
-  standIn("room.light-bake");
 
   // Ensure every room mesh geometry (including merged & procedural geometries) has precomputed finite bounds
   // for reliable 360-degree VR frustum culling.
@@ -668,7 +656,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       hung.updateMatrix();
       curtain.setMatrixAt(i, hung.matrix);
     });
-    curtain.instanceMatrix.needsUpdate = true;
+    sendIfChanged(curtain.instanceMatrix);
 
     // A still of the bench shows the room and the bench alone: whatever else is on the stage is hidden for that still.
     // (Not when the still asked for heads at the men's places: then the stage stays as the game draws it.)
@@ -709,7 +697,20 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     beadsStrandUniforms.lampLevel.value = lampLevel;
     beadsStrandUniforms.uNeonLevel.value = neonLevel;
     bakedUniforms.uBulb.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
-    lights.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame);
+    const flareTip = flareTipOf(world);
+    const flareLvl = flareTip ? flareLight(world.shop?.flare, safeTick + s) : 0;
+    bakedUniforms.uFlareLevel.value = flareLvl * FLARE_LOOK.lightStrength;
+    if (flareTip) bakedUniforms.uFlarePos.value.set(flareTip[0], flareTip[1], flareTip[2]);
+    lights.set(
+      {
+        lamp: lampLevel,
+        neon: neonLevel,
+        bulb: lampNow.bulb,
+        pivot: lampNow.pivot,
+        flare: flareTip && flareLvl > 0 ? { tip: flareTip, level: flareLvl } : null,
+      },
+      safeFrame,
+    );
     bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
     insideGlow.uniforms.uLampLevel.value = lampLevel;
     insideGlow.uniforms.flagged.value = flagged ? 1 : 0;
