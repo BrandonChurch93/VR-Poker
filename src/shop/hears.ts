@@ -12,6 +12,7 @@ import type { ManName } from "../game/events";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { eyesOf } from "../scenes/table/layout";
+import { keysPressed, newKeysOn, type KeysOn } from "./boomkeys";
 import { isManName, secondsToTicks } from "./catalog";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
 import { lensOf, manInLens } from "./printpicture";
@@ -60,7 +61,7 @@ export const actOfThrownThing = (thing: Pick<Thing, "kind" | "data">, man: ManNa
       return { use: { item: "firecrackers", kind: "throw_single", man, ...(typeof thing.data?.made === "string" && thing.data.made.length > 0 ? { cracker: thing.data.made } : {}) } };
     case "glass":
       // A glass with drink in it: the drink is in his face. An empty one bounces off him.
-      return typeof thing.data?.fill === "number" && thing.data.fill > 0 ? { hand: { kind: "drink_splash", man } } : { hand: { kind: "throw_other", man } };
+      return typeof thing.data?.fill === "number" && thing.data.fill > 0 ? { hand: { kind: "drink_splash", man, soundId: "liquid.thrown" } } : { hand: { kind: "throw_other", man } };
     default:
       // "Throws a thing that bounces off him" (section 6): any other thing of the room or of the eighteen.
       return { hand: { kind: "throw_other", man } };
@@ -382,6 +383,8 @@ export interface WorkMemory {
   /** What each hand held on the last tick, and the tick each man's thing was last heard taken hold of, by thing id. */
   heldWas: Record<HandSide, string | null>;
   grabbedAt: Map<string, number>;
+  /** The boombox's key each hand's index fingertip was on at the last tick (src/shop/boomkeys.ts): a press is heard once. */
+  keyOn: KeysOn;
 }
 export const newWorkMemory = (): WorkMemory => ({
   armed: { left: null, right: null },
@@ -398,6 +401,7 @@ export const newWorkMemory = (): WorkMemory => ({
   slowOn: { left: null, right: null },
   heldWas: { left: null, right: null },
   grabbedAt: new Map(),
+  keyOn: newKeysOn(),
 });
 
 /**
@@ -665,6 +669,9 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     }
     mem.at.set(id, man);
   }
+  // The boombox's keys under a fingertip (kit/13-SHOP.md, section 5: "Press play, stop, eject").
+  const pressed = keysPressed(world, mem.keyOn);
+  for (let i = 0; i < pressed.length; i++) out.push(pressed[i]);
   return out;
 };
 
@@ -687,7 +694,7 @@ export const poursHeard = (world: Readonly<World>, mem: WorkMemory): { man: ManN
     const key = `${row.id}@${world.hands?.more?.[side]?.grabbedAt ?? -1}@${man}`;
     if (mem.poured.has(key)) continue;
     mem.poured.add(key);
-    out.push({ man, act: thing.kind === "whiskey_bottle" ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man } } });
+    out.push({ man, act: thing.kind === "whiskey_bottle" ? { use: { item: "whiskey_bottle", kind: "pour_on_man", man } } : { hand: { kind: "drink_splash", man, soundId: "liquid.poured" } } });
   }
   return out;
 };
