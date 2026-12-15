@@ -7,10 +7,15 @@
 // player), stepped a tick at a time to its end. On EVERY tick, for every caption in world.ui.captions:
 //   its rectangle on the view (src/ui/placer.ts rectOfPlacement, the view of the eyes that is drawn) must lie inside
 //   the view, clear of each man's face (src/ui/system.ts faceBox: his head, his hair, what is in his mouth) and
-//   clear of the player's cards (playerCardsBox). No margin is added and none is forgiven: boxes that touch pass.
+//   clear of each of the player's cards (the card's place with the ui's own pad about it, ui.cardPadM). No margin
+//   is added and none is forgiven: boxes that touch pass. The engine's one box around ALL his cards
+//   (playerCardsBox) holds the air between a card in his hand and a card on its way to him: a caption over that
+//   box is counted and printed (cardsBoxTicks) but is not the fault; a caption over a card is.
 // "In step": for every line the talk starts (world.talk.started, what "line"), the first tick its caption is in the
-// world against the line's startTick, and the last tick against its end (cutTick, else endTick: the voice file's
-// length, else the silent length). Both are printed as measures in ticks; a line said and never drawn fails.
+// world against the line's startTick, and the last tick against its end (the tick it was cut, else endTick: the
+// voice file's length, else the silent length). Both are printed as measures in ticks, with the line each was read from; a line
+// said and never drawn fails. A fault is printed with how far the caption's box was over the other box, in degrees
+// of the view: a face's box is the engine's whole box of the head, so a small figure may be over hair, not a face.
 // "Hidden by the switch" (--off): the night is started with captions off, as `captions=0` does in a capture
 // (src/capture/worldtake.ts, o.captions); any caption in the world then is the fault.
 // The boxes are the engine's own: that a face's box holds the face that is drawn is seen in the sheet of frames
@@ -25,6 +30,7 @@ import type { ManName } from "../../src/game/events";
 import { startNight } from "../../src/capture/worldtake";
 import { eyesView, rectOfBox, rectOfPlacement, viewRect, type Rect } from "../../src/ui/placer";
 import { faceBox, playerCardsBox } from "../../src/ui/system";
+import { ui } from "../../src/ui/tuning";
 
 const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 /** The longest a night may run before it is called not ended, in ticks (two hours of the game's time). */
@@ -33,6 +39,8 @@ export const CEILING_TICKS = config.clock.tickHz * 60 * 120;
 export interface Fault {
   ticks: number;
   first: { tick: number; lineId: string };
+  /** The most the caption's box was over the other box (or out of the view), in degrees of the view: the lesser side of what the two share. */
+  deepestDegrees: number;
 }
 export interface CaptionNight {
   seed: number;
@@ -52,6 +60,8 @@ export interface CaptionNight {
   captionTicks: number;
   /** Of them, those with a place (drawn). The rest had no free place that tick and were not drawn. */
   drawnTicks: number;
+  /** Caption-ticks over the engine's one box around all the player's cards (playerCardsBox): a measure, not the fault. */
+  cardsBoxTicks: number;
   /** Keyed by the fault's words: "outside the view", "over Sal's face", "over the player's cards". */
   faults: Record<string, Fault>;
   /** The caption's first tick in the world less the line's startTick: the most it came late, the most it came early. */
@@ -60,19 +70,30 @@ export interface CaptionNight {
   /** The caption's last tick in the world less the line's end: the most it stayed on, the most it left early. */
   staysTicks: number;
   leavesEarlyTicks: number;
+  /** The line each of the four was read from, with the tick of its caption: "late", "early", "stays", "leavesEarly". */
+  outOfStep: Record<string, { lineId: string; tick: number }>;
   wallSeconds: number;
   threw: string | null;
 }
-export const emptyNight = (seed: number, mode: string): CaptionNight => ({ seed, mode, switchedOff: false, ended: false, ticks: 0, onAtStart: false, linesSaid: 0, linesDrawn: 0, neverDrawn: [], captionTicks: 0, drawnTicks: 0, faults: {}, lateTicks: 0, earlyTicks: 0, staysTicks: 0, leavesEarlyTicks: 0, wallSeconds: 0, threw: null });
+export const emptyNight = (seed: number, mode: string): CaptionNight => ({ seed, mode, switchedOff: false, ended: false, ticks: 0, onAtStart: false, linesSaid: 0, linesDrawn: 0, neverDrawn: [], captionTicks: 0, drawnTicks: 0, cardsBoxTicks: 0, faults: {}, lateTicks: 0, earlyTicks: 0, staysTicks: 0, leavesEarlyTicks: 0, outOfStep: {}, wallSeconds: 0, threw: null });
 
 const over = (a: Rect, b: Rect): boolean => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+const degrees = (tangent: number) => (Math.atan(tangent) * 180) / Math.PI;
+/** How far a is over b: the lesser side of the rectangle they share, in degrees of the view; 0 when they share none. */
+export const overlapDegrees = (a: Rect, b: Rect): number => {
+  if (!over(a, b)) return 0;
+  return Math.min(degrees(Math.min(a.x1, b.x1)) - degrees(Math.max(a.x0, b.x0)), degrees(Math.min(a.y1, b.y1)) - degrees(Math.max(a.y0, b.y0)));
+};
+/** How far a leaves the view by its worst edge, in degrees. */
+const outsideDegrees = (a: Rect, view: Rect): number => Math.max(0, degrees(view.x0) - degrees(a.x0), degrees(a.x1) - degrees(view.x1), degrees(view.y0) - degrees(a.y0), degrees(a.y1) - degrees(view.y1));
 /** What is wrong with one drawn caption on one tick, in row 13's words. `rect` null: it is not in front of the eyes. */
-export const faultsOf = (view: Rect, rect: Rect | null, faces: readonly { man: string; rect: Rect | null }[], cards: Rect | null): string[] => {
+export const faultsOf = (view: Rect, rect: Rect | null, faces: readonly { man: string; rect: Rect | null }[], cards: Rect | readonly (Rect | null)[] | null): string[] => {
   if (!rect) return ["outside the view"];
   const out: string[] = [];
   if (rect.x0 < view.x0 || rect.x1 > view.x1 || rect.y0 < view.y0 || rect.y1 > view.y1) out.push("outside the view");
   for (const f of faces) if (f.rect && over(rect, f.rect)) out.push(`over ${f.man}'s face`);
-  if (cards && over(rect, cards)) out.push("over the player's cards");
+  const each: readonly (Rect | null)[] = cards === null ? [] : Array.isArray(cards) ? cards : [cards as Rect];
+  if (each.some((card) => card && over(rect, card))) out.push("over the player's cards");
   return out;
 };
 
@@ -87,7 +108,7 @@ export const measureNight = (seed: number, o: { mode?: Mode; ceiling?: number; c
     r.onAtStart = world.ui.captionsOn;
     const ceiling = o.ceiling ?? CEILING_TICKS;
     // A line said: when it started, when it ends, and the first and last tick its caption was in the world.
-    const lines = new Map<string, { lineId: string; start: number; end: number; first: number | null; last: number | null; drawn: boolean }>();
+    const lines = new Map<string, { lineId: string; start: number; end: number; first: number | null; last: number | null; drawn: boolean; spoken: number }>();
     const open = new Map<string, string>(); // lineId -> the key of its saying that is still open
     while (!world.game.over && r.ticks < ceiling) {
       night.engine.step(1);
@@ -95,19 +116,24 @@ export const measureNight = (seed: number, o: { mode?: Mode; ceiling?: number; c
       for (const l of world.talk.started) {
         if (l.what !== "line") continue;
         const key = `${l.lineId}@${l.startTick}`;
-        lines.set(key, { lineId: l.lineId, start: l.startTick, end: l.cutTick ?? l.endTick, first: null, last: null, drawn: false });
+        lines.set(key, { lineId: l.lineId, start: l.startTick, end: l.cutTick ?? l.endTick, first: null, last: null, drawn: false, spoken: l.startTick });
         open.set(l.lineId, key);
       }
+      // A line that another line cuts leaves world.talk.speaking on the tick of the cut: its end is then the last
+      // tick it was being said, not the end it was started with.
       for (const l of world.talk.speaking) {
         const said = lines.get(`${l.lineId}@${l.startTick}`);
-        if (said) said.end = l.cutTick ?? l.endTick;
+        if (!said) continue;
+        said.end = l.cutTick ?? l.endTick;
+        said.spoken = world.tick;
       }
       const caps = world.ui.captions;
       if (caps.length === 0) continue;
       const view = eyesView(world.hands.head, config);
       const whole = viewRect(view);
       let faces: { man: string; rect: Rect | null }[] | null = null;
-      let cards: Rect | null | undefined;
+      let cards: (Rect | null)[] | undefined;
+      let cardsBox: Rect | null = null;
       for (const cap of caps) {
         r.captionTicks++;
         const said = lines.get(open.get(cap.lineId) ?? "");
@@ -120,27 +146,40 @@ export const measureNight = (seed: number, o: { mode?: Mode; ceiling?: number; c
         if (said) said.drawn = true;
         faces ??= MEN.map((man) => ({ man, rect: rectOfBox(view, faceBox(world, man, config)) }));
         if (cards === undefined) {
+          const pad = ui.cardPadM;
+          cards = world.things.list.filter((t) => t.kind === "card" && t.owner === "You" && t.where !== "away").map((t) => rectOfBox(view, { min: [t.p[0] - pad, t.p[1] - pad, t.p[2] - pad], max: [t.p[0] + pad, t.p[1] + pad, t.p[2] + pad] }));
           const box = playerCardsBox(world);
-          cards = box ? rectOfBox(view, box) : null;
+          cardsBox = box ? rectOfBox(view, box) : null;
         }
-        for (const kind of faultsOf(whole, rectOfPlacement(view, cap.place), faces, cards)) {
-          const f = (r.faults[kind] ??= { ticks: 0, first: { tick: world.tick, lineId: cap.lineId } });
+        const rect = rectOfPlacement(view, cap.place);
+        if (rect && cardsBox && over(rect, cardsBox)) r.cardsBoxTicks++;
+        for (const kind of faultsOf(whole, rect, faces, cards)) {
+          const f = (r.faults[kind] ??= { ticks: 0, first: { tick: world.tick, lineId: cap.lineId }, deepestDegrees: 0 });
           f.ticks++;
+          const others = kind === "over the player's cards" ? cards : [faces.find((face) => kind === `over ${face.man}'s face`)?.rect ?? null];
+          const deep = !rect ? 0 : kind === "outside the view" ? outsideDegrees(rect, whole) : Math.max(0, ...others.map((o) => (o ? overlapDegrees(rect, o) : 0)));
+          if (deep > f.deepestDegrees) f.deepestDegrees = +deep.toFixed(2);
         }
       }
     }
     r.ended = world.game.over;
     for (const l of lines.values()) {
+      if (l.spoken < l.end && l.spoken < world.tick) l.end = l.spoken; // cut
       r.linesSaid++;
       if (l.drawn) r.linesDrawn++;
       else if (l.end <= world.tick) r.neverDrawn.push(l.lineId); // a line still being said when the measure stopped is not held against it
       else r.linesSaid--;
       if (l.first === null || l.last === null) continue;
-      r.lateTicks = Math.max(r.lateTicks, l.first - l.start);
-      r.earlyTicks = Math.max(r.earlyTicks, l.start - l.first);
+      const most = (name: "lateTicks" | "earlyTicks" | "staysTicks" | "leavesEarlyTicks", by: number, tick: number) => {
+        if (by <= r[name]) return;
+        r[name] = by;
+        r.outOfStep[name.replace(/Ticks$/, "")] = { lineId: l.lineId, tick };
+      };
+      most("lateTicks", l.first - l.start, l.first);
+      most("earlyTicks", l.start - l.first, l.first);
       if (l.end <= world.tick) {
-        r.staysTicks = Math.max(r.staysTicks, l.last - l.end);
-        r.leavesEarlyTicks = Math.max(r.leavesEarlyTicks, l.end - l.last);
+        most("staysTicks", l.last - l.end, l.last);
+        most("leavesEarlyTicks", l.end - l.last, l.last);
       }
     }
   } catch (e) {
@@ -163,13 +202,15 @@ export const captionLine = (n: CaptionNight): string => {
   if (n.threw) return `${head}threw: ${n.threw}`;
   const end = n.ended ? `the night ended at tick ${num(n.ticks)}` : `the night did NOT end in ${num(n.ticks)} ticks`;
   if (n.switchedOff) return `${head}${end}; with the capture switch (${config.captions.captureSwitch}) ${num(n.linesSaid)} lines were said and ${num(n.captionTicks)} caption-ticks were in the world`;
-  const faults = Object.entries(n.faults).map(([kind, f]) => `${kind} in ${num(f.ticks)} ticks (first at tick ${f.first.tick}, ${f.first.lineId})`);
+  const at = (name: string) => (n.outOfStep[name] ? ` (${n.outOfStep[name]!.lineId}, tick ${n.outOfStep[name]!.tick})` : "");
+  const faults = Object.entries(n.faults).map(([kind, f]) => `${kind} in ${num(f.ticks)} ticks (first at tick ${f.first.tick}, ${f.first.lineId}; by at most ${f.deepestDegrees.toFixed(1)} degrees)`);
   return (
     `${head}${end}; captions ${n.onAtStart ? "on" : "OFF"} at the start; ${num(n.linesDrawn)} of ${num(n.linesSaid)} lines said had a drawn caption` +
     (n.neverDrawn.length ? ` (never drawn: ${n.neverDrawn.slice(0, 3).join(", ")}${n.neverDrawn.length > 3 ? ", ..." : ""})` : "") +
     `; ${num(n.drawnTicks)} of ${num(n.captionTicks)} caption-ticks drawn (${num(n.captionTicks - n.drawnTicks)} with no free place); ` +
     (faults.length ? faults.join("; ") : "0 outside the view, 0 over a man's face, 0 over the player's cards") +
-    `; against the voice or the silent timing: on at most ${n.lateTicks} ticks late and ${n.earlyTicks} early, off at most ${n.staysTicks} ticks after the end and ${n.leavesEarlyTicks} before it`
+    `; over the one box around all his cards, air and all, in ${num(n.cardsBoxTicks)} ticks (a measure, not the fault)` +
+    `; against the voice or the silent timing: on at most ${n.lateTicks} ticks late${at("late")} and ${n.earlyTicks} early${at("early")}, off at most ${n.staysTicks} ticks after the end${at("stays")} and ${n.leavesEarlyTicks} before it${at("leavesEarly")}`
   );
 };
 

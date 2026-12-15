@@ -1,0 +1,140 @@
+{
+ "what": "caption-night",
+ "commit": "89b4b9c6",
+ "mode": "autopilot",
+ "switchedOff": false,
+ "tickHz": 60,
+ "ceilingTicks": 432000,
+ "nights": [
+  {
+   "seed": 1987,
+   "mode": "autopilot",
+   "switchedOff": false,
+   "ended": true,
+   "ticks": 113921,
+   "onAtStart": true,
+   "linesSaid": 653,
+   "linesDrawn": 653,
+   "neverDrawn": [],
+   "captionTicks": 59888,
+   "drawnTicks": 59888,
+   "cardsBoxTicks": 0,
+   "faults": {
+    "over Vince's face": {
+     "ticks": 80,
+     "first": {
+      "tick": 18580,
+      "lineId": "B3.09"
+     },
+     "deepestDegrees": 3.93
+    },
+    "over Donnie's face": {
+     "ticks": 100,
+     "first": {
+      "tick": 49608,
+      "lineId": "D2.33"
+     },
+     "deepestDegrees": 0.71
+    }
+   },
+   "lateTicks": 1,
+   "earlyTicks": 0,
+   "staysTicks": 0,
+   "leavesEarlyTicks": 0,
+   "outOfStep": {
+    "late": {
+     "lineId": "E1.01",
+     "tick": 1
+    }
+   },
+   "wallSeconds": 35.4,
+   "threw": null,
+   "ok": false,
+   "line": "FAIL  seed 1987, autopilot: the night ended at tick 113,921; captions on at the start; 653 of 653 lines said had a drawn caption; 59,888 of 59,888 caption-ticks drawn (0 with no free place); over Vince's face in 80 ticks (first at tick 18580, B3.09; by at most 3.9 degrees); over Donnie's face in 100 ticks (first at tick 49608, D2.33; by at most 0.7 degrees); over the one box around all his cards, air and all, in 0 ticks (a measure, not the fault); against the voice or the silent timing: on at most 1 ticks late (E1.01, tick 1) and 0 early, off at most 0 ticks after the end and 0 before it"
+  },
+  {
+   "seed": 1988,
+   "mode": "autopilot",
+   "switchedOff": false,
+   "ended": true,
+   "ticks": 87740,
+   "onAtStart": true,
+   "linesSaid": 501,
+   "linesDrawn": 501,
+   "neverDrawn": [],
+   "captionTicks": 46828,
+   "drawnTicks": 46828,
+   "cardsBoxTicks": 364,
+   "faults": {
+    "over the player's cards": {
+     "ticks": 357,
+     "first": {
+      "tick": 38145,
+      "lineId": "D2.12"
+     },
+     "deepestDegrees": 7.24
+    },
+    "over Vince's face": {
+     "ticks": 24,
+     "first": {
+      "tick": 85704,
+      "lineId": "D2.104"
+     },
+     "deepestDegrees": 4.78
+    }
+   },
+   "lateTicks": 1,
+   "earlyTicks": 0,
+   "staysTicks": 0,
+   "leavesEarlyTicks": 0,
+   "outOfStep": {
+    "late": {
+     "lineId": "E1.01",
+     "tick": 1
+    }
+   },
+   "wallSeconds": 24,
+   "threw": null,
+   "ok": false,
+   "line": "FAIL  seed 1988, autopilot: the night ended at tick 87,740; captions on at the start; 501 of 501 lines said had a drawn caption; 46,828 of 46,828 caption-ticks drawn (0 with no free place); over the player's cards in 357 ticks (first at tick 38145, D2.12; by at most 7.2 degrees); over Vince's face in 24 ticks (first at tick 85704, D2.104; by at most 4.8 degrees); over the one box around all his cards, air and all, in 364 ticks (a measure, not the fault); against the voice or the silent timing: on at most 1 ticks late (E1.01, tick 1) and 0 early, off at most 0 ticks after the end and 0 before it"
+  },
+  {
+   "seed": 1989,
+   "mode": "autopilot",
+   "switchedOff": false,
+   "ended": true,
+   "ticks": 96944,
+   "onAtStart": true,
+   "linesSaid": 547,
+   "linesDrawn": 547,
+   "neverDrawn": [],
+   "captionTicks": 49640,
+   "drawnTicks": 49640,
+   "cardsBoxTicks": 0,
+   "faults": {
+    "over Donnie's face": {
+     "ticks": 61,
+     "first": {
+      "tick": 6716,
+      "lineId": "B10.01"
+     },
+     "deepestDegrees": 5.21
+    }
+   },
+   "lateTicks": 1,
+   "earlyTicks": 0,
+   "staysTicks": 0,
+   "leavesEarlyTicks": 0,
+   "outOfStep": {
+    "late": {
+     "lineId": "E1.01",
+     "tick": 1
+    }
+   },
+   "wallSeconds": 26,
+   "threw": null,
+   "ok": false,
+   "line": "FAIL  seed 1989, autopilot: the night ended at tick 96,944; captions on at the start; 547 of 547 lines said had a drawn caption; 49,640 of 49,640 caption-ticks drawn (0 with no free place); over Donnie's face in 61 ticks (first at tick 6716, B10.01; by at most 5.2 degrees); over the one box around all his cards, air and all, in 0 ticks (a measure, not the fault); against the voice or the silent timing: on at most 1 ticks late (E1.01, tick 1) and 0 early, off at most 0 ticks after the end and 0 before it"
+  }
+ ]
+}

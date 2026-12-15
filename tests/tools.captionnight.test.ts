@@ -3,7 +3,7 @@
 // boxes, the wording of the line (it fails on a caption over a face, over the cards, outside the view, on a line
 // that was never drawn, on a night that drew none), and a short real stretch of the game's own night.
 import { describe, expect, it } from "vitest";
-import { captionLine, emptyNight, faultsOf, measureNight } from "../tools/lib/caption-night";
+import { captionLine, emptyNight, faultsOf, measureNight, overlapDegrees } from "../tools/lib/caption-night";
 
 const view = { x0: -1, y0: -0.7, x1: 1, y1: 0.7 };
 const sal = { man: "Sal", rect: { x0: -0.6, y0: 0.1, x1: -0.3, y1: 0.5 } };
@@ -18,9 +18,23 @@ describe("the caption measure: one tick's boxes", () => {
   it("a caption over the player's cards is named", () => {
     expect(faultsOf(view, { x0: -0.2, y0: -0.5, x1: 0.2, y1: -0.3 }, [sal], { x0: -0.2, y0: -0.6, x1: 0.2, y1: -0.4 })).toEqual(["over the player's cards"]);
   });
+  it("the player's cards are read card by card: the air between a card in his hand and a card on its way is not his cards", () => {
+    const inHand = { x0: -0.4, y0: -0.7, x1: -0.3, y1: -0.6 };
+    const onItsWay = { x0: 0.0, y0: -0.2, x1: 0.05, y1: -0.1 };
+    const between = { x0: -0.25, y0: -0.5, x1: -0.05, y1: -0.3 };
+    expect(faultsOf(view, between, [sal], [inHand, onItsWay, null])).toEqual([]);
+    expect(faultsOf(view, { x0: -0.1, y0: -0.15, x1: 0.2, y1: -0.05 }, [sal], [inHand, onItsWay])).toEqual(["over the player's cards"]);
+  });
   it("a caption that leaves the view by any edge is outside the view; one behind the eyes too", () => {
     expect(faultsOf(view, { x0: 0.8, y0: 0, x1: 1.01, y1: 0.1 }, [sal], null)).toEqual(["outside the view"]);
     expect(faultsOf(view, null, [sal], null)).toEqual(["outside the view"]);
+  });
+  it("how far one box is over another is the lesser side of what they share, in degrees of the view", () => {
+    const t = (d: number) => Math.tan((d * Math.PI) / 180);
+    const a = { x0: t(-20), y0: t(20), x1: t(10), y1: t(30) };
+    const b = { x0: t(-60), y0: t(0), x1: t(-16), y1: t(40) };
+    expect(overlapDegrees(a, b)).toBeCloseTo(4, 6); // 4 degrees across, 10 up: the lesser
+    expect(overlapDegrees(a, { x0: t(11), y0: t(0), x1: t(20), y1: t(40) })).toBe(0);
   });
   it("boxes that only touch are not over each other", () => {
     expect(faultsOf(view, { x0: -0.3, y0: 0.2, x1: 0, y1: 0.3 }, [sal], null)).toEqual([]);
@@ -35,10 +49,10 @@ describe("the caption measure: the line it prints", () => {
   it("fails on a caption over a face, over the cards, or outside the view, and says where first", () => {
     for (const kind of ["over Sal's face", "over the player's cards", "outside the view"]) {
       const n = good();
-      n.faults[kind] = { ticks: 3, first: { tick: 77, lineId: "sal.x.1" } };
+      n.faults[kind] = { ticks: 3, first: { tick: 77, lineId: "sal.x.1" }, deepestDegrees: 3.94 };
       const line = captionLine(n);
       expect(line.startsWith("FAIL")).toBe(true);
-      expect(line).toContain(`${kind} in 3 ticks (first at tick 77, sal.x.1)`);
+      expect(line).toContain(`${kind} in 3 ticks (first at tick 77, sal.x.1; by at most 3.9 degrees)`);
     }
   });
   it("fails when a line that was said was never drawn, when captions were off at the start, when the night did not end, when it threw", () => {
@@ -46,6 +60,14 @@ describe("the caption measure: the line it prints", () => {
     expect(captionLine({ ...good(), onAtStart: false }).startsWith("FAIL")).toBe(true);
     expect(captionLine({ ...good(), ended: false }).startsWith("FAIL")).toBe(true);
     expect(captionLine({ ...good(), threw: "boom" }).startsWith("FAIL")).toBe(true);
+  });
+  it("names the line that was furthest out of step, and no line when none was", () => {
+    const n = good();
+    n.leavesEarlyTicks = 83;
+    n.outOfStep.leavesEarly = { lineId: "D2.33", tick: 500 };
+    expect(captionLine(n)).toContain("off at most 0 ticks after the end and 83 before it (D2.33, tick 500)");
+    expect(captionLine(good())).toContain("off at most 0 ticks after the end and 0 before it");
+    expect(captionLine(good())).not.toContain("(D2.33");
   });
   it("a night with no caption drawn proves nothing and fails", () => {
     expect(captionLine({ ...good(), linesSaid: 0, linesDrawn: 0, captionTicks: 0, drawnTicks: 0 }).startsWith("FAIL")).toBe(true);
