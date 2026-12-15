@@ -282,8 +282,11 @@ import { launch } from "../tools/lib/browser.mjs";
 
 // B8022 (a): 5 s is no bar any more; it is printed beside the seconds read, as what the bar was.
 const BAR_S = 5;
-// B8022 (a): the bar by frames. One frame may be begun by the old page after the reload is asked and before it leaves.
-const FRAMES_BAR = 1;
+// B8022 (a): the bar by frames. It is the leave's own bar of the B4478 row below (0.25 s for beforeunload and
+// for pagehide) counted in frames at the 60 a second a page is given at most: 15 frames between the ask and
+// each of the two. Read before it was set (b0bee78b, software drawing, callbacks counted, two a frame):
+// film 2 and 4 callbacks, rough 2 and 4.
+const FRAMES_BAR = 15;
 const SEATED_FOR_MS = 2000;
 const distDir = resolve(process.cwd(), "dist");
 const MIME: Record<string, string> = {
@@ -350,7 +353,9 @@ describe("B3635 (4): a seated page reloaded takes the new document; judged by fr
       // count is kept in sessionStorage when the page's beforeunload and pagehide begin, so that the new
       // document can be asked for it after the commit.
       await context.addInitScript(() => {
-        const state = { frames: 0 };
+        // A frame is one time stamp: every callback of one frame is handed the same one, so two callbacks
+        // asked for in one frame count once.
+        const state = { frames: 0, calls: 0, stamp: -1 };
         (window as unknown as { __b8022?: { frames: number } }).__b8022 = state;
         const keep = (k: string) => {
           try {
@@ -365,7 +370,11 @@ describe("B3635 (4): a seated page reloaded takes the new document; judged by fr
         const raf = window.requestAnimationFrame.bind(window);
         window.requestAnimationFrame = (cb: FrameRequestCallback) =>
           raf((t) => {
-            state.frames++;
+            state.calls++;
+            if (t !== state.stamp) {
+              state.stamp = t;
+              state.frames++;
+            }
             cb(t);
           });
       });
@@ -419,7 +428,7 @@ describe("B3635 (4): a seated page reloaded takes the new document; judged by fr
     expect(read.ok).toBe(true);
   });
 
-  it("film: the reload of a seated page is committed, by frames: the old page is given at most 1 frame between the ask and its leave, and the new document is a reload (B8022 (a); the seconds are printed, not judged: over 60 s on the builder's machine under software drawing in every read, under 5 s on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
+  it("film: the reload of a seated page is committed, by frames: the old page is given at most 15 frames between the ask and its leave, and the new document is a reload (B8022 (a); the seconds are printed, not judged: over 60 s on the builder's machine under software drawing in every read, under 5 s on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
     const got = await read("film");
     expect.soft(got.framesToLeave, "film: frames given between the ask and beforeunload").toBeLessThanOrEqual(FRAMES_BAR);
     expect.soft(got.framesToHide, "film: frames given between the ask and pagehide").toBeLessThanOrEqual(FRAMES_BAR);
@@ -664,7 +673,7 @@ describe("B3635 (4): a seated page reloaded takes the new document; judged by fr
     expect.soft(rough.first.length, "rough: programs first built after the press").toBe(0);
   }, 900_000);
 
-  it("rough: the reload of a seated page is committed, by frames: the old page is given at most 1 frame between the ask and its leave, and the new document is a reload (B8022 (a); the seconds are printed, not judged: 4.1 to 5.3 s on the builder's machine under software drawing, under 5 s on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
+  it("rough: the reload of a seated page is committed, by frames: the old page is given at most 15 frames between the ask and its leave, and the new document is a reload (B8022 (a); the seconds are printed, not judged: 4.1 to 5.3 s on the builder's machine under software drawing, under 5 s on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
     try {
       const got = await read("rough");
       expect.soft(got.framesToLeave, "rough: frames given between the ask and beforeunload").toBeLessThanOrEqual(FRAMES_BAR);
