@@ -94,3 +94,9 @@
 ## 7:56 AM MT
 - n12 run (88738e93) at 7:55 AM, MEASURED: 114 of 136 files, 110 exit 0; 1,108 passed, 6 failed. Red files: tests/men.pacestep 2, tests/world.donnie.eyewhite 2, tests/scene.donnie.mouth-inside 1 (all three the same on the top), tests/world.donnie.forehead-r240.browser 1 (on the top UNKNOWN; to be run alone, then on the top).
 - Second table took offer 5 (4e62a6ca) back at 7:48 AM (STATED: tests/table.loosesteps 0 of 1). Cut: scratch/joiner-n16-candidate 6d41f493 = n15 + third reader's offer 7 9d77740152; untested. A headset: UNKNOWN.
+
+## 8:15 AM MT
+- MEASURED: agent/whole-game-upper = 88738e93fea3c4f030ce0b287d686df4cd2ca408 (pushed 8:12 AM), a fast-forward of 11c25ea0: Donnie's head mends 3-5 (3fa270beb), men 937d34b2e. Approved guard 0 lines, 15 OK.
+- MEASURED on it: 137 test files, 131 exit 0; 1,347 passed, 8 failed, 8 expected fail. Red by file: table.loosesteps 1, men.pacestep 2, world.donnie.eyewhite 2, scene.donnie.mouth-inside 1, tools.media 1 (the machine's disk), world.donnie.forehead-r240.browser 1 beside another worker and 2 of 2 alone.
+- MISS, mine: tests/table.loosesteps and tests/men.pacestep were in no run of mine before; both MEASURED red on 11c25ea0 too (8 red rows there, not 5).
+- In test: scratch/joiner-n17-candidate b21d3d79 (gates b2c268cd1, sound 14afe16c, head mend 6 3f0d11bef, third reader offer 7 9d77740152, shop offer 4 aca3b95d); 222 files; build exit 0; make-parts --check OK, 364 stand-in rows; parts 1,474 of 1,838. tsc in the sparse tree: 8 lines, all of a pipeline file that tree does not hold; in the full tree not yet run. A headset: UNKNOWN.
