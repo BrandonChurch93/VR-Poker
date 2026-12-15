@@ -171,7 +171,7 @@ describe("the catch and the giving back by their own steps (no night)", () => {
     console.log(`MEASURED Donnie's throw by the sum: from ${p.map((x) => x.toFixed(2))} at ${v.map((x) => x.toFixed(2))} m/s (${Math.hypot(...v).toFixed(2)} m/s), its top ${top.toFixed(2)} m over the floor, at ${t.to.join(", ")} after ${s} s`);
     // Under the lamp's shade (kit: the lamp hangs over the middle of the table): the top of the way is under 1.6 m.
     expect(top).toBeLessThan(1.6);
-    expect(ballBackOf("Donnie", DONNIE.handL, TABLE.feltY, TABLE.feltRadius)).toEqual({ p, v });
+    expect(ballBackOf("Donnie", DONNIE.handL, TABLE.feltY, TABLE.feltRadius)).toEqual({ p, v, how: "throw" });
   });
 });
 
@@ -342,6 +342,44 @@ describe("Vince's roll finds the way that runs farthest free", () => {
     let back: BallBack | null = null;
     for (let t = 101; t <= 101 + LEAST && back === null; t++) back = ballStep(room, t, hz, mem, TABLE.feltY, TABLE.feltRadius, kindSizeOf).back[0] ?? null;
     expect(back).toEqual({ id: "bought.3", p: round.p, v: round.v });
+    expect([bare.how, round.how]).toEqual(["roll", "roll"]);
+  });
+
+  it("(4d) no way on the felt free to farM: Vince does not roll it, he throws it as Donnie does, from over the hand that had it to the place before the player's chest; one way free again and he rolls", () => {
+    const r = BALL_CATCH.roll;
+    // A wall of glasses across the felt between him and the player, 0.2 m before every place he would set it down.
+    const wall: FeltThing[] = [];
+    for (let i = -30; i <= 30; i++) wall.push({ x: -0.2, z: i * 0.02, r: 0.04 });
+    for (let i = -30; i <= 30; i++) wall.push({ x: i * 0.02, z: 0.25, r: 0.04 });
+    const full = ballBackOf("Vince", hand, TABLE.feltY, TABLE.feltRadius, wall);
+    expect(full.how).toBe("throw");
+    expect(full.freeM!).toBeLessThan(r.farM);
+    const t = BALL_CATCH.throw;
+    expect(full.p[1]).toBeCloseTo(hand[1] + t.upM, 9);
+    expect(Math.hypot(full.p[0], full.p[2])).toBeCloseTo(Math.hypot(hand[0], hand[2]) - t.inM, 9);
+    const s = t.flySeconds;
+    const at: Vec3 = [full.p[0] + full.v[0] * s, full.p[1] + full.v[1] * s - (BALL_FALL_MPS2 * s * s) / 2, full.p[2] + full.v[2] * s];
+    for (let i = 0; i < 3; i++) expect(at[i]).toBeCloseTo(t.to[i]!, 9);
+    expect(full.p[1] + (full.v[1] * full.v[1]) / (2 * BALL_FALL_MPS2)).toBeLessThan(1.6);
+    // The same throw as with no felt read at all, but for what it says of the roll.
+    const bare = ballBackOf("Vince", hand, TABLE.feltY, TABLE.feltRadius);
+    expect(bare.how).toBe("roll");
+    // A way that is free to its own end, shorter than farM, is a roll (nothing asked past the place it rolls to).
+    expect(ballBackOf("Vince", hand, TABLE.feltY, TABLE.feltRadius, []).how).toBe("roll");
+    // By the step: the ball he gives back is thrown.
+    const at2 = (i: number, x: number, z: number): Thing => ({ id: `glass.${i}`, kind: "glass", p: [x, TABLE.feltY + KINDS.glass!.size[1] / 2, z], q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], asleep: true, heldBy: null, where: "table", owner: "You", data: {} }) as Thing;
+    const b = ball("bought.3", [-0.62, 0.9, 0.12]);
+    const list: Thing[] = [b];
+    for (let i = -30; i <= 30; i++) list.push(at2(i + 100, -0.2, i * 0.02), at2(i + 200, i * 0.02, 0.25));
+    const room = roomOf(list);
+    const mem = newBallMemory();
+    askBallCatch(mem, b.id, "Vince", hand);
+    ballStep(room, 100, hz, mem, TABLE.feltY, TABLE.feltRadius, kindSizeOf);
+    b.where = "away";
+    let back: BallBack | null = null;
+    for (let tk = 101; tk <= 101 + LEAST && back === null; tk++) back = ballStep(room, tk, hz, mem, TABLE.feltY, TABLE.feltRadius, kindSizeOf).back[0] ?? null;
+    expect(back!.p[1]).toBeCloseTo(hand[1] + t.upM, 9);
+    expect(back!.v[1]).toBeGreaterThan(0);
   });
 });
 
@@ -411,7 +449,7 @@ describe("the catch in the real night: the player's own hand throws the bought b
     expect(got.endP[2], told).toBeGreaterThan(0.3);
   });
 
-  it("(6) Vince catches it, has it holdSeconds and rolls it on the felt from before him toward the player, meeting no man; A LACK: on this night's full felt it stops among the things on it and does not come to the player's edge", () => {
+  it("(6) Vince catches it and has it holdSeconds; on this night's full felt no way of his roll is free, so he throws it: it comes over the table to the player's side and meets no man on the way", () => {
     const got = thrownAt("Vince");
     const told = toldOf("Vince", got);
     console.log(`MEASURED ${told}`);
@@ -427,26 +465,21 @@ describe("the catch in the real night: the player's own hand throws the bought b
     // He does not wait for his line: the least hold.
     expect(back.tick, told).toBe(caughtAt + LEAST);
     expect(got.airAt, told).toBe(back.tick + 1);
-    // Set on the felt before him, level, at roll.mps, by the way the shop found (row 4c).
-    expect(back.row.p[1], told).toBeCloseTo(TABLE.feltY + BALL_CATCH.roll.overFeltM, 9);
-    expect(Math.hypot(back.row.p[0], back.row.p[2]), told).toBeCloseTo(TABLE.feltRadius - BALL_CATCH.roll.inFromEdgeM, 9);
-    expect(back.row.p[0], told).toBeLessThan(0);
-    expect([back.row.v[1], Math.hypot(back.row.v[0], back.row.v[2])], told).toEqual([0, expect.closeTo(BALL_CATCH.roll.mps, 9)]);
-    const rolled = got.way.filter((w) => w.tick > back.tick);
-    const top = Math.max(...rolled.map((w) => w.p[1]));
-    const gone = Math.hypot(got.endP[0] - back.row.p[0], got.endP[2] - back.row.p[2]);
-    console.log(`MEASURED Vince's roll in the night: ${back.onFelt} things stand on the felt; from ${f(back.row.p)} at ${f(back.row.v)} m/s its way is free ${back.freeM.toFixed(2)} m; it ends ${got.ended} at ${f(got.endP)}, ${gone.toFixed(2)} m on; never higher than ${top.toFixed(3)} m`);
-    // It stays on the table and rolls on from where he set it.
-    expect(got.ended, told).toBe("table");
-    expect(gone, told).toBeGreaterThan(0.1);
-    // A LACK, BY NAME (MEASURED Dec 15, 2026, this night): the felt before Vince is full (his two piles of stacks,
-    // his keys, his glass, the player's piles next to them), no way of the 49 the shop tries is free, and the ball
-    // goes over his own pile and stops at the ashtray 0.20 m on: it does NOT come to the player's edge of the felt.
-    // What would mend it is not the shop's (a ball that pushes light things aside is the table's; a man who lifts it
-    // over them is the men's). The day the way is free this line turns, and the two after it are made the bar.
-    const reaches = got.endP[2] > 0.3 && top < back.row.p[1] + 0.02;
-    expect(reaches, `${told}: the roll reaches the player's edge of the felt, on the felt all the way`).toBe(false);
+    // THE FELT IS FULL (MEASURED Dec 15, 2026, this night: his two piles of stacks, his keys, his glass, the player's
+    // piles next to them; no way of the 49 the shop tries is free to farM). The script's G3.m09 has him roll it; a
+    // roll from there climbed his own pile and stopped at the ashtray 0.20 m on. So he throws it, as Donnie does.
+    const hand = ballCatchHand(got.world, "Vince", hit.at)!;
+    expect(hand, told).not.toBeNull();
+    expect(back.row.p[1], told).toBeCloseTo(hand[1] + BALL_CATCH.throw.upM, 9);
+    expect(back.row.v[1], told).toBeGreaterThan(0);
+    const fly = Math.round(BALL_CATCH.throw.flySeconds * hz);
+    const there = got.way.find((w) => w.tick === back.tick + fly)!;
+    const off = Math.hypot(there.p[0] - BALL_CATCH.throw.to[0], there.p[1] - BALL_CATCH.throw.to[1], there.p[2] - BALL_CATCH.throw.to[2]);
+    console.log(`MEASURED Vince's throw in the night: ${back.onFelt} things stand on the felt; ${fly} ticks on the ball is at ${f(there.p)} (${there.where}), ${(off * 1000).toFixed(0)} mm from ${BALL_CATCH.throw.to.join(", ")}; it ends ${got.ended} at ${f(got.endP)}`);
+    expect(off, told).toBeLessThan(0.1);
     expect(got.hits.filter((h) => h.tick > back.tick && (h.on === "Sal" || h.on === "Vince" || h.on === "Donnie")), told).toEqual([]);
+    expect(got.ended, told).not.toBe("away");
+    expect(got.endP[2], told).toBeGreaterThan(0.3);
   });
 
   it("(7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before", () => {

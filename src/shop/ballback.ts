@@ -71,7 +71,12 @@ export const BALL_CATCH = {
     sideM: [0, 0.08, -0.08, 0.16, -0.16, 0.24, -0.24] as readonly number[],
     overM: 0.004,
     clearM: 0.005,
-    /** A way free this far is as good as any longer one, metres. */
+    /**
+     * A way free this far is as good as any longer one, metres. WHERE NO WAY OF THEM IS FREE THIS FAR (or to its
+     * own end, where that is nearer), HE DOES NOT ROLL IT: he throws it as Donnie does (`throw`, from over the hand
+     * that had it). MEASURED before this (Dec 15, 2026, night.later, seed 1987, 113 things on the felt, the best
+     * way free 0.00 m): the rolled ball climbed his own pile and stopped at the ashtray 0.20 m on.
+     */
     farM: 0.45,
     /** The way is walked in steps this long, metres. */
     stepM: 0.004,
@@ -181,9 +186,12 @@ export const freeRun = (from: readonly [number, number], d: readonly [number, nu
 
 /**
  * How the ball leaves the man who had it at `hand` (the hand's own place, not the ball's): Donnie's throw, Vince's
- * roll. `things`: what stands on the felt (the roll's; none: straight from before his hand at `toward`).
+ * roll, and Vince's throw where the felt leaves his roll no free way (BALL_CATCH.roll.farM). `things`: what stands
+ * on the felt (the roll's; none: straight from before his hand at `toward`). `how` says which it is; `freeM`, how
+ * far the best way of the roll was free.
  */
-export const ballBackOf = (man: string, hand: Vec3, feltY: number, feltRadius: number, things: readonly FeltThing[] = NO_FELT): { p: Vec3; v: Vec3; freeM?: number } => {
+export const ballBackOf = (man: string, hand: Vec3, feltY: number, feltRadius: number, things: readonly FeltThing[] = NO_FELT): { p: Vec3; v: Vec3; freeM?: number; how: "throw" | "roll" } => {
+  let freeM: number | undefined;
   if (man === "Vince") {
     const r = BALL_CATCH.roll;
     const flat = Math.hypot(hand[0], hand[2]);
@@ -192,7 +200,7 @@ export const ballBackOf = (man: string, hand: Vec3, feltY: number, feltRadius: n
     // Round the felt toward the player (toward `toward`): the sign of the turn that brings the place nearer it.
     const nearer = (deg: number): number => Math.hypot(R * Math.cos(bearing + (deg * Math.PI) / 180) - r.toward[0], R * Math.sin(bearing + (deg * Math.PI) / 180) - r.toward[1]);
     const turn = nearer(1) <= nearer(-1) ? 1 : -1;
-    let best: { p: Vec3; v: Vec3; freeM: number } | null = null;
+    let best: { p: Vec3; v: Vec3; freeM: number; wantM: number } | null = null;
     for (const deg of r.roundDeg) {
       const a = bearing + (turn * deg * Math.PI) / 180;
       const from: [number, number] = [R * Math.cos(a), R * Math.sin(a)];
@@ -201,11 +209,14 @@ export const ballBackOf = (man: string, hand: Vec3, feltY: number, feltRadius: n
         const len = Math.hypot(way[0], way[1]);
         if (len <= 1e-6) continue;
         const d: [number, number] = [way[0] / len, way[1] / len];
-        const free = freeRun(from, d, Math.min(len, r.farM), things);
-        if (best === null || free > best.freeM + 1e-9) best = { p: [from[0], feltY + r.overFeltM, from[1]], v: [d[0] * r.mps, 0, d[1] * r.mps], freeM: free };
+        const want = Math.min(len, r.farM);
+        const free = freeRun(from, d, want, things);
+        if (best === null || free > best.freeM + 1e-9) best = { p: [from[0], feltY + r.overFeltM, from[1]], v: [d[0] * r.mps, 0, d[1] * r.mps], freeM: free, wantM: want };
       }
     }
-    return best ?? { p: [0, feltY + r.overFeltM, 0], v: [0, 0, r.mps], freeM: 0 };
+    if (best !== null && best.freeM + 1e-9 >= best.wantM) return { p: best.p, v: best.v, freeM: best.freeM, how: "roll" };
+    // No way on the felt is free: he throws it.
+    freeM = best === null ? 0 : best.freeM;
   }
   const t = BALL_CATCH.throw;
   const flat = Math.hypot(hand[0], hand[2]);
@@ -213,7 +224,8 @@ export const ballBackOf = (man: string, hand: Vec3, feltY: number, feltRadius: n
   const inZ = flat > 1e-6 ? -hand[2] / flat : 0;
   const p: Vec3 = [hand[0] + inX * t.inM, hand[1] + t.upM, hand[2] + inZ * t.inM];
   const s = t.flySeconds;
-  return { p, v: [(t.to[0] - p[0]) / s, (t.to[1] - p[1]) / s + (BALL_FALL_MPS2 * s) / 2, (t.to[2] - p[2]) / s] };
+  const v: Vec3 = [(t.to[0] - p[0]) / s, (t.to[1] - p[1]) / s + (BALL_FALL_MPS2 * s) / 2, (t.to[2] - p[2]) / s];
+  return freeM === undefined ? { p, v, how: "throw" } : { p, v, freeM, how: "throw" };
 };
 const NO_FELT: readonly FeltThing[] = [];
 
