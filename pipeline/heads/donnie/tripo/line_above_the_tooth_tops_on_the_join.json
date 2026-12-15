@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/line_on_the_join_row.py",
  "reader": "pipeline/heads/donnie/tripo/line_above_the_tooth_tops.py",
  "what": "rough, the laugh's peak from the seat, 26.3 handed to setCamera, 1600x900, box 700,515,885,615: in every column with a tooth's top, the 4 px right above it; counted: the columns where one of those 4 px is under Lum 40. Read on the head file of this line, with the mouth fitted.",
- "headSha256": "8338c0c29241333f8d3d00fe4dce535146b288d63a5ea3be28c7f715a94543d8",
+ "headSha256": "aede8345ea8a493134035dabb2e3befdeccfd6310beb69bea39177eff6e5b91b",
  "gl": {
   "still": {
    "file": "rough.laugh.png",
-   "sha256": "56e1ea25b420f801d456fb678e3403098a4f4b5d74d84280a0922d38941a7346"
+   "sha256": "fb1f931df136eba4e1cb8979042df0edb9740c1fc771aa310826041f436c2ddb"
   },
   "pageTreeTheStillWasDrawnIn": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
   "lookJsonSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
@@ -43,10 +43,12 @@
    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
   },
   "columnsWithATeethsTop": 177,
-  "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 26,
-  "columnsWithALine": 44,
-  "linesDarkPx": 75,
+  "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 24,
+  "columnsWithALine": 46,
+  "linesDarkPx": 77,
   "columnsWithALineAtX": [
+   758,
+   761,
    773,
    774,
    776,
@@ -96,7 +98,7 @@
  "ss": {
   "still": {
    "file": "rough.laugh.ss.png",
-   "sha256": "f4a84866a405e55038b3acba796e01d6e6ad9bf149a1362e22291fc0915f5a5f"
+   "sha256": "8b088de4ee9232cc39cc565950cf1ed6119a0f34a7628700d1e6cade25c33cea"
   },
   "pageTreeTheStillWasDrawnIn": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
   "lookJsonSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
@@ -134,9 +136,11 @@
   },
   "columnsWithATeethsTop": 176,
   "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 40,
-  "columnsWithALine": 43,
-  "linesDarkPx": 74,
+  "columnsWithALine": 45,
+  "linesDarkPx": 76,
   "columnsWithALineAtX": [
+   758,
+   761,
    773,
    774,
    776,
