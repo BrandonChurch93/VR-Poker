@@ -1,5 +1,5 @@
 # B7984 3 (b): what before the tone can carry one channel into another
-By git show and git grep, the tree's store at 0743e0b4e; src/world/lights.ts.
+By git show and git grep, the tree's store, 0743e0b4e; src/world/lights.ts.
 1. Texel, filter, vertex colour: NOT READ (three's texts are not in git).
 2. The skin grade, 1452 to 1465 (on: 1356, 854; 1.92, 2.48, 2.28: 158). Its
    mask: smoothstep(0.14, 0.26, the paint's lightness) times smoothstep(0.03,
