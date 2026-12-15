@@ -8,9 +8,13 @@
 //   every place of every list, measured here without the maker: inside the reach line, within Sal's reach,
 //   its room on the felt with nothing loose on it as the file says and LANDING.clearLeastM or more, and not
 //   under a resting hand (promise 2 of tests/table.serve.promises.test.ts, for every place there is).
+//   THE FULL ROOM (the maker's F; the shop's builder's ask of Dec 15, 2026): with four orders standing on the
+//   felt as the shop's night of eight and its made night lay them, a fifth still finds the felt by its list.
 import { describe, expect, it } from "vitest";
-import { config } from "../src/core/config";
+import { clockNumbers, config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
+import { serveOrder } from "../src/scenes/table/bought";
+import { stepPaths } from "../src/scenes/table/cards";
 import {
   BOUGHT, LANDING, SAL_REACH, comeDownOf, footprintOf, gapBetween, insideReach, landingFor, orderChoice, orderKind, roomAt, serveCarry, servePalm, servePlacesOf, serveSide, serveStart, setPictureT, shapeAt, type Flat,
 } from "../src/scenes/table";
@@ -142,5 +146,28 @@ describe("the places of the lists, measured one by one", () => {
         expect(gapBetween(shapeAt(kind, down[0], down[1], place.yaw), hand), name).toBeGreaterThanOrEqual(LANDING.clearLeastM - 1e-9);
       }
     });
+  });
+});
+
+describe("the full room (serve-list.ts, F)", () => {
+  // MEASURED before the rule, on 7df684ca79 (each seat's two piles laid apart): the same four stood and neither
+  // list had a clear place; the quarters and the ball went by the floor, the fourth order there, and the shop's
+  // cap (SHOP_CAP.floorOrders 3) held the eighth thing back for its whole wait.
+  it.each(["quarters", "ball"])("with the lighter, a glass, the hairspray and a beer served in turn on T's table, each on the first clear place of its list, a fifth order (%s) finds the felt by its list", (fifth) => {
+    const world = emptyWorld(config, config.seed);
+    setPictureT(world.things);
+    const clock = clockNumbers();
+    let tick = 0;
+    const stood: string[] = [];
+    for (const item of ["lighter", "glass", "hairspray", "beer"]) {
+      const made = serveOrder(world.things, `bought.${stood.length + 1}`, item, tick, tick, clock);
+      for (let n = 0; n < 2000 && made.some((t) => t.data.path); n++) stepPaths(world.things, ++tick);
+      expect(made.every((t) => t.where === "table" && !t.data.path), `${item} stands on the felt`).toBe(true);
+      stood.push(`${item} (${made[0]!.p[0].toFixed(2)}, ${made[0]!.p[2].toFixed(2)})`);
+    }
+    const choice = orderChoice(world.things.list, fifth)!;
+    console.log(`MEASURED the full room: ${stood.join(", ")}; ${fifth} by its list: ${choice.landing.on} at (${choice.landing.at[0]}, ${choice.landing.at[1]}), place ${choice.tried} of ${servePlacesOf(fifth).length}, ${(choice.landing.room * 1000).toFixed(2)} mm clear of ${choice.landing.nearest}`);
+    expect(choice.landing.on).toBe("felt");
+    expect(choice.landing.room).toBeGreaterThanOrEqual(LANDING.clearLeastM);
   });
 });
