@@ -6,6 +6,7 @@
 //
 // Run: npx tsx src/scenes/men/topuptake.tool.ts --man Donnie [--seed 1987] [--nth 1] [--before 30] [--ticks 420] [--out FILE]
 //      npx tsx src/scenes/men/topuptake.tool.ts --tick 91800 [--seed 1987] [--before 30] [--ticks 120] [--out FILE]   (around a given tick)
+//      --preset night.later: another night than `night.first` (Sal tops up in night.later of seed 1987, in no night.first of seeds 1987 and 3)
 // The file goes to out/work/takes/ (never committed). It prints the night's tick of the top up.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -20,8 +21,8 @@ const flag = (name: string, or: string): string => {
 };
 
 /** The night's tick on which `man` tops up for the `nth` time (1: the first), or -1 if the night ends first. */
-export const topUpTick = (man: string, seed: number, nth = 1, mostTicks = 400_000): number => {
-  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+export const topUpTick = (man: string, seed: number, nth = 1, mostTicks = 400_000, preset = "night.first"): number => {
+  const night = startNight({ preset, seed, mode: "capture", autoplay: true });
   const world = night.engine.world as World;
   let seen = 0;
   for (let i = 0; i < mostTicks && !world.game.over; i++) {
@@ -32,8 +33,8 @@ export const topUpTick = (man: string, seed: number, nth = 1, mostTicks = 400_00
 };
 
 /** The take of `ticks` ticks of that night from the tick `from`. */
-export const takeFrom = (seed: number, from: number, ticks: number): WorldTake => {
-  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+export const takeFrom = (seed: number, from: number, ticks: number, preset = "night.first"): WorldTake => {
+  const night = startNight({ preset, seed, mode: "capture", autoplay: true });
   const { engine } = night;
   while (engine.world.tick < from) engine.step(1);
   const startTick = engine.world.tick;
@@ -64,9 +65,10 @@ const main = async (): Promise<void> => {
   const read = await readTheList();
   // --tick N: a take around a tick of the night that is given (any moment, not a top up).
   const given = flag("tick", "");
-  const at = given ? Number(given) : topUpTick(man, seed, nth);
+  const preset = flag("preset", "night.first");
+  const at = given ? Number(given) : topUpTick(man, seed, nth, 400_000, preset);
   if (at < 0) { console.log(`${man} does not top up ${nth} time(s) in the night of seed ${seed}.`); process.exit(1); }
-  const take = takeFrom(seed, Math.max(0, at - before), ticks);
+  const take = takeFrom(seed, Math.max(0, at - before), ticks, preset);
   const out = resolve(flag("out", given ? `out/work/takes/tick${at}.s${seed}.take.json` : `out/work/takes/topup.${man.toLowerCase()}.s${seed}.n${nth}.take.json`));
   mkdirSync(dirname(out), { recursive: true });
   const text = worldTakeText(take);
