@@ -268,17 +268,32 @@ export const filmingNames = (text) => {
 
 /**
  * "FILMING.md exists and every event it names plays from an address" (kit/07, Deliverable checks). A name of an
- * address that the game does not have: FAIL. All names known: NOT MEASURED, until each address has been opened and
- * played, which this gate does not do. `known`: { presets: [], gags: [], lines: [] }.
+ * address that the game does not have: FAIL. `plays` is the record of tools/lib/gate-plays.ts (every address of the
+ * file read by the page's own reader, started by the game's own start and stepped): with none, NOT MEASURED; an
+ * address that does not play: FAIL; an event kind the brief lists with no address that played it (a line, a gag, a
+ * hand of chosen cards, a thing bought, a thing used): FAIL. `known`: { presets: [], gags: [], lines: [] }.
  */
-export const filmingLine = (text, known) => {
+export const filmingLine = (text, known, plays = null) => {
   if (!text) return r3(FAIL, "FILMING.md is missing at the repo's root");
   const n = filmingNames(text);
   const count = n.presets.length + n.gags.length + n.lines.length;
   if (!count) return r3(FAIL, "FILMING.md names no address with a preset, a gag or a line");
   const bad = [...n.presets.filter((p) => !known.presets.includes(p)).map((p) => `preset=${p}`), ...n.gags.filter((g) => !known.gags.includes(g)).map((g) => `gag=${g}`), ...n.lines.filter((l) => !known.lines.includes(l)).map((l) => `line=${l}`)];
   if (bad.length) return r3(FAIL, `${bad.length} of ${count} names in FILMING.md's addresses are not names of the game: ${short(bad.join(", "), 220)}`);
-  return r3(NONE, `${count} names in its addresses are all names of the game (${n.presets.length} presets, ${n.gags.length} gags, ${n.lines.length} lines); nobody opened each address and played it in this run`);
+  const rows = plays?.rows;
+  if (!Array.isArray(rows) || !rows.length) return r3(NONE, `${count} names in its addresses are all names of the game (${n.presets.length} presets, ${n.gags.length} gags, ${n.lines.length} lines); tools/lib/gate-plays.ts gave no record, so no address was played`);
+  const failed = rows.filter((r) => !r.ok);
+  if (failed.length) return r3(FAIL, `${failed.length} of ${rows.length} addresses of FILMING.md do not play: ${short(failed.map((r) => `${r.address} (${(r.why || []).join("; ")})`).join(" | "), 300)}`);
+  const kinds = [
+    ["a line", /^line /],
+    ["a gag", /^gag /],
+    ["a hand of chosen cards", /^cards /],
+    ["a thing bought", /^gag buy\./],
+    ["a thing used", /^gag use\./],
+  ];
+  const unplayed = kinds.filter(([, re]) => !rows.some((r) => (r.played || []).some((p) => re.test(p)))).map(([k]) => k);
+  if (unplayed.length) return r3(FAIL, `all ${rows.length} addresses of FILMING.md play, but none of them plays ${unplayed.join(", ")}`);
+  return r3(PASS, `${rows.length} of ${rows.length} addresses of FILMING.md play: each read by the page's own reader and started by the game's own start, stepped by ticks with no browser (tools/lib/gate-plays.ts); among them a line, a gag, a hand of chosen cards, a thing bought and a thing used`);
 };
 
 /**
@@ -616,7 +631,10 @@ export const laterPhase = (phase, ctx) => {
     const filming = text(at("FILMING.md"));
     const known = { presets: f.presets, gags: f.gags, lines: (json(at("script", "lines.json")) || []).map((l) => l.id).filter(Boolean) };
     put("`FILMING.md` is written: it holds what kit/01-BRIEF.md asks", filmingHoldsLine(filming));
-    put("`FILMING.md` exists and every event it names plays from an address", filmingLine(filming, known));
+    const playsFile = `${dir}/phase${phase}.plays.json`;
+    rmSync(playsFile, { force: true });
+    if (filming) sh("npx", ["tsx", "tools/lib/gate-plays.ts", "--out", playsFile], { timeout: 20 * 60 * 1000 });
+    put("`FILMING.md` exists and every event it names plays from an address", filmingLine(filming, known, json(playsFile)));
     put("`README.md` lists every review parameter with one example", readmeParametersLine(text(at("README.md"))));
     // Review stop 3
     put("Review stop 3: a preview video of one whole hand (export.files.previewWholeHand)", keptLine(tracked, cfg, "previewWholeHand"));

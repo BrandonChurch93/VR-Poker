@@ -176,6 +176,24 @@ describe("gate3: the two papers", () => {
     expect((g.filmingLine("", known) as Line).status).toBe("fail");
     expect(g.filmingNames(text)).toEqual({ presets: ["hand.whole"], gags: ["buy.card"], lines: ["A1.01"] });
   });
+  it("FILMING.md's addresses: PASS only when each was played and every kind of event the brief lists is among them", () => {
+    const known = { presets: ["hand.whole"], gags: ["buy.card", "use.darts.bull"], lines: ["A1.01"] };
+    const text = "?preset=hand.whole&line=A1.01 ?gag=buy.card ?gag=use.darts.bull ?cards=As,Kd,10h,9c,2s";
+    const rows = [
+      { address: "?preset=hand.whole&line=A1.01", ok: true, why: [], played: ["preset hand.whole, seed 1987", "line A1.01 said at tick 3"] },
+      { address: "?gag=buy.card", ok: true, why: [], played: ["gag buy.card: 1 presses taken, its event raised"] },
+      { address: "?gag=use.darts.bull", ok: true, why: [], played: ["gag use.darts.bull: 2 presses taken, its event raised"] },
+      { address: "?cards=As,Kd,10h,9c,2s", ok: true, why: [], played: ["cards 10h 13d 14s 2s 9c dealt to the player by tick 3882"] },
+    ];
+    expect((g.filmingLine(text, known, { rows }) as Line).status).toBe("pass");
+    expect((g.filmingLine(text, known, { rows: [] }) as Line).status).toBe("none");
+    const noUse: Line = g.filmingLine(text, known, { rows: rows.filter((r) => r.address !== "?gag=use.darts.bull") });
+    expect(noUse.status).toBe("fail");
+    expect(noUse.detail).toContain("a thing used");
+    const one: Line = g.filmingLine(text, known, { rows: [{ ...rows[0], ok: false, why: ["line=A1.01 has no sound event at the start tick"] }, ...rows.slice(1)] });
+    expect(one.status).toBe("fail");
+    expect(one.detail).toContain("no sound event");
+  });
   it("FILMING.md holds what the brief asks, or says what it lacks", () => {
     const full = "?mode=capture&tier=film setCamera(place, aim, fieldOfView) ?line=A1.01 ?gag=buy.card ?gag=use.darts.bull ?cards=As,Kd,10h,9c,2s\n1920x1080: 70 s, MEASURED\n3840x2160: 234 s, MEASURED\nUNKNOWN: a headset";
     expect((g.filmingHoldsLine(full) as Line).status).toBe("pass");
