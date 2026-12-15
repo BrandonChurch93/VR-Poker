@@ -1,0 +1,26 @@
+# B8037 (3): every Math.sin, cos, tan, acos, atan2, log and pow under src/scenes/table becomes the table's own
+# (src/scenes/table/trig.ts). Mechanical; run from the repo's top; may be run again on any top.
+import re, glob, os
+names = {'sin': 'sinOf', 'cos': 'cosOf', 'acos': 'acosOf', 'atan2': 'atan2Of', 'atan': 'atanOf', 'log': 'logOf'}
+total = 0
+for p in sorted(glob.glob('src/scenes/table/**/*.ts', recursive=True)):
+    if p.endswith('trig.ts') or 'KEY' in p.upper(): continue
+    s = open(p).read(); used = []
+    def sub(m):
+        used.append(names[m.group(1)]); return names[m.group(1)] + '('
+    t = re.sub(r'\bMath\.(sin|cos|acos|atan2|atan|log)\(', sub, s)
+    if not used: continue
+    rel = os.path.relpath('src/scenes/table/trig', os.path.dirname(p))
+    if not rel.startswith('.'): rel = './' + rel
+    line = 'import { %s } from "%s";\n' % (', '.join(sorted(set(used))), rel)
+    lines = t.split('\n'); last = -1; depth_open = False
+    for i, l in enumerate(lines):
+        if l.startswith('import '): 
+            last = i; depth_open = not re.search(r'from\s+"[^"]+";\s*$|^import\s+"[^"]+";\s*$', l)
+        elif depth_open:
+            last = i
+            if re.search(r'from\s+"[^"]+";\s*$', l): depth_open = False
+    lines.insert(last + 1, line.rstrip('\n'))
+    open(p, 'w').write('\n'.join(lines)); total += len(used)
+    print(p, len(used), sorted(set(used)))
+print('swapped', total)

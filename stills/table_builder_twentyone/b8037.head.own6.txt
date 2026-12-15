@@ -1,0 +1,3 @@
+OWN MATH in both: sin,cos,acos,atan2,atan,log
+TICKS stepped: node 7874 to tick 7874 ; page 7874 to tick 7874
+NO DIFFERENCE in any part at any tick of the head

@@ -1,0 +1,5 @@
+OWN MATH in both: none
+TICKS stepped: node 7874 to tick 7874 ; page 7874 to tick 7874
+FIRST DIFFERENCE at step 0 parts things,hands
+DUMPED things 39649 39647
+DUMPED hands 2208 2210
