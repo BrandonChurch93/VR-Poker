@@ -84,6 +84,10 @@ describe("the money of a top up, in his hand on the push's way in (B8024 (4)(ii)
           const rides = a === "rides" || b === "rides";
           const other = a === "rides" ? b : a;
           if (rides && (other === "rides" || other === "lies" || other === "landed")) inOther.push(`+${t.at} ${n} ${pair}`);
+          // A stack of the top up that has just left the wad is still under it: the wad does not come down on it.
+          const kindOf = (x: string): string => x.split("/")[1] ?? "";
+          const [ka, kb] = pair.split(" + ").map(kindOf);
+          if (rides && other === "goes" && (a === "goes" ? ka : kb) === "top_up") inOther.push(`+${t.at} ${n} ${pair}`);
         }
       }
       expect(off, `${c.man} seed ${c.seed}: riding stacks off the middle of his palm`).toEqual([]);
