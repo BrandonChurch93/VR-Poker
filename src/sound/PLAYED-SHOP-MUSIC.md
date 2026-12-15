@@ -74,15 +74,15 @@ tape.load
 
 ## Sounds of the game's own that a hook of the shop plays
 
-These are rows of the list outside the group `shop`, so they are rows of src/sound/PLAYED.md and not of this table. A hook of the shop writes each into the log by the same road as the shop's own (src/shop/engine.ts:1137). src/sound/PLAYED.md reads the writers of the game's own only (`sounding`, `addSound`, `startBed`) and not the shop's hooks: where the last word here is "planned there", that file says nothing plays the row today, and this line of the shop's code does. READ, not MEASURED in a night. Count: 7, of them 7 planned there.
+These are rows of the list outside the group `shop`, so they are rows of src/sound/PLAYED.md and not of this table. A hook of the shop writes each into the log by the same road as the shop's own (src/shop/engine.ts:1137). src/sound/PLAYED.md counts each as played today by these lines: its tool reads the shop's hooks too (src/sound/testing/shophooks.mjs, since Dec 15, 2026), and a row played there has no entry in the plan. The last words say whether a writer of the game's own (`sounding`, `addSound`, `startBed`) plays the row as well. READ, not MEASURED in a night. Count: 7, of them 7 played by the shop's hooks alone.
 
-- peanut.land (small): src/shop/items.ts:169; src/shop/items.ts:304; src/shop/temper.ts:221; src/shop/temper.ts:318; planned there
-- hit.slap (hands): src/shop/items.ts:133; src/shop/temper.ts:308; planned there
-- hit.pat (hands): src/shop/items.ts:142; src/shop/temper.ts:312; planned there
-- hit.head_pat (hands): src/shop/items.ts:151; planned there
-- hit.body (hands): src/shop/items.ts:173; src/shop/items.ts:182; src/shop/items.ts:289; src/shop/items.ts:359; planned there
-- hair.ruffle (hands): src/shop/items.ts:148; src/shop/items.ts:155; planned there
-- catch.palm (hands): src/shop/items.ts:182; src/shop/items.ts:327; src/shop/items.ts:348; planned there
+- peanut.land (small): src/shop/items.ts:169; src/shop/items.ts:304; src/shop/temper.ts:221; src/shop/temper.ts:318; by the shop's hooks alone
+- hit.slap (hands): src/shop/items.ts:133; src/shop/temper.ts:308; by the shop's hooks alone
+- hit.pat (hands): src/shop/items.ts:142; src/shop/temper.ts:312; by the shop's hooks alone
+- hit.head_pat (hands): src/shop/items.ts:151; by the shop's hooks alone
+- hit.body (hands): src/shop/items.ts:173; src/shop/items.ts:182; src/shop/items.ts:289; src/shop/items.ts:359; by the shop's hooks alone
+- hair.ruffle (hands): src/shop/items.ts:148; src/shop/items.ts:155; by the shop's hooks alone
+- catch.palm (hands): src/shop/items.ts:182; src/shop/items.ts:327; src/shop/items.ts:348; by the shop's hooks alone
 
 ## Hooks the tool read no id of the list from
 

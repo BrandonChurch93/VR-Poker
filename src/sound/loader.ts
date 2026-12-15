@@ -163,6 +163,14 @@ export const PLAYED_AHEAD: readonly string[] = [
   // first drumming of a night comes about a minute in (seed 3: tick 3,492; seed 1987: tick 3,756).
   "table.fingertap",
 ];
+/**
+ * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:
+ * every line that plays one is a hook under src/shop/, src/sound/PLAYED.md). They left the plan and they do NOT go
+ * ahead: no hand of the first night needs one before the buy menu has sold a thing, so each keeps its place after
+ * the first night's lines and before the shop's own group, as it had while it was planned. No file moves by this
+ * list; tests/livesound.loader.test.ts holds it to the table. The sound builder's call; the lead may rule otherwise.
+ */
+export const PLAYED_BY_THE_SHOP_ALONE: readonly string[] = ["peanut.land", "hit.slap", "hit.pat", "hit.head_pat", "hit.body", "hair.ruffle", "catch.palm"];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 
 /**
