@@ -156,10 +156,24 @@ export const OVER = { clearM: 0.004, riseMPerM: 0.5, fallShare: 0.4, stepM: 0.05
  * the pot (727536b9; tests/table.potstep, 3 rows red): 6.5 mm deep on its first step. Now the first step may
  * rise 29.4 mm at the least (a first step of 50 mm), 38.9 with one of 43.
  */
-const riseBy = (goneM: number, firstM: number): number => {
+const riseBy = (goneM: number, firstM: number, firstMostM: number = Infinity): number => {
   const more = firstM > 0 && firstM < OVER.stepM ? Math.max(0, Math.sqrt(OVER.stepM * OVER.stepM - firstM * firstM) - OVER.riseMPerM * firstM) : 0;
-  return OVER.riseMPerM * goneM + (firstM > 0 ? more * Math.min(1, goneM / firstM) : 0);
+  if (!(firstM > 0)) return OVER.riseMPerM * goneM;
+  // `firstMostM`: the most the first step may rise (a piece of money a hand lets go: `firstRiseFromHand`).
+  return Math.min(OVER.riseMPerM * firstM + more, firstMostM) * Math.min(1, goneM / firstM) + OVER.riseMPerM * Math.max(0, goneM - firstM);
 };
+/**
+ * A PIECE OF MONEY A HAND LETS GO LEAVES IT IN STEP (the lead's B8026 item 4 (iii), Dec 15, 2026: "in step with
+ * the hands that move it"; the men's bar, tests/men.reach, 4: "at the let go the stack's first step alone is no
+ * longer than its last step in the hand"). Its first step alone is STEPS.goFirstStepM across at the most
+ * (handsteps.ts, firstStepOf) and the hand's last step may be no longer, so a rise on that step made it the
+ * longer of the two: MEASURED by the joiner on 3d36a079 (tests/men.reach, three whole nights, rough): 63 of
+ * Vince's stacks, 7 rows red; here on aeb6f0c2: 97 of 201, 8 rows red. So its first step alone is the straight
+ * way's, as before 3d36a079, and it rises from its second step on (`riseBy` with `firstMostM` 0: a step under
+ * 56 mm). The hand's last step is not asked: the steps of a late touch are not the same on every tick
+ * (withNamedTouch), and with the step read from them 15 of Vince's stacks were still the longer.
+ */
+const FIRST_RISE_FROM_HAND_M = 0;
 const CARD_REACH_M = hyp2(kindOf("card").size[0], kindOf("card").size[2]) / 2;
 /** How far a thing's outline reaches from its middle, seen from above: a round thing standing by its radius, any other by half its box's diagonal. */
 const reachOf = (g: Readonly<Thing>): number => {
@@ -207,7 +221,7 @@ const isMoneyPiece = (t: Readonly<Thing>): boolean => t.kind === "stack" || t.ki
  * the lesser of its rise from `from` (`riseBy` with its first step `firstM`; under 0 for one that rises by its
  * ticks: only the fall is asked) and its fall to `to` (`fallShare`); read at nine places of the stretch beside `g`.
  */
-const cannotClear = (from: Vec3, to: Vec3, whole: number, g: Readonly<Thing>, reach: number, top: number, firstM: number): boolean => {
+const cannotClear = (from: Vec3, to: Vec3, whole: number, g: Readonly<Thing>, reach: number, top: number, firstM: number, firstMostM: number): boolean => {
   if (!(whole > 0)) return false;
   const ux = (to[0] - from[0]) / whole;
   const uz = (to[2] - from[2]) / whole;
@@ -218,7 +232,7 @@ const cannotClear = (from: Vec3, to: Vec3, whole: number, g: Readonly<Thing>, re
   const b = Math.min(whole, Math.max(0, along + span));
   for (let i = 0; i <= 8; i++) {
     const s = a + ((b - a) * i) / 8;
-    const most = Math.min(firstM < 0 ? Infinity : from[1] + riseBy(s, firstM), to[1] + 2 * OVER.fallShare * Math.sqrt((whole - s) * whole));
+    const most = Math.min(firstM < 0 ? Infinity : from[1] + riseBy(s, firstM, firstMostM), to[1] + 2 * OVER.fallShare * Math.sqrt((whole - s) * whole));
     if (most >= top) return false;
   }
   return true;
@@ -230,7 +244,7 @@ const cannotClear = (from: Vec3, to: Vec3, whole: number, g: Readonly<Thing>, re
  * the card lay on the felt at `from`: a thing its outline reached there it lay under or against, and it comes
  * out from under it as it lay, not up through it.
  */
-const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3, lay = false, ticksOn = 0, firstM: number = STEPS.goFirstStepM): number => {
+const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3, lay = false, ticksOn = 0, firstM: number = STEPS.goFirstStepM, firstMostM: number = Infinity): number => {
   const half = halfOf(t);
   const across = acrossOf(t, from, to);
   const own = reachOf(t);
@@ -252,7 +266,7 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
     // What it cannot get over it is not thrown up at (B8040 (2): "lower the arc to what clears"): MEASURED on
     // the trial join, night.first of seed 2: a pot piece bound for Donnie was drawn 184.0 mm over its straight
     // way beside his whiskey bottle (280 mm high) and was still under its top.
-    if (cannotClear(from, to, whole, g, reach, over - OVER.clearM, lay ? -1 : firstM)) continue;
+    if (cannotClear(from, to, whole, g, reach, over - OVER.clearM, lay ? -1 : firstM, firstMostM)) continue;
     const y = over - OVER.riseMPerM * Math.max(0, hyp2(p[0] - g.p[0], p[2] - g.p[2]) - reach);
     if (y > need) need = y;
   }
@@ -260,7 +274,7 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
   const left = hyp2(to[0] - p[0], to[2] - p[2]);
   // From a hand it rises by the way across it has gone (`riseBy`); a card the world slides alone (`lay`) by its
   // ticks on the way, as much a tick as a card let go by a hand rises at its fastest (`riseMPerM` of STEPS.goFirstStepM).
-  const rise = lay ? OVER.riseMPerM * STEPS.goFirstStepM * ticksOn : riseBy(hyp2(p[0] - from[0], p[2] - from[2]), firstM);
+  const rise = lay ? OVER.riseMPerM * STEPS.goFirstStepM * ticksOn : riseBy(hyp2(p[0] - from[0], p[2] - from[2]), firstM, firstMostM);
   const most = Math.min(from[1] + rise, to[1] + 2 * OVER.fallShare * Math.sqrt(left * whole));
   return Math.max(p[1], Math.min(need, most));
 };
@@ -379,7 +393,10 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     const straight = at.p[1];
     const from = placeOnMove(move, steps, leaves, tickHz).p;
     const first = placeOnMove(move, steps, leaves + 1, tickHz).p;
-    at.p[1] = overWhatStands(list, t, from, move.to, at.p, false, 0, hyp2(first[0] - from[0], first[2] - from[2]));
+    const across = hyp2(first[0] - from[0], first[2] - from[2]);
+    // A piece of money a hand had to this tick: its first step alone is the straight way's (FIRST_RISE_FROM_HAND_M).
+    const firstMost = !isCard && leaves >= steps.touch ? FIRST_RISE_FROM_HAND_M : Infinity;
+    at.p[1] = overWhatStands(list, t, from, move.to, at.p, false, 0, across, firstMost);
     if (at.p[1] > straight) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - straight };
   }
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
