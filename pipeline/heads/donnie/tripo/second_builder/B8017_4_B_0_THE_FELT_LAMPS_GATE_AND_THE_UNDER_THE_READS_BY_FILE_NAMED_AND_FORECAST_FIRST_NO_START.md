@@ -33,4 +33,67 @@ F435. (i) The gate reads a lightness of the DIRECT diffuse light
       px, which no file holds: it stays "can", not "does"
       (2 in 3).
 
+## [5:49 PM MT: V1, V2 home; F435; a grey lift seen; the tool, F436 named]
+
+V1 l.1504 (one long line, read whole): the felt lamp adds to the
+   indirect diffuse: diffuseColor.rgb * (uHeadFeltLamp *
+   strength) * (hfShadow * hfFelt * hfDownCap * hfPitchCap *
+   hfMouthOut). hfDirectY = the lightness (0.2126, 0.7152,
+   0.0722) of reflectedLight.directDiffuse; hfShadow =
+   smoothstep(shadowHi, shadowLo, hfDirectY); hfFelt =
+   smoothstep(feltLo, feltHi, the normal's dot toward (0, 0.72,
+   0)); hfDownCap = 1 - downCap * smoothstep(-0.02, -0.85, the
+   normal's y) for Donnie; hfPitchCap = 1 - pitchFade *
+   vHeadFeltBackPitch * smoothstep(-0.02, -0.42, the object
+   normal's y); hfMouthOut = smoothstep(0.75, 1.15, the distance
+   in the mouth's box) (1 on the under, by the keep's read of
+   5:34 PM).
+V2 Donnie's numbers, l.157 to l.168: feltStrength 0.14, feltLo
+   0.20, feltHi 0.64, shadowHi 0.24, shadowLo 0.015, downCap
+   0.55, pitchFade 0.85; no feltFloor. l.1357 to l.1360: the
+   strength is feltStrength unless the tier is film and
+   feltStrengthFilm is set. l.816 lampColour =
+   Color(look.lightGroups.lamp.colour); config/look.json l.9
+   '#ffe6c2'; l.1525 to l.1527 uHeadFeltLamp = the lamp's colour
+   times min(1, now.lamp). l.1511: the direct diffuse is the
+   light times BRDF_Lambert(material.diffuseContribution): it
+   HOLDS the paint, graded (the grade is laid on diffuseColor
+   before the lights).
+SO, by the lines: the gate's lightness holds the graded paint;
+   Z's under is darker (red at 0.45 of the twin's), so its
+   hfShadow is the same or higher: the gate opens wider on Z.
+   What it adds is paint times the LAMP's colour (warm: red
+   highest), not the felt's green.
+F435. (i) STOOD. (ii) FELL: the colour is the lamp's, red
+   highest. (iii) so far STOOD as 'can'.
+SEEN in figures already held (b7984_knee.rest.reads.json, mask
+   0; b7984_mask.reads.json), by hand, before tone: Z over the
+   twin on the under by the stills 0.5136, 1.0084, 1.0138; by
+   the sum 0.4535, 0.8887, 0.8953; the stills over the sum
+   1.1325, 1.1347, 1.1324: ONE lift of 1.13 in all three
+   channels. Had the mask simply not fallen in the page the
+   three would be 1.098, 1.125, 1.117 (1 over the mask's fall by
+   channel): not one number. So what makes the under is a GREY
+   lift of Z against the twin. The lip knee is grey by its form
+   (one factor on three channels); the felt gate is grey only
+   where the light on the skin has the lamp's colour.
+V3 THE TOOL, pushed with this bracket BEFORE it is run:
+   b8017.felt.py (by file on the kept rough stills of the twin
+   and Z at rest, the pick of the under's px as b7984.knee.py's;
+   the command /dev/shm/s1/b8017_felt_rest.sh is
+   b7984_knee_rest.sh with the tool's and the json's names
+   changed). It gives the lift, the share of Z's px the gate
+   must add, the most it can add at S = 1, so the S it needs;
+   and 'the light' (px over graded paint) by channel beside the
+   lamp's colour. S by place is NOT READ (it needs the normals
+   in the world).
+F436. (i) The S needed lies between 0.2 and 0.8 on all three
+   channels: the gate is NOT OUT by its size (2 in 3). (ii) The
+   light on the twin's under, green over red and blue over red,
+   lies within 0.10 of the lamp's 0.79 and 0.54 (1 in 2); if
+   not, the gate's lift cannot be one number in three channels
+   and it is OUT as the whole of the under. (iii) By the px's
+   whole lightness hfShadow is 0 on over half of the twin's px
+   and over 0 on over half of Z's (1 in 2).
+
 No bar MET. Nothing named, offered or laid.
