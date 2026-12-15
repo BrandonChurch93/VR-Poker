@@ -1,0 +1,18 @@
+id	group	class	evidence
+room.walls	model	FLAGGED	src/scenes/room/build.ts:212 src/scenes/room/shapes.ts:578
+room.floor	model	FLAGGED	src/scenes/room/build.ts:213 src/scenes/room/shapes.ts:579
+room.door	model	FLAGGED	src/scenes/room/build.ts:214 src/scenes/room/shapes.ts:580
+room.beads	model	FLAGGED	src/scenes/room/build.ts:215 src/scenes/room/shapes.ts:581
+room.fan	model	FLAGGED	src/scenes/room/build.ts:217 src/scenes/room/shapes.ts:583
+room.lamp	model	FLAGGED	src/scenes/room/build.ts:218 src/scenes/room/shapes.ts:584
+room.lamp-chain	model	FLAGGED	src/scenes/room/build.ts:219 src/scenes/room/shapes.ts:585
+room.shelf	model	FLAGGED	src/scenes/room/build.ts:220 src/scenes/room/shapes.ts:586
+room.crates	model	FLAGGED	src/scenes/room/build.ts:221 src/scenes/room/shapes.ts:587
+room.kegs	model	FLAGGED	src/scenes/room/build.ts:222 src/scenes/room/shapes.ts:588
+room.radio	model	FLAGGED	src/scenes/room/build.ts:223 src/scenes/room/shapes.ts:589
+room.phone	model	FLAGGED	src/scenes/room/build.ts:224 src/scenes/room/shapes.ts:590
+room.calendar	model	FLAGGED	src/scenes/room/build.ts:225 src/scenes/room/shapes.ts:591
+room.dartboard	model	FLAGGED	src/scenes/room/build.ts:226 src/scenes/room/shapes.ts:592
+room.neon-sign	model	FLAGGED	src/scenes/room/build.ts:216 src/scenes/room/shapes.ts:582
+room.light-bake	model	FLAGGED	src/scenes/room/build.ts:229 src/scenes/room/shapes.ts:595
+room.smoke-in-the-room	model	FLAGGED	src/scenes/room/build.ts:227 src/scenes/room/shapes.ts:593
