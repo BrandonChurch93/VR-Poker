@@ -38,28 +38,6 @@
    "lead": "unit `room`, phase 4, `holds` walls. Why: kit/12-SOUND.md line 25 names \"the street beyond the wall\" and line 93 places the street's bed \"at the outside wall\"; the kit's table (kit/03-METHOD.md) gives the walls to the room; src/scenes/room/room.ts lines 19 to 21 hold the three ids beside `bed.street`, which the room plays today."
   },
   {
-   "id": "cards.overhand",
-   "thing": "Sal's hands and the deck",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "sal",
-   "phase": 3,
-   "says": "Sal's hands",
-   "holds": "every action",
-   "why": "the row says \"Sal's hands\"; the shuffle is an action of Sal; the deck is the table's"
-  },
-  {
-   "id": "table.slap",
-   "thing": "a man's palm on the rail",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "a man's palm on the rail",
-   "holds": "rail",
-   "why": "the row says \"a man's palm on the rail\"; the rail is the table's; the palm is a man's, and the row does not say which man"
-  },
-  {
    "id": "card.ranking",
    "thing": "the hand-ranking card",
    "mark": "RULED",
