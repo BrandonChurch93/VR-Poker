@@ -16,3 +16,23 @@ Read by the gates builder on Dec 15, 2026 from `kit/08-BUILD-ORDER.md` (Phases 7
 | 10 | "the sound samplers, one for each group ...; the radio sampler; the nine files of test talking" (08, Phase 6; 09) | `npm run sampler`, `tools/radiosampler.mjs`, `tools/talkreview.mjs` | free from kept files; a missing voice or sound file is a paid call (ElevenLabs): not made | the sound builder |
 | 11 | "hands.checks" on the things' own sizes; the lamp chain on the bench | `npx tsx tools/lib/gate-hands.ts` (the size reading mended, f62f0ec0); the bench's table (src/hands/fake-table.ts) is the third reader's | free | the third reader |
 | 12 | "files delivered with measured sizes" (Phase 8 gate); `FILMING.md`; `README.md` | `npm run gate -- --phase 8` reads them; both papers are filled at 5d18afe3 and are read again at the frozen top | free | gates builder |
+| 13 | "A phone-width window; a browser without WebGL: the picture of the room and one sentence; nothing that looks playable; no error on screen" (09, row 16) | `node tools/pagestills.mjs` (new): the real `npm run build` site, a window 390 pixels wide and a browser started with `--disable-3d-apis`, a still of each | about 2 minutes, free. MEASURED on b21d3d79's game: exit 0, 10 lines pass: `tools/lib/gate-runs/b21d3d79/pagestills/`. Not run at the live address | gates builder: made |
+| 14 | "The page by keyboard only: every control reached and worked; each has an accessible name and shows focus; no surface pure black or pure white; no em dash or exclamation point in `src/copy.ts`" (09, row 17) | `node tools/keyboardpass.mjs` (new): Tab, Enter, Space, Escape and the seat's own keys only, no mouse | about 2 minutes, free. MEASURED on b21d3d79's game: exit 0, 6 lines pass: `tools/lib/gate-runs/b21d3d79/keyboardpass/`. Not run at the live address | gates builder: made |
+| 15 | "The review menu: every parameter works with the example in `README.md`; a bad value is repaired with a console note" (09, row 18) | `node tools/reviewmenu.mjs` (new): each example opened on the built site and read back from the page (`vrPoker.info()`, the meter, the note, the world after a real click on "Sit down"); five bad values and their console notes | about 7 minutes, free. MEASURED on b21d3d79's game: exit 0, 14 lines pass: `tools/lib/gate-runs/b21d3d79/reviewmenu/`. Not run at the live address | gates builder: made |
+
+## Where it stands on the joined top b21d3d79 (Dec 15, 2026, 11:20 AM MT)
+
+MEASURED: gates 3 to 8 all exit 1 (`b21d3d79/exits.txt`, `b21d3d79/worst.md`); the 22 QA rows: 0 PASS, 1 FAIL, 21 NOT MEASURED (`b21d3d79/qa-rows.md`). Lines 1, 7, 8, 13, 14 and 15 above have their tools and their records on this top.
+
+Line 8, added: `node tools/emulator/seat.mjs --no-hand` (new) opens the game's own page in the emulator: exit 0, 4 lines pass, the felt 0.46000 m below the emulated eyes for both inputs, two-eyed stills (`b21d3d79/emulator-seat/`). A whole hand played in that seat is NOT MEASURED: hours for each input on this machine.
+
+Line 3, now: the film of the whole hand with gags stands paused at 242 of 3,780 pictures, drawn from the older top 88738e93. A kept preview must be drawn from the frozen top, 14 to 24 hours of one drawing process here (STATED from 12.9 s a picture and what the gates take beside it). Gate 8 holds seven lines on "the last preview of a whole hand"; all seven FAIL today: there is no preview to check.
+
+Still with no owner:
+
+- The five fixed test views `sal.seat`, `hands.seat`, `vince.seat`, `donnie.seat`, `shop.things` (line 4): `src/capture/views.ts` and each unit's folder. Without them 5 of 7 unit stills cannot be made.
+- The 14 comparison images of the judged views from the frozen top (line 5): about 4 to 6 minutes a still at the film tier here.
+- The fresh reader of the reading test's four frames (line 7): a person who has not seen the game.
+- A whole hand in the emulated seat on the game's own page (line 8): a machine with a graphics card, or a night of this one.
+- Every "at the live address" of the 22 rows (21 rows name it): from this machine the host answers HTTP 403. The lead checks the address himself (B8041); `node tools/visitor.mjs`, `node tools/pagestills.mjs`, `node tools/keyboardpass.mjs` and `node tools/reviewmenu.mjs`, each with `--address <live address>`, are the tools once a machine is let in.
+- A real headset: UNKNOWN. Nobody in the build has one.
