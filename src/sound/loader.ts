@@ -173,6 +173,13 @@ export const PLAYED_AHEAD: readonly string[] = [
   // with the cards' and the money's (rank 2) and the 22 files of rank 3 above each come seven places later.
   "chair.creak",
   "cigar.draw",
+  // The three cloths (the same table, the same day): each man's own when he leans in. Of the list's order 3: last.
+  "cloth.wool",
+  "cloth.leather",
+  "cloth.satin",
+  // A man's glass set down on the felt after a sip (the same table, the same day). Of the list's order 2, so its
+  // four files stand at rank 2 and the files of rank 3 each come four places later.
+  "glass.down_felt",
 ];
 /**
  * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:
