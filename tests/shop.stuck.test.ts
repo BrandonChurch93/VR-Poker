@@ -11,13 +11,14 @@
 // They are put in the air by the test with a speed, as a thrown dart is once the hand lets go; no hand throws them
 // here. Asserted by ticks; no wall time.
 // MEASURED here too, row (2): where the table itself turns the dart back, against the room's drawn faces.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Thing, Vec3, World } from "../src/core/world";
 import { rot } from "../src/hands/math";
 import { shell } from "../src/scenes/room/index";
-import { DARTBOARD, STICK, newStickMemory, onDartboard, placeStuckInList, sticksStep, stuckDartsOf, stuckInRoom, stuckPose, turnPointTo, type StuckDart } from "../src/shop/stuck";
+import { DARTBOARD, STICK, inBull, newStickMemory, onDartboard, placeStuckInList, sticksStep, stuckDartsOf, stuckInRoom, stuckPose, turnPointTo, type StuckDart } from "../src/shop/stuck";
 import { drawnThings } from "../src/shop/things";
 
 const hz = config.clock.tickHz;
@@ -52,7 +53,7 @@ const fly = (darts: Thing[], ticks: number, tableHalf: boolean) => {
       if (tableHalf) for (const t of world.things.list) if (named.includes(t.id)) (t.where = "away"), (t.v = [0, 0, 0]);
     }
   }
-  return { world, said, hits, sounds };
+  return { world, said, hits, sounds, events: night.set.shop.dispatchedEvents().map((e) => ({ event: e.event, tick: e.raisedTick, moment: e.moment })) };
 };
 // Thrown from over the felt before the player: one at the dartboard, one at the bare back wall to its right.
 const AT_BOARD = (): Thing => dart("bought.7", [0, 1.3, 0.6], [-1.45, 2.9, -9]);
@@ -161,6 +162,36 @@ describe("a dart that sticks: the shop's half", () => {
     onCrate.p = [1.2, 0.9, 0.5];
     onCrate.v = [0, 1.5, 0];
     expect(sticksStep(w2([{ what: "hit", id: "bought.9.3", at: [1.2, 0.9, 0.5], speed: 6, on: "crate" }]), 21, hz, mem2).ask).toEqual(["bought.9.3"]);
+  });
+
+  it("(6) the bullseye, with the table's half played by the test's hand: a dart stuck within the board's painted outer bull raises use.darts.bull once, on the tick it sticks; one elsewhere in the board raises none; the share is the room's own", () => {
+    // The room paints its bull at this share of the board's radius; the shop's number is held to that line.
+    const painted = /const R_OUTER_BULL = ([0-9.]+);/.exec(readFileSync("src/scenes/room/dartboard.ts", "utf8"));
+    expect(painted, "src/scenes/room/dartboard.ts no longer says R_OUTER_BULL").not.toBeNull();
+    expect(STICK.bullShare).toBe(Number(painted![1]));
+    const bullM = DARTBOARD.radius * STICK.bullShare;
+    expect(inBull([DARTBOARD.at[0] + bullM * 0.99, DARTBOARD.at[1], 0])).toBe(true);
+    expect(inBull([DARTBOARD.at[0] + bullM * 1.01, DARTBOARD.at[1], 0])).toBe(false);
+    // Straight at the board's middle from 0.9 m, level, 12 m/s: it drops under 4 mm on the way (MEASURED below).
+    const atBull = dart("bought.7", [DARTBOARD.at[0], DARTBOARD.at[1] + 0.003, DARTBOARD.faceZ + 0.9], [0, 0.35, -12]);
+    const bull = fly([atBull], 40, true);
+    const row = stuckDartsOf(bull.world)[0] as StuckDart;
+    const tip = pointOf(row);
+    const off = Math.hypot(tip[0] - DARTBOARD.at[0], tip[1] - DARTBOARD.at[1]);
+    console.log(`MEASURED the bull: the point stands ${(off * 1000).toFixed(1)} mm from the board's middle (the bull's radius ${(bullM * 1000).toFixed(1)} mm); events ${JSON.stringify(bull.events.filter((e) => e.event.startsWith("use.darts")))}`);
+    expect(row.on).toBe("dartboard");
+    expect(row.bull).toBe(true);
+    expect(off).toBeLessThanOrEqual(bullM);
+    const raised = bull.events.filter((e) => e.event === "use.darts.bull");
+    expect(raised.length).toBe(1);
+    expect(raised[0]!.tick).toBe(row.tick);
+    // The one of row (3), in the board and off its middle: no bull, no event.
+    const off3 = fly([AT_BOARD()], 90, true);
+    expect(stuckDartsOf(off3.world)[0]!.on).toBe("dartboard");
+    expect("bull" in stuckDartsOf(off3.world)[0]!).toBe(false);
+    expect(off3.events.filter((e) => e.event.startsWith("use.darts"))).toEqual([]);
+    // With the table as it is (the test's hand does nothing): no event either.
+    expect(fly([dart("bought.7", [DARTBOARD.at[0], DARTBOARD.at[1] + 0.003, DARTBOARD.faceZ + 0.9], [0, 0.35, -12])], 40, false).events.filter((e) => e.event === "use.darts.bull")).toEqual([]);
   });
 
   it("(5) a night in which no dart flies: world.shop has no `stuck` and no `usedUp` on any of 300 ticks", () => {

@@ -18,7 +18,9 @@
 //   2. On the next tick, IF THE TABLE HAS SET THAT DART AWAY, the dart is stuck: a row of world.shop.stuck holds its
 //      id, the pose it stands at (its point STICK.deepM in what it hit, its shaft back along the way it came) and
 //      what it is in. The drawer shows it there (placeStuckInList, as the launched rocket is shown), and the sound
-//      "a dart sticks" is asked for (darts.board in the dartboard, darts.wall in anything else).
+//      "a dart sticks" is asked for (darts.board in the dartboard, darts.wall in anything else). One in the
+//      BULLSEYE (STICK.bullShare) raises `use.darts.bull` while the night is on (script/shop_events.json: "A dart
+//      the player threw sticks in the bullseye of the dartboard"; every bought dart that flies is the player's).
 //   3. IF THE TABLE HAS NOT set it away, nothing is stuck and nothing sounds: the dart goes on and bounces, as before.
 //
 // SO, TODAY: the table takes a thing named in `usedUp` away only when its ORDER is in `gone` too (MEASURED by
@@ -44,6 +46,11 @@ export const STICK = {
   halfLongM: 0.07,
   /** How far the dart's middle is from what it hit when the table says the hit, metres (half its 12 mm box). */
   hitOffM: 0.006,
+  /**
+   * The bullseye, as a share of the dartboard's radius: the outer bull of the board as the room paints it
+   * (src/scenes/room/dartboard.ts, R_OUTER_BULL; tests/shop.stuck.test.ts reads that line and holds this to it).
+   */
+  bullShare: 0.078,
 } as const;
 
 export type StuckIn = "dartboard" | "wall" | "crate" | "rail";
@@ -54,6 +61,8 @@ export interface StuckDart {
   q: Quat;
   on: StuckIn;
   tick: number;
+  /** Only on a dart in the dartboard's bullseye (its point within STICK.bullShare of the board's radius of its middle). */
+  bull?: true;
 }
 /** What is kept between ticks: where each loose dart was on the tick before, and the darts asked of the table. */
 export interface StickMemory {
@@ -69,6 +78,8 @@ const BOARD: { at: Vec3; radius: number; faceZ: number } = (() => {
 })();
 /** The dartboard as the room draws it: its middle, its radius, and where its face stands (z, toward the room). */
 export const DARTBOARD: Readonly<{ at: Vec3; radius: number; faceZ: number }> = BOARD;
+/** Whether a place (its x and y) is in the dartboard's bullseye (the outer bull and all within it). */
+export const inBull = (at: Vec3): boolean => Math.hypot(at[0] - BOARD.at[0], at[1] - BOARD.at[1]) <= BOARD.radius * STICK.bullShare;
 /** Whether a place (its x and y) is on the dartboard's round face. */
 export const onDartboard = (at: Vec3): boolean => Math.hypot(at[0] - BOARD.at[0], at[1] - BOARD.at[1]) <= BOARD.radius;
 
@@ -172,10 +183,13 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
     mem.asked.clear();
   }
   let ask: string[] = NO_IDS;
-  const asks = (t: Thing, pose: { p: Vec3; q: Quat }, on: StuckIn): void => {
+  const asks = (t: Thing, pose: { p: Vec3; q: Quat; at?: Vec3 }, on: StuckIn): void => {
     if (ask === NO_IDS) ask = [];
     ask.push(t.id);
-    mem.asked.set(t.id, { id: t.id, p: pose.p, q: pose.q, on, tick: tick + 1 });
+    const row: StuckDart = { id: t.id, p: pose.p, q: pose.q, on, tick: tick + 1 };
+    // The bullseye: where the point met the board's face.
+    if (on === "dartboard" && pose.at && inBull(pose.at)) row.bull = true;
+    mem.asked.set(t.id, row);
   };
   const wasOf = (t: Thing): Vec3 | null => {
     const from = mem.was.get(t.id);

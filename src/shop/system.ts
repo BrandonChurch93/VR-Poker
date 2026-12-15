@@ -734,7 +734,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
 
       // The darts (src/shop/stuck.ts): one that hit hard and straight is asked of the table; one the table has set away is stuck.
       const darts = sticksStep(world, safeTick, engine.config.clock.tickHz, stickMemory);
-      if (darts.ask.length > 0 || darts.stuck.length > 0) engine.dartsOfTick(darts.ask, darts.stuck, STICK.most);
+      if (darts.ask.length > 0 || darts.stuck.length > 0) engine.dartsOfTick(darts.ask, darts.stuck, STICK.most, !gate.nightOver);
 
       // The table's count is taken on every tick, said or not: a peanut eaten once the night is over is never said.
       peanutsEatenSeen = peanutsEatenCount(world);

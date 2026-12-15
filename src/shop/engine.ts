@@ -666,10 +666,12 @@ export class ShopEngine {
    * The darts of this tick (src/shop/stuck.ts, sticksStep). `ask`: bought darts that hit the wall, a crate or the
    * rail hard and straight enough: named to the table in world.shop.usedUp on this tick. `stuck`: the ones asked on
    * the tick before that the table has set away: kept in world.shop.stuck, and "a dart sticks" is asked for from
-   * where the dart is (darts.board in the dartboard, darts.wall in anything else). No event, no temper. `most`: how
-   * many stuck darts the world keeps (STICK.most of src/shop/stuck.ts, handed in by the caller).
+   * where the dart is (darts.board in the dartboard, darts.wall in anything else); one in the bullseye raises
+   * `use.darts.bull` as the use `throw_board` does (its temper is 0). `most`: how
+   * many stuck darts the world keeps (STICK.most of src/shop/stuck.ts, handed in by the caller). `nightOn`: false once
+   * the night is over (a bullseye then raises nothing).
    */
-  dartsOfTick(ask: readonly string[], stuck: readonly StuckDart[], most: number): void {
+  dartsOfTick(ask: readonly string[], stuck: readonly StuckDart[], most: number, nightOn = true): void {
     this.dartsMost = Math.max(1, Math.floor(most));
     for (const id of ask) if (!this.dartsAsk.includes(id)) this.dartsAsk.push(id);
     if (stuck.length === 0) return;
@@ -677,6 +679,9 @@ export class ShopEngine {
     for (const row of stuck) {
       this.dartsNew.push(row);
       this.sounds.push({ id: row.on === "dartboard" ? "darts.board" : "darts.wall", tick, source: `${THING_SOURCE}${row.id}` });
+      // In the bullseye, while the night is on: the event of the use `throw_board` with a bullseye by the player
+      // (src/shop/items.ts), without that use's own sound (the dart's is asked for above).
+      if (row.bull === true && nightOn) this.resolveEffectEvents({ events: [{ event: "use.darts.bull" }], sounds: [], notes: [] });
     }
   }
 
