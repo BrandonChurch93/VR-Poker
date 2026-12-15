@@ -154,8 +154,8 @@ export const MEN_SKIN_GRADE: Readonly<Record<"sal" | "vince" | "donnie", MenSkin
     mouthBox: [0.0, -0.072, 0.048, 0.058, 0.032, 0.075],
   },
   vince: {
-    // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
-    grade: [0.38, 0.84, 1.11],
+    // Warm olive-tan clay matching Vince's hands and V1/V3 (replaces cold blue-grey [0.38, 0.84, 1.11]).
+    grade: [0.47, 0.79, 0.69],
     roughMin: 0.95,
     feltStrength: 0.419,
     feltStrengthFilm: 0.533,
