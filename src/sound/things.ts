@@ -30,17 +30,27 @@
 // lighter's flame is up"): true from the tick the player works the lighter in his hand, false again when the
 // extinguisher puts it out (src/shop/items.ts), and the shop gives no sound to either. Here the wheel is
 // struck on the tick the row turns true (lighter.strike: "the wheel is struck and the flame catches"), at the
-// lighter itself, so that the mix follows it in the hand. NOT HERE: lighter.flame ("while the lighter burns"),
-// a loop: a loop is stopped by a stop row when its source stops (the lead's B3535 (3);
-// tests/livesound.looprows.test.ts holds every night of the shop's gags to a stop row), and nothing in the shop
-// puts the flame out but the extinguisher, so the loop would run from the first working of the lighter to the
-// night's end. It stays planned until the shop shuts the lighter. Nor lighter.open and lighter.close (the
-// lighter is shown with its lid open and nothing shuts it) and lighter.miss (every working of it lights it).
+// lighter itself, so that the mix follows it in the hand.
+//
+// THE FLAME AND THE LID SHUT (later that day, when the shop shut the lighter: its row turns false on the tick
+// the hand that held the lighter lit lets go of it, the shop builder's ce8a77b9, src/shop/hears.ts). A loop
+// is one looped voice with a key and a stop row when its source stops (the lead's B3535 (3);
+// tests/livesound.looprows.test.ts holds every night of the shop's gags to a stop row), so:
+//   lighter.flame ("while the lighter burns; very quiet"): started when the flame is up AND a hand holds that
+//     lighter, at the lighter, under the key `lighter.flame`, at its file's own level (the file was made very
+//     quiet; force 1, less the level's spread); stopped by a stop row on the first tick either is no longer
+//     so. A flame a script raised with no hand on a lighter gets no loop: nothing would stop it (the shop
+//     shuts only a lighter a hand held).
+//   lighter.close ("the lid snaps shut"): on the tick the shop's row turns false, at the lighter that burned,
+//     unless the extinguisher is blasting on that tick (world.shop.blast with no end yet): the blast puts the
+//     flame out and shuts no lid.
+// NOT HERE: lighter.open ("the lid flips open": the world has no tick for the lid ahead of the flame; the
+// lighter is drawn with its lid open) and lighter.miss (every working of it lights it).
 //
 // MEASURED in Node with the table's own step (tests/sound.things.test.ts). How any of it sounds, and a
 // headset: UNKNOWN.
 import type { Ctx, SoundEvent, Thing, ThingHappening, Vec3, World } from "../core/world";
-import { sounding } from "./log";
+import { isSounding, quiet, sounding } from "./log";
 
 export interface ThingSound {
   /** What happened to the thing (the table's word). */
@@ -240,15 +250,46 @@ export const litLighter = (world: Readonly<World>): Thing | null => {
 
 /** Whether the flame was up at the last step, by the log the strike is written in. */
 const flameWasUp = new WeakMap<object, boolean>();
+/** The source the lighter's last row was written at, by the same log: where the lid shuts. */
+const flameWasAt = new WeakMap<object, string>();
 
-/** Called once a tick by the sound system, after the shop has stepped. Returns the row it wrote, or null. */
+/** The flame's loop comes up and goes down over so many seconds (a starting number: the stop's own fade, src/sound/tuning.ts stopFadeSeconds). */
+export const FLAME_FADE_SECONDS = 0.05;
+
+/** The key of the flame's loop: one looped voice, stopped by a stop row under this key. */
+export const FLAME_KEY = "lighter.flame";
+
+const held = (t: Thing | null): t is Thing => !!t && (t.heldBy === "left" || t.heldBy === "right");
+
+/**
+ * Called once a tick by the sound system, after the shop has stepped. Returns the wheel's row when it was struck
+ * on this tick, or null; the flame's loop, its stop row and the lid's shut are written into the log beside it.
+ */
 export const stepLighter = (world: World, ctx: Ctx): SoundEvent | null => {
   const log = world.sound.events;
   const lit = world.shop?.lighterLit === true;
   const was = flameWasUp.get(log) === true;
   if (lit !== was) flameWasUp.set(log, lit);
-  if (!lit || was) return null;
-  const lighter = litLighter(world);
-  // With no lighter in the room (a made-up world) the wheel is struck at the player's place.
-  return sounding(world, ctx, { id: "lighter.strike", source: lighter ? `thing:${lighter.id}` : "seat:You" }) ?? null;
+  const lighter = lit ? litLighter(world) : null;
+  let struck: SoundEvent | null = null;
+  if (lit && !was) {
+    // With no lighter in the room (a made-up world) the wheel is struck at the player's place.
+    const source = lighter ? `thing:${lighter.id}` : "seat:You";
+    flameWasAt.set(log, source);
+    struck = sounding(world, ctx, { id: "lighter.strike", source }) ?? null;
+  }
+  // The flame's loop: while the flame is up and a hand holds that lighter.
+  const burning = isSounding(world, FLAME_KEY);
+  if (!burning && held(lighter)) {
+    const source = `thing:${lighter.id}`;
+    flameWasAt.set(log, source);
+    sounding(world, ctx, { id: "lighter.flame", key: FLAME_KEY, source, force: 1, fadeTicks: Math.max(1, Math.round(FLAME_FADE_SECONDS * ctx.clock.tickHz)) });
+  } else if (burning && !held(lighter)) quiet(world, ctx, FLAME_KEY, FLAME_FADE_SECONDS);
+  // The lid shut: the shop's row went false and the extinguisher is not what put the flame out.
+  if (was && !lit) {
+    const blast = world.shop?.blast;
+    const blasting = !!blast && blast.until === null;
+    if (!blasting) sounding(world, ctx, { id: "lighter.close", source: flameWasAt.get(log) ?? "seat:You" });
+  }
+  return struck;
 };

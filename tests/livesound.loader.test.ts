@@ -185,7 +185,7 @@ describe("the order of loading", () => {
     const ofAThing = ["src/sound/things.ts", "src/sound/peanut.ts", "src/sound/peanutman.ts"];
     const looseThing = table.filter((r) => r.plays.some((p) => ofAThing.includes(p.file)) && r.plays.every((p) => ofAThing.includes(p.file) || p.file.startsWith("src/shop/"))).map((r) => r.id);
     expect([...looseThing].sort()).toEqual([...PLAYED_BY_A_LOOSE_THING].sort());
-    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(22); // 19 until the lighter's wheel (stepLighter), 20 until a peanut on a man, Dec 15, 2026
+    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(24); // 19 until the lighter's wheel (stepLighter), 20 until a peanut on a man, 22 until the lighter's flame and lid shut, Dec 15, 2026
     for (const id of PLAYED_BY_A_LOOSE_THING) {
       expect(planned.has(id), id).toBe(false);
       expect(PLAYED_AHEAD, id).not.toContain(id);

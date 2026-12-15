@@ -306,7 +306,7 @@ describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
     // jacket (peanut.head, peanut.leather) is read from the table's "hit" row in src/sound/peanutman.ts
     // (tests/sound.peanutman.test.ts; Dec 15, 2026).
     for (const id of PLAYED_BY_A_LOOSE_THING) {
-      expect(IDS.has(id) || ["peanut.bowl", "lighter.strike", "peanut.head", "peanut.leather"].includes(id), id).toBe(true);
+      expect(IDS.has(id) || ["peanut.bowl", "lighter.strike", "lighter.flame", "lighter.close", "peanut.head", "peanut.leather"].includes(id), id).toBe(true);
       expect(PLAYED_AHEAD, id).not.toContain(id);
       expect(loadRank(id, "sound").ahead, id).toBeUndefined();
     }
