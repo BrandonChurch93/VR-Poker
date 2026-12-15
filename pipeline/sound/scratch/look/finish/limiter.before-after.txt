@@ -16,4 +16,11 @@ No fault (the page's guard: the true peak against the page's limit, the highest 
 
 THE TESTS, SEEN RED FIRST (tests/livesound.browser.test.ts, tests/livesound.peaks.test.ts, with limiterUnderDb 0): 6 failed, 30 passed of 36. With 0.35: 36 of 36.
 The made-up worst cases through the page's guard, true peak, before and after: D1.r01 -0.997 to -1.256 dB; B2.15 tick 20 -0.947 to -1.294; B2.15 tick 177 -0.957 to -1.305; A10.37 tick 20 -0.990 to -1.340; A10.37 tick 177 -0.989 to -1.339; a 997 Hz tone at +12 dB -0.994 to -1.344.
-What it holds: this take and these cases. A whole night through the page by this tool: not run here, UNKNOWN. A headset: UNKNOWN. Nothing is called MET.
+What it holds: this take, these cases and the three nights below. A headset: UNKNOWN. Nothing is called MET.
+
+THREE WHOLE NIGHTS THROUGH THE PAGE, AFTER (0.35). MEASURED Dec 15, 2026, 1:48 to 1:52 AM MT, on 8bcc9e73: nightguard.mjs --seeds N --take-only --stand-up makes the take (the list read), then npm run sound:takepeak -- --take FILE --stand-up. Each exit 0.
+Seed 1987 (34.0 min, 3,658 sound rows): true peak -1.020 dB, highest sample -1.349998 dB, -17.69 LUFS, 180 holds.
+Seed 2 (19.9 min, 2,079 rows): true peak -1.035 dB, highest sample -1.349997 dB, -17.43 LUFS, 128 holds.
+Seed 3 (28.3 min, 3,046 rows): true peak -1.084 dB, highest sample -1.349997 dB, -17.77 LUFS, 159 holds.
+The thinnest room is 0.020 dB. It is held by measure on these takes, not by construction: a new take can stand higher.
+TRIED AND NOT KEPT: 0.5 on the review hand gives true peak -1.204 dB and -20.867 LUFS, 0.117 LUFS quieter than before the mend (over 0.1).
