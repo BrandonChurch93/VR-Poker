@@ -1286,3 +1286,19 @@ a read of my own logs in /dev/shm/b6986 by node (the seconds of tests/copy.seate
 inside the unit whole of Dec 12), a grep of imports that reach outside src (config, script, sound, tools,
 and 3 files under pipeline/ and audio/), sums of sizes by `git ls-tree -r -l`; (iii) one recursive grep of
 my notes ran over 10 s and was let end.
+
+## Clock read 5:27:35 PM MT, Dec 14 — B7998 (3)(a): the staging paper, no start
+
+/ free 1,690 MB. Paper: `kit/notes/whole_game_join_tools/b7773/b7998_staging_refused_sentence_trial.md`
+(12 lines). The one `git apply --check -p1` named in 8a2dcebebc1453c58cb2125b64eb8d54cb4cc1fe was made
+after that push, in the standing tree: exit 0; status 0 lines after; HEAD 07307998cb2e. MISS: a
+`git apply --stat` of the same diff was made beside it and was not named (it writes nothing: 4 files, 8
+insertions, 5 deletions).
+Machine as read at 5:25 PM: / 1,690 MB free of 25,189; /dev/shm 3,553 MB free; /tmp is the same disk as /;
+MemAvailable 6,345 MB; three work trees (the standing tree at 07307998 detached; the notes tree; /tmp/wt/m3
+at 07307998 on wg-n7, status 0, node_modules a link); 0 chrome.
+What the staging rests on, MEASURED from my own record: tsc 8.16 s (Dec 12) and 8.631 s (Dec 14);
+tests/copy.seated.test.ts 20.7 s, 3 rows, inside the unit whole of Dec 12; tests/page.test.ts: NO reading
+of mine (16 rows; 14 with a limit of 120,000 ms, 1 of 60,000, 1 of the project's 30,000; its beforeAll
+120,000). Against my forecast: MISSED: I forecast a second worktree; the paper names the standing tree,
+because a part tree risks a red of the folder's own and a whole tree does not fit the disk.
