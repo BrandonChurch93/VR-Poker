@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const ROOT = process.env.CLEAN_ROOT || "/dev/shm/b8000_clean";
-const OUT = process.env.OUT_DIR || "/tmp/b8008_cap_out";
+const OUT = process.env.OUT_DIR || "/dev/shm/b8023_out";
 const TAG = process.argv[2] || "kept";
 const LIGHTS_PFX = process.argv[3] || null;
 mkdirSync(OUT, { recursive: true });
@@ -19,7 +19,7 @@ for (const [rel, want] of Object.entries(rec.sha256)) {
   if (!ok) process.exit(1);
 }
 
-const { launch } = await import(resolve(ROOT, "tools/lib/browser.mjs"));
+const { launch, closeBrowser } = await import(resolve(ROOT, "tools/lib/browser.mjs"));
 const port = 4810 + Math.floor(Math.random() * 150);
 const srv = spawn(
   join(ROOT, "node_modules/.bin/vite"),
@@ -37,7 +37,7 @@ for (let i = 0; i < 60; i++) {
 }
 if (!ready) { srv.kill("SIGKILL"); throw new Error(`Vite failed on ${port}`); }
 
-const browser = await launch();
+const { browser } = await launch({ width: 1280, height: 720 });
 try {
   for (const tier of ["rough", "film"]) {
     const page = await browser.newPage();
@@ -55,6 +55,6 @@ try {
     await page.close();
   }
 } finally {
-  await browser.close().catch(() => {});
+  await closeBrowser(browser);
   srv.kill("SIGTERM");
 }
