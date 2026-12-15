@@ -1346,3 +1346,20 @@ before it (rule 3); the status was read after it (0 lines) and the 15 OK is read
 file of that folder was touched; (ii) named and NOT made: the grep of my notes for "B6252 (5)", "M2",
 "B3976", "B3997" (my page and prints held them), red_rows l.40 to 60 and l.100 to 130, the reload test's
 own lines at the top (taken from my page's foot, not read again).
+
+## Clock read 5:30:20 PM MT, Dec 14 — (1956) sent at 5:30:04 PM; reads NAMED for the paper of B8002 (4), before they are made
+
+(1956) sent HIGH to the lead, clock read 5:30:04 PM: the reload paper, misses first, no start.
+B8002 (4): one paper of at most 8 lines: the smallest form for a limit of time on the wait for the head's
+place, with one sentence drawn when it passes, as a patch on paper; the files and whose; whether any test
+of record would see it.
+READS NAMED, all at 07307998 by `git show 07307998:<file> | sed -n` and bounded `git grep`, none a run:
+src/capture/api.ts l.395 to 420 and l.480 to 600 (the live loop, the wait at l.511 to 515, drawHeadset)
+and l.890 to 960 (the session's begin and end); src/core/headset.ts whole head (l.1 to 180);
+src/core/contexthold.ts whole (how the 5 s there is kept and how the session is ended by it);
+src/main.ts l.430 to 480; src/ui/page/page.ts l.160 to 230; src/copy.ts l.95 to 115; src/core/world.ts
+l.1120 to 1145; a grep in src for "getViewerPose", "onSessionEnd", "endSession", "session.end(" by
+named folders (src/core, src/capture, src/ui, src/main.ts); a grep in tests/ of the file NAMES only
+(`git grep -l`) for "getViewerPose", "viewerPose", "noSession", "pose" joined with "headset", then the
+lines of at most three such files where the made-up session gives or holds back the head's place;
+tools/lib (the emulator's file, if tests name one) by its head. No fetch, no checkout, no start.
