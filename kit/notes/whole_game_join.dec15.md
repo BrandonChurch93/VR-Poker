@@ -195,3 +195,10 @@
 - Red files: shop.flareglow.browser 1, men.pacestep 2, scene.donnie.mouth-inside 1, tools.media 1, world.donnie.eyewhite 2, table.loosesteps 1 (each red on the top 68f01c26); world.donnie.forehead-r240.browser 1 (beside a worker); world.donnie.laugh-lip-r255.browser 2 (browser closed after 29 s). The last two run alone now.
 - MEASURED: n35 deb6068b2d33 = n34 + the gates' 5089fcb7d, cut 2:45 PM, on scratch/joiner-n35-candidate. UNTESTED.
 - To come: Donnie head mend 10 9bbc75f376ec (3:08 PM).
+
+## 3:16 PM Dec 15: top pushed 99d370ca73d0; n36 in test
+- MEASURED: agent/whole-game-upper = 99d370ca73d0f6cd7a03affc5dd9e8f6a0116150, pushed 3:13 PM as a fast-forward of 68f01c26; guard 0 lines, 15 OK.
+- MEASURED on it: 421 files, 413 exit 0; 4,355 passed, 11 failed, 4 skipped, 17 expected fail; build exit 0; tsc exit 0. Red files as on 68f01c26: shop.flareglow.browser 1, men.pacestep 2, scene.donnie.mouth-inside 1, world.donnie.eyewhite 2, table.loosesteps 1, tools.media 1. forehead-r240.browser and laugh-lip-r255.browser red beside a worker, 2 of 2 each alone.
+- Parts: 1,478 of 1,838; 360 stand-in rows. Mails (1993) 3:10 PM, (1994) 3:13 PM; the top named to 9 builders.
+- Disk: loose git objects packed in 9 batches, 1,070 to 1,631 MB free.
+- n36 08d54891b2cb = top + third reader offer 12 + head mends 9, 10 + gates 5089fcb7d: build exit 0; make-parts --check OK (359 stand-in rows); parts 1,479 of 1,838 (hands 21 of 27). Run of 436 files begun 3:16 PM.
