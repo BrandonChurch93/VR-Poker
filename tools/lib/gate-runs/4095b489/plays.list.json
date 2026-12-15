@@ -1,0 +1,341 @@
+{
+  "file": "/home/user/workspace/VR-Poker/FILMING.md",
+  "timed": "the list read",
+  "listRead": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+  "addresses": 35,
+  "played": 35,
+  "rows": [
+    {
+      "address": "?mode=capture&tier=film&w=1920&h=1080&preset=hand.whole&seed=1987&captions=0",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.whole, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?mode=capture&tier=film&w=1920&h=1080&preset=hand.deal&line=E2.02&captions=0",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.deal, seed 1987",
+        "line E2.02 said at tick 4026"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=night.first",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.first, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=night.later",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.later, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=night.later-after-bust",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.later-after-bust, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=hand.ante",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.ante, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=hand.deal",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.deal, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=hand.before-draw",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.before-draw, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=hand.draw",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.draw, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=hand.after-draw",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.after-draw, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=hand.showdown",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.showdown, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=hand.pot",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.pot, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=hand.whole",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.whole, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=review.hand",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset review.hand, seed 27"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=keys.offer",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset keys.offer, seed 3"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=keys.hand",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset keys.hand, seed 3"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=shop.card.in-hand",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset shop.card.in-hand, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=shop.card.held",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset shop.card.held, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=shop.card.where-it-lies",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset shop.card.where-it-lies, seed 1987"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=hand.deal&line=E2.02",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.deal, seed 1987",
+        "line E2.02 said at tick 4026"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=night.later&line=A1.01&captions=0",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.later, seed 1987",
+        "line A1.01 said at tick 0"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=hand.before-draw&cards=As,Ks,Qs,Js,10s",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset hand.before-draw, seed 1987",
+        "cards 10s 11s 12s 13s 14s dealt to the player by tick 4417"
+      ],
+      "ticks": 120
+    },
+    {
+      "address": "?preset=night.first&seed=1987&cards=As,Kd,10h,9c,2s",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.first, seed 1987",
+        "cards 10h 13d 14s 2s 9c dealt to the player by tick 4027"
+      ],
+      "ticks": 4027
+    },
+    {
+      "address": "?gag=buy.card",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.first, seed 1987",
+        "gag buy.card: 1 presses taken, its event raised"
+      ],
+      "ticks": 840
+    },
+    {
+      "address": "?gag=buy.short",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.first, seed 1987",
+        "gag buy.short: 5 presses taken, its event raised"
+      ],
+      "ticks": 2580
+    },
+    {
+      "address": "?gag=buy.again",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.first, seed 1987",
+        "gag buy.again: 2 presses taken, its event raised"
+      ],
+      "ticks": 1800
+    },
+    {
+      "address": "?gag=buy.lighter",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.first, seed 1987",
+        "gag buy.lighter: 1 presses taken, its event raised"
+      ],
+      "ticks": 1140
+    },
+    {
+      "address": "?preset=shop.lighter",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset shop.lighter, seed 1987",
+        "gag buy.lighter: 1 presses taken, its event raised"
+      ],
+      "ticks": 1140
+    },
+    {
+      "address": "?preset=night.later&gag=buy.flare",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.later, seed 1987",
+        "gag buy.flare: 1 presses taken, its event raised"
+      ],
+      "ticks": 1140
+    },
+    {
+      "address": "?gag=use.darts.bull",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.first, seed 1987",
+        "gag use.darts.bull: 2 presses taken, its event raised"
+      ],
+      "ticks": 1200
+    },
+    {
+      "address": "?preset=gag.use.darts.bull",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset gag.use.darts.bull, seed 1987",
+        "gag use.darts.bull: 2 presses taken, its event raised"
+      ],
+      "ticks": 1200
+    },
+    {
+      "address": "?gag=hands.slap.sal",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.first, seed 1987",
+        "gag hands.slap.sal: 1 presses taken, its event raised"
+      ],
+      "ticks": 840
+    },
+    {
+      "address": "?preset=gag.hands.slap.sal",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset gag.hands.slap.sal, seed 1987",
+        "gag hands.slap.sal: 1 presses taken, its event raised"
+      ],
+      "ticks": 840
+    },
+    {
+      "address": "?gag=temper.sal.2",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset night.first, seed 1987",
+        "gag temper.sal.2: 2 presses taken, its event raised"
+      ],
+      "ticks": 1080
+    },
+    {
+      "address": "?preset=gag.temper.sal.2",
+      "ok": true,
+      "why": [],
+      "played": [
+        "preset gag.temper.sal.2, seed 1987",
+        "gag temper.sal.2: 2 presses taken, its event raised"
+      ],
+      "ticks": 1080
+    }
+  ]
+}

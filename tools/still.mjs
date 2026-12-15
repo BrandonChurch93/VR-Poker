@@ -8,6 +8,7 @@ import { join, relative, resolve } from "node:path";
 import { args, formatOf, openPage, pngOf, now, seconds, writeRecord } from "./lib/page.mjs";
 import { root, config, workDir } from "./lib/paths.mjs";
 import { costWords, shapesWords } from "./lib/words.mjs";
+import { viewRefusal } from "./lib/stillview.mjs";
 
 const a = args();
 const cfg = config();
@@ -31,6 +32,8 @@ try {
     await window.vrPoker.loadTake(t.text);
     return { sha256: t.sha256, ticks: t.ticks, bytes: t.bytes };
   }, { preset, seed });
+  const refused = viewRefusal(view, await page.evaluate(() => window.vrPoker.info().views));
+  if (refused) throw new Error(refused);
   if (diagnostic !== "none") await page.evaluate((d) => window.vrPoker.setDiagnostic(d), diagnostic);
   const started = now();
   const dataUrl = await page.evaluate(({ view, frame }) => window.vrPoker.still(view, frame), { view, frame });

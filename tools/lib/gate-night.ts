@@ -1,4 +1,4 @@
-// npx tsx tools/lib/gate-night.ts [--mode capture|autopilot] [--seeds 1,2,3] [--out FILE.json] [--ceiling TICKS]
+// npx tsx tools/lib/gate-night.ts [--mode capture|autopilot] [--seeds 1,2,3] [--out FILE.json] [--ceiling TICKS] [--timed list|silent]
 // A whole night by the scripted (made-up) player, played to its end, for tools/gate.mjs (kit/08-BUILD-ORDER.md,
 // Phase 7: "the scripted whole night plays to its end in `capture`"; kit/09-QA-GAUNTLET.md, row 10: "A whole night
 // by the scripted player, three seeds, in `capture` and in `autopilot`": "Plays to its end; no stuck turn; no line
@@ -9,12 +9,16 @@
 // "No line twice against the rules of the script": every line the talk starts (world.talk.started, read on every
 // tick) is kept, and two rules of kit/11-TALK.md are read from them as src/talk/check.ts reads them: no line twice
 // back to back, no `repeat: once` line twice in a night. The script's other rules stay with the talk's own tests.
+// The night is the PAGE's: the sound's list is read first (src/sound/testing/listread.ts, readTheList), as the page
+// does before a night, so a line lasts its voice file's length. --timed silent asks for Node's old night, where
+// every line lasts its silent length: another night, with other ticks, that the gate does not take for the game's.
 // Ticks are the game's own; no wall clock is read but to print how long the measure took. No browser, nothing drawn.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { config } from "../../src/core/config";
 import type { Mode, World } from "../../src/core/world";
 import { startNight } from "../../src/capture/worldtake";
+import { readTheList, silentLengths } from "../../src/sound/testing/listread";
 import { MOMENTS } from "../../src/talk/data";
 
 /** The lines the script lets be said once a night (kit/11-TALK.md, section 4, rule 5: `repeat: once`). */
@@ -122,7 +126,7 @@ export const playNight = (seed: number, mode: Mode, ceiling = CEILING_TICKS): Ni
 
 export const nightOk = (n: NightResult): boolean => n.ended && !n.stuck && n.cardsWrong === null && n.cardTicks > 0 && n.linesSaid > 0 && n.linesTwice.length === 0 && n.threw === null;
 
-const main = () => {
+const main = async () => {
   const arg = (name: string) => {
     const i = process.argv.indexOf(name);
     return i > 0 ? process.argv[i + 1] : undefined;
@@ -131,6 +135,13 @@ const main = () => {
   const seeds = (arg("--seeds") ?? String(config.seed ?? 1)).split(",").map(Number).filter(Number.isFinite);
   const ceiling = Number(arg("--ceiling") ?? CEILING_TICKS);
   const out = arg("--out");
+  const timedAsked = arg("--timed") ?? "list";
+  if (timedAsked !== "list" && timedAsked !== "silent") {
+    console.error("--timed is list (the page's night, the default) or silent.");
+    process.exit(2);
+  }
+  const read = timedAsked === "list" ? await readTheList() : silentLengths();
+  console.log(read.said);
   const nights = seeds.map((s) => playNight(s, mode, ceiling));
   for (const n of nights) {
     const ok = nightOk(n);
@@ -138,8 +149,8 @@ const main = () => {
   }
   if (out) {
     mkdirSync(dirname(resolve(out)), { recursive: true });
-    writeFileSync(resolve(out), JSON.stringify({ what: "gate-night", mode, tickHz: config.clock.tickHz, ceilingTicks: ceiling, stuckTicks: STUCK_TICKS, nights }, null, 1) + "\n");
+    writeFileSync(resolve(out), JSON.stringify({ what: "gate-night", mode, timed: read.timed, listRead: read.said, tickHz: config.clock.tickHz, ceilingTicks: ceiling, stuckTicks: STUCK_TICKS, nights }, null, 1) + "\n");
   }
   process.exit(nights.length > 0 && nights.every(nightOk) ? 0 : 1);
 };
-if (process.argv[1] && /gate-night\.ts$/.test(process.argv[1])) main();
+if (process.argv[1] && /gate-night\.ts$/.test(process.argv[1])) void main();

@@ -33,9 +33,11 @@ import { config } from "../../src/core/config";
 import type { Mode } from "../../src/core/world";
 import type { ManName } from "../../src/game/events";
 import { startNight } from "../../src/capture/worldtake";
+import { countTimed, readTheList, silentLengths, LIST_READ, SILENT_LENGTHS } from "../../src/sound/testing/listread";
 import { eyesView, rectOfBox, rectOfPlacement, turn, viewRect, type Box, type Rect, type SeatView } from "../../src/ui/placer";
 import { faceBox, playerCardsBox } from "../../src/ui/system";
 import { ui } from "../../src/ui/tuning";
+import { wordTimesOf } from "../../src/talk/captions";
 
 const MEN: readonly ManName[] = ["Sal", "Vince", "Donnie"];
 /** The longest a night may run before it is called not ended, in ticks (two hours of the game's time). */
@@ -52,6 +54,11 @@ export interface Fault {
 export interface CaptionNight {
   seed: number;
   mode: string;
+  /** How the night's lines were timed: "the list read" (the page's night: a line lasts its voice file's length) or
+   *  "silent lengths" (Node's old night, no list read: another night, with other ticks). src/sound/testing/listread.ts. */
+  timed: string;
+  /** Lines of the script that last a voice file's length in this process (0 with silent lengths). */
+  linesTimed: number;
   /** True when the night was started with the capture switch (captions off). */
   switchedOff: boolean;
   ended: boolean;
@@ -84,7 +91,7 @@ export interface CaptionNight {
   wallSeconds: number;
   threw: string | null;
 }
-export const emptyNight = (seed: number, mode: string): CaptionNight => ({ seed, mode, switchedOff: false, ended: false, ticks: 0, onAtStart: false, linesSaid: 0, linesDrawn: 0, neverDrawn: [], captionTicks: 0, drawnTicks: 0, faceBoxTicks: 0, cardsBoxTicks: 0, faults: {}, lateTicks: 0, earlyTicks: 0, staysTicks: 0, leavesEarlyTicks: 0, outOfStep: {}, wallSeconds: 0, threw: null });
+export const emptyNight = (seed: number, mode: string): CaptionNight => ({ seed, mode, timed: SILENT_LENGTHS, linesTimed: 0, switchedOff: false, ended: false, ticks: 0, onAtStart: false, linesSaid: 0, linesDrawn: 0, neverDrawn: [], captionTicks: 0, drawnTicks: 0, faceBoxTicks: 0, cardsBoxTicks: 0, faults: {}, lateTicks: 0, earlyTicks: 0, staysTicks: 0, leavesEarlyTicks: 0, outOfStep: {}, wallSeconds: 0, threw: null });
 
 const over = (a: Rect, b: Rect): boolean => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
 const degrees = (tangent: number) => (Math.atan(tangent) * 180) / Math.PI;
@@ -152,10 +159,21 @@ export const faultsOf = (view: Rect, rect: Rect | null, faces: readonly { man: s
   return out;
 };
 
+/**
+ * The tick a line's caption is owed from. "In step with the voice": the tick the line's first word starts in its
+ * voice file, where the sound gives checked word times (a sneeze or a laugh may sound before the word); "with its
+ * silent timing": the tick the line starts. Never after the line's end. Pure.
+ */
+export const owedTick = (startTick: number, endTick: number, firstWordSeconds: number | null, tickHz: number): number =>
+  firstWordSeconds === null ? startTick : Math.min(endTick, startTick + Math.round(firstWordSeconds * tickHz));
+
 export const measureNight = (seed: number, o: { mode?: Mode; ceiling?: number; captions?: boolean } = {}): CaptionNight => {
   const mode = o.mode ?? "capture";
   const r = emptyNight(seed, mode);
   r.switchedOff = o.captions === false;
+  // Which night this is, read from the sound itself and not from what was asked.
+  r.linesTimed = countTimed().linesTimed;
+  r.timed = r.linesTimed ? LIST_READ : SILENT_LENGTHS;
   const began = Date.now();
   try {
     const night = startNight({ preset: "night.first", seed, mode, autoplay: true, ...(o.captions === false ? { captions: false } : {}) });
@@ -163,7 +181,7 @@ export const measureNight = (seed: number, o: { mode?: Mode; ceiling?: number; c
     r.onAtStart = world.ui.captionsOn;
     const ceiling = o.ceiling ?? CEILING_TICKS;
     // A line said: when it started, when it ends, and the first and last tick its caption was in the world.
-    const lines = new Map<string, { lineId: string; start: number; end: number; first: number | null; last: number | null; drawn: boolean; spoken: number }>();
+    const lines = new Map<string, { lineId: string; start: number; owed: number; end: number; first: number | null; last: number | null; drawn: boolean; spoken: number }>();
     const open = new Map<string, string>(); // lineId -> the key of its saying that is still open
     while (!world.game.over && r.ticks < ceiling) {
       night.engine.step(1);
@@ -171,7 +189,7 @@ export const measureNight = (seed: number, o: { mode?: Mode; ceiling?: number; c
       for (const l of world.talk.started) {
         if (l.what !== "line") continue;
         const key = `${l.lineId}@${l.startTick}`;
-        lines.set(key, { lineId: l.lineId, start: l.startTick, end: l.cutTick ?? l.endTick, first: null, last: null, drawn: false, spoken: l.startTick });
+        lines.set(key, { lineId: l.lineId, start: l.startTick, owed: owedTick(l.startTick, l.endTick, wordTimesOf(l.lineId)?.[0]?.start ?? null, config.clock.tickHz), end: l.cutTick ?? l.endTick, first: null, last: null, drawn: false, spoken: l.startTick });
         open.set(l.lineId, key);
       }
       // A line that another line cuts leaves world.talk.speaking on the tick of the cut: its end is then the last
@@ -246,8 +264,8 @@ export const measureNight = (seed: number, o: { mode?: Mode; ceiling?: number; c
         r[name] = by;
         r.outOfStep[name.replace(/Ticks$/, "")] = { lineId: l.lineId, tick };
       };
-      most("lateTicks", l.first - l.start, l.first);
-      most("earlyTicks", l.start - l.first, l.first);
+      most("lateTicks", l.first - l.owed, l.first);
+      most("earlyTicks", l.owed - l.first, l.first);
       if (l.end <= world.tick) {
         most("staysTicks", l.last - l.end, l.last);
         most("leavesEarlyTicks", l.end - l.last, l.last);
@@ -269,7 +287,7 @@ export const captionNightOk = (n: CaptionNight): boolean => {
 
 const num = (n: number) => n.toLocaleString("en-US");
 export const captionLine = (n: CaptionNight): string => {
-  const head = `${captionNightOk(n) ? "PASS" : "FAIL"}  seed ${n.seed}, ${n.mode}: `;
+  const head = `${captionNightOk(n) ? "PASS" : "FAIL"}  seed ${n.seed}, ${n.mode}, ${n.timed}: `;
   if (n.threw) return `${head}threw: ${n.threw}`;
   const end = n.ended ? `the night ended at tick ${num(n.ticks)}` : `the night did NOT end in ${num(n.ticks)} ticks`;
   if (n.switchedOff) return `${head}${end}; with the capture switch (${config.captions.captureSwitch}) ${num(n.linesSaid)} lines were said and ${num(n.captionTicks)} caption-ticks were in the world`;
@@ -281,11 +299,11 @@ export const captionLine = (n: CaptionNight): string => {
     `; ${num(n.drawnTicks)} of ${num(n.captionTicks)} caption-ticks drawn (${num(n.captionTicks - n.drawnTicks)} with no free place); ` +
     (faults.length ? faults.join("; ") : "0 outside the view, 0 over a man's face, 0 over the player's cards") +
     `; measures, not faults: over the rectangle of a man's whole face box, corners and all, in ${num(n.faceBoxTicks)} ticks; over the one box around all the player's cards, air and all, in ${num(n.cardsBoxTicks)} ticks` +
-    `; against the voice or the silent timing: on at most ${n.lateTicks} ticks late${at("late")} and ${n.earlyTicks} early${at("early")}, off at most ${n.staysTicks} ticks after the end${at("stays")} and ${n.leavesEarlyTicks} before it${at("leavesEarly")}`
+    `; against the voice (owed from the tick the line's first word starts in its file) or the silent timing: on at most ${n.lateTicks} ticks late${at("late")} and ${n.earlyTicks} early${at("early")}, off at most ${n.staysTicks} ticks after the end${at("stays")} and ${n.leavesEarlyTicks} before it${at("leavesEarly")}`
   );
 };
 
-const main = () => {
+const main = async () => {
   const arg = (name: string) => {
     const i = process.argv.indexOf(name);
     return i > 0 ? process.argv[i + 1] : undefined;
@@ -295,6 +313,15 @@ const main = () => {
   const ceiling = Number(arg("--ceiling") ?? CEILING_TICKS);
   const off = process.argv.includes("--off");
   const out = arg("--out");
+  // The page reads the sound's list before a night, so the page's night is the list-read one; --timed silent asks
+  // for Node's old night (every line its silent length: "with no voice yet, with its silent timing").
+  const timedAsked = arg("--timed") ?? "list";
+  if (timedAsked !== "list" && timedAsked !== "silent") {
+    console.error("--timed is list (the page's night, the default) or silent.");
+    process.exit(2);
+  }
+  const read = timedAsked === "list" ? await readTheList() : silentLengths();
+  console.log(read.said);
   const nights = seeds.map((s) => measureNight(s, { mode, ceiling, ...(off ? { captions: false } : {}) }));
   for (const n of nights) console.log(`${captionLine(n)} [${n.wallSeconds} s]`);
   if (out) {
@@ -302,8 +329,8 @@ const main = () => {
     // The commit the measure is of, with "+changes" when the game's own files differ from it (as tools/nightsheet.mjs writes it).
     const git = (a: string[]) => (spawnSync("git", a, { encoding: "utf8" }).stdout || "").trim();
     const commit = `${git(["rev-parse", "--short=8", "HEAD"])}${git(["status", "--porcelain", "--", "src", "public", "config", "script"]) ? "+changes" : ""}`;
-    writeFileSync(resolve(out), JSON.stringify({ what: "caption-night", commit, mode, switchedOff: off, tickHz: config.clock.tickHz, ceilingTicks: ceiling, nights: nights.map((n) => ({ ...n, ok: captionNightOk(n), line: captionLine(n) })) }, null, 1) + "\n");
+    writeFileSync(resolve(out), JSON.stringify({ what: "caption-night", commit, mode, timed: read.timed, listRead: read.said, switchedOff: off, tickHz: config.clock.tickHz, ceilingTicks: ceiling, nights: nights.map((n) => ({ ...n, ok: captionNightOk(n), line: captionLine(n) })) }, null, 1) + "\n");
   }
   process.exit(nights.length > 0 && nights.every(captionNightOk) ? 0 : 1);
 };
-if (process.argv[1] && /caption-night\.ts$/.test(process.argv[1])) main();
+if (process.argv[1] && /caption-night\.ts$/.test(process.argv[1])) void main();
