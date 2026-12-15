@@ -120,6 +120,27 @@ export const fanHoldOf = (man: HeldMan, holdL: Readonly<Pose>): Pose => {
 export const fanDownAt = (man: HeldMan, now: Readonly<HeldNow>, clips: ReadonlyMap<string, { steps: number }>): boolean =>
   man === "Vince" ? !vincePropStateFor(now.name, now.step, true).showCards : donniePropsStateAt(now as never, clips as never).cards === "table";
 
+/**
+ * THE STEP OF A MAN'S SWAP OF CARDS FROM WHICH HIS NEW CARDS ARE HIS HAND'S (the table's builder's YES of Dec 15,
+ * 2026, 10:24 AM MT, to the men's ask: "his row taken up when your reader says his hand is at it"). By the
+ * performance's name: the first step his left wrist stands at its lowest, down at his row (Vince's swap-cards.1:
+ * steps 6 and 7, the wrist 190 mm from the row's middle on the flat; tests/men.swap.test.ts reads it from the
+ * file). Donnie has no row: his swap is in the file and is drawn by nothing (his left wrist makes two steps of
+ * 89.2 mm in it, tests/men.wriststeps.test.ts), so for him the table's own taking up stays.
+ */
+export const FAN_UP_STEP: Readonly<Record<HeldMan, Readonly<Record<string, number>>>> = { Vince: { "vince.action.swap-cards.1": 6 }, Donnie: {} };
+
+/**
+ * True from the step of the swap of cards drawn (`now`: his `performanceAt`, src/scenes/men/drawn.ts, which names
+ * the swap that is drawn after his ask) on which his left hand is down at his row, to the swap's last step: from
+ * then the cards of his row are his hand's to take up. False on every other performance and on the steps before:
+ * the table then takes his row up as it did (on his turn). Pure: the name and the step alone.
+ */
+export const fanUpAt = (man: HeldMan, now: Readonly<HeldNow>): boolean => {
+  const from = FAN_UP_STEP[man][now.name];
+  return from !== undefined && now.as === "PLAYS" && Number.isFinite(now.step) && now.step >= from;
+};
+
 /** `fanFlipTicksAt` looks no farther back than this many ticks: at it the fan has stood as it stands for that long or longer. */
 export const FAN_FLIP_TICKS_MOST = 16;
 

@@ -119,6 +119,8 @@ export interface StartOf {
   since: number;
   line: string | null;
   lineSince: number;
+  /** The performance's name outright: only on a start `walk` makes for the performance drawn after another's (`Book.thenOf`). The puppet writes none. */
+  plays?: string;
 }
 /** What a man's scene knows of his file. */
 export interface Book {
@@ -128,6 +130,15 @@ export interface Book {
   nameOf(start: Readonly<StartOf>, k: number, names: ReadonlySet<string>): string | null;
   /** The puppet steps of a performance, from the file's table; null where the table does not hold it. */
   stepsOf(name: string): number | null;
+  /**
+   * The performance drawn after a performance's last step where his REST begins on the end of its clock (Vince's
+   * and Donnie's swap of cards after their ask for them: the puppet has one action for the two, and its length is
+   * the ask's); null or not there: none. It is drawn as a start of its own is, gone over to from the last step
+   * before it, and his rest begins on its last step (`walk`): no tick of the night moves, and a start that comes
+   * meanwhile goes over from where he is. Any other start on the end of the ask's clock is drawn as it was: no
+   * swap. One link: nothing is drawn after the performance so drawn but his rest.
+   */
+  thenOf?(name: string): string | null;
   /** A sip's row (the step the hand is at the glass, the step the glass is back, the steps at the lips), from the file's table; null for a performance that is no sip. */
   sipOf?(name: string): SipRow | null;
   /** The arms of his file: the bones from the hips to the forearms (each one's parent in the list, -1 for the first, and its place under it, metres) and the two hands' places under theirs. */
@@ -164,11 +175,14 @@ export const startOf = (s: Readonly<ManState>): StartOf => {
   };
 };
 
+/** The name of the performance a start draws: the book's, or the one a start made by `walk` carries (`StartOf.plays`). */
+const nameFor = (book: Book, start: Readonly<StartOf>, k: number, names: ReadonlySet<string>): string | null => start.plays ?? book.nameOf(start, k, names);
+
 /** The performance and step of one start on a tick, with no going-over: the home pose before it, after `until`, and past the performance's last step. */
 export const plainAt = (book: Book, start: Readonly<StartOf>, tick: number, k: number, names: ReadonlySet<string>, until?: number): Plain => {
   const hold: Plain = { name: book.home, step: 0, as: "HOLD" };
   if (start.action === "idle" || tick < start.since || (until !== undefined && tick >= until)) return hold;
-  const name = book.nameOf(start, k, names);
+  const name = nameFor(book, start, k, names);
   if (name === null) return hold;
   const step = Math.floor((tick - start.since) / k);
   const steps = book.stepsOf(name);
@@ -244,6 +258,21 @@ const goingOver = (book: Book, s0: Readonly<ManState>, k: number, names: Readonl
     if (steps === null || since - prev.since !== steps * k) return 0;
     return lateOf(prev, j);
   };
+  /**
+   * HIS SWAP AFTER HIS ASK (`Book.thenOf`; the register's rows vince.action.swap-cards and donnie.action.swap-cards,
+   * the lead's B8028, Dec 15, 2026): the start `walk` makes for the performance drawn after `prev`'s, where his rest
+   * began on tick `since`, the end of `prev`'s clock; `late`: the ticks `prev`'s clip is drawn late. Null where
+   * there is none, or `since` cut it.
+   */
+  const thenAtEnd = (prev: Readonly<StartOf>, since: number, late: number): { start: StartOf; end: number } | null => {
+    if (prev.action === "idle" || prev.plays !== undefined || !book.thenOf) return null;
+    const name = book.nameOf(prev, k, names);
+    const steps = name === null ? null : book.stepsOf(name);
+    if (name === null || steps === null || since - prev.since !== steps * k) return null;
+    const plays = book.thenOf(name);
+    const more = plays === null ? null : book.stepsOf(plays);
+    return plays === null || more === null || more < 1 ? null : { start: { ...prev, since: since + late, plays }, end: since + late + more * k };
+  };
   // WALKED ONCE A GOING-OVER (the lead's B3686, Dec 8, 2026: "can the list be walked once a draw"). What is drawn of
   // a start of the list on a tick is a function of that start, the starts before it and the tick, and `at` asks it
   // of the start before ahead of every early return; `lateOf` asks it again where a start began on the clock's end
@@ -261,10 +290,11 @@ const goingOver = (book: Book, s0: Readonly<ManState>, k: number, names: Readonl
     if (!d) kept.set(t, (d = walk(start, i, t, until)));
     return d;
   };
-  const walk = (start: Readonly<StartOf>, i: number, t: number, until?: number): Drawn => {
+  // (`via`: the start made for the performance drawn between the start before and this one, `thenAtEnd`; this one is his rest, begun on its last step.)
+  const walk = (start: Readonly<StartOf>, i: number, t: number, until?: number, via?: Readonly<StartOf>): Drawn => {
     WALKED.starts++;
     const elapsed = Math.floor((t - start.since) / k);
-    const prev = history[i];
+    const prev = via ?? history[i];
     // TRIAL 3: on a tick before this start began (asked for where the start before it ran under one drawn step,
     // a rest of no length between an action's end and the next start), what was drawn is the start before's.
     if (prev && Number.isFinite(elapsed) && elapsed < 0) return at(prev, i + 1, t);
@@ -281,11 +311,14 @@ const goingOver = (book: Book, s0: Readonly<ManState>, k: number, names: Readonl
     // reach was dropped in one step (his right wrist 93.0 mm, Donnie's 214.3 mm). The clip goes on to its last
     // step and the start's own clip is joined there at its first step, as late as the clip before it was; a start
     // on ITS clock's end is as late again (`lateOf`), until his rest takes the lateness up or a start cuts in.
-    {
+    if (!via) {
       const left = lateAtEnd(prev, i + 1, start.since);
+      // HIS SWAP AFTER HIS ASK (`thenAtEnd`): drawn from the ask's last step as a start of its own, and his rest begins on its last step.
+      const then = start.action === "idle" ? thenAtEnd(prev, start.since, left) : null;
+      if (then) return t < then.start.since ? at(prev, i + 1, t) : t < then.end ? walk(then.start, i, t) : walk({ ...start, since: then.end }, i, t, undefined, then.start);
       if (left > 0) return t < start.since + left ? at(prev, i + 1, t) : at({ ...start, since: start.since + left }, i, t, start.action === "idle" ? undefined : until);
     }
-    let from = at(prev, i + 1, start.since - k);
+    let from = via ? walk(via, i, start.since - k) : at(prev, i + 1, start.since - k);
     let mixed = elapsed;
     // A sip, whole or still going over itself (B1487 (3): a sip cut on its first steps went straight to rest,
     // through what stands between; it goes by the clip's own steps as a later cut does, and what was left of
