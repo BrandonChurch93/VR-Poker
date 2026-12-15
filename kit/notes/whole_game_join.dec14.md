@@ -1602,3 +1602,13 @@ MY ANSWER (B6124 (4)): ON THE LIST, by name: the same row as in (1895), (1896), 
 (2)), not inside the 33 by value; the count stays 33 against 36. B6322 stands: the reload rows stay red
 by name, no bar moves, no mend of the page is opened on them. Not a headset fall: the two falls stand as
 FELL ONCE, no second. None called MET. The tip stays held at 07307998 as before.
+
+## Clock read 6:20:27 PM MT, Dec 14 — (1962) to the reader and (1963) to the lead sent at 6:10:11 PM; the watch, none moved
+
+(1962) sent LOW to the third reader, clock read 6:10:11 PM: the rough reload row of turn 200 ON THE LIST.
+(1963) sent HIGH to the lead, the same clock read: one line on that red. No word of the lead's since
+B8016 (5:43 PM); papers unanswered so far: (1959), (1960), (1961), (1963). I wait on nobody (B4047).
+The watch, MEASURED by ls-remote at 6:13:40, 6:17:01 and 6:20:23 PM: both tops 07307998cb2e; men
+de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page-built 0e46adbc9eb7; my scratch branch
+f5509995bc77: none moved. / free 1,688 MB each time; chain 26565 alive; 0 test runs.
+STANDING: nothing offered, laid, joined, built or published; no start made since the one of B8006.
