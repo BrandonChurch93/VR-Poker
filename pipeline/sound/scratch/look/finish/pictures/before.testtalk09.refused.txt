@@ -1,0 +1,2 @@
+Tue Dec 15 00:38:32 MST 2026
+This take is not "One hand at the table". The take says 24 voice rows inside its stretch and the piece has 23; 4 places differ: row 21: the piece has A7.09, the take says D2.r04; row 22: the piece has A10.18, the take says A7.09; row 23: the piece has A10.41, the take says A10.18; row 24: the piece has no row, the take says A10.41. Nothing was made.
