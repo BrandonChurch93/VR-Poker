@@ -33,7 +33,7 @@ export const MEASURES = [
   { measure: "The hands at every tick", by: "npm run hands (not this command)", built: false },
   { measure: "Scripted reaches", by: "npm run hands (not this command)", built: false },
   { measure: "Stepping", by: "node tools/measure.mjs stepping", built: true },
-  { measure: "Captions over a scripted night", by: "needs the caption boxes and the faces' boxes from the engine; not built", built: false },
+  { measure: "Captions over a scripted night", by: "npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989 (and --off for the capture switch), from the engine's caption boxes and faces' boxes", built: true },
   { measure: "Liquid", by: "a test over the world of a take, in tests/ (not this command)", built: false },
   { measure: "Cards", by: "the rule tests and npm run night (not this command)", built: true },
   { measure: "Frame time per tier", by: "npm run budget", built: true },

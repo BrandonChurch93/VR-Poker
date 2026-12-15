@@ -1,70 +1,123 @@
 # VR Poker
 
-A poker night in a back room, played in a VR headset or on a flat screen: five-card draw against three clay-puppet men (Sal, Vince and Donnie) who talk, bluff and answer back. This repo holds the full-quality game (Plan 1), its capture tools, and its build plan.
+A night of five-card draw in a back room, against three clay men, Sal, Vince and Donnie, who talk, bluff and answer back. Played in a desktop browser with mouse hands, or in a headset. Built by Brandon Church with Perplexity Computer.
 
 - Live address: https://www.perplexity.ai/computer/a/vr-poker-EgE6xjsnSy.4aYr7ZJo5vg
-- Hosting: static site built into `dist/` via `npm run build` (no Vercel project is connected yet; `vercel.json` is configured to leave `Permissions-Policy` / `xr-spatial-tracking` alone).
-- Where the build stands: `kit/PROGRESS.md` (plan in `AGENTS.md`, `kit/00-README.md`, and `kit/`).
-- Filming & capture handoff (Plan 2): see `FILMING.md` for full `capture` commands, `window.vrPoker` camera API, playable events, audio mix hooks, and measured `1920x1080` / `3840x2160` frame costs.
+- Where the build stands: `kit/PROGRESS.md`. The plan: `AGENTS.md` and `kit/`.
+- For the plan that films it: `FILMING.md`.
 
-## Running, Testing, and Capturing
+Every claim below is MEASURED (run on commit c0d9bd55 and seen), STATED (a file of the repo says so) or UNKNOWN (nobody has measured it).
 
-Install dependencies with `npm ci` (Node `>= 20`).
+## Run
 
-### Build & Checks
-- `npm run build` — validates `config/showcase.json` and builds the static site into `dist/`.
-- `npm test` — runs the Vitest suite (`vitest run`).
-- `npm run typecheck` — runs `tsc --noEmit`.
-- `npm run hostcheck` — clean build plus site budget, relative path, `xr-spatial-tracking`, and audio manifest checks (`--strict` fails on warnings).
-- `npm run determinism -- --preset hand.whole` — proves frame-exact and take-exact repeatability (`--full` adds `preview` tier).
-- `npm run parts` — checks `parts/PARTS.json` and stand-in flags in `src/`.
-- `npm run gate -- --phase N` — runs the automated gate lines for phase `0`, `1`, `2`, or `7`.
+Node 20 or later.
 
-### Capture & Audio Mix
-- `npm run take -- --preset night.first --seed 1987` — records a zero-draw deterministic take to `out/work/takes/`.
-- `npm run still -- --preset night.first --view room.v1 --tier film --format 1920x1080 --frame 0` — renders one film-tier still (`16` samples).
-- `npm run seq -- --preset hand.whole --every 6 --tier preview --sheet` — renders a frame sequence (and optional contact sheet).
-- `npm run clip -- --preset hand.whole --seconds 8 --tier preview --format preview` — renders an H.264 MP4 clip with deterministic offline mixed AAC audio.
-- `npm run mix -- --take out/work/takes/<name>.take.json` — mixes the take's sound event log to WAV at `-18 LUFS` / `-1 dBTP`.
-- `npm run night` — simulates a full night on paper with referee checks.
-- `npm run sound` — paid ElevenLabs sound pipeline (read the header of `pipeline/sound/sound.mjs` before running).
+```bash
+npm ci
+npx vite          # the page, served from the source; open the address it prints
+```
 
-See `FILMING.md` for all flags, presets, `window.vrPoker` methods, and audio stem rules.
+The page opens on the first view and waits for "Sit down". The mouse hands play in a desktop browser; a headset is asked for from the same press where the browser has one.
 
-## Review Parameters
+## Build
 
-Added to the page URL after `?`, joined with `&`. Invalid values are repaired to the nearest valid option with a console warning.
+```bash
+npm run build     # the whole static site into dist/, relative paths, no server code
+npm run hostcheck # a clean build against budgets.site, the headset permission, the sound that ships
+```
 
-| Parameter | What it does | Example |
+`dist/` is served by any static server. The live address is that folder, uploaded.
+
+## Check
+
+```bash
+npm run typecheck
+npm test                              # every test of the repo; hours on a machine that draws in software
+npm run parts                         # the register of parts: what is built and what is a stand-in
+npm run gate -- --phase 7             # the gate of a phase, 0 to 8: one line a check
+npm run gate -- --phase 7 --no-tests  # the same without the whole test run, which then prints NOT MEASURED
+```
+
+A gate line is PASS, FAIL or NOT MEASURED. NOT MEASURED counts as not passed: nothing a tool did not measure is printed as passed.
+
+## Capture
+
+Each tool opens its own built copy of the page in `capture`, where nothing is drawn until a frame is asked for and the same take and frame give the same picture.
+
+```bash
+npm run take  -- --preset hand.whole --seed 1987
+npm run still -- --preset night.first --view room.v1 --tier film --format 1920x1080 --frame 0
+npm run seq   -- --preset hand.whole --every 6 --tier preview --sheet
+npm run clip  -- --preset hand.whole --seconds 8 --tier preview --format preview
+npm run mix   -- --take out/work/takes/hand.whole.s1987.take.json
+npm run compare -- --frame FRAME.png --key V1
+npm run determinism -- --preset hand.whole
+npm run signedout                     # opens the live address with no account, as a visitor would
+node tools/visitor.mjs --seed 1987    # a visit of a build of this commit: Sit down, one hand by mouse hands, the help, leaving
+node tools/nightsheet.mjs --seed 1987 # sheets of frames from one whole scripted night, a frame a minute of the game's time
+node tools/fit.mjs --from CLIP.mp4    # a copy of a clip under repo.maxFileMb (50 MB): the picture encoded again, every frame and the sound kept
+node tools/unitstills.mjs            # one still of every unit at its fixed test view, beside its approved picture; MADE or NOT MADE, never PASS
+node tools/reading.mjs               # the reading test's frames from the seat at the rough tier, 25 pixels to a degree, and their key; --answers FILE.json reads a reviewer's answers back
+npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989   # every caption of a whole night against the view, the men's faces and the player's cards
+npx tsx tools/lib/gate-night.ts --seeds 1987,1988,1989      # the whole night by the scripted player: its end, the cards, the lines (the sound's list read, as on the page)
+npm run emulator:hands                # one hand played in the headset emulator (an emulator, not a headset)
+```
+
+Every flag, the camera interface and every event the game can be told to play: `FILMING.md`.
+
+## The review parameters
+
+Added to the address after `?`, joined by `&`. They are never shown on the page. A value the game does not have is repaired to the nearest it has, with a note in the console (`src/core/address.ts`).
+
+| Parameter | What it does | One example |
 | --- | --- | --- |
-| `mode` | `live`, `autopilot`, `capture`, `face` (`probe` is a stub) | `?mode=capture` |
-| `tier` | Quality tier: `rough` (1 sample), `preview` (4), or `film` (16) | `?tier=film` |
-| `seed` | Deterministic RNG seed (`0..4294967295`; live draws one if omitted) | `?seed=1987` |
-| `preset` | Named game or Phase 0 starting state (`night.first`, `hand.whole`, `review.hand`, `keys.hand`, ...) | `?preset=hand.whole` |
-| `camera` | Fixed camera view: `eyes`, `room.v1`, `room.v2`, `room.v3`, `table.top`, `table.player` | `?camera=room.v1` |
-| `view` | Diagnostic shader view: `none`, `standins`, `normals`, `linear` | `?view=normals` |
-| `cards` | Stacks the player's first five cards on deal 1 | `?cards=As,Kd,10h,9c,2s` |
-| `line` | Plays one row of `script/lines.json` (657 lines) at preset start | `?line=A1.01` |
-| `gag` | Phase 6 shop gag trigger (wired once `src/shop/` lands on `main`) | `?gag=<id>` |
-| `captions` | `0` turns on-screen captions off for capture | `?captions=0` |
-| `stats` | `1` shows frame time and draw/triangle counts under the canvas | `?stats=1` |
-| `w`, `h` | Canvas pixel dimensions (`16..8192`) | `?w=1920&h=1080` |
-| `xr` | `emulator` loads the IWER Meta Quest 3 test emulator (disabled when `VITE_XR_EMULATOR=off`) | `?xr=emulator` |
+| `tier` | The quality tier: `rough`, `preview` or `film` | `?tier=film` |
+| `seed` | The seed of the night, 0 to 4294967295; with none, live play draws one at "Sit down" | `?seed=1987` |
+| `preset` | Where the night stands at the start: `night.first`, `hand.whole`, `review.hand`, `keys.hand`, `shop.flare`, `gag.use.darts.bull` and the rest (`FILMING.md`, section 3) | `?preset=hand.whole` |
+| `cards` | The player's first five cards of the first hand dealt | `?cards=As,Kd,10h,9c,2s` |
+| `line` | One row of `script/lines.json`, said at the start | `?line=A1.01` |
+| `gag` | One gag of the buy menu, played from the start (`src/shop/gags.ts`) | `?gag=buy.flare` |
+| `captions` | `0` hides the captions, `1` shows them (`captions.captureSwitch`) | `?captions=0` |
+| `stats` | `1` shows what a frame costs under the picture | `?stats=1` |
+| `view` | A diagnostic view: `none`, `standins`, `normals`, `linear` | `?view=standins` |
+
+Besides the kit's nine, the page reads `mode` (`?mode=capture`, also `live` and `autopilot`), `camera` (a fixed view, `?camera=room.v1`), `w` and `h` (the picture's size, `?w=1920&h=1080`) and, in a test build only, `xr` (`?xr=emulator`).
 
 ## Credits
 
-- Built by Brandon Church with Perplexity Computer, on `three.js` and Meta's Immersive Web SDK (`@iwsdk/core`).
-- Voices: Sal, Vince, and Donnie are fictional characters; voices are generated with ElevenLabs and imitate no one.
-- Music: the radio plays four finished recordings and Donnie's tape plays a fifth, all by Kevin MacLeod under CC BY 4.0. Full attribution lines are in `CREDITS.md` and on the in-app Credits screen; asset sources and licences are tracked in `ASSETS.md`.
+- Music: the radio plays four finished recordings and Donnie's tape a fifth, all by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0. The five lines are in `CREDITS.md` and on the game's Credits page.
+- Voices: Sal, Vince and Donnie are made-up men. Their voices and the game's sounds were made with ElevenLabs; the ledger of credits is `audio/LEDGER.csv`.
+- Models, textures, fonts and code that ship with the game, each with its licence and address: `ASSETS.md`.
+- Built on three.js and Meta's Immersive Web SDK (`@iwsdk/core`); the headset emulator of the tests is Meta's Immersive Web Emulation Runtime (`iwer`). Versions: `package.json`.
 
-## MEASURED vs UNKNOWN (Headset & Hardware)
+## What is MEASURED and what is UNKNOWN
 
-- **MEASURED (in cloud software WebGL2 & IWER emulator)**:
-  - Deterministic takes, byte-identical cross-machine stills, full-night poker rules & referee, talk/caption timing, offline audio mix (`-18 LUFS`, `-1 dBTP`), and `npm run hostcheck` site budgets (`< 400 MB` total, `< 10 MB` largest file, `< 25 MB` first load).
-  - Emulated tracked-hand play in IWER (`2.9.2`, Meta Quest 3 profile) via `npm run emulator:hands`. The emulator is **not** a headset.
-  - CPU SwiftShader capture frame costs at `1920x1080` and `3840x2160` (recorded in `FILMING.md`).
-- **UNKNOWN (not testable in the cloud sandbox)**:
-  - Real Meta Quest 3 browser frame rate, stereo draw cost, comfort, hand-tracking feel, and visual appearance of `headsetgrade.ts` on physical Quest 3 hardware.
-  - Hardware GPU desktop frame rates (measure on local hardware with `?stats=1`).
-  - Human-ear perception of the audio mix and voice balance (verified by Brandon at review stops).
-  - Tracked-hand pinch grab and release feel (`src/hands/sources/tracked.ts` `PINCH_GAP.open` lowered from `0.095 m` to `0.066 m` with `closed: 0.02 m` so the sculpted hand's joints read open/closed cleanly in tests and the emulator): with `handsTuning.grabPinch = 0.7` and `releasePinch = 0.4`, this moves the grab threshold from tips `42.5 mm` apart to `33.8 mm`, and the release threshold from `65.0 mm` to `47.6 mm`. Both pairs remain unverified on a real headset.
+MEASURED on commit 0854e852 (the joined top 363cec55 with this branch's tools), in a headless browser that draws in software, on a 4-processor machine with no graphics card:
+
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
+- `node tools/hostcheck.mjs --strict`: 14 of 14 lines pass. The site is 3,915 files, 283.08 MB (the budget is 400 MB); the largest file is 9.99 MB (the limit is 10 MB); the first load is 4 files, 4.75 MB, and the "Sit down" button is in the page 0.6 s after the load began, served from this machine itself.
+- `npx vite --port 5199`: ready in under a second, and prints the address it serves (`http://127.0.0.1:5199/`).
+- `npm run parts`: exit 1. 1,383 of 1,838 parts pass; 76 stand-in calls are left in `src` and one more the command cannot read. On the next joined top, 4095b489: exit 1, 1,397 of 1,838 parts pass; 86 stand-in calls, every one read and in the register. In the `standins` view from the seat 376,311 of 921,600 pixels are flagged (40.83 in a hundred), and the page names 3 stand-ins in a night drawn from the seat.
+- A whole scripted night, in `capture` and in `autopilot`, seeds 1987, 1988 and 1989: it ends after 23, 16 and 17 hands, with 52 cards on every tick, no stuck turn and no line twice against the rules of the script.
+- `npm run -s determinism -- --preset hand.whole`: exit 0. The take of one whole hand (6,840 ticks) is the same file on two fresh loads, and a frame drawn alone equals the same frame drawn in a run.
+- `npm run emulator:hands`: exit 0. 6 of 6 hands were played to their end by emulated tracked hands in the headset emulator. An emulator is not a headset.
+- One film frame costs 123.9 s at 1920x1080 and 367.6 s at 3840x2160 on this machine (`FILMING.md`, section 5; measured on baa9cb42 with the changes that became d9651f8e).
+- `node tools/visitor.mjs --seed 1987`, as the gates of Phases 7 and 8 run it: exit 0. "Sit down" by a real click, one whole hand by mouse hands (ante, check, keep all five, call, show; ticks 0 to 9,848; 800 dollars before and after), the help opened on the watch, the table left. A build served from this machine: not the live address.
+- `node tools/nightsheet.mjs --seed 1987`: exit 0. 34 frames of one whole night (ticks 0 to 122,400, 23 hands) on three sheets, with the help open on the raised watch in one and the house card open in one; 0 page errors. What the sheets show is read by eye, and nobody has scored them: `tools/lib/gate-runs/363cec55/nightsheet/`.
+- `node tools/reading.mjs`: exit 0 in 99 s on the joined top cb27236b. 4 frames from the seat at the rough tier, 1440x1080 through a lens of 41.31 degrees, which is `captions.readingPixelsPerDegree` (25) pixels to a degree in the picture's middle: the help card on the watch, the name of the hand under the player's cards, one caption, the house card in the left hand. Nobody fresh has read them, so the reading test is NOT MEASURED. `--machine` (tesseract, a measure and never a PASS): exit 1, every word of the help card (40), the hand's name (2) and the caption (3) read right, 7 of 14 of the house card's tabs and prices: `tools/lib/gate-runs/cb27236b/reading/` (the key lies there too: a reviewer is given the four pictures only).
+- `node tools/unitstills.mjs --unit sal,shop`: exit 1, both NOT MADE: the page has no view named `sal.seat` or `shop.things`. The page names `room.v1` and `table.top` of the seven fixed test views.
+- `npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989`: exit 1, on the joined top 4095b489. The nights are the page's own: the sound's list is read first, so a line lasts its voice file's length (`--timed silent` gives the old night, where every line has its silent length; it is another night, with other ticks). On every tick of three whole nights each caption is inside the view and off the round of each man's head; every line said (654, 500 and 551) had a drawn caption, on at most 1 tick after its first word starts in the voice file and off with the line. But on the third night a caption lay over three cards the player had thrown away, lying by Sal, for 59 ticks (from tick 7,325, line E2.04): the game still counts them as his cards. With silent lengths the same fault is on the second night for 357 ticks. With `--off` (the capture switch): exit 0, no caption in the world. No browser is used. The records and one frame of the fault: `tools/lib/gate-runs/4095b489/captions/`.
+- `npx tsx tools/lib/gate-night.ts --seeds 1987,1988,1989`, the whole night as the gate runs it, on the joined top 4095b489 with the sound's list read: exit 1 in `capture` and in `autopilot`. The three nights end after 23, 16 and 17 hands (122,309, 93,660 and 102,964 ticks), with 52 cards on every tick and no stuck turn; but the cue D2.r04, a line the script lets sound once a night, sounds 2, 4 and 3 times. The gate's two whole-night lines that read PASS on 363cec55 were of nights with silent lengths, which the page does not play: `tools/lib/gate-runs/4095b489/nights/`.
+- `npm run gate -- --phase 8 --no-tests`: exit 1. "Phase 8 gate: FAIL, 38 of 52 lines not passed: 27 FAIL, 11 NOT MEASURED." The whole output: `tools/lib/gate-runs/363cec55/phase8.txt`.
+- `npm run signedout`: exit 2 from this machine. The host's bot check answered its headless browser with HTTP 403, so what a visitor is served at the live address is NOT MEASURED here.
+- `npm test`, the whole run: not run for this paper (hours on this machine).
+
+UNKNOWN on a real headset, all of it. Nobody in the build has a headset, and an emulator is not a headset:
+
+- whether the game starts, and at what frame rate, in a headset's browser;
+- comfort, the scale of the room and the height of the seat;
+- how tracked hands grab, hold and let go, and whether a pinch is read as the player means it;
+- how the picture and its colour look through the lenses;
+- how the sound is heard, in a headset or out of one: nobody in the build can hear, and Brandon has not heard it.
+
+Also UNKNOWN: the frame rate on a desktop machine with a graphics card (open the page with `?stats=1` to read it).

@@ -7,6 +7,8 @@
 //   2. the hash of its files (each as its path, a newline, its bytes; sorted by path) differs from the
 //      standInHash taken while it was a stand-in, and every file it names exists, and
 //   3. no standIn("<id>" or .standIn("<id>" call with its id is left under src/.
+// A stand-in call whose id is not written in the call as one plain string (a choice, a variable) is a flag this
+// command cannot read: it is named with its file and line, and the command fails (unreadFlagsIn).
 // A relabel never passes: a row whose state was changed and whose files were not fails line 2.
 // For a unit (--unit) it also wants no flagged pixel in the `standins` view: give the unit's stills drawn
 // with --diagnostic standins as --standins; a pixel that is not black there is a flagged one. Without
@@ -31,10 +33,53 @@ export const filesHash = (files, base = root) => {
   return h.digest("hex");
 };
 
+// A flag in a comment is not a call: comments are blanked first, line for line.
+const blanked = (source) => source.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).replace(/(^|[^:"'`\\])\/\/[^\n]*/gm, (c, lead) => lead + " ".repeat(c.length - lead.length));
+
+/**
+ * The files whose standIn(partId) hands on an id its caller wrote: the core's markStandIn, which Stage.standIn
+ * calls. The caller's own call is read where it stands, so the forwarding call is not a flag of its own.
+ */
+export const FORWARDERS = ["src/core/parts.ts"];
+
+/**
+ * Every stand-in call this command cannot read: standIn( or .standIn( whose id is not written in the call as one
+ * plain string (a choice, a variable, a joined string). Such a call is a real flag that flagsIn does not count,
+ * so the command fails on it by name. Not one: the function's own making or its type, and a forwarder's call. Pure.
+ */
+export const unreadFlagsIn = (source, file = "") => {
+  const text = blanked(source);
+  const out = [];
+  for (const m of text.matchAll(/(?<![A-Za-z0-9_$])standIn\(/g)) {
+    if (/\bfunction\s*$/.test(text.slice(0, m.index))) continue;
+    // The call's words, to its closing bracket; brackets inside a string are not counted.
+    let depth = 1;
+    let quote = "";
+    let i = m.index + m[0].length;
+    for (; i < text.length && depth > 0; i++) {
+      const c = text[i];
+      if (quote) {
+        if (c === "\\") i++;
+        else if (c === quote) quote = "";
+      } else if (c === '"' || c === "'" || c === "`") quote = c;
+      else if (c === "(") depth++;
+      else if (c === ")") depth--;
+    }
+    const inside = text.slice(m.index + m[0].length, i - 1);
+    const first = inside.trim();
+    if (!first) continue; // no id at all: the making of a method with no word, or a call that flags nothing
+    if (/^[A-Za-z_$][\w$]*\??\s*:/.test(first)) continue; // a typed word: the function's own shape
+    if (/^\s*[{:]/.test(text.slice(i))) continue; // followed by a body or a type: the function's own making
+    if (/^(["'`])([^"'`]+)\1\s*(,|$)/.test(first)) continue; // one plain string: flagsIn reads it
+    if (FORWARDERS.includes(file.replace(/\\/g, "/")) && /^[A-Za-z_$][\w$]*\s*(,|$)/.test(first)) continue;
+    out.push({ file, line: text.slice(0, m.index).split("\n").length, call: `standIn(${inside.replace(/\s+/g, " ")})` });
+  }
+  return out;
+};
+
 /** Every id flagged in source text by standIn("id") or .standIn("id", ...), with the file. Pure. */
 export const flagsIn = (source, file = "") => {
-  // A flag in a comment is not a call: comments are blanked first, line for line.
-  const text = source.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).replace(/(^|[^:"'`\\])\/\/[^\n]*/gm, (c, lead) => lead + " ".repeat(c.length - lead.length));
+  const text = blanked(source);
   return [...text.matchAll(/(?<![A-Za-z0-9_$])standIn\(\s*(["'`])([^"'`]+)\1/g)].map((m) => ({ id: m[2], file, line: text.slice(0, m.index).split("\n").length }));
 };
 
@@ -120,6 +165,7 @@ const run = async (argv) => {
   }
   const srcDir = o.src ? resolve(o.src) : join(base, "src");
   const flags = sources(srcDir).flatMap((p) => flagsIn(readFileSync(p, "utf8"), relative(base, p)));
+  const unread = sources(srcDir).flatMap((p) => unreadFlagsIn(readFileSync(p, "utf8"), relative(base, p).replace(/\\/g, "/")));
   const ids = new Set(register.rows.map((r) => r.id));
   const all = [...ids];
   const strays = flags.filter((f) => (f.id.includes("${") ? !all.some((id) => flagNames(f.id, id)) : !ids.has(f.id)));
@@ -137,6 +183,7 @@ const run = async (argv) => {
   for (const r of failed.slice(0, show)) console.log(`      ${r.id}: ${r.why.join("; ")}`);
   if (failed.length > show) console.log(`      and ${failed.length - show} more (--show N prints more; all are in the record)`);
   console.log(`${strays.length ? "FAIL" : "PASS"}  flags in ${shown(srcDir)}: ${flags.length} stand-in calls${strays.length ? `, ${strays.length} with an id the register does not have: ${strays.slice(0, 5).map((f) => `${f.id} (${f.file}:${f.line})`).join(", ")}` : `, every id in the register${flags.some((f) => f.id.includes("${")) ? ` (${flags.filter((f) => f.id.includes("${")).length} put together in the code, read as every part their fixed words fit)` : ""}`}`);
+  if (unread.length) console.log(`FAIL  flags this command cannot read: ${unread.length} stand-in call${unread.length > 1 ? "s" : ""} whose id is not written in the call: ${unread.slice(0, 5).map((f) => `${f.file}:${f.line} ${f.call}`).join(", ")}${unread.length > 5 ? `, and ${unread.length - 5} more` : ""}. Write the id as one plain string in each call.`);
   let view = null;
   if (o.unit) {
     if (!o.standins) {
@@ -152,8 +199,8 @@ const run = async (argv) => {
       for (const p of pictures) console.log(`${p.flagged === 0 ? "PASS" : "FAIL"}  ${o.unit}, no flagged pixel in the standins view, ${p.file}: ${p.flagged} of ${p.pixels} pixels flagged${p.flagged ? ` (${(p.part * 100).toFixed(2)} in a hundred)` : ""}`);
     }
   }
-  const pass = rows.length > 0 && failed.length === 0 && strays.length === 0 && (!view || view.pass);
-  writeJson(out, await recordOf(import.meta.url, { what: "parts", unit: o.unit ?? null, pass, register: { file: shown(file), found: true, sha256: sha256Of(file), rows: register.rows.length }, src: shown(srcDir), flags: flags.length, strays, byUnit, standinsView: view, failed: failed.length, parts: rows }));
+  const pass = rows.length > 0 && failed.length === 0 && strays.length === 0 && unread.length === 0 && (!view || view.pass);
+  writeJson(out, await recordOf(import.meta.url, { what: "parts", unit: o.unit ?? null, pass, register: { file: shown(file), found: true, sha256: sha256Of(file), rows: register.rows.length }, src: shown(srcDir), flags: flags.length, strays, unread, byUnit, standinsView: view, failed: failed.length, parts: rows }));
   console.log(`Parts${o.unit ? `, ${o.unit}` : ""}: ${pass ? "PASS" : "FAIL"}, ${rows.length - failed.length} of ${rows.length} parts pass. Record: ${shown(out)}`);
   return pass ? 0 : 1;
 };

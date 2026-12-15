@@ -1,0 +1,17 @@
+The watch's button, fingers in the peanut bowl, the beer case bumped: before and after (Dec 15, 2026, Mountain Time). All lines MEASURED in Node unless they say otherwise. How any of it sounds, and a headset: UNKNOWN.
+
+BEFORE (commit c4e19e33): src/sound/plan.json 33 planned; npm run sound:played: 89 rows, 56 played today, 33 planned.
+AFTER (this commit): src/sound/plan.json 30 planned; npm run sound:played: 89 rows, 59 played today, 30 planned, 0 UNKNOWN.
+watch.button (src/sound/watch.ts): written on the tick the hands say the press "watch.help", at the left wrist. Goes ahead in the loader (three files): files ahead 88 -> 91; on a line held to 0.35 files a second the last played file is the 108th (was 105th), asked for 297,143 ms after the first (was 288,571).
+peanut.bowl (src/sound/things.ts, takenFromTheBowl): one a peanut made in the bowl, at the bowl. beer.crate (two rows of THING_SOUNDS): a heavy thing meets the case, or the case comes down. Neither goes ahead.
+Three whole nights (seeds 1987, 2, 3), before and after: rows 3,938 / 2,253 / 3,316 both times, the three takes the same bytes (cmp).
+Tests: the sound's 101 files 1,486 of 1,486, exit 0.
+
+MEASURED a die let go over the beer case (too light to shift the bottles): the table said 13 hit dice.0 on beer_case 1.80; 48 landed dice.0 on crate 2.21; 60 landed dice.0 on crate 0.97; 65 landed dice.0 on crate 0.38 | heard nothing
+MEASURED a night, seed 3, the help pressed on ticks 400 and 700: watch.button on ticks 400 and 700, gains 0.368 and 0.382; the help open, then closed; the other 25 rows of the log the same with and without the presses
+MEASURED a second glass thrown at the beer case: the table said 8 tipped glass.4 on felt 0.79; 8 hit beer_case on glass.4 2.99; 10 landed glass.4 on crate 1.23; 57 landed glass.4 on floor 2.94; 62 landed glass.4 on floor 0.38; 62 left_table glass.4 on floor 0.23 | heard 8 glass.tip 0.321; 8 beer.crate 1.000; 57 glass.bounce 0.916
+MEASURED fingers in the bowl: the hand closed on tick 8; peanut.bowl on tick 8 at (0.816, 0.765, 0.896), gain 0.400; 2 sounds for 2 peanuts taken, 0 for a hand that stayed closed or closed beside the bowl
+MEASURED the beer case lifted 0.1 m and let go: the table said 11 landed beer_case on crate 1.39 | heard 11 beer.crate 0.965
+MEASURED the watch's button: tick 7 at (-0.21, 0.93, 0.37), gain 0.383, piece 1; 0.68 dB from plain force
+
+Waits on a row of the table's (MEASURED): the ranking card let go over the felt goes home by a way and says no row, so card.ranking stays in the plan.

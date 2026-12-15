@@ -1,0 +1,2 @@
+START recut_tests 1:01:27 AM cmd: npx vitest run tests/config.test.ts tests/men.test.ts tests/room.build.test.ts tests/room.shapes.test.ts tests/scene.men.heads
+END recut_tests 1:04:21 AM exit=0 wall=174.166963465s disk=5238 avail=7175

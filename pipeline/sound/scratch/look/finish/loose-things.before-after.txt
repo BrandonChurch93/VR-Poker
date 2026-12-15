@@ -1,0 +1,39 @@
+A loose thing sounds where it lands: before and after (Dec 15, 2026, Mountain Time). All lines MEASURED in Node unless they say otherwise. A headset: UNKNOWN.
+
+BEFORE (commit 8a7f3afe): src/sound/plan.json 49 planned; npm run sound:played: 89 rows, 40 played today, 49 planned.
+AFTER (this commit): src/sound/plan.json 33 planned; npm run sound:played: 89 rows, 56 played today, 33 planned, 0 UNKNOWN.
+The 16 rows that left the plan, now written by src/sound/things.ts from the table's rows (world.things.happened):
+  peanut.crunch peanut.plop peanut.ashtray dice.roll dice.floor cards.floor glass.down_wood glass.bounce glass.clink glass.tip bottle.down beer.down drop.felt drop.metal_floor drop.plastic_floor drop.wall
+Also from the same table: peanut.land (off the shop-alone list: 7 -> 6), glass.down_felt, keys.drop, keys.handle.
+Three whole nights (seeds 1987, 2, 3), before and after: rows 3,938 / 2,253 / 3,316 both times, end ticks 122,309 / 71,492 / 101,814 both times, the three takes the same bytes (cmp).
+Tests: the sound's 100 files 1,479 of 1,479, exit 0; 73 other files that make the sound system or read its log: 775 passed, 4 expected fail, exit 0.
+
+What the table said and what was heard (tick, id, level), from tests/sound.things.test.ts:
+MEASURED a beer bottle let go over the felt: the table said 12 landed beer_bottle.0 on felt 1.64 | heard 12 beer.down 1.000
+MEASURED a beer bottle let go over the rail: the table said 12 landed beer_bottle.0 on rail 1.55 | heard 12 beer.down 1.000
+MEASURED a boombox pushed off the table's edge: the table said 30 landed boombox.0 on floor 4.20; 32 left_table boombox.0 on floor 0.79 | heard 30 drop.plastic_floor 0.862
+MEASURED a camera pushed off the table's edge: the table said 31 landed camera.0 on floor 4.44; 37 landed camera.0 on floor 0.46; 37 left_table camera.0 on floor 0.63 | heard 31 drop.plastic_floor 0.862
+MEASURED a card of the deck thrown off the table: the table said 32 hit card.0 on wall 2.21; 45 landed card.0 on floor 3.08; 45 left_table card.0 on floor 0.30; 54 came_back card.0 on Donnie 0.00; 234 landed card.0 on felt 0.00 | heard 45 cards.floor 1.000
+MEASURED a die pushed off the table's edge: the table said 32 landed dice.0 on floor 4.52; 57 landed dice.0 on floor 2.05; 68 landed dice.0 on floor 0.88; 72 left_table dice.0 on floor 0.50 | heard 32 dice.floor 1.000
+MEASURED a die thrown at the wall: the table said 14 hit dice.0 on wall 7.97; 47 landed dice.0 on floor 5.28; 63 hit dice.0 on table 1.57; 76 landed dice.0 on floor 2.37; 89 landed dice.0 on floor 1.06; 94 landed dice.0 on floor 0.42; 94 left_table dice.0 on floor 0.27 | heard 14 drop.wall 1.000; 47 dice.floor 1.000
+MEASURED a die tossed onto the felt (it lands three times): the table said 12 landed dice.0 on felt 1.93; 23 landed dice.0 on felt 0.85; 27 landed dice.0 on felt 0.36 | heard 12 dice.roll 0.654
+MEASURED a glass into a glass: the table said 4 tipped glass.Donnie on felt 1.13; 4 spill glass.Donnie on felt 0.50; 4 tipped glass.4 on felt 1.35; 4 spill glass.4 on felt 0.50; 4 hit glass.Donnie on glass.4 1.74; 6 landed glass.4 on felt 0.65; 14 hit glass.4 on rail 0.99; 17 hit glass.4 on rail 0.90; 20 hit glass.4 on rail 0.86; 23 hit glass.4 on rail 0.82; 26 hit glass.4 on rail 0.78; 29 hit gla
+MEASURED a peanut at the mouth: the table said 3 eaten peanut.0 on You 0.00 | heard 3 peanut.crunch 0.309
+MEASURED a peanut let go 0.3 m over the felt (it lands twice inside half a second): the table said 17 landed peanut.0 on felt 2.37; 27 landed peanut.0 on felt 0.81 | heard 17 peanut.land 0.409
+MEASURED a peanut let go over the ashtray: the table said 15 hit peanut.0 on ashtray 2.13; 35 landed peanut.0 on felt 0.74 | heard 15 peanut.ashtray 0.387; 35 peanut.land 0.175
+MEASURED a peanut let go over the player's glass, empty: the table said 15 landed peanut.0 on glass.You 2.13 | heard nothing
+MEASURED a peanut let go over the player's glass, half full: the table said 15 landed peanut.0 on glass.You 2.13 | heard 15 peanut.plop 0.425
+MEASURED a peanut pushed off the table's edge: the table said 32 landed peanut.0 on floor 4.52; 51 landed peanut.0 on floor 1.61; 51 left_table peanut.0 on floor 0.84; 58 landed peanut.0 on floor 0.50 | heard 32 peanut.land 0.954
+MEASURED a second glass let go over the felt: the table said 11 landed glass.4 on felt 1.47 | heard 11 glass.down_felt 0.826
+MEASURED a second glass let go over the rail: the table said 13 landed glass.4 on rail 1.72 | heard 13 glass.down_wood 1.000
+MEASURED a second glass pushed off the table's edge: the table said 31 landed glass.4 on floor 4.44; 39 landed glass.4 on floor 0.64; 39 left_table glass.4 on floor 0.64 | heard 31 glass.bounce 0.916
+MEASURED the car keys let go over the felt: the table said 16 landed keys on felt 2.21 | heard 16 keys.drop 0.873
+MEASURED the lighter let go over the felt: the table said 13 landed lighter on felt 1.80 | heard 13 drop.felt 0.795
+MEASURED the lighter pushed off the table's edge: the table said 31 landed lighter on floor 4.44; 31 left_table lighter on floor 1.19; 42 landed lighter on floor 0.83 | heard 31 drop.metal_floor 0.928
+MEASURED the lighter thrown at the wall: the table said 14 hit lighter on wall 7.97; 47 landed lighter on floor 5.28; 60 landed lighter on floor 1.07; 62 left_table lighter on floor 1.25; 64 hit lighter on table 1.13 | heard 14 drop.wall 1.000; 47 drop.metal_floor 0.928
+MEASURED the player's own glass let go over the felt (it goes to its place by a way: the table says no row): the table said nothing | heard nothing
+MEASURED the whiskey bottle let go over the felt: the table said 11 landed whiskey_bottle on felt 1.47 | heard 11 bottle.down 0.845
+MEASURED two dice, then one: the table said 12 landed dice.0 on felt 1.93; 12 landed dice.1 on felt 1.93; 23 landed dice.0 on felt 0.85; 23 landed dice.1 on felt 0.85; 27 landed dice.0 on felt 0.36; 27 landed dice.1 on felt 0.36; 212 landed dice.0 on felt 1.93; 223 landed dice.0 on felt 0.85; 227 landed dice.0 on felt 0.36 | heard 12 dice.roll 0.654; 212 dice.roll 0.549
+
+Silent still (MEASURED): the player's own glass let go (the table moves it by a way and says no row); a peanut into an empty glass (no take is named for it).
+Not sounded here on purpose: a thing on a man (the shop plays it), money (the table's own money.drop), a smash (the table breaks nothing).

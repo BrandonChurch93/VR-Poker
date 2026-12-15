@@ -127,7 +127,32 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // table.fingertap of Donnie 129 for 117 (+12; he drums 22 times for 20), F1.33 of Donnie's mouth 1 for 0 (+1),
   // F1.32 0 for 1 (-1), F1.34 1 for 2 (-1): net +11; no other id's count differs; the rows are equal one for one up
   // to tick 21,483, where the pick of his laugh leaves out the row counted as his last. The silent lengths' 1,989 is not touched here.
-  it("seed 2: the list read ends in tick 71,492 with 2,072 sound rows; silent lengths in tick 67,059 with 1,989; each says which in its first line and in its kept take, under two names", async () => {
+  //
+  // THE FOUR MARK SOUNDS (the sound's builder, Dec 15, 2026; MARK_SOUNDS of src/sound/system.ts): 2,079, not 2,072; the
+  // same end tick, the same lines. MEASURED by this row's own tool, the rows by name: cigar.ash 6 for 0 (Sal's ash
+  // knocked off on "puff his cigar"), money.jacket 1 for 0 (Donnie's "top up"), keys.handle and money.handle 0 on
+  // this night; table.fingertap 129 as before. Each id picks its piece from its own stream, so no other row moves.
+  // Silent lengths: 1,992, not 1,989 (cigar.ash 2, money.jacket 1; table.fingertap 120 as before), the same end tick.
+  //
+  // THE TWO AT A POINT OF AN ACTION (the same builder, the same day; chair.creak on "lean back", cigar.draw on "puff his
+  // cigar"): 2,149, not 2,079; the same end tick, the same lines. MEASURED by this row's own tool, the rows by name:
+  // cigar.draw 41 for 0 (Sal), chair.creak 29 for 0 (Sal 12, Donnie 11, Vince 6); the 2,079 other rows equal the old
+  // take's one for one. Silent lengths: 2,067, not 1,992 (cigar.draw 36, chair.creak 39), the same end tick.
+  //
+  // THE THREE CLOTHS (the same builder, the same day; each man's own on "lean in" and "lean back", Vince's on "smooth
+  // his jacket"): 2,193, not 2,149; the same end tick, the same lines. MEASURED by this row's own tool, the rows by
+  // name: cloth.leather 20 for 0, cloth.wool 12, cloth.satin 12; the 2,149 other rows equal the old take's one for
+  // one. Silent lengths: 2,120, not 2,067 (cloth.leather 25, cloth.satin 21, cloth.wool 7), the same end tick.
+  //
+  // THE GLASS SET DOWN (the same builder, the same day; glass.down_felt on the `release` of a man's "sip"): 2,217, not
+  // 2,193; the same end tick, the same lines. MEASURED by this row's own tool: glass.down_felt 24 for 0 (Donnie 19,
+  // Vince 4, Sal 1); the 2,193 other rows equal the old take's one for one. Silent lengths: 2,135, not 2,120 (15).
+  //
+  // THE CARDS PICKED UP (the same builder, the same day; cards.pickup on the `grab` of a man's "look at his cards"):
+  // 2,253, not 2,217; the same end tick, the same lines. MEASURED by this row's own tool: cards.pickup 36 for 0 (12
+  // each man); money.roll, set with it at 0.55 of "top up", 0 on this night (Donnie's one top up is cut before that
+  // point). The 2,217 other rows equal the old take's one for one. Silent lengths: 2,171, not 2,135 (36).
+  it("seed 2: the list read ends in tick 71,492 with 2,253 sound rows; silent lengths in tick 67,059 with 2,171; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -141,7 +166,7 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2072 });
-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 1989 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2253 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2171 });
   }, 240_000);
 });

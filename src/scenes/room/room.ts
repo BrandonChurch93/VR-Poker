@@ -61,6 +61,45 @@ export const SOUND_COOLDOWN_SECONDS = {
   neonBedSet: 0.15,
 } as const;
 
+/** Smoke disturbance & night-thickening constants (room simulation; no three.js). */
+export const SMOKE_DISTURB = {
+  maxSwirls: 4,
+  lifetimeSeconds: 3.0,
+  handMinSpeed: 0.35,
+  thingMinSpeed: 0.5,
+  fullSpeed: 3.0,
+  layerRadiusM: 0.85,
+  minY: 0.8,
+  maxY: 1.85,
+  mergeM: 0.22,
+  handRadiusM: 0.34,
+  thingRadiusM: 0.28,
+  fullNightSeconds: 900,
+  fullNightHands: 12,
+} as const;
+
+export interface SmokeSwirl {
+  at: Vec3;
+  dir: Vec3;
+  strength: number;
+  radius: number;
+  tick: number;
+}
+
+export interface SmokeRoomState {
+  swirls: SmokeSwirl[];
+  nightThick: number;
+}
+
+type RoomWithSmoke = RoomSlice & { smoke?: SmokeRoomState };
+
+/** Reads (or returns a clean default for) the room's smoke state on world.room. */
+export const smokeStateOf = (room: Pick<RoomSlice, "lamp"> | undefined): SmokeRoomState => {
+  const s = (room as RoomWithSmoke | undefined)?.smoke;
+  if (!s || !Array.isArray(s.swirls)) return { swirls: [], nightThick: 0 };
+  return s;
+};
+
 const canEmitSound = (room: RoomSlice, key: string, tick: number, cooldownSeconds: number, hz: number): boolean => {
   if (!room.soundLastAt) room.soundLastAt = {};
   const last = room.soundLastAt[key];
@@ -228,6 +267,7 @@ export const initRoom = (world: World, ctx: Ctx): void => {
     },
     soundLastAt: {},
   };
+  (world.room as RoomWithSmoke).smoke = { swirls: [], nightThick: 0 };
 };
 
 // ---- one tick ----
@@ -538,6 +578,77 @@ const stepRadio = (world: World, tick: number, ctx: Ctx, rows: RoomRows) => {
   }
 };
 
+const inSmokeVolume = (p: Readonly<Vec3>): boolean => {
+  if (!isFiniteVec3(p)) return false;
+  if (p[1] < SMOKE_DISTURB.minY || p[1] > SMOKE_DISTURB.maxY) return false;
+  return Math.hypot(p[0] - lamp.pivot[0], p[2] - lamp.pivot[2]) <= SMOKE_DISTURB.layerRadiusM;
+};
+
+const pushSmokeSwirl = (swirls: SmokeSwirl[], swirl: SmokeSwirl): void => {
+  for (let i = swirls.length - 1; i >= 0; i--) {
+    const existing = swirls[i]!;
+    if (distance(existing.at, swirl.at) <= SMOKE_DISTURB.mergeM) {
+      swirls[i] = swirl;
+      return;
+    }
+  }
+  swirls.push(swirl);
+  if (swirls.length > SMOKE_DISTURB.maxSwirls) swirls.splice(0, swirls.length - SMOKE_DISTURB.maxSwirls);
+};
+
+const stepSmoke = (world: World, tick: number, ctx: Ctx): void => {
+  const room = world.room as RoomWithSmoke;
+  if (!room.smoke || !Array.isArray(room.smoke.swirls)) room.smoke = { swirls: [], nightThick: 0 };
+  const s = room.smoke;
+  const hz = Number.isFinite(ctx.clock.tickHz) && ctx.clock.tickHz > 0 ? ctx.clock.tickHz : 60;
+  const lifeTicks = ticksOf(SMOKE_DISTURB.lifetimeSeconds, hz);
+
+  // Drop expired disturbances deterministically by tick count.
+  s.swirls = s.swirls.filter((sw) => Number.isFinite(sw.tick) && tick >= sw.tick && tick - sw.tick < lifeTicks);
+
+  // Hands moving through the smoke layer or rising threads.
+  for (const side of HAND_SIDES) {
+    const p = world.hands[side].wrist.p;
+    const was = room.handsWas[side];
+    if (!inSmokeVolume(p) || !isFiniteVec3(was)) continue;
+    const vx = (p[0] - was[0]) * hz;
+    const vy = (p[1] - was[1]) * hz;
+    const vz = (p[2] - was[2]) * hz;
+    const speed = Math.hypot(vx, vy, vz);
+    if (!Number.isFinite(speed) || speed < SMOKE_DISTURB.handMinSpeed) continue;
+    const strength = clamp((speed - SMOKE_DISTURB.handMinSpeed) / (SMOKE_DISTURB.fullSpeed - SMOKE_DISTURB.handMinSpeed), 0.15, 1, 0.15);
+    pushSmokeSwirl(s.swirls, {
+      at: [p[0], p[1], p[2]],
+      dir: [vx / speed, vy / speed, vz / speed],
+      strength,
+      radius: SMOKE_DISTURB.handRadiusM,
+      tick,
+    });
+  }
+
+  // Thrown or moving loose things passing through the smoke volume.
+  for (const thing of world.things.list) {
+    if (thing.heldBy !== null || thing.asleep || !inSmokeVolume(thing.p) || !isFiniteVec3(thing.v)) continue;
+    const speed = Math.hypot(thing.v[0], thing.v[1], thing.v[2]);
+    if (!Number.isFinite(speed) || speed < SMOKE_DISTURB.thingMinSpeed) continue;
+    const strength = clamp((speed - SMOKE_DISTURB.thingMinSpeed) / (SMOKE_DISTURB.fullSpeed - SMOKE_DISTURB.thingMinSpeed), 0.2, 1, 0.2);
+    pushSmokeSwirl(s.swirls, {
+      at: [thing.p[0], thing.p[1], thing.p[2]],
+      dir: [thing.v[0] / speed, thing.v[1] / speed, thing.v[2] / speed],
+      strength,
+      radius: SMOKE_DISTURB.thingRadiusM,
+      tick,
+    });
+  }
+
+  // Night-long thickening: 0 at tick 0 / hand 1, rising smoothly to 1 over the night.
+  const sec = Math.max(0, tick / hz);
+  const byTime = Math.min(1, sec / SMOKE_DISTURB.fullNightSeconds);
+  const hand = Number.isFinite(world.game?.view?.handNumber) ? Math.max(0, (world.game.view?.handNumber ?? 0) - 1) : 0;
+  const byHand = Math.min(1, hand / SMOKE_DISTURB.fullNightHands);
+  s.nightThick = clamp(Math.max(byTime, byHand), 0, 1, 0);
+};
+
 const resetTransientOnNightStart = (world: World): void => {
   const r = world.room;
   const l = r.lamp;
@@ -554,6 +665,7 @@ const resetTransientOnNightStart = (world: World): void => {
   r.beads.swingSpeed = 0;
   r.beads.touched = false;
   r.soundLastAt = {};
+  (r as RoomWithSmoke).smoke = { swirls: [], nightThick: 0 };
 };
 
 /** Steps world.room from the state at `tick` to the state at `tick + 1`. */
@@ -567,6 +679,7 @@ export const stepRoom = (world: World, inputs: Inputs, tick: number, ctx: Ctx, r
   stepBeads(world, inputs, safeTick, ctx);
   stepNeon(world, safeTick, ctx);
   stepRadio(world, safeTick, ctx, rows);
+  stepSmoke(world, safeTick, ctx);
   world.room.handsWas = {
     left: isFiniteVec3(world.hands.left.wrist.p) ? ([...world.hands.left.wrist.p] as Vec3) : world.room.handsWas.left,
     right: isFiniteVec3(world.hands.right.wrist.p) ? ([...world.hands.right.wrist.p] as Vec3) : world.room.handsWas.right,

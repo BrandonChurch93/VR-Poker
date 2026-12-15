@@ -439,6 +439,11 @@ describe("Phase 7 gate helpers (tools/gate.mjs)", () => {
     expect(fail.detail).toContain("sal (0/398)");
     expect(fail.detail).toContain("shop (0/38)");
 
+    // A call the parts check cannot read is a flag left, whatever else the record says.
+    const unread: Line = partsPassLine(file({ pass: true, flags: 0, strays: [], unread: [{ file: "src/hands/grips.ts", line: 419, call: "standIn(x)" }], register: { rows: 10 }, byUnit: { code: { parts: 10, pass: 10, standIn: 0 } } }), { exit: 0 });
+    expect(unread.ok).toBe(false);
+    expect(unread.detail).toContain("src/hands/grips.ts:419");
+
     expect(partsPassLine(nowhere, { exit: 1 }).ok).toBe(false);
   });
 

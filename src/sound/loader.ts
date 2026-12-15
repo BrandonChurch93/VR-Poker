@@ -162,6 +162,69 @@ export const PLAYED_AHEAD: readonly string[] = [
   // One tap of Donnie's drumming (the lead's B4285 (3), Dec 8, 2026): last, so no file before it moves; the
   // first drumming of a night comes about a minute in (seed 3: tick 3,492; seed 1987: tick 3,756).
   "table.fingertap",
+  // Four more on a mark of a man's action (MARK_SOUNDS of src/sound/system.ts, Dec 15, 2026): last, so no file
+  // before them moves. Sal knocks his ash off within the first minutes of a night.
+  "cigar.ash",
+  "money.jacket",
+  "money.handle",
+  "keys.handle",
+  // Two more at a point of a man's action (the same table, the same day): a chair creaks when a man leans back,
+  // and the tobacco sounds when Sal draws on his cigar. Both are of the list's order 2, so their seven files stand
+  // with the cards' and the money's (rank 2) and the 22 files of rank 3 above each come seven places later.
+  "chair.creak",
+  "cigar.draw",
+  // The three cloths (the same table, the same day): each man's own when he leans in. Of the list's order 3: last.
+  "cloth.wool",
+  "cloth.leather",
+  "cloth.satin",
+  // A man's glass set down on the felt after a sip (the same table, the same day). Of the list's order 2, so its
+  // four files stand at rank 2 and the files of rank 3 each come four places later.
+  "glass.down_felt",
+  // A man's cards picked up into a fan (order 2: three files at rank 2) and his roll laid at his money (order 3: last).
+  "cards.pickup",
+  "money.roll",
+  // The watch's own button (src/sound/watch.ts, the same day): the help is what a new player presses first, so
+  // its three files (0.2 s in all) go ahead. Of the list's order 2: they stand at rank 2 and the files of rank 3
+  // each come three places later.
+  "watch.button",
+];
+/**
+ * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:
+ * every line that plays one is a hook under src/shop/, src/sound/PLAYED.md). They left the plan and they do NOT go
+ * ahead: no hand of the first night needs one before the buy menu has sold a thing, so each keeps its place after
+ * the first night's lines and before the shop's own group, as it had while it was planned. No file moves by this
+ * list; tests/livesound.loader.test.ts holds it to the table. The sound builder's call; the lead may rule otherwise.
+ */
+export const PLAYED_BY_THE_SHOP_ALONE: readonly string[] = ["hit.slap", "hit.pat", "hit.head_pat", "hit.body", "hair.ruffle", "catch.palm"];
+/**
+ * The game's own sounds that only a loose thing plays, where it lands (THING_SOUNDS of src/sound/things.ts, Dec 15,
+ * 2026), or where it is taken (peanut.bowl: fingers in the bowl; beer.crate: the case bumped), with or without a
+ * hook of the shop beside it (peanut.land: the shop plays it too). They left the plan and
+ * they do NOT go ahead: none is due by the night's own clock, each waits on the player letting a thing go, and put
+ * ahead their files would stand before every line of the first night that is not the opening's. One that is asked
+ * for goes to the front, the piece asked for first (`demand`, tests/livesound.demand). So no file moves by this
+ * list. tests/livesound.loader.test.ts holds it to the table. The sound builder's call; the lead may rule otherwise.
+ */
+export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
+  "peanut.crunch",
+  "peanut.plop",
+  "peanut.ashtray",
+  "peanut.land",
+  "dice.roll",
+  "dice.floor",
+  "cards.floor",
+  "glass.down_wood",
+  "glass.bounce",
+  "glass.clink",
+  "glass.tip",
+  "bottle.down",
+  "beer.down",
+  "drop.felt",
+  "drop.metal_floor",
+  "drop.plastic_floor",
+  "drop.wall",
+  "beer.crate",
+  "peanut.bowl",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 

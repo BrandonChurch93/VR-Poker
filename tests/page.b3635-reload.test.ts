@@ -4,6 +4,9 @@
 // THE BAR. Written Dec 8, 2026, 6:37 AM MT, before any mend; it does not move afterwards.
 //   On each tier named below, a page that has been seated for 2 s is reloaded: the browser takes the new
 //   document (the navigation is committed) within 5 s of the reload being asked for. The seconds are printed.
+// B8022 (a), Dec 15, 2026 (the lead's ruling, against kit/05-ARCHITECTURE.md "Tests never wait on wall time"):
+//   the two reload rows are judged by frames given to the old page between the ask and its leave, and by the
+//   new document being a reload. The seconds are read and printed as before, as a measure. No row is left out.
 //
 // What was read before the bar, one machine, software drawing, no graphics card (MEASURED Dec 8, 2026,
 // 5:56 to 6:24 AM MT, outside the repo): film 60.85 to 76.14 s to the commit, with the worker and with
@@ -277,7 +280,13 @@ import type { Browser } from "playwright-core";
 // @ts-expect-error plain .mjs helper, no types
 import { launch } from "../tools/lib/browser.mjs";
 
+// B8022 (a): 5 s is no bar any more; it is printed beside the seconds read, as what the bar was.
 const BAR_S = 5;
+// B8022 (a): the bar by frames. It is the leave's own bar of the B4478 row below (0.25 s for beforeunload and
+// for pagehide) counted in frames at the 60 a second a page is given at most: 15 frames between the ask and
+// each of the two. Read before it was set (b0bee78b, software drawing, callbacks counted, two a frame):
+// film 2 and 4 callbacks, rough 2 and 4.
+const FRAMES_BAR = 15;
 const SEATED_FOR_MS = 2000;
 const distDir = resolve(process.cwd(), "dist");
 const MIME: Record<string, string> = {
@@ -293,7 +302,7 @@ const MIME: Record<string, string> = {
   ".bin": "application/octet-stream",
 };
 
-describe("B3635 (4): a seated page reloaded takes the new document within 5 s (no worker, Cache-Control: no-store)", () => {
+describe("B3635 (4): a seated page reloaded takes the new document; judged by frames since B8022 (a), the seconds printed (no worker, Cache-Control: no-store)", () => {
   let server: Server;
   let browser: Browser;
   let baseUrl = "";
@@ -340,6 +349,35 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
   const read = async (tier: string) => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
     try {
+      // B8022 (a): the frames the page is given are counted (the same wrap as the B4478 row's below), and the
+      // count is kept in sessionStorage when the page's beforeunload and pagehide begin, so that the new
+      // document can be asked for it after the commit.
+      await context.addInitScript(() => {
+        // A frame is one time stamp: every callback of one frame is handed the same one, so two callbacks
+        // asked for in one frame count once.
+        const state = { frames: 0, calls: 0, stamp: -1 };
+        (window as unknown as { __b8022?: { frames: number } }).__b8022 = state;
+        const keep = (k: string) => {
+          try {
+            const o = JSON.parse(sessionStorage.getItem("b8022.reload") || "{}") as Record<string, number>;
+            if (!(k in o)) o[k] = state.frames;
+            sessionStorage.setItem("b8022.reload", JSON.stringify(o));
+          } catch {
+            // no storage: the row then finds no count and fails on that
+          }
+        };
+        for (const ev of ["beforeunload", "pagehide"]) window.addEventListener(ev, () => keep(ev), true);
+        const raf = window.requestAnimationFrame.bind(window);
+        window.requestAnimationFrame = (cb: FrameRequestCallback) =>
+          raf((t) => {
+            state.calls++;
+            if (t !== state.stamp) {
+              state.stamp = t;
+              state.frames++;
+            }
+            cb(t);
+          });
+      });
       const page = await context.newPage();
       const t0 = Date.now();
       await page.goto(`${baseUrl}/?tier=${tier}&seed=7&sw=0`, { waitUntil: "commit", timeout: 120_000 });
@@ -356,12 +394,27 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
       await page.waitForFunction(() => (window as unknown as { vrPoker: { seated(): boolean } }).vrPoker.seated(), null, { timeout: 60_000 });
       await new Promise((r) => setTimeout(r, SEATED_FOR_MS));
       // The machine, in the page's own words (the graphics driver's name: "SwiftShader" is software drawing, no graphics card).
-      const machine = await page.evaluate(() => String((window as unknown as { vrPoker: { info(): { renderer?: unknown } } }).vrPoker.info().renderer ?? "unknown"));
+      // B8022 (a): the same one ask as before, at the same place; it now also gives the count of frames at the ask.
+      const { machine, framesAtAsk } = await page.evaluate(() => {
+        const w = window as unknown as { vrPoker: { info(): { renderer?: unknown } }; __b8022: { frames: number } };
+        sessionStorage.removeItem("b8022.reload");
+        return { machine: String(w.vrPoker.info().renderer ?? "unknown"), framesAtAsk: w.__b8022.frames };
+      });
       const t1 = Date.now();
       await page.reload({ waitUntil: "commit", timeout: 300_000 });
       const commit = (Date.now() - t1) / 1000;
-      console.info(`B3635 (4) ${tier}: Sit offered ${sitOffered.toFixed(2)} s after the address; reload of the seated page committed after ${commit.toFixed(2)} s (bar ${BAR_S} s); drawn by: ${machine}`);
-      return commit;
+      await page.waitForFunction(() => !!(window as unknown as { __b8022?: unknown }).__b8022, null, { timeout: 60_000 });
+      const after = await page.evaluate(() => ({
+        kept: sessionStorage.getItem("b8022.reload") || "{}",
+        kind: String((performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type ?? "unknown"),
+      }));
+      const kept = JSON.parse(after.kept) as Record<string, number>;
+      const since = (k: string) => (typeof kept[k] === "number" ? kept[k] - framesAtAsk : Number.NaN);
+      const out = { commit, framesToLeave: since("beforeunload"), framesToHide: since("pagehide"), kind: after.kind };
+      console.info(
+        `B3635 (4) ${tier}: Sit offered ${sitOffered.toFixed(2)} s after the address; ${framesAtAsk} frames given before the reload was asked; the old page was given ${out.framesToLeave} frames between the ask and its beforeunload, ${out.framesToHide} between the ask and its pagehide (bar ${FRAMES_BAR}); the new document is a ${out.kind}; MEASURE, not judged (B8022 (a)): reload of the seated page committed after ${commit.toFixed(2)} s (${BAR_S} s was the bar until Dec 15, 2026); drawn by: ${machine}`,
+      );
+      return out;
     } finally {
       await context.close();
     }
@@ -375,8 +428,11 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
     expect(read.ok).toBe(true);
   });
 
-  it("film: the reload of a seated page is committed within 5 s (red by name on the builder's machine under software drawing, over 60 s in every read; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
-    expect(await read("film")).toBeLessThanOrEqual(BAR_S);
+  it("film: the reload of a seated page is committed, by frames: the old page is given at most 15 frames between the ask and its leave, and the new document is a reload (B8022 (a); the seconds are printed, not judged: over 60 s on the builder's machine under software drawing in every read, under 5 s on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
+    const got = await read("film");
+    expect.soft(got.framesToLeave, "film: frames given between the ask and beforeunload").toBeLessThanOrEqual(FRAMES_BAR);
+    expect.soft(got.framesToHide, "film: frames given between the ask and pagehide").toBeLessThanOrEqual(FRAMES_BAR);
+    expect.soft(got.kind, "film: the new document's kind of navigation").toBe("reload");
   }, 600_000);
 
   // B4478 (2), a TEST row of its own (Dec 8, 2026). The two rows around it ask the page for its drawer's name
@@ -617,9 +673,12 @@ describe("B3635 (4): a seated page reloaded takes the new document within 5 s (n
     expect.soft(rough.first.length, "rough: programs first built after the press").toBe(0);
   }, 900_000);
 
-  it("rough: the reload of a seated page is committed within 5 s (at the bar on the builder's machine under software drawing, reads on both sides of 5 s; passes on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
+  it("rough: the reload of a seated page is committed, by frames: the old page is given at most 15 frames between the ask and its leave, and the new document is a reload (B8022 (a); the seconds are printed, not judged: 4.1 to 5.3 s on the builder's machine under software drawing, under 5 s on a Tesla T4 card in every read drawn by the card; other cards UNKNOWN; the reads are in the head)", async () => {
     try {
-      expect(await read("rough")).toBeLessThanOrEqual(BAR_S);
+      const got = await read("rough");
+      expect.soft(got.framesToLeave, "rough: frames given between the ask and beforeunload").toBeLessThanOrEqual(FRAMES_BAR);
+      expect.soft(got.framesToHide, "rough: frames given between the ask and pagehide").toBeLessThanOrEqual(FRAMES_BAR);
+      expect.soft(got.kind, "rough: the new document's kind of navigation").toBe("reload");
     } finally {
       // The last case: the close is inside this body and this case's limit (B4241 (1)); the
       // seconds read are taken before it.

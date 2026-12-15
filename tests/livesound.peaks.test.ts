@@ -3,7 +3,7 @@
 // manager's call M41, points 3 and 4; the lead's ruling of 2:32 PM MT, Dec 2, 2026).
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import { TUNING } from "../src/sound/tuning";
+import { limiterCeilingDb, TUNING } from "../src/sound/tuning";
 // @ts-expect-error a plain script of node, with no types of its own
 import { integratedLufs, truePeakDb } from "../tools/lib/mixer.mjs";
 // @ts-expect-error a plain script of node, with no types of its own
@@ -80,32 +80,40 @@ describe("gateRead: the loudness with the standard's gate and with none", () => 
 describe("takepeakVerdict: what `npm run sound:takepeak` faults (M41, points 3 and 4)", () => {
   const takeMaxDb = config.mix.truePeakMaxDb;
   const page = (truePeak: number, topSample: number) => takepeakVerdict({ guard: true, truePeakDb: truePeak, topSampleDb: topSample, takeMaxDb, pageTruePeakMaxDb: TUNING.pageTruePeakMaxDb, hairDb: TUNING.pageSampleHairDb });
-  it("the numbers it is held by are the kit's: -1.0 dB for the take and the sample, -0.1 dB for the page's true peak", () => {
+  // B8041 (2)(b), Dec 15, 2026: the page's true peak is held to the kit's -1.0 dB too ("mend to the kit"); it was -0.1 dB
+  // (M41, point 3), with `expect(TUNING.guardCeilingDb).toBeLessThanOrEqual(TUNING.pageTruePeakMaxDb)` beside it. The fixed
+  // curve's own ceiling (-0.8 dB) is the last stop behind the limiter and is over the kit's number; what holds the page
+  // to -1.0 dB is the limiter's ceiling, which stands under it.
+  it("the numbers it is held by are the kit's: -1.0 dB for the take, the sample and the page's true peak; the limiter's ceiling stands under it", () => {
     expect(takeMaxDb).toBe(-1);
-    expect(TUNING.pageTruePeakMaxDb).toBe(-0.1);
-    expect(TUNING.guardCeilingDb).toBeLessThanOrEqual(TUNING.pageTruePeakMaxDb);
+    expect(TUNING.pageTruePeakMaxDb).toBe(takeMaxDb);
+    expect(TUNING.limiterUnderDb).toBeGreaterThan(0);
+    expect(limiterCeilingDb(takeMaxDb)).toBeLessThan(TUNING.pageTruePeakMaxDb);
     // The hair is named: no more than a hundred-thousandth of a decibel.
     expect(TUNING.pageSampleHairDb).toBeLessThanOrEqual(0.00001);
   });
-  it("THE REVIEW HAND, seed 27, with the page's guard is no fault: main 02c76266 (MEASURED -0.8714 dB) and join 31's tree 8f7401b2 (MEASURED -0.8153 dB, highest sample -0.999999 dB)", () => {
+  // Until B8041 (2)(b) these three were no fault under the page's -0.1 dB: main 02c76266 and join 31's tree 8f7401b2
+  // (`expect(page(-0.8714, -1.0).exit).toBe(0)`, `expect(page(-0.8153, -0.999999).exit).toBe(0)`), and the top of Dec 15.
+  it("THE REVIEW HAND, seed 27, with the page's guard as it was is a fault by the kit's number: main 02c76266 (MEASURED -0.8714 dB), join 31's tree 8f7401b2 (-0.8153 dB) and the top of Dec 15, 2026 (-0.77 dB)", () => {
     const main = page(-0.8714, -1.0);
-    expect(main.exit).toBe(0);
-    expect(main.overTakeDb).toBeCloseTo(0.1286, 4); // still read beside -1 dB
+    expect(main.exit).toBe(1);
+    expect(main.overTakeDb).toBeCloseTo(0.1286, 4);
     const join31 = page(-0.8153, -0.999999);
-    expect(join31.exit).toBe(0);
-    expect(join31.hair).toBe(true); // B199: counted and named, no fault
-    expect(join31.faults).toEqual([]);
+    expect(join31.exit).toBe(1);
+    expect(join31.hair).toBe(true); // B199: counted and named, no fault of its own
+    expect(join31.faults.length).toBe(1);
+    expect(page(-0.77, -1.0).exit).toBe(1);
   });
-  it("a true peak over -0.1 dB with the page's guard is a fault (point 3)", () => {
-    expect(page(-0.1, -1.2).exit).toBe(0);
-    const v = page(-0.09, -1.2);
+  it("a true peak over -1.0 dB with the page's guard is a fault (point 3, the number B8041 (2)(b)'s)", () => {
+    expect(page(-1.0, -1.2).exit).toBe(0);
+    const v = page(-0.99, -1.2);
     expect(v.exit).toBe(1);
     expect(v.faults.join(" ")).toContain("M41 point 3");
   });
   it("a sample over -1.0 dB by more than the hair with the page's guard is a fault (point 4)", () => {
-    expect(page(-0.9, -1.0).hair).toBe(false);
-    expect(page(-0.9, -1.0 + TUNING.pageSampleHairDb / 2).exit).toBe(0);
-    const v = page(-0.9, -0.999);
+    expect(page(-1.1, -1.0).hair).toBe(false);
+    expect(page(-1.1, -1.0 + TUNING.pageSampleHairDb / 2).exit).toBe(0);
+    const v = page(-1.1, -0.999);
     expect(v.exit).toBe(1);
     expect(v.faults.join(" ")).toContain("M41 point 4");
   });

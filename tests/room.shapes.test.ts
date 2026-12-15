@@ -160,12 +160,12 @@ describe("the room's shapes from Blender", () => {
     const roomParts = (partsFile.rows as { id: string; unit: string }[]).filter((r) => r.unit === "room").map((r) => r.id);
     const stage = stageOf();
     const drawing = buildRoomShapes(stage, ctx(config.seed), sets.rough);
-    expect(standInsSeen().filter((id) => id.startsWith("room.")).sort()).toEqual([...roomParts].sort());
+    expect(standInsSeen().filter((id) => id.startsWith("room.")).sort()).toEqual([]);
     const plain = new Set<THREE.Material>();
     stage.root.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      expect(roomParts, mesh.name).toContain(mesh.userData[STAND_IN_MARK]);
+      expect(mesh.userData[STAND_IN_MARK], mesh.name).toBe(undefined);
       if ((mesh.material as THREE.ShaderMaterial).isShaderMaterial) plain.add(mesh.material as THREE.Material);
     });
     expect(plain.size).toBe(1);

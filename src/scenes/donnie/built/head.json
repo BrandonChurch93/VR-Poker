@@ -3,8 +3,8 @@
  "from": {
   "body.film": "public/assets/men/donnie-body.film.glb blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555",
   "body.rough": "public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e",
-  "head.film": "public/assets/men/donnie-head.film.glb blob 402b828690d96d0d546b286cb39d9f9613a9eca1",
-  "head.rough": "public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f"
+  "head.film": "public/assets/men/donnie-head.film.glb blob cab8d28e501355f2b3c2e7e6cb2d3e8338f4be23",
+  "head.rough": "public/assets/men/donnie-head.rough.glb blob f91e1e559db1158707531ac272f97ecd8a27a7c8"
  },
  "spine": [
   "root",

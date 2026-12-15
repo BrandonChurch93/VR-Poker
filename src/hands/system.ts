@@ -6,7 +6,7 @@
 // table can carry it and throw it.
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, wrapAxis, type Grip } from "./grips";
+import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isPadded, isWrapped, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -546,8 +546,13 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (st.holds !== null && heldShape && m.thingInHand) {
       const wrap = m.wrapped === true && isWrapped(heldShape);
       const grip = gripOf(side, heldShape, wrap || !isWrapped(heldShape));
-      const stageT = clamp01((tick + 1 - m.stageSince) / blendTicks);
-      // A flat thing on the felt: stage 1, the fingertips slide it up off the felt; stage 2, they close on it.
+      // A flat thing on the felt: stage 1, the fingertips slide it up off the felt; stage 2, they close on it. The two
+      // stages share hands.checks.blendInSeconds between them (the slide the lesser half of its ticks, the close the
+      // rest), so that the grip is in within it as every other grip is. MEASURED before this, each stage with the
+      // whole of it to itself: a card, a ranking card, a house card and the fan were in over 13 ticks of the 7.
+      const slideTicks = Math.max(1, Math.floor(blendTicks / 2));
+      const stageTicks = !m.twoStage ? blendTicks : m.stage === 1 ? slideTicks : Math.max(1, blendTicks - slideTicks);
+      const stageT = clamp01((tick + 1 - m.stageSince) / stageTicks);
       st.gripBlend = tidy(m.stage === 0 ? 1 : m.twoStage ? (m.stage === 1 ? 0.5 * stageT : 0.5 + 0.5 * stageT) : stageT);
       if (m.stage === 1 && stageT >= 1) {
         m.stage = 2;
@@ -562,17 +567,21 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // the card fan's place in the hand and its curls go with the wrist's turn (grips.ts, heldAs); every other grip's are its own
       const as = heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
-      const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : from.q;
+      // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
+      const pads = isPadded(heldShape) && grip.core !== undefined;
+      // (a plate between the pads is in its place by `thingInBy` of the blend, and the fingers close on it where it then is)
+      const kPads = pads && grip.thingInBy !== undefined ? smooth(clamp01(st.gripBlend / grip.thingInBy)) : k;
+      const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : from.q;
       // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
-      const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : k;
+      const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : kPads;
       m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, kThing)), q: tidyQ(turn) };
       // the thumb goes on round the thing from wherever it had got ready
       m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
-      const limit = st.gripBlend < 1 ? (wrap ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : as.curl;
+      const limit = st.gripBlend < 1 ? (wrap || pads ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : as.curl;
       st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, as.curl[i]), as.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
       if (m.byStroke === true && m.curlFrom && tick + 1 - m.grabbedAt <= STROKE_BACK.ticks) {
-        const there = wrap ? closeLimitsHeld(side, as.thingInHand, heldShape, m.around) : closeLimits(side, as.thingInHand.p, heldShape);
+        const there = wrap || pads ? closeLimitsHeld(side, as.thingInHand, heldShape, m.around) : closeLimits(side, as.thingInHand.p, heldShape);
         strokeTo = { curl: as.curl.map((c, i) => Math.min(c, Math.max(there[i], 0))) as FiveFingers, thingInHand: as.thingInHand };
       }
       st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.pinch, k));

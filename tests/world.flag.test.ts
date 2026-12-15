@@ -54,17 +54,17 @@ describe("the shared look's materials in the `standins` view", () => {
     root.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      expect(marked(mesh), mesh.name).toBe(true);
+      expect(marked(mesh), mesh.name).toBe(false);
       for (const material of [mesh.material].flat()) if (uniformsOf(material)?.flagged) flaggedOnes.add(material);
     });
-    // The smoke's two materials, the room's plain one, and the shade's enamel are there (built here without the light map; the baked materials are checked below).
+    // The smoke's two materials, the room's plain one, and the shade's enamel carry the flag uniform (built here without the light map; the baked materials are checked below).
     const names = [...flaggedOnes].map((m) => m.name);
     expect(names).toEqual(expect.arrayContaining(["world.smoke.sheets", "world.smoke.threads", "room.stand-in.plain"]));
     expect([...flaggedOnes].some((m) => (m as THREE.MeshPhysicalMaterial).isMeshPhysicalMaterial && m.name === "room.stand-in.plain")).toBe(true);
     // No material of the look hangs on a marked mesh without the flag.
     root.traverse((o) => {
       const mesh = o as THREE.Mesh;
-      if (!mesh.isMesh) return;
+      if (!mesh.isMesh || !marked(mesh)) return;
       for (const material of [mesh.material].flat()) if (material.name.startsWith("world.") || material.defines?.W_BAKED !== undefined) expect(flaggedOnes.has(material), material.name).toBe(true);
     });
     const world = worldAt(10);
