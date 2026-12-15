@@ -1568,3 +1568,21 @@ One more read NAMED before it is made (no new clock read; after the push of dde3
 own file is of the repo, not of a package: tools/emulator/xr-emulator.ts (331 lines; copied out by
 `git show` to /dev/shm/b7998, not yet read) and tools/emulator/README.md by grep for "pose", "head",
 "visibility", "session". Read by `sed -n` and grep; none a run.
+
+## Clock read 5:58:48 PM MT, Dec 14 — a paper of my own notes' next open thing: two UNKNOWNs read to their end in the emulator's files
+
+Paper: `kit/notes/whole_game_join_tools/b7773/b7795_the_emulator_two_unknowns.07307998.md` (8 lines,
+counted before this commit). / free 1,688 MB. Reads named first in dde3d8e6fca59177d3ca4e68745ae85279d26b73
+and 0d814d2fde913164e713f1c3ec84cccaf8e2950c.
+MEASURED by file: (1) the emulator has no switch that takes the head away (four options at
+xr-emulator.ts l.298; the page's handle at emulated.ts l.61 to 130); it can give no frame at all, since a
+test steps the pump; (2) a swap of the session call must come AFTER the emulator is installed
+(xr-emulator.ts l.311 puts its own navigator.xr in) and before the press (src/main.ts l.431 to 435
+reads it at the press): so way (i) of my rows paper (an init script) would not hold with the emulator
+in the address. My rows paper said the order was UNKNOWN; this paper is the later and says it.
+MISSES of mine: (i) named and NOT made: the grep of "emulated" in src/capture/api.ts and
+src/core/address.ts; the grep of tools/emulator/README.md; the grep of "setHead", "pump",
+"installEmulator" in the two test files (the handle's own list in emulated.ts held them); (ii) read and
+NOT named: package.json l.77 by one grep (the package's version), tests/engine.headset.test.ts l.203 to
+211; (iii) two line numbers of the paper were off by one as first written and were mended before this
+commit (l.311, l.204 to 209), read against the files.
