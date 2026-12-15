@@ -41,3 +41,9 @@ SEARCH, NAMED BEFORE IT IS MADE
  FORECAST
  p4 handsteps in 6 or more of the eleven; onmove in
     4 or more; money in 2 or fewer.
+
+q4 MADE 5:51:44 PM MT; written 5:52:07 PM MT.
+ FELL IN PART, written first: p4 (money in 3 of
+ the eleven, not 2 or fewer). handsteps in 7 and
+ onmove in 6 stood. The names by file are in
+ b8013.e.paper.txt.

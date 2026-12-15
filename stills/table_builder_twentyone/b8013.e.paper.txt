@@ -1,0 +1,10 @@
+B8013 default, 5:52:07 PM MT. On 07307998, names and line numbers alone; no
+file of theirs opened; no start. NOT CAST by first. 6 KEY names left out.
+1 Beyond the five and table.fansteps, ELEVEN names under tests import:
+2 handsteps: men.headdrawn 63, men.moneyhand 40, men.reach.helpers 13,
+  men.reach 21, scene.sal.b720-hand-rule 27, .b931-gather 24, .handsteps 10.
+3 money: men 22, scene.sal.audio-and-perf 32, scene.sal.b1000-rest-hand 9.
+4 onmove: men.followhand 22, men.moneyhand 41, men.reach.helpers 15,
+  scene.sal.b931-gather 25, .body-wholestep 121, .handsteps 11.
+5 Ending in .ts or .js: 0 lines. Tests that import the helpers file, and
+  imports through another file: NOT SEARCHED. Fell: p3, p4 (money 3).
