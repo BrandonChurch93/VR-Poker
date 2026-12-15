@@ -1,0 +1,66 @@
+MY SECOND DEFAULT AFTER THE LAST ITEM: OF THE POTS
+WITH EVERY PIECE DRAWN LEAVING ON ONE TICK, WHICH
+ARE MARKED [alone] AND WHICH [hand], ON THE JOINED
+TOP (07307998) AND ON OLD (cea4e0a2, scratch). The
+table's second builder. Written 5:00:15 PM MT,
+Monday December 14. A sum on four prints of my own
+probes (the top's by my ninth and tenth, OLD's by
+earlier forms of it), by my tool b7976e.py.txt
+(pushed e14dcbb2 before it ran); each look named in
+a pushed line first (b7976.e.reads.txt, 115 lines).
+No start. My numbers, NOT CAST by the first table.
+Headset: UNKNOWN. OLD is scratch; nothing offered.
+
+THE RULE OF THE SUM. A piece LEAVES DRAWN on the
+first tick its drawn place is over 0.005 mm from
+its drawn place on its first row. A pot is ONE when
+2 or more of its pieces leave and all of them leave
+drawn on one tick. The marks [alone] and [hand] are
+my probe's own, on each pot's head line.
+
+                      seed 1987      seed 2
+                      top   OLD      top   OLD
+ pots                  23    23       12    12
+ ONE, marked [alone]    9     0        1     0
+ ONE, marked [hand]     9     2        7     2
+ not ONE                5    21        4    10
+
+ 1 Every pot marked [alone] (all Sal's) is ONE on
+   the top, drawn leaving 5 ticks after the push;
+   none is ONE on OLD, where each is drawn leaving
+   on one tick fewer than it has pieces.
+ 2 Of the pots marked [hand], Donnie's and Vince's
+   ONE on the top (7 on seed 1987, 5 on seed 2,
+   drawn leaving 2 to 4 ticks after the push) are
+   drawn leaving on as many ticks as they have
+   pieces on OLD.
+ 3 Sal's four marked [hand] that are ONE (8,369 and
+   118,871; 8,548 and 43,848; drawn leaving 37 to
+   40 ticks after the push) are ONE on BOTH trees.
+ 4 In every ONE pot of the top the things leave
+   over 3 x (pieces - 1) ticks: 9 to 105 ticks, 26
+   pots of 26.
+
+WHAT THIS PAPER DOES NOT TELL
+ - By which lines Donnie's and Vince's pots marked
+   [hand] are drawn leaving on one tick on the top:
+   the one hunk read so far (aloneSteps) speaks of
+   a move that goes alone; whether those pots go by
+   it is NOT READ.
+ - Whether Sal's four of line 3 are a fault at all:
+   a hand that takes a whole pile at one touch
+   would draw so. NOT READ.
+ - My earlier count (16 and 6) was by another rule
+   of mine; 18 and 8 here. Which rule that was is
+   NOT READ now; the two counts are not set equal.
+ - What is seen from a seat. Nothing is run.
+ - Nothing is chosen, named, offered or laid.
+ FOUND, NOT MENDED.
+
+FORECASTS
+ FELL: g7, g9, g17. NOT TOLD by my own fault, then
+ told by the tool: the 14 and 9 of g3. STOOD: g3 in
+ its 23, g4, g5, g8, g10, g14, g15, g16.
+ The tool's two whole prints (b7976e.raw.txt and
+ b7976e.old.raw.txt, 30 lines each, lines over 80)
+ are kept in /home/user/prints and not pushed.

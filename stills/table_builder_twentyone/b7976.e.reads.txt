@@ -89,3 +89,27 @@ ticks.txt and b7640.potcast.cea4e0a2.s2.ticks.txt)
  g16 on OLD no pot marked [alone] is ONE.
  g17 on OLD the pots marked [hand] that are ONE on
      the top are ONE too: 9 and 7.
+
+g11, g12 AND g13 MADE 4:59:41 PM MT, g13 exit 0;
+written 5:00:15 PM MT. g13's whole print is
+b7976e.old.raw.txt (30 lines).
+ FELL, written before anything further: g17 (on OLD
+ the pots marked [hand] that are ONE are 2 and 2,
+ not 9 and 7: Sal's 8,369 and 118,871 on seed 1987,
+ Sal's 8,548 and 43,848 on seed 2; Donnie's 7 and
+ Donnie's and Vince's 5 that are ONE on the top are
+ drawn leaving on as many ticks as they have pieces
+ on OLD).
+ g14 STOOD (26 ONE pots on the top, the things'
+ span 3 x (pieces - 1) on 26 of 26, so g10 STOOD;
+ the first drawn leaving after the push: [alone]
+ Sal 5 ticks on 10 of 10; [hand] Donnie 2, 3 or 4
+ on 10; [hand] Vince 2 or 3 on 2; [hand] Sal 37, 38
+ or 40 on 4; the span 9 to 105 ticks).
+ g15 STOOD. g16 STOOD (on OLD [alone] 0 of 9 and 0
+ of 1 are ONE; each is drawn leaving on one tick
+ fewer than it has pieces).
+ SUM lines on OLD: seed 1987 "alone not: 9; hand
+ ONE: 2; hand not: 12"; seed 2 "alone not: 1; hand
+ ONE: 2; hand not: 9".
+NO LOOK MORE IS NAMED. The paper follows.
