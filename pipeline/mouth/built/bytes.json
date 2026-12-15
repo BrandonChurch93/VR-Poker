@@ -2,16 +2,16 @@
  "says": "What the mouth's tool (pipeline/mouth/fit_mouth.py, or the tool a man's fit names under `tool`: Sal's names fit_mouth_first.py, B3056 (1); and teeth_nodes.py, when a man's fit names teethNodes) writes for each man whose fit stands on this branch, from the head pair his built record names. tests/pipeline.mouth.bytes.test.ts builds each again and holds the sha256 to `out`. `from` is the commit the built record names; `readAt` is where the row reads the same bytes out of git (a commit of this branch's own history when one holds them). `landed`: `out` is also the file in public/assets/men on this branch. `whereMissing`: \"skip\" (B2690 (1), lead): in a clone that does not hold `readAt` the man's two rows print the commit to fetch and are skipped; without the mark they fail.",
  "men": {
   "donnie": {
-   "from": "135e59528a2035c938f6c7586e23d81595e27f89",
-   "readAt": "135e59528a2035c938f6c7586e23d81595e27f89",
+   "from": "51c47a151c3678973070038fb8af32dce0982d78",
+   "readAt": "51c47a151c3678973070038fb8af32dce0982d78",
    "landed": true,
    "film": {
-    "in": "e96c48a2d0099d13099571dac0a2828c3044911bf5ce2c5471924f07a0510c9c",
-    "out": "80c11c2fc05b16ee82b53ff1ce3bfca26d7f79ec06629015b2f0c73958d35327"
+    "in": "32dbe6bf935768df08af838fc5533677bdd72440991690a7c28acdd32535c0b5",
+    "out": "f2a9540e101a44f6b30ff6d3e1323c08c776c4348e2b8ea6bca75d12586a489f"
    },
    "rough": {
-    "in": "f0d383e0fa026fc173f10d6f9b2f808a7363e05762c07960d010ede41628c9e9",
-    "out": "58e180f220d64e73ca750b064427739c33f5f6fbe8719c5518175dd5e4bb71a1"
+    "in": "06f919f48bc599f9a596bd59d31791eb31bca587c53afdb144c5143f0dd017ea",
+    "out": "2bfd887e0119c2768b6bba3184b849e7ce7d9a150d27491743e1c8390fa02744"
    }
   },
   "sal": {
