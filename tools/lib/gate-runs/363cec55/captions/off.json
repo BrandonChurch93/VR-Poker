@@ -1,6 +1,6 @@
 {
  "what": "caption-night",
- "commit": "89b4b9c6",
+ "commit": "2a0fcae0",
  "mode": "capture",
  "switchedOff": true,
  "tickHz": 60,
@@ -672,6 +672,7 @@
    ],
    "captionTicks": 0,
    "drawnTicks": 0,
+   "faceBoxTicks": 0,
    "cardsBoxTicks": 0,
    "faults": {},
    "lateTicks": 0,
@@ -679,7 +680,7 @@
    "staysTicks": 0,
    "leavesEarlyTicks": 0,
    "outOfStep": {},
-   "wallSeconds": 25.4,
+   "wallSeconds": 24.7,
    "threw": null,
    "ok": true,
    "line": "PASS  seed 1987, capture: the night ended at tick 113,921; with the capture switch (captions=0) 653 lines were said and 0 caption-ticks were in the world"

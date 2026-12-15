@@ -6,20 +6,25 @@
 // The night is the game's own (src/capture/worldtake.ts, startNight at "night.first", every system, the made-up
 // player), stepped a tick at a time to its end. On EVERY tick, for every caption in world.ui.captions:
 //   its rectangle on the view (src/ui/placer.ts rectOfPlacement, the view of the eyes that is drawn) must lie inside
-//   the view, clear of each man's face (src/ui/system.ts faceBox: his head, his hair, what is in his mouth) and
-//   clear of each of the player's cards (the card's place with the ui's own pad about it, ui.cardPadM). No margin
-//   is added and none is forgiven: boxes that touch pass. The engine's one box around ALL his cards
-//   (playerCardsBox) holds the air between a card in his hand and a card on its way to him: a caption over that
-//   box is counted and printed (cardsBoxTicks) but is not the fault; a caption over a card is.
+//   the view, clear of each man's face and clear of each of the player's cards. No margin is added and none is
+//   forgiven: boxes that touch pass.
+//   A face: the men's own box around "his head, his hair and what he has in his mouth" (src/ui/system.ts faceBox)
+//   is a cube half a metre a side for a man whose head is not built, and from the seat its far corners are seen
+//   well wide of the head. So the fault is read against the ROUND that fills that box, an ellipsoid touching its
+//   six sides: the rays of the caption's rectangle must pass outside it (roundReach). A caption over the box's
+//   rectangle alone is counted and printed (faceBoxTicks), not failed: a corner of the box holds air.
+//   A card: the card's place with the ui's own pad about it (ui.cardPadM). The engine's one box around ALL his
+//   cards (playerCardsBox) holds the air between a card in his hand and a card on its way to him: a caption over
+//   that box is counted and printed (cardsBoxTicks), not failed; a caption over a card is.
 // "In step": for every line the talk starts (world.talk.started, what "line"), the first tick its caption is in the
 // world against the line's startTick, and the last tick against its end (the tick it was cut, else endTick: the
 // voice file's length, else the silent length). Both are printed as measures in ticks, with the line each was read from; a line
-// said and never drawn fails. A fault is printed with how far the caption's box was over the other box, in degrees
-// of the view: a face's box is the engine's whole box of the head, so a small figure may be over hair, not a face.
+// said and never drawn fails. A fault is printed with how deep it went: for a card in degrees of the view, for a
+// face as how far in from the edge of the head's round toward its middle the caption reached.
 // "Hidden by the switch" (--off): the night is started with captions off, as `captions=0` does in a capture
 // (src/capture/worldtake.ts, o.captions); any caption in the world then is the fault.
-// The boxes are the engine's own: that a face's box holds the face that is drawn is seen in the sheet of frames
-// (node tools/nightsheet.mjs), not here. The reading test is a reader's and no part of this measure.
+// The boxes are the engine's own: that a head's box holds the head that is drawn is seen in the sheet of frames
+// (node tools/nightsheet.mjs), not here; a round head's edge may be hair, not face, and the depth says how far in. The reading test is a reader's and no part of this measure.
 // Ticks are the game's own; no wall clock is read but to print how long the measure took. No browser, nothing drawn.
 import { spawnSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -28,7 +33,7 @@ import { config } from "../../src/core/config";
 import type { Mode } from "../../src/core/world";
 import type { ManName } from "../../src/game/events";
 import { startNight } from "../../src/capture/worldtake";
-import { eyesView, rectOfBox, rectOfPlacement, viewRect, type Rect } from "../../src/ui/placer";
+import { eyesView, rectOfBox, rectOfPlacement, turn, viewRect, type Box, type Rect, type SeatView } from "../../src/ui/placer";
 import { faceBox, playerCardsBox } from "../../src/ui/system";
 import { ui } from "../../src/ui/tuning";
 
@@ -41,6 +46,8 @@ export interface Fault {
   first: { tick: number; lineId: string };
   /** The most the caption's box was over the other box (or out of the view), in degrees of the view: the lesser side of what the two share. */
   deepestDegrees: number;
+  /** For a face: how far in from the edge of the head's round toward its middle the caption reached at its deepest, 0 to 1. */
+  deepestPart?: number;
 }
 export interface CaptionNight {
   seed: number;
@@ -60,6 +67,8 @@ export interface CaptionNight {
   captionTicks: number;
   /** Of them, those with a place (drawn). The rest had no free place that tick and were not drawn. */
   drawnTicks: number;
+  /** Caption-ticks over the rectangle of a man's whole face box (corners and all): a measure, not the fault. */
+  faceBoxTicks: number;
   /** Caption-ticks over the engine's one box around all the player's cards (playerCardsBox): a measure, not the fault. */
   cardsBoxTicks: number;
   /** Keyed by the fault's words: "outside the view", "over Sal's face", "over the player's cards". */
@@ -75,7 +84,7 @@ export interface CaptionNight {
   wallSeconds: number;
   threw: string | null;
 }
-export const emptyNight = (seed: number, mode: string): CaptionNight => ({ seed, mode, switchedOff: false, ended: false, ticks: 0, onAtStart: false, linesSaid: 0, linesDrawn: 0, neverDrawn: [], captionTicks: 0, drawnTicks: 0, cardsBoxTicks: 0, faults: {}, lateTicks: 0, earlyTicks: 0, staysTicks: 0, leavesEarlyTicks: 0, outOfStep: {}, wallSeconds: 0, threw: null });
+export const emptyNight = (seed: number, mode: string): CaptionNight => ({ seed, mode, switchedOff: false, ended: false, ticks: 0, onAtStart: false, linesSaid: 0, linesDrawn: 0, neverDrawn: [], captionTicks: 0, drawnTicks: 0, faceBoxTicks: 0, cardsBoxTicks: 0, faults: {}, lateTicks: 0, earlyTicks: 0, staysTicks: 0, leavesEarlyTicks: 0, outOfStep: {}, wallSeconds: 0, threw: null });
 
 const over = (a: Rect, b: Rect): boolean => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
 const degrees = (tangent: number) => (Math.atan(tangent) * 180) / Math.PI;
@@ -86,6 +95,52 @@ export const overlapDegrees = (a: Rect, b: Rect): number => {
 };
 /** How far a leaves the view by its worst edge, in degrees. */
 const outsideDegrees = (a: Rect, view: Rect): number => Math.max(0, degrees(view.x0) - degrees(a.x0), degrees(a.x1) - degrees(view.x1), degrees(view.y0) - degrees(a.y0), degrees(a.y1) - degrees(view.y1));
+type V3 = [number, number, number];
+const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const less = (a: V3, b: V3, t: number): V3 => [a[0] - b[0] * t, a[1] - b[1] * t, a[2] - b[2] * t];
+/**
+ * How near the rays of a rectangle of the view pass the middle of the round that fills a box (the ellipsoid that
+ * touches its six sides), in half-sizes of that round: 0 when a ray goes through the middle, under 1 when the rays
+ * cut the round, 1 when they graze it, over 1 when they pass it. Exact: the room is scaled so the round is a ball
+ * of radius 1 about the origin (rays stay straight), and the distance is taken from the origin to the solid
+ * four-sided cone of the rectangle's rays.
+ */
+export const roundReach = (view: SeatView, rect: Rect, box: Box): number => {
+  const h: V3 = [(box.max[0] - box.min[0]) / 2, (box.max[1] - box.min[1]) / 2, (box.max[2] - box.min[2]) / 2];
+  if (!(h[0] > 0 && h[1] > 0 && h[2] > 0)) return Infinity;
+  const scaled = (v: readonly number[]): V3 => [v[0]! / h[0], v[1]! / h[1], v[2]! / h[2]];
+  // From the cone's point (the eyes) to the middle of the round, in the scaled room.
+  const p = scaled([(box.min[0] + box.max[0]) / 2 - view.eye[0], (box.min[1] + box.max[1]) / 2 - view.eye[1], (box.min[2] + box.max[2]) / 2 - view.eye[2]]);
+  const rays = ([[rect.x0, rect.y0], [rect.x1, rect.y0], [rect.x1, rect.y1], [rect.x0, rect.y1]] as const).map(([x, y]) => scaled(turn([x, y, -1], view.q)));
+  const middle: V3 = [rays[0]![0] + rays[1]![0] + rays[2]![0] + rays[3]![0], rays[0]![1] + rays[1]![1] + rays[2]![1] + rays[3]![1], rays[0]![2] + rays[1]![2] + rays[2]![2] + rays[3]![2]];
+  const toRay = (d: V3) => {
+    const t = Math.max(0, dot(p, d) / dot(d, d));
+    const off = less(p, d, t);
+    return Math.sqrt(dot(off, off));
+  };
+  let inside = true;
+  let nearest = Infinity;
+  for (let i = 0; i < 4; i++) {
+    const a = rays[i]!;
+    const b = rays[(i + 1) % 4]!;
+    const n = cross(a, b);
+    if (dot(n, p) * Math.sign(dot(n, middle)) < 0) inside = false;
+    // The nearest point of the side between rays a and b: on the flat between them, else on one of the two rays.
+    const aa = dot(a, a), ab = dot(a, b), bb = dot(b, b), pa = dot(p, a), pb = dot(p, b);
+    const det = aa * bb - ab * ab;
+    const s = det > 0 ? (pa * bb - pb * ab) / det : -1;
+    const t = det > 0 ? (pb * aa - pa * ab) / det : -1;
+    let d: number;
+    if (s >= 0 && t >= 0) {
+      const off = less(less(p, a, s), b, t);
+      d = Math.sqrt(dot(off, off));
+    } else d = Math.min(toRay(a), toRay(b));
+    if (d < nearest) nearest = d;
+  }
+  return inside ? 0 : nearest;
+};
+
 /** What is wrong with one drawn caption on one tick, in row 13's words. `rect` null: it is not in front of the eyes. */
 export const faultsOf = (view: Rect, rect: Rect | null, faces: readonly { man: string; rect: Rect | null }[], cards: Rect | readonly (Rect | null)[] | null): string[] => {
   if (!rect) return ["outside the view"];
@@ -131,7 +186,7 @@ export const measureNight = (seed: number, o: { mode?: Mode; ceiling?: number; c
       if (caps.length === 0) continue;
       const view = eyesView(world.hands.head, config);
       const whole = viewRect(view);
-      let faces: { man: string; rect: Rect | null }[] | null = null;
+      let faces: { man: string; box: Box; rect: Rect | null }[] | null = null;
       let cards: (Rect | null)[] | undefined;
       let cardsBox: Rect | null = null;
       for (const cap of caps) {
@@ -144,7 +199,10 @@ export const measureNight = (seed: number, o: { mode?: Mode; ceiling?: number; c
         if (!cap.place) continue;
         r.drawnTicks++;
         if (said) said.drawn = true;
-        faces ??= MEN.map((man) => ({ man, rect: rectOfBox(view, faceBox(world, man, config)) }));
+        faces ??= MEN.map((man) => {
+          const box = faceBox(world, man, config);
+          return { man, box, rect: rectOfBox(view, box) };
+        });
         if (cards === undefined) {
           const pad = ui.cardPadM;
           cards = world.things.list.filter((t) => t.kind === "card" && t.owner === "You" && t.where !== "away").map((t) => rectOfBox(view, { min: [t.p[0] - pad, t.p[1] - pad, t.p[2] - pad], max: [t.p[0] + pad, t.p[1] + pad, t.p[2] + pad] }));
@@ -153,11 +211,24 @@ export const measureNight = (seed: number, o: { mode?: Mode; ceiling?: number; c
         }
         const rect = rectOfPlacement(view, cap.place);
         if (rect && cardsBox && over(rect, cardsBox)) r.cardsBoxTicks++;
-        for (const kind of faultsOf(whole, rect, faces, cards)) {
+        // A face is in the caption's way only when the caption's rays cut the round of the head (see the top).
+        const reach = new Map<string, number>();
+        const inWay = faces.map((face) => {
+          if (!rect || !face.rect || !over(rect, face.rect)) return { man: face.man, rect: null };
+          r.faceBoxTicks++;
+          const near = roundReach(view, rect, face.box);
+          reach.set(`over ${face.man}'s face`, near);
+          return { man: face.man, rect: near < 1 ? face.rect : null };
+        });
+        for (const kind of faultsOf(whole, rect, inWay, cards)) {
           const f = (r.faults[kind] ??= { ticks: 0, first: { tick: world.tick, lineId: cap.lineId }, deepestDegrees: 0 });
           f.ticks++;
-          const others = kind === "over the player's cards" ? cards : [faces.find((face) => kind === `over ${face.man}'s face`)?.rect ?? null];
-          const deep = !rect ? 0 : kind === "outside the view" ? outsideDegrees(rect, whole) : Math.max(0, ...others.map((o) => (o ? overlapDegrees(rect, o) : 0)));
+          if (reach.has(kind)) {
+            const part = +(1 - reach.get(kind)!).toFixed(3);
+            if (part > (f.deepestPart ?? 0)) f.deepestPart = part;
+            continue;
+          }
+          const deep = !rect ? 0 : kind === "outside the view" ? outsideDegrees(rect, whole) : Math.max(0, ...cards.map((o) => (o ? overlapDegrees(rect, o) : 0)));
           if (deep > f.deepestDegrees) f.deepestDegrees = +deep.toFixed(2);
         }
       }
@@ -203,13 +274,13 @@ export const captionLine = (n: CaptionNight): string => {
   const end = n.ended ? `the night ended at tick ${num(n.ticks)}` : `the night did NOT end in ${num(n.ticks)} ticks`;
   if (n.switchedOff) return `${head}${end}; with the capture switch (${config.captions.captureSwitch}) ${num(n.linesSaid)} lines were said and ${num(n.captionTicks)} caption-ticks were in the world`;
   const at = (name: string) => (n.outOfStep[name] ? ` (${n.outOfStep[name]!.lineId}, tick ${n.outOfStep[name]!.tick})` : "");
-  const faults = Object.entries(n.faults).map(([kind, f]) => `${kind} in ${num(f.ticks)} ticks (first at tick ${f.first.tick}, ${f.first.lineId}; by at most ${f.deepestDegrees.toFixed(1)} degrees)`);
+  const faults = Object.entries(n.faults).map(([kind, f]) => `${kind} in ${num(f.ticks)} ticks (first at tick ${f.first.tick}, ${f.first.lineId}; ${f.deepestPart !== undefined ? `at most ${Math.round(f.deepestPart * 100)}% of the way in from the edge of his head's round to its middle` : `by at most ${f.deepestDegrees.toFixed(1)} degrees`})`);
   return (
     `${head}${end}; captions ${n.onAtStart ? "on" : "OFF"} at the start; ${num(n.linesDrawn)} of ${num(n.linesSaid)} lines said had a drawn caption` +
     (n.neverDrawn.length ? ` (never drawn: ${n.neverDrawn.slice(0, 3).join(", ")}${n.neverDrawn.length > 3 ? ", ..." : ""})` : "") +
     `; ${num(n.drawnTicks)} of ${num(n.captionTicks)} caption-ticks drawn (${num(n.captionTicks - n.drawnTicks)} with no free place); ` +
     (faults.length ? faults.join("; ") : "0 outside the view, 0 over a man's face, 0 over the player's cards") +
-    `; over the one box around all his cards, air and all, in ${num(n.cardsBoxTicks)} ticks (a measure, not the fault)` +
+    `; measures, not faults: over the rectangle of a man's whole face box, corners and all, in ${num(n.faceBoxTicks)} ticks; over the one box around all the player's cards, air and all, in ${num(n.cardsBoxTicks)} ticks` +
     `; against the voice or the silent timing: on at most ${n.lateTicks} ticks late${at("late")} and ${n.earlyTicks} early${at("early")}, off at most ${n.staysTicks} ticks after the end${at("stays")} and ${n.leavesEarlyTicks} before it${at("leavesEarly")}`
   );
 };

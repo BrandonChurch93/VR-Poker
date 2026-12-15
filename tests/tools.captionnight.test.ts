@@ -3,7 +3,7 @@
 // boxes, the wording of the line (it fails on a caption over a face, over the cards, outside the view, on a line
 // that was never drawn, on a night that drew none), and a short real stretch of the game's own night.
 import { describe, expect, it } from "vitest";
-import { captionLine, emptyNight, faultsOf, measureNight, overlapDegrees } from "../tools/lib/caption-night";
+import { captionLine, emptyNight, faultsOf, measureNight, overlapDegrees, roundReach } from "../tools/lib/caption-night";
 
 const view = { x0: -1, y0: -0.7, x1: 1, y1: 0.7 };
 const sal = { man: "Sal", rect: { x0: -0.6, y0: 0.1, x1: -0.3, y1: 0.5 } };
@@ -41,6 +41,39 @@ describe("the caption measure: one tick's boxes", () => {
   });
 });
 
+describe("the caption measure: a face is the round of the head, not the corners of its box", () => {
+  // Eyes at the middle of the room's axes with no turn: they look toward -z, x to the right, y up.
+  const eyes = { eye: [0, 0, 0] as [number, number, number], q: [0, 0, 0, 1] as [number, number, number, number], fovXDegrees: 100, fovYDegrees: 70 };
+  const head = { min: [-0.5, -0.5, -2.5] as [number, number, number], max: [0.5, 0.5, -1.5] as [number, number, number] };
+  it("a caption whose rays pass through the middle of the head reaches it wholly", () => {
+    expect(roundReach(eyes, { x0: -0.1, y0: -0.05, x1: 0.1, y1: 0.05 }, head)).toBe(0);
+  });
+  it("a caption beside the head: under 1 when its rays cut the round, over 1 when they pass it", () => {
+    // The round is seen 0.258 wide of the middle (0.5 / sqrt(4 - 0.25)).
+    expect(roundReach(eyes, { x0: 0.2, y0: -0.05, x1: 0.5, y1: 0.05 }, head)).toBeLessThan(1);
+    expect(roundReach(eyes, { x0: 0.3, y0: -0.05, x1: 0.5, y1: 0.05 }, head)).toBeGreaterThan(1);
+    expect(roundReach(eyes, { x0: 0.2582, y0: -0.05, x1: 0.5, y1: 0.05 }, head)).toBeCloseTo(1, 3);
+  });
+  it("a caption over a corner of the box, where no head is, does not reach the round", () => {
+    // The box's near face is seen out to 0.333; this caption starts at 0.22 both ways: inside the box's rectangle.
+    const r = roundReach(eyes, { x0: 0.22, y0: 0.22, x1: 0.4, y1: 0.4 }, head);
+    expect(r).toBeCloseTo(0.594 / 0.5, 2);
+  });
+  it("a box that is not a cube holds a round that is not a ball", () => {
+    const flat = { min: [-0.5, -0.25, -2.5] as [number, number, number], max: [0.5, 0.25, -1.5] as [number, number, number] };
+    const above = { x0: -0.1, y0: 0.2, x1: 0.1, y1: 0.3 };
+    expect(roundReach(eyes, above, head)).toBeLessThan(1);
+    expect(roundReach(eyes, above, flat)).toBeGreaterThan(1);
+  });
+  it("turned eyes are followed: the same head a quarter turn to the left is reached by the same caption", () => {
+    const s = Math.SQRT1_2;
+    const left = { ...eyes, q: [0, s, 0, s] as [number, number, number, number] }; // a quarter turn about y: looking toward -x
+    const headLeft = { min: [-2.5, -0.5, -0.5] as [number, number, number], max: [-1.5, 0.5, 0.5] as [number, number, number] };
+    expect(roundReach(left, { x0: -0.1, y0: -0.05, x1: 0.1, y1: 0.05 }, headLeft)).toBe(0);
+    expect(roundReach(left, { x0: 0.3, y0: -0.05, x1: 0.5, y1: 0.05 }, headLeft)).toBeGreaterThan(1);
+  });
+});
+
 describe("the caption measure: the line it prints", () => {
   const good = () => ({ ...emptyNight(1987, "capture"), ended: true, ticks: 1000, onAtStart: true, linesSaid: 4, linesDrawn: 4, captionTicks: 400, drawnTicks: 400 });
   it("passes a night that ended, drew every line said, and has no caption at fault", () => {
@@ -53,6 +86,12 @@ describe("the caption measure: the line it prints", () => {
       const line = captionLine(n);
       expect(line.startsWith("FAIL")).toBe(true);
       expect(line).toContain(`${kind} in 3 ticks (first at tick 77, sal.x.1; by at most 3.9 degrees)`);
+    }
+    {
+      // A face's depth is how far in from the edge of the head's round toward its middle the caption reaches.
+      const n = good();
+      n.faults["over Vince's face"] = { ticks: 80, first: { tick: 18580, lineId: "B3.09" }, deepestDegrees: 0, deepestPart: 0.314 };
+      expect(captionLine(n)).toContain("over Vince's face in 80 ticks (first at tick 18580, B3.09; at most 31% of the way in from the edge of his head's round to its middle)");
     }
   });
   it("fails when a line that was said was never drawn, when captions were off at the start, when the night did not end, when it threw", () => {

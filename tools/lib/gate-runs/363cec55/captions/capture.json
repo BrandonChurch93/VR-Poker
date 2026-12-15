@@ -1,6 +1,6 @@
 {
  "what": "caption-night",
- "commit": "89b4b9c6",
+ "commit": "2a0fcae0",
  "mode": "capture",
  "switchedOff": false,
  "tickHz": 60,
@@ -18,25 +18,9 @@
    "neverDrawn": [],
    "captionTicks": 59888,
    "drawnTicks": 59888,
+   "faceBoxTicks": 180,
    "cardsBoxTicks": 0,
-   "faults": {
-    "over Vince's face": {
-     "ticks": 80,
-     "first": {
-      "tick": 18580,
-      "lineId": "B3.09"
-     },
-     "deepestDegrees": 3.93
-    },
-    "over Donnie's face": {
-     "ticks": 100,
-     "first": {
-      "tick": 49608,
-      "lineId": "D2.33"
-     },
-     "deepestDegrees": 0.71
-    }
-   },
+   "faults": {},
    "lateTicks": 1,
    "earlyTicks": 0,
    "staysTicks": 0,
@@ -47,10 +31,10 @@
      "tick": 1
     }
    },
-   "wallSeconds": 34.8,
+   "wallSeconds": 34.9,
    "threw": null,
-   "ok": false,
-   "line": "FAIL  seed 1987, capture: the night ended at tick 113,921; captions on at the start; 653 of 653 lines said had a drawn caption; 59,888 of 59,888 caption-ticks drawn (0 with no free place); over Vince's face in 80 ticks (first at tick 18580, B3.09; by at most 3.9 degrees); over Donnie's face in 100 ticks (first at tick 49608, D2.33; by at most 0.7 degrees); over the one box around all his cards, air and all, in 0 ticks (a measure, not the fault); against the voice or the silent timing: on at most 1 ticks late (E1.01, tick 1) and 0 early, off at most 0 ticks after the end and 0 before it"
+   "ok": true,
+   "line": "PASS  seed 1987, capture: the night ended at tick 113,921; captions on at the start; 653 of 653 lines said had a drawn caption; 59,888 of 59,888 caption-ticks drawn (0 with no free place); 0 outside the view, 0 over a man's face, 0 over the player's cards; measures, not faults: over the rectangle of a man's whole face box, corners and all, in 180 ticks; over the one box around all the player's cards, air and all, in 0 ticks; against the voice or the silent timing: on at most 1 ticks late (E1.01, tick 1) and 0 early, off at most 0 ticks after the end and 0 before it"
   },
   {
    "seed": 1988,
@@ -64,6 +48,7 @@
    "neverDrawn": [],
    "captionTicks": 46828,
    "drawnTicks": 46828,
+   "faceBoxTicks": 24,
    "cardsBoxTicks": 364,
    "faults": {
     "over the player's cards": {
@@ -73,14 +58,6 @@
       "lineId": "D2.12"
      },
      "deepestDegrees": 7.24
-    },
-    "over Vince's face": {
-     "ticks": 24,
-     "first": {
-      "tick": 85704,
-      "lineId": "D2.104"
-     },
-     "deepestDegrees": 4.78
     }
    },
    "lateTicks": 1,
@@ -93,10 +70,10 @@
      "tick": 1
     }
    },
-   "wallSeconds": 23.5,
+   "wallSeconds": 23.8,
    "threw": null,
    "ok": false,
-   "line": "FAIL  seed 1988, capture: the night ended at tick 87,740; captions on at the start; 501 of 501 lines said had a drawn caption; 46,828 of 46,828 caption-ticks drawn (0 with no free place); over the player's cards in 357 ticks (first at tick 38145, D2.12; by at most 7.2 degrees); over Vince's face in 24 ticks (first at tick 85704, D2.104; by at most 4.8 degrees); over the one box around all his cards, air and all, in 364 ticks (a measure, not the fault); against the voice or the silent timing: on at most 1 ticks late (E1.01, tick 1) and 0 early, off at most 0 ticks after the end and 0 before it"
+   "line": "FAIL  seed 1988, capture: the night ended at tick 87,740; captions on at the start; 501 of 501 lines said had a drawn caption; 46,828 of 46,828 caption-ticks drawn (0 with no free place); over the player's cards in 357 ticks (first at tick 38145, D2.12; by at most 7.2 degrees); measures, not faults: over the rectangle of a man's whole face box, corners and all, in 24 ticks; over the one box around all the player's cards, air and all, in 364 ticks; against the voice or the silent timing: on at most 1 ticks late (E1.01, tick 1) and 0 early, off at most 0 ticks after the end and 0 before it"
   },
   {
    "seed": 1989,
@@ -110,17 +87,9 @@
    "neverDrawn": [],
    "captionTicks": 49640,
    "drawnTicks": 49640,
+   "faceBoxTicks": 61,
    "cardsBoxTicks": 0,
-   "faults": {
-    "over Donnie's face": {
-     "ticks": 61,
-     "first": {
-      "tick": 6716,
-      "lineId": "B10.01"
-     },
-     "deepestDegrees": 5.21
-    }
-   },
+   "faults": {},
    "lateTicks": 1,
    "earlyTicks": 0,
    "staysTicks": 0,
@@ -131,10 +100,10 @@
      "tick": 1
     }
    },
-   "wallSeconds": 25.4,
+   "wallSeconds": 25.3,
    "threw": null,
-   "ok": false,
-   "line": "FAIL  seed 1989, capture: the night ended at tick 96,944; captions on at the start; 547 of 547 lines said had a drawn caption; 49,640 of 49,640 caption-ticks drawn (0 with no free place); over Donnie's face in 61 ticks (first at tick 6716, B10.01; by at most 5.2 degrees); over the one box around all his cards, air and all, in 0 ticks (a measure, not the fault); against the voice or the silent timing: on at most 1 ticks late (E1.01, tick 1) and 0 early, off at most 0 ticks after the end and 0 before it"
+   "ok": true,
+   "line": "PASS  seed 1989, capture: the night ended at tick 96,944; captions on at the start; 547 of 547 lines said had a drawn caption; 49,640 of 49,640 caption-ticks drawn (0 with no free place); 0 outside the view, 0 over a man's face, 0 over the player's cards; measures, not faults: over the rectangle of a man's whole face box, corners and all, in 61 ticks; over the one box around all the player's cards, air and all, in 0 ticks; against the voice or the silent timing: on at most 1 ticks late (E1.01, tick 1) and 0 early, off at most 0 ticks after the end and 0 before it"
   }
  ]
 }

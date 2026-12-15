@@ -55,6 +55,7 @@ npm run determinism -- --preset hand.whole
 npm run signedout                     # opens the live address with no account, as a visitor would
 node tools/visitor.mjs --seed 1987    # a visit of a build of this commit: Sit down, one hand by mouse hands, the help, leaving
 node tools/nightsheet.mjs --seed 1987 # sheets of frames from one whole scripted night, a frame a minute of the game's time
+npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989   # every caption of a whole night against the view, the men's faces and the player's cards
 npm run emulator:hands                # one hand played in the headset emulator (an emulator, not a headset)
 ```
 
@@ -98,6 +99,8 @@ MEASURED on commit 0854e852 (the joined top 363cec55 with this branch's tools), 
 - `npm run emulator:hands`: exit 0. 6 of 6 hands were played to their end by emulated tracked hands in the headset emulator. An emulator is not a headset.
 - One film frame costs 123.9 s at 1920x1080 and 367.6 s at 3840x2160 on this machine (`FILMING.md`, section 5; measured on baa9cb42 with the changes that became d9651f8e).
 - `node tools/visitor.mjs --seed 1987`, as the gates of Phases 7 and 8 run it: exit 0. "Sit down" by a real click, one whole hand by mouse hands (ante, check, keep all five, call, show; ticks 0 to 9,848; 800 dollars before and after), the help opened on the watch, the table left. A build served from this machine: not the live address.
+- `node tools/nightsheet.mjs --seed 1987`: exit 0. 34 frames of one whole night (ticks 0 to 122,400, 23 hands) on three sheets, with the help open on the raised watch in one and the house card open in one; 0 page errors. What the sheets show is read by eye, and nobody has scored them: `tools/lib/gate-runs/363cec55/nightsheet/`.
+- `npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989`: exit 1. On every tick of three whole nights each caption is inside the view and off the round of each man's head, and every line said (653, 501 and 547) had a drawn caption that came and went with the line; but on the second night a caption lay over the player's own cards for 357 ticks (from tick 38,145, line D2.12, as they were dealt to him). With `--off` (the capture switch): exit 0, no caption in the world. These nights are played without a browser. The lines: `tools/lib/gate-runs/363cec55/captions/lines.txt`.
 - `npm run gate -- --phase 8 --no-tests`: exit 1. "Phase 8 gate: FAIL, 38 of 52 lines not passed: 27 FAIL, 11 NOT MEASURED." The whole output: `tools/lib/gate-runs/363cec55/phase8.txt`.
 - `npm run signedout`: exit 2 from this machine. The host's bot check answered its headless browser with HTTP 403, so what a visitor is served at the live address is NOT MEASURED here.
 - `npm test`, the whole run: not run for this paper (hours on this machine).
