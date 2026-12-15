@@ -1227,3 +1227,39 @@ contextlost, not the file).
 CORRECTED at once, under the same clock read (5:19:11 PM): the paper is brought to 11 lines by taking its
 three headings into the lines they stood over; no matter was taken out. Miss (i) above is so mended; it
 stood at 14 lines in commit ac484b96b7f041a17c52c781a9b1270889ef6956 only.
+
+## Clock read 5:23:44 PM MT, Dec 14 — B7998 taken; reads NAMED before they are made (a staging paper for the trial of the refused session's mend; no start)
+
+/ free 1,690 MB. Watch reading of 5:23:29 PM: both tops 07307998cb2e, the plan's three and the page's
+branch unmoved, chain alive, 0 test runs on my machine.
+B7998 (lead, his clock 5:20 PM): (1953) TAKEN, the three papers read whole by him. (2) STATED by Meta, by
+his reading, not a headset's: the Quest browser's window is 1280 by 670 px by default, 500 by 495 at the
+least, 2000 by 1070 at the most; the width a headset gives stays UNKNOWN. (3) RULED: the refused session's
+mend is tried by me as ONE scratch commit on a scratch branch of mine, of nothing of record: my patch of
+b7991b as written, the line at src/core/world.ts l.1136 given to me for the trial alone. The new row and
+the width half stay on paper. NEXT: (a) ONE staging paper of at most 12 lines, NO START till he has read
+it; (b) one mail of at most 12 lines, misses first, by about 5:50 PM. Default after: one paper of at most
+10 lines on the reload choice, from my own reload page and print.
+Guard (B7801): B7812 holds "a second branch" as not granted; B7998 (3) grants one scratch branch for this
+trial: his later mail stands (B6619 (7)); said in the mail.
+READS NAMED (no start, no build, no browser, no test, no fetch, no checkout, nothing typed into the game):
+1. my own notes and papers, by grep and sed in the NOTES tree: the seconds and MB of `npx tsc --noEmit`,
+   of tests/copy.seated.test.ts and tests/page.test.ts in any run of record of mine (files
+   kit/notes/whole_game_join*.md and kit/notes/whole_game_join_tools/, grep bounded with head), the floors
+   I have used (MemAvailable 3,000 MB; / 1,640 MB, stop 1,600), and how a scratch folder was made before
+   (worktree or copy) and what it weighed.
+2. the machine as it lies, each a small read: `df -m / /dev/shm /tmp`, `free -m`, `git worktree list` in
+   the standing tree, `git -C /tmp/wt/m3 rev-parse HEAD` and its `status --short | wc -l`,
+   `ls /dev/shm` (names only, head), `du -sm` of /tmp/wt/m3 without its node_modules if under 30 s (else
+   stopped and said), `ls -ld` of node_modules in both trees (a link or a folder), `pgrep -fc chrome`.
+3. at 07307998 by git show: package.json (its scripts and line count), vite.config.ts l.1 to 60 and the
+   lines that name the unit and browser projects, tools/lib/browser.mjs head (60 lines) and
+   tools/lib/page.mjs head (60 lines): how a browser is started and a still is kept; git grep -n of
+   "screenshot" in tools/lib and tests/page.test.ts; whether tests/copy.seated.test.ts is of the unit or
+   the browser project (the lists in vite.config.ts).
+FORECAST (not a reading): the scratch place is a second worktree made from the standing tree's store at
+07307998 with node_modules linked, a few tens of MB on /tmp (which may be the same disk as /); tsc about
+8 to 25 s; tests/copy.seated.test.ts under 30 s; tests/page.test.ts some minutes, its seconds in my notes
+or UNKNOWN; the still needs one browser start with a made-up Page as tests/page.test.ts makes one, by a
+small script kept in /dev/shm, not in the tree. If my notes hold no run of tests/page.test.ts alone, the
+cap's source is said as NONE and the cap is the file's own limits added up.
