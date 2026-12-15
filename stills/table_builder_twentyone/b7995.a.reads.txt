@@ -24,3 +24,35 @@ cut at 170)
     on a line or more.
  v4 my page tool leans on a tool under tools/ of
     the tree it stands in.
+
+u1, u2 AND u3 MADE 5:20:38 PM MT; written 5:21:03 PM MT.
+ FELL IN PART, written before anything further: v4
+ (my page tool leans on tools/lib/page.mjs and
+ tools/lib/paths.mjs, as forecast, but by the whole
+ path of the HOME tree, lines 17 and 18:
+ "/home/user/workspace/VR-Poker/tools/lib/...": not
+ of the tree it stands in. Run as it is, it would
+ lean on the home tree's tools whatever folder it
+ is started in).
+ v1 STOOD (no line of the five). v2 STOOD (no line
+ of my probe's tenth print or of my page tool).
+ v3 STOOD (package.json 19, 34, 35, 36, 39;
+ vite.config.ts 320, 327).
+READS, NAMED BEFORE THEY ARE MADE (on 07307998, cut
+at 200)
+ u4 vite.config.ts lines 312 to 330
+ u5 package.json lines 17 to 40
+ u6 tools/lib/paths.mjs: its line count; lines 1 to
+    70
+ u7 tools/lib/page.mjs: its line count; git grep -n
+    -E 'pipeline|references' on the two tools/lib
+    files | cut -d: -f2,3; page.mjs lines 1 to 45
+ FORECAST
+ v5 vite.config.ts 320 and 327 stand in a rule for
+    the page's server, not for a unit test.
+ v6 paths.mjs finds its tree's root from its own
+    place: the home tree's copy speaks of the home
+    tree.
+ v7 page.mjs starts a server of that root.
+ v8 package.json's five lines are scripts, asked by
+    name alone.
