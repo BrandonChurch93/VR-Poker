@@ -1,0 +1,46 @@
+B8013 3 and 4 (a): THE SECOND START IS HOME. Second table builder,
+5:47:50 PM MT. /tmp/b8013.sh as pushed at d966e2f4, 5:44:12 PM to 5:46:45
+PM MT, ONE start of two processes, one at a time. No retry. NOT CAST
+by the first table. Headset: UNKNOWN.
+FORECASTS: none fell. g1, g2, g3 stood.
+MEASURED, in D as it stood, the top's own files, nothing laid (D's
+ handsteps.ts = the top's blob by git hash-object; no probe in D):
+ 1 NO_COLOR=1 npx vitest run --project unit tests/table.touchlate.
+   test.ts, alone, once, bound 300 s: EXIT 0 in 104 s by the wall
+   (vitest: Duration 101.64 s, tests 99.14 s). Test Files 1 passed
+   (1); Tests 6 passed (6). Least on the available column 6,266 MB.
+ 2 the same with tests/table.touchtick.test.ts: EXIT 0 in 47 s by the
+   wall (Duration 44.96 s, tests 42.39 s). Test Files 1 passed (1);
+   Tests 5 passed (5). Least on the available column 6,122 MB.
+ No line of either raw holds "timed out" or "AssertionError" (the
+ script's own search, named in the note).
+WHAT IT TELLS AND NOT, in the lead's words: both green alone: the red
+ of 5:33:08 PM was five at once against the tests' own limit, not the
+ folder. On this machine, once. Nothing about the hunk. Nothing more
+ is started on this grant.
+HOME BEFORE at 5:44:12 PM: 7a5b884d; git status --short lines 0; of
+ references/approved 0; approved OK 15; zz 0.
+HOME AFTER at 5:46:43 PM: 7a5b884d; git status --short lines 0; of
+ references/approved 0; approved OK 15; zz 0.
+DISK: / at the least 6,637 MB free, 6,649 MB after; D 965 MB stands.
+
+4 (b) AND (c): LOOKS, NAMED BEFORE THEY ARE MADE (name and line number
+alone; on 07307998 unless said). No start.
+ y1 git grep -n 'drawnOnMove' 07307998 -- src/scenes/table/onmove.ts
+    tests/table.fansteps.test.ts | cut -d: -f2,3
+ y2 git diff -U0 07307998 cea4e0a2 -- src/scenes/table/onmove.ts
+    src/scenes/table/handsteps.ts | grep -E '^(diff|@@)' | cut -c1-60
+    (the hunks' heads alone)
+ y3 git grep -n -E 'aloneSteps|stepsOnMove|landingOf|underYet|
+    onMoveOf|placeOnMove' 07307998 -- src/scenes/table/onmove.ts |
+    cut -d: -f2,3
+ y4 my own two raws of this start: the lines of tests passed, each
+    cut to its first 60 letters and its milliseconds
+ FORECAST
+ z1 drawnOnMove is made once in onmove.ts and stands on 6 lines or
+    fewer of the test.
+ z2 the diff has 2 hunks in onmove.ts and 2 or 3 in handsteps.ts.
+ z3 in onmove.ts drawnOnMove stands below line 150 and onMoveOf or
+    stepsOnMove stands within 20 lines under it.
+ z4 the two tests that were red at 5:33 PM each took under 30,000 ms
+    alone.
