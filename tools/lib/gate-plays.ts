@@ -8,6 +8,8 @@
 //   - gag=: every press of the gag is taken, none refused, and the event it is named for is raised;
 //   - cards=: the player's five cards are the five named, once a hand is dealt (the made-up player antes);
 //   - any address: the night steps 120 ticks without an error.
+// The sound's list is read first, as the page reads it before a night (src/sound/testing/listread.ts): a line
+// then lasts its voice file's length, and the night an address starts is the page's, not one of silent lengths.
 // No browser is opened: what src/main.ts does between the reader and the start is not in this measure, and no
 // picture is drawn. It reads the game; it writes only its own record.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -17,6 +19,7 @@ import { readAddress, type Address } from "../../src/core/address";
 import { allPresetNames, gamePresets, isGamePreset } from "../../src/capture/presets";
 import { gameViewNames } from "../../src/capture/views";
 import { startNight } from "../../src/capture/worldtake";
+import { readTheList } from "../../src/sound/testing/listread";
 import { gagNames, SHOP_GAGS } from "../../src/shop/gags";
 import { LINE } from "../../src/talk/data";
 
@@ -127,7 +130,9 @@ const play = (search: string): Row => {
   return row;
 };
 
-const main = (): void => {
+const main = async (): Promise<void> => {
+  const read = await readTheList();
+  console.log(read.said);
   let text = "";
   try {
     text = readFileSync(file, "utf8");
@@ -136,11 +141,11 @@ const main = (): void => {
   }
   const addresses = addressesOf(text);
   const rows = addresses.map(play);
-  const record = { file, addresses: rows.length, played: rows.filter((r) => r.ok).length, rows };
+  const record = { file, timed: read.timed, listRead: read.said, addresses: rows.length, played: rows.filter((r) => r.ok).length, rows };
   if (out) writeFileSync(resolve(root, out), JSON.stringify(record, null, 2) + "\n");
   for (const r of rows) console.log(`${r.ok ? "PLAYS" : "FAILS"}  ${r.address}: ${r.ok ? r.played.join("; ") : r.why.join("; ")}`);
   console.log(`Plays: ${record.played} of ${record.addresses} addresses of ${arg("file", "FILMING.md")} play.`);
   process.exitCode = rows.length > 0 && record.played === rows.length ? 0 : 1;
 };
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) main();
+if (process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) void main();

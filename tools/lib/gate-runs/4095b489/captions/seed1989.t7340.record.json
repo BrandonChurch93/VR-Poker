@@ -1,0 +1,144 @@
+{
+  "what": "nightsheet",
+  "when": "Dec 15, 2026, 4:19 AM MT",
+  "commit": "780edbb2+changes",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "preset": "night.first",
+  "seed": 1989,
+  "every": 7340,
+  "tier": "preview",
+  "format": "1280x720",
+  "helpFrame": 1,
+  "cardFrame": 3,
+  "settleTicks": 120,
+  "loadSeconds": 11.6,
+  "startTick": 0,
+  "script": [
+    {
+      "tick": 14560,
+      "presses": [
+        "watch.help"
+      ],
+      "left": {
+        "wrist": {
+          "p": [
+            0.07,
+            1.06,
+            0.6679999999999999
+          ],
+          "q": [
+            0.35180778084826103,
+            -0.7215692777091118,
+            -0.26132396151956805,
+            0.5359840015678564
+          ]
+        },
+        "pinch": 0,
+        "curl": [
+          0.25,
+          0.3,
+          0.32,
+          0.34,
+          0.36
+        ]
+      }
+    },
+    {
+      "tick": 14681,
+      "presses": [
+        "watch.help"
+      ],
+      "left": {
+        "wrist": {
+          "p": [
+            -0.18,
+            0.77,
+            0.42
+          ],
+          "q": [
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "pinch": 0,
+        "curl": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "tick": 29240,
+      "presses": [
+        "shop.card.pick"
+      ]
+    },
+    {
+      "tick": 29361,
+      "presses": [
+        "shop.card.put"
+      ]
+    }
+  ],
+  "scriptRowsTaken": 4,
+  "ended": false,
+  "endReason": null,
+  "ticks": {
+    "from": 0,
+    "to": 7340
+  },
+  "handsPlayed": 1,
+  "words": {
+    "frames": 1,
+    "captions": 1,
+    "captionsNotPlaced": 0,
+    "help": 0,
+    "helpWithHandName": 0,
+    "card": 0,
+    "ended": false
+  },
+  "pageErrors": [],
+  "frames": [
+    {
+      "index": 0,
+      "tick": 7340,
+      "hand": 1,
+      "stage": "draw",
+      "over": false,
+      "reason": null,
+      "captions": 1,
+      "captionsPlaced": 1,
+      "captionText": [
+        "Sal: up to three.\nLove 'em all, keep 'em all."
+      ],
+      "helpOpen": false,
+      "handName": null,
+      "cardOpen": false,
+      "standIns": 15,
+      "opened": null,
+      "file": "out/work/captionlook/s1989/frames/f0000.t7340.png",
+      "seconds": 46.6,
+      "label": "tick 7,340, hand 1, draw: 1 caption"
+    }
+  ],
+  "sheets": [
+    "out/work/captionlook/s1989/night.s1989.sheet01.png"
+  ],
+  "looks": [],
+  "framesKept": true,
+  "seconds": 61.3,
+  "passed": false
+}

@@ -1,0 +1,4 @@
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+PASS  seed 1987, capture, the list read: the night ended at tick 122,309; with the capture switch (captions=0) 654 lines were said and 0 caption-ticks were in the world [32.8 s]
+PASS  seed 1988, capture, the list read: the night ended at tick 93,660; with the capture switch (captions=0) 500 lines were said and 0 caption-ticks were in the world [21.4 s]
+PASS  seed 1989, capture, the list read: the night ended at tick 102,964; with the capture switch (captions=0) 551 lines were said and 0 caption-ticks were in the world [22.1 s]

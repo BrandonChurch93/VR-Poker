@@ -221,7 +221,8 @@ const run = () => {
     md.push("");
     for (const g of r.gate) md.push(`- Gate, ${g.status}: ${short(g.line, 420)}`);
     for (const t of r.tests) md.push(`- Test, bears on the row: \`${t.file}\`: ${t.ran ? `${t.passed} passed, ${t.failed} failed${t.failed ? ` (${short((t.failedNames || []).join(" | "), 300)})` : ""}` : `not run: ${t.why}`}`);
-    for (const e of r.evidence ?? []) md.push(`- Evidence, not a verdict: ${e}`);
+    // A red measure fails its row (the caption measure, row 13); a green one never passes a row by itself.
+    for (const e of r.evidence ?? []) md.push(`- ${/: FAIL\s/.test(e) ? "Measure, fails the row" : "Evidence, not a verdict"}: ${e}`);
     for (const l of r.lacks) md.push(`- Not measured: ${l}`);
     md.push("");
   }

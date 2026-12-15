@@ -3,7 +3,7 @@
 // boxes, the wording of the line (it fails on a caption over a face, over the cards, outside the view, on a line
 // that was never drawn, on a night that drew none), and a short real stretch of the game's own night.
 import { describe, expect, it } from "vitest";
-import { captionLine, emptyNight, faultsOf, measureNight, overlapDegrees, roundReach } from "../tools/lib/caption-night";
+import { captionLine, emptyNight, faultsOf, measureNight, overlapDegrees, owedTick, roundReach } from "../tools/lib/caption-night";
 
 const view = { x0: -1, y0: -0.7, x1: 1, y1: 0.7 };
 const sal = { man: "Sal", rect: { x0: -0.6, y0: 0.1, x1: -0.3, y1: 0.5 } };
@@ -77,7 +77,8 @@ describe("the caption measure: a face is the round of the head, not the corners 
 describe("the caption measure: the line it prints", () => {
   const good = () => ({ ...emptyNight(1987, "capture"), ended: true, ticks: 1000, onAtStart: true, linesSaid: 4, linesDrawn: 4, captionTicks: 400, drawnTicks: 400 });
   it("passes a night that ended, drew every line said, and has no caption at fault", () => {
-    expect(captionLine(good()).startsWith("PASS  seed 1987, capture: ")).toBe(true);
+    expect(captionLine(good()).startsWith("PASS  seed 1987, capture, silent lengths: ")).toBe(true);
+    expect(captionLine({ ...good(), timed: "the list read" }).startsWith("PASS  seed 1987, capture, the list read: ")).toBe(true);
   });
   it("fails on a caption over a face, over the cards, or outside the view, and says where first", () => {
     for (const kind of ["over Sal's face", "over the player's cards", "outside the view"]) {
@@ -122,6 +123,8 @@ describe("the caption measure: the line it prints", () => {
 describe("the caption measure: a stretch of the game's own night", () => {
   it("plays the ticks it is given by the game's own steps, with captions on at the start", () => {
     const n = measureNight(1987, { ceiling: 600 });
+    // No list is read in this file: the night is Node's old one, and the measure says so.
+    expect(n.timed).toBe("silent lengths");
     expect(n.threw).toBe(null);
     expect(n.ticks).toBe(600);
     expect(n.ended).toBe(false);
@@ -132,5 +135,19 @@ describe("the caption measure: a stretch of the game's own night", () => {
     const n = measureNight(1987, { ceiling: 600, captions: false });
     expect(n.switchedOff).toBe(true);
     expect(n.captionTicks).toBe(0);
+  });
+});
+
+describe("the caption measure: the tick a caption is owed from", () => {
+  it("with no word times it is the tick the line starts (the silent timing)", () => {
+    expect(owedTick(100, 400, null, 60)).toBe(100);
+  });
+  it("with word times it is the tick the line's first word starts in its voice file", () => {
+    // A sneeze, then the word: the word starts 2.494 s into the file.
+    expect(owedTick(37877, 38089, 2.494, 60)).toBe(37877 + 150);
+    expect(owedTick(100, 400, 0, 60)).toBe(100);
+  });
+  it("is never after the line's end", () => {
+    expect(owedTick(100, 160, 2.5, 60)).toBe(160);
   });
 });
