@@ -51,11 +51,10 @@ describe("the shared look's materials in the `standins` view", () => {
     const drawing = buildRoomShapes(stage, ctx, shapes);
     const flaggedOnes = new Set<THREE.Material>();
     const marked = (o: THREE.Object3D | null): boolean => (o ? o.userData[STAND_IN_MARK] !== undefined || marked(o.parent) : false);
-    const underSmoke = (o: THREE.Object3D | null): boolean => (o ? o === drawing.parts["room.smoke-in-the-room"] || underSmoke(o.parent) : false);
     root.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      expect(marked(mesh), mesh.name).toBe(underSmoke(mesh));
+      expect(marked(mesh), mesh.name).toBe(false);
       for (const material of [mesh.material].flat()) if (uniformsOf(material)?.flagged) flaggedOnes.add(material);
     });
     // The smoke's two materials, the room's plain one, and the shade's enamel carry the flag uniform (built here without the light map; the baked materials are checked below).

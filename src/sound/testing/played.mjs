@@ -21,6 +21,8 @@
 // not a play. An id built from parts at run time would be missed: the tool says how many writer
 // calls it could not read an id from, and lists them, so that nothing hides.
 // --check: writes nothing; exit 1 when src/sound/PLAYED.md is not what the tool would write now.
+// --shop-music: the table of the shop's rows and the music instead (src/sound/PLAYED-SHOP-MUSIC.md), by
+// src/sound/testing/playedshop.mjs (the lead's B8034 (4), Dec 15, 2026); it takes --check and --json too.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 
@@ -499,7 +501,9 @@ export const playedText = (t) => {
 
 export const gameRows = (root = ROOT) => JSON.parse(readFileSync(join(root, "sound/sounds.json"), "utf8")).sounds.filter((r) => r.group !== "shop");
 
-const main = () => {
+const main = async () => {
+  // The shop's rows and the music have a table of their own (the lead's B8034 (4)): src/sound/testing/playedshop.mjs.
+  if (process.argv.includes("--shop-music")) return (await import("./playedshop.mjs")).shopMusicMain(process.argv.slice(2).filter((a) => a !== "--shop-music"));
   const t = playedTable(gameRows(), readTree(), readPapers(), readPlan());
   if (t.faults.length) {
     for (const f of t.faults) console.error(`sound:played: the plan (${PLAN}): ${f}`);
@@ -523,4 +527,4 @@ const main = () => {
   return 0;
 };
 
-if (process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pathname) process.exit(main());
+if (process.argv[1] && resolve(process.argv[1]) === new URL(import.meta.url).pathname) main().then((code) => process.exit(code));

@@ -1,0 +1,5363 @@
+{
+ "commit": "3249b48c443e6c1f6d6bf3f31c21d3110adc9c07",
+ "first": "f29afa433c39ef2815b1d2139378bb60f8116da4",
+ "rows": {
+  "sal.performance.A1.01": [
+   "public/faces/A1.01.json"
+  ],
+  "sal.performance.A1.02": [
+   "public/faces/A1.02.json"
+  ],
+  "sal.performance.A1.06": [
+   "public/faces/A1.06.json"
+  ],
+  "sal.performance.A1.10": [
+   "public/faces/A1.10.json"
+  ],
+  "sal.performance.A1.11": [
+   "public/faces/A1.11.json"
+  ],
+  "sal.performance.A2.01": [
+   "public/faces/A2.01.json"
+  ],
+  "sal.performance.A2.03": [
+   "public/faces/A2.03.json"
+  ],
+  "sal.performance.A2.07": [
+   "public/faces/A2.07.json"
+  ],
+  "sal.performance.A3.01": [
+   "public/faces/A3.01.json"
+  ],
+  "sal.performance.A3.02": [
+   "public/faces/A3.02.json"
+  ],
+  "sal.performance.A3.07": [
+   "public/faces/A3.07.json"
+  ],
+  "sal.performance.A3.10": [
+   "public/faces/A3.10.json"
+  ],
+  "sal.performance.A3.13": [
+   "public/faces/A3.13.json"
+  ],
+  "sal.performance.A3.16": [
+   "public/faces/A3.16.json"
+  ],
+  "sal.performance.A3.19": [
+   "public/faces/A3.19.json"
+  ],
+  "sal.performance.A4.03": [
+   "public/faces/A4.03.json"
+  ],
+  "vince.performance.A4.07": [
+   "public/faces/A4.07.json"
+  ],
+  "sal.performance.A4.09": [
+   "public/faces/A4.09.json"
+  ],
+  "sal.performance.A5.01": [
+   "public/faces/A5.01.json"
+  ],
+  "sal.performance.A5.05": [
+   "public/faces/A5.05.json"
+  ],
+  "vince.performance.A5.07": [
+   "public/faces/A5.07.json"
+  ],
+  "vince.performance.A5.08": [
+   "public/faces/A5.08.json"
+  ],
+  "vince.performance.A5.09": [
+   "public/faces/A5.09.json"
+  ],
+  "vince.performance.A5.11": [
+   "public/faces/A5.11.json"
+  ],
+  "donnie.performance.A5.13": [
+   "public/faces/A5.13.json"
+  ],
+  "donnie.performance.A5.14": [
+   "public/faces/A5.14.json"
+  ],
+  "donnie.performance.A5.15": [
+   "public/faces/A5.15.json"
+  ],
+  "donnie.performance.A5.16": [
+   "public/faces/A5.16.json"
+  ],
+  "donnie.performance.A5.18": [
+   "public/faces/A5.18.json"
+  ],
+  "sal.performance.A5.20": [
+   "public/faces/A5.20.json"
+  ],
+  "sal.performance.A5.21": [
+   "public/faces/A5.21.json"
+  ],
+  "sal.performance.A5.22": [
+   "public/faces/A5.22.json"
+  ],
+  "sal.performance.A5.24": [
+   "public/faces/A5.24.json"
+  ],
+  "sal.performance.A5.26": [
+   "public/faces/A5.26.json"
+  ],
+  "sal.performance.A5.27": [
+   "public/faces/A5.27.json"
+  ],
+  "sal.performance.A5.28": [
+   "public/faces/A5.28.json"
+  ],
+  "sal.performance.A5.31": [
+   "public/faces/A5.31.json"
+  ],
+  "sal.performance.A5.32": [
+   "public/faces/A5.32.json"
+  ],
+  "sal.performance.A5.33": [
+   "public/faces/A5.33.json"
+  ],
+  "sal.performance.A6.01": [
+   "public/faces/A6.01.json"
+  ],
+  "sal.performance.A6.04": [
+   "public/faces/A6.04.json"
+  ],
+  "vince.performance.A6.05": [
+   "public/faces/A6.05.json"
+  ],
+  "vince.performance.A6.07": [
+   "public/faces/A6.07.json"
+  ],
+  "donnie.performance.A6.08": [
+   "public/faces/A6.08.json"
+  ],
+  "donnie.performance.A6.11": [
+   "public/faces/A6.11.json"
+  ],
+  "sal.performance.A6.12": [
+   "public/faces/A6.12.json"
+  ],
+  "sal.performance.A6.15": [
+   "public/faces/A6.15.json"
+  ],
+  "sal.performance.A6.16": [
+   "public/faces/A6.16.json"
+  ],
+  "vince.performance.A6.18": [
+   "public/faces/A6.18.json"
+  ],
+  "vince.performance.A6.22": [
+   "public/faces/A6.22.json"
+  ],
+  "donnie.performance.A6.23": [
+   "public/faces/A6.23.json"
+  ],
+  "donnie.performance.A6.27": [
+   "public/faces/A6.27.json"
+  ],
+  "sal.performance.A6.29": [
+   "public/faces/A6.29.json"
+  ],
+  "sal.performance.A6.33": [
+   "public/faces/A6.33.json"
+  ],
+  "vince.performance.A6.34": [
+   "public/faces/A6.34.json"
+  ],
+  "vince.performance.A6.38": [
+   "public/faces/A6.38.json"
+  ],
+  "donnie.performance.A6.39": [
+   "public/faces/A6.39.json"
+  ],
+  "donnie.performance.A6.43": [
+   "public/faces/A6.43.json"
+  ],
+  "sal.performance.A6.45": [
+   "public/faces/A6.45.json"
+  ],
+  "sal.performance.A6.48": [
+   "public/faces/A6.48.json"
+  ],
+  "vince.performance.A6.50": [
+   "public/faces/A6.50.json"
+  ],
+  "vince.performance.A6.53": [
+   "public/faces/A6.53.json"
+  ],
+  "donnie.performance.A6.54": [
+   "public/faces/A6.54.json"
+  ],
+  "donnie.performance.A6.56": [
+   "public/faces/A6.56.json"
+  ],
+  "sal.performance.A6.58": [
+   "public/faces/A6.58.json"
+  ],
+  "vince.performance.A6.60": [
+   "public/faces/A6.60.json"
+  ],
+  "donnie.performance.A6.63": [
+   "public/faces/A6.63.json"
+  ],
+  "sal.performance.A6.64": [
+   "public/faces/A6.64.json"
+  ],
+  "sal.performance.A6.66": [
+   "public/faces/A6.66.json"
+  ],
+  "vince.performance.A6.70": [
+   "public/faces/A6.70.json"
+  ],
+  "vince.performance.A6.73": [
+   "public/faces/A6.73.json"
+  ],
+  "donnie.performance.A6.76": [
+   "public/faces/A6.76.json"
+  ],
+  "donnie.performance.A6.79": [
+   "public/faces/A6.79.json"
+  ],
+  "donnie.performance.A6.82": [
+   "public/faces/A6.82.json"
+  ],
+  "sal.performance.A7.01": [
+   "public/faces/A7.01.json"
+  ],
+  "sal.performance.A7.05": [
+   "public/faces/A7.05.json"
+  ],
+  "sal.performance.A7.06": [
+   "public/faces/A7.06.json"
+  ],
+  "sal.performance.A7.07": [
+   "public/faces/A7.07.json"
+  ],
+  "sal.performance.A7.08": [
+   "public/faces/A7.08.json"
+  ],
+  "sal.performance.A7.09": [
+   "public/faces/A7.09.json"
+  ],
+  "sal.performance.A7.10": [
+   "public/faces/A7.10.json"
+  ],
+  "sal.performance.A7.11": [
+   "public/faces/A7.11.json"
+  ],
+  "sal.performance.A7.12": [
+   "public/faces/A7.12.json"
+  ],
+  "sal.performance.A7.13": [
+   "public/faces/A7.13.json"
+  ],
+  "sal.performance.A7.14": [
+   "public/faces/A7.14.json"
+  ],
+  "sal.performance.A7.19": [
+   "public/faces/A7.19.json"
+  ],
+  "sal.performance.A7.21": [
+   "public/faces/A7.21.json"
+  ],
+  "sal.performance.A8.01": [
+   "public/faces/A8.01.json"
+  ],
+  "sal.performance.A8.03": [
+   "public/faces/A8.03.json"
+  ],
+  "sal.performance.A8.05": [
+   "public/faces/A8.05.json"
+  ],
+  "sal.performance.A8.07": [
+   "public/faces/A8.07.json"
+  ],
+  "sal.performance.A8.09": [
+   "public/faces/A8.09.json"
+  ],
+  "sal.performance.A8.10": [
+   "public/faces/A8.10.json"
+  ],
+  "sal.performance.A8.11": [
+   "public/faces/A8.11.json"
+  ],
+  "sal.performance.A8.12": [
+   "public/faces/A8.12.json"
+  ],
+  "sal.performance.A8.13": [
+   "public/faces/A8.13.json"
+  ],
+  "sal.performance.A9.01": [
+   "public/faces/A9.01.json"
+  ],
+  "vince.performance.A9.03": [
+   "public/faces/A9.03.json"
+  ],
+  "donnie.performance.A9.05": [
+   "public/faces/A9.05.json"
+  ],
+  "sal.performance.A9.07": [
+   "public/faces/A9.07.json"
+  ],
+  "vince.performance.A9.09": [
+   "public/faces/A9.09.json"
+  ],
+  "donnie.performance.A9.11": [
+   "public/faces/A9.11.json"
+  ],
+  "sal.performance.A9.13": [
+   "public/faces/A9.13.json"
+  ],
+  "vince.performance.A9.16": [
+   "public/faces/A9.16.json"
+  ],
+  "donnie.performance.A9.17": [
+   "public/faces/A9.17.json"
+  ],
+  "sal.performance.A9.20": [
+   "public/faces/A9.20.json"
+  ],
+  "vince.performance.A9.22": [
+   "public/faces/A9.22.json"
+  ],
+  "donnie.performance.A9.24": [
+   "public/faces/A9.24.json"
+  ],
+  "sal.performance.A9.25": [
+   "public/faces/A9.25.json"
+  ],
+  "vince.performance.A9.26": [
+   "public/faces/A9.26.json"
+  ],
+  "donnie.performance.A9.27": [
+   "public/faces/A9.27.json"
+  ],
+  "sal.performance.A9.28": [
+   "public/faces/A9.28.json"
+  ],
+  "vince.performance.A9.29": [
+   "public/faces/A9.29.json"
+  ],
+  "donnie.performance.A9.30": [
+   "public/faces/A9.30.json"
+  ],
+  "sal.performance.A9.31": [
+   "public/faces/A9.31.json"
+  ],
+  "vince.performance.A9.32": [
+   "public/faces/A9.32.json"
+  ],
+  "donnie.performance.A9.33": [
+   "public/faces/A9.33.json"
+  ],
+  "sal.performance.A9.34": [
+   "public/faces/A9.34.json"
+  ],
+  "vince.performance.A9.35": [
+   "public/faces/A9.35.json"
+  ],
+  "donnie.performance.A9.36": [
+   "public/faces/A9.36.json"
+  ],
+  "sal.performance.A10.01": [
+   "public/faces/A10.01.json"
+  ],
+  "vince.performance.A10.06": [
+   "public/faces/A10.06.json"
+  ],
+  "donnie.performance.A10.08": [
+   "public/faces/A10.08.json"
+  ],
+  "sal.performance.A10.13": [
+   "public/faces/A10.13.json"
+  ],
+  "vince.performance.A10.18": [
+   "public/faces/A10.18.json"
+  ],
+  "donnie.performance.A10.20": [
+   "public/faces/A10.20.json"
+  ],
+  "donnie.performance.A10.22": [
+   "public/faces/A10.22.json"
+  ],
+  "vince.performance.A10.22a": [
+   "public/faces/A10.22a.json"
+  ],
+  "sal.performance.A10.23": [
+   "public/faces/A10.23.json"
+  ],
+  "vince.performance.A10.27": [
+   "public/faces/A10.27.json"
+  ],
+  "donnie.performance.A10.30": [
+   "public/faces/A10.30.json"
+  ],
+  "sal.performance.A10.34": [
+   "public/faces/A10.34.json"
+  ],
+  "sal.performance.A10.35": [
+   "public/faces/A10.35.json"
+  ],
+  "sal.performance.A10.37": [
+   "public/faces/A10.37.json"
+  ],
+  "vince.performance.A10.38": [
+   "public/faces/A10.38.json"
+  ],
+  "vince.performance.A10.39": [
+   "public/faces/A10.39.json"
+  ],
+  "donnie.performance.A10.41": [
+   "public/faces/A10.41.json"
+  ],
+  "sal.performance.A11.01": [
+   "public/faces/A11.01.json"
+  ],
+  "donnie.performance.A11.04": [
+   "public/faces/A11.04.json"
+  ],
+  "vince.performance.A11.05": [
+   "public/faces/A11.05.json"
+  ],
+  "sal.performance.A11.07": [
+   "public/faces/A11.07.json"
+  ],
+  "donnie.performance.A11.11": [
+   "public/faces/A11.11.json"
+  ],
+  "sal.performance.A12.02": [
+   "public/faces/A12.02.json"
+  ],
+  "vince.performance.A12.04": [
+   "public/faces/A12.04.json"
+  ],
+  "donnie.performance.A12.09": [
+   "public/faces/A12.09.json"
+  ],
+  "vince.performance.A12.10": [
+   "public/faces/A12.10.json"
+  ],
+  "sal.performance.A13.01": [
+   "public/faces/A13.01.json"
+  ],
+  "vince.performance.A13.04": [
+   "public/faces/A13.04.json"
+  ],
+  "vince.performance.A13.06": [
+   "public/faces/A13.06.json"
+  ],
+  "donnie.performance.A13.08": [
+   "public/faces/A13.08.json"
+  ],
+  "sal.performance.A13.08a": [
+   "public/faces/A13.08a.json"
+  ],
+  "vince.performance.A13.08b": [
+   "public/faces/A13.08b.json"
+  ],
+  "sal.performance.B1.01": [
+   "public/faces/B1.01.json"
+  ],
+  "sal.performance.B1.03": [
+   "public/faces/B1.03.json"
+  ],
+  "sal.performance.B1.04": [
+   "public/faces/B1.04.json"
+  ],
+  "sal.performance.B1.06": [
+   "public/faces/B1.06.json"
+  ],
+  "sal.performance.B1.07": [
+   "public/faces/B1.07.json"
+  ],
+  "sal.performance.B1.09": [
+   "public/faces/B1.09.json"
+  ],
+  "sal.performance.B1.10": [
+   "public/faces/B1.10.json"
+  ],
+  "sal.performance.B1.11": [
+   "public/faces/B1.11.json"
+  ],
+  "sal.performance.B1.13": [
+   "public/faces/B1.13.json"
+  ],
+  "sal.performance.B1.15": [
+   "public/faces/B1.15.json"
+  ],
+  "sal.performance.B2.01": [
+   "public/faces/B2.01.json"
+  ],
+  "donnie.performance.B2.02": [
+   "public/faces/B2.02.json"
+  ],
+  "vince.performance.B2.03": [
+   "public/faces/B2.03.json"
+  ],
+  "donnie.performance.B2.04": [
+   "public/faces/B2.04.json"
+  ],
+  "sal.performance.B2.12": [
+   "public/faces/B2.12.json"
+  ],
+  "donnie.performance.B2.13": [
+   "public/faces/B2.13.json"
+  ],
+  "vince.performance.B2.14": [
+   "public/faces/B2.14.json"
+  ],
+  "sal.performance.B2.r01": [
+   "public/faces/B2.r01.json"
+  ],
+  "sal.performance.B2.15": [
+   "public/faces/B2.15.json"
+  ],
+  "donnie.performance.B3.01": [
+   "public/faces/B3.01.json"
+  ],
+  "sal.performance.B3.05": [
+   "public/faces/B3.05.json"
+  ],
+  "vince.performance.B3.07": [
+   "public/faces/B3.07.json"
+  ],
+  "donnie.performance.B3.09": [
+   "public/faces/B3.09.json"
+  ],
+  "sal.performance.B4.01": [
+   "public/faces/B4.01.json"
+  ],
+  "sal.performance.B4.04": [
+   "public/faces/B4.04.json"
+  ],
+  "sal.performance.B4.07": [
+   "public/faces/B4.07.json"
+  ],
+  "sal.performance.B5.01": [
+   "public/faces/B5.01.json"
+  ],
+  "sal.performance.B5.02": [
+   "public/faces/B5.02.json"
+  ],
+  "vince.performance.B5.04": [
+   "public/faces/B5.04.json"
+  ],
+  "donnie.performance.B5.07": [
+   "public/faces/B5.07.json"
+  ],
+  "sal.performance.B5.09": [
+   "public/faces/B5.09.json"
+  ],
+  "sal.performance.B6.01": [
+   "public/faces/B6.01.json"
+  ],
+  "sal.performance.B6.04": [
+   "public/faces/B6.04.json"
+  ],
+  "vince.performance.B6.06": [
+   "public/faces/B6.06.json"
+  ],
+  "sal.performance.B6.08": [
+   "public/faces/B6.08.json"
+  ],
+  "donnie.performance.B6.r01": [
+   "public/faces/B6.r01.json"
+  ],
+  "vince.performance.B7.01": [
+   "public/faces/B7.01.json"
+  ],
+  "vince.performance.B7.02": [
+   "public/faces/B7.02.json"
+  ],
+  "vince.performance.B7.03": [
+   "public/faces/B7.03.json"
+  ],
+  "donnie.performance.B7.07": [
+   "public/faces/B7.07.json"
+  ],
+  "sal.performance.B7.11": [
+   "public/faces/B7.11.json"
+  ],
+  "vince.performance.B7.16": [
+   "public/faces/B7.16.json"
+  ],
+  "vince.performance.B7.17": [
+   "public/faces/B7.17.json"
+  ],
+  "vince.performance.B8.01": [
+   "public/faces/B8.01.json"
+  ],
+  "vince.performance.B8.03": [
+   "public/faces/B8.03.json"
+  ],
+  "donnie.performance.B8.06": [
+   "public/faces/B8.06.json"
+  ],
+  "sal.performance.B8.10": [
+   "public/faces/B8.10.json"
+  ],
+  "sal.performance.B8.11": [
+   "public/faces/B8.11.json"
+  ],
+  "sal.performance.B9.01": [
+   "public/faces/B9.01.json"
+  ],
+  "sal.performance.B9.04": [
+   "public/faces/B9.04.json"
+  ],
+  "vince.performance.B9.05": [
+   "public/faces/B9.05.json"
+  ],
+  "sal.performance.B9.06": [
+   "public/faces/B9.06.json"
+  ],
+  "vince.performance.B9.07": [
+   "public/faces/B9.07.json"
+  ],
+  "sal.performance.B9.09": [
+   "public/faces/B9.09.json"
+  ],
+  "donnie.performance.B9.11": [
+   "public/faces/B9.11.json"
+  ],
+  "sal.performance.B10.01": [
+   "public/faces/B10.01.json"
+  ],
+  "vince.performance.B11.02": [
+   "public/faces/B11.02.json"
+  ],
+  "sal.performance.B11.05": [
+   "public/faces/B11.05.json"
+  ],
+  "sal.performance.B12.04": [
+   "public/faces/B12.04.json"
+  ],
+  "sal.performance.B12.05": [
+   "public/faces/B12.05.json"
+  ],
+  "donnie.performance.B12.06": [
+   "public/faces/B12.06.json"
+  ],
+  "vince.performance.B12.07": [
+   "public/faces/B12.07.json"
+  ],
+  "donnie.performance.B12.08": [
+   "public/faces/B12.08.json"
+  ],
+  "sal.performance.B12.09": [
+   "public/faces/B12.09.json"
+  ],
+  "vince.performance.B12.10": [
+   "public/faces/B12.10.json"
+  ],
+  "sal.performance.B12.12": [
+   "public/faces/B12.12.json"
+  ],
+  "donnie.performance.B12.13": [
+   "public/faces/B12.13.json"
+  ],
+  "vince.performance.B12.14": [
+   "public/faces/B12.14.json"
+  ],
+  "sal.performance.B12.15": [
+   "public/faces/B12.15.json"
+  ],
+  "donnie.performance.B12.16": [
+   "public/faces/B12.16.json"
+  ],
+  "vince.performance.B12.17": [
+   "public/faces/B12.17.json"
+  ],
+  "sal.performance.B12.19": [
+   "public/faces/B12.19.json"
+  ],
+  "sal.performance.B12.22": [
+   "public/faces/B12.22.json"
+  ],
+  "sal.performance.B13.01": [
+   "public/faces/B13.01.json"
+  ],
+  "donnie.performance.B13.02": [
+   "public/faces/B13.02.json"
+  ],
+  "sal.performance.B13.05": [
+   "public/faces/B13.05.json"
+  ],
+  "donnie.performance.B13.06": [
+   "public/faces/B13.06.json"
+  ],
+  "sal.performance.C1.01": [
+   "public/faces/C1.01.json"
+  ],
+  "vince.performance.C1.03": [
+   "public/faces/C1.03.json"
+  ],
+  "sal.performance.C1.07": [
+   "public/faces/C1.07.json"
+  ],
+  "sal.performance.C2.01": [
+   "public/faces/C2.01.json"
+  ],
+  "sal.performance.C2.03": [
+   "public/faces/C2.03.json"
+  ],
+  "vince.performance.C2.04": [
+   "public/faces/C2.04.json"
+  ],
+  "sal.performance.C2.05": [
+   "public/faces/C2.05.json"
+  ],
+  "sal.performance.C2.09": [
+   "public/faces/C2.09.json"
+  ],
+  "vince.performance.C2.10": [
+   "public/faces/C2.10.json"
+  ],
+  "donnie.performance.C2.12": [
+   "public/faces/C2.12.json"
+  ],
+  "vince.performance.C3.06": [
+   "public/faces/C3.06.json"
+  ],
+  "sal.performance.C3.07": [
+   "public/faces/C3.07.json"
+  ],
+  "donnie.performance.C3.08": [
+   "public/faces/C3.08.json"
+  ],
+  "vince.performance.C3.09": [
+   "public/faces/C3.09.json"
+  ],
+  "sal.performance.C4.03": [
+   "public/faces/C4.03.json"
+  ],
+  "vince.performance.C4.04": [
+   "public/faces/C4.04.json"
+  ],
+  "donnie.performance.C4.05": [
+   "public/faces/C4.05.json"
+  ],
+  "donnie.performance.C5.02": [
+   "public/faces/C5.02.json"
+  ],
+  "sal.performance.C5.04": [
+   "public/faces/C5.04.json"
+  ],
+  "vince.performance.C5.05": [
+   "public/faces/C5.05.json"
+  ],
+  "donnie.performance.C5.06": [
+   "public/faces/C5.06.json"
+  ],
+  "donnie.performance.C6.01": [
+   "public/faces/C6.01.json"
+  ],
+  "sal.performance.C6.02": [
+   "public/faces/C6.02.json"
+  ],
+  "sal.performance.C6.03": [
+   "public/faces/C6.03.json"
+  ],
+  "donnie.performance.C6.04": [
+   "public/faces/C6.04.json"
+  ],
+  "vince.performance.C6.07": [
+   "public/faces/C6.07.json"
+  ],
+  "vince.performance.C6.09": [
+   "public/faces/C6.09.json"
+  ],
+  "vince.performance.C6.10": [
+   "public/faces/C6.10.json"
+  ],
+  "donnie.performance.C6.11": [
+   "public/faces/C6.11.json"
+  ],
+  "donnie.performance.C6.19": [
+   "public/faces/C6.19.json"
+  ],
+  "sal.performance.C6.20": [
+   "public/faces/C6.20.json"
+  ],
+  "vince.performance.C6.21": [
+   "public/faces/C6.21.json"
+  ],
+  "sal.performance.C6.22": [
+   "public/faces/C6.22.json"
+  ],
+  "donnie.performance.C6.23": [
+   "public/faces/C6.23.json"
+  ],
+  "vince.performance.C6.24": [
+   "public/faces/C6.24.json"
+  ],
+  "sal.performance.C7.02": [
+   "public/faces/C7.02.json"
+  ],
+  "donnie.performance.C7.05": [
+   "public/faces/C7.05.json"
+  ],
+  "donnie.performance.C7.09": [
+   "public/faces/C7.09.json"
+  ],
+  "donnie.performance.C8.01": [
+   "public/faces/C8.01.json"
+  ],
+  "sal.performance.C8.02": [
+   "public/faces/C8.02.json"
+  ],
+  "vince.performance.C8.03": [
+   "public/faces/C8.03.json"
+  ],
+  "sal.performance.C8.04": [
+   "public/faces/C8.04.json"
+  ],
+  "donnie.performance.C8.05": [
+   "public/faces/C8.05.json"
+  ],
+  "vince.performance.C8.r01": [
+   "public/faces/C8.r01.json"
+  ],
+  "sal.performance.C8.07": [
+   "public/faces/C8.07.json"
+  ],
+  "donnie.performance.C9.01": [
+   "public/faces/C9.01.json"
+  ],
+  "sal.performance.C9.03": [
+   "public/faces/C9.03.json"
+  ],
+  "vince.performance.C9.04": [
+   "public/faces/C9.04.json"
+  ],
+  "sal.performance.C10.01": [
+   "public/faces/C10.01.json"
+  ],
+  "vince.performance.C10.05": [
+   "public/faces/C10.05.json"
+  ],
+  "donnie.performance.C10.06": [
+   "public/faces/C10.06.json"
+  ],
+  "vince.performance.C10.06a": [
+   "public/faces/C10.06a.json"
+  ],
+  "sal.performance.C10.07": [
+   "public/faces/C10.07.json"
+  ],
+  "sal.performance.C10.10": [
+   "public/faces/C10.10.json"
+  ],
+  "donnie.performance.C10.11": [
+   "public/faces/C10.11.json"
+  ],
+  "sal.performance.C10.12": [
+   "public/faces/C10.12.json"
+  ],
+  "vince.performance.C10.13": [
+   "public/faces/C10.13.json"
+  ],
+  "donnie.performance.C10.r01": [
+   "public/faces/C10.r01.json"
+  ],
+  "sal.performance.C11.01": [
+   "public/faces/C11.01.json"
+  ],
+  "sal.performance.C11.04": [
+   "public/faces/C11.04.json"
+  ],
+  "sal.performance.C11.05": [
+   "public/faces/C11.05.json"
+  ],
+  "vince.performance.C11.06": [
+   "public/faces/C11.06.json"
+  ],
+  "vince.performance.C11.08": [
+   "public/faces/C11.08.json"
+  ],
+  "donnie.performance.C11.10": [
+   "public/faces/C11.10.json"
+  ],
+  "donnie.performance.C11.13": [
+   "public/faces/C11.13.json"
+  ],
+  "donnie.performance.C11.14": [
+   "public/faces/C11.14.json"
+  ],
+  "sal.performance.C11.15": [
+   "public/faces/C11.15.json"
+  ],
+  "sal.performance.C12.01": [
+   "public/faces/C12.01.json"
+  ],
+  "sal.performance.C12.04": [
+   "public/faces/C12.04.json"
+  ],
+  "donnie.performance.C12.05": [
+   "public/faces/C12.05.json"
+  ],
+  "sal.performance.C14.01": [
+   "public/faces/C14.01.json"
+  ],
+  "donnie.performance.C14.02": [
+   "public/faces/C14.02.json"
+  ],
+  "vince.performance.C14.03": [
+   "public/faces/C14.03.json"
+  ],
+  "sal.performance.C14.04": [
+   "public/faces/C14.04.json"
+  ],
+  "vince.performance.C14.07": [
+   "public/faces/C14.07.json"
+  ],
+  "sal.performance.C15.03": [
+   "public/faces/C15.03.json"
+  ],
+  "donnie.performance.C15.04": [
+   "public/faces/C15.04.json"
+  ],
+  "sal.performance.C15.05": [
+   "public/faces/C15.05.json"
+  ],
+  "donnie.performance.D1.01": [
+   "public/faces/D1.01.json"
+  ],
+  "vince.performance.D1.02": [
+   "public/faces/D1.02.json"
+  ],
+  "donnie.performance.D1.03": [
+   "public/faces/D1.03.json"
+  ],
+  "vince.performance.D1.04": [
+   "public/faces/D1.04.json"
+  ],
+  "sal.performance.D1.r01": [
+   "public/faces/D1.r01.json"
+  ],
+  "sal.performance.D1.05": [
+   "public/faces/D1.05.json"
+  ],
+  "vince.performance.D1.06": [
+   "public/faces/D1.06.json"
+  ],
+  "sal.performance.D1.07": [
+   "public/faces/D1.07.json"
+  ],
+  "donnie.performance.D1.r02": [
+   "public/faces/D1.r02.json"
+  ],
+  "sal.performance.D1.08": [
+   "public/faces/D1.08.json"
+  ],
+  "donnie.performance.D1.09": [
+   "public/faces/D1.09.json"
+  ],
+  "vince.performance.D1.10": [
+   "public/faces/D1.10.json"
+  ],
+  "donnie.performance.D1.11": [
+   "public/faces/D1.11.json"
+  ],
+  "vince.performance.D1.12": [
+   "public/faces/D1.12.json"
+  ],
+  "sal.performance.D1.r03": [
+   "public/faces/D1.r03.json"
+  ],
+  "donnie.performance.D1.13": [
+   "public/faces/D1.13.json"
+  ],
+  "sal.performance.D1.14": [
+   "public/faces/D1.14.json"
+  ],
+  "donnie.performance.D1.15": [
+   "public/faces/D1.15.json"
+  ],
+  "vince.performance.D1.16": [
+   "public/faces/D1.16.json"
+  ],
+  "donnie.performance.D1.17": [
+   "public/faces/D1.17.json"
+  ],
+  "vince.performance.D1.18": [
+   "public/faces/D1.18.json"
+  ],
+  "donnie.performance.D1.19": [
+   "public/faces/D1.19.json"
+  ],
+  "sal.performance.D1.20": [
+   "public/faces/D1.20.json"
+  ],
+  "vince.performance.D1.21": [
+   "public/faces/D1.21.json"
+  ],
+  "sal.performance.D1.22": [
+   "public/faces/D1.22.json"
+  ],
+  "sal.performance.D1.42": [
+   "public/faces/D1.42.json"
+  ],
+  "vince.performance.D1.43": [
+   "public/faces/D1.43.json"
+  ],
+  "sal.performance.D1.44": [
+   "public/faces/D1.44.json"
+  ],
+  "vince.performance.D1.45": [
+   "public/faces/D1.45.json"
+  ],
+  "donnie.performance.D1.46": [
+   "public/faces/D1.46.json"
+  ],
+  "sal.performance.D1.47": [
+   "public/faces/D1.47.json"
+  ],
+  "sal.performance.D1.56": [
+   "public/faces/D1.56.json"
+  ],
+  "donnie.performance.D1.57": [
+   "public/faces/D1.57.json"
+  ],
+  "sal.performance.D1.58": [
+   "public/faces/D1.58.json"
+  ],
+  "vince.performance.D1.59": [
+   "public/faces/D1.59.json"
+  ],
+  "sal.performance.D1.60": [
+   "public/faces/D1.60.json"
+  ],
+  "sal.performance.D1.79": [
+   "public/faces/D1.79.json"
+  ],
+  "vince.performance.D1.80": [
+   "public/faces/D1.80.json"
+  ],
+  "sal.performance.D1.81": [
+   "public/faces/D1.81.json"
+  ],
+  "sal.performance.D1.82": [
+   "public/faces/D1.82.json"
+  ],
+  "donnie.performance.D1.99": [
+   "public/faces/D1.99.json"
+  ],
+  "sal.performance.D1.100": [
+   "public/faces/D1.100.json"
+  ],
+  "sal.performance.D1.105": [
+   "public/faces/D1.105.json"
+  ],
+  "vince.performance.D1.106": [
+   "public/faces/D1.106.json"
+  ],
+  "sal.performance.D1.107": [
+   "public/faces/D1.107.json"
+  ],
+  "donnie.performance.D1.124": [
+   "public/faces/D1.124.json"
+  ],
+  "vince.performance.D1.125": [
+   "public/faces/D1.125.json"
+  ],
+  "donnie.performance.D1.126": [
+   "public/faces/D1.126.json"
+  ],
+  "vince.performance.D1.127": [
+   "public/faces/D1.127.json"
+  ],
+  "donnie.performance.D1.149": [
+   "public/faces/D1.149.json"
+  ],
+  "vince.performance.D1.150": [
+   "public/faces/D1.150.json"
+  ],
+  "donnie.performance.D1.154": [
+   "public/faces/D1.154.json"
+  ],
+  "sal.performance.D1.155": [
+   "public/faces/D1.155.json"
+  ],
+  "donnie.performance.D1.156": [
+   "public/faces/D1.156.json"
+  ],
+  "vince.performance.D1.157": [
+   "public/faces/D1.157.json"
+  ],
+  "sal.performance.D1.158": [
+   "public/faces/D1.158.json"
+  ],
+  "vince.performance.D1.159": [
+   "public/faces/D1.159.json"
+  ],
+  "donnie.performance.D1.164": [
+   "public/faces/D1.164.json"
+  ],
+  "sal.performance.D1.165": [
+   "public/faces/D1.165.json"
+  ],
+  "vince.performance.D1.166": [
+   "public/faces/D1.166.json"
+  ],
+  "donnie.performance.D2.01": [
+   "public/faces/D2.01.json"
+  ],
+  "sal.performance.D2.02": [
+   "public/faces/D2.02.json"
+  ],
+  "vince.performance.D2.r01": [
+   "public/faces/D2.r01.json"
+  ],
+  "donnie.performance.D2.03": [
+   "public/faces/D2.03.json"
+  ],
+  "vince.performance.D2.04": [
+   "public/faces/D2.04.json"
+  ],
+  "donnie.performance.D2.05": [
+   "public/faces/D2.05.json"
+  ],
+  "sal.performance.D2.06": [
+   "public/faces/D2.06.json"
+  ],
+  "donnie.performance.D2.07": [
+   "public/faces/D2.07.json"
+  ],
+  "vince.performance.D2.08": [
+   "public/faces/D2.08.json"
+  ],
+  "donnie.performance.D2.09": [
+   "public/faces/D2.09.json"
+  ],
+  "sal.performance.D2.10": [
+   "public/faces/D2.10.json"
+  ],
+  "vince.performance.D2.11": [
+   "public/faces/D2.11.json"
+  ],
+  "donnie.performance.D2.12": [
+   "public/faces/D2.12.json"
+  ],
+  "donnie.performance.D2.29": [
+   "public/faces/D2.29.json"
+  ],
+  "sal.performance.D2.30": [
+   "public/faces/D2.30.json"
+  ],
+  "donnie.performance.D2.31": [
+   "public/faces/D2.31.json"
+  ],
+  "vince.performance.D2.32": [
+   "public/faces/D2.32.json"
+  ],
+  "donnie.performance.D2.33": [
+   "public/faces/D2.33.json"
+  ],
+  "sal.performance.D2.r02": [
+   "public/faces/D2.r02.json"
+  ],
+  "sal.performance.D2.34": [
+   "public/faces/D2.34.json"
+  ],
+  "donnie.performance.D2.35": [
+   "public/faces/D2.35.json"
+  ],
+  "vince.performance.D2.36": [
+   "public/faces/D2.36.json"
+  ],
+  "donnie.performance.D2.37": [
+   "public/faces/D2.37.json"
+  ],
+  "sal.performance.D2.38": [
+   "public/faces/D2.38.json"
+  ],
+  "donnie.performance.D2.39": [
+   "public/faces/D2.39.json"
+  ],
+  "vince.performance.D2.40": [
+   "public/faces/D2.40.json"
+  ],
+  "sal.performance.D2.41": [
+   "public/faces/D2.41.json"
+  ],
+  "sal.performance.D2.57": [
+   "public/faces/D2.57.json"
+  ],
+  "vince.performance.D2.58": [
+   "public/faces/D2.58.json"
+  ],
+  "sal.performance.D2.59": [
+   "public/faces/D2.59.json"
+  ],
+  "donnie.performance.D2.60": [
+   "public/faces/D2.60.json"
+  ],
+  "sal.performance.D2.61": [
+   "public/faces/D2.61.json"
+  ],
+  "vince.performance.D2.62": [
+   "public/faces/D2.62.json"
+  ],
+  "vince.performance.D2.63": [
+   "public/faces/D2.63.json"
+  ],
+  "sal.performance.D2.64": [
+   "public/faces/D2.64.json"
+  ],
+  "vince.performance.D2.65": [
+   "public/faces/D2.65.json"
+  ],
+  "donnie.performance.D2.66": [
+   "public/faces/D2.66.json"
+  ],
+  "sal.performance.D2.67": [
+   "public/faces/D2.67.json"
+  ],
+  "vince.performance.D2.68": [
+   "public/faces/D2.68.json"
+  ],
+  "sal.performance.D2.69": [
+   "public/faces/D2.69.json"
+  ],
+  "sal.performance.D2.70": [
+   "public/faces/D2.70.json"
+  ],
+  "donnie.performance.D2.71": [
+   "public/faces/D2.71.json"
+  ],
+  "sal.performance.D2.72": [
+   "public/faces/D2.72.json"
+  ],
+  "vince.performance.D2.73": [
+   "public/faces/D2.73.json"
+  ],
+  "sal.performance.D2.74": [
+   "public/faces/D2.74.json"
+  ],
+  "sal.performance.D2.75": [
+   "public/faces/D2.75.json"
+  ],
+  "donnie.performance.D2.76": [
+   "public/faces/D2.76.json"
+  ],
+  "sal.performance.D2.77": [
+   "public/faces/D2.77.json"
+  ],
+  "donnie.performance.D2.78": [
+   "public/faces/D2.78.json"
+  ],
+  "vince.performance.D2.r04": [
+   "public/faces/D2.r04.json"
+  ],
+  "sal.performance.D2.79": [
+   "public/faces/D2.79.json"
+  ],
+  "vince.performance.D2.80": [
+   "public/faces/D2.80.json"
+  ],
+  "sal.performance.D2.81": [
+   "public/faces/D2.81.json"
+  ],
+  "vince.performance.D2.82": [
+   "public/faces/D2.82.json"
+  ],
+  "donnie.performance.D2.83": [
+   "public/faces/D2.83.json"
+  ],
+  "sal.performance.D2.84": [
+   "public/faces/D2.84.json"
+  ],
+  "vince.performance.D2.97": [
+   "public/faces/D2.97.json"
+  ],
+  "donnie.performance.D2.98": [
+   "public/faces/D2.98.json"
+  ],
+  "vince.performance.D2.99": [
+   "public/faces/D2.99.json"
+  ],
+  "donnie.performance.D2.100": [
+   "public/faces/D2.100.json"
+  ],
+  "vince.performance.D2.101": [
+   "public/faces/D2.101.json"
+  ],
+  "sal.performance.D2.102": [
+   "public/faces/D2.102.json"
+  ],
+  "vince.performance.D2.103": [
+   "public/faces/D2.103.json"
+  ],
+  "donnie.performance.D2.104": [
+   "public/faces/D2.104.json"
+  ],
+  "vince.performance.D2.105": [
+   "public/faces/D2.105.json"
+  ],
+  "sal.performance.D2.106": [
+   "public/faces/D2.106.json"
+  ],
+  "donnie.performance.D2.107": [
+   "public/faces/D2.107.json"
+  ],
+  "vince.performance.D2.108": [
+   "public/faces/D2.108.json"
+  ],
+  "donnie.performance.D2.109": [
+   "public/faces/D2.109.json"
+  ],
+  "vince.performance.D2.110": [
+   "public/faces/D2.110.json"
+  ],
+  "donnie.performance.D2.111": [
+   "public/faces/D2.111.json"
+  ],
+  "vince.performance.D2.112": [
+   "public/faces/D2.112.json"
+  ],
+  "donnie.performance.D2.113": [
+   "public/faces/D2.113.json"
+  ],
+  "sal.performance.D2.114": [
+   "public/faces/D2.114.json"
+  ],
+  "donnie.performance.D3.01": [
+   "public/faces/D3.01.json"
+  ],
+  "sal.performance.D3.04": [
+   "public/faces/D3.04.json"
+  ],
+  "vince.performance.D3.07": [
+   "public/faces/D3.07.json"
+  ],
+  "donnie.performance.D3.08": [
+   "public/faces/D3.08.json"
+  ],
+  "vince.performance.D3.09": [
+   "public/faces/D3.09.json"
+  ],
+  "sal.performance.D3.10": [
+   "public/faces/D3.10.json"
+  ],
+  "donnie.performance.D3.14": [
+   "public/faces/D3.14.json"
+  ],
+  "vince.performance.D3.14a": [
+   "public/faces/D3.14a.json"
+  ],
+  "donnie.performance.D3.23": [
+   "public/faces/D3.23.json"
+  ],
+  "sal.performance.D3.24": [
+   "public/faces/D3.24.json"
+  ],
+  "donnie.performance.D3.27": [
+   "public/faces/D3.27.json"
+  ],
+  "donnie.performance.D3.30": [
+   "public/faces/D3.30.json"
+  ],
+  "sal.performance.D4.02": [
+   "public/faces/D4.02.json"
+  ],
+  "vince.performance.D4.03": [
+   "public/faces/D4.03.json"
+  ],
+  "donnie.performance.D4.05": [
+   "public/faces/D4.05.json"
+  ],
+  "sal.performance.D5.01": [
+   "public/faces/D5.01.json"
+  ],
+  "sal.performance.D5.05": [
+   "public/faces/D5.05.json"
+  ],
+  "vince.performance.D5.05a": [
+   "public/faces/D5.05a.json"
+  ],
+  "vince.performance.D5.08": [
+   "public/faces/D5.08.json"
+  ],
+  "donnie.performance.D5.08a": [
+   "public/faces/D5.08a.json"
+  ],
+  "donnie.performance.E1.01": [
+   "public/faces/E1.01.json"
+  ],
+  "sal.performance.E1.02": [
+   "public/faces/E1.02.json"
+  ],
+  "donnie.performance.E1.03": [
+   "public/faces/E1.03.json"
+  ],
+  "sal.performance.E1.04": [
+   "public/faces/E1.04.json"
+  ],
+  "sal.performance.E1.05": [
+   "public/faces/E1.05.json"
+  ],
+  "vince.performance.E1.06": [
+   "public/faces/E1.06.json"
+  ],
+  "sal.performance.E1.07": [
+   "public/faces/E1.07.json"
+  ],
+  "donnie.performance.E1.08": [
+   "public/faces/E1.08.json"
+  ],
+  "sal.performance.E1.09": [
+   "public/faces/E1.09.json"
+  ],
+  "donnie.performance.E1.10": [
+   "public/faces/E1.10.json"
+  ],
+  "vince.performance.E1.11": [
+   "public/faces/E1.11.json"
+  ],
+  "donnie.performance.E1.12": [
+   "public/faces/E1.12.json"
+  ],
+  "sal.performance.E1.13": [
+   "public/faces/E1.13.json"
+  ],
+  "sal.performance.E1.14": [
+   "public/faces/E1.14.json"
+  ],
+  "vince.performance.E1.19": [
+   "public/faces/E1.19.json"
+  ],
+  "donnie.performance.E1.20": [
+   "public/faces/E1.20.json"
+  ],
+  "sal.performance.E1.21": [
+   "public/faces/E1.21.json"
+  ],
+  "sal.performance.E1.22": [
+   "public/faces/E1.22.json"
+  ],
+  "sal.performance.E1.23": [
+   "public/faces/E1.23.json"
+  ],
+  "sal.performance.E2.01": [
+   "public/faces/E2.01.json"
+  ],
+  "sal.performance.E2.02": [
+   "public/faces/E2.02.json"
+  ],
+  "sal.performance.E2.03": [
+   "public/faces/E2.03.json"
+  ],
+  "sal.performance.E2.04": [
+   "public/faces/E2.04.json"
+  ],
+  "sal.performance.E2.05": [
+   "public/faces/E2.05.json"
+  ],
+  "sal.performance.E3.02": [
+   "public/faces/E3.02.json"
+  ],
+  "donnie.performance.E3.04": [
+   "public/faces/E3.04.json"
+  ],
+  "vince.performance.E3.07": [
+   "public/faces/E3.07.json"
+  ],
+  "sal.performance.E4.04": [
+   "public/faces/E4.04.json"
+  ],
+  "vince.performance.E4.05": [
+   "public/faces/E4.05.json"
+  ],
+  "donnie.performance.E4.06": [
+   "public/faces/E4.06.json"
+  ],
+  "sal.performance.E4.07": [
+   "public/faces/E4.07.json"
+  ],
+  "vince.performance.E4.08": [
+   "public/faces/E4.08.json"
+  ],
+  "donnie.performance.E4.09": [
+   "public/faces/E4.09.json"
+  ],
+  "sal.performance.E5.01": [
+   "public/faces/E5.01.json"
+  ],
+  "donnie.performance.E5.02": [
+   "public/faces/E5.02.json"
+  ],
+  "sal.performance.E5.04": [
+   "public/faces/E5.04.json"
+  ],
+  "donnie.performance.E5.08": [
+   "public/faces/E5.08.json"
+  ],
+  "vince.performance.E5.09": [
+   "public/faces/E5.09.json"
+  ],
+  "donnie.performance.E8.01": [
+   "public/faces/E8.01.json"
+  ],
+  "donnie.performance.E8.02": [
+   "public/faces/E8.02.json"
+  ],
+  "vince.performance.E8.05": [
+   "public/faces/E8.05.json"
+  ],
+  "sal.performance.E8.06": [
+   "public/faces/E8.06.json"
+  ],
+  "sal.performance.E8.07": [
+   "public/faces/E8.07.json"
+  ],
+  "vince.performance.E8.08": [
+   "public/faces/E8.08.json"
+  ],
+  "sal.performance.E9.01": [
+   "public/faces/E9.01.json"
+  ],
+  "sal.performance.E9.03": [
+   "public/faces/E9.03.json"
+  ],
+  "donnie.performance.E9.04": [
+   "public/faces/E9.04.json"
+  ],
+  "vince.performance.E9.05": [
+   "public/faces/E9.05.json"
+  ],
+  "sal.performance.F1.01": [
+   "public/faces/F1.01.json"
+  ],
+  "sal.performance.F1.02": [
+   "public/faces/F1.02.json"
+  ],
+  "sal.performance.F1.03": [
+   "public/faces/F1.03.json"
+  ],
+  "sal.performance.F1.04": [
+   "public/faces/F1.04.json"
+  ],
+  "sal.performance.F1.05": [
+   "public/faces/F1.05.json"
+  ],
+  "sal.performance.F1.06": [
+   "public/faces/F1.06.json"
+  ],
+  "sal.performance.F1.07": [
+   "public/faces/F1.07.json"
+  ],
+  "sal.performance.F1.08": [
+   "public/faces/F1.08.json"
+  ],
+  "sal.performance.F1.09": [
+   "public/faces/F1.09.json"
+  ],
+  "sal.performance.F1.10": [
+   "public/faces/F1.10.json"
+  ],
+  "sal.performance.F1.11": [
+   "public/faces/F1.11.json"
+  ],
+  "sal.performance.F1.12": [
+   "public/faces/F1.12.json"
+  ],
+  "sal.performance.F1.13": [
+   "public/faces/F1.13.json"
+  ],
+  "sal.performance.F1.14": [
+   "public/faces/F1.14.json"
+  ],
+  "sal.performance.F1.15": [
+   "public/faces/F1.15.json"
+  ],
+  "sal.performance.F1.16": [
+   "public/faces/F1.16.json"
+  ],
+  "vince.performance.F1.17": [
+   "public/faces/F1.17.json"
+  ],
+  "vince.performance.F1.18": [
+   "public/faces/F1.18.json"
+  ],
+  "vince.performance.F1.19": [
+   "public/faces/F1.19.json"
+  ],
+  "vince.performance.F1.20": [
+   "public/faces/F1.20.json"
+  ],
+  "vince.performance.F1.21": [
+   "public/faces/F1.21.json"
+  ],
+  "vince.performance.F1.22": [
+   "public/faces/F1.22.json"
+  ],
+  "vince.performance.F1.23": [
+   "public/faces/F1.23.json"
+  ],
+  "vince.performance.F1.24": [
+   "public/faces/F1.24.json"
+  ],
+  "vince.performance.F1.25": [
+   "public/faces/F1.25.json"
+  ],
+  "vince.performance.F1.26": [
+   "public/faces/F1.26.json"
+  ],
+  "vince.performance.F1.27": [
+   "public/faces/F1.27.json"
+  ],
+  "vince.performance.F1.28": [
+   "public/faces/F1.28.json"
+  ],
+  "vince.performance.F1.29": [
+   "public/faces/F1.29.json"
+  ],
+  "vince.performance.F1.30": [
+   "public/faces/F1.30.json"
+  ],
+  "donnie.performance.F1.31": [
+   "public/faces/F1.31.json"
+  ],
+  "donnie.performance.F1.32": [
+   "public/faces/F1.32.json"
+  ],
+  "donnie.performance.F1.33": [
+   "public/faces/F1.33.json"
+  ],
+  "donnie.performance.F1.34": [
+   "public/faces/F1.34.json"
+  ],
+  "donnie.performance.F1.35": [
+   "public/faces/F1.35.json"
+  ],
+  "donnie.performance.F1.36": [
+   "public/faces/F1.36.json"
+  ],
+  "donnie.performance.F1.37": [
+   "public/faces/F1.37.json"
+  ],
+  "donnie.performance.F1.38": [
+   "public/faces/F1.38.json"
+  ],
+  "donnie.performance.F1.39": [
+   "public/faces/F1.39.json"
+  ],
+  "donnie.performance.F1.40": [
+   "public/faces/F1.40.json"
+  ],
+  "donnie.performance.F1.41": [
+   "public/faces/F1.41.json"
+  ],
+  "donnie.performance.F1.42": [
+   "public/faces/F1.42.json"
+  ],
+  "donnie.performance.F1.43": [
+   "public/faces/F1.43.json"
+  ],
+  "donnie.performance.F1.44": [
+   "public/faces/F1.44.json"
+  ],
+  "donnie.performance.F1.45": [
+   "public/faces/F1.45.json"
+  ],
+  "donnie.performance.F1.46": [
+   "public/faces/F1.46.json"
+  ],
+  "sal.performance.G1.01": [
+   "public/faces/G1.01.json"
+  ],
+  "sal.performance.G1.02": [
+   "public/faces/G1.02.json"
+  ],
+  "sal.performance.G1.03": [
+   "public/faces/G1.03.json"
+  ],
+  "sal.performance.G2.01": [
+   "public/faces/G2.01.json"
+  ],
+  "sal.performance.G2.02": [
+   "public/faces/G2.02.json"
+  ],
+  "sal.performance.G2.03": [
+   "public/faces/G2.03.json"
+  ],
+  "donnie.performance.G2.04": [
+   "public/faces/G2.04.json"
+  ],
+  "sal.performance.G2.05": [
+   "public/faces/G2.05.json"
+  ],
+  "sal.performance.G2.06": [
+   "public/faces/G2.06.json"
+  ],
+  "donnie.performance.G2.07": [
+   "public/faces/G2.07.json"
+  ],
+  "sal.performance.G2.08": [
+   "public/faces/G2.08.json"
+  ],
+  "sal.performance.G3.01": [
+   "public/faces/G3.01.json"
+  ],
+  "vince.performance.G3.02": [
+   "public/faces/G3.02.json"
+  ],
+  "donnie.performance.G3.03": [
+   "public/faces/G3.03.json"
+  ],
+  "sal.performance.G3.04": [
+   "public/faces/G3.04.json"
+  ],
+  "vince.performance.G3.05": [
+   "public/faces/G3.05.json"
+  ],
+  "donnie.performance.G3.06": [
+   "public/faces/G3.06.json"
+  ],
+  "donnie.performance.G3.07": [
+   "public/faces/G3.07.json"
+  ],
+  "donnie.performance.G3.08": [
+   "public/faces/G3.08.json"
+  ],
+  "sal.performance.G3.09": [
+   "public/faces/G3.09.json"
+  ],
+  "vince.performance.G3.10": [
+   "public/faces/G3.10.json"
+  ],
+  "sal.performance.G3.11": [
+   "public/faces/G3.11.json"
+  ],
+  "donnie.performance.G3.12": [
+   "public/faces/G3.12.json"
+  ],
+  "sal.performance.G3.13": [
+   "public/faces/G3.13.json"
+  ],
+  "sal.performance.G3.14": [
+   "public/faces/G3.14.json"
+  ],
+  "vince.performance.G3.15": [
+   "public/faces/G3.15.json"
+  ],
+  "donnie.performance.G3.16": [
+   "public/faces/G3.16.json"
+  ],
+  "donnie.performance.G3.17": [
+   "public/faces/G3.17.json"
+  ],
+  "sal.performance.G3.18": [
+   "public/faces/G3.18.json"
+  ],
+  "donnie.performance.G3.19": [
+   "public/faces/G3.19.json"
+  ],
+  "sal.performance.G3.20": [
+   "public/faces/G3.20.json"
+  ],
+  "vince.performance.G3.21": [
+   "public/faces/G3.21.json"
+  ],
+  "donnie.performance.G3.22": [
+   "public/faces/G3.22.json"
+  ],
+  "vince.performance.G3.23": [
+   "public/faces/G3.23.json"
+  ],
+  "donnie.performance.G4.01": [
+   "public/faces/G4.01.json"
+  ],
+  "sal.performance.G4.02": [
+   "public/faces/G4.02.json"
+  ],
+  "donnie.performance.G4.03": [
+   "public/faces/G4.03.json"
+  ],
+  "sal.performance.G4.04": [
+   "public/faces/G4.04.json"
+  ],
+  "donnie.performance.G4.05": [
+   "public/faces/G4.05.json"
+  ],
+  "sal.performance.G4.06": [
+   "public/faces/G4.06.json"
+  ],
+  "vince.performance.G4.07": [
+   "public/faces/G4.07.json"
+  ],
+  "sal.performance.G4.08": [
+   "public/faces/G4.08.json"
+  ],
+  "vince.performance.G4.09": [
+   "public/faces/G4.09.json"
+  ],
+  "donnie.performance.G4.10": [
+   "public/faces/G4.10.json"
+  ],
+  "vince.performance.G4.11": [
+   "public/faces/G4.11.json"
+  ],
+  "sal.performance.G4.12": [
+   "public/faces/G4.12.json"
+  ],
+  "donnie.performance.G4.13": [
+   "public/faces/G4.13.json"
+  ],
+  "vince.performance.G4.14": [
+   "public/faces/G4.14.json"
+  ],
+  "sal.performance.G4.15": [
+   "public/faces/G4.15.json"
+  ],
+  "donnie.performance.G4.16": [
+   "public/faces/G4.16.json"
+  ],
+  "vince.performance.G4.17": [
+   "public/faces/G4.17.json"
+  ],
+  "donnie.performance.G4.18": [
+   "public/faces/G4.18.json"
+  ],
+  "sal.performance.G4.19": [
+   "public/faces/G4.19.json"
+  ],
+  "vince.performance.G4.20": [
+   "public/faces/G4.20.json"
+  ],
+  "sal.performance.G4.21": [
+   "public/faces/G4.21.json"
+  ],
+  "sal.performance.G4.22": [
+   "public/faces/G4.22.json"
+  ],
+  "vince.performance.G4.23": [
+   "public/faces/G4.23.json"
+  ],
+  "donnie.performance.G4.24": [
+   "public/faces/G4.24.json"
+  ],
+  "sal.performance.G5.01": [
+   "public/faces/G5.01.json"
+  ],
+  "donnie.performance.G5.02": [
+   "public/faces/G5.02.json"
+  ],
+  "donnie.performance.G5.03": [
+   "public/faces/G5.03.json"
+  ],
+  "sal.performance.G5.r01": [
+   "public/faces/G5.r01.json"
+  ],
+  "sal.performance.G5.04": [
+   "public/faces/G5.04.json"
+  ],
+  "donnie.performance.G5.05": [
+   "public/faces/G5.05.json"
+  ],
+  "vince.performance.G5.06": [
+   "public/faces/G5.06.json"
+  ],
+  "sal.performance.G5.07": [
+   "public/faces/G5.07.json"
+  ],
+  "sal.performance.G5.08": [
+   "public/faces/G5.08.json"
+  ],
+  "sal.performance.G5.09": [
+   "public/faces/G5.09.json"
+  ],
+  "sal.performance.G5.10": [
+   "public/faces/G5.10.json"
+  ],
+  "donnie.performance.G5.11": [
+   "public/faces/G5.11.json"
+  ],
+  "vince.performance.G5.12": [
+   "public/faces/G5.12.json"
+  ],
+  "sal.performance.G5.13": [
+   "public/faces/G5.13.json"
+  ],
+  "vince.performance.G5.r02": [
+   "public/faces/G5.r02.json"
+  ],
+  "donnie.performance.G5.14": [
+   "public/faces/G5.14.json"
+  ],
+  "sal.performance.G5.15": [
+   "public/faces/G5.15.json"
+  ],
+  "donnie.performance.G5.16": [
+   "public/faces/G5.16.json"
+  ],
+  "vince.performance.G5.17": [
+   "public/faces/G5.17.json"
+  ],
+  "sal.performance.H1.01": [
+   "public/faces/H1.01.json"
+  ],
+  "vince.performance.H1.02": [
+   "public/faces/H1.02.json"
+  ],
+  "donnie.performance.H1.03": [
+   "public/faces/H1.03.json"
+  ],
+  "sal.performance.H1.04": [
+   "public/faces/H1.04.json"
+  ],
+  "vince.performance.H1.05": [
+   "public/faces/H1.05.json"
+  ],
+  "donnie.performance.H1.06": [
+   "public/faces/H1.06.json"
+  ],
+  "sal.performance.H1.07": [
+   "public/faces/H1.07.json"
+  ],
+  "vince.performance.H1.08": [
+   "public/faces/H1.08.json"
+  ],
+  "donnie.performance.H1.09": [
+   "public/faces/H1.09.json"
+  ],
+  "sal.performance.H1.10": [
+   "public/faces/H1.10.json"
+  ],
+  "vince.performance.H1.11": [
+   "public/faces/H1.11.json"
+  ],
+  "donnie.performance.H1.12": [
+   "public/faces/H1.12.json"
+  ],
+  "donnie.performance.H1.13": [
+   "public/faces/H1.13.json"
+  ],
+  "vince.performance.H1.14": [
+   "public/faces/H1.14.json"
+  ],
+  "sal.performance.H1.15": [
+   "public/faces/H1.15.json"
+  ],
+  "sal.performance.H1.16": [
+   "public/faces/H1.16.json"
+  ],
+  "donnie.performance.H1.17": [
+   "public/faces/H1.17.json"
+  ],
+  "sal.performance.H2.01": [
+   "public/faces/H2.01.json"
+  ],
+  "sal.performance.H2.02": [
+   "public/faces/H2.02.json"
+  ],
+  "sal.performance.H2.03": [
+   "public/faces/H2.03.json"
+  ],
+  "vince.performance.H2.04": [
+   "public/faces/H2.04.json"
+  ],
+  "vince.performance.H2.05": [
+   "public/faces/H2.05.json"
+  ],
+  "donnie.performance.H2.06": [
+   "public/faces/H2.06.json"
+  ],
+  "donnie.performance.H2.07": [
+   "public/faces/H2.07.json"
+  ],
+  "donnie.performance.H2.08": [
+   "public/faces/H2.08.json"
+  ],
+  "sound.bed.room_tone": [
+   "public/audio/opus/sfx/bed.room_tone.ogg",
+   "public/audio/mp3/sfx/bed.room_tone.mp3"
+  ],
+  "sound.bed.fan_motor": [
+   "public/audio/opus/sfx/bed.fan_motor.ogg",
+   "public/audio/mp3/sfx/bed.fan_motor.mp3"
+  ],
+  "sound.fan.tick": [
+   "public/audio/opus/sfx/fan.tick.1.ogg",
+   "public/audio/mp3/sfx/fan.tick.1.mp3",
+   "public/audio/opus/sfx/fan.tick.2.ogg",
+   "public/audio/mp3/sfx/fan.tick.2.mp3",
+   "public/audio/opus/sfx/fan.tick.3.ogg",
+   "public/audio/mp3/sfx/fan.tick.3.mp3"
+  ],
+  "sound.bed.neon": [
+   "public/audio/opus/sfx/bed.neon.ogg",
+   "public/audio/mp3/sfx/bed.neon.mp3"
+  ],
+  "sound.neon.flicker": [
+   "public/audio/opus/sfx/neon.flicker.1.ogg",
+   "public/audio/mp3/sfx/neon.flicker.1.mp3",
+   "public/audio/opus/sfx/neon.flicker.2.ogg",
+   "public/audio/mp3/sfx/neon.flicker.2.mp3"
+  ],
+  "sound.bed.street": [
+   "public/audio/opus/sfx/bed.street.ogg",
+   "public/audio/mp3/sfx/bed.street.mp3"
+  ],
+  "sound.street.car_pass": [
+   "public/audio/opus/sfx/street.car_pass.1.ogg",
+   "public/audio/mp3/sfx/street.car_pass.1.mp3",
+   "public/audio/opus/sfx/street.car_pass.2.ogg",
+   "public/audio/mp3/sfx/street.car_pass.2.mp3"
+  ],
+  "sound.street.horn_far": [
+   "public/audio/opus/sfx/street.horn_far.ogg",
+   "public/audio/mp3/sfx/street.horn_far.mp3"
+  ],
+  "sound.street.siren_pass": [
+   "public/audio/opus/sfx/street.siren_pass.ogg",
+   "public/audio/mp3/sfx/street.siren_pass.mp3"
+  ],
+  "sound.bed.radio_static": [
+   "public/audio/opus/sfx/bed.radio_static.ogg",
+   "public/audio/mp3/sfx/bed.radio_static.mp3"
+  ],
+  "sound.cards.riffle": [
+   "public/audio/opus/sfx/cards.riffle.1.ogg",
+   "public/audio/mp3/sfx/cards.riffle.1.mp3",
+   "public/audio/opus/sfx/cards.riffle.2.ogg",
+   "public/audio/mp3/sfx/cards.riffle.2.mp3"
+  ],
+  "sound.cards.overhand": [
+   "public/audio/opus/sfx/cards.overhand.ogg",
+   "public/audio/mp3/sfx/cards.overhand.mp3"
+  ],
+  "sound.cards.deal": [
+   "public/audio/opus/sfx/cards.deal.1.ogg",
+   "public/audio/mp3/sfx/cards.deal.1.mp3",
+   "public/audio/opus/sfx/cards.deal.2.ogg",
+   "public/audio/mp3/sfx/cards.deal.2.mp3",
+   "public/audio/opus/sfx/cards.deal.3.ogg",
+   "public/audio/mp3/sfx/cards.deal.3.mp3",
+   "public/audio/opus/sfx/cards.deal.4.ogg",
+   "public/audio/mp3/sfx/cards.deal.4.mp3",
+   "public/audio/opus/sfx/cards.deal.5.ogg",
+   "public/audio/mp3/sfx/cards.deal.5.mp3"
+  ],
+  "sound.cards.toss": [
+   "public/audio/opus/sfx/cards.toss.1.ogg",
+   "public/audio/mp3/sfx/cards.toss.1.mp3",
+   "public/audio/opus/sfx/cards.toss.2.ogg",
+   "public/audio/mp3/sfx/cards.toss.2.mp3",
+   "public/audio/opus/sfx/cards.toss.3.ogg",
+   "public/audio/mp3/sfx/cards.toss.3.mp3"
+  ],
+  "sound.cards.flip": [
+   "public/audio/opus/sfx/cards.flip.1.ogg",
+   "public/audio/mp3/sfx/cards.flip.1.mp3",
+   "public/audio/opus/sfx/cards.flip.2.ogg",
+   "public/audio/mp3/sfx/cards.flip.2.mp3",
+   "public/audio/opus/sfx/cards.flip.3.ogg",
+   "public/audio/mp3/sfx/cards.flip.3.mp3",
+   "public/audio/opus/sfx/cards.flip.4.ogg",
+   "public/audio/mp3/sfx/cards.flip.4.mp3"
+  ],
+  "sound.cards.pickup": [
+   "public/audio/opus/sfx/cards.pickup.1.ogg",
+   "public/audio/mp3/sfx/cards.pickup.1.mp3",
+   "public/audio/opus/sfx/cards.pickup.2.ogg",
+   "public/audio/mp3/sfx/cards.pickup.2.mp3",
+   "public/audio/opus/sfx/cards.pickup.3.ogg",
+   "public/audio/mp3/sfx/cards.pickup.3.mp3"
+  ],
+  "sound.cards.slide": [
+   "public/audio/opus/sfx/cards.slide.1.ogg",
+   "public/audio/mp3/sfx/cards.slide.1.mp3",
+   "public/audio/opus/sfx/cards.slide.2.ogg",
+   "public/audio/mp3/sfx/cards.slide.2.mp3",
+   "public/audio/opus/sfx/cards.slide.3.ogg",
+   "public/audio/mp3/sfx/cards.slide.3.mp3",
+   "public/audio/opus/sfx/cards.slide.4.ogg",
+   "public/audio/mp3/sfx/cards.slide.4.mp3"
+  ],
+  "sound.cards.floor": [
+   "public/audio/opus/sfx/cards.floor.ogg",
+   "public/audio/mp3/sfx/cards.floor.mp3"
+  ],
+  "sound.money.push": [
+   "public/audio/opus/sfx/money.push.1.ogg",
+   "public/audio/mp3/sfx/money.push.1.mp3",
+   "public/audio/opus/sfx/money.push.2.ogg",
+   "public/audio/mp3/sfx/money.push.2.mp3",
+   "public/audio/opus/sfx/money.push.3.ogg",
+   "public/audio/mp3/sfx/money.push.3.mp3",
+   "public/audio/opus/sfx/money.push.4.ogg",
+   "public/audio/mp3/sfx/money.push.4.mp3"
+  ],
+  "sound.money.drop": [
+   "public/audio/opus/sfx/money.drop.1.ogg",
+   "public/audio/mp3/sfx/money.drop.1.mp3",
+   "public/audio/opus/sfx/money.drop.2.ogg",
+   "public/audio/mp3/sfx/money.drop.2.mp3",
+   "public/audio/opus/sfx/money.drop.3.ogg",
+   "public/audio/mp3/sfx/money.drop.3.mp3",
+   "public/audio/opus/sfx/money.drop.4.ogg",
+   "public/audio/mp3/sfx/money.drop.4.mp3"
+  ],
+  "sound.money.rake": [
+   "public/audio/opus/sfx/money.rake.1.ogg",
+   "public/audio/mp3/sfx/money.rake.1.mp3",
+   "public/audio/opus/sfx/money.rake.2.ogg",
+   "public/audio/mp3/sfx/money.rake.2.mp3"
+  ],
+  "sound.money.roll": [
+   "public/audio/opus/sfx/money.roll.1.ogg",
+   "public/audio/mp3/sfx/money.roll.1.mp3",
+   "public/audio/opus/sfx/money.roll.2.ogg",
+   "public/audio/mp3/sfx/money.roll.2.mp3",
+   "public/audio/opus/sfx/money.roll.3.ogg",
+   "public/audio/mp3/sfx/money.roll.3.mp3"
+  ],
+  "sound.money.handle": [
+   "public/audio/opus/sfx/money.handle.1.ogg",
+   "public/audio/mp3/sfx/money.handle.1.mp3",
+   "public/audio/opus/sfx/money.handle.2.ogg",
+   "public/audio/mp3/sfx/money.handle.2.mp3",
+   "public/audio/opus/sfx/money.handle.3.ogg",
+   "public/audio/mp3/sfx/money.handle.3.mp3"
+  ],
+  "sound.money.jacket": [
+   "public/audio/opus/sfx/money.jacket.1.ogg",
+   "public/audio/mp3/sfx/money.jacket.1.mp3",
+   "public/audio/opus/sfx/money.jacket.2.ogg",
+   "public/audio/mp3/sfx/money.jacket.2.mp3"
+  ],
+  "sound.table.knock": [
+   "public/audio/opus/sfx/table.knock.1.ogg",
+   "public/audio/mp3/sfx/table.knock.1.mp3",
+   "public/audio/opus/sfx/table.knock.2.ogg",
+   "public/audio/mp3/sfx/table.knock.2.mp3",
+   "public/audio/opus/sfx/table.knock.3.ogg",
+   "public/audio/mp3/sfx/table.knock.3.mp3",
+   "public/audio/opus/sfx/table.knock.4.ogg",
+   "public/audio/mp3/sfx/table.knock.4.mp3"
+  ],
+  "sound.keys.drop": [
+   "public/audio/opus/sfx/keys.drop.1.ogg",
+   "public/audio/mp3/sfx/keys.drop.1.mp3",
+   "public/audio/opus/sfx/keys.drop.2.ogg",
+   "public/audio/mp3/sfx/keys.drop.2.mp3"
+  ],
+  "sound.keys.handle": [
+   "public/audio/opus/sfx/keys.handle.1.ogg",
+   "public/audio/mp3/sfx/keys.handle.1.mp3",
+   "public/audio/opus/sfx/keys.handle.2.ogg",
+   "public/audio/mp3/sfx/keys.handle.2.mp3"
+  ],
+  "sound.table.slap": [
+   "public/audio/opus/sfx/table.slap.1.ogg",
+   "public/audio/mp3/sfx/table.slap.1.mp3",
+   "public/audio/opus/sfx/table.slap.2.ogg",
+   "public/audio/mp3/sfx/table.slap.2.mp3",
+   "public/audio/opus/sfx/table.slap.3.ogg",
+   "public/audio/mp3/sfx/table.slap.3.mp3"
+  ],
+  "sound.card.ranking": [
+   "public/audio/opus/sfx/card.ranking.1.ogg",
+   "public/audio/mp3/sfx/card.ranking.1.mp3",
+   "public/audio/opus/sfx/card.ranking.2.ogg",
+   "public/audio/mp3/sfx/card.ranking.2.mp3"
+  ],
+  "sound.glass.down_felt": [
+   "public/audio/opus/sfx/glass.down_felt.1.ogg",
+   "public/audio/mp3/sfx/glass.down_felt.1.mp3",
+   "public/audio/opus/sfx/glass.down_felt.2.ogg",
+   "public/audio/mp3/sfx/glass.down_felt.2.mp3",
+   "public/audio/opus/sfx/glass.down_felt.3.ogg",
+   "public/audio/mp3/sfx/glass.down_felt.3.mp3",
+   "public/audio/opus/sfx/glass.down_felt.4.ogg",
+   "public/audio/mp3/sfx/glass.down_felt.4.mp3"
+  ],
+  "sound.glass.down_wood": [
+   "public/audio/opus/sfx/glass.down_wood.1.ogg",
+   "public/audio/mp3/sfx/glass.down_wood.1.mp3",
+   "public/audio/opus/sfx/glass.down_wood.2.ogg",
+   "public/audio/mp3/sfx/glass.down_wood.2.mp3",
+   "public/audio/opus/sfx/glass.down_wood.3.ogg",
+   "public/audio/mp3/sfx/glass.down_wood.3.mp3"
+  ],
+  "sound.glass.clink": [
+   "public/audio/opus/sfx/glass.clink.1.ogg",
+   "public/audio/mp3/sfx/glass.clink.1.mp3",
+   "public/audio/opus/sfx/glass.clink.2.ogg",
+   "public/audio/mp3/sfx/glass.clink.2.mp3",
+   "public/audio/opus/sfx/glass.clink.3.ogg",
+   "public/audio/mp3/sfx/glass.clink.3.mp3"
+  ],
+  "sound.pour.short": [
+   "public/audio/opus/sfx/pour.short.1.ogg",
+   "public/audio/mp3/sfx/pour.short.1.mp3",
+   "public/audio/opus/sfx/pour.short.2.ogg",
+   "public/audio/mp3/sfx/pour.short.2.mp3"
+  ],
+  "sound.pour.stream": [
+   "public/audio/opus/sfx/pour.stream.ogg",
+   "public/audio/mp3/sfx/pour.stream.mp3"
+  ],
+  "sound.pour.glug": [
+   "public/audio/opus/sfx/pour.glug.1.ogg",
+   "public/audio/mp3/sfx/pour.glug.1.mp3",
+   "public/audio/opus/sfx/pour.glug.2.ogg",
+   "public/audio/mp3/sfx/pour.glug.2.mp3",
+   "public/audio/opus/sfx/pour.glug.3.ogg",
+   "public/audio/mp3/sfx/pour.glug.3.mp3",
+   "public/audio/opus/sfx/pour.glug.4.ogg",
+   "public/audio/mp3/sfx/pour.glug.4.mp3"
+  ],
+  "sound.pour.end": [
+   "public/audio/opus/sfx/pour.end.1.ogg",
+   "public/audio/mp3/sfx/pour.end.1.mp3",
+   "public/audio/opus/sfx/pour.end.2.ogg",
+   "public/audio/mp3/sfx/pour.end.2.mp3"
+  ],
+  "sound.pour.overflow": [
+   "public/audio/opus/sfx/pour.overflow.ogg",
+   "public/audio/mp3/sfx/pour.overflow.mp3"
+  ],
+  "sound.glass.tip": [
+   "public/audio/opus/sfx/glass.tip.1.ogg",
+   "public/audio/mp3/sfx/glass.tip.1.mp3",
+   "public/audio/opus/sfx/glass.tip.2.ogg",
+   "public/audio/mp3/sfx/glass.tip.2.mp3"
+  ],
+  "sound.bottle.down": [
+   "public/audio/opus/sfx/bottle.down.1.ogg",
+   "public/audio/mp3/sfx/bottle.down.1.mp3",
+   "public/audio/opus/sfx/bottle.down.2.ogg",
+   "public/audio/mp3/sfx/bottle.down.2.mp3",
+   "public/audio/opus/sfx/bottle.down.3.ogg",
+   "public/audio/mp3/sfx/bottle.down.3.mp3"
+  ],
+  "sound.beer.cap": [
+   "public/audio/opus/sfx/beer.cap.1.ogg",
+   "public/audio/mp3/sfx/beer.cap.1.mp3"
+  ],
+  "sound.beer.crate": [
+   "public/audio/opus/sfx/beer.crate.1.ogg",
+   "public/audio/mp3/sfx/beer.crate.1.mp3",
+   "public/audio/opus/sfx/beer.crate.2.ogg",
+   "public/audio/mp3/sfx/beer.crate.2.mp3"
+  ],
+  "sound.beer.down": [
+   "public/audio/opus/sfx/beer.down.1.ogg",
+   "public/audio/mp3/sfx/beer.down.1.mp3",
+   "public/audio/opus/sfx/beer.down.2.ogg",
+   "public/audio/mp3/sfx/beer.down.2.mp3",
+   "public/audio/opus/sfx/beer.down.3.ogg",
+   "public/audio/mp3/sfx/beer.down.3.mp3"
+  ],
+  "sound.bottle.smash": [
+   "public/audio/opus/sfx/bottle.smash.1.ogg",
+   "public/audio/mp3/sfx/bottle.smash.1.mp3",
+   "public/audio/opus/sfx/bottle.smash.2.ogg",
+   "public/audio/mp3/sfx/bottle.smash.2.mp3"
+  ],
+  "sound.glass.smash": [
+   "public/audio/opus/sfx/glass.smash.1.ogg",
+   "public/audio/mp3/sfx/glass.smash.1.mp3",
+   "public/audio/opus/sfx/glass.smash.2.ogg",
+   "public/audio/mp3/sfx/glass.smash.2.mp3"
+  ],
+  "sound.beer.smash": [
+   "public/audio/opus/sfx/beer.smash.ogg",
+   "public/audio/mp3/sfx/beer.smash.mp3"
+  ],
+  "sound.glass.bounce": [
+   "public/audio/opus/sfx/glass.bounce.1.ogg",
+   "public/audio/mp3/sfx/glass.bounce.1.mp3",
+   "public/audio/opus/sfx/glass.bounce.2.ogg",
+   "public/audio/mp3/sfx/glass.bounce.2.mp3"
+  ],
+  "sound.liquid.thrown": [
+   "public/audio/opus/sfx/liquid.thrown.1.ogg",
+   "public/audio/mp3/sfx/liquid.thrown.1.mp3",
+   "public/audio/opus/sfx/liquid.thrown.2.ogg",
+   "public/audio/mp3/sfx/liquid.thrown.2.mp3"
+  ],
+  "sound.liquid.poured": [
+   "public/audio/opus/sfx/liquid.poured.ogg",
+   "public/audio/mp3/sfx/liquid.poured.mp3"
+  ],
+  "sound.lighter.open": [
+   "public/audio/opus/sfx/lighter.open.1.ogg",
+   "public/audio/mp3/sfx/lighter.open.1.mp3",
+   "public/audio/opus/sfx/lighter.open.2.ogg",
+   "public/audio/mp3/sfx/lighter.open.2.mp3",
+   "public/audio/opus/sfx/lighter.open.3.ogg",
+   "public/audio/mp3/sfx/lighter.open.3.mp3"
+  ],
+  "sound.lighter.strike": [
+   "public/audio/opus/sfx/lighter.strike.1.ogg",
+   "public/audio/mp3/sfx/lighter.strike.1.mp3",
+   "public/audio/opus/sfx/lighter.strike.2.ogg",
+   "public/audio/mp3/sfx/lighter.strike.2.mp3",
+   "public/audio/opus/sfx/lighter.strike.3.ogg",
+   "public/audio/mp3/sfx/lighter.strike.3.mp3"
+  ],
+  "sound.lighter.miss": [
+   "public/audio/opus/sfx/lighter.miss.1.ogg",
+   "public/audio/mp3/sfx/lighter.miss.1.mp3",
+   "public/audio/opus/sfx/lighter.miss.2.ogg",
+   "public/audio/mp3/sfx/lighter.miss.2.mp3"
+  ],
+  "sound.lighter.flame": [
+   "public/audio/opus/sfx/lighter.flame.ogg",
+   "public/audio/mp3/sfx/lighter.flame.mp3"
+  ],
+  "sound.lighter.close": [
+   "public/audio/opus/sfx/lighter.close.1.ogg",
+   "public/audio/mp3/sfx/lighter.close.1.mp3",
+   "public/audio/opus/sfx/lighter.close.2.ogg",
+   "public/audio/mp3/sfx/lighter.close.2.mp3",
+   "public/audio/opus/sfx/lighter.close.3.ogg",
+   "public/audio/mp3/sfx/lighter.close.3.mp3"
+  ],
+  "sound.cigar.draw": [
+   "public/audio/opus/sfx/cigar.draw.1.ogg",
+   "public/audio/mp3/sfx/cigar.draw.1.mp3",
+   "public/audio/opus/sfx/cigar.draw.2.ogg",
+   "public/audio/mp3/sfx/cigar.draw.2.mp3",
+   "public/audio/opus/sfx/cigar.draw.3.ogg",
+   "public/audio/mp3/sfx/cigar.draw.3.mp3"
+  ],
+  "sound.cigar.ash": [
+   "public/audio/opus/sfx/cigar.ash.1.ogg",
+   "public/audio/mp3/sfx/cigar.ash.1.mp3",
+   "public/audio/opus/sfx/cigar.ash.2.ogg",
+   "public/audio/mp3/sfx/cigar.ash.2.mp3",
+   "public/audio/opus/sfx/cigar.ash.3.ogg",
+   "public/audio/mp3/sfx/cigar.ash.3.mp3"
+  ],
+  "sound.cigar.cut": [
+   "public/audio/opus/sfx/cigar.cut.1.ogg",
+   "public/audio/mp3/sfx/cigar.cut.1.mp3",
+   "public/audio/opus/sfx/cigar.cut.2.ogg",
+   "public/audio/mp3/sfx/cigar.cut.2.mp3"
+  ],
+  "sound.cigar.light": [
+   "public/audio/opus/sfx/cigar.light.ogg",
+   "public/audio/mp3/sfx/cigar.light.mp3"
+  ],
+  "sound.peanut.crack": [
+   "public/audio/opus/sfx/peanut.crack.1.ogg",
+   "public/audio/mp3/sfx/peanut.crack.1.mp3",
+   "public/audio/opus/sfx/peanut.crack.2.ogg",
+   "public/audio/mp3/sfx/peanut.crack.2.mp3",
+   "public/audio/opus/sfx/peanut.crack.3.ogg",
+   "public/audio/mp3/sfx/peanut.crack.3.mp3",
+   "public/audio/opus/sfx/peanut.crack.4.ogg",
+   "public/audio/mp3/sfx/peanut.crack.4.mp3"
+  ],
+  "sound.peanut.bowl": [
+   "public/audio/opus/sfx/peanut.bowl.1.ogg",
+   "public/audio/mp3/sfx/peanut.bowl.1.mp3",
+   "public/audio/opus/sfx/peanut.bowl.2.ogg",
+   "public/audio/mp3/sfx/peanut.bowl.2.mp3",
+   "public/audio/opus/sfx/peanut.bowl.3.ogg",
+   "public/audio/mp3/sfx/peanut.bowl.3.mp3"
+  ],
+  "sound.peanut.crunch": [
+   "public/audio/opus/sfx/peanut.crunch.1.ogg",
+   "public/audio/mp3/sfx/peanut.crunch.1.mp3",
+   "public/audio/opus/sfx/peanut.crunch.2.ogg",
+   "public/audio/mp3/sfx/peanut.crunch.2.mp3",
+   "public/audio/opus/sfx/peanut.crunch.3.ogg",
+   "public/audio/mp3/sfx/peanut.crunch.3.mp3"
+  ],
+  "sound.peanut.head": [
+   "public/audio/opus/sfx/peanut.head.1.ogg",
+   "public/audio/mp3/sfx/peanut.head.1.mp3",
+   "public/audio/opus/sfx/peanut.head.2.ogg",
+   "public/audio/mp3/sfx/peanut.head.2.mp3",
+   "public/audio/opus/sfx/peanut.head.3.ogg",
+   "public/audio/mp3/sfx/peanut.head.3.mp3"
+  ],
+  "sound.peanut.leather": [
+   "public/audio/opus/sfx/peanut.leather.1.ogg",
+   "public/audio/mp3/sfx/peanut.leather.1.mp3",
+   "public/audio/opus/sfx/peanut.leather.2.ogg",
+   "public/audio/mp3/sfx/peanut.leather.2.mp3",
+   "public/audio/opus/sfx/peanut.leather.3.ogg",
+   "public/audio/mp3/sfx/peanut.leather.3.mp3"
+  ],
+  "sound.peanut.plop": [
+   "public/audio/opus/sfx/peanut.plop.1.ogg",
+   "public/audio/mp3/sfx/peanut.plop.1.mp3",
+   "public/audio/opus/sfx/peanut.plop.2.ogg",
+   "public/audio/mp3/sfx/peanut.plop.2.mp3"
+  ],
+  "sound.peanut.ashtray": [
+   "public/audio/opus/sfx/peanut.ashtray.1.ogg",
+   "public/audio/mp3/sfx/peanut.ashtray.1.mp3",
+   "public/audio/opus/sfx/peanut.ashtray.2.ogg",
+   "public/audio/mp3/sfx/peanut.ashtray.2.mp3"
+  ],
+  "sound.peanut.land": [
+   "public/audio/opus/sfx/peanut.land.1.ogg",
+   "public/audio/mp3/sfx/peanut.land.1.mp3",
+   "public/audio/opus/sfx/peanut.land.2.ogg",
+   "public/audio/mp3/sfx/peanut.land.2.mp3",
+   "public/audio/opus/sfx/peanut.land.3.ogg",
+   "public/audio/mp3/sfx/peanut.land.3.mp3"
+  ],
+  "sound.dice.roll": [
+   "public/audio/opus/sfx/dice.roll.1.ogg",
+   "public/audio/mp3/sfx/dice.roll.1.mp3",
+   "public/audio/opus/sfx/dice.roll.2.ogg",
+   "public/audio/mp3/sfx/dice.roll.2.mp3",
+   "public/audio/opus/sfx/dice.roll.3.ogg",
+   "public/audio/mp3/sfx/dice.roll.3.mp3"
+  ],
+  "sound.dice.shake": [
+   "public/audio/opus/sfx/dice.shake.1.ogg",
+   "public/audio/mp3/sfx/dice.shake.1.mp3",
+   "public/audio/opus/sfx/dice.shake.2.ogg",
+   "public/audio/mp3/sfx/dice.shake.2.mp3"
+  ],
+  "sound.dice.floor": [
+   "public/audio/opus/sfx/dice.floor.1.ogg",
+   "public/audio/mp3/sfx/dice.floor.1.mp3",
+   "public/audio/opus/sfx/dice.floor.2.ogg",
+   "public/audio/mp3/sfx/dice.floor.2.mp3"
+  ],
+  "sound.lamp.chain": [
+   "public/audio/opus/sfx/lamp.chain.1.ogg",
+   "public/audio/mp3/sfx/lamp.chain.1.mp3",
+   "public/audio/opus/sfx/lamp.chain.2.ogg",
+   "public/audio/mp3/sfx/lamp.chain.2.mp3",
+   "public/audio/opus/sfx/lamp.chain.3.ogg",
+   "public/audio/mp3/sfx/lamp.chain.3.mp3"
+  ],
+  "sound.lamp.swing": [
+   "public/audio/opus/sfx/lamp.swing.ogg",
+   "public/audio/mp3/sfx/lamp.swing.mp3"
+  ],
+  "sound.watch.button": [
+   "public/audio/opus/sfx/watch.button.1.ogg",
+   "public/audio/mp3/sfx/watch.button.1.mp3",
+   "public/audio/opus/sfx/watch.button.2.ogg",
+   "public/audio/mp3/sfx/watch.button.2.mp3",
+   "public/audio/opus/sfx/watch.button.3.ogg",
+   "public/audio/mp3/sfx/watch.button.3.mp3"
+  ],
+  "sound.chair.creak": [
+   "public/audio/opus/sfx/chair.creak.1.ogg",
+   "public/audio/mp3/sfx/chair.creak.1.mp3",
+   "public/audio/opus/sfx/chair.creak.2.ogg",
+   "public/audio/mp3/sfx/chair.creak.2.mp3",
+   "public/audio/opus/sfx/chair.creak.3.ogg",
+   "public/audio/mp3/sfx/chair.creak.3.mp3",
+   "public/audio/opus/sfx/chair.creak.4.ogg",
+   "public/audio/mp3/sfx/chair.creak.4.mp3"
+  ],
+  "sound.chair.scrape": [
+   "public/audio/opus/sfx/chair.scrape.1.ogg",
+   "public/audio/mp3/sfx/chair.scrape.1.mp3",
+   "public/audio/opus/sfx/chair.scrape.2.ogg",
+   "public/audio/mp3/sfx/chair.scrape.2.mp3"
+  ],
+  "sound.cloth.leather": [
+   "public/audio/opus/sfx/cloth.leather.1.ogg",
+   "public/audio/mp3/sfx/cloth.leather.1.mp3",
+   "public/audio/opus/sfx/cloth.leather.2.ogg",
+   "public/audio/mp3/sfx/cloth.leather.2.mp3",
+   "public/audio/opus/sfx/cloth.leather.3.ogg",
+   "public/audio/mp3/sfx/cloth.leather.3.mp3",
+   "public/audio/opus/sfx/cloth.leather.4.ogg",
+   "public/audio/mp3/sfx/cloth.leather.4.mp3"
+  ],
+  "sound.cloth.wool": [
+   "public/audio/opus/sfx/cloth.wool.1.ogg",
+   "public/audio/mp3/sfx/cloth.wool.1.mp3",
+   "public/audio/opus/sfx/cloth.wool.2.ogg",
+   "public/audio/mp3/sfx/cloth.wool.2.mp3",
+   "public/audio/opus/sfx/cloth.wool.3.ogg",
+   "public/audio/mp3/sfx/cloth.wool.3.mp3",
+   "public/audio/opus/sfx/cloth.wool.4.ogg",
+   "public/audio/mp3/sfx/cloth.wool.4.mp3"
+  ],
+  "sound.cloth.satin": [
+   "public/audio/opus/sfx/cloth.satin.1.ogg",
+   "public/audio/mp3/sfx/cloth.satin.1.mp3",
+   "public/audio/opus/sfx/cloth.satin.2.ogg",
+   "public/audio/mp3/sfx/cloth.satin.2.mp3",
+   "public/audio/opus/sfx/cloth.satin.3.ogg",
+   "public/audio/mp3/sfx/cloth.satin.3.mp3",
+   "public/audio/opus/sfx/cloth.satin.4.ogg",
+   "public/audio/mp3/sfx/cloth.satin.4.mp3"
+  ],
+  "sound.beads.click": [
+   "public/audio/opus/sfx/beads.click.1.ogg",
+   "public/audio/mp3/sfx/beads.click.1.mp3",
+   "public/audio/opus/sfx/beads.click.2.ogg",
+   "public/audio/mp3/sfx/beads.click.2.mp3",
+   "public/audio/opus/sfx/beads.click.3.ogg",
+   "public/audio/mp3/sfx/beads.click.3.mp3",
+   "public/audio/opus/sfx/beads.click.4.ogg",
+   "public/audio/mp3/sfx/beads.click.4.mp3"
+  ],
+  "sound.felt.brush": [
+   "public/audio/opus/sfx/felt.brush.1.ogg",
+   "public/audio/mp3/sfx/felt.brush.1.mp3",
+   "public/audio/opus/sfx/felt.brush.2.ogg",
+   "public/audio/mp3/sfx/felt.brush.2.mp3",
+   "public/audio/opus/sfx/felt.brush.3.ogg",
+   "public/audio/mp3/sfx/felt.brush.3.mp3"
+  ],
+  "sound.drop.felt": [
+   "public/audio/opus/sfx/drop.felt.1.ogg",
+   "public/audio/mp3/sfx/drop.felt.1.mp3",
+   "public/audio/opus/sfx/drop.felt.2.ogg",
+   "public/audio/mp3/sfx/drop.felt.2.mp3",
+   "public/audio/opus/sfx/drop.felt.3.ogg",
+   "public/audio/mp3/sfx/drop.felt.3.mp3"
+  ],
+  "sound.drop.metal_floor": [
+   "public/audio/opus/sfx/drop.metal_floor.1.ogg",
+   "public/audio/mp3/sfx/drop.metal_floor.1.mp3",
+   "public/audio/opus/sfx/drop.metal_floor.2.ogg",
+   "public/audio/mp3/sfx/drop.metal_floor.2.mp3",
+   "public/audio/opus/sfx/drop.metal_floor.3.ogg",
+   "public/audio/mp3/sfx/drop.metal_floor.3.mp3"
+  ],
+  "sound.drop.plastic_floor": [
+   "public/audio/opus/sfx/drop.plastic_floor.1.ogg",
+   "public/audio/mp3/sfx/drop.plastic_floor.1.mp3",
+   "public/audio/opus/sfx/drop.plastic_floor.2.ogg",
+   "public/audio/mp3/sfx/drop.plastic_floor.2.mp3"
+  ],
+  "sound.drop.wall": [
+   "public/audio/opus/sfx/drop.wall.1.ogg",
+   "public/audio/mp3/sfx/drop.wall.1.mp3",
+   "public/audio/opus/sfx/drop.wall.2.ogg",
+   "public/audio/mp3/sfx/drop.wall.2.mp3",
+   "public/audio/opus/sfx/drop.wall.3.ogg",
+   "public/audio/mp3/sfx/drop.wall.3.mp3"
+  ],
+  "sound.hit.slap": [
+   "public/audio/opus/sfx/hit.slap.1.ogg",
+   "public/audio/mp3/sfx/hit.slap.1.mp3",
+   "public/audio/opus/sfx/hit.slap.2.ogg",
+   "public/audio/mp3/sfx/hit.slap.2.mp3",
+   "public/audio/opus/sfx/hit.slap.3.ogg",
+   "public/audio/mp3/sfx/hit.slap.3.mp3"
+  ],
+  "sound.hit.pat": [
+   "public/audio/opus/sfx/hit.pat.1.ogg",
+   "public/audio/mp3/sfx/hit.pat.1.mp3",
+   "public/audio/opus/sfx/hit.pat.2.ogg",
+   "public/audio/mp3/sfx/hit.pat.2.mp3",
+   "public/audio/opus/sfx/hit.pat.3.ogg",
+   "public/audio/mp3/sfx/hit.pat.3.mp3"
+  ],
+  "sound.hit.head_pat": [
+   "public/audio/opus/sfx/hit.head_pat.1.ogg",
+   "public/audio/mp3/sfx/hit.head_pat.1.mp3",
+   "public/audio/opus/sfx/hit.head_pat.2.ogg",
+   "public/audio/mp3/sfx/hit.head_pat.2.mp3",
+   "public/audio/opus/sfx/hit.head_pat.3.ogg",
+   "public/audio/mp3/sfx/hit.head_pat.3.mp3"
+  ],
+  "sound.hit.body": [
+   "public/audio/opus/sfx/hit.body.1.ogg",
+   "public/audio/mp3/sfx/hit.body.1.mp3",
+   "public/audio/opus/sfx/hit.body.2.ogg",
+   "public/audio/mp3/sfx/hit.body.2.mp3",
+   "public/audio/opus/sfx/hit.body.3.ogg",
+   "public/audio/mp3/sfx/hit.body.3.mp3"
+  ],
+  "sound.hair.ruffle": [
+   "public/audio/opus/sfx/hair.ruffle.1.ogg",
+   "public/audio/mp3/sfx/hair.ruffle.1.mp3",
+   "public/audio/opus/sfx/hair.ruffle.2.ogg",
+   "public/audio/mp3/sfx/hair.ruffle.2.mp3"
+  ],
+  "sound.catch.palm": [
+   "public/audio/opus/sfx/catch.palm.1.ogg",
+   "public/audio/mp3/sfx/catch.palm.1.mp3",
+   "public/audio/opus/sfx/catch.palm.2.ogg",
+   "public/audio/mp3/sfx/catch.palm.2.mp3"
+  ],
+  "sound.menu.pick": [
+   "public/audio/opus/sfx/menu.pick.1.ogg",
+   "public/audio/mp3/sfx/menu.pick.1.mp3",
+   "public/audio/opus/sfx/menu.pick.2.ogg",
+   "public/audio/mp3/sfx/menu.pick.2.mp3"
+  ],
+  "sound.menu.tap": [
+   "public/audio/opus/sfx/menu.tap.1.ogg",
+   "public/audio/mp3/sfx/menu.tap.1.mp3",
+   "public/audio/opus/sfx/menu.tap.2.ogg",
+   "public/audio/mp3/sfx/menu.tap.2.mp3",
+   "public/audio/opus/sfx/menu.tap.3.ogg",
+   "public/audio/mp3/sfx/menu.tap.3.mp3",
+   "public/audio/opus/sfx/menu.tap.4.ogg",
+   "public/audio/mp3/sfx/menu.tap.4.mp3"
+  ],
+  "sound.shop.under": [
+   "public/audio/opus/sfx/shop.under.1.ogg",
+   "public/audio/mp3/sfx/shop.under.1.mp3",
+   "public/audio/opus/sfx/shop.under.2.ogg",
+   "public/audio/mp3/sfx/shop.under.2.mp3"
+  ],
+  "sound.shop.slide": [
+   "public/audio/opus/sfx/shop.slide.1.ogg",
+   "public/audio/mp3/sfx/shop.slide.1.mp3",
+   "public/audio/opus/sfx/shop.slide.2.ogg",
+   "public/audio/mp3/sfx/shop.slide.2.mp3",
+   "public/audio/opus/sfx/shop.slide.3.ogg",
+   "public/audio/mp3/sfx/shop.slide.3.mp3"
+  ],
+  "sound.darts.board": [
+   "public/audio/opus/sfx/darts.board.1.ogg",
+   "public/audio/mp3/sfx/darts.board.1.mp3",
+   "public/audio/opus/sfx/darts.board.2.ogg",
+   "public/audio/mp3/sfx/darts.board.2.mp3",
+   "public/audio/opus/sfx/darts.board.3.ogg",
+   "public/audio/mp3/sfx/darts.board.3.mp3",
+   "public/audio/opus/sfx/darts.board.4.ogg",
+   "public/audio/mp3/sfx/darts.board.4.mp3"
+  ],
+  "sound.darts.wall": [
+   "public/audio/opus/sfx/darts.wall.1.ogg",
+   "public/audio/mp3/sfx/darts.wall.1.mp3",
+   "public/audio/opus/sfx/darts.wall.2.ogg",
+   "public/audio/mp3/sfx/darts.wall.2.mp3",
+   "public/audio/opus/sfx/darts.wall.3.ogg",
+   "public/audio/mp3/sfx/darts.wall.3.mp3"
+  ],
+  "sound.darts.bounce": [
+   "public/audio/opus/sfx/darts.bounce.1.ogg",
+   "public/audio/mp3/sfx/darts.bounce.1.mp3",
+   "public/audio/opus/sfx/darts.bounce.2.ogg",
+   "public/audio/mp3/sfx/darts.bounce.2.mp3"
+  ],
+  "sound.ball.floor": [
+   "public/audio/opus/sfx/ball.floor.1.ogg",
+   "public/audio/mp3/sfx/ball.floor.1.mp3",
+   "public/audio/opus/sfx/ball.floor.2.ogg",
+   "public/audio/mp3/sfx/ball.floor.2.mp3",
+   "public/audio/opus/sfx/ball.floor.3.ogg",
+   "public/audio/mp3/sfx/ball.floor.3.mp3",
+   "public/audio/opus/sfx/ball.floor.4.ogg",
+   "public/audio/mp3/sfx/ball.floor.4.mp3"
+  ],
+  "sound.ball.table": [
+   "public/audio/opus/sfx/ball.table.1.ogg",
+   "public/audio/mp3/sfx/ball.table.1.mp3",
+   "public/audio/opus/sfx/ball.table.2.ogg",
+   "public/audio/mp3/sfx/ball.table.2.mp3",
+   "public/audio/opus/sfx/ball.table.3.ogg",
+   "public/audio/mp3/sfx/ball.table.3.mp3"
+  ],
+  "sound.ball.wall": [
+   "public/audio/opus/sfx/ball.wall.1.ogg",
+   "public/audio/mp3/sfx/ball.wall.1.mp3",
+   "public/audio/opus/sfx/ball.wall.2.ogg",
+   "public/audio/mp3/sfx/ball.wall.2.mp3",
+   "public/audio/opus/sfx/ball.wall.3.ogg",
+   "public/audio/mp3/sfx/ball.wall.3.mp3"
+  ],
+  "sound.ball.head": [
+   "public/audio/opus/sfx/ball.head.1.ogg",
+   "public/audio/mp3/sfx/ball.head.1.mp3",
+   "public/audio/opus/sfx/ball.head.2.ogg",
+   "public/audio/mp3/sfx/ball.head.2.mp3"
+  ],
+  "sound.coins.break": [
+   "public/audio/opus/sfx/coins.break.ogg",
+   "public/audio/mp3/sfx/coins.break.mp3"
+  ],
+  "sound.coins.scatter": [
+   "public/audio/opus/sfx/coins.scatter.1.ogg",
+   "public/audio/mp3/sfx/coins.scatter.1.mp3",
+   "public/audio/opus/sfx/coins.scatter.2.ogg",
+   "public/audio/mp3/sfx/coins.scatter.2.mp3"
+  ],
+  "sound.coins.single": [
+   "public/audio/opus/sfx/coins.single.1.ogg",
+   "public/audio/mp3/sfx/coins.single.1.mp3",
+   "public/audio/opus/sfx/coins.single.2.ogg",
+   "public/audio/mp3/sfx/coins.single.2.mp3",
+   "public/audio/opus/sfx/coins.single.3.ogg",
+   "public/audio/mp3/sfx/coins.single.3.mp3"
+  ],
+  "sound.camera.shot": [
+   "public/audio/opus/sfx/camera.shot.1.ogg",
+   "public/audio/mp3/sfx/camera.shot.1.mp3",
+   "public/audio/opus/sfx/camera.shot.2.ogg",
+   "public/audio/mp3/sfx/camera.shot.2.mp3"
+  ],
+  "sound.camera.charge": [
+   "public/audio/opus/sfx/camera.charge.ogg",
+   "public/audio/mp3/sfx/camera.charge.mp3"
+  ],
+  "sound.camera.print": [
+   "public/audio/opus/sfx/camera.print.1.ogg",
+   "public/audio/mp3/sfx/camera.print.1.mp3",
+   "public/audio/opus/sfx/camera.print.2.ogg",
+   "public/audio/mp3/sfx/camera.print.2.mp3"
+  ],
+  "sound.tape.buttons": [
+   "public/audio/opus/sfx/tape.buttons.1.ogg",
+   "public/audio/mp3/sfx/tape.buttons.1.mp3",
+   "public/audio/opus/sfx/tape.buttons.2.ogg",
+   "public/audio/mp3/sfx/tape.buttons.2.mp3",
+   "public/audio/opus/sfx/tape.buttons.3.ogg",
+   "public/audio/mp3/sfx/tape.buttons.3.mp3",
+   "public/audio/opus/sfx/tape.buttons.4.ogg",
+   "public/audio/mp3/sfx/tape.buttons.4.mp3"
+  ],
+  "sound.tape.hiss": [
+   "public/audio/opus/sfx/tape.hiss.ogg",
+   "public/audio/mp3/sfx/tape.hiss.mp3"
+  ],
+  "sound.spray.burst": [
+   "public/audio/opus/sfx/spray.burst.1.ogg",
+   "public/audio/mp3/sfx/spray.burst.1.mp3",
+   "public/audio/opus/sfx/spray.burst.2.ogg",
+   "public/audio/mp3/sfx/spray.burst.2.mp3",
+   "public/audio/opus/sfx/spray.burst.3.ogg",
+   "public/audio/mp3/sfx/spray.burst.3.mp3"
+  ],
+  "sound.spray.stream": [
+   "public/audio/opus/sfx/spray.stream.ogg",
+   "public/audio/mp3/sfx/spray.stream.mp3"
+  ],
+  "sound.spray.shake": [
+   "public/audio/opus/sfx/spray.shake.1.ogg",
+   "public/audio/mp3/sfx/spray.shake.1.mp3",
+   "public/audio/opus/sfx/spray.shake.2.ogg",
+   "public/audio/mp3/sfx/spray.shake.2.mp3"
+  ],
+  "sound.fire.ball": [
+   "public/audio/opus/sfx/fire.ball.1.ogg",
+   "public/audio/mp3/sfx/fire.ball.1.mp3",
+   "public/audio/opus/sfx/fire.ball.2.ogg",
+   "public/audio/mp3/sfx/fire.ball.2.mp3"
+  ],
+  "sound.flare.strike": [
+   "public/audio/opus/sfx/flare.strike.ogg",
+   "public/audio/mp3/sfx/flare.strike.mp3"
+  ],
+  "sound.flare.burn": [
+   "public/audio/opus/sfx/flare.burn.ogg",
+   "public/audio/mp3/sfx/flare.burn.mp3"
+  ],
+  "sound.crackers.fuse": [
+   "public/audio/opus/sfx/crackers.fuse.ogg",
+   "public/audio/mp3/sfx/crackers.fuse.mp3"
+  ],
+  "sound.crackers.string": [
+   "public/audio/opus/sfx/crackers.string.1.ogg",
+   "public/audio/mp3/sfx/crackers.string.1.mp3",
+   "public/audio/opus/sfx/crackers.string.2.ogg",
+   "public/audio/mp3/sfx/crackers.string.2.mp3"
+  ],
+  "sound.crackers.single": [
+   "public/audio/opus/sfx/crackers.single.1.ogg",
+   "public/audio/mp3/sfx/crackers.single.1.mp3",
+   "public/audio/opus/sfx/crackers.single.2.ogg",
+   "public/audio/mp3/sfx/crackers.single.2.mp3",
+   "public/audio/opus/sfx/crackers.single.3.ogg",
+   "public/audio/mp3/sfx/crackers.single.3.mp3"
+  ],
+  "sound.rocket.launch": [
+   "public/audio/opus/sfx/rocket.launch.1.ogg",
+   "public/audio/mp3/sfx/rocket.launch.1.mp3"
+  ],
+  "sound.rocket.skitter": [
+   "public/audio/opus/sfx/rocket.skitter.ogg",
+   "public/audio/mp3/sfx/rocket.skitter.mp3"
+  ],
+  "sound.ext.pin": [
+   "public/audio/opus/sfx/ext.pin.1.ogg",
+   "public/audio/mp3/sfx/ext.pin.1.mp3",
+   "public/audio/opus/sfx/ext.pin.2.ogg",
+   "public/audio/mp3/sfx/ext.pin.2.mp3"
+  ],
+  "sound.ext.start": [
+   "public/audio/opus/sfx/ext.start.ogg",
+   "public/audio/mp3/sfx/ext.start.mp3"
+  ],
+  "sound.ext.blast": [
+   "public/audio/opus/sfx/ext.blast.ogg",
+   "public/audio/mp3/sfx/ext.blast.mp3"
+  ],
+  "sound.ext.end": [
+   "public/audio/opus/sfx/ext.end.ogg",
+   "public/audio/mp3/sfx/ext.end.mp3"
+  ],
+  "sound.ext.down": [
+   "public/audio/opus/sfx/ext.down.1.ogg",
+   "public/audio/mp3/sfx/ext.down.1.mp3",
+   "public/audio/opus/sfx/ext.down.2.ogg",
+   "public/audio/mp3/sfx/ext.down.2.mp3"
+  ],
+  "sound.clip.on": [
+   "public/audio/opus/sfx/clip.on.ogg",
+   "public/audio/mp3/sfx/clip.on.mp3"
+  ],
+  "sound.clip.buzz": [
+   "public/audio/opus/sfx/clip.buzz.ogg",
+   "public/audio/mp3/sfx/clip.buzz.mp3"
+  ],
+  "sound.clip.cut": [
+   "public/audio/opus/sfx/clip.cut.ogg",
+   "public/audio/mp3/sfx/clip.cut.mp3"
+  ],
+  "sound.clip.off": [
+   "public/audio/opus/sfx/clip.off.ogg",
+   "public/audio/mp3/sfx/clip.off.mp3"
+  ],
+  "sound.tonic.open": [
+   "public/audio/opus/sfx/tonic.open.1.ogg",
+   "public/audio/mp3/sfx/tonic.open.1.mp3",
+   "public/audio/opus/sfx/tonic.open.2.ogg",
+   "public/audio/mp3/sfx/tonic.open.2.mp3"
+  ],
+  "sound.tonic.splash": [
+   "public/audio/opus/sfx/tonic.splash.1.ogg",
+   "public/audio/mp3/sfx/tonic.splash.1.mp3",
+   "public/audio/opus/sfx/tonic.splash.2.ogg",
+   "public/audio/mp3/sfx/tonic.splash.2.mp3"
+  ],
+  "sound.tonic.grow": [
+   "public/audio/opus/sfx/tonic.grow.1.ogg",
+   "public/audio/mp3/sfx/tonic.grow.1.mp3",
+   "public/audio/opus/sfx/tonic.grow.2.ogg",
+   "public/audio/mp3/sfx/tonic.grow.2.mp3"
+  ],
+  "sound.drop.can_floor": [
+   "public/audio/opus/sfx/drop.can_floor.1.ogg",
+   "public/audio/mp3/sfx/drop.can_floor.1.mp3",
+   "public/audio/opus/sfx/drop.can_floor.2.ogg",
+   "public/audio/mp3/sfx/drop.can_floor.2.mp3"
+  ],
+  "sound.radio.last_kiss_goodnight": [
+   "public/audio/opus/music/radio.last_kiss_goodnight.ogg",
+   "public/audio/mp3/music/radio.last_kiss_goodnight.mp3"
+  ],
+  "sound.radio.in_your_arms": [
+   "public/audio/opus/music/radio.in_your_arms.ogg",
+   "public/audio/mp3/music/radio.in_your_arms.mp3"
+  ],
+  "sound.radio.apero_hour": [
+   "public/audio/opus/music/radio.apero_hour.ogg",
+   "public/audio/mp3/music/radio.apero_hour.mp3"
+  ],
+  "sound.radio.niles_blues": [
+   "public/audio/opus/music/radio.niles_blues.ogg",
+   "public/audio/mp3/music/radio.niles_blues.mp3"
+  ],
+  "sound.tape.donnie": [
+   "public/audio/opus/music/tape.donnie.ogg",
+   "public/audio/mp3/music/tape.donnie.mp3"
+  ],
+  "sound.voice.A1.01": [
+   "public/audio/opus/voice/A1.01.ogg",
+   "public/audio/mp3/voice/A1.01.mp3"
+  ],
+  "sound.voice.A1.02": [
+   "public/audio/opus/voice/A1.02.ogg",
+   "public/audio/mp3/voice/A1.02.mp3"
+  ],
+  "sound.voice.A1.06": [
+   "public/audio/opus/voice/A1.06.ogg",
+   "public/audio/mp3/voice/A1.06.mp3"
+  ],
+  "sound.voice.A1.10": [
+   "public/audio/opus/voice/A1.10.ogg",
+   "public/audio/mp3/voice/A1.10.mp3"
+  ],
+  "sound.voice.A1.11": [
+   "public/audio/opus/voice/A1.11.ogg",
+   "public/audio/mp3/voice/A1.11.mp3"
+  ],
+  "sound.voice.A2.01": [
+   "public/audio/opus/voice/A2.01.ogg",
+   "public/audio/mp3/voice/A2.01.mp3"
+  ],
+  "sound.voice.A2.03": [
+   "public/audio/opus/voice/A2.03.ogg",
+   "public/audio/mp3/voice/A2.03.mp3"
+  ],
+  "sound.voice.A2.07": [
+   "public/audio/opus/voice/A2.07.ogg",
+   "public/audio/mp3/voice/A2.07.mp3"
+  ],
+  "sound.voice.A3.01": [
+   "public/audio/opus/voice/A3.01.ogg",
+   "public/audio/mp3/voice/A3.01.mp3"
+  ],
+  "sound.voice.A3.02": [
+   "public/audio/opus/voice/A3.02.ogg",
+   "public/audio/mp3/voice/A3.02.mp3"
+  ],
+  "sound.voice.A3.07": [
+   "public/audio/opus/voice/A3.07.ogg",
+   "public/audio/mp3/voice/A3.07.mp3"
+  ],
+  "sound.voice.A3.10": [
+   "public/audio/opus/voice/A3.10.ogg",
+   "public/audio/mp3/voice/A3.10.mp3"
+  ],
+  "sound.voice.A3.13": [
+   "public/audio/opus/voice/A3.13.ogg",
+   "public/audio/mp3/voice/A3.13.mp3"
+  ],
+  "sound.voice.A3.16": [
+   "public/audio/opus/voice/A3.16.ogg",
+   "public/audio/mp3/voice/A3.16.mp3"
+  ],
+  "sound.voice.A3.19": [
+   "public/audio/opus/voice/A3.19.ogg",
+   "public/audio/mp3/voice/A3.19.mp3"
+  ],
+  "sound.voice.A4.03": [
+   "public/audio/opus/voice/A4.03.ogg",
+   "public/audio/mp3/voice/A4.03.mp3"
+  ],
+  "sound.voice.A4.07": [
+   "public/audio/opus/voice/A4.07.ogg",
+   "public/audio/mp3/voice/A4.07.mp3"
+  ],
+  "sound.voice.A4.09": [
+   "public/audio/opus/voice/A4.09.ogg",
+   "public/audio/mp3/voice/A4.09.mp3"
+  ],
+  "sound.voice.A5.01": [
+   "public/audio/opus/voice/A5.01.ogg",
+   "public/audio/mp3/voice/A5.01.mp3"
+  ],
+  "sound.voice.A5.05": [
+   "public/audio/opus/voice/A5.05.ogg",
+   "public/audio/mp3/voice/A5.05.mp3"
+  ],
+  "sound.voice.A5.07": [
+   "public/audio/opus/voice/A5.07.ogg",
+   "public/audio/mp3/voice/A5.07.mp3"
+  ],
+  "sound.voice.A5.08": [
+   "public/audio/opus/voice/A5.08.ogg",
+   "public/audio/mp3/voice/A5.08.mp3"
+  ],
+  "sound.voice.A5.09": [
+   "public/audio/opus/voice/A5.09.ogg",
+   "public/audio/mp3/voice/A5.09.mp3"
+  ],
+  "sound.voice.A5.11": [
+   "public/audio/opus/voice/A5.11.ogg",
+   "public/audio/mp3/voice/A5.11.mp3"
+  ],
+  "sound.voice.A5.13": [
+   "public/audio/opus/voice/A5.13.ogg",
+   "public/audio/mp3/voice/A5.13.mp3"
+  ],
+  "sound.voice.A5.14": [
+   "public/audio/opus/voice/A5.14.ogg",
+   "public/audio/mp3/voice/A5.14.mp3"
+  ],
+  "sound.voice.A5.15": [
+   "public/audio/opus/voice/A5.15.ogg",
+   "public/audio/mp3/voice/A5.15.mp3"
+  ],
+  "sound.voice.A5.16": [
+   "public/audio/opus/voice/A5.16.ogg",
+   "public/audio/mp3/voice/A5.16.mp3"
+  ],
+  "sound.voice.A5.18": [
+   "public/audio/opus/voice/A5.18.ogg",
+   "public/audio/mp3/voice/A5.18.mp3"
+  ],
+  "sound.voice.A5.20": [
+   "public/audio/opus/voice/A5.20.ogg",
+   "public/audio/mp3/voice/A5.20.mp3"
+  ],
+  "sound.voice.A5.21": [
+   "public/audio/opus/voice/A5.21.ogg",
+   "public/audio/mp3/voice/A5.21.mp3"
+  ],
+  "sound.voice.A5.22": [
+   "public/audio/opus/voice/A5.22.ogg",
+   "public/audio/mp3/voice/A5.22.mp3"
+  ],
+  "sound.voice.A5.24": [
+   "public/audio/opus/voice/A5.24.ogg",
+   "public/audio/mp3/voice/A5.24.mp3"
+  ],
+  "sound.voice.A5.26": [
+   "public/audio/opus/voice/A5.26.ogg",
+   "public/audio/mp3/voice/A5.26.mp3"
+  ],
+  "sound.voice.A5.27": [
+   "public/audio/opus/voice/A5.27.ogg",
+   "public/audio/mp3/voice/A5.27.mp3"
+  ],
+  "sound.voice.A5.28": [
+   "public/audio/opus/voice/A5.28.ogg",
+   "public/audio/mp3/voice/A5.28.mp3"
+  ],
+  "sound.voice.A5.31": [
+   "public/audio/opus/voice/A5.31.ogg",
+   "public/audio/mp3/voice/A5.31.mp3"
+  ],
+  "sound.voice.A5.32": [
+   "public/audio/opus/voice/A5.32.ogg",
+   "public/audio/mp3/voice/A5.32.mp3"
+  ],
+  "sound.voice.A5.33": [
+   "public/audio/opus/voice/A5.33.ogg",
+   "public/audio/mp3/voice/A5.33.mp3"
+  ],
+  "sound.voice.A6.01": [
+   "public/audio/opus/voice/A6.01.ogg",
+   "public/audio/mp3/voice/A6.01.mp3"
+  ],
+  "sound.voice.A6.04": [
+   "public/audio/opus/voice/A6.04.ogg",
+   "public/audio/mp3/voice/A6.04.mp3"
+  ],
+  "sound.voice.A6.05": [
+   "public/audio/opus/voice/A6.05.ogg",
+   "public/audio/mp3/voice/A6.05.mp3"
+  ],
+  "sound.voice.A6.07": [
+   "public/audio/opus/voice/A6.07.ogg",
+   "public/audio/mp3/voice/A6.07.mp3"
+  ],
+  "sound.voice.A6.08": [
+   "public/audio/opus/voice/A6.08.ogg",
+   "public/audio/mp3/voice/A6.08.mp3"
+  ],
+  "sound.voice.A6.11": [
+   "public/audio/opus/voice/A6.11.ogg",
+   "public/audio/mp3/voice/A6.11.mp3"
+  ],
+  "sound.voice.A6.12": [
+   "public/audio/opus/voice/A6.12.ogg",
+   "public/audio/mp3/voice/A6.12.mp3"
+  ],
+  "sound.voice.A6.15": [
+   "public/audio/opus/voice/A6.15.ogg",
+   "public/audio/mp3/voice/A6.15.mp3"
+  ],
+  "sound.voice.A6.16": [
+   "public/audio/opus/voice/A6.16.ogg",
+   "public/audio/mp3/voice/A6.16.mp3"
+  ],
+  "sound.voice.A6.18": [
+   "public/audio/opus/voice/A6.18.ogg",
+   "public/audio/mp3/voice/A6.18.mp3"
+  ],
+  "sound.voice.A6.22": [
+   "public/audio/opus/voice/A6.22.ogg",
+   "public/audio/mp3/voice/A6.22.mp3"
+  ],
+  "sound.voice.A6.23": [
+   "public/audio/opus/voice/A6.23.ogg",
+   "public/audio/mp3/voice/A6.23.mp3"
+  ],
+  "sound.voice.A6.27": [
+   "public/audio/opus/voice/A6.27.ogg",
+   "public/audio/mp3/voice/A6.27.mp3"
+  ],
+  "sound.voice.A6.29": [
+   "public/audio/opus/voice/A6.29.ogg",
+   "public/audio/mp3/voice/A6.29.mp3"
+  ],
+  "sound.voice.A6.33": [
+   "public/audio/opus/voice/A6.33.ogg",
+   "public/audio/mp3/voice/A6.33.mp3"
+  ],
+  "sound.voice.A6.34": [
+   "public/audio/opus/voice/A6.34.ogg",
+   "public/audio/mp3/voice/A6.34.mp3"
+  ],
+  "sound.voice.A6.38": [
+   "public/audio/opus/voice/A6.38.ogg",
+   "public/audio/mp3/voice/A6.38.mp3"
+  ],
+  "sound.voice.A6.39": [
+   "public/audio/opus/voice/A6.39.ogg",
+   "public/audio/mp3/voice/A6.39.mp3"
+  ],
+  "sound.voice.A6.43": [
+   "public/audio/opus/voice/A6.43.ogg",
+   "public/audio/mp3/voice/A6.43.mp3"
+  ],
+  "sound.voice.A6.45": [
+   "public/audio/opus/voice/A6.45.ogg",
+   "public/audio/mp3/voice/A6.45.mp3"
+  ],
+  "sound.voice.A6.48": [
+   "public/audio/opus/voice/A6.48.ogg",
+   "public/audio/mp3/voice/A6.48.mp3"
+  ],
+  "sound.voice.A6.50": [
+   "public/audio/opus/voice/A6.50.ogg",
+   "public/audio/mp3/voice/A6.50.mp3"
+  ],
+  "sound.voice.A6.53": [
+   "public/audio/opus/voice/A6.53.ogg",
+   "public/audio/mp3/voice/A6.53.mp3"
+  ],
+  "sound.voice.A6.54": [
+   "public/audio/opus/voice/A6.54.ogg",
+   "public/audio/mp3/voice/A6.54.mp3"
+  ],
+  "sound.voice.A6.56": [
+   "public/audio/opus/voice/A6.56.ogg",
+   "public/audio/mp3/voice/A6.56.mp3"
+  ],
+  "sound.voice.A6.58": [
+   "public/audio/opus/voice/A6.58.ogg",
+   "public/audio/mp3/voice/A6.58.mp3"
+  ],
+  "sound.voice.A6.60": [
+   "public/audio/opus/voice/A6.60.ogg",
+   "public/audio/mp3/voice/A6.60.mp3"
+  ],
+  "sound.voice.A6.63": [
+   "public/audio/opus/voice/A6.63.ogg",
+   "public/audio/mp3/voice/A6.63.mp3"
+  ],
+  "sound.voice.A6.64": [
+   "public/audio/opus/voice/A6.64.ogg",
+   "public/audio/mp3/voice/A6.64.mp3"
+  ],
+  "sound.voice.A6.66": [
+   "public/audio/opus/voice/A6.66.ogg",
+   "public/audio/mp3/voice/A6.66.mp3"
+  ],
+  "sound.voice.A6.70": [
+   "public/audio/opus/voice/A6.70.ogg",
+   "public/audio/mp3/voice/A6.70.mp3"
+  ],
+  "sound.voice.A6.73": [
+   "public/audio/opus/voice/A6.73.ogg",
+   "public/audio/mp3/voice/A6.73.mp3"
+  ],
+  "sound.voice.A6.76": [
+   "public/audio/opus/voice/A6.76.ogg",
+   "public/audio/mp3/voice/A6.76.mp3"
+  ],
+  "sound.voice.A6.79": [
+   "public/audio/opus/voice/A6.79.ogg",
+   "public/audio/mp3/voice/A6.79.mp3"
+  ],
+  "sound.voice.A6.82": [
+   "public/audio/opus/voice/A6.82.ogg",
+   "public/audio/mp3/voice/A6.82.mp3"
+  ],
+  "sound.voice.A7.01": [
+   "public/audio/opus/voice/A7.01.ogg",
+   "public/audio/mp3/voice/A7.01.mp3"
+  ],
+  "sound.voice.A7.05": [
+   "public/audio/opus/voice/A7.05.ogg",
+   "public/audio/mp3/voice/A7.05.mp3"
+  ],
+  "sound.voice.A7.06": [
+   "public/audio/opus/voice/A7.06.ogg",
+   "public/audio/mp3/voice/A7.06.mp3"
+  ],
+  "sound.voice.A7.07": [
+   "public/audio/opus/voice/A7.07.ogg",
+   "public/audio/mp3/voice/A7.07.mp3"
+  ],
+  "sound.voice.A7.08": [
+   "public/audio/opus/voice/A7.08.ogg",
+   "public/audio/mp3/voice/A7.08.mp3"
+  ],
+  "sound.voice.A7.09": [
+   "public/audio/opus/voice/A7.09.ogg",
+   "public/audio/mp3/voice/A7.09.mp3"
+  ],
+  "sound.voice.A7.10": [
+   "public/audio/opus/voice/A7.10.ogg",
+   "public/audio/mp3/voice/A7.10.mp3"
+  ],
+  "sound.voice.A7.11": [
+   "public/audio/opus/voice/A7.11.ogg",
+   "public/audio/mp3/voice/A7.11.mp3"
+  ],
+  "sound.voice.A7.12": [
+   "public/audio/opus/voice/A7.12.ogg",
+   "public/audio/mp3/voice/A7.12.mp3"
+  ],
+  "sound.voice.A7.13": [
+   "public/audio/opus/voice/A7.13.ogg",
+   "public/audio/mp3/voice/A7.13.mp3"
+  ],
+  "sound.voice.A7.14": [
+   "public/audio/opus/voice/A7.14.ogg",
+   "public/audio/mp3/voice/A7.14.mp3"
+  ],
+  "sound.voice.A7.19": [
+   "public/audio/opus/voice/A7.19.ogg",
+   "public/audio/mp3/voice/A7.19.mp3"
+  ],
+  "sound.voice.A7.21": [
+   "public/audio/opus/voice/A7.21.ogg",
+   "public/audio/mp3/voice/A7.21.mp3"
+  ],
+  "sound.voice.A8.01": [
+   "public/audio/opus/voice/A8.01.ogg",
+   "public/audio/mp3/voice/A8.01.mp3"
+  ],
+  "sound.voice.A8.03": [
+   "public/audio/opus/voice/A8.03.ogg",
+   "public/audio/mp3/voice/A8.03.mp3"
+  ],
+  "sound.voice.A8.05": [
+   "public/audio/opus/voice/A8.05.ogg",
+   "public/audio/mp3/voice/A8.05.mp3"
+  ],
+  "sound.voice.A8.07": [
+   "public/audio/opus/voice/A8.07.ogg",
+   "public/audio/mp3/voice/A8.07.mp3"
+  ],
+  "sound.voice.A8.09": [
+   "public/audio/opus/voice/A8.09.ogg",
+   "public/audio/mp3/voice/A8.09.mp3"
+  ],
+  "sound.voice.A8.10": [
+   "public/audio/opus/voice/A8.10.ogg",
+   "public/audio/mp3/voice/A8.10.mp3"
+  ],
+  "sound.voice.A8.11": [
+   "public/audio/opus/voice/A8.11.ogg",
+   "public/audio/mp3/voice/A8.11.mp3"
+  ],
+  "sound.voice.A8.12": [
+   "public/audio/opus/voice/A8.12.ogg",
+   "public/audio/mp3/voice/A8.12.mp3"
+  ],
+  "sound.voice.A8.13": [
+   "public/audio/opus/voice/A8.13.ogg",
+   "public/audio/mp3/voice/A8.13.mp3"
+  ],
+  "sound.voice.A9.01": [
+   "public/audio/opus/voice/A9.01.ogg",
+   "public/audio/mp3/voice/A9.01.mp3"
+  ],
+  "sound.voice.A9.03": [
+   "public/audio/opus/voice/A9.03.ogg",
+   "public/audio/mp3/voice/A9.03.mp3"
+  ],
+  "sound.voice.A9.05": [
+   "public/audio/opus/voice/A9.05.ogg",
+   "public/audio/mp3/voice/A9.05.mp3"
+  ],
+  "sound.voice.A9.07": [
+   "public/audio/opus/voice/A9.07.ogg",
+   "public/audio/mp3/voice/A9.07.mp3"
+  ],
+  "sound.voice.A9.09": [
+   "public/audio/opus/voice/A9.09.ogg",
+   "public/audio/mp3/voice/A9.09.mp3"
+  ],
+  "sound.voice.A9.11": [
+   "public/audio/opus/voice/A9.11.ogg",
+   "public/audio/mp3/voice/A9.11.mp3"
+  ],
+  "sound.voice.A9.13": [
+   "public/audio/opus/voice/A9.13.ogg",
+   "public/audio/mp3/voice/A9.13.mp3"
+  ],
+  "sound.voice.A9.16": [
+   "public/audio/opus/voice/A9.16.ogg",
+   "public/audio/mp3/voice/A9.16.mp3"
+  ],
+  "sound.voice.A9.17": [
+   "public/audio/opus/voice/A9.17.ogg",
+   "public/audio/mp3/voice/A9.17.mp3"
+  ],
+  "sound.voice.A9.20": [
+   "public/audio/opus/voice/A9.20.ogg",
+   "public/audio/mp3/voice/A9.20.mp3"
+  ],
+  "sound.voice.A9.22": [
+   "public/audio/opus/voice/A9.22.ogg",
+   "public/audio/mp3/voice/A9.22.mp3"
+  ],
+  "sound.voice.A9.24": [
+   "public/audio/opus/voice/A9.24.ogg",
+   "public/audio/mp3/voice/A9.24.mp3"
+  ],
+  "sound.voice.A9.25": [
+   "public/audio/opus/voice/A9.25.ogg",
+   "public/audio/mp3/voice/A9.25.mp3"
+  ],
+  "sound.voice.A9.26": [
+   "public/audio/opus/voice/A9.26.ogg",
+   "public/audio/mp3/voice/A9.26.mp3"
+  ],
+  "sound.voice.A9.27": [
+   "public/audio/opus/voice/A9.27.ogg",
+   "public/audio/mp3/voice/A9.27.mp3"
+  ],
+  "sound.voice.A9.28": [
+   "public/audio/opus/voice/A9.28.ogg",
+   "public/audio/mp3/voice/A9.28.mp3"
+  ],
+  "sound.voice.A9.29": [
+   "public/audio/opus/voice/A9.29.ogg",
+   "public/audio/mp3/voice/A9.29.mp3"
+  ],
+  "sound.voice.A9.30": [
+   "public/audio/opus/voice/A9.30.ogg",
+   "public/audio/mp3/voice/A9.30.mp3"
+  ],
+  "sound.voice.A9.31": [
+   "public/audio/opus/voice/A9.31.ogg",
+   "public/audio/mp3/voice/A9.31.mp3"
+  ],
+  "sound.voice.A9.32": [
+   "public/audio/opus/voice/A9.32.ogg",
+   "public/audio/mp3/voice/A9.32.mp3"
+  ],
+  "sound.voice.A9.33": [
+   "public/audio/opus/voice/A9.33.ogg",
+   "public/audio/mp3/voice/A9.33.mp3"
+  ],
+  "sound.voice.A9.34": [
+   "public/audio/opus/voice/A9.34.ogg",
+   "public/audio/mp3/voice/A9.34.mp3"
+  ],
+  "sound.voice.A9.35": [
+   "public/audio/opus/voice/A9.35.ogg",
+   "public/audio/mp3/voice/A9.35.mp3"
+  ],
+  "sound.voice.A9.36": [
+   "public/audio/opus/voice/A9.36.ogg",
+   "public/audio/mp3/voice/A9.36.mp3"
+  ],
+  "sound.voice.A10.01": [
+   "public/audio/opus/voice/A10.01.ogg",
+   "public/audio/mp3/voice/A10.01.mp3"
+  ],
+  "sound.voice.A10.06": [
+   "public/audio/opus/voice/A10.06.ogg",
+   "public/audio/mp3/voice/A10.06.mp3"
+  ],
+  "sound.voice.A10.08": [
+   "public/audio/opus/voice/A10.08.ogg",
+   "public/audio/mp3/voice/A10.08.mp3"
+  ],
+  "sound.voice.A10.13": [
+   "public/audio/opus/voice/A10.13.ogg",
+   "public/audio/mp3/voice/A10.13.mp3"
+  ],
+  "sound.voice.A10.18": [
+   "public/audio/opus/voice/A10.18.ogg",
+   "public/audio/mp3/voice/A10.18.mp3"
+  ],
+  "sound.voice.A10.20": [
+   "public/audio/opus/voice/A10.20.ogg",
+   "public/audio/mp3/voice/A10.20.mp3"
+  ],
+  "sound.voice.A10.22": [
+   "public/audio/opus/voice/A10.22.ogg",
+   "public/audio/mp3/voice/A10.22.mp3"
+  ],
+  "sound.voice.A10.22a": [
+   "public/audio/opus/voice/A10.22a.ogg",
+   "public/audio/mp3/voice/A10.22a.mp3"
+  ],
+  "sound.voice.A10.23": [
+   "public/audio/opus/voice/A10.23.ogg",
+   "public/audio/mp3/voice/A10.23.mp3"
+  ],
+  "sound.voice.A10.27": [
+   "public/audio/opus/voice/A10.27.ogg",
+   "public/audio/mp3/voice/A10.27.mp3"
+  ],
+  "sound.voice.A10.30": [
+   "public/audio/opus/voice/A10.30.ogg",
+   "public/audio/mp3/voice/A10.30.mp3"
+  ],
+  "sound.voice.A10.34": [
+   "public/audio/opus/voice/A10.34.ogg",
+   "public/audio/mp3/voice/A10.34.mp3"
+  ],
+  "sound.voice.A10.35": [
+   "public/audio/opus/voice/A10.35.ogg",
+   "public/audio/mp3/voice/A10.35.mp3"
+  ],
+  "sound.voice.A10.37": [
+   "public/audio/opus/voice/A10.37.ogg",
+   "public/audio/mp3/voice/A10.37.mp3"
+  ],
+  "sound.voice.A10.38": [
+   "public/audio/opus/voice/A10.38.ogg",
+   "public/audio/mp3/voice/A10.38.mp3"
+  ],
+  "sound.voice.A10.39": [
+   "public/audio/opus/voice/A10.39.ogg",
+   "public/audio/mp3/voice/A10.39.mp3"
+  ],
+  "sound.voice.A10.41": [
+   "public/audio/opus/voice/A10.41.ogg",
+   "public/audio/mp3/voice/A10.41.mp3"
+  ],
+  "sound.voice.A11.01": [
+   "public/audio/opus/voice/A11.01.ogg",
+   "public/audio/mp3/voice/A11.01.mp3"
+  ],
+  "sound.voice.A11.04": [
+   "public/audio/opus/voice/A11.04.ogg",
+   "public/audio/mp3/voice/A11.04.mp3"
+  ],
+  "sound.voice.A11.05": [
+   "public/audio/opus/voice/A11.05.ogg",
+   "public/audio/mp3/voice/A11.05.mp3"
+  ],
+  "sound.voice.A11.07": [
+   "public/audio/opus/voice/A11.07.ogg",
+   "public/audio/mp3/voice/A11.07.mp3"
+  ],
+  "sound.voice.A11.11": [
+   "public/audio/opus/voice/A11.11.ogg",
+   "public/audio/mp3/voice/A11.11.mp3"
+  ],
+  "sound.voice.A12.02": [
+   "public/audio/opus/voice/A12.02.ogg",
+   "public/audio/mp3/voice/A12.02.mp3"
+  ],
+  "sound.voice.A12.04": [
+   "public/audio/opus/voice/A12.04.ogg",
+   "public/audio/mp3/voice/A12.04.mp3"
+  ],
+  "sound.voice.A12.09": [
+   "public/audio/opus/voice/A12.09.ogg",
+   "public/audio/mp3/voice/A12.09.mp3"
+  ],
+  "sound.voice.A12.10": [
+   "public/audio/opus/voice/A12.10.ogg",
+   "public/audio/mp3/voice/A12.10.mp3"
+  ],
+  "sound.voice.A13.01": [
+   "public/audio/opus/voice/A13.01.ogg",
+   "public/audio/mp3/voice/A13.01.mp3"
+  ],
+  "sound.voice.A13.04": [
+   "public/audio/opus/voice/A13.04.ogg",
+   "public/audio/mp3/voice/A13.04.mp3"
+  ],
+  "sound.voice.A13.06": [
+   "public/audio/opus/voice/A13.06.ogg",
+   "public/audio/mp3/voice/A13.06.mp3"
+  ],
+  "sound.voice.A13.08": [
+   "public/audio/opus/voice/A13.08.ogg",
+   "public/audio/mp3/voice/A13.08.mp3"
+  ],
+  "sound.voice.A13.08a": [
+   "public/audio/opus/voice/A13.08a.ogg",
+   "public/audio/mp3/voice/A13.08a.mp3"
+  ],
+  "sound.voice.A13.08b": [
+   "public/audio/opus/voice/A13.08b.ogg",
+   "public/audio/mp3/voice/A13.08b.mp3"
+  ],
+  "sound.voice.B1.01": [
+   "public/audio/opus/voice/B1.01.ogg",
+   "public/audio/mp3/voice/B1.01.mp3"
+  ],
+  "sound.voice.B1.03": [
+   "public/audio/opus/voice/B1.03.ogg",
+   "public/audio/mp3/voice/B1.03.mp3"
+  ],
+  "sound.voice.B1.04": [
+   "public/audio/opus/voice/B1.04.ogg",
+   "public/audio/mp3/voice/B1.04.mp3"
+  ],
+  "sound.voice.B1.06": [
+   "public/audio/opus/voice/B1.06.ogg",
+   "public/audio/mp3/voice/B1.06.mp3"
+  ],
+  "sound.voice.B1.07": [
+   "public/audio/opus/voice/B1.07.ogg",
+   "public/audio/mp3/voice/B1.07.mp3"
+  ],
+  "sound.voice.B1.09": [
+   "public/audio/opus/voice/B1.09.ogg",
+   "public/audio/mp3/voice/B1.09.mp3"
+  ],
+  "sound.voice.B1.10": [
+   "public/audio/opus/voice/B1.10.ogg",
+   "public/audio/mp3/voice/B1.10.mp3"
+  ],
+  "sound.voice.B1.11": [
+   "public/audio/opus/voice/B1.11.ogg",
+   "public/audio/mp3/voice/B1.11.mp3"
+  ],
+  "sound.voice.B1.13": [
+   "public/audio/opus/voice/B1.13.ogg",
+   "public/audio/mp3/voice/B1.13.mp3"
+  ],
+  "sound.voice.B1.15": [
+   "public/audio/opus/voice/B1.15.ogg",
+   "public/audio/mp3/voice/B1.15.mp3"
+  ],
+  "sound.voice.B2.01": [
+   "public/audio/opus/voice/B2.01.ogg",
+   "public/audio/mp3/voice/B2.01.mp3"
+  ],
+  "sound.voice.B2.02": [
+   "public/audio/opus/voice/B2.02.ogg",
+   "public/audio/mp3/voice/B2.02.mp3"
+  ],
+  "sound.voice.B2.03": [
+   "public/audio/opus/voice/B2.03.ogg",
+   "public/audio/mp3/voice/B2.03.mp3"
+  ],
+  "sound.voice.B2.04": [
+   "public/audio/opus/voice/B2.04.ogg",
+   "public/audio/mp3/voice/B2.04.mp3"
+  ],
+  "sound.voice.B2.12": [
+   "public/audio/opus/voice/B2.12.ogg",
+   "public/audio/mp3/voice/B2.12.mp3"
+  ],
+  "sound.voice.B2.13": [
+   "public/audio/opus/voice/B2.13.ogg",
+   "public/audio/mp3/voice/B2.13.mp3"
+  ],
+  "sound.voice.B2.14": [
+   "public/audio/opus/voice/B2.14.ogg",
+   "public/audio/mp3/voice/B2.14.mp3"
+  ],
+  "sound.voice.B2.15": [
+   "public/audio/opus/voice/B2.15.ogg",
+   "public/audio/mp3/voice/B2.15.mp3"
+  ],
+  "sound.voice.B3.01": [
+   "public/audio/opus/voice/B3.01.ogg",
+   "public/audio/mp3/voice/B3.01.mp3"
+  ],
+  "sound.voice.B3.05": [
+   "public/audio/opus/voice/B3.05.ogg",
+   "public/audio/mp3/voice/B3.05.mp3"
+  ],
+  "sound.voice.B3.07": [
+   "public/audio/opus/voice/B3.07.ogg",
+   "public/audio/mp3/voice/B3.07.mp3"
+  ],
+  "sound.voice.B3.09": [
+   "public/audio/opus/voice/B3.09.ogg",
+   "public/audio/mp3/voice/B3.09.mp3"
+  ],
+  "sound.voice.B4.01": [
+   "public/audio/opus/voice/B4.01.ogg",
+   "public/audio/mp3/voice/B4.01.mp3"
+  ],
+  "sound.voice.B4.04": [
+   "public/audio/opus/voice/B4.04.ogg",
+   "public/audio/mp3/voice/B4.04.mp3"
+  ],
+  "sound.voice.B4.07": [
+   "public/audio/opus/voice/B4.07.ogg",
+   "public/audio/mp3/voice/B4.07.mp3"
+  ],
+  "sound.voice.B5.01": [
+   "public/audio/opus/voice/B5.01.ogg",
+   "public/audio/mp3/voice/B5.01.mp3"
+  ],
+  "sound.voice.B5.02": [
+   "public/audio/opus/voice/B5.02.ogg",
+   "public/audio/mp3/voice/B5.02.mp3"
+  ],
+  "sound.voice.B5.04": [
+   "public/audio/opus/voice/B5.04.ogg",
+   "public/audio/mp3/voice/B5.04.mp3"
+  ],
+  "sound.voice.B5.07": [
+   "public/audio/opus/voice/B5.07.ogg",
+   "public/audio/mp3/voice/B5.07.mp3"
+  ],
+  "sound.voice.B5.09": [
+   "public/audio/opus/voice/B5.09.ogg",
+   "public/audio/mp3/voice/B5.09.mp3"
+  ],
+  "sound.voice.B6.01": [
+   "public/audio/opus/voice/B6.01.ogg",
+   "public/audio/mp3/voice/B6.01.mp3"
+  ],
+  "sound.voice.B6.04": [
+   "public/audio/opus/voice/B6.04.ogg",
+   "public/audio/mp3/voice/B6.04.mp3"
+  ],
+  "sound.voice.B6.06": [
+   "public/audio/opus/voice/B6.06.ogg",
+   "public/audio/mp3/voice/B6.06.mp3"
+  ],
+  "sound.voice.B6.08": [
+   "public/audio/opus/voice/B6.08.ogg",
+   "public/audio/mp3/voice/B6.08.mp3"
+  ],
+  "sound.voice.B7.01": [
+   "public/audio/opus/voice/B7.01.ogg",
+   "public/audio/mp3/voice/B7.01.mp3"
+  ],
+  "sound.voice.B7.02": [
+   "public/audio/opus/voice/B7.02.ogg",
+   "public/audio/mp3/voice/B7.02.mp3"
+  ],
+  "sound.voice.B7.03": [
+   "public/audio/opus/voice/B7.03.ogg",
+   "public/audio/mp3/voice/B7.03.mp3"
+  ],
+  "sound.voice.B7.07": [
+   "public/audio/opus/voice/B7.07.ogg",
+   "public/audio/mp3/voice/B7.07.mp3"
+  ],
+  "sound.voice.B7.11": [
+   "public/audio/opus/voice/B7.11.ogg",
+   "public/audio/mp3/voice/B7.11.mp3"
+  ],
+  "sound.voice.B7.16": [
+   "public/audio/opus/voice/B7.16.ogg",
+   "public/audio/mp3/voice/B7.16.mp3"
+  ],
+  "sound.voice.B7.17": [
+   "public/audio/opus/voice/B7.17.ogg",
+   "public/audio/mp3/voice/B7.17.mp3"
+  ],
+  "sound.voice.B8.01": [
+   "public/audio/opus/voice/B8.01.ogg",
+   "public/audio/mp3/voice/B8.01.mp3"
+  ],
+  "sound.voice.B8.03": [
+   "public/audio/opus/voice/B8.03.ogg",
+   "public/audio/mp3/voice/B8.03.mp3"
+  ],
+  "sound.voice.B8.06": [
+   "public/audio/opus/voice/B8.06.ogg",
+   "public/audio/mp3/voice/B8.06.mp3"
+  ],
+  "sound.voice.B8.10": [
+   "public/audio/opus/voice/B8.10.ogg",
+   "public/audio/mp3/voice/B8.10.mp3"
+  ],
+  "sound.voice.B8.11": [
+   "public/audio/opus/voice/B8.11.ogg",
+   "public/audio/mp3/voice/B8.11.mp3"
+  ],
+  "sound.voice.B9.01": [
+   "public/audio/opus/voice/B9.01.ogg",
+   "public/audio/mp3/voice/B9.01.mp3"
+  ],
+  "sound.voice.B9.04": [
+   "public/audio/opus/voice/B9.04.ogg",
+   "public/audio/mp3/voice/B9.04.mp3"
+  ],
+  "sound.voice.B9.05": [
+   "public/audio/opus/voice/B9.05.ogg",
+   "public/audio/mp3/voice/B9.05.mp3"
+  ],
+  "sound.voice.B9.06": [
+   "public/audio/opus/voice/B9.06.ogg",
+   "public/audio/mp3/voice/B9.06.mp3"
+  ],
+  "sound.voice.B9.07": [
+   "public/audio/opus/voice/B9.07.ogg",
+   "public/audio/mp3/voice/B9.07.mp3"
+  ],
+  "sound.voice.B9.09": [
+   "public/audio/opus/voice/B9.09.ogg",
+   "public/audio/mp3/voice/B9.09.mp3"
+  ],
+  "sound.voice.B9.11": [
+   "public/audio/opus/voice/B9.11.ogg",
+   "public/audio/mp3/voice/B9.11.mp3"
+  ],
+  "sound.voice.B10.01": [
+   "public/audio/opus/voice/B10.01.ogg",
+   "public/audio/mp3/voice/B10.01.mp3"
+  ],
+  "sound.voice.B11.02": [
+   "public/audio/opus/voice/B11.02.ogg",
+   "public/audio/mp3/voice/B11.02.mp3"
+  ],
+  "sound.voice.B11.05": [
+   "public/audio/opus/voice/B11.05.ogg",
+   "public/audio/mp3/voice/B11.05.mp3"
+  ],
+  "sound.voice.B12.04": [
+   "public/audio/opus/voice/B12.04.ogg",
+   "public/audio/mp3/voice/B12.04.mp3"
+  ],
+  "sound.voice.B12.05": [
+   "public/audio/opus/voice/B12.05.ogg",
+   "public/audio/mp3/voice/B12.05.mp3"
+  ],
+  "sound.voice.B12.06": [
+   "public/audio/opus/voice/B12.06.ogg",
+   "public/audio/mp3/voice/B12.06.mp3"
+  ],
+  "sound.voice.B12.07": [
+   "public/audio/opus/voice/B12.07.ogg",
+   "public/audio/mp3/voice/B12.07.mp3"
+  ],
+  "sound.voice.B12.08": [
+   "public/audio/opus/voice/B12.08.ogg",
+   "public/audio/mp3/voice/B12.08.mp3"
+  ],
+  "sound.voice.B12.09": [
+   "public/audio/opus/voice/B12.09.ogg",
+   "public/audio/mp3/voice/B12.09.mp3"
+  ],
+  "sound.voice.B12.10": [
+   "public/audio/opus/voice/B12.10.ogg",
+   "public/audio/mp3/voice/B12.10.mp3"
+  ],
+  "sound.voice.B12.12": [
+   "public/audio/opus/voice/B12.12.ogg",
+   "public/audio/mp3/voice/B12.12.mp3"
+  ],
+  "sound.voice.B12.13": [
+   "public/audio/opus/voice/B12.13.ogg",
+   "public/audio/mp3/voice/B12.13.mp3"
+  ],
+  "sound.voice.B12.14": [
+   "public/audio/opus/voice/B12.14.ogg",
+   "public/audio/mp3/voice/B12.14.mp3"
+  ],
+  "sound.voice.B12.15": [
+   "public/audio/opus/voice/B12.15.ogg",
+   "public/audio/mp3/voice/B12.15.mp3"
+  ],
+  "sound.voice.B12.16": [
+   "public/audio/opus/voice/B12.16.ogg",
+   "public/audio/mp3/voice/B12.16.mp3"
+  ],
+  "sound.voice.B12.17": [
+   "public/audio/opus/voice/B12.17.ogg",
+   "public/audio/mp3/voice/B12.17.mp3"
+  ],
+  "sound.voice.B12.19": [
+   "public/audio/opus/voice/B12.19.ogg",
+   "public/audio/mp3/voice/B12.19.mp3"
+  ],
+  "sound.voice.B12.22": [
+   "public/audio/opus/voice/B12.22.ogg",
+   "public/audio/mp3/voice/B12.22.mp3"
+  ],
+  "sound.voice.B13.01": [
+   "public/audio/opus/voice/B13.01.ogg",
+   "public/audio/mp3/voice/B13.01.mp3"
+  ],
+  "sound.voice.B13.02": [
+   "public/audio/opus/voice/B13.02.ogg",
+   "public/audio/mp3/voice/B13.02.mp3"
+  ],
+  "sound.voice.B13.05": [
+   "public/audio/opus/voice/B13.05.ogg",
+   "public/audio/mp3/voice/B13.05.mp3"
+  ],
+  "sound.voice.B13.06": [
+   "public/audio/opus/voice/B13.06.ogg",
+   "public/audio/mp3/voice/B13.06.mp3"
+  ],
+  "sound.voice.C1.01": [
+   "public/audio/opus/voice/C1.01.ogg",
+   "public/audio/mp3/voice/C1.01.mp3"
+  ],
+  "sound.voice.C1.03": [
+   "public/audio/opus/voice/C1.03.ogg",
+   "public/audio/mp3/voice/C1.03.mp3"
+  ],
+  "sound.voice.C1.07": [
+   "public/audio/opus/voice/C1.07.ogg",
+   "public/audio/mp3/voice/C1.07.mp3"
+  ],
+  "sound.voice.C2.01": [
+   "public/audio/opus/voice/C2.01.ogg",
+   "public/audio/mp3/voice/C2.01.mp3"
+  ],
+  "sound.voice.C2.03": [
+   "public/audio/opus/voice/C2.03.ogg",
+   "public/audio/mp3/voice/C2.03.mp3"
+  ],
+  "sound.voice.C2.04": [
+   "public/audio/opus/voice/C2.04.ogg",
+   "public/audio/mp3/voice/C2.04.mp3"
+  ],
+  "sound.voice.C2.05": [
+   "public/audio/opus/voice/C2.05.ogg",
+   "public/audio/mp3/voice/C2.05.mp3"
+  ],
+  "sound.voice.C2.09": [
+   "public/audio/opus/voice/C2.09.ogg",
+   "public/audio/mp3/voice/C2.09.mp3"
+  ],
+  "sound.voice.C2.10": [
+   "public/audio/opus/voice/C2.10.ogg",
+   "public/audio/mp3/voice/C2.10.mp3"
+  ],
+  "sound.voice.C2.12": [
+   "public/audio/opus/voice/C2.12.ogg",
+   "public/audio/mp3/voice/C2.12.mp3"
+  ],
+  "sound.voice.C3.06": [
+   "public/audio/opus/voice/C3.06.ogg",
+   "public/audio/mp3/voice/C3.06.mp3"
+  ],
+  "sound.voice.C3.07": [
+   "public/audio/opus/voice/C3.07.ogg",
+   "public/audio/mp3/voice/C3.07.mp3"
+  ],
+  "sound.voice.C3.08": [
+   "public/audio/opus/voice/C3.08.ogg",
+   "public/audio/mp3/voice/C3.08.mp3"
+  ],
+  "sound.voice.C3.09": [
+   "public/audio/opus/voice/C3.09.ogg",
+   "public/audio/mp3/voice/C3.09.mp3"
+  ],
+  "sound.voice.C4.03": [
+   "public/audio/opus/voice/C4.03.ogg",
+   "public/audio/mp3/voice/C4.03.mp3"
+  ],
+  "sound.voice.C4.04": [
+   "public/audio/opus/voice/C4.04.ogg",
+   "public/audio/mp3/voice/C4.04.mp3"
+  ],
+  "sound.voice.C4.05": [
+   "public/audio/opus/voice/C4.05.ogg",
+   "public/audio/mp3/voice/C4.05.mp3"
+  ],
+  "sound.voice.C5.02": [
+   "public/audio/opus/voice/C5.02.ogg",
+   "public/audio/mp3/voice/C5.02.mp3"
+  ],
+  "sound.voice.C5.04": [
+   "public/audio/opus/voice/C5.04.ogg",
+   "public/audio/mp3/voice/C5.04.mp3"
+  ],
+  "sound.voice.C5.05": [
+   "public/audio/opus/voice/C5.05.ogg",
+   "public/audio/mp3/voice/C5.05.mp3"
+  ],
+  "sound.voice.C5.06": [
+   "public/audio/opus/voice/C5.06.ogg",
+   "public/audio/mp3/voice/C5.06.mp3"
+  ],
+  "sound.voice.C6.01": [
+   "public/audio/opus/voice/C6.01.ogg",
+   "public/audio/mp3/voice/C6.01.mp3"
+  ],
+  "sound.voice.C6.02": [
+   "public/audio/opus/voice/C6.02.ogg",
+   "public/audio/mp3/voice/C6.02.mp3"
+  ],
+  "sound.voice.C6.03": [
+   "public/audio/opus/voice/C6.03.ogg",
+   "public/audio/mp3/voice/C6.03.mp3"
+  ],
+  "sound.voice.C6.04": [
+   "public/audio/opus/voice/C6.04.ogg",
+   "public/audio/mp3/voice/C6.04.mp3"
+  ],
+  "sound.voice.C6.07": [
+   "public/audio/opus/voice/C6.07.ogg",
+   "public/audio/mp3/voice/C6.07.mp3"
+  ],
+  "sound.voice.C6.09": [
+   "public/audio/opus/voice/C6.09.ogg",
+   "public/audio/mp3/voice/C6.09.mp3"
+  ],
+  "sound.voice.C6.10": [
+   "public/audio/opus/voice/C6.10.ogg",
+   "public/audio/mp3/voice/C6.10.mp3"
+  ],
+  "sound.voice.C6.11": [
+   "public/audio/opus/voice/C6.11.ogg",
+   "public/audio/mp3/voice/C6.11.mp3"
+  ],
+  "sound.voice.C6.19": [
+   "public/audio/opus/voice/C6.19.ogg",
+   "public/audio/mp3/voice/C6.19.mp3"
+  ],
+  "sound.voice.C6.20": [
+   "public/audio/opus/voice/C6.20.ogg",
+   "public/audio/mp3/voice/C6.20.mp3"
+  ],
+  "sound.voice.C6.21": [
+   "public/audio/opus/voice/C6.21.ogg",
+   "public/audio/mp3/voice/C6.21.mp3"
+  ],
+  "sound.voice.C6.22": [
+   "public/audio/opus/voice/C6.22.ogg",
+   "public/audio/mp3/voice/C6.22.mp3"
+  ],
+  "sound.voice.C6.23": [
+   "public/audio/opus/voice/C6.23.ogg",
+   "public/audio/mp3/voice/C6.23.mp3"
+  ],
+  "sound.voice.C6.24": [
+   "public/audio/opus/voice/C6.24.ogg",
+   "public/audio/mp3/voice/C6.24.mp3"
+  ],
+  "sound.voice.C7.02": [
+   "public/audio/opus/voice/C7.02.ogg",
+   "public/audio/mp3/voice/C7.02.mp3"
+  ],
+  "sound.voice.C7.05": [
+   "public/audio/opus/voice/C7.05.ogg",
+   "public/audio/mp3/voice/C7.05.mp3"
+  ],
+  "sound.voice.C7.09": [
+   "public/audio/opus/voice/C7.09.ogg",
+   "public/audio/mp3/voice/C7.09.mp3"
+  ],
+  "sound.voice.C8.01": [
+   "public/audio/opus/voice/C8.01.ogg",
+   "public/audio/mp3/voice/C8.01.mp3"
+  ],
+  "sound.voice.C8.02": [
+   "public/audio/opus/voice/C8.02.ogg",
+   "public/audio/mp3/voice/C8.02.mp3"
+  ],
+  "sound.voice.C8.03": [
+   "public/audio/opus/voice/C8.03.ogg",
+   "public/audio/mp3/voice/C8.03.mp3"
+  ],
+  "sound.voice.C8.04": [
+   "public/audio/opus/voice/C8.04.ogg",
+   "public/audio/mp3/voice/C8.04.mp3"
+  ],
+  "sound.voice.C8.05": [
+   "public/audio/opus/voice/C8.05.ogg",
+   "public/audio/mp3/voice/C8.05.mp3"
+  ],
+  "sound.voice.C8.07": [
+   "public/audio/opus/voice/C8.07.ogg",
+   "public/audio/mp3/voice/C8.07.mp3"
+  ],
+  "sound.voice.C9.01": [
+   "public/audio/opus/voice/C9.01.ogg",
+   "public/audio/mp3/voice/C9.01.mp3"
+  ],
+  "sound.voice.C9.03": [
+   "public/audio/opus/voice/C9.03.ogg",
+   "public/audio/mp3/voice/C9.03.mp3"
+  ],
+  "sound.voice.C9.04": [
+   "public/audio/opus/voice/C9.04.ogg",
+   "public/audio/mp3/voice/C9.04.mp3"
+  ],
+  "sound.voice.C10.01": [
+   "public/audio/opus/voice/C10.01.ogg",
+   "public/audio/mp3/voice/C10.01.mp3"
+  ],
+  "sound.voice.C10.05": [
+   "public/audio/opus/voice/C10.05.ogg",
+   "public/audio/mp3/voice/C10.05.mp3"
+  ],
+  "sound.voice.C10.06": [
+   "public/audio/opus/voice/C10.06.ogg",
+   "public/audio/mp3/voice/C10.06.mp3"
+  ],
+  "sound.voice.C10.06a": [
+   "public/audio/opus/voice/C10.06a.ogg",
+   "public/audio/mp3/voice/C10.06a.mp3"
+  ],
+  "sound.voice.C10.07": [
+   "public/audio/opus/voice/C10.07.ogg",
+   "public/audio/mp3/voice/C10.07.mp3"
+  ],
+  "sound.voice.C10.10": [
+   "public/audio/opus/voice/C10.10.ogg",
+   "public/audio/mp3/voice/C10.10.mp3"
+  ],
+  "sound.voice.C10.11": [
+   "public/audio/opus/voice/C10.11.ogg",
+   "public/audio/mp3/voice/C10.11.mp3"
+  ],
+  "sound.voice.C10.12": [
+   "public/audio/opus/voice/C10.12.ogg",
+   "public/audio/mp3/voice/C10.12.mp3"
+  ],
+  "sound.voice.C10.13": [
+   "public/audio/opus/voice/C10.13.ogg",
+   "public/audio/mp3/voice/C10.13.mp3"
+  ],
+  "sound.voice.C11.01": [
+   "public/audio/opus/voice/C11.01.ogg",
+   "public/audio/mp3/voice/C11.01.mp3"
+  ],
+  "sound.voice.C11.04": [
+   "public/audio/opus/voice/C11.04.ogg",
+   "public/audio/mp3/voice/C11.04.mp3"
+  ],
+  "sound.voice.C11.05": [
+   "public/audio/opus/voice/C11.05.ogg",
+   "public/audio/mp3/voice/C11.05.mp3"
+  ],
+  "sound.voice.C11.06": [
+   "public/audio/opus/voice/C11.06.ogg",
+   "public/audio/mp3/voice/C11.06.mp3"
+  ],
+  "sound.voice.C11.08": [
+   "public/audio/opus/voice/C11.08.ogg",
+   "public/audio/mp3/voice/C11.08.mp3"
+  ],
+  "sound.voice.C11.10": [
+   "public/audio/opus/voice/C11.10.ogg",
+   "public/audio/mp3/voice/C11.10.mp3"
+  ],
+  "sound.voice.C11.13": [
+   "public/audio/opus/voice/C11.13.ogg",
+   "public/audio/mp3/voice/C11.13.mp3"
+  ],
+  "sound.voice.C11.14": [
+   "public/audio/opus/voice/C11.14.ogg",
+   "public/audio/mp3/voice/C11.14.mp3"
+  ],
+  "sound.voice.C11.15": [
+   "public/audio/opus/voice/C11.15.ogg",
+   "public/audio/mp3/voice/C11.15.mp3"
+  ],
+  "sound.voice.C12.01": [
+   "public/audio/opus/voice/C12.01.ogg",
+   "public/audio/mp3/voice/C12.01.mp3"
+  ],
+  "sound.voice.C12.04": [
+   "public/audio/opus/voice/C12.04.ogg",
+   "public/audio/mp3/voice/C12.04.mp3"
+  ],
+  "sound.voice.C12.05": [
+   "public/audio/opus/voice/C12.05.ogg",
+   "public/audio/mp3/voice/C12.05.mp3"
+  ],
+  "sound.voice.C14.01": [
+   "public/audio/opus/voice/C14.01.ogg",
+   "public/audio/mp3/voice/C14.01.mp3"
+  ],
+  "sound.voice.C14.02": [
+   "public/audio/opus/voice/C14.02.ogg",
+   "public/audio/mp3/voice/C14.02.mp3"
+  ],
+  "sound.voice.C14.03": [
+   "public/audio/opus/voice/C14.03.ogg",
+   "public/audio/mp3/voice/C14.03.mp3"
+  ],
+  "sound.voice.C14.04": [
+   "public/audio/opus/voice/C14.04.ogg",
+   "public/audio/mp3/voice/C14.04.mp3"
+  ],
+  "sound.voice.C14.07": [
+   "public/audio/opus/voice/C14.07.ogg",
+   "public/audio/mp3/voice/C14.07.mp3"
+  ],
+  "sound.voice.C15.03": [
+   "public/audio/opus/voice/C15.03.ogg",
+   "public/audio/mp3/voice/C15.03.mp3"
+  ],
+  "sound.voice.C15.04": [
+   "public/audio/opus/voice/C15.04.ogg",
+   "public/audio/mp3/voice/C15.04.mp3"
+  ],
+  "sound.voice.C15.05": [
+   "public/audio/opus/voice/C15.05.ogg",
+   "public/audio/mp3/voice/C15.05.mp3"
+  ],
+  "sound.voice.D1.01": [
+   "public/audio/opus/voice/D1.01.ogg",
+   "public/audio/mp3/voice/D1.01.mp3"
+  ],
+  "sound.voice.D1.02": [
+   "public/audio/opus/voice/D1.02.ogg",
+   "public/audio/mp3/voice/D1.02.mp3"
+  ],
+  "sound.voice.D1.03": [
+   "public/audio/opus/voice/D1.03.ogg",
+   "public/audio/mp3/voice/D1.03.mp3"
+  ],
+  "sound.voice.D1.04": [
+   "public/audio/opus/voice/D1.04.ogg",
+   "public/audio/mp3/voice/D1.04.mp3"
+  ],
+  "sound.voice.D1.05": [
+   "public/audio/opus/voice/D1.05.ogg",
+   "public/audio/mp3/voice/D1.05.mp3"
+  ],
+  "sound.voice.D1.06": [
+   "public/audio/opus/voice/D1.06.ogg",
+   "public/audio/mp3/voice/D1.06.mp3"
+  ],
+  "sound.voice.D1.07": [
+   "public/audio/opus/voice/D1.07.ogg",
+   "public/audio/mp3/voice/D1.07.mp3"
+  ],
+  "sound.voice.D1.08": [
+   "public/audio/opus/voice/D1.08.ogg",
+   "public/audio/mp3/voice/D1.08.mp3"
+  ],
+  "sound.voice.D1.09": [
+   "public/audio/opus/voice/D1.09.ogg",
+   "public/audio/mp3/voice/D1.09.mp3"
+  ],
+  "sound.voice.D1.10": [
+   "public/audio/opus/voice/D1.10.ogg",
+   "public/audio/mp3/voice/D1.10.mp3"
+  ],
+  "sound.voice.D1.11": [
+   "public/audio/opus/voice/D1.11.ogg",
+   "public/audio/mp3/voice/D1.11.mp3"
+  ],
+  "sound.voice.D1.12": [
+   "public/audio/opus/voice/D1.12.ogg",
+   "public/audio/mp3/voice/D1.12.mp3"
+  ],
+  "sound.voice.D1.13": [
+   "public/audio/opus/voice/D1.13.ogg",
+   "public/audio/mp3/voice/D1.13.mp3"
+  ],
+  "sound.voice.D1.14": [
+   "public/audio/opus/voice/D1.14.ogg",
+   "public/audio/mp3/voice/D1.14.mp3"
+  ],
+  "sound.voice.D1.15": [
+   "public/audio/opus/voice/D1.15.ogg",
+   "public/audio/mp3/voice/D1.15.mp3"
+  ],
+  "sound.voice.D1.16": [
+   "public/audio/opus/voice/D1.16.ogg",
+   "public/audio/mp3/voice/D1.16.mp3"
+  ],
+  "sound.voice.D1.17": [
+   "public/audio/opus/voice/D1.17.ogg",
+   "public/audio/mp3/voice/D1.17.mp3"
+  ],
+  "sound.voice.D1.18": [
+   "public/audio/opus/voice/D1.18.ogg",
+   "public/audio/mp3/voice/D1.18.mp3"
+  ],
+  "sound.voice.D1.19": [
+   "public/audio/opus/voice/D1.19.ogg",
+   "public/audio/mp3/voice/D1.19.mp3"
+  ],
+  "sound.voice.D1.20": [
+   "public/audio/opus/voice/D1.20.ogg",
+   "public/audio/mp3/voice/D1.20.mp3"
+  ],
+  "sound.voice.D1.21": [
+   "public/audio/opus/voice/D1.21.ogg",
+   "public/audio/mp3/voice/D1.21.mp3"
+  ],
+  "sound.voice.D1.22": [
+   "public/audio/opus/voice/D1.22.ogg",
+   "public/audio/mp3/voice/D1.22.mp3"
+  ],
+  "sound.voice.D1.42": [
+   "public/audio/opus/voice/D1.42.ogg",
+   "public/audio/mp3/voice/D1.42.mp3"
+  ],
+  "sound.voice.D1.43": [
+   "public/audio/opus/voice/D1.43.ogg",
+   "public/audio/mp3/voice/D1.43.mp3"
+  ],
+  "sound.voice.D1.44": [
+   "public/audio/opus/voice/D1.44.ogg",
+   "public/audio/mp3/voice/D1.44.mp3"
+  ],
+  "sound.voice.D1.45": [
+   "public/audio/opus/voice/D1.45.ogg",
+   "public/audio/mp3/voice/D1.45.mp3"
+  ],
+  "sound.voice.D1.46": [
+   "public/audio/opus/voice/D1.46.ogg",
+   "public/audio/mp3/voice/D1.46.mp3"
+  ],
+  "sound.voice.D1.47": [
+   "public/audio/opus/voice/D1.47.ogg",
+   "public/audio/mp3/voice/D1.47.mp3"
+  ],
+  "sound.voice.D1.56": [
+   "public/audio/opus/voice/D1.56.ogg",
+   "public/audio/mp3/voice/D1.56.mp3"
+  ],
+  "sound.voice.D1.57": [
+   "public/audio/opus/voice/D1.57.ogg",
+   "public/audio/mp3/voice/D1.57.mp3"
+  ],
+  "sound.voice.D1.58": [
+   "public/audio/opus/voice/D1.58.ogg",
+   "public/audio/mp3/voice/D1.58.mp3"
+  ],
+  "sound.voice.D1.59": [
+   "public/audio/opus/voice/D1.59.ogg",
+   "public/audio/mp3/voice/D1.59.mp3"
+  ],
+  "sound.voice.D1.60": [
+   "public/audio/opus/voice/D1.60.ogg",
+   "public/audio/mp3/voice/D1.60.mp3"
+  ],
+  "sound.voice.D1.79": [
+   "public/audio/opus/voice/D1.79.ogg",
+   "public/audio/mp3/voice/D1.79.mp3"
+  ],
+  "sound.voice.D1.80": [
+   "public/audio/opus/voice/D1.80.ogg",
+   "public/audio/mp3/voice/D1.80.mp3"
+  ],
+  "sound.voice.D1.81": [
+   "public/audio/opus/voice/D1.81.ogg",
+   "public/audio/mp3/voice/D1.81.mp3"
+  ],
+  "sound.voice.D1.82": [
+   "public/audio/opus/voice/D1.82.ogg",
+   "public/audio/mp3/voice/D1.82.mp3"
+  ],
+  "sound.voice.D1.99": [
+   "public/audio/opus/voice/D1.99.ogg",
+   "public/audio/mp3/voice/D1.99.mp3"
+  ],
+  "sound.voice.D1.100": [
+   "public/audio/opus/voice/D1.100.ogg",
+   "public/audio/mp3/voice/D1.100.mp3"
+  ],
+  "sound.voice.D1.105": [
+   "public/audio/opus/voice/D1.105.ogg",
+   "public/audio/mp3/voice/D1.105.mp3"
+  ],
+  "sound.voice.D1.106": [
+   "public/audio/opus/voice/D1.106.ogg",
+   "public/audio/mp3/voice/D1.106.mp3"
+  ],
+  "sound.voice.D1.107": [
+   "public/audio/opus/voice/D1.107.ogg",
+   "public/audio/mp3/voice/D1.107.mp3"
+  ],
+  "sound.voice.D1.124": [
+   "public/audio/opus/voice/D1.124.ogg",
+   "public/audio/mp3/voice/D1.124.mp3"
+  ],
+  "sound.voice.D1.125": [
+   "public/audio/opus/voice/D1.125.ogg",
+   "public/audio/mp3/voice/D1.125.mp3"
+  ],
+  "sound.voice.D1.126": [
+   "public/audio/opus/voice/D1.126.ogg",
+   "public/audio/mp3/voice/D1.126.mp3"
+  ],
+  "sound.voice.D1.127": [
+   "public/audio/opus/voice/D1.127.ogg",
+   "public/audio/mp3/voice/D1.127.mp3"
+  ],
+  "sound.voice.D1.149": [
+   "public/audio/opus/voice/D1.149.ogg",
+   "public/audio/mp3/voice/D1.149.mp3"
+  ],
+  "sound.voice.D1.150": [
+   "public/audio/opus/voice/D1.150.ogg",
+   "public/audio/mp3/voice/D1.150.mp3"
+  ],
+  "sound.voice.D1.154": [
+   "public/audio/opus/voice/D1.154.ogg",
+   "public/audio/mp3/voice/D1.154.mp3"
+  ],
+  "sound.voice.D1.155": [
+   "public/audio/opus/voice/D1.155.ogg",
+   "public/audio/mp3/voice/D1.155.mp3"
+  ],
+  "sound.voice.D1.156": [
+   "public/audio/opus/voice/D1.156.ogg",
+   "public/audio/mp3/voice/D1.156.mp3"
+  ],
+  "sound.voice.D1.157": [
+   "public/audio/opus/voice/D1.157.ogg",
+   "public/audio/mp3/voice/D1.157.mp3"
+  ],
+  "sound.voice.D1.158": [
+   "public/audio/opus/voice/D1.158.ogg",
+   "public/audio/mp3/voice/D1.158.mp3"
+  ],
+  "sound.voice.D1.159": [
+   "public/audio/opus/voice/D1.159.ogg",
+   "public/audio/mp3/voice/D1.159.mp3"
+  ],
+  "sound.voice.D1.164": [
+   "public/audio/opus/voice/D1.164.ogg",
+   "public/audio/mp3/voice/D1.164.mp3"
+  ],
+  "sound.voice.D1.165": [
+   "public/audio/opus/voice/D1.165.ogg",
+   "public/audio/mp3/voice/D1.165.mp3"
+  ],
+  "sound.voice.D1.166": [
+   "public/audio/opus/voice/D1.166.ogg",
+   "public/audio/mp3/voice/D1.166.mp3"
+  ],
+  "sound.voice.D2.01": [
+   "public/audio/opus/voice/D2.01.ogg",
+   "public/audio/mp3/voice/D2.01.mp3"
+  ],
+  "sound.voice.D2.02": [
+   "public/audio/opus/voice/D2.02.ogg",
+   "public/audio/mp3/voice/D2.02.mp3"
+  ],
+  "sound.voice.D2.03": [
+   "public/audio/opus/voice/D2.03.ogg",
+   "public/audio/mp3/voice/D2.03.mp3"
+  ],
+  "sound.voice.D2.04": [
+   "public/audio/opus/voice/D2.04.ogg",
+   "public/audio/mp3/voice/D2.04.mp3"
+  ],
+  "sound.voice.D2.05": [
+   "public/audio/opus/voice/D2.05.ogg",
+   "public/audio/mp3/voice/D2.05.mp3"
+  ],
+  "sound.voice.D2.06": [
+   "public/audio/opus/voice/D2.06.ogg",
+   "public/audio/mp3/voice/D2.06.mp3"
+  ],
+  "sound.voice.D2.07": [
+   "public/audio/opus/voice/D2.07.ogg",
+   "public/audio/mp3/voice/D2.07.mp3"
+  ],
+  "sound.voice.D2.08": [
+   "public/audio/opus/voice/D2.08.ogg",
+   "public/audio/mp3/voice/D2.08.mp3"
+  ],
+  "sound.voice.D2.09": [
+   "public/audio/opus/voice/D2.09.ogg",
+   "public/audio/mp3/voice/D2.09.mp3"
+  ],
+  "sound.voice.D2.10": [
+   "public/audio/opus/voice/D2.10.ogg",
+   "public/audio/mp3/voice/D2.10.mp3"
+  ],
+  "sound.voice.D2.11": [
+   "public/audio/opus/voice/D2.11.ogg",
+   "public/audio/mp3/voice/D2.11.mp3"
+  ],
+  "sound.voice.D2.12": [
+   "public/audio/opus/voice/D2.12.ogg",
+   "public/audio/mp3/voice/D2.12.mp3"
+  ],
+  "sound.voice.D2.29": [
+   "public/audio/opus/voice/D2.29.ogg",
+   "public/audio/mp3/voice/D2.29.mp3"
+  ],
+  "sound.voice.D2.30": [
+   "public/audio/opus/voice/D2.30.ogg",
+   "public/audio/mp3/voice/D2.30.mp3"
+  ],
+  "sound.voice.D2.31": [
+   "public/audio/opus/voice/D2.31.ogg",
+   "public/audio/mp3/voice/D2.31.mp3"
+  ],
+  "sound.voice.D2.32": [
+   "public/audio/opus/voice/D2.32.ogg",
+   "public/audio/mp3/voice/D2.32.mp3"
+  ],
+  "sound.voice.D2.33": [
+   "public/audio/opus/voice/D2.33.ogg",
+   "public/audio/mp3/voice/D2.33.mp3"
+  ],
+  "sound.voice.D2.34": [
+   "public/audio/opus/voice/D2.34.ogg",
+   "public/audio/mp3/voice/D2.34.mp3"
+  ],
+  "sound.voice.D2.35": [
+   "public/audio/opus/voice/D2.35.ogg",
+   "public/audio/mp3/voice/D2.35.mp3"
+  ],
+  "sound.voice.D2.36": [
+   "public/audio/opus/voice/D2.36.ogg",
+   "public/audio/mp3/voice/D2.36.mp3"
+  ],
+  "sound.voice.D2.37": [
+   "public/audio/opus/voice/D2.37.ogg",
+   "public/audio/mp3/voice/D2.37.mp3"
+  ],
+  "sound.voice.D2.38": [
+   "public/audio/opus/voice/D2.38.ogg",
+   "public/audio/mp3/voice/D2.38.mp3"
+  ],
+  "sound.voice.D2.39": [
+   "public/audio/opus/voice/D2.39.ogg",
+   "public/audio/mp3/voice/D2.39.mp3"
+  ],
+  "sound.voice.D2.40": [
+   "public/audio/opus/voice/D2.40.ogg",
+   "public/audio/mp3/voice/D2.40.mp3"
+  ],
+  "sound.voice.D2.41": [
+   "public/audio/opus/voice/D2.41.ogg",
+   "public/audio/mp3/voice/D2.41.mp3"
+  ],
+  "sound.voice.D2.57": [
+   "public/audio/opus/voice/D2.57.ogg",
+   "public/audio/mp3/voice/D2.57.mp3"
+  ],
+  "sound.voice.D2.58": [
+   "public/audio/opus/voice/D2.58.ogg",
+   "public/audio/mp3/voice/D2.58.mp3"
+  ],
+  "sound.voice.D2.59": [
+   "public/audio/opus/voice/D2.59.ogg",
+   "public/audio/mp3/voice/D2.59.mp3"
+  ],
+  "sound.voice.D2.60": [
+   "public/audio/opus/voice/D2.60.ogg",
+   "public/audio/mp3/voice/D2.60.mp3"
+  ],
+  "sound.voice.D2.61": [
+   "public/audio/opus/voice/D2.61.ogg",
+   "public/audio/mp3/voice/D2.61.mp3"
+  ],
+  "sound.voice.D2.62": [
+   "public/audio/opus/voice/D2.62.ogg",
+   "public/audio/mp3/voice/D2.62.mp3"
+  ],
+  "sound.voice.D2.63": [
+   "public/audio/opus/voice/D2.63.ogg",
+   "public/audio/mp3/voice/D2.63.mp3"
+  ],
+  "sound.voice.D2.64": [
+   "public/audio/opus/voice/D2.64.ogg",
+   "public/audio/mp3/voice/D2.64.mp3"
+  ],
+  "sound.voice.D2.65": [
+   "public/audio/opus/voice/D2.65.ogg",
+   "public/audio/mp3/voice/D2.65.mp3"
+  ],
+  "sound.voice.D2.66": [
+   "public/audio/opus/voice/D2.66.ogg",
+   "public/audio/mp3/voice/D2.66.mp3"
+  ],
+  "sound.voice.D2.67": [
+   "public/audio/opus/voice/D2.67.ogg",
+   "public/audio/mp3/voice/D2.67.mp3"
+  ],
+  "sound.voice.D2.68": [
+   "public/audio/opus/voice/D2.68.ogg",
+   "public/audio/mp3/voice/D2.68.mp3"
+  ],
+  "sound.voice.D2.69": [
+   "public/audio/opus/voice/D2.69.ogg",
+   "public/audio/mp3/voice/D2.69.mp3"
+  ],
+  "sound.voice.D2.70": [
+   "public/audio/opus/voice/D2.70.ogg",
+   "public/audio/mp3/voice/D2.70.mp3"
+  ],
+  "sound.voice.D2.71": [
+   "public/audio/opus/voice/D2.71.ogg",
+   "public/audio/mp3/voice/D2.71.mp3"
+  ],
+  "sound.voice.D2.72": [
+   "public/audio/opus/voice/D2.72.ogg",
+   "public/audio/mp3/voice/D2.72.mp3"
+  ],
+  "sound.voice.D2.73": [
+   "public/audio/opus/voice/D2.73.ogg",
+   "public/audio/mp3/voice/D2.73.mp3"
+  ],
+  "sound.voice.D2.74": [
+   "public/audio/opus/voice/D2.74.ogg",
+   "public/audio/mp3/voice/D2.74.mp3"
+  ],
+  "sound.voice.D2.75": [
+   "public/audio/opus/voice/D2.75.ogg",
+   "public/audio/mp3/voice/D2.75.mp3"
+  ],
+  "sound.voice.D2.76": [
+   "public/audio/opus/voice/D2.76.ogg",
+   "public/audio/mp3/voice/D2.76.mp3"
+  ],
+  "sound.voice.D2.77": [
+   "public/audio/opus/voice/D2.77.ogg",
+   "public/audio/mp3/voice/D2.77.mp3"
+  ],
+  "sound.voice.D2.78": [
+   "public/audio/opus/voice/D2.78.ogg",
+   "public/audio/mp3/voice/D2.78.mp3"
+  ],
+  "sound.voice.D2.79": [
+   "public/audio/opus/voice/D2.79.ogg",
+   "public/audio/mp3/voice/D2.79.mp3"
+  ],
+  "sound.voice.D2.80": [
+   "public/audio/opus/voice/D2.80.ogg",
+   "public/audio/mp3/voice/D2.80.mp3"
+  ],
+  "sound.voice.D2.81": [
+   "public/audio/opus/voice/D2.81.ogg",
+   "public/audio/mp3/voice/D2.81.mp3"
+  ],
+  "sound.voice.D2.82": [
+   "public/audio/opus/voice/D2.82.ogg",
+   "public/audio/mp3/voice/D2.82.mp3"
+  ],
+  "sound.voice.D2.83": [
+   "public/audio/opus/voice/D2.83.ogg",
+   "public/audio/mp3/voice/D2.83.mp3"
+  ],
+  "sound.voice.D2.84": [
+   "public/audio/opus/voice/D2.84.ogg",
+   "public/audio/mp3/voice/D2.84.mp3"
+  ],
+  "sound.voice.D2.97": [
+   "public/audio/opus/voice/D2.97.ogg",
+   "public/audio/mp3/voice/D2.97.mp3"
+  ],
+  "sound.voice.D2.98": [
+   "public/audio/opus/voice/D2.98.ogg",
+   "public/audio/mp3/voice/D2.98.mp3"
+  ],
+  "sound.voice.D2.99": [
+   "public/audio/opus/voice/D2.99.ogg",
+   "public/audio/mp3/voice/D2.99.mp3"
+  ],
+  "sound.voice.D2.100": [
+   "public/audio/opus/voice/D2.100.ogg",
+   "public/audio/mp3/voice/D2.100.mp3"
+  ],
+  "sound.voice.D2.101": [
+   "public/audio/opus/voice/D2.101.ogg",
+   "public/audio/mp3/voice/D2.101.mp3"
+  ],
+  "sound.voice.D2.102": [
+   "public/audio/opus/voice/D2.102.ogg",
+   "public/audio/mp3/voice/D2.102.mp3"
+  ],
+  "sound.voice.D2.103": [
+   "public/audio/opus/voice/D2.103.ogg",
+   "public/audio/mp3/voice/D2.103.mp3"
+  ],
+  "sound.voice.D2.104": [
+   "public/audio/opus/voice/D2.104.ogg",
+   "public/audio/mp3/voice/D2.104.mp3"
+  ],
+  "sound.voice.D2.105": [
+   "public/audio/opus/voice/D2.105.ogg",
+   "public/audio/mp3/voice/D2.105.mp3"
+  ],
+  "sound.voice.D2.106": [
+   "public/audio/opus/voice/D2.106.ogg",
+   "public/audio/mp3/voice/D2.106.mp3"
+  ],
+  "sound.voice.D2.107": [
+   "public/audio/opus/voice/D2.107.ogg",
+   "public/audio/mp3/voice/D2.107.mp3"
+  ],
+  "sound.voice.D2.108": [
+   "public/audio/opus/voice/D2.108.ogg",
+   "public/audio/mp3/voice/D2.108.mp3"
+  ],
+  "sound.voice.D2.109": [
+   "public/audio/opus/voice/D2.109.ogg",
+   "public/audio/mp3/voice/D2.109.mp3"
+  ],
+  "sound.voice.D2.110": [
+   "public/audio/opus/voice/D2.110.ogg",
+   "public/audio/mp3/voice/D2.110.mp3"
+  ],
+  "sound.voice.D2.111": [
+   "public/audio/opus/voice/D2.111.ogg",
+   "public/audio/mp3/voice/D2.111.mp3"
+  ],
+  "sound.voice.D2.112": [
+   "public/audio/opus/voice/D2.112.ogg",
+   "public/audio/mp3/voice/D2.112.mp3"
+  ],
+  "sound.voice.D2.113": [
+   "public/audio/opus/voice/D2.113.ogg",
+   "public/audio/mp3/voice/D2.113.mp3"
+  ],
+  "sound.voice.D2.114": [
+   "public/audio/opus/voice/D2.114.ogg",
+   "public/audio/mp3/voice/D2.114.mp3"
+  ],
+  "sound.voice.D3.01": [
+   "public/audio/opus/voice/D3.01.ogg",
+   "public/audio/mp3/voice/D3.01.mp3"
+  ],
+  "sound.voice.D3.04": [
+   "public/audio/opus/voice/D3.04.ogg",
+   "public/audio/mp3/voice/D3.04.mp3"
+  ],
+  "sound.voice.D3.07": [
+   "public/audio/opus/voice/D3.07.ogg",
+   "public/audio/mp3/voice/D3.07.mp3"
+  ],
+  "sound.voice.D3.08": [
+   "public/audio/opus/voice/D3.08.ogg",
+   "public/audio/mp3/voice/D3.08.mp3"
+  ],
+  "sound.voice.D3.09": [
+   "public/audio/opus/voice/D3.09.ogg",
+   "public/audio/mp3/voice/D3.09.mp3"
+  ],
+  "sound.voice.D3.10": [
+   "public/audio/opus/voice/D3.10.ogg",
+   "public/audio/mp3/voice/D3.10.mp3"
+  ],
+  "sound.voice.D3.14": [
+   "public/audio/opus/voice/D3.14.ogg",
+   "public/audio/mp3/voice/D3.14.mp3"
+  ],
+  "sound.voice.D3.14a": [
+   "public/audio/opus/voice/D3.14a.ogg",
+   "public/audio/mp3/voice/D3.14a.mp3"
+  ],
+  "sound.voice.D3.23": [
+   "public/audio/opus/voice/D3.23.ogg",
+   "public/audio/mp3/voice/D3.23.mp3"
+  ],
+  "sound.voice.D3.24": [
+   "public/audio/opus/voice/D3.24.ogg",
+   "public/audio/mp3/voice/D3.24.mp3"
+  ],
+  "sound.voice.D3.27": [
+   "public/audio/opus/voice/D3.27.ogg",
+   "public/audio/mp3/voice/D3.27.mp3"
+  ],
+  "sound.voice.D3.30": [
+   "public/audio/opus/voice/D3.30.ogg",
+   "public/audio/mp3/voice/D3.30.mp3"
+  ],
+  "sound.voice.D4.02": [
+   "public/audio/opus/voice/D4.02.ogg",
+   "public/audio/mp3/voice/D4.02.mp3"
+  ],
+  "sound.voice.D4.03": [
+   "public/audio/opus/voice/D4.03.ogg",
+   "public/audio/mp3/voice/D4.03.mp3"
+  ],
+  "sound.voice.D4.05": [
+   "public/audio/opus/voice/D4.05.ogg",
+   "public/audio/mp3/voice/D4.05.mp3"
+  ],
+  "sound.voice.D5.01": [
+   "public/audio/opus/voice/D5.01.ogg",
+   "public/audio/mp3/voice/D5.01.mp3"
+  ],
+  "sound.voice.D5.05": [
+   "public/audio/opus/voice/D5.05.ogg",
+   "public/audio/mp3/voice/D5.05.mp3"
+  ],
+  "sound.voice.D5.05a": [
+   "public/audio/opus/voice/D5.05a.ogg",
+   "public/audio/mp3/voice/D5.05a.mp3"
+  ],
+  "sound.voice.D5.08": [
+   "public/audio/opus/voice/D5.08.ogg",
+   "public/audio/mp3/voice/D5.08.mp3"
+  ],
+  "sound.voice.D5.08a": [
+   "public/audio/opus/voice/D5.08a.ogg",
+   "public/audio/mp3/voice/D5.08a.mp3"
+  ],
+  "sound.voice.E1.01": [
+   "public/audio/opus/voice/E1.01.ogg",
+   "public/audio/mp3/voice/E1.01.mp3"
+  ],
+  "sound.voice.E1.02": [
+   "public/audio/opus/voice/E1.02.ogg",
+   "public/audio/mp3/voice/E1.02.mp3"
+  ],
+  "sound.voice.E1.03": [
+   "public/audio/opus/voice/E1.03.ogg",
+   "public/audio/mp3/voice/E1.03.mp3"
+  ],
+  "sound.voice.E1.04": [
+   "public/audio/opus/voice/E1.04.ogg",
+   "public/audio/mp3/voice/E1.04.mp3"
+  ],
+  "sound.voice.E1.05": [
+   "public/audio/opus/voice/E1.05.ogg",
+   "public/audio/mp3/voice/E1.05.mp3"
+  ],
+  "sound.voice.E1.06": [
+   "public/audio/opus/voice/E1.06.ogg",
+   "public/audio/mp3/voice/E1.06.mp3"
+  ],
+  "sound.voice.E1.07": [
+   "public/audio/opus/voice/E1.07.ogg",
+   "public/audio/mp3/voice/E1.07.mp3"
+  ],
+  "sound.voice.E1.08": [
+   "public/audio/opus/voice/E1.08.ogg",
+   "public/audio/mp3/voice/E1.08.mp3"
+  ],
+  "sound.voice.E1.09": [
+   "public/audio/opus/voice/E1.09.ogg",
+   "public/audio/mp3/voice/E1.09.mp3"
+  ],
+  "sound.voice.E1.10": [
+   "public/audio/opus/voice/E1.10.ogg",
+   "public/audio/mp3/voice/E1.10.mp3"
+  ],
+  "sound.voice.E1.11": [
+   "public/audio/opus/voice/E1.11.ogg",
+   "public/audio/mp3/voice/E1.11.mp3"
+  ],
+  "sound.voice.E1.12": [
+   "public/audio/opus/voice/E1.12.ogg",
+   "public/audio/mp3/voice/E1.12.mp3"
+  ],
+  "sound.voice.E1.13": [
+   "public/audio/opus/voice/E1.13.ogg",
+   "public/audio/mp3/voice/E1.13.mp3"
+  ],
+  "sound.voice.E1.14": [
+   "public/audio/opus/voice/E1.14.ogg",
+   "public/audio/mp3/voice/E1.14.mp3"
+  ],
+  "sound.voice.E1.19": [
+   "public/audio/opus/voice/E1.19.ogg",
+   "public/audio/mp3/voice/E1.19.mp3"
+  ],
+  "sound.voice.E1.20": [
+   "public/audio/opus/voice/E1.20.ogg",
+   "public/audio/mp3/voice/E1.20.mp3"
+  ],
+  "sound.voice.E1.21": [
+   "public/audio/opus/voice/E1.21.ogg",
+   "public/audio/mp3/voice/E1.21.mp3"
+  ],
+  "sound.voice.E1.22": [
+   "public/audio/opus/voice/E1.22.ogg",
+   "public/audio/mp3/voice/E1.22.mp3"
+  ],
+  "sound.voice.E1.23": [
+   "public/audio/opus/voice/E1.23.ogg",
+   "public/audio/mp3/voice/E1.23.mp3"
+  ],
+  "sound.voice.E2.01": [
+   "public/audio/opus/voice/E2.01.ogg",
+   "public/audio/mp3/voice/E2.01.mp3"
+  ],
+  "sound.voice.E2.02": [
+   "public/audio/opus/voice/E2.02.ogg",
+   "public/audio/mp3/voice/E2.02.mp3"
+  ],
+  "sound.voice.E2.03": [
+   "public/audio/opus/voice/E2.03.ogg",
+   "public/audio/mp3/voice/E2.03.mp3"
+  ],
+  "sound.voice.E2.04": [
+   "public/audio/opus/voice/E2.04.ogg",
+   "public/audio/mp3/voice/E2.04.mp3"
+  ],
+  "sound.voice.E2.05": [
+   "public/audio/opus/voice/E2.05.ogg",
+   "public/audio/mp3/voice/E2.05.mp3"
+  ],
+  "sound.voice.E3.02": [
+   "public/audio/opus/voice/E3.02.ogg",
+   "public/audio/mp3/voice/E3.02.mp3"
+  ],
+  "sound.voice.E3.04": [
+   "public/audio/opus/voice/E3.04.ogg",
+   "public/audio/mp3/voice/E3.04.mp3"
+  ],
+  "sound.voice.E3.07": [
+   "public/audio/opus/voice/E3.07.ogg",
+   "public/audio/mp3/voice/E3.07.mp3"
+  ],
+  "sound.voice.E4.04": [
+   "public/audio/opus/voice/E4.04.ogg",
+   "public/audio/mp3/voice/E4.04.mp3"
+  ],
+  "sound.voice.E4.05": [
+   "public/audio/opus/voice/E4.05.ogg",
+   "public/audio/mp3/voice/E4.05.mp3"
+  ],
+  "sound.voice.E4.06": [
+   "public/audio/opus/voice/E4.06.ogg",
+   "public/audio/mp3/voice/E4.06.mp3"
+  ],
+  "sound.voice.E4.07": [
+   "public/audio/opus/voice/E4.07.ogg",
+   "public/audio/mp3/voice/E4.07.mp3"
+  ],
+  "sound.voice.E4.08": [
+   "public/audio/opus/voice/E4.08.ogg",
+   "public/audio/mp3/voice/E4.08.mp3"
+  ],
+  "sound.voice.E4.09": [
+   "public/audio/opus/voice/E4.09.ogg",
+   "public/audio/mp3/voice/E4.09.mp3"
+  ],
+  "sound.voice.E5.01": [
+   "public/audio/opus/voice/E5.01.ogg",
+   "public/audio/mp3/voice/E5.01.mp3"
+  ],
+  "sound.voice.E5.02": [
+   "public/audio/opus/voice/E5.02.ogg",
+   "public/audio/mp3/voice/E5.02.mp3"
+  ],
+  "sound.voice.E5.04": [
+   "public/audio/opus/voice/E5.04.ogg",
+   "public/audio/mp3/voice/E5.04.mp3"
+  ],
+  "sound.voice.E5.08": [
+   "public/audio/opus/voice/E5.08.ogg",
+   "public/audio/mp3/voice/E5.08.mp3"
+  ],
+  "sound.voice.E5.09": [
+   "public/audio/opus/voice/E5.09.ogg",
+   "public/audio/mp3/voice/E5.09.mp3"
+  ],
+  "sound.voice.E8.01": [
+   "public/audio/opus/voice/E8.01.ogg",
+   "public/audio/mp3/voice/E8.01.mp3"
+  ],
+  "sound.voice.E8.02": [
+   "public/audio/opus/voice/E8.02.ogg",
+   "public/audio/mp3/voice/E8.02.mp3"
+  ],
+  "sound.voice.E8.05": [
+   "public/audio/opus/voice/E8.05.ogg",
+   "public/audio/mp3/voice/E8.05.mp3"
+  ],
+  "sound.voice.E8.06": [
+   "public/audio/opus/voice/E8.06.ogg",
+   "public/audio/mp3/voice/E8.06.mp3"
+  ],
+  "sound.voice.E8.07": [
+   "public/audio/opus/voice/E8.07.ogg",
+   "public/audio/mp3/voice/E8.07.mp3"
+  ],
+  "sound.voice.E8.08": [
+   "public/audio/opus/voice/E8.08.ogg",
+   "public/audio/mp3/voice/E8.08.mp3"
+  ],
+  "sound.voice.E9.01": [
+   "public/audio/opus/voice/E9.01.ogg",
+   "public/audio/mp3/voice/E9.01.mp3"
+  ],
+  "sound.voice.E9.03": [
+   "public/audio/opus/voice/E9.03.ogg",
+   "public/audio/mp3/voice/E9.03.mp3"
+  ],
+  "sound.voice.E9.04": [
+   "public/audio/opus/voice/E9.04.ogg",
+   "public/audio/mp3/voice/E9.04.mp3"
+  ],
+  "sound.voice.E9.05": [
+   "public/audio/opus/voice/E9.05.ogg",
+   "public/audio/mp3/voice/E9.05.mp3"
+  ],
+  "sound.voice.F1.01": [
+   "public/audio/opus/voice/F1.01.ogg",
+   "public/audio/mp3/voice/F1.01.mp3"
+  ],
+  "sound.voice.F1.02": [
+   "public/audio/opus/voice/F1.02.ogg",
+   "public/audio/mp3/voice/F1.02.mp3"
+  ],
+  "sound.voice.F1.03": [
+   "public/audio/opus/voice/F1.03.ogg",
+   "public/audio/mp3/voice/F1.03.mp3"
+  ],
+  "sound.voice.F1.04": [
+   "public/audio/opus/voice/F1.04.ogg",
+   "public/audio/mp3/voice/F1.04.mp3"
+  ],
+  "sound.voice.F1.05": [
+   "public/audio/opus/voice/F1.05.ogg",
+   "public/audio/mp3/voice/F1.05.mp3"
+  ],
+  "sound.voice.F1.06": [
+   "public/audio/opus/voice/F1.06.ogg",
+   "public/audio/mp3/voice/F1.06.mp3"
+  ],
+  "sound.voice.F1.08": [
+   "public/audio/opus/voice/F1.08.ogg",
+   "public/audio/mp3/voice/F1.08.mp3"
+  ],
+  "sound.voice.F1.16": [
+   "public/audio/opus/voice/F1.16.ogg",
+   "public/audio/mp3/voice/F1.16.mp3"
+  ],
+  "sound.voice.F1.18": [
+   "public/audio/opus/voice/F1.18.ogg",
+   "public/audio/mp3/voice/F1.18.mp3"
+  ],
+  "sound.voice.F1.19": [
+   "public/audio/opus/voice/F1.19.ogg",
+   "public/audio/mp3/voice/F1.19.mp3"
+  ],
+  "sound.voice.F1.20": [
+   "public/audio/opus/voice/F1.20.ogg",
+   "public/audio/mp3/voice/F1.20.mp3"
+  ],
+  "sound.voice.F1.22": [
+   "public/audio/opus/voice/F1.22.ogg",
+   "public/audio/mp3/voice/F1.22.mp3"
+  ],
+  "sound.voice.F1.23": [
+   "public/audio/opus/voice/F1.23.ogg",
+   "public/audio/mp3/voice/F1.23.mp3"
+  ],
+  "sound.voice.F1.24": [
+   "public/audio/opus/voice/F1.24.ogg",
+   "public/audio/mp3/voice/F1.24.mp3"
+  ],
+  "sound.voice.F1.25": [
+   "public/audio/opus/voice/F1.25.ogg",
+   "public/audio/mp3/voice/F1.25.mp3"
+  ],
+  "sound.voice.F1.26": [
+   "public/audio/opus/voice/F1.26.ogg",
+   "public/audio/mp3/voice/F1.26.mp3"
+  ],
+  "sound.voice.F1.27": [
+   "public/audio/opus/voice/F1.27.ogg",
+   "public/audio/mp3/voice/F1.27.mp3"
+  ],
+  "sound.voice.F1.29": [
+   "public/audio/opus/voice/F1.29.ogg",
+   "public/audio/mp3/voice/F1.29.mp3"
+  ],
+  "sound.voice.F1.31": [
+   "public/audio/opus/voice/F1.31.ogg",
+   "public/audio/mp3/voice/F1.31.mp3"
+  ],
+  "sound.voice.F1.32": [
+   "public/audio/opus/voice/F1.32.ogg",
+   "public/audio/mp3/voice/F1.32.mp3"
+  ],
+  "sound.voice.F1.33": [
+   "public/audio/opus/voice/F1.33.ogg",
+   "public/audio/mp3/voice/F1.33.mp3"
+  ],
+  "sound.voice.F1.34": [
+   "public/audio/opus/voice/F1.34.ogg",
+   "public/audio/mp3/voice/F1.34.mp3"
+  ],
+  "sound.voice.F1.35": [
+   "public/audio/opus/voice/F1.35.ogg",
+   "public/audio/mp3/voice/F1.35.mp3"
+  ],
+  "sound.voice.F1.45": [
+   "public/audio/opus/voice/F1.45.ogg",
+   "public/audio/mp3/voice/F1.45.mp3"
+  ],
+  "sound.voice.G1.01": [
+   "public/audio/opus/voice/G1.01.ogg",
+   "public/audio/mp3/voice/G1.01.mp3"
+  ],
+  "sound.voice.G1.02": [
+   "public/audio/opus/voice/G1.02.ogg",
+   "public/audio/mp3/voice/G1.02.mp3"
+  ],
+  "sound.voice.G1.03": [
+   "public/audio/opus/voice/G1.03.ogg",
+   "public/audio/mp3/voice/G1.03.mp3"
+  ],
+  "sound.voice.G2.01": [
+   "public/audio/opus/voice/G2.01.ogg",
+   "public/audio/mp3/voice/G2.01.mp3"
+  ],
+  "sound.voice.G2.02": [
+   "public/audio/opus/voice/G2.02.ogg",
+   "public/audio/mp3/voice/G2.02.mp3"
+  ],
+  "sound.voice.G2.03": [
+   "public/audio/opus/voice/G2.03.ogg",
+   "public/audio/mp3/voice/G2.03.mp3"
+  ],
+  "sound.voice.G2.04": [
+   "public/audio/opus/voice/G2.04.ogg",
+   "public/audio/mp3/voice/G2.04.mp3"
+  ],
+  "sound.voice.G2.05": [
+   "public/audio/opus/voice/G2.05.ogg",
+   "public/audio/mp3/voice/G2.05.mp3"
+  ],
+  "sound.voice.G2.06": [
+   "public/audio/opus/voice/G2.06.ogg",
+   "public/audio/mp3/voice/G2.06.mp3"
+  ],
+  "sound.voice.G2.07": [
+   "public/audio/opus/voice/G2.07.ogg",
+   "public/audio/mp3/voice/G2.07.mp3"
+  ],
+  "sound.voice.G2.08": [
+   "public/audio/opus/voice/G2.08.ogg",
+   "public/audio/mp3/voice/G2.08.mp3"
+  ],
+  "sound.voice.G3.01": [
+   "public/audio/opus/voice/G3.01.ogg",
+   "public/audio/mp3/voice/G3.01.mp3"
+  ],
+  "sound.voice.G3.02": [
+   "public/audio/opus/voice/G3.02.ogg",
+   "public/audio/mp3/voice/G3.02.mp3"
+  ],
+  "sound.voice.G3.03": [
+   "public/audio/opus/voice/G3.03.ogg",
+   "public/audio/mp3/voice/G3.03.mp3"
+  ],
+  "sound.voice.G3.04": [
+   "public/audio/opus/voice/G3.04.ogg",
+   "public/audio/mp3/voice/G3.04.mp3"
+  ],
+  "sound.voice.G3.05": [
+   "public/audio/opus/voice/G3.05.ogg",
+   "public/audio/mp3/voice/G3.05.mp3"
+  ],
+  "sound.voice.G3.06": [
+   "public/audio/opus/voice/G3.06.ogg",
+   "public/audio/mp3/voice/G3.06.mp3"
+  ],
+  "sound.voice.G3.07": [
+   "public/audio/opus/voice/G3.07.ogg",
+   "public/audio/mp3/voice/G3.07.mp3"
+  ],
+  "sound.voice.G3.08": [
+   "public/audio/opus/voice/G3.08.ogg",
+   "public/audio/mp3/voice/G3.08.mp3"
+  ],
+  "sound.voice.G3.09": [
+   "public/audio/opus/voice/G3.09.ogg",
+   "public/audio/mp3/voice/G3.09.mp3"
+  ],
+  "sound.voice.G3.10": [
+   "public/audio/opus/voice/G3.10.ogg",
+   "public/audio/mp3/voice/G3.10.mp3"
+  ],
+  "sound.voice.G3.11": [
+   "public/audio/opus/voice/G3.11.ogg",
+   "public/audio/mp3/voice/G3.11.mp3"
+  ],
+  "sound.voice.G3.12": [
+   "public/audio/opus/voice/G3.12.ogg",
+   "public/audio/mp3/voice/G3.12.mp3"
+  ],
+  "sound.voice.G3.13": [
+   "public/audio/opus/voice/G3.13.ogg",
+   "public/audio/mp3/voice/G3.13.mp3"
+  ],
+  "sound.voice.G3.14": [
+   "public/audio/opus/voice/G3.14.ogg",
+   "public/audio/mp3/voice/G3.14.mp3"
+  ],
+  "sound.voice.G3.15": [
+   "public/audio/opus/voice/G3.15.ogg",
+   "public/audio/mp3/voice/G3.15.mp3"
+  ],
+  "sound.voice.G3.16": [
+   "public/audio/opus/voice/G3.16.ogg",
+   "public/audio/mp3/voice/G3.16.mp3"
+  ],
+  "sound.voice.G3.17": [
+   "public/audio/opus/voice/G3.17.ogg",
+   "public/audio/mp3/voice/G3.17.mp3"
+  ],
+  "sound.voice.G3.18": [
+   "public/audio/opus/voice/G3.18.ogg",
+   "public/audio/mp3/voice/G3.18.mp3"
+  ],
+  "sound.voice.G3.19": [
+   "public/audio/opus/voice/G3.19.ogg",
+   "public/audio/mp3/voice/G3.19.mp3"
+  ],
+  "sound.voice.G3.20": [
+   "public/audio/opus/voice/G3.20.ogg",
+   "public/audio/mp3/voice/G3.20.mp3"
+  ],
+  "sound.voice.G3.21": [
+   "public/audio/opus/voice/G3.21.ogg",
+   "public/audio/mp3/voice/G3.21.mp3"
+  ],
+  "sound.voice.G3.22": [
+   "public/audio/opus/voice/G3.22.ogg",
+   "public/audio/mp3/voice/G3.22.mp3"
+  ],
+  "sound.voice.G3.23": [
+   "public/audio/opus/voice/G3.23.ogg",
+   "public/audio/mp3/voice/G3.23.mp3"
+  ],
+  "sound.voice.G4.01": [
+   "public/audio/opus/voice/G4.01.ogg",
+   "public/audio/mp3/voice/G4.01.mp3"
+  ],
+  "sound.voice.G4.02": [
+   "public/audio/opus/voice/G4.02.ogg",
+   "public/audio/mp3/voice/G4.02.mp3"
+  ],
+  "sound.voice.G4.03": [
+   "public/audio/opus/voice/G4.03.ogg",
+   "public/audio/mp3/voice/G4.03.mp3"
+  ],
+  "sound.voice.G4.04": [
+   "public/audio/opus/voice/G4.04.ogg",
+   "public/audio/mp3/voice/G4.04.mp3"
+  ],
+  "sound.voice.G4.05": [
+   "public/audio/opus/voice/G4.05.ogg",
+   "public/audio/mp3/voice/G4.05.mp3"
+  ],
+  "sound.voice.G4.06": [
+   "public/audio/opus/voice/G4.06.ogg",
+   "public/audio/mp3/voice/G4.06.mp3"
+  ],
+  "sound.voice.G4.07": [
+   "public/audio/opus/voice/G4.07.ogg",
+   "public/audio/mp3/voice/G4.07.mp3"
+  ],
+  "sound.voice.G4.08": [
+   "public/audio/opus/voice/G4.08.ogg",
+   "public/audio/mp3/voice/G4.08.mp3"
+  ],
+  "sound.voice.G4.09": [
+   "public/audio/opus/voice/G4.09.ogg",
+   "public/audio/mp3/voice/G4.09.mp3"
+  ],
+  "sound.voice.G4.10": [
+   "public/audio/opus/voice/G4.10.ogg",
+   "public/audio/mp3/voice/G4.10.mp3"
+  ],
+  "sound.voice.G4.11": [
+   "public/audio/opus/voice/G4.11.ogg",
+   "public/audio/mp3/voice/G4.11.mp3"
+  ],
+  "sound.voice.G4.12": [
+   "public/audio/opus/voice/G4.12.ogg",
+   "public/audio/mp3/voice/G4.12.mp3"
+  ],
+  "sound.voice.G4.13": [
+   "public/audio/opus/voice/G4.13.ogg",
+   "public/audio/mp3/voice/G4.13.mp3"
+  ],
+  "sound.voice.G4.14": [
+   "public/audio/opus/voice/G4.14.ogg",
+   "public/audio/mp3/voice/G4.14.mp3"
+  ],
+  "sound.voice.G4.15": [
+   "public/audio/opus/voice/G4.15.ogg",
+   "public/audio/mp3/voice/G4.15.mp3"
+  ],
+  "sound.voice.G4.16": [
+   "public/audio/opus/voice/G4.16.ogg",
+   "public/audio/mp3/voice/G4.16.mp3"
+  ],
+  "sound.voice.G4.17": [
+   "public/audio/opus/voice/G4.17.ogg",
+   "public/audio/mp3/voice/G4.17.mp3"
+  ],
+  "sound.voice.G4.18": [
+   "public/audio/opus/voice/G4.18.ogg",
+   "public/audio/mp3/voice/G4.18.mp3"
+  ],
+  "sound.voice.G4.19": [
+   "public/audio/opus/voice/G4.19.ogg",
+   "public/audio/mp3/voice/G4.19.mp3"
+  ],
+  "sound.voice.G4.20": [
+   "public/audio/opus/voice/G4.20.ogg",
+   "public/audio/mp3/voice/G4.20.mp3"
+  ],
+  "sound.voice.G4.21": [
+   "public/audio/opus/voice/G4.21.ogg",
+   "public/audio/mp3/voice/G4.21.mp3"
+  ],
+  "sound.voice.G4.22": [
+   "public/audio/opus/voice/G4.22.ogg",
+   "public/audio/mp3/voice/G4.22.mp3"
+  ],
+  "sound.voice.G4.23": [
+   "public/audio/opus/voice/G4.23.ogg",
+   "public/audio/mp3/voice/G4.23.mp3"
+  ],
+  "sound.voice.G4.24": [
+   "public/audio/opus/voice/G4.24.ogg",
+   "public/audio/mp3/voice/G4.24.mp3"
+  ],
+  "sound.voice.G5.01": [
+   "public/audio/opus/voice/G5.01.ogg",
+   "public/audio/mp3/voice/G5.01.mp3"
+  ],
+  "sound.voice.G5.02": [
+   "public/audio/opus/voice/G5.02.ogg",
+   "public/audio/mp3/voice/G5.02.mp3"
+  ],
+  "sound.voice.G5.03": [
+   "public/audio/opus/voice/G5.03.ogg",
+   "public/audio/mp3/voice/G5.03.mp3"
+  ],
+  "sound.voice.G5.04": [
+   "public/audio/opus/voice/G5.04.ogg",
+   "public/audio/mp3/voice/G5.04.mp3"
+  ],
+  "sound.voice.G5.05": [
+   "public/audio/opus/voice/G5.05.ogg",
+   "public/audio/mp3/voice/G5.05.mp3"
+  ],
+  "sound.voice.G5.06": [
+   "public/audio/opus/voice/G5.06.ogg",
+   "public/audio/mp3/voice/G5.06.mp3"
+  ],
+  "sound.voice.G5.07": [
+   "public/audio/opus/voice/G5.07.ogg",
+   "public/audio/mp3/voice/G5.07.mp3"
+  ],
+  "sound.voice.G5.08": [
+   "public/audio/opus/voice/G5.08.ogg",
+   "public/audio/mp3/voice/G5.08.mp3"
+  ],
+  "sound.voice.G5.09": [
+   "public/audio/opus/voice/G5.09.ogg",
+   "public/audio/mp3/voice/G5.09.mp3"
+  ],
+  "sound.voice.G5.10": [
+   "public/audio/opus/voice/G5.10.ogg",
+   "public/audio/mp3/voice/G5.10.mp3"
+  ],
+  "sound.voice.G5.11": [
+   "public/audio/opus/voice/G5.11.ogg",
+   "public/audio/mp3/voice/G5.11.mp3"
+  ],
+  "sound.voice.G5.12": [
+   "public/audio/opus/voice/G5.12.ogg",
+   "public/audio/mp3/voice/G5.12.mp3"
+  ],
+  "sound.voice.G5.13": [
+   "public/audio/opus/voice/G5.13.ogg",
+   "public/audio/mp3/voice/G5.13.mp3"
+  ],
+  "sound.voice.G5.14": [
+   "public/audio/opus/voice/G5.14.ogg",
+   "public/audio/mp3/voice/G5.14.mp3"
+  ],
+  "sound.voice.G5.15": [
+   "public/audio/opus/voice/G5.15.ogg",
+   "public/audio/mp3/voice/G5.15.mp3"
+  ],
+  "sound.voice.G5.16": [
+   "public/audio/opus/voice/G5.16.ogg",
+   "public/audio/mp3/voice/G5.16.mp3"
+  ],
+  "sound.voice.G5.17": [
+   "public/audio/opus/voice/G5.17.ogg",
+   "public/audio/mp3/voice/G5.17.mp3"
+  ],
+  "sound.voice.H1.01": [
+   "public/audio/opus/voice/H1.01.ogg",
+   "public/audio/mp3/voice/H1.01.mp3"
+  ],
+  "sound.voice.H1.02": [
+   "public/audio/opus/voice/H1.02.ogg",
+   "public/audio/mp3/voice/H1.02.mp3"
+  ],
+  "sound.voice.H1.03": [
+   "public/audio/opus/voice/H1.03.ogg",
+   "public/audio/mp3/voice/H1.03.mp3"
+  ],
+  "sound.voice.H1.04": [
+   "public/audio/opus/voice/H1.04.ogg",
+   "public/audio/mp3/voice/H1.04.mp3"
+  ],
+  "sound.voice.H1.05": [
+   "public/audio/opus/voice/H1.05.ogg",
+   "public/audio/mp3/voice/H1.05.mp3"
+  ],
+  "sound.voice.H1.06": [
+   "public/audio/opus/voice/H1.06.ogg",
+   "public/audio/mp3/voice/H1.06.mp3"
+  ],
+  "sound.voice.H1.07": [
+   "public/audio/opus/voice/H1.07.ogg",
+   "public/audio/mp3/voice/H1.07.mp3"
+  ],
+  "sound.voice.H1.08": [
+   "public/audio/opus/voice/H1.08.ogg",
+   "public/audio/mp3/voice/H1.08.mp3"
+  ],
+  "sound.voice.H1.09": [
+   "public/audio/opus/voice/H1.09.ogg",
+   "public/audio/mp3/voice/H1.09.mp3"
+  ],
+  "sound.voice.H1.10": [
+   "public/audio/opus/voice/H1.10.ogg",
+   "public/audio/mp3/voice/H1.10.mp3"
+  ],
+  "sound.voice.H1.11": [
+   "public/audio/opus/voice/H1.11.ogg",
+   "public/audio/mp3/voice/H1.11.mp3"
+  ],
+  "sound.voice.H1.12": [
+   "public/audio/opus/voice/H1.12.ogg",
+   "public/audio/mp3/voice/H1.12.mp3"
+  ],
+  "sound.voice.H1.13": [
+   "public/audio/opus/voice/H1.13.ogg",
+   "public/audio/mp3/voice/H1.13.mp3"
+  ],
+  "sound.voice.H1.14": [
+   "public/audio/opus/voice/H1.14.ogg",
+   "public/audio/mp3/voice/H1.14.mp3"
+  ],
+  "sound.voice.H1.15": [
+   "public/audio/opus/voice/H1.15.ogg",
+   "public/audio/mp3/voice/H1.15.mp3"
+  ],
+  "sound.voice.H1.16": [
+   "public/audio/opus/voice/H1.16.ogg",
+   "public/audio/mp3/voice/H1.16.mp3"
+  ],
+  "sound.voice.H1.17": [
+   "public/audio/opus/voice/H1.17.ogg",
+   "public/audio/mp3/voice/H1.17.mp3"
+  ],
+  "sound.voice.H2.01": [
+   "public/audio/opus/voice/H2.01.ogg",
+   "public/audio/mp3/voice/H2.01.mp3"
+  ],
+  "sound.voice.H2.02": [
+   "public/audio/opus/voice/H2.02.ogg",
+   "public/audio/mp3/voice/H2.02.mp3"
+  ],
+  "sound.voice.H2.03": [
+   "public/audio/opus/voice/H2.03.ogg",
+   "public/audio/mp3/voice/H2.03.mp3"
+  ],
+  "sound.voice.H2.04": [
+   "public/audio/opus/voice/H2.04.ogg",
+   "public/audio/mp3/voice/H2.04.mp3"
+  ],
+  "sound.voice.H2.05": [
+   "public/audio/opus/voice/H2.05.ogg",
+   "public/audio/mp3/voice/H2.05.mp3"
+  ],
+  "sound.voice.H2.06": [
+   "public/audio/opus/voice/H2.06.ogg",
+   "public/audio/mp3/voice/H2.06.mp3"
+  ],
+  "sound.voice.H2.07": [
+   "public/audio/opus/voice/H2.07.ogg",
+   "public/audio/mp3/voice/H2.07.mp3"
+  ],
+  "sound.voice.H2.08": [
+   "public/audio/opus/voice/H2.08.ogg",
+   "public/audio/mp3/voice/H2.08.mp3"
+  ],
+  "sound.table.fingertap": [
+   "public/audio/opus/sfx/table.fingertap.ogg",
+   "public/audio/mp3/sfx/table.fingertap.mp3"
+  ]
+ }
+}

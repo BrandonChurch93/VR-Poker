@@ -453,17 +453,19 @@ const page: Page = {
       const wBeforeSit = api.state() as World | null;
       if (wBeforeSit) await waitForButtonLines(wBeforeSit, sound);
     }
+    let refused = false;
     if (requestedSession) {
       // The session was asked for from the press. Where the browser refuses it the night is played on the page, with mouse hands.
       try {
         await api.headset.start({ requestSession: () => requestedSession });
       } catch (e) {
         console.warn(`VR Poker: ${copy.seated.noSession} ${e instanceof Error ? e.message : String(e)}`);
+        refused = true;
       }
     }
     api.sit();
     const w = api.state() as World;
-    return { seed: w.seed, nightNumber: (w.talk?.memory.nightsPlayed ?? 0) + 1 };
+    return { seed: w.seed, nightNumber: (w.talk?.memory.nightsPlayed ?? 0) + 1, sessionRefused: refused };
   },
   onSessionEnd(listener) {
     sessionEnded.push(listener);
