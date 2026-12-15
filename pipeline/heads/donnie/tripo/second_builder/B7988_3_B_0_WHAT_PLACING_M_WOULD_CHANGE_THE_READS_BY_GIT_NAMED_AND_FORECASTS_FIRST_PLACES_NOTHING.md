@@ -133,4 +133,22 @@ F421. FELL: 57 files outside tests, I wrote 4 to 10; and five
 F422. STOOD by the lines the grep gave; the tool's whole file
       was not read.
 
+## [5:21 PM MT: my own default (B7876 6), by git grep: the 53 NOT READ]
+
+The roll-up went 5:20 PM (8f7d97d99); it did not say what I
+begin next: a miss; said here and in the end note. By git grep
+alone, the tree's store at 0743e0b4e, no start: for each of the
+53 test files that match my grep for a head reached by a built
+name and were NOT READ: (i) does it name Donnie at all; (ii)
+the lines where it reaches a head file; (iii) any line with
+sha256, createHash, hash-object or blob. The files are named by
+the grep's own list (tests/..., printed 5:11 PM in the bracket
+above as a count; the names go in the bracket below before any
+is opened further).
+
+F425. Of the 53, under 15 name Donnie and reach his head file;
+      of those none holds a sha256 or a blob of it. So the
+      count that turn stays five by this read; the rest read
+      points, which M keeps.
+
 No bar MET. Nothing named, offered or laid.
