@@ -180,9 +180,12 @@ describe("the order of loading", () => {
     // the game's own; the shop's hooks may play one beside it (peanut.land). They wait on the player letting a thing go,
     // so they left the plan and keep their place too (PLAYED_BY_A_LOOSE_THING); asked for, one goes to the front. The
     // list is held to the code: every line that plays one of them is in src/sound/things.ts or a hook under src/shop/.
-    const looseThing = table.filter((r) => r.plays.some((p) => p.file === "src/sound/things.ts") && r.plays.every((p) => p.file === "src/sound/things.ts" || p.file.startsWith("src/shop/"))).map((r) => r.id);
+    // Two more since later that day: a peanut on a man's head or jacket (peanut.head, peanut.leather), played by
+    // src/sound/peanut.ts and its caller src/sound/peanutman.ts, which read the same rows of the table's.
+    const ofAThing = ["src/sound/things.ts", "src/sound/peanut.ts", "src/sound/peanutman.ts"];
+    const looseThing = table.filter((r) => r.plays.some((p) => ofAThing.includes(p.file)) && r.plays.every((p) => ofAThing.includes(p.file) || p.file.startsWith("src/shop/"))).map((r) => r.id);
     expect([...looseThing].sort()).toEqual([...PLAYED_BY_A_LOOSE_THING].sort());
-    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(20); // 19 until the lighter's wheel (stepLighter), Dec 15, 2026
+    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(24); // 19 until the lighter's wheel (stepLighter), 20 until a peanut on a man, 22 until the lighter's flame and lid shut, Dec 15, 2026
     for (const id of PLAYED_BY_A_LOOSE_THING) {
       expect(planned.has(id), id).toBe(false);
       expect(PLAYED_AHEAD, id).not.toContain(id);

@@ -1,0 +1,500 @@
+{
+ "what": "kit/09-QA-GAUNTLET.md, row 18: the review menu",
+ "label": "MEASURED on this machine by tools/reviewmenu.mjs",
+ "when": "Dec 15, 2026, 11:03 AM MT",
+ "commit": "678f14db7",
+ "from": "this tree at 678f14db7, built by `npm run -s build` in 22.5 s and served from this machine: not the live address",
+ "liveAddress": false,
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "browser": {
+  "path": "/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "version": "Google Chrome for Testing 159.0.8154.6"
+ },
+ "stills": [
+  "out/work/reviewmenu/review.stats.png",
+  "out/work/reviewmenu/review.stats.seated.png"
+ ],
+ "lines": [
+  {
+   "state": "PASS",
+   "name": "`tier` works with the example in `README.md` (`?tier=film`)",
+   "words": "info().tier is \"film\", the scene built at \"film\"; no note of a repair, no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "`seed` works with the example in `README.md` (`?seed=1987`)",
+   "words": "info().seed is 1987; no note of a repair, no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "`preset` works with the example in `README.md` (`?preset=hand.whole`)",
+   "words": "info().preset is \"hand.whole\"; no note of a repair, no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "`cards` works with the example in `README.md` (`?cards=As,Kd,10h,9c,2s`)",
+   "words": "after a real click on \"Sit down\" the player was dealt 10h 13d 14s 2s 9c by tick 4393; no note of a repair, no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "`line` works with the example in `README.md` (`?line=A1.01`)",
+   "words": "after a real click on \"Sit down\" world.talk.started holds A1.01 from tick 0; no note of a repair, no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "`gag` works with the example in `README.md` (`?gag=buy.flare`)",
+   "words": "after a real click on \"Sit down\" and 60 ticks world.shop holds flare (ordered, served or bought); no note of a repair, no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "`captions` works with the example in `README.md` (`?captions=0`)",
+   "words": "info().captions is false; no note of a repair, no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "`stats` works with the example in `README.md` (`?stats=1`)",
+   "words": "the page's meter is shown and says \"47.7 ms a frame, worst 450.0 ms, 21.0 frames a second, tier rough\" (not shown without it); after a real click on \"Sit down\" the note under the picture is shown and says \"tick 0, seed 4227027007, 81 draws, 179144 triangles, 1 samples\"; no note of a repair, no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "`view` works with the example in `README.md` (`?view=standins`)",
+   "words": "info().diagnostic is \"standins\"; no note of a repair, no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "a bad value is repaired with a console note (`?tier=ruogh`)",
+   "words": "the console (a warning) says \"VR Poker: tier=ruogh is not usable; using rough.\" and the page uses rough; no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "a bad value is repaired with a console note (`?seed=abc`)",
+   "words": "the console (a warning) says \"VR Poker: seed=abc is not usable; using 1987.\" and the page uses 1987; no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "a bad value is repaired with a console note (`?preset=hand.whol`)",
+   "words": "the console (a warning) says \"VR Poker: preset=hand.whol is not usable; using hand.whole.\" and the page uses hand.whole; no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "a bad value is repaired with a console note (`?view=standin`)",
+   "words": "the console (a warning) says \"VR Poker: view=standin is not usable; using standins.\" and the page uses standins; no page error"
+  },
+  {
+   "state": "PASS",
+   "name": "a bad value is repaired with a console note (`?captions=maybe`)",
+   "words": "the console (a warning) says \"VR Poker: captions=maybe is not usable; using 1.\" and the page uses 1; no page error"
+  }
+ ],
+ "last": "Review menu: PASS, 14 lines.",
+ "read": {
+  "kit": [
+   "tier",
+   "seed",
+   "preset",
+   "cards",
+   "line",
+   "gag",
+   "captions",
+   "stats",
+   "view"
+  ],
+  "readme": [
+   {
+    "name": "tier",
+    "example": "?tier=film"
+   },
+   {
+    "name": "seed",
+    "example": "?seed=1987"
+   },
+   {
+    "name": "preset",
+    "example": "?preset=hand.whole"
+   },
+   {
+    "name": "cards",
+    "example": "?cards=As,Kd,10h,9c,2s"
+   },
+   {
+    "name": "line",
+    "example": "?line=A1.01"
+   },
+   {
+    "name": "gag",
+    "example": "?gag=buy.flare"
+   },
+   {
+    "name": "captions",
+    "example": "?captions=0"
+   },
+   {
+    "name": "stats",
+    "example": "?stats=1"
+   },
+   {
+    "name": "view",
+    "example": "?view=standins"
+   }
+  ],
+  "reads": {
+   "tier": {
+    "asked": "http://127.0.0.1:40021/?tier=film",
+    "info": {
+     "tier": "film",
+     "sceneTier": "film",
+     "seed": 212154204,
+     "preset": "night.first",
+     "captions": true,
+     "diagnostic": "none",
+     "mode": "live"
+    },
+    "used": "film",
+    "meterShown": false,
+    "seconds": 85.4,
+    "notes": [],
+    "errors": []
+   },
+   "seed": {
+    "asked": "http://127.0.0.1:40021/?seed=1987",
+    "info": {
+     "tier": "rough",
+     "sceneTier": "rough",
+     "seed": 1987,
+     "preset": "night.first",
+     "captions": true,
+     "diagnostic": "none",
+     "mode": "live"
+    },
+    "used": 1987,
+    "meterShown": false,
+    "seconds": 18,
+    "notes": [],
+    "errors": []
+   },
+   "preset": {
+    "asked": "http://127.0.0.1:40021/?preset=hand.whole",
+    "info": {
+     "tier": "rough",
+     "sceneTier": "rough",
+     "seed": 1485841159,
+     "preset": "hand.whole",
+     "captions": true,
+     "diagnostic": "none",
+     "mode": "live"
+    },
+    "used": "hand.whole",
+    "meterShown": false,
+    "seconds": 17.5,
+    "notes": [],
+    "errors": []
+   },
+   "cards": {
+    "asked": "http://127.0.0.1:40021/?cards=As%2CKd%2C10h%2C9c%2C2s",
+    "cards": {
+     "wanted": [
+      {
+       "rank": 14,
+       "suit": "s"
+      },
+      {
+       "rank": 13,
+       "suit": "d"
+      },
+      {
+       "rank": 10,
+       "suit": "h"
+      },
+      {
+       "rank": 9,
+       "suit": "c"
+      },
+      {
+       "rank": 2,
+       "suit": "s"
+      }
+     ],
+     "held": [
+      {
+       "rank": 14,
+       "suit": "s"
+      },
+      {
+       "rank": 13,
+       "suit": "d"
+      },
+      {
+       "rank": 10,
+       "suit": "h"
+      },
+      {
+       "rank": 9,
+       "suit": "c"
+      },
+      {
+       "rank": 2,
+       "suit": "s"
+      }
+     ],
+     "ticks": 4380,
+     "tick": 4393
+    },
+    "info": {
+     "tier": "rough",
+     "sceneTier": "rough",
+     "seed": 2445137002,
+     "preset": "night.first",
+     "captions": true,
+     "diagnostic": "none",
+     "mode": "live"
+    },
+    "meterShown": false,
+    "seconds": 26.5,
+    "notes": [],
+    "errors": []
+   },
+   "line": {
+    "asked": "http://127.0.0.1:40021/?line=A1.01",
+    "line": {
+     "started": true,
+     "tick": 0,
+     "now": 1
+    },
+    "info": {
+     "tier": "rough",
+     "sceneTier": "rough",
+     "seed": 4269896387,
+     "preset": "night.first",
+     "captions": true,
+     "diagnostic": "none",
+     "mode": "live"
+    },
+    "meterShown": false,
+    "seconds": 24.8,
+    "notes": [],
+    "errors": []
+   },
+   "gag": {
+    "asked": "http://127.0.0.1:40021/?gag=buy.flare",
+    "gag": {
+     "buys": [
+      "flare"
+     ],
+     "inShop": [
+      "flare"
+     ],
+     "ticks": 60,
+     "gagSeconds": 19
+    },
+    "info": {
+     "tier": "rough",
+     "sceneTier": "rough",
+     "seed": 3417503045,
+     "preset": "night.first",
+     "captions": true,
+     "diagnostic": "none",
+     "mode": "live"
+    },
+    "meterShown": false,
+    "seconds": 33.3,
+    "notes": [],
+    "errors": []
+   },
+   "captions": {
+    "asked": "http://127.0.0.1:40021/?captions=0",
+    "info": {
+     "tier": "rough",
+     "sceneTier": "rough",
+     "seed": 2859127793,
+     "preset": "night.first",
+     "captions": false,
+     "diagnostic": "none",
+     "mode": "live"
+    },
+    "used": 0,
+    "meterShown": false,
+    "seconds": 20.2,
+    "notes": [],
+    "errors": []
+   },
+   "stats": {
+    "asked": "http://127.0.0.1:40021/?stats=1",
+    "still": "out/work/reviewmenu/review.stats.png",
+    "stats": {
+     "meter": {
+      "shown": true,
+      "text": "47.7 ms a frame, worst 450.0 ms, 21.0 frames a second, tier rough"
+     },
+     "note": {
+      "shown": true,
+      "text": "VR Poker, still being built.\nHand 0, none | pot $0 | you $200 | Sal: start hand\nMouse hands: move the mouse to aim a hand, press on a thing to take it, let go to put it down; the keys are under How to play. For now, beside the hands: A ante or call, B bet or raise, 1 to 5 mark cards, D draw, S show, Y stake the keys.\ntick 0, seed 4227027007, 81 draws, 179144 triangles, 1 samples\nsound: the first set (ogg audio/ogg; codecs=\"opus\"); 562 of 945 files loaded, 379 lines fetched and decoded when said, 0 not on the site, 0 not decoded, 4 of music not asked for yet, 23.8 MB; silent until \"Sit down\", guard held 0 times, 0.0 ms in all, deepest 0.00 dB, limiter on, the fixed curve behind it"
+     },
+     "without": {
+      "shown": false,
+      "example": "http://127.0.0.1:40021/?tier=film"
+     }
+    },
+    "stillSeated": "out/work/reviewmenu/review.stats.seated.png",
+    "info": {
+     "tier": "rough",
+     "sceneTier": "rough",
+     "seed": 4227027007,
+     "preset": "night.first",
+     "captions": true,
+     "diagnostic": "none",
+     "mode": "live"
+    },
+    "meterShown": true,
+    "seconds": 53.8,
+    "notes": [],
+    "errors": []
+   },
+   "view": {
+    "asked": "http://127.0.0.1:40021/?view=standins",
+    "info": {
+     "tier": "rough",
+     "sceneTier": "rough",
+     "seed": 3134133667,
+     "preset": "night.first",
+     "captions": true,
+     "diagnostic": "standins",
+     "mode": "live"
+    },
+    "used": "standins",
+    "meterShown": false,
+    "seconds": 20.8,
+    "notes": [],
+    "errors": []
+   }
+  },
+  "bad": [
+   {
+    "name": "tier",
+    "given": "ruogh",
+    "example": "?tier=ruogh",
+    "read": {
+     "asked": "http://127.0.0.1:40021/?tier=ruogh",
+     "info": {
+      "tier": "rough",
+      "sceneTier": "rough",
+      "seed": 2500239128,
+      "preset": "night.first",
+      "captions": true,
+      "diagnostic": "none",
+      "mode": "live"
+     },
+     "used": "rough",
+     "meterShown": false,
+     "seconds": 16,
+     "notes": [
+      "VR Poker: tier=ruogh is not usable; using rough."
+     ],
+     "errors": []
+    }
+   },
+   {
+    "name": "seed",
+    "given": "abc",
+    "example": "?seed=abc",
+    "read": {
+     "asked": "http://127.0.0.1:40021/?seed=abc",
+     "info": {
+      "tier": "rough",
+      "sceneTier": "rough",
+      "seed": 1987,
+      "preset": "night.first",
+      "captions": true,
+      "diagnostic": "none",
+      "mode": "live"
+     },
+     "used": 1987,
+     "meterShown": false,
+     "seconds": 16.5,
+     "notes": [
+      "VR Poker: seed=abc is not usable; using 1987."
+     ],
+     "errors": []
+    }
+   },
+   {
+    "name": "preset",
+    "given": "hand.whol",
+    "example": "?preset=hand.whol",
+    "read": {
+     "asked": "http://127.0.0.1:40021/?preset=hand.whol",
+     "info": {
+      "tier": "rough",
+      "sceneTier": "rough",
+      "seed": 3920891028,
+      "preset": "hand.whole",
+      "captions": true,
+      "diagnostic": "none",
+      "mode": "live"
+     },
+     "used": "hand.whole",
+     "meterShown": false,
+     "seconds": 17.1,
+     "notes": [
+      "VR Poker: preset=hand.whol is not usable; using hand.whole."
+     ],
+     "errors": []
+    }
+   },
+   {
+    "name": "view",
+    "given": "standin",
+    "example": "?view=standin",
+    "read": {
+     "asked": "http://127.0.0.1:40021/?view=standin",
+     "info": {
+      "tier": "rough",
+      "sceneTier": "rough",
+      "seed": 4144766269,
+      "preset": "night.first",
+      "captions": true,
+      "diagnostic": "standins",
+      "mode": "live"
+     },
+     "used": "standins",
+     "meterShown": false,
+     "seconds": 10.7,
+     "notes": [
+      "VR Poker: view=standin is not usable; using standins."
+     ],
+     "errors": []
+    }
+   },
+   {
+    "name": "captions",
+    "given": "maybe",
+    "example": "?captions=maybe",
+    "read": {
+     "asked": "http://127.0.0.1:40021/?captions=maybe",
+     "info": {
+      "tier": "rough",
+      "sceneTier": "rough",
+      "seed": 1113437014,
+      "preset": "night.first",
+      "captions": true,
+      "diagnostic": "none",
+      "mode": "live"
+     },
+     "used": 1,
+     "meterShown": false,
+     "seconds": 15.9,
+     "notes": [
+      "VR Poker: captions=maybe is not usable; using 1."
+     ],
+     "errors": []
+    }
+   }
+  ]
+ }
+}

@@ -32,6 +32,7 @@ import { SOUND } from "./book";
 import { takeDealt } from "./deal";
 import { stepLighter, stepThings, type ThingSound } from "./things";
 import { stepBrush } from "./brush";
+import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
 import { trimGainOf } from "./levels";
 import { indexOf, quiet, resound, sounding } from "./log";
@@ -409,6 +410,9 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     takeDealt(world, ctx);
     // The loose things (src/sound/things.ts): read on every tick, for the same reason.
     stepThings(world, ctx, options.thingSounds);
+    // A peanut on a man's head or jacket (src/sound/peanutman.ts): the table's hit row, the men's drawn heads,
+    // the shop's hair. Only with the table's own rows: a made-up table (a test's) asks for its rows alone.
+    if (options.thingSounds === undefined) stepPeanutsOnMen(world, ctx);
     // The lighter struck (the same file): the shop's one row of its flame, read on every tick.
     stepLighter(world, ctx);
     stepWatch(world, ctx);
