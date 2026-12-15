@@ -67,3 +67,10 @@
 - MEASURED on 8899b323 otherwise: 116 files, the 2 old reds only (scene.donnie.mouth-inside film lower row; tools.media clip row).
 - MEASURED: scratch/joiner-n10-candidate fe82f60bc186 = cb27236b + gates bac7d0b1, second table dcf7b2c1, shop ce6e81dd (the rocket's low row at x 0.3), third reader f2e4da78ea (the lighter, re-cut), sound c4e19e33. Build exit 0; make-parts --check exit 0; parts that pass 1,472 of 1,838. 119 files queued; at this hour 47 run: 45 exit 0, the two Donnie world files red as on the top.
 - A headset: UNKNOWN.
+
+## 6:17 AM MT: the top pushed at fe82f60b
+- MEASURED: agent/whole-game-upper = fe82f60bc186396e4a4ebdc9b8a197d499cfaa7e, a fast-forward of cb27236b: gates bac7d0b1, second table dcf7b2c1, shop ce6e81dd, third reader f2e4da78ea, sound c4e19e33. Approved guard 0 lines, 15 OK.
+- MEASURED on it: 119 test files, 115 exit 0; 1,251 passed, 5 failed, 1 expected fail. The 5 red rows are red on cb27236b too: world.donnie.sockets 1 (rough sockL 7.79, bar 8), world.donnie.eyewhite 2, scene.donnie.mouth-inside 1, tools.media 1 (the machine's disk).
+- MEASURED: make-parts --check exit 0 (366 stand-in rows); parts that pass 1,472 of 1,838.
+- In test: scratch/joiner-n11-candidate 11c25ea0 (sound 38f2df70, gates 8735aa9b8); 125 files queued.
+- Held: Donnie's head's mends 3 and 4; dec71767d with the lead. A headset: UNKNOWN.
