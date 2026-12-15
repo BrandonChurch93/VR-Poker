@@ -8,6 +8,8 @@
 // `dealt` rows, src/sound/deal.ts), and writes the sound at the row's own place, its force from the row's
 // own speed. Nothing is made on a tick with no such row, and nothing is kept between ticks: what is
 // remembered is the log itself (`once`).
+// One sound more is no row of the table's but the thing itself: a peanut made in the bowl on this tick
+// (`takenFromTheBowl`, peanut.bowl: "fingers in the peanut bowl").
 //
 // WHAT IS NOT HERE, and why:
 //   money on the felt      the table says it (money.drop). No row below names a roll, a stack or a bill.
@@ -15,6 +17,8 @@
 //                          catch.palm). A second sound for the same hit is not written here; whether a
 //                          peanut on a head should be peanut.head (src/sound/peanut.ts) is the shop's line.
 //   a thing that breaks    the table breaks nothing yet (bottle.smash, glass.smash, beer.smash wait).
+//   the ranking card       MEASURED: let go over the felt it goes home by a way and the table says no row,
+//                          so card.ranking ("picked up or put down") waits on a row of the table's.
 //   the player's own glass MEASURED (tests/sound.things.test.ts): let go, it goes to its place by a way
 //                          of the table and no row is said, so it stays silent here. A second glass, a
 //                          man's glass that is knocked and every other loose thing fall free and are said.
@@ -51,6 +55,8 @@ const TOPS = ["felt", "rail", "side table", "crate"] as const;
 const WOOD = ["rail", "side table", "crate"] as const;
 /** The small metal things of the table (the list's own words: "the lighter, or another small metal thing"). */
 const SMALL_METAL = ["lighter", "cigar_cutter", "bottle_opener"] as const;
+/** The things heavy enough to shift the bottles of the beer case when they meet it (a peanut, a die, a card, a bill are not). */
+const HEAVY = ["glass", "whiskey_bottle", "beer_bottle", "ashtray", "cigar_box", "peanut_bowl", "keys", "camera", "boombox"] as const;
 
 export const THING_SOUNDS: readonly ThingSound[] = [
   // The peanut. "The player eats a peanut"; "a peanut lands in a glass of whiskey"; "a peanut lands in the
@@ -85,6 +91,11 @@ export const THING_SOUNDS: readonly ThingSound[] = [
   { what: "landed", kinds: SMALL_METAL, on: ["floor"], id: "drop.metal_floor", once: 1.5 },
   { what: "landed", kinds: ["camera", "boombox"], on: ["floor"], id: "drop.plastic_floor", once: 1.5 },
   { what: "hit", kinds: [...SMALL_METAL, "keys", "die"], on: ["wall"], id: "drop.wall", once: 0.5 },
+  // The beer case. "The case is bumped": a thing with some weight meets it (the table says the two either way
+  // round), or the case itself comes down. One piece is three seconds of "full beer bottles shifting and
+  // knocking glass on glass inside a wooden crate". (A bottle pulled from the case: the table pulls none.)
+  { what: "hit", kinds: HEAVY, onKinds: ["beer_case"], id: "beer.crate", once: 1 },
+  { what: "landed", kinds: ["beer_case"], id: "beer.crate", once: 1 },
 ];
 
 /** A sound a loose thing makes on this tick: which row, where, and how fast it came (null: no speed was said). */
@@ -153,6 +164,26 @@ export const soundsOfThings = (world: Readonly<World>, tickHz: number, table: re
   return out;
 };
 
+/**
+ * "Fingers in the peanut bowl" (peanut.bowl). The table says a peanut taken not as a happening but as the
+ * peanut itself: made on the tick an empty hand closes in the bowl, with the bowl and the tick written on it
+ * (src/scenes/table/peanut.ts: `data: { from: bowl.id, madeAt: tick }`). One sound a peanut taken, at the
+ * bowl. Pure: it reads the world and writes nothing.
+ */
+export const takenFromTheBowl = (world: Readonly<World>): ThingSounding[] => {
+  const out: ThingSounding[] = [];
+  const list = world.things?.list;
+  if (!Array.isArray(list)) return out;
+  for (let i = 0; i < list.length; i++) {
+    const t = list[i];
+    if (!t || t.kind !== "peanut" || t.data?.madeAt !== world.tick || typeof t.data.from !== "string") continue;
+    const bowl = thingOf(list, t.data.from);
+    if (!bowl || bowl.kind !== "peanut_bowl") continue;
+    out.push({ id: "peanut.bowl", at: [bowl.p[0], bowl.p[1], bowl.p[2]], speed: null });
+  }
+  return out;
+};
+
 /** Called once a tick by the sound system, after the things have stepped. Returns the rows it wrote. */
 export const stepThings = (world: World, ctx: Ctx, table: readonly ThingSound[] = THING_SOUNDS): SoundEvent[] => {
   const written: SoundEvent[] = [];
@@ -160,6 +191,13 @@ export const stepThings = (world: World, ctx: Ctx, table: readonly ThingSound[] 
     // No speed said (eaten, tipped at rest): the row has plain force, as any sound nobody gave a speed for.
     const row = sounding(world, ctx, s.speed === null ? { id: s.id, at: s.at } : { id: s.id, at: s.at, speed: s.speed });
     if (row) written.push(row);
+  }
+  // Only with the table's own rows: a made-up table (a test's) asks for its rows alone.
+  if (table === THING_SOUNDS) {
+    for (const s of takenFromTheBowl(world)) {
+      const row = sounding(world, ctx, { id: "peanut.bowl", at: s.at });
+      if (row) written.push(row);
+    }
   }
   return written;
 };

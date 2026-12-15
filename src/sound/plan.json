@@ -137,18 +137,6 @@
    "why": "the row says \"the beer bottle and the opener\"; the kit's table gives \"beer\" and \"opener\" to the table; the shop sells `beer` again"
   },
   {
-   "id": "beer.crate",
-   "thing": "the beer case",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the beer case",
-   "holds": "beer",
-   "why": "the row says \"the beer case\"; the kit's table gives \"beer\" to the table; it names no case (the table's words in config/showcase.json hold \"crate\")",
-   "lead": "`table`."
-  },
-  {
    "id": "bottle.smash",
    "thing": "where the bottle lands",
    "mark": "RULED",
@@ -310,18 +298,6 @@
    "why": "the row says \"the peanut in the fingers\"; the kit's table gives \"peanuts\" to the table; the shop sells `peanuts` again"
   },
   {
-   "id": "peanut.bowl",
-   "thing": "the bowl",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the peanut bowl",
-   "holds": "peanuts",
-   "why": "the row says \"the peanut bowl\"; the kit's table gives \"peanuts\" to the table; it names no bowl",
-   "lead": "`table` (kit/13-SHOP.md line 59: the room's bowl stands on the side table at the player's right; \"the two side spots\" are the table's in the kit's table)."
-  },
-  {
    "id": "peanut.head",
    "thing": "the man's head",
    "mark": "RULED",
@@ -365,17 +341,6 @@
    "says": "dice shaken in the hand",
    "holds": "dice",
    "why": "the row says \"dice shaken in the hand\"; the dice are the table's; the closed hand is the player's"
-  },
-  {
-   "id": "watch.button",
-   "thing": "the watch on the player's wrist",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the watch on the player's wrist",
-   "holds": "the watch and its help",
-   "why": "the row says \"the watch on the player's wrist\" and \"the help button\"; the kit's table gives \"the watch and its help\" to the table. The fifth owner proposed the hands from the word \"wrist\"; that was against the kit's table (B215)"
   },
   {
    "id": "chair.scrape",

@@ -12,7 +12,7 @@ import { createEngine } from "../src/core/engine";
 import { createRandom } from "../src/core/random";
 import { makeSystems } from "../src/core/systems";
 import { emptyWorld, noTurn, stillInputs, type Ctx, type SoundEvent, type Thing, type ThingHappening, type Vec3, type World } from "../src/core/world";
-import { TABLE, hold, kindOf, makeThing, release, system as tableSystem } from "../src/scenes/table";
+import { HAND, TABLE, hold, kindOf, makeThing, release, system as tableSystem } from "../src/scenes/table";
 import { mouthOf } from "../src/scenes/table/peanut";
 import { SOUND } from "../src/sound/book";
 import { PLAYED_AHEAD, PLAYED_BY_A_LOOSE_THING, loadRank } from "../src/sound/loader";
@@ -68,7 +68,12 @@ const room = (table: readonly ThingSound[] = THING_SOUNDS) => {
     const g = own(kind);
     return [g.p[0], g.p[1], g.p[2]];
   };
-  return { world, ctx, step, said, own, any, made, letGo, heard, at, now: () => tick };
+  /** Where one of the table's own of a kind stands, whoever's it is. */
+  const place = (kind: string): Vec3 => {
+    const g = any(kind);
+    return [g.p[0], g.p[1], g.p[2]];
+  };
+  return { world, ctx, step, said, own, any, made, letGo, heard, at, place, now: () => tick };
 };
 type Room = ReturnType<typeof room>;
 
@@ -123,6 +128,10 @@ const CASES: Case[] = [
   { name: "the lighter thrown at the wall", go: (r) => r.letGo(r.own("lighter"), [0, Y + 0.5, 0.5], [0, 2, 8]), hears: ["drop.wall", "drop.metal_floor"] },
   { name: "a camera pushed off the table's edge", go: (r) => r.letGo(r.made("camera"), [0, Y + 0.3, 0.5], OFF_EDGE), hears: ["drop.plastic_floor"] },
   { name: "a boombox pushed off the table's edge", go: (r) => r.letGo(r.made("boombox"), [0, Y + 0.3, 0.6], OFF_EDGE), hears: ["drop.plastic_floor"] },
+  // The beer case (on its crate at the player's left). The glass is knocked over by it, bumps it, and goes to the floor.
+  { name: "a second glass thrown at the beer case", go: (r) => { const a = r.place("beer_case"); r.letGo(r.made("glass"), [a[0] + 0.4, a[1], a[2]], [-3, 0, 0]); }, hears: ["glass.tip", "beer.crate", "glass.bounce"] },
+  { name: "the beer case lifted 0.1 m and let go", go: (r) => { const a = r.place("beer_case"); r.letGo(r.any("beer_case"), [a[0], a[1] + 0.1, a[2]], [0, 0, 0]); }, hears: ["beer.crate"] },
+  { name: "a die let go over the beer case (too light to shift the bottles)", go: (r) => { const a = r.place("beer_case"); r.letGo(r.own("die"), [a[0], a[1] + 0.3, a[2]], [0, 0, 0]); }, hears: [] },
 ];
 
 describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
@@ -135,8 +144,8 @@ describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
         expect(["roll", "stack", "bill"], `${row.id} is not money's`).not.toContain(kind);
       }
     }
-    expect(THING_SOUNDS.length).toBe(20);
-    expect(IDS.size).toBe(20);
+    expect(THING_SOUNDS.length).toBe(22);
+    expect(IDS.size).toBe(21);
   });
 
   for (const c of CASES) {
@@ -247,11 +256,54 @@ describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
     expect(JSON.stringify(withThem)).toBe(JSON.stringify(without));
   });
 
+  it("fingers in the peanut bowl: peanut.bowl on the tick an empty hand closes in the bowl, at the bowl, at plain force; one a peanut taken, none for a hand that stays closed or closes beside it", () => {
+    const r = room();
+    const bowl = r.any("peanut_bowl");
+    const hand = r.world.hands.right;
+    const o = HAND.gripOffset;
+    const handAt = (at: Vec3) => void (hand.wrist = { p: [at[0] - o[0], at[1] - o[1], at[2] - o[2]], q: [0, 0, 0, 1] });
+    const open = () => { hand.pinch = 0; hand.curl = [0, 0, 0, 0, 0]; };
+    const bowls = () => r.world.sound.events.filter((e) => e.id === "peanut.bowl");
+    const peanuts = () => r.world.things.list.filter((t) => t.kind === "peanut" && t.where !== "away").length;
+    const inBowl: Vec3 = [bowl.p[0], bowl.p[1] + 0.03, bowl.p[2]];
+    open(); handAt(inBowl); r.step(5);
+    expect([peanuts(), bowls().length], "an open hand in the bowl").toEqual([0, 0]);
+    hand.pinch = 1;
+    const closedOn = r.now();
+    r.step(1);
+    expect([peanuts(), bowls().length], "the tick the hand closed in the bowl").toEqual([1, 1]);
+    const first = bowls()[0]!;
+    expect(first.tick).toBe(closedOn);
+    expect(first.action).toBe("play");
+    expect(first.at).toEqual([bowl.p[0], bowl.p[1], bowl.p[2]]);
+    levelHolds({ tick: first.tick, id: first.id, at: null, gain: first.gain }, null);
+    r.step(30);
+    expect(bowls().length, "the hand stays closed").toBe(1);
+    // He lets the peanut fall beside the bowl, opens and closes again in the bowl: a second peanut, a second sound.
+    const held = r.world.things.list.find((t) => t.kind === "peanut" && t.heldBy !== null);
+    if (held) release(r.world.things, held.id, [0, 0, 0]);
+    open(); r.step(3);
+    hand.pinch = 1; r.step(1);
+    expect(bowls().length, "opened and closed again in the bowl").toBe(2);
+    open(); handAt([bowl.p[0] - 0.2, bowl.p[1] + 0.03, bowl.p[2]]); r.step(3);
+    hand.pinch = 1; r.step(3);
+    expect(bowls().length, "closed 0.2 m beside the bowl").toBe(2);
+    // With a made-up table of sounds (a test's own rows) the bowl is silent too.
+    const silent = room([]);
+    const h2 = silent.world.hands.right;
+    h2.pinch = 0; h2.curl = [0, 0, 0, 0, 0]; h2.wrist = { p: [inBowl[0] - o[0], inBowl[1] - o[1], inBowl[2] - o[2]], q: [0, 0, 0, 1] };
+    silent.step(3); h2.pinch = 1; silent.step(2);
+    expect(silent.world.things.list.filter((t) => t.kind === "peanut").length).toBe(1);
+    expect(silent.world.sound.events.length).toBe(0);
+    console.log(`MEASURED fingers in the bowl: the hand closed on tick ${closedOn}; peanut.bowl on tick ${first.tick} at (${first.at!.map((v) => v.toFixed(3)).join(", ")}), gain ${first.gain.toFixed(3)}; ${bowls().length} sounds for 2 peanuts taken, 0 for a hand that stayed closed or closed beside the bowl`);
+  });
+
   it("is asked for when the player comes to it and not ahead of the lines: every sound that only a loose thing plays is on the loader's list of them", () => {
     const planned = new Set((JSON.parse(readFileSync("src/sound/plan.json", "utf8")) as { entries: { id: string }[] }).entries.map((e) => e.id));
     for (const id of IDS) expect(planned.has(id), `${id} left the plan`).toBe(false);
+    // peanut.bowl is the one that is no row of the table's: the peanut made says it (`takenFromTheBowl`).
     for (const id of PLAYED_BY_A_LOOSE_THING) {
-      expect(IDS.has(id), id).toBe(true);
+      expect(IDS.has(id) || id === "peanut.bowl", id).toBe(true);
       expect(PLAYED_AHEAD, id).not.toContain(id);
       expect(loadRank(id, "sound").ahead, id).toBeUndefined();
     }

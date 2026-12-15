@@ -19,6 +19,8 @@
 //   a loose thing   the sound `THING_SOUNDS` names for a row of world.things.happened (a peanut, a die, a
 //                   glass, a bottle, the keys, a small hard thing: landed, hit, tipped, eaten), at the row's
 //                   own place, its force from the row's own speed (src/sound/things.ts, Dec 15, 2026).
+//   the watch       watch.button on the tick the hands say the press of the watch's own button
+//                   (world.hands.presses), at the left wrist (src/sound/watch.ts, Dec 15, 2026).
 //   a business's mark  the sound `MARK_SOUNDS` names for a man's action, once on the tick of each of its
 //                   marks, at his seat (the lead's mail B4173 (7), Dec 8, 2026). An id the list does not
 //                   hold is asked for and stays silent (kit/12-SOUND.md, section 3).
@@ -29,6 +31,7 @@ import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
 import { stepThings, type ThingSound } from "./things";
+import { stepWatch } from "./watch";
 import { trimGainOf } from "./levels";
 import { indexOf, quiet, resound, sounding } from "./log";
 import { placeOf } from "./places";
@@ -362,6 +365,7 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     takeDealt(world, ctx);
     // The loose things (src/sound/things.ts): read on every tick, for the same reason.
     stepThings(world, ctx, options.thingSounds);
+    stepWatch(world, ctx);
     stepMarks(world, ctx, options.markSounds ?? MARK_SOUNDS);
     stepTalk(world, ctx, tick);
   },
