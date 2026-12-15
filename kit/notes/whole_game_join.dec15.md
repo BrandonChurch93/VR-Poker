@@ -205,3 +205,7 @@
 
 ## 3:33 PM Dec 15: n36 run
 - MEASURED: n36 08d54891b2cb: files 50, exit 0 50; tests passed 327, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
+
+## 3:51 PM Dec 15: n36 run
+- MEASURED: n36 08d54891b2cb: files 117, exit 0 116; tests passed 894, failed 1, skipped 0, todo 0, expected fail 1; red files so far: shop.flareglow.browser (red on the top 99d370ca).
+- HELD with offers 5 to 10: the second table offer 11 9a780e8d1af3 (3:47 PM); he asks it be joined after the first table 7df684ca.
