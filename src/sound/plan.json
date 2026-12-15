@@ -197,17 +197,6 @@
    "why": "the row says \"the lighter\""
   },
   {
-   "id": "lighter.strike",
-   "thing": "the lighter",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the lighter",
-   "holds": "lighter",
-   "why": "the row says \"the lighter\""
-  },
-  {
    "id": "lighter.miss",
    "thing": "the lighter",
    "mark": "RULED",
@@ -330,18 +319,6 @@
    "says": "the chair legs",
    "holds": "chairs",
    "why": "the row says \"the chair legs\"; the kit's table gives \"chairs\" to the table"
-  },
-  {
-   "id": "felt.brush",
-   "thing": "the player's sleeve on the felt",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "hands",
-   "phase": 4,
-   "says": "the player's sleeve on the felt",
-   "holds": "denim cuffs",
-   "why": "the row says \"the player's sleeve on the felt\"; the sleeve is the hands'; the felt is the table's",
-   "lead": "`hands`."
   }
  ],
  "notes": [

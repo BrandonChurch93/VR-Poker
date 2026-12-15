@@ -193,6 +193,9 @@ export const PLAYED_AHEAD: readonly string[] = [
   "watch.button",
   // A man's palm brought down as he laughs (MARK_SOUNDS, the same day). Of the list's order 3: last.
   "table.slap",
+  // The player's sleeve on the felt (src/sound/brush.ts, the same day): a hand laid on the table drags within the
+  // first seconds of a night. Three files, 0.87 s each.
+  "felt.brush",
 ];
 /**
  * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:
@@ -231,6 +234,8 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   "drop.wall",
   "beer.crate",
   "peanut.bowl",
+  // The lighter worked in the player's hand (stepLighter of src/sound/things.ts): the wheel struck.
+  "lighter.strike",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 
