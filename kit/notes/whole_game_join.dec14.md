@@ -1873,3 +1873,12 @@ Paper: kit/notes/whole_game_join_tools/b7773/b7795_what_takes_the_mb_on_root.md,
 - No line from the third reader since 11:21:43 PM; no new red known to me. Both headset matters stand FELL ONCE, CAUSE UNKNOWN; the count stays 33 against 36. His next line was STATED for about 11:51 PM.
 - No word from the lead since B8016 (5:43 PM). Unanswered: (1959), (1960), (1961), (1963), (1964), (1965), (1967).
 - No run, build, browser, test, fetch, checkout or lay made. Nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
+
+## Clock read 11:53:17 PM MT, Dec 14 — the reader's line of 11:50:58 PM; watch, heartbeat
+
+- MEASURED (watch reads at 11:46:28 PM, 11:49:49 PM, 11:53:10 PM, one `git ls-remote` of 7 named refs each, 0 files written): both tops 07307998cb2e; page-built 0e46adbc9eb7; men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; my scratch f5509995bc77. None moved. / 1,683 MB free at each. Chain alive; 0 test runs.
+- STATED by the third reader (his line of 11:50:58 PM, LOW, his machine, not read by me): 223 turns ended; film red 223 of 223; rough red 13 of 223, the same 13 turns; turns 222 and 223 rough green 4.50 and 4.63, film red 63.62 and 62.92; B754 headset row FELL ONCE (turn 107); afterAll hook FELL ONCE (turn 122); no second fall of either. With the whole's reading: rough 224 = 211 green, 13 red; film red 224 of 224. His next line about 12:20 AM, Dec 15; his next check about 1:06 AM.
+- By B6124 (4): no new red in that line; every red in it is ON THE LIST. No answer owed; none sent.
+- No word from the lead since B8016 (5:43 PM). Unanswered: (1959), (1960), (1961), (1963), (1964), (1965), (1967).
+- No run, build, browser, test, fetch, checkout or lay made. Nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
+- Read NAMED, to be made after this is pushed: `ls kit/notes | grep whole_game_join` (names only, bounded), to see how my notes files are named by day, before the day turns.
