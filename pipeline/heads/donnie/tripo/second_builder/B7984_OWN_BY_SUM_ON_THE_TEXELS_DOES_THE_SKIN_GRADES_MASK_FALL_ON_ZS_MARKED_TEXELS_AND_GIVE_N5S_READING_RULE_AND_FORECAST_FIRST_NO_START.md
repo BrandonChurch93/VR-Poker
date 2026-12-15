@@ -238,4 +238,26 @@ picture's filter where the skin faces sideways. A rough still
 of Z with the felt at 0 would part the gate from the rest: a
 START, NOT ASKED here.
 
+## [5:33 PM MT: B7999 3 (c)'s default: the under. The read named first]
+
+(a) and (b) of B7999 3 are pushed (b35a2dbf6, 77263a4f9). By
+git show and git grep alone, no start.
+SEEN in my own lines above, before the read: the mask's form
+for Donnie ends "* (1.0 - sgMouthKeep)". My sum took the two
+smoothsteps; my list "LEFT, NOT READ" does not name
+sgMouthKeep, and no line above says what it is or what my sum
+gave it. By the sum's own figures the under's green 0.889 is
+the mask's fall alone ((1 + 1.48 x 0.814) / 2.48 = 0.889); the
+stills read 1.008: as if the mask did NOT differ between Z and
+the twin on the under in the page.
+THE READ, named: git grep -n of sgMouthKeep in the file my
+papers name lights.ts (its path by git grep -l), and git show
+of the lines that set it; and in my tool b7984.mask.py (this
+folder) the lines that hold "MouthKeep" or "keep".
+
+F431. sgMouthKeep is a gate by place round the mouth, near 1
+      on the under's box, so the page's mask is near 0 there
+      on BOTH heads and green reads 1.0 (1 in 2). My sum gave
+      it 0 (never wrote it): a fault in my tool (3 in 4).
+
 No bar MET. Nothing named, offered or laid.
