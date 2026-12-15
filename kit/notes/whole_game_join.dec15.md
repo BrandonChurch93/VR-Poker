@@ -142,3 +142,7 @@
 - MEASURED on it: 338 test files, 331 exit 0; 3,343 passed, 9 failed, 4 skipped, 9 expected fail; tsc in the full tree exit 0. Red by file, each red on b21d3d79 too: table.loosesteps 1, men.pacestep 2, world.donnie.eyewhite 2, scene.donnie.mouth-inside 1, shop.flareglow.browser 1, tools.media 1 (the machine's disk), world.donnie.forehead-r240.browser 1 beside another worker and 2 of 2 alone.
 - Parts that pass 1,476 of 1,838; 362 stand-in rows. Mail (1989) sent; the top named to the 9 builders.
 - In test: scratch/joiner-n29-candidate e562500b; 354 files; build exit 0; parts 1,478 of 1,838; 360 stand-in rows. A headset: UNKNOWN.
+
+## 12:05 PM MT
+- n29 run (e562500b) MEASURED so far: files 28, exit 0 27; tests passed 292, failed 2, skipped 0, todo 0, expected fail 7; 324 of 354 files left. Red so far: tests/men.pacestep 2 (the top's own).
+- Second table's offer 8 849624d22e98 (stands on offers 5, 6, 7) held on the lead's word. Old test leavings in /tmp removed for disk (17 folders of a browser's and a build's, older than 90 minutes); 1,218 MB free. A headset: UNKNOWN.
