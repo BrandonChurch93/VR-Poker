@@ -1,0 +1,19 @@
+THE LIMITER'S CEILING, BEFORE AND AFTER (the lead's B8041 (2)(b)). MEASURED Dec 15, 2026, about 1:32 AM MT, by npm run sound:takepeak -- --take out/work/takes/review.hand.s27.take.json (the page's take of the review hand, seed 27, made on the joined top 3249b48c).
+
+BEFORE: TUNING.limiterUnderDb 0 (the limiter at mix.truePeakMaxDb, -1.0 dB by sample), the tool's limit already the kit's -1.0 dB. Exit 1. Fine numbers of its record: true peak -0.7698 dB, -20.7505 LUFS, highest sample -0.9999997 dB.
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 16 holds, 556 ms, deepest -2.29 dB.
+True peak -0.77 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): over by 0.23 dB. Loudness of the whole render -20.8 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -1 dB (point 3): NOT held. No sample over -1 dB (point 4): highest sample -1.000000 dB, 1 over, the highest by 2.91e-7 dB: a hair (B199, no more than 0.00001 dB), counted, no fault.
+FAULT (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb): true peak -0.770 dB is over the page's limit (-1 dB, M41 point 3) by 0.230 dB.
+
+TRIED: TUNING.limiterUnderDb 0.3. Exit 0. True peak -1.004 dB (held by 0.004 dB), -20.8255 LUFS, highest sample -1.299998 dB.
+
+AFTER: TUNING.limiterUnderDb 0.35 (the limiter at -1.35 dB by sample). Exit 0. Fine numbers: true peak -1.054 dB, -20.8396 LUFS, highest sample -1.349999 dB. The page is 0.089 LUFS quieter over this take (under 0.1).
+The guard: as the page has it (the limiter, then the fixed curve); the limiter is on. The count (M37): 16 holds, 556 ms, deepest -2.29 dB.
+True peak -1.05 dB; mix.truePeakMaxDb -1 dB (the take's and the finished video's number): under by 0.05 dB. Loudness of the whole render -20.8 LUFS (integrated, gated (BS.1770)).
+The page's limits (M41): true peak at or under -1 dB (point 3): held, under by 0.05 dB. No sample over -1 dB (point 4): highest sample -1.349999 dB, 0 over.
+No fault (the page's guard: the true peak against the page's limit, the highest sample against mix.truePeakMaxDb).
+
+THE TESTS, SEEN RED FIRST (tests/livesound.browser.test.ts, tests/livesound.peaks.test.ts, with limiterUnderDb 0): 6 failed, 30 passed of 36. With 0.35: 36 of 36.
+The made-up worst cases through the page's guard, true peak, before and after: D1.r01 -0.997 to -1.256 dB; B2.15 tick 20 -0.947 to -1.294; B2.15 tick 177 -0.957 to -1.305; A10.37 tick 20 -0.990 to -1.340; A10.37 tick 177 -0.989 to -1.339; a 997 Hz tone at +12 dB -0.994 to -1.344.
+What it holds: this take and these cases. A whole night through the page by this tool: not run here, UNKNOWN. A headset: UNKNOWN. Nothing is called MET.

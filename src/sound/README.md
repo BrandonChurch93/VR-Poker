@@ -30,7 +30,7 @@ hear: nothing here says how anything sounds, only what is written, loaded, conne
 | `tuning.ts` | Every number the config does not hold yet, and `SOUND_IS_SHIPPED` |
 | `audio-types.ts`, `testing/` | The few parts of the browser's audio the game uses, and a made-up one for tests |
 | `testing/offline.ts` | A page of measures for the headless browser: the real player on the browser's own graph, rendered offline. Never part of the site |
-| `testing/takepeak.mjs` | `npm run sound:takepeak`: a take through the player's own graph. With the page's guard it is held to the page's two limits (M41, M67): true peak at or under `TUNING.pageTruePeakMaxDb` (-0.1 dB), and no sample over `mix.truePeakMaxDb` (-1.0 dB) by more than a hair (`TUNING.pageSampleHairDb`, B199). It prints the true peak beside -1 dB as a number. With `--guard curve` or `--no-guard` it is a measure against `mix.truePeakMaxDb`. With `--stand-up` it calls `player.standUp()` on the take's last tick (`endedAt`), ending the take as the page ends it |
+| `testing/takepeak.mjs` | `npm run sound:takepeak`: a take through the player's own graph. With the page's guard it is held to the page's two limits (M41, M67): true peak at or under `TUNING.pageTruePeakMaxDb` (the kit's -1.0 dB since the lead's B8041 (2)(b), Dec 15, 2026; -0.1 dB before), and no sample over `mix.truePeakMaxDb` (-1.0 dB) by more than a hair (`TUNING.pageSampleHairDb`, B199). With `--guard curve` or `--no-guard` it is a measure against `mix.truePeakMaxDb`. With `--stand-up` it calls `player.standUp()` on the take's last tick (`endedAt`), ending the take as the page ends it |
 | `testing/peakplaces.mjs`, `testing/peaks.mjs` | `npm run sound:peakplaces -- --take FILE [--tree DIR] [--parts] [--second] [--rate N]`: every place where the page's true peak stands over `mix.truePeakMaxDb`, with the tick and the rows that sound there; the loudness with the gate and with no gate; `--parts` each part alone |
 | `testing/nightguard.mjs` | `npm run sound:nightguard`: the guard's table over a whole night, the guard off; `--limiter` and `--page`: the same take through the limiter and through the page's guard (M41, proof (iii)); `--stand-up`: calls `player.standUp()` on the night's last tick (`endedAt`) so the night ends as the page ends it (records get `.standup` in the name) |
 | `testing/fadesall.mjs` | `node src/sound/testing/fadesall.mjs [--tree DIR] [--label NAME]`: measures all five `ramp()` callers of `player.ts` at 1 ms steps on the real player in Chromium's `OfflineAudioContext` (stopped key, cut line, table's turn under a voice, row setting level and rate + one pass of `street.siren_pass`, master at Sit down; Call 193, M104 point 3) |
@@ -329,6 +329,13 @@ moment, by one gain for both ears, so the fixed curve behind it is left with not
   `TUNING.limiterReleaseSeconds` (100 ms) and aims a hair over 1 (`limiterLandOver`), so it lands on
   exactly 1 and stays there. The last step is a plain hold at the threshold, for the last bit of a
   float: no sample leaves over `mix.truePeakMaxDb`.
+- ITS CEILING (the lead's B8041 (2)(b), Dec 15, 2026): the limiter holds by sample, and what lies
+  between samples stands higher, so it holds `TUNING.limiterUnderDb` (0.35 dB) UNDER
+  `mix.truePeakMaxDb`: at -1.35 dB (`limiterCeilingDb` of `tuning.ts`). Wherever this section says
+  the limiter holds at, or leaves alone under, `mix.truePeakMaxDb`, read that ceiling since then.
+  MEASURED on the review hand of seed 27 through the page (`npm run sound:takepeak`): true peak
+  -0.770 dB before, -1.054 dB after; the page 0.089 LUFS quieter over that take. The fixed curve
+  still starts at `mix.truePeakMaxDb`; where the limiter cannot load, the curve alone is as it was.
 - One gain for both ears: the two ears are turned by the same number in every frame, so a sound
   does not move to one side while it is held.
 - Under `mix.truePeakMaxDb` nothing changes. MEASURED on the browser's graph: a 1 kHz tone at -20 dB
