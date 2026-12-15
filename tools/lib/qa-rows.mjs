@@ -1,5 +1,5 @@
 // The 22 rows of "The product" in kit/09-QA-GAUNTLET.md, each with what this machine measured on one commit.
-// Run it as: node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/<top>/phase8.txt [--no-browser] [--out DIR]
+// Run it as: node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/<top>/phase8.txt [--nightsheet FILE] [--no-browser] [--out DIR]
 //
 // It measures nothing by eye and nothing at the live address. For a row it gathers:
 //   - the lines of a Phase 8 gate run that are the row's own check (given with --gate, read by their names);
@@ -67,6 +67,23 @@ export const verdictOf = (row, gate, tests) => {
   return "NOT MEASURED";
 };
 
+/**
+ * Row 22's evidence, "A sheet of frames from a whole night", from the record of tools/nightsheet.mjs. Pure.
+ * A whole record of this commit is named, and what the row then lacks is the reading by eye; the row is not
+ * passed by it. Any other record leaves the row lacking its sheet.
+ */
+export const sheetEvidence = (record, head) => {
+  const lacksSheet = { made: false, line: "", lacks: ["a sheet of frames from a whole night"] };
+  if (!record || record.what !== "nightsheet") return lacksSheet;
+  const of = String(record.commit ?? "").replace(/\+changes$/, "");
+  if (!(of.length >= 7 && head && (String(head).startsWith(of) || of.startsWith(String(head))))) return { ...lacksSheet, line: `a night sheet of commit ${record.commit ?? "none"} was given: not of this commit, not read` };
+  const w = record.words ?? {};
+  const sheets = Array.isArray(record.sheets) ? record.sheets : [];
+  const line = `\`node tools/nightsheet.mjs\`: ${w.frames ?? 0} frames of a whole night, seed ${record.seed}, on ${sheets.length} sheet${sheets.length === 1 ? "" : "s"}; by the game's own state a drawn caption in ${w.captions ?? 0} frames, the help with the name of the hand in ${w.helpWithHandName ?? 0}, the house card in ${w.card ?? 0}; ${(record.pageErrors ?? []).length} page errors${record.ended === true ? "" : "; the night did NOT end"}${record.failed ? `; it stopped: ${record.failed}` : ""}`;
+  if (record.passed !== true || record.ended !== true || !sheets.length) return { ...lacksSheet, line };
+  return { made: true, line, lacks: [`the sheet of frames is made (${sheets.join(", ")}) but nobody has read it by eye`] };
+};
+
 const short = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 /** Runs test files in one vitest project; gives { file: { passed, failed, ran } }. */
@@ -98,7 +115,7 @@ const run = () => {
   const value = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : "");
   const gateFile = value("--gate");
   if (!gateFile || !existsSync(resolve(root, gateFile))) {
-    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--no-browser] [--out DIR]");
+    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--no-browser] [--out DIR]");
     return 2;
   }
   const noBrowser = args.includes("--no-browser");
@@ -110,6 +127,12 @@ const run = () => {
   mkdirSync(outDir, { recursive: true });
   mkdirSync(work, { recursive: true });
   const lines = gateLines(readFileSync(resolve(root, gateFile), "utf8"));
+  let sheetRecord = null;
+  try {
+    if (value("--nightsheet")) sheetRecord = JSON.parse(readFileSync(resolve(root, value("--nightsheet")), "utf8"));
+  } catch {
+    sheetRecord = null;
+  }
   const config = readFileSync(resolve(root, "vite.config.ts"), "utf8");
   const all = [...new Set(ROWS.flatMap((r) => r.tests))];
   const gone = all.filter((f) => !existsSync(resolve(root, f)));
@@ -124,7 +147,13 @@ const run = () => {
   const rows = ROWS.map((row) => {
     const gate = row.gate.map((re) => lines.find((l) => re.test(l.line))).filter(Boolean);
     const tests = row.tests.map((file) => ({ file, ...results[file] }));
-    return { n: row.n, path: row.path, verdict: verdictOf(row, gate, tests), gate, tests, lacks: [...(row.whole ? [] : [LIVE]), ...row.lacks] };
+    const out = { n: row.n, path: row.path, verdict: verdictOf(row, gate, tests), gate, tests, lacks: [...(row.whole ? [] : [LIVE]), ...row.lacks] };
+    if (row.n === 22) {
+      const e = sheetEvidence(sheetRecord, head);
+      out.lacks = [...out.lacks.filter((l) => l !== "a sheet of frames from a whole night"), ...e.lacks];
+      if (e.line) out.evidence = [e.line];
+    }
+    return out;
   });
   const count = (v) => rows.filter((r) => r.verdict === v).length;
   const made = sh("env", ["TZ=America/Denver", "date", "+%b %-d, %Y, %-I:%M %p MT"]);
@@ -140,6 +169,7 @@ const run = () => {
     md.push("");
     for (const g of r.gate) md.push(`- Gate, ${g.status}: ${short(g.line, 420)}`);
     for (const t of r.tests) md.push(`- Test, bears on the row: \`${t.file}\`: ${t.ran ? `${t.passed} passed, ${t.failed} failed${t.failed ? ` (${short((t.failedNames || []).join(" | "), 300)})` : ""}` : `not run: ${t.why}`}`);
+    for (const e of r.evidence ?? []) md.push(`- Evidence, not a verdict: ${e}`);
     for (const l of r.lacks) md.push(`- Not measured: ${l}`);
     md.push("");
   }
