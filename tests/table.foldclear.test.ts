@@ -266,3 +266,90 @@ describe("a card a hand carries is never drawn under the felt (B8026, 4 ii)", ()
     });
   }
 });
+
+describe("a card that rides a hold that is not at it goes over what stands in its way (B8040, 3)", () => {
+  // Sal's two holds on his gather as MEASURED on 0ba8e5fb (a probe, night.first of seed 2, tick 8692 on): at
+  // (-142, 820, -146) and (142, 816, -147) mm at the touch, 76 to 80 mm over the felt and 53 to 581 mm from
+  // the 28 cards; they stand 20 ticks and pull 222 mm to Sal in 16, 7 to 10 mm lower. Made up here to that
+  // measure; every other move is the made-up hand's of the rows above.
+  const HOLD_TICKS = 20;
+  const PULL_TICKS = 16;
+  const sweep: StepsGiver = (move) => {
+    if (move.kind !== "gather") return madeUp(move);
+    const touch = move.first + 2;
+    const x = move.from[0] < 0 ? -0.142 : 0.142;
+    return {
+      touch,
+      letGo: touch + HOLD_TICKS + PULL_TICKS,
+      holdAt: (tick) => {
+        const u = Math.min(1, Math.max(0, (tick - touch - HOLD_TICKS) / PULL_TICKS));
+        const e = u * u * (3 - 2 * u);
+        return [x, TABLE.feltY + 0.078 - 0.008 * e, -0.147 - 0.222 * e];
+      },
+    };
+  };
+  for (const seed of [2, 5, 9]) {
+    it(`hand.whole, seed ${seed}, the dealer's two holds 78 mm over the felt and not at the cards: no gathered card is over ${INSIDE_M * 1000} mm in a thing at rest on the table while it rides or goes, and none steps over ${STEPS.stepMostM * 1000} mm in a tick`, () => {
+      for (const man of MEN) takeAway.push(registerHandSteps(man, sweep));
+      const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
+      const world: World = night.engine.world;
+      const inside: string[] = [];
+      const over: string[] = [];
+      const nearOf = new Map<string, Set<string>>();
+      const was = new Map<string, { p: Vec3; key: string }>();
+      const cards = new Set<string>();
+      let rides = 0;
+      let goes = 0;
+      let deepest = 0;
+      let deepestIn = "";
+      let highest = 0;
+      let longest = 0;
+      let ended = -1;
+      for (let n = 0; n < 20000; n++) {
+        night.engine.step(1);
+        const tick = world.tick;
+        for (const ev of world.game.happenings) if (ev.kind === "hand_ended" && ended < 0) ended = tick;
+        const list = world.things.list as Thing[];
+        for (const t of list) {
+          if (t.kind !== "card" || t.data.mvKind !== "gather" || t.where === "away") { was.delete(t.id); continue; }
+          const key = `${t.id}|${String(t.data.mvFirst)}`;
+          const d = drawnOnMove(world, t, tick);
+          if (!d || d.hidden) { was.delete(t.id); continue; }
+          const p: Vec3 = [d.p[0], d.p[1], d.p[2]];
+          if (!nearOf.has(key)) {
+            // What stood too near where the card lay: it lay under or against that, and comes out as it lay.
+            const near = new Set<string>();
+            for (const g of list) if (g.kind !== "card" && stands(g) && tooNear(p, g)) near.add(g.id);
+            nearOf.set(key, near);
+          }
+          const before = was.get(t.id);
+          was.set(t.id, { p, key });
+          if (d.part !== "rides" && d.part !== "goes") continue;
+          if (before && before.key === key) {
+            const step = Math.hypot(p[0] - before.p[0], p[1] - before.p[1], p[2] - before.p[2]);
+            if (step > longest) longest = step;
+            if (step > STEPS.stepMostM + 1e-9 && over.length < 8) over.push(`${key} at tick ${tick}: ${(step * 1000).toFixed(2)} mm`);
+          }
+          if (d.part === "rides") rides += 1;
+          else goes += 1;
+          cards.add(key);
+          highest = Math.max(highest, p[1] - TABLE.feltY);
+          const near = nearOf.get(key)!;
+          const pts = pointsOf(p, d.q);
+          for (const g of list) {
+            if (g.kind === "card" || !stands(g) || near.has(g.id) || Math.hypot(g.p[0] - p[0], g.p[2] - p[2]) > 0.3) continue;
+            const deep = deepIn(pts, g);
+            if (deep > deepest) { deepest = deep; deepestIn = `${g.id} at tick ${tick} (${key}, it ${d.part})`; }
+            if (deep > INSIDE_M) inside.push(`${key} in ${g.id} at tick ${tick}, it ${d.part}: ${(deep * 1000).toFixed(2)} mm`);
+          }
+        }
+        if (ended >= 0 && tick >= ended + 180) break;
+      }
+      console.log(`MEASURED hand.whole, seed ${seed}, the dealer's holds not at the cards: ${cards.size} gathered cards, ${rides} card-ticks riding and ${goes} going; in a thing over ${INSIDE_M * 1000} mm: ${inside.length} card-ticks, the deepest ${(deepest * 1000).toFixed(2)} mm (${deepestIn || "none"}); the highest a card is drawn over the felt ${(highest * 1000).toFixed(1)} mm; the longest step ${(longest * 1000).toFixed(2)} mm`);
+      expect(ended, "the hand ended").toBeGreaterThan(0);
+      expect(cards.size, "gathered cards read").toBeGreaterThan(10);
+      expect(inside.slice(0, 12), `gathered cards in a thing (${inside.length} card-ticks)`).toEqual([]);
+      expect(over, "steps over the most").toEqual([]);
+    });
+  }
+});
