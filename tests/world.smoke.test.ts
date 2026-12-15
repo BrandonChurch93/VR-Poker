@@ -22,6 +22,8 @@ const makeCtx = (seed = 42, tickHz = 60): Ctx => ({
 });
 
 const emptyInputs = (): Inputs => ({
+  tick: 0,
+  head: { p: [0, 1.2, 0.7], q: [0, 0, 0, 1] },
   hands: {
     left: { tracked: false, wrist: { p: [0, 0, 0], q: [0, 0, 0, 1] }, pinch: 0, curl: [0, 0, 0, 0, 0], joints: null },
     right: { tracked: false, wrist: { p: [0, 0, 0], q: [0, 0, 0, 1] }, pinch: 0, curl: [0, 0, 0, 0, 0], joints: null },
