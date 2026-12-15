@@ -120,3 +120,35 @@ at 220)
  FORECAST
  v11 one or more of the four lines of code asks a
      file under pipeline/ by an import.
+
+u10 MADE 5:22:20 PM MT; written 5:23:13 PM MT.
+ v11 STOOD: src/faces/rest.ts 4 imports
+ "../../pipeline/blender/sal/sal.json" and 5 imports
+ "../../pipeline/heads/vince/presets.json". The
+ other three (strand-tile.ts 2, player.ts 649,
+ look.json 17) are words in a comment or a note.
+ NOT SEARCHED, as said before u8: every path
+ holding men, man, hand, sal, vince or donnie;
+ whether one of those asks more of pipeline/ is
+ UNKNOWN.
+READS AND LOOKS, NAMED BEFORE THEY ARE MADE
+ u11 git ls-tree -l 07307998 on the two paths of
+     v11 (their bytes)
+ u12 tools/lib/frozen.mjs on 07307998: line count,
+     and the whole of it if 120 lines or fewer, else
+     its first 120; tools/lib/page.mjs 45 to 72
+ u13 my own page tool /home/user/probes/
+     still-strip-pot.mjs: grep -n -E 'git\(|
+     config\(|openPage\(|root|cwd|from:' (lines
+     whole, cut at 160)
+ u14 names alone: ls -d of .tools/browsers/* in the
+     home tree and of ~/.cache/ms-playwright/*
+ FORECAST
+ v12 the two files together are under 5 MB.
+ v13 frozen.mjs builds the tree given as "from"
+     into a folder under that tree's out/ or under
+     the system's temp folder.
+ v14 my page tool gives openPage no "from": it
+     draws the root of the tools/lib it imports.
+ v15 a chromium stands under the home tree's
+     .tools/browsers.
