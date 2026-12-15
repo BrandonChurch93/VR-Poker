@@ -19,8 +19,9 @@ const cameras = {
 const a = args();
 const cfg = config();
 const man = a.flag("man", "Sal");
-const cam = cameras[man];
-if (!cam) throw new Error(`No camera for ${man}.`);
+if (!cameras[man]) throw new Error(`No camera for ${man}.`);
+// --fov: a wider upright angle than the tool's, so the whole head is inside a 16:9 frame (the tool's angles were made for its own frame).
+const cam = { ...cameras[man], fov: Number(a.flag("fov", String(cameras[man].fov))) };
 const tier = a.flag("tier", "film");
 const format = formatOf(a.flag("format", "1280x720"), cfg);
 const frame = Number(a.flag("frame", "33"));
