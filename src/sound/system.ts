@@ -231,7 +231,10 @@ const stepGame = (world: World, ctx: Ctx) => {
 export interface MarkSound {
   /** The action's name in the men's engine (src/scenes/sal/puppet/actions.ts) and the mark of its keys. */
   action: string;
-  mark: string;
+  mark?: string;
+  /** In place of a mark, for an action whose keys carry none: a point of the action's own length, 0 its first
+   *  tick and 1 its last, counted as the men's engine counts a key (`actionSince + round(at * length)`). */
+  at?: number;
   /** The row of sound/sounds.json played once on each such mark. Not on the list: asked for, and silent. */
   id: string;
   /** How hard each mark of one run of the action sounds, 0 to 1, in the order of its marks. A mark the list
@@ -245,6 +248,26 @@ export interface MarkSound {
  */
 export const MARK_SOUNDS: readonly MarkSound[] = [
   { action: "drum the rail", mark: "knock", id: "table.fingertap", forces: [0.4, 0.5, 0.45, 0.55, 0.45, 0.35] },
+  // FOUR MORE, Dec 15, 2026 (the sound builder's call under the lead's B4173 (7): "the line in src/sound/system.ts
+  // that starts a sound on a business's mark is yours"). Each take was bought and kept and nothing played it. Each
+  // is set on a mark the men's actions already carry (src/scenes/sal/puppet/actions.ts, read and not changed), where
+  // the list's own `when` and the action's own pose say one thing. Plain force; the place is the man's seat.
+  // "top up": his right hand at his jacket takes the roll (`grab`). The list: "a man pulls more cash from inside his jacket".
+  { action: "top up", mark: "grab", id: "money.jacket" },
+  // "take the keys": the dealer's hand closes on the staked keys in the pot (`grab`). The list: "keys picked up, shaken or dropped".
+  { action: "take the keys", mark: "grab", id: "keys.handle" },
+  // "take the money": the man the money goes to picks the stack up (`grab`). The list: "a stack picked up, counted or riffled with a thumb".
+  { action: "take the money", mark: "grab", id: "money.handle" },
+  // "puff his cigar", its second variant alone has a `knock`: "taken out and the ash knocked off to the side". The list: "ash tapped".
+  { action: "puff his cigar", mark: "knock", id: "cigar.ash" },
+  // TWO AT A POINT OF THE ACTION, Dec 15, 2026 (the same call): these two actions carry no mark where the list's
+  // `when` falls, so each row names a point of the action's length. The men's state is read, as `actionMarks` reads it.
+  // "lean back" (1.5 s): the lean is in full at its key 0.3 or 0.25. The list: "the man's chair; a man leans back or
+  // shifts his weight". The creak starts as his weight starts to go, at 0.1.
+  { action: "lean back", at: 0.1, id: "chair.creak" },
+  // "puff his cigar" (2 s): each of its three variants draws first (`puff: 1` at its key 0.2 or 0.25). The list:
+  // "Sal draws on the cigar (the breath is his voice; this is the tobacco)". Only Sal has this business.
+  { action: "puff his cigar", at: 0.05, id: "cigar.draw" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
@@ -252,9 +275,18 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
   const out: { id: string; source: string; force: number }[] = [];
   if (!table.length) return out;
   for (const man of MEN) {
+    // A row at a point of the action: the tick is counted as the men's engine counts a key's (marksOf of the men's api).
+    const now = world.men[man];
+    if (now.action !== "idle") {
+      for (const row of table) {
+        if (row.at === undefined || row.action !== now.action) continue;
+        if (world.tick === now.actionSince + Math.round(row.at * (now.actionUntil - now.actionSince))) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[0] ?? TUNING.plainForce });
+      }
+    }
     const marks = actionMarks(world, man);
     if (!marks.length) continue;
     for (const row of table) {
+      if (row.mark === undefined) continue;
       // The n-th mark of this name in the action takes the n-th level of the list.
       const same = marks.filter((m) => m.action === row.action && m.mark === row.mark);
       same.forEach((m, n) => {

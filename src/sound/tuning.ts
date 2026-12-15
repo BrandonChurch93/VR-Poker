@@ -75,13 +75,13 @@ export const TUNING = {
   /** How far over full scale the sum may come in and still be bent, in decibels. Past it, it leaves as at it. */
   guardReachDb: 12,
   /**
-   * THE PAGE'S OWN LIMIT (the manager's call M41, point 3; decision B74): with the guard on, the true
-   * peak of what the page plays is at or under this, in decibels of full scale. mix.truePeakMaxDb
-   * (-1.0 dB) is the take's and the finished video's number (the mixer's hold) and the level where
-   * the guard starts to work: on the page a true peak between the two is no fault.
+   * THE PAGE'S OWN LIMIT: with the guard on, the true peak of what the page plays is at or under
+   * this, in decibels of full scale. It is the kit's number, mix.truePeakMaxDb, -1.0 dB (the lead's
+   * B8041 (2)(b), Dec 15, 2026: "mend to the kit"). Until then it was -0.1 dB (the manager's call
+   * M41, point 3; decision B74), and a true peak between the two was no fault on the page.
    * `npm run sound:takepeak` faults by this number (takepeakVerdict of src/sound/testing/peaks.mjs).
    */
-  pageTruePeakMaxDb: -0.1,
+  pageTruePeakMaxDb: -1.0,
   /**
    * A HAIR (decision B199): after the page's guard a sample may stand over mix.truePeakMaxDb by
    * about one step of a float, since the fixed curve's own filters stand behind the limiter. The
@@ -101,6 +101,19 @@ export const TUNING = {
   limiterLookSeconds: 0.005,
   limiterReleaseSeconds: 0.1,
   limiterLandOver: 0.01,
+  /**
+   * HOW FAR UNDER mix.truePeakMaxDb THE LIMITER HOLDS, in decibels (the lead's B8041 (2)(b), Dec 15,
+   * 2026). The limiter holds by SAMPLE; the true peak is what lies between the samples too, and that
+   * stands higher. With the limiter at mix.truePeakMaxDb itself (this number 0, as it was) the review
+   * hand of seed 27 through the page read a true peak of -0.77 dB, 0.23 dB over the kit's -1.0
+   * (MEASURED, `npm run sound:takepeak`). The limiter's ceiling is mix.truePeakMaxDb less this
+   * (`limiterCeilingDb` below); the fixed curve behind it still starts at mix.truePeakMaxDb.
+   * The same take by the same tool, MEASURED: 0 gives -0.770 dB and -20.751 LUFS; 0.3 gives
+   * -1.004 dB (held by 0.004 dB) and -20.826 LUFS; 0.35 gives -1.054 dB and -20.840 LUFS, the
+   * page 0.089 LUFS quieter over that take. 0.35 is the lower of the two tried that leaves room.
+   * It holds this take; another take's sound between samples can stand higher (UNKNOWN until measured).
+   */
+  limiterUnderDb: 0.35,
   /** The points of the curve's table. Odd, so that silence is exactly one of them. */
   guardPoints: 16385,
   /**
@@ -147,3 +160,6 @@ export const STAND_IN_SEAT_IN_FROM_RIM_M = 0.2;
 /** A man's mouth, while his head is not built: this far out from the middle of the table beyond its
  *  edge, and this far under his eyes. */
 export const STAND_IN_MOUTH = { beyondTableEdgeM: 0.3, underEyesM: 0.07 } as const;
+
+/** The limiter's ceiling, in decibels of full scale: the level it holds the samples at (B8041 (2)(b)). */
+export const limiterCeilingDb = (truePeakMaxDb: number): number => truePeakMaxDb - TUNING.limiterUnderDb;

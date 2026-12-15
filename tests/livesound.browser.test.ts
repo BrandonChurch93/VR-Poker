@@ -19,7 +19,7 @@ import type { MadeUpTake, RoomOfRow, RowAnswer, RowJob, TakeAnswer } from "../sr
 import { limiterCore } from "../src/sound/limiter";
 import { guardCounter, type GuardCounts } from "../src/sound/player";
 import { ROOM_CLICK } from "../src/sound/room";
-import { TUNING } from "../src/sound/tuning";
+import { limiterCeilingDb, TUNING } from "../src/sound/tuning";
 
 interface Offline {
   renderRow(job: RowJob, keep?: boolean): Promise<RowAnswer>;
@@ -284,14 +284,19 @@ describe("the live player on the browser's own graph, rendered offline", () => {
     }
   }, 60_000);
 
-  it("B74 (b): the guard holds a tone over full scale under -0.1 dB of true peak", async () => {
+  // THE KIT'S NUMBER (the lead's B8041 (2)(b), Dec 15, 2026): the page's guard holds the true peak at or under
+  // mix.truePeakMaxDb, -1.0 dB, not -0.1 dB as until then. SEEN RED FIRST with the limiter at mix.truePeakMaxDb
+  // itself (TUNING.limiterUnderDb 0): the 997 Hz tone at 12 dB read -0.994 dB, and the made-up worst cases below
+  // -0.997, -0.947, -0.957, -0.990 and -0.989 dB.
+  it("B74 (b), B8041 (2)(b): the guard holds a tone over full scale at or under mix.truePeakMaxDb of true peak", async () => {
     for (const [db, hz] of [[0, 1000], [6, 1000], [12, 997]]) {
       const withGuard = await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(db, true, hz));
       const without = await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(db, false, hz));
       console.log(`The guard, MEASURED: a ${hz} Hz tone at ${db} dB: true peak without the guard ${truePeakOf(without).toFixed(3)} dB, with it ${truePeakOf(withGuard).toFixed(3)} dB.`);
       expect(truePeakOf(without)).toBeGreaterThan(db - 0.2);
-      expect(truePeakOf(withGuard)).toBeLessThanOrEqual(-0.1);
+      expect(truePeakOf(withGuard)).toBeLessThanOrEqual(TUNING.pageTruePeakMaxDb);
     }
+    expect(TUNING.pageTruePeakMaxDb).toBe(config.mix.truePeakMaxDb);
   }, 60_000);
 
   /**
@@ -362,13 +367,13 @@ describe("the live player on the browser's own graph, rendered offline", () => {
       expect(kept?.guardHeldSeconds).toBeCloseTo(byHand?.heldSeconds ?? -1, 9);
       expect(kept?.guardDeepestDb).toBeCloseTo(byHand?.deepestDb ?? -1, 4);
       console.log(`The guard's worst case, MEASURED: ${loud.map((s) => `${s.id} piece ${s.n} (${s.peakDb} dB)`).join(", ")} started in tick ${at} over ${line.id}, ${beds.length} beds and ${music}: true peak without the guard ${peaks[0].toFixed(3)} dB, with it ${peaks[1].toFixed(3)} dB.`);
-      expect(peaks[1]).toBeLessThanOrEqual(-0.1);
+      expect(peaks[1]).toBeLessThanOrEqual(config.mix.truePeakMaxDb);
       // Where the sum stays under mix.truePeakMaxDb the guard leaves its peak alone.
       if (peaks[0] < config.mix.truePeakMaxDb - 0.1) expect(Math.abs(peaks[1] - peaks[0])).toBeLessThan(0.1);
     }
   };
 
-  it("B74 (b): the three loudest one-shots of the list in one tick over a held line, the five beds and the radio stay at or under -0.1 dB of true peak", async () => {
+  it("B74 (b): the three loudest one-shots of the list in one tick over a held line, the five beds and the radio stay at or under mix.truePeakMaxDb of true peak (B8041 (2)(b))", async () => {
     await guardWorstCase(0);
   }, 180_000);
 
@@ -405,7 +410,9 @@ describe("the live player on the browser's own graph, rendered offline", () => {
 
   // ---- THE LIMITER in front of the fixed curve (the manager's call M41, point 4) ----
   const RATE = 48000;
-  const threshold = Math.pow(10, config.mix.truePeakMaxDb / 20);
+  // The limiter's own ceiling: mix.truePeakMaxDb less TUNING.limiterUnderDb (B8041 (2)(b)).
+  const ceilingDb = limiterCeilingDb(config.mix.truePeakMaxDb);
+  const threshold = Math.pow(10, ceilingDb / 20);
   const look = Math.round(TUNING.limiterLookSeconds * RATE);
   const dbOf = (v: number) => (v > 0 ? 20 * Math.log10(v) : -Infinity);
 
@@ -424,8 +431,8 @@ describe("the live player on the browser's own graph, rendered offline", () => {
     expect(both).toBe(413);
   }, 60_000);
 
-  it("M41: under mix.truePeakMaxDb nothing changes, sample for sample after the delay", async () => {
-    for (const db of [-20, config.mix.truePeakMaxDb - 0.01]) {
+  it("M41: under the limiter's ceiling nothing changes, sample for sample after the delay", async () => {
+    for (const db of [-20, ceilingDb - 0.01]) {
       const through = (await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(db, "limiter"))).samples as number[][];
       const plain = (await page.evaluate((j) => soundOffline.renderRow(j, true), plainTone(db, false))).samples as number[][];
       let differ = 0;
@@ -470,8 +477,8 @@ describe("the live player on the browser's own graph, rendered offline", () => {
         tops[String(guard)] = dbOf(top);
       }
       console.log(`M41 proof (i), MEASURED, ${hz} Hz: the highest sample of that second: the fixed curve alone ${tops.curve.toFixed(5)} dB, the limiter alone ${tops.limiter.toFixed(5)} dB, the page's guard ${tops.true.toFixed(5)} dB.`);
-      // The limiter holds by sample, to the sample.
-      expect(tops.limiter).toBeLessThanOrEqual(config.mix.truePeakMaxDb);
+      // The limiter holds by sample, to the sample, at its own ceiling.
+      expect(tops.limiter).toBeLessThanOrEqual(ceilingDb);
       console.log(`M41 proof (i), MEASURED, ${hz} Hz driven 3.4 dB over: all that is not the tone, against the tone: the fixed curve alone ${got.curve.toFixed(1)} dB, the limiter alone ${got.limiter.toFixed(1)} dB, the page's guard (the limiter, then the curve) ${got.true.toFixed(1)} dB.`);
       expect(got.curve).toBeGreaterThan(-18);
       expect(got.curve).toBeLessThan(-16);

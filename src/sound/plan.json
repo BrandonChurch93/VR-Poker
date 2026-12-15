@@ -82,47 +82,6 @@
    "why": "the row says \"a roll of bills\""
   },
   {
-   "id": "money.handle",
-   "thing": "the bills in a hand",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the bills in a hand",
-   "holds": "money",
-   "why": "the row says \"the bills in a hand\"; the bills are the table's; the hand is the player's or a man's"
-  },
-  {
-   "id": "money.jacket",
-   "thing": "the man's jacket",
-   "mark": "RULED",
-   "ruling": "B234",
-   "units": [
-    "sal",
-    "vince",
-    "donnie"
-   ],
-   "phase": {
-    "sal": 3,
-    "vince": 4,
-    "donnie": 4
-   },
-   "says": "the man's jacket",
-   "holds": "every action",
-   "why": "the row says \"the man's jacket\" and \"a man pulls more cash from inside his jacket\": an action of a man; the row does not say which man, so all three are named (B215)"
-  },
-  {
-   "id": "keys.handle",
-   "thing": "the car keys",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the car keys",
-   "holds": "keys",
-   "why": "the row says \"the car keys\""
-  },
-  {
    "id": "table.slap",
    "thing": "a man's palm on the rail",
    "mark": "RULED",
@@ -426,28 +385,6 @@
    "why": "the row says \"the lighter\""
   },
   {
-   "id": "cigar.draw",
-   "thing": "the tip of Sal's cigar",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "sal",
-   "phase": 3,
-   "says": "the tip of Sal's cigar",
-   "holds": "cigar",
-   "why": "the row says \"the tip of Sal's cigar\""
-  },
-  {
-   "id": "cigar.ash",
-   "thing": "the ashtray",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the glass ashtray",
-   "holds": "ashtray",
-   "why": "the row says \"the glass ashtray\"; the ashtray is the table's; the cigar is Sal's"
-  },
-  {
    "id": "cigar.cut",
    "thing": "the cutter",
    "mark": "RULED",
@@ -563,17 +500,6 @@
    "why": "the row says \"the ashtray\"; the ashtray is the table's, and so is the peanut by the kit's table"
   },
   {
-   "id": "peanut.land",
-   "thing": "where it lands",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 6,
-   "says": "a peanut lands",
-   "holds": "peanuts",
-   "why": "the row says \"a peanut lands\"; the kit's table gives \"peanuts\" to the table. Where it lands is the felt (the table's) or the floor (the room's). Phase 6 and not the table's Phase 4: the kit states it for the row (see the column before)"
-  },
-  {
    "id": "dice.roll",
    "thing": "the dice",
    "mark": "RULED",
@@ -616,17 +542,6 @@
    "says": "the watch on the player's wrist",
    "holds": "the watch and its help",
    "why": "the row says \"the watch on the player's wrist\" and \"the help button\"; the kit's table gives \"the watch and its help\" to the table. The fifth owner proposed the hands from the word \"wrist\"; that was against the kit's table (B215)"
-  },
-  {
-   "id": "chair.creak",
-   "thing": "the man's chair",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the man's chair",
-   "holds": "chairs",
-   "why": "the row says \"the man's chair\"; the kit's table gives \"chairs\" to the table; the man who leans back is not named"
   },
   {
    "id": "chair.scrape",
@@ -727,91 +642,6 @@
    "says": "the plaster wall",
    "holds": "walls",
    "why": "the row says \"the plaster wall\"; the thrown thing is not named"
-  },
-  {
-   "id": "hit.slap",
-   "thing": "the man's cheek",
-   "mark": "RULED",
-   "ruling": "B234",
-   "units": [
-    "sal",
-    "vince",
-    "donnie"
-   ],
-   "phase": 6,
-   "says": "the man's cheek",
-   "holds": "every action",
-   "why": "the row says \"the man's cheek\" and \"the player slaps a man\": a man's answer to a hand on him is an action of that man; the row does not say which man, so all three are named (B215). Phase 6: the kit states it for the row (see the column before)"
-  },
-  {
-   "id": "hit.pat",
-   "thing": "the man's shoulder or chest",
-   "mark": "RULED",
-   "ruling": "B234",
-   "units": [
-    "sal",
-    "vince",
-    "donnie"
-   ],
-   "phase": 6,
-   "says": "the man's shoulder or chest",
-   "holds": "every action",
-   "why": "the row says \"the man's shoulder or chest\" and \"the player pokes or pats a man\": a man's answer to a hand on him is an action of that man; the row does not say which man, so all three are named (B215). Phase 6: the kit states it for the row (see the column before)"
-  },
-  {
-   "id": "hit.head_pat",
-   "thing": "Sal's head",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "sal",
-   "phase": 6,
-   "says": "Sal's head",
-   "holds": "head",
-   "why": "the row says \"Sal's head\"; Phase 6 and not Sal's Phase 3: the kit names this row in kit/13-SHOP.md, read first in Phase 6, hands on the men"
-  },
-  {
-   "id": "hit.body",
-   "thing": "the man it hits",
-   "mark": "RULED",
-   "ruling": "B234",
-   "units": [
-    "sal",
-    "vince",
-    "donnie"
-   ],
-   "phase": 6,
-   "says": "the man it hits",
-   "holds": "every action",
-   "why": "the row says \"the man it hits\": what a man does when a thrown thing hits him is an action of that man; the row does not say which man, so all three are named (B215). Phase 6: the kit states it for the row (see the column before)"
-  },
-  {
-   "id": "hair.ruffle",
-   "thing": "the man's hair",
-   "mark": "RULED",
-   "ruling": "B234",
-   "units": [
-    "vince",
-    "donnie"
-   ],
-   "phase": 6,
-   "says": "Donnie's or Vince's hair",
-   "holds": "every action",
-   "why": "the row says \"Donnie's or Vince's hair\": two men, and each one's answer to the hand is an action of his. The kit's table gives \"hair\" as a shared material to `sal` (line 46), and the hair of these two men is on the men themselves. Phase 6: the kit states it for the row (see the column before)"
-  },
-  {
-   "id": "catch.palm",
-   "thing": "the man's hand",
-   "mark": "RULED",
-   "ruling": "B234",
-   "units": [
-    "sal",
-    "vince",
-    "donnie"
-   ],
-   "phase": 6,
-   "says": "the man's hand",
-   "holds": "every action",
-   "why": "the row says \"the man's hand\" and \"a man catches what was thrown\": an action of a man; the row does not say which man, so all three are named (B215). Phase 6: the kit states it for the row (see the column before)"
   }
  ],
  "notes": [

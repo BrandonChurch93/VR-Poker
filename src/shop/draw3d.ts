@@ -27,6 +27,7 @@ import { KINDS } from "../scenes/table/kinds";
 import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d";
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
+import { buildUsesFx } from "./uses3d";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
 import { layDart } from "./dartlay";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
@@ -2316,6 +2317,8 @@ export const buildShopScene = (
     card: () => ({ shown: cardMesh.visible, centre: [cardMesh.position.x, cardMesh.position.y, cardMesh.position.z] as [number, number, number], scale: cardMesh.scale.x }),
     /** The flare as it was drawn in the frame last drawn: its light, its smoke, how many puffs and sparks, and the burning end. */
     flare: () => flareFx.last(),
+    /** What the other used things showed in the frame last drawn (src/shop/uses.ts): what was counted, and every piece by its name. */
+    uses: () => ({ shown: { ...usesFx.last() }, pieces: usesFx.pieces().map((p) => ({ name: p.name, at: [p.at[0], p.at[1], p.at[2]], size: p.size, alpha: p.alpha })) }),
     /** The thing of the serve that is sliding in the frame last drawn, as the table has it in world.things. Null when none slides or the table has made none. */
     sliding: () => (lastServe && lastServe.phase === "sliding" ? thingForTools(lastThings.find((t) => t.id === lastServe?.uid)) : null),
     /** A thing of world.things by its id, in the frame last drawn: the middle of its box in the room, its kind's size, the radius of the ball around it, and whether the shop drew a model for it. */
@@ -2566,6 +2569,9 @@ export const buildShopScene = (
 
   // The struck flare's light, glare, sparks and smoke (world.shop.flare).
   const flareFx = buildFlareFx(group, TABLE.feltY, cfg);
+  // What the other used things show: the lighter's flame, the spray, the ball of fire, the flash, the crackers,
+  // the extinguisher's blast (src/shop/uses.ts), from the world alone.
+  const usesFx = buildUsesFx(group, flareFx.pictures, cfg);
 
   return {
     group,
@@ -2615,6 +2621,11 @@ export const buildShopScene = (
       }
       syncThings(world, showBenchProps);
       flareFx.draw(showBenchProps ? ({ ...world, shop: { ...world.shop, flare: null } } as World) : world, _frame);
+      if (showBenchProps) usesFx.group.visible = false;
+      else {
+        usesFx.group.visible = true;
+        usesFx.draw(world, _frame);
+      }
 
       const hc = benchOverride?.cardPose
         ? null
@@ -2762,6 +2773,7 @@ export const buildShopScene = (
       lastThings = [];
       lastServe = null;
       flareFx.dispose();
+      usesFx.dispose();
       roughTable.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);

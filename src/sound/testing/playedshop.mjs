@@ -28,85 +28,13 @@
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { playedTable, readTree, ROOT } from "./played.mjs";
+import { lineAt, lineOf, noComments, PAGE_SYSTEMS, ROAD_END, SHOP_DIR, shopHooks, STRING } from "./shophooks.mjs";
+
+export { PAGE_SYSTEMS, ROAD_END, SHOP_DIR, shopHooks };
 
 export const OUT_SHOP_MUSIC = "src/sound/PLAYED-SHOP-MUSIC.md";
-export const SHOP_DIR = "src/shop/";
-export const ROAD_END = { file: "src/shop/engine.ts", from: "const s = this.sounds[i]", needs: "addSound(world, {", why: "ShopEngine hands every hook of `this.sounds` to `addSound`" };
-export const PAGE_SYSTEMS = { file: "src/core/systems.ts", needs: /\bshopSystem\(/, why: "the shop's system is one of the page's systems" };
 export const RADIO_WRITER = { file: "src/sound/system.ts", needs: /addSound\(world,\s*\{\s*id:\s*wanted,\s*kind:\s*"music"/, why: "`addSound` of world.room.radio.pieceId, which the room takes from config.music.radio" };
 export const VERDICTS = ["PLAYED", "MADE, NOT PLAYED", "PLAYED BY THE CODE, NO FILE", "NOT MADE, NOT PLAYED"];
-
-const lineAt = (text, index) => text.slice(0, index).split("\n").length;
-const noComments = (text) => text.replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, " ")).replace(/(^|[^:"'`\\])\/\/[^\n]*/g, (m, a) => a + " ".repeat(m.length - a.length));
-/** The text from an opening bracket to the one that closes it. */
-const span = (text, open, a, b) => {
-  let depth = 0;
-  for (let i = open; i < text.length; i++) {
-    if (text[i] === a) depth++;
-    else if (text[i] === b && --depth === 0) return text.slice(open, i + 1);
-  }
-  return text.slice(open);
-};
-const STRING = /["'`]([^"'`\n]+)["'`]/g;
-const TAPE_ID = /\b(?:\w+\.)*music\.tape\.id\b/;
-
-/**
- * The hooks of the shop's code. Pure. `files`: [[path, text]]; `ids`: a Set of the ids looked for; `tapeId`:
- * the id `music.tape.id` stands for. Returns { plays: Map id -> [{ file, line, how }], stops: the same,
- * relays: [{ file, line, text }] }.
- */
-export const shopHooks = (files, ids, tapeId = null) => {
-  const plays = new Map();
-  const stops = new Map();
-  const relays = [];
-  const put = (map, id, at) => {
-    const list = map.get(id) ?? [];
-    if (!list.some((p) => p.file === at.file && p.line === at.line)) list.push(at);
-    map.set(id, list);
-  };
-  for (const [path, raw] of files) {
-    if (!path.startsWith(SHOP_DIR)) continue;
-    const text = noComments(raw);
-    const hooks = [];
-    for (const m of text.matchAll(/(?<![\w$])(?:this\.)?sounds\.push\(/g)) hooks.push({ index: m.index, at: m.index + m[0].length - 1, body: span(text, m.index + m[0].length - 1, "(", ")"), how: "a hook pushed to the shop's `sounds`" });
-    for (const m of text.matchAll(/(?<![\w$.])sounds(?::\s*[\w$.<>[\]]+)?\s*[:=]\s*\[/g)) hooks.push({ index: m.index, at: m.index + m[0].length - 1, body: span(text, m.index + m[0].length - 1, "[", "]"), how: "a hook in a list `sounds` of the shop" });
-    for (const h of hooks) {
-      const stop = /\baction:\s*["'`]stop["'`]/.test(h.body);
-      const found = [];
-      for (const s of h.body.matchAll(STRING)) if (ids.has(s[1])) found.push([s[1], h.at + s.index]);
-      if (tapeId && ids.has(tapeId) && TAPE_ID.test(h.body)) found.push([tapeId, h.at + h.body.search(TAPE_ID)]);
-      // `{ id, ...}` or `id: NAME`: the name's own `const` just above the hook, read to its end.
-      const name = /\{\s*id\s*[,}]/.test(h.body) ? "id" : (/\bid:\s*([A-Za-z_$][\w$]*)\s*[,}]/.exec(h.body)?.[1] ?? null);
-      if (name && !found.length) {
-        const before = text.slice(Math.max(0, h.index - 400), h.index);
-        const at = before.search(new RegExp(`\\bconst\\s+${name}\\s*(?::[^=\\n]+)?=(?![\\s\\S]*\\bconst\\s+${name}\\s*(?::[^=\\n]+)?=)`));
-        if (at >= 0) {
-          const from = Math.max(0, h.index - 400) + at;
-          const stmt = text.slice(from, text.indexOf(";", from) + 1);
-          for (const s of stmt.matchAll(STRING)) if (ids.has(s[1])) found.push([s[1], from + s.index]);
-        }
-      }
-      if (!found.length) {
-        // An empty list is no hook; anything else the tool read no id from is told.
-        if (!/^[[(]\s*[\])]$/.test(h.body)) relays.push({ file: path, line: lineAt(text, h.index), text: text.slice(h.index, h.index + 90).split("\n")[0].trim() });
-        continue;
-      }
-      for (const [id, index] of found) put(stop ? stops : plays, id, { file: path, line: lineAt(text, index), how: h.how });
-    }
-  }
-  return { plays, stops, relays };
-};
-
-/** The line of `needle` (a string or a regular expression) in a file of `files`, or 0. */
-const lineOf = (files, file, needle, after = null) => {
-  const f = files.find(([p]) => p === file);
-  if (!f) return 0;
-  const text = noComments(f[1]);
-  const start = after ? text.indexOf(after) : 0;
-  if (start < 0) return 0;
-  const at = typeof needle === "string" ? text.indexOf(needle, start) : text.slice(start).search(needle) + (text.slice(start).search(needle) < 0 ? 0 : start);
-  return at < 0 || (typeof needle !== "string" && text.slice(start).search(needle) < 0) ? 0 : lineAt(text, at);
-};
 
 /**
  * The table. Pure: the test feeds it a made-up tree.
@@ -130,10 +58,10 @@ export const shopMusicTable = (rows, music, files, config, shipped, gameOwn = []
   if (radioIds.length && !radioLine) faults.push(`the radio's writer is not found in ${RADIO_WRITER.file}; the tool must be taught where it went`);
   const hooks = shopHooks(files, new Set([...ids, ...gameOwn.map((r) => r.id)]), tapeId);
   // The game's own sounds a hook of the shop plays, and whether a writer of the game's own plays each too (played.mjs's reading).
-  const ownByWriter = gameOwn.length ? playedTable(gameOwn, files) : { played: [] };
+  const ownByWriter = gameOwn.length ? playedTable(gameOwn, files, null, null, { shop: false }) : { played: [] };
   const ownHooked = gameOwn.filter((r) => hooks.plays.has(r.id)).map((r) => ({ id: r.id, group: r.group, plays: hooks.plays.get(r.id), byAWriterToo: ownByWriter.played.includes(r.id) }));
   // The game's own writers, as played.mjs reads them (no plan, no papers).
-  const own = playedTable(all.map((r) => ({ id: r.id, group: r.group, source: r.source, when: r.when })), files);
+  const own = playedTable(all.map((r) => ({ id: r.id, group: r.group, source: r.source, when: r.when })), files, null, null, { shop: false });
   const configLine = (id) => {
     const at = config.text.indexOf(`"id": "${id}"`);
     return at < 0 ? 0 : lineAt(config.text, at);
@@ -178,8 +106,8 @@ export const shopMusicText = (t) => {
     o.push(`| ${r.id} | ${r.group} | ${r.verdict} | ${r.plays.length ? r.plays.map((p) => `${p.file}:${p.line} (${cell(p.how)})`).join("; ") : "nothing"} | ${r.stops.length ? at(r.stops) : "none"} | ${r.named.length ? at(r.named) : "none"} | ${r.file ? (r.file.missing.length ? `an item of ${r.file.pieces} pieces; NOT ON DISK: ${r.file.missing.join(", ")}` : `an item of ${r.file.pieces} ${r.file.pieces === 1 ? "piece" : "pieces"}, each on disk in both sets`) : "no item"} | ${cell(r.title ? `${r.title}; ${r.source}` : r.source)}; ${cell(r.when)} |`);
   for (const v of VERDICTS.slice(1)) o.push("", `## ${v}`, "", t.rows.filter((r) => r.verdict === v).map((r) => r.id).join(", ") || "none");
   const hooked = t.ownHooked ?? [];
-  o.push("", "## Sounds of the game's own that a hook of the shop plays", "", `These are rows of the list outside the group \`shop\`, so they are rows of src/sound/PLAYED.md and not of this table. A hook of the shop writes each into the log by the same road as the shop's own (${t.roadEnd}). src/sound/PLAYED.md reads the writers of the game's own only (\`sounding\`, \`addSound\`, \`startBed\`) and not the shop's hooks: where the last word here is "planned there", that file says nothing plays the row today, and this line of the shop's code does. READ, not MEASURED in a night. Count: ${hooked.length}, of them ${hooked.filter((r) => !r.byAWriterToo).length} planned there.`, "");
-  for (const r of hooked) o.push(`- ${r.id} (${r.group}): ${at(r.plays)}; ${r.byAWriterToo ? "played there too" : "planned there"}`);
+  o.push("", "## Sounds of the game's own that a hook of the shop plays", "", `These are rows of the list outside the group \`shop\`, so they are rows of src/sound/PLAYED.md and not of this table. A hook of the shop writes each into the log by the same road as the shop's own (${t.roadEnd}). src/sound/PLAYED.md counts each as played today by these lines: its tool reads the shop's hooks too (src/sound/testing/shophooks.mjs, since Dec 15, 2026), and a row played there has no entry in the plan. The last words say whether a writer of the game's own (\`sounding\`, \`addSound\`, \`startBed\`) plays the row as well. READ, not MEASURED in a night. Count: ${hooked.length}, of them ${hooked.filter((r) => !r.byAWriterToo).length} played by the shop's hooks alone.`, "");
+  for (const r of hooked) o.push(`- ${r.id} (${r.group}): ${at(r.plays)}; ${r.byAWriterToo ? "and by a writer of the game's own" : "by the shop's hooks alone"}`);
   if (!hooked.length) o.push("none");
   o.push("", "## Hooks the tool read no id of the list from", "", "Each is a hook whose id is not a string or a name the tool can follow (a relay of hooks made elsewhere, an id given at run time). They are listed so that a sound played by such a hook is not taken as unplayed without a look.", "");
   for (const u of t.relays) o.push(`- ${u.file}:${u.line} \`${cell(u.text).replace(/`/g, "'")}\``);
@@ -215,12 +143,12 @@ export const shopMusicMain = (argv = process.argv.slice(2), root = ROOT) => {
     return 2;
   }
   if (argv.includes("--json")) {
-    console.log(JSON.stringify({ by: "src/sound/testing/playedshop.mjs", counts: t.counts, theGamesOwnPlayedByAHookOfTheShop: t.ownHooked.map((x) => ({ id: x.id, part: `sound.${x.id}`, plays: x.plays.map((p) => `${p.file}:${p.line}`), plannedInPLAYEDmd: !x.byAWriterToo })), rows: t.rows.map((x) => ({ id: x.id, part: `sound.${x.id}`, group: x.group, verdict: x.verdict, fileIsReal: x.real, plays: x.plays.map((p) => `${p.file}:${p.line}`), stops: x.stops.map((p) => `${p.file}:${p.line}`) })) }, null, 1));
+    console.log(JSON.stringify({ by: "src/sound/testing/playedshop.mjs", counts: t.counts, theGamesOwnPlayedByAHookOfTheShop: t.ownHooked.map((x) => ({ id: x.id, part: `sound.${x.id}`, plays: x.plays.map((p) => `${p.file}:${p.line}`), byTheShopsHooksAlone: !x.byAWriterToo })), rows: t.rows.map((x) => ({ id: x.id, part: `sound.${x.id}`, group: x.group, verdict: x.verdict, fileIsReal: x.real, plays: x.plays.map((p) => `${p.file}:${p.line}`), stops: x.stops.map((p) => `${p.file}:${p.line}`) })) }, null, 1));
     return 0;
   }
   const text = shopMusicText(t);
   const file = join(root, OUT_SHOP_MUSIC);
-  const said = `${t.rows.length} rows; ${VERDICTS.map((v) => `${v} ${t.counts[v].all}`).join(", ")}; ${t.ownHooked.length} sounds of the game's own played by a hook of the shop (${t.ownHooked.filter((x) => !x.byAWriterToo).length} of them planned in src/sound/PLAYED.md); ${t.relays.length} hooks with no id read; ${t.files} files read`;
+  const said = `${t.rows.length} rows; ${VERDICTS.map((v) => `${v} ${t.counts[v].all}`).join(", ")}; ${t.ownHooked.length} sounds of the game's own played by a hook of the shop (${t.ownHooked.filter((x) => !x.byAWriterToo).length} of them by the shop's hooks alone; src/sound/PLAYED.md counts each as played); ${t.relays.length} hooks with no id read; ${t.files} files read`;
   if (argv.includes("--check")) {
     const same = existsSync(file) && readFileSync(file, "utf8") === text;
     console.log(same ? `sound:played --shop-music: ${OUT_SHOP_MUSIC} is what the tool writes now (${said}).` : `sound:played --shop-music: ${OUT_SHOP_MUSIC} is NOT what the tool writes now. Run npm run sound:played -- --shop-music.`);

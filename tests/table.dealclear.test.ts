@@ -79,13 +79,13 @@ const deepIn = (pts: readonly Vec3[], g: Thing): number => {
 };
 const atRest = (g: Thing): boolean => g.kind !== "card" && g.where === "table" && g.heldBy === null && !g.data.path;
 
-interface Read { ways: number; goingTicks: number; inside: string[]; deepest: number; deepestIn: string; longest: number; over: string[]; notLanded: string[] }
+interface Read { ways: number; goingTicks: number; inside: string[]; deepest: number; deepestIn: string; longest: number; over: string[]; notLanded: string[]; lift: number; high: number }
 const readNight = (seed: number): Read => {
   for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
   const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
   const world: World = night.engine.world;
   const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
-  const r: Read = { ways: 0, goingTicks: 0, inside: [], deepest: 0, deepestIn: "", longest: 0, over: [], notLanded: [] };
+  const r: Read = { ways: 0, goingTicks: 0, inside: [], deepest: 0, deepestIn: "", longest: 0, over: [], notLanded: [], lift: 0, high: 0 };
   const was = new Map<string, { p: Vec3; key: string; part: string }>();
   const seen = new Set<string>();
   for (let n = 0; n < ticks; n++) {
@@ -102,6 +102,11 @@ const readNight = (seed: number): Read => {
         if (before && before.key === key && before.part === "goes" && Math.hypot(before.p[0] - t.p[0], before.p[1] - t.p[1], before.p[2] - t.p[2]) > STEPS.stepMostM) r.notLanded.push(`${key} at tick ${tick}`);
         was.delete(t.id);
         continue;
+      }
+      // B8040 (2): the most a dealt card is drawn over its straight way, and the highest it is over the felt as it goes.
+      if (d.part === "goes") {
+        if (typeof d.lift === "number" && d.lift > r.lift) r.lift = d.lift;
+        if (d.p[1] - TABLE.feltY > r.high) r.high = d.p[1] - TABLE.feltY;
       }
       if (before && before.key === key && (d.part === "goes" || d.part === "landed")) {
         const step = Math.hypot(d.p[0] - before.p[0], d.p[1] - before.p[1], d.p[2] - before.p[2]);
@@ -130,7 +135,7 @@ describe("a dealt card goes over what stands on the felt (B8026, 4 i)", () => {
       const r = readNight(seed);
       const things = new Set(r.inside.map((s) => s.split(" in ")[1]!.split(" at ")[0]));
       console.log(
-        `MEASURED hand.whole, seed ${seed}, the made-up dealer: ${r.ways} dealt cards went on from the hand over ${r.goingTicks} card-ticks; ${r.inside.length} card-ticks over 1 mm inside a thing (${[...things].join(", ") || "none"}); deepest ${(r.deepest * 1000).toFixed(2)} mm${r.deepestIn ? ` in ${r.deepestIn}` : ""}; longest step ${(r.longest * 1000).toFixed(2)} mm.`,
+        `MEASURED hand.whole, seed ${seed}, the made-up dealer: ${r.ways} dealt cards went on from the hand over ${r.goingTicks} card-ticks; ${r.inside.length} card-ticks over 1 mm inside a thing (${[...things].join(", ") || "none"}); deepest ${(r.deepest * 1000).toFixed(2)} mm${r.deepestIn ? ` in ${r.deepestIn}` : ""}; longest step ${(r.longest * 1000).toFixed(2)} mm; most added over the straight way ${(r.lift * 1000).toFixed(1)} mm; highest over the felt as it goes ${(r.high * 1000).toFixed(1)} mm.`,
       );
       expect(r.ways, "dealt cards read").toBeGreaterThan(10);
       expect(r.inside.slice(0, 8), "card-ticks inside a thing").toEqual([]);

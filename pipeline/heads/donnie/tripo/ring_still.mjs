@@ -47,7 +47,7 @@ try {
   // eye shapes and the balls' turn the page had set can be READ after the still (nothing is set; the light's closeup is served untouched)
   if (!hisOwn) await page.route("**/src/world/lights.ts*", async (route) => {
     const resp = await route.fetch();
-    const body = (await resp.text()).replace("while (rootObj.parent) rootObj = rootObj.parent;", "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;");
+    const body = (await resp.text()).replaceAll("while (rootObj.parent) rootObj = rootObj.parent;", "while (rootObj.parent) rootObj = rootObj.parent; window.__WORLD_ROOT = rootObj; window.__THREE_REF = THREE;");
     return route.fulfill({ response: resp, body });
   });
   const url = `?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=${PX[0]}&h=${PX[1]}`;

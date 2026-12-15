@@ -25,6 +25,7 @@
 // src/sound/testing/playedshop.mjs (the lead's B8034 (4), Dec 15, 2026); it takes --check and --json too.
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { shopRoad } from "./shophooks.mjs";
 
 const here = dirname(new URL(import.meta.url).pathname);
 export const ROOT = resolve(here, "../../..");
@@ -35,7 +36,7 @@ const WRITERS = ["sounding", "addSound", "startBed"];
 export const ROADS = [
   { file: "src/sound/system.ts", from: "export const soundOfHappening", to: "\n};", why: "returned by soundOfHappening; stepGame hands it to `sounding`" },
   { file: "src/sound/system.ts", from: "const BEDS:", to: "\n];", why: "a row of BEDS; stepBeds starts it by `startBed`" },
-  { file: "src/sound/system.ts", from: "export const MARK_SOUNDS", to: "\n];", why: "a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark of the man's action" },
+  { file: "src/sound/system.ts", from: "export const MARK_SOUNDS", to: "\n];", why: "a row of MARK_SOUNDS; stepMarks hands it to `sounding` on each mark, or at the row's point, of the man's action" },
 ];
 
 /**
@@ -81,7 +82,7 @@ const callText = (text, open) => {
  * The table's facts from the list's rows and the files. Pure: the test feeds it a made-up tree.
  * `rows`: [{ id, group, source, when }]. `files`: [[path, text]].
  */
-export const playedTable = (rows, files, papers = null, plan = null) => {
+export const playedTable = (rows, files, papers = null, plan = null, { shop = true } = {}) => {
   const ids = new Set(rows.map((r) => r.id));
   const code = files.map(([path, text]) => [path, noComments(text)]);
   // Names that stand for an id: const NAME = "id", and OBJ.key of const OBJ = { key: "id" }.
@@ -136,6 +137,14 @@ export const playedTable = (rows, files, papers = null, plan = null) => {
       continue;
     }
     for (const s of file[1].slice(start, end).matchAll(/["'`]([^"'`\n]+)["'`]/g)) if (ids.has(s[1])) add(s[1], { file: road.file, line: lineAt(file[1], start + s.index), how: road.why });
+  }
+  // The shop's hooks (the lead's B8034 (b), Dec 15, 2026: "the page reaches it: a line of code ... names the id"). A
+  // hook of the shop that names a row of the game's own plays it: ShopEngine hands every hook to `addSound`.
+  // Where a hook names one and the road's end is not found, the tool stops as for any road it was taught.
+  if (shop) {
+    const road = shopRoad(files, ids);
+    missingRoads.push(...road.broken.map((b) => ({ file: b.file, from: b.from })));
+    for (const [id, list] of road.plays) for (const at of list) add(id, at);
   }
   // Lines that name the id and play nothing.
   const named = new Map(rows.map((r) => [r.id, []]));
