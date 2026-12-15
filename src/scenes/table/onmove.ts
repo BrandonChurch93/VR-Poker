@@ -10,7 +10,9 @@
 import { config } from "../../core/config";
 import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
-import { qLying } from "./kinds";
+import { hyp2 } from "./hyp";
+import { kindOf, qLying } from "./kinds";
+import { halfOf, tipped } from "./things";
 import type { ManName } from "../../game/events";
 import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
@@ -110,6 +112,50 @@ const withNamedTouch = (world: Readonly<World>, t: Thing, on: { move: HandMove; 
   return aloneFrom(move, named);
 };
 
+/**
+ * A CARD THAT GOES ON FROM A HAND GOES OVER WHAT STANDS ON THE FELT (the lead's B8026 item 4 (i), Dec 15, 2026:
+ * "no dealt card passes through the ashtray or any thing on the felt"). The way after a let go is a straight
+ * line from the hold to the landing place (handsteps.ts, placeOnMove), and a dealer's hand lets go low: MEASURED
+ * on 07307998, night.first of seed 2 with the three men built, as drawn (a probe, not in the repo): 35 of the
+ * cards Sal dealt went through the player's ashtray, to 14.99 mm deep, 66 through his own glass, 74 through his
+ * roll. `clearM` over the top of each thing at rest whose outline the card's can reach, and `riseMPerM` of
+ * height for a metre across the felt up to it and down from it: with the longest step across (STEPS.goFirstStepM,
+ * 50 mm) a step is under 56 mm. Never higher than that rise from where the hand let it go, so it leaves the
+ * hand with no step up in one tick. And it comes down to its place in time: a card slows as it goes (goAt: its
+ * step across is its first step times the root of the share of the way left), so the height
+ * 2 x `fallShare` x root(way left x whole way) over its landing place falls `fallShare` of a first step a tick
+ * at the most (20 mm; with the step across, under 54 mm), and is nothing at the landing place itself. A thing
+ * that stands nearer its landing place than that (MEASURED here: the player's roll, 54 mm high, its outline
+ * 50 mm from his first card's) is still gone over.
+ */
+export const OVER = { clearM: 0.004, riseMPerM: 0.5, fallShare: 0.4 } as const;
+const CARD_REACH_M = hyp2(kindOf("card").size[0], kindOf("card").size[2]) / 2;
+/** How far a thing's outline reaches from its middle, seen from above: a round thing standing by its radius, any other by half its box's diagonal. */
+const reachOf = (g: Readonly<Thing>): number => {
+  const kind = kindOf(g.kind);
+  return kind.shape === "disc" && !tipped(g as Thing) ? kind.size[0] / 2 : hyp2(kind.size[0], kind.size[2]) / 2;
+};
+/** The height a card that goes from `from` to `to` is drawn at when the straight way has it at `p`: `p`'s own, or over what stands there. */
+const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, p: Vec3): number => {
+  const half = halfOf(t);
+  let need = p[1];
+  for (const g of list) {
+    if (g === t || g.heldBy !== null || g.where !== "table" || g.data.path) continue;
+    const kind = kindOf(g.kind);
+    // A card, a bill, a card of words: a card comes to lie on those, it does not go over them.
+    if (kind.flat && kind.size[1] < 0.002) continue;
+    const over = g.p[1] + halfOf(g) + OVER.clearM + half;
+    if (!(over > need)) continue;
+    const y = over - OVER.riseMPerM * Math.max(0, hyp2(p[0] - g.p[0], p[2] - g.p[2]) - reachOf(g) - CARD_REACH_M);
+    if (y > need) need = y;
+  }
+  if (!(need > p[1])) return p[1];
+  const left = hyp2(to[0] - p[0], to[2] - p[2]);
+  const whole = hyp2(to[0] - from[0], to[2] - from[2]);
+  const most = Math.min(from[1] + OVER.riseMPerM * hyp2(p[0] - from[0], p[2] - from[2]), to[1] + 2 * OVER.fallShare * Math.sqrt(left * whole));
+  return Math.max(p[1], Math.min(need, most));
+};
+
 /** What `drawnOnMove` says: the place and the turn, what the thing is doing, and whether it is drawn at all. */
 export interface DrawnOnMove extends Pose {
   part: MovePart;
@@ -180,6 +226,11 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     const u = Math.min(1, Math.max(0, (tick - leaves) / Math.max(1, lands - leaves)));
     const e = 1 - (1 - u) * (1 - u);
     q = qLying(fromYaw + turnOnWay(toYaw + fin(t.data.turns, 0) * Math.PI * 2 - fromYaw, fin(t.data.turns, 0)) * e, isCard ? t.data.toFaceUp === true : true);
+  }
+  // A card that goes on from the hand goes over what stands on the felt (`overWhatStands`).
+  if (isCard && at.part === "goes") {
+    const leaves = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : steps.letGo;
+    at.p[1] = overWhatStands(list, t, placeOnMove(move, steps, leaves, tickHz).p, move.to, at.p);
   }
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
