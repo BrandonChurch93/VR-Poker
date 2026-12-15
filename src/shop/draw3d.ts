@@ -2532,7 +2532,8 @@ export const buildShopScene = (
     // A launched rocket is drawn on its path, not where its row in world.things still lies (src/shop/rocket.ts).
     placeRocketInList(list, shopRocketOf(world), world.tick, lastThings);
     // A stuck dart is drawn where it stuck, by the shop's word alone (src/shop/stuck.ts).
-    placeStuckInList(list, stuckDartsOf(world), lastThings);
+    // The tick drawn is the last step's own (world.tick is one on): the shop's rows are stamped with theirs.
+    placeStuckInList(list, stuckDartsOf(world), lastThings, world.tick - 1);
     let changed = false;
     let leftShadowShape = false;
     let leftStillShape = false;
