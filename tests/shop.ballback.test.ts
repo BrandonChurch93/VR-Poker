@@ -150,8 +150,19 @@ describe("the catch and the giving back by their own steps (no night)", () => {
     // The line said out before the wait is over (113 to 150): back on the tick after its end, not at the wait's end.
     expect(150).toBeLessThan(101 + WAIT);
     expect(caughtBy((t) => (t < 113 ? {} : t <= 150 ? talkOf([{ ...line, endTick: 150 }], "speaking") : talkOf([], "speaking")), 2000)!.tick).toBe(151);
-    // Another man's line, a sound of his, a line of his that was cut: not waited for past the wait.
-    for (const other of [{ ...line, speaker: "Vince" }, { ...line, what: "sound" }, { ...line, cutTick: 120 }]) expect(caughtBy(() => talkOf([other], "speaking"), 2000)!.tick).toBe(101 + WAIT);
+    // A sound of his, a line of his that was cut: not waited for past the wait.
+    for (const other of [{ ...line, what: "sound" }, { ...line, cutTick: 120 }]) expect(caughtBy(() => talkOf([other], "speaking"), 2000)!.tick).toBe(101 + WAIT);
+    // ANOTHER MAN'S LINE under way (the talk says one line after another: his own does not begin while it is said):
+    // the wait counts from its last tick; one that never ends: back at the most; a sound of another man's, a cut
+    // line of another man's: not waited for.
+    const sals = { ...line, lineId: "G1.01", speaker: "Sal", startTick: 60, endTick: 101 + WAIT + 40 };
+    expect(caughtBy((t) => (t <= sals.endTick ? talkOf([sals], "speaking") : {}), 2000)!.tick).toBe(sals.endTick + WAIT);
+    expect(caughtBy(() => talkOf([sals], "speaking"), 2000)!.tick).toBe(101 + MOST);
+    for (const other of [{ ...sals, what: "sound" }, { ...sals, cutTick: 120 }]) expect(caughtBy(() => talkOf([other], "speaking"), 2000)!.tick).toBe(101 + WAIT);
+    // ... and his line of the catch, begun the tick after Sal's ended (later than the wait from the catch), is said out.
+    const late = { ...line, startTick: sals.endTick + 1, endTick: sals.endTick + 200 };
+    expect(late.startTick).toBeGreaterThan(101 + WAIT);
+    expect(caughtBy((t) => (t <= sals.endTick ? talkOf([sals], "speaking") : t <= late.endTick ? talkOf([late], "speaking") : {}), 2000)!.tick).toBe(late.endTick + 1);
     // A line of his that began before the catch and is under way to tick 200: said out first, and the wait for his
     // line of the catch counts from its last tick.
     expect(caughtBy((t) => (t <= 200 ? talkOf([{ ...line, startTick: 90, endTick: 200 }], "speaking") : {}), 2000)!.tick).toBe(200 + WAIT);

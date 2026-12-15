@@ -38,9 +38,12 @@ export const BALL_CATCH = {
   holdSeconds: 0.8,
   /**
    * Donnie gives it back when he has said his line of the catch: he waits this long for that line to begin, from
-   * the catch or from the last tick a line of his was under way (a line he is in the middle of is first said out;
-   * MEASURED Dec 15, 2026, night.later, seed 1987: his line of the catch began 90 ticks after the one before it
-   * ended), and has the ball never longer than `mostHoldSeconds`.
+   * the catch or from the last tick ANY man's line was under way (the talk says one line after another: his line of
+   * the catch does not begin while Sal's is said), and has the ball never longer than `mostHoldSeconds`.
+   * MEASURED Dec 15, 2026, night.later, seed 1987. Silent lengths (Node, no list read): his line of the catch began
+   * 90 ticks after the line before it ended. The list read (the page's night: every line lasts its voice file):
+   * Sal's lines ran to 201 ticks after the catch and Donnie's line began on the next tick; with the wait counted
+   * from his own lines alone he threw it 81 ticks BEFORE he said it.
    */
   lineWaitSeconds: 2,
   mostHoldSeconds: 9,
@@ -287,10 +290,11 @@ const saysCatchLine = (world: Readonly<World>, man: string, since: number): bool
   return false;
 };
 /** Whether this man has a line under way on this tick (any line of his, begun before the catch or after). */
-const speaksNow = (world: Readonly<World>, man: string): boolean => {
+/** A line of any man's is under way (not cut): his line of the catch waits for it. */
+const lineUnderWay = (world: Readonly<World>): boolean => {
   const list = (world.talk as World["talk"] | undefined)?.speaking;
   if (!Array.isArray(list)) return false;
-  for (const line of list) if (line && line.speaker === man && line.what === "line" && line.cutTick === null) return true;
+  for (const line of list) if (line && line.what === "line" && line.cutTick === null) return true;
   return false;
 };
 
@@ -366,7 +370,7 @@ export const ballStep = (
         continue;
       }
       if (!h.lineSeen) {
-        if (speaksNow(world, h.man)) h.spokeAt = tick;
+        if (lineUnderWay(world)) h.spokeAt = tick;
         if (tick - Math.max(h.since, h.spokeAt ?? 0) < wait) continue;
       }
     }
