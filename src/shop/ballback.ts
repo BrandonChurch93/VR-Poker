@@ -1,0 +1,394 @@
+// THE BALL A MAN CATCHES AND GIVES BACK (kit/13-SHOP.md, section 5: "It bounces off floor, felt, wall and men. A
+// man it reaches may catch it and throw it back"; script/moments.json, G3.m07: Donnie catches the ball, "he throws
+// it back when he has said it"; G3.m09: Vince catches the ball, "he rolls it back across the felt";
+// kit/addenda/001-shop-lines.md: "Donnie and Vince catch a ball that comes within reach of a free hand ...
+// otherwise it bounces off the man. Sal never catches it. What within reach means is the build's measure, logged.").
+//
+// THE MEASURE OF "WITHIN REACH OF A FREE HAND" (this builder's, Dec 15, 2026, the lead's to move): the place the
+// table says the ball hit him is no farther than BALL_CATCH.reachM from one of his two hands as his own system
+// writes them (world.men.<man>.handL, handR), and he does nothing with his hands on that tick (his `action` is
+// "idle"). A man whose system writes no hands catches nothing. Off his head (0.6 m from a hand on the rail) it
+// bounces; at his chest or belly it is caught.
+//
+// THE SHOP'S HALF, as the dart's (src/shop/stuck.ts, CATCH): the ball is named to the table in world.shop.usedUp;
+// on the next tick, IF THE TABLE HAS SET IT AWAY, it is caught (the use with `freeHandInReach`: catch.palm and
+// use.ball.catch.<man>, src/shop/items.ts), else it bounced off him as before (hit.body, use.ball.hit.<man>).
+// While he has it the shop draws it in his hand (world.shop.ballHeld, placeHeldBallsInList). Then it is given
+// back: named for one tick in world.shop.back with the place and the speed it leaves him with.
+// THE TABLE'S HALF (asked of the table's builder Dec 15, 2026, 1:24 PM MT): a thing named in world.shop.back that
+// is bought and away is set in the air at `p` with speed `v`, awake, in no hand. The shop keeps the ball in his
+// hand as drawn until the table has done so; with no such table the ball stays in his hand.
+// NOT HERE: no man's arm moves for the catch or the throw (the men's); which of his hands holds a thing of his own
+// is not read (a hand at rest on the rail is taken as free).
+import type { Thing, Vec3, World } from "../core/world";
+
+const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length >= 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
+
+/** The ball's fall, metres a second squared (the table's own: SIM.gravity of src/scenes/table/things.ts; tests/shop.ballback.test.ts holds the two equal). */
+export const BALL_FALL_MPS2 = 9.81;
+
+export const BALL_CATCH = {
+  /** Who catches a ball (Sal never: kit/addenda/001-shop-lines.md). */
+  men: ["Donnie", "Vince"] as readonly string[],
+  /** How far from a hand of his the place it hit him may be, metres. */
+  reachM: 0.45,
+  /** The ball is drawn this far over the hand that has it, metres (its own radius, 30 mm, and a finger). */
+  inHandUpM: 0.04,
+  /** The least time a man has it before he gives it back, seconds. */
+  holdSeconds: 0.8,
+  /**
+   * Donnie gives it back when he has said his line of the catch: he waits this long for that line to begin, from
+   * the catch or from the last tick a line of his was under way (a line he is in the middle of is first said out;
+   * MEASURED Dec 15, 2026, night.later, seed 1987: his line of the catch began 90 ticks after the one before it
+   * ended), and has the ball never longer than `mostHoldSeconds`.
+   */
+  lineWaitSeconds: 2,
+  mostHoldSeconds: 9,
+  /**
+   * DONNIE THROWS IT: it leaves him this far over the hand that had it and this far toward the middle of the table
+   * (clear of the rail and of himself), and is `flySeconds` in the air to `to`: in front of the player's chest, over
+   * the rail's near edge (the player's head is at 0, 1.2, 0.9 as he sits).
+   */
+  throw: { upM: 0.24, inM: 0.1, to: [0, 0.98, 0.7] as Vec3, flySeconds: 0.55 },
+  /**
+   * VINCE ROLLS IT: it is set on the felt this far in from the felt's edge before him and rolls at `mps` toward
+   * `toward`, a place on the felt before the player (level; the pot in the middle is passed 0.3 m off).
+   */
+  roll: {
+    inFromEdgeM: 0.09,
+    overFeltM: 0.031,
+    toward: [0, 0.4] as [number, number],
+    mps: 1.4,
+    /**
+     * THE FELT IS NOT BARE (MEASURED Dec 15, 2026, night.later, seed 1987: from before his hand straight at the
+     * player the ball climbed his own stacks and stopped at the ashtray, 0.20 m on). He sets it down where it runs
+     * farthest free: of these places round the felt from before his hand (degrees, toward the player first) and
+     * these places along the player's edge (metres to the side of `toward`), the pair whose straight way is longest
+     * before the first thing that stands on the felt; among equals the first named. A thing lower than `overM` over
+     * the felt (a card, a paper) is rolled over and not counted; `clearM` is kept between the ball and a thing.
+     */
+    roundDeg: [0, 12, -12, 24, -24, 36, -36] as readonly number[],
+    sideM: [0, 0.08, -0.08, 0.16, -0.16, 0.24, -0.24] as readonly number[],
+    overM: 0.004,
+    clearM: 0.005,
+    /** A way free this far is as good as any longer one, metres. */
+    farM: 0.45,
+    /** The way is walked in steps this long, metres. */
+    stepM: 0.004,
+    ballRadiusM: 0.03,
+  },
+} as const;
+
+/** A ball a man was asked to catch: its id, the man, the hand of his it came to. */
+export interface BallCatch {
+  id: string;
+  man: string;
+  hand: Vec3;
+}
+/** A ball a man has: drawn at `p` from `since` until the table has it in the air again. `backTick`: the tick it is given back on, once known. */
+export interface BallHeld {
+  id: string;
+  man: string;
+  p: Vec3;
+  since: number;
+  backTick?: number;
+  /** Donnie's: his line of the catch was seen coming or under way; the last tick a line of his was under way. */
+  lineSeen?: boolean;
+  spokeAt?: number;
+}
+/** One ball given back: where it leaves him and how fast (the table's to make real). */
+export interface BallBack {
+  id: string;
+  p: Vec3;
+  v: Vec3;
+}
+export interface BallMemory {
+  toCatch: BallCatch[];
+  catching: BallCatch[];
+  held: BallHeld[];
+}
+export const newBallMemory = (): BallMemory => ({ toCatch: [], catching: [], held: [] });
+
+/**
+ * The hand of his the ball came within reach of, or null: the nearer of world.men.<man>.handL and handR to `at`
+ * where that is no farther than BALL_CATCH.reachM, he is one of BALL_CATCH.men and he is idle.
+ */
+export const ballCatchHand = (world: Readonly<World>, man: string, at: unknown): Vec3 | null => {
+  if (!BALL_CATCH.men.includes(man) || !finite3(at)) return null;
+  const row = (world.men as unknown as Record<string, { action?: unknown; handL?: unknown; handR?: unknown } | undefined> | undefined)?.[man];
+  if (!row || row.action !== "idle") return null;
+  let best: Vec3 | null = null;
+  let far: number = BALL_CATCH.reachM;
+  for (const hand of [row.handL, row.handR]) {
+    if (!finite3(hand)) continue;
+    const d = Math.hypot(hand[0] - at[0], hand[1] - at[1], hand[2] - at[2]);
+    if (d <= far) (far = d), (best = [hand[0], hand[1], hand[2]]);
+  }
+  return best;
+};
+
+/** Where the table says this thing hit this man on this tick (its row "hit" of world.things.happened), or null. */
+export const ballHitAt = (world: Readonly<World>, id: string, man: string): Vec3 | null => {
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  for (const row of rows) if (row && row.what === "hit" && row.id === id && row.on === man && finite3(row.at)) return row.at;
+  return null;
+};
+
+/** A bought ball the player threw came within reach of a free hand of a man who catches: asked of the table on this tick's ballStep. */
+export const askBallCatch = (mem: BallMemory, id: string, man: string, hand: Vec3): void => {
+  if (BALL_CATCH.men.includes(man) && finite3(hand) && !mem.toCatch.some((c) => c.id === id) && !mem.held.some((h) => h.id === id)) mem.toCatch.push({ id, man, hand: [hand[0], hand[1], hand[2]] });
+};
+
+/**
+ * A thing that stands on the felt, as the roll reads it: its middle on the felt and how far it reaches from there,
+ * metres. A box has its two half sizes and its turn about the upright (cos, sin) as well, and is met by its own
+ * outline (the table's own sum, src/scenes/table/things.ts, footprintHolds); `r` is then half its diagonal.
+ */
+export interface FeltThing {
+  x: number;
+  z: number;
+  r: number;
+  box?: { hx: number; hz: number; c: number; s: number };
+}
+
+/** Whether a ball with its middle at (px, pz) is within the kept clearance of the thing. */
+const meets = (o: FeltThing, px: number, pz: number): boolean => {
+  const R = BALL_CATCH.roll.ballRadiusM + BALL_CATCH.roll.clearM;
+  const dx = px - o.x;
+  const dz = pz - o.z;
+  const far = o.r + R;
+  if (dx * dx + dz * dz > far * far) return false;
+  if (!o.box) return true;
+  const lx = dx * o.box.c - dz * o.box.s;
+  const lz = dx * o.box.s + dz * o.box.c;
+  return Math.abs(lx) <= o.box.hx + R && Math.abs(lz) <= o.box.hz + R;
+};
+
+/**
+ * How far a ball set at `from` runs along the unit way `d` before it meets the first of `things`, no farther than
+ * `most`: walked in steps of BALL_CATCH.roll.stepM (the answer is a whole number of steps, or `most`). A ball set
+ * down on a thing runs 0.
+ */
+export const freeRun = (from: readonly [number, number], d: readonly [number, number], most: number, things: readonly FeltThing[]): number => {
+  const step = BALL_CATCH.roll.stepM;
+  for (let i = 0; i * step < most; i++) {
+    const px = from[0] + d[0] * i * step;
+    const pz = from[1] + d[1] * i * step;
+    for (const o of things) if (meets(o, px, pz)) return i * step;
+  }
+  return most;
+};
+
+/**
+ * How the ball leaves the man who had it at `hand` (the hand's own place, not the ball's): Donnie's throw, Vince's
+ * roll. `things`: what stands on the felt (the roll's; none: straight from before his hand at `toward`).
+ */
+export const ballBackOf = (man: string, hand: Vec3, feltY: number, feltRadius: number, things: readonly FeltThing[] = NO_FELT): { p: Vec3; v: Vec3; freeM?: number } => {
+  if (man === "Vince") {
+    const r = BALL_CATCH.roll;
+    const flat = Math.hypot(hand[0], hand[2]);
+    const R = feltRadius - r.inFromEdgeM;
+    const bearing = flat > 1e-6 ? Math.atan2(hand[2], hand[0]) : 0;
+    // Round the felt toward the player (toward `toward`): the sign of the turn that brings the place nearer it.
+    const nearer = (deg: number): number => Math.hypot(R * Math.cos(bearing + (deg * Math.PI) / 180) - r.toward[0], R * Math.sin(bearing + (deg * Math.PI) / 180) - r.toward[1]);
+    const turn = nearer(1) <= nearer(-1) ? 1 : -1;
+    let best: { p: Vec3; v: Vec3; freeM: number } | null = null;
+    for (const deg of r.roundDeg) {
+      const a = bearing + (turn * deg * Math.PI) / 180;
+      const from: [number, number] = [R * Math.cos(a), R * Math.sin(a)];
+      for (const side of r.sideM) {
+        const way: [number, number] = [r.toward[0] + side - from[0], r.toward[1] - from[1]];
+        const len = Math.hypot(way[0], way[1]);
+        if (len <= 1e-6) continue;
+        const d: [number, number] = [way[0] / len, way[1] / len];
+        const free = freeRun(from, d, Math.min(len, r.farM), things);
+        if (best === null || free > best.freeM + 1e-9) best = { p: [from[0], feltY + r.overFeltM, from[1]], v: [d[0] * r.mps, 0, d[1] * r.mps], freeM: free };
+      }
+    }
+    return best ?? { p: [0, feltY + r.overFeltM, 0], v: [0, 0, r.mps], freeM: 0 };
+  }
+  const t = BALL_CATCH.throw;
+  const flat = Math.hypot(hand[0], hand[2]);
+  const inX = flat > 1e-6 ? -hand[0] / flat : 0;
+  const inZ = flat > 1e-6 ? -hand[2] / flat : 0;
+  const p: Vec3 = [hand[0] + inX * t.inM, hand[1] + t.upM, hand[2] + inZ * t.inM];
+  const s = t.flySeconds;
+  return { p, v: [(t.to[0] - p[0]) / s, (t.to[1] - p[1]) / s + (BALL_FALL_MPS2 * s) / 2, (t.to[2] - p[2]) / s] };
+};
+const NO_FELT: readonly FeltThing[] = [];
+
+/** What the roll asks of the table's kinds (src/scenes/table/kinds.ts), handed in by the caller: a kind's shape and full size, a rotation's turn about the upright. */
+export interface FeltKinds {
+  kindOf: (kind: string) => { shape: "disc" | "box"; size: Vec3 } | undefined;
+  yawOf: (q: Thing["q"]) => number;
+}
+
+/**
+ * What stands on the felt in this world, but for the thing `but`: every thing of world.things that is on the table,
+ * in no hand, within the felt, and higher over it than BALL_CATCH.roll.overM. A disc reaches half its width; a box
+ * is met by its own outline, turned as it lies.
+ */
+export const feltThingsOf = (world: Readonly<World>, but: string, feltY: number, feltRadius: number, kinds: FeltKinds): FeltThing[] => {
+  const out: FeltThing[] = [];
+  const list = Array.isArray(world.things?.list) ? world.things.list : [];
+  for (const t of list) {
+    if (!t || t.id === but || t.where !== "table" || t.heldBy !== null || !finite3(t.p)) continue;
+    if (Math.hypot(t.p[0], t.p[2]) > feltRadius) continue;
+    const kind = kinds.kindOf(t.kind);
+    if (!kind) continue;
+    if (t.p[1] + kind.size[1] / 2 < feltY + BALL_CATCH.roll.overM) continue;
+    if (kind.shape === "disc") out.push({ x: t.p[0], z: t.p[2], r: Math.max(kind.size[0], kind.size[2]) / 2 });
+    else {
+      const yaw = kinds.yawOf(t.q);
+      out.push({ x: t.p[0], z: t.p[2], r: Math.hypot(kind.size[0], kind.size[2]) / 2, box: { hx: kind.size[0] / 2, hz: kind.size[2] / 2, c: Math.cos(yaw), s: Math.sin(yaw) } });
+    }
+  }
+  return out;
+};
+
+const NO_IDS: string[] = [];
+const NO_CATCHES: BallCatch[] = [];
+const NO_BACKS: BallBack[] = [];
+/**
+ * What a tick of the balls says. `ask`: the balls to name in world.shop.usedUp on this tick. `caught`: the catches
+ * asked on the tick before that the table has set away; `missed`: the ones it has not (the ball bounced off him).
+ * `back`: the balls given back on this tick (world.shop.back, for this one tick). `changed`: the list of held
+ * balls is other than it was (the caller writes it to the world).
+ */
+export interface BallsOfTick {
+  ask: string[];
+  caught: BallCatch[];
+  missed: BallCatch[];
+  back: BallBack[];
+  changed: boolean;
+}
+const NOTHING: BallsOfTick = { ask: NO_IDS, caught: NO_CATCHES, missed: NO_CATCHES, back: NO_BACKS, changed: false };
+
+/** Whether this man's line of the catch is coming or under way: a line of his, not cut, that began on `since` or later. */
+const saysCatchLine = (world: Readonly<World>, man: string, since: number): boolean => {
+  const talk = world.talk as World["talk"] | undefined;
+  if (!talk) return false;
+  for (const list of [talk.coming, talk.speaking, talk.started]) {
+    if (!Array.isArray(list)) continue;
+    for (const line of list) if (line && line.speaker === man && line.what === "line" && line.cutTick === null && line.startTick >= since) return true;
+  }
+  return false;
+};
+/** Whether this man has a line under way on this tick (any line of his, begun before the catch or after). */
+const speaksNow = (world: Readonly<World>, man: string): boolean => {
+  const list = (world.talk as World["talk"] | undefined)?.speaking;
+  if (!Array.isArray(list)) return false;
+  for (const line of list) if (line && line.speaker === man && line.what === "line" && line.cutTick === null) return true;
+  return false;
+};
+
+/**
+ * One tick of the balls. Reads the world and `mem`; writes only `mem` (mem.held is the list for world.shop.ballHeld).
+ * `feltY`, `feltRadius`: the table's own (src/scenes/table/layout.ts, TABLE), handed in by the caller.
+ */
+export const ballStep = (
+  world: Readonly<World>,
+  tick: number,
+  tickHz: number,
+  mem: BallMemory,
+  feltY: number,
+  feltRadius: number,
+  kinds?: FeltKinds,
+): BallsOfTick => {
+  if (mem.toCatch.length === 0 && mem.catching.length === 0 && mem.held.length === 0) return NOTHING;
+  const list = Array.isArray(world.things?.list) ? world.things.list : [];
+  let ask: string[] = NO_IDS;
+  let caught: BallCatch[] = NO_CATCHES;
+  let missed: BallCatch[] = NO_CATCHES;
+  let back: BallBack[] = NO_BACKS;
+  let changed = false;
+  // The catches asked on the tick before: caught where the table has set the ball away.
+  if (mem.catching.length > 0) {
+    for (const c of mem.catching) {
+      const t = list.find((x) => x && x.id === c.id);
+      if (t && t.where === "away") {
+        if (caught === NO_CATCHES) caught = [];
+        caught.push(c);
+        mem.held.push({ id: c.id, man: c.man, p: [c.hand[0], c.hand[1] + BALL_CATCH.inHandUpM, c.hand[2]], since: tick });
+        changed = true;
+      } else {
+        if (missed === NO_CATCHES) missed = [];
+        missed.push(c);
+      }
+    }
+    mem.catching.length = 0;
+  }
+  // The catches of this tick: the ball is named to the table.
+  if (mem.toCatch.length > 0) {
+    for (const c of mem.toCatch) {
+      const t = list.find((x) => x && x.id === c.id);
+      if (!t || t.kind !== "ball" || t.where === "away" || t.heldBy !== null || typeof t.data?.bought !== "string") {
+        if (missed === NO_CATCHES) missed = [];
+        missed.push(c);
+        continue;
+      }
+      if (ask === NO_IDS) ask = [];
+      ask.push(c.id);
+      mem.catching.push(c);
+    }
+    mem.toCatch.length = 0;
+  }
+  // The balls the men have: given back when the hold is over; out of the list once the table has them in the air.
+  const least = Math.max(1, Math.round(BALL_CATCH.holdSeconds * tickHz));
+  const most = Math.max(least, Math.round(BALL_CATCH.mostHoldSeconds * tickHz));
+  const wait = Math.max(least, Math.round(BALL_CATCH.lineWaitSeconds * tickHz));
+  for (let i = mem.held.length - 1; i >= 0; i--) {
+    const h = mem.held[i]!;
+    const t = list.find((x) => x && x.id === h.id);
+    if (!t || t.where !== "away") {
+      mem.held.splice(i, 1);
+      changed = true;
+      continue;
+    }
+    if (h.backTick !== undefined) continue;
+    const held = tick - h.since;
+    if (held < least) continue;
+    if (h.man === "Donnie" && held < most) {
+      if (saysCatchLine(world, h.man, h.since)) {
+        h.lineSeen = true;
+        continue;
+      }
+      if (!h.lineSeen) {
+        if (speaksNow(world, h.man)) h.spokeAt = tick;
+        if (tick - Math.max(h.since, h.spokeAt ?? 0) < wait) continue;
+      }
+    }
+    h.backTick = tick;
+    changed = true;
+    if (back === NO_BACKS) back = [];
+    const { p, v } = ballBackOf(h.man, [h.p[0], h.p[1] - BALL_CATCH.inHandUpM, h.p[2]], feltY, feltRadius, h.man === "Vince" && kinds ? feltThingsOf(world, h.id, feltY, feltRadius, kinds) : NO_FELT);
+    back.push({ id: h.id, p, v });
+  }
+  return ask === NO_IDS && caught === NO_CATCHES && missed === NO_CATCHES && back === NO_BACKS && !changed ? NOTHING : { ask, caught, missed, back, changed };
+};
+
+/** The balls the men have, as the world keeps them (world.shop.ballHeld; absent while none is held). */
+export const heldBallsOf = (world: Readonly<World>): readonly BallHeld[] => {
+  const rows = (world.shop as unknown as { ballHeld?: unknown } | undefined)?.ballHeld;
+  return Array.isArray(rows) ? (rows as BallHeld[]) : NO_HELD;
+};
+const NO_HELD: readonly BallHeld[] = [];
+
+/**
+ * Puts the balls the men have into the drawer's list of things, each in the hand that has it (as a stuck dart is
+ * put there, src/shop/stuck.ts): a ball is shown only while its row in world.things is `away`. `list` is the list of
+ * this draw (it is written into; the thing in world.things is not); `all` is world.things.list. Returns how many
+ * were put in. `most`: the most things the drawer shows.
+ */
+export const placeHeldBallsInList = (list: Thing[], held: readonly BallHeld[], all: readonly Thing[] | null | undefined, most: number): number => {
+  if (held.length === 0 || !Array.isArray(all)) return 0;
+  let put = 0;
+  for (const row of held) {
+    if (!row || !finite3(row.p) || list.length >= most || list.some((t) => t.id === row.id)) continue;
+    const t = all.find((x) => x && x.id === row.id);
+    if (!t || t.where !== "away" || t.kind !== "ball") continue;
+    list.push({ ...t, p: row.p, v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
+    put += 1;
+  }
+  return put;
+};

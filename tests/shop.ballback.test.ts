@@ -1,0 +1,466 @@
+// THE BALL A MAN CATCHES AND GIVES BACK, THE SHOP'S HALF (src/shop/ballback.ts; kit/13-SHOP.md, section 5, `ball`:
+// "A man it reaches may catch it and throw it back"; script/moments.json, G3.m07 Donnie "he throws it back when he
+// has said it", G3.m09 Vince "he rolls it back across the felt"; kit/addenda/001-shop-lines.md: within reach of a
+// free hand, Sal never).
+//
+// THE TABLE'S HALF OF THE GIVING BACK IS NOT BUILT on this tree: the shop names the caught ball for one tick in
+// world.shop.back with the place and the speed it leaves the man with, and the table of this tree reads no such
+// list. Row (4) MEASURES the table as it is. In rows (5) and (6) THE TEST'S OWN HAND plays that half (it sets the
+// named ball in the air at the row's place with the row's speed, by the table's own wake), and the table's own
+// rules carry the ball from there. The taking away of the caught ball is the table's own (its 519fbec2f8).
+// NO MAN'S ARM MOVES for a catch or a throw in any row: the men's bodies are not the shop's.
+// Asserted by ticks; no wall time.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, Thing, Vec3, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { TABLE } from "../src/scenes/table/layout";
+import { KINDS, qLying, yawOf } from "../src/scenes/table/kinds";
+import { footprintHolds, SIM, wake } from "../src/scenes/table/things";
+import { askBallCatch, BALL_CATCH, BALL_FALL_MPS2, ballBackOf, ballCatchHand, ballStep, feltThingsOf, freeRun, heldBallsOf, newBallMemory, placeHeldBallsInList, type BallBack, type FeltKinds, type FeltThing } from "../src/shop/ballback";
+import { drawnThings, MAX_DRAWN_THINGS } from "../src/shop/things";
+
+const hz = config.clock.tickHz;
+const LEAST = Math.round(BALL_CATCH.holdSeconds * hz);
+const MOST = Math.round(BALL_CATCH.mostHoldSeconds * hz);
+const WAIT = Math.round(BALL_CATCH.lineWaitSeconds * hz);
+const kindSizeOf: FeltKinds = { kindOf: (kind) => KINDS[kind], yawOf };
+type Man = "Sal" | "Vince" | "Donnie";
+const ball = (id: string, p: Vec3): Thing => ({ id, kind: "ball", p, q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], asleep: false, heldBy: null, where: "air", owner: "You", data: { bought: id } }) as Thing;
+const DONNIE = { action: "idle", handL: [0.55, 0.79, 0.17] as Vec3, handR: [0.55, 0.79, -0.17] as Vec3 };
+const VINCE = { action: "idle", handL: [-0.55, 0.79, -0.17] as Vec3, handR: [-0.55, 0.79, 0.17] as Vec3 };
+const roomOf = (list: Thing[], more: Record<string, unknown> = {}): World => ({ things: { list, happened: [] }, men: { Donnie: DONNIE, Vince: VINCE, Sal: { action: "idle", handL: [0.17, 0.79, -0.55], handR: [-0.17, 0.79, -0.55] } }, ...more }) as unknown as World;
+const step = (world: World, tick: number, mem: ReturnType<typeof newBallMemory>) => ballStep(world, tick, hz, mem, TABLE.feltY, TABLE.feltRadius);
+const shopOf = (world: World) => world.shop as unknown as { usedUp?: string[]; back?: BallBack[] };
+
+describe("the catch and the giving back by their own steps (no night)", () => {
+  it("(1) within reach of a free hand: Donnie and Vince, the nearer hand, no farther than reachM, idle; Sal never; a busy man, a man with no hands, a ball at his head: not caught", () => {
+    expect(BALL_CATCH.men).toEqual(["Donnie", "Vince"]);
+    expect(BALL_FALL_MPS2).toBe(SIM.gravity);
+    expect(KINDS.ball!.size[0] / 2).toBeLessThanOrEqual(BALL_CATCH.inHandUpM);
+    const world = roomOf([]);
+    expect(ballCatchHand(world, "Donnie", [0.65, 0.87, 0.14])).toEqual(DONNIE.handL);
+    expect(ballCatchHand(world, "Donnie", [0.65, 0.87, -0.14])).toEqual(DONNIE.handR);
+    expect(ballCatchHand(world, "Vince", [-0.64, 0.87, 0.11])).toEqual(VINCE.handR);
+    // His head as he sits (0.86, 1.28, 0): 0.6 m from a hand on the rail.
+    expect(ballCatchHand(world, "Donnie", [0.86, 1.28, 0])).toBeNull();
+    // On the edge of the reach, and a finger past it.
+    expect(ballCatchHand(world, "Donnie", [0.55, 0.79 + BALL_CATCH.reachM, 0.17])).toEqual(DONNIE.handL);
+    expect(ballCatchHand(world, "Donnie", [0.55, 0.79 + BALL_CATCH.reachM + 0.01, 0.6])).toBeNull();
+    expect(ballCatchHand(world, "Sal", [0.02, 0.89, -0.61])).toBeNull();
+    expect(ballCatchHand(roomOf([], { men: { Donnie: { ...DONNIE, action: "ante" } } }), "Donnie", [0.65, 0.87, 0.14])).toBeNull();
+    expect(ballCatchHand(roomOf([], { men: { Donnie: { action: "idle" } } }), "Donnie", [0.65, 0.87, 0.14])).toBeNull();
+    expect(ballCatchHand(roomOf([], { men: {} }), "Donnie", [0.65, 0.87, 0.14])).toBeNull();
+    expect(ballCatchHand(world, "Donnie", [Number.NaN, 0, 0])).toBeNull();
+  });
+
+  it("(2) Vince: the ball is named on the tick it is asked; set away by the next, it is caught and in his hand; holdSeconds on it is given back: on the felt before him, level, at roll.mps toward the player; out of his hand once it is in the air", () => {
+    const b = ball("bought.3", [-0.62, 0.9, 0.12]);
+    const mem = newBallMemory();
+    askBallCatch(mem, b.id, "Vince", VINCE.handR);
+    const first = step(roomOf([b]), 100, mem);
+    expect([first.ask, first.caught, first.missed, first.back]).toEqual([["bought.3"], [], [], []]);
+    b.where = "away";
+    const second = step(roomOf([b]), 101, mem);
+    expect(second.caught).toEqual([{ id: "bought.3", man: "Vince", hand: VINCE.handR }]);
+    expect(second.changed).toBe(true);
+    expect(mem.held).toEqual([{ id: "bought.3", man: "Vince", p: [VINCE.handR[0], VINCE.handR[1] + BALL_CATCH.inHandUpM, VINCE.handR[2]], since: 101 }]);
+    // Drawn in his hand while it is away.
+    const list = drawnThings([]);
+    expect(placeHeldBallsInList(list, mem.held, [b], MAX_DRAWN_THINGS)).toBe(1);
+    expect(list[0]!.p).toEqual(mem.held[0]!.p);
+    let backAt = -1;
+    let back: BallBack | null = null;
+    for (let t = 102; t <= 101 + LEAST + 3; t++) {
+      const got = step(roomOf([b]), t, mem);
+      if (got.back.length > 0) (backAt = t), (back = got.back[0]!);
+    }
+    expect(backAt, "the tick he gives it back on").toBe(101 + LEAST);
+    expect(back!.id).toBe("bought.3");
+    // On the felt: its underside clear of it by a millimetre; inside the felt's edge; before Vince.
+    expect(back!.p[1] - KINDS.ball!.size[1] / 2 - TABLE.feltY).toBeCloseTo(0.001, 6);
+    expect(Math.hypot(back!.p[0], back!.p[2])).toBeCloseTo(TABLE.feltRadius - BALL_CATCH.roll.inFromEdgeM, 6);
+    expect(back!.p[0]).toBeLessThan(0);
+    expect(back!.v[1]).toBe(0);
+    expect(Math.hypot(back!.v[0], back!.v[2])).toBeCloseTo(BALL_CATCH.roll.mps, 9);
+    // Toward the place on the felt before the player.
+    const way = [BALL_CATCH.roll.toward[0] - back!.p[0], BALL_CATCH.roll.toward[1] - back!.p[2]];
+    expect((way[0]! * back!.v[0] + way[1]! * back!.v[2]) / (Math.hypot(way[0]!, way[1]!) * BALL_CATCH.roll.mps)).toBeCloseTo(1, 9);
+    // The straight way passes the middle of the table (the pot) no nearer than 0.25 m.
+    const nearest = Math.abs(back!.p[0] * back!.v[2] - back!.p[2] * back!.v[0]) / BALL_CATCH.roll.mps;
+    expect(nearest).toBeGreaterThan(0.25);
+    // Still in his hand until the table has it in the air; said once only.
+    expect(mem.held.length).toBe(1);
+    expect(step(roomOf([b]), 101 + LEAST + 4, mem).back).toEqual([]);
+    b.where = "air";
+    expect(step(roomOf([b]), 101 + LEAST + 5, mem).changed).toBe(true);
+    expect(mem.held).toEqual([]);
+    expect(placeHeldBallsInList(drawnThings([]), mem.held, [b], MAX_DRAWN_THINGS)).toBe(0);
+  });
+
+  it("(3) left where it is by the table, it is missed; a ball in a hand, a thing that is no ball, a ball not bought: not asked; a ball a man has is not asked again", () => {
+    const b = ball("bought.3", [0.62, 0.9, 0.12]);
+    const mem = newBallMemory();
+    askBallCatch(mem, b.id, "Donnie", DONNIE.handL);
+    step(roomOf([b]), 100, mem);
+    expect(step(roomOf([b]), 101, mem).missed).toEqual([{ id: "bought.3", man: "Donnie", hand: DONNIE.handL }]);
+    expect(mem.held).toEqual([]);
+    for (const odd of [{ ...ball("bought.4", [0, 1, 0]), heldBy: "left" }, { ...ball("bought.5", [0, 1, 0]), kind: "dart" }, { ...ball("bought.6", [0, 1, 0]), data: {} }] as unknown as Thing[]) {
+      const m = newBallMemory();
+      askBallCatch(m, odd.id, "Donnie", DONNIE.handL);
+      const got = step(roomOf([odd]), 100, m);
+      expect([got.ask, got.missed.map((c) => c.id)]).toEqual([[], [odd.id]]);
+    }
+    const m = newBallMemory();
+    askBallCatch(m, "x", "Sal", [0, 0, 0]);
+    expect(m.toCatch).toEqual([]);
+    const c = ball("bought.7", [0.62, 0.9, 0.12]);
+    askBallCatch(m, c.id, "Donnie", DONNIE.handL);
+    step(roomOf([c]), 100, m);
+    c.where = "away";
+    step(roomOf([c]), 101, m);
+    askBallCatch(m, c.id, "Donnie", DONNIE.handL);
+    expect(m.toCatch).toEqual([]);
+  });
+
+  it("(4a) Donnie: he gives it back when he has said his line (never before holdSeconds, never later than mostHoldSeconds); his throw reaches the place before the player's chest in flySeconds", () => {
+    const talkOf = (lines: unknown[], where: "coming" | "speaking") => ({ talk: { started: [], speaking: where === "speaking" ? lines : [], coming: where === "coming" ? lines : [] } });
+    const caughtBy = (more: (tick: number) => Record<string, unknown>, until: number) => {
+      const b = ball("bought.3", [0.62, 0.9, 0.12]);
+      const mem = newBallMemory();
+      askBallCatch(mem, b.id, "Donnie", DONNIE.handL);
+      step(roomOf([b]), 100, mem);
+      b.where = "away";
+      step(roomOf([b]), 101, mem);
+      for (let t = 102; t <= until; t++) {
+        const got = step(roomOf([b], more(t)), t, mem);
+        if (got.back.length > 0) return { tick: t, back: got.back[0]! };
+      }
+      return null;
+    };
+    // No line of his: he waits lineWaitSeconds from the catch for it to begin, then gives it back.
+    expect(WAIT).toBeGreaterThanOrEqual(LEAST);
+    expect(caughtBy(() => ({}), 2000)!.tick).toBe(101 + WAIT);
+    // His line of the catch: coming from tick 103, said from 113 to 300: back on the first tick it is in no list.
+    const line = { lineId: "G3.08", speaker: "Donnie", what: "line", startTick: 113, endTick: 300, cutTick: null, momentId: "G3.m07" };
+    const said = caughtBy((t) => (t < 103 ? {} : t < 113 ? talkOf([line], "coming") : t <= 300 ? talkOf([line], "speaking") : talkOf([], "speaking")), 2000)!;
+    expect(said.tick).toBe(301);
+    // The line said out before the wait is over (113 to 150): back on the tick after its end, not at the wait's end.
+    expect(150).toBeLessThan(101 + WAIT);
+    expect(caughtBy((t) => (t < 113 ? {} : t <= 150 ? talkOf([{ ...line, endTick: 150 }], "speaking") : talkOf([], "speaking")), 2000)!.tick).toBe(151);
+    // Another man's line, a sound of his, a line of his that was cut: not waited for past the wait.
+    for (const other of [{ ...line, speaker: "Vince" }, { ...line, what: "sound" }, { ...line, cutTick: 120 }]) expect(caughtBy(() => talkOf([other], "speaking"), 2000)!.tick).toBe(101 + WAIT);
+    // A line of his that began before the catch and is under way to tick 200: said out first, and the wait for his
+    // line of the catch counts from its last tick.
+    expect(caughtBy((t) => (t <= 200 ? talkOf([{ ...line, startTick: 90, endTick: 200 }], "speaking") : {}), 2000)!.tick).toBe(200 + WAIT);
+    // ... and his line of the catch, begun inside that wait (230 to 400), is said out.
+    expect(caughtBy((t) => (t <= 200 ? talkOf([{ ...line, startTick: 90, endTick: 200 }], "speaking") : t >= 230 && t <= 400 ? talkOf([{ ...line, startTick: 230, endTick: 400 }], "speaking") : {}), 2000)!.tick).toBe(401);
+    // A line that never ends: back at the most.
+    expect(caughtBy(() => talkOf([line], "speaking"), 2000)!.tick).toBe(101 + MOST);
+    // The throw: from over his hand and toward the middle, and by the fall's own sum at `to` after flySeconds.
+    const { p, v } = said.back;
+    const t = BALL_CATCH.throw;
+    expect(p[1]).toBeCloseTo(DONNIE.handL[1] + t.upM, 9);
+    expect(Math.hypot(p[0], p[2])).toBeCloseTo(Math.hypot(DONNIE.handL[0], DONNIE.handL[2]) - t.inM, 9);
+    const s = t.flySeconds;
+    const at: Vec3 = [p[0] + v[0] * s, p[1] + v[1] * s - (BALL_FALL_MPS2 * s * s) / 2, p[2] + v[2] * s];
+    for (let i = 0; i < 3; i++) expect(at[i]).toBeCloseTo(t.to[i]!, 9);
+    const top = p[1] + (v[1] * v[1]) / (2 * BALL_FALL_MPS2);
+    console.log(`MEASURED Donnie's throw by the sum: from ${p.map((x) => x.toFixed(2))} at ${v.map((x) => x.toFixed(2))} m/s (${Math.hypot(...v).toFixed(2)} m/s), its top ${top.toFixed(2)} m over the floor, at ${t.to.join(", ")} after ${s} s`);
+    // Under the lamp's shade (kit: the lamp hangs over the middle of the table): the top of the way is under 1.6 m.
+    expect(top).toBeLessThan(1.6);
+    expect(ballBackOf("Donnie", DONNIE.handL, TABLE.feltY, TABLE.feltRadius)).toEqual({ p, v });
+  });
+});
+
+/**
+ * The real night (night.later, seed 1987): the ball is bought by the card's own press, the left hand takes it by
+ * the hands' own take and tosses it at the man by the hands' own toss (as tests/shop.catch.test.ts does the dart).
+ * `tableHalf`: the test's hand sets a ball named in world.shop.back in the air at the row's place and speed.
+ */
+const thrownAt = (man: Man, tableHalf: boolean, ticks = 900) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world as World;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  let n = 0;
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      if (n === 30) inputs.presses.push("shop.buy:ball");
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  const before = new Set(world.things.list.map((t) => t.id));
+  let id: string | null = null;
+  for (let i = 0; i < 2400 && id === null; i++) {
+    night.engine.step(1);
+    const t = world.things.list.find((x) => !before.has(x.id) && x.kind === "ball");
+    if (t && t.asleep) id = t.id;
+  }
+  expect(id, "the ball was not served in 2,400 ticks").not.toBeNull();
+  night.engine.step(120);
+  const eyes = tablePort.layout(world).menEyes[man];
+  hands.add([{ do: "take", hand: "left", thing: id! }, { do: "toss", hand: "left", toward: [eyes[0], eyes[2]] }, { do: "rest", hand: "left" }]);
+  const eventsBefore = night.set.shop.dispatchedEvents().length;
+  const hits: { tick: number; on: string; at: Vec3 }[] = [];
+  const landed: { tick: number; on: string; at: Vec3 }[] = [];
+  const named: number[] = [];
+  const backs: { tick: number; row: BallBack; freeM: number; onFelt: number }[] = [];
+  const sounds: { tick: number; id: string }[] = [];
+  const lines: { tick: number; id: string; end: number }[] = [];
+  const drawn: { tick: number; p: Vec3 }[] = [];
+  const way: { tick: number; p: Vec3; where: string }[] = [];
+  let heard = world.sound.events.length;
+  let awayAt = -1;
+  let airAt = -1;
+  for (let i = 0; i < ticks; i++) {
+    night.engine.step(1);
+    // Every tick written down here is the step's own: world.tick after the step, less one.
+    const now = world.tick - 1;
+    const t = world.things.list.find((x) => x.id === id)!;
+    for (const r of world.things.happened) {
+      if (r.id !== id) continue;
+      if (r.what === "hit") hits.push({ tick: now, on: r.on, at: [...(r.at as Vec3)] as Vec3 });
+      if (r.what === "landed") landed.push({ tick: now, on: r.on, at: [...(r.at as Vec3)] as Vec3 });
+    }
+    for (; heard < world.sound.events.length; heard++) {
+      const e = world.sound.events[heard] as unknown as { id: string };
+      if (e.id.startsWith("ball.") || e.id.startsWith("catch.") || e.id === "hit.body") sounds.push({ tick: now, id: e.id });
+    }
+    for (const l of world.talk.started) if (l.speaker === man && l.what === "line") lines.push({ tick: now, id: l.lineId, end: l.endTick });
+    if (awayAt < 0 && t.where === "away") awayAt = now;
+    if (awayAt >= 0 && airAt < 0 && t.where !== "away") airAt = now;
+    if (shopOf(world).usedUp?.includes(id!)) named.push(now);
+    const list = drawnThings(world.things.list);
+    placeHeldBallsInList(list, heldBallsOf(world), world.things.list, MAX_DRAWN_THINGS);
+    const shown = list.find((x) => x.id === id);
+    if (shown && t.where === "away") drawn.push({ tick: now, p: [...shown.p] as Vec3 });
+    if (airAt >= 0 || backs.length > 0) way.push({ tick: now, p: [...t.p] as Vec3, where: t.where });
+    for (const row of shopOf(world).back ?? []) {
+      if (row.id !== id) continue;
+      // How far its way is free of what stands on the felt (a measure for the print; the world is one step on).
+      const felt = feltThingsOf(world, id!, TABLE.feltY, TABLE.feltRadius, kindSizeOf);
+      const flat = Math.hypot(row.v[0], row.v[2]);
+      backs.push({ tick: now, row: { id: row.id, p: [...row.p] as Vec3, v: [...row.v] as Vec3 }, freeM: flat > 0 ? freeRun([row.p[0], row.p[2]], [row.v[0] / flat, row.v[2] / flat], BALL_CATCH.roll.farM, felt) : 0, onFelt: felt.length });
+      if (tableHalf && t.where === "away") {
+        // The table's part, played: in the air there, with that speed, awake, in no hand.
+        t.where = "air";
+        t.p = [...row.p] as Vec3;
+        t.v = [...row.v] as Vec3;
+        t.w = [0, 0, 0];
+        t.heldBy = null;
+        wake(t);
+      }
+    }
+  }
+  const events = night.set.shop.dispatchedEvents().slice(eventsBefore).map((e) => ({ event: e.event, tick: e.raisedTick }));
+  const end = world.things.list.find((x) => x.id === id)!;
+  return { world, id: id!, hits, landed, named, backs, sounds, lines, drawn, way, awayAt, airAt, events, ended: end.where, endP: [...end.p] as Vec3 };
+};
+const f = (p: readonly number[]) => p.map((x) => x.toFixed(2)).join(", ");
+const toldOf = (man: Man, got: ReturnType<typeof thrownAt>) =>
+  `a ball at ${man}: hit ${got.hits.map((h) => `${h.on}@${h.tick} at ${f(h.at)}`).join("; ") || "nothing"}; named ${got.named.join(", ") || "never"}; away from ${got.awayAt}; back said ${got.backs.map((b) => `@${b.tick} from ${f(b.row.p)} at ${f(b.row.v)} m/s`).join("; ") || "never"}; in the air again ${got.airAt}; events ${
+    got.events
+      .filter((e) => e.event.startsWith("use.") || e.event.startsWith("hands."))
+      .map((e) => `${e.event}@${e.tick}`)
+      .join(", ") || "none"
+  }; sounds ${got.sounds.map((s) => `${s.id}@${s.tick}`).join(", ") || "none"}; his lines ${got.lines.map((l) => `${l.id}@${l.tick} to ${l.end}`).join(", ") || "none"}; landed ${got.landed.map((l) => `${l.on}@${l.tick}`).join(", ") || "nowhere"}; ends ${got.ended} at ${f(got.endP)}`;
+
+describe("Vince's roll finds the way that runs farthest free", () => {
+  const hand = VINCE.handR;
+  const R = TABLE.feltRadius - BALL_CATCH.roll.inFromEdgeM;
+  it("(4b) freeRun, walked in steps of stepM: a thing on the way stops the run where the ball's edge and the kept clearance meet it; a thing beside the way, behind it or past `most` does not; a ball set on a thing runs 0; a box is met by its own outline, turned as it lies", () => {
+    const r = BALL_CATCH.roll;
+    const keep = r.ballRadiusM + r.clearM;
+    const on: FeltThing = { x: 0.3, z: 0, r: 0.05 };
+    const stops = 0.3 - on.r - keep;
+    expect(freeRun([0, 0], [1, 0], 0.45, [])).toBe(0.45);
+    const run = freeRun([0, 0], [1, 0], 0.45, [on]);
+    expect(run).toBeGreaterThanOrEqual(stops - 1e-12);
+    expect(run).toBeLessThan(stops + r.stepM);
+    expect(freeRun([0, 0], [1, 0], 0.45, [{ ...on, z: on.r + keep + 0.001 }])).toBe(0.45);
+    expect(freeRun([0, 0], [1, 0], 0.45, [{ ...on, z: on.r + keep - 0.001 }])).toBeLessThan(0.3);
+    expect(freeRun([0, 0], [1, 0], 0.45, [{ ...on, x: -0.3 }])).toBe(0.45);
+    expect(freeRun([0, 0], [1, 0], 0.2, [on])).toBe(0.2);
+    expect(freeRun([0, 0], [1, 0], 0.45, [{ ...on, x: 0.02 }])).toBe(0);
+    expect(freeRun([0, 0], [1, 0], 0.45, [{ x: 0.4, z: 0, r: 0.01 }, on])).toBe(run);
+    // A banded stack (134 by 63 mm) 0.3 m on, its long side along the way and across it: met 67 and 31.5 mm before its middle.
+    const [w, d] = [KINDS.stack!.size[0] / 2, KINDS.stack!.size[2] / 2];
+    const stack = (yaw: number): FeltThing => ({ x: 0.3, z: 0, r: Math.hypot(w, d), box: { hx: w, hz: d, c: Math.cos(yaw), s: Math.sin(yaw) } });
+    const along = freeRun([0, 0], [1, 0], 0.45, [stack(0)]);
+    const across = freeRun([0, 0], [1, 0], 0.45, [stack(Math.PI / 2)]);
+    expect(along).toBeGreaterThanOrEqual(0.3 - w - keep - 1e-12);
+    expect(along).toBeLessThan(0.3 - w - keep + r.stepM);
+    expect(across).toBeGreaterThanOrEqual(0.3 - d - keep - 1e-12);
+    expect(across).toBeLessThan(0.3 - d - keep + r.stepM);
+    // Beside the way: the stack lying along it is passed 70 mm to the side (its half depth 31.5 and the 35 kept); lying across it, it is not.
+    expect(freeRun([0, 0.07], [1, 0], 0.45, [stack(0)])).toBe(0.45);
+    expect(freeRun([0, 0.07], [1, 0], 0.45, [stack(Math.PI / 2)])).toBeLessThan(0.3);
+    // The box's turn is the table's own (footprintHolds of src/scenes/table/things.ts): a place the table says the turned stack covers stops a ball set on it.
+    for (const yaw of [0.3, -1.1, 2.4]) {
+      const t = { id: "s", kind: "stack", p: [0.1, TABLE.feltY + 0.003, 0.05], q: qLying(yaw), v: [0, 0, 0], w: [0, 0, 0], asleep: true, heldBy: null, where: "table", owner: "You", data: {} } as unknown as Thing;
+      const [o] = feltThingsOf(roomOf([t]), "x", TABLE.feltY, TABLE.feltRadius, kindSizeOf);
+      for (let i = 0; i < 40; i++) {
+        const px = 0.1 + ((i % 8) - 3.5) * 0.02;
+        const pz = 0.05 + (Math.floor(i / 8) - 2) * 0.02;
+        if (footprintHolds(t, px, pz)) expect(freeRun([px, pz], [1, 0], 0.45, [o!]), `yaw ${yaw}, place ${px}, ${pz}`).toBe(0);
+      }
+      // ... and a place the kept clearance and a finger outside its outline along its own long side does not.
+      const out = w + keep + 0.002;
+      expect(freeRun([0.1 + Math.cos(yaw) * out, 0.05 - Math.sin(yaw) * out], [Math.cos(yaw), -Math.sin(yaw)], 0.1, [o!]), `yaw ${yaw}, past its end`).toBe(0.1);
+    }
+  });
+
+  it("(4c) a bare felt: from before his hand straight at the place before the player; a thing on that way: he sets it down round the felt or aims to the side, where the way is free to farM; a card or a paper on the way is rolled over; what stands on the felt is read from the world (on the table, in no hand, within the felt, higher than overM)", () => {
+    const r = BALL_CATCH.roll;
+    const bare = ballBackOf("Vince", hand, TABLE.feltY, TABLE.feltRadius);
+    const k = R / Math.hypot(hand[0], hand[2]);
+    expect(bare.p[0]).toBeCloseTo(hand[0] * k, 9);
+    expect(bare.p[2]).toBeCloseTo(hand[2] * k, 9);
+    expect(bare.freeM).toBe(r.farM);
+    // A glass 0.2 m on, on the straight way.
+    const d = [bare.v[0] / r.mps, bare.v[2] / r.mps];
+    const glass: FeltThing = { x: bare.p[0] + d[0]! * 0.2, z: bare.p[2] + d[1]! * 0.2, r: KINDS.glass!.size[0] / 2 };
+    const round = ballBackOf("Vince", hand, TABLE.feltY, TABLE.feltRadius, [glass]);
+    expect([round.p, round.v]).not.toEqual([bare.p, bare.v]);
+    expect(round.freeM).toBe(r.farM);
+    expect(Math.hypot(round.p[0], round.p[2])).toBeCloseTo(R, 9);
+    expect(Math.hypot(round.v[0], round.v[2])).toBeCloseTo(r.mps, 9);
+    expect(freeRun([round.p[0], round.p[2]], [round.v[0] / r.mps, round.v[2] / r.mps], r.farM, [glass])).toBe(r.farM);
+    // The straight way with the glass on it is shorter than that.
+    expect(freeRun([bare.p[0], bare.p[2]], [d[0]!, d[1]!], r.farM, [glass])).toBeLessThan(0.2);
+    // Read from the world: the glass counts; a card on the felt, a glass in a hand, a glass on the floor, the ball itself do not.
+    const at = (id: string, kind: string, more: Partial<Thing> = {}): Thing => ({ id, kind, p: [glass.x, TABLE.feltY + KINDS[kind]!.size[1] / 2, glass.z], q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], asleep: true, heldBy: null, where: "table", owner: "You", data: {}, ...more }) as Thing;
+    const read = (list: Thing[]) => feltThingsOf(roomOf(list), "bought.3", TABLE.feltY, TABLE.feltRadius, kindSizeOf);
+    expect(read([at("glass.You", "glass")])).toEqual([glass]);
+    expect(read([at("card.1", "card"), at("house_card", "house_card"), at("g2", "glass", { heldBy: "left" }), at("g3", "glass", { where: "floor" }), at("bought.3", "ball"), at("g4", "glass", { p: [0.9, 0.8, 0] })])).toEqual([]);
+    // A banded stack (6 mm) counts: a box reaches half its diagonal.
+    expect(read([at("stack.Vince.0", "stack")])).toEqual([{ x: glass.x, z: glass.z, r: Math.hypot(KINDS.stack!.size[0], KINDS.stack!.size[2]) / 2, box: { hx: KINDS.stack!.size[0] / 2, hz: KINDS.stack!.size[2] / 2, c: 1, s: 0 } }]);
+    // By the step: the ball he gives back takes the way round the glass.
+    const b = ball("bought.3", [-0.62, 0.9, 0.12]);
+    const mem = newBallMemory();
+    askBallCatch(mem, b.id, "Vince", hand);
+    const room = roomOf([b, at("glass.You", "glass")]);
+    ballStep(room, 100, hz, mem, TABLE.feltY, TABLE.feltRadius, kindSizeOf);
+    b.where = "away";
+    let back: BallBack | null = null;
+    for (let t = 101; t <= 101 + LEAST && back === null; t++) back = ballStep(room, t, hz, mem, TABLE.feltY, TABLE.feltRadius, kindSizeOf).back[0] ?? null;
+    expect(back).toEqual({ id: "bought.3", p: round.p, v: round.v });
+  });
+});
+
+describe("the catch in the real night: the player's own hand throws the bought ball at a man", () => {
+  it("(4) the table AS IT IS: the ball at Donnie is named once and taken away, use.ball.catch.donnie once with catch.palm, it is drawn in his hand, and the giving back is said once; this table reads no world.shop.back, so the ball stays in his hand", () => {
+    const got = thrownAt("Donnie", false);
+    const told = `the table as it is, ${toldOf("Donnie", got)}`;
+    console.log(`MEASURED ${told}`);
+    const hit = got.hits.find((h) => h.on === "Donnie")!;
+    expect(hit, told).toBeDefined();
+    expect(got.named, told).toEqual([hit.tick]);
+    expect(got.awayAt, told).toBe(hit.tick + 1);
+    expect(got.events.filter((e) => e.event === "use.ball.catch.donnie").length, told).toBe(1);
+    expect(got.events.some((e) => e.event === "use.ball.hit.donnie"), told).toBe(false);
+    expect(got.sounds.filter((s) => s.id === "catch.palm").map((s) => s.tick), told).toEqual([hit.tick + 1]);
+    expect(got.backs.length, told).toBe(1);
+    // NOT BUILT on this tree (the table's half): the day the table reads world.shop.back this row turns and is made firm.
+    expect(got.ended, told).toBe("away");
+    expect(got.drawn.length, told).toBeGreaterThan(0);
+    expect(got.drawn[got.drawn.length - 1]!.tick, told).toBe(got.world.tick - 1);
+  });
+
+  it("(5) the table's half played: Donnie catches it, has it in his hand while he says his line, then throws it: it comes over the table to the player's side and meets no man on the way", () => {
+    const got = thrownAt("Donnie", true);
+    const told = `the table's half played, ${toldOf("Donnie", got)}`;
+    console.log(`MEASURED ${told}`);
+    const hit = got.hits.find((h) => h.on === "Donnie")!;
+    expect(hit, told).toBeDefined();
+    const caughtAt = hit.tick + 1;
+    expect(got.named, told).toEqual([hit.tick]);
+    expect(got.awayAt, told).toBe(caughtAt);
+    expect(got.events.filter((e) => e.event === "use.ball.catch.donnie").map((e) => e.tick).length, told).toBe(1);
+    expect(got.events.some((e) => e.event.startsWith("use.ball.hit.")), told).toBe(false);
+    expect(got.sounds.filter((s) => s.id === "catch.palm").map((s) => s.tick), told).toEqual([caughtAt]);
+    expect(got.sounds.some((s) => s.id === "hit.body"), told).toBe(false);
+    // In his hand from the catch to the tick the table has it in the air: drawn on each of those ticks, over the hand.
+    expect(got.backs.length, told).toBe(1);
+    const back = got.backs[0]!;
+    expect(got.airAt, told).toBe(back.tick + 1);
+    expect(got.drawn.map((d) => d.tick), told).toEqual(Array.from({ length: back.tick - caughtAt + 1 }, (_, i) => caughtAt + i));
+    const hand = ballCatchHand(got.world, "Donnie", hit.at);
+    expect(hand, told).not.toBeNull();
+    for (const d of got.drawn) expect(d.p).toEqual([hand![0], hand![1] + BALL_CATCH.inHandUpM, hand![2]]);
+    // When he has said it: no sooner than the least hold; where his line of the catch is said, on the tick after its end.
+    expect(back.tick - caughtAt, told).toBeGreaterThanOrEqual(LEAST);
+    const line = got.lines.find((l) => l.tick >= caughtAt && l.tick <= back.tick);
+    expect(line, `${told}: his line of the catch`).toBeDefined();
+    expect(line!.id, told).toBe("G3.08");
+    expect(back.tick, told).toBe(line!.end + 1);
+    expect(back.tick - caughtAt, told).toBeLessThanOrEqual(MOST);
+    console.log(`MEASURED Donnie has it ${back.tick - caughtAt} ticks (${((back.tick - caughtAt) / hz).toFixed(2)} s); his line of the catch: ${line ? `${line.id} from ${line.tick} to ${line.end}` : "none said"}`);
+    // The throw by the table's own rules: flySeconds on it is by the place before the player's chest, and it met no man.
+    const fly = Math.round(BALL_CATCH.throw.flySeconds * hz);
+    const there = got.way.find((w) => w.tick === back.tick + fly)!;
+    const off = Math.hypot(there.p[0] - BALL_CATCH.throw.to[0], there.p[1] - BALL_CATCH.throw.to[1], there.p[2] - BALL_CATCH.throw.to[2]);
+    console.log(`MEASURED Donnie's throw in the night: ${fly} ticks on the ball is at ${f(there.p)} (${there.where}), ${(off * 1000).toFixed(0)} mm from ${BALL_CATCH.throw.to.join(", ")}; it ends ${got.ended} at ${f(got.endP)}`);
+    expect(off, told).toBeLessThan(0.1);
+    expect(got.hits.filter((h) => h.tick > back.tick && (h.on === "Sal" || h.on === "Vince" || h.on === "Donnie")), told).toEqual([]);
+    // It ends on the player's side of the table, a thing of the room again.
+    expect(got.ended, told).not.toBe("away");
+    expect(got.endP[2], told).toBeGreaterThan(0.3);
+  });
+
+  it("(6) the table's half played: Vince catches it, has it holdSeconds and rolls it on the felt from before him toward the player, meeting no man; A LACK: on this night's full felt it stops among the things on it and does not come to the player's edge", () => {
+    const got = thrownAt("Vince", true);
+    const told = `the table's half played, ${toldOf("Vince", got)}`;
+    console.log(`MEASURED ${told}`);
+    const hit = got.hits.find((h) => h.on === "Vince")!;
+    expect(hit, told).toBeDefined();
+    const caughtAt = hit.tick + 1;
+    expect(got.named, told).toEqual([hit.tick]);
+    expect(got.events.filter((e) => e.event === "use.ball.catch.vince").length, told).toBe(1);
+    expect(got.events.some((e) => e.event.startsWith("use.ball.hit.")), told).toBe(false);
+    expect(got.sounds.filter((s) => s.id === "catch.palm").map((s) => s.tick), told).toEqual([caughtAt]);
+    expect(got.backs.length, told).toBe(1);
+    const back = got.backs[0]!;
+    // He does not wait for his line: the least hold.
+    expect(back.tick, told).toBe(caughtAt + LEAST);
+    expect(got.airAt, told).toBe(back.tick + 1);
+    // Set on the felt before him, level, at roll.mps, by the way the shop found (row 4c).
+    expect(back.row.p[1], told).toBeCloseTo(TABLE.feltY + BALL_CATCH.roll.overFeltM, 9);
+    expect(Math.hypot(back.row.p[0], back.row.p[2]), told).toBeCloseTo(TABLE.feltRadius - BALL_CATCH.roll.inFromEdgeM, 9);
+    expect(back.row.p[0], told).toBeLessThan(0);
+    expect([back.row.v[1], Math.hypot(back.row.v[0], back.row.v[2])], told).toEqual([0, expect.closeTo(BALL_CATCH.roll.mps, 9)]);
+    const rolled = got.way.filter((w) => w.tick > back.tick);
+    const top = Math.max(...rolled.map((w) => w.p[1]));
+    const gone = Math.hypot(got.endP[0] - back.row.p[0], got.endP[2] - back.row.p[2]);
+    console.log(`MEASURED Vince's roll in the night: ${back.onFelt} things stand on the felt; from ${f(back.row.p)} at ${f(back.row.v)} m/s its way is free ${back.freeM.toFixed(2)} m; it ends ${got.ended} at ${f(got.endP)}, ${gone.toFixed(2)} m on; never higher than ${top.toFixed(3)} m`);
+    // It stays on the table and rolls on from where he set it.
+    expect(got.ended, told).toBe("table");
+    expect(gone, told).toBeGreaterThan(0.1);
+    // A LACK, BY NAME (MEASURED Dec 15, 2026, this night): the felt before Vince is full (his two piles of stacks,
+    // his keys, his glass, the player's piles next to them), no way of the 49 the shop tries is free, and the ball
+    // goes over his own pile and stops at the ashtray 0.20 m on: it does NOT come to the player's edge of the felt.
+    // What would mend it is not the shop's (a ball that pushes light things aside is the table's; a man who lifts it
+    // over them is the men's). The day the way is free this line turns, and the two after it are made the bar.
+    const reaches = got.endP[2] > 0.3 && top < back.row.p[1] + 0.02;
+    expect(reaches, `${told}: the roll reaches the player's edge of the felt, on the felt all the way`).toBe(false);
+    expect(got.hits.filter((h) => h.tick > back.tick && (h.on === "Sal" || h.on === "Vince" || h.on === "Donnie")), told).toEqual([]);
+  });
+
+  it("(7) Sal never catches it: the ball at Sal is named to nobody and bounces off him as before", () => {
+    const got = thrownAt("Sal", false, 300);
+    const told = toldOf("Sal", got);
+    console.log(`MEASURED ${told}`);
+    expect(got.hits.some((h) => h.on === "Sal"), told).toBe(true);
+    expect(got.named, told).toEqual([]);
+    expect(got.backs, told).toEqual([]);
+    expect(got.events.some((e) => e.event.startsWith("use.ball.catch.")), told).toBe(false);
+    expect(got.events.filter((e) => e.event === "use.ball.hit.sal" || e.event === "use.ball.head.sal").length, told).toBe(1);
+    expect(got.ended, told).not.toBe("away");
+  });
+});

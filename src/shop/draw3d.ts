@@ -32,7 +32,8 @@ import { buildBoomKeys } from "./boomkeys3d";
 import { buildUsesFx } from "./uses3d";
 import { placeRocketInList, shopRocketOf } from "./rocket";
 import { placeStuckInList, stuckDartsOf } from "./stuck";
-import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
+import { heldBallsOf, placeHeldBallsInList } from "./ballback";
+import { boughtUidOf, drawnThings, MAX_DRAWN_THINGS, SHOP_MODEL_OF_KIND } from "./things";
 import { layDart } from "./dartlay";
 import { plateFromWorld, plateText, type ShopPlate } from "./plate";
 
@@ -2534,6 +2535,8 @@ export const buildShopScene = (
     // A stuck dart is drawn where it stuck, by the shop's word alone (src/shop/stuck.ts).
     // The tick drawn is the last step's own (world.tick is one on): the shop's rows are stamped with theirs.
     placeStuckInList(list, stuckDartsOf(world), lastThings, world.tick - 1);
+    // A ball a man caught is drawn in his hand until he gives it back (src/shop/ballback.ts).
+    placeHeldBallsInList(list, heldBallsOf(world), lastThings, MAX_DRAWN_THINGS);
     let changed = false;
     let leftShadowShape = false;
     let leftStillShape = false;
