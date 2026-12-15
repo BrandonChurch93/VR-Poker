@@ -1023,13 +1023,167 @@ const WAY_TURN_STEPS = (FAN_WAY_TICKS * 3) / 4;
  * 938 of 6,385 steps over 30 degrees in a tick, Vince 117 of 1,873, Donnie 385 of 2,590, the most 178.0.
  * A card that leaves the hand on a path is turned by the same rule (`rideWayPose`).
  */
-export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readonly<Vec3>, open = false): Pose => {
+export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readonly<Vec3>, open = false, things?: readonly Thing[] | null): Pose => {
   const s = Math.min(1, Math.max(0, share));
   if (s >= 1) return inHand;
   if (s <= 0) return row;
-  const p: Vec3 = [row.p[0] + (inHand.p[0] - row.p[0]) * s, row.p[1] + (inHand.p[1] - row.p[1]) * s, row.p[2] + (inHand.p[2] - row.p[2]) * s];
   void holdL; // kept in the call's form; the way's turn does not read it
+  const over = things ? fanWayOver(row, inHand, s, open, things) : null;
+  const p: Vec3 = over ?? [row.p[0] + (inHand.p[0] - row.p[0]) * s, row.p[1] + (inHand.p[1] - row.p[1]) * s, row.p[2] + (inHand.p[2] - row.p[2]) * s];
   return { p, q: qWayTurn(row.q, inHand.q, s, WAY_TURN_STEPS, open) };
+};
+
+/**
+ * THE WAY BETWEEN ROW AND HAND GOES OVER WHAT STANDS ON IT (the lead's B8040 (3), Dec 15, 2026: "the cards
+ * carried in the hand through the glass and the stacks"). MEASURED before, the night of seed 2 as drawn with
+ * the three men built (rough, a trial join of dcf7b2c1 with the first table's 727536b9): Vince's five cards go
+ * from his row (x -260 mm) to his hand (-608, 121 mm over the felt) on the straight line, and his glass stands
+ * on that line at -390: 388 card-ticks in it on the way up, 214 and 107 on the way down, to 37.0 mm deep;
+ * Donnie's through his own stacks beside his row, 933 card-ticks; Sal's in his glass by his hand, 646.
+ * `clearM`: how far over a thing's top the card's lowest edge goes. `nearM`: a thing this far outside the
+ * card's reach begins to lift it, so the way does not jump as the hand moves and a thing comes on to it.
+ * `sideMPerM`: how steep the way comes down beside a thing. `stepM`: a tick's step of the way at the most
+ * (under STEPS.stepMostM with room for the hand's own step); a way that would be longer than that for each of
+ * its WAY_TURN_STEPS ticks is lowered until it is not. `mostM`: what stands higher than this over the
+ * straight way is not gone over at all (B8040 (2): "lower the arc to what clears"; a bottle is 280 mm).
+ */
+export const FAN_OVER = { clearM: 0.004, nearM: 0.012, sideMPerM: 3, stepM: 0.056, mostM: 0.14, places: 24 } as const;
+const CARD_OUT_M = hyp2(kindOf("card").size[0], kindOf("card").size[2]) / 2;
+/** Half the height a card takes up in the room when it is turned by `q`: nothing lying flat, half its length on end. */
+const cardDip = (q: Quat): number => {
+  const x = qTurn(q, [1, 0, 0]);
+  const z = qTurn(q, [0, 0, 1]);
+  return (kindOf("card").size[0] / 2) * Math.abs(x[1]) + (kindOf("card").size[2] / 2) * Math.abs(z[1]);
+};
+/** A thing on the way, seen along it: from `a` to `b` metres from the row the card's outline can reach it; `top` is its top with `clearM`; `f` how much of it counts (0 to 1). */
+interface WayHump { a: number; b: number; top: number; f: number; dip: number }
+/**
+ * The place of a card `s` of its way from `row` to `inHand` where that way goes over things, or null where
+ * it is the straight one. Seen from the side the way is the straight line, raised over each thing its
+ * outline can reach to the thing's top and the card's own half height there (`cardDip`: a card on end hangs
+ * lower), and gone along at one speed: it rises at the row before it goes across, as a hand lifts a card
+ * clear of a glass. A closed form of the two ends, the share and the things: nothing is kept.
+ */
+const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: readonly Thing[]): Vec3 | null => {
+  const dx = inHand.p[0] - row.p[0];
+  const dz = inHand.p[2] - row.p[2];
+  const across = hyp2(dx, dz);
+  if (!(across > 1e-6)) return null;
+  const ux = dx / across;
+  const uz = dz / across;
+  const y0 = row.p[1];
+  const dy = inHand.p[1] - y0;
+  const lineAt = (d: number): number => y0 + (dy * d) / across;
+  const humps: WayHump[] = [];
+  for (const g of things) {
+    if (!g || g.kind === "card" || g.where !== "table" || g.heldBy !== null || g.data?.path) continue;
+    const kind = kindOf(g.kind);
+    // A bill, a card of words: a card lies on those, it does not go over them.
+    if (kind.flat && kind.size[1] < 0.002) continue;
+    const out = kind.shape === "disc" && g.data?.tip !== true ? kind.size[0] / 2 : hyp2(kind.size[0], kind.size[2]) / 2;
+    const wide = out + CARD_OUT_M + FAN_OVER.clearM + FAN_OVER.nearM;
+    const along = (g.p[0] - row.p[0]) * ux + (g.p[2] - row.p[2]) * uz;
+    const off = Math.abs((g.p[0] - row.p[0]) * uz - (g.p[2] - row.p[2]) * ux);
+    if (!(off < wide) || along < -wide || along > across + wide) continue;
+    const span = Math.sqrt(wide * wide - off * off);
+    const a = Math.max(0, along - span);
+    const b = Math.min(across, along + span);
+    if (!(b > a)) continue;
+    const top = g.p[1] + halfOf(g) + FAN_OVER.clearM;
+    if (!(top > Math.min(lineAt(a), lineAt(b)))) continue;
+    humps.push({ a, b, top, f: Math.min(1, (wide - off) / FAN_OVER.nearM) * Math.min(1, (b - a) / FAN_OVER.nearM), dip: 0 });
+  }
+  if (humps.length === 0) return null;
+  // The places along the way that are read: even ones, and where each thing's reach begins and ends.
+  const at: number[] = [];
+  for (let i = 0; i <= FAN_OVER.places; i++) at.push((across * i) / FAN_OVER.places);
+  for (const h of humps) at.push(h.a, h.b);
+  at.sort((m, n) => m - n);
+  const high: number[] = new Array(at.length).fill(0);
+  const gone: number[] = new Array(at.length + 2).fill(0);
+  /** How much over the straight line the way is at `d` with `k` of each thing's height taken. */
+  const raisedAt = (d: number, k: number): number => {
+    let most = 0;
+    for (const h of humps) {
+      const dc = d < h.a ? h.a : d > h.b ? h.b : d;
+      const need = h.top + h.dip - lineAt(dc);
+      if (!(need > 0)) continue;
+      // What stands too high over the way is not gone over; within `nearM` of that height it counts less and less.
+      const can = Math.min(1, Math.max(0, (FAN_OVER.mostM + FAN_OVER.nearM - need) / FAN_OVER.nearM));
+      const up = lineAt(dc) + k * h.f * can * need - FAN_OVER.sideMPerM * Math.abs(d - dc) - lineAt(d);
+      if (up > most) most = up;
+    }
+    return most;
+  };
+  /** Lays the way out with `k` of the height and says how long it is: up at the row, along, down at the hand. */
+  const lay = (k: number): number => {
+    let was = 0;
+    let wasY = y0;
+    let sum = 0;
+    for (let i = 0; i < at.length; i++) {
+      const d = at[i]!;
+      const y = lineAt(d) + raisedAt(d, k);
+      high[i] = y;
+      sum += hyp2(d - was, y - wasY);
+      gone[i] = sum;
+      was = d;
+      wasY = y;
+    }
+    sum += Math.abs(y0 + dy - wasY);
+    gone[at.length] = sum;
+    return sum;
+  };
+  const turnAt = (share: number): number => cardDip(qWayTurn(row.q, inHand.q, share, WAY_TURN_STEPS, open));
+  // How far along the laid way (0 to 1) the place `d` metres from the row is.
+  const shareAt = (d: number, whole: number): number => {
+    for (let i = 0; i < at.length; i++) if (at[i]! >= d) return whole > 0 ? gone[i]! / whole : 0;
+    return 1;
+  };
+  // A card that is turning on end hangs lower: first by where the straight way has it, then by the laid way.
+  for (const h of humps) h.dip = Math.max(turnAt(h.a / across), turnAt(h.b / across));
+  for (let pass = 0; pass < 2; pass++) {
+    const whole = lay(1);
+    for (const h of humps) {
+      const sa = shareAt(h.a, whole);
+      const sb = shareAt(h.b, whole);
+      h.dip = Math.max(turnAt(sa), turnAt((sa + sb) / 2), turnAt(sb));
+    }
+  }
+  const straight = hyp2(across, dy);
+  const room = Math.max(straight, FAN_OVER.stepM * WAY_TURN_STEPS);
+  let k = 1;
+  let whole = lay(1);
+  if (whole > room) {
+    let lo = 0;
+    let hi = 1;
+    for (let i = 0; i < 14; i++) {
+      const mid = (lo + hi) / 2;
+      if (lay(mid) > room) hi = mid;
+      else lo = mid;
+    }
+    k = lo;
+    whole = lay(k);
+  }
+  if (!(k > 0) || !(whole > straight + 1e-9)) return null;
+  // `s` of the laid way, gone along at one speed.
+  const want = s * whole;
+  let was = 0;
+  let wasY = y0;
+  let before = 0;
+  for (let i = 0; i <= at.length; i++) {
+    const d = i < at.length ? at[i]! : across;
+    const y = i < at.length ? high[i]! : y0 + dy;
+    const until = gone[i]!;
+    if (want <= until || i === at.length) {
+      const part = until > before ? Math.min(1, Math.max(0, (want - before) / (until - before))) : 1;
+      const dd = was + (d - was) * part;
+      return [row.p[0] + ux * dd, wasY + (y - wasY) * part, row.p[2] + uz * dd];
+    }
+    was = d;
+    wasY = y;
+    before = until;
+  }
+  return null;
 };
 
 /**
