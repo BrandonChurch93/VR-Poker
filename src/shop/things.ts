@@ -57,16 +57,31 @@ export const boughtUidOf = (t: Thing | null | undefined): string | null => {
   return typeof said === "string" && said.length > 0 ? said : null;
 };
 
+/** The kinds a use makes out of a bought thing (src/scenes/table/bought.ts, WHAT A USE MAKES): each has a model of the shop's. */
+export const SHOP_MADE_KINDS: readonly string[] = ["quarter", "print", "firecracker"];
+
 /**
- * The things the shop draws: every bought thing that is in the room and of a kind the table's list knows, in the
- * order of the table's list. A bought thing of a kind with no model of the shop's (a loose quarter, one
- * firecracker, a print) is drawn as a plain piece of its kind's size, so that it is not left undrawn.
+ * The row of `world.shop.made` a thing was made by, in the thing's own `data.made`: a string that is not empty,
+ * on a thing of one of the three kinds a use makes. Such a thing carries no `data.bought` (it is no order), and
+ * it is the shop's to draw all the same: the table's draw passes over it by the same words while the shop's scene
+ * is up (src/scenes/table/draw.ts).
+ */
+export const madeRowOf = (t: Thing | null | undefined): string | null => {
+  if (!t || typeof t !== "object" || !t.data || typeof t.data !== "object" || !SHOP_MADE_KINDS.includes(t.kind)) return null;
+  const said = (t.data as Record<string, unknown>).made;
+  return typeof said === "string" && said.length > 0 ? said : null;
+};
+
+/**
+ * The things the shop draws: every bought thing, and every thing a use of one made, that is in the room and of a
+ * kind the table's list knows, in the order of the table's list. What a use makes (a loose quarter, a print, one cracker off the string) has its
+ * own model (src/shop/props3d.ts, buildShopKindMesh).
  */
 export const drawnThings = (list: readonly Thing[] | null | undefined): Thing[] => {
   const out: Thing[] = [];
   if (!Array.isArray(list)) return out;
   for (const t of list) {
-    if (!inTheRoom(t) || boughtUidOf(t) === null || !own(KINDS, t.kind)) continue;
+    if (!inTheRoom(t) || (boughtUidOf(t) === null && madeRowOf(t) === null) || !own(KINDS, t.kind)) continue;
     out.push(t);
     if (out.length >= MAX_DRAWN_THINGS) break;
   }
