@@ -151,4 +151,47 @@ F425. Of the 53, under 15 name Donnie and reach his head file;
       count that turn stays five by this read; the rest read
       points, which M keeps.
 
+## [5:22 PM MT: the 53 counted by grep; F425 FELL in half; two files named]
+
+The list is /dev/shm/s1/b7988_53.txt (53 lines; the grep of the
+bracket above, less the files that name donnie-head, less the four
+read). Counted a file by three greps, case-blind for "donnie":
+- 28 of the 53 hold "donnie" on at least one line (most:
+  tests/faces.eye-disc-drawn.test.ts 30; men.pacebefore 24;
+  faces.laugh-shapes 22; men.sipcuts 21; men.pacestep 20); 25
+  hold it on none (the head.sal-*, look.*, most faces.sal-*).
+  F425 said under 15: FELL. Whether each of the 28 reaches HIS
+  head file, or only names him: NOT READ line by line.
+- FOUR of the 28 hold a line with sha256, createHash,
+  hash-object or blob (men.sipcuts 3 lines,
+  faces.laugh-squeeze 6, men.sipcuthome 1, faces.shapes-left-out
+  4). Their lines printed: laugh-squeeze's six are a buffer
+  named "blob" (no pin); sipcuthome's one is a comment (blob
+  7b3be4ee of a holds file made again); sipcuts l.20, l.53 take
+  createHash("sha256") of ../public/assets/men/${name} and
+  l.578 is a comment; shapes-left-out l.16, l.43, l.160, l.161
+  take a sha256 of a file and set it beside a KNOWN_FAULT of
+  "2d973be45836056c".
+  So F425's second half (none holds a sha256 of it) is OPEN
+  until these two are read.
+- Of the 25 that hold no "donnie", six hold such a line (the
+  most tests/faces.head.vince.test.ts, 9). A test that walks
+  every man by a list would reach him without his name: NOT
+  READ in these 25.
+MISS: the four files' pin lines were printed by grep before
+their names stood in a pushed line; the grep was the read (iii)
+pushed above, but the bracket above said names first.
+
+NEXT, by git show alone, named here before they are opened:
+tests/men.sipcuts.test.ts lines 30 to 75; and
+tests/faces.shapes-left-out.test.ts lines 30 to 60 and 140 to
+175.
+
+F426. sipcuts l.53 sets the sha256 of each man's two head files
+      beside a kept record (holds.measured.json, the one my 12
+      lines hold at l.9, l.11) and FAILS or SKIPS where they
+      differ: if it fails, a SIXTH test turns; I say skips
+      (2 in 3). shapes-left-out's KNOWN_FAULT is not a head of
+      Donnie's (3 in 4).
+
 No bar MET. Nothing named, offered or laid.
