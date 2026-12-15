@@ -22,7 +22,7 @@ import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { KINDS } from "../src/scenes/table/kinds";
 import { BOOM_KEYS, BOOM_KEY_NAMES, keyAt, keyUnder, keysPressed, newKeysOn, type BoomKey } from "../src/shop/boomkeys";
-import { BOOM_KEYS_NAME, buildBoomKeys } from "../src/shop/boomkeys3d";
+import { BOOM_KEYS_MOST, BOOM_KEYS_NAME, buildBoomKeys } from "../src/shop/boomkeys3d";
 import { buildShopKindMesh } from "../src/shop/props3d";
 import { indexTipOf } from "../src/shop/touch";
 
@@ -99,17 +99,20 @@ const boombox = (p: Vec3 = [0.35, 0.149, 0.86], q: Quat = [0, 0, 0, 1]): Thing =
 const worldOf = (things: Thing[], playing: boolean, hands: unknown = undefined): World => ({ tick: 0, things: { list: things }, shop: { boomboxPlaying: playing }, hands }) as unknown as World;
 
 describe("the boombox's keys, drawn (src/shop/boomkeys3d.ts)", () => {
-  it("(3) one shape of 42 triangles a boombox, where the thing is; every key up with no finger and no tape; play down while the tape plays; no shape with no boombox", () => {
+  it("(3) one shape of 42 triangles a boombox, where the thing is; every key up with no finger and no tape; play down while the tape plays; no keys drawn with no boombox, and no shape made on a frame", () => {
     const parent = new THREE.Group();
     const keys = buildBoomKeys(parent);
     keys.draw(worldOf([], false));
     expect(keys.last().shown).toEqual([]);
-    expect(parent.children.length, "nothing is made before a boombox is in the room").toBe(0);
+    // The shapes are made when the drawer is put up and none on a frame (tests/shop.vr-and-perf.test.ts counts what
+    // a frame makes); with no boombox in the room none of them is drawn.
+    expect(parent.children.length, "the shapes made when the drawer is put up").toBe(BOOM_KEYS_MOST);
+    expect(parent.children.filter((c) => c.visible).length, "no keys are drawn before a boombox is in the room").toBe(0);
     const t = boombox();
     keys.draw(worldOf([t], false));
     expect(keys.last().shown).toEqual([{ thing: "bought.9", down: [] }]);
-    expect(parent.children.length).toBe(1);
-    const mesh = parent.children[0] as THREE.Mesh;
+    expect(parent.children.filter((c) => c.visible).length, "one boombox, one shape drawn").toBe(1);
+    const mesh = parent.children.find((c) => c.visible) as THREE.Mesh;
     expect(mesh.name).toBe(BOOM_KEYS_NAME);
     expect(mesh.visible).toBe(true);
     expect(mesh.position.toArray()).toEqual(t.p);
@@ -135,7 +138,8 @@ describe("the boombox's keys, drawn (src/shop/boomkeys3d.ts)", () => {
     expect(otherTop, "the other keys' tops, up").toBeGreaterThanOrEqual(BOOM_KEYS.topY + BOOM_KEYS.upM);
     keys.draw(worldOf([], true));
     expect(mesh.visible, "the boombox gone, its keys are not drawn").toBe(false);
-    expect(keys.last().made, "one shape was made in all").toBe(1);
+    expect(keys.last().made, "no shape was made on a frame").toBe(BOOM_KEYS_MOST);
+    expect(parent.children.length).toBe(BOOM_KEYS_MOST);
     keys.dispose();
     expect(parent.children.length).toBe(0);
   });
