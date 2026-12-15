@@ -15,3 +15,10 @@ SEARCH, NAMED BEFORE IT IS MADE
     20,000 ms.
  k2 alone: no test under the 30,000 ms limit took
     over 20,000 ms.
+
+h1 MADE 5:55:09 PM MT; written 5:55:28 PM MT.
+ FELL, written first: k1 (five at once, ONE test
+ that passed under the 30,000 ms limit took over
+ 20,000 ms: 24,921; not two or more).
+ k2 STOOD (alone the most under that limit is
+ 17,180 ms). Lines with milliseconds: 25, 3 and 5.
