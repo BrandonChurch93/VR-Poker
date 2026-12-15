@@ -48,4 +48,89 @@ F422. headtable.tool.ts takes the file's blob name and points
       (eyes); no px. So placing M turns head.json in two
       lines, and no other line of it.
 
+## [The reads are home, 5:13 PM MT: by git show and git grep alone]
+
+All on the tree's store at 0743e0b4e. No test was run; each
+"turns" is by my reading of the lines named.
+
+THE PINS (kept records that hold a number of the head files):
+- src/scenes/donnie/built/head.json l.6, l.7: the git blob of
+  each (film 402b8286..., rough f233a81f...). Made by
+  src/scenes/men/headtable.tool.ts (l.22 git hash-object; l.225
+  the "from" lines; the rest is points and eyes).
+- src/scenes/men/holds.measured.json l.9, l.11: the sha256 of
+  each (rough 6d6ee6fb..., film db9ba1f1...).
+- src/scenes/men/lips.measured.json l.173, l.285: "head", the
+  same two sha256.
+- public/assets/ui/portraits.json l.21 (the portrait's row) and
+  l.25 (its source): the film head's sha256.
+- pipeline/mouth/built/bytes.json l.10, l.14: "out", the same
+  two sha256; l.5, l.6: the commit the pair before the mouth is
+  read at (9deed3b5...).
+- pipeline/heads/donnie/tripo/line_above_the_tooth_tops_on_the
+  _join.json: headSha256 (rough), by the grep; its line NOT READ.
+- Copies that are history, not pins of the tree's head: pipeline/
+  heads/vince/tripo/trials/.../holds.measured.json and lips.
+  measured.json; pipeline/mouth/README.md; the bench's records.
+
+THE TESTS THAT WOULD TURN, by their lines:
+1. tests/men.headdrawn.test.ts l.445: head.json equal to the
+   tool's text. (B7792_1 wrote l.449: by today's read the expect
+   is l.445; the test begins l.441.)
+2. tests/scene.men.holds.test.ts l.59 (lips.measured.json equal
+   to what is measured now, whose "head" is the sha256) and l.60
+   (that sha256 against holds.measured.json's files).
+3. tests/join.portraits.test.ts l.31 (by l.47): the row's sha256
+   against the film head file.
+4. tests/ui.portraits.test.ts l.107: each source's sha256.
+5. tests/pipeline.mouth.bytes.test.ts l.77 (what the mouth's
+   tool builds from the pair at bytes.json's readAt is the
+   record's "out") and l.78 (and is the landed file, "landed"
+   being true for Donnie). M is a repaint laid AFTER the mouth:
+   l.78 fails whatever the record says. What would pass it: the
+   paint laid in the pair before the mouth and the mouth built
+   again; or "landed" false; or the test changed. Each is the
+   lead's to rule; none is asked. Whether the mouth's tool keeps
+   the paint's texels as laid: NOT READ.
+   (My mail of 5:11 PM gave l.74, l.75: those read the two sums;
+   the expects are l.77, l.78. A miss in two line numbers.)
+Not a test of record by its place, would fail if run: pipeline/
+heads/donnie/tripo/rough_mouth_on_the_join.test.mjs l.25 to 28
+(the rough head's sha256 against that json). Whether vitest
+runs it: NOT READ.
+
+NOT TURNED, by lines read: tests/scene.donnie.mouth-tone.test.ts
+reads pipeline/mouth/paint_tone.py, whose chin points lie at
+abs(x) under 0.02, y -0.140 to -0.118 (l.43 to 45). M's jaw
+patch is at x 0.030 to 0.070, y -0.118 to -0.100; the cheek's
+above it. By place neither lies under a chin point; NOT SUMMED.
+On film M's picture was written again as a jpeg: 4,351 texels
+of weight 0 moved, 12 levels at the most (b7809_make.reads.
+json); whether one lies under a chin point: NOT READ.
+
+OTHER FILES THAT NAME THE HEAD, no number in them: src/core/
+prefetch.ts l.38; src/scenes/donnie/built/shipped.ts l.19,
+l.20; wear.ts l.26 and src/shop/hears.ts l.371 (comments);
+tools/render-portraits.mjs l.40 (the portrait is drawn from the
+film head: public/assets/ui/portrait-donnie.png would be of the
+old head); pipeline/mouth 9 files, pipeline/sound 4, pipeline/
+look 31, pipeline/heads 4, kit 1: 57 files outside tests.
+
+MY MISS, mailed at once (5:11 PM, 2c8a13c37): B7792_1 (ii), its
+F77 ("none holds a hash") and F78 ("1 turns") counted only the
+25 test files that hold the name donnie-head. 57 more test
+files match my grep for a head reached by a built name (many
+are Sal's or Vince's); 4 of them, read today, turn by sha256.
+The other 53: NOT READ. Of 839 test files in all.
+
+F419. STOOD: 25.
+F420. FELL: the blob names stand in head.json alone, but the
+      sha256 stands in five more kept files; I forecast no
+      sha256 at all. "Their bytes in none": STOOD for src,
+      tests, config, public, tools.
+F421. FELL: 57 files outside tests, I wrote 4 to 10; and five
+      beside head.json hold a number of the file.
+F422. STOOD by the lines the grep gave; the tool's whole file
+      was not read.
+
 No bar MET. Nothing named, offered or laid.
