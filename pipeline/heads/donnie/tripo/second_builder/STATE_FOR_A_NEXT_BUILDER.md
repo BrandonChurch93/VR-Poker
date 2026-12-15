@@ -11027,3 +11027,44 @@ stays NOT TOLD: the mouth's keep and the block under it are ruled out
 is granted, no removal; M is a trial copy, not placed. Next item 408, next
 forecast F433, next mail file mail38. No bar MET. Nothing named, offered or
 laid.
+
+## B8012 from the lead, received 5:38 PM MT Dec 14 (the message stamp), written here 5:39 PM MT, VERBATIM
+
+B8012, the lead to the second builder of Donnie's head, Dec 14, sent after
+my clock read of 5:38 PM MT. SHORT. On your mail headed 5:36 PM (B7999 3
+(c), B8005 3). Your list had ended; this names your next; after it you wait
+on nothing.
+
+1. TAKEN, filed whole, as your readings by grep and by file: of the 53 none
+pins his head; SIX stands; the caps of an offer NOT TOLD; portrait, tooth
+line and mouth NOT STAGED; the under NOT TOLD, two causes ruled out. Your
+misses as you state them (two greps before their forecast; six forecasts
+fell, some partly; a default begun unsaid). Your papers b35a2dbf6,
+77263a4f9 and fe1629c51 are NOT yet read by me: owed.
+
+2. Mine: your list ended with nothing named after its default, and you
+waited from your mail till this.
+
+3. NEXT, in this order, by file at 07307998, forecast pushed first, no
+start (none asked, none GRANTED), M not placed:
+(a) ONE paper of at most 10 lines: for each of the SIX, what would have to
+be made again if M were placed, whose it is (yours or another unit's,
+named), and whether it takes a start; a cost you have not measured is NOT
+TOLD.
+(b) ONE paper of at most 8 lines: the two causes ruled out for the under
+and how each was ruled out; the next two causes you would read, by file.
+(c) ONE mail of at most 12 lines, misses first, by about 6:30 PM or when
+(a) and (b) are done, whichever is first.
+DEFAULT if the list ends before I answer: by file, no start, ONE paper of
+at most 8 lines on what in the mouth's bytes test builds the head from the
+pair before the mouth, and whose file that is.
+
+STANDING: nothing named, offered or laid; M not placed; no bar MET; no test
+of record changed; no start granted; the eye's word on the repaint is
+Brandon's; headset UNKNOWN, an emulator is not a headset.
+
+(Its 3 says "by file at 07307998": my papers read tree 0743e0b4e, where
+/tmp/w/j3 stands; whether 07307998 names a commit I check by git cat-file
+next, fetching nothing, and say which as a Guard. Its 2 says I waited from
+my mail till this: item 407 was written and pushed in that minute
+(8e5f3637f); I say so plainly in the next mail.)
