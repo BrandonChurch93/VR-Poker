@@ -49,39 +49,6 @@
    "why": "the row says \"Sal's hands\"; the shuffle is an action of Sal; the deck is the table's"
   },
   {
-   "id": "cards.pickup",
-   "thing": "the player's or a man's hand",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "five cards picked up",
-   "holds": "cards",
-   "why": "the row says \"five cards picked up\"; the cards are the table's; the hand that lifts them is the player's or a man's"
-  },
-  {
-   "id": "cards.floor",
-   "thing": "the cards on the floor",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the cards on the floor",
-   "holds": "cards",
-   "why": "the row says \"the cards on the floor\"; the cards are the table's; the floor is the room's"
-  },
-  {
-   "id": "money.roll",
-   "thing": "the roll",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "a roll of bills",
-   "holds": "money",
-   "why": "the row says \"a roll of bills\""
-  },
-  {
    "id": "table.slap",
    "thing": "a man's palm on the rail",
    "mark": "RULED",
@@ -102,28 +69,6 @@
    "says": "the hand-ranking card",
    "holds": "the ranking card",
    "why": "the row says \"the hand-ranking card\"; the kit's table gives \"the ranking card\" to the table"
-  },
-  {
-   "id": "glass.down_wood",
-   "thing": "the glass",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the glass",
-   "holds": "glasses",
-   "why": "the row says \"the glass\""
-  },
-  {
-   "id": "glass.clink",
-   "thing": "the two glasses",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the two glasses",
-   "holds": "glasses",
-   "why": "the row says \"the two glasses\""
   },
   {
    "id": "pour.short",
@@ -181,28 +126,6 @@
    "why": "the row says \"the glass and the felt\""
   },
   {
-   "id": "glass.tip",
-   "thing": "the glass",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the glass",
-   "holds": "glasses",
-   "why": "the row says \"the glass\""
-  },
-  {
-   "id": "bottle.down",
-   "thing": "the whiskey bottle",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the whiskey bottle",
-   "holds": "bottle",
-   "why": "the row says \"the whiskey bottle\""
-  },
-  {
    "id": "beer.cap",
    "thing": "the beer bottle and the opener",
    "mark": "RULED",
@@ -224,17 +147,6 @@
    "holds": "beer",
    "why": "the row says \"the beer case\"; the kit's table gives \"beer\" to the table; it names no case (the table's words in config/showcase.json hold \"crate\")",
    "lead": "`table`."
-  },
-  {
-   "id": "beer.down",
-   "thing": "the beer bottle",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the beer bottle",
-   "holds": "beer",
-   "why": "the row says \"the beer bottle\"; the kit's table gives \"beer\" to the table"
   },
   {
    "id": "bottle.smash",
@@ -268,17 +180,6 @@
    "says": "a beer bottle breaks",
    "holds": "beer",
    "why": "the row says \"a beer bottle breaks\"; the kit's table gives \"beer\" to the table; where it lands is not named"
-  },
-  {
-   "id": "glass.bounce",
-   "thing": "where the glass lands",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "a tumbler lands without breaking",
-   "holds": "glasses",
-   "why": "the row says \"a tumbler lands without breaking\""
   },
   {
    "id": "liquid.thrown",
@@ -421,18 +322,6 @@
    "lead": "`table` (kit/13-SHOP.md line 59: the room's bowl stands on the side table at the player's right; \"the two side spots\" are the table's in the kit's table)."
   },
   {
-   "id": "peanut.crunch",
-   "thing": "the player's own mouth",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the player eats a peanut",
-   "holds": "peanuts",
-   "why": "the row says \"the player eats a peanut\"; the kit's table gives \"peanuts\" to the table. The row's thing is \"the player's own mouth\": no row of the kit's table and no unit's words name the player's mouth",
-   "lead": "`table`, phase 4, as proposed (the peanut is the table's; the kit's table names no mouth). The hole goes to the manager."
-  },
-  {
    "id": "peanut.head",
    "thing": "the man's head",
    "mark": "RULED",
@@ -467,39 +356,6 @@
    "why": "the row says \"the man's jacket\" and \"a leather or satin jacket\"; the row cloth.leather says the leather one is Vince's jacket and the row cloth.satin says the satin one is Donnie's; the kit's table gives each man his clothes. The peanut is the table's"
   },
   {
-   "id": "peanut.plop",
-   "thing": "Sal's glass",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "Sal's glass",
-   "holds": "glasses",
-   "why": "the row says \"Sal's glass\"; the glass is the table's, and so is the peanut by the kit's table"
-  },
-  {
-   "id": "peanut.ashtray",
-   "thing": "the ashtray",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the ashtray",
-   "holds": "ashtray",
-   "why": "the row says \"the ashtray\"; the ashtray is the table's, and so is the peanut by the kit's table"
-  },
-  {
-   "id": "dice.roll",
-   "thing": "the dice",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the dice",
-   "holds": "dice",
-   "why": "the row says \"the dice\""
-  },
-  {
    "id": "dice.shake",
    "thing": "the player's closed hand",
    "mark": "RULED",
@@ -509,17 +365,6 @@
    "says": "dice shaken in the hand",
    "holds": "dice",
    "why": "the row says \"dice shaken in the hand\"; the dice are the table's; the closed hand is the player's"
-  },
-  {
-   "id": "dice.floor",
-   "thing": "the die on the floor",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the die on the floor",
-   "holds": "dice",
-   "why": "the row says \"the die on the floor\""
   },
   {
    "id": "watch.button",
@@ -554,50 +399,6 @@
    "holds": "denim cuffs",
    "why": "the row says \"the player's sleeve on the felt\"; the sleeve is the hands'; the felt is the table's",
    "lead": "`hands`."
-  },
-  {
-   "id": "drop.felt",
-   "thing": "where it lands",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "dropped on the felt",
-   "holds": "felt",
-   "why": "the row says \"dropped on the felt\""
-  },
-  {
-   "id": "drop.metal_floor",
-   "thing": "where it lands",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the lighter, or another small metal thing",
-   "holds": "lighter",
-   "why": "the row says \"the lighter, or another small metal thing\"; the lighter is the table's; the floor is the room's"
-  },
-  {
-   "id": "drop.plastic_floor",
-   "thing": "where it lands",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "shop",
-   "phase": 6,
-   "says": "camera, tape player",
-   "holds": "the eighteen things",
-   "why": "the row says \"camera, tape player\"; the kit's table gives \"the eighteen things\" to the shop; the shop sells `camera` and `boombox` (kit/13-SHOP.md, section 5); the floor is the room's"
-  },
-  {
-   "id": "drop.wall",
-   "thing": "where it hits",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "room",
-   "phase": 4,
-   "says": "the plaster wall",
-   "holds": "walls",
-   "why": "the row says \"the plaster wall\"; the thrown thing is not named"
   }
  ],
  "notes": [

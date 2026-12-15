@@ -147,7 +147,12 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // THE GLASS SET DOWN (the same builder, the same day; glass.down_felt on the `release` of a man's "sip"): 2,217, not
   // 2,193; the same end tick, the same lines. MEASURED by this row's own tool: glass.down_felt 24 for 0 (Donnie 19,
   // Vince 4, Sal 1); the 2,193 other rows equal the old take's one for one. Silent lengths: 2,135, not 2,120 (15).
-  it("seed 2: the list read ends in tick 71,492 with 2,217 sound rows; silent lengths in tick 67,059 with 2,135; each says which in its first line and in its kept take, under two names", async () => {
+  //
+  // THE CARDS PICKED UP (the same builder, the same day; cards.pickup on the `grab` of a man's "look at his cards"):
+  // 2,253, not 2,217; the same end tick, the same lines. MEASURED by this row's own tool: cards.pickup 36 for 0 (12
+  // each man); money.roll, set with it at 0.55 of "top up", 0 on this night (Donnie's one top up is cut before that
+  // point). The 2,217 other rows equal the old take's one for one. Silent lengths: 2,171, not 2,135 (36).
+  it("seed 2: the list read ends in tick 71,492 with 2,253 sound rows; silent lengths in tick 67,059 with 2,171; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -161,7 +166,7 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: unknown[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2217 });
-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2135 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 71492, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 2253 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67059, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2171 });
   }, 240_000);
 });

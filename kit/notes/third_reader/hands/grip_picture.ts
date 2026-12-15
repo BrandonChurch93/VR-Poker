@@ -11,7 +11,7 @@ const { HAND, fingerChain, thumbChain } = await import(
 const { SKIN, genericGripFor, gripFor, PAD_GRIPS } = await import(
   `${R}/src/hands/grips`
 );
-const { lerp, qConj, rot, sub } = await import(`${R}/src/hands/math`);
+const { lerp, qConj, qMul, rot, sub } = await import(`${R}/src/hands/math`);
 const { KINDS, plainRadius } = await import(`${R}/src/scenes/table/kinds`);
 type V = [number, number, number];
 const BALL_SKIN = 0.013;
@@ -94,7 +94,13 @@ for (const kind of (process.env.KINDS ?? "peanut,die").split(",")) {
     ["before: the generic grip", genericGripFor("right", shape)],
     ["after: the core grip", gripFor("right", shape)],
   ] as const) {
-    const back = qConj(grip.thingInHand.q);
+    // (a kind with a `frame`, the lighter: its boxes are written a turn away from its own frame, and are drawn so)
+    const frame = PAD_GRIPS[kind].frame;
+    const drawn = {
+      p: grip.thingInHand.p,
+      q: frame ? qMul(grip.thingInHand.q, frame) : grip.thingInHand.q,
+    };
+    const back = qConj(drawn.q);
     const skin = [0, 1, 2, 3, 4].flatMap((f) =>
       pts("right", f, grip.curl[f]).map((p) => ({
         ...p,
@@ -112,7 +118,7 @@ for (const kind of (process.env.KINDS ?? "peanut,die").split(",")) {
       body,
       half,
       boxes,
-      thing: grip.thingInHand,
+      thing: drawn,
       curl: grip.curl,
       skin,
       deepestMm: deepest.map((d) => +(d * 1000).toFixed(2)),

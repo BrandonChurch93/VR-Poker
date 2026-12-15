@@ -46,13 +46,16 @@ export const pressesAt = (index, { helpFrame = -1, cardFrame = -1 } = {}) => {
  * The same presses as a script of rows by tick, counted from the preset's start (vrPoker.hands takes it): frame i
  * is drawn at tick (i + 1) * every; what it shows is opened `settle` ticks before that and shut on the tick after.
  */
-export const scriptOf = ({ every, settle, helpFrame = -1, cardFrame = -1 }) => {
+export const scriptOf = ({ every, settle, helpFrame = -1, cardFrame = -1, watch = null }) => {
   if (!(every > settle)) throw new Error(`The ticks between frames (${every}) must be more than the settle (${settle}).`);
   const rows = [];
   for (const index of [helpFrame, cardFrame].filter((i) => i >= 0).sort((a, b) => a - b)) {
     const press = pressesAt(index, { helpFrame, cardFrame });
     const at = (index + 1) * every;
-    rows.push({ tick: at - settle, presses: press.before }, { tick: at + 1, presses: press.after });
+    // `watch`: the left hand's input raised to read the watch (`up`) and as it lies at rest (`down`). The made-up
+    // player's hands lie still, and a help card on a wrist that lies on the rail cannot be read from the seat.
+    const hand = watch && index === helpFrame;
+    rows.push({ tick: at - settle, presses: press.before, ...(hand ? { left: watch.up } : {}) }, { tick: at + 1, presses: press.after, ...(hand ? { left: watch.down } : {}) });
   }
   return rows.sort((a, b) => a.tick - b.tick);
 };

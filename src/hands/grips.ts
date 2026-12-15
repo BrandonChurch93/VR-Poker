@@ -418,7 +418,7 @@ export const HOUSE_CARD_HOLD: { edge: Vec3; tiltDeg: number; halfLongM: number; 
 // can be. The thing turns into the grip by the shortest way its own shape allows (turnInto), so a die keeps the face
 // it showed as nearly as it can.
 /** The core grips authored this way: the table's kind (and the bench's "dice"), the grip's name in config hands.coreGrips, and the thing's own shape (a plate: a box whose across and deep differ, held by its two wide faces). */
-export const PAD_GRIPS: Readonly<Record<string, { core: string; body: "disc" | "box" | "plate"; holds?: readonly (readonly [number, number])[]; boxes?: readonly (readonly [at: Vec3, half: Vec3])[] }>> = {
+export const PAD_GRIPS: Readonly<Record<string, { core: string; body: "disc" | "box" | "plate"; holds?: readonly (readonly [number, number])[]; boxes?: readonly (readonly [at: Vec3, half: Vec3])[]; frame?: Quat; turns?: Readonly<Record<HandSide, readonly [from: number, to: number]>> }>> = {
   peanut: { core: "peanut", body: "disc" },
   die: { core: "dice", body: "box" },
   dice: { core: "dice", body: "box" },
@@ -441,6 +441,35 @@ export const PAD_GRIPS: Readonly<Record<string, { core: string; body: "disc" | "
     ],
     holds: [[-0.3, 0], [-0.5, 0], [-0.7, 0]],
   },
+  // The lighter stands with its lid open, and it is 13 mm thick across its own z, not its y: the pads hold its case by
+  // the two wide faces. `frame` is the turn from the frame the boxes are written in (the held box thin along y, as
+  // every plate's) to the thing's own: a quarter turn about x, so the boxes' y is the lighter's z and their z is its
+  // down. `boxes`, in that frame (MEASURED in table_props.rough.glb and .film.glb, node table.thing.lighter, and held
+  // to both by tests/hands.padgrips.test.ts): the case, 36.2 mm wide, 39.1 mm tall with its rim, 13 mm thick; the
+  // works over it (insert, chimney, wick, wheel, cam), 30.6 x 23 x 9.8 mm; the open lid with the hinge, 33.3 x 40.3 x
+  // 13 mm as it leans. Holds: on the case's wide face, 0.5 or 0.7 of its half width toward either edge (MEASURED: at
+  // its middle line the thumb passes 8.6 mm through the case on its way closed; at 0.5 and beyond, 1.0 mm, the pads'
+  // own fit), at its middle or 0.3 or 0.5 of its half height toward its foot. `turns`: the turns about the line from
+  // pad to pad the search may take, degrees: those that stand the lighter's top to the thumb's side of the hand by a
+  // half or more (kit/03-METHOD.md: "The lighter opens and strikes with the thumb"). The lighter is not the same
+  // mirrored, its lid being to one side, so the two hands' holds are not each other's mirror.
+  lighter: {
+    core: "lighter",
+    body: "plate",
+    frame: [Math.SQRT1_2, 0, 0, Math.SQRT1_2],
+    boxes: [
+      [[0.0159, 0, 0.01515], [0.0181, 0.0065, 0.01955]],
+      [[0.0157, 0, -0.0138], [0.0153, 0.0049, 0.0115]],
+      [[-0.01735, 0, -0.01555], [0.01665, 0.0065, 0.02015]],
+    ],
+    holds: [[-0.7, 0], [-0.7, 0.3], [-0.7, 0.5], [-0.5, 0], [-0.5, 0.3], [-0.5, 0.5], [0.5, 0], [0.5, 0.3], [0.5, 0.5], [0.7, 0], [0.7, 0.3], [0.7, 0.5]],
+    turns: { right: [200, 300], left: [60, 150] },
+  },
+};
+/** A thing of PAD_GRIPS in the hand, as the frame its grip is written in stands there: the thing's own turn, or for a kind with a `frame` that turn carried into it. */
+const inPadFrame = (kind: string, q: Quat): Quat => {
+  const frame = PAD_GRIPS[kind]?.frame;
+  return frame ? qMul(q, frame) : q;
 };
 export const isPadded = (shape: Pick<ThingShape, "kind" | "flat">): boolean => !shape.flat && shape.kind in PAD_GRIPS;
 /** How far a point is outside a box of half sizes hx, hy, hz (negative: inside), in the box's own frame. */
@@ -465,7 +494,7 @@ const outsidePadded = (shape: PadShape, d: Vec3): number => {
 };
 /** How deep the skin of one finger (0 the thumb, 1 to 4), along its whole length, is in a thing of PAD_GRIPS held at `thing` in the hand's frame, metres (0 or less: clear). */
 export const fingerDepthInPadded = (side: HandSide, finger: number, curl: number, thing: Pose, shape: PadShape): number => {
-  const back = qConj(thing.q);
+  const back = qConj(inPadFrame(shape.kind, thing.q));
   let deepest = -Infinity;
   for (const pnt of skinPoints(side, finger, curl, 0)) deepest = Math.max(deepest, pnt.skin - outsidePadded(shape, rot(back, sub(pnt.at, thing.p))));
   return deepest;
@@ -524,12 +553,13 @@ export const turnInto = (shape: PadShape, from: Quat, to: Quat, padsAt?: Vec3): 
     return qMul(qAxis(norm(cross(axis, want)), angle), from);
   }
   const half = padHalf(shape);
+  const frame = PAD_GRIPS[shape.kind]!.frame;
   const square = Math.abs(half[0] - half[2]) < 1e-6;
   let best = to, most = -1;
   for (const same of !square ? SAME_TURNS.plate : Math.abs(half[0] - half[1]) < 1e-6 ? SAME_TURNS.cube : SAME_TURNS.box) {
     // a thing held off its middle keeps the held point between the pads (the thumb stays on its seat)
     if (padsAt && dist(rot(same, padsAt), padsAt) > 1e-6) continue;
-    const q = qMul(to, same);
+    const q = frame ? qMul(qMul(qMul(to, frame), same), qConj(frame)) : qMul(to, same);
     const near = Math.abs(q[0] * from[0] + q[1] * from[1] + q[2] * from[2] + q[3] * from[3]);
     if (near > most + 1e-12) (most = near), (best = q);
   }
@@ -564,7 +594,7 @@ const deepestOnTheWay = (side: HandSide, f: number, curl: number, thing: Pose, s
  * through the thing to reach its seat is no hold), the last three fingers' where they rest. `way`: that depth for
  * each finger, 0 for one that is clear. Null where the pads do not stand the thing's thickness apart.
  */
-const padAt = (side: HandSide, shape: PadShape, hold: PadHold, under = Infinity): { thing: Pose; curl: FiveFingers; deep: number; way: FiveFingers; axis: Vec3; thumbAt: Vec3; padsAt: Vec3 } | null => {
+export const padAt = (side: HandSide, shape: PadShape, hold: PadHold, under = Infinity): { thing: Pose; curl: FiveFingers; deep: number; way: FiveFingers; axis: Vec3; thumbAt: Vec3; padsAt: Vec3 } | null => {
   const thumbTip = thumbChain(side, hold[0])[3]!;
   const thumbAt: Vec3 = [thumbTip[0], thumbTip[1], thumbTip[2]];
   const indexTip = fingerChain(side, 1, hold[1])[3]!;
@@ -578,7 +608,9 @@ const padAt = (side: HandSide, shape: PadShape, hold: PadHold, under = Infinity)
   // (the middle of the box the pads hold: the thing's own, or the first of the model's boxes)
   const held = PAD_GRIPS[shape.kind]!.boxes?.[0]![0];
   const padsAt: Vec3 = held ? [held[0] + hold[3] * half[0], held[1], held[2] + hold[4] * half[2]] : [hold[3] * half[0], 0, hold[4] * half[2]];
-  const thing: Pose = { p: !held && hold[3] === 0 && hold[4] === 0 ? mid : sub(mid, rot(q, padsAt)), q };
+  // (a kind with a `frame`: the thing's own turn is the written frame's, carried back by it)
+  const frame = PAD_GRIPS[shape.kind]!.frame;
+  const thing: Pose = { p: !held && hold[3] === 0 && hold[4] === 0 ? mid : sub(mid, rot(q, padsAt)), q: frame ? qMul(q, qConj(frame)) : q };
   const curl: FiveFingers = [hold[0], hold[1], PAD_REST, PAD_REST, PAD_REST];
   const way: FiveFingers = [0, 0, 0, 0, 0];
   let deep = Math.max(fingerDepthInPadded(side, 0, curl[0], thing, shape), fingerDepthInPadded(side, 1, curl[1], thing, shape));
@@ -602,7 +634,8 @@ const padAt = (side: HandSide, shape: PadShape, hold: PadHold, under = Infinity)
  */
 export const padSearch = (side: HandSide, shape: PadShape): PadHold | null => {
   const plate = PAD_GRIPS[shape.kind]!.body === "plate";
-  const turns = plate ? Array.from({ length: 72 }, (_, i) => i * 5) : [0];
+  const span = PAD_GRIPS[shape.kind]!.turns?.[side] ?? [0, 355];
+  const turns = plate ? Array.from({ length: 72 }, (_, i) => i * 5).filter((t) => t >= span[0] && t <= span[1]) : [0];
   const outs = PAD_GRIPS[shape.kind]!.holds ?? [[0, 0] as const];
   const thick = 2 * HAND.tipRadius + 2 * padHalf(shape)[1];
   const indexTips = Array.from({ length: 121 }, (_, i) => fingerChain(side, 1, (i + 60) / 200)[3]!);
@@ -635,6 +668,7 @@ export const PAD_FOUND: Readonly<Record<string, { half: Vec3; right: PadHold; le
   dice: { half: [0.008, 0.008, 0.008], right: [0.6, 0.64, 0, 0, 0], left: [0.6, 0.64, 0, 0, 0] },
   cigar_cutter: { half: [0.03, 0.003, 0.015], right: [0.6, 0.775, 155, 0, 2 / 3], left: [0.6, 0.775, 205, 0, 2 / 3] },
   bottle_opener: { half: [0.0291, 0.0043, 0.0082], right: [0.6, 0.73, 180, -0.7, 0], left: [0.6, 0.73, 0, -0.7, 0] },
+  lighter: { half: [0.0181, 0.0065, 0.01955], right: [0.6, 0.67, 230, -0.7, 0.5], left: [0.6, 0.67, 130, 0.7, 0.5] },
 };
 const sameHalf = (a: Vec3, b: Vec3) => Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9 && Math.abs(a[2] - b[2]) < 1e-9;
 const padded = new Map<string, Grip | null>();
@@ -692,9 +726,6 @@ const flagCoreGripNotAuthored = (kind: string): void => {
       break;
     case "stack":
       standIn("hands.grip.banded-stack");
-      break;
-    case "lighter":
-      standIn("hands.grip.lighter");
       break;
     case "keys":
       standIn("hands.grip.car-keys");
