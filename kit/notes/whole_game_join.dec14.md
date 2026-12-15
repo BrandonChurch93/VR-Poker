@@ -1586,3 +1586,19 @@ src/core/address.ts; the grep of tools/emulator/README.md; the grep of "setHead"
 NOT named: package.json l.77 by one grep (the package's version), tests/engine.headset.test.ts l.203 to
 211; (iii) two line numbers of the paper were off by one as first written and were mended before this
 commit (l.311, l.204 to 209), read against the files.
+
+## Clock read 6:09:53 PM MT, Dec 14 — (1961) sent at 5:59:36 PM; the watch; the reader's red of 6:08:20 PM: the rough reload row, turn 200, ON THE LIST
+
+(1961) sent LOW to the lead, clock read 5:59:36 PM: the emulator's two UNKNOWNs, one paper.
+The watch, MEASURED by ls-remote at 6:03:05, 6:06:27 and 6:09:48 PM: both tops 07307998cb2e, the plan's
+three, page-built and my scratch branch unmoved; / free 1,688 MB each time; chain alive; 0 test runs.
+Third reader, LOW, his clock 6:08:20 PM, STATED by him: turn 200 on 07307998, tests/page.b3635-reload
+.test.ts read alone, 6:00:01 to 6:08:11 PM, reload file 490 s: the rough row red, "reload of the seated
+page committed after 5.05 s (bar 5 s)", 5.046 against 5, at l.622; Sit offered 8.79 s after the address;
+software drawing. The rest of turn 200: headset 8 of 8 (B754 71.1 s); film red 62.565. His count: rough
+red 12 of 200 turns (56, 63, 64, 90, 154, 156, 161, 166, 167, 169, 173, 200). Cause UNKNOWN.
+MY ANSWER (B6124 (4)): ON THE LIST, by name: the same row as in (1895), (1896), (1897), (1901), (1906),
+(1908): `kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt` l.104. Class: red by turns (B5973
+(2)), not inside the 33 by value; the count stays 33 against 36. B6322 stands: the reload rows stay red
+by name, no bar moves, no mend of the page is opened on them. Not a headset fall: the two falls stand as
+FELL ONCE, no second. None called MET. The tip stays held at 07307998 as before.
