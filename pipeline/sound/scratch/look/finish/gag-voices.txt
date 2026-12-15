@@ -1,4 +1,4 @@
-THE VOICES OVER THE REST IN THE SHOP'S 125 GAGS (kit/12-SOUND.md, section 8). MEASURED, Dec 15, 2026, about 9:45 AM MT, on agent/sound-finish over 9c1cfea6 (joined top 88738e93).
+THE VOICES OVER THE REST IN THE SHOP'S 125 GAGS (kit/12-SOUND.md, section 8). MEASURED, Dec 15, 2026, 9:23 to 9:35 AM MT, on agent/sound-finish over 9c1cfea6 (joined top 88738e93).
 Command: node src/sound/testing/gagvoices.mjs   (exit 1, 671 s; tools/mix.mjs --shipped on each gag's take, one at a time, no browser)
 Before: the rule was measured on review.hand alone (levels.on-the-top.txt: 24 of 24 lines).
 Nobody in the build can hear. A headset: UNKNOWN. Nothing is called MET. No level was changed: kit/12 section 8 says Brandon's ear settles them.
