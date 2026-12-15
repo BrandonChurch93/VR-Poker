@@ -90,3 +90,32 @@ THE LOADER: glass.down_felt is of the list's order 2: four files more at rank 2,
   rows' numbers are the same (the asked piece 14,286 ms from the asking, all four 22,857 ms).
 
 THE PLAN: src/sound/plan.json 52 -> 51 entries; src/sound/PLAYED.md 37 -> 38 played of 89.
+
+THE CARDS PICKED UP AND THE ROLL SET DOWN, BEFORE AND AFTER (the same rule, the same call). MEASURED Dec 15, 2026,
+3:44 to 3:51 AM MT, on the merge of the joined top 4095b489 (c8833f20). Nobody has listened.
+
+WHAT: cards.pickup on the `grab` of a man's "look at his cards" (each variant takes his five cards off the felt and
+  fans them); money.roll at 0.55 of "top up" (the roll from his jacket laid at his money). A top up cut before that
+  point lays no roll and sounds none.
+
+THE NIGHTS (as above; the end tick does not move, the other rows equal one for one by script):
+  seed   rows before -> after   cards.pickup (each man)   money.roll
+  1987   3,867 -> 3,938         69 (23)                   2 (Sal; 7 ticks after money.jacket)
+  2      2,217 -> 2,253         36 (12)                   0
+  3      3,262 -> 3,316         54 (18)                   0
+  money.roll is rare: Donnie's one top up in each of the three nights is cut before the point (money.jacket sounds,
+  no roll is laid). Seed 2 without --stand-up: 2,253; silent lengths 2,135 -> 2,171 (36), end tick 67,059.
+
+THROUGH THE PAGE (sound:takepeak --stand-up, each exit 0, 0 too late to start):
+  seed   true peak before -> after   loudness before -> after (LUFS)
+  1987   -1.0202 -> -1.0202 dB       -17.7158 -> -17.7165
+  2      -1.0347 -> -1.0347 dB       -17.4627 -> -17.4627
+  3      -1.0843 -> -1.0843 dB       -17.7973 -> -17.7977
+
+THE FILES: cards.pickup three pieces, 1.48 s, peaks -17.6 to -19.6 dB, the row's gain about 0.35; money.roll three
+  pieces, 0.37 to 0.76 s, peaks -6.5 to -12.9 dB.
+
+THE LOADER: six files more ahead (cards.pickup order 2: three at rank 2; money.roll order 3: last). Last played
+  file 99th -> 105th; on a line held to 0.35 files a second, 271,429 -> 288,571 ms; the street's four 71st to 74th.
+
+THE PLAN: src/sound/plan.json 51 -> 49 entries; src/sound/PLAYED.md 38 -> 40 played of 89.
