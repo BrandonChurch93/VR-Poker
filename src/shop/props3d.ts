@@ -3,6 +3,7 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { ShopItemId } from "./catalog";
+import { PRINT_FILM } from "./printpicture";
 import { shopFacesIn, TYPEWRITER, whenShopFacesIn } from "./typeface";
 
 /**
@@ -1095,11 +1096,16 @@ const buildLoosePrint = (): THREE.Group => {
   g.name = "shop.thing.print";
   const back = mat(0x1c1b1a, 0.6, 0.0);
   const paper = mat(0xf1ede2, 0.62, 0.0);
-  const film = mat(0x2c3a31, 0.22, 0.0);
+  const film = mat(PRINT_FILM.colour, PRINT_FILM.roughness, 0.0);
   addMesh(g, new THREE.BoxGeometry(0.088, 0.00006, 0.107), back, [0, 0.00003, 0]);
   addMesh(g, new THREE.BoxGeometry(0.088, 0.00038, 0.107), paper, [0, 0.00025, 0]);
   const picture = addMesh(g, new THREE.BoxGeometry(0.079, 0.00006, 0.079), film, [0, 0.00047, -0.0535 + 0.0045 + 0.0395]);
   picture.name = "shop.print.picture";
+  // The paper takes the lamp's shadow (a hand over it shades it, as it shades the picture's field laid on it) and
+  // casts none of its own: half a millimetre lying flat. Taking the shadow is also what lets a resting print stand
+  // in the rough tier's one still shape (src/shop/roughthing.ts, stillPartOf): six prints kept were six draws of
+  // their own, and the lens's draw in parts ran to 6 and 7 frames late in a night (MEASURED Dec 15, 2026).
+  for (const child of g.children) (child as THREE.Mesh).receiveShadow = true;
   return g;
 };
 

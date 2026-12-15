@@ -14,6 +14,7 @@ import donnieHead from "../scenes/donnie/built/head.json";
 import { eyesOf } from "../scenes/table/layout";
 import { isManName, secondsToTicks } from "./catalog";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
+import { lensOf, manInLens } from "./printpicture";
 import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
@@ -485,6 +486,26 @@ const zoneOf = (man: ManName, world: Readonly<World>, at: Vec3): ClippersZone =>
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
 /**
+ * The man before the lens of a camera held within reach of no head (the lead's B5321, B5338 (c)): the rule is
+ * `manInLens` (src/shop/printpicture.ts), on the lens of the camera as it is held and the middle of each man's head
+ * as drawn where his system writes one, else his eyes of the layout. A camera held up from the seat is 0.83 to
+ * 1.075 m from the heads (the hands' read), past HEAD_REACH_M, and named no one before this.
+ * WHAT IT ASKS: the three heads as drawn, read once, on the tick a snap is worked with no man within reach, and on
+ * no other tick (a snap is worked at most once in config shop.cameraRechargeSeconds).
+ */
+const manBeforeLens = (world: Readonly<World>, camera: Readonly<Pick<Thing, "p" | "q">>): ManName | null => {
+  const lens = lensOf(camera);
+  if (lens === null) return null;
+  return manInLens(
+    lens,
+    MEN.map((man) => {
+      const drawn = world.men?.[man]?.headDrawn;
+      return { man, p: drawn && isPlace(drawn.p) ? drawn.p : eyesOf(man) };
+    }),
+  );
+};
+
+/**
  * A use the hands worked. The launch of a bottle rocket says beside it WHICH thing the hand held to the flame
  * (the lead's B6023 (3), Dec 10, 2026): with two rockets in the room the shop launched the newest one bought,
  * lying on the felt, and the one in the hand stayed there (tests/shop.rockettwo.test.ts). No other use names a thing.
@@ -502,6 +523,11 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
   const placeOf = (side: HandSide, thing: Thing): Vec3 => {
     const held = world.hands?.more?.[side]?.thing?.p;
     return isPlace(held) ? held : thing.p;
+  };
+  /** The held thing's place and turn as the grip holds it this tick, else the thing's own. */
+  const heldPose = (side: HandSide, thing: Thing): Pick<Thing, "p" | "q"> => {
+    const held = world.hands?.more?.[side]?.thing;
+    return held && isPlace(held.p) && Array.isArray(held.q) && held.q.length === 4 ? held : thing;
   };
   const heldBy = (side: HandSide): Thing | null => {
     const id = world.hands?.[side]?.holds;
@@ -554,7 +580,7 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         else if (man !== null && world.shop?.lighterLit === true && (worked || came)) out.push({ item: "lighter", kind: "flame_at_man", man });
         break;
       case "camera":
-        if (worked) out.push({ item: "camera", kind: "snap", centerMan: man });
+        if (worked) out.push({ item: "camera", kind: "snap", centerMan: man ?? manBeforeLens(world, heldPose(side, thing)) });
         break;
       case "boombox":
         if (worked) out.push({ item: "boombox", kind: world.shop?.boomboxPlaying === true ? "stop" : "play" });

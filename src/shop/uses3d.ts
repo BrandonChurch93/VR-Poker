@@ -44,31 +44,37 @@ export const buildUsesFx = (parent: THREE.Object3D, pictures: { readonly soft: T
   geometry.boundingBox = new THREE.Box3(new THREE.Vector3(-USES_REST_ROUND_M, -USES_REST_ROUND_M, -USES_REST_ROUND_M), new THREE.Vector3(USES_REST_ROUND_M, USES_REST_ROUND_M, USES_REST_ROUND_M));
   let reach = 0;
   let most = 0;
-  // The shape takes its place among the other see-through shapes where its first piece was at the last draw
-  // (a frame late: the pieces themselves are where this draw puts them).
-  const at: [number, number, number] = [0, cfg.seat.tableHeightM + 0.15, 0];
+  // The shape takes its place among the other see-through shapes where its first piece is in THIS draw, and with
+  // no piece at its rest over the table. It was where the first piece of the draw before had been, a frame late:
+  // the same tick drawn twice then stood in two places among the see-through shapes and 1 to 3 px of the eye's
+  // picture differed (MEASURED Dec 15, 2026, tests/shop.printpicture.browser.test.ts P13 and P16.5 on the camera's
+  // flash). The pieces are asked for twice: once for the first one's place alone, once to be written.
+  const rest: readonly [number, number, number] = [0, cfg.seat.tableHeightM + 0.15, 0];
+  const from: [number, number, number] = [rest[0], rest[1], rest[2]];
   let firstSeen = false;
+  const seek: PutPiece = (_name, x, y, z, size, alpha) => {
+    // The same pieces the shape takes (src/shop/pieces3d.ts, put).
+    if (firstSeen || !(alpha > 0.002 && size > 0)) return;
+    firstSeen = true;
+    from[0] = x;
+    from[1] = y;
+    from[2] = z;
+  };
   const put: PutPiece = (name, x, y, z, size, alpha, r, g, b, picture, adds) => {
     if (!flat.put(name, x, y, z, size, alpha, r, g, b, picture, adds)) return;
-    // How far this piece reaches from the place the pieces of this draw are written from (`from`, below).
+    // How far this piece reaches from the place the pieces of this draw are written from (`from`).
     reach = Math.max(reach, Math.hypot(x - from[0], y - from[1], z - from[2]) + size);
-    if (!firstSeen) {
-      firstSeen = true;
-      at[0] = x;
-      at[1] = y;
-      at[2] = z;
-    }
   };
-  const from: [number, number, number] = [at[0], at[1], at[2]];
   let shown: Readonly<UsesShown> = { flame: false, spray: false, fire: 0, flash: 0, pops: 0, blast: false, cloud: 0, rocket: 0 };
   return {
     group,
     draw(world, frame): void {
       const now = (Number.isFinite(world.tick) ? world.tick : 0) + (Number.isFinite(frame?.shutter) ? (frame as FrameInfo).shutter : 0);
       firstSeen = false;
-      from[0] = at[0];
-      from[1] = at[1];
-      from[2] = at[2];
+      from[0] = rest[0];
+      from[1] = rest[1];
+      from[2] = rest[2];
+      usePieces(world, now, seek, cfg);
       reach = 0;
       flat.begin(from);
       shown = usePieces(world, now, put, cfg);
@@ -88,7 +94,7 @@ export const buildUsesFx = (parent: THREE.Object3D, pictures: { readonly soft: T
     last: () => shown,
     pieces: () => flat.list(),
     dispose(): void {
-      flat.begin(at);
+      flat.begin(rest);
       flat.end();
       flat.dispose();
       parent.remove(group);
