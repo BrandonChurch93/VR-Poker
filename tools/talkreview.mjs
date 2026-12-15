@@ -38,6 +38,12 @@
 // inside its stretch are not the 23 of the piece `hand`, in the piece's order, is refused, and the message
 // names the rows that differ. Rows before the take's first tick are not rows of the piece. Without --take
 // nothing is made and the command says so; it never fakes a take.
+// THE GAME'S OWN LAUGH (the lead's B8035 (2), Dec 15, 2026: "the take is the game's own and no review-only path is
+// made in the game. The reactive laugh is the game working"): a voice row of the take that is not the piece's next
+// row stands outside the 23 only when its id is in the men's reactive laugh pool (REACTIVE_LAUGH_ROWS of
+// src/scenes/sal/puppet/system.ts, read through tsx: a man's pooled rows and the script's cues whose sound is one
+// of them). It is mixed as the take says it, named on its card and on the opening card, written into the record by
+// name (`theGamesOwnLaughs`) and counted in no "row n of 23". Any other extra row still fails, by name.
 // A FILE MADE AGAIN (kit/addenda/012, section 3.5; the manager's call M59): --again makes one file of the nine
 // anew under a new number, because no name is used twice. The numbers are written once, in AGAIN: without
 // --piece the hand in the room (it follows file 09), with --piece KEY that dry piece (the peanut follows file
@@ -354,7 +360,7 @@ export const stretchesOf = (schedule, tickHz, fps, partsOf, own = OWN) => {
       const i = ps.findIndex((p) => p.startTick <= tick && tick < p.endTick);
       if (i >= 0) shown = { n: line.n, id: line.id, speaker: line.speaker, part: i + 1, parts: ps.length, from: ps[i].from, to: ps[i].to, rows: ps[i].rows };
     }
-    const sounds = schedule.rows.filter((r) => r.kind !== "line" && r.startTick <= tick && tick < r.endTick).map((r) => ({ n: r.n, id: r.id, speaker: r.speaker }));
+    const sounds = schedule.rows.filter((r) => r.kind !== "line" && r.startTick <= tick && tick < r.endTick).map((r) => ({ n: r.n, id: r.id, speaker: r.speaker, ...(r.gamesOwnLaugh ? { gamesOwnLaugh: true, startTick: r.startTick } : {}) }));
     return { line: shown, sounds };
   };
   const out = [{ open: true, fromFrame: 0, frames: open, line: null, sounds: [] }];
@@ -489,14 +495,16 @@ export const cardsOf = (piece, shown, dir, { spoken, tickHz, fps, level = "", he
       };
     }
     const row = s.line ? piece.schedule.rows[s.line.n - 1] : null;
-    const sounds = s.sounds.map((x) => `${x.speaker}: a sound without words (row ${x.n}, ${x.id}); the game shows no caption for it`).join("\n");
+    // A laugh the game says by itself (B8035 (2)) is no row of the piece: it is named by its id, with no row number.
+    const sounds = s.sounds.map((x) => (x.gamesOwnLaugh ? `${x.speaker}: a laugh the game says by itself (${x.id}); it is not one of the ${count} rows, and the game shows no caption for it` : `${x.speaker}: a sound without words (row ${x.n}, ${x.id}); the game shows no caption for it`)).join("\n");
+    const alone = !s.line && s.sounds.length ? s.sounds[0] : null;
     return {
-      out, header, counter: s.line ? `row ${s.line.n} of ${count}` : s.sounds.length ? `row ${s.sounds[0].n} of ${count}` : "",
+      out, header, counter: s.line ? `row ${s.line.n} of ${count}` : alone?.gamesOwnLaugh ? "the game's own laugh" : alone ? `row ${alone.n} of ${count}` : "",
       blocks: [
         ...(s.line ? [{ style: "speaker", text: s.line.speaker }, { style: "caption", text: s.line.rows.map(([a, b]) => spoken(s.line.id).slice(a, b)).join("\n") }] : []),
         ...(sounds ? [{ style: "dim", text: sounds }] : []),
       ],
-      footer: row ? `row ${row.n}  |  ${row.id}  |  ${row.speaker}  |  starts at ${(row.startTick / tickHz).toFixed(2)} s${s.line.parts > 1 ? `  |  caption part ${s.line.part} of ${s.line.parts}` : ""}${held(row.id)}` : s.sounds.length ? `row ${s.sounds[0].n}  |  ${s.sounds[0].id}  |  ${s.sounds[0].speaker}  |  a sound without words${held(s.sounds[0].id)}` : `silence  |  from ${(s.fromFrame / fps).toFixed(2)} s`,
+      footer: row ? `row ${row.n}  |  ${row.id}  |  ${row.speaker}  |  starts at ${(row.startTick / tickHz).toFixed(2)} s${s.line.parts > 1 ? `  |  caption part ${s.line.part} of ${s.line.parts}` : ""}${held(row.id)}` : alone?.gamesOwnLaugh ? `${alone.id}  |  ${alone.speaker}  |  the game's own laugh, outside the ${count} rows  |  starts at ${(alone.startTick / tickHz).toFixed(2)} s` : alone ? `row ${alone.n}  |  ${alone.id}  |  ${alone.speaker}  |  a sound without words${held(alone.id)}` : `silence  |  from ${(s.fromFrame / fps).toFixed(2)} s`,
     };
   });
 };
@@ -536,11 +544,43 @@ export const takeFault = (wantIds, gotIds) => {
   return `The take says ${gotIds.length} voice rows inside its stretch and the piece has ${wantIds.length}; ${differ.length} ${differ.length === 1 ? "place differs" : "places differ"}: ${shownRows}${differ.length > 8 ? `; and ${differ.length - 8} more` : ""}.`;
 };
 
+/**
+ * The ids a man's reactive laugh may say (B8035 (2)), as a Map id -> { man, row }: each row of `reactive`
+ * ({ Man: [row ids] }, REACTIVE_LAUGH_ROWS of the men's puppet) and each cue of `lines` (the engine's LINE, or any
+ * [id, row] pairs) of that man whose `sound_id` is one of his rows: the puppet's own rule for the cue that stands
+ * for a row with no file (CUES_FOR_LAUGH_SOUND). Pure.
+ */
+export const laughPoolOf = (reactive, lines) => {
+  const pool = new Map();
+  for (const [man, ids] of Object.entries(reactive ?? {})) for (const row of ids) pool.set(row, { man, row });
+  for (const [id, r] of lines ?? []) if (r?.kind === "cue" && r.sound_id && (reactive?.[r.speaker] ?? []).includes(r.sound_id)) pool.set(id, { man: r.speaker, row: r.sound_id });
+  return pool;
+};
+
+/**
+ * The take's voice rows parted in two (B8035 (2)): `piece`, the rows that are held against the piece's ids, and
+ * `laughs`, the game's own laughs outside them. A row is a laugh of the game's own only when it is not the row
+ * the piece has next and its id is in `pool` (laughPoolOf). Every other row stays in `piece`, so takeFault names
+ * it. Pure. `said` is voiceRowsOf's list; a laugh keeps its tick and take and gets { man, row } of the pool.
+ */
+export const ownLaughsOf = (wantIds, said, pool = new Map()) => {
+  const piece = [];
+  const laughs = [];
+  for (const r of said) {
+    if (r.id !== wantIds[piece.length] && pool.has(r.id)) laughs.push({ ...r, ...pool.get(r.id) });
+    else piece.push(r);
+  }
+  return { piece, laughs };
+};
+
+/** The sentence on the game's own laughs, for the opening card, the record and the printed line. Pure. `laughs`: [{ id, speaker, poolRow, startTick }]. */
+export const ownLaughWords = (laughs, rows, tickHz) => `Beside the ${rows} rows the take says ${laughs.length === 1 ? "one laugh" : `${laughs.length} laughs`} of the game's own, by itself: ${laughs.map((l) => `${l.speaker}'s ${l.id}${l.id === l.poolRow ? "" : ` (the cue for his laugh ${l.poolRow})`} at ${(l.startTick / tickHz).toFixed(2)} s`).join("; ")}. ${laughs.length === 1 ? "It is" : "They are"} the men's reactive laugh, in the mix as the take says ${laughs.length === 1 ? "it" : "them"}, and not counted in the ${rows}.`;
+
 const engine = async () => {
   const { register } = await import("tsx/esm/api");
   register();
-  const [captions, data, tuning] = await Promise.all(["captions.ts", "data.ts", "tuning.ts"].map((f) => import(pathToFileURL(at("src", "talk", f)).href)));
-  return { captionParts: captions.captionParts, hasCaption: captions.hasCaption, LINE: data.LINE, MOMENT_OF_ENTRY: data.MOMENT_OF_ENTRY, TUNING: tuning.TUNING };
+  const [captions, data, tuning, men] = await Promise.all([at("src", "talk", "captions.ts"), at("src", "talk", "data.ts"), at("src", "talk", "tuning.ts"), at("src", "scenes", "sal", "puppet", "system.ts")].map((f) => import(pathToFileURL(f).href)));
+  return { captionParts: captions.captionParts, hasCaption: captions.hasCaption, LINE: data.LINE, MOMENT_OF_ENTRY: data.MOMENT_OF_ENTRY, TUNING: tuning.TUNING, laughPool: laughPoolOf(men.REACTIVE_LAUGH_ROWS, data.LINE) };
 };
 
 /** A file's row for the one gain of the nine (M38): its own gain, what the peak hold took off, and the two together. */
@@ -707,9 +747,10 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
   const take = JSON.parse(text);
   if (take.clock?.tickHz !== tickHz) throw new UsageError(`The take's clock is ${take.clock?.tickHz} ticks a second, the config's ${tickHz}.`);
   const log = soundLogOf(take);
-  const said = voiceRowsOf(log, take.ticks);
+  // The game's own laughs stand outside the piece's rows (B8035 (2)); every other row is held against the piece.
+  const { piece: said, laughs: ownLaughs } = ownLaughsOf(piece.rows.map((r) => r.id), voiceRowsOf(log, take.ticks), eng.laughPool);
   const fault = takeFault(piece.rows.map((r) => r.id), said.map((r) => r.id));
-  if (fault) throw new UsageError(`This take is not "${piece.name}". ${fault} Nothing was made.`);
+  if (fault) throw new UsageError(`This take is not "${piece.name}". ${fault}${ownLaughs.length ? ` (${ownLaughs.length} laugh(s) of the game's own are not counted: ${ownLaughs.map((l) => l.id).join(", ")}.)` : ""} Nothing was made.`);
   const name = exportName(cfg, { key: "reviewTalkInRoom", nn, resolution: `${width}x${height}` });
   const out = join(dir, `${name}.mp4`);
   const work = join(dir, "work", "in-room");
@@ -725,7 +766,15 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
     const seconds = Math.min(heard.get(`${said[i].tick}|${r.id}`) ?? r.seconds, r.seconds);
     return { ...r, kind: "line", startTick, endTick: Math.min(openTicks + take.ticks, startTick + Math.max(1, Math.round(seconds * tickHz))), heardSeconds: seconds, takeTick: said[i].tick, nightTick: said[i].tick + (take.startTick ?? 0) };
   });
-  const schedule = { rows, ticks: openTicks + take.ticks };
+  // A laugh of the game's own: when it sounds in this file and for how long, for its card and the record.
+  const list = ownLaughs.length ? JSON.parse(readFileSync(manifestFile, "utf8")) : null;
+  const laughs = ownLaughs.map((l) => {
+    const item = list?.items?.[l.id]?.pieces?.[0];
+    const seconds = heard.get(`${l.tick}|${l.id}`) ?? item?.seconds ?? 0;
+    const startTick = openTicks + l.tick;
+    return { id: l.id, speaker: l.man, kind: "laugh", gamesOwnLaugh: true, poolRow: l.row, take: l.take, startTick, endTick: Math.min(openTicks + take.ticks, startTick + Math.max(1, Math.round(seconds * tickHz))), heardSeconds: seconds, takeTick: l.tick, nightTick: l.tick + (take.startTick ?? 0) };
+  });
+  const schedule = { rows: [...rows, ...laughs], ticks: openTicks + take.ticks };
   const shownAt = stretchesOf(schedule, tickHz, fps, (id, a, b) => eng.captionParts(id, a, b), own);
   const length = Math.round((shownAt.frames / fps) * RATE);
   const lay = (ch) => { const a = new Float32Array(length); a.set(ch.subarray(0, Math.min(ch.length, length - openTicks * perTick)), openTicks * perTick); return a; };
@@ -759,6 +808,7 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
     blocks: [
       { style: "body", text: `${rows.length} rows of the script as a take of the game says them: each voice from its man's place, the room, the beds and the radio. Preset ${take.preset}, seed ${take.seed}.` },
       { style: "dim", text: `Mixed from the take's own event log; the captions are the game's own, from the tick the take says each row. The first ${own.openSeconds} s are silence, under this card and the next two. Nobody in the build has heard any of it.` },
+      ...(laughs.length ? [{ style: "dim", text: ownLaughWords(laughs, rows.length, tickHz) }] : []),
       ...markBlock(mark),
     ],
     footer: "Each card names the row at its foot and when it starts in this video.",
@@ -790,6 +840,8 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
     program: stats.lufs !== null && (shared ? held.trimDb === 0 && Math.abs(ownDb - off - shared.db) < 1e-6 : Math.abs(stats.lufs - cfg.mix.programLufs) <= 0.5 || stats.heldByPeak),
     truePeak: Number.isFinite(backPeak) && backPeak <= cfg.mix.truePeakMaxDb,
     theTakesRowsAreThePieces: true,
+    // B8035 (2): every row of the take outside the piece's is a laugh of the men's reactive pool, and it is in the mix.
+    onlyTheGamesOwnLaughsBeside: laughs.every((l) => eng.laughPool.has(l.id) && mixed.played.some((r) => r.id === l.id && r.tick === l.takeTick)),
     everyLineCaptioned: rows.every((r) => shownAt.stretches.some((x) => x.line?.id === r.id)),
     nothingSkipped: mixed.skipped.length === 0,
     cardsWhole: cardsWholeOf(drawn),
@@ -809,12 +861,18 @@ const makeInRoom = async (piece, takeFile, cfg, eng, { dir, manifestFile, nn, de
     checks, cardsShortened: drawn.cards.filter((c) => c.shortened).map((c) => shown(c.out)), fonts: drawn.fonts,
     rows: rows.map((r, i) => ({ n: r.n, id: r.id, speaker: r.speaker, takeTick: r.takeTick, nightTick: r.nightTick, startSeconds: num(r.startTick / tickHz, 4), endSeconds: num(r.endTick / tickHz, 4), heardSeconds: r.heardSeconds, fileSeconds: r.seconds, level: levelOfRow(i),
       caption: (shownAt.parts.get(r.id) ?? []).map((c) => ({ from: c.from, to: c.to, rows: c.rows, fromSeconds: num(c.startTick / tickHz, 4), toSeconds: num(c.endTick / tickHz, 4) })) })),
+    theGamesOwnLaughs: {
+      rule: "The lead's B8035 (2), Dec 15, 2026: the take is the game's own and no review-only path is made in the game. A man's reactive laugh is the game working. A voice row of the take outside the piece's rows is admitted only when its id is in the men's reactive laugh pool (REACTIVE_LAUGH_ROWS of src/scenes/sal/puppet/system.ts, and the script's cues whose sound is one of those rows); any other extra row fails the tool. Such a laugh is in the mix as the take says it and is not one of the piece's rows.",
+      count: laughs.length, outsideThePiecesRows: rows.length, words: laughs.length ? ownLaughWords(laughs, rows.length, tickHz) : "The take says no laugh of the game's own inside its stretch.",
+      laughs: laughs.map((l) => ({ id: l.id, man: l.speaker, poolRow: l.poolRow, saidBy: l.id === l.poolRow ? "the pool's row itself" : `the script's cue ${l.id}, whose sound is the pool's row ${l.poolRow}`, take: l.take, takeTick: l.takeTick, nightTick: l.nightTick, startSeconds: num(l.startTick / tickHz, 4), endSeconds: num(l.endTick / tickHz, 4), heardSeconds: l.heardSeconds, inTheMix: mixed.played.some((r) => r.id === l.id && r.tick === l.takeTick) })),
+    },
     sound: { stats: mixed.stats, used: mixed.used, missing: mixed.missing, played: mixed.played.length, skipped: mixed.skipped, notes: mixed.notes },
     output: { path: shown(out), bytes: readFileSync(out).length, sha256: sha256Of(out), probe: p },
     heard: "UNKNOWN: nobody in the build can hear (mix.note)",
   });
   writeJson(`${out}.record.json`, record);
   const failed = Object.entries(checks).filter(([, ok]) => !ok).map(([k]) => k);
+  if (laughs.length) console.log(`  ${ownLaughWords(laughs, rows.length, tickHz)}`);
   console.log(`Test Talk ${String(nn).padStart(2, "0")} ${piece.name}, in the room: ${shown(out)}, ${rows.length} rows, ${record.format.seconds} s, ${shownAt.frames} frames; ${stats.lufs} LUFS, true peak ${stats.truePeakDb} dB read back, gain ${stats.programGainDb} dB; ${mixed.played.length} sounds played, ${mixed.skipped.length} skipped; take ${take.preset} seed ${take.seed}; ${(record.output.bytes / 1e6).toFixed(2)} MB`);
   if (failed.length) throw new Error(`${name}: the checks ${failed.join(", ")} did not pass; the record is at ${shown(out)}.record.json`);
   if (deliver) {
