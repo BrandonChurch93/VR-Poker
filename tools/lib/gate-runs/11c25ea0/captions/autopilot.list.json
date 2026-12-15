@@ -1,0 +1,117 @@
+{
+ "what": "caption-night",
+ "commit": "b2c268cd",
+ "mode": "autopilot",
+ "timed": "the list read",
+ "listRead": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+ "switchedOff": false,
+ "tickHz": 60,
+ "ceilingTicks": 432000,
+ "nights": [
+  {
+   "seed": 1987,
+   "mode": "autopilot",
+   "timed": "the list read",
+   "linesTimed": 635,
+   "switchedOff": false,
+   "ended": true,
+   "ticks": 122309,
+   "onAtStart": true,
+   "linesSaid": 654,
+   "linesDrawn": 654,
+   "neverDrawn": [],
+   "captionTicks": 56440,
+   "drawnTicks": 56440,
+   "faceBoxTicks": 32,
+   "cardsBoxTicks": 0,
+   "faults": {},
+   "lateTicks": 1,
+   "earlyTicks": 0,
+   "staysTicks": 0,
+   "leavesEarlyTicks": 0,
+   "outOfStep": {
+    "late": {
+     "lineId": "E1.01",
+     "tick": 7
+    }
+   },
+   "wallSeconds": 55.2,
+   "threw": null,
+   "ok": true,
+   "line": "PASS  seed 1987, autopilot, the list read: the night ended at tick 122,309; captions on at the start; 654 of 654 lines said had a drawn caption; 56,440 of 56,440 caption-ticks drawn (0 with no free place); 0 outside the view, 0 over a man's face, 0 over the player's cards; measures, not faults: over the rectangle of a man's whole face box, corners and all, in 32 ticks; over the one box around all the player's cards, air and all, in 0 ticks; against the voice (owed from the tick the line's first word starts in its file) or the silent timing: on at most 1 ticks late (E1.01, tick 7) and 0 early, off at most 0 ticks after the end and 0 before it"
+  },
+  {
+   "seed": 1988,
+   "mode": "autopilot",
+   "timed": "the list read",
+   "linesTimed": 635,
+   "switchedOff": false,
+   "ended": true,
+   "ticks": 93660,
+   "onAtStart": true,
+   "linesSaid": 500,
+   "linesDrawn": 500,
+   "neverDrawn": [],
+   "captionTicks": 44558,
+   "drawnTicks": 44558,
+   "faceBoxTicks": 96,
+   "cardsBoxTicks": 0,
+   "faults": {},
+   "lateTicks": 1,
+   "earlyTicks": 0,
+   "staysTicks": 0,
+   "leavesEarlyTicks": 0,
+   "outOfStep": {
+    "late": {
+     "lineId": "E1.01",
+     "tick": 7
+    }
+   },
+   "wallSeconds": 36,
+   "threw": null,
+   "ok": true,
+   "line": "PASS  seed 1988, autopilot, the list read: the night ended at tick 93,660; captions on at the start; 500 of 500 lines said had a drawn caption; 44,558 of 44,558 caption-ticks drawn (0 with no free place); 0 outside the view, 0 over a man's face, 0 over the player's cards; measures, not faults: over the rectangle of a man's whole face box, corners and all, in 96 ticks; over the one box around all the player's cards, air and all, in 0 ticks; against the voice (owed from the tick the line's first word starts in its file) or the silent timing: on at most 1 ticks late (E1.01, tick 7) and 0 early, off at most 0 ticks after the end and 0 before it"
+  },
+  {
+   "seed": 1989,
+   "mode": "autopilot",
+   "timed": "the list read",
+   "linesTimed": 635,
+   "switchedOff": false,
+   "ended": true,
+   "ticks": 102964,
+   "onAtStart": true,
+   "linesSaid": 551,
+   "linesDrawn": 551,
+   "neverDrawn": [],
+   "captionTicks": 46367,
+   "drawnTicks": 46367,
+   "faceBoxTicks": 86,
+   "cardsBoxTicks": 59,
+   "faults": {
+    "over the player's cards": {
+     "ticks": 59,
+     "first": {
+      "tick": 7325,
+      "lineId": "E2.04"
+     },
+     "deepestDegrees": 7.03
+    }
+   },
+   "lateTicks": 1,
+   "earlyTicks": 0,
+   "staysTicks": 0,
+   "leavesEarlyTicks": 0,
+   "outOfStep": {
+    "late": {
+     "lineId": "E1.01",
+     "tick": 7
+    }
+   },
+   "wallSeconds": 39.1,
+   "threw": null,
+   "ok": false,
+   "line": "FAIL  seed 1989, autopilot, the list read: the night ended at tick 102,964; captions on at the start; 551 of 551 lines said had a drawn caption; 46,367 of 46,367 caption-ticks drawn (0 with no free place); over the player's cards in 59 ticks (first at tick 7325, E2.04; by at most 7.0 degrees); measures, not faults: over the rectangle of a man's whole face box, corners and all, in 86 ticks; over the one box around all the player's cards, air and all, in 59 ticks; against the voice (owed from the tick the line's first word starts in its file) or the silent timing: on at most 1 ticks late (E1.01, tick 7) and 0 early, off at most 0 ticks after the end and 0 before it"
+  }
+ ]
+}
