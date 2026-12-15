@@ -48,3 +48,10 @@
 - Register joins: the shop's and the gates' met two merge bases; the one row both sides differed in was code.made-up-player, where their side equalled 363cec55's row and ours holds it plus one history line: ours kept. src/sound/PLAYED.md conflicted at the sound's join: taken as the sound's, then made again by its tool.
 - MEASURED on it: build exit 0; make-parts --check exit 0 (1838 parts, 374 stand-ins); parts that pass 1,464 of 1,838 (sal 310, vince 175, donnie 200, room 17, table 29, hands 16, shop 34, code 7, sound 676).
 - Running: 113 test files in two workers from one queue. A headset: UNKNOWN.
+
+## 4:35 AM MT: the top pushed at cb27236b
+- MEASURED: a candidate 0bf23010 with the second table's 3d36a079 turned tests/men.reach red (7 failed of 10; the same on 3d36a079 alone; 10 of 10 on 4095b489). Dropped; its builder offered a mend, dcf7b2c1.
+- MEASURED: agent/whole-game-upper = cb27236b15d59f30ce5a69df2ef6e97d01879156, a fast-forward of 4095b489: third reader 69ca4b9d46, f56d52493d, 1187e8a51d; shop 86a1205c; men 8af901c35, 693e41985; gates 6efc9522; Donnie's head 29a114783; sound ffe8d7e5; the PLAYED files made again. Approved guard 0 lines, 15 OK.
+- MEASURED on it: 113 test files, 111 exit 0; 1,165 passed, 2 failed (the old two), 1 expected fail. Parts that pass 1,470 of 1,838.
+- In test: scratch/joiner-n7-candidate d6a40107 (third reader 9874feee70, gates bac7d0b1, Donnie's head 62bda055f, sound 8a7f3afe, second table dcf7b2c1); parts 1,472 of 1,838; 116 files queued.
+- Open with the lead: dec71767d (three head rows; B480 (5) against B8030). A headset: UNKNOWN.
