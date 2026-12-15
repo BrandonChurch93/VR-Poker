@@ -114,3 +114,14 @@ ONE SEARCH MORE, NAMED BEFORE IT IS MADE
     tr '\n' ' '
  FORECAST
  k9 one of the two lines is the import (line 20).
+
+n1 MADE 5:02:41 PM MT; written 5:02:50 PM MT.
+ None fell. k9 STOOD (lines 20 and 386).
+ONE READ MORE, NAMED BEFORE IT IS MADE
+ n2 tests/table.handsteps.test.ts lines 372 to 400
+    on 07307998 (cut at 220)
+ FORECAST
+ k10 the test about line 386 asks aloneSteps of a
+    move of a kind other than a pot, or of one
+    piece: it holds no bar on a pot's pieces
+    leaving on one tick.
