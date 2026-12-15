@@ -1,0 +1,12 @@
+THE 26 LINES HOLDING "pot" IN THE FIVE TABLE TESTS THAT IMPORT handsteps, ON
+THE TOP 07307998. The second table builder, 5:08:44 PM MT, Dec 14. By file; no
+start; nothing run. Reads: b7989.a.reads.txt.
+NONE of the 26 bars the tick a pot's piece is drawn leaving. They are: 3
+lines of "Math.hypot" (handsteps 26, touchlate 25, touchtick 39); 9 comments
+(handsteps 287, 338, 339, 341, 343; touchtick 5, 23, 220; turnshort 6); a
+heading and a title (handsteps 249, 250); 8 lines of stamping, counting and
+a log (283, 285, 289, 344, 345, 346, 361, 363); a line that notes the tick a
+pot is first read on a move (356); and 3 expects (286, 293, 364).
+286, 293: the stamp of a pot's piece (action, variant, since, known, alone).
+Hunk a WOULD NOT turn them red: it touches aloneSteps alone. 364: a pot was
+read on a move within 5 s. WOULD NOT: hunk a answers null as before. Not run.

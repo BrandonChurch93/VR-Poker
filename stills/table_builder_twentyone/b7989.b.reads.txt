@@ -1,0 +1,22 @@
+B7989 3 (b): LOOKS FOR THE STAGING PAPER OF ONE
+RUN. The table's second builder. Written 5:09:02 PM MT,
+Monday December 14. On paper only: no start, no
+checkout, nothing typed in a tree of record, no
+folder made.
+LOOKS, NAMED BEFORE THEY ARE MADE
+ s1 git archive 07307998 | wc -c (the bytes of the
+    top's files; written nowhere)
+ s2 wc -l /tmp/b7369.sh /tmp/b7715.sh; the whole of
+    each (my own runners; cut at 200, head -60)
+ s3 git worktree list | wc -l; ls -d node_modules |
+    wc -l
+ s4 free -m; df -m /   (raw)
+ s5 ls /home/user/stills/b7369 | grep -v -i KEY |
+    sed 's/[0-9]\{5\}/N/' | sort | uniq -c | head
+    -12
+ FORECAST
+ t1 the archive is under 400 MB.
+ t2 each runner checks a tree out in the home tree
+    by its hash and goes back after.
+ t3 the top's 14 whole pictures of ticks 15,662 to
+    15,675 are still kept.

@@ -40,3 +40,27 @@ line cut at 240)
     pot that goes ALONE is drawn leaving.
  b6 touchlate, touchtick and turnshort hold the
     word in comments or in a kind's name alone.
+
+a2 TO a5 MADE 5:07:51 PM MT; written 5:08:44 PM MT.
+ FELL, written before anything further: b6 in part
+ (three of the 26 lines hold the word inside
+ "Math.hypot": handsteps 26, touchlate 25, touchtick
+ 39; touchtick 5, 23, 220 and turnshort 6 are
+ comments).
+ b3 STOOD (handsteps 281 to 296: stampMove of kind
+ "pot" and stampMen; the expects of 286 and 293 are
+ of mvAction, mvVariant, mvSince, mvKnown, mvAlone;
+ 295 of mvCut). b4 STOOD in what it measures (334
+ to 365: a night of seed 2; 356 "if (on.move.kind
+ === "pot") potAt ??= world.tick"; 364 expects
+ potAt not null, "a pot went by a hand within 5 s
+ of the preset's end"; 365 more than 8 stacks
+ seen); its giver is NOT READ (above 334), so
+ whether a piece there goes by aloneSteps is NOT
+ TOLD. b5 STOOD: of the 26 lines three are expects
+ (286, 293, 364) and none is of a drawn tick.
+ The other lines: 249 and 250 a heading and a
+ title; 283, 285, 289 the stamping; 287, 338, 339,
+ 341, 343 comments; 344, 345, 346, 361 the window's
+ count; 363 a log.
+NO LOOK MORE IS NAMED. The paper follows.
