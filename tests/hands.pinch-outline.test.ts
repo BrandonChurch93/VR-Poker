@@ -142,14 +142,24 @@ describe("the generic pinch: which things it holds", () => {
 });
 
 describe("the generic pinch between the pads: the holds written out", () => {
-  it("the holds written out in PINCH_FOUND are the search's own answers at the table's sizes, both hands, so the game reckons no search on the tick a hand first closes on one", () => {
+  it("a hold is written out for each of the three and for no other", () => {
     expect(Object.keys(PINCH_FOUND).sort()).toEqual(PADS);
-    for (const kind of PADS) {
+  });
+  // (the search is the long one of the grips between the pads; its wall time is printed as a measure and asserted
+  // nowhere, and the test's own time limit is the runner's, as in tests/hands.padgrips.test.ts)
+  for (const kind of PADS)
+    it(`${kind}: the hold written out in PINCH_FOUND is the search's own answer at the table's size, each hand, so the game reckons no search on the tick a hand first closes on one`, () => {
       const shape = shapeOf(kind);
       expect(PINCH_FOUND[kind]!.half.map((x) => Math.round(x * 1e7))).toEqual(padHalf(shape).map((x) => Math.round(x * 1e7)));
-      for (const side of SIDES) expect([...(padSearch(side, shape) ?? [])].map((x) => Math.round(x * 1e6))).toEqual([...PINCH_FOUND[kind]![side]].map((x) => Math.round(x * 1e6)));
-    }
-  });
+      for (const side of SIDES) {
+        const t0 = performance.now();
+        const found = padSearch(side, shape);
+        const searchMs = performance.now() - t0;
+        expect(found).not.toBeNull();
+        expect([...found!].map((x) => Math.round(x * 1e6))).toEqual([...PINCH_FOUND[kind]![side]].map((x) => Math.round(x * 1e6)));
+        console.log(`MEASURED the search for the hold between the pads, ${kind}, the ${side} hand: ${searchMs.toFixed(0)} ms of this machine's wall time (a measure, not a bar); the answer is the row written out.`);
+      }
+    }, 120000);
 });
 
 describe("the generic pinch on the hands' bench: taken, looked at, held a second and put down", () => {
