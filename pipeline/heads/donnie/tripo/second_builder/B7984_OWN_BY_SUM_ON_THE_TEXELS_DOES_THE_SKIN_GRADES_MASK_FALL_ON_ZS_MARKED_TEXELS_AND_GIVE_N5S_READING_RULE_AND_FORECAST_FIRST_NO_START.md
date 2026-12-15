@@ -290,4 +290,18 @@ F432. The lc block's place (lcX, lcY, lcZ) holds the under's
       the read that tells the under is this block summed on
       the 3,526 texels (1 in 2).
 
+## [5:35 PM MT: the lc block read: Vince's lids. F432 FELL. The 8 lines]
+
+src/world/lights.ts l.1466 to l.1476, by git: the lc block
+stands under "vinceRoughLidCreaseOn" (l.1466); its place is y
+-0.026 to 0.034 (l.1470), the lids; it lowers red toward green
+there (l.1475). Not Donnie's, not the under. F432 FELL.
+l.1465 is the grade itself: diffuseColor.rgb = mix(colour,
+colour * G, sgMask): as my sum has it.
+So by file today the under is NOT TOLD still: the keep is 0;
+the lc block is Vince's; the vertex colour is 1; there is no
+colour factor; the knee at scale one carries a third at rest.
+What read would tell it: B7999_3_C_1 (8 lines), pushed with
+this bracket.
+
 No bar MET. Nothing named, offered or laid.
