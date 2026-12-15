@@ -1302,3 +1302,17 @@ tests/copy.seated.test.ts 20.7 s, 3 rows, inside the unit whole of Dec 12; tests
 of mine (16 rows; 14 with a limit of 120,000 ms, 1 of 60,000, 1 of the project's 30,000; its beforeAll
 120,000). Against my forecast: MISSED: I forecast a second worktree; the paper names the standing tree,
 because a part tree risks a red of the folder's own and a whole tree does not fit the disk.
+
+## Clock read 5:28:27 PM MT, Dec 14 — (1955) sent at 5:28:10 PM; reads NAMED for the reload paper (B7998 (3) default), before they are made
+
+(1955) sent HIGH to the lead, clock read 5:28:10 PM: the staging paper, misses first, no start.
+READS NAMED, all by file, none a run: (a) my own page
+`kit/notes/whole_game_join_tools/b7773/b7955_reload_choice.one_page.md`, whole (32 lines); (b) my prints
+in `kit/notes/whole_game_join_tools/`: film_reload_b6252.0743e0b4.print.txt, film_reload_b6261.0743e0b4
+.print.txt, film_turns_b6301.a6f6f697.print.txt, film_rows_scratch_b6268.a6f6f697.print.txt,
+red_rows.0743e0b4.print.txt (l.40 to 60, 100 to 130), by `sed -n` and `wc -l`; (c) a bounded grep of my
+notes of Dec 12 to 14 for "B6252 (5)", "M2", "B3976", "B3997" by named file with `timeout 8`; (d) if the
+object is in the standing clone already (`git cat-file -e`, no fetch): `git show --stat
+a6f6f69793876ba083fc989fb476906756a49786` and its two files' names; (e) at the top, by `git show
+07307998:` and bounded `git grep`: the reload rows' own lines in the test file the page names, and the
+lines of src the four ways would touch. No fetch, no checkout, no start.
