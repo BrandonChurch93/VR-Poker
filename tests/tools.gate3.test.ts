@@ -112,13 +112,16 @@ describe("gate3: the measures", () => {
     expect((g.gripLine(record, "cigar") as Line).status).toBe("none");
     expect((g.gripLine(null, "roll") as Line).status).toBe("none");
   });
-  it("the whole night: not ended, stuck, a wrong card count, cards never counted or a missing seed is not PASS", () => {
-    const night = { seed: 1, mode: "capture", ended: true, ticks: 90000, reason: "bust", handsPlayed: 17, stuck: false, longestQuietTicks: 700, cardsWrong: null, cardsWrongAtTick: null, cardTicks: 80000, threw: null };
+  it("the whole night: not ended, stuck, a wrong card count, cards never counted, a line twice, lines never read or a missing seed is not PASS", () => {
+    const night = { seed: 1, mode: "capture", ended: true, ticks: 90000, reason: "bust", handsPlayed: 17, stuck: false, longestQuietTicks: 700, cardsWrong: null, cardsWrongAtTick: null, cardTicks: 80000, linesSaid: 400, linesTwice: [], threw: null };
     expect((g.nightLine({ nights: [night] }, [1], "capture") as Line).status).toBe("pass");
     expect((g.nightLine({ nights: [{ ...night, ended: false }] }, [1], "capture") as Line).status).toBe("fail");
     expect((g.nightLine({ nights: [{ ...night, stuck: true }] }, [1], "capture") as Line).status).toBe("fail");
     expect((g.nightLine({ nights: [{ ...night, cardsWrong: "51 cards", cardsWrongAtTick: 9 }] }, [1], "capture") as Line).status).toBe("fail");
     expect((g.nightLine({ nights: [{ ...night, cardTicks: 0 }] }, [1], "capture") as Line).status).toBe("fail");
+    expect((g.nightLine({ nights: [{ ...night, linesTwice: ["the once line B1.04 twice in the night at tick 700"] }] }, [1], "capture") as Line).status).toBe("fail");
+    expect((g.nightLine({ nights: [{ ...night, linesSaid: 0 }] }, [1], "capture") as Line).status).toBe("fail");
+    expect((g.nightLine({ nights: [{ ...night, linesTwice: undefined }] }, [1], "capture") as Line).status).toBe("fail");
     expect((g.nightLine({ nights: [night] }, [1, 2], "capture") as Line).status).toBe("none");
     expect((g.nightLine({ nights: [night] }, [1], "autopilot") as Line).status).toBe("none");
     expect((g.nightLine(null, [1], "capture") as Line).status).toBe("none");

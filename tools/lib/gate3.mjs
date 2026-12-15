@@ -178,13 +178,17 @@ export const botCheckOf = (record) => {
   return `the host's bot check stopped this machine's headless browser (HTTP ${record.httpStatus ?? "?"}, page title "${short(String(top.title || ""), 40)}")`;
 };
 
+/** What a night of tools/lib/gate-night.ts says of its lines: a night that kept no lines, or heard none, proves nothing of them. */
+const linesOf = (n) =>
+  !Array.isArray(n.linesTwice) ? ", lines never read" : !n.linesSaid ? ", no line was said" : n.linesTwice.length ? `, ${n.linesTwice.length} of ${n.linesSaid} lines twice against the script: ${n.linesTwice.slice(0, 2).join(", ")}` : `, ${n.linesSaid} lines and none twice`;
+
 /** A night of tools/lib/gate-night.ts as a line. */
 export const nightLine = (record, seeds, mode) => {
   const nights = (record?.nights || []).filter((n) => n.mode === mode);
   const missing = seeds.filter((s) => !nights.some((n) => n.seed === s));
   if (!nights.length || missing.length) return r3(NONE, `tools/lib/gate-night.ts gave no night for seed ${missing.join(", ") || seeds.join(", ")} in ${mode}`);
-  const words = nights.map((n) => `seed ${n.seed}: ${n.threw ? `threw: ${n.threw}` : n.ended ? `ended (${n.reason ?? "no reason given"}) after ${n.handsPlayed ?? "?"} hands, ${n.ticks} ticks` : `not ended in ${n.ticks} ticks`}${n.stuck ? `, stuck ${n.longestQuietTicks} ticks with no happening` : ""}${n.cardsWrong ? `, cards wrong at tick ${n.cardsWrongAtTick}: ${n.cardsWrong}` : n.cardTicks > 0 ? `, 52 cards on ${n.cardTicks} ticks` : ", cards never counted"}`);
-  const ok = nights.every((n) => n.ended && !n.stuck && n.cardsWrong === null && n.cardTicks > 0 && !n.threw);
+  const words = nights.map((n) => `seed ${n.seed}: ${n.threw ? `threw: ${n.threw}` : n.ended ? `ended (${n.reason ?? "no reason given"}) after ${n.handsPlayed ?? "?"} hands, ${n.ticks} ticks` : `not ended in ${n.ticks} ticks`}${n.stuck ? `, stuck ${n.longestQuietTicks} ticks with no happening` : ""}${n.cardsWrong ? `, cards wrong at tick ${n.cardsWrongAtTick}: ${n.cardsWrong}` : n.cardTicks > 0 ? `, 52 cards on ${n.cardTicks} ticks` : ", cards never counted"}${linesOf(n)}`);
+  const ok = nights.every((n) => n.ended && !n.stuck && n.cardsWrong === null && n.cardTicks > 0 && n.linesSaid > 0 && Array.isArray(n.linesTwice) && n.linesTwice.length === 0 && !n.threw);
   return r3(ok ? PASS : FAIL, short(words.join("; "), 420));
 };
 
@@ -627,7 +631,7 @@ export const laterPhase = (phase, ctx) => {
       rmSync(rec, { force: true });
       sh("npx", ["tsx", "tools/lib/gate-night.ts", "--mode", mode, "--seeds", seeds.join(","), "--out", rec], { timeout: 60 * 60 * 1000 });
       nightRecord[mode] = json(rec);
-      put(`the scripted whole night plays to its end in \`${mode}\`${seeds.length > 1 ? `, ${seeds.length} seeds` : ""}: no stuck turn, exactly 52 cards throughout`, nightLine(nightRecord[mode], seeds, mode));
+      put(`the scripted whole night plays to its end in \`${mode}\`${seeds.length > 1 ? `, ${seeds.length} seeds` : ""}: no stuck turn, no line twice against the rules of the script, exactly 52 cards throughout`, nightLine(nightRecord[mode], seeds, mode));
     }
     // freeze
     const fr = ctx.freezeLine(ctx.progress);

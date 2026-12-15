@@ -6,13 +6,19 @@
 // The night is the game's own: src/capture/worldtake.ts `startNight` at the preset "night.first" with every system
 // of the game (makeSystems), stepped a tick at a time until the game says it is over. On EVERY tick: the cards are
 // counted (52, each once) and the tick of the last happening of the game is kept, so a turn that never moves is seen.
-// "No line twice against the rules of the script" is not read here; the gate reads it from the talk's own tests.
+// "No line twice against the rules of the script": every line the talk starts (world.talk.started, read on every
+// tick) is kept, and two rules of kit/11-TALK.md are read from them as src/talk/check.ts reads them: no line twice
+// back to back, no `repeat: once` line twice in a night. The script's other rules stay with the talk's own tests.
 // Ticks are the game's own; no wall clock is read but to print how long the measure took. No browser, nothing drawn.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { config } from "../../src/core/config";
 import type { Mode, World } from "../../src/core/world";
 import { startNight } from "../../src/capture/worldtake";
+import { MOMENTS } from "../../src/talk/data";
+
+/** The lines the script lets be said once a night (kit/11-TALK.md, section 4, rule 5: `repeat: once`). */
+const ONCE: ReadonlySet<string> = new Set(MOMENTS.flatMap((m) => m.entries.filter((e) => e.repeat === "once").map((e) => e.id)));
 
 /** The longest a night may run before it is called not ended, in ticks (two hours of the game's time). */
 export const CEILING_TICKS = config.clock.tickHz * 60 * 120;
@@ -35,6 +41,10 @@ export interface NightResult {
   cardsWrong: string | null;
   /** The ticks on which 52 cards were out and counted. 0: the count never ran, and proves nothing. */
   cardTicks: number;
+  /** How many lines (rows with a caption) the talk started in the night. 0: no line was heard, and the rule proves nothing. */
+  linesSaid: number;
+  /** Each line said twice against the two rules read here, with its tick. */
+  linesTwice: string[];
   threw: string | null;
 }
 
@@ -57,12 +67,14 @@ export const cardsFault = (world: Readonly<World>): string | null => {
 };
 
 export const playNight = (seed: number, mode: Mode, ceiling = CEILING_TICKS): NightResult => {
-  const r: NightResult = { seed, mode, ended: false, ticks: 0, seconds: 0, reason: null, handsPlayed: null, playerDollars: null, happenings: 0, longestQuietTicks: 0, stuck: false, cardsWrongAtTick: null, cardsWrong: null, cardTicks: 0, threw: null };
+  const r: NightResult = { seed, mode, ended: false, ticks: 0, seconds: 0, reason: null, handsPlayed: null, playerDollars: null, happenings: 0, longestQuietTicks: 0, stuck: false, cardsWrongAtTick: null, cardsWrong: null, cardTicks: 0, linesSaid: 0, linesTwice: [], threw: null };
   try {
     const night = startNight({ preset: "night.first", seed, mode, autoplay: true });
     const world = night.engine.world;
     let quiet = 0;
     let before = world.game.happeningsBefore + world.game.happenings.length;
+    let lastLine: string | null = null;
+    const once = new Set<string>();
     while (!world.game.over && r.ticks < ceiling) {
       night.engine.step(1);
       r.ticks++;
@@ -71,6 +83,17 @@ export const playNight = (seed: number, mode: Mode, ceiling = CEILING_TICKS): Ni
         quiet = 0;
         before = now;
       } else if (++quiet > r.longestQuietTicks) r.longestQuietTicks = quiet;
+      for (const l of world.talk.started) {
+        if (l.what === "line") {
+          r.linesSaid++;
+          if (lastLine === l.lineId) r.linesTwice.push(`${l.lineId} twice back to back at tick ${world.tick}`);
+          lastLine = l.lineId;
+        }
+        if (ONCE.has(l.lineId)) {
+          if (once.has(l.lineId)) r.linesTwice.push(`the once line ${l.lineId} twice in the night at tick ${world.tick}`);
+          once.add(l.lineId);
+        }
+      }
       if (r.cardsWrongAtTick === null) {
         const fault = cardsFault(world);
         if (!fault && world.things.list.some((t) => t.kind === "card")) r.cardTicks++;
@@ -97,7 +120,7 @@ export const playNight = (seed: number, mode: Mode, ceiling = CEILING_TICKS): Ni
   return r;
 };
 
-export const nightOk = (n: NightResult): boolean => n.ended && !n.stuck && n.cardsWrong === null && n.cardTicks > 0 && n.threw === null;
+export const nightOk = (n: NightResult): boolean => n.ended && !n.stuck && n.cardsWrong === null && n.cardTicks > 0 && n.linesSaid > 0 && n.linesTwice.length === 0 && n.threw === null;
 
 const main = () => {
   const arg = (name: string) => {
@@ -111,7 +134,7 @@ const main = () => {
   const nights = seeds.map((s) => playNight(s, mode, ceiling));
   for (const n of nights) {
     const ok = nightOk(n);
-    console.log(`${ok ? "PASS" : "FAIL"}  seed ${n.seed}, ${n.mode}: ${n.threw ? `threw: ${n.threw}` : n.ended ? `ended (${n.reason ?? "no reason given"}) after ${n.handsPlayed ?? "?"} hands, ${n.ticks} ticks (${n.seconds} s of the game)` : `not ended in ${n.ticks} ticks (${n.seconds} s of the game)`}; longest with no happening ${n.longestQuietTicks} ticks${n.stuck ? " (stuck)" : ""}; cards ${n.cardsWrong ? `wrong at tick ${n.cardsWrongAtTick}: ${n.cardsWrong}` : `52, each once, on each of the ${n.cardTicks} ticks they were out`}`);
+    console.log(`${ok ? "PASS" : "FAIL"}  seed ${n.seed}, ${n.mode}: ${n.threw ? `threw: ${n.threw}` : n.ended ? `ended (${n.reason ?? "no reason given"}) after ${n.handsPlayed ?? "?"} hands, ${n.ticks} ticks (${n.seconds} s of the game)` : `not ended in ${n.ticks} ticks (${n.seconds} s of the game)`}; longest with no happening ${n.longestQuietTicks} ticks${n.stuck ? " (stuck)" : ""}; cards ${n.cardsWrong ? `wrong at tick ${n.cardsWrongAtTick}: ${n.cardsWrong}` : `52, each once, on each of the ${n.cardTicks} ticks they were out`}; lines ${n.linesTwice.length ? `twice against the script: ${n.linesTwice.slice(0, 4).join(", ")}` : `${n.linesSaid} said, none twice back to back, no once line twice`}`);
   }
   if (out) {
     mkdirSync(dirname(resolve(out)), { recursive: true });
