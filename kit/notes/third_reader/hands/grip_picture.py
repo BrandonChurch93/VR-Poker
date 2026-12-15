@@ -20,6 +20,8 @@ def outline(row, box=None):
     ox, oy, oz = box[0] if box else (0, 0, 0)
     if row["body"] in ("box", "plate"):
         pts = [[ox + sx * hx, oy + sy * hy, oz + sz * hz] for sx in (-1, 1) for sy in (-1, 1) for sz in (-1, 1)]
+    elif row["body"] == "lying":  # a round lying along its own x
+        pts = [[sx * hx, hy * np.cos(a), hz * np.sin(a)] for a in np.linspace(0, 2 * np.pi, 48) for sx in (-1, 1)]
     else:
         pts = [[hx * np.cos(a), sy * hy, hz * np.sin(a)] for a in np.linspace(0, 2 * np.pi, 48) for sy in (-1, 1)]
     p, q = row["thing"]["p"], row["thing"]["q"]
