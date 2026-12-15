@@ -1,0 +1,264 @@
+id	group	class	evidence
+vince.body	model	FLAGGED	src/scenes/vince/parts.ts:53
+vince.head	model	FLAGGED	src/scenes/vince/parts.ts:54
+vince.face-shapes	model	FLAGGED	src/scenes/vince/parts.ts:59
+vince.clothes	model	FLAGGED	src/scenes/vince/parts.ts:58
+vince.skeleton	model	FLAGGED	src/scenes/vince/parts.ts:57
+vince.live-face-layer	model	NOT-MEASURED	
+vince.toothpick	model	FLAGGED	src/scenes/vince/parts.ts:55
+vince.action.look-at-his-cards	action	FLAGGED	src/scenes/vince/parts.ts:15
+vince.action.push-a-bet	action	FLAGGED	src/scenes/vince/parts.ts:9 src/scenes/vince/parts.ts:10 src/scenes/vince/parts.ts:11
+vince.action.call	action	FLAGGED	src/scenes/vince/parts.ts:12
+vince.action.raise	action	FLAGGED	src/scenes/vince/parts.ts:13
+vince.action.fold	action	FLAGGED	src/scenes/vince/parts.ts:17
+vince.action.ask-for-cards	action	FLAGGED	src/scenes/vince/parts.ts:18
+vince.action.pull-in-the-pot	action	FLAGGED	src/scenes/vince/parts.ts:20
+vince.action.sip	action	FLAGGED	src/scenes/vince/parts.ts:23
+vince.action.lean-back	action	FLAGGED	src/scenes/vince/parts.ts:22
+vince.action.laugh	action	FLAGGED	src/scenes/vince/parts.ts:21
+vince.action.look-at-the-player	action	FLAGGED	src/scenes/vince/parts.ts:24 src/scenes/vince/parts.ts:62
+vince.action.look-at-another-man	action	FLAGGED	src/scenes/vince/parts.ts:62
+vince.action.idle-at-the-table	action	FLAGGED	src/scenes/vince/parts.ts:8 src/scenes/vince/parts.ts:26 src/scenes/vince/parts.ts:27 src/scenes/vince/parts.ts:28 src/scenes/vince/parts.ts:29 src/scenes/vince/parts.ts:30 src/scenes/vince/parts.ts:31 src/scenes/vince/parts.ts:32 src/scenes/vince/parts.ts:33
+vince.action.top-up-his-money	action	FLAGGED	src/scenes/vince/parts.ts:14
+vince.action.show-his-cards	action	FLAGGED	src/scenes/vince/parts.ts:19
+vince.action.swap-cards	action	FLAGGED	src/scenes/vince/parts.ts:37
+vince.action.check	action	FLAGGED	src/scenes/vince/parts.ts:16
+vince.action.his-tell	action	FLAGGED	src/scenes/vince/parts.ts:63
+vince.act.A12.04	action	NOT-MEASURED	
+vince.act.A12.10	action	NOT-MEASURED	
+vince.act.A13.04	action	NOT-MEASURED	
+vince.act.B7.16	action	NOT-MEASURED	
+vince.act.B7.17	action	NOT-MEASURED	
+vince.act.B8.01	action	NOT-MEASURED	
+vince.act.B9.07	action	NOT-MEASURED	
+vince.act.C4.04	action	NOT-MEASURED	
+vince.act.C5.05	action	NOT-MEASURED	
+vince.act.C6.07	action	NOT-MEASURED	
+vince.act.C6.10	action	NOT-MEASURED	
+vince.act.C6.21	action	FLAGGED	src/scenes/vince/parts.ts:45
+vince.act.C8.03	action	NOT-MEASURED	
+vince.act.C10.05	action	NOT-MEASURED	
+vince.act.C11.06	action	NOT-MEASURED	
+vince.act.C11.08	action	NOT-MEASURED	
+vince.act.D1.12	action	NOT-MEASURED	
+vince.act.E1.06	action	FLAGGED	src/scenes/vince/parts.ts:46
+vince.act.E4.08	action	NOT-MEASURED	
+vince.act.G3.05	action	NOT-MEASURED	
+vince.act.G3.10	action	NOT-MEASURED	
+vince.act.G3.15	action	NOT-MEASURED	
+vince.act.G4.09	action	NOT-MEASURED	
+vince.act.G4.17	action	NOT-MEASURED	
+vince.act.G4.23	action	NOT-MEASURED	
+vince.act.G5.06	action	NOT-MEASURED	
+vince.act.G5.12	action	NOT-MEASURED	
+vince.act.H1.02	action	NOT-MEASURED	
+vince.act.H1.05	action	NOT-MEASURED	
+vince.act.H1.08	action	NOT-MEASURED	
+vince.act.H1.11	action	NOT-MEASURED	
+vince.act.H1.14	action	NOT-MEASURED	
+vince.act.H2.05	action	NOT-MEASURED	
+vince.answer.use.lighter.flame.vince	action	NOT-MEASURED	
+vince.answer.use.darts.hit.vince	action	NOT-MEASURED	
+vince.answer.use.ball.catch.vince	action	NOT-MEASURED	
+vince.answer.use.ball.hit.vince	action	NOT-MEASURED	
+vince.answer.use.quarters.hit.vince	action	NOT-MEASURED	
+vince.answer.use.camera.shot.vince	action	NOT-MEASURED	
+vince.answer.use.hairspray.spray.vince	action	NOT-MEASURED	
+vince.answer.use.hairspray.fire.vince	action	NOT-MEASURED	
+vince.answer.use.firecrackers.single.vince	action	NOT-MEASURED	
+vince.answer.use.extinguisher.blast.vince	action	NOT-MEASURED	
+vince.answer.use.clippers.hair.vince	action	NOT-MEASURED	
+vince.answer.use.clippers.skin.vince	action	NOT-MEASURED	
+vince.answer.use.tonic.grow.vince	action	NOT-MEASURED	
+vince.answer.use.tonic.nothing.vince	action	NOT-MEASURED	
+vince.answer.hands.slap.vince	action	NOT-MEASURED	
+vince.answer.hands.fist.vince	action	NOT-MEASURED	
+vince.answer.hands.pat.vince	action	NOT-MEASURED	
+vince.answer.hands.drink.vince	action	NOT-MEASURED	
+vince.answer.hands.hair.vince	action	NOT-MEASURED	
+vince.answer.hands.jacket.vince	action	NOT-MEASURED	
+vince.answer.hands.peanut.vince	action	NOT-MEASURED	
+vince.answer.hands.cards.vince	action	NOT-MEASURED	
+vince.answer.hands.cash.vince	action	NOT-MEASURED	
+vince.answer.hands.throw.vince	action	NOT-MEASURED	
+vince.answer.hands.cutter.vince	action	NOT-MEASURED	
+vince.answer.hands.grab.toothpick.vince	action	NOT-MEASURED	
+vince.answer.hands.grab.glass.vince	action	NOT-MEASURED	
+vince.answer.hands.grab.cards.vince	action	NOT-MEASURED	
+vince.answer.hands.grab.money.vince	action	NOT-MEASURED	
+vince.answer.temper.vince.2	action	NOT-MEASURED	
+vince.answer.temper.vince.3	action	NOT-MEASURED	
+vince.performance.A4.07	performance	IN-TREE-BY-FILE	public/faces/A4.07.json
+vince.performance.A5.07	performance	IN-TREE-BY-FILE	public/faces/A5.07.json
+vince.performance.A5.08	performance	IN-TREE-BY-FILE	public/faces/A5.08.json
+vince.performance.A5.09	performance	IN-TREE-BY-FILE	public/faces/A5.09.json
+vince.performance.A5.11	performance	IN-TREE-BY-FILE	public/faces/A5.11.json
+vince.performance.A6.05	performance	IN-TREE-BY-FILE	public/faces/A6.05.json
+vince.performance.A6.07	performance	IN-TREE-BY-FILE	public/faces/A6.07.json
+vince.performance.A6.18	performance	IN-TREE-BY-FILE	public/faces/A6.18.json
+vince.performance.A6.22	performance	IN-TREE-BY-FILE	public/faces/A6.22.json
+vince.performance.A6.34	performance	IN-TREE-BY-FILE	public/faces/A6.34.json
+vince.performance.A6.38	performance	IN-TREE-BY-FILE	public/faces/A6.38.json
+vince.performance.A6.50	performance	IN-TREE-BY-FILE	public/faces/A6.50.json
+vince.performance.A6.53	performance	IN-TREE-BY-FILE	public/faces/A6.53.json
+vince.performance.A6.60	performance	IN-TREE-BY-FILE	public/faces/A6.60.json
+vince.performance.A6.70	performance	IN-TREE-BY-FILE	public/faces/A6.70.json
+vince.performance.A6.73	performance	IN-TREE-BY-FILE	public/faces/A6.73.json
+vince.performance.A9.03	performance	IN-TREE-BY-FILE	public/faces/A9.03.json
+vince.performance.A9.09	performance	IN-TREE-BY-FILE	public/faces/A9.09.json
+vince.performance.A9.16	performance	IN-TREE-BY-FILE	public/faces/A9.16.json
+vince.performance.A9.22	performance	IN-TREE-BY-FILE	public/faces/A9.22.json
+vince.performance.A9.26	performance	IN-TREE-BY-FILE	public/faces/A9.26.json
+vince.performance.A9.29	performance	IN-TREE-BY-FILE	public/faces/A9.29.json
+vince.performance.A9.32	performance	IN-TREE-BY-FILE	public/faces/A9.32.json
+vince.performance.A9.35	performance	IN-TREE-BY-FILE	public/faces/A9.35.json
+vince.performance.A10.06	performance	IN-TREE-BY-FILE	public/faces/A10.06.json
+vince.performance.A10.18	performance	IN-TREE-BY-FILE	public/faces/A10.18.json
+vince.performance.A10.22a	performance	IN-TREE-BY-FILE	public/faces/A10.22a.json
+vince.performance.A10.27	performance	IN-TREE-BY-FILE	public/faces/A10.27.json
+vince.performance.A10.38	performance	IN-TREE-BY-FILE	public/faces/A10.38.json
+vince.performance.A10.39	performance	IN-TREE-BY-FILE	public/faces/A10.39.json
+vince.performance.A11.05	performance	IN-TREE-BY-FILE	public/faces/A11.05.json
+vince.performance.A12.04	performance	IN-TREE-BY-FILE	public/faces/A12.04.json
+vince.performance.A12.10	performance	IN-TREE-BY-FILE	public/faces/A12.10.json
+vince.performance.A13.04	performance	IN-TREE-BY-FILE	public/faces/A13.04.json
+vince.performance.A13.06	performance	IN-TREE-BY-FILE	public/faces/A13.06.json
+vince.performance.A13.08b	performance	IN-TREE-BY-FILE	public/faces/A13.08b.json
+vince.performance.B2.03	performance	IN-TREE-BY-FILE	public/faces/B2.03.json
+vince.performance.B2.14	performance	IN-TREE-BY-FILE	public/faces/B2.14.json
+vince.performance.B3.07	performance	IN-TREE-BY-FILE	public/faces/B3.07.json
+vince.performance.B5.04	performance	IN-TREE-BY-FILE	public/faces/B5.04.json
+vince.performance.B6.06	performance	IN-TREE-BY-FILE	public/faces/B6.06.json
+vince.performance.B7.01	performance	IN-TREE-BY-FILE	public/faces/B7.01.json
+vince.performance.B7.02	performance	IN-TREE-BY-FILE	public/faces/B7.02.json
+vince.performance.B7.03	performance	IN-TREE-BY-FILE	public/faces/B7.03.json
+vince.performance.B7.16	performance	IN-TREE-BY-FILE	public/faces/B7.16.json
+vince.performance.B7.17	performance	IN-TREE-BY-FILE	public/faces/B7.17.json
+vince.performance.B8.01	performance	IN-TREE-BY-FILE	public/faces/B8.01.json
+vince.performance.B8.03	performance	IN-TREE-BY-FILE	public/faces/B8.03.json
+vince.performance.B9.05	performance	IN-TREE-BY-FILE	public/faces/B9.05.json
+vince.performance.B9.07	performance	IN-TREE-BY-FILE	public/faces/B9.07.json
+vince.performance.B11.02	performance	IN-TREE-BY-FILE	public/faces/B11.02.json
+vince.performance.B12.07	performance	IN-TREE-BY-FILE	public/faces/B12.07.json
+vince.performance.B12.10	performance	IN-TREE-BY-FILE	public/faces/B12.10.json
+vince.performance.B12.14	performance	IN-TREE-BY-FILE	public/faces/B12.14.json
+vince.performance.B12.17	performance	IN-TREE-BY-FILE	public/faces/B12.17.json
+vince.performance.C1.03	performance	IN-TREE-BY-FILE	public/faces/C1.03.json
+vince.performance.C2.04	performance	IN-TREE-BY-FILE	public/faces/C2.04.json
+vince.performance.C2.10	performance	IN-TREE-BY-FILE	public/faces/C2.10.json
+vince.performance.C3.06	performance	IN-TREE-BY-FILE	public/faces/C3.06.json
+vince.performance.C3.09	performance	IN-TREE-BY-FILE	public/faces/C3.09.json
+vince.performance.C4.04	performance	IN-TREE-BY-FILE	public/faces/C4.04.json
+vince.performance.C5.05	performance	IN-TREE-BY-FILE	public/faces/C5.05.json
+vince.performance.C6.07	performance	IN-TREE-BY-FILE	public/faces/C6.07.json
+vince.performance.C6.09	performance	IN-TREE-BY-FILE	public/faces/C6.09.json
+vince.performance.C6.10	performance	IN-TREE-BY-FILE	public/faces/C6.10.json
+vince.performance.C6.21	performance	IN-TREE-BY-FILE	public/faces/C6.21.json
+vince.performance.C6.24	performance	IN-TREE-BY-FILE	public/faces/C6.24.json
+vince.performance.C8.03	performance	IN-TREE-BY-FILE	public/faces/C8.03.json
+vince.performance.C8.r01	performance	IN-TREE-BY-FILE	public/faces/C8.r01.json
+vince.performance.C9.04	performance	IN-TREE-BY-FILE	public/faces/C9.04.json
+vince.performance.C10.05	performance	IN-TREE-BY-FILE	public/faces/C10.05.json
+vince.performance.C10.06a	performance	IN-TREE-BY-FILE	public/faces/C10.06a.json
+vince.performance.C10.13	performance	IN-TREE-BY-FILE	public/faces/C10.13.json
+vince.performance.C11.06	performance	IN-TREE-BY-FILE	public/faces/C11.06.json
+vince.performance.C11.08	performance	IN-TREE-BY-FILE	public/faces/C11.08.json
+vince.performance.C14.03	performance	IN-TREE-BY-FILE	public/faces/C14.03.json
+vince.performance.C14.07	performance	IN-TREE-BY-FILE	public/faces/C14.07.json
+vince.performance.D1.02	performance	IN-TREE-BY-FILE	public/faces/D1.02.json
+vince.performance.D1.04	performance	IN-TREE-BY-FILE	public/faces/D1.04.json
+vince.performance.D1.06	performance	IN-TREE-BY-FILE	public/faces/D1.06.json
+vince.performance.D1.10	performance	IN-TREE-BY-FILE	public/faces/D1.10.json
+vince.performance.D1.12	performance	IN-TREE-BY-FILE	public/faces/D1.12.json
+vince.performance.D1.16	performance	IN-TREE-BY-FILE	public/faces/D1.16.json
+vince.performance.D1.18	performance	IN-TREE-BY-FILE	public/faces/D1.18.json
+vince.performance.D1.21	performance	IN-TREE-BY-FILE	public/faces/D1.21.json
+vince.performance.D1.43	performance	IN-TREE-BY-FILE	public/faces/D1.43.json
+vince.performance.D1.45	performance	IN-TREE-BY-FILE	public/faces/D1.45.json
+vince.performance.D1.59	performance	IN-TREE-BY-FILE	public/faces/D1.59.json
+vince.performance.D1.80	performance	IN-TREE-BY-FILE	public/faces/D1.80.json
+vince.performance.D1.106	performance	IN-TREE-BY-FILE	public/faces/D1.106.json
+vince.performance.D1.125	performance	IN-TREE-BY-FILE	public/faces/D1.125.json
+vince.performance.D1.127	performance	IN-TREE-BY-FILE	public/faces/D1.127.json
+vince.performance.D1.150	performance	IN-TREE-BY-FILE	public/faces/D1.150.json
+vince.performance.D1.157	performance	IN-TREE-BY-FILE	public/faces/D1.157.json
+vince.performance.D1.159	performance	IN-TREE-BY-FILE	public/faces/D1.159.json
+vince.performance.D1.166	performance	IN-TREE-BY-FILE	public/faces/D1.166.json
+vince.performance.D2.r01	performance	IN-TREE-BY-FILE	public/faces/D2.r01.json
+vince.performance.D2.04	performance	IN-TREE-BY-FILE	public/faces/D2.04.json
+vince.performance.D2.08	performance	IN-TREE-BY-FILE	public/faces/D2.08.json
+vince.performance.D2.11	performance	IN-TREE-BY-FILE	public/faces/D2.11.json
+vince.performance.D2.32	performance	IN-TREE-BY-FILE	public/faces/D2.32.json
+vince.performance.D2.36	performance	IN-TREE-BY-FILE	public/faces/D2.36.json
+vince.performance.D2.40	performance	IN-TREE-BY-FILE	public/faces/D2.40.json
+vince.performance.D2.58	performance	IN-TREE-BY-FILE	public/faces/D2.58.json
+vince.performance.D2.62	performance	IN-TREE-BY-FILE	public/faces/D2.62.json
+vince.performance.D2.63	performance	IN-TREE-BY-FILE	public/faces/D2.63.json
+vince.performance.D2.65	performance	IN-TREE-BY-FILE	public/faces/D2.65.json
+vince.performance.D2.68	performance	IN-TREE-BY-FILE	public/faces/D2.68.json
+vince.performance.D2.73	performance	IN-TREE-BY-FILE	public/faces/D2.73.json
+vince.performance.D2.r04	performance	IN-TREE-BY-FILE	public/faces/D2.r04.json
+vince.performance.D2.80	performance	IN-TREE-BY-FILE	public/faces/D2.80.json
+vince.performance.D2.82	performance	IN-TREE-BY-FILE	public/faces/D2.82.json
+vince.performance.D2.97	performance	IN-TREE-BY-FILE	public/faces/D2.97.json
+vince.performance.D2.99	performance	IN-TREE-BY-FILE	public/faces/D2.99.json
+vince.performance.D2.101	performance	IN-TREE-BY-FILE	public/faces/D2.101.json
+vince.performance.D2.103	performance	IN-TREE-BY-FILE	public/faces/D2.103.json
+vince.performance.D2.105	performance	IN-TREE-BY-FILE	public/faces/D2.105.json
+vince.performance.D2.108	performance	IN-TREE-BY-FILE	public/faces/D2.108.json
+vince.performance.D2.110	performance	IN-TREE-BY-FILE	public/faces/D2.110.json
+vince.performance.D2.112	performance	IN-TREE-BY-FILE	public/faces/D2.112.json
+vince.performance.D3.07	performance	IN-TREE-BY-FILE	public/faces/D3.07.json
+vince.performance.D3.09	performance	IN-TREE-BY-FILE	public/faces/D3.09.json
+vince.performance.D3.14a	performance	IN-TREE-BY-FILE	public/faces/D3.14a.json
+vince.performance.D4.03	performance	IN-TREE-BY-FILE	public/faces/D4.03.json
+vince.performance.D5.05a	performance	IN-TREE-BY-FILE	public/faces/D5.05a.json
+vince.performance.D5.08	performance	IN-TREE-BY-FILE	public/faces/D5.08.json
+vince.performance.E1.06	performance	IN-TREE-BY-FILE	public/faces/E1.06.json
+vince.performance.E1.11	performance	IN-TREE-BY-FILE	public/faces/E1.11.json
+vince.performance.E1.19	performance	IN-TREE-BY-FILE	public/faces/E1.19.json
+vince.performance.E3.07	performance	IN-TREE-BY-FILE	public/faces/E3.07.json
+vince.performance.E4.05	performance	IN-TREE-BY-FILE	public/faces/E4.05.json
+vince.performance.E4.08	performance	IN-TREE-BY-FILE	public/faces/E4.08.json
+vince.performance.E5.09	performance	IN-TREE-BY-FILE	public/faces/E5.09.json
+vince.performance.E8.05	performance	IN-TREE-BY-FILE	public/faces/E8.05.json
+vince.performance.E8.08	performance	IN-TREE-BY-FILE	public/faces/E8.08.json
+vince.performance.E9.05	performance	IN-TREE-BY-FILE	public/faces/E9.05.json
+vince.performance.F1.17	performance	IN-TREE-BY-FILE	public/faces/F1.17.json
+vince.performance.F1.18	performance	IN-TREE-BY-FILE	public/faces/F1.18.json
+vince.performance.F1.19	performance	IN-TREE-BY-FILE	public/faces/F1.19.json
+vince.performance.F1.20	performance	IN-TREE-BY-FILE	public/faces/F1.20.json
+vince.performance.F1.21	performance	IN-TREE-BY-FILE	public/faces/F1.21.json
+vince.performance.F1.22	performance	IN-TREE-BY-FILE	public/faces/F1.22.json
+vince.performance.F1.23	performance	IN-TREE-BY-FILE	public/faces/F1.23.json
+vince.performance.F1.24	performance	IN-TREE-BY-FILE	public/faces/F1.24.json
+vince.performance.F1.25	performance	IN-TREE-BY-FILE	public/faces/F1.25.json
+vince.performance.F1.26	performance	IN-TREE-BY-FILE	public/faces/F1.26.json
+vince.performance.F1.27	performance	IN-TREE-BY-FILE	public/faces/F1.27.json
+vince.performance.F1.28	performance	IN-TREE-BY-FILE	public/faces/F1.28.json
+vince.performance.F1.29	performance	IN-TREE-BY-FILE	public/faces/F1.29.json
+vince.performance.F1.30	performance	IN-TREE-BY-FILE	public/faces/F1.30.json
+vince.performance.G3.02	performance	IN-TREE-BY-FILE	public/faces/G3.02.json
+vince.performance.G3.05	performance	IN-TREE-BY-FILE	public/faces/G3.05.json
+vince.performance.G3.10	performance	IN-TREE-BY-FILE	public/faces/G3.10.json
+vince.performance.G3.15	performance	IN-TREE-BY-FILE	public/faces/G3.15.json
+vince.performance.G3.21	performance	IN-TREE-BY-FILE	public/faces/G3.21.json
+vince.performance.G3.23	performance	IN-TREE-BY-FILE	public/faces/G3.23.json
+vince.performance.G4.07	performance	IN-TREE-BY-FILE	public/faces/G4.07.json
+vince.performance.G4.09	performance	IN-TREE-BY-FILE	public/faces/G4.09.json
+vince.performance.G4.11	performance	IN-TREE-BY-FILE	public/faces/G4.11.json
+vince.performance.G4.14	performance	IN-TREE-BY-FILE	public/faces/G4.14.json
+vince.performance.G4.17	performance	IN-TREE-BY-FILE	public/faces/G4.17.json
+vince.performance.G4.20	performance	IN-TREE-BY-FILE	public/faces/G4.20.json
+vince.performance.G4.23	performance	IN-TREE-BY-FILE	public/faces/G4.23.json
+vince.performance.G5.06	performance	IN-TREE-BY-FILE	public/faces/G5.06.json
+vince.performance.G5.12	performance	IN-TREE-BY-FILE	public/faces/G5.12.json
+vince.performance.G5.r02	performance	IN-TREE-BY-FILE	public/faces/G5.r02.json
+vince.performance.G5.17	performance	IN-TREE-BY-FILE	public/faces/G5.17.json
+vince.performance.H1.02	performance	IN-TREE-BY-FILE	public/faces/H1.02.json
+vince.performance.H1.05	performance	IN-TREE-BY-FILE	public/faces/H1.05.json
+vince.performance.H1.08	performance	IN-TREE-BY-FILE	public/faces/H1.08.json
+vince.performance.H1.11	performance	IN-TREE-BY-FILE	public/faces/H1.11.json
+vince.performance.H1.14	performance	IN-TREE-BY-FILE	public/faces/H1.14.json
+vince.performance.H2.04	performance	IN-TREE-BY-FILE	public/faces/H2.04.json
+vince.performance.H2.05	performance	IN-TREE-BY-FILE	public/faces/H2.05.json
