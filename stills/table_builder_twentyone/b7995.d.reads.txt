@@ -23,3 +23,22 @@ number alone)
  x2 w2: 0 to 3 names.
  x3 w3: 868 names; 183 left out, as b7982.b said,
     or a few more by the three players' names.
+
+w1 TO w3 MADE 5:39:13 PM MT; written 5:39:29 PM MT.
+ FELL, written before anything further: x1 (beyond
+ the five ONE name alone: tests/table.fansteps.
+ test.ts 97; the five at handsteps 20, 21;
+ touchlate 20, 21; touchtick 31, 32; turnshort 37,
+ 39; twonights 23, 24). x3 (874 names under tests,
+ not 868; 89 begin tests/table.; 367 left out, not
+ 183: the three players' names and every kind of
+ file are in this count).
+ x2 STOOD (w2: 0 lines among the 418 other names
+ searched: 874 less 89 less 367).
+ NOT CAUGHT by the search's words: an import that
+ ends in .ts or .js, or one through another file.
+READ, NAMED BEFORE IT IS MADE
+ w4 tests/table.fansteps.test.ts on 07307998, line
+    97 alone, cut at 200
+ FORECAST
+ x4 it asks handsteps, by an import inside a test.
