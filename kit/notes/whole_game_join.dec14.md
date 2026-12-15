@@ -1716,3 +1716,12 @@ hook FELL ONCE (turn 122); no second fall of either. Turn 206: rough green 4.47,
 file 481 s. Turn 207: rough green 4.67, film red 60.89, reload file 481 s. With his whole: rough 208 =
 196 green, 12 red; film red 208 of 208. None called MET. No new red: notes only, no answer owed.
 No word of the lead's since B8016 (5:43 PM). No start made; none granted.
+
+## Clock read 8:08:54 PM MT, Dec 14 — the watch, none moved
+
+The watch, MEASURED by ls-remote at 7:58:45, 8:02:07, 8:05:29 and 8:08:50 PM: both tops 07307998cb2e;
+men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page-built 0e46adbc9eb7; my scratch branch
+f5509995bc77: none moved. / free 1,685 MB each time (floor 1,640); chain 26565 alive; 0 test runs.
+No word of the lead's since B8016 (5:43 PM); no mail of the reader's since his 7:53:07 PM line.
+Unanswered so far: (1959), (1960), (1961), (1963), (1964). No start made; none granted. STANDING:
+nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
