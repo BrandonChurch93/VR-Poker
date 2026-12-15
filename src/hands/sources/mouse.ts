@@ -10,7 +10,7 @@
 import type { ShowcaseConfig } from "../../core/config";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
-import { gripFor } from "../grips";
+import { carriedAt, gripFor, isFlatCore } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
@@ -417,7 +417,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const heldClear = (world: Readonly<World>, side: HandSide, h: Hand, next: Vec3, q: Quat): Vec3 => {
     const shape = held(world, h);
     if (!shape) return next;
-    const inHand = gripFor(side, shape).thingInHand.p;
+    const inHand = carriedAt(gripFor(side, shape));
     const was = add(h.p, rot(h.q, inHand));
     const now = add(next, rot(q, inHand));
     const by = stoodBy(world, shape, now[1] - shape.halfHeight);
@@ -469,7 +469,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const off = Math.atan2(f[0], f[2]);
     const turned = (share: number): HandPose => {
       const q = qMul(qAxis([0, 1, 0], -off * share), pose.q);
-      return { ...pose, q, p: wristFor(q, grip.thingInHand.p, at) };
+      return { ...pose, q, p: wristFor(q, carriedAt(grip), at) };
     };
     const bend = (to: HandPose): number => (Math.acos(clamp(dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(side, { p: to.p, q: to.q }).elbow, to.p))), -1, 1)) * 180) / Math.PI;
     let share = 1;
@@ -1121,6 +1121,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // where the thing's middle is in the wrist's frame, as the hand has it now
     const now = world.hands[side].wrist;
     const inHand = rot(qConj(now.q), sub(shape.p, now.p));
+    // (a thing held level lies lower in the hand as it is laid than as it is carried: the table is asked for the place
+    // the thing is over now, and the hand is put where the thing as it will lie is over the answer (grips.ts, carriedAt).
+    // MEASURED with the hand put by the place it is carried at: a stack laid by his glass lay 3.09 mm from the table's
+    // answer, where the bar is 1. MEASURED with the table asked for the place it will lie at, or with a place the
+    // table answers as asked laid anew: the ante's stack of tests/hands.mouse-reach-two went into the pot 34 mm from
+    // where it goes now and a level higher, and the card's row after it went red.)
+    const laid = (isFlatCore(shape) ? gripFor(side, shape).takeAt : undefined) ?? inHand;
     const lets = add(plain.p, rot(plain.q, inHand));
     // (nor the house card or his roll over the place it was taken from: it lay there. The table's builder, Dec 6, on
     // his call of 5014ca3f and 01f7a29e: these asked over their own places are answered elsewhere, a fault of the
@@ -1139,7 +1146,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     let at: Vec3 = [free[0], feltY, free[1]];
     let pose = carry(world, side, h, true, at);
     for (let i = 0; pose && i < 4; i++) {
-      const mid = add(pose.p, rot(pose.q, inHand));
+      const mid = add(pose.p, rot(pose.q, laid));
       at = [at[0] + free[0] - mid[0], feltY, at[2] + free[1] - mid[2]];
       pose = carry(world, side, h, true, at);
     }
@@ -1357,7 +1364,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const off = rot(qConj(of.q), sub(add(wait.p, rot(wait.q, whole ? palmPointLocal(x) : pinchPointLocal(x))), of.p));
         const catchM = of.flat ? Math.max(Math.hypot(off[0], off[2]) - of.radius, Math.abs(off[1]) - of.halfHeight) : len(off) - Math.max(of.radius, of.halfHeight);
         if (catchM <= T.grabReachM) return true;
-        const under = add(wait.p, rot(wait.q, gripFor(x, of).thingInHand.p));
+        const under = add(wait.p, rot(wait.q, carriedAt(gripFor(x, of))));
         const ahead = port.slideBackAhead(world, of.id, [under[0], under[2]]);
         if (!ahead) return false;
         return from(x, { ...of, p: [ahead.ends[0], of.p[1], ahead.ends[1]], where: "table" }) <= BOUND_FULL_M;
@@ -1556,7 +1563,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // up (h.sendTo) the stroke sends the thing to the pointer's place. (Let go as the hand came to the bound, the
     // thing went to where the pointer was on its way, not to where the button came up.)
     let wait: { id: string; from: Vec3; at: Vec3; u: Vec3 | null; D: number } | null = null;
-    const sent = strokes(world, h);
+    const sentAs = strokes(world, h);
+    // (a thing held level is reckoned across the felt where it lies in the hand as it is taken and laid, grips.ts,
+    // carriedAt: the stroke's line is read from there, its height the thing's own)
+    const sentLaid = sentAs && isFlatCore(sentAs) ? gripFor(side, sentAs).takeAt : undefined;
+    const sentOver = sentLaid ? add(world.hands[side].wrist.p, rot(world.hands[side].wrist.q, sentLaid)) : null;
+    const sent = sentAs && sentOver ? { ...sentAs, p: [sentOver[0], sentAs.p[1], sentOver[2]] as Vec3 } : sentAs;
     if (sent && (h.sendTo !== null || dist(to.p, shoulderOf(side, c)) > BOUND_FULL_M - 5e-7)) {
       const a = h.sendTo ?? aim();
       const D = Math.hypot(a[0] - sent.p[0], a[2] - sent.p[2]);

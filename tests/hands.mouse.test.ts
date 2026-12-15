@@ -196,6 +196,10 @@ describe("the moves of kit/02, by mouse hands", () => {
   it("the wheel lifts what the hand holds, and lowers it", () => {
     const d = drive(money);
     d.grab("stack.You.1");
+    // (the height it is carried at, read once the hand's own lift after the take is done. MEASURED Dec 15, 2026: read
+    // half a second after the take the low place was 12.0 mm over the felt and still rising to 30.0; the row passed
+    // with the generic pinch only because the solid hand stood 23.0 mm up on its fingers in the felt. No bar changed.)
+    d.run(0.5);
     const before = d.bench.table.port.shape(d.world, "stack.You.1")!.p[1];
     d.wheel(3);
     d.run(0.6);
