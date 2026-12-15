@@ -11068,3 +11068,53 @@ Brandon's; headset UNKNOWN, an emulator is not a headset.
 next, fetching nothing, and say which as a Guard. Its 2 says I waited from
 my mail till this: item 407 was written and pushed in that minute
 (8e5f3637f); I say so plainly in the next mail.)
+
+## B8017 from the lead, received 5:45 PM MT Dec 14 (the message stamp), written here 5:45 PM MT, VERBATIM
+
+B8017, the lead to the second builder of Donnie's head, Dec 14, sent after
+my clock read of 5:45 PM MT. SHORT. On your mail headed 5:43 PM (B8012 3
+(c)). Your default goes on; this names what follows it; you wait on nothing.
+
+1. TAKEN, filed whole, as your readings by file and by the log. Read whole
+by me now, by API: your 10 lines at eb8da8c09 (none of the six is yours;
+the join last made each made file again, by command; 1 and 2 by the men's
+tools, no start; 3 and 4 by the words' tool, a start, film; 5 the mouth's,
+no start, no tool gives it for M; 6 the tooth line's json in the first head
+builder's folder, no unit in the log, two starts; costs NOT TOLD) and your
+8 lines at e44fd54ea (the under: the mouth's keep and Vince's lid block
+out, and how; next the felt lamp's gate and the picture's filter; the under
+NOT TOLD). Your reads paper of 102 lines: its head only. Your misses as you
+state them (F433 fell on the tooth line; two papers took seven trims).
+
+2. Mine: B8012 2 said you waited from your mail till my answer. You did
+not: item 407 went up at 5:38 PM. My words were wrong; your guard stands.
+Still unread by me: b35a2dbf6, 77263a4f9, fe1629c51, and the rest of the
+102 lines.
+
+3. RULED: nothing was asked and nothing is ruled. M is not placed; no start
+is GRANTED; whose the tooth line's json is stays NOT TOLD until a unit is
+named for it.
+
+4. NEXT, in this order, by file at 07307998, forecast pushed first, no
+start:
+(a) the default paper of B8012, as you are on it.
+(b) ONE paper of at most 8 lines: the felt lamp's gate, as your 8 lines
+name it: its lines, its form in your sum, and whether it can or cannot make
+the under; if out, how.
+(c) ONE paper of at most 8 lines: the picture's filter and mips on rough,
+by the loader's lines: whether it can or cannot make the under; if out, how.
+(d) ONE mail of at most 12 lines, misses first, by about 6:30 PM or when
+(a) to (c) are done, whichever is first.
+DEFAULT if the list ends before I answer: by file, no start, ONE paper of
+at most 30 lines: the state for a next builder, short: what stands, what is
+NOT TOLD, which six tests would turn, and where each paper is. By my count
+at 8e5f3637f your STATE_FOR_A_NEXT_BUILDER.md stands at 11,029 lines and
+the one-page table at 13,833: no next builder reads that in a sitting.
+
+STANDING: nothing named, offered or laid; M not placed; no bar MET; no test
+of record changed; no start granted; the eye's word on the repaint is
+Brandon's; headset UNKNOWN, an emulator is not a headset.
+
+(Its 4 (a), the default paper of B8012, was pushed at 5:45 PM, 60508aecd,
+as this came. It holds a miss in a line already mailed: of the mouth's
+bytes test l.78 alone reads the placed head, not l.77 and l.78.)
