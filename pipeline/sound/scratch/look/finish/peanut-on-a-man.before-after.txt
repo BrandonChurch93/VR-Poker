@@ -1,0 +1,53 @@
+A PEANUT ON A MAN'S HEAD OR JACKET: BEFORE AND AFTER (the sound builder, Dec 15, 2026, 09:54 AM MT)
+Rows: peanut.head, peanut.leather (they left src/sound/plan.json: 26 entries -> 24). Caller: src/sound/peanutman.ts,
+called by src/sound/system.ts each tick after the things. The shop's builder passed it back (his 8:00 AM mail).
+Every number below is MEASURED in Node (no browser, no headset): night.later, seed 1987, one peanut let go from the
+player's seat at tick 300 at the man's drawn head ("head") or 0.35 m under it ("body"). Probe: out/work/sound/peanutprobe.mjs
+(a work file, not in the tree); the same throws are held by tests/sound.peanutman.test.ts. "tick+N" counts from the throw.
+How it sounds to an ear: UNKNOWN. A headset: UNKNOWN. Nothing is called MET.
+
+== BEFORE head Sal
+tick+19 hit on Sal speed 3.29 at [ -0.002, 1.196, -0.455 ] lastHeld true letGoAt 300
+sound tick+18 peanut.land gain 1 source Sal at [ 0, 0.74, -0.4 ] take 0
+== BEFORE head Vince
+tick+18 hit on Vince speed 2.76 at [ -0.649, 1.334, 0.105 ] lastHeld true letGoAt 300
+sound tick+17 peanut.land gain 1 source Vince at [ -0.4, 0.74, 0 ] take 0
+sound tick+68 peanut.land gain 0.29435 source null at [ -0.862, 0.006, 0.533 ] take 1
+== BEFORE body Vince
+tick+18 hit on Vince speed 2.76 at [ -0.654, 1.045, 0.099 ] lastHeld true letGoAt 300
+sound tick+17 peanut.land gain 1 source Vince at [ -0.4, 0.74, 0 ] take 0
+== BEFORE body Sal
+tick+22 hit on Sal speed 3.29 at [ -0.003, 0.782, -0.631 ] lastHeld true letGoAt 300
+sound tick+21 peanut.land gain 1 source Sal at [ 0, 0.74, -0.4 ] take 0
+sound tick+53 peanut.land gain 0.262769 source null at [ -0.046, 0.006, -0.617 ] take 1
+
+== AFTER head Sal
+tick+19 hit on Sal speed 3.29 at [ -0.002, 1.196, -0.455 ] lastHeld true letGoAt 300
+sound tick+18 peanut.land gain 1 source Sal at [ 0, 0.74, -0.4 ] take 0
+sound tick+18 peanut.head gain 0.787307 source null at [ -0.002, 1.196, -0.455 ] take 2
+== AFTER head Vince
+tick+18 hit on Vince speed 2.76 at [ -0.649, 1.334, 0.105 ] lastHeld true letGoAt 300
+sound tick+17 peanut.land gain 1 source Vince at [ -0.4, 0.74, 0 ] take 0
+sound tick+17 peanut.leather gain 0.26557 source null at [ -0.649, 1.334, 0.105 ] take 1
+sound tick+68 peanut.land gain 0.29435 source null at [ -0.862, 0.006, 0.533 ] take 1
+== AFTER body Vince
+tick+18 hit on Vince speed 2.76 at [ -0.654, 1.045, 0.099 ] lastHeld true letGoAt 300
+sound tick+17 peanut.land gain 1 source Vince at [ -0.4, 0.74, 0 ] take 0
+sound tick+17 peanut.leather gain 0.529883 source null at [ -0.654, 1.045, 0.099 ] take 1
+== AFTER body Sal
+tick+22 hit on Sal speed 3.29 at [ -0.003, 0.782, -0.631 ] lastHeld true letGoAt 300
+sound tick+21 peanut.land gain 1 source Sal at [ 0, 0.74, -0.4 ] take 0
+sound tick+53 peanut.land gain 0.262769 source null at [ -0.046, 0.006, -0.617 ] take 1
+
+READ: before, a peanut on a man was the shop's peanut.land alone, gain 1, from the man's seat point, whatever it hit.
+After, the head or the jacket sounds at the place of the hit by the speed of the hit: Sal's bald head peanut.head;
+Vince's and Donnie's hair peanut.leather 6 dB under their jackets (config mix.peanutOnHairDb, the lead's B267).
+The shop's peanut.land still stands beside it on this branch (two rows on one tick): the shop's builder took his out for
+a peanut that flew (agent/shop-finish-upper ce8a77b9, STATED by his 9:46 AM mail; not joined here, not run by me).
+Sal's body: on this branch the shop's row stands and this file writes nothing; without it this file writes peanut.land at the hit.
+
+NOTHING ELSE MOVED (MEASURED): three whole nights (seeds 1987, 2, 3; 3,945 / 2,254 / 3,321 sound rows) byte-equal before
+and after (node src/sound/testing/nightguard.mjs --seeds 1987,2,3 --take-only --stand-up, exit 0; cmp); the shop's 125
+gag takes byte-equal (node src/sound/testing/gagpeaks.mjs --take-only, exit 0, 5,590 rows; cmp).
+TESTS (MEASURED): the sound's 104 files and tests/sound.peanutman.test.ts: 105 files, 1,516 of 1,516 pass, exit 0.
+npx tsc --noEmit -p .: no output. npm run sound:played -- --check: exit 0 (89 rows: 65 played, 24 planned, 0 UNKNOWN).
