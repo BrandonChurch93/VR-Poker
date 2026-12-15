@@ -9,7 +9,8 @@
 // is drawn once and kept, until the game says the night is over. The made-up player opens neither the help nor
 // the house card, so the tool opens each once, before one frame of its own (--help-frame, --card-frame), and
 // shuts it after that frame; a frame number of -1 opens neither. The scripted player's head and hands stay still,
-// so each of these two frames has a second picture of the same tick beside it: the eyes turned to the thing.
+// so for the help's frame the tool raises the left hand to the game's own pose for reading the watch, and each of
+// these two frames has a second picture of the same tick beside it: the eyes turned to the thing.
 // Every wait is a count of ticks. Seconds are printed as measures. Nothing is drawn between the kept frames.
 //   --seed n        the night's seed; left out, the config's seed
 //   --every n       ticks between frames (default 3,600: a minute of the game's time)
@@ -19,6 +20,7 @@
 //   --per-sheet n   pictures on one sheet, 1 to 40 (default 16)      --cols n   its columns (default 4)
 //   --max-frames n  stop after this many frames, the night ended or not (default 400)
 //   --out dir       where the frames, the sheets and nightsheet.json go (default out/work/nightsheet/s<seed>)
+//   --sheets-only   the single frames are deleted once the sheets are made (a record to commit: sheets and nightsheet.json)
 // What the sheet shows is read by eye: the tool counts, from the game's own state, the frames in which a caption
 // is drawn, the help is open with the name of the hand, the house card is open. It reads no words off a picture.
 // Exit code 0: the night played to its end, every sheet was made, the page threw nothing, and a caption, the
@@ -30,9 +32,10 @@ import { UsageError, main, parse, whole, shown, oneLine, needDisk, writeJson } f
 import { openPage, formatOf, pngOf } from "./lib/page.mjs";
 import { root, config as readConfig, commit, dirty, mountainTime, machine } from "./lib/paths.mjs";
 import { browserVersion } from "./lib/browser.mjs";
+import { fromSrc } from "./lib/src.mjs";
 import { sheetsOf, labelOf, wordsOf, pressesAt, scriptOf, SHEET_MAX } from "./lib/nightsheet-plan.mjs";
 
-export const USAGE = "Usage: node tools/nightsheet.mjs [--seed n] [--every ticks] [--tier t] [--format f] [--help-frame i] [--card-frame i] [--per-sheet n] [--cols n] [--max-frames n] [--out dir]";
+export const USAGE = "Usage: node tools/nightsheet.mjs [--seed n] [--every ticks] [--tier t] [--format f] [--help-frame i] [--card-frame i] [--per-sheet n] [--cols n] [--max-frames n] [--out dir] [--sheets-only]";
 /** Ticks the game is given between a press of the tool and the frame that shows what it opened. */
 const SETTLE_TICKS = 120;
 /** The field of view of the second picture of an opened thing, in degrees: narrow, as a look at one thing. */
@@ -43,7 +46,7 @@ const frameNumber = (text, name) => {
 };
 
 await main(import.meta.url, "nightsheet", USAGE, async (argv) => {
-  const o = parse(argv, { valued: ["seed", "every", "tier", "format", "help-frame", "card-frame", "per-sheet", "cols", "max-frames", "out"] });
+  const o = parse(argv, { valued: ["seed", "every", "tier", "format", "help-frame", "card-frame", "per-sheet", "cols", "max-frames", "out"], switches: ["sheets-only"] });
   const cfg = readConfig();
   const seed = o.seed === undefined ? cfg.seed : whole(o.seed, "seed");
   const every = o.every === undefined ? 3600 : whole(o.every, "every", SETTLE_TICKS + 1, 60000);
@@ -77,7 +80,14 @@ await main(import.meta.url, "nightsheet", USAGE, async (argv) => {
     if (auto !== true) throw new Error("The page has no night to play: setAutoplay(true) gave " + JSON.stringify(auto));
     record.startTick = await page.evaluate(() => window.vrPoker.state().tick);
     // The tool's own presses go in as a script of rows by tick (in capture nothing else reads a press).
-    record.script = scriptOf({ every, settle: SETTLE_TICKS, helpFrame, cardFrame });
+    // The left hand raised to the game's own reading pose for the help's frame (src/hands/poses.ts, watchPose), and
+    // back to where a still hand lies (src/core/world.ts, stillInputs): both are the game's numbers, not copied.
+    const { watchPose } = await fromSrc("hands", "poses.ts");
+    const { stillInputs } = await fromSrc("core", "world.ts");
+    const still = stillInputs(0, cfg);
+    const raised = watchPose(cfg, still.head.p);
+    const watch = { up: { wrist: { p: raised.p, q: raised.q }, pinch: raised.pinch, curl: raised.curl }, down: { wrist: still.hands.left.wrist, pinch: still.hands.left.pinch, curl: still.hands.left.curl } };
+    record.script = scriptOf({ every, settle: SETTLE_TICKS, helpFrame, cardFrame, watch });
     if (record.script.length) record.scriptRowsTaken = await page.evaluate((rows) => window.vrPoker.hands(rows), record.script);
     let over = false;
     for (let index = 0; index < maxFrames && !over; index++) {
@@ -154,6 +164,13 @@ await main(import.meta.url, "nightsheet", USAGE, async (argv) => {
       record.sheets.push(shown(out));
     }
   }
+  // --sheets-only: the single frames are dropped once every sheet is made; the record then names no frame file.
+  if (o["sheets-only"] && !record.failed) {
+    rmSync(join(outDir, "frames"), { recursive: true, force: true });
+    record.framesKept = false;
+    for (const f of frames) delete f.file;
+    for (const l of record.looks ?? []) delete l.file;
+  } else record.framesKept = true;
   record.seconds = Number(since().toFixed(1));
   const w = record.words;
   record.passed = !record.failed && record.ended === true && errors.length === 0 && record.sheets.length > 0 && !!w && w.captions > 0 && w.helpWithHandName > 0 && w.card > 0;
