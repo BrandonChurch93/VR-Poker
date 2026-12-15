@@ -17,7 +17,9 @@ import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Inputs, InputSource, Quat, Thing, Vec3, World } from "../src/core/world";
+import { BOUND } from "../src/hands/reach";
 import { HAND } from "../src/hands/skeleton";
+import { shoulderOf } from "../src/hands/sleeve";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { KINDS } from "../src/scenes/table/kinds";
@@ -195,6 +197,7 @@ describe("a fingertip presses the keys of the boombox Sal served, a whole night 
       night.engine.step(steps + 4);
     };
     const told: string[] = [];
+    let farthest = 0;
     const press = (key: BoomKey): { playing: boolean; events: string[] } => {
       // Over the key, a hand's breadth up: on no key. Then down onto it, and up again.
       leadTo(key, 0.08, 90);
@@ -208,6 +211,8 @@ describe("a fingertip presses the keys of the boombox Sal served, a whole night 
       // It stays on the key: no second press.
       night.engine.step(30);
       const events = eventsOf().slice(was);
+      // A MEASURE, not a row: how far the wrist is from the right shoulder's place over the seat while the key is down.
+      farthest = Math.max(farthest, len(sub(world.hands[side].wrist.p as Vec3, shoulderOf(side))));
       told.push(`${key}: pressed within ${world.tick - tickWas - 30} ticks of the lead down, playing ${world.shop.boomboxPlaying}, events [${events.join(", ")}]`);
       const got = { playing: world.shop.boomboxPlaying === true, events };
       leadTo(key, 0.08, 40);
@@ -217,6 +222,7 @@ describe("a fingertip presses the keys of the boombox Sal served, a whole night 
     const stop = press("stop");
     const again = press("play");
     const eject = press("eject");
+    console.log(`MEASURED the wrist on a key is ${farthest.toFixed(3)} m at the most from the right shoulder's place over the seat (${shoulderOf(side).map((x) => x.toFixed(2)).join(" ")}); the arm's two bones are ${BOUND.armM} m: the player bends ${(farthest - BOUND.armM).toFixed(3)} m or more toward the floor to press. In a headset: UNKNOWN.`);
     console.log(`MEASURED the boombox served at ${thing().p.map((x) => x.toFixed(3)).join(" ")} (where ${String((thing() as unknown as { where?: string }).where)}); ${told.join("; ")}`);
     expect(play, "play").toEqual({ playing: true, events: ["use.boombox.play"] });
     expect(stop, "stop").toEqual({ playing: false, events: ["use.boombox.stop"] });
