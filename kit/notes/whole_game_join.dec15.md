@@ -76,3 +76,8 @@
 - Held: Donnie's head's mends 3 and 4; dec71767d with the lead. A headset: UNKNOWN.
 - 6:36 AM MT, MEASURED: on 11c25ea0, 54 of 125 files run, 52 exit 0; the two Donnie world files red as on the top.
 - 6:57 AM MT, MEASURED: on 11c25ea0, 98 of 125 files run, 95 exit 0; red: the two Donnie world files and scene.donnie.mouth-inside, as on the top. Held for the lead: the second table 4e62a6ca (typing in the first table draw.ts; two changed asserts). Merged behind: scratch/joiner-n12-candidate 35a149ca (the head 3fa270beb).
+
+## 7:04 AM MT: the top pushed at 11c25ea0
+- MEASURED: agent/whole-game-upper = 11c25ea0199a0b0e620e0842813ef4938b115fca, a fast-forward of fe82f60b: sound 38f2df70, gates 8735aa9b8. Approved guard 0 lines, 15 OK.
+- MEASURED on it: 125 test files, 121 exit 0; 1,299 passed, 5 failed (the same 5 rows as on fe82f60b), 1 expected fail. Parts that pass 1,472 of 1,838.
+- In test: scratch/joiner-n12-candidate 88738e93 (the head 3fa270beb, men 937d34b2e); 136 files queued. A headset: UNKNOWN.
