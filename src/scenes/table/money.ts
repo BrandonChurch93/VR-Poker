@@ -75,10 +75,52 @@ const nextPile = (things: ThingsSlice, seat: SeatName): number => {
 const HALF_TURN: Record<SeatName, number> = { You: Math.PI, Sal: 0, Vince: 0, Donnie: 0 };
 /** The turn of a seat's pile as its stacks are laid: T's turn of the spot and the half turn above. Given in two places: the piles here, and a stack's home (queries.ts, homeOf). */
 export const pileTurnOf = (seat: SeatName, pile: number): number => moneySpots(seat).stacks[pile].yaw + HALF_TURN[seat];
+/** The four corners of a stack lying at a spot, seen from above (the kind's box, turned as `qLying` turns it). */
+const cornersAt = (at: Flat, yaw: number): Flat[] => {
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  const hx = STACK.size[0] / 2;
+  const hz = STACK.size[2] / 2;
+  return [[hx, hz], [hx, -hz], [-hx, -hz], [-hx, hz]].map(([x, z]) => [at[0] + x * c + z * s, at[1] - x * s + z * c] as Flat);
+};
+/**
+ * THE WAY A SEAT'S TWO PILES ARE APART (the lead's B8025 item 4 (i), Dec 15, 2026: no pile stands in another).
+ * Of the four sides of the two spots' outlines, the one across which the two lie furthest apart: its way out,
+ * from pile 0 to pile 1, and the gap across it, metres (under 0: the spots' outlines meet). A stack's scatter
+ * about its spot never goes against this way (`pileAt`), so the piles are never nearer than the spots are,
+ * but for the stack's own small turn. MEASURED before, T's spots as read (tests/table.pilesapart, night.first
+ * seed 2): 112 pairs of stacks of one seat at rest in one another, at every seat, from the first tick on.
+ */
+export const pilesApart = (seat: SeatName): { way: Flat; gapM: number } => {
+  const spots = moneySpots(seat).stacks;
+  const a = cornersAt(spots[0].at, spots[0].yaw);
+  const b = cornersAt(spots[1].at, spots[1].yaw);
+  let best: { way: Flat; gapM: number } = { way: [0, 0], gapM: -Infinity };
+  for (const poly of [a, b]) {
+    for (let i = 0; i < 2; i++) {
+      const ex = poly[i + 1][0] - poly[i][0];
+      const ez = poly[i + 1][1] - poly[i][1];
+      const len = Math.hypot(ex, ez);
+      for (const sign of [1, -1]) {
+        const way: Flat = [(sign * ez) / len, (-sign * ex) / len];
+        const gapM = Math.min(...b.map((p) => p[0] * way[0] + p[1] * way[1])) - Math.max(...a.map((p) => p[0] * way[0] + p[1] * way[1]));
+        if (gapM > best.gapM) best = { way, gapM };
+      }
+    }
+  }
+  return best;
+};
 const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: number } => {
   const spot = moneySpots(seat).stacks[pile];
-  const dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
-  const dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
+  let dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
+  let dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
+  // The scatter never goes towards the seat's other pile: its part along the piles' parting way is turned round.
+  const { way } = pilesApart(seat);
+  const along = (dx * way[0] + dz * way[1]) * (pile === 0 ? 1 : -1);
+  if (along > 0) {
+    dx -= 2 * along * way[0] * (pile === 0 ? 1 : -1);
+    dz -= 2 * along * way[1] * (pile === 0 ? 1 : -1);
+  }
   return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: pileTurnOf(seat, pile) + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
 };
 
