@@ -17,3 +17,27 @@ SEARCHES, NAMED BEFORE THEY ARE MADE
  p1 beyond the five and tests/table.fansteps: 2
     names or more (b7982.b found 2 by name).
  p2 q2: 0 lines. p3 q3: 0 to 3.
+
+q1 TO q3 MADE 5:51:19 PM MT; written 5:51:36 PM MT.
+ FELL, written first: p3 (6 names hold KEY, not 0
+ to 3: not searched, not named).
+ p1 STOOD: beyond the five and tests/table.fansteps
+ ELEVEN names, 16 lines: tests/men.followhand.test.
+ ts 22; men.headdrawn.test.ts 63; men.moneyhand.
+ test.ts 40, 41; men.reach.helpers.ts 13, 15;
+ men.reach.test.ts 21; men.test.ts 22; scene.sal.
+ audio-and-perf.test.ts 32; scene.sal.b1000-rest-
+ hand.test.ts 9; scene.sal.b720-hand-rule.test.ts
+ 27; scene.sal.b931-gather.test.ts 24, 25;
+ scene.sal.body-wholestep.test.ts 121; scene.sal.
+ handsteps.test.ts 10, 11.
+ p2 STOOD (q2: 0 lines end in .ts or .js).
+ One of the eleven is a helpers file; which tests
+ import IT is not searched.
+SEARCH, NAMED BEFORE IT IS MADE
+ q4 q1's words three times, one file's name each
+    (handsteps, then money, then onmove), on the
+    same names; name and line number alone
+ FORECAST
+ p4 handsteps in 6 or more of the eleven; onmove in
+    4 or more; money in 2 or fewer.
