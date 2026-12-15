@@ -1,0 +1,174 @@
+{
+  "made": "Dec 15, 2026, 11:34 AM MT",
+  "agent": "lead",
+  "commit": "dc6f95538",
+  "code": {
+    "tools/compare.mjs": "d93ee0963114b1b65e48a391dcbdac7e7df2157193d21950aa8c917eb7c0f5f8",
+    "tools/lib/cli.mjs": "fd52153d0efd129196abd277b293598e9bded420839e83f0b5f01298b6156241"
+  },
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "compare",
+  "view": "room.v3",
+  "key": "V3",
+  "frame": {
+    "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V3.room.v3.s1987.f0.png",
+    "sha256": "95f171f02df254ebd1a77f88b3f41c8cf7bbdd4213a0d4e94c734347755542e3",
+    "codec": "png",
+    "width": 2720,
+    "height": 1530,
+    "pixFmt": "rgba",
+    "fps": 25,
+    "frames": 1
+  },
+  "picture": {
+    "path": "/home/user/workspace/VR-Poker/references/approved/VR Poker - R4 V3 - 2720x1530.png",
+    "readFrom": "/home/user/workspace/VR-Poker/out/work/copies/VR Poker - R4 V3 - 2720x1530.png",
+    "sha256": "25cd5ecdab0cbc7e4bf72261a8d51e06a0063842c50ce86ca053d62fac5a068d",
+    "width": 2720,
+    "height": 1530,
+    "fitted": false
+  },
+  "sameSizeOnTheSheet": true,
+  "title": "room.v3 beside approved picture V3",
+  "labels": [
+    "the build, room.v3, 2720x1530, commit dc6f95538",
+    "approved V3: the room from the seat, left, to Vince, the crate and the shelf, 2720x1530"
+  ],
+  "output": {
+    "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V3.room.v3.beside.V3.png",
+    "width": 2400,
+    "height": 816,
+    "bytes": 2936218,
+    "sha256": "9d25c0711c0a58e4c720b3201344aa71a8da05316065287813b4ec833b5bc085"
+  },
+  "sheet": {
+    "tool": "sheet",
+    "time": "Dec 15, 2026, 11:34 AM MT",
+    "commit": "dc6f95538",
+    "machine": {
+      "host": "space-sandbox",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "cores": 4,
+      "memoryGb": 7.8,
+      "platform": "linux 6.1.155",
+      "node": "v20.20.2"
+    },
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "code": {
+      "tools/sheet.mjs": "7bf69bfd5f605f1152563de5deea093daeaae53cd0d34247c84bc438f13e24ca"
+    },
+    "options": {
+      "title": "room.v3 beside approved picture V3",
+      "cols": 2,
+      "max": {
+        "width": 2400,
+        "height": 1792
+      },
+      "labels": [
+        "the build, room.v3, 2720x1530, commit dc6f95538",
+        "approved V3: the room from the seat, left, to Vince, the crate and the shelf, 2720x1530"
+      ],
+      "bg": "141110",
+      "upscale": false,
+      "labelPx": 26,
+      "titlePx": 44,
+      "font": "\"DejaVu Sans\", Arial, sans-serif"
+    },
+    "inputs": [
+      {
+        "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V3.room.v3.s1987.f0.png",
+        "bytes": 5385888,
+        "sha256": "95f171f02df254ebd1a77f88b3f41c8cf7bbdd4213a0d4e94c734347755542e3",
+        "width": 2720,
+        "height": 1530,
+        "label": "the build, room.v3, 2720x1530, commit dc6f95538",
+        "labelDrawn": "the build, room.v3, 2720x1530, commit dc6f95538",
+        "drawn": {
+          "x": 24,
+          "y": 96,
+          "width": 1166,
+          "height": 656,
+          "scale": 0.428676
+        },
+        "labelBox": {
+          "x": 24,
+          "y": 758,
+          "width": 1166,
+          "height": 34
+        }
+      },
+      {
+        "path": "/home/user/workspace/VR-Poker/out/work/copies/VR Poker - R4 V3 - 2720x1530.png",
+        "bytes": 6130978,
+        "sha256": "25cd5ecdab0cbc7e4bf72261a8d51e06a0063842c50ce86ca053d62fac5a068d",
+        "width": 2720,
+        "height": 1530,
+        "label": "approved V3: the room from the seat, left, to Vince, the crate and the shelf, 2720x1530",
+        "labelDrawn": "approved V3: the room from the seat, left, to Vince, the crate and the shelf, 2720x1530",
+        "drawn": {
+          "x": 1210,
+          "y": 96,
+          "width": 1166,
+          "height": 656,
+          "scale": 0.428676
+        },
+        "labelBox": {
+          "x": 1210,
+          "y": 758,
+          "width": 1166,
+          "height": 34
+        }
+      }
+    ],
+    "layout": {
+      "columns": 2,
+      "rows": 1,
+      "cell": {
+        "width": 1166,
+        "height": 656
+      },
+      "rowHeights": [
+        656
+      ],
+      "titleDrawn": "room.v3 beside approved picture V3",
+      "titleBox": {
+        "x": 24,
+        "y": 24,
+        "width": 2352,
+        "height": 56
+      }
+    },
+    "output": {
+      "path": "/home/user/workspace/VR-Poker/out/work/keyimages/V3.room.v3.beside.V3.png",
+      "width": 2400,
+      "height": 816,
+      "bytes": 2936218,
+      "sha256": "9d25c0711c0a58e4c720b3201344aa71a8da05316065287813b4ec833b5bc085"
+    }
+  },
+  "kept": {
+    "path": "out/gates/compare/V3.room.v3.beside.V3.jpg",
+    "bytes": 308668,
+    "sha256": "ed820b3ea64975a489818779cdae7ff46e8b1b17c062edb4d9b535c00e50e9e4",
+    "from": "out/work/keyimages/V3.room.v3.beside.V3.png",
+    "fromSha256": "9d25c0711c0a58e4c720b3201344aa71a8da05316065287813b4ec833b5bc085",
+    "how": "the sheet as a JPEG (ffmpeg -q:v 3), nothing else changed"
+  },
+  "still": {
+    "preset": "hand.before-draw",
+    "seed": 1987,
+    "frame": 0,
+    "tier": "film",
+    "format": "2720x1530"
+  }
+}
