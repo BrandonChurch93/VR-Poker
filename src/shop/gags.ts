@@ -43,7 +43,7 @@ const USE_KINDS: Record<ShopItemId, Record<string, (a: Record<string, unknown>) 
   boombox: { play: () => true, stop: () => true, eject: () => true, tape_end: () => true },
   hairspray: { spray: (a) => isMen(a.men) && optionalBool(a.stream), spray_through_flame: (a) => isMen(a.men) },
   flare: { strike: () => true },
-  firecrackers: { light_string: () => true, throw_single: (a) => isMan(a.man) },
+  firecrackers: { light_string: () => true, pull_single: () => true, throw_single: (a) => isMan(a.man) && (a.cracker === undefined || typeof a.cracker === "string") },
   bottle_rocket: { launch: () => true, spent: () => true },
   extinguisher: { pull_pin: () => true, squeeze: (a) => isMen(a.men), blast: (a) => isMen(a.men), release: () => true },
   clippers: {

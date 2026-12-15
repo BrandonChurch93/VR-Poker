@@ -50,6 +50,11 @@ export const actOfThrownThing = (thing: Pick<Thing, "kind" | "data">, man: ManNa
       // One loose quarter out of a cracked roll ("flick them ... throw a handful", section 5): the roll's own use,
       // use.quarters.hit.<man>. The paper roll itself, thrown whole, is any other thing (below).
       return { use: { item: "quarters", kind: "throw_at_man", man } };
+    case "firecracker":
+      // One cracker pulled off the string and thrown at a man ("pull one off and throw it", section 5): the string's
+      // own use, use.firecrackers.single.<man>. `cracker` is the row that made it (its data.made), so that the shop
+      // sends this one away as gone off and makes no other.
+      return { use: { item: "firecrackers", kind: "throw_single", man, ...(typeof thing.data?.made === "string" && thing.data.made.length > 0 ? { cracker: thing.data.made } : {}) } };
     case "glass":
       // A glass with drink in it: the drink is in his face. An empty one bounces off him.
       return typeof thing.data?.fill === "number" && thing.data.fill > 0 ? { hand: { kind: "drink_splash", man } } : { hand: { kind: "throw_other", man } };
@@ -86,6 +91,47 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
     if (!act) continue;
     heard.add(key);
     out.push({ thing: row.id, letGoAt, man: row.on, act });
+  }
+  return out;
+};
+
+/** One cracker the player threw that came down on anything but a man: it goes off where it is. */
+export interface HeardCracker {
+  /** The cracker's id in world.things, and the row that made it (its `data.made`: what the shop sends away). */
+  readonly thing: string;
+  readonly made: string;
+}
+
+/** How fast a thrown cracker comes down for it to go off, metres a second (a fall of a hand's width and more). */
+export const CRACKER_GOES_OFF_MPS = 2;
+
+/**
+ * The crackers of this tick that the player threw and that came down on the floor, the table, a wall or a thing
+ * ("pull one off and throw it", kit/13-SHOP.md, section 5): every row "landed" or "hit" of world.things.happened,
+ * not on a man, of a pulled-off cracker a hand of the player let go last, no longer than FLIGHT_SECONDS ago, at
+ * CRACKER_GOES_OFF_MPS or faster. One set down or let fall a finger's width is not thrown. `heard` is the same
+ * memory as throwsHeard's: one flight is answered once, at a man or where it came down.
+ */
+export const crackersLanded = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>): HeardCracker[] => {
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  const out: HeardCracker[] = [];
+  for (const row of rows) {
+    if (!row || (row.what !== "landed" && row.what !== "hit") || isManName(row.on)) continue;
+    if (!(Number(row.speed) >= CRACKER_GOES_OFF_MPS)) continue;
+    const thing = world.things.list.find((t) => t.id === row.id);
+    const made = thing?.data?.made;
+    if (!thing || thing.kind !== "firecracker" || thing.where === "away" || typeof made !== "string" || made.length === 0) continue;
+    const letGoAt = Math.max(
+      ...SIDES.map((side) => {
+        const more = world.hands?.more?.[side];
+        return more && more.lastHeld === row.id && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 ? more.letGoAt : -1;
+      }),
+    );
+    if (letGoAt < 0 || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
+    const key = `${row.id}@${letGoAt}`;
+    if (heard.has(key)) continue;
+    heard.add(key);
+    out.push({ thing: row.id, made });
   }
   return out;
 };
@@ -513,6 +559,9 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         if (inFlame && !mem.on.has(id)) {
           mem.on.add(id);
           out.push({ item: "firecrackers", kind: "light_string" });
+        } else if (worked && !inFlame && !mem.on.has(id)) {
+          // The index finger closed on the string that is not lit: one cracker comes off it ("pull one off", section 5).
+          out.push({ item: "firecrackers", kind: "pull_single" });
         }
         break;
       case "bottle_rocket":

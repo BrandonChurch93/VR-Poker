@@ -325,9 +325,12 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
     }
   }
   if (rows.single) {
-    // One cracker goes off where the row was asked for (the man it was thrown at), a hand over the table's top.
+    // One cracker goes off where the row was asked for: at the man it was thrown at, a hand over the table's top; or
+    // (a row asked for from the cracker itself, its source the cracker's kind) where the cracker came down.
     const at = finite3(rows.single.at) ? rows.single.at : null;
-    if (at) pop("shop.firecracker.pop", at[0] * 0.8, Math.max(at[1], c.seat.tableHeightM) + 0.25, at[2] * 0.8, (now - rows.single.tick) / hz, rows.single.tick);
+    const whereItLay = rows.single.source === "firecracker";
+    if (at && whereItLay) pop("shop.firecracker.pop", at[0], at[1], at[2], (now - rows.single.tick) / hz, rows.single.tick);
+    else if (at) pop("shop.firecracker.pop", at[0] * 0.8, Math.max(at[1], c.seat.tableHeightM) + 0.25, at[2] * 0.8, (now - rows.single.tick) / hz, rows.single.tick);
   }
 
   // ---- the extinguisher's blast, and the cloud that hangs until it clears ----

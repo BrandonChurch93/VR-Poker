@@ -178,7 +178,11 @@ const keptEmpty = <T>(list: T[], was: T[] | undefined): T[] =>
   list.length === 0 && Array.isArray(was) && was.length === 0 ? was : list.splice(0, list.length);
 
 /** How many quarters a paper roll holds (the table's row of kinds: "a paper roll of forty quarters"). Of them, at most config shop.maxLooseOfAKind are made loose things. */
+/** A sound asked for from one thing of the room: `thing:<its id in world.things>` (resolveSoundPlacement). */
+export const THING_SOURCE = "thing:";
 export const QUARTERS_OUT_OF_A_ROLL = 40;
+/** How many crackers one string holds: as many as go off when it is lit (src/shop/uses.ts, USES_LOOK.stringPops). */
+export const CRACKERS_ON_A_STRING = 14;
 
 export class ShopEngine {
   readonly config: ShowcaseConfig;
@@ -226,6 +230,8 @@ export class ShopEngine {
   private nextMadeSeq = 1;
   /** How many loose quarters cracked rolls have made tonight: with one or more, a quarter can be thrown though no roll is left. */
   private quartersMade = 0;
+  /** How many crackers were pulled off each string tonight, by the string's id in world.things. */
+  private readonly crackersPulled = new Map<string, number>();
   /** The `made` name of each kept print's thing, by the print's id: a print no longer kept is named in `gone`. */
   private readonly printThings = new Map<string, string>();
   private flareShown: ShopFlare | null = null;
@@ -640,6 +646,18 @@ export class ShopEngine {
   }
 
   /**
+   * One pulled-off cracker that came down thrown and went off where it is (src/shop/hears.ts, crackersLanded): its
+   * bang is asked for from the cracker itself, the room hears a bang on this tick (world.shop.bangTick), and the
+   * cracker is sent away (world.shop.gone names the row that made it). No man is named, so no event is raised.
+   */
+  crackerWentOff(made: string, thing: string): void {
+    const tick = this.ensureValidTick();
+    this.sounds.push({ id: "crackers.single", tick, source: `${THING_SOURCE}${thing}` });
+    this.recovery.room.startledAtTick = tick;
+    this.gone.push(made);
+  }
+
+  /**
    * One of the talk's own names (catalog.ts, TABLE_NAMES_THE_SHOP_RAISES) raised as it is, where no use of a thing
    * and no hand on a man stands for it (`peanut.eat`: the player eats a peanut). No temper is counted, no sound is
    * asked for and nothing is spent: the giver hands it to the game as it hands the shop's own events. Any other
@@ -688,8 +706,18 @@ export class ShopEngine {
         this.gone.push(madeId);
         this.printThings.delete(printId);
       }
-    } else if (action.item === "firecrackers" && action.kind === "throw_single") {
+    } else if (action.item === "firecrackers" && action.kind === "pull_single") {
+      // One cracker pulled off the string by the hand: made where the string is, to be taken up and thrown. A string
+      // gives no more than it holds.
+      const pulled = this.crackersPulled.get(from) ?? 0;
+      if (pulled >= CRACKERS_ON_A_STRING) return;
+      this.crackersPulled.set(from, pulled + 1);
       this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "firecracker", count: 1, from });
+    } else if (action.item === "firecrackers" && action.kind === "throw_single") {
+      // A cracker the hand threw (it names the row that made it) went off at the man: that one is sent away and no
+      // other is made. A use that names none (a press) makes the one it throws.
+      if (typeof action.cracker === "string" && action.cracker.length > 0) this.gone.push(action.cracker);
+      else this.made.push({ id: `made.${this.nextMadeSeq++}`, kind: "firecracker", count: 1, from });
     }
   }
 
@@ -853,6 +881,7 @@ export class ShopEngine {
     this.made.length = 0;
     this.nextMadeSeq = 1;
     this.quartersMade = 0;
+    this.crackersPulled.clear();
     this.printThings.clear();
     this.lastBuyShortTick = null;
     this.fullAt.clear();
@@ -943,6 +972,7 @@ export class ShopEngine {
     this.made.length = 0;
     this.nextMadeSeq = 1;
     this.quartersMade = 0;
+    this.crackersPulled.clear();
     this.printThings.clear();
     for (const entry of snap.bought) {
       const item = getShopItem(entry.item, this.config);
@@ -1364,6 +1394,12 @@ export const resolveSoundPlacement = (
   if (source === "Sal" || source === "Vince" || source === "Donnie") {
     const at = placeOf(`seat:${source}`, world, c) ?? tableFallback;
     return { source, at: clampInRoom(at, tableFallback) };
+  }
+  if (source !== undefined && source.startsWith(THING_SOURCE)) {
+    // One thing of the room by its id in world.things: the sound is where the thing is, under its kind's name.
+    const one = world.things.list.find((t) => t.id === source.slice(THING_SOURCE.length));
+    const raw: Vec3 = one && isFiniteVec3(one.p) ? [one.p[0], one.p[1], one.p[2]] : tableFallback;
+    return { source: one ? one.kind : null, at: clampInRoom(raw, tableFallback) };
   }
   if (source === "dartboard") {
     return { source: "dartboard", at: clampInRoom([DARTBOARD_AT[0], DARTBOARD_AT[1], DARTBOARD_AT[2]], tableFallback) };
