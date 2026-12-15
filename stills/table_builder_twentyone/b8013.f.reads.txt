@@ -40,3 +40,31 @@ READS, NAMED BEFORE THEY ARE MADE (cut at 220)
     alone; no line read stamps it on a card.
  t4 touchlate's limit is 120,000 or more; each of
     twonights' is 240,000 or more.
+
+s4 TO s6 MADE 5:53:14 PM MT; written 5:53:38 PM MT.
+ FELL, written first: t4 in part (twonights 127
+ closes a test with 120000, not 240,000 or more;
+ 187 with 300000). touchlate 342 and turnshort 158
+ are it(...) lines cut at 220 before any number:
+ NOT TOLD.
+ NOT TOLD: t3 (money.ts 255 and 268 write the
+ thing's SPOT "pot", not the move's kind; toPot
+ 252 to 259 takes "by" from its caller: "One piece
+ of money"). handsteps.ts 27: "pot" is one of 14
+ kinds of move; 328 to 333 MoveBy; 347 to 352
+ stampMove writes mvKind = by.kind.
+READS, NAMED BEFORE THEY ARE MADE
+ s7 src/scenes/table/index.ts 164 to 174, cut 220
+ s8 grep -n -o -E 'timeout: *[0-9_]+|\}, *[0-9_]+
+    *\);' of tests/table.touchlate.test.ts and
+    tests/table.turnshort.test.ts on 07307998: the
+    line number and the words matched alone
+ s9 git grep -n -E 'kind: *"pot"' 07307998 -- src
+    ':(exclude,icase)*men*' ':(exclude,icase)*man*'
+    ':(exclude,icase)*hand*' and sal, vince, donnie,
+    KEY left out the same way | cut -d: -f2,3
+ FORECAST
+ t5 index.ts 171 gives kind "pot" in a "by" beside
+    a call of toPot. t6 touchlate's limit is
+    120,000 or more; turnshort's 60,000 or more.
+ t7 s9: 1 to 4 lines, all under src/scenes/table.
