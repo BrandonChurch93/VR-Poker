@@ -598,8 +598,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     const breathM = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * (1 - Math.min(1, off));
     riseOnTop(chest, breathM);
     order.push("breath");
-    // The hand is moved out of the table where the clip's file has it in it (his top up): tableguard.ts.
-    if (guard && guard.apply(drawn)) order.push("guard");
+    // The hand is moved out of the table where the clip's file has it in it, and is not sunk into it by the breath: tableguard.ts.
+    if (guard && guard.apply(drawn, -breathM)) order.push("guard");
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
@@ -655,7 +655,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
               if (guard) guard.mark(d);
               yawOnTop(chest, yaw);
               riseOnTop(chest, breathM);
-              if (guard) guard.apply(d);
+              if (guard) guard.apply(d, -breathM);
             },
           )
         : null;

@@ -674,8 +674,8 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     const breathM = BREATH_M * breathPhase * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct;
     riseOnTop(chest, breathM);
     order.push("breath");
-    // The hand is moved out of the table where the clip's file has it in it (his top up): tableguard.ts.
-    if (guard && guard.apply(drawn)) order.push("guard");
+    // The hand is moved out of the table where the clip's file has it in it, and is not sunk into it by the breath: tableguard.ts.
+    if (guard && guard.apply(drawn, -breathM)) order.push("guard");
 
     // The right hand to the stacks it puts in the pot (src/scenes/men/reach.ts): the arm is solved on the clip's
     // pose so the hand is at his piles when the stacks begin to move. Not on a bench's own play of a clip.
@@ -698,7 +698,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
               if (guard) guard.mark(d);
               if (face) yawOnTop(chest, yawBefore ? yawBefore(d) : face.shoulders.yaw);
               riseOnTop(chest, breathM);
-              if (guard) guard.apply(d);
+              if (guard) guard.apply(d, -breathM);
             },
           )
         : null;

@@ -5,6 +5,7 @@
 // the page's own take format (src/capture/worldtake.ts, WorldTake), so `node tools/seq.mjs --take FILE` draws it.
 //
 // Run: npx tsx src/scenes/men/topuptake.tool.ts --man Donnie [--seed 1987] [--nth 1] [--before 30] [--ticks 420] [--out FILE]
+//      npx tsx src/scenes/men/topuptake.tool.ts --tick 91800 [--seed 1987] [--before 30] [--ticks 120] [--out FILE]   (around a given tick)
 // The file goes to out/work/takes/ (never committed). It prints the night's tick of the top up.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -61,14 +62,16 @@ const main = async (): Promise<void> => {
   const man = flag("man", "Donnie"), seed = Number(flag("seed", String(config.seed))), nth = Number(flag("nth", "1"));
   const before = Number(flag("before", "30")), ticks = Number(flag("ticks", "420"));
   const read = await readTheList();
-  const at = topUpTick(man, seed, nth);
+  // --tick N: a take around a tick of the night that is given (any moment, not a top up).
+  const given = flag("tick", "");
+  const at = given ? Number(given) : topUpTick(man, seed, nth);
   if (at < 0) { console.log(`${man} does not top up ${nth} time(s) in the night of seed ${seed}.`); process.exit(1); }
   const take = takeFrom(seed, Math.max(0, at - before), ticks);
-  const out = resolve(flag("out", `out/work/takes/topup.${man.toLowerCase()}.s${seed}.n${nth}.take.json`));
+  const out = resolve(flag("out", given ? `out/work/takes/tick${at}.s${seed}.take.json` : `out/work/takes/topup.${man.toLowerCase()}.s${seed}.n${nth}.take.json`));
   mkdirSync(dirname(out), { recursive: true });
   const text = worldTakeText(take);
   writeFileSync(out, text);
-  console.log(`${man} tops up (time ${nth}) on tick ${at} of the night of seed ${seed}; list ${String(read.said).slice(0, 60)}`);
+  console.log(`${given ? "The given tick" : `${man} tops up (time ${nth}) on tick`} ${at} of the night of seed ${seed}; list ${String(read.said).slice(0, 60)}`);
   console.log(`Take: ${out}, from tick ${take.startTick}, ${ticks} ticks, ${text.length.toLocaleString("en-US")} characters.`);
 };
 
