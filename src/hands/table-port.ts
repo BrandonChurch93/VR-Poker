@@ -179,8 +179,14 @@ export const tableFollowingHands = (table: System): System => ({
  */
 export const PLAYER_FAN_STEP: number = (table as unknown as { fanStepOf?: (seat: string) => number }).fanStepOf?.("You") ?? TABLE_FAN.step;
 
+/** A box that is not flat and whose across and deep differ: its own half sizes, as the kind says them (port.ts, boxHalf). */
+const boxHalfOf = (t: Thing): { boxHalf?: Vec3 } => {
+  const k = kindOf(t.kind);
+  return !k.flat && k.shape === "box" && k.size[0] !== k.size[2] ? { boxHalf: [k.size[0] / 2, k.size[1] / 2, k.size[2] / 2] } : {};
+};
+
 export const realTablePort = (): TablePort => {
-  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), flat: isFlat(t), where: t.where, owner: t.owner });
+  const shapeOf = (t: Thing): ThingShape => ({ id: t.id, kind: t.kind, p: t.p, q: t.q, radius: radiusOf(t), halfHeight: isFlat(t) ? Math.min(halfOf(t), 0.004) : halfOf(t), ...(isFlat(t) ? { flatHalf: [kindOf(t.kind).size[0] / 2, kindOf(t.kind).size[2] / 2] as [number, number] } : {}), ...(t.kind === "card" ? { halfLength: CARD_HALF_LONG_M } : {}), ...boxHalfOf(t), flat: isFlat(t), where: t.where, owner: t.owner });
   const fanShape = (world: Readonly<World>): ThingShape | null => {
     const held = heldFan(world);
     if (held.length > 0) {

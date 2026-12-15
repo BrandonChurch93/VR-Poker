@@ -160,6 +160,8 @@ const BROWSER_TESTS = [
   "tests/shop.dartsapart.browser.test.ts",
   // tests/shop.leveledge.browser opens a page (the lead's B4642); listed here by the shop by rule 7.
   "tests/shop.leveledge.browser.test.ts",
+  // tests/shop.printpicture.browser opens pages (the lead's B5253 (4), B5338 (b)); listed here by the shop by rule 7.
+  "tests/shop.printpicture.browser.test.ts",
   "tests/room.shaders.test.ts",
   "tests/scene.sal.collar.browser.test.ts",
   // tests/scene.sal.collar-fold-dark.browser opens a page (the lead's B4611); listed here by Sal's second builder by rule 7.
@@ -269,6 +271,10 @@ const NIGHT_TESTS = [
   "tests/scene.sal.sync-fan.test.ts",
   "tests/shop.takeoff-night.test.ts",
   "tests/shop.takeoff-table.test.ts",
+  // tests/shop.printpicture.film-nights opens a page and draws 21 film stills (the film tier's dear rows of the
+  // print's picture, out of tests/shop.printpicture.browser.test.ts); listed here by the shop's builder on the
+  // lead's B5491 (1).
+  "tests/shop.printpicture.film-nights.test.ts",
   "tests/table.bought.spread.test.ts",
   "tests/table.firstcall.test.ts",
   "tests/table.refusedkeys.test.ts",

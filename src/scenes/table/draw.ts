@@ -297,6 +297,10 @@ export const BUILT_PARTS: ReadonlySet<string> = new Set([
   "table.thing.bottle-caps",
   "table.thing.liquid",
   "table.words.ranking-card",
+  // The house card (the shop's builder, Dec 15, 2026, on the lead's B8030): its box here is lit paper, as the
+  // ranking card's is; its printed face is the shop's (src/shop/draw3d.ts, `shop.house-card.lit`), which hides
+  // this box whenever its own is up. No stand-in flag is left for it.
+  "shop.house-card",
 ]);
 
 /**
@@ -321,19 +325,19 @@ export const SHOP_DRAWN_PARTS: ReadonlySet<string> = SHOP_DRAWS;
  */
 const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
   "table.thing.banded-stack": (s, o) => s.standIn("table.thing.banded-stack", o),
-  "shop.house-card": (s, o) => s.standIn("shop.house-card", o),
   "shop.item.darts": shopDrawsIt("shop.item.darts"),
   // The bought things that are not a second copy of a thing of the table (the lead's ruling, Dec 4, 2026,
   // 4:27 PM MT): the shop's builder writes their rows in kinds.ts; a thing of such a kind draws as its
   // stand-in shape under its own part of parts/PARTS.json until the shop builds its model.
-  // Eight of them, and the darts above, have their model: no stand-in is flagged for them and none is made.
+  // All eleven of them, and the darts above, have their model (the roll's loose quarter, the camera's print and
+  // the single cracker since Dec 15, 2026: src/shop/props3d.ts): no stand-in is flagged for them and none is made.
   "shop.item.ball": shopDrawsIt("shop.item.ball"),
-  "shop.item.quarters": (s, o) => s.standIn("shop.item.quarters", o),
-  "shop.item.camera": (s, o) => s.standIn("shop.item.camera", o),
+  "shop.item.quarters": shopDrawsIt("shop.item.quarters"),
+  "shop.item.camera": shopDrawsIt("shop.item.camera"),
   "shop.item.boombox": shopDrawsIt("shop.item.boombox"),
   "shop.item.hairspray": shopDrawsIt("shop.item.hairspray"),
   "shop.item.flare": shopDrawsIt("shop.item.flare"),
-  "shop.item.firecrackers": (s, o) => s.standIn("shop.item.firecrackers", o),
+  "shop.item.firecrackers": shopDrawsIt("shop.item.firecrackers"),
   "shop.item.bottle-rocket": shopDrawsIt("shop.item.bottle-rocket"),
   "shop.item.extinguisher": shopDrawsIt("shop.item.extinguisher"),
   "shop.item.clippers": shopDrawsIt("shop.item.clippers"),
@@ -1348,12 +1352,13 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
    * A shape made here, not taken from the props file. Of a part that is not built yet it is that part's
    * stand-in and is flagged. Of a built part (BUILT_PARTS) it carries no flag, and with the table's files
    * loaded it may not be made at all: the props file has no model for it, which is an error by name. Only
-   * the ranking card is made here by design (lit paper, the words' picture on it). With no file loaded
+   * the ranking card and the house card are made here by design (lit paper; the words' picture on the one, the
+   * shop's printed face over the other). With no file loaded
    * there is no browser (loadTableGlbs), and the plain shape is for a test to read.
    */
   const flagOrFail = (shape: THREE.Object3D, part: string, what: string): void => {
     if (BUILT_PARTS.has(part)) {
-      if (glb && part !== "table.words.ranking-card")
+      if (glb && part !== "table.words.ranking-card" && part !== "shop.house-card")
         throw new Error(`The table's props file has no model for ${what} (part ${part}). It is a built part; no stand-in is drawn for it.`);
       return;
     }
@@ -1956,6 +1961,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
       if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;
+      // What a use of a bought thing made (bought.ts, WHAT A USE MAKES: a loose quarter, a print, one cracker)
+      // carries `data.made` and no `data.bought`; it is the shop's to draw as well. The same words as madeRowOf
+      // in src/shop/things.ts.
+      if (shopDrawsBought && typeof t.data?.made === "string" && t.data.made.length > 0 && (t.kind === "quarter" || t.kind === "print" || t.kind === "firecracker")) continue;
       // A thing on a man's move stands, rides at his hold and goes on, by his scene's steps (B528, B572; onmove.ts).
       const onMove = salPropPoses.has(t.id) || !frame || !Number.isFinite(frame.tick) ? null : drawnOnMove(world, t, frame.tick);
       if (onMove?.hidden) continue;

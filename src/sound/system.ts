@@ -16,15 +16,22 @@
 //                   themselves by their own speed (`sounding`), this is turned off (`gameSounds: false`).
 //   the cards dealt every `dealt` row of world.things.happened: one piece of cards.deal a card, at
 //                   the place the card comes to rest, timed to its landing (src/sound/deal.ts, M49).
+//   a loose thing   the sound `THING_SOUNDS` names for a row of world.things.happened (a peanut, a die, a
+//                   glass, a bottle, the keys, a small hard thing: landed, hit, tipped, eaten), at the row's
+//                   own place, its force from the row's own speed (src/sound/things.ts, Dec 15, 2026).
+//   the watch       watch.button on the tick the hands say the press of the watch's own button
+//                   (world.hands.presses), at the left wrist (src/sound/watch.ts, Dec 15, 2026).
 //   a business's mark  the sound `MARK_SOUNDS` names for a man's action, once on the tick of each of its
 //                   marks, at his seat (the lead's mail B4173 (7), Dec 8, 2026). An id the list does not
 //                   hold is asked for and stays silent (kit/12-SOUND.md, section 3).
 import type { GameEvent } from "../game/events";
-import { addSound, type Ctx, type Inputs, type System, type World } from "../core/world";
+import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type World } from "../core/world";
 import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
+import { stepThings, type ThingSound } from "./things";
+import { stepWatch } from "./watch";
 import { trimGainOf } from "./levels";
 import { indexOf, quiet, resound, sounding } from "./log";
 import { placeOf } from "./places";
@@ -190,6 +197,7 @@ export const soundOfHappening = (e: GameEvent): { id: string; source: string; fo
   // Money sounds harder the more stacks move at once.
   const money = (stacks: number) => Math.min(1, Math.max(0, stacks) / TUNING.moneyStacksAtFullForce);
   switch (e.kind) {
+    // The rule alone. In the game the row waits for Sal's hands and may be cards.overhand (stepShuffle, below).
     case "shuffle_started":
       return { id: "cards.riffle", source: "seat:Sal", force: TUNING.plainForce };
     // The deal itself has no sound of its own: every card dealt sounds for itself where it lands
@@ -213,11 +221,49 @@ export const soundOfHappening = (e: GameEvent): { id: string; source: string; fo
   }
 };
 
+// ---- the shuffle (Dec 15, 2026) ----
+// The list holds two sounds for it: cards.riffle ("Sal shuffles before every deal") and cards.overhand ("now and then in
+// place of the riffle"). Which of the two Sal's hands do is the men's: his `shuffle` has three variants (riffles,
+// "overhand strips", two long cuts; src/scenes/sal/puppet/actions.ts), drawn on the puppet step the action starts. That
+// step comes up to one puppet step after the game says `shuffle_started` (MEASURED: 0 to 3 ticks), so the sound waits
+// for it and starts on the tick his hands start: cards.overhand for the strips, cards.riffle for the other two. Where
+// no man takes up the shuffle within one puppet step (a world with no men's engine), the riffle is written then.
+// The sound reads the men and writes nothing of theirs.
+
+/** The variant of Sal's `shuffle` that strips the deck hand over hand (the men's actions, read). */
+export const OVERHAND_VARIANT = 1;
+
+/** The shuffle that was said and is not yet sounded, and the tick it was said, by the log it will be in. */
+const shuffleSaid = new WeakMap<object, { tick: number; e: GameEvent }>();
+
+/** Called once a tick, after the men have stepped. Returns the row it wrote, or null. */
+export const stepShuffle = (world: World, ctx: Ctx): SoundEvent | null => {
+  const log = world.sound.events;
+  const now = world.game?.happenings?.find((e) => e.kind === "shuffle_started");
+  if (now) shuffleSaid.set(log, { tick: world.tick, e: now });
+  const waits = shuffleSaid.get(log);
+  if (!waits) return null;
+  const said = waits.tick;
+  const sal = world.men?.Sal;
+  const k = ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : 0;
+  const his = !!sal && k > 0 && sal.action === "shuffle" && sal.actionSince >= said - k;
+  // His hands have not started yet: wait, at most one puppet step.
+  if (his ? sal.actionSince > world.tick : !!sal && k > 0 && world.tick < said + k) return null;
+  shuffleSaid.delete(log);
+  if (his && sal.variant === OVERHAND_VARIANT) return sounding(world, ctx, { id: "cards.overhand", source: "seat:Sal", force: TUNING.plainForce }) ?? null;
+  // The riffle: the rule's own answer for the happening (soundOfHappening).
+  const riffle = soundOfHappening(waits.e);
+  return riffle ? (sounding(world, ctx, riffle) ?? null) : null;
+};
+
 const stepGame = (world: World, ctx: Ctx) => {
   for (const e of world.game.happenings) {
+    // The shuffle's sound waits for Sal's hands (stepShuffle, above).
+    if (e.kind === "shuffle_started") continue;
     const s = soundOfHappening(e);
     if (s) sounding(world, ctx, s);
   }
+  stepShuffle(world, ctx);
 };
 
 // ---- a business's mark (the lead's mail B4173 (7), Dec 8, 2026) ----
@@ -231,7 +277,12 @@ const stepGame = (world: World, ctx: Ctx) => {
 export interface MarkSound {
   /** The action's name in the men's engine (src/scenes/sal/puppet/actions.ts) and the mark of its keys. */
   action: string;
-  mark: string;
+  mark?: string;
+  /** In place of a mark, for an action whose keys carry none: a point of the action's own length, 0 its first
+   *  tick and 1 its last, counted as the men's engine counts a key (`actionSince + round(at * length)`). */
+  at?: number;
+  /** The one man whose action it is, where the sound is of his own things (his cloth). Left out: any man. */
+  man?: "Sal" | "Vince" | "Donnie";
   /** The row of sound/sounds.json played once on each such mark. Not on the list: asked for, and silent. */
   id: string;
   /** How hard each mark of one run of the action sounds, 0 to 1, in the order of its marks. A mark the list
@@ -245,6 +296,56 @@ export interface MarkSound {
  */
 export const MARK_SOUNDS: readonly MarkSound[] = [
   { action: "drum the rail", mark: "knock", id: "table.fingertap", forces: [0.4, 0.5, 0.45, 0.55, 0.45, 0.35] },
+  // FOUR MORE, Dec 15, 2026 (the sound builder's call under the lead's B4173 (7): "the line in src/sound/system.ts
+  // that starts a sound on a business's mark is yours"). Each take was bought and kept and nothing played it. Each
+  // is set on a mark the men's actions already carry (src/scenes/sal/puppet/actions.ts, read and not changed), where
+  // the list's own `when` and the action's own pose say one thing. Plain force; the place is the man's seat.
+  // "top up": his right hand at his jacket takes the roll (`grab`). The list: "a man pulls more cash from inside his jacket".
+  { action: "top up", mark: "grab", id: "money.jacket" },
+  // "take the keys": the dealer's hand closes on the staked keys in the pot (`grab`). The list: "keys picked up, shaken or dropped".
+  { action: "take the keys", mark: "grab", id: "keys.handle" },
+  // "take the money": the man the money goes to picks the stack up (`grab`). The list: "a stack picked up, counted or riffled with a thumb".
+  { action: "take the money", mark: "grab", id: "money.handle" },
+  // "puff his cigar", its second variant alone has a `knock`: "taken out and the ash knocked off to the side". The list: "ash tapped".
+  { action: "puff his cigar", mark: "knock", id: "cigar.ash" },
+  // TWO AT A POINT OF THE ACTION, Dec 15, 2026 (the same call): these two actions carry no mark where the list's
+  // `when` falls, so each row names a point of the action's length. The men's state is read, as `actionMarks` reads it.
+  // "lean back" (1.5 s): the lean is in full at its key 0.3 or 0.25. The list: "the man's chair; a man leans back or
+  // shifts his weight". The creak starts as his weight starts to go, at 0.1.
+  { action: "lean back", at: 0.1, id: "chair.creak" },
+  // "puff his cigar" (2 s): each of its three variants draws first (`puff: 1` at its key 0.2 or 0.25). The list:
+  // "Sal draws on the cigar (the breath is his voice; this is the tobacco)". Only Sal has this business.
+  { action: "puff his cigar", at: 0.05, id: "cigar.draw" },
+  // THE THREE CLOTHS, Dec 15, 2026 (the same call). The list: "Sal moves" (his suit, wool), "Vince moves" (his
+  // jacket, leather), "Donnie moves" (his jacket, satin). "lean in" (1 s) is the move every man has: his body goes
+  // forward to its key at 0.3; the cloth starts as he starts, at 0.1. Each man sounds his own cloth and no other's.
+  { action: "lean in", at: 0.1, id: "cloth.wool", man: "Sal" },
+  { action: "lean in", at: 0.1, id: "cloth.leather", man: "Vince" },
+  { action: "lean in", at: 0.1, id: "cloth.satin", man: "Donnie" },
+  // "lean back" (1.5 s) is the move the men make most (seed 2: Sal 12, Donnie 11, Vince 6 in a night; "lean in" 0 to 2
+  // each): the cloth goes first, at 0.05, and the chair's creak above follows at 0.1.
+  { action: "lean back", at: 0.05, id: "cloth.wool", man: "Sal" },
+  { action: "lean back", at: 0.05, id: "cloth.leather", man: "Vince" },
+  { action: "lean back", at: 0.05, id: "cloth.satin", man: "Donnie" },
+  // "smooth his jacket" (1.6 s; Vince's business alone): his hand is on the jacket at its key 0.3 and drags down it to 0.65.
+  { action: "smooth his jacket", at: 0.3, id: "cloth.leather", man: "Vince" },
+  // THE GLASS SET DOWN, Dec 15, 2026 (the same call). "sip" (2.2 s; every man): each of its three variants ends with his
+  // hand back at his glass's place and lets it go (`release`). His glass stands on the felt (`onFelt("glass.<man>")`,
+  // src/scenes/sal/puppet/pose.ts). The list: "a tumbler set down on the felt", "a soft low thud". If the table's own
+  // things come to sound a glass's landing, this row goes, so that no glass sounds twice.
+  { action: "sip", mark: "release", id: "glass.down_felt" },
+  // THE CARDS PICKED UP AND THE ROLL SET DOWN, Dec 15, 2026 (the same call).
+  // "look at his cards": each of its three variants takes his five cards off the felt (`grab`) and brings them up into
+  // a fan. The list: "the player's or a man's hand", "five cards picked up and squared into a fan".
+  { action: "look at his cards", mark: "grab", id: "cards.pickup" },
+  // "top up": the roll from his jacket (money.jacket above, on `grab`) is laid at his money at the key 0.55, where it
+  // turns into a stack. The list: "a roll of bills set down or tossed in". The key's own mark is `release`, and so is
+  // the next key's (the stack at the line), so the row names the point and not the mark.
+  { action: "top up", at: 0.55, id: "money.roll" },
+  // A man laughs and hits the table (the same day). The men's `laugh` has one variant that leans forward and brings
+  // the right hand down by his cards: its key at 0.35 carries the mark `knock` ("forward, a slap on the felt"); the
+  // other two variants carry no mark and stay silent. The list: table.slap, "a man laughs and hits the table".
+  { action: "laugh", mark: "knock", id: "table.slap" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
@@ -252,9 +353,18 @@ export const soundsOfMarks = (world: Readonly<World>, table: readonly MarkSound[
   const out: { id: string; source: string; force: number }[] = [];
   if (!table.length) return out;
   for (const man of MEN) {
+    // A row at a point of the action: the tick is counted as the men's engine counts a key's (marksOf of the men's api).
+    const now = world.men[man];
+    if (now.action !== "idle") {
+      for (const row of table) {
+        if (row.at === undefined || row.action !== now.action || (row.man && row.man !== man)) continue;
+        if (world.tick === now.actionSince + Math.round(row.at * (now.actionUntil - now.actionSince))) out.push({ id: row.id, source: `seat:${man}`, force: row.forces?.[0] ?? TUNING.plainForce });
+      }
+    }
     const marks = actionMarks(world, man);
     if (!marks.length) continue;
     for (const row of table) {
+      if (row.mark === undefined || (row.man && row.man !== man)) continue;
       // The n-th mark of this name in the action takes the n-th level of the list.
       const same = marks.filter((m) => m.action === row.action && m.mark === row.mark);
       same.forEach((m, n) => {
@@ -274,6 +384,8 @@ export interface SoundSystemOptions {
   gameSounds?: boolean;
   /** The sounds of the men's marks. Left out: `MARK_SOUNDS`. A test gives its own. */
   markSounds?: readonly MarkSound[];
+  /** The sounds of the loose things' happenings. Left out: `THING_SOUNDS` (src/sound/things.ts). A test gives its own. */
+  thingSounds?: readonly ThingSound[];
   /** Called before a live night is started; throws when the page must take the failed start
    *  (addendum 005: no game runs without its sound). Left out in tests and in capture. */
   guard?: (world: Readonly<World>) => void;
@@ -294,6 +406,9 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     if (options.gameSounds !== false) stepGame(world, ctx);
     // The cards dealt (M49): read on every tick, because the table's row lives one tick.
     takeDealt(world, ctx);
+    // The loose things (src/sound/things.ts): read on every tick, for the same reason.
+    stepThings(world, ctx, options.thingSounds);
+    stepWatch(world, ctx);
     stepMarks(world, ctx, options.markSounds ?? MARK_SOUNDS);
     stepTalk(world, ctx, tick);
   },

@@ -1,0 +1,13 @@
+START gb_gate3 12:42:12 AM cmd: npm run -s gate -- --phase 3
+END gb_gate3 12:45:17 AM exit=1 wall=185.373167031s disk=5256 avail=7178
+START gb_gate4 12:45:17 AM cmd: npm run -s gate -- --phase 4
+END gb_gate4 12:49:19 AM exit=1 wall=241.359185166s disk=5255 avail=7165
+START gb_gate5 12:49:19 AM cmd: npm run -s gate -- --phase 5
+END gb_gate5 12:49:24 AM exit=1 wall=4.785701376s disk=5254 avail=7186
+START gb_gate6 12:49:24 AM cmd: npm run -s gate -- --phase 6
+END gb_gate6 12:50:10 AM exit=1 wall=46.314163777s disk=5253 avail=7173
+START gb_gate7 12:50:10 AM cmd: npm run -s gate -- --phase 7 --no-tests
+END gb_gate7 12:53:31 AM exit=1 wall=201.111979097s disk=5244 avail=7157
+START gb_gate8 12:53:31 AM cmd: npm run -s gate -- --phase 8 --no-tests
+END gb_gate8 12:58:33 AM exit=1 wall=301.449941541s disk=5242 avail=7157
+CHAIN DONE 12:58:33 AM

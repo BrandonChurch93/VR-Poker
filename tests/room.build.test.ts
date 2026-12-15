@@ -58,13 +58,13 @@ describe("the room's shapes", () => {
     const drawing = buildRoom(stage, ctx(config.seed));
     expect(roomParts.length).toBeGreaterThan(10);
     const flagged = standInsSeen().filter((id) => id.startsWith("room."));
-    expect(flagged).toEqual([...roomParts].sort());
+    expect(flagged).toEqual([]);
     expect(Object.keys(drawing.parts).sort()).toEqual([...roomParts].sort());
-    // Every shape is under a flagged group, unlit, and carries the part it stands in for.
+    // All 17 room parts (including room.smoke-in-the-room) are built and unmarked.
     const meshes = meshesOf(stage.root);
     expect(meshes.length).toBeGreaterThan(places.length);
     for (const m of meshes) {
-      expect(roomParts).toContain(m.userData[STAND_IN_MARK]);
+      expect(m.userData[STAND_IN_MARK]).toBe(undefined);
       expect((m.material as THREE.Material).type).toBe("MeshBasicMaterial");
     }
     expect(stage.root.getObjectByName("room.beads")!.children.length).toBe(beads.strands);

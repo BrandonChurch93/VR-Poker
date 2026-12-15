@@ -4,10 +4,13 @@
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { LIMITER_NAME, limiterCore, limiterSource, type LimiterCore } from "../src/sound/limiter";
-import { TUNING } from "../src/sound/tuning";
+import { limiterCeilingDb, TUNING } from "../src/sound/tuning";
 
 const RATE = 48000;
-const threshold = Math.pow(10, config.mix.truePeakMaxDb / 20);
+// The limiter's own ceiling: mix.truePeakMaxDb less TUNING.limiterUnderDb (the lead's B8041 (2)(b), Dec 15, 2026). Every
+// "mix.truePeakMaxDb" of the titles below is this ceiling since then: the arithmetic is the same at any threshold.
+const ceilingDb = limiterCeilingDb(config.mix.truePeakMaxDb);
+const threshold = Math.pow(10, ceilingDb / 20);
 const make = (rate = RATE): LimiterCore => limiterCore(rate, threshold, TUNING.limiterLookSeconds, TUNING.limiterReleaseSeconds, TUNING.limiterLandOver);
 const dbOf = (v: number) => (v > 0 ? 20 * Math.log10(v) : -Infinity);
 /** A seeded run of numbers from -1 to 1: the same every time. */
@@ -105,14 +108,14 @@ describe("the limiter in front of the guard's curve (M41, point 4)", () => {
     expect(over).toBe(0);
     expect(unlike).toBe(0);
     // It is held AT the threshold, not far under it: the loudest sample leaves within 0.01 dB of it.
-    expect(dbOf(topOut)).toBeGreaterThan(config.mix.truePeakMaxDb - 0.01);
+    expect(dbOf(topOut)).toBeGreaterThan(ceilingDb - 0.01);
     expect(core.counts().turnedFrames).toBeGreaterThan(0);
   });
 
   it("M41's proof (i) on the arithmetic: tones at 110 Hz and 1 kHz driven 3.4 dB over leave with all harmonics together under -80 dB, the peak at the threshold", () => {
     for (const hz of [110, 1000]) {
       const core = make();
-      const x = tone(hz, config.mix.truePeakMaxDb + 3.4, 2 * RATE);
+      const x = tone(hz, ceilingDb + 3.4, 2 * RATE);
       const out = through(core, x);
       const y = Float64Array.from(out.l.subarray(RATE, 2 * RATE));
       const one = partAt(y, hz);
@@ -125,7 +128,7 @@ describe("the limiter in front of the guard's curve (M41, point 4)", () => {
       // The fixed curve alone gives -17.0 dB (npm run sound:guardtone). M41 asks for 20 dB under that.
       expect(harmonicsDb).toBeLessThan(-80);
       expect(top).toBeLessThanOrEqual(threshold);
-      expect(dbOf(top)).toBeGreaterThan(config.mix.truePeakMaxDb - 0.01);
+      expect(dbOf(top)).toBeGreaterThan(ceilingDb - 0.01);
     }
   });
 
@@ -134,7 +137,7 @@ describe("the limiter in front of the guard's curve (M41, point 4)", () => {
     const n = RATE;
     const x = new Float32Array(n);
     const burst = 4800;
-    const loud = tone(200, config.mix.truePeakMaxDb + 3.4, n);
+    const loud = tone(200, ceilingDb + 3.4, n);
     const soft = tone(200, -6, n);
     for (let i = 0; i < n; i++) x[i] = i >= 2400 && i < 2400 + burst ? loud[i] : soft[i];
     const out = through(core, x);

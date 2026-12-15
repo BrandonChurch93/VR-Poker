@@ -45,6 +45,7 @@ import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../core/config";
 import type { ManState, Vec3, World } from "../../core/world";
 import { registerHandSteps, registerTouchTick, STEPS, type HandMove, type HandMoveKind, type HandSteps, type StepsGiver, type TouchNamer } from "../table/handsteps";
+import { pathEnd } from "../table/cards";
 import { moneySpots, placeOf, TABLE } from "../table/layout";
 import type { Drawn } from "./drawn";
 import type { LateClip, LateTable } from "./latestep";
@@ -108,6 +109,40 @@ export const REACH = {
   padOverM: 0.001,
   /** A wrist that goes under this from one step of a clip to the next stands, metres. */
   stillM: 0.004,
+} as const;
+
+/**
+ * TUNING of THE MONEY HE TOPPED UP WITH, IN HIS HAND (the lead's B8024 (4)(ii) and B8039 (2), Dec 15, 2026: "the
+ * money comes into the hand on the push's way in after a top up; no stack is made in the air and none flies with
+ * no hand"). See `Brought` in `makeReach`.
+ */
+export const BRING = {
+  /**
+   * Where the wad's middle is under his hand: this share of the way from his wrist to the knuckle of his middle
+   * finger (a stack is 134 mm long, his palm 105: under the knuckle it stood out past his fingers, and with
+   * the hand's turn on the way in it went 69.5 mm in a tick at Vince's top up of tick 68312, seed 1987; MEASURED).
+   */
+  alongPalm: 0.5,
+  /** The top of the wad under that point of his palm, metres. */
+  underM: 0.012,
+  /** The wad's underside over the highest of his piles under it, metres. */
+  clearM: 0.006,
+  /** The wad's underside over the rail's top where it comes in over the edge, metres. */
+  railClearM: 0.005,
+  /** After his last let go the hand comes down to the clip's own height by this much a step at the most, metres. */
+  downM: 0.03,
+  /** Two stacks of one grab of the push leave his hand this many ticks apart, the lower first. */
+  apartTicks: 2,
+  /**
+   * Whether the push's OWN stacks of a top up (the table restamps them with the push's kind, `mvFromHand`) ride
+   * in the wad too. NOT YET: tests/men.reach.test.ts (a test of record) reads every stack of a push kind; one
+   * with the hand's steps must be at the pads of his fingers from the touch to the let go (30 mm), and every
+   * one, drawn or not, may step 60 mm a tick at the most from the place the world made it in (the air before
+   * his chest). A stack under his palm that is first drawn in his hand keeps neither (MEASURED Dec 15, 2026
+   * with this on: Vince 4 and Donnie 10 stacks of the three nights over 60 mm, to 342.1 mm). Off, they are
+   * drawn as before the mend: with no hand's steps, by the table.
+   */
+  pushOwn: false,
 } as const;
 
 /** The stamp's keys of the place the highest thing of a move lay at (the table writes them: src/scenes/table/handsteps.ts). */
@@ -196,6 +231,8 @@ export interface Reached {
   late: number;
   /** On a paced step of the way in: where the way begins, the wrist of the step before the action's first (metres, the world's). The tests read it. */
   from?: readonly [number, number, number];
+  /** On a push after a top up with the money in his hand: how many stacks the wad under his palm is high on this step. */
+  money?: number;
 }
 
 export interface Reach {
@@ -240,6 +277,15 @@ export interface Reach {
   /** The wrist of his home pose in the room: where the count of late steps takes the hand to start from. */
   homeWrist: Readonly<Vec3>;
   giver: StepsGiver;
+  /**
+   * The giver for the stacks he tops up with (kind "top_up", and a push's own stacks that are of his top up): they
+   * are his hand's on the push's way in, which the move alone does not say, so this answers only that they are
+   * not out before the top up's clip ends, and the `namer` says the rest. `giver` itself answers null for them
+   * (tests/men.reach); `registerReach` registers the two as the seat's one giver.
+   */
+  bringer: StepsGiver;
+  /** Where the namer has a stack of a top up on a tick, for the tests and the reader: null where it names nothing. */
+  broughtAt(move: Readonly<HandMove>, tick: number, world: Readonly<World>): { touch: number; letGo: number; at: Vec3 } | null;
   /**
    * THE TICK HIS DRAWN HAND IS AT A STACK, NAMED TO THE TABLE (the lead's B2813 (2) and B2820 (3), Dec 7, 2026:
    * "the touch wins over the drawn stack, the clock wins over the night ... The drawn stack leaves on the later of
@@ -469,6 +515,11 @@ export const makeReach = (
   man.pose(held ?? home, 0);
   man.root.updateMatrixWorld(true);
   const homeAt = hand.getWorldPosition(new THREE.Vector3());
+  // The middle of his palm from his wrist, in the hand's own turn: `BRING.alongPalm` of the way to the knuckle of
+  // his middle finger. The money he brings up lies under it (`Brought`).
+  const knuckle = bone("middle_1_R");
+  const palmOff = new THREE.Vector3();
+  if (knuckle) knuckle.getWorldPosition(palmOff).sub(homeAt).applyQuaternion(hand.getWorldQuaternion(new THREE.Quaternion()).invert()).multiplyScalar(BRING.alongPalm);
   man.pose(home, 0);
   man.root.updateMatrixWorld(true);
 
@@ -944,13 +995,310 @@ export const makeReach = (
     }
     return short;
   };
-  const pushAfterTopUp = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
+  // -------------------------------------------------------------------------------------------------
+  // THE MONEY HE TOPPED UP WITH, IN HIS HAND ON THE PUSH'S WAY IN (the lead's B8024 (4)(ii), B8039 (2), Dec 15, 2026:
+  // "the money comes into the hand on the push's way in after a top up; no stack is made in the air and none
+  // flies with no hand").
+  //
+  // MEASURED before (df07a046d, seeds 1987 and 3, five top ups of the two): the top up is cut 24 to 28 ticks in by
+  // the push it was for, on the clip's step 5 or 6, before his hand is back up. The table stamps all 20 stacks on
+  // the top up's tick at one place in the air; the push's own (4 at Donnie's call of tick 38868) are restamped
+  // with the push's kind, the others stay "top_up"; all carry the top up's action. No giver answered, so they
+  // were drawn on the world's own way from the air: 1,232 stack ticks with no hand, 4,668 pair ticks through
+  // one another on that top up.
+  //
+  // NOW, on a push after a top up whose stacks are in the world:
+  //   - the stacks are his hand's from the push's first tick (the table does not draw them before): one wad
+  //     under the middle of his palm, a stack on the other, the push's own on top, under them the
+  //     top up's in the order they are let go, the first to go lowest;
+  //   - the way in has the steps it had (`afterTopUp`: the late steps' table is not moved); it goes up outside
+  //     the edge until the wad's underside is over the rail's top, then straight to the clip's first touch,
+  //     lifted so that the wad's underside is over his piles;
+  //   - from the first tick of the way's last step the top up's stacks are let go one a tick, and the table
+  //     takes each to its place on his piles; the hand comes down a stack's height with each that goes;
+  //   - the push's own stacks ride on and are let go on the clip's own let-go steps; then the hand comes down
+  //     to the clip's own height, `BRING.downM` a step at the most.
+  // The hold is a closed form of the way: the wrist and the hand's turn asked of the arm, and `palmOff`.
+  // What it is made of is read where his body is drawn (`apply`: how he came in, the drawn wrist of the step
+  // before) and kept by the tick the top up began; the namer answers from what is kept.
+  // -------------------------------------------------------------------------------------------------
+  interface Brought {
+    /** The tick the top up began and the tick the push after it began. */
+    since: number;
+    push: number;
+    name: string;
+    track: Track;
+    cameStep: number;
+    steps: number;
+    late: number;
+    cameWrist: THREE.Vector3;
+    cameTurn: THREE.Quaternion;
+    /** The way's corner outside the edge (null: straight) and its end: the wrist and the turn on the way's last step. */
+    corner: THREE.Vector3 | null;
+    end: THREE.Vector3;
+    endTurn: THREE.Quaternion;
+    /** The top up's stacks in the order they are let go, the pile each goes to, how many the push takes, and how many lay on each pile before. */
+    pile: string[];
+    pileOf: number[];
+    pushN: number;
+    lying: readonly [number, number];
+    /** The tick the world lays each of the top up's stacks (its own way's end; -Infinity: it lies). */
+    laidAt: number[];
+    /** The tick each of the top up's stacks is let go, none before the one under it. */
+    dropAt: number[];
+    /**
+     * The wad: the let-go ticks of all its stacks from its lowest up, and where each of the top up's and of the
+     * push's is in it, counted from the lowest. The first to go is the lowest, so a stack that leaves has none under it.
+     */
+    goes: number[];
+    pileSlot: number[];
+    pushSlot: number[];
+    /** The tick each grab of the push lets go, the tick of the last let go of all, its step, and how far the wrist is over the clip's own on it. */
+    letGoOf: number[];
+    last: number;
+    lastStep: number;
+    liftLast: number;
+    /**
+     * The wrist's height on each step after the way in, through the step of the last let go: the clip's own,
+     * no lower than `needY`, and on a step a stack left the wad since the step before, no lower than holds the
+     * wad's underside where it was. A stack that has just left is still under his hand on its first tick: the
+     * wad came down 18 mm onto it (MEASURED, Vince's top up of tick 28623, seed 3: 2 pairs through one another
+     * 53 ticks in).
+     */
+    heldY: number[];
+    /** The tick the push's drawn clip is cut, as his slice last said it (null: not cut). */
+    cutAt: number | null;
+  }
+  const brought = new Map<number, Brought>();
+  const _o = new THREE.Vector3();
+  const wB = new THREE.Vector3();
+  const tB = new THREE.Quaternion();
+  const offOf = (turn: THREE.Quaternion, out: THREE.Vector3): THREE.Vector3 => out.copy(palmOff).applyQuaternion(turn);
+  const isTopUp = (move: Readonly<HandMove>): boolean => {
+    if (move.seat !== seat || move.thingKind !== "stack" || !(move.kind === "top_up" || (BRING.pushOwn && PUSH_KINDS.has(move.kind)))) return false;
+    const name = clipOf(move.action, move.variant);
+    return !!name && topUps.has(name);
+  };
+  /** His stacks of the top up that began on `since`, as the world's stamps have them; null: none. */
+  const moneyOf = (world: ThingsOf, since: number): Pick<Brought, "pile" | "pileOf" | "laidAt" | "pushN" | "lying"> | null => {
+    const pile: { id: string; nth: number; to: number; laid: number }[] = [];
+    const lying: [number, number] = [0, 0];
+    let pushN = 0;
+    for (const t of world.things?.list ?? []) {
+      const d = t?.data;
+      if (!d || t.kind !== "stack") continue;
+      if (d.mvSeat === seat && d.mvSince === since && (d.mvKind === "top_up" || d.mvFromHand === true)) {
+        if (d.mvKind === "top_up") pile.push({ id: t.id, nth: Number(d.mvNth), to: d.pile === 1 ? 1 : 0, laid: d.path ? pathEnd(t as Parameters<typeof pathEnd>[0]) : -Infinity });
+        else if (BRING.pushOwn && PUSH_KINDS.has(d.mvKind as HandMoveKind)) pushN++;
+      } else if (t.owner === seat && d.spot === "pile" && (d.pile === 0 || d.pile === 1)) lying[d.pile]++;
+    }
+    if (pile.length + pushN === 0) return null;
+    pile.sort((a, b) => a.nth - b.nth || (a.id < b.id ? -1 : 1));
+    return { pile: pile.map((x) => x.id), pileOf: pile.map((x) => x.to), laidAt: pile.map((x) => x.laid), pushN, lying };
+  };
+  const tickOfStep = (b: Brought, step: number): number => b.push + (step - b.cameStep) * k;
+  const stepOfTick = (b: Brought, tick: number): number => b.cameStep + Math.floor((tick - b.push) / k);
+  /** How many of the top up's stacks have been let go before a tick. */
+  const letGoBefore = (b: Brought, tick: number): number => {
+    let n = 0;
+    while (n < b.dropAt.length && b.dropAt[n]! < tick) n++;
+    return n;
+  };
+  /**
+   * The tick a stack of the push itself is let go: its grab's own let go, and `BRING.apartTicks` later for each
+   * stack of the same grab under it in the wad. They leave from the bottom, as the top up's do: two that left
+   * on one tick from one place went through one another on their first steps (MEASURED, Donnie's call of tick
+   * 38868, seed 1987: 13 pair ticks).
+   */
+  const pushLetGo = (b: Brought, nth: number, of: number): number => {
+    const grab = pairOf(nth, of, b.track.pairs.length);
+    let under = 0;
+    for (let n = nth + 1; n < of; n++) if (pairOf(n, of, b.track.pairs.length) === grab) under++;
+    return b.letGoOf[grab]! + under * BRING.apartTicks;
+  };
+  /** How many stacks the wad is high on a tick, from its top to the lowest still in his hand. */
+  const inHandAt = (b: Brought, tick: number): number => {
+    let gone = 0;
+    while (gone < b.goes.length && b.goes[gone]! < tick) gone++;
+    return b.goes.length - gone;
+  };
+  /** The wrist's height that holds the wad's underside `clearM` over his piles through a step, as they stand when the step's let goes have landed. */
+  const needY = (b: Brought, step: number, turn: THREE.Quaternion): number => {
+    const tick = tickOfStep(b, step);
+    if (inHandAt(b, tick) <= 0) return -Infinity;
+    // As high as the wad was a step ago: a stack let go on the step before is still on its way out from under it.
+    const n = inHandAt(b, tick - k);
+    const gone = letGoBefore(b, tick + k);
+    const on: [number, number] = [b.lying[0], b.lying[1]];
+    for (let r = 0; r < gone; r++) on[b.pileOf[r]!]!++;
+    const high = Math.max(on[0], on[1]);
+    return TABLE.feltY + high * REACH.stackM + BRING.clearM + n * REACH.stackM + BRING.underM - offOf(turn, _o).y;
+  };
+  /** The wrist and the hand's turn asked of his arm on a step of the push, the money in his hand. */
+  const roadAt = (b: Brought, step: number, w: THREE.Vector3, turn: THREE.Quaternion): void => {
+    const gone = step - b.cameStep + 1;
+    if (gone <= b.steps) {
+      const along = Math.max(0, gone) / b.steps;
+      const up = b.corner ? b.cameWrist.distanceTo(b.corner) : 0;
+      const all = up + (b.corner ?? b.cameWrist).distanceTo(b.end);
+      const at = along * all;
+      if (b.corner && at <= up) w.lerpVectors(b.cameWrist, b.corner, up > 1e-9 ? at / up : 1);
+      else w.lerpVectors(b.corner ?? b.cameWrist, b.end, all - up > 1e-9 ? (at - up) / (all - up) : 1);
+      turn.copy(b.cameTurn).slerp(b.endTurn, along);
+      return;
+    }
+    liftedAt(b.track, stepAfterTopUp(b.track, b.name, step, b.late), w, turn);
+    if (step <= b.lastStep) w.y = Math.max(w.y, needY(b, step, turn), b.heldY[step - b.cameStep - b.steps] ?? -Infinity);
+    else w.y += Math.max(0, b.liftLast - (step - b.lastStep) * BRING.downM);
+  };
+  /** Where a stack of the wad is on a tick: `down` stacks under its top. */
+  const stackAt = (b: Brought, tick: number, down: number): Vec3 => {
+    roadAt(b, Math.max(b.cameStep, stepOfTick(b, tick)), wB, tB);
+    offOf(tB, _o);
+    return [wB.x + _o.x, wB.y + _o.y - BRING.underM - (down + 0.5) * REACH.stackM, wB.z + _o.z];
+  };
+  /** What is kept of the push after the top up he is drawn in, made where it is not kept yet and on the way's first step. Null: no stack of the top up is in the world. */
+  const bringOf = (
+    world: ThingsOf,
+    s: Readonly<ManState>,
+    track: Track,
+    now: Readonly<NowLike>,
+    after: { came: CameIn; steps: number; late: number },
+    poseBefore: (d: CameIn["before"]) => void,
+  ): Brought | null => {
+    const since = s.before ? s.before.since : null;
+    if (since === null || !knuckle) return null;
+    const kept = brought.get(since);
+    const same = !!kept && kept.push === s.actionSince && kept.name === now.name && kept.cameStep === after.came.step && kept.steps === after.steps;
+    if (same && now.step !== after.came.step) return kept!;
+    const money = moneyOf(world, since) ?? (same ? kept! : null);
+    if (!money) return null;
+    cameAt(after.came, poseBefore);
+    const first = track.pairs[0]![0];
+    liftedAt(track, first, wF, tF);
+    const b: Brought = {
+      since, push: s.actionSince, name: now.name, track, cameStep: after.came.step, steps: after.steps, late: after.late,
+      cameWrist: cameWrist.clone(), cameTurn: cameTurn.clone(), corner: null, end: wF.clone(), endTurn: tF.clone(),
+      pile: money.pile, pileOf: money.pileOf, pushN: money.pushN, lying: money.lying, laidAt: money.laidAt,
+      dropAt: [], goes: [], pileSlot: [], pushSlot: [], letGoOf: [], last: 0, lastStep: 0, liftLast: 0, heldY: [], cutAt: null,
+    };
+    // The top up's stacks are let go from the first tick of the way's last step, one a tick, the lowest first;
+    // none before the world has laid the one under it on its pile (the table lands a stack on its pile as
+    // the world has the pile on that tick: cards.ts, `pathAt`), and none after his hand has left his piles.
+    const dropFrom = s.actionSince + (after.steps - 1) * k + 1;
+    let stay = b.cameStep + after.steps - 1;
+    for (let step = stay + 1; step < first + after.late + track.steps; step++) {
+      liftedAt(track, stepAfterTopUp(track, now.name, step, after.late), wB, tB);
+      if (Math.hypot(wB.x - wF.x, wB.z - wF.z) > REACH.stepMostM) break;
+      stay = step;
+    }
+    const stayTo = tickOfStep(b, stay) + k - 1;
+    const under: [number, number] = [-Infinity, -Infinity];
+    for (let r = 0; r < b.pile.length; r++) {
+      const to = b.pileOf[r]!;
+      const least = Math.max(dropFrom + r, r > 0 ? b.dropAt[r - 1]! + 1 : -Infinity);
+      b.dropAt.push(Math.max(least, Math.min(under[to]! + 1, stayTo - (b.pile.length - 1 - r))));
+      under[to] = b.laidAt[r]!;
+    }
+    // The push's own let goes: the step of the performance on which the clip's let-go step is drawn.
+    for (const [, letGo] of track.pairs) {
+      let step = first + after.late;
+      while (step < first + after.late + track.steps && stepAfterTopUp(track, now.name, step, after.late) < letGo) step++;
+      b.letGoOf.push(tickOfStep(b, step));
+    }
+    // The wad's order: the first to go lowest (of two on one tick the top up's; of the push's the later made).
+    const wad: { at: number; pile: number; push: number }[] = [];
+    for (let r = 0; r < b.pile.length; r++) wad.push({ at: b.dropAt[r]!, pile: r, push: -1 });
+    for (let n = b.pushN - 1; n >= 0; n--) wad.push({ at: pushLetGo(b, n, b.pushN), pile: -1, push: n });
+    wad.sort((x, y) => x.at - y.at || (x.pile < 0 ? 1 : 0) - (y.pile < 0 ? 1 : 0) || (x.pile >= 0 ? x.pile - y.pile : y.push - x.push));
+    wad.forEach((x, slot) => {
+      b.goes.push(x.at);
+      if (x.pile >= 0) b.pileSlot[x.pile] = slot;
+      else b.pushSlot[x.push] = slot;
+    });
+    b.last = b.goes.length ? b.goes[b.goes.length - 1]! : dropFrom;
+    b.lastStep = stepOfTick(b, b.last);
+    // The way's end: the clip's first touch, lifted until the whole wad is over his piles.
+    b.end.y = Math.max(b.end.y, needY(b, b.cameStep + b.steps - 1, tF));
+    // The corner outside the edge: where the wad's underside is over the rail's top (and the wrist over the edge, as with no money).
+    const all = b.pile.length + b.pushN;
+    const railY = railTop + BRING.railClearM + all * REACH.stackM + BRING.underM - Math.min(offOf(cameTurn, _o).y, offOf(tF, _o).y);
+    const cornerY = cameWrist.y < railTop + REACH.edgeOverM ? Math.max(railY, railTop + REACH.edgeOverM) : railY;
+    if (cameWrist.y < cornerY - 1e-6) {
+      const r = Math.hypot(cameWrist.x, cameWrist.z);
+      const out = r > 1e-6 ? Math.max(r, REACH.edgeOutM) / r : 1;
+      b.corner = new THREE.Vector3(cameWrist.x * out, cornerY, cameWrist.z * out);
+    }
+    liftedAt(track, stepAfterTopUp(track, now.name, b.lastStep, b.late), wB, tB);
+    // The wad's underside does not come down on the step after a stack left it.
+    let underWas = b.end.y + offOf(tF, _o).y - BRING.underM - inHandAt(b, tickOfStep(b, b.cameStep + b.steps - 1)) * REACH.stackM;
+    for (let step = b.cameStep + b.steps; step <= b.lastStep; step++) {
+      const tick = tickOfStep(b, step);
+      liftedAt(track, stepAfterTopUp(track, now.name, step, b.late), wB, tB);
+      const hangs = BRING.underM + inHandAt(b, tick) * REACH.stackM - offOf(tB, _o).y;
+      let y = Math.max(wB.y, needY(b, step, tB));
+      if (inHandAt(b, tick) < inHandAt(b, tick - k)) y = Math.max(y, underWas + hangs);
+      b.heldY.push(y);
+      underWas = y - hangs;
+    }
+    liftedAt(track, stepAfterTopUp(track, now.name, b.lastStep, b.late), wB, tB);
+    b.liftLast = b.lastStep > b.cameStep + b.steps - 1 ? Math.max(0, b.heldY[b.heldY.length - 1]! - wB.y) : Math.max(0, b.end.y - wF.y);
+
+    if (brought.size > 32 && !kept) brought.clear();
+    brought.set(since, b);
+    return b;
+  };
+  /** What the namer says of a stack of a top up: his hand has it from the push's first tick. Null: nothing is kept of that top up (the stack is the table's). */
+  const nameBrought = (move: Readonly<HandMove>, world: Readonly<World>): { touch: number; letGo: number; cutAt: number | null; holdAt(tick: number): Vec3 } | number | null => {
+    if (move.cutAt === null) return null;
+    const s = world.men?.[seat];
+    const b = brought.get(move.actionSince);
+    // His body is not drawn in that push yet (it is drawn on this tick): the stack is not out.
+    if (!b || b.push !== move.cutAt) return s && s.actionSince === move.cutAt ? Infinity : null;
+    const cutNow = s && cutOfStart ? cutOfStart(s, b.push) : undefined;
+    if (cutNow !== undefined) b.cutAt = cutNow;
+    let down: number;
+    let letGo: number;
+    if (move.kind === "top_up") {
+      const nth = b.pile.indexOf(move.thing);
+      if (nth < 0) return null;
+      down = b.goes.length - 1 - b.pileSlot[nth]!;
+      letGo = b.dropAt[nth]!;
+    } else {
+      const n = Math.max(0, Math.min(move.nth, b.pushN - 1));
+      down = b.goes.length - 1 - b.pushSlot[n]!;
+      letGo = pushLetGo(b, n, b.pushN);
+    }
+    // A stack that is not out yet lies nowhere before the touch: the table has it AT the hold (`HandMove.fromHand`,
+    // the first table's builder's 200123526c, asked Dec 15, 1:08 AM MT). On a reader without it the stack sits in
+    // the hold as it lay at the touch, so the hold of the touch's tick is said to be where it lay: nothing is laid on.
+    const out = (move as { fromHand?: boolean }).fromHand === true;
+    const push = b.push;
+    return { touch: push, letGo, cutAt: b.cutAt, holdAt: (tick: number): Vec3 => (!out && tick <= push ? [move.from[0], move.from[1], move.from[2]] : stackAt(b, tick, down)) };
+  };
+  const broughtAt = (move: Readonly<HandMove>, tick: number, world: Readonly<World>): { touch: number; letGo: number; at: Vec3 } | null => {
+    const named = isTopUp(move) ? nameBrought(move, world) : null;
+    return named && typeof named === "object" ? { touch: named.touch, letGo: named.letGo, at: named.holdAt(Math.min(Math.max(tick, named.touch), named.letGo)) } : null;
+  };
+  const bringer: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => {
+    if (!isTopUp(move)) return null;
+    const steps = man.clips.get(clipOf(move.action, move.variant)!)?.steps ?? 1;
+    const at = Math.max(move.first, move.actionSince + (steps - 1) * k);
+    return { touch: at, letGo: at, holdAt: (): Vec3 => [move.from[0], move.from[1], move.from[2]] };
+  };
+
+  const pushAfterTopUp = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void, world?: ThingsOf, s?: Readonly<ManState>): Reached | null => {
     const after = afterTopUp(track, entered);
     if (!after || !poseBefore || now.step < after.came.step) return null;
     const first = track.pairs[0]![0];
     const gone = now.step - after.came.step + 1;
     let along = 1;
-    if (gone <= after.steps) {
+    const b = world && s ? bringOf(world, s, track, now, after, poseBefore) : null;
+    if (b) {
+      // The money in his hand: the way that carries the wad over the edge and over his piles.
+      roadAt(b, now.step, wrist, t0);
+      along = Math.min(1, gone / after.steps);
+    } else if (gone <= after.steps) {
       // The way in: the same length on every one of its steps, from where the wrist was drawn.
       cameAt(after.came, poseBefore);
       liftedAt(track, first, wF, tF);
@@ -971,7 +1319,7 @@ export const makeReach = (
       wrist.y += short;
       shortM = solveArm(upper, fore, hand, wrist, t0);
     }
-    return { share: along, shortM, late: after.late };
+    return { share: along, shortM, late: after.late, ...(b ? { money: inHandAt(b, typeof world?.tick === "number" ? world.tick : tickOfStep(b, now.step)) } : {}) };
   };
 
   const apply = (world: ThingsOf, s0: Readonly<ManState>, now: Readonly<NowLike>, entered0?: (of?: Readonly<ManState>) => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
@@ -984,7 +1332,7 @@ export const makeReach = (
     // His stacks on this action's move, and the top one of each grab.
     const on = onMove(world, s, track);
     if (!on) {
-      const after = pushAfterTopUp(track, now, entered, poseBefore);
+      const after = pushAfterTopUp(track, now, entered, poseBefore, world, s);
       if (after) return after;
       // THE ACTION'S FIRST TICK: the table stamps his stacks with this action on the tick after it begins, so
       // on this one tick no stack is on its move and where the way ends is not known. The arm was the clip's
@@ -1098,6 +1446,8 @@ export const makeReach = (
   const past = new Map<number, { steps: number; cutAt: number | null }>();
 
   const namer: TouchNamer = (move, _tick, world) => {
+    // A stack of his top up: his hand has it on the push's way in (`Brought`).
+    if (isTopUp(move)) return nameBrought(move, world);
     if (!lateOfStart || move.seat !== seat || move.thingKind !== "stack" || !PUSH_KINDS.has(move.kind)) return null;
     const s = world.men?.[seat];
     const lateTicks = s ? lateOfStart(s, move.actionSince) : null;
@@ -1184,12 +1534,12 @@ export const makeReach = (
       const steps = (p: readonly THREE.Vector3[]): number[] => p.slice(1).map((q, i) => q.distanceTo(p[i]!));
       return { n: way.n, stepsM: steps(way.pts), todayM: steps(way.at), aheadM: way.by.slice(1).map((b) => b.length()), underM: Math.max(0, way.underM) };
     },
-    apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], giver, namer, lateTable };
+    apply, drawnOf, lateOf, clipStepOf, homeWrist: [homeAt.x, homeAt.y, homeAt.z], giver, bringer, broughtAt, namer, lateTable };
 };
 
 /** Registers a reach's giver and its namer of the touch with the table. Returns what takes both away again. */
 export const registerReach = (reach: Reach): (() => void) => {
-  const offSteps = registerHandSteps(reach.seat, reach.giver);
+  const offSteps = registerHandSteps(reach.seat, (move) => reach.giver(move) ?? reach.bringer(move));
   const offTouch = registerTouchTick(reach.seat, reach.namer);
   return () => {
     offSteps();

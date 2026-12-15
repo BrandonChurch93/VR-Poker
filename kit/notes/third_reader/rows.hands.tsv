@@ -1,0 +1,16 @@
+id	group	class	evidence
+hands.controllers	model	FLAGGED	src/hands/sources/controllers.ts:41
+hands.grip.single-card	grip	NOT-MEASURED	
+hands.grip.banded-stack	grip	NOT-MEASURED	
+hands.grip.bottle-opener	grip	NOT-MEASURED	
+hands.grip.lighter	grip	NOT-MEASURED	
+hands.grip.peanut	grip	NOT-MEASURED	
+hands.grip.dice	grip	NOT-MEASURED	
+hands.grip.car-keys	grip	NOT-MEASURED	
+hands.grip.lamp-chain	grip	NOT-MEASURED	
+hands.grip.ranking-card	grip	NOT-MEASURED	
+hands.grip.house-card	grip	NOT-MEASURED	
+hands.grip.cigar	grip	NOT-MEASURED	
+hands.grip.cigar-cutter	grip	NOT-MEASURED	
+hands.grip.pinch	grip	NOT-MEASURED	
+hands.grip.fist	grip	NOT-MEASURED	

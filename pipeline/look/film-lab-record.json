@@ -12,7 +12,7 @@
     "public/models/room/room.film.glb": "109a419a8fa2e3a243cd3ba45c5369548715c2597934d609095a9b9e3c7edfd6",
     "public/models/table/table.film.glb": "c0df122f56c6d8476bfd0a913fd83db4bc7431df40f66a8a41afa8cad8e6ebec",
     "config/look.json": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
-    "src/world/lights.ts": "c88f4c34d0bfc0551e86bfd3dcd630ad56ac11d4e838482f05a25e0b5a919dcd",
+    "src/world/lights.ts": "3625d68dd122ab2bc993ec960713fadd83be09056a82a310f516979e25b49ae2",
     "src/world/look.ts": "46d47b227862ed8559d7bb13de6b95a763e35111aa49d0725acc7b89c2d725f9",
     "src/world/materials.ts": "a1e354a57a94af94458a1384972d810d4480c8f43fe9f210bfe60a5f208ea8b6",
     "src/hands/built.ts": "b1fd060ad9c4d52f65ea4387aadbfe5adf8c747d31d9f4212e5ee56e2db97bce",
@@ -38,14 +38,14 @@
         18.586096481900753
       ],
       "vest": [
-        51.19621218974435,
-        24.46540374799804,
-        17.09474063061185
+        50.222011932284474,
+        25.443678939713315,
+        17.813236688199318
       ],
       "handL": [
-        68.94802694782764,
-        26.64367753195262,
-        27.730327577959375
+        67.24623999987377,
+        27.92466622211981,
+        28.696417141431276
       ],
       "handR": [
         48.66922478514266,
@@ -55,9 +55,9 @@
     },
     "roughHands": {
       "handL": [
-        67.39482234968746,
-        26.232245219356813,
-        27.19146731500206
+        65.91211911282339,
+        27.43407410130799,
+        28.047064450054236
       ],
       "handR": [
         46.35705905244495,

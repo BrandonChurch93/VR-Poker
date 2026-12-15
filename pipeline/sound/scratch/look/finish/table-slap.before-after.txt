@@ -1,0 +1,11 @@
+A man laughs and hits the table: before and after (Dec 15, 2026, Mountain Time). All lines MEASURED in Node unless they say otherwise. How any of it sounds, and a headset: UNKNOWN. Nothing is called MET.
+
+BEFORE (commit 38f2df70): src/sound/plan.json 30 planned; npm run sound:played: 89 rows, 59 played today, 30 planned.
+AFTER (this commit): src/sound/plan.json 29 planned; npm run sound:played -- --check exit 0: 89 rows, 60 played today, 29 planned, 0 UNKNOWN.
+table.slap (MARK_SOUNDS[17] of src/sound/system.ts): written on the mark `knock` of a man's `laugh`, at his seat, at the plain force. Only the laugh's variant 1 ("forward, a slap on the felt", src/scenes/sal/puppet/actions.ts, read and not changed) carries that mark, at 0.35 of its 1.6 s: the 34th of its 96 ticks. Variants 0 and 2 stay silent.
+A laugh cut before the knock sounds nothing: seed 1987, Sal's laugh of tick 38,076 is left for idle 32 ticks in, 2 short of the knock; no row.
+The loader: three files more ahead (table.slap is of order 3, last): files ahead 91 -> 94; on a line held to 0.35 files a second the last played file is the 111th (was 108th), asked for 305,714 ms after the first (was 297,143); the first line not of the opening is the 112th (was 109th); the street's four files stay 74th to 77th.
+Three whole nights, the list read (seeds 1987, 2, 3), before -> after: rows 3,938 -> 3,945 / 2,253 -> 2,254 / 3,316 -> 3,321; end ticks 122,309 / 71,492 / 101,814 both times; every row but table.slap's equal one for one.
+The slaps: seed 1987 seven (Donnie 12,232; Vince 19,735; Sal 24,570 and 24,858; Sal 40,942; Donnie 50,312; Sal 103,830); seed 2 one (Vince 38,919); seed 3 five (Donnie 27,668; Sal 47,750 and 58,742; Vince 74,515; Sal 81,670). Gains 0.303 to 0.419.
+True peak of each take with the slaps (ceiling -1 dB): -1.02 / -1.03 / -1.08 dB, held; highest sample -1.35 dB, 0 over. Loudness -17.7 / -17.5 / -17.8 LUFS.
+Silent lengths (Node's old night), seed 2: one slap, Donnie at tick 55,583, gain 0.371 (-8.6 dB).

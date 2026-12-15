@@ -4,9 +4,9 @@
 // hands.checks.blendInSeconds, keeps the clay hand out of the table, the walls and the men, reads a
 // knock and the watch, and says where the held thing is and how fast the real hand moves, so the
 // table can carry it and throw it.
-import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, System, Vec3, World } from "../core/world";
+import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { closeLimits, closeLimitsHeld, genericGripFor, gripFor, heldAs, isWrapped, wrapAxis, type Grip } from "./grips";
+import { closeLimits, closeLimitsHeld, flatTurnInto, genericGripFor, gripFor, heldAs, isFlatCore, isPadded, isWrapped, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
 import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
@@ -260,6 +260,37 @@ const palmFacesThing = (side: HandSide, clay: Pose, s: ThingShape): boolean => {
 };
 
 /** The thumb starts to get ready when the thing is this far from its place in the grip, and is ready at the second distance, metres. */
+/** The share of the grip's blend by which a flat thing taken into a level hold of its own (grips.ts, FLAT_GRIPS) has come to its turn. */
+const LEVEL_TURNED_BY = 0.5;
+/**
+ * A THING HELD LEVEL IS LAID DOWN BY THE FINGERS, AND COMES UP INTO THEM AS IT IS LIFTED. The thumb is under a thing
+ * held level, so it cannot be laid on the felt from that hold; and the hand's sources lead the wrist by the place the
+ * hand comes to the thing at as it lies (grips.ts, carriedAt). So the thing is at that place under the hand while it
+ * is within `fromM` of what is under it (the felt, the rail, a thing lying there), and in the level hold when it is
+ * `overM` higher; between the two it is between the two. MEASURED before this, the thing in the level hold at
+ * every height: led by the hold's own place the hand was 27.7 mm lower and 5 tests were red (an ashtray pushed
+ * 19.5 mm, the empty hand within 10 mm of what stands); led by the lying place the stack was let go 27.7 mm over
+ * its place and 10 tests were red (a stack 3.09 mm from its aim, stacks lying into each other).
+ */
+const LEVEL_LAID = { fromM: 0.002, overM: 0.026, besideM: 0.005 } as const;
+/** A thing's outline seen from above: its middle, its half sizes along its own two level lines, and those lines (a round thing: a square about its circle). */
+type Outline = { c: [number, number]; half: [number, number]; x: [number, number]; z: [number, number]; far: number };
+const outlineOf = (p: Vec3, q: Quat, shape: Pick<ThingShape, "radius" | "flatHalf">): Outline => {
+  const a = rot(q, [1, 0, 0]);
+  const n = Math.hypot(a[0], a[2]);
+  const x: [number, number] = shape.flatHalf && n > 1e-6 ? [a[0] / n, a[2] / n] : [1, 0];
+  const half: [number, number] = shape.flatHalf ? [shape.flatHalf[0], shape.flatHalf[1]] : [shape.radius, shape.radius];
+  return { c: [p[0], p[2]], half, x, z: [-x[1], x[0]], far: Math.hypot(half[0], half[1]) };
+};
+/** Whether two outlines lie over each other, or within `beside` of it (no line of either's parts them). */
+const outlinesMeet = (a: Outline, b: Outline, beside: number): boolean => {
+  const d: [number, number] = [b.c[0] - a.c[0], b.c[1] - a.c[1]];
+  for (const l of [a.x, a.z, b.x, b.z]) {
+    const span = (o: Outline) => o.half[0] * Math.abs(o.x[0] * l[0] + o.x[1] * l[1]) + o.half[1] * Math.abs(o.z[0] * l[0] + o.z[1] * l[1]);
+    if (Math.abs(d[0] * l[0] + d[1] * l[1]) > span(a) + span(b) + beside) return false;
+  }
+  return true;
+};
 const PRESHAPE_FROM = 0.14;
 const PRESHAPE_FULL = 0.04;
 
@@ -280,6 +311,9 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
   const releaseHold = (st: HandState, m: HandMore, tick: number) => {
     m.lastHeld = st.holds;
     m.letGoAt = tick;
+    // (a level hold is left over the blend's ticks, not in one: below, the fingers leave a level hold)
+    m.openFrom = m.levelHeld === true ? { curl: [...st.curl] as FiveFingers, pinch: st.pinch, at: tick } : undefined;
+    m.levelHeld = false;
     st.holds = null;
     st.grip = null;
     st.gripBlend = 0;
@@ -546,8 +580,13 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     if (st.holds !== null && heldShape && m.thingInHand) {
       const wrap = m.wrapped === true && isWrapped(heldShape);
       const grip = gripOf(side, heldShape, wrap || !isWrapped(heldShape));
-      const stageT = clamp01((tick + 1 - m.stageSince) / blendTicks);
-      // A flat thing on the felt: stage 1, the fingertips slide it up off the felt; stage 2, they close on it.
+      // A flat thing on the felt: stage 1, the fingertips slide it up off the felt; stage 2, they close on it. The two
+      // stages share hands.checks.blendInSeconds between them (the slide the lesser half of its ticks, the close the
+      // rest), so that the grip is in within it as every other grip is. MEASURED before this, each stage with the
+      // whole of it to itself: a card, a ranking card, a house card and the fan were in over 13 ticks of the 7.
+      const slideTicks = Math.max(1, Math.floor(blendTicks / 2));
+      const stageTicks = !m.twoStage ? blendTicks : m.stage === 1 ? slideTicks : Math.max(1, blendTicks - slideTicks);
+      const stageT = clamp01((tick + 1 - m.stageSince) / stageTicks);
       st.gripBlend = tidy(m.stage === 0 ? 1 : m.twoStage ? (m.stage === 1 ? 0.5 * stageT : 0.5 + 0.5 * stageT) : stageT);
       if (m.stage === 1 && stageT >= 1) {
         m.stage = 2;
@@ -562,20 +601,57 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       // the card fan's place in the hand and its curls go with the wrist's turn (grips.ts, heldAs); every other grip's are its own
       const as = heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
-      const turn = heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : from.q;
+      // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
+      const pads = isPadded(heldShape) && grip.core !== undefined;
+      // (a plate between the pads is in its place by `thingInBy` of the blend, and the fingers close on it where it then is)
+      const kPads = pads && grip.thingInBy !== undefined ? smooth(clamp01(st.gripBlend / grip.thingInBy)) : k;
+      // (a flat thing in a level hold of its own is not turned over: it comes to the nearest turn that fills the hold's space: grips.ts, flatTurnInto)
+      // (and it is turned, level, while it still lies low under the open hand, in the first LEVEL_TURNED_BY of the blend; then it comes up to the fingers and the thumb closes under it. MEASURED with turn and rise together, the left hand, the page's night: the stack's corner swept 4.9 mm through the open thumb)
+      const level = isFlatCore(heldShape) && grip.core !== undefined;
+      const byOutline = wrap || pads || level;
+      m.levelHeld = level;
+      m.openFrom = undefined;
+      const turn = level ? qSlerp(from.q, flatTurnInto(from.q, as.thingInHand.q), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : from.q;
+      // (how far up into the level hold the thing is: LEVEL_LAID; what is under it: the felt or the rail, and every thing of the table its outline lies over)
+      let levelUp = 1;
+      if (level && grip.takeAt) {
+        const low = add(nextReal.p, rot(nextReal.q, grip.takeAt));
+        const r = Math.hypot(low[0], low[2]);
+        let ground = r <= layout.tableRadius ? layout.feltY + (layout.feltRadius !== undefined && layout.railRise !== undefined && r > layout.feltRadius ? layout.railRise : 0) : 0;
+        const mine = outlineOf(low, qMul(nextReal.q, turn), heldShape);
+        for (const t of port.near(world, low, mine.far + 0.1, side)) {
+          if (t.id === st.holds || t.where !== "table") continue;
+          if (outlinesMeet(mine, outlineOf(t.p, t.q, t), LEVEL_LAID.besideM)) ground = Math.max(ground, t.p[1] + t.halfHeight);
+        }
+        levelUp = smooth(clamp01((low[1] - heldShape.halfHeight - ground - LEVEL_LAID.fromM) / LEVEL_LAID.overM));
+      }
+      const way = level && levelUp < 1 ? levelWayOf(side, heldShape, grip) : null;
+      const onWay = way ? onLevelWay(way, levelUp) : null;
+      const placeAs: Vec3 = onWay ? onWay.p : as.thingInHand.p;
       // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
-      const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : k;
-      m.thingInHand = { p: tidy3(lerp3(from.p, as.thingInHand.p, kThing)), q: tidyQ(turn) };
+      const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : kPads;
+      m.thingInHand = { p: tidy3(lerp3(from.p, placeAs, kThing)), q: tidyQ(turn) };
       // the thumb goes on round the thing from wherever it had got ready
       m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
-      const limit = st.gripBlend < 1 ? (wrap ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : as.curl;
-      st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, as.curl[i]), as.curl[i], k), Math.max(limit[i], 0)))) as FiveFingers;
+      const want = onWay ? onWay.curl : as.curl;
+      const limit = st.gripBlend < 1 ? (byOutline ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : want;
+      st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, want[i]), want[i], k), Math.max(limit[i], 0)))) as FiveFingers;
       if (m.byStroke === true && m.curlFrom && tick + 1 - m.grabbedAt <= STROKE_BACK.ticks) {
-        const there = wrap ? closeLimitsHeld(side, as.thingInHand, heldShape, m.around) : closeLimits(side, as.thingInHand.p, heldShape);
+        const there = byOutline ? closeLimitsHeld(side, as.thingInHand, heldShape, m.around) : closeLimits(side, as.thingInHand.p, heldShape);
         strokeTo = { curl: as.curl.map((c, i) => Math.min(c, Math.max(there[i], 0))) as FiveFingers, thingInHand: as.thingInHand };
       }
       st.pinch = tidy(lerp(Math.min(inPinch, grip.pinch), grip.pinch, k));
+    } else if (m.openFrom) {
+      // THE FINGERS LEAVE A LEVEL HOLD AS THEY CAME INTO IT, over the blend's ticks. They lie flat on a thing held
+      // level; a source whose fingers stay closed as it lets go (the mouse's, the made-up player's) had them shown
+      // closed on the tick of the let-go, under the low hand and in the felt. MEASURED before this (hand.whole, seed
+      // 1987, the left hand lets stack.You.14 go at tick 3605): the solid hand was put up 21.0 mm in that one tick,
+      // and the let-go's last step was 39.40 mm where the stroke's set speed makes 33.33.
+      const u = smooth(clamp01((tick - m.openFrom.at) / blendTicks));
+      st.curl = shown.map((c, i) => tidy(lerp(m.openFrom!.curl[i], c, u))) as FiveFingers;
+      st.pinch = tidy(lerp(m.openFrom.pinch, inPinch, u));
+      if (u >= 1) m.openFrom = undefined;
     } else {
       st.curl = shown.map(tidy) as FiveFingers;
       st.pinch = tidy(inPinch);

@@ -11,7 +11,7 @@ import { loadGlb } from "../../core/prefetch";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { config, look } from "../../core/config";
 import { sendIfChanged } from "../../core/sendonce";
-import { STAND_IN_COLOUR, standIn } from "../../core/parts";
+import { STAND_IN_COLOUR } from "../../core/parts";
 import { valueAt } from "../../core/random";
 import type { Ctx, FrameInfo, Stage, World } from "../../core/world";
 import type { RoomDrawing } from "./build";
@@ -26,7 +26,7 @@ import {
   fanTasselMaterial,
 } from "./fan";
 import { BULB_HDR_GAIN, buildLampGeometries, lampDomeInsideY, lampInsideMaterial, lampShadeMaterial } from "./lamp";
-import { lampPlaces } from "./room";
+import { lampPlaces, smokeStateOf } from "./room";
 import {
   beadsRailMaterial,
   beadsStrandMaterial,
@@ -570,29 +570,33 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   const hung = new THREE.Object3D();
   hung.rotation.order = "XZY";
 
-  // The smoke: the shared look's (src/world/smoke.ts), a function of the tick and the seed. Still flagged as a stand-in:
-  // nothing disturbs it yet and it does not thicken over the night. Thread 0 starts at Sal's built cigar tip when built Sal is active.
+  // The smoke: the shared look's (src/world/smoke.ts), a function of tick, seed and room smoke state
+  // (night thickening + hand/thrown-thing swirls + fan coupling). Thread 0 tracks Sal's cigar, thread 1 the ashtray,
+  // thread 2 a lit cigar in the player's hand.
   const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip());
+  const cigarTipQuat = new THREE.Quaternion();
+  const cigarTipOffset = new THREE.Vector3();
+  const playerLitCigarTip = (world: Readonly<World>): [number, number, number] | null => {
+    const list = world.things?.list;
+    if (!list) return null;
+    for (const thing of list) {
+      if (thing.kind !== "cigar" || thing.where === "away") continue;
+      if (thing.heldBy === null && !thing.data?.lit) continue;
+      const p = thing.p;
+      if (!p || !Number.isFinite(p[0]) || !Number.isFinite(p[1]) || !Number.isFinite(p[2])) continue;
+      const q = thing.q;
+      if (q && Number.isFinite(q[0]) && Number.isFinite(q[1]) && Number.isFinite(q[2]) && Number.isFinite(q[3])) {
+        cigarTipQuat.set(q[0], q[1], q[2], q[3]);
+        cigarTipOffset.set(0, 0, 0.065).applyQuaternion(cigarTipQuat);
+        return [p[0] + cigarTipOffset.x, p[1] + cigarTipOffset.y, p[2] + cigarTipOffset.z];
+      }
+      return [p[0], p[1], p[2] + 0.065];
+    }
+    return null;
+  };
 
-  // Every part is still a stand-in, and says so (the ids of parts/PARTS.json, written out).
-  stage.standIn("room.walls", parts["room.walls"]);
-  stage.standIn("room.floor", parts["room.floor"]);
-  stage.standIn("room.door", parts["room.door"]);
-  stage.standIn("room.beads", parts["room.beads"]);
-  stage.standIn("room.neon-sign", parts["room.neon-sign"]);
-  stage.standIn("room.fan", parts["room.fan"]);
-  stage.standIn("room.lamp", parts["room.lamp"]);
-  stage.standIn("room.lamp-chain", parts["room.lamp-chain"]);
-  stage.standIn("room.shelf", parts["room.shelf"]);
-  stage.standIn("room.crates", parts["room.crates"]);
-  stage.standIn("room.kegs", parts["room.kegs"]);
-  stage.standIn("room.radio", parts["room.radio"]);
-  stage.standIn("room.phone", parts["room.phone"]);
-  stage.standIn("room.calendar", parts["room.calendar"]);
-  stage.standIn("room.dartboard", parts["room.dartboard"]);
-  stage.standIn("room.smoke-in-the-room", parts["room.smoke-in-the-room"]);
+  // All 17 room parts (including room.smoke-in-the-room) are built; no room standIn flags remain.
   // The plain stand-in light is not a shape: it is the plain material's uniforms, set in draw() below.
-  standIn("room.light-bake");
 
   // Ensure every room mesh geometry (including merged & procedural geometries) has precomputed finite bounds
   // for reliable 360-degree VR frustum culling.
@@ -677,7 +681,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     // A still of the bench shows the room and the bench alone: whatever else is on the stage is hidden for that still.
     // (Not when the still asked for heads at the men's places: then the stage stays as the game draws it.)
     if (bench?.alone) for (const child of stage.root.children) if (child !== bench.group && !(child.name in parts)) child.visible = false;
-    if (bench?.alone) parts["room.smoke-in-the-room"].visible = false;
+    const hideSmoke = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("smoke") === "0";
+    if (bench?.alone || hideSmoke) parts["room.smoke-in-the-room"].visible = false;
 
     // The plain stand-in light. The levels move over ticks in the state (never in one frame), and are mixed inside the shutter.
     // (A still of the bench may ask for a level in the address; play never does.)
@@ -733,7 +738,19 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
     tubeGlow.uniforms.uNeonLevel.value = neonLevel;
     tubeGlow.uniforms.uFlagged.value = flagged ? 1 : 0;
-    roomSmoke.set({ lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot }, safeFrame, hz, builtCigarTip());
+    const smokeNow = smokeStateOf(room);
+    roomSmoke.set(
+      { lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot },
+      safeFrame,
+      hz,
+      builtCigarTip(),
+      {
+        nightThick: smokeNow.nightThick,
+        swirls: smokeNow.swirls,
+        fanSpeed: room.fan.on ? fanSpeed : 0,
+        playerCigarTip: playerLitCigarTip(world),
+      },
+    );
   };
 
   let disposed = false;

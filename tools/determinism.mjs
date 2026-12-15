@@ -13,6 +13,7 @@ import { writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { args, formatOf, openPage, pngOf, now, seconds, record } from "./lib/page.mjs";
 import { root, config, workDir } from "./lib/paths.mjs";
+import { loadKeptTake, makeTakeInPage, sameTakes } from "./lib/takepieces.mjs";
 
 const a = args();
 const cfg = config();
@@ -34,7 +35,9 @@ const say = (ok, name, detail) => {
 };
 const started = now();
 const open = (tier) => openPage({ width: format.width, height: format.height, tier, seed, query: { preset } });
-const makeTake = (page) => page.evaluate(({ preset, seed }) => window.vrPoker.makeTake({ preset, seed }), { preset, seed });
+// The take stays in the page that made it and is read here in pieces (tools/lib/takepieces.mjs): the take of one
+// whole hand is over 100 MB of text, and handed across in one piece it closed the page.
+const makeTake = (page) => makeTakeInPage(page, { preset, seed });
 const drawn = async (page, index) => sha(pngOf(await page.evaluate(async (i) => { await window.vrPoker.frame(i); return window.vrPoker.png(); }, index)));
 
 let code = 0;
@@ -57,7 +60,7 @@ try {
       say(single === grouped, "ticks one at a time and in one group", `${stepsN} ticks, state ${sha(single).slice(0, 12)} and ${sha(grouped).slice(0, 12)} (${single.length.toLocaleString("en-US")} characters)`);
     }
     const takeOne = await makeTake(one.page);
-    await one.page.evaluate((t) => window.vrPoker.loadTake(t), takeOne.text);
+    await loadKeptTake(one.page);
     const aThenB = [await drawn(one.page, frameA), await drawn(one.page, frameB)];
     const run = [];
     for (let i = frameB - 3; i <= frameB; i++) run.push(await drawn(one.page, i));
@@ -68,8 +71,8 @@ try {
     const two = await open(tier);
     pages.push(two);
     const takeTwo = await makeTake(two.page);
-    if (tier === tiers[0]) say(takeOne.text === takeTwo.text && takeOne.sha256 === takeTwo.sha256, "a take made twice on two fresh loads", `${takeOne.ticks} ticks, ${takeOne.bytes.toLocaleString("en-US")} characters, sha256 ${takeOne.sha256} and ${takeTwo.sha256}`);
-    await two.page.evaluate((t) => window.vrPoker.loadTake(t), takeTwo.text);
+    if (tier === tiers[0]) say(sameTakes(takeOne, takeTwo), "a take made twice on two fresh loads", `${takeOne.ticks} ticks, ${takeOne.bytes.toLocaleString("en-US")} characters, sha256 ${takeOne.sha256} and ${takeTwo.sha256}`);
+    await loadKeptTake(two.page);
     const alone = await drawn(two.page, frameB);
     await two.close();
 

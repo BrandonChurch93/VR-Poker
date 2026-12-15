@@ -3,7 +3,18 @@
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import type { ShopItemId } from "./catalog";
+import { PRINT_FILM } from "./printpicture";
 import { shopFacesIn, TYPEWRITER, whenShopFacesIn } from "./typeface";
+
+/**
+ * The quarters' metal, in the roll's ends and in a loose coin: a worn nickel-clad coin. kit/13-SHOP.md gives the
+ * coin no values (section 9: "made-up coins with no real face"), so these are the build's. Until Dec 15, 2026 it
+ * was 0xa8a49c, roughness 0.34, metalness 0.72: nearly all of what was seen was the warm room mirrored in it, and
+ * from the seat the loose coins read tan, like wood or copper (the lead's B8041 (4); MEASURED there 143, 117, 89
+ * in the rough still, beside 216, 192, 179 for a white disc under the same lamp). A cooler grey with
+ * less of the mirror in it reads as coin silver under the lamp (MEASURED after: 157, 141, 126).
+ */
+export const COIN_SILVER = { colour: 0x98a2ae, roughness: 0.4, metalness: 0.5 } as const;
 
 const mat = (
   color: number,
@@ -644,7 +655,7 @@ const buildQuarters = (loose = true): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.quarters";
   const kraft = mat(0xc28a46, 0.84, 0.0);
-  const silver = mat(0xa8a49c, 0.34, 0.72);
+  const silver = mat(COIN_SILVER.colour, COIN_SILVER.roughness, COIN_SILVER.metalness);
 
   addMesh(g, new THREE.CylinderGeometry(0.0125, 0.0125, 0.058, 20), kraft, [0, 0.0125, 0], [0, 0, Math.PI / 2]);
   addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.003, 18), silver, [-0.029, 0.0125, 0], [0, 0, Math.PI / 2]);
@@ -1035,14 +1046,99 @@ const fitAcross = (g: THREE.Group, size: readonly [number, number, number]): voi
   if (axis === 1) widenLabelLetters(g, by);
 };
 
+/**
+ * One loose quarter out of a cracked roll (kind `quarter`, 24.3 mm across and 1.75 mm thick): a made-up coin
+ * with no real face (kit/13-SHOP.md, section 9). A raised rim round both faces, a five-point star on the one
+ * and a plain boss on the other, in the roll's own silver. Its foot at y = 0. `rough`: 16 steps round, not 28.
+ */
+const buildLooseQuarter = (rough = false): THREE.Group => {
+  const g = new THREE.Group();
+  g.name = "shop.thing.quarter";
+  const silver = mat(COIN_SILVER.colour, COIN_SILVER.roughness, COIN_SILVER.metalness);
+  const r = 0.01215;
+  const h = 0.00175;
+  const dip = 0.0002;
+  // The coin's half outline, from the middle of the lower face round the edge to the middle of the upper.
+  const outline = [
+    [0, dip], [r - 0.0017, dip], [r - 0.0013, 0], [r, 0], [r, h], [r - 0.0013, h], [r - 0.0017, h - dip], [0, h - dip],
+  ].map(([x, y]) => new THREE.Vector2(x, y));
+  addMesh(g, new THREE.LatheGeometry(outline, rough ? 16 : 28), silver);
+  // The star: ten points round, a fan from its middle, standing as high as the rim.
+  const points = 5;
+  const star: number[] = [];
+  for (let i = 0; i < points * 2; i++) {
+    const a0 = (i / (points * 2)) * Math.PI * 2;
+    const a1 = ((i + 1) / (points * 2)) * Math.PI * 2;
+    const r0 = i % 2 === 0 ? 0.0062 : 0.0026;
+    const r1 = i % 2 === 0 ? 0.0026 : 0.0062;
+    // Wound so that it faces up (+y).
+    star.push(0, h, 0, Math.sin(a0) * r0, h, Math.cos(a0) * r0, Math.sin(a1) * r1, h, Math.cos(a1) * r1);
+  }
+  const starGeo = new THREE.BufferGeometry();
+  starGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(star), 3));
+  starGeo.computeVertexNormals();
+  starGeo.setAttribute("uv", new THREE.BufferAttribute(new Float32Array((star.length / 3) * 2), 2));
+  addMesh(g, starGeo, silver);
+  // The boss of the other face, facing down.
+  const boss = new THREE.CircleGeometry(0.0048, rough ? 10 : 16);
+  addMesh(g, boss, silver, [0, 0, 0], [Math.PI / 2, 0, 0]);
+  return mergeByMaterial(g);
+};
+
+/**
+ * One print out of the camera (kind `print`, 88 by 107 mm and half a millimetre thick): the white paper frame
+ * of an instant print, its square window 79 mm across nearer the far edge and the wide border toward the hand,
+ * and its black back. The window (`shop.print.picture`) is the film before it has come up: dark and glossy.
+ * Its foot at y = 0.
+ */
+const buildLoosePrint = (): THREE.Group => {
+  const g = new THREE.Group();
+  g.name = "shop.thing.print";
+  const back = mat(0x1c1b1a, 0.6, 0.0);
+  const paper = mat(0xf1ede2, 0.62, 0.0);
+  const film = mat(PRINT_FILM.colour, PRINT_FILM.roughness, 0.0);
+  addMesh(g, new THREE.BoxGeometry(0.088, 0.00006, 0.107), back, [0, 0.00003, 0]);
+  // The paper's top is 0.2 mm under the window's: at 0.06 mm the paper cut the window in a 320 by 180 film still
+  // (MEASURED Dec 15, 2026: the bare window read 217,187,160 there against 75,74,49 at 1280 by 720).
+  addMesh(g, new THREE.BoxGeometry(0.088, 0.00024, 0.107), paper, [0, 0.00018, 0]);
+  const picture = addMesh(g, new THREE.BoxGeometry(0.079, 0.0002, 0.079), film, [0, 0.0004, -0.0535 + 0.0045 + 0.0395]);
+  picture.name = "shop.print.picture";
+  // The paper takes the lamp's shadow (a hand over it shades it, as it shades the picture's field laid on it) and
+  // casts none of its own: half a millimetre lying flat. Taking the shadow is also what lets a resting print stand
+  // in the rough tier's one still shape (src/shop/roughthing.ts, stillPartOf): six prints kept were six draws of
+  // their own, and the lens's draw in parts ran to 6 and 7 frames late in a night (MEASURED Dec 15, 2026).
+  for (const child of g.children) (child as THREE.Mesh).receiveShadow = true;
+  return g;
+};
+
+/**
+ * One cracker pulled off the string (kind `firecracker`, 8 mm across and 40 mm long, lying along z): the red
+ * paper tube with a gold band at each end, as on the string, and its fuse out of the +z end. Its foot at y = 0.
+ */
+const buildLooseFirecracker = (rough = false): THREE.Group => {
+  const g = new THREE.Group();
+  g.name = "shop.thing.firecracker";
+  const red = mat(0xbe241c, 0.78, 0.0);
+  const gold = mat(0xd09e30, 0.65, 0.15);
+  const fuse = mat(0x5a4c3a, 0.9, 0.0);
+  const sides = rough ? 8 : 12;
+  const along: [number, number, number] = [Math.PI / 2, 0, 0];
+  addMesh(g, new THREE.CylinderGeometry(0.0038, 0.0038, 0.031, sides), red, [0, 0.004, -0.0045], along);
+  addMesh(g, new THREE.CylinderGeometry(0.004, 0.004, 0.004, sides, 1, true), gold, [0, 0.004, -0.017], along);
+  addMesh(g, new THREE.CylinderGeometry(0.004, 0.004, 0.004, sides, 1, true), gold, [0, 0.004, 0.008], along);
+  addMesh(g, new THREE.CylinderGeometry(0.0006, 0.0006, 0.009, 6), fuse, [0, 0.004, 0.0155], along);
+  return mergeByMaterial(g);
+};
+
 /** One dart's flights across and up, in the model's units: 22 mm when the dart is drawn 140 long (0.097 units). */
 const DART_THING_FLIGHT = (0.022 * 0.097) / 0.14;
 
 /**
  * The shop's model of one thing of a kind, as it is in the room. An order of dice is two things and an order of
  * darts three, each with its own place: one die, one dart, lying along +z as the kind's row says, and not the
- * pair or the three of the card's picture. A kind with no model of the shop's yet (a loose quarter, one
- * firecracker, a print) is a plain piece of the kind's size and colour.
+ * pair or the three of the card's picture. What a use makes has its own model too: a loose quarter, a print, one
+ * cracker off the string. Every kind of the shop's own has a model here; a thing of some other kind that says it
+ * was bought (none is made by the game) is still a plain piece of its kind's size, so that it is not left undrawn.
  */
 export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: { shape: "disc" | "box"; size: readonly [number, number, number]; colour: number }, rough = false): THREE.Group => {
   if (kind === "die") {
@@ -1070,6 +1166,9 @@ export const buildShopKindMesh = (kind: string, item: ShopItemId | null, plain: 
     addMesh(g, new THREE.BoxGeometry(0.0014, f, 0.020), red, [0, f / 2, -0.044]);
     return mergeByMaterial(g);
   }
+  if (kind === "quarter") return buildLooseQuarter(rough);
+  if (kind === "print") return buildLoosePrint();
+  if (kind === "firecracker") return buildLooseFirecracker(rough);
   if (item) {
     const g = buildShopThingMesh(item, rough);
     // The table's lighter lies flat, 57 mm long along z and 13 mm high (src/scenes/table/kinds.ts); the model of
