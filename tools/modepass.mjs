@@ -13,7 +13,8 @@
 //   face: `?mode=face&man=<man>` is opened for each man. EVERY row the viewer's own list holds for him is set
 //     through the viewer (window.vrPoker.viewer(): setLine, setStepped, at, draw, face), stepped and smooth, and
 //     read at a quarter, a half and three quarters of its length and at two ticks that follow each other inside
-//     one face step (--rows N takes the first N of each man: a quicker look, and then no line is PASS). Then, on
+//     one face step; a row with words whose face is one and the same at those three instants is looked at
+//     at every tick, to the first that differs (--rows N takes the first N of each man: a quicker look, and then no line is PASS). Then, on
 //     the page as a visitor has it: the real "Stepped" box is pressed and the readout read, with a still of each
 //     way; the real "Play with sound" is pressed and the row is watched to its end.
 // What a face looks like, and whether a sound is heard, is not measured here: the stills are for an eye.
@@ -51,13 +52,23 @@ const sweep = async ({ ids, tickHz, lengths }) => {
       for (const stepped of [true, false]) {
         viewer.setStepped(stepped);
         const shots = [0.25, 0.5, 0.75].map((q) => shot(Math.max(1, Math.round(q * length * tickHz))));
+        // Three instants with one face are no proof of a still face (a short word is over before the first of
+        // them): then every tick of the row is looked at, to the first one whose face differs.
+        let moved = new Set(shots.map((s) => s.key)).size > 1;
+        let everyTick = null;
+        if (!moved && !row.silent) {
+          const last = Math.max(1, Math.round(length * tickHz));
+          everyTick = { ticks: last, movedAt: null };
+          for (let t = 1; t <= last && everyTick.movedAt === null; t++) if (shot(t).key !== shots[0].key) everyTick.movedAt = t;
+          moved = everyTick.movedAt !== null;
+        }
         let a = shot(shots[1].tick);
         let b = shot(a.tick + 1);
         for (let i = 0; i < 12 && a.step !== b.step; i++) {
           a = b;
           b = shot(a.tick + 1);
         }
-        row[stepped ? "stepped" : "smooth"] = { states: shots.map((s) => s.state), frames: shots.map((s) => s.frame), moved: new Set(shots.map((s) => s.key)).size > 1, pair: { ticks: [a.tick, b.tick], steps: [a.step, b.step], frames: [a.frame, b.frame], same: a.key === b.key } };
+        row[stepped ? "stepped" : "smooth"] = { states: shots.map((s) => s.state), frames: shots.map((s) => s.frame), moved, ...(everyTick ? { everyTick } : {}), pair: { ticks: [a.tick, b.tick], steps: [a.step, b.step], frames: [a.frame, b.frame], same: a.key === b.key } };
       }
       row.noFile = /NO FILE/.test(pre?.textContent ?? "");
     } catch (e) {
@@ -93,6 +104,8 @@ const run = async (argv) => {
     address = served.address;
     from = builtWords(site, `${commit()}${dirty() ? " with changes not committed" : ""}`);
   }
+  // Read at the start: the page shown is the one that stood then, whatever is typed in the tree while this runs.
+  const stamp = commit() + (dirty() ? "+changes" : "");
   const urlOf = (query) => {
     const u = new URL(address);
     for (const [k, v] of new URLSearchParams(query)) u.searchParams.set(k, v);
@@ -282,7 +295,7 @@ const run = async (argv) => {
     what: "kit/09-QA-GAUNTLET.md, row 19: `?mode=probe` and `?mode=face`",
     label: "MEASURED on this machine by tools/modepass.mjs",
     when: mountainTime(),
-    commit: commit() + (dirty() ? "+changes" : ""),
+    commit: stamp,
     from,
     liveAddress: Boolean(o.address),
     machine: machine(),

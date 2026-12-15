@@ -50,7 +50,7 @@ describe("one row of the face viewer", () => {
     expect(rowFaults(row("A.01", { failed: "boom" }), true)[0]).toMatch(/threw/);
     expect(rowFaults(row("A.01", { stepped: way({ states: ["playing", "over", "over"] }) }), true)[0]).toMatch(/"over", not playing, at 2 of 3/);
     expect(rowFaults(row("A.01", { stepped: way({ frames: [10, 10, 10] }) }), true)[0]).toMatch(/do not go on/);
-    expect(rowFaults(row("A.01", { stepped: way({ moved: false }) }), true)[0]).toMatch(/the face is the same/);
+    expect(rowFaults(row("A.01", { stepped: way({ moved: false }) }), true)[0]).toMatch(/the face is the same at every tick of it/);
     expect(rowFaults(row("A.01", { silent: true, stepped: way({ moved: false }) }), true)).toEqual([]);
     expect(rowFaults(row("A.01", { stepped: undefined }), true)).toEqual(["not shown"]);
   });

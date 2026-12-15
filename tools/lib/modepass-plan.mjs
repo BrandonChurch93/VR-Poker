@@ -43,6 +43,7 @@ export const probeLine = (p, words = { title: "VR Poker frame-time probe", mean:
  * What is wrong with one row as the viewer showed it in one way (`stepped` true or false). `row[way]`:
  * { states: [3], frames: [3], moved, pair: { steps: [a, b], frames: [a, b], same } } at a quarter, a half and
  * three quarters of the row's length, and at two ticks that follow each other inside one face step.
+ * `moved` is by those three instants and, where they show one face, by every tick of the row (`everyTick`).
  */
 export const rowFaults = (row, stepped) => {
   if (row.failed) return [`the viewer threw: ${row.failed}`];
@@ -54,7 +55,7 @@ export const rowFaults = (row, stepped) => {
   if (off.length) faults.push(`the row is "${off[0]}", not playing, at ${off.length} of ${w.states.length} instants`);
   else {
     if (!(w.frames[0] <= w.frames[1] && w.frames[1] <= w.frames[2] && w.frames[0] < w.frames[2])) faults.push(`its frames do not go on through the row (${w.frames.join(", ")})`);
-    if (!row.silent && !w.moved) faults.push("a row with words, and the face is the same at a quarter, a half and three quarters of it");
+    if (!row.silent && !w.moved) faults.push("a row with words, and the face is the same at every tick of it");
   }
   if (w.pair) {
     const [a, b] = w.pair.frames;
