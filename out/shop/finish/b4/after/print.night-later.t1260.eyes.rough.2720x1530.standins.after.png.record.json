@@ -1,0 +1,74 @@
+{
+  "made": "Dec 15, 2026, 7:40 AM MT",
+  "agent": "lead",
+  "commit": "008641a0+changes",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still, one of a run of frames in one page",
+  "view": "eyes",
+  "frame": 630,
+  "tick": 1260,
+  "preset": "night.later",
+  "script": [
+    {
+      "tick": 30,
+      "presses": [
+        "shop.buy:camera"
+      ]
+    },
+    {
+      "tick": 600,
+      "presses": [
+        "shop.use:{\"item\":\"camera\",\"kind\":\"snap\",\"centerMan\":null}"
+      ]
+    }
+  ],
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "seatStill"
+  },
+  "diagnostic": "standins",
+  "takeSha256": "0b4fb403b7b3e0345da5826d23ae083b2324e16761e5faa08ad54426d73685c0",
+  "framesDrawnBefore": [
+    400,
+    602,
+    604,
+    606,
+    608,
+    610,
+    612,
+    614,
+    616,
+    720,
+    1200
+  ],
+  "stats": {
+    "calls": 101,
+    "triangles": 172214,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 73,
+    "textures": 29,
+    "programs": 38,
+    "perSample": {
+      "calls": 99,
+      "triangles": 172210
+    }
+  },
+  "standIns": [
+    "table.thing.banded-stack"
+  ]
+}
