@@ -1666,10 +1666,30 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       };
       let share = 1;
       for (let bi = 0; bi < blendChain.length; bi++) {
-        if (reaching(blendChain[bi]!.pose)) return share;
+        if (reaching(blendChain[bi]!.pose)) return share * (cutReachMixed() ?? 1);
         share *= 1 - (bi === 0 && newest !== null ? newest : blendChain[bi]!.weight);
       }
       return reaching(blendBase) ? share : 0;
+    };
+    /**
+     * B5498 (1) row 1: the reaching sip that `cutReachShare` counts, where it was itself still in its mix out of
+     * an idle when it was cut (a pose lies under it in the chain, and the row under it in `befores` is an idle):
+     * its share of that mix on its last step, which is what its own guard was told on that step, with the wide
+     * turn (B2798, B4555: `sipMixed` below). Null for every other sip and where no sip is counted. The guard
+     * after the cut is then told the same share times what the newer poses leave of it, and the wide turn, so
+     * it does not go from 0.200 of the grip's side to 0.978 in the step of the cut ("shuffle" variant 1, an
+     * idle of 5 steps, a sip cut on its step 3: his left wrist 84.1 mm on that step, the plain cut's own 0.7).
+     */
+    const cutReachMixed = (): number | null => {
+      if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return null;
+      if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return null;
+      const history = s.befores && s.befores.length > 0 ? s.befores : s.before ? [s.before] : [];
+      for (let bi = 1; bi < blendChain.length; bi++) {
+        const p = blendChain[bi]!.pose;
+        const row = p.as === "PLAYS" ? SIP_GLASS_WINDOWS[p.name] : undefined;
+        if (row && p.step < row.grab) return history[bi]?.action === "idle" ? blendChain[bi]!.weight : null;
+      }
+      return null;
     };
     /**
      * Whether the reaching sip that `cutReachShare` counts was cut `back` steps before this one at most
@@ -1679,6 +1699,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const cutReachJust = (back = 0): boolean => {
       if (cutSipEase || carryingCutSip || !blendBase || blendChain.length === 0) return false;
       if (now.as === "PLAYS" && SIP_GLASS_WINDOWS[now.name]) return false;
+      // A sip cut in its mix out of an idle: its guard had the wide turn, and keeps it (`cutReachMixed`).
+      if (cutReachMixed() !== null) return false;
       const reaching = (p: Now): boolean => {
         const row = p.as === "PLAYS" ? SIP_GLASS_WINDOWS[p.name] : undefined;
         return !!row && p.step < row.grab;
@@ -1921,9 +1943,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           root.updateMatrixWorld(true);
           leftArm.hand.getWorldPosition(glassFrom);
           const justBack = cutReachJust(back);
-          if (sipRig.clearStandingGlass(safeWorld, shareBack, justBack)) {
+          const wideBack = cutReachMixed() !== null;
+          if (sipRig.clearStandingGlass(safeWorld, shareBack, justBack, wideBack)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, shareBack, justBack);
+            sipRig.clearStandingGlass(safeWorld, shareBack, justBack, wideBack);
             liftBlendClearance("L");
             root.updateMatrixWorld(true);
             leftArm.hand.getWorldPosition(_v).sub(glassFrom);
@@ -2524,6 +2547,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const sipMixed = !!sipRowNow && !!blendBase && blendChain.length > 0 && !cutSipEase && !carryingCutSip && s.cut !== true && s.before?.action === "idle" && o.sipGuardByShare !== false;
       const towardGrip: boolean | number = sipRowNow ? (sipMixed ? blendChain[0]!.weight : true) : cutReachShare();
       const justCut = !sipRowNow && cutReachJust();
+      const wideTurn = sipMixed || (!sipRowNow && cutReachMixed() !== null);
       // What is kept of the guard's work on the steps before (see the mix above): never less than that.
       const leftHand = reachArms[0]!.hand;
       const carried = glassCarry.lengthSq() >= 1e-8 && !!leftHand;
@@ -2531,9 +2555,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         root.updateMatrixWorld(true);
         leftHand!.getWorldPosition(glassFrom);
       }
-      if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed)) {
+      if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
         wristGuard.apply();
-        sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed);
+        sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
         liftBlendClearance("L");
       }
       if (carried) {
@@ -2541,9 +2565,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         if (leftHand!.getWorldPosition(_v).sub(glassFrom).lengthSq() < glassCarry.lengthSq()) {
           reachWrist(reachArms[0]!, _v.copy(glassFrom).add(glassCarry));
           liftBlendClearance("L");
-          if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed)) {
+          if (sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn)) {
             wristGuard.apply();
-            sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, sipMixed);
+            sipRig.clearStandingGlass(safeWorld, towardGrip, justCut, wideTurn);
             liftBlendClearance("L");
           }
         }
