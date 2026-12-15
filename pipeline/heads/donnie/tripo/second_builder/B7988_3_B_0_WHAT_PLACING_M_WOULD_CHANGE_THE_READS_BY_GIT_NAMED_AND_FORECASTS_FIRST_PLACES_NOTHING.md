@@ -308,4 +308,53 @@ F428. men.sipaim sets sip_aim.record.json's lipsFile.sha256
       outside the 25, the 4 and the 53. sipyaw.rows.json
       holds no sum of a head.
 
+## [5:26 PM MT: R1 to R5 home; F428 FELL; a miss; R6 to R8 named; F429]
+
+MISS IN A COUNT: the bracket above says P1 hit "13 files" of
+the 53; counted by a command now it is 16 (I counted by eye
+before the output was counted). What they read is as written.
+R1 tests/men.sipaim.test.ts (166 lines): its one sum is l.163,
+   the sha256 of <man>-BODY.<tier>.glb against the record's
+   bodySha256. lipsFile.sha256 is only printed (l.157);
+   headOfTheLipsFile stands in the type (l.73) and is set
+   beside nothing. From lips.measured.json it takes lipsM
+   (l.135, a place; M keeps the points).
+R2 pipeline/blender/donnie/sip_aim.record.json l.12, l.50:
+   headOfTheLipsFile e794dacc..., 717511d4...: NOT the sums of
+   the heads placed today (6d6ee6fb..., db9ba1f1...): history
+   already, held by no test line I read.
+   So F428's first sentence FELL: no sixth test by men.sipaim.
+R3 the six of the 53 without "donnie": faces.head.vince holds
+   Vince's shape pins (l.1042 on); head.sal-b4038 l.41, l.42
+   the sha256 of sal-head.<tier>.glb; the other four name a
+   buffer "blob". None is Donnie's.
+R4 P5 as grep'd found 62 test files: 25 outside the 25, the 4
+   and the 53. F428's "at most 3" FELL as grep'd; but my word
+   "headOf" and "headSha" also took headShare, headOfSeat and
+   the like. By the lines printed, of those 25 these read a
+   record of the men: men.sipaim (above); men.farwrists l.53,
+   men.sipease l.129, men.siprelease l.668 (sipyaw.rows.json);
+   faces.blind-sheet-tool l.19 to l.21 (a headSha256 held to
+   its FORM and rough unlike film, not to a kept sum); scene.
+   sal.collar-cap l.70 to l.78 (Sal's head). No pin on
+   Donnie's head in them by these lines.
+R5 src/scenes/men/sipyaw.rows.json: "bodies" at l.5, made on
+   the body files (l.2); no "head" key by the grep: STOOD.
+
+NEXT, named before they are opened, by git alone:
+ R6 git grep -n sha256 in src, less *.json, *.tool.ts and
+    tests: whether a line that RUNS in the page or a test's
+    import sets a head's sum beside a record;
+ R7 git ls-tree -r names with ".test." or ".spec." OUTSIDE
+    tests/: the count, and git grep -l in them for donnie-head
+    and the records' names;
+ R8 the include lines of vitest.config.* and package.json's
+    "test" script: whether pipeline/heads/donnie/tripo/
+    rough_mouth_on_the_join.test.mjs is run by the suite.
+
+F429. R6: no such line outside the tools (3 in 4). R7: under
+      40 test files outside tests/; at most 2 name his head or
+      a record of it (the .mjs I hold is one). R8: the suite
+      takes tests/ alone, so the .mjs is NOT of the suite.
+
 No bar MET. Nothing named, offered or laid.
