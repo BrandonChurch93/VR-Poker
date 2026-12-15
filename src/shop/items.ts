@@ -258,6 +258,8 @@ export const applyItemUseAction = (
       }
       applyWet(recovery, action.man, tick, c);
       recovery.room.betweenHandsMess.spilledDrink = true;
+      // The drink landing on the man (src/sound/plan.json: "liquid.poured", the man it lands on).
+      sounds.push({ id: "liquid.poured", tick, source: action.man });
       return {
         events: [{ event: `hands.drink.${manKey(action.man)}`, heldItem }],
         sounds,
@@ -271,6 +273,8 @@ export const applyItemUseAction = (
       }
       applyWet(recovery, action.man, tick, c);
       recovery.room.betweenHandsMess.spilledDrink = true;
+      // The drink landing on the man (src/sound/plan.json: "liquid.thrown", the man it lands on).
+      sounds.push({ id: "liquid.thrown", tick, source: action.man });
       return {
         events: [{ event: `hands.drink.${manKey(action.man)}`, heldItem }],
         sounds,
@@ -280,6 +284,8 @@ export const applyItemUseAction = (
     case "beer":
       applyWet(recovery, action.man, tick, c);
       recovery.room.betweenHandsMess.spilledDrink = true;
+      // The drink landing on the man (src/sound/plan.json: "liquid.poured", the man it lands on).
+      sounds.push({ id: "liquid.poured", tick, source: action.man });
       return {
         events: [{ event: `hands.drink.${manKey(action.man)}`, heldItem }],
         sounds,

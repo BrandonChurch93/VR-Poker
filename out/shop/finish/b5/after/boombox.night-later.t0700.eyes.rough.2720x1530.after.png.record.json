@@ -1,0 +1,62 @@
+{
+  "made": "Dec 15, 2026, 8:44 AM MT",
+  "agent": "lead",
+  "commit": "93006474+changes",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still, one of a run of frames in one page",
+  "view": "eyes",
+  "frame": 350,
+  "tick": 700,
+  "preset": "night.later",
+  "script": [
+    {
+      "tick": 30,
+      "presses": [
+        "shop.buy:boombox"
+      ]
+    },
+    {
+      "tick": 600,
+      "presses": [
+        "shop.use:{\"item\":\"boombox\",\"kind\":\"play\"}"
+      ]
+    }
+  ],
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "seatStill"
+  },
+  "diagnostic": "none",
+  "takeSha256": "1a3870045b77ac365eb2f6fd803ef096923af6c24d456ce8a66fb9c66160d53e",
+  "framesDrawnBefore": [],
+  "stats": {
+    "calls": 83,
+    "triangles": 179870,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 77,
+    "textures": 123,
+    "programs": 63,
+    "perSample": {
+      "calls": 81,
+      "triangles": 179866
+    }
+  },
+  "standIns": [
+    "table.thing.banded-stack"
+  ]
+}
