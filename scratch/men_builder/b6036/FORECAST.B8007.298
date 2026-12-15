@@ -1,0 +1,9 @@
+FORECAST.B8007.298 (men_builder, 5:32 PM MT, Dec 14). Pushed BEFORE the reads it names. For B8007 3 (b): the ways change 3 could keep tests/men.test.ts l.418 to 429 green with the test's words untouched. I choose none. Reads by file in place at 07307998 by git show piped to awk and git grep; files of others read and not touched; no start, no checkout, no removal; 0 s of any suite, 0 MB on /. B8004 4 (b) and its default are DONE and pushed (PAPER.B8004.296 commit 8025112f, .297 commit c7312404).
+THE READS, each capped:
+V17. src/scenes/sal/puppet/actions.ts l.70 to 90 (how a run is squeezed) and l.380 to 394 (the top up's own seconds): 36 lines.
+V18. git grep -n over src, no file named headsum: the word manMove (at most 30 lines) and the words "top up" in double quotes (at most 40 lines), each cut to 200 letters.
+V19. tests/scene.sal.ended-pace.test.ts l.30 to 47 (the 24 it pins): 18 lines. git grep -n of top-up over the files named seconds.json under src/scenes: at most 10 lines.
+V20. src/scenes/table/handsteps.ts l.280 to 308 (a stack whose hand's action is cut before the let go): 29 lines.
+V21. My own papers: WORDS.B6614 l.27, 28, 61; READ.B6651 l.18, 26.
+WHAT I EXPECT: EC1 way (i), the top up's own seconds made 64 ticks or more, moves Sal's squeezed 24 too and turns tests/scene.sal.ended-pace red: 7 in 10. EC2 the game reads the same number for its own wait, so way (i) makes every night longer: 4 in 10. EC3 way (ii) needs no clip made again for Donnie and a clip made again (a body file, a head's tool, not mine) or a let go in the air for Vince: 8 in 10. EC4 way (iii): the stack goes alone from the touch's place in 12 ticks or more: 8 in 10. EC5 the paper is at most 8 lines: 7 in 10.
+STANDING: nothing named, offered, laid, joined or mended; no bar MET by a reading; no test of record changed; no start; change 3 as written is NOT part of anything to be typed (B8007 2).
