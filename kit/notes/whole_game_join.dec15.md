@@ -174,3 +174,7 @@
 ## 1:31 PM Dec 15: n32 run
 - MEASURED: n32 99d370ca73d0: files 133, exit 0 132; tests passed 1071, failed 1, skipped 0, todo 0, expected fail 1; red files so far: shop.flareglow.browser 
 - Mail (1991) to the lead 1:28 PM. STATED by the men: agent/men-sal-offer 482cc4cff holds the record made again; not yet offered.
+
+## 1:48 PM Dec 15: n32 run
+- MEASURED: n32 99d370ca73d0: files 220, exit 0 219; tests passed 2103, failed 1, skipped 0, todo 0, expected fail 1; red files so far: shop.flareglow.browser 
+- HELD with offers 5 to 9: the second table offer 10 91d7820b9640 (1:37 PM).
