@@ -11,7 +11,7 @@
 // No three.js is imported here.
 import type { ManState, Quat, Vec3 } from "../../core/world";
 import type { Pose } from "../../core/world";
-import { qMul, qTurn, qUnit } from "../table/kinds";
+import { qAxis, qMul, qTurn, qUnit } from "../table/kinds";
 import { builtDonnieState } from "../donnie/built";
 import { performanceAt as donniePerformanceAt } from "../donnie/built/played";
 import { donniePropsStateAt } from "../donnie/built/props";
@@ -102,13 +102,73 @@ const fanInHold = (own: OwnFan): Pose => {
 };
 const FAN_IN_HOLD: Readonly<Record<HeldMan, Pose>> = { Vince: fanInHold(VINCE_FAN), Donnie: fanInHold(DONNIE_FAN) };
 
+/** The turn from one card to the next in a man's fan (FAN.step of src/scenes/table/cards.ts; a test holds the two equal). */
+export const FAN_STEP_RAD = 0.2;
+
+/**
+ * The least angle, in degrees, the hold keeps between the faces of a fan in it and the line to any tested place
+ * of the seat's box (the lead's ask of B772: 91.5; `FACE_BACK_DEGREES`, 90, is the bar of the tests).
+ */
+export const FAN_KEPT_BACK_DEGREES = 91.5;
+
+/**
+ * The least angle, in degrees, between the faces of a fan in the frame `fan` and the line to any tested place of
+ * the seat's box, over the middles of the cards of a fan of one to five (`fanCardPose`: each stands
+ * FAN_PIVOT_BELOW_MIDDLE_M up its own upright from the frame's place, the uprights half a FAN_STEP_RAD apart from
+ * the one of two cards out to the other; the cards' layers, 0.6 mm each, are not counted).
+ */
+export const fanFaceToSeat = (fan: Readonly<Pose>): number => {
+  const faces = qTurn(fan.q, [0, 0, 1]);
+  let least = 180;
+  for (let k = -4; k <= 4; k += 1) {
+    const up = qTurn(qMul(qAxis(faces, (-k * FAN_STEP_RAD) / 2), fan.q), [0, 1, 0]);
+    const at: Vec3 = [fan.p[0] + up[0] * FAN_PIVOT_BELOW_MIDDLE_M, fan.p[1] + up[1] * FAN_PIVOT_BELOW_MIDDLE_M, fan.p[2] + up[2] * FAN_PIVOT_BELOW_MIDDLE_M];
+    least = Math.min(least, faceToSeat(at, faces).degrees);
+  }
+  return least;
+};
+
+/** The search of `fanTurnedAway`: its step, and how many times the last step is halved. */
+const FAN_AWAY_STEP_RAD = Math.PI / 360;
+const FAN_AWAY_HALVINGS = 12;
+
+/**
+ * THE FAN'S FRAME TURNED AWAY FROM THE SEAT (the table's builder's read of Dec 15, 2026, 1:56 PM MT: with his row
+ * taken up in his swap, Vince's cards showed their faces to the seat's box while his hand rose from his row: seed
+ * 2, 908 card steps under 90 degrees, the least 72.9). Where the faces of the fan in `fan` stand under
+ * FAN_KEPT_BACK_DEGREES from the line to a tested place, the frame is turned about the cards' upright through its
+ * own place (the fan's pivot, which stays in his hand) by the least angle, to either side, that brings them to
+ * it; a frame that keeps it is returned as it is, so no pose that kept it is changed. Pure: the frame alone.
+ */
+export const fanTurnedAway = (fan: Readonly<Pose>): Pose => {
+  if (fanFaceToSeat(fan) >= FAN_KEPT_BACK_DEGREES) return { p: fan.p, q: fan.q };
+  const up = qTurn(fan.q, [0, 1, 0]);
+  const turned = (angle: number): Pose => ({ p: fan.p, q: qUnit(qMul(qAxis(up, angle), fan.q)) });
+  for (let k = 1; k * FAN_AWAY_STEP_RAD <= Math.PI; k += 1) {
+    for (const side of [1, -1]) {
+      let keeps = side * k * FAN_AWAY_STEP_RAD;
+      if (fanFaceToSeat(turned(keeps)) < FAN_KEPT_BACK_DEGREES) continue;
+      let shows = side * (k - 1) * FAN_AWAY_STEP_RAD;
+      for (let i = 0; i < FAN_AWAY_HALVINGS; i += 1) {
+        const mid = (keeps + shows) / 2;
+        if (fanFaceToSeat(turned(mid)) >= FAN_KEPT_BACK_DEGREES) keeps = mid;
+        else shows = mid;
+      }
+      return turned(keeps);
+    }
+  }
+  return { p: fan.p, q: fan.q };
+};
+
 /**
  * The frame of a man's fan of cards for `fanCardPose`, from the pose of his left hold (`readHoldLPose` of
- * `man.body.holds.L`), in the space that pose is in. Pure: the same step and turn on the hold in every pose.
+ * `man.body.holds.L`), in the space that pose is in (the table's, in which the seat's box is tested). Pure: the
+ * same step and turn on the hold in every pose, and where that would show the cards' faces to the seat's box,
+ * turned away from it about the cards' upright (`fanTurnedAway`).
  */
 export const fanHoldOf = (man: HeldMan, holdL: Readonly<Pose>): Pose => {
   const inHold = FAN_IN_HOLD[man];
-  return { p: add(holdL.p, qTurn(holdL.q, inHold.p)), q: qUnit(qMul(holdL.q, inHold.q)) };
+  return fanTurnedAway({ p: add(holdL.p, qTurn(holdL.q, inHold.p)), q: qUnit(qMul(holdL.q, inHold.q)) });
 };
 
 /**
