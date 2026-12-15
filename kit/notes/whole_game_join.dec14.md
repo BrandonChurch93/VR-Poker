@@ -1209,3 +1209,18 @@ session call; the owner of a test file by file and line NOT FOUND. (b) HELD: the
 fewer (8 lines against 11 by my count). (c) HELD: one line at page.ts l.192; no red forecast.
 The default of B7991 (3)(d) (every other rule between the load and the first drawn picture that can hide
 the button or end the session) is begun after this mail; its reads are those named as 9 in 1dbddb86.
+
+## Clock read 5:19:11 PM MT, Dec 14 — B7991 (3)(d), the default, on paper: the other rules that hide the button or end the session
+
+/ free 1,690 MB. Paper: `kit/notes/whole_game_join_tools/b7773/b7991d_other_rules_button_and_session.07307998.md`
+(14 lines with its three headings; 9 lines of matter). Reads named first as 9 in
+1dbddb86dcfbe2c90487dacb853495c1a0471a30. Nothing started, fetched, built or published.
+Reads made at 07307998 on a pipe: one git grep (37 lines printed, cut at 60 by head, not reached);
+git show of src/main.ts l.140 to 160, l.284 to 332, l.352 to 404, l.471 to 482; src/capture/api.ts l.486 to
+500, l.512 to 548, l.612 to 650; src/ui/page/page.ts l.176 to 187, l.282 to 300; src/core/contexthold.ts
+l.1 to 30, l.60 to 82; one grep of the hold's number in config (0 lines).
+MISSES of mine: (i) the ruling says at most 12 lines; the file is 14 lines, 12 without its title and the
+line under it: said in the mail, not hidden; (ii) named and NOT made: src/main.ts l.84 to 139 and l.212 to
+283, l.333 to 351; src/ui/index.ts whole (its lines came by grep only); src/capture/api.ts l.501 to 511 and
+l.549 to 611 a second time or at all; (iii) made and NOT named: src/core/contexthold.ts (the grep named
+contextlost, not the file).
