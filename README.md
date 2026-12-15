@@ -50,6 +50,7 @@ npm run still -- --preset night.first --view room.v1 --tier film --format 1920x1
 npm run seq   -- --preset hand.whole --every 6 --tier preview --sheet
 npm run clip  -- --preset hand.whole --seconds 8 --tier preview --format preview
 npm run mix   -- --take out/work/takes/hand.whole.s1987.take.json
+node tools/wholehand.mjs              # the take of Preview 01: one whole hand with banter and five gags of the shop
 npm run compare -- --frame FRAME.png --key V1
 npm run determinism -- --preset hand.whole
 npm run signedout                     # opens the live address with no account, as a visitor would
