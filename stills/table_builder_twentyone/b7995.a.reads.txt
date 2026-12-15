@@ -56,3 +56,31 @@ at 200)
  v7 page.mjs starts a server of that root.
  v8 package.json's five lines are scripts, asked by
     name alone.
+
+u4 TO u7 MADE 5:21:07 PM MT; written 5:21:36 PM MT.
+ FELL, written before anything further: v5
+ (vite.config.ts 327 stands in the UNIT project's
+ own rule: include ["tests/**/*.test.ts",
+ "pipeline/**/*.test.mjs"]: a pattern of names,
+ not a file asked; 320 is a comment).
+ v6 STOOD (tools/lib/paths.mjs, 68 lines, line 8:
+ root is two folders up from its own place; 62 to
+ 64: the browser from .tools/browsers of that
+ root, else the home cache, else /usr/bin).
+ v7 STOOD in part (tools/lib/page.mjs, 72 lines, 1
+ to 3 and 39 to 45: "a built copy of the site,
+ frozen for the run", built from root, served by a
+ server that watches nothing; by tools/lib/
+ frozen.mjs, not read). Neither tools/lib file
+ names pipeline or references. v8 STOOD
+ (package.json 19, 34, 35, 36, 39 are scripts).
+ONE SEARCH MORE, NAMED BEFORE IT IS MADE (names
+alone; paths holding men, man, hand, sal, vince or
+donnie are left OUT of the search itself)
+ u8 X=':(exclude,icase)*men*' and the like for man,
+    hand, sal, vince, donnie, KEY; git grep -l -E
+    'pipeline/|references/' 07307998 -- src
+    tools/lib tools/still.mjs config index.html X |
+    head -30
+ FORECAST
+ v9 five names or fewer; none under tools/lib.
