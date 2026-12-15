@@ -191,7 +191,34 @@ export const PLAYED_AHEAD: readonly string[] = [
  * the first night's lines and before the shop's own group, as it had while it was planned. No file moves by this
  * list; tests/livesound.loader.test.ts holds it to the table. The sound builder's call; the lead may rule otherwise.
  */
-export const PLAYED_BY_THE_SHOP_ALONE: readonly string[] = ["peanut.land", "hit.slap", "hit.pat", "hit.head_pat", "hit.body", "hair.ruffle", "catch.palm"];
+export const PLAYED_BY_THE_SHOP_ALONE: readonly string[] = ["hit.slap", "hit.pat", "hit.head_pat", "hit.body", "hair.ruffle", "catch.palm"];
+/**
+ * The game's own sounds that only a loose thing plays, where it lands (THING_SOUNDS of src/sound/things.ts, Dec 15,
+ * 2026), with or without a hook of the shop beside it (peanut.land: the shop plays it too). They left the plan and
+ * they do NOT go ahead: none is due by the night's own clock, each waits on the player letting a thing go, and put
+ * ahead their files would stand before every line of the first night that is not the opening's. One that is asked
+ * for goes to the front, the piece asked for first (`demand`, tests/livesound.demand). So no file moves by this
+ * list. tests/livesound.loader.test.ts holds it to the table. The sound builder's call; the lead may rule otherwise.
+ */
+export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
+  "peanut.crunch",
+  "peanut.plop",
+  "peanut.ashtray",
+  "peanut.land",
+  "dice.roll",
+  "dice.floor",
+  "cards.floor",
+  "glass.down_wood",
+  "glass.bounce",
+  "glass.clink",
+  "glass.tip",
+  "bottle.down",
+  "beer.down",
+  "drop.felt",
+  "drop.metal_floor",
+  "drop.plastic_floor",
+  "drop.wall",
+];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 
 /**

@@ -16,6 +16,9 @@
 //                   themselves by their own speed (`sounding`), this is turned off (`gameSounds: false`).
 //   the cards dealt every `dealt` row of world.things.happened: one piece of cards.deal a card, at
 //                   the place the card comes to rest, timed to its landing (src/sound/deal.ts, M49).
+//   a loose thing   the sound `THING_SOUNDS` names for a row of world.things.happened (a peanut, a die, a
+//                   glass, a bottle, the keys, a small hard thing: landed, hit, tipped, eaten), at the row's
+//                   own place, its force from the row's own speed (src/sound/things.ts, Dec 15, 2026).
 //   a business's mark  the sound `MARK_SOUNDS` names for a man's action, once on the tick of each of its
 //                   marks, at his seat (the lead's mail B4173 (7), Dec 8, 2026). An id the list does not
 //                   hold is asked for and stays silent (kit/12-SOUND.md, section 3).
@@ -25,6 +28,7 @@ import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
+import { stepThings, type ThingSound } from "./things";
 import { trimGainOf } from "./levels";
 import { indexOf, quiet, resound, sounding } from "./log";
 import { placeOf } from "./places";
@@ -334,6 +338,8 @@ export interface SoundSystemOptions {
   gameSounds?: boolean;
   /** The sounds of the men's marks. Left out: `MARK_SOUNDS`. A test gives its own. */
   markSounds?: readonly MarkSound[];
+  /** The sounds of the loose things' happenings. Left out: `THING_SOUNDS` (src/sound/things.ts). A test gives its own. */
+  thingSounds?: readonly ThingSound[];
   /** Called before a live night is started; throws when the page must take the failed start
    *  (addendum 005: no game runs without its sound). Left out in tests and in capture. */
   guard?: (world: Readonly<World>) => void;
@@ -354,6 +360,8 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     if (options.gameSounds !== false) stepGame(world, ctx);
     // The cards dealt (M49): read on every tick, because the table's row lives one tick.
     takeDealt(world, ctx);
+    // The loose things (src/sound/things.ts): read on every tick, for the same reason.
+    stepThings(world, ctx, options.thingSounds);
     stepMarks(world, ctx, options.markSounds ?? MARK_SOUNDS);
     stepTalk(world, ctx, tick);
   },
