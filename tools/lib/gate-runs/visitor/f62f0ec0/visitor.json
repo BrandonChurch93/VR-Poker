@@ -1,0 +1,121 @@
+{
+ "when": "Dec 15, 2026, 1:49 AM MT",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "asked": "http://127.0.0.1:45687/?seed=2",
+ "builtFrom": "this tree at f62f0ec0 with changes not committed, built in 1.6 s and served from this machine",
+ "hand": 1,
+ "lineRadius": 0.16,
+ "commitSeconds": 1.2,
+ "httpStatus": 200,
+ "firstViewSeconds": 8.6,
+ "sitButton": {
+  "words": "Sit down",
+  "shown": true,
+  "disabled": false
+ },
+ "seatedSeconds": 17.8,
+ "seed": 2,
+ "standInsDrawn": {
+  "built": [
+   "sal"
+  ],
+  "standIns": 8
+ },
+ "ticks": {
+  "from": 4,
+  "to": 11394
+ },
+ "money": {
+  "before": 800,
+  "after": 800,
+  "held": true
+ },
+ "showdown": null,
+ "keysPressed": [
+  "Space",
+  "Space",
+  "Space",
+  "KeyF",
+  "KeyF",
+  "KeyF"
+ ],
+ "moveKeysPressed": [],
+ "pageErrors": [],
+ "standInsDrawnAtEnd": {
+  "built": [
+   "sal"
+  ],
+  "standIns": 31
+ },
+ "played": [
+  "ante",
+  "check",
+  "keep all five",
+  "check",
+  "call",
+  "call",
+  "show"
+ ],
+ "clip": {
+  "file": "out/work/visitor/hand.mp4",
+  "pictures": 90,
+  "everyTicks": 120,
+  "picturesASecond": 0.5
+ },
+ "passed": true,
+ "whole": true,
+ "steps": [
+  {
+   "tick": 3930,
+   "stage": "ante",
+   "did": "ante: 1 stack carried past the line (stack.You.14)",
+   "plan": "ante"
+  },
+  {
+   "tick": 5008,
+   "stage": "before_draw",
+   "did": "check: Space knocks on the felt",
+   "plan": "check"
+  },
+  {
+   "tick": 6253,
+   "stage": "draw",
+   "did": "keep all five: Space knocks with the free hand while the other holds the cards",
+   "plan": "keep all five"
+  },
+  {
+   "tick": 7321,
+   "stage": "after_draw",
+   "did": "check: Space knocks on the felt",
+   "plan": "check"
+  },
+  {
+   "tick": 8757,
+   "stage": "after_draw",
+   "did": "call: 4 stacks carried past the line (stack.You.12, stack.You.13, stack.You.11, stack.You.10)",
+   "plan": "call"
+  },
+  {
+   "tick": 9581,
+   "stage": "after_draw",
+   "did": "call: 2 stacks carried past the line (stack.You.9, stack.You.8)",
+   "plan": "call"
+  },
+  {
+   "tick": 10114,
+   "stage": "showdown",
+   "did": "show: the cards turned face up with F and laid on the felt",
+   "plan": "show"
+  },
+  {
+   "tick": 11394,
+   "stage": "ante",
+   "did": "the hand is over: hand 2 has started"
+  }
+ ],
+ "console": [
+  "error: A bad HTTP response code (404) was received when fetching the script.",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+ ]
+}

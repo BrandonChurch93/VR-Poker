@@ -1,0 +1,22 @@
+visitor: http://127.0.0.1:45687/?seed=2 (this tree at f62f0ec0 with changes not committed, built in 1.6 s and served from this machine)
+  first view after 8.6 s, seated after 17.8 s (measures of this machine); seed 2
+  tick   3930  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   5008  before_draw: check: Space knocks on the felt
+  tick   6253  draw: keep all five: Space knocks with the free hand while the other holds the cards
+  tick   7321  after_draw: check: Space knocks on the felt
+  tick   8757  after_draw: call: 4 stacks carried past the line (stack.You.12, stack.You.13, stack.You.11, stack.You.10)
+  tick   9581  after_draw: call: 2 stacks carried past the line (stack.You.9, stack.You.8)
+  tick  10114  showdown: show: the cards turned face up with F and laid on the felt
+  tick  11394  ante: the hand is over: hand 2 has started
+  the hand: ante, check, keep all five, check, call, call, show; ticks 4 to 11394; ended by UNKNOWN
+  money: 800 dollars before, 800 after: the same sum
+  keys pressed: Space, KeyF; keys that name a move outright (A, B, D, S, Y, 1 to 5): none
+  page errors: 0
+  the page says of what it draws: {"built":["sal"],"standIns":31}
+  clip: out/work/visitor/hand.mp4, 90 pictures, one every 120 ticks (0.5 a second: a record of the pass, not a film)
+  stills: out/work/visitor/first.png, out/work/visitor/seated.png, out/work/visitor/end.png; state: out/work/visitor/state.before.json, out/work/visitor/state.after.json
+visitor: PASS, one whole hand by mouse hands was played at a build served from this machine (not the live address).
+
+real	19m35.029s
+user	0m46.951s
+sys	0m4.869s

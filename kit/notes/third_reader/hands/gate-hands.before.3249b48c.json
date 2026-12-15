@@ -1,0 +1,397 @@
+{
+ "what": "gate-hands",
+ "seed": 11,
+ "tickHz": 60,
+ "checks": {
+  "skinDeepMm": 4,
+  "thumbSeatMm": 8,
+  "blendInSeconds": 0.12,
+  "returnToleranceMm": 2
+ },
+ "grips": [
+  {
+   "grip": "card fan",
+   "kind": "fan",
+   "measured": false,
+   "pass": false,
+   "why": [
+    "its core grip is the one the hand takes, but the hands' bench holds the bench's stand-in disc for a fan, so hands.checks are not measured on the thing itself (on the stand-in: a finger 11.1 mm deep in the thing (hands.checks.skinDeepMm 4); the grip came in over 13 ticks (hands.checks.blendInSeconds 0.12 is 7 ticks))"
+   ],
+   "numbers": {
+    "benchSize": "the bench's stand-in disc for a fan",
+    "ticks": 232,
+    "ticksHeld": 170,
+    "heldIn": "card fan",
+    "deepestMm": 11.14,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 13,
+    "restFromAimMm": null,
+    "underFeltMm": 0,
+    "handsClearMm": 52.3,
+    "headClearMm": 360.8,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "single card",
+   "kind": "card",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"pinch\", not in its core grip \"single card\" (a generic grip: the named fallback, an open item)",
+    "a finger 9.8 mm deep in the thing (hands.checks.skinDeepMm 4)",
+    "the grip came in over 13 ticks (hands.checks.blendInSeconds 0.12 is 7 ticks)"
+   ],
+   "numbers": {
+    "benchSize": "64 x 0.8 mm, the table's own",
+    "ticks": 213,
+    "ticksHeld": 151,
+    "heldIn": "pinch",
+    "deepestMm": 9.82,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 13,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 123.4,
+    "headClearMm": 354.7,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "banded stack",
+   "kind": "stack",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"pinch\", not in its core grip \"banded stack\" (a generic grip: the named fallback, an open item)"
+   ],
+   "numbers": {
+    "benchSize": "44 x 24.0 mm, not the table's 134 x 6.0 mm",
+    "ticks": 206,
+    "ticksHeld": 144,
+    "heldIn": "pinch",
+    "deepestMm": -0.06,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 134.5,
+    "headClearMm": 354.7,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "roll",
+   "kind": "roll",
+   "measured": false,
+   "pass": false,
+   "why": [
+    "its core grip is the one the hand takes, but the hands' bench holds 40 x 60.0 mm, not the table's 66 x 54.0 mm, so hands.checks are not measured on the thing itself"
+   ],
+   "numbers": {
+    "benchSize": "40 x 60.0 mm, not the table's 66 x 54.0 mm",
+    "ticks": 207,
+    "ticksHeld": 144,
+    "heldIn": "roll",
+    "deepestMm": -0.02,
+    "thumbFromSeatMm": 4.51,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": -2,
+    "handsClearMm": 141,
+    "headClearMm": 355.2,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "whiskey glass",
+   "kind": "glass",
+   "measured": false,
+   "pass": false,
+   "why": [
+    "its core grip is the one the hand takes, but the hands' bench holds 70 x 90.0 mm, not the table's 78 x 85.0 mm, so hands.checks are not measured on the thing itself"
+   ],
+   "numbers": {
+    "benchSize": "70 x 90.0 mm, not the table's 78 x 85.0 mm",
+    "ticks": 241,
+    "ticksHeld": 160,
+    "heldIn": "whiskey glass",
+    "deepestMm": -0.02,
+    "thumbFromSeatMm": 4.09,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": -2,
+    "handsClearMm": 133,
+    "headClearMm": 344,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "whiskey bottle",
+   "kind": "whiskey_bottle",
+   "measured": false,
+   "pass": false,
+   "why": [
+    "its core grip is the one the hand takes, but the hands' bench holds 40 x 40.0 mm, not the table's 92 x 280.0 mm, so hands.checks are not measured on the thing itself (on the stand-in: the thumb 23.5 mm from its seat (hands.checks.thumbSeatMm 8))"
+   ],
+   "numbers": {
+    "benchSize": "40 x 40.0 mm, not the table's 92 x 280.0 mm",
+    "ticks": 241,
+    "ticksHeld": 160,
+    "heldIn": "whiskey bottle",
+    "deepestMm": 0,
+    "thumbFromSeatMm": 23.52,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": -2,
+    "handsClearMm": 130.7,
+    "headClearMm": 342.8,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "beer bottle",
+   "kind": "beer_bottle",
+   "measured": false,
+   "pass": false,
+   "why": [
+    "its core grip is the one the hand takes, but the hands' bench holds 40 x 40.0 mm, not the table's 60 x 230.0 mm, so hands.checks are not measured on the thing itself (on the stand-in: the thumb 23.5 mm from its seat (hands.checks.thumbSeatMm 8))"
+   ],
+   "numbers": {
+    "benchSize": "40 x 40.0 mm, not the table's 60 x 230.0 mm",
+    "ticks": 241,
+    "ticksHeld": 160,
+    "heldIn": "beer bottle",
+    "deepestMm": 0,
+    "thumbFromSeatMm": 23.52,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": -2,
+    "handsClearMm": 130.7,
+    "headClearMm": 342.8,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "bottle opener",
+   "kind": "bottle_opener",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"fist\", not in its core grip \"bottle opener\" (a generic grip: the named fallback, an open item)"
+   ],
+   "numbers": {
+    "benchSize": "40 x 40.0 mm, not the table's 90 x 4.0 mm",
+    "ticks": 241,
+    "ticksHeld": 160,
+    "heldIn": "fist",
+    "deepestMm": -0.13,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 114.3,
+    "headClearMm": 348.8,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "lighter",
+   "kind": "lighter",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"fist\", not in its core grip \"lighter\" (a generic grip: the named fallback, an open item)"
+   ],
+   "numbers": {
+    "benchSize": "40 x 40.0 mm, not the table's 68 x 69.4 mm",
+    "ticks": 241,
+    "ticksHeld": 160,
+    "heldIn": "fist",
+    "deepestMm": -0.13,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 114.3,
+    "headClearMm": 348.8,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "peanut",
+   "kind": "peanut",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"pinch\", not in its core grip \"peanut\" (a generic grip: the named fallback, an open item)"
+   ],
+   "numbers": {
+    "benchSize": "40 x 40.0 mm, not the table's 16 x 12.0 mm",
+    "ticks": 206,
+    "ticksHeld": 144,
+    "heldIn": "pinch",
+    "deepestMm": -0.02,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 136.7,
+    "headClearMm": 353.7,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "dice",
+   "kind": "die",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"pinch\", not in its core grip \"dice\" (a generic grip: the named fallback, an open item)"
+   ],
+   "numbers": {
+    "benchSize": "40 x 40.0 mm, not the table's 16 x 16.0 mm",
+    "ticks": 206,
+    "ticksHeld": 144,
+    "heldIn": "pinch",
+    "deepestMm": -0.02,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 136.7,
+    "headClearMm": 353.7,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "car keys",
+   "kind": "keys",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"fist\", not in its core grip \"car keys\" (a generic grip: the named fallback, an open item)"
+   ],
+   "numbers": {
+    "benchSize": "50 x 16.0 mm, not the table's 90 x 8.0 mm",
+    "ticks": 206,
+    "ticksHeld": 144,
+    "heldIn": "fist",
+    "deepestMm": -0.04,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 118.8,
+    "headClearMm": 344.8,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "lamp chain",
+   "kind": null,
+   "measured": false,
+   "pass": false,
+   "why": [
+    "the hands' bench has no thing for the grip \"lamp chain\" to hold"
+   ],
+   "numbers": {}
+  },
+  {
+   "grip": "ranking card",
+   "kind": "ranking_card",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"pinch\", not in its core grip \"ranking card\" (a generic grip: the named fallback, an open item)",
+    "a finger 10.0 mm deep in the thing (hands.checks.skinDeepMm 4)",
+    "the grip came in over 13 ticks (hands.checks.blendInSeconds 0.12 is 7 ticks)"
+   ],
+   "numbers": {
+    "benchSize": "100 x 1.0 mm, not the table's 105 x 0.8 mm",
+    "ticks": 213,
+    "ticksHeld": 151,
+    "heldIn": "pinch",
+    "deepestMm": 9.99,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 13,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 125,
+    "headClearMm": 356.3,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "house card",
+   "kind": "house_card",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"pinch\", not in its core grip \"house card\" (a generic grip: the named fallback, an open item)",
+    "a finger 12.9 mm deep in the thing (hands.checks.skinDeepMm 4)",
+    "the grip came in over 13 ticks (hands.checks.blendInSeconds 0.12 is 7 ticks)"
+   ],
+   "numbers": {
+    "benchSize": "40 x 40.0 mm, not the table's 190 x 1.0 mm",
+    "ticks": 206,
+    "ticksHeld": 144,
+    "heldIn": "pinch",
+    "deepestMm": 12.88,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 13,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 115.4,
+    "headClearMm": 367.9,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "cigar",
+   "kind": "cigar",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"pinch\", not in its core grip \"cigar\" (a generic grip: the named fallback, an open item)"
+   ],
+   "numbers": {
+    "benchSize": "40 x 40.0 mm, not the table's 18 x 18.0 mm",
+    "ticks": 206,
+    "ticksHeld": 144,
+    "heldIn": "pinch",
+    "deepestMm": -0.02,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 136.7,
+    "headClearMm": 353.7,
+    "lagAfterMm": 0
+   }
+  },
+  {
+   "grip": "cigar cutter",
+   "kind": "cigar_cutter",
+   "measured": true,
+   "pass": false,
+   "why": [
+    "held in the grip \"pinch\", not in its core grip \"cigar cutter\" (a generic grip: the named fallback, an open item)"
+   ],
+   "numbers": {
+    "benchSize": "40 x 40.0 mm, not the table's 60 x 6.0 mm",
+    "ticks": 206,
+    "ticksHeld": 144,
+    "heldIn": "pinch",
+    "deepestMm": -0.02,
+    "thumbFromSeatMm": 0,
+    "blendTicks": 6,
+    "restFromAimMm": 0,
+    "underFeltMm": 0,
+    "handsClearMm": 136.7,
+    "headClearMm": 353.7,
+    "lagAfterMm": 0
+   }
+  }
+ ]
+}

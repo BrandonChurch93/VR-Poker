@@ -102,9 +102,9 @@ export const gateRead = (channels) => {
  * WHAT `npm run sound:takepeak` FAULTS (the lead's ruling of 2:32 PM MT, Dec 2, 2026, on the
  * manager's call M41). The tool plays a take through the page's player, so with the page's guard it
  * is held to the page's two limits:
- *   point 3: the true peak at or under `pageTruePeakMaxDb` (-0.1 dB, decision B74). The take's and
- *     the finished video's number, mix.truePeakMaxDb (-1.0 dB), is where the guard starts to work and
- *     is the mixer's hold; on the page a true peak over it is no fault. It is still printed.
+ *   point 3: the true peak at or under `pageTruePeakMaxDb`. Since the lead's B8041 (2)(b) (Dec 15,
+ *     2026) that is the kit's number, mix.truePeakMaxDb (-1.0 dB), the take's and the finished
+ *     video's; until then it was -0.1 dB (decision B74) and a true peak between the two was no fault.
  *   point 4: no sample over mix.truePeakMaxDb after the guard. A sample over it by no more than
  *     `hairDb` is counted and named and is no fault (decision B199: the fixed curve's own filters
  *     behind the limiter move a sample by about one step of a float; the largest seen is 1e-6 dB).

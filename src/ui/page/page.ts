@@ -189,7 +189,9 @@ export const buildPage = (): PageHandle => {
   const narrow = matchMedia(`(max-width: ${ui.page.phoneMaxWidthPx}px)`);
   const touchOnly = matchMedia("(hover: none) and (pointer: coarse)");
   const headsetBrowser = ui.page.headsetBrowsers.some((name) => navigator.userAgent.includes(name));
-  const isPhone = () => narrow.matches || (touchOnly.matches && !headsetBrowser);
+  // A headset's browser is never a phone's, at any width (the lead's B8044 (7)): its windows can be made narrow,
+  // and the game is played there. What a real headset's browser sends is UNKNOWN; the names are the tuning's.
+  const isPhone = () => !headsetBrowser && (narrow.matches || touchOnly.matches);
   const fit = () => {
     if (state === "first" && isPhone()) set("phone");
     else if (state === "phone" && !isPhone()) set("first");

@@ -1,0 +1,92 @@
+TWO SOUNDS AT A POINT OF A MAN'S ACTION, BEFORE AND AFTER (rule k of the finishing order; the sound's builder's own call).
+MEASURED Dec 15, 2026, 1:55 to 2:03 AM MT. Nobody has listened: every number below is a tool's, not an ear's.
+
+WHAT: src/sound/system.ts MARK_SOUNDS, two rows with a point (`at`) in place of a mark:
+  chair.creak at 0.1 of "lean back" (1.5 s; any man), cigar.draw at 0.05 of "puff his cigar" (2 s; Sal alone).
+  The men's state is read (action, actionSince, actionUntil); no file of the men's is touched.
+
+THE NIGHTS, by nightguard.mjs --seeds N --take-only --stand-up (the list read). The end tick does not move, and the
+other rows equal the old take's one for one (compared by script):
+  seed   rows before -> after   chair.creak   cigar.draw   end tick (both)   minutes
+  1987   3,658 -> 3,763         51            54           122,309           34.0
+  2      2,079 -> 2,149         29            41            71,492           19.9
+  3      3,046 -> 3,154         53            55           101,814           28.3
+  Seed 2 without --stand-up: 2,149 rows (chair.creak Sal 12, Donnie 11, Vince 6; cigar.draw Sal 41); silent
+  lengths 1,992 -> 2,067 (chair.creak 39, cigar.draw 36), end tick 67,059 as before.
+
+THROUGH THE PAGE, by npm run sound:takepeak -- --take FILE --stand-up, each exit 0, 0 too late to start:
+  seed   true peak before -> after   loudness before -> after (LUFS)
+  1987   -1.0202 -> -1.0202 dB       -17.692 -> -17.696
+  2      -1.0347 -> -1.0347 dB       -17.432 -> -17.432
+  3      -1.0843 -> -1.0843 dB       -17.768 -> -17.776
+  No true peak moved; no night moved 0.01 LUFS.
+
+THE FILES (public/audio/manifest.json, the list's own peaks): chair.creak 4 pieces, 0.74 to 0.93 s, peaks -4.2 to
+  -7.2 dB; cigar.draw 3 pieces, 1.15 to 1.48 s, peaks -24.2 to -31.8 dB. The tobacco is very quiet in its file;
+  whether it is heard under the room in the seat is UNKNOWN.
+
+THE LOADER: both ids are of the list's order 2, so their 7 files stand at rank 2, ahead of the 22 files of rank 3,
+  which each come 7 places later (the street's four: 57th to 60th -> 64th to 67th). Last played file 76th -> 83rd;
+  on a line held to 0.35 files a second, 205,714 -> 225,714 ms after the first file.
+
+THE PLAN: src/sound/plan.json 57 -> 55 entries; src/sound/PLAYED.md 32 -> 34 played of 89.
+A headset: UNKNOWN. Nothing is called MET.
+
+THE THREE CLOTHS, BEFORE AND AFTER (the same rule, the same call). MEASURED Dec 15, 2026, 2:42 to 2:52 AM MT, on the
+merge of the joined top 363cec55. Nobody has listened.
+
+WHAT: MARK_SOUNDS rows may name one man (`man`). cloth.wool is Sal's, cloth.leather Vince's, cloth.satin Donnie's:
+  each man's own at 0.1 of "lean in" and at 0.05 of "lean back" (the chair's creak follows at 0.1); Vince's leather
+  at 0.3 of "smooth his jacket". "lean in" alone was tried first: 0 to 2 a night for Sal and Donnie, so not kept alone.
+
+THE NIGHTS (as above; the end tick does not move, the other rows equal one for one by script):
+  seed   rows before -> after   cloth.wool   cloth.leather   cloth.satin
+  1987   3,763 -> 3,831         10           37              21
+  2      2,149 -> 2,193         12           20              12
+  3      3,154 -> 3,229         13           36              26
+  Seed 2 without --stand-up: 2,193; silent lengths 2,067 -> 2,120 (leather 25, satin 21, wool 7), end tick 67,059.
+
+THROUGH THE PAGE (sound:takepeak --stand-up, each exit 0, 0 too late to start): true peak and loudness the same to
+  the fourth decimal before and after: -1.0202 dB / -17.6962 LUFS, -1.0347 / -17.4319, -1.0843 / -17.7763.
+
+THE FILES: four pieces each, 0.84 to 0.92 s, peaks -20.5 to -26.5 dB; the row's gain at the seat about 0.40. By
+  these numbers a cloth peaks near -29 to -35 dB of full scale before the room: whether it is heard is UNKNOWN.
+
+THE LOADER: 12 files more ahead, of the list's order 3, so last: no played file before them moves. Last played
+  file 83rd -> 95th; on a line held to 0.35 files a second, 225,714 -> 260,000 ms; every line but the nine of the
+  opening waits those 12.
+
+THE PLAN: src/sound/plan.json 55 -> 52 entries; src/sound/PLAYED.md 34 -> 37 played of 89.
+
+THE GLASS SET DOWN, BEFORE AND AFTER (the same rule, the same call). MEASURED Dec 15, 2026, 3:14 to 3:22 AM MT, on
+5642754b. Nobody has listened.
+
+WHAT: MARK_SOUNDS row { action "sip", mark "release", id glass.down_felt }: a man's sip ends with his glass let go at
+  its place on the felt. A sip cut short before that mark sounds nothing. Nothing else in src/ names the id; if the
+  table's own things come to sound a glass's landing, this row goes.
+
+THE NIGHTS (as above; the end tick does not move, the other rows equal one for one by script):
+  seed   rows before -> after   glass.down_felt (Donnie, Vince, Sal)
+  1987   3,831 -> 3,867         36 (26, 8, 2)
+  2      2,193 -> 2,217         24 (19, 4, 1)
+  3      3,229 -> 3,262         33 (26, 6, 1)
+  Seed 2 without --stand-up: 2,217; silent lengths 2,120 -> 2,135 (15), end tick 67,059.
+
+THROUGH THE PAGE (sound:takepeak --stand-up, each exit 0, 0 too late to start):
+  seed   true peak before -> after   loudness before -> after (LUFS)
+  1987   -1.0202 -> -1.0202 dB       -17.6962 -> -17.7158
+  2      -1.0347 -> -1.0347 dB       -17.4319 -> -17.4627
+  3      -1.0843 -> -1.0843 dB       -17.7763 -> -17.7973
+  No true peak moved. Each night reads 0.02 to 0.03 LUFS lower with the glass in it. Why lower, with sound added:
+  not measured; my reading is the measure's gate (a stretch that was under the gate now counts, and it is quieter
+  than the night's mean).
+
+THE FILES: four pieces, 0.41 to 0.46 s, peaks -1.7 to -4.2 dB; the row's gain at the seat about 0.35.
+
+THE LOADER: glass.down_felt is of the list's order 2: four files more at rank 2, the files of rank 3 each four
+  places later (the street's four: 64th to 67th -> 68th to 71st). Last played file 95th -> 99th; on a line held to
+  0.35 files a second, 260,000 -> 271,429 ms. Two rows of tests/livesound.loader.test.ts that used glass.down_felt
+  as "a sound of rank 2 that nothing plays yet" now use peanut.crack (four pieces, order 2, nothing plays it); the
+  rows' numbers are the same (the asked piece 14,286 ms from the asking, all four 22,857 ms).
+
+THE PLAN: src/sound/plan.json 52 -> 51 entries; src/sound/PLAYED.md 37 -> 38 played of 89.

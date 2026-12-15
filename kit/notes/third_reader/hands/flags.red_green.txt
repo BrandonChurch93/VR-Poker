@@ -1,0 +1,11 @@
+tests/hands.flags.test.ts, red first (MEASURED, Dec 15, 2026, 1:38 AM MT)
+RED: src/hands/grips.ts as on 3249b48c, rest of the tree at 16995933fa:
+     × no call of standIn under src/hands has an id that is not one plain string 14ms
+     × the two generic grips are flagged by name, each in a call of its own 1ms
+     ✓ the reader itself: the call as it stood on 3249b48c is caught, a plain one is not 1ms
++   "src/hands/grips.ts:419: standIn(name === \"pinch\" ? \"hands.grip.pinch\" : \"hands.grip.fist\");",
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+GREEN: src/hands/grips.ts as on 16995933fa:
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
