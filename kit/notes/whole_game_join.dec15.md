@@ -26,3 +26,13 @@
 - The joiner's line at c709d709, MEASURED one file at a time: capture.headset.seatagain 1 of 1, copy.seated 3 of 3, page.test 18 of 18, page.b3635-reload 5 of 5 (511 s; 1 and 2 frames against a bar of 15), engine.headset 8 of 8.
 - tests/tools.media on 07307998 in a sparse tree, same hour: the clip row red with "Only 1.6 GB of disk is free": red before, the machine's.
 - Running: 61 focus files on the candidate in two streams.
+
+## 2:18 AM MT: the top pushed at 363cec55
+- MEASURED: agent/whole-game-upper = 363cec5548a8cef319a9630378435fa20ae84ebd, a fast-forward of 3249b48c. In it: sound e08e3003 and a91d8914, light abeca49ab0 and e0404240cf, men df07a046d, second table 699c4ad6, third reader 736e347956, shop 1266336a, the joiner's a13a5f88. No first-table commit: 3fb703e1a9 reddened tests/men.followhand (3 rows) and its builder asked to wait for his one commit.
+- MEASURED on it: make-parts --check exit 0; npm run parts 1,383 of 1,838; 77 test files one at a time, 75 exit 0, 836 tests passed, 2 failed (tests/scene.donnie.mouth-inside film lower row, old; tests/tools.media clip row, the machine's free disk: it asks 5 GB).
+
+## 2:34 AM MT: the next candidate at 4095b489
+- MEASURED: scratch/joiner-n3-candidate = 4095b489ebf55e32a8c7ff3943dd9f64dc86f718, on 363cec55 by true merges: joiner's phone line 7a58d3c3, sound 8bcc9e73 and 555d84b4, third reader 26003dc559, gates fcfa6da0, light df421a482b and 90dcba686a, shop 3b64129b, men 2840985bd, Donnie's head 25e834f64, second table ba229385; then the two PLAYED files made again by their tool in the full tree.
+- MEASURED on it: build exit 0; make-parts --check exit 0 (1838 parts, 441 stand-ins); npm run parts 1,397 of 1,838 (hands 15/27, shop 32/38).
+- MEASURED, B8044 (7) red first at ac0ffc6c: tests/page.test.ts 1 failed, 18 passed (the new headset-name row).
+- Running: 103 test files on 4095b489 in two streams. A headset: UNKNOWN.
