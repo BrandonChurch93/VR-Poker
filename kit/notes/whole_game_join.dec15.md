@@ -36,3 +36,15 @@
 - MEASURED on it: build exit 0; make-parts --check exit 0 (1838 parts, 441 stand-ins); npm run parts 1,397 of 1,838 (hands 15/27, shop 32/38).
 - MEASURED, B8044 (7) red first at ac0ffc6c: tests/page.test.ts 1 failed, 18 passed (the new headset-name row).
 - Running: 103 test files on 4095b489 in two streams. A headset: UNKNOWN.
+
+## 3:18 AM MT: the top pushed at 4095b489
+- MEASURED: agent/whole-game-upper = 4095b489ebf55e32a8c7ff3943dd9f64dc86f718, a fast-forward of 363cec55; approved guard 0 lines, 15 OK.
+- MEASURED on it, full tree, one file at a time: 103 test files, 101 exit 0; 1,084 tests passed, 2 failed, both old: tests/scene.donnie.mouth-inside (film lower row, 0.63 against 0.58), tests/tools.media (clip row: 1.4 GB free, it asks 5; the machine's). page.test 19 of 19 (red first at ac0ffc6c: 1 failed, 18 passed), page.b3635-reload 5 of 5, engine.headset 8 of 8.
+- MEASURED: parts that pass 1,397 of 1,838.
+- Not joined: Donnie's head's register offer dec71767d (reddens 1 row of tests/scene.men.heads; B480 (5) against B8030; put to the lead). No first-table commit, by his word.
+
+## 3:21 AM MT: the second candidate at 0bf23010
+- MEASURED: scratch/joiner-n4-candidate = 0bf23010ad1a36aade261975d4a207d1e54dc900, on 4095b489 by true merges: third reader 69ca4b9d46, shop 86a1205c, men 8af901c35 and 693e41985, gates 6efc9522, Donnie's head 29a114783, second table 3d36a079, sound 5642754b; the two PLAYED files made again.
+- Register joins: the shop's and the gates' met two merge bases; the one row both sides differed in was code.made-up-player, where their side equalled 363cec55's row and ours holds it plus one history line: ours kept. src/sound/PLAYED.md conflicted at the sound's join: taken as the sound's, then made again by its tool.
+- MEASURED on it: build exit 0; make-parts --check exit 0 (1838 parts, 374 stand-ins); parts that pass 1,464 of 1,838 (sal 310, vince 175, donnie 200, room 17, table 29, hands 16, shop 34, code 7, sound 676).
+- Running: 113 test files in two workers from one queue. A headset: UNKNOWN.
