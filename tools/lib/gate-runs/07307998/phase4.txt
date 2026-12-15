@@ -1,0 +1,47 @@
+PASS  the approved pictures: 15 of 15 files match the manifest and git sees no change
+FAIL  the parts check, unit room: built with no stand-in left: `node tools/parts.mjs --unit room --standins <the seat's standins view>` exit 1. Parts, room: FAIL, 0 of 17 parts pass. Record: out/work/gate/phase4.parts.room.json standins view: 852699 of 921600 pixels flagged (92.52 in a hundred)
+FAIL  the parts check, unit table: built with no stand-in left: `node tools/parts.mjs --unit table --standins <the seat's standins view>` exit 1. Parts, table: FAIL, 28 of 30 parts pass. Record: out/work/gate/phase4.parts.table.json standins view: 852699 of 921600 pixels flagged (92.52 in a hundred)
+FAIL  the parts check, unit hands: built with no stand-in left: `node tools/parts.mjs --unit hands --standins <the seat's standins view>` exit 1. Parts, hands: FAIL, 12 of 27 parts pass. Record: out/work/gate/phase4.parts.hands.json standins view: 852699 of 921600 pixels flagged (92.52 in a hundred)
+FAIL  the parts check, unit vince: built with no stand-in left: `node tools/parts.mjs --unit vince --standins <the seat's standins view>` exit 1. Parts, vince: FAIL, 0 of 263 parts pass. Record: out/work/gate/phase4.parts.vince.json standins view: 852699 of 921600 pixels flagged (92.52 in a hundred)
+FAIL  the parts check, unit donnie: built with no stand-in left: `node tools/parts.mjs --unit donnie --standins <the seat's standins view>` exit 1. Parts, donnie: FAIL, 0 of 274 parts pass. Record: out/work/gate/phase4.parts.donnie.json standins view: 852699 of 921600 pixels flagged (92.52 in a hundred)
+FAIL  a comparison image for every key in `keys`: 0 of 14 keys have a committed comparison image; none for P1, P2, P3, F1, F2, F3, L, V1, V2, V3, T, H3, H4, H5
+NOT MEASURED  the every-tick hand check, core grip "card fan": its core grip is the one the hand takes, but the hands' bench holds the bench's stand-in disc for a fan, so hands.checks are not measured on the thing itself (on the stand-in: a finger 11.1 mm deep in the thing (hands.checks.skinDeepMm 4); the grip came in over 13 ticks (hands.checks.blendInSeconds…
+FAIL  the every-tick hand check, core grip "single card": held in the grip "pinch", not in its core grip "single card" (a generic grip: the named fallback, an open item); a finger 9.8 mm deep in the thing (hands.checks.skinDeepMm 4); the grip came in over 13 ticks (hands.checks.blendInSeconds 0.12 is 7 ticks)
+FAIL  the every-tick hand check, core grip "banded stack": held in the grip "pinch", not in its core grip "banded stack" (a generic grip: the named fallback, an open item)
+NOT MEASURED  the every-tick hand check, core grip "roll": its core grip is the one the hand takes, but the hands' bench holds 40 x 60.0 mm, not the table's 66 x 54.0 mm, so hands.checks are not measured on the thing itself
+NOT MEASURED  the every-tick hand check, core grip "whiskey glass": its core grip is the one the hand takes, but the hands' bench holds 70 x 90.0 mm, not the table's 78 x 85.0 mm, so hands.checks are not measured on the thing itself
+NOT MEASURED  the every-tick hand check, core grip "whiskey bottle": its core grip is the one the hand takes, but the hands' bench holds 40 x 40.0 mm, not the table's 92 x 280.0 mm, so hands.checks are not measured on the thing itself (on the stand-in: the thumb 23.5 mm from its seat (hands.checks.thumbSeatMm 8))
+NOT MEASURED  the every-tick hand check, core grip "beer bottle": its core grip is the one the hand takes, but the hands' bench holds 40 x 40.0 mm, not the table's 60 x 230.0 mm, so hands.checks are not measured on the thing itself (on the stand-in: the thumb 23.5 mm from its seat (hands.checks.thumbSeatMm 8))
+FAIL  the every-tick hand check, core grip "bottle opener": held in the grip "fist", not in its core grip "bottle opener" (a generic grip: the named fallback, an open item)
+FAIL  the every-tick hand check, core grip "lighter": held in the grip "fist", not in its core grip "lighter" (a generic grip: the named fallback, an open item)
+FAIL  the every-tick hand check, core grip "peanut": held in the grip "pinch", not in its core grip "peanut" (a generic grip: the named fallback, an open item)
+FAIL  the every-tick hand check, core grip "dice": held in the grip "pinch", not in its core grip "dice" (a generic grip: the named fallback, an open item)
+FAIL  the every-tick hand check, core grip "car keys": held in the grip "fist", not in its core grip "car keys" (a generic grip: the named fallback, an open item)
+NOT MEASURED  the every-tick hand check, core grip "lamp chain": the hands' bench has no thing for the grip "lamp chain" to hold
+FAIL  the every-tick hand check, core grip "ranking card": held in the grip "pinch", not in its core grip "ranking card" (a generic grip: the named fallback, an open item); a finger 10.0 mm deep in the thing (hands.checks.skinDeepMm 4); the grip came in over 13 ticks (hands.checks.blendInSeconds 0.12 is 7 ticks)
+PASS  the fan of five in the hand: no finger deeper than the skin gives, no card through the palm: 2 of 2 passed: the card fan held up, the rows for 0.2 rad from one card to the next: the clay rests on the cards (B417, 2c) the thumb's pad is 0 to 0.5 mm in the face of the top card and the index 0 to 0.5 mm in th…
+PASS  the loose-things test: nothing passes through the table, a wall, a man or the floor, and nothing rests in the air, on any tick: 1 of 1 passed: 10,000 ticks of scripted knocking, throwing and dropping lets nothing pass through the table, a wall, a man or the floor, and nothing rest in the air, on any tick
+PASS  the loose-things test: the same seed gives the same end state: 1 of 1 passed: 10,000 ticks of scripted knocking, throwing and dropping gives the same end state from the same seed twice, and another from another seed
+PASS  the loose-things test: exactly 52 cards: 1 of 1 passed: 10,000 ticks of scripted knocking, throwing and dropping still holds exactly 52 cards, each one once
+PASS  faces, section 9: every row has a performance file and its shapes are shapes of its man (faces.shapes): 657 of 657 rows
+NOT MEASURED  faces, section 9: every shape of Sal's files exists on Sal's head: out/work/look/ict_facekit/sal-head.film.glb is not built on this machine
+NOT MEASURED  faces, section 9: every shape of Vince's files exists on Vince's head: no head is named for Vince yet (HEADS in pipeline/faces/faces.mjs)
+NOT MEASURED  faces, section 9: every shape of Donnie's files exists on Donnie's head: no head is named for Donnie yet (HEADS in pipeline/faces/faces.mjs)
+NOT MEASURED  faces, section 9: closures reached: 0 of 0 = null (min 0.98); 0 voiced line(s) on checked timing; 0 on timing that did not pass the check (left out, not final); 598 with no head
+NOT MEASURED  faces, section 9: lip-to-teeth sounds reached, by height on the mesh: 0 of 0 = null (min 0.95); on 0 of them the lips were also shut. Read on the mesh by height only: the top of the lower lip stands at or above the edge of the upper teeth. This does not prove the lip touches the teeth. Whether the head's F shape touches the tee…
+NOT MEASURED  faces, section 9: the jaw follows the loudness: 0 of 0 lines at or over 0.5 = null; lowest null, median null
+NOT MEASURED  faces, section 9: nothing past the top of a shape's range: top value null (max 1)
+PASS  faces, section 9: after stepping every closure still has its step: 644 closures in 657 files, each start of the line on the step grid tried (4)
+PASS  faces, section 9: the same input gives the same file: 657 rows made again in memory, each the same bytes as its file
+PASS  faces, section 9: the lids close fully in every blink: 1 of 1 passed: blinks every blink shuts the lids fully for a whole step, and goes through a line that holds the eyes wide
+PASS  faces, section 9: the same seed and the same input give the same faces, tick for tick: 4 of 4 passed: the live layer's numbers come from config.faces.live the same seed and input give the same faces as before the move, tick for tick, byte for byte; the same seed and input give the same faces tick for…
+PASS  faces, section 9: every frequent action has its variants (section 4): 1 of 1 passed: the men: what they do each frequent action has at least acting.actionVariantsMin performances, and no man does one the same way twice running
+FAIL  faces, section 9: every action of section 4 exists for Sal: 0 of 90 action parts of Sal pass the parts check (node tools/parts.mjs --unit sal)
+FAIL  faces, section 9: every action of section 4 exists for Vince: 0 of 82 action parts of Vince pass the parts check (node tools/parts.mjs --unit vince)
+FAIL  faces, section 9: every action of section 4 exists for Donnie: 0 of 79 action parts of Donnie pass the parts check (node tools/parts.mjs --unit donnie)
+NOT MEASURED  faces, section 9: no hand passes through what it holds, and no tooth, tongue or eyeball through lips, cheeks or lids: this gate knows no tool of the repo that reads these with a bar on every man's built head and hands; `faces check` prints what it can run above
+Phase 4 gate: FAIL, 31 of 42 lines not passed: 17 FAIL, 14 NOT MEASURED.
+
+real	3m58.528s
+user	4m27.181s
+sys	0m7.130s
