@@ -96,4 +96,47 @@ F436. (i) The S needed lies between 0.2 and 0.8 on all three
    whole lightness hfShadow is 0 on over half of the twin's px
    and over 0 on over half of Z's (1 in 2).
 
+## [5:50 PM MT: the tool home; F436; the gate CAN make the under, NOT OUT]
+
+b8017.felt.py ran once, exit 0, by file
+   (b8017_felt.rest.reads.json): the under's box at rest, 138
+   px, before tone, scale one (on rough NOT CHECKED).
+THE LIGHT (px over graded paint) on the twin's under: 0.4353,
+   0.3374, 0.2301; over its red 1, 0.775, 0.529; on Z 1, 0.776,
+   0.528; the lamp's colour over its red 1, 0.791, 0.540. The
+   light on the under HAS the lamp's colour (within 0.016), so a
+   term of paint times lamp lifts the three channels alike: the
+   gate fits the grey lift by its colour.
+THE LIFT, the stills over the sum: 1.1326, 1.1347, 1.1324 as
+   drawn; 1.0883, 1.0888, 1.0848 with the lip knee undone at
+   mask 1 on both. The share of Z's px the gate must add: 0.117,
+   0.119, 0.117 (0.081, 0.082, 0.078 with the knee undone). The
+   most it can add at S = 1: 0.285, 0.290, 0.291 of Z's px. So S
+   needed, if it adds nothing on the twin: 0.41, 0.41, 0.40 as
+   drawn; 0.29, 0.28, 0.27 with the knee undone.
+hfShadow: the px's WHOLE lightness is 0.282, 0.321, 0.381 on the
+   twin (10th, median, 90th) and 0.203, 0.263, 0.326 on Z; the
+   gate closes at 0.24. By the WHOLE lightness hfShadow is 0 on
+   every px of the twin, and over 0 on 37 in 100 of Z's px, its
+   median 0. The gate reads the DIRECT part alone, which is less
+   than the whole: the true hfShadow is that or more. By hand: S
+   of 0.27 to 0.41 wants hfShadow that high or higher, so a
+   direct lightness on Z's under of 0.16 to 0.14 or less, where
+   the whole is 0.26: the direct diffuse at most 0.62 to 0.54 of
+   the whole there, and less where the other caps are under 1.
+SO: the felt lamp's gate CAN make the under and is NOT OUT. By
+   its form it opens wider on Z's darker paint; by its colour it
+   gives one lift in three channels, as the stills show; by its
+   size it reaches the lift only if well under two thirds of the
+   under's light is direct, which no file of mine holds for
+   rough. It is 'can', not 'does'. The lip knee is grey too and
+   carries 0.04 of the 0.13 at scale one (the two lifts above).
+WHAT WOULD TELL, none begun: by file, my kept felt-at-0 reads
+   (b7863_felt0.*.reads.json: which head and tier they hold is
+   NOT READ now); a START, NOT ASKED: Z and the twin on rough
+   with the felt at 0.
+F436. (i) STOOD (0.27 to 0.41). (ii) STOOD (0.775, 0.529 beside
+   0.791, 0.540). (iii) STOOD for the twin (0 on all); FELL for
+   Z (over 0 on 37 in 100, not over half).
+
 No bar MET. Nothing named, offered or laid.

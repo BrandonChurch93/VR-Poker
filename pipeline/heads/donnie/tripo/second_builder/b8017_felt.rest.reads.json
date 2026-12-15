@@ -1,0 +1,218 @@
+{
+ "what": "B8017 4 (b): the felt lamp's gate laid in my sum for the under's box at rest; scale one; S by place NOT READ",
+ "px": 138,
+ "as drawn": {
+  "the twin's px before tone, median r, g, b; Z's": [
+   [
+    0.5799,
+    0.2627,
+    0.1441
+   ],
+   [
+    0.2983,
+    0.2642,
+    0.1458
+   ]
+  ],
+  "the graded paint, median r, g, b: the twin; Z": [
+   [
+    1.3322,
+    0.7787,
+    0.6263
+   ],
+   [
+    0.6062,
+    0.692,
+    0.5607
+   ]
+  ],
+  "the light = px over graded paint, r, g, b: on the twin; on Z; each over its red; the lamp's colour over its red": [
+   [
+    0.4353,
+    0.3374,
+    0.2301
+   ],
+   [
+    0.4921,
+    0.3818,
+    0.26
+   ],
+   [
+    1.0,
+    0.775,
+    0.5286
+   ],
+   [
+    1.0,
+    0.7758,
+    0.5283
+   ],
+   [
+    1.0,
+    0.7913,
+    0.5395
+   ]
+  ],
+  "Z over the twin by the stills, median r, g, b; by the sum; THE LIFT = stills over sum": [
+   [
+    0.5136,
+    1.0084,
+    1.0138
+   ],
+   [
+    0.4535,
+    0.8887,
+    0.8953
+   ],
+   [
+    1.1326,
+    1.1347,
+    1.1324
+   ]
+  ],
+  "the share of Z's px the gate must add, by channel (1 - 1 / lift)": [
+   0.117,
+   0.1187,
+   0.1169
+  ],
+  "the most the gate can add at S = 1, as a share of Z's px, by channel (graded paint * lamp * 0.14 / px)": [
+   0.2845,
+   0.2901,
+   0.2905
+  ],
+  "so the S it needs, by channel (if it adds nothing on the twin)": [
+   0.4114,
+   0.4092,
+   0.4024
+  ],
+  "the px's WHOLE lightness before tone (10th, median, 90th): the twin; Z": [
+   [
+    0.2824,
+    0.3205,
+    0.3809
+   ],
+   [
+    0.203,
+    0.2629,
+    0.326
+   ]
+  ],
+  "hfShadow as the WHOLE lightness gives it (median; in 100 of px where it is over 0): the twin; Z": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    37.0
+   ]
+  ]
+ },
+ "the lip knee undone at mask 1 on both": {
+  "the twin's px before tone, median r, g, b; Z's": [
+   [
+    0.582,
+    0.263,
+    0.1447
+   ],
+   [
+    0.2983,
+    0.2642,
+    0.1458
+   ]
+  ],
+  "the graded paint, median r, g, b: the twin; Z": [
+   [
+    1.3322,
+    0.7787,
+    0.6263
+   ],
+   [
+    0.6062,
+    0.692,
+    0.5607
+   ]
+  ],
+  "the light = px over graded paint, r, g, b: on the twin; on Z; each over its red; the lamp's colour over its red": [
+   [
+    0.4369,
+    0.3378,
+    0.231
+   ],
+   [
+    0.4921,
+    0.3818,
+    0.26
+   ],
+   [
+    1.0,
+    0.7732,
+    0.5287
+   ],
+   [
+    1.0,
+    0.7758,
+    0.5283
+   ],
+   [
+    1.0,
+    0.7913,
+    0.5395
+   ]
+  ],
+  "Z over the twin by the stills, median r, g, b; by the sum; THE LIFT = stills over sum": [
+   [
+    0.4935,
+    0.9676,
+    0.9712
+   ],
+   [
+    0.4535,
+    0.8887,
+    0.8953
+   ],
+   [
+    1.0883,
+    1.0888,
+    1.0848
+   ]
+  ],
+  "the share of Z's px the gate must add, by channel (1 - 1 / lift)": [
+   0.0811,
+   0.0815,
+   0.0782
+  ],
+  "the most the gate can add at S = 1, as a share of Z's px, by channel (graded paint * lamp * 0.14 / px)": [
+   0.2845,
+   0.2901,
+   0.2905
+  ],
+  "so the S it needs, by channel (if it adds nothing on the twin)": [
+   0.2852,
+   0.281,
+   0.2691
+  ],
+  "the px's WHOLE lightness before tone (10th, median, 90th): the twin; Z": [
+   [
+    0.2824,
+    0.3214,
+    0.4138
+   ],
+   [
+    0.203,
+    0.2629,
+    0.326
+   ]
+  ],
+  "hfShadow as the WHOLE lightness gives it (median; in 100 of px where it is over 0): the twin; Z": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    37.0
+   ]
+  ]
+ }
+}
