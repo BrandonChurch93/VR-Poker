@@ -210,7 +210,7 @@ export const PLACES: Place[] = [
       // PILES_APART (see there): as read from T, [-0.32, 0.298], [-0.27, 0.344] and the roll [-0.172, 0.292].
       { kind: "stack", at: [-0.3313, 0.2845], yaw: 0 },
       { kind: "stack", at: [-0.2555, 0.3535], yaw: deg(15) },
-      { kind: "roll", at: [-0.1608, 0.292], yaw: 0 },
+      { kind: "roll", at: [-0.1558, 0.292], yaw: 0 },
     ],
   },
   {
@@ -293,7 +293,7 @@ export const PLACES: Place[] = [
       // The men's resting pads (tests/men.resthands) stand 4 mm outside both, where [-0.416, 0.026] left 1 mm.
       { kind: "stack", at: [-0.4115, 0.0305], yaw: deg(90) },
       { kind: "stack", at: [-0.325, 0.088], yaw: deg(105) },
-      { kind: "roll", at: [-0.272, 0.008], yaw: 0 },
+      { kind: "roll", at: [-0.2655, 0.008], yaw: 0 },
     ],
   },
   {
@@ -311,10 +311,14 @@ export const PLACES: Place[] = [
       // at [0.429, 0.084] stood 17.7 mm under them (here 9 mm outside, so its turn is 6 degrees); his thrown
       // cards cross x 0.32 to 0.41 at z -0.11 to 0.03, 84 to 240 mm up (MEASURED, night.later seed 1987, tick
       // 62395: a pile 27 high at [0.343, -0.0335] had his cards fly through it), so both begin at z 0.007; the
-      // bottle is 11 mm off, the roll 8.5.
-      { kind: "stack", at: [0.324, 0.074], yaw: deg(90) },
-      { kind: "stack", at: [0.406, 0.084], yaw: deg(96) },
-      { kind: "roll", at: [0.462, -0.012], yaw: 0 },
+      // bottle is 9 mm off. The roll: see PILES_APART (a roll is a box from above), 7 mm from T's on Sal's side.
+      // THE BOWL'S ROOM (Dec 15, 2026): with the first pile at [0.324, 0.074] and the second at [0.406, 0.084]
+      // turned 6 degrees, the peanut bowl Sal serves had 6.4 mm of room at (0.21, 0.13), against the die, where
+      // LANDING.clearM asks 10 (tests/table.landing, red). So the first lies 9.5 mm toward his seat and the
+      // second 1 mm, turned 3 degrees to stay off his pads: the bowl lands at (0.22, 0.13) with 12.7 mm.
+      { kind: "stack", at: [0.3335, 0.074], yaw: deg(90) },
+      { kind: "stack", at: [0.407, 0.084], yaw: deg(93) },
+      { kind: "roll", at: [0.462, -0.019], yaw: 0 },
     ],
   },
   {
@@ -411,6 +415,13 @@ export const rowPlace = (name: SeatName, slot: number): Flat => {
  * rows, and the group's middle inside seat.layoutToleranceM of T's place (tests/table.layout). Found by search,
  * not by eye: the player's first pile 17.6 mm and second 17.3, his roll 11.2; Sal's 5.5 and 8.0; Vince's 21.0
  * and 20.5, his roll 3.0; Donnie's second 43.2, his roll 15.5. The turns are T's. Headset: UNKNOWN.
+ * A ROLL IS A BOX FROM ABOVE (Dec 15, 2026). It lies on its side, 66 mm long and 54 across: that search read it
+ * as a round of 33 mm, which leaves its four corners out, and with the piles moved off the men's resting hands
+ * Donnie's second pile lay 0.9 mm in his roll's corner (tests/table.audit, red: 2.9 mm with that stack's
+ * scatter; with the worst of a pile's scatter and turn: Donnie's 3.9 mm in, Vince's 3.9, the player's 2.8,
+ * Sal's 9.0 clear). So the three rolls lie 5 to 7 mm on: the player's at x -0.1558, Vince's at x -0.2655,
+ * Donnie's at z -0.019; each then 2 mm or more clear of its seat's piles at the worst of their scatter
+ * (tests/table.pilesapart, the roll's row).
  */
 /** Where a seat's money lies: the two stack spots and the roll spot of its place in T. */
 export const moneySpots = (name: SeatName): { stacks: PartSpot[]; roll: PartSpot } => {

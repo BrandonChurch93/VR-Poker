@@ -15,7 +15,7 @@ import { config } from "../src/core/config";
 import { emptyWorld, type Thing, type World } from "../src/core/world";
 import { SEAT_NAMES, setPictureT } from "../src/scenes/table";
 import { footprintOf, gapBetween } from "../src/scenes/table/landing";
-import { kindOf, qLying } from "../src/scenes/table/kinds";
+import { kindOf, qLying, yawOf as yawOfQ } from "../src/scenes/table/kinds";
 import { LINE, ROWS, TABLE, rowPlace } from "../src/scenes/table/layout";
 import { makeMoney, pilesApart } from "../src/scenes/table/money";
 import { readTheList } from "../src/sound/testing/listread";
@@ -211,6 +211,36 @@ describe("a seat's two piles lie apart and clear of what else T lays (B8025 4 i)
       expect(near[0]![1], `${seat}: ${near[0]![0]}`).toBeGreaterThanOrEqual(CLEAR_M);
     }
     console.log(lines.join("\n"));
+  });
+
+  // A ROLL IS A BOX FROM ABOVE (Dec 15, 2026): it lies on its side, 66 mm long and 54 across. `footprintOf`
+  // gives a roll a round, which leaves its four corners out, so the row above passed with Donnie's second pile
+  // 0.9 mm in his roll's corner (tests/table.audit read it: 2.9 mm). Each seat's roll is read here as its box.
+  it(`T's lay with ${MORE} more stacks at each seat: its roll, read as the box it is from above, is ${CLEAR_M * 1000} mm or more from every stack of its two piles`, () => {
+    const size = kindOf("roll").size;
+    const lines: string[] = [];
+    for (const seat of SEAT_NAMES) {
+      const world = emptyWorld(config, config.seed);
+      setPictureT(world.things);
+      makeMoney(world.things, seat, MORE, 0);
+      const list = world.things.list.filter((t) => t.where === "table");
+      const roll = list.find((t) => t.kind === "roll" && t.owner === seat)!;
+      expect(roll, `${seat}'s roll lies on the table`).toBeDefined();
+      // lying along x as the layout lays it (its turn is 0 at every seat): the box's four corners
+      expect(Math.abs(Math.sin(yawOfQ(roll.q))), `${seat}'s roll lies along x`).toBeLessThan(1e-6);
+      const box: Flat[] = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([x, z]) => [roll.p[0] + (x! * size[0]) / 2, roll.p[2] + (z! * size[2]) / 2] as Flat);
+      let least = Infinity;
+      let n = 0;
+      for (const s of list) {
+        if (s.kind !== "stack" || s.owner !== seat) continue;
+        n++;
+        const o = footprintOf(s).map((c) => [c[0], c[1]] as Flat);
+        least = Math.min(least, shared(o, box) > 0 ? 0 : gapBetween(o, box));
+      }
+      lines.push(`${seat}: ${n} stacks, the nearest ${(least * 1000).toFixed(1)} mm from the roll's box`);
+      expect(least, `${seat}: a stack of its piles to its roll's box`).toBeGreaterThanOrEqual(CLEAR_M);
+    }
+    console.log(`[piles apart] the rolls as boxes: ${lines.join("; ")}`);
   });
 });
 
