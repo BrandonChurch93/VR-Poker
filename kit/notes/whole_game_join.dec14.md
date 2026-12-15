@@ -1698,3 +1698,21 @@ f5509995bc77: none moved. / free 1,687 MB each time (floor 1,640); chain 26565 a
 No word of the lead's since B8016 (5:43 PM); no mail of the reader's since his 7:23:13 PM line.
 Unanswered so far: (1959), (1960), (1961), (1963), (1964). No start made; none granted. STANDING:
 nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
+
+## Clock read 7:55:11 PM MT, Dec 14 — a watch cell of mine was cut at about 7:47 PM; state read; the watch, none moved; the reader's line of 7:53:07 PM, no new red
+
+A waiting cell of mine was ended from outside ("aborted") between 7:44:02 and 7:48:16 PM; it held a
+wait and one ls-remote, nothing else. State read after it, 7:48:16 PM: / 1,685 MB free; MemAvailable
+6,356 MB; the standing tree at 07307998, status 0; the notes tree at 4776f5f9da3c, status 0, equal to
+the remote; chain 26565 and vite 1382 alive; 0 chrome; 0 test runs. Nothing of mine was lost.
+The watch, MEASURED by ls-remote at 7:44:02, 7:48:16, 7:51:44 and 7:55:06 PM: both tops 07307998cb2e;
+men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page-built 0e46adbc9eb7; my scratch branch
+f5509995bc77: none moved. / free 1,687 MB at 7:44:02 PM, 1,685 MB from 7:48:16 PM on (floor 1,640):
+2 MB less, what took them NOT READ.
+Third reader, HIGH for his cut only, his clock 7:53:07 PM, STATED by him: his session was cut between
+7:47:57 and 7:52:57 PM; his runner was not touched; no number changes. 207 turns ended; film red 207 of
+207; rough red 12 of 207 (the same twelve turns); B754 headset row FELL ONCE (turn 107); the afterAll
+hook FELL ONCE (turn 122); no second fall of either. Turn 206: rough green 4.47, film red 62.39, reload
+file 481 s. Turn 207: rough green 4.67, film red 60.89, reload file 481 s. With his whole: rough 208 =
+196 green, 12 red; film red 208 of 208. None called MET. No new red: notes only, no answer owed.
+No word of the lead's since B8016 (5:43 PM). No start made; none granted.
