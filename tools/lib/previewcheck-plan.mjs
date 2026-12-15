@@ -6,6 +6,16 @@
 export const PASS = "PASS";
 export const FAIL = "FAIL";
 export const NONE = "NOT MEASURED";
+/** The names of the lines, in the kit's words and in the order they are printed. */
+export const NAMES = [
+  "frames equal length times rate",
+  "H.264 with AAC",
+  "plays on a phone",
+  "captions on",
+  "the mixed sound of its take",
+  "one whole hand with banter and several gags",
+  "made at the preview tier and at `formats.preview`; 2 to 4 minutes",
+];
 /** "several gags" (kit/08, Phase 7): read as three or more. The kit gives no number; this is the gates builder's reading. */
 export const SEVERAL = 3;
 const line = (state, name, words) => ({ state, name, words });

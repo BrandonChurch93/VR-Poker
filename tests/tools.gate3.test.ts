@@ -22,6 +22,29 @@ describe("gate3: asked-for files by their names in export.files", () => {
     expect(ok.status).toBe("pass");
     expect((g.keptLine([], cfg, "noSuchName") as Line).status).toBe("fail");
   });
+  it("the last preview of a whole hand: seven lines by the kit's words; none tracked fails each, and a phone is never PASS", () => {
+    type Row = [string, Line];
+    const none: Row[] = g.previewCheckLines([], cfg, () => []);
+    expect(none.length).toBe(7);
+    expect(none.every(([, r]) => r.status === "fail")).toBe(true);
+    expect(none.map(([n]) => n)).toContain("the last preview of a whole hand: frames equal length times rate");
+    expect(none.map(([n]) => n)).toContain("the last preview of a whole hand: the mixed sound of its take");
+    const names = none.map(([n]) => n.replace("the last preview of a whole hand: ", ""));
+    const two = ["out/x/VR Poker - Preview 01 - One Whole Hand - 1280x720.mp4", "out/x/VR Poker - Preview 02 - One Whole Hand - 1280x720.mp4"];
+    const seen: string[] = [];
+    const read: Row[] = g.previewCheckLines(two, cfg, (f: string) => {
+      seen.push(f);
+      return names.map((name) => ({ name, state: name === "plays on a phone" ? "NOT MEASURED" : name === "captions on" ? "FAIL" : "PASS", words: "w" }));
+    });
+    expect(seen).toEqual([two[1]]);
+    expect(read.map(([, r]) => r.status)).toEqual(["pass", "pass", "none", "fail", "pass", "pass", "pass"]);
+    const lost: Row[] = g.previewCheckLines(two, cfg, () => names.slice(1).map((name) => ({ name, state: "PASS", words: "w" })));
+    expect(lost[0][1].status).toBe("fail");
+    const broke: Row[] = g.previewCheckLines(two, cfg, () => {
+      throw new Error("no such file");
+    });
+    expect(broke.every(([, r]) => r.status === "fail" && /not read: no such file/.test(r.detail))).toBe(true);
+  });
   it("a comparison image for every key: a key with no record, or a record whose picture is not tracked, fails", () => {
     const records = [
       { file: "out/a/v1.png.record.json", json: { tool: "compare", key: "V1" } },

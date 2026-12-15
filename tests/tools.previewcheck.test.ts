@@ -3,7 +3,7 @@
 // (kit/09-QA-GAUNTLET.md), "one whole hand with banter and several gags" (kit/08-BUILD-ORDER.md, Phase 7).
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of tools/
-import { previewLines, clipRecordOf, lastLine, PASS, FAIL, NONE } from "../tools/lib/previewcheck-plan.mjs";
+import { previewLines, clipRecordOf, lastLine, NAMES, PASS, FAIL, NONE } from "../tools/lib/previewcheck-plan.mjs";
 
 const cfg = { formats: { preview: { width: 1280, height: 720, fps: 30 } } };
 const file = (over: Record<string, unknown> = {}) => ({
@@ -44,6 +44,7 @@ describe("the preview of one whole hand, checked by the kit's words", () => {
       "one whole hand with banter and several gags",
       "made at the preview tier and at `formats.preview`; 2 to 4 minutes",
     ]);
+    expect(lines.map((l: { name: string }) => l.name)).toEqual(NAMES);
     expect(states(lines)).toEqual([PASS, PASS, NONE, PASS, PASS, PASS, PASS]);
     expect(lastLine(lines)).toBe("Preview check: FAIL, 1 of 7 lines not passed: 0 FAIL, 1 NOT MEASURED.");
   });
