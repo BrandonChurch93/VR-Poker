@@ -20,3 +20,35 @@ LOOKS, NAMED BEFORE THEY ARE MADE
     by its hash and goes back after.
  t3 the top's 14 whole pictures of ticks 15,662 to
     15,675 are still kept.
+
+s1 TO s5 MADE 5:09:07 TO 5:09:47 PM MT; written
+5:10:14 PM MT.
+ FELL, written before anything further: t1 (the
+ archive of the top is 5,778,841,600 bytes, 5,511
+ MB of 1,048,576: not under 400 MB. A plain folder
+ of the whole top would leave about 2,105 MB of the
+ 7,616 MB free on /).
+ t2 STOOD (b7369.sh, 66 lines, and b7715.sh, 63:
+ each "git checkout -q --detach" in the home tree
+ and back; b7369.sh: takes by the probe
+ zz_donnietake, bound 50 s, then the page of 14 by
+ /home/user/probes/still-strip-pot.mjs --tier rough
+ --format seatStill, bound 285 s, all inside 550 s;
+ b7715.sh: the tenth print of zz_potcast, one bound
+ of 590 s, not started under 5,000 MB available).
+ t3 STOOD (/home/user/stills/b7369: 14 takes and 14
+ rough pictures of 07307998, 14 and 14 of 1679c4e3,
+ and the strip).
+ s3: 1 worktree (the home tree); node_modules 1.
+ s4 raw: "Mem: 7957 796 297 1 7175 7161" (total,
+ used, free, shared, buff/cache, available);
+ "/dev/root 25189 17302 7616 70% /".
+ONE LOOK MORE, NAMED BEFORE IT IS MADE (names and
+sizes of the tree's listing alone; no file opened)
+ s6 git ls-tree -r -l 07307998 | grep -v -i KEY |
+    awk '{split($5,a,"/"); s[a[1]]+=$4} END{for(k
+    in s) printf "%8.1f MB %s\n", s[k]/1048576, k}'
+    | sort -rn | head -12
+ FORECAST
+ t4 two folders hold over 5,000 MB of it; src and
+    tests together are under 100 MB.
