@@ -1488,3 +1488,21 @@ Sit and read the seated page) and a grep there for "sitDown", "seated", "noSessi
 lines of at most three files where a session is asked of src/main.ts itself (not of a made-up Page) and
 how the emulator could be made to refuse (a grep for "reject", "NotSupported", "SecurityError" in
 tools/lib/xr* or the emulator's file by name). No test typed, no start.
+
+## Clock read 5:45:01 PM MT, Dec 14 — B8015 (4)(b): the rows paper, 8 lines; the limit paper's three words mended in truth now
+
+/ free 1,689 MB. Paper: `kit/notes/whole_game_join_tools/b7773/b8015_rows_for_the_sentence_drawn.on_paper
+.07307998.md` (8 lines): no row of record need change; add 1 (the page's half, tests/page.test.ts, the
+made-up Page's l.23, l.31, l.32 given one more argument, a new row reading state, say, sayShown,
+controls, calls); what "shown" is there (l.105 to 109: a box and not hidden, not a place); add 2
+(src/main.ts's half, a page of its own beside tests/engine.headset.test.ts l.197, three ways to refuse,
+none tried); cost; whose.
+MISSES of mine: (i) the commit 7313e86ff82393c9105ff96d602f2bf6bf5e64f6 says the limit paper's three
+words were mended before it: they were NOT; my mending step failed on its first check and I did not read
+its answer before the commit. Mended in this commit (the like sentence is copy.page.over, src/copy.ts
+l.32; the session's begin is api.ts l.883 to 898; the B754 seconds are the reader's). The paper as it
+stands in 7313e86f holds those three slips. (ii) Read and NOT named: tests/page.test.ts l.100 to 141
+(`read`, `shown`, `box`), src/main.ts l.424 to 440 and its grep for the catch, tests/engine.headset
+.test.ts l.176 to 222, src/capture/emulated.ts l.48 to 64. (iii) Named and NOT made: the grep in tests
+for "reject", "NotSupported", "SecurityError"; `git grep -l` for "sessionRefused" (the field is in no
+file of record; it is in the scratch alone).
