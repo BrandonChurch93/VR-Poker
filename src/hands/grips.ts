@@ -414,9 +414,60 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
  * the thing again on every call (the carry asks several times a tick). The stand-in is still noted on every call.
  */
 const generic = new Map<string, Grip>();
+/**
+ * A thing of the table that config hands.coreGrips gives a grip of its own, held in a generic grip because that grip
+ * is not authored yet: the row of parts/PARTS.json it stands in for is flagged, by the thing's kind (the kinds of
+ * src/scenes/table/kinds.ts and the hands' bench). A row leaves this list on the day its core grip is authored and
+ * passes hands.checks at every tick. The lamp's chain is no thing of the table and no grip here holds it: the room
+ * reads a pinch near its handle (src/scenes/room/room.ts), so its row has no call here and stays a stand-in.
+ */
+const flagCoreGripNotAuthored = (kind: string): void => {
+  switch (kind) {
+    case "card":
+      standIn("hands.grip.single-card");
+      break;
+    case "stack":
+      standIn("hands.grip.banded-stack");
+      break;
+    case "bottle_opener":
+      standIn("hands.grip.bottle-opener");
+      break;
+    case "lighter":
+      standIn("hands.grip.lighter");
+      break;
+    case "peanut":
+      standIn("hands.grip.peanut");
+      break;
+    case "die":
+    case "dice":
+      standIn("hands.grip.dice");
+      break;
+    case "keys":
+      standIn("hands.grip.car-keys");
+      break;
+    case "ranking_card":
+      standIn("hands.grip.ranking-card");
+      break;
+    case "house_card":
+      standIn("hands.grip.house-card");
+      break;
+    case "cigar":
+      standIn("hands.grip.cigar");
+      break;
+    case "cigar_cutter":
+      standIn("hands.grip.cigar-cutter");
+      break;
+    default:
+      break;
+  }
+};
 export const genericGripFor = (side: HandSide, shape: ThingShape): Grip => {
   const name = gripNameFor(shape);
-  standIn(name === "pinch" ? "hands.grip.pinch" : "hands.grip.fist");
+  // Each flag is a plain id, one call a row, so that tools/parts.mjs reads every one of them (it reads the id only
+  // where it is written out after `standIn(`; the two ids chosen by a test were a call it did not see).
+  if (name === "pinch") standIn("hands.grip.pinch");
+  else standIn("hands.grip.fist");
+  flagCoreGripNotAuthored(shape.kind);
   const key = `${side}|${shape.kind}|${shape.radius}|${shape.halfHeight}|${shape.flat}|${shape.count ?? ""}|${shape.step ?? ""}`;
   let made = generic.get(key);
   if (!made) generic.set(key, (made = genericGripMade(side, shape, name)));
