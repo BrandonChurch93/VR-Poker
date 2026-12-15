@@ -5,12 +5,14 @@
 # GROW texels at 1024), the mouth's inside and the teeth's texel, the ears and the back (by the point's place: z under Z0), and, by
 # EYE=r0,r1 (metres from an eye's middle), the lids. Pictures only: every accessor stays. Types nothing in a tree.
 # Writes OUT/donnie-head.{film,rough}.scratch.glb, OUT/normal.<tier>.png (before | after | what is laid down) and <out.json>.
-# usage: python3 -B b8020.normal.py <out.json> TREE=<tree with pipeline/mouth> IN=<tree with the built pair> OUT=<dir> D=1 [EYE=0.018,0.028] [GROW=5] [Z0=-0.045,-0.020] [LUM=0.14,0.25]
+# usage: python3 -B b8020.normal.py <out.json> TREE=<tree with pipeline/mouth> IN=<tree with the built pair> OUT=<dir> D=1 [EYE=0.018,0.028] [GROW=5] [BLUR=2.0] [Z0=-0.045,-0.020] [LUM=0.14,0.25]
+# Mend 8 (the pale rim round his brows and fringe): the same tool with GROW=0 BLUR=1, so the kept bevel ends at the hair's own edge and
+# no longer lies on the skin beside it.
 import io, os, sys, json, struct, hashlib
 import numpy as np, cv2
 from PIL import Image, JpegImagePlugin
 fout = sys.argv[1]; arg = dict(a.split("=", 1) for a in sys.argv[2:]); sys.path.insert(0, os.path.join(arg["TREE"], "pipeline/mouth")); import glbio
-D_ = float(arg["D"]); EYE = [float(t) for t in arg["EYE"].split(",")] if arg.get("EYE") else None; GROW = float(arg.get("GROW", "5")); Z0 = [float(t) for t in arg.get("Z0", "-0.045,-0.020").split(",")]; LUM = [float(t) for t in arg.get("LUM", "0.14,0.25").split(",")]
+D_ = float(arg["D"]); EYE = [float(t) for t in arg["EYE"].split(",")] if arg.get("EYE") else None; GROW = float(arg.get("GROW", "5")); Z0 = [float(t) for t in arg.get("Z0", "-0.045,-0.020").split(",")]; LUM = [float(t) for t in arg.get("LUM", "0.14,0.25").split(",")]; BLUR = float(arg.get("BLUR", "2.0"))
 lin = lambda s: np.where(s / 255.0 <= 0.04045, s / 255.0 / 12.92, ((s / 255.0 + 0.055) / 1.055) ** 2.4); W = np.array([0.2126, 0.7152, 0.0722]); sha = lambda b: hashlib.sha256(b).hexdigest()
 def ss(a, b, x):
     t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
@@ -52,7 +54,7 @@ if __name__ == "__main__":
         im = Image.open(io.BytesIO(bytes(glbio.image_bytes(g, b, inn)))); n8 = np.asarray(im.convert("RGB")).copy(); H, Wd = n8.shape[:2]; sc = Wd / 1024.0
         c8 = np.asarray(Image.open(io.BytesIO(bytes(glbio.image_bytes(g, b, ic)))).convert("RGB").resize((Wd, H), Image.LANCZOS)); lum = lin(c8.astype(np.float64)) @ W
         # what is kept: the dark texels (hair, brows, moustache, the mouth's inside), grown and feathered
-        k = 2 * int(round(GROW * sc)) + 1; dark = cv2.dilate((1 - ss(LUM[0], LUM[1], lum)).astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))); dark = cv2.GaussianBlur(dark, (0, 0), 2.0 * sc)
+        k = 2 * int(round(GROW * sc)) + 1; dark = cv2.dilate((1 - ss(LUM[0], LUM[1], lum)).astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k))); dark = cv2.GaussianBlur(dark, (0, 0), BLUR * sc)
         no = np.zeros((H, Wd), np.uint8); t3 = idx[np.isin(part[idx], (3, 4, 5, 6)).any(1)]; cv2.fillPoly(no, [np.round(p).astype(np.int32) for p in np.stack([uv[t3, 0] * Wd, uv[t3, 1] * H], -1)], 1)
         for nm in ("teeth_upper", "teeth_lower"):
             for u in np.unique(np.round(glbio.read_draw(g, b, nm)["attrs"]["TEXCOORD_0"], 4), axis=0): cv2.circle(no, (int(round(u[0] * Wd)), int(round(u[1] * H))), int(round(24 * sc)), 1, -1)
