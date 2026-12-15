@@ -133,3 +133,6 @@
 ## 10:58 AM MT
 - n21 run (68f01c26) MEASURED so far: files 141, exit 0 135; tests passed 1379, failed 8, skipped 0, todo 0, expected fail 8; 195 of 338 files left. Red files so far: men.pacestep 2, scene.donnie.mouth-inside 1, world.donnie.eyewhite 2, table.loosesteps 1 (the top's own), tools.media 1 (the machine's disk), world.donnie.forehead-r240.browser 1 beside another worker (to be run alone).
 - Cut behind it, untested: scratch/joiner-n26-candidate b62f7bab (+ third reader offer 9 9461ecedb7). Second table's offer 7 54f2c5cae5cd (holds offers 5 and 6) held on the lead's word. Mail (1988) sent at 10:48 AM. A headset: UNKNOWN.
+
+## 11:15 AM MT
+- n21 run (68f01c26) MEASURED so far: files 206, exit 0 200; tests passed 1785, failed 8, skipped 4, todo 0, expected fail 9; 129 of 338 files left. Red files so far: men.pacestep scene.donnie.mouth-inside tools.media world.donnie.eyewhite world.donnie.forehead-r240.browser table.loosesteps . A headset: UNKNOWN.
