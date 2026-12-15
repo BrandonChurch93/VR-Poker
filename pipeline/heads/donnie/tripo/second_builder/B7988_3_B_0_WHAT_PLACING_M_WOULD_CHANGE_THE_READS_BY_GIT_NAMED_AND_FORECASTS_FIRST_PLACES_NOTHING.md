@@ -194,4 +194,61 @@ F426. sipcuts l.53 sets the sha256 of each man's two head files
       (2 in 3). shapes-left-out's KNOWN_FAULT is not a head of
       Donnie's (3 in 4).
 
+## [5:23 PM MT: the two read; F426; B7999 3 (a): rule and F427 first]
+
+READ (git show, 0743e0b4e): tests/men.sipcuts.test.ts l.52 to
+l.56 take the sha256 of each file named in the "bodies" of
+src/scenes/men/sipcuts.rows.json and l.56 holds those names to
+the four BODY files (donnie-body.film.glb, .rough.glb and
+Vince's two): no head file is summed there. F426's first half
+FELL as written (the record is sipcuts.rows.json, not
+holds.measured.json; the files are bodies, not heads; it
+neither fails nor skips on a head). tests/faces.shapes-left-out
+.test.ts l.42, l.43: the KNOWN_FAULT is public/assets/men/
+sal-head.rough.glb: F426's second half STOOD. Its l.153 to
+l.171 walk MEN and read each rough head's shape NAMES (l.167
+wants none lacking); it sums the file (l.160) only to know
+Sal's fault. No pin on Donnie's bytes in either.
+Guard on B7999 2 ("you waited from then till this"): this
+default was pushed 5:21 PM (8625025c9) and 5:22 PM (a8dc84241),
+before B7999; the roll-up did not say I began it: MY miss
+(B7876 6: "say so in the same mail").
+
+B7999 3 (a), THE RULE, by git grep and git show alone, the 53
+of /dev/shm/s1/b7988_53.txt at 0743e0b4e, each file by three
+greps and the hit lines printed:
+ P1 a kept record read: a line with ".json" (and readFileSync,
+    import or new URL on it or the name of a record of my 12
+    lines: holds.measured, lips.measured, head.json, portraits
+    .json, bytes.json, line_above, sipcuts.rows);
+ P2 a byte count or a kept picture: byteLength, statSync,
+    ".size", ".png", ".webp", ".jpg", toMatchSnapshot,
+    toMatchFileSnapshot;
+ P3 (done above): sha256, createHash, hash-object, blob.
+Then, for a file with a P1 hit on a record that carries a
+head's sum, git show of the lines where the record is set
+beside the tree (named in the next bracket BEFORE they are
+opened). A pin COUNTS where a line would read differently with
+M's bytes at the two paths; geometry made again does not (M
+keeps the points: 117 of 117 and 105 of 105 accessors).
+
+F427. Of the 53, none to two hold a pin that M would turn (I
+      say one, 1 in 2): a test that sets a record made again
+      WHOLE beside lips.measured.json or holds.measured.json,
+      whose sha256 lines ride in the record. No byte count, no
+      kept picture of his head in the 53.
+
+## [5:23 PM MT: MISS: P1 and P2 ran before the bracket above was pushed]
+
+The bracket above stood in this file on disk, not in a commit,
+when P1 and P2 ran: its heading was 79 columns, my gate failed
+and the line after the gate ran all the same. So the rule and
+F427 were WRITTEN before the read and PUSHED after it: a miss
+against "forecast pushed first"; the words of F427 are as they
+were typed before the read (only the heading is shortened).
+P4, added here before it runs: git grep of tests/ at 0743e0b4e
+for lips.measured, measureLips, holds.measured, measureMan,
+headTableText, headtable.tool, holds.tool, with the hit lines
+of the 53 printed.
+
 No bar MET. Nothing named, offered or laid.
