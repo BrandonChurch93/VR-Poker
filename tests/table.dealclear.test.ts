@@ -577,11 +577,12 @@ describe("a dealt card is not lifted for a pile its turned outline passes beside
 
 describe("a dealt card does not come down into a pile its turning outline is still over (B8026, i)", () => {
   // MEASURED on a trial join of 9a780e8d with the first table's 7df684ca, night.first with the three men built,
-  // as drawn (a probe, not in the repo): seed 5, card.23 dealt to Vince's first place (-260, -154 mm) 5.25 mm
-  // inside the top of his pile of banded stacks at tick 72065, three ticks before it lay, and 6 such card-ticks
-  // in the night; seed 2, card.33, 1.98 mm at tick 64078. The pile's middle stood 30 mm to the right of that
-  // place and 96.5 mm nearer the dealer, turned 14 degrees: 20 mm clear of the card as it lies, and the card,
-  // 25 degrees short of its turn there, has a corner over the pile's while the way's end brings it down.
+  // as drawn (a probe, not in the repo): seed 5, card.23 dealt by Sal to Vince's fifth place (-260, -154 mm)
+  // 5.25 mm inside the top of the dealer's own pile of banded stacks at tick 72065, three ticks before it lay,
+  // and 6 such card-ticks in the night; seed 2, card.33, 1.98 mm at tick 64078, the same pile. Its middle
+  // stood 30 mm to the right of that place and 96.5 mm nearer the dealer, turned 14 degrees: by those places
+  // about 17 mm clear of the card as it lies, and the card, still turning there, has a corner over the
+  // pile's while the way's end brings it down.
   // Made up here: 12 of Donnie's banded stacks in one pile (72 mm high, so the made-up dealer's card, let go
   // 30 mm over the felt, is up over it before it comes to it), lying square, its middle 10 mm beside and
   // 80 mm short of Vince's first place: the card, three ticks before it lies and 17 or 28 degrees short of

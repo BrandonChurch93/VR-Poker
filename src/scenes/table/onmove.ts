@@ -570,9 +570,10 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
     // 2026: "no dealt card passes through the ashtray or any thing on the felt"). The way's end brings every
     // card down (`fallShare`, below) whatever stands by its place. MEASURED on a trial join of 9a780e8d with
     // the first table's 7df684ca, night.first with the three men built, as drawn (a probe): seed 5, card.23
-    // dealt to Vince's first place (-260, -154 mm) 5.25 mm inside the top of his pile of banded stacks at tick
-    // 72065, three ticks before it lay, 6 such card-ticks in the night; seed 2, card.33, 1.98 mm at tick 64078.
-    // The pile is 20 mm clear of the card as it lies; the card, 25 degrees short of its turn, has a corner
+    // dealt by Sal to Vince's fifth place (-260, -154 mm) 5.25 mm inside the top of the dealer's own pile of
+    // banded stacks (its middle about -230, -250 mm, turned 14 degrees) at tick 72065, three ticks before it
+    // lay, 6 such card-ticks in the night; seed 2, card.33, 1.98 mm at tick 64078, the same pile. By those
+    // places the pile is about 17 mm clear of the card as it lies; the card, still turning, has a corner
     // over the pile's. So: while its outline as it is turned is over the thing's by more than `inM` it stays
     // over the thing, and from there it comes down evenly to its place (`held`), no faster than it can (below).
     if (!lay && turnBy !== null && whole > 0) {
