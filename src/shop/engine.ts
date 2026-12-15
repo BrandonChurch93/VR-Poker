@@ -14,6 +14,7 @@ import { capCallWhy, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS, standingO
 import { createTakeOffState, stepTakeOff, TAKE_OFF, type MayTakeOff, type TakeOffState, type TakeOffStep } from "./takeoff";
 import { plateOf, type ShopPlate } from "./plate";
 import type { HeardNoise } from "./hears";
+import type { StuckDart } from "./stuck";
 import {
   createBuyingState,
   netAvailableDollars,
@@ -247,6 +248,10 @@ export class ShopEngine {
    * and the newest rocket bought tonight is the one.
    */
   private rocketNamed: string | null = null;
+  /** The darts asked of the table on this tick, and the darts that stuck on it (src/shop/stuck.ts): written by syncWorld, then emptied. */
+  private readonly dartsAsk: string[] = [];
+  private readonly dartsNew: StuckDart[] = [];
+  private dartsMost = 1;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
   /** The play hooks of the loops stopped at a gag's end (onGagEnd), to be asked for again if the night goes on. */
@@ -655,6 +660,29 @@ export class ShopEngine {
    */
   heardNoise(id: HeardNoise["id"], source: HeardNoise["source"]): void {
     this.sounds.push({ id, tick: this.ensureValidTick(), source });
+  }
+
+  /**
+   * The darts of this tick (src/shop/stuck.ts, sticksStep). `ask`: bought darts that hit the wall, a crate or the
+   * rail hard and straight enough: named to the table in world.shop.usedUp on this tick. `stuck`: the ones asked on
+   * the tick before that the table has set away: kept in world.shop.stuck, and "a dart sticks" is asked for from
+   * where the dart is (darts.board in the dartboard, darts.wall in anything else); one in the bullseye raises
+   * `use.darts.bull` as the use `throw_board` does (its temper is 0). `most`: how
+   * many stuck darts the world keeps (STICK.most of src/shop/stuck.ts, handed in by the caller). `nightOn`: false once
+   * the night is over (a bullseye then raises nothing).
+   */
+  dartsOfTick(ask: readonly string[], stuck: readonly StuckDart[], most: number, nightOn = true): void {
+    this.dartsMost = Math.max(1, Math.floor(most));
+    for (const id of ask) if (!this.dartsAsk.includes(id)) this.dartsAsk.push(id);
+    if (stuck.length === 0) return;
+    const tick = this.ensureValidTick();
+    for (const row of stuck) {
+      this.dartsNew.push(row);
+      this.sounds.push({ id: row.on === "dartboard" ? "darts.board" : "darts.wall", tick, source: `${THING_SOURCE}${row.id}` });
+      // In the bullseye, while the night is on: the event of the use `throw_board` with a bullseye by the player
+      // (src/shop/items.ts), without that use's own sound (the dart's is asked for above).
+      if (row.bull === true && nightOn) this.resolveEffectEvents({ events: [{ event: "use.darts.bull" }], sounds: [], notes: [] });
+    }
   }
 
   /**
@@ -1141,8 +1169,16 @@ export class ShopEngine {
     }
     shop.gone = keptEmpty(this.gone, shop.gone);
     const withUsedUp = shop as typeof shop & { usedUp?: string[] };
-    if (usedUp !== null) withUsedUp.usedUp = [usedUp];
+    if (usedUp !== null || this.dartsAsk.length > 0) withUsedUp.usedUp = usedUp !== null ? [usedUp, ...this.dartsAsk] : [...this.dartsAsk];
     else if (withUsedUp.usedUp !== undefined) delete withUsedUp.usedUp;
+    this.dartsAsk.length = 0;
+    // The darts that stuck (src/shop/stuck.ts): kept in the world for the night, the oldest going past its STICK.most.
+    // Absent until one sticks. Not a field of ShopSlice (the engine's owner's file), as `usedUp` is not.
+    if (this.dartsNew.length > 0) {
+      const withStuck = shop as typeof shop & { stuck?: StuckDart[] };
+      withStuck.stuck = [...(withStuck.stuck ?? []), ...this.dartsNew].slice(-this.dartsMost);
+      this.dartsNew.length = 0;
+    }
     shop.held = keptRows(this.nowHeld, held, shop.held);
     // The orders the guard dropped, each kept while its thing's plate says TABLE'S FULL (B930, 3; src/shop/plate.ts).
     this.plateTicks = secondsToTicks(SHOP_FULL_PLATE_SECONDS, this.config);

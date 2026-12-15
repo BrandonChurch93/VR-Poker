@@ -34,6 +34,7 @@ import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_P
 import { crackersLanded, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt } from "./rocket";
+import { newStickMemory, STICK, sticksStep } from "./stuck";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
@@ -488,6 +489,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
   let heardThrows = new Set<string>();
   let workMemory = newWorkMemory();
   let noiseMemory = newNoiseMemory();
+  let stickMemory = newStickMemory();
   /** The table's count of peanuts eaten as the shop last read it (src/shop/hears.ts, peanutsEatenCount). */
   let peanutsEatenSeen = 0;
   // The gag being played: the step that is next, and the tick its wait ends on (null until what it needs is there).
@@ -602,6 +604,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       heardThrows = new Set();
       workMemory = newWorkMemory();
       noiseMemory = newNoiseMemory();
+      stickMemory = newStickMemory();
       // Peanuts the table counted eaten before this night's first tick are not said.
       peanutsEatenSeen = peanutsEatenCount(world);
       gag = null;
@@ -728,6 +731,10 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       // The can shaken or dropped, the extinguisher set down (src/shop/hears.ts): a sound of the thing, and no event.
       // Heard after the night is over too: a can dropped then still sounds.
       for (const noise of noisesHeard(world, safeTick, engine.config.clock.tickHz, noiseMemory)) engine.heardNoise(noise.id, noise.source);
+
+      // The darts (src/shop/stuck.ts): one that hit hard and straight is asked of the table; one the table has set away is stuck.
+      const darts = sticksStep(world, safeTick, engine.config.clock.tickHz, stickMemory);
+      if (darts.ask.length > 0 || darts.stuck.length > 0) engine.dartsOfTick(darts.ask, darts.stuck, STICK.most, !gate.nightOver);
 
       // The table's count is taken on every tick, said or not: a peanut eaten once the night is over is never said.
       peanutsEatenSeen = peanutsEatenCount(world);
