@@ -2,8 +2,8 @@
  "man": "donnie",
  "tier": "rough",
  "in": "donnie-head.rough.glb",
- "inSha256": "2aae76cd2eaf863e56fdf2906cae9e87f233efcfe910840da95d5f07a447b220",
- "inFromCommit": "dd174789380abe531077dadaef7705b3f189540a",
+ "inSha256": "546d8b1ad92146b98321b51e8bb9990018369fb733613b7c91543f9b860721bd",
+ "inFromCommit": "100eea0b5948e127cd477b14300995f92ccf83a9",
  "liningByRows": {
   "rows": [
    [
@@ -678,7 +678,7 @@
  "after": {
   "triangles": 12300,
   "points": 7093,
-  "bytes": 3513452,
+  "bytes": 3543612,
   "pieceTriangles": 851,
   "piecePoints": 552,
   "bandTriangles": 49,
