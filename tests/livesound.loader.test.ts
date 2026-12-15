@@ -176,13 +176,13 @@ describe("the order of loading", () => {
       expect(PLAYED_AHEAD, id).not.toContain(id);
       expect(loadRank(id, "sound").ahead, id).toBeUndefined();
     }
-    // Nineteen more are played where a loose thing lands or is taken (THING_SOUNDS and peanut.bowl of src/sound/things.ts) and by no other line of
+    // Twenty more are played where a loose thing lands, is taken or is worked (THING_SOUNDS, peanut.bowl and the lighter's wheel of src/sound/things.ts) and by no other line of
     // the game's own; the shop's hooks may play one beside it (peanut.land). They wait on the player letting a thing go,
     // so they left the plan and keep their place too (PLAYED_BY_A_LOOSE_THING); asked for, one goes to the front. The
     // list is held to the code: every line that plays one of them is in src/sound/things.ts or a hook under src/shop/.
     const looseThing = table.filter((r) => r.plays.some((p) => p.file === "src/sound/things.ts") && r.plays.every((p) => p.file === "src/sound/things.ts" || p.file.startsWith("src/shop/"))).map((r) => r.id);
     expect([...looseThing].sort()).toEqual([...PLAYED_BY_A_LOOSE_THING].sort());
-    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(19);
+    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(20); // 19 until the lighter's wheel (stepLighter), Dec 15, 2026
     for (const id of PLAYED_BY_A_LOOSE_THING) {
       expect(planned.has(id), id).toBe(false);
       expect(PLAYED_AHEAD, id).not.toContain(id);
@@ -257,7 +257,8 @@ describe("the order of loading", () => {
     // 91 since the watch's own button (watch.button, three files; src/sound/watch.ts).
     // 94 since a man's palm on the table as he laughs (table.slap, three files; MARK_SOUNDS).
     // 95 since the shuffle hand over hand (cards.overhand, one file; stepShuffle of src/sound/system.ts).
-    expect([beds, ahead.length]).toEqual([8, 95]);
+    // 98 since the player's sleeve on the felt (felt.brush, three files; stepBrush of src/sound/brush.ts).
+    expect([beds, ahead.length]).toEqual([8, 98]);
     const place = (file: string) => order.indexOf(file) + 1;
     const last = ahead.reduce((a, b) => (place(a) > place(b) ? a : b));
     // The time of the last of them, from the first file's asking, at 0.35 files a second from the first file
@@ -312,13 +313,17 @@ describe("the order of loading", () => {
     //   and the first line that is not of the opening was the 112th.
     // SINCE THE SHUFFLE HAND OVER HAND (Dec 15, 2026; cards.overhand, of order 3): one played file more, so the last
     // played file is the 112th, asked for 308,571 ms after the first file, 2,857 ms later.
-    expect(Math.round(askedMs.get(last) as number)).toBe(308571);
-    expect(place(last)).toBe(112);
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(308571); expect(place(last)).toBe(112);
+    //   and the first line that is not of the opening was the 113th.
+    // SINCE THE SLEEVE ON THE FELT (Dec 15, 2026; felt.brush, of order 3): three played files more, so the last played
+    // file is the 115th, asked for 317,143 ms after the first file, 8,571 ms later.
+    expect(Math.round(askedMs.get(last) as number)).toBe(317143);
+    expect(place(last)).toBe(115);
     const opening = order.slice(beds, beds + 9);
     expect(opening.every((f) => /^voice\/(E1\.01|E3\.\d+|A1\.\d+)$/.test(f)), opening.join(" ")).toBe(true);
     expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(9);
     // The first line that is not of the opening comes after the last played file.
-    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(113);
+    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(116);
     // What the street's builder measured on the page in the sandbox (his Report 12): 239 audio requests by
     // the seat, 79 s after the page was opened, and 16 to 24 files a minute after it; his four files were
     // asked for 996 to 1,009 s after the page was opened. Here they are the 57th to the 60th file (the 44th

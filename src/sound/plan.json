@@ -148,56 +148,7 @@
    "why": "the row says \"a beer bottle breaks\"; the kit's table gives \"beer\" to the table; where it lands is not named"
   },
   {
-   "id": "liquid.thrown",
-   "thing": "the man it lands on",
-   "mark": "RULED",
-   "ruling": "B234",
-   "units": [
-    "sal",
-    "vince",
-    "donnie"
-   ],
-   "phase": {
-    "sal": 3,
-    "vince": 4,
-    "donnie": 4
-   },
-   "says": "the man it lands on",
-   "holds": "every action",
-   "why": "the row says \"the man it lands on\": what a man does when a drink hits him is an action of that man; the row does not say which man, so all three are named (B215). Whether this is \"hands on the men\" of Phase 6 is not said: no page of the kit the tool reads names the row"
-  },
-  {
-   "id": "liquid.poured",
-   "thing": "the man it lands on",
-   "mark": "RULED",
-   "ruling": "B234",
-   "units": [
-    "sal",
-    "vince",
-    "donnie"
-   ],
-   "phase": {
-    "sal": 3,
-    "vince": 4,
-    "donnie": 4
-   },
-   "says": "the man it lands on",
-   "holds": "every action",
-   "why": "the row says \"the man it lands on\": what a man does when a drink is poured on him is an action of that man; the row does not say which man, so all three are named (B215). Whether this is \"hands on the men\" of Phase 6 is not said: no page of the kit the tool reads names the row"
-  },
-  {
    "id": "lighter.open",
-   "thing": "the lighter",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the lighter",
-   "holds": "lighter",
-   "why": "the row says \"the lighter\""
-  },
-  {
-   "id": "lighter.strike",
    "thing": "the lighter",
    "mark": "RULED",
    "ruling": "B234",
@@ -330,18 +281,6 @@
    "says": "the chair legs",
    "holds": "chairs",
    "why": "the row says \"the chair legs\"; the kit's table gives \"chairs\" to the table"
-  },
-  {
-   "id": "felt.brush",
-   "thing": "the player's sleeve on the felt",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "hands",
-   "phase": 4,
-   "says": "the player's sleeve on the felt",
-   "holds": "denim cuffs",
-   "why": "the row says \"the player's sleeve on the felt\"; the sleeve is the hands'; the felt is the table's",
-   "lead": "`hands`."
   }
  ],
  "notes": [

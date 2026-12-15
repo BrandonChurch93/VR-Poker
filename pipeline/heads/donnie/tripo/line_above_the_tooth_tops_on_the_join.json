@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/line_on_the_join_row.py",
  "reader": "pipeline/heads/donnie/tripo/line_above_the_tooth_tops.py",
  "what": "rough, the laugh's peak from the seat, 26.3 handed to setCamera, 1600x900, box 700,515,885,615: in every column with a tooth's top, the 4 px right above it; counted: the columns where one of those 4 px is under Lum 40. Read on the head file of this line, with the mouth fitted.",
- "headSha256": "d762b6203f2fc601d5097a13ca5b4d12be56009982d0c23706a54ed1fd9a22c6",
+ "headSha256": "100f2ee4b8829fdc6914038f6730645e6acf2b9140c28076ca6f7c5b41d39a64",
  "gl": {
   "still": {
    "file": "rough.laugh.png",
-   "sha256": "a27f783ac9d6d155553efc33e9b3cafdf1583c720c33d088654c3da7ca83e549"
+   "sha256": "666eed746c4f3bf4ef095759b421216c7654e8b962eb895221a061d65e166767"
   },
   "pageTreeTheStillWasDrawnIn": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
   "lookJsonSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
@@ -42,10 +42,10 @@
    },
    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
   },
-  "columnsWithATeethsTop": 179,
-  "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 78,
+  "columnsWithATeethsTop": 174,
+  "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 109,
   "columnsWithALine": 60,
-  "linesDarkPx": 113,
+  "linesDarkPx": 122,
   "columnsWithALineAtX": [
    757,
    758,
@@ -112,7 +112,7 @@
  "ss": {
   "still": {
    "file": "rough.laugh.ss.png",
-   "sha256": "51a01d3952c2e0e70444d38e7f0900d516e79c714853731c1b9e3c39dcb4b4c5"
+   "sha256": "df933ec3c5b1c4e6b0d1fd2217c1add55535ee9b168db9d5081ad234ee506d09"
   },
   "pageTreeTheStillWasDrawnIn": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
   "lookJsonSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
@@ -148,10 +148,10 @@
    },
    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
   },
-  "columnsWithATeethsTop": 180,
-  "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 76,
+  "columnsWithATeethsTop": 175,
+  "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 103,
   "columnsWithALine": 59,
-  "linesDarkPx": 110,
+  "linesDarkPx": 118,
   "columnsWithALineAtX": [
    758,
    759,

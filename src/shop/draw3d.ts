@@ -28,6 +28,7 @@ import { buildShopPropMesh, buildShopKindMesh, disposeObject3D } from "./props3d
 import { ROUGH_THINGS_CAST_SHADOW, castersOf, makeRoughTable, makeShadowShape, makeStillShape, makeStillSheet, mergeThingForRough, oneShadowShapeAsked, oneStillShapeAsked, stillPartOf, type Casters, type OneShadowShape, type OneStillShape, type ShadowShape, type StillShape, type StillSheet } from "./roughthing";
 import { buildFlareFx } from "./flare3d";
 import { buildPrintPictures } from "./printpicture3d";
+import { buildBoomKeys } from "./boomkeys3d";
 import { buildUsesFx } from "./uses3d";
 import { placeRocketInList, shopRocketOf } from "./rocket";
 import { boughtUidOf, drawnThings, SHOP_MODEL_OF_KIND } from "./things";
@@ -2323,6 +2324,8 @@ export const buildShopScene = (
     printPictures: () => printPictures.last(),
     /** The px of a kept row's target, rows from the bottom, 4 bytes a px; null when it has none. */
     printPicture: (row: string) => printPictures.px(row),
+    /** The boombox's keys as drawn in the frame last drawn: each boombox shown and its keys down (src/shop/boomkeys3d.ts). */
+    boomKeys: () => boomKeys.last(),
     /** What the other used things showed in the frame last drawn (src/shop/uses.ts): what was counted, and every piece by its name. */
     uses: () => ({ shown: { ...usesFx.last() }, pieces: usesFx.pieces().map((p) => ({ name: p.name, at: [p.at[0], p.at[1], p.at[2]], size: p.size, alpha: p.alpha })) }),
     /** The thing of the serve that is sliding in the frame last drawn, as the table has it in world.things. Null when none slides or the table has made none. */
@@ -2582,6 +2585,8 @@ export const buildShopScene = (
   // What the other used things show: the lighter's flame, the spray, the ball of fire, the flash, the crackers,
   // the extinguisher's blast (src/shop/uses.ts), from the world alone.
   const usesFx = buildUsesFx(group, flareFx.pictures, cfg);
+  // The boombox's three keys on its top bar (src/shop/boomkeys.ts): one shape for each boombox in the room.
+  const boomKeys = buildBoomKeys(group);
 
   return {
     group,
@@ -2637,6 +2642,7 @@ export const buildShopScene = (
         usesFx.group.visible = true;
         usesFx.draw(world, _frame);
       }
+      boomKeys.draw(world);
 
       const hc = benchOverride?.cardPose
         ? null
@@ -2786,6 +2792,7 @@ export const buildShopScene = (
       flareFx.dispose();
       printPictures.dispose();
       usesFx.dispose();
+      boomKeys.dispose();
       roughTable.dispose();
       disposeObject3D(group);
       // tex is already disposed via cardFaceMat.map inside disposeObject3D(group);

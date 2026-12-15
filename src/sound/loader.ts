@@ -193,6 +193,9 @@ export const PLAYED_AHEAD: readonly string[] = [
   "watch.button",
   // A man's palm brought down as he laughs (MARK_SOUNDS, the same day). Of the list's order 3: last.
   "table.slap",
+  // The player's sleeve on the felt (src/sound/brush.ts, the same day): a hand laid on the table drags within the
+  // first seconds of a night. Three files, 0.87 s each.
+  "felt.brush",
 ];
 /**
  * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:
@@ -201,7 +204,17 @@ export const PLAYED_AHEAD: readonly string[] = [
  * the first night's lines and before the shop's own group, as it had while it was planned. No file moves by this
  * list; tests/livesound.loader.test.ts holds it to the table. The sound builder's call; the lead may rule otherwise.
  */
-export const PLAYED_BY_THE_SHOP_ALONE: readonly string[] = ["hit.slap", "hit.pat", "hit.head_pat", "hit.body", "hair.ruffle", "catch.palm"];
+export const PLAYED_BY_THE_SHOP_ALONE: readonly string[] = [
+  "hit.slap",
+  "hit.pat",
+  "hit.head_pat",
+  "hit.body",
+  "hair.ruffle",
+  "catch.palm",
+  // A drink on a man (the shop's hooks of src/shop/items.ts, Dec 15, 2026: a full glass thrown at him, a glass or a bottle poured over him).
+  "liquid.thrown",
+  "liquid.poured",
+];
 /**
  * The game's own sounds that only a loose thing plays, where it lands (THING_SOUNDS of src/sound/things.ts, Dec 15,
  * 2026), or where it is taken (peanut.bowl: fingers in the bowl; beer.crate: the case bumped), with or without a
@@ -231,6 +244,8 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   "drop.wall",
   "beer.crate",
   "peanut.bowl",
+  // The lighter worked in the player's hand (stepLighter of src/sound/things.ts): the wheel struck.
+  "lighter.strike",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 
