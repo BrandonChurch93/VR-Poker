@@ -16,11 +16,21 @@
 //      card a third and two thirds up, and the card goes 4 mm at the most for each;
 //   4. what it cannot go over it is not thrown up at: with a bottle (280 mm) on the way it is the straight one;
 //   5. Donnie's five cards and a pile of eight of his stacks beside his row: no card is over 1 mm in a stack.
-//   6. AS DRAWN, the three men built (rough), the first 9,000 ticks of the night of seed 2 (the deal, the men
+//   6. AS DRAWN, the three men built (rough), the first 27,000 ticks of the night of seed 2 (the deal, the men
 //      take their cards up, the draw, the cards laid down): each tick every card of Vince's that is on a way
 //      between his row and his hand (`data.fanUp`, on no path, in no hand of the player's) is read where the
 //      table's one mesh of cards has it, and is over 1 mm in his glass on no tick. This is the row that holds
 //      the drawer to it (draw.ts, carryFan, gives the way the things). The other men's are printed.
+//   7. a card that leaves Vince's hand on a path (a fold, a discard): from his hand down to where its path
+//      starts (`rideWayPose`, draw.ts for the cards with a way left on them) none of his five is over 1 mm in
+//      his glass at any tick of the ride or between two; a tick's step is 58 mm at the most; across it is
+//      where it was (only its height is moved); in the hand it is where the hand has it and at the ride's end
+//      where its path has it;
+//   8. with no thing near the card, or none given, the ride is as it was, to the last digit; a bottle (taller
+//      than is gone over) lifts nothing;
+//   9. on its way up to the hand no card comes down, and on its way down none goes up (the lead's B832 (1)):
+//      Vince's five and his glass, Donnie's five and the pile, and a glass that stands by the hand.
+//   Row 6 reads the cards of row 7 too, as drawn, on to tick 27,000 (Vince's first fold with his glass standing).
 // Ticks and places are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset
 // (Headset: UNKNOWN).
 import { dirname, join } from "node:path";
@@ -39,7 +49,7 @@ import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
 import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
-import { fanWayPose, rowCardPose } from "../src/scenes/table/cards";
+import { fanWayPose, rideWayPose, rowCardPose, wayFromOf } from "../src/scenes/table/cards";
 import { kindOf, qAxis, qMul, qTurn, qUnit } from "../src/scenes/table/kinds";
 import { TABLE, placeOf } from "../src/scenes/table/layout";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
@@ -261,6 +271,151 @@ describe("a man's card between his row and his hand goes over what stands on its
     expect(inside, "places of a card in a stack on its way").toEqual([]);
     expect(longest, "the longest step of a tick, metres").toBeLessThanOrEqual(STEP_MOST_M);
   });
+
+  /** The ticks a ride of `m` metres takes (cards.ts, rideOn: 20 mm a tick at the most, 12 ticks at the least). */
+  const rideTicks = (m: number): number => Math.max(12, Math.ceil(m / 0.02));
+  /** The world's hand for Vince's cards, made up: some millimetres off the built hand, as the two are. */
+  const VINCE_WORLD_HAND: Vec3 = [-0.6, 0.855, -0.12];
+
+  it("7. a card that leaves Vince's hand on a path: on its way down to the path's start none is in his glass, a tick's step is 58 mm at the most, across it is where it was, the ends are the hand's and the path's", () => {
+    const glass = vinceGlass();
+    const things = [glass];
+    const inside: string[] = [];
+    let before = 0;
+    let deepestBefore = 0;
+    let longest = 0;
+    let lift = 0;
+    let ends = 0;
+    let across = 0;
+    for (let slot = 0; slot < 5; slot++) {
+      const row = rowCardPose("Vince", slot, false);
+      const start = row.p;
+      const inHand = inHandOf(row, [VINCE_HAND[0], VINCE_HAND[1] + 0.003 * slot, VINCE_HAND[2] + 0.004 * (slot - 2)], 27);
+      const ticks = rideTicks(far(VINCE_WORLD_HAND, start));
+      // The path has not begun: the world has the card `s` of the way from the path's start to its own hand.
+      const baseAt = (s: number): Pose => ({ p: [start[0] + (VINCE_WORLD_HAND[0] - start[0]) * s, start[1] + (VINCE_WORLD_HAND[1] - start[1]) * s, start[2] + (VINCE_WORLD_HAND[2] - start[2]) * s], q: row.q });
+      let was: Vec3 | null = null;
+      // Each tick of the ride and three places between two.
+      for (let k = ticks * 4; k >= 0; k--) {
+        const s = k / (ticks * 4);
+        const old = rideWayPose(baseAt(s), inHand, VINCE_WORLD_HAND, s, row.q, false);
+        const pose = rideWayPose(baseAt(s), inHand, VINCE_WORLD_HAND, s, row.q, false, things);
+        if (k === ticks * 4) ends = Math.max(ends, far(pose.p, inHand.p));
+        if (k === 0) ends = Math.max(ends, far(pose.p, start));
+        lift = Math.max(lift, pose.p[1] - old.p[1]);
+        across = Math.max(across, Math.hypot(pose.p[0] - old.p[0], pose.p[2] - old.p[2]));
+        if (k > 0 && k < ticks * 4) {
+          const deepOld = deepIn(pointsOf(old.p, old.q), glass);
+          if (deepOld > INSIDE_M) before += 1;
+          deepestBefore = Math.max(deepestBefore, deepOld);
+          const deep = deepIn(pointsOf(pose.p, pose.q), glass);
+          if (deep > INSIDE_M) inside.push(`slot ${slot} at ${k} of ${ticks * 4}: ${(deep * 1000).toFixed(1)} mm in ${glass.id}`);
+        }
+        if (k % 4 === 0) {
+          if (was) longest = Math.max(longest, far(pose.p, was));
+          was = pose.p;
+        }
+      }
+    }
+    console.log(
+      `MEASURED Vince's five cards from a made-up hand at ${VINCE_HAND.map((x) => (x * 1000).toFixed(0)).join(", ")} mm down to where their path starts (his row), his glass at its place: as it was ${before} places in the glass (the deepest ${(deepestBefore * 1000).toFixed(1)} mm); with the things given ${inside.length}; the longest step of a tick ${(longest * 1000).toFixed(1)} mm; the most added over the ride as it was ${(lift * 1000).toFixed(1)} mm`,
+    );
+    expect(before, "the ride as it was goes through the glass (the case is the one asked)").toBeGreaterThan(0);
+    expect(inside, "places of a card in the glass on its way down from the hand").toEqual([]);
+    expect(longest, "the longest step of a tick, metres").toBeLessThanOrEqual(STEP_MOST_M);
+    expect(across, "how far across the ride is from what it was, metres").toBe(0);
+    expect(ends, "how far the ends are from the hand's place and the path's start, metres").toBeLessThan(1e-9);
+  });
+
+  it("8. with no thing near the card, or none given, the ride is as it was; a bottle lifts nothing", () => {
+    const beside = standing("glass.beside", "glass", -0.42, 0.2);
+    const at = placeOf("glass.Vince").at;
+    const bottle = standing("bottle.made-up", "whiskey_bottle", at[0], at[1]);
+    let most = 0;
+    for (let slot = 0; slot < 5; slot++) {
+      const row = rowCardPose("Vince", slot, false);
+      const start = row.p;
+      const inHand = inHandOf(row, VINCE_HAND, 27);
+      for (let k = 0; k <= PLACES; k++) {
+        const s = k / PLACES;
+        // The path has gone on some of its way (40 mm towards the middle) while the ride is still on the card.
+        const base: Pose = { p: [start[0] + (VINCE_WORLD_HAND[0] - start[0]) * s + 0.04 * (1 - s), start[1] + (VINCE_WORLD_HAND[1] - start[1]) * s, start[2] + (VINCE_WORLD_HAND[2] - start[2]) * s], q: row.q };
+        const a = rideWayPose(base, inHand, VINCE_WORLD_HAND, s, row.q, false);
+        for (const b of [rideWayPose(base, inHand, VINCE_WORLD_HAND, s, row.q, false, []), rideWayPose(base, inHand, VINCE_WORLD_HAND, s, row.q, false, [beside]), rideWayPose(base, inHand, VINCE_WORLD_HAND, s, row.q, false, [bottle])])
+          most = Math.max(most, far(a.p, b.p), Math.abs(a.q[0] - b.q[0]) + Math.abs(a.q[1] - b.q[1]) + Math.abs(a.q[2] - b.q[2]) + Math.abs(a.q[3] - b.q[3]));
+      }
+    }
+    expect(most, "the most the ride differs from what it was").toBe(0);
+  });
+
+  it("9. on its way up to the hand no card comes down, and on its way down none goes up (B832, 1)", () => {
+    const stack = kindOf("stack");
+    const pile: Thing[] = [];
+    for (let n = 0; n < 8; n++) pile.push(standing(`stack.made-up.${n}`, "stack", 0.343, 0.005, TABLE.feltY + n * stack.size[1], Math.PI / 2));
+    const cases: { name: string; man: "Vince" | "Donnie"; hand: Vec3; swing: number; things: Thing[] }[] = [
+      { name: "Vince's and his glass", man: "Vince", hand: VINCE_HAND, swing: 27, things: [vinceGlass()] },
+      { name: "Donnie's and the pile", man: "Donnie", hand: [0.6, 0.87, 0.1], swing: 100, things: pile },
+      // As Sal's glass stands by his hand (MEASURED on the night of seed 2: the cards in his hand 23 to 50 mm from his glass's middle).
+      { name: "Vince's and a glass by the hand", man: "Vince", hand: VINCE_HAND, swing: 80, things: [standing("glass.by-the-hand", "glass", VINCE_HAND[0] + 0.05, VINCE_HAND[2] + 0.02)] },
+    ];
+    const falls: string[] = [];
+    let worst = 0;
+    let lifted = 0;
+    const N = PLACES * 4;
+    for (const c of cases)
+      for (let slot = 0; slot < 5; slot++) {
+        const row = rowCardPose(c.man, slot, false);
+        const inHand = inHandOf(row, [c.hand[0], c.hand[1] + 0.003 * slot, c.hand[2] + 0.004 * (slot - 2)], c.swing);
+        let was = -Infinity;
+        let most = 0;
+        for (let k = 0; k <= N; k++) {
+          const y = fanWayPose(row, inHand, k / N, inHand.p, false, c.things).p[1];
+          most = Math.max(most, y - (row.p[1] + (inHand.p[1] - row.p[1]) * (k / N)));
+          if (y < was) {
+            worst = Math.max(worst, was - y);
+            if (falls.length < 12) falls.push(`${c.name}, slot ${slot}, at ${k} of ${N}: ${((was - y) * 1000).toFixed(3)} mm down`);
+          }
+          was = y;
+        }
+        if (most > 0.001) lifted += 1;
+      }
+    console.log(`MEASURED three made-up cases of five cards, ${N} places of each way up (the way down is the same places the other way): ways lifted over a thing ${lifted} of 15; places where a card is lower than at the place before ${falls.length}, the most ${(worst * 1000).toFixed(3)} mm`);
+    expect(lifted, "ways that go over a thing (the cases are the ones asked)").toBeGreaterThanOrEqual(10);
+    expect(falls, "places where a card on its way up is lower than at the place before").toEqual([]);
+  });
+
+  // MEASURED as drawn on the night of seed 2, tick 15026 (Vince shows his cards: they go down face up from
+  // his hand turned over, held 847 to 855 mm up): with the way kept under the hand's height, card.40 and
+  // card.45 were 1.2 and 2.0 mm in his glass, 218 mm from his hand. A thing that stands away from the hand
+  // is gone over all the same; one at the hand is the hand's place (row 9, the glass by the hand).
+  it("10. a hand that holds the cards lower than the glass's top and the card's half height there: none is in the glass on the way, a tick's step is 58 mm at the most", () => {
+    const glass = vinceGlass();
+    const inside: string[] = [];
+    let longest = 0;
+    let over = 0;
+    let read = 0;
+    for (const swing of [120, 150, 170])
+      for (const y of [0.845, 0.85, 0.855])
+        for (let slot = 0; slot < 5; slot++) {
+          const row = rowCardPose("Vince", slot, true);
+          const inHand = inHandOf(row, [VINCE_HAND[0], y + 0.001 * slot, VINCE_HAND[2] + 0.02 + 0.004 * (slot - 2)], swing);
+          const at: Vec3[] = [];
+          for (let k = 0; k <= PLACES; k++) {
+            const pose = fanWayPose(row, inHand, k / PLACES, inHand.p, true, [glass]);
+            at.push(pose.p);
+            over = Math.max(over, pose.p[1] - inHand.p[1]);
+            if (k === 0 || k === PLACES) continue;
+            read += 1;
+            const deep = deepIn(pointsOf(pose.p, pose.q), glass);
+            if (deep > INSIDE_M && inside.length < 12) inside.push(`swing ${swing}, hand at ${(y * 1000).toFixed(0)} mm, slot ${slot}, at ${k} of ${PLACES}: ${(deep * 1000).toFixed(1)} mm`);
+          }
+          const tick = PLACES / WAY_STEPS;
+          for (let k = 0; k + tick <= PLACES; k++) longest = Math.max(longest, far(at[k]!, at[k + tick]!));
+        }
+    console.log(`MEASURED Vince's five cards face up, a made-up hand turned over (120, 150, 170 degrees) at 845, 850 and 855 mm, his glass at its place, ${read} places read: in the glass ${inside.length}${inside.length >= 12 ? " or more" : ""}; the longest tick's step ${(longest * 1000).toFixed(1)} mm; the most a card is over the hand's place of it ${(over * 1000).toFixed(1)} mm`);
+    expect(inside, "places of a card in the glass on its way").toEqual([]);
+    expect(longest, "the longest step of a tick, in metres").toBeLessThanOrEqual(STEP_MOST_M);
+  });
 });
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -316,8 +471,8 @@ const sceneOf = async () => {
 
 describe("as drawn with the three men built: a card between row and hand is in no glass of its man's (B8040, 3)", () => {
   const SEED = 2;
-  const TICKS = 9000;
-  it(`6. rough, the first ${TICKS} ticks of the night of seed ${SEED}: Vince's cards on their way between his row and his hand are in his glass on no tick`, async () => {
+  const TICKS = 27000;
+  it(`6. rough, the first ${TICKS} ticks of the night of seed ${SEED}: Vince's cards on their way between his row and his hand, and from his hand to a path, are in his glass on no tick`, async () => {
     await readTheList();
     const scene = await sceneOf();
     try {
@@ -331,6 +486,11 @@ describe("as drawn with the three men built: a card between row and hand is in n
       const inside: Record<string, number> = { Sal: 0, Vince: 0, Donnie: 0 };
       const deepest: Record<string, number> = { Sal: 0, Vince: 0, Donnie: 0 };
       const at: string[] = [];
+      // The cards that left a man's hand on a path with some of their way from it still on them (cards.ts, wayFromOf).
+      const rides: Record<string, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      const ridesIn: Record<string, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      const ridesDeep: Record<string, number> = { Sal: 0, Vince: 0, Donnie: 0 };
+      const ridesAt: string[] = [];
       let ticks = 0;
       for (let i = 0; i < TICKS && !world.game.over; i++) {
         night.engine.step(1);
@@ -341,17 +501,20 @@ describe("as drawn with the three men built: a card between row and hand is in n
         for (let r = 0; r < scene.cards.count; r++) {
           const id = rows[r];
           const t = id ? list.find((x) => x.id === id) : undefined;
-          if (!t || t.kind !== "card" || typeof t.data.fanUp !== "number" || t.data.path || t.heldBy !== null || t.where === "away") continue;
-          const seat = String(t.data.seat);
+          if (!t || t.kind !== "card" || typeof t.data.fanUp !== "number" || t.heldBy !== null || t.where === "away") continue;
+          const rider = t.data.path ? wayFromOf(t) : null;
+          if (t.data.path && !rider) continue;
+          const seat = rider ? rider.seat : String(t.data.seat);
           if (!(seat in ways)) continue;
           // On its way: neither at the row's end nor at the hand's (cards.ts: FAN_WAY_TICKS is 12).
-          if (!(t.data.fanUp > 0 && t.data.fanUp < 12)) continue;
+          if (!rider && !(t.data.fanUp > 0 && t.data.fanUp < 12)) continue;
           const glass = list.find((g) => g.id === `glass.${seat}`);
           if (!glass || glass.where !== "table" || glass.heldBy !== null || glass.data.path) continue;
           scene.cards.getMatrixAt(r, m);
           m.premultiply(scene.cards.matrixWorld);
           if (Math.hypot(m.elements[4]!, m.elements[5]!, m.elements[6]!) <= 0) continue;
-          ways[seat]! += 1;
+          if (rider) rides[seat]! += 1;
+          else ways[seat]! += 1;
           const pts: Vec3[] = [];
           const cy = (box.min.y + box.max.y) / 2;
           for (let a = 0; a <= 4; a++)
@@ -360,6 +523,14 @@ describe("as drawn with the three men built: a card between row and hand is in n
               pts.push([v.x, v.y, v.z]);
             }
           const deep = deepIn(pts, glass);
+          if (rider) {
+            if (deep > INSIDE_M) {
+              ridesIn[seat]! += 1;
+              if (seat === "Vince" && ridesAt.length < 8) ridesAt.push(`${t.id} at tick ${world.tick}: ${(deep * 1000).toFixed(1)} mm`);
+            }
+            if (deep > ridesDeep[seat]!) ridesDeep[seat] = deep;
+            continue;
+          }
           if (deep > INSIDE_M) {
             inside[seat]! += 1;
             if (seat === "Vince" && at.length < 8) at.push(`${t.id} at tick ${world.tick}: ${(deep * 1000).toFixed(1)} mm`);
@@ -370,7 +541,13 @@ describe("as drawn with the three men built: a card between row and hand is in n
       console.log(
         `MEASURED rough, night.first seed ${SEED}, ${ticks} ticks, the three men built, as drawn: card-ticks on a way between row and hand with the man's glass standing: ${Object.keys(ways).map((k) => `${k} ${ways[k]} (in his glass ${inside[k]}, the deepest ${(deepest[k]! * 1000).toFixed(1)} mm)`).join("; ")}`,
       );
+      console.log(
+        `MEASURED the same ticks: card-ticks from a man's hand to a path (a fold, a discard, a gather) with his glass standing: ${Object.keys(rides).map((k) => `${k} ${rides[k]} (in his glass ${ridesIn[k]}, the deepest ${(ridesDeep[k]! * 1000).toFixed(1)} mm)`).join("; ")}${ridesAt.length ? `; Vince's: ${ridesAt.join(", ")}` : ""}`,
+      );
       expect(ways.Vince, "card-ticks of Vince's cards on a way that were read").toBeGreaterThan(40);
+      expect(rides.Vince, "card-ticks of Vince's cards from his hand to a path that were read").toBeGreaterThan(20);
+      expect(ridesAt, "Vince's cards in his glass on their way from his hand to a path").toEqual([]);
+      expect(ridesIn.Vince).toBe(0);
       expect(at, "Vince's cards in his glass on their way").toEqual([]);
       expect(inside.Vince).toBe(0);
     } finally {
