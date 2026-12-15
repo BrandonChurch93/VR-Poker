@@ -1070,3 +1070,27 @@ the session; the session asks for hand-tracking and a floor space, which of them
 I do not know; controllers: I expect little or NONE; a refused session leaves the player on the flat page
 with a line of words; height from the floor space with a seat offset in a config file. Each git call
 under 2 s. If a read beyond these is needed it is named in the next notes entry as a miss.
+
+## Clock read 5:04:33 PM MT, Dec 14 — B7981 (3) on paper: a headset's first minute, by file
+
+/ free 1,691 MB. Paper: `kit/notes/whole_game_join_tools/b7773/b7981_a_headsets_first_minute.07307998.md`
+(20 lines). Reads named first in 071a6d2bae5d43a637168a46db7935a78816db18; nothing started, fetched, built.
+Reads made at 07307998 on a pipe: git grep 6 calls (the first, of the session's words in src, 0.105 s by
+`time`); git show of src/core/headset.ts whole (172 lines), src/capture/headset.ts whole (90 lines),
+src/main.ts l.405 to 475, src/ui/page/page.ts l.60 to 75, l.150 to 236, l.300 to 380, src/capture/api.ts
+l.500 to 512 and l.872 to 914, src/copy.ts l.14 to 33 and l.100 to 110, src/ui/tuning.ts l.84 to 90,
+config/showcase.json l.620 to 638; names of test files with "headset" (30 printed, the list was cut at 30);
+my own b7939 (l.73 to 74) and b7945 (l.16 to 20).
+MISSES of mine: (i) named and NOT made: the head of src/capture/emulated.ts (only its lines in the first
+grep were seen), and the grep for the height under src/hands (config and src/core answered it);
+(ii) made and NOT named line by line: src/main.ts l.45 to 46 (one grep of "emulate"), src/copy.ts and
+src/ui/tuning.ts (named only as "any file with Sit down" under src/ui; src/copy.ts lies in src, not src/ui);
+(iii) my paper of B7977 wrote the list of headset browsers as not found: it lies at src/ui/tuning.ts l.89;
+one CORRECTED line added to that paper (19 lines now).
+Against my forecast: HELD: one press, "Sit down"; a floor space and tracked hands asked for. MISSED:
+controllers are read by file (I forecast little or none); a refused session draws NO words, the sentence
+goes to the console only (I forecast a line of words); the height comes from the player's own head at the
+first frame, not from the floor (I forecast a seat offset from the floor).
+(b): ONE line added to b7945 at item 14, marked with its clock (40 lines now): what Brandon does there by
+file: wait for the loading line to go, press Sit down once seated and facing where the table should be;
+the 820 px window; a refused session draws no words.

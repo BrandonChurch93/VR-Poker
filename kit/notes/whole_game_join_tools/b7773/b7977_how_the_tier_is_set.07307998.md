@@ -16,3 +16,4 @@ Paper only; clock read 4:54:57 PM MT, Dec 14; / free 1,691 MB. By git show and g
 - Not by anything the page offers a player: no control, no stored value, no device rule. Only by a new address (a load) or by the outside call above. Whether that call is safe during a session: UNKNOWN; I found no guard for a session in its lines and no row that reads it there (not searched beyond the two test files' names).
 ## Not read
 - The names in the page's list of headset browsers (where the list lies: not found under config/ in one bounded grep). Any file outside src and the two test names. No row was run.
+- CORRECTED after a clock read of 5:04:33 PM MT, Dec 14: the list I wrote as not found lies at src/ui/tuning.ts l.89: "OculusBrowser", "Quest". My grep had looked under config/ only.
