@@ -48,4 +48,39 @@ F437. (i) No line of src sets a filter or anisotropy on a
       way a px spans over 8 texels (the skin seen edge on):
       then NOT OUT. I say OUT (1 in 2).
 
+## [5:53 PM MT: W1, W2 home; a miss; F437 (i); the tool named]
+
+MISS: W1's grep was printed cut at 50 of its 81 lines; the rest
+   was printed after (the same grep, the same tree).
+W1 81 lines in 20 files of src: core/sampler.ts,
+   faces/strand-tile.ts, hands/built.ts,
+   scenes/donnie/built/props.ts, scenes/room (dartboard, shapes,
+   surfaces), scenes/table (card-atlas, draw),
+   scenes/vince/puppet/props.ts, shop (draw3d, flare3d, props3d,
+   roughthing), ui (roughbatch, watch3d, words3d), world
+   (README.md, look.ts, materials.ts). None is a men's head
+   loader. src/world/materials.ts l.18 to l.37 (read for it)
+   sets mips, three way linear and look.materials.anisotropy
+   (config/look.json l.233: 1) on the surface DETAIL layer it
+   makes, not on a head's picture. So no line of src sets a
+   filter on the head's picture.
+W2 the page's rough head at 07307998 (3,489,212 bytes by git
+   show): one sampler for its three pictures: magFilter 9729
+   (linear), minFilter 9987 (linear between texels and between
+   smaller copies), both wraps 33071 (clamped). The face's
+   colour picture 'donnie_clay_face-colour.rough' is a png of
+   445,752 bytes; the materials donnie_clay_face AND
+   donnie_clay_teeth both draw it. No anisotropy is named in the
+   file: three's own 1 stands.
+SO: the head's picture is read WITH smaller copies, blended
+   three ways, anisotropy 1: where the skin is seen edge on, the
+   card picks the copy by the LONGER way a px spans, and blurs
+   both ways by it.
+F437. (i) STOOD. (ii) to (iv): by the tool.
+W3 THE TOOL, pushed with this bracket BEFORE it is run:
+   b8017.mips.py (the command /dev/shm/s1/b8017_mips_rest.sh:
+   b7984_knee_rest.sh with the tool's and json's names changed
+   and REPO, REV=07307998, ZGLB added; the page's head read by
+   git show, no file made).
+
 No bar MET. Nothing named, offered or laid.
