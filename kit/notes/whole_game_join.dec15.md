@@ -149,3 +149,9 @@
 
 ## 12:22 PM MT
 - n29 run (e562500b) MEASURED so far: files 53, exit 0 52; tests passed 462, failed 2, skipped 0, todo 0, expected fail 7; 298 of 354 files left. Red files so far: men.pacestep . A headset: UNKNOWN.
+
+## 12:27 PM Dec 15: n29 in test; n30 and n31 cut behind it
+- MEASURED: n29 e562500bab16 run at 12:26 PM: 68 of 354 files, 66 exit 0; red so far tests/men.pacestep, tests/scene.donnie.mouth-inside (both red on the top 68f01c26).
+- MEASURED: n30 74b3fd4dd06e = n29 + the shop's offer 8 b2dd4bfd; make-parts --check OK, 1838 parts, 360 stand-in rows.
+- MEASURED: n31 4ce1f9449886 = n30 + the third reader's offer 11 5142b5e500fa; three hands files conflicted (offers 8 to 10 replayed), taken as offered since ours equalled the replay; 359 stand-in rows.
+- UNKNOWN: any test on n30 or n31; a headset.
