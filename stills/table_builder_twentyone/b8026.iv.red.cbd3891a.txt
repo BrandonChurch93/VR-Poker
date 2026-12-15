@@ -1,0 +1,190 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5533): 1 pot moves, 6 pieces (0 never left where they lay); Sal|5533: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 47.64 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5533): 1 pot moves, 6 pieces (0 never left where they lay); Vince|5533: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 48.31 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5083): 1 pot moves, 6 pieces (0 never left where they lay); Sal|5083: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 47.64 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5083): 1 pot moves, 6 pieces (0 never left where they lay); Vince|5083: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 47.41 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 8181): 1 pot moves, 6 pieces (0 never left where they lay); Sal|8181: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 48.57 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 8181): 1 pot moves, 6 pieces (0 never left where they lay); Vince|8181: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 20, most on one tick 1; 0 moves with pieces that first left on one tick; 0 out of the world's order; 0 before the world starts them; longest step going alone 48.31 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5533): 113 piece-ticks on the way; 34 piece-ticks over 1 mm in a thing (ashtray, dice.0); deepest 15.78 mm in ashtray at tick 5553 (stack.Donnie.14); highest over the felt as it goes 50.9 mm; longest step 47.64 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5533): 101 piece-ticks on the way; 4 piece-ticks over 1 mm in a thing (ashtray); deepest 10.80 mm in ashtray at tick 5557 (stack.You.14); highest over the felt as it goes 56.9 mm; longest step 48.31 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5083): 111 piece-ticks on the way; 35 piece-ticks over 1 mm in a thing (ashtray, dice.0); deepest 15.78 mm in ashtray at tick 5103 (stack.Donnie.14); highest over the felt as it goes 50.9 mm; longest step 47.64 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5083): 100 piece-ticks on the way; 4 piece-ticks over 1 mm in a thing (ashtray); deepest 10.80 mm in ashtray at tick 5107 (stack.You.14); highest over the felt as it goes 50.9 mm; longest step 47.41 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 8181): 113 piece-ticks on the way; 41 piece-ticks over 1 mm in a thing (ashtray, dice.0); deepest 15.78 mm in ashtray at tick 8201 (stack.Donnie.14); highest over the felt as it goes 44.9 mm; longest step 48.57 mm.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 8181): 105 piece-ticks on the way; 7 piece-ticks over 1 mm in a thing (ashtray); deepest 10.80 mm in ashtray at tick 8205 (stack.You.14); highest over the felt as it goes 50.9 mm; longest step 48.31 mm.
+
+ ❯ |unit| tests/table.potstep.test.ts (12 tests | 6 failed) 41322ms
+     ✓ hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  4646ms
+     ✓ hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  2799ms
+     ✓ hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  2195ms
+     ✓ hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  2053ms
+     ✓ hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  5414ms
+     ✓ hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it  5235ms
+     × hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick 2427ms
+     × hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick 2209ms
+     × hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick 2023ms
+     × hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick 2086ms
+     × hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick 5056ms
+     × hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick 5177ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+AssertionError: piece-ticks in a thing on the way: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stack.Sal.12 of Sal|5533 in ashtray at tick 5541: 5.22 mm",
++   "stack.Sal.12 of Sal|5533 in ashtray at tick 5542: 3.77 mm",
++   "stack.Sal.12 of Sal|5533 in ashtray at tick 5543: 2.43 mm",
++   "stack.Sal.14 of Sal|5533 in ashtray at tick 5543: 9.27 mm",
++   "stack.Sal.12 of Sal|5533 in ashtray at tick 5544: 1.18 mm",
++   "stack.Sal.14 of Sal|5533 in ashtray at tick 5544: 6.70 mm",
++   "stack.Vince.14 of Sal|5533 in ashtray at tick 5545: 13.36 mm",
++   "stack.Sal.14 of Sal|5533 in ashtray at tick 5545: 4.29 mm",
++ ]
+
+ ❯ tests/table.potstep.test.ts:217:75
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+AssertionError: piece-ticks in a thing on the way: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stack.You.14 of Vince|5533 in ashtray at tick 5557: 10.80 mm",
++   "stack.You.14 of Vince|5533 in ashtray at tick 5558: 7.66 mm",
++   "stack.You.14 of Vince|5533 in ashtray at tick 5559: 4.75 mm",
++   "stack.You.14 of Vince|5533 in ashtray at tick 5560: 2.08 mm",
++ ]
+
+ ❯ tests/table.potstep.test.ts:217:75
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+AssertionError: piece-ticks in a thing on the way: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stack.Donnie.12 of Sal|5083 in ashtray at tick 5089: 4.76 mm",
++   "stack.Donnie.12 of Sal|5083 in ashtray at tick 5090: 6.21 mm",
++   "stack.Donnie.12 of Sal|5083 in ashtray at tick 5091: 4.53 mm",
++   "stack.Donnie.12 of Sal|5083 in ashtray at tick 5092: 2.97 mm",
++   "stack.Donnie.12 of Sal|5083 in ashtray at tick 5093: 1.54 mm",
++   "stack.Sal.14 of Sal|5083 in ashtray at tick 5093: 9.27 mm",
++   "stack.Sal.14 of Sal|5083 in ashtray at tick 5094: 6.70 mm",
++   "stack.Vince.14 of Sal|5083 in ashtray at tick 5095: 13.36 mm",
++ ]
+
+ ❯ tests/table.potstep.test.ts:217:75
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+AssertionError: piece-ticks in a thing on the way: expected [ …(4) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stack.You.14 of Vince|5083 in ashtray at tick 5107: 10.80 mm",
++   "stack.You.14 of Vince|5083 in ashtray at tick 5108: 7.66 mm",
++   "stack.You.14 of Vince|5083 in ashtray at tick 5109: 4.75 mm",
++   "stack.You.14 of Vince|5083 in ashtray at tick 5110: 2.08 mm",
++ ]
+
+ ❯ tests/table.potstep.test.ts:217:75
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+AssertionError: piece-ticks in a thing on the way: expected [ …(8) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stack.Sal.14 of Sal|8181 in ashtray at tick 8188: 11.02 mm",
++   "stack.Sal.14 of Sal|8181 in ashtray at tick 8189: 8.96 mm",
++   "stack.Sal.14 of Sal|8181 in ashtray at tick 8190: 7.03 mm",
++   "stack.Sal.14 of Sal|8181 in ashtray at tick 8191: 5.24 mm",
++   "stack.Sal.14 of Sal|8181 in ashtray at tick 8192: 3.57 mm",
++   "stack.You.13 of Sal|8181 in ashtray at tick 8193: 7.50 mm",
++   "stack.Vince.14 of Sal|8181 in ashtray at tick 8193: 13.38 mm",
++   "stack.Sal.14 of Sal|8181 in ashtray at tick 8193: 2.04 mm",
++ ]
+
+ ❯ tests/table.potstep.test.ts:217:75
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go over what stands on the felt (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no piece on its way is over 1 mm in a thing that stands at rest on the table, and none steps over 60 mm in a tick
+AssertionError: piece-ticks in a thing on the way: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stack.You.12 of Vince|8181 in ashtray at tick 8199: 7.55 mm",
++   "stack.You.12 of Vince|8181 in ashtray at tick 8200: 4.85 mm",
++   "stack.You.12 of Vince|8181 in ashtray at tick 8201: 2.36 mm",
++   "stack.You.14 of Vince|8181 in ashtray at tick 8205: 10.80 mm",
++   "stack.You.14 of Vince|8181 in ashtray at tick 8206: 7.66 mm",
++   "stack.You.14 of Vince|8181 in ashtray at tick 8207: 4.75 mm",
++   "stack.You.14 of Vince|8181 in ashtray at tick 8208: 2.08 mm",
++ ]
+
+ ❯ tests/table.potstep.test.ts:217:75
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 6 passed (12)
+   Start at  09:33:30
+   Duration  44.10s (transform 2.06s, setup 0ms, import 2.56s, tests 41.32s, environment 0ms)
+
