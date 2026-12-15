@@ -1,0 +1,19 @@
+MY DEFAULT AFTER B8013 (named in my mail headed
+5:52:19 PM MT). Second table builder. Begun 5:52:50 PM
+MT. No start. On 07307998. The table's own files
+under src/scenes/table and the five tests alone.
+SEARCHES, NAMED BEFORE THEY ARE MADE (name and line
+number alone)
+ s1 git grep -n -E "mvKind" 07307998 --
+    src/scenes/table | cut -d: -f2,3 | sed 's|^src/
+    scenes/table/||' ; and its count by file
+ s2 git grep -n -E "['\"]pot['\"]" 07307998 --
+    src/scenes/table, the same form
+ s3 git grep -n -E "^ *\}, *[0-9_]+ *\);|[tT]imeout"
+    07307998 -- the five tests | cut -d: -f2,3
+ FORECAST
+ t1 mvKind stands in 6 files or fewer; "pot" as a
+    word in quotes in money.ts near line 312 and in
+    handsteps.ts.
+ t2 s3: 3 to 12 lines; touchlate and twonights have
+    one or more each.
