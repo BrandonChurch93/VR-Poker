@@ -1,0 +1,8 @@
+# B8000 4(c) Steps 3-5: Commands, Projects, Caps, and Clean 07307998 Tree
+1. Step 3 command: `npm test` (`vitest run`). By `07307998:vite.config.ts:230,321-359`, it runs ALL `839` top-level `tests/*.test.ts` (plus `pipeline/**/*.test.mjs`) across 3 projects in order: `unit` (`726` files, parallel workers), `nights` (`30` files, `fileParallelism:false, maxWorkers:1`), `browser` (`83` files, `fileParallelism:false, maxWorkers:1`).
+2. Step 3 cap: `UNKNOWN` (no full-suite run on this machine; prior `360 s` guess falls — `113` sequential `nights`+`browser` files at `~15-30 s` each is `~1,800-3,600 s` `RECKONED`). Targeted `--project unit` alone is `UNKNOWN`; the 2 record tests alone took `24.04 s` + `25.38 s` (`MEASURED` B7985).
+3. Step 4 command: `npm run typecheck` (`tsc --noEmit`), cap `60 s` (`UNKNOWN` prior run; writes `0` files).
+4. Step 5 command: `npm run build` (`node tools/build.mjs`), cap `90 s` (`UNKNOWN` prior full run; `buildSite` `~5 s` B7973; writes scratch `dist/`).
+5. Clean `07307998` tree (`git worktree add` forbidden by standing rule): fetch `07307998` tarball via `gh api repos/.../tarball/07307998` into `/dev/shm/b8000_clean/` (copied files, excluding large unused `pipeline/` subdirs if needed to fit `/dev/shm` `3,543 MB` free; `references/approved` copied by `cp -r`, never symlinked).
+6. Linked paths: ONLY `node_modules` symlinked read-only to `/home/user/workspace/VR-Poker/node_modules`; ZERO steps write under `node_modules` (writes go only to scratch `dist/`, scratch `pipeline/look/film-lab-record.json`, `/dev/shm/b8000_out/`, and OS `/tmp`).
+7. Before any run on `/dev/shm/b8000_clean/`: verify all 15 `sha256` sums match `07307998` (`c88f4c34d0` for kept `lights.ts`, `91a0d54574` for `afe4d92eb1`).
