@@ -66,6 +66,8 @@ export interface RoomTransientState {
   cigarLit: boolean;
   sootFireActive: boolean;
   boomboxPlaying: boolean;
+  /** The step's tick on which Donnie's tape is out, while it plays (config.music.tape.seconds after the tick its play row is of); null with no tape playing. Read by stepTape (src/shop/items.ts). */
+  tapeEndsAtTick: number | null;
   radioDucked: boolean;
   extinguisherBlasting: boolean;
   /** The clippers' one voice (clip.buzz) is asked for and not yet stopped: src/shop/items.ts, the lead's B3517 (5). */
@@ -133,6 +135,7 @@ export const createRecoveryState = (): RecoveryState => ({
     cigarLit: true,
     sootFireActive: false,
     boomboxPlaying: false,
+    tapeEndsAtTick: null,
     radioDucked: false,
     extinguisherBlasting: false,
     clippersRunning: false,
@@ -319,6 +322,7 @@ export const resetRecoveryForNewNight = (state: RecoveryState): void => {
     cigarLit: true,
     sootFireActive: false,
     boomboxPlaying: false,
+    tapeEndsAtTick: null,
     radioDucked: false,
     extinguisherBlasting: false,
     clippersRunning: false,

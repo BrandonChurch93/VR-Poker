@@ -78,6 +78,7 @@ import {
   stopClippersBuzz,
   stopClippersCut,
   stopFlareBurn,
+  stepTape,
   stopSprayStream,
   type ActionEffect,
   type HandOnManAction,
@@ -549,6 +550,8 @@ export class ShopEngine {
     // A looped voice does not outlive its source (the lead's B3537 (1), (3)): the flare's burn ends when the flare
     // is out: burnt down (stepRecovery, just above), put out by the extinguisher, or gone from the room (readWorld).
     if (this.recovery.room.flareBurnSounding && this.recovery.room.flareLitUntilTick === null) stopFlareBurn(this.recovery, this.tick, this.sounds);
+    // Donnie's tape runs out after its own length (src/shop/items.ts, stepTape): the radio comes back, nothing is raised.
+    stepTape(this.recovery, this.tick, this.sounds, this.config);
     // The spray's stream ends on the first tick it was not asked for (the nozzle is held down no more).
     const sprayAsked = this.recovery.room.sprayStreamAskedTick;
     if (sprayAsked !== null && sprayAsked < baseTick) stopSprayStream(this.recovery, this.tick, this.sounds);
