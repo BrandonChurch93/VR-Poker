@@ -1529,3 +1529,8 @@ MISSES of mine: (i) a clock read at 5:46:35 PM was made in the same step as a fi
 again in its own step, 5:46:39 PM, and only that one is written as a heading; (ii) the grep in tests
 "for the probe's headset words" was made only as the grep of the mark's name; (iii) page.ts l.384 to 398
 was read and not named.
+
+MISS of mine, said after the commit 78cdef602c8fe9c642e42217a8d7911fdd24c81d (no new clock read): the
+paper stood at 7 lines there against the ruled 6; I committed in the same step that counted it. Two of
+its lines are joined into one in the commit that follows, no word else changed; it is 6 lines now, and
+the notes above that say "6 lines" were wrong for 78cdef60.
