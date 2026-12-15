@@ -30,6 +30,10 @@
 //      than is gone over) lifts nothing;
 //   9. on its way up to the hand no card comes down, and on its way down none goes up (the lead's B832 (1)):
 //      Vince's five and his glass, Donnie's five and the pile, and a glass that stands by the hand.
+//  13. Sal's five cards with his hand where the drawer had it on three ticks of the night of seed 2 on which
+//      a card of his was in his glass on its way (MEASURED on 91d7820b: 12 and 11 card-ticks in the night, to
+//      8.35 mm): no card is over 1 mm in his glass at any of 36 places; a tick's step is 58 mm at the most;
+//      on the way up none comes down.
 //   Row 6 reads the cards of row 7 too, as drawn, on to tick 27,000 (Vince's first fold with his glass standing).
 // Ticks and places are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset
 // (Headset: UNKNOWN).
@@ -137,6 +141,24 @@ const readWay = (row: Pose, inHand: Pose, things: readonly Thing[] | undefined, 
 };
 
 const VINCE_HAND: Vec3 = [-0.608, 0.861, -0.117];
+/**
+ * Sal's five cards in his hand as the drawer had them (draw.ts, carryFan: the `inHand` it gives `fanWayPose`),
+ * MEASURED on 91d7820b, the night of seed 2, rough, the three men built, on three ticks on which a card of
+ * his was drawn in his glass on its way: 6086 (4.81 mm), 11984 (1.31 mm), 12264 (3.43 mm). The turns are the
+ * same on the three.
+ */
+const SAL_TURNS: Quat[] = [
+  [0.04812, 0.77197, -0.58091, -0.25356],
+  [-0.01012, 0.79342, -0.58281, -0.17523],
+  [-0.06825, 0.80695, -0.57889, -0.09514],
+  [-0.12571, 0.81242, -0.56919, -0.01411],
+  [-0.1819, 0.80977, -0.55379, 0.06707],
+];
+const SAL_HANDS: { tick: number; p: Vec3[] }[] = [
+  { tick: 6086, p: [[0.3505, 0.90801, -0.56101], [0.33679, 0.91239, -0.55685], [0.32228, 0.914, -0.55347], [0.30754, 0.91278, -0.55103], [0.29316, 0.90878, -0.54963]] },
+  { tick: 11984, p: [[0.31728, 0.90294, -0.49459], [0.30356, 0.90733, -0.49044], [0.28905, 0.90893, -0.48706], [0.27432, 0.90771, -0.48461], [0.25994, 0.90371, -0.48322]] },
+  { tick: 12264, p: [[0.3426, 0.90131, -0.55177], [0.32889, 0.9057, -0.54761], [0.31437, 0.90731, -0.54423], [0.29964, 0.90608, -0.54179], [0.28526, 0.90208, -0.54039]] },
+];
 const vinceGlass = (): Thing => {
   const at = placeOf("glass.Vince").at;
   return standing("glass.Vince", "glass", at[0], at[1]);
@@ -461,6 +483,46 @@ describe("a man's card between his row and his hand goes over what stands on its
     expect(before, "the ride as it was goes through the glass (the case is the one asked)").toBeGreaterThan(0);
     expect(inside, "ticks of the card in the glass").toEqual([]);
     expect(steps, "steps of a tick over 58 mm").toEqual([]);
+  });
+
+  it("13. Sal's five cards and his glass, his hand where it was drawn on three ticks: none is in it on the way, a tick's step is 58 mm at the most, on the way up none comes down", () => {
+    const at = placeOf("glass.Sal").at;
+    const glass = standing("glass.Sal", "glass", at[0], at[1]);
+    const before: string[] = [];
+    const inside: string[] = [];
+    const down: string[] = [];
+    let longest = 0;
+    let lift = 0;
+    let ends = 0;
+    for (const hand of SAL_HANDS) {
+      for (let slot = 0; slot < 5; slot++) {
+        const row = rowCardPose("Sal", slot, false);
+        const inHand: Pose = { p: hand.p[slot]!, q: qUnit(SAL_TURNS[slot]!) };
+        for (let k = 1; k < PLACES; k++) {
+          const pose = fanWayPose(row, inHand, k / PLACES, inHand.p, false);
+          if (deepIn(pointsOf(pose.p, pose.q), glass) > INSIDE_M) before.push(`tick ${hand.tick} slot ${slot} at ${k}`);
+        }
+        const way = readWay(row, inHand, [glass], `tick ${hand.tick} slot ${slot}`);
+        inside.push(...way.inside);
+        longest = Math.max(longest, way.longest);
+        lift = Math.max(lift, way.lift);
+        ends = Math.max(ends, way.ends);
+        let was = -Infinity;
+        for (let k = 0; k <= PLACES * 4; k++) {
+          const y = fanWayPose(row, inHand, k / (PLACES * 4), inHand.p, false, [glass]).p[1];
+          if (y < was - 1e-9) down.push(`tick ${hand.tick} slot ${slot} at ${k} of ${PLACES * 4}: ${((was - y) * 1000).toFixed(3)} mm down`);
+          was = y;
+        }
+      }
+    }
+    console.log(
+      `MEASURED Sal's five cards, row to his hand as drawn on ticks ${SAL_HANDS.map((h) => h.tick).join(", ")} of the night of seed 2 (rough, the three men built), his glass at its place, ${PLACES - 1} places of each way: on the straight way ${before.length} places in the glass; on the way over ${inside.length}${inside.length ? ` (${inside.slice(0, 6).join("; ")})` : ""}; the longest step of a tick ${(longest * 1000).toFixed(1)} mm; the most lift over the straight way ${(lift * 1000).toFixed(1)} mm`,
+    );
+    expect(before.length, "the straight way goes through the glass (the case is the one asked)").toBeGreaterThan(0);
+    expect(inside, "places of a card in the glass on its way").toEqual([]);
+    expect(longest, "the longest step of a tick, metres").toBeLessThanOrEqual(STEP_MOST_M);
+    expect(ends, "how far the ends are from the row's place and the hand's, metres").toBeLessThan(1e-9);
+    expect(down, "places where a card on its way up is lower than the place before").toEqual([]);
   });
 });
 
