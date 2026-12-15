@@ -1,7 +1,7 @@
 {
  "note": "MEASURED by src/scenes/men/drawnnight.tool.ts: for each whole night, the ticks on which each man's own drawAt drew each performance of his body's file (the three built men seated, rough files, the page's clock with the list read). Each list is in the order of `nights`. Made by the tool, not by hand.",
- "commit": "0f28bc17cee37d798fc2892334f7b156083116cf",
- "at": "Dec 15, 2026, 12:49 PM MT",
+ "commit": "a7250c114a3f85e59bf59f89eea3f3f782894602",
+ "at": "Dec 15, 2026, 4:57 PM MT",
  "nights": [
   {
    "preset": "night.first",
@@ -72,6 +72,12 @@
     156,
     388
    ],
+   "sal.action.check.1": [
+    80,
+    0,
+    80,
+    80
+   ],
    "sal.action.deal-the-draw.1": [
     5276,
     4948,
@@ -115,10 +121,10 @@
     120
    ],
    "sal.action.idle-at-the-table.1": [
-    85681,
+    85601,
     70434,
-    51000,
-    81473
+    50920,
+    81393
    ],
    "sal.action.idle-at-the-table.4": [
     2612,
@@ -223,10 +229,22 @@
     336
    ],
    "sal.action.push-the-pot.1": [
-    2944,
-    2448,
-    1632,
-    2944
+    1732,
+    952,
+    680,
+    1732
+   ],
+   "sal.action.push-the-pot.2": [
+    1076,
+    1088,
+    544,
+    1076
+   ],
+   "sal.action.push-the-pot.3": [
+    136,
+    408,
+    408,
+    136
    ],
    "sal.action.raise.1": [
     112,
