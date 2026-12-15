@@ -129,3 +129,7 @@
 ## 10:38 AM MT
 - n21 run (68f01c26) MEASURED so far: files 100, exit 0 98; tests passed 1030, failed 3, skipped 0, todo 0, expected fail 8; 236 of 338 files left. Red files so far: tests/men.pacestep 2, tests/scene.donnie.mouth-inside 1 (both the top's own).
 - Cut behind it, untested: scratch/joiner-n25-candidate eae79e90 = n21 + gates 868d0eb8a + shop offer 6 8e168b37 + sound 8f311827 and 5cdf3691 + third reader offer 8 67f4e83cd6. make-parts --check OK: 361 stand-in rows. A headset: UNKNOWN.
+
+## 10:58 AM MT
+- n21 run (68f01c26) MEASURED so far: files 141, exit 0 135; tests passed 1379, failed 8, skipped 0, todo 0, expected fail 8; 195 of 338 files left. Red files so far: men.pacestep 2, scene.donnie.mouth-inside 1, world.donnie.eyewhite 2, table.loosesteps 1 (the top's own), tools.media 1 (the machine's disk), world.donnie.forehead-r240.browser 1 beside another worker (to be run alone).
+- Cut behind it, untested: scratch/joiner-n26-candidate b62f7bab (+ third reader offer 9 9461ecedb7). Second table's offer 7 54f2c5cae5cd (holds offers 5 and 6) held on the lead's word. Mail (1988) sent at 10:48 AM. A headset: UNKNOWN.
