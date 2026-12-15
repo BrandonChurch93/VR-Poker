@@ -120,3 +120,8 @@
 - MEASURED on it: 223 test files, 216 exit 0; 1,874 passed, 9 failed, 4 skipped, 9 expected fail; tsc in the full tree exit 0. Red by file: table.loosesteps 1, men.pacestep 2, world.donnie.eyewhite 2, scene.donnie.mouth-inside 1, shop.flareglow.browser 1 (MEASURED the same on 88738e93), tools.media 1 (the machine's disk), world.donnie.forehead-r240.browser 1 beside another worker and 2 of 2 alone.
 - Parts that pass 1,474 of 1,838; 364 stand-in rows. Mail (1987) sent; the top named to the 9 builders.
 - In test: scratch/joiner-n21-candidate 68f01c26; 338 files; build exit 0; parts 1,476 of 1,838 (shop 37 of 38); 362 stand-in rows. A headset: UNKNOWN.
+
+## 10:14 AM MT
+- n21 run (68f01c26) MEASURED so far: 37 of 338 files, 36 exit 0; 375 passed, 2 failed (tests/men.pacestep 2, the top's own).
+- Cut behind it, untested: scratch/joiner-n22-candidate 46b7a692 (n21 + gates 868d0eb8a: tools, tests/tools.*, tests/emulator.*, README, FILMING only); scratch/joiner-n23-candidate 23734b4a (n22 + shop offer 6 8e168b37 + sound 8f311827; PLAYED-SHOP-MUSIC.md from the sound's side, to be made again in the full tree). make-parts --check OK on both: 362 stand-in rows.
+- The n21 run is left to its end and not begun again on n23. A headset: UNKNOWN.
