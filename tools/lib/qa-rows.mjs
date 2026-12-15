@@ -175,7 +175,7 @@ const run = () => {
   const value = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : "");
   const gateFile = value("--gate");
   if (!gateFile || !existsSync(resolve(root, gateFile))) {
-    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--captions <caption-night records, with commas>] [--reading <the folder of tools/reading.mjs>] [--emulator <records of tools/emulator/hands-play.mjs --input controller and tools/emulator/seat.mjs, with commas>] [--page <records of tools/pagestills.mjs and tools/keyboardpass.mjs, with commas>] [--no-browser] [--out DIR]");
+    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--captions <caption-night records, with commas>] [--reading <the folder of tools/reading.mjs>] [--emulator <records of tools/emulator/hands-play.mjs --input controller and tools/emulator/seat.mjs, with commas>] [--page <records of tools/pagestills.mjs, tools/keyboardpass.mjs and tools/reviewmenu.mjs, with commas>] [--no-browser] [--out DIR]");
     return 2;
   }
   const noBrowser = args.includes("--no-browser");
@@ -216,8 +216,9 @@ const run = () => {
   const emulatorRecords = value("--emulator").split(",").filter(Boolean).map((f) => readJson(resolve(root, f))).filter(Boolean);
   const emuControllers = emulatorRecords.find((r) => r.emulator?.input === "controller") ?? null;
   const emuSeat = emulatorRecords.find((r) => Array.isArray(r.sessions)) ?? null;
-  // --page FILE[,FILE]: the records of tools/pagestills.mjs (row 16) and tools/keyboardpass.mjs (row 17).
-  const pageRecords = value("--page").split(",").filter(Boolean).map((f) => readJson(resolve(root, f))).filter(Boolean);
+  // --page FILE[,FILE]: the records of tools/pagestills.mjs (row 16), tools/keyboardpass.mjs (row 17) and
+  // tools/reviewmenu.mjs (row 18).
+  const pageRecords = value("--page").split(",").filter(Boolean).map((f) => ({ file: f, record: readJson(resolve(root, f)) })).filter((x) => x.record);
   // A record made on an earlier commit is read as this commit's only when git says the game's own files (src,
   // public, config, script) are the same in both: then only papers and tools were committed since.
   const sameGameAs = (commit) => {
@@ -270,8 +271,9 @@ const run = () => {
       if (e.red) out.verdict = "FAIL";
     }
     if (PAGE_ROWS[row.n]) {
-      const given = pageRecords.find((r) => rowOf(r) === row.n) ?? null;
-      const e = pageEvidence(row.n, given && sameGameAs(given.commit) ? { ...given, commit: head } : given, head);
+      const kept = pageRecords.find((x) => rowOf(x.record) === row.n) ?? null;
+      const given = kept ? kept.record : null;
+      const e = pageEvidence(row.n, given && sameGameAs(given.commit) ? { ...given, commit: head } : given, head, kept ? kept.file : "");
       out.lacks = [...out.lacks.filter((l) => l !== PAGE_ROWS[row.n].lack), ...e.lacks];
       const older = given && sameGameAs(given.commit) && !head.startsWith(given.commit) && !String(given.commit).startsWith(head);
       if (e.lines.length) out.evidence = [...e.lines.map((l) => short(l, 700)), ...(older ? [`the record was made on commit ${given.commit}, whose src, public, config and script are the same as this commit's`] : [])];

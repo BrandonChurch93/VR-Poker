@@ -2,7 +2,7 @@
 // or tools/keyboardpass.mjs counts only when it is of this commit; a red line fails the row; none makes it PASS.
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of tools/
-import { pageEvidence, rowOf, STILLS_LACK, KEYBOARD_LACK } from "../tools/lib/qa-page.mjs";
+import { pageEvidence, rowOf, STILLS_LACK, KEYBOARD_LACK, REVIEW_LACK } from "../tools/lib/qa-page.mjs";
 // @ts-expect-error a plain module of tools/
 import { ROWS } from "../tools/lib/qa-rows.mjs";
 
@@ -33,6 +33,10 @@ describe("rows 16 and 17's evidence from the page tools' records", () => {
   it("the lacks it takes away are the rows' own words in tools/lib/qa-rows.mjs", () => {
     expect(ROWS.find((r: { n: number }) => r.n === 16).lacks).toContain(STILLS_LACK);
     expect(ROWS.find((r: { n: number }) => r.n === 17).lacks).toContain(KEYBOARD_LACK);
+    expect(ROWS.find((r: { n: number }) => r.n === 18).lacks).toContain(REVIEW_LACK);
+    expect(rowOf({ what: "kit/09-QA-GAUNTLET.md, row 18: the review menu" })).toBe(18);
+    expect(pageEvidence(18, null, HEAD)).toEqual({ lines: [], lacks: [REVIEW_LACK], red: false });
+    expect(pageEvidence(16, stills(), HEAD, "tools/x/pagestills.json").lines[2]).toContain("the record is kept at tools/x/pagestills.json, its stills beside it");
   });
 
   it("knows which row a record is of", () => {
