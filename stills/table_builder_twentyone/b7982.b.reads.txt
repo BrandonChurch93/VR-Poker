@@ -81,3 +81,36 @@ cut at 230; F5 is the five tests/table. importers)
     OLD's 312 holds POT_APART_TICKS.
  k8 of F5, tests/table.handsteps.test.ts alone
     names aloneSteps.
+
+m1 TO m4 MADE 5:02:05 PM MT; written 5:02:37 PM MT.
+ FELL IN PART, written before anything further: k5
+ in its words "whose seat has no giver": by the
+ top's onmove.ts 38 to 46 (stepsOnMove) a move with
+ no steps at a seat with NO giver is drawn where
+ the world has it (null); at a seat WITH a giver it
+ goes by aloneSteps(move, mvKnown) (44). The steps
+ are asked by handStepsOf(move, mvAlone !== true)
+ (42). So k5 STOOD in its second half: a pot not
+ stamped mvAlone goes by aloneSteps when its man's
+ giver answers no steps and the action was written
+ after the move's first tick (456 to 457: "known >
+ move.first").
+ k6 STOOD (no line). k7 STOOD (the top's money.ts
+ 312 "delayTicks: k * 3"; OLD's 16 imports
+ POT_APART_TICKS and stampTop from handsteps, 312
+ "delayTicks: k * POT_APART_TICKS", 314 "if (by)
+ stampTop(went)"; the top's 314 is not read).
+ k8 STOOD (aloneSteps: tests/table.handsteps.test.ts
+ 2 lines, the other four none; lines holding "pot":
+ handsteps 20, touchtick 4, touchlate 1, turnshort
+ 1, twonights none).
+ Also met, onmove.ts 50 to 55 on the top: aloneFrom,
+ "A move that goes alone ... from at on (as
+ aloneSteps)", a second maker of a cutAt; whether a
+ pot goes by it is NOT READ.
+ONE SEARCH MORE, NAMED BEFORE IT IS MADE
+ n1 git grep -n 'aloneSteps' 07307998 --
+    tests/table.handsteps.test.ts | cut -d: -f2,3 |
+    tr '\n' ' '
+ FORECAST
+ k9 one of the two lines is the import (line 20).
