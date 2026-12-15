@@ -10916,3 +10916,16 @@ A start is NOT GRANTED by this mail.
 STANDING: nothing named, offered, laid or joined; no bar MET by a reading;
 no test of record changed; no start granted; no removal granted; M stays a
 trial copy, not placed; headset UNKNOWN, an emulator is not a headset.
+
+## B7974, B7984, B7988 and my own default: item 405's 'my way back before tone is by channel' is FALSE; the crossing lies before the tone, on the cheek in the skin grade's mask by sum; the under NOT TOLD; placing M would turn at least five tests; by file and git, no start, 5:19 PM MT Dec 14 (B7974, B7984, B7988; item 406)
+
+Item 406 in B6356_4 and B6551_4 has the hashes, the misses first, what was
+found and what is left open. ITEM 405'S HEADING AND WORDS 'my way back
+before tone is by channel' ARE FALSE: the way back is the page's pass
+turned back whole (b7610.driver.py 32 to 40; the probe, F412); every ratio
+named 'before tone' stands as read. The crossing lies before the tone: on
+the cheek it reads as the skin grade's mask (lights.ts 1452 to 1465) by a
+sum of texels and the stills together, within 0.011; on the under the sum
+and the stills disagree and it is NOT TOLD. Placing M would turn at least
+five tests of record by one blob pin and four sha256 pins (B7988_3_B_1);
+B7792_1's 'one' counted only the files that name donnie-head. No bar MET.

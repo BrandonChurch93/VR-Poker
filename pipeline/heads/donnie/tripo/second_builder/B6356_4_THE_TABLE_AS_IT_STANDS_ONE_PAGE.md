@@ -13233,6 +13233,104 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   ratio leans with its level; film; the eye; the headset,
   UNKNOWN. Nothing named, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+406. Added 5:19 PM MT Dec 14: B7974, B7984, B7988 and my own default: item 405's 'by channel' is FALSE; the cheek's crossing reads as the skin grade's mask;
+  the under is NOT TOLD; placing M would turn at least five tests of record, not one; by file and git, no start.
+  Item 406 (B7974, B7984, B7988; then my own default): ITEM
+  405'S WORDS 'MY WAY BACK BEFORE TONE IS BY CHANNEL' ARE FALSE:
+  THE WAY BACK IS THE PAGE'S PASS TURNED BACK WHOLE, AND THE
+  CROSSING LIES BEFORE THE TONE. ON THE CHEEK IT READS AS THE
+  SKIN GRADE'S MASK, BY A SUM OF TEXELS AND THE STILLS TOGETHER;
+  ON THE UNDER IT IS NOT TOLD. AND PLACING M WOULD TURN AT LEAST
+  FIVE TESTS OF RECORD, NOT ONE. By file and by git; no start.
+  Papers: B7974_3_0 (4c54a7e97; the sheet home 79f32dc14; the
+  probe home b8f2fe10c); B7974_3_B, 12 lines (4c7a96e83);
+  B7984_3_B_0 (89701141e); B7984_3_B_1, 12 lines (e3efee152,
+  mended 8cbe998a9); B7984_OWN_BY_SUM_ON_THE_TEXELS (e859674ae
+  to 98a7fc15d); B7988_3_B_0 (684790859) and B7988_3_B_1, 12
+  lines (d7ac33bd2). Tools b7974.sheet.py, b7974.probe.py,
+  b7984.mask.py, b7984.knee.py, b7984.vcol.py. Mails 5:00 PM,
+  5:02 PM (the WHOLE sheet attached), 5:11 PM.
+  MISSES, first. (1) My 4:46 PM mail and item 405 said my way
+  back before tone is by channel, that each such ratio holds
+  only where the channels move together, and that the tree's
+  grade mixes each channel with a lightness: FALSE, written
+  before the lines were read (mailed 5:00 PM). (2) B7974 3 (a)
+  was read before any forecast. (3) The 4:46 PM mail pointed at
+  the wrong lines. (4) F409's bytes fell (564 KB and 253 KB).
+  (5) The probe's first run faulted on its header's arguments;
+  no figure came of it. (6) Mail 32 took four drafts over the
+  word limit, mail 33 one; none committed. (7) The 12 lines of
+  B7984 3 (b) were pushed with two lines of 77 columns, not
+  gated; mended. (8) B7974 3 (b)'s paper has no closing No bar
+  MET line. (9) Mail 32 is headed 4:59 PM; the log says 5:00 PM.
+  (10) B7792_1's 'one test would turn', its F77 and F78, counted
+  only the 25 test files that hold the name donnie-head: at
+  least five turn (mailed 5:11 PM; that mail's l.74, l.75 are
+  the reads, the expects are l.77, l.78). (11) F413 fell in a
+  word; F416 fell in three of its five on the under; F418's last
+  sentence fell as written (N5's thirds are of level, not of
+  place) and its sum was not run; F420 and F421 fell; F423 fell
+  on the under. (12) At 5:02 PM I read the mask's plain form
+  without seeing that the form above it is Vince's alone: right
+  by the outcome, not by the reading. (13) One heading of 79
+  columns failed my own gate before its push; one replace
+  stopped on a heading I had misremembered; nothing was written
+  by either.
+  FOUND. (a) The page runs the Sampler's grade on rough too
+  (src/capture/api.ts 341 to 344, 366, 381, 452, 463;
+  src/core/sampler.ts 100 to 106, 375 to 383); config/look.json
+  has gain 1.13, 0.93, 0.93, lift 0, saturation 1, so its
+  lightness mix does nothing. (b) The probe: my way back is
+  whole: the round trip gives 0.0, and green alone halved comes
+  back 1.0, 0.5, 1.0 (F412 stood). So N5's reading stands and
+  the crossing lies BEFORE the tone. (c) The sheet for the eye,
+  from stills in hand: pushed with its right cell empty and
+  named (253,343 bytes, 6fe95a8a...); WHOLE with the copy of the
+  approved side picture (563,923 bytes, 83c39e21...), in no
+  commit, mailed. The lead opened it and sent it to Brandon as
+  Working Look 1329; by the lead's eye, not measured: a red
+  patch on the cheek at rest and at the laugh, M's paler and
+  wider, none on the approved side copy. (d) By git,
+  src/world/lights.ts: the skin grade's mask (1452 to 1465:
+  smoothstep(0.14, 0.26, the paint's lightness) times
+  smoothstep(0.03, 0.09, red less blue) times 1 less the mouth's
+  keep; the other form, lines 1455 to 1460, is Vince's alone by
+  line 1350), the felt lamp's gate (1504), the brow band, the
+  crown cap, the forehead knee and the lip knee CAN each carry
+  one channel into another. (e) By a sum on the texels
+  (b7984_mask.reads.json), all before tone, Z over the twin,
+  10th, median, 90th: CHEEK: the mask on Z 0.834, 0.880, 0.939
+  (the twin's 1.000); graded red 0.920, 0.943, 0.971, green
+  0.446, 0.462, 0.481, blue 0.907, 0.933, 0.966, against N5's
+  0.938, 0.458, 0.926 at the laugh and 0.932, 0.460, 0.927 at
+  rest: the medians within 0.011. JAW 1.000, 1.000, 0.501.
+  UNDER: the mask on Z 0.677, 0.814, 0.948; the sum's medians
+  0.454, 0.889, 0.895 against the stills' 0.516, 1.008, 1.016:
+  THEY DISAGREE. The lip knee undone on the stills at scale one
+  and mask 1 gives 0.494, 0.968, 0.971 at rest and 0.507, 0.992,
+  1.000 at the laugh: it does not close it. The vertex colour is
+  1.000 on every point of the three boxes; the face's material
+  has no colour factor. (f) Placing M (B7988_3_B_1; it places
+  nothing): the pins are src/scenes/donnie/built/head.json l.6,
+  l.7 (blob) and, by sha256, src/scenes/men/holds.measured.json
+  l.9, l.11, lips.measured.json l.173, l.285,
+  public/assets/ui/portraits.json l.21, l.25,
+  pipeline/mouth/built/bytes.json l.10, l.14. The tests that
+  turn: men.headdrawn l.445; scene.men.holds l.59, l.60;
+  join.portraits l.31; ui.portraits l.107; pipeline.mouth.bytes
+  l.77, l.78, which builds the head again from the pair before
+  the mouth, so no new record alone mends it for a paint laid
+  after.
+  LEFT OPEN: why the under shows no fall (the scale on rough,
+  the felt lamp's gate and the picture's filter are NOT READ; a
+  rough still of Z with the felt at 0 would part the gate from
+  the rest: a start, NOT ASKED); 53 more test files that reach a
+  head by a built name, NOT READ; whether the mouth's tool keeps
+  a paint laid before the mouth; no test was RUN; film; the eye,
+  the lead's and Brandon's; the headset, UNKNOWN. M stays a
+  trial copy, not placed. Nothing named, offered or laid. No bar
+  MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
