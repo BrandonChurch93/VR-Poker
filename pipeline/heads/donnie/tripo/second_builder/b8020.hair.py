@@ -10,6 +10,7 @@
 # (an edge: within EDGE texels at 1024 of an all-hair texel, its share read from its lightness between the hair's and the lightest texel
 # near it) gets that share of the change: new = old + a * (G - 1) * h, h = old where old is no lighter than 1.5 times the median hair
 # texel, else old scaled down to that lightness. So no dark rim is left and no light one is made.
+# Mend 11 (the hair's lit strands draw salmon where the approved hair is one dull brown): G=GF=0.90,1.05,1.11 G0=1,1,1, the hair alone.
 # usage: python3 -B b8020.hair.py <out.json> TREE= IN= OUT= G=2.2,2.6,2.4 [G0=as G] [GF=as G] [LUM0=0.09] [LUM1=0.20]
 import io, os, sys, json, struct, hashlib
 import numpy as np, cv2
@@ -50,7 +51,8 @@ if __name__ == "__main__":
         # an edge texel (within EDGE texels of an all-hair texel) is part hair by its lightness alone, between the hair's and the lightest texel near it
         near = cv2.dilate((a > 0.98).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * int(round(EDGE * sc)) + 1,) * 2)) > 0; k = 2 * int(round(3 * sc)) + 1; top = cv2.dilate(lum.astype(np.float32), np.ones((k, k), np.uint8)).astype(np.float64)
         a = np.maximum(a, near * np.clip((top - lum) / np.maximum(top - lH, 1e-3), 0, 1) * (top > 2 * lH)); A = a[..., None]
-        nl = L + A * (GG - 1) * L * np.minimum(1, 1.5 * lH / np.maximum(lum, 1e-4))[..., None]; ch = a > 0.004; n8 = a8.copy(); n8[ch] = enc(nl[ch]); nb = save(im, n8); new[ii] = nb
+        nl = L + A * (GG - 1) * L * np.minimum(1, 1.5 * lH / np.maximum(lum, 1e-4))[..., None]; ch = a > 0.004; n8 = a8.copy(); n8[ch] = enc(nl[ch]); nb = save(im, n8)
+        if not (np.allclose(G0, 1) and int(m6.sum()) == 0): new[ii] = nb  # mend 11: with G0=1,1,1 a face picture that holds no hair's triangles is not saved again (film: its JPEG is not packed a second time for nothing)
         d8 = np.asarray(Image.open(io.BytesIO(nb)).convert("RGB")); dL = lin(d8.astype(np.float64)); full = a > 0.98
         o["the face's picture"] = {"name": g["images"][ii].get("name"), "px": [Wd, H], "texels: all hair (share over 0.98), part hair, under the hair's triangles": [int(full.sum()), int((ch & ~full).sum()), int(m6.sum())],
                                   "the median hair texel, 0 to 255: before, after": [[int(v) for v in np.median(a8[full], 0)], [int(v) for v in np.median(d8[full], 0)]], "its lightness: after over before": round(float(np.median(dL[full] @ W) / np.median(L[full] @ W)), 4),
