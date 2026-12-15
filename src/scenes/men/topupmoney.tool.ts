@@ -115,7 +115,10 @@ export const readTopUp = (seated: SeatedMen, man: "Vince" | "Donnie", seed: numb
       }
       if (ofTopUp && part === "rides" && Math.hypot(p[0] - Number(t.data.mvFx), p[1] - Number(t.data.mvFy), p[2] - Number(t.data.mvFz)) < 0.001) row.atMade++;
       else if (ofTopUp && part === "rides" && knuckle) row.offHandMm = Math.max(row.offHandMm ?? 0, Math.hypot(p[0] - at.x, p[2] - at.z) * 1000);
-      if (ofTopUp && fromHand === null) fromHand = (stepsOnMove(world.things.list, t)?.move as { fromHand?: boolean } | undefined)?.fromHand === true;
+      if (ofTopUp && fromHand !== true) {
+        const mv = stepsOnMove(world.things.list, t)?.move as { fromHand?: boolean } | undefined;
+        if (mv) fromHand = mv.fromHand === true;
+      }
     }
     for (let i = 0; i < drawn.length; i++) for (let j = i + 1; j < drawn.length; j++) {
       const a = drawn[i]!, b = drawn[j]!;
