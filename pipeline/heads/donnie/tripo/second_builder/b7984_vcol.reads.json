@@ -1,0 +1,86 @@
+{
+ "what": "B7984 own: COLOR_0 of the face's material's points in each box (rest x, y; every z)",
+ "head": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+ "prims": [
+  [
+   "head",
+   6785,
+   [
+    "COLOR_0",
+    "NORMAL",
+    "POSITION",
+    "TEXCOORD_0",
+    "_FLOW",
+    "_FLOWG",
+    "_PART"
+   ]
+  ]
+ ],
+ "points; with a colour; the positions' bounds x, y": [
+  6785,
+  6785,
+  [
+   -0.1272,
+   0.1288,
+   -0.22,
+   0.177
+  ]
+ ],
+ "cheek": {
+  "points (part 0)": 17,
+  "COLOR_0 least r, g, b": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "median": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "greatest": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "points with a channel under 0.999": 0
+ },
+ "jaw": {
+  "points (part 0)": 18,
+  "COLOR_0 least r, g, b": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "median": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "greatest": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "points with a channel under 0.999": 0
+ },
+ "under": {
+  "points (part 0)": 28,
+  "COLOR_0 least r, g, b": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "median": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "greatest": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "points with a channel under 0.999": 0
+ }
+}

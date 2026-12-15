@@ -211,4 +211,31 @@ F424. The mask's second term is smoothstep(0.03, 0.09, red less
       is 1.000 on every point of the three boxes. So neither
       tells the under, and it stays NOT TOLD.
 
+## [5:18 PM MT: both reads home. F424 STOOD: the under stays NOT TOLD]
+
+(1) lights.ts 1452 to 1465 by git, word by word. There are TWO
+forms of the mask. Where vinceMouthOn (line 1350: manKey ===
+"vince" alone, and more), sgMask = max(the plain mask, a crease
+mask) times (1 - sgMouthKeep). Else, and so for Donnie: sgMask =
+smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09,
+diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep), as the
+12 lines say. The block is set at "#include <color_fragment>"
+(line 1448), so diffuseColor there is the paint times the
+vertex colour. MISS: at 5:02 PM I read the else form and did
+not see that the lines above it are Vince's alone; right by
+the outcome, not by the reading.
+(2) b7984_vcol.reads.json: the vertex colour is 1.000, 1.000,
+1.000 on every point of the face's material in the three boxes
+(cheek 17 points, jaw 18, under 28; part 0; every z).
+
+F424. STOOD, both halves.
+
+So, of what was named for the under: the second term is as
+read; the vertex colour is 1; the material has no colour
+factor; the knee at scale one carries a third at rest. LEFT,
+NOT READ: the scale on rough; the felt lamp's gate; the
+picture's filter where the skin faces sideways. A rough still
+of Z with the felt at 0 would part the gate from the rest: a
+START, NOT ASKED here.
+
 No bar MET. Nothing named, offered or laid.
