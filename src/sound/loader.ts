@@ -183,6 +183,10 @@ export const PLAYED_AHEAD: readonly string[] = [
   // A man's cards picked up into a fan (order 2: three files at rank 2) and his roll laid at his money (order 3: last).
   "cards.pickup",
   "money.roll",
+  // The watch's own button (src/sound/watch.ts, the same day): the help is what a new player presses first, so
+  // its three files (0.2 s in all) go ahead. Of the list's order 2: they stand at rank 2 and the files of rank 3
+  // each come three places later.
+  "watch.button",
 ];
 /**
  * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:
@@ -194,7 +198,8 @@ export const PLAYED_AHEAD: readonly string[] = [
 export const PLAYED_BY_THE_SHOP_ALONE: readonly string[] = ["hit.slap", "hit.pat", "hit.head_pat", "hit.body", "hair.ruffle", "catch.palm"];
 /**
  * The game's own sounds that only a loose thing plays, where it lands (THING_SOUNDS of src/sound/things.ts, Dec 15,
- * 2026), with or without a hook of the shop beside it (peanut.land: the shop plays it too). They left the plan and
+ * 2026), or where it is taken (peanut.bowl: fingers in the bowl; beer.crate: the case bumped), with or without a
+ * hook of the shop beside it (peanut.land: the shop plays it too). They left the plan and
  * they do NOT go ahead: none is due by the night's own clock, each waits on the player letting a thing go, and put
  * ahead their files would stand before every line of the first night that is not the opening's. One that is asked
  * for goes to the front, the piece asked for first (`demand`, tests/livesound.demand). So no file moves by this
@@ -218,6 +223,8 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   "drop.metal_floor",
   "drop.plastic_floor",
   "drop.wall",
+  "beer.crate",
+  "peanut.bowl",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 
