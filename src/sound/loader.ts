@@ -162,6 +162,12 @@ export const PLAYED_AHEAD: readonly string[] = [
   // One tap of Donnie's drumming (the lead's B4285 (3), Dec 8, 2026): last, so no file before it moves; the
   // first drumming of a night comes about a minute in (seed 3: tick 3,492; seed 1987: tick 3,756).
   "table.fingertap",
+  // Four more on a mark of a man's action (MARK_SOUNDS of src/sound/system.ts, Dec 15, 2026): last, so no file
+  // before them moves. Sal knocks his ash off within the first minutes of a night.
+  "cigar.ash",
+  "money.jacket",
+  "money.handle",
+  "keys.handle",
 ];
 /**
  * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:

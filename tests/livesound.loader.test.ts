@@ -229,7 +229,9 @@ describe("the order of loading", () => {
     const beds = Object.entries(list.items).filter(([id, item]) => loadRank(id, item.kind).rank === 0).flatMap(([, item]) => item.pieces).length;
     // 44 until the table played money.drop (four files; src/scenes/table/moneydrop.ts, the lead's B3724 (3)).
     // 49 since the lead's B4285 (3), Dec 8, 2026: the join's 48 and the one file of table.fingertap.
-    expect([beds, ahead.length]).toEqual([8, 49]);
+    // 59 since Dec 15, 2026: the ten files of the four sounds the men's marks now play (cigar.ash 3,
+    // money.jacket 2, money.handle 3, keys.handle 2; MARK_SOUNDS of src/sound/system.ts).
+    expect([beds, ahead.length]).toEqual([8, 59]);
     const place = (file: string) => order.indexOf(file) + 1;
     const last = ahead.reduce((a, b) => (place(a) > place(b) ? a : b));
     // The time of the last of them, from the first file's asking, at 0.35 files a second from the first file
@@ -250,13 +252,17 @@ describe("the order of loading", () => {
     //   and the first line that is not of the opening was the 66th.
     // SINCE THE TAP (the lead's B4285 (3), Dec 8, 2026): one played file more, table.fingertap's, so the last
     // played file is the 66th, asked for 177,143 ms after the first file, 2,857 ms later.
-    expect(Math.round(askedMs.get(last) as number)).toBe(177143);
-    expect(place(last)).toBe(66);
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(177143); expect(place(last)).toBe(66);
+    //   and the first line that is not of the opening was the 67th.
+    // SINCE THE FOUR MARK SOUNDS (Dec 15, 2026): ten played files more, so the last played file is the
+    // 76th, asked for 205,714 ms after the first file, 28,571 ms later; every line but the nine waits those ten.
+    expect(Math.round(askedMs.get(last) as number)).toBe(205714);
+    expect(place(last)).toBe(76);
     const opening = order.slice(beds, beds + 9);
     expect(opening.every((f) => /^voice\/(E1\.01|E3\.\d+|A1\.\d+)$/.test(f)), opening.join(" ")).toBe(true);
     expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(9);
     // The first line that is not of the opening comes after the last played file.
-    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(67);
+    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(77);
     // What the street's builder measured on the page in the sandbox (his Report 12): 239 audio requests by
     // the seat, 79 s after the page was opened, and 16 to 24 files a minute after it; his four files were
     // asked for 996 to 1,009 s after the page was opened. Here they are the 57th to the 60th file (the 44th

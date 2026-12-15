@@ -245,6 +245,18 @@ export interface MarkSound {
  */
 export const MARK_SOUNDS: readonly MarkSound[] = [
   { action: "drum the rail", mark: "knock", id: "table.fingertap", forces: [0.4, 0.5, 0.45, 0.55, 0.45, 0.35] },
+  // FOUR MORE, Dec 15, 2026 (the sound builder's call under the lead's B4173 (7): "the line in src/sound/system.ts
+  // that starts a sound on a business's mark is yours"). Each take was bought and kept and nothing played it. Each
+  // is set on a mark the men's actions already carry (src/scenes/sal/puppet/actions.ts, read and not changed), where
+  // the list's own `when` and the action's own pose say one thing. Plain force; the place is the man's seat.
+  // "top up": his right hand at his jacket takes the roll (`grab`). The list: "a man pulls more cash from inside his jacket".
+  { action: "top up", mark: "grab", id: "money.jacket" },
+  // "take the keys": the dealer's hand closes on the staked keys in the pot (`grab`). The list: "keys picked up, shaken or dropped".
+  { action: "take the keys", mark: "grab", id: "keys.handle" },
+  // "take the money": the man the money goes to picks the stack up (`grab`). The list: "a stack picked up, counted or riffled with a thumb".
+  { action: "take the money", mark: "grab", id: "money.handle" },
+  // "puff his cigar", its second variant alone has a `knock`: "taken out and the ash knocked off to the side". The list: "ash tapped".
+  { action: "puff his cigar", mark: "knock", id: "cigar.ash" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */

@@ -82,47 +82,6 @@
    "why": "the row says \"a roll of bills\""
   },
   {
-   "id": "money.handle",
-   "thing": "the bills in a hand",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the bills in a hand",
-   "holds": "money",
-   "why": "the row says \"the bills in a hand\"; the bills are the table's; the hand is the player's or a man's"
-  },
-  {
-   "id": "money.jacket",
-   "thing": "the man's jacket",
-   "mark": "RULED",
-   "ruling": "B234",
-   "units": [
-    "sal",
-    "vince",
-    "donnie"
-   ],
-   "phase": {
-    "sal": 3,
-    "vince": 4,
-    "donnie": 4
-   },
-   "says": "the man's jacket",
-   "holds": "every action",
-   "why": "the row says \"the man's jacket\" and \"a man pulls more cash from inside his jacket\": an action of a man; the row does not say which man, so all three are named (B215)"
-  },
-  {
-   "id": "keys.handle",
-   "thing": "the car keys",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the car keys",
-   "holds": "keys",
-   "why": "the row says \"the car keys\""
-  },
-  {
    "id": "table.slap",
    "thing": "a man's palm on the rail",
    "mark": "RULED",
@@ -435,17 +394,6 @@
    "says": "the tip of Sal's cigar",
    "holds": "cigar",
    "why": "the row says \"the tip of Sal's cigar\""
-  },
-  {
-   "id": "cigar.ash",
-   "thing": "the ashtray",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the glass ashtray",
-   "holds": "ashtray",
-   "why": "the row says \"the glass ashtray\"; the ashtray is the table's; the cigar is Sal's"
   },
   {
    "id": "cigar.cut",
