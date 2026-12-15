@@ -1,0 +1,86 @@
+{
+  "made": "Dec 15, 2026, 12:24 AM MT",
+  "agent": "lead",
+  "commit": "07307998c",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still, one man close, free camera",
+  "man": "Sal",
+  "camera": {
+    "from": [
+      0,
+      1.23,
+      0.25
+    ],
+    "aim": [
+      0,
+      1.2,
+      -0.859
+    ],
+    "fov": 40
+  },
+  "frame": 0,
+  "preset": "night.first",
+  "seed": 1987,
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+  },
+  "takeSha256": "a73465a6fe282652ff0a0a5b548099957ada583983ed93a6a79bff5b616e2773",
+  "loadSeconds": 12.702664859,
+  "drawSeconds": 99.420556299,
+  "stats": {
+    "calls": 4065,
+    "triangles": 25298258,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 105,
+    "textures": 118,
+    "programs": 81,
+    "perSample": {
+      "calls": 253,
+      "triangles": 1581139
+    }
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "standIns": [
+    "code.made-up-player",
+    "donnie.action.idle-at-the-table",
+    "room.beads",
+    "room.calendar",
+    "room.crates",
+    "room.dartboard",
+    "room.door",
+    "room.fan",
+    "room.floor",
+    "room.kegs",
+    "room.lamp",
+    "room.lamp-chain",
+    "room.light-bake",
+    "room.neon-sign",
+    "room.phone",
+    "room.radio",
+    "room.shelf",
+    "room.smoke-in-the-room",
+    "room.walls",
+    "shop.house-card",
+    "shop.item.camera",
+    "shop.item.firecrackers",
+    "shop.item.quarters",
+    "table.thing.banded-stack",
+    "vince.action.idle-at-the-table"
+  ]
+}
