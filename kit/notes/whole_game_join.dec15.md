@@ -114,3 +114,9 @@
 - n17 run (b21d3d79) MEASURED so far: 186 of 222 files, 180 exit 0; 1,690 passed, 8 failed, 4 skipped. Red files: men.pacestep 2, scene.donnie.mouth-inside 1, world.donnie.eyewhite 2, table.loosesteps 1 (all four the top's own), tools.media 1 (the machine's disk), world.donnie.forehead-r240.browser 1 beside another worker (to be run alone).
 - Cut behind it, untested: scratch/joiner-n21-candidate 68f01c26 = n17 + gates 631a3903c and e7379423b + sound 069b6c40 and de902c70 + Donnie's head mend 7 18c22c12c + shop offer 5 fc8bafdf. make-parts --check OK there: 362 stand-in rows.
 - STATED by the shop: tests/shop.flareglow.browser row (c) red with the top's own src/shop; the file was in no run of mine. The old sparse tree m3 removed for disk (1,290 MB free). A headset: UNKNOWN.
+
+## 9:49 AM MT
+- MEASURED: agent/whole-game-upper = b21d3d79e1db5ea46148ce170724ccf72acc9ca8 (pushed 9:47 AM), a fast-forward of 88738e93: gates b2c268cd1, sound 14afe16c, Donnie's head mend 6 3f0d11bef, third reader offer 7 9d77740152, shop offer 4 aca3b95d. Approved guard 0 lines, 15 OK.
+- MEASURED on it: 223 test files, 216 exit 0; 1,874 passed, 9 failed, 4 skipped, 9 expected fail; tsc in the full tree exit 0. Red by file: table.loosesteps 1, men.pacestep 2, world.donnie.eyewhite 2, scene.donnie.mouth-inside 1, shop.flareglow.browser 1 (MEASURED the same on 88738e93), tools.media 1 (the machine's disk), world.donnie.forehead-r240.browser 1 beside another worker and 2 of 2 alone.
+- Parts that pass 1,474 of 1,838; 364 stand-in rows. Mail (1987) sent; the top named to the 9 builders.
+- In test: scratch/joiner-n21-candidate 68f01c26; 338 files; build exit 0; parts 1,476 of 1,838 (shop 37 of 38); 362 stand-in rows. A headset: UNKNOWN.
