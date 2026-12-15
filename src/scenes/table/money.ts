@@ -48,8 +48,12 @@ export const isPastLineOf = (seat: SeatName, at: Flat): boolean => {
 
 const STACK = kindOf("stack");
 const ROLL = kindOf("roll");
-/** How far from a pile's own spot the next stack may lie, so a pile looks set down by a hand and not ruled. */
-const PILE_SCATTER_M = 0.004;
+/**
+ * How far from a pile's own spot the next stack may lie, any way, so a pile looks set down by a hand and not
+ * ruled. 3 mm in a round (Dec 15, 2026; before, 4 mm each way, 5.7 at the corners): the player's two piles
+ * have 7 mm of room about them between his keys, his cards, his roll and the felt's edge (layout.ts).
+ */
+const PILE_SCATTER_M = 0.003;
 
 /** The spot of a seat's pile where the next stack goes: the lower of T's two. */
 const nextPile = (things: ThingsSlice, seat: SeatName): number => {
@@ -75,10 +79,58 @@ const nextPile = (things: ThingsSlice, seat: SeatName): number => {
 const HALF_TURN: Record<SeatName, number> = { You: Math.PI, Sal: 0, Vince: 0, Donnie: 0 };
 /** The turn of a seat's pile as its stacks are laid: T's turn of the spot and the half turn above. Given in two places: the piles here, and a stack's home (queries.ts, homeOf). */
 export const pileTurnOf = (seat: SeatName, pile: number): number => moneySpots(seat).stacks[pile].yaw + HALF_TURN[seat];
+/** The four corners of a stack lying at a spot, seen from above (the kind's box, turned as `qLying` turns it). */
+const cornersAt = (at: Flat, yaw: number): Flat[] => {
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  const hx = STACK.size[0] / 2;
+  const hz = STACK.size[2] / 2;
+  return [[hx, hz], [hx, -hz], [-hx, -hz], [-hx, hz]].map(([x, z]) => [at[0] + x * c + z * s, at[1] - x * s + z * c] as Flat);
+};
+/**
+ * THE WAY A SEAT'S TWO PILES ARE APART (the lead's B8025 item 4 (i), Dec 15, 2026: no pile stands in another).
+ * Of the four sides of the two spots' outlines, the one across which the two lie furthest apart: its way out,
+ * from pile 0 to pile 1, and the gap across it, metres (under 0: the spots' outlines meet). A stack's scatter
+ * about its spot never goes against this way (`pileAt`), so the piles are never nearer than the spots are,
+ * but for the stack's own small turn. MEASURED before, T's spots as read (tests/table.pilesapart, night.first
+ * seed 2): 112 pairs of stacks of one seat at rest in one another, at every seat, from the first tick on.
+ */
+export const pilesApart = (seat: SeatName): { way: Flat; gapM: number } => {
+  const spots = moneySpots(seat).stacks;
+  const a = cornersAt(spots[0].at, spots[0].yaw);
+  const b = cornersAt(spots[1].at, spots[1].yaw);
+  let best: { way: Flat; gapM: number } = { way: [0, 0], gapM: -Infinity };
+  for (const poly of [a, b]) {
+    for (let i = 0; i < 2; i++) {
+      const ex = poly[i + 1][0] - poly[i][0];
+      const ez = poly[i + 1][1] - poly[i][1];
+      const len = Math.hypot(ex, ez);
+      for (const sign of [1, -1]) {
+        const way: Flat = [(sign * ez) / len, (-sign * ex) / len];
+        const gapM = Math.min(...b.map((p) => p[0] * way[0] + p[1] * way[1])) - Math.max(...a.map((p) => p[0] * way[0] + p[1] * way[1]));
+        if (gapM > best.gapM) best = { way, gapM };
+      }
+    }
+  }
+  return best;
+};
 const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: number } => {
   const spot = moneySpots(seat).stacks[pile];
-  const dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
-  const dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
+  let dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
+  let dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
+  // No further than PILE_SCATTER_M any way (a round scatter, not a square one: the corners were 5.7 mm out).
+  const out = Math.hypot(dx, dz);
+  if (out > PILE_SCATTER_M) {
+    dx *= PILE_SCATTER_M / out;
+    dz *= PILE_SCATTER_M / out;
+  }
+  // The scatter never goes towards the seat's other pile: its part along the piles' parting way is turned round.
+  const { way } = pilesApart(seat);
+  const along = (dx * way[0] + dz * way[1]) * (pile === 0 ? 1 : -1);
+  if (along > 0) {
+    dx -= 2 * along * way[0] * (pile === 0 ? 1 : -1);
+    dz -= 2 * along * way[1] * (pile === 0 ? 1 : -1);
+  }
   return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: pileTurnOf(seat, pile) + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
 };
 
@@ -105,11 +157,30 @@ export const makeMoney = (things: ThingsSlice, seat: SeatName, stacks: number, r
   }
 };
 
-/** Where the n-th thing in the pot lies: a loose heap inside T's pale disc, the same from the same seed. */
+/**
+ * THE POT'S FOUR PILES (the lead's B8025 item 4 (i), Dec 15, 2026: no pot piece stands in another). Before,
+ * the n-th place was a point of a spiral 18 mm x sqrt(n) from the middle at any turn, and a piece lay on what
+ * was under its MIDDLE: pieces 134 by 63 mm that near lay at one height through one another (MEASURED,
+ * tests/table.pilesapart, night.first seed 2: 152 pairs of pot stacks at rest in one another, to 4,747 mm2).
+ * A flat stack cannot lean, so the pot is four piles round the middle, each a quarter turn on from the last
+ * (a pinwheel): pile 0's middle `alongM` along its own long side and `acrossM` to the side of the table's
+ * middle. The outlines are 10.5 mm apart; a piece's scatter and turn (2.5 mm, 0.025) leave 2 mm at the
+ * least, so a piece lies on its own pile whatever the order the pieces land in. The far corners are 147 mm
+ * from the piles' own middle, which lies `fromPlayerM` from the table's middle on Sal's side: so the two piles
+ * on the player's side end 96 and 104 mm out with their scatter, clear of the ranking card at T's place
+ * (109), and the far corners 157 mm out at the most, inside the line (160). NOT MENDED here: the staked keys' outline (46 mm) is wider than the room in the
+ * middle (36 mm); with them there the places fall through as before (`freePotPlace`). Headset: UNKNOWN.
+ */
+const POT_PILES = { alongM: 0.041, acrossM: 0.068, fromPlayerM: 0.008, scatterM: 0.0025, turn: 0.05, order: [0, 2, 1, 3] } as const;
+/** Where the n-th thing in the pot lies: on one of the pot's four piles in turn, the same from the same seed. */
 export const potPlace = (n: number): { at: Flat; yaw: number } => {
-  const angle = n * 2.399963 + valueAt(config.seed, n, 11) * 0.6;
-  const radius = Math.min(LINE.potDiscRadius - STACK.size[2] / 2, 0.018 * Math.sqrt(n));
-  return { at: [Math.cos(angle) * radius, Math.sin(angle) * radius], yaw: valueAt(config.seed, n, 12) * Math.PI * 2 };
+  const turn = (POT_PILES.order[n % 4] * Math.PI) / 2;
+  const c = Math.cos(turn);
+  const s = Math.sin(turn);
+  const dx = (valueAt(config.seed, n, 11) - 0.5) * 2 * POT_PILES.scatterM;
+  const dz = (valueAt(config.seed, n, 13) - 0.5) * 2 * POT_PILES.scatterM;
+  // Pile 0's middle turned as `qLying` turns a stack: the four piles are one outline turned a quarter each.
+  return { at: [POT_PILES.alongM * c - POT_PILES.acrossM * s + dx, -POT_PILES.alongM * s - POT_PILES.acrossM * c - POT_PILES.fromPlayerM + dz], yaw: turn + (valueAt(config.seed, n, 12) - 0.5) * POT_PILES.turn };
 };
 
 /** New stacks for a seat, brought into the world through its own hand (a man pulls out more money; Sal breaks a roll). */
