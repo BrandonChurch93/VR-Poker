@@ -443,7 +443,43 @@ let pileThing: Thing | undefined;
  * The same rule for a place the thing is not at yet: how high above the top under (x, z) it would rest if it
  * were laid there now (a thing on its way lands on the pile, `pathAt`). `layAt` asks the same of where it lays.
  */
-export const pileAt = (list: readonly Thing[], self: Thing, x: number, z: number): number => pileUnderAt(list, self, x, NOT_THERE_YET, z);
+export const pileAt = (list: readonly Thing[], self: Thing, x: number, z: number): number => {
+  const lying = pileUnderAt(list, self, x, NOT_THERE_YET, z);
+  return self.kind === "stack" && self.data.path === true && self.data.spot === "pile" ? lying + aheadOnPile(list, self, x, z) : lying;
+};
+/** Two stacks go to one pile when their places are this near (a pile's scatter is 3 mm; a seat's other pile is 70 mm off and more). */
+const ONE_PILE_M = 0.02;
+const wayEndOf = (t: Thing): number => Number(t.data.pathT0) + Number(t.data.pathFly) + Number(t.data.pathSlide);
+/**
+ * A STACK ON ITS WAY TO A SEAT'S PILE LANDS AT ITS OWN PLACE IN THE PILE (the men's builder's ask, Dec 15,
+ * 2026, on the lead's B8025 item 4 (iii)): the stacks that go to the same pile and whose ways end before its
+ * own (of two that end on one tick, the earlier of the list, which `stepPaths` lays first) will lie under it
+ * when it lands, so their height is under its landing place from its first tick. Before, the place was read
+ * from what lay there on the tick asked: of a top up's 20, each read the pile as it was then, so a stack a
+ * hand let go before the world had laid the one under it was drawn landed IN that one (MEASURED by the men's
+ * builder, seed 1987, Donnie's top up of tick 38868: seven drawn landed at one height on the two piles).
+ * Only the height of a way's end changes, and only for a stack bound for a pile (`data.spot` "pile").
+ */
+const aheadOnPile = (list: readonly Thing[], self: Thing, x: number, z: number): number => {
+  const end = wayEndOf(self);
+  if (!Number.isFinite(end)) return 0;
+  let up = 0;
+  let before = true;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (g === self) {
+      before = false;
+      continue;
+    }
+    if (!g || g.kind !== "stack" || g.data.path !== true || g.data.spot !== "pile" || g.heldBy !== null) continue;
+    const dx = Number(g.data.toX) - x;
+    const dz = Number(g.data.toZ) - z;
+    if (!(dx * dx + dz * dz <= ONE_PILE_M * ONE_PILE_M)) continue;
+    const gEnd = wayEndOf(g);
+    if (gEnd < end || (gEnd === end && before)) up += KINDS.stack!.size[1];
+  }
+  return up;
+};
 // ---- a fall played ahead: the things near it (the lead's B3211 (3), Dec 7, 2026) ----
 // While one thing's fall is played ahead (letgo.ts, whyNoFall: a copy of the thing stepped alone, tick after
 // tick, inside one tick of the night) nothing else of the list moves, and the pile's rule counts only what

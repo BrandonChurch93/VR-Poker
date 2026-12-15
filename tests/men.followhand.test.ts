@@ -6,7 +6,7 @@
 // along the reach's own wanted way, in straight steps of one length.
 // What is read: the page's night (night.first, seed 2, the sound's list read first), the two built men of the rough
 // tier seated with their givers registered, the engine stepped to tick 3,604, Vince drawn on every tick; his ante
-// since tick 3,540 (clip vince.action.push-a-bet.3, the let go on tick 3,576): the wrist's joint (hand_R) on the
+// since tick 3,540 (clip vince.action.push-a-bet.3, the let go on tick 3,580): the wrist's joint (hand_R) on the
 // let go's whole step and on the six after it.
 //   ROW 2 (L1; the numbers of the lead's bar G1, B5155 (2), not moved): each of the six drawn steps 6.9 to 7.3 mm.
 //   ROW 3 (L2; the forecast, 7.166 mm): each within 0.10 mm of it; the longest less the shortest at most 0.10 mm.
@@ -25,7 +25,11 @@ import { MEN, seatMen, type Man, type Seated } from "./men.reach.helpers";
 
 /** The place the bars name. */
 const SINCE = 3540;
-const LET_GO = 3576;
+// 3,580 from Dec 15, 2026 (it was 3,576): Vince's two piles were laid apart (the lead's B8025 item 4 (i), the
+// table's layout.ts), the ante's stack lies farther from the clip's own reach, and the reach's rule (a) has the
+// touch and the let go one whole step later (reach.ts, `late`). The bars L1 to L4 are not moved: only the tick
+// they are read from. Typed by the table's first builder on the joiner's red; the men's builder is told.
+const LET_GO = 3580;
 const CLIP = "vince.action.push-a-bet.3";
 const N = 6;
 /** The lead's G1, metres. */

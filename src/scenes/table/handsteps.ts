@@ -55,6 +55,13 @@ export interface HandMove {
    * lay goes that much slower, so the two together are no longer in a tick than the go alone is.
    */
   ride?: number;
+  /**
+   * The thing is not out yet: it comes out of his hand on this move and never lay anywhere (a stack made where
+   * "man": `mvFromHand`; a stack of a top up). `from` is then no place it lay, so it rides AT the hold, not as
+   * it sat in it at the touch, and the hold at the touch is not asked to be near `from`. `moveOf` writes it.
+   * (Asked for by the men's builder, Dec 15, 2026, on the lead's B8039, 3.)
+   */
+  fromHand?: true;
   /** His action as world.men had it on `first`: its name, its variant and the tick it began. The giver finds its clip by these. */
   action: string;
   variant: number;
@@ -280,8 +287,11 @@ const goPower = (a: Vec3, b: Vec3, ticks: number, firstStepM: number): number =>
 /** What a thing on a move is doing on a tick. */
 export type MovePart = "stands" | "rides" | "goes" | "landed";
 
-/** How the thing sits in the hold while it rides: where it lay at the touch, measured from the hold at the touch. It does not jump to the hold. */
-const inHold = (move: Readonly<HandMove>, steps: HandSteps): Vec3 => sub(move.from, steps.holdAt(steps.touch));
+/**
+ * How the thing sits in the hold while it rides: where it lay at the touch, measured from the hold at the touch. It does not jump to the hold.
+ * A thing that is not out yet (`move.fromHand`) lay nowhere: it is at the hold itself.
+ */
+const inHold = (move: Readonly<HandMove>, steps: HandSteps): Vec3 => (move.fromHand === true ? [0, 0, 0] : sub(move.from, steps.holdAt(steps.touch)));
 
 /**
  * The reader. Where a thing on a move is on a tick, with the steps of the hand that moves it:
@@ -478,5 +488,6 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     actionSince: d.mvSince,
     cutAt: typeof d.mvCut === "number" ? d.mvCut : null,
     ...(typeof d.mvRide === "number" && d.mvRide > 0 ? { ride: d.mvRide } : {}),
+    ...(d.mvFromHand === true || d.mvKind === "top_up" ? { fromHand: true as const } : {}),
   };
 };

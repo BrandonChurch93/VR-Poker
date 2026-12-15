@@ -12,7 +12,7 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { emptyWorld } from "../src/core/world";
 import {
-  BOUGHT, LANDING, SAL_REACH, comeDownOf, gapBetween, insideReach, landingFor, orderChoice, orderKind, roomAt, serveCarry, servePalm, servePlacesOf, serveSide, serveStart, setPictureT, shapeAt, type Flat,
+  BOUGHT, LANDING, SAL_REACH, comeDownOf, footprintOf, gapBetween, insideReach, landingFor, orderChoice, orderKind, roomAt, serveCarry, servePalm, servePlacesOf, serveSide, serveStart, setPictureT, shapeAt, type Flat,
 } from "../src/scenes/table";
 import { LEAVES, makeServePlaces, serveFileText } from "../src/scenes/table/serve-list";
 import file from "../src/scenes/table/serve-places.json";
@@ -89,9 +89,26 @@ describe("the places of the lists, measured one by one", () => {
     expect(choice.tried).toBe(1);
     expect(choice.landing.at).toEqual(places[0].at);
     // The room the choice reads on T's table is the search's own, or the file's number for the bare felt
-    // where that is the less: at most a hundredth of a millimetre under the search's.
-    expect(choice.landing.room).toBeLessThanOrEqual(whole.room + 1e-12);
-    expect(choice.landing.room).toBeGreaterThan(whole.room - 1e-5 - 1e-12);
+    // where that is the less: at most a hundredth of a millimetre under the search's. Where the nearest is a
+    // pile, the search reads the one outline round the whole pile (landing.ts, blockersOf) and the choice each
+    // thing of the pile by itself (firstClear), so the choice's room is the gap to the nearest single thing of
+    // that pile and may be the greater by what the outline round the pile bulges between its things (MEASURED,
+    // Dec 15, 2026, Donnie's first pile at [0.3335, 0.074]: the whiskey bottle's place at (0.22, 0.13), 31.071
+    // mm to the pile's outline and 31.417 mm to stack.Donnie.2, and six orders more: 0.16 to 0.35 mm).
+    const least = whole.room - 1e-5 - 1e-12;
+    expect(choice.landing.room).toBeGreaterThan(least);
+    if (choice.landing.room > whole.room + 1e-12) {
+      const pile = onT.find((t) => t.id === whole.nearest)!;
+      expect(pile, `${item}: the search's nearest, ${whole.nearest}, is a thing of a pile`).toBeDefined();
+      const inPile = onT.filter((t) => t.kind === pile.kind && Math.hypot(t.p[0] - pile.p[0], t.p[2] - pile.p[2]) <= LANDING.pileM);
+      expect(inPile.length).toBeGreaterThan(1);
+      const outline = shapeAt(kind, choice.landing.at[0], choice.landing.at[1], choice.landing.yaw);
+      const single = Math.min(...inPile.map((t) => gapBetween(outline, footprintOf(t))));
+      expect(choice.landing.room).toBeLessThanOrEqual(single + 1e-12);
+      // The nearest it names is a thing of that pile, or another thing that is nearer than every thing of the pile.
+      if (!inPile.some((t) => t.id === choice.landing.nearest)) expect(choice.landing.room).toBeLessThan(single);
+      console.log(`${item}: the choice's room ${(choice.landing.room * 1000).toFixed(3)} mm to ${choice.landing.nearest}, the search's ${(whole.room * 1000).toFixed(3)} mm to the outline round the pile of ${inPile.length} that ${whole.nearest} is in`);
+    }
     expect(choice.landing.arc).toBeCloseTo(whole.arc, 6);
   });
 
