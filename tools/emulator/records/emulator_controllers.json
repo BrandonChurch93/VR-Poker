@@ -24,7 +24,7 @@
     "emulator": "iwer 2.9.2",
     "table": "real",
     "game": "real (src/game/system.ts)",
-    "commit": "8c853a2d7",
+    "commit": "48c1c90a9",
     "everyTick": {
       "ticksWithoutJoints": 0,
       "minBetweenHandsM": -0.01332,
@@ -34,8 +34,8 @@
     }
   },
   "label": "MEASURED on this machine by tools/emulator/hands-play.mjs",
-  "when": "Dec 15, 2026, 10:35 AM MT",
-  "commit": "8c853a2d7",
+  "when": "Dec 15, 2026, 2:07 PM MT",
+  "commit": "48c1c90a9",
   "machine": {
     "host": "space-sandbox",
     "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
