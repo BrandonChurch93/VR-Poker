@@ -408,7 +408,7 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     takeDealt(world, ctx);
     // The loose things (src/sound/things.ts): read on every tick, for the same reason.
     stepThings(world, ctx, options.thingSounds);
-    // The lighter's flame (the same file): the shop's one row of it, read on every tick.
+    // The lighter struck (the same file): the shop's one row of its flame, read on every tick.
     stepLighter(world, ctx);
     stepWatch(world, ctx);
     stepMarks(world, ctx, options.markSounds ?? MARK_SOUNDS);

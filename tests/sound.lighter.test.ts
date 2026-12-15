@@ -1,9 +1,10 @@
-// THE LIGHTER'S FLAME SOUNDS (stepLighter of src/sound/things.ts; the sound builder, Dec 15, 2026).
+// THE LIGHTER STRUCK (stepLighter of src/sound/things.ts; the sound builder, Dec 15, 2026).
 //
 // The shop says when the lighter's flame is up in one row of its own, world.shop.lighterLit, and gives it no
-// sound. The sound system strikes the wheel on the tick the row turns true (lighter.strike) and runs the flame's
-// loop while it is true (lighter.flame), both from the lighter itself; the loop ends on the tick the row turns
-// false. Asserted by ticks. MEASURED in Node; how it sounds, and a headset: UNKNOWN.
+// sound. The sound system strikes the wheel on the tick the row turns true (lighter.strike), at the lighter
+// itself, and not again until the flame has been down. The flame's own loop (lighter.flame) is NOT played: the
+// shop never shuts the lighter, and a loop needs its stop row (tests/livesound.looprows.test.ts).
+// Asserted by ticks. MEASURED in Node; how it sounds, and a headset: UNKNOWN.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -15,8 +16,8 @@ import { tablePort } from "../src/hands/table-port";
 import { litLighterOf } from "../src/shop/uses";
 import { SOUND } from "../src/sound/book";
 import { PLAYED_AHEAD, PLAYED_BY_A_LOOSE_THING, loadRank } from "../src/sound/loader";
-import { isSounding, rankedOf } from "../src/sound/log";
-import { LIGHTER_FLAME_KEY, litLighter, stepLighter } from "../src/sound/things";
+import { rankedOf } from "../src/sound/log";
+import { litLighter, stepLighter } from "../src/sound/things";
 
 const clock = clockNumbers();
 const fresh = () => {
@@ -27,19 +28,19 @@ const fresh = () => {
 const lighterAt = (id: string, p: [number, number, number], more: Partial<Thing> = {}): Thing => ({ id, kind: "lighter", p, q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], heldBy: null, where: "table", asleep: true, data: {}, ...more }) as unknown as Thing;
 const told = (rows: readonly SoundEvent[]) => rows.map((e) => `${e.tick} ${e.action} ${e.id} key ${e.key} loop ${e.loop} ${e.source}`);
 
-describe("the lighter's flame sounds (stepLighter, src/sound/things.ts)", () => {
-  it("names two sounds of the list with kept takes, the flame a loop; both left the plan, three of the lighter's stay in it, and neither goes ahead", () => {
+describe("the lighter struck (stepLighter, src/sound/things.ts)", () => {
+  it("names a sound of the list with three kept takes; it left the plan, four of the lighter's stay in it (the flame is a loop and is not played), and it does not go ahead", () => {
     expect(SOUND.get("lighter.strike")?.loop).toBe(false);
     expect(SOUND.get("lighter.flame")?.loop).toBe(true);
-    expect([rankedOf("lighter.strike").length, rankedOf("lighter.flame").length]).toEqual([3, 1]);
-    expect(LIGHTER_FLAME_KEY).toBe("lighter.flame");
+    expect(rankedOf("lighter.strike").length).toBe(3);
     const planned = (JSON.parse(readFileSync("src/sound/plan.json", "utf8")) as { entries: { id: string }[] }).entries.map((e) => e.id);
-    expect(planned.filter((id) => id.startsWith("lighter.")).sort()).toEqual(["lighter.close", "lighter.miss", "lighter.open"]);
-    for (const id of ["lighter.strike", "lighter.flame"]) {
-      expect(PLAYED_BY_A_LOOSE_THING, id).toContain(id);
-      expect(PLAYED_AHEAD, id).not.toContain(id);
-      expect(loadRank(id, "sound").ahead, id).toBeUndefined();
-    }
+    expect(planned.filter((id) => id.startsWith("lighter.")).sort()).toEqual(["lighter.close", "lighter.flame", "lighter.miss", "lighter.open"]);
+    expect(PLAYED_BY_A_LOOSE_THING).toContain("lighter.strike");
+    expect(PLAYED_BY_A_LOOSE_THING).not.toContain("lighter.flame");
+    expect(PLAYED_AHEAD).not.toContain("lighter.strike");
+    expect(loadRank("lighter.strike", "sound").ahead).toBeUndefined();
+    // No line of the sound's own names the flame's loop.
+    for (const file of ["src/sound/things.ts", "src/sound/system.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/id: "lighter\.flame"/);
     // The shop gives the flame no sound of its own: no hook of src/shop names a row of the lighter's.
     for (const file of ["src/shop/items.ts", "src/shop/engine.ts", "src/shop/hears.ts"]) expect(readFileSync(file, "utf8"), file).not.toMatch(/["'`]lighter\.(open|strike|miss|flame|close)["'`]/);
   });
@@ -62,7 +63,7 @@ describe("the lighter's flame sounds (stepLighter, src/sound/things.ts)", () => 
     expect(litLighterOf(world)).toBeNull();
   });
 
-  it("the reading alone: nothing while the flame is down; on the tick it comes up, the loop starts and the wheel is struck once, both from the lighter; nothing more while it burns; on the tick it goes down the loop is stopped; lit again, struck again", () => {
+  it("the reading alone: nothing while the flame is down; on the tick it comes up the wheel is struck once, at the lighter; nothing more while it burns and nothing when it goes down; lit again, struck again; no loop is ever written", () => {
     const { world, ctx } = fresh();
     const lighter = lighterAt("lighter", [0.3, 0.8, 0.4], { heldBy: "left" } as Partial<Thing>);
     world.things.list = [lighter];
@@ -71,30 +72,23 @@ describe("the lighter's flame sounds (stepLighter, src/sound/things.ts)", () => 
       world.tick = tick;
       world.shop.lighterLit = lit(tick);
       lighter.p = [0.3 + tick * 0.001, 0.8, 0.4];
-      stepLighter(world, ctx);
-      expect(isSounding(world, LIGHTER_FLAME_KEY), `tick ${tick}`).toBe(lit(tick));
+      const row = stepLighter(world, ctx);
+      expect(row !== null, `tick ${tick}`).toBe(tick === 10 || tick === 70);
     }
-    expect(told(world.sound.events)).toEqual([
-      "10 play lighter.flame key lighter.flame loop true thing:lighter",
-      "10 play lighter.strike key null loop false thing:lighter",
-      "50 stop lighter.flame key lighter.flame loop false null",
-      "70 play lighter.flame key lighter.flame loop true thing:lighter",
-      "70 play lighter.strike key null loop false thing:lighter",
-    ]);
+    expect(told(world.sound.events)).toEqual(["10 play lighter.strike key null loop false thing:lighter", "70 play lighter.strike key null loop false thing:lighter"]);
     // Written at the lighter's own place on that tick; the named source lets the mix follow it after.
     expect(world.sound.events[0].at).toEqual([0.31, 0.8, 0.4]);
-    expect(world.sound.events[1].at).toEqual([0.31, 0.8, 0.4]);
-    // With no lighter in the room the flame is at the player's place, and is still struck once.
+    // With no lighter in the room the wheel is struck at the player's place, once.
     const bare = fresh();
     bare.world.shop.lighterLit = true;
     for (let tick = 0; tick < 5; tick++) {
       bare.world.tick = tick;
       stepLighter(bare.world, bare.ctx);
     }
-    expect(told(bare.world.sound.events)).toEqual(["0 play lighter.flame key lighter.flame loop true seat:You", "0 play lighter.strike key null loop false seat:You"]);
+    expect(told(bare.world.sound.events)).toEqual(["0 play lighter.strike key null loop false seat:You"]);
   });
 
-  it("in the whole game, by the hands' own scripted source (night.later, seed 1987): the left hand takes the room's lighter and works it; on the tick the shop's row turns true the flame's loop starts and the wheel is struck, at the lighter in the hand, and never again while it burns", () => {
+  it("in the whole game, by the hands' own scripted source (night.later, seed 1987): the left hand takes the room's lighter and works it; on the tick the shop's row turns true the wheel is struck, at the lighter in the hand, and never again while it burns", () => {
     const night = startNight({ preset: "night.later", seed: 1987 });
     const world = night.engine.world;
     const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
@@ -127,13 +121,13 @@ describe("the lighter's flame sounds (stepLighter, src/sound/things.ts)", () => 
     }
     expect(litAt).toBeGreaterThan(0);
     const rows = world.sound.events.filter((e) => e.id.startsWith("lighter."));
-    expect(told(rows)).toEqual([`${rows[0].tick} play lighter.flame key lighter.flame loop true thing:lighter`, `${rows[0].tick} play lighter.strike key null loop false thing:lighter`]);
+    expect(told(rows)).toEqual([`${litAt} play lighter.strike key null loop false thing:lighter`]);
     // On the very tick the shop's row turned true: the sound steps after the shop in a tick (SYSTEM_ORDER of src/core/world.ts).
     expect(rows[0].tick).toBe(litAt);
     const at = rows[0].at as number[];
     const wrist = world.hands.left.wrist.p;
     expect(Math.hypot(at[0] - wrist[0], at[1] - wrist[1], at[2] - wrist[2])).toBeLessThan(0.3);
-    expect(isSounding(world, LIGHTER_FLAME_KEY)).toBe(true);
-    console.log(`MEASURED, night.later seed 1987: the shop's row true on tick ${litAt}; lighter.flame and lighter.strike on tick ${rows[0].tick}, gains ${rows.map((e) => e.gain.toFixed(3)).join(" and ")}, at (${at.map((v) => v.toFixed(2)).join(", ")}), ${Math.hypot(at[0] - wrist[0], at[1] - wrist[1], at[2] - wrist[2]).toFixed(3)} m from the left wrist`);
+    expect(world.shop.lighterLit).toBe(true);
+    console.log(`MEASURED, night.later seed 1987: the shop's row true on tick ${litAt}; lighter.strike on tick ${rows[0].tick}, gain ${rows[0].gain.toFixed(3)}, piece ${rows[0].take}, at (${at.map((v) => v.toFixed(2)).join(", ")}), ${Math.hypot(at[0] - wrist[0], at[1] - wrist[1], at[2] - wrist[2]).toFixed(3)} m from the left wrist`);
   }, 120000);
 });

@@ -231,9 +231,8 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   "drop.wall",
   "beer.crate",
   "peanut.bowl",
-  // The lighter worked in the player's hand (stepLighter of src/sound/things.ts): the wheel and the flame's loop.
+  // The lighter worked in the player's hand (stepLighter of src/sound/things.ts): the wheel struck.
   "lighter.strike",
-  "lighter.flame",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 
