@@ -121,4 +121,33 @@ F438. Green stays within 0.02 of 1.008 and red within 0.02 of
    falls by over 0.04 from 3 px in to the deepest, the bleed is
    in it.
 
+## [5:55 PM MT: the depth tool home; F438 STOOD; the filter OUT as whole]
+
+b8017.depth.py ran once, exit 0, by file
+   (b8017_depth.rest.reads.json). Z over the twin before tone as
+   drawn, median red, green, blue, by depth in the patch: 1 to 2
+   px in (82 px) 0.5293, 1.0377, 1.0377; 2 to 3 (73) 0.5102,
+   1.0072, 1.0026; 3 to 4 (58) 0.5087, 1.0009, 1.0016; 4 to 5
+   (50) 0.5149, 1.0078, 1.0149; 5 and over (30) 0.5164, 1.0227,
+   1.0139.
+F438. STOOD: from 3 px in green is 1.001, 1.008, 1.023 and red
+   0.509, 0.515, 0.516; green does NOT fall toward 0.89 as the
+   px lie deeper (it is highest at the edge, 1.038, and second
+   highest at the deepest).
+SO: the picture's filter and mips CANNOT make the whole of the
+   under: OUT as its cause, and how: (1) no line of src sets a
+   filter on the head's picture; the file's own sampler stands
+   (mips, three way linear, anisotropy 1); (2) a px spans 2.5 to
+   3.7 texels: copies 1 to 2; (3) on copy texels whole in the
+   patch the mask rises only from 0.81 to 0.84 to 0.86: a lift
+   of 1.02 to 1.03 of the 1.13; (4) an edge bleed WOULD close
+   the mask (1.0 on every straddling copy texel) but the px 5 px
+   in and over, 12 to 18 texels in, read green 1.02 like the
+   rest, and red stays 0.51. What it keeps: 1.02 to 1.03 of the
+   lift, with the lip knee's 1.04 at scale one. LEFT of the 1.13
+   after both: about 1.06 by hand: the felt lamp's gate
+   (B8017_4_B_0: CAN) or the scale on rough (NOT CHECKED), not
+   told apart by file.
+F437 (iv). STOOD: OUT for the px 3 px in.
+
 No bar MET. Nothing named, offered or laid.
