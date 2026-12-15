@@ -1,0 +1,192 @@
+// A GIVEN-UP CARD GOES AND LIES CLEAR OF WHAT STANDS ON THE FELT (the lead's B8026 item 4 (ii), Dec 15, 2026:
+// "given-up cards lie clear of bottles, glasses and hands").
+//
+// What is read: the place and turn a given-up card (spot "discards") is drawn at on every tick of hand.whole:
+// `drawnOnMove` of src/scenes/table/onmove.ts where it says one, the world's own where it says none. No scene
+// is built: the giver of steps is MADE UP here, as in tests/table.dealclear.test.ts, so these rows hold the
+// table's reader, not a man's road. Two nights for each seed: the hand as the preset plays it (the player
+// throws his cards in at the pot), and one in which the player's five cards are given up from his row on the
+// tick they all lie there (cards.ts, discard, as the table does on his fold: a slide on the felt by no hand). A card that stands where it lay or rides at a hand's hold is the hand's,
+// and is not read. Each other tick the card is asked against every thing that stands at rest on the table:
+// 35 points of its outline, turned as it is drawn. A point is IN a thing when it is inside the thing's outline
+// seen from above and under its top (a thing stands on the felt: a card cannot be under it).
+//   1. no given-up card on its way is over 1 mm in a thing. Not read on a way: a thing whose outline the card's
+//      reached where it lay when it was given up (it lay under or against it: where a thrown card comes to lie
+//      is the landing's). Those are counted and printed, not asserted;
+//   2. none goes further than 60 mm in a tick (STEPS.stepMostM), the way up and down and aside counted;
+//   3. each is drawn where the world has it when its way ends;
+//   4. none that lies at rest is over 1 mm in a thing.
+// Ticks are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
+import { afterEach, describe, expect, it } from "vitest";
+import { clockNumbers } from "../src/core/config";
+import type { Thing, Vec3, World } from "../src/core/world";
+import type { ManName } from "../src/game/events";
+import { startNight } from "../src/capture/worldtake";
+import { gamePresets } from "../src/capture/presets";
+import { STEPS, forgetNoSteps, registerHandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { discard } from "../src/scenes/table/cards";
+import { kindOf, qTurn, qUnit } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
+
+const clock = clockNumbers();
+const MEN: ManName[] = ["Sal", "Vince", "Donnie"];
+/** Deeper than this inside a thing is a pass through it, metres. */
+const INSIDE_M = 0.001;
+
+/** Where the made-up dealer's hand lets a dealt card go: before him, 30 mm over the felt. */
+const LET_GO_AT: Vec3 = [-0.05, TABLE.feltY + 0.03, -0.25];
+const RIDE = 10;
+/** The made-up giver: the hand is at the thing two ticks after the move's first tick; a dealt card it carries to `LET_GO_AT`, any other thing half its way, a little above. */
+const madeUp: StepsGiver = (move) => {
+  const touch = move.first + 2 + 4 * (move.nth % 5);
+  const from = move.from;
+  const to: Vec3 = move.kind === "deal" ? LET_GO_AT : [from[0] + (move.to[0] - from[0]) * 0.5, from[1] + 0.05, from[2] + (move.to[2] - from[2]) * 0.5];
+  return {
+    touch,
+    letGo: touch + RIDE,
+    holdAt: (tick) => {
+      const u = Math.min(1, Math.max(0, (tick - touch) / RIDE));
+      return [from[0] + (to[0] - from[0]) * u, from[1] + (to[1] - from[1]) * u, from[2] + (to[2] - from[2]) * u];
+    },
+  };
+};
+
+const takeAway: (() => void)[] = [];
+afterEach(() => {
+  while (takeAway.length) takeAway.pop()!();
+  forgetNoSteps();
+});
+
+const CARD = kindOf("card");
+/** 35 points of a card's outline and inside, at `p`, turned by `q`. */
+const pointsOf = (p: Vec3, q: Thing["q"]): Vec3[] => {
+  const out: Vec3[] = [];
+  const u = qUnit(q);
+  for (let a = 0; a <= 4; a++)
+    for (let b = 0; b <= 6; b++) {
+      const l = qTurn(u, [CARD.size[0] * (a / 4 - 0.5), 0, CARD.size[2] * (b / 6 - 0.5)]);
+      out.push([p[0] + l[0], p[1] + l[1], p[2] + l[2]]);
+    }
+  return out;
+};
+/** How deep the deepest of the points lies in `g`: inside its outline seen from above and under its top, metres (0 or less: none). */
+const deepIn = (pts: readonly Vec3[], g: Thing): number => {
+  const K = kindOf(g.kind);
+  const q = qUnit(g.q);
+  const back: Thing["q"] = [-q[0], -q[1], -q[2], q[3]];
+  let deep = -Infinity;
+  for (const p of pts) {
+    const l = qTurn(back, [p[0] - g.p[0], p[1] - g.p[1], p[2] - g.p[2]]);
+    const under = K.size[1] / 2 - l[1];
+    const side = K.shape === "disc" ? K.size[0] / 2 - Math.hypot(l[0], l[2]) : Math.min(K.size[0] / 2 - Math.abs(l[0]), K.size[2] / 2 - Math.abs(l[2]));
+    deep = Math.max(deep, Math.min(under, side));
+  }
+  return deep;
+};
+/** A thing that stands at rest on the table and is no card, bill or card of words (those a card comes to lie on). */
+const stands = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data.path && !(kindOf(g.kind).flat && kindOf(g.kind).size[1] < 0.002);
+
+/** How far a thing's outline reaches from its middle, seen from above. */
+const reachOf = (g: Thing): number => {
+  const K = kindOf(g.kind);
+  return K.shape === "disc" && g.data.tip !== true ? K.size[0] / 2 : Math.hypot(K.size[0], K.size[2]) / 2;
+};
+const CARD_REACH = Math.hypot(CARD.size[0], CARD.size[2]) / 2;
+/** Did the card that lay at `p` reach `g`'s outline there? */
+const tooNear = (p: Vec3, g: Thing): boolean => Math.hypot(p[0] - g.p[0], p[2] - g.p[2]) <= reachOf(g) + CARD_REACH;
+
+interface Read { ways: number; wayTicks: number; inside: string[]; deepest: number; deepestIn: string; longest: number; over: string[]; notLanded: string[]; lying: string[]; lyingTicks: number; most: number; lift: number; near: number; nearIn: number }
+const readNight = (seed: number, fromRow = false): Read => {
+  for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
+  const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
+  const world: World = night.engine.world;
+  const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
+  const r: Read = { ways: 0, wayTicks: 0, inside: [], deepest: 0, deepestIn: "", longest: 0, over: [], notLanded: [], lying: [], lyingTicks: 0, most: 0, lift: 0, near: 0, nearIn: 0 };
+  const was = new Map<string, { p: Vec3; key: string; onWay: boolean }>();
+  const seen = new Set<string>();
+  /** For each way, the things that stood too near where the card lay when it was given up. */
+  const nearOf = new Map<string, Set<string>>();
+  let givenAt = -1;
+  for (let n = 0; n < ticks; n++) {
+    night.engine.step(1);
+    const tick = world.tick;
+    const list = world.things.list as Thing[];
+    if (fromRow) {
+      // The player's five cards lie in his row: they are given up as on his fold, three ticks apart, and read to the end of their ways.
+      if (givenAt < 0) {
+        const row = list.filter((t) => t.kind === "card" && t.data.seat === "You" && t.data.spot === "row" && t.where === "table" && t.heldBy === null && !t.data.path);
+        if (row.length < 5) continue;
+        row.forEach((t, i) => discard(world.things, t, tick, clock, i * 3));
+        givenAt = tick;
+      } else if (tick > givenAt + 200) break;
+    }
+    for (const t of list) {
+      if (t.kind !== "card" || t.data.spot !== "discards" || t.where === "away") { was.delete(t.id); continue; }
+      const key = `${t.id}|${String(t.data.pathT0)}`;
+      const d = drawnOnMove(world, t, tick);
+      const p: Vec3 = d ? [d.p[0], d.p[1], d.p[2]] : [t.p[0], t.p[1], t.p[2]];
+      const q = d ? d.q : t.q;
+      // On its way: the reader says it goes on, or the world has it on a path and no hand is at it.
+      const withHand = !!d && (d.part === "stands" || d.part === "rides");
+      const waits = t.data.path === true && tick <= Number(t.data.pathT0) && !d;
+      const onWay = !withHand && !waits && (t.data.path === true || (!!d && d.part === "goes"));
+      if (!nearOf.has(key)) {
+        const near = new Set<string>();
+        for (const g of list) if (g.kind !== "card" && stands(g) && tooNear(p, g)) near.add(g.id);
+        nearOf.set(key, near);
+        r.near += near.size;
+      }
+      const near = nearOf.get(key)!;
+      if (d && typeof d.lift === "number" && d.lift > r.lift) r.lift = d.lift;
+      const before = was.get(t.id);
+      if (before && before.key === key && (onWay || before.onWay)) {
+        const step = Math.hypot(p[0] - before.p[0], p[1] - before.p[1], p[2] - before.p[2]);
+        if (step > r.longest) r.longest = step;
+        if (step > STEPS.stepMostM + 1e-9) r.over.push(`${key} at tick ${tick}: ${(step * 1000).toFixed(2)} mm`);
+      }
+      if (!onWay && !withHand && Math.hypot(p[0] - t.p[0], p[1] - t.p[1], p[2] - t.p[2]) > 1e-9) r.notLanded.push(`${key} at tick ${tick}`);
+      was.set(t.id, { p, key, onWay });
+      if (withHand) continue;
+      const lies = !onWay && !waits && t.where === "table" && t.heldBy === null;
+      if (!onWay && !lies) continue;
+      if (onWay) {
+        if (!seen.has(key)) { seen.add(key); r.ways++; }
+        r.wayTicks++;
+        r.most = Math.max(r.most, p[1] - TABLE.feltY);
+      } else r.lyingTicks++;
+      const pts = pointsOf(p, q);
+      for (const g of list) {
+        if (g.kind === "card" || !stands(g) || Math.hypot(g.p[0] - p[0], g.p[2] - p[2]) > 0.3) continue;
+        const deep = deepIn(pts, g);
+        if (onWay && near.has(g.id)) {
+          if (deep > INSIDE_M) r.nearIn++;
+          continue;
+        }
+        if (onWay && deep > r.deepest) { r.deepest = deep; r.deepestIn = `${g.id} at tick ${tick} (${key})`; }
+        if (deep > INSIDE_M) (onWay ? r.inside : r.lying).push(`${key} in ${g.id} at tick ${tick}: ${(deep * 1000).toFixed(2)} mm`);
+      }
+    }
+  }
+  return r;
+};
+
+describe("a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii)", () => {
+  for (const seed of [2, 5, 9]) {
+    for (const fromRow of [false, true]) {
+      const which = fromRow ? "the player's five cards given up from his row" : "the hand as the preset plays it";
+      it(`hand.whole, seed ${seed}, made-up hands, ${which}: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it`, () => {
+        const r = readNight(seed, fromRow);
+        const things = new Set(r.inside.map((s) => s.split(" in ")[1]!.split(" at ")[0]));
+        console.log(
+          `MEASURED hand.whole, seed ${seed}, made-up hands, ${which}: ${r.ways} given-up cards on their way over ${r.wayTicks} card-ticks; ${r.inside.length} card-ticks over 1 mm in a thing (${[...things].join(", ") || "none"}); deepest ${(r.deepest * 1000).toFixed(2)} mm${r.deepestIn ? " in " + r.deepestIn : ""}; longest step ${(r.longest * 1000).toFixed(2)} mm; highest over the felt ${(r.most * 1000).toFixed(1)} mm, most added over the straight way ${(r.lift * 1000).toFixed(1)} mm; not read: ${r.near} things a card lay under or against, ${r.nearIn} card-ticks in them; lying ${r.lyingTicks} card-ticks, ${r.lying.length} in a thing`,
+        );
+        expect(r.ways, "given-up cards read").toBeGreaterThan(2);
+        expect(r.inside.slice(0, 8), "card-ticks in a thing on the way").toEqual([]);
+        expect(r.over.slice(0, 8), "steps over 60 mm").toEqual([]);
+        expect(r.notLanded.slice(0, 8), "cards not where the world has them when the way ends").toEqual([]);
+        expect(r.lying.slice(0, 8), "lying cards in a thing").toEqual([]);
+      });
+    }
+  }
+});
