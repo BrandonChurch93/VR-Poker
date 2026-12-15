@@ -1,0 +1,56 @@
+{
+  "made": "Dec 15, 2026, 10:06 AM MT",
+  "agent": "lead",
+  "commit": "ef166b5b+changes",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still, one of a run of frames in one page",
+  "view": "eyes",
+  "frame": 255,
+  "tick": 510,
+  "preset": "night.later",
+  "script": {
+    "file": "out/shop/finish/b6/lighter.script.rows.json.gz",
+    "sha256OfTheUnpackedFile": "ee9115b1a1b336fa897ecb5c54bcb4402eee21e5c1d38fab9e900cb55b85f7e6",
+    "rows": 690,
+    "what": "the recorded hand rows of one scripted night (startNight script): the left hand takes the room's lighter at tick 120, flicks it by two closings at ticks 270 to 330, holds it lit to tick 450 and lets it go at 450; taken out of this record after the still was made, to keep the record small"
+  },
+  "tier": "rough",
+  "samples": 4,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "seatStill"
+  },
+  "diagnostic": "none",
+  "takeSha256": "2c5d7deca3be1d4a6084ff08bb0d04354bd256eaaa0b65d0f30f6cdd574e179e",
+  "framesDrawnBefore": [
+    400
+  ],
+  "stats": {
+    "calls": 69,
+    "triangles": 154652,
+    "points": 0,
+    "lines": 0,
+    "samples": 1,
+    "geometries": 63,
+    "textures": 116,
+    "programs": 51,
+    "perSample": {
+      "calls": 67,
+      "triangles": 154648
+    }
+  },
+  "standIns": [
+    "table.thing.banded-stack"
+  ]
+}
