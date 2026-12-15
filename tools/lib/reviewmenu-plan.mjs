@@ -41,7 +41,7 @@ const sorted = (cards) => (cards ?? []).map(cardWord).sort().join(" ");
 /**
  * Did the page take the value? `read`: what the tool read from the page opened at the example:
  *   { failed, info: { tier, sceneTier, seed, preset, captions, diagnostic }, notes: [..."VR Poker:" console notes],
- *     errors, stats: { shown, text }, cards: { wanted, held, tick }, line: { started, tick }, gag: { buys, inShop, ticks } }
+ *     errors, stats: { meter: { shown, text }, without: { shown }, note: { shown, text } }, cards: { wanted, held, tick }, line: { started, tick }, gag: { buys, inShop, ticks } }
  * Gives { ok, words }.
  */
 export const took = (name, value, read) => {
@@ -68,11 +68,18 @@ export const took = (name, value, read) => {
     if (info.diagnostic !== value) faults.push(`info().diagnostic is "${info.diagnostic}"`);
     said = `info().diagnostic is "${info.diagnostic}"`;
   } else if (name === "stats") {
+    // What a frame costs: the page's meter (src/ui/page/meter.ts, `copy.stats.line`) at once, and once seated
+    // the note under the picture with the frame's draws, triangles and samples (src/main.ts).
     const s = read.stats ?? {};
-    const cost = /^tick \d+, seed \d+, \d+ draws, \d+ triangles, \d+ samples$/m.exec(String(s.text ?? ""));
-    if (!s.shown) faults.push("the note under the picture is not shown");
-    if (!cost) faults.push("the note holds no line of what a frame costs");
-    said = `the note under the picture is shown and says "${cost ? cost[0] : ""}"`;
+    const meter = /[\d.]+ ms a frame, worst [\d.]+ ms, [\d.]+ frames a second, tier [a-z]+/.exec(String(s.meter?.text ?? ""));
+    const cost = /^tick \d+, seed \d+, \d+ draws, \d+ triangles, \d+ samples$/m.exec(String(s.note?.text ?? ""));
+    if (!s.meter?.shown) faults.push("the page's meter of what a frame costs is not shown");
+    else if (!meter) faults.push(`the meter does not say what a frame costs: "${String(s.meter.text ?? "").slice(0, 80)}"`);
+    if (!s.without) faults.push("the meter was not read on a page opened without stats");
+    else if (s.without.shown) faults.push("the meter is shown without stats in the address too");
+    if (!s.note?.shown) faults.push("once seated, the note under the picture is not shown");
+    else if (!cost) faults.push("once seated, the note holds no line of the frame's draws, triangles and samples");
+    said = `the page's meter is shown and says "${meter ? meter[0] : ""}" (not shown without it); after a real click on "Sit down" the note under the picture is shown and says "${cost ? cost[0] : ""}"`;
   } else if (name === "cards") {
     const c = read.cards;
     if (!c) faults.push("the hand was not played to the deal");

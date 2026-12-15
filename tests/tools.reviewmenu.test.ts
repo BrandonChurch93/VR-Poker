@@ -48,9 +48,16 @@ describe("the review menu's report", () => {
   });
 
   it("stats is read from the note under the picture; cards, line and gag from the night", () => {
-    expect(took("stats", "1", clean({ stats: { shown: true, text: "a\ntick 0, seed 3, 212 draws, 9000 triangles, 1 samples\nb" } })).ok).toBe(true);
-    expect(took("stats", "1", clean({ stats: { shown: false, text: "tick 0, seed 3, 212 draws, 9000 triangles, 1 samples" } })).ok).toBe(false);
-    expect(took("stats", "1", clean({ stats: { shown: true, text: "Hand 0" } })).ok).toBe(false);
+    const meter = { shown: true, text: "42.5 ms a frame, worst 350.1 ms, 23.5 frames a second, tier rough" };
+    const note = { shown: true, text: "a\ntick 1, seed 3, 212 draws, 9000 triangles, 1 samples\nb" };
+    const without = { shown: false };
+    expect(took("stats", "1", clean({ stats: { meter, note, without } })).ok).toBe(true);
+    expect(took("stats", "1", clean({ stats: { meter: { ...meter, shown: false }, note, without } })).ok).toBe(false);
+    expect(took("stats", "1", clean({ stats: { meter: { shown: true, text: "counting" }, note, without } })).ok).toBe(false);
+    expect(took("stats", "1", clean({ stats: { meter, note: { ...note, shown: false }, without } })).words).toContain("once seated, the note under the picture is not shown");
+    expect(took("stats", "1", clean({ stats: { meter, note: { shown: true, text: "Hand 0" }, without } })).ok).toBe(false);
+    expect(took("stats", "1", clean({ stats: { meter, note, without: { shown: true } } })).words).toContain("shown without stats");
+    expect(took("stats", "1", clean({ stats: { meter, note } })).ok).toBe(false);
     const five = [{ rank: 14, suit: "s" }, { rank: 13, suit: "d" }, { rank: 10, suit: "h" }, { rank: 9, suit: "c" }, { rank: 2, suit: "s" }];
     expect(took("cards", "x", clean({ cards: { wanted: five, held: [...five].reverse(), ticks: 300, tick: 300 } })).ok).toBe(true);
     expect(took("cards", "x", clean({ cards: { wanted: five, held: [...five.slice(0, 4), { rank: 3, suit: "s" }], ticks: 300, tick: 300 } })).ok).toBe(false);

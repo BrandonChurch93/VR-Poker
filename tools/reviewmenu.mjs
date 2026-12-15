@@ -7,7 +7,8 @@
 // --address it serves this tree's dist as `npm run build` leaves it (tools/lib/builtsite.mjs) from this
 // machine; with one it opens that address. One fresh browser. Each example is opened as it is written, a "?"
 // and the one parameter, so the page is the visitor's own (live play), and what the page took is read from
-// it: `vrPoker.info()` for tier, seed, preset, captions and view; the note under the picture for stats; and
+// it: `vrPoker.info()` for tier, seed, preset, captions and view; for stats the page's meter and, once
+// seated, the note under the picture; and
 // for cards, line and gag the night is started by a real click on "Sit down" and stepped by ticks, then read
 // from `vrPoker.state()`. Then five bad values are opened and the console is read for the game's own note.
 // It writes <out>/reviewmenu.json and a report <out>/reviewmenu.md. Exit 0 only when every line passes. A
@@ -87,6 +88,11 @@ const run = async (argv) => {
         return { tier: i.tier, sceneTier: i.sceneTier ?? null, seed: i.seed, preset: i.preset, captions: i.captions, diagnostic: i.diagnostic, mode: i.mode };
       });
       if (usedOf[name]) read.used = usedOf[name](read.info);
+      read.meterShown = await page.evaluate(() => {
+        const n = document.getElementById("stats");
+        const r = n ? n.getBoundingClientRect() : null;
+        return !!n && !n.hidden && !!r && r.width > 0 && r.height > 0 && getComputedStyle(n).display !== "none";
+      });
     } catch (e) {
       read.failed = oneLine(e);
     }
@@ -104,14 +110,23 @@ const run = async (argv) => {
 
   const afters = {
     stats: async (read) => {
-      await page.waitForFunction(() => /^tick \d+, seed \d+, \d+ draws/m.test(document.getElementById("note")?.textContent ?? ""), null, { timeout: 120000 }).catch(() => {});
-      read.stats = await page.evaluate(() => {
-        const n = document.getElementById("note");
-        const r = n ? n.getBoundingClientRect() : null;
-        return { shown: !!n && !n.hidden && !!r && r.width > 0 && r.height > 0, text: n ? n.textContent : "" };
-      });
+      const box = (id) =>
+        page.evaluate((name) => {
+          const n = document.getElementById(name);
+          const r = n ? n.getBoundingClientRect() : null;
+          return { shown: !!n && !n.hidden && !!r && r.width > 0 && r.height > 0 && getComputedStyle(n).display !== "none", text: n ? (n.textContent ?? "") : "" };
+        }, id);
+      // The meter counts frames: it says a cost once a few have been drawn.
+      await page.waitForFunction(() => /ms a frame/.test(document.getElementById("stats")?.textContent ?? ""), null, { timeout: 120000 }).catch(() => {});
+      const meter = await box("stats");
       await page.screenshot({ path: join(outDir, "review.stats.png") });
       read.still = shown(join(outDir, "review.stats.png"));
+      await sit();
+      await step(1);
+      await page.waitForFunction(() => /^tick \d+, seed \d+, \d+ draws/m.test(document.getElementById("note")?.textContent ?? "") && document.body.dataset.page === "seated", null, { timeout: 120000 }).catch(() => {});
+      read.stats = { meter, note: await box("note") };
+      await page.screenshot({ path: join(outDir, "review.stats.seated.png") });
+      read.stillSeated = shown(join(outDir, "review.stats.seated.png"));
     },
     cards: async (read, value) => {
       const wanted = readCards(value).cards;
@@ -171,6 +186,9 @@ const run = async (argv) => {
       r.reads[name] = await open(row.example, name, afters[name] ? (read) => afters[name](read, value) : null, name === "tier" ? 1800000 : 180000);
       console.log(`${row.example}: ${r.reads[name].failed ? `failed: ${r.reads[name].failed}` : "read"} (${r.reads[name].seconds} s)`);
     }
+    // The meter without stats in the address: read on the first other example that opened.
+    const other = Object.entries(r.reads).find(([name, read]) => name !== "stats" && !read.failed);
+    if (r.reads.stats?.stats && other) r.reads.stats.stats.without = { shown: other[1].meterShown, example: other[1].asked };
     for (const b of BAD) {
       const example = `?${b.name}=${b.given}`;
       const read = await open(example, b.name, null);
@@ -193,7 +211,7 @@ const run = async (argv) => {
     liveAddress: Boolean(o.address),
     machine: machine(),
     browser: browserVersion(),
-    stills: Object.values(r.reads).map((x) => x.still).filter(Boolean),
+    stills: Object.values(r.reads).flatMap((x) => [x.still, x.stillSeated]).filter(Boolean),
     lines,
     last: lastLine(lines),
     read: r,
