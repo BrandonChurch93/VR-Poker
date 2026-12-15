@@ -38,3 +38,46 @@ LOOKS, NAMED BEFORE THEY ARE MADE
     most 3 name aloneSteps.
  k4 my probe marks a pot [alone] by the stamp
     mvAlone of its pieces.
+
+h1, h2 AND h3 MADE 5:01:23 PM MT; written 5:02:01 PM MT.
+ None fell outright. A FAULT OF MY OWN RULE, said
+ first: my name rule let two tests of Sal's scene
+ (tests/scene.sal.b931-gather.test.ts,
+ tests/scene.sal.body-wholestep.test.ts) into the
+ search; their names and line numbers alone were
+ printed; no line of them is read, and I read none.
+ k1 STOOD (the two names: the top handsteps.ts 456,
+ onmove.ts 15, 36, 44, 50, 136; OLD handsteps.ts
+ 86, 87, 459, 462, 467, money.ts 16, 312, onmove.ts
+ 16, 75, 83, 89, 175). k2 STOOD for OLD; for the
+ top NOT TOLD apart (one search for two names).
+ k3 STOOD: 7 of the 685 searched import handsteps
+ (2 of Sal's scene; tests/table.handsteps,
+ touchlate, touchtick, turnshort, twonights); the
+ three names of my search stand in 2 files
+ (table.handsteps 13 lines, Sal's b931-gather 8).
+ 868 test names; 183 NOT SEARCHED (30 printed, all
+ of the hands' or the men's by name).
+ k4 IN PART: print10 line 383 sets a piece "alone"
+ when stamped and mvAlone === true; the line that
+ writes the mark on the head line was not met.
+FOUR LOOKS MORE, NAMED BEFORE THEY ARE MADE (reads
+cut at 230; F5 is the five tests/table. importers)
+ m1 onmove.ts lines 28 to 60 and 128 to 140 on
+    07307998
+ m2 git grep -n 'POT_APART_TICKS' 07307998 --
+    src/scenes/table | cut -d: -f2,3; git grep -c
+    -E 'aloneSteps' 07307998 -- F5; git grep -c -i
+    -E 'pot' 07307998 -- F5
+ m3 money.ts lines 309 to 313 on 07307998; lines 16
+    and 310 to 314 on cea4e0a2
+ m4 handsteps.ts lines 440 to 458 on 07307998
+ FORECAST
+ k5 on the top a move whose seat has no giver, or
+    whose giver answers null, goes by aloneSteps:
+    so a pot not stamped mvAlone can go by it.
+ k6 POT_APART_TICKS: on no line of the top.
+ k7 the top's money.ts 311 to 312 holds a bare 3;
+    OLD's 312 holds POT_APART_TICKS.
+ k8 of F5, tests/table.handsteps.test.ts alone
+    names aloneSteps.
