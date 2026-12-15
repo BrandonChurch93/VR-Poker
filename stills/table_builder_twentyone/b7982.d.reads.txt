@@ -12,3 +12,21 @@ ONE LOOK, NAMED BEFORE IT IS MADE
     read before.
  q2 money.ts differs (OLD's 16, 312 and 314).
  q3 no more than 6 files differ.
+
+p1 MADE 5:04:50 PM MT; written 5:05:09 PM MT.
+ None fell. q1, q2, q3 STOOD: three files differ,
+ from OLD to the top: handsteps.ts 2 added and 14
+ taken out; money.ts 2 and 2; onmove.ts 2 and 41.
+TWO LOOKS MORE, NAMED BEFORE THEY ARE MADE (hunk
+heads, names and counts alone; no file is opened)
+ p2 git diff -U0 cea4e0a2 07307998 --
+    src/scenes/table/money.ts | grep '^@@' | cut
+    -d' ' -f1-3
+ p3 git diff --numstat cea4e0a2 07307998 | grep -v
+    -i KEY | awk '{print $3}' | cut -d/ -f1-3 | sort
+    | uniq -c | head -20
+ FORECAST
+ q4 money.ts: two hunks, at OLD's 16 and 312, one
+    line each.
+ q5 no file outside src/scenes/table differs
+    between the two trees.
