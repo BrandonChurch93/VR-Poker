@@ -14,8 +14,9 @@ let asked = [];
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--part") {
     const id = args[++i];
-    const row = JSON.parse(readFileSync(join(root, "parts/PARTS.json"), "utf8")).parts.find((p) => p.id === id);
+    const row = JSON.parse(readFileSync(join(root, "parts/PARTS.json"), "utf8")).rows.find((p) => p.id === id);
     if (!row) { console.error(`no part ${id}`); process.exit(2); }
+    if (row.files.length === 0) { console.error(`part ${id} names no file`); process.exit(2); }
     asked.push(...row.files);
   } else asked.push(args[i]);
 }
