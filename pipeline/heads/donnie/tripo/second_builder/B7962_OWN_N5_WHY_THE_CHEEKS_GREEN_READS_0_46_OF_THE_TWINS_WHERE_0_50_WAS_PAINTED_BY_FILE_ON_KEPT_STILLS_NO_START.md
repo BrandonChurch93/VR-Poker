@@ -111,4 +111,26 @@ line was traced); why the under's ratio leans with its level
 (0.46 to 0.53) and its unpainted channels spread (-13 to +2);
 film; the eye; the headset, UNKNOWN.
 
+## [5:01 PM MT: "WHAT FOLLOWS FOR MY OWN FIGURES" above is WRONG]
+
+A MISS of mine, mailed 4:59 PM (be88590af), shown in
+B7974_3_0_...md (b8f2fe10c; probe b7974.probe.py, F412 stood).
+The bracket above says my way back "before tone" is BY CHANNEL
+and that the tree holds a grade whose lightness mix "fits in
+kind". BOTH ARE WRONG:
+- backl (b7610.driver.py 32 to 40, which today's tools reach)
+  turns back the gain, the tone's two matrices and its curve:
+  the page's pass whole (my own B7842_3_1 of 1:14 PM said so).
+  Green alone halved before tone comes back 1.0, 0.5, 1.0.
+- the page's grade has saturation 1 (config/look.json 192): its
+  lightness mix does nothing; src/core/headsetgrade.ts is not
+  what the page runs.
+So (2) above FALLS whole: no ratio of mine named "before tone"
+is weakened by this paper. (1) and (3) stand. WHAT IT SAYS
+stands as read, and is the stranger for it: with the tone
+turned back whole, red still reads 0.93 and blue 0.93 of the
+twin's where green alone was painted. The crossing lies BEFORE
+the tone. WHERE is NOT TOLD and is the next thing I read, by
+file.
+
 No bar MET. Nothing named, offered or laid.
