@@ -410,7 +410,7 @@ describe("the tool, on a made-up tree", () => {
     expect(playedText(half)).toContain(`## The rows that say UNKNOWN\n\n${two.id}\n`);
   });
 
-  it("B234, the file: all 22 entries are RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
+  it("B234, the file: all 20 entries are RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
     const plan = readPlan();
     const t = playedTable(gameRows(), readTree(), readPapers(), plan);
     expect(t.faults).toEqual([]);
@@ -444,7 +444,13 @@ describe("the tool, on a made-up tree", () => {
     // 24 until a peanut on a man's head or jacket (stepPeanutsOnMen of src/sound/peanutman.ts, read from the table's own
     // "hit" rows of world.things.happened, the man's drawn head and the shop's row of his hair) left the plan:
     // peanut.head, peanut.leather. The shop's builder passed the caller back, Dec 15, 2026, 8:00 AM.
-    expect(plan.entries.length).toBe(22);
+    // 22 until the lighter's flame and its lid shut (stepLighter of src/sound/things.ts, off the shop's row
+    // world.shop.lighterLit, which the shop turns false when the lit lighter is let go) left the plan: lighter.flame, lighter.close.
+    expect(plan.entries.length).toBe(20);
+    for (const id of ["lighter.flame", "lighter.close"]) {
+      expect(plan.entries.some((e: { id: string }) => e.id === id), id).toBe(false);
+      expect(t.rows.find((r: { id: string }) => r.id === id).plays.map((p: { file: string }) => p.file), id).toEqual(["src/sound/things.ts"]);
+    }
     for (const id of ["peanut.head", "peanut.leather"]) {
       expect(plan.entries.some((e: { id: string }) => e.id === id), id).toBe(false);
       expect(t.rows.find((r: { id: string }) => r.id === id).plays.map((p: { file: string }) => p.file).every((f: string) => f === "src/sound/peanut.ts" || f === "src/sound/peanutman.ts"), id).toBe(true);
@@ -495,10 +501,10 @@ describe("the tool, on a made-up tree", () => {
     for (const id of worded) expect(tableRows.find((r) => r[0] === id)![7], id).toContain("The lead's words (B234): ");
     // The counts: every planned row is counted once by phase, and once for each unit it names.
     const c = planCounts(t);
-    expect(c).toMatchObject({ entries: 22, ruled: 22, proposed: 0, unknown: 0 });
-    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(22);
+    expect(c).toMatchObject({ entries: 20, ruled: 20, proposed: 0, unknown: 0 });
+    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(20);
     expect(c.byUnit.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(plan.entries.reduce((a: number, e: unknown) => a + unitsOf(e).length, 0));
-    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 22.`);
+    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 20.`);
     expect(t.played.length + c.ruled).toBe(89);
     expect(file).toContain("PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.");
   });
