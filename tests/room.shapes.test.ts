@@ -160,13 +160,12 @@ describe("the room's shapes from Blender", () => {
     const roomParts = (partsFile.rows as { id: string; unit: string }[]).filter((r) => r.unit === "room").map((r) => r.id);
     const stage = stageOf();
     const drawing = buildRoomShapes(stage, ctx(config.seed), sets.rough);
-    expect(standInsSeen().filter((id) => id.startsWith("room.")).sort()).toEqual(["room.smoke-in-the-room"]);
+    expect(standInsSeen().filter((id) => id.startsWith("room.")).sort()).toEqual([]);
     const plain = new Set<THREE.Material>();
-    const underSmoke = (o: THREE.Object3D | null): boolean => (o ? o === drawing.parts["room.smoke-in-the-room"] || underSmoke(o.parent) : false);
     stage.root.traverse((o) => {
       const mesh = o as THREE.Mesh;
       if (!mesh.isMesh) return;
-      expect(mesh.userData[STAND_IN_MARK], mesh.name).toBe(underSmoke(mesh) ? "room.smoke-in-the-room" : undefined);
+      expect(mesh.userData[STAND_IN_MARK], mesh.name).toBe(undefined);
       if ((mesh.material as THREE.ShaderMaterial).isShaderMaterial) plain.add(mesh.material as THREE.Material);
     });
     expect(plain.size).toBe(1);

@@ -83,7 +83,9 @@ describe("the nine bought things the shop has built are the shop's to draw", () 
       expect(KINDS[BOUGHT[item].kind].part, item).toBe(part);
       expect(FLAGGED_PARTS, part).toContain(part);
     }
-    expect([...SHOP_DRAWN_PARTS].sort()).toEqual([...PARTS].sort());
+    // The nine of the played nights below, and the three built since (Dec 15, 2026, the lead's B8030, by the shop's
+    // builder: the loose quarter, the print and the single cracker have their model; tests/shop.flags.test.ts).
+    expect([...SHOP_DRAWN_PARTS].sort()).toEqual([...PARTS, "shop.item.quarters", "shop.item.camera", "shop.item.firecrackers"].sort());
     const { readFileSync } = await import("node:fs");
     const text = readFileSync("src/scenes/table/draw.ts", "utf8");
     for (const part of PARTS) expect(text.includes(`standIn("${part}"`), part).toBe(false);
