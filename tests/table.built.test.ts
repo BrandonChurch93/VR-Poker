@@ -68,7 +68,9 @@ afterEach(() => {
 describe("the table's built parts", () => {
   it("are the 24 rows of the register the table builds, and the ranking card: none has a flag, and every kind's part is built or flagged, never both", () => {
     expect([...BUILT_PARTS].filter((id) => id.startsWith("table.thing.") || TABLE_PARTS.includes(id))).toHaveLength(24);
-    expect([...BUILT_PARTS].filter((id) => !id.startsWith("table.thing.") && !TABLE_PARTS.includes(id))).toEqual(["table.words.ranking-card"]);
+    // And the two cards whose box is the table's lit paper: the ranking card (the words' picture on it) and, since
+    // Dec 15, 2026 (the lead's B8030, by the shop's builder), the house card (the shop's printed face over it).
+    expect([...BUILT_PARTS].filter((id) => !id.startsWith("table.thing.") && !TABLE_PARTS.includes(id))).toEqual(["table.words.ranking-card", "shop.house-card"]);
     // The one row of the table's that is not built: a loose bill has no model yet.
     expect(BUILT_PARTS.has("table.thing.banded-stack")).toBe(false);
     for (const id of BUILT_PARTS) expect(FLAGGED_PARTS, id).not.toContain(id);
