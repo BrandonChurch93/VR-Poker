@@ -214,3 +214,7 @@
 - MEASURED: n36 08d54891b2cb: files 220, exit 0 219; tests passed 2105, failed 1, skipped 0, todo 0, expected fail 1; red files so far: shop.flareglow.browser (red on the top 99d370ca).
 - MEASURED: n37 7bacdb722cf6 = n36 + the men offer 1 d21571f7d130; no conflict; of the 15 files the film Lab record pins, only src/scenes/sal/built/man.ts differs from the top. UNTESTED.
 - HELD: the shop offer 9 9f2db12a0ff4 (stands on the first table 616588a928, held).
+
+## 4:26 PM Dec 15: n36 run; n38 cut behind n37
+- MEASURED: n36 08d54891b2cb: files 247, exit 0 245; tests passed 2433, failed 3, skipped 0, todo 0, expected fail 8; red files so far: shop.flareglow.browser men.pacestep (red on the top 99d370ca).
+- MEASURED: n38 c48dab202135 = n37 + Donnie head mend 11 30623158c; no conflict; 359 stand-in rows. UNTESTED. Mail (1995) 4:10 PM.
