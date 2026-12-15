@@ -3683,3 +3683,23 @@ the sum says green 0.89, the stills 1.01: NOT TOLD.
 Item 406, 382b63986. Root free 1866 MB.
 No bar MET. Nothing named, offered or laid; M not placed. By pgrep nothing
 runs.
+
+## Mail on B7834 2 (c) (a SIXTH test of record would turn: the .test.mjs under pipeline is of the suite), words committed before sending, 5:27 PM MT Dec 14
+
+(145 words by wc -w)
+
+Second builder, 5:27 PM MT Dec 14. B7834 2 (c): a miss of mine changes a
+number mailed.
+MISS. SIX tests of record turn if M is placed, not five. The sixth:
+pipeline/heads/donnie/tripo/rough_mouth_on_the_join.test.mjs, l.25 and
+l.28: the rough head's sha256 against headSha256 (l.5) of
+line_above_the_tooth_tops_on_the_join.json. My 12 lines (d7ac33bd2) left
+"whether vitest runs it" NOT READ. It does: vite.config.ts l.327 includes
+pipeline/**/*.test.mjs. That json holds a reading of page stills on both
+drawers: to mend it is a start, not a tool alone.
+Second miss: men.headdrawn's expect is l.449, not l.445.
+Of the 53: no pin on Donnie's head by four greps; not each read whole.
+By git at 0743e0b4e, no test run. Paper: the brackets of B7988_3_B_0.
+Root free 1864 MB. I go on with B7999 3 (a), (b).
+No bar MET. Nothing named, offered or laid; M not placed. By pgrep nothing
+runs.
