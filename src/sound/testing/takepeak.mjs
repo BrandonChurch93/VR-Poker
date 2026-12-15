@@ -5,10 +5,10 @@
 // in the build's headless browser (src/sound/testing/offline.ts), and the true peak of the samples is
 // read with the mixer's own measure (truePeakDb of tools/lib/mixer.mjs).
 // WHAT IT FAULTS (exit 1; the manager's call M41, the lead's ruling of 2:32 PM MT, Dec 2, 2026):
-// with the page's guard, a true peak over the page's limit (TUNING.pageTruePeakMaxDb, -0.1 dB,
-// point 3) or a sample over mix.truePeakMaxDb by more than a hair (TUNING.pageSampleHairDb, point 4
-// and B199). The true peak is still printed beside mix.truePeakMaxDb (-1 dB), the take's and the
-// finished video's number; over it on the page is no fault. With --no-guard or --guard curve|limiter
+// with the page's guard, a true peak over the page's limit (TUNING.pageTruePeakMaxDb: the kit's
+// -1.0 dB since the lead's B8041 (2)(b), Dec 15, 2026; -0.1 dB before, point 3) or a sample over
+// mix.truePeakMaxDb by more than a hair (TUNING.pageSampleHairDb, point 4 and B199). The true peak
+// is printed beside mix.truePeakMaxDb (-1 dB) as before. With --no-guard or --guard curve|limiter
 // it is a measure of that guard and faults as before: a true peak over mix.truePeakMaxDb.
 // The rule is takepeakVerdict of peaks.mjs (tests/livesound.peaks.test.ts).
 // --base DIR reads the list and the files of another tree (DIR/public/audio).

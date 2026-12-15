@@ -662,7 +662,10 @@ describe("the limiter in front of the fixed curve (the manager's call M41, point
     expect(made?.options.channelCount).toBe(2);
     expect(made?.options.channelCountMode).toBe("explicit");
     // Its numbers are the config's and the tuning's, and no other.
-    expect(made?.options.processorOptions).toEqual({ threshold: db(config.mix.truePeakMaxDb), lookSeconds: TUNING.limiterLookSeconds, releaseSeconds: TUNING.limiterReleaseSeconds, landOver: TUNING.limiterLandOver });
+    // The threshold was db(config.mix.truePeakMaxDb) until the lead's B8041 (2)(b) (Dec 15, 2026): the limiter's
+    // ceiling now stands TUNING.limiterUnderDb under it, -1.35 dB by sample (0.8560517117200946 for 0.8912509381337456).
+    expect(config.mix.truePeakMaxDb - TUNING.limiterUnderDb).toBeCloseTo(-1.35, 9);
+    expect(made?.options.processorOptions).toEqual({ threshold: db(config.mix.truePeakMaxDb - TUNING.limiterUnderDb), lookSeconds: TUNING.limiterLookSeconds, releaseSeconds: TUNING.limiterReleaseSeconds, landOver: TUNING.limiterLandOver });
     const node = made?.node as FakeNode;
     // The master's one way out is the limiter; the limiter's one way out is the curve's way in.
     expect(into).toEqual([node]);

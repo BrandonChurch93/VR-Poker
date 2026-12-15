@@ -9,7 +9,7 @@ import soundsRaw from "../sound/sounds.json";
 // @ts-expect-error a plain script of node, with no types of its own
 import { OUT_SHOP_MUSIC, readShopMusic, shopHooks, shopMusicTable, shopMusicText, VERDICTS } from "../src/sound/testing/playedshop.mjs";
 // @ts-expect-error a plain script of node, with no types of its own
-import { readTree } from "../src/sound/testing/played.mjs";
+import { playedTable, readTree } from "../src/sound/testing/played.mjs";
 
 const list = soundsRaw as { sounds: { id: string; group: string }[]; music: { pieces: { id: string }[] } };
 const shop = list.sounds.filter((r) => r.group === "shop");
@@ -117,6 +117,25 @@ describe("the table of the shop's sounds and the music, on a made-up tree", () =
     expect(t.relays.map((r: { file: string; line: number }) => `${r.file}:${r.line}`)).toEqual(["src/shop/engine.ts:8", "src/shop/items.ts:17"]);
     expect(t.ownHooked.map((r: { id: string; byAWriterToo: boolean }) => [r.id, r.byAWriterToo])).toEqual([["own.catch", false]]);
     expect(shopHooks(tree, new Set(["own.catch"])).plays.get("own.catch").length).toBe(1);
+  });
+
+  it("the table of the game's own (played.mjs) counts a hook of the shop as a play, names the road's end in its words, and stops when a hook plays a row and the road's end is gone", () => {
+    const own = [{ id: "own.catch", group: "small", source: "a hand", when: "then" }, { id: "own.writer", group: "small", source: "a hand", when: "then" }, { id: "never.named", group: "small", source: "a hand", when: "then" }];
+    const with_ = playedTable(own, tree);
+    expect(with_.played).toEqual(["own.catch", "own.writer"]);
+    expect(with_.rows[0].plays.map((p: { file: string; line: number }) => `${p.file}:${p.line}`)).toEqual(["src/shop/items.ts:10"]);
+    expect(with_.rows[0].plays[0].how).toContain("ShopEngine hands every hook of `this.sounds` to `addSound` (src/shop/engine.ts:5)");
+    // (The made-up tree holds none of the three roads of the game's own; they are named missing in every case here.)
+    const shopsRoad = (t: { missingRoads: { file: string }[] }) => t.missingRoads.map((r) => r.file).filter((f) => f.startsWith("src/shop/") || f === "src/core/systems.ts");
+    expect(shopsRoad(with_)).toEqual([]);
+    // Without the shop's road the row is unplayed, as the table read it before Dec 15, 2026.
+    expect(playedTable(own, tree, null, null, { shop: false }).played).toEqual(["own.writer"]);
+    // The road's end gone: nothing of the shop is counted and the tool is told to stop.
+    const cut = playedTable(own, tree.map(([p, x]) => (p === "src/shop/engine.ts" ? [p, x.replace("addSound(world, {", "keep(world, {")] : [p, x])));
+    expect(cut.played).toEqual(["own.writer"]);
+    expect(shopsRoad(cut)).toEqual(["src/shop/engine.ts"]);
+    // No hook names a row of the list: the road is not asked for.
+    expect(shopsRoad(playedTable([own[1], own[2]], tree.filter(([p]) => p !== "src/shop/engine.ts")))).toEqual([]);
   });
 
   it("the road's end, the page's systems and the radio's writer must be found, or the tool fails and writes nothing", () => {

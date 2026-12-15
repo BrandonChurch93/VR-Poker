@@ -51,11 +51,12 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
   // Until the lead's B4285 (3) (Dec 8, 2026) the id was not on sound/sounds.json, and this row held that the game
   // asked for it and nothing started. He took the row and named the six levels "before any take exists".
   it("the table names the drumming's six knocks with the lead's six levels (B4285 (3)), and its id is on the list: a night gains one tap on each knock at Donnie's seat, each at its level, and no other row moves", () => {
-    expect(MARK_SOUNDS).toEqual([{ action: BUSINESS, mark: "knock", id: "table.fingertap", forces: LEVELS }]);
+    // The drumming's row is the table's first; four more stand behind it since Dec 15, 2026 (the row below).
+    expect(MARK_SOUNDS[0]).toEqual({ action: BUSINESS, mark: "knock", id: "table.fingertap", forces: LEVELS });
     expect(LEVELS).toEqual([0.4, 0.5, 0.45, 0.55, 0.45, 0.35]);
     expect(SOUND.has("table.fingertap")).toBe(true);
     const plain = night(createSoundSystem({ markSounds: [] }));
-    const mine = night(createSoundSystem());
+    const mine = night(createSoundSystem({ markSounds: [MARK_SOUNDS[0]] }));
     const taps = mine.rows.filter((e) => e.id === "table.fingertap");
     expect(plain.rows.filter((e) => e.id === "table.fingertap")).toEqual([]);
     expect(mine.starts.length).toBeGreaterThanOrEqual(2);
@@ -88,6 +89,46 @@ describe("a business's mark starts a thing's sound (B4173 (7))", () => {
     // the men's night is not timed by the sound
     expect(mine.starts).toEqual(plain.starts);
   }, 30000);
+
+  it("four more takes that were bought and that nothing played (Dec 15, 2026): the roll out of the jacket, the keys picked up, the stack picked up, the ash knocked off; each on a mark the man's action carries, at his seat, at the plain force; a night gains those rows alone and the men's night is not timed by them", () => {
+    const FOUR: MarkSound[] = [
+      { action: "top up", mark: "grab", id: "money.jacket" },
+      { action: "take the keys", mark: "grab", id: "keys.handle" },
+      { action: "take the money", mark: "grab", id: "money.handle" },
+      { action: "puff his cigar", mark: "knock", id: "cigar.ash" },
+    ];
+    expect(MARK_SOUNDS.slice(1)).toEqual(FOUR);
+    for (const row of FOUR) expect(SOUND.has(row.id), row.id).toBe(true);
+    // The reading alone: each action as the men's engine holds it, on the tick of its mark and a tick off.
+    const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };
+    const men = (sal: object, tick: number) => ({ tick, men: { Sal: sal, Vince: still, Donnie: still } }) as unknown as World;
+    for (const row of FOUR) {
+      // "puff his cigar" knocks the ash off in its second variant alone.
+      const variant = row.action === "puff his cigar" ? 2 : 0;
+      const doing = { action: row.action, variant, args: [], actionSince: 1000, actionUntil: 1120 };
+      const marks = actionMarks(men(doing, 1000), "Sal").filter((m) => m.mark === row.mark).map((m) => m.tick);
+      expect(marks.length, row.action).toBe(1);
+      expect(soundsOfMarks(men(doing, marks[0]))).toEqual([{ id: row.id, source: "seat:Sal", force: TUNING.plainForce }]);
+      expect(soundsOfMarks(men(doing, marks[0] + 1))).toEqual([]);
+      expect(soundsOfMarks(men(doing, marks[0] - 1))).toEqual([]);
+    }
+    for (const variant of [0, 1, 3]) {
+      const puff = { action: "puff his cigar", variant, args: [], actionSince: 1000, actionUntil: 1120 };
+      for (let tick = 1000; tick <= 1120; tick++) expect(soundsOfMarks(men(puff, tick)), `variant ${variant}, tick ${tick}`).toEqual([]);
+    }
+    // A night: the rows gained are rows of the four alone, each at a man's seat; every other row stands as it stood.
+    const before = night(createSoundSystem({ markSounds: [MARK_SOUNDS[0]] }));
+    const after = night(createSoundSystem());
+    const ids = FOUR.map((r) => r.id);
+    const gained = after.rows.filter((e) => ids.includes(e.id));
+    expect(before.rows.filter((e) => ids.includes(e.id))).toEqual([]);
+    expect(gained.length).toBeGreaterThan(0);
+    expect(gained.every((e) => e.action === "play" && e.kind === "sound" && /^seat:(Sal|Vince|Donnie)$/.test(String(e.source)))).toBe(true);
+    expect(JSON.stringify(after.rows.filter((e) => !ids.includes(e.id)))).toBe(JSON.stringify(before.rows));
+    expect(after.starts).toEqual(before.starts);
+    // A measure, printed: how many of each the first 100 seconds of seed 3 hold.
+    console.log(`MEASURED, night.first seed ${SEED}, ${TICKS} ticks: ${ids.map((id) => `${id} ${gained.filter((e) => e.id === id).length}`).join(", ")}`);
+  }, 60000);
 
   it("the reading alone: a man in the business on the tick of its third knock gives one sound; a tick off, an idle man, another action's knock, a list too short: by rule", () => {
     const still = { action: "idle", variant: 0, args: [], actionSince: 0, actionUntil: 0 };

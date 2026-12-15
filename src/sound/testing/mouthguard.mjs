@@ -25,8 +25,11 @@ const manifest = JSON.parse(readFileSync(join(root, "public/audio/manifest.json"
 const outDir = join(root, "out/work/sound/mouthguard");
 const RATE = 48000;
 const hz = config.clock.tickHz;
-const thresholdDb = config.mix.truePeakMaxDb;
-const threshold = Math.pow(10, thresholdDb / 20);
+// The kit's line, mix.truePeakMaxDb, and the limiter's own ceiling under it (TUNING.limiterUnderDb; the lead's B8041 (2)(b)).
+const lineDb = config.mix.truePeakMaxDb;
+const kitLine = Math.pow(10, lineDb / 20);
+let thresholdDb = lineDb;
+let threshold = kitLine;
 const db = (v) => (v > 0 ? 20 * Math.log10(v) : -Infinity);
 const started = Date.now();
 const secs = () => ((Date.now() - started) / 1000).toFixed(0);
@@ -96,7 +99,9 @@ let code = 0;
 try {
   register();
   const { limiterCore } = await import(pathToFileURL(join(root, "src/sound/limiter.ts")).href);
-  const { TUNING } = await import(pathToFileURL(join(root, "src/sound/tuning.ts")).href);
+  const { TUNING, limiterCeilingDb } = await import(pathToFileURL(join(root, "src/sound/tuning.ts")).href);
+  thresholdDb = limiterCeilingDb(lineDb);
+  threshold = Math.pow(10, thresholdDb / 20);
   await build({ root, configFile: false, logLevel: "silent", publicDir: false, build: { outDir: dir, emptyOutDir: false, minify: false, lib: { entry: join(root, "src/sound/testing/offline.ts"), formats: ["iife"], name: "soundOfflinePage", fileName: () => "offline.js" } } });
   writeFileSync(join(dir, "index.html"), '<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><script src="offline.js"></script>');
   const served = await serveDirs([dir, join(root, "public")]);
@@ -276,9 +281,9 @@ try {
     const top = (x) => Math.max(...x.map((ch) => ch.reduce((m, v) => Math.max(m, Math.abs(v)), 0)));
     const scaled = (x, by) => x.map((ch) => Float32Array.from(ch, (v) => v * by));
     const raw = await clipOf(false);
-    const clean = scaled(raw, Math.min(1, threshold / top(raw)));
+    const clean = scaled(raw, Math.min(1, kitLine / top(raw)));
     const cleanLufs = levelLufs(clean).lufs;
-    const clips = [{ name: "A6.34.vince.clean.turned-down.no-guard", what: "no guard; the whole clip turned down by one number so that its highest sample is at mix.truePeakMaxDb", turnedDb: db(Math.min(1, threshold / top(raw))), x: clean }];
+    const clips = [{ name: "A6.34.vince.clean.turned-down.no-guard", what: "no guard; the whole clip turned down by one number so that its highest sample is at mix.truePeakMaxDb", turnedDb: db(Math.min(1, kitLine / top(raw))), x: clean }];
     for (const [guard, name, what] of [["curve", "A6.34.vince.guard-fixed-curve", "through the fixed curve alone: the guard of agent/sound-m39 at 0751a6e"], [true, "A6.34.vince.guard-limiter-then-curve", "through the limiter, then the fixed curve: the guard of agent/sound-limiter"]]) {
       const x = await clipOf(guard);
       const own = levelLufs(x).lufs;
