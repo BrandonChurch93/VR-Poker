@@ -1630,3 +1630,15 @@ l.64 to 80 (my copies in /dev/shm/b7998, made by `git show` at 5:31 PM); `headFr
 src/hands/sources/tracked.ts (its lines by grep, then at most 25 lines); a bounded `git grep -n` of
 "watch.seat" in src and tests; in the file that makes the press, how long a press stays in
 `hands.presses` (the lines around the grep's hits, at most 40). No start.
+
+## Clock read 6:31:35 PM MT, Dec 14 — one more paper of my own notes' open things: "Set my seat again" with no head, by file
+
+Paper: `kit/notes/whole_game_join_tools/b7773/b7795_seat_again_with_no_head.07307998.md` (6 lines,
+counted before this commit). / free 1,688 MB. Reads made as named in
+ccaaa249fa627ab3afe5648d5688b247c3a72661; line numbers read against the files before the commit.
+MEASURED by file: the press fires in one tick; the loop marks the tick as taken before it knows whether
+the seat was placed (src/capture/api.ts l.509 to 510); with no head in that frame the seat is not placed
+again (src/capture/headset.ts l.70) and the press is not tried again; nothing tells the player. How
+often a headset gives no pose then: UNKNOWN. FOUND, NOT MENDED.
+MISSES of mine: read and NOT named: src/core/world.ts by a grep of "presses" (l.77, l.222 to 223),
+tests/hands.gestures.test.ts l.634 to 636, `seatedAgainAt` by grep in my copy of api.ts (l.238).
