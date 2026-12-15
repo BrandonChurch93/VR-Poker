@@ -61,3 +61,9 @@
 - MEASURED: scratch/joiner-n8-candidate 8899b3238b8c = cb27236b + gates bac7d0b1, Donnie's head 62bda055f (skin), second table dcf7b2c1 (offer 3 mended), sound 8a7f3afe; the PLAYED files made again. Build exit 0; make-parts --check exit 0; parts that pass 1,471 of 1,838 (table 29 of 30). 116 files queued; at this hour 47 run, all exit 0, 463 passed, 1 expected fail; men.reach 10 of 10.
 - Behind it: scratch/joiner-n9-candidate e0a204eb (Donnie's head 822f8d705, mend 4).
 - Free disk 1,297 MB (floor 1,000). A headset: UNKNOWN.
+
+## 5:49 AM MT: Donnie's mends 3 and 4 held; the sixth candidate in test
+- MEASURED, tests/world.donnie.sockets (browser), full tree, fresh build: on the top cb27236b 1 failed, 2 passed (rough sockL dL 7.79, bar 8); on 8899b323 (with the head's mend 3, 62bda055f) 2 failed, 1 passed (rough 7.21, film 7.82). tests/world.donnie.eyewhite 2 failed of 2 on both. Mends 3 and 4 are held; the head's builder is told. Neither file was in the 113 run on the top: a miss, named to the lead.
+- MEASURED on 8899b323 otherwise: 116 files, the 2 old reds only (scene.donnie.mouth-inside film lower row; tools.media clip row).
+- MEASURED: scratch/joiner-n10-candidate fe82f60bc186 = cb27236b + gates bac7d0b1, second table dcf7b2c1, shop ce6e81dd (the rocket's low row at x 0.3), third reader f2e4da78ea (the lighter, re-cut), sound c4e19e33. Build exit 0; make-parts --check exit 0; parts that pass 1,472 of 1,838. 119 files queued; at this hour 47 run: 45 exit 0, the two Donnie world files red as on the top.
+- A headset: UNKNOWN.
