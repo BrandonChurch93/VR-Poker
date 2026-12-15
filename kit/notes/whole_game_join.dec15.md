@@ -160,3 +160,9 @@
 - MEASURED: n29 e562500bab16: files 129, exit 0 124; tests passed 1323, failed 7, skipped 0, todo 0, expected fail 8; red files so far men.pacestep, scene.donnie.mouth-inside, tools.media, world.donnie.eyewhite (all red on the top 68f01c26).
 - n31 4ce1f9449886 DROPPED: the third reader took offer 11 back at 12:31 PM.
 - First table offer 7df684ca79 HELD: STATED by him red men.salholdstands, shop.nomoney; tests/table.rankingput looser. Mail (1990) 12:38 PM.
+
+## 12:56 PM Dec 15: n29 stopped as redder; n32 in test
+- MEASURED: n29 e562500bab16 stopped at 142 of 354 files, 135 exit 0; 1,410 passed, 10 failed. Red files: men.pacestep 2, scene.donnie.mouth-inside 1, tools.media 1, world.donnie.eyewhite 2, world.donnie.forehead-r240.browser 1 (beside a worker), table.loosesteps 1 (all red on the top 68f01c26) and tests/world.sal.bodymask 2 (4 of 4 on the top).
+- MEASURED: bodymask row 1 is a sha256 mismatch of src/scenes/sal/built/man.ts; only the men's 06f20bb2c line touches that file in 68f01c26..n29. Told the men's builder 12:50 PM.
+- n32 99d370ca73d0 = n29 without the men's 06f20bb2c, with the shop's offer 8 b2dd4bfd; PLAYED made again. MEASURED: build exit 0; make-parts --check OK (1838, 360 stand-in rows); parts 1,478 of 1,838. Run of 421 files begun 12:55 PM (the 212 not run on n29 first).
+- HELD: first table 7df684ca79 (his run not ended, STATED redder); second table offers 5 to 9 (the lead's word); third reader offer 11 taken back.
