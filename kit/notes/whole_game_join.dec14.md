@@ -1674,3 +1674,18 @@ f5509995bc77: none moved. / free 1,687 MB each time (floor 1,640); chain 26565 a
 No word of the lead's since B8016 (5:43 PM); no mail of the reader's since his 6:52:46 PM line.
 Unanswered so far: (1959), (1960), (1961), (1963), (1964). No start made; none granted. STANDING:
 nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
+
+## Clock read 7:26:49 PM MT, Dec 14 — the watch, none moved; the reader's line of 7:23:13 PM, no new red
+
+The watch, MEASURED by ls-remote at 7:16:40, 7:20:01, 7:23:23 and 7:26:44 PM: both tops 07307998cb2e;
+men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page-built 0e46adbc9eb7; my scratch branch
+f5509995bc77: none moved. / free 1,687 MB each time (floor 1,640); chain 26565 alive; 0 test runs.
+Third reader, LOW, his clock 7:23:13 PM, STATED by him: 205 turns ended; film red 205 of 205; rough red
+12 of 205 (the same twelve turns); B754 headset row FELL ONCE (turn 107); the afterAll hook FELL ONCE
+(turn 122); no second fall of either. Turn 204: rough green 4.59, film red 62.34, reload file 542 s
+(B4561 green at 279.4 s against 221.6 to 231.2 s in the turns about it; green, not a fall, cause
+UNKNOWN; its limit 900,000 ms STATED by him). Turn 205: rough green 4.89, film red 64.05, reload file
+487 s. His check at 7:08:29 PM: both tops at 07307998, his clone clean, 15 OK. With his whole: rough
+206 = 194 green, 12 red; film red 206 of 206. None called MET; an emulator's reading. No new red:
+notes only, no answer owed.
+No word of the lead's since B8016 (5:43 PM). No start made; none granted.
