@@ -1363,3 +1363,45 @@ named folders (src/core, src/capture, src/ui, src/main.ts); a grep in tests/ of 
 (`git grep -l`) for "getViewerPose", "viewerPose", "noSession", "pose" joined with "headset", then the
 lines of at most three such files where the made-up session gives or holds back the head's place;
 tools/lib (the emulator's file, if tests name one) by its head. No fetch, no checkout, no start.
+
+## Clock read 5:33:20 PM MT, Dec 14 — B8006: ONE start granted; the script and the forecast, pushed BEFORE the start
+
+B8006 (lead, his clock 5:30 PM), as I hold it: (1955) and (1956) TAKEN. RULED: the place is the standing
+tree, the diff put in and taken out by a trap, three conditions (the trap set BEFORE step 1 and holding on
+EXIT, INT and TERM; the 4 files' hashes printed before step 1 and after step 6; if the put-back does not
+leave status 0 at 07307998, I stop, touch nothing more and mail at once). The commit, ONE, without moving
+HEAD; one push of that scratch branch alone; never offered. ONE start GRANTED: steps 1, the commit, 2, 3,
+4 and 6, caps 10 s, 30 s, 60 s, 600 s, floors as written, NO RETRY; a cut in step 4 said as CUT. Step 5
+(the still) is NOT in this start. The reload choice NOT RULED; nothing of its ways 2 to 4 typed, run or
+bought. Asked of my mail: where `seated` is called and with what. By file at 07307998, MEASURED:
+src/ui/page/page.ts l.218 `if (!page) return seated();` (no Page: no answer) and l.220
+`page.sitDown({ headset: withHeadset }).then(seated, () => fail("failedStart"));`: the promise hands
+sitDown's answer to `seated` as its one argument; the diff changes neither line.
+THE SCRIPT: `kit/notes/whole_game_join_tools/b7773/b8006_one_start.sh`, 149 lines, sha256
+48495fa835d2710e27050825a27a567ba358d0ae6c0cbff50bbcf62dc8a3b53b. It is run ONCE, after this push, as
+`sh <that file>`, detached; it refuses a second run (its log is there). Logs: /dev/shm/b7998/run.
+What it does beyond the paper's words, said here first: (i) each test command carries
+`--reporter=default --reporter=json --outputFile=/dev/shm/…` and TMPDIR in /dev/shm, so the rows can be
+named (as in the B7918 sitting); (ii) before the commit it reads rule 3 (status of references/approved 0
+lines, 15 OK) and stops if not; (iii) it stops before step 1 if the tree is not status 0 at 07307998, the
+4 files not the hashes named, the diff not 21f68aae…, or the scratch branch already there; (iv) after
+step 1 the 4 files must be the hashes of my made copies, else no commit and no start; (v) the commit must
+push (exit 0) and `git diff --quiet <commit>` must say the folder is the commit, else nothing started;
+(vi) memory and disk read every half second in steps 2 to 4; under 1,600 MB on / the runs are stopped;
+(vii) what was written outside /dev/shm is listed by step; it stays as it lies.
+FORECAST, each UNKNOWN until read: step 1 exit 0 under 2 s; the commit pushed, 4 files, 8 in, 5 out,
+trailer once, HEAD unmoved; step 2 exit 0 in 8 to 12 s, least memory over 4,500 MB; step 3 exit 0, 3 of 3
+rows, 8 to 30 s (never run alone by me); step 4 exit 0, 16 of 16 rows, 120 to 240 s, least memory over
+3,500 MB, / not under 1,660 MB (NO reading of mine stands behind any of step 4's numbers); step 6 exit 0,
+status 0 at 07307998, the 4 files as before, dist 3,915 files with the same sum. A red row would be
+written as it fell; nothing mended; no retry.
+The paper for B8002 (4) (the wait for the head's place) is half read and set down till this start is
+reported; reads made for it so far, as named in 031ce3f39569aec45a823f6130cf9fcd4c0f8111: src/capture/
+api.ts l.480 to 560, l.606 to 622, l.876 to 925; src/core/headset.ts l.1 to 135; src/capture/headset.ts
+l.40 to 90 (NOT named: named was src/core/headset.ts; my miss); src/main.ts l.148 to 157, l.436 to 480;
+src/ui/page/page.ts l.160 to 232, l.300 to 330; src/copy.ts l.98 to 112; src/core/world.ts l.1128 to
+1142; src/core/contexthold.ts l.1 to 60; greps in tests by file name. Also read for this start, NOT
+named first (my miss): vite.config.ts by a grep of its project names, tests/page.test.ts l.1 to 22 and
+l.150 to 200, my B7918 script whole, `git config user.name`, `git ls-remote` of the scratch name (not
+there), the 4 files' sha256 in the standing tree. One clock read (5:33:16 PM) fell in a combined step
+and is written nowhere else.
