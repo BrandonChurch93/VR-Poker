@@ -625,6 +625,35 @@ const aloneOver = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove 
  * at his hand's place in the air, and is not drawn standing there (B844, 2).
  */
 const notOutYet = (t: Readonly<Thing>): boolean => t.data.mvKind === "top_up" || t.data.mvFromHand === true;
+/**
+ * A PIECE OF MONEY IS DRAWN OVER THE CARDS THAT LIE UNDER IT (the lead's B8040 (3), Dec 15, 2026: "then (iii)
+ * the pot"). A card is 0.3 mm thick and nothing asked it: `overWhatStands` leaves out what a card comes to
+ * lie on, and a piece a hand has was drawn at the hold. MEASURED on a trial join of 9a1aa417 with the first
+ * table's 7df684ca (the pot on four piles apart), night.first of seed 2 with the three men built, as drawn
+ * (a probe): 70 times a piece of a pot Sal's hand pulled to its winner was drawn through a given-up card
+ * that lay on the felt, 65 while it rode his hand and 5 as it went on, to 6.78 mm.
+ * The height of the middle of piece `t`, drawn at `p` turned by `q`: `p`'s own, or `MONEY_OVER_CARD_M` over
+ * the top of the highest card at rest on the table that its outline is over, seen from above (within
+ * `RIDE_UP.sideM`). In height only, and no hand is moved for it.
+ */
+export const MONEY_OVER_CARD_M = 0.002;
+const overLyingCards = (list: readonly Thing[], t: Thing, p: Vec3, q: Quat): number => {
+  const half = halfOf(t);
+  const own = reachOf(t);
+  let need = p[1];
+  let here: Thing | null = null;
+  for (const g of list) {
+    if (g.kind !== "card" || g.heldBy !== null || g.where !== "table" || g.data.path) continue;
+    const over = g.p[1] + halfOf(g) + MONEY_OVER_CARD_M + half;
+    if (!(over > need)) continue;
+    if (hyp2(p[0] - g.p[0], p[2] - g.p[2]) > own + CARD_REACH_M + RIDE_UP.sideM) continue;
+    // The card as it lies: the way of its first side on the felt, as `meets` turns a card by its yaw.
+    const yaw = Math.atan2(-2 * (g.q[0] * g.q[2] - g.q[1] * g.q[3]), 1 - 2 * (g.q[1] * g.q[1] + g.q[2] * g.q[2]));
+    here ??= { ...t, p, q };
+    if (meets(g.p[0], g.p[2], yaw, here, RIDE_UP.sideM)) need = over;
+  }
+  return need;
+};
 const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
   const list = world.things.list;
   // His action for the move is not written yet (a puppet step at most): at a seat with a giver the thing waits where it lay.
@@ -699,7 +728,11 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     // A card that goes on by its own slide (not late on a push's clock) turns evenly with its way, as it is drawn above.
     const turnBy = isCard && fin(t.data.turns, 0) === 0 && !(move.cutAt === null && steps.arriveBy !== undefined) ? turnOnWay(toYaw - fromYaw, 0) : null;
     at.p[1] = overWhatStands(list, t, start, move.to, at.p, false, 0, across, firstMost, turnBy);
-    if (at.p[1] > flat) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - flat };
   }
+  // A piece of money a hand has, or that goes on, is drawn over the cards that lie under it (`overLyingCards`),
+  // from the tick it has moved from where it lay.
+  const onWay = at.part === "goes" || at.part === "rides";
+  if (onWay && isMoneyPiece(t) && hyp2(at.p[0] - move.from[0], at.p[2] - move.from[2]) > RIDE_UP.stillM) at.p[1] = overLyingCards(list, t, at.p, q);
+  if (onWay && at.p[1] > flat) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - flat };
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };

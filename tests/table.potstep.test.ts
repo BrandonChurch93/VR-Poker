@@ -38,6 +38,19 @@
 //   8. the whiskey bottle, beside the way, 2 mm clear of every place a piece is drawn at on a night without
 //      it: every piece is drawn on every tick where it is drawn on the night without it (it is not thrown up
 //      at what it cannot get over), and none is over 1 mm in a thing.
+//
+// AND OVER THE CARDS THAT LIE UNDER THEM (the same item, and the lead's B8040 (3), Dec 15, 2026: "then (iii) the
+// pot"). MEASURED on a trial join of 9a1aa417 with the first table's 7df684ca (the pot on four piles apart),
+// night.first of seed 2 with the three men built, as drawn (a probe): 70 times a piece of a pot Sal's hand
+// pulled to its winner was drawn through a given-up card that lay on the felt (65 while it rode his hand, 5
+// as it went on), to 6.78 mm. A card is 0.3 mm thick, so rows 6 to 8 do not ask it. Three cards are laid by
+// this file one on another on the pieces' way:
+//   9. the cards 2 mm clear of every piece that lies in the pot; a made-up hand pulls each piece 0.7 of its way
+//      and lets it go (its action for the move is written by this file on the tick of the push, as
+//      handsteps.ts writes it for a man who is doing it): on every tick a piece is drawn with a
+//      point of its underside over a laid card, that point is no lower than the card's top; a piece the hand
+//      has that is drawn higher than it lay is no higher than 5 mm over the top card; none steps over 60 mm;
+//  10. the same with the cards laid 0.85 of the way along, past where the hand lets go (the pieces go on).
 // Ticks are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
@@ -48,7 +61,7 @@ import { gamePresets } from "../src/capture/presets";
 import { STEPS, forgetNoSteps, registerHandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
 import { drawnOnMove } from "../src/scenes/table/onmove";
 import { potOf, potTo, stacksWorth } from "../src/scenes/table/money";
-import { kindOf, qTurn, qUnit } from "../src/scenes/table/kinds";
+import { kindOf, qLying, qTurn, qUnit } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
 import { groundAt } from "../src/scenes/table/things";
 
@@ -322,5 +335,155 @@ describe("the pot's pieces by what stands one step from the pot and by what they
       expect(r.inside.slice(0, 8), "piece-ticks in a thing on the way").toEqual([]);
       expect(r.over.slice(0, 8), "steps over 60 mm").toEqual([]);
     });
+  }
+});
+
+/** A made-up hand for a pot: it is at each piece two ticks after the piece's own first, pulls it 0.7 of its way in `RIDE` ticks at the height it lay, and lets it go. */
+const pulls: StepsGiver = (move) => {
+  if (move.kind !== "pot") return madeUp(move);
+  const touch = move.first + 2;
+  const from = move.from;
+  return {
+    touch,
+    letGo: touch + RIDE,
+    holdAt: (tick) => {
+      const u = Math.min(1, Math.max(0, (tick - touch) / RIDE)) * 0.7;
+      return [from[0] + (move.to[0] - from[0]) * u, from[1], from[2] + (move.to[2] - from[2]) * u];
+    },
+  };
+};
+/** How many cards this file lays, and how they are turned, radians. */
+const LAID = 3;
+const LAID_YAW = 0.4;
+/** A piece drawn over a laid card is no higher over the card's top than this, metres, where no thing that stands is near. */
+const OVER_CARD_MOST_M = 0.005;
+
+interface OverCards { pushedAt: number; setAt: string; overTicks: number; rides: number; goes: number; under: string[]; lowest: number; high: string[]; highest: number; steps: string[]; longest: number }
+const readOverCards = (seed: number, far: boolean): OverCards => {
+  for (const man of MEN) takeAway.push(registerHandSteps(man, pulls));
+  const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
+  const world: World = night.engine.world;
+  const ticks = Math.round(gamePresets["hand.whole"].seconds * clock.tickHz);
+  const r: OverCards = { pushedAt: -1, setAt: "", overTicks: 0, rides: 0, goes: 0, under: [], lowest: Infinity, high: [], highest: -Infinity, steps: [], longest: 0 };
+  const laid: Thing[] = [];
+  const last = new Map<string, Vec3>();
+  const CARD = kindOf("card");
+  for (let n = 0; n < ticks; n++) {
+    night.engine.step(1);
+    const tick = world.tick;
+    const list = world.things.list as Thing[];
+    if (r.pushedAt < 0) {
+      const pot = potOf(world.things);
+      if (!(pot.length >= 6 && pot.every((t) => t.where === "table" && t.heldBy === null && !t.data.path))) continue;
+      potTo(world.things, "Vince", pot.reduce((sum, t) => sum + stacksWorth(t), 0), tick, clock, { seat: "Vince", kind: "pot" });
+      r.pushedAt = tick;
+      // The made-up hand has the move: his action for it is written here, on the tick of the push, as
+      // handsteps.ts (stampMen) writes it when the man is doing the pot's own action, so the giver is asked.
+      const since = (world as unknown as { men: Record<string, { actionSince: number }> }).men.Vince!.actionSince;
+      for (const t of pot) {
+        t.data.mvAction = "pull in the pot";
+        t.data.mvVariant = 0;
+        t.data.mvSince = since;
+        t.data.mvKnown = tick;
+        t.data.mvCut = null;
+      }
+      // On the pieces' way (from the middle of where they lie toward the middle of where they go): as near as
+      // a card's outline, turned as it is laid, is 2 mm clear of every point of every piece where it lies, or
+      // (`far`) 0.85 of that way along, past where the hand lets go.
+      const cx = pot.reduce((sum, t) => sum + t.p[0], 0) / pot.length;
+      const cz = pot.reduce((sum, t) => sum + t.p[2], 0) / pot.length;
+      const lx = pot.reduce((sum, t) => sum + Number(t.data.toX), 0) / pot.length;
+      const lz = pot.reduce((sum, t) => sum + Number(t.data.toZ), 0) / pot.length;
+      const len = Math.hypot(lx - cx, lz - cz);
+      const pts = pot.flatMap((t) => pointsOf(t, t.p, t.q));
+      const q = qLying(LAID_YAW, false);
+      const back: Thing["q"] = [-q[0], -q[1], -q[2], q[3]];
+      const clearOf = (x: number, z: number): boolean =>
+        pts.every((p) => {
+          const l = qTurn(back, [p[0] - x, 0, p[2] - z]);
+          return Math.abs(l[0]) >= CARD.size[0] / 2 + 0.002 || Math.abs(l[2]) >= CARD.size[2] / 2 + 0.002;
+        });
+      const cards = list.filter((x) => x.kind === "card" && x.data.spot === "deck").slice(0, LAID);
+      for (let d = far ? len * 0.85 : 0.03; d < len && laid.length === 0; d += 0.001) {
+        const x = cx + ((lx - cx) / len) * d;
+        const z = cz + ((lz - cz) / len) * d;
+        if (!clearOf(x, z)) continue;
+        cards.forEach((c, i) => {
+          c.p = [x, groundAt(x, z).y + CARD.size[1] * (i + 0.5), z];
+          c.q = [q[0], q[1], q[2], q[3]];
+          c.v = [0, 0, 0];
+          c.w = [0, 0, 0];
+          c.asleep = true;
+          c.where = "table";
+          c.heldBy = null;
+          c.data.path = false;
+          c.data.spot = "discards";
+          laid.push(c);
+        });
+        r.setAt = `${cards.length} cards one on another ${(d * 1000).toFixed(0)} mm from the middle of the pot's pieces (their way ${(len * 1000).toFixed(0)} mm)`;
+      }
+      for (const t of pot) last.set(t.id, [t.p[0], t.p[1], t.p[2]]);
+      continue;
+    }
+    if (tick > r.pushedAt + 400) break;
+    for (const t of list) {
+      if (t.data.mvKind !== "pot" || typeof t.data.mvSeat !== "string" || !last.has(t.id)) continue;
+      const d = t.heldBy === null ? drawnOnMove(world, t, tick) : null;
+      const p: Vec3 = d ? [d.p[0], d.p[1], d.p[2]] : [t.p[0], t.p[1], t.p[2]];
+      const was = last.get(t.id)!;
+      const step = Math.hypot(p[0] - was[0], p[1] - was[1], p[2] - was[2]);
+      last.set(t.id, p);
+      if (step > r.longest) r.longest = step;
+      if (step > STEPS.stepMostM + 1e-9) r.steps.push(`${t.id} at tick ${tick}: ${(step * 1000).toFixed(2)} mm`);
+      const onWay = d ? d.part === "rides" || d.part === "goes" : t.data.path === true && tick > Number(t.data.pathT0);
+      if (!onWay) continue;
+      const lay: Vec3 = [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)];
+      if (Math.hypot(p[0] - lay[0], p[2] - lay[2]) < 1e-9) continue;
+      const pts = pointsOf(t, p, d ? d.q : t.q);
+      let over = false;
+      for (const c of laid) {
+        const cq = qUnit(c.q);
+        const back: Thing["q"] = [-cq[0], -cq[1], -cq[2], cq[3]];
+        const top = c.p[1] + CARD.size[1] / 2;
+        for (const point of pts) {
+          const l = qTurn(back, [point[0] - c.p[0], 0, point[2] - c.p[2]]);
+          if (Math.abs(l[0]) > CARD.size[0] / 2 || Math.abs(l[2]) > CARD.size[2] / 2) continue;
+          over = true;
+          const up = point[1] - top;
+          if (up < r.lowest) r.lowest = up;
+          if (up < -1e-9) r.under.push(`${t.id} at tick ${tick} (${d ? d.part : "the world's"}): ${(-up * 1000).toFixed(2)} mm under the top of ${c.id}`);
+          // A piece the hand has that is drawn higher than it lay was lifted for what is under it.
+          if (c === laid[laid.length - 1] && d && d.part === "rides" && p[1] - lay[1] > 1e-9) {
+            if (up > r.highest) r.highest = up;
+            if (up > OVER_CARD_MOST_M + 1e-9) r.high.push(`${t.id} at tick ${tick}: ${(up * 1000).toFixed(2)} mm over the top of ${c.id}`);
+          }
+        }
+      }
+      if (over) {
+        r.overTicks++;
+        if (d && d.part === "rides") r.rides++;
+        else r.goes++;
+      }
+    }
+  }
+  return r;
+};
+
+describe("the pot's pieces are drawn over the cards that lie under them (B8026, 4 iii; B8040, 3)", () => {
+  for (const seed of [2, 5, 9]) {
+    for (const [row, far, where] of [[9, false, "2 mm clear of the pieces that lie in the pot"], [10, true, "0.85 of the way along, past where the hand lets go"]] as const) {
+      const who = "a made-up hand pulls each piece 0.7 of its way";
+      it(`${row}. hand.whole, seed ${seed}, the pot pushed to Vince, ${who}, ${LAID} cards laid one on another on the pieces' way ${where}: no point of a piece's underside is under the top of a laid card it is over, and none steps over 60 mm in a tick`, () => {
+        const r = readOverCards(seed, far);
+        console.log(`MEASURED hand.whole, seed ${seed}, ${who}, the pot pushed to Vince on tick ${r.pushedAt}, ${r.setAt}: ${r.overTicks} piece-ticks over a laid card (${r.rides} riding, ${r.goes} going on); ${r.under.length} points under a card's top, the lowest ${Number.isFinite(r.lowest) ? (r.lowest * 1000).toFixed(2) : "-"} mm from it${r.under.length ? ` (first: ${r.under[0]})` : ""}; a riding piece drawn higher than it lay, the most over the top card ${Number.isFinite(r.highest) ? (r.highest * 1000).toFixed(2) : "-"} mm; the longest step ${(r.longest * 1000).toFixed(2)} mm (the most allowed ${STEPS.stepMostM * 1000} mm). Headset: UNKNOWN.`);
+        expect(r.pushedAt, "the tick of the push").toBeGreaterThan(0);
+        expect(r.setAt, "the cards were laid").not.toBe("");
+        expect(r.overTicks, "piece-ticks over a laid card").toBeGreaterThan(0);
+        expect(far ? r.goes : r.rides, far ? "piece-ticks over a laid card as the piece goes on" : "piece-ticks over a laid card while the made-up hand has the piece").toBeGreaterThan(0);
+        expect(r.under.slice(0, 8), "points of a piece under the top of a card it is over").toEqual([]);
+        expect(r.high.slice(0, 8), "riding pieces lifted more than 5 mm over the top card").toEqual([]);
+        expect(r.steps.slice(0, 8), "steps over 60 mm").toEqual([]);
+      });
+    }
   }
 });
