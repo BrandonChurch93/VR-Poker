@@ -146,3 +146,6 @@
 ## 12:05 PM MT
 - n29 run (e562500b) MEASURED so far: files 28, exit 0 27; tests passed 292, failed 2, skipped 0, todo 0, expected fail 7; 324 of 354 files left. Red so far: tests/men.pacestep 2 (the top's own).
 - Second table's offer 8 849624d22e98 (stands on offers 5, 6, 7) held on the lead's word. Old test leavings in /tmp removed for disk (17 folders of a browser's and a build's, older than 90 minutes); 1,218 MB free. A headset: UNKNOWN.
+
+## 12:22 PM MT
+- n29 run (e562500b) MEASURED so far: files 53, exit 0 52; tests passed 462, failed 2, skipped 0, todo 0, expected fail 7; 298 of 354 files left. Red files so far: men.pacestep . A headset: UNKNOWN.
