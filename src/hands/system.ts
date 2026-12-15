@@ -617,10 +617,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const as = fist ? fistOf(side, heldShape, from.q) : heldAs(grip, nextReal.q);
       // a flat thing turns into the grip; a thing in a whole-hand core grip turns its axis across the palm, and no further
       // (a small thing between the two pads turns into its grip by the shortest way its shape allows: grips.ts, turnInto)
-      const pads = isPadded(heldShape) && grip.core !== undefined;
+      const pads = isPadded(heldShape) && grip.padsAt !== undefined;
       // (a plate between the pads is in its place by `thingInBy` of the blend, and the fingers close on it where it then is)
       // (a thing that is not flat in the generic pinch comes to the pinch's own turn, by the shortest way its outline allows, and is held by that outline: grips.ts, pinchOn, bodyTurnInto)
-      const pinched = grip.core === undefined && grip.name === "pinch" && isPinchOutlined(heldShape);
+      const pinched = !pads && grip.core === undefined && grip.name === "pinch" && isPinchOutlined(heldShape);
       const kPads = (pads || pinched) && grip.thingInBy !== undefined ? smooth(clamp01(st.gripBlend / grip.thingInBy)) : k;
       // (a flat thing in a level hold of its own is not turned over: it comes to the nearest turn that fills the hold's space: grips.ts, flatTurnInto)
       // (and it is turned, level, while it still lies low under the open hand, in the first LEVEL_TURNED_BY of the blend; then it comes up to the fingers and the thumb closes under it. MEASURED with turn and rise together, the left hand, the page's night: the stack's corner swept 4.9 mm through the open thumb)
