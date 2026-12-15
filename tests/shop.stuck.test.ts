@@ -1,0 +1,176 @@
+// A DART THAT STICKS: THE SHOP'S HALF (src/shop/stuck.ts; kit/13-SHOP.md, section 5, `darts`: "They stick in the
+// dartboard, the plaster, a crate or the rail, or bounce out to the floor.").
+//
+// THE TABLE'S HALF IS NOT BUILT: the shop asks the table to take ONE dart away by naming it in world.shop.usedUp;
+// the table of this tree takes a named thing away only when its whole order is in world.shop.gone too. So in the
+// game of this tree no dart sticks. Row (2) MEASURES which table this tree has and holds the shop to either one.
+// In rows (3) and (4) THE TEST'S OWN HAND plays the table's half (it sets the named dart `away` before the next
+// tick): they prove what the shop does once the table does that, and nothing about the table.
+//
+// The darts fly through the real night (startNight, night.later, seed 1987: every system, the table's own flight).
+// They are put in the air by the test with a speed, as a thrown dart is once the hand lets go; no hand throws them
+// here. Asserted by ticks; no wall time.
+// MEASURED here too, row (2): where the table itself turns the dart back, against the room's drawn faces.
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Thing, Vec3, World } from "../src/core/world";
+import { rot } from "../src/hands/math";
+import { shell } from "../src/scenes/room/index";
+import { DARTBOARD, STICK, newStickMemory, onDartboard, placeStuckInList, sticksStep, stuckDartsOf, stuckInRoom, stuckPose, turnPointTo, type StuckDart } from "../src/shop/stuck";
+import { drawnThings } from "../src/shop/things";
+
+const hz = config.clock.tickHz;
+const dart = (id: string, p: Vec3, v: Vec3): Thing => ({ id, kind: "dart", p, q: [0, 0, 0, 1], v, w: [0, 0, 0], asleep: false, heldBy: null, where: "air", owner: "You", data: { bought: "bought.7" } }) as Thing;
+const usedUpOf = (world: World): string[] | undefined => (world.shop as unknown as { usedUp?: string[] }).usedUp;
+/** The point of a dart standing at a pose: half its length along its own +z. */
+const pointOf = (row: { p: Vec3; q: readonly number[] }): Vec3 => {
+  const d = rot(row.q as [number, number, number, number], [0, 0, 1]);
+  return [row.p[0] + d[0] * STICK.halfLongM, row.p[1] + d[1] * STICK.halfLongM, row.p[2] + d[2] * STICK.halfLongM];
+};
+
+/** A night with darts in the air from tick 30. `tableHalf`: the test's hand sets a dart named in usedUp away, as the table would. */
+const fly = (darts: Thing[], ticks: number, tableHalf: boolean) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  night.engine.step(30);
+  const world = night.engine.world as World;
+  world.things.list.push(...darts);
+  const said: { tick: number; ids: string[] }[] = [];
+  const hits: { tick: number; id: string; on: string; speed: number; at: Vec3 }[] = [];
+  const sounds: { tick: number; id: string; at: Vec3 }[] = [];
+  let heard = world.sound.events.length;
+  for (let i = 0; i < ticks; i++) {
+    night.engine.step(1);
+    for (const r of world.things.happened) if (r.what === "hit" && darts.some((d) => d.id === r.id)) hits.push({ tick: world.tick, id: r.id, on: r.on, speed: r.speed, at: r.at });
+    for (; heard < world.sound.events.length; heard++) {
+      const e = world.sound.events[heard] as unknown as { id: string; at: Vec3 };
+      if (e.id.startsWith("darts.")) sounds.push({ tick: world.tick, id: e.id, at: e.at });
+    }
+    const named = usedUpOf(world);
+    if (named) {
+      said.push({ tick: world.tick, ids: [...named] });
+      if (tableHalf) for (const t of world.things.list) if (named.includes(t.id)) (t.where = "away"), (t.v = [0, 0, 0]);
+    }
+  }
+  return { world, said, hits, sounds };
+};
+// Thrown from over the felt before the player: one at the dartboard, one at the bare back wall to its right.
+const AT_BOARD = (): Thing => dart("bought.7", [0, 1.3, 0.6], [-1.45, 2.9, -9]);
+const AT_WALL = (): Thing => dart("bought.7.2", [0.2, 1.3, 0.6], [1.2, 2.2, -9]);
+
+describe("a dart that sticks: the shop's half", () => {
+  it("(1) the pose: straight into the back wall the point stands deepM in it and the shaft in the room; flatter than slantDeg it does not stick; the turn brings the point to the way", () => {
+    const at: Vec3 = [0.3, 1.5, shell.zBack + STICK.hitOffM];
+    const straight = stuckPose(at, [0.3, 1.5, at[2] + 9 / hz], [0, 0, 2.2], hz)!;
+    const tip = pointOf(straight);
+    expect(tip[2]).toBeCloseTo(shell.zBack - STICK.deepM, 6);
+    expect(straight.p[2]).toBeGreaterThan(shell.zBack + 0.05);
+    // 45 degrees off straight: it sticks, aslant, its point still deepM in along its own way.
+    const aslant = stuckPose(at, [0.3 - 6 / hz, 1.5, at[2] + 6 / hz], [6, 0, 1.5], hz)!;
+    expect(aslant).not.toBeNull();
+    expect(pointOf(aslant)[2]).toBeLessThan(shell.zBack);
+    // 75 degrees off straight: a glance, no stick.
+    const s = Math.sin((75 * Math.PI) / 180), c = Math.cos((75 * Math.PI) / 180);
+    expect(stuckPose(at, [0.3 - (9 * s) / hz, 1.5, at[2] + (9 * c) / hz], [9 * s, 0, 9 * c * 0.25], hz)).toBeNull();
+    for (const d of [[0, 0, 1], [0, 0, -1], [1, 0, 0], [0, -1, 0], [0.6, 0, -0.8]] as Vec3[]) {
+      const got = rot(turnPointTo(d), [0, 0, 1]);
+      for (let i = 0; i < 3; i++) expect(got[i]).toBeCloseTo(d[i]!, 9);
+    }
+  });
+
+  it("(2) the real night, the table as it is: the dart is named in world.shop.usedUp once, on the tick its middle goes through the dartboard's face; the shop holds to what the table then does", () => {
+    const { world, said, hits, sounds } = fly([AT_BOARD()], 90, false);
+    expect(said.length).toBe(1);
+    expect(said[0]!.ids).toEqual(["bought.7"]);
+    const hit = hits[0]!;
+    console.log(`MEASURED: named at tick ${said[0]!.tick}; the dartboard's face is at z ${DARTBOARD.faceZ.toFixed(3)}, the room's back wall at z ${shell.zBack.toFixed(3)}. THE TABLE'S OWN ROW: hit on "${hit.on}" at tick ${hit.tick}, ${hit.speed.toFixed(2)} m/s, at ${hit.at.map((n) => n.toFixed(3)).join(" ")}: ${(DARTBOARD.faceZ - hit.at[2]).toFixed(3)} m behind the board's face`);
+    expect(hit.on).toBe("wall");
+    expect(said[0]!.tick).toBeLessThanOrEqual(hit.tick);
+    const thing = world.things.list.find((t) => t.id === "bought.7")!;
+    const stuck = stuckDartsOf(world);
+    const tableTakesIt = thing.where === "away";
+    console.log(`MEASURED the table of this tree: a dart named in world.shop.usedUp alone is ${tableTakesIt ? "taken away: the dart sticks" : "NOT taken away: NO DART STICKS IN THE GAME; it went on, bounced, and lies on the " + thing.where}`);
+    if (tableTakesIt) {
+      expect(stuck.map((r) => r.id)).toEqual(["bought.7"]);
+      expect(sounds.map((r) => r.id)).toContain("darts.board");
+    } else {
+      expect(stuck).toEqual([]);
+      expect(sounds.filter((r) => r.id !== "darts.bounce")).toEqual([]);
+      expect("stuck" in world.shop).toBe(false);
+    }
+  });
+
+  it("(3) with the table's half played by the test's hand: stuck in the dartboard on the tick after, its point deepM behind the board's face and on the board, kept; darts.board is asked for once; the drawer's list has it at that pose", () => {
+    const { world, said, hits, sounds } = fly([AT_BOARD()], 90, true);
+    expect(hits, "it never came to the table's own wall").toEqual([]);
+    expect(said.length).toBe(1);
+    const stuck = stuckDartsOf(world);
+    expect(stuck.length).toBe(1);
+    const row = stuck[0] as StuckDart;
+    // `tick`: the shop's own tick of the step after the asking one (world.tick read after a step is one more than the step's).
+    expect({ id: row.id, on: row.on, tick: row.tick }).toEqual({ id: "bought.7", on: "dartboard", tick: said[0]!.tick });
+    const tip = pointOf(row);
+    console.log(`MEASURED stuck: middle ${row.p.map((n) => n.toFixed(3)).join(" ")}, point ${tip.map((n) => n.toFixed(3)).join(" ")} (the board's face at z ${DARTBOARD.faceZ.toFixed(3)}, its middle ${DARTBOARD.at.map((n) => n.toFixed(3)).join(" ")}): ${(Math.hypot(tip[0] - DARTBOARD.at[0], tip[1] - DARTBOARD.at[1]) * 1000).toFixed(0)} mm from the bull`);
+    expect(tip[2]).toBeLessThan(DARTBOARD.faceZ);
+    expect(tip[2]).toBeGreaterThan(DARTBOARD.faceZ - STICK.deepM - 1e-9);
+    expect(onDartboard(tip)).toBe(true);
+    expect(row.p[2], "the shaft is in the room").toBeGreaterThan(DARTBOARD.faceZ + 0.04);
+    expect(sounds.map((r) => ({ tick: r.tick, id: r.id }))).toEqual([{ tick: said[0]!.tick + 1, id: "darts.board" }]);
+    expect(Math.hypot(sounds[0]!.at[0] - tip[0], sounds[0]!.at[1] - tip[1], sounds[0]!.at[2] - tip[2]), "the sound is by the dart").toBeLessThan(0.25);
+    // The drawer: the dart's row is away, so it is not in the drawn list until the shop's word puts it there.
+    const list = drawnThings(world.things.list);
+    expect(list.some((t) => t.id === "bought.7")).toBe(false);
+    expect(placeStuckInList(list, stuck, world.things.list)).toBe(1);
+    const drawn = list.find((t) => t.id === "bought.7")!;
+    expect(drawn.p).toEqual(row.p);
+    expect(drawn.q).toEqual(row.q);
+    expect(placeStuckInList(list, stuck, world.things.list), "not put in twice").toBe(0);
+  });
+
+  it("(4) with the table's half played by the test's hand: one in the board and one in the plaster, each with its own sound; a lob is not asked; nor a dart in a hand; nor one going out from behind the face; nor a glance", () => {
+    const lob = dart("bought.7.3", [-0.45, 1.6, -1.6], [0, 1.2, -1.5]);
+    const { world, said, sounds } = fly([AT_BOARD(), AT_WALL(), lob], 120, true);
+    expect(stuckDartsOf(world).map((r) => `${r.id} ${r.on}`).sort()).toEqual(["bought.7 dartboard", "bought.7.2 wall"]);
+    const inWall = stuckDartsOf(world).find((r) => r.id === "bought.7.2")!;
+    expect(pointOf(inWall)[2]).toBeLessThan(shell.zBack);
+    expect(pointOf(inWall)[2]).toBeGreaterThan(shell.zBack - STICK.deepM - 1e-9);
+    expect(sounds.filter((r) => r.id !== "darts.bounce").map((r) => r.id).sort()).toEqual(["darts.board", "darts.wall"]);
+    expect(said.flatMap((s) => s.ids).sort()).toEqual(["bought.7", "bought.7.2"]);
+    const lobNow = world.things.list.find((t) => t.id === "bought.7.3")!;
+    console.log(`MEASURED the lob (1.9 m/s at the board): not asked; it is ${lobNow.where} at ${lobNow.p.map((n) => n.toFixed(2)).join(" ")}`);
+    expect(lobNow.where).not.toBe("away");
+    // The rule alone, on a made-up world: a dart in a hand is not asked; a loose one beside it is.
+    const mem = newStickMemory();
+    const held = { ...dart("bought.9", [0.9, 1.5, shell.zBack + 0.1], [0, 0, -9]), heldBy: "left" } as Thing;
+    const loose = dart("bought.9.2", [0.5, 1.5, shell.zBack + 0.1], [0, 0, -9]);
+    const made = () => ({ things: { list: [held, loose], happened: [] }, shop: {} }) as unknown as World;
+    expect(sticksStep(made(), 10, hz, mem).ask).toEqual([]);
+    held.p = [0.9, 1.5, shell.zBack - 0.05];
+    loose.p = [0.5, 1.5, shell.zBack - 0.05];
+    expect(sticksStep(made(), 11, hz, mem).ask).toEqual(["bought.9.2"]);
+    // The faces alone: out from behind the back wall, none; 75 degrees off straight, none; through the left wall, the wall.
+    expect(stuckInRoom([0.5, 1.5, shell.zBack - 0.05], [0.5, 1.5, shell.zBack + 0.1])).toBeNull();
+    expect(stuckInRoom([0.5, 1.5, shell.zBack + 0.02], [0.5 + 0.15, 1.5, shell.zBack - 0.02])).toBeNull();
+    expect(stuckInRoom([shell.xLeft + 0.1, 1.5, 0], [shell.xLeft - 0.05, 1.5, 0])?.on).toBe("wall");
+    expect(stuckInRoom([DARTBOARD.at[0], DARTBOARD.at[1], DARTBOARD.faceZ + 0.1], [DARTBOARD.at[0], DARTBOARD.at[1], DARTBOARD.faceZ - 0.05])?.on).toBe("dartboard");
+    // On a crate, by the table's own row: asked, with the pose off the bounce.
+    const mem2 = newStickMemory();
+    const onCrate = dart("bought.9.3", [1.2, 1.0, 0.5], [0, -6, 0]);
+    const w2 = (happened: unknown[]) => ({ things: { list: [onCrate], happened }, shop: {} }) as unknown as World;
+    sticksStep(w2([]), 20, hz, mem2);
+    onCrate.p = [1.2, 0.9, 0.5];
+    onCrate.v = [0, 1.5, 0];
+    expect(sticksStep(w2([{ what: "hit", id: "bought.9.3", at: [1.2, 0.9, 0.5], speed: 6, on: "crate" }]), 21, hz, mem2).ask).toEqual(["bought.9.3"]);
+  });
+
+  it("(5) a night in which no dart flies: world.shop has no `stuck` and no `usedUp` on any of 300 ticks", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    let seen = 0;
+    for (let i = 0; i < 300; i++) {
+      night.engine.step(1);
+      if ("stuck" in world.shop || "usedUp" in world.shop) seen++;
+    }
+    expect(seen).toBe(0);
+  });
+});

@@ -1,0 +1,230 @@
+// A DART THAT STICKS (kit/13-SHOP.md, section 5, `darts`: "They stick in the dartboard, the plaster, a crate or the
+// rail, or bounce out to the floor."). THE SHOP'S HALF, AND ONLY HALF OF IT.
+//
+// Before this no dart stuck: the table bounces every thing off the wall, and the shop can send away only a whole
+// order (world.shop.gone names an order's uid: all three darts of a purchase), not one dart.
+//
+// HERE, from the world alone:
+//   1. A bought dart in the air, going STICK.speedMps or faster, whose middle on this tick has gone through the
+//      FACE OF THE ROOM AS THE ROOM IS DRAWN (the dartboard's face, the back wall's, the left wall's:
+//      src/scenes/room, `places` and `shell`), no flatter than STICK.slantDeg off straight; or that the table says
+//      HIT a crate or the rail so; is ASKED OF THE TABLE on that tick: its id is said in world.shop.usedUp (the word
+//      the table reads for the launched rocket, src/scenes/table/bought.ts).
+//      WHY THE ROOM'S FACES AND NOT THE TABLE'S ROW "hit ... on wall": MEASURED Dec 15, 2026 (night.later, seed 1987,
+//      a dart from over the felt at 9 m/s): the table turns a thing back at ITS OWN box (src/scenes/table/layout.ts,
+//      ROOM: x -2.0 to 2.0, z -2.3 to 2.1), which is not the room's (shell: x -1.3 to 2.5, z -2.0 to 2.0). Its row
+//      said the dart hit the wall at z -2.294: 0.31 m BEHIND the dartboard's face (z -1.97). The table's box is the
+//      table's to mend; a dart that sticks is stopped at the face that is drawn.
+//   2. On the next tick, IF THE TABLE HAS SET THAT DART AWAY, the dart is stuck: a row of world.shop.stuck holds its
+//      id, the pose it stands at (its point STICK.deepM in what it hit, its shaft back along the way it came) and
+//      what it is in. The drawer shows it there (placeStuckInList, as the launched rocket is shown), and the sound
+//      "a dart sticks" is asked for (darts.board in the dartboard, darts.wall in anything else).
+//   3. IF THE TABLE HAS NOT set it away, nothing is stuck and nothing sounds: the dart goes on and bounces, as before.
+//
+// SO, TODAY: the table takes a thing named in `usedUp` away only when its ORDER is in `gone` too (MEASURED by
+// reading src/scenes/table/bought.ts, stepBought). No dart sticks in the game until the table takes away a thing
+// that `usedUp` names by itself. tests/shop.stuck.test.ts plays the table's half by the test's own hand and says so.
+//
+// NOT HERE: a stuck dart cannot be pulled out (it is no thing of the table's any more); no man catches a dart;
+// a slow or glancing dart bounces as before. Every number is this builder's (Dec 15, 2026), the lead's to move.
+import type { Quat, Thing, Vec3, World } from "../core/world";
+import { places as roomPlaces, shell as roomShell } from "../scenes/room/index";
+import { MAX_DRAWN_THINGS } from "./things";
+
+export const STICK = {
+  /** A dart sticks at this speed or faster, metres a second (a lob falls out). */
+  speedMps: 3,
+  /** It sticks coming no flatter than this off straight into what it hits, degrees. */
+  slantDeg: 60,
+  /** How deep its point stands in what it hit, metres. */
+  deepM: 0.008,
+  /** How many stuck darts are kept (the oldest goes): three purchases' worth. */
+  most: 9,
+  /** From the dart's middle to its point, metres: half the length of the table's kind `dart` (140 mm). */
+  halfLongM: 0.07,
+  /** How far the dart's middle is from what it hit when the table says the hit, metres (half its 12 mm box). */
+  hitOffM: 0.006,
+} as const;
+
+export type StuckIn = "dartboard" | "wall" | "crate" | "rail";
+/** One stuck dart: its id in world.things (where it is `away`), where it stands, what it is in, since when. */
+export interface StuckDart {
+  id: string;
+  p: Vec3;
+  q: Quat;
+  on: StuckIn;
+  tick: number;
+}
+/** What is kept between ticks: where each loose dart was on the tick before, and the darts asked of the table. */
+export interface StickMemory {
+  was: Map<string, { p: Vec3; tick: number }>;
+  asked: Map<string, StuckDart>;
+}
+export const newStickMemory = (): StickMemory => ({ was: new Map(), asked: new Map() });
+
+const BOARD: { at: Vec3; radius: number; faceZ: number } = (() => {
+  const row = roomPlaces.find((p) => p.id === "dartboard") as { at?: readonly number[]; size?: readonly number[] } | undefined;
+  const at: Vec3 = row?.at ? [row.at[0]!, row.at[1]!, row.at[2]!] : [-0.465, 1.75, roomShell.zBack + 0.015];
+  return { at, radius: row?.size ? row.size[0]! / 2 : 0.225, faceZ: at[2] + (row?.size ? row.size[2]! / 2 : 0.015) };
+})();
+/** The dartboard as the room draws it: its middle, its radius, and where its face stands (z, toward the room). */
+export const DARTBOARD: Readonly<{ at: Vec3; radius: number; faceZ: number }> = BOARD;
+/** Whether a place (its x and y) is on the dartboard's round face. */
+export const onDartboard = (at: Vec3): boolean => Math.hypot(at[0] - BOARD.at[0], at[1] - BOARD.at[1]) <= BOARD.radius;
+
+const finite3 = (p: unknown): p is Vec3 => Array.isArray(p) && p.length >= 3 && Number.isFinite(p[0]) && Number.isFinite(p[1]) && Number.isFinite(p[2]);
+const len = (v: Vec3): number => Math.hypot(v[0], v[1], v[2]);
+/** The turn that brings a thing's own +z (the dart's point) to the unit way `d`: the shortest one. */
+export const turnPointTo = (d: Vec3): Quat => {
+  // from (0,0,1) to d: axis (0,0,1) x d = (-d.y, d.x, 0), w = 1 + d.z
+  const w = 1 + d[2];
+  if (w < 1e-9) return [0, 1, 0, 0]; // straight back: half a turn about the upright
+  const n = Math.hypot(-d[1], d[0], w);
+  return [-d[1] / n, d[0] / n, 0, w / n];
+};
+
+/**
+ * The pose a dart sticks at, or null where it does not stick: `at` the place the table says it hit, `from` where its
+ * middle was on the tick before, `after` its speed after the bounce (the way it was turned back tells which way the
+ * face it hit looks).
+ */
+export const stuckPose = (at: Vec3, from: Vec3, after: Vec3, tickHz: number): { p: Vec3; q: Quat } | null => {
+  if (!finite3(at) || !finite3(from) || !finite3(after)) return null;
+  const way: Vec3 = [at[0] - from[0], at[1] - from[1], at[2] - from[2]];
+  const far = len(way);
+  if (!(far > 1e-6)) return null;
+  const d: Vec3 = [way[0] / far, way[1] / far, way[2] / far];
+  // The face's own way out: the change of the dart's speed at the bounce.
+  const before: Vec3 = [d[0] * far * tickHz, d[1] * far * tickHz, d[2] * far * tickHz];
+  const turned: Vec3 = [after[0] - before[0], after[1] - before[1], after[2] - before[2]];
+  const t = len(turned);
+  if (!(t > 1e-6)) return null;
+  const out: Vec3 = [turned[0] / t, turned[1] / t, turned[2] / t];
+  const straight = -(d[0] * out[0] + d[1] * out[1] + d[2] * out[2]);
+  if (!(straight >= Math.cos((STICK.slantDeg * Math.PI) / 180))) return null;
+  // The point: on the face (the middle stood hitOffM off it), then deepM in along the dart's own way.
+  const back = STICK.halfLongM - STICK.deepM - STICK.hitOffM / straight;
+  return { p: [at[0] - d[0] * back, at[1] - d[1] * back, at[2] - d[2] * back], q: turnPointTo(d) };
+};
+
+/**
+ * The face of the room a dart's middle went through between the tick before (`from`) and now (`now`), and the pose
+ * it sticks at there; null where it went through none, or too flat. The dartboard's face first, then the back wall,
+ * then the left wall (the table's own box stops a thing before the room's right and near walls).
+ */
+export const stuckInRoom = (from: Vec3, now: Vec3): { p: Vec3; q: Quat; on: StuckIn; at: Vec3 } | null => {
+  if (!finite3(from) || !finite3(now)) return null;
+  const way: Vec3 = [now[0] - from[0], now[1] - from[1], now[2] - from[2]];
+  const far = len(way);
+  if (!(far > 1e-6)) return null;
+  const d: Vec3 = [way[0] / far, way[1] / far, way[2] / far];
+  const least = Math.cos((STICK.slantDeg * Math.PI) / 180);
+  /** Through the plane `axis` = `c` going toward less of it: the place on the plane, or null. */
+  const through = (axis: 0 | 2, c: number): Vec3 | null => {
+    if (!(from[axis] > c && now[axis] <= c)) return null;
+    const k = (from[axis] - c) / (from[axis] - now[axis]);
+    return [from[0] + way[0] * k, from[1] + way[1] * k, from[2] + way[2] * k];
+  };
+  const stand = (at: Vec3, on: StuckIn, straight: number): { p: Vec3; q: Quat; on: StuckIn; at: Vec3 } | null => {
+    if (!(straight >= least)) return null;
+    const back = STICK.halfLongM - STICK.deepM;
+    return { p: [at[0] - d[0] * back, at[1] - d[1] * back, at[2] - d[2] * back], q: turnPointTo(d), on, at };
+  };
+  const board = through(2, BOARD.faceZ);
+  if (board && onDartboard(board)) return stand(board, "dartboard", -d[2]);
+  const inRoomUp = (y: number): boolean => y >= 0 && y <= roomShell.ceiling;
+  const back = through(2, roomShell.zBack);
+  if (back && inRoomUp(back[1]) && back[0] >= roomShell.xLeft && back[0] <= roomShell.xRight) return stand(back, "wall", -d[2]);
+  const left = through(0, roomShell.xLeft);
+  if (left && inRoomUp(left[1]) && left[2] >= roomShell.zBack && left[2] <= roomShell.zOutside) return stand(left, "wall", -d[0]);
+  return null;
+};
+
+const stuckOf = (world: Readonly<World>): StuckDart[] => {
+  const s = (world.shop as { stuck?: StuckDart[] } | undefined)?.stuck;
+  return Array.isArray(s) ? s : [];
+};
+/** The stuck darts of the world (world.shop.stuck), oldest first. */
+export const stuckDartsOf = (world: Readonly<World>): readonly StuckDart[] => stuckOf(world);
+
+/**
+ * One tick of the darts. Reads the world and `mem`; writes only `mem`. `ask`: the darts to name in
+ * world.shop.usedUp on this tick; `stuck`: the darts asked on the tick before that the table has set away.
+ */
+// Nothing asked and nothing stuck: the same empty answer on every such tick (no array is made). Never written into.
+const NO_IDS: string[] = [];
+const NO_DARTS: StuckDart[] = [];
+const NOTHING: { ask: string[]; stuck: StuckDart[] } = { ask: NO_IDS, stuck: NO_DARTS };
+export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number, mem: StickMemory): { ask: string[]; stuck: StuckDart[] } => {
+  const list = Array.isArray(world.things?.list) ? world.things.list : [];
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  // A room with no dart in it (most ticks of most nights): nothing is read further and nothing is made.
+  let any = mem.asked.size > 0;
+  for (let i = 0; !any && i < list.length; i++) any = list[i]?.kind === "dart" && list[i]!.where !== "away";
+  if (!any) return NOTHING;
+  let stuck: StuckDart[] = NO_DARTS;
+  if (mem.asked.size > 0) {
+    stuck = [];
+    for (const [id, row] of mem.asked) {
+      const t = list.find((x) => x && x.id === id);
+      if (t && t.where === "away") stuck.push(row);
+    }
+    mem.asked.clear();
+  }
+  let ask: string[] = NO_IDS;
+  const asks = (t: Thing, pose: { p: Vec3; q: Quat }, on: StuckIn): void => {
+    if (ask === NO_IDS) ask = [];
+    ask.push(t.id);
+    mem.asked.set(t.id, { id: t.id, p: pose.p, q: pose.q, on, tick: tick + 1 });
+  };
+  const wasOf = (t: Thing): Vec3 | null => {
+    const from = mem.was.get(t.id);
+    return from && from.tick === tick - 1 ? from.p : null;
+  };
+  const loose = (t: Thing | undefined): t is Thing => Boolean(t) && t!.kind === "dart" && t!.where !== "away" && t!.heldBy === null && typeof t!.data?.bought === "string" && finite3(t!.p);
+  // Through a face of the room as it is drawn.
+  for (const t of list) {
+    if (!loose(t) || t.where !== "air") continue;
+    const from = wasOf(t);
+    if (!from || !(Math.hypot(t.p[0] - from[0], t.p[1] - from[1], t.p[2] - from[2]) * tickHz >= STICK.speedMps)) continue;
+    const pose = stuckInRoom(from, t.p);
+    if (pose) asks(t, pose, pose.on);
+  }
+  // On a crate or the rail, by the table's own row (those solids are the table's, where they are drawn).
+  for (const row of rows) {
+    if (!row || row.what !== "hit" || (row.on !== "crate" && row.on !== "rail")) continue;
+    if (!(Number.isFinite(row.speed) && row.speed >= STICK.speedMps) || !finite3(row.at)) continue;
+    const t = list.find((x) => x && x.id === row.id);
+    if (!loose(t) || ask.includes(t.id)) continue;
+    const from = wasOf(t);
+    const pose = from ? stuckPose(row.at, from, t.v, tickHz) : null;
+    if (pose) asks(t, pose, row.on);
+  }
+  // Where each loose dart is now, for the next tick (a row is written into, not made anew; one left from an older tick is not read).
+  for (const t of list) {
+    if (!t || t.kind !== "dart" || t.where === "away" || t.heldBy !== null || !finite3(t.p)) continue;
+    const have = mem.was.get(t.id);
+    if (have) (have.p[0] = t.p[0]), (have.p[1] = t.p[1]), (have.p[2] = t.p[2]), (have.tick = tick);
+    else mem.was.set(t.id, { p: [t.p[0], t.p[1], t.p[2]], tick });
+  }
+  return ask === NO_IDS && stuck === NO_DARTS ? NOTHING : { ask, stuck };
+};
+
+/**
+ * Puts the stuck darts into the drawer's list of things, each at the pose it stuck at (as the launched rocket is
+ * put there, src/shop/rocket.ts): a dart is shown only while its row in world.things is `away`. `list` is the
+ * list of this draw (it is written into; the thing in world.things is not); `all` is world.things.list. Returns
+ * how many were put in.
+ */
+export const placeStuckInList = (list: Thing[], stuck: readonly StuckDart[], all?: readonly Thing[] | null): number => {
+  if (stuck.length === 0 || !Array.isArray(all)) return 0;
+  let put = 0;
+  for (const row of stuck) {
+    if (!row || !finite3(row.p) || list.length >= MAX_DRAWN_THINGS || list.some((t) => t.id === row.id)) continue;
+    const t = all.find((x) => x && x.id === row.id);
+    if (!t || t.where !== "away" || t.kind !== "dart") continue;
+    list.push({ ...t, p: row.p, q: row.q, v: [0, 0, 0], w: [0, 0, 0], heldBy: null, asleep: true, where: "floor" } as Thing);
+    put += 1;
+  }
+  return put;
+};
