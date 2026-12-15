@@ -15,10 +15,12 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { Thing, Vec3, World } from "../src/core/world";
-import { rot } from "../src/hands/math";
+import type { Inputs, InputSource, Thing, Vec3, World } from "../src/core/world";
+import { qAxis, qMul, rot } from "../src/hands/math";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
 import { shell } from "../src/scenes/room/index";
-import { DARTBOARD, STICK, inBull, newStickMemory, onDartboard, placeStuckInList, sticksStep, stuckDartsOf, stuckInRoom, stuckPose, turnPointTo, type StuckDart } from "../src/shop/stuck";
+import { DARTBOARD, STICK, inBull, newStickMemory, onDartboard, placeStuckInList, sticksStep, stuckDartsOf, stuckInRoom, stuckPose, turnDartTo, turnPointTo, type StuckDart } from "../src/shop/stuck";
 import { drawnThings } from "../src/shop/things";
 
 const hz = config.clock.tickHz;
@@ -55,6 +57,78 @@ const fly = (darts: Thing[], ticks: number, tableHalf: boolean) => {
   }
   return { world, said, hits, sounds, events: night.set.shop.dispatchedEvents().map((e) => ({ event: e.event, tick: e.raisedTick, moment: e.moment })) };
 };
+/**
+ * THE PLAYER'S OWN HAND THROWS A BOUGHT DART AT THE BOARD, in the real night: the darts are bought by the card's own
+ * press, the left hand takes one by the hands' own take, and the script leads the wrist: up beside the head with the
+ * hand turned half round (the dart's point to the board), then forward at 9 m/s over 0.5 m, and the hand lets go.
+ * `tableHalf`: the test's hand sets a dart named in usedUp away, as the table would.
+ */
+const thrownByHand = (tableHalf: boolean) => {
+  const night = startNight({ preset: "night.later", seed: 1987 });
+  const world = night.engine.world as World;
+  const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
+  const SPEED = 9, UP = 0.47, SWING = 0.5, BACK = 30;
+  const start: Vec3 = [-0.17, 1.35, 0.45];
+  let n = 0;
+  let swing: { from: number; dir: Vec3; ticks: number; w0: Vec3; q0: [number, number, number, number] | null } | null = null;
+  night.setSource({
+    name: "scripted",
+    gripBlend: 1,
+    at(tick: number, w: Readonly<World>): Inputs {
+      const inputs = (hands as unknown as { at(tick: number, w: Readonly<World>): Inputs }).at(tick, w);
+      if (n === 30) inputs.presses.push("shop.buy:darts");
+      if (swing && n >= swing.from) {
+        const k = n - swing.from;
+        const hand = inputs.hands.left;
+        if (swing.q0 === null) swing.q0 = [...hand.wrist.q] as [number, number, number, number];
+        const u = Math.min(1, (k + 1) / BACK);
+        const d = -0.5 * SWING + (k < BACK ? 0 : Math.min(k - BACK + 1, swing.ticks) * (SPEED / hz));
+        const to: Vec3 = [start[0] + swing.dir[0] * d, start[1] + swing.dir[1] * d, start[2] + swing.dir[2] * d];
+        hand.wrist = { p: [swing.w0[0] + (to[0] - swing.w0[0]) * u, swing.w0[1] + (to[1] - swing.w0[1]) * u, swing.w0[2] + (to[2] - swing.w0[2]) * u], q: qMul(qAxis([0, 1, 0], Math.PI * u), swing.q0) };
+        if (k >= BACK + swing.ticks) {
+          hand.pinch = 0;
+          hand.curl = [0, 0, 0, 0, 0];
+          hand.holds = null;
+        }
+        if (k > BACK + swing.ticks + 30) swing = null;
+      }
+      n++;
+      return inputs;
+    },
+  } as unknown as InputSource);
+  const before = new Set(world.things.list.map((t) => t.id));
+  let id: string | null = null;
+  for (let i = 0; i < 2400 && id === null; i++) {
+    night.engine.step(1);
+    const t = world.things.list.find((x) => !before.has(x.id) && x.kind === "dart");
+    if (t && t.asleep) id = t.id;
+  }
+  expect(id, "the darts were not served in 2,400 ticks").not.toBeNull();
+  night.engine.step(120);
+  hands.add([{ do: "take", hand: "left", thing: id! }]);
+  night.engine.step(240);
+  expect(world.hands.left.holds, "the left hand did not take the dart").toBe(id);
+  const w0 = world.hands.left.wrist.p;
+  const far = Math.hypot(DARTBOARD.at[0] - start[0], DARTBOARD.faceZ - start[2]);
+  const dn = Math.hypot(1, UP);
+  swing = { from: n, dir: [(DARTBOARD.at[0] - start[0]) / far / dn, UP / dn, (DARTBOARD.faceZ - start[2]) / far / dn], ticks: Math.round((SWING / SPEED) * hz), w0: [w0[0], w0[1], w0[2]], q0: null };
+  const said: number[] = [];
+  let letGo: { v: Vec3; point: Vec3; q: readonly number[] } | null = null;
+  let flew: readonly number[] | null = null;
+  for (let i = 0; i < 200; i++) {
+    night.engine.step(1);
+    const t = world.things.list.find((x) => x.id === id)!;
+    if (letGo === null && t.heldBy === null) letGo = { v: [...t.v] as Vec3, point: rot(t.q as [number, number, number, number], [0, 0, 1]), q: [...t.q] };
+    const named = usedUpOf(world);
+    if (named?.includes(id!)) {
+      said.push(world.tick);
+      flew = [...t.q];
+      if (tableHalf) (t.where = "away"), (t.v = [0, 0, 0]);
+    }
+  }
+  return { world, id: id!, said, letGo: letGo!, flew, others: world.things.list.filter((t) => t.kind === "dart" && t.id !== id) };
+};
+
 // Thrown from over the felt before the player: one at the dartboard, one at the bare back wall to its right.
 const AT_BOARD = (): Thing => dart("bought.7", [0, 1.3, 0.6], [-1.45, 2.9, -9]);
 const AT_WALL = (): Thing => dart("bought.7.2", [0.2, 1.3, 0.6], [1.2, 2.2, -9]);
@@ -192,6 +266,42 @@ describe("a dart that sticks: the shop's half", () => {
     expect(off3.events.filter((e) => e.event.startsWith("use.darts"))).toEqual([]);
     // With the table as it is (the test's hand does nothing): no event either.
     expect(fly([dart("bought.7", [DARTBOARD.at[0], DARTBOARD.at[1] + 0.003, DARTBOARD.faceZ + 0.9], [0, 0.35, -12])], 40, false).events.filter((e) => e.event === "use.darts.bull")).toEqual([]);
+  });
+
+  it("(7) thrown by the player's own hand in the real night: the dart leaves the hand point first at over 6 m/s, comes to the dartboard's face and is named ONCE; with the table's half played by the test's hand it sticks in the board with the roll it flew with, and the other two of the order stay", () => {
+    const asIs = thrownByHand(false);
+    const speed = Math.hypot(...asIs.letGo.v);
+    console.log(`MEASURED the hand's throw: let go at ${speed.toFixed(2)} m/s, v ${asIs.letGo.v.map((v) => v.toFixed(2)).join(" ")}, its point toward ${asIs.letGo.point.map((v) => v.toFixed(2)).join(" ")}; named in world.shop.usedUp on tick(s) ${asIs.said.join(", ")}; the table of this tree left it ${asIs.world.things.list.find((t) => t.id === asIs.id)!.where}`);
+    expect(speed).toBeGreaterThan(6);
+    expect(asIs.letGo.point[2], "the point leads").toBeLessThan(-0.9);
+    // Named once, though it goes through the board's face and, 30 mm on, the wall's (seen named twice before the mend).
+    expect(asIs.said.length).toBe(1);
+    const half = thrownByHand(true);
+    expect(half.said.length).toBe(1);
+    const stuck = stuckDartsOf(half.world);
+    expect(stuck.map((r) => `${r.id} ${r.on}`)).toEqual([`${half.id} dartboard`]);
+    const row = stuck[0] as StuckDart;
+    const tip = pointOf(row);
+    const off = Math.hypot(tip[0] - DARTBOARD.at[0], tip[1] - DARTBOARD.at[1]);
+    // The roll: the turn from the dart as it flew to the dart as it stands is no more than the angle between its point then and now.
+    const f = half.flew as [number, number, number, number];
+    const between = Math.acos(Math.min(1, Math.abs(f[0] * row.q[0] + f[1] * row.q[1] + f[2] * row.q[2] + f[3] * row.q[3]))) * 2;
+    const a = rot(f, [0, 0, 1]), b = rot(row.q as [number, number, number, number], [0, 0, 1]);
+    const points = Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+    console.log(`MEASURED stuck by the hand's throw: point ${tip.map((v) => v.toFixed(3)).join(" ")}, ${(off * 1000).toFixed(0)} mm from the board's middle (radius ${(DARTBOARD.radius * 1000).toFixed(0)} mm); turned ${((between * 180) / Math.PI).toFixed(1)} degrees as it stuck, its point by ${((points * 180) / Math.PI).toFixed(1)}`);
+    expect(off).toBeLessThan(DARTBOARD.radius);
+    expect(between).toBeLessThanOrEqual(points + 1e-6);
+    expect(half.others.length).toBe(config.shop.dartsPerBuy - 1);
+    expect(half.others.every((t) => t.where !== "away"), "the other darts of the order are not sent away").toBe(true);
+    // The turn alone: a dart flying flights first is turned half round about the upright, and its point comes to the way.
+    const d: Vec3 = [0, 0, -1];
+    const turned = rot(turnDartTo([0, 0, 0, 1], d), [0, 0, 1]);
+    for (let i = 0; i < 3; i++) expect(turned[i]).toBeCloseTo(d[i]!, 9);
+    const rolled = qAxis([0, 0, 1], 0.7) as [number, number, number, number];
+    const kept = turnDartTo(qMul(qAxis([0, 1, 0], Math.PI), rolled) as [number, number, number, number], d);
+    // Already on the way: nothing is turned, the roll stays.
+    const same = qMul(qAxis([0, 1, 0], Math.PI), rolled);
+    expect(Math.abs(kept[0] * same[0] + kept[1] * same[1] + kept[2] * same[2] + kept[3] * same[3])).toBeCloseTo(1, 9);
   });
 
   it("(5) a night in which no dart flies: world.shop has no `stuck` and no `usedUp` on any of 300 ticks", () => {

@@ -21,7 +21,9 @@
 //      "a dart sticks" is asked for (darts.board in the dartboard, darts.wall in anything else). One in the
 //      BULLSEYE (STICK.bullShare) raises `use.darts.bull` while the night is on (script/shop_events.json: "A dart
 //      the player threw sticks in the bullseye of the dartboard"; every bought dart that flies is the player's).
-//   3. IF THE TABLE HAS NOT set it away, nothing is stuck and nothing sounds: the dart goes on and bounces, as before.
+//   3. IF THE TABLE HAS NOT set it away, nothing is stuck and nothing sounds: the dart goes on and bounces, as before,
+//      and it is not asked again until it has come down (the back wall is 30 mm behind the board's face: MEASURED
+//      Dec 15, 2026, a dart thrown by the hand was named on two ticks running before this).
 //
 // SO, TODAY: the table takes a thing named in `usedUp` away only when its ORDER is in `gone` too (MEASURED by
 // reading src/scenes/table/bought.ts, stepBought). No dart sticks in the game until the table takes away a thing
@@ -68,8 +70,10 @@ export interface StuckDart {
 export interface StickMemory {
   was: Map<string, { p: Vec3; tick: number }>;
   asked: Map<string, StuckDart>;
+  /** Darts asked of the table that it did not set away: not asked again while they are still in the air. */
+  refused: Set<string>;
 }
-export const newStickMemory = (): StickMemory => ({ was: new Map(), asked: new Map() });
+export const newStickMemory = (): StickMemory => ({ was: new Map(), asked: new Map(), refused: new Set() });
 
 const BOARD: { at: Vec3; radius: number; faceZ: number } = (() => {
   const row = roomPlaces.find((p) => p.id === "dartboard") as { at?: readonly number[]; size?: readonly number[] } | undefined;
@@ -92,6 +96,38 @@ export const turnPointTo = (d: Vec3): Quat => {
   if (w < 1e-9) return [0, 1, 0, 0]; // straight back: half a turn about the upright
   const n = Math.hypot(-d[1], d[0], w);
   return [-d[1] / n, d[0] / n, 0, w / n];
+};
+/**
+ * The turn of a dart that stands at `q`, once its point is brought to the unit way `d` by the shortest turn from
+ * where its point is now: the roll about its own length is the one it flew with (it does not jump as it sticks).
+ */
+export const turnDartTo = (q: Quat, d: Vec3): Quat => {
+  // The point now: q turns the dart's own +z.
+  const [x, y, z, w] = q;
+  const a: Vec3 = [2 * (x * z + w * y), 2 * (y * z - w * x), 1 - 2 * (x * x + y * y)];
+  let r: Quat;
+  const dot = a[0] * d[0] + a[1] * d[1] + a[2] * d[2];
+  if (1 + dot < 1e-9) {
+    // Flights first: half a turn about the upright, or about the room's x where the dart stands upright.
+    const up: Vec3 = Math.abs(a[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+    const k = up[0] * a[0] + up[1] * a[1] + up[2] * a[2];
+    const ax: Vec3 = [up[0] - a[0] * k, up[1] - a[1] * k, up[2] - a[2] * k];
+    const n = len(ax);
+    r = [ax[0] / n, ax[1] / n, ax[2] / n, 0];
+  } else {
+    const c: Vec3 = [a[1] * d[2] - a[2] * d[1], a[2] * d[0] - a[0] * d[2], a[0] * d[1] - a[1] * d[0]];
+    const n = Math.hypot(c[0], c[1], c[2], 1 + dot);
+    r = [c[0] / n, c[1] / n, c[2] / n, (1 + dot) / n];
+  }
+  // r after q.
+  const out: Quat = [
+    r[3] * x + r[0] * w + r[1] * z - r[2] * y,
+    r[3] * y - r[0] * z + r[1] * w + r[2] * x,
+    r[3] * z + r[0] * y - r[1] * x + r[2] * w,
+    r[3] * w - r[0] * x - r[1] * y - r[2] * z,
+  ];
+  const m = Math.hypot(out[0], out[1], out[2], out[3]);
+  return m > 1e-9 ? [out[0] / m, out[1] / m, out[2] / m, out[3] / m] : turnPointTo(d);
 };
 
 /**
@@ -179,6 +215,7 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
     for (const [id, row] of mem.asked) {
       const t = list.find((x) => x && x.id === id);
       if (t && t.where === "away") stuck.push(row);
+      else if (t) mem.refused.add(id);
     }
     mem.asked.clear();
   }
@@ -186,7 +223,11 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
   const asks = (t: Thing, pose: { p: Vec3; q: Quat; at?: Vec3 }, on: StuckIn): void => {
     if (ask === NO_IDS) ask = [];
     ask.push(t.id);
-    const row: StuckDart = { id: t.id, p: pose.p, q: pose.q, on, tick: tick + 1 };
+    // The dart keeps the roll it flew with: its own turn, its point brought to the way it came (the pose's).
+    const q = pose.q;
+    const way: Vec3 = [2 * (q[0] * q[2] + q[3] * q[1]), 2 * (q[1] * q[2] - q[3] * q[0]), 1 - 2 * (q[0] * q[0] + q[1] * q[1])];
+    const own = Array.isArray(t.q) && t.q.length >= 4 && t.q.every((v) => Number.isFinite(v)) && Math.hypot(t.q[0], t.q[1], t.q[2], t.q[3]) > 1e-6;
+    const row: StuckDart = { id: t.id, p: pose.p, q: own ? turnDartTo(t.q, way) : pose.q, on, tick: tick + 1 };
     // The bullseye: where the point met the board's face.
     if (on === "dartboard" && pose.at && inBull(pose.at)) row.bull = true;
     mem.asked.set(t.id, row);
@@ -195,7 +236,7 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
     const from = mem.was.get(t.id);
     return from && from.tick === tick - 1 ? from.p : null;
   };
-  const loose = (t: Thing | undefined): t is Thing => Boolean(t) && t!.kind === "dart" && t!.where !== "away" && t!.heldBy === null && typeof t!.data?.bought === "string" && finite3(t!.p);
+  const loose = (t: Thing | undefined): t is Thing => Boolean(t) && t!.kind === "dart" && t!.where !== "away" && t!.heldBy === null && typeof t!.data?.bought === "string" && finite3(t!.p) && !mem.refused.has(t!.id);
   // Through a face of the room as it is drawn.
   for (const t of list) {
     if (!loose(t) || t.where !== "air") continue;
@@ -216,6 +257,8 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
   }
   // Where each loose dart is now, for the next tick (a row is written into, not made anew; one left from an older tick is not read).
   for (const t of list) {
+    // A refused dart may be asked again once it has come down or is in a hand again.
+    if (mem.refused.size > 0 && t && t.kind === "dart" && (t.where !== "air" || t.heldBy !== null)) mem.refused.delete(t.id);
     if (!t || t.kind !== "dart" || t.where === "away" || t.heldBy !== null || !finite3(t.p)) continue;
     const have = mem.was.get(t.id);
     if (have) (have.p[0] = t.p[0]), (have.p[1] = t.p[1]), (have.p[2] = t.p[2]), (have.tick = tick);
