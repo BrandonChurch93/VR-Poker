@@ -9,13 +9,22 @@
 // A read is one man, one hand, one tick; it is UNDER where the hand's lowest point inside the edge is more than
 // UNDER_MM under the top. Reads are summed by what was drawn: the clip's name, with "+mix" on a going-over.
 //
+// SAL IS NOT READ (Dec 15, 2026). MEASURED: his rows did not agree with the page. Seed 1987, tick 112,688: the read
+// had his left hand 28.6 mm under the rail's top (a point weighted most to hand_L, 19.3 mm under the felt, 110 mm
+// from the wrist; the wrist itself 56 mm over the felt), and the page's picture from the seat on that tick has the
+// whole hand in the air. Which points of his mesh those are is not looked into, so
+// no number of his is printed. Vince's and Donnie's reads are the ones tests/men.handsover.test.ts holds.
+//
 // Run: npx tsx src/scenes/men/handsunder.tool.ts [--seed 1987] [--every 4] [--tier rough] [--ticks N]
 import * as THREE from "three";
 import { startNight } from "../../capture/worldtake";
 import type { World } from "../../core/world";
 import { readTheList } from "../../sound/testing/listread";
 import { TABLE } from "../table/layout";
-import { MEN, seatThree, type Man, type SeatedMen, type Side, type Tier } from "./nightwrists.tool";
+import { seatThree, type Man, type SeatedMen, type Side, type Tier } from "./nightwrists.tool";
+
+/** The men read (Sal is not: the note above). */
+const MEN: readonly Man[] = ["Vince", "Donnie"];
 
 /** A hand's lowest point further under the top than this is a read under it, mm (the reader's own grain: a point on the top is not under it). */
 export const UNDER_MM = 0.05;
