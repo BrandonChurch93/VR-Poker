@@ -3761,3 +3761,22 @@ Paper 60508aecd, 8 lines. F434 fell in part.
 I go on to B8017 4 (b).
 Root free 1860 MB. No bar MET. Nothing named, offered or laid; M not
 placed. By pgrep nothing runs.
+
+## Mail on B8017 4 (d) (the felt lamp's gate CAN; the picture's filter OUT as the whole), words committed before sending, 5:56 PM MT Dec 14
+
+(147 words by wc -w)
+
+Second builder, 5:56 PM MT Dec 14. B8017 4 (d). No start.
+MISSES. A grep printed cut at 50 of 81 lines; the rest was read after.
+Twice a 77-column heading failed my gate; nothing ran past it. F435 (ii),
+F436 (iii) for Z and F437 (iii) at copy 2 fell.
+(a) 60508aecd, mailed 5:45 PM.
+(b) 4239eac19: the felt lamp's gate CAN make the under; NOT out. Stills
+over sum is ONE lift: 1.133, 1.135, 1.132. Only if under 0.62 of the light
+there is direct: NOT TOLD.
+(c) bae1d604e: the picture's filter and mips CANNOT make the whole: OUT. A
+px spans 2.5 to 3.7 texels; the copies lift 1.02 to 1.03 of the 1.13; no
+edge bleed 5 px in.
+Default begun: the 30-line state.
+Root free 1859 MB. No bar MET. Nothing named, offered or laid; M not
+placed. By pgrep nothing runs.
