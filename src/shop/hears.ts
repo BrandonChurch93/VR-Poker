@@ -6,13 +6,15 @@
 // (src/core/world.ts, ThingHappening). The hands already say which thing a hand let go last and on which tick
 // (world.hands.more[side].lastHeld and letGoAt). This file reads the two together and names the use or the hand
 // on a man that a press would have named. The shop writes neither slice.
+import type { ShowcaseConfig } from "../core/config";
 import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { eyesOf } from "../scenes/table/layout";
-import { isManName } from "./catalog";
+import { isManName, secondsToTicks } from "./catalog";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
+import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -483,12 +485,20 @@ const zoneOf = (man: ManName, world: Readonly<World>, at: Vec3): ClippersZone =>
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
 /**
+ * A use the hands worked. The launch of a bottle rocket says beside it WHICH thing the hand held to the flame
+ * (the lead's B6023 (3), Dec 10, 2026): with two rockets in the room the shop launched the newest one bought,
+ * lying on the felt, and the one in the hand stayed there (tests/shop.rockettwo.test.ts). No other use names a thing.
+ */
+export type WorkedUse = ItemUseAction & { readonly thing?: string };
+
+/**
  * The uses of this tick that the hands worked: one for each closing of the index finger on a held thing, and one
  * for each coming of a switched-on, lit or opened thing to a man. Reads world.hands, world.things, world.shop and
- * the tick's inputs; writes `mem` alone.
+ * the tick's inputs; writes `mem` alone. `c` is the config of the engine the uses go to (left out: the default):
+ * the rocket's flight is as many ticks long as that engine makes it (the lead's B6063 (5)).
  */
-export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory): ItemUseAction[] => {
-  const out: ItemUseAction[] = [];
+export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory, c?: ShowcaseConfig): WorkedUse[] => {
+  const out: WorkedUse[] = [];
   const placeOf = (side: HandSide, thing: Thing): Vec3 => {
     const held = world.hands?.more?.[side]?.thing?.p;
     return isPlace(held) ? held : thing.p;
@@ -565,9 +575,15 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         }
         break;
       case "bottle_rocket":
-        if (inFlame && !mem.on.has(id)) {
+        // NOT HEARD UNLESS THE FLIGHT IT WOULD START STAYS OVER THE TABLE'S TOP (the lead's B6040 (2);
+        // src/shop/rocket.ts, flightStaysOverTheTop). Asked of the thing's own pose in world.things on this step:
+        // the engine takes that same pose for its word of the launch. A rocket that is not let is not
+        // remembered as lit: brought, still in the flame, to where its flight stays over the top, it launches.
+        // Nothing tells the player why it does not go: no sound and no word (the lead's, UNKNOWN in the headset).
+        // The flight's length is the engine's own (src/shop/engine.ts: three seconds of its config), so `c`.
+        if (inFlame && !mem.on.has(id) && flightStaysOverTheTop(thing, secondsToTicks(ROCKET_FLIGHT.seconds, c))) {
           mem.on.add(id);
-          out.push({ item: "bottle_rocket", kind: "launch" });
+          out.push({ item: "bottle_rocket", kind: "launch", thing: id });
         }
         break;
       case "extinguisher":

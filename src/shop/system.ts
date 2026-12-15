@@ -33,6 +33,7 @@ import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
 import { crackersLanded, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
+import { rocketLiesOnTheFelt } from "./rocket";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
 import { isValidTick, sanitizeNonNegFinite, sanitizeSafeDollars, sanitizeWalletCount } from "./memory";
 
@@ -57,7 +58,7 @@ export interface ShopSystemOptions {
 export interface RefusedShopPress {
   readonly press: string;
   readonly tick: number;
-  readonly why: "not a use" | "not a hand on a man" | "not served tonight";
+  readonly why: "not a use" | "not a hand on a man" | "not served tonight" | "the rocket does not lie on the felt";
 }
 
 /** One thing the shop heard of the player's hands (src/shop/hears.ts), with the tick: a throw, a held thing worked, a pour, a bare hand on a man, a hold on a man's own glass. */
@@ -186,25 +187,43 @@ const computeServeGate = (world: Readonly<World>): ServeGate => {
 
 /**
  * True when the thing can be used now: it was in the room from the start, or one served tonight is loose and
- * Vince has not taken it, or (the quarters) a roll was cracked tonight: the roll is gone and its quarters are loose.
+ * Vince has not taken it, or (the quarters) a roll was cracked tonight: the roll is gone and its quarters are loose,
+ * or (the bottle rocket) one was launched tonight: its thing is gone from the table at the launch (B4028 (2)) and
+ * the spent rocket lies where its flight ended by the shop's word, so the use of a spent rocket is still taken.
  */
 const usableNow = (engine: ShopEngine, item: ShopItemId): boolean =>
   IN_THE_ROOM_FROM_THE_START.includes(item) ||
   engine.buying.looseItems.some((l) => l.itemId === item && l.confiscatedByVince !== true) ||
-  (item === "quarters" && engine.looseQuartersMade > 0);
+  (item === "quarters" && engine.looseQuartersMade > 0) ||
+  (item === "bottle_rocket" && engine.rocketLaunchedTonight);
 
-/** A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held. */
-const giveUse = (engine: ShopEngine, action: ItemUseAction): void => {
-  const loose = engine.buying.looseItems.find((l) => l.itemId === action.item && l.confiscatedByVince !== true);
-  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null);
+/**
+ * A use of a thing that can be used now is given to the engine, with the loose one of its kind as the thing held.
+ * `named` is the thing the hands' launch of a rocket says the hand held to the flame (src/shop/hears.ts, WorkedUse;
+ * the lead's B6023 (3)): the loose one of that name is the thing held where there is one, and the engine is told
+ * the name. A press names nothing.
+ */
+const giveUse = (engine: ShopEngine, action: ItemUseAction, named: string | null = null): void => {
+  const mine = (l: { itemId: string; confiscatedByVince?: boolean }): boolean => l.itemId === action.item && l.confiscatedByVince !== true;
+  const loose = (named !== null ? engine.buying.looseItems.find((l) => l.uid === named && mine(l)) : undefined) ?? engine.buying.looseItems.find(mine);
+  engine.useItem(action, loose ? { uid: loose.uid, kind: loose.itemId } : null, named);
 };
 
-const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[]): void => {
+/** The rocket a launch is said for: the newest one bought tonight (as src/shop/engine.ts says it to the world). */
+const newestRocket = (engine: ShopEngine): string | null => {
+  let uid: string | null = null;
+  for (const h of engine.buying.purchaseHistory) if (h.itemId === "bottle_rocket") uid = h.uid;
+  return uid;
+};
+
+const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPress[], world?: Readonly<World>): void => {
   if (press.startsWith(USE_PRESS)) {
     // A use of a thing, as a script or a gag gives it (src/shop/gags.ts). What it does is the engine's useItem.
     const action = useOfPress(press);
     if (!action) refused?.push({ press, tick: engine.tick, why: "not a use" });
     else if (!usableNow(engine, action.item)) refused?.push({ press, tick: engine.tick, why: "not served tonight" });
+    // A launch is not taken unless the rocket lies on the felt (the lead's B4028 (1); src/shop/rocket.ts).
+    else if (world && action.item === "bottle_rocket" && action.kind === "launch" && !rocketLiesOnTheFelt(world, newestRocket(engine))) refused?.push({ press, tick: engine.tick, why: "the rocket does not lie on the felt" });
     else giveUse(engine, action);
     return;
   }
@@ -637,7 +656,7 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
         for (const p of [...inputPresses, ...handPresses, ...touchPresses, ...ownPresses]) {
           if (typeof p === "string" && p.startsWith("shop.") && !seen.has(p)) {
             seen.add(p);
-            handlePress(engine, p, refused);
+            handlePress(engine, p, refused, world);
           }
         }
       }
@@ -668,9 +687,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           engine.handOnMan(act);
         }
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
-        for (const use of worksHeard(world, inputs, workMemory)) {
+        for (const heard of worksHeard(world, inputs, workMemory, engine.config)) {
+          // The launch's name of the thing held to the flame goes beside the use, not in it (B6023 (3)).
+          const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
+          const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
           note("work", use);
-          if (usableNow(engine, use.item)) giveUse(engine, use);
+          if (usableNow(engine, use.item)) giveUse(engine, use, named);
         }
         // A roll of quarters the hand brought down on the table's rail: the table's own row "struck" on "rail".
         // The roll that was struck is the one cracked (its order's id), where it is loose and Vince has not taken it.
