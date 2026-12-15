@@ -173,6 +173,10 @@ export const PLAYED_AHEAD: readonly string[] = [
   // with the cards' and the money's (rank 2) and the 22 files of rank 3 above each come seven places later.
   "chair.creak",
   "cigar.draw",
+  // The three cloths (the same table, the same day): each man's own when he leans in. Of the list's order 3: last.
+  "cloth.wool",
+  "cloth.leather",
+  "cloth.satin",
 ];
 /**
  * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:

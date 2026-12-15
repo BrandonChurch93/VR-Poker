@@ -31,3 +31,29 @@ THE LOADER: both ids are of the list's order 2, so their 7 files stand at rank 2
 
 THE PLAN: src/sound/plan.json 57 -> 55 entries; src/sound/PLAYED.md 32 -> 34 played of 89.
 A headset: UNKNOWN. Nothing is called MET.
+
+THE THREE CLOTHS, BEFORE AND AFTER (the same rule, the same call). MEASURED Dec 15, 2026, 2:42 to 2:52 AM MT, on the
+merge of the joined top 363cec55. Nobody has listened.
+
+WHAT: MARK_SOUNDS rows may name one man (`man`). cloth.wool is Sal's, cloth.leather Vince's, cloth.satin Donnie's:
+  each man's own at 0.1 of "lean in" and at 0.05 of "lean back" (the chair's creak follows at 0.1); Vince's leather
+  at 0.3 of "smooth his jacket". "lean in" alone was tried first: 0 to 2 a night for Sal and Donnie, so not kept alone.
+
+THE NIGHTS (as above; the end tick does not move, the other rows equal one for one by script):
+  seed   rows before -> after   cloth.wool   cloth.leather   cloth.satin
+  1987   3,763 -> 3,831         10           37              21
+  2      2,149 -> 2,193         12           20              12
+  3      3,154 -> 3,229         13           36              26
+  Seed 2 without --stand-up: 2,193; silent lengths 2,067 -> 2,120 (leather 25, satin 21, wool 7), end tick 67,059.
+
+THROUGH THE PAGE (sound:takepeak --stand-up, each exit 0, 0 too late to start): true peak and loudness the same to
+  the fourth decimal before and after: -1.0202 dB / -17.6962 LUFS, -1.0347 / -17.4319, -1.0843 / -17.7763.
+
+THE FILES: four pieces each, 0.84 to 0.92 s, peaks -20.5 to -26.5 dB; the row's gain at the seat about 0.40. By
+  these numbers a cloth peaks near -29 to -35 dB of full scale before the room: whether it is heard is UNKNOWN.
+
+THE LOADER: 12 files more ahead, of the list's order 3, so last: no played file before them moves. Last played
+  file 83rd -> 95th; on a line held to 0.35 files a second, 225,714 -> 260,000 ms; every line but the nine of the
+  opening waits those 12.
+
+THE PLAN: src/sound/plan.json 55 -> 52 entries; src/sound/PLAYED.md 34 -> 37 played of 89.
