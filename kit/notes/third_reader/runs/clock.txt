@@ -14,3 +14,7 @@ START budget 12:24:01 AM cmd: npm run budget
 END budget 12:30:34 AM exit=0 wall=392.273178484s disk=5305 avail=7185
 START determinism 12:31:15 AM cmd: npm run determinism
 END determinism 12:31:29 AM exit=0 wall=14.453346687s disk=5257 avail=7180
+START hostcheck 12:32:16 AM cmd: npm run hostcheck
+END hostcheck 12:32:55 AM exit=0 wall=38.702575636s disk=5257 avail=7172
+START tests_after 12:36:04 AM cmd: npx vitest run tests/config.test.ts tests/men.test.ts tests/room.build.test.ts tests/room.shapes.test.ts tests/scene.men.heads.test.ts tests/scene.sal.played.test.ts tests/shop.kinds.test.ts tests/tools.checks.test.ts tests/tools.gate.test.ts tests/sound.parts.test.ts tests/livesound.played.test.ts
+END tests_after 12:38:59 AM exit=0 wall=175.888862844s disk=5255 avail=7195
