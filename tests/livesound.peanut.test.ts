@@ -152,12 +152,17 @@ describe("`underDb` of `sounding`, the one new field", () => {
 });
 
 describe("what plays it today (npm run sound:played)", () => {
-  it("nothing: no file of src/ calls peanutOnHead yet, so both rows stay planned and the function is named as waiting", () => {
+  it("src/sound/peanutman.ts calls peanutOnHead (Dec 15, 2026), so both rows are played and the function waits no more; without that file it waits and both stay unplayed", () => {
     const rows = (soundsRaw as { sounds: { id: string; group: string }[] }).sounds.filter((r) => r.group !== "shop");
     const t = playedTable(rows, readTree());
     expect(WAITING.map((w: { name: string }) => w.name)).toContain("peanutOnHead");
-    expect(t.waiting.map((w: { name: string }) => w.name)).toEqual(["peanutOnHead"]);
-    for (const id of ["peanut.head", "peanut.leather"]) expect(t.played, id).not.toContain(id);
+    expect(t.waiting).toEqual([]);
+    for (const id of ["peanut.head", "peanut.leather"]) expect(t.played, id).toContain(id);
+    // As it was until then: take the caller out of the files read and the function waits.
+    const without = readTree().filter(([p, text]: [string, string]) => p === "src/sound/peanut.ts" || !/(?<![\w$.])peanutOnHead\(/.test(text));
+    const before = playedTable(rows, without);
+    expect(before.waiting.map((w: { name: string }) => w.name)).toEqual(["peanutOnHead"]);
+    expect(before.played).not.toContain("peanut.head");
   });
   it("the day a unit calls it, both rows count as played by its lines", () => {
     const rows = [{ id: "peanut.head", group: "small" }, { id: "peanut.leather", group: "small" }];

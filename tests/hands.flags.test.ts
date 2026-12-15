@@ -40,10 +40,12 @@ describe("the hands' stand-in flags are plain ids a tool can read", () => {
     );
     expect(found).toEqual([]);
   });
-  it("the two generic grips are flagged by name, each in a call of its own", () => {
+  // (Dec 15, 2026: the fist's flag went with its stand-in, a ball at the palm; it holds a thing by its own outline
+  // now, and tests/hands.fist-outline.test.ts holds that no call flags it. The pinch is still a stand-in.)
+  it("the generic pinch is flagged by name, in a plain call of its own; the fist, which is no stand-in, by none", () => {
     const text = readFileSync("src/hands/grips.ts", "utf8");
     expect(text).toMatch(/standIn\("hands\.grip\.pinch"\)/);
-    expect(text).toMatch(/standIn\("hands\.grip\.fist"\)/);
+    expect(text).not.toMatch(/standIn\("hands\.grip\.fist"\)/);
   });
   it("the reader itself: the call as it stood on 3249b48c is caught, a plain one is not", () => {
     expect(

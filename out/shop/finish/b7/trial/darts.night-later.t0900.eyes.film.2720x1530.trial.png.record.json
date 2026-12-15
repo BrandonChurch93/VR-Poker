@@ -1,0 +1,55 @@
+{
+ "made": "Dec 15, 2026, 11:21 AM MT",
+ "agent": "lead",
+ "commit": "6c1f45f7+changes",
+ "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+ "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+ "browser": "Google Chrome for Testing 159.0.8154.6",
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "what": "still by the free camera of capture (setCamera): from the seat's eye place 0,1.2,0.9 aimed at -0.465,1.6,-1.97, the head turned down to the floor by the chair; NOT the player's head of the take",
+ "view": "eyes",
+ "frame": 450,
+ "tick": 900,
+ "preset": "night.later",
+ "script": {
+  "file": "out/shop/finish/b7/darts.script.rows.json.gz",
+  "sha256OfTheUnpackedFile": "603a51b5a2c760b14f2aa6e1b6e257b168d8945da1d5554e22b70b013e5b6a10",
+  "rows": 921,
+  "what": "the recorded hand rows of one scripted night (startNight script): shop.buy:darts pressed at tick 30, the left hand takes one dart, the wrist is led up beside the head and forward at 9 m/s and lets go (about tick 655); the dart comes to the dartboard's face at tick 677; taken out of this record after the still was made, to keep the record small"
+ },
+ "tier": "film",
+ "samples": 16,
+ "format": {
+  "width": 2720,
+  "height": 1530,
+  "name": "seatStill"
+ },
+ "diagnostic": "none",
+ "takeSha256": "002111fcef493e5d9b266da27dcb2abf52e4daccbba0209b96081bed093f2341",
+ "framesDrawnBefore": [],
+ "stats": {
+  "calls": 4280,
+  "triangles": 26421686,
+  "points": 0,
+  "lines": 0,
+  "samples": 16,
+  "geometries": 117,
+  "textures": 126,
+  "programs": 88,
+  "perSample": {
+   "calls": 266.4375,
+   "triangles": 1651353.25
+  }
+ },
+ "standIns": [
+  "table.thing.banded-stack"
+ ],
+ "note": "TRIAL, THE GAME OF NO BRANCH: drawn with out/shop/finish/b7/table.usedup.TRIAL.patch applied to src/scenes/table/bought.ts on the shop builder's machine only (the table builder's file; not committed). It shows what the shop's half does once the table takes a named dart away."
+}
