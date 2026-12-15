@@ -8,3 +8,9 @@
 - The count stays 33 against 36. Reds by turns, ON THE LIST, none called MET: the film reload row and the rough reload row (STATED by the third reader at 11:50:58 PM Dec 14: film red 223 of 223 turns; rough red 13 of 223). Both headset matters stand FELL ONCE, CAUSE UNKNOWN (B754 row, turn 107; afterAll hook, turn 122); no second fall of either known to me.
 - Unanswered by the lead: (1959), (1960), (1961), (1963), (1964), (1965), (1967). The next mail of mine is (1968).
 - No run, build, browser, test, fetch, checkout or lay made.
+
+## 12:37:00 AM MT. B8022 (a) begun; B8031, B8032 read
+- (1970) sent 12:30 AM: joins land on agent/whole-game-upper; offers are cut from its tip.
+- Work line scratch/joiner-b8022-reload-ticks at b0bee78b (the two reload rows judged by frames, seconds printed). First read, film (MEASURED, b0bee78b, software drawing): 2 frames between the ask and beforeunload, 4 to pagehide; 70.22 s to the commit. A bar of 1 frame is too low; not yet set.
+- The light's register offer 1b678818 is cut from main; the lead's B8032 (3): not joined; I wait for his commit on the top. My trial merge of it was taken back (local only).
+- In typing on scratch/joiner-b8022-b (local): the refused-session sentence (f5509995 merged) with one row in tests/page.test.ts.
