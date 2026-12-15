@@ -1,0 +1,10 @@
+B7995 3 (a), 5:24:55 PM MT. By file on 07307998, no start. NOT CAST by first.
+1 The five tests, my probe, my page tool: NONE FOUND in their own lines.
+2 vite.config.ts 327, unit include "pipeline/**/*.test.mjs": names, no file.
+3 FOUND: src/faces/rest.ts 4 imports pipeline/blender/sal/sal.json (57,183
+  bytes) and 5 pipeline/heads/vince/presets.json (2,448): 0.06 MB, MEASURED
+  (git ls-tree -l). Whether the five tests reach rest.ts: NOT READ. Paths of
+  the men, the hands, Sal, Vince, Donnie: NOT SEARCHED; more asked: UNKNOWN.
+4 My page tool 17, 18 imports the HOME tree's tools/lib by whole path: as it
+  is it builds into home's out/work/site (tools/lib/frozen.mjs 101 to 111).
+5 Fell: v5 v9 v10 v15; in part v4 v7 v13. All in b7995.a.reads.txt.

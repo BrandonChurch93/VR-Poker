@@ -179,3 +179,17 @@ LOOKS AT MY OWN PAPERS AND TOOLS, NAMED BEFORE
      | grep -v -i KEY
  FORECAST
  v16 u15 prints 0. v17 no /home/user/scratch.
+
+u15 TO u17 MADE 5:24:14 PM MT; written 5:24:55 PM MT.
+ v16 STOOD (0: my page tool gives openPage no
+ "from"). v17 STOOD (no /home/user/scratch).
+LOOKS AT MY OWN TOOLS, NAMED BEFORE THEY ARE MADE
+ u18 sed -n 1,40p /tmp/b7976e.py; ls /tmp | grep -i
+     -E 'strip|b7369|b7976' | grep -v -i KEY; and
+     the cat of the one that built the b7369 strip
+     if it is 60 lines or fewer; grep -n -E
+     'tag|outdir|writeFileSync' of my page tool
+     (cut at 170)
+ FORECAST
+ v18 the strip was built by a short python file of
+     mine under /tmp.
