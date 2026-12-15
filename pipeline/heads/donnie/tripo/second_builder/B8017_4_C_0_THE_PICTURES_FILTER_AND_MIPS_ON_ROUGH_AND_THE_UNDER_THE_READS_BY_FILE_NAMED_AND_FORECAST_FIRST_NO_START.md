@@ -83,4 +83,42 @@ W3 THE TOOL, pushed with this bracket BEFORE it is run:
    and REPO, REV=07307998, ZGLB added; the page's head read by
    git show, no file made).
 
+## [5:54 PM MT: the mips' tool home; F437; W4 and F438 named]
+
+b8017.mips.py ran once, exit 0, by file
+   (b8017_mips.rest.reads.json).
+ON THE PX: the under's patch at rest is 389 px, x 948 to 992, y
+   597 to 608 (45 wide, 12 high), spreads 10.41 and 3.25; 138 px
+   lie 3 px in. ON THE TEXELS: 3,526 marked, x 519 to 672, y 74
+   to 121 (154 by 48), spreads 38.12 and 8.04. Texels a px
+   spans: 3.01 by area; 3.66 long with long; 2.47 short with
+   short: copies 1 to 2. (Which way lies which is NOT READ.)
+ON THE COPIES, where a copy's texel lies WHOLE in the patch: the
+   mask on Z, median: 0.8135 (the picture), 0.8361 (copy 1),
+   0.8583 (copy 2), 0.8642 (copy 3), 0.8882 (copy 4, 4 texels);
+   graded green Z over the twin 0.8887, 0.9022, 0.9154, 0.9189,
+   0.9333; red 0.4535, 0.4616, 0.4659, 0.4686, 0.4738. So on px
+   that see marked texels alone the copies lift the three
+   channels by 1.02 to 1.03 (copies 1 to 2) of the 1.13.
+WHERE A COPY'S TEXEL STRADDLES THE EDGE: the mask on Z is 1.0 at
+   its 10th, median and 90th on copies 1 to 3 (half or more
+   marked: 85, 37, 19 texels), green and blue 1.0, red 0.749,
+   0.626, 0.627. As seen by hand: a little of the twin's red
+   closes the mask whole. But red then reads 0.63 to 0.75; the
+   stills' red is 0.514 beside the paint's 0.500.
+F437. (ii) STOOD (2.5 to 3.7). (iii) STOOD at copy 1 (0.836),
+   FELL at copy 2 (0.858, 0.045 off). (iv) NOT YET: the px 3 px
+   in lie 7 to 11 texels in; copy 2's blend reaches 4 to 8.
+W4, named now, the tool pushed with this bracket BEFORE it is
+   run: b8017.depth.py (the command
+   /dev/shm/s1/b8017_depth_rest.sh): the under's px by depth in
+   the patch (1 to 2 px in ... 5 and over): Z over the twin
+   before tone as drawn, median r, g, b.
+F438. Green stays within 0.02 of 1.008 and red within 0.02 of
+   0.514 at every depth from 3 px in (2 in 3): then an edge
+   bleed does NOT make the under on those px, and the filter is
+   OUT as the whole of it (it keeps its 1.02 to 1.03). If green
+   falls by over 0.04 from 3 px in to the deepest, the bleed is
+   in it.
+
 No bar MET. Nothing named, offered or laid.

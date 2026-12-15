@@ -1,0 +1,233 @@
+{
+ "what": "B8017 4 (c): the picture's own smaller copies and the under: the mask and the graded sum by copy; the texels a px spans as two bounds",
+ "ON THE PX, the under's patch at rest: px, box (x from, to; y from, to), the two spreads; the px 3 px in": [
+  389,
+  [
+   948,
+   992,
+   597,
+   608
+  ],
+  [
+   10.41,
+   3.25
+  ],
+  138
+ ],
+ "ON THE TEXELS, the under's marked texels: count, box, the two spreads": [
+  3526,
+  [
+   519,
+   672,
+   74,
+   121
+  ],
+  [
+   38.12,
+   8.04
+  ]
+ ],
+ "texels a px spans: by area (root of texels over px); long with long; short with short": [
+  3.01,
+  3.66,
+  2.47
+ ],
+ "copy 0 (1024 by 1024)": {
+  "WHOLE in the patch": {
+   "texels of this copy": 3526,
+   "the mask on Z (10th, median, 90th)": [
+    0.6774,
+    0.8135,
+    0.9482
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.4535,
+    0.8887,
+    0.8953
+   ]
+  },
+  "STRADDLING, half or more marked": {
+   "texels of this copy": 0
+  },
+  "STRADDLING, under half marked": {
+   "texels of this copy": 0
+  }
+ },
+ "copy 1 (512 by 512)": {
+  "WHOLE in the patch": {
+   "texels of this copy": 831,
+   "the mask on Z (10th, median, 90th)": [
+    0.6774,
+    0.8361,
+    0.9482
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.4616,
+    0.9022,
+    0.908
+   ]
+  },
+  "STRADDLING, half or more marked": {
+   "texels of this copy": 85,
+   "the mask on Z (10th, median, 90th)": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.749,
+    1.0,
+    1.0
+   ]
+  },
+  "STRADDLING, under half marked": {
+   "texels of this copy": 17,
+   "the mask on Z (10th, median, 90th)": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.8745,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "copy 2 (256 by 256)": {
+  "WHOLE in the patch": {
+   "texels of this copy": 185,
+   "the mask on Z (10th, median, 90th)": [
+    0.6772,
+    0.8583,
+    0.9453
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.4659,
+    0.9154,
+    0.9205
+   ]
+  },
+  "STRADDLING, half or more marked": {
+   "texels of this copy": 37,
+   "the mask on Z (10th, median, 90th)": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.6263,
+    1.0,
+    1.0
+   ]
+  },
+  "STRADDLING, under half marked": {
+   "texels of this copy": 39,
+   "the mask on Z (10th, median, 90th)": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.875,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "copy 3 (128 by 128)": {
+  "WHOLE in the patch": {
+   "texels of this copy": 35,
+   "the mask on Z (10th, median, 90th)": [
+    0.6766,
+    0.8642,
+    0.9386
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.4686,
+    0.9189,
+    0.9237
+   ]
+  },
+  "STRADDLING, half or more marked": {
+   "texels of this copy": 19,
+   "the mask on Z (10th, median, 90th)": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.6274,
+    1.0,
+    1.0
+   ]
+  },
+  "STRADDLING, under half marked": {
+   "texels of this copy": 26,
+   "the mask on Z (10th, median, 90th)": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.8979,
+    1.0,
+    1.0
+   ]
+  }
+ },
+ "copy 4 (64 by 64)": {
+  "WHOLE in the patch": {
+   "texels of this copy": 4,
+   "the mask on Z (10th, median, 90th)": [
+    0.7816,
+    0.8882,
+    0.9032
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.4738,
+    0.9333,
+    0.9372
+   ]
+  },
+  "STRADDLING, half or more marked": {
+   "texels of this copy": 8,
+   "the mask on Z (10th, median, 90th)": [
+    0.9815,
+    1.0,
+    1.0
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.605,
+    1.0,
+    1.0
+   ]
+  },
+  "STRADDLING, under half marked": {
+   "texels of this copy": 17,
+   "the mask on Z (10th, median, 90th)": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "the mask on the twin, median": 1.0,
+   "graded, Z over the twin, median r, g, b": [
+    0.8758,
+    1.0,
+    1.0
+   ]
+  }
+ }
+}
