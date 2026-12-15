@@ -57,8 +57,6 @@ const outBox = (d: V, h: V) => {
     Math.min(Math.max(q[0], q[1], q[2]), 0)
   );
 };
-// KIND=ranking_card draws the ranking card (the card of words) the same way; the stack with no KIND.
-const KIND = process.env.KIND ?? "stack";
 const night = startNight({ preset: "night.later", seed: 1987 });
 const world = night.engine.world;
 const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
@@ -70,9 +68,7 @@ night.setSource({
 night.engine.step(150);
 const thing = world.things.list.find(
   (t: { kind: string; where: string; id: string }) =>
-    t.kind === KIND &&
-    t.where === "table" &&
-    (KIND !== "stack" || /You/.test(t.id)),
+    t.kind === "stack" && t.where === "table" && /You/.test(t.id),
 );
 const shape = tablePort.shape(world, thing.id);
 const half: V = [shape.flatHalf[0], shape.halfHeight, shape.flatHalf[1]];
@@ -103,7 +99,7 @@ for (let i = 0; i < 600 && row === null; i++) {
     Math.max(...skin.filter((s) => s.finger === f).map((s) => s.deep)),
   );
   row = {
-    kind: `${KIND === "stack" ? "stack " : ""}${thing.id}, held tick ${held}, blend ${h.gripBlend.toFixed(2)}`,
+    kind: `stack ${thing.id}, held tick ${held}, blend ${h.gripBlend.toFixed(2)}`,
     when: process.env.WHEN ?? "",
     core: grip.core ?? null,
     name: h.grip,
@@ -116,7 +112,7 @@ for (let i = 0; i < 600 && row === null; i++) {
     deepestMm: deepest.map((d) => +(d * 1000).toFixed(2)),
   };
   console.log(
-    `${process.env.WHEN}: ${thing.id} ${half.map((x) => (x * 2000).toFixed(0)).join(" x ")} mm, held tick ${held}, grip ${grip.core ?? "generic " + h.grip}; skin in the thing, thumb first, mm: ${deepest.map((d) => (d * 1000).toFixed(2)).join(", ")}; the thing in the hand p mm ${m.thingInHand.p.map((x: number) => (x * 1000).toFixed(1)).join(", ")}`,
+    `${process.env.WHEN}: ${thing.id} ${half.map((x) => (x * 2000).toFixed(0)).join(" x ")} mm, held tick ${held}, grip ${grip.core ?? "generic " + h.grip}; skin in the thing, thumb first, mm: ${deepest.map((d) => (d * 1000).toFixed(2)).join(", ")}; the stack in the hand p mm ${m.thingInHand.p.map((x: number) => (x * 1000).toFixed(1)).join(", ")}`,
   );
 }
 writeFileSync(
