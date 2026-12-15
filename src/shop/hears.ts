@@ -6,13 +6,15 @@
 // (src/core/world.ts, ThingHappening). The hands already say which thing a hand let go last and on which tick
 // (world.hands.more[side].lastHeld and letGoAt). This file reads the two together and names the use or the hand
 // on a man that a press would have named. The shop writes neither slice.
+import type { ShowcaseConfig } from "../core/config";
 import type { HandSide, Inputs, Thing, Vec3, World } from "../core/world";
 import type { ManName } from "../game/events";
 import { handsTuning } from "../hands/tuning";
 import donnieHead from "../scenes/donnie/built/head.json";
 import { eyesOf } from "../scenes/table/layout";
-import { isManName } from "./catalog";
+import { isManName, secondsToTicks } from "./catalog";
 import type { ClippersZone, HandOnManAction, ItemUseAction } from "./items";
+import { flightStaysOverTheTop, ROCKET_FLIGHT } from "./rocket";
 
 /** What a thrown thing that hit a man is to the shop: a use of one of the eighteen, or a hand on a man. */
 export type HeardAct = { readonly use: ItemUseAction } | { readonly hand: HandOnManAction };
@@ -50,6 +52,11 @@ export const actOfThrownThing = (thing: Pick<Thing, "kind" | "data">, man: ManNa
       // One loose quarter out of a cracked roll ("flick them ... throw a handful", section 5): the roll's own use,
       // use.quarters.hit.<man>. The paper roll itself, thrown whole, is any other thing (below).
       return { use: { item: "quarters", kind: "throw_at_man", man } };
+    case "firecracker":
+      // One cracker pulled off the string and thrown at a man ("pull one off and throw it", section 5): the string's
+      // own use, use.firecrackers.single.<man>. `cracker` is the row that made it (its data.made), so that the shop
+      // sends this one away as gone off and makes no other.
+      return { use: { item: "firecrackers", kind: "throw_single", man, ...(typeof thing.data?.made === "string" && thing.data.made.length > 0 ? { cracker: thing.data.made } : {}) } };
     case "glass":
       // A glass with drink in it: the drink is in his face. An empty one bounces off him.
       return typeof thing.data?.fill === "number" && thing.data.fill > 0 ? { hand: { kind: "drink_splash", man } } : { hand: { kind: "throw_other", man } };
@@ -86,6 +93,47 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
     if (!act) continue;
     heard.add(key);
     out.push({ thing: row.id, letGoAt, man: row.on, act });
+  }
+  return out;
+};
+
+/** One cracker the player threw that came down on anything but a man: it goes off where it is. */
+export interface HeardCracker {
+  /** The cracker's id in world.things, and the row that made it (its `data.made`: what the shop sends away). */
+  readonly thing: string;
+  readonly made: string;
+}
+
+/** How fast a thrown cracker comes down for it to go off, metres a second (a fall of a hand's width and more). */
+export const CRACKER_GOES_OFF_MPS = 2;
+
+/**
+ * The crackers of this tick that the player threw and that came down on the floor, the table, a wall or a thing
+ * ("pull one off and throw it", kit/13-SHOP.md, section 5): every row "landed" or "hit" of world.things.happened,
+ * not on a man, of a pulled-off cracker a hand of the player let go last, no longer than FLIGHT_SECONDS ago, at
+ * CRACKER_GOES_OFF_MPS or faster. One set down or let fall a finger's width is not thrown. `heard` is the same
+ * memory as throwsHeard's: one flight is answered once, at a man or where it came down.
+ */
+export const crackersLanded = (world: Readonly<World>, tick: number, tickHz: number, heard: Set<string>): HeardCracker[] => {
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  const out: HeardCracker[] = [];
+  for (const row of rows) {
+    if (!row || (row.what !== "landed" && row.what !== "hit") || isManName(row.on)) continue;
+    if (!(Number(row.speed) >= CRACKER_GOES_OFF_MPS)) continue;
+    const thing = world.things.list.find((t) => t.id === row.id);
+    const made = thing?.data?.made;
+    if (!thing || thing.kind !== "firecracker" || thing.where === "away" || typeof made !== "string" || made.length === 0) continue;
+    const letGoAt = Math.max(
+      ...SIDES.map((side) => {
+        const more = world.hands?.more?.[side];
+        return more && more.lastHeld === row.id && Number.isInteger(more.letGoAt) && more.letGoAt >= 0 ? more.letGoAt : -1;
+      }),
+    );
+    if (letGoAt < 0 || tick - letGoAt > FLIGHT_SECONDS * tickHz) continue;
+    const key = `${row.id}@${letGoAt}`;
+    if (heard.has(key)) continue;
+    heard.add(key);
+    out.push({ thing: row.id, made });
   }
   return out;
 };
@@ -437,12 +485,20 @@ const zoneOf = (man: ManName, world: Readonly<World>, at: Vec3): ClippersZone =>
 const other = (side: HandSide): HandSide => (side === "left" ? "right" : "left");
 
 /**
+ * A use the hands worked. The launch of a bottle rocket says beside it WHICH thing the hand held to the flame
+ * (the lead's B6023 (3), Dec 10, 2026): with two rockets in the room the shop launched the newest one bought,
+ * lying on the felt, and the one in the hand stayed there (tests/shop.rockettwo.test.ts). No other use names a thing.
+ */
+export type WorkedUse = ItemUseAction & { readonly thing?: string };
+
+/**
  * The uses of this tick that the hands worked: one for each closing of the index finger on a held thing, and one
  * for each coming of a switched-on, lit or opened thing to a man. Reads world.hands, world.things, world.shop and
- * the tick's inputs; writes `mem` alone.
+ * the tick's inputs; writes `mem` alone. `c` is the config of the engine the uses go to (left out: the default):
+ * the rocket's flight is as many ticks long as that engine makes it (the lead's B6063 (5)).
  */
-export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory): ItemUseAction[] => {
-  const out: ItemUseAction[] = [];
+export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | undefined, mem: WorkMemory, c?: ShowcaseConfig): WorkedUse[] => {
+  const out: WorkedUse[] = [];
   const placeOf = (side: HandSide, thing: Thing): Vec3 => {
     const held = world.hands?.more?.[side]?.thing?.p;
     return isPlace(held) ? held : thing.p;
@@ -513,12 +569,21 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
         if (inFlame && !mem.on.has(id)) {
           mem.on.add(id);
           out.push({ item: "firecrackers", kind: "light_string" });
+        } else if (worked && !inFlame && !mem.on.has(id)) {
+          // The index finger closed on the string that is not lit: one cracker comes off it ("pull one off", section 5).
+          out.push({ item: "firecrackers", kind: "pull_single" });
         }
         break;
       case "bottle_rocket":
-        if (inFlame && !mem.on.has(id)) {
+        // NOT HEARD UNLESS THE FLIGHT IT WOULD START STAYS OVER THE TABLE'S TOP (the lead's B6040 (2);
+        // src/shop/rocket.ts, flightStaysOverTheTop). Asked of the thing's own pose in world.things on this step:
+        // the engine takes that same pose for its word of the launch. A rocket that is not let is not
+        // remembered as lit: brought, still in the flame, to where its flight stays over the top, it launches.
+        // Nothing tells the player why it does not go: no sound and no word (the lead's, UNKNOWN in the headset).
+        // The flight's length is the engine's own (src/shop/engine.ts: three seconds of its config), so `c`.
+        if (inFlame && !mem.on.has(id) && flightStaysOverTheTop(thing, secondsToTicks(ROCKET_FLIGHT.seconds, c))) {
           mem.on.add(id);
-          out.push({ item: "bottle_rocket", kind: "launch" });
+          out.push({ item: "bottle_rocket", kind: "launch", thing: id });
         }
         break;
       case "extinguisher":

@@ -241,3 +241,55 @@ describe("gate3: the last line", () => {
     expect(g.lastLine(8, [{ status: "fail" }, { status: "none" }, { status: "pass" }])).toBe("Phase 8 gate: FAIL, 2 of 3 lines not passed: 1 FAIL, 1 NOT MEASURED.");
   });
 });
+
+describe("gate3: one visitor pass in a desktop browser with mouse hands (the record of tools/visitor.mjs)", () => {
+  const head = "fcfa6da0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6";
+  const good = (over: object = {}) => ({
+    what: "visitor",
+    commit: "fcfa6da0",
+    asked: "http://127.0.0.1:45687/?seed=2",
+    builtFrom: "this tree at fcfa6da0, built in 1.6 s and served from this machine",
+    passed: true,
+    whole: true,
+    played: ["ante", "check", "keep all five", "check", "call", "show"],
+    ticks: { from: 4, to: 11394 },
+    money: { before: 800, after: 800, held: true },
+    moveKeysPressed: [],
+    pageErrors: [],
+    help: { opened: true, tick: 11500 },
+    left: { nightOver: true, reason: "left", tick: 11800 },
+    ...over,
+  });
+  const ask = (r: unknown, o: object = {}): Line => g.visitorLine(r, { head, exit: 0, ...o }) as Line;
+  it("passes on a whole hand by mouse hands, the help opened and the table left, of HEAD; it says where it ran", () => {
+    const line = ask(good());
+    expect(line.status).toBe("pass");
+    expect(line.detail).toContain("ante, check, keep all five, check, call, show");
+    expect(line.detail).toContain("served from this machine");
+    expect(line.detail).toContain("not the live address");
+  });
+  it("fails with no record, a record of another commit, a pass the tool did not call a pass, or a tool that did not exit 0", () => {
+    expect(ask(null).status).toBe("fail");
+    expect(ask(good({ commit: "0123abcd" })).detail).toContain("not HEAD");
+    expect(ask(good({ commit: "0123abcd" })).status).toBe("fail");
+    expect(ask(good({ passed: false, failed: "a press on stack.You.14 did not take it" })).detail).toContain("did not take it");
+    expect(ask(good(), { exit: 1 }).status).toBe("fail");
+  });
+  it("fails on each thing the pass must hold: the hand whole, the money, no move key, no page error, the help, the leaving", () => {
+    expect(ask(good({ whole: false })).status).toBe("fail");
+    expect(ask(good({ money: { before: 800, after: 790, held: false } })).detail).toContain("800");
+    expect(ask(good({ moveKeysPressed: ["a"] })).detail).toContain("a key that names a move outright");
+    expect(ask(good({ pageErrors: ["TypeError: x"] })).status).toBe("fail");
+    expect(ask(good({ help: { opened: false } })).detail).toContain("the help on the watch did not open");
+    expect(ask(good({ left: { nightOver: false } })).detail).toContain("the night did not end");
+    expect(ask(good({ help: undefined, left: undefined })).status).toBe("fail");
+  });
+  it("a record made at another address is not this line's measure: it is of that address, not of this commit's build", () => {
+    const line = ask(good({ builtFrom: null, asked: "https://example.com/game" }));
+    expect(line.status).toBe("fail");
+    expect(line.detail).toContain("not of a build of this tree");
+  });
+  it("a commit with changes not committed is read as its commit, as the other records are", () => {
+    expect(ask(good({ commit: "fcfa6da0+changes" })).status).toBe("pass");
+  });
+});

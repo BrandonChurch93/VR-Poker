@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of the tools, with no types of its own
-import { ROWS, gateLines, verdictOf } from "../tools/lib/qa-rows.mjs";
+import { ROWS, gateLines, verdictOf, sheetEvidence } from "../tools/lib/qa-rows.mjs";
 
 interface Row { n: number; path: string; gate: RegExp[]; tests: string[]; whole?: boolean; lacks: string[] }
 const rows = ROWS as Row[];
@@ -33,5 +33,19 @@ describe("the gauntlet's rows (tools/lib/qa-rows.mjs)", () => {
   });
   it("names only test files that are in the tree", () => {
     for (const f of new Set(rows.flatMap((r) => r.tests))) expect(existsSync(f), f).toBe(true);
+  });
+  it("row 22: a night sheet's record is named as evidence, and the row stays not measured: nobody read the sheet by eye", () => {
+    const whole = { what: "nightsheet", commit: "abc12345", ended: true, passed: true, seed: 1987, sheets: ["a.png", "b.png"], pageErrors: [], words: { frames: 30, captions: 12, captionsNotPlaced: 0, help: 1, helpWithHandName: 1, card: 1, ended: true } };
+    const e = sheetEvidence(whole, "abc12345");
+    expect(e.made).toBe(true);
+    expect(e.line).toMatch(/30 frames of a whole night, seed 1987, on 2 sheets/);
+    expect(e.lacks).toEqual(["the sheet of frames is made (a.png, b.png) but nobody has read it by eye"]);
+    // Another commit's sheet, a night that did not end, or no record: the row lacks its sheet as before.
+    for (const bad of [null, { ...whole, commit: "ffff0000" }, { ...whole, ended: false, passed: false }, { ...whole, sheets: [] }]) {
+      const b = sheetEvidence(bad, "abc12345");
+      expect(b.made).toBe(false);
+      expect(b.lacks).toEqual(["a sheet of frames from a whole night"]);
+    }
+    expect(sheetEvidence({ ...whole, commit: "ffff0000" }, "abc12345").line).toMatch(/not of this commit/);
   });
 });

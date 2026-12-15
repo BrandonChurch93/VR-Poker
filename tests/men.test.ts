@@ -533,7 +533,7 @@ describe("the men: the table they act on, and the parts they stand in for", () =
   });
 
   it("every stand-in flag of the men names a part of parts/PARTS.json, written out as a plain string, and every action of the table is flagged or known to have no part", () => {
-    const register = JSON.parse(readFileSync(join(__dirname, "..", "parts", "PARTS.json"), "utf8")) as { rows: { id: string; unit: string; group: string }[] };
+    const register = JSON.parse(readFileSync(join(__dirname, "..", "parts", "PARTS.json"), "utf8")) as { rows: { id: string; unit: string; group: string; state: string; files: string[] }[] };
     const ids = new Set(register.rows.map((row) => row.id));
     const root = join(__dirname, "..", "src", "scenes");
     const flagged = new Set<string>();
@@ -559,9 +559,30 @@ describe("the men: the table they act on, and the parts they stand in for", () =
           flagged.add(m[2]);
         }
       }
-      // His shapes, his frequent actions (config.acting.frequentActions) and the rest of his action rows are all flagged.
-      for (const part of ["body", "head", "skeleton", "clothes", "face-shapes"]) expect(flagged.has(`${unit}.${part}`), `${unit}.${part}`).toBe(true);
-      for (const row of register.rows.filter((x) => x.id.startsWith(`${unit}.action.`))) expect(flagged.has(row.id), row.id).toBe(true);
+      // His shapes, his frequent actions (config.acting.frequentActions) and the rest of his action rows: each is
+      // flagged in the code or built in the register, and never both and never neither (the lead's B8028 rule i and
+      // B8030, Dec 15, 2026: a built part's call is taken out and its row names its files; a row that is still a
+      // stand-in keeps its call). It was "all flagged" while every one of these rows was a stand-in.
+      const rowOf = new Map(register.rows.map((row) => [row.id, row]));
+      const held = [...["body", "head", "skeleton", "clothes", "face-shapes"].map((part) => `${unit}.${part}`), ...register.rows.filter((x) => x.id.startsWith(`${unit}.action.`)).map((x) => x.id)];
+      for (const id of held) {
+        const row = rowOf.get(id);
+        expect(row, id).toBeDefined();
+        const built = row!.state === "built";
+        // His head: the real one is what loads and no call flags it; its row's state is the word of
+        // tests/scene.men.heads.test.ts (B480 (5): it moves when the joiner's check has passed), not read here.
+        if (id === `${unit}.head`) {
+          expect(flagged.has(id), `${id}: flagged in the code`).toBe(false);
+          continue;
+        }
+        expect(flagged.has(id), `${id}: the register says ${row!.state}, the code ${flagged.has(id) ? "flags it" : "does not flag it"}`).toBe(!built);
+        if (built) {
+          expect(row!.files.length, `${id}: a built row names its files`).toBeGreaterThan(0);
+          for (const file of row!.files) expect(existsSync(join(__dirname, "..", file)), `${id}: ${file}`).toBe(true);
+        }
+      }
+      // His built files are the ones the page asks for (as Sal's above).
+      for (const tier of ["film", "rough"]) for (const part of ["body", "head"]) expect(existsSync(join(__dirname, "..", "public", "assets", "men", `${unit}-${part}.${tier}.glb`)), `${unit}-${part}.${tier}.glb`).toBe(true);
     }
     // Every action of the puppet's table flags a part of the man who does it, or is one of the dealer's and the men's small steps the register has no row for.
     const flaggedNames = new Set([...SAL_FLAGGED, ...VINCE_FLAGGED, ...DONNIE_FLAGGED]);
