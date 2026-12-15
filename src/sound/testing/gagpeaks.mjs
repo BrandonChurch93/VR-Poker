@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node src/sound/testing/gagpeaks.mjs [--gags name,name] [--no-room] [--show N]
+// node src/sound/testing/gagpeaks.mjs [--gags name,name] [--no-room] [--show N] [--take-only --takes-dir DIR]
 // THE SHOP'S GAGS THROUGH THE PAGE'S GUARD. The levels of kit/12-SOUND.md were measured on whole nights of the
 // made-up player, who buys nothing. This is the same measure over the shop's own gags (src/shop/gags.ts: 125,
 // each a whole night of its preset from sitting down, played as tests/shop.gags.test.ts plays them), where the
@@ -13,6 +13,8 @@
 // the machine's memory to 66 MB free at the 60th gag (MEASURED, Dec 15, 2026), and a part stops itself under
 // 1,000 MB free.
 // The sound is left standing at the gag's end: no standUp (the gag's night does not end there).
+// --take-only --takes-dir DIR: the gags' takes are written to DIR (<gag>.take.json) and nothing is rendered
+// (for tools/mix.mjs, which reads a take). No browser is started.
 // Nobody in the build can hear: the answer is numbers. It goes to out/work/sound/gagpeaks.json.
 // Exit 0: no gag faulted and every row is accounted for (started, a stop or set, late or skipped). Exit 1: not so. Exit 2: the measure failed.
 import { spawnSync } from "node:child_process";
@@ -80,8 +82,22 @@ try {
       night.engine.step(1);
       write(t);
     }
-    return { format: "vr-poker-world-take", version: 1, preset, seed: night.seed ?? 0, startTick: night.startTick, ticks, endedAt: null, linesTimed: read.timed, linesTimedFromList: read.linesTimed, lines: read.lines, sound: JSON.parse(JSON.stringify(world().sound.events)), soundCount, slices: { hands, things: [[0, { list: [] }]] } };
+    return { format: "vr-poker-world-take", version: 1, clock: config.clock, preset, seed: night.seed ?? 0, startTick: night.startTick, ticks, endedAt: null, linesTimed: read.timed, linesTimedFromList: read.linesTimed, lines: read.lines, sound: JSON.parse(JSON.stringify(world().sound.events)), soundCount, slices: { hands, things: [[0, { list: [] }]] } };
   };
+
+  if (process.argv.includes("--take-only")) {
+    const to = resolve(flag("takes-dir", join(root, "out/work/sound/gagtakes")));
+    mkdirSync(to, { recursive: true });
+    let rowsIn = 0;
+    for (const name of names) {
+      const take = takeOf(name);
+      rowsIn += take.sound.length;
+      writeFileSync(join(to, `${name}.take.json`), JSON.stringify(take));
+    }
+    console.log(`${names.length} takes, ${rowsIn} sound rows, in ${to}. ${secs()} s.`);
+    rmSync(dir, { recursive: true, force: true });
+    process.exit(0);
+  }
 
   await build({ root, configFile: false, logLevel: "silent", publicDir: false, build: { outDir: dir, emptyOutDir: false, minify: false, lib: { entry: join(root, "src/sound/testing/offline.ts"), formats: ["iife"], name: "soundOfflinePage", fileName: () => "offline.js" } } });
   writeFileSync(join(dir, "index.html"), '<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,"><script src="offline.js"></script>');

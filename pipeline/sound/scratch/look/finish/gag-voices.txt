@@ -1,0 +1,32 @@
+THE VOICES OVER THE REST IN THE SHOP'S 125 GAGS (kit/12-SOUND.md, section 8). MEASURED, Dec 15, 2026, about 9:45 AM MT, on agent/sound-finish over 9c1cfea6 (joined top 88738e93).
+Command: node src/sound/testing/gagvoices.mjs   (exit 1, 671 s; tools/mix.mjs --shipped on each gag's take, one at a time, no browser)
+Before: the rule was measured on review.hand alone (levels.on-the-top.txt: 24 of 24 lines).
+Nobody in the build can hear. A headset: UNKNOWN. Nothing is called MET. No level was changed: kit/12 section 8 says Brandon's ear settles them.
+
+THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+125 gags, 792 lines: 738 whole, 54 still sounding at the take's last tick (named apart, they fault nothing).
+725 of 738 whole lines stand 10 dB or more over everything else; 13 do not, in 9 gags:
+  1.81 dB  H2.04  ticks 826 to 900  temper.vince.3  (over the plain sounds alone 1.98 dB; sounding: table.fingertap at gain 0.332564, table.fingertap at gain 0.27165, table.fingertap at gain 0.337687, table.fingertap at gain 0.313705, camera.shot at gain 1, camera.print at gain 1, camera.charge at gain 1, table.fingertap at gain 0.24637)
+  9.64 dB  A1.10  ticks 596 to 736  use.boombox.play  (over the plain sounds alone 51.23 dB; sounding: tape.hiss (loop) at gain 1, cloth.leather at gain 0.32384, chair.creak at gain 0.372807, money.push at gain 0.163841)
+  7.83 dB  G3.19  ticks 736 to 938  use.boombox.play  (over the plain sounds alone 38 dB; sounding: tape.hiss (loop) at gain 1, cloth.leather at gain 0.32384, chair.creak at gain 0.372807, money.push at gain 0.163841, cigar.draw at gain 0.313883)
+  4.78 dB  G3.20  ticks 950 to 1074  use.boombox.play  (over the plain sounds alone 64.12 dB; sounding: tape.hiss (loop) at gain 1)
+  8.95 dB  A1.11  ticks 1089 to 1227  use.boombox.play  (over the plain sounds alone 347.85 dB; sounding: tape.hiss (loop) at gain 1)
+  9.53 dB  G3.21  ticks 1227 to 1298  use.boombox.play  (over the plain sounds alone none dB; sounding: tape.hiss (loop) at gain 1)
+  9.64 dB  A1.10  ticks 596 to 736  use.boombox.stop  (over the plain sounds alone 51.23 dB; sounding: tape.hiss (loop) at gain 1, cloth.leather at gain 0.32384, chair.creak at gain 0.372807, money.push at gain 0.163841)
+  7.93 dB  G1.01  ticks 220 to 596  use.camera.shot.donnie  (over the plain sounds alone 8.66 dB; sounding: shop.slide at gain 1, money.push at gain 0.141207, money.push at gain 0.144415, camera.shot at gain 1, camera.print at gain 1, camera.charge at gain 1)
+  7.93 dB  G1.01  ticks 220 to 596  use.camera.shot.sal  (over the plain sounds alone 8.66 dB; sounding: shop.slide at gain 1, money.push at gain 0.141207, money.push at gain 0.144415, camera.shot at gain 1, camera.print at gain 1, camera.charge at gain 1)
+  7.93 dB  G1.01  ticks 220 to 596  use.camera.shot.vince  (over the plain sounds alone 8.66 dB; sounding: shop.slide at gain 1, money.push at gain 0.141207, money.push at gain 0.144415, camera.shot at gain 1, camera.print at gain 1, camera.charge at gain 1)
+  6.16 dB  G1.01  ticks 220 to 596  use.extinguisher.blast.donnie  (over the plain sounds alone 6.63 dB; sounding: shop.slide at gain 1, money.push at gain 0.141207, money.push at gain 0.144415, ext.down at gain 1, ext.pin at gain 1, ext.start at gain 1, ext.blast (loop) at gain 1, ext.end at gain 1)
+  6.16 dB  G1.01  ticks 220 to 596  use.extinguisher.blast.sal  (over the plain sounds alone 6.63 dB; sounding: shop.slide at gain 1, money.push at gain 0.141207, money.push at gain 0.144415, ext.down at gain 1, ext.pin at gain 1, ext.start at gain 1, ext.blast (loop) at gain 1, ext.end at gain 1)
+  6.16 dB  G1.01  ticks 220 to 596  use.extinguisher.blast.vince  (over the plain sounds alone 6.63 dB; sounding: shop.slide at gain 1, money.push at gain 0.141207, money.push at gain 0.144415, ext.down at gain 1, ext.pin at gain 1, ext.start at gain 1, ext.blast (loop) at gain 1, ext.end at gain 1)
+The mix's other checks (true peak, program level, songs after the band) not true in: none.
+Record: out/work/sound/gagvoices.json. 671 s.
+
+Of the 54 lines cut by the take's end, 2 read under 10 dB, each heard for 6 to 8 ticks only: A1.11 in buy.boombox (0.88 dB) and in buy.beer (5.71 dB).
+
+WHAT WOULD HOLD THE RULE, MEASURED by turning the rows' gains in a copy of the take, or the tuning in a copy of the tree, and mixing again (nothing of it is in the tree):
+  extinguisher: ext.* rows at -4 dB: G1.01 9.53 dB; at -5 dB: 10.29 dB (ext.blast, ext.start, ext.end alone at -5 dB: 10.13 dB).
+  camera, use.camera.shot.*: camera.* rows at -2 dB: G1.01 9.56 dB; at -3 dB: 10.31 dB.
+  camera, temper.vince.3 (H2.04 begins 24 ticks after the shot): camera.* at -3 dB: 4.64 dB; at -8 dB: 9.00 dB; at -10 dB: 10.51 dB.
+  boombox, use.boombox.play: TUNING.tapeAboveRadioDb 8 (kit/12 section 7: the tape plays wider and louder): lowest line G3.20 4.78 dB; at 4: 8.59 dB; at 0: 12.16 dB.
+  Each is free and would sit in src/sound (the gain a shop row is given; the tape's number). Each makes a thing of the shop quieter at all times, with or without a voice.
