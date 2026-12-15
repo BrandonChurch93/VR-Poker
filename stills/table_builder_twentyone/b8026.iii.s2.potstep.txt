@@ -1,0 +1,300 @@
+MEASURED zz potstep, night.first seed 2, 71492 ticks, the three men built, rough, as drawn; 364 stamped moves of money drawn moved
+SUM pot|Sal|hand|first moved as rides: 51 moves; hand's nearest bone at the first moved tick: median 130 mm, most 194 mm (stack.Vince.2 at tick 28761), over 120 mm on 30; while it rides most 219 mm; first moved tick minus the move's first: median 37, least 25, most 46 ticks
+SUM pot|Donnie|alone|first moved as goes: 41 moves; hand's nearest bone at the first moved tick: median 437 mm, most 487 mm (stack.You.12 at tick 22657), over 120 mm on 41; while it rides most 0 mm; first moved tick minus the move's first: median 4, least 2, most 4 ticks
+SUM pot|Sal|alone|first moved as goes: 34 moves; hand's nearest bone at the first moved tick: median 440 mm, most 506 mm (stack.Vince.4 at tick 15666), over 120 mm on 34; while it rides most 0 mm; first moved tick minus the move's first: median 5, least 5, most 5 ticks
+SUM pot|Vince|alone|first moved as goes: 28 moves; hand's nearest bone at the first moved tick: median 415 mm, most 471 mm (stack.Donnie.14 at tick 39449), over 120 mm on 28; while it rides most 0 mm; first moved tick minus the move's first: median 3, least 2, most 3 ticks
+SUM pot|Donnie|no steps|first moved as world: 26 moves; hand's nearest bone at the first moved tick: median 346 mm, most 527 mm (stack.Donnie.9 at tick 69814), over 120 mm on 26; while it rides most 0 mm; first moved tick minus the move's first: median 41, least 2, most 77 ticks
+SUM bet|Donnie|hand|first moved as rides: 23 moves; hand's nearest bone at the first moved tick: median 29 mm, most 34 mm (stack.Sal.5 at tick 67700), over 120 mm on 0; while it rides most 35 mm; first moved tick minus the move's first: median 26, least 21, most 30 ticks
+SUM pot|Vince|no steps|first moved as world: 20 moves; hand's nearest bone at the first moved tick: median 284 mm, most 469 mm (stack.Donnie.12 at tick 33637), over 120 mm on 20; while it rides most 0 mm; first moved tick minus the move's first: median 32, least 2, most 59 ticks
+SUM call|Vince|hand|first moved as rides: 19 moves; hand's nearest bone at the first moved tick: median 37 mm, most 46 mm (stack.Vince.4 at tick 14292), over 120 mm on 0; while it rides most 48 mm; first moved tick minus the move's first: median 21, least 16, most 23 ticks
+SUM raise|Sal|hand|first moved as rides: 18 moves; hand's nearest bone at the first moved tick: median 137 mm, most 157 mm (stack.Sal.4 at tick 56297), over 120 mm on 14; while it rides most 191 mm; first moved tick minus the move's first: median 22, least 21, most 23 ticks
+SUM top_up|Donnie|no steps|first moved as world: 18 moves; hand's nearest bone at the first moved tick: median 130 mm, most 134 mm (stack.Donnie.30 at tick 47427), over 120 mm on 17; while it rides most 0 mm; first moved tick minus the move's first: median 47, least 11, most 79 ticks
+SUM call|Sal|hand|first moved as rides: 14 moves; hand's nearest bone at the first moved tick: median 134 mm, most 194 mm (stack.Sal.4 at tick 27554), over 120 mm on 9; while it rides most 194 mm; first moved tick minus the move's first: median 43, least 21, most 44 ticks
+SUM ante|Donnie|hand|first moved as rides: 12 moves; hand's nearest bone at the first moved tick: median 27 mm, most 29 mm (stack.Donnie.13 at tick 33984), over 120 mm on 0; while it rides most 30 mm; first moved tick minus the move's first: median 25, least 20, most 31 ticks
+SUM ante|Vince|hand|first moved as rides: 12 moves; hand's nearest bone at the first moved tick: median 36 mm, most 40 mm (stack.Vince.3 at tick 29084), over 120 mm on 0; while it rides most 40 mm; first moved tick minus the move's first: median 20, least 16, most 22 ticks
+SUM ante|Sal|hand|first moved as rides: 12 moves; hand's nearest bone at the first moved tick: median 137 mm, most 384 mm (stack.Sal.11 at tick 16109), over 120 mm on 8; while it rides most 386 mm; first moved tick minus the move's first: median 23, least 21, most 24 ticks
+SUM raise|Donnie|hand|first moved as rides: 12 moves; hand's nearest bone at the first moved tick: median 32 mm, most 39 mm (stack.Vince.9 at tick 68192), over 120 mm on 0; while it rides most 40 mm; first moved tick minus the move's first: median 24, least 21, most 25 ticks
+SUM call|Donnie|hand|first moved as rides: 11 moves; hand's nearest bone at the first moved tick: median 28 mm, most 31 mm (stack.Donnie.8 at tick 56448), over 120 mm on 0; while it rides most 32 mm; first moved tick minus the move's first: median 25, least 22, most 31 ticks
+SUM bet|Sal|hand|first moved as rides: 4 moves; hand's nearest bone at the first moved tick: median 136 mm, most 148 mm (stack.Sal.2 at tick 42913), over 120 mm on 3; while it rides most 183 mm; first moved tick minus the move's first: median 23, least 21, most 23 ticks
+SUM raise|Vince|hand|first moved as rides: 4 moves; hand's nearest bone at the first moved tick: median 35 mm, most 35 mm (stack.Vince.15 at tick 32220), over 120 mm on 0; while it rides most 36 mm; first moved tick minus the move's first: median 43, least 43, most 43 ticks
+SUM bet|Vince|hand|first moved as rides: 3 moves; hand's nearest bone at the first moved tick: median 37 mm, most 37 mm (stack.Vince.13 at tick 10844), over 120 mm on 0; while it rides most 38 mm; first moved tick minus the move's first: median 18, least 17, most 18 ticks
+SUM call|Donnie|no steps|first moved as world: 2 moves; hand's nearest bone at the first moved tick: median 142 mm, most 142 mm (stack.Donnie.21 at tick 47389), over 120 mm on 2; while it rides most 0 mm; first moved tick minus the move's first: median 5, least 2, most 5 ticks
+SETS ante|Donnie|hand: 12 pushes or gathers, 0 of more than one piece, of those 0 with every piece first moved on ONE tick
+SETS ante|Vince|hand: 12 pushes or gathers, 0 of more than one piece, of those 0 with every piece first moved on ONE tick
+SETS ante|Sal|hand: 12 pushes or gathers, 0 of more than one piece, of those 0 with every piece first moved on ONE tick
+SETS pot|Sal|hand: 4 pushes or gathers, 4 of more than one piece, of those 2 with every piece first moved on ONE tick (pot|Sal|8548: 4 pieces at tick 8585)
+SETS bet|Vince|hand: 2 pushes or gathers, 1 of more than one piece, of those 1 with every piece first moved on ONE tick (bet|Vince|37946: 2 pieces at tick 37964)
+SETS raise|Sal|hand: 7 pushes or gathers, 7 of more than one piece, of those 7 with every piece first moved on ONE tick (raise|Sal|11023: 2 pieces at tick 11045)
+SETS call|Donnie|hand: 8 pushes or gathers, 3 of more than one piece, of those 3 with every piece first moved on ONE tick (call|Donnie|11183: 2 pieces at tick 11208)
+SETS call|Vince|hand: 12 pushes or gathers, 5 of more than one piece, of those 5 with every piece first moved on ONE tick (call|Vince|13503: 2 pieces at tick 13524)
+SETS bet|Donnie|hand: 15 pushes or gathers, 8 of more than one piece, of those 8 with every piece first moved on ONE tick (bet|Donnie|13101: 2 pieces at tick 13128)
+SETS raise|Donnie|hand: 4 pushes or gathers, 4 of more than one piece, of those 4 with every piece first moved on ONE tick (raise|Donnie|13795: 4 pieces at tick 13816)
+SETS pot|Sal|alone: 1 pushes or gathers, 1 of more than one piece, of those 1 with every piece first moved on ONE tick (pot|Sal|15661: 34 pieces at tick 15666)
+SETS pot|Donnie|alone: 3 pushes or gathers, 3 of more than one piece, of those 3 with every piece first moved on ONE tick (pot|Donnie|22653: 14 pieces at tick 22657)
+SETS bet|Sal|hand: 3 pushes or gathers, 1 of more than one piece, of those 1 with every piece first moved on ONE tick (bet|Sal|42890: 2 pieces at tick 42913)
+SETS call|Sal|hand: 8 pushes or gathers, 4 of more than one piece, of those 4 with every piece first moved on ONE tick (call|Sal|27510: 2 pieces at tick 27554)
+SETS raise|Vince|hand: 1 pushes or gathers, 1 of more than one piece, of those 1 with every piece first moved on ONE tick (raise|Vince|32177: 4 pieces at tick 32220)
+SETS pot|Vince|no steps: 1 pushes or gathers, 1 of more than one piece, of those 0 with every piece first moved on ONE tick
+SETS pot|Vince|alone: 2 pushes or gathers, 2 of more than one piece, of those 2 with every piece first moved on ONE tick (pot|Vince|39446: 17 pieces at tick 39449)
+SETS call|Donnie|no steps: 1 pushes or gathers, 1 of more than one piece, of those 0 with every piece first moved on ONE tick
+SETS top_up|Donnie|no steps: 1 pushes or gathers, 1 of more than one piece, of those 0 with every piece first moved on ONE tick
+SETS pot|Donnie|no steps: 1 pushes or gathers, 1 of more than one piece, of those 0 with every piece first moved on ONE tick
+BONES 96: Sal | Vince | Donnie
+3593	stack.Sal.14|3569|ante	Sal	hand	nth 0 of 1	first 3569	touch 3592	letGo 3640	moved as rides	hand 130 mm	ride most 163 mm over 33 ticks	goes at 3625 hand 80 mm	lay -280,785,-323
+8585	stack.Donnie.14|8548|pot	Sal	hand	nth 3 of 4	first 8548	touch 8572	letGo 8600	moved as rides	hand 161 mm	ride most 174 mm over 29 ticks	goes at 8601 hand 100 mm	lay 0,743,0
+8585	stack.You.14|8548|pot	Sal	hand	nth 2 of 4	first 8548	touch 8572	letGo 8600	moved as rides	hand 166 mm	ride most 186 mm over 29 ticks	goes at 8601 hand 125 mm	lay 11,749,29
+8585	stack.Vince.14|8548|pot	Sal	hand	nth 1 of 4	first 8548	touch 8572	letGo 8600	moved as rides	hand 151 mm	ride most 166 mm over 29 ticks	goes at 8601 hand 107 mm	lay -15,755,10
+8585	stack.Sal.14|8548|pot	Sal	hand	nth 0 of 4	first 8548	touch 8572	letGo 8600	moved as rides	hand 140 mm	ride most 151 mm over 29 ticks	goes at 8601 hand 85 mm	lay 5,761,-25
+8929	stack.Donnie.14|8907|ante	Sal	hand	nth 0 of 1	first 8907	touch 8928	letGo 8960	moved as rides	hand 119 mm	ride most 159 mm over 33 ticks	goes at 8961 hand 75 mm	lay -277,791,-326
+11045	stack.You.14|11023|raise	Sal	hand	nth 0 of 2	first 11023	touch 11044	letGo 11068	moved as rides	hand 107 mm	ride most 122 mm over 25 ticks	goes at 11069 hand 94 mm	lay -228,791,-258
+11045	stack.Sal.14|11023|raise	Sal	hand	nth 1 of 2	first 11023	touch 11044	letGo 11068	moved as rides	hand 113 mm	ride most 130 mm over 25 ticks	goes at 11069 hand 98 mm	lay -229,785,-263
+13673	stack.Vince.14|13650|raise	Sal	hand	nth 0 of 4	first 13650	touch 13672	letGo 13708	moved as rides	hand 119 mm	ride most 148 mm over 37 ticks	goes at 13709 hand 95 mm	lay -272,785,-324
+13673	stack.Sal.10|13650|raise	Sal	hand	nth 3 of 4	first 13650	touch 13672	letGo 13708	moved as rides	hand 128 mm	ride most 156 mm over 37 ticks	goes at 13709 hand 110 mm	lay -277,773,-321
+13673	stack.Sal.12|13650|raise	Sal	hand	nth 1 of 4	first 13650	touch 13672	letGo 13708	moved as rides	hand 126 mm	ride most 155 mm over 37 ticks	goes at 13709 hand 105 mm	lay -280,779,-327
+15666	stack.Donnie.4|15661|pot	Sal	alone	nth 4 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 440 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 440 mm	lay -92,797,18
+15666	stack.Donnie.6|15661|pot	Sal	alone	nth 5 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 488 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 488 mm	lay -70,797,62
+15666	stack.Donnie.7|15661|pot	Sal	alone	nth 6 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 377 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 377 mm	lay 21,797,-91
+15666	stack.Donnie.8|15661|pot	Sal	alone	nth 16 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 462 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 462 mm	lay -61,785,28
+15666	stack.Donnie.9|15661|pot	Sal	alone	nth 11 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 479 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 479 mm	lay 92,791,3
+15666	stack.Donnie.10|15661|pot	Sal	alone	nth 25 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 479 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 479 mm	lay 47,773,21
+15666	stack.Donnie.11|15661|pot	Sal	alone	nth 21 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 463 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 463 mm	lay 64,779,-8
+15666	stack.Donnie.12|15661|pot	Sal	alone	nth 33 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 463 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 463 mm	lay 0,743,0
+15666	stack.Donnie.13|15661|pot	Sal	alone	nth 26 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 408 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 408 mm	lay -9,773,-47
+15666	stack.Donnie.14|15661|pot	Sal	alone	nth 31 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 441 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 441 mm	lay 5,755,-25
+15666	stack.You.4|15661|pot	Sal	alone	nth 2 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 365 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 365 mm	lay 1,803,-93
+15666	stack.You.6|15661|pot	Sal	alone	nth 10 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 372 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 372 mm	lay -61,797,-71
+15666	stack.You.7|15661|pot	Sal	alone	nth 15 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 503 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 503 mm	lay 86,791,36
+15666	stack.You.8|15661|pot	Sal	alone	nth 20 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 416 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 416 mm	lay -70,785,-23
+15666	stack.You.9|15661|pot	Sal	alone	nth 3 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 440 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 440 mm	lay 84,803,-42
+15666	stack.You.10|15661|pot	Sal	alone	nth 19 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 439 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 439 mm	lay 45,785,-35
+15666	stack.You.11|15661|pot	Sal	alone	nth 23 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 402 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 402 mm	lay 23,779,-66
+15666	stack.You.12|15661|pot	Sal	alone	nth 32 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 489 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 489 mm	lay 11,749,29
+15666	stack.You.13|15661|pot	Sal	alone	nth 24 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 433 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 433 mm	lay -54,779,-2
+15666	stack.You.14|15661|pot	Sal	alone	nth 29 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 453 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 453 mm	lay 36,767,-19
+15666	stack.Vince.4|15661|pot	Sal	alone	nth 8 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 506 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 506 mm	lay 83,797,43
+15666	stack.Vince.6|15661|pot	Sal	alone	nth 0 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 458 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 458 mm	lay 89,809,-28
+15666	stack.Vince.7|15661|pot	Sal	alone	nth 1 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 359 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 359 mm	lay -17,809,-92
+15666	stack.Vince.8|15661|pot	Sal	alone	nth 18 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 381 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 381 mm	lay -39,785,-71
+15666	stack.Vince.9|15661|pot	Sal	alone	nth 9 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 411 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 411 mm	lay -92,797,-16
+15666	stack.Vince.10|15661|pot	Sal	alone	nth 22 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 399 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 399 mm	lay -30,779,-55
+15666	stack.Vince.11|15661|pot	Sal	alone	nth 7 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 444 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 444 mm	lay 70,797,-30
+15666	stack.Vince.12|15661|pot	Sal	alone	nth 30 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 462 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 462 mm	lay -15,761,10
+15666	stack.Vince.13|15661|pot	Sal	alone	nth 28 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 436 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 436 mm	lay -35,767,-7
+15666	stack.Vince.14|15661|pot	Sal	alone	nth 17 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 492 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 492 mm	lay 81,785,15
+15666	stack.Sal.10|15661|pot	Sal	alone	nth 12 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 377 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 377 mm	lay -58,791,-69
+15666	stack.Sal.12|15661|pot	Sal	alone	nth 13 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 428 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 428 mm	lay -84,791,2
+15666	stack.Sal.13|15661|pot	Sal	alone	nth 14 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 391 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 391 mm	lay 24,791,-83
+15666	stack.Sal.14|15661|pot	Sal	alone	nth 27 of 34	first 15661	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 465 mm	ride most 0 mm over 0 ticks	goes at 15666 hand 465 mm	lay -33,773,29
+16109	stack.Sal.11|16087|ante	Sal	hand	nth 0 of 1	first 16087	touch 16108	letGo 16156	moved as rides	hand 384 mm	ride most 386 mm over 33 ticks	goes at 16141 hand 106 mm	lay -230,773,-258
+18073	stack.Sal.8|18051|raise	Sal	hand	nth 0 of 2	first 18051	touch 18072	letGo 18096	moved as rides	hand 144 mm	ride most 177 mm over 25 ticks	goes at 18097 hand 121 mm	lay -276,767,-324
+18073	stack.Sal.9|18051|raise	Sal	hand	nth 1 of 2	first 18051	touch 18072	letGo 18096	moved as rides	hand 129 mm	ride most 143 mm over 25 ticks	goes at 18097 hand 108 mm	lay -229,767,-261
+22657	stack.Donnie.0|22653|pot	Donnie	alone	nth 1 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 403 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 403 mm	lay 45,773,-35
+22657	stack.Donnie.1|22653|pot	Donnie	alone	nth 2 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 477 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 477 mm	lay -30,773,-55
+22657	stack.Donnie.2|22653|pot	Donnie	alone	nth 9 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 473 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 473 mm	lay -35,761,-7
+22657	stack.Donnie.3|22653|pot	Donnie	alone	nth 5 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 384 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 384 mm	lay 47,767,21
+22657	stack.Donnie.5|22653|pot	Donnie	alone	nth 13 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 438 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 438 mm	lay 0,743,0
+22657	stack.Donnie.12|22653|pot	Donnie	alone	nth 8 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 408 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 408 mm	lay 36,761,-19
+22657	stack.Donnie.13|22653|pot	Donnie	alone	nth 3 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 375 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 375 mm	lay 64,773,-8
+22657	stack.You.12|22653|pot	Donnie	alone	nth 0 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 487 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 487 mm	lay -61,779,28
+22657	stack.Vince.5|22653|pot	Donnie	alone	nth 12 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 450 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 450 mm	lay -15,749,10
+22657	stack.Vince.13|22653|pot	Donnie	alone	nth 11 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 420 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 420 mm	lay 11,749,29
+22657	stack.Sal.8|22653|pot	Donnie	alone	nth 6 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 458 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 458 mm	lay -33,767,29
+22657	stack.Sal.9|22653|pot	Donnie	alone	nth 7 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 457 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 457 mm	lay -9,767,-47
+22657	stack.Sal.11|22653|pot	Donnie	alone	nth 10 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 437 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 437 mm	lay 5,755,-25
+22657	stack.Sal.14|22653|pot	Donnie	alone	nth 4 of 14	first 22653	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 487 mm	ride most 0 mm over 0 ticks	goes at 22657 hand 487 mm	lay -54,773,-2
+23169	stack.Sal.6|23147|ante	Sal	hand	nth 0 of 1	first 23147	touch 23168	letGo 23200	moved as rides	hand 146 mm	ride most 184 mm over 33 ticks	goes at 23201 hand 108 mm	lay -276,761,-323
+25377	stack.Sal.7|25356|bet	Sal	hand	nth 0 of 1	first 25356	touch 25376	letGo 25408	moved as rides	hand 124 mm	ride most 144 mm over 33 ticks	goes at 25409 hand 84 mm	lay -231,761,-261
+27554	stack.Sal.4|27510|call	Sal	hand	nth 0 of 2	first 27510	touch 27553	letGo 27564	moved as rides	hand 194 mm	ride most 194 mm over 12 ticks	goes at 27565 hand 133 mm	lay -276,755,-325
+27554	stack.Sal.5|27510|call	Sal	hand	nth 1 of 2	first 27510	touch 27553	letGo 27564	moved as rides	hand 156 mm	ride most 156 mm over 12 ticks	goes at 27565 hand 110 mm	lay -233,755,-257
+28781	stack.Donnie.5|28736|pot	Sal	hand	nth 10 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 100 mm	ride most 183 mm over 37 ticks	goes at 28797 hand 123 mm	lay 0,743,0
+28781	stack.Donnie.10|28736|pot	Sal	hand	nth 9 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 112 mm	ride most 199 mm over 37 ticks	goes at 28797 hand 143 mm	lay 11,749,29
+28761	stack.Donnie.14|28736|pot	Sal	hand	nth 2 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 193 mm	ride most 193 mm over 37 ticks	goes at 28797 hand 123 mm	lay -33,773,29
+28781	stack.You.13|28736|pot	Sal	hand	nth 4 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 82 mm	ride most 171 mm over 37 ticks	goes at 28797 hand 125 mm	lay 47,773,21
+28761	stack.Vince.2|28736|pot	Sal	hand	nth 8 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 194 mm	ride most 195 mm over 37 ticks	goes at 28797 hand 123 mm	lay -15,755,10
+28761	stack.Vince.12|28736|pot	Sal	hand	nth 3 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 144 mm	ride most 144 mm over 37 ticks	goes at 28797 hand 86 mm	lay -9,773,-47
+28781	stack.Vince.13|28736|pot	Sal	hand	nth 6 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 56 mm	ride most 143 mm over 37 ticks	goes at 28797 hand 108 mm	lay 36,767,-19
+28761	stack.Sal.4|28736|pot	Sal	hand	nth 0 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 160 mm	ride most 161 mm over 37 ticks	goes at 28797 hand 96 mm	lay -54,779,-2
+28781	stack.Sal.5|28736|pot	Sal	hand	nth 1 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 34 mm	ride most 123 mm over 37 ticks	goes at 28797 hand 92 mm	lay 45,779,-35
+28781	stack.Sal.6|28736|pot	Sal	hand	nth 7 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 75 mm	ride most 154 mm over 37 ticks	goes at 28797 hand 108 mm	lay 5,761,-25
+28761	stack.Sal.7|28736|pot	Sal	hand	nth 5 of 11	first 28736	touch 28760	letGo 28796	moved as rides	hand 173 mm	ride most 174 mm over 37 ticks	goes at 28797 hand 98 mm	lay -35,767,-7
+29117	stack.Donnie.5|29095|ante	Sal	hand	nth 0 of 1	first 29095	touch 29116	letGo 29164	moved as rides	hand 114 mm	ride most 134 mm over 33 ticks	goes at 29149 hand 71 mm	lay -272,785,-324
+30677	stack.Donnie.10|30653|call	Sal	hand	nth 0 of 1	first 30653	touch 30676	letGo 30712	moved as rides	hand 134 mm	ride most 161 mm over 33 ticks	goes at 30709 hand 128 mm	lay -277,779,-326
+33670	stack.Donnie.2|33632|pot	Vince	no steps	nth 12 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 221 mm	ride most 0 mm over 0 ticks	goes at 33670 hand 221 mm	lay 47,773,21
+33640	stack.Donnie.3|33632|pot	Vince	no steps	nth 2 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 352 mm	ride most 0 mm over 0 ticks	goes at 33640 hand 352 mm	lay -39,785,-71
+33685	stack.Donnie.5|33632|pot	Vince	no steps	nth 17 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 306 mm	ride most 0 mm over 0 ticks	goes at 33685 hand 306 mm	lay 5,755,-25
+33667	stack.Donnie.10|33632|pot	Vince	no steps	nth 11 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 195 mm	ride most 0 mm over 0 ticks	goes at 33667 hand 195 mm	lay -9,773,-47
+33652	stack.Donnie.11|33632|pot	Vince	no steps	nth 6 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 307 mm	ride most 0 mm over 0 ticks	goes at 33652 hand 307 mm	lay 45,779,-35
+33637	stack.Donnie.12|33632|pot	Vince	no steps	nth 1 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 469 mm	ride most 0 mm over 0 ticks	goes at 33637 hand 469 mm	lay 70,785,-30
+33649	stack.You.7|33632|pot	Vince	no steps	nth 5 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 359 mm	ride most 0 mm over 0 ticks	goes at 33649 hand 359 mm	lay 81,785,15
+33634	stack.You.8|33632|pot	Vince	no steps	nth 0 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 355 mm	ride most 0 mm over 0 ticks	goes at 33634 hand 355 mm	lay -84,791,2
+33688	stack.You.11|33632|pot	Vince	no steps	nth 18 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 332 mm	ride most 0 mm over 0 ticks	goes at 33688 hand 332 mm	lay 11,749,29
+33679	stack.You.14|33632|pot	Vince	no steps	nth 15 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 245 mm	ride most 0 mm over 0 ticks	goes at 33679 hand 245 mm	lay 36,767,-19
+33673	stack.Vince.0|33632|pot	Vince	no steps	nth 13 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 153 mm	ride most 0 mm over 0 ticks	goes at 33673 hand 153 mm	lay -33,773,29
+33682	stack.Vince.3|33632|pot	Vince	no steps	nth 16 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 230 mm	ride most 0 mm over 0 ticks	goes at 33682 hand 230 mm	lay -15,761,10
+33676	stack.Vince.5|33632|pot	Vince	no steps	nth 14 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 181 mm	ride most 0 mm over 0 ticks	goes at 33676 hand 181 mm	lay -35,767,-7
+33658	stack.Vince.10|33632|pot	Vince	no steps	nth 8 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 218 mm	ride most 0 mm over 0 ticks	goes at 33658 hand 218 mm	lay -30,779,-55
+33655	stack.Sal.8|33632|pot	Vince	no steps	nth 7 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 213 mm	ride most 0 mm over 0 ticks	goes at 33655 hand 213 mm	lay -54,779,-2
+33691	stack.Sal.11|33632|pot	Vince	no steps	nth 19 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 328 mm	ride most 0 mm over 0 ticks	goes at 33691 hand 328 mm	lay 0,743,0
+33661	stack.Vince.15|33632|pot	Vince	no steps	nth 9 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 255 mm	ride most 0 mm over 0 ticks	goes at 33661 hand 255 mm	lay 64,779,-8
+33643	stack.Vince.16|33632|pot	Vince	no steps	nth 3 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 315 mm	ride most 0 mm over 0 ticks	goes at 33643 hand 315 mm	lay -61,785,28
+33664	stack.Vince.17|33632|pot	Vince	no steps	nth 10 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 230 mm	ride most 0 mm over 0 ticks	goes at 33664 hand 230 mm	lay 23,779,-66
+33646	stack.Vince.18|33632|pot	Vince	no steps	nth 4 of 20	first 33632	touch NaN	letGo NaN	moved as world	hand 284 mm	ride most 0 mm over 0 ticks	goes at 33646 hand 284 mm	lay -70,785,-23
+34037	stack.Vince.2|34014|ante	Sal	hand	nth 0 of 1	first 34014	touch 34036	letGo 34068	moved as rides	hand 139 mm	ride most 157 mm over 33 ticks	goes at 34069 hand 81 mm	lay -230,779,-263
+35705	stack.Sal.6|35682|bet	Sal	hand	nth 0 of 1	first 35682	touch 35704	letGo 35752	moved as rides	hand 111 mm	ride most 127 mm over 33 ticks	goes at 35737 hand 66 mm	lay -226,773,-258
+36697	stack.Vince.13|36676|raise	Sal	hand	nth 0 of 2	first 36676	touch 36696	letGo 36732	moved as rides	hand 140 mm	ride most 168 mm over 37 ticks	goes at 36733 hand 118 mm	lay -280,773,-324
+36697	stack.Sal.7|36676|raise	Sal	hand	nth 1 of 2	first 36676	touch 36696	letGo 36732	moved as rides	hand 143 mm	ride most 171 mm over 37 ticks	goes at 36733 hand 120 mm	lay -273,767,-321
+38162	stack.Donnie.14|38118|call	Sal	hand	nth 1 of 2	first 38118	touch 38161	letGo 38172	moved as rides	hand 146 mm	ride most 146 mm over 12 ticks	goes at 38173 hand 99 mm	lay -229,761,-263
+38162	stack.Vince.12|38118|call	Sal	hand	nth 0 of 2	first 38118	touch 38161	letGo 38172	moved as rides	hand 141 mm	ride most 141 mm over 12 ticks	goes at 38173 hand 98 mm	lay -234,767,-259
+39449	stack.Donnie.1|39446|pot	Vince	alone	nth 8 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 385 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 385 mm	lay -33,767,29
+39449	stack.Donnie.5|39446|pot	Vince	alone	nth 14 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 404 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 404 mm	lay -15,749,10
+39449	stack.Donnie.13|39446|pot	Vince	alone	nth 16 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 418 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 418 mm	lay 0,743,0
+39449	stack.Donnie.14|39446|pot	Vince	alone	nth 0 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 471 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 471 mm	lay 70,785,-30
+39449	stack.You.11|39446|pot	Vince	alone	nth 10 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 462 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 462 mm	lay 47,767,21
+39449	stack.You.14|39446|pot	Vince	alone	nth 7 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 471 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 471 mm	lay 64,773,-8
+39449	stack.Vince.2|39446|pot	Vince	alone	nth 13 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 415 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 415 mm	lay 5,755,-25
+39449	stack.Vince.3|39446|pot	Vince	alone	nth 3 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 360 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 360 mm	lay -61,779,28
+39449	stack.Vince.5|39446|pot	Vince	alone	nth 6 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 424 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 424 mm	lay 23,773,-66
+39449	stack.Vince.12|39446|pot	Vince	alone	nth 2 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 340 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 340 mm	lay -70,779,-23
+39449	stack.Vince.13|39446|pot	Vince	alone	nth 5 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 363 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 363 mm	lay -54,773,-2
+39449	stack.Sal.6|39446|pot	Vince	alone	nth 11 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 382 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 382 mm	lay -35,761,-7
+39449	stack.Sal.7|39446|pot	Vince	alone	nth 1 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 447 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 447 mm	lay 45,779,-35
+39449	stack.Sal.9|39446|pot	Vince	alone	nth 12 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 445 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 445 mm	lay 36,761,-19
+39449	stack.Sal.11|39446|pot	Vince	alone	nth 9 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 395 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 395 mm	lay -9,767,-47
+39449	stack.Sal.12|39446|pot	Vince	alone	nth 15 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 432 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 432 mm	lay 11,749,29
+39449	stack.Sal.14|39446|pot	Vince	alone	nth 4 of 17	first 39446	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 373 mm	ride most 0 mm over 0 ticks	goes at 39449 hand 373 mm	lay -30,773,-55
+39829	stack.You.13|39805|ante	Sal	hand	nth 0 of 1	first 39805	touch 39828	letGo 39856	moved as rides	hand 137 mm	ride most 156 mm over 29 ticks	goes at 39857 hand 107 mm	lay -280,761,-319
+41637	stack.Sal.4|41616|raise	Sal	hand	nth 0 of 2	first 41616	touch 41636	letGo 41660	moved as rides	hand 140 mm	ride most 157 mm over 25 ticks	goes at 41661 hand 124 mm	lay -228,755,-258
+41637	stack.Sal.5|41616|raise	Sal	hand	nth 1 of 2	first 41616	touch 41636	letGo 41660	moved as rides	hand 155 mm	ride most 191 mm over 25 ticks	goes at 41661 hand 136 mm	lay -276,755,-326
+42913	stack.Sal.2|42890|bet	Sal	hand	nth 0 of 2	first 42890	touch 42912	letGo 42944	moved as rides	hand 148 mm	ride most 183 mm over 33 ticks	goes at 42945 hand 100 mm	lay -272,749,-320
+42913	stack.Sal.3|42890|bet	Sal	hand	nth 1 of 2	first 42890	touch 42912	letGo 42944	moved as rides	hand 136 mm	ride most 154 mm over 33 ticks	goes at 42945 hand 88 mm	lay -233,749,-264
+43885	stack.Donnie.0|43848|pot	Sal	hand	nth 13 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 154 mm	ride most 200 mm over 29 ticks	goes at 43901 hand 102 mm	lay 0,743,0
+43885	stack.Donnie.1|43848|pot	Sal	hand	nth 2 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 129 mm	ride most 190 mm over 29 ticks	goes at 43901 hand 93 mm	lay 64,779,-8
+43885	stack.Donnie.13|43848|pot	Sal	hand	nth 8 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 130 mm	ride most 178 mm over 29 ticks	goes at 43901 hand 74 mm	lay 36,767,-19
+43885	stack.You.10|43848|pot	Sal	hand	nth 12 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 159 mm	ride most 219 mm over 29 ticks	goes at 43901 hand 125 mm	lay 11,749,29
+43885	stack.You.12|43848|pot	Sal	hand	nth 9 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 130 mm	ride most 177 mm over 29 ticks	goes at 43901 hand 106 mm	lay -35,767,-7
+43885	stack.You.13|43848|pot	Sal	hand	nth 11 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 139 mm	ride most 175 mm over 29 ticks	goes at 43901 hand 89 mm	lay 5,755,-25
+43885	stack.Vince.2|43848|pot	Sal	hand	nth 10 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 139 mm	ride most 193 mm over 29 ticks	goes at 43901 hand 108 mm	lay -15,761,10
+43885	stack.Sal.2|43848|pot	Sal	hand	nth 1 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 111 mm	ride most 159 mm over 29 ticks	goes at 43901 hand 58 mm	lay 45,785,-35
+43885	stack.Sal.3|43848|pot	Sal	hand	nth 4 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 116 mm	ride most 150 mm over 29 ticks	goes at 43901 hand 85 mm	lay -30,779,-55
+43885	stack.Sal.4|43848|pot	Sal	hand	nth 6 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 137 mm	ride most 202 mm over 29 ticks	goes at 43901 hand 124 mm	lay -33,773,29
+43885	stack.Sal.5|43848|pot	Sal	hand	nth 7 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 120 mm	ride most 146 mm over 29 ticks	goes at 43901 hand 78 mm	lay -9,773,-47
+43885	stack.Sal.11|43848|pot	Sal	hand	nth 3 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 125 mm	ride most 176 mm over 29 ticks	goes at 43901 hand 117 mm	lay -54,779,-2
+43885	stack.Sal.12|43848|pot	Sal	hand	nth 0 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 133 mm	ride most 198 mm over 29 ticks	goes at 43901 hand 147 mm	lay -61,785,28
+43885	stack.Donnie.15|43848|pot	Sal	hand	nth 5 of 14	first 43848	touch 43872	letGo 43900	moved as rides	hand 141 mm	ride most 207 mm over 29 ticks	goes at 43901 hand 113 mm	lay 47,773,21
+44253	stack.Donnie.0|44230|ante	Sal	hand	nth 0 of 1	first 44230	touch 44252	letGo 44284	moved as rides	hand 155 mm	ride most 178 mm over 33 ticks	goes at 44285 hand 78 mm	lay -277,785,-326
+45929	stack.You.10|45907|call	Sal	hand	nth 0 of 1	first 45907	touch 45928	letGo 45964	moved as rides	hand 112 mm	ride most 145 mm over 33 ticks	goes at 45961 hand 190 mm	lay -226,785,-264
+47386	stack.Donnie.20|47384|call	Donnie	no steps	nth 0 of 2	first 47384	touch NaN	letGo NaN	moved as world	hand 140 mm	ride most 0 mm over 0 ticks	goes at 47386 hand 140 mm	lay 497,940,0
+47389	stack.Donnie.21|47384|call	Donnie	no steps	nth 1 of 2	first 47384	touch NaN	letGo NaN	moved as world	hand 142 mm	ride most 0 mm over 0 ticks	goes at 47389 hand 142 mm	lay 497,940,0
+47395	stack.Donnie.22|47384|top_up	Donnie	no steps	nth 2 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 128 mm	ride most 0 mm over 0 ticks	goes at 47395 hand 128 mm	lay 497,940,0
+47399	stack.Donnie.23|47384|top_up	Donnie	no steps	nth 3 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 126 mm	ride most 0 mm over 0 ticks	goes at 47399 hand 126 mm	lay 497,940,0
+47403	stack.Donnie.24|47384|top_up	Donnie	no steps	nth 4 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 130 mm	ride most 0 mm over 0 ticks	goes at 47403 hand 130 mm	lay 497,940,0
+47407	stack.Donnie.25|47384|top_up	Donnie	no steps	nth 5 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 128 mm	ride most 0 mm over 0 ticks	goes at 47407 hand 128 mm	lay 497,940,0
+47411	stack.Donnie.26|47384|top_up	Donnie	no steps	nth 6 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 131 mm	ride most 0 mm over 0 ticks	goes at 47411 hand 131 mm	lay 497,940,0
+47415	stack.Donnie.27|47384|top_up	Donnie	no steps	nth 7 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 129 mm	ride most 0 mm over 0 ticks	goes at 47415 hand 129 mm	lay 497,940,0
+47419	stack.Donnie.28|47384|top_up	Donnie	no steps	nth 8 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 131 mm	ride most 0 mm over 0 ticks	goes at 47419 hand 131 mm	lay 497,940,0
+47423	stack.Donnie.29|47384|top_up	Donnie	no steps	nth 9 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 130 mm	ride most 0 mm over 0 ticks	goes at 47423 hand 130 mm	lay 497,940,0
+47427	stack.Donnie.30|47384|top_up	Donnie	no steps	nth 10 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 134 mm	ride most 0 mm over 0 ticks	goes at 47427 hand 134 mm	lay 497,940,0
+47431	stack.Donnie.31|47384|top_up	Donnie	no steps	nth 11 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 132 mm	ride most 0 mm over 0 ticks	goes at 47431 hand 132 mm	lay 497,940,0
+47435	stack.Donnie.32|47384|top_up	Donnie	no steps	nth 12 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 133 mm	ride most 0 mm over 0 ticks	goes at 47435 hand 133 mm	lay 497,940,0
+47439	stack.Donnie.33|47384|top_up	Donnie	no steps	nth 13 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 121 mm	ride most 0 mm over 0 ticks	goes at 47439 hand 121 mm	lay 497,940,0
+47447	stack.Donnie.35|47384|top_up	Donnie	no steps	nth 15 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 127 mm	ride most 0 mm over 0 ticks	goes at 47447 hand 127 mm	lay 497,940,0
+47451	stack.Donnie.36|47384|top_up	Donnie	no steps	nth 16 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 127 mm	ride most 0 mm over 0 ticks	goes at 47451 hand 127 mm	lay 497,940,0
+47455	stack.Donnie.37|47384|top_up	Donnie	no steps	nth 17 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 130 mm	ride most 0 mm over 0 ticks	goes at 47455 hand 130 mm	lay 497,940,0
+47459	stack.Donnie.38|47384|top_up	Donnie	no steps	nth 18 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 131 mm	ride most 0 mm over 0 ticks	goes at 47459 hand 131 mm	lay 497,940,0
+47463	stack.Donnie.39|47384|top_up	Donnie	no steps	nth 19 of 20	first 47384	touch NaN	letGo NaN	moved as world	hand 134 mm	ride most 0 mm over 0 ticks	goes at 47463 hand 134 mm	lay 497,940,0
+48549	stack.Donnie.0|48545|pot	Donnie	alone	nth 11 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 426 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 426 mm	lay 5,755,-25
+48549	stack.Donnie.5|48545|pot	Donnie	alone	nth 12 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 438 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 438 mm	lay -15,749,10
+48549	stack.Donnie.8|48545|pot	Donnie	alone	nth 3 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 468 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 468 mm	lay -30,773,-55
+48549	stack.Donnie.9|48545|pot	Donnie	alone	nth 13 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 410 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 410 mm	lay 11,749,29
+48549	stack.You.10|48545|pot	Donnie	alone	nth 8 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 452 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 452 mm	lay -33,767,29
+48549	stack.Vince.4|48545|pot	Donnie	alone	nth 5 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 364 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 364 mm	lay 64,773,-8
+48549	stack.Vince.8|48545|pot	Donnie	alone	nth 10 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 397 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 397 mm	lay 36,761,-19
+48549	stack.Vince.9|48545|pot	Donnie	alone	nth 1 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 390 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 390 mm	lay 45,779,-35
+48549	stack.Vince.14|48545|pot	Donnie	alone	nth 4 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 475 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 475 mm	lay -54,773,-2
+48549	stack.Donnie.16|48545|pot	Donnie	alone	nth 6 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 445 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 445 mm	lay -9,767,-47
+48549	stack.Donnie.17|48545|pot	Donnie	alone	nth 7 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 375 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 375 mm	lay 47,767,21
+48549	stack.Donnie.18|48545|pot	Donnie	alone	nth 14 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 425 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 425 mm	lay 0,743,0
+48549	stack.Donnie.19|48545|pot	Donnie	alone	nth 9 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 462 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 462 mm	lay -35,761,-7
+48549	stack.Donnie.20|48545|pot	Donnie	alone	nth 0 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 475 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 475 mm	lay -61,779,28
+48549	stack.Donnie.21|48545|pot	Donnie	alone	nth 2 of 15	first 48545	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 422 mm	ride most 0 mm over 0 ticks	goes at 48549 hand 422 mm	lay 23,773,-66
+48925	stack.Vince.2|48904|ante	Sal	hand	nth 0 of 1	first 48904	touch 48924	letGo 48972	moved as rides	hand 128 mm	ride most 161 mm over 33 ticks	goes at 48957 hand 73 mm	lay -280,779,-319
+50618	stack.You.13|50575|call	Sal	hand	nth 0 of 1	first 50575	touch 50617	letGo 50628	moved as rides	hand 134 mm	ride most 135 mm over 12 ticks	goes at 50629 hand 100 mm	lay -229,779,-258
+52449	stack.Donnie.0|52447|pot	Vince	alone	nth 5 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 375 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 375 mm	lay -35,761,-7
+52449	stack.You.13|52447|pot	Vince	alone	nth 4 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 384 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 384 mm	lay -33,767,29
+52449	stack.You.14|52447|pot	Vince	alone	nth 9 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 405 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 405 mm	lay -15,749,10
+52449	stack.Vince.2|52447|pot	Vince	alone	nth 7 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 415 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 415 mm	lay 5,755,-25
+52449	stack.Vince.5|52447|pot	Vince	alone	nth 1 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 357 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 357 mm	lay -54,773,-2
+52449	stack.Vince.8|52447|pot	Vince	alone	nth 3 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 398 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 398 mm	lay -9,767,-47
+52449	stack.Sal.9|52447|pot	Vince	alone	nth 6 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 442 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 442 mm	lay 36,761,-19
+52449	stack.Sal.13|52447|pot	Vince	alone	nth 8 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 429 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 429 mm	lay 11,749,29
+52449	stack.Sal.14|52447|pot	Vince	alone	nth 0 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 450 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 450 mm	lay 45,773,-35
+52449	stack.Donnie.18|52447|pot	Vince	alone	nth 2 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 458 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 458 mm	lay 47,767,21
+52449	stack.Donnie.19|52447|pot	Vince	alone	nth 10 of 11	first 52447	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 416 mm	ride most 0 mm over 0 ticks	goes at 52449 hand 416 mm	lay 0,743,0
+52829	stack.Sal.5|52806|ante	Sal	hand	nth 0 of 1	first 52806	touch 52828	letGo 52860	moved as rides	hand 112 mm	ride most 133 mm over 33 ticks	goes at 52861 hand 84 mm	lay -230,773,-263
+54469	stack.Donnie.13|54446|raise	Sal	hand	nth 1 of 2	first 54446	touch 54468	letGo 54504	moved as rides	hand 144 mm	ride most 172 mm over 37 ticks	goes at 54505 hand 122 mm	lay -272,767,-324
+54469	stack.You.12|54446|raise	Sal	hand	nth 0 of 2	first 54446	touch 54468	letGo 54504	moved as rides	hand 137 mm	ride most 165 mm over 37 ticks	goes at 54505 hand 117 mm	lay -273,773,-320
+56297	stack.Donnie.1|56276|raise	Sal	hand	nth 3 of 4	first 56276	touch 56296	letGo 56328	moved as rides	hand 144 mm	ride most 159 mm over 33 ticks	goes at 56329 hand 99 mm	lay -229,755,-263
+56297	stack.Sal.3|56276|raise	Sal	hand	nth 1 of 4	first 56276	touch 56296	letGo 56328	moved as rides	hand 137 mm	ride most 153 mm over 33 ticks	goes at 56329 hand 97 mm	lay -234,761,-259
+56297	stack.Sal.4|56276|raise	Sal	hand	nth 2 of 4	first 56276	touch 56296	letGo 56328	moved as rides	hand 157 mm	ride most 187 mm over 33 ticks	goes at 56329 hand 103 mm	lay -280,761,-324
+56297	stack.Donnie.15|56276|raise	Sal	hand	nth 0 of 4	first 56276	touch 56296	letGo 56328	moved as rides	hand 132 mm	ride most 146 mm over 33 ticks	goes at 56329 hand 88 mm	lay -228,767,-258
+57713	stack.Donnie.1|57687|pot	Sal	hand	nth 4 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 126 mm	ride most 128 mm over 37 ticks	goes at 57749 hand 63 mm	lay -39,785,-71
+57733	stack.Donnie.4|57687|pot	Sal	hand	nth 11 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 48 mm	ride most 136 mm over 37 ticks	goes at 57749 hand 92 mm	lay 64,779,-8
+57733	stack.Donnie.7|57687|pot	Sal	hand	nth 16 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 53 mm	ride most 139 mm over 37 ticks	goes at 57749 hand 114 mm	lay 36,767,-19
+57713	stack.Donnie.8|57687|pot	Sal	hand	nth 1 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 139 mm	ride most 140 mm over 37 ticks	goes at 57749 hand 74 mm	lay -84,791,2
+57713	stack.Donnie.9|57687|pot	Sal	hand	nth 17 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 167 mm	ride most 168 mm over 37 ticks	goes at 57749 hand 100 mm	lay -35,767,-7
+57713	stack.Donnie.13|57687|pot	Sal	hand	nth 13 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 140 mm	ride most 140 mm over 37 ticks	goes at 57749 hand 75 mm	lay -9,773,-47
+57713	stack.You.6|57687|pot	Sal	hand	nth 8 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 168 mm	ride most 169 mm over 37 ticks	goes at 57749 hand 108 mm	lay -61,785,28
+57733	stack.You.10|57687|pot	Sal	hand	nth 21 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 98 mm	ride most 179 mm over 37 ticks	goes at 57749 hand 126 mm	lay 0,743,0
+57713	stack.You.12|57687|pot	Sal	hand	nth 15 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 187 mm	ride most 187 mm over 37 ticks	goes at 57749 hand 112 mm	lay -33,773,29
+57733	stack.Vince.11|57687|pot	Sal	hand	nth 20 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 110 mm	ride most 195 mm over 37 ticks	goes at 57749 hand 147 mm	lay 11,749,29
+57733	stack.Vince.14|57687|pot	Sal	hand	nth 7 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 63 mm	ride most 151 mm over 37 ticks	goes at 57749 hand 101 mm	lay 81,785,15
+57713	stack.Sal.3|57687|pot	Sal	hand	nth 6 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 131 mm	ride most 132 mm over 37 ticks	goes at 57749 hand 63 mm	lay -70,785,-23
+57733	stack.Sal.5|57687|pot	Sal	hand	nth 19 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 75 mm	ride most 153 mm over 37 ticks	goes at 57749 hand 102 mm	lay 5,755,-25
+57713	stack.Sal.10|57687|pot	Sal	hand	nth 12 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 154 mm	ride most 155 mm over 37 ticks	goes at 57749 hand 81 mm	lay -54,779,-2
+57713	stack.Sal.13|57687|pot	Sal	hand	nth 18 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 190 mm	ride most 190 mm over 37 ticks	goes at 57749 hand 119 mm	lay -15,761,10
+57713	stack.Donnie.16|57687|pot	Sal	hand	nth 10 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 140 mm	ride most 142 mm over 37 ticks	goes at 57749 hand 62 mm	lay -30,779,-55
+57733	stack.Donnie.17|57687|pot	Sal	hand	nth 14 of 22	first 57687	touch 57712	letGo 57748	moved as rides	hand 82 mm	ride most 169 mm over 37 ticks	goes at 57749 hand 129 mm	lay 47,773,21
+58093	stack.Sal.5|58069|ante	Sal	hand	nth 0 of 1	first 58069	touch 58092	letGo 58140	moved as rides	hand 159 mm	ride most 182 mm over 33 ticks	goes at 58125 hand 56 mm	lay -273,821,-320
+62097	stack.You.2|62095|pot	Donnie	alone	nth 1 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 467 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 467 mm	lay -30,779,-55
+62097	stack.You.4|62095|pot	Donnie	alone	nth 7 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 459 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 459 mm	lay -35,767,-7
+62097	stack.You.5|62095|pot	Donnie	alone	nth 2 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 390 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 390 mm	lay 45,779,-35
+62097	stack.Vince.4|62095|pot	Donnie	alone	nth 11 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 425 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 425 mm	lay 0,743,0
+62097	stack.Vince.6|62095|pot	Donnie	alone	nth 10 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 408 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 408 mm	lay 11,749,29
+62097	stack.Vince.7|62095|pot	Donnie	alone	nth 5 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 446 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 446 mm	lay -9,773,-47
+62097	stack.Vince.9|62095|pot	Donnie	alone	nth 6 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 393 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 393 mm	lay 36,767,-19
+62097	stack.Sal.5|62095|pot	Donnie	alone	nth 9 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 424 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 424 mm	lay 5,755,-25
+62097	stack.Donnie.18|62095|pot	Donnie	alone	nth 8 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 437 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 437 mm	lay -15,761,10
+62097	stack.Donnie.20|62095|pot	Donnie	alone	nth 3 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 451 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 451 mm	lay -33,773,29
+62097	stack.Donnie.21|62095|pot	Donnie	alone	nth 4 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 372 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 372 mm	lay 47,773,21
+62097	stack.Donnie.38|62095|pot	Donnie	alone	nth 0 of 12	first 62095	touch 9007199254740991	letGo 9007199254740991	moved as goes	hand 475 mm	ride most 0 mm over 0 ticks	goes at 62097 hand 475 mm	lay -54,779,-2
+66409	stack.You.12|66388|call	Sal	hand	nth 0 of 1	first 66388	touch 66408	letGo 66444	moved as rides	hand 128 mm	ride most 157 mm over 33 ticks	goes at 66441 hand 114 mm	lay -272,815,-325
+68109	stack.Donnie.13|68087|call	Sal	hand	nth 0 of 4	first 68087	touch 68108	letGo 68132	moved as rides	hand 113 mm	ride most 150 mm over 25 ticks	goes at 68133 hand 96 mm	lay -274,809,-325
+68109	stack.Sal.10|68087|call	Sal	hand	nth 2 of 4	first 68087	touch 68108	letGo 68132	moved as rides	hand 118 mm	ride most 154 mm over 25 ticks	goes at 68133 hand 98 mm	lay -274,803,-325
+68742	stack.Donnie.4|68698|call	Sal	hand	nth 0 of 2	first 68698	touch 68741	letGo 68752	moved as rides	hand 185 mm	ride most 186 mm over 12 ticks	goes at 68753 hand 104 mm	lay -278,797,-325
+68742	stack.Donnie.9|68698|call	Sal	hand	nth 1 of 2	first 68698	touch 68741	letGo 68752	moved as rides	hand 135 mm	ride most 135 mm over 12 ticks	goes at 68753 hand 77 mm	lay -234,797,-257
+69823	stack.Donnie.4|69812|pot	Donnie	no steps	nth 3 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 387 mm	ride most 0 mm over 0 ticks	goes at 69823 hand 387 mm	lay 21,797,-91
+69814	stack.Donnie.9|69812|pot	Donnie	no steps	nth 0 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 527 mm	ride most 0 mm over 0 ticks	goes at 69814 hand 527 mm	lay -92,803,18
+69853	stack.Donnie.13|69812|pot	Donnie	no steps	nth 13 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 284 mm	ride most 0 mm over 0 ticks	goes at 69853 hand 284 mm	lay 23,779,-66
+69877	stack.You.0|69812|pot	Donnie	no steps	nth 21 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 298 mm	ride most 0 mm over 0 ticks	goes at 69877 hand 298 mm	lay 36,767,-19
+69817	stack.You.1|69812|pot	Donnie	no steps	nth 1 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 498 mm	ride most 0 mm over 0 ticks	goes at 69817 hand 498 mm	lay -70,803,62
+69886	stack.You.3|69812|pot	Donnie	no steps	nth 24 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 350 mm	ride most 0 mm over 0 ticks	goes at 69886 hand 350 mm	lay 11,749,29
+69841	stack.You.4|69812|pot	Donnie	no steps	nth 9 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 287 mm	ride most 0 mm over 0 ticks	goes at 69841 hand 287 mm	lay 24,791,-83
+69883	stack.You.10|69812|pot	Donnie	no steps	nth 23 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 340 mm	ride most 0 mm over 0 ticks	goes at 69883 hand 340 mm	lay 5,755,-25
+69871	stack.You.12|69812|pot	Donnie	no steps	nth 19 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 336 mm	ride most 0 mm over 0 ticks	goes at 69871 hand 336 mm	lay -9,773,-47
+69889	stack.Vince.4|69812|pot	Donnie	no steps	nth 25 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 385 mm	ride most 0 mm over 0 ticks	goes at 69889 hand 385 mm	lay 0,743,0
+69868	stack.Vince.6|69812|pot	Donnie	no steps	nth 18 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 276 mm	ride most 0 mm over 0 ticks	goes at 69868 hand 276 mm	lay 47,773,21
+69850	stack.Vince.7|69812|pot	Donnie	no steps	nth 12 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 213 mm	ride most 0 mm over 0 ticks	goes at 69850 hand 213 mm	lay 81,785,15
+69835	stack.Vince.9|69812|pot	Donnie	no steps	nth 7 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 377 mm	ride most 0 mm over 0 ticks	goes at 69835 hand 377 mm	lay -58,791,-69
+69847	stack.Vince.11|69812|pot	Donnie	no steps	nth 11 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 348 mm	ride most 0 mm over 0 ticks	goes at 69847 hand 348 mm	lay -70,785,-23
+69856	stack.Sal.5|69812|pot	Donnie	no steps	nth 14 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 346 mm	ride most 0 mm over 0 ticks	goes at 69856 hand 346 mm	lay -54,779,-2
+69865	stack.Sal.9|69812|pot	Donnie	no steps	nth 17 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 341 mm	ride most 0 mm over 0 ticks	goes at 69865 hand 341 mm	lay -33,773,29
+69832	stack.Sal.10|69812|pot	Donnie	no steps	nth 6 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 254 mm	ride most 0 mm over 0 ticks	goes at 69832 hand 254 mm	lay 70,791,-30
+69844	stack.Sal.13|69812|pot	Donnie	no steps	nth 10 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 336 mm	ride most 0 mm over 0 ticks	goes at 69844 hand 336 mm	lay -39,785,-71
+69874	stack.Donnie.18|69812|pot	Donnie	no steps	nth 20 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 359 mm	ride most 0 mm over 0 ticks	goes at 69874 hand 359 mm	lay -35,767,-7
+69880	stack.Donnie.19|69812|pot	Donnie	no steps	nth 22 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 353 mm	ride most 0 mm over 0 ticks	goes at 69880 hand 353 mm	lay -15,761,10
+69829	stack.Donnie.20|69812|pot	Donnie	no steps	nth 5 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 425 mm	ride most 0 mm over 0 ticks	goes at 69829 hand 425 mm	lay -84,791,2
+69820	stack.You.15|69812|pot	Donnie	no steps	nth 2 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 368 mm	ride most 0 mm over 0 ticks	goes at 69820 hand 368 mm	lay 45,803,-35
+69859	stack.You.16|69812|pot	Donnie	no steps	nth 15 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 335 mm	ride most 0 mm over 0 ticks	goes at 69859 hand 335 mm	lay -30,779,-55
+69862	stack.You.17|69812|pot	Donnie	no steps	nth 16 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 254 mm	ride most 0 mm over 0 ticks	goes at 69862 hand 254 mm	lay 64,779,-8
+69826	stack.You.18|69812|pot	Donnie	no steps	nth 4 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 432 mm	ride most 0 mm over 0 ticks	goes at 69826 hand 432 mm	lay -61,797,28
+69838	stack.You.19|69812|pot	Donnie	no steps	nth 8 of 26	first 69812	touch NaN	letGo NaN	moved as world	hand 212 mm	ride most 0 mm over 0 ticks	goes at 69838 hand 212 mm	lay 92,791,3

@@ -1,0 +1,14 @@
+# B8026 4 (iii): the strip. Upper row: ba229385's onmove.ts; lower row: the mend cbd3891a.
+# night.first, seed 2, ticks given, left to right, from the seat, rough. No label is drawn.
+import sys
+from PIL import Image
+d = '/home/user/stills/b8026/'
+box = tuple(int(x) for x in sys.argv[1].split(',')); g = 6; grey = (128, 128, 128)
+ticks = [int(x) for x in sys.argv[2].split(',')]
+w = box[2] - box[0]; h = box[3] - box[1]
+out = Image.new('RGB', (g + len(ticks) * (w + g), g + 2 * (h + g)), grey)
+for r, tag in enumerate(('before', 'after')):
+    for i, t in enumerate(ticks):
+        im = Image.open(d + 'strip.t%d.iii.%s.rough.png' % (t, tag)).convert('RGB')
+        out.paste(im.crop(box), (g + i * (w + g), g + r * (h + g)))
+out.save(d + sys.argv[3]); print(sys.argv[3], out.size)

@@ -1,0 +1,163 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5533): 1 pot moves, 6 pieces (0 never left where they lay); Sal|5533: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 5, most on one tick 6; 1 moves with pieces that first left on one tick; 5 out of the world's order; 4 before the world starts them; longest step going alone 47.64 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 2, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5533): 1 pot moves, 6 pieces (0 never left where they lay); Vince|5533: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 5, most on one tick 6; 1 moves with pieces that first left on one tick; 5 out of the world's order; 4 before the world starts them; longest step going alone 48.31 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 5083): 1 pot moves, 6 pieces (0 never left where they lay); Sal|5083: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 5, most on one tick 6; 1 moves with pieces that first left on one tick; 5 out of the world's order; 4 before the world starts them; longest step going alone 47.64 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 5, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 5083): 1 pot moves, 6 pieces (0 never left where they lay); Vince|5083: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 5, most on one tick 6; 1 moves with pieces that first left on one tick; 5 out of the world's order; 4 before the world starts them; longest step going alone 47.41 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp (pushed on tick 8181): 1 pot moves, 6 pieces (0 never left where they lay); Sal|8181: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 5, most on one tick 6; 1 moves with pieces that first left on one tick; 5 out of the world's order; 4 before the world starts them; longest step going alone 48.57 mm; 0 not where the world has them at the end.
+
+stdout | tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+MEASURED hand.whole, seed 9, made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp (pushed on tick 8181): 1 pot moves, 6 pieces (0 never left where they lay); Vince|8181: 6 pieces, 6 by the reader, first left 5 ticks after the move's first tick, last 5, most on one tick 6; 1 moves with pieces that first left on one tick; 5 out of the world's order; 4 before the world starts them; longest step going alone 48.31 mm; 0 not where the world has them at the end.
+
+ ❯ |unit| tests/table.potstep.test.ts (6 tests | 6 failed) 22387ms
+     × hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it 4218ms
+     × hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it 2815ms
+     × hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it 2260ms
+     × hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it 2394ms
+     × hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it 5323ms
+     × hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it 5376ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+AssertionError: pieces of one move that first left on one tick: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Sal|5533: 6 of 6 pieces first left on one tick",
++ ]
+
+ ❯ tests/table.potstep.test.ts:145:76
+    143|         expect(pieces, "pieces of a pot's move read").toBeGreaterThan(…
+    144|         expect(never, "pieces that never left where they lay").toBe(0);
+    145|         expect(together, "pieces of one move that first left on one ti…
+       |                                                                            ^
+    146|         expect(order.slice(0, 8), "pieces out of the world's order").t…
+    147|         expect(early.slice(0, 8), "pieces that left before the world s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 2, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+AssertionError: pieces of one move that first left on one tick: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Vince|5533: 6 of 6 pieces first left on one tick",
++ ]
+
+ ❯ tests/table.potstep.test.ts:145:76
+    143|         expect(pieces, "pieces of a pot's move read").toBeGreaterThan(…
+    144|         expect(never, "pieces that never left where they lay").toBe(0);
+    145|         expect(together, "pieces of one move that first left on one ti…
+       |                                                                            ^
+    146|         expect(order.slice(0, 8), "pieces out of the world's order").t…
+    147|         expect(early.slice(0, 8), "pieces that left before the world s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+AssertionError: pieces of one move that first left on one tick: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Sal|5083: 6 of 6 pieces first left on one tick",
++ ]
+
+ ❯ tests/table.potstep.test.ts:145:76
+    143|         expect(pieces, "pieces of a pot's move read").toBeGreaterThan(…
+    144|         expect(never, "pieces that never left where they lay").toBe(0);
+    145|         expect(together, "pieces of one move that first left on one ti…
+       |                                                                            ^
+    146|         expect(order.slice(0, 8), "pieces out of the world's order").t…
+    147|         expect(early.slice(0, 8), "pieces that left before the world s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 5, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+AssertionError: pieces of one move that first left on one tick: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Vince|5083: 6 of 6 pieces first left on one tick",
++ ]
+
+ ❯ tests/table.potstep.test.ts:145:76
+    143|         expect(pieces, "pieces of a pot's move read").toBeGreaterThan(…
+    144|         expect(never, "pieces that never left where they lay").toBe(0);
+    145|         expect(together, "pieces of one move that first left on one ti…
+       |                                                                            ^
+    146|         expect(order.slice(0, 8), "pieces out of the world's order").t…
+    147|         expect(early.slice(0, 8), "pieces that left before the world s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to the player by the dealer's stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+AssertionError: pieces of one move that first left on one tick: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Sal|8181: 6 of 6 pieces first left on one tick",
++ ]
+
+ ❯ tests/table.potstep.test.ts:145:76
+    143|         expect(pieces, "pieces of a pot's move read").toBeGreaterThan(…
+    144|         expect(never, "pieces that never left where they lay").toBe(0);
+    145|         expect(together, "pieces of one move that first left on one ti…
+       |                                                                            ^
+    146|         expect(order.slice(0, 8), "pieces out of the world's order").t…
+    147|         expect(early.slice(0, 8), "pieces that left before the world s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |unit| tests/table.potstep.test.ts > the pot's pieces go one after another when no hand has them (B8026, 4 iii) > hand.whole, seed 9, a made-up giver with no steps for a pot, the pot pushed to Vince by his own stamp: no two pieces of one pot first leave on one tick, they leave in the world's order and not before the world starts them, none steps over 60 mm, each ends where the world has it
+AssertionError: pieces of one move that first left on one tick: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Vince|8181: 6 of 6 pieces first left on one tick",
++ ]
+
+ ❯ tests/table.potstep.test.ts:145:76
+    143|         expect(pieces, "pieces of a pot's move read").toBeGreaterThan(…
+    144|         expect(never, "pieces that never left where they lay").toBe(0);
+    145|         expect(together, "pieces of one move that first left on one ti…
+       |                                                                            ^
+    146|         expect(order.slice(0, 8), "pieces out of the world's order").t…
+    147|         expect(early.slice(0, 8), "pieces that left before the world s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  09:22:42
+   Duration  25.25s (transform 2.15s, setup 0ms, import 2.69s, tests 22.39s, environment 0ms)
+
