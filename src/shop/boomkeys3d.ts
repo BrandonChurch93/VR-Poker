@@ -19,7 +19,7 @@ const SIGN_LIFT_M = 0.0003;
 export interface BoomKeysTold {
   /** The boomboxes whose keys are shown in the frame last drawn, by thing id, and the keys drawn down of each. */
   shown: { thing: string; down: BoomKey[] }[];
-  /** The shapes made since the drawer was put up. */
+  /** The shapes the drawer holds: all made when it is put up (BOOM_KEYS_MOST), none on a frame. */
   made: number;
 }
 
@@ -39,19 +39,25 @@ interface Keys {
 
 /** One key's box and sign as flat lists, the key up: corners (x, y, z), their colours, and the triangles' corners. */
 const keyShape = (key: BoomKey, at: number[], colour: number[], index: number[]): void => {
-  const first = at.length / 3;
   const hw = BOOM_KEYS.wideM / 2, hd = BOOM_KEYS.deepM / 2;
   const cx = BOOM_KEYS.x[key], cz = BOOM_KEYS.z;
-  // The box reaches from under the bar's top (so that the pressed key leaves no gap) to its own top.
-  const box = new THREE.BoxGeometry(BOOM_KEYS.wideM, BOOM_KEYS.upM + 0.004, BOOM_KEYS.deepM).toNonIndexed();
-  box.translate(cx, BOOM_KEYS.topY + (BOOM_KEYS.upM - 0.004) / 2, cz);
-  const p = box.getAttribute("position");
-  for (let i = 0; i < p.count; i++) {
-    at.push(p.getX(i), p.getY(i), p.getZ(i));
-    colour.push(KEY_COLOUR.r, KEY_COLOUR.g, KEY_COLOUR.b);
-    index.push(first + i);
-  }
-  box.dispose();
+  // The box reaches from under the bar's top (so that the pressed key leaves no gap) to its own top. Its 12
+  // triangles are written here corner by corner, each side's own four corners (flat sides), and no shape of the
+  // library is made for it: a shape made and thrown away is one the page's counts never see given back.
+  const y0 = BOOM_KEYS.topY - 0.004, y1 = BOOM_KEYS.topY + BOOM_KEYS.upM;
+  const side = (a: number[], b: number[], c: number[], d: number[]): void => {
+    const n = at.length / 3;
+    at.push(...a, ...b, ...c, ...d);
+    for (let k = 0; k < 4; k++) colour.push(KEY_COLOUR.r, KEY_COLOUR.g, KEY_COLOUR.b);
+    index.push(n, n + 1, n + 2, n, n + 2, n + 3);
+  };
+  const x0 = cx - hw, x1 = cx + hw, z0 = cz - hd, z1 = cz + hd;
+  side([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0]); // top
+  side([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]); // bottom
+  side([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]); // toward the speakers
+  side([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]); // toward the handle
+  side([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1]); // +x
+  side([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]); // -x
   // The sign, flat on the key's top, counter-clockwise seen from above.
   const y = BOOM_KEYS.topY + BOOM_KEYS.upM + SIGN_LIFT_M;
   const s = Math.min(hw, hd) * 0.55;
@@ -120,8 +126,11 @@ const setDown = (keys: Keys, key: BoomKey, down: boolean): void => {
 };
 
 export const buildBoomKeys = (parent: THREE.Object3D): BoomKeysDrawer => {
+  // Every shape is made here, when the drawer is put up, and none on a frame (tests/shop.vr-and-perf.test.ts: no
+  // shape is made or given back while the game runs).
   const made: Keys[] = [];
-  const told: BoomKeysTold = { shown: [], made: 0 };
+  for (let i = 0; i < BOOM_KEYS_MOST; i++) made.push(buildKeys(parent));
+  const told: BoomKeysTold = { shown: [], made: made.length };
   const sides = ["left", "right"] as const;
 
   return {
@@ -136,10 +145,6 @@ export const buildBoomKeys = (parent: THREE.Object3D): BoomKeysDrawer => {
         const t = list[i] as Thing | undefined;
         if (!t || t.kind !== "boombox" || t.where === "away") continue;
         if (!(t.p.every(Number.isFinite) && t.q.every(Number.isFinite))) continue;
-        if (n >= made.length) {
-          made.push(buildKeys(parent));
-          told.made = made.length;
-        }
         const keys = made[n++];
         fingers ??= sides.map((side) => keyUnder(world, side));
         const row: { thing: string; down: BoomKey[] } = { thing: t.id, down: [] };

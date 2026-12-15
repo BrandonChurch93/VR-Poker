@@ -91,8 +91,11 @@ export const throwsHeard = (world: Readonly<World>, tick: number, tickHz: number
     const key = `${row.id}@${letGoAt}`;
     if (heard.has(key)) continue;
     const thing = world.things.list.find((t) => t.id === row.id);
-    const act = thing ? actOfThrownThing(thing, row.on) : null;
+    let act = thing ? actOfThrownThing(thing, row.on) : null;
     if (!act) continue;
+    // The ball off Sal's HEAD is its own row of the rule (use.ball.head.sal; src/shop/items.ts): the place the
+    // table says it hit him is on his head as drawn, grown by the ball's own radius and BALL_ON_HEAD_M.
+    if ("use" in act && act.use.item === "ball" && act.use.kind === "throw_at_man" && row.on === "Sal" && ballOnHead(world, "Sal", row.at)) act = { use: { ...act.use, hitHead: true } };
     heard.add(key);
     out.push({ thing: row.id, letGoAt, man: row.on, act });
   }
@@ -331,6 +334,22 @@ const inHeadsAxes = (h: DrawnHead, at: Vec3): Vec3 => {
 const outOfHead = (h: DrawnHead, at: Vec3, margin: number): number => {
   const d = inHeadsAxes(h, at);
   return Math.hypot(d[0] / (h.halfM[0] + margin), d[1] / (h.halfM[1] + margin), d[2] / (h.halfM[2] + margin));
+};
+
+/** How far outside a man's head as drawn the place a ball hit him may be and still be on his head, over the ball's radius, metres. */
+export const BALL_ON_HEAD_M = 0.03;
+/** The pink ball's radius (the table's kind `ball` is 60 mm across; tests/shop.ballhead.test.ts holds the two equal). */
+export const BALL_RADIUS_M = 0.03;
+/**
+ * Whether the place a ball hit a man is on his head AS DRAWN (world.men.<man>.headDrawn): inside its ellipsoid
+ * grown by the ball's radius and BALL_ON_HEAD_M. A man whose system writes no drawn head has no head here: the
+ * hit is on his body.
+ */
+export const ballOnHead = (world: Readonly<World>, man: ManName, at: unknown): boolean => {
+  if (!isPlace(at)) return false;
+  const h = drawnHeadOf(world, man, at);
+  if (h === null || h === FAR) return false;
+  return outOfHead(h, at, BALL_RADIUS_M + BALL_ON_HEAD_M) <= 1;
 };
 
 /**
