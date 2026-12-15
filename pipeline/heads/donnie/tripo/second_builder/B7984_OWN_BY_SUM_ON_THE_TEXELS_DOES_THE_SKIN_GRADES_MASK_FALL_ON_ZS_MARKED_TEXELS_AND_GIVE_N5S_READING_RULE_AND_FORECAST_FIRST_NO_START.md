@@ -48,4 +48,81 @@ F416. Cheek: Z's mask median 0.84 to 0.91, the twin's 1.00;
       90th 0.50.
 F417. The vertex colour is not 1 everywhere (median 0.9 to 1.0).
 
+## [The sum is home, 5:07 PM MT: b7984_mask.reads.json]
+
+One run, 5:05 PM, by file. The tree's status 0 after it. All
+ratios here are BEFORE TONE; the sum's are of texels, not of px.
+Low, median, high are the 10th, the median, the 90th of texels.
+
+CHEEK (green marked, 4,223 texels). The paint's lightness: the
+twin 0.297, 0.304, 0.317; Z 0.229, 0.234, 0.242 (inside the
+mask's 0.14 to 0.26). Red less blue 0.503 to 0.525 on both. THE
+MASK: the twin 1.000 on all; Z 0.834, 0.880, 0.939, under 0.99
+on 100 in 100 texels. Graded, Z over the twin: red 0.920,
+0.943, 0.971; green 0.446, 0.462, 0.481; blue 0.907, 0.933,
+0.966. N5 READ 0.938, 0.458, 0.926 at the laugh and 0.932,
+0.460, 0.927 at rest: the sum's medians lie within 0.011 of
+both.
+JAW (blue marked, 3,270 texels). The mask 1.000 on both, under
+0.99 on 0.2 in 100. Graded: red 1.000, green 1.000, blue 0.496,
+0.501, 0.504. N5 READ 0.997, 1.003, 0.504.
+UNDER (red marked, 3,526 texels). Lightness: the twin 0.385,
+0.390, 0.400; Z 0.314, 0.317, 0.324 (over 0.26). Red less blue:
+the twin 0.409, 0.422, 0.437; Z 0.067, 0.073, 0.082 (INSIDE the
+mask's 0.03 to 0.09). THE MASK on Z 0.677, 0.814, 0.948, under
+0.99 on 99.9 in 100. Graded: red 0.421, 0.454, 0.491; green
+0.808, 0.889, 0.969; blue 0.819, 0.895, 0.971. N5 READ 0.516,
+1.008, 1.016. THE SUM AND THE STILL DISAGREE HERE: the sum's
+green and blue lie 0.12 under the reading.
+THE VERTEX COLOUR on the face's material: 6,785 points; least
+0.017, 0.004, 0.006; median 1.000; greatest 1.000. Taken as 1
+in the sum; where on his face it is under 1: NOT READ.
+
+F416. Cheek: all five STOOD. Jaw: STOOD (blue 0.501, I wrote
+      0.500: stood to two places). Under: "20 to 80 in 100"
+      FELL (99.9); green and blue's medians STOOD (0.889,
+      0.895); red's 10th FELL (0.421, I wrote 0.43 to 0.46);
+      its 90th FELL (0.491, I wrote 0.50).
+F417. STOOD (median 1.000; not 1 everywhere).
+
+WHAT IT FINDS, as a sum: on the cheek the skin grade's mask
+falls from 1.00 to 0.88 where green alone is halved, because
+the paint's lightness drops into the mask's own ramp; and that
+alone gives N5's three ratios. The crossing on the cheek lies
+in the skin grade's mask (lights.ts 1452 to 1465): by sum and by
+the still together. NOT a bar; the eye has judged nothing.
+WHAT IT DOES NOT FIND: the under. By the lines as I read them
+the mask must fall there too (red less blue), and the still
+shows no such fall.
+
+SEEN, from numbers home, before F418: the under's reading over
+the sum is 1.138 (red), 1.134 (green), 1.135 (blue): ONE factor
+on all three. And N5's thirds of the under's red ran 0.458 to
+0.534: 0.458 is the sum's own 0.454.
+
+## Next, by file, forecast first: the lip knee on the under
+
+lights.ts is named already (89701141e). I recall of the knee
+only what the 12 lines say: line 1424, the peak channel over
+0.550, a place abs(x) under 0.048 to 0.064, y -0.155 to -0.064
+(it holds jaw and under, not cheek). Its lines are read AGAIN
+by git before a word of what it does; then summed by texel in
+b7984.knee.py (pushed before its run), the knee once at none
+and once at full, the place NOT summed (said).
+
+F418. The knee scales all three channels by one factor made
+      from the peak channel. At full on the under's texels, Z
+      over the twin, medians: red 0.50 to 0.55, green and blue
+      0.98 to 1.05. At none: the sum's own. The jaw's three
+      move under 0.01 with it. By N5's json the under's third
+      that read 0.458 is the outer one (x toward 0.070).
+
+[5:08 PM MT: B7988 came at 5:07 PM, after the lines above were
+written and before they were pushed (the push failed my own
+gate on one heading of 79 columns: mended). B7988 3 sets my
+next as (b) a paper on what placing M would change. So the
+knee's read and sum are NOT RUN and stand behind it; F418
+stands as written, unread. My own B7820_6_1 and B7827_1_0 are
+on that knee already: to be read before the knee is summed.]
+
 No bar MET. Nothing named, offered or laid.

@@ -1,0 +1,244 @@
+{
+ "what": "B7984 own: the skin grade's mask by sum on the marked texels of Z against the page's rough head; vertex colour taken as 1; the mouth's keep taken 0",
+ "the face's material and picture: twin; Z": [
+  [
+   "donnie_clay_face",
+   "donnie_clay_face-colour.rough",
+   [
+    1024,
+    1024
+   ]
+  ],
+  [
+   "donnie_clay_face",
+   "donnie_clay_face-colour.rough",
+   [
+    1024,
+    1024
+   ]
+  ]
+ ],
+ "the vertex colour on the face's material (COLOR_0), all its points: count; least, median, greatest by channel": [
+  6785,
+  [
+   0.0171,
+   0.0035,
+   0.0064
+  ],
+  [
+   1.0,
+   1.0,
+   1.0
+  ],
+  [
+   1.0,
+   1.0,
+   1.0
+  ]
+ ],
+ "texels that differ between the two pictures": 11019,
+ "cheek (green marked)": {
+  "texels": 4223,
+  "the twin's paint, 8 bit, median r, g, b": [
+   219.0,
+   122.0,
+   121.0
+  ],
+  "Z's paint over the twin's, linear, median r, g, b": [
+   1.0,
+   0.4985,
+   1.0
+  ],
+  "the paint's lightness: the twin; Z (10th, median, 90th)": [
+   [
+    0.2967,
+    0.3041,
+    0.3169
+   ],
+   [
+    0.2289,
+    0.2341,
+    0.2419
+   ]
+  ],
+  "red less blue: the twin; Z (10th, median, 90th)": [
+   [
+    0.5033,
+    0.5166,
+    0.5245
+   ],
+   [
+    0.5033,
+    0.5166,
+    0.5245
+   ]
+  ],
+  "THE MASK on the twin's paint (10th, median, 90th); in 100 of texels under 0.99": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  "THE MASK on Z's paint (10th, median, 90th); in 100 of texels under 0.99": [
+   [
+    0.8336,
+    0.88,
+    0.9387
+   ],
+   100.0
+  ],
+  "GRADED PAINT, Z over the twin, by texel: red (10th, median, 90th)": [
+   0.9203,
+   0.9425,
+   0.9706
+  ],
+  "green": [
+   0.4463,
+   0.4619,
+   0.4808
+  ],
+  "blue": [
+   0.9066,
+   0.9327,
+   0.9656
+  ]
+ },
+ "jaw (blue marked)": {
+  "texels": 3270,
+  "the twin's paint, 8 bit, median r, g, b": [
+   219.0,
+   149.0,
+   141.0
+  ],
+  "Z's paint over the twin's, linear, median r, g, b": [
+   1.0,
+   1.0,
+   0.5014
+  ],
+  "the paint's lightness: the twin; Z (10th, median, 90th)": [
+   [
+    0.3663,
+    0.3848,
+    0.3915
+   ],
+   [
+    0.3574,
+    0.3751,
+    0.3817
+   ]
+  ],
+  "red less blue: the twin; Z (10th, median, 90th)": [
+   [
+    0.4357,
+    0.442,
+    0.47
+   ],
+   [
+    0.5682,
+    0.5773,
+    0.5929
+   ]
+  ],
+  "THE MASK on the twin's paint (10th, median, 90th); in 100 of texels under 0.99": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.2
+  ],
+  "THE MASK on Z's paint (10th, median, 90th); in 100 of texels under 0.99": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.2
+  ],
+  "GRADED PAINT, Z over the twin, by texel: red (10th, median, 90th)": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "green": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "blue": [
+   0.4962,
+   0.5014,
+   0.504
+  ]
+ },
+ "under (red marked)": {
+  "texels": 3526,
+  "the twin's paint, 8 bit, median r, g, b": [
+   217.0,
+   152.0,
+   143.0
+  ],
+  "Z's paint over the twin's, linear, median r, g, b": [
+   0.4997,
+   1.0,
+   1.0
+  ],
+  "the paint's lightness: the twin; Z (10th, median, 90th)": [
+   [
+    0.3853,
+    0.3904,
+    0.4001
+   ],
+   [
+    0.3136,
+    0.3171,
+    0.3237
+   ]
+  ],
+  "red less blue: the twin; Z (10th, median, 90th)": [
+   [
+    0.409,
+    0.4222,
+    0.4368
+   ],
+   [
+    0.0672,
+    0.0734,
+    0.0817
+   ]
+  ],
+  "THE MASK on the twin's paint (10th, median, 90th); in 100 of texels under 0.99": [
+   [
+    1.0,
+    1.0,
+    1.0
+   ],
+   0.0
+  ],
+  "THE MASK on Z's paint (10th, median, 90th); in 100 of texels under 0.99": [
+   [
+    0.6774,
+    0.8135,
+    0.9482
+   ],
+   99.9
+  ],
+  "GRADED PAINT, Z over the twin, by texel: red (10th, median, 90th)": [
+   0.421,
+   0.4535,
+   0.4906
+  ],
+  "green": [
+   0.8075,
+   0.8887,
+   0.9691
+  ],
+  "blue": [
+   0.8189,
+   0.8953,
+   0.9709
+  ]
+ }
+}
