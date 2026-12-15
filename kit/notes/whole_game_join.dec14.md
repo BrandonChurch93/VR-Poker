@@ -1224,3 +1224,6 @@ line under it: said in the mail, not hidden; (ii) named and NOT made: src/main.t
 283, l.333 to 351; src/ui/index.ts whole (its lines came by grep only); src/capture/api.ts l.501 to 511 and
 l.549 to 611 a second time or at all; (iii) made and NOT named: src/core/contexthold.ts (the grep named
 contextlost, not the file).
+CORRECTED at once, under the same clock read (5:19:11 PM): the paper is brought to 11 lines by taking its
+three headings into the lines they stood over; no matter was taken out. Miss (i) above is so mended; it
+stood at 14 lines in commit ac484b96b7f041a17c52c781a9b1270889ef6956 only.
