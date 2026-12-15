@@ -410,7 +410,7 @@ describe("the tool, on a made-up tree", () => {
     expect(playedText(half)).toContain(`## The rows that say UNKNOWN\n\n${two.id}\n`);
   });
 
-  it("B234, the file: all 27 entries are RULED, 26 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
+  it("B234, the file: all 26 entries are RULED, 25 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's", () => {
     const plan = readPlan();
     const t = playedTable(gameRows(), readTree(), readPapers(), plan);
     expect(t.faults).toEqual([]);
@@ -433,7 +433,11 @@ describe("the tool, on a made-up tree", () => {
     // 29 until the shuffle sounded as Sal's hands do it (stepShuffle of src/sound/system.ts) left the plan: cards.overhand.
     // 28 until the lighter's wheel sounded on the tick the shop's row of the flame turns true (stepLighter of
     // src/sound/things.ts) left the plan: lighter.strike.
-    expect(plan.entries.length).toBe(27);
+    // 27 until the player's sleeve on the felt (stepBrush of src/sound/brush.ts, read from the hands' own slice of the
+    // world) left the plan: felt.brush.
+    expect(plan.entries.length).toBe(26);
+    expect(plan.entries.some((e: { id: string }) => e.id === "felt.brush")).toBe(false);
+    expect(t.rows.find((r: { id: string }) => r.id === "felt.brush").plays.map((p: { file: string }) => p.file)).toEqual(["src/sound/brush.ts"]);
     for (const id of ["cigar.ash", "money.jacket", "money.handle", "keys.handle", "chair.creak", "cigar.draw", "cloth.wool", "cloth.leather", "cloth.satin", "glass.down_felt", "cards.pickup", "money.roll", "table.slap", "cards.overhand"]) {
       expect(plan.entries.some((e: { id: string }) => e.id === id), id).toBe(false);
       expect(t.rows.find((r: { id: string }) => r.id === id).plays.some((p: { file: string }) => p.file === "src/sound/system.ts"), id).toBe(true);
@@ -467,20 +471,20 @@ describe("the tool, on a made-up tree", () => {
     }
     expect(at("peanut.head")).toMatchObject({ units: ["sal", "vince", "donnie"], phase: { sal: 3, vince: 4, donnie: 4 } });
     for (const id of ["cigar.cut", "cigar.light"]) expect(at(id), id).toMatchObject({ unit: "table", phase: 4 });
-    expect(at("felt.brush")).toMatchObject({ unit: "hands", phase: 4 });
-    // The lead's own words stand in the nine entries he gave words for, and in each one's cell (ten until peanut.crunch
+    // felt.brush was here ({ unit: "hands", phase: 4 }, the lead's words of B234) until it was played, Dec 15, 2026.
+    // The lead's own words stand in the entries he gave words for, and in each one's cell (ten until peanut.crunch
     // was played, Dec 15, 2026: his words for it were "`table`, phase 4, as proposed (the peanut is the table's; the kit's
     // table names no mouth)"; the table says the peanut eaten as a row of world.things.happened, his B2860 (3), and the
     // sound system writes the sound from that row).
     const worded = plan.entries.filter((e: { lead?: string }) => e.lead).map((e: { id: string }) => e.id).sort();
-    expect(worded).toEqual(["cigar.cut", "cigar.light", "felt.brush", "peanut.head", "street.car_pass", "street.horn_far", "street.siren_pass"]);
+    expect(worded).toEqual(["cigar.cut", "cigar.light", "peanut.head", "street.car_pass", "street.horn_far", "street.siren_pass"]);
     for (const id of worded) expect(tableRows.find((r) => r[0] === id)![7], id).toContain(`The lead's words (${id === "peanut.head" ? "B267" : "B234"}): `);
     // The counts: every planned row is counted once by phase, and once for each unit it names.
     const c = planCounts(t);
-    expect(c).toMatchObject({ entries: 27, ruled: 27, proposed: 0, unknown: 0 });
-    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(27);
+    expect(c).toMatchObject({ entries: 26, ruled: 26, proposed: 0, unknown: 0 });
+    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(26);
     expect(c.byUnit.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(plan.entries.reduce((a: number, e: unknown) => a + unitsOf(e).length, 0));
-    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 27.`);
+    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 26.`);
     expect(t.played.length + c.ruled).toBe(89);
     expect(file).toContain("PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.");
   });

@@ -31,6 +31,7 @@ import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
 import { stepLighter, stepThings, type ThingSound } from "./things";
+import { stepBrush } from "./brush";
 import { stepWatch } from "./watch";
 import { trimGainOf } from "./levels";
 import { indexOf, quiet, resound, sounding } from "./log";
@@ -411,6 +412,8 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     // The lighter struck (the same file): the shop's one row of its flame, read on every tick.
     stepLighter(world, ctx);
     stepWatch(world, ctx);
+    // The player's sleeve on the felt (src/sound/brush.ts): read from his wrists on every tick.
+    stepBrush(world, ctx);
     stepMarks(world, ctx, options.markSounds ?? MARK_SOUNDS);
     stepTalk(world, ctx, tick);
   },
