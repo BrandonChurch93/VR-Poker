@@ -201,6 +201,17 @@ describe("gate3: the two papers", () => {
     expect(line.status).toBe("fail");
     expect(line.detail).toContain("the measured cost of a frame at 3840x2160");
     expect((g.filmingHoldsLine(full.replace("?gag=use.darts.bull", "")) as Line).detail).toContain("a thing bought and used");
+    // A size named beside the word MEASURED is not a cost; a place kept for a figure is not a finished paper.
+    const named = full.replace("1920x1080: 70 s, MEASURED", "what a frame costs at 1920x1080, and what is MEASURED");
+    expect((g.filmingHoldsLine(named) as Line).detail).toContain("the measured cost of a frame at 1920x1080");
+    expect((g.filmingHoldsLine(full + " @@COST@@") as Line).status).toBe("fail");
+  });
+  it("a bot check that stopped the headless browser is not a measure of the signed-out opening", () => {
+    const wall = { httpStatus: 403, frames: [{ top: true, game: false, title: "Just a moment...", text: "Performing security verification" }] };
+    expect(g.botCheckOf(wall)).toContain("HTTP 403");
+    expect(g.botCheckOf({ httpStatus: 200, frames: [{ top: true, game: false, title: "Sign in", text: "Sign in to continue" }] })).toBeNull();
+    expect(g.botCheckOf({ httpStatus: 200, frames: [{ top: true, game: true, title: "VR Poker", text: "" }] })).toBeNull();
+    expect(g.botCheckOf(null)).toBeNull();
   });
   it("README.md finished: the live address must be the log's own", () => {
     const readme = "VR Poker https://x.example/a npm ci npm run dev npm run still npm run build CREDITS.md MEASURED and UNKNOWN on a real headset";

@@ -165,6 +165,19 @@ export const gripLine = (record, grip) => {
   return r3(PASS, `held ${n.ticksHeld} ticks in its core grip; deepest ${n.deepestMm} mm, thumb ${n.thumbFromSeatMm} mm from its seat, in over ${n.blendTicks} ticks, put down ${n.restFromAimMm} mm from the aim`);
 };
 
+/**
+ * The signed-out check's record (tools/signedout.mjs) when the host's bot check stopped the headless browser before
+ * any page of the site was served: a sentence saying so, else null. Such a run measured the bot check, not the game:
+ * it says nothing of what a visitor is served.
+ */
+export const botCheckOf = (record) => {
+  const top = (record?.frames || []).find((f) => f.top) || (record?.frames || [])[0];
+  if (!top || top.game) return null;
+  const words = `${top.title || ""} ${top.text || ""}`;
+  if (!/Just a moment|security verification|verifies you are not a bot/i.test(words)) return null;
+  return `the host's bot check stopped this machine's headless browser (HTTP ${record.httpStatus ?? "?"}, page title "${short(String(top.title || ""), 40)}")`;
+};
+
 /** A night of tools/lib/gate-night.ts as a line. */
 export const nightLine = (record, seeds, mode) => {
   const nights = (record?.nights || []).filter((n) => n.mode === mode);
@@ -256,6 +269,7 @@ export const readmeFinishedLine = (readme, liveAddress) => {
     ["what is MEASURED", /MEASURED/],
     ["what is UNKNOWN on a real headset", /UNKNOWN[\s\S]{0,400}headset|headset[\s\S]{0,400}UNKNOWN/],
   ];
+  if (/@@[A-Z0-9]+@@/.test(readme)) return r3(FAIL, "README.md is not finished: it holds a place kept for a figure (@@...@@)");
   const missing = wants.filter(([, re]) => !re.test(readme)).map(([n]) => n);
   return missing.length ? r3(FAIL, `README.md lacks ${missing.join(", ")}`) : r3(PASS, `README.md holds all ${wants.length}: ${wants.map(([n]) => n).join(", ")}`);
 };
@@ -302,6 +316,7 @@ export const filmingLine = (text, known, plays = null) => {
  * cards, a thing bought and used); the measured cost of a frame at 1920x1080 and 3840x2160; and what is MEASURED
  * and what is UNKNOWN." A word that is there proves only that the thing is written of, not that it is true.
  */
+const costOf = (size) => ({ test: (text) => String(text).split("\n").some((l) => l.includes(size) && /\b\d+(\.\d+)?\s*(s|seconds)\b/.test(l) && /\bMEASURED\b/.test(l)) });
 export const FILMING_WANTS = [
   ["how to run `capture` at the film tier", /mode=capture[^\n]*tier=film|tier=film[^\n]*mode=capture|--tier film/],
   ["the camera interface", /setCamera\s*\(/],
@@ -309,13 +324,15 @@ export const FILMING_WANTS = [
   ["a gag", /[?&]gag=/],
   ["a hand of chosen cards", /[?&]cards=/],
   ["a thing bought and used", /[?&]gag=buy\.[\s\S]*[?&]gag=use\.|[?&]gag=use\.[\s\S]*[?&]gag=buy\./],
-  ["the measured cost of a frame at 1920x1080", /1920x1080[^\n]*MEASURED|MEASURED[^\n]*1920x1080/],
-  ["the measured cost of a frame at 3840x2160", /3840x2160[^\n]*MEASURED|MEASURED[^\n]*3840x2160/],
+  // One line that holds the size, a figure in seconds and the word MEASURED: a size named beside the word is not a cost.
+  ["the measured cost of a frame at 1920x1080", costOf("1920x1080")],
+  ["the measured cost of a frame at 3840x2160", costOf("3840x2160")],
   ["what is MEASURED", /MEASURED/],
   ["what is UNKNOWN", /UNKNOWN/],
 ];
 export const filmingHoldsLine = (text) => {
   if (!text) return r3(FAIL, "FILMING.md is missing at the repo's root");
+  if (/@@[A-Z0-9]+@@/.test(text)) return r3(FAIL, "FILMING.md is not finished: it holds a place kept for a figure (@@...@@)");
   const missing = FILMING_WANTS.filter(([, re]) => !re.test(text)).map(([n]) => n);
   return missing.length ? r3(FAIL, `FILMING.md lacks ${missing.join(", ")}`) : r3(PASS, `FILMING.md holds all ${FILMING_WANTS.length}: ${FILMING_WANTS.map(([n]) => n).join(", ")}`);
 };
@@ -368,6 +385,13 @@ const sh = (cmd, cmdArgs, { timeout } = {}) => {
   const out = plain((r.stdout || "") + (r.stderr || ""));
   const tail = out.trim().split("\n").filter((l) => l.trim()).slice(-1)[0] || "";
   return { exit: r.status ?? -1, out, tail };
+};
+/** The newest record of tools/signedout.mjs under out/work/host/, or null. */
+const newestSignedOut = () => {
+  const dir = at("out", "work", "host");
+  if (!existsSync(dir)) return null;
+  const files = readdirSync(dir).filter((f) => /^signedout\..*\.json$/.test(f)).map((f) => ({ f, t: statSync(`${dir}/${f}`).mtimeMs })).sort((a, b) => b.t - a.t);
+  return files.length ? json(`${dir}/${files[0].f}`) : null;
 };
 const json = (file) => {
   try {
@@ -573,7 +597,9 @@ export const laterPhase = (phase, ctx) => {
     rmSync(determinismFile, { force: true });
     const determinism = sh("npm", ["run", "-s", "determinism", "--", "--preset", "hand.whole"]);
     const d = determinismLine(determinismFile, { preset: "hand.whole", head, exit: determinism.exit });
-    ctx.say(d.ok, "`determinism`: the whole hand (preset hand.whole), the same hash every time", d.detail);
+    // The tool's own words when it did not run to its end (a page that closed, a take too big to hand over).
+    const didNotRun = determinism.out.split("\n").find((l) => /^Determinism failed to run:/.test(l.trim()));
+    ctx.say(d.ok, "`determinism`: the whole hand (preset hand.whole), the same hash every time", d.ok || !didNotRun ? d.detail : `${d.detail}; the tool said: ${short(didNotRun.trim(), 160)}`);
     // hostcheck --strict: the site's sizes against budgets.site, the headset permission, the sound that ships
     const hostFile = at("out", "work", "hostcheck", "hostcheck.json");
     rmSync(hostFile, { force: true });
@@ -612,7 +638,9 @@ export const laterPhase = (phase, ctx) => {
     else {
       const so = sh("node", ["tools/signedout.mjs"], { timeout: 10 * 60 * 1000 });
       const why = { 0: "the game's page was served and said it is ready", 2: "a wall or an error was served", 3: "the game's page was served and said it failed, or never said it was ready", 1: "the check itself failed" }[so.exit] || "the check did not end";
-      ctx.say(so.exit === 0, "the game opens from the deployed address signed out", `\`node tools/signedout.mjs\` exit ${so.exit}: ${why}. ${short(so.tail, 160)}`);
+      const botCheck = so.exit === 0 ? null : botCheckOf(newestSignedOut());
+      if (botCheck) ctx.none("the game opens from the deployed address signed out", `\`node tools/signedout.mjs\` exit ${so.exit}: ${botCheck}. What a visitor is served is not measured from this machine`);
+      else ctx.say(so.exit === 0, "the game opens from the deployed address signed out", `\`node tools/signedout.mjs\` exit ${so.exit}: ${why}. ${short(so.tail, 160)}`);
       const deployed = /commit[^0-9a-f]{0,12}([0-9a-f]{7,40})/i.exec(so.out);
       if (so.exit === 0 && !(deployed && git("rev-parse", "HEAD").startsWith(deployed[1]))) ctx.none("the deployed address serves this commit", `the signed-out check does not say which commit the address serves${deployed ? ` (it names ${deployed[1]}, HEAD is ${head})` : ""}`);
     }
