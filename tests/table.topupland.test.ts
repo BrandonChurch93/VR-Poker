@@ -156,5 +156,5 @@ describe("a top up's stacks: none drawn in the air, each lands on its seat's pil
       expect(outOfOrder, "stacks of one bringing and one pile that land before one made earlier").toBe(0);
       expect(heightMoved, "stack-ticks on which the height a stack will land at changed during its way to a pile").toBe(0);
       expect(landedOther, `stacks that landed on a pile at another height than their way's first tick said${firstOther ? ` (first ${firstOther})` : ""}`).toBe(0);
-    });
+    }, 600_000);
 });

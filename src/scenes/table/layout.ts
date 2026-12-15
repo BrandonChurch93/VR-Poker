@@ -290,8 +290,9 @@ export const PLACES: Place[] = [
     read: "two banded stacks standing lengthways, middles at pixels (568.5, 815) and (594, 850), the second turned 15 degrees; one roll at pixel (636, 805); the place is the end of the number's leader, between the two stacks",
     parts: [
       // PILES_APART (see there): as read from T, [-0.395, 0.026], [-0.35, 0.088] and the roll [-0.275, 0.008].
-      { kind: "stack", at: [-0.416, 0.026], yaw: deg(90) },
-      { kind: "stack", at: [-0.3295, 0.088], yaw: deg(105) },
+      // The men's resting pads (tests/men.resthands) stand 4 mm outside both, where [-0.416, 0.026] left 1 mm.
+      { kind: "stack", at: [-0.4115, 0.0305], yaw: deg(90) },
+      { kind: "stack", at: [-0.325, 0.088], yaw: deg(105) },
       { kind: "roll", at: [-0.272, 0.008], yaw: 0 },
     ],
   },
@@ -304,10 +305,16 @@ export const PLACES: Place[] = [
     key: 19, id: "money.Donnie", name: "The kid's money", colour: "amber", at: [0.377, 0.02], on: "felt", seat: "Donnie", madeBy: "table", inT: true,
     read: "two banded stacks standing lengthways, middles at pixels (983, 804.5) and (1008.5, 840), the second turned 14 degrees; one roll at pixel (1050, 794); the place is the end of the number's leader. MEASURED: the roll alone lies 3 cm outside the dashed line; the group's place is inside it",
     parts: [
-      // PILES_APART (see there): as read from T, [0.388, 0.07] for the second and the roll [0.462, -0.012].
-      { kind: "stack", at: [0.343, 0.007], yaw: deg(90) },
-      { kind: "stack", at: [0.429, 0.084], yaw: deg(104) },
-      { kind: "roll", at: [0.466, -0.027], yaw: 0 },
+      // PILES_APART (see there): as read from T, [0.343, 0.007] and [0.388, 0.07], the second turned 14 degrees;
+      // the roll is T's. Lengthways as in T and on T's side of his cards, the two side by side. What bounds
+      // them: his resting left hand's pads (tests/men.resthands, B1005 (1)) begin at x 0.45, and the second pile
+      // at [0.429, 0.084] stood 17.7 mm under them (here 9 mm outside, so its turn is 6 degrees); his thrown
+      // cards cross x 0.32 to 0.41 at z -0.11 to 0.03, 84 to 240 mm up (MEASURED, night.later seed 1987, tick
+      // 62395: a pile 27 high at [0.343, -0.0335] had his cards fly through it), so both begin at z 0.007; the
+      // bottle is 11 mm off, the roll 8.5.
+      { kind: "stack", at: [0.324, 0.074], yaw: deg(90) },
+      { kind: "stack", at: [0.406, 0.084], yaw: deg(96) },
+      { kind: "roll", at: [0.462, -0.012], yaw: 0 },
     ],
   },
   {
