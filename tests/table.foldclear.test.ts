@@ -16,6 +16,11 @@
 //   2. none goes further than 60 mm in a tick (STEPS.stepMostM), the way up and down and aside counted;
 //   3. each is drawn where the world has it when its way ends;
 //   4. none that lies at rest is over 1 mm in a thing.
+// A third night for each seed (seen on a trial join with the first table's four piles of the pot, 727536b9,
+// where three rows of the first night went red: a card the player gave up lay on a pile of the pot, flew by
+// the world's own arc and came down 1.4 to 5.6 mm in a pot stack by the discards): the player's five cards are
+// laid by this file on the top of his own highest stack and given up from there, and a die is set down on the
+// first card's way, 80 mm short of its end, where the world's arc has come down to the felt. The same four.
 // Ticks are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers } from "../src/core/config";
@@ -28,6 +33,7 @@ import { drawnOnMove } from "../src/scenes/table/onmove";
 import { discard } from "../src/scenes/table/cards";
 import { kindOf, qTurn, qUnit } from "../src/scenes/table/kinds";
 import { TABLE } from "../src/scenes/table/layout";
+import { groundAt } from "../src/scenes/table/things";
 
 const clock = clockNumbers();
 const MEN: ManName[] = ["Sal", "Vince", "Donnie"];
@@ -97,7 +103,7 @@ const CARD_REACH = Math.hypot(CARD.size[0], CARD.size[2]) / 2;
 const tooNear = (p: Vec3, g: Thing): boolean => Math.hypot(p[0] - g.p[0], p[2] - g.p[2]) <= reachOf(g) + CARD_REACH;
 
 interface Read { ways: number; wayTicks: number; inside: string[]; deepest: number; deepestIn: string; longest: number; over: string[]; notLanded: string[]; lying: string[]; lyingTicks: number; most: number; lift: number; near: number; nearIn: number }
-const readNight = (seed: number, fromRow = false): Read => {
+const readNight = (seed: number, fromRow: boolean | "pile" = false): Read => {
   for (const man of MEN) takeAway.push(registerHandSteps(man, madeUp));
   const night = startNight({ preset: "hand.whole", seed, mode: "capture" });
   const world: World = night.engine.world;
@@ -117,7 +123,27 @@ const readNight = (seed: number, fromRow = false): Read => {
       if (givenAt < 0) {
         const row = list.filter((t) => t.kind === "card" && t.data.seat === "You" && t.data.spot === "row" && t.where === "table" && t.heldBy === null && !t.data.path);
         if (row.length < 5) continue;
+        if (fromRow === "pile") {
+          // The five lie on the top of the player's highest stack, one on another, as cards thrown onto a pile lie.
+          const top = list.filter((t) => t.kind === "stack" && t.id.startsWith("stack.You.") && t.where === "table" && t.heldBy === null && !t.data.path).sort((a, b) => b.p[1] - a.p[1])[0]!;
+          row.forEach((t, i) => { t.p = [top.p[0], top.p[1] + kindOf("stack").size[1] / 2 + CARD.size[1] * (i + 0.5), top.p[2]]; });
+        }
         row.forEach((t, i) => discard(world.things, t, tick, clock, i * 3));
+        if (fromRow === "pile") {
+          const first = row[0]!;
+          const to: [number, number] = [Number(first.data.toX), Number(first.data.toZ)];
+          const far = Math.hypot(to[0] - first.p[0], to[1] - first.p[2]);
+          const die = list.find((g) => g.kind === "die")!;
+          const x = to[0] + ((first.p[0] - to[0]) / far) * 0.08;
+          const z = to[1] + ((first.p[2] - to[1]) / far) * 0.08;
+          die.p = [x, groundAt(x, z).y + kindOf("die").size[1] / 2, z];
+          die.q = [0, 0, 0, 1];
+          die.v = [0, 0, 0];
+          die.w = [0, 0, 0];
+          die.asleep = true;
+          die.where = "table";
+          die.heldBy = null;
+        }
         givenAt = tick;
       } else if (tick > givenAt + 200) break;
     }
@@ -173,8 +199,8 @@ const readNight = (seed: number, fromRow = false): Read => {
 
 describe("a given-up card goes and lies clear of what stands on the felt (B8026, 4 ii)", () => {
   for (const seed of [2, 5, 9]) {
-    for (const fromRow of [false, true]) {
-      const which = fromRow ? "the player's five cards given up from his row" : "the hand as the preset plays it";
+    for (const fromRow of [false, true, "pile"] as const) {
+      const which = fromRow === "pile" ? "the player's five cards given up from the top of his highest stack, a die on the first one's way 80 mm short of its end" : fromRow ? "the player's five cards given up from his row" : "the hand as the preset plays it";
       it(`hand.whole, seed ${seed}, made-up hands, ${which}: no given-up card is over 1 mm in a thing at rest on the table on its way or where it lies, none steps over 60 mm in a tick, and each ends where the world has it`, () => {
         const r = readNight(seed, fromRow);
         const things = new Set(r.inside.map((s) => s.split(" in ")[1]!.split(" at ")[0]));
