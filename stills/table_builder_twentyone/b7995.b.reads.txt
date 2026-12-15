@@ -1,0 +1,27 @@
+B7995 3 (b): LOOKS BEFORE THE NOTE. Second table
+builder. Begun 5:26:07 PM MT. No start in this file.
+u18 MADE 5:25:11 PM MT (named in b7995.a.reads.txt)
+ NOT TOLD: v18 (no file of /tmp by a strip's name
+ was opened; names seen: b7369_check.py, fanstrip.sh,
+ stripchain.sh, stripdraw.sh, stripdraw6.sh,
+ striptake.sh, striptake6561.sh and five .png).
+ /tmp/b7976e.py takes the prints' paths as its
+ arguments. My page tool 91 writes
+ <outdir>/strip.t<tick>.<tag>.<tier>.png.
+LOOKS AT MY OWN PROBE AND PICTURES, NAMED BEFORE
+ u19 grep -n -o -E 'process\.env\.[A-Z_]+' of my
+     tenth print | sort -u -t: -k2 (names of what it
+     reads from the shell), and grep -n -E
+     'ZZ_WIDE|ZZ_SUM' whole lines cut at 170
+ u20 python3: is PIL there; the size in px of
+     /home/user/stills/b7369/strip.s1.png if it
+     stands, else ls of *.png there not holding
+     ".t1" | grep -v -i KEY
+ u21 git ls-tree --name-only 07307998 (the top
+     folder's names) and git ls-tree -l 07307998
+     .gitattributes
+ FORECAST
+ v19 the print runs with ZZ_ALL, ZZ_SEED and ZZ_OUT
+     alone; the others are asked only if set.
+ v20 PIL is there. v21 no name with a space; under
+     40 names.
