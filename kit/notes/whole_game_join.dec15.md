@@ -178,3 +178,6 @@
 ## 1:48 PM Dec 15: n32 run
 - MEASURED: n32 99d370ca73d0: files 220, exit 0 219; tests passed 2103, failed 1, skipped 0, todo 0, expected fail 1; red files so far: shop.flareglow.browser 
 - HELD with offers 5 to 9: the second table offer 10 91d7820b9640 (1:37 PM).
+
+## 2:05 PM Dec 15: n32 run
+- MEASURED: n32 99d370ca73d0: files 248, exit 0 246; tests passed 2434, failed 3, skipped 0, todo 0, expected fail 8; red files so far: shop.flareglow.browser men.pacestep (both red on the top 68f01c26).
