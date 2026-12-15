@@ -1534,3 +1534,17 @@ MISS of mine, said after the commit 78cdef602c8fe9c642e42217a8d7911fdd24c81d (no
 paper stood at 7 lines there against the ruled 6; I committed in the same step that counted it. Two of
 its lines are joined into one in the commit that follows, no word else changed; it is 6 lines now, and
 the notes above that say "6 lines" were wrong for 78cdef60.
+
+## Clock read 5:54:18 PM MT, Dec 14 — (1960) sent at 5:47:18 PM; the watch; the reader's line of 5:53:28 PM
+
+(1960) sent HIGH to the lead, clock read 5:47:18 PM: the headset mark's paper, misses first. My list of
+B8015 is at its end; no word since.
+The watch, MEASURED by ls-remote at 5:50:52 PM and 5:54:14 PM: both tops 07307998cb2e; men de06a74eb0de;
+table 72216020e0bc; sal ff16c96a485b; page-built 0e46adbc9eb7; my scratch branch f5509995bc77: none
+moved. / free 1,688 MB both times; chain 26565 alive; 0 test runs.
+Third reader, LOW, his clock 5:53:28 PM, STATED by him: 199 turns ended; film red 199 of 199; rough red
+11 of 199 (the same eleven turns); B754 headset row FELL ONCE (turn 107); the afterAll hook FELL ONCE
+(turn 122); no second fall of either. Turn 198: rough green 4.62, film red 64.17, reload file 502 s.
+Turn 199: rough green 4.96 (near the bar, green), film red 65.92, reload file 492 s. With his whole:
+rough 200 = 189 green, 11 red; film red 200 of 200. None called MET; an emulator's reading. No new red:
+notes only, no answer owed (B6124 (4)). The count stays 33 against 36.
