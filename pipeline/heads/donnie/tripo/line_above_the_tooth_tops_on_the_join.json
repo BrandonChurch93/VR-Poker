@@ -2,11 +2,11 @@
  "tool": "pipeline/heads/donnie/tripo/line_on_the_join_row.py",
  "reader": "pipeline/heads/donnie/tripo/line_above_the_tooth_tops.py",
  "what": "rough, the laugh's peak from the seat, 26.3 handed to setCamera, 1600x900, box 700,515,885,615: in every column with a tooth's top, the 4 px right above it; counted: the columns where one of those 4 px is under Lum 40. Read on the head file of this line, with the mouth fitted.",
- "headSha256": "ee13497079d48c3b980984961130ce033b2199e864c97cb4fb21f2ea50fe7830",
+ "headSha256": "b30099e6ba44f93a560a5507b6bb1bd4bdd5f98fc2692f4398a3e5b49a64495e",
  "gl": {
   "still": {
    "file": "rough.laugh.png",
-   "sha256": "d1bc38b740ec42b9441b5f4995b28ccedab6efc5d7773b6b330e80747992d645"
+   "sha256": "96558f934c4613b6c5145ee1bab659de6ad7e7798f79a9952e0cbaf38212f25d"
   },
   "pageTreeTheStillWasDrawnIn": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
   "lookJsonSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
@@ -42,10 +42,10 @@
    },
    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
   },
-  "columnsWithATeethsTop": 174,
-  "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 109,
-  "columnsWithALine": 60,
-  "linesDarkPx": 122,
+  "columnsWithATeethsTop": 139,
+  "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 103,
+  "columnsWithALine": 64,
+  "linesDarkPx": 133,
   "columnsWithALineAtX": [
    757,
    758,
@@ -87,6 +87,10 @@
    799,
    800,
    801,
+   840,
+   841,
+   842,
+   843,
    861,
    863,
    864,
@@ -112,7 +116,7 @@
  "ss": {
   "still": {
    "file": "rough.laugh.ss.png",
-   "sha256": "7a359727592af89ef1a30df109deeaa4a56e42aa4a8a3c47539eb4376841276b"
+   "sha256": "74b41c0c5373d3fcff472f24fab1fbe4dbc528ce0748065e20effedf1a92d28f"
   },
   "pageTreeTheStillWasDrawnIn": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
   "lookJsonSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
@@ -148,10 +152,10 @@
    },
    "otherShapes": "every other shape whose name does not begin with eye at 0; the eye shapes as the page had set them"
   },
-  "columnsWithATeethsTop": 175,
+  "columnsWithATeethsTop": 139,
   "columnsWhoseFirstToothLikePxIsNotTheToothsTop": 103,
-  "columnsWithALine": 59,
-  "linesDarkPx": 118,
+  "columnsWithALine": 63,
+  "linesDarkPx": 129,
   "columnsWithALineAtX": [
    758,
    759,
@@ -192,6 +196,10 @@
    798,
    799,
    801,
+   840,
+   841,
+   842,
+   843,
    861,
    863,
    864,
