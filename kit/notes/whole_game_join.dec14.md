@@ -1328,3 +1328,21 @@ the trial's two files change between its parent and today's top); (2) the trial'
 pushed on its scratch branch, on a pipe: `git diff 0743e0b4 a6f6f697 | git apply --check -` (B7918 (2):
 a check, no file changed), then `git status --short | wc -l` (0 awaited). Forecast: (1) UNKNOWN; (2)
 exit 0 if (1) shows no change in the lines the trial touches.
+
+## Clock read 5:29:22 PM MT, Dec 14 — B7998 (3) default: the reload paper, 10 lines; two checks made
+
+Paper: `kit/notes/whole_game_join_tools/b7773/b7998_reload_choice.to_rule.md` (10 lines). / free 1,690 MB.
+The two checks named in 195d193ef2e694702a76dacc9463316a4578bbbe, made after that push, in the standing
+tree: (1) `git diff --stat 0743e0b4 07307998 -- src/core/sampler.ts src/capture/api.ts`: 0 lines, so
+neither file differs between the trial's parent and today's top; (2) `git diff 0743e0b4 a6f6f697 | git
+apply --check -`: exit 0; status 0 lines after; HEAD 07307998cb2e. Forecast (1) UNKNOWN, (2) exit 0 if
+(1) showed no change: MET. This tells that the trial's lines lie on today's top as text; it tells nothing
+of the type check, of any row, or of what is seen.
+Also made: `git diff --stat 0743e0b4 a6f6f697` (api.ts 47, sampler.ts 21; 52 in, 16 out); my prints
+film_turns_b6301 l.396 to 410 and film_rows_scratch_b6268 l.30 to 48; at the top src/core/storage.ts l.1
+to 8 and a grep of drawHeadset in src/capture/api.ts (l.407, l.539, l.908).
+MISSES of mine: (i) the commit 195d193e was made without the reading of references/approved's 15 OK
+before it (rule 3); the status was read after it (0 lines) and the 15 OK is read before this commit; no
+file of that folder was touched; (ii) named and NOT made: the grep of my notes for "B6252 (5)", "M2",
+"B3976", "B3997" (my page and prints held them), red_rows l.40 to 60 and l.100 to 130, the reload test's
+own lines at the top (taken from my page's foot, not read again).
