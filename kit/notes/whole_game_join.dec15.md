@@ -170,3 +170,7 @@
 ## 1:13 PM Dec 15: n32 run; n33 cut behind it
 - MEASURED: n32 99d370ca73d0: files 63, exit 0 63; tests passed 372, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
 - MEASURED: n33 ca4f37005594 = n32 + the third reader offer 12 ffb20239820f (replaces offer 11); three hands files taken as offered; make-parts --check OK, 359 stand-in rows. UNTESTED.
+
+## 1:31 PM Dec 15: n32 run
+- MEASURED: n32 99d370ca73d0: files 133, exit 0 132; tests passed 1071, failed 1, skipped 0, todo 0, expected fail 1; red files so far: shop.flareglow.browser 
+- Mail (1991) to the lead 1:28 PM. STATED by the men: agent/men-sal-offer 482cc4cff holds the record made again; not yet offered.
