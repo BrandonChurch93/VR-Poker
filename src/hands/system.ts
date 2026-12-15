@@ -624,7 +624,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const kPads = (pads || pinched) && grip.thingInBy !== undefined ? smooth(clamp01(st.gripBlend / grip.thingInBy)) : k;
       // (a flat thing in a level hold of its own is not turned over: it comes to the nearest turn that fills the hold's space: grips.ts, flatTurnInto)
       // (and it is turned, level, while it still lies low under the open hand, in the first LEVEL_TURNED_BY of the blend; then it comes up to the fingers and the thumb closes under it. MEASURED with turn and rise together, the left hand, the page's night: the stack's corner swept 4.9 mm through the open thumb)
-      const level = isFlatCore(heldShape) && grip.core !== undefined;
+      const level = isFlatCore(heldShape) && (grip.core !== undefined || grip.level === true);
       const byOutline = wrap || pads || level || fist || pinched;
       m.levelHeld = level;
       m.openFrom = undefined;
