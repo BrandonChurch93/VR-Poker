@@ -1,0 +1,15 @@
+B7989 3 (a): IN THE FIVE TABLE TESTS THAT IMPORT
+handsteps, WHICH LINES HOLDING "pot" BAR THE TICK A
+POT'S PIECE IS DRAWN LEAVING. The table's second
+builder. Written 5:07:27 PM MT, Monday December 14.
+git grep and git show alone on 07307998. No start,
+no checkout, nothing typed in a tree of record.
+ONE SEARCH, NAMED BEFORE IT IS MADE (F5: tests/
+table.handsteps, .touchlate, .touchtick, .turnshort
+and .twonights .test.ts)
+ a1 git grep -n -i 'pot' 07307998 -- F5 | cut -d:
+    -f2,3 | sed 's/tests\/table\.//; s/\.test\.ts//'
+    | tr '\n' ' '
+ FORECAST
+ b1 26 lines (20, 1, 4, 1, 0, as counted before).
+ b2 handsteps' 20 lie in three clusters or fewer.
