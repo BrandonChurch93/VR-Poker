@@ -177,11 +177,12 @@ describe("gate3: the two papers", () => {
     expect(g.filmingNames(text)).toEqual({ presets: ["hand.whole"], gags: ["buy.card"], lines: ["A1.01"] });
   });
   it("FILMING.md holds what the brief asks, or says what it lacks", () => {
-    const full = "?preset=a&seed=1&captions=off&tier=film&line=A1.01&gag=x the camera stands; 30 fps";
+    const full = "?mode=capture&tier=film setCamera(place, aim, fieldOfView) ?line=A1.01 ?gag=buy.card ?gag=use.darts.bull ?cards=As,Kd,10h,9c,2s\n1920x1080: 70 s, MEASURED\n3840x2160: 234 s, MEASURED\nUNKNOWN: a headset";
     expect((g.filmingHoldsLine(full) as Line).status).toBe("pass");
-    const line: Line = g.filmingHoldsLine(full.replace("&captions=off", ""));
+    const line: Line = g.filmingHoldsLine(full.replace("3840x2160: 234 s, MEASURED", "3840x2160: not run"));
     expect(line.status).toBe("fail");
-    expect(line.detail).toContain("captions");
+    expect(line.detail).toContain("the measured cost of a frame at 3840x2160");
+    expect((g.filmingHoldsLine(full.replace("?gag=use.darts.bull", "")) as Line).detail).toContain("a thing bought and used");
   });
   it("README.md finished: the live address must be the log's own", () => {
     const readme = "VR Poker https://x.example/a npm ci npm run dev npm run still npm run build CREDITS.md MEASURED and UNKNOWN on a real headset";

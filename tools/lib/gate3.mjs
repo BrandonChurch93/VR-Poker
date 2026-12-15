@@ -249,7 +249,7 @@ export const readmeFinishedLine = (readme, liveAddress) => {
   const wants = [
     ["the name VR Poker", /VR Poker/],
     ["the live address", liveAddress ? new RegExp(liveAddress.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) : /a^/],
-    ["how to run", /npm (ci|install)[\s\S]*npm run dev|npm run dev/],
+    ["how to run", /npm ci[\s\S]*(npx vite|npm run dev)/],
     ["how to capture", /npm run (still|clip|take)/],
     ["how to build", /npm run build/],
     ["the credits", /CREDITS\.md|Credits/],
@@ -281,16 +281,23 @@ export const filmingLine = (text, known) => {
   return r3(NONE, `${count} names in its addresses are all names of the game (${n.presets.length} presets, ${n.gags.length} gags, ${n.lines.length} lines); nobody opened each address and played it in this run`);
 };
 
-/** What FILMING.md must hold (kit/01-BRIEF.md, What Brandon receives, 4). */
+/**
+ * What FILMING.md must hold, in the words of kit/01-BRIEF.md, What Brandon receives, 4: "how to run `capture` at
+ * the film tier; the camera interface; every event the game can be told to play (a line, a gag, a hand of chosen
+ * cards, a thing bought and used); the measured cost of a frame at 1920x1080 and 3840x2160; and what is MEASURED
+ * and what is UNKNOWN." A word that is there proves only that the thing is written of, not that it is true.
+ */
 export const FILMING_WANTS = [
-  ["the preset of every moment", /preset=/],
-  ["the seed", /seed=/],
-  ["hiding the captions", /captions=/],
-  ["the tier", /tier=/],
-  ["how the cameras are placed", /camera/i],
-  ["the frame rate and resolution", /\b\d+\s*(fps|frames a second)\b|frame rate/i],
-  ["how one named line is played alone", /line=/],
-  ["how one gag is played alone", /gag=/],
+  ["how to run `capture` at the film tier", /mode=capture[^\n]*tier=film|tier=film[^\n]*mode=capture|--tier film/],
+  ["the camera interface", /setCamera\s*\(/],
+  ["a line", /[?&]line=/],
+  ["a gag", /[?&]gag=/],
+  ["a hand of chosen cards", /[?&]cards=/],
+  ["a thing bought and used", /[?&]gag=buy\.[\s\S]*[?&]gag=use\.|[?&]gag=use\.[\s\S]*[?&]gag=buy\./],
+  ["the measured cost of a frame at 1920x1080", /1920x1080[^\n]*MEASURED|MEASURED[^\n]*1920x1080/],
+  ["the measured cost of a frame at 3840x2160", /3840x2160[^\n]*MEASURED|MEASURED[^\n]*3840x2160/],
+  ["what is MEASURED", /MEASURED/],
+  ["what is UNKNOWN", /UNKNOWN/],
 ];
 export const filmingHoldsLine = (text) => {
   if (!text) return r3(FAIL, "FILMING.md is missing at the repo's root");
