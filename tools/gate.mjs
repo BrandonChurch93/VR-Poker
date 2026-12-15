@@ -9,6 +9,7 @@ import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { args } from "./lib/page.mjs";
 import { root, at, git, config } from "./lib/paths.mjs";
+import { laterPhase, lastLine } from "./lib/gate3.mjs";
 import { testsLine, testsRunLine, failedRowsOf, determinismLine, hostcheckLine, captureLine, emulatorFresh, emulatorLine, asItWas, liveLine, partsLine, judgedLine, sectionOf, statusLine } from "./lib/gate2.mjs";
 
 const short = (s, n = 150) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
@@ -92,8 +93,13 @@ const progress = readFileSync(at("kit", "PROGRESS.md"), "utf8");
 const section = (name) => sectionOf(progress, name);
 const lines = [];
 const say = (ok, what, detail) => {
-  lines.push({ ok, what, detail });
+  lines.push({ ok, what, detail, status: ok ? "pass" : "fail" });
   console.log(`${ok ? "PASS" : "FAIL"}  ${what}: ${detail}`);
+};
+// A thing no tool measures (Phases 3 to 8, tools/lib/gate3.mjs): printed as NOT MEASURED, and it counts as not passed.
+const none = (what, detail) => {
+  lines.push({ ok: false, what, detail, status: "none" });
+  console.log(`NOT MEASURED  ${what}: ${detail}`);
 };
 const logged = (what, sectionName, pattern, missing) => {
   const m = pattern.exec(section(sectionName));
@@ -304,82 +310,19 @@ const phase2 = () => {
   line("a status delivered with the blockout", statusLine(progress));
 };
 
-// Phase 7, the whole game (kit/08-BUILD-ORDER.md): "Gate: tests, `determinism`, `hostcheck` and the parts
-// check green; the every-tick hand checks green for every core grip; the scripted whole night plays to its
-// end in `capture`; freeze logged; the game opens from the deployed address signed out." Plus FILMING.md.
-// Reports honestly what still waits on held unit merges rather than faking green on unmerged units.
-const phase7 = () => {
-  const cfg = config();
-  const head = git("rev-parse", "--short", "HEAD");
-  const work = at("out", "work", "gate");
-  mkdirSync(work, { recursive: true });
-  const quiet = (cmd, cmdArgs) => {
-    const r = spawnSync(cmd, cmdArgs, { cwd: root, encoding: "utf8", maxBuffer: 256 * 2 ** 20 });
-    const tail = ((r.stdout || "") + (r.stderr || "")).trim().split("\n").filter((l) => l.trim()).slice(-1)[0] || "";
-    return { exit: r.status ?? -1, tail: tail.replace(/\u001b\[[0-9;]*m/g, "") };
-  };
-  const line = (what, r) => say(r.ok, what, r.detail);
-  // a. The approved pictures.
-  approved();
-  // b. Clean build.
-  run("the build", "npm", ["run", "-s", "build"]);
-  // c. Every test of the repo, and the typecheck.
-  const reportFile = `${work}/phase7.vitest.json`;
-  rmSync(reportFile, { force: true });
-  const tests = quiet("npx", ["vitest", "run", "--reporter=json", `--outputFile=${reportFile}`]);
-  let report = null;
-  try {
-    report = JSON.parse(readFileSync(reportFile, "utf8"));
-  } catch {
-    report = null;
-  }
-  line("every test of the repo, and the typecheck", testsLine(report, tests.exit, quiet("npx", ["tsc", "--noEmit"]).exit, root));
-  // d. Determinism on the whole hand.
-  const determinismFile = at("out", "work", "determinism", "determinism.json");
-  rmSync(determinismFile, { force: true });
-  const determinism = quiet("npm", ["run", "-s", "determinism", "--", "--preset", "hand.whole"]);
-  line("determinism of the whole hand (preset hand.whole): the same hash every time", determinismLine(determinismFile, { preset: "hand.whole", head, exit: determinism.exit }));
-  // e. hostcheck --strict.
-  const hostFile = at("out", "work", "hostcheck", "hostcheck.json");
-  rmSync(hostFile, { force: true });
-  const host = quiet("node", ["tools/hostcheck.mjs", "--strict"]);
-  const changed = (spawnSync("git", ["status", "--porcelain"], { cwd: root, encoding: "utf8" }).stdout || "").split("\n").filter((l) => l.trim()).map((l) => l.slice(3).replace(/^.* -> /, ""));
-  line("hostcheck --strict: the site's sizes, the headset permission and the sound that ships", hostcheckLine(hostFile, { head, strict: true, exit: host.exit, changed }));
-  // f. Parts check: every part passes with zero stand-ins left.
-  const partsFile = `${work}/phase7.parts.json`;
-  rmSync(partsFile, { force: true });
-  const partsRun = quiet("node", ["tools/parts.mjs", "--record", partsFile]);
-  line("the parts check: every part built with no stand-in path left", partsPassLine(partsFile, { exit: partsRun.exit }));
-  // g. Scripted whole hand in capture.
-  const takeFile = `${work}/phase7.hand.whole.s${cfg.seed}.take.json`;
-  rmSync(takeFile, { force: true });
-  const take = quiet("node", ["tools/take.mjs", "--preset", "hand.whole", "--seed", String(cfg.seed), "--out", takeFile]);
-  line("a scripted hand plays to its end in capture", captureLine(takeFile, { preset: "hand.whole", seed: cfg.seed, exit: take.exit }));
-  // h. Every-tick hand checks in the emulator (emulator, not a headset).
-  const trackedRecord = at("tools", "emulator", "records", "emulator_hands.json");
-  const runRecord = `${work}/phase7.emulator_hands.json`;
-  const emulatorFile = emulatorFresh(trackedRecord, head) ? trackedRecord : runRecord;
-  const fresh = emulatorFresh(emulatorFile, head);
-  const emulator = fresh ? { exit: 0 } : existsSync(at("tools", "emulator", "hands-play.mjs")) ? asItWas(trackedRecord, runRecord, () => quiet("node", ["tools/emulator/hands-play.mjs"])) : { exit: -1 };
-  line("every-tick hand checks in the emulator (emulator, not a headset)", emulatorLine(emulatorFile, { head, ran: !fresh, exit: emulator.exit }));
-  // i. FILMING.md at repo root.
-  line("FILMING.md written for Plan 2", filmingDocLine(at("FILMING.md")));
-  // j. Freeze logged in kit/PROGRESS.md.
-  line("Phase 7 freeze logged", freezeLine(progress));
-  // k. Signed-out open from the deployed address.
-  line("the game opens from the deployed address signed out", signedOutLine(progress));
-};
-
+// Phases 3 to 8 (kit/08-BUILD-ORDER.md): tools/lib/gate3.mjs, one line a check in the kit's words. The Phase 7
+// that stood here read a whole hand for the whole night, the log for the signed-out opening and the emulator's
+// record for the core grips; each of those was softer than the kit, and its lines are now in gate3.mjs.
 if (phase === 0) phase0();
 else if (phase === 1) phase1();
 else if (phase === 2) phase2();
-else if (phase === 7) phase7();
+else if (phase >= 3 && phase <= 8 && Number.isInteger(phase)) laterPhase(phase, { say, none, approved, progress, flags: a, partsPassLine, freezeLine });
 else {
   approved();
-  say(false, `phase ${phase}`, "this phase's gate is added to tools/gate.mjs when the phase is reached");
+  say(false, `phase ${phase}`, "the kit has no phase of this number (kit/08-BUILD-ORDER.md: Phases 0 to 8)");
 }
 const failed = lines.filter((l) => !l.ok).length;
-console.log(`Phase ${phase} gate: ${failed ? `FAIL, ${failed} of ${lines.length} lines` : `PASS, ${lines.length} of ${lines.length} lines`}.`);
+console.log(phase >= 3 ? lastLine(phase, lines) : `Phase ${phase} gate: ${failed ? `FAIL, ${failed} of ${lines.length} lines` : `PASS, ${lines.length} of ${lines.length} lines`}.`);
 process.exit(failed ? 1 : 0);
 };
 
