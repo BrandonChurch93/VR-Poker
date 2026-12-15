@@ -1,0 +1,10 @@
+The shuffle sounds as Sal's hands do it: before and after (Dec 15, 2026, Mountain Time). All lines MEASURED in Node unless they say otherwise. How any of it sounds, and a headset: UNKNOWN. Nothing is called MET.
+
+BEFORE (commit c9ce6276): every shuffle sounded cards.riffle on the tick the game said `shuffle_started`, 1 to 4 ticks before Sal's hands started, whichever of his three shuffles they did. cards.overhand was played by nothing. src/sound/plan.json 29 planned; 60 played today.
+AFTER (commit 4d7daf5a): the shuffle's row is written on the tick Sal's `shuffle` starts (stepShuffle, src/sound/system.ts): cards.overhand when the men drew variant 1 ("overhand strips"), cards.riffle for variants 0 and 2. Plan 28; npm run sound:played -- --check exit 0: 89 rows, 61 played today, 28 planned, 0 UNKNOWN.
+With no man taking the shuffle up within one puppet step (4 ticks; a world with no men's engine) the riffle is written at the end of that wait: seed 3, no men, said on tick 3,855, cards.riffle on 3,859.
+Three whole nights, the list read (seeds 1987, 2, 3), before -> after: rows 3,945 / 2,254 / 3,321 both times; end ticks 122,309 / 71,492 / 101,814 both times; every row but the shuffles' equal one for one.
+The shuffles: 23 / 12 / 18 a night, of them cards.overhand 8 / 5 / 6; every shuffle's row 1 to 4 ticks later than before (17 to 67 ms at 60 ticks a second), now on the tick his hands start.
+True peak of each take (ceiling -1 dB): -1.02 / -1.03 / -1.08 dB, held; no fault. Loudness -17.7 / -17.5 / -17.8 LUFS.
+The loader: cards.overhand goes ahead (one file, order 3): files ahead 94 -> 95; it is the 78th file, after the street's four (74th to 77th, unmoved); on a line held to 0.35 files a second the last played file is the 112th at 308,571 ms (was 111th, 305,714). A shuffle due before the 78th file is asked for is asked for at once (the player's demand, B2946 (2)); how late it is then heard on such a line: UNKNOWN.
+Not done, STATED: the long cuts (variant 2) have no take of their own on the list and keep the riffle. The men's own marks inside the shuffle (`riffle` on each stroke) are not used: each take is one whole shuffle.

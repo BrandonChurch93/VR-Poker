@@ -9,7 +9,7 @@
 // drawn in its place. The number of a still is the critics' and Brandon's: this tool prints MADE, never PASS.
 // One drawing at a time. Exit 0 when every asked unit was made, 1 otherwise. --plan prints the rows and draws nothing.
 import { spawnSync } from "node:child_process";
-import { existsSync, statSync } from "node:fs";
+import { existsSync, mkdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { UsageError, main, parse, probe, safeInput, shown, recordOf, writeJson, config, at, root } from "./lib/cli.mjs";
 import { unitStillPlan, unitStillLine } from "./lib/unitstills-plan.mjs";
@@ -41,6 +41,8 @@ const run = async (argv) => {
     return 0;
   }
   const dir = o.out ? join(root, o.out) : at("out", "work", "unitstills");
+  // npm run still writes into a folder that is there: a first run has none yet.
+  mkdirSync(dir, { recursive: true });
   const results = [];
   for (const row of rows) {
     const started = process.hrtime.bigint();

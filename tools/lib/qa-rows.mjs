@@ -1,5 +1,5 @@
 // The 22 rows of "The product" in kit/09-QA-GAUNTLET.md, each with what this machine measured on one commit.
-// Run it as: node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/<top>/phase8.txt [--nightsheet FILE] [--captions FILE,FILE] [--no-browser] [--out DIR]
+// Run it as: node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/<top>/phase8.txt [--nightsheet FILE] [--captions FILE,FILE] [--reading DIR] [--no-browser] [--out DIR]
 //
 // It measures nothing by eye and nothing at the live address. For a row it gathers:
 //   - the lines of a Phase 8 gate run that are the row's own check (given with --gate, read by their names);
@@ -9,8 +9,8 @@
 // measure was red; else NOT MEASURED, which counts as not passed. kit/PROGRESS.md is not written by this tool:
 // the file it makes is what "QA results" would be filled from.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
-import { dirname, resolve } from "node:path";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync, rmSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -112,6 +112,36 @@ export const captionEvidence = (records, head) => {
   return { made: lacks.length === 0, red, lines, lacks };
 };
 
+/** The words a row lacks while nobody has given the reading test's answers (rows 13 and 22). */
+export const READING_LACKS = ["the reading test's answers (kit/07, R8)", "the reading test of row 13"];
+/**
+ * Rows 13 and 22's evidence of the reading test (kit/07, R8), from the records of tools/reading.mjs. Pure.
+ * `key`: reading.key.json (what: "reading"); `reads`: the reading.read.*.json records of that key.
+ * A fresh reviewer's answers alone count: `red` when one holds a wrong or missing word ("a severe fault");
+ * `read` when a fresh reviewer read every frame right. Frames with no fresh reader, a machine's reading, a
+ * record of another commit or a key that is not whole leave the row lacking the answers.
+ */
+export const readingEvidence = (key, reads, head) => {
+  const none = { made: false, read: false, red: false, lines: [], lack: "the reading test's answers (kit/07, R8): no frames of this commit were given" };
+  if (!key || key.what !== "reading") return none;
+  const same = (commit) => {
+    const of = String(commit ?? "");
+    // A record of a tree with changes ("…+changes") is of no commit: its frames may be of other code.
+    return /^[0-9a-f]{7,40}$/.test(of) && Boolean(head) && (String(head).startsWith(of) || of.startsWith(String(head)));
+  };
+  if (!same(key.commit)) return { ...none, lines: [`the reading test's frames of commit ${key.commit ?? "none"} were given: not of this commit, not read`] };
+  const frames = Array.isArray(key.frames) ? key.frames : [];
+  const lines = [`\`node tools/reading.mjs\`: ${frames.length} frame${frames.length === 1 ? "" : "s"} from the seat at the ${key.tier ?? "?"} tier, ${key.pixelsPerDegree ?? "?"} pixels to a degree in the middle (${frames.map((f) => f.what).join("; ")})`];
+  if (key.whole !== true || !frames.length) return { made: false, read: false, red: false, lines, lack: "the reading test's answers (kit/07, R8): the frames are not whole" };
+  const mine = (reads ?? []).filter((r) => r && r.what === "reading.read" && same(r.keyCommit) && Array.isArray(r.lines));
+  const count = (r, v) => r.lines.filter((l) => l.verdict === v).length;
+  for (const r of mine) lines.push(`read by ${r.reader}${r.fresh === true ? ", who says it is fresh (STATED)" : ", not a fresh reviewer: a measure only"}${r.fresh === true ? `: ${count(r, "PASS")} of ${r.lines.length} frames read right, ${count(r, "FAIL")} with a wrong or missing word` : ""}`);
+  const fresh = mine.filter((r) => r.fresh === true);
+  const red = fresh.some((r) => count(r, "FAIL") > 0);
+  const read = !red && fresh.some((r) => r.lines.length === frames.length && count(r, "PASS") === frames.length);
+  return { made: true, read, red, lines, lack: read ? "" : red ? "the reading test (kit/07, R8): a fresh reviewer read a wrong or missing word" : `the reading test's frames are made (${frames.length}) but no fresh reviewer has written down what each says (kit/07, R8)` };
+};
+
 const short = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 /** Runs test files in one vitest project; gives { file: { passed, failed, ran } }. */
@@ -143,7 +173,7 @@ const run = () => {
   const value = (name) => (args.includes(name) ? args[args.indexOf(name) + 1] : "");
   const gateFile = value("--gate");
   if (!gateFile || !existsSync(resolve(root, gateFile))) {
-    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--captions <caption-night records, with commas>] [--no-browser] [--out DIR]");
+    console.error("Usage: node tools/lib/qa-rows.mjs --gate <the printed output of `npm run gate -- --phase 8`> [--nightsheet <nightsheet.json>] [--captions <caption-night records, with commas>] [--reading <the folder of tools/reading.mjs>] [--no-browser] [--out DIR]");
     return 2;
   }
   const noBrowser = args.includes("--no-browser");
@@ -169,6 +199,17 @@ const run = () => {
       return null;
     }
   });
+  // --reading DIR: the folder of tools/reading.mjs (reading.key.json and its reading.read.*.json).
+  const readJson = (f) => {
+    try {
+      return JSON.parse(readFileSync(f, "utf8"));
+    } catch {
+      return null;
+    }
+  };
+  const readingDir = value("--reading") ? resolve(root, value("--reading")) : "";
+  const readingKey = readingDir ? readJson(join(readingDir, "reading.key.json")) : null;
+  const readingReads = readingDir && existsSync(readingDir) ? readdirSync(readingDir).filter((f) => /^reading\.read\..+\.json$/.test(f)).sort().map((f) => readJson(join(readingDir, f))) : [];
   // A record made on an earlier commit is read as this commit's only when git says the game's own files (src,
   // public, config, script) are the same in both: then only papers and tools were committed since.
   const sameGameAs = (commit) => {
@@ -203,6 +244,13 @@ const run = () => {
       const e = captionEvidence(captionRecords.map((r) => (sameGameAs(r?.commit) ? { ...r, commit: head } : r)), head);
       out.lacks = [...out.lacks.filter((l) => l !== "the caption measure over a whole scripted night"), ...e.lacks];
       if (e.lines.length) out.evidence = e.lines.map((l) => short(l, 700));
+      if (e.red) out.verdict = "FAIL";
+    }
+    if (row.n === 13 || row.n === 22) {
+      const as = (c) => (sameGameAs(c) ? head : c);
+      const e = readingEvidence(readingKey ? { ...readingKey, commit: as(readingKey.commit) } : null, readingReads.map((r) => (r ? { ...r, keyCommit: as(r.keyCommit) } : r)), head);
+      out.lacks = [...out.lacks.filter((l) => !READING_LACKS.includes(l)), ...(e.lack ? [e.lack] : [])];
+      if (e.lines.length) out.evidence = [...(out.evidence ?? []), ...e.lines.map((l) => short(l, 700))];
       if (e.red) out.verdict = "FAIL";
     }
     return out;
