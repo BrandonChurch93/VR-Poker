@@ -4,7 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import { createLoader, isFirstNightLine, loadRank, PLAYED_AHEAD, PLAYED_BY_THE_SHOP_ALONE, statsLine, WANTED_HOLD_SECONDS } from "../src/sound/loader";
+import { createLoader, isFirstNightLine, loadRank, PLAYED_AHEAD, PLAYED_BY_A_LOOSE_THING, PLAYED_BY_THE_SHOP_ALONE, statsLine, WANTED_HOLD_SECONDS } from "../src/sound/loader";
 import { bookFromManifest, lineSecondsFrom, lineTimingFrom, readManifest, urlOfFile, urlOfProbe } from "../src/sound/manifest";
 import { FakeAudio, fakeFile, settle } from "../src/sound/testing/fake-audio";
 import { madeUpSite, type SiteOptions } from "../src/sound/testing/night";
@@ -140,8 +140,9 @@ describe("the order of loading", () => {
       ...[1, 2, 3, 4, 5].map((n) => `sfx/cards.deal.${n}`),
       ...[1, 2, 3, 4].map((n) => `sfx/beads.click.${n}`),
       ...[1, 2].map((n) => `sfx/street.car_pass.${n}`),
-      // They keep their place after the first night's lines: glass.clink, which nothing plays yet (src/sound/plan.json),
-      // and catch.palm, which only a thing bought from the shop plays (PLAYED_BY_THE_SHOP_ALONE).
+      // They keep their place after the first night's lines: glass.clink, which only a loose glass plays where it meets
+      // another (PLAYED_BY_A_LOOSE_THING; until Dec 15, 2026 nothing played it), and catch.palm, which only a thing
+      // bought from the shop plays (PLAYED_BY_THE_SHOP_ALONE).
       ...[1, 2, 3].map((n) => `sfx/glass.clink.${n}`),
       ...[1, 2].map((n) => `sfx/catch.palm.${n}`),
       "voice/D2.01",
@@ -163,7 +164,8 @@ describe("the order of loading", () => {
     expect(own.length).toBe(83); // 82 until the lead's B4285 (3), Dec 8, 2026: the row table.fingertap
     const played = own.filter((r) => !planned.has(r.id)).map((r) => r.id);
     expect(played.length).toBeGreaterThan(0);
-    // Seven of them are played by a thing bought from the shop and by nothing else (Dec 15, 2026): they left the
+    // Six of them are played by a thing bought from the shop and by nothing else (Dec 15, 2026; seven until peanut.land
+    // was played by a peanut that lands, too): they left the
     // plan and keep their place after the first night's lines (PLAYED_BY_THE_SHOP_ALONE). The list is held to the
     // code: every line that plays one of them is a hook under src/shop/, and no other played row is so.
     const table = playedTable(gameRows(), readTree()).rows as { id: string; plays: { file: string }[] }[];
@@ -174,7 +176,20 @@ describe("the order of loading", () => {
       expect(PLAYED_AHEAD, id).not.toContain(id);
       expect(loadRank(id, "sound").ahead, id).toBeUndefined();
     }
-    for (const id of played.filter((x) => !PLAYED_BY_THE_SHOP_ALONE.includes(x))) expect(PLAYED_AHEAD, id).toContain(id);
+    // Seventeen more are played where a loose thing lands (THING_SOUNDS of src/sound/things.ts) and by no other line of
+    // the game's own; the shop's hooks may play one beside it (peanut.land). They wait on the player letting a thing go,
+    // so they left the plan and keep their place too (PLAYED_BY_A_LOOSE_THING); asked for, one goes to the front. The
+    // list is held to the code: every line that plays one of them is in src/sound/things.ts or a hook under src/shop/.
+    const looseThing = table.filter((r) => r.plays.some((p) => p.file === "src/sound/things.ts") && r.plays.every((p) => p.file === "src/sound/things.ts" || p.file.startsWith("src/shop/"))).map((r) => r.id);
+    expect([...looseThing].sort()).toEqual([...PLAYED_BY_A_LOOSE_THING].sort());
+    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(17);
+    for (const id of PLAYED_BY_A_LOOSE_THING) {
+      expect(planned.has(id), id).toBe(false);
+      expect(PLAYED_AHEAD, id).not.toContain(id);
+      expect(PLAYED_BY_THE_SHOP_ALONE, id).not.toContain(id);
+      expect(loadRank(id, "sound").ahead, id).toBeUndefined();
+    }
+    for (const id of played.filter((x) => !PLAYED_BY_THE_SHOP_ALONE.includes(x) && !PLAYED_BY_A_LOOSE_THING.includes(x))) expect(PLAYED_AHEAD, id).toContain(id);
     // The street's three are the room's by the lead's B234 and are played on the street's builder's branch
     // (653b3870), which is not in this tree yet: they go ahead by name. Once his code is here they are
     // "played" above and this line still holds.
