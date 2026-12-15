@@ -4,7 +4,8 @@
 # part is the face's COLOUR picture itself: its cheeks hold 0.72 of the forehead's luminance and its jaw 0.80, green over red 0.84 to 0.9.
 # This evens the picture: over the skin, the SLOW part of the luminance (a blur over skin texels only, S texels wide at 1024) is drawn up
 # toward the forehead's level REF by K (gain = (REF / slow) ^ K, never under 1, never over GMAX), and the slow part of each channel's share
-# of the luminance toward the forehead's share by KC. The quick part (pores, creases, the lip's own pink against the skin beside it)
+# of the luminance toward the forehead's share by KC (one number, or three: red, green, blue; the approved blush keeps its green low,
+# 0.88 of the forehead's green over red, and its blue near the forehead's, 0.97: so KC=0,0,1 leaves the pink and takes the orange out). The quick part (pores, creases, the lip's own pink against the skin beside it)
 # is multiplied through, so it stays. WHERE, by the point's place in the head's own space (metres):
 #   Y=y0,y1,y2,y3: nothing over y0, all from y1 down to y2, nothing under y3 (the eyes' band, the sockets and the forehead stay; the neck stays);
 #   CHIN=x0,x1,y0,y1: nothing where |x| < x0 and y < y1 (in part out to x1 and up to y0): the chin's front is what pipeline/mouth/paint_tone.py
@@ -13,15 +14,15 @@
 # What is skin: texels under the head's _PART 0 triangles, times the dark-texel guard of b8020.socket.py (brows, fringe, moustache kept).
 # Pictures only: every accessor stays. Types nothing in a tree. Writes OUT/donnie-head.{film,rough}.scratch.glb, OUT/even.<tier>.png and <out.json>.
 # usage: python3 -B b8020.even.py <out.json> TREE=<tree with pipeline/mouth> IN=<tree with the built pair> OUT=<dir> K=1 KC=0.5 [GMAX=1.5] [S=24]
-#        [Y=-0.012,-0.040,-0.125,-0.150] [CHIN=0.030,0.048,-0.100,-0.112] [Z=-0.085,-0.060] [FORE=0.03,0.035,0.055] [LUM=0.14,0.25]
+#        [Y=-0.012,-0.040,-0.125,-0.150] [CHIN=0.030,0.048,-0.100,-0.112] [Z=-0.085,-0.060] [FORE=0.03,0.035,0.055] [LUM=0.14,0.25] [UP=1 [KCU=1.6]]
 import io, os, sys, json, importlib.util
 import numpy as np, cv2
 from PIL import Image
 fout = sys.argv[1]; arg = dict(a.split("=", 1) for a in sys.argv[2:]); here = os.path.dirname(os.path.abspath(__file__))
 sys.argv = [sys.argv[0], fout, "TREE=" + arg["TREE"], "GAIN=1"]; sp = importlib.util.spec_from_file_location("sock", os.path.join(here, "b8020.socket.py")); S = importlib.util.module_from_spec(sp); sp.loader.exec_module(S); glbio = S.glbio
 fl = lambda k, d: [float(t) for t in arg.get(k, d).split(",")]
-K = float(arg["K"]); KC = float(arg["KC"]); GMAX = float(arg.get("GMAX", "1.5")); SG = float(arg.get("S", "24")); Y = fl("Y", "-0.012,-0.040,-0.125,-0.150"); CHIN = fl("CHIN", "0.030,0.048,-0.100,-0.112"); FORE = fl("FORE", "0.03,0.035,0.055"); Z = fl("Z", "-0.085,-0.060"); LUM = fl("LUM", "0.14,0.25"); W = S.W
-out = {"what": "B8020 4 (iii) mend 9: the lower face's paint evened toward the forehead's", "K": K, "KC": KC, "GMAX": GMAX, "S": SG, "Y": Y, "CHIN": CHIN, "Z": Z, "FORE": FORE, "LUM": LUM, "tiers": {}}; os.makedirs(arg["OUT"], exist_ok=True)
+K = float(arg["K"]); KC = np.array((fl("KC", "0") * 3)[:3]); GMAX = float(arg.get("GMAX", "1.5")); SG = float(arg.get("S", "24")); Y = fl("Y", "-0.012,-0.040,-0.125,-0.150"); CHIN = fl("CHIN", "0.030,0.048,-0.100,-0.112"); FORE = fl("FORE", "0.03,0.035,0.055"); Z = fl("Z", "-0.085,-0.060"); UP = arg.get("UP", "0") == "1"; KCU = float(arg.get("KCU", "1")); LUM = fl("LUM", "0.14,0.25"); W = S.W
+out = {"what": "B8020 4 (iii) mend 9: the lower face's paint evened toward the forehead's", "K": K, "KC": KC.tolist(), "GMAX": GMAX, "S": SG, "Y": Y, "CHIN": CHIN, "Z": Z, "FORE": FORE, "LUM": LUM, "UP": UP, "KCU": KCU, "tiers": {}}; os.makedirs(arg["OUT"], exist_ok=True)
 for tier in ("film", "rough"):
     path = os.path.join(arg["IN"], f"public/assets/men/donnie-head.{tier}.glb"); raw = open(path, "rb").read(); g, b = glbio.load(path); Dr = glbio.read_draw(g, b, "head"); At = Dr["attrs"]
     uv = At["TEXCOORD_0"]; P = At["POSITION"]; part = np.round(At["_PART"][:, 0]).astype(int); idx = np.asarray(glbio.acc(g, b, Dr["prim"]["indices"])).reshape(-1, 3).astype(np.int64); mat = g["materials"][Dr["prim"]["material"]]
@@ -38,8 +39,12 @@ for tier in ("film", "rough"):
     bl = lambda A: cv2.GaussianBlur(A.astype(np.float32), (0, 0), SG * sc).astype(np.float64); den = np.maximum(bl(skin), 1e-4); slow = bl(lum * skin) / den
     sh = np.stack([bl(L[..., i] / np.maximum(lum, 1e-6) * skin) / den for i in range(3)], -1)
     gain = np.clip((REF / np.maximum(slow, 1e-6)) ** K, 1.0, GMAX); cg = (share0 / np.maximum(sh, 1e-6)) ** KC
-    w = np.clip(place * skin, 0, 1); ch = w > 0.004; full = w > 0.98
-    M = L * cg; M = M * (lum / np.maximum(M @ W, 1e-9))[..., None] * gain[..., None]; M = L + w[..., None] * (M - L)
+    w = np.clip(place * skin, 0, 1); full = w > 0.98
+    Mc = L * cg; Mc = Mc * (lum / np.maximum(Mc @ W, 1e-9))[..., None]; M = L + w[..., None] * (Mc * gain[..., None] - L)
+    # UP=1: the share (the hue) is evened above y0 as well, the luminance there is not (tests/world.donnie.sockets.test.ts holds each socket's hue within 2 degrees of its own cheek)
+    wc = np.clip(S.raster(uv, t0, S.ss(Y[3], Y[2], P[:, 1]) * S.ss(Z[0], Z[1], P[:, 2]) * (1 - chin), Wd, H) * skin, 0, 1) if UP else w
+    Mu = L * cg ** KCU; Mu = Mu * (lum / np.maximum(Mu @ W, 1e-9))[..., None]  # KCU: the share's correction there to this power (his sockets are lit redder than his cheeks)
+    M = M + np.maximum(wc - w, 0)[..., None] * (Mu - L); ch = np.maximum(w, wc) > 0.004
     o8 = c8.copy(); o8[ch] = S.enc(M)[ch]; nb = S.save(im, o8); d8 = np.asarray(Image.open(io.BytesIO(nb)).convert("RGB")); Ld = S.lin(d8.astype(np.float64)); ld = Ld @ W
     gr = lambda A, m: round(float(np.median(A[m][:, 1] / np.maximum(A[m][:, 0], 1e-6))), 3)
     o["the forehead: texels, luminance, shares of it (r, g, b)"] = [int(fm.sum()), round(REF, 4), np.round(share0, 4).tolist()]
