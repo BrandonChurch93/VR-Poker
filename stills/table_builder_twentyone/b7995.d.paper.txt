@@ -1,0 +1,11 @@
+B7995 3 (d), 5:40:01 PM MT. By file on 07307998, no start. NOT CAST by first.
+1 Beyond the five, ONE test of record imports one of the three files:
+  tests/table.fansteps.test.ts 97: drawnOnMove from scenes/table/onmove.
+2 handsteps.ts and money.ts beyond the five: NONE FOUND.
+3 Searched (git grep -n -E "scenes/table/(handsteps|money|onmove)['\"]"):
+  89 names beginning tests/table. and 418 other names under tests.
+4 NOT SEARCHED: 367 of the 874 names under tests, not of tests/table.,
+  holding men, man, hand, sal, vince, donnie or KEY: UNKNOWN.
+5 NOT CAUGHT by the words: an import ending in .ts or .js, or one made
+  through another file. Whether hunk b touches drawnOnMove: NOT READ.
+6 Fell: x1 (I said 3 to 15 further), x3 (874, not 868), x4 (onmove).

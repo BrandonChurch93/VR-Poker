@@ -42,3 +42,8 @@ READ, NAMED BEFORE IT IS MADE
     97 alone, cut at 200
  FORECAST
  x4 it asks handsteps, by an import inside a test.
+
+w4 MADE 5:39:45 PM MT; written 5:40:01 PM MT.
+ FELL: x4 (line 97 is a plain import at the file's
+ own level: import { drawnOnMove } from
+ "../src/scenes/table/onmove"; not handsteps).
