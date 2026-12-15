@@ -220,11 +220,14 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     let waited = 0;
     let done = null;
     let totalBefore = null;
+    let shownDown = null;
     const WAIT_MOST = 60 * 60 * hz; // an hour of the game's clock for one hand: a ceiling, in ticks
     for (;;) {
       const s = await look();
       await shutter(s.tick, waited > 0);
       if (totalBefore === null && s.view) totalBefore = s.view.totalDollars;
+      // The showdown's result is in the view from the pot's end until the next hand starts: kept when seen.
+      if (s.view && s.view.showdown && s.view.handNumber === hand) shownDown = s.view.showdown;
       const plan = planOf({ pending: s.pending, view: s.view, things: s.things, anteStacks: config.game.anteStacks, lineRadius, hand });
       if (plan.do === "done") {
         done = s;
@@ -234,7 +237,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       if (plan.do === "stop") throw new Error(plan.why);
       if (plan.do === "wait") {
         if (waited > WAIT_MOST) throw new Error(`the game waited ${waited} ticks on ${plan.why}`);
-        waited += await stepUntilAsked(600);
+        waited += await stepUntilAsked(s.view && (s.view.stage === "showdown" || s.view.stage === "pot") ? 120 : 600);
         continue;
       }
       waited = 0;
@@ -281,16 +284,16 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     const moved = MOVE_KEYS.filter((k) => keysPressed.map((c) => c.toLowerCase()).includes(k) || keysPressed.includes(`Key${k.toUpperCase()}`) || keysPressed.includes(`Digit${k}`));
     record.ticks = { from: before.tick, to: done.tick };
     record.money = { before: totalBefore, after: totalAfter, held: moneyHeld(totalBefore, totalAfter) };
-    record.showdown = done.view.showdown;
+    record.showdown = shownDown;
     record.keysPressed = keysPressed;
     record.moveKeysPressed = moved;
     record.pageErrors = errors;
     record.standInsDrawnAtEnd = done.drawn;
     const played = steps.filter((x) => x.plan).map((x) => x.plan);
     record.played = played;
-    const whole = played.includes("ante") && played.includes("keep all five") && (played.includes("show") || (done.view.showdown && done.view.showdown.endedBy === "everyone_folded"));
+    const whole = played.includes("ante") && played.includes("keep all five") && (played.includes("show") || (shownDown && shownDown.endedBy === "everyone_folded"));
     const good = whole && record.money.held && errors.length === 0 && moved.length === 0;
-    console.log(`  the hand: ${played.join(", ")}; ticks ${before.tick} to ${done.tick}; ended by ${done.view.showdown ? done.view.showdown.endedBy : "UNKNOWN"}${done.view.showdown ? `, won by ${done.view.showdown.winners.join(" and ")}` : ""}`);
+    console.log(`  the hand: ${played.join(", ")}; ticks ${before.tick} to ${done.tick}; ended by ${shownDown ? shownDown.endedBy : "UNKNOWN (the result was not in the view at a read)"}${shownDown ? `, won by ${shownDown.winners.join(" and ")}` : ""}`);
     console.log(`  money: ${totalBefore} dollars before, ${totalAfter} after: ${record.money.held ? "the same sum" : "NOT the same sum"}`);
     console.log(`  keys pressed: ${[...new Set(keysPressed)].join(", ") || "none"}; keys that name a move outright (A, B, D, S, Y, 1 to 5): ${moved.length ? moved.join(", ") : "none"}`);
     console.log(`  page errors: ${errors.length}${errors.length ? `: ${errors[0]}` : ""}`);
