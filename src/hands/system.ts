@@ -612,7 +612,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       m.levelHeld = level;
       m.openFrom = undefined;
       const turn = level ? qSlerp(from.q, flatTurnInto(from.q, as.thingInHand.q), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : from.q;
-      // (how far up into the level hold the thing is: LEVEL_LAID; what is under it: the felt or the rail, and every thing of the table its outline lies over)
+      // (how far up into the level hold the thing is: LEVEL_LAID; what is under it: the felt or the rail, and every flat thing of the table its outline lies over)
       let levelUp = 1;
       if (level && grip.takeAt) {
         const low = add(nextReal.p, rot(nextReal.q, grip.takeAt));
@@ -620,7 +620,10 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         let ground = r <= layout.tableRadius ? layout.feltY + (layout.feltRadius !== undefined && layout.railRise !== undefined && r > layout.feltRadius ? layout.railRise : 0) : 0;
         const mine = outlineOf(low, qMul(nextReal.q, turn), heldShape);
         for (const t of port.near(world, low, mine.far + 0.1, side)) {
-          if (t.id === st.holds || t.where !== "table") continue;
+          // (a thing that lies flat: a thing is laid on the felt, the rail or what lies there, never on what stands.
+          // MEASURED with what stands read too, the page's night: the left hand at rest held the ranking card 1.2 mm
+          // over the top of his roll, and the card lay low under the open fingers for 475 of the 564 ticks of its hold.)
+          if (t.id === st.holds || t.where !== "table" || !t.flat) continue;
           if (outlinesMeet(mine, outlineOf(t.p, t.q, t), LEVEL_LAID.besideM)) ground = Math.max(ground, t.p[1] + t.halfHeight);
         }
         levelUp = smooth(clamp01((low[1] - heldShape.halfHeight - ground - LEVEL_LAID.fromM) / LEVEL_LAID.overM));

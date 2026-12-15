@@ -716,7 +716,10 @@ const padGrip = (side: HandSide, shape: ThingShape): Grip => padGripOf(side, sha
 // nearest of the turns at which it fills the same space (flatTurnInto). Each finger closes until its skin, along its
 // whole length, meets the box. Where the thumb does not come under the thing or fewer than three fingers lie on it
 // (a thing of another size: the table has none), there is no such hold and the generic pinch holds it.
-export const FLAT_GRIPS: Readonly<Record<string, { core: string; at: Vec3; yawDeg: number }>> = { stack: { core: "banded stack", at: [0.0275, -0.015, -0.11], yawDeg: 25 } };
+export const FLAT_GRIPS: Readonly<Record<string, { core: string; at: Vec3; yawDeg: number }>> = {
+  stack: { core: "banded stack", at: [0.0275, -0.015, -0.11], yawDeg: 25 },
+  ranking_card: { core: "ranking card", at: [0.02, -0.015, -0.15], yawDeg: 0 },
+};
 type FlatShape = Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat" | "flatHalf">;
 export const isFlatCore = (shape: Pick<ThingShape, "kind" | "flat" | "flatHalf">): boolean => shape.flat === true && shape.flatHalf !== undefined && shape.kind in FLAT_GRIPS;
 /** The half sizes of a flat thing's box in its own frame. */
@@ -889,9 +892,6 @@ const flagCoreGripNotAuthored = (kind: string): void => {
       break;
     case "keys":
       standIn("hands.grip.car-keys");
-      break;
-    case "ranking_card":
-      standIn("hands.grip.ranking-card");
       break;
     case "house_card":
       standIn("hands.grip.house-card");
