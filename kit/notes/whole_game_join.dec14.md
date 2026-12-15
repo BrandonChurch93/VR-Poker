@@ -1405,3 +1405,18 @@ named first (my miss): vite.config.ts by a grep of its project names, tests/page
 l.150 to 200, my B7918 script whole, `git config user.name`, `git ls-remote` of the scratch name (not
 there), the 4 files' sha256 in the standing tree. One clock read (5:33:16 PM) fell in a combined step
 and is written nowhere else.
+
+## Clock read 5:37:38 PM MT, Dec 14 — B8006 (3): the ONE start made, 5:33:52 to 5:36:59 PM; all six steps exit 0; the tree back at status 0
+
+Before the start, read in its own step at 5:33:52 PM: / 1,689 MB, MemAvailable 6,339 MB, 0 chrome, 0
+test runs, the standing tree status 0 at 07307998, no log of an earlier run.
+Result: `kit/notes/whole_game_join_tools/b7773/b8006_one_start.result.md` (36 lines), the log, the rows'
+print, both jsons and the list of what was written beside it. In short, MEASURED: step 1 exit 0 (0.11
+s); the commit f5509995bc7717c6b0d87b4be304499497bc819f on scratch/joiner-b7998-refused-sentence, pushed,
+HEAD not moved; tsc exit 0 in 9.30 s; tests/copy.seated.test.ts 3 of 3 green in 23.98 s;
+tests/page.test.ts 16 of 16 green in 133.35 s, not cut; step 6 exit 0; the 4 files' hashes as before
+step 1, status 0, head 07307998, dist unchanged; least memory 4,366 MB; / never under 1,689 MB. No red,
+no retry, nothing mended. My forecast: MET in every line. It does not tell that the sentence is drawn
+(no row reaches the new lines' true side); that waits on the still's sitting.
+MISS of mine in this start: none found in the run; in the papers: the script's log line for the commit
+prints the push's "remote:" lines of GitHub into the log (4 lines, harmless, not foreseen).

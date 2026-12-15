@@ -1,0 +1,23 @@
+step3.json tests 3 passed 3 failed 0 pending 0 success true
+  tests/copy.seated.test.ts passed 20.53 s
+    passed 0.00 s the fixed sentences are the same letter for letter
+    passed 8.09 s the line that says where the game stands keeps every spoken line in order and exact copy at line starts (B643)
+    passed 12.43 s the line names the player's cards only from the tick his fifth card has come to rest (B163)
+step4.json tests 16 passed 16 failed 0 pending 0 success true
+  tests/page.test.ts passed 131.49 s
+    passed 3.48 s shows the picture, one main button and two small ones under it, and nothing over the men
+    passed 1.29 s reaches every control with Tab, shows focus on each, opens and closes How to play and Credits, and sits down
+    passed 1.01 s swaps the stand-in still for the game's frame when the game says it has drawn the first view
+    passed 1.13 s on a phone: the picture and one sentence, and nothing that looks playable
+    passed 1.22 s with no WebGL, with the game's own start code: the picture and one sentence
+    passed 1.79 s after a start that throws, and after a load that fails: the picture and one sentence
+    passed 2.13 s when the browser cannot decode the game's sound: the picture and one sentence naming the browsers the game is made for
+    passed 0.86 s in capture mode the page stays the bare picture
+    passed 2.14 s ?stats=1 writes the frame time from the frames it is given, and is not there without it
+    passed 1.36 s ?mode=probe ends in text to copy, reached by keyboard, and says the emulator is not a headset
+    passed 0.00 s the summary and the texts are pure functions of the frame stamps
+    passed 0.00 s B2821 (1): lobby still commit check fails when the still's commit differs from the page's
+    passed 71.12 s B2353 (2): on a live night, frozen tick 0 draws once before Sit down and again only on resize; stats and probe draw as before
+    passed 18.05 s B2353 (2): Sit down button becomes enabled on the rough tier in headless Chromium within bound
+    passed 21.35 s B2633 (2) Road 2: WebGL context lost before the first loop tick holds and enables Sit down on restore, or ends busy with a note if the hold timer expires
+    passed 4.55 s B2633 (2) Road 3: an uncaught throw at the first draw is caught, notes the failure under the picture, ends busy, and still logs to console

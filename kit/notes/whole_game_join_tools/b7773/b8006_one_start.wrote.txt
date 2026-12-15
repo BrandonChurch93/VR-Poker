@@ -1,0 +1,32 @@
+== wrote.commit
+/home/user/workspace/VR-Poker/.git/logs/refs/heads/scratch/joiner-b7998-refused-sentence
+/home/user/workspace/VR-Poker/.git/logs/refs/remotes/origin/scratch/joiner-b7998-refused-sentence
+/home/user/workspace/VR-Poker/.git/objects/0b/6465eaea05f1933371a0dff928849358366d72
+/home/user/workspace/VR-Poker/.git/objects/1c/cef382475870f9546a5f7d802bd9c55584d00e
+/home/user/workspace/VR-Poker/.git/objects/1f/00a01888a87ed7a80d84308008027112ab3921
+/home/user/workspace/VR-Poker/.git/objects/2d/47cd8dfbdc1ebeaa71dd79758d541ca1bf457b
+/home/user/workspace/VR-Poker/.git/objects/52/79db33eb0dbb6474f2032841bcc850de1aeb55
+/home/user/workspace/VR-Poker/.git/objects/b4/2fd515574045a13e2cc34ebdc769518b356023
+/home/user/workspace/VR-Poker/.git/objects/c3/acee9185c37b19e1d5156664b2193c7850e31c
+/home/user/workspace/VR-Poker/.git/objects/f0/423cc7642e6c57e4b86c6e6f6ad6356a35c8d5
+/home/user/workspace/VR-Poker/.git/objects/f4/629ebb1b69d2f3bcf997afe4613a5859337598
+/home/user/workspace/VR-Poker/.git/objects/f5/509995bc7717c6b0d87b4be304499497bc819f
+/home/user/workspace/VR-Poker/.git/refs/heads/scratch/joiner-b7998-refused-sentence
+/home/user/workspace/VR-Poker/.git/refs/remotes/origin/scratch/joiner-b7998-refused-sentence
+== wrote.2
+/home/user/.npm/_logs/2026-12-15T00_34_09_185Z-debug-0.log
+== wrote.3
+/home/user/.npm/_logs/2026-12-15T00_34_18_774Z-debug-0.log
+/home/user/.perplexity/ds/19/97c9478e70b7a7e4701f8dfad91e79daf876ba/bin/asi_exec
+== wrote.4
+/home/user/.cache/dconf/user
+/home/user/.config/google-chrome-for-testing/Crash Reports/settings.dat
+/home/user/.npm/_logs/2026-12-15T00_34_42_797Z-debug-0.log
+/home/user/workspace/VR-Poker/node_modules/.vite/vitest/da39a3ee5e6b4b0d3255bfef95601890afd80709/results.json
+/tmp/.execution_flusher.log
+== wrote.6
+/home/user/workspace/VR-Poker/index.html
+/home/user/workspace/VR-Poker/src/core/world.ts
+/home/user/workspace/VR-Poker/src/main.ts
+/home/user/workspace/VR-Poker/src/ui/page/page.ts
+/tmp/.external_execution_events/tmpcm9ufv0a.json
