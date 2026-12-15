@@ -1,11 +1,13 @@
 // WHAT A USED THING SHOWS (kit/13-SHOP.md, section 5): the lighter's flame, the hairspray's mist and its soft ball
 // of fire through the flame, the camera's flash, the firecrackers going off where they lie, the extinguisher's
-// white blast and the cloud it leaves. Nothing here draws: this file says, from the world and the tick alone,
+// white blast and the cloud it leaves, the bottle rocket's fire while it climbs, its pop and its smoke. Nothing here draws: this file says, from the world and the tick alone,
 // which flat pieces there are, where, how wide and how thin; src/shop/uses3d.ts puts them in the room.
 //
 // READ FROM THE WORLD ALONE, as the card and the flare are (a take is played back by another night's systems,
 // whose own engine never saw the take's presses):
 //   world.shop.lighterLit, world.shop.blast, world.shop.flashTick   the shop's own rows (src/shop/engine.ts);
+//   world.shop.rocket    the shop's word of a launched rocket (src/shop/rocket.ts): its fire, pop and smoke are laid
+//                        on the path that word gives, on the ticks it gives;
 //   world.sound.events   the night's sound rows: the shop asks for `spray.burst`, `spray.stream` (a loop under one
 //                        key, with its stop row), `fire.ball`, `crackers.string`, `crackers.single` and
 //                        `rocket.launch` on the tick of the use (src/shop/items.ts), each with the place of its
@@ -17,15 +19,21 @@
 // NOT HERE (said, not hidden): no light falls on the room, the men or the hands from any of these (the flare's
 // light is the world light's; these are small or short); frost, soot and wet on a man and his hair are his own
 // model's (world.shop.marks, world.shop.hair: no man's drawer reads them yet); a thing the blast hits is not
-// frosted; nothing jumps when the string goes off (the table is the one writer of world.things). The cloud of the
+// frosted; nothing jumps when the string goes off and the rocket knocks into nothing (the table is the one writer
+// of world.things). The cloud of the
 // extinguisher hangs before the horn where the extinguisher is NOW: the world keeps no place of the blast, so a
 // tank carried off within the three seconds takes its thinning cloud along.
 import { config, type ShowcaseConfig } from "../core/config";
 import type { SoundEvent, Thing, Vec3, World } from "../core/world";
 import { BLAST_CLOUD_CLEAR_SECONDS, hash01 } from "./flare";
-import { inTheRoom, workingEnd } from "./things";
+import { ROCKET_FLIGHT, rocketPoseAt, shopRocketOf, type ShopRocket } from "./rocket";
+import { axisOfThing, inTheRoom, pointOfThing, WORKING_END, workingEnd } from "./things";
 
-/** One flat piece, as src/shop/pieces3d.ts takes it: `picture` 0 the soft spot, 1 the lumpy one; `adds` its light or covers. */
+/**
+ * THE COLOURS OF THE FIRES ARE LINEAR NUMBERS, as the drawn shape takes them (the flare gives its own through
+ * THREE.Color, which makes them linear). Until Dec 15, 2026 the fires here were written as screen numbers and read
+ * pale: an orange of 1, 0.5, 0.1 is drawn as a cream. An orange is 1, 0.2, 0.02 here.
+ * One flat piece, as src/shop/pieces3d.ts takes it: `picture` 0 the soft spot, 1 the lumpy one; `adds` its light or covers. */
 export type PutPiece = (name: string, x: number, y: number, z: number, size: number, alpha: number, r: number, g: number, b: number, picture: 0 | 1, adds: boolean) => void;
 
 /** The seconds and sizes of what is shown. Each is a number of this builder's (Dec 15, 2026), the lead's to move. */
@@ -69,10 +77,26 @@ export const USES_LOOK = {
   cloudSheets: 5,
   cloudWideM: 0.7,
   cloudAlpha: 0.34,
+  /**
+   * The bottle rocket: its fire behind it while it climbs to the pop (how long the fire is, how wide), the puffs
+   * of smoke it leaves on its way (one every so many seconds, each seen so long), and the pop at the top of its
+   * path: its light, then the puff that hangs there.
+   */
+  rocketFireM: 0.16,
+  rocketFireWideM: 0.075,
+  rocketGlowM: 0.5,
+  rocketGlowAlpha: 0.34,
+  rocketTrailPuffs: 6,
+  rocketTrailEverySeconds: 0.08,
+  rocketTrailWideM: 0.15,
+  rocketPopSeconds: 0.12,
+  rocketPopWideM: 0.3,
+  rocketPopPuffSeconds: 1.5,
+  rocketPopPuffWideM: 0.3,
 } as const;
 
 /** How many pieces one frame can hold at the most: for the shape that draws them. */
-export const USES_MOST_PIECES = 5 + USES_LOOK.sprayPuffs + (USES_LOOK.fireLobes + 3) + 3 + 2 * USES_LOOK.stringPops + 4 + USES_LOOK.blastPuffs + USES_LOOK.cloudSheets + 8;
+export const USES_MOST_PIECES = 5 + USES_LOOK.sprayPuffs + (USES_LOOK.fireLobes + 3) + 3 + 2 * USES_LOOK.stringPops + 4 + USES_LOOK.blastPuffs + USES_LOOK.cloudSheets + (4 + USES_LOOK.rocketTrailPuffs) + 8;
 
 /** How far back in the night's sound rows a use is looked for: the longest of what is shown, and a held stream. */
 export const USES_LOOK_BACK_SECONDS = 60;
@@ -165,8 +189,20 @@ export interface UsesShown {
   pops: number;
   blast: boolean;
   cloud: number;
+  /** The rocket: 1 while its fire burns, the pop's light as it falls from 1 to 0 after, else 0. */
+  rocket: number;
 }
-const shown: UsesShown = { flame: false, spray: false, fire: 0, flash: 0, pops: 0, blast: false, cloud: 0 };
+const shown: UsesShown = { flame: false, spray: false, fire: 0, flash: 0, pops: 0, blast: false, cloud: 0, rocket: 0 };
+
+/** The tick of the rocket's pop, at the top of its path (src/shop/rocket.ts, ROCKET_FLIGHT.popSeconds), never past its flight's end. */
+export const rocketPopTick = (r: Readonly<ShopRocket>, hz: number): number => Math.min(r.until, r.since + Math.round(ROCKET_FLIGHT.popSeconds * hz));
+
+/** Where the rocket's motor burns on `tick` and which way its fire goes, by the shop's word alone. */
+export const rocketFireAt = (r: Readonly<ShopRocket>, tick: number): { at: Vec3; toward: Vec3 } => {
+  const pose = rocketPoseAt(r as ShopRocket, tick);
+  const as = { kind: "bottle_rocket", p: pose.p, q: pose.q } as unknown as Thing;
+  return { at: pointOfThing(as, WORKING_END.bottle_rocket.at), toward: axisOfThing(as, WORKING_END.bottle_rocket.toward) };
+};
 
 /** The tick each cracker of a string goes off, counted from the string's own tick: uneven, as a string is. */
 export const stringPopTick = (stringTick: number, i: number, hz: number): number => {
@@ -182,7 +218,7 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
   const hz = c.clock.tickHz;
   const L = USES_LOOK;
   shown.flame = shown.spray = shown.blast = false;
-  shown.fire = shown.flash = shown.pops = shown.cloud = 0;
+  shown.fire = shown.flash = shown.pops = shown.cloud = shown.rocket = 0;
   if (!world || !world.shop || !Number.isFinite(now)) return shown;
   const lamp = clamp01(Number(world.room?.lamp?.level ?? 1));
   const grey = 0.3 + 0.7 * lamp;
@@ -196,11 +232,11 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
     const lean = (hash01(step, 23) - 0.5) * 0.004;
     const [x, y, z] = flameAt;
     const h = L.flameHighM * w;
-    put("shop.lighter.glow", x, y + h * 0.5, z, L.flameGlowM, L.flameGlowAlpha * w, 1, 0.62, 0.25, 0, true);
-    put("shop.lighter.flame.root", x, y + h * 0.12, z, L.flameWideM * 0.55, 0.7, 0.35, 0.5, 1, 0, true);
-    put("shop.lighter.flame.outer", x + lean * 0.5, y + h * 0.42, z, L.flameWideM, 0.9, 1, 0.5, 0.1, 0, true);
-    put("shop.lighter.flame.inner", x + lean * 0.5, y + h * 0.36, z, L.flameWideM * 0.62, 0.95, 1, 0.9, 0.6, 0, true);
-    put("shop.lighter.flame.tip", x + lean, y + h * 0.8, z, L.flameWideM * 0.6, 0.6, 1, 0.42, 0.06, 0, true);
+    put("shop.lighter.glow", x, y + h * 0.5, z, L.flameGlowM, L.flameGlowAlpha * w, 1, 0.3, 0.06, 0, true);
+    put("shop.lighter.flame.root", x, y + h * 0.12, z, L.flameWideM * 0.55, 0.7, 0.1, 0.2, 1, 0, true);
+    put("shop.lighter.flame.outer", x + lean * 0.5, y + h * 0.42, z, L.flameWideM, 0.9, 1, 0.2, 0.02, 0, true);
+    put("shop.lighter.flame.inner", x + lean * 0.5, y + h * 0.36, z, L.flameWideM * 0.62, 0.95, 1, 0.7, 0.3, 0, true);
+    put("shop.lighter.flame.tip", x + lean, y + h * 0.8, z, L.flameWideM * 0.6, 0.6, 1, 0.15, 0.01, 0, true);
   }
 
   const rows = lookBack(world, now, hz);
@@ -265,13 +301,13 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
           // Whole for most of its time, then quickly out.
           const burn = 1 - u * u * u;
           shown.fire = burn;
-          put("shop.hairspray.fire.glow", cx, cy, cz, wide * 2.2, 0.3 * burn, 1, 0.45, 0.12, 0, true);
+          put("shop.hairspray.fire.glow", cx, cy, cz, wide * 2.2, 0.3 * burn, 1, 0.18, 0.02, 0, true);
           for (let i = 0; i < L.fireLobes; i++) {
             const a = hash01(i + 5, rows.fire.tick) * Math.PI * 2 + age * 2.2 * (hash01(i, 71) - 0.5);
             const r = wide * 0.3 * hash01(i + 19, rows.fire.tick);
-            put(`shop.hairspray.fire.lobe.${i}`, cx + Math.cos(a) * r * toward[2] , cy + Math.sin(a) * r, cz - Math.cos(a) * r * toward[0], wide * (0.5 + 0.3 * hash01(i + 9, rows.fire.tick)), 0.75 * burn, 1, 0.42 + 0.2 * hash01(i, 3), 0.08, 1, true);
+            put(`shop.hairspray.fire.lobe.${i}`, cx + Math.cos(a) * r * toward[2] , cy + Math.sin(a) * r, cz - Math.cos(a) * r * toward[0], wide * (0.5 + 0.3 * hash01(i + 9, rows.fire.tick)), 0.75 * burn, 1, 0.14 + 0.16 * hash01(i, 3), 0.015, 1, true);
           }
-          put("shop.hairspray.fire.core", cx, cy, cz, wide * 0.55, burn, 1, 0.93, 0.7, 0, true);
+          put("shop.hairspray.fire.core", cx, cy, cz, wide * 0.55, burn, 1, 0.75, 0.35, 0, true);
         }
         // The smoke it leaves: it rises and thins. Nothing catches fire.
         const s = clamp01((age - L.fireSeconds * 0.45) / (L.fireSmokeSeconds - L.fireSeconds * 0.45));
@@ -303,8 +339,8 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
     if (age < L.popSeconds) {
       const v = 1 - age / L.popSeconds;
       shown.pops += 1;
-      put(`${name}.light`, x, y + 0.01, z, L.popWideM * (0.7 + 0.6 * hash01(seed, 5)), 0.6 + 0.4 * v, 1, 0.9, 0.6, 0, true);
-      put(`${name}.glow`, x, y + 0.01, z, L.popWideM * 3, 0.22 * v, 1, 0.6, 0.25, 0, true);
+      put(`${name}.light`, x, y + 0.01, z, L.popWideM * (0.7 + 0.6 * hash01(seed, 5)), 0.6 + 0.4 * v, 1, 0.75, 0.35, 0, true);
+      put(`${name}.glow`, x, y + 0.01, z, L.popWideM * 3, 0.22 * v, 1, 0.3, 0.05, 0, true);
     }
     const s = age / L.popPuffSeconds;
     put(`${name}.puff`, x + (hash01(seed, 13) - 0.5) * 0.03, y + 0.02 + 0.16 * s, z + (hash01(seed, 17) - 0.5) * 0.03, 0.03 + L.popPuffWideM * s, 0.3 * (1 - s) * Math.min(1, s * 8), 0.72 * grey, 0.7 * grey, 0.68 * grey, 1, false);
@@ -331,6 +367,48 @@ export const usePieces = (world: Readonly<World>, now: number, put: PutPiece, c:
     const whereItLay = rows.single.source === "firecracker";
     if (at && whereItLay) pop("shop.firecracker.pop", at[0], at[1], at[2], (now - rows.single.tick) / hz, rows.single.tick);
     else if (at) pop("shop.firecracker.pop", at[0] * 0.8, Math.max(at[1], c.seat.tableHeightM) + 0.25, at[2] * 0.8, (now - rows.single.tick) / hz, rows.single.tick);
+  }
+
+  // ---- the bottle rocket: its fire while it climbs, the smoke it leaves, the pop at the top of its path ----
+  // "A whistle, a pop": it climbs under its own fire to the pop and falls from there with none (src/shop/rocket.ts).
+  const rocket = shopRocketOf(world);
+  if (rocket && now > rocket.since) {
+    const popTick = rocketPopTick(rocket, hz);
+    if (now < popTick) {
+      const { at, toward } = rocketFireAt(rocket, now);
+      const w = 0.8 + 0.4 * hash01(step, 131);
+      const long = L.rocketFireM * w;
+      shown.rocket = 1;
+      put("shop.bottle_rocket.fire.glow", at[0], at[1], at[2], L.rocketGlowM, L.rocketGlowAlpha * w, 1, 0.2, 0.02, 0, true);
+      put("shop.bottle_rocket.fire.outer", at[0] + toward[0] * long * 0.6, at[1] + toward[1] * long * 0.6, at[2] + toward[2] * long * 0.6, L.rocketFireWideM * 1.3 * w, 0.9, 1, 0.16, 0.01, 0, true);
+      put("shop.bottle_rocket.fire.inner", at[0] + toward[0] * long * 0.3, at[1] + toward[1] * long * 0.3, at[2] + toward[2] * long * 0.3, L.rocketFireWideM, 0.95, 1, 0.45, 0.08, 0, true);
+      put("shop.bottle_rocket.fire.core", at[0], at[1], at[2], L.rocketFireWideM * 0.6, 1, 1, 0.8, 0.45, 0, true);
+    }
+    // The smoke: one puff left behind every so often while the fire burns, where the motor was then; each widens and thins.
+    const every = Math.max(1, Math.round(L.rocketTrailEverySeconds * hz));
+    const newest = Math.floor(Math.min(now, popTick) / every);
+    for (let i = 0; i < L.rocketTrailPuffs; i++) {
+      const born = (newest - i) * every;
+      if (born <= rocket.since) break;
+      const u = (now - born) / (every * L.rocketTrailPuffs);
+      if (u < 0 || u >= 1) continue;
+      const was = rocketFireAt(rocket, born).at;
+      put(`shop.bottle_rocket.smoke.${(newest - i) % L.rocketTrailPuffs}`, was[0], was[1] + 0.03 * u, was[2], 0.03 + L.rocketTrailWideM * u, 0.5 * (1 - u), 0.74 * grey, 0.72 * grey, 0.7 * grey, 1, false);
+    }
+    // The pop, where the rocket is on its tick: a short light, then a puff that hangs and thins.
+    const age = (now - popTick) / hz;
+    if (age >= 0 && age < L.rocketPopPuffSeconds) {
+      const at = rocketPoseAt(rocket, popTick).p;
+      if (age < L.rocketPopSeconds) {
+        const v = 1 - age / L.rocketPopSeconds;
+        shown.rocket = v;
+        put("shop.bottle_rocket.pop.glow", at[0], at[1], at[2], L.rocketPopWideM * 3, 0.45 * v, 1, 0.3, 0.05, 0, true);
+        put("shop.bottle_rocket.pop.light", at[0], at[1], at[2], L.rocketPopWideM * (0.6 + 0.4 * v), 0.6 + 0.4 * v, 1, 0.75, 0.35, 0, true);
+        put("shop.bottle_rocket.pop.core", at[0], at[1], at[2], L.rocketPopWideM * 0.4, 1, 1, 0.9, 0.6, 0, true);
+      }
+      const s = age / L.rocketPopPuffSeconds;
+      put("shop.bottle_rocket.pop.puff", at[0], at[1] + 0.1 * s, at[2], 0.06 + L.rocketPopPuffWideM * s, 0.36 * (1 - s) * Math.min(1, s * 10), 0.72 * grey, 0.7 * grey, 0.68 * grey, 1, false);
+    }
   }
 
   // ---- the extinguisher's blast, and the cloud that hangs until it clears ----

@@ -128,7 +128,7 @@ describe("through the game: the shop names it, the table makes it and sends it a
       for (const h of w.things.happened) if (h.id === cracker.id) said.push(`${h.what} on ${h.on} at ${h.speed.toFixed(2)} @${w.tick}`);
       for (const id of w.shop.gone) gone.push(`${id} @${w.tick}`);
       if (bang === null && w.shop.bangTick !== null && w.shop.bangTick >= letGo) bang = w.shop.bangTick;
-      const shown: UsesShown = { flame: false, spray: false, fire: 0, flash: 0, pops: 0, blast: false, cloud: 0 };
+      const shown: UsesShown = { flame: false, spray: false, fire: 0, flash: 0, pops: 0, blast: false, cloud: 0, rocket: 0 };
       Object.assign(shown, usePieces(w, w.tick, () => true, config));
       pops = Math.max(pops, shown.pops);
     }
