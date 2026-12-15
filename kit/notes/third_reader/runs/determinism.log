@@ -1,0 +1,14 @@
+
+> vr-poker@0.0.0 determinism
+> node tools/determinism.mjs
+
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+PASS  ticks one at a time and in one group: 97 ticks, state 93567f4d99f1 and 93567f4d99f1 (274 characters)
+PASS  a take made twice on two fresh loads: 240 ticks, 34,713 characters, sha256 8fec524b2f73a435a2e93e5fa3bf33cf27a68aa04e2026beaff39a0cf9a92436 and 8fec524b2f73a435a2e93e5fa3bf33cf27a68aa04e2026beaff39a0cf9a92436
+PASS  frame 33 after frame 20 equals frame 33 on a fresh load: tier rough, 640x360, PNG ea0d417b1261 and ea0d417b1261
+PASS  frame 33 at the end of a run equals the frame drawn alone: tier rough, 640x360, run 30 to 33, PNG ea0d417b1261 and ea0d417b1261
+PASS  frame 33 drawn twice in a row: tier rough, 640x360, PNG ea0d417b1261 and ea0d417b1261
+PASS  frames 20 and 33 are different pictures: tier rough, 640x360, so the comparison is not of two blank frames
+Determinism: every check passed in 14 s. Record: out/work/determinism/determinism.json

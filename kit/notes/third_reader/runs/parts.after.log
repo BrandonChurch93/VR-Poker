@@ -1,0 +1,29 @@
+
+> vr-poker@0.0.0 parts
+> node tools/parts.mjs
+
+PASS  the register: parts/PARTS.json, 1838 rows, every row in the shape of src/core/CONTRACT.md, section F
+FAIL  sal: 294 of 398 parts pass; 104 in state stand-in
+FAIL  vince: 174 of 263 parts pass; 89 in state stand-in
+FAIL  donnie: 189 of 274 parts pass; 85 in state stand-in
+FAIL  room: 0 of 17 parts pass; 17 in state stand-in
+FAIL  table: 28 of 30 parts pass; 2 in state stand-in
+FAIL  hands: 12 of 27 parts pass; 15 in state stand-in
+FAIL  shop: 0 of 38 parts pass; 38 in state stand-in
+FAIL  code: 4 of 7 parts pass; 3 in state stand-in
+FAIL  sound: 760 of 784 parts pass; 24 in state stand-in
+      sal.material.clay: its state is stand-in
+      sal.material.cloth: its state is stand-in
+      sal.material.hair: its state is stand-in
+      sal.material.eyes: its state is stand-in
+      sal.light.lamp-light: its state is stand-in
+      sal.light.neon-light: its state is stand-in
+      sal.light.smoke: its state is stand-in
+      sal.body: its state is stand-in
+      sal.head: its state is stand-in
+      sal.face-shapes: its state is stand-in
+      sal.clothes: its state is stand-in
+      sal.skeleton: its state is stand-in
+      and 365 more (--show N prints more; all are in the record)
+PASS  flags in src: 115 stand-in calls, every id in the register
+Parts: FAIL, 1461 of 1838 parts pass. Record: out/work/parts/parts.all.json

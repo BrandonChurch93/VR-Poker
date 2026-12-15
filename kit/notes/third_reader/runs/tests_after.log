@@ -1,0 +1,68 @@
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.men.heads.test.ts > each man joined with his built head > Vince: with his look on the player, his eyes aim at the player's seat
+MEASURED Vince, looking at the player, ticks 600 to 834: the reader's gaze point lies 0.000 m at most from the seat's eyes; while the look is held (34 steps) the eyeballs' +z stands 0.19 to 0.60 degrees off the line to them, and 0.52 to 0.60 with the reader's darts of the eyes stopped (34 steps); 11.68 to 11.84 in his glances away (6 steps)
+
+stdout | tests/scene.men.heads.test.ts > each man joined with his built head > Donnie: with his look on the player, his eyes aim at the player's seat
+MEASURED Donnie, looking at the player, ticks 600 to 834: the reader's gaze point lies 0.000 m at most from the seat's eyes; while the look is held (34 steps) the eyeballs' +z stands 0.14 to 0.82 degrees off the line to them, and 0.14 to 0.35 with the reader's darts of the eyes stopped (34 steps); 11.47 to 11.59 in his glances away (6 steps)
+
+stdout | tests/scene.men.heads.test.ts > a missing head file is said aloud: no built body with a plain ball > a head's meshes cast unless the head's file says they cast none (real loaders, each head and tier)
+Vince's heads: film {"draws":4,"cast":1,"carriesTheWord":true}, rough {"draws":4,"cast":1,"carriesTheWord":true}
+
+ ✓  unit  tests/scene.men.heads.test.ts (12 tests) 3380ms
+     ✓ Vince, film: no stand-in ovoid is left, the head hangs on the mount, and the reader drives it  325ms
+     ✓ a head's meshes cast unless the head's file says they cast none (real loaders, each head and tier)  2337ms
+ ✓  unit  tests/room.shapes.test.ts (7 tests) 1737ms
+     ✓ keep the rough set inside the share of the budget the room builder proposed  434ms
+     ✓ are placed by draw() from the world alone: the same world gives the same picture whatever was drawn before  1150ms
+ ✓  unit  tests/tools.checks.test.ts (18 tests) 7995ms
+     ✓ runs patches twice against a copy of the picture and keeps a record and a history  934ms
+     ✓ names every row of the Measures table and answers wrong usage with exit 2  448ms
+     ✓ checks a register on disk: a unit fails while a part is a stand-in, a flag is left or a pixel is flagged  3369ms
+     ✓ makes a pack of files only, under neutral names, with the key outside it  2561ms
+     ✓ answers wrong usage with exit 2  564ms
+ ✓  unit  tests/sound.parts.test.ts (26 tests) 539ms
+ ✓  unit  tests/livesound.played.test.ts (17 tests) 1531ms
+     ✓ every line of the kit or the script that PLAYED.md names for a row holds that row's id (run npm run sound:played when this fails)  332ms
+     ✓ B234, the file: all 68 entries are RULED, 67 by B234 and peanut.head by B267 (the manager's call M60), the three of the street are the room's in Phase 4, and the counts in PLAYED.md are the tool's  337ms
+ ✓  unit  tests/room.build.test.ts (3 tests) 182ms
+ ✓  unit  tests/config.test.ts (19 tests) 125ms
+ ✓  unit  tests/tools.gate.test.ts (31 tests) 40ms
+ ✓  unit  tests/shop.kinds.test.ts (3 tests) 20ms
+stdout | tests/scene.sal.played.test.ts > the table from the game to Sal's body file > every thing the puppet's system can make Sal do is a row of PLAYED.md, once: each action and variant, each look, the tell, each act and each answer
+MEASURED 154 rows of the game in src/scenes/sal/built/PLAYED.md: 80 action rows, 6 looks, 1 tell, 34 acts, 33 answers
+
+stdout | tests/scene.sal.played.test.ts > the table from the game to Sal's body file > SKIPPED with no body file at /home/user/workspace/VR-Poker/public/assets/men/sal-body.film.glb. With it: each of the file's performances is a row once, and PLAYED.md, cigar.json, seconds.json, and puff.json are what the tool gives for this file
+MEASURED 143 performances in the file; 154 rows of the game: 55 PLAYS, 26 UNKNOWN, 73 NONE; 4 performance(s) move the cigar
+
+stdout | tests/scene.sal.played.test.ts > the seconds of Sal's actions > an action he picks on his own takes the performance's seconds when the caller says it is Sal's and which variant; with no such word, and for Vince and for Donnie, it takes the stand-in's seconds as before
+MEASURED the seconds of the 9 actions he picks on his own, the stand-in's and then the drawn performance's: sip #0 2.20 s -> 4.20 s; sip #1 2.20 s -> 5.00 s; sip #2 2.20 s -> 3.87 s; puff his cigar #0 2.00 s -> 2.93 s; puff his cigar #1 2.00 s -> 3.60 s; puff his cigar #2 2.00 s -> 3.07 s; square the deck #0 1.20 s -> 2.93 s; shoot his cuffs #0 1.60 s -> 2.93 s; smooth his jacket #0 1.60 s -> 2.93 s; fix his hair #0 1.40 s -> 1.40 s; fix his hair #1 1.40 s -> 1.40 s; fix his hair #2 1.40 s -> 1.40 s; play with his chain #0 1.60 s -> 2.93 s; drum the rail #0 1.20 s -> 2.93 s; eat a peanut #0 1.80 s -> 2.93 s
+
+ ✓  unit  tests/scene.sal.played.test.ts (7 tests) 105ms
+stdout | tests/men.test.ts > the men: stepped like a puppet, and never still > a man's state changes only on a puppet step, on every tick of the three nights
+MEASURED night 1987, 114162 ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, 0; changes of his face's row between two puppet steps 507
+MEASURED night 2, 67300 ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, 0; changes of his face's row between two puppet steps 292
+MEASURED night 3, 96654 ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, 0; changes of his face's row between two puppet steps 383
+
+stdout | tests/men.test.ts > the men: what they do > a line whose act is an action of the table (laughing, leaning in, a small nod) has the man do it on the step read: the step he begins the line on; for a laugh whose line is a row of the table of beats, the first step at or after the line's first tick + the row's startAt
+ACT NOT DONE seed 2, tick 55544, Donnie, line D2.78, act "laugh": the game has him at look at his cards, an action of the game, ticks 55532 to 55612
+ACT NOT DONE seed 3, tick 55520, Sal, line D2.10, act "laugh": the game has him at shuffle, an action of the game, ticks 55372 to 55600
+ACT NOT DONE seed 3, tick 78420, Sal, line D2.38, act "laugh": the game has him at shuffle, an action of the game, ticks 78416 to 78644
+ACT READ ON ITS ROW'S STEP seed 3, Sal, line D2.10, act "laugh": read on tick 55520, 12 ticks after the step the line was first seen on; done false
+ACT READ ON ITS ROW'S STEP seed 3, Sal, line D2.38, act "laugh": read on tick 78420, 4 ticks after the step the line was first seen on; done false
+MEASURED (seeds 1987, 2, 3, silent lengths): 10 lines with an act begun, the act done on the step it is read on (the line's first; a laugh on a row of the table of beats, the row's own first step) in 7, not done in 3, of them with no action of the game on that step 0.
+
+stdout | tests/men.test.ts > the men: what they do > the men look at the player more when his hand moves than when he sits still
+MEASURED looks at the seat on puppet steps in 40 s, the hand still / moving: 572 / 807 over all steps, 261 / 496 outside his own rows
+
+ ✓  unit  tests/men.test.ts (27 tests) 172047ms
+     ✓ the same seed gives the same poses at every puppet step, and another seed gives others  6575ms
+     ✓ the men look at the player more when his hand moves than when he sits still  569ms
+     ✓ put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a night by a tick  134847ms
+
+ Test Files  11 passed (11)
+      Tests  170 passed (170)
+   Start at  07:36:05
+   Duration  174.91s (transform 4.71s, setup 0ms, import 7.31s, tests 187.70s, environment 1ms)
+
