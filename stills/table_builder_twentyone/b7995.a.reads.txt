@@ -1,0 +1,26 @@
+B7995 3 (a): DO THE FIVE TESTS, MY PROBE OR MY PAGE
+TOOL ASK ANYTHING OF pipeline/ OR references/ BY
+PATH. The table's second builder. Written 5:20:28 PM
+MT, Monday December 14. By file; no start.
+LOOKS, NAMED BEFORE THEY ARE MADE (F5 the five
+tests; a search prints name and line number alone,
+but for my own two tools, whose lines are printed
+cut at 170)
+ u1 git grep -n -E 'pipeline|references' 07307998
+    -- F5 vite.config.ts package.json 'vitest*'
+    'tsconfig*.json' | cut -d: -f2,3 | tr '\n' ' '
+ u2 grep -n -E 'pipeline|references'
+    /home/user/probes/zz_potcast.print10.test.ts
+    /home/user/probes/still-strip-pot.mjs | cut
+    -c1-170 | head -20
+ u3 grep -n -E "^import|spawn|execFile|tools/|
+    public/|out/|kit/|audio/"
+    /home/user/probes/still-strip-pot.mjs | cut
+    -c1-170 | head -40
+ FORECAST
+ v1 no line of the five tests names either folder.
+ v2 no line of my two tools names either folder.
+ v3 package.json or vite.config.ts names pipeline
+    on a line or more.
+ v4 my page tool leans on a tool under tools/ of
+    the tree it stands in.
