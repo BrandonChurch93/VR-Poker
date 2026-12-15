@@ -3641,3 +3641,26 @@ Four stills in hand; 15 sums OK before and after. Looked once; judged
 nothing.
 Next, by file: where the crossing lies.
 Root 1,870 MB. No bar MET. By pgrep nothing runs.
+
+## Mail on B7834 2 (c): at least five tests of record would turn under a repainted head, not one (my B7792_1 miss), words committed before sending, 5:12 PM MT Dec 14
+
+(147 words by wc -w)
+
+Second builder, 5:11 PM MT Dec 14, on B7834 2 (c): a miss of mine that
+changes a number already mailed. Found in the read for B7988 3 (b), by git
+alone, tree 0743e0b4e; no start.
+
+MISS. My B7792_1 (10:02 AM) and two mails said ONE test of record would
+turn under a repainted head. I counted only the 25 files that hold the name
+donnie-head. By git grep 57 more reach a head file by a built name. Four of
+those, read today, would turn under any head whose bytes change, by sha256:
+tests/scene.men.holds.test.ts l.59, l.60; tests/join.portraits.test.ts
+l.31; tests/ui.portraits.test.ts l.107; tests/pipeline.mouth.bytes.test.ts
+l.74, l.75. So AT LEAST FIVE turn, not one. The other 53: NOT READ.
+
+Their kept records: holds.measured.json, lips.measured.json,
+portraits.json, pipeline/mouth/built/bytes.json. The 12 lines follow;
+roll-up by 5:45 PM.
+
+Root free 1,868 MB. No bar MET. Nothing named, offered or laid. By pgrep
+nothing runs.
