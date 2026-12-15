@@ -13,3 +13,30 @@ and .twonights .test.ts)
  FORECAST
  b1 26 lines (20, 1, 4, 1, 0, as counted before).
  b2 handsteps' 20 lie in three clusters or fewer.
+
+a1 MADE 5:07:31 PM MT; written 5:07:48 PM MT.
+ FELL, written before anything further: b2 (the 20
+ of handsteps lie in five clusters, not three: 26;
+ 249 to 250; 283 to 293; 338 to 346; 356 to 364).
+ b1 STOOD (26: handsteps 26, 249, 250, 283, 285,
+ 286, 287, 289, 293, 338, 339, 341, 343, 344, 345,
+ 346, 356, 361, 363, 364; touchlate 25; touchtick
+ 5, 23, 39, 220; turnshort 6).
+READS, NAMED BEFORE THEY ARE MADE (on 07307998, each
+line cut at 240)
+ a2 tests/table.handsteps.test.ts lines 24 to 27,
+    244 to 296 and 334 to 366
+ a3 tests/table.touchlate.test.ts lines 23 to 26
+ a4 tests/table.touchtick.test.ts lines 4 to 6, 21
+    to 24, 37 to 40 and 216 to 224
+ a5 tests/table.turnshort.test.ts lines 5 to 7
+ FORECAST
+ b3 handsteps 283 to 293 is of the stamp of a pot's
+    pieces (nth, of, top), not of a drawn tick.
+ b4 handsteps 338 to 364 measures a night with a
+    made-up giver that answers steps for a pot: no
+    piece there goes by aloneSteps.
+ b5 no line of the 26 bars the tick a piece of a
+    pot that goes ALONE is drawn leaving.
+ b6 touchlate, touchtick and turnshort hold the
+    word in comments or in a kind's name alone.
