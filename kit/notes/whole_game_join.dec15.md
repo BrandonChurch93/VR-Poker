@@ -90,3 +90,7 @@
 ## 7:38 AM MT
 - n12 run (88738e93) at 7:37 AM, MEASURED: 67 of 136 files, 64 exit 0; 612 passed, 5 failed. Red files so far: tests/men.pacestep 2 (same on the top), tests/world.donnie.eyewhite 2 (same on the top), tests/world.donnie.forehead-r240.browser 1 (film row, timed out at 120 s; the file is the top's own and was in no run of mine before: on the top UNKNOWN until run there).
 - Cut behind it: scratch/joiner-n15-candidate 7d1f7f67 = n14 b13d5370 + Donnie's head mend 6 3f0d11bef; untested. A headset: UNKNOWN.
+
+## 7:56 AM MT
+- n12 run (88738e93) at 7:55 AM, MEASURED: 114 of 136 files, 110 exit 0; 1,108 passed, 6 failed. Red files: tests/men.pacestep 2, tests/world.donnie.eyewhite 2, tests/scene.donnie.mouth-inside 1 (all three the same on the top), tests/world.donnie.forehead-r240.browser 1 (on the top UNKNOWN; to be run alone, then on the top).
+- Second table took offer 5 (4e62a6ca) back at 7:48 AM (STATED: tests/table.loosesteps 0 of 1). Cut: scratch/joiner-n16-candidate 6d41f493 = n15 + third reader's offer 7 9d77740152; untested. A headset: UNKNOWN.
