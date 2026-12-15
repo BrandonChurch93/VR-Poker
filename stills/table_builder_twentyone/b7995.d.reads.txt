@@ -1,0 +1,25 @@
+B7995 3 (d): SEARCH BEFORE THE PAPER. Second table
+builder. Begun 5:38:47 PM MT. No start. On 07307998.
+LEFT OUT, said before: under tests/, every name not
+beginning tests/table. that holds men, man, hand,
+sal, vince, donnie (any case) or KEY: not searched,
+not opened. Their count is read from names alone.
+SEARCHES, NAMED BEFORE THEY ARE MADE (name and line
+number alone)
+ w1 R="scenes/table/(handsteps|money|onmove)['\"]"
+    git grep -n -E "$R" 07307998 -- 'tests/table.*'
+    | cut -d: -f2,3
+ w2 the same on tests with tests/table.* and the
+    names said above left out by exclude pathspecs
+ w3 counts by names: git ls-tree -r --name-only
+    07307998 -- tests | wc -l; of tests/table.*; of
+    the names left out (grep -v '^tests/table\.' |
+    grep -c -i -E 'men|man|hand|sal|vince|donnie|
+    KEY')
+ FORECAST
+ x1 w1: the five and 3 to 15 further names of
+    tests/table.*; money or onmove in 2 or more of
+    them.
+ x2 w2: 0 to 3 names.
+ x3 w3: 868 names; 183 left out, as b7982.b said,
+    or a few more by the three players' names.
