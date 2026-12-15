@@ -1098,8 +1098,10 @@ const buildLoosePrint = (): THREE.Group => {
   const paper = mat(0xf1ede2, 0.62, 0.0);
   const film = mat(PRINT_FILM.colour, PRINT_FILM.roughness, 0.0);
   addMesh(g, new THREE.BoxGeometry(0.088, 0.00006, 0.107), back, [0, 0.00003, 0]);
-  addMesh(g, new THREE.BoxGeometry(0.088, 0.00038, 0.107), paper, [0, 0.00025, 0]);
-  const picture = addMesh(g, new THREE.BoxGeometry(0.079, 0.00006, 0.079), film, [0, 0.00047, -0.0535 + 0.0045 + 0.0395]);
+  // The paper's top is 0.2 mm under the window's: at 0.06 mm the paper cut the window in a 320 by 180 film still
+  // (MEASURED Dec 15, 2026: the bare window read 217,187,160 there against 75,74,49 at 1280 by 720).
+  addMesh(g, new THREE.BoxGeometry(0.088, 0.00024, 0.107), paper, [0, 0.00018, 0]);
+  const picture = addMesh(g, new THREE.BoxGeometry(0.079, 0.0002, 0.079), film, [0, 0.0004, -0.0535 + 0.0045 + 0.0395]);
   picture.name = "shop.print.picture";
   // The paper takes the lamp's shadow (a hand over it shades it, as it shades the picture's field laid on it) and
   // casts none of its own: half a millimetre lying flat. Taking the shadow is also what lets a resting print stand
