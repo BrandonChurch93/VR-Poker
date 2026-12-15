@@ -1,0 +1,658 @@
+{
+ "by": "src/sound/testing/playedshop.mjs",
+ "counts": {
+  "PLAYED": {
+   "all": 45,
+   "shop": 40,
+   "music": 5
+  },
+  "MADE, NOT PLAYED": {
+   "all": 3,
+   "shop": 3,
+   "music": 0
+  },
+  "PLAYED BY THE CODE, NO FILE": {
+   "all": 0,
+   "shop": 0,
+   "music": 0
+  },
+  "NOT MADE, NOT PLAYED": {
+   "all": 1,
+   "shop": 1,
+   "music": 0
+  }
+ },
+ "theGamesOwnPlayedByAHookOfTheShop": [
+  {
+   "id": "peanut.land",
+   "part": "sound.peanut.land",
+   "plays": [
+    "src/shop/items.ts:169",
+    "src/shop/items.ts:304",
+    "src/shop/temper.ts:221",
+    "src/shop/temper.ts:318"
+   ],
+   "plannedInPLAYEDmd": true
+  },
+  {
+   "id": "hit.slap",
+   "part": "sound.hit.slap",
+   "plays": [
+    "src/shop/items.ts:133",
+    "src/shop/temper.ts:308"
+   ],
+   "plannedInPLAYEDmd": true
+  },
+  {
+   "id": "hit.pat",
+   "part": "sound.hit.pat",
+   "plays": [
+    "src/shop/items.ts:142",
+    "src/shop/temper.ts:312"
+   ],
+   "plannedInPLAYEDmd": true
+  },
+  {
+   "id": "hit.head_pat",
+   "part": "sound.hit.head_pat",
+   "plays": [
+    "src/shop/items.ts:151"
+   ],
+   "plannedInPLAYEDmd": true
+  },
+  {
+   "id": "hit.body",
+   "part": "sound.hit.body",
+   "plays": [
+    "src/shop/items.ts:173",
+    "src/shop/items.ts:182",
+    "src/shop/items.ts:289",
+    "src/shop/items.ts:359"
+   ],
+   "plannedInPLAYEDmd": true
+  },
+  {
+   "id": "hair.ruffle",
+   "part": "sound.hair.ruffle",
+   "plays": [
+    "src/shop/items.ts:148",
+    "src/shop/items.ts:155"
+   ],
+   "plannedInPLAYEDmd": true
+  },
+  {
+   "id": "catch.palm",
+   "part": "sound.catch.palm",
+   "plays": [
+    "src/shop/items.ts:182",
+    "src/shop/items.ts:327",
+    "src/shop/items.ts:348"
+   ],
+   "plannedInPLAYEDmd": true
+  }
+ ],
+ "rows": [
+  {
+   "id": "menu.pick",
+   "part": "sound.menu.pick",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/menu.ts:129"
+   ],
+   "stops": []
+  },
+  {
+   "id": "menu.tap",
+   "part": "sound.menu.tap",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/menu.ts:198",
+    "src/shop/menu.ts:234",
+    "src/shop/menu.ts:255",
+    "src/shop/menu.ts:287",
+    "src/shop/menu.ts:293"
+   ],
+   "stops": []
+  },
+  {
+   "id": "shop.under",
+   "part": "sound.shop.under",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/buying.ts:418",
+    "src/shop/buying.ts:585"
+   ],
+   "stops": []
+  },
+  {
+   "id": "shop.slide",
+   "part": "sound.shop.slide",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/buying.ts:612"
+   ],
+   "stops": []
+  },
+  {
+   "id": "darts.board",
+   "part": "sound.darts.board",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:313"
+   ],
+   "stops": []
+  },
+  {
+   "id": "darts.wall",
+   "part": "sound.darts.wall",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:323"
+   ],
+   "stops": []
+  },
+  {
+   "id": "darts.bounce",
+   "part": "sound.darts.bounce",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:327"
+   ],
+   "stops": []
+  },
+  {
+   "id": "ball.floor",
+   "part": "sound.ball.floor",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:339"
+   ],
+   "stops": []
+  },
+  {
+   "id": "ball.table",
+   "part": "sound.ball.table",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:341"
+   ],
+   "stops": []
+  },
+  {
+   "id": "ball.wall",
+   "part": "sound.ball.wall",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:342"
+   ],
+   "stops": []
+  },
+  {
+   "id": "ball.head",
+   "part": "sound.ball.head",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:356"
+   ],
+   "stops": []
+  },
+  {
+   "id": "coins.break",
+   "part": "sound.coins.break",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:364"
+   ],
+   "stops": []
+  },
+  {
+   "id": "coins.scatter",
+   "part": "sound.coins.scatter",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:365"
+   ],
+   "stops": []
+  },
+  {
+   "id": "coins.single",
+   "part": "sound.coins.single",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:368"
+   ],
+   "stops": []
+  },
+  {
+   "id": "camera.shot",
+   "part": "sound.camera.shot",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:380"
+   ],
+   "stops": []
+  },
+  {
+   "id": "camera.charge",
+   "part": "sound.camera.charge",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:382"
+   ],
+   "stops": []
+  },
+  {
+   "id": "camera.print",
+   "part": "sound.camera.print",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:381"
+   ],
+   "stops": []
+  },
+  {
+   "id": "tape.buttons",
+   "part": "sound.tape.buttons",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:409",
+    "src/shop/items.ts:425"
+   ],
+   "stops": []
+  },
+  {
+   "id": "tape.load",
+   "part": "sound.tape.load",
+   "group": "shop",
+   "verdict": "NOT MADE, NOT PLAYED",
+   "fileIsReal": false,
+   "plays": [],
+   "stops": []
+  },
+  {
+   "id": "tape.hiss",
+   "part": "sound.tape.hiss",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:411"
+   ],
+   "stops": [
+    "src/shop/engine.ts:721",
+    "src/shop/engine.ts:809",
+    "src/shop/items.ts:436",
+    "src/shop/items.ts:460"
+   ]
+  },
+  {
+   "id": "spray.burst",
+   "part": "sound.spray.burst",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:477"
+   ],
+   "stops": []
+  },
+  {
+   "id": "spray.stream",
+   "part": "sound.spray.stream",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:479"
+   ],
+   "stops": [
+    "src/shop/items.ts:630"
+   ]
+  },
+  {
+   "id": "spray.shake",
+   "part": "sound.spray.shake",
+   "group": "shop",
+   "verdict": "MADE, NOT PLAYED",
+   "fileIsReal": true,
+   "plays": [],
+   "stops": []
+  },
+  {
+   "id": "fire.ball",
+   "part": "sound.fire.ball",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:495"
+   ],
+   "stops": []
+  },
+  {
+   "id": "flare.strike",
+   "part": "sound.flare.strike",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:514"
+   ],
+   "stops": []
+  },
+  {
+   "id": "flare.burn",
+   "part": "sound.flare.burn",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:519"
+   ],
+   "stops": [
+    "src/shop/items.ts:639"
+   ]
+  },
+  {
+   "id": "crackers.fuse",
+   "part": "sound.crackers.fuse",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:526"
+   ],
+   "stops": []
+  },
+  {
+   "id": "crackers.string",
+   "part": "sound.crackers.string",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:527"
+   ],
+   "stops": []
+  },
+  {
+   "id": "crackers.single",
+   "part": "sound.crackers.single",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:536"
+   ],
+   "stops": []
+  },
+  {
+   "id": "rocket.launch",
+   "part": "sound.rocket.launch",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:542"
+   ],
+   "stops": []
+  },
+  {
+   "id": "rocket.skitter",
+   "part": "sound.rocket.skitter",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:543"
+   ],
+   "stops": []
+  },
+  {
+   "id": "ext.pin",
+   "part": "sound.ext.pin",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:553"
+   ],
+   "stops": []
+  },
+  {
+   "id": "ext.start",
+   "part": "sound.ext.start",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:563"
+   ],
+   "stops": []
+  },
+  {
+   "id": "ext.blast",
+   "part": "sound.ext.blast",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:565"
+   ],
+   "stops": [
+    "src/shop/engine.ts:726",
+    "src/shop/engine.ts:818",
+    "src/shop/engine.ts:822",
+    "src/shop/items.ts:558"
+   ]
+  },
+  {
+   "id": "ext.end",
+   "part": "sound.ext.end",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:559"
+   ],
+   "stops": []
+  },
+  {
+   "id": "ext.down",
+   "part": "sound.ext.down",
+   "group": "shop",
+   "verdict": "MADE, NOT PLAYED",
+   "fileIsReal": true,
+   "plays": [],
+   "stops": []
+  },
+  {
+   "id": "clip.on",
+   "part": "sound.clip.on",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:587"
+   ],
+   "stops": []
+  },
+  {
+   "id": "clip.buzz",
+   "part": "sound.clip.buzz",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:595"
+   ],
+   "stops": [
+    "src/shop/items.ts:653"
+   ]
+  },
+  {
+   "id": "clip.cut",
+   "part": "sound.clip.cut",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:669"
+   ],
+   "stops": [
+    "src/shop/items.ts:675"
+   ]
+  },
+  {
+   "id": "clip.off",
+   "part": "sound.clip.off",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:601"
+   ],
+   "stops": []
+  },
+  {
+   "id": "tonic.open",
+   "part": "sound.tonic.open",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:614"
+   ],
+   "stops": []
+  },
+  {
+   "id": "tonic.splash",
+   "part": "sound.tonic.splash",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:739"
+   ],
+   "stops": []
+  },
+  {
+   "id": "tonic.grow",
+   "part": "sound.tonic.grow",
+   "group": "shop",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:748",
+    "src/shop/items.ts:762",
+    "src/shop/items.ts:775"
+   ],
+   "stops": []
+  },
+  {
+   "id": "drop.can_floor",
+   "part": "sound.drop.can_floor",
+   "group": "shop",
+   "verdict": "MADE, NOT PLAYED",
+   "fileIsReal": true,
+   "plays": [],
+   "stops": []
+  },
+  {
+   "id": "radio.last_kiss_goodnight",
+   "part": "sound.radio.last_kiss_goodnight",
+   "group": "music",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/sound/system.ts:132"
+   ],
+   "stops": []
+  },
+  {
+   "id": "radio.in_your_arms",
+   "part": "sound.radio.in_your_arms",
+   "group": "music",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/sound/system.ts:132"
+   ],
+   "stops": []
+  },
+  {
+   "id": "radio.apero_hour",
+   "part": "sound.radio.apero_hour",
+   "group": "music",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/sound/system.ts:132"
+   ],
+   "stops": []
+  },
+  {
+   "id": "radio.niles_blues",
+   "part": "sound.radio.niles_blues",
+   "group": "music",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/sound/system.ts:132"
+   ],
+   "stops": []
+  },
+  {
+   "id": "tape.donnie",
+   "part": "sound.tape.donnie",
+   "group": "music",
+   "verdict": "PLAYED",
+   "fileIsReal": true,
+   "plays": [
+    "src/shop/items.ts:413"
+   ],
+   "stops": [
+    "src/shop/engine.ts:720",
+    "src/shop/engine.ts:801",
+    "src/shop/items.ts:428",
+    "src/shop/items.ts:452"
+   ]
+  }
+ ]
+}
