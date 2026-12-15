@@ -1,0 +1,40 @@
+B7982 3 (b): HUNK a AS A CUT OF ITS OWN. The
+table's second builder. Written 5:01:18 PM MT, Monday
+December 14. git show, git grep and git ls-tree
+alone on 07307998 (the top) and cea4e0a2 (OLD,
+scratch). No start, no checkout, nothing typed in a
+tree of record, nothing offered. A search prints
+the name and its line number alone.
+WHAT IS LEFT OUT, SAID BEFORE: under tests/ a name
+holding men, man or hand that does not begin
+tests/table. is NOT SEARCHED (I open no file of the
+men's or the hands'); such names are counted and
+printed by name alone. Under src/ only
+src/scenes/table is searched.
+LOOKS, NAMED BEFORE THEY ARE MADE
+ h1 for H in 07307998 cea4e0a2: git grep -n -E
+    'aloneSteps|POT_APART_TICKS' H --
+    src/scenes/table ':!*KEY*' | cut -d: -f2,3 |
+    tr '\n' ' '
+ h2 TL = git ls-tree -r --name-only 07307998 --
+    tests | grep -v -i KEY; S = the names of TL
+    with no men, man or hand, and those beginning
+    tests/table.; L = the rest. Print: the counts
+    of TL, S and L; L by name (cut at 60, head
+    -30); git grep -l -E "from .*handsteps" 07307998
+    -- S: its count and its names; git grep -n -E
+    'aloneSteps|POT_APART|noSteps' 07307998 -- S |
+    cut -d: -f2,3 | tr '\n' ' '
+ h3 grep -n -E 'alone\]|hand\]|mvAlone'
+    /home/user/probes/zz_potcast.print10* | cut
+    -c1-200 | head -12 (my own probe: by which rule
+    it marks a pot [alone] or [hand])
+ FORECAST
+ k1 aloneSteps: defined in handsteps.ts and asked
+    from onmove.ts alone, on both trees.
+ k2 POT_APART_TICKS: on OLD in handsteps.ts and
+    money.ts; on the top on no line.
+ k3 fewer than 15 tests of S import handsteps; at
+    most 3 name aloneSteps.
+ k4 my probe marks a pot [alone] by the stamp
+    mvAlone of its pieces.
