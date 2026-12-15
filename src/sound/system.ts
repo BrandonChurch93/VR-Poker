@@ -303,6 +303,10 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // turns into a stack. The list: "a roll of bills set down or tossed in". The key's own mark is `release`, and so is
   // the next key's (the stack at the line), so the row names the point and not the mark.
   { action: "top up", at: 0.55, id: "money.roll" },
+  // A man laughs and hits the table (the same day). The men's `laugh` has one variant that leans forward and brings
+  // the right hand down by his cards: its key at 0.35 carries the mark `knock` ("forward, a slap on the felt"); the
+  // other two variants carry no mark and stay silent. The list: table.slap, "a man laughs and hits the table".
+  { action: "laugh", mark: "knock", id: "table.slap" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */

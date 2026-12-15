@@ -187,6 +187,8 @@ export const PLAYED_AHEAD: readonly string[] = [
   // its three files (0.2 s in all) go ahead. Of the list's order 2: they stand at rank 2 and the files of rank 3
   // each come three places later.
   "watch.button",
+  // A man's palm brought down as he laughs (MARK_SOUNDS, the same day). Of the list's order 3: last.
+  "table.slap",
 ];
 /**
  * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:
