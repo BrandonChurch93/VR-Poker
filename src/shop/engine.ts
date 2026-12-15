@@ -630,6 +630,15 @@ export class ShopEngine {
   }
 
   /**
+   * A sound of one of the shop's things that no use asks for (src/shop/hears.ts, noisesHeard: the can shaken or
+   * dropped, the extinguisher set down): asked for on this tick from the thing, like the sounds of a use. No event,
+   * no temper, nothing spent.
+   */
+  heardNoise(id: "drop.can_floor" | "ext.down" | "spray.shake", source: "hairspray" | "tonic" | "extinguisher"): void {
+    this.sounds.push({ id, tick: this.ensureValidTick(), source });
+  }
+
+  /**
    * One of the talk's own names (catalog.ts, TABLE_NAMES_THE_SHOP_RAISES) raised as it is, where no use of a thing
    * and no hand on a man stands for it (`peanut.eat`: the player eats a peanut). No temper is counted, no sound is
    * asked for and nothing is spent: the giver hands it to the game as it hands the shop's own events. Any other

@@ -70,7 +70,7 @@ const THREE_SQUARE: THREE.BufferGeometry = (() => {
 })();
 
 /** A soft round spot, brightest in the middle. `lumps` breaks its edge up, for smoke. */
-const spotTexture = (px: number, lumps: number, name: string): THREE.DataTexture => {
+export const spotTexture = (px: number, lumps: number, name: string): THREE.DataTexture => {
   const data = new Uint8Array(px * px * 4);
   const cell = 8;
   const value = (gx: number, gy: number) => hash01(gx + 17, gy + 91);

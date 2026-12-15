@@ -755,3 +755,73 @@ export const grabsHeard = (world: Readonly<World>, tick: number, tickHz: number,
   }
   return out;
 };
+
+// ---- what a can, a bottle or the extinguisher sounds like when it is shaken, set down or dropped ----
+//
+// Three of the shop's sounds are asked for by no use (the sound builder's list, Dec 15, 2026): they are heard from
+// what the table says happened to the thing and from how the hand moves it.
+//   drop.can_floor  "the hairspray can or the tonic bottle hits the floor": the table's row "landed" or "hit" on
+//                   "floor" of a thing of kind hairspray or tonic;
+//   ext.down        the extinguisher "set down or dropped": the table's row "landed" of the extinguisher, on anything;
+//   spray.shake     "the can is shaken or dropped": the hairspray held and turned back and forth fast
+//                   (NOISE.shakeTurns turns of its way, each at NOISE.shakeSpeedMps or faster, within
+//                   NOISE.shakeWindowSeconds), or the can come down on anything but the floor at NOISE.dropSpeedMps
+//                   or faster (on the floor it is drop.can_floor's).
+// Each number is this builder's (Dec 15, 2026), the lead's to move. Counted in ticks.
+
+export const NOISE = { shakeSpeedMps: 0.9, shakeTurns: 3, shakeWindowSeconds: 0.7, shakeRestSeconds: 0.5, dropSpeedMps: 0.5 } as const;
+
+/** One sound heard: its id in the sound's plan, the shop's thing it comes from (its place is the thing's), and the thing. */
+export interface HeardNoise {
+  readonly id: "drop.can_floor" | "ext.down" | "spray.shake";
+  readonly source: "hairspray" | "tonic" | "extinguisher";
+  readonly thing: string;
+}
+
+/** What is kept of each held can between ticks: where it was, the way it last went fast, the ticks of its turns, the tick it last rattled. */
+export interface NoiseMemory {
+  cans: Map<string, { p: Vec3; way: Vec3 | null; turns: number[]; shookAt: number }>;
+}
+export const newNoiseMemory = (): NoiseMemory => ({ cans: new Map() });
+
+/** The shaken, set down and dropped things of this tick. Reads the world; writes only `mem`. */
+export const noisesHeard = (world: Readonly<World>, tick: number, tickHz: number, mem: NoiseMemory): HeardNoise[] => {
+  const out: HeardNoise[] = [];
+  const list = Array.isArray(world.things?.list) ? world.things.list : [];
+  const rows = Array.isArray(world.things?.happened) ? world.things.happened : [];
+  for (const row of rows) {
+    if (!row || (row.what !== "landed" && row.what !== "hit")) continue;
+    const thing = list.find((t) => t.id === row.id);
+    if (!thing) continue;
+    const speed = Number.isFinite(row.speed) ? row.speed : 0;
+    if ((thing.kind === "hairspray" || thing.kind === "tonic") && row.on === "floor") out.push({ id: "drop.can_floor", source: thing.kind, thing: thing.id });
+    else if (thing.kind === "hairspray" && !isManName(row.on) && speed >= NOISE.dropSpeedMps) out.push({ id: "spray.shake", source: "hairspray", thing: thing.id });
+    else if (thing.kind === "extinguisher" && row.what === "landed") out.push({ id: "ext.down", source: "extinguisher", thing: thing.id });
+  }
+  // The can shaken in the hand.
+  const seen = new Set<string>();
+  for (const t of list) {
+    if (t.kind !== "hairspray" || t.where === "away" || (t.heldBy !== "left" && t.heldBy !== "right") || !isPlace(t.p)) continue;
+    seen.add(t.id);
+    const was = mem.cans.get(t.id);
+    if (!was) {
+      mem.cans.set(t.id, { p: [t.p[0], t.p[1], t.p[2]], way: null, turns: [], shookAt: -Infinity });
+      continue;
+    }
+    const v: Vec3 = [(t.p[0] - was.p[0]) * tickHz, (t.p[1] - was.p[1]) * tickHz, (t.p[2] - was.p[2]) * tickHz];
+    was.p = [t.p[0], t.p[1], t.p[2]];
+    if (Math.hypot(v[0], v[1], v[2]) < NOISE.shakeSpeedMps) continue;
+    if (was.way && v[0] * was.way[0] + v[1] * was.way[1] + v[2] * was.way[2] < 0) {
+      was.turns.push(tick);
+      while (was.turns.length > 0 && tick - was.turns[0] > NOISE.shakeWindowSeconds * tickHz) was.turns.shift();
+      if (was.turns.length >= NOISE.shakeTurns && tick - was.shookAt >= NOISE.shakeRestSeconds * tickHz) {
+        was.shookAt = tick;
+        was.turns.length = 0;
+        out.push({ id: "spray.shake", source: "hairspray", thing: t.id });
+      }
+    }
+    was.way = v;
+  }
+  for (const id of mem.cans.keys()) if (!seen.has(id)) mem.cans.delete(id);
+  return out;
+};
