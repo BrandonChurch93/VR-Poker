@@ -6,8 +6,8 @@
 // table can carry it and throw it.
 import type { Ctx, FiveFingers, FrameInfo, HandInput, HandSide, HandState, Inputs, Pose, Quat, System, Vec3, World } from "../core/world";
 import { HAND_SIDES } from "../core/world";
-import { closeLimits, closeLimitsHeld, flatTurnInto, genericGripFor, gripFor, heldAs, isFlatCore, isPadded, isWrapped, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
-import { add, clamp01, copyPose, dist, dot, len, lerp, lerp3, norm, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
+import { closeLimits, closeLimitsHeld, flatMidY, flatTurnInto, genericGripFor, gripFor, heldAs, isFlatCore, isPadded, isWrapped, LEVEL_WAY, levelWayOf, onLevelWay, turnInto, wrapAxis, type Grip } from "./grips";
+import { add, clamp01, copyPose, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSafe, qSlerp, rot, scale, smooth, sub, tidy, tidy3, tidyQ, toLocal, toRoom } from "./math";
 import type { Solid, TablePort, ThingShape } from "./port";
 import { HAND, handPoints, JOINT, jointPlace, palmPointLocal, pinchPointLocal, shownCurls } from "./skeleton";
 import { emptyHandsMore, type HandMore, type HandsMore, type HeldBackBy, type ManPart } from "./state";
@@ -611,7 +611,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       const byOutline = wrap || pads || level;
       m.levelHeld = level;
       m.openFrom = undefined;
-      const turn = level ? qSlerp(from.q, flatTurnInto(from.q, as.thingInHand.q), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : from.q;
+      const turn = level ? qSlerp(from.q, flatTurnInto(from.q, as.thingInHand.q, flatMidY(heldShape) !== 0), smooth(clamp01(st.gripBlend / LEVEL_TURNED_BY))) : heldShape.flat ? qSlerp(from.q, as.thingInHand.q, k) : wrap ? qSlerp(from.q, wrapAxis(side, from.q).q, k) : pads ? qSlerp(from.q, turnInto(heldShape, from.q, as.thingInHand.q, grip.padsAt), kPads) : from.q;
       // (how far up into the level hold the thing is: LEVEL_LAID; what is under it: the felt or the rail, and every thing of the table its outline lies over)
       let levelUp = 1;
       if (level && grip.takeAt) {
@@ -625,16 +625,37 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         }
         levelUp = smooth(clamp01((low[1] - heldShape.halfHeight - ground - LEVEL_LAID.fromM) / LEVEL_LAID.overM));
       }
+      // A THING THE TABLE DOES NOT CALL FLAT LIES LEVEL IN THE ROOM WHERE IT LIES LOW (the car keys). The table lays a
+      // flat thing flat whatever its turn at the let-go; any other falls as it is turned. MEASURED before this (the
+      // mouse's left hand, palm down, 8.5 degrees off the room's level; the keys level in the hand and so 8.5 degrees
+      // off the felt's, laid at the table's own answer by his glass): the table let no fall ("its circle would come
+      // within 2 mm of glass.You, which stands") and sent them home, 552 mm from the answer
+      // (tests/hands.mouse-freeplace.test.ts). In the generic grip they kept the turn they were taken at.
+      let turnAs = turn;
+      if (level && levelUp < 1 && !heldShape.flat) {
+        const inRoom = qMul(nextReal.q, turn);
+        const up = rot(inRoom, [0, 1, 0]);
+        const axis = cross(up, [0, 1, 0]);
+        const sin = Math.hypot(axis[0], axis[1], axis[2]);
+        if (sin > 1e-9 && up[1] > 0) {
+          const lying = qMul(qConj(nextReal.q), qMul(qAxis([axis[0] / sin, axis[1] / sin, axis[2] / sin], Math.asin(Math.min(1, sin))), inRoom));
+          // (it is level in the hand by the time it starts up to the fingers: LEVEL_WAY.outBy of the way. MEASURED on the
+          // page's night with the two turns blended over the whole way up: the skin 5.38 mm in the keys' box, right hand)
+          turnAs = qSlerp(lying, turn, smooth(clamp01(levelUp / LEVEL_WAY.outBy)));
+        }
+      }
       const way = level && levelUp < 1 ? levelWayOf(side, heldShape, grip) : null;
       const onWay = way ? onLevelWay(way, levelUp) : null;
       const placeAs: Vec3 = onWay ? onWay.p : as.thingInHand.p;
       // (by the stroke in reverse the thing is in its place in the stroke's ticks; the fingers close on it as on any other)
       const kThing = m.byStroke === true ? smooth(clamp01((tick + 1 - m.grabbedAt) / STROKE_BACK.ticks)) : kPads;
-      m.thingInHand = { p: tidy3(lerp3(from.p, placeAs, kThing)), q: tidyQ(turn) };
+      m.thingInHand = { p: tidy3(lerp3(from.p, placeAs, kThing)), q: tidyQ(turnAs) };
       // the thumb goes on round the thing from wherever it had got ready
       m.around = wrap ? tidy(Math.max(m.around ?? 0, k)) : 0;
       // the fingers go from where the real ones are into the grip, and never further than the thing's skin
-      const want = onWay ? onWay.curl : as.curl;
+      // (a thing lying level in the room under a hand that is not: each finger stops at its skin where it lies now)
+      const lyingAs = onWay && turnAs !== turn ? closeLimitsHeld(side, m.thingInHand, heldShape, 0) : null;
+      const want = onWay ? (lyingAs ? (onWay.curl.map((c, i) => Math.min(c, Math.max(lyingAs[i]!, 0))) as FiveFingers) : onWay.curl) : as.curl;
       const limit = st.gripBlend < 1 ? (byOutline ? closeLimitsHeld(side, m.thingInHand, heldShape, m.around) : closeLimits(side, m.thingInHand.p, heldShape)) : want;
       st.curl = shown.map((c, i) => tidy(Math.min(lerp(Math.min(c, want[i]), want[i], k), Math.max(limit[i], 0)))) as FiveFingers;
       if (m.byStroke === true && m.curlFrom && tick + 1 - m.grabbedAt <= STROKE_BACK.ticks) {

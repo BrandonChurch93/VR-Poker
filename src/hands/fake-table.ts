@@ -18,7 +18,6 @@ const SIZES: Record<string, { radius: number; halfHeight: number; flat: boolean 
   roll: { radius: 0.02, halfHeight: 0.03, flat: false },
   card: { radius: 0.032, halfHeight: 0.0004, flat: true },
   fan: { radius: 0.06, halfHeight: 0.002, flat: true },
-  keys: { radius: 0.025, halfHeight: 0.008, flat: false },
   glass: { radius: 0.035, halfHeight: 0.045, flat: false },
   dice: { radius: 0.008, halfHeight: 0.008, flat: false },
   ranking_card: { radius: 0.05, halfHeight: 0.0005, flat: true },
