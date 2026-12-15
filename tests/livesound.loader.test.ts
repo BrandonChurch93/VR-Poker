@@ -184,7 +184,7 @@ describe("the order of loading", () => {
       expect(loadRank(id, "sound").ahead, id).toBe(true);
     }
   });
-  it("asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 225,714 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))", async () => {
+  it("asks for every file of a played sound of rank 2 or 3 before every line but the nine of the night's opening: on the list as it ships, on a line held to 0.35 files a second, the last of them is asked for 260,000 ms after the first file (the lead's B2484 (2); 137,143 ms before the lead's B2946 (2))", async () => {
     // The list as it ships (public/audio/manifest.json), with made bytes of each file's own length.
     const text = readFileSync("public/audio/manifest.json", "utf8");
     const list = JSON.parse(text) as { sets: { first: { probe: string } }; items: Record<string, { kind: string; pieces: { file: string; seconds: number }[] }> };
@@ -233,7 +233,8 @@ describe("the order of loading", () => {
     // money.jacket 2, money.handle 3, keys.handle 2; MARK_SOUNDS of src/sound/system.ts).
     // 66 since later that day: the seven files of the two sounds at a point of a man's action (chair.creak 4,
     // cigar.draw 3; the same table).
-    expect([beds, ahead.length]).toEqual([8, 66]);
+    // 78 since the three cloths (cloth.wool, cloth.leather, cloth.satin, four files each; the same table).
+    expect([beds, ahead.length]).toEqual([8, 78]);
     const place = (file: string) => order.indexOf(file) + 1;
     const last = ahead.reduce((a, b) => (place(a) > place(b) ? a : b));
     // The time of the last of them, from the first file's asking, at 0.35 files a second from the first file
@@ -263,13 +264,18 @@ describe("the order of loading", () => {
     // SINCE THE TWO AT A POINT OF AN ACTION (Dec 15, 2026; chair.creak, cigar.draw): seven played files more, so the
     // last played file is the 83rd, asked for 225,714 ms after the first file, 20,000 ms later; every line but the
     // nine waits those seven.
-    expect(Math.round(askedMs.get(last) as number)).toBe(225714);
-    expect(place(last)).toBe(83);
+    //   expect(Math.round(askedMs.get(last) as number)).toBe(225714); expect(place(last)).toBe(83);
+    //   and the first line that is not of the opening was the 84th.
+    // SINCE THE THREE CLOTHS (Dec 15, 2026): twelve played files more, of the list's order 3, so last: the last
+    // played file is the 95th, asked for 260,000 ms after the first file, 34,286 ms later; every line but the nine
+    // waits those twelve.
+    expect(Math.round(askedMs.get(last) as number)).toBe(260000);
+    expect(place(last)).toBe(95);
     const opening = order.slice(beds, beds + 9);
     expect(opening.every((f) => /^voice\/(E1\.01|E3\.\d+|A1\.\d+)$/.test(f)), opening.join(" ")).toBe(true);
     expect(place(order.find((f) => f.startsWith("voice/")) as string)).toBe(9);
     // The first line that is not of the opening comes after the last played file.
-    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(84);
+    expect(place(order.find((f) => f.startsWith("voice/") && !opening.includes(f)) as string)).toBe(96);
     // What the street's builder measured on the page in the sandbox (his Report 12): 239 audio requests by
     // the seat, 79 s after the page was opened, and 16 to 24 files a minute after it; his four files were
     // asked for 996 to 1,009 s after the page was opened. Here they are the 57th to the 60th file (the 44th

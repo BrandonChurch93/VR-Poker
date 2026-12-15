@@ -555,39 +555,6 @@
    "why": "the row says \"the chair legs\"; the kit's table gives \"chairs\" to the table"
   },
   {
-   "id": "cloth.leather",
-   "thing": "Vince's jacket",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "vince",
-   "phase": 4,
-   "says": "Vince's jacket",
-   "holds": "clothes",
-   "why": "the row says \"Vince's jacket\""
-  },
-  {
-   "id": "cloth.wool",
-   "thing": "Sal's suit",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "sal",
-   "phase": 3,
-   "says": "Sal's suit",
-   "holds": "clothes",
-   "why": "the row says \"Sal's suit\""
-  },
-  {
-   "id": "cloth.satin",
-   "thing": "Donnie's jacket",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "donnie",
-   "phase": 4,
-   "says": "Donnie's jacket",
-   "holds": "clothes",
-   "why": "the row says \"Donnie's jacket\""
-  },
-  {
    "id": "felt.brush",
    "thing": "the player's sleeve on the felt",
    "mark": "RULED",
