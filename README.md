@@ -53,6 +53,8 @@ npm run mix   -- --take out/work/takes/hand.whole.s1987.take.json
 npm run compare -- --frame FRAME.png --key V1
 npm run determinism -- --preset hand.whole
 npm run signedout                     # opens the live address with no account, as a visitor would
+node tools/visitor.mjs --seed 1987    # a visit of a build of this commit: Sit down, one hand by mouse hands, the help, leaving
+node tools/nightsheet.mjs --seed 1987 # sheets of frames from one whole scripted night, a frame a minute of the game's time
 npm run emulator:hands                # one hand played in the headset emulator (an emulator, not a headset)
 ```
 
