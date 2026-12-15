@@ -1,0 +1,70 @@
+diff -ruN a/index.html b/index.html
+--- a/index.html
++++ b/index.html
+@@ -35,6 +35,7 @@
+       body[data-page]:not([data-page="seated"])[data-picture="game"] #still { display: none; }
+       body[data-page]:not([data-page="seated"]) #panel { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 24px; padding: 14px 24px 16px; background: var(--wall); border-top: 1px solid var(--edge); }
+       body[data-page]:not([data-page="seated"]) #note { display: none; }
++      body[data-page="seated"] #panel { display: block; padding: 14px 24px 16px; background: var(--wall); border-top: 1px solid var(--edge); }
+       #load-bar { position: absolute; top: 0; left: 0; height: 3px; width: 0%; background: var(--brass); pointer-events: none; transition: width 120ms linear; }
+       @media (prefers-reduced-motion: reduce) { #load-bar { transition: none; } }
+       #title { grid-column: 1; margin: 0; font-size: 18px; font-weight: 600; letter-spacing: 0.04em; color: var(--quiet); }
+diff -ruN a/src/core/world.ts b/src/core/world.ts
+--- a/src/core/world.ts
++++ b/src/core/world.ts
+@@ -1133,7 +1133,7 @@
+    * earlier nights, starts the night at tick 0 and the loop, and, if `headset` is true, asks for the session.
+    * Resolves with the seed once the first tick has been stepped. Must be called from the press itself.
+    */
+-  sitDown(options?: { headset?: boolean }): Promise<{ seed: number; nightNumber: number }>;
++  sitDown(options?: { headset?: boolean }): Promise<{ seed: number; nightNumber: number; sessionRefused?: boolean }>;
+   /** The night is over or the player left: back to the page. */
+   standUp(): void;
+   /**
+diff -ruN a/src/main.ts b/src/main.ts
+--- a/src/main.ts
++++ b/src/main.ts
+@@ -453,17 +453,19 @@
+       const wBeforeSit = api.state() as World | null;
+       if (wBeforeSit) await waitForButtonLines(wBeforeSit, sound);
+     }
++    let refused = false;
+     if (requestedSession) {
+       // The session was asked for from the press. Where the browser refuses it the night is played on the page, with mouse hands.
+       try {
+         await api.headset.start({ requestSession: () => requestedSession });
+       } catch (e) {
+         console.warn(`VR Poker: ${copy.seated.noSession} ${e instanceof Error ? e.message : String(e)}`);
++        refused = true;
+       }
+     }
+     api.sit();
+     const w = api.state() as World;
+-    return { seed: w.seed, nightNumber: (w.talk?.memory.nightsPlayed ?? 0) + 1 };
++    return { seed: w.seed, nightNumber: (w.talk?.memory.nightsPlayed ?? 0) + 1, sessionRefused: refused };
+   },
+   onSessionEnd(listener) {
+     sessionEnded.push(listener);
+diff -ruN a/src/ui/page/page.ts b/src/ui/page/page.ts
+--- a/src/ui/page/page.ts
++++ b/src/ui/page/page.ts
+@@ -169,7 +169,7 @@
+       sit.disabled = false;
+       hideLoading();
+     }
+-    panel.hidden = next === "seated";
++    panel.hidden = next === "seated" && sentence === "";
+     if (!playable) for (const box of [howTo, credits]) if (box.open) box.close();
+   };
+   const now = (): PageState => state;
+@@ -209,8 +209,8 @@
+   });
+ 
+   // ---- Sit down ----
+-  const seated = () => {
+-    set("seated");
++  const seated = (answer?: { sessionRefused?: boolean }) => {
++    set("seated", answer?.sessionRefused ? copy.seated.noSession : "");
+     sit.blur();
+     if (probing) startProbe();
+   };

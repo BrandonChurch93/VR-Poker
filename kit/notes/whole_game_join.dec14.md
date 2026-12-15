@@ -1263,3 +1263,26 @@ FORECAST (not a reading): the scratch place is a second worktree made from the s
 or UNKNOWN; the still needs one browser start with a made-up Page as tests/page.test.ts makes one, by a
 small script kept in /dev/shm, not in the tree. If my notes hold no run of tests/page.test.ts alone, the
 cap's source is said as NONE and the cap is the file's own limits added up.
+
+## Clock read 5:27:07 PM MT, Dec 14 — the reader's line; B8002 taken; the patch as a diff file, pushed BEFORE one `git apply --check` (named here first, B7918 (2))
+
+Third reader, LOW, his clock 5:23:30 PM, STATED by him: 197 turns ended; film red 197 of 197; rough red 11
+of 197 (the same eleven turns); B754 headset row FELL ONCE (turn 107); the afterAll hook FELL ONCE (turn
+122); no second fall. Turn 196: rough green 4.46, film red 63.76, reload file 491 s. Turn 197: rough green
+4.74, film red 64.67, reload file 491 s. With his whole: rough 198 = 187 green, 11 red; film red 198 of
+198. His check at 5:08:35 PM: both tops at 07307998. No new red: notes only, no answer owed.
+B8002 (lead, his clock 5:26 PM): (1954) TAKEN. NEXT as B7998 (3); after the reload paper, a default: one
+paper of at most 8 lines, the smallest form for a limit of time on the wait for the head's place.
+The diff: `kit/notes/whole_game_join_tools/b7773/b7998_refused_sentence.diff`, 70 lines, sha256
+21f68aae3b7343f3d70d382cf423550381c0155c3f3a7c33f702bcdff5e8bf1d; 8 lines added, 5 taken out, in 4 files
+(index.html, src/core/world.ts, src/main.ts, src/ui/page/page.ts): the patch of b7991b as written. It was
+made in /dev/shm/b7998 from `git show` copies of the four files at 07307998 (folder a) and copies changed
+by a script (folder b), by `diff -ruN`; no file of any tree was touched.
+READ NAMED, to be made after this push, ONE: in the standing tree, `git apply --check -p1
+<the diff>`: it writes nothing and changes no file; then `git status --short | wc -l` (0 awaited).
+MISSES of mine in the reads for the staging paper so far: (i) a clock read at 5:26:15 PM was made in the
+same step as a git grep, not in its own (B486); it is written nowhere but here; (ii) made and NOT named:
+a read of my own logs in /dev/shm/b6986 by node (the seconds of tests/copy.seated.test.ts: 20.7 s, 3 rows,
+inside the unit whole of Dec 12), a grep of imports that reach outside src (config, script, sound, tools,
+and 3 files under pipeline/ and audio/), sums of sizes by `git ls-tree -r -l`; (iii) one recursive grep of
+my notes ran over 10 s and was let end.
