@@ -9,7 +9,7 @@ def cut(path, box):
     im = Image.open(path).convert("RGB").crop(box); return im.resize((round(im.width * H / im.height), H), Image.LANCZOS)
 ap = lambda k: glob.glob(os.path.join(A, f"VR Poker - R4 {k} - *.png"))[0]
 COPY = {"F3 rest": (ap("F3"), (300, 30, 920, 900)), "F3 laugh": (ap("F3"), (1520, 30, 2140, 900)), "P3 side": (ap("P3"), (970, 37, 1350, 526)), "V2 at the table": (ap("V2"), (720, 20, 1100, 500))}
-SEAT = (760, 300, 1240, 760); CLOSE = (560, 60, 1280, 860)
+SEAT = (760, 300, 1240, 760); CLOSE = (520, 0, 1320, 900)
 for tier, T in (("film", "F"), ("rough", "R")):
     rows = []
     for name, L, face in (("REST, tick 190", "", "F3 rest"), ("LAUGH, tick 3671 (F1.34)", "L", "F3 laugh")):
