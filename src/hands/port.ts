@@ -19,6 +19,8 @@ export interface ThingShape {
   halfLength?: number;
   /** A flat thing's own rectangle as the table's kind says it: half across (its own x) and half deep (its own z), metres. A port that does not say: the radius and the half length. */
   flatHalf?: [number, number];
+  /** A box that is not flat and whose across and deep differ (the cigar cutter, the bottle opener), as the table's kind says it: half across (its own x), half tall (y), half deep (z), metres. A port that does not say: the radius, the half height, the radius. */
+  boxHalf?: Vec3;
   /** Flat on the table (a card, the row of five, the ranking card): picked up in two stages. */
   flat: boolean;
   /** The fan: how many cards are in it (a port that does not say: five). */
