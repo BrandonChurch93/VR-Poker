@@ -25,6 +25,8 @@
 //      `LANDING.overTopMostM`): measured over the 60 tables of tests/table.helpers.ts (`PLAYED_NIGHTS`),
 //      without D the peanuts and the firecrackers went by the floor on 7 of them, the clippers on 8, the
 //      camera and the extinguisher on 17; with D, on none.
+//   F. last, the places of THE FULL ROOM (see `FULL_ROOM`): the place the search finds for the order on T's
+//      table with four other orders standing on the felt where the game would have put them.
 // No more than `config.table.serve.placesTriedMost` in all. Every place is one the search found, so every
 // one lies inside the reach line, within Sal's reach (`serveCarry`), and `LANDING.clearLeastM` or more
 // clear of the felt's edge, the pot's disc, the card places and the resting hands.
@@ -35,11 +37,12 @@ import { config } from "../../core/config";
 import { emptyWorld, type Thing } from "../../core/world";
 import { BOUGHT } from "./kinds";
 import type { Flat } from "./layout";
-import { landingFor, roomAt, shapeAt, type Landing } from "./landing";
-import { orderKind, serveCarry, serveSide, serveStart } from "./bought";
+import { firstClear, landingFor, landingQ, roomAt, shapeAt, type Landing, type ServePlace } from "./landing";
+import { memberStep, orderKind, serveCarry, serveSide, serveStart } from "./bought";
 import { layFanDown } from "./cards";
-import { SEAT_NAMES } from "./layout";
+import { SEAT_NAMES, TABLE } from "./layout";
 import { setPictureT } from "./setup";
+import { halfOf, makeThing } from "./things";
 
 export const LIST = {
   /** The most places of kind A and of kind C. */
@@ -139,8 +142,74 @@ const listFirst = (item: string, onT: readonly Thing[]): { at: Flat; yaw: number
   return listFirsts.get(item)!;
 };
 
+/**
+ * F. THE FULL ROOM (the shop's builder's ask, Dec 15, 2026). The shop lets eight bought things stand in the
+ * room with three orders by the floor (src/shop/cap.ts, SHOP_CAP), so a fifth order must find the felt beside
+ * four. A to E are found with at most one other order standing, and a place between four is none of theirs:
+ * MEASURED with each seat's two piles laid apart (7df684ca79), the shop's night of eight and its made night
+ * (tests/shop.takeoff-table, tests/shop.nomoney): with the lighter at (0.23, 0.13), a glass at (0.18, 0.10),
+ * the hairspray at (-0.18, 0.07) and a beer at (-0.17, 0) no place of the quarters' list or of the ball's was
+ * clear, both went by the floor as the fourth such order and the cap held them back, while the search found
+ * each a felt place at (0.17, 0.02).
+ * So, for each order: T's table is filled as the game fills it. The other orders of the menu, in the menu's
+ * order begun at each order of it in turn, land each on the first place of its own A to E list that is clear
+ * (landing.ts, `firstClear`: the game's own choice; one with no clear place goes by the floor and does not
+ * stand) until `onFelt` stand; then the search is asked for this order. What it finds on the felt is added
+ * LAST in the list, so no order that found a place of A to E lands anywhere else than before.
+ */
+export const FULL_ROOM = { onFelt: 4 } as const;
+
+const asPlaces = (rows: readonly PlaceRow[]): ServePlace[] => rows.map((row) => ({ at: [row[0], row[1]] as Flat, yaw: (row[2] * Math.PI) / 180, room: row[3] / 1000 }));
+const rowOf = (kind: NonNullable<ReturnType<typeof orderKind>>, p: { at: Flat; yaw: number }): PlaceRow => {
+  const at: Flat = [round(p.at[0], 4), round(p.at[1], 4)];
+  const degrees = Math.round((p.yaw * 180) / Math.PI);
+  const room = roomAt([], kind, at, (degrees * Math.PI) / 180, serveStart(kind, serveSide(at[0])));
+  return [at[0], at[1], degrees, Math.floor(room * 100000) / 100];
+};
+const fullRoom = (item: string, base: readonly PlaceRow[]): PlaceRow[] => {
+  const kind = orderKind(item)!;
+  const names = Object.keys(BOUGHT);
+  const out: PlaceRow[] = [];
+  for (let s = 0; s < names.length && base.length + out.length < config.table.serve.placesTriedMost; s++) {
+    const w = emptyWorld(config, config.seed);
+    setPictureT(w.things);
+    let felt = 0;
+    for (let n = 0; n < names.length && felt < FULL_ROOM.onFelt; n++) {
+      const other = names[(s + n) % names.length]!;
+      const otherKind = other === item ? null : orderKind(other);
+      if (!otherKind) continue;
+      const l = firstClear(w.things.list, otherKind, asPlaces(listAtoE(other)), (at) => serveStart(otherKind, serveSide(at[0]))).landing;
+      if (!l) continue;
+      for (let m = 0; m < Math.max(1, Math.floor(BOUGHT[other]!.count)); m++) {
+        const step = memberStep(other, m, l.yaw);
+        const t = makeThing(w.things, BOUGHT[other]!.kind, [l.at[0] + step[0], TABLE.feltY, l.at[1] + step[1]], { q: landingQ(l.yaw), owner: "You", where: "table", data: { bought: `full.${other}`, item: other } });
+        t.p[1] = TABLE.feltY + halfOf(t);
+      }
+      felt += 1;
+    }
+    if (felt < FULL_ROOM.onFelt) continue;
+    const l = landingFor(w.things.list, kind, serveCarry(kind));
+    if (l.on !== "felt") continue;
+    const row = rowOf(kind, l);
+    if (![...base, ...out].some((r) => r[0] === row[0] && r[1] === row[1] && r[2] === row[2])) out.push(row);
+  }
+  return out;
+};
+
 /** The list of one order of the menu, as rows of the file. */
 export const makeServePlaces = (item: string): PlaceRow[] => {
+  const base = listAtoE(item);
+  return base.length === 0 ? base : [...base, ...fullRoom(item, base)].slice(0, config.table.serve.placesTriedMost);
+};
+
+/** A to E of one order, as rows of the file (kept: F asks for every other order's). */
+const listsAtoE = new Map<string, PlaceRow[]>();
+const listAtoE = (item: string): PlaceRow[] => {
+  let rows = listsAtoE.get(item);
+  if (!rows) listsAtoE.set(item, (rows = makeAtoE(item)));
+  return rows;
+};
+const makeAtoE = (item: string): PlaceRow[] => {
   const kind = orderKind(item);
   if (!kind) return [];
   const carry = serveCarry(kind);
@@ -176,12 +245,7 @@ export const makeServePlaces = (item: string): PlaceRow[] => {
     if (!add(l)) break;
     standing.push(shapeAt(kind, l.at[0], l.at[1], l.yaw));
   }
-  return out.slice(0, config.table.serve.placesTriedMost).map((p) => {
-    const at: Flat = [round(p.at[0], 4), round(p.at[1], 4)];
-    const degrees = Math.round((p.yaw * 180) / Math.PI);
-    const room = roomAt([], kind, at, (degrees * Math.PI) / 180, serveStart(kind, serveSide(at[0])));
-    return [at[0], at[1], degrees, Math.floor(room * 100000) / 100];
-  });
+  return out.slice(0, config.table.serve.placesTriedMost).map((p) => rowOf(kind, p));
 };
 
 /** The whole file. */
