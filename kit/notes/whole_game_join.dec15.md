@@ -86,3 +86,7 @@
 - MEASURED: tests/men.pacestep on the top 11c25ea0 alone: 2 failed, 12 passed, 7 expected fail (79 of 549 against 64; 78 of 550 against 63): the same 2 rows as on 88738e93.
 - The men's builder took ca8db9d36 back (STATED, 7:17 AM). scratch/joiner-n13-candidate cfad71d2 held it and is dropped. New: scratch/joiner-n14-candidate b13d5370 = 88738e93 + gates b2c268cd1 + sound 14afe16c; untested.
 - n12 run at 7:20 AM: 37 of 136 files, 35 exit 0. A headset: UNKNOWN.
+
+## 7:38 AM MT
+- n12 run (88738e93) at 7:37 AM, MEASURED: 67 of 136 files, 64 exit 0; 612 passed, 5 failed. Red files so far: tests/men.pacestep 2 (same on the top), tests/world.donnie.eyewhite 2 (same on the top), tests/world.donnie.forehead-r240.browser 1 (film row, timed out at 120 s; the file is the top's own and was in no run of mine before: on the top UNKNOWN until run there).
+- Cut behind it: scratch/joiner-n15-candidate 7d1f7f67 = n14 b13d5370 + Donnie's head mend 6 3f0d11bef; untested. A headset: UNKNOWN.
