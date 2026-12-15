@@ -42,6 +42,8 @@ export const partsPassLine = (partsRecordFile, { exit = 0 } = {}) => {
   if (total <= 0) faults.push("the register holds no parts");
   if (flags !== 0) faults.push(`${flags} stand-in flags left in src`);
   if (strays > 0) faults.push(`${strays} stray stand-in flags not in the register`);
+  const unread = Array.isArray(record.unread) ? record.unread.length : 0;
+  if (unread > 0) faults.push(`${unread} stand-in call${unread > 1 ? "s" : ""} the parts check cannot read: ${record.unread.slice(0, 3).map((f) => `${f.file}:${f.line}`).join(", ")}`);
   if (waiting.length) faults.push(`units still waiting on merges/built state: ${waiting.join(", ")}`);
   if (faults.length) return { ok: false, detail: short(faults.join("; "), 460) };
   return { ok: true, detail: `${passed} of ${total} parts pass across ${Object.keys(byUnit ?? {}).length} units; 0 stand-in flags left in src` };

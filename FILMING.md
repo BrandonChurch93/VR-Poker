@@ -2,7 +2,7 @@
 
 For the plan that films VR Poker (`kit/01-BRIEF.md`, What Brandon receives, 4). It says how to run `capture` at the film tier, what the camera interface is, every event the game can be told to play, what a frame costs at 1920x1080 and 3840x2160, and what is MEASURED and what is UNKNOWN.
 
-Every claim carries one of three labels. MEASURED: run on commit @@COMMIT@@ on the machine named in section 5, and seen. STATED: a file of the repo says so and nobody ran it for this paper. UNKNOWN: nobody has measured it.
+Every claim carries one of three labels. MEASURED: run on commit c0d9bd55 on the machine named in section 5, and seen (a line names its own commit where it was another). STATED: a file of the repo says so and nobody ran it for this paper. UNKNOWN: nobody has measured it.
 
 No final film is drawn by this plan (`kit/09-QA-GAUNTLET.md`). The final resolution is asked in the trailer's plan (`config/showcase.json`, `formats.note`).
 
@@ -35,7 +35,7 @@ By the repo's tools. Each opens its own built copy of the page in `capture` in a
 - `npm run seq -- --preset hand.whole --from 0 --to 240 --every 1 --view eyes --tier film --format 1920x1080 --name NAME`: a run of frames as PNG files in `out/work/seq/NAME/`. Also `--take FILE.take.json`, `--count n`, `--sheet`, `--cols n`.
 - `npm run clip -- --preset hand.whole --seconds 8 --view eyes --tier film --format 1920x1080 --no-captions --name NAME`: a video drawn frame by frame with its mixed sound, H.264 in MP4 with AAC, in chunks that can be stopped and run again. Also `--take`, `--from FRAME`, `--captions`, `--shipped`, `--chunk N`, `--max-chunks N`, `--fresh`, `--attached`, `--detached`, `--status NAME`.
 - `npm run mix -- --take FILE.take.json --out FILE.wav`: the offline mix of a take's sound events alone. Also `--from-tick N`, `--ticks N`, `--no-reverb`, `--no-duck`, `--shipped`.
-- `npm run determinism -- --preset hand.whole`: the proof that a take made twice is the same file and a frame drawn alone equals the same frame drawn in a run. MEASURED: with `--preset hand.whole` it does not run to its end on this machine: "Determinism failed to run: page.evaluate: Target page, context or browser has been closed", exit 1, twice running. The take of the whole hand is 112 MB of text and the tool hands it out of the page and back.
+- `npm run determinism -- --preset hand.whole`: the proof that a take made twice is the same file and a frame drawn alone equals the same frame drawn in a run. MEASURED: with `--preset hand.whole` exit 0 in 64 s, every check passed (section 6).
 
 The four tools above take a preset and a seed, not a line, a gag or cards. A preset exists for every gag and every thing of the shop (section 3), so a gag or a thing bought is filmed with `--preset`. A line or a hand of chosen cards is filmed through the address and `window.vrPoker`, as `tools/lib/filming-check.mjs` does.
 
@@ -75,7 +75,7 @@ const picture = vrPoker.png();
 vrPoker.setCamera(null);
 ```
 
-@@CAMERA@@
+MEASURED (`node tools/lib/filming-check.mjs`, exit 0, on baa9cb42 with the changes that became d9651f8e; record `out/work/gate/filming-check.json`): opened at 1280x720 in the rough tier on `preset=hand.deal&line=E2.02`, frame 30 drawn through `setCamera([0.9, 1.35, 1.6], [0, 0.95, -0.6], 35)` is a different picture from the eyes' frame 30; after `setCamera(null)` the eyes' frame 30 comes back byte for byte; and the line E2.02 is among the take's sound events. `vrPoker.events()` gives the events up to the frame last drawn, so draw a frame before reading it.
 
 The camera of the game itself is the head of a seated person; a cinematic camera belongs to the trailer's plan (`kit/04-LOOK.md`). The free camera moves only when `setCamera` is called again: a move is a new call before each frame.
 
@@ -83,7 +83,7 @@ The camera of the game itself is the head of a seated person; a cinematic camera
 
 Each is an address parameter (`src/core/address.ts`). A value the game does not have is repaired to the nearest it has, with a note in the console; it never stops the page. The same names work in `vrPoker.makeTake({ ... })`.
 
-@@PLAYS@@
+MEASURED (`npx tsx tools/lib/gate-plays.ts`, as the Phase 8 gate runs it, exit 0): every address this paper gives, 35 of 35, is read by the page's own reader and started by the game's own start, and stepped by ticks with no browser; among them a line, a gag, a hand of chosen cards, a thing bought and a thing used. That proves each name starts and plays; it does not prove how the piece looks.
 
 A preset: where the night stands when the take begins. 142 names (`src/capture/presets.ts`, `allPresetNames`; the two `phase0.*` names of the old test scene besides).
 
@@ -129,18 +129,45 @@ The rest of the review menu: `seed=` (0 to 4294967295), `tier=` (`rough`, `previ
 
 ## 5. What a frame costs
 
-@@COST@@
+The machine: 4 processors (Intel Xeon, 2.90 GHz), 7.8 GB of memory, no graphics card; headless Chrome for Testing 159.0.8154.6 drawing in software (SwiftShader); node 20.20.2. One frame, frame 30 of `preset=hand.deal&line=E2.02`, the eyes' view, captions off, by `node tools/lib/filming-check.mjs` (exit 0, 536 s for the three steps), on baa9cb42 with the changes that became d9651f8e:
+
+| Size | Tier | Samples | One frame | What was drawn | PNG | Label |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1920x1080 | film | 16 | 123.9 s | 4,641 draws, 27,437,250 triangles | 3.3 MB | MEASURED |
+| 3840x2160 | film | 16 | 367.6 s | 4,641 draws, 27,437,250 triangles | 11.6 MB | MEASURED |
+| 1280x720 | rough | 4 | 13.4 s the first frame, 3.9 s the next | 80 draws, 178,952 triangles | 1.6 MB | MEASURED |
+
+Besides the frame, MEASURED in the same run: the page loads in 5.6 to 6.9 s; a take of 480 ticks is made and loaded in 1.1 to 1.3 s.
+
+A film of 60 seconds at 30 pictures a second is 1,800 frames. Reckoned from the one frame above, not run:
+
+| Size | Tier | 1,800 frames on this machine |
+| --- | --- | --- |
+| 1920x1080 | film | 1,800 x 123.9 s = 223,020 s, about 62 hours |
+| 3840x2160 | film | 1,800 x 367.6 s = 661,680 s, about 184 hours (7.7 days) |
+| 1280x720 | rough | 1,800 x 3.9 s = 7,020 s, about 2 hours |
+
+What these figures are not:
+
+- Each film figure is the first frame on a fresh page, which also pays the page's first draw (at the rough tier the first frame took 13.4 s and the next 3.9 s). What a later film frame of a run costs was not measured; the reckoning above may be high by that much.
+- During the 3840x2160 draw other light work of the same builder ran on the machine.
+- Whether a machine with a graphics card is quicker is UNKNOWN until tried: nobody has drawn a film frame on one.
+- `npm run clip` draws in chunks and can be stopped and run again (`--max-chunks N`, `--status NAME`), so a long film need not be one sitting.
 
 ## 6. MEASURED and UNKNOWN
 
-MEASURED, on commit @@COMMIT@@:
+MEASURED, on commit c0d9bd55 unless the line names another:
 
-@@MEASURED@@
+- A frame at 1920x1080 and at 3840x2160 in the film tier, and the free camera: section 5 and section 2 (on baa9cb42 with the changes that became d9651f8e).
+- Every address of this paper plays, 35 of 35: section 3.
+- The take of one whole hand is the same file made twice: `npm run -s determinism -- --preset hand.whole`, exit 0 in 64 s; 6,840 ticks, 112,307,356 characters, sha256 `7e79926e05d2b1522b41cd34c6b2ed3d9206ce7f38c9abf733f39014c0603626` on two fresh loads; frame 33 drawn after frame 20, at the end of a run and twice in a row is the same PNG (rough tier, 640x360).
+- A whole scripted night in `capture`, seeds 1987, 1988 and 1989: 23, 16 and 17 hands; 113,921, 87,740 and 96,944 ticks; 52 cards on every tick; 653, 501 and 547 lines and none twice against the rules of the script (`npx tsx tools/lib/gate-night.ts`, as the Phase 8 gate runs it).
+- The stand-ins: `npm run parts` exit 1, 60 of 1,838 parts pass. The record of a still drawn at `preset=night.first` names 9 stand-ins on the page.
 
 UNKNOWN:
 
 - The game in a real headset: nobody in the build has one, and an emulator is not a headset. Frame rate, comfort, how the hands feel and how the picture looks in a headset are not measured.
 - The cost of a frame on a machine with a graphics card: every measure here is software WebGL on a processor.
 - How any picture looks to an eye and how any sound is heard: a tool drew and mixed them; nobody judged them for this paper.
-- Whether a film of a whole night can be drawn in one piece: the take of one whole hand is 112 MB of text, and `npm run determinism -- --preset hand.whole` does not run to its end on this machine.
+- Whether a film of a whole night can be drawn in one piece: the take of one whole hand is 112 MB of text and a night is 13 to 17 times as many ticks; no take of a whole night was made through the page.
 - The stand-ins: `npm run parts` says how many parts of the game are built. A frame filmed before it says every part is built shows stand-ins.

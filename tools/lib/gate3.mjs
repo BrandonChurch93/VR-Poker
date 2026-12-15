@@ -260,6 +260,17 @@ export const readmeParametersLine = (readme) => {
   return missing.length ? r3(FAIL, `README.md gives no example address for ${missing.join(", ")} (${REVIEW_PARAMETERS.length - missing.length} of ${REVIEW_PARAMETERS.length} have one)`) : r3(PASS, `all ${REVIEW_PARAMETERS.length} review parameters have an example: ${REVIEW_PARAMETERS.join(", ")}`);
 };
 
+/**
+ * The page's own list of stand-ins, from the record of a still (tools/still.mjs writes info().standIns there:
+ * every part flagged since the page loaded). "No stand-in path left" (kit/07, Machine checks, the parts check).
+ */
+export const pageStandInsLine = (record) => {
+  if (!record || !Array.isArray(record.standIns)) return r3(NONE, "no record of a still with the page's list of stand-ins (standIns) was made on this machine");
+  const names = record.standIns.map(String);
+  const of = `preset ${record.preset ?? "?"}, seed ${record.seed ?? "?"}, frame ${record.frame ?? "?"}`;
+  return names.length ? r3(FAIL, `the page names ${names.length} stand-in${names.length > 1 ? "s" : ""} (${of}): ${short(names.join(", "), 300)}`) : r3(PASS, `the page names none (${of})`);
+};
+
 /** What Phase 8 asks of README.md (kit/08, Phase 8, step 4; kit/09, The repo). */
 export const readmeFinishedLine = (readme, liveAddress) => {
   if (!readme) return r3(FAIL, "README.md is missing");
@@ -628,6 +639,9 @@ export const laterPhase = (phase, ctx) => {
       const flagged = sh("node", ["tools/parts.mjs", "--unit", "room", "--standins", still]).out.split("\n").find((l) => /no flagged pixel/.test(l)) || "";
       ctx.say(/^PASS/.test(flagged.trim()), "the parts check: no flagged pixel in the standins view from the seat", flagged ? short(flagged.replace(/^\w+\s+[^:]*:\s*/, ""), 160) : "tools/parts.mjs printed no line for the standins view");
     } else ctx.none("the parts check: no flagged pixel in the standins view from the seat", standinsMended ? "the standins view could not be drawn on this machine" : notMended);
+    // The page's own list (a still record's standIns: every part flagged since the page loaded). It also names
+    // a flag with no shape and a flag whose id the code puts together, which no pixel and no reading of the source shows.
+    put("the parts check: the page names no stand-in in a night drawn from the seat", pageStandInsLine(still ? json(`${still}.record.json`) : null));
     // every core grip
     grips(cfg.hands.coreGrips);
     // the scripted whole night

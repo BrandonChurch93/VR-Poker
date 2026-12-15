@@ -216,6 +216,16 @@ describe("gate3: the two papers", () => {
     expect(g.botCheckOf({ httpStatus: 200, frames: [{ top: true, game: true, title: "VR Poker", text: "" }] })).toBeNull();
     expect(g.botCheckOf(null)).toBeNull();
   });
+  it("the page's own list of stand-ins: a name fails, none passes, no record is not measured", () => {
+    const of = { preset: "night.first", seed: 1987, frame: 0 };
+    const named = g.pageStandInsLine({ ...of, standIns: ["code.made-up-player", "room.smoke-in-the-room"] }) as Line;
+    expect(named.status).toBe("fail");
+    expect(named.detail).toContain("2 stand-ins");
+    expect(named.detail).toContain("code.made-up-player");
+    expect((g.pageStandInsLine({ ...of, standIns: [] }) as Line).status).toBe("pass");
+    expect((g.pageStandInsLine(null) as Line).status).toBe("none");
+    expect((g.pageStandInsLine({ ...of }) as Line).status).toBe("none");
+  });
   it("README.md finished: the live address must be the log's own", () => {
     const readme = "VR Poker https://x.example/a npm ci npm run dev npm run still npm run build CREDITS.md MEASURED and UNKNOWN on a real headset";
     expect((g.readmeFinishedLine(readme, "https://x.example/a") as Line).status).toBe("pass");
