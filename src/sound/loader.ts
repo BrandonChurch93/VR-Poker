@@ -143,6 +143,10 @@ export const isFirstNightLine = (lineId: string): boolean => {
  */
 export const PLAYED_AHEAD: readonly string[] = [
   "cards.riffle",
+  // The shuffle hand over hand, in place of the riffle when Sal's hands strip the deck (stepShuffle of
+  // src/sound/system.ts; Dec 15, 2026). One file, of the list's order 3: it stands at rank 3 in the list's own
+  // order (the 78th file, after the street's four). A shuffle due before its place is asked for at once.
+  "cards.overhand",
   "cards.deal",
   "cards.toss",
   "cards.flip",
@@ -187,6 +191,8 @@ export const PLAYED_AHEAD: readonly string[] = [
   // its three files (0.2 s in all) go ahead. Of the list's order 2: they stand at rank 2 and the files of rank 3
   // each come three places later.
   "watch.button",
+  // A man's palm brought down as he laughs (MARK_SOUNDS, the same day). Of the list's order 3: last.
+  "table.slap",
 ];
 /**
  * The game's own sounds that only a thing bought from the shop plays (READ by `npm run sound:played`, Dec 15, 2026:

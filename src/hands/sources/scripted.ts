@@ -7,7 +7,7 @@ import type { ShowcaseConfig } from "../../core/config";
 import type { Random, StreamState } from "../../core/random";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
-import { gripFor } from "../grips";
+import { carriedAt, gripFor } from "../grips";
 import { add, clamp01, cross, dist, dot, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, carryPose, closedFor, graspPose, knockPose, lookPose, pressPose, pullPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
 import type { TablePort, ThingShape } from "../port";
@@ -238,8 +238,8 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const letAt = add(start, scale(dir, Math.max(swing, far - flight)));
         const q = reachTurn(step.hand, c, to, "down", 0);
         const grip = gripFor(step.hand, shape);
-        const wind: HandPose = { p: wristFor(q, grip.thingInHand.p, [letAt[0] - dir[0] * swing, feltY + height + 0.03, letAt[2] - dir[2] * swing]), q, ...closedFor(grip) };
-        const out: HandPose = { ...wind, p: wristFor(q, grip.thingInHand.p, [letAt[0], feltY + height, letAt[2]]) };
+        const wind: HandPose = { p: wristFor(q, carriedAt(grip), [letAt[0] - dir[0] * swing, feltY + height + 0.03, letAt[2] - dir[2] * swing]), q, ...closedFor(grip) };
+        const out: HandPose = { ...wind, p: wristFor(q, carriedAt(grip), [letAt[0], feltY + height, letAt[2]]) };
         const follow: HandPose = { ...out, p: add(out.p, scale(dir, 0.1)), pinch: 0, curl: CURLS.open };
         const swingTicks = Math.max(4, Math.round(((2 * swing) / speed) * hz));
         return [
@@ -495,7 +495,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
       if (bestClear >= KEEP_OFF_M + 0.001) return pose;
       best = pose;
     }
-    const inHand = gripFor(hand, shape).thingInHand.p;
+    const inHand = carriedAt(gripFor(hand, shape));
     const S = shoulderOf(hand, c);
     const bend = (to: HandPose): number => (Math.acos(Math.max(-1, Math.min(1, dot(rot(to.q, [0, 0, 1]), norm(sub(elbowFor(hand, { p: to.p, q: to.q }).elbow, to.p)))))) * 180) / Math.PI;
     // the wrist raised about the thing's place (KEEP_OFF_TIPS_DEG), then turned about it: the least tip first, and

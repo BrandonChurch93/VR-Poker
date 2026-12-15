@@ -58,9 +58,11 @@ export interface FlatPieces {
    * that adds its light and false for one that covers; `lies` is true for a piece that lies level (seen from
    * above) and left out for one that faces the lens. `thins` is true for a piece that thins where it comes down to
    * the set's level round top (see the head of this file) and left out for one as strong all over as it is told;
-   * in a set that is told no top it does nothing. Says whether it is drawn.
+   * in a set that is told no top it does nothing. `notForLens` is true for a piece a thing's own lens does not
+   * draw (LENS_DRAW): the camera's flash is seen by the eye and is not in the camera's own picture. Says whether
+   * it is drawn.
    */
-  put(name: string, x: number, y: number, z: number, size: number, alpha: number, r: number, g: number, b: number, picture: 0 | 1, adds: boolean, lies?: boolean, thins?: boolean): boolean;
+  put(name: string, x: number, y: number, z: number, size: number, alpha: number, r: number, g: number, b: number, picture: 0 | 1, adds: boolean, lies?: boolean, thins?: boolean, notForLens?: boolean): boolean;
   /** Hands the frame's pieces to the shape. How many are drawn. */
   end(): number;
   /** The pieces of the frame last ended, in the order they were put: for the tools and the tests. */
@@ -68,7 +70,15 @@ export interface FlatPieces {
   dispose(): void;
 }
 
+/**
+ * 1 while a thing's own lens draws the room (the camera's picture, src/shop/printpicture3d.ts), 0 at every other
+ * draw: every set of flat pieces reads this one number, and a piece put `notForLens` is then not drawn. The
+ * camera's flash stood a quarter of a metre before its own lens and the print came up white (MEASURED Dec 15, 2026).
+ */
+export const LENS_DRAW = { value: 0 };
+
 const VERTEX = /* glsl */ `
+uniform float lensDraw;
 attribute vec2 corner;
 attribute float aSize;
 attribute vec4 aColor;
@@ -86,7 +96,8 @@ varying vec3 vRay;
 void main() {
 	vUv = uv;
 	vColor = aColor;
-	vKind = aKind.xy;
+	// The picture is 0 or 1; 2 more on a piece that a thing's own lens does not draw.
+	vKind = vec2( aKind.x < 1.5 ? aKind.x : aKind.x - 2.0, aKind.y );
 	// A piece that lies: its corners are set off level, in the shape's own x and z (z turned, so that it faces up).
 	vec3 middle = position;
 	if ( aKind.z > 0.5 ) middle.xz += vec2( corner.x, - corner.y ) * aSize;
@@ -101,6 +112,8 @@ void main() {
 	gl_Position = projectionMatrix * mvPosition;
 	#include <logdepthbuf_vertex>
 	#include <clipping_planes_vertex>
+	// Not for a thing's own lens: the piece is set outside the picture.
+	if ( lensDraw > 0.5 && aKind.x > 1.5 ) gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 );
 }
 `;
 
@@ -213,7 +226,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
   const material = new THREE.ShaderMaterial({
     name,
     // `top` is set at every `begin`, in the set's own frame; a band of 0 is a set told no top.
-    uniforms: { first: { value: first }, second: { value: second }, top: { value: new THREE.Vector4(0, 0, 0, 0) }, band: { value: top ? top.bandM : 0 }, ask: { value: 0 }, ring: { value: null as THREE.DataTexture | null }, ringN: { value: 0 }, ringSpan: { value: new THREE.Vector2(0, 0) } },
+    uniforms: { lensDraw: LENS_DRAW, first: { value: first }, second: { value: second }, top: { value: new THREE.Vector4(0, 0, 0, 0) }, band: { value: top ? top.bandM : 0 }, ask: { value: 0 }, ring: { value: null as THREE.DataTexture | null }, ringN: { value: 0 }, ringSpan: { value: new THREE.Vector2(0, 0) } },
     vertexShader: VERTEX,
     fragmentShader: FRAGMENT,
     transparent: true,
@@ -240,8 +253,8 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
   const depth = new Float64Array(most);
   const order = new Uint16Array(most);
   const toLens = new THREE.Matrix4();
-  const writeOrder = (): void => {
-    for (let k = 0; k < n; k++) {
+  const writeOrder = (many: number): void => {
+    for (let k = 0; k < many; k++) {
       const v = order[k] * 4;
       index.setX(k * 6, v);
       index.setX(k * 6 + 1, v + 1);
@@ -252,17 +265,21 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
     }
     index.needsUpdate = true;
   };
-  // Before each drawing: the farthest piece from the lens that draws goes first.
+  // Before each drawing: the farthest piece from the lens that draws goes first. How many pieces there are is read
+  // from the run the shape draws (`end` sets it to 6 for each piece), not from the count of the last `put`s: a
+  // drawing of the pieces as they stood on an earlier tick (the print's picture drawn in parts,
+  // src/shop/printpicture3d.ts) writes that tick's rows and that tick's run in, and its pieces are that many.
   mesh.onBeforeRender = (_renderer, _scene, camera) => {
-    if (n < 2) return;
+    const many = Math.min(most, Math.floor(geometry.drawRange.count / 6));
+    if (many < 2) return;
     const e = toLens.multiplyMatrices(camera.matrixWorldInverse, mesh.matrixWorld).elements;
-    for (let k = 0; k < n; k++) {
+    for (let k = 0; k < many; k++) {
       const v = k * 4;
       depth[k] = -(e[2] * position.getX(v) + e[6] * position.getY(v) + e[10] * position.getZ(v) + e[14]);
     }
-    for (let k = 0; k < n; k++) order[k] = k;
+    for (let k = 0; k < many; k++) order[k] = k;
     // An insertion sort: few pieces, nearly in order from one drawing to the next, and equal ones keep their order.
-    for (let k = 1; k < n; k++) {
+    for (let k = 1; k < many; k++) {
       const o = order[k];
       let j = k - 1;
       while (j >= 0 && depth[order[j]] < depth[o]) {
@@ -271,7 +288,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
       }
       order[j + 1] = o;
     }
-    writeOrder();
+    writeOrder(many);
   };
 
   return {
@@ -321,7 +338,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
         }
       }
     },
-    put(pieceName, x, y, z, width, alpha, r, g, b, picture, adds, lies = false, thins = false): boolean {
+    put(pieceName, x, y, z, width, alpha, r, g, b, picture, adds, lies = false, thins = false, notForLens = false): boolean {
       if (!(alpha > 0.002 && width > 0) || n >= most) return false;
       const a = Math.min(1, alpha);
       for (let c = 0; c < 4; c++) {
@@ -329,7 +346,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
         position.setXYZ(v, x - origin[0], y - origin[1], z - origin[2]);
         size.setX(v, width);
         colour.setXYZW(v, r, g, b, a);
-        kind.setXYZ(v, picture, adds ? 1 : 0, lies ? 1 : 0);
+        kind.setXYZ(v, picture + (notForLens ? 2 : 0), adds ? 1 : 0, lies ? 1 : 0);
         thin.setX(v, thins ? 1 : 0);
       }
       kept.push({ name: pieceName, at: [x, y, z], size: width, alpha: a, adds, lies });
@@ -338,7 +355,7 @@ export const buildFlatPieces = (name: string, most: number, first: THREE.Texture
     },
     end(): number {
       for (let k = 0; k < n; k++) order[k] = k;
-      writeOrder();
+      writeOrder(n);
       position.needsUpdate = true;
       size.needsUpdate = true;
       colour.needsUpdate = true;

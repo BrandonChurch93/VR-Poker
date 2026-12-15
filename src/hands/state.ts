@@ -48,6 +48,10 @@ export interface HandMore {
    * tick only; the table reads it at the release. Absent on every other tick and for a let-go with no place named.
    */
   sentTo?: { id: string; at: [number, number]; tick: number };
+  /** A level hold let go (system.ts, the fingers leave a level hold): the fingers' curls and the pinch it was held with, and the tick of the let-go. */
+  openFrom?: { curl: FiveFingers; pinch: number; at: number };
+  /** The thing in the hand is held in a level hold of its own (grips.ts, flatGripOf). */
+  levelHeld?: boolean;
   /** The fingers' curls at the tick the stroke in reverse gave the hold: they close from these as the thing comes (the lead's B1366, 4). */
   curlFrom?: FiveFingers;
   /** The tick the fingers last closed (a pinch or a fist began), -1 before any. */

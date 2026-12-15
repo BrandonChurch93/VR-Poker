@@ -25,7 +25,7 @@
 //                   marks, at his seat (the lead's mail B4173 (7), Dec 8, 2026). An id the list does not
 //                   hold is asked for and stays silent (kit/12-SOUND.md, section 3).
 import type { GameEvent } from "../game/events";
-import { addSound, type Ctx, type Inputs, type System, type World } from "../core/world";
+import { addSound, type Ctx, type Inputs, type SoundEvent, type System, type World } from "../core/world";
 import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { SOUND } from "./book";
@@ -197,6 +197,7 @@ export const soundOfHappening = (e: GameEvent): { id: string; source: string; fo
   // Money sounds harder the more stacks move at once.
   const money = (stacks: number) => Math.min(1, Math.max(0, stacks) / TUNING.moneyStacksAtFullForce);
   switch (e.kind) {
+    // The rule alone. In the game the row waits for Sal's hands and may be cards.overhand (stepShuffle, below).
     case "shuffle_started":
       return { id: "cards.riffle", source: "seat:Sal", force: TUNING.plainForce };
     // The deal itself has no sound of its own: every card dealt sounds for itself where it lands
@@ -220,11 +221,49 @@ export const soundOfHappening = (e: GameEvent): { id: string; source: string; fo
   }
 };
 
+// ---- the shuffle (Dec 15, 2026) ----
+// The list holds two sounds for it: cards.riffle ("Sal shuffles before every deal") and cards.overhand ("now and then in
+// place of the riffle"). Which of the two Sal's hands do is the men's: his `shuffle` has three variants (riffles,
+// "overhand strips", two long cuts; src/scenes/sal/puppet/actions.ts), drawn on the puppet step the action starts. That
+// step comes up to one puppet step after the game says `shuffle_started` (MEASURED: 0 to 3 ticks), so the sound waits
+// for it and starts on the tick his hands start: cards.overhand for the strips, cards.riffle for the other two. Where
+// no man takes up the shuffle within one puppet step (a world with no men's engine), the riffle is written then.
+// The sound reads the men and writes nothing of theirs.
+
+/** The variant of Sal's `shuffle` that strips the deck hand over hand (the men's actions, read). */
+export const OVERHAND_VARIANT = 1;
+
+/** The shuffle that was said and is not yet sounded, and the tick it was said, by the log it will be in. */
+const shuffleSaid = new WeakMap<object, { tick: number; e: GameEvent }>();
+
+/** Called once a tick, after the men have stepped. Returns the row it wrote, or null. */
+export const stepShuffle = (world: World, ctx: Ctx): SoundEvent | null => {
+  const log = world.sound.events;
+  const now = world.game?.happenings?.find((e) => e.kind === "shuffle_started");
+  if (now) shuffleSaid.set(log, { tick: world.tick, e: now });
+  const waits = shuffleSaid.get(log);
+  if (!waits) return null;
+  const said = waits.tick;
+  const sal = world.men?.Sal;
+  const k = ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : 0;
+  const his = !!sal && k > 0 && sal.action === "shuffle" && sal.actionSince >= said - k;
+  // His hands have not started yet: wait, at most one puppet step.
+  if (his ? sal.actionSince > world.tick : !!sal && k > 0 && world.tick < said + k) return null;
+  shuffleSaid.delete(log);
+  if (his && sal.variant === OVERHAND_VARIANT) return sounding(world, ctx, { id: "cards.overhand", source: "seat:Sal", force: TUNING.plainForce }) ?? null;
+  // The riffle: the rule's own answer for the happening (soundOfHappening).
+  const riffle = soundOfHappening(waits.e);
+  return riffle ? (sounding(world, ctx, riffle) ?? null) : null;
+};
+
 const stepGame = (world: World, ctx: Ctx) => {
   for (const e of world.game.happenings) {
+    // The shuffle's sound waits for Sal's hands (stepShuffle, above).
+    if (e.kind === "shuffle_started") continue;
     const s = soundOfHappening(e);
     if (s) sounding(world, ctx, s);
   }
+  stepShuffle(world, ctx);
 };
 
 // ---- a business's mark (the lead's mail B4173 (7), Dec 8, 2026) ----
@@ -303,6 +342,10 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // turns into a stack. The list: "a roll of bills set down or tossed in". The key's own mark is `release`, and so is
   // the next key's (the stack at the line), so the row names the point and not the mark.
   { action: "top up", at: 0.55, id: "money.roll" },
+  // A man laughs and hits the table (the same day). The men's `laugh` has one variant that leans forward and brings
+  // the right hand down by his cards: its key at 0.35 carries the mark `knock` ("forward, a slap on the felt"); the
+  // other two variants carry no mark and stay silent. The list: table.slap, "a man laughs and hits the table".
+  { action: "laugh", mark: "knock", id: "table.slap" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
