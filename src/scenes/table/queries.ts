@@ -16,6 +16,7 @@ import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, 
 import { moneySpots } from "./layout";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
+import { cosOf, sinOf } from "./trig";
 
 /**
  * The hand as the table sees it. STAND-IN NUMBERS, not the config's: the hands unit (src/hands) owns the
@@ -132,8 +133,8 @@ const reachTo = (t: Thing, point: Vec3): number => {
   if (isFlat(t) && kind.shape === "box" && (t.where === "table" || t.where === "floor")) {
     // A sheet lying down is its own rectangle, turned as it lies: a wide card does not reach over its neighbour.
     const yaw = yawOf(t.q);
-    const lx = dx * Math.cos(yaw) - dz * Math.sin(yaw);
-    const lz = dx * Math.sin(yaw) + dz * Math.cos(yaw);
+    const lx = dx * cosOf(yaw) - dz * sinOf(yaw);
+    const lz = dx * sinOf(yaw) + dz * cosOf(yaw);
     flatFar = hyp2(Math.max(0, Math.abs(lx) - kind.size[0] / 2), Math.max(0, Math.abs(lz) - kind.size[2] / 2));
   } else flatFar = Math.max(0, hyp2(dx, dz) - Math.max(radiusOf(t), isFlat(t) ? kind.size[0] / 2 : 0));
   const tall = Math.max(0, Math.abs(point[1] - t.p[1]) - halfOf(t));
@@ -552,7 +553,7 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   const laidHomeFrom = (x: number, z: number): boolean => {
     if (rankingHomeFrom(things, t, x, z) !== null) return true;
     if (room === 0 || t.kind !== "ranking_card" || !home || hyp2(x - home.at[0], z - home.at[1]) >= RANKING_PLACE_NEAR_M + room) return false;
-    for (let k = 0; k < 8; k++) if (rankingHomeFrom(things, t, x + room * Math.cos((k * Math.PI) / 4), z + room * Math.sin((k * Math.PI) / 4)) !== null) return true;
+    for (let k = 0; k < 8; k++) if (rankingHomeFrom(things, t, x + room * cosOf((k * Math.PI) / 4), z + room * sinOf((k * Math.PI) / 4)) !== null) return true;
     return false;
   };
   const short = (g: Thing, outline: Flat[]): number => leaves(g, outline) || (laidHomeFrom(g.p[0], g.p[2]) ? SHORT_UNREAD : 0);

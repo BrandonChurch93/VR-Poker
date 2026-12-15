@@ -23,6 +23,7 @@ import { sendIfChanged } from "../../core/sendonce";
 import { CARD_UV_OFFSET_ATTR, cardAtlasOffset, cardFaceAtlasTexture, forCardFaces } from "./card-atlas";
 import * as worldLights from "../../world/lights";
 import { hyp2, hyp3, hyp4 } from "./hyp";
+import { atan2Of, cosOf, sinOf } from "./trig";
 
 /**
  * The light's own number for the held-card fill (the lead's B1244, 3): `HELD_CARD_FILL_UNIFORM` of
@@ -349,7 +350,7 @@ const arc = (radius: number, width: number, from: number, to: number, y: number)
   const index: number[] = [];
   for (let i = 0; i <= steps; i++) {
     const a = from + ((to - from) * i) / steps;
-    for (const r of [radius - width / 2, radius + width / 2]) points.push(Math.sin(a) * r, y, Math.cos(a) * r);
+    for (const r of [radius - width / 2, radius + width / 2]) points.push(sinOf(a) * r, y, cosOf(a) * r);
     if (i < steps) index.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
   }
   const g = new THREE.BufferGeometry();
@@ -777,7 +778,7 @@ export const whiskeyFitOf = (kindName: string): WhiskeyFit | null => {
  */
 export const whiskeyOutline = (fit: WhiskeyFit, up: number, angle: number): number => {
   const power = -fit.shape;
-  const turn = fit.shape < 0 ? 1 / (Math.abs(Math.cos(angle)) ** power + Math.abs(Math.sin(angle)) ** power) ** (1 / power) : 1;
+  const turn = fit.shape < 0 ? 1 / (Math.abs(cosOf(angle)) ** power + Math.abs(sinOf(angle)) ** power) ** (1 / power) : 1;
   const at = (h: number): number => fit.rad * turn * (fit.shape < 0 ? 1 : 1 + fit.shape * (h - fit.heel));
   if (up >= fit.heel) return at(up);
   const foot = at(0) * fit.heelScale;
@@ -1224,7 +1225,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     const STITCHES = 9;
     for (const name of SEAT_NAMES) {
       const f = SEATS[name].facing;
-      const middle = Math.atan2(-f[0], -f[1]); // the room angle of the seat, from +z toward +x
+      const middle = atan2Of(-f[0], -f[1]); // the room angle of the seat, from +z toward +x
       const span = (LINE.halfAngle * 2) / STITCHES;
       const stitches: THREE.BufferGeometry[] = [];
       for (let i = 0; i < STITCHES; i++) {
@@ -2057,9 +2058,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const fitted = fit && tilt < 0.02 ? fit : null;
       const baseLift = fitted ? fitted.bottom : plainLift;
       const rad = fitted ? fitted.rad : plainRad;
-      const lean = Math.cos(tilt);
+      const lean = cosOf(tilt);
       const topY = pos[1] + lean * kind.size[1] * (liquid.fill - 0.5);
-      const bottomY = pos[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * Math.sin(tilt) + baseLift;
+      const bottomY = pos[1] - (kind.size[1] / 2) * Math.abs(lean) - (kind.size[0] / 2) * sinOf(tilt) + baseLift;
       const maxTall = hyp2(kind.size[0], kind.size[1]);
       const tall = Math.max(0.001, Math.min(fitted ? fitted.most : maxTall, topY - bottomY));
       liquidPos[0] = pos[0];

@@ -26,6 +26,7 @@ import { config } from "../../core/config";
 import { PATH, pathAt } from "./cards";
 import { CRATE, LINE, ROWS, SEATS, SEAT_NAMES, SIDE_TABLE, TABLE, insideReach, rowPlace, type Flat } from "./layout";
 import { hyp2, hyp3 } from "./hyp";
+import { cosOf, sinOf } from "./trig";
 
 export const LANDING = {
   /**
@@ -157,11 +158,11 @@ export const keptFoot = (): KeptFoot => {
   return { pts, box: pts.slice(0, 8), out: [] };
 };
 /** The headings of a round outline's corners, read once: the same numbers each outline had from Math.cos and Math.sin (B1768, 2). */
-const ROUND_COS: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.cos((i / LANDING.roundSides) * Math.PI * 2));
-const ROUND_SIN: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => Math.sin((i / LANDING.roundSides) * Math.PI * 2));
+const ROUND_COS: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => cosOf((i / LANDING.roundSides) * Math.PI * 2));
+const ROUND_SIN: readonly number[] = Array.from({ length: LANDING.roundSides }, (_, i) => sinOf((i / LANDING.roundSides) * Math.PI * 2));
 const roundPoly = (x: number, z: number, r: number, kept: KeptFoot | undefined): Poly => {
   const n = LANDING.roundSides;
-  const out = r / Math.cos(Math.PI / n); // drawn around the circle, so it never under-covers
+  const out = r / cosOf(Math.PI / n); // drawn around the circle, so it never under-covers
   if (kept) {
     const poly = kept.out;
     poly.length = n;
@@ -178,8 +179,8 @@ const roundPoly = (x: number, z: number, r: number, kept: KeptFoot | undefined):
   return poly;
 };
 const boxPoly = (x: number, z: number, w: number, d: number, yaw: number): Poly => {
-  const c = Math.cos(yaw);
-  const s = Math.sin(yaw);
+  const c = cosOf(yaw);
+  const s = sinOf(yaw);
   // A turn about the upright axis as kinds.ts turns a thing: x' = x cos + z sin, z' = -x sin + z cos.
   return ([[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]] as Flat[]).map(([a, b]): Flat => [x + a * c + b * s, z - a * s + b * c]);
 };
@@ -427,8 +428,8 @@ const fixedPlaceOf = (t: Thing, outline?: Poly): number => {
     if (f.round) {
       for (const q of poly) if (hyp2(q[0] - f.c[0], q[1] - f.c[1]) > f.r + 1e-9) { inside = false; break; }
     } else {
-      const c = Math.cos(f.yaw);
-      const sn = Math.sin(f.yaw);
+      const c = cosOf(f.yaw);
+      const sn = sinOf(f.yaw);
       for (const q of poly) {
         // Into the place's own axes (boxPoly turned back).
         const dx = q[0] - f.c[0];
@@ -805,8 +806,8 @@ export const landingFor = (list: readonly Thing[], kind: Kind, carrier: Vec3 | C
         for (let turn = 0; turn < turns.length; turn++) {
           const yaw = (turns[turn] * Math.PI) / 180;
           // The thing's long way, as boxPoly turns it.
-          const ux = alongX ? Math.cos(yaw) : Math.sin(yaw);
-          const uz = alongX ? -Math.sin(yaw) : Math.cos(yaw);
+          const ux = alongX ? cosOf(yaw) : sinOf(yaw);
+          const uz = alongX ? -sinOf(yaw) : cosOf(yaw);
           let most = Infinity;
           let k = 0;
           for (; k < discs && most >= least; k++) {
@@ -815,8 +816,8 @@ export const landingFor = (list: readonly Thing[], kind: Kind, carrier: Vec3 | C
           }
           // No corner of a box is nearer anything than the field says the corner is.
           if (!round && most >= least) {
-            const c = Math.cos(yaw);
-            const sn = Math.sin(yaw);
+            const c = cosOf(yaw);
+            const sn = sinOf(yaw);
             for (let q = 0; q < 4 && most >= least; q++) {
               const a = ((q & 1) === 0 ? -1 : 1) * (kind.size[0] / 2);
               const b = (q < 2 ? -1 : 1) * (kind.size[2] / 2);
@@ -1211,7 +1212,7 @@ export const floorLanding = (kind: Kind, list: readonly Thing[] = []): Landing =
   // A box is tried with its length along the strip, then across it; a round thing or a square one has one turn.
   const turns: { yaw: number; hx: number; hz: number }[] = [{ yaw: first, hx: (long ? kind.size[2] : kind.size[0]) / 2, hz: (long ? kind.size[0] : kind.size[2]) / 2 }];
   if (kind.shape === "box" && kind.size[0] !== kind.size[2]) turns.push({ yaw: long ? 0 : Math.PI / 2, hx: turns[0].hz, hz: turns[0].hx });
-  if (kind.shape === "disc") turns[0].hx = turns[0].hz = (kind.size[0] / 2) / Math.cos(Math.PI / LANDING.roundSides);
+  if (kind.shape === "disc") turns[0].hx = turns[0].hz = (kind.size[0] / 2) / cosOf(Math.PI / LANDING.roundSides);
   const sal = SEATS.Sal.at;
   const edge = TABLE.radius + sweepOf(kind);
   let found: { at: Flat; yaw: number; rect: Rect } | null = null;
@@ -1251,4 +1252,4 @@ export const floorLanding = (kind: Kind, list: readonly Thing[] = []): Landing =
 };
 
 /** The turn of a landing as a thing's turn: upright, turned about the upright axis. */
-export const landingQ = (yaw: number): Quat => [0, Math.sin(yaw / 2), 0, Math.cos(yaw / 2)];
+export const landingQ = (yaw: number): Quat => [0, sinOf(yaw / 2), 0, cosOf(yaw / 2)];

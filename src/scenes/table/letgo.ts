@@ -51,6 +51,7 @@ import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
 import { hyp2, hyp3 } from "./hyp";
+import { acosOf, atan2Of, cosOf, sinOf } from "./trig";
 
 export const LET_GO = {
   /** The shares of the hand's speed tried, in order: the first that keeps the thing on the felt and off every standing thing is taken. */
@@ -505,10 +506,10 @@ const qBetween = (a: Quat, b: Quat, s: number): Quat => {
   let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
   const sign = d < 0 ? -1 : 1;
   d = Math.min(1, Math.abs(d));
-  const angle = Math.acos(d);
-  const sin = Math.sin(angle);
-  const wa = sin < 1e-6 ? 1 - s : Math.sin((1 - s) * angle) / sin;
-  const wb = (sin < 1e-6 ? s : Math.sin(s * angle) / sin) * sign;
+  const angle = acosOf(d);
+  const sin = sinOf(angle);
+  const wa = sin < 1e-6 ? 1 - s : sinOf((1 - s) * angle) / sin;
+  const wb = (sin < 1e-6 ? s : sinOf(s * angle) / sin) * sign;
   return qUnit([a[0] * wa + b[0] * wb, a[1] * wa + b[1] * wb, a[2] * wa + b[2] * wb, a[3] * wa + b[3] * wb]);
 };
 const legOf = (a: Pt, b: Pt): number => (b[3] === 1 ? hyp2(b[0] - a[0], b[2] - a[2]) : hyp3(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
@@ -550,7 +551,7 @@ const alongWay = (pts: readonly Pt[], lens: readonly number[], s: number): { at:
   }
   return { at: pts[last], leg: last, u: 1 };
 };
-const turnBetween = (a: Quat, b: Quat): number => (2 * Math.acos(Math.min(1, Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]))) * 180) / Math.PI;
+const turnBetween = (a: Quat, b: Quat): number => (2 * acosOf(Math.min(1, Math.abs(a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3]))) * 180) / Math.PI;
 
 /**
  * Puts a thing on a way through `pts` (the points after where it is now), to lie turned `endQ` at the last.
@@ -1330,7 +1331,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
   // the one every point read would give, in fewer readings (B1735, 2).
   const feltR = TABLE.feltRadius;
   const fromMid = hyp2(at[0], at[1]);
-  const toFelt = Math.atan2(-at[1], -at[0]);
+  const toFelt = atan2Of(-at[1], -at[0]);
   // The search's lists are the kept ones (RING), written from their start with their own counts (discN, nearN,
   // arcN): nothing of a call before is read, and no list is made for a call or for a ring.
   const kept = ringDepth === 0;
@@ -1373,7 +1374,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
     const c = (d * d + far * far - discR[k]! * discR[k]!) / (2 * d * far);
     if (c >= 1) return;
     arcTurn[arcN] = discTurn[k]!;
-    arcOpen[arcN++] = Math.acos(Math.max(-1, c));
+    arcOpen[arcN++] = acosOf(Math.max(-1, c));
   };
   /** How far the heading `a` (0 to a whole turn) lies from the heading `turn` (half a turn either way). */
   const turnFrom = (a: number, turn: number): number => {
@@ -1397,7 +1398,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
     if (one && fromMid > 0) {
       const c = (d * d + fromMid * fromMid - feltR * feltR) / (2 * d * fromMid);
       if (c >= 1) continue; // the whole ring is off the felt
-      if (c > -1) openFelt = Math.acos(c);
+      if (c > -1) openFelt = acosOf(c);
     } else if (one && d > feltR) continue;
     // Oldest first, so that the newest is asked first from the end, as the discs are.
     arcN = 0;
@@ -1422,8 +1423,8 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
         i += Math.floor((((arcOpen[inArc]! - by) * (1 - 1e-9)) / (2 * Math.PI)) * n) + 1;
         continue;
       }
-      const x = at[0] + d * Math.cos(a);
-      const z = at[1] + d * Math.sin(a);
+      const x = at[0] + d * cosOf(a);
+      const z = at[1] + d * sinOf(a);
       const ci = Math.round(x / ring) + half;
       const cj = Math.round(z / ring) + half;
       if (ci < 0 || cj < 0 || ci >= side || cj >= side || (one && x * x + z * z > feltR * feltR)) {
@@ -1446,7 +1447,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
         if (far > 0) {
           const c = (d * d + far * far - discR[k]! * discR[k]!) / (2 * d * far);
           if (c < 1) {
-            const open = Math.acos(Math.max(-1, c));
+            const open = acosOf(Math.max(-1, c));
             let ahead = (discTurn[k]! + open - a) % (2 * Math.PI);
             if (ahead < 0) ahead += 2 * Math.PI;
             if (ahead <= 2 * open) step = Math.max(1, Math.floor(((ahead * (1 - 1e-9)) / (2 * Math.PI)) * n));
@@ -1467,7 +1468,7 @@ export const freeBesideStanding = (list: readonly Thing[], except: ReadonlySet<s
       discZ[discN] = z;
       discR[discN] = reach;
       discFar[discN] = hyp2(x - at[0], z - at[1]);
-      discTurn[discN] = Math.atan2(z - at[1], x - at[0]);
+      discTurn[discN] = atan2Of(z - at[1], x - at[0]);
       last = discN++;
       addArc(last, d);
     }
@@ -1490,7 +1491,7 @@ const placeFree = (list: readonly Thing[], t: Thing, at: Flat, q: Quat): boolean
     // its circle (landing.ts, footprintOf).
     {
       const size = kindOf(g.kind).size;
-      const most = reach + hyp3(size[0], size[1], size[2]) / 2 / Math.cos(Math.PI / LANDING.roundSides) + LET_GO.homeClearM + 1e-6;
+      const most = reach + hyp3(size[0], size[1], size[2]) / 2 / cosOf(Math.PI / LANDING.roundSides) + LET_GO.homeClearM + 1e-6;
       const dx = g.p[0] - at[0];
       const dz = g.p[2] - at[1];
       if (dx * dx + dz * dz > most * most) continue;
@@ -1780,13 +1781,13 @@ const roundMen = (a: Flat, b: Flat, r: number): Flat[] => {
       const p = line[i - 1];
       const q = line[i];
       if (farFromLeg(c, p, q) >= least) { out.push(q); continue; }
-      const a0 = Math.atan2(p[1] - c[1], p[0] - c[0]);
-      let turn = Math.atan2(q[1] - c[1], q[0] - c[0]) - a0;
+      const a0 = atan2Of(p[1] - c[1], p[0] - c[0]);
+      let turn = atan2Of(q[1] - c[1], q[0] - c[0]) - a0;
       while (turn > Math.PI) turn -= 2 * Math.PI;
       while (turn <= -Math.PI) turn += 2 * Math.PI;
       const n = Math.max(1, Math.ceil(Math.abs(turn) / (Math.PI / 9)));
-      const far = least / Math.cos(Math.abs(turn) / n / 2);
-      for (let k = 0; k <= n; k++) out.push([c[0] + far * Math.cos(a0 + (turn * k) / n), c[1] + far * Math.sin(a0 + (turn * k) / n)]);
+      const far = least / cosOf(Math.abs(turn) / n / 2);
+      for (let k = 0; k <= n; k++) out.push([c[0] + far * cosOf(a0 + (turn * k) / n), c[1] + far * sinOf(a0 + (turn * k) / n)]);
       out.push(q);
     }
     line = out;
@@ -1878,7 +1879,7 @@ const liftedWay = (list: readonly Thing[], t: Thing, st: readonly Standing[], to
     const d = k * WAY_ASIDE.stepM;
     for (let j = 0; j < WAY_ASIDE.ways; j++) {
       const a = (2 * Math.PI * j) / WAY_ASIDE.ways;
-      const q: Vec3 = [from[0] + d * Math.cos(a), from[1], from[2] + d * Math.sin(a)];
+      const q: Vec3 = [from[0] + d * cosOf(a), from[1], from[2] + d * sinOf(a)];
       // Aside, it comes no nearer a man's post than roundMen lets a way come, or (begun nearer: over his
       // shoulders, by his head) no nearer than it is.
       if (MEN_SOLIDS.some((m) => farFromLeg([m.x, m.z], [from[0], from[2]], [q[0], q[2]]) < Math.min(m.r + r + LET_GO.manClearM, hyp2(from[0] - m.x, from[2] - m.z)) - 1e-9)) continue;
@@ -1959,7 +1960,7 @@ const asideStep = (list: readonly Thing[], t: Thing, st: readonly Standing[], to
     const k = Math.floor(n / WAY_ASIDE.ways) + 1;
     const d = k * WAY_ASIDE.stepM;
     const a = (2 * Math.PI * (n % WAY_ASIDE.ways)) / WAY_ASIDE.ways;
-    const q: Vec3 = [from[0] + d * Math.cos(a), ay, from[2] + d * Math.sin(a)];
+    const q: Vec3 = [from[0] + d * cosOf(a), ay, from[2] + d * sinOf(a)];
     if (MEN_SOLIDS.some((m) => farFromLeg([m.x, m.z], [from[0], from[2]], [q[0], q[2]]) < Math.min(m.r + r + LET_GO.manClearM, hyp2(from[0] - m.x, from[2] - m.z)) - 1e-9)) continue;
     if (headTopOnLeg(heads, from[0], ay, from[2], q[0], q[1], q[2], hh, hr, LET_GO.sampleM) !== -Infinity) continue;
     let clear = true;
@@ -2272,8 +2273,8 @@ export const sendTo = (things: ThingsSlice, t: Thing, asked: Flat, q: Quat, head
       const d = k * WAY_ASIDE.stepM;
       for (let j = 0; j < WAY_ASIDE.ways; j++) {
         const a = (2 * Math.PI * j) / WAY_ASIDE.ways;
-        const qx = sx + d * Math.cos(a);
-        const qz = sz + d * Math.sin(a);
+        const qx = sx + d * cosOf(a);
+        const qz = sz + d * sinOf(a);
         if (MEN_SOLIDS.some((m) => farFromLeg([m.x, m.z], [sx, sz], [qx, qz]) < Math.min(m.r + r + LET_GO.manClearM, hyp2(sx - m.x, sz - m.z)) - 1e-9)) continue;
         if (headTopOnLeg(heads, sx, sy, sz, qx, sy, qz, hh, hr, LET_GO.sampleM) !== -Infinity) continue;
         if (!onFelt(qx, qz, r) && hyp2(qx, qz) - r < TABLE.radius && sy - half < railY + LET_GO.liftClearM) continue;
@@ -2707,13 +2708,13 @@ export const slideBack = (things: ThingsSlice, t: Thing, to: Flat, round = false
     const freeAt = (x: number, z: number): boolean =>
       insideAt(x, z, REST_CLEAR_M) === "" && outAt(x, z) <= TABLE.feltRadius - LET_GO.edgeM && !overCardAt(x, z) && supportY(list, t, x, z) <= restsNow + 1e-6;
     // Thirty-two ways, the one toward the place asked for first; by 1 mm, then halved to the first free place.
-    const toward = Math.atan2(to[1] - from[1], to[0] - from[0]);
+    const toward = atan2Of(to[1] - from[1], to[0] - from[0]);
     let out: Flat | null = null;
     for (let n = 1; n <= 400 && !out; n++) {
       for (let k = 0; k < 32 && !out; k++) {
         const a = toward + ((k % 2 === 0 ? 1 : -1) * Math.ceil(k / 2) * Math.PI) / 16;
-        const wx = Math.cos(a);
-        const wz = Math.sin(a);
+        const wx = cosOf(a);
+        const wz = sinOf(a);
         if (!freeAt(from[0] + wx * n * 0.001, from[1] + wz * n * 0.001)) continue;
         let lo = (n - 1) * 0.001;
         let hi = n * 0.001;

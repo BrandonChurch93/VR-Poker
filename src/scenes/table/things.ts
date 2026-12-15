@@ -21,6 +21,7 @@ import type { Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/
 import { CRATE, LINE, REST_CLEAR_M, ROOM, SEATS, SIDE_TABLE, TABLE, placeOf, type Box } from "./layout";
 import { KINDS, hasKind, kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { hyp2, hyp3 } from "./hyp";
+import { atan2Of, cosOf, sinOf } from "./trig";
 
 export const SIM = {
   gravity: 9.81,
@@ -406,8 +407,8 @@ export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kind
   if (d2 > ((kind.size[0] * kind.size[0] + kind.size[2] * kind.size[2]) / 4) * (1 + 1e-9)) return false;
   PILE_TALLY.turns++;
   const yaw = yawOf(g.q);
-  const c = Math.cos(yaw);
-  const s = Math.sin(yaw);
+  const c = cosOf(yaw);
+  const s = sinOf(yaw);
   const lx = dx * c - dz * s;
   const lz = dx * s + dz * c;
   return Math.abs(lx) <= kind.size[0] / 2 && Math.abs(lz) <= kind.size[2] / 2;
@@ -951,15 +952,15 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     let through = false;
     for (let k = 1; k < n && !through; k++) through = partsMeet(hd, was[0] + ((ox - was[0]) * k) / n, ey, was[2] + ((oz - was[2]) * k) / n, half, radius, parts);
     if (!through) continue;
-    const a0 = Math.atan2(was[2] - cz, was[0] - cx);
-    let turn = Math.atan2(oz - cz, ox - cx) - a0;
+    const a0 = atan2Of(was[2] - cz, was[0] - cx);
+    let turn = atan2Of(oz - cz, ox - cx) - a0;
     if (turn > Math.PI) turn -= 2 * Math.PI;
     else if (turn <= -Math.PI) turn += 2 * Math.PI;
     const most = stepM / dWas;
     if (turn > most) turn = most;
     else if (turn < -most) turn = -most;
-    let ux = Math.cos(a0 + turn);
-    let uz = Math.sin(a0 + turn);
+    let ux = cosOf(a0 + turn);
+    let uz = sinOf(a0 + turn);
     let lo = 0;
     const top = hd.a + radius + reach + 2 * hd.up * hyp2(hd.k1, hd.k2) + HELD_ROUND.stepM;
     let hi = top;
@@ -979,8 +980,8 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
       const flatWent = hyp2(cx + ux * hi - was[0], cz + uz * hi - was[2]);
       const flatMay = up < stepM ? Math.sqrt(stepM * stepM - up * up) : 0;
       turn *= flatWent > 1e-9 ? Math.min(1, flatMay / flatWent) * 0.98 : 0;
-      ux = Math.cos(a0 + turn);
-      uz = Math.sin(a0 + turn);
+      ux = cosOf(a0 + turn);
+      uz = sinOf(a0 + turn);
       lo = 0;
       hi = top;
       if (partsMeet(hd, cx + ux * hi, ey, cz + uz * hi, half, radius, parts)) break;
@@ -1025,8 +1026,8 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     let through = false;
     for (let k = 1; k < n && !through; k++) through = partsInPost(m, top, was[0] + ((ox - was[0]) * k) / n, oy, was[2] + ((oz - was[2]) * k) / n, half, radius, parts);
     if (!through) continue;
-    const a0 = Math.atan2(was[2] - m.z, was[0] - m.x);
-    let turn = Math.atan2(oz - m.z, ox - m.x) - a0;
+    const a0 = atan2Of(was[2] - m.z, was[0] - m.x);
+    let turn = atan2Of(oz - m.z, ox - m.x) - a0;
     if (turn > Math.PI) turn -= 2 * Math.PI;
     else if (turn <= -Math.PI) turn += 2 * Math.PI;
     // The side taken is held while the hand is at his seat's axis.
@@ -1035,8 +1036,8 @@ export const heldRound = (headsSaid: HeadsSaid, was: Readonly<Vec3>, out: Vec3, 
     const most = (stepM * HELD_ROUND.postPace) / dWas;
     if (turn > most) turn = most;
     else if (turn < -most) turn = -most;
-    const ux = Math.cos(a0 + turn);
-    const uz = Math.sin(a0 + turn);
+    const ux = cosOf(a0 + turn);
+    const uz = sinOf(a0 + turn);
     let lo = 0;
     let hi = m.r + radius + reach + HELD_ROUND.stepM;
     for (let k = 0; k < HELD_ROUND.halvings; k++) {
@@ -1655,7 +1656,7 @@ export const isLow = (kind: string): boolean => kind === RANKING || kind === HOU
  * layout's outlines read is never under `clearM`. (landing.ts reads this file, through cards.ts, so the number is kept here;
  * tests/table.rankingput.test.ts holds the two together.)
  */
-export const ROUND_OUT = 1 / Math.cos(Math.PI / 16);
+export const ROUND_OUT = 1 / cosOf(Math.PI / 16);
 const lies = (g: Thing): boolean => g.where === "table" && g.heldBy === null && !g.data?.path;
 const upright = (g: Thing): boolean => !tipped(g) && Math.abs(qTurn(g.q, [0, 1, 0])[1]) >= 0.99;
 const reachOf = (g: Thing, kind: Kind, nx: number, nz: number): number => {
@@ -1715,7 +1716,7 @@ const outlineAt = (g: Thing, kind: Kind, x: number, z: number): Flat2[] => {
   }
   const r = (upright(g) ? Math.max(kind.size[0], kind.size[2]) / 2 : hyp3(kind.size[0], kind.size[1], kind.size[2]) / 2) * ROUND_OUT;
   const out: Flat2[] = [];
-  for (let i = 0; i < 16; i++) out.push([x + r * Math.cos((i * Math.PI) / 8), z + r * Math.sin((i * Math.PI) / 8)]);
+  for (let i = 0; i < 16; i++) out.push([x + r * cosOf((i * Math.PI) / 8), z + r * sinOf((i * Math.PI) / 8)]);
   return out;
 };
 const side = (a: Flat2, b: Flat2, p: Flat2): number => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
@@ -2064,7 +2065,7 @@ const pastLine = (t: Thing, x: number, z: number): boolean => {
 };
 /** The sixteen ways tried, as parts of the card's two sides: along them first, then between, then the rest. */
 const OFF_WAYS: readonly (readonly [number, number])[] = [0, 4, 8, 12, 2, 6, 10, 14, 1, 3, 5, 7, 9, 11, 13, 15].map(
-  (k) => [Math.cos((k * Math.PI) / 8), Math.sin((k * Math.PI) / 8)] as const,
+  (k) => [cosOf((k * Math.PI) / 8), sinOf((k * Math.PI) / 8)] as const,
 );
 const forgetOffCard = (t: Thing): void => {
   if (!t.data) return;
@@ -2294,8 +2295,8 @@ const stopAtStanding = (things: ThingsSlice, t: Thing, kind: Kind, h: number): v
     for (let k = 1; k <= 8; k++) {
       for (const side of [first, -first]) {
         const a = (side * k * Math.PI) / 16;
-        const wx = ux * Math.cos(a) - uz * Math.sin(a);
-        const wz = ux * Math.sin(a) + uz * Math.cos(a);
+        const wx = ux * cosOf(a) - uz * sinOf(a);
+        const wz = ux * sinOf(a) + uz * cosOf(a);
         let free = true;
         const m = Math.max(1, Math.ceil(rest / OFF_THE_CARD.stepM));
         for (let j = 1; j <= m && free; j++) free = clear(x0 + (wx * rest * j) / m, z0 + (wz * rest * j) / m);
@@ -2460,7 +2461,7 @@ export const tipOver = (things: ThingsSlice, t: Thing) => {
   t.p = clampInRoom(t.p);
   const vx = Number.isFinite(t.v[0]) ? t.v[0] : 0;
   const vz = Number.isFinite(t.v[2]) ? t.v[2] : 0;
-  t.q = qOnItsSide(Math.atan2(vx, vz) + Math.PI / 2);
+  t.q = qOnItsSide(atan2Of(vx, vz) + Math.PI / 2);
   wake(t);
   say(things, { what: "tipped", id: t.id, at: q3(t.p), speed: hyp2(vx, vz), on: String(t.data.on ?? "felt") });
   if (typeof t.data.fill === "number" && Number.isFinite(t.data.fill) && t.data.fill > 0) {

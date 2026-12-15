@@ -14,6 +14,7 @@ import glassSteps from "../sal/built/glass.json";
 import { type HeadsSaid, HELD_ROUND, clampInRoom, groundAt, halfOf, heldRound, keepOut, layAt, makeThing, pileAt, pileUnder, thingById, wake } from "./things";
 import { stampMove, unstampMove, type MoveBy } from "./handsteps";
 import { hyp2, hyp3 } from "./hyp";
+import { acosOf, atan2Of, cosOf, sinOf } from "./trig";
 
 export const CARD_COUNT = 52;
 export const cardId = (index: number) => `card.${index}`;
@@ -262,7 +263,7 @@ export const homeWayTicks = (things: ThingsSlice, t: Thing, to: [number, number]
   const endQ = qUnit(toQ);
   const endY = groundAt(to[0], to[1]).y + Math.min(pileAt(things.list, t, to[0], to[1]), 1) + halfOf(t);
   const far = hyp3(to[0] - t.p[0], endY - t.p[1], to[1] - t.p[2]);
-  const turn = (2 * Math.acos(Math.min(1, Math.abs(fromQ[0] * endQ[0] + fromQ[1] * endQ[1] + fromQ[2] * endQ[2] + fromQ[3] * endQ[3]))) * 180) / Math.PI;
+  const turn = (2 * acosOf(Math.min(1, Math.abs(fromQ[0] * endQ[0] + fromQ[1] * endQ[1] + fromQ[2] * endQ[2] + fromQ[3] * endQ[3]))) * 180) / Math.PI;
   const ticks = Math.max(HOME_WAY.leastTicks, Math.ceil((1.5 * far) / HOME_WAY.stepM), Math.ceil((1.5 * turn) / HOME_WAY.turnDegrees));
   return Number.isFinite(ticks) ? ticks : HOME_WAY.leastTicks;
 };
@@ -917,10 +918,10 @@ const qBetween = (a: Quat, b: Quat, s: number): Quat => {
   let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
   const sign = d < 0 ? -1 : 1;
   d = Math.min(1, Math.abs(d));
-  const angle = Math.acos(d);
-  const sin = Math.sin(angle);
-  const wa = sin < 1e-6 ? 1 - s : Math.sin((1 - s) * angle) / sin;
-  const wb = (sin < 1e-6 ? s : Math.sin(s * angle) / sin) * sign;
+  const angle = acosOf(d);
+  const sin = sinOf(angle);
+  const wa = sin < 1e-6 ? 1 - s : sinOf((1 - s) * angle) / sin;
+  const wb = (sin < 1e-6 ? s : sinOf(s * angle) / sin) * sign;
   return qUnit([a[0] * wa + b[0] * wb, a[1] * wa + b[1] * wb, a[2] * wa + b[2] * wb, a[3] * wa + b[3] * wb]);
 };
 
@@ -942,7 +943,7 @@ const faceTurnOf = (a: Quat, b: Quat, open = false, near?: number): { na: Vec3; 
   const cos = na[0] * nb[0] + na[1] * nb[1] + na[2] * nb[2];
   // The same normal at both ends (a turn about it alone), or the opposite one (no one straight way): one axis.
   if (sin < 1e-6) return null;
-  const swing = Math.atan2(sin, cos);
+  const swing = atan2Of(sin, cos);
   const about: Vec3 = [axis[0] / sin, axis[1] / sin, axis[2] / sin];
   // `b` is `a` swung the whole way and then turned about `nb`: by how much.
   const swung = qMul(qAxis(about, swing), a);
@@ -953,7 +954,7 @@ const faceTurnOf = (a: Quat, b: Quat, open = false, near?: number): { na: Vec3; 
   // turn and -170.5 on the other; Vince's and Donnie's -41 to 41). So it is not the shorter way, which would
   // go the other way round from one tick to the next as his hand moves: it is the way that is more than -90
   // and at the most 270 degrees (for a card turned face up, `open`: more than -300 and at the most 60).
-  let twist = 2 * Math.atan2(rest[0] * nb[0] + rest[1] * nb[1] + rest[2] * nb[2], rest[3]);
+  let twist = 2 * atan2Of(rest[0] * nb[0] + rest[1] * nb[1] + rest[2] * nb[2], rest[3]);
   // `near`: the way round that is nearest to this turn (a card on a path, whose lying turn is the path's and
   // not the row's: it goes round the way a card of the row would, `rideWayPose`).
   const cut = near !== undefined && Number.isFinite(near) ? near + Math.PI : open ? TWIST_CUT_OPEN : TWIST_CUT;
@@ -1053,7 +1054,7 @@ export const showTurnSign = (seat: SeatName): 1 | -1 => {
   const row = ROWS[seat];
   const eyes = eyesOf("You");
   // The card's own x in the room, and how far the player's eyes are along it from the row's middle.
-  const along = (eyes[0] - row.at[0]) * Math.cos(row.yaw) - (eyes[2] - row.at[1]) * Math.sin(row.yaw);
+  const along = (eyes[0] - row.at[0]) * cosOf(row.yaw) - (eyes[2] - row.at[1]) * sinOf(row.yaw);
   return along > 0 ? -1 : 1;
 };
 /**
@@ -1067,7 +1068,7 @@ export const showTurnPose = (seat: SeatName, slot: number, share: number): Pose 
   const lying = rowCardPose(seat, slot, true);
   if (s >= 1) return lying;
   const angle = Math.PI * (1 - s);
-  return { p: [lying.p[0], lying.p[1] + (CARD_WIDE / 2) * Math.sin(angle), lying.p[2]], q: qUnit(qMul(qAxis([0, 1, 0], ROWS[seat].yaw), qAxis([0, 0, 1], showTurnSign(seat) * angle))) };
+  return { p: [lying.p[0], lying.p[1] + (CARD_WIDE / 2) * sinOf(angle), lying.p[2]], q: qUnit(qMul(qAxis([0, 1, 0], ROWS[seat].yaw), qAxis([0, 0, 1], showTurnSign(seat) * angle))) };
 };
 /**
  * Begins the show's turn of a card that lay face down in a man's row and has just been turned face up. The

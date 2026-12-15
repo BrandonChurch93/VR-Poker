@@ -38,6 +38,7 @@ import { START_FILL } from "./setup";
 import { comesOutAt, firstClear, floorLanding, landingQ, type Carry, type Landing, type ServePlace } from "./landing";
 import serveList from "./serve-places.json";
 import { hyp2, hyp3 } from "./hyp";
+import { atan2Of, cosOf, sinOf } from "./trig";
 
 export const SERVE = {
   /**
@@ -101,8 +102,8 @@ export const servePalm = (kind: Kind, side: 1 | -1, down: Flat, yaw = 0): { at: 
     z = down[1] + dz * k;
   } else {
     // The shoulder in the box's own frame (landingQ: a turn of `yaw` about +y), held to the box, and back.
-    const c = Math.cos(yaw);
-    const s = Math.sin(yaw);
+    const c = cosOf(yaw);
+    const s = sinOf(yaw);
     const lx = Math.min(w / 2, Math.max(-w / 2, dx * c - dz * s));
     const lz = Math.min(d / 2, Math.max(-d / 2, dx * s + dz * c));
     x = down[0] + lx * c + lz * s;
@@ -132,8 +133,8 @@ export const serveStart = (kind: Kind, side: 1 | -1 = 1): Vec3 => {
   const a = (SERVE.roundTheRailDegrees * Math.PI) / 180;
   const left: Flat = [sal.facing[1], -sal.facing[0]];
   const r = (TABLE.feltRadius + TABLE.radius) / 2;
-  const x = (out[0] * Math.cos(a) + side * left[0] * Math.sin(a)) * r;
-  const z = (out[1] * Math.cos(a) + side * left[1] * Math.sin(a)) * r;
+  const x = (out[0] * cosOf(a) + side * left[0] * sinOf(a)) * r;
+  const z = (out[1] * cosOf(a) + side * left[1] * sinOf(a)) * r;
   return [x, TABLE.feltY + SERVE.undersideOverFeltM + kind.size[1] / 2, z];
 };
 
@@ -196,7 +197,7 @@ const makeMade = (things: ThingsSlice, row: MadeRow, usedUp: boolean): Thing[] =
   const along = qTurn(q, unit);
   // Each keeps the turn of what it comes out of about the upright axis, and stands as its kind stands.
   const ahead = qTurn(q, [1, 0, 0]);
-  const yaw = Math.atan2(-ahead[2], ahead[0]);
+  const yaw = atan2Of(-ahead[2], ahead[0]);
   // Off its end: level, toward the player (who sits at +z); an axis that stands upright gives no end, so straight toward the player.
   let off: Vec3 = [along[0], 0, along[2]];
   const flatLength = hyp2(off[0], off[2]);
@@ -246,7 +247,7 @@ export const memberStep = (item: string, n: number, yaw: number): Flat => {
   const count = Math.max(1, Math.floor(row.count));
   const a = (n - (count - 1) / 2) * (kindOf(row.kind).size[0] + SERVE.besideM);
   // As landing.ts turns a box (boxPoly): the box's own (a, 0) in the room.
-  return [a * Math.cos(yaw), -a * Math.sin(yaw)];
+  return [a * cosOf(yaw), -a * sinOf(yaw)];
 };
 
 /**
@@ -409,7 +410,7 @@ export const serveWayOf = (list: readonly Thing[], t: Thing): ServeWay | null =>
   if (side !== 0 && group) {
     const q = end.q;
     // The turn about the upright axis of a thing that stands upright (landingQ).
-    const yaw = 2 * Math.atan2(q[1], q[3]);
+    const yaw = 2 * atan2Of(q[1], q[3]);
     // One palm for the whole order: on the order's outline as it comes down, the same point in the room for each of its things.
     const at = servePalm(group, side, [down[0] - stepX, down[2] - stepZ], yaw).at;
     palm = [at[0] - down[0], at[1] - down[1], at[2] - down[2]];

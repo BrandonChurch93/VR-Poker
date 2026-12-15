@@ -9,6 +9,7 @@
 import type { Quat, Vec3 } from "../../core/world";
 import { qTurn } from "./kinds";
 import { hyp2, hyp3 } from "./hyp";
+import { acosOf, atan2Of, cosOf, sinOf } from "./trig";
 
 export interface LevelLiquid {
   /** The corners of its triangles, three numbers a corner, in the space of the glass's pose; empty with nothing to draw. */
@@ -55,7 +56,7 @@ export const levelLiquidOf = (p: Readonly<Vec3>, q: Readonly<Quat>, o: LevelLiqu
   const a0 = -o.tall / 2 + o.baseLift;
   const a1 = o.tall / 2;
   const af = Math.min(a1, -o.tall / 2 + o.tall * o.fill);
-  const tilt = Math.acos(Math.max(-1, Math.min(1, u[1])));
+  const tilt = acosOf(Math.max(-1, Math.min(1, u[1])));
   const nominalTopY = p[1] + u[1] * af;
   const rimLowY = p[1] + u[1] * a1 - o.radius * hyp2(e1[1], e2[1]);
   const none: LevelLiquid = { positions: [], normals: [], topY: null, nominalTopY, rimLowY, crossesRim: nominalTopY > rimLowY + 1e-9, tilt, middle: null };
@@ -64,8 +65,8 @@ export const levelLiquidOf = (p: Readonly<Vec3>, q: Readonly<Quat>, o: LevelLiqu
 
   const at = (axial: number, i: number): P3 => {
     const phi = (i / sides) * Math.PI * 2;
-    const c = Math.cos(phi) * o.radius;
-    const s = Math.sin(phi) * o.radius;
+    const c = cosOf(phi) * o.radius;
+    const s = sinOf(phi) * o.radius;
     return [p[0] + u[0] * axial + e1[0] * c + e2[0] * s, p[1] + u[1] * axial + e1[1] * c + e2[1] * s, p[2] + u[2] * axial + e1[2] * c + e2[2] * s];
   };
   const positions: number[] = [];
@@ -130,7 +131,7 @@ export const levelLiquidOf = (p: Readonly<Vec3>, q: Readonly<Quat>, o: LevelLiqu
   if (ring.length >= 3) {
     const mx = ring.reduce((s, v) => s + v[0], 0) / ring.length;
     const mz = ring.reduce((s, v) => s + v[2], 0) / ring.length;
-    ring.sort((a, b) => Math.atan2(a[2] - mz, a[0] - mx) - Math.atan2(b[2] - mz, b[0] - mx));
+    ring.sort((a, b) => atan2Of(a[2] - mz, a[0] - mx) - atan2Of(b[2] - mz, b[0] - mx));
     put(ring, [0, 1, 0], () => [0, 1, 0]);
   }
   if (positions.length === 0) return none;

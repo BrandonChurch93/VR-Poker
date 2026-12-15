@@ -3,6 +3,7 @@
 // sliding numbers are the builder's, from the real things. None of them is a number of the config.
 import type { Quat, Vec3 } from "../../core/world";
 import { hyp3, hyp4 } from "./hyp";
+import { atan2Of, cosOf, sinOf } from "./trig";
 
 export interface Kind {
   /** The row of parts/PARTS.json this kind is the stand-in of. */
@@ -146,8 +147,8 @@ export const qMul = (a: Quat, b: Quat): Quat => [
 ];
 export const qAxis = (axis: Vec3, angle: number): Quat => {
   const a = Number.isFinite(angle) ? angle : 0;
-  const s = Math.sin(a / 2);
-  return [axis[0] * s, axis[1] * s, axis[2] * s, Math.cos(a / 2)];
+  const s = sinOf(a / 2);
+  return [axis[0] * s, axis[1] * s, axis[2] * s, cosOf(a / 2)];
 };
 export const qTurn = (q: Quat, v: Vec3): Vec3 => {
   const [x, y, z, w] = q;
@@ -165,7 +166,7 @@ export const qUnit = (q: Quat): Quat => {
 /** The turn about the upright axis that a rotation holds. */
 export const yawOf = (q: Quat): number => {
   const f = qTurn(q, [0, 0, 1]);
-  const y = Math.atan2(f[0], f[2]);
+  const y = atan2Of(f[0], f[2]);
   return Number.isFinite(y) ? y : 0;
 };
 /** Lying as it rests: turned about the upright axis, and for a card either face up or face down. */

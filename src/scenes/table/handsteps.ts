@@ -22,6 +22,7 @@
 import type { ManName } from "../../game/events";
 import type { ManState, Thing, Vec3, World } from "../../core/world";
 import { hyp3 } from "./hyp";
+import { logOf } from "./trig";
 
 /** The kinds of move a man's hand makes with the table's things. */
 export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up";
@@ -274,7 +275,7 @@ const goPower = (a: Vec3, b: Vec3, ticks: number, firstStepM: number): number =>
   if (ticks >= goTicks(a, b, 1, firstStepM) || ticks <= 1) return 2;
   const way = far(a, b);
   if (!(way > firstStepM)) return 2;
-  return Math.min(2, Math.max(1, Math.log(1 - firstStepM / way) / Math.log(1 - 1 / ticks)));
+  return Math.min(2, Math.max(1, logOf(1 - firstStepM / way) / logOf(1 - 1 / ticks)));
 };
 
 /** What a thing on a move is doing on a tick. */

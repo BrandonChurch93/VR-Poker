@@ -24,6 +24,7 @@ import { footprintOf, gapBetween } from "./landing";
 import { halfOf, wake } from "./things";
 import { unstampMove } from "./handsteps";
 import { hyp2, hyp3 } from "./hyp";
+import { atan2Of } from "./trig";
 
 export const TAKE_WAY = {
   /** From since + this the thing is Sal's: no hand takes it. */
@@ -188,7 +189,7 @@ export const mayTakeOff = (list: readonly Thing[], thing: Thing): boolean => {
   // Within Sal's reach as a served thing is left at rest (bought.ts, SAL_REACH): the point of it nearest his
   // shoulder is within his fingertips' reach, and TAKE_WAY.reachSlackM more for a thing of an order of several.
   const q = qUnit(thing.q);
-  const palm = servePalm(kind, takeSide(thing.p[0]), [thing.p[0], thing.p[2]], 2 * Math.atan2(q[1], q[3]));
+  const palm = servePalm(kind, takeSide(thing.p[0]), [thing.p[0], thing.p[2]], 2 * atan2Of(q[1], q[3]));
   if (!(palm.far <= SAL_REACH.fingertipM + TAKE_WAY.reachSlackM)) return false;
   // Nothing on it or over its outline: a card, a stack, a thing in a hand over it, a thing on its way.
   for (const g of list) {

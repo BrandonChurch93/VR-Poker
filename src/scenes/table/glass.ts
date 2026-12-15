@@ -6,6 +6,7 @@ import type { Pose, Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
 import glassFile from "../sal/built/glass.json";
 import { hasKind, kindOf, qMul, qTurn, qUnit } from "./kinds";
 import { clampInRoom } from "./things";
+import { acosOf } from "./trig";
 
 const sanitizeFill = (raw: unknown): number => {
   const n = Number(raw);
@@ -25,7 +26,7 @@ export const drawsLiquid = (t: Thing): boolean => holdsLiquid(t) && t.kind !== "
 export const tiltOf = (t: Thing): number => {
   const q = qUnit(t.q);
   const y = qTurn(q, [0, 1, 0])[1];
-  return Number.isFinite(y) ? Math.acos(Math.max(-1, Math.min(1, y))) : 0;
+  return Number.isFinite(y) ? acosOf(Math.max(-1, Math.min(1, y))) : 0;
 };
 /** The most a glass of this shape can hold when it leans this far: the liquid's level top reaches the lower rim. */
 export const mostFillAt = (t: Thing, tilt: number): number => {

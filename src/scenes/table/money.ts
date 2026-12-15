@@ -15,6 +15,7 @@ import { isLow, layAt, makeThing } from "./things";
 import { holdPointOf, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
+import { cosOf, sinOf } from "./trig";
 
 const game = config.game;
 
@@ -109,7 +110,7 @@ export const makeMoney = (things: ThingsSlice, seat: SeatName, stacks: number, r
 export const potPlace = (n: number): { at: Flat; yaw: number } => {
   const angle = n * 2.399963 + valueAt(config.seed, n, 11) * 0.6;
   const radius = Math.min(LINE.potDiscRadius - STACK.size[2] / 2, 0.018 * Math.sqrt(n));
-  return { at: [Math.cos(angle) * radius, Math.sin(angle) * radius], yaw: valueAt(config.seed, n, 12) * Math.PI * 2 };
+  return { at: [cosOf(angle) * radius, sinOf(angle) * radius], yaw: valueAt(config.seed, n, 12) * Math.PI * 2 };
 };
 
 /** New stacks for a seat, brought into the world through its own hand (a man pulls out more money; Sal breaks a roll). */
