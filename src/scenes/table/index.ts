@@ -239,6 +239,16 @@ const dealWaiting = (world: World, tick: number, clock: Clock) => {
 const safeVec3 = (v: Vec3, fallback: Vec3 = [0, 0, 0]): Vec3 =>
   v.every(Number.isFinite) ? [v[0], v[1], v[2]] : [fallback[0], fallback[1], fallback[2]];
 
+/**
+ * How many ticks after its stamp's first tick a card dealt into a man's row may still be drawn on the deal.
+ * MEASURED Dec 15, 2026, on 7df684ca79 with the three men built and every tick drawn, the cards dealt to Vince:
+ * night.first of seed 2, 79 deals: the world lands a swap's cards 48 to 72 ticks after the stamp's first tick
+ * and they are drawn on the deal to 83 to 105 after it (39 ticks after landing at the most); night.later of
+ * seed 1987, 155 deals: to 81 to 105 after it (44 after landing at the most). The number is the most measured
+ * and 15 ticks over. NOT MEASURED: a swap of four or five cards (none was dealt to him on either night).
+ */
+export const DEAL_DRAWN_TICKS = 120;
+
 /** Test toggle for proving `syncSalFan` leaves gameplay (hands dealt, bets, pots) identical (M194 3g). */
 export const syncSalFanForTest = { enabled: true };
 
@@ -272,6 +282,12 @@ const syncSalFan = (world: World, tick: number) => {
  * Dec 15, 2026, 12:47 PM MT): his row lies whole and face down with no card on a way, his hand holds none, and
  * `fanUpAt` says true; it is false on every other performance of his and on a hold. The cards are read first, in
  * one pass that makes nothing, so his performance is read only on the ticks his row lies there.
+ * THE WAIT (the men's builder's word of Dec 15, 2026, 1:17 PM MT: "the wait is yours"): a card Sal dealt into
+ * the row is DRAWN on his deal after the world has landed it (onmove.ts, by his hand's steps, which the world's
+ * step cannot read). Taken up then, it stepped from Sal's hand to Vince's in one tick: MEASURED seed 2, tick
+ * 37,508, card.20, 239 mm (tests/table.fansteps). So the take-up holds while a card of the row carries a
+ * "deal" stamp younger than `DEAL_DRAWN_TICKS`; `fanUpAt` stays true to the swap's last step, so the row comes
+ * up on the first tick after.
  */
 const syncSwapFan = (world: World, tick: number, k: number) => {
   const vince = world.men.Vince;
@@ -285,6 +301,7 @@ const syncSwapFan = (world: World, tick: number, k: number) => {
     if (spot === "fan") return;
     if (spot !== "row") continue;
     if (t.data.path || t.data.faceUp === true) return;
+    if (t.data.mvKind === "deal" && typeof t.data.mvFirst === "number" && tick - t.data.mvFirst < DEAL_DRAWN_TICKS) return;
     lying += 1;
   }
   if (lying === 0) return;
