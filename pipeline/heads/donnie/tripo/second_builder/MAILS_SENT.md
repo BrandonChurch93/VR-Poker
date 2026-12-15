@@ -3617,3 +3617,27 @@ BEFORE tone. The crossing lies before the tone; where: NOT TOLD.
 Also wrong: "mixes with a lightness": saturation is 1.
 Paper b8f2fe10c. Sheet made; 3 (d) follows.
 Root 1,871 MB. No bar MET. By pgrep nothing runs.
+
+## Mail on B7974 3 (d) (the one line, the 12 lines, the sheet: pushed with its right cell empty, whole attached), words committed before sending, 5:01 PM MT Dec 14
+(148 words by wc -w)
+
+B7974 3 (d), 5:01 PM. MISSES: the 4:59 PM mail's; (a) was read before any
+forecast; F409's bytes fell (both under my lows); the probe's first run
+faulted, no figure.
+(a) YES, on rough too (src/capture/api.ts 366, 381; src/core/sampler.ts 100
+to 106), but saturation is 1 (config/look.json 192): the lightness mix does
+nothing. The tone's matrices (sampler.ts 88 to 96) my way back already
+undoes.
+(b) 4c7a96e83, B7974_3_B: none falls under 2; two stand; two WITHDRAWN by
+B7911; the 0.46 stands as read, why NOT TOLD.
+(c) Guard: B7649 4: no approved px in a commit. So PUSHED (79f32dc14)
+b7974/b7974.eye.sheet.pushed.png, 253,343 bytes, sha256
+6fe95a8a616dae912e3b521e83036ea02dd74d0e10f1c6fbcb51b874a559fd9c, its right
+cell empty and named.
+WHOLE, attached: /dev/shm/s1/b7974/b7974.eye.sheet.WHOLE.png, 563,923
+bytes, sha256
+83c39e21ce5cd39a0799b3a2e8aa656b34da1577dcd26878ce507fa898502c2c.
+Four stills in hand; 15 sums OK before and after. Looked once; judged
+nothing.
+Next, by file: where the crossing lies.
+Root 1,870 MB. No bar MET. By pgrep nothing runs.
