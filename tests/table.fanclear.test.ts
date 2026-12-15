@@ -416,6 +416,52 @@ describe("a man's card between his row and his hand goes over what stands on its
     expect(inside, "places of a card in the glass on its way").toEqual([]);
     expect(longest, "the longest step of a tick, in metres").toBeLessThanOrEqual(STEP_MOST_M);
   });
+
+  // MEASURED as drawn on 4e62a6ca with the three men built (rough, night.first of seed 2, a probe): Vince's
+  // fold, card.31, a way of 19 ticks. The world has it at its path's start (-260, 740.15, -154 mm) and what is
+  // left of the way from its hand (-200.5, 256.1, 183.2 mm from there); the built hand is -144.6, -145, -122.8
+  // mm from the world's. It rode 829.0 mm up over his glass to its last 3 ticks, was 826.4 mm up with 2 left,
+  // and 768.1 with 1, when its path had begun too (the world's place -250.6, 753.6, -148.4): 58.3 mm down and
+  // 38.8 across in that tick, a step of 70.1 mm (tests/table.loosesteps counts it). The turn in the hand is made up.
+  it("12. the hold over a thing goes off evenly at the path's end of the way: Vince's fold as measured, a tick's step is 58 mm at the most and the card is not in his glass", () => {
+    const glass = vinceGlass();
+    const row = rowCardPose("Vince", 4, false);
+    const start: Vec3 = [-0.26, 0.74015, -0.154];
+    const left: Vec3 = [-0.2005001917854209, 0.2560565535237881, 0.18320637567314876];
+    const worldHand: Vec3 = [start[0] + left[0], start[1] + left[1], start[2] + left[2]];
+    const inHand = inHandOf(row, [worldHand[0] - 0.1446, worldHand[1] - 0.145, worldHand[2] - 0.1228], 27);
+    const OF = 19;
+    // Where the world has the card with `k` ticks of the way left: its path begins with 1 left.
+    const baseAt = (k: number): Pose => {
+      if (k === 1) return { p: [-0.2506, 0.7536, -0.1484], q: row.q };
+      if (k === 0) return { p: [-0.2205, 0.7401, -0.162], q: row.q };
+      return { p: [start[0] + (left[0] * k) / OF, start[1] + (left[1] * k) / OF, start[2] + (left[2] * k) / OF], q: row.q };
+    };
+    const inside: string[] = [];
+    const steps: string[] = [];
+    let before = 0;
+    let longest = 0;
+    let was: Vec3 | null = null;
+    for (let k = OF; k >= 0; k--) {
+      const old = rideWayPose(baseAt(k), inHand, worldHand, k / OF, row.q, false);
+      const pose = rideWayPose(baseAt(k), inHand, worldHand, k / OF, row.q, false, [glass]);
+      if (k > 0 && k < OF) {
+        if (deepIn(pointsOf(old.p, old.q), glass) > INSIDE_M) before += 1;
+        const deep = deepIn(pointsOf(pose.p, pose.q), glass);
+        if (deep > INSIDE_M) inside.push(`${k} of ${OF} left: ${(deep * 1000).toFixed(1)} mm in ${glass.id}`);
+      }
+      if (was) {
+        const d = far(pose.p, was);
+        longest = Math.max(longest, d);
+        if (d > STEP_MOST_M) steps.push(`to ${k} of ${OF} left: ${(d * 1000).toFixed(1)} mm (${((pose.p[1] - was[1]) * 1000).toFixed(1)} mm up)`);
+      }
+      was = pose.p;
+    }
+    console.log(`MEASURED Vince's fold as measured, a way of ${OF} ticks whose path begins with 1 left, his glass at its place: as it was ${before} ticks in the glass; with the things given ${inside.length}; the longest step of a tick ${(longest * 1000).toFixed(1)} mm; steps over ${STEP_MOST_M * 1000} mm: ${steps.length ? steps.join("; ") : "none"}`);
+    expect(before, "the ride as it was goes through the glass (the case is the one asked)").toBeGreaterThan(0);
+    expect(inside, "ticks of the card in the glass").toEqual([]);
+    expect(steps, "steps of a tick over 58 mm").toEqual([]);
+  });
 });
 
 const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -550,6 +596,62 @@ describe("as drawn with the three men built: a card between row and hand is in n
       expect(ridesIn.Vince).toBe(0);
       expect(at, "Vince's cards in his glass on their way").toEqual([]);
       expect(inside.Vince).toBe(0);
+    } finally {
+      scene.dispose();
+    }
+  }, 300_000);
+});
+
+describe("as drawn with the three men built: a card on a way from a man's hand goes 60 mm in a tick at the most (B528, B785 4)", () => {
+  const SEED = 2;
+  const TICKS = 13000;
+  /** B528: no thing goes further than this in a tick, metres (tests/table.loosesteps reads the whole night). */
+  const DRAWN_STEP_MOST_M = 0.06;
+  // MEASURED on 11c25ea0 (the joined top) by a probe, the same night: a card Vince gave up from his hand
+  // was lifted 44.5 mm in the one tick it began to go (onmove.ts, the first step of a card that goes over what
+  // stands) with 20 mm of its way from his hand given up in the same tick: card.35 at tick 6461, 61.4 mm, and
+  // card.5 at tick 12717, 61.4 mm; 8 such steps in the whole night (tests/table.loosesteps: 8, bar 0).
+  it(`11. rough, the first ${TICKS} ticks of the night of seed ${SEED}: a card with a way from a man's hand left on it, in no hand, is drawn ${DRAWN_STEP_MOST_M * 1000} mm or less from where it was drawn the tick before`, async () => {
+    await readTheList();
+    const scene = await sceneOf();
+    try {
+      const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world: World = night.engine.world;
+      const m = new THREE.Matrix4();
+      let before = new Map<string, Vec3>();
+      const over: string[] = [];
+      let read = 0;
+      let longest = 0;
+      for (let i = 0; i < TICKS && !world.game.over; i++) {
+        night.engine.step(1);
+        scene.draw(world, SEED);
+        const list = world.things.list as Thing[];
+        const rows = scene.cards.userData.rows as string[];
+        const now = new Map<string, Vec3>();
+        for (let r = 0; r < scene.cards.count; r++) {
+          const id = rows[r];
+          if (!id) continue;
+          scene.cards.getMatrixAt(r, m);
+          m.premultiply(scene.cards.matrixWorld);
+          const e = m.elements;
+          if (Math.hypot(e[4]!, e[5]!, e[6]!) <= 0) continue;
+          now.set(id, [e[12]!, e[13]!, e[14]!]);
+        }
+        for (const t of list) {
+          if (t.kind !== "card" || t.heldBy !== null || t.where === "away" || !wayFromOf(t)) continue;
+          const at = now.get(t.id);
+          const was = before.get(t.id);
+          if (!at || !was) continue;
+          read += 1;
+          const d = far(at, was);
+          if (d > longest) longest = d;
+          if (d > DRAWN_STEP_MOST_M && over.length < 12) over.push(`${t.id} at tick ${world.tick}, ${String(t.data.mvKind)} by ${String(t.data.mvSeat)}: ${(d * 1000).toFixed(1)} mm (${((at[1] - was[1]) * 1000).toFixed(1)} mm up)`);
+        }
+        before = now;
+      }
+      console.log(`MEASURED rough, night.first seed ${SEED}, ${TICKS} ticks, the three men built, as drawn: ${read} card-ticks of a card with a way from a hand left on it; the longest step ${(longest * 1000).toFixed(1)} mm; over ${DRAWN_STEP_MOST_M * 1000} mm: ${over.length ? over.join("; ") : "none"}`);
+      expect(read, "card-ticks that were read").toBeGreaterThan(100);
+      expect(over, "steps of a tick over 60 mm").toEqual([]);
     } finally {
       scene.dispose();
     }

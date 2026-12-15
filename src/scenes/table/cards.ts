@@ -1325,7 +1325,7 @@ export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>,
   const q = qWayTurn(base.q, inHand.q, s, WAY_TURN_STEPS, open, WAY_TURN_DEGREES, round);
   if (things) {
     const up = heldUpOver(p[0], p[2], q, things);
-    if (up > p[1]) p[1] += Math.min(1, (1 - s) / RIDE_OVER.handShare, s / RIDE_OVER.pathShare) * (up - p[1]);
+    if (up > p[1]) p[1] += Math.min(up - p[1], RIDE_OVER.endMPerShare * Math.min(s, 1 - s));
   }
   return { p, q };
 };
@@ -1338,12 +1338,15 @@ export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>,
  * is 105 to 336 mm from the world's (MEASURED, the same night), so the way is not the world's line and is
  * read where the card is drawn: `heldUpOver` is the height its middle is held up to at a place, by what
  * stands within its reach there, and less by `sideMPerM` for each metre farther off, so it comes up to a
- * thing and down from it and does not jump. Only its height is moved: across it is where it was. The hold
- * comes on over the first `handShare` of the way and goes off over the last `pathShare`, so it leaves the hand
- * where the hand has it and comes to its path where the path has it. What is taller than `tallM` is not gone over (a
- * bottle). A closed form of the place, the turn and the things: nothing is kept.
+ * thing and down from it and does not jump. Only its height is moved: across it is where it was. It is held
+ * up by `endMPerShare` of the way it is from the nearer end at the most, so it leaves the hand where the hand
+ * has it and comes to its path where the path has it, evenly: a way is 12 ticks or more, so that is 41.7 mm
+ * a tick at the most. (Until Dec 15 the whole hold went off over the last tenth of the way, one or two ticks:
+ * MEASURED as drawn, the night of seed 2, card.31 at tick 25834, Vince's fold: 58.3 mm down and 38.8 mm
+ * across in the tick, a step of 70.1 mm.) What is taller than `tallM` is not gone over (a bottle). A closed
+ * form of the place, the turn and the things: nothing is kept.
  */
-export const RIDE_OVER = { clearM: 0.004, sideMPerM: 1, tallM: 0.14, handShare: 0.15, pathShare: 0.1 } as const;
+export const RIDE_OVER = { clearM: 0.004, sideMPerM: 1, tallM: 0.14, endMPerShare: 0.5 } as const;
 /** The height a card's middle is held up to at `x`, `z`, turned by `q`, by the things that stand there; -Infinity with none near. */
 export const heldUpOver = (x: number, z: number, q: Quat, things: readonly Thing[]): number => {
   const dip = cardDip(q);

@@ -498,7 +498,13 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
     const first = placeOnMove(move, steps, leaves + 1, tickHz).p;
     const across = hyp2(first[0] - start[0], first[2] - start[2]);
     // A piece of money a hand had to this tick: its first step alone is the straight way's (FIRST_RISE_FROM_HAND_M).
-    const firstMost = !isCard && leaves >= steps.touch ? FIRST_RISE_FROM_HAND_M : Infinity;
+    // One that goes alone with a way from a hand still on it gives up `move.ride` of that way in the same tick
+    // (handsteps.ts, firstStepOf: it goes that much slower across): its first step rises by what is left of
+    // OVER.stepM with the ride taken off, and no less than any later step does. MEASURED on 11c25ea0 as drawn,
+    // night.first of seed 2 with the three men built: a card Vince gave up from his hand rose 44.5 to 50.0 mm
+    // in its first tick and was drawn 61.4 to 65.7 mm from the tick before, 8 times in the night.
+    const ride = leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? move.ride : 0;
+    const firstMost = !isCard && leaves >= steps.touch ? FIRST_RISE_FROM_HAND_M : ride > 0 ? Math.max(OVER.riseMPerM * across, Math.sqrt(Math.max(0, (OVER.stepM - ride) * (OVER.stepM - ride) - across * across))) : Infinity;
     at.p[1] = overWhatStands(list, t, start, move.to, at.p, false, 0, across, firstMost);
     if (at.p[1] > flat) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - flat };
   }
