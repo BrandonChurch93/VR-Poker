@@ -1,8 +1,7 @@
 # B7985 3(d) Kept vs Fresh film-lab-record.json on afe4d92eb1 (MEASURED, 5:12 PM MST)
 | Field | Kept (`HEAD`) | Fresh (`afe4d92eb1` scratch) | Diff / Status | Forecast (`62f4c7b443` Items 6-11) |
 |---|---|---|---|---|
-| `sha256` (14 other inputs) | 14 kept hashes | identical | SAME (14/15) | Item 6: STOOD |
-| `sha256[src/world/lights.ts]` | `485320084a` | `91a0d54574` | CHANGED (1/15) | Item 6: STOOD |
+| `sha256` (15 inputs) | 14 same; `lights.ts 485320084a` | 14 same; `lights.ts 91a0d54574` | 14 SAME, 1 CHANGED | Item 6: STOOD |
 | `salBodymask.filmLab.tie` | `[31.42, 24.62, 11.23]` | `[31.42, 24.62, 11.23]` | SAME (`dE 0.000`) | Item 7 tie: STOOD |
 | `salBodymask.filmLab.shirt` | `[63.91, 15.27, 18.59]` | `[63.91, 15.27, 18.59]` | SAME (`dE 0.000`) | Item 7 shirt: STOOD |
 | `salBodymask.filmLab.vest` | `[51.20, 24.47, 17.09]` | `[50.22, 25.44, 17.81]` | `dE 1.556, dL -0.974` | Item 7 vest (`<=0.1`): FELL |
