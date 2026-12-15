@@ -45,7 +45,11 @@ import { FLAME_REACH_M } from "../src/shop/hears";
 import { rocketPoseAt, shopRocketOf } from "../src/shop/rocket";
 
 /** Where the left wrist, with the lit lighter, is led: beside the seat, under the table's top. A place of the night's script, not a bar. */
-const LOW: Vec3 = [0.4, 0.3, 0.9];
+// x 0.3, was 0.4 (the third reader's ask, Dec 15, 2026, 4:58 AM MT): the side table's edge stands between x 0.468
+// and 0.471 at z 0.85, and the table's keepOut lifts a held thing whose middle is under it onto its top. With the
+// lighter held between thumb and forefinger (91 mm from the wrist in x, was 48) a wrist at 0.4 has it under that
+// top. MEASURED by him: green at 0.30 with both holds. No assert is changed.
+const LOW: Vec3 = [0.3, 0.3, 0.9];
 /** Where it is led for the second row: above the table's top, behind the seat (the seat's middle is at z 0.898). A place of the night's script, not a bar. */
 const BEHIND: Vec3 = [0.1, 0.95, 1.6];
 /** Where it is led for the third row: beside the table, at about the rail's height (the rail's top is at 0.752 m). A place of the night's script, not a bar. */
