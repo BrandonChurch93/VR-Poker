@@ -3,8 +3,9 @@
 // kit/09-QA-GAUNTLET.md, row 16: "A phone-width window; a browser without WebGL | The picture of the room and
 // one sentence; nothing that looks playable; no error on screen | Two stills".
 //
-// With no --address it builds this tree as `npm run build` does and serves the build from this machine; with
-// one it opens that address (the live address, from a machine the host lets in). The page runs the game's
+// With no --address it serves this tree's dist as `npm run build` leaves it (built anew by that command when
+// the stamp beside dist is not this tree's: tools/lib/builtsite.mjs) from this machine; with one it opens
+// that address (the live address, from a machine the host lets in). The page runs the game's
 // own start code; nothing of it is replaced. Two fresh browsers are opened:
 //   - a phone-width window: 390x844, narrower than the page's own `phoneMaxWidthPx` (src/ui/tuning.ts);
 //   - a browser without WebGL: 1280x720, started with --disable-3d-apis, and the tool first reads in a blank
@@ -13,12 +14,13 @@
 // every word), keeps what the page threw, and keeps one still of the window. It writes <out>/pagestills.json
 // and the two stills. Exit 0 only when every line passes. Nobody reads the stills by eye here, and a build
 // served from this machine is not the live address.
-import { mkdirSync, writeFileSync, existsSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { launch, closeBrowser, browserVersion } from "./lib/browser.mjs";
-import { frozenSite, serveDirs } from "./lib/frozen.mjs";
+import { serveDirs } from "./lib/frozen.mjs";
+import { builtSite, builtWords } from "./lib/builtsite.mjs";
 import { UsageError, main, parse, shown, oneLine, probe } from "./lib/cli.mjs";
-import { root, machine, mountainTime, commit, dirty, workDir } from "./lib/paths.mjs";
+import { machine, mountainTime, commit, dirty, workDir } from "./lib/paths.mjs";
 import { fromSrc } from "./lib/src.mjs";
 import { pageStillLines, lastLine } from "./lib/pagestills-plan.mjs";
 
@@ -93,10 +95,10 @@ const run = async (argv) => {
   let address = o.address;
   let from = `the address ${o.address}`;
   if (!address) {
-    const site = await frozenSite(root);
-    served = await serveDirs([site.dir, ...(existsSync(site.publicDir) ? [site.publicDir] : [])]);
+    const site = builtSite();
+    served = await serveDirs([site.dir]);
     address = served.address;
-    from = `this tree at ${commit()}${dirty() ? " with changes not committed" : ""}, built in ${site.seconds.toFixed(1)} s and served from this machine: not the live address`;
+    from = builtWords(site, `${commit()}${dirty() ? " with changes not committed" : ""}`);
   }
   const phoneWidth = 390;
   const VIEWS = [
