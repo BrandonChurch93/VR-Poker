@@ -209,3 +209,8 @@
 ## 3:51 PM Dec 15: n36 run
 - MEASURED: n36 08d54891b2cb: files 117, exit 0 116; tests passed 894, failed 1, skipped 0, todo 0, expected fail 1; red files so far: shop.flareglow.browser (red on the top 99d370ca).
 - HELD with offers 5 to 10: the second table offer 11 9a780e8d1af3 (3:47 PM); he asks it be joined after the first table 7df684ca.
+
+## 4:09 PM Dec 15: n36 run; n37 cut behind it
+- MEASURED: n36 08d54891b2cb: files 220, exit 0 219; tests passed 2105, failed 1, skipped 0, todo 0, expected fail 1; red files so far: shop.flareglow.browser (red on the top 99d370ca).
+- MEASURED: n37 7bacdb722cf6 = n36 + the men offer 1 d21571f7d130; no conflict; of the 15 files the film Lab record pins, only src/scenes/sal/built/man.ts differs from the top. UNTESTED.
+- HELD: the shop offer 9 9f2db12a0ff4 (stands on the first table 616588a928, held).
