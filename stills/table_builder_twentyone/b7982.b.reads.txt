@@ -125,3 +125,18 @@ ONE READ MORE, NAMED BEFORE IT IS MADE
     move of a kind other than a pot, or of one
     piece: it holds no bar on a pot's pieces
     leaving on one tick.
+
+n2 MADE 5:02:54 PM MT; written 5:03:09 PM MT.
+ None fell. k10 STOOD by the test's own title and
+ lines 383 to 400: "a card that goes alone with a
+ way from a man's hand still on it (HandMove.ride)";
+ 386 "const alone = aloneSteps(plain, 101)!" on
+ "aMove({ first: 100, cutAt: null })" (385), and
+ the steps of ticks 101 and 102 are measured (387).
+ What kind and nth aMove gives a move is NOT YET
+ READ: were it a pot's with nth over 0, hunk a
+ would give another tick than 101.
+ONE SEARCH MORE, NAMED BEFORE IT IS MADE
+ n3 git grep -n -E 'const aMove|nth:' 07307998 --
+    tests/table.handsteps.test.ts | cut -d: -f2,3 |
+    tr '\n' ' '
