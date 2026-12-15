@@ -49,7 +49,8 @@ export const actOfThrownThing = (thing: Pick<Thing, "kind" | "data">, man: ManNa
     case "ball":
       return { use: { item: "ball", kind: "throw_at_man", man } };
     case "peanut":
-      return { hand: { kind: "throw_peanut", man } };
+      // A peanut that flew and hit him: sounded at the hit by the sound's system, not by the shop (src/shop/items.ts).
+      return { hand: { kind: "throw_peanut", man, atHit: true } };
     case "quarter":
       // One loose quarter out of a cracked roll ("flick them ... throw a handful", section 5): the roll's own use,
       // use.quarters.hit.<man>. The paper roll itself, thrown whole, is any other thing (below).
@@ -385,6 +386,8 @@ export interface WorkMemory {
   on: Set<string>;
   /** The clippers that run, by id: when no hand holds them any more they are off and their voice ends. */
   buzzing: Set<string>;
+  /** The lighter a hand held with its flame up, by id: when no hand holds it any more its lid is shut. */
+  litHeld: string | null;
   /** The clippers whose cut was heard and that have not left his hair since, by id: when they leave it the cut's voice ends (the use `left_hair`; the lead's B3537 (3)). */
   cutting: Set<string>;
   /** The man a thing was at on the last tick, by thing id. */
@@ -410,6 +413,7 @@ export const newWorkMemory = (): WorkMemory => ({
   squeezing: { left: null, right: null },
   on: new Set(),
   buzzing: new Set(),
+  litHeld: null,
   cutting: new Set(),
   at: new Map(),
   zoneAt: new Map(),
@@ -568,6 +572,12 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     mem.cutting.delete(id);
     out.push({ item: "clippers", kind: "let_go" });
   }
+  // THE LIGHTER LET GO OF WITH ITS FLAME UP: the lid shuts (put down, dropped, thrown or gone, as the clippers stop).
+  // Only a lighter a HAND held lit: a flame a script raised with no hand on a lighter is not shut by this.
+  if (mem.litHeld !== null && !SIDES.some((side) => world.hands?.[side]?.holds === mem.litHeld)) {
+    mem.litHeld = null;
+    if (world.shop?.lighterLit === true) out.push({ item: "lighter", kind: "shut" });
+  }
   for (const side of SIDES) {
     const thing = heldBy(side);
     const raw = Number(inputs?.hands?.[side]?.pinch);
@@ -599,8 +609,11 @@ export const worksHeard = (world: Readonly<World>, inputs: Readonly<Inputs> | un
     const inFlame = far !== null && far.kind === "lighter" && world.shop?.lighterLit === true && dist(here, placeOf(other(side), far)) <= FLAME_REACH_M;
     switch (thing.kind) {
       case "lighter":
+        if (world.shop?.lighterLit === true) mem.litHeld = id;
         if (worked && world.shop?.lighterLit !== true) out.push({ item: "lighter", kind: "flick" });
         else if (man !== null && world.shop?.lighterLit === true && (worked || came)) out.push({ item: "lighter", kind: "flame_at_man", man });
+        // NOT a second closing of the index finger: the hands close it twice to flick (tests/shop.by-hands.test.ts),
+        // so a closing on the lit lighter shuts nothing. The lid shuts when the hand lets go (above).
         break;
       case "camera":
         if (worked) out.push({ item: "camera", kind: "snap", centerMan: man ?? manBeforeLens(world, heldPose(side, thing)) });
