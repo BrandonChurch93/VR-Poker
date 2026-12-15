@@ -19,7 +19,7 @@ import { tablePort } from "../src/hands/table-port";
 import { TABLE } from "../src/scenes/table/layout";
 import { KINDS, qLying, yawOf } from "../src/scenes/table/kinds";
 import { footprintHolds, SIM } from "../src/scenes/table/things";
-import { askBallCatch, BALL_CATCH, BALL_FALL_MPS2, ballBackOf, ballCatchHand, ballStep, feltThingsOf, freeRun, heldBallsOf, newBallMemory, placeHeldBallsInList, type BallBack, type FeltKinds, type FeltThing } from "../src/shop/ballback";
+import { askBallCatch, BALL_CATCH, BALL_FALL_MPS2, ballBackOf, ballCatchHand, ballInHandAt, ballStep, feltThingsOf, freeRun, heldBallsOf, newBallMemory, placeHeldBallsInList, type BallBack, type FeltKinds, type FeltThing } from "../src/shop/ballback";
 import { drawnThings, MAX_DRAWN_THINGS } from "../src/shop/things";
 
 const hz = config.clock.tickHz;
@@ -66,7 +66,7 @@ describe("the catch and the giving back by their own steps (no night)", () => {
     const second = step(roomOf([b]), 101, mem);
     expect(second.caught).toEqual([{ id: "bought.3", man: "Vince", hand: VINCE.handR }]);
     expect(second.changed).toBe(true);
-    expect(mem.held).toEqual([{ id: "bought.3", man: "Vince", p: [VINCE.handR[0], VINCE.handR[1] + BALL_CATCH.inHandUpM, VINCE.handR[2]], since: 101 }]);
+    expect(mem.held).toEqual([{ id: "bought.3", man: "Vince", p: [VINCE.handR[0], VINCE.handR[1] + BALL_CATCH.inHandUpM, VINCE.handR[2]], hand: VINCE.handR, since: 101 }]);
     // Drawn in his hand while it is away.
     const list = drawnThings([]);
     expect(placeHeldBallsInList(list, mem.held, [b], MAX_DRAWN_THINGS)).toBe(1);
@@ -439,7 +439,14 @@ describe("the catch in the real night: the player's own hand throws the bought b
     expect(got.drawn.map((d) => d.tick), told).toEqual(Array.from({ length: back.tick - caughtAt + 1 }, (_, i) => caughtAt + i));
     const hand = ballCatchHand(got.world, "Donnie", hit.at);
     expect(hand, told).not.toBeNull();
-    for (const d of got.drawn) expect(d.p).toEqual([hand![0], hand![1] + BALL_CATCH.inHandUpM, hand![2]]);
+    // Over the back of his hand, toward the middle of the table (his cuff is round the hand's place: BALL_CATCH.inHandOf).
+    const own = BALL_CATCH.inHandOf.Donnie!;
+    const shownAt = ballInHandAt("Donnie", hand!);
+    expect(shownAt[1]).toBeCloseTo(hand![1] + own.upM, 9);
+    expect(Math.hypot(hand![0], hand![2]) - Math.hypot(shownAt[0], shownAt[2])).toBeCloseTo(own.inM, 9);
+    expect(own.upM - KINDS.ball!.size[1] / 2, "the whole ball is over the top of his hand").toBeGreaterThanOrEqual(0.06);
+    expect(ballInHandAt("Vince", VINCE.handR)).toEqual([VINCE.handR[0], VINCE.handR[1] + BALL_CATCH.inHandUpM, VINCE.handR[2]]);
+    for (const d of got.drawn) expect(d.p).toEqual(shownAt);
     // When he has said it: no sooner than the least hold; where his line of the catch is said, on the tick after its end.
     expect(back.tick - caughtAt, told).toBeGreaterThanOrEqual(LEAST);
     const line = got.lines.find((l) => l.tick >= caughtAt && l.tick <= back.tick);

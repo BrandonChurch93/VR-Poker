@@ -34,6 +34,14 @@ export const BALL_CATCH = {
   reachM: 0.45,
   /** The ball is drawn this far over the hand that has it, metres (its own radius, 30 mm, and a finger). */
   inHandUpM: 0.04,
+  /**
+   * A man whose hand at rest does not lie open under that place: his ball is drawn `upM` over the hand's place and
+   * `inM` toward the middle of the table. Donnie: MEASURED Dec 15, 2026 in stills from the side (night.later, seed
+   * 1987, tick 700): his hand hangs from the wrist, its top 0.85 m over the floor, his cuff round the hand's place;
+   * at inHandUpM the ball was wholly inside the cuff and not seen. It lies on the back of his hand now. No arm of
+   * his moves for it (the men's).
+   */
+  inHandOf: { Donnie: { upM: 0.09, inM: 0.04 } } as Readonly<Record<string, { upM: number; inM: number }>>,
   /** The least time a man has it before he gives it back, seconds. */
   holdSeconds: 0.8,
   /**
@@ -93,11 +101,12 @@ export interface BallCatch {
   man: string;
   hand: Vec3;
 }
-/** A ball a man has: drawn at `p` from `since` until the table has it in the air again. `backTick`: the tick it is given back on, once known. */
+/** A ball a man has: drawn at `p` from `since` until the table has it in the air again; `hand`: the place of the hand that has it (he gives it back from there). `backTick`: the tick it is given back on, once known. */
 export interface BallHeld {
   id: string;
   man: string;
   p: Vec3;
+  hand: Vec3;
   since: number;
   backTick?: number;
   /** Donnie's: his line of the catch was seen coming or under way; the last tick a line of his was under way. */
@@ -298,6 +307,15 @@ const lineUnderWay = (world: Readonly<World>): boolean => {
   return false;
 };
 
+/** Where the ball a man has is drawn: over the hand that has it (BALL_CATCH.inHandUpM, or the man's own inHandOf). */
+export const ballInHandAt = (man: string, hand: Readonly<Vec3>): Vec3 => {
+  const own = BALL_CATCH.inHandOf[man];
+  if (!own) return [hand[0], hand[1] + BALL_CATCH.inHandUpM, hand[2]];
+  const far = Math.hypot(hand[0], hand[2]);
+  const k = far > 1e-9 ? own.inM / far : 0;
+  return [hand[0] - hand[0] * k, hand[1] + own.upM, hand[2] - hand[2] * k];
+};
+
 /**
  * One tick of the balls. Reads the world and `mem`; writes only `mem` (mem.held is the list for world.shop.ballHeld).
  * `feltY`, `feltRadius`: the table's own (src/scenes/table/layout.ts, TABLE), handed in by the caller.
@@ -325,7 +343,7 @@ export const ballStep = (
       if (t && t.where === "away") {
         if (caught === NO_CATCHES) caught = [];
         caught.push(c);
-        mem.held.push({ id: c.id, man: c.man, p: [c.hand[0], c.hand[1] + BALL_CATCH.inHandUpM, c.hand[2]], since: tick });
+        mem.held.push({ id: c.id, man: c.man, p: ballInHandAt(c.man, c.hand), hand: [c.hand[0], c.hand[1], c.hand[2]], since: tick });
         changed = true;
       } else {
         if (missed === NO_CATCHES) missed = [];
@@ -377,7 +395,7 @@ export const ballStep = (
     h.backTick = tick;
     changed = true;
     if (back === NO_BACKS) back = [];
-    const { p, v } = ballBackOf(h.man, [h.p[0], h.p[1] - BALL_CATCH.inHandUpM, h.p[2]], feltY, feltRadius, h.man === "Vince" && kinds ? feltThingsOf(world, h.id, feltY, feltRadius, kinds) : NO_FELT);
+    const { p, v } = ballBackOf(h.man, h.hand, feltY, feltRadius, h.man === "Vince" && kinds ? feltThingsOf(world, h.id, feltY, feltRadius, kinds) : NO_FELT);
     back.push({ id: h.id, p, v });
   }
   return ask === NO_IDS && caught === NO_CATCHES && missed === NO_CATCHES && back === NO_BACKS && !changed ? NOTHING : { ask, caught, missed, back, changed };
