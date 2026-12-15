@@ -1689,3 +1689,12 @@ UNKNOWN; its limit 900,000 ms STATED by him). Turn 205: rough green 4.89, film r
 206 = 194 green, 12 red; film red 206 of 206. None called MET; an emulator's reading. No new red:
 notes only, no answer owed.
 No word of the lead's since B8016 (5:43 PM). No start made; none granted.
+
+## Clock read 7:40:31 PM MT, Dec 14 — the watch, none moved
+
+The watch, MEASURED by ls-remote at 7:30:22, 7:33:44, 7:37:05 and 7:40:27 PM: both tops 07307998cb2e;
+men de06a74eb0de; table 72216020e0bc; sal ff16c96a485b; page-built 0e46adbc9eb7; my scratch branch
+f5509995bc77: none moved. / free 1,687 MB each time (floor 1,640); chain 26565 alive; 0 test runs.
+No word of the lead's since B8016 (5:43 PM); no mail of the reader's since his 7:23:13 PM line.
+Unanswered so far: (1959), (1960), (1961), (1963), (1964). No start made; none granted. STANDING:
+nothing offered, laid, joined, built or published; no bar MET; headset UNKNOWN.
