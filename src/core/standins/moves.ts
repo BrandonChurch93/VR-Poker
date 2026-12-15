@@ -1,4 +1,4 @@
-// STAND-IN for a player's hands in a night played BY NAME, with no hands playing (slot "moves", after the
+// THE MADE-UP PLAYER BY NAME: a player's moves in a night played BY NAME, with no hands playing (slot "moves", after the
 // real reader): the whole-night tests, autopilot, the nights on paper checked in the engine.
 // The stand-in READER that was here is gone (the lead's decision B41, Dec 2, 2026): movesSystem of src/hands
 // is in every night's list, reads the moves off what the hands did, and is the one reader of the presses
@@ -13,7 +13,6 @@
 import type { PlayerInput } from "../../game/game";
 import { gameNumbers, ticksOf, type GameNumbers } from "../../game/numbers";
 import { madeUpNightPlayer, type NightPlayer } from "../../game/player";
-import { standIn } from "../parts";
 import type { System } from "../world";
 
 export const madeUpPlayerByName = (): System => {
@@ -34,9 +33,9 @@ export const madeUpPlayerByName = (): System => {
     name: "moves.madeUpPlayer",
     slot: "moves",
     init(world, ctx) {
-      // A part of its own in the register (the lead's ruling B483, 3): the made-up player stands in for a
-      // player, not for the hands' reading of the moves, which is the real reader's (movesSystem of src/hands).
-      standIn("code.made-up-player");
+      // A part of its own in the register (the lead's ruling B483, 3; named built Dec 15, 2026, B8030): the
+      // made-up player of a night played by name. He is not in the live game: a night at the live address is
+      // played by hands (src/capture/api.ts, liveByHands), read by the real reader (movesSystem of src/hands).
       n = gameNumbers(ctx.config);
       // The stream "player" is the made-up player's own; it is taken here whether or not he plays, as on paper.
       player = madeUpNightPlayer(ctx.random, n);
