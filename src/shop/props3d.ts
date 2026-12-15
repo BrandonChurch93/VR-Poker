@@ -5,6 +5,16 @@ import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js
 import type { ShopItemId } from "./catalog";
 import { shopFacesIn, TYPEWRITER, whenShopFacesIn } from "./typeface";
 
+/**
+ * The quarters' metal, in the roll's ends and in a loose coin: a worn nickel-clad coin. kit/13-SHOP.md gives the
+ * coin no values (section 9: "made-up coins with no real face"), so these are the build's. Until Dec 15, 2026 it
+ * was 0xa8a49c, roughness 0.34, metalness 0.72: nearly all of what was seen was the warm room mirrored in it, and
+ * from the seat the loose coins read tan, like wood or copper (the lead's B8041 (4); MEASURED there 143, 117, 89
+ * in the rough still, beside 216, 192, 179 for a white disc under the same lamp). A cooler grey with
+ * less of the mirror in it reads as coin silver under the lamp (MEASURED after: 157, 141, 126).
+ */
+export const COIN_SILVER = { colour: 0x98a2ae, roughness: 0.4, metalness: 0.5 } as const;
+
 const mat = (
   color: number,
   roughness = 0.78,
@@ -644,7 +654,7 @@ const buildQuarters = (loose = true): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.prop.quarters";
   const kraft = mat(0xc28a46, 0.84, 0.0);
-  const silver = mat(0xa8a49c, 0.34, 0.72);
+  const silver = mat(COIN_SILVER.colour, COIN_SILVER.roughness, COIN_SILVER.metalness);
 
   addMesh(g, new THREE.CylinderGeometry(0.0125, 0.0125, 0.058, 20), kraft, [0, 0.0125, 0], [0, 0, Math.PI / 2]);
   addMesh(g, new THREE.CylinderGeometry(0.012, 0.012, 0.003, 18), silver, [-0.029, 0.0125, 0], [0, 0, Math.PI / 2]);
@@ -1043,7 +1053,7 @@ const fitAcross = (g: THREE.Group, size: readonly [number, number, number]): voi
 const buildLooseQuarter = (rough = false): THREE.Group => {
   const g = new THREE.Group();
   g.name = "shop.thing.quarter";
-  const silver = mat(0xa8a49c, 0.34, 0.72);
+  const silver = mat(COIN_SILVER.colour, COIN_SILVER.roughness, COIN_SILVER.metalness);
   const r = 0.01215;
   const h = 0.00175;
   const dip = 0.0002;

@@ -173,6 +173,18 @@ export const axisOfThing = (t: Thing, axis: Vec3): Vec3 => turn(unitQ(t.q), axis
  */
 export const WORKING_END: Readonly<Record<string, { at: Vec3; toward: Vec3 }>> = {
   flare: { at: [1.034, 0, 0], toward: [1, 0, 0] },
+  // What the other things show (src/shop/uses.ts), each read off the shop's model as the drawer sizes it on its
+  // thing (MEASURED Dec 15, 2026; tests/shop.uses.test.ts holds each to its model within 2 mm):
+  // the lighter's wick, under its open lid, and the flame stands up from it;
+  lighter: { at: [0.573, 0.768, 0], toward: [0, 1, 0] },
+  // the hairspray's nozzle, at the front of its cap;
+  hairspray: { at: [0, 0.902, 0.756], toward: [0, 0, 1] },
+  // the camera's flash window, beside its lens;
+  camera: { at: [0.513, 0.686, 0.172], toward: [0, 0, 1] },
+  // the extinguisher's horn, hanging before the tank;
+  extinguisher: { at: [-0.641, -0.155, 0.373], toward: [0, 0, 1] },
+  // the string of firecrackers lies along its own z.
+  firecrackers: { at: [0, 0, 0], toward: [0, 0, 1] },
 };
 
 /** The working end of a thing in the room and which way it points, or null for a kind that has none. */

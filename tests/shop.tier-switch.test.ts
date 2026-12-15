@@ -347,8 +347,13 @@ const shadowShapeWritesNothing = (root: THREE.Object3D, tier: string, label: str
  * nothing. It is not in the list, as before; what it is, is held here wherever the list is read.
  */
 const FLARE_PIECES_NAME = "shop.flare.pieces";
+/** The used things' pieces (src/shop/uses3d.ts, Dec 15, 2026): the second shape made as the flare's is, held to the same words. */
+const USES_PIECES_NAME = "shop.uses.pieces";
 const flarePiecesAreLitByNothing = (root: THREE.Object3D, label: string): void => {
-  const shape = root.getObjectByName(FLARE_PIECES_NAME) as THREE.Mesh | undefined;
+  for (const name of [FLARE_PIECES_NAME, USES_PIECES_NAME]) piecesAreLitByNothing(root, name, `${label} ${name}`);
+};
+const piecesAreLitByNothing = (root: THREE.Object3D, name: string, label: string): void => {
+  const shape = root.getObjectByName(name) as THREE.Mesh | undefined;
   if (!shape) return; // no flare made in this draw
   const m = shape.material as THREE.ShaderMaterial;
   expect(Array.isArray(shape.material), `${label}: one material`).toBe(false);
@@ -368,7 +373,7 @@ const snapshotMaterials = (root: THREE.Object3D): MaterialResponseEntry[] => {
     // The shop's one shadow shape (the lead's B803) is no lit material: it writes no colour and no depth in the
     // frame, which the test holds where it reads these (`shadowShapeWritesNothing`); it is not in this list.
     if (mesh.name === SHADOW_SHAPE_NAME) return;
-    if (mesh.name === FLARE_PIECES_NAME) return;
+    if (mesh.name === FLARE_PIECES_NAME || mesh.name === USES_PIECES_NAME) return;
     const meshPath = `${mesh.parent?.name ?? "root"}/${mesh.name || `mesh#${meshIdx}`}`;
     meshIdx += 1;
     const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];

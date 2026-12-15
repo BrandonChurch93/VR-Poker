@@ -13,6 +13,7 @@ import { TUNING } from "../sound/tuning";
 import { capCallWhy, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS, standingOrders } from "./cap";
 import { createTakeOffState, stepTakeOff, TAKE_OFF, type MayTakeOff, type TakeOffState, type TakeOffStep } from "./takeoff";
 import { plateOf, type ShopPlate } from "./plate";
+import type { HeardNoise } from "./hears";
 import {
   createBuyingState,
   netAvailableDollars,
@@ -627,6 +628,15 @@ export class ShopEngine {
       this.sounds.push(s);
     }
     return { effect, resolutions };
+  }
+
+  /**
+   * A sound of one of the shop's things that no use asks for (src/shop/hears.ts, noisesHeard: the can shaken or
+   * dropped, the extinguisher set down): asked for on this tick from the thing, like the sounds of a use. No event,
+   * no temper, nothing spent.
+   */
+  heardNoise(id: HeardNoise["id"], source: HeardNoise["source"]): void {
+    this.sounds.push({ id, tick: this.ensureValidTick(), source });
   }
 
   /**
