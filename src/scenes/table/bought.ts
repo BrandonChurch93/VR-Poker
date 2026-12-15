@@ -13,6 +13,9 @@
 //   world.shop.usedUp the ids of the things used up this tick with nothing made of them (a launched rocket):
 //                     one of them that `gone` sends away leaves the hand that holds it too. Absent or empty
 //                     on every tick but that one (the shop's word of Dec 8, 2026).
+//   world.shop.back   the bought things given back this tick, each `{ id, p, v }`: one that is away is set in
+//                     the air at `p` with the speed `v` (a ball a man caught and throws back). Absent on
+//                     every tick but that one (the shop's word of Dec 15, 2026).
 //
 // Where it lands is landing.ts: on the felt if its footprint has a clear place there, else by the floor.
 //   On the felt: it leaves Sal over the rail beside his left hand (`serveStart`), is carried over what lies
@@ -148,7 +151,11 @@ interface ShopFeed {
   made?: readonly MadeRow[];
   /** The ids of the things used up on this tick (the shop's word of Dec 8, 2026; see `stepBought`). */
   usedUp?: readonly string[];
+  /** The things given back on this tick, each with the place and the speed it comes back with (see `stepBought`). */
+  back?: readonly BackRow[];
 }
+interface BackRow { id: string; p: Vec3; v: Vec3 }
+const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length === 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
 /** No thing: what a list of the shop's that is absent reads as, made once. */
 const NONE: readonly string[] = [];
 
@@ -466,6 +473,28 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
     t.w = [0, 0, 0];
     if (t.data.path) t.data.path = false;
     wake(t);
+  }
+  // A BOUGHT THING THE SHOP GIVES BACK COMES BACK INTO THE WORLD (the shop's builder's ask, Dec 15, 2026, 1:17 and
+  // 1:55 PM MT: the ball a man caught, src/shop/ballback.ts). `world.shop.back` is read as `usedUp` is, for one
+  // tick: each named thing that is bought and away is in the air at the row's place with its speed, with no
+  // spin, awake, in no hand, the player's. A row whose thing is not away, or whose place or speed is no three
+  // finite numbers, is not read. It is before the hands and the things' own step, so it goes on from this tick.
+  const back = Array.isArray(feed.back) ? feed.back : null;
+  if (back) {
+    for (let i = 0; i < back.length; i++) {
+      const row = back[i];
+      if (!row || typeof row.id !== "string" || !finite3(row.p) || !finite3(row.v)) continue;
+      const t = things.list.find((x) => x && x.id === row.id);
+      if (!t || t.where !== "away" || typeof t.data?.bought !== "string") continue;
+      t.where = "air";
+      t.p = [row.p[0], row.p[1], row.p[2]];
+      t.v = [row.v[0], row.v[1], row.v[2]];
+      t.w = [0, 0, 0];
+      t.heldBy = null;
+      t.owner = "You";
+      if (t.data.path) t.data.path = false;
+      wake(t);
+    }
   }
   const serve = feed.serve;
   const row = serve && typeof serve.uid === "string" ? BOUGHT[serve.item] : undefined;
