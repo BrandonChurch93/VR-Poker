@@ -2,12 +2,13 @@
 // kit/09-QA-GAUNTLET.md, rows 1 to 3): a fresh browser with no account opens the page, a still of the first
 // view is kept, "Sit down" is pressed with a real click, and one whole hand is played with the mouse hands
 // alone: real pointer moves, presses and releases over the picture and the keys of src/hands/mouse-keys.json.
+// Then the help is opened on the watch (W, H) and the table is left (L held): a visit from sitting down to leaving.
 // The keys that name a move outright (A, B, D, S, Y, 1 to 5 of src/main.ts) are never pressed.
 //
 //   node tools/visitor.mjs                    builds this tree and serves it from this machine
 //   node tools/visitor.mjs --address <url>    opens that address as it is (the live address, a preview)
 //   --seed <n>     asks the page for that night (?seed=n); left out, the page draws its own, as for a visitor
-//   --hand <n>     the pass ends when hand n is over (default 1)
+//   --hand <n>     the hand is over when hand n is (default 1; 0 plays no hand, a trial of the help and the leaving alone: never a pass)
 //   --every <n>    a picture every n ticks for the clip (default 120; 0 keeps no pictures and makes no clip)
 //   --out <dir>    where the record goes (default out/work/visitor)
 //
@@ -15,7 +16,8 @@
 // never wall seconds. Seconds are printed as measures. This machine draws in software: no measure here says
 // anything of a headset, and a pass over a build served from this machine is not a pass over the live address.
 //
-// Exit code 0: the hand was played whole by mouse hands, the money held, the page threw nothing.
+// Exit code 0: the hand was played whole by mouse hands, the money held, the help opened, the night ended at
+// the leaving, the page threw nothing.
 // 1: it was not. 2: bad options. 3: the page did not say it was ready.
 import { mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -33,7 +35,7 @@ const MOVE_KEYS = ["a", "b", "d", "s", "y", "1", "2", "3", "4", "5"];
 
 await main(import.meta.url, "visitor", USAGE, async (argv) => {
   const o = parse(argv, { valued: ["address", "seed", "hand", "every", "out"] });
-  const hand = o.hand === undefined ? 1 : whole(o.hand, "hand", 1, 60);
+  const hand = o.hand === undefined ? 1 : whole(o.hand, "hand", 0, 60);
   const every = o.every === undefined ? 120 : whole(o.every, "every", 0, 600);
   const outDir = resolve(o.out ?? join(root, "out", "work", "visitor"));
   rmSync(outDir, { recursive: true, force: true });
@@ -67,7 +69,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
   page.on("pageerror", (e) => errors.push(oneLine(e)));
   const keysPressed = [];
   const steps = [];
-  const record = { when: mountainTime(), browser: browserVersion().version, asked: url.href, builtFrom, hand, lineRadius, commitSeconds: config.game.commitSeconds };
+  const record = { what: "visitor", when: mountainTime(), commit: `${commit()}${dirty() ? "+changes" : ""}`, browser: browserVersion().version, asked: url.href, builtFrom, hand, lineRadius, commitSeconds: config.game.commitSeconds };
   let code = 1;
   try {
     const response = await page.goto(url.href, { waitUntil: "load", timeout: 120000 });
@@ -280,6 +282,34 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     }
     await page.screenshot({ path: join(outDir, "end.png") });
     writeFileSync(join(outDir, "state.after.json"), JSON.stringify(await page.evaluate(() => window.vrPoker.state())) + "\n");
+
+    // ---- the help on the watch, and leaving the table (kit/08, Phase 7: "a first night from sitting down to
+    // going bust or leaving, the help on the watch"): W brings the watch up, H presses it, L held leaves. ----
+    const ui = () => page.evaluate(() => { const w = window.vrPoker.state(); const v = w.game.view; return { tick: w.tick, helpOpen: Boolean(w.ui && w.ui.helpOpen), nightOver: Boolean(v && v.nightOver), reason: v ? v.nightEndReason : null, over: Boolean(w.game.over), seated: window.vrPoker.seated(), sitShown: (() => { const b = document.getElementById("sit"); if (!b) return false; const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(b).visibility !== "hidden"; })() }; });
+    await to([0.25, feltY, 0.45], 0.4);
+    await key("KeyW");
+    await step(ticksOf(1));
+    await key("KeyH");
+    await step(ticksOf(1.5));
+    const helped = await ui();
+    await shutter(helped.tick, true);
+    await page.screenshot({ path: join(outDir, "help.png") });
+    console.log(`  tick ${String(helped.tick).padStart(6)}  the help on the watch: W, then H: ${helped.helpOpen ? "the help is open" : "the help did NOT open"}`);
+    keysPressed.push("KeyL");
+    await page.keyboard.down("KeyL");
+    await step(ticksOf(2.2));
+    await page.keyboard.up("KeyL");
+    await step(ticksOf(1.5));
+    let left = await ui();
+    for (let i = 0; i < 20 && !left.nightOver; i++) {
+      await step(60);
+      left = await ui();
+    }
+    await shutter(left.tick, true);
+    await page.screenshot({ path: join(outDir, "left.png") });
+    record.help = { opened: helped.helpOpen, tick: helped.tick };
+    record.left = { nightOver: left.nightOver, reason: left.reason, tick: left.tick, sitDownShownAgain: left.sitShown };
+    console.log(`  tick ${String(left.tick).padStart(6)}  leaving: L held for 2.2 s with the help open: ${left.nightOver ? `the night is over (${left.reason})` : "the night did NOT end"}; the page ${left.sitShown ? 'shows "Sit down" again' : 'does not show "Sit down"'}`);
     const totalAfter = done.view.totalDollars;
     const moved = MOVE_KEYS.filter((k) => keysPressed.map((c) => c.toLowerCase()).includes(k) || keysPressed.includes(`Key${k.toUpperCase()}`) || keysPressed.includes(`Digit${k}`));
     record.ticks = { from: before.tick, to: done.tick };
@@ -292,7 +322,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     const played = steps.filter((x) => x.plan).map((x) => x.plan);
     record.played = played;
     const whole = played.includes("ante") && played.includes("keep all five") && (played.includes("show") || (shownDown && shownDown.endedBy === "everyone_folded"));
-    const good = whole && record.money.held && errors.length === 0 && moved.length === 0;
+    const good = Boolean(whole) && record.money.held && errors.length === 0 && moved.length === 0 && record.help.opened && record.left.nightOver;
     console.log(`  the hand: ${played.join(", ")}; ticks ${before.tick} to ${done.tick}; ended by ${shownDown ? shownDown.endedBy : "UNKNOWN (the result was not in the view at a read)"}${shownDown ? `, won by ${shownDown.winners.join(" and ")}` : ""}`);
     console.log(`  money: ${totalBefore} dollars before, ${totalAfter} after: ${record.money.held ? "the same sum" : "NOT the same sum"}`);
     console.log(`  keys pressed: ${[...new Set(keysPressed)].join(", ") || "none"}; keys that name a move outright (A, B, D, S, Y, 1 to 5): ${moved.length ? moved.join(", ") : "none"}`);
@@ -306,8 +336,8 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     }
     record.passed = good;
     record.whole = Boolean(whole);
-    console.log(`  stills: ${shown(join(outDir, "first.png"))}, ${shown(join(outDir, "seated.png"))}, ${shown(join(outDir, "end.png"))}; state: ${shown(join(outDir, "state.before.json"))}, ${shown(join(outDir, "state.after.json"))}`);
-    console.log(`visitor: ${good ? "PASS" : "FAIL"}, one whole hand by mouse hands ${good ? "was played" : "was not played clean"} at ${o.address ? url.href : "a build served from this machine (not the live address)"}.`);
+    console.log(`  stills: ${shown(join(outDir, "first.png"))}, ${shown(join(outDir, "seated.png"))}, ${shown(join(outDir, "end.png"))}, ${shown(join(outDir, "help.png"))}, ${shown(join(outDir, "left.png"))}; state: ${shown(join(outDir, "state.before.json"))}, ${shown(join(outDir, "state.after.json"))}`);
+    console.log(`visitor: ${good ? "PASS" : "FAIL"}, a visit from sitting down to leaving, with one whole hand by mouse hands and the help on the watch, ${good ? "was played" : "was not played clean"} at ${o.address ? url.href : "a build served from this machine (not the live address)"}.`);
     code = good ? 0 : 1;
   } catch (e) {
     record.failed = oneLine(e);

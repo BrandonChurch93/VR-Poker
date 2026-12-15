@@ -261,6 +261,32 @@ export const readmeParametersLine = (readme) => {
 };
 
 /**
+ * "One visitor pass in a desktop browser with mouse hands" (kit/08, Phase 7), from the record of
+ * tools/visitor.mjs: a fresh browser, a real click on "Sit down", one whole hand by real pointer events and the
+ * mouse hands' keys alone, the help on the watch, and leaving the table. The pass is of a build of HEAD served
+ * from this machine; the live address has its own lines.
+ */
+export const visitorLine = (record, { head, exit = 0 } = {}) => {
+  const how = `\`node tools/visitor.mjs\` exit ${exit}`;
+  if (!record || record.what !== "visitor") return r3(FAIL, `${how}; it left no record`);
+  const faults = [];
+  const of = String(record.commit ?? "").replace(/\+changes$/, "");
+  if (!(of.length >= 7 && head && (head.startsWith(of) || of.startsWith(head)))) faults.push(`the record is of commit ${record.commit ?? "none"}, not HEAD ${String(head).slice(0, 8)}`);
+  if (!record.builtFrom) faults.push(`the record is of ${record.asked ?? "an address not named"}, not of a build of this tree`);
+  if (exit !== 0) faults.push("the tool did not exit 0");
+  if (record.failed) faults.push(`it stopped: ${record.failed}`);
+  if (record.whole !== true) faults.push(`the hand was not played whole (${(record.played || []).join(", ") || "nothing played"})`);
+  if (!record.money || record.money.held !== true) faults.push(`the money did not hold: ${record.money ? `${record.money.before} dollars before, ${record.money.after} after` : "no sum read"}`);
+  if (!Array.isArray(record.moveKeysPressed) || record.moveKeysPressed.length) faults.push(`a key that names a move outright was pressed (${(record.moveKeysPressed || ["not recorded"]).join(", ")})`);
+  if (!Array.isArray(record.pageErrors) || record.pageErrors.length) faults.push(`the page threw: ${(record.pageErrors || ["not recorded"])[0]}`);
+  if (!record.help || record.help.opened !== true) faults.push("the help on the watch did not open");
+  if (!record.left || record.left.nightOver !== true) faults.push("the night did not end when the player left the table");
+  if (!faults.length && record.passed !== true) faults.push("the tool did not call it a pass");
+  if (faults.length) return r3(FAIL, short(`${how}; ${faults.join("; ")}`, 480));
+  return r3(PASS, short(`${how}; sat down by a real click, one whole hand by mouse hands (${record.played.join(", ")}; ticks ${record.ticks?.from} to ${record.ticks?.to}; ${record.money.before} dollars before and after), the help opened on the watch, the table left (${record.left.reason ?? "no reason read"}); no move key, no page error. A build of this commit served from this machine, in a headless desktop browser that draws in software: not the live address, not a headset`, 480));
+};
+
+/**
  * The page's own list of stand-ins, from the record of a still (tools/still.mjs writes info().standIns there:
  * every part flagged since the page loaded). "No stand-in path left" (kit/07, Machine checks, the parts check).
  */
@@ -676,7 +702,10 @@ export const laterPhase = (phase, ctx) => {
     const emulator = fresh ? { exit: 0 } : existsSync(at("tools", "emulator", "hands-play.mjs")) ? asItWas(trackedRecord, runRecord, () => sh("node", ["tools/emulator/hands-play.mjs"], { timeout: 30 * 60 * 1000 })) : { exit: -1 };
     const e = emulatorLine(emulatorFile, { head, ran: !fresh, exit: emulator.exit });
     ctx.say(e.ok, "one visitor pass in the headset emulator: a hand played to its end (an emulator, not a headset)", e.detail);
-    ctx.none("one visitor pass in a desktop browser with mouse hands", "this gate knows no tool of the repo that plays a whole visitor pass with mouse hands at the live address and records it");
+    const visitorDir = `${dir}/phase${phase}.visitor`;
+    rmSync(visitorDir, { recursive: true, force: true });
+    const visit = existsSync(at("tools", "visitor.mjs")) ? sh("node", ["tools/visitor.mjs", "--seed", String(cfg.seed), "--every", "0", "--out", visitorDir], { timeout: 60 * 60 * 1000 }) : { exit: -1 };
+    put("one visitor pass in a desktop browser with mouse hands", visitorLine(json(`${visitorDir}/visitor.json`), { head, exit: visit.exit }));
     ctx.none("the game in a real headset", "nobody in the build has a headset; an emulator is not a headset (UNKNOWN)");
     // the papers
     const f = facts();

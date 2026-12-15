@@ -160,9 +160,9 @@ MEASURED, on commit c0d9bd55 unless the line names another:
 
 - A frame at 1920x1080 and at 3840x2160 in the film tier, and the free camera: section 5 and section 2 (on baa9cb42 with the changes that became d9651f8e).
 - Every address of this paper plays, 35 of 35: section 3.
-- The take of one whole hand is the same file made twice: `npm run -s determinism -- --preset hand.whole`, exit 0 in 64 s; 6,840 ticks, 112,307,356 characters, sha256 `7e79926e05d2b1522b41cd34c6b2ed3d9206ce7f38c9abf733f39014c0603626` on two fresh loads; frame 33 drawn after frame 20, at the end of a run and twice in a row is the same PNG (rough tier, 640x360).
+- The take of one whole hand is the same file made twice: `npm run -s determinism -- --preset hand.whole`, exit 0 in 64 s; 6,840 ticks, 112,307,356 characters, sha256 `7e79926e05d2b1522b41cd34c6b2ed3d9206ce7f38c9abf733f39014c0603626` on two fresh loads; frame 33 drawn after frame 20, at the end of a run and twice in a row is the same PNG (rough tier, 640x360). On 0854e852 (the joined top 363cec55), as the Phase 8 gate ran it: 6 of 6 checks the same; 6,840 ticks, 113,141,367 characters, sha256 `5ad15a4e4a18a16376276230ba0b3a6e5b947a1b7e5054443ba0bf70efaaab74` both times.
 - A whole scripted night in `capture`, seeds 1987, 1988 and 1989: 23, 16 and 17 hands; 113,921, 87,740 and 96,944 ticks; 52 cards on every tick; 653, 501 and 547 lines and none twice against the rules of the script (`npx tsx tools/lib/gate-night.ts`, as the Phase 8 gate runs it).
-- The stand-ins: `npm run parts` exit 1, 60 of 1,838 parts pass. The record of a still drawn at `preset=night.first` names 9 stand-ins on the page.
+- The stand-ins, on 0854e852 (the joined top 363cec55): `npm run parts` exit 1, 1,383 of 1,838 parts pass. The record of a still drawn at `preset=night.first` names 3 stand-ins on the page, and in the `standins` view from the seat 376,311 of 921,600 pixels are flagged.
 
 UNKNOWN:
 

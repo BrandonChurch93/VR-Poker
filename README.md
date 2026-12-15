@@ -53,6 +53,8 @@ npm run mix   -- --take out/work/takes/hand.whole.s1987.take.json
 npm run compare -- --frame FRAME.png --key V1
 npm run determinism -- --preset hand.whole
 npm run signedout                     # opens the live address with no account, as a visitor would
+node tools/visitor.mjs --seed 1987    # a visit of a build of this commit: Sit down, one hand by mouse hands, the help, leaving
+node tools/nightsheet.mjs --seed 1987 # sheets of frames from one whole scripted night, a frame a minute of the game's time
 npm run emulator:hands                # one hand played in the headset emulator (an emulator, not a headset)
 ```
 
@@ -85,17 +87,18 @@ Besides the kit's nine, the page reads `mode` (`?mode=capture`, also `live` and 
 
 ## What is MEASURED and what is UNKNOWN
 
-MEASURED on commit c0d9bd55, in a headless browser that draws in software, on a 4-processor machine with no graphics card:
+MEASURED on commit 0854e852 (the joined top 363cec55 with this branch's tools), in a headless browser that draws in software, on a 4-processor machine with no graphics card:
 
 - `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
-- `node tools/hostcheck.mjs --strict`: 14 of 14 lines pass. The site is 3,915 files, 283.06 MB (the budget is 400 MB); the largest file is 9.99 MB (the limit is 10 MB); the first load is 4 files, 4.74 MB, and the "Sit down" button is in the page 0.5 s after the load began, served from this machine itself.
+- `node tools/hostcheck.mjs --strict`: 14 of 14 lines pass. The site is 3,915 files, 283.08 MB (the budget is 400 MB); the largest file is 9.99 MB (the limit is 10 MB); the first load is 4 files, 4.75 MB, and the "Sit down" button is in the page 0.6 s after the load began, served from this machine itself.
 - `npx vite --port 5199`: ready in under a second, and prints the address it serves (`http://127.0.0.1:5199/`).
-- `npm run parts`: exit 1. 60 of 1,838 parts pass; 83 stand-in calls are left in `src` and one more the command cannot read. Most of what the game shows is still a stand-in by the register.
+- `npm run parts`: exit 1. 1,383 of 1,838 parts pass; 76 stand-in calls are left in `src` and one more the command cannot read. In the `standins` view from the seat 376,311 of 921,600 pixels are flagged (40.83 in a hundred), and the page names 3 stand-ins in a night drawn from the seat.
 - A whole scripted night, in `capture` and in `autopilot`, seeds 1987, 1988 and 1989: it ends after 23, 16 and 17 hands, with 52 cards on every tick, no stuck turn and no line twice against the rules of the script.
 - `npm run -s determinism -- --preset hand.whole`: exit 0. The take of one whole hand (6,840 ticks) is the same file on two fresh loads, and a frame drawn alone equals the same frame drawn in a run.
 - `npm run emulator:hands`: exit 0. 6 of 6 hands were played to their end by emulated tracked hands in the headset emulator. An emulator is not a headset.
 - One film frame costs 123.9 s at 1920x1080 and 367.6 s at 3840x2160 on this machine (`FILMING.md`, section 5; measured on baa9cb42 with the changes that became d9651f8e).
-- `npm run gate -- --phase 8 --no-tests`: exit 1. "Phase 8 gate: FAIL, 40 of 51 lines not passed: 28 FAIL, 12 NOT MEASURED." The whole output: `tools/lib/gate-runs/3249b48c/phase8.txt`.
+- `node tools/visitor.mjs --seed 1987`, as the gates of Phases 7 and 8 run it: exit 0. "Sit down" by a real click, one whole hand by mouse hands (ante, check, keep all five, call, show; ticks 0 to 9,848; 800 dollars before and after), the help opened on the watch, the table left. A build served from this machine: not the live address.
+- `npm run gate -- --phase 8 --no-tests`: exit 1. "Phase 8 gate: FAIL, 38 of 52 lines not passed: 27 FAIL, 11 NOT MEASURED." The whole output: `tools/lib/gate-runs/363cec55/phase8.txt`.
 - `npm run signedout`: exit 2 from this machine. The host's bot check answered its headless browser with HTTP 403, so what a visitor is served at the live address is NOT MEASURED here.
 - `npm test`, the whole run: not run for this paper (hours on this machine).
 
