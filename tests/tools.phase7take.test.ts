@@ -1,11 +1,13 @@
 // B8245: Separate reproducible Phase 7 whole-hand take by real player hands,
 // with banter, several real-hand gags, shipped sound, full poker lifecycle checks,
 // and zero manufactured events (zero presses, zero playGag calls).
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseWorldTake, worldAt } from "../src/capture/worldtake";
 // @ts-expect-error plain JavaScript helper command
 import { PHASE7_REQUIRED_GAGS, buildPhase7Take, phase7FaultsOf } from "../tools/phase7take.mjs";
+// @ts-expect-error plain JavaScript helper command
+import { handwork } from "../tools/lib/handwork.mjs";
 
 const goodMeasures = (over: Record<string, unknown> = {}) => ({
   preset: "hand.whole",
@@ -96,6 +98,24 @@ describe("Phase 7 real-player-hand whole-hand take (tools/phase7take.mjs)", () =
     expect(phase7FaultsOf(goodMeasures({ events: good.events.filter((e: string) => e !== "peanut.eat") })).join()).toMatch(/peanut.eat was not raised/);
   });
 
+  it("a head the game gives is left as given, and the tool's lean goes on from it", async () => {
+    const hw = await handwork({ lean: true });
+    const hand = (p: number[]) => ({ wrist: { p, q: [0, 0, 0, 1] } });
+    const s = hw.seatHead as number[];
+    // both wrists at rest, well within the arm: the rule asks no lean of them
+    const given = () => ({ head: { p: [s[0]! + 0.05, s[1]!, s[2]! - 0.2], q: [0, 0, 0, 1] }, hands: { left: hand([-0.14, 0.825, 0.52]), right: hand([0.14, 0.825, 0.52]) } });
+    expect(hw.leaned(given(), null, true).head.p).toEqual(given().head.p);
+    // the next tick, led by the tool, goes on from that head by the rule's own share (REACH.headFollow 0.12 of the
+    // way back), not from over the seat
+    const next = hw.leaned(given(), null).head.p as number[];
+    expect(next[0]! - s[0]!).toBeCloseTo(0.05 * 0.88, 5);
+    expect(next[2]! - s[2]!).toBeCloseTo(-0.2 * 0.88, 5);
+    // with no head given before, the same wrists leave the head over the seat
+    const fresh = await handwork({ lean: true });
+    expect(fresh.leaned(given(), null).head.p).toEqual([s[0], s[1], s[2]]);
+    expect(hw.scriptLeans).toBe(/\bshoulderPull\b/.test(readFileSync("src/hands/sources/scripted.ts", "utf8")));
+  });
+
   it("the negative case (B8393): with no lean the bowl of peanuts lies past the arm, the eyes never move, and the tool says so", async () => {
     // the gags before the ante only (stopBeforeHand): the made-up player's own ante, card and fan past the arm
     // are measured by the command itself (node tools/phase7take.mjs --no-lean), which takes the whole hand
@@ -140,6 +160,10 @@ describe("Phase 7 real-player-hand whole-hand take (tools/phase7take.mjs)", () =
     expect(measures.reach.right.mostM).toBeLessThanOrEqual(measures.reach.armM);
     expect(measures.reach.eyesMovedM).toBeGreaterThan(0);
     expect(measures.reach.eyesMovedM).toBeLessThanOrEqual(measures.reach.leanMostM);
+    // who leaned the made-up player through his poker hand: the game's own script where it leans by itself (then
+    // the tool leaves his head as given and only measures), the tool by the game's rule on an older tree
+    const scriptLeans = /\bshoulderPull\b/.test(readFileSync("src/hands/sources/scripted.ts", "utf8"));
+    expect(measures.reach.pokerLeanBy).toBe(scriptLeans ? "the game's own script" : "the tool, by the game's rule");
     expect(measures.gags.peanut.eatenTick).toBeGreaterThan(measures.gags.peanut.madeTick);
     // the bought extinguisher: in the hand from its take to the take's end, the nozzle's own line on Sal
     expect(measures.item.notHeldTicks).toBe(0);

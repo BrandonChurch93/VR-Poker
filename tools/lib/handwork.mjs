@@ -12,7 +12,9 @@
 //   workPlan(...)    the led wrist's rows from the settled grip: to a working place within the arm, the finger's
 //                    closings there, back to a place where the thing is kept in the hand; poseOf reads a tick of it.
 //   closingRead(...) what the nozzle is on, read on the tick before the finger closes.
+import { readFileSync } from "node:fs";
 import { fromSrc } from "./src.mjs";
+import { at } from "./paths.mjs";
 
 export const HANDWORK = {
   /** The share of the arm's two bones the tool sends a working wrist out to, so the elbow keeps a bend. */
@@ -60,6 +62,9 @@ export const handwork = async ({ lean = true } = {}) => {
   // The shop's aimed nozzle (src/shop/stream.ts, its B8380): a tree that has none hears a man by nearness alone.
   const stream = await fromSrc("shop", "stream.ts").catch(() => null);
   const reachRule = await fromSrc("hands", "reach.ts");
+  // Does the made-up player's script give the leaned head itself (src/hands/sources/scripted.ts drawing the body
+  // by shoulderPull, the reader's a536151af)? Then his head is left as the game gives it and only measured.
+  const scriptLeans = /\bshoulderPull\b/.test(readFileSync(at("src", "hands", "sources", "scripted.ts"), "utf8"));
   const reachWas = reachRule.REACH.on;
   reachRule.REACH.on = !!lean;
   const leanMostM = reachRule.REACH.leanMostM;
@@ -116,8 +121,13 @@ export const handwork = async ({ lean = true } = {}) => {
   };
 
   /** The head of this tick: over the seat, and with the lean gone after the wrist that is farther out, as the wrists are given; turned to the man looked at (lookAt), where `world` is given. */
-  const leaned = (inputs, world = null) => {
-    if (lean) leanIn(inputs);
+  const leaned = (inputs, world = null, given = false) => {
+    if (lean && given) {
+      // the head is the game's own on this tick (a script that leans by itself): it is left as given, and the
+      // tool's lean goes on from where the game has the body, so a hand-over either way moves no head.
+      const h = inputs.head.p;
+      leanNow = [h[0] - seatHead[0], h[1] - seatHead[1], h[2] - seatHead[2]].map((v) => (Math.abs(v) < 1e-6 ? 0 : +v.toFixed(6)));
+    } else if (lean) leanIn(inputs);
     return gazed(inputs, world);
   };
   const leanIn = (inputs) => {
@@ -339,6 +349,7 @@ export const handwork = async ({ lean = true } = {}) => {
 
   return {
     lean: !!lean,
+    scriptLeans,
     armM,
     feltY,
     seatHead,

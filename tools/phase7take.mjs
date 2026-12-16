@@ -251,12 +251,15 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   const world = engine.world;
   const ctrl = makeHandsController({ config, tablePort, random: engine.ctx.random, scriptedHands, cardHands, hw });
   night.setSource(ctrl.source);
-  // B8393: the made-up player's own hands (the poker hand, autoplay on) go through the game's own lean as the
-  // tool's do: his inputs are his, and only the head of each tick is given by reach.ts over the wrists he asks.
-  // --no-lean leaves him as the game hands him out (the negative case: his ante and his fan lie past the arm).
+  // B8393: the made-up player's own hands (the poker hand, autoplay on) stay within the arm as the tool's do.
+  // On a tree whose script leans by itself (hw.scriptLeans: scripted.ts draws the body with the arm on the tick)
+  // his head is left exactly as the game gives it and the take only measures him: a clip then shows what the
+  // game plays, with nothing of the tool's in it (B8395). On an older tree only the head of each tick is given
+  // by reach.ts over the wrists he asks. --no-lean leaves him as the game hands him out with the reach flag off
+  // (the negative case: his ante and his fan lie past the arm).
   if (lean && night.handsSource) {
     const game = night.handsSource;
-    engine.setSource({ name: game.name, at: (tick, w) => (w.hands.autoplay ? hw.leaned(game.at(tick, w), w) : game.at(tick, w)) });
+    engine.setSource({ name: game.name, at: (tick, w) => (w.hands.autoplay ? hw.leaned(game.at(tick, w), w, hw.scriptLeans) : game.at(tick, w)) });
   }
 
   const slices = Object.fromEntries(TAKE_SLICES.map((s) => [s, []]));
@@ -543,7 +546,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     salFrostUntil,
     gags,
     item,
-    reach: meter.measures(),
+    reach: { ...meter.measures(), pokerLeanBy: !lean ? "nobody" : hw.scriptLeans ? "the game's own script" : "the tool, by the game's rule" },
     lines: world.talk.said - saidBefore,
     pressesGiven: 0,
     playGagCalls: 0,
@@ -597,7 +600,7 @@ export const run = async (argv) => {
     `${status} phase7.wholehand (s${seed}): ${m.seconds}s (${m.ticks} ticks), handEnd=${(m.handEndedAt / m.tickHz).toFixed(1)}s, ` +
       `poker[ante=${m.poker.antePaid},deal=${m.poker.dealDone},rounds=${m.poker.bettingRounds},moves=${m.poker.moves},swap=${m.poker.cardsSwapped},show=${m.poker.handShown},pot=${m.poker.potPushed}], ` +
       `handMoves=${m.handSliceChanges}, lines=${m.lines}, presses=0, gags=[${m.events.join(", ")}], Sal.frostUntil=${m.salFrostUntil}, ${sc}, ` +
-      `reach of the arm ${m.reach.armM} m: left ${m.reach.left.mostM} m (tick ${m.reach.left.tick}), right ${m.reach.right.mostM} m (tick ${m.reach.right.tick}), ticks past it ${m.reach.left.ticksPastArm} and ${m.reach.right.ticksPastArm}, lean ${m.reach.lean ? `${m.reach.eyesMovedM} m at the most` : "off"}, ` +
+      `reach of the arm ${m.reach.armM} m: left ${m.reach.left.mostM} m (tick ${m.reach.left.tick}), right ${m.reach.right.mostM} m (tick ${m.reach.right.tick}), ticks past it ${m.reach.left.ticksPastArm} and ${m.reach.right.ticksPastArm}, lean ${m.reach.lean ? `${m.reach.eyesMovedM} m at the most` : "off"}, the poker hand's lean by ${m.reach.pokerLeanBy}, ` +
       `peanut eaten at tick ${m.gags.peanut?.eatenTick ?? "never"}, extinguisher: wrist turn ${m.item.turnDeg ?? "?"} degrees, ${m.item.lowestByShapeMm ?? "?"} mm over the felt at its lowest, ${m.item.notHeldTicks} ticks not held, ` +
       `elapsed=${m.elapsedSec}s, rss=${m.rssMb}MB` +
       (outPath ? ` -> ${shown(outPath)} (${takeSha256.slice(0, 12)}, ${(bytes / 1e6).toFixed(1)} MB)` : " (no-write)"),
