@@ -184,6 +184,13 @@ export interface TablePort {
    */
   headOf?(world: Readonly<World>, man: "Donnie" | "Vince" | "Sal"): Vec3 | null;
   /**
+   * A MAN'S HEAD AS IT IS DRAWN, WHOLE (the lead's B8499): its middle, its turn and its half sizes, the same reading
+   * the hands' solid of his head is made from. Asked only by a hand that carries a tool brought to a head (clippers,
+   * the tonic) while he leans, for the place just off the skin the tool is taken to. Null where his row writes no
+   * head; a table that has no such reading leaves this out, and the tool is taken toward the middle of his head.
+   */
+  headEggOf?(world: Readonly<World>, man: "Donnie" | "Vince" | "Sal"): { p: Vec3; q: Quat; half: Vec3 } | null;
+  /**
    * WHERE A THING THAT IS AIMED SENDS WHAT IT SENDS (the shop's WORKING_END, src/shop/things.ts), in the thing's own
    * frame: `from` metres from its middle, `along` a unit way. Null for a thing with no such end; a table that has
    * no such reading leaves this out, and the hand aims the thing's middle along its own +z.

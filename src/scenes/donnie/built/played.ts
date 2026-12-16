@@ -150,12 +150,15 @@ export const TELL = "donnie.action.his-tell.1";
  * follows it the file's one swap is drawn first and his rest begins on its last step, as Vince's is
  * (src/scenes/men/drawn.ts, `Book.thenOf`). His left wrist goes 89.2 mm on the file's steps 9 and 10 (its way
  * home from his cards; every other step of either wrist is 57 mm or less: tests/men.wriststeps.test.ts reads the
- * file), so those two are drawn in two halves each (`Book.halvesOf`): 27 drawn steps for the file's 25. No tick
- * of the game moves and the puppet writes nothing more. tests/men.donnieswap.test.ts holds it.
+ * file), so those two are drawn in two halves each (`Book.halvesOf`). So is its step 8 (54 and 56 mm in the file:
+ * MEASURED Dec 16, 2026, nights as played, rough, seeds 1987, 3 and 7, ticks 106928, 14276 and 61328: 64.4 to
+ * 64.5 mm of his left wrist and 62.3 to 62.5 of his right on that step with what the night lays on the clip).
+ * 28 drawn steps for the file's 25. No tick of the game moves and the puppet writes nothing more.
+ * tests/men.donnieswap.test.ts holds it.
  */
 const ASK = "donnie.action.ask-for-cards.";
 export const SWAP = "donnie.action.swap-cards.1";
-export const SWAP_HALVES: readonly number[] = [9, 10];
+export const SWAP_HALVES: readonly number[] = [8, 9, 10];
 export const BOOK: Book = {
   home: HOME_PERFORMANCE,
   thenOf: (name) => (name.startsWith(ASK) && CLIP_STEPS[SWAP] !== undefined ? SWAP : null),

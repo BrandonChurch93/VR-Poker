@@ -51,7 +51,8 @@ At a desktop, the mouse hands:
 | F | Turns what the hand holds, as Shift and wheel does. To show your hand at the end: take your cards and press F twice, so they face the men. |
 | Up arrow | Lifts what the hand holds, as the wheel does. |
 | Down arrow | Lowers what the hand holds. |
-| Hold T | Tips what the hand holds: a bottle pours where the mouse points. Turned to you (F), a glass or a bottle is at your mouth and T drinks from it; a peanut there is eaten. A spray can or the extinguisher is not tipped: it stays in your hand with its nozzle on what the mouse points at, and T squeezes it. The extinguisher's first squeeze pulls its pin; the next one sprays. |
+| Hold T | Tips a bottle to pour where the mouse points. Turn a glass, bottle or peanut toward you (F), then press T to drink or eat. Aim a spray can or extinguisher and press T to squeeze. The extinguisher's first squeeze pulls its pin; the next one sprays. T works the clippers, camera and flare, and opens the tonic on its first press. |
+| Hold E and T with the clippers or tonic | Point at the hair and lean in until the tool reaches it. Aim alone is not enough. Sal is too far away in his chair; catch him leaning over the table to serve another order. |
 | Hold E | Leans you toward what the mouse points at, up to 0.45 m: a press then takes what lies up to about 1 m from your shoulder (the bottle, the pot, what lies before Vince and Donnie; not Sal's side of the table). Let go and you sit back with what you took. A thing Sal served is carried no farther than your arm reaches (0.56 m from your shoulder): let the button go past that and it is laid on the felt within reach, and nothing is thrown. |
 | W | Brings the watch up, and down again. W, then H, opens the help; with it open, hold L to leave the table. |
 | H | With the watch up: presses it. The help opens or closes. |
@@ -87,7 +88,9 @@ npm run build     # the whole static site into dist/, relative paths, no server 
 npm run hostcheck # a clean build against budgets.site, the headset permission, the sound that ships
 ```
 
-`dist/` is served by any static server. The live address is that folder, uploaded.
+`dist/` is for standalone static hosting. That version can remember past nights on this device when the browser allows it.
+
+For the embedded preview, run `npm run build:embedded`, then `npm run hostcheck -- --skip-build --strict --dist out/work/embedded/site`. Upload only `out/work/embedded/site/`. This build omits the test emulator and browser storage, not native WebXR. Sit down again on the same page to start the next night. Reloading the preview starts a first night. A frame that denies headset tracking cannot start an immersive session.
 
 ## Check
 

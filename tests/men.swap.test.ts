@@ -138,7 +138,7 @@ describe("Vince's swap of cards after his ask for them", () => {
       expect(fanUpAt("Vince", { name: SWAP, step: down, as: "HOLD" })).toBe(false);
       expect(fanUpAt("Vince", { name: "vince.action.ask-for-cards.1", step: 14, as: "PLAYS" })).toBe(false);
       expect(fanUpAt("Vince", { name: "vince.action.idle-at-the-table.1", step: 0, as: "HOLD" })).toBe(false);
-      // Donnie: his swap is drawn after his ask (B8356; 27 drawn steps), and no step of it says the row is his hand's.
+      // Donnie: his swap is drawn after his ask (B8356; 28 drawn steps), and no step of it says the row is his hand's.
       const names = new Set(Object.keys(seated.steps));
       const donnieSwap = "donnie.action.swap-cards.1";
       expect(names.has(donnieSwap)).toBe(true);
@@ -151,7 +151,7 @@ describe("Vince's swap of cards after his ask for them", () => {
         Object.assign(o, { action: "idle", variant: 0, actionSince: restAt, actionUntil: restAt + 4000, before: ask(variant), befores: [ask(variant), longIdle] });
         for (let step = 0; step < 30; step += 1) {
           const now = donnieAt(d, restAt + step * k, k, names);
-          if (step < seated.steps[donnieSwap]! + 2) expect(now.name, `Donnie, drawn step ${step} after his ask`).toBe(donnieSwap);
+          if (step < seated.steps[donnieSwap]! + 3) expect(now.name, `Donnie, drawn step ${step} after his ask`).toBe(donnieSwap);
           else expect(now.name, `Donnie, drawn step ${step} after his ask`).not.toBe(donnieSwap);
           if (now.name === donnieSwap) expect(fanUpAt("Donnie", now)).toBe(false);
         }

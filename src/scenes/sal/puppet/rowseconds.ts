@@ -19,12 +19,10 @@
 // 2. `drawnByPlace[unit][action][place][count - 1]` (fixed per-place, per-count lengths):
 //      "drawnByPlace": { "sal": { "deal the draw": { "Donnie": [s1, s2, s3], "You": [...], "Vince": [...] },
 //                                 "dealer draws":  { "Sal": [s1, s2, s3] } } }
-// 3. `drawn[unit][action][variant]` (the variant's length, as before).
-//
-// TODAY THE SCENE'S TABLE HAS NEITHER `drawPieces` NOR `drawnByPlace`, so every answer is `drawn`'s and no night moves.
+// 3. `drawn[unit][action][variant]`, then `drawnByArgs` at the same index for a performance picked by the order.
 import type { SeatName, TableView } from "../../../game/events";
 import builtSeconds from "../built/seconds.json";
-import { drawnSeconds } from "./actions";
+import { drawnSeconds, type PerformanceTable } from "./actions";
 
 /** Piece lengths in seconds for M83 way (ii) one sweep. */
 export interface DrawPieces {
@@ -45,22 +43,19 @@ export interface DrawRoundContext {
 }
 
 /** The keys of the scene's seconds.json this reader looks at. */
-export interface RowTable {
-  drawn?: Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>;
+export interface RowTable extends PerformanceTable {
   drawnByPlace?: Readonly<Record<string, Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>>>;
   drawPieces?: Readonly<Record<string, DrawPieces>>;
 }
 
-let table: RowTable = builtSeconds as RowTable;
-let own = true;
+let table: RowTable = builtSeconds;
 
 /**
  * FOR A TEST OR A TRIAL ALONE: another table in place of the scene's, or null to take the scene's again.
  * The game never calls it.
  */
 export const useRowTable = (other: RowTable | null): void => {
-  table = other ?? (builtSeconds as RowTable);
-  own = other === null;
+  table = other ?? builtSeconds;
 };
 
 /** The place and the count an action's arguments name: the first seat's name (or the man himself) and the first number. */
@@ -129,7 +124,7 @@ export const drawPiecesSeconds = (pieces: DrawPieces, place: string, count: numb
 
 /**
  * The seconds of the built performance drawn for this order: from `drawPieces` (way (ii)) when present with
- * draw-round context, else `drawnByPlace` by place and count, else the variant's `drawn`. Null where the man
+ * draw-round context, else `drawnByPlace` by place and count, else `drawn` then `drawnByArgs`. Null where the man
  * has no built row for the action.
  */
 export const rowSeconds = (
@@ -152,6 +147,5 @@ export const rowSeconds = (
     const by = table.drawnByPlace?.[unit]?.[action]?.[place]?.[count - 1];
     if (pos(by)) return by;
   }
-  if (own) return drawnSeconds(unit, action, variant);
-  return table.drawn?.[unit]?.[action]?.[variant] ?? null;
+  return drawnSeconds(unit, action, variant, table);
 };

@@ -2,8 +2,10 @@
 // An old take or a pure performance with no shop stamp keeps its line cue.
 import type { ManState } from "../../core/world";
 import type { ManName, ThingDone } from "../../game/events";
+import { contactIds } from "./contactbeats";
 
 const physical: Readonly<Record<string, string>> = {
+  ...contactIds,
   "use.camera.shot.vince": "G3.15",
   "use.camera.shot.donnie": "G3.16",
   "use.hairspray.spray.donnie": "G4.03",
@@ -50,12 +52,11 @@ export function alreadyAnswered(s: Readonly<ManState>, id: string, cue?: number)
     !!r.previous?.some(a => a.id === id && a.cue === cue));
 }
 
-export function notePhysical(s: ManState, man: ManName, e: ThingDone, tick: number, k: number) {
-  if (e.man !== man || e.happenedTick == null || !Number.isFinite(e.happenedTick)) return;
-  const id = directionFor(e.name);
-  if (!id || !e.name.endsWith("." + man.toLowerCase())) return;
+// A receipt is not itself an instruction to move a hand. Sal has whole-body
+// performances of his own, and Donnie can already be giving a touch back.
+function remember(s: ManState, id: string, cue: number) {
+  if (!Number.isFinite(cue)) return;
   const r: NonNullable<ManState["replies"]> = s.replies ??= { seen: {}, waiting: [] };
-  const cue = e.happenedTick;
   if ((r.seen[id] ?? -1) >= cue) return;
   if (r.seen[id] != null) {
     const previous = r.previous ??= [];
@@ -63,6 +64,22 @@ export function notePhysical(s: ManState, man: ManName, e: ThingDone, tick: numb
     if (previous.length > 32) previous.shift();
   }
   r.seen[id] = cue;
+  return r;
+}
+
+export function notePhysical(s: ManState, man: ManName, e: ThingDone, tick: number, k: number, returning = false) {
+  if (e.man !== man) return;
+  if (man === "Sal") {
+    // The answer is drawn by Sal's normal action path. His words can come
+    // much later. A direct game event has its own tick in place of a shop stamp.
+    const id = e.name === "use.lighter.flame.sal" ? "C9.03" : e.name === "hands.fist.sal" ? "H1.04" : null;
+    if (id) remember(s, id, e.happenedTick ?? e.tick);
+    return;
+  }
+  const cue = e.happenedTick, id = directionFor(e.name);
+  if (cue == null || !id || !(e.name.endsWith("." + man.toLowerCase()) || e.name === "temper." + man.toLowerCase() + ".2")) return;
+  const r = remember(s, id, cue);
+  if (!r || returning) return;
   // Repeated passes of the same tool during one stroke extend neither
   // its hold nor its recovery. A different touch waits its own turn.
   if (s.gesture?.event === e.name && !s.gesture.done) {

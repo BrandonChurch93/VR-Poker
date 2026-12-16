@@ -9,7 +9,6 @@
 //
 // Looks are not body clips: the live layer drives eyes, head and shoulders from three independently
 // timed alternatives (faces/live.ts). The running puppet chooses them, including when he leans in.
-import { standIn } from "../../core/parts";
 import type { Flags } from "../sal/puppet/character";
 
 const NOOP = (): void => {};
@@ -28,7 +27,7 @@ const BUILT: readonly string[] = [
   "look at his cards",
   "knock", // donnie.action.check
   "fold",
-  "ask for cards", // donnie.action.ask-for-cards; the swap's flag stays below
+  "ask for cards", // ask and then swap: ./built/played.ts BOOK.thenOf and ../men/drawn.ts
   "show his cards",
   "pull in the pot",
   "laugh",
@@ -43,11 +42,6 @@ const BUILT: readonly string[] = [
   "drum the rail",
   "eat a peanut",
 ];
-
-/** The puppet's actions whose part is still a stand-in by its row's own words: the flag stays. */
-const ACTION: Record<string, () => string> = {
-  "ask for cards": () => standIn("donnie.action.swap-cards"),
-};
 
 /**
  * The act that goes with one line of his (the detail of its row in script/lines.json), for the lines whose
@@ -65,7 +59,7 @@ export const DONNIE_FLAGS: Flags = {
   acts: ACTS,
   // His built body and head are what the game loads: no shape of his is flagged.
   shapes: NOOP,
-  action: (name) => void ACTION[name]?.(),
+  action: NOOP,
   look: NOOP,
   // His tell is built: his body draws its performance inside his rest when the word shows (./built/played.ts,
   // BOOK.tell; src/scenes/men/drawn.ts). No flag.
@@ -73,4 +67,4 @@ export const DONNIE_FLAGS: Flags = {
 };
 
 /** The names of the action table that have a part of his, built or still flagged. */
-export const DONNIE_FLAGGED: readonly string[] = [...BUILT, ...Object.keys(ACTION).filter((name) => !BUILT.includes(name))];
+export const DONNIE_FLAGGED: readonly string[] = BUILT;

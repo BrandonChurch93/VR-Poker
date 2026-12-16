@@ -1,7 +1,9 @@
-// FIVE ACTS OF SAL'S, EACH IN A NIGHT OF THE GAME, BY ITS REAL EVENTS (the lead's B8419, Dec 16, 2026: "Follow the
+// SEVEN ACTS OF SAL'S, EACH IN A NIGHT OF THE GAME, BY ITS REAL EVENTS (the lead's B8419, Dec 16, 2026: "Follow the
 // real events (one movement only, never a second play if the line gets delayed); for H2.02/H2.03 prove the actual
 // charge and take, not the unused clips").
 //
+//   C9.03 "he leans in"                      the game's `thing_done` use.lighter.flame.sal -> his answer, once
+//   H1.04 "he leans back out of reach"        the game's `thing_done` hands.fist.sal      -> his answer, once
 //   G5.13 "both hands go up to it"            the game's `thing_done` use.tonic.grow.sal  -> his answer, once
 //   H1.15 "both hands shielding it"           the game's `thing_done` hands.hair.sal      -> his answer, once
 //   H1.16 "he pulls his head back, the cigar in his teeth"   `thing_done` hands.grab.cigar.sal -> his answer, once
@@ -10,7 +12,7 @@
 //
 // The movement is begun by the game's event and by nothing else: the line of the moment is said when the talk says
 // it (in these nights 100 to 650 ticks after the movement began), and it starts no movement of its own. His file's
-// performances sal.act.<line>.1 of these five are drawn on no tick. The three men are seated from their shipped
+// performances sal.act.<line>.1 of these seven are drawn on no tick. The three men are seated from their shipped
 // bodies (rough tier) with the hands' givers registered, and Sal is drawn on every tick. By ticks, never seconds.
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
@@ -69,7 +71,8 @@ interface Played {
   ticks: Tick[];
   starts: { tick: number; action: string; args: readonly unknown[]; until: number; variant: number }[];
   /** The game's words as they were read: the tick, and the thing's name or the money's. */
-  things: { tick: number; name: string; man: string | null }[];
+  things: { tick: number; name: string; man: string | null; cue?: number }[];
+  spoken: { id: string; cue?: number }[];
   spent: { tick: number; stacks: number; what: string }[];
   /** The lines Sal began: the row, its first tick and its last. */
   lines: { id: string; since: number; until: number }[];
@@ -89,7 +92,7 @@ const play = async (preset: string, script: { tick: number; presses: string[] }[
     const night = startNight({ preset, script } as never);
     const world = night.engine.world as World;
     const count = (owner: string) => world.things.list.filter((t) => t && t.kind === "stack" && t.owner === owner && t.where !== "away").length;
-    const out: Played = { ticks: [], starts: [], things: [], spent: [], lines: [], cues: [], taken: [] };
+    const out: Played = { ticks: [], starts: [], things: [], spent: [], lines: [], spoken: [], cues: [], taken: [] };
     let was = world.men.Sal.actionSince;
     let line = "";
     let lastTaken = -1;
@@ -97,8 +100,9 @@ const play = async (preset: string, script: { tick: number; presses: string[] }[
       night.engine.step(1);
       const tick = world.tick;
       const s = world.men.Sal;
-      for (const e of world.game.happenings as unknown as { kind: string; name?: string; man?: string | null; to?: string; stacks?: number; what?: string }[]) {
-        if (e.kind === "thing_done") out.things.push({ tick, name: e.name!, man: e.man ?? null });
+      for (const l of world.talk.started) if (l.speaker === "Sal") out.spoken.push({ id: l.lineId, cue: l.setOffTick });
+      for (const e of world.game.happenings) {
+        if (e.kind === "thing_done") out.things.push({ tick, name: e.name, man: e.man ?? null, cue: e.happenedTick });
         if (e.kind === "money_spent" && e.to === "Sal") out.spent.push({ tick, stacks: e.stacks!, what: e.what! });
       }
       for (const h of world.things.happened) if (h.what === "activity" && typeof h.cue === "string" && h.cue.startsWith("money.")) out.cues.push({ tick: tick - 1, cue: h.cue });
@@ -134,7 +138,7 @@ const play = async (preset: string, script: { tick: number; presses: string[] }[
   }
 };
 
-/** The one answer of his to `event` in what was played, with everything the rows of this file ask of any of the three. */
+/** The one answer of his to `event` in what was played. */
 const oneAnswer = (p: Played, event: string, lineId: string) => {
   const things = p.things.filter((t) => t.name === event);
   expect(things.map((t) => t.man), `the game's thing_done ${event}`).toEqual(["Sal"]);
@@ -230,6 +234,37 @@ describe("Sal's acts G5.13 and H1.15 in the night of the gag hands.hair.sal (the
     // In this night both are played whole.
     expect([grow.cut, hair.cut]).toEqual([null, null]);
   });
+});
+
+describe("Sal moves with the lighter and the fist, not a second time with his words", () => {
+  for (const [gag, id, lean, steps, sign] of [
+    ["use.lighter.flame.sal", "C9.03", "lean in", 30, 1],
+    ["hands.fist.sal", "H1.04", "lean back", 27, -1],
+  ] as const) {
+    it(`${id}: one ${lean}, without breaking a payment or holding the ante`, async () => {
+      const p = await play(presetOfGag(gag), [], (q, w) => {
+        const l = q.lines.find((r) => r.id === id);
+        return !!l && w.tick > l.until + 40;
+      }, 1800);
+      const x = oneAnswer(p, gag, id);
+      const cue = p.things.find((e) => e.name === gag)!.cue;
+      expect(cue).toBeGreaterThan(0);
+      expect(p.spoken.filter((s) => s.id === id)).toEqual([{ id, cue }]);
+      expect(x.a.until - x.a.tick).toBe(steps * K);
+      expect(x.line.since).toBeGreaterThan(x.a.tick);
+      expect(p.starts.filter((s) => s.action === lean && s.tick >= x.read)).toEqual([]);
+      const travel = Math.max(...x.inIt.map((t) => sign * (t.head[2] - x.before.head[2])));
+      expect(travel, "head travels in the direction the script calls for").toBeGreaterThan(0.01);
+      if (gag === "use.lighter.flame.sal") {
+        expect(p.starts.find((s) => s.action === TAKE_ACTION)?.until).toBe(x.a.tick);
+        expect(x.cut).toBeNull();
+      } else {
+        expect(x.cut?.action).toBe("call the ante");
+        expect(x.end).toBeLessThan(x.line.since);
+      }
+      console.log(`MEASURED ${id}: shop ${cue}, answer [${x.a.tick}, ${x.end}) of ${steps} steps, ${mm(travel)} mm ${lean}, words ${x.line.since}, no replay.`);
+    });
+  }
 });
 
 describe("Sal's act H1.16 in the night of the gag hands.grab.cigar.sal (a grab at the cigar in his mouth)", () => {

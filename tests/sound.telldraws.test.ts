@@ -52,7 +52,7 @@ describe("Sal's cigar drawn on again (B8433)", () => {
     expect(VARIANT_PERFORMANCES[TELL_ACTION]!.map(laterDrawsOf)).toEqual([[], [], [20]]);
     expect(laterDrawsOf("no such performance")).toEqual([]);
     expect(laterDrawsOf("toString")).toEqual([]);
-    expect(MARK_SOUNDS.slice(23)).toEqual(FOUR);
+    expect(MARK_SOUNDS.slice(22, 26)).toEqual(FOUR); // four cloths stand after them since Dec 16, 2026 (tests/sound.clothseen.test.ts)
     // Made-up ticks. A puff from tick 1,000; the first draw is the old row's, 1,000 + round(0.05 * length).
     const puff = (variant: number, until: number, more: object = {}) => ({ action: "puff his cigar", variant, args: [], actionSince: 1000, actionUntil: until, ...more });
     const told = { tellSince: { [TELL_WORD]: 900 }, tellUntil: {} };

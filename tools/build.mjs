@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// npm run build
+// npm run build, or npm run build:embedded for the storage-free preview.
 // The whole static site in dist/ from a clean clone with only the repo's packages: relative paths, no
 // server code, no Blender and no Python (kit/05-ARCHITECTURE.md, Hosting and the live address).
 // First the startup validation runs with what is on disk, so a bad config stops the build loudly.
@@ -14,10 +14,18 @@ import { captureLobbyStill } from "./lobby-still.mjs";
 import { packDistAssets } from "./pack-assets.mjs";
 
 const cfg = config();
+// This host accepts no browser storage API, including the test emulator's
+// persistent anchors. Do not ship the emulator there. Native WebXR stays in.
+// Keep BOTH the folder and its stamp separate: a visitor or emulator check of
+// the standalone game must never reuse an embedded build at the same commit.
+const embedded = process.argv.includes("--embedded");
+const reportDir = workDir(embedded ? "embedded" : "build");
+const dist = embedded ? join(reportDir, "site") : at("dist");
+const site = relative(root, dist);
 // B4837: the tree as it lies when the build begins. The stamp of an earlier build goes at once, so that a build
 // that stops half way leaves a dist no test takes for the tree's.
 const treeAtStart = treeMark(root);
-const stampPath = at(STAMP_NAME);
+const stampPath = embedded ? join(reportDir, STAMP_NAME) : at(STAMP_NAME);
 clearDistStamp(stampPath);
 const t0 = process.hrtime.bigint();
 const secs = () => Number(process.hrtime.bigint() - t0) / 1e9;
@@ -40,9 +48,13 @@ console.log("Config: valid with what is on disk.");
 // B4502 (2): the config check's createServer above leaves NODE_ENV at "development" in this process; left so,
 // vite builds the page as a development one (its env tables read DEV true, PROD false). This is the players' page.
 process.env.NODE_ENV = "production";
-await build({ root, logLevel: "warn" });
+if (embedded) process.env.VITE_XR_EMULATOR = "off";
+await build({
+  root, logLevel: "warn",
+  build: { outDir: dist },
+  define: { __VR_POKER_EMBEDDED__: JSON.stringify(embedded) },
+});
 
-const dist = at("dist");
 const buildCommit = commit();
 // B2821 (3): Pack faces/*.json + laugh-sound sidecars + audio/opus/*.ogg into content-hashed packs and write dist/sw.js.
 const packed = packDistAssets({ distDir: dist, commitSha: buildCommit });
@@ -52,7 +64,7 @@ console.log(
 // B2821 (1): Capture the lobby still from this exact built folder so its commit matches the page's.
 if (process.env.VRP_SKIP_LOBBY_STILL !== "1") {
   const still = await captureLobbyStill({ distDir: dist, commitSha: buildCommit });
-  console.log(`Lobby still: dist/lobby-still.png (${(still.bytes / 1024).toFixed(1)} KB, commit ${still.meta.commit.slice(0, 9)}).`);
+  console.log(`Lobby still: ${site}/lobby-still.png (${(still.bytes / 1024).toFixed(1)} KB, commit ${still.meta.commit.slice(0, 9)}).`);
 }
 const files = [];
 const walk = (dir) => {
@@ -74,6 +86,13 @@ const code = asked.map((u) => files.find((f) => f.file === u.replace(/^\.\//, ""
 const codeBytes = code.reduce((n, f) => n + f.bytes, 0) + Buffer.byteLength(html);
 const b = cfg.budgets.site;
 const fails = [];
+if (embedded) {
+  for (const { file } of files) {
+    if (!/\.(?:m?js|html)$/i.test(file)) continue;
+    const api = /\b(?:localStorage|sessionStorage|indexedDB|requestPointerLock|exitPointerLock|requestFullscreen|exitFullscreen)\b/.exec(readFileSync(join(dist, file), "utf8"));
+    if (api) fails.push(`${file} still includes ${api[0]} in the embedded game`);
+  }
+}
 if (files[0].bytes > b.largestFileMb * 1e6) fails.push(`the largest file, ${files[0].file}, is ${mb(files[0].bytes)}, over budgets.site.largestFileMb (${b.largestFileMb})`);
 if (total > b.totalMb * 1e6) fails.push(`the site is ${mb(total)}, over budgets.site.totalMb (${b.totalMb})`);
 if (codeBytes > b.firstLoadMb * 1e6) fails.push(`the page and the code it asks for at once are ${mb(codeBytes)}, over budgets.site.firstLoadMb (${b.firstLoadMb})`);
@@ -92,11 +111,11 @@ if (process.env.VRP_SKIP_LOBBY_STILL !== "1") {
   }
 }
 
-console.log(`Site: dist/, ${files.length} files, ${mb(total)} of ${b.totalMb} MB.`);
+console.log(`Site: ${site}/, ${files.length} files, ${mb(total)} of ${b.totalMb} MB.`);
 console.log(`Largest file: ${files[0].file}, ${mb(files[0].bytes)} of ${b.largestFileMb} MB.`);
 console.log(`The page and the code it asks for at once: ${mb(codeBytes)} of ${b.firstLoadMb} MB (what the game then loads is measured by hostcheck).`);
 for (const f of files.slice(0, 6)) console.log(`  ${mb(f.bytes).padStart(9)}  ${f.file}`);
-writeFileSync(join(workDir("build"), "build.json"), JSON.stringify({ made: mountainTime(), commit: commit(), files: files.length, totalBytes: total, largest: files[0], firstCodeBytes: codeBytes, seconds: secs(), fails, list: files }, null, 2) + "\n");
+writeFileSync(join(reportDir, "build.json"), JSON.stringify({ made: mountainTime(), commit: commit(), embedded, files: files.length, totalBytes: total, largest: files[0], firstCodeBytes: codeBytes, seconds: secs(), fails, list: files }, null, 2) + "\n");
 if (fails.length) {
   for (const f of fails) console.error(`Build failed: ${f}.`);
   process.exit(1);
@@ -105,7 +124,7 @@ if (fails.length) {
 // changes this dist was built from. Not written when the tree changed while the build ran.
 const treeAtEnd = treeMark(root);
 if (treeAtStart.commit && treeAtStart.commit === treeAtEnd.commit && treeAtStart.changes === treeAtEnd.changes) {
-  writeDistStamp({ root, distDir: dist, stampPath, tree: treeAtStart, extra: { lobbyStill: process.env.VRP_SKIP_LOBBY_STILL !== "1", made: mountainTime() } });
+  writeDistStamp({ root, distDir: dist, stampPath, embedded, tree: treeAtStart, extra: { lobbyStill: process.env.VRP_SKIP_LOBBY_STILL !== "1", made: mountainTime() } });
   console.log(`Stamp: ${STAMP_NAME}, commit ${treeAtStart.commit.slice(0, 12)}, ${treeAtStart.changes ? `uncommitted changes ${treeAtStart.changes.slice(0, 12)}` : "nothing uncommitted"}.`);
 } else {
   console.log(`Stamp: none written (${treeAtStart.commit ? "the tree changed while the build ran" : "the tree's commit cannot be read"}); the next test that reads dist builds anew.`);

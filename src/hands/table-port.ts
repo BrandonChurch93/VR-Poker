@@ -471,6 +471,13 @@ export const realTablePort = (): TablePort => {
       const drawn = readHeadDrawn(world?.men?.[man], read);
       return drawn.p ? [drawn.p[0], drawn.p[1], drawn.p[2]] : null;
     },
+    headEggOf: (world, man) => {
+      const drawn = readHeadDrawn(world?.men?.[man], read);
+      if (!drawn.p || drawn.kind === null) return null;
+      const p: Vec3 = [drawn.p[0], drawn.p[1], drawn.p[2]];
+      if (drawn.kind === "egg") return { p, q: [drawn.q![0], drawn.q![1], drawn.q![2], drawn.q![3]], half: [drawn.halfM![0], drawn.halfM![1], drawn.halfM![2]] };
+      return { p, q: [0, 0, 0, 1], half: [drawn.radiusM, drawn.radiusM, drawn.radiusM] };
+    },
     solids: (world): Solid[] => {
       // THE HEAD'S SOLID STANDS AT THE MAN'S HEAD AS IT IS DRAWN (the lead's B2867, B2928, B2942, B2948): it reads
       // world.men.<man>.headDrawn { p, q, halfM } by that name, with radiusM beside them as the least half size:

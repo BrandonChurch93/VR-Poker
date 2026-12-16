@@ -9,10 +9,12 @@ import { potOf } from "../table/money";
 import { halfOf } from "../table/things";
 import { alreadyAnswered, eyesOnly, hasPhysical } from "./physicals";
 import { knownNextTick } from "./known";
+import { contactSpans } from "./contactbeats";
 
 // Rise, time at the target, recovery in whole puppet steps. Allow enough
 // room to come down after a short line, in particular Vince's "We're even."
 const spans: Record<string, readonly [number, number, number]> = {
+  ...contactSpans,
   "B8.01": [10, 3, 11], "B8.06": [14, 7, 14],
   // The pile is beside his resting hand. A short cover and release
   // fits before even the first ante, without looking ahead to his words.

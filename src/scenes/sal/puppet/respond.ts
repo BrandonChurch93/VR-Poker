@@ -183,7 +183,7 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
     if (standsStill(me, e.name, e.man)) return none();
     if (me === "Donnie" && e.man === null && DONNIE_DIPS.includes(e.name)) return none();
     if (e.man === me && answers(me, e.name)) return [{ action: "answer", args: [e.name], look: "You" }];
-    // An answer of Sal's that waits (ANSWER_WAITS: the moment's line plays the same move) is left to that line.
+    // Sal takes actual money through the table's transfer, never with a second empty-handed move.
     if (e.man === me && lineAnswers(e.name)) return none();
     if (e.man === me) return ANSWER_WAITS[e.name] ? lookAt("You") : [{ action: bodyAnswerOf(e.name), args: [e.name], look: "You" }];
     if (e.man === null) return STARTLES.includes(e.name) ? [{ action: "lean back", look: "You" }] : lookAt("You");

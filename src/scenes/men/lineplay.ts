@@ -21,6 +21,7 @@ import { FAN_WAY_TICKS, fanUpOf } from "../table/cards";
 import { cashPoseAt } from "./cashplay";
 import { guardPoseAt } from "./guardplay";
 import { directionFor } from "./physicals";
+import { contactPlace } from "./contactbeats";
 import { REACH, solveArm } from "./reach";
 
 type BodyWorld = FaceWorld & Partial<Pick<World, "things" | "hands" | "shop" | "room">>;
@@ -170,6 +171,8 @@ function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: numbe
     return place([x + tip.x, y + tip.y, z + tip.z],
       new THREE.Vector3(...along).applyQuaternion(q).toArray(), share, lift);
   };
+  const contact = contactPlace(id, man, mid, s.own?.jacket, onHead, beat, share);
+  if (contact) return pose(contact);
   if (id === "cheek.vince" || id === "cheek.donnie") {
     // A pass on bare skin: feel the cheek, not a missing lock of hair.
     const brush = ease(beat / act.hold);

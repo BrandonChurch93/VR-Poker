@@ -49,15 +49,16 @@ export interface Drawn {
   unit: string;
   variant: number;
 }
-/** The seconds of the built performance that is drawn for this man's action and variant; null where he has no built body or the action has no performance. */
-export const drawnSeconds = (unit: string, action: string, variant: number): number | null => {
-  type Table = Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>;
-  const of = (builtSeconds.drawn as Table)[unit];
-  // A performance the arguments pick (`byArgs`: whom the pot goes to, the thing done to him) is no variant: its
-  // seconds stand in the table's `drawnByArgs`, by the same number.
-  const picked = ((builtSeconds as { drawnByArgs?: Table }).drawnByArgs ?? {})[unit];
-  return of?.[action]?.[variant] ?? picked?.[action]?.[variant] ?? null;
-};
+type Lengths = Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>;
+export interface PerformanceTable {
+  drawn?: Lengths;
+  drawnByArgs?: Lengths;
+}
+
+/** An argument-picked row (seat and card count, pot winner, reaction) is stored at the same
+ * index in drawnByArgs. A trial table replaces both lists; it never borrows from the real one. */
+export const drawnSeconds = (unit: string, action: string, variant: number, table: PerformanceTable = builtSeconds): number | null =>
+  table.drawn?.[unit]?.[action]?.[variant] ?? table.drawnByArgs?.[unit]?.[action]?.[variant] ?? null;
 /**
  * THE THINGS DONE TO A MAN THAT HIS BODY ANSWERS WITH A MOVE OF ITS OWN (the names of script/shop_events.json;
  * the body's `<unit>.answer.<name>.1`). The place in this list is the variant of the action "answer": a place
@@ -93,11 +94,11 @@ export const ANSWER_EVENTS: readonly string[] = [
   "hands.grab.cards.sal",
   "hands.grab.money.sal",
   "temper.sal.2",
+  "use.lighter.flame.sal",
+  "hands.fist.sal",
 ];
 /** The answers the body holds that are not started, each with what it waits for. */
 export const ANSWER_WAITS: Readonly<Record<string, string>> = {
-  "use.lighter.flame.sal": "the moment's line C9.03 starts \"lean in\" and that plays the same move (sal.act.C9.03.1); started here too he would lean in twice",
-  "hands.fist.sal": "the moment's line H1.04 starts \"lean back\" and that plays his lean out of reach (sal.act.H1.04.1); started here too he would lean back twice",
   "hands.cash.sal": "money_spent starts \"take the money\" on the same tick, and the sound of the stack picked up is on that action's mark (src/sound/system.ts); it takes one action that carries both, agreed with the sound's builder",
   "temper.sal.3": "the performance is a stand-in by the lead's B108 (the reach stops at the edge of what he can reach from his chair); it takes the fine drawn in his hand",
 };

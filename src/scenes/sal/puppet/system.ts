@@ -18,7 +18,7 @@ import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, spokenLook, linePointOf, reactionLook } from "../../men/lineacts";
 import { coinStepAt, stepGesture } from "../../men/gesture";
-import { directionFor, directsEyes, hasPhysical, notePhysical } from "../../men/physicals";
+import { alreadyAnswered, directionFor, directsEyes, hasPhysical, notePhysical } from "../../men/physicals";
 import { stepCounter } from "../../men/counter";
 import { stepCatch } from "../../men/catch";
 import { noteDip, stepDip } from "../../men/dip";
@@ -769,7 +769,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       for (const e of world.game.happenings) {
         if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
         if (e.kind === "thing_done") {
-          notePhysical(s, me, e, T, k);
+          // At the last step he gives the touch back. That is already
+          // the answer, not a second stroke after checking his cheek.
+          const returning = me === "Donnie" && world.shop.temper?.Donnie >= ctx.config.shop.tempers.steps &&
+            (e.name === "hands.slap.donnie" || e.name === "hands.pat.donnie");
+          notePhysical(s, me, e, T, k, returning);
           // The scripted turn replaces the generic recoil and stare.
           // In particular H1.14 must never start a turn toward the player.
           const direction = e.man === me && directionFor(e.name);
@@ -909,7 +913,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.awaits = [];
     }
     // The act that goes with the line he begins to say, when the game asks nothing of him on this step.
-    const act = s.lineId !== null && s.lineId !== wasSaying ? ch.flags.acts[s.lineId] : undefined;
+    // A line on its own still has an act. The same words after an answered
+    // shop event keep their face and look but do not call that move back.
+    const act = s.lineId !== null && s.lineId !== wasSaying &&
+      !alreadyAnswered(s, s.lineId, mine?.setOffTick) ? ch.flags.acts[s.lineId] : undefined;
     if (act && !may) may = { action: act.action };
     const free = s.queue.length === 0 && (s.action === "idle" || T >= orderedUntil(s) || safeActionOf(s.action).kind !== "game");
     const lm = laughOf(world);

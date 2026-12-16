@@ -578,6 +578,30 @@ export const fistOn = (side: HandSide, shape: BodyShape, q: Quat): { thingInHand
 /** The kinds whose nozzle the fist turns away from the forearm. */
 export const AIMED_KINDS: readonly string[] = ["hairspray", "extinguisher"];
 export const isAimed = (shape: Pick<ThingShape, "kind">): boolean => AIMED_KINDS.includes(shape.kind);
+/**
+ * THE KINDS THE SHOP WORKS BY THE FINGER and that are not aimed (src/shop/hears.ts, "worked": the hand's pinch at or
+ * under releasePinch on a settled hold, then at or over grabPinch). `tips`: the key that tips it tips it as well
+ * (the tonic's bottle is shaken over a man); the others stay as they are held (a tipped camera's lens is on the felt).
+ * MEASURED before this (night.later, seed 1987, the mouse alone): T on the clippers, the tonic and the camera gave
+ * pinch 0 and on the flare 1 at every tick, and the shop heard no use of any of them.
+ */
+export const WORKED_KINDS: Readonly<Record<string, { readonly tips: boolean } | undefined>> = {
+  lighter: { tips: false },
+  camera: { tips: false },
+  boombox: { tips: false },
+  flare: { tips: false },
+  firecrackers: { tips: false },
+  clippers: { tips: false },
+  tonic: { tips: true },
+};
+/**
+ * THE TOOLS BROUGHT TO A MAN'S HEAD (the lead's B8499): what the shop hears of them it hears by where the thing is
+ * (src/shop/hears.ts: clippers at his hair, the tonic within reach of his head). By the mouse, leaned (E) with the
+ * pointer on a man, the hand takes one to his head: src/hands/sources/mouse.ts, BROUGHT.
+ */
+export const BROUGHT_KINDS: readonly string[] = ["clippers", "tonic"];
+export const isBrought = (shape: Pick<ThingShape, "kind">): boolean => BROUGHT_KINDS.includes(shape.kind);
+export const workedBy = (shape: Pick<ThingShape, "kind"> | null | undefined): { readonly tips: boolean } | undefined => (shape ? WORKED_KINDS[shape.kind] : undefined);
 /** The turn, in the hand's frame, an aimed thing taken at the turn `q` comes to: turned about its own up until its +z is nearest the hand's -z. */
 export const aimedTurn = (q: Quat): Quat => {
   const ex = rot(q, [1, 0, 0]);

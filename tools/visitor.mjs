@@ -10,7 +10,7 @@
 //   --seed <n>     asks the page for that night (?seed=n); left out, the page draws its own, as for a visitor
 //   --hand <n>     the hand is over when hand n is (default 1; 0 plays no hand, a trial of the help and the leaving alone: never a pass)
 //   --every <n>    a picture for the clip where the pass stops to look, no two nearer than n ticks (default
-//                  120; 0 keeps no pictures and makes no clip)
+//                  120; 0 skips the clip but still saves the named stills)
 //   --out <dir>    where the record goes (default out/work/visitor)
 //   --moves <list> the other moves of kit/02, How the player makes a move, each tried once at the first chance,
 //                  by the same real pointer and keys: two-at-ante, early, short, raise, swap, fold
@@ -122,7 +122,21 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       return 3;
     }
     record.firstViewSeconds = Number(sinceStart().toFixed(1));
-    const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));
+    // The live loop may skip a browser frame while the previous GPU fence is
+    // unsignalled. Drain it before asking for the stepped tick, then drain the
+    // new draw before the compositor copies it. Only the visitor pays this cost.
+    const frame = () => page.evaluate(async () => {
+      const gl = document.getElementById("view").getContext("webgl2");
+      const pixel = new Uint8Array(4);
+      const drain = () => {
+        if (!gl || gl.isContextLost()) throw new Error("no live drawing context at the visitor's shutter");
+        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+      };
+      drain();
+      await new Promise(requestAnimationFrame);
+      drain();
+      await new Promise(requestAnimationFrame);
+    });
     await frame();
     await page.screenshot({ path: join(outDir, "first.png") });
     record.sitButton = await page.evaluate(() => {
@@ -191,11 +205,17 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     const look = () => stepLook(0);
     let shots = 0;
     let lastShot = -Infinity;
-    const shutter = async (tick, must = false) => {
-      if (!every || (!must && tick - lastShot < every)) return;
-      lastShot = tick;
+    const shutter = async (tick, must = false, still = null) => {
+      const clip = every > 0 && (must || tick - lastShot >= every);
+      if (!clip && !still) return;
       await frame();
-      await page.screenshot({ path: join(outDir, "pictures", `p${String(shots++).padStart(5, "0")}.png`) });
+      const png = await page.screenshot();
+      if (still) writeFileSync(join(outDir, still), png);
+      if (clip) {
+        lastShot = tick;
+        writeFileSync(join(outDir, "pictures", `p${String(shots++).padStart(5, "0")}.png`), png);
+      }
+      return png;
     };
     const step = async (n, target = null) => {
       const s = await stepLook(n, target);
@@ -302,8 +322,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     record.seed = before.seed;
     record.standInsDrawn = before.drawn;
     writeFileSync(join(outDir, "state.before.json"), JSON.stringify(await page.evaluate(() => window.vrPoker.state())) + "\n");
-    await shutter(before.tick, true);
-    await page.screenshot({ path: join(outDir, "seated.png") });
+    await shutter(before.tick, true, "seated.png");
     console.log(`visitor: ${url.href}${builtFrom ? ` (${builtFrom})` : ""}`);
     console.log(`  first view after ${record.firstViewSeconds} s, seated after ${record.seatedSeconds} s (measures of this machine); seed ${before.seed}`);
     let spot = 0;
@@ -489,7 +508,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       const same = after.pending && after.pending.actor === "You" && after.pending.what === s.pending.what && (after.view.lastMove ? after.view.lastMove.tick : -1) === movesBefore && after.view.handNumber === s.view.handNumber;
       if (same) throw new Error(`the game still asks the player for "${s.pending.what}" after the mouse hands' ${plan.why}: the move was not taken`);
     }
-    await page.screenshot({ path: join(outDir, "end.png") });
+    const endStill = await shutter(done.tick, false, "end.png");
     writeFileSync(join(outDir, "state.after.json"), JSON.stringify(await page.evaluate(() => window.vrPoker.state())) + "\n");
 
     // ---- the help on the watch, and leaving the table (kit/08, Phase 7: "a first night from sitting down to
@@ -501,8 +520,9 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     await key("KeyH");
     await step(ticksOf(1.5));
     const helped = await ui();
-    await shutter(helped.tick, true);
-    await page.screenshot({ path: join(outDir, "help.png") });
+    const helpStill = await shutter(helped.tick, true, "help.png");
+    const changed = !helpStill.equals(endStill);
+    if (!changed) console.log("  FAULT the watch picture is identical to the end of the hand");
     console.log(`  tick ${String(helped.tick).padStart(6)}  the help on the watch: W, then H: ${helped.helpOpen ? "the help is open" : "the help did NOT open"}`);
     keysPressed.push("KeyL");
     await page.keyboard.down("KeyL");
@@ -525,9 +545,8 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     const farewellTicks = left.tick - leftAtTick;
     await frame();
     left = await ui();
-    await shutter(left.tick, true);
-    await page.screenshot({ path: join(outDir, "left.png") });
-    record.help = { opened: helped.helpOpen, tick: helped.tick };
+    await shutter(left.tick, true, "left.png");
+    record.help = { opened: helped.helpOpen, tick: helped.tick, pictureChanged: changed };
     record.left = { nightOver: left.nightOver, reason: left.reason, tick: left.tick, sitDownShownAgain: left.sitShown, farewellTicks, gameOver: left.over, seated: left.seated };
     console.log(`  tick ${String(left.tick).padStart(6)}  after the leaving: ${farewellTicks} ticks of farewell stepped; game.over ${left.over}, the page seated: ${left.seated}`);
     console.log(`  tick ${String(left.tick).padStart(6)}  leaving: L held for 2.2 s with the help open: ${left.nightOver ? `the night is over (${left.reason})` : "the night did NOT end"}; the page ${left.sitShown ? 'shows "Sit down" again' : 'does not show "Sit down"'}`);
@@ -604,7 +623,7 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       for (const line of cueLines(record.cues)) console.log(`    ${line}`);
     }
     const whole = played.includes("ante") && played.includes("keep all five") && (played.includes("show") || (shownDown && shownDown.endedBy === "everyone_folded"));
-    const good = Boolean(whole) && record.money.held && errors.length === 0 && moved.length === 0 && record.help.opened && record.left.nightOver;
+    const good = Boolean(whole) && record.money.held && errors.length === 0 && moved.length === 0 && record.help.opened && changed && record.left.nightOver;
     console.log(`  the hand: ${played.join(", ")}; ticks ${before.tick} to ${done.tick}; ended by ${shownDown ? shownDown.endedBy : "UNKNOWN (the result was not in the view at a read)"}${shownDown ? `, won by ${shownDown.winners.join(" and ")}` : ""}`);
     console.log(`  money: ${totalBefore} dollars before, ${totalAfter} after: ${record.money.held ? "the same sum" : "NOT the same sum"}`);
     console.log(`  keys pressed: ${[...new Set(keysPressed)].join(", ") || "none"}; keys that name a move outright (A, B, D, S, Y, 1 to 5): ${moved.length ? moved.join(", ") : "none"}`);
