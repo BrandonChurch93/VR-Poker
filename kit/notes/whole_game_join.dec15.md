@@ -532,3 +532,5 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 - MEASURED placer budget alone: without the guide seed 2 2.253 and 2.315 ms (red, bar 2.0), with the guide 1.858 and 1.455. Bar not touched.
 - MEASURED swap trial scratch/whole-game-salswap3 2564350c02: 3 of 5; red is the card's turn over 30 degrees a tick on its way from his hand (to 57.0 once). With the second table now. A headset is UNKNOWN.
 - MEASURED roll, CALL seed 1987: laid tick 14854, moved 48 mm with no hand on it as the wrist drew back (14867 to 14877). Probe scratch/whole-game-rolltrace 34f387d84e.
+
+## 8:49 AM Dec 16: e19 44529662f4 (d68f26903a + twentyone df745f5d36) under chain F; staged off-tree f20 cb106f0b3a (+ reader ed2833e780c3 mouse dice), f21 4e76e44371 (+ twenty 08613a6c27), f22 be423655d7 (+ men 889fdf2a9f), 0 conflicts, approved tree 4af43bbcbcbb each. Swap turn: twentyone MEASURED the cause (way round about the normal read from the row yaw, not the path start yaw); his fix in rideWayPose on df745f5d36 is coming; salswap.ts unchanged. A full fetch filled the disk (1.3 GB temp pack); removed, 1,239 MB free; fetch by named branch only from now.
