@@ -1,0 +1,367 @@
+{
+  "commit": "26956e550b36",
+  "viewport": "1280x720",
+  "hasFacesIndexOnDisk": true,
+  "totalRequests": 60,
+  "notFound": [],
+  "faceReqs": [
+    {
+      "phase": "boot",
+      "url": "/packs/faces.b03b0bea.json",
+      "status": 200
+    },
+    {
+      "phase": "sit",
+      "url": "/packs/faces-later.695935fc.json",
+      "status": 200
+    }
+  ],
+  "jawSeen": [
+    {
+      "tick": 9,
+      "jaw": 0.0097
+    },
+    {
+      "tick": 18,
+      "jaw": 0.0754
+    },
+    {
+      "tick": 24,
+      "jaw": 0.107
+    },
+    {
+      "tick": 30,
+      "jaw": 0.1483
+    },
+    {
+      "tick": 37,
+      "jaw": 0.158
+    },
+    {
+      "tick": 43,
+      "jaw": 0.1386
+    }
+  ],
+  "afterLeave": {
+    "tick": 869,
+    "over": true,
+    "nights": 1,
+    "page": "first"
+  },
+  "afterSit2": {
+    "tick": 7,
+    "over": false,
+    "nights": 1,
+    "page": "seated"
+  },
+  "afterReload": {
+    "tick": 8,
+    "over": false,
+    "nights": 0,
+    "page": "seated"
+  },
+  "pageErrors": [],
+  "consoleErrors": [],
+  "requests": [
+    {
+      "phase": "boot",
+      "url": "/",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/sw.js",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/index-C5dclG2T.js",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/lobby-still.json",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/lobby-still.png",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/manifest.json",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/models/hands/left-hand.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/models/table/table_props.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/models/hands/right-hand.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/models/table/table.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/men/sal-head.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/men/sal-body.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/men/vince-head.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/men/vince-body.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/men/donnie-head.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/men/donnie-body.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/models/room/room.rough.glb",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/packs/manifest.json",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.clay.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.plaster.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.wood.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.steel.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.floor.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.wool.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.leather.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.satin.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.knit.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.denim.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.backdrop.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.plain.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.smoke.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/layer.enamel.512.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/dartboard.256.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/backing.card_684x947_c46_f2ead8.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/backing.card_797x1104_c70_f2ead8.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/backing.card_797x1104_c70_b6aa92.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/backing.card_1007x1272_c70_f2eada.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/baked/backing.soft_1551x401_c70_default.webp",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/packs/audio-index.9d682bb4.json",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/audio/manifest.json",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/packs/audio-0.205a805e.bin",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/models/room/room.rough.light.json",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/models/room/room.rough.light.png",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/Lekton-Bold-C1Wa-41i.ttf",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/PermanentMarker-Regular-DnjE0ONq.ttf",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/packs/faces.b03b0bea.json",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/packs/audio-1.1c8dce0f.bin",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/packs/audio-2.c9dd28e8.bin",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/packs/audio-3.560c7b1a.bin",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/ui/portrait-sal.png",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/ui/portrait-vince.png",
+      "status": 200
+    },
+    {
+      "phase": "boot",
+      "url": "/assets/ui/portrait-donnie.png",
+      "status": 200
+    },
+    {
+      "phase": "sit",
+      "url": "/packs/faces-later.695935fc.json",
+      "status": 200
+    },
+    {
+      "phase": "sit",
+      "url": "/packs/audio-4.24d8d246.bin",
+      "status": 200
+    },
+    {
+      "phase": "sit",
+      "url": "/packs/audio-5.97409e0f.bin",
+      "status": 200
+    },
+    {
+      "phase": "reload",
+      "url": "/",
+      "status": 200
+    },
+    {
+      "phase": "reload",
+      "url": "/lobby-still.png",
+      "status": 200
+    },
+    {
+      "phase": "reload",
+      "url": "/lobby-still.json",
+      "status": 200
+    },
+    {
+      "phase": "reload",
+      "url": "/packs/manifest.json",
+      "status": 200
+    },
+    {
+      "phase": "reload",
+      "url": "/sw.js",
+      "status": 200
+    }
+  ]
+}
