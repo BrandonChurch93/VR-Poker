@@ -14,7 +14,7 @@ import { capCallWhy, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS, standingO
 import { createTakeOffState, stepTakeOff, TAKE_OFF, type MayTakeOff, type TakeOffState, type TakeOffStep } from "./takeoff";
 import { plateOf, type ShopPlate } from "./plate";
 import type { HeardNoise } from "./hears";
-import type { StuckDart } from "./stuck";
+import type { DartHeld, StuckDart } from "./stuck";
 import type { BallBack, BallHeld } from "./ballback";
 import type { VinceKept } from "./vincekeeps";
 import { stringJolt, type JoltRow } from "./jolt";
@@ -282,6 +282,9 @@ export class ShopEngine {
   private returnsChanged = false;
   /** The prints on their way out of the camera (src/shop/printout.ts). */
   private readonly printsOut: PrintOut[] = [];
+  /** The darts the men hold (src/shop/stuck.ts, the system's memory of them), and the ids the world was last told. */
+  private dartsHeld: readonly DartHeld[] = [];
+  private dartsHeldSaid = "";
   private printsOutChanged = false;
   /** The bangs of this tick that kick what lies near (src/shop/jolt.ts). */
   private readonly joltsNow: JoltRow[] = [];
@@ -712,7 +715,9 @@ export class ShopEngine {
     // (the lead's B8127: `lighter.open` on the tick the flame comes up). Both from where the thing held is.
     if (effect.blocked !== true && action.item === "firecrackers" && action.kind === "light_string") this.joltOfTick(stringJolt(this.placeOfBought(heldItem?.uid ?? null)?.p ?? null));
     if (!litBefore && this.recovery.room.lighterLit === true) {
-      const lighter = this.placeOfBought(heldItem?.uid ?? null);
+      // The lighter the flame is on: the bought one, else the one the use names, else one a hand holds (the table's
+      // own lighter, id "lighter", lies there from the start and is no order: the sound's builder's measure, Dec 15, 2026).
+      const lighter = this.placeOfBought(heldItem?.uid ?? null) ?? this.placeOfLighter(typeof namedThing === "string" ? namedThing : null);
       if (lighter !== null) this.activity("lighter.open", lighter.id, lighter.p);
     }
     // A launch that names its thing (the hands'; B6023 (3)) is said for that thing; one that names none, for the newest bought.
@@ -784,6 +789,23 @@ export class ShopEngine {
       return { id: t.id, p: [t.p[0], t.p[1], t.p[2]] };
     }
     return null;
+  }
+
+  /** A lighter in the room that is not away: the one named, else the first a hand holds; null with none. */
+  private placeOfLighter(named: string | null): { id: string; p: Vec3 } | null {
+    if (this.roomThings === null) return null;
+    let held: Thing | null = null;
+    for (const t of this.roomThings) {
+      if (!t || t.kind !== "lighter" || t.where === "away" || !Array.isArray(t.p) || !t.p.every(Number.isFinite)) continue;
+      if (named !== null && t.id === named) return { id: t.id, p: [t.p[0], t.p[1], t.p[2]] };
+      if (held === null && t.heldBy !== null && t.heldBy !== undefined) held = t;
+    }
+    return held === null ? null : { id: held.id, p: [held.p[0], held.p[1], held.p[2]] };
+  }
+
+  /** The darts the men hold on this tick (src/shop/stuck.ts, StickMemory.held): written to world.shop.dartHeld. */
+  dartsHeldOfTick(held: readonly DartHeld[]): void {
+    this.dartsHeld = held;
   }
 
   /** The orders Vince's step 3 took since this was last asked (src/shop/vincekeeps.ts); the list is emptied. */
@@ -1116,6 +1138,7 @@ export class ShopEngine {
     this.returnsChanged = true;
     this.printsOut.length = 0;
     this.printsOutChanged = true;
+    this.dartsHeld = [];
     for (const man of MEN_MARKED) {
       clearMarkHeld(this.marksHeld[man].frost);
       clearMarkHeld(this.marksHeld[man].soot);
@@ -1227,6 +1250,7 @@ export class ShopEngine {
     this.returnsChanged = true;
     this.printsOut.length = 0;
     this.printsOutChanged = true;
+    this.dartsHeld = [];
     for (const man of MEN_MARKED) {
       clearMarkHeld(this.marksHeld[man].frost);
       clearMarkHeld(this.marksHeld[man].soot);
@@ -1407,6 +1431,17 @@ export class ShopEngine {
       if (this.keptNow.length > 0) withKept.kept = this.keptNow;
       else if (withKept.kept !== undefined) delete withKept.kept;
       this.keptNow = null;
+    }
+    {
+      // The darts the men hold: a row's values never change while it stands, so the ids say whether the list has.
+      let ids = "";
+      for (let i = 0; i < this.dartsHeld.length; i++) ids += `${this.dartsHeld[i]!.id}@${this.dartsHeld[i]!.since};`;
+      if (ids !== this.dartsHeldSaid) {
+        const withDarts = shop as unknown as { dartHeld?: DartHeld[] };
+        if (this.dartsHeld.length > 0) withDarts.dartHeld = this.dartsHeld.map((r) => ({ ...r, from: [r.from[0], r.from[1], r.from[2]] as Vec3, q: [r.q[0], r.q[1], r.q[2], r.q[3]] as DartHeld["q"] }));
+        else delete withDarts.dartHeld;
+        this.dartsHeldSaid = ids;
+      }
     }
     if (this.printsOutChanged) {
       const withPrints = shop as typeof shop & { printOut?: PrintOut[] };

@@ -154,6 +154,17 @@ const nightWithSalDrawn = async (set: FileSet, press: string | null = null) => {
   let ledWas: Vec3 | null = null;
   let mostStep = 0;
   const along = (a: Vec3, b: Vec3, u: number): Vec3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+  /** A point of the room that rides his drawn head, where it is when the head is at its next tick's place and turn. */
+  const aheadOf = (pt: Vec3, w: Readonly<World>): Vec3 => {
+    const now = w.men.Sal.headDrawn;
+    const next = now?.next;
+    if (!now || !next || !aimAhead) return pt;
+    const turn = new THREE.Quaternion(next.q[0], next.q[1], next.q[2], next.q[3]).multiply(new THREE.Quaternion(now.q[0], now.q[1], now.q[2], now.q[3]).invert());
+    const v = new THREE.Vector3(pt[0] - now.p[0], pt[1] - now.p[1], pt[2] - now.p[2]).applyQuaternion(turn);
+    return [next.p[0] + v.x, next.p[1] + v.y, next.p[2] + v.z];
+  };
+  /** False for a wrist that is to stand still in the room: its points are the room's, not his head's. */
+  let aimAhead = true;
   night.setSource({
     name: "scripted",
     gripBlend: 1,
@@ -179,7 +190,14 @@ const nightWithSalDrawn = async (set: FileSet, press: string | null = null) => {
           let leg = 0;
           while (k >= path.ticks[leg]!) k -= path.ticks[leg++]!;
           // Only this leg's two ends are asked for: each asking is a reading of the drawn skin.
-          const stop = (i: number): Vec3 => (i === 0 ? ([...hand.wrist.p] as Vec3) : path!.points[i - 1]!());
+          // THE AIM IS AT HIS NEXT POSTURE (the lead's B8240, Dec 15, 2026: "use headDrawnNextAt only in the scripted
+          // targeting helper before sampling the next posture, not in the shop detector"). The hand set on this
+          // step is held against the head drawn on the NEXT tick; an aim read from the head drawn on this one is a
+          // step late (MEASURED before this: at the nape, 150 mm, the gap read 150.2, 119.0, 137.9, 150.0 on the
+          // tick his call of the ante sits him back, tick 212: the men's builder's measure, 15.7 mm of the bone and
+          // its turn). So each point read from the drawn skin is carried by the move of world.men.Sal.headDrawn to
+          // its `next` (his own system's sum of the tick after). The shop's zones read nothing of this.
+          const stop = (i: number): Vec3 => (i === 0 ? ([...hand.wrist.p] as Vec3) : aheadOf(path!.points[i - 1]!(), w));
           let to = along(stop(leg), stop(leg + 1), (k + 1) / path.ticks[leg]!);
           // A hand is not thrown about by the head it follows: the led wrist steps no more than LED_STEP_M a tick
           // (Sal's drawn head moves up to 42 mm in one tick, which would be 2.5 m a second, a slap's speed).
@@ -235,7 +253,7 @@ const nightWithSalDrawn = async (set: FileSet, press: string | null = null) => {
     latest = null;
   };
   const leadByPath = (points: (() => Vec3)[], ticks: number[], hold: number) => { path = { from: n, points, ticks, hold }; return 2 * ticks.reduce((a, b) => a + b, 0) + hold; };
-  return { night, world, draw, head, play, skip, leadByPath, mostStep: () => mostStep, leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { from: n, ticks, hold, to }) };
+  return { night, world, draw, head, play, skip, leadByPath, standStill: () => { aimAhead = false; }, mostStep: () => mostStep, leadRight: (to: Vec3, ticks: number, hold: number) => (lead = { from: n, ticks, hold, to }) };
 };
 
 const mm = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!) * 1000;
@@ -390,9 +408,78 @@ describe("the touch zone on Sal's head as drawn: said with the real wrist 20 mm 
       const { got, told, restMm } = await play(set, place, 150, IN_ANTE_FROM);
       expect(restMm.restActs, `his actions while the hand rested: ${told}`).toEqual(["call the ante"]);
       expect(got.said, told).toEqual([]);
-      // The same bar as at rest. His head goes where the ante's performance has it and the led hand, 20 mm a tick,
-      // follows it a tick behind: where this reads under 120 the row is red and says by how much.
+      // The same bar as at rest, on every tick. His head goes where the ante's performance has it; the led hand,
+      // 20 mm a tick at the most, is aimed at his next posture (aheadOf, above; the lead's B8240). Before that aim
+      // this read 119.03 (rough) and 119.10 (film) on tick 212; with it 138 on both.
+      for (let i = 0; i < got.mms.length; i++) expect(got.mms[i], `the real gap on tick ${IN_ANTE_FROM + 1 + i}: ${told}`).toBeGreaterThanOrEqual(120);
       expect(got.nearestMm, `the hand's nearest to the drawn skin in the whole lead: ${told}`).toBeGreaterThanOrEqual(120);
+    });
+  }
+
+  // A WRIST THAT STANDS STILL IN THE ROOM WHILE HE MOVES INTO IT (the lead's B8240, Dec 15, 2026: "add a separate
+  // stationary-wrist case for movement into the zone"). The rows above lead the hand with his head. Here the hand
+  // goes as there (70, 50 and 50 ticks from tick 30) to a place read from his drawn nape, and from tick STILL_FROM
+  // that place is the room's: it is not read again and nothing is carried ahead. He calls the ante; on tick 212 his
+  // performance sits him back (the men's builder's measure: the head bone 15.7, 10.5, 7.4 and 3.0 mm on ticks 212
+  // to 224, the nape's skin further by the head's turn). The real gap is read on every tick.
+  const STILL_FROM = 195;
+  const still = async (set: FileSet, mmOff: number) => {
+    const n = await nightWithSalDrawn(set);
+    n.standStill();
+    n.night.engine.step(30);
+    let fixed: Vec3[] | null = null;
+    const pts = (): Vec3[] => {
+      const h = n.head();
+      return [[h.middle[0], h.middle[1] + 0.5, h.middle[2]], h.off(h.places.nape, mmOff / 1000, 0.25), h.off(h.places.nape, mmOff / 1000)];
+    };
+    const point = (i: number) => (): Vec3 => {
+      if (fixed === null && n.world.tick - n.night.startTick >= STILL_FROM) fixed = pts();
+      return (fixed ?? pts())[i]!;
+    };
+    const ticks = n.leadByPath([point(0), point(1), point(2)], [70, 50, 50], REST_TICKS);
+    const got = n.play(ticks + 120);
+    // Index i of the play is tick 31 + i: the rest is ticks 201 to 240, his sitting back ticks 212 to 224.
+    const gapOn = (tick: number) => got.mms[tick - 31]!;
+    const before = got.mms.slice(170, 181);
+    const rest = got.mms.slice(170, 170 + REST_TICKS);
+    const told = `${set}, a wrist still in the room from tick ${STILL_FROM}, ${mmOff} mm off his drawn nape: the real gap on ticks 201 to 211 ${Math.min(...before).toFixed(1)} to ${Math.max(...before).toFixed(1)} mm, on 212 ${gapOn(212).toFixed(1)}, 216 ${gapOn(216).toFixed(1)}, 220 ${gapOn(220).toFixed(1)}, 224 ${gapOn(224).toFixed(1)}, 228 ${gapOn(228).toFixed(1)}, 240 ${gapOn(240).toFixed(1)}; least over the rest ${Math.min(...rest).toFixed(1)} mm; his actions over the rest ${[...new Set(got.acts.slice(170, 170 + REST_TICKS))].join(", ")}; held back by Sal on ${got.heldBack} ticks; the shop said: ${got.said.map((x) => `${x.event} on tick ${x.tick}, the gap ${x.mm.toFixed(1)} mm`).join("; ") || "nothing"}`;
+    console.log(`MEASURED ${told}`);
+    return { got, told, before, rest, gapOn };
+  };
+  // MEASURED Dec 15, 2026 (rough, by trying the distance): still at 60 and 80 mm the touch is said on arrival, tick
+  // 201; at 100 mm on tick 212 (the gap 101.6 to 103.0 before, 73.0 on that tick); at 120 mm on tick 216 (121.8 to
+  // 122.9 before, 92.9 on tick 212, 73.9 on 216); at 140 mm nothing (141.8 to 142.5 before, 81.5 at the least).
+  const STILL_NEAR_MM = 120;
+  const STILL_FAR_MM = 190;
+  for (const set of ["rough", "film"] as const) {
+    row(set, "nape", STILL_NEAR_MM, `${set} files, the nape, WHILE HE CALLS THE ANTE, A WRIST STILL IN THE ROOM ${STILL_NEAR_MM} mm off it: nothing is said while he sits as he sat; he sits back into it and the touch is said on Sal, once, on a tick of that move, and he answers it`, async () => {
+      const { got, told, before, gapOn } = await still(set, STILL_NEAR_MM);
+      // Before he moves: the wrist is where it was led, and nothing is said.
+      expect(Math.min(...before), told).toBeGreaterThanOrEqual(STILL_NEAR_MM - 5);
+      expect(Math.max(...before), told).toBeLessThanOrEqual(STILL_NEAR_MM + 5);
+      expect(got.said.filter((x) => x.tick < 212), told).toEqual([]);
+      // He moves into it: said once, on Sal, on a tick of his sitting back (212 to 224), the real gap by then at
+      // the least 15 mm less than where the wrist was put.
+      expect(got.onSal.length, told).toBe(1);
+      expect(got.said.length, told).toBe(1);
+      const saidOn = got.onSal[0]!.tick;
+      expect(saidOn, told).toBeGreaterThanOrEqual(212);
+      expect(saidOn, told).toBeLessThanOrEqual(224);
+      expect(gapOn(saidOn), told).toBeLessThanOrEqual(STILL_NEAR_MM - 15);
+      expect(got.acts[saidOn - 31 - 1], told).toBe("call the ante");
+      const answerAt = got.acts.findIndex((a, i) => i >= saidOn - 31 && a.startsWith("answer"));
+      expect(answerAt, told).toBeGreaterThanOrEqual(0);
+      expect(answerAt + 31, `his answer begins on tick ${answerAt + 31}: ${told}`).toBeLessThanOrEqual(saidOn + 6);
+    });
+    row(set, "nape", STILL_FAR_MM, `${set} files, the nape, WHILE HE CALLS THE ANTE, A WRIST STILL IN THE ROOM ${STILL_FAR_MM} mm off it: he sits back toward it, the real gap is 120 mm or more on every tick, and nothing is said`, async () => {
+      const { got, told, before, rest } = await still(set, STILL_FAR_MM);
+      expect(Math.min(...before), told).toBeGreaterThanOrEqual(STILL_FAR_MM - 5);
+      // He did move toward the still wrist (else the row holds nothing the led rows do not).
+      expect(Math.min(...rest), told).toBeLessThanOrEqual(Math.min(...before) - 15);
+      // The same bar as the led rows, on every tick of the whole play.
+      for (let i = 0; i < got.mms.length; i++) expect(got.mms[i], `tick ${31 + i}: ${told}`).toBeGreaterThanOrEqual(120);
+      expect(got.said, told).toEqual([]);
+      expect([...new Set(got.acts.slice(170, 170 + REST_TICKS))], told).toEqual(["call the ante"]);
     });
   }
 });

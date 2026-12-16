@@ -31,7 +31,7 @@ import { buildPrintPictures } from "./printpicture3d";
 import { buildBoomKeys } from "./boomkeys3d";
 import { buildUsesFx } from "./uses3d";
 import { placeRocketInList, shopRocketOf } from "./rocket";
-import { placeStuckInList, stuckDartsOf } from "./stuck";
+import { dartsHeldOf, placeDartsHeldInList, placeStuckInList, stuckDartsOf } from "./stuck";
 import { heldBallsOf, placeHeldBallsInList } from "./ballback";
 import { placeKeptInList } from "./kept";
 import { placePrintsOutInList, printsOutOf } from "./printout";
@@ -2539,6 +2539,8 @@ export const buildShopScene = (
     // A stuck dart is drawn where it stuck, by the shop's word alone (src/shop/stuck.ts).
     // The tick drawn is the last step's own (world.tick is one on): the shop's rows are stamped with theirs.
     placeStuckInList(list, stuckDartsOf(world), lastThings, world.tick - 1);
+    // A dart a man caught is drawn where he caught it while he holds it (src/shop/stuck.ts, DartHeld).
+    placeDartsHeldInList(list, dartsHeldOf(world), lastThings);
     // A ball a man caught is drawn in his hand until he gives it back (src/shop/ballback.ts).
     placeHeldBallsInList(list, heldBallsOf(world), lastThings, MAX_DRAWN_THINGS);
     // A thing Vince took is drawn on its way to his hand and at its rest by him until he gives it back (src/shop/kept.ts).

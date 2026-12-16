@@ -112,6 +112,42 @@ describe("a price picked by the mouse on the house card he holds", () => {
     expect(world.hands[free].holds).toBeNull();
   }, 120_000);
 
+  it("one press of the pointer on Buy buys once: three quick presses within 20 ticks buy once, and so does a button held 300 ticks; a later press of its own buys again (the shop's rule)", () => {
+    for (const mode of ["quick", "held"] as const) {
+      const t = start();
+      const { world, engine, push } = t;
+      t.takeAndRead();
+      t.click("shop.category:Bad ideas");
+      t.click(`shop.tile:${getHouseCardLayout(cardStateOfWorld(world), config).regions.find((r) => r.press?.startsWith("shop.tile:"))!.press!.slice("shop.tile:".length)}`);
+      expect(world.shop!.card!.view).toBe("detail");
+      const region = getHouseCardLayout(cardStateOfWorld(world), config).regions.find((r) => r.press === "shop.buy")!;
+      const [u0, v0, u1, v1] = region.uv;
+      t.move(cardPointOfUv(cardPoseOfWorld(world)!, (u0 + u1) / 2, (v0 + v1) / 2));
+      engine.step(10);
+      const dollars = world.shop!.card!.dollars;
+      if (mode === "quick") {
+        for (let n = 0; n < 3; n++) {
+          push({ type: "down" });
+          engine.step(4);
+          push({ type: "up" });
+          engine.step(6);
+        }
+      } else {
+        push({ type: "down" });
+        engine.step(300);
+        push({ type: "up" });
+      }
+      engine.step(240);
+      const once = world.shop!.card!.dollars;
+      expect(once, mode).toBeLessThan(dollars);
+      // a press of its own, after the finger is back: the shop sells the same thing again (src/shop/buying.ts, buy.again)
+      t.click("shop.buy");
+      const twice = world.shop!.card!.dollars;
+      console.log(`Buy by the pointer, MEASURED (${mode}): $${dollars} to $${once} for ${mode === "quick" ? "three presses within 20 ticks" : "a button held 300 ticks"}; a later press of its own: $${once} to $${twice}`);
+      expect(dollars - once, mode).toBe(once - twice);
+    }
+  }, 120_000);
+
   it("a press beside the print is no press on it: the card's face stays as it is and the card stays in the hand", () => {
     const t = start();
     const { world, card } = t;
