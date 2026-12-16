@@ -56,9 +56,11 @@ export const ROADS = [
 export const ACTIVITY_READERS = ["src/sound/", "src/core/activity.ts"];
 /**
  * A line says a cue where it holds the word `cue`, or a name in capitals that ends in `_CUE` (a table of cues by
- * kind: `const BREAK_CUE = { glass: "glass.smash", ... }` of src/scenes/table/things.ts, read as `cue` two lines on).
+ * kind: `const BREAK_CUE = { glass: "glass.smash", ... }` of src/scenes/table/things.ts, read as `cue` two lines on),
+ * or a call `activity("...")` with a string first (the shop's own writer of the row, ShopEngine.activity of
+ * src/shop/engine.ts: `this.activity("lighter.open", lighter.id, lighter.p)`).
  */
-export const SAYS_A_CUE = /(?<![\w$])cue(?![\w$])|(?<![\w$])[A-Z][A-Z0-9_]*_CUE(?![\w$])/;
+export const SAYS_A_CUE = /(?<![\w$])cue(?![\w$])|(?<![\w$])[A-Z][A-Z0-9_]*_CUE(?![\w$])|(?<![\w$])activity\(\s*["'`]/;
 export const ACTIVITY_ROAD = { file: "src/sound/things.ts", from: "export const ACTIVITY_SOUNDS", to: "\n];", caller: "stepActivities" };
 
 /** The lines of ACTIVITY_SOUNDS and who says each cue: [{ cue, id, line, said: [{ file, line }] }]; `broken` when the caller is there and the list is not. Pure. */
