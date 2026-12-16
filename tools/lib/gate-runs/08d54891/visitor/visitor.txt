@@ -1,0 +1,18 @@
+visitor: http://127.0.0.1:44629/?seed=1987 (this tree at 73a18e351, its dist as `npm run -s build` left it (Dec 15, 2026, 9:15 PM MT) and served from this machine: not the live address)
+  first view after 9.4 s, seated after 18.1 s (measures of this machine); seed 1987
+  tick   3929  ante: ante: 1 stack carried past the line (stack.You.14)
+  tick   4827  before_draw: check: Space knocks on the felt
+  tick   5932  draw: keep all five: Space knocks with the free hand while the other holds the cards
+  tick   7476  after_draw: call: 2 stacks carried past the line (stack.You.12, stack.You.13)
+  tick   8419  showdown: show: the cards turned face up with F and laid on the felt
+  tick   9849  ante: the hand is over: hand 2 has started
+  tick  10031  the help on the watch: W, then H: the help is open
+  tick  10253  leaving: L held for 2.2 s with the help open: the night is over (left); the page shows "Sit down" again
+  the hand: ante, check, keep all five, call, show; ticks 8 to 9849; ended by showdown, won by Vince
+  money: 800 dollars before, 800 after: the same sum
+  keys pressed: Space, KeyF, KeyW, KeyH, KeyL; keys that name a move outright (A, B, D, S, Y, 1 to 5): none
+  page errors: 0
+  the page says of what it draws: {"built":["sal"],"standIns":11}
+  clip: out/work/q08d/visitor/hand.mp4, 40 pictures, no two nearer than 120 ticks, shown 0.5 a second (a record of the pass, not a film)
+  stills: out/work/q08d/visitor/first.png, out/work/q08d/visitor/seated.png, out/work/q08d/visitor/end.png, out/work/q08d/visitor/help.png, out/work/q08d/visitor/left.png; state: out/work/q08d/visitor/state.before.json, out/work/q08d/visitor/state.after.json
+visitor: PASS, a visit from sitting down to leaving, with one whole hand by mouse hands and the help on the watch, was played at a build served from this machine (not the live address).
