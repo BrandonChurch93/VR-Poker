@@ -348,6 +348,10 @@ describe("where the hand lays a thing down (B1545, 3)", () => {
         // No free place wholly on the felt is nearer by more than 1 mm: read along the ray to the table's middle.
         // (Free, for a thing that is not flat, is off the stacks and piles too: the lead's B1849, 2, Dec 6, 2026.)
         const others = [...barring(n.things), ...(kindOf(t.kind).flat ? [] : piles(n.things))].filter((g) => g !== t).map((g) => footprintOf(g));
+        // (And off the fan's row, which is kept free of every laid thing, B1603, 4, as `nearestByRays` above reads
+        // it. Not read here until Dec 15, 2026: with the player's second pile at T's spot the ray at 0.47 m crosses
+        // a pocket 2 mm deep between the felt's edge and his roll, 6.2 mm from the roll and in the row's 5 mm.)
+        others.push(fanRowOutline());
         let nearer = false;
         for (let d = 0; d < moved - 1 && !nearer; d += 0.5) {
           const k = 1 - d / 1000 / out;
@@ -709,6 +713,11 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
   // by Donnie's money and roll, 1.2 to 9.6 mm; 2 asked (0.3, 0.2), 2.5 and 15.1 mm; the ashtray's 2 asked
   // (-0.09, 0.34), 2.0 mm, and the stack asked there, laid on the player's second pile, 10.4 mm. Before and after
   // are in that commit's diff of this list.
+  // 5 were read again on the commit that lays the player's second pile at T's own spot and turn, the first
+  // alongside it and his roll 9 mm nearer T's (layout.ts, Dec 15, 2026), all asked (-0.09, 0.34): his roll with
+  // 10 mm answers as on the joined top again (299.8 mm nearer the asked place: the pocket by his cards is open);
+  // his glass with no margin 436.0 mm (the pocket between keys and ashtray closed); the stack, on his second pile, 10.4;
+  // the ashtray's two 2.1 and 3.0. Before and after are in that commit's diff of this list.
     const BEFORE: [string, Flat, number, Flat][] = [
     ["keys", [0.44, 0], 0, [0.38186839895571667, -0.042481960407074956]],
     ["keys", [0.44, 0], 0.01, [0.34735730628811534, -0.05743110047531686]],
@@ -723,14 +732,14 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["roll.You.0", [0.3, 0.2], 0, [0.24151466757801987, 0.2205782868939688]],
     ["roll.You.0", [0.3, 0.2], 0.01, [0.23179099399810066, 0.2230549669319405]],
     ["roll.You.0", [-0.09, 0.34], 0, [-0.1337827486841698, 0.32960428368707434]],
-    ["roll.You.0", [-0.09, 0.34], 0.01, [0.1537557941046707, 0.28447421463498723]],
+    ["roll.You.0", [-0.09, 0.34], 0.01, [-0.1440727743641218, 0.3190206036176735]],
     ["roll.You.0", [0, 0.17], 0, [-0.01221236098588686, 0.06974104409505152]],
     ["roll.You.0", [0, 0.17], 0.01, [-0.013455868547401667, 0.059818605918988924]],
     ["glass.You", [0.44, 0], 0, [0.3824426985577829, -0.04157110836494209]],
     ["glass.You", [0.44, 0], 0.01, [0.23755120207284047, 0.043168092589877]],
     ["glass.You", [0.3, 0.2], 0, [0.23551575140225323, 0.22158197587766237]],
     ["glass.You", [0.3, 0.2], 0.01, [0.22611608727568394, 0.22500334858665252]],
-    ["glass.You", [-0.09, 0.34], 0, [-0.2700810540038468, 0.1985368811708731]],
+    ["glass.You", [-0.09, 0.34], 0, [0.14980715115805823, 0.31605150832607004]],
     ["glass.You", [-0.09, 0.34], 0.01, [0.1598441050662004, 0.307107399560547]],
     ["glass.You", [0, 0.17], 0, [0.14455465069042306, 0.20174827497313513]],
     ["glass.You", [0, 0.17], 0.01, [0.1575646831721853, 0.20764798290544792]],
@@ -743,7 +752,7 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["stack", [0.44, 0], 0.01, [0.3455688026188897, -0.04357463667283766]],
     ["stack", [0.3, 0.2], 0, [0.20908782723033387, 0.2039971042391197]],
     ["stack", [0.3, 0.2], 0.01, [0.1990605614613767, 0.20349710558998563]],
-    ["stack", [-0.09, 0.34], 0, [-0.2517501251528011, 0.3489942766831591]],
+    ["stack", [-0.09, 0.34], 0, [-0.2518368876578265, 0.35943763857128935]],
     ["stack", [-0.09, 0.34], 0.01, [-0.11345898839263038, 0.06198799331037064]],
     ["stack", [0, 0.17], 0, [-1.8002307947466105e-17, 0.07199999999999994]],
     ["stack", [0, 0.17], 0.01, [-0.014702191231954582, 0.06199608538122772]],
@@ -767,8 +776,8 @@ describe("the call's answers are the ones every point read gave (B1747, 5)", () 
     ["ashtray", [0.44, 0], 0.01, [0.2916022800619109, -0.07875351876060213]],
     ["ashtray", [0.3, 0.2], 0, [0.2088298482199462, 0.2183576530199798]],
     ["ashtray", [0.3, 0.2], 0.01, [0.21214421637129077, 0.097499457157606]],
-    ["ashtray", [-0.09, 0.34], 0, [-0.15293751328925007, 0.18315654485772923]],
-    ["ashtray", [-0.09, 0.34], 0.01, [-0.16145246378231462, 0.17370043469859262]],
+    ["ashtray", [-0.09, 0.34], 0, [-0.15429081663733507, 0.18478823853810372]],
+    ["ashtray", [-0.09, 0.34], 0.01, [-0.1584786269935029, 0.17353475544401245]],
     ["ashtray", [0, 0.17], 0, [-0.005746953411148756, 0.033120591298434865]],
     ["ashtray", [0, 0.17], 0.01, [-0.00599592215105305, 0.023122333496346237]],
     ["whiskey_bottle", [0.44, 0], 0, [0.3807259190092655, -0.04430105329113353]],
