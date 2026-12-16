@@ -185,6 +185,16 @@ export interface ThingsSlice {
     origin: Vec3; from: Vec3; down: Vec3; rest: Vec3; hand: "right" | "left";
     /** True while no place on the felt is clear for it: he holds it out at `rest` from downTick to restTick. `back`: not taken, he took it back. */
     held: boolean; back: boolean; slid: boolean; given: boolean;
+    /**
+     * The tick it starts up from `origin` (it stands there from `madeTick`, for his hand to come to it first; the
+     * lead's B8247). `backFrom`: where its middle was on `restTick` when he took it back (null before). `awayTick`:
+     * the tick it is put away below the rim, known from the tick he starts back (null before). `givenTick`: the
+     * tick the table saw it out of his hand, the player's (null before). `ended`: why the hold ended: its time
+     * was up, the deal started, or a move of the game took his hand.
+     */
+    riseTick: number; backFrom: Vec3 | null; awayTick: number | null; givenTick: number | null; ended: "time" | "deal" | "game" | null;
+    /** On the way back: the tick it is over `origin` again (level from `backFrom`), and the tick it is down at `origin`; it stands there to `awayTick`. Null before. */
+    backOverTick: number | null; backDownTick: number | null;
   };
   /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
   handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number; /** The hand's velocity in each of its last few ticks, newest last: what a throw is read from. (Added by table_builder_twenty, ruling B356.) */ moved?: Vec3[] }>;

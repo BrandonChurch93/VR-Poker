@@ -18,8 +18,9 @@
 // nearest the player's left hand first. No pile and no thing is moved for it, and it never goes by the floor.
 //
 // THE WAY, a closed form of the tick (`vinceBowlPoseAt`), kept whole in `world.things.vinceBowl`:
-//   madeTick .. fromTick   it comes up from `origin` (below the rim at Vince's right, outside the table's
-//                          edge) straight up to `from` (over the rail and over a stack of fourteen), eased.
+//   madeTick .. riseTick   it stands at `origin` (below the rim at Vince's right, outside the table's edge)
+//                          for `handTicks`: his hand comes to it before it moves (the lead's B8247).
+//   riseTick .. fromTick   it comes straight up to `from` (over the rail and over a stack of fourteen), eased.
 //   WITH A CLEAR PLACE (`held` false):
 //   fromTick .. downTick   carried in a low arc over what lies between to `down` on the felt (cards.ts, pathAt);
 //   downTick .. restTick   pushed over the felt to `rest`, slowing: the stretch landing.ts tested clear. The
@@ -36,6 +37,14 @@
 //                          down and pushed there as above (the ticks of the way are written anew); with
 //                          none he takes it back the way it came and it is out of view again, still his
 //                          (`back` true, where "away"). It is never dropped and never put in a pile.
+//   HIS HAND IS THE GAME'S FIRST (the lead's B8154, B8247): the offer ends early, `ended` says why.
+//   "deal"  the game started a deal while he has it held out or on its way out: set down if a place is clear
+//           now, else taken back the whole way (MEASURED on played nights, seeds 5 and 9: the line starts on
+//           the tick the shuffle starts, the deal 240 ticks later, his look at his cards 531 later).
+//   "game"  a move of the game is his action while the bowl is in his hand (a line said later in a hand):
+//           back below the rim in `gameBackTicks`; and it is not made on a tick a move of the game has his hand.
+//   The way back: restTick (it starts, from `backFrom`) .. backOverTick (over `origin`) .. backDownTick (at
+//   `origin`) .. awayTick (put away; it stands `handTicks` at `origin` first, but for "game").
 import type { SpokenLine, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { config } from "../../core/config";
@@ -45,6 +54,7 @@ import { pathAt, startPath } from "./cards";
 import { halfOf, makeThing, thingById } from "./things";
 import { comeDownOf, firstClear, landingQ, roomAt, LANDING, type Landing, type ServePlace } from "./landing";
 import { hyp2 } from "./hyp";
+import { ACTIONS } from "../sal/puppet/actions";
 
 export const VINCE_BOWL = {
   id: "bowl.Vince",
@@ -66,6 +76,17 @@ export const VINCE_BOWL = {
   /** Seconds it comes up, is carried, and is pushed the last stretch (config.table.serve.pushSeconds). */
   riseSeconds: 0.5,
   carrySeconds: 0.6,
+  /**
+   * Ticks it stands at `origin` before it starts up, and again before it is put away on the way back: his hand
+   * comes to it first (the lead's B8247, Dec 15, 2026. MEASURED by the men's builder on his built arm: his palm
+   * is on it from madeTick + 20; with the rise from madeTick it rose with his palm 187 mm off at +1, 10 at +16).
+   */
+  handTicks: 20,
+  /**
+   * Ticks of the whole way back where a move of the game has taken his hand (the men's bowlhand.ts lets go of it
+   * over 6 of his body's steps from the move's first: 20 ticks of the 24).
+   */
+  gameBackTicks: 16,
   /** The player's left hand over the felt: the places are tried nearest this first. */
   leftHandAt: [-0.22, 0.4] as Flat,
   /** The grid the places are taken from, and how far from Vince's seat a place may be (his arm and his lean). */
@@ -156,14 +177,15 @@ const mix = (a: Vec3, b: Vec3, u: number): Vec3 => [a[0] + (b[0] - a[0]) * u, a[
 /** Where the bowl's middle is while his hand alone moves it: coming up, carried out and held, taken back. Null where cards.ts's way has it. */
 const inHandAt = (way: VinceBowlWay, tick: number): Vec3 | null => {
   if (way.back) {
-    // Back the way it came: level to `from`, then down to `origin`.
-    const k = tick - way.restTick;
-    const carry = way.downTick - way.fromTick;
-    const rise = way.fromTick - way.madeTick;
-    if (k <= carry) return mix(way.rest, way.from, ease(k / Math.max(1, carry)));
-    return mix(way.from, way.origin, ease((k - carry) / Math.max(1, rise)));
+    // Back the way it came, from where it was (`backFrom`): level to over `origin` by backOverTick, then down
+    // to `origin` by backDownTick, where it stands to awayTick (see `takeBack`).
+    const b = way.backFrom ?? way.rest;
+    const over = way.backOverTick ?? way.restTick;
+    const down = way.backDownTick ?? over;
+    if (tick <= over && over > way.restTick) return mix(b, [way.from[0], b[1], way.from[2]], ease((tick - way.restTick) / (over - way.restTick)));
+    return mix([way.from[0], b[1], way.from[2]], way.origin, ease((tick - over) / Math.max(1, down - over)));
   }
-  if (tick <= way.fromTick) return mix(way.origin, way.from, ease((tick - way.madeTick) / Math.max(1, way.fromTick - way.madeTick)));
+  if (tick <= way.fromTick) return mix(way.origin, way.from, ease((tick - way.riseTick) / Math.max(1, way.fromTick - way.riseTick)));
   if (!way.held) return null;
   if (tick <= way.downTick) return mix(way.from, way.rest, ease((tick - way.fromTick) / Math.max(1, way.downTick - way.fromTick)));
   return [way.rest[0], way.rest[1], way.rest[2]];
@@ -231,17 +253,61 @@ const start = (world: World, line: SpokenLine, tick: number, clock: ClockNumbers
   const from = vinceBowlFrom();
   const rise = ticksOf(VINCE_BOWL.riseSeconds, clock);
   const carry = ticksOf(VINCE_BOWL.carrySeconds, clock);
+  const up = tick + VINCE_BOWL.handTicks;
   const landing = firstClear(things.list, kind, vinceBowlPlaces(), () => from).landing;
   const t = makeThing(things, VINCE_BOWL.kind, origin, { id: VINCE_BOWL.id, q: landingQ(0), owner: null, where: "air", data: { vinceBowl: true } });
   const hold = vinceBowlHold();
   const way: VinceBowlWay = {
-    id: t.id, lineStart: line.startTick, madeTick: tick, fromTick: tick + rise, downTick: tick + rise + carry, letGoTick: VINCE_BOWL.never,
-    restTick: tick + rise + carry + ticksOf(VINCE_BOWL.holdSeconds, clock),
+    id: t.id, lineStart: line.startTick, madeTick: tick, fromTick: up + rise, downTick: up + rise + carry, letGoTick: VINCE_BOWL.never,
+    restTick: up + rise + carry + ticksOf(VINCE_BOWL.holdSeconds, clock),
     origin, from, down: hold, rest: hold, hand: VINCE_BOWL.hand, held: true, back: false, slid: false, given: false,
+    riseTick: up, backFrom: null, awayTick: null, givenTick: null, ended: null, backOverTick: null, backDownTick: null,
   };
   things.vinceBowl = way;
-  if (landing) setDown(t, way, landing, from, tick, tick + rise, clock);
+  if (landing) setDown(t, way, landing, from, tick, up + rise, clock);
   else inHand(t, hold, tick, clock);
+};
+
+/** Is a move of the game Vince's action on this tick: his hand is the move's (the men's bowlhand.ts reads the same). */
+const gameHasHisHand = (world: World): boolean => {
+  const man = world.men?.Vince as { action?: unknown } | undefined;
+  return typeof man?.action === "string" && ACTIONS[man.action]?.kind === "game";
+};
+/** Did the game start a deal on this tick: his cards come, and his look at them is a move of the game. */
+const dealStarts = (world: World): boolean => {
+  const list = world.game?.happenings;
+  if (!Array.isArray(list)) return false;
+  for (const h of list) if (h && (h as { kind?: unknown }).kind === "deal_started") return true;
+  return false;
+};
+/**
+ * He takes it back from where it is, starting on this tick: on a way that only waits, its place written each
+ * tick. `why` "game": a move of the game has his hand already, and it is back below the rim in `gameBackTicks`.
+ */
+const takeBack = (world: World, t: Thing, way: VinceBowlWay, tick: number, clock: ClockNumbers, why: "time" | "deal" | "game"): void => {
+  const at = vinceBowlPoseAt(world, tick) ?? [t.p[0], t.p[1], t.p[2]];
+  if (!way.held) {
+    // carried toward a clear place on cards.ts's way: that way ends here
+    inHand(t, at, tick, clock);
+    delete t.data.pathFly;
+    delete t.data.pathSlide;
+    delete t.data.landX;
+    delete t.data.landZ;
+    delete t.data.arc;
+    way.held = true;
+    way.letGoTick = VINCE_BOWL.never;
+  }
+  way.back = true;
+  way.ended = why;
+  way.backFrom = [at[0], at[1], at[2]];
+  way.restTick = tick;
+  // The ticks of each part: level to over `origin` (none from over it), down, and standing there for his hand.
+  const level = hyp2(at[0] - way.from[0], at[2] - way.from[2]) > 1e-6 ? ticksOf(VINCE_BOWL.carrySeconds, clock) : 0;
+  const down = ticksOf(VINCE_BOWL.riseSeconds, clock);
+  const k = why === "game" ? Math.min(1, VINCE_BOWL.gameBackTicks / (level + down)) : 1;
+  way.backOverTick = tick + Math.round(level * k);
+  way.backDownTick = tick + Math.max(Math.round(level * k) + 1, Math.round((level + down) * k));
+  way.awayTick = way.backDownTick + (why === "game" ? 0 : VINCE_BOWL.handTicks);
 };
 
 /** One tick of Vince's bowl: made at E4.08, brought up, slid over or held out, the player's once given. Before the paths are stepped. */
@@ -250,7 +316,8 @@ export const stepVinceBowl = (world: World, tick: number, clock: ClockNumbers): 
   let way = things.vinceBowl;
   if (!way) {
     const line = vinceBowlLine(world, tick);
-    if (!line || thingById(things, VINCE_BOWL.id)) return;
+    // (not on a tick a move of the game has his hand: it is made on the first tick of the line it has not)
+    if (!line || thingById(things, VINCE_BOWL.id) || gameHasHisHand(world)) return;
     start(world, line, tick, clock);
     way = things.vinceBowl;
     if (!way) return;
@@ -262,21 +329,32 @@ export const stepVinceBowl = (world: World, tick: number, clock: ClockNumbers): 
     // Its way is over (it lies at its place), or the player's hand took it out of the air or out of his hand: it is the player's.
     t.owner = "You";
     way.given = true;
+    way.givenTick = tick;
     return;
   }
-  if (way.held && !way.back && tick >= way.restTick) {
+  // HIS HAND IS THE GAME'S FIRST (the lead's B8154 and B8247). A move of the game has his hand: the bowl in it
+  // goes back below the rim at once, in `gameBackTicks`. (Set down and pushed on the felt it lies and slides on.)
+  const carried = way.held || tick < way.downTick;
+  if (!way.back && carried && gameHasHisHand(world)) takeBack(world, t, way, tick, clock, "game");
+  // The deal has started: his cards come and he will look at them. Held out, the offer ends here with time to
+  // spare (MEASURED on the played nights of seeds 5 and 9: the deal starts 240 ticks after the line, his look
+  // at his cards 531 after): set down where it is clear now, or taken back the whole way.
+  const over = way.held && !way.back && (tick >= way.restTick ? "time" : tick >= way.downTick && dealStarts(world) ? "deal" : null);
+  if (over) {
     // Held out and not taken: the table once more; set down where it is clear now, or taken back.
     const landing = firstClear(things.list.filter((o) => o !== t), kindOf(VINCE_BOWL.kind), vinceBowlPlaces(), () => way!.rest).landing;
-    if (landing) setDown(t, way, landing, [way.rest[0], way.rest[1], way.rest[2]], tick, tick, clock);
-    else way.back = true;
-  }
+    if (landing) {
+      way.ended = over;
+      setDown(t, way, landing, [way.rest[0], way.rest[1], way.rest[2]], tick, tick, clock);
+    } else takeBack(world, t, way, tick, clock, over);
+  } else if (!way.back && way.held && tick < way.downTick && dealStarts(world)) takeBack(world, t, way, tick, clock, "deal");
   const at = inHandAt(way, tick);
   if (at) {
     // In his hand: the waiting point of its way, which `stepPaths` puts it at on this tick.
     t.data.waitX = at[0];
     t.data.waitY = at[1];
     t.data.waitZ = at[2];
-    if (way.back && tick >= way.restTick + (way.downTick - way.madeTick)) {
+    if (way.back && way.awayTick !== null && tick >= way.awayTick) {
       // Back below the rim: out of view again, still his.
       t.data.path = false;
       t.where = "away";
