@@ -257,3 +257,7 @@
 ## 7:22 PM Dec 15: n40 run
 - MEASURED: n40 6f608b00b99e: files 187, exit 0 179; tests passed 1077, failed 11, skipped 0, todo 0, expected fail 35; red files so far: men.pacestep scene.donnie.mouth-inside scene.sal.b2701-iris-lower-arc.browser scene.sal.eyewhite-film.browser scene.sal.lip-rim scene.sal.lid-rim.browser scene.sal.lower-lip-step.browser scene.sal.rough-lid-dots-and-crease 
 - n40 run: 187 of 605 files, 179 exit 0
+
+## 7:40 PM Dec 15: n40 run
+- MEASURED: n40 6f608b00b99e: files 227, exit 0 217; tests passed 1243, failed 14, skipped 0, todo 0, expected fail 40; red files so far: men.pacestep scene.donnie.mouth-inside scene.sal.b2701-iris-lower-arc.browser scene.sal.eyewhite-film.browser scene.sal.lip-rim scene.sal.lid-rim.browser scene.sal.lower-lip-step.browser scene.sal.rough-lid-dots-and-crease world.donnie.eyewhite world.donnie.forehead-r240.browser 
+- n40 run going
