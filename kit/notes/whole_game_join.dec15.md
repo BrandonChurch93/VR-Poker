@@ -398,3 +398,8 @@
 - MEASURED seed 1, rough and film, by the hands' own push: left wrist bone longest step 24.0 mm a tick, 1.3 mm of movement touch to let go; nearest left-hand bone 7.4 mm outside the glass's wall (bones, not skin); right hand as before (24.2 mm, 9.3 mm, 53.7 mm).
 - MEASURED: men.salslideback 5 of 5 on the lead's tip and on the stage; neighbours pass but scene.sal.serve row 7 (red before too).
 - STATED: A12.04 is scoped to the real refill; hands.jacket.vince is the lead's. Skin against the glass UNKNOWN; a real headset UNKNOWN.
+
+## 2:57 AM Dec 16: A12.04 measured on the lead tip b36a6909d, B8415 read
+- MEASURED seed 1987, touch step 9, rough and film: palm middle 7 mm before the jacket face from the eyes, 0 of 20 stacks behind it; a wrist offset of about 73 mm (60 back, 30 up, 30 to his left) puts the palm 92 mm and all 20 stack points 88 mm or more behind the face (ray search, 252 offsets).
+- MEASURED: tests/men.storyjacket row "every stack lies" reads 19 at end+2 on this tip because the ante takes one stack at end+1 (all 20 lie at end+1); row to be restated, not loosened.
+- STATED next: new module src/scenes/men/jacketreach.ts, one hook in the top up road; then draw, exchanges, shows (B8415).
