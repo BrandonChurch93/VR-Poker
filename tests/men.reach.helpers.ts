@@ -11,7 +11,7 @@ import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/
 import { PUSH_KINDS, PUSH_STEPS, registerReach, TOP, type Reach } from "../src/scenes/men/reach";
 import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
 import { forgetNoSteps, noSteps } from "../src/scenes/table/handsteps";
-import { TABLE } from "../src/scenes/table/layout";
+import { pileSpots, TABLE } from "../src/scenes/table/layout";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
 import { readTheList } from "../src/sound/testing/listread";
@@ -419,6 +419,30 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
 
 const mm = (x: number): string => (x * 1000).toFixed(1);
 
+// B9046: the ordinary clip key remains [3,16]. A six-deep column on
+// Vince's right rail has one additional contact, not a second push.
+// Read geometry and observed steps independently of the production solver.
+const wrongTouches = (rows: readonly StackRow[]) => {
+  const [x, z] = pileSpots("Vince")[2]!.at;
+  const k = config.clock.tickHz / config.clock.puppetStepHz;
+  const rail = (r: StackRow) => Math.hypot(r.from[0]! - x, r.from[2]! - z) <= 0.045;
+  return rows.filter(r => {
+    const [name, step] = r.drawnAtTouch.split("@");
+    if (r.man !== "Vince" || r.kind !== "raise" || r.variant !== 1 || r.of !== 6 || !rail(r)) {
+      return !PUSH_STEPS[name!]?.some(([touch]) => touch === Number(step) || r.touch === r.first);
+    }
+    const group = rows.filter(o => o.man === r.man && o.since === r.since && o.first === r.first);
+    if (group.length !== 6 || new Set(group.map(o => o.id)).size !== 6 ||
+        new Set(group.map(o => o.nth)).size !== 6 || !group.every(o => rail(o) && o.of === 6 && o.kind === "raise" &&
+          o.variant === 1 && Number.isInteger(o.nth) && o.nth >= 0 && o.nth < 6 &&
+          Math.abs(o.from[1]! - TABLE.feltY - TABLE.railRise - (5.5 - o.nth) * 0.006) < 1e-6)) return true;
+    const first = group.find(o => o.nth === 0)!;
+    const required = r.nth < 3 ? 3 : 5;
+    return r.drawnAtTouch !== "vince.action.raise.2@" + required ||
+      r.touch !== first.touch + (required - 3) * k || r.letGo !== first.touch + (16 - 3) * k || r.movedBefore !== 0;
+  }).length;
+};
+
 /** The sums of some nights for one man, as lines to print and numbers to hold to. */
 export const sumOf = (who: Man, nights: readonly NightMeasure[]) => {
   const mine = nights.flatMap((n) => n.rows.filter((r) => r.man === who));
@@ -448,10 +472,7 @@ export const sumOf = (who: Man, nights: readonly NightMeasure[]) => {
     aloneMedian: alone[alone.length >> 1] ?? 0,
     aloneMost: alone[alone.length - 1] ?? 0,
     aloneTicksMost: most((r) => r.aloneTicks),
-    notAtTouchStep: got.filter((r) => {
-      const [name, step] = r.drawnAtTouch.split("@");
-      return !PUSH_STEPS[name!]?.some(([touch]) => touch === Number(step) || r.touch === r.first);
-    }).length,
+    notAtTouchStep: nights.reduce((n, night) => n + wrongTouches(night.rows.filter(r => r.man === who && r.steps === "hand" && r.padTouch >= 0)), 0),
   };
   const byClip = new Map<string, number>();
   for (const r of got) byClip.set(r.drawnAtTouch, (byClip.get(r.drawnAtTouch) ?? 0) + 1);
