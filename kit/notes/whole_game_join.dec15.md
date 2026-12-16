@@ -489,3 +489,6 @@
 
 ## 6:41 AM Dec 16: Sal cash pushed
 scratch/whole-game-salcash-on-e d6044c484c + f15ac0320c on E 6d1c26d881. men.salcash 12 pass; salpot 1 of 4 and endsbyhands 6 of 14 red on E alike. PLAYED.md cites line numbers: remake after any man.ts or system.ts edit. Mail 2043 sent. Next: Donnie cash B8605.
+
+## 6:55 AM Dec 16: Donnie cash written, B8627 fallback taken
+Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in donnie man.ts (men yes), tests/men.donniecash 12 pass, tsc 0; uncommitted while related tests finish. B8627: build agent/b8627-game from 26956e550b: 189484934a16 (holds 1dcce256a; that one alone conflicts in 5 files, predates E), Sal cash f15ac0320c, Donnie cash, 0118876ec, 57e17b96b47a. B8623: endsbyhands is mine for the price cases, separate commit.
