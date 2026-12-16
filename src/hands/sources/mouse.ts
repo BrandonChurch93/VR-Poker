@@ -9,6 +9,7 @@
 // and what move was made are decided by the hands system and the move reader, as for any source.
 import type { ShowcaseConfig } from "../../core/config";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
+import { places as roomPlaces, shell as roomShell } from "../../scenes/room/layout";
 import { bareSpotNear } from "../bare";
 import { READ_CARD_HOLDS, carriedAt, chainGripFor, gripFor, isAimed, isBrought, isFlatCore, workedBy } from "../grips";
 import keys from "../mouse-keys.json";
@@ -308,6 +309,21 @@ export const DROP_IN = { overM: 0.012, uprightCos: 0.95 } as const;
 export const DROPPED_KINDS: readonly string[] = ["quarter", "peanut"];
 export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut", "quarter", "glass"];
 export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
+/** The pub dartboard's round face as the room draws it (src/scenes/room/layout.ts): middle, radius and face z. */
+const DARTBOARD_FACE: { at: Vec3; radius: number; faceZ: number } = (() => {
+  const row = roomPlaces.find((p) => p.id === "dartboard") as { at?: readonly number[]; size?: readonly number[] } | undefined;
+  const at: Vec3 = row?.at ? [row.at[0]!, row.at[1]!, row.at[2]!] : [-0.465, 1.75, roomShell.zBack + 0.015];
+  return { at, radius: row?.size ? row.size[0]! / 2 : 0.252, faceZ: at[2] + (row?.size ? row.size[2]! / 2 : 0.015) };
+})();
+/**
+ * A DART THROWN AT THE PUB DARTBOARD FROM THE SEAT (B9187): the board stands on the back wall (z = -1.97, y = 1.75),
+ * ~2.6 m across the room and ~0.5 m above the shoulder, so a stroke capped at STROKE.mostSpeed (3.25 m/s) cannot
+ * physically reach it under g = 9.81 m/s^2. When a held dart is let go with the pointer ray on the board's round
+ * face, the hand draws back inside the arm and throws along the discrete-substep ballistic arc to the exact aimed
+ * spot on the face. Nothing is placed or forced: the dart flies and sticks (or misses) by the table's and shop's own
+ * rules. Checked before manPointed so aiming at the board's face is not captured by Sal's wide AIM.nearM cone.
+ */
+export const BOARD_THROW = { aheadM: 0.14, upM: 0.14, flatSpeed: 7.2, maxSpeed: 10, air: 0.02 } as const;
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the
 // nearer hand (B1286, 1) and the way in to a standing thing (B1307, 4) are new. It goes on in the page when the
@@ -1994,10 +2010,50 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    * the arm; the pointer on no man, or the thing not one of these, the button's up lays it as before.
    */
   const THROW = { aheadM: 0.34, underM: 0.05, chestM: 0.25, more: 1.08, g: 9.81 } as const;
+  /** Where the pointer's ray meets the pub dartboard's round face, or null when the pointer is off the board. */
+  const boardPointed = (): Vec3 | null => {
+    const d = ray();
+    if (!(d[2] < -1e-6)) return null;
+    const t = (DARTBOARD_FACE.faceZ - headAt[2]) / d[2];
+    if (!(t > 0)) return null;
+    const at: Vec3 = [headAt[0] + d[0] * t, headAt[1] + d[1] * t, DARTBOARD_FACE.faceZ];
+    return Math.hypot(at[0] - DARTBOARD_FACE.at[0], at[1] - DARTBOARD_FACE.at[1]) <= DARTBOARD_FACE.radius ? at : null;
+  };
   const thrownAt = (world: Readonly<World>, side: HandSide, h: Hand): { back: HandPose; step: Vec3 } | null => {
     if (h.mode !== "carry") return null;
     const shape = held(world, h);
     if (!shape || !isThrown(shape)) return null;
+    if (shape.kind === "dart") {
+      const boardAt = boardPointed();
+      if (boardAt) {
+        const S = shoulderNow(side, c);
+        const flatFar = Math.hypot(boardAt[0] - S[0], boardAt[2] - S[2]);
+        if (!(flatFar > 1e-6)) return null;
+        const u: Vec3 = [(boardAt[0] - S[0]) / flatFar, 0, (boardAt[2] - S[2]) / flatFar];
+        const mid = add(S, [u[0] * BOARD_THROW.aheadM, BOARD_THROW.upM, u[2] * BOARD_THROW.aheadM]);
+        const held0 = sub(shape.p, h.p);
+        const substeps = c.clock.physicsSubsteps;
+        const dtS = 1 / (hz * substeps);
+        const keep = Math.max(0, 1 - BOARD_THROW.air * dtS);
+        const solve = (from: Vec3): Vec3 => {
+          const D = Math.max(1e-6, Math.hypot(boardAt[0] - from[0], boardAt[2] - from[2]));
+          const M = Math.max(substeps, Math.round((D / BOARD_THROW.flatSpeed) / dtS));
+          const T = M * dtS;
+          const sAir = BOARD_THROW.air > 0 ? (dtS * keep * (1 - keep ** M)) / (1 - keep) : T;
+          const vx = (boardAt[0] - from[0]) / sAir;
+          const vz = (boardAt[2] - from[2]) / sAir;
+          const vy = (boardAt[1] - from[1]) / T + 0.5 * THROW.g * (M + 1) * dtS;
+          return [vx / hz, vy / hz, vz / hz];
+        };
+        let step = solve(add(mid, held0));
+        const releaseOf = (st: Vec3): Vec3 => add(mid, scale(st, STROKE.ticks - (STROKE.ticks + 1) / 2));
+        step = solve(add(releaseOf(step), held0));
+        const back = sub(mid, scale(step, (STROKE.ticks + 1) / 2));
+        const to = add(back, scale(step, STROKE.ticks + 1));
+        if (len(step) * hz > BOARD_THROW.maxSpeed || dist(back, S) > ARM_FULL_M - 1e-6 || dist(to, S) > ARM_FULL_M - 1e-6) return null;
+        return { back: { p: tidy3(back), q: h.q, pinch: h.pinch, curl: h.curl }, step: tidy3(step) };
+      }
+    }
     const man = manPointed(world);
     if (man === null) return null;
     // his chest: under his eyes of the layout, over his seat (his head as drawn leans out over the felt when he serves)
