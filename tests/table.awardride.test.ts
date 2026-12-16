@@ -899,6 +899,10 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       console.log(`AWARDRIDE OWN BREAK PAIRS: stack-pair ticks read ${ownPairsRead} (both shown), of them one over another a stack's height or more apart ${ownPairsOver}; one in another among the stacks of one own break: both riding in his grip ${ownPairsGrip.length} (the hand's, printed)${ownPairsGrip.length ? `: ${ownPairsGrip.slice(0, 6).join("; ")}` : ""}; AFTER A LET GO OR BEFORE A TOUCH ${ownPairsFree.length} (the table's, asked)${ownPairsFree.length ? `: ${ownPairsFree.slice(0, 12).join("; ")}` : ""}`);
       console.log(`AWARDRIDE OWN BREAK EXCHANGES: own breaks with the table's mark judged ${breaks.length}${breaks.length === 0 ? " (NOTHING WAS JUDGED: no reach registered an own break in this run; that is no pass)" : ""}; faults ${ownFaults.length}${ownFaults.length ? `: ${ownFaults.join(" | ")}` : ""}`);
     }
+    // NOT HIDDEN (the lead's B9212: "do not hide the two unregistered events"): a roll taken out of a man's money
+    // with no hand's move for it is asked softly too. It is the table's old way, and no piece of it is on either
+    // route above: it is red here until a giver's owner registers its shape, or the lead rules it otherwise.
+    expect.soft(ownGone.filter((g) => !g.marked).map((g) => `${g.id} out of ${g.seat}'s money on tick ${g.tick}: ${g.made.length} stacks made, no hand's move registered for it`), "rolls a man breaks himself that the table has no hand's move for (unregistered: OPEN, B9172, B9212)").toEqual([]);
     expect.soft(ownFaults, "a man's own break with the table's mark that is not the owner's own stationary, exact exchange (B9160)").toEqual([]);
     expect.soft(ownPairsFree, "stacks of one own break drawn in one another after a let go or before a touch (B9172)").toEqual([]);
     expect(cutOff.map((p) => `pushed ${p.tick} to ${p.to.join(",")}`), "pots of the run not judged when its tail ends").toEqual([]);
