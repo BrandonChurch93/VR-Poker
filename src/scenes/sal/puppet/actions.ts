@@ -459,7 +459,12 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   "slide stacks back": {
     kind: "game",
     seconds: fixed(low(P.manMove) * 0.9),
+    // One way; two performances by what goes back (the built dealer's): the player's extra, marked in the args
+    // (respond.ts; number 0, as it was), and money the pot gives back to a man (number 1: his one right hand
+    // carries it, built/back.ts). No stream is read for it.
     variants: 1,
+    byArgs: 2,
+    variantOf: (args) => (args[1] === "extra" ? 0 : 1),
     look: "arg0",
     keys: (_v, args) => [
       { at: 0.35, R: R("pot", 0.03), holdR: "stack", mark: "grab" },

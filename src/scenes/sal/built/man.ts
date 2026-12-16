@@ -31,6 +31,7 @@ import { actFor, playingPose, HOME_PERFORMANCE, performanceAt, playedFor, stepTi
 import { DRAW_PICK, DRAW_UP, drawPacket, throwShare, type DrawStroke } from "../draw";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
+import { backHoldAt } from "./back";
 import { makePayArm, payHoldAt } from "./pay";
 import { makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
@@ -1857,7 +1858,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const touchesMoney = s.action === "push a bet" || s.action === "pull in the pot" || s.action === "lose";
     // The payment his hand is on, if any (./pay.ts; his ante, call and raise as his bet): asked once a draw, by
     // his body's last whole step. While it is, the lift reads a way's share as his body steps, as below.
-    const payNow = payArm ? payHoldAt((safeWorld as { things?: { list?: readonly Thing[] } }).things?.list, safeTick - sinceBodyStep(safeTick, s.actionSince, k), k) : null;
+    const payList = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
+    const payStep = safeTick - sinceBodyStep(safeTick, s.actionSince, k);
+    // Or the stack that comes back out of the pot under his hand (./back.ts; the lead's B8454).
+    const payNow = payArm ? (payHoldAt(payList, payStep, k) ?? backHoldAt(payList, payStep, k)) : null;
     // His money on a way to or from his place (the lead's B2905 (A); moneyway.ts): the lift reads a thing that is
     // coming from the tick its path begins, at the place it will stand, and one that left where it stood, each by
     // its share of the path's ticks. With none on a way the top is the standing money's, as it was.

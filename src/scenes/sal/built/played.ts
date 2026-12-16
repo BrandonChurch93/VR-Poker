@@ -120,6 +120,14 @@ export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> =
   // The pot by whom it goes to (puppet/actions.ts, `byArgs`): 0 the player and himself, 1 the man on his left
   // (Donnie), 2 the man on his right (Vince). One way in the puppet; the argument picks, nothing is drawn.
   "push the pot": POT_TO.map((_to, v) => `sal.action.push-the-pot.${v + 1}`),
+  // A stack that comes back out of the pot, to a seat or to himself: his right hand goes out to it where it lies
+  // on the heap (./back.ts; the lead's B8454). MEASURED on the body file (rough): his right shoulder is 699 to
+  // 717 mm from the heap's middle in number 2 (his right shoulder comes forward), 767 to 786 mm in number 1 and
+  // 741 to 771 mm in the pull's three; his arm and fingers are 737.6 mm long. So number 2 plays for both.
+  // Money that comes back from the pot (built/back.ts): the one performance of the file that brings his right
+  // shoulder within his arm's length of the pot's heap. The player's extra (number 0) plays what it played.
+  "slide stacks back": ["sal.action.push-the-pot.1", "sal.action.push-the-pot.2"],
+  "take stacks back": ["sal.action.push-the-pot.2"],
   // The ante by the hand it opens (puppet/actions.ts, `byArgs`): the file's three in turn, hand 1 the first.
   "call the ante": ANTE_HOW.map((_how, v) => `sal.action.call-the-ante.${v + 1}`),
   // His body's turn to the seat whose turn begins (puppet/actions.ts, `byArgs`, `inRest`; respond.ts, turn_started).
