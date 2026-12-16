@@ -1,0 +1,28 @@
+timestamp_mt: Wed Dec 16 05:00:09 MST 2026
+commit: 60f96dceacf813930e6e672b2b309ab5ade38924
+git_status_before: []
+command: npx vitest run tests/room.shaders.test.ts
+---
+
+ RUN  v4.1.12 /dev/shm/b8202_capture
+
+[warn] `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every rough room program with walls visibly drawn
+[room.shaders] tier=rough compiled=128 linked=64 shaderErrors=0 consoleShaderErrors=0 wallRgb=[117,84,60]
+
+stdout | tests/room.shaders.test.ts > room WebGL2 shader compile and link check (M178) > compiles and links every film room program with walls visibly drawn
+[room.shaders] tier=film compiled=208 linked=104 shaderErrors=0 consoleShaderErrors=0 wallRgb=[116,83,59]
+
+ ✓  browser  tests/room.shaders.test.ts (2 tests) 80152ms
+     ✓ compiles and links every rough room program with walls visibly drawn  21722ms
+     ✓ compiles and links every film room program with walls visibly drawn  58427ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  12:00:10
+   Duration  81.02s (transform 98ms, setup 0ms, import 661ms, tests 80.15s, environment 0ms)
+
+---
+git_status_after: []
+exit_code: 0
+finished_mt: Wed Dec 16 05:01:32 MST 2026
