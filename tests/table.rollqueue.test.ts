@@ -307,6 +307,57 @@ describe("a roll broken while the dealer is in another action waits for his 'bre
     expect(census()).toEqual({ rollsHis: 1, rollsBroken: 1, rollThings: 2 });
   });
 
+  it("7. A LONG ACTION (the men's stood break, 400 ticks): no stack of the change is out in the world while it is not drawn; each lies in the world on the tick the drawing lands it", () => {
+    for (const len of [LEN, 400]) {
+      const { world, step, man, rolls, counts, now } = night();
+      const grab = Math.round(0.3 * len);
+      const swap = Math.round(0.55 * len);
+      const release = Math.round(0.82 * len);
+      const slow: StepsGiver = (move) => {
+        if (move.action !== ROLL_ACTION) return null;
+        const [touch, letGo] = move.kind === "roll_in" ? [move.actionSince + grab, move.actionSince + swap] : [move.actionSince + swap, move.actionSince + release];
+        if (move.kind === "roll_in") return { touch, letGo, holdAt: (t) => { const u = Math.min(1, Math.max(0, (t - touch) / (letGo - touch))); return [move.from[0] + (HAND[0] - move.from[0]) * u, move.from[1] + (HAND[1] - move.from[1]) * u, move.from[2] + (HAND[2] - move.from[2]) * u]; } };
+        return { touch, letGo, holdAt: (t) => { const u = Math.min(1, Math.max(0, (t - touch) / (letGo - touch))); return [HAND[0], HAND[1] + 0.006 * move.nth, HAND[2] + 0.06 * u]; } };
+      };
+      takeAway.push(registerHandSteps(DEALER, slow));
+      const roll = rolls[0]!;
+      const F = now();
+      const since = F + 3;
+      const made = breakRoll(world.things, "You", F, clock);
+      const after = counts();
+      let off = 0;
+      let unseenOut = 0;
+      let firstOut = -1;
+      const lies = new Map<string, number>();
+      const drawnLies = new Map<string, number>();
+      for (let k = 0; k < len + 200; k++) {
+        const stepped = now();
+        if (stepped === since) man(ROLL_ACTION, since, since + len, []);
+        if (stepped === since + len) man("idle", since + len, since + len + 600, []);
+        step();
+        const tick = stepped + 1;
+        const c = counts();
+        if (c.you !== after.you || c.pot !== after.pot) off++;
+        for (const t of made) {
+          const d = drawnOf(world, t, tick);
+          // Out in the world (not in his hand) and not drawn, after the stamp is written.
+          if (stepped > since && t.where !== "man" && d.hidden) unseenOut++;
+          if (firstOut < 0 && t.where !== "man") firstOut = tick;
+          if (!lies.has(t.id) && t.where === "table" && t.data.path !== true) lies.set(t.id, tick);
+          if (!drawnLies.has(t.id) && (d.part === "world" || d.part === "landed") && !d.hidden) drawnLies.set(t.id, tick);
+        }
+      }
+      const gaps = made.map((t) => Number(lies.get(t.id)) - Number(drawnLies.get(t.id)));
+      console.log(`ROLLQUEUE 7 (CONSTRUCTED), his action ${len} ticks: the change's touch +${since + swap - F}, let go +${since + release - F}; stack-ticks out in the world and not drawn ${unseenOut}; lying in the world +${made.map((t) => Number(lies.get(t.id)) - F).join(", +")}; drawn lying +${made.map((t) => Number(drawnLies.get(t.id)) - F).join(", +")}; the roll ${roll.where}; ticks with counts off ${off}`);
+      expect(unseenOut).toBe(0);
+      expect(gaps.every((g) => Math.abs(g) <= 1)).toBe(true);
+      expect(off).toBe(0);
+      expect(roll.where).toBe("away");
+      expect(made.filter((t) => t.where === "table" && t.data.path !== true && t.owner === "You" && moneySpotOf(t) === "pile").length).toBe(WORTH);
+      void firstOut;
+    }
+  });
+
   it("6. THE ORDINARY CASES ARE AS THEY WERE: he begins within a puppet step (no wait is marked); he begins nothing and nothing is to come (alone within a puppet step)", () => {
     for (const begins of [true, false]) {
       const { world, step, man, rolls, now } = night();

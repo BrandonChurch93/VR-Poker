@@ -19,6 +19,8 @@
 // game's tick (its spot is "gone" from then), so no count and no owner changes by this.
 import type { Thing } from "../../core/world";
 import { pathEnd } from "./cards";
+import { config } from "../../core/config";
+import { landingTickOf } from "./handsteps";
 import { stepsOnMove } from "./onmove";
 
 export const endRollWaysWithHand = (list: readonly Thing[], tick: number): void => {
@@ -69,5 +71,40 @@ export const holdRollWaysWhileQueued = (list: readonly Thing[], tick: number): v
     t.v = [0, 0, 0];
     t.where = "man";
     d.pathT0 = tick + 2;
+  }
+};
+
+/**
+ * THE CHANGE OF A BROKEN ROLL IS IN HIS HAND IN THE WORLD UNTIL HIS HAND BRINGS IT (the lead's B8788; the men's
+ * builder's stood break at the player's place, 9:47 AM MT Dec 16, 2026: an action of 400 ticks, the roll's touch
+ * +123, its let go +223, the change after it).
+ * BEFORE: the world's ways of the change began 1, 5, 9 ... ticks after the break and lay in his piles 45 to 62
+ * ticks after it, whatever his hand did; they are drawn by his hand (onmove.ts), hidden until its touch. With his
+ * seated 52 ticks the world lay up to 15 ticks before the drawing did. With 400 the stacks would lie in the
+ * player's piles, in the world and not drawn, for some 170 ticks: money that can be taken and is not seen.
+ * NOW: each tick, a stack of the change that is written with his action (not alone) and has a hand's steps does not
+ * begin its world's way before the tick from which that way ends on the drawn landing (handsteps.ts,
+ * landingTickOf): until then it is in his hand (`where` "man"), as it is before any way of it begins. Never sooner
+ * than its way was to begin. One whose way began before the stamp was written (the first leaves a tick after the
+ * break) is put back in his hand on the stamp's tick. With no steps, or alone, nothing is touched.
+ */
+export const endChangeWaysWithHand = (list: readonly Thing[], tick: number): void => {
+  for (const t of list) {
+    const d = t?.data;
+    if (!d || t.kind !== "stack" || d.mvKind !== "change_out" || d.mvFromHand !== true || d.path !== true) continue;
+    if (typeof d.mvSince !== "number" || d.mvAlone === true) continue;
+    const begun = !(Number(d.pathT0) > tick);
+    if (begun && d.mvKnown !== tick) continue;
+    const on = stepsOnMove(list, t);
+    if (!on || on.alone === true || !(on.steps.letGo < Number.MAX_SAFE_INTEGER)) continue;
+    const long = pathEnd(t) - Number(d.pathT0);
+    const start = landingTickOf(on.move, on.steps, config.clock.tickHz) - long;
+    if (!(start > Number(d.pathT0)) || !(start > tick)) continue;
+    if (begun) {
+      t.p = [Number(d.fromX), Number(d.fromY), Number(d.fromZ)];
+      t.v = [0, 0, 0];
+      t.where = "man";
+    }
+    d.pathT0 = start;
   }
 };
