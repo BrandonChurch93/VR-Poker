@@ -190,6 +190,11 @@ export type Now = Drawn;
  * of its performance; where another begins first, or it ends, he goes over from the pose he was in
  * (src/scenes/men/drawn.ts; the lead's ruling B520 (2)): never a cut to the home pose.
  */
+/** Every performance name of his body's file (seconds.json, `steps`). */
+export const FILE_NAMES: ReadonlySet<string> = new Set(Object.keys((table as unknown as { steps: Record<string, number> }).steps));
+/** What is drawn of him on a tick, read with his file's own names: for his own things' places (src/scenes/men/own.ts). */
+export const ownDrawnAt = (s: Readonly<ManState>, tick: number, k: number): Drawn => drawnAt(BOOK, s, tick, k, FILE_NAMES);
+
 export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, names: ReadonlySet<string>): Now => drawnAt(BOOK, s, tick, k, names);
 
 /** How he came into the performance he is in: the pose before it and its first drawn step (src/scenes/men/drawn.ts, `enteredAt`). */

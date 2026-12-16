@@ -62,13 +62,23 @@ describe("the move carries its man's action's args (HandMove.args)", () => {
     stampMen([alone], man("puff his cigar", 2, 2990, ["long"]), 3000 + WAIT, clock.tickHz, WAIT);
     expect([alone.data.mvAlone, "mvArgs" in alone.data]).toEqual([true, false]);
     expect("args" in moveOf(alone, [0, 0.75, -0.3])!).toBe(false);
-    // As today, a pot stack is the move of "pull in the pot" alone (NAMED): with him doing "push the pot" it is
-    // written with no hand at it, and so with no args. MEASURED, night.first seed 2 to tick 50,000: 8 pots, 129
-    // stacks, none written with "push the pot" (95 with "pull in the pot" and args [], 34 alone).
+    // RESTATED Dec 15, 2026, 10:42 PM MT by the second table's builder (the lead's B8157: "confirm moveargs
+    // checks the new dealer"). It was: "a pot stack is the move of "pull in the pot" alone: with him doing "push
+    // the pot" it is written with no hand at it, and so with no args" ([ "pull in the pot", true, false ]), true
+    // of the tree it was written on. Since the lead's B8026 (4 iii) and B8045 the dealer who pushes the pot to
+    // its winner is doing the pot's own action (handsteps.ts, NAMED.pot.own): the stamp is written by "push the
+    // pot", with his hand at it and with his args, and the move gives the args (who wins is args[0]: which of
+    // his three performances plays hangs on it, the reason this file was asked for).
     const pushed = aThing("stack.pot.5");
     stampMove(pushed, { seat: "Sal", kind: "pot", nth: 0, of: 1 }, 3500);
     stampMen([pushed], man("push the pot", 1, 3490, ["You"]), 3500 + WAIT, clock.tickHz, WAIT);
-    expect([pushed.data.mvAction, pushed.data.mvAlone, "mvArgs" in pushed.data]).toEqual(["pull in the pot", true, false]);
+    expect([pushed.data.mvAction, pushed.data.mvAlone, pushed.data.mvArgs, pushed.data.mvSince, pushed.data.mvVariant]).toEqual(["push the pot", undefined, '["You"]', 3490, 1]);
+    expect(moveOf(pushed, [0, 0.75, 0.3])!.args).toEqual(["You"]);
+    // And a pot stamped while he does something that is not the pot's goes alone under the pot's own name, with no args.
+    const idle = aThing("stack.pot.6");
+    stampMove(idle, { seat: "Sal", kind: "pot", nth: 0, of: 1 }, 3600);
+    stampMen([idle], man("puff his cigar", 1, 3590, ["You"]), 3600 + WAIT, clock.tickHz, WAIT);
+    expect([idle.data.mvAction, idle.data.mvAlone, "mvArgs" in idle.data]).toEqual(["pull in the pot", true, false]);
     const bare = aThing("stack.Sal.3");
     stampMove(bare, { seat: "Sal", kind: "raise", nth: 0, of: 1 }, 4000);
     stampMen([bare], man("raise", 1, 4000), 4000, clock.tickHz, WAIT);

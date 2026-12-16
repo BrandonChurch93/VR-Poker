@@ -237,6 +237,12 @@ export const pressReachesAsNow = (port: TablePort, world: Readonly<World>, shape
       port.playerMoney(world).some((m) => m.id === shape.id)));
 /** The mouse's lean (mouseHands, THE LEAN): the farthest the head goes, what it leaves between the shoulder and the place leaned to, its speed, and the head's ball. `mostM` is a stand-in number. */
 export const MOUSE_LEAN = { mostM: 0.45, easyM: 0.5, mPerSecond: 0.7, headM: 0.11 };
+/**
+ * THE PULL OF A HANGING CHAIN BY MOUSE (the lamp's; the lead's B8045, B8138). pointM: how near the pointer's line
+ * passes the handle for a press to be on it. upRad: the hand comes to it from below, its fingers this far up from
+ * level. pastM: how far past the room's own pull the pinch is drawn down, so the pull is made for sure.
+ */
+export const PULL = { pointM: 0.05, upRad: (60 * Math.PI) / 180, pastM: 0.015 };
 
 export const HOVER: { onArm: boolean } = {
   onArm: (() => {
@@ -412,6 +418,40 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    */
   let stepping = false;
   let shapesNow: ThingShape[] | null = null;
+  /**
+   * THE THING IN A MAN'S HAND THE POINTER IS ON (the lead's B8077, B8139): the nearest to the eye of the things the
+   * port says the men hold (TablePort.theirs) that the pointer's line passes within its own size of. It is reached
+   * for and closed on (touch, below), never taken: the hand names no hold, and the table says the contact.
+   */
+  const theirsPointed = (world: Readonly<World>): ThingShape | null => {
+    const d = ray();
+    let best: ThingShape | null = null;
+    let bestT = Number.POSITIVE_INFINITY;
+    for (const shape of port.theirs?.(world) ?? []) {
+      const to = sub(shape.p, headAt);
+      const t = dot(to, d);
+      if (!(t > 0) || t >= bestT) continue;
+      const off = len(sub(to, scale(d, t)));
+      if (off > Math.max(shape.radius, shape.halfHeight, shape.halfLength ?? 0)) continue;
+      best = shape;
+      bestT = t;
+    }
+    return best;
+  };
+  /**
+   * THE HANDLE OF A CHAIN THE POINTER IS ON (the lamp's; TablePort.pulls): the pointer's line passes within
+   * PULL.pointM of it. A press there sends the hand to pinch it and draw it down once (pull, below).
+   */
+  type Pull = NonNullable<ReturnType<NonNullable<TablePort["pulls"]>>>[number];
+  const pullPointed = (world: Readonly<World>): Pull | null => {
+    const d = ray();
+    for (const one of port.pulls?.(world) ?? []) {
+      const to = sub(one.p, headAt);
+      const t = dot(to, d);
+      if (t > 0 && len(sub(to, scale(d, t))) <= PULL.pointM) return one;
+    }
+    return null;
+  };
   const everything = (world: Readonly<World>): ThingShape[] => (stepping ? (shapesNow ??= port.all(world)) : port.all(world));
   const held = (world: Readonly<World>, h: Hand): ThingShape | null => (h.holds ? port.shape(world, h.holds) : null);
   /**
@@ -928,6 +968,45 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: { ...pose, ...closed }, ticks: ticks(0.1), holds: shape.id },
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, 0.012, 0]) }, ticks: ticks(0.1), then: "carry" as Mode }]),
+    ]);
+  };
+  /** The wrist that puts the hand's grip point (the table's, PUSH.grip) on a thing a man holds. */
+  const touchPose = (side: HandSide, shape: ThingShape): HandPose => {
+    const g = graspPose(side, c, shape);
+    return { ...g, p: wristFor(g.q, PUSH.grip, shape.p), pinch: 0, curl: CURLS.open };
+  };
+  /** The wrist that puts the pinch on a hanging handle: the hand comes up to it from below, its fingers up and ahead. */
+  const pullPose = (side: HandSide, one: Pull, downM = 0): HandPose => {
+    const S = shoulderNow(side, c);
+    const q = qMul(qAxis([0, 1, 0], Math.atan2(-(one.p[0] - S[0]), -(one.p[2] - S[2]))), qAxis([1, 0, 0], PULL.upRad));
+    return { p: wristFor(q, pinchPointLocal(side), [one.p[0], one.p[1] - downM, one.p[2]]), q, pinch: 0, curl: CURLS.open };
+  };
+  /** One pull of a chain: to the handle, pinched, drawn down past the room's pull, let go; nothing is held. */
+  const pull = (side: HandSide, one: Pull) => {
+    const h = s[side];
+    const at = pullPose(side, one);
+    const pinched = { pinch: 1, curl: CURLS.pinchRest };
+    h.mode = "reach";
+    play(h, [
+      { to: at, ticks: reachTicks(h.p, at.p), lift: 0.03 },
+      { to: { ...at, ...pinched }, ticks: ticks(0.1) },
+      { ticks: ticks(0.1) },
+      { to: { ...pullPose(side, one, one.pullM + PULL.pastM), ...pinched }, ticks: ticks(0.18) },
+      { ticks: ticks(0.1) },
+      { to: pullPose(side, one, one.pullM + PULL.pastM), ticks: ticks(0.12), then: "free" },
+    ]);
+  };
+  /** The reach for a thing in a man's hand: there, closed on it, held closed a moment, opened; nothing is held. */
+  const touch = (side: HandSide, shape: ThingShape) => {
+    const h = s[side];
+    const pose = touchPose(side, shape);
+    const closed = closedFor(gripFor(side, shape));
+    h.mode = "reach";
+    play(h, [
+      { to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 },
+      { to: { ...pose, ...closed }, ticks: ticks(0.1) },
+      { ticks: ticks(0.3) },
+      { to: pose, ticks: ticks(0.12), then: "free" },
     ]);
   };
   /** A thing of his own that lies at rest on the table and comes back by the stroke in reverse when it lies past the reach (the lead's B1347, 1). */
@@ -1469,7 +1548,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const o = s[s.lent];
         if (h.holds === null && h.mode === "free" && h.line.length === 0 && o.holds === null && o.mode === "free" && o.line.length === 0) by = s.lent;
       }
-      if (!shape) s.looking = true;
+      // A THING IN A MAN'S HAND (his fan, his glass): the empty hand goes to it and closes on it where the arm of the
+      // leaned shoulder reaches it, and comes away with nothing; past the arm nothing is done. No hold is asked.
+      const mans = theirsPointed(world);
+      const hangs = pullPointed(world);
+      if (hangs && (!shape || dist(headAt, hangs.p) < dist(headAt, shape.p))) {
+        // the lamp's chain: pulled once where the arm of the leaned shoulder reaches its handle; past it nothing is done
+        if (atEase(side) && dist(pullPose(side, hangs).p, shoulderNow(side, c)) <= ARM_FULL_M) pull(side, hangs);
+      } else if (mans && (!shape || dist(headAt, mans.p) < dist(headAt, shape.p))) {
+        if (atEase(side) && dist(touchPose(side, mans).p, shoulderNow(side, c)) <= ARM_FULL_M) touch(side, mans);
+      } else if (!shape) s.looking = true;
       // past the bound the hand is not sent (B1275, 1; B1286, 2): it stays on its arm, toward the pointer
       else if (!HOVER.onArm || pressReachesAsNow(port, world, shape, by) || from(by, shape) <= (BOUND.on ? BOUND_FULL_M : ARM_FULL_M)) {
         if (by !== side && s.lent === null) s.lent = side;
@@ -1552,7 +1640,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
       } else if (what === "lean") {
         // toward the thing the pointer is on, or the place on the felt it points at; kept while the key is down
-        if (s.leanTo === null) s.leanTo = pointed(world, s.active)?.p ?? aim();
+        if (s.leanTo === null) s.leanTo = pullPointed(world)?.p ?? pointed(world, s.active)?.p ?? theirsPointed(world)?.p ?? aim();
       }
       else if (what === "watch") {
         if (s.watchUp) {

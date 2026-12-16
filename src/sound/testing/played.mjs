@@ -49,6 +49,16 @@ export const ROADS = [
  * today: its row stays planned and the line is listed under "The table's actions the sound listens for". A cue
  * said through a name the tool cannot follow is missed and stays "listens": it under-claims, never over-claims.
  */
+/**
+ * Files that READ the cues and say none (the lead's B8147, Dec 15, 2026: src/core/activity.ts held 'beer.pop' and
+ * `cue` on one line and counted as a sayer, MEASURED by the lead): the sound's own folder, and the core's reader.
+ */
+export const ACTIVITY_READERS = ["src/sound/", "src/core/activity.ts"];
+/**
+ * A line says a cue where it holds the word `cue`, or a name in capitals that ends in `_CUE` (a table of cues by
+ * kind: `const BREAK_CUE = { glass: "glass.smash", ... }` of src/scenes/table/things.ts, read as `cue` two lines on).
+ */
+export const SAYS_A_CUE = /(?<![\w$])cue(?![\w$])|(?<![\w$])[A-Z][A-Z0-9_]*_CUE(?![\w$])/;
 export const ACTIVITY_ROAD = { file: "src/sound/things.ts", from: "export const ACTIVITY_SOUNDS", to: "\n];", caller: "stepActivities" };
 
 /** The lines of ACTIVITY_SOUNDS and who says each cue: [{ cue, id, line, said: [{ file, line }] }]; `broken` when the caller is there and the list is not. Pure. */
@@ -64,8 +74,8 @@ export const activityRoad = (code, ids) => {
     const quoted = new RegExp(`["'\`]${escape(m[1])}["'\`]`);
     const said = [];
     for (const [path, text] of code) {
-      if (path.startsWith("src/sound/")) continue;
-      text.split("\n").forEach((l, i) => /(?<![\w$])cue(?![\w$])/.test(l) && quoted.test(l) && said.push({ file: path, line: i + 1 }));
+      if (ACTIVITY_READERS.some((r) => path.startsWith(r))) continue;
+      text.split("\n").forEach((l, i) => SAYS_A_CUE.test(l) && quoted.test(l) && said.push({ file: path, line: i + 1 }));
     }
     lines.push({ cue: m[1], id: m[2], line: lineAt(file[1], start + m.index), said });
   }

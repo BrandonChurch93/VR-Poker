@@ -76,6 +76,17 @@ export interface TablePort {
   shape(world: Readonly<World>, id: string): ThingShape | null;
   /** What this hand can grab within `reach` of a point, nearest first. Things in the other hand are left out, except single cards of a fan it holds. */
   near(world: Readonly<World>, point: Vec3, reach: number, side: HandSide): ThingShape[];
+  /**
+   * What a MAN holds in his hand (the cards of his fan, his glass, his cigar): to be reached for and closed on, never
+   * taken. Read only: the hands write nothing to these and name none of them as held. A port that does not say: none.
+   */
+  theirs?(world: Readonly<World>): ThingShape[];
+  /**
+   * What hangs in the room to be pulled (the lamp's chain): where its handle is now, how near a pinching wrist has
+   * hold of it, how hard the pinch and how far down one pull is (the room's own numbers; the room reads the hand).
+   * Read only. A port that does not say: none.
+   */
+  pulls?(world: Readonly<World>): { id: string; p: Vec3; grabM: number; pinchOn: number; pullM: number }[];
   /** Everything a hand can grab, for a mouse that aims at what it points to. */
   all(world: Readonly<World>): ThingShape[];
   pastTheLine(world: Readonly<World>): PastTheLine;

@@ -8,13 +8,15 @@
 //   5. the shoulders by face.shoulders.yaw and the chest by face.breath, on top of the performance
 // The pose is a function of world.men.Sal, the seed and the tick alone: it changes only on a puppet step
 // (the face on its own step), so frames may be drawn in any order and twice.
+import { markPainter } from "../../men/marks";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
-import type { ShopServe, Thing } from "../../../core/world";
+import type { ShopServe, Thing, World } from "../../../core/world";
 import { speakingOnStep } from "./steptalk";
 import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
+import { applyHair, shopHairOf } from "../../../faces/hair";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
 import { SAL } from "../character";
@@ -28,7 +30,7 @@ import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFo
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
-import { moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
+import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
 import { makeHeadFit } from "./headfit";
 import { askCheck, posedCheck } from "./posedcheck";
 import { plainName } from "./wear";
@@ -133,6 +135,8 @@ export const BREATH_M = SAL.idle.breathM;
  * after a step and the hold stepped 28.0 mm there (seed 2, tick 42,171; tests/men.salholdstands).
  */
 export const STEP_BREATH_RIDE_M = 0.001;
+const NO_WAY: readonly MoneyOnWay[] = [];
+
 /**
  * The top of the money standing in his stacks' place on the table (stacks, the roll, bills), metres up in the
  * room; 0 with none. His right hand is lifted clear of it (`liftBlendClearance`). Read from the world's things on
@@ -1327,12 +1331,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `sal.act.${line}.1`));
   const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
   let laughOverBody: LaughOverBody | null | undefined = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
+  const marks = markPainter(root, "Sal");
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     if (disposed) return DISPOSED_SHOWN;
     const safeTick = Number.isFinite(tick) ? Math.max(-1_000_000, Math.min(1_000_000_000, tick)) : 0;
     const faceShift = safeTick > MAX_FACE_TICK ? Math.floor(safeTick / MAX_FACE_TICK) * MAX_FACE_TICK : 0;
     const faceTick = Math.max(0, safeTick - faceShift);
     const safeWorld = sanitizeWorld(world);
+    // What the shop's things have left on him (frost, soot, wet): laid on his materials, nothing else read or moved.
+    marks.paint(world as never, tick, c);
     // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): taken up on the tick his step first reads
     // it, up to 3 ticks before his body's puppet step. `safeWorld` stays his body's; only the face player reads this.
     const rowWorld = faceRowWorld(safeWorld, "Sal");
@@ -1737,9 +1744,31 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const moneyWay = moneyOnWay((safeWorld as { things?: { list?: readonly Thing[] } }).things?.list, safeTick);
     salMoneyShare = 1;
     if (!touchesMoney || restRightNow > 0) {
-      const standingTop = moneyTopInSalsPlace(safeWorld);
-      salStacksTopY = moneyTopWithWay(standingTop, moneyWay, feltY);
-      salMoneyShare = moneyLiftShare(standingTop, moneyWay, feltY);
+      let standingTop = moneyTopInSalsPlace(safeWorld);
+      // In an action that touches the money (he pulls in the pot, pushes a bet, loses) the lift reads a way's
+      // share as his body steps, as the clear does (`moneyShareByStep`; the lead's B8075, Dec 15, 2026): since
+      // the dealer pushes on `pot_pushed` the won stacks come to his place WHILE he pulls, his arm out over them,
+      // and the lift's share by the tick moved his hold on off-step ticks with his elbow going further than his
+      // hold (MEASURED night.first seed 3, "pull in the pot" since 82,148: elbow 3.674 mm against hold 1.096 mm at
+      // tick 82,179). At rest (no such action) the lift goes by the tick as before.
+      const liftStep = safeTick - sinceBodyStep(safeTick, s.actionSince, k);
+      // A thing the world has taken off the table since his body's last whole step stands for the lift until
+      // his next (moneyway.ts, `stoodOnLastStep`; B8075): its top is the standing money's, and it is no way yet.
+      let liftFrom = moneyWay;
+      if (moneyWay.some((m) => stoodOnLastStep(m, liftStep))) {
+        for (const m of moneyWay) if (stoodOnLastStep(m, liftStep)) standingTop = Math.max(standingTop, m.p[1]! + moneyTopOver(m.kind));
+        liftFrom = moneyWay.filter((m) => !stoodOnLastStep(m, liftStep));
+      }
+      // And a stack he pulls in that the table draws landed in his place by his next whole step stands for the
+      // lift where it is drawn (moneyway.ts, `comingDrawnLanded`; B8075), whatever the world's own way for it.
+      const drawnLanded = s.action !== "pull in the pot" ? NO_WAY : comingDrawnLanded(safeWorld as unknown as World, liftStep + k);
+      if (drawnLanded.length > 0) {
+        for (const m of drawnLanded) standingTop = Math.max(standingTop, m.p[1]! + moneyTopOver(m.kind));
+        liftFrom = liftFrom.filter((m) => !drawnLanded.some((x) => x.id === m.id));
+      }
+      const liftWay = touchesMoney && liftFrom.length > 0 ? liftFrom.map((m) => ({ ...m, share: moneyShareByStep(m, liftStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) })) : liftFrom;
+      salStacksTopY = moneyTopWithWay(standingTop, liftWay, feltY);
+      salMoneyShare = moneyLiftShare(standingTop, liftWay, feltY);
       // With none standing the share is laid on once, by the lift, not twice: the top is handed over whole.
       if (salMoneyShare > 0 && salMoneyShare < 1 && salStacksTopY > feltY) salStacksTopY = feltY + (salStacksTopY - feltY) / salMoneyShare;
     }
@@ -2419,6 +2448,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       own.mouthExtraClipWeight = now.as === "PLAYS" ? mouthExtraWeight(now.step, cigar[now.name]) : 1;
     }
     applyFace(head, face);
+    applyHair(head, shopHairOf(world)); // the shop's clippers and tonic (src/faces/hair.ts); writes only when a flag of his changed
     if (own && own.heldBy === null) {
       if (!own.mouthExtraTurnZRad) {
         if (!own.rideM) own.node.position.set(own.rest[0], own.rest[1], own.rest[2]);
@@ -2628,18 +2658,42 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // goes on his body's whole steps alone. A stack he has won keeps the other man's id and is read as his
       // (the lead's B3077 (2), B3169 (3)): every stack on a way to or from his place is read.
       const lastStep = safeTick - sinceBodyStep(safeTick, s.actionSince, k);
+      // And the stacks of his that leave from anywhere else on the table (the pot's heap under his arm while he
+      // pushes or pulls it; B8075; moneyway.ts, `hisStacksLeavingElsewhere`): read where they stood, by the same share.
+      const elsewhere = hisStacksLeavingElsewhere((safeWorld as { things?: { list?: readonly Thing[] } }).things?.list, safeTick);
+      const allWay = elsewhere.length === 0 ? moneyWay : moneyWay.length === 0 ? elsewhere : [...moneyWay, ...elsewhere];
+      // A thing the world has taken off the table since his last whole step stands for his arm until his next
+      // (moneyway.ts, `stoodOnLastStep`): the clear is asked with it standing where it stood.
+      let stood: MoneyOnWay[] | null = null;
+      for (const m of allWay) if ((m.id === "roll.Sal.0" || m.kind === "stack") && stoodOnLastStep(m, lastStep)) (stood ??= []).push(m);
+      // And a stack the table draws landed in his place by his next whole step, at its drawn place (`comingDrawnLanded`).
+      const landedNow = s.action !== "pull in the pot" ? NO_WAY : comingDrawnLanded(safeWorld as unknown as World, lastStep + k);
+      if (landedNow.length > 0) stood = stood ? [...stood, ...landedNow] : [...landedNow];
+      const clearWay = stood ? allWay.filter((m) => !stood!.some((x) => x.id === m.id)) : allWay;
+      const clearWorld = !stood
+        ? safeWorld
+        : ({
+            ...safeWorld,
+            things: {
+              ...(safeWorld as unknown as { things: object }).things,
+              list: (safeWorld as unknown as { things: { list: readonly Thing[] } }).things.list.map((t) => {
+                const m = t ? stood!.find((x) => x.id === t.id) : undefined;
+                return m ? ({ ...t, where: "table", p: m.p, q: m.q } as Thing) : t;
+              }),
+            },
+          } as unknown as typeof safeWorld);
       const way =
-        moneyWay.length === 0
-          ? moneyWay
-          : moneyWay
+        clearWay.length === 0
+          ? clearWay
+          : clearWay
               .filter((m) => m.id === "roll.Sal.0" || m.kind === "stack")
               .map((m) => ({ ...m, share: moneyShareByStep(m, lastStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) }))
               .filter((m) => m.share > 0)
               .sort((x, y) => y.share - x.share);
       if (way.length === 0 || clearBones.length === 0) {
-        if (sipRig.clearRightStandingProps(safeWorld)) {
+        if (sipRig.clearRightStandingProps(clearWorld)) {
           wristGuard.apply();
-          sipRig.clearRightStandingProps(safeWorld);
+          sipRig.clearRightStandingProps(clearWorld);
           liftBlendClearance("R");
         }
       } else {
@@ -2660,12 +2714,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         // mix: [have, swivel, lift] of the first asking, then of the second; `was` the turn before.
         const ask = (onWay: readonly MoneyOnWay[] | undefined, into: number[], watch?: RightWatch): void => {
           into.fill(0);
-          if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid, watch)) return;
+          if (!sipRig.clearRightStandingProps(clearWorld, onWay, _clearDid, watch)) return;
           into[0] = 1;
           into[1] = Math.max(0, _clearDid.pl);
           into[2] = _clearDid.lift;
           wristGuard.apply();
-          if (!sipRig.clearRightStandingProps(safeWorld, onWay, _clearDid, watch)) return;
+          if (!sipRig.clearRightStandingProps(clearWorld, onWay, _clearDid, watch)) return;
           into[3] = 1;
           into[4] = Math.max(0, _clearDid.pl);
           into[5] = _clearDid.lift;
@@ -2738,7 +2792,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           sipRig.poseRightClear(Math.min(1, Math.max(0, at(1))), Math.max(0, at(2)), have1);
           wristGuard.apply();
           if (have2 > 0) sipRig.poseRightClear(Math.min(1, Math.max(0, at(4))), Math.max(0, at(5)), have2);
-          sipRig.clearRightStandingProps(safeWorld, wholeOnWay, _clearSeen);
+          sipRig.clearRightStandingProps(clearWorld, wholeOnWay, _clearSeen);
           return _clearSeen.pen > CLEAR_GUARD_M;
         };
         // Numbers between two answers that are each clear of the standing things may not be: the hand is among
