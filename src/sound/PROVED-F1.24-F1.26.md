@@ -46,6 +46,30 @@ No register line is changed by this paper: the two rows of `parts/PARTS.json` ar
     F1.26, night.first seed 34, the list read. PATH ONE: pots won with less than a pair, everyone folded, on 30764, 49972, 79037; the first kept face down; shown on 50393, 79458; after the first shown Sal B13.01, Donnie B13.02, Sal A1.01, Sal D2.81, Vince D2.82; after the second shown Vince's scoff 79509 to 79544 (51 ticks after the show), on his face 35 ticks; the next hand 79613; 459 lines, the same with and without. PATH TWO: won on 30764, 49992, 78829; shown on 30795, 50413, 79250; at the second Vince D2.80 is live (50361 to 50477); after the third Vince's scoff 79301 to 79336, on his face 35 ticks; the next hand 79405
 
 
+## The two real paths alone, on the patch's own commit (the lead's B8519; written Dec 16, 2026, 5:01 AM MT)
+
+`npx vitest run tests/faces.wordless.test.ts -t 'real path \(seed (5|34)\)'` on a detached 31f6747bb, nothing else running. The log, word for word but for the test names' stdout headers:
+
+    HEAD 31f6747bbc294aad7cc111bbb6fbfba06763ceca
+    parent 60f96dceacf813930e6e672b2b309ab5ade38924
+    git status --short lines: 0
+    started Dec 16, 2026, 4:57 AM MT
+    F1.24, night.first seed 5, the list read: the first all in on 31695; the last line before the quiet Donnie A9.11 to 32282; his show step from 32215, shown on 32516; Vince's huh 32332 to 32378 (637 ticks, 10.6 s, after the all in); on his face 48 ticks; the pot ended 32787; 9 lines from the all in on, the same with and without
+    F1.26, night.first seed 34, the list read. PATH ONE: pots won with less than a pair, everyone folded, on 30764, 49972, 79037; the first kept face down; shown on 50393, 79458; after the first shown Sal B13.01, Donnie B13.02, Sal A1.01, Sal D2.81, Vince D2.82; after the second shown Vince's scoff 79509 to 79544 (51 ticks after the show), on his face 35 ticks; the next hand 79613; 459 lines, the same with and without. PATH TWO: won on 30764, 49992, 78829; shown on 30795, 50413, 79250; at the second Vince D2.80 is live (50361 to 50477); after the third Vince's scoff 79301 to 79336, on his face 35 ticks; the next hand 79405
+     ✓  unit  tests/faces.wordless.test.ts (47 tests | 45 skipped) 117481ms
+         ✓ F1.24 on a real path (seed 5): the player's first all in, the men answer, the showdown waits on his cards, and Vince's huh is heard whole in that quiet; the same talk with and without  25211ms
+         ✓ F1.26 heard on a real path (seed 34): the second shown bluff of the night, the men's answer said at the first, and Vince's scoff is heard whole; all three shown, a story covers the second and the scoff comes after the third; the same talk with and without  92267ms
+     Test Files  1 passed (1)
+          Tests  2 passed | 45 skipped (47)
+       Start at  11:57:03
+       Duration  120.62s (transform 2.33s, setup 0ms, import 2.97s, tests 117.48s, environment 0ms)
+    vitest exit 0
+    ended 4:59 AM MT; git status --short lines: 0
+
+- The sound and its speaker, asserted by both tests and passed: the one row under the key `wordless:Vince` is `[tick, "play", id, "Vince.mouth"]`, written on the tick before the sound's first tick (his step at T writes the row of T - 1), and no stop row. F1.24: play row on 32,331, heard 32,332 to 32,378 (46 ticks, 0.77 s). F1.26: path one play row on 79,508, heard 79,509 to 79,544; path two on 79,300, heard 79,301 to 79,336 (35 ticks, 0.59 s).
+- His face, asserted and passed: it wears the row from the sound's first tick for its length and lets go on his next puppet step: F1.24 48 ticks (the bar: 42 to 49), F1.26 35 ticks both paths (the bar: 31 to 38).
+- The same talk with the sounds and without: asserted and passed in both (for F1.24 the lines, happenings and actions, tick for tick; for F1.26 as its test's name says).
+
 ## What this does not show
 
 - A browser playing either file: not run for this paper. The live player of the page is run in Node by `tests/sound.wordlesscut.test.ts`.
