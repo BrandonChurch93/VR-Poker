@@ -221,6 +221,11 @@ export interface ThingsSlice {
    * stand one after the other are paid by one touch). `owedTaken` is its first entry; a fine or one price: a list of one.
    */
   owedTakes?: NonNullable<ThingsSlice["owedTaken"]>[];
+  /**
+   * The collected price stacks that came back to the player on `tick` because the game gave their price back
+   * (owedback.ts; the lead's B9280): the dealer's hand, the stacks' names. Most recent, as `owedTaken`.
+   */
+  owedBack?: { tick: number; hand: OwedRow["hand"]; to: "You"; things: string[]; stacks: number };
   /** The held peanut and fingertip for each return. The fingertip stays at the
    * release for the hand's recovery, while the thing itself flies freely. */
   peanutActs?: {

@@ -24,7 +24,7 @@ import type { ManState, Thing, Vec3, World } from "../../core/world";
 import { hyp3 } from "./hyp";
 
 /** The kinds of move a man's hand makes with the table's things. */
-export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up" | "fine" | "purchase" | "roll_in" | "change_out";
+export type HandMoveKind = "deal" | "gather" | "pot" | "take_back" | "ante" | "bet" | "call" | "raise" | "fold" | "discard" | "show" | "pick_up" | "lay_down" | "top_up" | "fine" | "purchase" | "roll_in" | "change_out" | "refund";
 
 /** One move of one thing by a man's hand, as the table knows it on the tick the thing's way begins. */
 export interface HandMove {
