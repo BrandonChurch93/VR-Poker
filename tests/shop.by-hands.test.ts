@@ -26,14 +26,18 @@ import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { HandSide, Inputs, InputSource, Vec3, World } from "../src/core/world";
-import { qAxis, qMul, rot } from "../src/hands/math";
+import { add, dist, norm, qAxis, qMul, rot, scale, sub } from "../src/hands/math";
+import { HAND as SKIN, handPoints } from "../src/hands/skeleton";
+import { controllerHand, GRIP_TO_WRIST } from "../src/hands/sources/controllers";
+import { MOUSE_LEAN } from "../src/hands/sources/mouse";
 import { scriptedHands, type ScriptStep } from "../src/hands/sources/scripted";
 import { BOUND, REACH } from "../src/hands/reach";
 import { shoulderOf } from "../src/hands/sleeve";
 import { tablePort } from "../src/hands/table-port";
 import { TABLE } from "../src/scenes/table/layout";
 import { mouthOf } from "../src/scenes/table/peanut";
-import { gripPointOf } from "../src/scenes/table/queries";
+import { fanAimIn } from "../src/scenes/table/fanhold";
+import { gripPointOf, HAND, reachOf } from "../src/scenes/table/queries";
 import donnieHead from "../src/scenes/donnie/built/head.json";
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { AIMED, aimedTurn, standOff } from "./shop.spray-aim";
@@ -1972,11 +1976,90 @@ describe("WHAT ONLY A PRESS SAID, by the hands (the lead's B8059, Dec 15, 2026: 
     expect(got.heard.filter((e) => e.startsWith("hands.grab."))).toEqual([`hands.grab.cards.${man.toLowerCase()}`]);
   };
   it.each(["Vince", "Donnie"] as const)("the hand closes on the cards dealt to %s: hands.grab.cards.<man> once", (man) => cardsGrabbed(man));
-  // NOT HEARD AT SAL'S CARDS. MEASURED Dec 15, 2026, 9:43 PM MT: the scripted right hand's `take` of the middle card
-  // dealt to Sal (card.29, night.later, seed 1987, the first deal at rest) holds nothing, and the table writes no row
-  // "grabbed" in those 360 ticks; the shop hears nothing. Why the closing is not told across the table is UNKNOWN
-  // (not read): the row is the table's and the reach the hands'. The shop's reader is the same for the three men.
-  it.fails("the hand closes on the cards dealt to Sal: hands.grab.cards.sal once (NOT MET: the table tells no closing there)", () => cardsGrabbed("Sal"));
+  it("Sal lifts the fan before the take closes at its old place: no phantom grab", () => {
+    const { world, night, hands } = nightDealt();
+    const cards = world.things.list.filter(t => t.kind === "card" && t.owner === "Sal" && t.where === "table");
+    expect(cards).toHaveLength(5);
+    const mid = cards[2]!;
+    const before = night.set.shop.dispatchedEvents().length;
+    hands.add([{ do: "take", hand: "right", thing: mid.id }, { do: "rest", hand: "right" }]);
+    const gaps: number[] = [];
+    for (let i = 0; i < 360; i++) {
+      night.engine.step(1);
+      const tick = world.tick - 1;
+      expect(world.hands.right.holds).toBeNull();
+      expect(world.things.happened.some(r => r.what === "grabbed")).toBe(false);
+      if (world.hands.more.right.closedAt !== tick) continue;
+      const at = gripPointOf(world.hands.right.wrist);
+      const aim = fanAimIn(world, tick);
+      gaps.push(Math.min(...cards.map(t => {
+        const p = aim(t);
+        expect(p, `${t.id} not in Sal's lifted fan`).not.toBeNull();
+        return reachOf({ ...t, p: p! }, at);
+      })));
+    }
+    expect(gaps).toHaveLength(1);
+    expect(gaps[0]).toBeGreaterThan(HAND.grabRadiusM);
+    console.log(`MEASURED ${mid.id}: nearest card at closure ${Math.round(gaps[0]! * 1000)} mm; no grab`);
+    expect(night.set.shop.dispatchedEvents().slice(before).filter(e => e.event.startsWith("hands.grab."))).toEqual([]);
+  });
+  it("the left controller leans to Sal's exposed card on the felt: hands.grab.cards.sal once", () => {
+    const { night, world, hands } = nightByHands(null);
+    world.hands.autoplay = true;
+    night.engine.step(4700); // After the pot has moved, not through the stacks in front of the first deal.
+    world.hands.autoplay = false;
+    const card = world.things.list.find(t => t.id === "card.5")!;
+    expect(card).toMatchObject({ owner: "Sal", where: "table", heldBy: null });
+    const start = world.tick, before = night.set.shop.dispatchedEvents().length;
+    const head = world.hands.head.p, wrist = world.hands.left.wrist.p, shoulder = shoulderOf("left", config);
+    const direction = norm(sub(add(card.p, [-0.028, 0.031, 0.044]), shoulder));
+    const q = qAxis([0, 1, 0], -0.09);
+    night.setSource({
+      name: "controllers",
+      at(tick, w) {
+        const inputs = hands.at(tick, w);
+        const i = tick - start, u = Math.min(1, i / 64, (160 - i) / 64);
+        inputs.head = { ...inputs.head, p: add(head, scale(direction, 0.4495 * u)) };
+        const p = add(scale(wrist, 1 - u), scale(add(shoulder, scale(direction, 1.009)), u));
+        p[1] += 0.09 * Math.sin(Math.PI * u);
+        const grip = { p: sub(p, rot(q, GRIP_TO_WRIST)), q };
+        inputs.hands.left = controllerHand("left", { grip, trigger: i >= 72 && i < 85 ? 1 : 0, squeeze: 0 }, inputs.hands.left);
+        return inputs;
+      },
+    });
+    const rows: string[] = [];
+    let arm = 0, lean = 0, clearance = Infinity, gap = Infinity;
+    for (let i = 0; i <= 160; i++) {
+      night.engine.step(1);
+      const h = world.hands.left, by = sub(world.hands.head.p, head);
+      expect(h.holds).toBeNull();
+      arm = Math.max(arm, dist(h.wrist.p, add(shoulder, by)));
+      lean = Math.max(lean, dist(world.hands.head.p, head));
+      const pts = handPoints("left", h.wrist, h.pinch, h.curl, world.hands.more.left.around ?? 0);
+      const pot = world.things.list.filter(t => t.where === "table" && t.data.spot === "pot");
+      const check = (p: Vec3, r: number) => {
+        clearance = Math.min(clearance, p[1] - TABLE.feltY - r);
+        for (const t of pot) clearance = Math.min(clearance, reachOf(t, p) - r);
+        for (const b of tablePort.solids(world)) if (b.kind === "ball") clearance = Math.min(clearance, dist(p, b.c) - b.r - r);
+      };
+      check(pts.wrist, SKIN.wristRadius);
+      for (const p of pts.knuckles) check(p, SKIN.knuckleRadius);
+      for (const p of pts.tips) check(p, SKIN.tipRadius);
+      for (const row of world.things.happened) if (row.what === "grabbed") {
+        expect(world.hands.more.left.closedAt).toBe(world.tick - 1);
+        expect(card).toMatchObject({ owner: "Sal", where: "table", heldBy: null });
+        gap = reachOf(card, gripPointOf(h.wrist));
+        rows.push(`${row.id} on ${row.on}`);
+      }
+    }
+    console.log("MEASURED Sal's card, metres:", { arm, lean, clearance, gap, rows });
+    expect(arm).toBeLessThanOrEqual(BOUND.armM);
+    expect(lean).toBeLessThanOrEqual(MOUSE_LEAN.mostM);
+    expect(clearance).toBeGreaterThanOrEqual(0);
+    expect(gap).toBeLessThanOrEqual(HAND.grabRadiusM);
+    expect(rows).toEqual(["card.5 on Sal"]);
+    expect(night.set.shop.dispatchedEvents().slice(before).map(e => e.event).filter(e => e.startsWith("hands.grab."))).toEqual(["hands.grab.cards.sal"]);
+  }, 120_000);
 
   it("the table's cigar cutter, taken in the left hand and led to Vince's hand on the table: hands.cutter.vince once; led away and back within half a second it is not said again", () => {
     const n = nightByHands(null);
