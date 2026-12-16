@@ -50,11 +50,14 @@ describe("Sal's answers to what the player does to him", () => {
     console.log(`MEASURED: ${inFile.length} answers in Sal's file: ${ANSWER_EVENTS.length} started, ${Object.keys(ANSWER_WAITS).length} wait (${Object.keys(ANSWER_WAITS).join(", ")}).`);
   });
 
-  it("is a reaction whose variant is the thing's place in the list and whose length is the performance's own", () => {
+  it("is a reaction whose performance is the thing's place in the list and whose length is the performance's own", () => {
     const def = ACTIONS["answer"]!;
     expect(def.kind).toBe("react");
-    expect(def.variants).toBe(ANSWER_EVENTS.length);
-    expect(DRAWN["answer"]).toHaveLength(ANSWER_EVENTS.length);
+    // One variant of the puppet's: the thing done picks the performance, nothing is drawn (actions.ts, byArgs).
+    expect(def.variants).toBe(1);
+    expect(def.byArgs).toBe(ANSWER_EVENTS.length);
+    expect(DRAWN["answer"]).toHaveLength(1);
+    expect((seconds as unknown as { drawnByArgs: Record<string, Record<string, (number | null)[]>> }).drawnByArgs["sal"]!["answer"]).toHaveLength(ANSWER_EVENTS.length);
     ANSWER_EVENTS.forEach((event, v) => {
       expect(def.variantOf!([event]), event).toBe(v);
       expect(answerVariant(event)).toBe(v);

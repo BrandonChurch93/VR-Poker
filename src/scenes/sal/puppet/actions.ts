@@ -50,8 +50,12 @@ export interface Drawn {
 }
 /** The seconds of the built performance that is drawn for this man's action and variant; null where he has no built body or the action has no performance. */
 export const drawnSeconds = (unit: string, action: string, variant: number): number | null => {
-  const of = (builtSeconds.drawn as Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>)[unit];
-  return of?.[action]?.[variant] ?? null;
+  type Table = Readonly<Record<string, Readonly<Record<string, readonly (number | null)[]>>>>;
+  const of = (builtSeconds.drawn as Table)[unit];
+  // A performance the arguments pick (`byArgs`: whom the pot goes to, the thing done to him) is no variant: its
+  // seconds stand in the table's `drawnByArgs`, by the same number.
+  const picked = ((builtSeconds as { drawnByArgs?: Table }).drawnByArgs ?? {})[unit];
+  return of?.[action]?.[variant] ?? picked?.[action]?.[variant] ?? null;
 };
 /**
  * THE THINGS DONE TO A MAN THAT HIS BODY ANSWERS WITH A MOVE OF ITS OWN (the names of script/shop_events.json;
@@ -138,10 +142,17 @@ export interface ActionDef {
   /** How many performances there are. */
   variants: number;
   /**
-   * Where given, the variant is not drawn: it is this, by the action's arguments (whom the pot goes to). No
-   * stream is read for it, so no other draw of the night moves (Dec 15, 2026).
+   * Where given, the performance is not a way the puppet draws: it is this, by the action's arguments (whom the
+   * pot goes to; the thing done to him). No stream is read for it, so no other draw of the night moves (Dec 15,
+   * 2026). The number is kept where a variant is kept (the man's `variant`), under `byArgs`.
    */
   variantOf?(args: readonly (string | number)[]): number;
+  /**
+   * How many performances `variantOf` picks among. They are NOT variants: `variants` counts the ways the puppet
+   * draws among for one and the same order, and stays 1. The same order twice running (the same man wins two
+   * pots; the same thing is done to him twice) is drawn the same way twice: the file holds one for each.
+   */
+  byArgs?: number;
   keys(variant: number, args: readonly (string | number)[], ch: Character): Key[];
   /** Where he looks while he does it: a look target, or "arg0" for the seat named first in the arguments. */
   look?: string;
@@ -358,9 +369,10 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   "push the pot": {
     kind: "game",
     seconds: fixed(P.potPush * 0.92),
-    // Three, by whom the pot goes to (the built dealer's three performances: to the player and to himself,
+    // One way; three performances by whom the pot goes to (the built dealer's: to the player and to himself,
     // both hands; to the man on his left; to the man on his right). Of several winners, the first.
-    variants: 3,
+    variants: 1,
+    byArgs: 3,
     variantOf: (args) => POT_VARIANT_BY_SEAT[String(seatsOf(args)[0] ?? "")] ?? 0,
     look: "pot",
     keys: (_v, args) => {
@@ -705,7 +717,8 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
   answer: {
     kind: "react",
     seconds: (a) => answerSeconds(String(a[0])) ?? 1,
-    variants: ANSWER_EVENTS.length,
+    variants: 1,
+    byArgs: ANSWER_EVENTS.length,
     variantOf: (a) => Math.max(0, answerVariant(String(a[0]))),
     look: "You",
     keys: (_v, _a, ch) => [{ at: 0.15, move: 0.12, lean: -0.14 * ch.gesture, shrug: 0.6, brow: 0.6 }, { at: 0.8, lean: -0.06 * ch.gesture, shrug: 0.2 }],

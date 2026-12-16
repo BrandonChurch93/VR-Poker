@@ -24,7 +24,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
-import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
+import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -90,6 +90,13 @@ const homeShare01 = (t: number): number => {
  * Drives both `faceAt`'s `body.puff` (`puffMix`: `mouthPucker` + `cheekSquint`) and the cigar ember glow.
  */
 const PUFF_WINDOWS = puffSteps.performances as Readonly<Record<string, { steps: number; knots: readonly (readonly number[])[] }>>;
+/**
+ * The puff his face is told: the stand-in's word or the built performance's, whichever is more. While the
+ * tell's performance plays it is the performance's own four quick beats alone: the stand-in's one long draw
+ * laid over them would fill the gaps between the quick ones.
+ */
+export const puffTold = (told: number, now: Readonly<Now>): number =>
+  now.as === "PLAYS" && now.name === TELL_PERFORMANCE ? builtPuffAt(now) : Math.max(told, builtPuffAt(now));
 export const builtPuffAt = (now: Readonly<Now>): number => {
   if (now.as !== "PLAYS" || !Number.isFinite(now.step)) return 0;
   const row = PUFF_WINDOWS[now.name];
@@ -1068,10 +1075,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     return endStep;
   };
 
-  const beforeNowAt = (b: { action: string; variant: number; since: number; line: string | null; lineSince: number; span?: number }, atTick: number): Now => {
+  // `of`: his slice, for the tell's word (played.ts, rule 3b): a puff begun while it showed was the tell's own.
+  const beforeNowAt = (b: { action: string; variant: number; since: number; line: string | null; lineSince: number; span?: number }, atTick: number, of: TellSlice): Now => {
     if (b.action === "idle" || !Number.isFinite(atTick) || !Number.isFinite(b.since)) return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
     const prevName =
       actFor({ action: b.action, actionSince: b.since, lineId: b.line, lineSince: b.lineSince, lastLineId: b.line }, k, names) ??
+      tellFor(of, b.action, b.since, names) ??
       playedFor(b.action, b.variant, names).name;
     if (prevName === null) return { name: HOME_PERFORMANCE, step: 0, as: "HOLD" };
     const clip = clips.get(prevName);
@@ -1481,7 +1490,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           homing.cutAt <= safeTick &&
           homing.cutAt <= s.actionSince &&
           homing.cutAt - homing.since >= TRANSITION_BLEND_STEPS * k &&
-          walkHomeFrom(beforeNowAt(homing, homing.cutAt - k), homing.cutAt, false, CUT_SIP_EASE_STEPS, true)
+          walkHomeFrom(beforeNowAt(homing, homing.cutAt - k, s), homing.cutAt, false, CUT_SIP_EASE_STEPS, true)
         ) {
           homingCutAt = homing.cutAt;
         } else {
@@ -1490,7 +1499,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           for (let hi = 0; hi < history.length; hi++) {
             const entry = history[hi]!;
             if (!Number.isFinite(nextStart) || !Number.isFinite(safeTick)) break;
-            if (walkHomeFrom(beforeNowAt(entry, nextStart - k), nextStart, true, TRANSITION_BLEND_STEPS, false)) break;
+            if (walkHomeFrom(beforeNowAt(entry, nextStart - k, s), nextStart, true, TRANSITION_BLEND_STEPS, false)) break;
             nextStart = entry.since;
           }
         }
@@ -1564,7 +1573,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
                 : TRANSITION_BLEND_STEPS;
             const elapsed = Math.floor((curTick - curStart) / k);
             if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= blendSteps) break;
-            const prev = beforeNowAt(history[hi]!, curStart - k);
+            const prev = beforeNowAt(history[hi]!, curStart - k, s);
             if (posesMatch(prev, { name: curNow.name, step: 0, as: curNow.as })) {
               // He began this one in the pose the one before left him in: nothing to ease, UNLESS the one
               // before was itself still easing out of the one before it on that step (a sip cut on its
@@ -1590,7 +1599,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
                 const lowElapsed = Math.floor((aboveStart - k - history[lo]!.since) / k);
                 const below = history[lo + 1];
                 if (!below || !(lowElapsed >= 0 && lowElapsed < lowSteps) || (named && history[lo]!.since <= homingCutAt)) break;
-                const belowPose = beforeNowAt(below, history[lo]!.since - k);
+                const belowPose = beforeNowAt(below, history[lo]!.since - k, s);
                 if (!posesMatch(belowPose, { name: lowPose.name, step: 0, as: lowPose.as })) {
                   eased = true;
                   lowEased = lo > hi;
@@ -2156,7 +2165,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const forward = _a.set(0, 0, 1).applyQuaternion(_want);
       const up = _b.set(0, 1, 0).applyQuaternion(_want);
       const told = faceBodyOf(s, safeTick, safeWorld.seed, SAL, c, man.stepped);
-      const puff = Math.max(told.puff, builtPuffAt(now));
+      const puff = puffTold(told.puff, now);
       // The row his face plays (src/scenes/men/facerow.ts): the file of the face's row, which on 1 to 3 ticks a play is
       // ahead of his body's (`rowWorld`); the rim's aim below asks whether a row's file is on his face by these two.
       const performance = options.lines?.get(rowWorld.men.Sal.lineId) ?? null;
@@ -2289,7 +2298,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             lastPerformance: options.lines?.get(s.lastLineId) ?? null,
             seat,
             body: {
-              puff: Math.max(toldThen.puff, builtPuffAt(now)),
+              puff: puffTold(toldThen.puff, now),
               smile: toldThen.smile,
               brow: toldThen.brow,
               laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: toldThen.mouthOpen } : undefined,
@@ -2314,7 +2323,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
               stepWorldAt(gone),
               faceTick - gone,
               {
-                puff: Math.max(toldThen.puff, builtPuffAt(now)),
+                puff: puffTold(toldThen.puff, now),
                 smile: toldThen.smile,
                 brow: toldThen.brow,
                 laugh: s.action === "laugh" ? { since: s.actionSince, until: s.actionUntil, open: toldThen.mouthOpen } : undefined,

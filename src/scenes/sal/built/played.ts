@@ -6,6 +6,7 @@
 //      v plays number v + 1. Where the puppet has one and the file has one, that one plays.
 //   3. An action that began with a line of his whose act is that action (parts.ts, ACTS) plays the act's own
 //      performance, "sal.act.<line>.1".
+//   3b. A puff he begins while his tell's word shows plays the tell's own performance (TELL_PERFORMANCE below).
 //   4. Where the puppet has one of an action and the file has several, no word says which: the row stays
 //      UNKNOWN and number 1 plays until it is ruled (the lead, Dec 2, 2026).
 //   4b. Where the puppet has several of an action and the file has ONE performance of its part, that one is
@@ -93,14 +94,19 @@ export const ACT_OF_LINE: Readonly<Record<string, string>> = {
  *   - `sal.action.idle-at-the-table.4`: "idle: a long deep puff on the cigar: he sits up as he draws, his chest and both shoulders rise high and hold, then he lets it out forward and low"
  *   - `sal.action.idle-at-the-table.5`: "idle: two slow puffs with a turn: his trunk turns a little and his right shoulder rises with each draw, a long one and a shorter one"
  */
+/** Whom each performance of "push the pot" goes to, in the order of the file's numbers. */
+export const POT_TO: readonly string[] = ["the player and himself", "the man on his left (Donnie)", "the man on his right (Vince)"];
 export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> = {
   "puff his cigar": [
     "sal.action.idle-at-the-table.1",
     "sal.action.idle-at-the-table.4",
     "sal.action.idle-at-the-table.5",
   ],
-  // His answer to a thing done to him: variant v is the thing ANSWER_EVENTS[v] (puppet/actions.ts).
+  // His answer to a thing done to him: number v is the thing ANSWER_EVENTS[v] (puppet/actions.ts, `byArgs`).
   answer: ANSWER_EVENTS.map((event) => `sal.answer.${event}.1`),
+  // The pot by whom it goes to (puppet/actions.ts, `byArgs`): 0 the player and himself, 1 the man on his left
+  // (Donnie), 2 the man on his right (Vince). One way in the puppet; the argument picks, nothing is drawn.
+  "push the pot": POT_TO.map((_to, v) => `sal.action.push-the-pot.${v + 1}`),
   // The act of a line that is no action of the table (puppet/actions.ts, ACT_LINES): its own performance.
   ...Object.fromEntries(ACT_LINES.map((line) => [actActionOf(line), [`sal.act.${line}.1`]])),
 };
@@ -154,6 +160,7 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
   if (explicit) {
     const name = explicit[safeVariant] ?? null;
     if (!name || !names.has(name)) return { kind: "NONE", name: null, why: `the file holds no performance ${name ?? `for variant ${variant}`}` };
+    if (ownProp(ACTIONS, action)?.byArgs) return { kind: "PLAYS", name, why: `picked by the action's arguments, not drawn (actions.ts, byArgs): number ${safeVariant} of ${explicit.length} is ${name}` };
     return { kind: "PLAYS", name, why: `explicitly mapped to ${name} (actions.json shows: ["${action}"])` };
   }
   const variants = ownProp(ACTIONS, action)?.variants ?? 1;
@@ -180,6 +187,31 @@ export const playedFor = (action: string, variant: number, names: ReadonlySet<st
   const clampedVariant = Math.min(inFile - 1, safeVariant);
   return { kind: "PLAYS", name: `${part}.${clampedVariant + 1}`, why: variants === 1 ? "one in the puppet, one in the file" : `variant v plays ${part}.<v + 1> (${variants} and ${inFile})` };
 };
+
+/**
+ * Rule 3b, HIS TELL (kit/02-SUBJECT.md: "He puffs faster when he is bluffing"). A puff he begins while the word
+ * `sal_puffs_faster` shows on his slice is the tell's own performance: four quick puffs, his shoulders up with
+ * each, in the two seconds a puff of his takes. The game puts the word on and takes it off (world.men.Sal.tells);
+ * the puppet makes his puffs come sooner and oftener while it shows (puppet/system.ts, character.ts); here the
+ * puff itself becomes the quick one. Whether the word showed on the action's first tick is read from the slice's
+ * own `tellSince` and `tellUntil` (CONTRACT.md section M), so a word taken off part way does not change the
+ * performance he is in.
+ */
+export const TELL_WORD = "sal_puffs_faster";
+export const TELL_ACTION = "puff his cigar";
+export const TELL_PERFORMANCE = "sal.action.his-tell.1";
+export type TellSlice = Readonly<Pick<ManState, "tellSince" | "tellUntil">>;
+/** Whether his tell's word showed on `tick` (a tick of now or of the showing before this one). */
+export const tellShowedAt = (s: TellSlice | null | undefined, tick: number): boolean => {
+  if (!s || !Number.isFinite(tick)) return false;
+  const on = s.tellSince ? ownProp(s.tellSince, TELL_WORD) : undefined;
+  if (typeof on === "number" && Number.isFinite(on) && on <= tick) return true;
+  const was = s.tellUntil ? ownProp(s.tellUntil, TELL_WORD) : undefined;
+  return !!was && Number.isFinite(was.since) && Number.isFinite(was.until) && was.since <= tick && tick < was.until;
+};
+/** The tell's performance for an action begun on `since`, or null: the action is not his puff, the word did not show then, or the file holds none. */
+export const tellFor = (s: TellSlice | null | undefined, action: string, since: number, names: ReadonlySet<string>): string | null =>
+  action === TELL_ACTION && tellShowedAt(s, since) && names.has(TELL_PERFORMANCE) ? TELL_PERFORMANCE : null;
 
 /** Rule 3: the act's performance, when this action began with the line whose act it is (within one puppet step of the line), or is the row's laugh begun on the row's beats (src/scenes/men/laughs.ts, `laughOnBeats`). */
 export const actFor = (s: Readonly<Pick<ManState, "action" | "actionSince" | "lineId" | "lineSince" | "lastLineId">>, k: number, names: ReadonlySet<string>): string | null => {
@@ -231,7 +263,7 @@ export const performanceAt = (s: Readonly<ManState>, tick: number, k: number, na
     tick < s.actionSince
   )
     return hold;
-  const name = actFor(s, k, names) ?? playedFor(s.action, s.variant, names).name;
+  const name = actFor(s, k, names) ?? tellFor(s, s.action, s.actionSince, names) ?? playedFor(s.action, s.variant, names).name;
   if (name === null) return hold;
   const kEff = stepTicksOf(name, s.actionUntil - s.actionSince, k);
   const elapsed = Math.floor((tick - s.actionSince) / k) * k;

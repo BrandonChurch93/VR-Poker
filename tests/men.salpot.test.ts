@@ -5,8 +5,11 @@
 // What was so: his file holds three performances of the push (to the player, both hands; to the man on his
 // left, his right hand sweeps; to the man on his right, his left hand sweeps) and the puppet had one variant, so
 // number 1 played for every pot and numbers 2 and 3 were started by no code. His knock held the home pose (three
-// in the puppet, one in the file, no rule). Now: the push's variant is its argument's (whom the pot goes to),
-// drawn from no stream, and the knock plays the file's one. "show his cards" waits and says why.
+// in the puppet, one in the file, no rule). Now: the push's performance is its argument's (whom the pot goes
+// to), drawn from no stream, and the knock plays the file's one. "show his cards" waits and says why.
+//
+// The push stays ONE variant of the puppet's (`variants: 1`, `byArgs: 3`): the three are not ways he draws among.
+// The same man winning two pots running gets the same sweep twice: the file holds one for each direction.
 //
 // The rows read ticks, steps and metres only; seconds are printed, never asserted against a wall clock.
 import * as THREE from "three";
@@ -26,9 +29,10 @@ const clipOf = (variant: number): string => `sal.action.push-the-pot.${variant +
 const want = (args: readonly (string | number)[]): number => (args[0] === "Donnie" ? 1 : args[0] === "Vince" ? 2 : 0);
 
 describe("Sal's push of the pot by who won it", () => {
-  it("takes its variant from whom the pot goes to: the player and himself 0, Donnie 1, Vince 2", () => {
+  it("takes its performance from whom the pot goes to: the player and himself 0, Donnie 1, Vince 2; the puppet draws among one", () => {
     const def = ACTIONS[PUSH]!;
-    expect(def.variants).toBe(3);
+    expect(def.variants).toBe(1);
+    expect(def.byArgs).toBe(3);
     expect(def.variantOf).toBeTypeOf("function");
     for (const [args, v] of [[["You"], 0], [["Sal"], 0], [[], 0], [["Donnie"], 1], [["Vince"], 2], [["Donnie", "Vince"], 1], [[7, "Vince"], 2], [["nobody"], 0]] as const) {
       expect(def.variantOf!(args), JSON.stringify(args)).toBe(v);
@@ -53,7 +57,11 @@ describe("Sal's push of the pot by who won it", () => {
         expect(p.why).toContain(NOT_YET["show his cards"]!);
       }
       const drawn = (seconds as unknown as { drawn: Record<string, Record<string, (number | null)[]>> }).drawn["sal"]!;
-      expect(drawn[PUSH]).toHaveLength(3);
+      expect(drawn[PUSH]).toHaveLength(1);
+      const picked = (seconds as unknown as { drawnByArgs: Record<string, Record<string, (number | null)[]>> }).drawnByArgs["sal"]!;
+      expect(picked[PUSH]).toHaveLength(3);
+      const file = seconds as unknown as { steps: Record<string, number>; stepHz: number };
+      for (let v = 0; v < 3; v += 1) expect(picked[PUSH]![v]).toBeCloseTo(file.steps[clipOf(v)]! / file.stepHz, 5);
       expect(drawn["knock"]!.every((x) => typeof x === "number" && x > 0)).toBe(true);
       expect(drawn["show his cards"]).toEqual([null, null, null]);
     } finally {
