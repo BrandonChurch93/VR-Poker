@@ -181,7 +181,15 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // 33477 36689 49913) and 4 silent (18689 30829 33589 53065): the body drawn there taps no ash (B8468).
   // New: cloth.satin at Donnie 53 and 47 (fix his hair, play with his chain), cloth.wool at Sal 41 and 45 (turn to
   // a man, turn to the player): cloth where the drawn body moves (B8489). Every other row stands on its tick, in order.
-  it("seed 2: the list read ends in tick 70,585 with 3,038 sound rows; silent lengths in tick 67,217 with 2,916; each says which in its first line and in its kept take, under two names", async () => {
+  //
+  // THE TELL'S THREE DRAWS (the sound's builder, Dec 16, 2026, the lead's B9142 and B9146; not the sound's change):
+  // 3,027 not 3,038 and 2,906 not 2,916; both end ticks the same. MEASURED on 1052dd0cc against c82a48522, same tool
+  // both ways, rows compared by tick, action, id, source and key: nothing new; gone only cigar.draw at Sal, 11 (ticks
+  // 11388 13344 13900 18428 19212 19636 20036 36292 36676 37080 37408) and 10 silent (11060 13720 17208 18236 18676
+  // 19068 33576 33912 34312 34680): the fourth draw of each tell that ran to its step 22. The cause is the lead's
+  // "three quick puffs" (F1.13; SKIPPED_STEPS of src/scenes/sal/built/played.ts leaves out the tell's steps 15 to 21,
+  // so the file's draws at 8, 15 and 22 are played at 8, none, and 15). The row below holds it tell by tell.
+  it("seed 2: the list read ends in tick 70,585 with 3,027 sound rows; silent lengths in tick 67,217 with 2,906; the tell draws three times, tell by tell; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -193,14 +201,53 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     expect(first(silent)).toContain("ends in tick 67217");
     expect(first(silent)).not.toMatch(/the list read/i);
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
-    const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: { kind: string; key: string | null; id: string; tick: number }[] };
+    const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: { kind: string; key: string | null; id: string; tick: number; action?: string; source?: string }[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 3038 });
-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67217, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2916 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 3027 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67217, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2906 });
     const speech = (t: typeof a) => t.sound.filter(s => s.kind === "line" && !s.key?.startsWith("wordless:"));
     expect([speech(a).length, speech(b).length]).toEqual([396, 387]);
     expect(a.sound.filter(s => s.key?.startsWith("wordless:")).map(s => s.id)).toEqual(["F1.23", "F1.18", "F1.16", "F1.23", "F1.16", "F1.22"]);
     expect(b.sound.some(s => s.key?.startsWith("wordless:"))).toBe(false);
     expect(b.sound.some(s => s.id === "money.roll" && s.tick === 44198)).toBe(true);
+    // THE TELL'S THREE DRAWS, TELL BY TELL (B9146). The file draws again at its steps 8, 15 and 22; steps 15 to 21 are
+    // not drawn, so the mark at 15 is left out and the one at 22 is played as step 15: two later draws, three in all.
+    const played = await import("../src/scenes/sal/built/played");
+    const { laterDrawsOf, STEP_TICKS } = await import("../src/sound/system");
+    const TELL = played.TELL_PERFORMANCE;
+    const knots = (JSON.parse(readFileSync(join(root, "src/scenes/sal/built/puff.json"), "utf8")) as { performances: Record<string, { knots: number[][] }> }).performances[TELL]!.knots;
+    const fileMarks = knots.filter((kn, i, all) => i > 0 && kn[1]! < 1 && all[i + 1]?.[1] === 1).map((kn) => kn[0]!);
+    expect(fileMarks).toEqual([8, 15, 22]);
+    expect(played.SKIPPED_STEPS[TELL]).toEqual({ from: 15, count: 7 });
+    expect(fileMarks.map((step) => played.beatOfFileMark(TELL, step))).toEqual([8, null, 15]);
+    expect(laterDrawsOf(TELL)).toEqual([8, 15]);
+    const [second, third] = laterDrawsOf(TELL).map((step) => step * STEP_TICKS) as [number, number];
+    const fourth = fileMarks[2]! * STEP_TICKS; // where the old take drew a fourth time: 88 ticks into the tell
+    expect([second, third, fourth]).toEqual([32, 60, 88]);
+    /** The tells of a take, each by the tick it began in: a draw at its step 8 with a draw at its step 15. */
+    const tells = (t: typeof a): number[] => {
+      const draws = t.sound.filter(s => s.id === "cigar.draw");
+      expect(draws.every(s => s.action === "play" && s.source === "seat:Sal")).toBe(true);
+      const at = new Set(draws.map(s => s.tick));
+      expect(at.size).toBe(draws.length); // no draw doubled on a tick
+      const began = [...at].filter(tick => at.has(tick + third - second)).map(tick => tick - second);
+      for (const from of began) {
+        // One first draw (the row at 0.05 of the action), then the two later ones, and no fourth: three in all.
+        const inTell = [...at].filter(tick => tick >= from && tick <= from + fourth).map(tick => tick - from);
+        expect(inTell.length, `the tell of tick ${from}`).toBe(3);
+        expect(inTell.slice(1), `the tell of tick ${from}`).toEqual([second, third]);
+        expect(inTell[0]! > 0 && inTell[0]! < second, `the tell of tick ${from}`).toBe(true);
+      }
+      return began;
+    };
+    // The ticks the old takes drew a fourth time in, and the one tell of each night cut before its step 22 in the old
+    // take too (three draws there then and now; its fourth would have been tick 11,796 and, silent, 11,976).
+    const goneList = [11388, 13344, 13900, 18428, 19212, 19636, 20036, 36292, 36676, 37080, 37408];
+    const goneSilent = [11060, 13720, 17208, 18236, 18676, 19068, 33576, 33912, 34312, 34680];
+    const sorted = (ticks: number[]) => [...ticks].sort((x, y) => x - y);
+    expect(tells(a).map(from => from + fourth)).toEqual(sorted([...goneList, 11796]));
+    expect(tells(b).map(from => from + fourth)).toEqual(sorted([...goneSilent, 11976]));
+    expect([3038 - goneList.length, 2916 - goneSilent.length]).toEqual([a.sound.length, b.sound.length]);
+    expect([a.sound.filter(s => s.id === "cigar.draw").length, b.sound.filter(s => s.id === "cigar.draw").length]).toEqual([78 - goneList.length, 72 - goneSilent.length]);
   }, 240_000);
 });
