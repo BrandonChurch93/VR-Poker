@@ -3,8 +3,9 @@
 import type { Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
 import type { Frame } from "../sal/puppet/pose";
+import { capPointOf } from "../table/beer";
 
-type Focus = ManName | "You" | "cards" | "study-glass" | "peanut" | "your-hand" | "your-chair" | "mustache" | "show-left" | "show-right";
+type Focus = ManName | "You" | "cards" | "study-glass" | "peanut" | "your-hand" | "your-chair" | "mustache" | "show-left" | "show-right" | "beer-cap";
 
 /** On the row's clock, including the lead into its first word. A cut or a new row ends the cue.
  * The timings are fractions of the recorded row, so silent runs retain the same sequence.
@@ -17,6 +18,7 @@ export function lineLookOf(id: string, elapsed: number, duration: number): Focus
     case "A13.04": return "cards";
     // "Thanks, pal" is private. The boast that follows is for the two other men.
     case "C2.12": return u < 0.40 ? "You" : u < 0.71 ? "Sal" : "Vince";
+    case "C4.04": return "You";
     // The silence is at the front of these takes. The warning itself is for you.
     case "C5.05": return u < 0.29 ? "study-glass" : "You";
     case "C6.07": return u < 0.55 ? "peanut" : "You";
@@ -36,9 +38,18 @@ export function lineLookOf(id: string, elapsed: number, duration: number): Focus
   }
 }
 
+// The table counts consecutive ticks of the OTHER empty hand closing on
+// the cap. Don't start a second four-second timer or stare at an open beer.
+const stuckCap = (w: Readonly<World>) => w.things.list.find(t =>
+  t?.kind === "beer_bottle" && (t.heldBy === "left" || t.heldBy === "right") &&
+  t.where !== "away" && t.data?.sealed === true && !t.data.broken &&
+  typeof t.data.capTicks === "number" && t.data.capTicks > 0 &&
+  typeof t.data.struggledTick !== "number" && !t.data.openerTicks);
+
 /** Some looks begin with a physical change, even if somebody else has the floor. */
 export function reactionLook(world: Readonly<World>, me: ManName, tick: number): Focus | null {
   if (me === "Vince" && world.things.peanutActs?.some(a => a.man === me)) return "cards";
+  if (me === "Vince" && stuckCap(world)) return "beer-cap";
   const lamp = world.room.lamp;
   if (me === "Sal" && lamp.on && lamp.pulls === 2 && tick >= lamp.changedAt && tick < lamp.changedAt + 120) return "Donnie";
   return null;
@@ -62,6 +73,10 @@ const present = (p: Vec3 | undefined): p is Vec3 =>
 export function linePointOf(target: string, me: ManName, world: Readonly<World>, head: Vec3, fr: Frame): Vec3 | null {
   const distance = (p: Vec3): number => Math.hypot(p[0] - head[0], p[1] - head[1], p[2] - head[2]);
   switch (target) {
+    case "beer-cap": {
+      const bottle = stuckCap(world);
+      return bottle ? capPointOf(bottle) : null;
+    }
     case "study-glass": {
       const glass = world.things.list.find(t => t.id === "glass." + me && t.where !== "away");
       return present(glass?.p) ? [glass.p[0], glass.p[1] + 0.045, glass.p[2]] : null;

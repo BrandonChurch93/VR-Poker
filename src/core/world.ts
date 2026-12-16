@@ -275,6 +275,8 @@ export interface ManState {
   /** A direction can wait behind a deal, wager or guard. Only the system starts its body clock.
    * cue identifies the performance, since its first free step. A finished row cannot start twice. */
   gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean };
+  /** Donnie's duck starts at a physical cue, even with a muted or queued line. */
+  dip?: { id: "H1.06" | "G4.16" | "G4.18"; cue: number; since?: number };
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
   action: string;
   variant: number;

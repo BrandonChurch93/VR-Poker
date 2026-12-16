@@ -4,6 +4,7 @@
 import { makeHandAnswer, type HandAnswered } from "../../men/handanswer";
 import { markPainter } from "../../men/marks";
 import { makeLinePlay } from "../../men/lineplay";
+import { makeDip } from "./dip";
 import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
@@ -268,6 +269,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
 
   const marks = markPainter(root, "Donnie");
   const linePlay = makeLinePlay(root, "Donnie", k);
+  const dip = makeDip(root, k);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
   const handAnswer = makeHandAnswer(root, "Donnie", c);
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
@@ -696,6 +698,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
     }
     noteLaid(root, laughOver);
+    if (!o.play && dip(s, tick)) order.push("dip");
 
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
     const propState = props.apply(drawn, clips);

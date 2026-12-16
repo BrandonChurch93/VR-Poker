@@ -33,6 +33,7 @@ import { faceBodyOf, frameOf } from "../sal/puppet/pose";
 import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "./breathact";
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
 import { faceRowWorld, withBodyBreath } from "./facerow";
+import { bendAt, bentPoint } from "./dip";
 import lips from "./lips.measured.json";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
 import { laidOverOf, type OverBefore } from "./laughs";
@@ -540,9 +541,12 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       said.laugh = overs.length > 0 ? overs[overs.length - 1]!.size : 0;
     }
     const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct, overs);
-    const q = qMul(seatTurn, end.Wm);
+    const bend = man === "Donnie" ? bendAt(s, tick, k) : 0;
+    const base = qMul(seatTurn, end.Wm);
+    const q = bend ? qMul(qAbout([1, 0, 0], bend), base) : base;
     const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
-    return { p: toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), mouth: toRoom(add(end.M, qTurn(end.Wm, LIPS))),
+    const p = toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), mouth = toRoom(add(end.M, qTurn(end.Wm, LIPS)));
+    return { p: bend ? bentPoint(p, bend) : p, mouth: bend ? bentPoint(mouth, bend) : mouth,
       q: [q[0] / n, q[1] / n, q[2] / n, q[3] / n], halfM: [half[0], half[1], half[2]], radiusM: size.radiusM };
   };
 

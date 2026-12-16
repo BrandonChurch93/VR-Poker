@@ -18,6 +18,7 @@ import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, lineLookOf, linePointOf, reactionLook } from "../../men/lineacts";
 import { stepGesture } from "../../men/gesture";
+import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
@@ -666,6 +667,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     delete s.watched;
     delete s.gesture;
+    delete s.dip;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
     s.lookFromEyes = aheadOf(ch, ctx.config);
@@ -714,6 +716,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         if (e.kind === "thing_done" && me === "Vince" && e.name === "hands.fist.vince") {
           s.gesture = { id: "H1.05", cue: T, until: T + 28 * k };
         }
+        if (e.kind === "thing_done" && me === "Donnie") noteDip(s, e.name, T);
         if (e.kind === "thing_done" && e.man === me && (e.name === "stare.start" || e.name === "stare.end")) {
           noteStare(s, e, ticksOf(ctx.config.game.stareSeconds, ctx));
         }
@@ -1052,8 +1055,15 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       : comingTo === null ? answeringLook(world, me, T, ownLineLead) : null);
     const current = safeActionOf(s.action);
     if (directed && !(acting && (HANDS_ACTIONS.includes(s.action) || (current.kind === "game" && current.look)))) {
-      const until = s.lineId !== null ? s.lineUntil : coming && comingTo !== null ? coming.endTick : T + k;
-      if (s.lookAt !== directed) look(s, directed, T, Math.max(k, until - T), world, ctx, k);
+      const until = directed === "beer-cap" ? T + k : s.lineId !== null ? s.lineUntil : coming && comingTo !== null ? coming.endTick : T + k;
+      // Jitter should not restart the turn, but lifting a bottle well away
+      // from the first point should bring his eyes with it.
+      const movedCap = () => {
+        if (directed !== "beer-cap" || T - s.lookSince < 4 * k) return false;
+        const p = lookPointOf(directed, ch, s, world, ctx);
+        return Math.hypot(p[0] - s.lookPoint[0], p[1] - s.lookPoint[1], p[2] - s.lookPoint[2]) > 0.05;
+      };
+      if (s.lookAt !== directed || movedCap()) look(s, directed, T, Math.max(k, until - T), world, ctx, k);
       else s.lookUntil = Math.max(s.lookUntil, until);
     } else if (saidTo !== null) {
       const own = safeActionOf(s.action).look;
@@ -1109,7 +1119,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
 
     // ---- his idle business, when nothing of the game is his to do ----
-    if (s.action === "idle" && !contest && T >= s.nextBusinessAt) {
+    if (s.dip) stepDip(s, T, k);
+    if (s.action === "idle" && !contest && !s.dip && T >= s.nextBusinessAt) {
       const stream = ctx.random.stream(`${ch.unit}.business`);
       const hisTurn = view?.turn === me;
       const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
