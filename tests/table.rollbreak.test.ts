@@ -617,29 +617,61 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     expect(rollsLeft(world)).toEqual([1, 0]);
   });
 
-  it("5d. the wait's limit with the roll still in his hand (B8982: 'report explicitly what a holder sees if he outwaits it'): after the miss he holds it for 700 ticks; the change is held back until 600 ticks after the break, then written alone and comes with no hand (printed as OPEN, not a pass); he still holds the roll, no money and no count's; the counts are the game's", () => {
+  // 5d BEFORE B9302 (as written for B8982, on 91ff35b4f9): held 700 ticks, the change written alone on +600, in his
+  // piles at +700 with the roll still in his hand. The lead's B9302 (Dec 16, 2026: "Take B ... No change should
+  // travel on its own, nor does a holder get to spend both"): that is the fault. The same hold now asks the rule.
+  it("5d. the roll still in his hand past the wait's limit and past the stamp's 20 s (B9302: 'No change should travel on its own'): he holds it 1,300 ticks after the miss; on every tick all five of the change are held back in the dealer's hand, none written, none out, none in his piles; he still holds the roll, no money and no count's; the counts are the game's (STILL OPEN, not a pass: a holder who never lets go)", () => {
     const h = heldBreak();
     const { world, man, roll, heldAt, F } = h;
     takeAway.push(registerHandSteps(DEALER, inTheBreak));
     const since = F + 3;
+    const TICKS = 1300;
     const got = follow(
       h,
-      700,
+      TICKS,
       (stepped) => ({ at: [heldAt[0] + 0.1 * Math.min(1, Math.max(0, (stepped - F - 7) / 5)), heldAt[1], heldAt[2]], holds: true }),
       (stepped) => {
         if (stepped === since) man(ROLL_ACTION, since, since + LEN);
         if (stepped === since + LEN) man("idle", since + LEN, since + LEN + 6000);
       },
     );
-    const outs = got.change.map((t) => Number(t.data.mvWaitOut) - F);
-    console.log(`ROLLBREAK 5d (he never lets go; OPEN, not a pass): miss written +${Number(roll.data.handOffMissed) - F}; the change held back ${got.changeHeldTicks} ticks, written alone +${[...new Set(outs)].join(", +")}, first lying +${got.changeOutFirst - F} with no hand's steps, in his piles at +700 ${inPiles(got.change)} of ${got.change.length}; WHAT THE HOLDER SEES from then: the change in his piles and the roll it is the change of still in his hand (held by ${String(roll.heldBy)}, spot ${moneySpotOf(roll)}, stamp ${String(roll.data.mvKind)}); ticks with the counts off ${got.off}`);
+    const missed = Number(roll.data.handOffMissed);
+    console.log(`ROLLBREAK 5d (he never lets go; OPEN, not a pass): miss written +${missed - F}; of the ${TICKS} ticks, all of the change held back in the dealer's hand on ${got.changeHeldTicks}; written out +${got.change.map((t) => Number(t.data.mvWaitOut) - F).join(", +")}; stamped still ${got.change.filter((t) => t.data.mvKind === "change_out" && t.data.mvHold === F).length} of ${got.change.length}; first on the table +${got.changeOutFirst < 0 ? "never" : got.changeOutFirst - F}; in his piles at the end ${inPiles(got.change)}; WHAT THE HOLDER SEES: the roll in his hand (held by ${String(roll.heldBy)}, spot ${moneySpotOf(roll)}, stamp ${String(roll.data.mvKind)}) and no change; ticks the counts were not the game's ${got.off}`);
     expect(got.off).toBe(0);
-    expect(outs).toEqual(got.change.map(() => MOST));
-    expect(got.changeOutFirst).toBeGreaterThan(F + MOST);
-    expect(inPiles(got.change)).toBe(WORTH);
+    expect(TICKS).toBeGreaterThan(MOST + 600);
+    // Held on every tick from the one after the miss to the end, past +600 and past +1200.
+    expect(got.changeHeldTicks).toBe(F + TICKS - missed);
+    expect(got.change.map((t) => [t.data.mvWaitOut, t.data.mvAlone, t.data.mvSince, t.where, t.data.mvKind, t.data.mvHold])).toEqual(got.change.map(() => [undefined, undefined, undefined, "man", "change_out", F]));
+    expect(got.changeOutFirst).toBe(-1);
+    expect(inPiles(got.change)).toBe(0);
     expect([roll.heldBy, roll.where, moneySpotOf(roll), roll.data.mvKind]).toEqual(["right", "hand", "gone", undefined]);
     expect(worthOf(moneyOf(world.things, "You"))).toBe(got.want.you);
     expect(rollsLeft(world)).toEqual([1, 1]);
+  });
+
+  it("5d2. he lets the roll go only 1,250 ticks after the break (B9302: 'Test +599/600/601 and long hold'): the change is held back until the roll lies; the roll and all five are stamped anew on one tick, with the new stamp's limit, none written alone; no hand takes the roll again", () => {
+    const h = heldBreak();
+    const { man, roll, heldAt, F } = h;
+    takeAway.push(registerHandSteps(DEALER, inTheBreak));
+    const since = F + 3;
+    const UP = F + 1250;
+    const got = follow(
+      h,
+      1400,
+      (stepped) => ({ at: [heldAt[0] + 0.1 * Math.min(1, Math.max(0, (stepped - F - 7) / 5)), heldAt[1], heldAt[2]], holds: stepped < UP }),
+      (stepped) => {
+        if (stepped === since) man(ROLL_ACTION, since, since + LEN);
+        if (stepped === since + LEN) man("idle", since + LEN, since + LEN + 6000);
+      },
+    );
+    console.log(`ROLLBREAK 5d2 (let go +1250): the roll lies and is stamped anew +${got.liesAt - F}; the change held back ${got.changeHeldTicks} ticks; stamped anew ${got.change.map((t) => `+${Number(t.data.mvFirst) - F}`).join(", ")}; written out ${got.change.map((t) => String(t.data.mvWaitOut)).join(", ")}; first on the table +${got.changeOutFirst < 0 ? "never" : got.changeOutFirst - F}; ticks a hand held the roll again ${got.heldAgain}; counts off ${got.off}`);
+    expect(got.off).toBe(0);
+    expect(got.liesAt).toBeGreaterThan(UP);
+    expect(got.liesAt).toBeLessThan(UP + 120);
+    expect(got.change.map((t) => [t.data.mvFirst, t.data.mvAgain, t.data.mvHold, t.data.mvBound, t.data.mvAlone, t.data.mvWaitOut])).toEqual(got.change.map(() => [got.liesAt, true, undefined, undefined, undefined, undefined]));
+    expect([roll.data.mvKind, roll.data.mvAgain, roll.data.brokeAt, roll.data.mvAlone]).toEqual(["roll_in", true, F, undefined]);
+    expect(got.changeOutFirst).toBe(-1);
+    expect(got.heldAgain).toBe(0);
   });
 
   it("5e. a bet of the player's while the change is held back (B8982: 'never delay the game itself, debit twice'): the bet's stacks are the pot's on the bet's tick, counted once, and stay held back with the others; they come with the fresh action, to the pot and to his piles", () => {
