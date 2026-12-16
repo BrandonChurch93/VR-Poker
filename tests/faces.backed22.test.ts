@@ -27,9 +27,16 @@ describe("the 22 unspoken performances, each alone, by turning just its file off
     expect(record.route.needsPacks).toBe(true);
     expect(record.route.whole.singleFaceFilesAsked).toBe(0);
     expect(record.route.whole.held).toEqual(IDS);
-    // The later share refused once: nothing of it is held then, and the next ask for a night line brings it.
-    expect(record.route.refused.held.filter((id: string) => !record.route.button.held.includes(id))).toEqual([]);
     expect(record.route.refused.heldAfterTheNextAsk).toEqual(IDS);
+  });
+
+  it("at the button all 22 are held: with the later share held back, and with the later share refused", () => {
+    // A row with no voice can be cued on the first deal: it comes with the button's share and waits for nothing.
+    expect(record.route.button.laterHeldBack).toBeGreaterThan(0);
+    expect(record.route.button.held).toEqual(IDS);
+    expect(record.route.refused.laterRefused).toBeGreaterThan(0);
+    expect(record.route.refused.held).toEqual(IDS);
+    for (const id of IDS) expect(record.answer[id].loadedFrom).toBe(`${record.route.packs.faces} (the button's share)`);
   });
 
   it("no marker was set by hand for any row that counts", () => {
