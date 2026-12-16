@@ -1,5 +1,7 @@
 import { expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import type { World } from "../src/core/world";
+import { streetOff } from "../src/scenes/room";
 import { readTheList } from "../src/sound/testing/listread";
 import { eyesView, overlaps, rectOfBox, rectOfPlacement } from "../src/ui/placer";
 import { ui } from "../src/ui/tuning";
@@ -7,11 +9,14 @@ import { ui } from "../src/ui/tuning";
 // Both failures had a clear plate when the words were placed. Watching the first frame alone
 // misses the card paths that enter the picture while the same words are still on screen.
 it.each([
-  { id: "E2.04", deal: "replacements", until: 7500 },
-  { id: "E4.09", deal: "the first five cards after an ante", until: 82000 },
-])("keeps $id in place and clear of $deal", async ({ id, until }) => {
+  { id: "E2.04", deal: "replacements", until: 7500, street: true },
+  { id: "E4.09", deal: "the first five cards after an ante", until: 82000, street: false },
+  { id: "E4.09", deal: "the first five cards after an ante", until: 98000, street: true },
+])("keeps $id in place and clear of $deal (street: $street)", async ({ id, until, street }) => {
   await readTheList();
   const { engine } = startNight({ preset: "night.first", seed: 1989, mode: "capture", autoplay: true });
+  // Preserve the original ante regression as well as the later deal in a live street night.
+  if (!street) streetOff(engine.world as World);
   const hits: number[] = [];
   let inFlight = 0, stationary = 0, changes = 0;
   let previous: string | undefined;
