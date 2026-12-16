@@ -2,7 +2,7 @@
 // the failed starts, the frame-time readout and the probe's text end, in the workspace's own browser.
 // Nothing here waits on wall time: the page's frame callback is a queue the test pumps with its own
 // time stamps, and every check reads the page as it stands after a key or a call.
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { createServer, type ViteDevServer } from "vite";
 import type { Browser, Page as BrowserPage } from "playwright-core";
 // @ts-expect-error plain JavaScript helpers shared with the tools
@@ -174,11 +174,17 @@ beforeAll(async () => {
 // fell on "Hook timed out in 10000ms" in whole reads of the page group (Dec 8, 2026, the third reader's,
 // STATED by the lead); this file has not been seen to fall that way. A read that leaves the last case out
 // still closes here, under the hook's own limit.
+// Each case owns its browser. In particular, don't leave a failed test's
+// renderer or a simulated headset running during the next WebGL start.
+const closeBrowsers = async () => {
+  for (const browser of open.splice(0)) if (browser.isConnected()) await browser.close();
+};
+afterEach(closeBrowsers);
 let closed = false;
 const closeAll = async () => {
   if (closed) return;
   closed = true;
-  for (const browser of open) await browser.close().catch(() => {});
+  await closeBrowsers();
   await server?.close();
 };
 afterAll(async () => {
@@ -407,6 +413,7 @@ describe("the page, by keyboard only", () => {
     expect(p.sayBox!.x1).toBeLessThanOrEqual(p.window.width);
     expect(p.sayBox!.y1).toBeLessThanOrEqual(p.window.height);
     expect(p.sayBox!.y0).toBeGreaterThanOrEqual(p.stage!.y1);
+    await refused.page.context().browser()!.close();
 
     const given = await openPage({ main: fakeMain(undefined, "{ seed: 1, nightNumber: 1, sessionRefused: false }") });
     await given.page.click("#sit");
@@ -432,6 +439,48 @@ describe("the page, by keyboard only", () => {
 });
 
 describe("the page where the game cannot be played", () => {
+  // Unlike an unsupported browser, an interrupted start is recoverable.
+  // Only the retry control may show. It must really reload the same visit,
+  // not sit the user down or leave a second listener on the restored page.
+  const recoverStart = async (page: BrowserPage) => {
+    const before = await read(page);
+    expect(before.state).toBe("failedStart");
+    expect(before.still.shown).toBe(true);
+    expect(before.sayShown).toBe(true);
+    expect(before.say).toBe(copy.page.failedStart);
+    expect(sentences(before.say!)).toBe(1);
+    expect(before.controls.map(({ id, name }) => [id, name])).toEqual([["retry", copy.page.retry]]);
+    expect(before.controls[0].box!.y0).toBeGreaterThanOrEqual(before.stage!.y1);
+    expect(before.noteShown).toBe(false);
+    expect(before.text.replace(copy.title, "").replace(copy.page.standInNote, "").trim().split(/\n+/))
+      .toEqual([copy.page.failedStart, copy.page.retry]);
+    expect(before.pure).toEqual([]);
+    expect(before.sounds).toBe(0);
+    const address = page.url();
+    let loads = 0;
+    await page.route("**/src/main.ts", route => {
+      loads++;
+      return route.fulfill({ contentType: "text/javascript", body: fakeMain() });
+    });
+    await press(page, "Tab");
+    const focused = await read(page);
+    expect(focused.active).toBe("retry");
+    expect(focused.focusRing!.style).toBe("solid");
+    expect(parseFloat(focused.focusRing!.width)).toBeGreaterThanOrEqual(2);
+    await Promise.all([page.waitForEvent("load"), press(page, "Enter")]);
+    expect(page.url()).toBe(address);
+    expect(loads).toBe(1);
+    const lobby = await read(page);
+    expect(lobby.state).toBe("first");
+    expect(lobby.calls).toEqual([]);
+    expect(lobby.controls.map(c => c.id)).toEqual(["sit", "how-open", "credits-open"]);
+    expect(lobby.sounds).toBe(0);
+    await page.locator("#sit").press("Enter");
+    const seated = await read(page);
+    expect(seated.state).toBe("seated");
+    expect(seated.calls).toEqual([["sitDown", { headset: false }]]);
+  };
+
   const onlyThePictureAndOneSentence = (p: Awaited<ReturnType<typeof read>>, sentence: string) => {
     expect(p.still.shown).toBe(true);
     expect(p.say).toBe(sentence);
@@ -504,7 +553,7 @@ describe("the page where the game cannot be played", () => {
     expect(p.calls).toEqual([]);
     expect(p.state).toBe(outcome === "resolve" ? "first" : "failedStart");
     expect(await sit.isEnabled()).toBe(outcome === "resolve");
-    if (outcome === "reject") onlyThePictureAndOneSentence(p, copy.page.failedStart);
+    if (outcome === "reject") await recoverStart(page);
     await page.context().browser()!.close();
   }, 120000);
 
@@ -516,17 +565,13 @@ describe("the page where the game cannot be played", () => {
     await page.context().browser()!.close();
   }, 120000);
 
-  it("after a start that throws, and after a load that fails: the picture and one sentence", async () => {
-    const thrown = await openPage({ main: brokenMain });
-    let p = await read(thrown.page);
-    expect(p.state).toBe("failedStart");
-    onlyThePictureAndOneSentence(p, copy.page.failedStart);
+  it("after a start that throws, and after a load that fails: the picture, one sentence and a working retry", async () => {
+    const thrown = await openPage({ main: brokenMain, query: "?seed=5" });
+    await recoverStart(thrown.page);
     await thrown.page.context().browser()!.close();
 
     const rejected = await openPage({ main: fakeMain(`Promise.reject(new Error("no"))`) });
-    p = await read(rejected.page);
-    expect(p.state).toBe("failedStart");
-    onlyThePictureAndOneSentence(p, copy.page.failedStart);
+    await recoverStart(rejected.page);
     await rejected.page.context().browser()!.close();
   }, 120000);
 
@@ -586,6 +631,7 @@ describe("the frame-time readout and the probe", () => {
       await page.evaluate((frames) => (window as unknown as { pump(n: number, ms: number): void }).pump(frames, 12.5), ui.probe.settle + ui.probe.frames + 1);
       expect(await page.evaluate(() => document.getElementById("probe-say")!.textContent)).toBe(copy.probe.done);
       const text = await page.evaluate(() => (document.getElementById("probe-text") as HTMLTextAreaElement).value);
+      await page.context().browser()!.close();
       return text.split("\n").filter((line) => line.startsWith(`${copy.probe.rowWhere}: `));
     };
     expect(await where("{ seed: 1, nightNumber: 1, sessionRefused: true }")).toEqual([`${copy.probe.rowWhere}: ${copy.probe.onPage}`]);
