@@ -3297,7 +3297,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             )
           : null;
       // Round the cigar's take and through a sip the trunk is the clip's, as the head is (`look`): his hand is at his mouth where the clip has both.
-      const laid = whole && look > 0 ? { ...whole, size: whole.size * Math.min(1, look) } : null;
+      // UNDER A TAKE HE STANDS FOR THE TRUNK IS THE TAKE'S (./fine.ts: his bend is the least that leaves his arm its
+      // length to the hold; ./finerig.ts solves the arm after this and never stretches it). MEASURED with the laugh
+      // laid over it, night seed 11, line D2.38 from tick 30873 over the break sent 30657: his right shoulder went
+      // from (-332, 1235, -493) to (-304, 1312, -565) in the laugh's beats and his hold stood up to 76 mm over the
+      // change it carried (no bone within 60 mm of stack.You.15 to .18 on 77, 68, 36 and 60 of 109 ticks). The laugh
+      // comes in as the take's arm goes out (`fineStep.arm`).
+      const takes = fineStep ? 1 - Math.min(1, Math.max(0, fineStep.arm)) : 1;
+      const laid = whole && look > 0 && takes > 0 ? { ...whole, size: whole.size * Math.min(1, look) * takes } : null;
       if (laid) {
         // The laugh poses the drawn pose still holds a share of (a going-over out of the laugh).
         const carried: { name: string; step: number; share: number }[] = [];
