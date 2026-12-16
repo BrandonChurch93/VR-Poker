@@ -8,6 +8,7 @@
 //
 // Nothing here reads the world: three small sums on a rotation.
 import type { Quat, Vec3 } from "../../core/world";
+import { hyp2 } from "./hyp";
 import { qFromAxes, qLying, qTurn, yawOf } from "./kinds";
 
 const AXES: readonly Vec3[] = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
@@ -50,7 +51,7 @@ export const dieSnap = (q: Quat): Quat => {
   const axes: Vec3[] = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
   axes[i] = [0, plus ? 1 : -1, 0];
   const side = qTurn(q, AXES[j]!);
-  let n = Math.hypot(side[0], side[2]);
+  let n = hyp2(side[0], side[2]);
   if (!(n > 1e-9)) {
     // (Cannot be: the axis beside the most upright one is never upright itself. Kept so that no sum divides by 0.)
     side[0] = 1;

@@ -210,9 +210,14 @@ export const stepPeanuts = (world: World, tick: number): void => {
   }
   let mouth: Vec3 | null = null;
   for (const t of things.list) {
-    if (!t || t.kind !== "peanut" || t.where === "away" || t.where === "man") continue;
+    // A carried nut belongs to the catch until released. A loose quarter
+    // can land in a glass too, but never counts as something to eat.
+    if (!t || t.where === "away" || t.where === "man") continue;
+    const coin = t.kind === "quarter";
+    if (t.kind !== "peanut" && !coin) continue;
     // EATEN: in the player's hand, at his mouth.
     if (t.heldBy !== null) {
+      if (coin) continue;
       mouth ??= mouthOf(world);
       if (mouth.every(Number.isFinite) && hyp3(t.p[0] - mouth[0], t.p[1] - mouth[1], t.p[2] - mouth[2]) <= PEANUT.mouthM) {
         sendAway(t);
@@ -229,7 +234,8 @@ export const stepPeanuts = (world: World, tick: number): void => {
       const rim = g.p[1] + halfOf(g);
       if (hyp2(t.p[0] - g.p[0], t.p[2] - g.p[2]) > Math.min(PEANUT.inGlassM, radiusOf(g)) || t.p[1] < rim - 0.01 || t.p[1] - halfOf(t) > rim + PEANUT.overGlassM) continue;
       things.happened.push({ what: "landed", id: t.id, at: clampInRoom([t.p[0], rim, t.p[2]]), speed: hyp3(t.v[0], t.v[1], t.v[2]), on: g.id });
-      g.data.peanuts = (typeof g.data.peanuts === "number" ? g.data.peanuts : 0) + 1;
+      if (coin) g.data.quarters = (typeof g.data.quarters === "number" ? g.data.quarters : 0) + 1;
+      else g.data.peanuts = (typeof g.data.peanuts === "number" ? g.data.peanuts : 0) + 1;
       sendAway(t);
       t.data.inGlass = g.id;
       break;

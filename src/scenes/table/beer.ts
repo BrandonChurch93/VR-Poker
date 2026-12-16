@@ -19,7 +19,7 @@
 import type { ClockNumbers } from "../../core/tick";
 import { HAND_SIDES, type HandState, type Thing, type ThingsSlice, type Vec3, type World } from "../../core/world";
 import { handsTuning } from "../../hands/tuning";
-import { hyp3 } from "./hyp";
+import { hyp2, hyp3 } from "./hyp";
 import { kindOf, qTurn } from "./kinds";
 import { gripPointOf } from "./queries";
 import { halfOf, letFly, makeThing, tipped, wake } from "./things";
@@ -170,7 +170,7 @@ const popCap = (things: ThingsSlice, b: Thing, cap: Vec3, opener: Thing, tick: n
   const up = qTurn(b.q, [0, 1, 0]);
   let ax = cap[0] - opener.p[0];
   let az = cap[2] - opener.p[2];
-  const far = Math.hypot(ax, az);
+  const far = hyp2(ax, az);
   if (far > 1e-6) {
     ax /= far;
     az /= far;
