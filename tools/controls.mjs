@@ -88,6 +88,7 @@ await main(import.meta.url, "controls", USAGE, async (argv) => {
         things: list.filter((t) => t.kind !== "card").map((t) => ({ id: t.id, kind: t.kind, p: t.p.map((x) => Math.round(x * 1000) / 1000) })),
         ui: { helpOpen: w.ui.helpOpen, handName: w.ui.handName },
         head: w.hands.head.q.map((x) => Math.round(x * 1000) / 1000),
+        headAt: w.hands.head.p.map((x) => Math.round(x * 1000) / 1000),
         room: { lampOn: w.room.lamp ? w.room.lamp.on : null },
         shop: { lighterLit: w.shop.lighterLit, cardOpen: w.shop.cardOpen },
         point: s ? { s, box: { left: b.left, top: b.top, width: b.width, height: b.height } } : null,
@@ -146,6 +147,15 @@ await main(import.meta.url, "controls", USAGE, async (argv) => {
         await step(ticks);
         await page.keyboard.up(codeName);
         await step(2);
+      },
+      /** A key of the mouse hands pressed and kept down, and let go: real key events, the ticks stepped between. */
+      async keyDown(codeName, ticks = 3) {
+        await page.keyboard.down(codeName);
+        return step(ticks);
+      },
+      async keyUp(codeName, ticks = 2) {
+        await page.keyboard.up(codeName);
+        return step(ticks);
       },
       /** Real wheel notches: up is away from the user (negative deltaY). */
       async wheel(notches) {
