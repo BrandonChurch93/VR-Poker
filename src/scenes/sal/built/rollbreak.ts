@@ -270,14 +270,55 @@ export const rollBreakStepsOf = (move: Readonly<HandMove>): HandSteps | null => 
   if (touch >= release) return null;
   const b: Way = { touch: grab, money, letGo: release, lay: null, of: move.of, road };
   const inHand = rollBreakInHand(move.nth, move.of);
-  return {
-    touch,
-    letGo: release,
-    holdAt: (tick: number) => {
-      const h = rollBreakHoldAt(b, clamp(tick, touch, release));
-      return [h[0] + inHand[0], h[1] + inHand[1], h[2] + inHand[2]];
-    },
+  const at = (tick: number): Vec3 => {
+    const h = rollBreakHoldAt(b, clamp(tick, touch, release));
+    return [h[0] + inHand[0], h[1] + inHand[1], h[2] + inHand[2]];
   };
+  const letGo = rollBreakLetGoOf(at, touch, release, move.to);
+  return { touch, letGo, holdAt: (tick: number) => at(Math.min(tick, letGo)) };
+};
+
+/**
+ * THE LET GO OF ONE STACK OF THE CHANGE (the lead's B8845, Dec 16, 2026: "the paid piles move directly toward the
+ * pot, the refund directly to You from actual release, all supported until actual let-go"). A stack whose own
+ * landing his hand is closing on at the release is let go there, with the push, as ever (the player's). One it
+ * is then going away from (the part of the price the pot gets: its landing lies behind the push) is let go on
+ * the tick of its ride on which his hand closes on that landing the most, flat: it leaves his hand going toward
+ * where it lands. MEASURED before (wrist_guide_builder's cases on 1a6ed23a4, f310f46457): all five were let go on
+ * the one tick of the push toward the player, the pot's 117.7 to 192.9 mm from their landings and going away
+ * (to 130.1 and 202.9 mm). A stack his hand closes on at no tick of its ride: the release, as before.
+ */
+export const rollBreakLetGoOf = (at: (tick: number) => Vec3, touch: number, release: number, to: Readonly<Vec3> | null | undefined): number => {
+  if (!to || !to.every((v) => Number.isFinite(v))) return release;
+  const far = (tick: number): number => {
+    const p = at(tick);
+    return Math.hypot(p[0] - to[0], p[2] - to[2]);
+  };
+  if (far(release) < far(release - 1)) return release;
+  // The stacks of one price go together, the top with what is under it: the tick of his hand's longest step, where
+  // it closes on this landing then (one tick for every stack, whatever its own landing).
+  let fast = release;
+  let long = 0;
+  for (let t = touch + 1; t < release; t++) {
+    const a = at(t);
+    const b = at(t - 1);
+    const d = Math.hypot(a[0] - b[0], a[2] - b[2]);
+    if (d > long) {
+      long = d;
+      fast = t;
+    }
+  }
+  if (fast < release && far(fast) < far(fast - 1)) return fast;
+  let best = release;
+  let most = 0;
+  for (let t = touch + 1; t < release; t++) {
+    const closes = far(t - 1) - far(t);
+    if (closes > most) {
+      most = closes;
+      best = t;
+    }
+  }
+  return best;
 };
 
 /** Whether a stamp's action is the one laid by his standing body (./fine.ts, a roll at the player's place): then this file's seated plan is not its. */
