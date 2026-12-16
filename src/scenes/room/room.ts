@@ -301,6 +301,7 @@ const pullChain = (world: World, tick: number, ctx: Ctx, rows: RoomRows): boolea
   l.on = !l.on;
   l.pulls += 1;
   l.changedAt = tick;
+  if (!l.on) l.darkSince = tick;
   addSound(world, { id: SOUND.lampChain, at: lampPlaces(world.room).handle, take: pickTake(ctx, "room.lamp", SOUND.lampChain) });
   // The neon's hum comes up as the lamp goes out, and back down as it comes on, over the same ticks as the light.
   if (rows === "all") {

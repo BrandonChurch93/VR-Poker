@@ -4,6 +4,7 @@
 // three.js and no drawing: both browser and Node tests run it.
 import { makeHandAnswer, type HandAnswered } from "../../men/handanswer";
 import { markPainter } from "../../men/marks";
+import { makeLinePlay } from "../../men/lineplay";
 import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
@@ -270,6 +271,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   const guard = makeGuard({ root, bones }, clips);
 
   const marks = markPainter(root, "Vince");
+  const linePlay = makeLinePlay(root, "Vince", k);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
   const handAnswer = makeHandAnswer(root, "Vince", c);
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
@@ -717,6 +719,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     // whole steps (src/scenes/men/handanswer.ts). Not on a bench's own play of a clip.
     const answered: HandAnswered | null = o.play ? null : handAnswer.apply(s as never, tick);
     if (answered) order.push("answer");
+    if (!o.play && !reached && !off && !sips.has(drawn.name) && linePlay(world, tick, !!answered)) order.push("line");
 
     // 4. Seat-side table props (card fan in left hand, whiskey glass on felt / lifted during sip).
     const holdingCards = world.game?.view ? world.game.view.stillIn.includes("Vince") : true;

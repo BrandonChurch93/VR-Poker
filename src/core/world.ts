@@ -512,6 +512,8 @@ export interface RoomSlice {
     level: number;
     /** The tick of the last pull; -1 before the first. */
     changedAt: number;
+    /** The off edge of this pull pair, retained when the chain is pulled again. */
+    darkSince?: number;
     /** The hand that has hold of the pull chain, the height of its wrist when it took hold, and how far it has drawn the chain down, in metres. */
     chainHeldBy: HandSide | null;
     chainGrabY: number;
