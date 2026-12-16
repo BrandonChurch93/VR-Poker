@@ -26,83 +26,45 @@
 // laughs under D2.r04 of the three page nights). The third row holds it: every body step of that laugh is played
 // ONE way.
 //
-// THE READ. night.first, seed 1987, the sound's list read (the page's night), stepped to the first laugh of the
-// game he begins with D2.r04 (the row's first tick 19,695, the laugh from 19,696: tests/men.breathact). Nothing is
-// drawn: each row asks his book what it plays for the start (`BOOK.nameOf` of the start as his book's reading of
-// the slice gives it), which is what the drawer plays for it; null is the breath (his home pose held).
-//   Row 1 reads his slice as the puppet left it on the laugh's first tick.
-//   Row 2 reads a slice MADE BY HAND: his slice as the puppet left it 48 ticks after the row's first tick (the row
-//   over, the laugh under way), with a row that is no breath written into it as his puppet step writes a row
-//   (`lineId`, `lineSince`, `lastLineId` and the face's copy). The night itself is not changed.
-import { beforeAll, describe, expect, it } from "vitest";
-import { startNight } from "../src/capture/worldtake";
+// B8049: this combination belongs to an old recording, not the reactive
+// pool of a new night. Replay the three states a saved puppet passes through
+// with Vince's actual drawer. Keep the row out of his current slice on the
+// first step, and drop it entirely after its 44 ticks.
+import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
-import type { ManState, World } from "../src/core/world";
+import { emptyWorld, type ManState } from "../src/core/world";
 import { isBreathRow } from "../src/scenes/men/breathact";
 import { startOf } from "../src/scenes/men/drawn";
 import { BOOK, CLIP_NAMES } from "../src/scenes/vince/built/played";
-import { readTheList } from "../src/sound/testing/listread";
 
 const ROW = "D2.r04";
-const SEED = 1987;
-/** A row of his that is no breath, for the slice made by hand. */
 const NEXT = "C6.21";
+const SEED = 1987;
 const K = config.clock.tickHz / config.clock.puppetStepHz;
-/** What his book plays for the action his slice holds; null: his home pose held (the breath). */
 const playedOf = (s: Readonly<ManState>): string | null => BOOK.nameOf(startOf(BOOK.sliceOf ? BOOK.sliceOf(s, K) : s), K, CLIP_NAMES);
-
-const read: { first: ManState | null; firstTick: number; later: ManState | null; laterTick: number; rowSince: number; onTicks: (string | null)[]; trail: { tick: number; played: string | null }[] } = {
-  first: null,
-  firstTick: -1,
-  later: null,
-  laterTick: -1,
-  rowSince: -1,
-  onTicks: [],
-  trail: [],
+const rowSince = 19_695;
+const firstTick = rowSince + 1;
+const laterTick = rowSince + 48;
+const first: ManState = {
+  ...emptyWorld(config, SEED).men.Vince, action: "laugh", actionSince: firstTick, actionUntil: firstTick + 72,
+  lastLineId: "A9.32", lineSince: 19_579, lineAtStart: ROW, lineSinceAtStart: rowSince,
 };
-
-beforeAll(async () => {
-  await readTheList();
-  const night = startNight({ preset: "night.first" as never, seed: SEED, mode: "capture", autoplay: true });
-  let held: { s: ManState; tick: number } | null = null;
-  for (let n = 0; n < 60000 && !(night.engine.world as World).game.over; n++) {
-    night.engine.step(1);
-    const w = night.engine.world as World;
-    const s = w.men.Vince, tick = w.tick;
-    if (read.first === null) {
-      // the first tick of a laugh of his: kept until his slice says which row it began with
-      if (s.action === "laugh" && s.actionSince === tick) {
-        held = { s: structuredClone(s) as ManState, tick };
-        read.trail = [];
-      }
-      if (held && s.action === "laugh" && s.actionSince === held.tick && isBreathRow(s.lineId) && s.lineId === ROW && s.actionSince - s.lineSince >= 0 && s.actionSince - s.lineSince < 2 * K) {
-        read.first = held.s;
-        read.firstTick = held.tick;
-        read.rowSince = s.lineSince;
-      }
-    }
-    // every tick of the laugh from its first, what his book plays (for the row of the body's whole step)
-    if (held && s.action === "laugh" && s.actionSince === held.tick && (read.first === null || tick - read.rowSince < 48)) read.trail.push({ tick, played: playedOf(s) });
-    if (read.first !== null) {
-      const t = tick - read.rowSince;
-      if (s.action === "laugh" && s.actionSince === read.firstTick && t < 48) read.onTicks.push(playedOf(s));
-      if (t === 48) {
-        read.later = structuredClone(s) as ManState;
-        read.laterTick = tick;
-        break;
-      }
-    }
-  }
-  console.log(
-    `MEASURED seed ${SEED}: his first laugh of the game begun with ${ROW}: the row from tick ${read.rowSince}, the laugh from tick ${read.firstTick}; ` +
-      `on its first tick his slice holds lineId ${read.first?.lineId ?? "none"}, the face's line ${read.first?.faceLineId ?? "none"}, the start's record ${read.first?.lineAtStart ?? "none"}, and his book plays ${read.first ? (playedOf(read.first) ?? "nothing (his home pose held)") : "?"}; ` +
-      `on the ${read.onTicks.length} ticks of the laugh read up to 48 ticks after the row's first, his book plays a clip on ${read.onTicks.filter((x) => x !== null).length}; ` +
-      `48 ticks after the row's first (tick ${read.laterTick}) his slice holds action ${read.later?.action}, lineId ${read.later?.lineId ?? "none"}, lastLineId ${read.later?.lastLineId ?? "none"}, and his book plays ${read.later ? (playedOf(read.later) ?? "nothing (his home pose held)") : "?"}`,
-  );
-}, 240_000);
+const during: ManState = {
+  ...first, lineId: ROW, lineSince: rowSince, lineUntil: rowSince + 44, lastLineId: ROW,
+  faceLineId: ROW, faceLineSince: rowSince, faceLineUntil: rowSince + 44,
+};
+const later: ManState = { ...during, lineId: null, faceLineId: null };
+const trail = Array.from({ length: 48 }, (_, i) => ({
+  tick: firstTick + i,
+  played: playedOf(i < K ? first : i < 44 ? during : later),
+}));
+const read = { first, later, firstTick, laterTick, trail };
 
 describe("the two corners of the breath act's drawer, and the body's whole step under it: the row said with a start is in the puppet's record of the start", () => {
-  it("the read is made: a laugh of the game begun with D2.r04, its first tick, and the laugh still under way 48 ticks after the row's first", () => {
+  it("an old start record still reads as a breath for all 48 ticks, unlike an ordinary laugh", () => {
+    expect(playedOf({ ...first, lineAtStart: NEXT })).toBe("vince.act.C6.21.1");
+    expect(playedOf({ ...first, lineAtStart: null, lineSinceAtStart: 0 })).toMatch(/^vince\.action\.laugh/);
+    expect(trail.every((e) => e.played === null)).toBe(true);
     expect(read.first, "a laugh of his begun with the row").not.toBeNull();
     expect(read.later, "his slice 48 ticks after the row's first").not.toBeNull();
     expect(isBreathRow(NEXT), "the row written by hand is no breath").toBe(false);

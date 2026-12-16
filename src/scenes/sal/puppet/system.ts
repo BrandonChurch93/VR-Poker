@@ -10,7 +10,7 @@ import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, t
 import type { ManName, SeatName } from "../../../game/events";
 import { lookFromNow } from "../../../faces/live";
 import { wordTimesOf } from "../../../talk/captions";
-import { LINE } from "../../../talk/data";
+import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
 import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
@@ -76,6 +76,14 @@ export const laughRowsFor = (world: World, man: ManName): { shipped: string[]; p
   }
   return { shipped, plannedOnly };
 };
+
+/** A shipped cue can still belong exclusively to a once-a-night story. Calling
+ * sayLine on it as a reaction would bypass the moment's lockout (B8049).
+ * Keep the inventory intact: scripted performances still count for the pool. */
+export const reactiveLaughRowsFor = (world: World, man: ManName): string[] =>
+  laughRowsFor(world, man).shipped.filter((id) =>
+    !MOMENT_OF_ENTRY.get(id)?.entries.some((entry) => entry.id === id && entry.repeat === "once"),
+  );
 
 /**
  * The row of `man`'s pool that a line of his sounds (the lead's B4826 (3), Dec 9, 2026: "a row said aloud is a row
@@ -767,7 +775,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         const lineBusy =
           world.talk.speaking.some((l) => l.cutTick === null && l.endTick > T) ||
           world.talk.coming.some((l) => l.speaker === me && l.cutTick === null && l.startTick <= T + lockout);
-        const pool = laughRowsFor(world, me).shipped;
+        const pool = reactiveLaughRowsFor(world, me);
         const offLockout = pool.filter((id) => {
           const prev = lm.lastLaughRowAt.get(id);
           return prev === undefined || T - prev >= lockout;

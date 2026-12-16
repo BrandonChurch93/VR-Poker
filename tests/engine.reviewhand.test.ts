@@ -10,11 +10,8 @@
 // one take ... make the Node test read the same sound list the page reads, so the test sees the rows the page
 // sees"). This file reads the sound's list as the page does before a night in a capture (readTheList of
 // src/sound/testing/listread.ts), so every line lasts its voice file's length and a man's reactive laugh, which
-// is never chosen where its row has no file, is said here as on the page. The rows the test then sees beside the
-// 23 are the game's own laugh (B8035 (2)): Vince's D2.r04, the script's cue for his laugh F1.17, once in hand 1
-// before the take's first tick and once inside the take. They are held to the men's reactive laugh pool by the
-// one rule the review tool uses (laughPoolOf and ownLaughsOf of tools/talkreview.mjs), by name, and any other row
-// beside the 23 fails here as it fails there.
+// is never chosen where its row has no file, is said here as on the page. B8049: a story's once-only
+// breath must never be borrowed as a free laugh, either during the piece or in the lead-in.
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -43,8 +40,6 @@ const parted = (events: readonly SoundEvent[], startTick: number) => {
   const inside = ownLaughsOf(piece.ids, all.filter((e) => e.tick >= startTick), laughPool) as { piece: SoundEvent[]; laughs: Laugh[] };
   return { rows: inside.piece, laughs: inside.laughs, before: all.filter((e) => e.tick < startTick) };
 };
-/** The game's own laugh of this take, MEASURED on the page's take of Dec 15, 2026 (sha 9198fc7c...) and here. */
-const OWN_LAUGH = { id: "D2.r04", man: "Vince", row: "F1.17", source: "Vince.mouth", after: "A9.16", before: "A7.09" };
 
 describe("the take of the review piece \"One hand at the table\" (preset review.hand)", () => {
   beforeAll(async () => {
@@ -105,17 +100,14 @@ describe("the take of the review piece \"One hand at the table\" (preset review.
     expect(pot).toBe(200);
     expect(handEnd).toBeGreaterThan(0);
 
-    // The log: the 23 rows, in the piece's order, each once, all inside the take; beside them no voice row but
-    // the game's own laugh (B8035 (2)), by name: Vince's D2.r04 once in hand 1 and once between A9.16 and A7.09.
+    // Exactly the piece's 23 rows. Check the raw voice log too, not just the partition.
     const { rows: said, laughs, before } = parted(night.engine.world.sound.events, night.startTick);
     expect(said.map((e) => e.id)).toEqual(piece.ids);
     expect(said.every((e) => e.tick >= night.startTick)).toBe(true);
     for (let i = 1; i < said.length; i++) expect(said[i].tick).toBeGreaterThan(said[i - 1].tick);
-    expect(laughs.map((l) => [l.id, l.man, l.row, l.source])).toEqual([[OWN_LAUGH.id, OWN_LAUGH.man, OWN_LAUGH.row, OWN_LAUGH.source]]);
-    expect(laughs[0].tick).toBeGreaterThan(said[piece.ids.indexOf(OWN_LAUGH.after)].tick);
-    expect(laughs[0].tick).toBeLessThan(said[piece.ids.indexOf(OWN_LAUGH.before)].tick);
-    expect(before.map((e) => [e.id, e.source])).toEqual([[OWN_LAUGH.id, OWN_LAUGH.source]]);
-    expect(voiceRows(night.engine.world.sound.events).length).toBe(piece.ids.length + 2);
+    expect(laughs).toEqual([]);
+    expect(before).toEqual([]);
+    expect(voiceRows(night.engine.world.sound.events).map((e) => e.id)).toEqual(piece.ids);
 
     // The departures, counted from the talk's own notes: one row said at another moment, four past a tell.
     const notes = night.set.talk.talk()!.takeNotes();
@@ -134,11 +126,10 @@ describe("the take of the review piece \"One hand at the table\" (preset review.
     // The other 19 rows are said by their own moment with nothing waived, and three chances are answered by the piece.
     expect(piece.ids.length - moved.length - past.length).toBe(19);
     expect(reviewHandPicks.chances).toEqual({ shuffleLine: true, vinceSilent: false, sometimes: true });
-    console.log(`review.hand, seed ${night.seed} (seeds tried: ${REVIEW_HAND_SEEDS_TRIED}): the game's own laugh ${laughs[0].id} (${laughs[0].man}, for ${laughs[0].row}) at tick ${laughs[0].tick} of the night, ${laughs[0].tick - night.startTick} ticks in, and once before the take at tick ${before[0].tick}.`);
     console.log(`review.hand, seed ${night.seed} (seeds tried: ${REVIEW_HAND_SEEDS_TRIED}): starts at tick ${night.startTick} of the night; ${said.length} voice rows, the first ${said[0].tick - night.startTick} and the last ${said[said.length - 1].tick - night.startTick} ticks in; hand_ended ${handEnd} ticks in; ${moved.length} row at another moment, ${past.length} past a tell.`);
   }, 120_000);
 
-  it("the take is the same bytes twice, holds the 23 rows and beside them only the game's own laugh, and carries its record", () => {
+  it("the take is the same bytes twice, holds exactly the 23 rows and carries its record", () => {
     const hashOf = (take: WorldTake) => createHash("sha256").update(worldTakeText(take)).digest("hex");
     let take: WorldTake | null = makeWorldTake({ preset: "review.hand" });
     expect(take.preset).toBe("review.hand");
@@ -146,11 +137,9 @@ describe("the take of the review piece \"One hand at the table\" (preset review.
     const inTake = parted(take.sound, take.startTick);
     expect(inTake.rows.map((e) => e.id)).toEqual(piece.ids);
     expect(inTake.rows.every((e) => e.tick >= take!.startTick && e.tick < take!.startTick + take!.ticks)).toBe(true);
-    // Beside the 23: the game's own laugh inside the stretch, and the same cue once in the night before it.
-    expect(inTake.laughs.map((l) => [l.id, l.man, l.row])).toEqual([[OWN_LAUGH.id, OWN_LAUGH.man, OWN_LAUGH.row]]);
-    expect(inTake.laughs.every((l) => l.tick >= take!.startTick && l.tick < take!.startTick + take!.ticks)).toBe(true);
-    expect(inTake.before.map((e) => e.id)).toEqual([OWN_LAUGH.id]);
-    expect(voiceRows(take.sound).length).toBe(piece.ids.length + 2);
+    expect(inTake.laughs).toEqual([]);
+    expect(inTake.before).toEqual([]);
+    expect(voiceRows(take.sound).map((e) => e.id)).toEqual(piece.ids);
     const review = take.review as { head: string[]; rows: string[]; seed: number; seedsTried: number; saidAtAnotherMoment: Record<string, string>; saidPastATell: string[]; chancesAnsweredByThePiece: Record<string, boolean> };
     expect(review.head.length).toBe(3);
     for (const row of ["A6.48", "A6.27", "A6.43", "A6.11"]) expect(review.head[0]).toContain(row);
@@ -189,7 +178,6 @@ describe("the take of the review piece \"One hand at the table\" (preset review.
     expect(spokenInHandOne.length).toBeGreaterThan(0);
     const take = startNight({ preset: "review.hand" });
     expect(talkRows(take.engine.world.sound.events).length).toBe(0);
-    expect(voiceRows(take.engine.world.sound.events).map((e) => e.id)).toEqual([OWN_LAUGH.id]);
-    console.log(`review.hand as a live night: ${spokenInHandOne.length} rows of the talk in hand 1; as a take: 0, and the game's own laugh ${OWN_LAUGH.id} once.`);
+    expect(voiceRows(take.engine.world.sound.events)).toEqual([]);
   }, 120_000);
 });

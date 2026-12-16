@@ -14,10 +14,14 @@
 // of tick 32,408 with F1.34 (the row from 32,407), the record A6.23 from 32,042. The men's builder's reading of
 // Vince's (his tests/men.breathcorners, not on this tree) is the same; Donnie's is this file's own.
 //
-// The read below goes to tick 33,000 of seed 1987 and holds both. Sal has no such laugh on the three seeds: UNKNOWN
-// for him by a night, though the code is the same for the three.
+// B8049: only the Donnie start is still legal. Check the live night, and a
+// second start with the real picker restricted to an eligible shipped row.
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import { gameSystem } from "../src/game/system";
+import { talkJoin } from "../src/talk/system";
 import type { World } from "../src/core/world";
 import type { ManName } from "../src/game/events";
 import { readTheList } from "../src/sound/testing/listread";
@@ -72,20 +76,45 @@ beforeAll(async () => {
 }, 120_000);
 
 describe("the row said with a laugh is in the puppet's record of the laugh's start (B4170 (3))", () => {
-  it("the read is made: Vince's laugh of tick 19,696 begins with D2.r04 and Donnie's of tick 32,408 with F1.34, each row from the tick before", () => {
+  it("Vince cannot borrow the story breath at 19,696; Donnie now starts F1.34 at 32,360", () => {
     const vince = starts.find((x) => x.man === "Vince" && x.tick === 19_696);
-    const donnie = starts.find((x) => x.man === "Donnie" && x.tick === 32_408);
-    expect(vince?.rowWithIt, "Vince's laugh of tick 19,696").toEqual({ lineId: "D2.r04", startTick: 19_695 });
-    expect(donnie?.rowWithIt, "Donnie's laugh of tick 32,408").toEqual({ lineId: "F1.34", startTick: 32_407 });
+    const donnie = starts.find((x) => x.man === "Donnie" && x.tick === 32_360);
+    expect(vince).toBeUndefined();
+    expect(starts.some((s) => s.rowWithIt?.lineId === "D2.r04")).toBe(false);
+    expect(donnie?.rowWithIt, "Donnie's laugh after removing the extra row").toEqual({ lineId: "F1.34", startTick: 32_359 });
   });
 
   it("a laugh begun with a row of his own holds that row in the start's record: lineAtStart the row, lineSinceAtStart the row's first tick", () => {
     const withRow = starts.filter((x) => x.rowWithIt !== null);
-    expect(withRow.length, "laughs begun with a row").toBeGreaterThanOrEqual(2);
+    expect(withRow.map((x) => x.rowWithIt)).toContainEqual({ lineId: "F1.34", startTick: 32_359 });
     for (const x of withRow) {
       expect(x.atStart, `${x.man}, the laugh of tick ${x.tick}: lineAtStart`).toBe(x.rowWithIt!.lineId);
       expect(x.sinceAtStart, `${x.man}, the laugh of tick ${x.tick}: lineSinceAtStart`).toBe(x.rowWithIt!.startTick);
     }
+  });
+
+  it("an eligible row picked on demand is in the record before his own line copy catches up", () => {
+    const talk = talkJoin({ lineSeconds: (id) => id === "F1.34" ? 131 / 60 : undefined });
+    const game = gameSystem({ hook: talk.hook });
+    const systems = makeSystems().systems.map((s) => s.name === "game" ? game : s.slot === "talk" ? talk.system : s);
+    const e = createEngine({ seed: SEED, mode: "capture", preset: "night.first", systems });
+    for (let i = 0; i < 1800; i++) {
+      const w = e.step(1);
+      const d = w.men.Donnie;
+      const begun = w.talk.started.find((s) => s.lineId === "F1.34" && s.momentId === null);
+      if (begun) {
+        expect(d.action).toBe("laugh");
+        expect(d.actionSince).toBe(w.tick);
+        expect(d.lineAtStart).toBe(begun.lineId);
+        expect(d.lineSinceAtStart).toBe(begun.startTick);
+        expect(d.lineId).not.toBe(begun.lineId);
+        return;
+      }
+      if (w.tick > 120 && !w.talk.speaking.length && !w.talk.coming.length && d.action === "idle") {
+        d.inbox.push({ action: "laugh" });
+      }
+    }
+    throw new Error("No on-demand start was observed");
   });
 
   it("every other laugh's record of its start is the line as his own copy holds it on that tick", () => {
