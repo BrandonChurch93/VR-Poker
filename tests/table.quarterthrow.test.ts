@@ -68,11 +68,20 @@ describe("a loose quarter out of the cracked roll, thrown at Donnie with the han
         return inputs;
       },
     });
+    const fate = new Map<string, { tick: number; key: string; p: Vec3; donnie: string }[]>();
+    const spent: string[] = [];
     const rows: { tick: number; what: string; id: string; on: string; speed: number; at: Vec3; cue?: string }[] = [];
     const step = (n = 1) => {
       for (let i = 0; i < n; i++) {
         engine.step(1);
         for (const h of w.things.happened) rows.push({ tick: w.tick - 1, what: h.what, id: h.id, on: h.on, speed: h.speed, at: [h.at[0], h.at[1], h.at[2]], cue: h.cue });
+        // What becomes of a thrown quarter after it lies: each change of where it is, who holds it, its way and its stamp.
+        for (const t of w.things.list) {
+          if (!t || t.kind !== "quarter" || t.data.used !== true) continue;
+          const key = `${t.where}${t.heldBy ? ` held ${t.heldBy}` : ""}${t.data.path === true ? " on a way" : ""}${typeof t.data.mvKind === "string" ? ` stamp ${t.data.mvKind} by ${String(t.data.mvSeat)}` : ""}${t.owner ? ` owner ${t.owner}` : ""}`;
+          if (fate.get(t.id)?.at(-1)?.key !== key) (fate.get(t.id) ?? fate.set(t.id, []).get(t.id)!).push({ tick: w.tick - 1, key, p: [t.p[0], t.p[1], t.p[2]], donnie: String(w.men.Donnie.action) });
+        }
+        for (const h of w.game.happenings) if (h.kind === "money_spent") spent.push(`${h.tick} ${JSON.stringify(h).slice(0, 160)}`);
       }
     };
     const local = pinchPointLocal("right");
@@ -184,6 +193,9 @@ describe("a loose quarter out of the cracked roll, thrown at Donnie with the han
       );
     }
     for (const line of out) console.log(`QUARTER THROW ${setName}: ${line}`);
+    step(600);
+    for (const [id, f] of fate) console.log(`QUARTER FATE ${setName} ${id}: ${f.map((x) => `${x.tick} ${x.key} ${JSON.stringify(r3(x.p))} (Donnie ${x.donnie})`).join(" -> ")}`);
+    console.log(`QUARTER SPENT ${setName}: ${spent.join(" | ") || "no money_spent"}`);
     console.log(`QUARTER: shop rows since: usedUp ${JSON.stringify((w.shop as unknown as { usedUp?: unknown }).usedUp ?? null)}; quarters away ${coins.filter((t) => t.where === "away").map((t) => t.id).join(",") || "none"}`);
     expect(hits, "throws the table said hit Donnie").toBeGreaterThan(0);
   });
