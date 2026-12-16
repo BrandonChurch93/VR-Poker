@@ -16,7 +16,8 @@ import { headDrawnAt as donnieAt } from "../donnie/built/headdrawn";
 import { LINE, TABLE } from "../table/layout";
 import { potOf } from "../table/money";
 import { PEANUT_REPLY, peanutMeet } from "../table/peanut";
-import { gestureAt, gestureFree, handFree, stroke } from "./gesture";
+import { coverOf, gestureAt, gestureFree, handFree, stroke } from "./gesture";
+import { FAN_WAY_TICKS, fanUpOf } from "../table/cards";
 import { cashPoseAt } from "./cashplay";
 import { guardPoseAt, GUARD_LINES } from "./guardplay";
 import { REACH, solveArm } from "./reach";
@@ -146,6 +147,20 @@ function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: numbe
   const beat = Math.max(0, Math.min(act.hold, step - rise));
   const pose = (R: Place, L?: Place): LinePose | null => R.share <= 0 ? null :
     { id, step, R, ...(L && handFree(s, "L") ? { L } : {}) };
+  if (man === "Sal" && id === "E5.04") {
+    if (!world.things || s.carried?.length) return null;
+    const cover = coverOf(world.things);
+    if (!cover) return null;
+    // The table puts the cards down, retaining their owner and slots. A
+    // logical hand of poker is not permission to carry a fan into the pot.
+    const wait = s.cards === "held" ? Math.ceil(FAN_WAY_TICKS / k) : 0;
+    const fan = wait > 0 && world.things.list.some(t => t.kind === "card" &&
+      t.data.seat === "Sal" && fanUpOf(t) > 0);
+    const left = fan ? 0 : Math.min(share, stroke((step - wait) / (rise - wait)));
+    const hand = (side: number, weight: number) =>
+      place([cover.x + side * 0.068, cover.top + 0.108, cover.z], [-side * 0.3, -0.24, 1], weight, 0.055);
+    return { id, step, R: hand(-1, share), ...(left > 0 ? { L: hand(1, left) } : {}) };
+  }
   if (man === "Donnie" && id === "H1.17" && roomPoint(s.own?.chain)) {
     const [x, y, z] = s.own.chain;
     return pose(place([x - 0.025, y + 0.03, z + 0.01], [-0.2, 0.68, 0.78], share));
