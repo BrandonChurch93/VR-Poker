@@ -21,7 +21,7 @@
 // itself is then not proved here). Reads only; nothing is called MET; a browser, pixels and a headset are UNKNOWN.
 // Run from the repo root:   [BACKED_IDS=F1.10,F1.11] node_modules/.bin/tsx kit/notes/third_reader/backed22.ts [out folder]
 // Exit 1 if an id asked for is not file-backed.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 
 const ROOT = resolve(process.env.REPO ?? ".");
@@ -54,6 +54,7 @@ const main = async () => {
   const { readTheList } = await at("src/sound/testing/listread.ts");
   const { scriptedHands } = await at("src/hands/sources/scripted.ts");
   const { tablePort } = await at("src/hands/table-port.ts");
+  const { packDistAssets } = await at("tools/pack-assets.mjs");
   let bodyActAt: ((world: any, man: Man, tick: number, c: any) => Out | Out[]) | null = null;
   let bodyFrom = "";
   for (const p of BODY_MODULES) if (!bodyActAt && existsSync(join(ROOT, p))) { const m = await at(p); if (typeof m.bodyActAt === "function") (bodyActAt = m.bodyActAt), (bodyFrom = p); }
@@ -65,28 +66,101 @@ const main = async () => {
   const table: { id: string; man: string }[] | null = Array.isArray(acts.ALL_ACTS) ? acts.ALL_ACTS : null;
   const tableWrong = table ? ALL22.filter((id) => table.find((r) => r.id === id)?.man !== manOf(id)).concat(table.filter((r) => !ALL22.includes(r.id)).map((r) => r.id)) : [];
 
-  // ---- the page's loader, single files (kit/notes/third_reader/acts7.ts reads the packs)
+  // ---- the page's loader, by the route the page takes (BACKED_ROUTE: packed-compact, packed or loose)
+  // Packed: the real packer (tools/pack-assets.mjs packDistAssets) on a scratch dist of hard links to public/faces
+  // with the repo's index.html; the page's own calls in the page's own order (src/main.ts: deferFaces, each man's
+  // loadPerformances, beginDeferredFaces) on a fetch that answers from that dist only. Three reads of the registry:
+  //   button   the button's share is in (facesButtonReady) and the later share is HELD BACK by this script;
+  //   refused  the later share is refused once (404): what is held then, and whether the next ask for a night
+  //            line (isFaceLineReady, src/core/systems.ts) brings it;
+  //   whole    everything is in.
   const BASE = "http://backed22.invalid/";
+  const ROUTE = process.env.BACKED_ROUTE ?? "packed-compact";
+  const packed = ROUTE !== "loose";
+  const dist = join(OUT, "dist");
+  let packManifest: any = null, mark = false;
+  if (packed) {
+    rmSync(dist, { recursive: true, force: true });
+    mkdirSync(join(dist, "faces"), { recursive: true });
+    for (const f of readdirSync(join(ROOT, "public/faces"))) if (f.endsWith(".json")) { try { linkSync(join(ROOT, "public/faces", f), join(dist, "faces", f)); } catch { copyFileSync(join(ROOT, "public/faces", f), join(dist, "faces", f)); } }
+    copyFileSync(join(ROOT, "index.html"), join(dist, "index.html"));
+    packDistAssets({ distDir: dist, commitSha: process.env.ACTS7_COMMIT ?? "backed22", compact: ROUTE === "packed-compact", holdForWorker: false });
+    mark = readFileSync(join(dist, "index.html"), "utf8").includes('name="vr-poker-packs"');
+    packManifest = JSON.parse(readFileSync(join(dist, "packs/manifest.json"), "utf8"));
+  }
+  const laterPath: string | null = packed ? packManifest.facesLater : null;
+  const isLater = (path: string) => (packed ? path === laterPath : /^faces\/F1\.\d+\.json$/.test(path));
+  const asked: string[] = [];
+  let gate: Promise<void> | null = null, refuseLater = 0;
   const realFetch = globalThis.fetch;
   globalThis.fetch = (async (input: any) => {
     const url = String(typeof input === "string" ? input : (input?.url ?? input));
     const path = url.startsWith(BASE) ? url.slice(BASE.length).replace(/[?#].*$/, "") : "";
-    const file = path.startsWith("faces/") || path.startsWith("audio/") ? join(ROOT, "public", path) : null;
+    asked.push(path || url);
+    if (isLater(path)) {
+      if (gate) await gate;
+      if (refuseLater > 0) { refuseLater--; return new Response("not found", { status: 404, headers: { "content-type": "text/plain" } }); }
+    }
+    let file: string | null = null;
+    if (path.startsWith("packs/")) file = packed ? join(dist, path) : null;
+    else if (path.startsWith("faces/")) file = packed ? null : join(ROOT, "public", path);
+    else if (path.startsWith("audio/")) file = join(ROOT, "public", path);
     if (!file || !existsSync(file)) return new Response("not found", { status: 404, headers: { "content-type": "text/plain" } });
     const body = readFileSync(file);
     return new Response(body, { status: 200, headers: { "content-type": "application/json", "content-length": String(body.length) } });
   }) as typeof fetch;
-  packs.resetPackCaches();
-  store.clearManifestCache();
-  acts.forgetActFiles();
-  store.deferFaces(true);
+  if (packed) (globalThis as any).document = { querySelector: (sel: string) => (mark && sel.includes("vr-poker-packs") ? {} : null) };
+  const heldNow = (): string[] => ALL22.filter((id) => acts.actFileOf(id) !== null);
   const got: Record<string, any> = {};
-  for (const man of MEN) {
-    const idx = await store.loadFaceIndex(`${BASE}faces`);
-    got[man] = await store.loadPerformances({ url: `${BASE}faces`, ids: idx ? Object.keys(idx.rows).filter((id: string) => idx.rows[id].man === man) : [] });
+  const boot = async (): Promise<{ run: Promise<void> }> => {
+    packs.resetPackCaches();
+    store.clearManifestCache();
+    acts.forgetActFiles();
+    asked.length = 0;
+    store.deferFaces(true);
+    for (const man of MEN) {
+      const idx = await store.loadFaceIndex(`${BASE}faces`);
+      got[man] = await store.loadPerformances({ url: `${BASE}faces`, ids: idx ? Object.keys(idx.rows).filter((id: string) => idx.rows[id].man === man) : [] });
+    }
+    return { run: store.beginDeferredFaces() };
+  };
+  const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+  const route: any = { route: ROUTE, packersMark: packed ? mark : null, needsPacks: null as boolean | null, packs: packed ? { faces: packManifest.faces, facesLater: packManifest.facesLater } : null };
+  // 1. The later share refused once.
+  {
+    refuseLater = packed ? 1 : 1e9;
+    const { run } = await boot();
+    await store.facesButtonReady();
+    await run;
+    await wait(20);
+    route.refused = { held: heldNow(), ready: ALL22.filter((id) => store.isFaceLineReady(id)) }; // the ask itself starts the next try
+    refuseLater = 0;
+    let n = 0;
+    while (heldNow().length === 0 && n++ < 100) { await wait(10); ALL22.forEach((id) => store.isFaceLineReady(id)); }
+    await wait(20);
+    route.refused.heldAfterTheNextAsk = heldNow();
   }
-  await store.beginDeferredFaces();
+  // 2. The button's share, with the later share held back; then the whole.
+  {
+    let open: () => void = () => {};
+    gate = new Promise<void>((r) => (open = r));
+    const { run } = await boot();
+    await store.facesButtonReady();
+    await wait(20);
+    route.button = { held: heldNow(), ready: ALL22.filter((id) => store.isFaceLineReady(id)), asked: asked.length, packsAsked: [...new Set(asked.filter((x) => x.startsWith("packs/")))] };
+    open();
+    gate = null;
+    await run;
+    route.whole = { held: heldNow(), ready: ALL22.filter((id) => store.isFaceLineReady(id)), asked: asked.length, singleFaceFilesAsked: asked.filter((x) => x.startsWith("faces/") && x !== "faces/index.json").length, packsAsked: [...new Set(asked.filter((x) => x.startsWith("packs/")))] };
+    route.needsPacks = await packs.needsPacks(BASE);
+  }
+  const firstRows = packed ? JSON.parse(readFileSync(join(dist, packManifest.faces), "utf8")).rows : null;
+  const laterRows = packed ? JSON.parse(readFileSync(join(dist, packManifest.facesLater), "utf8")).rows : null;
+  const whereOf = (id: string): string => (packed ? (id in firstRows ? `${packManifest.faces} (the button's share)` : id in laterRows ? `${packManifest.facesLater} (after the button)` : "in no pack") : `faces/${id}.json`);
+  const drawn: Record<string, boolean> = Object.fromEntries(ALL22.map((id) => { const f = acts.actFileOf(id); return [id, !!f && got[manOf(id)].get(id) === f]; }));
   globalThis.fetch = realFetch;
+  delete (globalThis as any).document;
+  if (packed) rmSync(dist, { recursive: true, force: true });
   const lineFile = (id: string | null | undefined) => { for (const man of MEN) { const p = got[man].get(id); if (p) return p; } return null; };
   const held: Record<string, any> = {};
   for (const id of ALL22) { const f = acts.actFileOf(id); if (f) held[id] = f; }
@@ -245,13 +319,16 @@ const main = async () => {
   hold({});
 
   // ---- the answer, by id
-  const rows: string[] = ["id\tman\tkind\tfile held\tbegun\tticks on\talone on\tALL differs from OFF\tmoves with its file OFF\tZERO differs from OFF\tALL differs from ZERO\tover the file\tmouth\tnot alone\tpeak\tshape\tworld\tfile-backed\twhy not"];
+  const cues: Record<string, string[]> = { natural: [], "scripted hands": [], "by hand": [], none: [] };
+  const rows: string[] = ["id\tman\tkind\tcue\tbegun on plain nights\tbegun under scripted hands\tloaded from\theld at the button\theld when the later share is refused\tthe drawer's own object\tfile held\tbegun\tticks on\talone on\tALL differs from OFF\tmoves with its file OFF\tZERO differs from OFF\tALL differs from ZERO\tover the file\tmouth\tnot alone\tpeak\tshape\tworld\tfile-backed\twhy not"];
   const answer: Record<string, any> = {};
   const notBacked: string[] = [];
   for (const id of ALL22) {
     const st = played[id]?.ticks ? played[id] : (handMade[id] ?? played[id]);
     const why: string[] = [];
     if (!held[id]) why.push("the loader's file is not held by the registry");
+    else if (!drawn[id]) why.push("the registry's file is not the object the man's own list holds");
+    if (held[id] && whereOf(id) === "in no pack") why.push("it is in no pack");
     if (tableWrong.includes(id)) why.push("ALL_ACTS does not name it with its man");
     if (!st || st.ticks === 0) why.push(kindOf(id) === "body" && !bodyActAt ? "no selector in the tree names it (no bodyActAt found)" : "its selector named it on no tick of any world");
     if (st && st.ticks > 0) {
@@ -266,14 +343,22 @@ const main = async () => {
     const ok = why.length === 0;
     if (!ok && ASKED.includes(id)) notBacked.push(id);
     const begun = st ? Object.values(st.begunIn).reduce((a, b) => a + b, 0) : 0;
-    answer[id] = { man: manOf(id), kind: kindOf(id), held: !!held[id], fileBacked: ok, whyNot: why, byHand: st?.byHand ?? false, ...(st ?? {}) };
-    rows.push([id, manOf(id), kindOf(id), held[id] ? "yes" : "no", begun, st?.ticks ?? 0, st?.soloTicks ?? 0, st?.onDiffers ?? 0, st?.offStillMoves ?? 0, st?.zeroNotOff ?? 0, st?.zeroDiffers ?? 0, st?.over ?? 0, st?.mouth ?? 0, st?.notAlone ?? 0, (st?.peak ?? 0).toFixed(4), st?.shape ?? "", st?.byHand ? "marker by hand" : st && st.ticks ? "played" : "", ok ? "yes" : "no", why.join("; ")].join("\t"));
+    const natural = Object.entries(played[id]?.begunIn ?? {}).filter(([k]) => k.startsWith("night.first")).reduce((a, [, b]) => a + b, 0);
+    const scripted = Object.entries(played[id]?.begunIn ?? {}).filter(([k]) => !k.startsWith("night.first")).reduce((a, [, b]) => a + b, 0);
+    // Three kinds of cue, never mixed: the game's own on a plain night; the game's own under hands this script
+    // moves; a marker this script sets (the cue is then not the game's and is not proved).
+    const cue = natural ? "natural" : scripted ? "scripted hands" : st?.ticks ? "by hand" : "none";
+    cues[cue].push(id);
+    answer[id] = { man: manOf(id), kind: kindOf(id), cue, begunOnPlainNights: natural, begunUnderScriptedHands: scripted, loadedFrom: whereOf(id), theDrawersOwnObject: drawn[id], held: !!held[id], fileBacked: ok, whyNot: why, byHand: st?.byHand ?? false, ...(st ?? {}) };
+    rows.push([id, manOf(id), kindOf(id), cue, natural, scripted, whereOf(id), route.button.held.includes(id) ? "yes" : "no", route.refused.held.includes(id) ? "yes" : "no", drawn[id] ? "yes" : "no", held[id] ? "yes" : "no", begun, st?.ticks ?? 0, st?.soloTicks ?? 0, st?.onDiffers ?? 0, st?.offStillMoves ?? 0, st?.zeroNotOff ?? 0, st?.zeroDiffers ?? 0, st?.over ?? 0, st?.mouth ?? 0, st?.notAlone ?? 0, (st?.peak ?? 0).toFixed(4), st?.shape ?? "", st?.byHand ? "marker by hand" : st && st.ticks ? "played" : "", ok ? "yes" : "no", why.join("; ")].join("\t"));
   }
   writeFileSync(join(OUT, "backed22.tsv"), rows.join("\n") + "\n");
-  writeFileSync(join(OUT, "backed22.json"), JSON.stringify({ asked: ASKED, runs, byHandAt, bodyActAt: bodyFrom || null, allActs: table ? table.length : null, tableWrong, held: Object.keys(held), byHand, aloneChecks, notBacked, answer }, null, 1) + "\n");
+  writeFileSync(join(OUT, "backed22.json"), JSON.stringify({ asked: ASKED, route, cues, markersByHand: handMade, runs, byHandAt, bodyActAt: bodyFrom || null, allActs: table ? table.length : null, tableWrong, held: Object.keys(held), byHand, aloneChecks, notBacked, answer }, null, 1) + "\n");
   console.log(rows.join("\n"));
   console.log(`[backed22] worlds ${JSON.stringify(runs)}`);
   console.log(`[backed22] ALL_ACTS: ${table ? `${table.length} rows, wrong ${tableWrong.length}` : "not in the tree"}; bodyActAt: ${bodyFrom || "not in the tree"}; files held ${Object.keys(held).length}: ${Object.keys(held).join(" ")}; alone checks ${aloneChecks}; read only with a marker set by hand (seed 2, ticks ${JSON.stringify(byHandAt)}): ${byHand.join(" ") || "none"}`);
+  console.log(`[backed22] route ${ROUTE}: packer's mark ${route.packersMark}, needsPacks ${route.needsPacks}; at the button held ${route.button.held.length} of 22, packs asked ${route.button.packsAsked.length}; later share refused once: held ${route.refused.held.length}, after the next ask ${route.refused.heldAfterTheNextAsk.length}; whole: held ${route.whole.held.length}, requests ${route.whole.asked}, single face files ${route.whole.singleFaceFilesAsked}, packs ${route.whole.packsAsked.length}`);
+  for (const c in cues) console.log(`[backed22] cue ${c}: ${cues[c].join(" ") || "none"}`);
   console.log(`[backed22] file-backed ${ALL22.filter((id) => answer[id].fileBacked).join(" ") || "none"}`);
   console.log(`[backed22] asked ${ASKED.length}; not file-backed of those asked ${notBacked.length}: ${notBacked.join(" ")}`);
   process.exit(notBacked.length ? 1 : 0);
