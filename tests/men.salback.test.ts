@@ -42,6 +42,10 @@ import { backMoreTicks } from "../src/scenes/sal/puppet/system";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { STEPS } from "../src/scenes/table/handsteps";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { SIP_WALK_EASE_STEPS, sipWalkSteps } from "../src/scenes/sal/built/walkhome";
+import { CUT_SIP_EASE_STEPS } from "../src/scenes/sal/built/man";
+import { HOMING_STEPS } from "../src/scenes/sal/puppet/character";
+import { SAL } from "../src/scenes/sal/character";
 import { readTheList } from "../src/sound/testing/listread";
 
 vi.setConfig({ testTimeout: 1_500_000 });
@@ -78,6 +82,20 @@ describe("Sal sends money back with his hand on the stack", () => {
   });
   // THE LENGTH AND THE CAP (the lead's B8553: "Use 16 ticks a further stack ... to finish every gather before the
   // first release"; "No truncating any money: derive the cap from reachable returns or handle larger counts safely").
+  it("the walk home from a cut sip, by the body's record: the ease is the drawer's, no walk is over the state's ceiling, and a cut on step 55 of the second sip (seed 26, tick 21384) is 4 of its steps and the ease", () => {
+    expect(SIP_WALK_EASE_STEPS).toBe(CUT_SIP_EASE_STEPS);
+    expect(sipWalkSteps(1, 55)).toBe(4 + CUT_SIP_EASE_STEPS);
+    // Before the glass is lifted: the ease alone. On its last step: none. A sip the record does not hold: none.
+    expect(sipWalkSteps(1, 3)).toBe(CUT_SIP_EASE_STEPS);
+    expect(sipWalkSteps(1, 74)).toBe(0);
+    expect(sipWalkSteps(7, 20)).toBe(0);
+    let most = 0;
+    for (let v = 0; v < 3; v++) for (let step = 0; step < 80; step++) most = Math.max(most, sipWalkSteps(v, step));
+    console.log(`MEASURED the longest walk home of a cut sip, every step of the three: ${most} steps of his body (the state's ceiling ${HOMING_STEPS})`);
+    expect(most).toBeLessThanOrEqual(HOMING_STEPS);
+    expect(SAL.homing?.walk?.("sip", 1, 55)).toBe(20);
+  });
+
   it("a return of m stacks is 16 ticks longer a stack after the first; the cap is the most the game sends back less one carry of the rest; none is left out", () => {
     const g = config.game as { betStacksAfterDraw: number; maxRaisesPerRound: number };
     // The most the game sends back to one seat: a man's round with every raise, the player in for none of it.
