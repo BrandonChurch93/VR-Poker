@@ -17,7 +17,7 @@ import { dist } from "../src/hands/math";
 import { shoulderOf } from "../src/hands/sleeve";
 import { mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
-import { fanAimOf } from "../src/scenes/table/fanhold";
+import { fanAimIn } from "../src/scenes/table/fanhold";
 import { readTheList } from "../src/sound/testing/listread";
 
 const hz = config.clock.tickHz;
@@ -62,9 +62,9 @@ const night = async () => {
   const press = (man: string, side: HandSide, lean: boolean) => {
     const sh = shoulderOf(side, config);
     // RESTATED Dec 16, 2026 (the lead's B8309): the pointer goes to where the card is drawn in his hand
-    // (src/scenes/table/fanhold.ts, `fanAimOf`, the place the hands' port gives of it), not to the card's own
+    // (src/scenes/table/fanhold.ts, `fanAimIn`, the place the hands' port gives of it), not to the card's own
     // place in the world, where a closing is no longer told while the man is there. What is asked is as it was.
-    const seen = (t: (typeof world.things.list)[number]): Vec3 => fanAimOf(world.things.list, world.men, world.tick)(t) ?? [t.p[0], t.p[1], t.p[2]];
+    const seen = (t: (typeof world.things.list)[number]): Vec3 => fanAimIn(world, world.tick)(t) ?? [t.p[0], t.p[1], t.p[2]];
     const nearest = cardsOf(man).sort((a, b) => dist(seen(a), sh) - dist(seen(b), sh))[0]!;
     const card = { get p(): Vec3 { return seen(nearest); } };
     const far = dist(card.p, sh);
