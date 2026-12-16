@@ -50,6 +50,17 @@ export const copy = {
   howTo: {
     title: "How to play",
     intro: "Five-card draw with Sal, Vince and Donnie. You play with your two hands, and the men say what is happening and what it costs.",
+    pokerTitle: "At a desktop: poker keys",
+    pokerIntro: "Use these on your turn instead of moving the cards or cash. The backquote key (`) shows your cards, the pot and your marks below the table. Press it again to hide them.",
+    pokerKeys: [
+      ["A", "Pay the ante or call. If you already pushed some cash across, let it settle first."],
+      ["Space", "Check with a free hand when you owe nothing."],
+      ["B", "Bet or raise. At the raise limit you call instead."],
+      ["X", "Fold during betting, even if you are holding your cards."],
+      ["1 to 5, then D", "At the draw, mark up to three cards from left to right. Press a number again to unmark it. D replaces the marked cards, or keeps all five if none are marked."],
+      ["S", "Show at showdown. If everyone folds to you, you can show before Sal collects the cards."],
+      ["Y", "Stake your keys when Sal offers a last hand."],
+    ] as const,
     movesTitle: "The moves",
     moves: [
       ["Ante", "Push one stack past the line."],
@@ -120,7 +131,7 @@ export const copy = {
     plural: ["hands"] as readonly string[],
     and: "and",
     builtNote: (names: string, more: boolean) => `VR Poker, still being built. ${names} ${more ? "are" : "is"} built but not finished; everything else is a plain stand-in shape.`,
-    keys: "Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
+    keys: "Mouse: aim, hold to take, release to put down. On your turn: A ante or call, Space check, B bet or raise, X fold. At the draw, 1 to 5 mark cards, D draws or keeps all five. S shows at showdown or after everyone folds. Y stakes the keys when offered.",
     noSession: "The headset session did not start; the game plays on the page.",
     autopilot: "A made-up player is playing.",
     stub: (mode: string) => `mode=${mode} is not built yet (it comes in a later phase). Showing the game instead.`,

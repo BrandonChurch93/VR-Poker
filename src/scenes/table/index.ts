@@ -129,7 +129,10 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       if (e.kind === "move" && e.move === "fold") {
         let n = 0;
         if (cardsAt(things, "fan", e.seat).length > 0 && e.seat !== "You") layFanOnItsWay(things, e.seat, false, tick);
-        const folded = handOf(things, e.seat).filter((t) => t.heldBy === null);
+        // Only an accepted X asks us to take the cards out of both hands.
+        // A physical release still leaves any cards in the other hand alone.
+        const whole = e.seat === "You" && e.tick !== undefined && world.hands.more.reader.shortcutFoldTick === e.tick;
+        const folded = handOf(things, e.seat).filter((t) => whole || t.heldBy === null);
         for (const t of folded) {
           discard(things, t, tick, clock, n * 4, e.seat === "You" ? undefined : { seat: e.seat, kind: "fold", nth: n, of: folded.length });
           n++;

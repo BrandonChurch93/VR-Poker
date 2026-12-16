@@ -236,6 +236,7 @@ export const movesSystem = (port: TablePort): System => {
           r.showGiven = true;
           r.shortcutShowTick = tick;
         }
+        if (move.do === "cards_past_line" && world.game.pending?.what === "turn") r.shortcutFoldTick = tick;
         out.push(move);
         break;
       }

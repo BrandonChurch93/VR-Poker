@@ -115,6 +115,24 @@ describe("desktop poker keys", () => {
     expect(read("b")).toEqual({ do: "push_stacks", stacks: 1 });
   });
 
+  it("X surrenders one hand on a betting turn, never at the ante, draw or showdown", () => {
+    const { w, pack, issue, next, game } = seat();
+    expect(pack("x")).toBeNull();
+    issue([pack("a")]);
+    expect(next()).toBe("turn");
+    const fold = pack("X");
+    const tick = w.tick;
+    expect(issue([fold, fold, pack("b")])).toEqual([{ do: "cards_past_line", cards: [0, 1, 2, 3, 4] }]);
+    expect(w.hands.more.reader.shortcutFoldTick).toBe(tick);
+    expect(w.game.happenings).toContainEqual(expect.objectContaining({ kind: "move", move: "fold", tick, seat: "You" }));
+    expect(issue([fold])).toEqual([]);
+    expect(game.night()!.events.filter(e => e.kind === "move" && e.seat === "You")).toHaveLength(1);
+    for (const what of ["draw", "show", "stake_keys"] as const) {
+      w.game.pending = { actor: "You", what };
+      expect(pack("x")).toBeNull();
+    }
+  });
+
   it("toggles marks only on the draw; a rejected fourth card can be taken back and the next draw starts clear", () => {
     const { w, pack, issue, keys, next } = seat();
     pack("1");
@@ -127,6 +145,7 @@ describe("desktop poker keys", () => {
     const four = pack("d");
     issue([four]);
     expect(w.game.happenings).toContainEqual(expect.objectContaining({ kind: "move_refused", reason: "too_many_cards" }));
+    expect(w.hands.more.reader.shortcutFoldTick).toBeUndefined();
     pack("4");
     expect(issue([pack("D")])).toEqual([{ do: "cards_past_line", cards: [0, 1, 4] }]);
     expect(keys.marks(w)).toEqual([]);

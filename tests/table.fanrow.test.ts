@@ -11,6 +11,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type HandSide, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import type { Card, GameEvent, SeatName } from "../src/game/events";
+import { tablePort } from "../src/hands/table-port";
 import {
   FAN_ID, HAND, HOME_WAY, ROWS, SEAT_NAMES, TABLE, cardOfThing, cardsAt, dealHands, deckCards, grabbable, hold, isFree, kindOf, qAxis, qLying, qMul, release, rowPlace,
   spotOf, system,
@@ -258,6 +259,51 @@ describe("the player's fan let go over the felt goes down to its row, and does n
       expect(Math.hypot(t.p[0] - at[0], t.p[2] - at[1]) * 1000, `${t.id} lies at its place in his row, mm off`).toBeLessThan(0.001);
     }
     console.log(`shown on its way down: longest step ${longestMm.toFixed(1)} mm, greatest turn in a tick ${greatestTurn.toFixed(1)} degrees, lying ${landedAt[0]} ticks after the show`);
+  });
+
+  it("only the current X clears a held fan and a pinched card, face down and without a stale grip", () => {
+    for (const current of [false, true]) {
+      const n = night();
+      const { things, hands, game } = n.world;
+      const cards = playersCards(n.world);
+      const single = cards[3]!;
+      const left: Vec3 = [-.08, TABLE.feltY + .21, .48];
+      const right: Vec3 = [.2, TABLE.feltY + .18, .35];
+      expect(hold(things, FAN_ID, "left", { p: left, q: [0, 0, 0, 1] })).toBe(true);
+      expect(hold(things, single.id, "right", { p: right, q: [0, 0, 0, 1] })).toBe(true);
+      setHand(n.world, "left", left, FAN_ID);
+      setHand(n.world, "right", right, single.id);
+      things.handWas.left.holds = FAN_ID;
+      things.handWas.right.holds = single.id;
+      const tick = n.world.tick;
+      hands.more.reader.shortcutFoldTick = current ? tick : tick - 1;
+      game.happenings = [{
+        kind: "move", seat: "You", round: "before_draw", move: "fold", tick, hand: 1,
+        stacks: 0, dollars: 0, allIn: false, lastRaiseAllowed: false, raisedWhose: null,
+        foldedWhenCheckWasFree: true, stacksSlidBack: 0, why: null,
+      }];
+      n.step();
+      game.happenings = [];
+      expect(cardsAt(things, "row").filter(t => t.data.seat !== "You")).toHaveLength(15);
+      if (!current) {
+        expect(cards.filter(t => t.heldBy !== null)).toHaveLength(5);
+        expect(tablePort.shape(n.world, single.id)).not.toBeNull();
+        continue;
+      }
+      expect(cards.every(t => t.heldBy === null && spotOf(t) === "discards" && onWay(t))).toBe(true);
+      expect(tablePort.shape(n.world, FAN_ID)).toBeNull();
+      expect(tablePort.shape(n.world, single.id)).toBeNull();
+      // The hands reader lets go when its shape disappears. A later release
+      // must not interrupt any flight or pick up another player's cards.
+      hands.left.holds = hands.right.holds = null;
+      n.step(120);
+      expect(cardsAt(things, "discards")).toHaveLength(5);
+      for (const t of cards) {
+        expect(t.heldBy).toBeNull();
+        expect(onWay(t)).toBe(false);
+        expect(turn(t.q, [0, 1, 0])[1]).toBeLessThan(-.99);
+      }
+    }
   });
 
   it("the optional S lays the fan and the other hand's single card up together, changing no opponent's row", () => {

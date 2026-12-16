@@ -236,6 +236,11 @@ describe("the page, by keyboard only", () => {
     expect(p.activeInDialog).toBe("how-to");
     ring(p);
     expect(p.pure).toEqual([]);
+    const poker = await page.evaluate(() => Object.fromEntries([...document.querySelectorAll("#poker-keys dt")].map(dt => [dt.textContent, dt.nextElementSibling?.textContent])));
+    expect(Object.keys(poker)).toEqual(["A", "Space", "B", "X", "1 to 5, then D", "S", "Y"]);
+    expect(poker.X).toMatch(/Fold during betting/);
+    expect(poker["1 to 5, then D"]).toMatch(/unmark.*keeps all five/);
+    expect(await page.locator("#how-to").textContent()).toContain("backquote");
     const keys = await page.evaluate(() => [...document.querySelectorAll("#mouse-keys dt")].map((dt) => [dt.textContent, dt.nextElementSibling?.textContent]));
     expect(keys).toEqual(copy.howTo.mouseKeys.map((row) => [...row]));
     const controls = Object.fromEntries(keys);

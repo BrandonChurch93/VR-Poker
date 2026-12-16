@@ -148,6 +148,9 @@ export const buildPage = (): PageHandle => {
   const h = copy.howTo;
   const howTo = dialog("how-to", h.title, [
     el("p", {}, h.intro),
+    el("h3", {}, h.pokerTitle),
+    el("p", {}, h.pokerIntro),
+    Object.assign(rows(h.pokerKeys), { id: "poker-keys" }),
     el("h3", {}, h.movesTitle),
     rows(h.moves),
     el("h3", {}, h.helpTitle),

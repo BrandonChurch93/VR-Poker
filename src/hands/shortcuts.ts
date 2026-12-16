@@ -31,7 +31,7 @@ export const pokerKeys = () => {
     const k = key.toLowerCase();
     switch (w.game.pending!.what) {
       case "ante": return k === "a" ? id + k : null;
-      case "turn": return k === "b" || (k === "a" && w.game.view!.toCallStacks > 0) ? id + k : null;
+      case "turn": return k === "x" || k === "b" || (k === "a" && w.game.view!.toCallStacks > 0) ? id + k : null;
       case "stake_keys": return k === "y" ? id + k : null;
       case "push_pot":
       case "end_hand":
@@ -59,6 +59,7 @@ export const readShortcut = (w: Readonly<World>, press: string, ante: number): P
   const what = w.game.pending!.what;
   if ((what === "show" || what === "push_pot" || what === "end_hand") && action === "s") return { do: "show" };
   if (what === "stake_keys" && action === "y") return { do: "stake_keys" };
+  if (what === "turn" && action === "x") return { do: "cards_past_line", cards: [0, 1, 2, 3, 4] };
   if (what === "draw" && /^d[0-4]{0,5}$/.test(action)) {
     return action === "d" ? { do: "knock" } : { do: "cards_past_line", cards: [...action.slice(1)].map(Number) };
   }
