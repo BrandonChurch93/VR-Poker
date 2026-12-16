@@ -15,6 +15,23 @@
 //             break (`mvOwn`);
 //   anything else is UNCLASSIFIED (the dealer's stamp with an own mark; a man's stamp of a roll kind with no mark;
 //   a stamp's man who is no seated man) and is a fault by itself.
+//
+// A SENDING THE TABLE WITHDREW IS NO BREAK THE DEALER CARRIED (the lead's B9243, Dec 16, 2026: "the six
+// replaced-sending 6145 rows ... diagnose and fix the gameplay faults or stale tests ... Do not relax any test gate";
+// B9257: "Yes to your strict 9, requiring all six conserved through the retry and red controls"). A roll broken in
+// the player's hand that the dealer's hand misses is never sent alone (rollways.ts, handOffHeldRolls; B8982): the
+// table takes the roll's stamp off (`handOffMissed`) and holds its change back, unseen, in the dealer's hand
+// (`mvHold`, `mvBound`); when the roll lies it stamps all of them anew (`mvAgain`, `brokeAt`) and that sending is
+// the dealer's break. MEASURED before (EVADE=150 HOLDROLL=1, the mouse's four buys, seed 1987 to 9,000): the six
+// rows of the withdrawn sending 6145 were read as a dealer's break with no grip (the roll "no hand's steps", five
+// change "in the grip 0 ticks"), beside the six whole rows of the sending anew 6600.
+//   "heldback" the stamp's man is the dealer, no mark of an own break, and the TABLE's mark of a withdrawn sending
+//             was read on the piece while that sending was its stamp (`held`). By that mark only: not by a seed, a
+//             tick, or what the row lacks. A dealer's row with no such mark stays the dealer's, whatever it lacks.
+// It is asked `heldBackLacks`: nothing of it was ever carried or sent; it stayed where the rule has it; and every
+// piece of it has ONE later sending that is the dealer's, stamped anew for the same break, and whole by the
+// dealer's own unchanged reading. A withdrawn sending with no such later sending is a fault (a holder who outwaits
+// the limit: OPEN, not a pass).
 export type RouteRow = {
   id: string; man: string; kind: string; sent: number; letGo: number;
   steps: "none" | "alone" | "hand";
@@ -25,21 +42,34 @@ export type RouteRow = {
   cut?: number;
   own?: { tick: number; owner: string | null; fromHand: boolean; lay: readonly number[] };
   restOwner?: string; restSpot?: string;
+  /** The table's mark of a sending it withdrew, read while that sending was the piece's stamp. */
+  held?: Held;
+  /** The table's mark of a sending stamped anew (`mvAgain`): the break it is of (`brokeAt`), and whether no hand held the piece on that tick. */
+  again?: { broke: number; unheld: boolean };
 };
-export type Route = "dealer" | "own" | "unclassified";
+/**
+ * `broke`: the break's tick as the table wrote it (the roll's `handOff`, a stack's `mvHold`).
+ * The roll: `missed` the tick of the miss (`handOffMissed`), `missedMm` how far it was from where the hand came for
+ * it (`handOffMissedM`; none where he let it go himself or no hand came), `owner` whose roll it is; counted on
+ * every tick of the row before the miss: `unheld` no hand of the player's held it, `onWay` it was on a way.
+ * A stack of the change: `bound` the break's limit (`mvBound`), `from`/`to` the first and the last tick the mark was
+ * read; counted on every tick it was read: `out` not in the dealer's hand, `seen` drawn.
+ */
+export type Held = { broke: number; ticks: number; missed?: number; missedMm?: number; owner?: string | null; unheld?: number; onWay?: number; bound?: number; from?: number; to?: number; out?: number; seen?: number };
+export type Route = "dealer" | "heldback" | "own" | "unclassified";
 
 export const routeOf = (r: RouteRow, dealer: string, men: readonly string[]): Route => {
   if (!men.includes(r.man)) return "unclassified";
-  if (r.man === dealer) return r.own ? "unclassified" : "dealer";
-  return r.own ? "own" : "unclassified";
+  if (r.man === dealer) return r.own ? "unclassified" : r.held ? "heldback" : "dealer";
+  return r.own && !r.held ? "own" : "unclassified";
 };
 
 /** Every row once, in exactly one list; `missing` and `twice` say what the split lost or doubled (by `id@sent`). */
 export const routesOf = <R extends RouteRow>(rows: readonly R[], dealer: string, men: readonly string[]) => {
-  const out = { dealer: [] as R[], own: [] as R[], unclassified: [] as R[], missing: [] as string[], twice: [] as string[] };
+  const out = { dealer: [] as R[], heldback: [] as R[], own: [] as R[], unclassified: [] as R[], missing: [] as string[], twice: [] as string[] };
   for (const r of rows) out[routeOf(r, dealer, men)].push(r);
   const key = (r: RouteRow) => `${r.id}@${r.sent}`;
-  const after = [...out.dealer, ...out.own, ...out.unclassified].map(key);
+  const after = [...out.dealer, ...out.heldback, ...out.own, ...out.unclassified].map(key);
   const before = rows.map(key);
   out.missing = before.filter((k) => !after.includes(k));
   out.twice = [...new Set([...after.filter((k, i) => after.indexOf(k) !== i), ...before.filter((k, i) => before.indexOf(k) !== i)])];
@@ -77,5 +107,59 @@ export const ownLacks = (r: RouteRow, boneMostMm: number): string[] => {
   const early = Math.max(0, ...(r.appr ?? []).map((x) => x.movedMm));
   if (early > 3) out.push(`drawn ${early.toFixed(1)} mm off its place before the touch`);
   if (r.cut !== undefined && r.cut < r.letGo) out.push(`his action cut +${r.cut - r.sent} before the let go +${r.letGo - r.sent}`);
+  return out;
+};
+
+/**
+ * What a piece of a sending the table withdrew lacks. `rows`: every piece of a roll kind of the run. `stacksOfARoll`:
+ * what a roll is worth in stacks. `boundTicks`: the break's limit in ticks (ROLL_WAIT_MOST_SECONDS). `lacksOf`: the
+ * DEALER's own reading of a row (tests/table.awardride.test.ts, `rollLacks`), asked here of the later sending.
+ */
+export const heldBackLacks = <R extends RouteRow>(r: R, rows: readonly R[], dealer: string, men: readonly string[], stacksOfARoll: number, boundTicks: number, lacksOf: (row: R) => string[]): string[] => {
+  const out: string[] = [];
+  const h = r.held;
+  if (!h) return ["no mark of a withdrawn sending"];
+  // 1. Nothing of it was carried or sent.
+  const carried = (r.grip ?? []).filter((x) => x.part === "rides" || x.part === "goes");
+  if (carried.length > 0) out.push(`drawn in a hand's grip or going on ${carried.length} ticks of a sending the table withdrew`);
+  if (r.kind === "roll_in") {
+    // 2. The roll stayed in the player's hand until the miss.
+    if (typeof h.missed !== "number") out.push("no tick of a miss written on the roll");
+    if ((h.unheld ?? 0) > 0) out.push(`in no hand of the player's on ${h.unheld} of ${h.ticks} ticks before the miss`);
+    if ((h.onWay ?? 0) > 0) out.push(`on a way on ${h.onWay} of ${h.ticks} ticks before the miss`);
+  } else {
+    // 2. A stack of the change stayed in the dealer's hand, not drawn, and no longer than the break's limit.
+    if ((h.out ?? 0) > 0) out.push(`out of the dealer's hand on ${h.out} of ${h.ticks} ticks it was held back`);
+    if ((h.seen ?? 0) > 0) out.push(`drawn on ${h.seen} of ${h.ticks} ticks it was held back`);
+    if (typeof h.bound !== "number" || h.bound - h.broke !== boundTicks) out.push(`its limit ${String(h.bound)} is not ${boundTicks} ticks from the break ${h.broke}`);
+    else if (typeof h.to === "number" && h.to >= h.bound) out.push(`held back to tick ${h.to}, at or past its limit ${h.bound}`);
+  }
+  // 3. The whole sending was withdrawn together: the roll, and all of its change or (where some of it was out
+  //    already, rollways.ts `missed`) none of it.
+  const group = rows.filter((x) => routeOf(x, dealer, men) === "heldback" && x.held!.broke === h.broke);
+  const rolls = group.filter((x) => x.kind === "roll_in");
+  const stacks = group.filter((x) => x.kind !== "roll_in");
+  if (rolls.length !== 1 || (stacks.length !== stacksOfARoll && stacks.length !== 0)) out.push(`the sending withdrawn for the break ${h.broke} is ${rolls.length} roll and ${stacks.length} stacks: not 1 and ${stacksOfARoll} (or 1 and 0)`);
+  if (new Set(group.map((x) => x.id)).size !== group.length) out.push(`a piece withdrawn twice for the break ${h.broke}`);
+  // 4. ONE later sending of this piece, the dealer's, stamped anew for this break, whole.
+  const next = rows.filter((x) => x.id === r.id && x.sent > r.sent).sort((a, b) => a.sent - b.sent)[0];
+  if (!next) return [...out, "no later sending of it (it is still withdrawn at the end of the read: OPEN, not a pass)"];
+  if (routeOf(next, dealer, men) !== "dealer") out.push(`its later sending ${next.sent} is not the dealer's (${routeOf(next, dealer, men)})`);
+  if (!next.again || next.again.broke !== h.broke) out.push(`its later sending ${next.sent} is not stamped anew for the break ${h.broke} (${next.again ? `for ${next.again.broke}` : "no mark"})`);
+  if (r.kind === "roll_in" && next.again && !next.again.unheld) out.push(`stamped anew on ${next.sent} while a hand still held it`);
+  const last = r.kind === "roll_in" ? h.missed : h.to;
+  if (typeof last === "number" && next.sent <= last) out.push(`its later sending ${next.sent} is not after the withdrawn one ended (${last})`);
+  const whole = lacksOf(next);
+  if (whole.length > 0) out.push(`its later sending ${next.sent} is not whole: ${whole.join("; ")}`);
+  // 5. All of them conserved through it: the pieces stamped anew for this break are these pieces, on one tick,
+  //    and the change comes to rest the roll's owner's, in his piles.
+  const anew = rows.filter((x) => x.again && x.again.broke === h.broke && routeOf(x, dealer, men) === "dealer");
+  const was = group.map((x) => x.id).sort().join(",");
+  const now = anew.map((x) => x.id).sort().join(",");
+  if (was !== now) out.push(`withdrawn for the break ${h.broke}: ${was || "-"}; stamped anew for it: ${now || "-"}`);
+  if (new Set(anew.map((x) => x.sent)).size > 1) out.push(`stamped anew on ${[...new Set(anew.map((x) => x.sent))].join(", ")}: not on one tick`);
+  const owner = rolls[0]?.held?.owner;
+  if (r.kind !== "roll_in" && next.restOwner !== undefined && (typeof owner !== "string" || next.restOwner !== owner || next.restSpot !== "pile")) out.push(`its later sending rests owner ${next.restOwner}, spot ${String(next.restSpot)}: the change of ${String(owner)}'s roll is his, in his piles`);
+  if (r.kind !== "roll_in" && next.restOwner === undefined) out.push("its later sending is not read to its rest");
   return out;
 };
