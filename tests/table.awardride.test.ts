@@ -72,6 +72,7 @@ import { STEPS, hasGiver, registerHandSteps, waitingForHisAction } from "../src/
 import { ownLacks, routesOf } from "./table.rollroutes";
 import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { owedStacksOf } from "../src/scenes/table/owed";
+import { newOwedEnd, owedAtNightEnd, readOwedEnd } from "./table.owedend";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -299,6 +300,10 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // Asked beside it: no tick with money owed on which that sum is not the game's (`owedWrong`), and every run of
     // money owed that ends, ends on a tick the table says a take.
     const OWED_SKEW = Number(process.env.OWED_SKEW ?? 0);
+    // THE TERMINAL CONDITION (the lead's B9257, Dec 16, 2026: "Add a terminal condition: no hidden debt may survive
+    // clean settlement into the next ante or an ended and settled night"): tests/table.owedend.ts, read on every
+    // tick here; its red controls are CONSTRUCTED rows, tests/table.owedend.test.ts.
+    const owedEnd = newOwedEnd();
     const bare: { seat: string; from: number; to: number; table: number; game: number; owed: number }[] = [];
     const bareOpen: Record<string, { from: number; table: number; game: number; owed: number } | undefined> = {};
     // THE AWARDS
@@ -480,6 +485,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         // (A CONTROL that must be red: OWED_SKEW=<n> reads what is owed n stacks off, on every tick with a row owed.)
         const owedNow = owedStacksOf(things) + (owedStacksOf(things) > 0 ? OWED_SKEW : 0);
         const less = table.You! - owedNow;
+        readOwedEnd(owedEnd, tick, (view as { handNumber?: number }).handNumber, world.game.happenings as { kind: string; seat?: string }[], (things.owed ?? []).map((r) => ({ n: r.n, kind: String(r.kind), what: String(r.what), stacks: r.stacks, spent: r.spent })));
         const whole = less === now.You || (gameBefore !== null && less === gameBefore.You);
         {
           if (owedNow > 0 && !whole) owedWrong.push(`tick ${tick}: You table ${table.You}, owed ${owedNow}, game ${now.You}${gameBefore ? ` (the tick before ${gameBefore.You})` : ""}`);
@@ -770,6 +776,9 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     for (const u of under.slice(0, SAY)) console.log(`AWARDRIDE UNDER ${u.line}`);
     console.log(`AWARDRIDE COUNTS: runs of ticks with the table's count neither the game's of the tick nor of the tick before: ${off.length}; ticks a step late: ${[...SEATS, "the pot"].map((x) => `${x} ${lateTicks[x] ?? 0}`).join(", ")}`);
     if (owedOpen) owedRuns.push({ ...owedOpen, to: -1, ended: "STILL OWED AT THE END OF THE RUN" });
+    const nightOver = (world.game as { over?: boolean }).over === true;
+    const owedAtEnd = owedAtNightEnd(nightOver, (world.things.owed ?? []).map((r) => ({ n: r.n, kind: String(r.kind), what: String(r.what), stacks: r.stacks, spent: r.spent })), owedStacksOf(world.things));
+    console.log(`AWARDRIDE OWED AT THE END: hands the game said ended ${owedEnd.settlements}; ticks the game said a hand started, the ante called or the player's ante paid ${owedEnd.antes}; of them with a row owed that was spent on or before the settlement of the hand before: ${owedEnd.intoAnte.length}${owedEnd.intoAnte.length ? `: ${owedEnd.intoAnte.slice(0, SAY).join(" | ")}` : ""}; the run ends on tick ${world.tick} with the game ${nightOver ? "over" : "NOT over (the ended night is not read on this run)"}; still owed then, of a night that is over: ${owedAtEnd.length}${owedAtEnd.length ? `: ${owedAtEnd.join("; ")}` : ""}; stacks owed on the felt then ${owedStacksOf(world.things)}`);
     for (const o of owedRuns.slice(0, SAY)) console.log(`AWARDRIDE OWED ticks ${o.from} to ${o.to < 0 ? "the end" : o.to}${o.to < 0 ? "" : ` (${o.to - o.from + 1})`}: at its first tick You table ${o.table}, owed ${o.owed}, game ${o.game}: ${o.rows}; ticks the table less what is owed is not the game's ${o.wrong}; ${o.ended}`);
     console.log(`AWARDRIDE OWED: runs of ticks with money owed and not taken ${owedRuns.length}; ticks in them the table less what is owed is not the game's: ${owedWrong.length}${owedWrong.length ? `: ${owedWrong.slice(0, 6).join("; ")}` : ""}`);
     console.log(`AWARDRIDE COUNTS LESS WHAT IS OWED: runs of ticks with the table's count neither the game's nor the game's and exactly the stacks owed: ${bare.length}${bare.length ? `: ${bare.slice(0, SAY).map((o) => `${o.seat} ${o.from} to ${o.to}: table ${o.table}, owed ${o.owed}, game ${o.game}`).join("; ")}` : ""} (of the ${off.length} runs below; those not here are owed to the stack on every tick)`);
@@ -996,6 +1005,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // (From B9243 on `bare` is asked, not `off`: see where `bare` is made. Every run of `off` that is not owed to the stack on every tick is in it.)
     (MOUSEBUY ? expect.soft : expect)(bare.map((o) => `${o.seat} ${o.from} to ${o.to}: table ${o.table}, owed ${o.owed}, game ${o.game}`), "ticks with the table's count neither the game's nor the game's and exactly what the table still owes").toEqual([]);
     expect.soft(owedWrong, "ticks with money owed on which the table's count less what is owed is not the game's").toEqual([]);
+    expect.soft(owedEnd.intoAnte, "antes of a hand with money still owed that was spent on or before the settlement of the hand before (B9257)").toEqual([]);
+    expect.soft(owedAtEnd, "money still owed when the night is over (B9257)").toEqual([]);
     expect.soft(owedRuns.filter((o) => o.to >= 0 && !o.ended.startsWith("a take said")).map((o) => `${o.from} to ${o.to}: ${o.rows}; ${o.ended}`), "runs of money owed that end on a tick the table says no take").toEqual([]);
     // THE RIDE: Vince's and Donnie's bones at the stack on the touch tick and on every tick it rides.
     expect(rideFar.filter((r) => r.man !== "Sal").map(say), "stacks Vince and Donnie carry with no bone of a hand at them").toEqual([]);
