@@ -38,6 +38,14 @@
 //      night of seed 5, tick 25868; the lead's B8664), laid face up and face down: no card is over 1 mm in his
 //      glass at any of 36 places; a tick's step is 58 mm at the most; on the way up none comes down. (His own
 //      five had landed a tick before: no night of the 15 read had a card of his DRAWN in his glass.)
+//  15. (todo, NOT SEEN IN A NIGHT) a way of Vince's cards begun inside a sip of his; what would have to fall
+//      together for it is written at the todo.
+//  16. AS DRAWN, the three men built (rough), what the nights do have of it (the lead's B9261: "a real played
+//      hold already in Vince's hand through a sip and the three nearest lifts"): the night of seed 38, the 204
+//      ticks of a sip of his that began with his five cards in his hand, and the nights of seeds 7, 21 and 10,
+//      the three ways of his cards up to his hand that began soonest after a sip of his. On every tick read no
+//      card of his is over 1 mm in his glass, none goes over 50 mm from where it was drawn the tick before, and
+//      each is within 28 mm of where the port aims (tests/table.fancarry.test.ts, its bar).
 //   Row 6 reads the cards of row 7 too, as drawn, on to tick 27,000 (Vince's first fold with his glass standing).
 //   Row 6 asks Sal's and Donnie's cards on a way against their own glass too (the lead's B8598, Dec 16, 2026:
 //   until then they were printed and not asked, and one of Sal's was 1.7 mm in his glass at tick 26232).
@@ -59,7 +67,8 @@ import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
 import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
-import { FAN_OVER, fanWayPose, rideWayPose, rowCardPose, wayFromOf } from "../src/scenes/table/cards";
+import { FAN_OVER, fanWayPose, rideWayPose, rowCardPose, spotOf, wayFromOf } from "../src/scenes/table/cards";
+import { fanAimIn } from "../src/scenes/table/fanhold";
 import { kindOf, qAxis, qMul, qTurn, qUnit } from "../src/scenes/table/kinds";
 import { TABLE, placeOf } from "../src/scenes/table/layout";
 import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
@@ -625,11 +634,30 @@ describe("a man's card between his row and his hand goes over what stands on its
   // has one. His left hold goes up and back with him in a sip (to x -581, y 962, z -272 mm): on steps 5 and
   // 10 of sip #3 his slots 0 and 1 are 488 to 503 mm from their places in his row (slot 0 32.8 mm in at step
   // 10). 504 mm is all that nine steps of 56 mm allow, so the way has next to no length to go over the glass
-  // with and is drawn tight, through it. In the nights of seeds 1 to 40 and 1987 (27,000 ticks each, the game
-  // alone) he sipped 83 times and no way of a card of his began in a sip; Donnie sipped 174 times and took
-  // his row up in a sip 3 times (seeds 15, 19, 29; no step of Donnie's has a way in his glass). So it can
-  // happen in kind and has not been seen for Vince. No way within 56 mm a tick clears it: what would is not
-  // this file's to choose (when a man may take his cards up, or where his hand is then).
+  // with and is drawn tight, through it.
+  //
+  // WHAT THE NIGHTS HAVE (the lead's B9251, B9261; MEASURED on 04ab4fe093e8, the game alone, night.first, no
+  // condition changed). Seeds 1 to 100 and 1987, 30,000 ticks each: he sipped 205 times and no way of a card
+  // of his began in a sip. Four sips began with his cards already in his hand (seeds 38, 49, 51, 93) and
+  // held them through; row 16 reads the first as drawn, and the three ways nearest a sip.
+  // NOT UNREACHABLE. What has to fall together, by src/scenes/men/known.ts (the men's; not edited here):
+  //   (a) the sip begins while Sal's draw is the step waited for, Vince's own draw done and he still in. It is
+  //       the one step that gives him no next action 204 ticks off or more (a sip of his is 204 to 216 ticks;
+  //       every other step that leads to his turn bounds it at 180 or less). Seeds 1 to 40 and 1987: 112 such
+  //       stretches, 120 to 245 ticks each, and he began a sip in 3 (seeds 21, 27, 29);
+  //   (b) his turn in the round after (it is what takes his row up, table/index.ts) comes inside that sip. In
+  //       103 of the 104 stretches that a turn of his followed, Donnie or the player was asked before him and
+  //       his row came up 244 ticks or more after the stretch's end: past the end of any sip begun in it. In
+  //       one, the night of seed 1987, the stretch of ticks 23656 to 23808, both were out, he was asked first
+  //       and his row came up at tick 23908, 100 ticks after: a sip begun on any of the ticks 23705 to 23808
+  //       would have had it. He began none there.
+  // So it takes a hand in which nobody is asked before him after the draw (Donnie and the player both out),
+  // or one in which those asked before him move within some 100 ticks between them (a man may take 60 to 210,
+  // src/game/gaps.ts; not seen: 244 ticks after the stretch at the soonest), and a sip of his picked in the
+  // last 104 ticks before Sal draws. Donnie sipped 538 times in the 101 nights and took his row up inside a
+  // sip several times (seed 3, ticks 4640 and 10562; no step of Donnie's has a way in his glass). No way
+  // within 56 mm a tick clears Vince's: what would is not this file's to choose (when a man may take his cards
+  // up, or where his hand is then), and nothing is changed for a case no night has (the lead's B8735, B9100).
   it.todo("15. a way begun while Vince's left hand is where a sip of his has it with his glass standing: 488 to 503 mm of straight way, to 34.1 mm in his glass");
 });
 
@@ -828,6 +856,132 @@ describe("as drawn with the three men built: a card on a way from a man's hand g
       console.log(`MEASURED rough, night.first seed ${SEED}, ${TICKS} ticks, the three men built, as drawn: ${read} card-ticks of a card with a way from a hand left on it; the longest step ${(longest * 1000).toFixed(1)} mm; over ${DRAWN_STEP_MOST_M * 1000} mm: ${over.length ? over.join("; ") : "none"}`);
       expect(read, "card-ticks that were read").toBeGreaterThan(100);
       expect(over, "steps of a tick over 60 mm").toEqual([]);
+    } finally {
+      scene.dispose();
+    }
+  }, 300_000);
+});
+
+describe("as drawn with the three men built: Vince's cards in his hand through a sip of his, and on his three ways nearest a sip (B9251, B9261)", () => {
+  /** The lead's B9261, "Keep strict 50 mm": what a card of his in his hand, or on its way to it, goes in a tick as drawn, at the most, metres (under this file's 58 mm). */
+  const DRAWN_STEP_STRICT_M = 0.05;
+  /** How far the port's aim at a card may be from the card as drawn, metres (tests/table.fancarry.test.ts, BAR_M). */
+  const AIM_M = 0.028;
+  /** The ticks drawn before the first tick that is read, so that what is drawn has what it had the tick before. */
+  const LEAD_IN = 120;
+  /** MEASURED, the game alone, night.first seeds 1 to 100 and 1987: the first of the four sips of Vince's that began with his cards in his hand. */
+  const HOLD = { seed: 38, from: 19672, to: 19875 };
+  /** MEASURED, the same nights: the three ways of his cards up to his hand that began soonest after a sip of his had ended (first and last tick of the way). */
+  const LIFTS = [
+    { seed: 7, from: 17489, to: 17500 },
+    { seed: 21, from: 7573, to: 7584 },
+    { seed: 10, from: 11826, to: 11837 },
+  ];
+  it("16. rough, the nights of seeds 38, 7, 21 and 10: his five cards stay in his hand through the 204 ticks of a sip, and go up to it on 12 ticks three times; in his glass on no tick, 50 mm a tick at the most, where the port aims", async () => {
+    await readTheList();
+    const scene = await sceneOf();
+    try {
+      const m = new THREE.Matrix4();
+      const v = new THREE.Vector3();
+      if (!scene.cards.geometry.boundingBox) scene.cards.geometry.computeBoundingBox();
+      const box = scene.cards.geometry.boundingBox!;
+      /** One night as drawn from `first - LEAD_IN` to `last`; what is read on the ticks `first` to `last`. */
+      const read = (seed: number, first: number, last: number) => {
+        const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+        const world: World = night.engine.world;
+        const got = { ticks: 0, sipTicks: 0, sipSince: [] as number[], inHand: 0, onWay: [] as number[], wayCards: 0, stood: 0, deepest: -Infinity, longest: 0, aim: 0, fromRow: 0, nearGlass: Infinity, bad: [] as string[] };
+        let before = new Map<string, Vec3>();
+        while (world.tick < last && !world.game.over) {
+          night.engine.step(1);
+          const tick = world.tick;
+          if (tick < first - LEAD_IN) continue;
+          scene.draw(world, seed);
+          const list = world.things.list as Thing[];
+          const rows = scene.cards.userData.rows as string[];
+          const now = new Map<string, Vec3>();
+          const his = list.filter((t) => t.kind === "card" && t.data.seat === "Vince" && t.where !== "away" && t.heldBy === null && !t.data.path && (spotOf(t) === "fan" || spotOf(t) === "row"));
+          const glass = list.find((g) => g.id === "glass.Vince");
+          const stands = !!glass && glass.where === "table" && glass.heldBy === null && !glass.data.path;
+          const aim = fanAimIn(world, tick);
+          const man = world.men.Vince;
+          let way = 0;
+          for (const t of his) {
+            const r = rows.indexOf(t.id);
+            if (r < 0) continue;
+            scene.cards.getMatrixAt(r, m);
+            m.premultiply(scene.cards.matrixWorld);
+            if (Math.hypot(m.elements[4]!, m.elements[5]!, m.elements[6]!) <= 0) continue;
+            const at: Vec3 = [m.elements[12]!, m.elements[13]!, m.elements[14]!];
+            now.set(t.id, at);
+            if (tick < first) continue;
+            const was = before.get(t.id);
+            const step = was ? far(at, was) : Infinity;
+            if (step > got.longest) got.longest = step;
+            if (step > DRAWN_STEP_STRICT_M) got.bad.push(`${t.id} at tick ${tick}: ${was ? (step * 1000).toFixed(1) + " mm in the tick" : "not drawn the tick before"}`);
+            const onWay = typeof t.data.fanUp === "number" && t.data.fanUp > 0 && t.data.fanUp < 12;
+            if (onWay) way += 1;
+            else if (spotOf(t) === "fan") got.inHand += 1;
+            const to = aim(t);
+            if (to) got.aim = Math.max(got.aim, far(to, at));
+            else if (spotOf(t) === "fan") got.bad.push(`${t.id} at tick ${tick}: the port has no aim at it`);
+            got.fromRow = Math.max(got.fromRow, far(rowCardPose("Vince", Number(t.data.slot)).p, at));
+            if (!stands) continue;
+            const pts: Vec3[] = [];
+            const cy = (box.min.y + box.max.y) / 2;
+            for (let a = 0; a <= 4; a++)
+              for (let b = 0; b <= 6; b++) {
+                v.set(box.min.x + ((box.max.x - box.min.x) * a) / 4, cy, box.min.z + ((box.max.z - box.min.z) * b) / 6).applyMatrix4(m);
+                pts.push([v.x, v.y, v.z]);
+              }
+            const deep = deepIn(pts, glass!);
+            if (deep > got.deepest) got.deepest = deep;
+            if (deep > INSIDE_M) got.bad.push(`${t.id} at tick ${tick}: ${(deep * 1000).toFixed(2)} mm in his glass`);
+            got.nearGlass = Math.min(got.nearGlass, Math.hypot(at[0] - glass!.p[0], at[2] - glass!.p[2]));
+          }
+          before = now;
+          if (tick < first) continue;
+          got.ticks += 1;
+          if (stands) got.stood += 1;
+          if (man.action === "sip") {
+            got.sipTicks += 1;
+            if (!got.sipSince.includes(man.actionSince)) got.sipSince.push(man.actionSince);
+          }
+          if (way > 0) {
+            got.onWay.push(tick);
+            got.wayCards += way;
+          }
+        }
+        return got;
+      };
+      const mm = (x: number): string => (x * 1000).toFixed(1);
+
+      // (a) The hold already in his hand, through the sip.
+      const hold = read(HOLD.seed, HOLD.from, HOLD.to);
+      console.log(
+        `MEASURED rough, the three men built, night.first seed ${HOLD.seed}, ticks ${HOLD.from} to ${HOLD.to} as drawn: ${hold.sipTicks} of ${hold.ticks} ticks in a sip of Vince's (begun at ${hold.sipSince.join(", ")}); his cards in his hand on ${hold.inHand} card-ticks, on a way on ${hold.wayCards}; his glass stands on ${hold.stood} ticks; the longest step of a tick ${mm(hold.longest)} mm; the port's aim to ${mm(hold.aim)} mm from the card as drawn; the cards to ${mm(hold.fromRow)} mm from their places in his row, ${mm(hold.nearGlass)} mm from his glass's middle (seen from above) at the nearest, the nearest to being in it ${mm(hold.deepest)} mm.`,
+      );
+      expect([hold.ticks, hold.sipTicks, hold.sipSince], "every tick read is of the one sip (the night is the one measured)").toEqual([HOLD.to - HOLD.from + 1, HOLD.to - HOLD.from + 1, [HOLD.from]]);
+      expect([hold.inHand, hold.wayCards], "his five cards are in his hand on every tick and none is on a way").toEqual([5 * hold.ticks, 0]);
+      expect(hold.stood, "ticks on which his glass stands on the table").toBe(hold.ticks);
+      expect(hold.bad, "cards in his glass, over 50 mm in a tick, or with no aim of the port").toEqual([]);
+      expect(hold.deepest, "the nearest a card is to being in his glass, metres").toBeLessThanOrEqual(INSIDE_M);
+      expect(hold.longest, "the longest step of a tick as drawn, metres").toBeLessThanOrEqual(DRAWN_STEP_STRICT_M);
+      expect(hold.aim, "how far the port's aim is from the card as drawn, metres").toBeLessThanOrEqual(AIM_M);
+
+      // (b) The three ways up to his hand nearest a sip: each begun after the sip had ended.
+      for (const L of LIFTS) {
+        const lift = read(L.seed, L.from - 24, L.to + 24);
+        console.log(
+          `MEASURED rough, the three men built, night.first seed ${L.seed}, ticks ${L.from - 24} to ${L.to + 24} as drawn: his cards on their way up on ticks ${lift.onWay[0]} to ${lift.onWay[lift.onWay.length - 1]} (${lift.onWay.length} ticks, ${lift.wayCards} card-ticks), ${lift.sipTicks} ticks of a sip; his glass stands on ${lift.stood} of ${lift.ticks} ticks; the longest step of a tick ${mm(lift.longest)} mm; the port's aim to ${mm(lift.aim)} mm from the card as drawn; the way ${mm(lift.fromRow)} mm long; ${mm(lift.nearGlass)} mm from his glass's middle (seen from above) at the nearest, the nearest to being in it ${mm(lift.deepest)} mm.`,
+        );
+        expect([lift.onWay[0], lift.onWay[lift.onWay.length - 1], lift.onWay.length, lift.wayCards], `seed ${L.seed}: the way's first and last tick, its ticks and card-ticks (the night is the one measured)`).toEqual([L.from, L.to, L.to - L.from + 1, 5 * (L.to - L.from + 1)]);
+        expect(lift.sipTicks, `seed ${L.seed}: ticks of a sip of his (the way began with the sip over)`).toBe(0);
+        expect(lift.stood, `seed ${L.seed}: ticks on which his glass stands on the table`).toBe(lift.ticks);
+        expect(lift.bad, `seed ${L.seed}: cards in his glass, over 50 mm in a tick, or with no aim of the port`).toEqual([]);
+        expect(lift.deepest, `seed ${L.seed}: the nearest a card is to being in his glass, metres`).toBeLessThanOrEqual(INSIDE_M);
+        expect(lift.longest, `seed ${L.seed}: the longest step of a tick as drawn, metres`).toBeLessThanOrEqual(DRAWN_STEP_STRICT_M);
+        expect(lift.aim, `seed ${L.seed}: how far the port's aim is from the card as drawn, metres`).toBeLessThanOrEqual(AIM_M);
+      }
     } finally {
       scene.dispose();
     }
