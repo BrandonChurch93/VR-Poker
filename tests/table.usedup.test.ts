@@ -114,4 +114,24 @@ describe("a bought thing a man takes and keeps (world.shop.taken; the shop's ask
     n.step(240);
     expect(camera.where === "table" || camera.where === "floor", `the camera lies (${camera.where})`).toBe(true);
   });
+  it("a loose quarter made out of the roll (data.made, no data.bought) named in `usedUp` by itself is set away where it lies on the felt; one of the same roll in a hand named so stays in the hand; one not named stays where it lies (the shop's ask, Dec 15, 2026, 11:57 PM MT)", () => {
+    const n = night();
+    n.step(3);
+    const y = TABLE.feltY + kindOf("quarter").size[1] / 2;
+    const q = (id: string, x: number): Thing => makeThing(n.world.things, "quarter", [x, y, 0.3], { id, owner: "You", data: { made: "made.1", from: "bought.1" } });
+    const lies = q("made.1.0", 0.1), other = q("made.1.1", 0.16), inHand = q("made.1.2", 0.22);
+    n.step(10);
+    inHand.heldBy = "right";
+    inHand.where = "hand";
+    n.world.hands.right.holds = inHand.id;
+    n.step(2);
+    (n.world.shop as Word).usedUp = ["made.1.0", "made.1.2"];
+    n.step(1);
+    expect(lies.where, "the named quarter on the felt").toBe("away");
+    expect([inHand.where, inHand.heldBy], "the named quarter in the hand").toEqual(["hand", "right"]);
+    expect(other.where, "the quarter not named").toBe("table");
+    n.step(30);
+    expect(lies.where).toBe("away");
+    expect(other.where).toBe("table");
+  });
 });
