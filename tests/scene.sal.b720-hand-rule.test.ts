@@ -16,7 +16,7 @@ import { createRandom } from "../src/core/random";
 import { system } from "../src/scenes/table";
 import { HAND } from "../src/scenes/table/queries";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
-import { rollBreakInHand, rollBreakStepsOf } from "../src/scenes/sal/built/rollbreak";
+import { rollBreakInHand, rollBreakStepsOf, rollBreakTicks } from "../src/scenes/sal/built/rollbreak";
 import { breakRoll, moneyOf, moneySpotOf, potOf, pushToPot, worthOf } from "../src/scenes/table/money";
 import { startNight } from "../src/capture/worldtake";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
@@ -384,19 +384,44 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     const start: Vec3 = [...roll.p];
     const stacks = breakRoll(w.things, "You", first, clock);
     expect(stacks).toHaveLength(worth);
-    expect(roll.heldBy).toBeNull();
     expect(moneySpotOf(roll)).toBe("gone");
-    if (held) expect([roll.data.mvKind, roll.data.pathT0, roll.p]).toEqual([undefined, first, start]);
-    else expect(roll.data.mvKind).toBe("roll_in");
+    expect(roll.data.mvKind).toBe("roll_in");
+    if (held) expect([roll.heldBy, roll.where, roll.data.handOff, roll.p]).toEqual(["right", "hand", first, start]);
+    else expect(roll.heldBy).toBeNull();
     if (paid) expect(pushToPot(w.things, "You", paid, first, clock)).toHaveLength(paid);
     const seen = new Map<string, MoveRead>();
+    const { grab, money } = rollBreakTicks(since, until);
+    let previous = start;
     while (w.tick < first + 180) {
       if (w.tick === since || w.tick === until) Object.assign(w.men.Sal, {
         action: w.tick === since ? "break a roll" : "idle", variant: 0, actionSince: w.tick,
         actionUntil: w.tick === since ? until : until + 600, args: [], queue: [],
       });
       step();
-      expect(roll.heldBy).toBeNull();
+      // B9200: step processed tick - 1. On the grab drawing both
+      // hands must meet the still-held roll before ownership changes.
+      if (held && w.tick <= grab) {
+        expect([roll.heldBy, roll.where, roll.p, roll.data.path === true]).toEqual(["right", "hand", start, false]);
+      } else expect(roll.heldBy).toBeNull();
+      if (held && w.tick >= grab && w.tick <= money) {
+        let p = start;
+        if (w.tick > grab) {
+          const on = stepsOnMove(w.things.list, roll)!;
+          const draw = drawnOnMove(w, roll, w.tick)!;
+          expect([roll.data.handOffAt, on.move.seat, on.move.kind, on.steps.touch, on.steps.letGo])
+            .toEqual([grab, "Sal", "roll_in", grab, money]);
+          expect(on.alone || draw.hidden || roll.where === "away").toBeFalsy();
+          expect(draw.part).toBe("rides");
+          p = [...draw.p];
+        }
+        expect(sal.drawAt(w, w.tick).order).toContain("slide");
+        expect(dist3(p, position(sal.body.holds.R as THREE.Object3D))).toBeLessThanOrEqual(0.030);
+        expect(Math.min(...bones.map(b => dist3(p, position(b))))).toBeLessThanOrEqual(0.060);
+        expect(dist3(p, previous)).toBeLessThanOrEqual(w.tick === grab + 1 ? 0.030 : 0.060);
+        if (w.tick === money) expect(dist3(p, start)).toBeGreaterThan(0.003);
+        previous = p;
+      }
+      if (held && w.tick > money) expect(roll.where).toBe("away");
       expect(total()).toEqual([you - paid, pot + paid]);
       for (const t of stacks) if (typeof t.data.mvSince === "number") recordChange(w, t, seen);
     }
