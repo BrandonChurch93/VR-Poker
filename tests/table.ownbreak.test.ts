@@ -19,6 +19,7 @@ import { system } from "../src/scenes/table";
 import { moneyOf, moneySpotOf, potOf, pushToPot, worthOf } from "../src/scenes/table/money";
 import { forgetNoSteps, noSteps, registerHandSteps, registerOwnBreak, type HandMove, type OwnBreakShape, type StepsGiver } from "../src/scenes/table/handsteps";
 import { drawnOnMove } from "../src/scenes/table/onmove";
+import { kindOf } from "../src/scenes/table/kinds";
 
 const clock = clockNumbers(config);
 const MAN = "Vince" as ManName;
@@ -27,6 +28,15 @@ const RAISE = 4;
 const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const flat = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[2]! - b[2]!);
 const mm = (p: readonly number[]) => `(${p.map((q) => (q * 1000).toFixed(0)).join(", ")})`;
+const [STACK_W, STACK_H, STACK_D] = kindOf("stack").size;
+const yawOf = (q: readonly number[]) => Math.atan2(2 * (q[3]! * q[1]! + q[0]! * q[2]!), 1 - 2 * (q[1]! * q[1]! + q[0]! * q[0]!));
+/** Two flat stacks, each at `p` turned by `q`: one in the other (their boxes share volume; faces that only touch do not). */
+const inOneAnother = (a: { p: Vec3; q: readonly number[] }, b: { p: Vec3; q: readonly number[] }): boolean => {
+  if (Math.abs(a.p[1] - b.p[1]) >= STACK_H - 1e-9) return false;
+  const axes = [a, b].flatMap((o) => { const y = yawOf(o.q); return [[Math.cos(y), -Math.sin(y)], [Math.sin(y), Math.cos(y)]]; });
+  const reach = (o: { q: readonly number[] }, v: number[]) => { const y = yawOf(o.q); return (STACK_W * Math.abs(v[0]! * Math.cos(y) - v[1]! * Math.sin(y)) + STACK_D * Math.abs(v[0]! * Math.sin(y) + v[1]! * Math.cos(y))) / 2; };
+  return axes.every((v) => Math.abs((a.p[0] - b.p[0]) * v[0]! + (a.p[2] - b.p[2]) * v[1]!) < reach(a, v) + reach(b, v) - 1e-9);
+};
 const takeAway: (() => void)[] = [];
 afterEach(() => {
   while (takeAway.length) takeAway.pop()!();
@@ -57,9 +67,9 @@ const night = () => {
   };
   return { world, step, lies, roll, counts, man, now: () => tick };
 };
-const drawnOf = (world: World, t: Thing, tick: number): { p: Vec3; part: string; hidden: boolean } => {
+const drawnOf = (world: World, t: Thing, tick: number): { p: Vec3; q: readonly number[]; part: string; hidden: boolean } => {
   const d = drawnOnMove(world, t, tick);
-  return { p: d ? d.p : ([t.p[0], t.p[1], t.p[2]] as Vec3), part: d ? String(d.part) : "world", hidden: d ? d.hidden === true : t.where === "man" || t.where === "away" };
+  return { p: d ? d.p : ([t.p[0], t.p[1], t.p[2]] as Vec3), q: d ? d.q : t.q, part: d ? String(d.part) : "world", hidden: d ? d.hidden === true : t.where === "man" || t.where === "away" };
 };
 
 const LEN = 80;
@@ -80,9 +90,9 @@ const giverOf = (five: number, lying: Vec3, seen: HandMove[]): StepsGiver => (mo
     if (k <= 40) return [lying[0], lying[1], lying[2]];
     return lerp(lying, POT, (k - 40) / 24);
   };
-  const layer = (n: number) => (t: number): Vec3 => { const h = hand(t); return [h[0], h[1] + 0.006 * n, h[2]]; };
+  const layer = (n: number) => (t: number): Vec3 => { const h = hand(t); return [h[0], h[1] + STACK_H * n, h[2]]; };
   if (move.kind === "roll_in") return { touch: S + 20, letGo: S + 24, holdAt: hand };
-  if (move.kind === "change_out") return { touch: S + five, letGo: S + (move.nth === WORTH - 2 ? 28 : 40), holdAt: layer(move.nth) };
+  if (move.kind === "change_out") return { touch: S + five, letGo: S + (move.nth === WORTH - 2 ? 28 : 40), holdAt: layer(move.nth + 1) };
   if (move.fromHand === true) return { touch: S + five, letGo: S + 64, holdAt: layer(move.nth) };
   return { touch: S + 36, letGo: S + 64, holdAt: layer(0) };
 };
@@ -111,6 +121,9 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
   const worldOut = new Map<string, number>();
   const longest = new Map<string, number>();
   const was = new Map<string, Vec3>();
+  const inOne: string[] = [];
+  let liesWas: Vec3 | null = null;
+  let liesLongest = 0;
   let stampAt = -1;
   let atStamp = { roll: {} as Record<string, unknown>, five: [] as { id: string; where: string; p: Vec3; kind: unknown; own: unknown; fromHand: boolean; spot: string; t0: number }[], lies: {} as Record<string, unknown>, ownLeft: 0 };
   for (let k = 0; k < 160; k++) {
@@ -143,13 +156,19 @@ const run = (five: number, register: "yes" | "no" | "other shape", noGiver = fal
       if (!drawnLies.has(t.id) && d.part !== "rides" && d.part !== "stands" && far(d.p, [t.p[0], t.p[1], t.p[2]]) < 1e-4 && t.where === "table" && t.data.path !== true) drawnLies.set(t.id, tick);
     }
     if (rollSeen && fiveSeen > 0) both++;
+    // Every stack of the push and of the change, as drawn on this tick: the pairs one in another.
+    const all = [lies, ...five5].map((t) => ({ id: t.id.slice(t.id.lastIndexOf(".") + 1), ...drawnOf(world, t, tick) })).filter((x) => !x.hidden);
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) if (inOneAnother(all[i]!, all[j]!)) inOne.push(`+${tick - F} ${all[i]!.id}/${all[j]!.id}`);
+    const dl = drawnOf(world, lies, tick);
+    if (liesWas) liesLongest = Math.max(liesLongest, far(dl.p, liesWas));
+    liesWas = dl.p;
     if (tick < F + 36) {
       const d = drawnOf(world, lies, tick);
       if (d.hidden) liesHiddenBeforeTouch++;
       if (far(d.p, liesAt) > 1e-6) liesMovedBeforeTouch++;
     }
   }
-  return { world, roll, lies, took, five5, before, after, atBreak, off, both, rollMovedLying, rollAwayAt, rollLastSeen, liesMovedBeforeTouch, liesHiddenBeforeTouch, firstSeen, worldLies, drawnLies, worldOut, longest, lay, liesAt, F, seen, shapes, stampAt, atStamp, end: counts() };
+  return { world, roll, lies, took, five5, before, after, atBreak, off, both, rollMovedLying, rollAwayAt, rollLastSeen, liesMovedBeforeTouch, liesHiddenBeforeTouch, firstSeen, worldLies, drawnLies, worldOut, longest, lay, liesAt, F, seen, shapes, stampAt, atStamp, inOne, liesLongest, end: counts() };
 };
 
 describe("a man's own roll, broken for a raise of his, is his hand's move where a giver's owner has registered it (B9038, B9047)", () => {
@@ -246,6 +265,14 @@ describe("a man's own roll, broken for a raise of his, is his hand's move where 
       // the drawn landing, as with the dealer's change: rollways.ts, endChangeWaysWithHand. It is then "air" in the world and not drawn.)
       // The lying stack: live, seen where it lies until its touch.
       expect([r.liesHiddenBeforeTouch, r.liesMovedBeforeTouch]).toEqual([0, 0]);
+      // NO STACK IS DRAWN IN ANOTHER on any tick, the let go of the push's four from one pillar too (B9080). MEASURED before
+      // the rule (onmove.ts, ownPushMatesUnder), this case: 9 stack-pair ticks, +67 to +69, among the push's four.
+      console.log(`OWNBREAK (five touch +${FIVE}) STACK-PAIR TICKS ONE IN ANOTHER ${r.inOne.length}${r.inOne.length ? `: ${r.inOne.join("; ")}` : ""}; the lying stack's longest drawn step ${(r.liesLongest * 1000).toFixed(1)} mm`);
+      // ASSERTED from the let go of the push's four (+64) on: that is the table's own way. BEFORE it the places are the
+      // made-up giver's hold (it lets a stack of the change go onto the lying one's place before that one's touch):
+      // printed, not asserted, and NO measure of the real hand (the wrist's builder's own test has that).
+      expect(r.inOne.filter((x) => Number(x.slice(1, x.indexOf(" "))) >= 64)).toEqual([]);
+      expect(r.liesLongest).toBeLessThanOrEqual(0.06);
       // No drawn step over 60 mm; the counts are the game's on every tick; all of it lies at the end.
       expect(Math.max(...r.five5.map((t) => r.longest.get(t.id) ?? 0))).toBeLessThanOrEqual(0.06);
       expect([r.after.his, r.after.pot]).toEqual([r.before.his - RAISE, r.before.pot + RAISE]);
