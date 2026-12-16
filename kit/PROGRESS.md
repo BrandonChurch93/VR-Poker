@@ -16,6 +16,7 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Quiet-hours carry, Dec 16, 1:09 AM MT: Status 546 in chat. No new decision, finished phase or stop. No change to the build authorization.
 - Quiet-hours carry, Dec 16, 1:34 AM MT: Status 547 in chat. No new decision, finished phase or stop. No outside notice. The one after 7 AM MT is still due.
 - Quiet-hours carry, Dec 16, 1:55 AM MT: Status 548 in chat. No new decision, finished phase or stop. No outside notice. The one after 7 AM MT is still due.
+- Quiet-hours carry, Dec 16, 2:08 AM MT: Status 549 in chat. No new decision, finished phase or stop. Outside notice suppressed. One notice after 7 AM MT still due.
 - Extensions: 0
 - Shared rules: `kit/shared/` copied from `studio-workflow` at commit `f3d58b2` (f3d58b2b2908e0f5203ea423ada4687ccb104ec0, Nov 28, 2026) by the Builder on Dec 1, 2026, 9:07 PM MT. MEASURED: all six files are byte for byte the planner's copy; the studio repo has no `anchors/` folder.
 - Review page: none. Not part of this plan (`kit/01-BRIEF.md`, Not in this project).
@@ -44,6 +45,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 ```
 
 ## Latest pictures
+
+- Status 549, Dec 16, 2026, stamped 2:08 AM MT. Attached Working Looks 1385 The house card in hand, 1386 Choosing the road flare and 1387 Delivery on the felt, from the local buy sequence. Phase 2 Preview 01 One Hand With Stand-Ins attached again. The Dec 14 page was not replaced. MEASURED 1,716 of 1,838 parts built (93.4% of the register only); 122 stand-ins: 23 Sal, 36 Vince, 38 Donnie, 25 sound. All 27 player-hand rows built does not mean every grip looks right throughout a game. No score, no lowest unit, quality paused at zero of 36, 18 reserved. Ledger 25,407 of 25,000, no new spend. Actual headset UNKNOWN.
 
 - Status 548, Dec 16, 2026, stamp 1:55 AM MT (message rounded to 1:56). Attached Working Looks 1383 Cassette door closed and 1384 Cassette door open, both 1280 by 720, the shop's local view of the hinge and the tape with the live captions, not the public page. Attached again Phase 2 Preview 01 One Hand With Stand-Ins. Dec 14 address unchanged. MEASURED on the gameplay tree: 1,700 built of 1,838 (92.5% of parts only). 138 stand-ins: Sal 24, Vince 42, Donnie 47, sound 25. The 15 quarter, winnings, coin, counter and catch checks passed together, Donnie's interrupted reach 53.107 and 53.111 mm against the 60 mm bar; 13 door checks, 3 card aim. Repeat of the long winnings test timed out under load, verify again alone. STATED by shop: mid-sip grab still hits the empty felt; assigned. Quality paused 0 of 36 hours, 18 reserved; no grade or lowest unit. Physical Quest UNKNOWN. MEASURED on the gameplay ledger: 842 rows, last running total 25,407 of 25,000, 407 over. No paid call.
 
@@ -601,13 +604,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 1:55 AM MT
+- Tick: Dec 16, 2026, 2:15 AM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 229 h 26 min (open); phase 4 229 h 26 min (open); phase 5 229 h 26 min (open); phase 6 4 h 41 min (open); phase 7 4 h 41 min (open).
-- Last status: Dec 16, 2026, 1:55 AM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 229 h 45 min (open); phase 4 229 h 45 min (open); phase 5 229 h 45 min (open); phase 6 5 h 01 min (open); phase 7 5 h 01 min (open).
+- Last status: Dec 16, 2026, 2:08 AM MT, 7 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2605,6 +2608,13 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 - B8349 to B8353 (Dec 16, 1:34 to 1:55 AM MT). Second table: keep tracking the moving fan including outer cards and shoulder turn. Shop: prove what the hinge shows, and the difference between touching the cards on the table and after the lift. Sound: find the real first all-in and winning bluff for F1.24 and F1.26, not the other two cues. First table: accept the reserve pile and push work for the gameplay join, prove awards, clearance and seed 2 next. Reader: check the head where drawn, grip catch-up, the heldRound step and the clippers, not a trial on its own.
 - B8354 to B8357 (same interval). Room: let an ending reach the men once during departure and check paper against live speech. Shop: prove the three glasses, no-money refusal and the interrupted fine independently. Joiner: prove Sal and Donnie exchanging cards, and dealer draw on top of the newer work. Men: Sal takes his price, fine, ante and change with no duplicate charge. Also check Donnie's near miss on seed 3, G5.13, H1.15 and H1.16, H2.02 and H2.03.
 - B8358 and B8359 (Dec 16, about 1:55 AM MT). Shop owns the world position of each glass during a sip as well as grab checks; a reaching hand at the old place must not touch it. The sound change for cutting a wordless action before a pending line is eligible as a delta only. Preserve current nudges, account for the 25 open sound entries by actual missing source or route, do not purchase or substitute. MEASURED on lead at 1:56: the repeat table allocation check passed all 22 with 19 modules read and 532 of 2,096 MB in use at its last row. One heavy job at a time beside the recording, with unchanged limits.
+
+- B8360 to B8364 (Dec 16, 1:56 to 2:08 AM MT). Keep the grip recovery and the moving fan together, including the face as turned, near side and outer two cards. Sal's fine, ante and ordinary payment need separate proofs from the other two men's payment contact. Work back from the measured miss on the first table. Do not cover a failed contact by accepting a looser reach or a later sound.
+- B8365 to B8367 (same interval). Room compares nights on paper with the live street and actual sound lengths, counting the exact wait for the pot; keep the late departure and next night. For the register, B8366: 16 entries backed by the dart and ball catches, quarters and last temper acts proved on the gameplay join 3f8f95a73. Preserve old history, use the movement that plays rather than a proxy, no quality judgement. B36a6909d contains the separate fine and cut-reaction work with those entries. Keep the queued Sal test on its 40 whole puppet steps of four ticks; not the more permissive version.
+- B8368 to B8371 (Dec 16, 2:08 to 2:14 AM MT). Joiner continues the actual extra stack returned, the jacket, the show, both exchanges and dealer draw, not Vince's hair. First table owns the late award, including stacks .36 to .39 at the end of Donnie's payment. Page checks the rotated house card against the captions. Room must derive the gather wait from the game, account for each expected hold, and predict each overlap tick from the line cadence and the prior event instead of accepting any negative drift.
+- B8372 to B8375 (same interval). Second table tracks all five cards against the actual hand and shoulders of both neighbours. Reader: recheck recovery after a delayed fan and the moving clippers. Shop: distinguish the second tonic signal from a real second use and do not let the hand grab the old place of a glass carried to the mouth. First table: track seed 9's unsupported stacks and distinguish the bone, hold and transfer in each 60 mm reading. Retain the 307-action digest. The discrepancy is still open.
+- B8376 and B8377 (Dec 16, 2:14 to 2:15 AM MT). MEASURED by lead: the local extinguisher check clip has 819 frames over 27.3 s, 1280 by 720, H.264 and stereo AAC 48 kHz. Its stills show an unattached left sleeve and a floating extinguisher. STATED by capture: scripted wrist travelled 1.51 m from the eyes. Not a finished preview or gate proof. Capture to aim from inside reach with a held item and genuine trigger, verify the intended man, effect and full return before recording again. Reader separately checks the real page wrist and drawn rig. No reach extension or forced result.
+- B8378 (Dec 16, 2:15 to 2:16 AM MT). Room continues full-night and saved return runs with compact results, no expensive recording. Lead joined the two paper and return test deltas for an independent run. MEASURED on lead: 15/15 copies verified with the unchanged manifest, 842 charge rows totalling 25,407, 52/52 fine and cut checks plus the three targeted room, answer and pot checks. Nine timed reaction checks passed: eight physical interactions with and without the delayed words and one duplicate/queue/seek check. The merged hand and fan sources typecheck. No claim for the pending movement or full-night runs.
 
 ## Calls by the manager
 
