@@ -10,7 +10,7 @@ import { valueAt } from "../../core/random";
 import { REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
-import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
+import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, pileAt, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
 import { moneySpots } from "./layout";
@@ -512,7 +512,12 @@ const placeNear = (things: ThingsSlice, id: string, at: readonly [number, number
   // on it, 12 mm high). Money is not barred from the pot's money (B2029, 6: "stacks are not barred").
   const own = t.owner ?? (typeof t.data.seat === "string" ? t.data.seat : "You");
   const notMoney = !isMoney(t);
-  const menPile = (g: Thing): boolean => (g.owner !== null && g.owner !== own && g.data.spot === "pile") || (notMoney && isMoney(g) && moneySpotOf(g) === "pot");
+  // HIS OWN PILES TOO, FOR WHAT IS NOT MONEY (Dec 15, 2026). His own piles were read by no lying thing, so that
+  // a stack is laid on his own money; a card of his was then answered a place IN his own pile. MEASURED
+  // (tests/table.namedplace, seeds 2, 5, 9, 1987, his piles where layout.ts has them since Dec 15): his card
+  // named (-0.3228, 0.0901) was answered (-0.2779, 0.2057) and came to lie on the felt there with its outline
+  // in that of stack.You.12, whose top is 42 mm up. Money is laid on his own money as before.
+  const menPile = (g: Thing): boolean => (g.owner !== null && (notMoney || g.owner !== own) && g.data.spot === "pile") || (notMoney && isMoney(g) && moneySpotOf(g) === "pot");
   const ready = standingFor(things.list, only, keptFree, room, isFlat(t) ? menPile : true);
   let homeReady: typeof ready | null = isFlat(t) ? ready : null;
   const readyAtHome = (): typeof ready => (homeReady ??= standingFor(things.list, only, keptFree, room));
@@ -634,6 +639,25 @@ const letFallToFreePlace = (things: ThingsSlice, t: Thing, v: Vec3, heads?: Head
   return sendTo(things, t, place, qLying(yawOf(t.q), true), heads);
 };
 
+/**
+ * A STACK LET GO IN WHAT LIES THERE IS LAID ON IT (Dec 15, 2026). A hand holds a stack where it will: the
+ * mouse's lays it 2 mm over the bare felt, so in whatever lies at the place. Let go there, the rule of rest
+ * read only what lay lower than the stack was, and laid it level with a stack that lay higher at the place;
+ * of two at one height the earlier of the list is the lower, so the one that lay there climbed on the one
+ * laid. MEASURED (tests/hands.bet, seed 2, the pot's places of Dec 15): his stack.You.12 let go at
+ * (-0.051, 0.065) with its middle 745 mm up, in Vince's ante and under his own, was laid at 749 mm beside
+ * his ante of 749 mm, which rose 6.0 mm. So a stack let go lower than the top of what lies under its middle
+ * is laid on that top, as a thing laid there anew; what lies there moves 0 mm.
+ */
+const layOnWhatLies = (things: ThingsSlice, t: Thing): void => {
+  if (t.kind !== "stack" || !Number.isFinite(t.p[0]) || !Number.isFinite(t.p[1]) || !Number.isFinite(t.p[2])) return;
+  const ground = groundAt(t.p[0], t.p[2]);
+  if (ground.name !== "felt") return;
+  const lies = pileAt(things.list, t, t.p[0], t.p[2]);
+  if (!(lies > 0) || !(lies <= 1)) return;
+  const on = ground.y + lies + halfOf(t);
+  if (t.p[1] < on) t.p[1] = on;
+};
 export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 0, 0], heads?: HeadsSaid): void => {
   const sv = clampVelocity(v, SIM.maxSpeed);
   const sw = sanitizeSpin(w);
@@ -675,6 +699,7 @@ export const release = (things: ThingsSlice, id: string, v: Vec3, w: Vec3 = [0, 
   // The roll, the keys, the two cards of words and the player's own glass (the lead's B1295, 3): letgo.ts.
   if (letGo(things, t, sv, sw, homeOf(things, t), undefined, heads)) return;
   if (letFallToFreePlace(things, t, sv, heads)) return;
+  layOnWhatLies(things, t);
   dropFree(t, sv, sw);
 };
 

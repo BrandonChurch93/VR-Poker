@@ -1,0 +1,54 @@
+{
+  "made": "Dec 15, 2026, 4:37 PM MT",
+  "agent": "lead",
+  "commit": "0770227c+changes",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "still by the free camera of capture (setCamera): from the seat's eye place 0,1.2,0.9 aimed at 0.6,0.9,0, the head turned down to the floor by the chair; NOT the player's head of the take",
+  "view": "eyes",
+  "frame": 501,
+  "tick": 1002,
+  "preset": "night.later",
+  "script": {
+    "file": "out/shop/finish/b10/ballcatch-donnie.script.rows.json.gz",
+    "sha256OfTheUnpackedFile": "1ce7f13598b369ddf9f4b2b1c26b76d73c7c253540aeca879138c45376f11fd8",
+    "rows": 1141,
+    "what": "the recorded hand rows of one scripted night (startNight script, preset night.later, seed 1987; recorded in Node with silent lengths, replayed in the page with the list read): shop.buy:ball pressed at tick 30, the left hand takes the ball by the hands' own take and tosses it at Donnie by the hands' own toss (from tick 381); in the page's night the table says it hit Donnie on the step of tick 535, he has it from 536, says G3.08 from 736 to 990 and gives it back on 991 (world.shop.back)"
+  },
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 2720,
+    "height": 1530,
+    "name": "seatStill"
+  },
+  "diagnostic": "none",
+  "takeSha256": "35bb330960d43e665e66578fc6349f7e679798c9ad6d62fb63e1f742b3644d64",
+  "framesDrawnBefore": [
+    700
+  ],
+  "stats": {
+    "calls": 4344,
+    "triangles": 26406022,
+    "points": 0,
+    "lines": 0,
+    "samples": 16,
+    "geometries": 113,
+    "textures": 141,
+    "programs": 94,
+    "perSample": {
+      "calls": 270.4375,
+      "triangles": 1650374.25
+    }
+  },
+  "standIns": []
+}

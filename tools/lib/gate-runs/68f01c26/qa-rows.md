@@ -1,6 +1,6 @@
-# QA rows, commit 0efb9faa
+# QA rows, commit 5089fcb7
 
-The 22 rows of "The product" in `kit/09-QA-GAUNTLET.md`, as measured by `node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/68f01c26/phase8.txt` on Dec 15, 2026, 2:41 PM MT (1408 s of tests). The build is not frozen: this is a reading of one commit, not the gauntlet's pass.
+The 22 rows of "The product" in `kit/09-QA-GAUNTLET.md`, as measured by `node tools/lib/qa-rows.mjs --gate tools/lib/gate-runs/68f01c26/phase8.txt` on Dec 15, 2026, 3:06 PM MT (1357 s of tests). The build is not frozen: this is a reading of one commit, not the gauntlet's pass.
 
 **0 PASS, 2 FAIL, 20 NOT MEASURED of 22.** NOT MEASURED counts as not passed. Nothing here was run at the live address, in a real headset, by eye or by ear. A test file "bears on" a row: its green does not prove the row.
 
@@ -33,9 +33,11 @@ The 22 rows of "The product" in `kit/09-QA-GAUNTLET.md`, as measured by `node to
 - Test, bears on the row: `tests/hands.moves.test.ts`: 36 passed, 0 failed
 - Test, bears on the row: `tests/engine.mousecards.test.ts`: 8 passed, 0 failed
 - Test, bears on the row: `tests/game.rules.test.ts`: 75 passed, 0 failed
+- Evidence, not a verdict: one whole hand by mouse hands (tools/visitor.mjs, a build served from this machine, not the live address): ante, check, keep all five, call, show; ticks 8 to 9843; 800 dollars before and 800 after; no key that names a move outright was pressed; 0 page errors
+- Evidence, not a verdict: a clip of that hand: tools/lib/gate-runs/68f01c26/visitor/hand.mp4 (3294392 bytes), 40 pictures of ticks 8 to 9843, no two nearer than 120 ticks, shown 0.5 a second (a record of the pass, not a film); nobody has watched it
+- Evidence, not a verdict: `state()` before and after, from the page: tools/lib/gate-runs/68f01c26/visitor/state.before.json (tick 8) and tools/lib/gate-runs/68f01c26/visitor/state.after.json (tick 9843)
+- Evidence, not a verdict: the record was made on commit 0efb9faa6, whose src, public, config and script are the same as this commit's
 - Not measured: not measured at the live address
-- Not measured: a clip of one whole hand by mouse hands
-- Not measured: `state()` before and after, from the page
 
 ## 4. Out of turn, too many stacks, too few, taking too long: NOT MEASURED
 
@@ -132,12 +134,12 @@ The 22 rows of "The product" in `kit/09-QA-GAUNTLET.md`, as measured by `node to
 - Test, bears on the row: `tests/emulator.hands.test.ts`: 6 passed, 0 failed
 - Test, bears on the row: `tests/engine.headset.test.ts`: 8 passed, 0 failed
 - Test, bears on the row: `tests/hands.xr-switch.test.ts`: 5 passed, 0 failed
-- Evidence, not a verdict: a whole hand with controllers in the emulator (Meta Quest 3; an emulator, not a headset): 6 of 6 hands reached their end (seed 2 at tick 5048, seed 4 at tick 4758, seed 5 at tick 6209, seed 7 at tick 7670, seed 3 at tick 8135, seed 8 at tick 4403); tools/emulator/hands-play.mjs --input controller, commit 0efb9faa
+- Evidence, not a verdict: a whole hand with controllers in the emulator (Meta Quest 3; an emulator, not a headset): 6 of 6 hands reached their end (seed 2 at tick 5048, seed 4 at tick 4758, seed 5 at tick 6209, seed 7 at tick 7670, seed 3 at tick 8135, seed 8 at tick 4403); tools/emulator/hands-play.mjs --input controller, commit 5089fcb7
 - Evidence, not a verdict: in the emulator, on the game's own page: "Sit down" starts an immersive session (tracked-hand input): a real click on "Sit down"; the page asked for "immersive-vr" (local-floor) and presents it; the page shows "seated"
 - Evidence, not a verdict: in the emulator, on the game's own page: the table sits `seat.eyeAboveTableM` below the eyes (tracked-hand input): the felt is 0.46000 m below the emulated eyes (set 1.55 m up, turned 30 degrees); seat.eyeAboveTableM is 0.46; off by 0.0000 mm
 - Evidence, not a verdict: in the emulator, on the game's own page: "Sit down" starts an immersive session (controllers): a real click on "Sit down"; the page asked for "immersive-vr" (local-floor) and presents it; the page shows "seated"
 - Evidence, not a verdict: in the emulator, on the game's own page: the table sits `seat.eyeAboveTableM` below the eyes (controllers): the felt is 0.46000 m below the emulated eyes (set 1.55 m up, turned 30 degrees); seat.eyeAboveTableM is 0.46; off by 0.0000 mm
-- Evidence, not a verdict: 2 stills of the sessions (out/work/qa68f/emulator-seat/seat.hand.seated.jpg, out/work/qa68f/emulator-seat/seat.controller.seated.jpg); nobody has read them by eye; tools/emulator/seat.mjs, commit 0efb9faa
+- Evidence, not a verdict: 2 stills of the sessions (out/work/qa68f/emulator-seat/seat.hand.seated.jpg, out/work/qa68f/emulator-seat/seat.controller.seated.jpg); nobody has read them by eye; tools/emulator/seat.mjs, commit 5089fcb7
 - Evidence, not a verdict: the emulator's records were made on commit 48c1c90a9 and 53c67ccb9, whose src, public, config and script are the same as this commit's
 - Not measured: not measured at the live address
 
@@ -161,7 +163,7 @@ The 22 rows of "The product" in `kit/09-QA-GAUNTLET.md`, as measured by `node to
 - Evidence, not a verdict: nothing that looks playable (a browser without WebGL): no button, link or field is shown, and the game's canvas is not shown
 - Evidence, not a verdict: no error on screen (a browser without WebGL): no word of an error in what the page shows, and no error thrown in the page; 1 console lines of the kind "error" (not on screen: error: VR Poker: This browser cannot draw the game: WebGL2 is not available.)
 - Evidence, not a verdict: a still (a browser without WebGL): out/work/qa68f/pagestills/page.noWebgl.png, 1280x720; nobody has read it by eye
-- Evidence, not a verdict: tools/pagestills.mjs, commit 0efb9faa; this tree at 53c67ccb9, its dist as `npm run -s build` left it (Dec 15, 2026, 12:18 PM MT) and served from this machine: not the live address; stills out/work/qa68f/pagestills/page.phone.png, out/work/qa68f/pagestills/page.noWebgl.png; not run at the live address; the record is kept at tools/lib/gate-runs/68f01c26/pagestills/pagestills.json, its stills beside it
+- Evidence, not a verdict: tools/pagestills.mjs, commit 5089fcb7; this tree at 53c67ccb9, its dist as `npm run -s build` left it (Dec 15, 2026, 12:18 PM MT) and served from this machine: not the live address; stills out/work/qa68f/pagestills/page.phone.png, out/work/qa68f/pagestills/page.noWebgl.png; not run at the live address; the record is kept at tools/lib/gate-runs/68f01c26/pagestills/pagestills.json, its stills beside it
 - Evidence, not a verdict: the record was made on commit 53c67ccb9, whose src, public, config and script are the same as this commit's
 - Not measured: not measured at the live address
 
@@ -178,7 +180,7 @@ The 22 rows of "The product" in `kit/09-QA-GAUNTLET.md`, as measured by `node to
 - Evidence, not a verdict: each shows focus: 6 controls, each with a solid outline when the keyboard is on it (3px)
 - Evidence, not a verdict: no surface pure black or pure white: none in the first view, the card how-to, the card credits-box, the seated page: every colour of every shown part of the page was read (the game's own picture is not a page surface and is not read)
 - Evidence, not a verdict: no em dash or exclamation point in `src/copy.ts`: none in the 169 texts of src/copy.ts, and no em dash in the file
-- Evidence, not a verdict: tools/keyboardpass.mjs, commit 0efb9faa; this tree at 53c67ccb9, its dist as `npm run -s build` left it (Dec 15, 2026, 12:18 PM MT) and served from this machine: not the live address; stills out/work/qa68f/keyboardpass/keyboard.first.png, out/work/qa68f/keyboardpass/keyboard.how-to.png, out/work/qa68f/keyboardpass/keyboard.credits-box.png, out/work/qa68f/keyboardpass/keyboard.seated.png, out/work/qa68f/keyboardpass/keyboard.help.png, out/work/qa68f/keyboardpass/keyboard.left.png; not run at the live address; the record is kept at tools/lib/gate-runs/68f01c26/keyboardpass/keyboardpass.json, its stills beside it
+- Evidence, not a verdict: tools/keyboardpass.mjs, commit 5089fcb7; this tree at 53c67ccb9, its dist as `npm run -s build` left it (Dec 15, 2026, 12:18 PM MT) and served from this machine: not the live address; stills out/work/qa68f/keyboardpass/keyboard.first.png, out/work/qa68f/keyboardpass/keyboard.how-to.png, out/work/qa68f/keyboardpass/keyboard.credits-box.png, out/work/qa68f/keyboardpass/keyboard.seated.png, out/work/qa68f/keyboardpass/keyboard.help.png, out/work/qa68f/keyboardpass/keyboard.left.png; not run at the live address; the record is kept at tools/lib/gate-runs/68f01c26/keyboardpass/keyboardpass.json, its stills beside it
 - Evidence, not a verdict: the record was made on commit 53c67ccb9, whose src, public, config and script are the same as this commit's
 - Not measured: not measured at the live address
 
@@ -201,7 +203,7 @@ The 22 rows of "The product" in `kit/09-QA-GAUNTLET.md`, as measured by `node to
 - Evidence, not a verdict: a bad value is repaired with a console note (`?preset=hand.whol`): the console (a warning) says "VR Poker: preset=hand.whol is not usable; using hand.whole." and the page uses hand.whole; no page error
 - Evidence, not a verdict: a bad value is repaired with a console note (`?view=standin`): the console (a warning) says "VR Poker: view=standin is not usable; using standins." and the page uses standins; no page error
 - Evidence, not a verdict: a bad value is repaired with a console note (`?captions=maybe`): the console (a warning) says "VR Poker: captions=maybe is not usable; using 1." and the page uses 1; no page error
-- Evidence, not a verdict: tools/reviewmenu.mjs, commit 0efb9faa; this tree at 53c67ccb9, its dist as `npm run -s build` left it (Dec 15, 2026, 12:18 PM MT) and served from this machine: not the live address; stills out/work/qa68f/reviewmenu/review.stats.png, out/work/qa68f/reviewmenu/review.stats.seated.png; not run at the live address; the record is kept at tools/lib/gate-runs/68f01c26/reviewmenu/reviewmenu.json, its stills beside it
+- Evidence, not a verdict: tools/reviewmenu.mjs, commit 5089fcb7; this tree at 53c67ccb9, its dist as `npm run -s build` left it (Dec 15, 2026, 12:18 PM MT) and served from this machine: not the live address; stills out/work/qa68f/reviewmenu/review.stats.png, out/work/qa68f/reviewmenu/review.stats.seated.png; not run at the live address; the record is kept at tools/lib/gate-runs/68f01c26/reviewmenu/reviewmenu.json, its stills beside it
 - Evidence, not a verdict: the record was made on commit 53c67ccb9, whose src, public, config and script are the same as this commit's
 - Not measured: not measured at the live address
 
@@ -217,7 +219,7 @@ The 22 rows of "The product" in `kit/09-QA-GAUNTLET.md`, as measured by `node to
 - Evidence, not a verdict: the face viewer plays any line of Donnie, smooth: every row the viewer lists for him (189; the index of the faces holds 189) set and shown at a quarter, a half and three quarters of its length: each is playing with its frames going on, the face moves in each of the 179 rows with words (10 are wordless), and the row goes on from one tick to the next; no page error
 - Evidence, not a verdict: a real press on "Play with sound" plays a row of each man to its end: Sal D3.04 (1.01 s): seen playing at 5 frames from 7 to 61, then "none"; its sound was started; Vince A6.50 (1 s): seen playing at 4 frames from 6 to 50, then "over"; its sound was started; Donnie D1.09 (1 s): seen playing at 4 frames from 6 to 42, then "over"; its sound was started. Whether a sound is heard is not measured
 - Evidence, not a verdict: the viewer's own "Stepped" box switches between stepped and smooth: for Sal, Vince, Donnie: opened stepped, a real click on the box and the readout says smooth, another and it says stepped; a still of each way
-- Evidence, not a verdict: tools/modepass.mjs, commit 0efb9faa; this tree at b7cf893f9, its dist as `npm run -s build` left it (Dec 15, 2026, 1:42 PM MT) and served from this machine: not the live address; stills out/work/qa68f/modepass/probe.end.png, out/work/qa68f/modepass/face.sal.stepped.png, out/work/qa68f/modepass/face.sal.smooth.png, out/work/qa68f/modepass/face.vince.stepped.png, out/work/qa68f/modepass/face.vince.smooth.png, out/work/qa68f/modepass/face.donnie.stepped.png, out/work/qa68f/modepass/face.donnie.smooth.png; not run at the live address; the record is kept at tools/lib/gate-runs/68f01c26/modepass/modepass.json, its stills beside it
+- Evidence, not a verdict: tools/modepass.mjs, commit 5089fcb7; this tree at b7cf893f9, its dist as `npm run -s build` left it (Dec 15, 2026, 1:42 PM MT) and served from this machine: not the live address; stills out/work/qa68f/modepass/probe.end.png, out/work/qa68f/modepass/face.sal.stepped.png, out/work/qa68f/modepass/face.sal.smooth.png, out/work/qa68f/modepass/face.vince.stepped.png, out/work/qa68f/modepass/face.vince.smooth.png, out/work/qa68f/modepass/face.donnie.stepped.png, out/work/qa68f/modepass/face.donnie.smooth.png; not run at the live address; the record is kept at tools/lib/gate-runs/68f01c26/modepass/modepass.json, its stills beside it
 - Evidence, not a verdict: the record was made on commit b7cf893f9, whose src, public, config and script are the same as this commit's
 - Not measured: not measured at the live address
 
@@ -229,7 +231,7 @@ The 22 rows of "The product" in `kit/09-QA-GAUNTLET.md`, as measured by `node to
 - Evidence, not a verdict: the network was slowed, in a real browser: asked of the browser: 1600 kbit/s down, 750 kbit/s up, 150 ms of delay, the service worker passed by, nothing kept from before; measured: packs/audio-5.97409e0f.bin (7.6 MB) took 42.9 s, 1418 kbit/s; "Sit down" could be pressed 359.5 s after the page was asked for; the last file the page took arrived 85.7 s after the press
 - Evidence, not a verdict: No line is called before its sound and face are loaded: 26 lines started in 18000 ticks stepped at the game's own pace after a real click on "Sit down" (seed 1987); 24 of them while files were still arriving; none is marked not loaded by the page, and each one's voice file and face file had wholly arrived before the tick it started
 - Evidence, not a verdict: no man is seen frozen while something loads: NOT MEASURED, files were arriving over ticks 0 to 5127 of 18000; every tick asked for was stepped: yes; Donnie's state changed 57 times while files arrived (longest stretch without a change 288 ticks) and 143 times after (longest 152); Vince's state changed 43 times while files arrived (longest stretch without a change 300 ticks) and 92 times after (longest 228); Sal's state changed 53 times while files arrived (longest stretch without a change 348 ticks) and 99 times after (longest 300); the page drew 32 pictures in that time (longest wait between two 8397 ms, a measure of this machine's drawing). Whether a man is SEEN frozen is for an eye: stil…
-- Evidence, not a verdict: tools/slownet.mjs, commit 0efb9faa; this tree at 456927045, its dist as `npm run -s build` left it (Dec 15, 2026, 1:14 PM MT) and served from this machine: not the live address; stills out/work/qa68f/slownet/slow.loading.1.png, out/work/qa68f/slownet/slow.loading.2.png; not run at the live address; the record is kept at tools/lib/gate-runs/68f01c26/slownet/slownet.json, its stills beside it
+- Evidence, not a verdict: tools/slownet.mjs, commit 5089fcb7; this tree at 456927045, its dist as `npm run -s build` left it (Dec 15, 2026, 1:14 PM MT) and served from this machine: not the live address; stills out/work/qa68f/slownet/slow.loading.1.png, out/work/qa68f/slownet/slow.loading.2.png; not run at the live address; the record is kept at tools/lib/gate-runs/68f01c26/slownet/slownet.json, its stills beside it
 - Evidence, not a verdict: the record was made on commit 456927045, whose src, public, config and script are the same as this commit's
 - Not measured: not measured at the live address
 - Not measured: no man is seen frozen while something loads (not measured by tools/slownet.mjs)

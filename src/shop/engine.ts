@@ -15,6 +15,8 @@ import { createTakeOffState, stepTakeOff, TAKE_OFF, type MayTakeOff, type TakeOf
 import { plateOf, type ShopPlate } from "./plate";
 import type { HeardNoise } from "./hears";
 import type { StuckDart } from "./stuck";
+import type { BallBack, BallHeld } from "./ballback";
+import type { ShowFeed, ShownThing } from "./showrows";
 import {
   createBuyingState,
   netAvailableDollars,
@@ -78,6 +80,7 @@ import {
   stopClippersBuzz,
   stopClippersCut,
   stopFlareBurn,
+  stepTape,
   stopSprayStream,
   type ActionEffect,
   type HandOnManAction,
@@ -252,6 +255,10 @@ export class ShopEngine {
   private readonly dartsAsk: string[] = [];
   private readonly dartsNew: StuckDart[] = [];
   private dartsMost = 1;
+  /** The balls given back on this tick and the balls the men have, where that list changed (src/shop/ballback.ts): written by syncWorld, then emptied. */
+  private readonly ballsBack: BallBack[] = [];
+  private ballsHeld: BallHeld[] | null = null;
+  private showAsk: { things: ShownThing[]; feed: ShowFeed } | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
   /** The play hooks of the loops stopped at a gag's end (onGagEnd), to be asked for again if the night goes on. */
@@ -549,6 +556,8 @@ export class ShopEngine {
     // A looped voice does not outlive its source (the lead's B3537 (1), (3)): the flare's burn ends when the flare
     // is out: burnt down (stepRecovery, just above), put out by the extinguisher, or gone from the room (readWorld).
     if (this.recovery.room.flareBurnSounding && this.recovery.room.flareLitUntilTick === null) stopFlareBurn(this.recovery, this.tick, this.sounds);
+    // Donnie's tape runs out after its own length (src/shop/items.ts, stepTape): the radio comes back, nothing is raised.
+    stepTape(this.recovery, this.tick, this.sounds, this.config);
     // The spray's stream ends on the first tick it was not asked for (the nozzle is held down no more).
     const sprayAsked = this.recovery.room.sprayStreamAskedTick;
     if (sprayAsked !== null && sprayAsked < baseTick) stopSprayStream(this.recovery, this.tick, this.sounds);
@@ -685,6 +694,29 @@ export class ShopEngine {
       // (src/shop/items.ts), without that use's own sound (the dart's is asked for above).
       if (row.bull === true && nightOn) this.resolveEffectEvents({ events: [{ event: "use.darts.bull" }], sounds: [], notes: [] });
     }
+  }
+
+  /**
+   * The balls of this tick (src/shop/ballback.ts, ballStep). `ask`: bought balls that came within reach of a free hand
+   * of a man who catches: named to the table in world.shop.usedUp on this tick, as a dart is. `back`: the balls
+   * given back on this tick: named in world.shop.back for this one tick, each with the place and the speed it leaves
+   * the man with (the table's to make real). `held`: the balls the men have, where that list is other than it was
+   * (null: as it was): kept in world.shop.ballHeld for the drawer, absent while none is held.
+   */
+  ballsOfTick(ask: readonly string[], back: readonly BallBack[], held: readonly BallHeld[] | null): void {
+    for (const id of ask) if (!this.dartsAsk.includes(id)) this.dartsAsk.push(id);
+    for (const row of back) this.ballsBack.push({ id: row.id, p: [row.p[0], row.p[1], row.p[2]], v: [row.v[0], row.v[1], row.v[2]] });
+    if (held !== null) this.ballsHeld = held.map((h) => ({ ...h, p: [h.p[0], h.p[1], h.p[2]] }));
+  }
+
+  /**
+   * The eighteen set out in rows (src/shop/showrows.ts; the press `shop.show` of the preset `show.things`): said to
+   * the table in world.shop.show on this one step and kept for the drawer in world.shop.shown. Nothing is paid, no
+   * order is queued and nothing is written among tonight's buys (the shown things' names are their own: shownUid).
+   * `feed` is showFeedOf(things), made by the caller (this file takes only types from ./showrows).
+   */
+  show(things: readonly ShownThing[], feed: ShowFeed): void {
+    this.showAsk = { things: things.map((t) => ({ ...t, p: [t.p[0], t.p[1], t.p[2]], half: [t.half[0], t.half[1]] })), feed };
   }
 
   /**
@@ -1182,6 +1214,26 @@ export class ShopEngine {
     if (usedUp !== null || this.dartsAsk.length > 0) withUsedUp.usedUp = usedUp !== null ? [usedUp, ...this.dartsAsk] : [...this.dartsAsk];
     else if (withUsedUp.usedUp !== undefined) delete withUsedUp.usedUp;
     this.dartsAsk.length = 0;
+    // The balls given back (src/shop/ballback.ts): said on this one step and absent on every other, as `usedUp` is;
+    // the balls the men have: kept while one is held. Neither is a field of ShopSlice (the engine's owner's file).
+    const withBalls = shop as typeof shop & { back?: BallBack[]; ballHeld?: BallHeld[] };
+    if (this.ballsBack.length > 0) {
+      withBalls.back = [...this.ballsBack];
+      this.ballsBack.length = 0;
+    } else if (withBalls.back !== undefined) delete withBalls.back;
+    if (this.ballsHeld !== null) {
+      if (this.ballsHeld.length > 0) withBalls.ballHeld = this.ballsHeld;
+      else if (withBalls.ballHeld !== undefined) delete withBalls.ballHeld;
+      this.ballsHeld = null;
+    }
+    // The eighteen set out (src/shop/showrows.ts): `show` for the table on this one step, `shown` kept for the drawer.
+    // Neither is a field of ShopSlice.
+    const withShow = shop as typeof shop & { show?: ShowFeed; shown?: ShownThing[] };
+    if (this.showAsk !== null) {
+      withShow.show = this.showAsk.feed;
+      withShow.shown = this.showAsk.things;
+      this.showAsk = null;
+    } else if (withShow.show !== undefined) delete withShow.show;
     // The darts that stuck (src/shop/stuck.ts): kept in the world for the night, the oldest going past its STICK.most.
     // Absent until one sticks. Not a field of ShopSlice (the engine's owner's file), as `usedUp` is not.
     if (this.dartsNew.length > 0) {

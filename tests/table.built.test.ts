@@ -66,13 +66,14 @@ afterEach(() => {
 });
 
 describe("the table's built parts", () => {
-  it("are the 24 rows of the register the table builds, and the ranking card: none has a flag, and every kind's part is built or flagged, never both", () => {
-    expect([...BUILT_PARTS].filter((id) => id.startsWith("table.thing.") || TABLE_PARTS.includes(id))).toHaveLength(24);
+  it("are the 25 rows of the register the table builds, and the ranking card: none has a flag, and every kind's part is built or flagged, never both", () => {
+    expect([...BUILT_PARTS].filter((id) => id.startsWith("table.thing.") || TABLE_PARTS.includes(id))).toHaveLength(25);
     // And the two cards whose box is the table's lit paper: the ranking card (the words' picture on it) and, since
     // Dec 15, 2026 (the lead's B8030, by the shop's builder), the house card (the shop's printed face over it).
     expect([...BUILT_PARTS].filter((id) => !id.startsWith("table.thing.") && !TABLE_PARTS.includes(id))).toEqual(["table.words.ranking-card", "shop.house-card"]);
-    // The one row of the table's that is not built: a loose bill has no model yet.
-    expect(BUILT_PARTS.has("table.thing.banded-stack")).toBe(false);
+    // The banded stack's row is built (Dec 15, 2026, the lead's B8030; before, "the one row of the table's that is
+    // not built: a loose bill has no model yet"): a loose bill is one sheet of the stack's own model (draw.ts).
+    expect(BUILT_PARTS.has("table.thing.banded-stack")).toBe(true);
     for (const id of BUILT_PARTS) expect(FLAGGED_PARTS, id).not.toContain(id);
     for (const [name, kind] of Object.entries(KINDS)) expect(BUILT_PARTS.has(kind.part) !== FLAGGED_PARTS.includes(kind.part), `${name}: ${kind.part}`).toBe(true);
   });
@@ -95,8 +96,21 @@ describe("the table's built parts", () => {
       system.draw!(everyKind(), FRAME);
       const flags = flagsUnder(root);
       for (const id of flags) expect(BUILT_PARTS.has(id), id).toBe(false);
-      // What is still a stand-in is still marked: the loose bill, and the shop's things with no model.
-      expect(flags.has("table.thing.banded-stack")).toBe(true);
+      // The loose bill is no stand-in any more (Dec 15, 2026): it is a sheet of the stack's model, in the stack's paper.
+      expect(flags.has("table.thing.banded-stack")).toBe(false);
+      const bills = root.getObjectByName("every bill") as THREE.InstancedMesh | undefined;
+      const stacks = root.getObjectByName("every stack") as THREE.InstancedMesh | undefined;
+      expect(bills, "the bills' shape").toBeTruthy();
+      expect(stacks, "the stacks' shape").toBeTruthy();
+      expect(bills!.material, "a bill is drawn in the stack's own paper").toBe(stacks!.material);
+      bills!.geometry.computeBoundingBox();
+      stacks!.geometry.computeBoundingBox();
+      const tall = (g: THREE.BufferGeometry): number => g.boundingBox!.max.y - g.boundingBox!.min.y;
+      const wide = (g: THREE.BufferGeometry): number => g.boundingBox!.max.x - g.boundingBox!.min.x;
+      console.log(`[built] ${tier}: a bill is drawn ${(tall(bills!.geometry) * 1000).toFixed(2)} mm thick and ${(wide(bills!.geometry) * 1000).toFixed(1)} mm long, the stack ${(tall(stacks!.geometry) * 1000).toFixed(2)} and ${(wide(stacks!.geometry) * 1000).toFixed(1)}`);
+      expect(wide(bills!.geometry)).toBeCloseTo(wide(stacks!.geometry), 9);
+      expect(tall(bills!.geometry)).toBeCloseTo(tall(stacks!.geometry) / 6, 9);
+      expect(bills!.geometry.getAttribute("position").count).toBe(stacks!.geometry.getAttribute("position").count);
     });
 
     it(`[${tier}] in a browser, a table file that does not load is an error that names the files, and no plain shape is drawn`, async () => {
@@ -135,7 +149,8 @@ describe("the table's built parts", () => {
     expect(root.getObjectByName("table (plain shapes, no browser)")).toBeTruthy();
     const flags = flagsUnder(root);
     for (const id of flags) expect(BUILT_PARTS.has(id), id).toBe(false);
-    expect(flags.has("table.thing.banded-stack")).toBe(true);
+    // (Before Dec 15, 2026 the loose bill's plain box was flagged here as the banded stack's stand-in.)
+    expect(flags.has("table.thing.banded-stack")).toBe(false);
     // The shapes are there all the same: the drum, the felt and one shape for every card.
     expect(root.getObjectByName("every card")).toBeTruthy();
     expect(root.getObjectByName("every glass")).toBeTruthy();

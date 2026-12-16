@@ -98,8 +98,9 @@ describe("the table drawn as plain shapes, with no browser", () => {
       }
     }
     expect(builtShapes).toBe(2);
-    // Seen as stand-ins: the banded stacks (a loose bill has no model yet) and nothing that is built.
-    expect(standInsSeen()).toContain("table.thing.banded-stack");
+    // Seen as stand-ins: nothing that is built. The banded stack's part is built since Dec 15, 2026 (a loose bill
+    // is a sheet of the stack's own model, draw.ts); before, its plain box was seen here as that part's stand-in.
+    expect(standInsSeen()).not.toContain("table.thing.banded-stack");
     // (The ranking card's picture is the words': src/ui/words3d.ts names that part itself, in its own file.)
     for (const id of BUILT_PARTS) if (id !== "table.words.ranking-card") expect(standInsSeen(), id).not.toContain(id);
   });

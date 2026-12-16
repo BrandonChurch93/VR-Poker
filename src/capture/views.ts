@@ -4,10 +4,12 @@
 // Each folder keeps its own views and this file only names them:
 //   room.v1, room.v2, room.v3     src/scenes/room (stillViews: the three views from the seat, kit/06)
 //   table.top, table.player       src/scenes/table (VIEW_FROM_ABOVE, VIEW_FROM_SEAT)
+//   shop.things                   src/shop/showrows.ts (VIEW_SHOP_THINGS: the eighteen in rows, from the seat)
 // "eyes" is not in the list: it is the player's head of the world at that tick.
 import type { Vec3 } from "../core/world";
 import { stillViews } from "../scenes/room/views";
 import { VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "../scenes/table/layout";
+import { VIEW_SHOP_THINGS } from "../shop/showrows";
 
 export interface ViewNumbers {
   from: Vec3;
@@ -34,6 +36,7 @@ export const gameViews: Readonly<Record<string, ViewNumbers>> = {
   "room.v3": fromRoom(stillViews["room.v3"]),
   [VIEW_FROM_ABOVE.name]: fromTable(VIEW_FROM_ABOVE),
   [VIEW_FROM_SEAT.name]: fromTable(VIEW_FROM_SEAT),
+  [VIEW_SHOP_THINGS.name]: fromTable(VIEW_SHOP_THINGS),
 };
 export const gameViewNames = (): string[] => Object.keys(gameViews);
 

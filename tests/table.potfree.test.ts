@@ -99,6 +99,11 @@ describe("the heap's places are free of what lies in the player's ring (the lead
     n.step(5);
     expect(lowCards(n.things).map((t) => t.kind).sort()).toEqual(["house_card", "ranking_card"]);
     const piece = n.things.list.find((t) => t.kind === "stack" && t.owner === "Vince" && t.where === "table")!;
+    // The pot's four piles (B8025 4 i, money.ts POT_PILES) are clear of the ranking card at T's place, so there
+    // this row would read nothing. The card is laid 41 mm nearer the middle here, under the two piles on the
+    // player's side: the row reads what it read before, places over a card and answers clear of it.
+    const ranking = lowCards(n.things).find((t) => t.kind === "ranking_card")!;
+    ranking.p = [ranking.p[0], ranking.p[1], ranking.p[2] - 0.041];
     let over = 0;
     let least = Infinity;
     const near: string[] = [];

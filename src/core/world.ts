@@ -134,6 +134,7 @@ export interface Thing {
 export interface ThingHappening {
   what:
     | "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back" | "dealt"
+    | "activity" // an action that actually took place; one per action, not one per animation frame
     | "eaten" // the player ate it: `id` the thing (a peanut), `at` his mouth, `speed` 0, `on` "You" (the lead's B2860 (3), Dec 7, 2026)
     | "struck" // a thing in the player's hand met a solid: `id` the thing, `at` where they met, `speed` the hand's there, `on` the solid ("rail")
     | "grabbed"; // the player's hand closed on a man's own thing, which stays his: `id` the thing, `at` its place, `speed` 0, `on` the man's name
@@ -144,6 +145,8 @@ export interface ThingHappening {
   speed: number;
   /** What it landed on or hit: "felt", "rail", "floor", "wall", "side table", "crate", a man's name, a thing id. */
   on: string;
+  /** On "activity": the name of the action, e.g. "pour.for". `on` names the recipient or target. */
+  cue?: string;
   /**
    * Only on "dealt" (the manager's call M49, ruling B165; the engine's owner, Dec 2, 2026): one row a card
    * dealt, at the deal and at the draw, written once, on the tick the card's way is written, which is before
