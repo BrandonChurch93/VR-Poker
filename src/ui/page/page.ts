@@ -301,6 +301,10 @@ export const buildPage = (): PageHandle => {
     probeBox.dataset.done = "1";
   };
   const startProbe = () => {
+    probeSay.textContent = copy.probe.running;
+    probeOut.value = "";
+    probeCopy.textContent = copy.probe.copy;
+    delete probeBox.dataset.done;
     probeBox.hidden = false;
     probeLeft = ui.probe.settle;
     probeStamps = [];

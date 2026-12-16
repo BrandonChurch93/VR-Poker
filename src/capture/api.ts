@@ -55,9 +55,9 @@ const cameraSeatView = (camera: THREE.PerspectiveCamera): SeatView => {
 };
 
 export type { Mode };
-/** The modes of kit/05. `probe` and `face` are stubs in Phase 2: they say so and show the game. */
-export const modeNames: Mode[] = ["live", "autopilot", "capture"];
-export const stubModeNames: Mode[] = ["probe", "face"];
+/** The modes of kit/05. `face` is a stub when the face viewer is not in the build: it says so and shows the game. */
+export const modeNames: Mode[] = ["live", "autopilot", "capture", "probe"];
+export const stubModeNames: Mode[] = ["face"];
 export const tierNames: Tier[] = playOnly() ? ["rough"] : ["rough", "preview", "film"];
 /** The diagnostic views built so far; the full list is kit/04-LOOK.md, section 9. */
 export const diagnostics = ["none", "standins", "normals", "linear"];
@@ -177,7 +177,8 @@ export const createStage = (o: StageOptions) => {
   // B4797 (3), a trial: a skeleton's bones are sent only when they are not the bytes last sent.
   sendBonesIfChanged();
   // B2523 (2): turn off synchronous shader error checks on the live page's path; capture mode and tests keep it on.
-  renderer.debug.checkShaderErrors = o.checkShaderErrors ?? o.mode !== "live";
+  const liveLike = o.mode === "live" || o.mode === "probe";
+  renderer.debug.checkShaderErrors = o.checkShaderErrors ?? !liveLike;
   renderer.setPixelRatio(1);
   renderer.setSize(o.width, o.height, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -215,8 +216,8 @@ export const createStage = (o: StageOptions) => {
   /** The register's totals as the build counted them; null where the build had no register. */
   const register = registerOf(facts);
   const standInStatus = (): StandInStatus => standInStatusOf({ units: Object.keys(config.units), register, flagged: gameScene ? gameScene.standIns() : [], men: gameMen });
-  /** Live play waits for "Sit down" (kit/02): the first view is drawn, and no tick is stepped until sit(). Autopilot plays by itself. */
-  let seated = o.mode !== "live";
+  /** Live play (and ?mode=probe) waits for "Sit down" (kit/02): the first view is drawn, and no tick is stepped until sit(). Autopilot plays by itself. */
+  let seated = !liveLike;
   /** True once the frozen tick-0 view has been drawn on a live night; cleared on resize or any picture-changing update (B2353 (2)). */
   let idleDrawn = false;
   let restLinkedFor: GameScene | null = null;
@@ -231,7 +232,7 @@ export const createStage = (o: StageOptions) => {
   /** Presses waiting for the next tick: the keys of live play, and press() from a test. */
   const pressed: string[] = [];
   const keysSource: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: pressed.splice(0) }) };
-  const engineMode: Mode = stubModeNames.includes(o.mode) ? "live" : o.mode;
+  const engineMode: Mode = o.mode === "probe" || stubModeNames.includes(o.mode) ? "live" : o.mode;
   // ---- the hands of live play (kit/05-ARCHITECTURE.md, Modes) ----
   // The page's live night is played by hands: the real hands and the real move reader of src/hands are in
   // its list. Its inputs are the headset's (tracked hands or controllers) while a session runs, and the mouse
@@ -371,7 +372,7 @@ export const createStage = (o: StageOptions) => {
     gameScene = now.scene;
     gameMen = now.men;
     // B2523 (2): on the live page's path, compile scene programs ahead during the load screen with compileAsync.
-    if ((o.compileAhead ?? o.mode === "live") && night) {
+    if ((o.compileAhead ?? liveLike) && night) {
       const world = night.engine.world;
       const g = now.scene;
       g.aim(null, world, width / height);
@@ -625,7 +626,7 @@ export const createStage = (o: StageOptions) => {
             idleDrawn = true;
             lastLiveDrawEnd = null;
             // B4561 (2), a trial: the lobby's frame is drawn; what the scene holds hidden is linked now, once a scene.
-            if (gameScene && restLinkedFor !== gameScene && (o.compileAhead ?? o.mode === "live")) {
+            if (gameScene && restLinkedFor !== gameScene && (o.compileAhead ?? liveLike)) {
               restLinkedFor = gameScene;
               const unpaintRest = gameScene.paint(diagnostic);
               try {
@@ -670,8 +671,8 @@ export const createStage = (o: StageOptions) => {
         o.onHeadsetEnd?.();
       };
       if (headset && !headset.ended()) void headset.end().catch(stoodUp);
-      else if (o.mode === "live" && seated) stoodUp();
-      else if (o.mode === "live" && !firstDrawn && !firstDrawFailed) {
+      else if (liveLike && seated) stoodUp();
+      else if (liveLike && !firstDrawn && !firstDrawFailed) {
         firstDrawFailed = true;
         renderer.setAnimationLoop(null);
         const err = new Error("WebGL context lost before the first frame");
@@ -1023,7 +1024,7 @@ export const createStage = (o: StageOptions) => {
      * same seed), from what the ended night left. True when it started one. A night in progress is never started again.
      */
     again: (newSeed?: number) => {
-      if (o.mode !== "live" || !startsAgain(night ? night.engine.world : null)) return false;
+      if (!liveLike || !startsAgain(night ? night.engine.world : null)) return false;
       rememberNight();
       api.reset(Number.isInteger(newSeed) ? newSeed : seed);
       return true;
@@ -1031,8 +1032,8 @@ export const createStage = (o: StageOptions) => {
     /** The night is over or the player left the table: the ticks stop. */
     stand: () => {
       rememberNight();
-      seated = o.mode !== "live";
-      if (o.mode === "live") stepped = false;
+      seated = !liveLike;
+      if (liveLike) stepped = false;
       markIdleDirty();
     },
     /** Has "Sit down" been pressed (always true outside live play). */

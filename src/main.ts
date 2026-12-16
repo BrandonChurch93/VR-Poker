@@ -81,6 +81,7 @@ const address = readAddress(location.search, {
 });
 for (const line of address.notes) console.warn(line);
 const { mode, tier } = address;
+const livePage = mode === "live" || mode === "probe";
 // With no preset named, a visitor gets the game; a capture gets the test scene the helper commands were written against.
 const preset = address.presetNamed ? address.preset : mode === "capture" ? defaultPreset : defaultGamePreset;
 // The night's seed: named in the address, or, outside capture, drawn once from the browser's own random
@@ -169,7 +170,7 @@ const makeStage = (): Api => {
       if (!shown) {
         shown = true;
         showGameFrame();
-        if (mode === "live") {
+        if (livePage) {
           sound.beginLoading();
           void beginDeferredPortraits();
           void beginDeferredFaces();
@@ -222,7 +223,7 @@ const makeStage = (): Api => {
           noteBox.hidden = !noteOpen;
           return;
         }
-        if (mode === "live" && mouseTakesKey(world, e.code, focused())) {
+        if (livePage && mouseTakesKey(world, e.code, focused())) {
           // A key of the mouse hands: the page's own doing of it (Tab moving the focus, Space scrolling) is stopped.
           e.preventDefault();
           if (!e.repeat && api.mouse({ type: "key", code: e.code, down: true, shift: e.shiftKey })) {
@@ -260,7 +261,7 @@ const makeStage = (): Api => {
       window.addEventListener("blur", letGoAll);
       window.addEventListener("pagehide", letGoAll);
       document.addEventListener("visibilitychange", () => void (document.hidden && letGoAll()));
-      if (mode === "live") {
+      if (livePage) {
         // The mouse hands: the pointer over the picture, -1 to 1 across and -1 (bottom) to 1 (top).
         const point = (e: PointerEvent | WheelEvent) => {
           const box = canvas.getBoundingClientRect();
@@ -331,7 +332,7 @@ const start = async (): Promise<Api> => {
   }
   probe.getExtension("WEBGL_lose_context")?.loseContext();
   // B6920 (1) scratch trial: let mountPage(page) mount the Sit down button and still before 3D prefetches start.
-  if (mode === "live") await new Promise<void>((r) => setTimeout(r, 0));
+  if (livePage) await new Promise<void>((r) => setTimeout(r, 0));
   // B2599 (2): Start pre-baked pictures and the tier's 11 .glb fetches in parallel beside sound.prepare();
   // buildGameScene() awaits them in the exact same deterministic system order.
   if (isGamePreset(preset)) {
@@ -348,7 +349,7 @@ const start = async (): Promise<Api> => {
   } else {
     // Which set of sound files this browser decodes (kit/addenda/005, road A). Nothing plays before "Sit down".
     // In live mode (B2200 (2)), queued voice/sfx clips and face performance files wait until after the first drawn frame.
-    const began = await sound.prepare(mode === "live" ? { deferLoad: true } : undefined);
+    const began = await sound.prepare(livePage ? { deferLoad: true } : undefined);
     if (sound.mustFail(began)) {
       if (began.state === "cannot-decode") showNoSound();
       else showFailedStart();
@@ -356,7 +357,7 @@ const start = async (): Promise<Api> => {
     }
     loadWordTimes();
   }
-  if (mode === "live") {
+  if (livePage) {
     deferFaces(true);
     deferPortraits(true);
   }
@@ -371,7 +372,7 @@ const start = async (): Promise<Api> => {
   // B3131 (1): First-frame asset requests have ended; start fetching deferred packs (faces + audio-1..3)
   // so the wire stays busy during first-frame shader compile/draw, while JSON parse and audio decode still
   // wait until after firstDrawEnd in onDrawn.
-  if (mode === "live" && SOUND_IS_SHIPPED && isGamePreset(preset)) {
+  if (livePage && SOUND_IS_SHIPPED && isGamePreset(preset)) {
     prefetchDeferredPacks(import.meta.env.BASE_URL);
   }
   return api;
@@ -426,7 +427,7 @@ const page: Page = {
   mode,
   ready: started,
   buttonReady:
-    mode === "live" && SOUND_IS_SHIPPED
+    livePage && SOUND_IS_SHIPPED
       ? (() => {
           const poll = setInterval(() => {
             const l = sound.stats().loader;
@@ -453,14 +454,14 @@ const page: Page = {
       : undefined,
   // navigator.xr.isSessionSupported("immersive-vr") (src/core/headset.ts). Never run on a headset: proven in the emulator only.
   canHeadset: async () => {
-    if (mode !== "live") return false;
+    if (!livePage) return false;
     if (emulated) await emulated.catch(() => {});
     return canHeadset((navigator as unknown as { xr?: { isSessionSupported(mode: string): Promise<boolean> } }).xr);
   },
   async sitDown(options) {
     // In the press itself, before anything is awaited: a browser lets sound start and WebXR sessions open only from a press.
     let sounds = sound.sitDown();
-    if (mode === "live") {
+    if (livePage) {
       void beginDeferredFaces();
       void beginDeferredPortraits();
     }
@@ -482,7 +483,7 @@ const page: Page = {
       }
       // B2250 (3), B2309 (3)-(4): Sit down waits until the button's share of both sound and face files is in,
       // and until started or coming opening lines finish decoding (inside the button's own bound).
-      if (mode === "live" && SOUND_IS_SHIPPED) {
+      if (livePage && SOUND_IS_SHIPPED) {
         await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady()]);
         const wBeforeSit = api.state() as World | null;
         if (wBeforeSit) await waitForButtonLines(wBeforeSit, sound);

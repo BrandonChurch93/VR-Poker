@@ -451,8 +451,8 @@ describe("what is remembered across nights", () => {
 
 describe("the address", () => {
   const known: Known = {
-    modes: ["live", "autopilot", "capture"],
-    stubModes: ["probe", "face"],
+    modes: ["live", "autopilot", "capture", "probe"],
+    stubModes: ["face"],
     tiers: ["rough", "preview", "film"],
     presets: Object.keys(gamePresets),
     views: ["none", "standins", "normals", "linear"],
@@ -469,6 +469,9 @@ describe("the address", () => {
     const none = readAddress("", known);
     expect(none.notes).toEqual([]);
     expect(none).toMatchObject({ mode: "live", tier: "rough", seed: null, preset: "night.first", cards: null, line: null, gag: null, captions: true, stats: false, view: "none" });
+    const bare = readAddress("?", known);
+    expect(bare.notes).toEqual([]);
+    expect(bare).toMatchObject({ mode: "live", tier: "rough", seed: null, preset: "night.first", cards: null, line: null, gag: null, captions: true, stats: false, view: "none" });
   });
   it("repairs a bad value to the nearest good one, with a note for each", () => {
     const a = readAddress("?mode=captur&tier=FILM&seed=-5&preset=hand.drw&cards=As,As,Zz&line=e2.2&gag=cigar&captions=maybe&stats=2&view=normal&w=3&h=abc", known);
@@ -481,12 +484,24 @@ describe("the address", () => {
     expect(readAddress("?tier=xyzzy", known).tier).toBe("rough");
     expect(readAddress("?preset=keys", known).preset).toBe("night.first");
   });
-  it("answers probe and face with a note that they are stubs", () => {
-    for (const mode of ["probe", "face"] as const) {
+  it("handles built modes without a stub note and unavailable modes with a stub note", () => {
+    for (const mode of ["live", "autopilot", "capture", "probe"] as const) {
       const a = readAddress(`?mode=${mode}`, known);
       expect(a.mode).toBe(mode);
-      expect(a.notes.join(" ")).toMatch(/stub/);
+      expect(a.notes).toEqual([]);
     }
+    const typo = readAddress("?mode=prob", known);
+    expect(typo.mode).toBe("probe");
+    expect(typo.notes).toEqual(["VR Poker: mode=prob is not usable; using probe."]);
+    const unavailable = readAddress("?mode=face", known);
+    expect(unavailable.mode).toBe("face");
+    expect(unavailable.notes.join(" ")).toMatch(/stub/);
+    const builtWins = readAddress("?mode=face", { ...known, modes: [...known.modes, "face"], stubModes: ["face"] });
+    expect(builtWins.mode).toBe("face");
+    expect(builtWins.notes).toEqual([]);
+    const unknown = readAddress("?mode=xyzzy", known);
+    expect(unknown.mode).toBe("live");
+    expect(unknown.notes).toEqual(["VR Poker: mode=xyzzy is not usable; using live."]);
   });
   it("finds the nearest name", () => {
     expect(nearestName("Preview", ["rough", "preview", "film"], "rough")).toBe("preview");

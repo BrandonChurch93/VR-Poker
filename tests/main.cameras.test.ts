@@ -7,8 +7,8 @@ import { gameViewNames, gameViews } from "../src/capture/views";
 import { readAddress, type Known } from "../src/core/address";
 
 const known: Known = {
-  modes: ["live", "autopilot", "capture", "face"],
-  stubModes: ["probe"],
+  modes: ["live", "autopilot", "capture", "probe", "face"],
+  stubModes: [],
   tiers: ["rough", "preview", "film"],
   presets: ["night.first"],
   views: ["none", "standins", "normals", "linear"],
