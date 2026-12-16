@@ -27,6 +27,13 @@
 //      met); Vince 99% 4.2 and 4.1 mm (bar 1: NOT met), 176 of 192 and 183 of 194 (bar 1: NOT met); Donnie 1.6
 //      and 0.7 mm, 323 of 323 and 341 of 341 (met). Every one of those closings names a card of his that is
 //      drawn within the grab radius of the point. No bar is changed for it and none is added.
+//   7. WHERE THE RED PROOF'S MISSES ARE, and that the rule is not what misses: the same closing with the drawn
+//      places given to the rule for the port's names the card under the palm on EVERY closing of every man;
+//      Vince and Donnie are at their original bars; every miss of Sal's is on steps 0 to 3 of "deal the draw" or
+//      of "dealer draws" (MEASURED: 264 of 936 and 232 of 1,068 closings; his lays as a sip begins, to his show
+//      and to idle miss none). There his drawer's guards after the mix move his hand (the lift of his fingers
+//      clear of the felt, his standing glass: his man.ts) and the port's sample of his hold is 14.4, 29.4 and
+//      53.8 mm from sal_hold_L as drawn on steps 0, 1 and 2 (seed 5, ticks 6156, 6160, 6164).
 //      SINCE Vince's going-over is laid on his bones (tests/table.fangoing.test.ts): Vince 0.3 and 0.1 mm, 192 of
 //      192 and 194 of 194 (met). The red proof names Sal alone: 672 of 936 and 836 of 1,068.
 //
@@ -69,6 +76,8 @@ const FANAIM: Record<Man, { p99: number; very: number }> = { Sal: { p99: 0.028, 
 /** tests/table.fancarry.test.ts, HOME_TURN_DEG: the most the port's turn may be from the picture's, degrees. */
 const HOME_TURN_DEG = 5;
 const TICKS = 30000;
+/** The actions in whose first steps (0 to 3) Sal's hold is not yet sampled as his drawer leaves it: the red proof's cases, and no other. */
+const SAL_PINNED: readonly string[] = ["deal the draw", "dealer draws"];
 const CARD = kindOf("card").size;
 const far = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const mm = (v: number): string => (v * 1000).toFixed(1);
@@ -147,7 +156,7 @@ const FLOORS: Record<number, Record<Man, Floor>> = {
 };
 
 describe("a man's cards on their way down to his row are touched where they are drawn, and nowhere else (B9044)", () => {
-  type Got = { cardTicks: number; noPlace: number; port: number[]; own: number[]; mostAt: string; tried: number; told: number; self: number; very: number; other: string[]; unseen: string[]; atOff: number; oldTried: number; oldNamed: string[]; moved: number; lays: Map<string, number>; partWay: number; turn: number; turnAt: string };
+  type Got = { cardTicks: number; noPlace: number; port: number[]; own: number[]; mostAt: string; tried: number; told: number; self: number; very: number; exact: number; missAt: Map<string, number>; triedAt: Map<string, number>; other: string[]; unseen: string[]; atOff: number; oldTried: number; oldNamed: string[]; moved: number; lays: Map<string, number>; partWay: number; turn: number; turnAt: string };
   const nights = new Map<number, Record<Man, Got>>();
   /** The night of `seed`, read once for both tests of it. */
   const nightOf = (seed: number): Record<Man, Got> => {
@@ -155,7 +164,7 @@ describe("a man's cards on their way down to his row are touched where they are 
     if (had) return had;
       const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
       const world: World = night.engine.world;
-      const got = Object.fromEntries(MEN.map((man) => [man, { cardTicks: 0, noPlace: 0, port: [], own: [], mostAt: "", tried: 0, told: 0, self: 0, very: 0, other: [], unseen: [], atOff: 0, oldTried: 0, oldNamed: [], moved: 0, lays: new Map(), partWay: 0, turn: 0, turnAt: "" }])) as unknown as Record<Man, Got>;
+      const got = Object.fromEntries(MEN.map((man) => [man, { cardTicks: 0, noPlace: 0, port: [], own: [], mostAt: "", tried: 0, told: 0, self: 0, very: 0, exact: 0, missAt: new Map<string, number>(), triedAt: new Map<string, number>(), other: [], unseen: [], atOff: 0, oldTried: 0, oldNamed: [], moved: 0, lays: new Map(), partWay: 0, turn: 0, turnAt: "" }])) as unknown as Record<Man, Got>;
       const wasDown = new Set<string>();
       const v3 = new THREE.Vector3();
       const v3b = new THREE.Vector3();
@@ -225,6 +234,24 @@ describe("a man's cards on their way down to his row are touched where they are 
               const seenId = underPalm(sheets, sh.c, wristFor(sh.c).p);
               if (seenId === named.id) g.very += 1;
               else if (g.other.length < 4) g.other.push(`tick ${tick}: named ${named.id}, under the palm ${seenId}`);
+              // (which step of which action the closing is in: his action and the puppet steps since it began)
+              const doing = world.men[man] as unknown as { action: string; actionSince: number };
+              const where = `${String(doing.action)}, step ${Math.floor((tick - doing.actionSince) / 4)}`;
+              g.triedAt.set(where, (g.triedAt.get(where) ?? 0) + 1);
+              if (seenId !== named.id) g.missAt.set(where, (g.missAt.get(where) ?? 0) + 1);
+              // THE SAME CLOSING WITH THE DRAWN PLACES FOR THE PORT'S: his cards as the picture has them given to
+              // the same rule. Where this names the card under the palm and the port's places do not, the rule is
+              // right and the port's sample of his hold is what is off.
+              const drawnPose = (x: Readonly<Thing>): { p: Vec3; q: [number, number, number, number] } | null => {
+                const s2 = sheets.get(x.id);
+                if (!s2) return null;
+                new THREE.Matrix4().fromArray(place(rows.indexOf(x.id)).slice(0, 16)).decompose(v3, qDrawn, v3b);
+                return { p: s2.c, q: [qDrawn.x, qDrawn.y, qDrawn.z, qDrawn.w] };
+              };
+              const asDrawn = Object.assign((x: Readonly<Thing>): Vec3 | null => drawnPose(x)?.p ?? aim(x), { pose: (x: Readonly<Thing>) => drawnPose(x) ?? aim.pose!(x) });
+              sayGrabbed(world.things, { ...world.hands.right, wrist: wristFor(sh.c), holds: null }, asDrawn as never);
+              const drawnTold = world.things.happened.splice(before);
+              if (drawnTold.length === 1 && drawnTold[0]!.id === seenId) g.exact += 1;
               const seen = sheets.get(named.id) ?? sheetOf(named);
               if (!seen || sheetFar(seen, sh.c) > HAND.grabRadiusM) g.unseen.push(`${named.id} for ${t.id} tick ${tick}`);
               const its = aim(named) ?? named.p;
@@ -282,6 +309,26 @@ describe("a man's cards on their way down to his row are touched where they are 
         expect(g.oldNamed, `${man}: closings at the old place that name a card on its way`).toEqual([]);
         expect(g.moved, `${man}: things a closing changed`).toBe(0);
       }
+    }, 900_000);
+    it(`the same night, seed ${seed}: with the drawn places the rule names the card under the palm on every closing, Vince and Donnie are at their original bars, and every miss of Sal's is in the first steps of his two deals of the draw`, () => {
+      const got = nightOf(seed);
+      const lines: string[] = [];
+      for (const man of MEN) {
+        const g = got[man];
+        expect(g.exact, `${man}: closings that name the card under the palm where the places are the drawn ones`).toBe(g.tried);
+        const missed = [...g.missAt].sort(([a], [b]) => (a < b ? -1 : 1));
+        lines.push(`${man}: with the drawn places ${g.exact} of ${g.tried}; with the port's ${g.very}; missed ${missed.length === 0 ? "nowhere" : missed.map(([k, n]) => `${n} of ${g.triedAt.get(k)} in "${k}"`).join(", ")}`);
+        if (man === "Sal") {
+          // THE PINNED CASES: his hold as his drawer leaves it after the mix's guards (the lift of his fingers
+          // clear of the felt, his standing glass) on the steps his deal of the draw begins with. Nowhere else.
+          const outside = missed.filter(([k]) => !SAL_PINNED.some((act) => [0, 1, 2, 3].some((step) => k === `${act}, step ${step}`)));
+          expect(outside, "Sal: closings that miss the card under the palm outside the pinned steps").toEqual([]);
+        } else {
+          expect(p99Of(g), `${man}: 99 in 100 of the port's places from the picture, his original bar`).toBeLessThanOrEqual(FANAIM[man].p99);
+          expect(g.very / Math.max(1, g.tried), `${man}: the share of closings that name the card under the palm, his original bar`).toBeGreaterThanOrEqual(FANAIM[man].very);
+        }
+      }
+      console.log(`seed ${seed}, the card under the palm by where the closing is\n${lines.join("\n")}`);
     }, 900_000);
     it(`RED PROOF (B9061), the same night, seed ${seed}: at each man's original bars of a fan in his hand, 99 in 100 of the port's places and the very card under the palm`, () => {
       const got = nightOf(seed);
