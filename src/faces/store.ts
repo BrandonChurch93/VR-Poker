@@ -1,6 +1,7 @@
 // FETCHING PERFORMANCE FILES (browser). public/faces/<row id>.json and public/faces/index.json are
 // the pipeline's (pipeline/faces/FORMAT.md). A row with no file, or with a file this player cannot
 // read, is kept as null: it then plays with a resting mouth (CONTRACT, section 5).
+import { giveActFile } from "./acts";
 import { sound } from "../sound";
 import { loadRank } from "../sound/loader";
 import { getFacesLaterPack, getFacesPack } from "../core/packs";
@@ -259,6 +260,7 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
     }
     const perf = readPerformance(raw);
     if (!perf) return null;
+    giveActFile(perf);
     if (perf.words.length === 0 || id.startsWith("F1.") || id.includes(".r") || id === "C6.21") {
       const { manifest, setName, manifestUrl } = await resolveManifestAndSet(url, options);
       const item = manifest?.items[id];
