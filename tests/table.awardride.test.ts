@@ -60,6 +60,8 @@ import { yawOf } from "../src/scenes/table/kinds";
 import { stacksMeet } from "../src/scenes/table/things";
 import type { Thing, Vec3, World } from "../src/core/world";
 import { config } from "../src/core/config";
+import { playerHands } from "../src/hands/player-script";
+import { tablePort } from "../src/hands/table-port";
 import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { STEPS, waitingForHisAction } from "../src/scenes/table/handsteps";
@@ -116,7 +118,26 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // GIVE: a made first deal of hand TIE_HAND with no tie asked, "Sal=top,You=pair" (a hand in which stacks come back to Sal).
     const GIVE = Object.fromEntries((process.env.GIVE ?? "").split(",").filter(Boolean).map((x) => x.split("=") as [string, string]));
     const deck = TIE.length ? tiedDeck(TIE) : Object.keys(GIVE).length ? givenDeck(GIVE) : null;
-    const engine = deck
+    // BYHANDS=1 (the lead's B8608, "the real controller"): the player's own hands play the night (the systems
+    // of tests/table.extraonce) and on his first turn of hand 2 or later with nothing to call he pushes three
+    // stacks more than the round asks; the dealer slides them back.
+    const byHands = (): ReturnType<typeof createEngine> => {
+      const e = createEngine({ seed, systems: makeSystems({ playerByHands: true }).systems });
+      let pushed = false;
+      e.setSource(
+        playerHands(config, tablePort, e.ctx.random, {
+          override: (step, view, tries) => {
+            if (pushed || tries > 0 || step.what !== "turn" || view.round !== "before_draw" || view.handNumber < 2 || view.toCallStacks !== 0) return undefined;
+            pushed = true;
+            return { do: "push_stacks", stacks: view.betStacks + 3 };
+          },
+        }),
+      );
+      return e;
+    };
+    const engine = process.env.BYHANDS === "1"
+      ? byHands()
+      : deck
       ? createEngine({ seed, mode: "capture", preset: process.env.PRESET ?? "night.first", config, systems: makeSystems({ stackedDeck: (hand, deal) => (hand === TIE_HAND && deal === 1 ? deck : null), config }).systems, autoplay: true })
       : startNight({ preset: process.env.PRESET ?? "night.first", seed, mode: "capture", autoplay: true } as never).engine;
     const world = engine.world as World;
