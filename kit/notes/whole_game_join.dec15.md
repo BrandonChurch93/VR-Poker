@@ -418,3 +418,7 @@
 - MEASURED table.topupearly +104: bodyless top up at 36368 lies +75, wait ends +85 (mvUntil 36452); at +104 the four stacks are on the call's own way (call@36453, air +95..+125). The case is past the wait: the target moved, no money contact in it.
 - MEASURED drawn night 1987: sal call-the-ante .1/.2/.3 980/1040/848 ticks, deal-the-draw.1 5264, show-his-cards.1 864; sal swap-cards and deal-the-draw .2/.3 and donnie swap-cards 0.
 - men.reach cases listed per stack (Vince seed 2 tick 32284 raise.3 pad 273.6 mm, hold 1.3; Donnie seed 3 from tick 62315). Cause UNKNOWN yet. Headset UNKNOWN.
+
+## 3:54 AM Dec 16: Donnie exchange under test
+- MEASURED on b36a6909d (uncommitted, full tree): tests/men.donnieswap 4 of 6 rows pass on the first two runs; the two reds were my own draft bar on the table port frame (81.5 mm at file step 13 against 70 mm), not a wrist; wrists 59.0 mm at the most, bar 60.
+- B8467: deals by seat are the lead's; seat notes sent (2032).
