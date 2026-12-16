@@ -9,7 +9,7 @@ import { config } from "../../core/config";
 import type { FanAim } from "./fanhold";
 import { carriedGlassOf, type GlassHoldWorld } from "./glasshold";
 import { valueAt } from "../../core/random";
-import { LINE, REST_CLEAR_M, ROWS, SEATS, TABLE, placeOf, rowPlace, type Flat } from "./layout";
+import { LINE, REST_CLEAR_M, ROWS, SEATS, TABLE, insideReach, placeOf, rowPlace, type Flat } from "./layout";
 import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, pileAt, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
@@ -1043,7 +1043,11 @@ export const comeBack = (things: ThingsSlice, t: Thing, tick: number, clock: Clo
   // It leaves his hand as late as still lands it inside the time allowed.
   const most = Math.round(config.shop.returnSeconds * clock.tickHz);
   const takes = pathEnd(t) - tick;
-  t.data.pathT0 = tick + Math.max(1, most - takes);
+  // A guide can spend part of its three seconds skidding along the far felt.
+  // Deduct that time from the wait in the man's hand, never from the flight.
+  const since = typeof t.data.outOfReachSince === "number" ? t.data.outOfReachSince : tick;
+  delete t.data.outOfReachSince;
+  t.data.pathT0 = Math.max(tick + 1, since + most - takes);
   things.happened.push({ what: "came_back", id: t.id, at: from, speed: 0, on: man });
   return true;
 };
@@ -1053,11 +1057,22 @@ export const placeBack = (things: ThingsSlice, id: string, tick: number, clock: 
   return t ? comeBack(things, t, tick, clock, by) : false;
 };
 
-/** Every thing of shop.alwaysComeBack that has come to rest off the table (the floor, or out of the player's reach on it) is put back. */
+/** A settled guide beyond the player's reach is as lost as one on the floor.
+ * Deliberately not a distance rule for other things on the felt: cards, money
+ * and keys can all be valid plays, and seats across the table own pieces too. */
 export const bringBackStrays = (things: ThingsSlice, tick: number, clock: ClockNumbers): string[] => {
   const back: string[] = [];
   for (const t of things.list) {
-    if (!t || t.where !== "floor" || !t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
+    if (!t) continue;
+    if (t.kind === "house_card" || t.kind === "ranking_card") {
+      if (t.where === "table" && t.owner === "You" && isFree(t) && !insideReach([t.p[0], t.p[2]])) {
+        t.data.outOfReachSince ??= tick;
+      } else {
+        delete t.data.outOfReachSince;
+        if (t.where !== "floor") continue;
+      }
+    } else if (t.where !== "floor") continue;
+    if (!t.asleep || !isFree(t) || !alwaysComesBack(t)) continue;
     if (comeBack(things, t, tick, clock)) back.push(t.id);
   }
   return back;
