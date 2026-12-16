@@ -342,3 +342,8 @@
 ## 12:13 AM Dec 16: A9.13, the last stack, the roll
 - MEASURED: stage tests/men.storyshow 3 pass 2 todo (21180b382f70); tests/men.storylast 9 pass 1 todo: 18 throws at Vince, 17 spends, the 18th thrown stack was the pot's (his ante past the line), all in by spending at tick 6758, the whole on the table 80 on every tick.
 - MEASURED: a roll tossed at each man goes home on a way of the table (letgo.ts, B1295 (3)); no hit, no spend.
+
+## 12:26 AM Dec 16: the roll tossed at a man (B8263), not committed yet
+- MEASURED on lead/gameplay 7cb6d7ceccaa with my three new test files copied in: 7 story files, 55 pass, 12 todo, exit 0.
+- MEASURED in the work tree (uncommitted): roll tossed at Vince, Donnie, Sal by the scripted hands: hit, ONE spend of 5 named hands.cash:roll.You.0, rolls 1 to 0, loose stacks 15 before and after, table = game 15/19/24/19 pot 3.
+- STATED: files: src/scenes/table/rolltoss.ts (new), one early line in letgo.ts letGo, game.ts spend `rolls`, system.ts, world.ts ShopSpend.rolls, cashkept.ts. A headset: UNKNOWN.
