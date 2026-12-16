@@ -16,6 +16,9 @@
 //   world.shop.back   the bought things given back this tick, each `{ id, p, v }`: one that is away is set in
 //                     the air at `p` with the speed `v` (a ball a man caught and throws back). Absent on
 //                     every tick but that one (the shop's word of Dec 15, 2026).
+//   world.shop.show   the shop's fixed view of all it sells, `{ bare, rows: { uid, item, p, yaw }[] }`, read for
+//                     one tick as `back` is (the shop's word of Dec 15, 2026, 6:24 PM MT; `stepBought`). For a
+//                     capture preset alone: with `bare` the money is set away too, and the night is no game after.
 //
 // Where it lands is landing.ts: on the felt if its footprint has a clear place there, else by the floor.
 //   On the felt: it leaves Sal over the rail beside his left hand (`serveStart`), is carried over what lies
@@ -153,11 +156,15 @@ interface ShopFeed {
   usedUp?: readonly string[];
   /** The things given back on this tick, each with the place and the speed it comes back with (see `stepBought`). */
   back?: readonly BackRow[];
+  /** The shop's fixed view on this tick: the felt bared, and bought things made at rest at their rows' places (see `stepBought`). */
+  show?: { bare?: boolean; rows?: readonly ShowRow[] } | null;
 }
 interface BackRow { id: string; p: Vec3; v: Vec3 }
+interface ShowRow { uid: string; item: string; p: Vec3; yaw: number; at?: readonly Vec3[] }
 const finite3 = (v: unknown): v is Vec3 => Array.isArray(v) && v.length === 3 && Number.isFinite(v[0]) && Number.isFinite(v[1]) && Number.isFinite(v[2]);
 /** No thing: what a list of the shop's that is absent reads as, made once. */
 const NONE: readonly string[] = [];
+const NO_ROWS: readonly ShowRow[] = [];
 
 /**
  * WHAT A USE MAKES (rulings B367, 4 and B380, 7; the names settled with the shop's builder): the shop names
@@ -494,6 +501,62 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
       t.owner = "You";
       if (t.data.path) t.data.path = false;
       wake(t);
+    }
+  }
+  // THE SHOP'S FIXED VIEW OF ALL IT SELLS (the shop's builder's ask, Dec 15, 2026, 6:24 PM MT: the view
+  // `shop.things`, "all eighteen things in rows on the felt"; the eighteen at true size fit only a bare felt).
+  // `world.shop.show` is read as `back` is, for one tick. With `bare` true every thing of the table's own that
+  // lies on the felt in no hand is set away, the money too, and the house card is kept: so it is for a capture
+  // preset alone, the night is no game after it. Then for each row the things of BOUGHT[item] are made as a serve
+  // makes them (the ids of `boughtIds`, the player's, `bought` and `item` and its step in the order), but at
+  // rest, on no way, turned `yaw` about +y. WHERE EACH THING LIES: at the row's `at[n]`, the shop's own middle
+  // of each thing of the buy, where `at` names as many places as the buy has things, each three finite numbers
+  // (the shop's word of 6:27 PM MT: `p` is the first thing's middle and `at` every thing's); with no such `at`,
+  // `p` is the order's middle as a serve's landing is and each thing lies `memberStep` from it. A row whose uid
+  // has things already, whose item is not sold, or whose place or turn is no finite number is not read. The
+  // places are the shop's: nothing here tests them clear.
+  const show = feed.show;
+  if (show && typeof show === "object") {
+    if (show.bare === true) {
+      for (const t of things.list) {
+        if (!t || t.where !== "table" || t.heldBy !== null || t.kind === "house_card") continue;
+        if (typeof t.data?.bought === "string" || typeof t.data?.made === "string") continue;
+        if (hyp2(t.p[0], t.p[2]) > TABLE.feltRadius) continue;
+        t.where = "away";
+        t.v = [0, 0, 0];
+        t.w = [0, 0, 0];
+        if (t.data.path) t.data.path = false;
+        wake(t);
+      }
+    }
+    const rows = Array.isArray(show.rows) ? show.rows : NO_ROWS;
+    for (let i = 0; i < rows.length; i++) {
+      const r = rows[i];
+      if (!r || typeof r.uid !== "string" || r.uid === "" || typeof r.item !== "string" || !finite3(r.p) || !Number.isFinite(r.yaw)) continue;
+      const sold = BOUGHT[r.item];
+      if (!sold || !hasKind(sold.kind)) continue;
+      if (things.list.some((t) => t && (t.id === r.uid || t.data?.bought === r.uid))) continue;
+      const ids = boughtIds(r.uid, sold.count);
+      const q = landingQ(r.yaw);
+      const each = Array.isArray(r.at) && r.at.length === ids.length && r.at.every(finite3) ? r.at : null;
+      // The order's middle, from which each thing's step is said as a serve says it.
+      let midX = r.p[0];
+      let midZ = r.p[2];
+      if (each) {
+        midX = 0;
+        midZ = 0;
+        for (let n = 0; n < each.length; n++) {
+          midX += each[n][0] / each.length;
+          midZ += each[n][2] / each.length;
+        }
+      }
+      for (let n = 0; n < ids.length; n++) {
+        const step = memberStep(r.item, n, r.yaw);
+        const at: Vec3 = each ? [each[n][0], each[n][1], each[n][2]] : [r.p[0] + step[0], r.p[1], r.p[2] + step[1]];
+        const data: Thing["data"] = { bought: r.uid, item: r.item, orderN: n, orderOf: ids.length, stepX: at[0] - midX, stepZ: at[2] - midZ };
+        if (sold.kind in SERVE.fill) data.fill = SERVE.fill[sold.kind];
+        makeThing(things, sold.kind, at, { id: ids[n], q, owner: "You", where: "table", data });
+      }
     }
   }
   const serve = feed.serve;
