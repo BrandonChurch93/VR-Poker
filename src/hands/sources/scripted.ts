@@ -140,7 +140,7 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
         const phases = take(step.hand, shape, pose, fromOver(step.hand, shape), takenOff(world, step.hand, shape, pose));
         // (phases[1] is the reach to the grip: see overWhatStands)
         if (phases[1]) phases[1] = overWhatStands(world, step.hand, phases[1], shape.id);
-        return phases;
+        return fromPastIt(world, step.hand, shape, phases);
       }
       case "pull": {
         const card = port.playerCards(world).find((k) => k.place === step.card);
@@ -321,6 +321,38 @@ export const scriptedHands = (c: ShowcaseConfig, port: TablePort, random: Random
   const TAKE_OVER_CLEAR_M = 0.04;
   const fromOver = (hand: HandSide, shape: ThingShape): Vec3 | undefined =>
     !shape.flat && shape.kind !== "roll" && shape.kind !== "keys" && gripFor(hand, shape).name === "fist" ? [0, 2 * shape.halfHeight + TAKE_OVER_CLEAR_M, 0] : undefined;
+  /**
+   * A ROLL OR THE KEYS THAT LIE BETWEEN THE HAND AND THE GRIP ARE COME TO FROM OVER THEM (the joiner's trace of
+   * tests/game.endsbyhands, Dec 16, 2026). MEASURED before this, CALL night, seed 1987: the left hand had laid a
+   * stack past the line and took roll.You.0, which Sal had slid back to (-0.165, 0.292); its one reach went from
+   * (-0.151, 0.165) to the grip's wrist at (-0.213, 0.351), on the player's side of the roll, so the open hand's
+   * solid went through the roll and shoved it 188 mm toward him (ticks 14875 to 14889); the fingers closed on
+   * nothing and the game refused the push as too few. From his side of the thing (the hand at rest) the same reach
+   * meets nothing and is kept as it was.
+   * Where the thing's middle lies level between the hand and the grip's wrist, the reach is cut in two: to the
+   * grip's pose TAKE_OVER_CLEAR_M over the thing's top, then straight down. The reach's own ticks are shared
+   * between the two (`downShare`, no fewer than `leastTicks` each) and no number is drawn, so no tick of the night
+   * moves by it (ruling B1105).
+   */
+  const TAKE_FROM_PAST = { downShare: 0.35, leastTicks: 6 };
+  const fromPastIt = (world: Readonly<World>, hand: HandSide, shape: ThingShape, phases: Phase[]): Phase[] => {
+    const way = phases[1];
+    const to = way?.to;
+    if (!way || !to || (shape.kind !== "roll" && shape.kind !== "keys") || shape.where !== "table" || s[hand].holds !== null || way.ticks < 2 * TAKE_FROM_PAST.leastTicks) return phases;
+    const back: [number, number] = [s[hand].p[0] - to.p[0], s[hand].p[2] - to.p[2]];
+    const far = Math.hypot(back[0], back[1]);
+    if (far < 1e-6) return phases;
+    const along = ((shape.p[0] - to.p[0]) * back[0] + (shape.p[2] - to.p[2]) * back[1]) / far;
+    if (along <= 0 || along >= far) return phases;
+    const down = Math.max(TAKE_FROM_PAST.leastTicks, Math.round(way.ticks * TAKE_FROM_PAST.downShare));
+    const over: HandPose = { ...to, p: add(to.p, [0, 2 * shape.halfHeight + TAKE_OVER_CLEAR_M, 0]) };
+    return [
+      phases[0]!,
+      overWhatStands(world, hand, { ...way, to: over, ticks: way.ticks - down }),
+      { hand, to, ticks: down, ease: "both", lift: 0.002, bow: [0, 0, 0] },
+      ...phases.slice(2),
+    ];
+  };
   const skip = (step: ScriptStep): Phase[] => {
     skipped.push(`${s.tick}: ${JSON.stringify(step)}`);
     return [];
