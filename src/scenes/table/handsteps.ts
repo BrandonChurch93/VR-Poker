@@ -707,7 +707,9 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
     // (A stack held back for a roll still left in the player's hand keeps its stamp however long he holds it, B9302.
     // MEASURED before, EVADE_UP=99999, break 6145: the stamp was taken off here on +1201 with the roll in his hand
     // and all five went to his piles with no stamp and no hand; three of them were then taken as a price.)
-    if (tick - first > STAMP_KEPT_SECONDS * tickHz && !(typeof t.data.mvHold === "number" && rollNotHandedOver(list, t.data.mvHold))) {
+    // (So too a roll's piece stamped anew that still waits for his fresh gesture, `mvAgain` with no action written: B9326.)
+    const waitsAnew = t.data.mvAgain === true && typeof t.data.mvSince !== "number" && isRollPiece(t);
+    if (tick - first > STAMP_KEPT_SECONDS * tickHz && !waitsAnew && !(typeof t.data.mvHold === "number" && rollNotHandedOver(list, t.data.mvHold))) {
       unstampMove(t);
       continue;
     }
@@ -776,7 +778,15 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
           // (A piece stamped anew for a fresh reach, `mvAgain`, waits for it whether or not it stands in his
           // queue yet: the lead's B8982, "re-stamp for a fresh reach, no lone flight".)
           const toCome = rollActionToCome(man) || t.data.mvAgain === true;
-          if (toCome && tick < most) {
+          // A PIECE STAMPED ANEW AFTER A DELAYED RELEASE IS NEVER WRITTEN ALONE: IT WAITS FOR HIS FRESH GESTURE (the
+          // lead's B9326, Dec 16, 2026: "fix 5g: insist on fresh bounded dealer gesture after a delayed release while
+          // the table is active ... missing action remains RED"). MEASURED before (tests/table.rollbreak 5g, made, no
+          // fresh action): the roll and all five written alone 600 ticks after the new stamp (+1066), the roll moving
+          // 22 ticks with no hand at it, the change in his piles with no hand. NOW the limit does not end the wait
+          // of an `mvAgain` piece: the roll lies where it lay, the change stays in his hand, until his action for it
+          // begins. A gesture that never comes is a fault the tests keep red (no whole later sending); it is not
+          // covered by sending the pieces alone. The night's end is not this rule's (the lead: the joiner's part).
+          if (toCome && (tick < most || t.data.mvAgain === true)) {
             t.data.mvQueued = tick;
             continue;
           }
