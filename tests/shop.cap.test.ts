@@ -63,13 +63,19 @@ const WAIT = 600;
  *  the guard fail by their counts on a commit that has none. Held against src/shop/cap.ts in tests/shop.guard.test.ts. */
 const WAIT_LIMIT = 1_800;
 /**
- * The two rows of the guard on the night of eight (below), as measured: the ticks, from the camera's press on 2,610,
- * in which a level-1 line was said or Sal dealt (off the guard's clock by the lead's ruling B1650, 4), and the tick
- * the camera left the queue, or its reach began. Until that ruling both were tick 4,410, 1,800 ticks after the press.
+ * The two rows of the guard on the night of eight (below), as measured: the tick of the camera's press, the ticks
+ * from it in which Sal was kept from the order (a level-1 line said or a deal, the lead's ruling B1650, 4; his hand
+ * at a price or the table waiting on him, B8470: all four off the guard's clock), and the tick the camera left the
+ * queue, or its reach began: the press, the limit and the ticks kept, to the tick. Until B1650 both were tick 4,410,
+ * 1,800 ticks after a press on 2,610; until B8470, 4,459 with 49 ticks kept.
  */
-const GUARD_UNPAID = { kept: 49, off: 4_459 };
-const GUARD_PAID = { kept: 49, reach: 4_459 };
+const GUARD_UNPAID = { pressed: 4_617, kept: 306, off: 6_723 };
+const GUARD_PAID = { pressed: 4_617, kept: 613, reach: 7_030 };
 const FULL_PLATE = 180;
+/** The ninth is pressed by this tick: the seventh press (300 + 6 x 330) and the 5,400 ticks no order may pass from the queue to its end (B8526). */
+const CAMERA_BY = 300 + 6 * 330 + 5_400;
+/** A loop's own end on these nights, not a bar: past the last press allowed, the guard's limit and a take. */
+const NIGHT_OF_EIGHT_TICKS = CAMERA_BY + WAIT_LIMIT + 600;
 /** The stand-in head turns no faster than this in one tick (480 degrees a second at 60 ticks). */
 const HEAD_DEGREES_A_TICK = 8;
 
@@ -125,10 +131,15 @@ const nightOfEight = () => {
  * A night of the whole game with eight things bought, for the tests of a wait through the game's own spend (B877,
  * a and e): the take of the strip (pipeline/look/bench/shop_tools/capstrip.mjs). The preset shop.lighter gives the
  * lighter; seven more are bought by the page's own press, one every 330 ticks from tick 300 of the preset's start,
- * and the camera on tick 2,610. The money is the game's: the shop asks a spend and the game answers on the next
+ * and the camera, the ninth, on the first tick from 2,610 on which the eight stand and no order is in the queue
+ * (Dec 16, 2026: until Sal took each price in his hand before the next thing was sold, the lead's B8470, the seven
+ * were served by tick 2,610 and the press was written as that tick; a serve now waits for his take and for the
+ * table's step, about 590 ticks an order, so the press is asked by the state the rows are about, the room full, and
+ * its tick is measured: `at.cameraPressed`, no tick at all until the press, and never later than CAMERA_BY).
+ * The money is the game's: the shop asks a spend and the game answers on the next
  * tick. The head is at the seat's eye place, looking down at the table; on each tick it turns toward `turn.to`
  * (degrees to the player's left; below 0, to his right) by 8 degrees at most, a head's own speed, coming level as
- * it turns. A test sets `turn.to` between ticks. `more`: further presses, [tick from the preset's start, thing].
+ * it turns. A test sets `turn.to` between ticks. `more`: further presses, [ticks after the camera's press, thing].
  */
 const liveNightOfEight = (more: readonly (readonly [number, ShopItemId])[] = []) => {
   const turn = { to: 0 };
@@ -142,15 +153,14 @@ const liveNightOfEight = (more: readonly (readonly [number, ShopItemId])[] = [])
   // tests/shop.takeoff-table.test.ts.
   shop.mayTakeOff = () => false;
   const presses = new Map<number, string>(buys.map((item, i) => [night.startTick + 300 + i * 330, `shop.buy:${item}`]));
-  const cameraPressed = 300 + buys.length * 330;
-  presses.set(night.startTick + cameraPressed, "shop.buy:camera");
-  // More presses a test asks for, each on its tick counted from the preset's start.
-  for (const [tick, item] of more) presses.set(night.startTick + tick, `shop.buy:${item}`);
-  const at: LiveAt = { tick: 0, yaw: 0, order: null, phase: null, paid: false, spendsAsked: 0, moneySpent: 0, refused: 0, named: [], standing: 0, mostStanding: 0, cameraPressed, kept: 0, clock: 0 };
-  // The gate of each tick, as the shop was stepped with it (B1650, 4): is a level-1 line said, does Sal deal.
+  const cameraFrom = 300 + buys.length * 330;
+  const at: LiveAt = { tick: 0, yaw: 0, order: null, phase: null, paid: false, spendsAsked: 0, moneySpent: 0, refused: 0, named: [], standing: 0, mostStanding: 0, cameraPressed: Number.POSITIVE_INFINITY, kept: 0, clock: 0 };
+  // The gate of each tick, as the shop was stepped with it: the engine's four reasons Sal is kept from an order
+  // (src/shop/buying.ts, `salKept`): a level-1 line is said, he deals (B1650, 4), his hand is at a price or a price
+  // lies untaken, the table waits on him (B8470).
   let salKept = false;
   const stepWas = shop.step.bind(shop);
-  shop.step = (gate) => { salKept = gate?.level1TalkActive === true || gate?.salDealing === true; return stepWas(gate); };
+  shop.step = (gate) => { salKept = gate?.level1TalkActive === true || gate?.salDealing === true || gate?.salTakesMoney === true || gate?.tableWaitsOnSal === true; return stepWas(gate); };
   night.setSource({
     name: "scripted",
     at: (tick) => {
@@ -159,6 +169,14 @@ const liveNightOfEight = (more: readonly (readonly [number, ShopItemId])[] = [])
       inputs.head = { p: eye, q: headQ(at.yaw, -35 * (1 - Math.min(1, Math.abs(at.yaw) / 170))) } as typeof inputs.head;
       const press = presses.get(tick);
       if (press) inputs.presses.push(press);
+      // The ninth: pressed when the eight stand and the queue is empty, read from the world as the last tick left it.
+      const since = tick - night.startTick;
+      if (at.cameraPressed === Number.POSITIVE_INFINITY && since >= cameraFrom && shop.buying.queue.length === 0 && world.things.list.filter(isBought).length === SHOP_CAP.things) {
+        inputs.presses.push("shop.buy:camera");
+        at.cameraPressed = since;
+        expect(since, "the eight stand and the queue is empty by this tick: the seventh press and the longest an order may take").toBeLessThanOrEqual(CAMERA_BY);
+      }
+      for (const [after, item] of more) if (since === at.cameraPressed + after) inputs.presses.push(`shop.buy:${item}`);
       return inputs;
     },
   });
@@ -196,7 +214,8 @@ interface LiveAt {
   named: string[];
   standing: number;
   mostStanding: number;
-  readonly cameraPressed: number;
+  /** The tick of the camera's press, measured; no tick (infinity) until it is pressed. */
+  cameraPressed: number;
   /** The ticks the camera has stood "queued" or "waiting" with a level-1 line said or Sal dealing (the tick's gate): off the guard's clock (B1650, 4). */
   kept: number;
   /** The guard's clock of the camera, the engine's own, on the last tick it stood "queued" or "waiting". */
@@ -545,9 +564,9 @@ describe("the cap on bought things (B813)", () => {
     // To the camera's press, and on until the order waits.
     let ran = 0;
     // The camera's plate on every tick (B907, 3): BUY to the press, ORDERED from the press to the serve's end, BUY
-    // after. The press is an input of tick 2,610; the order is in the world from the tick after.
+    // after. The press is an input of its tick; the order is in the world from the tick after.
     const plate = (): string => { expect(plateFromWorld(world.shop, "camera"), `tick ${at.tick}: the camera's plate read from the world`).toEqual(shop.plate("camera")); return `${shop.plate("camera").word} ${shop.plate("camera").orders}`; };
-    while (at.phase !== "waiting" && ran < 4000) { step(); ran += 1; expect(plate(), `tick ${at.tick}: the camera's plate`).toBe(at.tick <= at.cameraPressed ? "BUY 0" : "ORDERED 1"); }
+    while (at.phase !== "waiting" && ran < NIGHT_OF_EIGHT_TICKS) { step(); ran += 1; expect(plate(), `tick ${at.tick}: the camera's plate`).toBe(at.tick <= at.cameraPressed ? "BUY 0" : "ORDERED 1"); }
     expect(at.phase, "the ninth order waits").toBe("waiting");
     const waitFrom = at.tick;
     expect(at.standing).toBe(8);
@@ -596,7 +615,7 @@ describe("the cap on bought things (B813)", () => {
   it("the head turns back in the one tick between the ask and the game's yes (B877, a): the order is paid for and waits, Sal has no serve and nothing is named; it is owed, and when room is made the reach begins with no second spend", () => {
     const { world, shop, step, at, turn } = liveNightOfEight();
     let ran = 0;
-    while (at.phase !== "waiting" && ran < 4000) { step(); ran += 1; }
+    while (at.phase !== "waiting" && ran < NIGHT_OF_EIGHT_TICKS) { step(); ran += 1; }
     for (let i = 0; i < 100; i++) step();
     expect(at.phase).toBe("waiting");
     expect(at.paid).toBe(false);
@@ -652,15 +671,15 @@ describe("the cap on bought things (B813)", () => {
     expect(at.standing).toBe(8);
     console.log(`MEASURED paid and waiting: spend asked on tick ${askedAt} with the head at ${heldYaw - 8} degrees, the head back at ${heldYaw} on tick ${askedAt + 1}, the money taken on that tick, the order "waiting" and paid for 301 ticks, no serve; the head turns on from tick ${againFrom}, reach from ${reachAt}, served on ${servedAt}; named ${named.join(" ")}`);
   }, 60_000);
-  it(`the guard, an order not paid for (B907, 2a): the ninth order, pressed with the eight in the head's view and the head still, leaves the queue when it has stood ${WAIT_LIMIT} ticks with Sal free (B1650, 4), ${GUARD_UNPAID.kept} ticks of a level-1 line or a deal not counted, on tick ${GUARD_UNPAID.off}: no spend was asked, nothing is named, the eight stand, the card's dollars are back, its plate says TABLE'S FULL for ${FULL_PLATE} ticks and then BUY; the order behind it goes on and is served when the head turns`, () => {
-    const flarePressed = 300 + 7 * 330 + 300;
-    const { world, shop, step, at, turn } = liveNightOfEight([[flarePressed, "flare"]]);
+  it(`the guard, an order not paid for (B907, 2a): the ninth order, pressed with the eight in the head's view and the head still, leaves the queue when it has stood ${WAIT_LIMIT} ticks with Sal free (B1650, 4), ${GUARD_UNPAID.kept} ticks in which Sal was kept from it (a line, a deal, a price in his hand, the table waiting on him) not counted, on tick ${GUARD_UNPAID.off} after its press on ${GUARD_UNPAID.pressed}: no spend was asked, nothing is named, the eight stand, the card's dollars are back, its plate says TABLE'S FULL for ${FULL_PLATE} ticks and then BUY; the order behind it goes on and is served when the head turns`, () => {
+    const { world, shop, step, at, turn } = liveNightOfEight([[300, "flare"]]);
     const price = (id: string): number => SHOP_ITEMS.find((i) => i.id === id)!.price;
     const plate = (id: ShopItemId): string => { expect(plateFromWorld(world.shop, id), `tick ${at.tick}: the plate of ${id} read from the world`).toEqual(shop.plate(id)); return `${shop.plate(id).word} ${shop.plate(id).orders}`; };
     const flare = () => shop.buying.queue.find((o) => o.itemId === "flare") ?? null;
     // A press is an input of its tick; the order is in the world from the tick after.
-    while (at.tick <= at.cameraPressed) { step(); expect(plate("camera"), `tick ${at.tick}: the camera's plate`).toBe(at.tick <= at.cameraPressed ? "BUY 0" : "ORDERED 1"); }
+    while (at.tick <= at.cameraPressed && at.tick < NIGHT_OF_EIGHT_TICKS) { step(); expect(plate("camera"), `tick ${at.tick}: the camera's plate`).toBe(at.tick <= at.cameraPressed ? "BUY 0" : "ORDERED 1"); }
     expect(at.phase, "the camera is ordered").not.toBeNull();
+    const flarePressed = at.cameraPressed + 300;
     // To the limit: the camera is in the queue, not paid for; nothing is asked of the game, nothing is named.
     let droppedAt = 0;
     while (droppedAt === 0 && at.tick < at.cameraPressed + WAIT_LIMIT + 2400) {
@@ -677,7 +696,7 @@ describe("the cap on bought things (B813)", () => {
       expect(world.shop.card.dollars, `tick ${at.tick}: the card's dollars`).toBe(nonPotDollars(shop.wallet, config) - price("camera") - (at.tick <= flarePressed ? 0 : price("flare")));
     }
     expect(droppedAt, "the camera leaves the queue on the tick of the limit: its press, the limit and the ticks Sal was kept").toBe(at.cameraPressed + WAIT_LIMIT + at.kept);
-    expect([at.kept, droppedAt], "the ticks Sal was kept on this night, and the tick the camera left").toEqual([GUARD_UNPAID.kept, GUARD_UNPAID.off]);
+    expect([at.cameraPressed, at.kept, droppedAt], "the camera's press, the ticks Sal was kept on this night, and the tick the camera left").toEqual([GUARD_UNPAID.pressed, GUARD_UNPAID.kept, GUARD_UNPAID.off]);
     expect(shop.fullOrders.map((d) => d.itemId), "dropped by the guard").toEqual(["camera"]);
     expect(at.spendsAsked, "spends asked of the game for the camera").toBe(0);
     expect(at.moneySpent, "money the game took for the camera").toBe(0);
@@ -719,13 +738,13 @@ describe("the cap on bought things (B813)", () => {
     expect(at.standing).toBe(8);
     expect(at.mostStanding).toBe(8);
     expect(shop.fullOrders).toHaveLength(1);
-    console.log(`MEASURED the guard, unpaid: the camera pressed on tick ${at.cameraPressed}, the flare on ${flarePressed}; the camera left the queue on tick ${droppedAt} (${droppedAt - at.cameraPressed} ticks after its press, ${at.kept} of them with a level-1 line said or Sal dealing), 0 spends asked for it, nothing named; its plate TABLE'S FULL for ${FULL_PLATE} ticks; the head turns from tick ${turnFrom}; the flare served on ${flareServed}, 1 spend, named ${named.join(" ")}`);
+    console.log(`MEASURED the guard, unpaid: the camera pressed on tick ${at.cameraPressed}, the flare on ${flarePressed}; the camera left the queue on tick ${droppedAt} (${droppedAt - at.cameraPressed} ticks after its press, ${at.kept} of them with Sal kept from it: a line, a deal, a price in his hand, the table waiting), 0 spends asked for it, nothing named; its plate TABLE'S FULL for ${FULL_PLATE} ticks; the head turns from tick ${turnFrom}; the flare served on ${flareServed}, 1 spend, named ${named.join(" ")}`);
   }, 60_000);
 
-  it(`the guard, an order paid for (B907, 2a): paid for and held because the head turned back, its reach begins when it has stood ${WAIT_LIMIT} ticks with Sal free (B1650, 4), ${GUARD_PAID.kept} ticks of a level-1 line or a deal not counted, on tick ${GUARD_PAID.reach}, with the head where it is: the oldest order goes though the head sees it, no second spend, the eight stand`, () => {
+  it(`the guard, an order paid for (B907, 2a): paid for and held because the head turned back, its reach begins when it has stood ${WAIT_LIMIT} ticks with Sal free (B1650, 4), ${GUARD_PAID.kept} ticks in which Sal was kept from it (a line, a deal, a price in his hand, the table waiting on him) not counted, on tick ${GUARD_PAID.reach} after its press on ${GUARD_PAID.pressed}, with the head where it is: the oldest order goes though the head sees it, no second spend, the eight stand`, () => {
     const { world, shop, step, at, turn } = liveNightOfEight();
     let ran = 0;
-    while (at.phase !== "waiting" && ran < 4000) { step(); ran += 1; }
+    while (at.phase !== "waiting" && ran < NIGHT_OF_EIGHT_TICKS) { step(); ran += 1; }
     for (let i = 0; i < 100; i++) step();
     const turnFrom = at.tick + 1;
     turn.to = -170;
@@ -761,7 +780,7 @@ describe("the cap on bought things (B813)", () => {
       expect(plateFromWorld(world.shop, "camera"), `tick ${at.tick}: the camera's plate read from the world`).toEqual(shop.plate("camera"));
     }
     expect(reachAt, "the reach begins on the tick of the limit: its press, the limit and the ticks Sal was kept").toBe(at.cameraPressed + WAIT_LIMIT + at.kept);
-    expect([at.kept, reachAt], "the ticks Sal was kept on this night, and the tick the reach began").toEqual([GUARD_PAID.kept, GUARD_PAID.reach]);
+    expect([at.cameraPressed, at.kept, reachAt], "the camera's press, the ticks Sal was kept on this night, and the tick the reach began").toEqual([GUARD_PAID.pressed, GUARD_PAID.kept, GUARD_PAID.reach]);
     expect(servedAt).toBe(reachAt + secondsToTicks(config.shop.reachUnderSeconds, config) + secondsToTicks(config.shop.slideAcrossSeconds, config));
     expect(named, "one order goes").toHaveLength(1);
     expect(named[0].tick, "named on the tick the reach begins").toBe(reachAt);
