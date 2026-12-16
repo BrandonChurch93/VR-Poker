@@ -174,6 +174,16 @@ const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: numbe
   return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: pileTurnOf(seat, pile) + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
 };
 
+/**
+ * Where the next stack that comes to a seat's piles goes, and in which pile: the `n`-th of one move (as `potTo`
+ * counts them). For money that changes seats outside the pot (owed.ts).
+ */
+export const nextPilePlace = (things: ThingsSlice, seat: SeatName, n: number): { pile: number; at: Flat; yaw: number } => {
+  const pile = nextPile(things, seat);
+  const spot = pileAt(seat, pile, Number(things.made[`stack.${seat}`] ?? 0) + n);
+  return { pile, at: spot.at, yaw: spot.yaw };
+};
+
 /** Sets a seat's money down at T's places: the stacks in two piles, the rolls standing beside them. */
 export const makeMoney = (things: ThingsSlice, seat: SeatName, stacks: number, rolls: number) => {
   for (let n = 0; n < stacks; n++) {
