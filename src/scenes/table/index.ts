@@ -356,6 +356,7 @@ export const system: System = {
     delete world.things.peanutActs;
     delete world.things.owed;
     delete world.things.owedTaken;
+    delete world.things.owedTakes;
     setTable(world.things);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
