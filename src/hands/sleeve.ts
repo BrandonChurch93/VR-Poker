@@ -8,7 +8,7 @@
 import { config, type ShowcaseConfig } from "../core/config";
 import type { HandSide, Pose, Quat, Vec3 } from "../core/world";
 import { cross, dot, len, norm, qAxis, qConj, rot, sub } from "./math";
-import { BOUND, REACH, boundLean, shoulderPull } from "./reach";
+import { BODY, BOUND, REACH, boundLean, shoulderPull } from "./reach";
 
 export const SLEEVE = {
   /** From the wrist to the sleeve's end cap, metres (pipeline/blender/hands/build_hands.py, SLEEVE_FAR_END_M). */
@@ -121,7 +121,7 @@ export const shoulderOf = (side: HandSide, c: ShowcaseConfig = config): Vec3 => 
  */
 export type ArmPose = Pose & { lean?: Vec3 };
 const NO_LEAN: Vec3 = [0, 0, 0];
-const leanOf = (wrist: ArmPose): Vec3 => (REACH.on && wrist.lean && wrist.lean.length === 3 && wrist.lean.every(Number.isFinite) ? wrist.lean : NO_LEAN);
+const leanOf = (wrist: ArmPose): Vec3 => ((REACH.on || BODY.withHead) && wrist.lean && wrist.lean.length === 3 && wrist.lean.every(Number.isFinite) ? wrist.lean : NO_LEAN);
 
 /**
  * Where the shoulder is for a wrist: its set offset from the head (over the seat, shoulderOf, and gone with the

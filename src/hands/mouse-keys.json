@@ -15,6 +15,7 @@
     { "do": "lift", "codes": ["ArrowUp"], "label": "Up arrow", "says": "Lifts what the hand holds, as the wheel does." },
     { "do": "lower", "codes": ["ArrowDown"], "label": "Down arrow", "says": "Lowers what the hand holds." },
     { "do": "tip", "codes": ["KeyT"], "label": "Hold T", "says": "Tips what the hand holds: a bottle pours where the mouse points. Turned to you (F), a glass or a bottle is at your mouth and T drinks from it; a peanut there is eaten." },
+    { "do": "lean", "codes": ["KeyE"], "label": "Hold E", "says": "Leans you toward what the mouse points at, up to 0.45 m: a press then takes what lies up to about 1 m from your shoulder (the bottle, the pot, what lies before Vince and Donnie; not Sal's side of the table). Let go and you sit back with what you took." },
     { "do": "watch", "codes": ["KeyW"], "label": "W", "says": "Brings the watch up, and down again." },
     { "do": "help", "codes": ["KeyH"], "label": "H", "says": "With the watch up: presses it. The help opens or closes." },
     { "do": "seat", "codes": ["KeyR"], "label": "Hold R", "says": "With the help open: Set my seat again. Hold for a second." },

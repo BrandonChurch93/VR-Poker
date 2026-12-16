@@ -16,6 +16,7 @@ import { setDrawer } from "./index";
 import { builtState } from "../sal/built";
 import { heldBy, mayCarryGlass, sipHomeTicks, type GlassRow, type HeldBody, type HeldNow } from "../men/holds";
 import { levelLiquidOf, levelLiquidRoom } from "./level";
+import { makePourDraw } from "./pourdraw";
 import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
@@ -1685,6 +1686,13 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   carriedLiquid.userData.levels = [] as { topY: number; nominalTopY: number; rimLowY: number; crossesRim: boolean; tilt: number; middle: [number, number, number]; first: number; corners: number }[];
   root.add(carriedLiquid);
   if (!glb?.props.has("liquid")) flagOrFail(carriedLiquid, "table.thing.liquid", "the whiskey of a carried glass");
+  // A stream that pours, what runs over a full glass and the wet places (pourdraw.ts; the lead's B8072): the liquid's own material.
+  const poured = makePourDraw(carriedMaterial);
+  trackGeometry(poured.mesh.geometry);
+  poured.mesh.receiveShadow = Boolean(glb);
+  poured.mesh.renderOrder = liquidInstances.mesh.renderOrder;
+  root.add(poured.mesh);
+  if (!glb?.props.has("liquid")) flagOrFail(poured.mesh, "table.thing.liquid", "the whiskey that pours and lies wet");
   let carriedCorners = 0;
   // B886 and B967 (farcast.ts), on the rough tier only and on unless asked off: one caster for what never moves,
   // and kinds that cast no shadow while they lie at rest.
@@ -2164,6 +2172,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       carriedGeometry.getAttribute("normal").needsUpdate = true;
       carriedLiquid.visible = true;
     }
+    poured.draw(world?.things, frame.tick);
   });
 
   const disposeMount = (): void => {

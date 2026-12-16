@@ -13,7 +13,7 @@ import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./k
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, pileAt, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
 import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
-import { moneySpots } from "./layout";
+import { moneySpots, pileSpots } from "./layout";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
 import { hyp2, hyp3 } from "./hyp";
 
@@ -944,8 +944,9 @@ export const homeOf = (things: ThingsSlice, t: Thing): { at: Flat; q: Quat } | n
     const spots = moneySpots(t.owner as SeatName);
     if (t.kind === "roll") return { at: spots.roll.at, q: qLying(spots.roll.yaw) };
     // A stack comes home turned as its pile lays its stacks (money.ts, pileTurnOf: T's turn and the pile's half turn).
-    const pile = Math.max(0, Number(t.data.pile ?? 0)) % spots.stacks.length;
-    return { at: spots.stacks[pile].at, q: qLying(pileTurnOf(t.owner as SeatName, pile)) };
+    const piles = pileSpots(t.owner as SeatName);
+    const pile = Math.max(0, Number(t.data.pile ?? 0)) % piles.length;
+    return { at: piles[pile].at, q: qLying(pileTurnOf(t.owner as SeatName, pile)) };
   }
   if (typeof t.data.homeX === "number" && typeof t.data.homeZ === "number") return { at: [t.data.homeX, t.data.homeZ], q: qLying(Number(t.data.homeYaw ?? 0)) };
   return null;

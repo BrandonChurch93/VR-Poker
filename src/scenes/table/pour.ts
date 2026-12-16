@@ -13,6 +13,12 @@
 //   WET: where a stream or what ran over lands on the felt, the rail, a side table, the crate or the floor, the
 //     source says where and when (`data.wetX`, `wetY`, `wetZ`, `wetTick`) and how much since the landing began
 //     (`wetL`).
+//   THE WET PLACES STAY (the lead's B8072 and B8104): the vessel keeps up to `WET.spots` places it made wet
+//     (`data.wet0X`, `wet0Y`, `wet0Z`, `wet0L`, `wet0T`, `wet0On`, and 1 to 3 the same), in the room: a place
+//     does not move with the vessel or with a glass that stood on it. What lands within `WET.joinM` of a place
+//     the vessel made wet, on the same ground, adds to it; a fifth place takes the oldest's. `wetSpotsOf` is
+//     the one reading of them for the drawer, the room and the shop. A vessel taken out of the world takes its
+//     places with it (the spill is wiped up with what is cleared).
 //   THE ROWS (src/core/CONTRACT.md, "An action with a thing"): one `{what:"activity"}` a pour, on the tick
 //     `POUR.saidAtL` litres have gone into one glass from a vessel in the player's hand: `pour.own` (the glass
 //     is the player's or no man's) or `pour.for` (`on` the man whose glass it is); and one `pour.overfill` a
@@ -58,11 +64,42 @@ export const POUR = {
 } as const;
 const CUE_AT_MOUTH: Record<string, string> = { glass: "sip", whiskey_bottle: "drink.bottle", beer_bottle: "beer.drink" };
 
+export const WET = {
+  /** A vessel keeps this many places it made wet. */
+  spots: 4,
+  /** What lands within this of a place the vessel made wet, on the same ground, adds to it, metres. */
+  joinM: 0.06,
+  /** A wet place is taken to lie this deep, metres: its radius is that of a round of its litres so deep, */
+  depthM: 0.002,
+  /** no less than this and no more than this, metres. */
+  leastM: 0.012,
+  mostM: 0.12,
+} as const;
+const WET_KEYS = [0, 1, 2, 3].map((k) => ({ x: `wet${k}X`, y: `wet${k}Y`, z: `wet${k}Z`, l: `wet${k}L`, t: `wet${k}T`, on: `wet${k}On` }));
+/** How wide a wet place of so many litres is drawn and read, metres (its radius). */
+export const wetRadiusOf = (litres: number): number => (litres > 0 ? Math.min(WET.mostM, Math.max(WET.leastM, Math.sqrt((litres * 0.001) / (Math.PI * WET.depthM)))) : 0);
+/**
+ * Every wet place there is, each given once: where (room space, on its ground), how many litres lie there, the
+ * tick the last of it landed, the ground's name (things.ts, groundAt) and the vessel it came from. Nothing is made.
+ */
+export const wetSpotsOf = (things: ThingsSlice, each: (x: number, y: number, z: number, litres: number, tick: number, on: string, from: Thing) => void): void => {
+  for (const t of things.list) {
+    if (!t || t.where === "away" || typeof t.data?.wet0L !== "number") continue;
+    for (const k of WET_KEYS) {
+      const litres = t.data[k.l];
+      if (typeof litres !== "number" || !(litres > 0)) continue;
+      each(num(t.data[k.x]), num(t.data[k.y]), num(t.data[k.z]), litres, num(t.data[k.t]), String(t.data[k.on] ?? ""), t);
+    }
+  }
+};
+
 const MEN = ["Sal", "Vince", "Donnie"] as const;
 const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+/** Has it a place and a turn of numbers? A thing that has not neither pours nor takes drink (tests/table.resilience.test.ts). */
+export const placed = (t: Thing): boolean => Array.isArray(t.p) && Array.isArray(t.q) && Number.isFinite(t.p[0] + t.p[1] + t.p[2]) && Number.isFinite(t.q[0] + t.q[1] + t.q[2] + t.q[3]);
 export const litresOf = (kind: string): number => POUR.litres[kind] ?? 0.24;
 /** Does it pour and take drink now? Not a sealed beer, not a broken vessel, not a thing put away. */
-export const isOpen = (t: Thing): boolean => holdsLiquid(t) && t.where !== "away" && t.data.sealed !== true && t.data.broken !== true;
+export const isOpen = (t: Thing): boolean => holdsLiquid(t) && t.where !== "away" && t.data.sealed !== true && t.data.broken !== true && placed(t);
 
 /** What `stepLiquids` took from `t` by its lean (a share of its fill) stands behind its mouth. */
 export const lostByLean = (t: Thing, share: number): void => {
@@ -108,7 +145,7 @@ export const glassUnder = (list: readonly Thing[], from: Thing, m: Readonly<Vec3
   let best: Thing | null = null;
   let bestY = -Infinity;
   for (const g of list) {
-    if (g === from || g.kind !== "glass" || !isOpen(g) || g.where === "man") continue;
+    if (!g || g === from || g.kind !== "glass" || !isOpen(g) || g.where === "man") continue;
     if (hyp2(g.p[0] - m[0], g.p[2] - m[2]) > 0.2) continue;
     if (tiltOf(g) > POUR.takesTiltRad) continue;
     rimOf(g, rimAt);
@@ -135,6 +172,32 @@ const landsWet = (from: Thing, x: number, z: number, litres: number, tick: numbe
   from.data.wetL = (fresh ? 0 : num(from.data.wetL)) + litres;
   from.data.wetTick = tick;
   from.data.wetOn = ground.name;
+  // The place that stays: one the vessel made wet near here on the same ground, or a free one, or the oldest's.
+  let at = WET_KEYS[0]!;
+  let joins = false;
+  let oldest = Infinity;
+  for (const k of WET_KEYS) {
+    const has = num(from.data[k.l]);
+    if (has > 0 && from.data[k.on] === ground.name && hyp2(num(from.data[k.x]) - x, num(from.data[k.z]) - z) <= WET.joinM) {
+      at = k;
+      joins = true;
+      break;
+    }
+    const since = has > 0 ? num(from.data[k.t]) : -Infinity;
+    if (since < oldest) {
+      oldest = since;
+      at = k;
+    }
+  }
+  if (!joins) {
+    from.data[at.x] = x;
+    from.data[at.y] = ground.y;
+    from.data[at.z] = z;
+    from.data[at.on] = ground.name;
+    from.data[at.l] = 0;
+  }
+  from.data[at.l] = num(from.data[at.l]) + litres;
+  from.data[at.t] = tick;
 };
 
 /**
@@ -146,7 +209,7 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
   const visitTicks = Math.round(POUR.visitSeconds * tickHz);
   let his: Vec3 | null = null;
   for (const t of things.list) {
-    const had = t.data?.neck;
+    const had = t?.data?.neck;
     if (typeof had !== "number" || !(had > 0)) continue;
     if (!isOpen(t)) {
       t.data.neck = 0;
