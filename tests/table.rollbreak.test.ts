@@ -19,6 +19,7 @@
 // What it does NOT show: the men's own giver and arm (made-up here); any bone at any piece (tests/table.awardride,
 // BYHANDS=1 SEED=5 reads that on the real night); a roll that lies at the player's own place and not past his line;
 // anything in a headset. Ticks are asserted, nothing is timed. Headset: UNKNOWN.
+import { heldChangeOf } from "../src/scenes/table/rollways";
 import { afterEach, describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
@@ -405,6 +406,7 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     expect([roll.where, roll.heldBy, roll.data.mvKind, roll.data.mvAgain, roll.data.mvAlone, roll.data.mvSince]).toEqual(["table", null, "roll_in", true, undefined, undefined]);
     expect(got.lone).toEqual([]);
     expect(got.awayFrom).toBe(-1);
+    expect(heldChangeOf(world)).toEqual([{ roll: roll.id, owner: "You", brokeAt: F, state: "again", rollHeldBy: null, stacks: [] }]);
     // (Its change was out before his let go, written with no action of the dealer's to come, as before: not held.)
     expect(inPiles(got.change)).toBe(WORTH);
     expect(rollsLeft(world)).toEqual([1, 1]);
@@ -585,6 +587,8 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
         expect(got.awayFrom).toBe(-1);
         expect(got.changeOutFirst).toBe(-1);
       }
+      // The night's end reads it (heldChangeOf): the six that wait for his gesture, "again"; none once they have come.
+      expect(heldChangeOf(world)).toEqual(COMES ? [] : [{ roll: roll.id, owner: "You", brokeAt: F, state: "again", rollHeldBy: null, stacks: got.change.map((t) => t.id) }]);
       expect(inPiles(got.change)).toBe(COMES ? WORTH : 0);
       expect(worthOf(moneyOf(world.things, "You"))).toBe(got.want.you);
       expect(rollsLeft(world)).toEqual(COMES ? [1, 0] : [1, 1]);
@@ -656,6 +660,10 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     expect([roll.heldBy, roll.where, moneySpotOf(roll), roll.data.mvKind]).toEqual(["right", "hand", "gone", undefined]);
     expect(worthOf(moneyOf(world.things, "You"))).toBe(got.want.you);
     expect(rollsLeft(world)).toEqual([1, 1]);
+    // The night's end reads it (heldChangeOf, read only): one break, held, the roll in his right hand, its five.
+    const read = heldChangeOf(world);
+    expect(read).toEqual([{ roll: roll.id, owner: "You", brokeAt: F, state: "held", rollHeldBy: "right", stacks: got.change.map((t) => t.id) }]);
+    expect(heldChangeOf(world)).toEqual(read);
   });
 
   it("5d2. he lets the roll go only 1,250 ticks after the break (B9302: 'Test +599/600/601 and long hold'): the change is held back until the roll lies; the roll and all five are stamped anew on one tick, with the new stamp's limit, none written alone; no hand takes the roll again", () => {
