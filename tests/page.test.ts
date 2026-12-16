@@ -239,6 +239,12 @@ describe("the page, by keyboard only", () => {
     const keys = await page.evaluate(() => [...document.querySelectorAll("#mouse-keys dt")].map((dt) => [dt.textContent, dt.nextElementSibling?.textContent]));
     expect(keys).toEqual(copy.howTo.mouseKeys.map((row) => [...row]));
     const controls = Object.fromEntries(keys);
+    expect(controls["Move the mouse"]).toMatch(/browser tabs.*keeps your grip.*Press and hold again/);
+    expect(controls["Tab or Q"]).toMatch(/hold the fan.*release the button.*one at a time/);
+    expect(controls["F"]).toMatch(/once to see your cards.*again to show/);
+    const help = await page.locator("#how-to").textContent();
+    expect(help).toMatch(/match what you owe.*add one more bet before the call settles/);
+    expect(help).toContain("If the browser refuses the session, play on the page with a mouse.");
     expect(controls["Roll the dice"]).toMatch(/open felt.*press T.*button first/);
     expect(controls["Open a beer"]).toMatch(/open case.*opener.*cap pops/);
     expect(controls["Light a cigar"]).toMatch(/cutter.*press T.*lighter.*press F/);

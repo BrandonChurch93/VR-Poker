@@ -1,7 +1,7 @@
 {
   "note": "The mouse hands of the desktop page (kit/05-ARCHITECTURE.md, Modes). One data file: the page's How to play imports it, src/hands/sources/mouse.ts reads the same codes. Codes are KeyboardEvent.code values.",
   "mouse": [
-    { "do": "aim", "input": "Move the mouse", "says": "The hand goes to what the mouse points to." },
+    { "do": "aim", "input": "Move the mouse", "says": "You start with the right hand. The left can pick up stacks or the roll if it is free and closer. Switching browser tabs stops a drag but keeps your grip. Press and hold again to carry the item." },
     { "do": "grab", "input": "Press on a thing", "says": "The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E). A press on the peanuts in the bowl takes one peanut, F eats it; a press on the bowl's rim takes the bowl." },
     { "do": "release", "input": "Let the button go", "says": "Slowly: the thing is put down. While moving fast: it is thrown. With the pointer on a man, a firecracker, a dart, a ball, a die, a peanut or a loose quarter is thrown at him when you let go; so is a glass at Sal. Stacks let go past the line are your bet. Your whole hand of cards let go past the line in a betting round is a fold." },
     { "do": "lift", "input": "Wheel", "says": "Lifts and lowers what the hand holds." },
@@ -15,9 +15,9 @@
     { "do": "drop", "input": "Drop a quarter or peanut into a glass", "says": "Pick up a loose quarter or a peanut. Point at the opening of an upright glass within reach and release the mouse button. No T needed." }
   ],
   "keys": [
-    { "do": "switch", "codes": ["Tab", "KeyQ"], "label": "Tab or Q", "says": "Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down. To buy: take the house card, press F so it faces you, press Tab and let go; then click a price with the other hand. With a thing in each hand, Tab changes the hand the mouse works: let the button go and press again, and that hand follows the mouse with what it holds." },
+    { "do": "switch", "codes": ["Tab", "KeyQ"], "label": "Tab or Q", "says": "Switch hands without passing the item. At the draw, hold the fan, press Tab and release the button. Drag up to three cards, one at a time, past the line. Tab back, press and release on your side to put down the fan. To buy, hold the house card, press F, then Tab, release and click a price. With both hands full, switch hands, release the button and press again to carry what that hand holds." },
     { "do": "knock", "codes": ["Space", "KeyK"], "label": "Space or K", "says": "Knocks on the felt with a free hand: check, or keep all five." },
-    { "do": "turn", "codes": ["KeyF"], "label": "F", "says": "Turns what the hand holds, as Shift and wheel does. To show your hand at the end: take your cards and press F twice, so they face the men." },
+    { "do": "turn", "codes": ["KeyF"], "label": "F", "says": "Turns what you hold. With a newly picked-up fan, press F once to see your cards. Press F again to show them to the men." },
     { "do": "lift", "codes": ["ArrowUp"], "label": "Up arrow", "says": "Lifts what the hand holds, as the wheel does." },
     { "do": "lower", "codes": ["ArrowDown"], "label": "Down arrow", "says": "Lowers what the hand holds." },
     { "do": "tip", "codes": ["KeyT"], "label": "Hold T", "says": "Tips a bottle to pour where the mouse points. Turn a glass, bottle or peanut toward you (F), then press T to drink or eat. Aim a spray can or extinguisher and press T to squeeze. The extinguisher's first squeeze pulls its pin; the next one sprays. T works the clippers, camera and flare, and opens the tonic on its first press." },
