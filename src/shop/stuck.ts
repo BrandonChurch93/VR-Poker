@@ -50,6 +50,12 @@ export const STICK = {
   /** How far the dart's middle is from what it hit when the table says the hit, metres (half its 12 mm box). */
   hitOffM: 0.006,
   /**
+   * How far past where the table stopped a dart at a wall its way is carried on to find the face it was going to,
+   * metres: the table stops a thing its own radius before a wall (the dart's: half its length, 70 mm), and the
+   * dartboard's face stands 30 mm before the back wall.
+   */
+  wallReachM: 0.15,
+  /**
    * The bullseye, as a share of the dartboard's radius: the outer bull of the board as the room paints it
    * (src/scenes/room/dartboard.ts, R_OUTER_BULL; tests/shop.stuck.test.ts reads that line and holds this to it).
    */
@@ -248,9 +254,9 @@ export const stuckInRoom = (from: Vec3, now: Vec3): { p: Vec3; q: Quat; on: Stuc
   if (!(far > 1e-6)) return null;
   const d: Vec3 = [way[0] / far, way[1] / far, way[2] / far];
   const least = Math.cos((STICK.slantDeg * Math.PI) / 180);
-  /** Through the plane `axis` = `c` going toward less of it: the place on the plane, or null. */
-  const through = (axis: 0 | 2, c: number): Vec3 | null => {
-    if (!(from[axis] > c && now[axis] <= c)) return null;
+  /** Through the plane `axis` = `c` going toward less of it (`more`: toward more of it): the place on the plane, or null. */
+  const through = (axis: 0 | 2, c: number, more = false): Vec3 | null => {
+    if (more ? !(from[axis] < c && now[axis] >= c) : !(from[axis] > c && now[axis] <= c)) return null;
     const k = (from[axis] - c) / (from[axis] - now[axis]);
     return [from[0] + way[0] * k, from[1] + way[1] * k, from[2] + way[2] * k];
   };
@@ -266,6 +272,11 @@ export const stuckInRoom = (from: Vec3, now: Vec3): { p: Vec3; q: Quat; on: Stuc
   if (back && inRoomUp(back[1]) && back[0] >= roomShell.xLeft && back[0] <= roomShell.xRight) return stand(back, "wall", -d[2]);
   const left = through(0, roomShell.xLeft);
   if (left && inRoomUp(left[1]) && left[2] >= roomShell.zBack && left[2] <= roomShell.zOutside) return stand(left, "wall", -d[0]);
+  // The right wall and the near one (the table's walls are the room's shell since Dec 15, 2026, so a thing gets there).
+  const right = through(0, roomShell.xRight, true);
+  if (right && inRoomUp(right[1]) && right[2] >= roomShell.zBack && right[2] <= roomShell.zOutside) return stand(right, "wall", d[0]);
+  const nearWall = through(2, roomShell.zOutside, true);
+  if (nearWall && inRoomUp(nearWall[1]) && nearWall[0] >= roomShell.xLeft && nearWall[0] <= roomShell.xRight) return stand(nearWall, "wall", d[2]);
   return null;
 };
 
@@ -410,6 +421,31 @@ export const sticksStep = (world: Readonly<World>, tick: number, tickHz: number,
     const from = wasOf(t);
     const pose = from ? stuckPose(row.at, from, t.v, tickHz) : null;
     if (pose) asks(t, pose, row.on);
+  }
+  // ON A WALL, BY THE TABLE'S OWN ROW "hit" on "wall" (Dec 15, 2026: the table's walls are the room's own shell now,
+  // so a dart is stopped its own radius before the plaster and its middle never goes through a face; before, the
+  // table's box stood behind the room's faces and the loop above alone met them). The dart's own way, from its
+  // middle on the tick before to where the table stopped it, is carried on STICK.wallReachM to the face: the
+  // dartboard's first, then the four walls. Where that meets none (the doorway's side, the alcove, a keg, the shelf:
+  // all said "wall" by the table) it stands where the table stopped it, by the turn of its speed (stuckPose).
+  for (const row of rows) {
+    if (!row || row.what !== "hit" || row.on !== "wall") continue;
+    if (!(Number.isFinite(row.speed) && row.speed >= STICK.speedMps) || !finite3(row.at)) continue;
+    const t = list.find((x) => x && x.id === row.id);
+    if (!loose(t) || ask.includes(t.id)) continue;
+    const from = wasOf(t);
+    if (!from) continue;
+    const way: Vec3 = [row.at[0] - from[0], row.at[1] - from[1], row.at[2] - from[2]];
+    const far = len(way);
+    if (!(far > 1e-6)) continue;
+    const k = STICK.wallReachM / far;
+    const inRoom = stuckInRoom(from, [row.at[0] + way[0] * k, row.at[1] + way[1] * k, row.at[2] + way[2] * k]);
+    if (inRoom) {
+      asks(t, inRoom, inRoom.on);
+      continue;
+    }
+    const bare = stuckPose(row.at, from, t.v, tickHz);
+    if (bare) asks(t, bare, "wall");
   }
   // Where each loose dart is now, for the next tick (a row is written into, not made anew; one left from an older tick is not read).
   for (const t of list) {

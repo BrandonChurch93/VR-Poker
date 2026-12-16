@@ -155,7 +155,11 @@ export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackVa
         return [];
       }
       // The tick the thing happened on is passed on as the game carries it (the lead's ruling B429, point 2 (a)).
-      return [{ kind: e.name as Happening["kind"], man: e.man ?? undefined, who: e.man ?? "You", ...(typeof e.happenedTick === "number" ? { happenedTick: e.happenedTick } : {}) }];
+      return [{
+        kind: e.name as Happening["kind"], man: e.man ?? undefined, who: e.man ?? "You",
+        ...(typeof e.happenedTick === "number" ? { happenedTick: e.happenedTick } : {}),
+        ...(e.answerTo ? { answerTo: e.answerTo } : {}),
+      }];
     }
     default:
       // nudge_due (the talk times its own nudges from the same config keys), tells, rolls, money and

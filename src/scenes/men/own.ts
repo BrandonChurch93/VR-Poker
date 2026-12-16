@@ -15,6 +15,7 @@
 import type { ManState, Vec3 } from "../../core/world";
 import type { Drawn } from "./drawn";
 import { bendAt, bentPoint } from "./dip";
+import { counterLean, leaned } from "./counter";
 
 export type OwnName = "toothpick" | "chain" | "jacket";
 export type Own = Partial<Record<OwnName, Vec3>>;
@@ -68,5 +69,8 @@ export const ownGiver =
     const angle = bendAt(s, tick, k);
     if (angle && own.chain) own.chain = bentPoint(own.chain, angle);
     if (angle && own.jacket) own.jacket = bentPoint(own.jacket, angle);
+    const lean = counterLean(s, tick, k);
+    if (lean && own.chain) own.chain = leaned(own.chain, lean);
+    if (lean && own.jacket) own.jacket = leaned(own.jacket, lean);
     return own;
   };

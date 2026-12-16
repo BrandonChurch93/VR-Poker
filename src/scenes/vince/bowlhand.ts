@@ -17,6 +17,9 @@
 //     step, and comes to the bowl again over `returnSteps` from the last tick of the move (slower: what he does
 //     after a move, his lean back, moves his arm as well; MEASURED at 6 steps: 61.8 mm in a tick, over the bar). The bowl
 //     is then where the table has it, with no hand on it: that is told by `to` under 1 while `inHand` is true.
+//     Where the table ends the offer at that move (its cc20ead5: `ended` "game", the bowl below the rim in 20
+//     ticks) his hand does not follow the bowl down: it goes to the move from where the palm was on the tick
+//     the bowl started back (MEASURED by the table's builder with the hand following: 90.7 mm in a step).
 //   - TAKEN OUT OF HIS HAND by the player (the table then has no tick of it): the hand goes home from the tick
 //     after the last one the table had it in his hand, from where his palm was asked on that tick.
 // A closed form of the world and the tick but for two things kept by the world (a WeakMap, as ./still.ts keeps
@@ -56,14 +59,27 @@ export interface BowlHanded {
 const ease = (t: number): number => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 const UP = new THREE.Vector3(0, 1, 0);
 
+const gameEnded = (way: object): boolean => (way as { ended?: string | null }).ended === "game" && (way as { back?: boolean }).back === true;
+
+/** Is his hand on it on this tick: the table's word, but not on the way back a move of the game began. */
+export const bowlHandOn = (world: Readonly<World>, tick: number): boolean => {
+  const way = vinceBowlWay(world as World);
+  return !!way && !gameEnded(way) && vinceBowlInHand(world as World, tick);
+};
+
 /** The tick his hand is off the bowl for good, or null while it is on it or not known. */
 export const bowlHandOffTick = (world: Readonly<World>, tick: number): number | null => {
   const way = vinceBowlWay(world as World);
   if (!way) return null;
   const given = (way as { givenTick?: number }).givenTick;
   if (typeof given === "number" && Number.isFinite(given)) return given;
+  // A MOVE OF THE GAME ENDED THE OFFER (the table's cc20ead5, `ended` "game"): the bowl goes below the rim in 20
+  // ticks, 44.5 mm a tick. His hand does not follow it: it is off from the tick the bowl starts back.
+  if (gameEnded(way)) return way.restTick;
   if (way.back) {
-    const end = way.restTick + (way.downTick - way.madeTick);
+    // The table's own tick it is put away (`awayTick`); a tree before that field: the way up, run back.
+    const away = (way as { awayTick?: number | null }).awayTick;
+    const end = typeof away === "number" && Number.isFinite(away) ? away : way.restTick + (way.downTick - way.madeTick);
     return tick >= end ? end : null;
   }
   if (way.held) return null;
@@ -75,7 +91,7 @@ export const bowlHandShareAt = (world: Readonly<World>, tick: number, k: number)
   const way = vinceBowlWay(world as World);
   if (!way || tick < way.madeTick) return 0;
   const up = ease((Math.floor((tick - way.madeTick) / k) + 1) / BOWL_HAND.riseSteps);
-  if (vinceBowlInHand(world as World, tick)) return up;
+  if (bowlHandOn(world, tick)) return up;
   const kept = lastIn.get(world);
   const off = bowlHandOffTick(world, tick) ?? (kept && kept.tick < tick ? kept.tick + 1 : null);
   if (off === null) return 0;
@@ -122,9 +138,11 @@ export const makeBowlHand = (root: THREE.Object3D, c: ShowcaseConfig): { apply(w
     if (!upper || !fore || !hand || !finger) return null;
     const way = vinceBowlWay(world as World);
     if (!way || way.hand !== "right") return null;
-    const to = bowlHandShareAt(world, tick, k) * bowlHandGameShare(world, tick, k);
+    // Ended by a move of the game: the two falls are the one fall (both begin at the move), not their product.
+    const share = bowlHandShareAt(world, tick, k), game = bowlHandGameShare(world, tick, k);
+    const to = gameEnded(way) ? Math.min(share, game) : share * game;
     if (!(to > 0)) return null;
-    const inHand = vinceBowlInHand(world as World, tick);
+    const inHand = bowlHandOn(world, tick);
     // Where the palm is asked: the table's point on this tick; once his hand is off it, where it was on the tick it left.
     const off = bowlHandOffTick(world, tick);
     const kept = lastIn.get(world);

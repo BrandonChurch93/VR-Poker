@@ -128,6 +128,8 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
           stacks: s.stacks,
           to: s.to,
           what: s.what,
+          // Let the game reject invalid counts rather than silently paying in loose stacks.
+          ...(s.rolls !== undefined ? { rolls: s.rolls } : {}),
         }));
         const inputs = spends.length > 0 ? [...world.hands.moves, ...spends] : world.hands.moves;
         night.step(inputs);

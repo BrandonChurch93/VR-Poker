@@ -1,0 +1,8 @@
+controls: a build of d9c954f5a+changes, seed 1987; the game waits on the player at tick 3613 (ante). 1 acts by real pointer and keys.
+watch: W brings the watch up, H presses it, H again, W down. Ticks 3613 to 4371. MEASURED: helpOpened true, helpClosed true, helpClosedByAnHFiveSecondsLater null, watchUpAtTheEnd false.
+  the table said: nothing
+  the game heard of the player: thing_done watch.help
+  the hands' reader: move thing, press watch.help x2
+  lines that began: D4.03 (D4.m01), B11.05 (B11.m02), A1.10 (A1.m02)
+  the script waits on: watch.help
+controls: 1 acts tried; 1 after which the game heard something of the player; 0 page errors. Record: out/work/controls-watch2/controls.json

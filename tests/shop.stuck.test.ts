@@ -170,7 +170,12 @@ describe("a dart that sticks: the shop's half", () => {
       expect(hit.on).toBe("wall");
       expect(said[0]!.tick).toBeLessThanOrEqual(hit.tick);
     }
-    expect(Boolean(hit), "the dart comes to the table's own wall only where the table did not take it").toBe(!tableTakesIt);
+    // RESTATED Dec 16, 2026 (was: "the dart comes to the table's own wall only where the table did not take it").
+    // The table's walls are the room's own shell since lead/gameplay 581f0651, 30 mm behind the board's face, so the
+    // dart's middle goes through the face and is stopped by the wall in ONE step (MEASURED: named and hit on tick
+    // 48). What is held now: the table's row is one at most and on the naming tick, so the dart did not bounce on.
+    expect(hits.length, "the dart met the table's wall once at most").toBeLessThanOrEqual(1);
+    if (tableTakesIt) for (const h of hits) expect(h.tick, "the table's wall on the naming tick only").toBe(said[0]!.tick);
     const stuck = stuckDartsOf(world);
     console.log(`MEASURED the table of this tree: a dart named in world.shop.usedUp alone is ${tableTakesIt ? "taken away: the dart sticks" : "NOT taken away: NO DART STICKS IN THE GAME; it went on, bounced, and lies on the " + thing.where}`);
     if (tableTakesIt) {
@@ -185,8 +190,11 @@ describe("a dart that sticks: the shop's half", () => {
 
   it("(3) with the table's half played by the test's hand: stuck in the dartboard on the tick after, its point deepM behind the board's face and on the board, kept; darts.board is asked for once; the drawer's list has it at that pose", () => {
     const { world, said, hits, sounds } = fly([AT_BOARD()], 90, true);
-    expect(hits, "it never came to the table's own wall").toEqual([]);
     expect(said.length).toBe(1);
+    // RESTATED Dec 16, 2026 (was: "it never came to the table's own wall", hits []): see row (2). The wall is met on
+    // the naming tick and never after it.
+    expect(hits.map((h) => ({ tick: h.tick, on: h.on })).filter((h) => h.tick !== said[0]!.tick || h.on !== "wall"), "the table's wall on the naming tick only").toEqual([]);
+    expect(hits.length).toBeLessThanOrEqual(1);
     const stuck = stuckDartsOf(world);
     expect(stuck.length).toBe(1);
     const row = stuck[0] as StuckDart;

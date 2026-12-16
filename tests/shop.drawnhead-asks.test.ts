@@ -365,12 +365,81 @@ describe("the shop asks for Sal's head as drawn only when a hand or a held thing
     expect(read.clearCuts, told).toEqual([]);
   });
 
+  // THE WIDER LOOK IS THE FIRST LOOK ALONE (the lead's B8269, Dec 16, 2026: keep 0.45 "if (and only if) this is a
+  // broad-phase optimization, with the actual narrow-phase touch criteria kept. Prove near (20 mm), far (150 mm) on
+  // the displaced head, not a weaker bar"). DRAWN_HEAD_ASK_M is read on one line of src/shop/hears.ts, the first
+  // look that says FAR before his head as drawn is asked for; what is AT him is said after it, by his head as drawn
+  // alone (HEAD_REACH_M of its middle for a thing; the blade's length from his hair for the clippers), and those
+  // are as they were. Read on every tick of the staged serve on which his head as drawn stands further than 0.40 m
+  // from his eyes of the layout (the displaced head; the furthest tick is among them):
+  //   NEAR  running clippers 20 mm past the top of his head as drawn are at his hair; a thing 20 mm inside
+  //         HEAD_REACH_M of the middle, on the side away from his eyes, is at Sal.
+  //   FAR   running clippers 150 mm past the top are not at his hair and cut nothing; a thing 150 mm past
+  //         HEAD_REACH_M of the middle, on the same side, is at no man.
+  it("THE WIDER LOOK HEARS NO MORE AND NO LESS (B8269): on every tick of the serve with Sal's head as drawn over 0.40 m from his eyes of the layout, 20 mm is at him and 150 mm is not, by his head as drawn alone", () => {
+    const night = startNight({ preset: "night.later", seed: 1987 });
+    const world = night.engine.world as World;
+    const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []) as unknown as { at(tick: number, w: Readonly<World>): Inputs };
+    let n = 0;
+    night.setSource({
+      name: "scripted",
+      gripBlend: 1,
+      at(tick: number, w: Readonly<World>): Inputs {
+        const inputs = hands.at(tick, w);
+        if (n === 30) inputs.presses.push("shop.buy:clippers");
+        n++;
+        return inputs;
+      },
+    } as unknown as InputSource);
+    const eyes = eyesOf("Sal") as Vec3;
+    const NEAR_M = 0.02, FAR_M = 0.15, DISPLACED_M = 0.4;
+    const read = { ticks: 0, far: 0, farTick: -1, nearOffHair: [] as number[], nearNotAtSal: [] as number[], farAtHair: [] as number[], farCuts: [] as string[], farAtAMan: [] as string[], nearCuts: 0 };
+    const nearMem = newWorkMemory();
+    nearMem.on.add(CLIPPERS_ID);
+    const farMem = newWorkMemory();
+    farMem.on.add(CLIPPERS_ID);
+    for (let i = 0; i < 600; i++) {
+      night.engine.step(1);
+      const drawn = world.men.Sal.headDrawn;
+      if (!drawn?.p) continue;
+      const lean = dist(drawn.p, eyes);
+      // The clippers are held there on every tick (their memory is a held thing's), and read on the displaced ticks.
+      for (const act of worksHeard(clippersHeldAt(world, overCrown(drawn, NEAR_M)), undefined, nearMem)) if (act.item === "clippers" && act.kind === "cut") read.nearCuts += 1;
+      for (const act of worksHeard(clippersHeldAt(world, overCrown(drawn, FAR_M)), undefined, farMem)) if (act.item === "clippers" && act.kind === "cut") read.farCuts.push(`${act.zone} of ${act.man} on tick ${world.tick}`);
+      if (farMem.zoneAt.has(CLIPPERS_ID)) read.farAtHair.push(world.tick);
+      if (!(lean > DISPLACED_M)) continue;
+      read.ticks += 1;
+      if (lean > read.far) { read.far = lean; read.farTick = world.tick; }
+      if (!nearMem.zoneAt.has(CLIPPERS_ID)) read.nearOffHair.push(world.tick);
+      const away: Vec3 = [(drawn.p[0] - eyes[0]) / lean, (drawn.p[1] - eyes[1]) / lean, (drawn.p[2] - eyes[2]) / lean];
+      const at = (m: number): Vec3 => [drawn.p[0] + away[0] * m, drawn.p[1] + away[1] * m, drawn.p[2] + away[2] * m];
+      if (manAt(world, at(HEAD_REACH_M - NEAR_M)) !== "Sal") read.nearNotAtSal.push(world.tick);
+      const farMan = manAt(world, at(HEAD_REACH_M + FAR_M));
+      if (farMan !== null) read.farAtAMan.push(`${farMan} on tick ${world.tick}`);
+    }
+    const told = `THE WIDER LOOK (B8269): ${read.ticks} ticks of the serve with his head as drawn over ${DISPLACED_M} m from his eyes of the layout, at the most ${(read.far * 1000).toFixed(1)} mm (tick ${read.farTick}); DRAWN_HEAD_ASK_M ${DRAWN_HEAD_ASK_M} m, HEAD_REACH_M ${HEAD_REACH_M} m, CLIPPERS_BLADE_M ${CLIPPERS_BLADE_M} m. NEAR (20 mm): clippers off his hair on ${read.nearOffHair.length} ticks, the thing not at Sal on ${read.nearNotAtSal.length}; ${read.nearCuts} cut in the 600. FAR (150 mm): clippers at his hair on ${read.farAtHair.length} ticks of the 600, cuts [${read.farCuts.join(", ")}], the thing at a man [${read.farAtAMan.join(", ")}]`;
+    console.log(`MEASURED ${told}`);
+    expect(read.ticks, told).toBeGreaterThan(0);
+    expect(read.far, told).toBeGreaterThan(0.42);
+    expect(read.nearOffHair, told).toEqual([]);
+    expect(read.nearNotAtSal, told).toEqual([]);
+    expect(read.nearCuts, told).toBe(1);
+    expect(read.farAtHair, told).toEqual([]);
+    expect(read.farCuts, told).toEqual([]);
+    expect(read.farAtAMan, told).toEqual([]);
+    // What is at him is said by these and no other number: as they were before the look was widened.
+    expect({ reach: HEAD_REACH_M, blade: CLIPPERS_BLADE_M }, told).toEqual({ reach: 0.4, blade: 0.06 });
+  });
+
   // THE LEAN'S BOUND (the lead's B3240 (2), Dec 7, 2026). DRAWN_HEAD_ASK_M is HEAD_REACH_M plus a bound on how far
   // the middle of his head as drawn leans from his eyes of the layout. A move of his that leans it further than the
   // bound must show red here by name, not go unseen. The bar is this row's own number, the lead's: 0.42 m.
   // RED Dec 7, 2026, 10:27 PM MT with the bar tried at 0.40: the lean 405.5 mm against 0.4 m; put back to 0.42 after.
-  const LEAN_BOUND_BAR_M = 0.42;
-  it("THE LEAN'S BOUND: over the staged serve and take-off the middle of Sal's head as drawn is never further than 0.42 m from his eyes of the layout, and DRAWN_HEAD_ASK_M is the shop's reach (0.4 m) plus that bound", () => {
+  // RED Dec 16, 2026, 12:10 AM MT on lead/gameplay 581f0651: the lean 433.1 mm (tick 250, Sal's serve as he plays it
+  // now) against 0.42. THE MEND IS THE ONE THIS ROW NAMES, a wider look: the bound and DRAWN_HEAD_LEAN_M are 0.45
+  // (the shop asks from 0.85 m, was 0.82: it looks from further, never from nearer). A lean past 0.45 is red here.
+  const LEAN_BOUND_BAR_M = 0.45;
+  it("THE LEAN'S BOUND: over the staged serve and take-off the middle of Sal's head as drawn is never further than 0.45 m from his eyes of the layout, and DRAWN_HEAD_ASK_M is the shop's reach (0.4 m) plus that bound", () => {
     const read = staged();
     const told = `THE LEAN'S BOUND (B3240): ${stagedTold(read)}; the bound ${LEAN_BOUND_BAR_M} m; DRAWN_HEAD_ASK_M ${DRAWN_HEAD_ASK_M} m, HEAD_REACH_M ${HEAD_REACH_M} m, DRAWN_HEAD_LEAN_M ${DRAWN_HEAD_LEAN_M} m`;
     console.log(`MEASURED ${told}`);

@@ -29,8 +29,9 @@
 //      comes into the hand); where one is in the hand, F brings it to his mouth: one "peanut.crack".
 //
 // WHAT THIS DOES NOT SHOW: anything drawn (tests/table.pourdraw.test.ts); a sound; a tracked hand or a
-// controller; a man's glass (tests/table.pour.test.ts, by a set wrist); the "glass.clink" the bottle makes as
-// the hand brings it back beside the glass after T (printed, not asserted: the hands' way back). Ticks and rows
+// controller; a man's glass (tests/table.pour.test.ts, by a set wrist); the "glass.clink" the bottle made as
+// the hand brought it back beside the glass after T (printed here; none is asserted in
+// tests/table.mousepourback.test.ts). Ticks and rows
 // are asserted; nothing is timed. MEASURED in Node; Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { kindOf } from "../src/scenes/table/kinds";
@@ -38,10 +39,20 @@ import { POUR, WET, litresOf } from "../src/scenes/table";
 import { hz, mouseNight, tell, type MouseNight } from "./table.mousepour.helpers";
 
 const far2 = (ax: number, az: number, bx: number, bz: number) => Math.hypot(ax - bx, az - bz);
-/** The glass's fill at which T is let go for a glass that ends full: the bottle goes on pouring as it turns up. */
-const FULL_AT = 0.88;
-/** No drink leaves the bottle later than this many ticks after T is let go (115 degrees back at 90 a second: 77 ticks). */
-const AFTER_TICKS = 80;
+/**
+ * The glass's fill at which T is let go for a glass that ends full: the bottle goes on pouring as it turns up.
+ * RESTATED Dec 16, 2026, 12:29 AM MT (the lead's B8258, the bottle stands up at 360 degrees a second, not 90:
+ * src/hands/sources/mouse.ts, POUR_BACK_RAD_PER_SECOND): was 0.88, when 24 to 25 ml more went in after T; now
+ * 7.6 ml do, and let go at 0.88 the glass ended 0.915, under the 0.95 asked. What is asked of the glass (0.95 or
+ * more, never over 1, no row of an overfill, nothing wet) is as it was.
+ */
+const FULL_AT = 0.93;
+/**
+ * No drink leaves the bottle later than this many ticks after T is let go. RESTATED the same hour, narrower:
+ * was 80 (115 degrees back at 90 a second: 77 ticks); MEASURED now 4 to 9. tests/table.mousepourback.test.ts
+ * holds the way back itself, across the four glasses.
+ */
+const AFTER_TICKS = 12;
 /** The wet place of a miss is within this of the pointed place, metres. */
 const MISS_M = 0.08;
 const rowsOf = (n: MouseNight, mark: number) => n.acts(undefined, mark).filter((r) => r.h.cue !== "glass.clink" && r.h.cue !== "bottle.pickup").map((r) => `${r.h.cue} ${r.h.id} on ${r.h.on}`);

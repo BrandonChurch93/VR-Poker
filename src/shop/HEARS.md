@@ -102,7 +102,7 @@ nothing; UNKNOWN until a row plays it (the row is the next one written, red firs
 MEASURED Dec 8, 2026, night.later seed 1987:
 - 2:51 AM MT, 6,000 ticks: the stand-in mouth (`world.men.Donnie.mouth`) stands 27.9 to 337.5 mm from the middle of
   his mustache as drawn (111.9 mm on tick 30); the middle of his head as drawn stands at most 113.4 mm from his eyes
-  of the layout (Vince's 166.1 mm, Sal's 253.2 mm in those ticks; `DRAWN_HEAD_LEAN_M` is 0.42 m).
+  of the layout (Vince's 166.1 mm, Sal's 253.2 mm in those ticks; `DRAWN_HEAD_LEAN_M` is 0.45 m).
 - 2:55 AM MT, red before the mend: the clippers led to 0.03 m before his upper lip as drawn were held by the hands
   50 mm before the box of his mustache, 187 mm from the stand-in mouth; the shop heard `use.clippers.mullet.donnie`.
   After: `use.clippers.mustache.donnie`, once. Running clippers brought there: the mustache, 59 mm outside the box.
@@ -180,8 +180,8 @@ The number is a sum, not a bare number (B3240 (1)):
 | Constant | Value | What it says | Its measure |
 | --- | --- | --- | --- |
 | `HEAD_REACH_M` | 0.4 m | A held thing is at a man within this of the middle of his head (`manAt`) | (the first table above) |
-| `DRAWN_HEAD_LEAN_M` | 0.42 m | The furthest the middle of his head as drawn is taken to lean from his eyes of the layout | 405.5 mm at the most, Sal's take-off of a bought thing, tick 704 (the same middle 434.7 mm from `world.men.Sal.head` there, 289.3 mm in his serve) |
-| `DRAWN_HEAD_ASK_M` | `HEAD_REACH_M + DRAWN_HEAD_LEAN_M` (0.82 m) | How near his eyes of the layout, or his stand-in head, a place must be before the shop looks | never smaller than the hands' gate (0.76 m, `HEAD_GATE_M` of src/hands/head-ball.ts where that file is on the tree) |
+| `DRAWN_HEAD_LEAN_M` | 0.45 m (0.42 until Dec 16, 2026: Sal's serve leans 433.1 mm on lead/gameplay 581f0651) | The furthest the middle of his head as drawn is taken to lean from his eyes of the layout | 405.5 mm at the most, Sal's take-off of a bought thing, tick 704 (the same middle 434.7 mm from `world.men.Sal.head` there, 289.3 mm in his serve) |
+| `DRAWN_HEAD_ASK_M` | `HEAD_REACH_M + DRAWN_HEAD_LEAN_M` (0.85 m) | How near his eyes of the layout, or his stand-in head, a place must be before the shop looks | never smaller than the hands' gate (0.76 m, `HEAD_GATE_M` of src/hands/head-ball.ts where that file is on the tree) |
 
 MEASURED Dec 7, 2026, night.later seed 1987, on Sal's second's a12e5c7c, tests/shop.drawnhead-asks.test.ts
 (`npx vitest run --project unit tests/shop.drawnhead-asks.test.ts`, 7 rows):
