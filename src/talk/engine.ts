@@ -199,6 +199,8 @@ export interface Talk {
   mayMove(seat: Seat, isTurn?: boolean): boolean;
   /** Is the table calm right now (kit/11-TALK.md, section 4, A calm table)? */
   calm(): boolean;
+  /** Ticks to the next quiet-stretch opportunity. No advance, pick, or promise of a line. */
+  ticksToFiller(): number | null;
   /**
    * A siren is due from this tick on (the room's schedule says so). The talk starts it itself, on the first
    * tick the table is calm in a hand where no exchange or story has started (kit/addenda/014, section 3.2).
@@ -1665,6 +1667,8 @@ export const createTalk = (options: TalkOptions): Talk => {
       return true;
     },
     calm: calmNow,
+    ticksToFiller: () => inNight && !siren && !queue.length && hand > 0 && calmNow()
+      ? fillerAfter - (now - quietFrom) : null,
     sirenDue,
     siren: () => (siren ? { startTick: siren.record.startTick, soundEndTick: siren.soundEnd } : null),
     sirens: () => sirenLog,

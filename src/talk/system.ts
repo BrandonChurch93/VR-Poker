@@ -148,6 +148,8 @@ export const nextLineTick = (world: World, man?: ManName): number | null => {
 export const sirenDue = (world: World): boolean => joins.get(world)?.sirenDue(world) ?? false;
 /** The tick the siren that is passing now started on, or null when none is passing. */
 export const sirenStartTick = (world: World): number | null => joins.get(world)?.talk()?.talk.siren()?.startTick ?? null;
+/** Read the running night's quiet clock only. A saved take has its own stamped reaction, not this join. */
+export const ticksToFiller = (world: World): number | null => joins.get(world)?.talk()?.talk.ticksToFiller() ?? null;
 /** Every siren of this world's night so far: when it was due, when it started, what its quiet held. */
 export const sirensOf = (world: World): readonly SirenRecord[] => joins.get(world)?.talk()?.talk.sirens() ?? [];
 

@@ -205,7 +205,7 @@ export const faceAt = (input: FaceInput): Face => {
   // `adds`: his resting face between lines (B5533 (2)) eases out as an add comes in, and an act must leave
   // his mouth as it is with no act.
   const act = faceActAdds(world, man, tick, c);
-  // A bystander's movement has no file and never names an act on the
+  // A reaction to a move, showdown or lull has no file and never names an act on the
   // returned face. Share the above-mouth layer, not the mouth's rest mix.
   const witness = witnessAt(world, man, tick, c);
   const actAdds = act?.values ?? witness?.values ?? null;

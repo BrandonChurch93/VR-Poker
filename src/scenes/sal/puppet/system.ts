@@ -16,7 +16,7 @@ import { hisRow } from "../../../faces/wordless";
 import { stepWitness } from "../../../faces/witness";
 import { wordTimesOf } from "../../../talk/captions";
 import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
-import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
+import { hasLineFile, sayLine as sayToTalk, sirenStartTick, ticksToFiller } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, spokenLook, linePointOf, reactionLook } from "../../men/lineacts";
@@ -803,6 +803,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
     delete s.watched;
     delete s.witness;
+    delete s.lastLullHand;
     delete s.gesture;
     delete s.replies;
     delete s.catchMotion;
@@ -1484,7 +1485,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   return { name: ch.unit, slot: "men", init, build, draw,
     step(world, inputs, tick, ctx) {
       step(world, inputs, tick, ctx);
-      stepWitness(world, me, tick + 1, ctx.config);
+      if (me !== "Vince") stepWitness(world, me, tick + 1, ctx.config,
+        me === "Donnie" ? ticksToFiller(world) : null, sirenStartTick(world) !== null);
     },
   };
 };

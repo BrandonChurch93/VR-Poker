@@ -11,13 +11,15 @@ import { faceAt } from "../src/faces/face";
 import { isEyeLook, isMouthShape } from "../src/faces/names";
 import type { FaceWorld } from "../src/faces/types";
 import { stepWitness, witnessAt } from "../src/faces/witness";
-import type { HandKind } from "../src/game/events";
+import type { HandKind, MoveMade } from "../src/game/events";
 import { createNight } from "../src/game/night";
 import { menSystems } from "../src/scenes/sal/puppet/night";
 import type { BuiltDonnie } from "../src/scenes/donnie/built/man";
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import type { BuiltSal } from "../src/scenes/sal/built/man";
 import { readTheList } from "../src/sound/testing/listread";
+import { createBench } from "../src/talk/bench";
+import { ticksToFiller } from "../src/talk/system";
 
 const start = 200, span = config.clock.tickHz * ACT_SECONDS, ease = config.clock.tickHz * config.faces.live.lineEaseSeconds;
 const big = config.game.smallPotUnder / config.game.stackValue;
@@ -32,11 +34,35 @@ const table = (what: "push_pot" | "end_hand" | "name_pot" = "push_pot", win: Han
   } };
   return w;
 };
+const move = (change: Partial<MoveMade> = {}) => {
+  const w = emptyWorld(config, 2);
+  w.game.view = { ...createNight({ seed: w.seed }).game.view(), stage: "before_draw",
+    handNumber: 1, phase: "early", round: "before_draw" };
+  w.game.happenings = [{ kind: "move", tick: start - 1, hand: 1, seat: "You", move: "raise",
+    round: "before_draw", raisedWhose: "Sal", stacks: 2, dollars: 20, lastRaiseAllowed: false,
+    allIn: false, foldedWhenCheckWasFree: false, stacksSlidBack: 0, why: null, ...change }];
+  w.men.Sal.cards = w.men.Donnie.cards = "held";
+  return w;
+};
+const quiet = (radio = false, late = false) => {
+  const w = emptyWorld(config, 2);
+  w.game.view = { ...createNight({ seed: w.seed }).game.view(), stage: "ante",
+    handNumber: late ? config.game.phases.lateFromHand : 1, phase: late ? "late" : "early" };
+  if (radio) w.room.radio = { pieceId: config.music.radio[0]!.id, since: start - 100 };
+  return w;
+};
+const advance = (w: World, man: "Sal" | "Donnie", tick = start, siren = false) =>
+  stepWitness(w, man, tick, config, w.game.view?.stage === "ante" ? span - (tick - start) : null, siren);
 const examples = [
+  ["F1.07", "Sal", move(), "browDownLeft", 12],
   ["F1.09", "Sal", table(), "browInnerUp", 15],
   ["F1.36", "Donnie", table("end_hand"), "browInnerUp", 36],
   ["F1.37", "Donnie", table("push_pot", "three_of_a_kind", "two_pair"), "eyeSquintLeft", 14],
   ["F1.38", "Donnie", table("push_pot", "three_of_a_kind", "pair"), "browOuterUpLeft", 24],
+  ["F1.39", "Donnie", quiet(), "browOuterUpRight", 13],
+  ["F1.40", "Donnie", quiet(true), "browInnerUp", 14],
+  ["F1.43", "Donnie", move({ raisedWhose: "Donnie" }), "eyeSquintLeft", 13],
+  ["F1.46", "Donnie", quiet(true, true), "eyeSquintLeft", 33],
 ] as const;
 const bare = <W extends FaceWorld>(world: W, man: "Sal" | "Donnie") =>
   ({ ...world, men: { ...world.men, [man]: { ...world.men[man], witness: undefined } } });
@@ -74,6 +100,93 @@ it("only another seat's shown loss; the push does not replay the announcement", 
   }
 });
 
+it("responds only to the public raise or free fold on this tick, never to private cards or the reason for the bet", () => {
+  const seen = (w: World, man: "Donnie" | "Sal" = "Donnie") => {
+    advance(w, man);
+    return w.men[man].witness?.id;
+  };
+  expect(seen(move(), "Sal")).toBe("F1.07");
+  expect(seen(move())).toBeUndefined();
+  expect(seen(move({ move: "fold", raisedWhose: null, foldedWhenCheckWasFree: true }))).toBe("F1.43");
+  expect(seen(move({ seat: "Vince", move: "fold", raisedWhose: null, foldedWhenCheckWasFree: true }))).toBeUndefined();
+  for (const change of [
+    { move: "fold" }, { move: "bet" }, { move: "call" }, { move: "check" },
+    { seat: "Donnie" }, { tick: start - 2 }, { hand: 0 }, { round: "after_draw" },
+  ] as const) expect(seen(move({ raisedWhose: "Donnie", ...change }))).toBeUndefined();
+  for (const who of ["Donnie", "Sal", "You", "Vince"] as const) {
+    const w = move({ raisedWhose: "Donnie" });
+    for (const field of ["cards", "handKind", "handName", "strength", "bluffing"])
+      Object.defineProperty(w.game.view!.seats[who], field, { get() { throw Error(field); } });
+    for (const field of ["why", "readerWhy"])
+      Object.defineProperty(w.game.happenings[0]!, field, { get() { throw Error(field); } });
+    expect(seen(w)).toBe("F1.43");
+  }
+});
+
+it("the talk's quiet clock is read-only; only a live, calm stretch has a cue, even on a tick with no speech", () => {
+  const a = createBench({ seed: 2 }), b = createBench({ seed: 2 });
+  expect(ticksToFiller(emptyWorld(config, 2))).toBeNull();
+  expect(a.talk.ticksToFiller()).toBeNull();
+  a.dealHand(1);
+  b.dealHand(1);
+  const duration = config.talk.fillerAfterSeconds * config.clock.tickHz;
+  let previous: number | null = null, windows = 0;
+  for (let i = 0; i < 4 * duration; ++i) {
+    const left = a.talk.ticksToFiller();
+    expect(a.talk.ticksToFiller()).toBe(left);
+    if (left === span) {
+      expect(previous).toBe(span + 1);
+      ++windows;
+    }
+    if (a.talk.siren()) expect(left).toBeNull();
+    previous = left;
+    a.run(1 / config.clock.tickHz);
+  }
+  b.run(4 * config.talk.fillerAfterSeconds);
+  expect(windows).toBeGreaterThan(0);
+  expect(a.said).toEqual(b.said);
+  expect(a.tick()).toBe(b.tick());
+  expect(a.talk.ticksToFiller()).toBe(b.talk.ticksToFiller());
+});
+
+it("skips a missed beat, goes still for the visible tell before the puppet updates, and yields to the street and tape", () => {
+  for (const left of [null, span + 1, span - 1, 0]) {
+    const w = quiet(true);
+    stepWitness(w, "Donnie", start, config, left);
+    expect(w.men.Donnie.witness).toBeUndefined();
+  }
+  const tell = (w: World) => {
+    const v = w.game.view!;
+    w.game.view = { ...v, seats: { ...v.seats, Donnie: { ...v.seats.Donnie, tellsShowing: ["donnie_goes_quiet"] } } };
+  };
+  const blockers = [
+    tell, (w: World) => { w.men.Donnie.tells = ["donnie_goes_quiet"]; },
+    (w: World) => { w.shop.boomboxPlaying = true; },
+    (w: World) => { w.game.over = true; },
+  ];
+  for (const block of blockers) for (const when of [0, 6]) {
+    const w = quiet(true);
+    if (when) advance(w, "Donnie");
+    block(w);
+    advance(w, "Donnie", start + when);
+    if (when) expect(w.men.Donnie.witness?.cut).toBe(start + when);
+    else expect(w.men.Donnie.witness).toBeUndefined();
+  }
+  const hum = quiet(true);
+  advance(hum, "Donnie");
+  hum.room.radio.pieceId = null;
+  advance(hum, "Donnie", start + 1);
+  expect(hum.men.Donnie.witness?.cut).toBe(start + 1);
+  for (const [, man, raw] of examples) {
+    const w = structuredClone(raw);
+    advance(w, man, start, true);
+    expect(w.men[man].witness).toBeUndefined();
+    advance(w, man);
+    advance(w, man, start + 8, true);
+    expect(w.men[man].witness?.cut).toBe(start + 8);
+  }
+});
+
 it("missed cue, early cut, release, seek: no late revival after a dip, gesture, puff or speech", () => {
   for (const [id, man, raw, key] of examples) {
     const blockers: Partial<ManState>[] = [
@@ -91,10 +204,14 @@ it("missed cue, early cut, release, seek: no late revival after a dip, gesture, 
         const tick = start + n;
         const blocked = blocker.startledAt ? { startledAt: tick } :
           blocker.lineId ? { ...blocker, lineSince: tick } : blocker;
-        const s = w.men[man] = { ...free, ...(n === when ? blocked : {}), witness: w.men[man].witness };
+        const s = w.men[man] = { ...free, ...(n === when ? blocked : {}), witness: w.men[man].witness,
+          lastLullHand: w.men[man].lastLullHand };
         const { witness, ...ordinary } = s;
+        // This is the sole memory of an idle aside. A blocked start never uses
+        // the hand; a cut after it starts cannot give the opportunity back.
+        if (when && (id === "F1.39" || id === "F1.40" || id === "F1.46")) ordinary.lastLullHand = w.game.view!.handNumber;
         const original = JSON.stringify(ordinary);
-        stepWitness(w, man, tick, config);
+        advance(w, man, tick);
         const { witness: recorded, ...rest } = w.men[man];
         expect(JSON.stringify(rest)).toBe(original);
         if (n === 0) expect(recorded?.id).toBe(when ? id : undefined);
@@ -117,17 +234,46 @@ it("a new night clears even a live marker and an old take with none plays nothin
   expect(witnessAt(w, "Donnie", start + 20, config)).toBeNull();
   stepWitness(w, "Donnie", start, config);
   expect(w.men.Donnie.witness?.id).toBe("F1.38");
+  w.men.Donnie.lastLullHand = 1;
   const ctx = { config, random: createRandom(w.seed), clock: clockNumbers(config) };
   for (const system of menSystems()) system.init(w, ctx);
   expect(w.men.Donnie.witness).toBeUndefined();
+  expect(w.men.Donnie.lastLullHand).toBeUndefined();
 });
+
+it("a delayed ante gets one aside even through repeated quiet windows; a fresh hand gets another", async () => {
+  await readTheList();
+  const engine = startNight({ preset: "night.first", mode: "capture", seed: 2, byHands: true, autoplay: false }).engine;
+  const w = engine.world, starts: string[] = [];
+  let windows = 0;
+  while (!w.game.over && w.tick < 9000) {
+    if (ticksToFiller(w) === span) ++windows;
+    engine.step(1);
+    const a = w.men.Donnie.witness;
+    if (a?.since === w.tick) starts.push(a.id);
+    if (a && a.since + ease === w.tick) {
+      const read = (world: World) => faceAt({ world, man: "Donnie", tick: world.tick, config, stepped: false });
+      expect(read(w).shapes.browInnerUp).toBeGreaterThan(read(bare(w, "Donnie")).shapes.browInnerUp);
+      expect(w.game.view?.stage).toBe("ante");
+    }
+  }
+  expect(windows).toBeGreaterThan(1);
+  expect(starts).toEqual(["F1.40"]);
+  const next = quiet();
+  next.men.Donnie.lastLullHand = w.men.Donnie.lastLullHand;
+  advance(next, "Donnie");
+  expect(next.men.Donnie.witness).toBeUndefined();
+  next.game.view = { ...next.game.view!, handNumber: 2 };
+  advance(next, "Donnie");
+  expect(next.men.Donnie.witness?.id).toBe("F1.39");
+}, 90_000);
 
 it("a live announcement, an interruption and its release: seek backwards and replay without a drawer", async () => {
   await readTheList();
   const play = () => startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true }).engine;
   const engine = play(), w = engine.world;
   const frame = (world: World) => faceAt({ world, man: "Sal", tick: world.tick, config, stepped: false });
-  while (!w.game.over && !w.men.Sal.witness) engine.step(1);
+  while (!w.game.over && w.men.Sal.witness?.id !== "F1.09") engine.step(1);
   expect(w.game.happenings.some(e => e.kind === "pot_ended" && e.tick === w.tick - 1)).toBe(true);
   expect(w.men.Sal.witness).toEqual({ id: "F1.09", since: w.tick });
   const samples: { saved: World; face: ReturnType<typeof frame> }[] = [];
@@ -154,11 +300,20 @@ it("a live announcement, an interruption and its release: seek backwards and rep
     expect(again.men.Sal.witness).toEqual(sample.saved.men.Sal.witness);
     expect(frame(again)).toEqual(sample.face);
   }
+  while (!w.game.over && w.tick < 24_000 && w.men.Donnie.witness?.id !== "F1.43") engine.step(1);
+  expect(w.game.happenings.some(e => e.kind === "move" && e.move === "raise" &&
+    e.raisedWhose === "Donnie" && e.tick === w.tick - 1)).toBe(true);
+  const sinceRaise = w.tick;
+  engine.step(ease);
+  expect(w.men.Donnie.witness).toEqual({ id: "F1.43", since: sinceRaise });
+  const see = (world: World) => faceAt({ world, man: "Donnie", tick: world.tick, config, stepped: false });
+  expect(see(w).shapes.eyeSquintLeft).toBeGreaterThan(see(bare(w, "Donnie")).shapes.eyeSquintLeft);
+  expect(see(repeat.step(w.tick - repeat.world.tick))).toEqual(see(w));
 }, 120_000);
 
 for (const [id, man, raw, key, peak] of examples) {
   const w = structuredClone(raw);
-  stepWitness(w, man, start, config);
+  advance(w, man);
   const at = (t: number, world: FaceWorld = w) => witnessAt(world, man, start + t, config);
   const read = (t: number, world: FaceWorld = w) => faceAt({ world, man, tick: start + t, config, stepped: false });
   const off = bare(w, man);
@@ -213,7 +368,7 @@ it("both builds: the named shapes move actual vertices, with identical hands and
     try {
       for (const [id, man, raw, key, peak] of examples) {
         const w = structuredClone(raw);
-        stepWitness(w, man, start, config);
+        advance(w, man);
         const body = seat.men[man] as unknown as BuiltSal | BuiltDonnie;
         body.stepped = false;
         const skin = body.head!.skins.find(s => s.mesh.name === "head")!;
