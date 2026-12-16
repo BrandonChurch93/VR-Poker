@@ -14,7 +14,7 @@ import { hyp2, hyp3 } from "./hyp";
 import { kindOf, qLying } from "./kinds";
 import { groundAt, halfOf, stacksMeet, tipped } from "./things";
 import type { ManName } from "../../game/events";
-import { STEPS, aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
+import { STEPS, aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, stepsAnswerOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
 const fin = (v: unknown, fallback = 0): number => {
   const n = Number(v);
@@ -37,6 +37,12 @@ const landingOf = (list: readonly Thing[], t: Thing): Vec3 => (t.data.path ? pat
  * were given. A move with no steps whose man's action was written late, at a seat with a giver, goes alone
  * (`aloneSteps`): `alone` says so.
  */
+/** Whether the giver of a stamped thing's seat has steps for its move as it is written now. Not counted in `noSteps` (handsteps.ts, stepsAnswerOf). */
+export const hasHandSteps = (list: readonly Thing[], t: Thing): boolean => {
+  if (!t.data || typeof t.data.mvSeat !== "string") return false;
+  const move = moveOf(t, landingOf(list, t));
+  return !!move && stepsAnswerOf(move) !== null;
+};
 export const stepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove; steps: HandSteps; alone?: true } | null => {
   if (!t.data || typeof t.data.mvSeat !== "string" || t.heldBy !== null) return null;
   const move = moveOf(t, landingOf(list, t));

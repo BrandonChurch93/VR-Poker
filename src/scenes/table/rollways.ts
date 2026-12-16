@@ -22,10 +22,10 @@ import type { ClockNumbers } from "../../core/tick";
 import type { ManName, SeatName } from "../../game/events";
 import { holdPointOf, pathEnd, startPath } from "./cards";
 import { config } from "../../core/config";
-import { ROLL_WAIT_MOST_SECONDS, handStepsOf, landingTickOf, moveOf, unstampMove } from "./handsteps";
+import { ROLL_WAIT_MOST_SECONDS, handStepsOf, keepStampThrough, landingTickOf, moveOf, stampTop, unstampMove } from "./handsteps";
 import { rollInWaitTicks } from "./money";
 import { qLying } from "./kinds";
-import { stepsOnMove } from "./onmove";
+import { hasHandSteps, stepsOnMove } from "./onmove";
 
 export const endRollWaysWithHand = (list: readonly Thing[], tick: number): void => {
   for (const t of list) {
@@ -283,3 +283,54 @@ export const endChangeWaysWithHand = (list: readonly Thing[], tick: number): voi
 };
 /** How many times at the most the stacks of a change are read again within one tick until their ways' begins agree. */
 const PLAN_PASSES = 6;
+
+/**
+ * A MAN'S OWN BREAK NO HAND HAS STEPS FOR GOES AS IT DID BEFORE THE BREAK WAS HIS HAND'S MOVE (the lead's B9069,
+ * Dec 16, 2026: "do the variant fallback at the stamp"; the wrist's builder, 12:22 PM MT: "Given only break shape
+ * data I cannot know the variant at that point"). money.ts (breakRoll) writes a registered own break as his hand's
+ * move on the break's tick, when his action and its variant are not known yet. MEASURED before this rule
+ * (tests/table.ownbreak, a giver with no steps): the roll went alone from where it lay and its five stacks came alone
+ * from there while it was still seen, 31 ticks.
+ * NOW, on the tick his action is written on the roll (handsteps.ts, stampMen; the same tick for every piece of the
+ * push): the giver is asked for the roll's move, not counted. With steps nothing is touched. With none, every piece
+ * is put as an unregistered break has it (money.ts, breakRoll and pushToPot, the branch for a man with nothing
+ * registered):
+ *   - the roll: no stamp, alone to his hold point and away, from this tick (before: from the break's tick, so up to
+ *     a puppet step later here);
+ *   - the stacks out of his hand: at his hold point, in his hand; the ones that stay go alone to his piles, begun
+ *     1, 5, 9 ... ticks after the break as before; the push's keep the push's stamp, whole, from the hold point,
+ *     their ways' begins as they stood;
+ *   - the stacks that lay: their stamp as it is, no longer of an own break.
+ * No amount, owner, spot, id or pile is touched: only where the pieces come from and whose hand is asked.
+ */
+export const revertOwnBreaksWithNoHand = (list: readonly Thing[], tick: number, clock: ClockNumbers): void => {
+  for (const roll of list) {
+    const d = roll?.data;
+    if (!d || roll.kind !== "roll" || typeof d.mvOwn !== "number" || d.mvKind !== "roll_in" || d.mvKnown !== tick || typeof d.mvSeat !== "string") continue;
+    if (d.mvAlone !== true && hasHandSteps(list, roll)) continue;
+    const seat = d.mvSeat as ManName;
+    const own = d.mvOwn;
+    const hold = holdPointOf(seat);
+    const idOf = (t: Thing): number => Number(t.id.slice(t.id.lastIndexOf(".") + 1)) || 0;
+    const group = list.filter((t) => t && t.kind === "stack" && t.data.mvOwn === own && (t.data.mvSeat === seat || t.data.brokeAt === own));
+    const five = group.filter((t) => t.data.mvFromHand === true && t.data.path === true).sort((a, b) => idOf(a) - idOf(b));
+    const begun = !(Number(d.pathT0) > tick);
+    if (!begun) startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away" });
+    else unstampMove(roll);
+    delete roll.data.brokeAt;
+    five.forEach((t, n) => {
+      const to: [number, number] = [Number(t.data.toX), Number(t.data.toZ)];
+      const toQ = qLying(Number(t.data.toYaw));
+      const was = Number(t.data.pathT0);
+      const stays = t.data.mvKind === "change_out";
+      t.p = [hold[0], hold[1], hold[2]];
+      t.v = [0, 0, 0];
+      t.where = "man";
+      if (stays) startPath(t, to, toQ, tick, clock, { delayTicks: Math.max(1, own + 1 + n * 4 - tick), waitsWith: "man" });
+      else keepStampThrough(t, () => startPath(t, to, toQ, tick, clock, { slideOnly: true, delayTicks: Math.max(1, was - tick), waitsWith: "man" }));
+      delete t.data.brokeAt;
+    });
+    for (const t of group) for (const key of ["mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ"]) delete t.data[key];
+    stampTop(group.filter((t) => typeof t.data.mvSeat === "string").sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth)));
+  }
+};

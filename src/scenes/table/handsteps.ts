@@ -280,14 +280,13 @@ export const forgetSteps = () => {
 const fine = (v: Vec3 | undefined): v is Vec3 => !!v && v.length === 3 && v.every(Number.isFinite);
 
 /**
- * The steps of the seat's hand for a move, or null: no giver, no answer, or an answer that cannot be (a touch
- * before the move's first tick, a let go before the touch, a hold that is no place). Asked of the giver once
- * a move; a move with none is counted once in `noSteps`. With `ask` false no giver is asked (the stamp says
- * no hand of his is at it: `mvAlone`): the move has no steps and is counted the same.
+ * The giver's answer for a move, asked once a move and kept, NOT counted in `noSteps` (handStepsOf counts): for a
+ * rule that asks whether a hand has steps for a move before it lets the move be that hand's (rollways.ts,
+ * revertOwnBreaksWithNoHand; B9047).
  */
-export const handStepsOf = (move: Readonly<HandMove>, ask = true): HandSteps | null => {
+export const stepsAnswerOf = (move: Readonly<HandMove>): HandSteps | null => {
   const key = keyOf(move);
-  let steps = ask ? asked.get(key) : null;
+  let steps = asked.get(key);
   if (steps === undefined) {
     const given = givers.get(move.seat)?.(move) ?? null;
     steps =
@@ -297,6 +296,18 @@ export const handStepsOf = (move: Readonly<HandMove>, ask = true): HandSteps | n
     if (asked.size > 4096) asked.clear();
     asked.set(key, steps);
   }
+  return steps;
+};
+
+/**
+ * The steps of the seat's hand for a move, or null: no giver, no answer, or an answer that cannot be (a touch
+ * before the move's first tick, a let go before the touch, a hold that is no place). Asked of the giver once
+ * a move; a move with none is counted once in `noSteps`. With `ask` false no giver is asked (the stamp says
+ * no hand of his is at it: `mvAlone`): the move has no steps and is counted the same.
+ */
+export const handStepsOf = (move: Readonly<HandMove>, ask = true): HandSteps | null => {
+  const key = keyOf(move);
+  const steps = ask ? stepsAnswerOf(move) : null;
   if (!steps && !counted.has(key)) {
     counted.add(key);
     const name = `${move.seat} ${move.kind}`;
@@ -473,6 +484,24 @@ export const stampMove = (t: Thing, by: MoveBy, tick: number) => {
   // A stack that is not on the table yet (he pulls out more money for this move: money.ts, pushToPot and
   // bringStacks make it at his hand's place, in the air): it is not drawn standing there (B844, 2).
   if (t.kind === "stack" && t.where === "man") t.data.mvFromHand = true;
+};
+
+/**
+ * Keeps a thing's stamp, whole, through `change` (a new way of it, which takes a stamp off or writes one anew):
+ * after it the stamp is as it was but for the place the move is from (`mvFx, mvFy, mvFz`), which is where the thing
+ * is then, and it is no longer of a man's own break (`mvOwn` and the roll's place are taken off). B9047, the
+ * fallback of an own break no hand has steps for (rollways.ts).
+ */
+export const keepStampThrough = (t: Thing, change: () => void): void => {
+  const kept: Record<string, unknown> = {};
+  for (const key of STAMP_KEYS) if (key in t.data) kept[key] = t.data[key];
+  change();
+  for (const key of STAMP_KEYS) delete t.data[key];
+  Object.assign(t.data, kept);
+  t.data.mvFx = t.p[0];
+  t.data.mvFy = t.p[1];
+  t.data.mvFz = t.p[2];
+  for (const key of ["mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ"]) delete t.data[key];
 };
 
 /**
