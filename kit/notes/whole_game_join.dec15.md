@@ -242,3 +242,7 @@
 ## 6:17 PM Dec 15: n40 run
 - MEASURED: n40 6f608b00b99e: files 66, exit 0 65; tests passed 467, failed 2, skipped 0, todo 0, expected fail 24; red files so far: men.pacestep 
 - HELD: the second table offer 12 89fe9c0b557b (6:12 PM; on offers 5 to 11).
+
+## 6:37 PM Dec 15: n40 run
+- MEASURED: n40 6f608b00b99e: files 105, exit 0 102; tests passed 681, failed 5, skipped 0, todo 0, expected fail 28; red files so far: men.pacestep scene.donnie.mouth-inside scene.sal.b2701-iris-lower-arc.browser 
+- MEASURED: n41 d61989d0b0f9 = n40 + Donnie head mend 13 b6c40bb88448; no conflict; UNTESTED. Mail (1998) 6:25 PM.
