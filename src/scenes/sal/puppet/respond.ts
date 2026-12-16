@@ -3,6 +3,7 @@
 // The men never guess: an action of the game starts because the game said so, on the tick it said so.
 import { config, type ShowcaseConfig } from "../../../core/config";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../../../game/events";
+import { HEAD_ON_TABLE } from "../../../faces/head-on-table";
 import { ANSWER_WAITS, answers, TURN_TO_MAN, TURN_TO_PLAYER } from "./actions";
 
 /** One thing a man does about a happening. `must`: an action of the game, it cuts what he is doing. */
@@ -172,9 +173,14 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // on it. Now pot_ended is the news of who won for every man alike, the dealer too, and on pot_pushed, the tick
   // the table starts the money, the dealer pushes it to whoever won (to himself: he pulls it in, as any winner
   // does). The game's end of the hand waits while he is busy, as it waits on any step of his.
-  pot_ended: (e, me) => {
+  pot_ended: (e, me, _t, c) => {
     if (e.winners.includes(me)) return [{ action: "laugh" }];
-    return e.lostAtTheEnd.includes(me) ? [{ action: "lean back", look: e.winners[0] ?? "pot" }] : lookAt(e.winners[0] ?? "pot");
+    if (!e.lostAtTheEnd.includes(me)) return lookAt(e.winners[0] ?? "pot");
+    // Donnie, at a showdown he lost and does not deal: his head goes to the table (F1.41, the lead's B8618). The
+    // same lean back with one argument, a reaction as before: it starts only when he is free and any action of
+    // the game cuts it. The dealer has the pot to push and keeps the plain lean back.
+    const headDown = me === "Donnie" && e.endedBy === "showdown" && me !== dealer(c);
+    return [{ action: HEAD_ON_TABLE.action, ...(headDown ? { args: [HEAD_ON_TABLE.arg] } : {}), look: e.winners[0] ?? "pot" }];
   },
   player_showed_after_win: () => lookAt("You"),
   // B931 (2): hand_ended (pot + 120 ticks) is when table/index.ts gathers the cards (gatherCards). Starting

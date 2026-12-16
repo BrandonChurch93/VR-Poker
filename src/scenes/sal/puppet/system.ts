@@ -24,6 +24,7 @@ import { alreadyAnswered, directionFor, directsEyes, hasPhysical, notePhysical }
 import { stepCounter } from "../../men/counter";
 import { stepCatch } from "../../men/catch";
 import { noteDip, stepDip } from "../../men/dip";
+import { noteHeadDown } from "../../men/headdown";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf, holdPointOf } from "../../table/cards";
 import { hasGiver, registerHandSteps } from "../../table/handsteps";
@@ -695,6 +696,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // divided by none of 2, 3, 5, 7, 11 and 13: then `% rows` never gives the same row twice running, for any
     // count of rows from 2 to 16. The stand-in does not read it: his idle is his rest.
     if (name === "idle") s.idlePick = idlePickAfter(s.idlePick, ctx.random.stream(`${ch.unit}.idle`).int(IDLE_PICKS));
+    if (me === "Donnie") noteHeadDown(s, name, args, T);
     s.action = name;
     s.variant = v;
     s.args = args;
@@ -775,6 +777,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     delete s.coinFrom;
     delete s.dip;
     delete s.startledBefore;
+    delete s.headDown;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
     s.lookFromEyes = aheadOf(ch, ctx.config);

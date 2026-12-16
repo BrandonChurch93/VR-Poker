@@ -6,6 +6,7 @@ import { markPainter } from "../../men/marks";
 import { arm, coinPlace, makeLinePlay } from "../../men/lineplay";
 import { makeCashHold } from "./cashhold";
 import { makeDip } from "./dip";
+import { makeHeadDown } from "./headdown";
 import { makeCounter } from "../../men/counterdraw";
 import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
@@ -274,6 +275,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   const cashHold = makeCashHold(root, k);
   const coinArm = arm(root, "R");
   const dip = makeDip(root, k);
+  const headDown = makeHeadDown(root, k);
   const counter = makeCounter(root, k);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
   const handAnswer = makeHandAnswer(root, "Donnie", c);
@@ -710,6 +712,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
     }
     noteLaid(root, laughOver);
+    if (!o.play && headDown(s, tick)) order.push("head down");
     if (!o.play && dip(s, tick)) order.push("dip");
     if (!o.play && !reached && !off && counter(s, tick)) order.push("counter");
 

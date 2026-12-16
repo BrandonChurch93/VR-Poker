@@ -577,6 +577,13 @@ export interface ManState {
    * hit, pruned there, never between hits. Absent until he is hit again inside that time, and after a night's start.
    */
   startledBefore?: number[];
+  /**
+   * Donnie's head down to the table (the script's F1.41; src/scenes/men/headdown.ts, the lead's B8635): the
+   * tick his lean back with that argument began, and `left`, the tick another action was started before his
+   * head was home. Written by the men's step where an action is started; his drawer and the sum of his drawn
+   * head read it with the tick and keep nothing. Absent until it happens, and after a night's start.
+   */
+  headDown?: { since: number; left?: number };
   /** The line he said last (a row of script/lines.json), kept after it ends or is cut. Null until he has said one. */
   lastLineId?: string | null;
   /**

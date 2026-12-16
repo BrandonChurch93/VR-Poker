@@ -34,6 +34,7 @@ import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "./breathact
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
 import { faceRowWorld } from "./facerow";
 import { bendAt, bentPoint } from "./dip";
+import { headDownAt, headDownPoint, headDownTurn } from "./headdown";
 import { counterLean, leaned } from "./counter";
 import lips from "./lips.measured.json";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
@@ -278,6 +279,17 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     }
     return out;
   };
+  // Where the bone his head's way down first turns is jointed (Donnie, ./headdown.ts): the way to it from the first.
+  const HIP = Math.max(0, table.spine.indexOf("spine_1"));
+  const hipOf = (l: Laid): Vec3 => {
+    let C: Vec3 = [spineAt[0]![0], spineAt[0]![1], spineAt[0]![2]];
+    let W: Q = at4(l.turns, 0);
+    for (let i = 1; i <= HIP; i++) {
+      C = add(C, qTurn(W, spineAt[i]!));
+      W = qMul(W, at4(l.turns, i));
+    }
+    return C;
+  };
   const laidOf = (d: Readonly<Drawn>): Laid => {
     const turns = turnsOf(d);
     let C: Vec3 = [spineAt[0]![0], spineAt[0]![1], spineAt[0]![2]];
@@ -337,7 +349,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     const toRoom = (v: Readonly<Vec3>): Vec3 => add(qTurn(seatTurn, v), [fr.seat[0], fr.seat[1], fr.seat[2]]);
 
     /** 3. The mount's place and turn on a pose with a face's turn laid (applyBody's sum, the shoulders' yaw about `chest`) and the chest risen; the man's own axes. */
-    const stand = (l: Laid, face: Turned | null, riseM: number): { M: Vec3; Wm: Q } => {
+    const stand = (l: Laid, face: Turned | null, riseM: number): { M: Vec3; Wm: Q; J: [Vec3, Vec3, Vec3, Vec3] } => {
       const N = add(l.C, qTurn(l.Wc, NECK_AT));
       let Wn = qMul(l.Wc, NECK_Q);
       let Wh = qMul(Wn, HEAD_Q);
@@ -346,21 +358,26 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
         Wh = qMul(turn, Wh);
         Wn = qMul(qBetween(NONE, turn, share), Wn);
       }
-      const H = add(N, qTurn(Wn, HEAD_AT));
+      let H = add(N, qTurn(Wn, HEAD_AT));
       let M = add(H, qTurn(Wh, MOUNT_AT));
+      let Nn = N;
       let Wm = qMul(Wh, MOUNT_Q);
       if (face && face.shoulders.yaw !== 0) {
         const yaw = qAbout(UP, face.shoulders.yaw);
         M = add(l.C, qTurn(yaw, sub(M, l.C)));
+        Nn = add(l.C, qTurn(yaw, sub(N, l.C)));
+        H = add(l.C, qTurn(yaw, sub(H, l.C)));
         Wm = qMul(yaw, Wm);
       }
-      return { M: [M[0], M[1] + riseM, M[2]], Wm };
+      // J: where the hip, the chest, the neck and the head are jointed on that pose (his head down turns about them, ./headdown.ts).
+      const up = (v: Vec3): Vec3 => [v[0], v[1] + riseM, v[2]];
+      return { M: up(M), Wm, J: [HIP < spine.length - 1 ? hipOf(l) : up(l.C), up(l.C), up(Nn), up(H)] };
     };
     /**
      * The same with a laugh laid over: every bone of the spine keeps its own turn (`chest` the one it has once the
      * shoulders' yaw is on top of it) and takes the laugh's after it; what hangs over `chest` goes with `chest`.
      */
-    const standOver = (l: Laid, face: Turned, riseM: number, overs: readonly Over[]): { M: Vec3; Wm: Q } => {
+    const standOver = (l: Laid, face: Turned, riseM: number, overs: readonly Over[]): { M: Vec3; Wm: Q; J: [Vec3, Vec3, Vec3, Vec3] } => {
       if (overs.length === 0) return stand(l, face, riseM);
       const a = stand(l, face, 0);
       const chestWas = qMul(qAbout(UP, face.shoulders.yaw), l.Wc);
@@ -370,16 +387,19 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       let P: Vec3 = [spineAt[0]![0], spineAt[0]![1], spineAt[0]![2]];
       let was: Q = NONE;
       let W: Q = NONE;
+      let hip: Vec3 = P;
       for (let i = 0; i <= last; i++) {
         const own = at4(l.turns, i);
         if (i > 0) P = add(P, qTurn(W, i === last ? add(spineAt[i]!, qTurn(qBack(was), [0, riseM, 0])) : spineAt[i]!));
+        if (i === HIP) hip = P;
         let q = i === last ? qMul(qBack(was), chestWas) : own;
         for (const o of overs) q = qMul(q, laidBy(o.turns[i]!, o.size));
         W = qMul(W, q);
         was = qMul(was, own);
       }
       if (last === 0) P = [P[0], P[1] + riseM, P[2]];
-      return { M: add(P, qTurn(W, qTurn(back, over))), Wm: qMul(W, qMul(back, a.Wm)) };
+      const on = (v: Vec3): Vec3 => add(P, qTurn(W, qTurn(back, sub(v, l.C))));
+      return { M: on(a.M), Wm: qMul(W, qMul(back, a.Wm)), J: [hip, P, on(a.J[2]), on(a.J[3])] };
     };
     const eyesOf = (a: { M: Vec3; Wm: Q }): Vec3 => {
       const l = add(a.M, qTurn(a.Wm, EYE_L)), r = add(a.M, qTurn(a.Wm, EYE_R));
@@ -557,12 +577,17 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     const bend = man === "Donnie" ? bendAt(s, tick, k) : 0;
     const base = qMul(seatTurn, end.Wm);
     const lean = counterLean(s, tick, k);
-    const folded = bend ? qMul(qAbout([1, 0, 0], bend), base) : base;
+    // His head down to the table (./headdown.ts), laid before the dip and the counter's lean as his drawer lays it.
+    const down = man === "Donnie" ? headDownAt(s, tick, k) : 0;
+    const joints = down ? end.J.map(toRoom) : null;
+    const lowered = down ? qMul(qAbout([0, 0, 1], headDownTurn(down)), base) : base;
+    const folded = bend ? qMul(qAbout([1, 0, 0], bend), lowered) : lowered;
     const q = lean ? qMul(lean.q, folded) : folded;
     const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
     const p = toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), mouth = toRoom(add(end.M, qTurn(end.Wm, LIPS)));
     const move = (v: Vec3) => {
-      const b = bend ? bentPoint(v, bend) : v;
+      const h = joints ? headDownPoint(v, down, joints) : v;
+      const b = bend ? bentPoint(h, bend) : h;
       return lean ? leaned(b, lean) : b;
     };
     return { p: move(p), mouth: move(mouth),

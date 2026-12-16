@@ -5,6 +5,7 @@
 // shares of the game's own pace (src/game/gaps.ts), so each action ends inside the time the game gives it.
 import { madeUpPlayer, paceSeconds as P } from "../../../game/gaps";
 import { DRAW_SELF, DRAW_TO, drawVariant } from "../draw";
+import { HEAD_ON_TABLE } from "../../../faces/head-on-table";
 import type { Character } from "./character";
 // The seconds of the performances of a man's built body, by action and variant: a committed table that
 // `npm run sal:played` writes from the body's record (never the built file at run time; the lead, B191).
@@ -769,6 +770,9 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
     keys: (v, a, ch) => {
       const g = ch.gesture;
       if (a[0] === "pleased") return [{ at: 0.25, lean: -0.08 * g, nod: 0.08, smile: 0.7 }, { at: 0.85, lean: -0.05 * g, smile: 0.55 }];
+      // The head on the table (../../../faces/head-on-table.ts): forward and down, held, home by the end. No hand
+      // is told a place and no number of the face is said: the face of it is the face player's own act (F1.41).
+      if (a[0] === HEAD_ON_TABLE.arg) return [{ at: HEAD_ON_TABLE.downBy / HEAD_ON_TABLE.homeBy, lean: 0.3 * g, nod: 0.5 }, { at: HEAD_ON_TABLE.heldTo / HEAD_ON_TABLE.homeBy, lean: 0.3 * g, nod: 0.5 }];
       if (v === 1) return [{ at: 0.3, lean: -0.2 * g, R: R("chest", 0, -0.04), L: R("chest", -0.03, 0.04), nod: -0.05 }, { at: 0.85, lean: -0.16 * g }];
       if (v === 2) return [{ at: 0.3, lean: -0.18 * g, side: 0.1 * g, R: R("restR", 0.02, 0.18, -0.22), tilt: 0.08 }, { at: 0.85, side: 0.06 * g }];
       return [{ at: 0.3, lean: -0.22 * g, R: R("restR", 0, 0, -0.1), nod: -0.1 }, { at: 0.85, lean: -0.18 * g }];
