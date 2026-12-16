@@ -76,6 +76,9 @@ const playersCards = (world: Readonly<World>): Thing[] => {
 const lyingRow = (world: Readonly<World>) => playersCards(world).filter((t) => spotOf(t) === "row" && !t.data.path && t.heldBy === null);
 const heldFan = (world: Readonly<World>) => playersCards(world).filter((t) => spotOf(t) === "fan" && side(t) !== null);
 const lies = (t: Thing) => t.where === "table" && t.heldBy === null && !t.data.path;
+// B8974: staked keys belong to the pot, including during a tied hand's re-deal.
+// The win gives them back where they lie. A loose set is never locked by location.
+const stakedKeys = (world: Readonly<World>, t: Thing) => t.kind === "keys" && world.game.view?.player?.hasKeys === false;
 /**
  * Is this thing past the player's line? The table is asked once for a place: its question makes numbers on the heap
  * each time (it takes a square root by Math.hypot), and a thing that lies asleep was asked on every tick. The answer
@@ -281,7 +284,7 @@ export const realTablePort = (): TablePort => {
         continue;
       }
       // A roll the game has broken is no hand's to take until it is away (the table's money.ts, isBrokenRoll; the lead's B8733, B8740).
-      if (isBrokenRoll(t)) continue;
+      if (isBrokenRoll(t) || stakedKeys(world, t)) continue;
       if (isFree(t) || (t.data.path && t.where === "air")) out.push(seenShapeOf(world, t));
     }
     return out;
@@ -297,7 +300,7 @@ export const realTablePort = (): TablePort => {
       const t = world.things.list.find((x) => x.id === id);
       // A roll the game has broken is no hand's to keep either: a hand that held it at the break lets it go on its
       // next step, no ghost in the hand while the roll goes to the dealer (isBrokenRoll; the lead's B8733, B8758).
-      return t && t.where !== "away" && t.where !== "man" && !isBrokenRoll(t) ? seenShapeOf(world, t) : null;
+      return t && t.where !== "away" && t.where !== "man" && !isBrokenRoll(t) && !stakedKeys(world, t) ? seenShapeOf(world, t) : null;
     },
     near: (world, point, reach, hand) =>
       grabbableBy(world, hand)
@@ -426,7 +429,7 @@ export const realTablePort = (): TablePort => {
       return { own: [ROWS.You.at[0], ROWS.You.at[1]], mid, past: (x, z) => isPastLineOf("You", [x, z]) };
     },
     playersLying: (world, id) =>
-      world.things.list.some((t) => t.id === id && lies(t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
+      world.things.list.some((t) => t.id === id && lies(t) && !stakedKeys(world, t) && (t.kind === "keys" || (isMoney(t) && t.owner === "You") || (mine(t) && spotOf(t) !== "fan"))),
     // the table's own play ahead where this tree's table has it (B1408, 3): none of the table's steps are kept here
     ...(typeof tableRestOfLetGo === "function"
       ? {
