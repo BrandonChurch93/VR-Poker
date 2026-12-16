@@ -46,7 +46,7 @@ At a desktop, the mouse hands:
 | Wheel | Lifts and lowers what the hand holds. |
 | Shift and wheel | Turns what the hand holds: face down, facing you, facing the men, face up. |
 | Drag on empty space | Looks around from the seat. |
-| Tab or Q | Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down. |
+| Tab or Q | Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down. To buy: take the house card, press F so it faces you, press Tab and let go; then click a price with the other hand. |
 | Space or K | Knocks on the felt with a free hand: check, or keep all five. |
 | F | Turns what the hand holds, as Shift and wheel does. To show your hand at the end: take your cards and press F twice, so they face the men. |
 | Up arrow | Lifts what the hand holds, as the wheel does. |
