@@ -30,7 +30,7 @@ import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
-import { stepActivities, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
+import { HAND_KNOCK, handKnockHeard, stepActivities, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
 import { stepBrush } from "./brush";
 import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
@@ -211,6 +211,12 @@ export const soundOfHappening = (e: GameEvent): { id: string; source: string; fo
       if (e.move === "fold") return { id: "cards.toss", source: `seat:${e.seat}`, force: TUNING.plainForce };
       return { id: "money.push", source: `seat:${e.seat}`, force: money(e.stacks) };
     case "cards_swapped":
+      // Keeping all five moves no card (the table lays none on its way: src/scenes/table/index.ts, `e.count > 0`),
+      // so no card slides. What the seat does is knock: the player's move for it is `{ do: "knock" }`
+      // (src/game/game.ts, playerDraw), a man's "ask for cards" and the dealer's "dealer draws" with 0 are one key
+      // marked "knock" (src/scenes/sal/puppet/actions.ts). The same knuckles on the same table as the check's.
+      // The sound builder's call, Dec 15, 2026 (before: cards.slide with no card slid).
+      if (e.count === 0) return { id: "table.knock", source: `seat:${e.seat}`, force: TUNING.plainForce };
       return { id: "cards.slide", source: `seat:${e.seat}`, force: TUNING.plainForce };
     case "hand_shown":
       return { id: "cards.flip", source: `seat:${e.seat}`, force: TUNING.plainForce };
@@ -263,6 +269,9 @@ const stepGame = (world: World, ctx: Ctx) => {
     // The shuffle's sound waits for Sal's hands (stepShuffle, above).
     if (e.kind === "shuffle_started") continue;
     const s = soundOfHappening(e);
+    // The player's knock that the game takes as his move already sounded where his knuckles landed (HAND_KNOCK,
+    // src/sound/things.ts): one knock, one sound. A move with no hand in it (a key, a script) sounds here as before.
+    if (s && s.id === HAND_KNOCK.id && s.source === "seat:You" && handKnockHeard(world, ctx.clock.tickHz)) continue;
     if (s) sounding(world, ctx, s);
   }
   stepShuffle(world, ctx);
