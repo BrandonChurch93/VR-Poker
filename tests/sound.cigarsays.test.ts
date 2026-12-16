@@ -16,7 +16,7 @@
 //      ashtray events"). Lit again and put out by the extinguisher's blast: no ash.
 //
 // WHAT THIS DOES NOT SHOW: the page, a speaker, how any of it sounds. In 2 the things and the hands are set by hand,
-// as tests/shop.cigar.test.ts sets them (no night plays the cigar by hands yet), and this file empties
+// as tests/shop.cigar.test.ts sets them (the night that plays the cigar by hands is tests/sound.cigarhands.test.ts), and this file empties
 // world.things.happened at the start of a tick as the table's step does. Ticks and rows are asserted; nothing is
 // timed. MEASURED in Node; Headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
