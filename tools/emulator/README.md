@@ -413,3 +413,26 @@ as it was. `tests/emulator.controllers.test.ts` tests the mapping in node.
 - What a controller cannot say (an index held out beside curled fingers, a thumb of its own) is lost in the
   mapping, as it is in a headset with controllers. No move of these six hands needed it.
 - The emulator is not a headset. What a real Quest 3 and its controllers do stays UNKNOWN.
+
+## The game's own page in the emulator: the seat
+
+kit/09-QA-GAUNTLET.md, row 14: "'Sit down' starts an immersive session; the table sits `seat.eyeAboveTableM`
+below the eyes". The two runs above play on this folder's bench pages. `node tools/emulator/seat.mjs` opens the
+game's OWN page (`?xr=emulator`, the Quest 3 profile) once for each input and writes `emulator_seat.json` with
+two-eyed stills. `tests/emulator.seat.test.ts` tests its lines in node.
+
+- "Sit down" is pressed by a real click. The tool reads what the page asked the browser for (an immersive
+  session or not), the seat from the page's own state, and the felt's height below the emulated eyes against
+  `seat.eyeAboveTableM`. The head is set 1.55 m up and turned 30 degrees before the click.
+- Every frame is stepped by the tool; no wall clock is read.
+- `--no-hand` stops there: the session and the seat, no hand played. About 6 minutes for both inputs here.
+- Without `--no-hand` the made-up player's scripted hands play a hand to its end through the emulated device
+  (tracked hands by the page's own door, controllers by `seat-page.ts`), up to `--ticks` (12,000).
+- MEASURED with `--no-hand` at 337004f2b (the joined top b21d3d79 with this branch's tools): exit 0, 4 lines
+  pass. For tracked hands and for controllers the page asked for "immersive-vr" (local-floor) and presents it;
+  the felt is 0.46000 m below the emulated eyes, off by 0.0000 mm from `seat.eyeAboveTableM` (0.46). Record
+  and stills: `tools/lib/gate-runs/b21d3d79/emulator-seat/`.
+- NOT MEASURED: a whole hand played in that seat. A hand is 4,400 to 8,100 ticks; with the whole room drawn to
+  both eyes in software, under 1,500 ticks ran in 43 minutes beside the gates, so one input is hours on this
+  machine. The run was stopped. It needs a machine with a graphics card, or a night of this one on a frozen top.
+- The emulator is not a headset. What a real Quest 3 does stays UNKNOWN.

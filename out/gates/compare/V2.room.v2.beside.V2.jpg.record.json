@@ -1,0 +1,174 @@
+{
+  "made": "Dec 15, 2026, 1:56 PM MT",
+  "agent": "lead",
+  "commit": "b7cf893f9",
+  "code": {
+    "tools/compare.mjs": "d93ee0963114b1b65e48a391dcbdac7e7df2157193d21950aa8c917eb7c0f5f8",
+    "tools/lib/cli.mjs": "fd52153d0efd129196abd277b293598e9bded420839e83f0b5f01298b6156241"
+  },
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "compare",
+  "view": "room.v2",
+  "key": "V2",
+  "frame": {
+    "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V2.room.v2.s1987.f0.png",
+    "sha256": "09852d3be064a809143bffcd9ddd4f0bd048ccff4bfcb9e5e5d9e3dc360890b3",
+    "codec": "png",
+    "width": 2720,
+    "height": 1530,
+    "pixFmt": "rgba",
+    "fps": 25,
+    "frames": 1
+  },
+  "picture": {
+    "path": "/home/user/workspace/VR-Poker/references/approved/VR Poker - R4 V2 - 2720x1530.png",
+    "readFrom": "/home/user/workspace/VR-Poker/out/work/copies/VR Poker - R4 V2 - 2720x1530.png",
+    "sha256": "dea9f6d683c0b72750361a240d7eaaf6f1258456d6ac839fc8f92c10dcbf4a4b",
+    "width": 2720,
+    "height": 1530,
+    "fitted": false
+  },
+  "sameSizeOnTheSheet": true,
+  "title": "room.v2 beside approved picture V2",
+  "labels": [
+    "the build, room.v2, 2720x1530, commit b7cf893f9",
+    "approved V2: the room from the seat, right, to Donnie and the side table, 2720x1530"
+  ],
+  "output": {
+    "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V2.room.v2.beside.V2.png",
+    "width": 2400,
+    "height": 816,
+    "bytes": 3042266,
+    "sha256": "b96761c4dc0ea40861ab4dfb74d0882bb4af1f18cdecac84c8e0b27ee426c784"
+  },
+  "sheet": {
+    "tool": "sheet",
+    "time": "Dec 15, 2026, 1:56 PM MT",
+    "commit": "b7cf893f9",
+    "machine": {
+      "host": "space-sandbox",
+      "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+      "cores": 4,
+      "memoryGb": 7.8,
+      "platform": "linux 6.1.155",
+      "node": "v20.20.2"
+    },
+    "browser": "Google Chrome for Testing 159.0.8154.6",
+    "code": {
+      "tools/sheet.mjs": "7bf69bfd5f605f1152563de5deea093daeaae53cd0d34247c84bc438f13e24ca"
+    },
+    "options": {
+      "title": "room.v2 beside approved picture V2",
+      "cols": 2,
+      "max": {
+        "width": 2400,
+        "height": 1792
+      },
+      "labels": [
+        "the build, room.v2, 2720x1530, commit b7cf893f9",
+        "approved V2: the room from the seat, right, to Donnie and the side table, 2720x1530"
+      ],
+      "bg": "141110",
+      "upscale": false,
+      "labelPx": 26,
+      "titlePx": 44,
+      "font": "\"DejaVu Sans\", Arial, sans-serif"
+    },
+    "inputs": [
+      {
+        "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V2.room.v2.s1987.f0.png",
+        "bytes": 5924118,
+        "sha256": "09852d3be064a809143bffcd9ddd4f0bd048ccff4bfcb9e5e5d9e3dc360890b3",
+        "width": 2720,
+        "height": 1530,
+        "label": "the build, room.v2, 2720x1530, commit b7cf893f9",
+        "labelDrawn": "the build, room.v2, 2720x1530, commit b7cf893f9",
+        "drawn": {
+          "x": 24,
+          "y": 96,
+          "width": 1166,
+          "height": 656,
+          "scale": 0.428676
+        },
+        "labelBox": {
+          "x": 24,
+          "y": 758,
+          "width": 1166,
+          "height": 34
+        }
+      },
+      {
+        "path": "/home/user/workspace/VR-Poker/out/work/copies/VR Poker - R4 V2 - 2720x1530.png",
+        "bytes": 6097478,
+        "sha256": "dea9f6d683c0b72750361a240d7eaaf6f1258456d6ac839fc8f92c10dcbf4a4b",
+        "width": 2720,
+        "height": 1530,
+        "label": "approved V2: the room from the seat, right, to Donnie and the side table, 2720x1530",
+        "labelDrawn": "approved V2: the room from the seat, right, to Donnie and the side table, 2720x1530",
+        "drawn": {
+          "x": 1210,
+          "y": 96,
+          "width": 1166,
+          "height": 656,
+          "scale": 0.428676
+        },
+        "labelBox": {
+          "x": 1210,
+          "y": 758,
+          "width": 1166,
+          "height": 34
+        }
+      }
+    ],
+    "layout": {
+      "columns": 2,
+      "rows": 1,
+      "cell": {
+        "width": 1166,
+        "height": 656
+      },
+      "rowHeights": [
+        656
+      ],
+      "titleDrawn": "room.v2 beside approved picture V2",
+      "titleBox": {
+        "x": 24,
+        "y": 24,
+        "width": 2352,
+        "height": 56
+      }
+    },
+    "output": {
+      "path": "/home/user/workspace/VR-Poker/out/work/qa68f/keyimages/V2.room.v2.beside.V2.png",
+      "width": 2400,
+      "height": 816,
+      "bytes": 3042266,
+      "sha256": "b96761c4dc0ea40861ab4dfb74d0882bb4af1f18cdecac84c8e0b27ee426c784"
+    }
+  },
+  "kept": {
+    "path": "out/gates/compare/V2.room.v2.beside.V2.jpg",
+    "bytes": 333430,
+    "sha256": "2fe058a1f6d5ddd5ec993af395e10fbbf891dad4796f037e12b03550b64030b6",
+    "from": "out/work/qa68f/keyimages/V2.room.v2.beside.V2.png",
+    "fromSha256": "b96761c4dc0ea40861ab4dfb74d0882bb4af1f18cdecac84c8e0b27ee426c784",
+    "how": "the sheet as a JPEG (ffmpeg -q:v 3), nothing else changed"
+  },
+  "still": {
+    "preset": "hand.before-draw",
+    "seed": 1987,
+    "frame": 0,
+    "tier": "film",
+    "format": "2720x1530"
+  }
+}

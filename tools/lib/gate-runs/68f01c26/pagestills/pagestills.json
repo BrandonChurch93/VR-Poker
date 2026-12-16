@@ -1,0 +1,149 @@
+{
+ "what": "kit/09-QA-GAUNTLET.md, row 16: a phone-width window and a browser without WebGL, each read and photographed",
+ "label": "MEASURED on this machine by tools/pagestills.mjs",
+ "when": "Dec 15, 2026, 12:25 PM MT",
+ "commit": "53c67ccb9",
+ "from": "this tree at 53c67ccb9, its dist as `npm run -s build` left it (Dec 15, 2026, 12:18 PM MT) and served from this machine: not the live address",
+ "liveAddress": false,
+ "machine": {
+  "host": "space-sandbox",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+  "cores": 4,
+  "memoryGb": 7.8,
+  "platform": "linux 6.1.155",
+  "node": "v20.20.2"
+ },
+ "browser": {
+  "path": "/home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+  "version": "Google Chrome for Testing 159.0.8154.6"
+ },
+ "lines": [
+  {
+   "state": "PASS",
+   "name": "the window is a phone-width window",
+   "words": "the window is 390 px wide; the page calls 820 px and under a phone's"
+  },
+  {
+   "state": "PASS",
+   "name": "the picture of the room and one sentence (a phone-width window)",
+   "words": "the picture is shown, and the one sentence under it: \"VR Poker is played in a VR headset or at a desktop computer with a mouse and keyboard.\""
+  },
+  {
+   "state": "PASS",
+   "name": "nothing that looks playable (a phone-width window)",
+   "words": "no button, link or field is shown, and the game's canvas is not shown"
+  },
+  {
+   "state": "PASS",
+   "name": "no error on screen (a phone-width window)",
+   "words": "no word of an error in what the page shows, and no error thrown in the page; 0 console lines of the kind \"error\""
+  },
+  {
+   "state": "PASS",
+   "name": "a still (a phone-width window)",
+   "words": "out/work/qa68f/pagestills/page.phone.png, 390x844; nobody has read it by eye"
+  },
+  {
+   "state": "PASS",
+   "name": "the window is a browser without WebGL",
+   "words": "the browser was started with --disable-3d-apis; in a blank page a canvas gives no context for \"webgl2\", \"webgl\" or \"experimental-webgl\""
+  },
+  {
+   "state": "PASS",
+   "name": "the picture of the room and one sentence (a browser without WebGL)",
+   "words": "the picture is shown, and the one sentence under it: \"This browser cannot draw the game, so try a current Chrome or Edge at a desktop, or the browser of a Meta Quest headset.\""
+  },
+  {
+   "state": "PASS",
+   "name": "nothing that looks playable (a browser without WebGL)",
+   "words": "no button, link or field is shown, and the game's canvas is not shown"
+  },
+  {
+   "state": "PASS",
+   "name": "no error on screen (a browser without WebGL)",
+   "words": "no word of an error in what the page shows, and no error thrown in the page; 1 console lines of the kind \"error\" (not on screen: error: VR Poker: This browser cannot draw the game: WebGL2 is not available.)"
+  },
+  {
+   "state": "PASS",
+   "name": "a still (a browser without WebGL)",
+   "words": "out/work/qa68f/pagestills/page.noWebgl.png, 1280x720; nobody has read it by eye"
+  }
+ ],
+ "last": "Page stills: PASS, 10 lines; the two stills are not read by eye.",
+ "views": [
+  {
+   "key": "phone",
+   "what": "a phone-width window",
+   "wantState": "phone",
+   "wantSentence": "VR Poker is played in a VR headset or at a desktop computer with a mouse and keyboard.",
+   "window": "390x844",
+   "browserArgs": [],
+   "premise": {
+    "ok": true,
+    "words": "the window is 390 px wide; the page calls 820 px and under a phone's"
+   },
+   "read": {
+    "state": "phone",
+    "picture": "still",
+    "say": "VR Poker is played in a VR headset or at a desktop computer with a mouse and keyboard.",
+    "sayShown": true,
+    "stillShown": true,
+    "stillSrc": "./lobby-still.png",
+    "canvasShown": false,
+    "controls": [],
+    "text": "VR Poker\n\nVR Poker is played in a VR headset or at a desktop computer with a mouse and keyboard.",
+    "title": "VR Poker",
+    "window": {
+     "width": 390,
+     "height": 844
+    }
+   },
+   "still": {
+    "file": "out/work/qa68f/pagestills/page.phone.png",
+    "width": 390,
+    "height": 844
+   },
+   "errors": [],
+   "console": []
+  },
+  {
+   "key": "noWebgl",
+   "what": "a browser without WebGL",
+   "wantState": "noWebgl",
+   "wantSentence": "This browser cannot draw the game, so try a current Chrome or Edge at a desktop, or the browser of a Meta Quest headset.",
+   "window": "1280x720",
+   "browserArgs": [
+    "--disable-3d-apis"
+   ],
+   "premise": {
+    "ok": true,
+    "words": "the browser was started with --disable-3d-apis; in a blank page a canvas gives no context for \"webgl2\", \"webgl\" or \"experimental-webgl\""
+   },
+   "read": {
+    "state": "noWebgl",
+    "picture": "still",
+    "say": "This browser cannot draw the game, so try a current Chrome or Edge at a desktop, or the browser of a Meta Quest headset.",
+    "sayShown": true,
+    "stillShown": true,
+    "stillSrc": "./lobby-still.png",
+    "canvasShown": false,
+    "controls": [],
+    "text": "VR Poker\n\nThis browser cannot draw the game, so try a current Chrome or Edge at a desktop, or the browser of a Meta Quest headset.",
+    "title": "VR Poker",
+    "window": {
+     "width": 1280,
+     "height": 720
+    }
+   },
+   "still": {
+    "file": "out/work/qa68f/pagestills/page.noWebgl.png",
+    "width": 1280,
+    "height": 720
+   },
+   "errors": [],
+   "console": [
+    "error: VR Poker: This browser cannot draw the game: WebGL2 is not available."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,177 @@
+{
+  "made": 4,
+  "agent": "lead",
+  "commit": "b7cf893f9+changes",
+  "code": {
+    "tools/keyimages.mjs": "5263cbcdf8c068eef00aff80b62befbdbbef4fc77732b96b51cb9cb6b65f7ccf",
+    "tools/lib/cli.mjs": "fd52153d0efd129196abd277b293598e9bded420839e83f0b5f01298b6156241"
+  },
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "what": "key images: one comparison image for each key of `keys`",
+  "preset": "hand.before-draw",
+  "seed": 1987,
+  "frame": 0,
+  "tier": "film",
+  "keptIn": "out/gates/compare",
+  "asked": 14,
+  "results": [
+    {
+      "key": "P1",
+      "view": "sal.sheet",
+      "shows": "Sal, front, side and back",
+      "format": "2400x1792",
+      "made": false,
+      "why": "Still failed: the page has no view named sal.sheet for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes",
+      "step": "still",
+      "seconds": 12.18620909
+    },
+    {
+      "key": "P2",
+      "view": "vince.sheet",
+      "shows": "Vince, front, side and back",
+      "format": "2400x1792",
+      "made": false,
+      "why": "Still failed: the page has no view named vince.sheet for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes",
+      "step": "still",
+      "seconds": 13.503045505
+    },
+    {
+      "key": "P3",
+      "view": "donnie.sheet",
+      "shows": "Donnie, front, side and back",
+      "format": "2400x1792",
+      "made": false,
+      "why": "Still failed: the page has no view named donnie.sheet for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes",
+      "step": "still",
+      "seconds": 15.988586992
+    },
+    {
+      "key": "F1",
+      "view": "sal.faces",
+      "shows": "Sal's face, four expressions",
+      "format": "2400x1792",
+      "made": false,
+      "why": "Still failed: the page has no view named sal.faces for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes",
+      "step": "still",
+      "seconds": 15.363733474
+    },
+    {
+      "key": "F2",
+      "view": "vince.faces",
+      "shows": "Vince's face, four expressions",
+      "format": "2400x1792",
+      "made": false,
+      "why": "Still failed: the page has no view named vince.faces for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes",
+      "step": "still",
+      "seconds": 15.92967168
+    },
+    {
+      "key": "F3",
+      "view": "donnie.faces",
+      "shows": "Donnie's face, four expressions",
+      "format": "2400x1792",
+      "made": false,
+      "why": "Still failed: the page has no view named donnie.faces for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes",
+      "step": "still",
+      "seconds": 15.796002338
+    },
+    {
+      "key": "L",
+      "view": "men.lineup",
+      "shows": "the three men side by side, for their heights",
+      "format": "2400x1792",
+      "made": false,
+      "why": "Still failed: the page has no view named men.lineup for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes",
+      "step": "still",
+      "seconds": 14.865715871
+    },
+    {
+      "key": "V1",
+      "view": "room.v1",
+      "shows": "the room from the seat, straight ahead to Sal",
+      "format": "2720x1530",
+      "made": true,
+      "file": "out/work/qa68f/keyimages/V1.room.v1.beside.V1.png",
+      "bytes": 3193248,
+      "kept": "out/gates/compare/V1.room.v1.beside.V1.jpg",
+      "seconds": 402.738474917,
+      "keptBytes": 405807
+    },
+    {
+      "key": "V2",
+      "view": "room.v2",
+      "shows": "the room from the seat, right, to Donnie and the side table",
+      "format": "2720x1530",
+      "made": true,
+      "file": "out/work/qa68f/keyimages/V2.room.v2.beside.V2.png",
+      "bytes": 3042266,
+      "kept": "out/gates/compare/V2.room.v2.beside.V2.jpg",
+      "seconds": 317.053950898,
+      "keptBytes": 333430
+    },
+    {
+      "key": "V3",
+      "view": "room.v3",
+      "shows": "the room from the seat, left, to Vince, the crate and the shelf",
+      "format": "2720x1530",
+      "made": true,
+      "file": "out/work/qa68f/keyimages/V3.room.v3.beside.V3.png",
+      "bytes": 2939087,
+      "kept": "out/gates/compare/V3.room.v3.beside.V3.jpg",
+      "seconds": 302.099595551,
+      "keptBytes": 308509
+    },
+    {
+      "key": "T",
+      "view": "table.top",
+      "shows": "the table and both side spots from above, drawn in code, with a numbered key",
+      "format": "2720x1530",
+      "made": true,
+      "file": "out/work/qa68f/keyimages/T.table.top.beside.T.png",
+      "bytes": 1409682,
+      "kept": "out/gates/compare/T.table.top.beside.T.jpg",
+      "seconds": 249.583085539,
+      "keptBytes": 320543
+    },
+    {
+      "key": "H3",
+      "view": "hands.h3",
+      "shows": "the player's hand: open, pinch, card fan, glass, cigar",
+      "format": "2752x1536",
+      "made": false,
+      "why": "Still failed: the page has no view named hands.h3 for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes",
+      "step": "still",
+      "seconds": 15.795879114
+    },
+    {
+      "key": "H4",
+      "view": "hands.h4",
+      "shows": "the player's hand: pushing a stack, roll, lighter, peanut, beer bottle",
+      "format": "2752x1536",
+      "made": false,
+      "why": "Still failed: the page has no view named hands.h4 for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes",
+      "step": "still",
+      "seconds": 15.425774053
+    },
+    {
+      "key": "H5",
+      "view": "hands.seat",
+      "shows": "both hands at the table from the seat",
+      "format": "2720x1530",
+      "made": false,
+      "why": "Still failed: the page has no view named hands.seat for this scene: it would be drawn from the player's eyes under that name. Its views: room.v1, room.v2, room.v3, table.top, table.player, and eyes",
+      "step": "still",
+      "seconds": 14.8314673
+    }
+  ],
+  "last": "Key images: 4 of 14 made; not made: P1, P2, P3, F1, F2, F3, L, H3, H4, H5."
+}
