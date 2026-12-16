@@ -117,7 +117,12 @@ export const sessionOff = async (page: BrowserPage, label: string) => {
   return { pumps, stopped: before.tick === after.tick, sit, ...after };
 };
 
-export async function openVisitor(label: string, seed: number, head: Pose) {
+/**
+ * `size` is the browser window's size. The emulator draws each eye half the window wide and the whole window
+ * high, so a smaller window is a smaller picture for the software renderer and nothing else. A window no wider than
+ * the page's phone width (ui.page.phoneMaxWidthPx) gets the phone's page, which has no "Sit down".
+ */
+export async function openVisitor(label: string, seed: number, head: Pose, size: { width: number; height: number } = { width: 1280, height: 720 }) {
   const port = await freePort();
   const server = await createServer({
     server: { port, strictPort: true, host: "127.0.0.1", hmr: false, watch: null },
@@ -135,7 +140,7 @@ export async function openVisitor(label: string, seed: number, head: Pose) {
   };
   try {
     await server.listen();
-    const opened = await launch({ width: 1280, height: 720 });
+    const opened = await launch({ width: size.width, height: size.height });
     browser = opened.browser;
     const page: BrowserPage = opened.page;
     page.setDefaultTimeout(120_000);

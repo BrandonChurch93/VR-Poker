@@ -76,58 +76,138 @@ describe("losing the emulated session before its first frame", () => {
   }, 300_000);
 });
 
+/**
+ * The drawing of the frames pumped so far is waited for: a WebGL2 fence on the page's own context, looked at
+ * between the page's tasks every few milliseconds until it is signaled. The emulator's pump hands a frame on as
+ * fast as the test calls it, and the software renderer behind it is slower: without a wait the frames of a whole
+ * farewell stand in the browser's graphics process all at once. No tick and no frame is left out, and nothing is
+ * read from the picture. A fence that is not signaled inside FENCE_LIMIT_MS fails the test in words.
+ */
+const FENCE_LIMIT_MS = 120_000;
+const fence = async (page: BrowserPage, label: string) => {
+  const r = await page.evaluate(async (limit) => {
+    const gl = (document.querySelector("canvas") as HTMLCanvasElement | null)?.getContext("webgl2") as WebGL2RenderingContext | null;
+    if (!gl || gl.isContextLost()) return { signaled: false, ms: 0, why: "no WebGL2 context to wait on" };
+    const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!sync) return { signaled: false, ms: 0, why: "fenceSync gave no fence" };
+    gl.flush();
+    const t0 = performance.now();
+    // A fence is never seen signaled in the task that made it: every look is in a task of its own.
+    for (;;) {
+      await new Promise<void>((done) => setTimeout(done, 4));
+      const signaled = gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.SIGNALED;
+      const ms = performance.now() - t0;
+      if (signaled || ms > limit) {
+        gl.deleteSync(sync);
+        return { signaled, ms, why: signaled ? "" : `not signaled in ${Math.round(ms)} ms` };
+      }
+    }
+  }, FENCE_LIMIT_MS);
+  if (!r.signaled) throw new Error(`${label}: the drawing of the pumped frames was not waited out: ${r.why}`);
+  return r.ms;
+};
+
+/** The ticks played in one call of the page before the drawing is waited for: the most frames playTo has in flight. */
+const CHUNK_TICKS = 25;
+/**
+ * The window of the two whole farewells below, and of nothing else: 832 x 156, so each eye is drawn 416 x 156
+ * (64,896 pixels an eye; at the helpers' 1280 x 720 an eye is 640 x 720). MEASURED in this workspace, Dec 16 2026,
+ * software renderer, 30 session frames each: 3.2 s a frame at 1280 x 720, 0.71 s at 832 x 156. About 870 frames
+ * stand in the first case. AT THE FULL SIZE THESE TWO CASES ARE NOT RUN: 870 frames at 3.2 s is about 2,800 s, a
+ * sum and not a run, against the case's 900 s. The width stays above the page's phone width (820): a narrower
+ * window has no "Sit down". The cases before the first frame above keep the helpers' full size.
+ * THIS IS A TEST OF THE LOGIC: the bars are ticks and counts. It says nothing of the picture at any size, and
+ * nothing of how fast a real headset draws.
+ */
+const FAREWELL_WINDOW = { width: 832, height: 156 };
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * Plays on, one tick and one frame of the session at a time, to the first tick that `until` names (the leaving read
  * by the game, or the night's end) or to the cap. `early` counts the ticks of the farewell (the night left, not yet
  * over) on which the session was off, the player stood, the page was not the seated page, or the memory was written.
+ * The ticks are played CHUNK_TICKS to a call, every tick and every frame of them, with the same counts carried
+ * from call to call; between two calls the drawing is waited for (`fence`). `fences` and `fenceMs` say how often
+ * and how long, `wallMs` how long the whole road took: measures, not bars.
  */
-const playTo = (page: BrowserPage, until: "nightOver" | "over", cap: number, extra = 0) =>
-  page.evaluate(
-    ([to, n, more]) => {
-      const v = (window as any).vrPoker;
-      const e = (window as any).vrPokerEmulator;
-      const sets = () => (window as any).__sets as number;
-      const out = { from: v.state().tick as number, to: -1, nightOverAt: -1, overAt: -1, ticks: 0, frames: 0, lostTicks: 0, early: 0, setsBefore: sets(), setsAfter: -1, onAtEnd: false, seatedAtEnd: false };
-      let left = -1;
-      for (let i = 0; i < (n as number) && left !== 0; i++) {
-        const r = e.play(1);
-        out.ticks += r.to - r.from;
-        out.frames += r.frames;
-        out.lostTicks += r.lostTicks;
-        const w = v.state();
-        const h = v.headset.state();
-        if (out.nightOverAt < 0 && w.game.view?.nightOver) out.nightOverAt = w.tick;
-        if (out.overAt < 0 && w.game.over) out.overAt = w.tick;
-        if (w.game.view?.nightOver && !w.game.over && (!h.presenting || !v.seated() || document.body.dataset.page !== "seated" || sets() !== out.setsBefore)) out.early++;
-        if (left > 0) left--;
-        else if (to === "over" ? w.game.over : !!w.game.view?.nightOver) left = more as number;
-        // Read in the same call as the last step: the session's next frame has not come yet.
-        out.onAtEnd = h.presenting;
-        out.seatedAtEnd = v.seated();
-      }
-      out.to = v.state().tick;
-      out.setsAfter = sets();
-      return out;
-    },
-    [until, cap, extra] as const,
-  );
+interface Road { from: number; to: number; nightOverAt: number; overAt: number; ticks: number; frames: number; lostTicks: number; early: number; setsBefore: number; setsAfter: number; onAtEnd: boolean; seatedAtEnd: boolean }
+const playTo = async (page: BrowserPage, until: "nightOver" | "over", cap: number, extra = 0) => {
+  const t0 = Date.now();
+  let out: Road | null = null;
+  let left = -1;
+  let asked = 0;
+  let fences = 0;
+  let fenceMs = 0;
+  let maxFenceMs = 0;
+  const wait = async () => {
+    const ms = await fence(page, `playTo ${until}, ${asked} ticks asked`);
+    fences++;
+    fenceMs += ms;
+    maxFenceMs = Math.max(maxFenceMs, ms);
+  };
+  while (asked < cap && left !== 0) {
+    const n = Math.min(CHUNK_TICKS, cap - asked);
+    const r: { out: Road; left: number } = await page.evaluate(
+      ([to, count, more, carried, leftIn]) => {
+        const v = (window as any).vrPoker;
+        const e = (window as any).vrPokerEmulator;
+        const sets = () => (window as any).__sets as number;
+        const out: Road = carried ?? { from: v.state().tick as number, to: -1, nightOverAt: -1, overAt: -1, ticks: 0, frames: 0, lostTicks: 0, early: 0, setsBefore: sets(), setsAfter: -1, onAtEnd: false, seatedAtEnd: false };
+        let left = leftIn as number;
+        for (let i = 0; i < (count as number) && left !== 0; i++) {
+          const r = e.play(1);
+          out.ticks += r.to - r.from;
+          out.frames += r.frames;
+          out.lostTicks += r.lostTicks;
+          const w = v.state();
+          const h = v.headset.state();
+          if (out.nightOverAt < 0 && w.game.view?.nightOver) out.nightOverAt = w.tick;
+          if (out.overAt < 0 && w.game.over) out.overAt = w.tick;
+          if (w.game.view?.nightOver && !w.game.over && (!h.presenting || !v.seated() || document.body.dataset.page !== "seated" || sets() !== out.setsBefore)) out.early++;
+          if (left > 0) left--;
+          else if (to === "over" ? w.game.over : !!w.game.view?.nightOver) left = more as number;
+          // Read in the same call as the last step: the session's next frame has not come yet.
+          out.onAtEnd = h.presenting;
+          out.seatedAtEnd = v.seated();
+        }
+        // Read in the same call as the last step of every call: the last call's are the road's.
+        out.to = v.state().tick;
+        out.setsAfter = sets();
+        return { out, left };
+      },
+      [until, n, extra, out, left] as const,
+    );
+    out = r.out;
+    left = r.left;
+    asked += n;
+    await wait();
+  }
+  if (!out) throw new Error(`playTo ${until}: no tick was asked for (cap ${cap})`);
+  return { ...out, chunkTicks: CHUNK_TICKS, fences, fenceMs: Math.round(fenceMs), maxFenceMs: Math.round(maxFenceMs), wallMs: Date.now() - t0 };
+};
 
-describe("the night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset)", () => {
+describe("the night's end in a session of the WebXR emulator (Quest 3 profile; the emulator is not a headset): the logic only, each eye drawn 416 x 156, the picture not judged", () => {
   let page: BrowserPage;
   let consoleLines: string[] = [];
   let close: (() => Promise<void>) | undefined;
 
   beforeAll(async () => {
-    ({ page, consoleLines, close } = await openVisitor("the night's end in a session, setup", SEED, { p: [0, 1.5, 0], q: [0, 0, 0, 1] }));
+    ({ page, consoleLines, close } = await openVisitor("the night's end in a session, setup", SEED, { p: [0, 1.5, 0], q: [0, 0, 0, 1] }, FAREWELL_WINDOW));
   }, 300_000);
   afterAll(async () => { await close?.(); });
 
   it("left by the watch: the session stays on through the farewell, the night is kept once at its end, then the session ends; Sit down again is a fresh night in a new session", async () => {
     const first = await sitInSession(page, "night 1");
     expect(first).toMatchObject({ seed: SEED, nightNumber: 1, nights: 0, over: false, nightOver: false, sets: 0, stored: null });
+    const drawn = await page.evaluate(() => {
+      const c = document.querySelector("canvas") as HTMLCanvasElement;
+      return { window: [innerWidth, innerHeight], canvas: [c.width, c.height] };
+    });
+    console.log(`MEASURED the emulator, not a headset: the farewells are drawn in a window of ${drawn.window.join(" x ")}, the canvas ${drawn.canvas.join(" x ")}, each eye half its width`);
+    expect(drawn.window).toEqual([FAREWELL_WINDOW.width, FAREWELL_WINDOW.height]);
     const warm = await page.evaluate(() => (window as any).vrPokerEmulator.play(40));
     expect(warm.frames).toBe(40);
+    await fence(page, "night 1, the 40 warm frames");
 
     // The watch's leave. To the night's end: a frame of the session on every tick, and nothing early.
     await page.evaluate(() => (window as any).vrPoker.press("watch.leave"));
@@ -152,6 +232,7 @@ describe("the night's end in a session of the WebXR emulator (Quest 3 profile; t
     expect(second).toMatchObject({ seed: SEED, nightNumber: 2, nights: 1, over: false, nightOver: false, sets: 1, stored: 1 });
     expect(second.tick).toBeLessThan(farewell.from);
     const more = await page.evaluate(() => (window as any).vrPokerEmulator.play(20));
+    await fence(page, "night 2, its 20 frames");
     expect(more.frames).toBe(20);
     expect(more.to - more.from).toBe(20);
     expect(more.from).toBeLessThan(farewell.from);
@@ -169,6 +250,7 @@ describe("the night's end in a session of the WebXR emulator (Quest 3 profile; t
     const sat = await sitInSession(page, "the night in progress");
     expect(sat.over).toBe(false);
     await page.evaluate(() => (window as any).vrPokerEmulator.play(20));
+    await fence(page, "the night in progress, its 20 frames");
     const before = await saved(page);
     expect(sat.nightNumber).toBe(sat.nights + 1);
     await page.evaluate(() => (window as any).vrPoker.press("watch.leave"));
