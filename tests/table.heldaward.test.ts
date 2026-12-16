@@ -580,4 +580,101 @@ describe("a piece of the pot in the player's hand when the pot is paid (B9092)",
     expect(fromHome * 1000).toBeLessThanOrEqual(120);
     expect([held.data.potWait, held.data.potLand, held.data.potHeld, held.data.potGoes, held.data.potThen]).toEqual([undefined, undefined, undefined, undefined, undefined]);
   });
+
+  // THE SOURCE LOSES THE HAND (the lead's B9139, Dec 16, 2026: "test the held award on lost tracking in addition to the
+  // split/throw cases"; B9135: "Preserve the held cash and the user's ability to stop holding in normal and interrupted
+  // use"). index.ts: a hand the source has lost (`tracked` false on the tick it holds nothing any more) lets go with no
+  // speed (B8064). Here the table's own input says so, as tests/table.glassthrow does; what the hands unit itself does
+  // on a lost hand (src/hands/system.ts, stepHand) is NOT read here.
+  /** The hand is lost on this tick: it holds nothing any more and the source says it is not tracked. */
+  const lose = (n: ReturnType<typeof night>) => { n.world.hands.left.tracked = false; n.hand(null, null); };
+  /** Runs `ticks` ticks after a let go at `at`: counts off, ticks not `seat`'s by count, farthest in the flat from `at` while it is free in the air, the tick it lies, the tick it is sent on, the tick on the floor. */
+  const afterLost = (n: ReturnType<typeof night>, t: Thing, at: Vec3, ticks: number, seat: string, sameAs: () => boolean, backAt = -1) => {
+    let off = 0, notHis = 0, flat = 0, lies = -1, goes = -1, floorAt = -1, regrip = 0, flat6 = 0, hit = "nothing", hitAt = -1, fell = 0;
+    const F = n.now();
+    for (let k = 0; k < ticks; k++) {
+      if (k === backAt) n.world.hands.left.tracked = true;
+      n.step();
+      if (!sameAs()) off++;
+      if (t.owner !== seat || moneySpotOf(t) !== "pile") notHis++;
+      if (t.heldBy !== null) regrip++;
+      if (t.where === "air" && t.data.path !== true) flat = Math.max(flat, Math.hypot(t.p[0] - at[0], t.p[2] - at[2]));
+      // Its first 6 ticks (it falls 49 mm in them and meets nothing): with no speed it has not moved in the flat.
+      if (k < 6) flat6 = Math.max(flat6, Math.hypot(t.p[0] - at[0], t.p[2] - at[2]));
+      // What it comes down on: the first tick it no longer falls faster, the nearest other thing in the flat.
+      if (hitAt < 0 && k > 0 && t.v[1] > fell) { hitAt = k; const o = n.world.things.list.filter((g) => g !== t && g.where === "table").map((g) => ({ g, d: Math.hypot(g.p[0] - t.p[0], g.p[2] - t.p[2]) })).sort((x, y) => x.d - y.d)[0]; if (o) hit = `${o.g.id} (${o.g.kind}, ${(o.d * 1000).toFixed(0)} mm off in the flat, its centre ${((t.p[1] - o.g.p[1]) * 1000).toFixed(0)} mm under this one's)`; }
+      fell = t.v[1];
+      if (floorAt < 0 && t.where === "floor") floorAt = n.now() - 1 - F;
+      if (lies < 0 && lying(t)) lies = n.now() - 1 - F;
+      if (lies >= 0 && goes < 0 && t.data.path === true) goes = n.now() - 1 - F;
+    }
+    return { off, notHis, flat, lies, goes, floorAt, regrip, flat6, hit, hitAt };
+  };
+
+  it("Q. the source loses the hand while it moves with the held stack at 2.4 m/s (P's swing): it is let go with no speed and does not fly; Vince's by count on every tick; it comes to rest and goes on to Vince's pile; the hand comes back 30 ticks later and has nothing; no mark is left", () => {
+    const { n, held, on } = heldAtAward();
+    const from = n.gripNow();
+    for (let k = 1; k <= 6; k++) { n.hand([from[0], from[1], from[2] + 0.04 * k], held.id); n.step(); }
+    const at = n.gripNow();
+    lose(n);
+    const r = afterLost(n, held, at, 1500, WINNER, () => { const c = n.counts(); return c.you === on.you && c.win === on.win && c.pot === on.pot; }, 30);
+    const fromHome = nearestOf(n, held, WINNER);
+    console.log(`HELDAWARD Q: ${held.id}, the hand lost at ${mm(at)} while moving 2.4 m/s; in the flat over its first 6 ticks ${(r.flat6 * 1000).toFixed(1)} mm, over all its free ticks ${(r.flat * 1000).toFixed(0)} mm (P, thrown: over 100), it stops falling +${r.hitAt} over ${r.hit}; lies +${r.lies}, sent on +${r.goes}, on the floor ${r.floorAt < 0 ? "never" : `+${r.floorAt}`}; ticks in a hand again ${r.regrip}; counts off ${r.off}, not Vince's ${r.notHis}; at the end lying ${lying(held)} at ${mm(held.p)}, ${(fromHome * 1000).toFixed(0)} mm from the nearest of Vince's; tracked again ${n.world.hands.left.tracked}`);
+    expect(r.flat6 * 1000, "no speed at the let go: mm in the flat over its first 6 ticks").toBeLessThanOrEqual(1);
+    expect(r.flat * 1000, "not thrown: mm in the flat over all its free ticks (P, thrown, goes over 100)").toBeLessThan(100);
+    expect([r.off, r.notHis, r.regrip]).toEqual([0, 0, 0]);
+    expect(r.lies).toBeGreaterThanOrEqual(0);
+    expect(r.goes).toBeGreaterThan(r.lies);
+    expect(lying(held)).toBe(true);
+    expect(fromHome * 1000).toBeLessThanOrEqual(120);
+    expect([held.data.potWait, held.data.potLand, held.data.potHeld, held.data.potGoes, held.data.potThen]).toEqual([undefined, undefined, undefined, undefined, undefined]);
+  });
+
+  it("R. the source loses the hand while it is still with the held stack over the line, and never finds it again: the same, from where it was", () => {
+    const { n, held, on } = heldAtAward();
+    const r0 = run(n, held, 60, on);
+    const at = n.gripNow();
+    lose(n);
+    const r = afterLost(n, held, at, 900, WINNER, () => { const c = n.counts(); return c.you === on.you && c.win === on.win && c.pot === on.pot; });
+    const fromHome = nearestOf(n, held, WINNER);
+    console.log(`HELDAWARD R: ${held.id}, the hand lost at ${mm(at)}, still, after 60 ticks held (not in his hand ${r0.notHeld}); in the flat over its first 6 ticks ${(r.flat6 * 1000).toFixed(1)} mm, over all its free ticks ${(r.flat * 1000).toFixed(0)} mm, it stops falling +${r.hitAt} over ${r.hit}; lies +${r.lies}, sent on +${r.goes}, on the floor ${r.floorAt < 0 ? "never" : `+${r.floorAt}`}; in a hand again ${r.regrip}; counts off ${r.off}, not Vince's ${r.notHis}; at the end lying ${lying(held)} at ${mm(held.p)}, ${(fromHome * 1000).toFixed(0)} mm from the nearest of Vince's`);
+    expect([r0.notHeld, r0.off]).toEqual([0, 0]);
+    expect(r.flat6 * 1000, "no speed at the let go: mm in the flat over its first 6 ticks").toBeLessThanOrEqual(1);
+    expect(r.flat * 1000, "not thrown: mm in the flat over all its free ticks (P, thrown, goes over 100)").toBeLessThan(100);
+    expect([r.off, r.notHis, r.regrip]).toEqual([0, 0, 0]);
+    expect(r.goes).toBeGreaterThan(r.lies);
+    expect(lying(held)).toBe(true);
+    expect(fromHome * 1000).toBeLessThanOrEqual(120);
+    expect([held.data.potWait, held.data.potLand, held.data.potHeld, held.data.potGoes, held.data.potThen]).toEqual([undefined, undefined, undefined, undefined, undefined]);
+  });
+
+  it("S. K's stack (of Vince's call that waits, Donnie's since the pot was pushed, caught in the air), and the source loses the hand while it carries it at 2.4 m/s: let go with no speed, Donnie's by count on every tick, it comes to rest and goes on to Donnie's pile; no mark is left", () => {
+    const { n, t } = callThatWaits();
+    const before = all(n);
+    const sent = potTo(n.world.things, OTHER, before.pot, n.now(), clock);
+    const on = all(n);
+    n.hand([t.p[0], t.p[1], t.p[2]], t.id);
+    n.step();
+    n.step();
+    const caught = [t.heldBy, t.where, t.owner];
+    let off = 0, notHeld = 0;
+    for (let k = 0; k < 60; k++) { n.step(); if (!same(all(n), on)) off++; if (t.heldBy !== "left") notHeld++; }
+    const from = n.gripNow();
+    for (let k = 1; k <= 6; k++) { n.hand([from[0], from[1], from[2] + 0.04 * k], t.id); n.step(); if (!same(all(n), on)) off++; if (t.heldBy !== "left") notHeld++; }
+    const at = n.gripNow();
+    lose(n);
+    const r = afterLost(n, t, at, 1500, OTHER, () => same(all(n), on), 30);
+    const fromHome = nearDonnie(n, t);
+    console.log(`HELDAWARD S: the pot of ${before.pot} to Donnie sent ${sent}; ${t.id} caught ${caught.join(", ")}; held 66 ticks (not in his hand ${notHeld}, counts off ${off}); the hand lost at ${mm(at)} while moving 2.4 m/s; in the flat over its first 6 ticks ${(r.flat6 * 1000).toFixed(1)} mm, over all its free ticks ${(r.flat * 1000).toFixed(0)} mm, it stops falling +${r.hitAt} over ${r.hit}; lies +${r.lies}, sent on +${r.goes}, on the floor ${r.floorAt < 0 ? "never" : `+${r.floorAt}`}; in a hand again ${r.regrip}; counts off ${r.off}, not Donnie's ${r.notHis}; at the end lying ${lying(t)} at ${mm(t.p)}, ${(fromHome * 1000).toFixed(0)} mm from the nearest of Donnie's`);
+    expect(sent).toBe(before.pot);
+    expect(caught).toEqual(["left", "hand", OTHER]);
+    expect([off, notHeld]).toEqual([0, 0]);
+    expect(r.flat6 * 1000, "no speed at the let go: mm in the flat over its first 6 ticks").toBeLessThanOrEqual(1);
+    expect(r.flat * 1000, "not thrown: mm in the flat over all its free ticks (P, thrown, goes over 100)").toBeLessThan(100);
+    expect([r.off, r.notHis, r.regrip]).toEqual([0, 0, 0]);
+    expect(r.goes).toBeGreaterThan(r.lies);
+    expect(lying(t)).toBe(true);
+    expect(fromHome * 1000).toBeLessThanOrEqual(120);
+    expect([t.data.potWait, t.data.potLand, t.data.potHeld, t.data.potGoes, t.data.potThen]).toEqual([undefined, undefined, undefined, undefined, undefined]);
+  });
 });
