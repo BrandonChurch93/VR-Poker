@@ -228,6 +228,8 @@ interface Track {
   hand: THREE.Matrix4[];
   /** In the hand's own frame, by finger: the middle of its pad on every step. */
   pad: Map<string, THREE.Vector3[]>;
+  /** Depth of each posed finger below the middle of its own pad. */
+  depth: Map<string, number[]>;
   /** By grab. */
   grabs: Grab[];
   /** On every step: how far under the hand's joint the lowest point of the five pads is, metres (negative: under). */
@@ -469,7 +471,7 @@ export const makeReach = (
   for (const name of names) {
     const steps = man.clips.get(name)!.steps;
     const pairs = PUSH_STEPS[name]!;
-    const track: Track = { steps, pairs, hand: [], pad: new Map(fingers.map((f) => [f, []])), grabs: [], low: [], tail: 1 };
+    const track: Track = { steps, pairs, hand: [], pad: new Map(fingers.map((f) => [f, []])), depth: new Map(fingers.map((f) => [f, []])), grabs: [], low: [], tail: 1 };
     const middle = new Map<string, THREE.Vector3>();
     const low = new Map<string, number>();
     for (let s = 0; s < steps; s++) {
@@ -493,6 +495,7 @@ export const makeReach = (
         sum.multiplyScalar(1 / list.length);
         middle.set(finger, sum.clone());
         low.set(finger, lowest);
+        track.depth.get(finger)!.push(sum.y - lowest);
         track.pad.get(finger)!.push(sum.applyMatrix4(inHand));
       }
       track.low.push(Math.min(...low.values()) - hand.getWorldPosition(_a).y);
@@ -583,6 +586,8 @@ export const makeReach = (
   const gA = new THREE.Vector3();
   const gB = new THREE.Vector3();
   const tAB = new THREE.Quaternion();
+  const release = new THREE.Vector3();
+  const shove = new THREE.Vector3();
   const pot = placeOf("pot").at;
   /**
    * The same with the shove. Up to a grab's touch: as `reachAt`. On the step of its let go: the clip's own
@@ -598,15 +603,37 @@ export const makeReach = (
     const q = sh.pair;
     const takes = Number.isFinite(tops[q]);
     const [touch, letGo] = track.pairs[q]!;
-    if (!takes || s <= touch || s >= letGo) {
+    const reserve = seat === "Donnie" && wheres[q] && takes;
+    if (!takes || s <= touch || (s >= letGo && !reserve)) {
       reachAt(track, s, q, takes ? sh.to : 0, takes ? tops[q]! : 0, wheres[q] ?? null, grip_, turn);
       return;
     }
     reachAt(track, touch, q, 1, tops[q]!, wheres[q] ?? null, gA, tAB);
     reachAt(track, letGo, q, 0, tops[q]!, wheres[q] ?? null, gB, tAB);
-    const far = Math.hypot(pot[0] - gB.x, pot[1] - gB.z) || 1;
-    gB.x -= ((pot[0] - gB.x) / far) * REACH.shoveM;
-    gB.z -= ((pot[1] - gB.z) / far) * REACH.shoveM;
+    // The reserve pile can be more than a full carry from his authored
+    // shove. Release earlier along that line, not earlier on the clock.
+    release.copy(gB);
+    const before = letGo - 1 - touch;
+    shove.set(pot[0] - gB.x, 0, pot[1] - gB.z).normalize().multiplyScalar(REACH.shoveM);
+    gB.sub(shove);
+    if (reserve && before > 0 && gA.distanceTo(gB) > before * REACH.stepMostM) {
+      // Spend the vertical part first: a shorter carry must still come
+      // down to the original release height. Leave room for the moving pad.
+      const flat = Math.sqrt(Math.max(0, (before * REACH.shoveM) ** 2 - (gB.y - gA.y) ** 2));
+      const along = flat / Math.hypot(gB.x - gA.x, gB.z - gA.z);
+      gB.x = gA.x + (gB.x - gA.x) * along;
+      gB.z = gA.z + (gB.z - gA.z) * along;
+      if (s >= letGo) {
+        shove.set(pot[0] - gB.x, 0, pot[1] - gB.z).normalize().multiplyScalar(REACH.shoveM);
+        gB.add(shove).sub(release);
+        reachAt(track, s, q, 0, 0, null, grip_, turn);
+        grip_.add(gB);
+        return;
+      }
+    } else if (s >= letGo) {
+      reachAt(track, s, q, 0, 0, null, grip_, turn);
+      return;
+    }
     gA.lerp(gB, letGo - 1 > touch ? (s - touch) / (letGo - 1 - touch) : 1);
     // The turn of this step, and the felt under it.
     reachAt(track, s, q, sh.to, tops[q]!, wheres[q] ?? null, grip_, turn);
@@ -739,6 +766,34 @@ export const makeReach = (
   const gF = new THREE.Vector3();
   const wF = new THREE.Vector3();
   const tF = new THREE.Quaternion();
+  // Swing the right clavicle about its own joint on a reach beyond the
+  // two-bone arm. The angle is the least that puts the wrist in range at
+  // touch, eased in along the approach and unwound through the carry.
+  const shoulder = bone("shoulder_R");
+  // A single reserve pile lies under the second finger, not under whichever
+  // of the two fingers hangs lower. Account for its changing curl relative
+  // to the hold. The stamped touch and the giver's clock stay unchanged.
+  const reserveLift = (track: Track, step: number) => {
+    const grab = track.grabs[0]!;
+    const finger = grab.fingers[1];
+    const touch = track.pairs[0]![0];
+    const at = track.hand[touch]!;
+    const depth = grab.underM + _a.copy(track.pad.get(finger)![touch]!).applyMatrix4(at).y - _b.copy(grab.grip).applyMatrix4(at).y;
+    return track.depth.get(finger)![step]! - depth;
+  };
+  const brace = (goal: THREE.Vector3, share: number) => {
+    if (!shoulder || share <= 0) return;
+    const pivot = shoulder.getWorldPosition(new THREE.Vector3());
+    const joint = upper.getWorldPosition(new THREE.Vector3());
+    const elbow = fore.getWorldPosition(new THREE.Vector3());
+    const arm = (joint.distanceTo(elbow) + elbow.distanceTo(hand.getWorldPosition(new THREE.Vector3()))) * REACH.stretchMost;
+    if (joint.distanceTo(goal) <= arm) return;
+    const ray = goal.clone().sub(pivot);
+    joint.sub(pivot);
+    const cos = (joint.lengthSq() + ray.lengthSq() - arm * arm) / (2 * joint.length() * ray.length());
+    const angle = joint.angleTo(ray) - Math.acos(THREE.MathUtils.clamp(cos, -1, 1));
+    turnInRoom(shoulder, new THREE.Quaternion().setFromAxisAngle(joint.cross(ray).normalize(), angle * share));
+  };
   /** The wrist's joint and the hand's turn at the clip's first touch, the reach whole: the grip hangs on the hand as in the hand's own frame, turned with it. */
   const wristAtFirst = (track: Track, tops: readonly number[], wheres: readonly Where[], out: THREE.Vector3, turn: THREE.Quaternion): void => {
     const first = track.pairs[0]![0];
@@ -1612,7 +1667,19 @@ export const makeReach = (
       // The wrist at the first touch, the reach whole; then as far along the straight way to it from where it
       // was as the steps drawn are of the steps there are: the same length on every step.
       wristAtFirst(track, tops, wheres, wrist, t0);
-      const along = (now.step - came.step + 1) / (first - came.step + 1);
+      const count = first - came.step + 1;
+      let along = (now.step - came.step + 1) / count;
+      // When the look changes on entry, the sampled turn is already the
+      // new one. Leave one share of the start allowance on the first
+      // stride and pay it back evenly over the other strides by touch.
+      if (seat === "Donnie" && wheres[0] && s.lookSince === s.actionSince && came.step === 0) {
+        const length = cameWrist.distanceTo(wrist);
+        if (length > REACH.startM) along -= (1 - along) * REACH.startM / ((count - 1) * length);
+      }
+      if (seat === "Donnie" && wheres[0]) {
+        wrist.y += reserveLift(track, track.pairs[0]![0]);
+        brace(wrist, along);
+      }
       wrist.lerpVectors(cameWrist, wrist, along);
       t0.copy(qNow.copy(cameTurn).slerp(t0, along));
       // Over the table the wrist's joint is kept over the felt's top.
@@ -1642,6 +1709,15 @@ export const makeReach = (
       wrist.add(_a.sub(wNow));
       t0.multiply(qNow.invert()).multiply(qClip);
     }
+    if (seat === "Donnie" && wheres[0] && step <= track.pairs[0]![1]) {
+      const [touch, end] = track.pairs[0]!;
+      if (step >= touch) {
+        wrist.y += reserveLift(track, step);
+        wristAtFirst(track, tops, wheres, wF, tF);
+        wF.y += reserveLift(track, touch);
+        brace(wF, (end - step) / (end - touch));
+      }
+    }
     const shortM = solveArm(upper, fore, hand, wrist, t0);
     return { share: shares.abs, shortM, late };
   };
@@ -1661,8 +1737,9 @@ export const makeReach = (
     const late = lateOn(track, topOfMove(move)).late;
     const touch = Math.max(move.first, move.actionSince + (touchStep + late) * k);
     const letGo = Math.max(touch, move.actionSince + (letGoStep + late) * k);
-    const tops = track.pairs.map((_, q) => (q === pair ? top : NaN));
-    const wheres = track.pairs.map((_, q) => (q === pair ? where : null));
+    const stamp = seat === "Donnie" && where ? topOfMove(move) : null;
+    const tops = track.pairs.map((_, q) => (q === pair ? stamp?.[1] ?? top : NaN));
+    const wheres = track.pairs.map((_, q) => (q === pair ? stamp ? elsewhere(stamp[0], stamp[2]) : where : null));
     /** The pad over the stack's pile on a whole step, the reach whole. */
     const padAt = (step: number, out: THREE.Vector3): THREE.Vector3 => {
       wantAt(track, step, tops, wheres, g1, t1);
