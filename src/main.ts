@@ -231,6 +231,14 @@ const makeStage = (): Api => {
       window.addEventListener("keyup", (e) => {
         if (held.delete(e.code)) api.mouse({ type: "key", code: e.code, down: false });
       });
+      // The page loses the keyboard with a key down (another window, another tab): no keyup comes, so every held key
+      // of the mouse hands is let go here (a held lean sits back, a held tip rights itself).
+      const letGoAll = () => {
+        for (const code of held) api.mouse({ type: "key", code, down: false });
+        held.clear();
+      };
+      window.addEventListener("blur", letGoAll);
+      document.addEventListener("visibilitychange", () => void (document.hidden && letGoAll()));
       if (mode === "live") {
         // The mouse hands: the pointer over the picture, -1 to 1 across and -1 (bottom) to 1 (top).
         const point = (e: PointerEvent | WheelEvent) => {

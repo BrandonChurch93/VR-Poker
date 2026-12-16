@@ -28,7 +28,13 @@ const CARRIED_SHARE = 0.5;
 const NIGHTS: readonly { preset: string; seed: number }[] = [
   { preset: "night.first", seed: 2 },
   { preset: "night.later", seed: 1987 },
+  // A stack slid back from under three (potTo chose it by its id): they lay on over the gap, tick 48064 on.
+  { preset: "night.first", seed: 5 },
+  // Donnie held 80 stacks, 40 to a pile, 240 mm (before the reserve piles of layout.ts, RESERVE).
+  { preset: "night.first", seed: 9 },
 ];
+/** The most stacks one pile may hold at rest in these nights: 150 mm of stacks (before the reserve piles: 40 stacks, 240 mm). */
+const PILE_MOST = 25;
 
 /** The area two convex outlines share, m2 (the first cut by each edge of the second). */
 const shared = (a: readonly Flat[], b: readonly Flat[]): number => {
@@ -79,13 +85,17 @@ interface Read {
   halfAir: Map<string, { ticks: number; first: number; share: number; kind: string }>;
   manTicks: number;
   seconds: number;
+  /** The most stacks at rest in one pile of one seat, which pile, and the most on the reserve piles. */
+  most: number;
+  mostOf: string;
+  reserve: number;
 }
 
 const readNight = async (preset: string, seed: number): Promise<Read> => {
   const t0 = Date.now();
   const n = startNight({ preset, seed, mode: "capture", autoplay: true });
   const world: World = n.engine.world;
-  const r: Read = { ticks: 0, inPairs: new Map(), inAir: new Map(), halfAir: new Map(), manTicks: 0, seconds: 0 };
+  const r: Read = { ticks: 0, inPairs: new Map(), inAir: new Map(), halfAir: new Map(), manTicks: 0, seconds: 0, most: 0, mostOf: "", reserve: 0 };
   const half = kindOf("stack").size[1] / 2;
   const STACK_SIZE = kindOf("stack").size;
   for (let i = 0; i < 400000 && !world.game.over; i++) {
@@ -95,6 +105,18 @@ const readNight = async (preset: string, seed: number): Promise<Read> => {
     const stacks = flats.filter((t) => t.kind === "stack");
     for (const t of world.things.list) if (t.kind === "stack" && t.where === "man") r.manTicks += 1;
     if (stacks.length === 0) continue;
+    if (r.ticks % 20 === 0) {
+      const piles = new Map<string, number>();
+      let onReserve = 0;
+      for (const s of stacks) {
+        if (s.data.spot !== "pile" || typeof s.owner !== "string") continue;
+        const k = `${s.owner}'s pile ${String(s.data.pile)}`;
+        piles.set(k, (piles.get(k) ?? 0) + 1);
+        if (Number(s.data.pile) >= 2) onReserve += 1;
+      }
+      for (const [k, v] of piles) if (v > r.most) { r.most = v; r.mostOf = `${k} at tick ${world.tick}`; }
+      r.reserve = Math.max(r.reserve, onReserve);
+    }
     const outline = new Map<Thing, Flat[]>();
     const of = (t: Thing): Flat[] => {
       let o = outline.get(t);
@@ -117,17 +139,19 @@ const readNight = async (preset: string, seed: number): Promise<Read> => {
       }
       // in the air
       const under = s.p[1] - half;
-      let top = TABLE.feltY;
+      // What it lies on with nothing under it: the felt, or the rail's top for a reserve pile (wholly on the rail, the row above).
+      const groundY = TABLE.feltY + (Math.hypot(s.p[0], s.p[2]) > TABLE.feltRadius ? TABLE.railRise : 0);
+      let top = groundY;
       let carried = 0;
       for (const g of flats) {
         if (g === s || Math.hypot(s.p[0] - g.p[0], s.p[2] - g.p[2]) > 0.2) continue;
         const gTop = g.p[1] + kindOf(g.kind).size[1] / 2;
-        if (gTop <= TABLE.feltY || gTop > under + HEIGHT_SHARED_M) continue;
+        if (gTop <= groundY || gTop > under + HEIGHT_SHARED_M) continue;
         const area = shared(of(s), of(g));
         if (area > AREA_SHARED_M2 && gTop > top) top = gTop;
         if (Math.abs(gTop - under) <= AIR_M) carried += area;
       }
-      const share = under - TABLE.feltY <= AIR_M ? 1 : Math.min(1, carried / (STACK_SIZE[0] * STACK_SIZE[2]));
+      const share = under - groundY <= AIR_M ? 1 : Math.min(1, carried / (STACK_SIZE[0] * STACK_SIZE[2]));
       if (share < CARRIED_SHARE) {
         const was = r.halfAir.get(s.id);
         if (was) { was.ticks += 1; was.share = Math.min(was.share, share); }
@@ -158,6 +182,7 @@ const told = (name: string, r: Read): string => {
     air.set(v.kind, k);
   }
   const lines = [`[piles apart] ${name}: ${r.ticks} ticks, ${r.seconds.toFixed(1)} s (a measure); in one another ${r.inPairs.size} pairs; in the air ${r.inAir.size} stacks; half in the air ${r.halfAir.size} stacks; stack-ticks where "man" ${r.manTicks}`];
+  lines.push(`  the most stacks at rest in one pile: ${r.most} (${r.mostOf}), ${(r.most * 6).toFixed(0)} mm; the most on reserve piles at once: ${r.reserve}`);
   for (const [k, v] of [...kinds].sort()) lines.push(`  in one another, ${k}: ${v.pairs} pairs, ${v.ticks} pair-ticks, most ${v.mm2.toFixed(0)} mm2`);
   for (const [k, v] of [...air].sort()) lines.push(`  in the air, ${k}: ${v.n} stacks, ${v.ticks} stack-ticks, most ${v.mm.toFixed(1)} mm`);
   const thin = [...r.halfAir.values()];
@@ -190,11 +215,18 @@ describe("a seat's two piles lie apart and clear of what else T lays (B8025 4 i)
         const at = rowPlace(man, slot);
         rows.push({ id: `row.${man}`, o: footprintOf({ ...card, p: [at[0], TABLE.feltY, at[1]], q: qLying(ROWS[man].yaw) } as Thing) as Flat[] });
       }
-      let own = Infinity, edge = Infinity, line = Infinity;
+      let own = Infinity, edge = Infinity, line = Infinity, rail = Infinity, reserve = 0;
+      const MIDDLE: Flat[] = [[1e-5, 1e-5], [1e-5, -1e-5], [-1e-5, -1e-5], [-1e-5, 1e-5]];
+      const high = new Map<number, number>();
+      for (const s of mine) high.set(Number(s.data.pile), (high.get(Number(s.data.pile)) ?? 0) + 1);
       const gaps = new Map<string, number>();
       for (const s of mine) {
         const o = footprintOf(s);
-        for (const c of o) { edge = Math.min(edge, TABLE.feltRadius - Math.hypot(c[0], c[1])); line = Math.min(line, Math.hypot(c[0], c[1]) - LINE.radius); }
+        if (Number(s.data.pile) >= 2) {
+          // A RESERVE PILE lies on the rail (layout.ts, RESERVE; the lead's B8045): the whole of it, CLEAR_M inside both of the rail's edges.
+          reserve += 1;
+          rail = Math.min(rail, gapBetween(o, MIDDLE) - TABLE.feltRadius, ...o.map((c) => TABLE.radius - Math.hypot(c[0], c[1])));
+        } else for (const c of o) { edge = Math.min(edge, TABLE.feltRadius - Math.hypot(c[0], c[1])); line = Math.min(line, Math.hypot(c[0], c[1]) - LINE.radius); }
         for (const g of list) {
           if (g === s) continue;
           if (g.kind === "stack" && g.owner === seat) { if (g.data.pile !== s.data.pile) own = Math.min(own, gapBetween(o, footprintOf(g))); continue; }
@@ -205,6 +237,12 @@ describe("a seat's two piles lie apart and clear of what else T lays (B8025 4 i)
       }
       const near = [...gaps].sort((a, b) => a[1] - b[1]);
       lines.push(`[piles apart] ${seat}: ${mine.length} stacks; spots' outlines ${(pilesApart(seat).gapM * 1000).toFixed(1)} mm apart; piles ${(own * 1000).toFixed(1)}; felt's edge ${(edge * 1000).toFixed(1)}; the line ${(line * 1000).toFixed(1)}; nearest ${near.slice(0, 4).map(([k, v]) => `${k} ${(v * 1000).toFixed(1)}`).join(", ")}`);
+      lines.push(`[piles apart] ${seat}: stacks to a pile ${[...high].sort((a, b) => a[0] - b[0]).map(([k, v]) => `${k}: ${v}`).join(", ")}; on its reserve piles ${reserve}, the rail's edges ${(rail * 1000).toFixed(1)} mm`);
+      // No stack is put away and none refused: every one made lies in a pile, and with ${MORE} more the four piles are within one stack of one another.
+      expect([...high.values()].reduce((a, b) => a + b, 0)).toBe(mine.length);
+      expect(high.size, `${seat}: piles laid on`).toBe(4);
+      expect(Math.max(...high.values()) - Math.min(...high.values()), `${seat}: the piles' heights`).toBeLessThanOrEqual(1);
+      expect(rail, `${seat}: a reserve pile on the rail`).toBeGreaterThanOrEqual(CLEAR_M);
       expect(own, `${seat}: the two piles`).toBeGreaterThanOrEqual(PILES_APART_M);
       expect(edge, `${seat}: the felt's edge`).toBeGreaterThanOrEqual(CLEAR_M);
       expect(line, `${seat}: the line`).toBeGreaterThanOrEqual(CLEAR_M);
@@ -246,12 +284,13 @@ describe("a seat's two piles lie apart and clear of what else T lays (B8025 4 i)
 
 describe("no pile or stack stands in another and no banded stack rests in the air (B8025 4 i, ii)", () => {
   for (const night of NIGHTS) {
-    it(`${night.preset}, seed ${night.seed}, the world alone, every tick: 0 pairs of stacks at rest in one another, 0 stacks at rest in the air or half in the air`, async () => {
+    it(`${night.preset}, seed ${night.seed}, the world alone, every tick: 0 pairs of stacks at rest in one another, 0 stacks at rest in the air or half in the air, no pile over ${PILE_MOST} stacks`, async () => {
       await readTheList();
       const r = await readNight(night.preset, night.seed);
       console.log(told(`${night.preset} seed ${night.seed}`, r));
       expect(r.ticks).toBeGreaterThan(1000);
       expect({ inOneAnother: r.inPairs.size, inTheAir: r.inAir.size, halfInTheAir: r.halfAir.size }).toEqual({ inOneAnother: 0, inTheAir: 0, halfInTheAir: 0 });
+      expect(r.most, `the most stacks in one pile (${r.mostOf})`).toBeLessThanOrEqual(PILE_MOST);
     }, 900_000);
   }
 });

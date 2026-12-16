@@ -3,7 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error a plain module of the tools
-import { unitStillPlan, unitStillLine, FIXED_TEST_VIEWS, BESIDE } from "../tools/lib/unitstills-plan.mjs";
+import { unitStillPlan, unitStillLine, FIXED_TEST_VIEWS, BESIDE, MOMENT_OF } from "../tools/lib/unitstills-plan.mjs";
+import { gamePresets } from "../src/capture/presets";
 
 const top = join(__dirname, "..");
 const cfg = JSON.parse(readFileSync(join(top, "config", "showcase.json"), "utf8"));
@@ -39,6 +40,20 @@ describe("the plan of the unit stills", () => {
   it("takes only the units asked for and refuses a name that is no unit", () => {
     expect(unitStillPlan(cfg, { only: ["room", "shop"] }).map((r: { unit: string }) => r.unit)).toEqual(["room", "shop"]);
     expect(() => unitStillPlan(cfg, { only: ["bar"] })).toThrow(/No unit is named bar/);
+  });
+  it("takes the shop at its own moment, show.things frame 4, and every other unit at the tool's", () => {
+    const rows = unitStillPlan(cfg, { preset: "hand.draw", frame: 9 });
+    for (const r of rows as { unit: string; preset: string; frame: number }[]) {
+      if (r.unit === "shop") expect([r.preset, r.frame]).toEqual(["show.things", 4]);
+      else expect([r.unit, r.preset, r.frame]).toEqual([r.unit, "hand.draw", 9]);
+    }
+    const plain = unitStillPlan(cfg) as { unit: string; preset: string; frame: number }[];
+    expect(plain.find((r) => r.unit === "sal")).toMatchObject({ preset: "hand.before-draw", frame: 0 });
+    // a unit's own moment is a preset of the game
+    for (const own of Object.values(MOMENT_OF as Record<string, { preset: string; frame: number }>)) {
+      expect(Object.keys(gamePresets)).toContain(own.preset);
+      expect(Number.isInteger(own.frame) && own.frame >= 0).toBe(true);
+    }
   });
   it("never prints PASS: a made still still waits for its number", () => {
     const [row] = unitStillPlan(cfg, { only: ["room"] });

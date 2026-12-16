@@ -94,10 +94,14 @@ export const SHOP_EVENT_BY_NAME: ReadonlyMap<string, ShopEvent> = new Map(
  *   `peanut.in_glass`: a peanut lands in Sal's glass (row C6.m05).
  *   `peanut.eat`: the player eats a peanut (row C6.m01). It is about no man: its `man` is null. No use of a thing
  *     stands for it; the shop raises it from the table's count of peanuts eaten (ShopEngine.raiseTableName).
+ *   `lighter.flick`: the lighter is lit in the player's hand (row C9.m01; the lead's B8051, Dec 15, 2026). About no
+ *     man. Raised once for each lighting by a hand that holds a lighter (the table's own or a bought one;
+ *     src/shop/hears.ts, the use `flick`), not for a flame a press or a gag raises with no hand on a lighter.
  */
 export const TABLE_NAMES_THE_SHOP_RAISES: ReadonlyMap<string, { readonly man: ManName | null }> = new Map<string, { readonly man: ManName | null }>([
   ["peanut.in_glass", { man: "Sal" }],
   ["peanut.eat", { man: null }],
+  ["lighter.flick", { man: null }],
 ]);
 
 /** Every event name declared in script/shop_events.json (125 events). */

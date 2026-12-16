@@ -147,6 +147,55 @@ describe("the table of the shop's sounds and the music, on a made-up tree", () =
   });
 });
 
+describe("a hook whose id is handed to its method (the shop's heardNoise, Dec 15, 2026)", () => {
+  const engine = `export class ShopEngine {
+  heard(id: Heard["id"], source: string): void {
+    this.sounds.push({ id, tick: this.tick, source });
+  }
+  other(id: string): void {
+    this.sounds.push({ id, tick: 1, source: "x" });
+  }
+}`;
+  const hears = `export interface Heard { readonly id: "can.floor" | "can.shake" }
+export const heardNow = (world) => {
+  const out = [];
+  if (world.a) out.push({ id: "can.floor", source: "can" });
+  const id = world.b ? "can.shake" : null;
+  if (id) out.push({ id, source: "can" });
+  return out;
+};
+export const KEY = "can.named";`;
+  const system = `export const step = (world, engine) => {
+  for (const noise of heardNow(world)) engine.heard(noise.id, noise.source);
+};`;
+  const made: [string, string][] = [["src/shop/engine.ts", engine], ["src/shop/hears.ts", hears], ["src/shop/system.ts", system]];
+  const want = new Set(["can.floor", "can.shake", "can.named"]);
+  const at = (list: { file: string; line: number }[] | undefined) => (list ?? []).map((p) => `${p.file}:${p.line}`);
+
+  it("counts the ids of the function whose rows a caller hands to the method, at their own lines, and says the road", () => {
+    const h = shopHooks(made, want);
+    expect(at(h.plays.get("can.floor"))).toEqual(["src/shop/hears.ts:4"]);
+    expect(at(h.plays.get("can.shake"))).toEqual(["src/shop/hears.ts:5"]);
+    expect(h.plays.get("can.floor")[0].how).toBe("returned by `heardNow`; src/shop/system.ts:2 hands each to `heard`, a hook pushed to the shop's `sounds` (src/shop/engine.ts:3)");
+    // An id named outside the function's body (the type's list, a constant) is no play.
+    expect(h.plays.has("can.named")).toBe(false);
+    // The method nobody hands rows to is still told as a hook with no id read.
+    expect(at(h.relays)).toEqual(["src/shop/engine.ts:6"]);
+  });
+
+  it("counts nothing when no caller hands the method a row's id, when the function is gone, or when the hook stands outside the method", () => {
+    const swap = (path: string, text: string): [string, string][] => made.map(([p, x]) => (p === path ? [p, text] : [p, x]));
+    const noCaller = shopHooks(swap("src/shop/system.ts", `export const step = (world, engine) => { for (const noise of heardNow(world)) keep(noise.id); };`), want);
+    expect(noCaller.plays.size).toBe(0);
+    expect(at(noCaller.relays)).toEqual(["src/shop/engine.ts:3", "src/shop/engine.ts:6"]);
+    const noFunction = shopHooks(swap("src/shop/hears.ts", `export const KEY = "can.floor";`), want);
+    expect(noFunction.plays.size).toBe(0);
+    const outside = shopHooks(swap("src/shop/engine.ts", `export class ShopEngine {\n  heard(id: string): void {}\n  later(): void {\n    this.sounds.push({ id, tick: 1 });\n  }\n}`), want);
+    expect(outside.plays.size).toBe(0);
+    expect(at(outside.relays)).toEqual(["src/shop/engine.ts:4"]);
+  });
+});
+
 describe("src/sound/PLAYED-SHOP-MUSIC.md", () => {
   it("holds every row of the shop and every piece of music once, and no other row", () => {
     expect(shop.length).toBe(44);

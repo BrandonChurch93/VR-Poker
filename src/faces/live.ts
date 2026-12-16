@@ -261,8 +261,44 @@ export const lookBlinkStart = (world: Readonly<FaceWorld>, man: ManName, c: Show
   return at;
 };
 
+// ---- the lids of a row the script names (the lead's B8084, Dec 15, 2026) ----
+// script/lines.json, `detail`: C11.08 "2nd time; he stares back and never blinks"; C11.05 "he blinks first".
+// "open": no blink of his shows from the row's first tick to its last. "blink": one blink, slow, begins on the
+// row's first tick, and no other of his shows in the row. Read from his row in the world alone (`lineId`,
+// `lineSince`, `lineUntil`): nothing is kept, no random number is drawn. What comes before a row or holds after
+// it is not known here: the men's line acts say it with `lids` and `browOne` of the body's numbers (BodyFace).
+export const ROW_LIDS: Readonly<Record<string, { man: ManName; lids: "open" | "blink" }>> = {
+  "C11.08": { man: "Vince", lids: "open" },
+  "C11.05": { man: "Sal", lids: "blink" },
+};
+/** The blink a row names lasts this many times his own (0.15 s): 18 ticks at 60, the lids shut on 6 of them. */
+export const ROW_BLINK_SLOW = 2;
+
+/** How shut the lids are by the row he says, or null where his row names no lids (then his own blinks stand). */
+export const rowBlinkAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig): number | null => {
+  const m = world.men[man] as { lineId?: string | null; lineSince?: number; lineUntil?: number } | undefined;
+  const id = m?.lineId;
+  if (!id) return null;
+  const row = ROW_LIDS[id];
+  if (!row || row.man !== man) return null;
+  const since = m!.lineSince;
+  if (typeof since !== "number" || !Number.isFinite(since) || tick < since) return null;
+  if (typeof m!.lineUntil === "number" && Number.isFinite(m!.lineUntil) && tick >= m!.lineUntil) return null;
+  if (row.lids === "open") return 0;
+  return blinkShape(Math.floor((tick - since) / ROW_BLINK_SLOW), blinkTicks(c), c);
+};
+
+/** One eyebrow alone: the keys of the brow-up mix on his left (the side C11.06's own file lifts). */
+export const oneBrowMixOf = (browUpMix: Readonly<Record<string, number>>): Record<string, number> => {
+  const out: Record<string, number> = {};
+  for (const k in browUpMix) if (k.endsWith("Left")) out[k] = browUpMix[k]!;
+  return out;
+};
+
 /** How shut his lids are at a tick from blinks alone, 0 to 1. No blink starts inside a laugh's first 0.4 s (B551). */
 export const blinkAt = (world: Readonly<FaceWorld>, man: ManName, tick: number, c: ShowcaseConfig, seat?: Seat, laughSince?: number | null): number => {
+  const named = rowBlinkAt(world, man, tick, c);
+  if (named !== null) return named;
   const b = blinkTicks(c);
   const starts = blinkStarts(world.seed, man, tick, c);
   const m = world.men[man] as { action?: string; actionSince?: number } | undefined;
@@ -1220,6 +1256,9 @@ export const addsAt = (
     }
     const brow = clamp(body.brow ?? 0, -1, 1);
     add(adds, brow >= 0 ? L.browUpMix : L.browDownMix, Math.abs(brow));
+    // B8084: one eyebrow alone (script, C11.06: "Before that he only raises an eyebrow").
+    const one = clamp(body.browOne ?? 0, 0, 1);
+    if (one > 0) add(adds, oneBrowMixOf(L.browUpMix), one);
   }
   return { adds, headYaw, headPitch, laughSoundActive, laughWeight };
 };

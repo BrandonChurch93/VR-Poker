@@ -208,9 +208,10 @@ export const PLACES: Place[] = [
     read: "two banded stacks, middles at pixels (608, 977.5) and (633, 1012.5), the second turned 15 degrees; one roll at pixel (675, 968); each stack 0.134 by 0.063 m as drawn (Pass 10: nudged inward within layoutToleranceM so neither stack pile clips the padded leather rail and the roll stays clear of ashtray and stacks)",
     parts: [
       // PILES_APART (see there): as read from T, [-0.32, 0.298], [-0.27, 0.344] and the roll [-0.172, 0.292].
-      { kind: "stack", at: [-0.3313, 0.2845], yaw: 0 },
-      { kind: "stack", at: [-0.2555, 0.3535], yaw: deg(15) },
-      { kind: "roll", at: [-0.1558, 0.292], yaw: 0 },
+      // THE SECOND AT T'S OWN SPOT AND TURN, THE FIRST ALONGSIDE IT (see PILES_APART, the player's row).
+      { kind: "stack", at: [-0.3276, 0.2859], yaw: deg(15) },
+      { kind: "stack", at: [-0.27, 0.344], yaw: deg(15) },
+      { kind: "roll", at: [-0.165, 0.292], yaw: 0 },
     ],
   },
   {
@@ -269,9 +270,17 @@ export const PLACES: Place[] = [
     key: 14, id: "money.Sal", name: "Boss's money", colour: "white", at: [-0.245, -0.3], on: "felt", seat: "Sal", madeBy: "table", inT: true,
     read: "two banded stacks, middles at pixels (635.5, 619) and (661.5, 654), the second turned 14 degrees; one roll at pixel (703, 609.5)",
     parts: [
-      // PILES_APART (see there): as read from T, [-0.276, -0.323] and [-0.23, -0.26].
-      { kind: "stack", at: [-0.276, -0.3285], yaw: 0 },
-      { kind: "stack", at: [-0.23, -0.252], yaw: deg(14) },
+      // PILES_APART (see there): as read from T, [-0.276, -0.323] and [-0.23, -0.26], turned 0 and 14 degrees.
+      // THE DEAL'S WAY KEPT FREE (the lead's B8045 and B8048, Dec 15, 2026: a free band for the cards, the
+      // piles turned rather than a card floated): a card dealt from the deck (-0.027, -0.367) or from the
+      // second deal place (-0.073, -0.327) to Vince's fifth place (-0.26, -0.154) heads 42 degrees off the
+      // table's x, and passed 52 mm from the second pile's middle, through its outline. Both piles lie along
+      // that way (42 degrees) and stand 38 and 39 mm from where they stood: every straight way from the two
+      // deal places to Vince's five places passes 58 mm or more from both outlines (a card's half diagonal
+      // is 54.6 mm), the two are 9 mm apart (3 mm or more at the worst of their scatter and turn), 20 mm from
+      // Sal's row of cards, 24 mm inside the felt.
+      { kind: "stack", at: [-0.3111, -0.3351], yaw: deg(42) },
+      { kind: "stack", at: [-0.2601, -0.2841], yaw: deg(42) },
       { kind: "roll", at: [-0.155, -0.34], yaw: 0 },
     ],
   },
@@ -422,12 +431,48 @@ export const rowPlace = (name: SeatName, slot: number): Flat => {
  * Sal's 9.0 clear). So the three rolls lie 5 to 7 mm on: the player's at x -0.1558, Vince's at x -0.2655,
  * Donnie's at z -0.019; each then 2 mm or more clear of its seat's piles at the worst of their scatter
  * (tests/table.pilesapart, the roll's row).
+ * THE PLAYER'S ROW AGAIN (Dec 15, 2026). The spots of that search, [-0.3313, 0.2845] and [-0.2555, 0.3535]
+ * turned 15 degrees, left the first pile 8.0 mm from the keys (T: 21.6) and the second 7.5 mm from his first
+ * card and 42.1 mm from the deal's straight way to it (T: 23.9 and 57.8). MEASURED: keys let go by the hand 6 mm
+ * off their home were laid 9 mm away, a wrist 0.7106 m from its shoulder against 0.71 (tests/hands.mouse-reach,
+ * red); a card dealt or gathered beside that pile rose 104 to 106 mm over it (the second builder's measure,
+ * night.first seed 2). With the first pile at T's turn of 0 no two spots keep T's room at the keys, the card,
+ * the way and the felt's edge and stand 7 mm apart (searched by spot and turn: no place). So the second pile is
+ * at T's own spot and turn, and the first lies alongside it at the same turn, 8.0 mm off, 14.3 mm from T's
+ * spot: keys 22.6 mm, card 23.9, the way 57.8, the edge 7.0, the roll 9.0 at 7 mm from T's (was 16.2).
+ * What is given up: the first pile's turn (T: 0, here 15). Headset: UNKNOWN.
  */
 /** Where a seat's money lies: the two stack spots and the roll spot of its place in T. */
 export const moneySpots = (name: SeatName): { stacks: PartSpot[]; roll: PartSpot } => {
   const parts = placeOf(`money.${name}`).parts;
   return { stacks: parts.filter((p) => p.kind === "stack"), roll: parts.find((p) => p.kind === "roll")! };
 };
+
+/**
+ * THE RESERVE PILES (the lead's B8045, Dec 15, 2026: "Overflow into physically valid further piles or a visible
+ * reserve with exact total; no unaccounted cap"). A seat's two piles of T grow with its money: 40 stacks in one
+ * pile stood 240 mm tall (MEASURED, night.first seed 9, Donnie's 80 stacks). The felt has no room for further
+ * piles (searched over the felt on each seat's side, 8 mm from every thing and row and off the cards' ways:
+ * the player 0 places, Vince 0). So each seat has two more piles on the leather rail, one on each side of it,
+ * lengthways along the rail: RESERVE.offDeg round the table from the seat's own line, their middles
+ * RESERVE.radius from the table's middle (the rail runs from the felt's 0.517 m to the edge's 0.6 m; a stack
+ * is 63 mm across). MEASURED on the built bodies (rough, the three idle clips): Vince's and Donnie's arms lie
+ * over the rail no further than 26 degrees from their own lines; a reserve pile reaches from 29 to 44. Sal's
+ * and the player's own arms: UNKNOWN. A reserve pile is laid on only when every pile before it holds
+ * RESERVE.openAt stacks (money.ts, nextPile); what lies on it is the seat's money like any other stack.
+ */
+export const RESERVE = { offDeg: 36.5, radius: 0.5565, openAt: 12 } as const;
+const reservePilesOf = (name: SeatName): PartSpot[] => {
+  const s = SEATS[name];
+  const line = Math.atan2(s.at[1], s.at[0]);
+  return [1, -1].map((side) => {
+    const a = line + (side * RESERVE.offDeg * Math.PI) / 180;
+    // lengthways along the rail: the stack's own x runs along the tangent there
+    return { kind: "stack", at: [Math.cos(a) * RESERVE.radius, Math.sin(a) * RESERVE.radius] as Flat, yaw: -a - Math.PI / 2 } as PartSpot;
+  });
+};
+/** A seat's piles in the order they are laid on: T's two, then its two reserve piles on the rail. */
+export const pileSpots = (name: SeatName): PartSpot[] => [...moneySpots(name).stacks, ...reservePilesOf(name)];
 
 /** Where a man holds his fan: a hand's breadth in front of his chest, over the rail. Stand-in numbers until the men's units give their hands. */
 export const MAN_HOLD = { fromSeatM: 0.36, aboveFeltM: 0.2 } as const;
