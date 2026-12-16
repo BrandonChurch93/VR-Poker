@@ -10,7 +10,7 @@
 // and 0.62 m from the back row to the front one, on a felt 1.03 m across. They do not fit beside the men's money,
 // the glasses, the deck and the ashtray. The house card's place (src/shop/card.ts) is left clear.
 //
-// HOW IT COMES: the press `shop.show` (SHOW_PRESS; given by the preset `shop.things` alone, never by a played
+// HOW IT COMES: the press `shop.show` (SHOW_PRESS; given by the preset `show.things` alone, never by a played
 // night) is said by the shop for one tick in world.shop.show, for the table to make the things real and to bare
 // the felt (src/scenes/table/bought.ts reads it from the table's commit 33463f169e, Dec 15, 2026; in a tree
 // without that commit nothing of the table's changes), and kept in world.shop.shown. The drawer shows each thing of world.shop.shown that the table
@@ -113,6 +113,12 @@ export const VIEW_SHOP_THINGS = {
  * no line is on the screen before tick 13 (MEASURED in the page Dec 15, 2026: no caption at tick 12, one at 24).
  */
 export const SHOW_FRAME = 4;
+
+/**
+ * The preset the view is drawn of. Not under `shop.`: those names are the eighteen things' own gags and the card's
+ * plays, and nothing else (tests/shop.gags.test.ts).
+ */
+export const SHOW_PRESET = "show.things";
 
 /** The press that sets the eighteen out. */
 export const SHOW_PRESS = "shop.show";
