@@ -11,6 +11,7 @@ import { tablePort } from "../hands/table-port";
 import { defaultHands } from "../scenes/phase0/sim";
 import { CARD_PLAYS, cardHands, presetOfCardPlay } from "../shop/cardhands";
 import { presetOfGag, SHOP_GAGS } from "../shop/gags";
+import { showSource, VIEW_SHOP_THINGS } from "../shop/showrows";
 import type { TalkMemory, TalkPicks } from "../talk";
 import { REVIEW_HAND_NUMBER, REVIEW_HAND_SEED, reviewHandDeck, reviewHandMoves, reviewHandPicks, reviewHandRecord } from "./reviewhand";
 import type { HandMove } from "./take";
@@ -132,6 +133,18 @@ for (const [name, play] of Object.entries(CARD_PLAYS)) {
     hands: (c, startTick) => cardHands(play.steps, tablePort, c, startTick),
   };
 }
+
+// The shop's fixed test view (kit/07-QUALITY-BAR.md: "all eighteen things in rows on the felt"): a later night from
+// sitting down, the hands at rest, the press `shop.show` on its first tick (src/shop/showrows.ts). The things stand
+// from the take's tick 2 and Sal's first line comes after tick 12 (MEASURED in the page, Dec 15, 2026): draw it at
+// frame SHOW_FRAME (4), as `npm run still -- --view shop.things --preset shop.things --frame 4`.
+gamePresets[VIEW_SHOP_THINGS.name] = {
+  what: "The shop: all eighteen things in rows on the felt.",
+  seconds: 2,
+  memory: { nightsPlayed: 3, lastNightBust: false, heard: [] },
+  autoplay: false,
+  hands: (c, startTick) => showSource(cardHands([], tablePort, c, startTick)),
+};
 
 export const defaultGamePreset = "night.first";
 export const isGamePreset = (name: string): boolean => Object.prototype.hasOwnProperty.call(gamePresets, name);
