@@ -317,3 +317,7 @@
 ## 11:10 PM Dec 15: stage6 run
 - MEASURED: stage6 ea9036119bb01b5c84f575692177873b676039e2: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
 - stage ea9036119bb0 pushed: shop 3f2f5046, sound a493a9c4, second table 16dc3da4, room 79e03386 + a1eea29f, hands 6e9cb12a, men 7036043c; tsc 0 build 0; played.mjs exit 2 (cigar.cut, cigar.light: sound plan)
+
+## 11:28 PM Dec 15: RUN run
+- MEASURED: RUN edf0f734a4d080d2a524f3be8f4d0a1bce0f98d9: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
+- stage pushed 11:25 PM (tsc 0, build 0); C10.05 bridge in work: tests/men.storycash 7 pass, 4 todo, uncommitted
