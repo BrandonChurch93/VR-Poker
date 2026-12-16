@@ -187,20 +187,29 @@ const main = async () => {
 
   // ---- 3. giveActFile -> faceAt, against muted
   await readTheList();
-  type Stat = { begun: number[]; ticks: number; ticksAdded: number; soloTicks: number; peak: number; peakShape: string; peakTick: number; shapes: Record<string, number>; mouthTicks: number; lookTicks: number; namedTicks: number; rowIn: number };
-  const blank = (): Stat => ({ begun: [], ticks: 0, ticksAdded: 0, soloTicks: 0, peak: 0, peakShape: "", peakTick: -1, shapes: {}, mouthTicks: 0, lookTicks: 0, namedTicks: 0, rowIn: 0 });
-  const face = (world: any, man: Man, tick: number) => {
+  type Stat = { begun: number[]; ticks: number; ticksAdded: number; ticksAddedStepped: number; mouthTicksStepped: number; soloTicks: number; peak: number; peakShape: string; peakTick: number; shapes: Record<string, number>; mouthTicks: number; lookTicks: number; namedTicks: number; rowIn: number };
+  const blank = (): Stat => ({ begun: [], ticks: 0, ticksAdded: 0, ticksAddedStepped: 0, mouthTicksStepped: 0, soloTicks: 0, peak: 0, peakShape: "", peakTick: -1, shapes: {}, mouthTicks: 0, lookTicks: 0, namedTicks: 0, rowIn: 0 });
+  const face = (world: any, man: Man, tick: number, stepped = false) => {
     const w = faceRowWorld(world, man);
-    return faceAt({ man, world: w, tick, config, performance: linesOfLast!.get(w.men[man].lineId), lastPerformance: linesOfLast!.get(w.men[man].lastLineId), stepped: false });
+    return faceAt({ man, world: w, tick, config, performance: linesOfLast!.get(w.men[man].lineId), lastPerformance: linesOfLast!.get(w.men[man].lastLineId), stepped });
   };
   const measure = (world: any, tick: number, into: Record<string, Stat>): void => {
     for (const man of MEN) {
       const on: { id: string; since: number }[] = acts.faceActsAt(world, man, tick, config);
       if (on.length === 0) continue;
       const withFiles = face(world, man, tick);
+      const withFilesStepped = face(world, man, tick, true);
       acts.forgetActFiles();
       const muted = face(world, man, tick);
+      const mutedStepped = face(world, man, tick, true);
       give();
+      // The same pair as a stepped drawer asks for it (the men's built heads draw on steps).
+      let steppedAbove = 0, steppedMouth = 0;
+      for (const n of new Set([...Object.keys(withFilesStepped.shapes), ...Object.keys(mutedStepped.shapes)])) {
+        if (Math.abs((withFilesStepped.shapes[n] ?? 0) - (mutedStepped.shapes[n] ?? 0)) <= 1e-9) continue;
+        if (isMouthShape(n, man, config)) steppedMouth++;
+        else if (!isEyeLook(n)) steppedAbove++;
+      }
       let top = 0, topName = "", mouth = 0, look = 0;
       const added: string[] = [];
       for (const n of new Set([...Object.keys(withFiles.shapes), ...Object.keys(muted.shapes)])) {
@@ -216,6 +225,8 @@ const main = async () => {
         st.ticks++;
         if (on.length === 1) st.soloTicks++;
         if (added.length) st.ticksAdded++;
+        if (steppedAbove) st.ticksAddedStepped++;
+        if (steppedMouth) st.mouthTicksStepped++;
         if (mouth) st.mouthTicks++;
         if (look) st.lookTicks++;
         if (withFiles.act?.id === a.id) st.namedTicks++;
@@ -262,11 +273,15 @@ const main = async () => {
     const begun = all.reduce((s, x) => s + x.st.begun.length, 0);
     const added = all.reduce((s, x) => s + x.st.ticksAdded, 0);
     const mouth = all.reduce((s, x) => s + x.st.mouthTicks, 0);
+    const addedStepped = all.reduce((s, x) => s + x.st.ticksAddedStepped, 0);
+    const mouthStepped = all.reduce((s, x) => s + x.st.mouthTicksStepped, 0);
     const best = all.reduce((b, x) => (x.st.peak > b.st.peak ? x : b));
-    sum[id] = { begun, ticks: all.reduce((s, x) => s + x.st.ticks, 0), ticksAdded: added, mouthTicks: mouth, lookTicks: all.reduce((s, x) => s + x.st.lookTicks, 0), peak: best.st.peak, peakShape: best.st.peakShape, peakAt: `${best.name} tick ${best.st.peakTick}`, peakOfFile: data[id].peakAbove, byRun: Object.fromEntries(all.map((x) => [x.name, { begun: x.st.begun.length, firstTicks: x.st.begun.slice(0, 6), ticks: x.st.ticks, ticksAdded: x.st.ticksAdded, soloTicks: x.st.soloTicks, namedTicks: x.st.namedTicks, rowIn: x.st.rowIn, peak: x.st.peak, peakShape: x.st.peakShape, shapes: x.st.shapes }])) };
+    sum[id] = { begun, ticks: all.reduce((s, x) => s + x.st.ticks, 0), ticksAdded: added, ticksAddedStepped: addedStepped, mouthTicksStepped: mouthStepped, mouthTicks: mouth, lookTicks: all.reduce((s, x) => s + x.st.lookTicks, 0), peak: best.st.peak, peakShape: best.st.peakShape, peakAt: `${best.name} tick ${best.st.peakTick}`, peakOfFile: data[id].peakAbove, byRun: Object.fromEntries(all.map((x) => [x.name, { begun: x.st.begun.length, firstTicks: x.st.begun.slice(0, 6), ticks: x.st.ticks, ticksAdded: x.st.ticksAdded, soloTicks: x.st.soloTicks, namedTicks: x.st.namedTicks, rowIn: x.st.rowIn, peak: x.st.peak, peakShape: x.st.peakShape, shapes: x.st.shapes }])) };
     need(begun > 0, `${id}: begun on no run`);
     need(added > 0, `${id}: on no tick does the face with the file differ above the mouth from the face with none`);
     need(mouth === 0, `${id}: the mouth differs from the face with no act file on ${mouth} ticks`);
+    need(addedStepped > 0, `${id}: stepped, on no tick does the face with the file differ above the mouth from the face with none`);
+    need(mouthStepped === 0, `${id}: stepped, the mouth differs from the face with no act file on ${mouthStepped} ticks`);
     need(best.st.peak <= data[id].peakAbove + 1e-6, `${id}: adds ${best.st.peak}, over its file's most ${data[id].peakAbove}`);
   }
 
@@ -297,10 +312,10 @@ const main = async () => {
   for (const k in path) need(path[k]! > 0, `the line is not found: ${k}`);
 
   // ---- out
-  const tsv = ["id\tman\tblob\tbytes\tmoving above the mouth\tloose\tpacked\tpacked-compact\tbegun\tticks on\tticks the face differs above the mouth\tmouth ticks\tpeak added\tpeak shape\tfile's most\tFACE_ACTS line"];
+  const tsv = ["id\tman\tblob\tbytes\tmoving above the mouth\tloose\tpacked\tpacked-compact\tbegun\tticks on\tticks the face differs above the mouth\tthe same stepped\tmouth ticks\tpeak added\tpeak shape\tfile's most\tFACE_ACTS line"];
   for (const id of SEVEN) {
     const d = data[id], s = sum[id];
-    tsv.push([id, d.man, d.blob, d.bytes, d.movingAbove.join("; "), load.loose.per[id].where, load.packed.per[id].where, load["packed-compact"].per[id].where, s.begun, s.ticks, s.ticksAdded, s.mouthTicks, s.peak.toFixed(4), s.peakShape, d.peakAbove.toFixed(4), path[`src/faces/acts.ts FACE_ACTS ${id}`]].join("\t"));
+    tsv.push([id, d.man, d.blob, d.bytes, d.movingAbove.join("; "), load.loose.per[id].where, load.packed.per[id].where, load["packed-compact"].per[id].where, s.begun, s.ticks, s.ticksAdded, s.ticksAddedStepped, s.mouthTicks, s.peak.toFixed(4), s.peakShape, d.peakAbove.toFixed(4), path[`src/faces/acts.ts FACE_ACTS ${id}`]].join("\t"));
   }
   writeFileSync(join(OUT, "acts7.tsv"), tsv.join("\n") + "\n");
   writeFileSync(join(OUT, "acts7.json"), JSON.stringify({ commit, fails, data, load, runs: Object.fromEntries(Object.entries(runs).map(([k, r]) => [k, { ticks: r.ticks, hits: r.hits }])), sum, path }, null, 1) + "\n");
