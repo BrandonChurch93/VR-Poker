@@ -285,3 +285,7 @@
 ## 9:19 PM Dec 15: stage1 run
 - MEASURED: stage1 580da92b8814: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
 - B8045: staging tip 580da92b8814 on scratch/joiner-stage (shop+table f64c49ca, gates 73a18e35, men 8c9329d7, second table 83058c34); tsc 0, build 0
+
+## 9:27 PM Dec 15: stage2 run
+- MEASURED: stage2 8bed43f24188: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
+- B8045 stage tip 8bed43f24188 on scratch/joiner-stage: + first table heap 4b910b37a5d1, lead edf502d71a90, sound a1520fe1d2cf, second table 9224e90e63ca; tsc 0, build 0
