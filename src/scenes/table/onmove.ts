@@ -717,6 +717,11 @@ const overWhatStands = (list: readonly Thing[], t: Thing, from: Vec3, to: Vec3, 
       if (!still) continue;
       g = still;
     } else if (on.where !== "table") continue;
+    // A stack that lay on it in the pile they go back from, and lies over its place where they come to: it is
+    // drawn over it all the way (`pileMateUnder`, onMoveOf), no thing that stands there before it lands.
+    // MEASURED before (tests/table.awardride, BYHANDS=1, seed 1): the world has both at rest before the hand has
+    // let them go, and the lower one was drawn 10 mm over the upper one's place to its last tick on the way.
+    if (money && pileMates(t, g) && Number(g.data.mvFy) > Number(t.data.mvFy) && g.p[1] > to[1] && meets(to[0], to[2], fin(t.data.toYaw, 0), g, -OVER.inM, size)) continue;
     const kind = kindOf(g.kind);
     // A card, a bill, a card of words: a card comes to lie on those, it does not go over them.
     if (kind.flat && kind.size[1] < 0.002) continue;
@@ -997,6 +1002,40 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
   // from the tick it has moved from where it lay.
   const onWay = at.part === "goes" || at.part === "rides";
   if (onWay && isMoneyPiece(t) && hyp2(at.p[0] - move.from[0], at.p[2] - move.from[2]) > RIDE_UP.stillM) at.p[1] = overLyingCards(list, t, at.p, q);
+  // A STACK THAT GOES BACK FROM A PILE STAYS OVER THE ONE IT LAY ON (the lead's B8590 and B8625, Dec 16, 2026:
+  // "one stack vanishes into another after release"). Each stack of a pile sent back goes at the height its own
+  // way asks, and from one place they asked the same. MEASURED before (tests/table.awardride, BYHANDS=1, seed 1,
+  // the player's extra of three sent on tick 11219, one pile): from the tick after his hand left them the
+  // three were drawn at 777.0 mm, stack.You.10 and stack.You.11 0 to 1 mm apart for 4 ticks, one whole in the
+  // other (6.0 mm deep), stack.You.13 12 and 23 mm from each for 2. Now, while its outline is over the stack
+  // it lay on (`pileMateUnder`, as that one is drawn on the tick), it is no lower than on its top.
+  if (onWay && t.kind === "stack" && move.kind === "take_back") {
+    const under = pileMateUnder(list, t);
+    const was = under ? drawnOnMove(world, under, tick) : null;
+    if (under) {
+      const g: Readonly<Thing> = was ? { ...under, p: was.p, q: was.q } : under;
+      if (meets(at.p[0], at.p[2], yawOnWay, g, 0, kindOf(t.kind).size)) at.p[1] = Math.max(at.p[1], g.p[1] + halfOf(under) + halfOf(t));
+    }
+  }
   if (onWay && at.p[1] > flat) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - flat };
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
+};
+/** Stacks of one return that lay in one pile: the same man's, the same send, the same place on the felt. */
+const pileMates = (t: Readonly<Thing>, g: Readonly<Thing>): boolean =>
+  g !== t &&
+  g.kind === "stack" &&
+  t.data.mvKind === "take_back" &&
+  g.data.mvKind === "take_back" &&
+  g.data.mvSeat === t.data.mvSeat &&
+  g.data.mvFirst === t.data.mvFirst &&
+  Math.abs(Number(g.data.mvFx) - Number(t.data.mvFx)) < 1e-3 &&
+  Math.abs(Number(g.data.mvFz) - Number(t.data.mvFz)) < 1e-3;
+/** The stack `t` lay on in the pile it goes back from: the highest of its pile mates that lay lower. */
+const pileMateUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing | null => {
+  let best: Thing | null = null;
+  for (const g of list) {
+    if (!g || !pileMates(t, g) || !(Number(g.data.mvFy) < Number(t.data.mvFy) - 1e-6)) continue;
+    if (!best || Number(g.data.mvFy) > Number(best.data.mvFy)) best = g;
+  }
+  return best;
 };
