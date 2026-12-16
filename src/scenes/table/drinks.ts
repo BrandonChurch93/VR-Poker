@@ -135,7 +135,11 @@ export const stepDrinks = (world: World, tick: number, tickHz: number): void => 
     // AT HIS MOUTH: the tick is kept, so the pour knows one visit from the next.
     his ??= mouthOf(world);
     mouthPointOf(t, mouthAt);
-    if (his.every(Number.isFinite) && hyp3(mouthAt[0] - his[0], mouthAt[1] - his[1], mouthAt[2] - his[2]) <= POUR.atMouthM) t.data.mouthTick = tick;
+    if (his.every(Number.isFinite) && hyp3(mouthAt[0] - his[0], mouthAt[1] - his[1], mouthAt[2] - his[2]) <= POUR.atMouthM) {
+      // (a visit begins on the tick the mouth is there after `POUR.visitSeconds` away: `mouthSince`, the visit's own name)
+      if (typeof t.data.mouthTick !== "number" || tick - t.data.mouthTick > Math.round(POUR.visitSeconds * tickHz)) t.data.mouthSince = tick;
+      t.data.mouthTick = tick;
+    }
     // GLASS UP.
     if (t.kind === "glass") {
       const drinks = typeof t.data.mouthTick === "number" && tick - t.data.mouthTick <= Math.round(UP.seconds * tickHz);
