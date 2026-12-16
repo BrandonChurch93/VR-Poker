@@ -72,6 +72,7 @@ const loadCounted = async (without?: string): Promise<Counted> => {
     "./items": await import("../src/shop/items"),
     "./menu": await import("../src/shop/menu"),
     "./temper": await import("../src/shop/temper"),
+    "./jolt": await import("../src/shop/jolt"),
   };
   g.__shopSyncReal = real;
   let raw = fs.readFileSync(path.join(root, "src/shop/engine.ts"), "utf8");
