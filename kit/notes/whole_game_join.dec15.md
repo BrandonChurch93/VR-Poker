@@ -519,3 +519,9 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 - Batch C on 414d5ba93 MEASURED: salshow 6/6, salshowturn 7 + 3 todo, salshowplays 7 + 2 todo, endsbyhands 14/14, salpot 4/4, headset.b8662 2/2, b8649 2/2, nightend 8/8, 57-runtime 3/3, wiring 5/5, guard 3/3; shop.stream 10 of 11 (row 5 red).
 - Staged, not pushed: c14 1c945950421c = tip + men 44302cbb2d and 7029749f6d (0 conflicts). Donnie head eb557772 held as side join c13, never pushed.
 - Swap, MEASURED seed 2 with the real drawer: no hand within 56 mm of a discard after +1; right hold is 226-350 mm from the discards the whole action. Window design dropped (lead refused 212 ticks).
+
+## 8:23 AM Dec 16: joins staged past the cigar, swap trial drawn
+- STATED: staged off-tree, not pushed: c14 1c94595042 (men 44302cbb2d), c15 28868d5c7f (beer 04262c1edc), c16 0b6d006866 (wrist guide e59be352fe), c17 ddba41b344 (shop.cap f649b04f98), c18 c6fd69102d (men 457ce19b72). Register NOT included.
+- MEASURED on c15: tsc 0 errors; hands.mouse-beer 2, mouse-cigar 2, mouse 18, table.beer 4, beercap 4, men.salslideback 5, salback 4, table.slideback 12, scene.sal.handsteps 10, table.handsteps 16. Others still running.
+- MEASURED on c17: ui.placer-budget 1 of 2 (seed 1987 ui.step 2.099 ms against 2.0, run beside another test); to be rerun alone on c15 and c16.
+- MEASURED scratch trial, seed 2: Sal's given-up cards stay 81 mm from his left hold until let go on steps 2, 3, 4, then go alone to the pile. Not committed. A headset is UNKNOWN.
