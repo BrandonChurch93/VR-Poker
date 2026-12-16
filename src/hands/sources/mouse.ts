@@ -110,6 +110,12 @@ interface State {
   lean: Vec3;
   leanTo: Vec3 | null;
   watchUp: boolean;
+  /**
+   * A press of the help key that came while the watch was up and the pressing hand not yet free (still on its way
+   * to or from the watch, or the watch not yet raised): it is made on the first tick the hand is free. One key
+   * press, one press of the watch (the lead's B8069, B8175: a second H did not close the help).
+   */
+  helpWaits?: boolean;
   /** The hand the mouse was on when a nearer hand was lent it for one of his own things (B1286, 1); a press on any other thing goes back to it. */
   lent: HandSide | null;
   left: Hand;
@@ -1460,6 +1466,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: over, ticks: ticks(0.16), ease: "out", lift: 0.004 },
     ]);
   };
+  /** The watch is up before him and the right hand is free to press it. */
+  const watchReady = (): boolean => s.watchUp && s.right.mode === "free" && s.right.line.length === 0 && dist(s.left.p, watchPose(c, headAt).p) < 0.004;
   const press = (item: "watch" | "seat" | "leave", stays: boolean) => {
     const h = s.right;
     const wrist: Pose = { p: s.left.p, q: s.left.q };
@@ -1653,9 +1661,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           s.active = "right";
           s.lent = null;
         }
-      } else if (s.watchUp && s.right.mode === "free" && s.right.line.length === 0 && dist(s.left.p, watchPose(c, headAt).p) < 0.004) {
+      } else if (watchReady()) {
         press(what === "help" ? "watch" : what, what !== "help");
-      }
+      } else if (what === "help" && s.watchUp && s.right.holds === null) s.helpWaits = true;
     }
   };
   const turn = (side: HandSide, by: number) => {
@@ -2035,6 +2043,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // (poured into a glass, the vessel does not begin to lean before its mouth is over that glass)
         const to = h.tipping && h.mode === "carry" && (h.tip > 1e-6 || pourOver(world, h)?.ready !== false) ? USE.mostRad : 0;
         h.tip = tidy(h.tip + clamp(to - h.tip, -USE.radPerSecond / hz, USE.radPerSecond / hz));
+      }
+      // a help press that waited for the hand: made now that the watch is up and the hand is free
+      if (!s.watchUp) s.helpWaits = false;
+      else if (s.helpWaits && watchReady()) {
+        s.helpWaits = false;
+        press("watch", false);
       }
       move(world, "left");
       move(world, "right");
