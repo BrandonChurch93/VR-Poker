@@ -48,6 +48,8 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 ## Latest pictures
 
+- Status 586, Dec 16, 2026, 4:50:09 PM MT, 23 min after 585. Decision needed: none. Direct chat delivery, notification suppressed and nothing held. VR Poker Working Look 1505 Second ante on the public page (signed-out K, 1280x579), 1506 Fifty dollars for Vince, 1507 All five toward Vince, 1508 Five cards back on the felt (three development captures at 1280x720 from the seat). Silent Table Tests 21 Giving Vince a roll, 366 frames, 6.1 s, SHA256 ff0fd18d6f71e691156f454f03159b1068bac9161f2e7af1104c60f40447dad0 and 22 Five cards come back, 360 frames, 6 s, SHA256 c6e82805faf790442080d733f90a25fc15d775b6ec7a94f3ab10a5907dd39941. Both 640x360/60 from the seat, decoded fully. From eb7d5fbcee and 6fffe93dbe respectively, not the public build. No grade.
+
 - Status 585, Dec 16, 2026, 4:26:38 PM MT, 27 min after 584. Decision needed: none. Delivered directly, routine notice suppressed, none held. VR Poker Working Looks 1501 Eject from the seat, 1502 Pressing Eject, 1503 Cassette door open, 1504 Tape back in (1280x720); Table Test 20 The cassette door, 480 frames, silent 8 s H.264 at 640x360/60, sha256 862b7c79ecc170887978817d3f32055622df406ef6143b8652d7dd5dc383f6ae. Development b110fe375a not public K. 1501 shows how hard the cassette is to see from the seat; 1502-04 and the replay use a fixed inspection view. Not a whole-hand preview or a quality grade.
 
 - Status 584, Dec 16, 2026, 3:59:38 PM MT, 28 min 49 s since 583. Decision needed: none. Delivered directly, routine notice suppressed, none held. Working Looks 1497 The twenty-dollar can, 1498 Sal delivers, 1499 Second spray and 1500 Vince keeps it, all 1280x720, and Table Test 19 Hairspray to the next deal, one uncut silent development replay, H.264 640x360 60 fps, 1,438 frames 23.967 s SHA256 6f9d772d. On a63e135621, seed 1987: one $20 debit seen at 3946, three sprays at Vince, he takes it, ante, next deal. Found the can at rest by 4175 but Sal did not start physical collection until 4361, a 3.100 s delay. It is one can used three times, not three gags. Public J still live when sent. K's four exact shortened-response and plain visits passed (B9299), including Web Audio from offset zero at 3.99 s each. No statement about a headset or final sound.
@@ -667,13 +669,13 @@ Notes: Sent by the build's manager from https://www.perplexity.ai/computer/tasks
 
 Last tick of `npm run clock`.
 
-- Tick: Dec 16, 2026, 4:26 PM MT
+- Tick: Dec 16, 2026, 4:50 PM MT
 - Quality clock: 0 h 00 min used of 36 hours, 36 h 00 min left. Not started: it starts when the first unit has no stand-in left (rule 8).
 - Held back for the finished game: 18 hours (rule 9). Open before the build team finishes: 18 h 00 min.
 - Project score: none yet. No unit has been built or judged. Lowest unit: none yet.
 - Quality check: not reached.
-- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 243 h 57 min (open); phase 4 243 h 57 min (open); phase 5 243 h 57 min (open); phase 6 19 h 12 min (open); phase 7 19 h 12 min (open).
-- Last status: Dec 16, 2026, 4:26 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
+- Build time, a measurement only (no cap): phase 0 3 h 49 min; phase 2 3 h 05 min; phase 3 244 h 20 min (open); phase 4 244 h 20 min (open); phase 5 244 h 20 min (open); phase 6 19 h 36 min (open); phase 7 19 h 36 min (open).
+- Last status: Dec 16, 2026, 4:50 PM MT, 0 minutes ago (between 10 and 30 minutes apart).
 
 ## Phases
 
@@ -2803,6 +2805,8 @@ Dec 2, 2026, 1:57 PM MT, what else came in since 1:38 (each STATED by its owner)
 
 - Dec 16, 4:00 to 4:26 PM MT, B9302 to B9338 grouped. Keep the known public address, update to the validated K and check the deployed bytes and a signed-out full hand. B9305/13/19/31: distinguish player and inspection cameras, test the real cassette, cash and card inputs, and require a fresh full-table cost sample. B9308/16/29: check long nights, siren and pending-line timing. B9312/32: sequence sips on actual glass availability. B9314: a deliberate card toss is neither fold nor exchange; at most one response, all uncaught cards home. B9317/38: check close contact with men and cancelled hand movements. B9324/33/36: gate a captioned whole-hand take on actual payment and service and sample preview costs, no paid work. B9326/34/37: normal hand end is not a cancellation, on night exit refund an unserved order just once, unwind physical money, grips, acts and replacement deals; require a dealer hand for late change. B9327/35: both XR inputs, look for a permitted standalone route, no new public host. B9328: make F show the held cassette face to the player, retain a real free fingertip press.
 
+- Dec 16, 4:26 to 4:50 PM MT, B9339 to B9356 grouped. B9339/40/54: preserve the actual ball hit and stalled wrist case in the next tests. B9341/47/48/53/55: take payment with the dealer's hand before service, including the tick of debit, do not drop a debt because the player holds a roll, recover that roll when released far away, never rip it out of a grip. Separate leaving from the end of a hand. B9342/49/51: retain evidence from the seat, rehearse a whole hand with verified timing, wait for stable payment before the full take. Run typecheck, WebGL and the client separately on the clean candidate. B9343 to B9346, B9350/52/56: keep the actual fingertip and the hand of cards, let Help lead to another press, avoid accidental checks when reaching and cancel an unfinished hold on release or change of input. Do not update K until the missed release test is green.
+
 ## Calls by the manager
 
 Sent to the manager's chat, Dec 1, 2026, 9:20 PM MT (queued, MEASURED): the build is running, no question; decisions B1 and B2 offered for overruling; the missing `anchors/` folder noted.
@@ -3080,6 +3084,8 @@ none
 
 ## Running jobs
 
+- Dec 16, 4:50 PM MT. MEASURED: cassette checks 1032 40/40, then after correcting the moving-cash regression in 1033/34, 1035 68/68 and 1036 55/55. 1038 combined filtered run in progress. 1039 at 66fc08c06: all 17 core grips passed every-tick bench checks; not a physical headset run. Clean remote 66fc08c06 tsc log exit 0. Development replay logs: 66/66 trusted events on Test 21, one $50 roll, ledger at 589 and ownership at 590. Test 22: 180/180 trusted events; release 1969, same five back at 2012 face down, 52 accounted, $40 pot and turn until 2423. Ledger and parts read again. 23 of 1,838 still not built: 22 voices in F1 and tape.load; captions and wordless actions do not count as recordings.
+
 - Dec 16, 4:26 PM MT. K checked against the 128-file stage and play log through tick 10234. MEASURED 1021: 290/290 in 14 files and 1023: 10/10 new toss tests as reported by Vitest (outer commands nonzero, no clean wrapper claim). Fan/single at Sal, Vince and Donnie home in 35 to 66 ticks with no loss of turn. 1024: the two new front-of-box assertions both red, .701 and .726 vs >.8. 1025 typecheck and 1026 shader check interrupted by reserve monitor, not passes. Rerun in isolation after reclaiming cache. 15 verified reference-copy hashes. Test 21 due around 4:30, 22 follows. Whole hand: benchmark only, not committed to render. Payment sequence, terminal checks and real input runs continuing, agent returns by 120 min from each assignment.
 
 - Dec 16, 3:58 PM MT. MEASURED exact same reported nights on 638c02e656 in capture and autopilot (979 to 981 on the lead, seeds 1987/88/89): 23/16/17 hands, 121456/94496/102424 ticks, 648/510/550 lines, each ended by leaving, no stuck, thrown or repeated line and no lost card at any tick. This compares reports, not images or actual headset use. 983: 95 audio tests passed. 993: eight filtered passes selecting 17 rows, 994: 40 reference-tool tests passed. J 995: truncated index did not reload, caption without a start. K 1003: build c398e78bee, 128 files 146356112 bytes. 1004: 14 of 14 hosting checks passed, 6.97 MB first load; the local K audio and client attempts stopped on the memory reserve, NOT passes. Independent B9299 sha256 list fdd9b67f3495db7fca318d0d1c9bea6abf81bb07e7663dd75e5777f364359d76 identical here and there. Supplied client seating on it passed, 104 requests, none missing; state at tick 7: seated with Donnie E1.01, shot 30b2207a. 1008/1009: keyboard check failed before installer, checks real prompts after, 12/12. 1011: ten cassette and keyboard files running, estimate 4 to 6 min. Working copies rechecked 15/15.
@@ -3153,6 +3159,8 @@ none
 none. The join check of Phase 1 ran 11:38 PM MT in a scratch copy (a local branch, never pushed, removed afterwards). MEASURED: `agent/game` at `2f372fc` and `agent/talk` at `3dbe82e` merged onto `main` with no conflict; typecheck clean; `npm test` 272 passed in 14 files; the script check green (279 moments, 125 events); `node tools/night.mjs --seed 1987 --hook src/talk/hook.ts`: 23 hands, 1,739 happenings, the men's lines in it each with its reason, referee: nothing against the rules. Log: `out/work/phase1/join.log`. A second join check ran Dec 2, 12:00 AM MT in a scratch worktree (`/home/user/workspace/join-m8`, never pushed): `agent/game` at `c12e47c` and `agent/talk` at `1d851c5` merged onto `main` with no conflict; `npm test` 286 passed of 286 in 14 files. Then the same merge on `main`, the kept nights made again, 286 of 286 again, typecheck clean.
 
 ## Running agents
+
+- Dec 16, 4:50 PM MT. Gates: emulator and access options, no second public host. Wrist guide: retest release, interruption and switch at 66fc08c06; early sign of a fix, not merged. Table tests: record 23, Help with the cards up. Whole hand: independent clean player, shaders, supplied client and hashes. Talk: interruption timing; table 21: sip, cards; table 20: change when roll held. Whole-game joiner, men and shop: collection/serve/refund sequence; sound: replay checks only, no buying. Gameplay work continues without a judge pass.
 
 - Dec 16, 4:26 PM MT. Ten parallel roles: gates (signed-out K and XR routes); wrist guide (contact, cancellations and seven fixed test views); table test renderer (cash then cards); whole-hand renderer (preview timing); talk (night checks); table 20 (late change); table 21 (sips); joiner, men and shop (payment, actual dealer gesture, terminal undo); sound (supplied offline take checks, patched 10/10 log and both patch hashes verified, no buying). No merits judging or purchases.
 
@@ -5102,6 +5110,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 
 ## Push log
 
+- Dec 16, 4:50 PM MT. Verified origin/lead/gameplay 66fc08c0635ea89b03692efaa9954e23236f8aac after ada6c1839 (held tape), ec825e620 (cash reach), 84f6d5d09 (contact), 6167e6735 (Vince's sip) and 66fc08c06 (watch and seat). Not a public swap. Main journal parent 56d77d9c8306fea2a2662a83198fa0eb216fbfcc.
+
 - Dec 16, 4:26 PM MT. Pushed eb7d5fbcee then 6fffe93dbee0416fd5fd3d7b3b9b911b9b5fe003 on lead/gameplay, cash and real cards at the men. Remote tip verified. Public K remains c398e78bee. Journal follows 03fc594aaf51 on main, separate from gameplay integration.
 
 - Dec 16, 4:00:25 PM MT. K on lead/gameplay c398e78beef2d96324d91a0d1068946ace9ec32e includes the room record, audio fetch recovery, test, payment and gesture timing and copy-only proof changes. After the 73 cassette, dart and shortcut tests, pushed cb0788e4df, 31f431bc94 and b110fe375a67d010ce6eaee1c366d71d9cfdaba5 to lead/gameplay; fetch, ff-only check, diff, sizes, trailers and ls-remote verified. Shift+T is on the branch and not in K. Journal follows d811dfdc4f on main.
@@ -5203,6 +5213,8 @@ This stop holds only further paid ElevenLabs calls: the buy menu's last call is 
 - Dec 2, 2026, 9:22 PM MT: Edit 59 on `main` (Call 192 (b): `kit/PROGRESS.md` updated with Live address join 32, Latest pictures Statuses 40 to 48, B305 through B347, M75 through M103 one-liners, active roster, and `tools/join_public.py`).
 
 ## Session log
+
+- Dec 16, 4:50:09 PM MT. Status 586, direct with four stills, Tests 21 and 22, and the signed-out address for K. All six upload receipts successful. Public XR wrapper refuses spatial tracking; Quest 3 unknown. Quality work paused: 0/36 h used, 18 reserved, no project or lowest score. MEASURED 842 ledger entries, 841 positive, 501 voice rows all eleven_v4; 25,407 against 25,000, 407 over, no open charges or new calls.
 
 - Dec 16, 4:26:38 PM MT. Status 585, direct. Signed-out K first hand verified, no claim of real time or headset. Card return built on the work branch. Attached four development stills and Test 20. Gameplay-first order remains, scores unjudged and quality clock 0 of 36 h, 18 reserved. Confirmed ledger 842 rows, 841 positive, 501 eleven_v4, 25,407 against 25,000, 407 over, nothing new or open. No more paid calls.
 
