@@ -9,6 +9,7 @@
 // The pose is a function of world.men.Sal, the seed and the tick alone: it changes only on a puppet step
 // (the face on its own step), so frames may be drawn in any order and twice.
 import { markPainter } from "../../men/marks";
+import { makeLinePlay } from "../../men/lineplay";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { ShopServe, Thing, World } from "../../../core/world";
@@ -1332,6 +1333,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
   let laughOverBody: LaughOverBody | null | undefined = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
   const marks = markPainter(root, "Sal");
+  const linePlay = makeLinePlay(root, "Sal", k);
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     if (disposed) return DISPOSED_SHOWN;
     const safeTick = Number.isFinite(tick) ? Math.max(-1_000_000, Math.min(1_000_000_000, tick)) : 0;
@@ -2509,6 +2511,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       riseOnTop(chest, Math.abs(riseLive - riseStep) <= STEP_BREATH_RIDE_M ? riseStep : riseLive);
       applyFace(head, stepFace);
     }
+    if (!play && !servePlan && !carryingCutSip && !cutSipEase && !inHandNow && linePlay(world, tick)) order.push("line");
     if (servePlan) {
       serveRig.applyArm(servePlan, () => wristGuard.apply());
       // Keep the resting non-serving hand above the felt/rail as the spine leans forward,

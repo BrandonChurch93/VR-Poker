@@ -27,6 +27,7 @@ import {
 } from "./fan";
 import { BULB_HDR_GAIN, buildLampGeometries, lampDomeInsideY, lampInsideMaterial, lampShadeMaterial } from "./lamp";
 import { lampPlaces, playerLitCigarTip, smokeStateOf } from "./room";
+import { isSalCigarExtinguished, makeRoomEffects } from "./effects";
 import {
   beadsRailMaterial,
   beadsStrandMaterial,
@@ -574,6 +575,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   // (night thickening + hand/thrown-thing swirls + fan coupling). Thread 0 tracks Sal's cigar, thread 1 the ashtray,
   // thread 2 the player's own lit cigar (world.shop.cigar, B8064).
   const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip());
+  const roomEffects = makeRoomEffects(parts["room.smoke-in-the-room"]);
 
   // All 17 room parts (including room.smoke-in-the-room) are built; no room standIn flags remain.
   // The plain stand-in light is not a shape: it is the plain material's uniforms, set in draw() below.
@@ -719,11 +721,13 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     tubeGlow.uniforms.uNeonLevel.value = neonLevel;
     tubeGlow.uniforms.uFlagged.value = flagged ? 1 : 0;
     const smokeNow = smokeStateOf(room);
+    const salTip = builtCigarTip();
+    const salExtinguished = isSalCigarExtinguished(world, safeTick);
     roomSmoke.set(
       { lamp: lampLevel, neon: neonLevel, bulb: lampNow.bulb, pivot: lampNow.pivot },
       safeFrame,
       hz,
-      builtCigarTip(),
+      salExtinguished ? null : salTip,
       {
         nightThick: smokeNow.nightThick,
         swirls: smokeNow.swirls,
@@ -731,6 +735,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
         playerCigarTip: playerLitCigarTip(world),
       },
     );
+    roomEffects.set(world, safeTick, hz, salTip);
   };
 
   let disposed = false;
@@ -788,6 +793,7 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
       }
     }
     curtain.dispose();
+    roomEffects.dispose();
     for (const geo of geometries) geo.dispose();
     for (const mat of materials) mat.dispose();
     light?.map.dispose();

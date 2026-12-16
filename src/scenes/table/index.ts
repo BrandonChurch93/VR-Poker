@@ -29,10 +29,12 @@ import { stepLiquids } from "./glass";
 import { lostByLean, stepPours } from "./pour";
 import { stepDrinks } from "./drinks";
 import { stepBought } from "./bought";
+import { stepVinceBowl } from "./vincebowl";
 import { sayTaken, stepBroken } from "./acts";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
 import { stepTakenOff } from "./takeoff";
-import { stepPeanuts } from "./peanut";
+import { stepPeanutReplies, stepPeanuts } from "./peanut";
+import { keepThrownCash } from "./cashkept";
 import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
@@ -200,6 +202,10 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       if (keys && keys.heldBy === null && !pastTheLine(things, "You").keys) toPot(things, keys, tick, clock);
       break;
     }
+    case "money_spent":
+      // Money thrown at a man that the game took as his (the lead's B8217; cashkept.ts): any other spend is not shown here.
+      keepThrownCash(things, e, tick, clock);
+      break;
     case "move_refused":
       // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
       // (letgo.ts). Too few stacks for the move is not that: they stay there and it is still his turn.
@@ -341,6 +347,7 @@ export const system: System = {
     world.things.happened = [];
     world.things.shownEarly = undefined;
     world.things.waitingDeal = null;
+    delete world.things.peanutActs;
     setTable(world.things);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
@@ -376,6 +383,8 @@ export const system: System = {
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
+    // Vince's own bowl, brought up and slid over at his line E4.08 (vincebowl.ts; kit/13, section 5; B8226).
+    stepVinceBowl(world, safeTick, clock);
     // The thing the shop named for Sal to take off the table by hand (takeoff.ts; B930, 2): his from the touch, before the hands of this tick.
     stepTakenOff(things, world.shop?.takeOff, safeTick);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
@@ -461,6 +470,7 @@ export const system: System = {
       },
       perStep,
     );
+    stepPeanutReplies(world, safeTick, clock);
     // The men's heads of this tick go to the flight as a list of three (things.ts, HeadSolid; B2950, 1).
     stepFreeThings(things, clock, safeTick, headsOf(world.men));
     // What the player let go and has come to lie where it may not stay goes on to its home (letgo.ts; B1295, 3).

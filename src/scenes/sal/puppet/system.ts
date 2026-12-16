@@ -8,13 +8,17 @@
 // changes only there too: a stepped puppet, never a still one.
 import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
+import { noteStare, staringBack } from "../../../core/stare";
 import { lookFromNow } from "../../../faces/live";
 import { hisRow } from "../../../faces/wordless";
 import { wordTimesOf } from "../../../talk/captions";
-import { LINE } from "../../../talk/data";
+import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
 import { hasLineFile, sayLine as sayToTalk } from "../../../talk/system";
 import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
+import { answeringLook, lineLookOf, linePointOf, reactionLook } from "../../men/lineacts";
+import { stepGesture } from "../../men/gesture";
+import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
@@ -78,6 +82,14 @@ export const laughRowsFor = (world: World, man: ManName): { shipped: string[]; p
   }
   return { shipped, plannedOnly };
 };
+
+/** A shipped cue can still belong exclusively to a once-a-night story. Calling
+ * sayLine on it as a reaction would bypass the moment's lockout (B8049).
+ * Keep the inventory intact: scripted performances still count for the pool. */
+export const reactiveLaughRowsFor = (world: World, man: ManName): string[] =>
+  laughRowsFor(world, man).shipped.filter((id) =>
+    !MOMENT_OF_ENTRY.get(id)?.entries.some((entry) => entry.id === id && entry.repeat === "once"),
+  );
 
 /**
  * The row of `man`'s pool that a line of his sounds (the lead's B4826 (3), Dec 9, 2026: "a row said aloud is a row
@@ -167,6 +179,15 @@ const rawLookPointOf = (target: string | null, ch: Character, s: ManState, world
       : tidy3([p[0], p[1], p[2]]);
   }
   if (isMan(target)) return tidy3(seatedHead(target, c));
+  if (target === "your-chair") {
+    const seat = frameOf("You", c).seat;
+    return tidy3([seat[0], c.seat.seatHeightM, seat[2]]);
+  }
+  const cue = linePointOf(target, ch.name, world, seatedHead(ch.name, c), fr);
+  if (cue) return tidy3(cue);
+  if (target === "mustache") return tidy3(seatedHead("Donnie", c));
+  if (target === "study-glass") return tidy3(pointOf("glass", ch, fr, sz, tr));
+  if (target === "your-hand" || target === "peanut") return tidy3(pointOf("table", ch, fr, sz, tr));
   if (target === "serve_thing") {
     const thing = servedThingOf(world.things.list, world.shop?.serve ?? null);
     const way = thing ? serveWayOf(world.things.list, thing) : null;
@@ -644,6 +665,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
+    delete s.watched;
+    delete s.gesture;
+    delete s.dip;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
     s.lookFromEyes = aheadOf(ch, ctx.config);
@@ -689,6 +713,13 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
       for (const e of world.game.happenings) {
         if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        if (e.kind === "thing_done" && me === "Vince" && e.name === "hands.fist.vince") {
+          s.gesture = { id: "H1.05", cue: T, until: T + 28 * k };
+        }
+        if (e.kind === "thing_done" && me === "Donnie") noteDip(s, e.name, T);
+        if (e.kind === "thing_done" && e.man === me && (e.name === "stare.start" || e.name === "stare.end")) {
+          noteStare(s, e, ticksOf(ctx.config.game.stareSeconds, ctx));
+        }
         for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
       }
     }
@@ -857,7 +888,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         const lineBusy =
           world.talk.speaking.some((l) => l.cutTick === null && l.endTick > T) ||
           world.talk.coming.some((l) => l.speaker === me && l.cutTick === null && l.startTick <= T + lockout);
-        const pool = laughRowsFor(world, me).shipped;
+        const pool = reactiveLaughRowsFor(world, me);
         const offLockout = pool.filter((id) => {
           const prev = lm.lastLaughRowAt.get(id);
           return prev === undefined || T - prev >= lockout;
@@ -1015,7 +1046,26 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const coming = s.lineId === null && !acting ? world.talk.coming.find((l) => l.speaker === me && l.cutTick === null) : undefined;
     const comingSpan = coming ? spanOf(coming.lineId, coming.startTick, coming.endTick) : null;
     const comingTo = coming && comingSpan && T >= comingSpan.from && T <= comingSpan.last ? saidToOf(world, me, coming.lineId, coming.startTick) : null;
-    if (saidTo !== null) {
+    // A line's explicit stage direction takes priority over a default reaction's stare at
+    // the player. Never take the dealer's glance or a game action's own target away from it.
+    const contest = staringBack(me, s, T, ctx.config);
+    const directed = contest ? "You" : reactionLook(world, me, T) ?? (
+      s.lineId !== null ? lineLookOf(s.lineId, T - s.lineSince, s.lineUntil - s.lineSince)
+      : coming && comingTo !== null ? lineLookOf(coming.lineId, T - coming.startTick, coming.endTick - coming.startTick)
+      : comingTo === null ? answeringLook(world, me, T, ownLineLead) : null);
+    const current = safeActionOf(s.action);
+    if (directed && !(acting && (HANDS_ACTIONS.includes(s.action) || (current.kind === "game" && current.look)))) {
+      const until = directed === "beer-cap" ? T + k : s.lineId !== null ? s.lineUntil : coming && comingTo !== null ? coming.endTick : T + k;
+      // Jitter should not restart the turn, but lifting a bottle well away
+      // from the first point should bring his eyes with it.
+      const movedCap = () => {
+        if (directed !== "beer-cap" || T - s.lookSince < 4 * k) return false;
+        const p = lookPointOf(directed, ch, s, world, ctx);
+        return Math.hypot(p[0] - s.lookPoint[0], p[1] - s.lookPoint[1], p[2] - s.lookPoint[2]) > 0.05;
+      };
+      if (s.lookAt !== directed || movedCap()) look(s, directed, T, Math.max(k, until - T), world, ctx, k);
+      else s.lookUntil = Math.max(s.lookUntil, until);
+    } else if (saidTo !== null) {
       const own = safeActionOf(s.action).look;
       if (acting && HANDS_ACTIONS.includes(s.action)) {
         const glance = saidTo === "table" ? null : glanceOf(T - s.lineSince, s.lineUntil - T, s.lookAt === saidTo, T - s.lookSince, s.lookSince > s.lineSince && s.lookSince > s.actionSince);
@@ -1069,7 +1119,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
 
     // ---- his idle business, when nothing of the game is his to do ----
-    if (s.action === "idle" && T >= s.nextBusinessAt) {
+    if (s.dip) stepDip(s, T, k);
+    if (s.action === "idle" && !contest && !s.dip && T >= s.nextBusinessAt) {
       const stream = ctx.random.stream(`${ch.unit}.business`);
       const hisTurn = view?.turn === me;
       const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
@@ -1108,6 +1159,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       if (engine !== undefined) (s as { engineUntil?: number }).engineUntil = engine;
       if (safeActionOf(s.action).inRest && s.actionSince === T) keepRest(s, rest, s.action, T);
     }
+    stepGesture(world, me, T, k);
   };
 
   // The shapes are made and posed in draw.ts, which alone imports three.js; it is loaded only in a browser.

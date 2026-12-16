@@ -1,0 +1,268 @@
+// The hand goes where the thing is, not where its line says it used to be.
+// A drawn pose has no memory: seeking a take and playing through it agree.
+// This layer changes only bones. The table/shop own contact, ownership, money,
+// sound and release. Nothing here starts an action or sets a busy tick.
+import * as THREE from "three";
+import { config } from "../../core/config";
+import type { ManState, Vec3, World } from "../../core/world";
+import type { ManName } from "../../game/events";
+import type { FaceWorld } from "../../faces/types";
+import type { BallBack, BallHeld } from "../../shop/ballback";
+import type { StuckDart } from "../../shop/stuck";
+import { headDrawnAt as salAt } from "../sal/built/headdrawn";
+import { headDrawnAt as vinceAt } from "../vince/built/headdrawn";
+import { headDrawnAt as donnieAt } from "../donnie/built/headdrawn";
+import { LINE, TABLE } from "../table/layout";
+import { potOf } from "../table/money";
+import { PEANUT_REPLY, peanutMeet } from "../table/peanut";
+import { gestureAt, gestureFree, handFree, stroke } from "./gesture";
+import { REACH, solveArm } from "./reach";
+
+type BodyWorld = FaceWorld & Partial<Pick<World, "things" | "hands" | "shop" | "room">>;
+type Hand = "R" | "L";
+type ShopPlaces = {
+  ballHeld?: readonly BallHeld[];
+  back?: readonly BallBack[];
+  stuck?: readonly StuckDart[];
+};
+type Place = { at: Vec3; along: Vec3; share: number; lift?: number };
+export interface LinePose {
+  id: string;
+  step: number;
+  R: Place;
+  L?: Place;
+}
+
+const ease = (v: number) => v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v);
+const roomPoint = (p?: readonly number[]): p is Vec3 => !!p && p.length === 3 && p.every(Number.isFinite);
+const up: Vec3 = [0, 1, 0];
+const place = (at: Vec3, along: Vec3, share: number, lift = 0): Place => ({ at, along, share, lift });
+
+// Donnie gets caught in the act, not after Sal points it out. Start on
+// the switch, not the sound (a muted game and a seek see the same pose).
+// A quick double pull cannot skip his way in. He leaves the money alone.
+function caughtAtPot(world: Readonly<BodyWorld>, tick: number, k: number): LinePose | null {
+  const lamp = world.room?.lamp;
+  const cue = world.talk.speaking.find(l => l.speaker === "Sal" && l.lineId === "C8.04" &&
+    l.startTick <= tick && tick < l.endTick && (l.cutTick == null || tick < l.cutTick));
+  const first = lamp && lamp.pulls > 0 && lamp.pulls <= 2 && lamp.darkSince != null && lamp.darkSince <= tick;
+  if (!first && !cue) return null;
+  const since = first ? lamp!.darkSince! : cue!.startTick;
+  const step = Math.floor((tick - since) / k);
+  const back = first && lamp!.on ? Math.floor((tick - lamp!.changedAt) / k) : -1;
+  const remaining = cue ? Math.ceil((cue.endTick - tick) / k) : 0;
+  const weight = ease(step / 12) * (back < 0 && first ? 1 : ease(Math.max(first ? 45 - back : 0, remaining) / 12));
+  if (weight <= 0 || !world.things) return null;
+  // Reach across the near edge of the highest settled packet. Use the
+  // pot's real height, never a stack still in a bettor's hand or on a path.
+  let top = -Infinity, near = -Infinity, side = 0;
+  for (const t of potOf(world.things)) {
+    if (t.heldBy || t.data.path || !roomPoint(t.p) || Math.hypot(t.p[0], t.p[2]) > LINE.radius) continue;
+    top = Math.max(top, t.p[1]);
+    if (t.p[0] > near) { near = t.p[0]; side = t.p[2]; }
+  }
+  if (!Number.isFinite(top)) return null;
+  const z = Math.min(0.014, Math.max(-0.052, side));
+  const x = Math.sqrt((LINE.potDiscRadius - 0.004) ** 2 - z ** 2);
+  const y = Math.max(TABLE.feltY + 0.16, top + 0.074);
+  return { id: "C8.04", step, R: place([x, y, z], [-1, -0.18, 0.12], weight, 0.046) };
+}
+
+// A reply's tick is a tick of the table. A row of talk may arrive before,
+// after, or never. Never play a second catch to make up for an absent row.
+function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number): LinePose | null {
+  const acts = world.things?.peanutActs;
+  if (acts && man !== "Sal") {
+    const a = acts.find(row => row.man === man && !row.released && row.since <= tick)
+      ?? acts.find(row => row.man === man && row.since <= tick);
+    if (a && roomPoint(a.at)) {
+      const step = Math.floor((tick - a.since) / k);
+      const end = PEANUT_REPLY[man];
+      const share = stroke(step / PEANUT_REPLY.meet) * (1 - stroke((step - end) / PEANUT_REPLY.recover));
+      // Vince turns his fingers back to his mouth. Donnie draws back over
+      // his own rail, then points after the peanut as he lets go.
+      const t = ease((step - PEANUT_REPLY.meet) / (end - PEANUT_REPLY.meet));
+      const along: Vec3 = man === "Vince" ? [-0.34, 0.95, -0.43 - 0.27 * t] : [-0.58, 0.9 - 0.96 * t, 0.23 + 0.59 * t];
+      const at = step < PEANUT_REPLY.meet ? peanutMeet(man) : a.at;
+      if (share > 0) return { id: man === "Vince" ? "C6.10" : "C6.11", step, R: place(at, along, share, 0.035) };
+    }
+  }
+  const shop: ShopPlaces | undefined = world.shop as ShopPlaces | undefined;
+  if (!shop) return null;
+  const ball = shop.ballHeld?.find(b => b.man === man && b.since <= tick);
+  if (ball && roomPoint(ball.p)) {
+    const step = Math.floor((tick - ball.since) / k);
+    const release = shop.back?.find(b => b.id === ball.id);
+    const p = release?.p ?? ball.p;
+    const low = man === "Vince" && !!release;
+    const contact: Vec3 = [p[0], p[1] + (low ? 0.016 : -0.011), p[2]];
+    const along: Vec3 = low ? [0.82, -0.36, 0.35] : [0, 0.93, 0.38];
+    return { id: man === "Vince" ? "G3.10" : "G3.08", step, R: place(contact, along, ease((step + 1) / 3)) };
+  }
+  if (man === "Vince" && shop.stuck) {
+    for (let j = shop.stuck.length - 1; j >= 0; --j) {
+      const d = shop.stuck[j]!;
+      if (d.by !== man || d.fromTick === undefined || !roomPoint(d.from)) continue;
+      const step = Math.floor((tick - d.fromTick) / k);
+      if (step < 0 || step >= 6) continue;
+      const follow = ease(step / 2);
+      const p: Vec3 = [d.from[0] + 0.06 * follow, d.from[1] + 0.06 * follow, d.from[2] - 0.14 * follow];
+      return { id: "G3.05", step, R: place(p, [0.4, 0.8 - 0.55 * follow, -0.35 - follow], 1 - ease((step - 2) / 4)) };
+    }
+  }
+  return null;
+}
+
+// No pose starts in the middle because somebody was betting on the first word.
+function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number): LinePose | null {
+  const s = world.men[man];
+  const act = gestureAt(s, tick, k);
+  if (!act || act.share <= 0) return null;
+  const { id, step, rise, share } = act;
+  const beat = Math.max(0, Math.min(act.hold, step - rise));
+  const pose = (R: Place, L?: Place): LinePose | null => R.share <= 0 ? null :
+    { id, step, R, ...(L && handFree(s, "L") ? { L } : {}) };
+  if (man === "Donnie" && id === "H1.17" && roomPoint(s.own?.chain)) {
+    const [x, y, z] = s.own.chain;
+    return pose(place([x - 0.025, y + 0.03, z + 0.01], [-0.2, 0.68, 0.78], share));
+  }
+  // headDrawn is a non-enumerable live read. The take has the same motion
+  // but not the read: reconstruct it, never reach for the stand-in head.
+  const head = s.headDrawn ?? (world.things && world.hands && world.room && world.shop
+    ? ({ Sal: salAt, Vince: vinceAt, Donnie: donnieAt })[man](world as World, tick, config)
+    : undefined);
+  const mid = head?.p ?? s.head;
+  if (!roomPoint(mid)) return null;
+  const [x, y, z] = mid;
+  if (man === "Sal") {
+    if (id !== "G5.07") return null;
+    return pose(place([x - 0.135, y + 0.064, z + 0.025], [0.1, 0.91, -0.34], share, 0.063));
+  }
+  if (man === "Vince") {
+    if (id === "G3.15")
+      return pose(place([x + 0.42, y - 0.2, z + 0.31], [0.54, 0.33, 0.88], share));
+    if (id === "H1.05")
+      return pose(place([x + 0.184, y + 0.018, z + 0.246], up, share));
+    if (id === "G5.12") {
+      const sweep = ease(beat / 8);
+      return pose(place([x + 0.103 - 0.2 * sweep, y + 0.147, z + 0.045], [-0.84, 0.3, -0.36], share, 0.062));
+    }
+    return null;
+  }
+  const pair = (dx: number, dy: number, dz: number, dir: Vec3, share: number, lift = 0) =>
+    pose(place([x + dx, y + dy, z - dz], dir, share, lift),
+      place([x + dx, y + dy, z + dz], [dir[0], dir[1], -dir[2]], share, lift));
+  switch (id) {
+    case "G3.07": return pair(-0.2, 0.06, 0.235, [-0.3, 1, -0.1], share);
+    case "G3.16": return pair(-0.135, -0.059, 0.164, [0.1, 0.91, 0.38], share);
+    case "G4.10":
+      return pose(place([x - 0.03, y + 0.17 + (beat % 4 < 2 ? 0.045 : 0), z - 0.04], [0.86, -0.2, 0.39], share, 0.055));
+    case "G4.24": {
+      const tremble = beat % 2 ? 0.014 : -0.014;
+      return pair(-0.212 + tremble, -0.192 + tremble, 0.044, [0.43, 0.52, 0.73], share);
+    }
+    case "G5.03": return pair(0.117, 0.06, 0.09, [0.38, 0.79, 0.45], share, 0.056);
+    case "G5.05": {
+      // The cut was to his mustache, not his crown. Cover the two halves
+      // of his upper lip in head space, including when he turns to speak.
+      const q = new THREE.Quaternion().fromArray(head?.q ?? [0, -Math.SQRT1_2, 0, Math.SQRT1_2]);
+      const side = (sign: number) => {
+        const tip = new THREE.Vector3(sign * 0.024, -0.038, 0.146).applyQuaternion(q);
+        const along = new THREE.Vector3(-sign * 0.84, 0.45, -0.22).applyQuaternion(q);
+        return place([x + tip.x, y + tip.y, z + tip.z], along.toArray(), share, 0.048);
+      };
+      return pose(side(-1), side(1));
+    }
+    case "G5.11": {
+      const rake = (1 - Math.cos(beat * Math.PI / 7)) / 2;
+      return pair(-0.099 + 0.169 * rake, 0.169 + 0.019 * rake, 0.074, [0.87, 0.15, 0.42], share, 0.05);
+    }
+    case "H1.13": {
+      const sweep = ease(beat / 7);
+      return pair(-0.078 + 0.188 * sweep, 0.129 - 0.041 * sweep, 0.102, [0.8, 0.42, 0.25], share, 0.05);
+    }
+    default: return null;
+  }
+}
+
+export function linePoseAt(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number, answering = false): LinePose | null {
+  const s = world.men[man];
+  if (!gestureFree(s, tick)) return null;
+  // A held object is the target for this very same answer (not a second
+  // gesture). An unrelated flinch, guard or duck always takes precedence.
+  if (answering && !String(s.args?.[0]).startsWith("use.ball.catch.")) return null;
+  const object = following(world, man, tick, k);
+  if (object || answering) return object;
+  if (man === "Donnie") {
+    const caught = caughtAtPot(world, tick, k);
+    if (caught) return caught;
+  }
+  return spoken(world, man, tick, k);
+}
+
+const bone = (root: THREE.Object3D, name: string) => {
+  let found: THREE.Object3D | undefined;
+  root.traverse(o => { if (!found && (o as THREE.Bone).isBone && o.name === name) found = o; });
+  return found;
+};
+function arm(root: THREE.Object3D, side: Hand) {
+  const shoulder = bone(root, "upper_arm_" + side), elbow = bone(root, "forearm_" + side);
+  const wrist = bone(root, "hand_" + side), pad = bone(root, "index_3_" + side);
+  if (!shoulder || !elbow || !wrist || !pad) return null;
+  const at = new THREE.Vector3(), start = new THREE.Vector3(), span = new THREE.Vector3(), dir = new THREE.Vector3();
+  const q = new THREE.Quaternion(), swing = new THREE.Quaternion();
+  const collar = shoulder.parent;
+  const pivot = new THREE.Vector3(), from = new THREE.Vector3(), toward = new THREE.Vector3(), joint = new THREE.Vector3();
+  const twist = new THREE.Quaternion(), parent = new THREE.Quaternion(), initial = new THREE.Quaternion();
+  // Let the collar follow only the last part of a long reach. Find the
+  // smallest rotation of its arc that brings the wrist into the two-bone
+  // solver's sphere. No bone grows, and the head and the other arm stay put.
+  function followCollar(goal: THREE.Vector3) {
+    if (!collar?.parent || collar.name !== "shoulder_" + side) return;
+    shoulder!.getWorldPosition(from);
+    elbow!.getWorldPosition(joint);
+    const reach = (from.distanceTo(joint) + joint.distanceTo(wrist!.getWorldPosition(toward))) * (REACH.stretchMost - 0.002);
+    if (from.distanceTo(goal) <= reach) return;
+    collar.getWorldPosition(pivot);
+    from.sub(pivot);
+    toward.subVectors(goal, pivot);
+    const r = from.length(), d = toward.length();
+    if (r * d < 1e-9) return;
+    const angle = from.angleTo(toward);
+    const edge = Math.acos(THREE.MathUtils.clamp((r * r + d * d - reach * reach) / (2 * r * d), -1, 1));
+    if (angle <= edge) return;
+    twist.setFromUnitVectors(from.normalize(), toward.normalize());
+    swing.identity().slerp(twist, 1 - edge / angle);
+    collar.parent.getWorldQuaternion(parent);
+    collar.getWorldQuaternion(initial);
+    collar.quaternion.copy(parent.invert()).multiply(swing).multiply(initial);
+    collar.updateMatrixWorld(true);
+  }
+  return (p: Place) => {
+    wrist.getWorldPosition(start);
+    pad.getWorldPosition(span).sub(start);
+    if (span.lengthSq() < 1e-8) return;
+    dir.fromArray(p.along).normalize();
+    // Compute the wrist from the *posed finger's* length (not a constant
+    // hand size). Rotate the offset and the wrist by the very same swing.
+    at.fromArray(p.at).addScaledVector(dir, -span.length());
+    swing.setFromUnitVectors(span.normalize(), dir);
+    wrist.getWorldQuaternion(q);
+    q.slerp(swing.multiply(q), p.share);
+    start.lerp(at, p.share);
+    start.y += (p.lift ?? 0) * 4 * p.share * (1 - p.share);
+    followCollar(start);
+    solveArm(shoulder, elbow, wrist, start, q);
+  };
+}
+
+export function makeLinePlay(root: THREE.Object3D, man: ManName, k: number) {
+  const R = arm(root, "R"), L = arm(root, "L");
+  return (world: Readonly<BodyWorld>, tick: number, answering = false): LinePose | null => {
+    const now = linePoseAt(world, man, tick, k, answering);
+    if (!now || !R) return null;
+    R(now.R);
+    if (now.L && L) L(now.L);
+    return now;
+  };
+}

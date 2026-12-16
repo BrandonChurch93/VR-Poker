@@ -3,6 +3,8 @@
 // Three.js with no browser-only drawing so both the app and Node tests run it directly.
 import { makeHandAnswer, type HandAnswered } from "../../men/handanswer";
 import { markPainter } from "../../men/marks";
+import { makeLinePlay } from "../../men/lineplay";
+import { makeDip } from "./dip";
 import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
@@ -266,6 +268,8 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   const laughOverBody: LaughOverBody | null = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
 
   const marks = markPainter(root, "Donnie");
+  const linePlay = makeLinePlay(root, "Donnie", k);
+  const dip = makeDip(root, k);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
   const handAnswer = makeHandAnswer(root, "Donnie", c);
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
@@ -676,6 +680,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
     // whole steps (src/scenes/men/handanswer.ts). Not on a bench's own play of a clip.
     const answered: HandAnswered | null = o.play ? null : handAnswer.apply(s as never, tick);
     if (answered) order.push("answer");
+    if (!o.play && !reached && !off && !sips.has(drawn.name) && linePlay(world, tick, !!answered)) order.push("line");
 
     // The laugh laid over the action he is in (the lead's B1581 (2), (3); src/scenes/men/laughover.ts): the trunk
     // takes the laugh's turns and both arms are solved back to where this drawing has the hands.
@@ -693,6 +698,7 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
       }
     }
     noteLaid(root, laughOver);
+    if (!o.play && dip(s, tick)) order.push("dip");
 
     // 5. Seat-side table props (card fan in left hand / table, whiskey glass on table / right hand).
     const propState = props.apply(drawn, clips);

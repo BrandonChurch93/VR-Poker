@@ -98,6 +98,8 @@ describe("an action said by the table sounds once, on its tick, at its place", (
     ["cigar.light", "lighter", "cigar.light"],
     ["peanut.crack", "peanut", "peanut.crack"],
     ["chair.scrape", "glass", "chair.scrape"],
+    // Vince's own bowl pushed to the player (the table's row, STATED by its builder Dec 15, 2026: cue "shop.slide", id "bowl.Vince"; the lead's B8226).
+    ["shop.slide", "peanut_bowl", "shop.slide"],
   ])("%s of a %s: one row of %s", (cue, kind, id) => {
     const r = room();
     const thing = r.made(kind, kind.endsWith("bottle") || kind === "glass" ? { fill: 0.5 } : {});
@@ -249,6 +251,9 @@ describe("built is \"the page reaches it\": the tool counts a line as a play onl
     expect(byKind.played).toEqual(["pour.glug", "pour.overflow"]);
     const notATable = playedTable(rows, [["src/sound/things.ts", things], ["src/scenes/table/b.ts", 'const rescue = "pour.own";\nconst CUES = "pour.own";\nconst MY_CUE_X = "pour.own";\nconst aB_CUE = "pour.own";\n']]);
     expect(notATable.played).toEqual([]);
+    // The shop's own writer of the row called with the cue first says it (ShopEngine.activity); a call of another name does not.
+    const called = playedTable(rows, [["src/sound/things.ts", things], ["src/shop/e.ts", 'this.activity("pour.own", t.id, t.p);\nsayActivity("pour.overfill");\nmyactivity("pour.overfill");\n']]);
+    expect(called.played).toEqual(["pour.glug"]);
     // The caller without the list is a road that went missing, not a silence.
     expect(activityRoad([["src/sound/things.ts", "stepActivities(world, ctx);"]], new Set(["pour.glug"])).broken).toBe(true);
     expect(playedTable(rows, [["src/sound/things.ts", "const x = stepActivities(world, ctx);"]]).missingRoads.map((m: { file: string }) => m.file)).toContain("src/sound/things.ts");
@@ -257,7 +262,12 @@ describe("built is \"the page reaches it\": the tool counts a line as a play onl
   it("in this tree: every line of ACTIVITY_SOUNDS is read; a sound whose cue a unit says is played and out of the plan, one nobody says is planned or played by another line", () => {
     const t = playedTable(gameRows(), readTree(), readPapers(), readPlan());
     expect(t.faults).toEqual([]);
-    expect(t.listens.length).toBe(ACTIVITY_SOUNDS.length);
+    // Every line whose sound is a row of the game's own table is read. One line names a row of the shop's group
+    // (`shop.slide`, Vince's bowl pushed across the felt; the lead's B8226): the shop's table reads that row
+    // (src/sound/PLAYED-SHOP-MUSIC.md, played by the shop's own hook), and this table leaves it out.
+    const games = new Set(t.rows.map((r: { id: string }) => r.id));
+    expect(ACTIVITY_SOUNDS.filter((l) => !games.has(l.id)).map((l) => `${l.cue} ${l.id}`)).toEqual(["shop.slide shop.slide"]);
+    expect(t.listens.length).toBe(ACTIVITY_SOUNDS.length - 1);
     const plan = JSON.parse(readFileSync("src/sound/plan.json", "utf8")) as { entries: { id: string }[] };
     const saidCues = t.listens.filter((a: { said: unknown[] }) => a.said.length > 0);
     for (const a of t.listens as { cue: string; id: string; said: unknown[] }[]) {

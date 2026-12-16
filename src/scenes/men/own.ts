@@ -14,6 +14,7 @@
 // face lays on (tests/men.own.test.ts measures how far the drawn body's point stands from the written one).
 import type { ManState, Vec3 } from "../../core/world";
 import type { Drawn } from "./drawn";
+import { bendAt, bentPoint } from "./dip";
 
 export type OwnName = "toothpick" | "chain" | "jacket";
 export type Own = Partial<Record<OwnName, Vec3>>;
@@ -62,5 +63,10 @@ export const ownAt = (table: OwnTable, drawn: Readonly<Drawn>): Own => {
 /** What the puppet is given (src/scenes/sal/puppet/system.ts, the option `own`). */
 export const ownGiver =
   (table: OwnTable, drawnAt: (s: Readonly<ManState>, tick: number, k: number) => Drawn) =>
-  (s: Readonly<ManState>, tick: number, k: number): Own =>
-    ownAt(table, drawnAt(s, tick, k));
+  (s: Readonly<ManState>, tick: number, k: number): Own => {
+    const own = ownAt(table, drawnAt(s, tick, k));
+    const angle = bendAt(s, tick, k);
+    if (angle && own.chain) own.chain = bentPoint(own.chain, angle);
+    if (angle && own.jacket) own.jacket = bentPoint(own.jacket, angle);
+    return own;
+  };

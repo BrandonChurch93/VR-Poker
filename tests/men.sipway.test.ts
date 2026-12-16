@@ -64,6 +64,7 @@ const topUnder = (x: number, z: number): number | null => {
 interface Read { steps: number; inFoot: string[]; under: string[]; deepestInFootMm: number; lowestOverTopMm: number; lowestAtGrabMm: number; points: number; pads: number }
 const readMan = async (who: Man, tier: Tier): Promise<Read> => {
   const man = await join(who, tier);
+  expect(man.sips.size, `${who} ${tier} sip count`).toBe(3);
   const spots = moneySpots(who).stacks;
   /** How far inside a footprint, m (under 0: outside all of them). */
   const inside = (x: number, z: number): number => {
@@ -117,7 +118,7 @@ describe("a sip's way: no pad over a pile's footprint and no point of the hand u
     for (const tier of ["rough", "film"] as const) {
       it(`${who}, ${tier}: every step of every sip of his file`, async () => {
         const r = await readMan(who, tier);
-        console.log(`MEASURED ${who} ${tier} (the files' own steps; no night, no look, no breath): ${r.steps} steps of ${who === "Vince" ? 2 : 3} sips, ${r.points} points of the right hand, ${r.pads} of them pads; steps with a pad inside a footprint ${r.inFoot.length} (the pad nearest a footprint ${r.deepestInFootMm > 0 ? `${r.deepestInFootMm.toFixed(1)} mm inside` : `${(-r.deepestInFootMm).toFixed(1)} mm outside`}); steps with the hand under the top ${r.under.length} (the lowest point ${r.lowestOverTopMm.toFixed(1)} mm over it, under 0 is under; at the grab ${r.lowestAtGrabMm.toFixed(1)} mm over the felt)${r.inFoot.length + r.under.length > 0 ? `; ${[...r.inFoot.slice(0, 3), ...r.under.slice(0, 3)].join("; ")}` : ""}`);
+        console.log(`MEASURED ${who} ${tier} (the files' own steps; no night, no look, no breath): ${r.steps} steps of 3 sips, ${r.points} points of the right hand, ${r.pads} of them pads; steps with a pad inside a footprint ${r.inFoot.length} (the pad nearest a footprint ${r.deepestInFootMm > 0 ? `${r.deepestInFootMm.toFixed(1)} mm inside` : `${(-r.deepestInFootMm).toFixed(1)} mm outside`}); steps with the hand under the top ${r.under.length} (the lowest point ${r.lowestOverTopMm.toFixed(1)} mm over it, under 0 is under; at the grab ${r.lowestAtGrabMm.toFixed(1)} mm over the felt)${r.inFoot.length + r.under.length > 0 ? `; ${[...r.inFoot.slice(0, 3), ...r.under.slice(0, 3)].join("; ")}` : ""}`);
         expect(r.pads).toBeGreaterThan(20);
         expect(r.steps).toBeGreaterThan(60);
         expect(r.inFoot).toEqual([]);

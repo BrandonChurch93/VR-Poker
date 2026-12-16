@@ -49,9 +49,14 @@ interface OverBet {
   /** The money on the table against the game's count: the tick before the push was read, and REST_BY ticks after. */
   before: Money;
   after: Money;
+  /** The player's moves before it in the same night that pushed no more than the round takes: what went back and whether Sal slid, in the CALM ticks after each. */
+  calm: Calm[];
 }
+interface Calm { tick: number; move: string; back: number; salSlide: boolean }
+/** Ticks read after a move that pushed nothing too many. */
+const CALM = 60;
 
-const overBet = (seed: number, script: boolean): OverBet | null => {
+const overBet = (seed: number, round: "before_draw" | "after_draw" | null): OverBet | null => {
   const { systems } = makeSystems({ playerByHands: true });
   const engine = createEngine({ seed, systems });
   const world = engine.world as World;
@@ -59,7 +64,7 @@ const overBet = (seed: number, script: boolean): OverBet | null => {
   engine.setSource(
     playerHands(config, tablePort, engine.ctx.random, {
       override: (step, view, tries) => {
-        if (!script || done || tries > 0 || step.what !== "turn" || view.round !== "before_draw" || view.handNumber < 2 || view.toCallStacks !== 0) return undefined;
+        if (round === null || done || tries > 0 || step.what !== "turn" || view.round !== round || view.handNumber < 2 || view.toCallStacks !== 0) return undefined;
         done = true;
         return { do: "push_stacks", stacks: view.betStacks + EXTRA };
       },
@@ -75,14 +80,21 @@ const overBet = (seed: number, script: boolean): OverBet | null => {
   const salNow = (): SalAt => ({ action: world.men.Sal.action, args: [...world.men.Sal.args], since: world.men.Sal.actionSince, until: world.men.Sal.actionUntil });
   let out: OverBet | null = null;
   let was: Money | null = null;
+  const calm: Calm[] = [];
   for (let i = 0; i < 60_000 && !world.game.over; i++) {
     if (!out && world.game.view) was = money();
     engine.step(1);
     const tick = world.tick;
     for (const e of world.game.happenings as GameEvent[]) {
       if (!out && e.kind === "move" && e.seat === "You" && e.stacksSlidBack > 0) {
-        out = { seed, move: e, tick, rollBroken: (world.game.happenings as GameEvent[]).some((x) => x.kind === "roll_broken"), heard: [], sal: [], back: new Map(), lines: [], before: was!, after: was! };
+        out = { seed, move: e, tick, rollBroken: (world.game.happenings as GameEvent[]).some((x) => x.kind === "roll_broken"), heard: [], sal: [], back: new Map(), lines: [], before: was!, after: was!, calm };
       } else if (out && e.kind !== "line_said") out.heard.push({ at: tick - out.tick, kind: e.kind });
+      else if (!out && e.kind === "move" && e.seat === "You" && e.stacksSlidBack === 0) calm.push({ tick, move: e.move, back: 0, salSlide: false });
+    }
+    for (const c of calm) {
+      if (tick - c.tick > CALM) continue;
+      c.back = Math.max(c.back, things().filter((t) => t.data.mvKind === "take_back" && Number(t.data.mvFirst) === c.tick && t.owner === "You").length);
+      if (world.men.Sal.action === "slide stacks back" && world.men.Sal.actionSince >= c.tick) c.salSlide = true;
     }
     if (!out) continue;
     const at = tick - out.tick;
@@ -99,13 +111,17 @@ const overBet = (seed: number, script: boolean): OverBet | null => {
 
 const STACKS = [1, 2, 4];
 const ROLL = [5, 3];
+/** The same push of the hands at a turn AFTER the draw. */
+const LATE = [1];
 const got = new Map<string, OverBet | null>();
 beforeAll(() => {
-  for (const seed of STACKS) got.set(`stacks ${seed}`, overBet(seed, true));
-  for (const seed of ROLL) got.set(`roll ${seed}`, overBet(seed, false));
+  for (const seed of STACKS) got.set(`stacks ${seed}`, overBet(seed, "before_draw"));
+  for (const seed of ROLL) got.set(`roll ${seed}`, overBet(seed, null));
+  for (const seed of LATE) got.set(`late ${seed}`, overBet(seed, "after_draw"));
 }, 420_000);
 const stacks = () => STACKS.map((seed) => ({ seed, o: got.get(`stacks ${seed}`)! }));
 const rolls = () => ROLL.map((seed) => ({ seed, o: got.get(`roll ${seed}`)! }));
+const lates = () => LATE.map((seed) => ({ seed, o: got.get(`late ${seed}`)! }));
 const all = () => [...stacks().map((x) => ({ ...x, how: "stacks" })), ...rolls().map((x) => ({ ...x, how: "roll" }))];
 
 describe("B5.01 (Sal, B5.m01): the player pushes more than the round allows", () => {
@@ -187,6 +203,44 @@ describe("B5.01 (Sal, B5.m01): the player pushes more than the round allows", ()
       expect(said[0].speaker, `seed ${seed}`).toBe("Sal");
     }
     for (const { seed, o } of rolls()) console.log(`MEASURED roll, seed ${seed} (${o.move.round}): lines after the move: ${o.lines.slice(0, 4).map((l) => `+${l.at} ${l.id} ${l.speaker}`).join(", ")}`);
+  });
+
+  test("after the draw, where the hands push a roll worth more than the extra and the game breaks none: the roll goes back whole to its place, Sal's hand goes with it, and the money is the game's count", () => {
+    // MEASURED before the mend (seed 1, hand 2, tick 13258): the bet is 2, the hands push roll.You.0 (5), the game
+    // takes 2 from his loose stacks and names 3 slid back, breaks no roll; the roll lay past his line 300 ticks on.
+    for (const { seed, o } of lates()) {
+      expect(o, `seed ${seed}: the over bet was made`).not.toBeNull();
+      const first = o.back.get(1)!;
+      const rest = o.back.get(REST_BY)!;
+      console.log(`MEASURED after the draw, seed ${seed}: hand ${o.move.hand}, tick ${o.tick}, ${o.move.round}: ${o.move.move} ${o.move.stacks}, slid back ${o.move.stacksSlidBack}; went back: ${first.map((x) => x.id).join(", ")}; ${REST_BY} ticks after: the table's You ${o.after.you} / pot ${o.after.pot} / all ${o.after.all} (the game's You ${o.after.gameYou}, pot ${o.after.gamePot}; all before ${o.before.all}); past the line ${o.after.pastLine}; Sal: ${o.sal.slice(0, 4).map((s) => `+${s.since - o.tick} ${s.action}${s.args.length ? ` [${s.args}]` : ""}`).join(", ")}; lines: ${o.lines.slice(0, 4).map((l) => `+${l.at} ${l.id} ${l.speaker}`).join(", ")}`);
+      expect([o.move.round, o.move.stacksSlidBack, o.rollBroken], `seed ${seed}`).toEqual(["after_draw", EXTRA, false]);
+      expect(o.after.all, `seed ${seed}: all the money on the table`).toBe(o.before.all);
+      expect(o.after.you, `seed ${seed}: the player's money on the table against the game's count`).toBe(o.after.gameYou);
+      expect(o.after.pastLine, `seed ${seed}: money of his left lying past the line`).toBe(0);
+      expect(first.length, `seed ${seed}: pieces stamped take_back on the move`).toBeGreaterThan(0);
+      for (const s of first) expect([s.seat, s.owner, /^(stack|roll)\.You\./.test(s.id), s.pastLine], `seed ${seed} ${s.id}`).toEqual([config.game.dealer, "You", true, true]);
+      for (const s of rest) expect(s.pastLine, `seed ${seed} ${s.id}: past the line ${REST_BY} ticks after`).toBe(false);
+      const slide = o.sal.find((s) => s.action === "slide stacks back");
+      expect(slide, `seed ${seed}: Sal's action`).toBeDefined();
+      expect(slide!.args, `seed ${seed}`).toEqual(["You"]);
+      expect(slide!.since - o.tick, `seed ${seed}: ticks from the move to its start`).toBeGreaterThanOrEqual(0);
+      expect(slide!.since - o.tick, `seed ${seed}: ticks from the move to its start`).toBeLessThanOrEqual(K);
+      // After the draw the line is not B5.01 (its moment is before the draw).
+      expect(o.lines.filter((l) => l.id === "B5.01").length, `seed ${seed}: B5.01 after the draw`).toBe(0);
+    }
+  });
+
+  test("the control: a move of the player's that pushes no more than the round takes sends nothing back and starts no slide of Sal's", () => {
+    let read = 0;
+    for (const { seed, o, how } of [...all(), ...lates().map((x) => ({ ...x, how: "late" }))]) {
+      for (const c of o.calm) {
+        expect(c.back, `${how}, seed ${seed}, the ${c.move} on tick ${c.tick}: pieces of his sent back`).toBe(0);
+        expect(c.salSlide, `${how}, seed ${seed}, the ${c.move} on tick ${c.tick}: Sal's slide`).toBe(false);
+        read++;
+      }
+    }
+    console.log(`MEASURED the control: ${read} moves of the player's with nothing too many, in ${STACKS.length + ROLL.length + LATE.length} nights: 0 pieces sent back, 0 slides of Sal's`);
+    expect(read).toBeGreaterThan(0);
   });
 
   test.todo("B5.01: Sal's own clip sal.act.B5.01.1 (28 steps, in his body file) is started by nothing; his hand goes by the made keys of \"slide stacks back\" (pot to the player's pile), not from where the extra lies");

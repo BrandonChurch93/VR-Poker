@@ -519,6 +519,11 @@ export const ACTIVITY_SOUNDS: readonly ActivitySound[] = [
   // stream on that tick and writes no pour.end.
   { cue: "pour.short", id: "pour.short" },
   { cue: "chair.scrape", id: "chair.scrape" },
+  // Vince's own bowl come down on the felt and pushed to the player (script E4.08; the lead's B8226; the table's
+  // src/scenes/table/vincebowl.ts says the row once, on the tick it really slides, and not when he holds it out).
+  // The list: "an object pushed across felt and let go: a soft drag and stop". The shop's own slide of a bought
+  // thing (src/shop/buying.ts, source "Sal") is another event and is not this line.
+  { cue: "shop.slide", id: "shop.slide" },
   { cue: "lighter.open", id: "lighter.open" },
   { cue: "lighter.miss", id: "lighter.miss" },
 ];

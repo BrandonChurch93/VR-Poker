@@ -1,7 +1,5 @@
 // THE HOUSE CARD'S OWN GRIP (the lead's B1347, 4): "Thumb on the near face, fingers on the far face. Bar: 0 points of
 // the hand's skin between the card's two faces at the hold and through the carry, on both tiers."
-// The hold is the level one the ranking card shares (the lead's B8045; FLAT_GRIPS in src/hands/grips.ts): the card
-// lies level under the hand, the four fingers and the palm on its upper face, the thumb under it.
 // The clay of both tiers is read off the disk and posed by the unit's own poser (pipeline/look/bench/hands_tools/
 // card_fit.ts): no browser, no picture. Case 1 reads the grip as src/hands/grips.ts gives it. Case 2 plays the real
 // table by the mouse: each hand takes the house card, carries it out over the felt, back, and lays it down; at every
@@ -41,7 +39,7 @@ const clayOf = async (side: HandSide, tier: (typeof TIERS)[number]) => {
 };
 
 describe("the house card in the hand", () => {
-  it("the grip: the thumb under the card, the four fingers and the palm on it, no point of the skin between the card's two faces, on both tiers and both hands", async () => {
+  it("the grip: the thumb's pad on the face, the four fingers on the back, no point of the skin between the card's two faces, on both tiers and both hands", async () => {
     for (const side of HAND_SIDES) {
       const grip = gripFor(side, shapeOfKind("house_card"));
       for (const tier of TIERS) {
@@ -53,27 +51,25 @@ describe("the house card in the hand", () => {
           grip.pinch,
           grip.around ?? 0,
         );
-        // (how far the skin is off the face it is at: the thumb under the card, the others over it)
         const off = (g: Group) =>
-          g === "thumb pad" ? -HALF_M - r.hi[g] : r.lo[g] - HALF_M;
+          g === "thumb pad" ? r.lo[g] - HALF_M : -HALF_M - r.hi[g];
         console.log(
           `house card's grip, MEASURED (${side}, ${tier}): points between the faces ${r.betweenAll}; through ${r.through.join(", ") || "none"}; skin off the card, mm: ${(["thumb pad", ...FINGERS, "palm"] as Group[]).map((g) => `${g} ${(off(g) * 1000).toFixed(2)}`).join(", ")}`,
         );
         expect(r.betweenAll, `${side} ${tier}`).toBe(0);
         expect(r.through, `${side} ${tier}`).toEqual([]);
-        // the thumb's pad is under the card (MEASURED 3.93 to 4.94 mm under its lower face, the clay's skin
-        // inside the round fingers the hold is reckoned by); the thumb's root is not over the card at all
-        expect(r.over["thumb pad"]).toBeGreaterThan(0);
+        // the thumb's pad is on the face's side and at the face; the thumb's root is not over the card at all
+        expect(r.over["thumb pad"]).toBeGreaterThan(100);
         expect(off("thumb pad")).toBeGreaterThan(0);
-        expect(off("thumb pad")).toBeLessThan(0.005);
+        expect(off("thumb pad")).toBeLessThan(0.001);
         expect(r.over["thumb root"]).toBe(0);
-        // each finger is over the card and at its upper face
+        // each finger is on the back's side and at the back
         for (const g of FINGERS) {
           expect(r.over[g], `${side} ${tier} ${g}`).toBeGreaterThan(100);
           expect(off(g), `${side} ${tier} ${g}`).toBeGreaterThan(0);
           expect(off(g), `${side} ${tier} ${g}`).toBeLessThan(0.0015);
         }
-        // the palm is over the card
+        // the palm is behind the card
         expect(off("palm")).toBeGreaterThan(0);
       }
     }

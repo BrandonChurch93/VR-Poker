@@ -53,6 +53,8 @@ interface Phase {
   lift?: number;
   /** What the hand is doing once this phase is over. */
   then?: Mode;
+  /** The hand closes here naming no thing (a peanut out of the bowl). */
+  nut?: boolean;
 }
 type Mode = "free" | "reach" | "carry" | "latched" | "watch" | "press";
 /** The four turns of a held thing: face down, facing you, facing the men, face up. */
@@ -74,6 +76,8 @@ interface Hand extends HandPose {
   pourInto: string | null;
   /** The button came up while the hand was still taking the thing. */
   upWaiting: boolean;
+  /** The hand closes in the bowl of peanuts and names no thing: the table makes the peanut (NUT, below). */
+  nut: boolean;
   /** Where the thing in the hand lay when the hand was sent for it. */
   tookAt: Vec3 | null;
   /** Ticks left of a throw's follow-through: the hand goes on after the pointer before the idle hover brings it back onto the arm. */
@@ -110,6 +114,12 @@ interface State {
   lean: Vec3;
   leanTo: Vec3 | null;
   watchUp: boolean;
+  /**
+   * A press of the help key that came while the watch was up and the pressing hand not yet free (still on its way
+   * to or from the watch, or the watch not yet raised): it is made on the first tick the hand is free. One key
+   * press, one press of the watch (the lead's B8069, B8175: a second H did not close the help).
+   */
+  helpWaits?: boolean;
   /** The hand the mouse was on when a nearer hand was lent it for one of his own things (B1286, 1); a press on any other thing goes back to it. */
   lent: HandSide | null;
   left: Hand;
@@ -243,6 +253,15 @@ export const MOUSE_LEAN = { mostM: 0.45, easyM: 0.5, mPerSecond: 0.7, headM: 0.1
  * level. pastM: how far past the room's own pull the pinch is drawn down, so the pull is made for sure.
  */
 export const PULL = { pointM: 0.05, upRad: (60 * Math.PI) / 180, pastM: 0.015 };
+/**
+ * A PEANUT OUT OF THE BOWL BY THE MOUSE (the lead's B8199, Dec 15, 2026: "click the contents for a nut; rim for
+ * bowl"). A press whose ray crosses the plane of the bowl's rim within `inM` of its axis (the wall is at 0.064, the
+ * table's opening 0.06) is on the peanuts: the hand comes `overM` over the rim, goes `inRimM` under it, its fingers
+ * `downRad` down, and closes there naming no thing, as a tracked hand does; the table makes the peanut at the grip
+ * point (peanut.ts) and the hands' close window gives it (system.ts, the bowl's opening). A press outside that, on
+ * the rim or the wall, takes the bowl as before. `waitS`: the closed hand stays in the bowl this long for the peanut.
+ */
+export const NUT = { inM: 0.045, overM: 0.07, inRimM: 0.005, downRad: (65 * Math.PI) / 180, waitS: 0.15 };
 
 export const HOVER: { onArm: boolean } = {
   onArm: (() => {
@@ -304,7 +323,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, tip: 0, tipping: false, pourInto: null, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, tip: 0, tipping: false, nut: false, pourInto: null, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -975,6 +994,41 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const g = graspPose(side, c, shape);
     return { ...g, p: wristFor(g.q, PUSH.grip, shape.p), pinch: 0, curl: CURLS.open };
   };
+  // ---- a peanut out of the bowl (the lead's B8199: "click the contents for a nut; rim for bowl") ----
+  /** Whether the pointer is on what is IN the bowl: its ray crosses the plane of the rim within NUT.inM of the bowl's axis, the bowl standing free. */
+  const nutPointed = (shape: ThingShape): boolean => {
+    if (shape.kind !== "peanut_bowl" || shape.where !== "table" || !port.openingAt) return false;
+    const d = ray();
+    if (Math.abs(d[1]) < 1e-6) return false;
+    const t = (shape.p[1] + shape.halfHeight - headAt[1]) / d[1];
+    if (t <= 0) return false;
+    return Math.hypot(headAt[0] + d[0] * t - shape.p[0], headAt[2] + d[2] * t - shape.p[2]) <= NUT.inM;
+  };
+  /** The wrist that puts the table's grip point on the bowl's axis, `overM` over its rim: the fingers down into it and away from the shoulder. */
+  const nutPose = (side: HandSide, bowl: ThingShape, overM: number): HandPose => {
+    const S = shoulderNow(side, c);
+    const q = qMul(qAxis([0, 1, 0], Math.atan2(-(bowl.p[0] - S[0]), -(bowl.p[2] - S[2]))), qAxis([1, 0, 0], -NUT.downRad));
+    return { p: wristFor(q, PUSH.grip, [bowl.p[0], bowl.p[1] + bowl.halfHeight + overM, bowl.p[2]]), q, pinch: 0, curl: CURLS.open };
+  };
+  /** One peanut: over the bowl, down into its opening, closed with no thing named (the table makes the peanut there and the hands' close window gives it), up again and carried. */
+  const nut = (side: HandSide, bowl: ThingShape) => {
+    const h = s[side];
+    const over = nutPose(side, bowl, NUT.overM);
+    const into = nutPose(side, bowl, -NUT.inRimM);
+    const pinched = { pinch: 1, curl: CURLS.pinchRest };
+    h.lift = 0;
+    h.turn = 0;
+    h.upWaiting = false;
+    h.tookAt = null;
+    h.mode = "reach";
+    play(h, [
+      { to: over, ticks: reachTicks(h.p, over.p), lift: 0.03 },
+      { to: into, ticks: ticks(0.15) },
+      { to: { ...into, ...pinched }, ticks: ticks(0.1), nut: true },
+      { ticks: ticks(NUT.waitS) },
+      { to: { ...over, ...pinched }, ticks: ticks(0.2), then: "carry" as Mode },
+    ]);
+  };
   /** The wrist that puts the pinch on a hanging handle: the hand comes up to it from below, its fingers up and ahead. */
   const pullPose = (side: HandSide, one: Pull, downM = 0): HandPose => {
     const S = shoulderNow(side, c);
@@ -1460,6 +1514,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: over, ticks: ticks(0.16), ease: "out", lift: 0.004 },
     ]);
   };
+  /** The watch is up before him and the right hand is free to press it. */
+  const watchReady = (): boolean => s.watchUp && s.right.mode === "free" && s.right.line.length === 0 && dist(s.left.p, watchPose(c, headAt).p) < 0.004;
   const press = (item: "watch" | "seat" | "leave", stays: boolean) => {
     const h = s.right;
     const wrist: Pose = { p: s.left.p, q: s.left.q };
@@ -1558,6 +1614,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       } else if (mans && (!shape || dist(headAt, mans.p) < dist(headAt, shape.p))) {
         if (atEase(side) && dist(touchPose(side, mans).p, shoulderNow(side, c)) <= ARM_FULL_M) touch(side, mans);
       } else if (!shape) s.looking = true;
+      else if (nutPointed(shape)) {
+        // what is in the bowl, not the bowl: one peanut, where the arm of the leaned shoulder reaches into it; past it nothing is done
+        if (atEase(side) && dist(nutPose(side, shape, -NUT.inRimM).p, shoulderNow(side, c)) <= ARM_FULL_M && port.openingAt!(world, nutPose(side, shape, -NUT.inRimM), side) === shape.id) nut(side, shape);
+      }
       // past the bound the hand is not sent (B1275, 1; B1286, 2): it stays on its arm, toward the pointer
       else if (!HOVER.onArm || pressReachesAsNow(port, world, shape, by) || from(by, shape) <= (BOUND.on ? BOUND_FULL_M : ARM_FULL_M)) {
         if (by !== side && s.lent === null) s.lent = side;
@@ -1617,6 +1677,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         return;
       }
       if (!mouseTakesKey(world, event.code, event.focused === true)) return;
+      // (an H that waits for the hand is his last word on the watch only until he presses another of its keys)
+      if (what === "watch" || what === "seat" || what === "leave") s.helpWaits = false;
       if (what === "switch") {
         if (s.watchUp) return; // the left hand is showing the watch
         if (h.holds !== null && h.line.length === 0) {
@@ -1653,9 +1715,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           s.active = "right";
           s.lent = null;
         }
-      } else if (s.watchUp && s.right.mode === "free" && s.right.line.length === 0 && dist(s.left.p, watchPose(c, headAt).p) < 0.004) {
+      } else if (watchReady()) {
         press(what === "help" ? "watch" : what, what !== "help");
-      }
+      } else if (what === "help" && s.watchUp && s.right.holds === null) s.helpWaits = true;
     }
   };
   const turn = (side: HandSide, by: number) => {
@@ -1670,11 +1732,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // ---- one tick ----
   const move = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
+    if (h.nut) {
+      // the peanut the table made in the closed hand is the thing it holds; a hand that came up with none is free again
+      const got = world.hands[side].holds;
+      if (h.holds === null && got !== null) {
+        h.holds = got;
+        h.nut = false;
+      } else if (h.line.length === 0) {
+        h.nut = false;
+        if (h.holds === null) h.mode = "free";
+      }
+    }
     const ph = h.line[0];
     if (ph) {
       if (h.lineTick === 0) {
         h.from = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
         if (ph.holds !== undefined) h.holds = ph.holds;
+        if (ph.nut) h.nut = true;
       }
       h.lineTick++;
       const u = clamp01(h.lineTick / ph.ticks);
@@ -2036,6 +2110,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const to = h.tipping && h.mode === "carry" && (h.tip > 1e-6 || pourOver(world, h)?.ready !== false) ? USE.mostRad : 0;
         h.tip = tidy(h.tip + clamp(to - h.tip, -USE.radPerSecond / hz, USE.radPerSecond / hz));
       }
+      // a help press that waited for the hand: made now that the watch is up and the hand is free
+      if (!s.watchUp) s.helpWaits = false;
+      else if (s.helpWaits && watchReady()) {
+        s.helpWaits = false;
+        press("watch", false);
+      }
       move(world, "left");
       move(world, "right");
     } finally {
@@ -2047,7 +2127,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const h = s[side];
     const wrist: Pose = { p: h.p, q: h.q };
     // (sentTo: the place named for the thing let go this tick, on a table that takes a place; the lead's B1909)
-    return { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), holds: h.holds, ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}) };
+    return { tracked: true, wrist, pinch: h.pinch, curl: h.curl, joints: jointsOf(side, wrist, h.pinch, h.curl), ...(h.nut && h.holds === null ? {} : { holds: h.holds }), ...(h.named ? { sentTo: [h.named[0], h.named[1]] as [number, number] } : {}) };
   };
   const headTurn = (): Quat => {
     const cam = camera();

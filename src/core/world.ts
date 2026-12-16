@@ -135,7 +135,7 @@ export interface ThingHappening {
   what:
     | "knock" | "landed" | "hit" | "spill" | "left_table" | "tipped" | "came_back" | "dealt"
     | "activity" // an action that actually took place; one per action, not one per animation frame
-    | "eaten" // the player ate it: `id` the thing (a peanut), `at` his mouth, `speed` 0, `on` "You" (the lead's B2860 (3), Dec 7, 2026)
+    | "eaten" // a peanut at the eater's mouth, speed 0; on "You" or "Vince". Only "You" changes the player's count.
     | "struck" // a thing in the player's hand met a solid: `id` the thing, `at` where they met, `speed` the hand's there, `on` the solid ("rail")
     | "grabbed"; // the player's hand closed on a man's own thing, which stays his: `id` the thing, `at` its place, `speed` 0, `on` the man's name
   /** The thing it happened to, or for a knock the hand: "hand:left", "hand:right". */
@@ -163,6 +163,9 @@ export interface ThingHappening {
   draw?: boolean;
 }
 export interface ThingsSlice {
+  /** The held peanut and fingertip for each return. The fingertip stays at the
+   * release for the hand's recovery, while the thing itself flies freely. */
+  peanutActs?: { man: "Donnie" | "Vince"; id: string; since: number; from: Vec3; at: Vec3; released: boolean }[];
   list: Thing[];
   /** Counts used to make new ids, by kind. */
   made: Record<string, number>;
@@ -175,6 +178,17 @@ export interface ThingsSlice {
    * (Added by table_builder_twenty, the lead's leave B3483 (2), Dec 8, 2026.)
    */
   shownEarly?: { tick: number; n: number; happened: ThingHappening[] };
+  /**
+   * The way of Vince's own bowl, id "bowl.Vince", from his line E4.08 on (src/scenes/table/vincebowl.ts; kit/13,
+   * section 5; the lead's B8226, Dec 15, 2026): the ticks and the points of its middle. Absent before E4.08.
+   * (Added by table_builder_twenty.)
+   */
+  vinceBowl?: {
+    id: string; lineStart: number; madeTick: number; fromTick: number; downTick: number; letGoTick: number; restTick: number;
+    origin: Vec3; from: Vec3; down: Vec3; rest: Vec3; hand: "right" | "left";
+    /** True while no place on the felt is clear for it: he holds it out at `rest` from downTick to restTick. `back`: not taken, he took it back. */
+    held: boolean; back: boolean; slid: boolean; given: boolean;
+  };
   /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
   handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number; /** The hand's velocity in each of its last few ticks, newest last: what a throw is read from. (Added by table_builder_twenty, ruling B356.) */ moved?: Vec3[] }>;
   /**
@@ -269,6 +283,11 @@ export interface Before {
 export interface ManState {
   /** This step's drawn contact points in room metres. No point for an absent prop. */
   own?: { toothpick?: Vec3; chain?: Vec3; jacket?: Vec3 };
+  /** A direction can wait behind a deal, wager or guard. Only the system starts its body clock.
+   * cue identifies the performance, since its first free step. A finished row cannot start twice. */
+  gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean };
+  /** Donnie's duck starts at a physical cue, even with a muted or queued line. */
+  dip?: { id: "H1.06" | "G4.16" | "G4.18"; cue: number; since?: number };
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
   action: string;
   variant: number;
@@ -411,6 +430,10 @@ export interface ManState {
   lookSince: number;
   lookUntil: number;
   lookVariant: number;
+  /** The player's unbroken look at this man, and how many qualifying looks have ended
+   * this night. Absent until he is actually watched. The face can read a single frame
+   * of a take without running a timer, or inferring a stare from the last voice line. */
+  watched?: { since: number | null; completed: number };
   /** The variant used last for each action, so that none comes twice running. */
   lastVariant: Record<string, number>;
   /** The tick his next idle business may start. */
@@ -505,6 +528,8 @@ export interface RoomSlice {
     level: number;
     /** The tick of the last pull; -1 before the first. */
     changedAt: number;
+    /** The off edge of this pull pair, retained when the chain is pulled again. */
+    darkSince?: number;
     /** The hand that has hold of the pull chain, the height of its wrist when it took hold, and how far it has drawn the chain down, in metres. */
     chainHeldBy: HandSide | null;
     chainGrabY: number;
@@ -661,6 +686,8 @@ export interface UiSlice {
   captionsOn: boolean;
   captions: Caption[];
   helpOpen: boolean;
+  /** Last tick with the help button down. Continuous contact is one press. */
+  helpPressedAt?: number;
   /** The name of the player's hand under the fan, shown while the help is open; null when not shown. */
   handName: string | null;
   watchUp: boolean;
@@ -787,6 +814,9 @@ export interface ShopCardFace {
 
 /** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
+  /** A physical answer to consume before the next free step. A null id means
+   * Donnie was given something other than a peanut, so he supplies his own. */
+  peanutReplies?: { man: "Donnie" | "Vince"; thing: string | null; tick: number }[];
   /** One pulse per bang, absent the rest of the night. The table applies it on its next step. */
   jolt?: { p: Vec3; reachM: number; mps: number }[];
   /** The player's cigar, independent of Sal's: the table and the room read this same state. */

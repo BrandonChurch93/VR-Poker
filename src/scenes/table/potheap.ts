@@ -149,7 +149,7 @@ export const apartBy = (a: readonly Flat[], b: readonly Flat[]): number => {
     for (let i = 0; i < p.length; i++) {
       const ex = p[(i + 1) % p.length]![0] - p[i]![0];
       const ez = p[(i + 1) % p.length]![1] - p[i]![1];
-      const l = Math.hypot(ex, ez);
+      const l = hyp2(ex, ez);
       const nx = ez / l;
       const nz = -ex / l;
       let a0 = Infinity;

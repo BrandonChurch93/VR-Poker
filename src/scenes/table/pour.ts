@@ -38,7 +38,7 @@
 import type { Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import { hasKind, kindOf, qTurn, qUnit } from "./kinds";
 import { hyp2, hyp3 } from "./hyp";
-import { holdsLiquid, mostFillAt, tiltOf } from "./glass";
+import { holdsLiquid, mostFillAt, tiltOf, tiltThatHolds } from "./glass";
 import { clampInRoom, groundAt } from "./things";
 import { mouthOf } from "./peanut";
 
@@ -47,6 +47,18 @@ export const POUR = {
   litres: { glass: 0.24, whiskey_bottle: 0.75, beer_bottle: 0.355 } as Record<string, number>,
   /** The most that leaves through its mouth, litres a second. */
   flowLps: { glass: 0.3, whiskey_bottle: 0.06, beer_bottle: 0.05 } as Record<string, number>,
+  /**
+   * THE FLOW FOLLOWS THE LEAN (the lead's B8200, Dec 15, 2026: "Correct afterflow to match physical rotation, no
+   * sharp cutoff except an upright bottle; a normal stop short of full must be possible"). A bottle's mouth is
+   * small and on its axis: at the lean where it begins to lose (`tiltThatHolds`) the level is at the mouth's
+   * lower lip and a thread leaves; the mouth is under the level, and the whole of `flowLps` leaves, when the
+   * bottle leans this much further, radians. Between, the share is the root of the lean's share of that turn. So a bottle stood up pours less
+   * and less as it turns and ends where it began; nothing is cut. A glass has no neck: not named here, it lets
+   * `flowLps` go at once, as before. STATED: 0.2 rad is the turn over which the level of a whiskey bottle 0.42
+   * full, read as a cylinder of the kind's size, crosses a mouth of 22 mm (about 87 to 98 degrees of lean; the
+   * rule begins it at `tiltThatHolds`, where the cylinder's own rim is met).
+   */
+  riseRad: { whiskey_bottle: 0.2, beer_bottle: 0.2 } as Record<string, number>,
   /** The open mouth's radius, metres: where its stream begins, and for a glass what it takes a stream within. */
   mouthM: { glass: 0.033, whiskey_bottle: 0.011, beer_bottle: 0.009 } as Record<string, number>,
   /** A glass leaning no more than this takes a stream, radians. */
@@ -225,7 +237,8 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
   for (const t of things.list) {
     // A SHORT POUR: by hand, into a glass, stopped before it was named.
     if (t?.data?.pourSaid === false && t.data.pourHand === true && typeof t.data.pourInTick === "number" && tick - t.data.pourInTick >= shortTicks) {
-      const g = num(t.data.pourL) >= POUR.shortLeastL ? glassOf(things.list, t.data.pourTo) : null;
+      // (a pour that ran the glass over is no short pour: it was said as "pour.overfill")
+      const g = num(t.data.pourL) >= POUR.shortLeastL && t.data.overSaid !== true ? glassOf(things.list, t.data.pourTo) : null;
       t.data.pourSaid = true;
       t.data.pourTo = "";
       if (g) things.happened.push({ what: "activity", cue: "pour.short", id: t.id, at: clampInRoom(rimOf(g)), speed: POUR.flowLps[t.kind] ?? 0.3, on: glassOn(g) });
@@ -246,8 +259,15 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
       t.data.neck = 0;
       continue;
     }
-    const flow = POUR.flowLps[t.kind] ?? 0.3;
+    const rise = POUR.riseRad[t.kind];
+    const lean = rise === undefined ? 1 : (tiltOf(t) - tiltThatHolds(t, whole)) / rise;
+    // (the root: what leaves under a head goes as the head's root, so a bottle held still ends in a counted time)
+    const flow = (POUR.flowLps[t.kind] ?? 0.3) * (lean >= 1 ? 1 : lean > 0 ? Math.sqrt(lean) : 0);
     const out = Math.min(neck, flow / tickHz);
+    if (!(out > 0)) {
+      t.data.neck = neck;
+      continue;
+    }
     neck -= out;
     t.data.neck = neck > 1e-12 ? neck : 0;
     t.data.pourTick = tick;
@@ -255,8 +275,13 @@ export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, wor
     if (world && t.heldBy !== null) {
       his ??= mouthOf(world);
       if (his.every(Number.isFinite) && hyp3(mouthAt[0] - his[0], mouthAt[1] - his[1], mouthAt[2] - his[2]) <= POUR.atMouthM) {
-        // The same visit while its mouth has not been away from his for the visit's gap (drinks.ts keeps `mouthTick`).
-        const fresh = typeof t.data.mouthTick !== "number" || typeof t.data.sipTick !== "number" || tick - t.data.mouthTick > visitTicks;
+        // The same visit while its mouth has not been away from his for the visit's gap (drinks.ts keeps `mouthTick`
+        // on every tick it is there, and names the visit by its first tick, `mouthSince`). The row is said once a
+        // visit, on the first tick drink leaves in it: a glass brought to his mouth and tipped a while later (the
+        // mouse's F, then T) is a sip each time it is brought, not only the first time of the night.
+        if (typeof t.data.mouthTick !== "number" || tick - t.data.mouthTick > visitTicks) t.data.mouthSince = tick;
+        const fresh = t.data.sipSince !== t.data.mouthSince;
+        t.data.sipSince = t.data.mouthSince;
         t.data.sipL = (fresh ? 0 : num(t.data.sipL)) + out;
         t.data.sipTick = tick;
         t.data.mouthTick = tick;

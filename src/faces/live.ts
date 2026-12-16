@@ -4,6 +4,7 @@
 // at run time, and nothing is kept between ticks: the memos below hold only what the seed gives again.
 import { clockNumbers } from "../core/config";
 import type { ShowcaseConfig } from "../core/config";
+import { staringBack } from "../core/stare";
 import { createRandom, valueAt } from "../core/random";
 import type { Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
@@ -500,7 +501,7 @@ export interface LookAims {
  * where his eyes and his shoulders aimed when the look began. `lookFromPoint` is then where his head aimed.
  * Left out or null: the slice is of the old kind, and the three parts all start from `lookFromPoint`.
  */
-type LookSlice = { lookPoint?: Vec3; lookFromPoint?: Vec3; lookSince?: number; lookFromEyes?: Vec3 | null; lookFromShoulders?: Vec3 | null };
+type LookSlice = { lookPoint?: Vec3; lookFromPoint?: Vec3; lookSince?: number; lookVariant?: number; lookFromEyes?: Vec3 | null; lookFromShoulders?: Vec3 | null };
 
 const lerp3 = (a: Vec3, b: Vec3, k: number): Vec3 => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 
@@ -536,15 +537,19 @@ const headSecondsForLook = (man: ManName, from: Vec3, to: Vec3, c: ShowcaseConfi
   return L.headSeconds * Math.max(1, turnRad / (HEAD_TURN_EASE_REF_DEG * RAD));
 };
 
-/** How far each part is on its way at a tick: the eyes lead, the head follows, the shoulders last. Each 0 to 1. */
-const lookShares = (since: number, c: ShowcaseConfig, headSeconds?: number): { eyes: number; head: number; shoulders: number } => {
+/** The puppet chooses once per new target. A normal eye lead, a coordinated turn, or a
+ * lingering glance before the head catches up. No part travels faster than its own ease.
+ * The drawn face and the from-points at a cut use exactly the same three clocks. */
+const lookShares = (since: number, c: ShowcaseConfig, headSeconds: number, variant = 0): { eyes: number; head: number; shoulders: number } => {
   const hz = c.clock.tickHz;
   const L = liveOf(c);
-  const hSec = headSeconds ?? L.headSeconds;
+  const together = variant === 1;
+  const delay = together ? 0 : variant === 2 ? 2 * L.headDelaySeconds : L.headDelaySeconds;
+  const shoulders = together ? 0 : variant === 2 ? L.shoulderDelaySeconds + L.headDelaySeconds : L.shoulderDelaySeconds;
   return {
-    eyes: ease(since / Math.max(1, L.eyeSeconds * hz)),
-    head: ease((since - L.headDelaySeconds * hz) / Math.max(1, hSec * hz)),
-    shoulders: ease((since - L.shoulderDelaySeconds * hz) / Math.max(1, L.shoulderSeconds * hz)),
+    eyes: ease(since / Math.max(1, (together ? Math.max(L.eyeSeconds, headSeconds) : L.eyeSeconds) * hz)),
+    head: ease((since - delay * hz) / Math.max(1, headSeconds * hz)),
+    shoulders: ease((since - shoulders * hz) / Math.max(1, L.shoulderSeconds * hz)),
   };
 };
 
@@ -563,7 +568,7 @@ export const lookFromNow = (world: Readonly<FaceWorld>, man: ManName, tick: numb
   const m = world.men[man] as LookSlice | undefined;
   const to: Vec3 = m?.lookPoint ?? [0, 0, 0];
   const head: Vec3 = m?.lookFromPoint ?? to;
-  const k = lookShares(tick - (m?.lookSince ?? 0), c, headSecondsForLook(man, head, to, c));
+  const k = lookShares(tick - (m?.lookSince ?? 0), c, headSecondsForLook(man, head, to, c), m?.lookVariant);
   return { eyes: lerp3(m?.lookFromEyes ?? head, to, k.eyes), head: lerp3(head, to, k.head), shoulders: lerp3(m?.lookFromShoulders ?? head, to, k.shoulders) };
 };
 
@@ -626,7 +631,8 @@ export const lookAtTick = (
   const hz = c.clock.tickHz;
   const L = liveOf(c);
   const none: LookOut = { eyes: { left: { yaw: 0, pitch: 0 }, right: { yaw: 0, pitch: 0 } }, head: { yaw: 0, pitch: 0 }, shoulders: { yaw: 0 }, point: [0, 0, 0], held: true, away: false };
-  const still = (m?.tells ?? []).some((t) => L.stillTells.includes(t));
+  const contest = m?.lookAt === "You" && staringBack(man, m, tick, c);
+  const still = contest || (m?.tells ?? []).some((t) => L.stillTells.includes(t));
   const dart = still ? { yaw: 0, pitch: 0 } : dartAt(world.seed, man, tick, c);
   const lim = numbers.eyeTurnDegrees;
   const lat = EYE_LATERAL_TURN_BY_MAN[man];
@@ -644,7 +650,7 @@ export const lookAtTick = (
   const since = tick - (m.lookSince ?? 0);
   const g1 = turnTo(seat, m.lookPoint);
   const g0 = m.lookFromPoint ? turnTo(seat, m.lookFromPoint) : g1;
-  const { eyes: ke, head: kh, shoulders: ks } = lookShares(since, c, headSecondsForLook(man, m.lookFromPoint ?? m.lookPoint, m.lookPoint, c));
+  const { eyes: ke, head: kh, shoulders: ks } = lookShares(since, c, headSecondsForLook(man, m.lookFromPoint ?? m.lookPoint, m.lookPoint, c), m.lookVariant);
   const shouldersOf = (yaw: number) => {
     const over = Math.abs(yaw) - L.shoulderFromDegrees * RAD;
     return over > 0 ? Math.sign(yaw) * Math.min(L.shoulderMaxDegrees * RAD, over * L.shoulderShare) : 0;
@@ -720,7 +726,7 @@ export const lookAtTick = (
   }
   // He looks away again: nobody stares at the player all night.
   let away = false;
-  if (m.lookAt === "You" && since > 0) {
+  if (m.lookAt === "You" && !contest && since > 0) {
     const ms = manSeed(world.seed, man);
     const hold = lerp(L.glanceHoldSeconds[0], L.glanceHoldSeconds[1], valueAt(ms, 5, m.lookSince)) * hz;
     const off = lerp(L.glanceAwaySeconds[0], L.glanceAwaySeconds[1], valueAt(ms, 6, m.lookSince)) * hz;

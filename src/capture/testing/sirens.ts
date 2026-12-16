@@ -1,6 +1,6 @@
 // THE SIREN AND THE TABLE, READ OVER A WHOLE NIGHT (kit/addenda/014, the manager's call M69). A whole night with
-// `startNight` (every system, the talk joined, a made-up player) and a schedule of sirens given here: the room
-// has no schedule yet, so the ticks a siren is due on are the caller's. It reads the night and changes nothing.
+// `startNight` (every system, the talk joined, a made-up player). Run either the actual street or an injected
+// schedule with the street off. Listen separately to what the room sent to the sound system.
 //
 //   npx tsx src/capture/testing/sirens.ts                 seeds 2, 3 and 1987, a siren due at minutes 7 and 14
 //   npx tsx src/capture/testing/sirens.ts 2 --due=5,9,13  the seeds named, a siren due at these minutes
@@ -14,22 +14,13 @@ import { readFileSync } from "node:fs";
 import { startNight } from "../worldtake";
 import { config } from "../../core/config";
 import type { World } from "../../core/world";
-import * as room from "../../scenes/room";
+import { streetOff } from "../../scenes/room";
 import { MOMENT } from "../../talk/data";
 import { sirenDue, sirensOf, type SirenRecord } from "../../talk";
 import { SIREN_MOMENT, SIREN_SOUND, TUNING } from "../../talk/tuning";
 
 const MOST_TICKS = 400_000;
 const hz = config.clock.tickHz;
-
-/**
- * The room's switch for tests: `streetOff(world)` of src/scenes/room/street.ts, which the room's index gives out
- * (origin/agent/room-table, 374b2a4c; the lead's word of Dec 2, 2026, 5:31 PM MT). Read by name off the module,
- * because the street reaches main in a join of its own: until then the room has no street, the name is not
- * there, and there is nothing to switch off. Once it is on main this becomes the plain import
- * `import { streetOff } from "../../scenes/room"`.
- */
-const streetOff = (room as unknown as { streetOff?: (world: World) => void }).streetOff;
 
 /** The siren's span as the shipped list has it, or null when the list has no such row. */
 export const sirenSpanOfTheList = (file = "public/audio/manifest.json"): { start: number; end: number; seconds: number } | null => {
@@ -59,6 +50,10 @@ export interface SirenNight {
   /** A hash of the game's and the talk's slices, chained tick by tick (as tests/men.cuts.test.ts chains it). */
   chain: string;
   sirens: SirenRecord[];
+  /** Actual, non-silent play events from the room. A talk record by itself is not playback. */
+  played: number[];
+  /** Panning events, independent of the talk's quiet interval. */
+  moved: number[];
   /** The ticks the schedule called `sirenDue`, and what it answered. */
   asked: { tick: number; taken: boolean }[];
   lines: SaidLine[];
@@ -74,7 +69,7 @@ export interface SirenNight {
 export const sirenNight = (seed: number, dueTicks: readonly number[], span = sirenSpanOfTheList(), street = true): SirenNight => {
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true, soundingSpan: (id) => (id === SIREN_SOUND ? span : null) });
   const world = night.engine.world as World;
-  if (!street) streetOff?.(world);
+  if (!street) streetOff(world);
   const due = [...dueTicks];
   const asked: SirenNight["asked"] = [];
   const lines: SaidLine[] = [];
@@ -106,14 +101,17 @@ export const sirenNight = (seed: number, dueTicks: readonly number[], span = sir
       const s = sirens[seen++];
       saidAtStart.push((talk?.saying() ?? []).filter((v) => v.startTick < s.startTick && v.endTick > s.startTick).map((v) => v.lineId));
     }
-    // The schedule (the room's, one day): a siren is due from this tick on.
+    // An optional test schedule: a siren is due from this tick on.
     if (due.length && world.tick >= due[0]) {
       const taken = sirenDue(world);
       asked.push({ tick: world.tick, taken });
       if (taken) due.shift();
     }
   }
-  return { seed, lastTick: world.tick, hands: hand, chain, sirens: sirensOf(world).map((s) => ({ ...s, held: [...s.held] })), asked, lines, saidAtStart };
+  const rows = world.sound.events.filter(e => e.id === SIREN_SOUND && !e.silent);
+  const played = rows.filter(e => e.action === "play").map(e => e.tick);
+  const moved = rows.filter(e => e.action === "set").map(e => e.tick);
+  return { seed, lastTick: world.tick, hands: hand, chain, sirens: sirensOf(world).map((s) => ({ ...s, held: [...s.held] })), played, moved, asked, lines, saidAtStart };
 };
 
 /** The lines of D1.m15, by the script. */

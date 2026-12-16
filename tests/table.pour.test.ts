@@ -15,6 +15,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
 import { HAND, POUR, SERVE, glassOn, litresOf, mostFillAt, mouthPointOf, rimOf, system, thingById, tiltOf } from "../src/scenes/table";
+import { tiltThatHolds } from "../src/scenes/table/glass";
 
 const clock = clockNumbers();
 const slideTicks = Math.max(1, Math.round(config.shop.slideAcrossSeconds * clock.tickHz));
@@ -105,6 +106,7 @@ describe("the pour fills a glass (B8051)", () => {
     let mostStep = 0;
     let before = litres(glass);
     let offMouth = 0;
+    let inAt = -1;
     const from = n.now();
     for (let i = 0; i < 60; i++) {
       n.step(1);
@@ -112,6 +114,7 @@ describe("the pour fills a glass (B8051)", () => {
       offMouth = Math.max(offMouth, Math.hypot(m[0] - mouth[0], m[1] - mouth[1], m[2] - mouth[2]));
       mostStep = Math.max(mostStep, litres(glass) - before);
       before = litres(glass);
+      if (inAt < 0 && litres(glass) - glassWas * litresOf("glass") >= POUR.saidAtL) inAt = i;
       expect(Math.abs(litres(bottle) + litres(glass) - total), "drink in the two, litres, against the start").toBeLessThan(1e-9);
     }
     const own = acts(n, "pour.own");
@@ -124,7 +127,12 @@ describe("the pour fills a glass (B8051)", () => {
     expect(own.length, "pour.own rows").toBe(1);
     expect(own[0]!.h.id).toBe("whiskey_bottle");
     expect(own[0]!.h.on).toBe("You");
-    expect(own[0]!.tick - from, "the tick 0.03 l is in at the mouth's flow").toBe(Math.ceil(POUR.saidAtL / most - 1e-9) - 1);
+    // RESTATED Dec 15, 2026, 11:20 PM MT (the lead's B8200: the flow follows the lean): it asked for the tick
+    // 0.03 l is in at the mouth's whole flow, tick 29. At 82 degrees this bottle is 7 degrees past the lean where
+    // it begins to lose, so less than the whole flow leaves (the row below); the row is asked on the tick 0.03 l
+    // is in, read here from the glass, and that tick is no sooner than the whole flow's.
+    expect(inAt, "the tick 0.03 l is in, no sooner than at the mouth's whole flow").toBeGreaterThanOrEqual(Math.ceil(POUR.saidAtL / most - 1e-9) - 1);
+    expect(own[0]!.tick - from, "the row is on the tick 0.03 l is in").toBe(inAt);
     expect(Math.hypot(own[0]!.h.at[0] - rim[0], own[0]!.h.at[1] - rim[1], own[0]!.h.at[2] - rim[2]), "the row's place against the glass's rim").toBeLessThan(1e-9);
     expect(acts(n).length, "activity rows in all").toBe(1);
     expect(bottle.data.wetTick, "nothing landed wet").toBeUndefined();
@@ -139,6 +147,56 @@ describe("the pour fills a glass (B8051)", () => {
     expect(Number(bottle.data.neck), "behind the mouth").toBe(0);
     expect(Math.abs(litres(bottle) + litres(glass) - total), "drink in the two against the start").toBeLessThan(1e-9);
     expect(acts(n).length, "activity rows in all").toBe(1);
+  });
+
+  it("the flow follows the lean (B8200): past the lean where the bottle begins to lose by POUR.riseRad and more, the mouth's whole flow leaves each tick; nearer, the root of the lean's share of it; stood up a degree and a half a tick from 115 degrees, no tick lets more go than the one before, the last lets no more go than the rule gives one tick's turn past that lean and a tenth, none leaves once the lean holds it all, and the glass is not run over", () => {
+    const rise = POUR.riseRad.whiskey_bottle!;
+    const whole = POUR.flowLps.whiskey_bottle! / clock.tickHz;
+    const { n, bottle, glass, grip } = overGlass("glass.You", -deg(115));
+    const total = litres(bottle) + litres(glass);
+    const all = () => Number(bottle.data.fill) + Number(bottle.data.neck ?? 0) / litresOf("whiskey_bottle");
+    const begins = tiltThatHolds(bottle, all());
+    const wrong: string[] = [];
+    let was = litres(glass);
+    /** One tick at `rad`: what went into the glass, against the rule read from the bottle as it was before the tick. */
+    const tick = (rad: number): number => {
+      hold(n, bottle.id, grip, lean(-rad));
+      const before = all();
+      n.step(1);
+      const out = litres(glass) - was;
+      was = litres(glass);
+      const share = (tiltOf(bottle) - tiltThatHolds(bottle, before)) / rise;
+      const asked = whole * (share >= 1 ? 1 : share > 0 ? Math.sqrt(share) : 0);
+      if (Math.abs(out - Math.max(0, Math.min(asked, (before - mostFillAt(bottle, tiltOf(bottle))) * litresOf("whiskey_bottle")))) > 1e-9) wrong.push(`at ${((rad * 180) / Math.PI).toFixed(1)} degrees: ${(out * 1e6).toFixed(1)} mm3, asked ${(asked * 1e6).toFixed(1)}`);
+      return out;
+    };
+    // Deep: the whole flow.
+    tick(deg(115));
+    tick(deg(115));
+    let deep = Infinity;
+    for (let i = 0; i < 10; i++) deep = Math.min(deep, tick(deg(115)));
+    // Stood up as the mouse stands it up (src/hands/poses.ts, USE.radPerSecond: 90 degrees a second).
+    const outs: number[] = [];
+    const leans: number[] = [];
+    for (let d = 115 - 1.5; d >= 0; d -= 1.5) {
+      outs.push(tick(deg(d)));
+      leans.push(d);
+    }
+    const ran = outs.filter((o) => o > 0);
+    const rose = outs.findIndex((o, i) => i > 0 && o > outs[i - 1]! + 1e-12);
+    const lastAt = leans[ran.length - 1]!;
+    const beginsNow = (tiltThatHolds(bottle, all()) * 180) / Math.PI;
+    console.log(`MEASURED the whiskey bottle ${all().toFixed(3)} full at the end, beginning to lose at ${((begins * 180) / Math.PI).toFixed(1)} degrees before and ${beginsNow.toFixed(1)} after: at 115 degrees ${(deep * 1e6).toFixed(0)} mm3 a tick (the whole flow ${(whole * 1e6).toFixed(0)}); stood up 1.5 degrees a tick, drink left on ${ran.length} ticks, ${(ran.reduce((a, b) => a + b, 0) * 1000).toFixed(1)} ml, the last at ${lastAt} degrees ${(ran.at(-1)! * 1e6).toFixed(0)} mm3; the glass ${Number(glass.data.fill).toFixed(3)}; ticks off the rule ${wrong.length}. Headset: UNKNOWN.`);
+    expect(wrong.slice(0, 5), "ticks whose flow is not the rule's").toEqual([]);
+    expect(Math.abs(deep - whole), "at 115 degrees, against the whole flow, litres a tick").toBeLessThan(1e-12);
+    expect(rose, "a tick that let more go than the one before, stood up").toBe(-1);
+    expect(ran.length, "the ticks drink left are the first ones").toBe(outs.findIndex((o) => !(o > 0)));
+    expect(ran.at(-1)!, "the last tick's flow, litres").toBeLessThan(whole / 10 + whole * Math.sqrt(deg(1.5) / rise));
+    expect(lastAt, "the last drink leaves no lower than the lean that holds it all, degrees").toBeGreaterThanOrEqual(beginsNow - 1.5);
+    expect(Number(bottle.data.neck), "behind the mouth, upright").toBe(0);
+    expect(Number(glass.data.fill), "the glass is not run over").toBeLessThan(1);
+    expect(acts(n, "pour.overfill").length).toBe(0);
+    expect(Math.abs(litres(bottle) + litres(glass) - total), "drink in the two against the start").toBeLessThan(1e-9);
   });
 
   it("run over: the glass is never over full; one pour.overfill on the first tick it runs over; what ran over is wet at the glass's foot on the felt, and the litres add up", () => {

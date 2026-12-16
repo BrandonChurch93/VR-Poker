@@ -2,8 +2,8 @@
   "note": "The mouse hands of the desktop page (kit/05-ARCHITECTURE.md, Modes). One data file: the page's How to play imports it, src/hands/sources/mouse.ts reads the same codes. Codes are KeyboardEvent.code values.",
   "mouse": [
     { "do": "aim", "input": "Move the mouse", "says": "The hand goes to what the mouse points to." },
-    { "do": "grab", "input": "Press on a thing", "says": "The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E)." },
-    { "do": "release", "input": "Let the button go", "says": "Slowly: the thing is put down. While moving fast: it is thrown." },
+    { "do": "grab", "input": "Press on a thing", "says": "The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E). A press on the peanuts in the bowl takes one peanut, F eats it; a press on the bowl's rim takes the bowl." },
+    { "do": "release", "input": "Let the button go", "says": "Slowly: the thing is put down. While moving fast: it is thrown. Stacks let go past the line are your bet. Your whole hand of cards let go past the line in a betting round is a fold." },
     { "do": "lift", "input": "Wheel", "says": "Lifts and lowers what the hand holds." },
     { "do": "turn", "input": "Shift and wheel", "says": "Turns what the hand holds: face down, facing you, facing the men, face up." },
     { "do": "look", "input": "Drag on empty space", "says": "Looks around from the seat." }
@@ -11,12 +11,12 @@
   "keys": [
     { "do": "switch", "codes": ["Tab", "KeyQ"], "label": "Tab or Q", "says": "Switches hands. A hand that holds something keeps holding it. To give cards up at the draw: take your cards, press Tab, and with the other hand carry each card you give up past the line. Then Tab back, press, and let go to lay your cards down." },
     { "do": "knock", "codes": ["Space", "KeyK"], "label": "Space or K", "says": "Knocks on the felt with a free hand: check, or keep all five." },
-    { "do": "turn", "codes": ["KeyF"], "label": "F", "says": "Turns what the hand holds, as Shift and wheel does." },
+    { "do": "turn", "codes": ["KeyF"], "label": "F", "says": "Turns what the hand holds, as Shift and wheel does. To show your hand at the end: take your cards and press F twice, so they face the men." },
     { "do": "lift", "codes": ["ArrowUp"], "label": "Up arrow", "says": "Lifts what the hand holds, as the wheel does." },
     { "do": "lower", "codes": ["ArrowDown"], "label": "Down arrow", "says": "Lowers what the hand holds." },
     { "do": "tip", "codes": ["KeyT"], "label": "Hold T", "says": "Tips what the hand holds: a bottle pours where the mouse points. Turned to you (F), a glass or a bottle is at your mouth and T drinks from it; a peanut there is eaten." },
     { "do": "lean", "codes": ["KeyE"], "label": "Hold E", "says": "Leans you toward what the mouse points at, up to 0.45 m: a press then takes what lies up to about 1 m from your shoulder (the bottle, the pot, what lies before Vince and Donnie; not Sal's side of the table). Let go and you sit back with what you took." },
-    { "do": "watch", "codes": ["KeyW"], "label": "W", "says": "Brings the watch up, and down again." },
+    { "do": "watch", "codes": ["KeyW"], "label": "W", "says": "Brings the watch up, and down again. W, then H, opens the help; with it open, hold L to leave the table." },
     { "do": "help", "codes": ["KeyH"], "label": "H", "says": "With the watch up: presses it. The help opens or closes." },
     { "do": "seat", "codes": ["KeyR"], "label": "Hold R", "says": "With the help open: Set my seat again. Hold for a second." },
     { "do": "leave", "codes": ["KeyL"], "label": "Hold L", "says": "With the help open: Leave the table. Hold for a second." }

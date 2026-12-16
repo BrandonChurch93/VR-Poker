@@ -261,7 +261,13 @@ describe("things at rest", () => {
     const world = emptyWorld(config, config.seed);
     const ctx: Ctx = { config, random: createRandom(config.seed), clock };
     system.init(world, ctx);
-    const glass = thingById(world.things, "glass.You")!;
+    // RESTATED Dec 15, 2026: the thing is the lighter, not the player's glass. A glass that comes down on the
+    // floor from the table's height breaks and is brought back whole (the lead's B8053, batch 5;
+    // tests/table.breaks), so it does not stay; the lighter does not break and is not brought back.
+    // The lighter lies low and near the rail (the glass stood higher and farther in): it is let fly from 0.08 m
+    // over its own place, so that it goes over the rail as the glass did and not into its side.
+    const glass = thingById(world.things, "lighter")!;
+    glass.p[1] += 0.08;
     letFly(glass, [2.5, 1.5, 1.0], [3, 0, 2]);
     let left = false;
     let at = "";

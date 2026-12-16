@@ -119,16 +119,20 @@ describe("the bottle poured from the player's hand", () => {
 
   it("drink that stops running for less than POUR.holdSeconds is one pour; for longer it is two, each with its stop row and its end", () => {
     // Over to 1.45 rad (some of it out), still for `still` steps, then on to 2.4 rad. What left the level in the first
-    // go runs out of the mouth for some 2.5 s after the wrist is still (MEASURED: to step 270), so the wrist is held
+    // go runs out of the mouth for some 6.3 s after the wrist is still (MEASURED: to step 497), so the wrist is held
     // still till just after that, or well after it.
+    // RESTATED Dec 15, 2026, 11:20 PM MT by the table's second builder (the lead's B8200: the bottle's flow follows
+    // its lean, src/scenes/table/pour.ts, POUR.riseRad): held still at 1.45 rad the bottle is within 0.2 rad of the
+    // lean that holds what is left, so it lets less than its whole flow go and runs longer (was: to step 270). The
+    // two still times were 160 and 200 steps and the nights 700; what is asked of the rows is as it was.
     const twoGoes = (still: number) => (t: number) => (t < 120 ? (t / 120) * 1.45 : t < 120 + still ? 1.45 : Math.min(2.4, 1.45 + ((t - 120 - still) / 120) * 0.95));
-    const short = pourNight("whiskey_bottle", 700, twoGoes(160));
+    const short = pourNight("whiskey_bottle", 900, twoGoes(384));
     const gapsShort = short.ran.slice(1).map((t, i) => t - short.ran[i]!).filter((g) => g > 1);
     expect(gapsShort.length).toBe(1);
     expect(gapsShort[0]!).toBeLessThan(HOLD_TICKS);
     expect(said(short.rows)).toEqual([`${short.ran[0]} play pour.stream`, `${short.ran.at(-1)! + HOLD_TICKS} stop pour.stream`, `${short.ran.at(-1)! + HOLD_TICKS} play pour.end`]);
 
-    const long = pourNight("whiskey_bottle", 700, twoGoes(200));
+    const long = pourNight("whiskey_bottle", 900, twoGoes(424));
     const second = long.ran.findIndex((t, i) => i > 0 && t - long.ran[i - 1]! > 1);
     expect(second).toBeGreaterThan(0);
     expect(long.ran[second]! - long.ran[second - 1]!).toBeGreaterThan(HOLD_TICKS);
@@ -138,7 +142,7 @@ describe("the bottle poured from the player's hand", () => {
       `${long.ran[0]} play pour.stream`, `${firstStop} stop pour.stream`, `${firstStop} play pour.end`,
       `${long.ran[second]} play pour.stream`, `${lastStop} stop pour.stream`, `${lastStop} play pour.end`,
     ]);
-    console.log(`MEASURED, still 160 steps: drink ran ${JSON.stringify(goesOf(short.ran))}, a gap of ${gapsShort[0]} ticks inside it; still 200 steps: ${JSON.stringify(goesOf(long.ran))}`);
+    console.log(`MEASURED, still 384 steps: drink ran ${JSON.stringify(goesOf(short.ran))}, a gap of ${gapsShort[0]} ticks inside it; still 424 steps: ${JSON.stringify(goesOf(long.ran))}`);
     expect(said(long.rows)).toEqual(askedOf(goesOf(long.ran)));
   }, 120000);
 

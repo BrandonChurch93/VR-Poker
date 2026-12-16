@@ -18,6 +18,7 @@
  * Run: npx tsx pipeline/table/make_pot_heap.ts
  */
 import { valueAt } from "../../core/random";
+import { hyp2 } from "./hyp";
 import { kindOf } from "./kinds";
 import type { Flat } from "./layout";
 import { HEAP, NO_KEYS_PLACE, apartBy, inHeapRoom, keysPlaceOutline, rankingCardOutline, restsOn, stackOutline, type HeapPiece } from "./potheap";
@@ -85,7 +86,7 @@ export const makeHeapPlaces = (): [number, number, number][] => {
       if (!inHeapRoom(poly, at, card, k < f.stacks ? keys : NO_KEYS_PLACE)) break;
       if (got.some((g) => apartBy(poly, g.poly) < HEAP.gapM)) break;
       got.push({ poly, at, yaw, bottom: 0, top: height });
-      from.push(Math.hypot(at[0], at[1]));
+      from.push(hyp2(at[0], at[1]));
     }
     // (the fourth is tried with no room kept for the keys: it lies where their place is)
     if (got.length < 4) continue;

@@ -315,7 +315,7 @@ describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
     // chair as he gets up is read from the game's `player_left` (`stepLeft`; tests/sound.activity.test.ts).
     // The breaks, the cap, the shell and the short pour are the tables' actions (`stepActivities`; tests/sound.breaksays.test.ts).
     for (const id of PLAYED_BY_A_LOOSE_THING) {
-      expect(IDS.has(id) || ["peanut.bowl", "lighter.strike", "lighter.flame", "lighter.close", "peanut.head", "peanut.leather", "pour.stream", "pour.end", "card.ranking", "dice.shake", "chair.scrape", "pour.glug", "pour.overflow", "glass.smash", "bottle.smash", "beer.smash", "beer.cap", "peanut.crack", "pour.short"].includes(id), id).toBe(true);
+      expect(IDS.has(id) || ["peanut.bowl", "lighter.strike", "lighter.flame", "lighter.close", "peanut.head", "peanut.leather", "pour.stream", "pour.end", "card.ranking", "dice.shake", "chair.scrape", "pour.glug", "pour.overflow", "glass.smash", "bottle.smash", "beer.smash", "beer.cap", "peanut.crack", "pour.short", "cigar.cut", "cigar.light", "lighter.open"].includes(id), id).toBe(true);
       expect(PLAYED_AHEAD, id).not.toContain(id);
       expect(loadRank(id, "sound").ahead, id).toBeUndefined();
     }
