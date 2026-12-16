@@ -49,11 +49,13 @@
 //         table keeps on the thing: `data.lastHitTick`, `data.lastHitOn`), and each shape takes the greater:
 //         the first gasp plays on to its end while the second comes in under it, and where the first goes
 //         out as the second comes in the two hand over, so the face does not sink between them. It never
-//         adds up (at most the file's own most) and it ends 1.2 s after the last hit, no later. NOT COVERED,
-//         said plainly: (a) one and the same thing that hits him twice inside 1.2 s keeps only its last hit,
-//         so that gasp alone begins again as before; (b) a thing that hit him and then the table is kept by
-//         the table as a hit on the table: that hit of his is known only while it is his last (startledAt);
-//         (c) hit again in the last 0.2 s of a gasp, the face holds where it had sunk to and rises from there.
+//         adds up (at most the file's own most) and it ends 1.2 s after the last hit, no later. One thing
+//         that hits him again, or hits him and then the table, keeps only its last hit on itself: the men's
+//         step keeps the ticks of his earlier hits that are still in the 1.2 s (`startledBefore`, at most
+//         `HITS_KEPT_MOST`, ./hit-window.ts; the lead's B8602 and B8611), so those gasps play on as well.
+//         NOT COVERED, said plainly: (a) more hits on him on different ticks inside 1.2 s than are kept: the
+//         oldest is known no longer and what its gasp alone still held goes in one tick (the later gasps
+//         play on); (b) hit again in the last 0.2 s of a gasp, the face holds where it had sunk to and rises.
 //
 // NOT HERE, and why (the whole account is tests/faces.unvoiced.test.ts):
 //   - F1.13, F1.14, F1.15, F1.28, F1.30, F1.44 are business of the body the men already do; their files move
@@ -110,7 +112,8 @@ const easeTicksOf = (c: ShowcaseConfig): number => Math.max(1, Math.round(liveOf
 
 /**
  * The ticks a thing hit `man` on that the world still knows, from `tick - within + 1` to `tick`: his
- * `startledAt` (the last hit, written by the men's step) and each loose thing's own last hit on him (the
+ * `startledAt` and `startledBefore` (the last hit and the ones before it that are no older than the gasp is
+ * long, written by the men's step: the lead's B8602 and B8611) and each loose thing's own last hit on him (the
  * table's `data.lastHitTick` and `data.lastHitOn`, plain world state; read only). No memory is kept here, so a
  * tick asked for alone gives the same list. With no hit of his in reach the things are not read.
  */
@@ -122,6 +125,8 @@ export const hitsKnown = (world: Readonly<FaceWorld>, man: ManName, tick: number
     if (typeof h === "number" && Number.isFinite(h) && h <= tick && h > tick - within && !out.includes(h)) out.push(h);
   };
   add(last);
+  const before = world.men[man]?.startledBefore;
+  if (Array.isArray(before)) for (const t of before) add(t);
   // Read by its shape, not named in FaceWorld: a whole World has the list, a bench or a viewer has none.
   const things = (world as { things?: { list?: readonly { data?: Readonly<Record<string, unknown>> | null }[] } }).things?.list;
   if (Array.isArray(things)) for (const t of things) if (t && t.data && t.data.lastHitOn === man) add(t.data.lastHitTick);
@@ -208,7 +213,7 @@ export const faceActAdds = (world: Readonly<FaceWorld>, man: ManName, tick: numb
   const ease = easeTicksOf(c);
   let shown: { id: string; frame: number; since: number } | null = null;
   const values: Record<string, number> = {};
-  const again: Record<string, { weight: number; sum: Record<string, number> }> = {};
+  const again: Record<string, { weight: number; coming: number; going: number; sum: Record<string, number> }> = {};
   for (const act of acts) {
     const file = actFileOf(act.id);
     if (!file) continue;
@@ -221,18 +226,22 @@ export const faceActAdds = (world: Readonly<FaceWorld>, man: ManName, tick: numb
     // Of two acts at once each shape takes the greater (both are continuous, so the greater is).
     for (const name in one) values[name] = name in values ? Math.max(values[name]!, one[name]! * smooth) : one[name]! * smooth;
     // The same act more than once (the gasp, hit again): what each gives and how much of it, to hand over below.
-    const m = (again[act.id] ??= { weight: 0, sum: {} });
+    const m = (again[act.id] ??= { weight: 0, coming: 0, going: 0, sum: {} });
     m.weight += k;
+    // Coming in or whole, or going out (its end, a cut or a row of his has it): the most of each.
+    if (k >= Math.min(1, (tick - act.since) / ease)) m.coming = Math.max(m.coming, k);
+    else m.going = Math.max(m.going, k);
     for (const name in one) m.sum[name] = (m.sum[name] ?? 0) + one[name]! * k;
     if (!shown || act.since < shown.since) shown = { id: act.id, frame, since: act.since };
   }
   // One act going out while the same act comes in: the two hand over (their mean by how much of each there is,
-  // whole while the two together are whole), so the face does not sink between them. Never under the greater
-  // of them, never over the file's own most; with one act alone it is that act, unchanged.
+  // whole while the one going out and the one coming in are whole together), so the face does not sink between
+  // them. Never under the greater of them, never over the file's own most, and no faster in or out than one act
+  // alone (many at once come in as one does); with one act alone it is that act, unchanged.
   for (const id in again) {
     const m = again[id]!;
     if (m.weight <= 0) continue;
-    const both = Math.min(1, m.weight);
+    const both = Math.min(1, m.coming + m.going);
     const whole = (both * both * (3 - 2 * both)) / m.weight;
     for (const name in m.sum) values[name] = Math.max(values[name] ?? 0, m.sum[name]! * whole);
   }

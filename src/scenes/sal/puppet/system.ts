@@ -11,6 +11,7 @@ import type { ManName, SeatName } from "../../../game/events";
 import { noteStare, staringBack } from "../../../core/stare";
 import { lookFromNow } from "../../../faces/live";
 import { SILENT_REACTION } from "../../../faces/silent-reaction";
+import { HIT_WINDOW_SECONDS, HITS_KEPT_MOST } from "../../../faces/hit-window";
 import { hisRow } from "../../../faces/wordless";
 import { wordTimesOf } from "../../../talk/captions";
 import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
@@ -773,6 +774,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     delete s.catchMotion;
     delete s.coinFrom;
     delete s.dip;
+    delete s.startledBefore;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
     s.lookFromEyes = aheadOf(ch, ctx.config);
@@ -849,7 +851,21 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
     // A thing hit him this tick (the things step before the men; kit/13: "The man flinches at once").
     // The face player blinks on this tick. His pose does not read it, so it is written on the tick itself.
-    for (const h of world.things.happened) if (h.what === "hit" && h.on === me) s.startledAt = tick;
+    // The hits before it that are still in his gasp are kept too (the lead's B8602 and B8611): one thing that
+    // hits him again, or hits him and then the table, keeps only its last hit on itself, and the gasp he is in
+    // must not begin again (src/faces/acts.ts). Each tick once, pruned here on a hit, the latest few. Two hits
+    // on one tick are one. No sound, no line and no pose reads the list.
+    for (const h of world.things.happened) {
+      if (h.what !== "hit" || h.on !== me || s.startledAt === tick) continue;
+      const from = tick - Math.max(1, Math.round(HIT_WINDOW_SECONDS * ctx.clock.tickHz));
+      const kept = (s.startledBefore ?? []).filter((t) => Number.isFinite(t) && t > from && t < tick);
+      const last = s.startledAt;
+      if (typeof last === "number" && Number.isFinite(last) && last > from && last < tick && !kept.includes(last)) kept.push(last);
+      if (kept.length > HITS_KEPT_MOST) kept.splice(0, kept.length - HITS_KEPT_MOST);
+      if (kept.length > 0) s.startledBefore = kept;
+      else delete s.startledBefore;
+      s.startledAt = tick;
+    }
     // His temper from the shop (the shop steps after the men; CONTRACT.md:18 — each man's scene owns world.men.<man>).
     if (world.shop.temper) s.temper = world.shop.temper[me];
     // Who began to speak when (src/scenes/men/saidto.ts): read on every tick, kept outside the world.
