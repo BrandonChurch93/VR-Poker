@@ -23,7 +23,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import { emptyWorld, type Ctx, type SpokenLine, type World } from "../src/core/world";
+import { emptyWorld, stillInputs, type Ctx, type InputSource, type SpokenLine, type World } from "../src/core/world";
 import { gamePresets } from "../src/capture/presets";
 import { dueBefore, hisRow, leaveWordlessOut, PICKED_PIECES, CUT_FADE_SECONDS, rowOfHappening, ROWS, SETTLE_SECONDS, SPACING_SECONDS, storyStartOf, UNDER_SECONDS, wordlessCutOf, wordlessHeldOf, wordlessOf } from "../src/faces/wordless";
 import type { GameEvent, ManName } from "../src/game/events";
@@ -121,8 +121,8 @@ describe("the happening each row is keyed to", () => {
   });
 });
 
-type Walked = { said: string; tick: number; talk: string[]; happenings: string[]; actions: string[]; world: World; ctx: Ctx; faces: Map<string, number>; inTalk: string[]; liveAt: number[]; triggers: { id: string; man: string; tick: number }[]; wins: { tick: number; strength: string | null }[]; booked: Map<number, { line: number | null; step: number | null; nudge: number | null }>; inputs: { tick: number; what: string }[] };
-const walk = async (out: boolean, seed = 2, more: { until?: number; show?: number } = {}): Promise<Walked> => {
+type Walked = { said: string; tick: number; talk: string[]; happenings: string[]; actions: string[]; world: World; ctx: Ctx; faces: Map<string, number>; inTalk: string[]; liveAt: number[]; triggers: { id: string; man: string; tick: number }[]; wins: { tick: number; strength: string | null }[]; allInAt: number; showStepAt: number; shownByHand: number; booked: Map<number, { line: number | null; step: number | null; nudge: number | null }>; inputs: { tick: number; what: string }[] };
+const walk = async (out: boolean, seed = 2, more: { until?: number; show?: number; waitAtShow?: number; past?: number } = {}): Promise<Walked> => {
   const said = (await readTheList()) ? "the list read" : "SILENT LENGTHS";
   // `show`: the player's move `show`, handed to the game on that tick as a script's move (src/core/CONTRACT.md, section B).
   const night = startNight({ preset: "night.first" as never, seed, mode: "capture", autoplay: true, ...(more.show !== undefined ? { script: [{ tick: more.show, moves: [{ do: "show" }] }] } : {}) } as never);
@@ -136,8 +136,36 @@ const walk = async (out: boolean, seed = 2, more: { until?: number; show?: numbe
   const booked: Walked["booked"] = new Map();
   // What the PLAYER did, as the game said it: his move, his draw, a move of his refused, his show. A human's move is booked nowhere.
   const inputs: Walked["inputs"] = [];
+  // `waitAtShow`: A PERSON AT HIS ALL IN. The made-up player plays the night to the player's first all in. From that
+  // tick the player's hands are still (a person who waits); when the game comes to his step `show` (the showdown waits
+  // on his cards) he turns them up `waitAtShow` ticks into it, handed to the game as a script's move, and the made-up
+  // player plays on. `past`: the walk stops that many ticks after the all in.
+  let allInAt = -1, showStepAt = -1, shownByHand = -1;
+  const give: unknown[] = [];
+  if (more.waitAtShow !== undefined) {
+    night.setSource({ name: "scripted", at: (tick: number) => {
+      const i = stillInputs(tick, config);
+      for (const m of give.splice(0)) i.presses.push(`move:${JSON.stringify(m)}`);
+      return i;
+    } } as InputSource);
+  }
   for (let n = 0; n < (more.until ?? 400000) && !world.game.over; n++) {
+    if (more.waitAtShow !== undefined && allInAt >= 0) {
+      if (shownByHand < 0) {
+        world.hands.autoplay = false;
+        const p = world.game.pending;
+        if (p?.actor === "You" && p.what === "show") {
+          if (showStepAt < 0) showStepAt = world.tick;
+          if (world.tick === showStepAt + more.waitAtShow) {
+            give.push({ do: "show" });
+            shownByHand = world.tick + 1;
+          }
+        }
+      } else if (world.tick > shownByHand) world.hands.autoplay = true;
+      if (more.past !== undefined && world.tick >= allInAt + more.past) break;
+    }
     night.engine.step(1);
+    if (allInAt < 0 && world.game.happenings.some((e) => e.kind === "player_all_in")) allInAt = world.tick;
     // What each row is keyed to, as it happened: the game's happening, Sal's reach, the story's first line.
     const view = world.game.view;
     const told = { inHand: (seat: string) => Boolean(view && view.seats[seat as "You"]?.inHand && !view.seats[seat as "You"]?.folded) };
@@ -163,7 +191,7 @@ const walk = async (out: boolean, seed = 2, more: { until?: number; show?: numbe
       if (s.faceLineId && ids.has(s.faceLineId)) faces.set(`${m} ${s.faceLineId} ${s.faceLineSince}`, (faces.get(`${m} ${s.faceLineId} ${s.faceLineSince}`) ?? 0) + 1);
     }
   }
-  return { said, tick: world.tick, talk, happenings, actions, world, ctx: night.engine.ctx, faces, inTalk, liveAt, triggers, wins, booked, inputs };
+  return { said, tick: world.tick, talk, happenings, actions, world, ctx: night.engine.ctx, faces, inTalk, liveAt, triggers, wins, booked, inputs, allInAt, showStepAt, shownByHand };
 };
 const walked = new Map<number, Promise<[Walked, Walked]>>();
 /** night.first of `seed`, played by the made-up player: with the wordless sounds, and without. One walk of each a seed. */
@@ -331,6 +359,63 @@ describe("a whole night with the wordless sounds and without", () => {
     expect(worn).toBeLessThanOrEqual(m.endTick - m.tick + Math.ceil(config.clock.tickHz / config.clock.puppetStepHz) - 1);
     console.log(`night.first seed 6, ${withThem.tick} ticks, ${withThem.talk.length} lines the same with and without; ${m.man}'s ${m.id} ${m.tick} to ${m.endTick} (cut for the line on ${cut[0]!.lineTick}); his face wore the row on ${worn} ticks`);
   }, 900000);
+
+  // F1.24 ON A REAL PATH (the lead's B8351, Dec 16, 2026: "Find real reachable player sequences and use only justified
+  // windows of silence on the same incident"). MEASURED, night.first seed 5: the made-up player calls for all he has on
+  // 31,695, after the draw, his first all in of the night. Sal calls the move (B1.07), Donnie says B5.07, Vince calls,
+  // Sal folds and says so, the award and Donnie's A9.11 follow: a line is live to 588 ticks after the all in, and the
+  // showdown then waits on the player's cards. The made-up player shows about 45 ticks into that step (0 heard: 47
+  // quiet ticks, 97 asked: the settle and the sound). A PERSON who takes 5 s to turn his cards up (`waitAtShow` 300
+  // ticks) leaves the table quiet with nothing booked, and Vince's low "huh" is made there, whole, while the all in
+  // still stands. THE BARS: the sound is F1.24's alone, once, after its own trigger, inside the hand's window and before
+  // that hand's pot ends; no line is live from the settle before it to its end, nothing is booked before its end as
+  // read the tick before, and it is not cut; one play row from his mouth; his face holds the row its length; and the
+  // lines, happenings and actions of the same sequence are the same without the sounds.
+  it("F1.24 on a real path (seed 5): the player's first all in, the men answer, the showdown waits on his cards, and Vince's huh is heard whole in that quiet; the same talk with and without", async () => {
+    const LEN = ticksOf(0.77);
+    const withThem = await walk(false, 5, { waitAtShow: 300, past: 1300 });
+    const without = await walk(true, 5, { waitAtShow: 300, past: 1300 });
+    const t0 = withThem.allInAt;
+    expect(t0).toBeGreaterThan(0);
+    expect(withThem.happenings.filter((h) => h.endsWith(" player_all_in"))).toEqual([`${t0} player_all_in`]);
+    expect(withThem.triggers.filter((t) => t.id === "F1.24")).toEqual([{ id: "F1.24", man: "Vince", tick: t0 }]);
+    // The person's show was taken by the game: the pot ended after it, at a showdown.
+    expect(withThem.shownByHand).toBe(withThem.showStepAt + 301);
+    const potEnd = withThem.happenings.map((h) => h.split(" ")).find((h) => h[1] === "pot_ended" && Number(h[0]) > t0);
+    expect(potEnd, "the hand's pot ended inside the walk").toBeDefined();
+    expect(Number(potEnd![0])).toBeGreaterThan(withThem.shownByHand);
+    expect(withThem.happenings.filter((h) => h.endsWith(" move_refused") && Number(h.split(" ")[0]) >= t0)).toEqual([]);
+    // The sound: once, Vince's, whole.
+    const made = wordlessOf(withThem.world).filter((m) => m.tick >= t0);
+    expect(made.map((m) => `${m.man} ${m.id}`)).toEqual(["Vince F1.24"]);
+    const m = made[0]!;
+    expect(m.endTick - m.tick, "whole").toBe(LEN);
+    expect(wordlessCutOf(withThem.world).filter((c) => c.tick >= t0)).toEqual([]);
+    expect(m.tick - t0, "inside the hand's window").toBeLessThanOrEqual(SETTLE + ticksOf(15));
+    expect(m.endTick, "before the hand's pot ends").toBeLessThan(Number(potEnd![0]));
+    expect(m.endTick, "over before he turns his cards up").toBeLessThan(withThem.shownByHand);
+    // Speech first: no line live from the settle before it to its end; nothing booked before its end, read the tick before.
+    const live = new Set(withThem.liveAt);
+    for (let t = m.tick - SETTLE + 1; t < m.endTick; t++) expect(live.has(t), `a line live at ${t}`).toBe(false);
+    expect(withThem.talk.filter((t) => startOf(t) >= m.tick - SETTLE && startOf(t) < m.endTick)).toEqual([]);
+    for (const [what, due] of Object.entries(withThem.booked.get(m.tick - 1)!)) expect(due === null || due >= m.endTick, `a ${what} booked for ${due}`).toBe(true);
+    // One play row, from his mouth (his step at T writes the row of tick T - 1); no stop row.
+    expect(withThem.world.sound.events.filter((e) => e.key === "wordless:Vince" && e.tick >= t0).map((e) => [e.tick, e.action, e.id, e.source])).toEqual([[m.tick - 1, "play", "F1.24", "Vince.mouth"]]);
+    // His face holds the row its length (taken up on the tick, let go on his next puppet step).
+    const worn = withThem.faces.get(`Vince F1.24 ${m.tick}`) ?? 0;
+    expect(worn).toBeGreaterThanOrEqual(LEN - 4);
+    expect(worn).toBeLessThanOrEqual(LEN + Math.ceil(config.clock.tickHz / config.clock.puppetStepHz) - 1);
+    // The same sequence without the sounds: the same lines, happenings and actions on the same ticks.
+    expect(without.allInAt).toBe(t0);
+    expect(without.tick).toBe(withThem.tick);
+    expect(withThem.talk).toEqual(without.talk);
+    expect(withThem.happenings).toEqual(without.happenings);
+    expect(withThem.actions).toEqual(without.actions);
+    expect(wordlessOf(without.world)).toEqual([]);
+    expect(withThem.inTalk).toEqual([]);
+    const lastLine = withThem.talk.map((t) => t.split(" ")).filter((t) => Number(t[0]) < m.tick).at(-1)!;
+    console.log(`F1.24, night.first seed 5, ${withThem.said}: the first all in on ${t0}; the last line before the quiet ${lastLine[1]} ${lastLine[2]} to ${lastLine[3]}; his show step from ${withThem.showStepAt}, shown on ${withThem.shownByHand}; Vince's huh ${m.tick} to ${m.endTick} (${m.tick - t0} ticks, ${((m.tick - t0) / 60).toFixed(1)} s, after the all in); on his face ${worn} ticks; the pot ended ${potEnd![0]}; ${withThem.talk.filter((t) => startOf(t) >= t0).length} lines from the all in on, the same with and without`);
+  }, 600000);
 
   it("F1.26 on a real path: the player wins with less than a pair, everyone folded, and shows; a pair shown names no row", async () => {
     // Found on the night itself: the first pot the made-up player wins with everyone folded, holding less than a pair (seed 4) or a pair (seed 6).
@@ -823,6 +908,99 @@ describe("one sound by hand, at a quiet tick of that night's world", () => {
     expect(rows().slice(n).map((e) => e.action)).toEqual(["play", "stop"]);
     expect(rows().at(-1)).toMatchObject({ gain: 0, fadeTicks: FADE });
     expect(wordlessCutOf(world).at(-1)).toEqual({ id: "F1.45", man: "Donnie", tick: L - FADE + 1, lineTick: L });
+  }, 600000);
+
+  // F1.24 BY HAND (the lead's B8351, Dec 16, 2026: "use only justified windows of silence on the same incident"). The
+  // first all in of the night is answered at once by the dealer's call of the move and by Donnie's B5.07 (4.05 s,
+  // once a night): MEASURED night.first seed 5, lines live from 12 to 327 ticks after it and no 97 quiet ticks (the
+  // settle and the sound) before the pot ended 893 ticks after. So the want is about the hand: kept 15 s past the
+  // settle and dropped with that hand's pot, and the sound is made in the first quiet the same holds allow.
+  it("F1.24 by hand: the first all in keeps its want for the hand (15 s, gone with the hand's pot); it is made whole in the first quiet after the incident's own lines; behind the story's breath it comes back", async () => {
+    const { world, ctx } = await quietWorld();
+    const LEN = ticksOf(0.77), WITHIN = ticksOf(15);
+    expect(ROWS.find((r) => r.id === "F1.24")).toMatchObject({ withinSeconds: 15, most: 1, hand: true });
+    const allIn = ev({ kind: "player_all_in", by: "call", firstTonight: true });
+    const spoken = (speaker: ManName, lineId: string, momentId: string, start: number, end: number): SpokenLine => ({ lineId, speaker, what: "line", startTick: start, endTick: end, cutTick: null, momentId });
+    /** A new night at T0 and the first all in on it; the lines given are live on their own ticks; `then(T)` before each step. Gives back the ticks Vince was on a row of this file, with the row. */
+    const night = (T0: number, lines: SpokenLine[], ticks: number, then: (T: number) => void = () => {}): Map<number, string> => {
+      world.talk.coming = [];
+      world.talk.started = [];
+      world.talk.speaking = [];
+      world.game.happenings = [ev({ kind: "night_started" })];
+      expect(hisRow(world, "Vince", T0 - 5, ctx, undefined)).toBeUndefined();
+      const on = new Map<number, string>();
+      for (let T = T0; T < T0 + ticks; T++) {
+        world.game.happenings = T === T0 ? [allIn] : [];
+        // His step at T sees the talk of the step before: a line started on T - 1.
+        world.talk.started = lines.filter((l) => l.startTick === T - 1);
+        world.talk.speaking = lines.filter((l) => l.startTick < T && l.endTick > T);
+        then(T);
+        const got = hisRow(world, "Vince", T, ctx, undefined);
+        if (got) on.set(T, got.lineId);
+      }
+      world.game.happenings = [];
+      world.talk.started = [];
+      world.talk.speaking = [];
+      return on;
+    };
+    const base = world.tick + 140 * SPACING;
+    const rows = () => wordlessRows(world);
+
+    // (1) Seed 5's numbers: Sal's call 12 to 84, Donnie's B5.07 84 to 327. The last tick a line is live is 326: the huh begins SETTLE after it, whole, one play row.
+    let n = rows().length;
+    let T0 = base;
+    let on = night(T0, [spoken("Sal", "B1.07", "B1.m03", T0 + 12, T0 + 84), spoken("Donnie", "B5.07", "B5.m03", T0 + 84, T0 + 327)], 700);
+    expect([...on.keys()]).toEqual(Array.from({ length: LEN }, (_, i) => T0 + 326 + SETTLE + i));
+    expect(new Set(on.values())).toEqual(new Set(["F1.24"]));
+    expect(rows().slice(n).map((e) => [e.action, e.id, e.key, e.source])).toEqual([["play", "F1.24", "wordless:Vince", "Vince.mouth"]]);
+    expect(wordlessOf(world).at(-1)).toEqual({ id: "F1.24", man: "Vince", tick: T0 + 326 + SETTLE, endTick: T0 + 326 + SETTLE + LEN });
+
+    // (2) The window's last tick: quiet for the settle first on SETTLE + 15 s after the all in, it starts; one tick later it does not.
+    T0 = base + 2 * SPACING;
+    on = night(T0, [spoken("Donnie", "B5.07", "B5.m03", T0, T0 + WITHIN + 1)], WITHIN + 400);
+    expect([...on.keys()][0]).toBe(T0 + SETTLE + WITHIN);
+    expect(on.size).toBe(LEN);
+    T0 = base + 4 * SPACING;
+    n = rows().length;
+    on = night(T0, [spoken("Donnie", "B5.07", "B5.m03", T0, T0 + WITHIN + 2)], WITHIN + 400);
+    expect(on.size).toBe(0);
+    expect(rows().length).toBe(n);
+
+    // (3) The hand's pot ends while the lines are live: the want goes with it, and the quiet after makes nothing.
+    T0 = base + 6 * SPACING;
+    on = night(T0, [spoken("Donnie", "B5.07", "B5.m03", T0 + 12, T0 + 327)], 700, (T) => {
+      if (T === T0 + 200) world.game.happenings = [ev({ kind: "pot_ended", endedBy: "showdown", winners: ["You"], lostAtTheEnd: ["Vince"] })];
+    });
+    expect(on.size).toBe(0);
+    expect(rows().length).toBe(n);
+
+    // (4) Something booked before its end holds it past the quiet (a step due 40 ticks into it), and it starts when that has passed.
+    T0 = base + 8 * SPACING;
+    const S = T0 + 326 + SETTLE;
+    on = night(T0, [spoken("Donnie", "B5.07", "B5.m03", T0 + 12, T0 + 327)], 900, (T) => {
+      world.game.nextStepTick = T < S + 40 ? S + 40 : null;
+      if (T === S + 40) world.game.happenings = [ev({ kind: "move", seat: "Sal", move: "call" })];
+    });
+    world.game.nextStepTick = null;
+    // Held to the step's tick, held on the step itself (its happening), free on the tick after.
+    expect([...on.keys()][0]).toBe(S + 41);
+    expect(on.size).toBe(LEN);
+
+    // (5) Sal calls the move, and Donnie starts the Velvet Hammer 100 ticks after the all in. A first line too short for the breath: no F1.27, and the huh comes back in the quiet after it.
+    T0 = base + 10 * SPACING;
+    on = night(T0, [spoken("Sal", "B1.07", "B1.m03", T0 + 1, T0 + 100), spoken("Donnie", "D2.29", "D2.m02", T0 + 100, T0 + 200)], 700);
+    expect(new Set(on.values())).toEqual(new Set(["F1.24"]));
+    // The breath's own want (seen on 101, from 90 ticks on, 1 s long) has passed on 252; the table has been quiet for the settle since 250.
+    expect([...on.keys()][0]).toBe(T0 + 101 + ticksOf(UNDER_SECONDS) + ticksOf(1) + 1);
+    expect(on.size).toBe(LEN);
+    // The story as the script has it (276 ticks): the breath under it, and the huh not inside the spacing after (30 s, past its 15 s): the breath alone.
+    T0 = base + 12 * SPACING;
+    on = night(T0, [spoken("Sal", "B1.07", "B1.m03", T0 + 1, T0 + 100), spoken("Donnie", "D2.29", "D2.m02", T0 + 100, T0 + 376)], WITHIN + 600);
+    expect(new Set(on.values())).toEqual(new Set(["F1.27"]));
+    expect([...on.keys()][0]).toBe(T0 + 101 + ticksOf(UNDER_SECONDS));
+
+    // (6) A later all in of the night names no row.
+    expect(rowOfHappening(ev({ kind: "player_all_in", by: "call", firstTonight: false }), "Vince", inHand as never)).toBeNull();
   }, 600000);
 
   it("says no row in a world with no shipped list, in the modes probe and face, or in a world told to leave it out", async () => {
