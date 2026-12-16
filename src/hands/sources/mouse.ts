@@ -70,6 +70,8 @@ interface Hand extends HandPose {
   /** How far the held thing is tipped now, radians, and whether the key that tips it is down (poses.ts, USE). */
   tip: number;
   tipping: boolean;
+  /** The glass the pointer was on when the key that tips went down: what the held vessel is poured into. */
+  pourInto: string | null;
   /** The button came up while the hand was still taking the thing. */
   upWaiting: boolean;
   /** Where the thing in the hand lay when the hand was sent for it. */
@@ -235,6 +237,12 @@ export const pressReachesAsNow = (port: TablePort, world: Readonly<World>, shape
       port.playerMoney(world).some((m) => m.id === shape.id)));
 /** The mouse's lean (mouseHands, THE LEAN): the farthest the head goes, what it leaves between the shoulder and the place leaned to, its speed, and the head's ball. `mostM` is a stand-in number. */
 export const MOUSE_LEAN = { mostM: 0.45, easyM: 0.5, mPerSecond: 0.7, headM: 0.11 };
+/**
+ * THE PULL OF A HANGING CHAIN BY MOUSE (the lamp's; the lead's B8045, B8138). pointM: how near the pointer's line
+ * passes the handle for a press to be on it. upRad: the hand comes to it from below, its fingers this far up from
+ * level. pastM: how far past the room's own pull the pinch is drawn down, so the pull is made for sure.
+ */
+export const PULL = { pointM: 0.05, upRad: (60 * Math.PI) / 180, pastM: 0.015 };
 
 export const HOVER: { onArm: boolean } = {
   onArm: (() => {
@@ -296,7 +304,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, tip: 0, tipping: false, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, tip: 0, tipping: false, pourInto: null, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -410,6 +418,40 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
    */
   let stepping = false;
   let shapesNow: ThingShape[] | null = null;
+  /**
+   * THE THING IN A MAN'S HAND THE POINTER IS ON (the lead's B8077, B8139): the nearest to the eye of the things the
+   * port says the men hold (TablePort.theirs) that the pointer's line passes within its own size of. It is reached
+   * for and closed on (touch, below), never taken: the hand names no hold, and the table says the contact.
+   */
+  const theirsPointed = (world: Readonly<World>): ThingShape | null => {
+    const d = ray();
+    let best: ThingShape | null = null;
+    let bestT = Number.POSITIVE_INFINITY;
+    for (const shape of port.theirs?.(world) ?? []) {
+      const to = sub(shape.p, headAt);
+      const t = dot(to, d);
+      if (!(t > 0) || t >= bestT) continue;
+      const off = len(sub(to, scale(d, t)));
+      if (off > Math.max(shape.radius, shape.halfHeight, shape.halfLength ?? 0)) continue;
+      best = shape;
+      bestT = t;
+    }
+    return best;
+  };
+  /**
+   * THE HANDLE OF A CHAIN THE POINTER IS ON (the lamp's; TablePort.pulls): the pointer's line passes within
+   * PULL.pointM of it. A press there sends the hand to pinch it and draw it down once (pull, below).
+   */
+  type Pull = NonNullable<ReturnType<NonNullable<TablePort["pulls"]>>>[number];
+  const pullPointed = (world: Readonly<World>): Pull | null => {
+    const d = ray();
+    for (const one of port.pulls?.(world) ?? []) {
+      const to = sub(one.p, headAt);
+      const t = dot(to, d);
+      if (t > 0 && len(sub(to, scale(d, t))) <= PULL.pointM) return one;
+    }
+    return null;
+  };
   const everything = (world: Readonly<World>): ThingShape[] => (stepping ? (shapesNow ??= port.all(world)) : port.all(world));
   const held = (world: Readonly<World>, h: Hand): ThingShape | null => (h.holds ? port.shape(world, h.holds) : null);
   /**
@@ -478,6 +520,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return [next[0] + to[0] - now[0], next[1], next[2] + to[2] - now[2]];
   };
+  /**
+   * THE POUR INTO A GLASS. The table's stream falls straight down from the lowest point of the vessel's mouth, and a
+   * glass takes it within its own mouth's radius of the middle of its rim (src/scenes/table/pour.ts): so the vessel is
+   * carried up beside the glass until its foot is over the rim (`over`), then across with its mouth over the middle
+   * of the rim, and leans only once it stands there (`ready`). Null when the hand pours into no glass.
+   */
+  const pourOver = (world: Readonly<World>, h: Hand): { at: Vec3; midY: number; over: boolean; ready: boolean } | null => {
+    // (a vessel turned to him or to the men is at his mouth or held out: it is poured into nothing)
+    const shape = h.pourInto !== null && TURNS[h.turn] !== "you" && TURNS[h.turn] !== "men" ? held(world, h) : null;
+    const glass = shape && h.pourInto !== null ? port.shape(world, h.pourInto) : null;
+    if (!shape || !glass || world.hands.left.holds === glass.id || world.hands.right.holds === glass.id) return null;
+    const rim = add(glass.p, rot(glass.q, [0, glass.halfHeight, 0]));
+    const midY = Math.max(feltY + shape.halfHeight + 0.03 + h.lift, rim[1] + POUR_OVER_M + shape.halfHeight);
+    const over = h.tip > 1e-6 || shape.p[1] - shape.halfHeight >= rim[1] + POUR_OVER_M / 2;
+    const ready = over && Math.hypot(shape.p[0] - rim[0], shape.p[2] - rim[2]) <= POUR_NEAR_M;
+    return { at: [rim[0], rim[1], rim[2]], midY, over, ready };
+  };
   const carry = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
@@ -491,6 +550,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const asked = over ?? h.sendTo ?? aim();
     // (the pointer's own place, not the table's answer nor a place over the felt, is kept out of what stands)
     const a = !onFelt && over === null && h.sendTo == null ? clearOfStanding(world, shape, asked, y - shape.halfHeight) : asked;
+    // tipped into a glass (the pointer was on it when the key went down): up beside it first, then its mouth over
+    // the middle of that glass's rim, however far the pointer has gone since
+    const into = !onFelt && over === null && h.sendTo == null && !shape.flat ? pourOver(world, h) : null;
+    if (into) {
+      if (!into.over) return carryPose(side, c, shape, [a[0], into.midY, a[2]], turn);
+      return pourPose(side, c, shape, into.at, into.midY + shape.halfHeight, h.tip);
+    }
     // tipped over the place the pointer is on (the key, poses.ts USE): what it leans past falls there
     if (!onFelt && h.tip > 1e-6 && !shape.flat) return pourPose(side, c, shape, a, y + shape.halfHeight, h.tip);
     const pose = carryPose(side, c, shape, [a[0], y, a[2]], turn);
@@ -743,6 +809,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   /** How far over a standing thing's grasp the hand comes before it comes down, above the thing's half height, and the arc of its way there, metres. */
   const OVER_STANDING_M = 0.08;
   const OVER_LIFT_M = 0.05;
+  /** A vessel poured into a glass is carried with its foot this far over that glass's rim, and leans once its middle is within POUR_NEAR_M of the rim's across the felt. */
+  const POUR_OVER_M = 0.03;
+  const POUR_NEAR_M = 0.012;
   /** A thing on the table that is not flat and whose half height is this or more is come down on from over it, metres. */
   const FROM_OVER_M = 0.02;
   /** A flat thing whose underside is this far or more over the felt lies on another thing; the least the hand comes over its grasp for it, metres. */
@@ -899,6 +968,45 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: { ...pose, ...closed }, ticks: ticks(0.1), holds: shape.id },
       { ticks: ticks(c.hands.checks.blendInSeconds * (shape.flat ? 2 : 1)) },
       ...(over && !down ? [{ to: { ...over, ...closed }, ticks: ticks(0.25), then: "carry" as Mode }] : [{ to: { ...pose, ...closed, p: add(pose.p, [0, 0.012, 0]) }, ticks: ticks(0.1), then: "carry" as Mode }]),
+    ]);
+  };
+  /** The wrist that puts the hand's grip point (the table's, PUSH.grip) on a thing a man holds. */
+  const touchPose = (side: HandSide, shape: ThingShape): HandPose => {
+    const g = graspPose(side, c, shape);
+    return { ...g, p: wristFor(g.q, PUSH.grip, shape.p), pinch: 0, curl: CURLS.open };
+  };
+  /** The wrist that puts the pinch on a hanging handle: the hand comes up to it from below, its fingers up and ahead. */
+  const pullPose = (side: HandSide, one: Pull, downM = 0): HandPose => {
+    const S = shoulderNow(side, c);
+    const q = qMul(qAxis([0, 1, 0], Math.atan2(-(one.p[0] - S[0]), -(one.p[2] - S[2]))), qAxis([1, 0, 0], PULL.upRad));
+    return { p: wristFor(q, pinchPointLocal(side), [one.p[0], one.p[1] - downM, one.p[2]]), q, pinch: 0, curl: CURLS.open };
+  };
+  /** One pull of a chain: to the handle, pinched, drawn down past the room's pull, let go; nothing is held. */
+  const pull = (side: HandSide, one: Pull) => {
+    const h = s[side];
+    const at = pullPose(side, one);
+    const pinched = { pinch: 1, curl: CURLS.pinchRest };
+    h.mode = "reach";
+    play(h, [
+      { to: at, ticks: reachTicks(h.p, at.p), lift: 0.03 },
+      { to: { ...at, ...pinched }, ticks: ticks(0.1) },
+      { ticks: ticks(0.1) },
+      { to: { ...pullPose(side, one, one.pullM + PULL.pastM), ...pinched }, ticks: ticks(0.18) },
+      { ticks: ticks(0.1) },
+      { to: pullPose(side, one, one.pullM + PULL.pastM), ticks: ticks(0.12), then: "free" },
+    ]);
+  };
+  /** The reach for a thing in a man's hand: there, closed on it, held closed a moment, opened; nothing is held. */
+  const touch = (side: HandSide, shape: ThingShape) => {
+    const h = s[side];
+    const pose = touchPose(side, shape);
+    const closed = closedFor(gripFor(side, shape));
+    h.mode = "reach";
+    play(h, [
+      { to: pose, ticks: reachTicks(h.p, pose.p), lift: 0.03 },
+      { to: { ...pose, ...closed }, ticks: ticks(0.1) },
+      { ticks: ticks(0.3) },
+      { to: pose, ticks: ticks(0.12), then: "free" },
     ]);
   };
   /** A thing of his own that lies at rest on the table and comes back by the stroke in reverse when it lies past the reach (the lead's B1347, 1). */
@@ -1440,7 +1548,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         const o = s[s.lent];
         if (h.holds === null && h.mode === "free" && h.line.length === 0 && o.holds === null && o.mode === "free" && o.line.length === 0) by = s.lent;
       }
-      if (!shape) s.looking = true;
+      // A THING IN A MAN'S HAND (his fan, his glass): the empty hand goes to it and closes on it where the arm of the
+      // leaned shoulder reaches it, and comes away with nothing; past the arm nothing is done. No hold is asked.
+      const mans = theirsPointed(world);
+      const hangs = pullPointed(world);
+      if (hangs && (!shape || dist(headAt, hangs.p) < dist(headAt, shape.p))) {
+        // the lamp's chain: pulled once where the arm of the leaned shoulder reaches its handle; past it nothing is done
+        if (atEase(side) && dist(pullPose(side, hangs).p, shoulderNow(side, c)) <= ARM_FULL_M) pull(side, hangs);
+      } else if (mans && (!shape || dist(headAt, mans.p) < dist(headAt, shape.p))) {
+        if (atEase(side) && dist(touchPose(side, mans).p, shoulderNow(side, c)) <= ARM_FULL_M) touch(side, mans);
+      } else if (!shape) s.looking = true;
       // past the bound the hand is not sent (B1275, 1; B1286, 2): it stays on its arm, toward the pointer
       else if (!HOVER.onArm || pressReachesAsNow(port, world, shape, by) || from(by, shape) <= (BOUND.on ? BOUND_FULL_M : ARM_FULL_M)) {
         if (by !== side && s.lent === null) s.lent = side;
@@ -1515,10 +1632,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       else if (what === "lift") lift(side, N.wheelMetresPerNotch);
       else if (what === "lower") lift(side, -N.wheelMetresPerNotch);
       else if (what === "tip") {
-        if (h.holds !== null) h.tipping = true;
+        if (h.holds !== null) {
+          h.tipping = true;
+          // on a glass (not the one in the hand): the vessel's mouth goes over that glass's rim (carry, pourOver)
+          const under = pointed(world, side);
+          h.pourInto = under && under.kind === "glass" && under.id !== world.hands.left.holds && under.id !== world.hands.right.holds ? under.id : null;
+        }
       } else if (what === "lean") {
         // toward the thing the pointer is on, or the place on the felt it points at; kept while the key is down
-        if (s.leanTo === null) s.leanTo = pointed(world, s.active)?.p ?? aim();
+        if (s.leanTo === null) s.leanTo = pullPointed(world)?.p ?? pointed(world, s.active)?.p ?? theirsPointed(world)?.p ?? aim();
       }
       else if (what === "watch") {
         if (s.watchUp) {
@@ -1909,7 +2031,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // the tip of the held thing follows its key: up while it is down and the hand carries, back when it is not
         const h = s[side];
         if (h.holds === null) h.tipping = false;
-        const to = h.tipping && h.mode === "carry" ? USE.mostRad : 0;
+        if (!h.tipping && h.tip <= 1e-6) h.pourInto = null;
+        // (poured into a glass, the vessel does not begin to lean before its mouth is over that glass)
+        const to = h.tipping && h.mode === "carry" && (h.tip > 1e-6 || pourOver(world, h)?.ready !== false) ? USE.mostRad : 0;
         h.tip = tidy(h.tip + clamp(to - h.tip, -USE.radPerSecond / hz, USE.radPerSecond / hz));
       }
       move(world, "left");

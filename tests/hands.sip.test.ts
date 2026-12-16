@@ -3,7 +3,10 @@
 // 0.09 m along its own down) is drunk. This file holds the HANDS' side of that: on the tick of each of the table's
 // "spill" rows, where the mouse's hold has the vessel's opening (its middle, and the lowest point of its rim), with
 // the real mouse (no scripted hand): the bottle taken leaning (held E), then
-//   - tipped (T) over his own glass on the felt: every row is a spill, none a sip;
+//   - tipped (T) with the pointer on his own glass: every row is a spill, none a sip, and on each the low point of
+//     the bottle's mouth is over the glass's rim, within the glass's own mouth of its middle (the table's stream falls
+//     straight from that point: STATED by table twentyone, POUR.mouthM.glass 0.033 m); the glass is not moved;
+//   - tipped over bare felt: the same point is NOT over any glass (a missed pour);
 //   - turned to him (F) and tipped (T) at his mouth: every row is a sip;
 // and his glass taken from the seat, F and T: every row is a sip. Asserted by ticks and rows; distances are printed.
 import { describe, expect, it } from "vitest";
@@ -19,6 +22,19 @@ import { kindOf } from "../src/scenes/table/kinds";
 
 /** The table's bar (STATED by table twentyone, POUR.atMouthM): how near the lip point the mouth's low point is, m. */
 const SIP = { nearM: 0.09 };
+/** The table's bar for a stream that a glass takes (STATED by table twentyone, POUR.mouthM.glass), m. */
+const GLASS_MOUTH_M = 0.033;
+/** How far across the felt the low point of a vessel's mouth is from the middle of a glass's rim, and how far over it, mm. */
+const overGlass = (world: World, id: string, glass: string): { acrossMm: number; overMm: number } => {
+  const t = world.things.list.find((x) => x.id === id)!;
+  const g = world.things.list.find((x) => x.id === glass)!;
+  const axis = rot(t.q, [0, 1, 0]);
+  const middle = add(t.p, scale(axis, kindOf(t.kind).size[1] / 2));
+  const flat = sub([0, -1, 0], scale(axis, dot([0, -1, 0], axis)));
+  const low = len(flat) > 1e-6 ? add(middle, scale(flat, (t.kind === "glass" ? kindOf(t.kind).size[0] / 2 : USE.neckM) / len(flat))) : middle;
+  const rim = add(g.p, rot(g.q, [0, kindOf(g.kind).size[1] / 2, 0]));
+  return { acrossMm: Math.hypot(low[0] - rim[0], low[2] - rim[2]) * 1000, overMm: (low[1] - rim[1]) * 1000 };
+};
 /** Where a held vessel's opening is against the player's mouth: its middle, and the lowest point of its rim. */
 const sipOf = (world: World, id: string): { sip: boolean; mm: number; lowMm: number } => {
   const t = world.things.list.find((x) => x.id === id)!;
@@ -45,11 +61,11 @@ const night = () => {
   const code = (d: MouseDo) => mouseKeys.keys.find((k) => k.do === d)!.codes[0];
   const key = (d: MouseDo, down: boolean) => mouse.push(world.tick, { type: "key", code: code(d), down });
   /** Every "spill" row since the last clear, with what sipOf said on its tick. */
-  let rows: { id: string; sip: boolean; mm: number; lowMm: number }[] = [];
+  let rows: { id: string; sip: boolean; mm: number; lowMm: number; acrossMm: number; overMm: number }[] = [];
   const run = (n: number) => {
     for (let i = 0; i < n; i++) {
       engine.step(1);
-      for (const r of world.things.happened) if (r.what === "spill") rows.push({ id: r.id, ...sipOf(world, r.id) });
+      for (const r of world.things.happened) if (r.what === "spill") rows.push({ id: r.id, ...sipOf(world, r.id), ...overGlass(world, r.id, "glass.You") });
     }
   };
   let x = 0;
@@ -107,11 +123,24 @@ describe("sip or spill, read at the opening", () => {
     const full = Number(n.thing("whiskey_bottle").data.fill);
     for (let i = 0; i < 6; i++) n.mouse.push(n.world.tick, { type: "wheel", dy: -mouseKeys.numbers.wheelUnitsPerNotch });
     n.run(30);
-    n.to(n.thing("glass.You").p, 40);
+    // a missed pour: bare felt on his right, clear of his things
+    n.to([0.3, n.thing("glass.You").p[1], 0.36], 40);
+    n.run(40);
+    n.clear();
+    n.tip(150, 2);
+    const missed = n.rows();
+    expect(missed.length).toBeGreaterThan(0);
+    expect(missed.every((r) => !r.sip && r.acrossMm > GLASS_MOUTH_M * 1000)).toBe(true);
+    const glassAt: Vec3 = [...n.thing("glass.You").p];
+    n.to(glassAt, 40);
     n.run(40);
     n.clear();
     n.tip(150, 2);
     const over = n.rows();
+    // into his glass: the mouth's low point over the rim and within the glass's mouth of its middle; the glass stands where it stood
+    expect(over.every((r) => r.acrossMm <= GLASS_MOUTH_M * 1000 && r.overMm > 0)).toBe(true);
+    expect(dist(n.thing("glass.You").p, glassAt)).toBeLessThan(0.001);
+    expect(rot(n.thing("glass.You").q, [0, 1, 0])[1]).toBeGreaterThan(0.999);
     const left = Number(n.thing("whiskey_bottle").data.fill);
     expect(over.length).toBeGreaterThan(0);
     expect(left).toBeGreaterThan(0);
@@ -127,7 +156,10 @@ describe("sip or spill, read at the opening", () => {
     expect(Number(n.thing("whiskey_bottle").data.fill)).toBeLessThan(left);
     expect(n.world.hands.right.holds).toBe("whiskey_bottle");
     console.log(
-      `sip or spill, MEASURED (seed 2, at his ante, the real mouse): the bottle's fill ${full}; over his glass ${over.length} spill rows, ` +
+      `sip or spill, MEASURED (seed 2, at his ante, the real mouse): the bottle's fill ${full}; over bare felt ${missed.length} spill rows, the mouth's low point ` +
+        `${Math.min(...missed.map((r) => r.acrossMm)).toFixed(1)} mm or more from the middle of his glass's rim; pointed at his glass ${over.length} spill rows, the low point ` +
+        `${Math.max(...over.map((r) => r.acrossMm)).toFixed(1)} mm at the most across from the middle of the rim (the bar ${GLASS_MOUTH_M * 1000}) and ` +
+        `${Math.min(...over.map((r) => r.overMm)).toFixed(1)} mm or more over it; ` +
         `fill to ${left.toFixed(3)}, the opening ${span(over)} from his mouth (none a sip, the bar ${SIP.nearM * 1000} mm); at his mouth ` +
         `${at.length} rows, fill to ${Number(n.thing("whiskey_bottle").data.fill).toFixed(3)}, the opening ${span(at)} from his mouth (every one a sip)`,
     );
