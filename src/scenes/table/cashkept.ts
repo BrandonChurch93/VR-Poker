@@ -13,15 +13,22 @@
 //                   every strayed thing does (the miss, and the throw the game would refuse).
 //   keepThrownCash  the table's half, on the game's `money_spent` of that name: the thrown STACK is the man's from
 //                   that tick, in his hand (the catch), and goes from his hand to his own pile inside
-//                   shop.returnSeconds (the table's own comeBack). A ROLL stays the player's and comes back to him:
-//                   the game paid its worth in loose stacks (breaking rolls by its own rule), so that many loose
-//                   stacks of the player's piles slide to the man's piles. The money on the table is the game's count.
+//                   shop.returnSeconds (the table's own comeBack). A ROLL the same (the lead's B8263, Dec 16, 2026:
+//                   "money thrown to a man is explicitly his"; rolltoss.ts lets it fly): the spend names it as ONE
+//                   WHOLE ROLL (`rolls: 1`), the game hands it over unbroken (no roll_broken; his loose stacks are as
+//                   they were), and the roll itself is the man's, from his hand to a free roll place beside his
+//                   piles. The money on the table is the game's count.
 //   cashCaughtOf    for the men: the stack he has in his hand now, from which tick, when it leaves and where it lands.
 // He keeps it in his pile on the table, not in a pocket: the game counts it with his money on the table.
 import type { ClockNumbers } from "../../core/tick";
 import type { ShopSpend, Thing, ThingsSlice, Vec3, World } from "../../core/world";
 import type { ManName } from "../../game/events";
 import { holdPointOf, pathEnd, startPath } from "./cards";
+import { hasKind, qLying } from "./kinds";
+import { LINE, SEATS, TABLE, moneySpots, type Flat } from "./layout";
+import { hyp2 } from "./hyp";
+import { radiusOf } from "./things";
+import { forgetLetGo } from "./letgo";
 import { isPastTheLine, moneyOf, moneySpotOf, stacksWorth } from "./money";
 import { comeBack, homeOf } from "./queries";
 
@@ -49,7 +56,39 @@ export const cashSpendOf = (world: Readonly<World>, thrown: { readonly thing: st
   if (typeof has !== "number" || has < stacks) return null;
   const what = cashWhatOf(t.id);
   if (spends.some((s) => s.what === what)) return null;
-  return { stacks, to: thrown.man, what };
+  return t.kind === "roll" ? { stacks, to: thrown.man, what, rolls: 1 } : { stacks, to: thrown.man, what };
+};
+
+/** A kept roll's place is one roll's width and this much from the next thing, and its steps from his roll place are that long. */
+export const KEPT_ROLL_GAP_M = 0.004;
+/**
+ * Where a roll the man keeps lies: his seat's roll place when it is free, else the free place nearest it, tried
+ * in a fixed order (rings of eight around it, one roll's width and the gap apart, the nearer first). Free: wholly
+ * on the felt, outside the middle's ring (LINE.radius: the pot's), nearer his seat than any other seat, and its
+ * circle clear of every thing that lies on the table by the gap. None free: his roll place.
+ */
+export const keptRollPlace = (things: Readonly<ThingsSlice>, man: ManName, roll: Thing): Flat => {
+  const spot = moneySpots(man).roll.at;
+  const r = radiusOf(roll);
+  const step = 2 * r + KEPT_ROLL_GAP_M;
+  const lying = things.list.filter((x) => x && x !== roll && x.where === "table" && x.heldBy === null && hasKind(x.kind));
+  const free = (at: Flat): boolean => {
+    const mid = hyp2(at[0], at[1]);
+    if (mid + r > TABLE.feltRadius || mid - r < LINE.radius) return false;
+    const mine = hyp2(at[0] - SEATS[man].at[0], at[1] - SEATS[man].at[1]);
+    for (const s of ["You", "Sal", "Vince", "Donnie"] as const) if (s !== man && hyp2(at[0] - SEATS[s].at[0], at[1] - SEATS[s].at[1]) <= mine) return false;
+    return lying.every((x) => hyp2(at[0] - x.p[0], at[1] - x.p[2]) >= r + radiusOf(x) + KEPT_ROLL_GAP_M);
+  };
+  if (free([spot[0], spot[1]])) return [spot[0], spot[1]];
+  const tried: { at: Flat; d: number; n: number }[] = [];
+  for (let ring = 1; ring <= 3; ring++)
+    for (let k = 0; k < 8; k++) {
+      const a = (k * Math.PI) / 4;
+      tried.push({ at: [spot[0] + Math.cos(a) * ring * step, spot[1] + Math.sin(a) * ring * step], d: ring, n: tried.length });
+    }
+  tried.sort((a, b) => a.d - b.d || a.n - b.n);
+  for (const c of tried) if (free(c.at)) return c.at;
+  return [spot[0], spot[1]];
 };
 
 export interface CashKept {
@@ -77,6 +116,24 @@ export const keepThrownCash = (things: ThingsSlice, e: { readonly to: unknown; r
       out.caught = t.id;
       left -= 1;
     } else t.owner = "You";
+  }
+  // THE ROLL ITSELF (B8263): the game handed the whole roll over, so it is his as it is; no loose stack moves.
+  if (t && t.kind === "roll" && t.owner === "You" && moneySpotOf(t) === "pile" && e.stacks === stacksWorth(t)) {
+    t.owner = man;
+    const at = keptRollPlace(things, man, t);
+    if (comeBack(things, t, tick, clock, man)) {
+      // comeBack sends it to the one roll place of his seat; a roll of his own stands there, so it goes beside it.
+      const leaves = Number(t.data.pathT0);
+      startPath(t, at, qLying(moneySpots(man).roll.yaw), tick, clock, { waitsWith: "man" });
+      t.data.pathT0 = leaves;
+      if ("letGo" in t.data) forgetLetGo(t);
+      t.data.keptBy = man;
+      t.data.keptTick = tick;
+      t.data.keptLeaves = leaves;
+      out.caught = t.id;
+      return out;
+    }
+    t.owner = "You";
   }
   if (left <= 0) return out;
   // The rest is paid as the game paid it: loose stacks of his piles, from the top, that lie at rest on his side.

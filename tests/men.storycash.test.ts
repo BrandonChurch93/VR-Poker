@@ -231,9 +231,9 @@ describe("the bridge's two halves alone (no flight played)", () => {
     expect(cashSpendOf(world, cash(STACK), [{ stacks: 1, to: "Vince", what: cashWhatOf(STACK) }])).toBeNull();
     const broke = { ...world, game: { ...world.game, view: { ...world.game.view!, seats: { ...world.game.view!.seats, You: { ...world.game.view!.seats.You, stacks: 0 } } } } } as unknown as World;
     expect(cashSpendOf(broke, cash(STACK))).toBeNull();
-    // A roll is its legal worth in stacks (game.rollValue / game.stackValue).
+    // A roll is its legal worth in stacks (game.rollValue / game.stackValue), handed over as ONE WHOLE ROLL (the lead's B8263, Dec 16, 2026).
     const roll = world.things.list.find((t) => t.kind === "roll" && t.owner === "You");
-    if (roll) expect(cashSpendOf(world, cash(roll.id))).toEqual({ stacks: config.game.rollValue / config.game.stackValue, to: "Vince", what: cashWhatOf(roll.id) });
+    if (roll) expect(cashSpendOf(world, cash(roll.id))).toEqual({ stacks: config.game.rollValue / config.game.stackValue, to: "Vince", what: cashWhatOf(roll.id), rolls: 1 });
     console.log(`MEASURED: the player's roll in this night: ${roll ? roll.id : "none"}`);
   });
 
@@ -246,25 +246,34 @@ describe("the bridge's two halves alone (no flight played)", () => {
     expect(JSON.stringify(tableOf(world))).toBe(was);
   });
 
-  test("a roll's worth, the table's half given the game's word by hand: the roll stays the player's, that many loose stacks of his go to the man's piles, the pot is not touched", () => {
+  // THE RULE CHANGED HERE BY THE LEAD'S B8263 (Dec 16, 2026: "Money thrown to a man is explicitly his"): this row read
+  // "the roll stays the player's, that many loose stacks of his go to the man's piles". The roll itself is the man's now.
+  test("a roll's worth, the table's half given the game's word by hand: the roll itself is the man's, in his hand, no loose stack of the player's moves, the pot is not touched", () => {
     const world = fresh();
     const roll = world.things.list.find((t) => t.kind === "roll" && t.owner === "You");
     expect(roll, "the player has a roll in this night").toBeDefined();
     const worth = stacksWorth(roll!);
     const was = tableOf(world);
+    const loose = world.things.list.filter((t) => t.kind === "stack" && t.owner === "You").map((t) => t.id).join();
     const kept = keepThrownCash(world.things, { to: "Donnie", stacks: worth, what: cashWhatOf(roll!.id) }, world.tick, clock);
     const now = tableOf(world);
-    console.log(`MEASURED a roll's worth (${worth}) to Donnie, the table's half alone: slid ${kept.slid.join(", ")}; the table before ${was.seats} + ${was.pot}, after ${now.seats} + ${now.pot}`);
-    expect(kept.caught).toBeNull();
-    expect(kept.slid.length).toBe(worth);
-    expect(roll!.owner).toBe("You");
+    console.log(`MEASURED a roll's worth (${worth}) to Donnie, the table's half alone: caught ${kept.caught}, slid ${kept.slid.length}; the table before ${was.seats} + ${was.pot}, after ${now.seats} + ${now.pot}`);
+    expect(kept.caught).toBe(roll!.id);
+    expect(kept.slid.length).toBe(0);
+    expect(roll!.owner).toBe("Donnie");
+    expect(world.things.list.filter((t) => t.kind === "stack" && t.owner === "You").map((t) => t.id).join()).toBe(loose);
+    expect(cashCaughtOf(world.things, "Donnie", world.tick)?.id).toBe(roll!.id);
     expect(now.seats[0]).toBe(was.seats[0] - worth);
     expect(now.seats[3]).toBe(was.seats[3] + worth);
     expect(now.pot).toBe(was.pot);
+    // A worth that is not the roll's is not the whole roll handed over: the roll is left as it is.
+    const other = fresh();
+    const roll2 = other.things.list.find((t) => t.kind === "roll" && t.owner === "You")!;
+    keepThrownCash(other.things, { to: "Donnie", stacks: 1, what: cashWhatOf(roll2.id) }, other.tick, clock);
+    expect(roll2.owner).toBe("You");
   });
 
   test.todo("the caught stack lying at rest in Vince's own pile, played by the hands: in this night his ante takes it from his hand first (MEASURED above); whether a caught stack may be anted before it lands is the first table's and the lead's to say");
-  test.todo("a ROLL thrown at a man, played by the hands: not played here (MEASURED by the shop, Dec 15: the scripted toss of roll.You.0 is set back where it stood and hits no one); the game's breaking of rolls for the spend is the game's own and is not read on the table here");
-  test.todo("the LAST stack thrown: the game's own rule for money that runs out by spending (playerSpends: all in, or the keys) is not played here by hands");
+  // The ROLL thrown at a man by the hands, and the roll as his last money: tests/men.storyroll.test.ts. The LAST stack: tests/men.storylast.test.ts.
   test.todo("C10.05, the arm on Vince's bones: cashPoseAt is not called by the men's drawing in this tree (the call is the lead's, in lineplay.ts); whether his hand reaches the stack at his hold point with his arm's length is not read here");
 });
