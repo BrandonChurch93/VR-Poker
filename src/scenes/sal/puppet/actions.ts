@@ -105,6 +105,13 @@ export const answerSeconds = (event: string): number | null => {
   const v = answerVariant(event), unit = unitOfEvent(event);
   return v < 0 || unit === null ? null : drawnSeconds(unit, "answer", v);
 };
+/**
+ * True where the action asked is the answer he is at already, to the same thing: a tool held on a man raises its
+ * name again every 1.5 s or later (src/shop/temper.ts), and an answer is 76 to 160 ticks. The first is played
+ * whole and the one that comes while it plays is not started. Another thing's answer cuts it as before.
+ */
+export const sameAnswerGoing = (action: string, variant: number, asked: string, args: readonly (string | number)[]): boolean =>
+  action === "answer" && asked === "answer" && answerVariant(String(args[0])) === variant;
 /** True where the man named has an answer of his own to the thing done to him, by the seconds of his built body. */
 export const answers = (man: string, event: string): boolean => unitOfEvent(event) === man.toLowerCase() && answerSeconds(event) !== null;
 

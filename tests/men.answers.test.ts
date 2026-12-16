@@ -123,6 +123,36 @@ describe("Sal's answers to what the player does to him", () => {
     console.log(`MEASURED (night.first, seed 1987, the thing on tick ${AT}): "answer" from tick ${slapped.since} to ${slapped.until}, ${slapped.until - slapped.since} ticks (${((slapped.until - slapped.since) / clockNumbers(config).tickHz).toFixed(2)} s), variant ${slapped.variant}.`);
   }, 120_000);
 
+  it("is played whole when the same thing is done again while it plays (a tool held on him), starts again when it is done after it, and is cut by another thing's answer", async () => {
+    await readTheList();
+    const AT = 60;
+    const first = "use.extinguisher.blast.sal", other = "hands.slap.sal";
+    const len = STEPS[clipOf(first)]! * k;
+    // The shop lets one name through again 90 ticks after the last (src/shop/temper.ts); this answer is longer.
+    expect(len).toBeGreaterThan(90 + k);
+    const starts = (again: number, name: string): { since: number; until: number; variant: number }[] => {
+      const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: false, script: [{ tick: AT, moves: [{ do: "thing", name: first, man: "Sal" }] }, { tick: AT + again, moves: [{ do: "thing", name, man: "Sal" }] }] } as never);
+      const world = night.engine.world as World;
+      const start = world.tick;
+      const out: { since: number; until: number; variant: number }[] = [];
+      for (let n = 0; n < AT + again + 60; n += 1) {
+        night.engine.step(1);
+        const s = world.men.Sal!;
+        if (s.action === "answer" && out[out.length - 1]?.since !== s.actionSince - start) out.push({ since: s.actionSince - start, until: s.actionUntil - start, variant: s.variant });
+      }
+      return out;
+    };
+    const held = starts(90, first), after = starts(len + 2 * k, first), cut = starts(40, other);
+    expect(held).toHaveLength(1);
+    expect(held[0]!.until - held[0]!.since).toBe(len);
+    expect(after).toHaveLength(2);
+    expect(after[1]!.since).toBeGreaterThanOrEqual(after[0]!.until);
+    expect(after.map((a) => a.variant)).toEqual([answerVariant(first), answerVariant(first)]);
+    expect(cut.map((a) => a.variant)).toEqual([answerVariant(first), answerVariant(other)]);
+    expect(cut[1]!.since).toBeLessThan(cut[0]!.until);
+    console.log(`MEASURED (night.first, seed 1987): ${first} at tick ${AT} and again 90 ticks on: one answer, ticks ${held[0]!.since} to ${held[0]!.until}; again ${len + 2 * k} ticks on: a second from tick ${after[1]!.since}; ${other} 40 ticks on: cuts it at tick ${cut[1]!.since}.`);
+  }, 120_000);
+
   it("is drawn by the built man of the rough tier for every thing of the list, his hands empty and his cards in his hand, with no hand under the table's top", async () => {
     await readTheList();
     const seated = await seatThree("rough", false);

@@ -18,7 +18,7 @@ import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf 
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
 import { serveAfterOf, servedThingOf } from "../built/serve";
-import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf } from "./actions";
+import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import { HOMING_STEPS, type Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
@@ -759,7 +759,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       s.queue = s.queue.slice(1);
       start(s, next.action, next.args, T, world, ctx, k, next.ticks);
       if (cards) s.cards = cards;
-    } else if (free && may?.action) {
+    } else if (free && may?.action && !(T < s.actionUntil && sameAnswerGoing(s.action, s.variant, may.action, may.args ?? []))) {
+      // (An answer to a thing done is played whole: the same thing done again while it plays, a tool held on him, starts nothing.)
       const fromAct = Boolean(act && may.action === act.action);
       if (may.action === "laugh" && !fromAct) {
         const lockout = ticksOf(ctx.config.talk.betweenCausesSeconds, ctx);
