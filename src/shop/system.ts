@@ -36,7 +36,7 @@ import type { ItemUseAction } from "./items";
 import { rocketLiesOnTheFelt } from "./rocket";
 import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { askBallCatch, ballCatchHand, ballHitAt, ballStep, newBallMemory, type FeltKinds } from "./ballback";
-import { SHOW_PRESS, shownThings } from "./showrows";
+import { SHOW_PRESS, showFeedOf, shownThings } from "./showrows";
 import { TABLE } from "../scenes/table/layout";
 import { KINDS, yawOf } from "../scenes/table/kinds";
 import { cardStateOfWorld, createCardTouchReader, type CardTouchReader } from "./touch";
@@ -255,7 +255,8 @@ const handlePress = (engine: ShopEngine, press: string, refused?: RefusedShopPre
     return;
   }
   if (press === SHOW_PRESS) {
-    engine.show(shownThings(TABLE.feltY));
+    const things = shownThings(TABLE.feltY);
+    engine.show(things, showFeedOf(things));
     return;
   }
   if (press.startsWith("shop.buy:")) {

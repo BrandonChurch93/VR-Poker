@@ -16,7 +16,7 @@ import { plateOf, type ShopPlate } from "./plate";
 import type { HeardNoise } from "./hears";
 import type { StuckDart } from "./stuck";
 import type { BallBack, BallHeld } from "./ballback";
-import { showFeedOf, type ShowFeed, type ShownThing } from "./showrows";
+import type { ShowFeed, ShownThing } from "./showrows";
 import {
   createBuyingState,
   netAvailableDollars,
@@ -258,7 +258,7 @@ export class ShopEngine {
   /** The balls given back on this tick and the balls the men have, where that list changed (src/shop/ballback.ts): written by syncWorld, then emptied. */
   private readonly ballsBack: BallBack[] = [];
   private ballsHeld: BallHeld[] | null = null;
-  private showAsk: ShownThing[] | null = null;
+  private showAsk: { things: ShownThing[]; feed: ShowFeed } | null = null;
   /** The extinguisher's blast as the world is told of it: kept past its end while its cloud clears. */
   private blastShown: ShopBlast | null = null;
   /** The play hooks of the loops stopped at a gag's end (onGagEnd), to be asked for again if the night goes on. */
@@ -710,12 +710,13 @@ export class ShopEngine {
   }
 
   /**
-   * The eighteen set out in rows (src/shop/showrows.ts; the press `shop.show` of the preset `shop.things`): said to
+   * The eighteen set out in rows (src/shop/showrows.ts; the press `shop.show` of the preset `show.things`): said to
    * the table in world.shop.show on this one step and kept for the drawer in world.shop.shown. Nothing is paid, no
    * order is queued and nothing is written among tonight's buys (the shown things' names are their own: shownUid).
+   * `feed` is showFeedOf(things), made by the caller (this file takes only types from ./showrows).
    */
-  show(things: readonly ShownThing[]): void {
-    this.showAsk = things.map((t) => ({ ...t, p: [t.p[0], t.p[1], t.p[2]], half: [t.half[0], t.half[1]] }));
+  show(things: readonly ShownThing[], feed: ShowFeed): void {
+    this.showAsk = { things: things.map((t) => ({ ...t, p: [t.p[0], t.p[1], t.p[2]], half: [t.half[0], t.half[1]] })), feed };
   }
 
   /**
@@ -1229,8 +1230,8 @@ export class ShopEngine {
     // Neither is a field of ShopSlice.
     const withShow = shop as typeof shop & { show?: ShowFeed; shown?: ShownThing[] };
     if (this.showAsk !== null) {
-      withShow.show = showFeedOf(this.showAsk);
-      withShow.shown = this.showAsk;
+      withShow.show = this.showAsk.feed;
+      withShow.shown = this.showAsk.things;
       this.showAsk = null;
     } else if (withShow.show !== undefined) delete withShow.show;
     // The darts that stuck (src/shop/stuck.ts): kept in the world for the night, the oldest going past its STICK.most.

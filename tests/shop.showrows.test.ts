@@ -14,7 +14,7 @@ import { thingIdsOfOrder } from "../src/shop/buying";
 import { cardHands } from "../src/shop/cardhands";
 import { SHOP_ITEMS } from "../src/shop/catalog";
 import { gagNames } from "../src/shop/gags";
-import { SHOW, SHOW_FRAME, SHOW_PRESS, VIEW_SHOP_THINGS, placeShownInList, showFeedOf, shownOf, shownThings, shownUid, showSource, type ShowFeed } from "../src/shop/showrows";
+import { SHOW, SHOW_FRAME, SHOW_PRESET, SHOW_PRESS, VIEW_SHOP_THINGS, placeShownInList, showFeedOf, shownOf, shownThings, shownUid, showSource, type ShowFeed } from "../src/shop/showrows";
 import { MAX_DRAWN_THINGS, SHOP_MODEL_OF_KIND } from "../src/shop/things";
 
 const things = shownThings();
@@ -116,11 +116,12 @@ describe("the eighteen in rows: the view and the preset", () => {
   });
 
   it("the preset is no gag and no played night: hands at rest and the one press", () => {
-    const preset = gamePresets[VIEW_SHOP_THINGS.name]!;
+    const preset = gamePresets[SHOW_PRESET]!;
+    expect(SHOW_PRESET.startsWith("shop.")).toBe(false);
     expect(preset.autoplay).toBe(false);
     expect(preset.gag).toBeUndefined();
     expect(typeof preset.hands).toBe("function");
-    expect(gagNames()).not.toContain(VIEW_SHOP_THINGS.name);
+    expect(gagNames()).not.toContain(SHOW_PRESET);
     expect(preset.seconds * 30).toBeGreaterThan(SHOW_FRAME);
   });
 
@@ -136,7 +137,7 @@ describe("the eighteen in rows: the view and the preset", () => {
 
 describe("the eighteen in rows: in a night", () => {
   it("the preset's night: the table is told for one tick, the things are kept, nothing is paid, a buy after it is the night's first order", () => {
-    const night = startNight({ preset: VIEW_SHOP_THINGS.name, seed: 1987 });
+    const night = startNight({ preset: SHOW_PRESET, seed: 1987 });
     const world = night.engine.world as World;
     const shop = (): { show?: ShowFeed } => world.shop as never;
     const dollars = (): number | undefined => world.game.view?.seats.You.dollars;
