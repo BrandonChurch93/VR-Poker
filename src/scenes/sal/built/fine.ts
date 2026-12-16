@@ -76,6 +76,8 @@ export const FINE = {
   rollLetGoShare: 0.82,
   /** Before the let go of the change his hold goes from `out0` to `out` over this many steps, by the square of the time: the stacks are moving when he lets go (B8625). */
   rollPushSteps: 2,
+  /** TUNING. Between two set-downs of the pot's part of the change his hold is lifted by this share of the way between them, flat (`liftCarryM` at the most). */
+  rollPotLiftShare: 0.25,
   /** TUNING. His arm comes to the break's hold from where his pose has it over this many steps (MEASURED at 2, a break that cut "call the ante": his hold went 137.3 and 125.6 mm in its first two steps). */
   rollArmSteps: 8,
   /** TUNING. His hand's way home after the change is down: this share of it is eased, the rest at an even pace (the way is the longest of the action and has the fewest steps). */
@@ -124,7 +126,7 @@ export const forwardOf = (up: number): number => clamp01((up - 0.7) / 0.3);
 export const fineArgs = (kind: "fine" | "purchase", n: number, top: Vec3, to: Vec3): unknown[] => [kind, n, top[0], top[1], top[2], to[0], to[1], to[2]];
 
 /** The arguments of a roll broken at the player's place: the hold's own places, on the roll, at his in place, where the push of the change begins and where it is let go. */
-export const fineRollArgs = (n: number, on: Vec3, inAt: Vec3, out0: Vec3, out: Vec3): unknown[] => ["roll", n, ...on, ...inAt, ...out0, ...out];
+export const fineRollArgs = (n: number, on: Vec3, inAt: Vec3, out0: Vec3, out: Vec3, pots: readonly { nth: number; hold: Vec3; land: Vec3 }[] = []): unknown[] => ["roll", n, ...on, ...inAt, ...out0, ...out, ...pots.flatMap((p) => [p.nth, ...p.hold, ...p.land])];
 
 export interface FineAsk {
   kind: "fine" | "purchase" | "roll";
@@ -135,6 +137,12 @@ export interface FineAsk {
   /** A roll only: his hold where the push of the change begins and where it is let go. */
   out0?: Vec3;
   out?: Vec3;
+  /**
+   * A roll only: the stacks of the change that land in the pot, in the order he sets them down on his way to the
+   * player: which of the change it is (`nth`, the table's count), his hold as it is set down (`hold`) and where
+   * it lands (`land`). ./rollbreak.ts names them.
+   */
+  pots?: { nth: number; hold: Vec3; land: Vec3 }[];
 }
 
 /** Reads `fineArgs` back; null where the arguments are not a take's. */
@@ -145,7 +153,13 @@ export const fineAskOf = (args: readonly unknown[] | undefined): FineAsk | null 
     if (args.length < 14) return null;
     const r = args.slice(1, 14).map(Number);
     if (!r.every(Number.isFinite)) return null;
-    return { kind, n: r[0]!, top: [r[1]!, r[2]!, r[3]!], to: [r[4]!, r[5]!, r[6]!], out0: [r[7]!, r[8]!, r[9]!], out: [r[10]!, r[11]!, r[12]!] };
+    const pots: { nth: number; hold: Vec3; land: Vec3 }[] = [];
+    for (let i = 14; i + 7 <= args.length; i += 7) {
+      const p = args.slice(i, i + 7).map(Number);
+      if (!p.every(Number.isFinite)) return null;
+      pots.push({ nth: p[0]!, hold: [p[1]!, p[2]!, p[3]!], land: [p[4]!, p[5]!, p[6]!] });
+    }
+    return { kind, n: r[0]!, top: [r[1]!, r[2]!, r[3]!], to: [r[4]!, r[5]!, r[6]!], out0: [r[7]!, r[8]!, r[9]!], out: [r[10]!, r[11]!, r[12]!], ...(pots.length > 0 ? { pots } : {}) };
   }
   if (kind !== "fine" && kind !== "purchase") return null;
   const nums = args.slice(1, 8).map(Number);
@@ -160,6 +174,35 @@ export const fineRollStepsOf = (ticks: number, k: number): { steps: number; touc
   const money = Math.max(touch + 2, Math.round((ticks * FINE.rollMoneyShare) / k));
   const letGo = Math.max(money + FINE.rollPushSteps + 1, Math.round((ticks * FINE.rollLetGoShare) / k));
   return { steps: Math.max(steps, letGo + 3), touch, money, letGo };
+};
+
+/**
+ * THE POT'S PART OF THE CHANGE IS SET DOWN ON THE WAY (the lead's B8845 and B8863: "the paid piles move directly
+ * toward the pot ... all supported until actual let-go"; "any case where ... pot move without a hand actually
+ * reaching them"). The steps of the action on which his hold stands at each set-down (`ask.pots`, in order),
+ * between the step the change is in his hand and the step its push to the player begins: the steps between are
+ * shared by the lengths of the ways, two at the least for each. None where there is no such stack or the steps
+ * are too few for two a way.
+ */
+export const fineRollPotSteps = (ticks: number, k: number, ask: FineAsk): number[] => {
+  const pots = ask.pots ?? [];
+  if (pots.length === 0) return [];
+  const { money, letGo } = fineRollStepsOf(ticks, k);
+  const from = letGo - FINE.rollPushSteps;
+  const m = pots.length;
+  if (from - money < 2 * (m + 1)) return [];
+  const way: Vec3[] = [ask.to, ...pots.map((p) => p.hold), ask.out0 ?? ask.out ?? ask.to];
+  const lens = way.slice(1).map((p, i) => Math.hypot(p[0] - way[i]![0], p[1] - way[i]![1], p[2] - way[i]![2]));
+  const whole = lens.reduce((a, b) => a + b, 0);
+  const at: number[] = [];
+  let sum = 0;
+  for (let i = 0; i < m; i++) {
+    sum += lens[i]!;
+    const least = (i === 0 ? money : at[i - 1]!) + 2;
+    const most = from - 2 * (m - i);
+    at.push(Math.min(most, Math.max(least, money + Math.round(((from - money) * sum) / Math.max(1e-9, whole)))));
+  }
+  return at;
 };
 
 /** The steps of a take of `ticks` ticks at `k` ticks a step: the whole, the step of the touch, the step of the let go. */
@@ -210,6 +253,23 @@ const rollHoldAt = (j: number, ticks: number, k: number, ask: FineAsk, rest: Vec
   }
   if (j <= letGo) {
     const from = letGo - FINE.rollPushSteps;
+    const stops = j <= from ? fineRollPotSteps(ticks, k, ask) : [];
+    if (stops.length > 0) {
+      // By the pot's set-downs: from one place to the next eased, at rest on each, lifted between by a share of the way.
+      let a = money;
+      let A = ask.to;
+      for (let i = 0; i <= stops.length; i++) {
+        const b = i < stops.length ? stops[i]! : from;
+        const B = i < stops.length ? ask.pots![i]!.hold : out0;
+        if (j <= b) {
+          const g = clamp01((j - a) / Math.max(1, b - a));
+          const lift = Math.min(FINE.liftCarryM, FINE.rollPotLiftShare * Math.hypot(B[0] - A[0], B[2] - A[2]));
+          return { hold: lifted(lerp3(A, B, smooth(g)), g, lift), arm, phase: "carry", f: 1 };
+        }
+        a = b;
+        A = B;
+      }
+    }
     if (j <= from) {
       const g = clamp01((j - money) / Math.max(1, from - money));
       return { hold: lifted(lerp3(ask.to, out0, smooth(g)), g, FINE.liftCarryM), arm, phase: "carry", f: 1 };

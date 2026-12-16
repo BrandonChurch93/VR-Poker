@@ -136,4 +136,84 @@ describe("Sal stands for a roll broken at the player's place: the closed forms",
     // The seated plan's reach is not asked more of: its bound stands.
     expect(ROLL_BREAK.reachMostM).toBe(0.95);
   });
+
+  test("three of five for the pot (the lead's B8845, B8863): he sets each down lying at its landing on his way, then the player's two at theirs", () => {
+    // MEASURED night.first seed 2, the break of tick 63841 (a bet the roll was broken for): the landings as the
+    // world has them once his hand has laid them in this order; stack 19 lies on 17.
+    const HIGH = 0.006;
+    const RAIL: { nth: number; land: Vec3 }[] = [{ nth: 0, land: [-0.3284, 0.743, 0.284] }, { nth: 1, land: [-0.3263, 0.749, 0.2847] }];
+    const POT: { nth: number; land: Vec3 }[] = [{ nth: 3, land: [0.04851, 0.767, -0.05115] }, { nth: 2, land: [0.02091, 0.761, 0.05926] }, { nth: 4, land: [0.03399, 0.767, 0.05982] }];
+    const out: Vec3 = [(RAIL[0]!.land[0] + RAIL[1]!.land[0]) / 2 - ROLL_HOME.knuckles[0], RAIL[1]!.land[1] + HIGH / 2 + ROLL_HOME.overM, (RAIL[0]!.land[2] + RAIL[1]!.land[2]) / 2 - ROLL_HOME.knuckles[1]];
+    const low = RAIL[0]!.land[1] - HIGH / 2;
+    const pots = POT.map((p, i) => ({
+      nth: p.nth,
+      land: p.land,
+      hold: [p.land[0] - ROLL_HOME.knuckles[0] + (POT.length - 1 - i) * ROLL_HOME.potFanM, p.land[1] + out[1] - low + ROLL_HOME.potClearM + (POT.length - 1 - i + 0.5) * HIGH, p.land[2] - ROLL_HOME.knuckles[1]] as Vec3,
+    }));
+    const args = fineRollArgs(5, ON, rollBreakHoldIn(), [out[0], out[1] + ROLL_HOME.downM, out[2]], out, pots) as (string | number)[];
+    expect(fineAskOf(args)!.pots).toEqual(pots);
+    const giver = makeSalRollHomeGiver(config, SEAT);
+    const FROM: Vec3 = [0, 0.94, -0.499];
+    const st = fineRollStepsOf(FINE.rollTicks, K);
+    const laid = POT.map((p) => giver(move(CHANGE_OUT, "stack", FROM, p.land, p.nth, 5, { args }))!);
+    const kept = RAIL.map((p) => giver(move(CHANGE_OUT, "stack", FROM, p.land, p.nth, 5, { args }))!);
+    let before = SINCE + st.money * K;
+    laid.forEach((s, i) => {
+      expect(s, `pot stack ${i}`).not.toBeNull();
+      expect(s.touch - SINCE).toBe(st.money * K);
+      // Set down one after another, each at least two whole steps after the one before, before the push at the player's place.
+      expect((s.letGo - SINCE) % K, `pot stack ${i} on a whole step`).toBe(0);
+      expect(s.letGo - before, `pot stack ${i} after the one before`).toBeGreaterThanOrEqual(2 * K);
+      expect(s.letGo).toBeLessThanOrEqual(SINCE + (st.letGo - FINE.rollPushSteps) * K);
+      before = s.letGo;
+      // Lying on its let go: nothing goes on after it.
+      expect(far(s.holdAt(s.letGo), POT[i]!.land), `pot stack ${i} at its landing on the let go`).toBeLessThan(1e-9);
+      expect(far(s.holdAt(s.letGo + 40), POT[i]!.land)).toBeLessThan(1e-9);
+    });
+    kept.forEach((s, i) => {
+      expect([s.touch - SINCE, s.letGo - SINCE], `player's stack ${i}`).toEqual([st.money * K, st.letGo * K]);
+      expect(far(s.holdAt(s.letGo), RAIL[i]!.land), `player's stack ${i} at its landing on the let go`).toBeLessThan(1e-9);
+    });
+    // No step of any over the table's bar, none between his whole steps; and on every whole step no stack is in
+    // another: two whose outlines meet (134 by 63 mm, as they lie) stand a whole stack apart in height.
+    const all = [...laid.map((s, i) => ({ s, land: POT[i]!.land })), ...kept.map((s, i) => ({ s, land: RAIL[i]!.land }))];
+    const at = (x: (typeof all)[number], t: number): Vec3 => (t >= x.s.letGo ? x.land : x.s.holdAt(t));
+    let most = 0;
+    let offStep = 0;
+    let inside = 0;
+    let least = Infinity;
+    for (let t = SINCE + st.money * K; t <= SINCE + st.letGo * K; t++) {
+      for (const x of all) {
+        if (t === SINCE + st.money * K) continue;
+        const d = far(at(x, t), at(x, t - 1));
+        most = Math.max(most, d);
+        if ((t - SINCE) % K !== 0 && d > 1e-9) offStep++;
+      }
+      for (let i = 0; i < all.length; i++) {
+        for (let j = i + 1; j < all.length; j++) {
+          const a = at(all[i]!, t);
+          const b = at(all[j]!, t);
+          if (Math.abs(a[0] - b[0]) >= 0.134 || Math.abs(a[2] - b[2]) >= 0.063) continue;
+          least = Math.min(least, Math.abs(a[1] - b[1]));
+          if (Math.abs(a[1] - b[1]) < HIGH - 1e-9) inside++;
+        }
+      }
+    }
+    console.log(`MEASURED the pot's part set down: let goes +${laid.map((s) => s.letGo - SINCE).join(", +")}, the player's +${kept[0]!.letGo - SINCE}; longest step of a stack ${(most * 1000).toFixed(1)} mm; least height between two stacks over one another ${(least * 1000).toFixed(1)} mm`);
+    expect(offStep, "ticks between his whole steps a stack moves on").toBe(0);
+    expect(most).toBeLessThanOrEqual(STEPS.stepMostM);
+    expect(inside, "ticks two stacks stand in one another").toBe(0);
+    // His hold's own steps with the set-downs on the way, and his arm's length on each.
+    for (let j = 1; j <= st.steps; j++) expect(far(fineStepAt(j, FINE.rollTicks, K, fineAskOf(args)!, REST, SEAT).hold, fineStepAt(j - 1, FINE.rollTicks, K, fineAskOf(args)!, REST, SEAT).hold), `step ${j}`).toBeLessThanOrEqual(STEPS.stepMostM);
+    for (const p of pots) expect(fineBendFor(fineOwn(p.hold, SEAT.at, SEAT.forward), 1, 1)).not.toBeNull();
+    // The table's landing of one may stand a stack higher or lower until it has read his steps (what lies under
+    // it follows from his order): it is the named one by its count and its place on the felt, and lies where he reads it.
+    const early = giver(move(CHANGE_OUT, "stack", FROM, [POT[2]!.land[0], POT[2]!.land[1] - HIGH, POT[2]!.land[2]], 4, 5, { args }))!;
+    expect(early.letGo).toBe(laid[2]!.letGo);
+    expect(far(early.holdAt(early.letGo), POT[2]!.land)).toBeLessThan(1e-9);
+    // One of the pot's that is not named (another count) is let go as before: on the step his hand is nearest its landing.
+    const other = giver(move(CHANGE_OUT, "stack", FROM, POT[0]!.land, 1, 5, { args }))!;
+    expect(other).not.toBeNull();
+    expect((other.letGo - SINCE) % K).toBe(0);
+  });
 });
