@@ -416,6 +416,20 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // his third way (two slow puffs) once more, his tell three times more. Each piece plays whole; they overlap.
   ...(VARIANT_PERFORMANCES[TELL_ACTION] ?? []).flatMap((name, variant) => laterDrawsOf(name).map((step): MarkSound => ({ action: TELL_ACTION, step, variant, tell: false, id: "cigar.draw", man: "Sal" }))),
   ...laterDrawsOf(TELL_PERFORMANCE).map((step): MarkSound => ({ action: TELL_ACTION, step, tell: true, id: "cigar.draw", man: "Sal" })),
+  // A MAN'S CLOTH WHERE HIS DRAWN BODY MOVES, Dec 16, 2026 (the lead's B8489: "existing recorded effects that can cover
+  // missing reactions faithfully"; B8468: only where "the actually selected body clip" shows it). Judged by the body
+  // the page draws, not by the puppet's keys (tests/sound.clothseen.test.ts reads the bodies' own files).
+  // Donnie's two fidgets play performances of their own (src/scenes/donnie/built/played.ts, BUSINESS_OF): fixing his
+  // hair his right wrist goes 261 mm up to his head, at its most on step 8 of 21; playing with his chain it goes 64 mm
+  // to his chest, on step 4 of 19. "Donnie's jacket", "Donnie moves". The cloth starts as the arm starts, at 0.1.
+  { action: "fix his hair", at: 0.1, id: "cloth.satin", man: "Donnie" },
+  { action: "play with his chain", at: 0.1, id: "cloth.satin", man: "Donnie" },
+  // Sal's body turns to the seat whose turn begins (src/scenes/sal/built/played.ts, TURN_MAN_HOW and TURN_PLAYER_HOW:
+  // "he turns his chest to the man on his left", "he leans in across the table", ...): each of the six performances
+  // leaves home for its pose by step 5 of 34 to 38. "Sal's suit", "Sal moves". The cloth starts as he starts, at 0.05.
+  // The tap of his third way to the player and the flat hand of his second have no recording: silent.
+  { action: "turn to a man", at: 0.05, id: "cloth.wool", man: "Sal" },
+  { action: "turn to the player", at: 0.05, id: "cloth.wool", man: "Sal" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
