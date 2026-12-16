@@ -2,7 +2,7 @@
 // Everything here is plain data. A Face is what one man's face is at one tick: a function of the
 // world, the tick and the committed files, and of nothing else (kit/14-FACES.md; src/core/CONTRACT.md).
 import type { ShowcaseConfig } from "../core/config";
-import type { ManState, SpokenLine, Vec3 } from "../core/world";
+import type { ManState, SoundEvent, SpokenLine, Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
 import type { LaughSound, WordlessStart } from "./laugh-sound";
 
@@ -111,11 +111,22 @@ export interface Performance {
   sound?: LaughSound | null;
 }
 
+/** What of the game a face may read (src/faces/acts.ts): only what the table shows every seat. */
+export interface FaceGame {
+  readonly view: { readonly stage: string; readonly showdown: { readonly endedBy: string; readonly winners: readonly string[]; readonly shown: readonly { readonly seat: string; readonly handKind: string }[] } | null } | null;
+  readonly pending: { readonly actor: string; readonly what: string } | null;
+  readonly waitingSince: number;
+}
+
 /** The parts of the world faceAt reads. A whole World fits. */
 export interface FaceWorld {
   seed: number;
   men: Record<ManName, ManState>;
   talk: { speaking: readonly SpokenLine[] };
+  /** Left out by a caller with no game (a bench, a viewer): then no act that reads it is played. */
+  game?: FaceGame;
+  /** The night's sound log, read only (src/faces/acts.ts `firstRowSince`). Left out by a caller with none. */
+  sound?: { readonly events: readonly Readonly<Pick<SoundEvent, "tick" | "action" | "kind" | "source">>[] };
 }
 
 export interface FaceInput {
@@ -184,4 +195,6 @@ export interface Face {
   layers: { mouth: "line" | "live"; lids: "live" | "line-look"; ease: number };
   /** 0 to 1: active laugh weight alone (sound laugh hold, wordless laugh hold, or speaking-row laugh envelope; 0 at rest/smile/speech). */
   laughWeight?: number;
+  /** The face-only act of a row with no recording he is on, and the frame of its file shown (src/faces/acts.ts). Left out with none. */
+  act?: { id: string; frame: number };
 }

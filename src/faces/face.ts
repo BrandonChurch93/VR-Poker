@@ -5,6 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { staringBack, watchingBrow } from "../core/stare";
 import { faceStep } from "../core/tick";
+import { faceActAdds } from "./acts";
 import { lineAt, lineMood, type LineOut } from "./line";
 import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
@@ -197,6 +198,13 @@ export const faceAt = (input: FaceInput): Face => {
   const laughSound = input.laughSound ?? input.performance?.sound ?? line.file?.sound ?? input.lastPerformance?.sound ?? null;
   const { adds, headYaw, headPitch, laughSoundActive, laughWeight: addsLaughWeight } = addsAt(world, man, tick, c, body, line, laughSound, input.wordlessStart);
   const laughWeight = Math.max(addsLaughWeight, beatFloorJaw > 0 ? 1 : 0);
+  // A face-only act of a row with no recording (src/faces/acts.ts): its file's shapes above the mouth, added to
+  // the live face. A row of his that begins in the act (a line or a laugh's sound) takes the face from it over
+  // the live layer's ease (the act's own rule), so no shape jumps on a row's first tick. Kept apart from
+  // `adds`: his resting face between lines (B5533 (2)) eases out as an add comes in, and an act must leave
+  // his mouth as it is with no act.
+  const act = faceActAdds(world, man, tick, c);
+  const actAdds = act ? act.values : null;
   // A blink always goes through (except none starts in a laugh's first 0.4 s): stepped, the step shows the most shut the lids are inside it.
   const laughSince = input.body?.laugh?.since ?? null;
   let blink = 0;
@@ -228,7 +236,8 @@ export const faceAt = (input: FaceInput): Face => {
     const live =
       (rest[name] ?? 0) +
       (betweenRestScale > 0 ? betweenRestScale * (betweenRest[name] ?? 0) : 0) +
-      (adds[name] ?? 0);
+      (adds[name] ?? 0) +
+      (actAdds ? (actAdds[name] ?? 0) : 0);
     let v = live;
     const fileValue = !laughSoundActive && lineValues ? lineValues[name] : undefined;
     if (!laughSoundActive && lineValues) {
@@ -242,9 +251,10 @@ export const faceAt = (input: FaceInput): Face => {
         }
       }
       // On a look the line marks, its lids are its own.
-      else if (lineLook && LID_OF_THE_LINE.test(name)) mine = fileValue ?? 0;
+      // (What is left of an act goes out on top of them: it is not cut on the look's first frame.)
+      else if (lineLook && LID_OF_THE_LINE.test(name)) mine = (fileValue ?? 0) + (actAdds ? (actAdds[name] ?? 0) : 0);
       // The rest: the file's value where it has one, and what only the night knows on top.
-      else mine = fileValue !== undefined ? fileValue + (adds[name] ?? 0) : live;
+      else mine = fileValue !== undefined ? fileValue + (adds[name] ?? 0) + (actAdds ? (actAdds[name] ?? 0) : 0) : live;
       v = mine + (live - mine) * line.ease;
     }
     if (isEyeLook(name)) v = eyeLook[name] ?? 0;
@@ -332,6 +342,7 @@ export const faceAt = (input: FaceInput): Face => {
     line: { id: line.id, state: line.state, frame: line.frame, closed: line.closed, silent: line.file?.silent ?? false, mood: lineMood(line) },
     layers: { mouth: line.values && line.ease < 1 ? "line" : "live", lids: lineLook ? "line-look" : "live", ease: line.ease },
     ...(laughWeight > 0 ? { laughWeight } : {}),
+    ...(act ? { act: { id: act.id, frame: act.frame } } : {}),
   };
 };
 
