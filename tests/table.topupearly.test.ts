@@ -214,6 +214,87 @@ describe("a payment that waits for a top up, and what comes before the top up is
     // Each that came back was stamped take_back once, after it lay in the heap (no stamp given in the air: `bad`).
     expect(r.said.filter((x) => x.includes(" take_back by Donnie ")).length, "stamps take_back on the four").toBe(2);
   });
+  it("+104: the same, sent as the table sends it (the dealer's, to Donnie): the two that land first and then come back carry their seat as those taken at once do", () => {
+    // The lead's B8496 (Dec 16, 2026): "Keep open the no-seat case until you can show where the path actually fires."
+    // Here it fires: more comes back than lies, so two of the payment in the air are his by count, land in the heap
+    // and are sent on a tick later (money.ts, potLand and stepPotWaits). The seat the table wrote for the return
+    // (`to`, the stamp's mvTo: handsteps.ts stampMen waits for the dealer's gesture to that seat by it) has to be on
+    // those two as it is on the ones taken where they lay.
+    let pot = 0;
+    const r = run(104, (w, tick) => {
+      pot = worthOf(potOf(w.things));
+      expect(potTo(w.things, "Donnie", pot - 2, tick, clockNumbers(), { seat: "Sal", kind: "take_back", to: "Donnie" })).toBe(pot - 2);
+      return { Donnie: pot - 2, pot: -(pot - 2) };
+    });
+    inTheAir(r);
+    expect(r.bad).toEqual([]);
+    const later = r.end.filter((t) => t.owner === "Donnie");
+    const atOnce = (r.w.things.list as Thing[]).filter((t) => t.kind === "stack" && t.data.mvKind === "take_back" && !r.waited.includes(t.id));
+    console.log(`EARLY +104 to Donnie by the dealer: taken at once ${atOnce.length}, seat written on ${atOnce.filter((t) => t.data.mvTo === "Donnie").length}; sent on after landing ${later.length}: ${later.map((t) => `${t.id.replace("stack.", "")} ${String(t.data.mvKind)} by ${String(t.data.mvSeat)} to ${String(t.data.mvTo)}`).join(", ")}`);
+    expect(later.length, "of the four in the air, his in the end").toBe(2);
+    expect(atOnce.length, "taken where they lay").toBeGreaterThan(0);
+    expect(atOnce.map((t) => String(t.data.mvTo)), "the seat on those taken at once").toEqual(atOnce.map(() => "Donnie"));
+    expect(later.map((t) => `${String(t.data.mvKind)} by ${String(t.data.mvSeat)} to ${String(t.data.mvTo)}`), "the seat on those sent on after landing").toEqual(["take_back by Sal to Donnie", "take_back by Sal to Donnie"]);
+    // ONE TOP A RETURN (the men's builder's ask, 4:53 AM MT Dec 16: his giver takes the highest stack of a gesture
+    // into the hand and reads which it is from the stamp): every stack of one send carries the same top, the place
+    // the highest of them lay (mvTx, mvTy, mvTz = that one's mvFx, mvFy, mvFz); that one is nth 0; mvOf is their
+    // number. Those sent on after landing: see below.
+    const topOf = (t: Thing) => [Number(t.data.mvTx), Number(t.data.mvTy), Number(t.data.mvTz)].map((x) => x.toFixed(6)).join(",");
+    const fromOf = (t: Thing) => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)].map((x) => x.toFixed(6)).join(",");
+    {
+      const first = atOnce.filter((t) => Number(t.data.mvNth) === 0);
+      const highest = Math.max(...atOnce.map((t) => Number(t.data.mvFy)));
+      console.log(`EARLY +104 one top, taken at once: ${atOnce.length} stacks, tops ${new Set(atOnce.map(topOf)).size}, nth 0 on ${first.length}, its from ${first[0] ? fromOf(first[0]) : "-"}, the top ${topOf(atOnce[0]!)}, mvOf ${[...new Set(atOnce.map((t) => Number(t.data.mvOf)))].join(",")}`);
+      // CHANGED (the lead's B8553 and B8560, Dec 16, 2026: five stacks a gesture at the most, a larger return is
+      // carries one after the other). It read: one top on all 28. This made return is 28 stacks, far over the
+      // game's six: now ONE TOP A CARRY, the place the first stack of that carry lay; the carries are five each
+      // and the rest, in the order they go; the first carry's top is the highest of all, as it was.
+      const carries = new Map<number, Thing[]>();
+      for (const t of [...atOnce].sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth))) carries.set(Number(t.data.mvCarry ?? 0), [...(carries.get(Number(t.data.mvCarry ?? 0)) ?? []), t]);
+      expect([...carries.keys()], "taken at once: carries from 0, in the order they go").toEqual(Array.from({ length: Math.ceil(atOnce.length / 5) }, (_, c) => c));
+      for (const [c, mine] of carries) {
+        expect(mine.length, `carry ${c}: five, the last what is left`).toBe(Math.min(5, atOnce.length - 5 * c));
+        expect(mine.map((t) => Number(t.data.mvNth)), `carry ${c}: its stacks are next to each other in the order they go`).toEqual(mine.map((_, k) => 5 * c + k));
+        expect(new Set(mine.map(topOf)).size, `carry ${c}: one top on all of it`).toBe(1);
+        expect(topOf(mine[0]!), `carry ${c}: the top is where its first stack lay`).toBe(fromOf(mine[0]!));
+      }
+      expect(first.length, "taken at once: one stack is nth 0").toBe(1);
+      expect(topOf(first[0]!), "taken at once: the top of the first carry is where the nth 0 stack lay").toBe(fromOf(first[0]!));
+      expect(Number(first[0]!.data.mvFy), "taken at once: the nth 0 stack is the highest").toBe(highest);
+      expect([...new Set(atOnce.map((t) => Number(t.data.mvOf)))], "taken at once: mvOf is their number").toEqual([atOnce.length]);
+    }
+    // THE GROUP OF A RETURN (the lead's B8528 and B8534, Dec 16, 2026: "For multi-stack return make one real bundle
+    // under the hand if reachable ... All stacks must have a physical cause"; "For disjoint stacks consider a short
+    // gathering sweep inside the approach then taking the group"). The dealer's giver is asked one stack at a time;
+    // to take his hand over every stack of the return it has to know where each lies. So every stack of one return
+    // of more than one carries the places all of them lay, in the order they go (mvGroup, JSON text; the move's
+    // `group`). BEFORE: no such word on any.
+    {
+      const want = JSON.stringify([...atOnce].sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth)).map((t) => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)]));
+      console.log(`EARLY +104 the group, taken at once: ${atOnce.length} stacks, group written on ${atOnce.filter((t) => typeof t.data.mvGroup === "string").length}, texts ${new Set(atOnce.map((t) => String(t.data.mvGroup))).size}, as the froms in nth order ${atOnce.filter((t) => t.data.mvGroup === want).length}; sent on after landing with a group ${later.filter((t) => "mvGroup" in t.data).length}`);
+      expect(atOnce.length, "a return of more than one").toBeGreaterThan(1);
+      // CHANGED with the carries (B8553, B8560): it read: one list of all 28 on each, and the landing of nth 0.
+      // Now each carry is its own group: the froms of its own stacks in the order they go, and the landing of its
+      // own first stack; a carry of one stack has no list.
+      const all = JSON.parse(want) as number[][];
+      const sorted = [...atOnce].sort((a, b) => Number(a.data.mvNth) - Number(b.data.mvNth));
+      for (const t of sorted) {
+        const c = Number(t.data.mvCarry ?? 0);
+        const mine = sorted.filter((x) => Number(x.data.mvCarry ?? 0) === c);
+        if (mine.length < 2) {
+          expect("mvGroup" in t.data, `${t.id}: a carry of one has no group`).toBe(false);
+          continue;
+        }
+        expect(t.data.mvGroup, `${t.id}: the group is the froms of its carry, in the order they go`).toBe(JSON.stringify(all.slice(5 * c, 5 * c + mine.length)));
+        expect([t.data.mvGroupX, t.data.mvGroupZ], `${t.id}: the group's landing is its carry's first's`).toEqual([mine[0]!.data.toX, mine[0]!.data.toZ]);
+      }
+    }
+    // MEASURED: the two of the payment land on ticks of their own, so each is sent on as a send of one: its top is
+    // its own place, nth 0, mvOf 1, and it has no group.
+    console.log(`EARLY +104 one top, sent on after landing: ${later.map((t) => `${t.id.replace("stack.", "")} first ${String(t.data.mvFirst)} top ${topOf(t)} from ${fromOf(t)} nth ${String(t.data.mvNth)} of ${String(t.data.mvOf)}`).join("; ")}`);
+    for (const t of later) expect([topOf(t), Number(t.data.mvNth), Number(t.data.mvOf)], `${t.id}: a send of its own`).toEqual([fromOf(t), 0, 1]);
+    for (const t of later) expect("mvGroup" in t.data, `${t.id}: a send of one has no group`).toBe(false);
+  });
   it("+104: the pot to Vince, and Vince pays all he has and one more at once: the one still in the air is the pot's again and lies there, none made, none from the air", () => {
     let all = 0, n0 = 0;
     const r = run(104, (w, tick) => {

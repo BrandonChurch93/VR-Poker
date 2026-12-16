@@ -71,8 +71,16 @@ type Clock = Ctx["clock"];
  * hand. A pot is the dealer's to give whoever wins it (the lead's B8053, Dec 15, 2026: the dealer answers
  * pot_pushed with his push for every winner, src/scenes/sal/puppet/respond.ts, and a man's own giver has no
  * steps for a pot, so pieces stamped to the winner went alone).
+ * A stack that comes back out of the pot is the dealer's to slide to whoever it comes back to, as it was for the
+ * player alone (the lead's B8426, Dec 16, 2026: "get real hands under the returned stacks: choose Sal to slide for
+ * all seats if the receiver cannot reach"). It lies on the heap, 811 to 882 mm from the receiver's seat and 434 mm
+ * past his own pile; his own giver has no steps for it, so stamped to him it went alone. MEASURED before
+ * (tests/table.awardride, night.first, three men built): seed 11, stack.Vince.36 sent 35561; seed 5,
+ * stack.Donnie.8 sent 31695 and stack.You.0 sent 47765: 3 of 3 with no hand's steps. The dealer plays "slide stacks
+ * back" for it (src/scenes/sal/puppet/respond.ts, the men's builder's). Whose the stack is, the count and the
+ * tick are as before.
  */
-const byOf = (seat: SeatName, kind: HandMoveKind): Pick<MoveBy, "seat" | "kind"> => ({ seat: seat === "You" || kind === "pot" ? (config.game.dealer as ManName) : seat, kind });
+const byOf = (seat: SeatName, kind: HandMoveKind): Pick<MoveBy, "seat" | "kind"> => ({ seat: seat === "You" || kind === "pot" || kind === "take_back" ? (config.game.dealer as ManName) : seat, kind });
 
 /** The seat's cards as the table has them against the cards the game says he holds: give up what he no longer holds, deal what is new. */
 const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => {
@@ -133,8 +141,8 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
         // What the player pushed beyond the round's amount still lies past the line and is his: that goes back
         // under the dealer's name. The pot took what the game took and no more, so nothing of the pot's goes to
         // him (before: the pot gave him the count again; his money on the table stood that much over the game's).
-        if (e.seat === "You") backWhereItLies(things, "You", e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
-        else potTo(things, e.seat, e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
+        if (e.seat === "You") backWhereItLies(things, "You", e.stacksSlidBack, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
+        else potTo(things, e.seat, e.stacksSlidBack, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
       }
       break;
     }
@@ -142,7 +150,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       pushToPot(things, e.man, e.stacks, tick, clock, { seat: e.man, kind: "call" });
       break;
     case "stacks_returned":
-      potTo(things, e.seat, e.stacks, tick, clock, byOf(e.seat, "take_back"));
+      potTo(things, e.seat, e.stacks, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
       break;
     case "roll_broken":
       breakRoll(things, "You", tick, clock);
