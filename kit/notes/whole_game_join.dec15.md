@@ -225,3 +225,9 @@
 
 ## 5:02 PM Dec 15: n36 run
 - MEASURED: n36 08d54891b2cb: files 349, exit 0 343; tests passed 3437, failed 8, skipped 0, todo 0, expected fail 9; red files so far: shop.flareglow.browser men.pacestep scene.donnie.mouth-inside tools.media world.donnie.eyewhite world.donnie.forehead-r240.browser (each red on the top 99d370ca; forehead-r240.browser beside a worker, to run alone).
+
+## 5:26 PM Dec 15: top pushed 08d54891b2cb; n40 in test
+- MEASURED: agent/whole-game-upper = 08d54891b2cb9fa6063f47feeab1e25ae446f4cc, pushed 5:25 PM as a fast-forward of 99d370ca; guard 0 lines, 15 OK.
+- MEASURED on it: 436 files, 429 exit 0; 4,463 passed, 9 failed, 4 skipped, 20 expected fail; build exit 0; tsc exit 0. Red files as on 99d370ca: shop.flareglow.browser 1, men.pacestep 2, scene.donnie.mouth-inside 1, world.donnie.eyewhite 2, table.loosesteps 1, tools.media 1. forehead-r240.browser red beside a worker, 2 of 2 alone.
+- Parts: 1,479 of 1,838; 359 stand-in rows. Mail (1997) 5:26 PM; the top named to 9 builders.
+- n40 6f608b00b99e = top + men offers 1, 2 (d21571f7d130, 85d00dbae437) + head mends 11, 12 (df02d69c37aa): PLAYED unchanged; build exit 0; make-parts --check OK; parts 1,479. Run of 605 files (of 915 in the tree; tests/scene.sal.* and tests/men.* added) begun 5:26 PM.
