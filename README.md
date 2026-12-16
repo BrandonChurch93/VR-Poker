@@ -56,7 +56,7 @@ Keys beside the hands, for now (the page's own note says "For now"): `A` ante or
 
 Help at the table: press the watch on your left wrist for a short reminder and the name of your hand. The worn card on your side of the table lists the hands from best to worst.
 
-In a headset: sit down, then use your own hands or the controllers; the table comes to your reach. That is what the page says. Nobody in the build has played it in a real headset: UNKNOWN (the last section). The controllers are a stand-in in the register (`hands.controllers`).
+In a headset: sit down, then use your own hands or the controllers; the table comes to your reach. That is what the page says. Where the browser refuses the headset session, the seated page says "The headset session did not start; the game plays on the page." and the night is played there with mouse hands; the page offers no link out of that. Nobody in the build has played it in a real headset: UNKNOWN (the last section). The controllers are a stand-in in the register (`hands.controllers`).
 
 ## Build
 
@@ -95,6 +95,7 @@ npm run compare -- --frame FRAME.png --key V1
 npm run determinism -- --preset hand.whole
 npm run signedout                     # opens the live address with no account, as a visitor would
 node tools/visitor.mjs --seed 1987    # a visit of a build of this commit: Sit down, one hand by mouse hands, the help, leaving
+node tools/controls.mjs               # the player's other doings by real pointer and keys (glass, bottle, dice, lighter, watch, a look away): what the hand took, what the table and the game heard
 node tools/nightsheet.mjs --seed 1987 # sheets of frames from one whole scripted night, a frame a minute of the game's time
 node tools/fit.mjs --from CLIP.mp4    # a copy of a clip under repo.maxFileMb (50 MB): the picture encoded again, every frame and the sound kept
 node tools/keyimages.mjs             # one comparison image for each of the 14 keys at the kit's judged view, film tier; --keep-in out/gates/compare keeps them where the gates read; MADE or NOT MADE, never PASS
@@ -139,6 +140,18 @@ Besides the kit's nine, the page reads `mode` (`?mode=capture`, also `live` and 
 - Built on three.js and Meta's Immersive Web SDK (`@iwsdk/core`); the headset emulator of the tests is Meta's Immersive Web Emulation Runtime (`iwer`). Versions: `package.json`.
 
 ## What is MEASURED and what is UNKNOWN
+
+MEASURED on the joined top 08d54891 (this branch's merge of it, 73a18e351, and the commits on it up to ee91b2026, which change what the page reports and no rule of the game), in a headless browser that draws in software, on Dec 15, 2026. Records: `tools/lib/gate-runs/08d54891/`.
+
+- `npx tsc --noEmit`: exit 0. `node tools/hostcheck.mjs --strict`: exit 0, 14 of 14 lines pass. The site is 3,915 files, 283.06 MB (the budget is 400 MB); the first load is 4 files, 4.91 MB (the budget is 25 MB).
+- `node tools/visitor.mjs --seed 1987`: exit 0. "Sit down" by a real click, one whole hand by mouse hands (ante, check, keep all five, call, show), the help on the watch, leaving; the money held; 0 page errors.
+- `npx tsx tools/lib/gate-night.ts --seeds 1987,1988,1989`, in `capture` and in `autopilot`: exit 1 in both. All three nights end by leaving (23, 16 and 17 hands), 52 cards on every tick, the longest quiet 779 ticks. The one fault: the once-a-night line D2.r04 is said twice in each night. STATED by the lead: mended on his branch after this run.
+- `npx tsx tools/lib/caption-night.ts --seeds 1987,1988,1989`: exit 1. Seeds 1987 and 1988 pass; in 1989 a caption lies over the player's cards for 59 ticks from tick 7,325. STATED by the lead: mended on his branch after this run.
+- `node tools/controls.mjs`: exit 0, 0 page errors, a build of ee91b2026, seed 1987, 11 doings by real pointer and keys while the game waits on the ante: `tools/lib/gate-runs/ee91b2026/controls/`. The hand took the player's glass (it rose 0.379 m), turned it over (the table said spill, 62 ticks) and took the ranking card; a press on the peanut bowl, the bottle, a die, the lighter, Vince's glass and Sal's roll took nothing (the mouse hand is not sent past the arm's length: `src/hands/sources/mouse.ts`); W and H opened the help, the second H did not close it; a drag turned the head. After none of the 11 did the game hear anything of the player: the only happenings were the men's lines and nudges.
+- `node tools/lib/men-read.mjs`: exit 0. The page names all three men, each drawn from his built files; with one man's file refused in the browser (`--block vince-body`, `--block donnie-head`: exit 0 each) it says that man fell back to the stand-in and why.
+- What is still a stand-in, as the page itself now says (`vrPoker.info().standInStatus`): 357 of the register's 1,838 rows (Sal 88, Vince 88, Donnie 74, the hands 6, the sound 101). The game is not whole: Phase 7's "no stand-in path left" is not reached.
+- `npx vitest run --project unit tests/shop.by-hands.test.ts`: exit 0, 88 passed and 4 expected failures (a hand on Sal's cigar, Vince's toothpick, Donnie's chain and Vince's jacket are not heard).
+- Everything else below was last run on 68f01c26 and not again on 08d54891.
 
 MEASURED on the joined top 68f01c26 with this branch's tools (commits 53c67ccb9 to 0efb9faa6, which hold the same game files as 68f01c26; a clean tree), in a headless browser that draws in software, on a 4-processor machine with no graphics card. Nothing below was run at the live address:
 
