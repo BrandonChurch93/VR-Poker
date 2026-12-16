@@ -12,11 +12,14 @@
 //   - the money: the felt is the game's count plus what is owed on every tick; the price is taken once, whole;
 //   - the next hand: the other men's antes on the ticks of the same night with nothing bought, the dealer's own
 //     after his take.
-// RED AS LANDED (MEASURED Dec 16, 2026 on lead/gameplay d436a9f3b6 with the batch 025ddaa5ea): all but the last
-// assertion hold for 1, 2, 3, 4 and 5 stacks. The last does not: his nearest bone (ring_1_R, 39.2 mm over the top's
-// middle and 46.5 mm aside) is 60.8 mm from the top stack at the touch and all its ride, 0.8 mm over the bar, with
-// one stack as with five; each stack under it reads 6 mm more (66.5, 70.2, 74.9, 79.3 mm). His reach is the men's
-// (src/scenes/sal/built/fine.ts); the bar is kept and the test is left red until his hand closes on the column.
+// RED AS LANDED (MEASURED Dec 16, 2026 on lead/gameplay d436a9f3b6 with the batch 025ddaa5ea, and on 6d1c26d881):
+// all but the last two assertions hold for 1, 2, 3, 4 and 5 stacks. The last two are told apart (B8608):
+//   THE BUNDLE, the column as the one thing his hand has: his nearest bone (ring_1_R, 39.2 mm over the top's
+//   middle and 46.5 mm aside) is 60.8 mm from its top stack at the touch and all its ride, 0.8 mm over the bar,
+//   with one stack as with five.
+//   EACH STACK under the top by itself: 66.5, 70.2, 74.9, 79.3 mm, a stack's height and a little more for each.
+// His hold (12.0 mm from the top's middle at the touch, the 30 mm bar) is held. His reach is the men's
+// (src/scenes/sal/built/fine.ts); no bar is widened and the test is left red until his hand closes on the column.
 // Ticks are counted; nothing waits on wall time. A headset: UNKNOWN.
 // Env: ITEMS (a list, "bottle_rocket,camera,boombox"), TICKS (ticks read, 1600).
 import * as THREE from "three";
@@ -175,10 +178,18 @@ describe("a real price of 3 to 5 stacks is one column under Sal's drawn hand", (
     expect(Number(antes.find((a) => a.startsWith("Sal "))!.split(" ")[1]), "the dealer's ante is after his take").toBeGreaterThanOrEqual(until);
     // LAST, so that a miss here says all above held: a bone of his hands within the 60 mm bar of the top at the
     // touch and of each stack of the column while it rides. The bar is not widened for the lower stacks.
-    const overBar: string[] = [];
-    if (boneAtTouch > BONE_MOST_MM) overBar.push(`the top at the touch ${boneAtTouch.toFixed(1)} mm`);
-    for (const c of column) { const r = ride.get(c.id)!; if (r.boneMost > BONE_MOST_MM) overBar.push(`${c.id.replace("stack.", "")} riding ${r.boneMost.toFixed(1)} mm`); }
-    console.log(`PRICECOLUMN BONE ${item}: over the ${BONE_MOST_MM} mm bar: ${overBar.join(", ") || "none"}`);
-    expect(overBar, `his nearest bone over the ${BONE_MOST_MM} mm bar`).toEqual([]);
+    // TWO THINGS, TOLD APART (the lead's B8608, Dec 16, 2026: "distinguish the physical pose's contact with the whole
+    // cash bundle from being in contact with each individual bottom bill"):
+    //   THE BUNDLE: the column as the one thing his hand has. A bone within the bar of the stack of it nearest
+    //   his hand (the top) at the touch and on every tick it rides.
+    //   EACH STACK: a bone within the same bar of every stack of it by itself, the lowest too, which lies a
+    //   stack's height further for each one over it.
+    const bundleMost = Math.max(boneAtTouch, ...column.map((c) => ride.get(c.id)!.boneMost).slice(0, 1));
+    const bundleOver = bundleMost > BONE_MOST_MM ? [`the top, at the touch ${boneAtTouch.toFixed(1)} mm, riding ${ride.get(column[0]!.id)!.boneMost.toFixed(1)} mm`] : [];
+    const eachOver = column.slice(1).filter((c) => ride.get(c.id)!.boneMost > BONE_MOST_MM).map((c) => `${c.id.replace("stack.", "")} riding ${ride.get(c.id)!.boneMost.toFixed(1)} mm`);
+    console.log(`PRICECOLUMN BUNDLE ${item}: his nearest bone to the bundle (its top stack) ${bundleMost.toFixed(1)} mm at the most; over the ${BONE_MOST_MM} mm bar: ${bundleOver.join(", ") || "none"}`);
+    console.log(`PRICECOLUMN EACH ${item}: his nearest bone to each stack under the top, at the most: ${column.slice(1).map((c) => `${c.id.replace("stack.", "")} ${ride.get(c.id)!.boneMost.toFixed(1)}`).join(", ") || "none under it"} mm; over the ${BONE_MOST_MM} mm bar: ${eachOver.join(", ") || "none"}`);
+    expect(bundleOver, `THE BUNDLE: his nearest bone over the ${BONE_MOST_MM} mm bar`).toEqual([]);
+    expect(eachOver, `EACH STACK under the top: his nearest bone over the ${BONE_MOST_MM} mm bar`).toEqual([]);
   });
 });
