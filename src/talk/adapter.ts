@@ -71,9 +71,10 @@ export const toHappenings = (e: GameEvent, view: GameView | null, cfg: { stackVa
       // The talk's hand starts at Sal's ante call. The hand for the keys has none, so it starts here.
       return e.keysHand ? [{ kind: "hand.start", hand: e.hand, keysHand: true }] : [];
     case "ante_called":
-      return [{ kind: "hand.start", hand: e.hand }];
+      // The game takes the player's ante only when the three men have paid theirs (src/game/game.ts, nextAnte).
+      return [{ kind: "hand.start", hand: e.hand, menFirst: true }];
     case "ante_paid":
-      return e.seat === "You" ? [{ kind: "ante.paid" }] : [];
+      return e.seat === "You" ? [{ kind: "ante.paid" }] : [{ kind: "ante.man", who: e.seat }];
     case "shuffle_started":
       return [{ kind: "shuffle.start" }];
     case "deal_done":

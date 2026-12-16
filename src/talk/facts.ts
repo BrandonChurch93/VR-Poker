@@ -28,6 +28,7 @@ export const TABLE_KINDS = [
   "night.end",
   "hand.start", // hand (1 is the first of the night). The ante is now due from the player
   "ante.paid", // the player paid
+  "ante.man", // who: a man paid his ante (told where hand.start said menFirst)
   "shuffle.start", // Sal starts to shuffle
   "deal.done",
   "round.start", // round: "before_draw" or "after_draw"; playerIn
@@ -110,6 +111,8 @@ export interface Happening {
   hand?: number;
   /** hand.start: this is the one hand played for the keys. No ante is called. */
   keysHand?: boolean;
+  /** hand.start: the game takes the player's ante only when every man has paid his own; each is told as ante.man. */
+  menFirst?: boolean;
   round?: "before_draw" | "after_draw";
   /** round.start after the draw: the player is still in the hand. */
   playerIn?: boolean;
