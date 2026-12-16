@@ -21,11 +21,14 @@ import { mouseHands, type MouseEvent } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 
 /**
- * Ticks between Tab let go and the button down (0.1 s). OPEN, MEASURED here: with 0 (the button down 2 ticks after
- * Tab went down) the left hand, sent while the right is still over the card, shoves the ranking card 0.16 m across
- * the felt and takes nothing; with 4 or more it takes it. The house card is taken at 0 too.
+ * Ticks between Tab let go and the button down. 0: the button goes down 2 ticks after Tab went down. MEASURED before
+ * the mend of the way in (src/hands/sources/mouse.ts, READ_ACROSS_M): at 0 the left hand, sent while the right was
+ * still over the card, came in level, the table's push moved the ranking card 163 mm and nothing was taken; at 2
+ * to 30 it was moved 15.9 to 26.6 mm and taken; with no Tab 12.3 mm. Now the hand comes over the card and down.
  */
-const AFTER_TAB = 6;
+const AFTER_TAB = [0, 6] as const;
+/** My own bar: how far the card he presses on may be moved along the felt before the hand has it, mm (MEASURED 0.0). */
+const PUSHED_MM = 1;
 
 const start = (kind: "house_card" | "ranking_card") => {
   const { systems } = makeSystems({ playerByHands: true });
@@ -58,8 +61,8 @@ const start = (kind: "house_card" | "ranking_card") => {
 
 describe("which hand takes a card he reads, by the mouse", () => {
   for (const kind of ["house_card", "ranking_card"] as const) {
-    for (const chosen of ["right", "left"] as const) {
-      it(`the ${kind === "house_card" ? "house card" : "ranking card"}: ${chosen === "left" ? "Tab, a press on it, F" : "a press on it, F"}: ${kind === "house_card" ? "the nearer hand holds it and has the mouse" : `the ${chosen} hand holds it`}, the other holds nothing`, () => {
+    for (const chosen of ["right", "left"] as const) for (const after of chosen === "left" ? AFTER_TAB : ([6] as const)) {
+      it(`${chosen === "left" ? `${after} ticks after Tab: ` : ""}the ${kind === "house_card" ? "house card" : "ranking card"}: ${chosen === "left" ? "Tab, a press on it, F" : "a press on it, F"}: ${kind === "house_card" ? "the nearer hand holds it and has the mouse" : `the ${chosen} hand holds it`}, the other holds nothing`, () => {
         const t = start(kind);
         const { world, card } = t;
         expect(card, kind).toBeDefined();
@@ -71,13 +74,16 @@ describe("which hand takes a card he reads, by the mouse", () => {
         expect(t.mouse.active()).toBe("right");
         if (chosen === "left") t.key("Tab");
         // (the button goes down AFTER_TAB ticks after the key came up, as a hand goes from the key to the button)
-        t.engine.step(AFTER_TAB);
+        t.engine.step(after);
         expect(t.mouse.active()).toBe(chosen);
         t.push({ type: "down" });
         let took = -1;
+        let pushed = 0;
+        const lain = [card.p[0], card.p[2]];
         for (let i = 0; i < 60; i++) {
           t.engine.step(1);
           if (took < 0 && (world.hands.left.holds === card.id || world.hands.right.holds === card.id)) took = i + 1;
+          if (took < 0) pushed = Math.max(pushed, Math.hypot(card.p[0] - lain[0]!, card.p[2] - lain[1]!) * 1000);
         }
         t.key("KeyF");
         t.engine.step(60);
@@ -93,6 +99,9 @@ describe("which hand takes a card he reads, by the mouse", () => {
         expect(world.hands[want].holds).toBe(card.id);
         expect(world.hands[rest].holds).toBeNull();
         expect(took).toBeGreaterThan(0);
+        // (the hand that comes for it moves it nowhere before it has it)
+        console.log(`  moved ${pushed.toFixed(2)} mm along the felt before the hold`);
+        expect(pushed).toBeLessThanOrEqual(PUSHED_MM);
         expect(t.mouse.active()).toBe(want);
       });
     }

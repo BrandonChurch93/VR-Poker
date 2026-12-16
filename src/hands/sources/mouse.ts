@@ -10,7 +10,7 @@
 import type { ShowcaseConfig } from "../../core/config";
 import type { FiveFingers, HandInput, HandSide, Inputs, InputSource, Pose, Quat, Vec3, World } from "../../core/world";
 import { bareSpotNear } from "../bare";
-import { carriedAt, chainGripFor, gripFor, isAimed, isFlatCore } from "../grips";
+import { READ_CARD_HOLDS, carriedAt, chainGripFor, gripFor, isAimed, isFlatCore } from "../grips";
 import keys from "../mouse-keys.json";
 import { add, clamp, clamp01, cross, dist, dot, len, lerp, lerp3, norm, qAxis, qConj, qMul, qSlerp, rot, scale, sub, tidy, tidy3, tidyQ } from "../math";
 import { CURLS, USE, carryPose, closedFor, goesToMouth, graspPose, knockPose, lookPose, mouthPose, pourPose, pressPose, reachTurn, restPose, showPose, watchPose, wristFor, type HandPose } from "../poses";
@@ -985,6 +985,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const ON_ANOTHER_RISE_M = 0.01;
   /** The way down on a flat thing that lies on another, seconds (see grab). */
   const ON_ANOTHER_DOWN_S = 0.1;
+  /** The way across the felt, metres, past which a hand sent for a card that is read comes over it first and then down. */
+  const READ_ACROSS_M = 0.05;
   /** How far over the top of a thing that is sliding in the hand waits for it, metres. */
   const OVER_SLIDING_M = 0.03;
   /** How many ticks the waiting hand names the thing it asks back (the hands' system asks the table on the first). */
@@ -1112,6 +1114,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // along the felt and in height at each: 0.25 s, from the button to the hold 31 ticks; 0.15 s, 25; 0.10 s, 22
     // (0.05 s, 19, read as well); it was 16 with the hand coming in level.
     if (!over && shape.flat && shape.where === "table" && shape.p[1] - shape.halfHeight > feltY + ON_ANOTHER_M) {
+      const at = add(pose.p, rot(pose.q, PUSH.grip));
+      down = pose;
+      downS = ON_ANOTHER_DOWN_S;
+      over = { ...pose, p: add(pose.p, [0, Math.max(ON_ANOTHER_RISE_M, shape.p[1] + shape.halfHeight + PUSH.belowM + PUSH.overM - at[1]), 0]) };
+    }
+    // A CARD THAT IS READ, COME TO FROM ACROSS THE FELT, IS COME DOWN ON TOO (the capture's finding, Dec 16, 2026,
+    // 3:29 AM MT, and the lead's B8476). MEASURED before this, the whole table, seed 1987, the mouse's own events: the
+    // hand sent for the ranking card came in level and the table's push of an empty hand moved the card 12.3 mm
+    // before the hold with the hand that hovered by it (98 mm of the felt to cross), 15.9 to 26.6 mm with the other
+    // hand sent 2 to 30 ticks after Tab, and 163 mm with no take when the button went down with Tab; the house card
+    // 0.0 mm with the hand over it (32 mm to cross) and 1.3 mm with the other. With more than READ_ACROSS_M of the
+    // felt to cross the hand comes over its grasp first and then down with no way across, as on a thing that lies
+    // on another.
+    if (!over && shape.where === "table" && shape.kind in READ_CARD_HOLDS && Math.hypot(h.p[0] - pose.p[0], h.p[2] - pose.p[2]) > READ_ACROSS_M) {
       const at = add(pose.p, rot(pose.q, PUSH.grip));
       down = pose;
       downS = ON_ANOTHER_DOWN_S;
