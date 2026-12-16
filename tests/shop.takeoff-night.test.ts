@@ -19,6 +19,13 @@
 // naming is due, so there (a) and (b) hold with 9b6be548's src/shop as well; the case itself is held on every tree
 // by the two "the price" tests of tests/shop.takeoff.test.ts.
 //
+// SEED 7 IN SEED 2'S PLACE (Dec 15, 2026, the lead's B8108 and B8145). MEASURED on the joiner's stage 5e8e190f512e
+// (the table's pile rest 28c2e216c4, the room's street): seed 2's whole night, 21,895 ticks, 20 orders, has NO
+// take-off (20 served; on the shop's dc6483f9 it had 2), and this test's row was red on its own bar ("things named to
+// go: expected 0 > 0"). Of the ten, seeds 4, 7 and 9 hold a take-off there. Seed 7's holds both halves: two things
+// (bought.1, bought.5) are named on tick 2,431 for the firecrackers and taken off by hand, and the bottle rocket
+// pressed on 2,131 leaves unserved on 4,891 (buy.short). (a) and (b) are read on it, the same bars; no bar is moved.
+//
 // THE TEN NIGHTS (the lead's B1094, 2 and 3), each night one test, played to its end the same way (seeds 1 to 10):
 //   (c) every order that leaves the line unserved raises one event on that tick (`buy.short`), unless the guard
 //       dropped it (then the shop's `fullOrders` names it and its plate says TABLE'S FULL) or the night is over
@@ -43,7 +50,7 @@ import { TAKE_OFF, takeOffChoices, takeOffSet } from "../src/shop/takeoff";
 import { readTheList } from "../src/sound/testing/listread";
 import { readStands } from "./shop.stand-helper";
 
-const SEED = 2;
+const SEED = 7;
 const EVERY = 300;
 const FIRST = 30;
 const EYE = [0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.3];
@@ -63,8 +70,8 @@ const sweepYaw = (tick: number): number => {
   return Math.max(0, SWEEP.yaw - (t - SWEEP.rest - turn - SWEEP.away + 1) * SWEEP.step);
 };
 
-/** The night is played to here: past the last take-off of seed 2's first evening on both trees measured. */
-const TO = 17_700;
+/** The night is played to here: past seed 7's take-off (tick 2,431) and the order that leaves it unserved (4,891, its plate 180 ticks more). Seed 2's was 17,700. */
+const TO = 5_200;
 /** No night of the ten is this long (the longest measured: 33,124 ticks). */
 const NIGHT_BOUND = 60_000;
 
@@ -166,7 +173,7 @@ type TakeOffRow = Parameters<typeof takeOffChoices>[0] extends readonly (infer T
 
 const tenNights: { seed: number; orders: number; unserved: Record<string, number>; taken: number; rule: number; oldestFirst: number; fewest: number }[] = [];
 
-describe("the take-off and the price on seed 2's night, the head looking round (B1077, 1)", () => {
+describe(`the take-off and the price on seed ${SEED}'s night, the head looking round (B1077, 1)`, () => {
   let said = "";
   beforeAll(async () => {
     said = (await readTheList()).said;
@@ -186,7 +193,7 @@ describe("the take-off and the price on seed 2's night, the head looking round (
       expect(o !== undefined && !(o.left !== null && !o.served), `${l.thing}, taken off by tick ${l.tick - startTick} for ${l.orderId} (${o?.item}), which left the line on tick ${o?.left} served ${o?.served}`).toBe(true);
     }
     const unserved = [...orders.values()].filter((o) => o.left !== null && !o.served);
-    console.log(`MEASURED seed 2's night to tick ${TO}, the head looking round, a stand-in table: ${orders.size} orders in the line; things named to go ${namings.length} (${namings.map((n) => `tick ${n.tick} ${n.thing} for ${n.item} at $${n.dollars} against $${n.price}`).join("; ")}); taken off by hand ${done.length}; orders that left unserved ${unserved.length} (${unserved.map((o) => `${o.item} in line from ${o.from}, left on ${o.left} from ${o.lastPhase}`).join("; ") || "none"})`);
+    console.log(`MEASURED seed ${SEED}'s night to tick ${TO}, the head looking round, a stand-in table: ${orders.size} orders in the line; things named to go ${namings.length} (${namings.map((n) => `tick ${n.tick} ${n.thing} for ${n.item} at $${n.dollars} against $${n.price}`).join("; ")}); taken off by hand ${done.length}; orders that left unserved ${unserved.length} (${unserved.map((o) => `${o.item} in line from ${o.from}, left on ${o.left} from ${o.lastPhase}`).join("; ") || "none"})`);
   }, 60_000);
 });
 

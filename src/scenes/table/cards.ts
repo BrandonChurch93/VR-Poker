@@ -1768,8 +1768,9 @@ export const layFanOnItsWay = (things: ThingsSlice, seat: SeatName, faceUp: bool
  * and `stepSalShow` lays it face up FAN_WAY_TICKS ticks before the tick of that step, so the way down is over
  * on the tick before it (the way takes no step of its own on the tick his body steps: `stepFanWays`). It is
  * laid at once, face up, where that cannot be: he has not begun "show his cards" a puppet step after
- * hand_shown, his action ends before the step, he has begun something else, or what he plays has his fan on
- * the felt (`salLaysCardsDown`). A card that is no longer in his fan (gathered, on a path, in a hand) waits
+ * hand_shown, his action has ended (a puppet step past its end and not lengthened), he has begun something
+ * else, or what he plays has his fan on the felt (`salLaysCardsDown`). An action written shorter than the step
+ * is waited through to its end: the men lengthen it as it plays. A card that is no longer in his fan (gathered, on a path, in a hand) waits
  * for nothing.
  */
 export const SAL_SHOW: { layStep: number | null } = { layStep: null };
@@ -1793,11 +1794,12 @@ export const stepSalShow = (things: ThingsSlice, sal: SalCardActionState | null 
   const step = SAL_SHOW.layStep;
   let lay = step === null || salLaysCardsDown(sal, tick, ticksPerStep);
   if (!lay && step !== null) {
-    const shows = !!sal && sal.action === "show his cards" && sal.actionSince >= from - ticksPerStep && tick < sal.actionUntil;
-    if (shows) {
-      const at = sal!.actionSince + step * ticksPerStep;
-      lay = sal!.actionUntil < at || tick >= at - FAN_WAY_TICKS;
-    } else lay = tick - from > ticksPerStep;
+    // (His action's end is read a puppet step late: the men lengthen "show his cards" on the puppet step it would
+    // end at, and the table steps before the men, so on that one tick it reads the old end. The men's ask, Dec 15,
+    // 2026, 10:34 PM MT: the end as first written is not waited against, only the action itself.)
+    const shows = !!sal && sal.action === "show his cards" && sal.actionSince >= from - ticksPerStep && tick < sal.actionUntil + ticksPerStep;
+    if (shows) lay = tick >= sal!.actionSince + step * ticksPerStep - FAN_WAY_TICKS;
+    else lay = tick - from > ticksPerStep;
   }
   if (!lay) return;
   for (const t of things.list) if (t && t.kind === "card" && typeof t.data?.showFrom === "number") delete t.data.showFrom;

@@ -129,6 +129,8 @@ const main = async (): Promise<void> => {
     if (!night) throw new Error(`--seed ${was}=${now}: the file pins no night of seed ${was} (its seeds: ${all.map((n) => n.seed).join(", ")}; seed 93 and the made night keep their seeds)`);
     if (all.some((n) => n.seed === now)) throw new Error(`--seed ${was}=${now}: the file pins a night of seed ${now} already`);
     night.seed = now;
+    // A night with the head looking round is of the ten when its seed is 1 to 10 and of the forty further else (Dec 15, 2026: seed 35 in seed 1's place).
+    if ("set" in night && looksRound(night.set)) night.set = now >= 1 && now <= 10 ? "ten" : "further, round";
     placeOf.set(now, was);
   }
   const inPlace = (seed: number): string => (placeOf.has(seed) ? `, in the place of seed ${placeOf.get(seed)}` : "");

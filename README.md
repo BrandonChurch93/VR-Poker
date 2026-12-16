@@ -37,20 +37,27 @@ The moves, by your two hands:
 
 At a desktop, the mouse hands:
 
+<!-- keys:begin (made by node tools/lib/keys-table.mjs --write from src/hands/mouse-keys.json; do not edit by hand) -->
 | Mouse or key | What it does |
 | --- | --- |
 | Move the mouse | The hand goes to what the mouse points to. |
 | Press on a thing | The hand takes it. Keep the button down to carry it over the table. |
 | Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. |
-| Wheel, or Up and Down arrow | Lifts and lowers what the hand holds. |
-| Shift and wheel, or F | Turns what the hand holds: face down, facing you, facing the men, face up. |
-| Drag on empty space | Looks around from the seat (60 degrees to a side, 30 up and down). |
+| Wheel | Lifts and lowers what the hand holds. |
+| Shift and wheel | Turns what the hand holds: face down, facing you, facing the men, face up. |
+| Drag on empty space | Looks around from the seat. |
 | Tab or Q | Switches hands. A hand that holds something keeps holding it. |
 | Space or K | Knocks on the felt with a free hand: check, or keep all five. |
+| F | Turns what the hand holds, as Shift and wheel does. |
+| Up arrow | Lifts what the hand holds, as the wheel does. |
+| Down arrow | Lowers what the hand holds. |
+| Hold T | Tips what the hand holds: a bottle pours where the mouse points. Turned to you (F), a glass or a bottle is at your mouth and T drinks from it; a peanut there is eaten. |
+| Hold E | Leans you toward what the mouse points at, up to 0.45 m: a press then takes what lies up to about 1 m from your shoulder (the bottle, the pot, what lies before Vince and Donnie; not Sal's side of the table). Let go and you sit back with what you took. |
 | W | Brings the watch up, and down again. |
 | H | With the watch up: presses it. The help opens or closes. |
-| Hold R | With the help open: "Set my seat again". Hold for a second. |
-| Hold L | With the help open: "Leave the table". Hold for a second. |
+| Hold R | With the help open: Set my seat again. Hold for a second. |
+| Hold L | With the help open: Leave the table. Hold for a second. |
+<!-- keys:end -->
 
 Keys beside the hands, for now (the page's own note says "For now"): `A` ante or call, `B` bet or raise, `1` to `5` mark cards, `D` draw the marked cards (with none marked: knock), `S` show, `Y` stake the keys. The backquote key shows and hides the note under the picture. A key pressed with Ctrl, Alt or the command key, or while a button or field of the page has the focus, is the page's and not the game's.
 

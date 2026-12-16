@@ -24,6 +24,9 @@ describe("the acts done by real controls", () => {
     expect(code).not.toMatch(/\bv\.(press|hands|setAutoplay|mouse)\(/);
     expect(code).toContain("page.mouse.down()");
     expect(code).toContain("page.keyboard.down(");
+    // the keys the hands gave last (B8122) are pressed as real keys: E held to lean, T held to tip, F to turn
+    for (const k of ["KeyE", "KeyT", "KeyF"]) expect(code).toContain(`"${k}"`);
+    expect(ACTS.map((a: { name: string }) => a.name)).toContain("lean-bottle");
   });
 
   it("a record's lines say what was heard and never PASS or FAIL", () => {
@@ -52,5 +55,8 @@ describe("the acts done by real controls", () => {
     expect(quiet.slice(1, 5)).toEqual(["  the table said: nothing", "  the game heard of the player: nothing", "  the hands' reader: nothing", "  lines that began: none"]);
     expect(linesOf({ name: "x", control: "c", wanted: ["w"], fromTick: 1, toTick: 2, stopped: "glass.You is not in the picture" })[0]).toContain("MEASURED: stopped: glass.You is not in the picture.");
     expect(linesOf({ name: "watch", control: "W", wanted: ["watch.help"], fromTick: 1, toTick: 2, helpOpened: true, helpClosed: true })[0]).toContain("MEASURED: helpOpened true, helpClosed true.");
+    const leaned = linesOf({ name: "lean-bottle", control: "E held", wanted: ["lean.in"], fromTick: 1, toTick: 2, thing: "whiskey_bottle", took: true, roseM: 0.1, says: { tookFromTheSeat: false, leanedM: 0.31 } });
+    expect(leaned[1]).toBe("  measures: tookFromTheSeat false, leanedM 0.31");
+    expect(leaned[2]).toBe("  the table said: nothing");
   });
 });

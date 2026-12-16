@@ -89,7 +89,7 @@ const PLACES: { at: [number, number]; what: string }[] = [
 /** The grip's height over the felt, m: every one over the top of every thing but the bottle. */
 const OVER_M = [0.16, 0.28, 0.42];
 /** The hand's speed as it lets go, m/s (the last by the place: 6 m/s straight outward, over the cap), and the wrist's turn. */
-const SPEEDS: { name: string; v: (at: [number, number]) => Vec3; q: Quat }[] = [
+const SPEEDS_ALL: { name: string; v: (at: [number, number]) => Vec3; q: Quat }[] = [
   { name: "still, level", v: () => [0, 0, 0], q: [0, 0, 0, 1] },
   { name: "1.1 m/s forward and down, tipped 20 degrees", v: () => [0.3, -0.2, -1.0], q: qAxis([1, 0, 0], (20 * Math.PI) / 180) },
   { name: "2.6 m/s left, up and forward, on its side", v: () => [-1.5, 0.8, -2.0], q: qAxis([0, 0, 1], Math.PI / 2) },
@@ -113,7 +113,7 @@ const AT_THE_MEN: { at: [number, number]; what: string }[] = [
   { at: [-1.0, 0.9], what: "beside the player's seat, beyond the table" },
 ];
 const OVER_MEN_M = [0.28, 0.62];
-const SPEEDS_MEN = [SPEEDS[0], SPEEDS[2]];
+const SPEEDS_MEN = [SPEEDS_ALL[0], SPEEDS_ALL[2]];
 
 const THINGS: { id: string; name: string }[] = [
   { id: "roll.You.0", name: "the roll" },
@@ -124,7 +124,7 @@ const THINGS: { id: string; name: string }[] = [
 ];
 
 type Place = (typeof PLACES)[number];
-type Speed = (typeof SPEEDS)[number];
+type Speed = (typeof SPEEDS_ALL)[number];
 /** The let-goes of one thing at these places, heights and speeds, every one read tick by tick to its rest against the bar. */
 const readLetGoes = (id: string, name: string, places: readonly Place[], overs: readonly number[], speeds: readonly Speed[]): void => {
   const n = night();
@@ -262,6 +262,11 @@ describe("the roll, the keys, the house card, the ranking card and the player's 
   });
 
   for (const { id, name } of THINGS) {
+    // RESTATED Dec 15, 2026 (the lead's B8064: "keep glass gentle set-down but supersede B3359 for a deliberate
+    // fast throw"): the player's glass let go at GLASS_THROW.mps (3 m/s) or faster is thrown, so its bar is read
+    // at the three speeds under that (90 let-goes, not 120); a faster let-go is read in tests/table.glassthrow.test.ts. The other
+    // four things keep all four speeds.
+    const SPEEDS = id === "glass.You" ? SPEEDS_ALL.filter((s) => !s.name.startsWith("6 m/s")) : SPEEDS_ALL;
     it(`THE BAR, ${name}: ${PLACES.length * OVER_M.length * SPEEDS.length} let-goes; each ends at rest on the felt, at its home or clear of every kept place; no step over ${BAR_MM} mm a tick; no standing thing touched${id === "glass.You" ? `; never over ${LEAN_BAR_DEGREES} degrees from upright` : ""}`, () => {
       readLetGoes(id, name, PLACES, OVER_M, SPEEDS);
     });

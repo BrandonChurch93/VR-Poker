@@ -12,6 +12,11 @@
 //   --every <n>    a picture for the clip where the pass stops to look, no two nearer than n ticks (default
 //                  120; 0 keeps no pictures and makes no clip)
 //   --out <dir>    where the record goes (default out/work/visitor)
+//   --moves <list> the other moves of kit/02, How the player makes a move, each tried once at the first chance,
+//                  by the same real pointer and keys: two-at-ante, early, short, raise, swap, fold
+//                  (tools/lib/visitor-plan.mjs). With it the game is stepped a tick at a time and every row of
+//                  its happenings is kept: each move is printed with what the game heard of it and the lines
+//                  that began after it. That run is a record of those moves, never the pass of the whole hand.
 //
 // The game's ticks are stepped by the tool (vrPoker.step); every wait is a count of ticks and a state read,
 // never wall seconds. Seconds are printed as measures. This machine draws in software: no measure here says
@@ -29,14 +34,17 @@ import { builtSite, builtWords } from "./lib/builtsite.mjs";
 import { main, parse, whole, shown, oneLine } from "./lib/cli.mjs";
 import { root, config as readConfig, commit, dirty, mountainTime } from "./lib/paths.mjs";
 import { fromSrc } from "./lib/src.mjs";
-import { planOf, pixelOf, moneyHeld, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "./lib/visitor-plan.mjs";
+import { readFileSync } from "node:fs";
+import { planOf, takenOf, cuesOf, cueLines, pixelOf, moneyHeld, MOVES, STACK_SPOTS, KNOCK_SPOT, SHOW_SPOT } from "./lib/visitor-plan.mjs";
 
-const USAGE = "node tools/visitor.mjs [--address <url>] [--seed <n>] [--hand <n>] [--every <ticks>] [--out <dir>]";
+const USAGE = "node tools/visitor.mjs [--address <url>] [--seed <n>] [--hand <n>] [--every <ticks>] [--moves <move,move>] [--out <dir>]";
 const config = readConfig();
 const MOVE_KEYS = ["a", "b", "d", "s", "y", "1", "2", "3", "4", "5"];
 
 await main(import.meta.url, "visitor", USAGE, async (argv) => {
-  const o = parse(argv, { valued: ["address", "seed", "hand", "every", "out"] });
+  const o = parse(argv, { valued: ["address", "seed", "hand", "every", "out", "moves"] });
+  const movesAsked = o.moves ? String(o.moves).split(",").map((m) => m.trim()).filter(Boolean) : [];
+  for (const m of movesAsked) if (!MOVES.includes(m)) throw new Error(`--moves knows ${MOVES.join(", ")}; not "${m}"`);
   const hand = o.hand === undefined ? 1 : whole(o.hand, "hand", 0, 60);
   const every = o.every === undefined ? 120 : whole(o.every, "every", 0, 600);
   const outDir = resolve(o.out ?? join(root, "out", "work", "visitor"));
@@ -101,6 +109,26 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     await page.click("#sit");
     await page.waitForFunction(() => window.vrPoker.seated());
     record.seatedSeconds = Number(sinceStart().toFixed(1));
+    // With --moves the game is stepped a tick at a time, and each tick's rows are kept: what the game heard
+    // (state().game.happenings), the lines that began, and what the hands' reader made of the hands.
+    if (movesAsked.length)
+      await page.evaluate(() => {
+        const fresh = () => ({ game: [], lines: [], moves: [] });
+        window.__heard = fresh();
+        window.__takeHeard = () => { const h = window.__heard; window.__heard = fresh(); return h; };
+        const plain = (row) => JSON.parse(JSON.stringify(row));
+        window.__step = (n) => {
+          const v = window.vrPoker;
+          const c = window.__heard;
+          for (let i = 0; i < n; i++) {
+            v.step(1);
+            const w = v.state();
+            for (const h of w.game.happenings) if (h.kind !== "line_said" && h.kind !== "reader_cards") c.game.push({ tick: w.tick, ...plain(h) });
+            for (const l of w.talk.started) c.lines.push({ tick: w.tick, lineId: l.lineId, speaker: l.speaker, moment: l.momentId ?? null });
+            for (const m of w.hands.moves) c.moves.push({ tick: w.tick, ...plain(m) });
+          }
+        };
+      });
 
     // ---- the page's state. This machine draws in software and the page draws between two trips to it, so
     // every trip steps the game, reads what is needed and comes back: as few trips as the pass allows. ----
@@ -110,9 +138,9 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       const g = w.game;
       const list = w.things.list;
       let point = null;
+      // The player's cards are one thing to the hands ("fan.You"); in the page's state they are five cards: the middle one is pointed at.
+      const mine = list.filter((x) => x.kind === "card" && x.data && x.data.seat === "You" && x.data.spot !== "deck" && x.data.spot !== "discards").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
       if (target !== null && target !== undefined) {
-        // The player's cards are one thing to the hands ("fan.You"); in the page's state they are five cards: the middle one is pointed at.
-        const mine = list.filter((x) => x.kind === "card" && x.data && x.data.seat === "You" && x.data.spot !== "deck" && x.data.spot !== "discards").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
         const p = target === "fan.You" ? (mine[Math.floor(mine.length / 2)] || {}).p : typeof target === "string" ? (list.find((x) => x.id === target) || {}).p : target;
         const s = p ? v.mouseAt(p) : null;
         const b = document.getElementById("view").getBoundingClientRect();
@@ -126,12 +154,14 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
         over: g.over,
         holds: [w.hands.left.holds, w.hands.right.holds],
         things: list.map((t) => ({ id: t.id, p: t.p })),
+        cards: mine.map((x) => x.id),
         drawn: v.drawn ? v.drawn() : null,
+        say: (document.getElementById("say") || {}).textContent || "",
         point,
       };
     }`;
     /** Steps the game n ticks and reads the state, with the point of the picture where `target` is. One trip. */
-    const stepLook = (n = 0, target = null) => page.evaluate(`((n, target) => { if (n > 0) window.vrPoker.step(n); return (${READ})(target); })(${n}, ${JSON.stringify(target)})`);
+    const stepLook = (n = 0, target = null) => page.evaluate(`((n, target) => { if (n > 0) (window.__step ? window.__step(n) : window.vrPoker.step(n)); return (${READ})(target); })(${n}, ${JSON.stringify(target)})`);
     const look = () => stepLook(0);
     let shots = 0;
     let lastShot = -Infinity;
@@ -150,18 +180,20 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
      * Steps until the game asks the player, the hand asked for is over or the night is: at most `most` ticks
      * in one trip. While the men play, one picture is kept for each such trip.
      */
-    const stepUntilAsked = async (most) => {
-      const s = await page.evaluate(`((most, hand) => {
+    const stepUntilAsked = async (most, manToo = false) => {
+      const s = await page.evaluate(`((most, hand, manToo) => {
         const v = window.vrPoker;
         let n = 0;
         for (; n < most; n += 10) {
           const g = v.state().game;
+          if (manToo && n > 0 && g.pending && g.pending.what === "turn" && g.view && g.view.round) break;
           if (g.view && (g.view.nightOver || g.view.handNumber > hand)) break;
           if (g.pending && g.pending.actor === "You") break;
-          v.step(10);
+          if (window.__step) window.__step(10);
+          else v.step(10);
         }
         return n;
-      })(${most}, ${hand})`);
+      })(${most}, ${hand}, ${manToo})`);
       return s;
     };
     let at = [640, 500];
@@ -188,6 +220,17 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       let s = await step(20);
       for (let i = 0; i < 12 && !s.holds.includes(id); i++) s = await step(20);
       if (!s.holds.includes(id)) throw new Error(`a press on ${id} did not take it (the hands hold ${JSON.stringify(s.holds)})`);
+      await step(ticksOf(0.5));
+    };
+    /** A press on one card of the fan the other hand holds: the hand the mouse is on then holds a card. */
+    const grabCard = async (id) => {
+      await to(id, 0.4);
+      await step(ticksOf(0.25));
+      await page.mouse.down();
+      const took = (x) => x.holds.some((h) => h !== null && h !== "fan.You");
+      let s = await step(20);
+      for (let i = 0; i < 12 && !took(s); i++) s = await step(20);
+      if (!took(s)) throw new Error(`a press on the card ${id} did not take it (the hands hold ${JSON.stringify(s.holds)})`);
       await step(ticksOf(0.5));
     };
     const putAt = async (spot) => {
@@ -226,13 +269,28 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     let totalBefore = null;
     let shownDown = null;
     const WAIT_MOST = 60 * 60 * hz; // an hour of the game's clock for one hand: a ceiling, in ticks
+    // ---- the other moves (--moves): what is still to try, what was tried, and the lines of the whole visit ----
+    let movesLeft = [...movesAsked];
+    const tried = [];
+    const allLines = [];
+    let lying = 0;
+    let shortTick = -1;
+    // what the game gave the visitor each time it asked him: the lines begun since the last asking, the page's own line
+    const askings = [];
+    const takeHeard = async () => {
+      if (!movesAsked.length) return { game: [], lines: [], moves: [] };
+      const h = await page.evaluate(() => window.__takeHeard());
+      allLines.push(...h.lines);
+      return h;
+    };
     for (;;) {
       const s = await look();
+      if (lying && s.view && s.view.lastMove && s.view.lastMove.seat === "You" && s.view.lastMove.tick > shortTick) lying = 0;
       await shutter(s.tick, waited > 0);
       if (totalBefore === null && s.view) totalBefore = s.view.totalDollars;
       // The showdown's result is in the view from the pot's end until the next hand starts: kept when seen.
       if (s.view && s.view.showdown && s.view.handNumber === hand) shownDown = s.view.showdown;
-      const plan = planOf({ pending: s.pending, view: s.view, things: s.things, anteStacks: config.game.anteStacks, lineRadius, hand });
+      const plan = planOf({ pending: s.pending, view: s.view, things: s.things, anteStacks: config.game.anteStacks, lineRadius, hand, moves: movesLeft, lying });
       if (plan.do === "done") {
         done = s;
         note(s, { did: `the hand is over: ${plan.why}` });
@@ -241,11 +299,76 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       if (plan.do === "stop") throw new Error(plan.why);
       if (plan.do === "wait") {
         if (waited > WAIT_MOST) throw new Error(`the game waited ${waited} ticks on ${plan.why}`);
-        waited += await stepUntilAsked(s.view && (s.view.stage === "showdown" || s.view.stage === "pot") ? 120 : 600);
+        waited += await stepUntilAsked(s.view && (s.view.stage === "showdown" || s.view.stage === "pot") ? 120 : 600, movesLeft.includes("early"));
         continue;
       }
       waited = 0;
       const movesBefore = s.view.lastMove ? s.view.lastMove.tick : -1;
+      if (movesAsked.length) askings.push({ tick: s.tick, hand: s.view.handNumber, stage: s.view.stage, actor: s.pending ? s.pending.actor : null, what: s.pending ? s.pending.what : null, toCallStacks: s.view.toCallStacks, does: plan.uses ?? plan.why, say: s.say, lines: (await takeHeard()).lines });
+      if (plan.uses) {
+        // One of the other moves. A move that stops halfway is kept as tried and not taken; the plain hand goes on.
+        const row = { move: plan.uses, fromTick: s.tick, stage: s.view.stage, hand: s.view.handNumber, asked: s.pending ? `${s.pending.actor}: ${s.pending.what}` : null, toCallStacks: s.view.toCallStacks };
+        try {
+          if (plan.do === "push") {
+            for (const id of plan.ids) {
+              await grab(id);
+              await putAt(STACK_SPOTS[spot++ % STACK_SPOTS.length]);
+            }
+            await to([0.25, feltY, 0.45], 0.4);
+            await step(commitTicks + ticksOf(0.6));
+            row.did = `${plan.stacks} stack${plan.stacks === 1 ? "" : "s"} carried past the line (${plan.ids.join(", ")})`;
+          } else if (plan.do === "early") {
+            await to([KNOCK_SPOT[0], feltY, KNOCK_SPOT[1]], 0.4);
+            await key("Space");
+            await step(ticksOf(1));
+            row.did = "Space knocks on the felt while a man is asked";
+          } else if (plan.do === "swap") {
+            const ids = plan.slots.map((n) => s.cards[n]);
+            await grab("fan.You");
+            await key("KeyF");
+            await step(ticksOf(0.8));
+            await key("Tab");
+            await page.mouse.up();
+            await step(2);
+            const spots = [[-0.05, 0.08], [0.04, 0.08]];
+            for (let i = 0; i < ids.length; i++) {
+              await grabCard(ids[i]);
+              await putAt(spots[i % spots.length]);
+            }
+            await to([-0.25, feltY, 0.45], 0.4);
+            await step(commitTicks + ticksOf(0.6));
+            // back to the hand with the fan: a press takes it up again, a release lays it down
+            await key("Tab");
+            await page.mouse.down();
+            await step(20);
+            await putAt([0.1, 0.4]);
+            row.did = `the fan up (F), Tab to the other hand, the cards in places ${plan.slots.map((n) => n + 1).join(" and ")} (${ids.join(", ")}) slid past the line, the fan laid down`;
+          } else if (plan.do === "fold") {
+            await grab("fan.You");
+            await putAt([0, 0.06]);
+            await to([0.25, feltY, 0.45], 0.4);
+            await step(commitTicks + ticksOf(0.6));
+            row.did = "the row of five carried past the line and laid there face down";
+          }
+        } catch (e) {
+          row.stopped = oneLine(e);
+          await page.mouse.up().catch(() => {});
+          await step(ticksOf(1));
+        }
+        // the men's answer has a few seconds to begin (ticks; the game never moves for the player meanwhile)
+        const settled = await step(ticksOf(4));
+        const heard = await takeHeard();
+        const judged = takenOf(plan.uses, heard.game, { anteStacks: config.game.anteStacks });
+        Object.assign(row, { toTick: settled.tick, taken: judged.taken && !row.stopped, said: judged.said, game: heard.game, handsMoves: heard.moves, lines: heard.lines, askedAfter: settled.pending ? `${settled.pending.actor}: ${settled.pending.what}` : null, lastMoveAfter: settled.view ? settled.view.lastMove : null });
+        tried.push(row);
+        movesLeft = movesLeft.filter((m) => m !== plan.uses);
+        if (plan.uses === "short" && !row.stopped) {
+          lying = plan.stacks;
+          shortTick = settled.tick;
+        }
+        note(settled, { did: `${plan.uses}: ${row.stopped ? `stopped: ${row.stopped}` : row.did}. The game: ${judged.said}. ${row.taken ? "As kit/02 says." : "NOT as kit/02 says."} Lines: ${heard.lines.map((l) => `${l.lineId}${l.moment ? ` (${l.moment})` : ""}`).join(", ") || "none"}`, plan: plan.why });
+        continue;
+      }
       if (plan.do === "push") {
         for (const id of plan.ids) {
           await grab(id);
@@ -323,6 +446,18 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
     record.standInsDrawnAtEnd = done.drawn;
     const played = steps.filter((x) => x.plan).map((x) => x.plan);
     record.played = played;
+    if (movesAsked.length) {
+      await takeHeard();
+      record.moves = tried;
+      record.movesAsked = movesAsked;
+      record.movesWithNoChance = movesLeft;
+      record.lines = allLines;
+      record.askings = askings;
+      const words = new Map(JSON.parse(readFileSync(join(root, "script", "lines.json"), "utf8")).map((r) => [r.id, r]));
+      record.cues = cuesOf(askings, (id) => words.get(id) ?? null);
+      console.log("  what the game gave the visitor the first time it asked for each thing (the lines begun since the asking before; the page's own line):");
+      for (const line of cueLines(record.cues)) console.log(`    ${line}`);
+    }
     const whole = played.includes("ante") && played.includes("keep all five") && (played.includes("show") || (shownDown && shownDown.endedBy === "everyone_folded"));
     const good = Boolean(whole) && record.money.held && errors.length === 0 && moved.length === 0 && record.help.opened && record.left.nightOver;
     console.log(`  the hand: ${played.join(", ")}; ticks ${before.tick} to ${done.tick}; ended by ${shownDown ? shownDown.endedBy : "UNKNOWN (the result was not in the view at a read)"}${shownDown ? `, won by ${shownDown.winners.join(" and ")}` : ""}`);
@@ -336,11 +471,21 @@ await main(import.meta.url, "visitor", USAGE, async (argv) => {
       record.clip = made.status === 0 ? { file: shown(clip), pictures: shots, everyTicks: every, picturesASecond: hz / every } : { failed: oneLine(made.stderr || made.error) };
       console.log(made.status === 0 ? `  clip: ${shown(clip)}, ${shots} pictures, no two nearer than ${every} ticks, shown ${hz / every} a second (a record of the pass, not a film)` : `  clip: not made (${record.clip.failed})`);
     }
-    record.passed = good;
+    record.passed = movesAsked.length ? false : good;
     record.whole = Boolean(whole);
     console.log(`  stills: ${shown(join(outDir, "first.png"))}, ${shown(join(outDir, "seated.png"))}, ${shown(join(outDir, "end.png"))}, ${shown(join(outDir, "help.png"))}, ${shown(join(outDir, "left.png"))}; state: ${shown(join(outDir, "state.before.json"))}, ${shown(join(outDir, "state.after.json"))}`);
-    console.log(`visitor: ${good ? "PASS" : "FAIL"}, a visit from sitting down to leaving, with one whole hand by mouse hands and the help on the watch, ${good ? "was played" : "was not played clean"} at ${o.address ? url.href : "a build served from this machine (not the live address)"}.`);
-    code = good ? 0 : 1;
+    if (movesAsked.length) {
+      // A run of the other moves is a record of them, never the pass of the whole hand.
+      const taken = tried.filter((t) => t.taken).length;
+      const clean = taken === movesAsked.length && record.money.held && errors.length === 0 && moved.length === 0;
+      record.movesTaken = taken;
+      console.log(`  lines that began in the visit: ${allLines.length} (${[...new Set(allLines.map((l) => l.moment).filter(Boolean))].length} moments)`);
+      console.log(`visitor: MOVES, ${taken} of ${movesAsked.length} taken by the game as kit/02 says${tried.length - taken ? `; not so: ${tried.filter((t) => !t.taken).map((t) => t.move).join(", ")}` : ""}${movesLeft.length ? `; NOT MEASURED, no chance came: ${movesLeft.join(", ")}` : ""}. By real pointer and keys at ${o.address ? url.href : "a build served from this machine (not the live address)"}. Not the pass of the whole hand.`);
+      code = clean ? 0 : 1;
+    } else {
+      console.log(`visitor: ${good ? "PASS" : "FAIL"}, a visit from sitting down to leaving, with one whole hand by mouse hands and the help on the watch, ${good ? "was played" : "was not played clean"} at ${o.address ? url.href : "a build served from this machine (not the live address)"}.`);
+      code = good ? 0 : 1;
+    }
   } catch (e) {
     record.failed = oneLine(e);
     record.pageErrors = errors;

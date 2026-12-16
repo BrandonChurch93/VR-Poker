@@ -72,7 +72,12 @@ const gripFor = (id: string, item: string | null, rad: number, mouth: Vec3): Vec
   const m = mouthPointOf(t);
   return [HIGH[0] + mouth[0] - m[0], HIGH[1] + mouth[1] - m[1], HIGH[2] + mouth[2] - m[2]];
 };
-const acts = (n: Night, cue?: string) => n.rows.filter((r) => r.h.what === "activity" && (cue === undefined || r.h.cue === cue));
+// RESTATED Dec 15, 2026, 10:38 PM MT (the joiner's read of the stage with the first table's 9a59ad7d2099; the
+// same line the first table wrote into tests/table.drinks.test.ts): the hand's taking of the whiskey bottle and
+// of a beer of the case say their own rows (acts.ts: cue "bottle.pickup", cue "beer.take"). They are no rows of
+// a pour and are not counted here; tests/table.breaks and tests/table.beercap read them.
+const TAKINGS: readonly unknown[] = ["bottle.pickup", "beer.take"];
+const acts = (n: Night, cue?: string) => n.rows.filter((r) => r.h.what === "activity" && !TAKINGS.includes(r.h.cue) && (cue === undefined || r.h.cue === cue));
 const litres = (t: Thing) => Number(t.data.fill) * litresOf(t.kind) + (typeof t.data.neck === "number" ? t.data.neck : 0);
 /** A night with the whiskey bottle in the right hand, upright and high, and the mouth's place over `glassId` worked out for `rad`. */
 const overGlass = (glassId: string, rad: number, aside: Vec3 = [0, 0, 0]) => {
@@ -222,10 +227,24 @@ describe("the pour fills a glass (B8051)", () => {
     expect(withBeer, "the glass under the open beer").toBeGreaterThan(0.1);
     expect(glass.data.drink, "what the glass holds").toBe("beer");
     expect(acts(n, "pour.own").length, "pour.own rows").toBe(1);
+    // RESTATED Dec 15, 2026, 10:38 PM MT: it was "the broken glass's fill stays what it was" (0.208). The first
+    // table's stepBroken (acts.ts) now empties whatever is marked broken (a broken glass holds nothing), so what is
+    // asked is: empty from the tick after it is broken, and still empty after 60 ticks of the beer's stream on it,
+    // while the beer goes on losing drink and what it loses lands wet on the felt.
     glass.data.broken = true;
-    n.step(60);
+    const beerWas = litres(beer);
+    n.step(1);
+    expect(Number(glass.data.fill), "the broken glass's fill on the tick after it broke").toBe(0);
+    let took = 0;
+    for (let i = 0; i < 59; i++) {
+      n.step(1);
+      took = Math.max(took, Number(glass.data.fill));
+    }
+    expect(took, "the most the broken glass held on any of those ticks").toBe(0);
+    expect(beerWas, "litres the beer still has when the glass breaks (its fill and what is behind its mouth)").toBeGreaterThan(0);
+    expect(litres(beer), "the beer goes on losing drink, litres").toBeLessThan(beerWas);
     console.log(`MEASURED a bought beer leant 100 degrees over the emptied glass.You: sealed 60 ticks, fill ${SERVE.fill.beer_bottle} kept, ${spills} spill rows, glass 0; open 60 ticks, glass ${withBeer.toFixed(3)} of ${String(glass.data.drink)}; the glass broken 60 ticks, glass ${Number(glass.data.fill).toFixed(3)}, wet on the ${String(beer.data.wetOn)}.`);
-    expect(Number(glass.data.fill), "the broken glass's fill").toBe(withBeer);
+    expect(Number(glass.data.fill), "the broken glass's fill").toBe(0);
     expect(beer.data.wetOn).toBe("felt");
   });
 });
