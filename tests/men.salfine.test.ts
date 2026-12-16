@@ -153,14 +153,18 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
         const heard: number[] = [];
         const m = { wrist: 0, wristAt: 0, head: 0, headAt: 0, holdLeft: 0, ankle: 0, table: 0, tableAt: "", slice: 0, sliceAt: 0, stack: 0, ride: 0, rideAt: 0, atTouch: -1, atLetGo: -1, hips: 0, lastRide: -1 };
         let prev: { wrist: Vec3; head: Vec3; stack: Vec3 | null } | null = null;
+        let other = { wrist: 0, at: 0, head: 0, action: "" };
         let stood: Vec3[] | null = null;
         const seat = { at: wp(root), forward: [0, 0, 1] as Vec3 };
         const rest = fineRoom(FINE_PIVOTS.holdRest, seat.at, seat.forward);
         let end = spentAt + 3000;
+        // The two counts on the take's last tick, and the stacks that are his then (see the counts' row below).
+        let atEnd: { you: number; sal: number; his: string[] } | null = null;
         for (let n = 0; world.tick < end; n++) {
           if (n > 0) night.engine.step(1);
           const tick = world.tick;
           const s = world.men.Sal;
+          if (take && !atEnd && tick >= take.until) atEnd = { you: you(), sal: his(), his: world.things.list.filter((t) => t && t.kind === "stack" && t.owner === "Sal" && t.where !== "away").map((t) => t.id) };
           if (s.actionSince !== was) {
             starts.push({ tick: s.actionSince, action: s.action, until: s.actionUntil });
             was = s.actionSince;
@@ -186,7 +190,14 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
           const hold = wp(sal.body.holds.R);
           if (!stood) stood = ankles();
           const stack = taken ? (drawnOnMove(world, taken.thing, tick)?.p ?? taken.thing.p) : null;
-          if (prev) {
+          // An action of his own that begins in the 300 ticks after the take (his ante: see the counts' row) is
+          // not the take's and not judged here: its steps are told apart and printed.
+          const elsewhere = !!take && tick >= take.until && s.action !== "idle" && s.action !== TAKE_ACTION;
+          if (prev && elsewhere) {
+            const d = far(wrist, prev.wrist);
+            if (d > other.wrist) other = { ...other, wrist: d, at: tick, action: s.action };
+            other.head = Math.max(other.head, far(head, prev.head));
+          } else if (prev) {
             const d = far(wrist, prev.wrist);
             if (d > m.wrist) [m.wrist, m.wristAt] = [d, tick];
             const dh = far(head, prev.head);
@@ -235,7 +246,8 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
             `the stack drawn ${mm(m.ride)} mm from his hold at the most while it rides (tick ${m.rideAt}), its longest step ${mm(m.stack)} mm; ` +
             `his wrist's longest step ${mm(m.wrist)} mm (tick ${m.wristAt}), his head's ${mm(m.head)} mm (tick ${m.headAt}); hold from its step's place ${mm(m.holdLeft)} mm; an ankle ${mm(m.ankle)} mm; ` +
             `into the table ${mm(m.table)} mm (${m.tableAt}); the head's slice from the drawn head ${mm(m.slice)} mm at the most (tick ${m.sliceAt}); out of the take his pelvis ${mm(m.hips)} mm from its seat; ` +
-            `the player ${had.you} stacks before and ${you()} after, Sal ${had.sal} and ${his()}.`,
+            `the player ${had.you} stacks before and ${you()} after, Sal ${had.sal} and ${his()}` +
+            (other.action ? `; NOT JUDGED HERE, his own "${other.action}" inside the 300 ticks after: his wrist's longest step ${mm(other.wrist)} mm (tick ${other.at}), his head's ${mm(other.head)} mm.` : "."),
         );
         // One take, begun after what he was doing, played whole.
         expect(starts.filter((x) => x.action === TAKE_ACTION).length).toBe(1);
@@ -245,7 +257,16 @@ describe("the gag temper.sal.3: the fine is taken out of the player's pile by Sa
         expect(taken!.tick).toBe(take!.since + st.touch * K);
         expect(heard).toEqual([taken!.tick]);
         expect(world.things.owed ?? []).toEqual([]);
-        expect([you(), his()]).toEqual([had.you - 1, had.sal + 1]);
+        // THE COUNTS are read on the take's last tick: one stack from the player to him. The loop runs 300 ticks
+        // on, and since the talk holds the ante's nudge while a man still owes his ante (lead/gameplay
+        // 57a868d941, MEASURED by whole_game_joiner: Sal's own ante, stack.Sal.14, goes to the pot on tick 1135,
+        // 159 ticks after the take ended) he pays his own ante inside them. So after them a stack of his that is
+        // no longer his must be an ante of his own, and with those counted back the counts are the same two.
+        expect(atEnd, "the counts on the take's last tick").not.toBeNull();
+        expect([atEnd!.you, atEnd!.sal]).toEqual([had.you - 1, had.sal + 1]);
+        const gone = atEnd!.his.map((id) => world.things.list.find((t) => t && t.id === id)!).filter((t) => !(t.owner === "Sal" && t.where !== "away"));
+        expect(gone.filter((t) => !(t.data.mvKind === "ante" && t.data.mvSeat === "Sal")).map((t) => t.id), "stacks of his gone since the take that are not his own ante").toEqual([]);
+        expect([you(), his() + gone.length]).toEqual([had.you - 1, had.sal + 1]);
         expect(taken!.thing.owner).toBe("Sal");
         // His palm is there.
         expect(m.atTouch).toBeLessThanOrEqual(STEPS.touchMostM);
