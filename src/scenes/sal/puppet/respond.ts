@@ -65,6 +65,10 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   move: (e, me, _t, c) => {
     if (e.seat === me) return [{ action: MOVE_ACTION[e.move], must: true, ...(e.move === "fold" ? { cards: "none" } : {}) }];
     if (e.move === "fold" && me === dealer(c)) return [{ action: "take a fold", args: [e.seat], must: true }];
+    // The player pushed more than the round allows (B5.m01, "he slides the extra back"): the game says it on his move
+    // (`stacksSlidBack`), never as `stacks_returned`, and the table sends the extra from the pot to his pile under the
+    // dealer's name on that tick. The dealer's hand goes with it, when no action of the game holds him (B8152).
+    if (e.seat === "You" && e.stacksSlidBack > 0 && me === dealer(c)) return [{ action: "slide stacks back", args: [e.seat], look: "You" }];
     return lookAt(e.move === "check" || e.move === "fold" ? e.seat : "pot");
   },
   move_refused: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "wave it back", look: "You" }] : lookAt("You")),

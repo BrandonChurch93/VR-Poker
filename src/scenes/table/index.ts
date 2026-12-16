@@ -18,7 +18,7 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
-import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
+import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
@@ -122,7 +122,13 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       const there = e.seat === "You" ? takeWhereItLies(things, "You", e.stacks) : 0;
       const how: HandMoveKind = e.kind === "ante_paid" ? "ante" : e.move === "raise" ? "raise" : e.move === "call" ? "call" : "bet";
       if (there < e.stacks) pushToPot(things, e.seat, e.stacks - there, tick, clock, e.seat === "You" ? undefined : { seat: e.seat, kind: how });
-      if (e.kind === "move" && e.stacksSlidBack > 0) potTo(things, e.seat, e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
+      if (e.kind === "move" && e.stacksSlidBack > 0) {
+        // What the player pushed beyond the round's amount still lies past the line and is his: that goes back
+        // under the dealer's name. The pot took what the game took and no more, so nothing of the pot's goes to
+        // him (before: the pot gave him the count again; his money on the table stood that much over the game's).
+        if (e.seat === "You") backWhereItLies(things, "You", e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
+        else potTo(things, e.seat, e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
+      }
       break;
     }
     case "keys_matched":
