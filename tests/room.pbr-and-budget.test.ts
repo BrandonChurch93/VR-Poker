@@ -4,8 +4,9 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
+import { flagsItself, paintStandIns } from "../src/capture/standinspaint";
 import { clockNumbers, config } from "../src/core/config";
-import { markStandIn } from "../src/core/parts";
+import { markStandIn, STAND_IN_COLOUR } from "../src/core/parts";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { initRoom } from "../src/scenes/room";
@@ -144,6 +145,55 @@ const GLOW_AND_SMOKE_MESHES = new Set([
 ]);
 
 describe("Room Pass 17: PBR material bounds, texture colorSpace, shadow-caster & film/rough budget audit", () => {
+  it("only the plain light fallback signals a stand-in, including smoke, and the signal clears on the next frame", async () => {
+    for (const tier of TIERS) {
+      for (const baked of [true, false]) {
+        const stage = makeStage(tier);
+        const ctx = makeCtx();
+        const drawing = buildRoomShapes(stage, ctx, await shapesOf(tier), baked ? makeLight(tier) : null);
+        try {
+          const world = emptyWorld(config, config.seed);
+          initRoom(world, ctx);
+          const meshes = collectMeshes(stage.root);
+          const signals = () => meshes.filter(m => materialsOf(m).some(flagsItself)).map(m => m.name);
+          drawing.draw(world, makeFrame(tier, { diagnostic: "standins" }));
+          if (baked) {
+            expect(signals(), tier).toEqual([]);
+            // A real mark in the same scene must still show up. Check both the
+            // diagnostic paint and its restoration, not just the shader inputs.
+            const flagged = new THREE.MeshBasicMaterial({ color: STAND_IN_COLOUR });
+            const black = new THREE.MeshBasicMaterial({ color: 0 });
+            const sample = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial());
+            const original = sample.material;
+            stage.root.add(sample);
+            stage.standIn("room.light-bake", sample);
+            const restore = paintStandIns(stage.scene, stage.root, { flagged, flaggedMany: flagged, black, blackMany: black });
+            try {
+              expect(sample.material).toBe(flagged);
+              expect(signals(), tier).toEqual([]);
+            } finally {
+              restore();
+              stage.root.remove(sample);
+              sample.geometry.dispose();
+              original.dispose();
+              black.dispose();
+              flagged.dispose();
+            }
+            expect(sample.material).toBe(original);
+          } else {
+            const found = signals();
+            expect(found, tier).toEqual(expect.arrayContaining(["world.smoke.sheets", "world.smoke.threads"]));
+            expect(found.some(name => !name.startsWith("world.smoke.")), tier).toBe(true);
+          }
+          drawing.draw(world, makeFrame(tier));
+          expect(signals(), tier).toEqual([]);
+        } finally {
+          drawing.dispose();
+        }
+      }
+    }
+  });
+
   it("enforces finite PBR bounds (roughness [0.04, 1], metalness [0, 1], opacity [0, 1], envMapIntensity >= 0) across rough, film, and blockout", async () => {
     for (const tier of TIERS) {
       for (const baked of [true, false]) {

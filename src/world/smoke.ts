@@ -268,6 +268,7 @@ export const buildSmoke = (
   middle: readonly [number, number, number],
   neonAt: readonly [number, number, number],
   cigarTip?: readonly [number, number, number] | null,
+  fallbackLight = false,
 ): Smoke => {
   const s = look.smoke;
   const g = look.lightGroups;
@@ -403,7 +404,7 @@ export const buildSmoke = (
     shared.uLamp.value.copy(lampColour).multiplyScalar(finiteOr(lampScale, 0));
     shared.uNeon.value.copy(neonColour).multiplyScalar(finiteOr(neonScale, 0));
     shared.uFill.value.copy(fillColour).multiplyScalar(finiteOr(fillScale, 0));
-    shared.flagged.value = frame.diagnostic === "standins" ? 1 : 0;
+    shared.flagged.value = fallbackLight && frame.diagnostic === "standins" ? 1 : 0;
 
     // Night-long thickening: 1.0x at tick 0 / hand 1, up to 1.45x sheets and 1.20x threads over the night.
     const nightThick = Math.max(0, Math.min(1, state?.nightThick !== undefined ? finiteOr(state.nightThick, 0) : smokeNightProgress(frame.tick, hz)));

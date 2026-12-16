@@ -1,7 +1,6 @@
-// The room's shapes as made by pipeline/blender/room/build_room.py (public/models/room/room.<set>.glb), drawn in the
-// one plain stand-in material. Every part here is still a stand-in and flags itself as one (src/core/CONTRACT.md, F):
-// the shapes are the unit's first real shapes, but no part is built until its own checks of kit/03-METHOD.md pass,
-// and the clay, the light and the smoke are the Look lock's (Phase 3). Nothing here is a look.
+// The room's shapes as made by pipeline/blender/room/build_room.py (public/models/room/room.<set>.glb).
+// When the light map is unavailable, the room uses the plain stand-in light. Only that fallback flags
+// itself in the standins view; explicitly marked meshes are still handled by paintStandIns.
 //
 // The file holds no material and no place of its own: the shapes sit in room space (layout.ts wrote the places the
 // script read), and what moves was made about the point it turns on. draw() places everything from the world alone.
@@ -574,7 +573,8 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
   // The smoke: the shared look's (src/world/smoke.ts), a function of tick, seed and room smoke state
   // (night thickening + hand/thrown-thing swirls + fan coupling). Thread 0 tracks Sal's cigar, thread 1 the ashtray,
   // thread 2 the player's own lit cigar (world.shop.cigar, B8064).
-  const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip());
+  const fallbackLight = light === null;
+  const roomSmoke = buildSmoke(parts["room.smoke-in-the-room"], stage.tier, [lamp.pivot[0], 0, lamp.pivot[2]], [neon.at[0], neon.at[1], neon.at[2]], builtCigarTip(), fallbackLight);
   const roomEffects = makeRoomEffects(parts["room.smoke-in-the-room"]);
 
   // All 17 room parts (including room.smoke-in-the-room) are built; no room standIn flags remain.
@@ -670,14 +670,14 @@ export const buildRoomShapes = (stage: Stage, ctx: Ctx, shapes: RoomShapes, ligh
     // (A still of the bench may ask for a level in the address; play never does.)
     const lampLevel = ask.lamp != null ? clamp(ask.lamp, 0, 1, 0) : atClamped(room.lamp.level, next?.lamp.level, 0, 1, 0);
     const neonLevel = ask.neon != null ? clamp(ask.neon, 0, 1, 0) : atClamped(room.neon.level, next?.neon.level, 0, 1, 0);
-    const flagged = safeFrame.diagnostic === "standins";
+    const flagged = fallbackLight && safeFrame.diagnostic === "standins";
     uniforms.lampAt.value.set(lampNow.bulb[0], lampNow.bulb[1], lampNow.bulb[2]);
     uniforms.lampDown.value.set(lampNow.bulb[0] - lampNow.pivot[0], lampNow.bulb[1] - lampNow.pivot[1], lampNow.bulb[2] - lampNow.pivot[2]);
     if (uniforms.lampDown.value.lengthSq() > 0) uniforms.lampDown.value.normalize();
     else uniforms.lampDown.value.set(0, -1, 0);
     uniforms.lampLevel.value = lampLevel;
     uniforms.neonLevel.value = neonLevel;
-    // Everything here is a stand-in: in the `standins` view it is all the stand-in colour, whoever paints first.
+    // The fallback must still signal through both the plain material and the custom shaders.
     uniforms.flagged.value = flagged ? 1 : 0;
     uniforms.colour.value.copy(flagged ? flagColour : plainColour);
     bakedUniforms.lampLevel.value = lampLevel;

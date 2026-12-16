@@ -1,4 +1,4 @@
-// The shared look and the stand-in flag. The room still flags every part as a stand-in, and some of those parts now
+// The shared look and the stand-in flag. The room without its baked light still flags its fallback, and some parts
 // wear a material of src/world/ (the walls, the wood, the steel, the floor, the lamp's shade, the smoke). In the
 // `standins` view every one of them must be the one stand-in colour of src/core/parts.ts. Checked here without a
 // browser: every material of the look that hangs on a marked mesh of the room takes the flag (`flagged` 1 and the
