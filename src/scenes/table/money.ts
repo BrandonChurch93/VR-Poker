@@ -281,6 +281,8 @@ export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clo
     if (by) stampMove(roll, { seat: by, kind: "roll_in", nth: 0, of: 1 }, tick);
     else unstampMove(roll);
     roll.data.handOff = tick;
+    // Whose hand it is for, kept through a stamp taken off (rollways.ts: a miss, and the stamp anew; B8982).
+    if (by) roll.data.handOffBy = by;
   } else startPath(roll, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", ...(by ? { delayTicks: rollInWaitTicks(clock), by: { seat: by, kind: "roll_in" as const, nth: 0, of: 1 } } : {}) });
   const change = bringStacks(things, seat, breaker, worth, tick, clock, by ? { seat: by, kind: "change_out" } : undefined);
   // Which break each piece is of (handsteps.ts, breakOf: one "break a roll" of his is one roll's; B8788).

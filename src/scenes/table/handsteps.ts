@@ -447,7 +447,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued", "mvHold", "mvBound", "mvAgain"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -457,7 +457,15 @@ export const unstampMove = (t: Thing) => {
 
 /** Writes the stamp of a move on a thing, on the tick its way begins, from where it lies now. */
 export const stampMove = (t: Thing, by: MoveBy, tick: number) => {
+  // A stack of a change that is held back or waits for a fresh reach (rollways.ts; B8982) and is put on a new way
+  // while it is in his hand (the game takes it for a bet: money.ts, changeByOf) is held and waits as before.
+  const kept = by.kind === "change_out" && t.data.mvKind === "change_out" ? ([t.data.mvHold, t.data.mvBound, t.data.mvAgain] as const) : null;
   unstampMove(t);
+  if (kept) {
+    if (kept[0] !== undefined) t.data.mvHold = kept[0];
+    if (kept[1] !== undefined) t.data.mvBound = kept[1];
+    if (kept[2] !== undefined) t.data.mvAgain = kept[2];
+  }
   t.data.mvSeat = by.seat;
   t.data.mvKind = by.kind;
   t.data.mvFirst = tick;
@@ -684,8 +692,10 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
   for (const t of list) {
     if (!t || !t.data || typeof t.data.mvSeat !== "string" || !isRollPiece(t)) continue;
     const seat = t.data.mvSeat;
-    if (typeof t.data.mvSince !== "number") rollOldest.set(seat, Math.min(rollOldest.get(seat) ?? Infinity, breakOf(t)));
-    else if (t.data.mvAlone !== true) rollTook.set(`${seat}|${t.data.mvSince}`, breakOf(t));
+    // (A piece held back for a roll still in the player's hand, `mvHold`, waits for no action: it is not the oldest.)
+    if (typeof t.data.mvSince !== "number") {
+      if (typeof t.data.mvHold !== "number") rollOldest.set(seat, Math.min(rollOldest.get(seat) ?? Infinity, breakOf(t)));
+    } else if (t.data.mvAlone !== true) rollTook.set(`${seat}|${t.data.mvSince}`, breakOf(t));
   }
   for (const t of list) {
     if (!t || !t.data || typeof t.data.mvSeat !== "string") continue;
@@ -728,13 +738,29 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
         // written with no hand at it (`mvAlone`): no giver is asked, and the thing goes alone.
         const roll = isRollPiece(t);
         const seat = t.data.mvSeat as string;
+        // The last tick but one a roll's piece waits: `ROLL_WAIT_MOST_SECONDS` from its stamp, or the tick written
+        // on it (`mvBound`: the change held back for a roll in the player's hand keeps the break's own limit).
+        const most = typeof t.data.mvBound === "number" ? t.data.mvBound : first + Math.round(ROLL_WAIT_MOST_SECONDS * tickHz);
+        // THE CHANGE OF A ROLL THE DEALER'S HAND MISSED IN THE PLAYER'S (rollways.ts, handOffHeldRolls; the lead's
+        // B8982): held back in his hand, whatever he does, until the roll lies and is stamped anew (`mvHold` is
+        // taken off there) or the break's limit is reached; then it is written as any piece is, below.
+        if (roll && typeof t.data.mvHold === "number") {
+          if (tick < most) {
+            t.data.mvQueued = tick;
+            continue;
+          }
+          delete t.data.mvHold;
+          t.data.mvWaitOut = tick;
+        }
         const mine = !roll || (breakOf(t) === rollOldest.get(seat) && (rollTook.get(`${seat}|${man.actionSince}`) ?? breakOf(t)) === breakOf(t));
         const doing = named.his.includes(man.action) && (named.fresh !== true || man.actionSince >= first - 1) && mine;
         if (!doing && tick - first < waitTicks) continue;
         if (!doing && roll) {
           // His "break a roll" is still to come: the piece waits (above, ROLL_WAIT_MOST_SECONDS).
-          const toCome = rollActionToCome(man);
-          if (toCome && tick - first < Math.round(ROLL_WAIT_MOST_SECONDS * tickHz)) {
+          // (A piece stamped anew for a fresh reach, `mvAgain`, waits for it whether or not it stands in his
+          // queue yet: the lead's B8982, "re-stamp for a fresh reach, no lone flight".)
+          const toCome = rollActionToCome(man) || t.data.mvAgain === true;
+          if (toCome && tick < most) {
             t.data.mvQueued = tick;
             continue;
           }
