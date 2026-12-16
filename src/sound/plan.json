@@ -170,17 +170,6 @@
    "says": "the peanut in the fingers",
    "holds": "peanuts",
    "why": "the row says \"the peanut in the fingers\"; the kit's table gives \"peanuts\" to the table; the shop sells `peanuts` again"
-  },
-  {
-   "id": "chair.scrape",
-   "thing": "the chair legs",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the chair legs",
-   "holds": "chairs",
-   "why": "the row says \"the chair legs\"; the kit's table gives \"chairs\" to the table"
   }
  ],
  "notes": [

@@ -154,10 +154,18 @@ export const soundsOfThings = (world: Readonly<World>, tickHz: number, table: re
   const rows = world.things?.happened;
   if (!table.length || !Array.isArray(rows) || !rows.length) return out;
   const list = world.things.list;
+  let broke: Set<string> | null = null;
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i] as { what?: unknown; cue?: unknown; id?: unknown };
+    if (r.what === "activity" && typeof r.cue === "string" && r.cue.endsWith(".smash") && typeof r.id === "string") (broke ??= new Set()).add(r.id);
+  }
   for (let i = 0; i < rows.length; i++) {
     const h = rows[i]!;
     // A thing that comes to rest at the end of a way (a card dealt, a bet pushed) is said "landed" with speed 0: not a landing.
     if ((h.what === "landed" || h.what === "hit") && !(h.speed > 0)) continue;
+    // A thing the table says broke on this tick (an action whose cue ends ".smash": the lead's B8051) sounds its
+    // break alone (stepActivities): its landing is not also "a tumbler lands without breaking".
+    if (broke !== null && (broke.has(h.id) || broke.has(h.on))) continue;
     const thing = thingOf(list, h.id);
     if (!thing) continue;
     const met = thingOf(list, h.on);
@@ -430,4 +438,139 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
     if (row) written.push(row);
   }
   return written;
+};
+
+// ---- the table's actions (the lead's B8051, Dec 15, 2026; src/core/CONTRACT.md, "An action with a thing") ----
+// The table may write `{ what: "activity", cue, id, at, on, speed }` to world.things.happened at the physical
+// instant of an action, one row an action. The sound listens only: it reads the row on its tick and writes the
+// bought sound ACTIVITY_SOUNDS names for the cue, at the row's place. It builds no action and writes nothing of
+// the table's. `what` and `cue` are read BY NAME off the row, so that this file holds on a tree whose
+// src/core/world.ts does not yet have them (the contract is the lead's edf502d7, on its own line).
+
+/** One line of what an action of the table sounds like. */
+export interface ActivitySound {
+  /** The row's `cue`. */
+  cue: string;
+  /** Only when the row's thing (`id`) is of one of these kinds. Left out: any thing. */
+  kinds?: readonly string[];
+  /** A sound id of sound/sounds.json: an existing take, none bought for this. */
+  id: string;
+  /** The row's `speed` is how fast two things met, in metres a second: the force is read from it. Else plain force. */
+  bySpeed?: true;
+  /** Not again within so many seconds of the last row of this sound in the log, whoever wrote it. */
+  once?: number;
+}
+
+/**
+ * The first line that fits sounds; a cue with no line is silent and is counted (`unheardActivities`).
+ * The list's own `when` beside each:
+ *   pour.glug       "over the stream, as air goes back into the bottle": once as real drink goes into a glass from a
+ *                   bottle (the table says pour.own or pour.for when 0.03 l has gone in). The stream itself and its
+ *                   end sound already, off the table's "spill" rows (stepPour): no second sound is laid on them.
+ *   pour.overflow   "the glass runs over".
+ *   glass.clink     "two glasses touch": the same sound the table's "hit" of two glasses has; `once` holds the two
+ *                   to one when the table says both of one touch.
+ *   glass.smash, bottle.smash, beer.smash   "a tumbler breaks", "the whiskey bottle breaks", "a beer bottle breaks":
+ *                   a bottle's break is read by the kind of the thing that broke.
+ *   beer.cap        "the cap comes off". beer.crate "a bottle is pulled from the case".
+ *   cigar.cut, cigar.light, peanut.crack, chair.scrape, lighter.open, lighter.miss: the cue is the sound's own name,
+ *                   for the unit that builds the action to say.
+ */
+export const ACTIVITY_SOUNDS: readonly ActivitySound[] = [
+  { cue: "pour.own", kinds: POURING_KINDS, id: "pour.glug" },
+  { cue: "pour.for", kinds: POURING_KINDS, id: "pour.glug" },
+  { cue: "pour.overfill", id: "pour.overflow", once: 1 },
+  { cue: "glass.clink", id: "glass.clink", bySpeed: true, once: 0.3 },
+  { cue: "glass.smash", id: "glass.smash" },
+  { cue: "bottle.smash", kinds: ["beer_bottle"], id: "beer.smash" },
+  { cue: "bottle.smash", id: "bottle.smash" },
+  { cue: "beer.smash", id: "beer.smash" },
+  { cue: "beer.pop", id: "beer.cap" },
+  { cue: "beer.take", id: "beer.crate", once: 1 },
+  { cue: "cigar.cut", id: "cigar.cut" },
+  { cue: "cigar.light", id: "cigar.light" },
+  { cue: "peanut.crack", id: "peanut.crack" },
+  { cue: "chair.scrape", id: "chair.scrape" },
+  { cue: "lighter.open", id: "lighter.open" },
+  { cue: "lighter.miss", id: "lighter.miss" },
+];
+
+/**
+ * The cues the table has named that the list holds NO take for (sound/sounds.json, read Dec 15, 2026): silent, and
+ * said so here, so that a silence is a known one. No take is bought and none is borrowed from another row.
+ */
+export const ACTIVITY_SILENT: Readonly<Record<string, string>> = {
+  sip: "the list has no row of a man or the player drinking: no swallow, no sip",
+  "drink.bottle": "the same: no row of drinking from the bottle",
+  "beer.drink": "the same: no row of drinking a beer",
+  "glass.up": "a glass raised touches nothing; the clink is its own cue",
+  "beer.struggle": "the list has the cap coming off (beer.cap) and no row of a cap that will not",
+  "bottle.pickup": "the list has a bottle set down (bottle.down, beer.down) and no row of one taken up",
+};
+
+/** The cues heard that no line and no silence names, by the log they would have been written in: for a test or a report to read. */
+const unheard = new WeakMap<object, Map<string, number>>();
+export const unheardActivities = (world: Readonly<World>): ReadonlyMap<string, number> => unheard.get(world.sound.events) ?? new Map();
+
+/** The row's cue when the row is an action of the table, else null. Read by name (see the head of this part). */
+export const cueOf = (row: unknown): string | null => {
+  if (!row || typeof row !== "object") return null;
+  const r = row as { what?: unknown; cue?: unknown };
+  return r.what === "activity" && typeof r.cue === "string" && r.cue.length > 0 ? r.cue : null;
+};
+
+/** The line an action sounds by: the first of the table given whose cue and kinds fit. Pure. */
+export const soundOfActivity = (cue: string, kind: string | undefined, table: readonly ActivitySound[] = ACTIVITY_SOUNDS): ActivitySound | null => {
+  for (const line of table) if (line.cue === cue && (!line.kinds || (kind !== undefined && line.kinds.includes(kind)))) return line;
+  return null;
+};
+
+/**
+ * Called once a tick by the sound system, after stepThings (so that a touch the table said both ways is one
+ * sound). Returns the rows it wrote.
+ */
+export const stepActivities = (world: World, ctx: Ctx, table: readonly ActivitySound[] = ACTIVITY_SOUNDS): SoundEvent[] => {
+  const written: SoundEvent[] = [];
+  const rows = world.things?.happened as readonly unknown[] | undefined;
+  if (!Array.isArray(rows) || !rows.length) return written;
+  const list = Array.isArray(world.things.list) ? world.things.list : [];
+  for (let i = 0; i < rows.length; i++) {
+    const cue = cueOf(rows[i]);
+    if (cue === null) continue;
+    const h = rows[i] as { id?: unknown; at?: unknown; speed?: unknown };
+    const thing = typeof h.id === "string" ? thingOf(list, h.id) : undefined;
+    const line = soundOfActivity(cue, thing?.kind, table);
+    if (!line) {
+      if (!(cue in ACTIVITY_SILENT)) {
+        let seen = unheard.get(world.sound.events);
+        if (!seen) unheard.set(world.sound.events, (seen = new Map()));
+        seen.set(cue, (seen.get(cue) ?? 0) + 1);
+      }
+      continue;
+    }
+    if (line.once !== undefined && soundedWithin(world.sound.events, line.id, world.tick, Math.round(line.once * ctx.clock.tickHz))) continue;
+    const at = h.at;
+    const placed = Array.isArray(at) && at.length >= 3 && Number.isFinite(at[0]) && Number.isFinite(at[1]) && Number.isFinite(at[2]);
+    // No place on the row (a made-up row): at the thing, else at the player's seat.
+    const where = placed ? { at: [at[0], at[1], at[2]] as Vec3 } : { source: thing ? `thing:${thing.id}` : "seat:You" };
+    const speed = line.bySpeed && typeof h.speed === "number" && h.speed > 0 ? { speed: h.speed } : {};
+    const row = sounding(world, ctx, { id: line.id, ...where, ...speed });
+    if (row) written.push(row);
+  }
+  return written;
+};
+
+// ---- the chair as the player gets up (the lead's B8050, Dec 15, 2026: "chair scrape on actual leave or movement") ----
+
+/**
+ * Called once a tick by the sound system, after the game has stepped. The game says `player_left` on the tick the
+ * player leaves the table ("Leave the table" on the watch): his chair goes back. The list: "a chair is shoved a few
+ * inches". One row, at his seat, at plain force. (A chair that a unit moves says the action `chair.scrape` itself:
+ * ACTIVITY_SOUNDS.) Returns the row it wrote, or null.
+ */
+export const stepLeft = (world: World, ctx: Ctx): SoundEvent | null => {
+  const rows = world.game?.happenings as readonly { kind?: unknown }[] | undefined;
+  if (!Array.isArray(rows)) return null;
+  for (let i = 0; i < rows.length; i++) if (rows[i]?.kind === "player_left") return sounding(world, ctx, { id: "chair.scrape", source: "seat:You" }) ?? null;
+  return null;
 };

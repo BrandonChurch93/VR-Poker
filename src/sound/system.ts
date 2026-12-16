@@ -30,7 +30,7 @@ import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
-import { stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
+import { stepActivities, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
 import { stepBrush } from "./brush";
 import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
@@ -406,6 +406,8 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     stepFan(world, ctx);
     stepRadio(world, ctx, tick);
     if (options.gameSounds !== false) stepGame(world, ctx);
+    // The player's chair as he gets up from the table (src/sound/things.ts): the game's `player_left`.
+    if (options.gameSounds !== false) stepLeft(world, ctx);
     // The cards dealt (M49): read on every tick, because the table's row lives one tick.
     takeDealt(world, ctx);
     // The loose things (src/sound/things.ts): read on every tick, for the same reason.
@@ -418,6 +420,8 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     if (options.thingSounds === undefined) {
       stepPour(world, ctx);
       stepTaken(world, ctx);
+      // The table's actions (the lead's B8051): a row `activity` with a cue, read on the tick it is said.
+      stepActivities(world, ctx);
     }
     // The lighter struck (the same file): the shop's one row of its flame, read on every tick.
     stepLighter(world, ctx);
