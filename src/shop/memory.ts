@@ -42,6 +42,9 @@ export interface ShopMemorySnapshot {
   readonly temper: Record<ManName, number>;
   readonly vinceDodging: boolean;
   readonly boomboxPlaying: boolean;
+  readonly tapeDoorOpen: boolean;
+  readonly tapeDoorMovedAtTick: number | null;
+  readonly tapeEndsAtTick: number | null;
   readonly hair: {
     readonly salBald: boolean;
     readonly donnieMustacheWhole: boolean;
@@ -131,6 +134,9 @@ export const defaultShopMemory = (c: ShowcaseConfig = defaultConfig): ShopMemory
   temper: { Sal: 0, Vince: 0, Donnie: 0 },
   vinceDodging: false,
   boomboxPlaying: false,
+  tapeDoorOpen: false,
+  tapeDoorMovedAtTick: null,
+  tapeEndsAtTick: null,
   hair: {
     salBald: true,
     donnieMustacheWhole: true,
@@ -215,6 +221,15 @@ export const sanitizeShopMemory = (
 
   const vinceDodging = typeof raw.vinceDodging === "boolean" ? raw.vinceDodging : false;
   const boomboxPlaying = typeof raw.boomboxPlaying === "boolean" ? raw.boomboxPlaying : false;
+  // Version 1 memories without hinge data always had the cassette seated.
+  // A tape in motion cannot also be ejected. Never accept a future hinge
+  // change, or a bad end time that leaves the radio down indefinitely.
+  const tapeDoorOpen = !boomboxPlaying && raw.tapeDoorOpen === true;
+  const moved = raw.tapeDoorMovedAtTick, end = raw.tapeEndsAtTick;
+  const tapeDoorMovedAtTick = isValidTick(moved) && Number.isInteger(moved) && moved <= tick ? moved : null;
+  const latestEnd = tick + 1 + Math.round(c.music.tape.seconds * c.clock.tickHz);
+  const tapeEndsAtTick = boomboxPlaying && isValidTick(end) && Number.isInteger(end)
+    && end > tick && end <= latestEnd ? end : null;
 
   const rawHair = isPlainRecord(raw.hair) ? raw.hair : null;
   const hair = {
@@ -245,6 +260,9 @@ export const sanitizeShopMemory = (
     temper,
     vinceDodging,
     boomboxPlaying,
+    tapeDoorOpen,
+    tapeDoorMovedAtTick,
+    tapeEndsAtTick,
     hair,
     nextOrderSeq,
     nextItemSeq,

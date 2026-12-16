@@ -914,6 +914,10 @@ export interface ShopSlice {
   vinceDodging: boolean;
   /** True while Donnie's tape is playing on the boombox (kit/13-SHOP.md:69). */
   boomboxPlaying: boolean;
+  /** The cassette stays in the mechanism after Eject. Play reseats it. */
+  tapeDoorOpen: boolean;
+  /** Tick of the last actual hinge change, not the last key pressed. */
+  tapeDoorMovedAtTick: number | null;
   /** The one serve under way, or null. A bought thing is in `bought` from the tick its slide ends. */
   serve: ShopServe | null;
   /** The struck flare, kept until its smoke has cleared, or null. */
@@ -1178,6 +1182,8 @@ export const emptyWorld = (c: ShowcaseConfig, seed: number, mode: Mode = "captur
       temper: { Sal: 0, Vince: 0, Donnie: 0 },
       vinceDodging: false,
       boomboxPlaying: false,
+      tapeDoorOpen: false,
+      tapeDoorMovedAtTick: null,
       serve: null,
       flare: null,
       marks: {
