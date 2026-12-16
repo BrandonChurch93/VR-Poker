@@ -231,12 +231,23 @@ const BACK_INSIDE_M = 0.002;
 export const STROKE = { ticks: 4, mostSpeed: 3.25, setSpeed: 2.0, nearM: 0.03, speeds: [0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.2, 2.5, 2.75, 3, 3.25] };
 export const goesByStroke = (shape: ThingShape): boolean => shape.kind === "stack" || shape.kind === "card" || shape.kind === "keys";
 /**
+ * BROUGHT TO A MAN'S HEAD AS THE CLIPPERS AND THE TONIC ARE (BROUGHT, below; ../grips.ts, BROUGHT_KINDS): the lighter
+ * too. The shop hears its flame at a man where the lit lighter is within reach of his head (src/shop/hears.ts,
+ * flame_at_man). MEASURED before this, mouse and keys only: leaned (E) with the pointer on Vince or Donnie the
+ * lighter stayed 0.657 to 0.665 m from the middle of his head and the shop heard nothing. (Kept here and not in
+ * ../grips.ts while the lead holds that file for the fan, B8547.)
+ */
+export const BROUGHT_ALSO: readonly string[] = ["lighter"];
+const broughtToHead = (shape: Pick<ThingShape, "kind">): boolean => isBrought(shape) || BROUGHT_ALSO.includes(shape.kind);
+/**
  * THE THINGS THROWN AT A MAN (the lead's B8530: "finish firecracker throw"): what the shop hears of them it hears
  * when one that was thrown hits a man (src/shop/hears.ts, actOfThrownThing: use.firecrackers.single.<man>,
- * use.darts.hit.<man>, use.ball.hit.<man>). The button let go with the pointer on a man, the hand throws one at
- * him by a stroke inside the arm (THROW, below). The pointer on no man it is laid as it was.
+ * use.darts.hit.<man>, use.ball.hit.<man>; a die that hits him is hands.throw.<man>). The button let go with the
+ * pointer on a man, the hand throws one at him by a stroke inside the arm (THROW, below). The pointer on no man it
+ * is laid as it was. NOT HERE, not measured by the mouse: a peanut (its bowl is out of the seat's picture) and a
+ * loose quarter (the roll is not cracked by the mouse yet).
  */
-export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball"];
+export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die"];
 export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the
@@ -766,7 +777,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     // a tool brought to a head, while he leans with the pointer on a man (BROUGHT)
     if (base === null || onFelt || over !== null || h.sendTo != null || s.leanTo === null || TURNS[h.turn] !== "down") return base;
     const shape = held(world, h);
-    return shape && isBrought(shape) ? (broughtPose(world, side, shape, base) ?? base) : base;
+    return shape && broughtToHead(shape) ? (broughtPose(world, side, shape, base) ?? base) : base;
   };
   const carryPlain = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
@@ -2503,7 +2514,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (s.leanTo !== null) {
           const hb = s[s.active];
           const tool = hb.holds !== null && hb.mode === "carry" ? held(world, hb) : null;
-          const man = tool && isBrought(tool) ? manPointed(world) : null;
+          const man = tool && broughtToHead(tool) ? manPointed(world) : null;
           const head = man ? (port.headOf?.(world, man) ?? null) : null;
           if (head) s.leanTo = [head[0], head[1], head[2]];
         }

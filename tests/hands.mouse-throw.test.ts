@@ -108,7 +108,8 @@ const served = (item: string) => {
     const p = world.men[man]!.headDrawn!.p;
     return [p[0], p[1], p[2]];
   };
-  const uses = (): string[] => night.set.shop.dispatchedEvents().map((d) => d.event).filter((e) => e.startsWith("use."));
+  const all = (): string[] => night.set.shop.dispatchedEvents().map((d) => d.event);
+  const uses = (): string[] => all().filter((e) => e.startsWith("use."));
   /** T pulls one cracker off the held string, the button's up lays the string, a press takes the cracker: its id. */
   const cracker = (): string => {
     point([0.1, 0.78, 0.35], 20);
@@ -145,7 +146,7 @@ const served = (item: string) => {
     }
     return out;
   };
-  return { world, id: id!, step, point, key, up, down, holder, at, headOf, uses, cracker, letGo, read };
+  return { world, id: id!, step, point, key, up, down, holder, at, headOf, uses, all, cracker, letGo, read };
 };
 
 beforeAll(async () => {
@@ -153,8 +154,8 @@ beforeAll(async () => {
 });
 
 describe("a thing is thrown at the man the pointer is on, the mouse alone, the hand on its arm (B8530)", () => {
-  it("the things that are thrown are the cracker, the dart and the ball", () => {
-    expect([...THROWN_KINDS].sort()).toEqual(["ball", "dart", "firecracker"]);
+  it("the things that are thrown are the cracker, the dart, the ball and the die", () => {
+    expect([...THROWN_KINDS].sort()).toEqual(["ball", "dart", "die", "firecracker"]);
   });
 
   for (const man of ["Sal", "Vince", "Donnie"] as const) {
@@ -190,6 +191,45 @@ describe("a thing is thrown at the man the pointer is on, the mouse alone, the h
       expect(n.read.wristMost).toBeLessThanOrEqual(ARM_M + 0.002);
       expect(n.read.stepMost).toBeLessThanOrEqual(STEP_MOST_M);
       expect(got.speed).toBeLessThanOrEqual(STROKE.mostSpeed + 0.05);
+    }, 300_000);
+  }
+
+  for (const man of ["Sal", "Vince", "Donnie"] as const) {
+    it(`a die, the pointer on ${man}, the button's up: thrown at him, and the shop hears the throw`, () => {
+      const n = served("dice");
+      expect(n.point(n.headOf(man), 24)).toBe(true);
+      n.step(20);
+      const got = n.letGo(n.id, man);
+      const heard = n.all();
+      console.log(`a die at ${man}: left the ${got.hand} hand ${got.left} ticks after the up at ${got.speed.toFixed(2)} m/s; wrist at most ${n.read.wristMost.toFixed(3)} m; largest wrist step ${(n.read.stepMost * 1000).toFixed(1)} mm; least ${got.least.toFixed(3)} m from his head; heard ${heard.join(", ")}`);
+      expect(heard, `heard ${heard.join(", ")}`).toContain(`hands.throw.${man.toLowerCase()}`);
+      expect(n.read.wristMost).toBeLessThanOrEqual(ARM_M + 0.002);
+      expect(n.read.stepMost).toBeLessThanOrEqual(STEP_MOST_M);
+      expect(got.speed).toBeLessThanOrEqual(STROKE.mostSpeed + 0.05);
+    }, 300_000);
+  }
+
+  for (const man of ["Vince", "Donnie"] as const) {
+    it(`the lighter lit by T, E and the pointer on ${man}: the flame is brought to his head inside the arm, and the shop hears it`, () => {
+      const n = served("lighter");
+      n.point([0.15, 0.85, 0.4], 20);
+      n.step(20);
+      n.key("tip", true);
+      n.step(20);
+      n.key("tip", false);
+      n.step(40);
+      const pointed = n.point(n.headOf(man), 20);
+      n.step(10);
+      const seated = dist(n.at(n.id)!.p, n.headOf(man));
+      n.key("lean", true);
+      for (let i = 0; i < 180; i += 5) n.point(n.headOf(man), 5) || n.step(5);
+      const leaned = dist(n.at(n.id)!.p, n.headOf(man));
+      const heard = n.uses();
+      console.log(`the lit lighter at ${man}: pointer on him ${pointed}; ${seated.toFixed(3)} m from the middle of his head seated, ${leaned.toFixed(3)} m leaned; in the ${n.holder(n.id)} hand; wrist at most ${n.read.wristMost.toFixed(3)} m; largest wrist step ${(n.read.stepMost * 1000).toFixed(1)} mm; heard ${heard.join(", ")}`);
+      expect(n.holder(n.id), "still held").not.toBeNull();
+      expect(heard, `heard ${heard.join(", ")}`).toContain(`use.lighter.flame.${man.toLowerCase()}`);
+      expect(n.read.wristMost).toBeLessThanOrEqual(ARM_M + 0.002);
+      expect(n.read.stepMost).toBeLessThanOrEqual(STEP_MOST_M);
     }, 300_000);
   }
 
