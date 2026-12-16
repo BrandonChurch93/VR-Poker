@@ -150,6 +150,13 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // named and no order is written by the test: the shop reads the fingertip, Sal comes to the orders, the shop
     // writes what he pays and the game breaks his roll when his loose stacks are fewer than a price.
     const MOUSEBUY = process.env.MOUSEBUY ?? "";
+    const heldRoll = { line: [] as string[], says: 0, held: 0, ghost: 0, away: -1, moved: -1, step: 0, last: null as Vec3 | null };
+    let homeRollAt: Vec3 | null = null;
+    let homeNear = { mm: Infinity, tick: -1, name: "", action: "" };
+    const rollAtNow = (): Vec3 | null => {
+      const r = (engine.world as World).things.list.find((t) => t.kind === "roll" && String(t.id).startsWith("roll.You"));
+      return r ? [r.p[0], r.p[1], r.p[2]] : null;
+    };
     let mouseSteps: Generator<void, void, void> | null = null;
     const byMouse = (): ReturnType<typeof createEngine> => {
       const e = createEngine({ seed, systems: makeSystems({ playerByHands: true }).systems });
@@ -199,6 +206,16 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           yield* click(`shop.tile:${thing}`);
           for (let n = 0; n < Number(times ?? 1); n++) yield* click("shop.buy");
           yield* click("shop.back");
+        }
+        // HOLDROLL=1 (the lead's B8758: "Try the broken roll unchanged in the player's hand separately"): with the
+        // buys made, the pointer goes to his roll where it lies and the button goes down and stays down.
+        if (process.env.HOLDROLL === "1") {
+          const roll = w.things.list.find((t) => t.kind === "roll" && String(t.id).startsWith("roll.You"))!;
+          yield* move(roll.p);
+          yield* wait(12);
+          push({ type: "down" });
+          for (let i = 0; i < 300 && w.hands.left.holds !== roll.id && w.hands.right.holds !== roll.id; i++) yield;
+          console.log(`AWARDRIDE HOLDROLL: tick ${w.tick}, the button down on his roll: hands hold left ${String(w.hands.left.holds)}, right ${String(w.hands.right.holds)}; the roll held by ${String(roll.heldBy)}, where ${roll.where}, at (${roll.p.map((q) => (q * 1000).toFixed(0)).join(", ")}) mm`);
         }
       })();
       return e;
@@ -289,6 +306,50 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (h.kind === "pot_pushed" && scopeEnd < 0) pots.push({ tick, to: [...(h.to ?? [])], game: potBefore, stamped: 0, ids: [], bad: [], checked: false, nearMm: Infinity, farMm: 0 });
       }
       if ((world.game.happenings as { kind: string }[]).some((h) => h.kind === "roll_broken")) broke.push({ tick, pieces: new Map() });
+      if (MOUSEBUY) {
+        // THE DEALER'S HAND AT THE PLAYER'S PLACE FOR THE PRICE (owed.ts: his hand takes a price out of the player's pile).
+        // Each take: where the column lay, how far that is from where the broken roll lay, and his nearest hand bone to
+        // the roll's own place on that tick. And the nearest his hand comes to that place in the 700 ticks from the break.
+        const took = world.things.owedTaken;
+        const b = broke.at(-1);
+        if (took && took.tick === tick) {
+          const lay = homeRollAt ?? rollAtNow();
+          console.log(`AWARDRIDE PRICE TAKEN: tick ${tick}${b ? ` (+${tick - b.tick} from the break)` : ""}, ${took.what} ${took.things.length} stacks (${took.things.join(", ")}) from (${(took.at[0] * 1000).toFixed(0)}, ${(took.at[2] * 1000).toFixed(0)}) mm, the game spent it on tick ${took.spent}, left ${took.left}; that place is ${lay ? (Math.hypot(took.at[0] - lay[0], took.at[2] - lay[2]) * 1000).toFixed(0) : "-"} mm across from where the roll ${homeRollAt ? "lay" : "lies"}; the dealer's nearest hand bone to the roll's place ${lay ? nearBone(dealerMan, lay, shown).mm.toFixed(1) : "-"} mm, action "${String((world.men?.Sal as { action?: string } | undefined)?.action)}"`);
+        }
+        if (b && tick === b.tick) homeRollAt = rollAtNow();
+        // THE ROLL IN HIS HAND AT THE BREAK (B8733, B8758): from the break's tick, every tick a hand of his says it holds
+        // the roll, every tick the table has it held, the tick it is away, and how far it goes in a tick.
+        if (b && process.env.HOLDROLL === "1" && tick >= b.tick - 1 && tick <= b.tick + 120) {
+          const r = world.things.list.find((t) => t.kind === "roll" && String(t.id).startsWith("roll.You"));
+          const says = r ? (world.hands.left.holds === r.id ? "left" : world.hands.right.holds === r.id ? "right" : null) : null;
+          if (r) {
+            const at: Vec3 = [r.p[0], r.p[1], r.p[2]];
+            if (tick === b.tick - 1 || tick === b.tick) heldRoll.line.push(`${tick === b.tick ? "+0" : "-1"}: hand says ${String(says)}, table held by ${String(r.heldBy)}, where ${r.where}, spot ${String(r.data.spot)}, on a way ${String(r.data.path === true)}, stamp ${String(r.data.mvKind)}/${String(r.data.mvSeat)}, at (${at.map((q) => (q * 1000).toFixed(0)).join(", ")})`);
+            if (tick > b.tick) {
+              if (says !== null) heldRoll.says++;
+              if (r.heldBy !== null) heldRoll.held++;
+              if (r.where === "away" && heldRoll.away < 0) heldRoll.away = tick - b.tick;
+              if (r.where !== "away" && heldRoll.last) heldRoll.step = Math.max(heldRoll.step, dist(at, heldRoll.last) * 1000);
+              if (r.where !== "away" && heldRoll.last && dist(at, heldRoll.last) > 1e-6 && heldRoll.moved < 0) heldRoll.moved = tick - b.tick;
+            }
+            heldRoll.last = at;
+          }
+          const ghost = (["left", "right"] as const).filter((h) => { const id = world.hands[h].holds; const g = id ? world.things.list.find((t) => t.id === id) : null; return id !== null && (!g || g.where === "away" || g.heldBy !== h); });
+          if (tick > b.tick && ghost.length > 0) heldRoll.ghost++;
+          if (tick === b.tick + 120) console.log(`AWARDRIDE HELD ROLL AT THE BREAK ${b.tick}: ${heldRoll.line.join(" | ")}; in the 120 ticks after: ticks a hand says it holds it ${heldRoll.says}, ticks the table has it held ${heldRoll.held}, ticks a hand holds a thing that is away or not held by it ${heldRoll.ghost}; first moved +${heldRoll.moved}, away +${heldRoll.away}, longest step ${heldRoll.step.toFixed(1)} mm; hands now hold left ${String(world.hands.left.holds)}, right ${String(world.hands.right.holds)}`);
+        }
+        if (b && homeRollAt && tick >= b.tick && tick <= b.tick + 700) {
+          const nb = nearBone(dealerMan, homeRollAt, shown);
+          if (nb.mm < homeNear.mm) homeNear = { mm: nb.mm, tick, name: nb.name, action: String((world.men?.Sal as { action?: string } | undefined)?.action) };
+          if (tick === b.tick + 700) console.log(`AWARDRIDE HOME ROLL, THE DEALER'S HAND: in the 700 ticks from the break his nearest hand bone to where the roll lay (${(homeRollAt[0] * 1000).toFixed(0)}, ${(homeRollAt[2] * 1000).toFixed(0)}) comes to ${homeNear.mm.toFixed(1)} mm (${homeNear.name}) on tick ${homeNear.tick} (+${homeNear.tick - b.tick}), action "${homeNear.action}"`);
+        }
+      }
+      {
+        // What the dealer does on the tick the game breaks it and on the ten after (the stamp waits a puppet step for his action).
+        const sal = world.men?.Sal as { action: string; actionSince: number; actionUntil: number; busyUntil?: number | null } | undefined;
+        const b = broke.at(-1);
+        if (sal && b && tick >= b.tick && tick <= b.tick + 10 && (tick === b.tick || tick === b.tick + 5 || tick === b.tick + 10)) console.log(`AWARDRIDE ROLL BROKEN, THE DEALER +${tick - b.tick}: action "${sal.action}" since ${sal.actionSince} until ${sal.actionUntil}, busy until ${String(sal.busyUntil)}`);
+      }
       if ((world.game.happenings as { kind: string }[]).some((h) => h.kind === "roll_broken")) {
         // WHAT BROKE IT AND WHERE THE ROLLS WERE (the lead's B8758: "flag which player-accessible paths fail").
         const rolls = world.things.list.filter((t) => t.kind === "roll" && String(t.id).startsWith("roll.You"));
