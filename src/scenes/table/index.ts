@@ -12,6 +12,7 @@ import type { Ctx, FrameInfo, HandSide, Inputs, ManState, Stage, System, Thing, 
 import { HAND_SIDES } from "../../core/world";
 import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
+import { DEALER_HANDS_WAIT_MOST_TICKS, dealerHandsBusy, dealerHandsWaitForTest } from "../../game/dealerhands";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, sanitizeSpin, stepFreeThings } from "./things";
 import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, layPlayerShow, leavesOf, salLaysCardsDown, showRowOnItsWay, stepSalShow, spotOf, stepFaceDownLines, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
@@ -85,8 +86,11 @@ type Clock = Ctx["clock"];
  */
 const byOf = (seat: SeatName, kind: HandMoveKind): Pick<MoveBy, "seat" | "kind"> => ({ seat: seat === "You" || kind === "pot" || kind === "take_back" ? (config.game.dealer as ManName) : seat, kind });
 
-/** The seat's cards as the table has them against the cards the game says he holds: give up what he no longer holds, deal what is new. */
-const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => {
+/**
+ * The seat's cards as the table has them against the cards the game says he holds: give up what he no longer holds, deal what is new.
+ * `dealNew` false: only the giving up (the new cards wait in the deck: `swapWaiting`, below).
+ */
+const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock, dealNew = true) => {
   const view = world.game.view;
   if (!view) return;
   const things = world.things;
@@ -108,6 +112,7 @@ const matchHand = (world: World, seat: SeatName, tick: number, clock: Clock) => 
   }
   const gone = n;
   for (const t of mine) if (!wanted.has(t.id) && t.data.mvKind === "discard") t.data.mvOf = gone;
+  if (!dealNew) return;
   const have = new Set(mine.map((t) => t.id));
   const used = new Set(mine.filter((t) => wanted.has(t.id)).map((t) => Number(t.data.slot)));
   const fresh = held.filter((c) => !have.has(cardId(indexOf(c)))).length;
@@ -179,6 +184,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "deal_started":
     case "hand_ended":
       things.waitingDeal = null;
+      things.waitingSwap = null;
       if (cardsOf(things).some((t) => spotOf(t) !== "deck")) gatherCards(things, tick, clock, config.game.dealer as ManName);
       break;
     case "deal_done": {
@@ -196,7 +202,13 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
         const held = e.seat === "Sal" && !!view && holdSalSwap(things, new Set(view.seats.Sal.cards.map((c) => cardId(indexOf(c)))), tick);
         if (e.seat !== "You" && cardsAt(things, "fan", e.seat).length > 0) layFanOnItsWay(things, e.seat, false, tick);
         if (held) keepSalSwapFan(things);
-        matchHand(world, e.seat, tick, clock);
+        // THE PLAYER'S OWN EXCHANGE WHILE THE DEALER'S HANDS TAKE A PRICE OR SLIDE A THING (the lead's B9290 (b);
+        // src/game/dealerhands.ts): what he gave up goes now; his new cards wait in the deck for the dealer's
+        // "deal the draw" for him (swapWaiting, below). At any other time, and for every man: as before.
+        if (e.seat === "You" && dealerHandsWaitForTest.enabled && dealerHandsBusy(world, config.game.dealer as ManName, tick)) {
+          matchHand(world, e.seat, tick, clock, false);
+          things.waitingSwap = { seat: e.seat, since: tick, freeAt: null, dealt: null };
+        } else matchHand(world, e.seat, tick, clock);
       }
       break;
     case "turn_started":
@@ -311,6 +323,35 @@ const dealWaiting = (world: World, tick: number, clock: Clock) => {
   things.waitingDeal = null;
 };
 
+/** The most ticks the swap keeps his hands after its cards are dealt (his "deal the draw" is shorter). */
+const SWAP_KEEPS_AT_MOST_TICKS = 240;
+/**
+ * The player's waiting exchange, each tick (`things.waitingSwap`): his new cards are dealt on the tick the table
+ * sees the dealer's "deal the draw" for him begun since the exchange; with his hands free and no such action
+ * within DEAL_WAITS_AT_MOST_STEPS puppet steps (no puppet at his seat), or past DEALER_HANDS_WAIT_MOST_TICKS,
+ * they are dealt as they were before. It is kept until that deal of his ends, then forgotten.
+ */
+const swapWaiting = (world: World, tick: number, clock: Clock) => {
+  const things = world.things;
+  const w = things.waitingSwap;
+  if (!w) return;
+  const dealer = config.game.dealer as ManName;
+  const sal = world.men[dealer];
+  const his = sal.action === "deal the draw" && sal.args[0] === w.seat && sal.actionSince >= w.since;
+  if (w.dealt === null) {
+    if (!his && tick - w.since < DEALER_HANDS_WAIT_MOST_TICKS) {
+      if (dealerHandsBusy(world, dealer, tick)) return;
+      if (w.freeAt === null) w.freeAt = tick;
+      if (tick - w.freeAt < DEAL_WAITS_AT_MOST_STEPS * (clock.tickHz / clock.puppetStepHz)) return;
+    }
+    matchHand(world, w.seat, tick, clock);
+    w.dealt = tick;
+    if (!his) things.waitingSwap = null;
+    return;
+  }
+  if (!his || tick >= sal.actionUntil || tick - w.dealt >= SWAP_KEEPS_AT_MOST_TICKS) things.waitingSwap = null;
+};
+
 const safeVec3 = (v: Vec3, fallback: Vec3 = [0, 0, 0]): Vec3 =>
   v.every(Number.isFinite) ? [v[0], v[1], v[2]] : [fallback[0], fallback[1], fallback[2]];
 
@@ -394,6 +435,7 @@ export const system: System = {
     world.things.happened = [];
     world.things.shownEarly = undefined;
     world.things.waitingDeal = null;
+    delete world.things.waitingSwap;
     delete world.things.peanutActs;
     delete world.things.owed;
     delete world.things.owedTaken;
@@ -428,6 +470,7 @@ export const system: System = {
     }
     for (let i = from; i < world.game.happenings.length; i++) show(world, world.game.happenings[i]!, safeTick, clock);
     dealWaiting(world, safeTick, clock);
+    swapWaiting(world, safeTick, clock);
     stepSalShow(things, world.men?.Sal, safeTick, clock.tickHz / clock.puppetStepHz);
     // Sal's own exchange: his left hand lets go of the cards he gives up, one a tick (salswap.ts).
     stepSalSwap(things, world.men?.Sal, safeTick, clock, clock.tickHz / clock.puppetStepHz);
