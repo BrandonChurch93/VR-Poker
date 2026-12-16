@@ -919,8 +919,12 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   };
   // B1677 (4) First way: 2-level coarse (stride 3) -> refine (±2 cells) outward-from-(wantX, wantY) sweep.
   // Deterministic fixed-stride budget; falls back to stride 1 only if coarse finds no candidate at all.
+  // B8843: rejectMask is the mask the caller's visit hands to loadGridCell. A cell whose state is already known
+  // and refused under that mask made the visit return at once, having changed nothing; such a cell is now passed
+  // over here, before the call, by the same test on the same stored state.
   const sweepGrid = (
     edge: Rect,
+    rejectMask: number,
     visitCell: (kx: number, ky: number, x: number, y: number, distCost: number) => void,
     coarseStride = 3,
   ): void => {
@@ -938,7 +942,8 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         const xCenter = bounds.x0 + cx * step;
         const dxCenter = Math.abs(xCenter - wantX) * 1.25;
         if (!best || dyCost + dxCenter < best.cost) {
-          visitCell(cx, ky, xCenter, y, dyCost + dxCenter);
+          const st = gridState[ky * gridStride + cx];
+          if (st === 0 || (st & rejectMask) === 0) visitCell(cx, ky, xCenter, y, dyCost + dxCenter);
         }
         for (let d = stride; ; d += stride) {
           let anyX = false;
@@ -948,7 +953,8 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
             const dc = dyCost + Math.abs(xl - wantX) * 1.25;
             if (!best || dc < best.cost) {
               anyX = true;
-              visitCell(kl, ky, xl, y, dc);
+              const st = gridState[ky * gridStride + kl];
+              if (st === 0 || (st & rejectMask) === 0) visitCell(kl, ky, xl, y, dc);
             }
           }
           const kr = cx + d;
@@ -957,7 +963,8 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
             const dc = dyCost + Math.abs(xr - wantX) * 1.25;
             if (!best || dc < best.cost) {
               anyX = true;
-              visitCell(kr, ky, xr, y, dc);
+              const st = gridState[ky * gridStride + kr];
+              if (st === 0 || (st & rejectMask) === 0) visitCell(kr, ky, xr, y, dc);
             }
           }
           if (!anyX) break;
@@ -992,7 +999,10 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         for (let kx = rx0; kx <= rx1; kx++) {
           const x = bounds.x0 + kx * step;
           const dc = dyCost + Math.abs(x - wantX) * 1.25;
-          if (!best || dc < best.cost) visitCell(kx, ky, x, y, dc);
+          if (!best || dc < best.cost) {
+            const st = gridState[ky * gridStride + kx];
+            if (st === 0 || (st & rejectMask) === 0) visitCell(kx, ky, x, y, dc);
+          }
         }
       }
     }
@@ -1187,7 +1197,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
     };
     tryAt(wantX, wantY);
     if (!best) {
-      sweepGrid(edge, (kx, ky, x, y, cost) => {
+      sweepGrid(edge, useSoft ? 62 : 58, (kx, ky, x, y, cost) => {
         if (best && cost >= best.cost) return;
         const cM = loadGridCell(kx, ky, x, y, useSoft ? 62 : 58);
         if (cM < 0) return;
@@ -1218,7 +1228,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
       const off = room === 0 ? BASE_MARGIN : Math.tan(rad(ui.caption.marginDegrees + room));
       const cardOff = room > 0 ? cardOffWithHeadRoom : BASE_MARGIN;
       const spVal = sp ?? BASE_MARGIN;
-      sweepGrid(edge, (kx, ky, x, y, distCost) => {
+      sweepGrid(edge, 54, (kx, ky, x, y, distCost) => {
         if (best && distCost >= best.cost) return;
         const cM = loadGridCell(kx, ky, x, y, 54);
         if (cM < 0) return;
@@ -1261,7 +1271,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
         if (best && cost >= best.cost) return;
         if (boxClearsFaces(x, y, cM)) best = { cost, x, y };
       };
-      sweepGrid(edge, (kx, ky, x, y, distCost) => {
+      sweepGrid(edge, 58, (kx, ky, x, y, distCost) => {
         if (best && distCost >= best.cost) return;
         const cM = loadGridCell(kx, ky, x, y, 58);
         if (cM < 0) return;
@@ -1272,7 +1282,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   }
   if (!best) {
     // Plain [0, bounds] pass keeping Tier 0 (faces), Tier 1 (cards+holding hand), Tier 2 (reach+thing), Tier 3 (men's hands) clear, relaxing table + rest hands.
-    sweepGrid(bounds, (kx, ky, x, y, cost) => {
+    sweepGrid(bounds, 50, (kx, ky, x, y, cost) => {
       if (best && cost >= best.cost) return;
       const cM = loadGridCell(kx, ky, x, y, 50);
       if (cM < 0) return;
@@ -1289,7 +1299,7 @@ export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Pl
   if (!best) {
     // B1659 (3)(c) Pass 4: relax Tier 3 (men's hands) while keeping Tier 0 (faces), Tier 1 (held cards + holding hand),
     // and Tier 2 (reaching/pressing hand + thing) strictly clear!
-    sweepGrid(bounds, (kx, ky, x, y, distCost) => {
+    sweepGrid(bounds, 2, (kx, ky, x, y, distCost) => {
       if (best && distCost >= best.cost) return;
       const cM = loadGridCell(kx, ky, x, y, 2);
       if (cM < 0) return;
