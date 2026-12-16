@@ -4,7 +4,7 @@
 // server code, no Blender and no Python (kit/05-ARCHITECTURE.md, Hosting and the live address).
 // First the startup validation runs with what is on disk, so a bad config stops the build loudly.
 // Then the sizes are printed against budgets.site; a file over the hosted limit fails the build.
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { build, createServer } from "vite";
 import { root, config, at, workDir, commit, mountainTime } from "./lib/paths.mjs";
@@ -12,6 +12,7 @@ import { diskFacts } from "./lib/facts.mjs";
 import { STAMP_NAME, clearDistStamp, treeMark, writeDistStamp } from "./lib/diststamp.mjs";
 import { captureLobbyStill } from "./lobby-still.mjs";
 import { packDistAssets } from "./pack-assets.mjs";
+import { embeddedMembers } from "./lib/embedded-packs.mjs";
 
 const cfg = config();
 // This host accepts no browser storage API, including the test emulator's
@@ -57,9 +58,20 @@ await build({
 
 const buildCommit = commit();
 // B2821 (3): Pack faces/*.json + laugh-sound sidecars + audio/opus/*.ogg into content-hashed packs and write dist/sw.js.
-const packed = packDistAssets({ distDir: dist, commitSha: buildCommit });
+const packed = packDistAssets({ distDir: dist, commitSha: buildCommit, compact: embedded });
+if (embedded) {
+  // Vite has just made this copy, separate from public/ and standalone dist/.
+  // Check the complete release before removing a single duplicate member.
+  const members = embeddedMembers(dist, true);
+  const expected = packed.packedOggCount + packed.packedMp3Count + packed.packedTimingCount + packed.packedFaceCount + 1;
+  if (members.length !== expected || !packed.packedMp3Count || members.filter((m) => m.probe).length !== 2) {
+    throw new Error(`Incomplete embedded release: ${members.length} of ${expected} members or missing decoder probes`);
+  }
+  for (const m of members) if (!m.probe) unlinkSync(join(dist, m.file));
+  console.log(`Embedded: ${members.length} checked members. Kept both direct decoder probes.`);
+}
 console.log(
-  `Packs: ${packed.packedFaceCount} faces + ${packed.packedSidecarCount} sidecars -> ${packed.facesRel}; ${packed.packedOggCount} audio files -> ${packed.audioPackCount} packs; sw cache ${packed.cacheName}.`,
+  `Packs: ${packed.packedFaceCount} faces + ${packed.packedSidecarCount} sidecars -> ${packed.facesRel}; ${packed.packedOggCount} Opus, ${packed.packedMp3Count} MP3 and ${packed.packedTimingCount} timing files -> ${packed.audioPackCount} packs; sw cache ${packed.cacheName}.`,
 );
 // B2821 (1): Capture the lobby still from this exact built folder so its commit matches the page's.
 if (process.env.VRP_SKIP_LOBBY_STILL !== "1") {

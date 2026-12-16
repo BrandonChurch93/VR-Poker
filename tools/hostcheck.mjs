@@ -30,6 +30,7 @@
 //      bot check there is recorded as UNKNOWN and is not a failure of this command.
 // The record is out/work/hostcheck/hostcheck.json. Exit 0 when every line passes, 1 when one fails.
 import { createServer } from "node:http";
+import { embeddedMembers } from "./lib/embedded-packs.mjs";
 import { existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { extname, join, normalize, relative, resolve, sep } from "node:path";
@@ -205,7 +206,8 @@ export const creditRows = (files, texts, music) => {
 };
 
 /** The same, read from a built folder on disk. */
-export const creditRowsOf = (dist, music, files = walk(dist)) => creditRows(files, files.filter((f) => TEXT_FILE.test(f.file)).map((f) => ({ file: f.file, text: readFileSync(join(dist, f.file), "utf8") })), music);
+export const creditRowsOf = (dist, music, files = walk(dist), packed = embeddedMembers(dist)) =>
+  creditRows([...files, ...packed], files.filter((f) => TEXT_FILE.test(f.file)).map((f) => ({ file: f.file, text: readFileSync(join(dist, f.file), "utf8") })), music);
 
 export const absolutePaths = (html) => [...html.matchAll(/(?:src|href)="([^"]+)"/g)].map((m) => m[1]).filter((u) => /^(\/|[a-z][a-z0-9+.-]*:)/i.test(u) && !/^(data|blob|#)/i.test(u));
 
@@ -363,14 +365,23 @@ const run = async (argv) => {
       manifestFault = oneLine(e);
     }
   }
-  const sound = manifestFault ? { name: "the sound that ships: the manifest, two sets, the start's decode file in each", pass: false, warn: false, detail: `${manifestFile.file} cannot be read: ${manifestFault}`, sets: [], named: 0, missing: [] } : soundRow(manifest, files, { strict: !!o.strict, where: manifestFile?.file });
+  // Real bytes and requests above only count physical files. Manifest and
+  // music checks also read the verified pack members, never assumed paths.
+  let packed = [];
+  try {
+    packed = embeddedMembers(dist).filter((m) => !m.probe);
+    if (packed.length) l.say(true, "embedded pack integrity", `${packed.length} members, with both decoder probes also checked on disk`);
+  } catch (error) {
+    l.say(false, "embedded pack integrity", oneLine(error));
+  }
+  const sound = manifestFault ? { name: "the sound that ships: the manifest, two sets, the start's decode file in each", pass: false, warn: false, detail: `${manifestFile.file} cannot be read: ${manifestFault}`, sets: [], named: 0, missing: [] } : soundRow(manifest, [...files, ...packed], { strict: !!o.strict, where: manifestFile?.file });
   if (sound.warn) {
     console.log(`WARN  ${sound.name}: ${sound.detail}`);
     l.all.push({ name: sound.name, pass: true, warn: true, detail: sound.detail });
   } else l.say(sound.pass, sound.name, sound.detail);
 
   // The music's credits, and the old sentence (kit/12, section 7; M34): failures with and without --strict.
-  const credits = creditRowsOf(dist, cfg.music, files);
+  const credits = creditRowsOf(dist, cfg.music, files, packed);
   for (const row of credits) l.say(row.pass, row.name, row.detail);
 
   // What the deploy itself could take away: a Permissions-Policy header in vercel.json.

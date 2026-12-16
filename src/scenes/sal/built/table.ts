@@ -68,6 +68,8 @@ export const gameRows = (input: TableInput): GameRow[] => {
   }
   // The pot's other two (actions.ts, byArgs): no variant of the puppet's, picked by whom the pot goes to.
   for (let v = 1; v < POT_TO.length; v++) rows.push({ id: `pot to ${POT_TO[v]}`, ...playedFor("push the pot", v, names) });
+  // The slide back's other one (actions.ts, byArgs): number 0 is the player's extra; number 1 is money the pot gives back to a man.
+  rows.push({ id: "slide stacks back: the pot's money back to a man", ...playedFor("slide stacks back", 1, names) });
   for (const [action, draws] of [["deal the draw", DRAW_TO], ["dealer draws", DRAW_SELF]] as const) {
     for (const [v, d] of draws.entries()) {
       if (v === 0) continue; // the action row itself

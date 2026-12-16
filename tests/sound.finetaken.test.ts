@@ -49,7 +49,8 @@ describe("the fine taken", () => {
   it("by the rule: both cues are money.handle; the mark sounds only where the table keeps no money owed", () => {
     expect(soundOfActivity("money.fine", "stack")?.id).toBe("money.handle");
     expect(soundOfActivity("money.price", "stack")?.id).toBe("money.handle");
-    expect(ACTIVITY_SOUNDS.filter((l) => l.id === "money.handle").map((l) => l.cue)).toEqual(["money.fine", "money.price"]);
+    // the third is the player's own hand at the pot (tests/sound.pottake.test.ts)
+    expect(ACTIVITY_SOUNDS.filter((l) => l.id === "money.handle").map((l) => l.cue)).toEqual(["money.fine", "money.price", "pot.take"]);
     expect(MARK_SOUNDS.filter((r) => r.id === "money.handle")).toEqual([
       { action: "take the money", mark: "grab", id: "money.handle", unlessOwedKept: true },
       { action: "take stacks back", mark: "grab", id: "money.handle" },

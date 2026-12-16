@@ -7,6 +7,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { shapeNames } from "../core/config";
 import type { ShowcaseConfig, Tier } from "../core/config";
 import { emptyWorld } from "../core/world";
+import { viewerSound } from "./viewer-sound";
 import type { World } from "../core/world";
 import type { ManName } from "../game/events";
 import { faceAt } from "./face";
@@ -109,8 +110,9 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
   const began = performance.now();
   let playingSince: number | null = null;
   let heldAt: number | null = null;
-  let sound: HTMLAudioElement | null = null;
-  let manifest: any = null;
+  const voice = viewerSound(base);
+  let loading = 0;
+  let headRequest = 0;
   let soundNote = "";
   const clockTick = () => Math.floor(((performance.now() - began) / 1000) * tickHz);
   // A row with no file still plays (a resting mouth, the state "no-file") for the length the index
@@ -137,6 +139,7 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
   const tickNow = (): number => {
     if (heldAt !== null) return heldAt;
     // With sound, the sound's own clock says where the row is.
+    const sound = voice.audio;
     if (sound && playingSince !== null && !sound.paused) return playingSince + Math.round(sound.currentTime * tickHz);
     return clockTick();
   };
@@ -215,16 +218,18 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
 
   // ---- loading ----
   const loadMan = async () => {
+    const request = ++headRequest;
     holder.clear();
     head = null;
     loadNote = `loading the head of ${man}`;
     try {
       const loaded = await loadHead({ man, tier, url: headUrl(man) });
-      if (disposed || loaded.man !== man) return;
+      if (disposed || request !== headRequest || loaded.man !== man) return;
       head = loaded;
       holder.add(head.root);
       loadNote = "";
     } catch (error) {
+      if (disposed || request !== headRequest) return;
       loadNote = `no head file for ${man} at ${headFile(headUrl(man), tier)} (${String((error as Error)?.message ?? error)})`;
     }
     buildSliders();
@@ -232,7 +237,13 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
     if (index) for (const id of Object.keys(index.rows)) if (index.rows[id]!.man === man) el("option", lineList).value = id;
   };
   const loadLine = async () => {
-    file = lineId ? await loadPerformance(facesUrl, lineId) : null;
+    const request = ++loading;
+    file = null;
+    heldAt = null;
+    soundNote = "";
+    const next = lineId ? await loadPerformance(facesUrl, lineId) : null;
+    if (disposed || request !== loading) return;
+    file = next;
     scrub.max = String(file ? (file.frames - 1) / file.hz : 1);
     playingSince = null;
     heldAt = null;
@@ -241,6 +252,16 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
   const api: FaceViewer = {
     ready: Promise.resolve(),
     async setMan(next) {
+      api.stop();
+      if (next !== man && lineId && index?.rows[lineId]?.man !== next) {
+        loading++;
+        lineId = null;
+        file = null;
+        heldAt = null;
+        soundNote = "";
+        lineInput.value = "";
+        scrub.max = "1";
+      }
       man = next;
       manSelect.value = next;
       held.clear();
@@ -261,41 +282,24 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
       else held.set(name, Math.max(0, Math.min(c.faces.checks.maxShapeValue, value)));
     },
     at(second) {
-      if (sound) sound.pause();
-      playingSince = null;
+      api.stop();
       heldAt = Math.max(0, Math.round(second * tickHz));
     },
     async play() {
       api.stop();
       heldAt = null;
-      if (!lineId) return;
+      if (!lineId || disposed) return;
       // The sound is the row's shipped file, as public/audio/manifest.json names it: the first set,
       // and the second if the first does not play.
       if (file && !file.silent) {
-        try {
-          manifest ??= await (await fetch(`${base}audio/manifest.json`)).json();
-          const piece = manifest?.items?.[lineId]?.pieces?.[0]?.file as string | undefined;
-          for (const set of Object.values(manifest?.sets ?? {}) as { dir: string; ext: string }[]) {
-            if (!piece) break;
-            const audio: HTMLAudioElement = new Audio(`${base}audio/${set.dir}/${piece}.${set.ext}`);
-            try {
-              await audio.play();
-              sound = audio;
-              break;
-            } catch {
-              audio.pause();
-            }
-          }
-        } catch {
-          // No manifest: the row plays without sound.
-        }
-        soundNote = sound ? "" : "this row's sound did not start: it plays without sound";
+        const result = await voice.play(lineId);
+        if (result === "cancelled" || disposed) return;
+        soundNote = result === "playing" ? "" : "this row's sound did not start: it plays without sound";
       } else soundNote = file ? "a silent row: no sound to play" : "";
       playingSince = clockTick();
     },
     stop() {
-      if (sound) sound.pause();
-      sound = null;
+      voice.stop();
       playingSince = null;
     },
     face: () => shown,
@@ -377,8 +381,10 @@ export const mountFaceViewer = (options: FaceViewerOptions): FaceViewer => {
 
   api.ready = (async () => {
     index = await loadFaceIndex(facesUrl);
+    if (disposed) return;
+    const before = loading;
     await loadMan();
-    await loadLine();
+    if (!disposed && before === loading) await loadLine();
   })();
   if (ownRenderer) {
     const loop = () => {

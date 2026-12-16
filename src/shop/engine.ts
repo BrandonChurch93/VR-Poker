@@ -368,6 +368,19 @@ export class ShopEngine {
     });
   }
   private readonly capAsked = new Map<string, boolean>();
+  /**
+   * A FINE ASKED OF THE GAME AND NOT YET COUNTED BY IT (the lead's B8563, Dec 16, 2026). Where the wallet is the
+   * game's view, copied on every step (src/shop/system.ts, mirrorWallet), an answer's fine (beginAnswer) is a
+   * spend the game counts on its NEXT step. BEFORE (MEASURED, tests/shop.engine-integration.test.ts, tick 142):
+   * the fine was taken from `wallet` itself on the step it was asked, so the wallet read 490 dollars and the
+   * game's view 500 for that one tick. Now `wallet` stays the view, and this is the wallet as it will be when the
+   * game has counted the fine: what the rest of the shop's step may spend (availableDollars, the card's dollars,
+   * the next order's price, the take-off's cover). Null with nothing asked; cleared by the next mirrorWallet, when
+   * the game has answered (counted or refused) and its view says so itself.
+   */
+  private afterAsked: PlayerWallet | null = null;
+  /** True from a mirrorWallet with a view to the next with none: the wallet is the game's, not the shop's to debit. */
+  private walletMirrors = false;
 
   constructor(options: ShopEngineOptions = {}) {
     this.deferAnswer = options.deferAnswer;
@@ -405,7 +418,35 @@ export class ShopEngine {
 
   /** Net non-pot money available to spend in the shop (off-pot dollars minus unpaid queued orders). Pot money is never included. */
   get availableDollars(): number {
-    return netAvailableDollars(this.buying, this.wallet, this.config);
+    return netAvailableDollars(this.buying, this.spendable(), this.config);
+  }
+
+  /** The wallet less a fine asked of the game and not yet counted by it (B8563); the wallet itself with none asked. */
+  private spendable(): PlayerWallet {
+    return this.afterAsked ?? this.wallet;
+  }
+
+  /**
+   * The system's, at the top of each of its steps (B8563): the wallet is what the game's view says, and a fine
+   * asked on the step before is no longer held apart, for the game has answered it and the view has its answer.
+   * With no view (no game to count it) what was asked is taken from the wallet here, as a shop that stands alone
+   * takes it, and the wallet is the shop's own again.
+   */
+  mirrorWallet(seen: Partial<PlayerWallet> | null): void {
+    if (seen === null) {
+      if (this.afterAsked) {
+        this.wallet.looseStacks = this.afterAsked.looseStacks;
+        this.wallet.rolls = this.afterAsked.rolls;
+      }
+      this.afterAsked = null;
+      this.walletMirrors = false;
+      return;
+    }
+    this.wallet.looseStacks = sanitizeWalletCount(seen.looseStacks, 0);
+    this.wallet.rolls = sanitizeWalletCount(seen.rolls, 0);
+    this.wallet.potDollars = sanitizeNonNegFinite(seen.potDollars, 0);
+    this.afterAsked = null;
+    this.walletMirrors = true;
   }
 
   /** Talk condition: sal=bald (true until tonic grows Sal's hair; resets on new night). */
@@ -582,7 +623,7 @@ export class ShopEngine {
     // The cut's voice needs running clippers (the lead's B3537 (1): a looped voice never outlives its source): a
     // cut asked of clippers that do not run (a use given with no switch-on before it) is stopped here, one step on.
     if (this.recovery.room.clippersCutting && !this.recovery.room.clippersRunning) stopClippersCut(this.recovery, this.tick, this.sounds);
-    const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true, takeOffFor: this.takeOff.forOrder } : gate, this.config, this.wallet, this.capOf);
+    const serve = stepServeQueue(this.buying, this.tick, this.takeOff.field ? { ...gate, takeOffRuns: true, takeOffFor: this.takeOff.forOrder } : gate, this.config, gate.deferSpendToGame === true ? this.spendable() : this.wallet, this.capOf);
     for (const s of serve.sounds) this.sounds.push(s);
     for (const sp of serve.spends) this.pendingSpends.push(sp);
     // What the rule of shop.maxLooseOfAKind sent away on this tick: told to the table in world.shop.gone.
@@ -1137,6 +1178,7 @@ export class ShopEngine {
     this.buying.purchaseHistory = [];
     this.givenBack.length = 0;
     this.pendingSpends.length = 0;
+    this.afterAsked = null;
     this.gone.length = 0;
     this.made.length = 0;
     this.nextMadeSeq = 1;
@@ -1289,6 +1331,7 @@ export class ShopEngine {
     }
 
     this.pendingSpends.length = 0;
+    this.afterAsked = null;
     this.givenBack.length = 0;
     this.lastBuyShortTick = null;
     this.fullAt.clear();
@@ -1646,7 +1689,7 @@ export class ShopEngine {
       cap: asks && next ? this.capOf(next.itemId) : { waits: false },
       capWithout: (gone) => (next && this.roomThings ? this.capOn(this.roomThings.filter((t) => !gone.includes(t)), next.itemId) : { waits: false }),
       serveRuns: q.some((o) => o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding"),
-      covered: next === null || next.paid || nonPotDollars(this.wallet, this.config) >= next.paidDollars,
+      covered: next === null || next.paid || nonPotDollars(this.spendable(), this.config) >= next.paidDollars,
       gateOpen: !gate.level1TalkActive && !gate.salDealing && !gate.nightOver,
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),
       list: this.roomThings,
@@ -1699,9 +1742,16 @@ export class ShopEngine {
 
   /** The original use has already been counted. Emit only its physical consequences. */
   beginAnswer(step: LastStep): AnswerBackAct {
-    const { answerBack, spend } = answerLastStep(this.temper, this.wallet, step, this.config);
+    // B8563: where the wallet is the game's view, the fine is worked out on a copy (rolls broken and change as
+    // ever) and asked of the game; the wallet stays the view until the game has counted it. A second fine of the
+    // same step is worked out on what the first left. A shop that stands alone takes it at once, as before.
+    const wallet = this.walletMirrors ? { ...this.spendable() } : this.wallet;
+    const { answerBack, spend } = answerLastStep(this.temper, wallet, step, this.config);
     this.performAnswer(answerBack);
-    if (spend) this.pendingSpends.push(spend);
+    if (spend) {
+      this.pendingSpends.push(spend);
+      if (this.walletMirrors) this.afterAsked = wallet;
+    }
     return answerBack;
   }
 

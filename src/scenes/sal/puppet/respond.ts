@@ -26,6 +26,22 @@ export interface Told {
 }
 type Answer<K extends GameEventKind> = (e: Extract<GameEvent, { kind: K }>, me: ManName, told: Told, c: ShowcaseConfig) => Response[];
 
+/**
+ * THE MOST STACKS OF ONE RETURN UNDER THE DEALER'S HAND AT ONCE (built/back.ts, `BACK.most`: each stack his hand
+ * has lies 6 mm under the one before, and the hold at the touch of the fifth is the table's 30 mm). What the game
+ * can send back to one seat (game.ts, `playerIsAllIn`: a man's round less the player's): the bet after the draw
+ * with every raise, config.game.betStacksAfterDraw x (1 + maxRaisesPerRound) = 6 stacks, when the player is in
+ * for none of that round (all in by spending); 5 when he is in for one.
+ */
+export const BACK_MOST = 5;
+/** The stacks of each carry of a return of `stacks`, in order: `BACK_MOST` at a time, the rest last; every stack is in one. */
+export const backCarries = (stacks: number): number[] => {
+  const n = Number.isFinite(stacks) && stacks >= 1 ? Math.floor(stacks) : 1;
+  const out: number[] = [];
+  for (let left = n; left > 0; left -= BACK_MOST) out.push(Math.min(BACK_MOST, left));
+  return out;
+};
+
 const dealer = (c: ShowcaseConfig): ManName => c.game.dealer as ManName;
 const none = (): Response[] => [];
 const lookAt = (target: string): Response[] => [{ look: target }];
@@ -128,7 +144,18 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   },
   move_refused: (_e, me, _t, c) => (me === dealer(c) ? [{ action: "wave it back", look: "You" }] : lookAt("You")),
   player_all_in: (_e, me) => (me === "Donnie" ? [{ action: "lean in", look: "You" }] : lookAt("You")),
-  stacks_returned: (e, me, _t, c) => (e.seat === me ? [{ action: "take stacks back", must: true }] : me === dealer(c) && e.seat === "You" ? [{ action: "slide stacks back", args: [e.seat], must: true }] : none()),
+  // The dealer's args carry how many stacks come back (the event's count): his one hand takes them all, and his
+  // action is that much longer (system.ts, `backMoreTicks`). No more than `BACK_MOST` under his hand at once: a
+  // larger return is carries one after the other, the first of `BACK_MOST`, none of it left out (`backCarries`).
+  // Another man's own take has no args, as it was.
+  stacks_returned: (e, me, _t, c) =>
+    me === dealer(c) && e.seat !== me
+      ? backCarries(e.stacks).map((n) => ({ action: "slide stacks back", args: [e.seat, n], must: true }))
+      : e.seat === me
+        ? me === dealer(c)
+          ? backCarries(e.stacks).map((n) => ({ action: "take stacks back", args: [n], must: true }))
+          : [{ action: "take stacks back", must: true }]
+        : none(),
   // ---- the draw ----
   draw_started: (_e, _me, _t, c) => lookAt(dealer(c)),
   draw_turn_started: (e, me) => (e.seat === me ? lookAt("cards") : lookAt(e.seat)),

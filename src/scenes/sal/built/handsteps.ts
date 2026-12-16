@@ -16,6 +16,7 @@ import { payStepsOf } from "./pay";
 import { DRAW_PICK, DRAW_UP, DRAW_SELF, DRAW_TO, drawOf, drawPacket, drawVariant } from "../draw";
 
 export { makeSalFineGiver };
+import { backStepsOf, bakeBackReach, type BackReach } from "./back";
 import recordData from "./record.seated.film.json";
 
 type HandSide = "L" | "R";
@@ -170,7 +171,7 @@ export const registerSalFine = (root: THREE.Object3D, cfg: ShowcaseConfig): (() 
 };
 
 /** Builds Sal's StepsGiver from pre-baked world-space hold tracks and clip keys. */
-export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, cfg: ShowcaseConfig, seat?: { at: Vec3; forward: Vec3 }): StepsGiver => {
+export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, cfg: ShowcaseConfig, seat?: { at: Vec3; forward: Vec3 }, backReach?: ReadonlyMap<string, BackReach>): StepsGiver => {
   const clk = clockNumbers(cfg);
   const k = Math.max(1, Math.round(clk.tickHz / clk.puppetStepHz));
   const clipNames = new Set(tracks.keys());
@@ -287,6 +288,9 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
     // 3. POT & TAKE_BACK ("pull in the pot", "push the pot", "take stacks back", "slide stacks back")
     if (move.kind === "pot" || move.kind === "take_back") {
       if (!clipName.startsWith("sal.action.pull-in-the-pot.") && !clipName.startsWith("sal.action.push-the-pot.")) return null;
+      // A stack that comes back: his right hand on it where it lies, by the action's own ticks (./back.ts; the lead's B8454).
+      const back = backStepsOf(move, k, track.R, backReach?.get(clipName) ?? null, backReach?.get(HOME_PERFORMANCE)?.tips[0] ?? null);
+      if (back) return back;
       const meet = keys.handsMeetThePile?.[0];
       if (!meet) return null;
       const touchStep = meet.step;
@@ -437,5 +441,19 @@ export const registerSalHandSteps = (man: BuiltSal, cfg: ShowcaseConfig): (() =>
   man.root.updateMatrixWorld(true);
   const at = man.root.getWorldPosition(new THREE.Vector3());
   const z = new THREE.Vector3().setFromMatrixColumn(man.root.matrixWorld, 2);
-  return registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }));
+  // How far his right arm goes on each step of the clips a stack comes back by (./back.ts).
+  const backReach = new Map<string, BackReach>();
+  for (const [action, v] of [["slide stacks back", 1], ["take stacks back", 0]] as const) {
+    const name = playedFor(action, v, new Set(tracks.keys())).name;
+    const reach = name && !backReach.has(name) ? bakeBackReach(man, name) : null;
+    if (name && reach) backReach.set(name, reach);
+  }
+  if (backReach.size > 0 && man.clips.has(HOME_PERFORMANCE)) {
+    // And where the ends of his fingers are in the pose he sits in: his hand's way back ends there. It leaves him posed home.
+    const home = bakeBackReach(man, HOME_PERFORMANCE);
+    if (home) backReach.set(HOME_PERFORMANCE, home);
+    man.pose(HOME_PERFORMANCE, 0);
+    man.root.updateMatrixWorld(true);
+  }
+  return registerHandSteps("Sal", makeSalHandStepsGiver(tracks, cfg, { at: [at.x, at.y, at.z], forward: [z.x, 0, z.z] }, backReach));
 };

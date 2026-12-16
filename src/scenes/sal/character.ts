@@ -1,6 +1,7 @@
 // Big Sal's stand-in (kit/02-SUBJECT.md): the boss and the dealer. Short, heavy, takes up room: big
 // hands, big gestures. His own things: the cigar, the deck. His tell: he puffs faster when he is bluffing.
 import { SAL_FLAGS } from "./parts";
+import { sipWalkSteps } from "./built/walkhome";
 import { HOMING_STEPS, type Character } from "./puppet/character";
 
 export const SAL: Character = {
@@ -22,6 +23,7 @@ export const SAL: Character = {
   watchesPlayer: 0.5,
   // A sip of his that is cut is named by his slice until its walk home is over (B2108): the built man walks
   // the glass and the cigar home over more puppet steps than `befores` keeps the sip.
-  homing: { actions: ["sip"], steps: HOMING_STEPS },
+  // `walk`: how long that walk is from a cut step, by the body's record (a return of money waits it out).
+  homing: { actions: ["sip"], steps: HOMING_STEPS, walk: (_action, variant, step) => sipWalkSteps(variant, step) },
   colours: { trunk: 0x6d5a78, head: 0xd9a58c, arms: 0x5c4b66, mark: 0x2a1c12 },
 };

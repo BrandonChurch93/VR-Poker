@@ -13,7 +13,7 @@ import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying, yawOf } from "./kinds";
 import { isLow, layAt, makeThing, stacksMeet } from "./things";
 import { holdPointOf, startPath } from "./cards";
-import { stampTop, type MoveBy } from "./handsteps";
+import { stampGroup, stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
 import { HEAP, HEAP_PLACES, HEAP_SEARCH, KEYS_PLACE, NO_KEYS_PLACE, inHeapRoom, rankingCardOutline, restsOn, searchedPlace, stackOutline, type HeapPiece } from "./potheap";
 
@@ -353,6 +353,7 @@ const forgetPotWait = (t: Thing) => {
   delete t.data.potFrom;
   delete t.data.potThenBy;
   delete t.data.potThenKind;
+  delete t.data.potThenTo;
   delete t.data.potToX;
   delete t.data.potToZ;
   delete t.data.potToYaw;
@@ -391,6 +392,7 @@ const sendBackToItsPush = (t: Thing) => {
   delete t.data.potFrom;
   delete t.data.potThenBy;
   delete t.data.potThenKind;
+  delete t.data.potThenTo;
   delete t.data.potToX;
   delete t.data.potToZ;
   delete t.data.potToYaw;
@@ -441,8 +443,10 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
       const yaw = Number(t.data.potToYaw);
       const bySeat = String(t.data.potThenBy ?? "");
       const kind = String(t.data.potThenKind ?? "");
+      // The seat the table wrote for a stack that comes back goes on with it (handsteps.ts, `MoveBy.to`).
+      const byTo = typeof t.data.potThenTo === "string" && t.data.potThenTo ? { to: t.data.potThenTo } : {};
       forgetPotWait(t);
-      startPath(t, to, qLying(yaw), tick, clock, { delayTicks: k * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: landed!.length } } : {}) });
+      startPath(t, to, qLying(yaw), tick, clock, { delayTicks: k * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: landed!.length, ...byTo } } : {}) });
       if (bySeat && kind) stamped.push(t);
     });
     if (stamped.length > 0) stampTop(stamped);
@@ -468,8 +472,9 @@ export const stepPotWaits = (things: ThingsSlice, tick: number, clock: ClockNumb
     const yaw = Number(t.data.potToYaw);
     const bySeat = String(t.data.potThenBy ?? "");
     const kind = String(t.data.potThenKind ?? "");
+    const byTo = typeof t.data.potThenTo === "string" && t.data.potThenTo ? { to: t.data.potThenTo } : {};
     forgetPotWait(t);
-    startPath(t, to, qLying(yaw), tick, clock, { delayTicks: (pushes.length + k) * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: owed.length } } : {}) });
+    startPath(t, to, qLying(yaw), tick, clock, { delayTicks: (pushes.length + k) * 3, ...(bySeat && kind ? { by: { seat: bySeat as MoveBy["seat"], kind: kind as MoveBy["kind"], nth: k, of: owed.length, ...byTo } } : {}) });
     if (bySeat && kind) stamped.push(t);
   });
   if (stamped.length > 0) stampTop(stamped);
@@ -734,6 +739,12 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
   for (const t of moneyOf(things, seat)) {
     if (left <= 0) break;
     if (t.where !== "table" || t.heldBy !== null || !isPastTheLine([t.p[0], t.p[2]])) continue;
+    // A stack of his that is going back to him (the extra of an earlier move, a return: stamped take_back and not
+    // landed) does not lie there: it waits for the dealer's hand or rides under it, and is no part of a new push
+    // (the lead's B8550). MEASURED before, tests/table.extraspend, a made step on seed 1: his roll laid past the
+    // line beside an extra of three still on its way and the table told to take its worth, 5: it took two stacks
+    // of the extra (2 of 5) and left the roll his, past the line.
+    if (t.data.path === true && t.data.mvKind === "take_back") continue;
     if (stacksWorth(t) > left) continue;
     t.data.spot = "pot";
     t.data.pile = -1;
@@ -754,13 +765,16 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
  * his loose stacks, no roll broken) is still his whole and still lies past the line: it goes back whole
  * (MEASURED before, seed 1, after the draw: the roll lay past his line 300 ticks on and for the rest of the hand).
  */
-export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): number => {
+export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind" | "to">): number => {
   let left = stacks;
   let n = 0;
   const went: Thing[] = [];
   const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
   const lying = moneyOf(things, seat)
-    .filter((t) => t.where === "table" && t.heldBy === null && isPastTheLine([t.p[0], t.p[2]]))
+    // Not one that is going back already (as `takeWhereItLies`): it keeps its stamp and its dealer's gesture.
+    // MEASURED before, tests/table.extraspend, a made step: one more stack laid there and one sent back: a stack of
+    // the first extra was stamped again and the stack laid stayed past the line.
+    .filter((t) => t.where === "table" && t.heldBy === null && isPastTheLine([t.p[0], t.p[2]]) && !(t.data.path === true && t.data.mvKind === "take_back"))
     .sort((a, b) => stacksWorth(b) - stacksWorth(a) || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
   const send = (t: Thing): void => {
     const worth = stacksWorth(t);
@@ -799,7 +813,7 @@ export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
 };
 
 /** `stacks` worth of the pot goes to a seat's piles (the pot pushed to the winner, or stacks slid back). */
-export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): number => {
+export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind" | "to">): number => {
   let left = stacks;
   let n = 0;
   // The stamp's count is of the pieces that go, known only when all are chosen: written after the loop.
@@ -834,6 +848,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
       t.data.potThen = seat;
       t.data.potThenBy = by ? by.seat : "";
       t.data.potThenKind = by ? by.kind : "";
+      if (by && typeof by.to === "string") t.data.potThenTo = by.to;
       t.data.potToX = spot.at[0];
       t.data.potToZ = spot.at[1];
       t.data.potToYaw = spot.yaw;
@@ -860,6 +875,7 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
         t.data.potFrom = payer;
         t.data.potThenBy = by ? by.seat : "";
         t.data.potThenKind = by ? by.kind : "";
+        if (by && typeof by.to === "string") t.data.potThenTo = by.to;
         t.data.potToX = spot.at[0];
         t.data.potToZ = spot.at[1];
         t.data.potToYaw = spot.yaw;
@@ -906,5 +922,8 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: after + k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
   if (by) for (const t of went) t.data.mvOf = went.length;
   if (by) stampTop(went);
+  // A return of more than one: each stack carries where all of them lay, for the one hand that takes them (B8528).
+  // More than the dealer's hand takes at once (BACK_CARRY_MOST): carries, each its own group and its own landing.
+  if (by?.kind === "take_back" && typeof by.to === "string") stampGroup(went, (t) => sends.find((s) => s.t === t)?.to, stacksWorth);
   return stacks - left;
 };
