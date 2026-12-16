@@ -22,6 +22,7 @@ import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, spokenLook, linePointOf, reactionLook } from "../../men/lineacts";
 import { coinStepAt, stepGesture } from "../../men/gesture";
 import { alreadyAnswered, directionFor, directsEyes, hasPhysical, notePeanut, notePhysical } from "../../men/physicals";
+import { noteDodge } from "../../men/dodge";
 import { stepCounter } from "../../men/counter";
 import { stepCatch } from "../../men/catch";
 import { noteDip, stepDip } from "../../men/dip";
@@ -885,6 +886,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
       }
     }
+    // A reach toward Vince that he dodged on the shop's step before this one (the lead's B9181): his open palm, once.
+    if (me === "Vince") noteDodge(s, world, tick, T, k);
     // A thing hit him this tick (the things step before the men; kit/13: "The man flinches at once").
     // The face player blinks on this tick. His pose does not read it, so it is written on the tick itself.
     // The hits before it that are still in his gasp are kept too (the lead's B8602 and B8611): one thing that

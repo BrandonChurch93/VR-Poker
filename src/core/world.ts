@@ -945,6 +945,14 @@ export interface ShopSlice {
   peanutHit?: { thing: string; tick: number; count: 1 | 2 | 3 };
   /** One pulse per bang, absent the rest of the night. The table applies it on its next step. */
   jolt?: { p: Vec3; reachM: number; mps: number }[];
+  /**
+   * One reach toward Vince that he dodged or blocked on this step (kit/13-SHOP.md, section 6: "until the hand is
+   * over he dodges or blocks every reach toward him"; the lead's B9181). `event` is the reach's own name of
+   * script/shop_events.json and `tick` the tick the shop heard it. It is no event of the game: nothing is raised
+   * for it, so the talk hears nothing and no sound is asked. Stands for this one step, absent the rest of the
+   * night; Vince's scene reads it on its next step (src/scenes/men/dodge.ts).
+   */
+  vinceDodged?: { event: string; tick: number };
   /** The player's cigar, independent of Sal's: the table and the room read this same state. */
   cigar?: { thing: string; cut: boolean; lit: boolean; litTick: number | null; drawTick: number | null } | null;
   cardOpen: boolean;

@@ -298,6 +298,8 @@ export class ShopEngine {
   private printsOutChanged = false;
   /** The bangs of this tick that kick what lies near (src/shop/jolt.ts). */
   private readonly joltsNow: JoltRow[] = [];
+  /** The one reach toward Vince he dodged on this tick (the lead's B9181): said in world.shop.vinceDodged for this one tick. */
+  private vinceDodgedNow: { event: string; tick: number } | null = null;
   /** The player's cigar as the shop last heard it (src/shop/cigar.ts): undefined, as it was. */
   private cigarNow: CigarState | null | undefined = undefined;
   /** Actions of this tick said to the sound (world.things.happened, what "activity"). */
@@ -717,6 +719,7 @@ export class ShopEngine {
       const dodgedEvent = vinceReachEventForHand(action);
       if (dodgedEvent !== null) {
         const res = resolveTemperEvent(this.temper, this.wallet, dodgedEvent, tick, {}, this.config);
+        this.noteVinceDodged(res, tick);
         return {
           effect: { events: [], sounds: [], notes: ["vince_dodged_reach"] },
           resolutions: [res],
@@ -749,6 +752,7 @@ export class ShopEngine {
           { heldItem },
           this.config,
         );
+        this.noteVinceDodged(res, tick);
         return {
           effect: { events: [], sounds: [], notes: ["vince_dodged_reach"] },
           resolutions: [res],
@@ -892,6 +896,16 @@ export class ShopEngine {
         if (item && !this.temper.vinceConfiscatedUids.includes(uid)) item.confiscatedByVince = false;
       }
     }
+  }
+
+  /**
+   * A reach toward Vince that he dodged or blocked (the lead's B9181): one row for one attempt. An act the temper
+   * counts as the same act as the one before it (talk.betweenCausesSeconds; `debounced`) is no new attempt and
+   * gives no row. Nothing is raised and no sound is asked: the row is for Vince's own scene alone.
+   */
+  private noteVinceDodged(res: TemperResolution, tick: number): void {
+    if (res.debounced || !res.dodgedByVince) return;
+    this.vinceDodgedNow = { event: res.event, tick };
   }
 
   /** A bang of this tick that kicks what lies near it (src/shop/jolt.ts): said in world.shop.jolt for this one tick. */
@@ -1200,6 +1214,7 @@ export class ShopEngine {
     }
     this.markLinesSaid.clear();
     this.joltsNow.length = 0;
+    this.vinceDodgedNow = null;
     this.cigarNow = null;
     this.activities.length = 0;
     this.quartersMade = 0;
@@ -1316,6 +1331,7 @@ export class ShopEngine {
     }
     this.markLinesSaid.clear();
     this.joltsNow.length = 0;
+    this.vinceDodgedNow = null;
     this.cigarNow = null;
     this.activities.length = 0;
     this.quartersMade = 0;
@@ -1539,6 +1555,10 @@ export class ShopEngine {
     }
     if (this.joltsNow.length > 0) shop.jolt = this.joltsNow.splice(0, this.joltsNow.length);
     else if (shop.jolt !== undefined) delete shop.jolt;
+    if (this.vinceDodgedNow !== null) {
+      shop.vinceDodged = this.vinceDodgedNow;
+      this.vinceDodgedNow = null;
+    } else if (shop.vinceDodged !== undefined) delete shop.vinceDodged;
     if (this.cigarNow !== undefined) {
       if (this.cigarNow === null) {
         if (shop.cigar !== undefined) delete shop.cigar;
