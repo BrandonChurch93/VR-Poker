@@ -403,3 +403,7 @@
 - MEASURED seed 1987, touch step 9, rough and film: palm middle 7 mm before the jacket face from the eyes, 0 of 20 stacks behind it; a wrist offset of about 73 mm (60 back, 30 up, 30 to his left) puts the palm 92 mm and all 20 stack points 88 mm or more behind the face (ray search, 252 offsets).
 - MEASURED: tests/men.storyjacket row "every stack lies" reads 19 at end+2 on this tip because the ante takes one stack at end+1 (all 20 lie at end+1); row to be restated, not loosened.
 - STATED next: new module src/scenes/men/jacketreach.ts, one hook in the top up road; then draw, exchanges, shows (B8415).
+
+## 3:12 AM Dec 16: A12.04 built in the full tree on b36a6909d (not yet committed)
+- MEASURED seed 1987, rough and film alike, tests/men.storyjacket 18 of 18: new src/scenes/men/jacketreach.ts (row: 30 mm up, 30 mm back, let go over 3 steps) and one hook in the top up road of reach.ts; palm behind the jacket face from the eyes on steps 6 to 9 (18, 30, 39, 46 mm), 20 of 20 stacks behind it on the touch step (least 41 mm), none from step 10; right wrist longest tick 57.5 mm; against the same night without the row the left arm, the action ticks, the lines and the money counts are equal on 131 ticks.
+- MEASURED neighbours: topupwhole, topupmoney, topuphands, reach-aftertopup, wriststeps, topupways, topupride, vince.body, squeeze pass; table.topupearly 1 red and men.reach 8 red: baseline compare running (row taken out).
