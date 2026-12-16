@@ -12,6 +12,7 @@ import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
 import type { ManName, TableView } from "../game/events";
 import { MOMENT } from "../talk/data";
+import { priceRoomOf } from "../scenes/table/owed";
 import type { PlayerWallet, ServeGate } from "./buying";
 import {
   itemsInCategory,
@@ -247,6 +248,13 @@ export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = def
     deferSpendToGame: true,
     gameMoneySpent,
     gameSpendRefused,
+    // The price before the reach (B9264): what the table and the dealer's body say of his hand, read, not written.
+    handTakes: {
+      owed: (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null),
+      room: priceRoomOf(world.things, "Sal") > 0,
+      busy: (sal.busyUntil !== null && world.tick < sal.busyUntil) || salBreaksARoll,
+      rollBroken: world.game.happenings.some((h) => h.kind === "roll_broken"),
+    },
   };
 };
 

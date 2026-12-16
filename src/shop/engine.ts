@@ -555,7 +555,7 @@ export class ShopEngine {
       this.roomThings = Array.isArray(world.things?.list) ? world.things.list : null;
       this.roomHead = world.hands?.head ?? null;
     }
-    const settled = settleTakingPayment(this.buying, tick + 1, gate, this.capOf);
+    const settled = settleTakingPayment(this.buying, tick + 1, gate, this.capOf, this.config);
     if (settled.evictedUids) this.gone.push(...settled.evictedUids);
     this.giveBack(settled.givenBack, tick + 1, gate.deferSpendToGame === true);
     for (const s of settled.sounds) this.sounds.push(s);
@@ -1448,7 +1448,9 @@ export class ShopEngine {
         row.item = o.itemId;
         row.stacks = o.paidStacks;
       }
-      if (serving === null && (o.phase === "taking_payment" || o.phase === "reaching_under" || o.phase === "sliding")) serving = o;
+      // An order whose price his hand has yet to take is no serve (B9264): paid, in `held`, in neither `orders` nor
+      // `serve`. The table reads exactly that (src/scenes/table/owed.ts) and the dealer takes no price in a serve.
+      if (serving === null && ((o.phase === "taking_payment" && o.priceDueSince === undefined) || o.phase === "reaching_under" || o.phase === "sliding")) serving = o;
     }
     shop.orders = keptRows(this.nowOrders, orders, shop.orders);
     // The launched rocket is looked for here, before this tick's `gone` is written (the lead's B4028 (2), ONE
