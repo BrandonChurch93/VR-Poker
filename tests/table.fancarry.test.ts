@@ -7,6 +7,10 @@
 // 3 and 4 are read from a night as it is drawn (his built body and the table's cards): the port's place of every
 //   card of his fan against the card as drawn, on the ticks his drawer mixes two poses bone by bone and on the
 //   first ticks of his own exchange.
+// 5 to 7 are read the same way on a CUT SIP'S WAY HOME (the lead's B8930, B8949: "the pure port follows the drawn
+//   hand, not vice versa"): his drawer lifts his empty left hand over his standing glass there (his sip.ts,
+//   `clearGlassOnRelease`) and carries his wrist straight (his man.ts, `straight`), and his fan is in that hand
+//   or is taken up in it. Every tick of the windows is read, the first and the last step of the ease with them.
 import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -20,7 +24,11 @@ import { joinFromDisk as joinSalFromDisk } from "../src/scenes/sal/built/testing
 import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
 import { showSinceOf, spotOf } from "../src/scenes/table/cards";
-import { fanAimIn, salArmHoldOn } from "../src/scenes/table/fanhold";
+import { headPlanAt } from "../src/scenes/sal/built/headdrawn";
+import { rollBreakIn } from "../src/scenes/sal/built/rollbreak";
+import { fanAimIn, salArmHoldOn, salHoldNodeAt } from "../src/scenes/table/fanhold";
+import { kindOf } from "../src/scenes/table/kinds";
+import { TABLE } from "../src/scenes/table/layout";
 import salArm from "../src/scenes/table/fanhold.salarm.json";
 import salPlaces from "../src/scenes/table/fanhold.sal.json";
 import salTurns from "../src/scenes/table/fanhold.salturn.json";
@@ -173,4 +181,152 @@ describe("Sal's fan in a night as drawn: the port is where his hand carries it",
     expect(read.givenUp.n, "card ticks of a card he gives up, still in his fan").toBeGreaterThanOrEqual(3);
     expect(read.givenUp.over.slice(0, 12), `card ticks over 28 mm (${read.givenUp.over.length})`).toEqual([]);
   });
+});
+
+/**
+ * night.first: the cut sips whose way home his left hand walks past his standing glass, by seed (MEASURED Dec 16,
+ * 2026, his built body drawn on every tick of three nights of 30,000 ticks). Seed 5: sips cut at 13940 and 29716
+ * (his fan taken up on 13986; in his hand from 29720), and one cut by a roll he breaks on 22944 (his drawer lays
+ * a plan for his arms there and clears nothing). Seed 2: sips cut near 5068 and 26376.
+ */
+const HOME: readonly { seed: number; windows: readonly (readonly [number, number])[]; cardTicks: number; nodeTicks: number; roll: readonly [number, number] | null }[] = [
+  { seed: 5, windows: [[13936, 14016], [29712, 29792]], cardTicks: 300, nodeTicks: 90, roll: [22940, 23000] },
+  { seed: 2, windows: [[5060, 5140], [26368, 26448]], cardTicks: 60, nodeTicks: 30, roll: null },
+];
+/** What his plan hands the clearing on a tick (the men's plan.ts, `Plan.glassClear`, their 22afef7e704d): undefined on a line without it, and rows 5 to 7 are red there. */
+const clearNamed = (plan: unknown): boolean => !!(plan as { glassClear?: unknown }).glassClear;
+/** The port's turn of his hold against the node's as drawn, degrees. MEASURED with the clearing laid: 1.9 at most; not laid: 23.7. */
+const HOME_TURN_DEG = 5;
+
+describe("Sal's fan on a cut sip's way home, as drawn: the port goes over his glass with his hand", () => {
+  type Read = { n: number; most: number; at: string; over: string[] };
+  const fresh = (): Read => ({ n: 0, most: 0, at: "", over: [] });
+  const reads = HOME.map((c) => ({ seed: c.seed, cards: fresh(), node: fresh(), turn: fresh(), top: c.windows.map(() => 0), firstLast: [] as string[], roll: fresh() }));
+  /** His drawer's own height for his hold over the glass (his sip.ts, `minClearY`). */
+  const CLEAR_Y = TABLE.feltY + kindOf("glass").size[1] + 0.095;
+
+  beforeAll(async () => {
+    await readTheList();
+    for (let c = 0; c < HOME.length; c += 1) {
+      const { seed, windows, roll } = HOME[c]!;
+      const read = reads[c]!;
+      const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+      const root = new THREE.Group();
+      const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+      stage.scene.add(root);
+      const sal = (await builtSal({
+        standIn: (): never => {
+          throw new Error("a stand-in was asked for: the built files did not load");
+        },
+        load: () => joinSalFromDisk("rough"),
+      })(SAL, stage, ctx)) as unknown as { draw: (world: World, f: FrameInfo) => void; dispose?: () => void };
+      expect(builtSalState().drawn, "Sal is built").toBe("built");
+      await tableSystem.build!(stage, ctx);
+      let mesh: THREE.InstancedMesh | null = null;
+      root.traverse((o) => {
+        if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") mesh = o as THREE.InstancedMesh;
+      });
+      expect(mesh, "the table's one mesh of cards").toBeTruthy();
+      const drawnAt = (id: string): Vec3 => {
+        const rows = mesh!.userData.rows as string[];
+        const place = (mesh!.userData.place as (row: number) => number[])(rows.indexOf(id));
+        return [place[12]!, place[13]!, place[14]!];
+      };
+      const add = (r: Read, off: number, at: string, bar: number, unit: string): void => {
+        r.n += 1;
+        if (off > r.most) {
+          r.most = off;
+          r.at = at;
+        }
+        if (off > bar) r.over.push(`${at}: ${unit === "mm" ? mm(off) : off.toFixed(1)} ${unit}`);
+      };
+      const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+      const world: World = n.engine.world;
+      const last = Math.max(...windows.map((w) => w[1]), roll ? roll[1] : 0);
+      const at = new THREE.Vector3();
+      const turn = new THREE.Quaternion();
+      let asked = false;
+      while (world.tick < last && !world.game.over) {
+        n.engine.step(1);
+        const tick = world.tick;
+        const w = windows.findIndex((x) => tick >= x[0] && tick <= x[1]);
+        const inRoll = !!roll && tick >= roll[0] && tick <= roll[1];
+        if (w < 0 && !inRoll) continue;
+        const f: FrameInfo = { tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+        sal.draw(world, f);
+        tableSystem.draw!(world, f);
+        root.updateMatrixWorld(true);
+        const node = root.getObjectByName("sal_hold_L")!;
+        node.getWorldPosition(at);
+        node.getWorldQuaternion(turn);
+        const s = world.men.Sal;
+        const who = `seed ${seed} tick ${tick}, he: ${s.action} ${s.variant ?? ""} +${tick - s.actionSince}`;
+        const plan = headPlanAt(s, tick, config);
+        const port = salHoldNodeAt(s, tick, world);
+        if (inRoll) {
+          // (a roll he breaks over a cut sip: his drawer makes no clearing; the port lays none either)
+          if (clearNamed(plan) && rollBreakIn(world.things.list, tick) && port) add(read.roll, Math.max(0, port.p[1] - at.y), who, BAR_M, "mm");
+          continue;
+        }
+        if (at.y > read.top[w]!) read.top[w] = at.y;
+        // (the ticks his drawer makes the clearing's call, the sip's own steps once the glass is down and the ease,
+        // with a fan of his there: lying in his row, on its way to his hand, or in it. The port lays the
+        // clearing for a fan alone.)
+        const fan = world.things.list.some((t) => t.kind === "card" && t.data.seat === "Sal" && spotOf(t) === "fan");
+        if (clearNamed(plan) && port && fan) {
+          const off = far(port.p, [at.x, at.y, at.z]);
+          add(read.node, off, who, BAR_M, "mm");
+          add(read.turn, (2 * Math.acos(Math.min(1, Math.abs(port.q[0] * turn.x + port.q[1] * turn.y + port.q[2] * turn.z + port.q[3] * turn.w))) * 180) / Math.PI, who, HOME_TURN_DEG, "degrees");
+          if (!asked) read.firstLast.push(`first ${who}: ${mm(off)} mm`);
+          asked = true;
+        } else if (asked) {
+          asked = false;
+          read.firstLast.push(`after the last, ${who}`);
+        }
+        const aim = fanAimIn(world, tick);
+        for (const t of world.things.list) {
+          if (t.kind !== "card" || t.data.seat !== "Sal" || spotOf(t) !== "fan" || t.data.path || showSinceOf(t) !== null) continue;
+          const to = aim(t);
+          if (to) add(read.cards, far(to, drawnAt(t.id)), `${who} ${t.id}`, BAR_M, "mm");
+        }
+      }
+      sal.dispose?.();
+    }
+  }, 900_000);
+
+  it("5. the real card: on every tick of the windows every card of his upright fan as drawn is within 28 mm of the port's place of it", () => {
+    for (let c = 0; c < HOME.length; c += 1) {
+      const r = reads[c]!;
+      console.log(`MEASURED seed ${r.seed}, a cut sip's way home, the port against the card as drawn: ${r.cards.n} card ticks, the most ${mm(r.cards.most)} mm (${r.cards.at})`);
+      expect(r.cards.n, `seed ${r.seed}: card ticks of his fan in the windows`).toBeGreaterThanOrEqual(HOME[c]!.cardTicks);
+      expect(r.cards.over.slice(0, 12), `seed ${r.seed}: card ticks over 28 mm (${r.cards.over.length})`).toEqual([]);
+    }
+  });
+
+  it("6. his hold itself: on every tick his drawer clears his hand over the glass with a fan of his there, the port's node is within 28 mm of sal_hold_L as drawn and turned as it is, and the drawn hold does go over the glass", () => {
+    for (let c = 0; c < HOME.length; c += 1) {
+      const r = reads[c]!;
+      console.log(`MEASURED seed ${r.seed}, the port's node against sal_hold_L on the ticks of the clearing: ${r.node.n} ticks, the most ${mm(r.node.most)} mm (${r.node.at}); its turn the most ${r.turn.most.toFixed(1)} degrees (${r.turn.at}); the drawn hold's top in each window ${r.top.map(mm).join(", ")} mm (his drawer's height over the glass ${mm(CLEAR_Y)}); ${r.firstLast.join("; ")}`);
+      expect(r.node.n, `seed ${r.seed}: ticks of the clearing with a fan of his there`).toBeGreaterThanOrEqual(HOME[c]!.nodeTicks);
+      for (const top of r.top) expect(top, `seed ${r.seed}: the drawn hold goes up to his drawer's height over the glass`).toBeGreaterThanOrEqual(CLEAR_Y);
+      expect(r.node.over.slice(0, 12), `seed ${r.seed}: ticks the node is over 28 mm off (${r.node.over.length})`).toEqual([]);
+      expect(r.turn.over.slice(0, 12), `seed ${r.seed}: ticks the node's turn is over ${HOME_TURN_DEG} degrees off (${r.turn.over.length})`).toEqual([]);
+    }
+  });
+
+  it("7. a roll he breaks over a cut sip: his drawer clears nothing under its plan, and the port lifts his hold nowhere over where it is drawn", () => {
+    for (let c = 0; c < HOME.length; c += 1) {
+      if (!HOME[c]!.roll) continue;
+      const r = reads[c]!;
+      console.log(`MEASURED seed ${r.seed}, the roll break over a cut sip: ${r.roll.n} ticks his plan names a clearing, the port's node over the drawn one by ${mm(r.roll.most)} mm at most (${r.roll.at})`);
+      expect(r.roll.n, `seed ${r.seed}: ticks of the roll break with a clearing named`).toBeGreaterThanOrEqual(40);
+      expect(r.roll.over.slice(0, 12), `seed ${r.seed}: ticks the port stands over 28 mm above his drawn hold (${r.roll.over.length})`).toEqual([]);
+    }
+  });
+
+  // NOT IN A REAL NIGHT (seeds 2, 5 and 1987, 30,000 ticks each): a fan in his hand through a deal of the draw
+  // that starts inside a cut sip's ease. The deal's reach takes his arm from the ease and the port, which reads
+  // the plan alone, would stand 161 to 218 mm off his drawn hold (MEASURED with no fan there, seed 1987 ticks
+  // 27984 to 28035; no card is in his left hand on those ticks). The deal's reach is the men's.
+  it.todo("8. a fan in his hand through a deal of the draw begun inside a cut sip's ease: the port within 28 mm of his drawn hold");
 });
