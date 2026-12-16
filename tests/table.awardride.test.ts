@@ -500,10 +500,15 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") made.back += `; STAMPED +${Number(t.data.mvKnown) - made.sent}: action "${String(t.data.mvAction)}" variant ${String(t.data.mvVariant)} since ${String(t.data.mvSince)} until ${String(t.data.mvUntil)}, alone ${String(t.data.mvAlone)}, cut ${String(t.data.mvCut)}`;
       }
       drawnNow.clear();
+      // A piece is read for 400 ticks. For a piece of a roll kind they are counted from the first tick of the action
+      // written on it when that is later than its sending (the men's builder, 2:26 PM MT Dec 16, 2026: a held roll
+      // stamped anew is sent 6600, his fresh break begins +248, and the read stopped at +400 with "in the grip 0
+      // ticks" for change he carries 109 ticks). It reads MORE ticks of such a piece, never fewer; no bar is changed.
+      const readFrom = (r: Row) => (Number.isFinite(r.stampSince) ? Math.max(r.sent, r.stampSince!) : r.sent);
       for (const r of rows.values()) {
         if (r.rest >= 0) continue;
         const t = list.find((x) => x && x.id === r.id);
-        if (!t || Number(t.data.mvFirst) !== r.first || t.data.mvSeat !== r.man || tick > r.sent + 400) { r.rest = tick; continue; }
+        if (!t || Number(t.data.mvFirst) !== r.first || t.data.mvSeat !== r.man || tick > readFrom(r) + 400) { r.rest = tick; continue; }
         // A roll the dealer breaks is out of the game when its world's way ends: it is not drawn from then.
         if (t.where === "away") { r.rest = shown; r.restOwner = String(t.owner); r.restSpot = String(moneySpotOf(t)); continue; }
         const sm = stepsOnMove(list, t);
