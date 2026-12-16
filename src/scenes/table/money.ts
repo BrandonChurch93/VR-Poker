@@ -521,6 +521,9 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
  * the pot's is touched: the pot holds what the game took and no more, so the money on the table stays the game's
  * count. Returns the worth sent. It is short of `stacks` where the extra was a roll the game broke: the roll's
  * change is in his pile already (`breakRoll`), and nothing more is his to get back (B8152, B8172).
+ * A PIECE WORTH MORE THAN THE EXTRA (a roll of five pushed where the round took two and the game paid them from
+ * his loose stacks, no roll broken) is still his whole and still lies past the line: it goes back whole
+ * (MEASURED before, seed 1, after the draw: the roll lay past his line 300 ticks on and for the rest of the hand).
  */
 export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): number => {
   let left = stacks;
@@ -530,10 +533,8 @@ export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
   const lying = moneyOf(things, seat)
     .filter((t) => t.where === "table" && t.heldBy === null && isPastTheLine([t.p[0], t.p[2]]))
     .sort((a, b) => stacksWorth(b) - stacksWorth(a) || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
-  for (const t of lying) {
-    if (left <= 0) break;
+  const send = (t: Thing): void => {
     const worth = stacksWorth(t);
-    if (worth > left) continue;
     if (t.kind === "roll") {
       const spot = moneySpots(seat).roll;
       const have = moneyOf(things, seat).filter((x) => x.kind === "roll" && x !== t && !lying.includes(x)).length;
@@ -548,8 +549,17 @@ export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
       sends.push({ t, to: [spot.at[0], spot.at[1]], q: qLying(spot.yaw) });
     }
     went.push(t);
-    left -= worth;
+    left = Math.max(0, left - worth);
     n++;
+  };
+  for (const t of lying) {
+    if (left <= 0) break;
+    if (stacksWorth(t) <= left) send(t);
+  }
+  // What is still owed back and lies there in a piece worth more than it: that piece, whole.
+  for (const t of lying) {
+    if (left <= 0) break;
+    if (!went.includes(t)) send(t);
   }
   // The highest goes first, as the pot's pieces do (`potTo`).
   const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
