@@ -213,8 +213,8 @@ export const absolutePaths = (html) => [...html.matchAll(/(?:src|href)="([^"]+)"
 
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".wasm": "application/wasm", ".glb": "model/gltf-binary", ".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".wav": "audio/wav", ".ktx2": "image/ktx2" };
 
-/** Serves a folder as a plain static site and remembers which files were asked for. */
-export const serve = (dir) =>
+/** Serves a plain static site. Only local fault-injection tests supply a body transform. */
+export const serve = (dir, { transformBody } = {}) =>
   new Promise((done, fail) => {
     const asked = new Map();
     const askedAt = new Map();
@@ -228,8 +228,9 @@ export const serve = (dir) =>
         res.writeHead(404).end("not found");
         return;
       }
-      const body = readFileSync(file);
       const name = relative(dir, file).split(sep).join("/");
+      const original = readFileSync(file);
+      const body = transformBody ? transformBody(name, original) : original;
       asked.set(name, body.length);
       if (!askedAt.has(name)) askedAt.set(name, Date.now());
       res.writeHead(200, { "content-type": types[extname(file).toLowerCase()] ?? "application/octet-stream", "content-length": body.length, "cache-control": "no-store" }).end(body);
