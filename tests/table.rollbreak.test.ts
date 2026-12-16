@@ -506,6 +506,82 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     });
   }
 
+  // 5g. THE DEALER'S HAND IS BUSY WITH ANOTHER ACTION ACROSS THE BREAK'S OLD LIMIT (the lead's B9197, Dec 16, 2026:
+  // "other-hand busy must not let the unpaid change depart alone before the fresh grip"; "keep pay order"). MEASURED
+  // before by the men's builder on 89dd6b2f01 with his chain (tests/table.awardride EVADE=150 HOLDROLL=1, seed 1987,
+  // the break on 6144): he let go +448, the roll was stamped anew on 6600 and taken by a real hand later, but the 5
+  // stacks of its change were written ALONE on 6745 (the break + 600) while the dealer was in "take the money" 6548 to
+  // 6848. Here, made: he lets go +448; the dealer is in "take the money" from +404 to +704, and then either begins
+  // his fresh "break a roll" on +704 or never does. The dealer's actions and their ticks are the test's own (the
+  // order of his payments is not the table's to change, and is not changed).
+  for (const COMES of [true, false] as const) {
+    it(`5g. he lets go +448, the dealer is in another action from +404 to +704 (across the break's 600), ${COMES ? "then begins his fresh action: the change is not written alone, it waits with the roll and comes with that action, after the roll; no lone flight" : "and never begins a fresh one: the roll and its change share ONE limit, 600 ticks from the new stamp, and are written alone on that tick (printed as OPEN, not a pass); nothing waits for ever"}; the counts are the game's`, () => {
+      const h = heldBreak();
+      const { world, man, roll, heldAt, F } = h;
+      takeAway.push(registerHandSteps(DEALER, inTheBreak));
+      const since = F + 3;
+      const LETS_GO = 448;
+      const BUSY_FROM = F + 404;
+      const BUSY_TO = F + 704;
+      let inHandPastOld = -1;
+      let boundsLeft = -1;
+      const got = follow(
+        h,
+        COMES ? 704 + LEN + 160 : LETS_GO + 120 + MOST + 240,
+        (stepped) => {
+          const u = Math.min(1, Math.max(0, (stepped - F - 7) / 5));
+          return { at: [heldAt[0] + 0.1 * u, heldAt[1], heldAt[2]], holds: stepped - F < LETS_GO };
+        },
+        (stepped) => {
+          if (stepped === since) man(ROLL_ACTION, since, since + LEN);
+          if (stepped === since + LEN) man("idle", since + LEN, BUSY_FROM);
+          if (stepped === BUSY_FROM) man("take the money", BUSY_FROM, BUSY_TO);
+          if (stepped === BUSY_TO) { if (COMES) man(ROLL_ACTION, BUSY_TO, BUSY_TO + LEN); else man("idle", BUSY_TO, BUSY_TO + 60000); }
+          if (COMES && stepped === BUSY_TO + LEN) man("idle", BUSY_TO + LEN, BUSY_TO + LEN + 6000);
+          // Two ticks past the break's old limit: where the change is, and whether a stack still carries that limit.
+          if (stepped === F + MOST + 2) {
+            const change = world.things.list.filter((t) => t && t.kind === "stack" && t.data.brokeAt === F);
+            inHandPastOld = change.filter((t) => t.where === "man" && t.data.mvWaitOut === undefined && t.data.mvAlone !== true).length;
+            boundsLeft = change.filter((t) => t.data.mvBound !== undefined).length;
+          }
+        },
+      );
+      const R = got.liesAt;
+      const touch2 = BUSY_TO + GRAB;
+      const letGo2 = BUSY_TO + SWAP;
+      const outs = got.change.map((t) => (t.data.mvWaitOut === undefined ? null : Number(t.data.mvWaitOut) - F));
+      const rollOut = roll.data.mvWaitOut === undefined ? null : Number(roll.data.mvWaitOut) - F;
+      console.log(`ROLLBREAK 5g (${COMES ? "the fresh action comes +704" : "no fresh action; OPEN, not a pass"}): miss written +${Number(roll.data.handOffMissed) - F}; his let go seen +${Number(roll.data.handOffLetGo) - F}; lies and stamped anew +${R - F}; the break's old limit +${MOST}: two ticks past it ${inHandPastOld} of ${got.change.length} stacks of the change still in the dealer's hand and not written alone, ${boundsLeft} still carry the break's limit; the change written alone: ${outs.map((x) => (x === null ? "no" : `+${x}`)).join(", ")}; the roll written alone: ${rollOut === null ? "no" : `+${rollOut} (${rollOut - (R - F)} ticks after the new stamp)`}; ${COMES ? `the fresh action's touch +${touch2 - F}, let go +${letGo2 - F}; the roll drawn riding from +${got.ridesFrom - F}, away from +${got.awayFrom - F}; ` : `the roll away from +${got.awayFrom - F}; `}the change first lying +${got.changeOutFirst - F}, in his piles ${inPiles(got.change)} of ${got.change.length}; ticks the roll moves with no hand at it ${got.lone.length}; ticks with the counts off ${got.off}`);
+      expect(got.off).toBe(0);
+      expect(Number(roll.data.handOffLetGo) - F).toBe(LETS_GO + 1);
+      expect(R).toBeGreaterThan(F + LETS_GO + 1);
+      expect(R).toBeLessThan(F + MOST);
+      // Past the break's old limit the change is still in his hand, not written alone, and carries no limit of the break.
+      expect([inHandPastOld, boundsLeft]).toEqual([WORTH, 0]);
+      expect([got.heldAgain, got.offered, got.stackLost]).toEqual([0, 0, 0]);
+      if (COMES) {
+        expect(outs).toEqual(got.change.map(() => null));
+        expect(rollOut).toBeNull();
+        expect(got.lone).toEqual([]);
+        expect(got.ridesFrom).toBeGreaterThanOrEqual(touch2);
+        expect(got.ridesFrom).toBeLessThanOrEqual(touch2 + 1);
+        expect(got.awayFrom).toBe(letGo2 + 1);
+        expect(got.changeOutFirst).toBeGreaterThan(letGo2);
+        expect(noSteps.size).toBe(0);
+      } else {
+        // ONE limit for both, 600 ticks from the new stamp: under 1200 from the break.
+        expect(rollOut).toBe(R - F + MOST);
+        expect(outs).toEqual(got.change.map(() => R - F + MOST));
+        expect(R - F + MOST).toBeLessThan(2 * MOST);
+        expect(got.lone.filter((t) => t <= R + MOST)).toEqual([]);
+        expect(got.awayFrom).toBeGreaterThan(R + MOST);
+      }
+      expect(inPiles(got.change)).toBe(WORTH);
+      expect(worthOf(moneyOf(world.things, "You"))).toBe(got.want.you);
+      expect(rollsLeft(world)).toEqual([1, 0]);
+    });
+  }
+
   it("5f. he carries the roll 1300 mm toward himself, past the table's edge, and lets it go there (B8982: 'check reach off-felt'): it comes to lie on the table by the table's own carry and let-go rules (MEASURED here: it does not reach the floor this way; a roll thrown to the floor is NOT shown), and only when it lies is it stamped anew; the fresh action takes it by hand (a made-up giver: the dealer's real arm at that place is not shown); no hand takes it anew; the counts are the game's", () => {
     const h = heldBreak();
     const { world, man, roll, heldAt, F } = h;
