@@ -312,6 +312,8 @@ export const DROP_IN = { overM: 0.012, uprightCos: 0.95 } as const;
 export const DROPPED_KINDS: readonly string[] = ["quarter", "peanut"];
 export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut", "quarter", "glass"];
 export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
+// Never put cash in THROWN_KINDS. Releasing it normally is how a player bets.
+const ownCash = (shape: ThingShape | null): boolean => shape?.owner === "You" && (shape.kind === "stack" || shape.kind === "roll");
 /** The pub dartboard's round face as the room draws it (src/scenes/room/layout.ts): middle, radius and face z. */
 const DARTBOARD_FACE: { at: Vec3; radius: number; faceZ: number } = (() => {
   const row = roomPlaces.find((p) => p.id === "dartboard") as { at?: readonly number[]; size?: readonly number[] } | undefined;
@@ -2312,10 +2314,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const at: Vec3 = [headAt[0] + d[0] * t, headAt[1] + d[1] * t, DARTBOARD_FACE.faceZ];
     return Math.hypot(at[0] - DARTBOARD_FACE.at[0], at[1] - DARTBOARD_FACE.at[1]) <= DARTBOARD_FACE.radius ? at : null;
   };
-  const thrownAt = (world: Readonly<World>, side: HandSide, h: Hand): { back: HandPose; step: Vec3 } | null => {
-    if (h.mode !== "carry") return null;
-    const shape = held(world, h);
-    if (!shape || !isThrown(shape)) return null;
+  const thrownAt = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape): { back: HandPose; step: Vec3 } | null => {
     if (shape.kind === "dart") {
       const boardAt = boardPointed();
       if (boardAt) {
@@ -2491,18 +2490,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     ]);
     return true;
   };
+  // Only start a wrist motion. The table still decides whether this thing flies and whom it hits.
+  const toss = (world: Readonly<World>, side: HandSide, h: Hand, shape: ThingShape): boolean => {
+    if (h.mode !== "carry" || h.stroke || h.sendTo || h.holds !== shape.id) return false;
+    const thrown = thrownAt(world, side, h, shape);
+    if (!thrown) return false;
+    h.mode = "reach";
+    play(h, [{ to: thrown.back, ticks: Math.max(ticks(0.2), reachTicks(h.p, thrown.back.p)), ease: "both" }, { ticks: ticks(0.05), throws: thrown.step }]);
+    return true;
+  };
   const release = (world: Readonly<World>, side: HandSide) => {
     const h = s[side];
     if (h.holds === null) return;
     if (h.stroke || h.sendTo) return;
     // the pose over the table's free place, where that is another than the pointer's (laidAtFree, above)
     askedNow = null;
-    const thrown = thrownAt(world, side, h);
-    if (thrown) {
-      h.mode = "reach";
-      play(h, [{ to: thrown.back, ticks: Math.max(ticks(0.2), reachTicks(h.p, thrown.back.p)), ease: "both" }, { ticks: ticks(0.05), throws: thrown.step }]);
-      return;
-    }
+    const shape = held(world, h);
+    if (shape && isThrown(shape) && toss(world, side, h, shape)) return;
     if (droppedIn(world, side, h)) return;
     // ON A TABLE WHOSE LET-GO TAKES THE PLACE THE HAND NAMES (the lead's B1950, 1: "the hand names the pointer's
     // place bare and makes no freePlace call; the table's let-go finds the free place"): a thing that goes by the
@@ -2872,7 +2876,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       else if (what === "lower") lift(side, -N.wheelMetresPerNotch);
       else if (what === "tip") {
         const aimedHeld = h.holds !== null ? held(world, h) : null;
-        if (event.shift && aimedHeld?.kind === "boombox") {
+        if (event.shift && aimedHeld && ownCash(aimedHeld)) {
+          // B9310: an explicit toss, not a put-down. A miss leaves the grip alone. A
+          // latched hand (Tab, blur) must first be picked up with a new mouse press.
+          if (s.button) toss(world, side, h, aimedHeld);
+        } else if (event.shift && aimedHeld?.kind === "boombox") {
           // Shift and T with the boombox in the hand is Eject (the lead's B9186; `eject`, above). The carrying
           // finger does not close: this press is no play and no stop.
           eject(world, side);
@@ -3201,10 +3209,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     if (h.mode === "carry" && h.holds !== null) next = heldClear(world, side, h, next, qSlerp(h.q, to.q, 0.22));
     // (a tool brought to a head gives way to the head at once: broughtAway)
     if (h.mode === "carry" && h.holds !== null) next = broughtAway(world, side, h, next, qSlerp(h.q, to.q, 0.22), top);
-    // A THING SAL SERVED STAYS ON THE ARM (SERVED): the wrist no farther from its shoulder than the arm as drawn,
+    // A THING SAL SERVED, OR CASH CARRIED TOWARD A MAN, STAYS ON THE ARM: the wrist no farther from its shoulder than the arm as drawn,
     // and brought back onto it no faster than a tick's top step (he sits back from a lean with it in his hand)
     h.pastArm = false;
-    if (HOVER.onArm && !BOUND.on && h.mode === "carry" && servedHeld(world, h) && dist(next, shoulderNow(side, c)) > ARM_FULL_M - 5e-7) {
+    if (HOVER.onArm && !BOUND.on && h.mode === "carry" && dist(next, shoulderNow(side, c)) > ARM_FULL_M - 5e-7 && (servedHeld(world, h) || ownCash(held(world, h)))) {
       const on = onArm(side, next);
       next = dist(on, h.p) <= top + 1e-9 ? on : add(h.p, scale(norm(sub(on, h.p)), top));
       h.pastArm = true;

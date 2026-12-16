@@ -44,6 +44,7 @@ At a desktop, the mouse hands:
 | Move the mouse | You start with the right hand. The left can pick up stacks or the roll if it is free and closer. Switching browser tabs stops a drag but keeps your grip. Press and hold again to carry the item. |
 | Press on a thing | The hand takes it. Keep the button down to carry it over the table. A press on the handle of the lamp's chain pulls it once (lean to it with E). A press on the peanuts in the bowl takes one peanut, F eats it; a press on the bowl's rim takes the bowl. |
 | Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. With the pointer on a man, a firecracker, a dart, a ball, a die, a peanut or a loose quarter is thrown at him when you let go; so is a glass at Sal. With the pointer on the dartboard, a held dart is thrown at that spot on the board when you let go. Stacks let go past the line are your bet. Your whole hand of cards let go past the line in a betting round is a fold. |
+| Toss cash to a man | Pick up one of your stacks or a money roll. Keep the mouse button down, aim at a man and press Shift+T. He keeps the whole amount if it hits him. It is not a bet. |
 | Wheel | Lifts and lowers what the hand holds. |
 | Shift and wheel | Turns what the hand holds: face down, facing you, facing the men, face up. |
 | Drag on empty space | Looks around from the seat. |
