@@ -466,3 +466,10 @@
 - Checks run one at a time from /tmp/wt/j3 at df7ad91d21e1; logs /dev/shm/b8022/reh/.
 - Sal's exchange: men said yes to one line at the end of pose() calling sal/built/swapreach.ts; table one no objection. MEASURED swap-cards.1: right hold 203 to 260 mm from the fan's cards on steps 11 and 25. Nothing built yet.
 - A time I wrote wrongly: two mails at 5:40 AM said "5:46 AM (clock read)"; the clock had read 5:40.
+
+## 5:59 AM Dec 16: rehearsal at cc0486fc7 (shop fair guard + men's cut sip joined), second round of checks running; Sal's exchange in work
+- Rehearsal scratch/whole-game-rehearsal-on-d: aa396eafd = merge shop 39fcf17dfb5b (fair guard alone); cc0486fc7 = merge men 1847d7440a (clean). tsc exit 0. Pushed.
+- MEASURED at df7ad91d21e1 (before those two), one process, /tmp/wt/j3: pass: table.backstamp 9, backbundle 2, backheld 3, extraonce 1, pricebatch 1, table.fine 2, men.salballtake 2, sound.finetaken 5, shop.take 3, shop.laststep 15, shop.buying-fair 6, shop.gags 133, shop.guard-salfree 7, scene.sal.played 7, men.salback 3, men.owedfirst 1 (288 s), table.topuppay 1, awardride seeds 5 and 11. Red: awardride seed 26 (known before the cut sip), shop.wiring 2 of 5 (the same on clean D), shop.guard 1 of 2 (baseline on D not read yet), men.salfine 2 of 3 (ENOENT of the table's models in the worktree: an artifact, linked since).
+- Second round (reh2.sh) at cc0486fc7: seed 26, the happenings of seeds 26 and 5 against aa396eafd and D, the four addresses, shop.guard on D.
+- B8580 read: Sal floor evidence for the 15 rows not built (4 actions, 7 acts, 4 answers), no register edits by me.
+- Sal's exchange (branch scratch/whole-game-salswap, not pushed): sal/swap.ts, table/salswap.ts and hooks written, tsc 0, not yet run. A headset: UNKNOWN.
