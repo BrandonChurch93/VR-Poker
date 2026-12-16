@@ -120,7 +120,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const deck = TIE.length ? tiedDeck(TIE) : Object.keys(GIVE).length ? givenDeck(GIVE) : null;
     // BYHANDS=1 (the lead's B8608, "the real controller"): the player's own hands play the night (the systems
     // of tests/table.extraonce) and on his first turn of hand 2 or later with nothing to call he pushes three
-    // stacks more than the round asks; the dealer slides them back.
+    // stacks more than the round asks (EXTRA: how many more); the dealer slides them back.
     const byHands = (): ReturnType<typeof createEngine> => {
       const e = createEngine({ seed, systems: makeSystems({ playerByHands: true }).systems });
       let pushed = false;
@@ -129,7 +129,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           override: (step, view, tries) => {
             if (pushed || tries > 0 || step.what !== "turn" || view.round !== "before_draw" || view.handNumber < 2 || view.toCallStacks !== 0) return undefined;
             pushed = true;
-            return { do: "push_stacks", stacks: view.betStacks + 3 };
+            return { do: "push_stacks", stacks: view.betStacks + Number(process.env.EXTRA ?? 3) };
           },
         }),
       );
