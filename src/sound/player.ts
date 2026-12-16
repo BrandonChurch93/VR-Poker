@@ -742,6 +742,20 @@ export const createPlayer = ({ audio, loader, config, clock, guard = true, table
       }
     }
     if (begin(row, late ? lateTicks : 0)) return;
+    // PAST ITS OWN END, AND NOT HERE (the lead's B9252, Dec 16, 2026: leaving and returning). Its file is not decoded,
+    // and by the length the list gives it the night is already at or past its end: nothing of it can sound. It is
+    // counted as `begin` counts it when the file is here, and it is not held and its file is not asked for. Seen
+    // where the player left a night and came back: the log is read again from its first row, and before this every
+    // piece of music that had ended (283 s of it) and every line said before were fetched or decoded again in that
+    // one frame, to play nothing (tests/livesound.return.test.ts). A loop has no end and is held as before.
+    if (!row.loop) {
+      const seconds = loader.pieces(row.id)[pieceIndexOf(row)]?.seconds ?? 0;
+      const behind = ((row.offsetTicks + (late ? lateTicks : 0)) / clock.tickHz) * row.rate;
+      if (seconds > 0 && behind >= seconds) {
+        countLate(row, "past the file's end", behind, null);
+        return;
+      }
+    }
     // A loop, a piece of music or a line whose file is on its way, or is fetched and not decoded, is
     // held and started when it is here: a loop or a piece of music at the place in the file the night has
     // come to by then; a line at its own first sample (the trial of B3745 (2), see `begin`).
