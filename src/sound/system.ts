@@ -761,14 +761,68 @@ export const stepGlassDown = (world: World, ctx: Ctx): SoundEvent[] => {
   return out;
 };
 
+// ---- the dealer's knuckles calling the ante, where they are drawn down (the lead's B9192, Dec 16, 2026) ----
+// The row of MARK_SOUNDS above says THAT the second way of "call the ante" is heard (table.knock at Sal's seat; the
+// piece holds both raps). WHEN: MEASURED, night.first of seed 2, the puppet's one `knock` mark wrote TWO rows a call,
+// at +13 ticks of the action (step 3 drawn) and again at +88 (step 22, his palm opening): the men lengthen the action
+// from 24 ticks to the performance's 160 while it runs, and the mark at 0.55 of it falls due on each length. Neither
+// is a rap drawn. His body's own record holds the pose `rap_down` first on step 7 of sal.action.call-the-ante.2
+// (src/scenes/sal/built/record.seated.film.json; tests/sound.anterap.test.ts holds the number equal to the record).
+// The row waits, as his check's does, for
+//   that performance drawn of him, on or past that step   table.knock at his seat, that tick, once
+//   another performance drawn before it (he was cut)       NO ROW: the knuckles never came down
+// Held so in a night with a clock; a made world (no clock) hears the mark as it did.
+
+/** Sal's rap calling the ante: the action and its way, the performance drawn for it, and the first step its record holds `rap_down` on. */
+export const SAL_ANTE_RAP = { action: "call the ante", variant: 1, clip: "sal.action.call-the-ante.2", step: 7, id: "table.knock" } as const;
+/** The ante's call that waits for the knuckles, or the one last answered (`done`), by the log. */
+const anteWait = new WeakMap<object, { since: number; done: boolean }>();
+const anteDrawn = (world: World, ctx: Ctx, table: readonly MarkSound[]): boolean =>
+  stepTicksOf(ctx) > 0 && !!world.men?.Sal && table.some((row) => row.action === SAL_ANTE_RAP.action && row.id === SAL_ANTE_RAP.id);
+
+/** Called once a tick, after the men have stepped. Returns the rows it wrote. */
+export const stepAnteRap = (world: World, ctx: Ctx): SoundEvent[] => {
+  const out: SoundEvent[] = [];
+  const k = stepTicksOf(ctx);
+  const sal = world.men?.Sal;
+  if (k <= 0 || !sal) return out;
+  const log = world.sound.events;
+  let wait = anteWait.get(log);
+  if (sal.action === SAL_ANTE_RAP.action && sal.variant === SAL_ANTE_RAP.variant && sal.actionSince <= world.tick && wait?.since !== sal.actionSince) {
+    wait = { since: sal.actionSince, done: false };
+    anteWait.set(log, wait);
+  }
+  if (!wait || wait.done) return out;
+  // A clock gone back under a waiting call (the log of another night): dropped.
+  if (world.tick < wait.since) {
+    anteWait.delete(log);
+    return out;
+  }
+  const now = performanceAt(sal, world.tick, k, CHECK_DRAWN.Sal!.names);
+  if (now.name !== SAL_ANTE_RAP.clip) {
+    // One puppet step for the performance to be the one drawn; after it another is drawn: he was cut, no row.
+    if (world.tick > wait.since + k) wait.done = true;
+    return out;
+  }
+  if (now.step < SAL_ANTE_RAP.step) return out;
+  wait.done = true;
+  const row = sounding(world, ctx, { id: SAL_ANTE_RAP.id, source: "seat:Sal", force: TUNING.plainForce });
+  if (row) out.push(row);
+  return out;
+};
+
 const stepMarks = (world: World, ctx: Ctx, table: readonly MarkSound[]) => {
   // The glass set down is the drawn glass's where there is one (stepGlassDown, above): his mark's row is not written too.
   const drawn = table.some((row) => row.id === GLASS_DOWN && row.action === "sip");
+  // The ante's rap is the drawn knuckles' in a night with a clock (stepAnteRap, above): the same.
+  const ante = anteDrawn(world, ctx, table);
   for (const s of soundsOfMarks(world, table, ctx.clock ? Math.max(1, Math.round(ctx.clock.tickHz / ctx.clock.puppetStepHz)) : STEP_TICKS)) {
     if (drawn && s.id === GLASS_DOWN && typeof s.source === "string" && s.source.startsWith("seat:") && glassDrawnFor(world, ctx, s.source.slice(5))) continue;
+    if (ante && s.id === SAL_ANTE_RAP.id && s.source === "seat:Sal" && world.men.Sal.action === SAL_ANTE_RAP.action) continue;
     sounding(world, ctx, s);
   }
   if (drawn) stepGlassDown(world, ctx);
+  if (ante) stepAnteRap(world, ctx);
 };
 
 export interface SoundSystemOptions {

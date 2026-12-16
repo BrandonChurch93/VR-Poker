@@ -198,7 +198,15 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
   // body's file has the glass back. NEW, the sips cut with the glass in the hand, walked home and until now set down
   // in silence: Sal 4 (ticks 5064 26372 35800 60896); silent Sal 2 (11452 52016), Vince 2 (24404 67236), Donnie 1
   // (31048). tests/sound.sipdown.test.ts holds the cause sip by sip (the silent night to tick 32,000).
-  it("seed 2: the list read ends in tick 70,585 with 3,031 sound rows; silent lengths in tick 67,217 with 2,911; the tell draws three times, tell by tell; the cut sips' glasses are heard; each says which in its first line and in its kept take, under two names", async () => {
+  //
+  // THE ANTE'S RAP WHERE THE KNUCKLES ARE DRAWN DOWN (the same builder and day, B9192; stepAnteRap of the same file):
+  // 3,027 not 3,031 and 2,907 not 2,911; both end ticks the same. MEASURED the same way: only table.knock at Sal's
+  // seat differs. Each of the 4 calls of the ante's second way had TWO rows, 13 and 88 ticks into the action (the one
+  // puppet mark, due on the action's first length and again on the length it is stretched to); now ONE, 28 ticks in,
+  // on step 7 of the performance drawn. Gone 8 (ticks 8865 8940 29157 29232 44117 44192 57949 58024; silent 8441 8516
+  // 26525 26600 40917 40992 54901 54976), new 4 (8880 29172 44132 57964; silent 8456 26540 40932 54916).
+  // tests/sound.anterap.test.ts holds the cause.
+  it("seed 2: the list read ends in tick 70,585 with 3,027 sound rows; silent lengths in tick 67,217 with 2,907; the tell draws three times, tell by tell; the cut sips' glasses are heard; each says which in its first line and in its kept take, under two names", async () => {
     const [list, silent] = await Promise.all([tool(), tool("--silent-lengths")]);
     const first = (out: string) => out.split("\n")[0];
     expect(first(list)).toContain("NIGHT OF SEED 2, THE LIST READ");
@@ -212,8 +220,8 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
     // The kept takes: two files, so one way never overwrites the other; each carries how its lines were timed.
     const a = JSON.parse(readFileSync(join(dir, "night.first.s2.take.json"), "utf8")) as { endedAt: number; over: boolean; linesTimed: string; linesTimedFromList: number; lines: number; sound: { kind: string; key: string | null; id: string; tick: number; action?: string; source?: string }[] };
     const b = JSON.parse(readFileSync(join(dir, "night.first.s2.silent.take.json"), "utf8")) as typeof a;
-    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 3031 });
-    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67217, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2911 });
+    expect({ endedAt: a.endedAt, over: a.over, linesTimed: a.linesTimed, linesTimedFromList: a.linesTimedFromList, lines: a.lines, rows: a.sound.length }).toEqual({ endedAt: 70585, over: true, linesTimed: "the list read", linesTimedFromList: timedOnDisk, lines: lines.length, rows: 3027 });
+    expect({ endedAt: b.endedAt, over: b.over, linesTimed: b.linesTimed, linesTimedFromList: b.linesTimedFromList, lines: b.lines, rows: b.sound.length }).toEqual({ endedAt: 67217, over: true, linesTimed: "silent lengths", linesTimedFromList: 0, lines: lines.length, rows: 2907 });
     const speech = (t: typeof a) => t.sound.filter(s => s.kind === "line" && !s.key?.startsWith("wordless:"));
     expect([speech(a).length, speech(b).length]).toEqual([396, 387]);
     expect(a.sound.filter(s => s.key?.startsWith("wordless:")).map(s => s.id)).toEqual(["F1.23", "F1.18", "F1.16", "F1.23", "F1.16", "F1.22"]);
@@ -267,7 +275,15 @@ describe("sound:nightguard makes the page's night by default, and Node's old nig
       for (const row of cut) expect(rows, row).toContain(row);
     }
     expect([bySeat(glasses(a)), bySeat(glasses(b))]).toEqual([[3 + 4, 4, 14], [2 + 2, 3 + 2, 8 + 1]]);
-    expect([3038 - goneList.length + cutList.length, 2916 - goneSilent.length + cutSilent.length]).toEqual([a.sound.length, b.sound.length]);
+    // THE ANTE'S RAP (B9192): each call of the second way is one table.knock at Sal's seat, 28 ticks after the action
+    // began (step 7 drawn), where the takes before had two, 13 and 88 ticks after it: 4 rows fewer each way.
+    const anteList = [8880, 29172, 44132, 57964];
+    const anteSilent = [8456, 26540, 40932, 54916];
+    for (const [t, antes] of [[a, anteList], [b, anteSilent]] as const) {
+      const salKnocks = new Set(t.sound.filter(s => s.id === "table.knock" && s.action === "play" && s.source === "seat:Sal").map(s => s.tick));
+      for (const tick of antes) expect([tick - 15, tick, tick + 60].map(at => salKnocks.has(at)), `the ante's rap of tick ${tick}`).toEqual([false, true, false]);
+    }
+    expect([3038 - goneList.length + cutList.length - anteList.length, 2916 - goneSilent.length + cutSilent.length - anteSilent.length]).toEqual([a.sound.length, b.sound.length]);
     expect([a.sound.filter(s => s.id === "cigar.draw").length, b.sound.filter(s => s.id === "cigar.draw").length]).toEqual([78 - goneList.length, 72 - goneSilent.length]);
   }, 240_000);
 });

@@ -10,7 +10,8 @@
 //      of a man's: exactly one table.knock at his seat, on the first tick the performance drawn of him (his own
 //      `performanceAt`) is his check on or past its landing step, and none before it. Before stepKnock the row was
 //      written on the game's `move`, ahead of the hand, every check. The night's table.knock rows are what they
-//      were (18), none doubled. (Sal's knock is cut after step 9 of 29: one rap is drawn, and one row is written.)
+//      were but for the ante's rap (17; B9192), none doubled. (Sal's knock is cut after step 9 of 29: one rap is
+//      drawn, and one row is written.)
 //   3. The sound stepped alone on a man set by hand: a `knock` that runs to its landing step is one row on that tick;
 //      one cut before it, and a check no `knock` takes up, is NO row.
 //
@@ -112,7 +113,9 @@ describe("a man's check sounds once, on the step the hand drawn of him comes dow
       expect(seen.has(key), `table.knock twice at ${key}`).toBe(false);
       seen.add(key);
     }
-    expect(knocks.length).toBe(18);
+    // 17, not the 18 of 2eafc89b0: the one call of the ante's second way in these ticks (tick 8,428) had two rows, on
+    // the puppet's mark and on the mark again, and has one, where the knuckles are drawn down (B9192; tests/sound.anterap).
+    expect(knocks.length).toBe(17);
     console.log(`MEASURED seed 2: ${checks.length} checks of the three men, each one table.knock on the drawn hand's step: ${checks.map((c) => `${c.man} ${c.name.replace(/^.*action\./, "")} +${c.down === null ? "never" : c.down - c.since} (action from ${c.since} to ${c.until})`).join(", ")}; table.knock rows of the night: ${knocks.length}`);
   });
 

@@ -11,14 +11,18 @@
 // WHAT IS ASKED: by the rule alone, the five rows and the happening's row; and in two played nights (night.first,
 // seeds 2 and 5, each to its end), tick by tick, each such mark of the men's own engine and each `keys_matched` of the
 // game is one play of its sound on that tick at that man's seat, the nudge's second rap and the ante's other two ways
-// start none. Each of the six is reached in one of the two nights (seed 2 has no stacks taken back; seed 5 has).
+// start none (the ante's rap: on the step the knuckles are drawn down, not on the mark; B9192, tests/sound.anterap). Each of the six is reached in one of the two nights (seed 2 has no stacks taken back; seed 5 has).
 //
 // WHAT THIS DOES NOT SHOW: the page, a speaker, how it sounds. MEASURED in Node; a real headset: UNKNOWN.
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import type { World } from "../src/core/world";
+import { performanceAt } from "../src/scenes/sal/built/played";
+import salSeconds from "../src/scenes/sal/built/seconds.json";
 import { actionMarks, MEN } from "../src/scenes/sal/puppet/api";
-import { MARK_SOUNDS, soundOfHappening } from "../src/sound/system";
+import { MARK_SOUNDS, SAL_ANTE_RAP, soundOfHappening, STEP_TICKS } from "../src/sound/system";
+
+const SAL_NAMES = new Set(Object.keys(salSeconds.steps));
 
 const FIVE = [
   { action: "take stacks back", mark: "grab", id: "money.handle" },
@@ -45,6 +49,7 @@ describe("five more actions of the men and the keys matched", () => {
       const world = night.engine.world as World;
       const want: { tick: number; id: string; source: string; why: string }[] = [];
       const none: { tick: number; id: string; source: string; why: string }[] = [];
+      let anteHeard = -1;
       for (let n = 0; n < 130_000 && !world.game.over; n++) {
         const tick = world.tick;
         night.engine.step(1);
@@ -61,7 +66,16 @@ describe("five more actions of the men and the keys matched", () => {
             if (knocks[0]!.tick === tick) want.push({ tick, id: "table.knock", source, why: "nudge" });
             if (knocks[1]!.tick === tick) none.push({ tick, id: "table.knock", source, why: "the nudge's second rap" });
           } else if (now.action === "call the ante") {
-            for (const m of marks) if (m.mark === "knock" && m.tick === tick) (now.variant === 1 ? want : none).push({ tick, id: "table.knock", source, why: `call the ante, way ${now.variant}` });
+            // The ante's rap is heard where the knuckles are drawn down (B9192, Dec 16, 2026; stepAnteRap of
+            // src/sound/system.ts): the first tick the performance drawn of him is the second way's on or past its
+            // step 7, once a call. The puppet's `knock` mark starts none, in any of the three ways.
+            for (const m of marks) if (m.mark === "knock" && m.tick === tick) none.push({ tick, id: "table.knock", source, why: `the ante's mark, way ${now.variant}` });
+            const drawn = performanceAt(now, tick, STEP_TICKS, SAL_NAMES);
+            if (now.variant === 1 && now.actionSince <= tick && anteHeard !== now.actionSince && drawn.name === SAL_ANTE_RAP.clip && drawn.step >= SAL_ANTE_RAP.step) {
+              anteHeard = now.actionSince;
+              expect(tick - now.actionSince, `seed ${seed}: the ante of tick ${now.actionSince}`).toBe(SAL_ANTE_RAP.step * STEP_TICKS);
+              want.push({ tick, id: "table.knock", source, why: `call the ante, way ${now.variant}` });
+            }
           } else if (now.action === "shoot his cuffs" && man === "Vince") {
             if (tick === now.actionSince + Math.round(0.25 * (now.actionUntil - now.actionSince))) want.push({ tick, id: "cloth.leather", source, why: "shoot his cuffs" });
           }
