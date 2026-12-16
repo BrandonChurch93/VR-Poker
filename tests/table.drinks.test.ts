@@ -71,7 +71,11 @@ const wristFrom = (id: string, item: string | null, side: HandSide, q: Quat, of:
 };
 const add = (a: Readonly<Vec3>, b: Readonly<Vec3>): Vec3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 const middleOf = (t: Thing): Vec3 => [t.p[0], t.p[1], t.p[2]];
-const acts = (n: Night, cue?: string) => n.rows.filter((r) => r.h.what === "activity" && (cue === undefined || r.h.cue === cue));
+// RESTATED Dec 15, 2026 by the table's first builder (the lead's B8053, B8063): the hand's taking of the whiskey
+// bottle and of a sealed beer of the case now say their own rows (acts.ts: cue "bottle.pickup", cue "beer.take"). They are
+// no rows of the drinking and are not counted here; tests/table.breaks and tests/table.beercap read them.
+const TAKINGS: readonly unknown[] = ["bottle.pickup", "beer.take"];
+const acts = (n: Night, cue?: string) => n.rows.filter((r) => r.h.what === "activity" && !TAKINGS.includes(r.h.cue) && (cue === undefined || r.h.cue === cue));
 
 describe("the player drinks (B8051)", () => {
   it("a glass at his mouth: one sip on the first tick drink goes in, at his mouth, on You; what left the glass is drunk and nothing is wet; held there and leant further, no second row; lowered and brought back, a second sip", () => {

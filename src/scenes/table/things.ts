@@ -21,6 +21,7 @@ import type { Quat, Thing, ThingHappening, ThingsSlice, Vec3 } from "../../core/
 import { CRATE, LINE, REST_CLEAR_M, ROOM, SEATS, SIDE_TABLE, TABLE, placeOf, type Box } from "./layout";
 import { KINDS, hasKind, kindOf, plainRadius, qAxis, qLying, qMul, qOnItsSide, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { hyp2, hyp3 } from "./hyp";
+import { dieSnap } from "./dieface";
 
 export const SIM = {
   gravity: 9.81,
@@ -1229,6 +1230,55 @@ const sayImpact = (
     t.data[onKey] = on;
   }
   say(things, { what, id: t.id, at, speed, on });
+  splashOn(things, t, at, speed, on);
+  breakOn(things, t, at, speed, on, tick);
+};
+/**
+ * A DRINK THROWN AT A MAN (the lead's B8064, Dec 15, 2026: "a thrown drink can hit a man, splash"). A glass
+ * with drink in it that is said to hit a man at SPLASH.mps or faster loses all of it on him: one "spill" row
+ * on that tick, as a glass that goes over says it (`speed` the share it held, 0 to 1), `at` the hit's place,
+ * `on` the man's name; `data.fill` 0. An empty glass says none. What a glass loses by leaning is the pours'.
+ */
+export const SPLASH = { mps: 1 } as const;
+const splashOn = (things: ThingsSlice, t: Thing, at: Vec3, speed: number, on: string) => {
+  if (t.kind !== "glass" || !BREAK_NOT.has(on) || on === "You" || !(speed >= SPLASH.mps)) return;
+  const fill = t.data.fill;
+  if (typeof fill !== "number" || !Number.isFinite(fill) || !(fill > 0)) return;
+  say(things, { what: "spill", id: t.id, at: [at[0], at[1], at[2]], speed: Math.min(1, fill), on });
+  t.data.fill = 0;
+};
+/**
+ * WHAT BREAKS (the lead's B8053, batch 5, Dec 15, 2026: "glass.smash and bottle.smash on sufficiently hard
+ * drops, cleanup and replacement"; the sound's B234: "where the glass lands; a tumbler breaks", "the whiskey
+ * bottle breaks on the floor or a wall"). A glass, a whiskey bottle or a beer bottle that is said to have hit
+ * or landed at `hardMps` or faster on what is hard (the floor, a wall, the side table, the crate, another
+ * thing), or at `softMps` or faster on the felt or the rail, is broken: `data.broken` true, `data.brokeTick`,
+ * its drink gone (`data.fill` 0, and no "spill" row), and one row on that tick, after the hit's or landing's
+ * own row and at its place: what "activity", cue "glass.smash" for a glass, "bottle.smash" for the whiskey
+ * bottle, "beer.smash" for a beer bottle, `on` what it broke on. On a man nothing breaks (it goes off him and
+ * breaks where it comes down, if it comes down hard). What is done with a broken thing: acts.ts, stepBroken.
+ * The speeds: a fall from the felt's height to the floor is 3.8 m/s (the root of 2 x 9.81 x 0.74).
+ */
+export const BREAK = { hardMps: 2.5, softMps: 4.5 } as const;
+const BREAK_CUE: Record<string, string> = { glass: "glass.smash", whiskey_bottle: "bottle.smash", beer_bottle: "beer.smash" };
+const BREAK_SOFT: ReadonlySet<string> = new Set(["felt", "rail"]);
+const BREAK_NOT: ReadonlySet<string> = new Set(["Sal", "Vince", "Donnie", "You"]);
+const BREAK_GROUNDS: ReadonlySet<string> = new Set(["felt", "rail", "side table", "crate", "floor", "wall"]);
+const BREAK_HARD_KINDS: ReadonlySet<string> = new Set(["glass", "whiskey_bottle", "beer_bottle", "ashtray", "beer_case", "peanut_bowl", "tonic", "lighter", "keys", "bottle_opener", "camera", "die"]);
+const breakOn = (things: ThingsSlice, t: Thing, at: Vec3, speed: number, on: string, tick?: number) => {
+  const cue = BREAK_CUE[t.kind];
+  if (cue === undefined || t.data.broken === true || BREAK_NOT.has(on) || !Number.isFinite(speed)) return;
+  // Against another thing: only one that is hard itself (a thrown stack of bills breaks no glass).
+  if (!BREAK_GROUNDS.has(on)) {
+    const other = things.list.find((g) => g && g.id === on);
+    if (other && !BREAK_HARD_KINDS.has(other.kind)) return;
+  }
+  if (!(speed >= (BREAK_SOFT.has(on) ? BREAK.softMps : BREAK.hardMps))) return;
+  t.data.broken = true;
+  if (tick !== undefined && Number.isFinite(tick)) t.data.brokeTick = tick;
+  t.data.brokeOn = on;
+  t.data.fill = 0;
+  say(things, { what: "activity", cue, id: t.id, at: [at[0], at[1], at[2]], speed, on });
 };
 const q3 = (p: Vec3): Vec3 => [p[0], p[1], p[2]];
 
@@ -1677,8 +1727,27 @@ const settleTurn = (t: Thing, kind: Kind) => {
     t.data.faceUp = faceUp;
     t.q = qLying(yaw, faceUp);
   } else if (kind.tips && tipped(t)) t.q = qOnItsSide(yaw);
+  // A die lies on the face that was nearest down, turned about the upright as it was (dieface.ts; B8051).
+  else if (t.kind === "die") t.q = dieSnap(t.q);
   else t.q = qLying(yaw, true);
   t.w = [0, 0, 0];
+};
+/**
+ * A THROWN DIE TUMBLES ON OVER THE FELT (the lead's B8051, Dec 15, 2026: "functional dice settling/face read
+ * with real dice"). Before this every spinning thing was laid flat on the tick it first touched: a die showed
+ * the face it touched with. A die a hand threw (`data.thrown`, dice.ts) that slides faster than
+ * DIE_ROLL.speed rolls as it goes, over its leading edge at the rate of its speed over its half, keeping what
+ * turn about the upright it came with; slower than that it is laid flat on the face nearest down. A die that
+ * was not thrown (pushed, jolted, served) slides flat as before and keeps its face.
+ */
+export const DIE_ROLL = { speed: 0.12 } as const;
+const rollDie = (t: Thing, kind: Kind, speed: number, h: number): boolean => {
+  if (t.kind !== "die" || t.data.thrown !== true || !(speed > DIE_ROLL.speed)) return false;
+  const r = kind.size[1] / 2;
+  t.w = sanitizeSpin([t.v[2] / r, t.w[1], -t.v[0] / r]);
+  const wn = hyp3(t.w[0], t.w[1], t.w[2]);
+  if (wn > 0) t.q = qUnit(qMul(qAxis([t.w[0] / wn, t.w[1] / wn, t.w[2] / wn], wn * h), t.q));
+  return true;
 };
 
 const isBadPos = (p: unknown): boolean =>
@@ -2463,7 +2532,9 @@ const stepOne = (things: ThingsSlice, t: Thing, h: number, tick: number | undefi
       t.v[0] *= keep;
       t.v[2] *= keep;
     }
-    if (t.w[0] !== 0 || t.w[1] !== 0 || t.w[2] !== 0 || t.kind === "card") settleTurn(t, kind);
+    if (rollDie(t, kind, speed, h)) {
+      // (dice.ts: it tumbles on until it is slow.)
+    } else if (t.w[0] !== 0 || t.w[1] !== 0 || t.w[2] !== 0 || t.kind === "card") settleTurn(t, kind);
     const slip = slipOffRail(t, kind);
     if (slip) {
       const inward = t.v[0] * slip[0] + t.v[2] * slip[1];

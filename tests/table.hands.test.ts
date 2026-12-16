@@ -197,15 +197,18 @@ describe("placing a thing back", () => {
     const glass = thingById(n.things, "glass.Donnie")!;
     const home = homeOf(n.things, glass)!;
     expect(Math.hypot(home.at[0] - glass.p[0], home.at[1] - glass.p[2])).toBeLessThan(1e-9);
-    // Thrown at the far wall.
+    // Let go from a still hand 60 mm over the floor. (RESTATED Dec 15, 2026, with the lead's B8053, batch 5: this
+    // row threw the glass at the far wall to get it onto the floor. A glass that meets the wall or the floor
+    // at 2.5 m/s or faster now breaks and is brought back whole 3 s later by the table itself
+    // (tests/table.breaks). What this row asks, that a whole glass stays where it fell until someone places it
+    // back and then comes through a man's hand, is asked of a glass that did not break.)
     setHand(n.world, "right", [glass.p[0], glass.p[1], glass.p[2]], glass.id);
     n.step(2);
-    setHand(n.world, "right", [0.5, 1.3, 1.2], glass.id);
-    n.step(2);
-    setHand(n.world, "right", [0.56, 1.32, 1.3], glass.id);
-    n.step(1);
-    setHand(n.world, "right", [0.62, 1.34, 1.4], null);
+    setHand(n.world, "right", [0.56, halfOf(glass) + 0.06, 1.3], glass.id);
+    n.step(12);
+    setHand(n.world, "right", [0.56, halfOf(glass) + 0.06, 1.3], null);
     for (let i = 0; i < 900 && !glass.asleep; i++) n.step(1);
+    expect(glass.data.broken, "it did not break").toBeUndefined();
     expect(glass.asleep).toBe(true);
     expect(glass.where).toBe("floor");
     const lay: Vec3 = [glass.p[0], glass.p[1], glass.p[2]];

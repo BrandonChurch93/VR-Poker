@@ -145,6 +145,12 @@ export const AHEAD_IN_AIR = { on: true };
 
 const KINDS_LET_GO: ReadonlySet<string> = new Set(["roll", "keys", "house_card", "ranking_card", "glass"]);
 /** The things of B1295 (3): the roll, the keys, the two cards of words, and the player's own glass. */
+/**
+ * A glass let go this fast or faster is thrown, metres a second (B8064). The speed is the hand's mean over its
+ * last HAND.throwTicks ticks. The lead's bar of let-goes (tests/table.letgo) reads a hand at 2.6 m/s as a
+ * let-go, and that stands; the scripted hand's toss is 1.15 to 1.3 m/s.
+ */
+export const GLASS_THROW = { mps: 3 } as const;
 export const isLetGoThing = (t: Thing): boolean => Boolean(t && KINDS_LET_GO.has(t.kind) && (t.kind !== "glass" || t.owner === "You"));
 
 export type Home = { at: Flat; q: Quat } | null;
@@ -2136,6 +2142,13 @@ const goHomeUnlet = (things: ThingsSlice, t: Thing, why: string | null, home: Ho
  */
 export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Home, clock: ClockNumbers = clockNumbers(), heads?: HeadsSaid): boolean => {
   if (!isLetGoThing(t)) return false;
+  // A GLASS THROWN ON PURPOSE FLIES (the lead's B8064, Dec 15, 2026: "keep glass gentle set-down but supersede
+  // B3359 for a deliberate fast throw, so a thrown drink can hit a man, splash, break"). Let go by a hand whose
+  // mean speed over its last ticks (queries.ts, throwOf) is GLASS_THROW.mps or more, the glass is none of the
+  // let-go things on this let-go: the caller lets it fly as any thing (queries.ts, release, dropFree). Slower,
+  // it is stood on the felt as before. A hand the source lost lets go with no speed (index.ts), so a glass in
+  // it is stood down.
+  if (t.kind === "glass" && hyp3(v[0], v[1], v[2]) >= GLASS_THROW.mps) return false;
   t.data.letGo = true;
   t.data.letGoTries = 0;
   if ("letGoRule" in t.data) delete t.data.letGoRule;
