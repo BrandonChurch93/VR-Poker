@@ -1706,11 +1706,21 @@ export const wayFromOf = (t: Readonly<Thing>): { seat: SeatName; i: number; n: n
  * 164 of 887 and 316 of 1,717, Donnie 47 of 738, 54 of 753 and 88 of 1,092, Vince 0, 0 and 1 of 1,530; the
  * most 95.5, 113.7 and 130.4.
  */
-export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>, share: number, lying: Quat, open = false, things?: readonly Thing[] | null): Pose => {
+export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>, share: number, lying: Quat, open = false, things?: readonly Thing[] | null, fromYaw?: number): Pose => {
   const s = Math.min(1, Math.max(0, share));
   if (s <= 0) return base;
   const p: Vec3 = [base.p[0] + (inHand.p[0] - worldHand[0]) * s, base.p[1] + (inHand.p[1] - worldHand[1]) * s, base.p[2] + (inHand.p[2] - worldHand[2]) * s];
-  const round = faceTurnOf(lying, inHand.q, open)?.twist;
+  // Which way round: as a card that lies as the PATH started (`fromYaw`: the row's lying turn, turned about the
+  // upright to the yaw the path began at) would go to the hand. A card that leaves a fan as the world has it
+  // lies as his row does, and this is the row's own way round, as before. One let go lying another way (Sal's
+  // own exchange lets a card go at yaw 0, a half turn from his row) went round by the row's all the same: its
+  // short turn about its normal (9, -2, -25 degrees) was read a whole turn on (369, 358, 333), and where it
+  // sat on the cut it went from the one to the other between two ticks. MEASURED on the join's 2564350c0270,
+  // seed 2, rough, as drawn: card.51 32.1 to 30.0 degrees a tick for 12 ticks, card.10 37.8 and card.37 57.0
+  // on the tick of the flip (the lead's B8738, Dec 16, 2026).
+  const off = typeof fromYaw === "number" && Number.isFinite(fromYaw) ? Math.atan2(Math.sin(fromYaw - yawOf(lying)), Math.cos(fromYaw - yawOf(lying))) : 0;
+  const turned = Math.abs(off) < 1e-6 ? lying : qMul(qAxis([0, 1, 0], off), lying);
+  const round = faceTurnOf(turned, inHand.q, open)?.twist;
   const q = qWayTurn(base.q, inHand.q, s, WAY_TURN_STEPS, open, WAY_TURN_DEGREES, round);
   if (things) {
     const up = heldUpOver(p[0], p[2], q, things);
