@@ -10,7 +10,7 @@ import { carriedGlassOf } from "../src/scenes/table/glasshold";
 import { VINCE_BOWL } from "../src/scenes/table/vincebowl";
 
 const clock = clockNumbers();
-const fixture = (jacket: boolean) => {
+const fixture = (jacket: boolean, endTick = 74128) => {
   const world = emptyWorld(config, 1987);
   const ctx: Ctx = { config, random: createRandom(1987), clock };
   system.init(world, ctx);
@@ -23,7 +23,7 @@ const fixture = (jacket: boolean) => {
   const step = () => {
     const t = world.tick;
     if (t === 74077) world.talk.speaking = [{ speaker: "Vince", what: "line", lineId: "E4.08",
-      momentId: "E4.m02", startTick: 74076, endTick: 74128, cutTick: null }];
+      momentId: "E4.m02", startTick: 74076, endTick, cutTick: null }];
     system.step(world, stillInputs(t, config), t, ctx);
     if (t === 74079) Object.assign(man, { action: "idle", variant: 0, actionSince: 74080, actionUntil: 74096,
       cut: true, cutOf: sip, before: sip, befores: [sip], beforesLong: [sip], lineId: "E4.08",
@@ -88,9 +88,9 @@ for (const tier of ["rough", "film"] as const) {
   }, 60000);
 }
 
-it("a pending bowl is cancelled by a move or exit; an absent glass never delays it", () => {
-  for (const reason of ["game", "exit", "absent"]) {
-    const { world, step, glass } = fixture(true);
+it("a pending bowl belongs to one live E4.08 only; an absent glass never delays it", () => {
+  for (const reason of ["game", "exit", "cut", "missing", "replaced", "exact end", "stale", "absent"]) {
+    const { world, step, glass } = fixture(true, reason === "exact end" ? 74120 : reason === "stale" ? 75000 : 74128);
     if (reason === "absent") glass.where = "away";
     while (world.tick < 74079) step();
     if (reason === "absent") {
@@ -98,12 +98,24 @@ it("a pending bowl is cancelled by a move or exit; an absent glass never delays 
       continue;
     }
     expect(world.things.vinceBowl).toBeUndefined();
+    const line = { ...world.talk.speaking[0]! };
     if (reason === "game") world.men.Vince.action = "ante";
-    else world.game.happenings = [{ kind: "player_left", dollars: 0, midHand: false }] as World["game"]["happenings"];
+    if (reason === "exit") world.game.happenings = [{ kind: "player_left", dollars: 0, midHand: false }] as World["game"]["happenings"];
+    if (reason === "cut") world.talk.speaking[0]!.cutTick = world.tick;
+    if (reason === "missing") world.talk.speaking = [];
+    if (reason === "replaced") world.talk.speaking[0]!.startTick = world.tick;
+    if (reason === "exact end") while (world.tick < line.endTick) step();
+    // Seek forward with a reservation too old to finish the carry on time.
+    if (reason === "stale") world.tick = 74077 + Math.round(VINCE_BOWL.holdSeconds * clock.tickHz);
     step();
+    expect(world.things.list.find(t => t.id === VINCE_BOWL.id)?.data.waitSince).toBeUndefined();
     world.game.happenings = [];
-    while (world.tick < 74150) step();
+    world.talk.speaking = [{ ...line, startTick: world.tick, endTick: world.tick + 100 }];
+    for (let i = 0; i < 80; i++) step();
     expect(world.things.vinceBowl).toBeUndefined();
-    expect(world.things.list.find(t => t.id === VINCE_BOWL.id)?.where).toBe("away");
+    const reserved = world.things.list.filter(t => t.id === VINCE_BOWL.id);
+    expect(reserved).toMatchObject([{ where: "away", owner: null }]);
+    expect(reserved[0]!.data.waitSince).toBeUndefined();
+    expect(reserved[0]!.data.path).not.toBe(true);
   }
 });
