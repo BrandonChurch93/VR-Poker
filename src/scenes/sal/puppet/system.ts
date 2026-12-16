@@ -8,6 +8,7 @@
 // changes only there too: a stepped puppet, never a still one.
 import { ROWS_WHOLE_MEN, type Ctx, type FrameInfo, type Inputs, type ManState, type Stage, type System, type Vec3, type World } from "../../../core/world";
 import type { ManName, SeatName } from "../../../game/events";
+import { noteStare, staringBack } from "../../../core/stare";
 import { lookFromNow } from "../../../faces/live";
 import { wordTimesOf } from "../../../talk/captions";
 import { LINE, MOMENT_OF_ENTRY } from "../../../talk/data";
@@ -601,6 +602,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
     const s = world.men[me];
     const k = ctx.clock.tickHz / ctx.clock.puppetStepHz;
+    delete s.watched;
     s.lookPoint = lookPointOf("You", ch, s, world, ctx);
     s.lookFromPoint = aheadOf(ch, ctx.config);
     s.lookFromEyes = aheadOf(ch, ctx.config);
@@ -645,6 +647,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seatsIn: readonly SeatName[] = inHand.length > 0 ? inHand : (ctx.config.game.order as SeatName[]);
       for (const e of world.game.happenings) {
         if (e.kind === "hand_started") laughOf(world).pendingLaugh = false;
+        if (e.kind === "thing_done" && e.man === me && (e.name === "stare.start" || e.name === "stare.end")) {
+          noteStare(s, e, ticksOf(ctx.config.game.stareSeconds, ctx));
+        }
         for (const r of respond(e, me, { seatsIn }, ctx.config)) s.inbox.push(r);
       }
     }
@@ -934,7 +939,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const comingTo = coming && comingSpan && T >= comingSpan.from && T <= comingSpan.last ? saidToOf(world, me, coming.lineId, coming.startTick) : null;
     // A line's explicit stage direction takes priority over a default reaction's stare at
     // the player. Never take the dealer's glance or a game action's own target away from it.
-    const directed = s.lineId !== null ? lineLookOf(s.lineId, T - s.lineSince, s.lineUntil - s.lineSince)
+    const contest = staringBack(me, s, T, ctx.config);
+    const directed = contest ? "You"
+      : s.lineId !== null ? lineLookOf(s.lineId, T - s.lineSince, s.lineUntil - s.lineSince)
       : coming && comingTo !== null ? lineLookOf(coming.lineId, T - coming.startTick, coming.endTick - coming.startTick)
       : comingTo === null ? answeringLook(world, me, T, ownLineLead) : null;
     const current = safeActionOf(s.action);
@@ -996,7 +1003,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     }
 
     // ---- his idle business, when nothing of the game is his to do ----
-    if (s.action === "idle" && T >= s.nextBusinessAt) {
+    if (s.action === "idle" && !contest && T >= s.nextBusinessAt) {
       const stream = ctx.random.stream(`${ch.unit}.business`);
       const hisTurn = view?.turn === me;
       const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;

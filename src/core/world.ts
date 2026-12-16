@@ -411,6 +411,10 @@ export interface ManState {
   lookSince: number;
   lookUntil: number;
   lookVariant: number;
+  /** The player's unbroken look at this man, and how many qualifying looks have ended
+   * this night. Absent until he is actually watched. The face can read a single frame
+   * of a take without running a timer, or inferring a stare from the last voice line. */
+  watched?: { since: number | null; completed: number };
   /** The variant used last for each action, so that none comes twice running. */
   lastVariant: Record<string, number>;
   /** The tick his next idle business may start. */

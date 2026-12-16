@@ -4,6 +4,7 @@
 // at run time, and nothing is kept between ticks: the memos below hold only what the seed gives again.
 import { clockNumbers } from "../core/config";
 import type { ShowcaseConfig } from "../core/config";
+import { staringBack } from "../core/stare";
 import { createRandom, valueAt } from "../core/random";
 import type { Vec3 } from "../core/world";
 import type { ManName } from "../game/events";
@@ -594,7 +595,8 @@ export const lookAtTick = (
   const hz = c.clock.tickHz;
   const L = liveOf(c);
   const none: LookOut = { eyes: { left: { yaw: 0, pitch: 0 }, right: { yaw: 0, pitch: 0 } }, head: { yaw: 0, pitch: 0 }, shoulders: { yaw: 0 }, point: [0, 0, 0], held: true, away: false };
-  const still = (m?.tells ?? []).some((t) => L.stillTells.includes(t));
+  const contest = m?.lookAt === "You" && staringBack(man, m, tick, c);
+  const still = contest || (m?.tells ?? []).some((t) => L.stillTells.includes(t));
   const dart = still ? { yaw: 0, pitch: 0 } : dartAt(world.seed, man, tick, c);
   const lim = numbers.eyeTurnDegrees;
   const lat = EYE_LATERAL_TURN_BY_MAN[man];
@@ -688,7 +690,7 @@ export const lookAtTick = (
   }
   // He looks away again: nobody stares at the player all night.
   let away = false;
-  if (m.lookAt === "You" && since > 0) {
+  if (m.lookAt === "You" && !contest && since > 0) {
     const ms = manSeed(world.seed, man);
     const hold = lerp(L.glanceHoldSeconds[0], L.glanceHoldSeconds[1], valueAt(ms, 5, m.lookSince)) * hz;
     const off = lerp(L.glanceAwaySeconds[0], L.glanceAwaySeconds[1], valueAt(ms, 6, m.lookSince)) * hz;
