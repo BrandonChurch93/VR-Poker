@@ -11,6 +11,9 @@
 //   2. The shop's own step of the cigar (cigarStep) and its own engine (cigarOfTick, syncWorld) write the rows; the
 //      sound's step on the same world writes one cigar.cut on the tick it is cut, at the mouth end, and one cigar.light
 //      on the tick it is lit, at the foot. No row is made up here.
+//   3. The same world on: the lit foot brought within the shop's own CIGAR.ashtrayM of the ashtray; the shop puts it
+//      out (it says no cue) and the sound writes one cigar.ash on that tick, at the ashtray (B8468: "keep all genuine
+//      ashtray events"). Lit again and put out by the extinguisher's blast: no ash.
 //
 // WHAT THIS DOES NOT SHOW: the page, a speaker, how any of it sounds. In 2 the things and the hands are set by hand,
 // as tests/shop.cigar.test.ts sets them (no night plays the cigar by hands yet), and this file empties
@@ -26,7 +29,7 @@ import { tablePort } from "../src/hands/table-port";
 import { cigarEndsOf, cigarStep, newCigarMemory } from "../src/shop/cigar";
 import { createShopEngine } from "../src/shop/engine";
 import { createSoundSystem } from "../src/sound/system";
-import { unheardActivities } from "../src/sound/things";
+import { CIGAR_OUT_ID, unheardActivities } from "../src/sound/things";
 
 /** A night by the hands' scripted source: `press` once on step 30; the left hand takes the lighter `pick` finds and closes its index finger on it twice. */
 const flicked = (press: string | null, pick: (w: World, before: Set<string>) => string | null) => {
@@ -175,5 +178,46 @@ describe("the player's cigar, by the shop's own step and engine", () => {
     expect(at("cigar.light"), "at the foot").toEqual([ends.foot[0], ends.foot[1], ends.foot[2]]);
     expect([...unheardActivities(world)]).toEqual([]);
     console.log(`MEASURED the cigar: the shop said cigar.cut on tick ${cutTick} and cigar.light on tick ${litTick}; the sound's rows: ${heard.join("; ")}`);
+
+    // 3. THE LIT CIGAR PRESSED OUT IN THE ASHTRAY (the lead's B8468: "keep all genuine ashtray events"). The shop puts
+    // it out where the lit foot is within its own CIGAR.ashtrayM of the ashtray and says no cue; the sound hears the
+    // shop's state go out with the foot there: one cigar.ash on that tick, at the ashtray. Lit again and put out by
+    // the extinguisher's blast away from the ashtray: no ash.
+    expect(world.shop.cigar?.lit, "lit before it is pressed out").toBe(true);
+    const tray = list.find((t) => t.id === "ashtray")!;
+    const foot = cigarEndsOf(world, cigar)!.foot;
+    // The cigar moved so that its foot is 20 mm over the ashtray's middle (the lighter put away first: no flame at it).
+    world.shop.lighterLit = false;
+    const away: Vec3 = [cigar.p[0], cigar.p[1], cigar.p[2]];
+    cigar.p = [cigar.p[0] + tray.p[0] - foot[0], cigar.p[1] + tray.p[1] + 0.02 - foot[1], cigar.p[2] + tray.p[2] - foot[2]];
+    const out = step();
+    const outTick = tick;
+    expect(out.state?.lit, "the shop says it is out").toBe(false);
+    for (let i = 0; i < 30; i++) step();
+    const ash = () => world.sound.events.filter((e) => e.id === CIGAR_OUT_ID).map((e) => `${e.tick} ${e.action}`);
+    expect(ash(), "one ash, on the tick it went out").toEqual([`${outTick} play`]);
+    expect(world.sound.events.find((e) => e.id === CIGAR_OUT_ID)!.at, "at the ashtray").toEqual([tray.p[0], tray.p[1], tray.p[2]]);
+    // Lit again away from the ashtray, then put out by the blast: the shop's `doused`, and the room's blast held.
+    cigar.p = away;
+    world.shop.lighterLit = true;
+    const again = cigarEndsOf(world, cigar)!.foot;
+    hold("left", "bought.1", [again[0], again[1] - 0.05, again[2]]);
+    expect(step().lighted, "lit again").toBe(true);
+    world.shop.lighterLit = false;
+    step();
+    (world.shop as { blast: unknown }).blast = { since: tick, until: null };
+    tick++;
+    world.tick = tick;
+    (world.things.happened as unknown[]).length = 0;
+    const inputs = stillInputs(tick, config);
+    engine.tick = tick;
+    const doused = cigarStep(world, inputs, tick, mem, true);
+    engine.cigarOfTick(doused);
+    cursor = engine.syncWorld(world, cursor);
+    (world.shop as { blast: unknown }).blast = { since: tick, until: null };
+    sound.step(world, inputs, tick, ctx);
+    expect(doused.state?.lit, "the blast put it out").toBe(false);
+    expect(ash(), "the blast is no ash in the glass").toEqual([`${outTick} play`]);
+    console.log(`MEASURED the cigar put out: pressed in the ashtray on tick ${outTick}, cigar.ash ${ash().join(", ")}; doused on tick ${tick}, no ash`);
   });
 });

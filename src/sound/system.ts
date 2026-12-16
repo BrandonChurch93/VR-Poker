@@ -33,7 +33,7 @@ import puffSteps from "../scenes/sal/built/puff.json";
 import { config as showcase } from "../core/config";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
-import { HAND_KNOCK, handKnockHeard, KEYS_HAND, keysDownHeard, stepActivities, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
+import { HAND_KNOCK, handKnockHeard, KEYS_HAND, keysDownHeard, stepActivities, stepCigarOut, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
 import { stepBrush } from "./brush";
 import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
@@ -496,6 +496,8 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     }
     // The lighter struck (the same file): the shop's one row of its flame, read on every tick.
     stepLighter(world, ctx);
+    // The player's lit cigar pressed out in the ashtray (the same file): the shop's state of it, read on every tick.
+    stepCigarOut(world, ctx);
     stepWatch(world, ctx);
     // The player's sleeve on the felt (src/sound/brush.ts): read from his wrists on every tick.
     stepBrush(world, ctx);
