@@ -427,7 +427,14 @@ describe("the men: every happening of the game has its action, inside the game's
       for (const s of night.started) starts.set(`${s.man}|${s.action}`, [...(starts.get(`${s.man}|${s.action}`) ?? []), s.since]);
       const missing = night.expected.filter((e) => {
         const group = sameStep(e);
-        const mostLate = group.slice(0, group.indexOf(e)).reduce((sum, o) => sum + Math.round(actionOf(o.action).seconds([]) * clock.tickHz), 0);
+        // What is asked before it on the same step is done first, whole: its seconds by the action table, or the
+        // ticks it was begun with where those are more (B8233, Dec 16, 2026: a top up plays its clip whole, Sal's
+        // 160 ticks, and the payment begins on the step it is over).
+        const lengthOf = (o: Expected): number => {
+          const began = night.started.find((x) => x.man === o.man && x.action === o.action && x.since >= o.at && x.since <= e.at + 2000);
+          return Math.max(Math.round(actionOf(o.action).seconds([]) * clock.tickHz), began ? began.until - began.since : 0);
+        };
+        const mostLate = group.slice(0, group.indexOf(e)).reduce((sum, o) => sum + lengthOf(o), 0);
         return !(starts.get(`${e.man}|${e.action}`) ?? []).some((since) => since >= e.at && since <= e.at + mostLate);
       });
       expect(missing.slice(0, 5), `night ${night.seed}: ${missing.length} of ${night.expected.length}`).toEqual([]);
