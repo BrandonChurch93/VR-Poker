@@ -1861,7 +1861,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const payList = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
     const payStep = safeTick - sinceBodyStep(safeTick, s.actionSince, k);
     // Or the stack that comes back out of the pot under his hand (./back.ts; the lead's B8454).
-    const payNow = payArm ? (payHoldAt(payList, payStep, k) ?? backHoldAt(payList, payStep, k)) : null;
+    const payNow = payArm ? (payHoldAt(payList, payStep, k) ?? backHoldAt(payList, payStep, k, moneyTopInSalsPlace(safeWorld))) : null;
     // His money on a way to or from his place (the lead's B2905 (A); moneyway.ts): the lift reads a thing that is
     // coming from the tick its path begins, at the place it will stand, and one that left where it stood, each by
     // its share of the path's ticks. With none on a way the top is the standing money's, as it was.

@@ -14,7 +14,8 @@
 // on every tick from the tick a stack that comes back is his until his hand is back in the pose. The stacks: the
 // table's stamp `take_back` under his name that has a hand's steps (the game's `stacks_returned`: the player is
 // all in for less and the rest goes back; none is made by this test).
-// A READING, not asked: his wrist's step on the way in (the clip's own steps are in it).
+// His wrist's step on the way in is asked too (the lead's B8509: "Assert approach as well").
+// And one line with no night: back.ts gives no hand's steps for the player's extra (args ["You", "extra"], B5.01).
 // Ticks are counted; nothing waits on wall time. Env: SEED (11), MOST_TICKS (35800).
 // MEASURED before the arm (the same stack, seed 11, sent on tick 35561): touch +47 by the clip's key, the let go
 // after his action's end, the hold 246.8 mm and the nearest bone 123.3 mm from the stack at the touch.
@@ -26,7 +27,7 @@ import { config } from "../src/core/config";
 import type { Thing, Vec3, World } from "../src/core/world";
 import { BAR_MM, seatThree } from "../src/scenes/men/nightwrists.tool";
 import { REACH } from "../src/scenes/men/reach";
-import type { BackSteps } from "../src/scenes/sal/built/back";
+import { backStepsOf, type BackSteps } from "../src/scenes/sal/built/back";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { STEPS } from "../src/scenes/table/handsteps";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
@@ -46,6 +47,12 @@ type Row = {
 };
 
 describe("Sal sends money back with his hand on the stack", () => {
+  it("the player's extra (args [seat, \"extra\"], B5.01) gets no hand's steps here; the same move without the mark does", () => {
+    const move = { seat: "Sal", kind: "take_back", thing: "stack.You.1", thingKind: "stack", first: 101, nth: 0, of: 1, from: [0.02, 0.767, 0.06], to: [-0.3, 0.767, 0.1], action: "slide stacks back", variant: 0, actionSince: 100, actionUntil: 152, cutAt: null } as const;
+    const holds: Vec3[] = Array.from({ length: 38 }, () => [-0.2, 0.78, -0.4] as Vec3);
+    expect(backStepsOf({ ...move, args: ["You", "extra"] } as never, 4, holds, null)).toBeNull();
+    expect(backStepsOf({ ...move, variant: 1, args: ["Vince"] } as never, 4, holds, null)).not.toBeNull();
+  });
   it(`night.first, seed ${process.env.SEED ?? 11}, both tiers: the hold at the touch, a bone of his hand at the stack on every tick to the let go, the let go inside his action, his wrist's step in the carry and on the way back`, async () => {
     const seed = Number(process.env.SEED ?? 11);
     const MOST = Number(process.env.MOST_TICKS ?? 35800);
@@ -90,8 +97,8 @@ describe("Sal sends money back with his hand on the stack", () => {
       if (his || going.length > 0 || RETURNS.has(world.men.Sal.action) || world.men.Sal.queue.some((q) => RETURNS.has(q.action))) drawUntil = Math.max(drawUntil, tick + 8);
       if (tick > drawUntil) continue;
       // Which stretch of his hand's way this tick is in, by the stack whose action began last.
-      const now = going.slice().sort((a, b) => b.since - a.since)[0];
-      const stretch: "in" | "carry" | "back" | null = !now || tick <= now.since ? null : tick <= now.touch ? "in" : tick <= now.end ? "carry" : tick <= now.end + now.back ? "back" : null;
+      const now = going.filter((r) => tick > r.since).sort((a, b) => b.since - a.since)[0];
+      const stretch: "in" | "carry" | "back" | null = !now ? null : tick <= now.touch ? "in" : tick <= now.end ? "carry" : tick <= now.end + now.back ? "back" : null;
       drawnTicks++;
       for (const b of body) {
         b.sal.drawAt(world, tick);
@@ -138,7 +145,7 @@ describe("Sal sends money back with his hand on the stack", () => {
       console.log(`MEASURED ${r.id} sent ${r.sent} from ${mmOf(r.from)}, "${r.action}" ${r.args} ${r.since} to ${r.until}: touch +${r.touch - r.since}, let go +${r.letGo - r.since}${r.end < r.letGo ? `, cut +${r.end - r.since}` : ""}; hold at the touch ${r.holdMm.toFixed(1)} mm (bar ${STEPS.touchMostM * 1000}); in his hand ${r.gripTicks} ticks, carried ${r.carriedMm.toFixed(1)} mm, its longest step ${r.stackStepMm.toFixed(1)} mm (bar ${STEPS.stepMostM * 1000}); nearest bone at the most, touch to let go: ${TIERS.map((tier) => `${tier} ${r.bone[tier].mm.toFixed(1)} mm ${r.bone[tier].name} tick ${r.bone[tier].at}`).join(", ")} (bar ${BONE_MOST_MM})`);
     }
     for (const b of body) {
-      console.log(`MEASURED ${b.tier}, his right wrist's longest step: on the way in ${b.step.in[0].toFixed(1)} mm (${b.step.in[1]}${b.step.in[0] > BAR_MM ? "; OVER the bar, OPEN, not asserted here" : "; not asserted here"}), in the carry ${b.step.carry[0].toFixed(1)} mm (${b.step.carry[1]}), on the way back ${b.step.back[0].toFixed(1)} mm (${b.step.back[1]}); bar ${BAR_MM}. Upper arm ${b.l1[0]!.toFixed(3)} to ${b.l1[1]!.toFixed(3)} mm, forearm ${b.l2[0]!.toFixed(3)} to ${b.l2[1]!.toFixed(3)} mm, the wrist from the shoulder at most ${(b.reach * 100).toFixed(2)} % of the two`);
+      console.log(`MEASURED ${b.tier}, his right wrist's longest step: on the way in ${b.step.in[0].toFixed(1)} mm (${b.step.in[1]}), in the carry ${b.step.carry[0].toFixed(1)} mm (${b.step.carry[1]}), on the way back ${b.step.back[0].toFixed(1)} mm (${b.step.back[1]}); bar ${BAR_MM}. Upper arm ${b.l1[0]!.toFixed(3)} to ${b.l1[1]!.toFixed(3)} mm, forearm ${b.l2[0]!.toFixed(3)} to ${b.l2[1]!.toFixed(3)} mm, the wrist from the shoulder at most ${(b.reach * 100).toFixed(2)} % of the two`);
     }
     expect(all.length, "returned stacks with a hand's steps of Sal's").toBeGreaterThan(0);
     expect(all.filter((r) => !(r.touch >= r.sent && r.letGo > r.touch && r.letGo < r.until)).map((r) => `${r.id} sent ${r.sent} touch ${r.touch} let go ${r.letGo} action to ${r.until}`), "the touch after the stack is sent, the let go after the touch and inside his action").toEqual([]);
@@ -147,6 +154,7 @@ describe("Sal sends money back with his hand on the stack", () => {
     expect(all.filter((r) => !(r.stackStepMm <= STEPS.stepMostM * 1000 + 1e-6)).map((r) => `${r.id} ${r.stackStepMm.toFixed(1)}`), "stacks that step over the bar in his hand").toEqual([]);
     for (const tier of TIERS) expect(all.filter((r) => !(r.bone[tier].at >= 0 && r.bone[tier].mm <= BONE_MOST_MM)).map((r) => `${r.id} ${r.bone[tier].name} ${r.bone[tier].mm.toFixed(1)} tick ${r.bone[tier].at}`), `${tier}: stacks with no bone of his hand at them on a tick from the touch to the let go`).toEqual([]);
     for (const b of body) {
+      expect(b.step.in[0], `${b.tier}: his wrist's step on the way in, mm (${b.step.in[1]})`).toBeLessThanOrEqual(BAR_MM);
       expect(b.step.carry[0], `${b.tier}: his wrist's step in the carry, mm (${b.step.carry[1]})`).toBeLessThanOrEqual(BAR_MM);
       expect(b.step.back[0], `${b.tier}: his wrist's step on the way back, mm (${b.step.back[1]})`).toBeLessThanOrEqual(BAR_MM);
       // No bone of his arm is made longer and his elbow is never straight.
