@@ -359,3 +359,9 @@
 - Mail (2022) sent 12:56 AM: A9.13 and B5.01 routes and values, owed finding, held offers.
 - A12.04: tests/men.storyjacket.test.ts, 13 of 14 on the first whole run (my control bar 30 mm, measured 46.3 mm film); 0 of 20 stacks behind the jacket's shape. A headset: UNKNOWN.
 - B8305 read: Sal's A9.13 and B5.01 fixes, then Vince A12.04, with men and first table.
+
+## 1:11 AM Dec 16: A12.04 test sent as a patch, A9.13 in work on the stage tree (not pushed yet)
+- Mail (2023): tests/men.storyjacket.test.ts as a patch on lead d72d9e47cc11 (14 pass, 4 todo, tsc 0); it cannot load on the stage (no TOP_UP_STEPS there).
+- A9.13, MEASURED on the stage tree with the change, seed 1, rough: show his cards plays sal.action.show-his-cards.1 steps 0 to 13 then 23 to 26 in the game's own 18 steps; cards at his left hold to +54, flat in his row +65; pot_ended still +90.
+- MEASURED: at the lay his hold is 193 mm from the nearest card; right wrist 104 mm at +126 in lean back is there before the change too (lead d72d9e47cc11).
+- Correction: mail (2023) said 1:04 AM; the clock read 1:00 AM. A headset: UNKNOWN.
