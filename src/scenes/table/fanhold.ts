@@ -57,6 +57,7 @@ import salArmTable from "./fanhold.salarm.json";
 import salTable from "./fanhold.sal.json";
 import salTurnTable from "./fanhold.salturn.json";
 import vinceTable from "./fanhold.vince.json";
+import vinceArmTable from "./fanhold.vincearm.json";
 
 export interface FanHoldTable {
   /** The first step of his idle at the table: x y z millimetres of the room and, but in Sal's, the turn x y z w. */
@@ -94,8 +95,11 @@ const lay = (table: FanHoldTable, d: Readonly<Drawn>): number[] => {
 };
 
 /** His left hold for what is drawn of him, room metres (the turn is none where the table holds places alone). */
-export const holdLAt = (table: FanHoldTable, drawn: Readonly<Drawn>): Pose => {
+export const holdLAt = (table: FanHoldTable, drawn: Readonly<Drawn>, arm: ArmRead | null = null): Pose => {
   const n = lay(table, drawn);
+  // (a going-over laid on his bones, where his arm's file is given and has every step of it)
+  const gone = arm ? armGoneOver(arm, table, drawn) : null;
+  if (gone) return gone;
   const l = n.length >= 7 ? Math.hypot(n[3]!, n[4]!, n[5]!, n[6]!) : 0;
   const q: Quat = l > 1e-9 ? [n[3]! / l, n[4]! / l, n[5]! / l, n[6]! / l] : [0, 0, 0, 1];
   return { p: [n[0]! / 1000, n[1]! / 1000, n[2]! / 1000], q };
@@ -138,8 +142,9 @@ const qUnit = (x: number, y: number, z: number, w: number): Q4 => {
   return l > 1e-9 ? [x / l, y / l, z / l, w / l] : [0, 0, 0, 1];
 };
 /** The file read once as the module is read, and never written after: the rows of unit turns, null where the file is not as the tool makes it. */
-const SAL_ARM: Readonly<{ file: ArmFile; rows: readonly (readonly Q4[])[] }> | null = ((): { file: ArmFile; rows: Q4[][] } | null => {
-  const file = salArmTable as unknown as ArmFile;
+export type ArmRead = Readonly<{ file: ArmFile; rows: readonly (readonly Q4[])[] }>;
+const readArm = (table: unknown): ArmRead | null => {
+  const file = table as ArmFile;
   if (!file || typeof file.turns !== "string" || !Array.isArray(file.nodes) || !(file.moving > 0) || !(file.rows > 0)) return null;
   if (file.nodes.filter((n) => n.turn === null).length !== file.moving) return null;
   const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -172,7 +177,10 @@ const SAL_ARM: Readonly<{ file: ArmFile; rows: readonly (readonly Q4[])[] }> | n
     rows.push(row);
   }
   return { file, rows };
-})();
+};
+const SAL_ARM: ArmRead | null = readArm(salArmTable);
+/** Vince's (fanhold.vincearm.json): read once as the module is read, never written after. */
+export const VINCE_ARM: ArmRead | null = readArm(vinceArmTable);
 /** `a` then `b`'s own turn: a * b. */
 const qMul = (a: Readonly<Q4>, b: Readonly<Q4>): Q4 => [
   a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
@@ -318,9 +326,10 @@ const salArmSolved = (arm: SalArm, target: Readonly<Vec3>): SalArm => {
   return armTurned(up, up.elbow!, qFromTo(vUnit(vSub(up.wrist, up.elbow!)), vUnit(vSub(target, up.elbow!))), false);
 };
 /** The hold's place and turn and his wrist's place in the room (metres) with these turns on the nodes that turn. */
-const salArmLaid = (turns: readonly Q4[]): SalArm | null => {
-  if (!SAL_ARM) return null;
-  const { base, nodes, wrist: wristName } = SAL_ARM.file;
+const salArmLaid = (turns: readonly Q4[]): SalArm | null => armLaid(SAL_ARM, turns);
+const armLaid = (arm: ArmRead | null, turns: readonly Q4[]): SalArm | null => {
+  if (!arm) return null;
+  const { base, nodes, wrist: wristName } = arm.file;
   let p: Vec3 = [base.p[0]!, base.p[1]!, base.p[2]!];
   let q: Q4 = qUnit(base.q[0]!, base.q[1]!, base.q[2]!, base.q[3]!);
   let wrist: Vec3 | null = null;
@@ -337,6 +346,86 @@ const salArmLaid = (turns: readonly Q4[]): SalArm | null => {
   }
   if (!wrist || ![...p, ...q, ...wrist].every(Number.isFinite)) return null;
   return { hold: p, wrist, turn: q, shoulder, elbow };
+};
+/**
+ * A GOING-OVER LAID ON THE BONES OF A MAN'S LEFT ARM (the lead's B9077: "correcting Vince and Sal hold sampling
+ * without weakening identity/pose bars").
+ *
+ * After a change of performance his drawer lays what is left of the gap on EVERY BONE (src/scenes/men/mix.ts,
+ * `makePoser`): on the step the going-over began each bone's turn of the new pose is slerped to the pose he was
+ * in by what is left; after it the turn from the new performance's pose on that step to the old pose, by what is
+ * left, goes before the step's own. The hold then goes an arc. `lay` above lays the same gap straight between
+ * two places of the hold. MEASURED before, night.first, seed 2, Vince, "show his cards" out of his idle, ticks
+ * 8188 to 8207: his drawn hold 0.6, 7.1, 9.0, 6.5 and 2.6 mm from the straight lay on the five steps, 0.1 after.
+ *
+ * So the same is done here with the turns of his arm's file: `armDrawnTurns` is `makePoser`'s `poser` and
+ * `armUnderTurns` its `under`, on the nodes from his hips down to his hold (the bones of an arm that goes ahead,
+ * `Drawn.ahead`, and of one that stands in another performance's step, `Drawn.arm`, as there: drawn.ts,
+ * AHEAD_BONES, stated here by name since a port loads no three.js). The hold is then the step's own row of his
+ * table (to the digit) and, laid on it, how far the bones' lay stands from the same step's pose laid from the
+ * same file: the file's whole numbers of 1/32767 cancel but for the gap's share.
+ * Null, and the straight lay stands: nothing of a gap is left and no arm stands apart; a performance or step
+ * the file has no row of; no file.
+ */
+const ARM_AHEAD_L: readonly string[] = ["shoulder_L", "upper_arm_L", "forearm_L"];
+const armTurnsOn = (arm: ArmRead, name: string, step: number): readonly Q4[] | null => {
+  const steps = Object.prototype.hasOwnProperty.call(arm.file.clips, name) ? arm.file.clips[name] : undefined;
+  if (!steps || steps.length === 0 || !Number.isFinite(step)) return null;
+  return arm.rows[steps[step < 0 ? 0 : step >= steps.length ? steps.length - 1 : Math.floor(step)]!] ?? null;
+};
+/** Which of the nodes that turn are bones of his left arm that may go ahead. */
+const armAhead = (arm: ArmRead): boolean[] => arm.file.nodes.filter((n) => n.turn === null).map((n) => ARM_AHEAD_L.includes(n.name));
+const Q_NONE: Q4 = [0, 0, 0, 1];
+const armUnderTurns = (arm: ArmRead, d: Readonly<Drawn>, ahead: readonly boolean[]): readonly Q4[] | null => {
+  const now = armTurnsOn(arm, d.name, d.step);
+  if (!now) return null;
+  if (!d.from || d.mix === undefined || d.mix >= 1) return now;
+  const from = armDrawnTurns(arm, d.from, ahead);
+  if (!from) return null;
+  const left = 1 - Math.max(0, d.mix);
+  const over = d.over ?? d;
+  const goes = d.ahead === "L";
+  // (the step the going-over began on: the new pose, the old one laid over it by what is left)
+  if (over.name === d.name && over.step === d.step) return now.map((q, m) => (goes && ahead[m] ? q : qSlerp(q, from[m]!, left)));
+  const began = armTurnsOn(arm, over.name, over.step);
+  if (!began) return null;
+  // (the turn from the first pose to the old one, in the parent's frame, by what is left, before the step's own)
+  return now.map((q, m) => {
+    if (goes && ahead[m]) return q;
+    const b = began[m]!;
+    return qMul(qSlerp(Q_NONE, qMul(from[m]!, [-b[0], -b[1], -b[2], b[3]]), left), q);
+  });
+};
+const armDrawnTurns = (arm: ArmRead, d: Readonly<Drawn>, ahead: readonly boolean[]): readonly Q4[] | null => {
+  const under = armUnderTurns(arm, d, ahead);
+  if (!under || d.arm?.side !== "L") return under;
+  // (his left arm stands in another performance's step whole; the rest of him is kept)
+  const its = armTurnsOn(arm, d.arm.name, d.arm.step);
+  return its ? under.map((q, m) => (ahead[m] ? its[m]! : q)) : null;
+};
+const armGoneOver = (arm: ArmRead, table: FanHoldTable, d: Readonly<Drawn>): Pose | null => {
+  const gap = d.from !== undefined && d.from !== null && d.mix !== undefined && d.mix < 1;
+  if (!gap && d.arm?.side !== "L") return null;
+  const own = armTurnsOn(arm, d.name, d.step);
+  const drawn = armDrawnTurns(arm, d, armAhead(arm));
+  if (!own || !drawn) return null;
+  const a = armLaid(arm, own);
+  const b = armLaid(arm, drawn);
+  if (!a || !b) return null;
+  let row: readonly number[];
+  try {
+    row = rowOf(table, d);
+  } catch {
+    return null;
+  }
+  const p: Vec3 = [row[0]! / 1000 + b.hold[0] - a.hold[0], row[1]! / 1000 + b.hold[1] - a.hold[1], row[2]! / 1000 + b.hold[2] - a.hold[2]];
+  return p.every(Number.isFinite) ? { p, q: b.turn } : null;
+};
+/** For tests/table.fangoing.test.ts: the hold as Vince's arm's file lays it on one step of a performance (room metres), null with no row. */
+export const vinceArmHoldOn = (name: string, step: number): { hold: Vec3; turn: Quat } | null => {
+  const turns = VINCE_ARM ? armTurnsOn(VINCE_ARM, name, step) : null;
+  const laid = turns ? armLaid(VINCE_ARM, turns) : null;
+  return laid ? { hold: laid.hold, turn: laid.turn } : null;
 };
 /** For tests/table.fancarry.test.ts: the hold as the arm's file lays it on one step of a performance (room metres), null with no row. */
 export const salArmHoldOn = (name: string, step: number): { hold: Vec3; wrist: Vec3; turn: Quat } | null => {
@@ -684,7 +773,7 @@ export const manFanHold = (seat: SeatName, state: Readonly<ManState> | null | un
     const hold =
       seat === "Sal"
         ? ((first ? salShownHold(state, first, tick, k, world) : null) ?? salFanHoldAt(salHoldLAt(TABLES.Sal, state, tick, world, first !== null)))
-        : fanHoldOf(seat, trunkTurned(holdLAt(TABLES[seat], DRAWN[seat](state, tick, k)), SUMS[seat], tick, world, TRUNK_YAW_LAID[seat]));
+        : fanHoldOf(seat, trunkTurned(holdLAt(TABLES[seat], DRAWN[seat](state, tick, k), seat === "Vince" ? VINCE_ARM : null), SUMS[seat], tick, world, TRUNK_YAW_LAID[seat]));
     return hold.p.every(Number.isFinite) && hold.q.every(Number.isFinite) ? hold : null;
   } catch {
     return null;

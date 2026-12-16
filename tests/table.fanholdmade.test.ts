@@ -1,16 +1,17 @@
 // THE PORT'S TABLES ARE WHAT THE BODIES' FILES MAKE NOW (the lead's B8767: "Guard the generated data with a
 // repeatable check"; B8782: "the separate stale fanhold table").
 //
-// src/scenes/table/fanhold.ts tells a reaching hand where a man's fan is from five made tables: the place of
+// src/scenes/table/fanhold.ts tells a reaching hand where a man's fan is from six made tables: the place of
 // his left hold on every step of every performance (fanhold.vince.json, fanhold.donnie.json, fanhold.sal.json)
 // and the turn of Sal's (fanhold.salturn.json), and the turns of the bones of Sal's arm down to it
-// (fanhold.salarm.json; tests/table.fancarry.test.ts holds it against the other two step by step). They are made from the bodies' files by
+// (fanhold.salarm.json; tests/table.fancarry.test.ts holds it against the other two step by step), and the same of Vince's arm
+// (fanhold.vincearm.json: a going-over laid on his bones; held against his table step by step below). They are made from the bodies' files by
 // src/scenes/table/fanhold.tool.ts. When a body's performance is changed and the tool is not run again, the
 // port tells the old place and no other test says so unless a night happens to play that performance: Sal's
 // table stood up to 45.1 mm off his body's hold on six steps of `sal.answer.use.ball.hit.sal.1` that way (the
 // answer he plays when the player's ball hits him; no autoplayed night has one).
 //
-// One row: the five files, to the letter, against what the tool makes from the bodies seated now. Where one
+// One row: the six files, to the letter, against what the tool makes from the bodies seated now. Where one
 // differs, the performances and the furthest any number of theirs moved are named. The remedy is to run the
 // tool (`npx tsx src/scenes/table/fanhold.tool.ts`), never to edit a table or this row.
 import { readFileSync } from "node:fs";
@@ -47,7 +48,7 @@ const moved = (now: Table, made: Table): string[] => {
 };
 
 describe("the port's made tables against the bodies' files", () => {
-  it("the five files are, to the letter, what the tool makes from the bodies seated now", async () => {
+  it("the six files are, to the letter, what the tool makes from the bodies seated now", async () => {
     const made = await makeFanholdTables();
     const files = fanholdFiles();
     const said: string[] = [];
