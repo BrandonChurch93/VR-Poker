@@ -1104,6 +1104,22 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
       if (late && up > 0) return { p: at.p, q, part: at.part, hidden: false, lift: up };
     } else if (late && worldDone) return null;
   }
+  // TWO OF ONE CHANGE WHOSE WAYS ACROSS END ON ONE TICK OVER ONE PLACE (the lead's B8845: the hand lets the pot's
+  // stacks go on one tick, and they go as many ticks). Each waits a tick for the world to lay it, drawn where
+  // its way ends: on what lies there NOW (cards.ts, pathAt), and the other does not lie yet. MEASURED before,
+  // the men's b2a4028e8b joined (tests/table.awardride, BYHANDS=1 SEED=2, the roll broken on 47668, four of the
+  // pot's let go on +36): stack.You.17 and stack.You.19 drawn at one place on +43, one whole in the other
+  // (6.0 mm deep, 0 apart), 1 tick. The world lays them in the order of its list, a later one of the change on
+  // an earlier (a lower nth): so one that waits is drawn on every lower one of its change that waits there too.
+  if (at.part === "landed" && !worldDone && t.kind === "stack" && move.kind === "change_out" && !bare) {
+    const seen = memo ?? new Map<string, DrawnOnMove | null>();
+    for (const under of changeMatesUnder(list, t)) {
+      if (under.data.path !== true) continue;
+      const was = drawnSeen(world, under, tick, seen);
+      if (!was || was.part !== "landed" || was.hidden) continue;
+      if (meets(at.p[0], at.p[2], toYaw, { ...under, p: was.p, q: was.q }, 0, kindOf(t.kind).size)) at.p[1] = Math.max(at.p[1], was.p[1] + halfOf(under) + halfOf(t));
+    }
+  }
   if (onWay && at.p[1] > flat) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - flat };
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
