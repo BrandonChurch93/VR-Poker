@@ -63,6 +63,8 @@ interface Phase {
   cigar?: boolean;
   /** Last phase of a finger tap on the house card. */
   tap?: boolean;
+  /** Empty-hand reach: stays on the moving shoulder, including when E is released. */
+  bare?: boolean;
   /** Once this phase is over the hand throws what it holds: a stroke of this step a tick (THROW). */
   throws?: Vec3;
 }
@@ -123,6 +125,8 @@ interface State {
   x: number;
   y: number;
   button: boolean;
+  /** Wrist sent by the current pointer down, even if Tab later selects the other hand. */
+  buttonHand?: HandSide;
   looking: boolean;
   yaw: number;
   pitch: number;
@@ -2006,6 +2010,69 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       { to: pose, ticks: ticks(0.12), then: "free" },
     ]);
   };
+  // E + T with empty hands. Aim at actual body solids or the drawn lapel, not the wide throw cone.
+  // No named press, hit, target id or hold is sent. The shop hears only the wrist that gets there.
+  const bareReach = (world: Readonly<World>, side: HandSide, quick: boolean) => {
+    const h = s[side];
+    if (!s.leanTo || s.button || s.looking || s.watchUp || s.recline) return;
+    if ([s.left, s.right].some(x => x.holds !== null || x.mode !== "free" || x.line.length || x.follow)) return;
+    const d = ray();
+    const along = (p: Vec3) => dot(sub(p, headAt), d);
+    const near = (p: Vec3) => add(headAt, scale(d, along(p)));
+    const jacket = world.men?.Vince?.own?.jacket;
+    const lapel = !quick && jacket && along(jacket) > 0 && dist(jacket, near(jacket)) <= 0.065;
+    let target: Vec3 | null = lapel ? jacket : null;
+    let crown = false;
+    let torso = false;
+    for (const man of ["Vince", "Donnie", "Sal"] as const) {
+      if (target) break;
+      const head = port.headEggOf?.(world, man);
+      if (!head || along(head.p) <= 0) continue;
+      const local = rot(qConj(head.q), sub(near(head.p), head.p));
+      if (Math.hypot(local[0] / head.half[0], local[1] / head.half[1], local[2] / head.half[2]) <= 1) {
+        crown = local[1] > 0.04;
+        if (quick && crown) return;
+        // Aim a palm above centre for the hair. As his head bows towards us the
+        // near surface is already higher in his local axes by the tilt of the
+        // last hand-length of approach. Don't raise the wrist by that much twice.
+        const up = rot(head.q, [0, 1, 0]);
+        const toward = norm(sub(shoulderOf(side, c), head.p));
+        const tilt = dot(up, norm([toward[0], 0, toward[2]]));
+        target = add(head.p, scale(up, crown ? 0.095 - Math.max(0, tilt) * 0.23 : -0.02));
+        break;
+      }
+      const body = port.solids(world).find(b => b.name === man + ".body");
+      if (!quick && body?.kind === "ball" && along(body.c) > 0 && dist(body.c, near(body.c)) < body.r) {
+        torso = true;
+        target = add(body.c, [0, body.r * 0.6, 0]);
+        break;
+      }
+    }
+    if (!target) return;
+    const leanAt: Vec3 = crown ? [target[0], shoulderOf(side, c)[1], target[2]] : target;
+    const S = add(shoulderOf(side, c), leanFor(side, leanAt));
+    const delta = sub(target, S);
+    const way = crown ? norm([delta[0], 0, delta[2]]) : norm(delta);
+    const rise = crown ? delta[1] : 0;
+    if (Math.abs(rise) >= ARM_FULL_M - 0.002) return;
+    // Reserve vertical travel for a crown, and leave room for the open fingers.
+    // A distant man gets no stroke; even a man moving away won't pull the arm longer.
+    const span = dot(delta, way);
+    const length = Math.min(Math.sqrt((ARM_FULL_M - 0.002) ** 2 - rise ** 2), span - (torso ? 0.25 : 0.11));
+    if (length < 0.2 || span - length > 0.32) return;
+    s.leanTo = leanAt;
+    const q = qFacing(way, [0, -1, 0]);
+    const pose = (metres: number): HandPose => ({ p: add(add(S, [0, rise, 0]), scale(way, metres)), q, pinch: 0, curl: CURLS.open });
+    const ready = pose(length - 0.19);
+    const end = pose(length);
+    h.mode = "reach";
+    play(h, [
+      { bare: true, to: ready, ticks: ticks(Math.max(0.24, dist(s.lean, sub(S, shoulderOf(side, c))) / LEAN.mPerSecond + 0.04)) },
+      { bare: true, to: end, ticks: ticks(quick ? 0.075 : 0.32) },
+      { bare: true, to: lapel ? { ...end, pinch: 1 } : end, ticks: ticks(quick ? 0.04 : 0.28) },
+      { bare: true, to: ready, ticks: ticks(0.28), then: "free" },
+    ]);
+  };
   /** A thing of his own that lies at rest on the table and comes back by the stroke in reverse when it lies past the reach (the lead's B1347, 1). */
   const comesBack = (world: Readonly<World>, shape: ThingShape): boolean =>
     shape.where === "table" && STROKE_BACK.kinds.includes(shape.kind) && port.playersLying?.(world, shape.id) === true;
@@ -2733,7 +2800,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     h.mode = "latched";
   };
   const take = (world: Readonly<World>, event: MouseEvent) => {
-    const side = s.active;
+    const side = event.type === "cancel" ? s.buttonHand ?? s.active : s.active;
     const h = s[side];
     // Both hands are at rest through the return; don't reach from behind
     // the seat. Pointer motion and key releases still belong to the page.
@@ -2902,6 +2969,10 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         }
         if (what === "lean") {
           s.leanTo = null;
+          for (const hand of [s.left, s.right]) if (hand.line[0]?.bare) {
+            hand.mode = "free";
+            play(hand, []);
+          }
           if (s.recline) s.recline = "return";
         }
         if ((what === "seat" || what === "leave") && (s.right.mode === "press" || (s.right.mode === "reach" && s.right.stay !== null && s.right.line.some((p) => p.then === "press")))) {
@@ -2928,7 +2999,8 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       else if (what === "lower") lift(side, -N.wheelMetresPerNotch);
       else if (what === "tip") {
         const aimedHeld = h.holds !== null ? held(world, h) : null;
-        if (event.shift && aimedHeld && pokerToss(world, aimedHeld)) {
+        if (h.holds === null) bareReach(world, side, !!event.shift);
+        else if (event.shift && aimedHeld && pokerToss(world, aimedHeld)) {
           // B9310: an explicit toss, not a put-down. A miss leaves the grip alone. A
           // latched hand (Tab, blur) must first be picked up with a new mouse press.
           if (s.button) toss(world, side, h, aimedHeld);
@@ -2965,7 +3037,11 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       }
       else if (what === "watch") {
         if (s.watchUp) {
-          if (s.right.mode !== "free" || s.right.line.length > 0) return;
+          // Reading the rank under the fan uses the right hand. Lower the left
+          // wrist so it can knock or draw without first putting the fan down.
+          const reading = (s.right.mode === "carry" || s.right.mode === "latched") &&
+            !s.right.stroke && !s.right.sendTo && held(world, s.right)?.kind === "fan";
+          if (s.right.line.length > 0 || (s.right.mode !== "free" && !reading)) return;
           s.watchUp = false;
           s.left.mode = "free";
         } else if (s.left.holds === null && s.left.line.length === 0 && s.right.line.length === 0 && s.right.holds === null) {
@@ -3014,6 +3090,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       if (ph.to && h.from) {
         const e = easeOf(ph.ease, u);
         h.p = tidy3(add(lerp3(h.from.p, ph.to.p, e), [0, (ph.lift ?? 0) * Math.sin(Math.PI * e), 0]));
+        if (ph.bare) h.p = tidy3(onArm(side, h.p));
         h.q = tidyQ(qSlerp(h.from.q, ph.to.q, e));
         const f = easeBoth(clamp01(u * 1.5));
         h.pinch = tidy(lerp(h.from.pinch, ph.to.pinch, f));
@@ -3390,7 +3467,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       clearStaleHold(world, "right");
       callBack(world, "left");
       callBack(world, "right");
-      while (queue.length > 0 && queue[0].tick <= s.tick) take(world, queue.shift()!.event);
+      while (queue.length > 0 && queue[0].tick <= s.tick) {
+        const event = queue.shift()!.event;
+        take(world, event);
+        // A down may lend the pointer to the nearer hand. Remember it after that choice.
+        if (event.type === "down" && s.button) s.buttonHand = s.active;
+        if (event.type === "up" || event.type === "cancel") delete s.buttonHand;
+      }
       {
         // the lean follows its keys, no faster than LEAN.mPerSecond; the eyes and the shoulders go with it
         const seated = world.ui.screen === "seated";

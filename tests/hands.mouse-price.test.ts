@@ -77,7 +77,7 @@ const start = () => {
 };
 
 describe("a price picked by the mouse on the house card he holds", () => {
-  it("losing the pointer before the finger reaches Buy does not buy; a fresh tap still works", () => {
+  for (const switched of [false, true]) it(`losing the pointer before the finger reaches Buy${switched ? " after Tab" : ""} does not buy; a fresh tap still works`, () => {
     const t = start();
     const { world, engine, push } = t;
     const holder = t.takeAndRead();
@@ -90,6 +90,10 @@ describe("a price picked by the mouse on the house card he holds", () => {
     engine.step(10);
     push({ type: "down" });
     engine.step(2);
+    if (switched) {
+      t.key("Tab");
+      expect(t.mouse.active()).toBe(holder);
+    }
     push({ type: "cancel" });
     let purchases = 0;
     for (let i = 0; i < 180; i++) {
@@ -99,19 +103,30 @@ describe("a price picked by the mouse on the house card he holds", () => {
     expect(purchases).toBe(0);
     expect(world.shop!.card!.dollars).toBe(dollars);
     expect(world.hands[holder].holds).toBe(t.card.id);
+    if (switched) t.key("Tab");
     expect(t.click("shop.buy")).toBeGreaterThan(0);
     expect(world.shop!.card!.dollars).toBeLessThan(dollars);
   }, 120_000);
 
-  it("an interrupted reach takes nothing; a held card stays put until deliberately carried again", () => {
+  for (const switched of [false, true]) it(`an interrupted reach${switched ? " after Tab" : ""} takes nothing; a held card stays put until deliberately carried again`, () => {
     const { world, engine, mouse, move, push, card } = start();
     move(card.p);
     engine.step(30);
     push({ type: "down" });
     engine.step(1);
+    const reaching = mouse.active();
+    if (switched) {
+      push({ type: "key", code: "Tab", down: true });
+      push({ type: "key", code: "Tab", down: false });
+    }
     push({ type: "cancel" });
     engine.step(120);
     expect([world.hands.left.holds, world.hands.right.holds]).toEqual([null, null]);
+    if (switched) {
+      expect(mouse.active()).not.toBe(reaching);
+      push({ type: "key", code: "Tab", down: true });
+      push({ type: "key", code: "Tab", down: false });
+    }
     push({ type: "down" });
     engine.step(120);
     const side = mouse.active();

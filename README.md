@@ -46,6 +46,7 @@ At a desktop, the mouse hands:
 | Let the button go | Slowly: the thing is put down. While moving fast: it is thrown. With the pointer on a man, a firecracker, a dart, a ball, a die, a peanut or a loose quarter is thrown at him when you let go; so is a glass at Sal. With the pointer on the dartboard, a held dart is thrown at that spot on the board when you let go. Stacks let go past the line are your bet. Your whole hand of cards let go past the line in a betting round is a fold. |
 | Toss cash to a man | Pick up one of your stacks or a money roll. Keep the mouse button down, aim at a man and press Shift+T. He keeps the whole amount if it hits him. It is not a bet. |
 | Toss cards at a man | Hold one card or your whole hand. Keep the mouse button down, aim at a man and press Shift+T. The cards come back to your place. This does not fold or trade them. |
+| Reach across the table | With both hands empty, use Tab to choose the nearer hand. Point at a man's hair, face or shoulder, or at Vince's jacket. Hold E to lean in and tap T. For a quick tap on the cheek, use Shift+T instead. Sal has to be leaning in. |
 | Wheel | Lifts and lowers what the hand holds. |
 | Shift and wheel | Turns what the hand holds: face down, facing you, facing the men, face up. |
 | Drag on empty space | Looks around from the seat. |
@@ -63,7 +64,7 @@ At a desktop, the mouse hands:
 | Hold T | Tips a bottle to pour where the mouse points. Turn a glass, bottle or peanut toward you (F), then press T to drink or eat. Aim a spray can or extinguisher and press T to squeeze. The extinguisher's first squeeze pulls its pin; the next one sprays. T works the clippers, camera and flare, and opens the tonic on its first press. With the boombox in your hand, T plays or stops the tape. Shift+T presses its Eject key with your other hand, which must be empty: the tape door opens. The next T shuts it and plays the tape. |
 | Hold E or Shift+E | Hold E to lean up to 0.45 m toward the pointer. Reach for the bottle, the pot or things near Vince and Donnie. Let go of E to sit back with what you took. If you try to set something down beyond reach, your hand puts it on the felt within reach. With E held and the pointer on Vince or Donnie, a bottle in your hand is brought over his head, and T pours it on him. Sal is too far for that: throw a glass at him. To lean back, start with both hands empty and the mouse button up. Hold Shift, then hold E. Release either key to return before reaching again. |
 | W | Brings the watch up, and down again. W, then H, opens the help; with it open, hold L to leave the table. |
-| H | With the watch up: presses it. The help opens or closes. |
+| H | Opens or closes help with the watch up. To see what your hand is called, press W then H with both hands empty. Pick up your five cards with the right hand and press F. Press W to lower the watch. You can now check with Space or K while holding the cards. |
 | Hold R | With the help open: Set my seat again. Hold for a second. |
 | Hold L | With the help open: Leave the table. Hold for a second. |
 <!-- keys:end -->

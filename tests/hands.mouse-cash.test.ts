@@ -88,8 +88,10 @@ function atAnte(kind: "stack" | "roll") {
   read.reach = 0;
   const face = (man: typeof men[number]) => point(w.men[man].headDrawn!.p);
   const up = () => mouse.push(w.tick, { type: "up" });
+  const down = () => mouse.push(w.tick, { type: "down" });
+  const heldStack = () => w.hands[mouse.active()].holds;
   const cancel = () => mouse.push(w.tick, { type: "cancel" });
-  return { w, money, game, table, was, rolls, key, point, face, step, up, cancel, side, read, hits, events, heard, lines };
+  return { w, money, game, table, was, rolls, key, point, face, step, down, up, cancel, side, heldStack, read, hits, events, heard, lines };
 }
 
 describe("the player gives only the cash carried and only with Shift+T on a man", () => {
@@ -170,6 +172,84 @@ describe("the player gives only the cash carried and only with Shift+T on a man"
     expect(t.heard()).toEqual([]);
     expect(t.game()).toEqual(t.was);
     expect(t.table()).toEqual(t.was);
+  }, 90_000);
+  for (const give of [false, true]) it(`a fresh press after aiming, focus, Tab and release gives exactly one ${give ? "gift" : "ante"}`, () => {
+    const t = atAnte("stack");
+    const carrying = t.side();
+    t.face("Vince");
+    t.key("KeyT", true, true);
+    t.step(10);
+    t.key("Tab");
+    t.step(2);
+    t.key("KeyT", true);
+    t.up();
+    t.step(60);
+    t.key("Tab");
+    t.step(2);
+    t.key("KeyT", true);
+    t.step(60);
+    expect(t.side()).toBe(carrying);
+    expect(t.read.released).toBe(0);
+    expect(t.game()).toEqual(t.was);
+    expect(t.table()).toEqual(t.was);
+    t.down();
+    t.step(30);
+    t.point([-0.04, tablePort.layout(t.w).feltY, 0.09]);
+    if (give) {
+      t.face("Vince");
+      t.key("KeyT", true);
+      t.step(1);
+    }
+    t.up();
+    t.step(give ? 420 : 210);
+    expect(t.read.totalWrong).toBe(false);
+    expect(t.read.released).toBe(1);
+    expect(t.events.filter(e => e.kind === "move_refused")).toEqual([]);
+    expect(t.events.filter(e => e.kind === "ante_paid")).toHaveLength(give ? 0 : 1);
+    expect(t.events.filter(e => e.kind === "money_spent")).toHaveLength(give ? 1 : 0);
+    expect(t.hits).toEqual(give ? ["Vince"] : []);
+    expect(t.heard()).toEqual(give ? ["hands.cash.vince"] : []);
+    const want = [...t.was];
+    want[0]--;
+    want[give ? seats.indexOf("Vince") : 4]++;
+    expect(t.game()).toEqual(want);
+    expect(t.table()).toEqual(want);
+  }, 90_000);
+  it("a stack aimed at Vince, then latched and picked up again, can still make the first betting move", () => {
+    const t = atAnte("stack");
+    const felt = tablePort.layout(t.w).feltY;
+    t.point([-0.04, felt, 0.09]);
+    t.up();
+    for (let i = 0; i < 4000 && !(t.w.game.pending?.actor === "You" && t.w.game.pending.what === "turn"); i++) t.step(1);
+    expect(t.w.game.pending?.what).toBe("turn");
+    const view = t.w.game.view!;
+    const stack = moneyOf(t.w.things, "You").filter(x => x.kind === "stack").sort((a, b) => b.p[1] - a.p[1])[0];
+    t.point(stack.p);
+    t.down();
+    t.step(90);
+    expect(t.heldStack()).toBe(stack.id);
+    t.face("Vince");
+    t.key("KeyT", true, true);
+    t.key("Tab");
+    t.step(2);
+    t.up();
+    t.step(20);
+    t.key("Tab");
+    t.step(2);
+    t.key("KeyT", true);
+    t.step(30);
+    expect(t.heldStack()).toBe(stack.id);
+    t.down();
+    t.step(30);
+    t.point([0.05, felt, 0.09]);
+    t.up();
+    t.step(210);
+    expect(t.events.filter(e => e.kind === "move" && e.seat === "You")).toMatchObject([
+      { move: view.toCallStacks ? "call" : "bet", stacks: 1, round: "before_draw" },
+    ]);
+    expect(t.events.filter(e => e.kind === "move_refused" || e.kind === "money_spent")).toEqual([]);
+    expect(t.heard()).toEqual([]);
+    expect(t.table()).toEqual(t.game());
   }, 90_000);
   it("an ordinary stack dragged across the line is still one ante, not a gift", () => {
     const t = atAnte("stack");
