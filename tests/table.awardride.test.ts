@@ -31,9 +31,14 @@
 //      Held in every run: every stack that comes back and every piece of a shared pot has a hand's steps (none
 //      alone); none of them is drawn leaving from under a stack that is still drawn lying on it; a shared pot's
 //      stamped pieces are the winners' even shares and what cannot be shared stays the pot's (the counts, 3).
+//      A stack that comes back with a hand's steps is in that hand's grip a tick at least (B8455, B8471); the grip
+//      and the free slide after it are printed a stack (GRIP). The nearest bone in the grip is printed, not asked yet.
+//   5. THE TAIL (B8471). The run's pots and stacks are all judged: the world is stepped past the run's last tick
+//      until they are (LANDED + 400 ticks at most); one still not judged then is red.
+//   The man and the stack are read at the tick the game draws them (the world's tick after the step).
 // What it does not show: the look of anything; a night played by a person's hands; the film tier.
 // Ticks are counted; nothing waits on wall time. Env: SEED (1987), MOST_TICKS (75000), PRESET (night.first),
-// SAY_MOST (rows printed, 20), TIE and TIE_HAND (1). MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
+// SAY_MOST (rows printed, 20), TIE and TIE_HAND (1), GIVE (a made first deal of hand TIE_HAND, "Sal=top,You=pair"). MEASURED in Node; nothing here is read in a headset (Headset: UNKNOWN).
 import * as THREE from "three";
 import { describe, expect, it, vi } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -130,14 +135,31 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // Stacks drawn leaving from under one still drawn lying on it, by the kind of the move.
     const under: { kind: string; line: string }[] = [];
     const drawnNow = new Map<string, Vec3>();
-    for (let n = 0; n < MOST && !(world.game as { over?: boolean }).over; n++) {
+    // THE RUN AND ITS TAIL (the lead's B8471: "extending the tail long enough past an in-scope push to judge it"). What
+    // is judged is what the game did in the first MOST ticks (or to the game's end). The world is stepped on past that,
+    // TAIL_MOST ticks at most, until every pot pushed and every stack stamped in those ticks is judged; a pot pushed
+    // and a stack stamped in the tail are not this run's. None of the run's is left out.
+    const TAIL_MOST = LANDED + 400;
+    let scopeEnd = -1;
+    for (let n = 0; ; n++) {
+      if (scopeEnd < 0 && (n >= MOST || (world.game as { over?: boolean }).over === true)) scopeEnd = world.tick;
+      if (scopeEnd >= 0) {
+        const waits = pots.some((p) => !p.checked) || [...rows.values()].some((r) => r.rest < 0);
+        if (!waits || world.tick >= scopeEnd + TAIL_MOST) break;
+      }
       engine.step(1);
       const tick = world.tick - 1;
+      // THE DRAWN TICK. The game draws the world it has after a step at that world's own tick (src/core/world.ts, the
+      // frame's tick; src/scenes/table/draw.ts and every man's drawAt read it). So the man and the stack are read
+      // there, not a tick behind it: a tick behind, on the last tick of his action, the man is already idle in the
+      // world and is drawn at home for one tick (the men's builder's probe, 3:55 AM MT Dec 16: seed 11, tick 35615,
+      // nearest bone 500.9 mm for that one tick; my reading, not his arm).
+      const shown = world.tick;
       const list = world.things.list as Thing[];
       const view = world.game.view!;
       for (const h of world.game.happenings as { kind: string; tick: number; to?: string[] }[]) {
         events++;
-        if (h.kind === "pot_pushed") pots.push({ tick, to: [...(h.to ?? [])], game: potBefore, stamped: 0, ids: [], bad: [], checked: false, nearMm: Infinity, farMm: 0 });
+        if (h.kind === "pot_pushed" && scopeEnd < 0) pots.push({ tick, to: [...(h.to ?? [])], game: potBefore, stamped: 0, ids: [], bad: [], checked: false, nearMm: Infinity, farMm: 0 });
       }
       if (view) {
         const now: Record<string, number> = { You: view.seats.You.stacks, Sal: view.seats.Sal.stacks, Vince: view.seats.Vince.stacks, Donnie: view.seats.Donnie.stacks, "the pot": view.potStacks };
@@ -158,7 +180,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (!t || t.kind !== "stack" || !t.data) continue;
         const man = t.data.mvSeat;
         const key = `${t.id}@${String(t.data.mvFirst)}`;
-        if (isMan(man) && KINDS.has(String(t.data.mvKind)) && typeof t.data.mvFirst === "number" && !rows.has(key)) {
+        // In the tail: only what was stamped on the run's last tick is still the run's (it shows a tick late).
+        if (isMan(man) && KINDS.has(String(t.data.mvKind)) && typeof t.data.mvFirst === "number" && !rows.has(key) && (scopeEnd < 0 || tick <= scopeEnd)) {
           rows.set(key, { id: t.id, man, kind: String(t.data.mvKind), first: Number(t.data.mvFirst), sent: tick, steps: "none", from: [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)], fromYaw: Number.isFinite(Number(t.data.fromYaw)) ? Number(t.data.fromYaw) : yawOf(t.q), left: -1, touch: -1, letGo: -1, holdMm: NaN, boneMm: NaN, boneAt: "", rideTicks: 0, rideBoneMm: 0, rideBoneTick: -1, stepMm: 0, stepTick: -1, rest: -1, last: null });
           // A stack that comes back to a man: from where to where, when its way begins and ends, and what he does on that tick.
           if (t.data.mvKind === "take_back") {
@@ -178,16 +201,16 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         const t = list.find((x) => x && x.id === r.id);
         if (!t || Number(t.data.mvFirst) !== r.first || t.data.mvSeat !== r.man || tick > r.sent + 400) { r.rest = tick; continue; }
         const sm = stepsOnMove(list, t);
-        const d = drawnOnMove(world, t, tick);
+        const d = drawnOnMove(world, t, shown);
         const at: Vec3 = d ? [d.p[0], d.p[1], d.p[2]] : [t.p[0], t.p[1], t.p[2]];
         // One not out of his hand yet is not drawn (`hidden`): its first place is where it is first shown.
         if (d && d.hidden) { r.last = null; }
         else {
-          if (r.last) { const step = dist(at, r.last) * 1000; if (step > r.stepMm) { r.stepMm = step; r.stepTick = tick; } }
+          if (r.last) { const step = dist(at, r.last) * 1000; if (step > r.stepMm) { r.stepMm = step; r.stepTick = shown; } }
           // A stack that comes back: every tick from the touch on, the hand's part told from the free slide after it.
-          if (r.kind === "take_back" && sm && !sm.alone && d && tick >= sm.steps.touch && d.part !== "landed") {
-            const b = nearBone(r.man, at, tick);
-            (r.grip ??= []).push({ tick, part: d.part, boneMm: b.mm, holdMm: dist(sm.steps.holdAt(tick), at) * 1000, stepMm: r.last ? dist(at, r.last) * 1000 : 0 });
+          if (r.kind === "take_back" && sm && !sm.alone && d && shown >= sm.steps.touch && d.part !== "landed") {
+            const b = nearBone(r.man, at, shown);
+            (r.grip ??= []).push({ tick: shown, part: d.part, boneMm: b.mm, holdMm: dist(sm.steps.holdAt(shown), at) * 1000, stepMm: r.last ? dist(at, r.last) * 1000 : 0 });
             if (typeof t.data.mvCut === "number") r.cut = t.data.mvCut;
           }
           r.last = at;
@@ -198,21 +221,21 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         if (sm && !sm.alone) {
           r.touch = sm.steps.touch;
           r.letGo = sm.steps.letGo;
-          if (tick === sm.steps.touch) {
-            r.holdMm = dist(sm.steps.holdAt(tick), at) * 1000;
-            const b = nearBone(r.man, at, tick);
+          if (shown === sm.steps.touch) {
+            r.holdMm = dist(sm.steps.holdAt(shown), at) * 1000;
+            const b = nearBone(r.man, at, shown);
             r.boneMm = b.mm;
             r.boneAt = b.name;
             if (r.kind === "pot") { const p = pots.filter((x) => x.tick <= r.sent && x.ids.includes(r.id)).at(-1); if (p) { p.nearMm = Math.min(p.nearMm, b.mm); p.farMm = Math.max(p.farMm, b.mm); } }
           }
           if (d && d.part === "rides") {
             r.rideTicks++;
-            const b = nearBone(r.man, at, tick);
-            if (b.mm > r.rideBoneMm) { r.rideBoneMm = b.mm; r.rideBoneTick = tick; }
+            const b = nearBone(r.man, at, shown);
+            if (b.mm > r.rideBoneMm) { r.rideBoneMm = b.mm; r.rideBoneTick = shown; }
           }
         }
         const lies = t.where === "table" && t.data.path !== true && tick > r.sent + 1;
-        if (lies && (!sm || sm.alone || (tick > sm.steps.touch && (!d || d.part === "landed")))) r.rest = tick;
+        if (lies && (!sm || sm.alone || (shown > sm.steps.touch && (!d || d.part === "landed")))) r.rest = shown;
       }
       // On the tick a stack is first drawn off the place it lay: what is drawn lying right over that place.
       for (const r of rows.values()) {
@@ -254,7 +277,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     const fin = (xs: number[]) => xs.filter((x) => Number.isFinite(x));
     const most = (xs: number[]) => (fin(xs).length ? Math.max(...fin(xs)).toFixed(1) : "-");
     const say = (r: Row) => `${r.man} ${r.kind} sent ${r.sent} ${r.id}: steps ${r.steps}, touch ${r.touch < 0 ? "-" : `+${r.touch - r.sent}`}, let go ${r.letGo < 0 ? "-" : `+${r.letGo - r.sent}`}; at the touch hold ${r.holdMm.toFixed(1)} mm, bone ${r.boneAt} ${r.boneMm.toFixed(1)} mm; rides ${r.rideTicks} ticks, bone most ${r.rideBoneMm.toFixed(1)} mm (tick +${r.rideBoneTick - r.sent}); longest step ${r.stepMm.toFixed(1)} mm (tick +${r.stepTick - r.sent}); rest +${r.rest - r.sent}`;
-    console.log(`AWARDRIDE seed ${seed} to tick ${world.tick}: game events ${events}; stacks moved by a man's hand ${all.length}; pots pushed ${pots.length}`);
+    console.log(`AWARDRIDE seed ${seed}: the run to tick ${scopeEnd < 0 ? world.tick : scopeEnd}${(world.game as { over?: boolean }).over ? " (the game is over)" : ""}, its tail to tick ${world.tick}: game events ${events}; stacks moved by a man's hand ${all.length}; pots pushed ${pots.length}`);
     for (const k of KINDS) {
       for (const m of MENS) {
         const mine = all.filter((r) => r.kind === k && r.man === m);
@@ -288,10 +311,15 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // THE AWARD: what is stamped is the pot, whole, and it lies with a winner.
     // A shared pot: each winner's even share, and what cannot be shared stays (the game's rule, game.ts pushPot).
     const whole = (p: { game: number; to: string[] }) => Math.floor(p.game / Math.max(1, p.to.length)) * p.to.length;
-    // A pot pushed on the run's last tick or the one before has not been stamped yet when the run ends: said, not judged.
-    const cutOff = pots.filter((p) => p.tick + 1 >= world.tick);
-    for (const p of cutOff) console.log(`AWARDRIDE POT pushed ${p.tick} NOT JUDGED: the run ends at tick ${world.tick}, before its stamp`);
-    expect(pots.filter((p) => !cutOff.includes(p) && p.stamped !== whole(p)).map((p) => `${p.tick}: stamped ${p.stamped}, the game's ${p.game} to ${p.to.length}`), "pots whose stamped pieces are not the game's pot (shared: its even shares)").toEqual([]);
+    // None of the run's pots is left out: the tail runs until each is judged. One the tail could not reach is said
+    // and is red.
+    const cutOff = pots.filter((p) => !p.checked && !(TIE.length && p.to.length < 2));
+    for (const p of cutOff) console.log(`AWARDRIDE POT pushed ${p.tick} NOT JUDGED: the run and its tail end at tick ${world.tick}`);
+    const unrested = all.filter((r) => r.rest < 0);
+    for (const r of unrested.slice(0, SAY)) console.log(`AWARDRIDE NOT AT REST when the tail ends (tick ${world.tick}): ${say(r)}`);
+    expect(cutOff.map((p) => `pushed ${p.tick} to ${p.to.join(",")}`), "pots of the run not judged when its tail ends").toEqual([]);
+    if (!TIE.length) expect(unrested.map(say), "stacks of the run not at rest when its tail ends").toEqual([]);
+    expect(pots.filter((p) => p.stamped !== whole(p)).map((p) => `${p.tick}: stamped ${p.stamped}, the game's ${p.game} to ${p.to.length}`), "pots whose stamped pieces are not the game's pot (shared: its even shares)").toEqual([]);
     if (TIE.length) expect(shared.map((p) => [...p.to].sort().join("+")), "the pot of the tied hand is shared by the seats tied").toEqual([[...TIE].sort().join("+")]);
     // A STACK THAT COMES BACK AND A SHARED POT'S PIECES: a hand's steps for every one, none from under one that lies.
     const sharedIds = new Set(shared.flatMap((p) => p.ids.map((id) => `${id}@${p.tick}`)));
