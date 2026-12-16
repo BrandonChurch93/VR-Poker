@@ -1,6 +1,7 @@
-// Rows 16, 17 and 18's evidence for tools/lib/qa-rows.mjs, from the records of tools/pagestills.mjs ("A
+// Rows 16 to 21's evidence for tools/lib/qa-rows.mjs, from the records of tools/pagestills.mjs ("A
 // phone-width window; a browser without WebGL": "Two stills"), tools/keyboardpass.mjs ("The page by keyboard
-// only": "Test report") and tools/reviewmenu.mjs ("The review menu": "Test report"). Pure. A record counts only when it is of this commit. A red line fails the row; a whole
+// only": "Test report"), tools/reviewmenu.mjs ("The review menu": "Test report"), tools/modepass.mjs, tools/slownet.mjs
+// and tools/comfort.mjs ("Comfort": "Frame runs of each"). Pure. A record counts only when it is of this commit. A red line fails the row; a whole
 // record names its stills and takes the row's lack away. It never makes the row PASS: the row is run at the
 // live address, and a build served from this machine is not that.
 export const STILLS_LACK = "two stills: a phone-width window, a browser without WebGL";
@@ -10,6 +11,8 @@ export const MODES_LACK = "stills of `probe` ending in text that can be copied a
 /** Row 19's stills: the probe's end, and each of the three men stepped and smooth. */
 export const MODES_STILLS = 7;
 export const SLOW_LACK = "a test with the network slowed, in a real browser";
+/** Row 21's proof: "Frame runs of each" (tools/comfort.mjs). */
+export const COMFORT_LACK = "frame runs of the fireball, the flare and the lamp, and a check on them that nothing moves the player or the horizon";
 export const PAGE_ROWS = {
   16: { lack: STILLS_LACK, tool: "tools/pagestills.mjs", what: /row 16\b/ },
   17: { lack: KEYBOARD_LACK, tool: "tools/keyboardpass.mjs", what: /row 17\b/ },
@@ -20,6 +23,9 @@ export const PAGE_ROWS = {
   // "Loading": "Test with the network slowed" (tools/slownet.mjs). The test takes the row's lack away; a line of
   // it that no tool measures (what is SEEN) fails nothing and stands as a lack in its own words.
   20: { lack: SLOW_LACK, tool: "tools/slownet.mjs", what: /row 20\b/ },
+  // "Comfort": "Frame runs of each" (tools/comfort.mjs). The runs take the row's lack away; its line of a real
+  // headset, which no tool measures, fails nothing and stands as a lack in its own words.
+  21: { lack: COMFORT_LACK, tool: "tools/comfort.mjs", what: /row 21\b/ },
 };
 
 const sameCommit = (of, head) => {
@@ -28,7 +34,7 @@ const sameCommit = (of, head) => {
   return a.length >= 7 && b.length >= 7 && (a.startsWith(b) || b.startsWith(a));
 };
 
-/** Which row a record is of: 16, 17, 18, 19, 20 or 0. */
+/** Which row a record is of: 16, 17, 18, 19, 20, 21 or 0. */
 export const rowOf = (record) => Number(Object.keys(PAGE_ROWS).find((n) => PAGE_ROWS[n].what.test(String(record?.what ?? ""))) ?? 0);
 
 /** `record`: the tool's record or null. Gives { lines, lacks, red }; a line that fails the row holds ": FAIL ". */
@@ -44,8 +50,8 @@ export const pageEvidence = (n, record, head, keptAt = "") => {
   const open = [];
   for (const l of record.lines) {
     const pass = l.state === "PASS";
-    const none = (Number(n) === 19 || Number(n) === 20) && l.state === "NOT MEASURED";
-    if (none && Number(n) === 20) open.push(`${l.name} (not measured by ${row.tool})`);
+    const none = (Number(n) === 19 || Number(n) === 20 || Number(n) === 21) && l.state === "NOT MEASURED";
+    if (none && (Number(n) === 20 || Number(n) === 21)) open.push(`${l.name} (not measured by ${row.tool})`);
     if (none) unmeasured = true;
     else if (!pass) red = true;
     lines.push(`${l.name}: ${pass ? "" : none ? "NOT MEASURED, " : "FAIL "}${l.words}`);
