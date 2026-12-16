@@ -178,4 +178,64 @@ describe("a payment that waits for a top up, and what comes before the top up is
     expect(r.bad).toEqual([]);
     for (const t of r.end) expect(lies(t), `${t.id} lies in the end`).toBe(true);
   });
+  // THE SAME THREE WITH THE PAYMENT IN THE AIR (the lead's B8369, B8390, Dec 16, 2026): 104 ticks after the top up the
+  // wait is over (topupways.ts: 85 ticks on) and the four of Donnie's call are on their way from his pile to the heap.
+  const inTheAir = (r: ReturnType<typeof run>) => expect(r.where0.every((x) => x.startsWith("air on its way")), `the four are in the air at the call: ${r.where0.join(" | ")}`).toBe(true);
+  it("+104: two of the pot come back to Donnie: they are taken from what lies; the four in the air land in the pot and stay the pot's", () => {
+    const r = run(104, (w, tick) => {
+      expect(potTo(w.things, "Donnie", 2, tick, clockNumbers(), { seat: "Donnie", kind: "take_back" })).toBe(2);
+      return { Donnie: 2, pot: -2 };
+    });
+    console.log(`EARLY +104 two back to Donnie: stamps: ${r.said.join("; ") || "none"}; in the end ${r.end.map((t) => `${t.id.replace("stack.", "")} ${t.owner ?? "pot"} ${lies(t) ? "lies" : "NOT lying"}`).join(", ")}; misses ${r.bad.length}`);
+    inTheAir(r);
+    expect(r.bad).toEqual([]);
+    for (const t of r.end) {
+      expect(lies(t), `${t.id} lies in the end`).toBe(true);
+      expect(t.owner, `${t.id}: the pot's`).toBe(null);
+      expect(typeof t.data.potWait, `${t.id} waits for nothing`).toBe("undefined");
+    }
+  });
+  it("+104: all of the pot but two comes back to Donnie: two of the four in the air are his by count on the tick, land in the heap and then come back; none from the air", () => {
+    let pot = 0;
+    const r = run(104, (w, tick) => {
+      pot = worthOf(potOf(w.things));
+      expect(potTo(w.things, "Donnie", pot - 2, tick, clockNumbers(), { seat: "Donnie", kind: "take_back" })).toBe(pot - 2);
+      return { Donnie: pot - 2, pot: -(pot - 2) };
+    });
+    console.log(`EARLY +104 the pot (${pot}) but two back to Donnie: stamps: ${r.said.join("; ") || "none"}; in the end ${r.end.map((t) => `${t.id.replace("stack.", "")} ${t.owner ?? "pot"} ${lies(t) ? "lies" : "NOT lying"} y ${t.p[1].toFixed(3)}`).join(", ")}; misses ${r.bad.length}`);
+    inTheAir(r);
+    expect(r.bad).toEqual([]);
+    expect(r.end.map((t) => String(t.owner)).sort(), "whose the four are in the end").toEqual(["Donnie", "Donnie", "null", "null"]);
+    for (const t of r.end) {
+      expect(lies(t), `${t.id} lies in the end`).toBe(true);
+      expect(typeof t.data.potWait, `${t.id} waits for nothing`).toBe("undefined");
+      if (t.owner === "Donnie") expect(Math.hypot(t.p[0] - 0.857, t.p[2]), `${t.id} lies at Donnie's side of the felt`).toBeLessThan(0.6);
+    }
+    // Each that came back was stamped take_back once, after it lay in the heap (no stamp given in the air: `bad`).
+    expect(r.said.filter((x) => x.includes(" take_back by Donnie ")).length, "stamps take_back on the four").toBe(2);
+  });
+  it("+104: the pot to Vince, and Vince pays all he has and one more at once: the one still in the air is the pot's again and lies there, none made, none from the air", () => {
+    let all = 0, n0 = 0;
+    const r = run(104, (w, tick) => {
+      const pot = worthOf(potOf(w.things));
+      potTo(w.things, "Vince", pot, tick, clockNumbers(), { seat: "Sal", kind: "pot" });
+      n0 = stacks(w).length;
+      const his = moneyOf(w.things, "Vince").filter((t) => t.kind === "stack");
+      const here = his.filter((t) => typeof t.data.potWait !== "string").length;
+      expect(his.length - here, "stacks his by count and still in the air").toBe(4);
+      all = here + 1;
+      const took = pushToPot(w.things, "Vince", all, tick, clockNumbers(), { seat: "Vince", kind: "bet" });
+      expect(took.length + 1, "stacks his payment took, and the one in the air").toBe(all);
+      expect(stacks(w).length, "no stack is made for it").toBe(n0);
+      return { Vince: pot - all, pot: -pot + all };
+    });
+    console.log(`EARLY +104 pot to Vince and he pays ${all}: stamps: ${r.said.join("; ") || "none"}; in the end ${r.end.map((t) => `${t.id.replace("stack.", "")} ${t.owner ?? "pot"} ${lies(t) ? "lies" : "NOT lying"}`).join(", ")}; misses ${r.bad.length}`);
+    inTheAir(r);
+    expect(r.bad).toEqual([]);
+    expect(r.end.map((t) => String(t.owner)).sort(), "whose the four are in the end").toEqual(["Vince", "Vince", "Vince", "null"]);
+    for (const t of r.end) {
+      expect(lies(t), `${t.id} lies in the end`).toBe(true);
+      expect(typeof t.data.potWait, `${t.id} waits for nothing`).toBe("undefined");
+    }
+  });
 });
