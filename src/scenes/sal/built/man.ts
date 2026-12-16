@@ -29,6 +29,8 @@ import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
+import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
+import { makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
 import { comingDrawnLanded, hisStacksLeavingElsewhere, stoodOnLastStep, moneyLiftShare, moneyOnWay, moneyShareByStep, moneyTopOver, moneyTopWithWay, type MoneyOnWay } from "./moneyway";
@@ -513,6 +515,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const headRest = new THREE.Quaternion();
   const wristGuard = makeWristGuard(options.body);
   const serveRig = makeServeRig(root, body);
+  // His take of money owed (./fine.ts, ./finerig.ts): he stands, leans over the felt, and his right hand takes it.
+  const fineRig = makeFineRig(root, body.holds.R);
+  const _fineSeat = new THREE.Vector3();
+  const _fineZ = new THREE.Vector3();
   const takeOffTracker = makeTakeOffTracker();
   const restHoldV = new THREE.Vector3();
   root.updateMatrixWorld(true);
@@ -2155,6 +2161,23 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       if (isTakeOffPlan && servePlan) takeYaw = takeOffTrunkYawRad(Math.min(leanRad, MAX_LEAN_RAD), servePlan.side);
       if (leanRad > 0) serveRig.applyLean(leanRad);
     }
+    // 1c. His take of money owed (the lead's B8265): the pelvis up and to the rail, the spine's bend, the legs
+    // solved to his feet, before the face is asked so his head and eyes go from the body as it stands. The
+    // arm is laid last (below), after everything else of his body.
+    let fineStep: FineStep | null = null;
+    if (!play && fineRig) {
+      const fine = fineOn(s as { action: string; actionSince: number; actionUntil: number; args?: readonly unknown[] }, safeTick, k);
+      if (fine) {
+        root.updateMatrixWorld(true);
+        root.getWorldPosition(_fineSeat);
+        _fineZ.setFromMatrixColumn(root.matrixWorld, 2);
+        const seat = { at: [_fineSeat.x, _fineSeat.y, _fineSeat.z] as [number, number, number], forward: [_fineZ.x, 0, _fineZ.z] as [number, number, number] };
+        fineStep = fineStepAt(fine.j, fine.ticks, k, fine.ask, fineRoom(FINE_PIVOTS.holdRest, seat.at, seat.forward), seat);
+        fineRig.note();
+        fineRig.body(fineStep);
+        order.push("take");
+      }
+    }
     // 2. The face. The seat is his own, at this tick, before any look: the point between his eyes, and the way
     // the bone `head` faces and its up as the action left them.
     let face = o.face;
@@ -2897,6 +2920,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         entry.mesh.morphTargetInfluences![entry.index] = yieldW;
       }
     }
+    // His take's arms, after all else of his body: the right hold on the step's place, the left wrist where the pose had it.
+    if (fineStep && fineRig) fineRig.arm(fineStep);
     // B1000 (2): while the cigar is still gliding from a hand toward the lips, it is NOT back in his mouth yet.
     return { now, face, cigar: cigarGlide ? cigarGlide.hand : want, look, order, mix: blendBase && blendChain.length > 0 ? { base: blendBase, chain: blendChain.map((c) => ({ pose: c.pose, weight: c.weight })) } : null };
   };

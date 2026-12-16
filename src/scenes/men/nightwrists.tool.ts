@@ -14,6 +14,7 @@
 //
 // It began as the holds' builder's scratch reader (nightwrists.mts, sha256 4d1445f2..., sent Dec 6, 2026 6:09 PM
 // MT), which reads one man a run and makes no reach. `reach: false` here reads the men as that reader does.
+import { registerSalFine } from "../sal/built/handsteps";
 import * as THREE from "three";
 import { startNight } from "../../capture/worldtake";
 import { config } from "../../core/config";
@@ -73,6 +74,8 @@ export const seatThree = async (tier: Tier, reach = true): Promise<SeatedMen> =>
     const rv = reachVince(vince, config), rd = reachDonnie(donnie, config);
     if (!rv || !rd) throw new Error("a man's reach was not made");
     off.push(registerReach(rv), registerReach(rd));
+    // Sal's take of money owed (src/scenes/sal/built/handsteps.ts; the game registers his whole giver, ../sal/built/index.ts).
+    off.push(registerSalFine(sal.root, config));
     reaches.Vince = rv;
     reaches.Donnie = rd;
   }
