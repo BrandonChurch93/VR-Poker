@@ -77,7 +77,7 @@ const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "D
 const BONE_MOST_M = 0.06;
 /** Ticks from pot_pushed by which every piece of the pot lies at rest (tests/table.potpushed: LANDED_BY). */
 const LANDED = 240;
-type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; before?: string; after?: string; wholeOk?: boolean; cut?: number };
+type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number; at: Vec3 }[]; appr?: { tick: number; boneMm: number; movedMm: number }[]; actSince?: number; actUntil?: number; before?: string; after?: string; wholeOk?: boolean; cut?: number };
 /** The stacked first deal of a tied hand: the seats of `tied` hold ace to ten in other suits, the others eight high; the rest in a fixed made order. */
 const tiedDeck = (tied: readonly string[]): Card[] => givenDeck(Object.fromEntries(tied.map((seat) => [seat, "top"])));
 /** The hands a made deal may give a seat (GIVE): ace to ten; a pair of sevens; eight high. */
@@ -142,6 +142,10 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // pot's push, one tick; a man's payment on the game's tick): a count is right if it is the game's of this tick or
     // of the tick before. The ticks it is the earlier one's are counted a seat.
     let gameBefore: Record<string, number> | null = null;
+    // THE NEXT ORDER (the lead's B8496, B8507, B8522: "the next real order"; "priority over sip and any new game
+    // order"): what the game says, by its tick, and every action the dealer begins, by its first and last tick.
+    const said: { kind: string; tick: number }[] = [];
+    const salDid: { action: string; since: number; until: number }[] = [];
     // THE MONEY IN ALL, before and after a stack comes back (the lead's B8518: "confirm the money totals before and
     // after"): the table's and the game's counts of the tick before it is sent and of the tick it comes to rest.
     // "Before" is two ticks before the table sends it: the tick before the game's own count changes (the table
@@ -170,10 +174,16 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       // world and is drawn at home for one tick (the men's builder's probe, 3:55 AM MT Dec 16: seed 11, tick 35615,
       // nearest bone 500.9 mm for that one tick; my reading, not his arm).
       const shown = world.tick;
+      {
+        const sal = world.men?.Sal as { action: string; actionSince: number; actionUntil: number } | undefined;
+        const lastDid = salDid.at(-1);
+        if (sal && (!lastDid || lastDid.since !== sal.actionSince || lastDid.action !== sal.action)) salDid.push({ action: sal.action, since: sal.actionSince, until: sal.actionUntil });
+      }
       const list = world.things.list as Thing[];
       const view = world.game.view!;
       for (const h of world.game.happenings as { kind: string; tick: number; to?: string[] }[]) {
         events++;
+        said.push({ kind: h.kind, tick });
         if (h.kind === "pot_pushed" && scopeEnd < 0) pots.push({ tick, to: [...(h.to ?? [])], game: potBefore, stamped: 0, ids: [], bad: [], checked: false, nearMm: Infinity, farMm: 0 });
       }
       if (view) {
@@ -217,7 +227,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
         }
         const made = rows.get(key);
         if (made?.back && typeof t.data.mvTo === "string") made.toSeat = t.data.mvTo;
-        if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") { made.act = String(t.data.mvAction); made.actArgs = typeof t.data.mvArgs === "string" ? t.data.mvArgs : "[]"; }
+        if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") { made.act = String(t.data.mvAction); made.actArgs = typeof t.data.mvArgs === "string" ? t.data.mvArgs : "[]"; made.actSince = Number(t.data.mvSince); made.actUntil = Number(t.data.mvUntil); }
         if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") made.back += `; STAMPED +${Number(t.data.mvKnown) - made.sent}: action "${String(t.data.mvAction)}" variant ${String(t.data.mvVariant)} since ${String(t.data.mvSince)} until ${String(t.data.mvUntil)}, alone ${String(t.data.mvAlone)}, cut ${String(t.data.mvCut)}`;
       }
       drawnNow.clear();
@@ -399,6 +409,28 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     console.log(`AWARDRIDE WHOLE: stacks that came back ${returned.length}; with a real grip and release ${returned.length - notWhole.length}; not whole ${notWhole.length}`);
     for (const x of notWhole.slice(0, SAY)) console.log(`AWARDRIDE NOT WHOLE ${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`);
     expect.soft(notWhole.map((x) => `${x.r.id} sent ${x.r.sent} to ${String(x.r.toSeat)}: ${x.lacks.join("; ")}`), "stacks that come back with no real grip and release").toEqual([]);
+    // THE NEXT ORDER after the stacks of one tick have come back: the dealer's gestures for them one after another,
+    // none begun before the one before it has ended; what he was doing when they came; the game's next word and the
+    // dealer's next action after the last of them, against that gesture's last tick and the last stack's let go.
+    const QUIET = new Set(["idle", "look", "sip", "puff"]);
+    const overlaps: string[] = [];
+    const tooSoon: string[] = [];
+    for (const sent of [...new Set(returned.map((r) => r.sent))]) {
+      const group = returned.filter((r) => r.sent === sent && r.actSince !== undefined);
+      const gestures = [...new Map(group.map((r) => [`${r.act}@${r.actSince}`, { act: `"${String(r.act)}" ${String(r.actArgs)}`, since: r.actSince!, until: r.actUntil!, stacks: group.filter((x) => x.act === r.act && x.actSince === r.actSince).length }])).values()].sort((a, b) => a.since - b.since);
+      if (gestures.length === 0) { console.log(`AWARDRIDE NEXT sent ${sent}: no gesture of the dealer's written on its ${returned.filter((r) => r.sent === sent).length} stacks`); continue; }
+      const end = Math.max(...gestures.map((g) => g.until));
+      const lastLetGo = Math.max(...group.filter((r) => r.letGo >= 0).map((r) => r.letGo), -1);
+      const was = salDid.filter((d) => d.since < gestures[0]!.since).at(-1);
+      const nextSaid = said.find((e) => e.tick > sent && e.kind !== "stacks_returned");
+      const nextShow = said.find((e) => e.tick > sent && e.kind === "showdown_started");
+      const nextDid = salDid.find((d) => d.since >= gestures[0]!.since && !gestures.some((g) => g.since === d.since) && !QUIET.has(d.action));
+      for (let i = 1; i < gestures.length; i++) if (gestures[i]!.since < gestures[i - 1]!.until) overlaps.push(`sent ${sent}: ${gestures[i]!.act} begins ${gestures[i]!.since}, before ${gestures[i - 1]!.act} ends ${gestures[i - 1]!.until}`);
+      if (nextDid && lastLetGo >= 0 && nextDid.since < lastLetGo) tooSoon.push(`sent ${sent}: "${nextDid.action}" begins ${nextDid.since}, before the last stack's let go ${lastLetGo}`);
+      console.log(`AWARDRIDE NEXT sent ${sent}: he was in "${was?.action ?? "-"}" (${was?.since ?? "-"} to ${was?.until ?? "-"}); gestures ${gestures.map((g) => `${g.act} +${g.since - sent} to +${g.until - sent} (${g.until - g.since} ticks, ${g.stacks} stack${g.stacks === 1 ? "" : "s"})`).join(", then ")}; the last let go +${lastLetGo - sent}; the game's next word "${nextSaid?.kind ?? "-"}" +${nextSaid ? nextSaid.tick - sent : "-"}, showdown_started +${nextShow ? nextShow.tick - sent : "-"} (${nextShow ? nextShow.tick - end : "-"} ticks after the last gesture's end); his next action that is not idle, a look, a sip or a puff: "${nextDid?.action ?? "-"}" +${nextDid ? nextDid.since - sent : "-"} (${nextDid ? nextDid.since - end : "-"} ticks after the last gesture's end)`);
+    }
+    expect.soft(overlaps, "the dealer's gestures for stacks that come back on one tick, one begun before the one before it has ended").toEqual([]);
+    expect.soft(tooSoon, "the dealer's next action begun before the last returned stack is let go").toEqual([]);
     // THE MONEY IN ALL (B8518): the table's is the game's on the tick before a stack is sent back and on the tick it rests.
     expect.soft(returned.filter((r) => r.rest >= 0 && r.wholeOk !== true).map((r) => `${r.id} sent ${r.sent}: ${r.before} | ${r.after}`), "stacks that come back with the table's money in all not the game's before or after").toEqual([]);
   });
