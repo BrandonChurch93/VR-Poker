@@ -4,7 +4,11 @@ import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
 import type { Vec3 } from "../src/core/world";
 import { sub } from "../src/hands/math";
+import { CURLS, pressPose, watchPose } from "../src/hands/poses";
+import { jointsOf } from "../src/hands/skeleton";
 import { mouseHands } from "../src/hands/sources/mouse";
+import { trackedHands } from "../src/hands/sources/tracked";
+import { moreOf } from "../src/hands/system";
 import { tablePort } from "../src/hands/table-port";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -46,9 +50,9 @@ function atWatch(early = false) {
   return { w, mouse, presses, lines, step, key, tap, point, engine: n.engine };
 }
 
-function returning() {
+function turnedWatch() {
   const d = atWatch();
-  const { w, mouse, step, presses, key } = d;
+  const { w, mouse, step } = d;
   const front = structuredClone(w.hands.head);
   const before = structuredClone(w.game.view);
   const drag = () => {
@@ -61,6 +65,12 @@ function returning() {
   drag();
   const turned = structuredClone(w.hands.head);
   expect(turned.q).not.toEqual(front.q);
+  return { ...d, front, before, turned, drag };
+}
+
+function returning() {
+  const d = turnedWatch();
+  const { w, key, step, presses, turned, front } = d;
   key("KeyR", true);
   step(Math.floor(config.clock.tickHz / 2));
   key("KeyR", false);
@@ -77,8 +87,85 @@ function returning() {
   step(10);
   expect(w.hands.head.q).not.toEqual(turned.q);
   expect(w.hands.head.q).not.toEqual(front.q);
-  return { ...d, front, before, drag };
+  return d;
 }
+
+for (const code of ["KeyL", "KeyR"]) {
+  it.each([true, false])(`${code} release clears contact before it can finish (page cancel: %s)`, pageCancel => {
+    const { w, key, mouse, step, presses, turned } = turnedWatch();
+    key(code, true);
+    const item = code === "KeyR" ? "seat" : "leave";
+    for (let i = 0; i < 150 && moreOf(w).watch.touching !== item; i++) step(1);
+    expect(moreOf(w).watch.touching).toBe(item);
+    // Page blur: key-up then pointer cancellation one tick before the deadline.
+    // Plain key-up: the final possible input before the recognizer runs.
+    if (pageCancel) mouse.push(w.tick, { type: "down" });
+    const elapsed = config.clock.tickHz - (pageCancel ? 1 : 0);
+    step(elapsed - 1);
+    expect(w.tick - moreOf(w).watch.touchingSince).toBe(elapsed);
+    expect(presses).toEqual(["watch.help"]);
+    key(code, false);
+    if (pageCancel) mouse.push(w.tick, { type: "cancel" });
+    step(1);
+    expect(moreOf(w).watch.touching).toBeNull();
+    step(130);
+    expect(presses).toEqual(["watch.help"]);
+    expect(w.game.view?.nightOver).toBe(false);
+    expect(w.hands.head).toEqual(turned);
+  }, 90_000);
+}
+
+function seatFired() {
+  const d = turnedWatch();
+  d.key("KeyR", true);
+  for (let i = 0; i < 180 && !d.presses.includes("watch.seat"); i++) d.step(1);
+  expect(d.presses).toEqual(["watch.help", "watch.seat"]);
+  d.key("KeyR", false);
+  return d;
+}
+
+it("an L held immediately after a pressed R leaves once after its own hold", () => {
+  const { w, key, step, presses } = seatFired();
+  key("KeyL", true);
+  step(config.clock.tickHz);
+  expect(presses).toEqual(["watch.help", "watch.seat"]);
+  step(160);
+  key("KeyL", false);
+  step(80);
+  expect(presses).toEqual(["watch.help", "watch.seat", "watch.leave"]);
+  expect(w.game.view?.nightOver).toBe(true);
+}, 90_000);
+
+it("the first return tick honors a new drag even as the finger leaves R", () => {
+  const { w, drag, step, turned, presses } = seatFired();
+  drag();
+  const chosen = structuredClone(w.hands.head);
+  step(100);
+  expect(w.hands.head).toEqual(chosen);
+  expect(chosen.q).not.toEqual(turned.q);
+  expect(presses).toEqual(["watch.help", "watch.seat"]);
+}, 90_000);
+
+it("a tracked seat hold cannot recenter the desktop even with R pending at the handoff", () => {
+  const { w, engine, mouse, key, step, presses, turned } = turnedWatch();
+  key("KeyR", true);
+  step(3);
+  const left = watchPose(config, turned.p);
+  const right = pressPose(config, left, "seat", 0);
+  const frame = {
+    head: turned,
+    left: jointsOf("left", left, 0, CURLS.loose),
+    right: jointsOf("right", right, right.pinch, right.curl),
+  };
+  engine.setSource(trackedHands(() => frame, engine.lastInputs!));
+  for (let i = 0; i < 180 && !presses.includes("watch.seat"); i++) step(1);
+  expect(presses).toEqual(["watch.help", "watch.seat"]);
+  engine.setSource(mouse);
+  step(120);
+  expect(w.hands.head).toEqual(turned);
+  expect(moreOf(w).watch.touching).toBeNull();
+  expect(presses).toEqual(["watch.help", "watch.seat"]);
+}, 90_000);
 
 it("a full watch seat hold returns the turned mouse eyes to room.v1, including across save/load", () => {
   const { w, mouse, step, tap, presses, front, before, engine } = returning();

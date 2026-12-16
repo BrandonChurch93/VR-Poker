@@ -146,7 +146,7 @@ interface State {
   helpWaits?: boolean;
   /** The key still down on an open help card. Only its own release ends the hold. */
   watchKey?: "seat" | "leave";
-  tappingHelp?: boolean;
+  watchAway?: boolean;
   /** The hand the mouse was on when a nearer hand was lent it for one of his own things (B1286, 1); a press on any other thing goes back to it. */
   lent: HandSide | null;
   left: Hand;
@@ -2776,7 +2776,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const watchReady = (): boolean => s.watchUp && s.right.mode === "free" && s.right.line.length === 0 && dist(s.left.p, watchPose(c, headAt).p) < 0.004;
   const press = (item: "watch" | "seat" | "leave", stays: boolean) => {
     const h = s.right;
-    if (item === "watch") s.tappingHelp = true;
+    if (item === "watch") s.watchAway = true;
     const wrist: Pose = { p: s.left.p, q: s.left.q };
     const ready = pressPose(c, wrist, item, 0.05, true);
     const over = pressPose(c, wrist, item, 0.05);
@@ -2800,6 +2800,21 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     ];
   };
 
+  const releaseWatch = () => {
+    const what = s.watchKey;
+    delete s.watchKey;
+    const h = s.right;
+    if (!what || (h.mode !== "press" && !h.line.some(p => p.then === "press"))) return;
+    // Clear the contact radius on key-up, not several ticks into the eased
+    // withdrawal: a near-complete hold canceled on blur must not finish.
+    const rest: Phase[] = h.mode === "press"
+      ? [{ to: pressPose(c, s.left, what, 0.014), ticks: 1 }]
+      : h.line.map(p => ({ ...p, then: undefined }));
+    s.watchAway = true;
+    h.mode = "reach";
+    h.stay = null;
+    play(h, [...rest, ...away(what)]);
+  };
   const latch = (h: Hand) => {
     h.stay = { p: h.p, q: h.q, pinch: h.pinch, curl: h.curl };
     h.mode = "latched";
@@ -2826,7 +2841,15 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       s.button = true;
       // a hand that is only coming away from a put-down may be sent again at once (a fumble taken back)
       const comingAway = h.holds === null && !s.watchUp && h.line.length > 0 && h.line.every((p, i) => p.holds === undefined || (i === 0 && h.lineTick > 0 && p.holds === null));
-      if (h.mode === "watch" || h.mode === "press" || (h.line.length > 0 && !comingAway)) return;
+      if (h.mode === "watch" || h.mode === "press" || (h.line.length > 0 && !comingAway)) {
+        // Looking needs no free fingers. Never turn this into a grab or tap.
+        if (s.seatReturn && s.watchUp && h.holds === null && !pointed(world, side) &&
+            !facePointed(world, side) && !theirsPointed(world) && !pullPointed(world)) {
+          delete s.seatReturn;
+          s.looking = true;
+        }
+        return;
+      }
       // A new aim or look belongs to the picture the player actually pressed.
       delete s.seatReturn;
       if (h.holds !== null) {
@@ -2982,14 +3005,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           }
           if (s.recline) s.recline = "return";
         }
-        if ((what === "seat" || what === "leave") && s.watchKey === what) {
-          delete s.watchKey;
-          if (s.right.mode !== "press" && !s.right.line.some(p => p.then === "press")) return;
-          const rest = s.right.mode === "press" ? [] : s.right.line.map((p) => ({ ...p, then: undefined }));
-          s.right.mode = "reach";
-          s.right.stay = null;
-          play(s.right, [...rest, ...away(what)]);
-        }
+        if ((what === "seat" || what === "leave") && s.watchKey === what) releaseWatch();
         return;
       }
       if (!mouseTakesKey(world, event.code, event.focused === true)) return;
@@ -3062,10 +3078,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
           s.lent = null;
         }
       } else if (what === "seat" || what === "leave") {
-        // Help can be open while the index finger is still coming away from H.
-        // Wait only for that tap, never for a held thing to be let go.
+        // Wait only for a previous watch finger to withdraw, never for a grip.
         if (!s.watchKey && s.watchUp && world.ui.helpOpen && !s.button && s.right.holds === null &&
-            (watchReady() || s.tappingHelp)) s.watchKey = what;
+            (watchReady() || s.watchAway)) s.watchKey = what;
       } else if (watchReady()) {
         press("watch", false);
       } else if (what === "help" && s.watchUp && s.right.holds === null) s.helpWaits = true;
@@ -3495,6 +3510,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         if (event.type === "down" && s.button) s.buttonHand = s.active;
         if (event.type === "up" || event.type === "cancel") delete s.buttonHand;
       }
+      // The engine advanced without this source (e.g. tracked hands). An R/L
+      // key-up in the headset never reaches the mouse. Retire its old hold
+      // on the skipped tick, before reading the headset's last contact.
+      if (s.tick < world.tick) {
+        if (s.watchKey) releaseWatch();
+        delete s.seatReturn;
+      }
       const home = s.seatReturn;
       if (home) {
         const t = Math.min(1, (s.tick - home.start + 1) / ticks(0.55));
@@ -3550,7 +3572,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         h.tip = tidy(h.tip + clamp(to - h.tip, -back / hz, USE.radPerSecond / hz));
       }
       // a help press that waited for the hand: made now that the watch is up and the hand is free
-      if (s.tappingHelp && !s.right.line.length) delete s.tappingHelp;
+      if (s.watchAway && !s.right.line.length) delete s.watchAway;
       if (!s.watchUp) {
         s.helpWaits = false;
         delete s.watchKey;
