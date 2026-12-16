@@ -392,8 +392,22 @@ export const TAP = { offM: 0.05, inM: 0.002, toS: 0.3, pressS: 0.14, holdS: 0.1,
  * the wrist is on the arm and APART_M and `clearM` more from the other wrist. With none the tool is carried as it
  * was. A cigar that lies on the table is met the same way. `endM`: an end from the cigar's middle (the shop's
  * CIGAR.foot and CIGAR.mouth). T closes the finger on the cutter (it is worked by the finger as the lighter is).
+ * THE OPENER AT THE CAP: the table pops the cap of a sealed beer when the opener, in a hand that does not hold the
+ * bottle, is within 0.055 m of the middle of its top for a quarter second (src/scenes/table/beer.ts, THE POP). With
+ * the pointer on a beer that stands on the table, or one his other hand holds where it was left, the opener's middle
+ * is held `capM` from the middle of its top: over it first, then to the near side and beside it.
  */
-export const MEET = { pointM: 0.08, cutM: 0.025, flameM: 0.06, clearM: 0.01, endM: 0.065 };
+/**
+ * A BEER OUT OF THE CASE BY THE MOUSE (the lead's B8645 and B8665: "the real mouse ... bottle opener"). The table
+ * makes a sealed beer at the grip point of an empty hand that closes in the open top of the standing case
+ * (src/scenes/table/beer.ts, beerCaseAt) and the hands' close window gives it, as with a peanut out of the bowl; the
+ * opener then pops its cap (MEET). A press whose ray meets the top of the case `inM` inside its outline is on the
+ * beers: the hand goes the peanut's way (NUT) over the middle of the top, turned as it carries a standing beer
+ * (`radiusM`, `halfM`: the table's bottle), from `fromM` over, and closes with the table's grip point `midOverM` over
+ * the top: the beer made there stands in the closing hand. A press on its wall takes the case as before.
+ */
+export const BEER_OUT = { inM: 0.03, midOverM: 0.06, fromM: 0.1, radiusM: 0.03, halfM: 0.115 };
+export const MEET = { pointM: 0.08, cutM: 0.025, flameM: 0.06, clearM: 0.01, endM: 0.065, capM: 0.02 };
 export const CIGAR_OUT = { overM: 0.05, fromM: 0.05, waitS: 0.2, restS: 0.6 };
 export const NUT = { inM: 0.045, overM: 0.07, inRimM: 0.005, downRad: (65 * Math.PI) / 180, waitS: 0.15 };
 
@@ -878,7 +892,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       const aimed = aimedPose(world, side, h, shape);
       if (aimed) return { ...aimed, ...closedFor(grip) };
     }
-    // the cutter or the lit lighter brought to the cigar in his other hand (MEET)
+    // the cutter or the lit lighter brought to the cigar, the opener to the cap of a beer (MEET)
     if (!onFelt && over === null && h.sendTo == null && turn === "down" && h.tip <= 1e-6) {
       const met = meetPose(world, side, shape);
       if (met) return met;
@@ -1342,12 +1356,16 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // ---- a peanut out of the bowl (the lead's B8199: "click the contents for a nut; rim for bowl") ----
   /** Whether the pointer is on what is IN the bowl: its ray crosses the plane of the rim within NUT.inM of the bowl's axis, the bowl standing free. */
   const nutPointed = (shape: ThingShape): boolean => {
-    if (shape.kind !== "peanut_bowl" || shape.where !== "table" || !port.openingAt) return false;
+    if ((shape.kind !== "peanut_bowl" && shape.kind !== "beer_case") || shape.where !== "table" || !port.openingAt) return false;
     const d = ray();
     if (Math.abs(d[1]) < 1e-6) return false;
     const t = (shape.p[1] + shape.halfHeight - headAt[1]) / d[1];
     if (t <= 0) return false;
-    return Math.hypot(headAt[0] + d[0] * t - shape.p[0], headAt[2] + d[2] * t - shape.p[2]) <= NUT.inM;
+    if (shape.kind === "peanut_bowl") return Math.hypot(headAt[0] + d[0] * t - shape.p[0], headAt[2] + d[2] * t - shape.p[2]) <= NUT.inM;
+    // A BEER OUT OF THE CASE (BEER_OUT): the ray meets the open top of the case, `inM` inside its outline
+    const on = rot(qConj(shape.q), sub(add(headAt, scale(d, t)), shape.p));
+    const half = shape.boxHalf ?? [shape.radius, shape.halfHeight, shape.radius];
+    return Math.abs(on[0]) <= half[0] - BEER_OUT.inM && Math.abs(on[2]) <= half[2] - BEER_OUT.inM;
   };
   /** The wrist that puts the table's grip point on the bowl's axis, `overM` over its rim: the fingers down into it and away from the shoulder. */
   const nutPose = (side: HandSide, bowl: ThingShape, overM: number): HandPose => {
@@ -1356,11 +1374,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return { p: wristFor(q, PUSH.grip, [bowl.p[0], bowl.p[1] + bowl.halfHeight + overM, bowl.p[2]]), q, pinch: 0, curl: CURLS.open };
   };
   /** One peanut: over the bowl, down into its opening, closed with no thing named (the table makes the peanut there and the hands' close window gives it), up again and carried. */
+  /**
+   * The wrist that holds a beer standing in the case, its middle `overM` over the middle of the case's top: the hand
+   * as it carries a standing beer, the table's grip point (where the table makes the beer) at that place.
+   */
+  const beerStandIn = (at: Vec3): ThingShape => ({ id: "", kind: "beer_bottle", p: at, q: [0, 0, 0, 1], radius: BEER_OUT.radiusM, halfHeight: BEER_OUT.halfM, flat: false, where: "air" });
+  const beerPose = (side: HandSide, crate: ThingShape, overM: number): HandPose => {
+    const at: Vec3 = [crate.p[0], crate.p[1] + crate.halfHeight + overM, crate.p[2]];
+    const pose = carryPose(side, c, beerStandIn(at), at, "down");
+    return { p: wristFor(pose.q, PUSH.grip, at), q: pose.q, pinch: 0, curl: CURLS.open };
+  };
+  const inPose = (side: HandSide, shape: ThingShape, into: boolean): HandPose =>
+    shape.kind === "beer_case" ? beerPose(side, shape, into ? BEER_OUT.midOverM : BEER_OUT.midOverM + BEER_OUT.fromM) : nutPose(side, shape, into ? -NUT.inRimM : NUT.overM);
   const nut = (side: HandSide, bowl: ThingShape) => {
     const h = s[side];
-    const over = nutPose(side, bowl, NUT.overM);
-    const into = nutPose(side, bowl, -NUT.inRimM);
-    const pinched = { pinch: 1, curl: CURLS.pinchRest };
+    const over = inPose(side, bowl, false);
+    const into = inPose(side, bowl, true);
+    const pinched = bowl.kind === "beer_case" ? closedFor(gripFor(side, beerStandIn(bowl.p))) : { pinch: 1, curl: CURLS.pinchRest };
     h.lift = 0;
     h.turn = 0;
     h.upWaiting = false;
@@ -1377,9 +1407,41 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   // ---- a tool brought to the cigar in his other hand (MEET) ----
   /** The kinds the finger works: the shop's own (grips.ts, WORKED_KINDS) and the cigar cutter (src/shop/cigar.ts, CUT). */
   const worked = (shape: Pick<ThingShape, "kind"> | null | undefined): { readonly tips: boolean } | undefined => workedBy(shape) ?? (shape?.kind === "cigar_cutter" ? { tips: false } : undefined);
+  /** The opener at the cap of the beer the pointer is on: one his other hand holds where it was left, else one that stands on the table. */
+  const capPose = (world: Readonly<World>, side: HandSide, shape: ThingShape): HandPose | null => {
+    const o = s[other(side)];
+    const d = ray();
+    const pointed = (it: ThingShape): boolean => {
+      // (the pointer anywhere on the bottle: the ray within its radius and `pointM` of its axis between its ends)
+      const up = rot(it.q, [0, 1, 0]);
+      for (const k of [-1, -0.5, 0, 0.5, 1]) {
+        const to = sub(add(it.p, scale(up, k * it.halfHeight)), headAt);
+        const t = dot(to, d);
+        if (t > 0 && len(sub(to, scale(d, t))) <= MEET.pointM) return true;
+      }
+      return false;
+    };
+    const inOther = o.mode === "latched" && o.holds !== null ? held(world, o) : null;
+    const there = inOther?.kind === "beer_bottle" ? inOther : (everything(world).find((it) => it.kind === "beer_bottle" && it.where === "table" && rot(it.q, [0, 1, 0])[1] > 0.99 && pointed(it)) ?? null);
+    if (!there || !pointed(there)) return null;
+    const up = rot(there.q, [0, 1, 0]);
+    const cap = add(there.p, scale(up, there.halfHeight));
+    const S = shoulderNow(side, c);
+    const out = norm([cap[0] - S[0], 0, cap[2] - S[2]]);
+    const flat: Vec3 = [out[2], 0, -out[0]];
+    const ways: Vec3[] = [up, norm(sub(up, out)), norm(add(up, flat)), norm(sub(up, flat)), scale(out, -1), flat, scale(flat, -1), norm(add(up, out))];
+    for (const w of ways) {
+      const mid = add(cap, scale(w, MEET.capM));
+      const pose = carryPose(side, c, shape, mid, "down");
+      if (dist(pose.p, S) > ARM_FULL_M - 1e-6 || dist(pose.p, o.p) < APART_M + MEET.clearM) continue;
+      return { ...pose, p: tidy3(pose.p) };
+    }
+    return null;
+  };
   const meetPose = (world: Readonly<World>, side: HandSide, shape: ThingShape): HandPose | null => {
     const cuts = shape.kind === "cigar_cutter";
     const lights = shape.kind === "lighter" && (world as { shop?: { lighterLit?: boolean } }).shop?.lighterLit === true;
+    if (shape.kind === "bottle_opener") return capPose(world, side, shape);
     if (!cuts && !lights) return null;
     // the cigar the pointer is on: the one his other hand holds where it was left, else one that lies on the table
     const o = s[other(side)];
@@ -2211,7 +2273,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       } else if (!shape) s.looking = true;
       else if (nutPointed(shape)) {
         // what is in the bowl, not the bowl: one peanut, where the arm of the leaned shoulder reaches into it; past it nothing is done
-        if (atEase(side) && dist(nutPose(side, shape, -NUT.inRimM).p, shoulderNow(side, c)) <= ARM_FULL_M && port.openingAt!(world, nutPose(side, shape, -NUT.inRimM), side) === shape.id) nut(side, shape);
+        if (atEase(side) && dist(inPose(side, shape, true).p, shoulderNow(side, c)) <= ARM_FULL_M && port.openingAt!(world, inPose(side, shape, true), side) === shape.id) nut(side, shape);
       }
       else if (cigarPointed(world, shape)) {
         // what is in the box, not the box: one cigar, where the arm of the leaned shoulder reaches over it; past it nothing is done
