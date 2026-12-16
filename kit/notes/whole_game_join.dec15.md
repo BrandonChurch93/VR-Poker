@@ -553,3 +553,9 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 - MEASURED red there: shop.takeoff-table 6 of 18 (9 of 18 on 133ac2ada; the same six on 8e122c358043; e98237dff shortens row (6)'s read from 15 to 9 entries); scene.sal.handsteps 1 of 10 by the 30000 ms limit (31.0 s); scene.sal.b720-hand-rule 1 of 5.
 - MEASURED: b720's 55 ticks are five change_out moves of "break a roll" (stack.You.15 to .19, first 63841) going alone after the let go; red on 133ac2ada too. STATED by men: it is theirs since 889fdf2a9f; the lead is asked which end.
 - Built: cd84da03fe09 (23683c08772c), 6bca481fb7a4 (19a404ffb1f7 with 0864e974bda6); tsc 0 on 6bca481fb7a4; tests running.
+
+## 10:06 AM Dec 16: new base ca7079bd7 (B8842); branch agent/whole-game-join-on-ca7079bd7
+- MEASURED: d4f7eeb4c0b9 off lead/gameplay ca7079bd7195: five --no-ff joins, 0 conflicts: 68d242165018 (053c6881dd5d), 65c71623ef2b (20962b2aa9a0), 198f67e61195 (1f38c6a544), bb2be323c70f (23683c08772c), d4f7eeb4c0b9 (19a404ffb1f7). e98237dff043 and 262ab7c7cff7 are not ancestors. tsc 0, fanhold.tool.ts --check exit 0. Subset running on two lanes; logs /dev/shm/b8022/l5.
+- MEASURED: men.owedfirst fails the same way on be423655d70f and 6bca481fb7a4: use.clippers.newhair.sal, 17 starts with the rule on against 16 off; off has lean back@1460, take the money@1548, answer@1848; on has idle@1460, take the money@1464, answer@1764, idle@1892.
+- MEASURED: shop.takeoff-table 9 failed of 18 on 133ac2ada, 6 on 8e122c358043 and 3e99119bf6a1; e98237dff shortens row (6) from 15 entries to 9. The lead holds e98237dff; agent/whole-game-join-on-133ac2ada stays at 3e99119bf6a1.
+- STATED by the lead (B8847): F is 56e29789c, G is ca7079bd7195, my branch aims at H; hold further joins.
