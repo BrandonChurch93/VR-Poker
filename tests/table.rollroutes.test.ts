@@ -173,6 +173,19 @@ describe("a sending the table withdrew is no break the dealer carried, by the ta
     expect(got.own[0]).toBe("its later sending 900 is not the dealer's (unclassified)");
   });
 
+  it("RED CONTROL, THE HOLDER OUTWAITS THE LIMIT (B8982, the lead's mail of 3:43 PM): the hold ends on the limit, the stack goes with no hand, the roll alone is stamped anew later: all six are NOT whole and what the stack did is named", () => {
+    const after = { tick: 1100, alone: true, air: 42, mm: 905, rest: 1145 };
+    const rows = [wRoll(), ...IDS.map((id) => wChange(id, { held: { ...wChange(id).held!, to: 1099, after } })), aRoll({ sent: 1235, letGo: 1700 })];
+    const got = lacksIn(rows);
+    console.log(`ROLLROUTES withdrawn, the limit outwaited: ${got.join(" | ")}`);
+    expect(got[0]).toBe("roll.You.0: withdrawn for the break 500: roll.You.0,stack.You.15,stack.You.16,stack.You.17,stack.You.18,stack.You.19; stamped anew for it: roll.You.0");
+    for (const line of got.slice(1)) {
+      expect(line).toContain("its hold ended on tick 1100 (+600 from the break) with the roll not handed over: written with NO hand at it, out of the dealer's hand and not lying on 42 ticks, 905 mm, lying +645");
+      expect(line).toContain("no later sending of it");
+    }
+    expect(got.length).toBe(6);
+  });
+
   it("the roll withdrawn with none of its change (some of it was out already, rollways.ts `missed`) is asked for the roll alone; a mark on a man's own piece, or on the dealer's piece with an own mark, is UNCLASSIFIED", () => {
     const rows = [wRoll(), aRoll(), ...IDS.map((id) => aChange(id, { sent: 500, again: undefined }))];
     expect(routesOf(rows, "Sal", MEN).heldback.map((r) => r.id)).toEqual(["roll.You.0"]);
