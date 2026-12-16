@@ -16,18 +16,35 @@
 // Selectors read, where the tree has them (the lead's B9141): faceActsAt and faceActAdds (src/faces/acts.ts),
 // witnessAt (src/faces/witness.ts), bodyActAt (src/faces/body-act.ts; not in the tree at 1052dd0cc7). Each is read
 // for what it returns; the Face's own `act` is not asked for, since another act may hold it on the same tick.
-// Worlds: night.first seeds 2 and 1987, night.later seed 1987 with a die and a lighter thrown at Donnie, and, for
+// Worlds (WORLDS below): plain nights; nights on which the made-up player is stopped and the table waits; and
+// night.later seed 1987 with a die and a lighter thrown at Donnie by scripted hands. Only a cue the game gives in
+// one of these makes a row eligible (the lead's B9155). Apart from them, and never eligible: for
 // a direction of the witness no night began, its marker set BY HAND on a stopped night (printed as such: the cue
 // itself is then not proved here). Reads only; nothing is called MET; a browser, pixels and a headset are UNKNOWN.
 // Run from the repo root:   [BACKED_IDS=F1.10,F1.11] node_modules/.bin/tsx kit/notes/third_reader/backed22.ts [out folder]
 // Exit 1 if an id asked for is not file-backed.
 import { copyFileSync, existsSync, linkSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
 
 const ROOT = resolve(process.env.REPO ?? ".");
 const OUT = resolve(process.argv[2] ?? join(ROOT, "out/third_reader/backed22"));
 const ALL22 = ["F1.07", "F1.09", "F1.10", "F1.11", "F1.12", "F1.13", "F1.14", "F1.15", "F1.17", "F1.21", "F1.28", "F1.30", "F1.36", "F1.37", "F1.38", "F1.39", "F1.40", "F1.41", "F1.42", "F1.43", "F1.44", "F1.46"];
 const ASKED = (process.env.BACKED_IDS ?? ALL22.join(",")).split(",").map((s) => s.trim()).filter(Boolean);
+// The played worlds. Each is the page's own capture night (startNight({ preset, seed, mode: "capture" })) with the
+// made-up player playing; `switches` are [tick, on] pairs that stop and start him as the page's api.setAutoplay
+// does, so that the table waits on the player (talk_builder's recipes, Dec 16, 2026: the lulls of F1.39, F1.40
+// and F1.46). Nothing else is set in the world. BACKED_WORLDS takes the same list as JSON.
+type WorldSpec = { preset: string; seed: number; switches?: [number, boolean][]; last?: number };
+const WORLDS: WorldSpec[] = process.env.BACKED_WORLDS ? JSON.parse(process.env.BACKED_WORLDS) : [
+  { preset: "night.first", seed: 2 },
+  { preset: "night.first", seed: 1987 },
+  { preset: "night.first", seed: 3, last: 33100 },
+  { preset: "night.first", seed: 2, switches: [[0, false]], last: 5800 },
+  { preset: "night.first", seed: 2, switches: [[3569, false], [7852, true], [12915, false], [15113, true]], last: 15200 },
+  { preset: "night.first", seed: 1987, switches: [[68583, false], [70690, true]], last: 70700 },
+];
 const WITNESS_IDS = ["F1.07", "F1.09", "F1.36", "F1.37", "F1.38", "F1.39", "F1.40", "F1.43", "F1.46"];
 const BODY_MODULES = ["src/faces/body-act.ts", "src/faces/acts.ts", "src/faces/witness.ts"];
 const FACE_IDS = ["F1.10", "F1.11", "F1.12", "F1.17", "F1.21", "F1.41", "F1.42"];
@@ -36,6 +53,7 @@ type Man = (typeof MEN)[number];
 type Kind = "face" | "witness" | "body";
 type Out = { id: string; values: Record<string, number> } | null;
 const text = (p: string) => readFileSync(join(ROOT, p), "utf8");
+const commitOf = (): string | null => { try { return execFileSync("git", ["rev-parse", process.env.ACTS7_COMMIT ?? "HEAD"], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return null; } };
 const moved = (v: Record<string, number> | undefined | null): boolean => !!v && Object.values(v).some((x) => typeof x === "number" && Math.abs(x) > 1e-9);
 const same = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
 
@@ -157,6 +175,21 @@ const main = async () => {
   const firstRows = packed ? JSON.parse(readFileSync(join(dist, packManifest.faces), "utf8")).rows : null;
   const laterRows = packed ? JSON.parse(readFileSync(join(dist, packManifest.facesLater), "utf8")).rows : null;
   const whereOf = (id: string): string => (packed ? (id in firstRows ? `${packManifest.faces} (the button's share)` : id in laterRows ? `${packManifest.facesLater} (after the button)` : "in no pack") : `faces/${id}.json`);
+  // What each file is: its bytes as git names them, and what it moves above the mouth.
+  const facts: Record<string, any> = {};
+  for (const id of ALL22) {
+    const path = `public/faces/${id}.json`;
+    const bytes = readFileSync(join(ROOT, path));
+    const blob = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+    let tracked: string | null = null;
+    try { tracked = execFileSync("git", ["ls-tree", process.env.ACTS7_COMMIT ?? "HEAD", "--", path], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).split(/\s+/)[2] ?? null; } catch { tracked = null; }
+    const f = got[manOf(id)]?.get(id) ?? null;
+    const above: Record<string, number> = {};
+    const track = createHash("sha256");
+    if (f) for (let i = 0; i < f.frames; i++) { const v = valuesAt(f, i); for (const n of Object.keys(v).sort()) if (!isMouthShape(n, f.man, config) && !isEyeLook(n) && v[n] > 1e-9) { above[n] = Math.max(above[n] ?? 0, Math.round(v[n] * 1000) / 1000); track.update(`${i} ${n} ${v[n].toFixed(6)}\n`); } }
+    const lists = ["FACE_ACTS", "ALL_ACTS"].filter((k) => Array.isArray(acts[k]) && acts[k].some((r: any) => r.id === id));
+    facts[id] = { path, blob, trackedBlob: tracked, bytes: bytes.length, read: !!f, man: f?.man ?? null, silent: f?.silent ?? null, frames: f?.frames ?? null, seconds: f?.seconds ?? null, movesAboveTheMouth: above, aboveDigest: Object.keys(above).length ? track.digest("hex").slice(0, 16) : null, namedByLists: lists };
+  }
   const drawn: Record<string, boolean> = Object.fromEntries(ALL22.map((id) => { const f = acts.actFileOf(id); return [id, !!f && got[manOf(id)].get(id) === f]; }));
   globalThis.fetch = realFetch;
   delete (globalThis as any).document;
@@ -277,17 +310,23 @@ const main = async () => {
 
   await readTheList();
   const runs: Record<string, number> = {};
-  const byHandAt: Record<string, number> = {}; // the tick of seed 2 at which a man's markers were set by hand
-  for (const seed of [2, 1987]) {
-    const name = `night.first seed ${seed}`;
-    const n = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const cueOfRun: Record<string, string> = {};
+  const byHandAt: Record<string, number> = {}; // the tick of the first world at which a man's markers were set by hand
+  for (const [wi, spec] of WORLDS.entries()) {
+    const { preset, seed } = spec, switches = spec.switches ?? [], limit = spec.last ?? 400000;
+    const name = `${preset} seed ${seed}${switches.length ? `, the made-up player stopped and started at ${JSON.stringify(switches)}` : ""}${spec.last ? `, to tick ${spec.last}` : ""}`;
+    cueOfRun[name] = switches.length ? "natural, the player waited for" : "natural";
+    const n = startNight({ preset, seed, mode: "capture" });
     const world = n.engine.world;
-    for (let i = 0; i < 400000 && !world.game.over; i++) {
+    world.hands.autoplay = true;
+    let sw = 0;
+    for (let i = 0; i < 400000 && !world.game.over && world.tick < limit; i++) {
+      while (sw < switches.length && switches[sw]![0] === world.tick) world.hands.autoplay = switches[sw++]![1];
       n.engine.step(1);
       measure(world, world.tick, name);
       // The nine directions once each with the marker set BY HAND, on the first tick past 3000 at which the man
       // is idle with no line and nothing on: the night is not stepped while these are read, and is not changed.
-      if (seed === 2 && world.tick > 3000) for (const man of ["Sal", "Donnie"] as const) {
+      if (wi === 0 && world.tick > 3000) for (const man of ["Sal", "Donnie"] as const) {
         const m = world.men[man];
         if (byHandAt[man] != null || m.action !== "idle" || m.lineId || m.witness || onAt(world, man, world.tick).length) continue;
         byHandAt[man] = world.tick;
@@ -303,6 +342,7 @@ const main = async () => {
   }
   {
     const name = "night.later seed 1987, a die and a lighter thrown at Donnie";
+    cueOfRun[name] = "scripted hands";
     const n = startNight({ preset: "night.later", seed: 1987 });
     const world = n.engine.world;
     const hands = scriptedHands(config, tablePort, n.engine.ctx.random, []);
@@ -319,13 +359,17 @@ const main = async () => {
   hold({});
 
   // ---- the answer, by id
-  const cues: Record<string, string[]> = { natural: [], "scripted hands": [], "by hand": [], none: [] };
-  const rows: string[] = ["id\tman\tkind\tcue\tbegun on plain nights\tbegun under scripted hands\tloaded from\theld at the button\theld when the later share is refused\tthe drawer's own object\tfile held\tbegun\tticks on\talone on\tALL differs from OFF\tmoves with its file OFF\tZERO differs from OFF\tALL differs from ZERO\tover the file\tmouth\tnot alone\tpeak\tshape\tworld\tfile-backed\twhy not"];
+  const cues: Record<string, string[]> = { natural: [], "natural, the player waited for": [], "scripted hands": [], "by hand": [], none: [] };
+  const rows: string[] = ["id\tman\tkind\tcue\tbegun on plain nights\tbegun with the player waited for\tbegun under scripted hands\tloaded from\theld at the button\theld when the later share is refused\tthe drawer's own object\tfile held\tbegun\tticks on\talone on\tALL differs from OFF\tmoves with its file OFF\tZERO differs from OFF\tALL differs from ZERO\tover the file\tmouth\tnot alone\tpeak\tshape\tworld\tfile-backed\twhy not"];
   const answer: Record<string, any> = {};
   const notBacked: string[] = [];
   for (const id of ALL22) {
     const st = played[id]?.ticks ? played[id] : (handMade[id] ?? played[id]);
     const why: string[] = [];
+    if (facts[id].trackedBlob !== null && facts[id].trackedBlob !== facts[id].blob) why.push("the file on disk is not the one tracked at the commit");
+    if (facts[id].silent !== true) why.push("the file is not marked silent, or was not read");
+    if (!Object.keys(facts[id].movesAboveTheMouth).length) why.push("the file moves nothing above the mouth");
+    if (!facts[id].namedByLists.length) why.push("no list of src/faces/acts.ts names it (FACE_ACTS, ALL_ACTS)");
     if (!held[id]) why.push("the loader's file is not held by the registry");
     else if (!drawn[id]) why.push("the registry's file is not the object the man's own list holds");
     if (held[id] && whereOf(id) === "in no pack") why.push("it is in no pack");
@@ -340,20 +384,23 @@ const main = async () => {
       if (st.mouth > 0) why.push(`the mouth differs on ${st.mouth} ticks`);
       if (st.notAlone > 0) why.push(`turning it off changed something else on ${st.notAlone} ticks`);
     }
+    const begun = st ? Object.values(st.begunIn).reduce((a, b) => a + b, 0) : 0;
+    const begunBy = (kind: string) => Object.entries(played[id]?.begunIn ?? {}).filter(([k]) => cueOfRun[k] === kind).reduce((a, [, b]) => a + b, 0);
+    const natural = begunBy("natural"), idleBegun = begunBy("natural, the player waited for"), scripted = begunBy("scripted hands");
+    // The kinds of cue, never mixed. The game's own: on a plain night; on a night the player sits out; under
+    // hands this script moves (the hit is the game's). Not the game's: a marker this script sets. Only the
+    // game's own cue can make a row eligible (the lead's B9155: no artificial marker).
+    const cue = natural ? "natural" : idleBegun ? "natural, the player waited for" : scripted ? "scripted hands" : st?.ticks ? "by hand" : "none";
+    const whereBegun = Object.entries(played[id]?.begunIn ?? {}).map(([k, v]) => `${k}: ${v}`);
+    if (cue === "by hand") why.push("its cue was set by this script, not by the game");
+    cues[cue].push(id);
     const ok = why.length === 0;
     if (!ok && ASKED.includes(id)) notBacked.push(id);
-    const begun = st ? Object.values(st.begunIn).reduce((a, b) => a + b, 0) : 0;
-    const natural = Object.entries(played[id]?.begunIn ?? {}).filter(([k]) => k.startsWith("night.first")).reduce((a, [, b]) => a + b, 0);
-    const scripted = Object.entries(played[id]?.begunIn ?? {}).filter(([k]) => !k.startsWith("night.first")).reduce((a, [, b]) => a + b, 0);
-    // Three kinds of cue, never mixed: the game's own on a plain night; the game's own under hands this script
-    // moves; a marker this script sets (the cue is then not the game's and is not proved).
-    const cue = natural ? "natural" : scripted ? "scripted hands" : st?.ticks ? "by hand" : "none";
-    cues[cue].push(id);
-    answer[id] = { man: manOf(id), kind: kindOf(id), cue, begunOnPlainNights: natural, begunUnderScriptedHands: scripted, loadedFrom: whereOf(id), theDrawersOwnObject: drawn[id], held: !!held[id], fileBacked: ok, whyNot: why, byHand: st?.byHand ?? false, ...(st ?? {}) };
-    rows.push([id, manOf(id), kindOf(id), cue, natural, scripted, whereOf(id), route.button.held.includes(id) ? "yes" : "no", route.refused.held.includes(id) ? "yes" : "no", drawn[id] ? "yes" : "no", held[id] ? "yes" : "no", begun, st?.ticks ?? 0, st?.soloTicks ?? 0, st?.onDiffers ?? 0, st?.offStillMoves ?? 0, st?.zeroNotOff ?? 0, st?.zeroDiffers ?? 0, st?.over ?? 0, st?.mouth ?? 0, st?.notAlone ?? 0, (st?.peak ?? 0).toFixed(4), st?.shape ?? "", st?.byHand ? "marker by hand" : st && st.ticks ? "played" : "", ok ? "yes" : "no", why.join("; ")].join("\t"));
+    answer[id] = { man: manOf(id), kind: kindOf(id), cue, begunOnPlainNights: natural, begunWithThePlayerWaitedFor: idleBegun, begunUnderScriptedHands: scripted, whereBegun, file: facts[id], loadedFrom: whereOf(id), theDrawersOwnObject: drawn[id], held: !!held[id], fileBacked: ok, whyNot: why, byHand: st?.byHand ?? false, ...(st ?? {}) };
+    rows.push([id, manOf(id), kindOf(id), cue, natural, idleBegun, scripted, whereOf(id), route.button.held.includes(id) ? "yes" : "no", route.refused.held.includes(id) ? "yes" : "no", drawn[id] ? "yes" : "no", held[id] ? "yes" : "no", begun, st?.ticks ?? 0, st?.soloTicks ?? 0, st?.onDiffers ?? 0, st?.offStillMoves ?? 0, st?.zeroNotOff ?? 0, st?.zeroDiffers ?? 0, st?.over ?? 0, st?.mouth ?? 0, st?.notAlone ?? 0, (st?.peak ?? 0).toFixed(4), st?.shape ?? "", st?.byHand ? "marker by hand" : st && st.ticks ? "played" : "", ok ? "yes" : "no", why.join("; ")].join("\t"));
   }
   writeFileSync(join(OUT, "backed22.tsv"), rows.join("\n") + "\n");
-  writeFileSync(join(OUT, "backed22.json"), JSON.stringify({ asked: ASKED, route, cues, markersByHand: handMade, runs, byHandAt, bodyActAt: bodyFrom || null, allActs: table ? table.length : null, tableWrong, held: Object.keys(held), byHand, aloneChecks, notBacked, answer }, null, 1) + "\n");
+  writeFileSync(join(OUT, "backed22.json"), JSON.stringify({ commit: commitOf(), asked: ASKED, worlds: WORLDS, cueOfRun, route, cues, markersByHand: handMade, runs, byHandAt, bodyActAt: bodyFrom || null, allActs: table ? table.length : null, tableWrong, held: Object.keys(held), byHand, aloneChecks, notBacked, answer }, null, 1) + "\n");
   console.log(rows.join("\n"));
   console.log(`[backed22] worlds ${JSON.stringify(runs)}`);
   console.log(`[backed22] ALL_ACTS: ${table ? `${table.length} rows, wrong ${tableWrong.length}` : "not in the tree"}; bodyActAt: ${bodyFrom || "not in the tree"}; files held ${Object.keys(held).length}: ${Object.keys(held).join(" ")}; alone checks ${aloneChecks}; read only with a marker set by hand (seed 2, ticks ${JSON.stringify(byHandAt)}): ${byHand.join(" ") || "none"}`);
