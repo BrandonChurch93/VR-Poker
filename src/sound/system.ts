@@ -30,7 +30,7 @@ import { bedGain } from "../scenes/room/index";
 import { actionMarks, MEN } from "../scenes/sal/puppet/api";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
-import { HAND_KNOCK, handKnockHeard, stepActivities, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
+import { HAND_KNOCK, handKnockHeard, KEYS_HAND, keysDownHeard, stepActivities, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
 import { stepBrush } from "./brush";
 import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
@@ -272,6 +272,8 @@ const stepGame = (world: World, ctx: Ctx) => {
     // The player's knock that the game takes as his move already sounded where his knuckles landed (HAND_KNOCK,
     // src/sound/things.ts): one knock, one sound. A move with no hand in it (a key, a script) sounds here as before.
     if (s && s.id === HAND_KNOCK.id && s.source === "seat:You" && handKnockHeard(world, ctx.clock.tickHz)) continue;
+    // The keys the player's own hand laid past the line already sounded where and when they came down (KEYS_HAND).
+    if (s && e.kind === "keys_staked" && s.id === KEYS_HAND.down && keysDownHeard(world, ctx.clock.tickHz)) continue;
     if (s) sounding(world, ctx, s);
   }
   stepShuffle(world, ctx);

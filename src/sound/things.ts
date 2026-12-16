@@ -116,6 +116,8 @@ export const THING_SOUNDS: readonly ThingSound[] = [
   { what: "struck", kinds: ["glass"], on: ["rail"], id: "glass.down_wood", once: 0.5 },
   { what: "struck", kinds: ["whiskey_bottle"], on: ["rail"], id: "bottle.down", once: 0.5 },
   { what: "struck", kinds: ["beer_bottle"], on: ["rail"], id: "beer.down", once: 0.5 },
+  // A tumbler knocked over that rolls into the rail (the table's "hit" on "rail", MEASURED 0.38 and 0.68 m/s) stays
+  // silent: "a lying glass is not set down" (tests/sound.things.test.ts), and the list has no other sound of it.
   // The car keys. "Landing on paper money on felt"; "keys picked up, shaken or dropped on the floor".
   { what: "landed", kinds: ["keys"], on: ["felt"], id: "keys.drop", once: 0.5 },
   { what: "landed", kinds: ["keys"], on: ["floor"], id: "keys.handle", once: 1.5 },
@@ -125,7 +127,11 @@ export const THING_SOUNDS: readonly ThingSound[] = [
   { what: "landed", kinds: SMALL_METAL, on: ["felt"], id: "drop.felt", once: 0.5 },
   { what: "landed", kinds: SMALL_METAL, on: ["floor"], id: "drop.metal_floor", once: 1.5 },
   { what: "landed", kinds: ["camera", "boombox"], on: ["floor"], id: "drop.plastic_floor", once: 1.5 },
-  { what: "hit", kinds: [...SMALL_METAL, "keys", "die"], on: ["wall"], id: "drop.wall", once: 0.5 },
+  // "A thrown thing hits the plaster wall" (the list's own `when`). A glass or a bottle that hits it and does not
+  // break there is such a thing (MEASURED in the joined game: a beer bottle tossed meets the wall at 1.16 m/s, 21
+  // ticks before it breaks on the floor; silent until Dec 16, 2026). One that breaks on that tick sounds its break
+  // alone (soundsOfThings, `broke`). The lead's B8428 (a shipped sound for an uncovered trigger); the sound builder's call.
+  { what: "hit", kinds: [...SMALL_METAL, "keys", "die", "glass", "whiskey_bottle", "beer_bottle"], on: ["wall"], id: "drop.wall", once: 0.5 },
   // The beer case. "The case is bumped": a thing with some weight meets it (the table says the two either way
   // round), or the case itself comes down. One piece is three seconds of "full beer bottles shifting and
   // knocking glass on glass inside a wooden crate". (A bottle pulled from the case: the table pulls none.)
@@ -440,7 +446,7 @@ export const DICE_SHAKE = { speedMps: 0.9, turns: 3, windowSeconds: 0.7, restSec
 interface HandMemory {
   /** The ranking cards that are up: a hand took each and it has not come to rest on the table since. */
   cards: Set<string>;
-  /** The glasses and bottles that are up: a hand of the player took each and nothing has sounded its coming down since. */
+  /** The glasses, bottles and car keys that are up: a hand of the player took each and nothing has sounded its coming down since. */
   vessels: Set<string>;
   /** Each die in a hand: where it was, the way it last went fast, the ticks of its turns. */
   dice: Map<string, { p: Vec3; way: Vec3 | null; turns: number[] }>;
@@ -466,7 +472,25 @@ const SET_DOWN: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   glass: { felt: "glass.down_felt", rail: "glass.down_wood", "side table": "glass.down_wood", crate: "glass.down_wood" },
   whiskey_bottle: { felt: "bottle.down", rail: "bottle.down", "side table": "bottle.down", crate: "bottle.down" },
   beer_bottle: { felt: "beer.down", rail: "beer.down", "side table": "beer.down", crate: "beer.down" },
+  // The car keys the hand lays on the felt (the lead's B8428): the sound the table's own "landed" of them on the felt
+  // already has (THING_SOUNDS). On bare wood the list has no sound of them: silent.
+  keys: { felt: "keys.drop" },
 };
+/**
+ * THE CAR KEYS IN THE PLAYER'S HAND (the lead's B8428, Dec 16, 2026). `id`, `once`: "keys picked up, shaken or
+ * dropped on the floor" (keys.handle) on the tick a hand of the player takes them, not again within `once` (the
+ * floor line's own). `stakeSeconds`: the game says `keys_staked` when the keys have lain past the line, let go, for
+ * its commit time (config game.commitSeconds, 1.2 s; MEASURED at the keys offer, preset keys.offer: laid at tick
+ * 129, staked at 206), and the sound played keys.drop for it THEN, at the seat. The keys' own coming down (a row
+ * with a place and no named source: a landing, or the hand's laying them down) is that drop: the game's row that
+ * comes this soon after it sounds no second time (tests/sound.keyshand.test.ts holds this number over the game's).
+ * A stake with no hand in it (a key, a script, keys that lay there from before) sounds at the seat as before.
+ */
+export const KEYS_HAND = { id: "keys.handle", once: 1.5, down: "keys.drop", stakeSeconds: 2.5 } as const;
+
+/** Did the keys' own coming down sound (a placed row of keys.drop) inside KEYS_HAND.stakeSeconds before this tick, or on it. */
+export const keysDownHeard = (world: Readonly<World>, tickHz: number): boolean =>
+  soundedWithin(world.sound.events, KEYS_HAND.down, world.tick, Math.round(KEYS_HAND.stakeSeconds * tickHz) + 1, true);
 /** THING_SOUNDS' own `once` of the four set-down sounds. */
 const SET_DOWN_ONCE_SECONDS = 0.5;
 /** Does the table say a coming down of this thing on this tick: a landing, a blow, a strike on the rail, a tip or a break. */
@@ -517,8 +541,14 @@ export const stepTaken = (world: World, ctx: Ctx): SoundEvent[] => {
     }
     const setDown = SET_DOWN[t.kind];
     if (setDown) {
-      if (held(t) && t.where !== "away") mem.vessels.add(t.id);
-      else if (mem.vessels.has(t.id)) {
+      if (held(t) && t.where !== "away") {
+        // The keys taken up: "keys picked up" (KEYS_HAND), once a taking, at the keys.
+        if (t.kind === "keys" && !mem.vessels.has(t.id) && !soundedWithin(log, KEYS_HAND.id, world.tick, Math.round(KEYS_HAND.once * hz)) && Array.isArray(t.p) && Number.isFinite(t.p[0]) && Number.isFinite(t.p[1]) && Number.isFinite(t.p[2])) {
+          const row = sounding(world, ctx, { id: KEYS_HAND.id, at: [t.p[0], t.p[1], t.p[2]] });
+          if (row) written.push(row);
+        }
+        mem.vessels.add(t.id);
+      } else if (mem.vessels.has(t.id)) {
         // Still on its way (falling, or carried home along a path): wait. Anywhere but at rest on the table it is
         // not "set down" (the floor, a man's hand, gone, lying, broken), and a coming down the table SAID on this
         // tick (landed, hit, struck, tipped, broke: soundsOfThings and stepActivities read it) is that row's sound.

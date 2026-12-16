@@ -13,6 +13,7 @@ import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { lampPlaces } from "../src/scenes/room/room";
 import { gripPointOf } from "../src/scenes/table/queries";
+import { KEYS_HAND } from "../src/sound/things";
 
 interface Said { tick: number; what: string; cue: string; id: string; on: string; speed: number }
 interface Rest { tick: number; on: string; where: string }
@@ -29,8 +30,8 @@ interface Leg { side: "left" | "right"; to: [number, number, number]; ticks: num
  * night.later, seed 1987, the hands' scripted source from the first tick. `press` is pressed once, on tick 30 (a
  * thing bought in the game's own shop: no money of anyone's). `lead` leads a wrist through places from the next tick.
  */
-const nightByHands = (press: string | null = null) => {
-  const night = startNight({ preset: "night.later", seed: 1987 });
+const nightByHands = (press: string | null = null, preset = "night.later", seed = 1987) => {
+  const night = startNight({ preset, seed });
   const world = night.engine.world as World;
   const hands = scriptedHands(config, tablePort, night.engine.ctx.random, []);
   let n = 0;
@@ -345,6 +346,11 @@ describe("the things' sounds by the player's real hands, in the whole game (nigh
         expect(broke.length).toBe(1);
         expect(of(b.heard, "beer.smash").map((e) => e.tick)).toEqual([broke[0]!.tick]);
         expect(down).toEqual([]);
+        // On its way it meets the plaster wall and does not break there: "a thrown thing hits the plaster wall" (B8428).
+        const wall = came(b.said, "hit", beer!.id, "wall");
+        expect(wall.length).toBeGreaterThan(0);
+        expect(wall[0]!.tick).toBeLessThan(broke[0]!.tick);
+        expect(of(b.heard, "drop.wall").map((e) => e.tick)).toEqual([wall[0]!.tick]);
       }
       console.log(`MEASURED: beer ${beer!.id} taken tick ${taken[0]!.tick}, heard ${told(a.heard)}; ${how}: heard ${told(b.heard)}`);
     }
@@ -382,4 +388,45 @@ describe("the things' sounds by the player's real hands, in the whole game (nigh
     expect(of(slow.heard, "glass.down_felt").map((e) => e.tick)).toEqual([slow.rest!.tick]);
     console.log(`MEASURED: glass flung at 3.6 m/s from 0.3 m: landed on the floor tick ${floor[0]!.tick} at ${floor[0]!.speed.toFixed(2)} m/s, heard ${told(fast.heard)}; at 2 m/s: carried home, at rest tick ${slow.rest!.tick}, heard ${told(slow.heard)}`);
   }, 120000);
+
+  it("the car keys at the keys offer (keys.offer, seed 3), taken up and laid past the line by the hand: keys.handle at the taking, keys.drop where and when they come down, and the game's stake sounds no second one", () => {
+    const n = nightByHands(null, "keys.offer", 3);
+    n.play(30);
+    n.hands.add([{ do: "take", hand: "right", thing: "keys" }, { do: "put", hand: "right", at: [0, 0] }]);
+    const heard: SoundEvent[] = [];
+    let took = -1;
+    let laid = -1;
+    let staked = -1;
+    for (let i = 0; i < 300; i++) {
+      const tick = n.world.tick;
+      heard.push(...n.play(1).heard);
+      const keys = n.world.things.list.find((t: Thing) => t.id === "keys")!;
+      const inHand = keys.heldBy === "left" || keys.heldBy === "right";
+      if (took < 0 && inHand) took = tick;
+      if (took >= 0 && laid < 0 && !inHand) laid = tick;
+      if (staked < 0 && n.world.game.happenings.some((e) => e.kind === "keys_staked")) staked = tick;
+    }
+    expect(took).toBeGreaterThan(0);
+    expect(laid).toBeGreaterThan(took);
+    expect(staked, "the game took the keys laid past the line as the stake").toBeGreaterThan(laid);
+    expect(of(heard, "keys.handle").map((e) => e.tick)).toEqual([took]);
+    const drops = of(heard, "keys.drop");
+    expect(drops.map((e) => e.tick)).toEqual([laid]);
+    expect(drops[0]!.source).toBeNull();
+    const keys = n.world.things.list.find((t: Thing) => t.id === "keys")!;
+    expect(Math.hypot(drops[0]!.at![0] - keys.p[0], drops[0]!.at![2] - keys.p[2])).toBeLessThan(0.02);
+    // The number that holds the game's row back stands over the game's own commit time, and over what was measured.
+    expect(KEYS_HAND.stakeSeconds).toBeGreaterThan(config.game.commitSeconds);
+    expect(staked - laid).toBeLessThanOrEqual(Math.round(KEYS_HAND.stakeSeconds * n.hz));
+    console.log(`MEASURED: keys taken tick ${took}, laid past the line tick ${laid}, staked by the game tick ${staked} (${((staked - laid) / n.hz).toFixed(2)} s); heard ${told(heard.filter((e) => e.id.startsWith("keys.")))}`);
+  }, 120000);
+
+  it("a stake with no hand in it (keys.hand, seed 3, the made-up player) sounds at the seat on the game's tick, as before", () => {
+    const night = startNight({ preset: "keys.hand", seed: 3 });
+    const world = night.engine.world as World;
+    night.engine.step(5);
+    const keys = world.sound.events.filter((e) => e.action === "play" && e.id.startsWith("keys."));
+    expect(keys.map((e) => `${e.id} ${e.source}`)).toEqual(["keys.drop seat:You"]);
+    console.log(`MEASURED: keys.drop at seat:You tick ${keys[0]!.tick}, the night at tick ${world.tick}`);
+  }, 240000);
 });
