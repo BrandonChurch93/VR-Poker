@@ -34,6 +34,7 @@ import { sayTaken, stepBroken } from "./acts";
 import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong } from "./dice";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanutReplies, stepPeanuts } from "./peanut";
+import { keepThrownCash } from "./cashkept";
 import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
@@ -201,6 +202,10 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       if (keys && keys.heldBy === null && !pastTheLine(things, "You").keys) toPot(things, keys, tick, clock);
       break;
     }
+    case "money_spent":
+      // Money thrown at a man that the game took as his (the lead's B8217; cashkept.ts): any other spend is not shown here.
+      keepThrownCash(things, e, tick, clock);
+      break;
     case "move_refused":
       // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
       // (letgo.ts). Too few stacks for the move is not that: they stay there and it is still his turn.
