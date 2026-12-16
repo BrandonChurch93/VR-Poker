@@ -36,7 +36,9 @@ import type { Card } from "../src/game/events";
 import type { Thing, Vec3, World } from "../src/core/world";
 import { BAR_MM, seatThree } from "../src/scenes/men/nightwrists.tool";
 import { REACH } from "../src/scenes/men/reach";
-import { backStepsOf, type BackSteps } from "../src/scenes/sal/built/back";
+import { BACK, backStepsOf, type BackSteps } from "../src/scenes/sal/built/back";
+import { BACK_MOST, backCarries } from "../src/scenes/sal/puppet/respond";
+import { backMoreTicks } from "../src/scenes/sal/puppet/system";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
 import { STEPS } from "../src/scenes/table/handsteps";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
@@ -73,6 +75,48 @@ describe("Sal sends money back with his hand on the stack", () => {
     const holds: Vec3[] = Array.from({ length: 38 }, () => [-0.2, 0.78, -0.4] as Vec3);
     expect(backStepsOf({ ...move, args: ["You", "extra"] } as never, 4, holds, null)).toBeNull();
     expect(backStepsOf({ ...move, variant: 1, args: ["Vince"] } as never, 4, holds, null)).not.toBeNull();
+  });
+  // THE LENGTH AND THE CAP (the lead's B8553: "Use 16 ticks a further stack ... to finish every gather before the
+  // first release"; "No truncating any money: derive the cap from reachable returns or handle larger counts safely").
+  it("a return of m stacks is 16 ticks longer a stack after the first; the cap is the most the game sends back less one carry of the rest; none is left out", () => {
+    const g = config.game as { betStacksAfterDraw: number; maxRaisesPerRound: number };
+    // The most the game sends back to one seat: a man's round with every raise, the player in for none of it.
+    const reach = g.betStacksAfterDraw * (1 + g.maxRaisesPerRound);
+    expect(BACK_MOST).toBe(BACK.most);
+    // The hold at the touch of the last stack under his hand is inside the table's bar.
+    expect(BACK.cupM + BACK.thickM * (BACK.most - 1)).toBeLessThanOrEqual(STEPS.touchMostM + 1e-9);
+    for (let n = 1; n <= reach + 4; n++) {
+      const carries = backCarries(n);
+      expect(carries.reduce((a, b) => a + b, 0), `stacks in the carries of a return of ${n}`).toBe(n);
+      expect(carries.every((c) => c >= 1 && c <= BACK_MOST), `carries of ${n}: ${carries.join(",")}`).toBe(true);
+      expect(carries.length).toBe(Math.ceil(n / BACK_MOST));
+    }
+    expect(backCarries(reach)).toEqual([5, 1]);
+    for (let m = 1; m <= BACK_MOST; m++) expect(backMoreTicks(["Donnie", m], 4)).toBe(16 * (m - 1));
+    expect(backMoreTicks(["Donnie", 9], 4)).toBe(16 * (BACK_MOST - 1));
+    expect(backMoreTicks([3], 4)).toBe(32);
+    expect(backMoreTicks(["You", "extra"], 4)).toBe(0);
+    // His hand's steps on made moves, no night: a row of stacks 150 mm apart (3 steps of his body), his first touch
+    // as late as the action's step 11. Every stack up to the cap has steps, its own touch, and no let go is
+    // before the last touch; a sixth in the list has none (it is not his hand's on this carry).
+    const holds: Vec3[] = Array.from({ length: 40 }, () => [-0.2, 0.78, -0.4] as Vec3);
+    for (const far of [0.3, 0.57]) {
+      for (let m = 2; m <= BACK_MOST + 1; m++) {
+        const group: Vec3[] = Array.from({ length: m }, (_x, i) => [-0.2 + 0.15 * i, 0.773, -0.4 + far] as Vec3);
+        const until = 100 + 52 + backMoreTicks(["Donnie", m], 4);
+        const all = group.map((from, nth) => backStepsOf({ seat: "Sal", kind: "take_back", thing: `stack.You.${nth}`, thingKind: "stack", first: 101 + 3 * nth, nth, of: m, from, to: [0.6, 0.767, 0.1], group, groupTo: [0.6, 0.1], action: "slide stacks back", variant: 1, args: ["Donnie", Math.min(m, BACK_MOST)], actionSince: 100, actionUntil: until, cutAt: null } as never, 4, holds, null));
+        const his = all.slice(0, BACK_MOST);
+        expect(his.every((x) => x !== null), `far ${far}, ${m} stacks: each of the first ${BACK_MOST} has steps`).toBe(true);
+        if (m > BACK_MOST) expect(all[BACK_MOST], "the sixth of a list").toBeNull();
+        const touches = his.filter((x) => x !== null).map((x) => x!.touch), lets = his.filter((x) => x !== null).map((x) => x!.letGo);
+        for (let i = 1; i < touches.length; i++) {
+          expect(touches[i]! - touches[i - 1]!, `far ${far}, ${m} stacks: touches ${touches.join(",")}`).toBe(12);
+          expect(lets[i]! - lets[i - 1]!, `far ${far}, ${m} stacks: let goes ${lets.join(",")}`).toBe(4);
+        }
+        expect(Math.min(...lets), `far ${far}, ${m} stacks: touches ${touches.join(",")}, let goes ${lets.join(",")}`).toBeGreaterThan(Math.max(...touches));
+        expect(Math.max(...lets)).toBeLessThan(until);
+      }
+    }
   });
   it(`night.first, seed ${process.env.SEED ?? 11}, both tiers: the hold at the touch, a bone of his hand at the stack on every tick to the let go, the let go inside his action, his wrist's step in the carry and on the way back`, async () => {
     const seed = Number(process.env.SEED ?? 11);

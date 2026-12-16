@@ -171,8 +171,10 @@ export const backStepsOf = (move: Readonly<HandMove>, k: number, holds: readonly
     const prev = stops[stops.length - 1];
     if (!prev) {
       const step = Math.max(1, Math.ceil(wayIn(home, at, home[1] + BACK.riseM).len / BACK.stepInM));
-      // A return of one in an action too short for the way: his hand is at the stack on the last step but one all the same, and the test reads its step.
-      const on = group.length === 1 ? Math.min(step, Math.max(1, lastStep - 1)) : step;
+      // An action too short for the way: his hand is at the first stack on the last step but one of the action
+      // as it is for one stack all the same (system.ts gives 4 steps more a further stack, `backMoreTicks`: 3 to
+      // come over it and 1 for its let go), and the test reads its step.
+      const on = Math.min(step, Math.max(1, lastStep - 1 - (BACK.hopSteps + 1) * (Math.min(group.length, BACK.most) - 1)));
       if (on <= lastStep - 1 && inArm(at, on)) stops.push({ n, step: on, at });
       continue;
     }
