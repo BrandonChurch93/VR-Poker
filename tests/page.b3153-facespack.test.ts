@@ -60,7 +60,7 @@ describe("B3153 faces pack: trim dead sidecars + unused row metadata and split l
     expect(read.ok).toBe(true);
   });
 
-  it("keeps pre-Sit-down faces pack <= 2.2 MB with only first-night rows and valid laugh sidecars, while preserving identical readPerformance and readLaughSound values for all 657 rows and 627 sidecars", () => {
+  it("keeps opening voices, silent acts and valid laugh sidecars within 2.2 MB with full performance and sidecar parity", () => {
     ensureDist();
     const manifest = JSON.parse(fs.readFileSync(path.join(DIST, "packs", "manifest.json"), "utf8")) as {
       faces: string | null;
@@ -91,11 +91,11 @@ describe("B3153 faces pack: trim dead sidecars + unused row metadata and split l
     // 2. Later-night rows are split out into facesLater.
     expect(manifest.facesLater).toBeTruthy();
     expect(facesLaterPack).not.toBeNull();
-    for (const id of Object.keys(facesPack.rows)) {
-      expect(isFirstNightLine(id)).toBe(true);
-    }
-    for (const id of Object.keys(facesLaterPack!.rows)) {
-      expect(isFirstNightLine(id)).toBe(false);
+    const rawIndex = JSON.parse(fs.readFileSync(path.join(PUBLIC_FACES, "index.json"), "utf8"));
+    for (const id of Object.keys(rawIndex.rows)) {
+      const beforeSeat = isFirstNightLine(id) || rawIndex.rows[id].silent === true;
+      expect(id in facesPack.rows, id).toBe(beforeSeat);
+      expect(id in facesLaterPack!.rows, id).toBe(!beforeSeat);
     }
 
     // 3. Every sidecar kept in faces/facesLater must be a valid laugh sidecar (0 dead sidecars).

@@ -4,12 +4,13 @@ import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
 import { faceAt } from "../src/faces";
+import { faceActsAt } from "../src/faces/acts";
 import type { ManName } from "../src/game/events";
 import { gameSystem } from "../src/game/system";
 import { DONNIE } from "../src/scenes/donnie/puppet";
 import { SAL } from "../src/scenes/sal/character";
 import { poseOf } from "../src/scenes/sal/puppet/pose";
-import { laughRowsFor } from "../src/scenes/sal/puppet/system";
+import { laughRowsFor, reactiveLaughRowsFor } from "../src/scenes/sal/puppet/system";
 import { VINCE } from "../src/scenes/vince/puppet";
 import { lineSecondsFrom, readManifest } from "../src/sound/manifest";
 import { sayLine, talkJoin } from "../src/talk/system";
@@ -210,13 +211,10 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
     }
   });
 
-  it("Vince speaks a shipped laugh row on a calm reactive laugh cue", () => {
-    const { engine } = makeWorld();
+  const vinceReacts = (lineSeconds = manifestSeconds) => {
+    const { engine } = makeWorld({ lineSeconds });
     advanceToCalm(engine);
     const w = engine.world;
-    const vinceShipped = laughRowsFor(w, "Vince").shipped;
-    expect(vinceShipped.length).toBeGreaterThan(0);
-
     w.men.Vince.action = "idle";
     w.men.Vince.actionUntil = w.tick;
     w.men.Vince.inbox.push({ action: "laugh" });
@@ -225,8 +223,25 @@ describe("B551 (5)-(6) & B679: reactive laugh sound routing and cue-row silence 
       engine.step(1);
       for (const l of w.talk.started) if (l.speaker === "Vince") started.push(l.lineId);
     }
-    expect(started.length).toBe(1);
-    expect(vinceShipped).toContain(started[0]);
+    return { w, started };
+  };
+
+  it("B8049: Vince smiles with his silent F1.17 act instead of borrowing Sal's Pride's once-only D2.r04", () => {
+    const { w, started } = vinceReacts();
+    expect(laughRowsFor(w, "Vince").shipped).toEqual(["D2.r04"]);
+    expect(reactiveLaughRowsFor(w, "Vince")).toEqual([]);
+    expect(started).toEqual([]);
+    expect(w.men.Vince.action).toBe("lean back");
+    expect(w.men.Vince.args).toEqual(["pleased"]);
+    expect(faceActsAt(w, "Vince", w.tick, config).map((a) => a.id)).toContain("F1.17");
+    const pose = poseOf(w.men.Vince, w.men.Vince.actionSince + 20, w.seed, VINCE, config);
+    expect(pose.smile).toBeGreaterThan(0.5);
+  });
+
+  it("Vince would use a dedicated laugh exactly once if available, never the story cue", () => {
+    const { w, started } = vinceReacts((id) => id === "F1.17" ? 1.4 : manifestSeconds(id));
+    expect(reactiveLaughRowsFor(w, "Vince")).toEqual(["F1.17"]);
+    expect(started).toEqual(["F1.17"]);
     expect(w.men.Vince.action).toBe("laugh");
     const pose = poseOf(w.men.Vince, w.men.Vince.actionSince + 20, w.seed, VINCE, config);
     expect(pose.smile).toBeGreaterThan(0.5);

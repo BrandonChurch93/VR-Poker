@@ -222,7 +222,11 @@ export const beginDeferredFaces = (): Promise<void> => {
       finishButton();
       return;
     }
-    const entries = Object.keys(index.rows).map((id) => ({ id, order: loadRank(id, "line") }));
+    // Match pack-assets: sight gags and tells can start on the first deal.
+    // They have no voice to wait for, even when their script block is late.
+    const entries = Object.entries(index.rows).map(([id, row]) => ({
+      id, order: row?.silent === true ? { stage: "button", rank: 1 } : loadRank(id, "line"),
+    }));
     entries.sort((a, b) => a.order.rank - b.order.rank);
     const buttonIds = entries.filter((e) => e.order.stage === "button").map((e) => e.id);
     const nightIds = entries.filter((e) => e.order.stage !== "button").map((e) => e.id);
@@ -296,6 +300,7 @@ export const loadPerformance = async (url: string, id: string, options?: LoadPer
     const perf = readPerformance(raw);
     if (!perf) return null;
     giveActFile(perf);
+    if (perf.silent) return perf;
     if (perf.words.length === 0 || id.startsWith("F1.") || id.includes(".r") || id === "C6.21") {
       const { manifest, setName, manifestUrl } = await resolveManifestAndSet(url, options);
       const item = manifest?.items[id];
