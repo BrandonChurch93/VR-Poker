@@ -361,9 +361,13 @@ describe("the boombox's Eject key by the mouse: Shift and T with the boombox in 
     for (const upAt of [10, 25, 32, 38, 45]) {
       const n = bought();
       lookAtIt(n);
+      // (its rest is read before the boombox is taken: since B9229 the empty hand rests out of the carried boombox's
+      // way, MEASURED 99.9 mm from here, and comes back here when the boombox is let go)
+      const before = { left: n.world.hands.left.wrist.p, right: n.world.hands.right.wrist.p };
+      const rests: Record<HandSide, Vec3> = { left: [before.left[0], before.left[1], before.left[2]], right: [before.right[0], before.right[1], before.right[2]] };
       const side = take(n)!;
       const by = otherOf(side);
-      const rest: Vec3 = [n.world.hands[by].wrist.p[0], n.world.hands[by].wrist.p[1], n.world.hands[by].wrist.p[2]];
+      const rest = rests[by];
       const s0 = n.sounds().length;
       shiftT(n, true);
       const read = watch(n, side, 300, (i) => {
