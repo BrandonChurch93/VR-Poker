@@ -339,11 +339,34 @@ const doTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState> | und
   row.aim = null;
 };
 
+// B9001: a paid order not handed over is refunded by the game at nightOver,
+// before the farewell (night_ended may come hundreds of ticks later). Only
+// outstanding purchases can be cancelled. The house's final share is what
+// remains outside the seats and pot; subtract real hand collections, then
+// honour the price queue oldest first. Fines go to seats, never the house.
+// This is a cap, not a second refund when night_ended repeats givenBack.
+const settlePrices = (world: World, rows: OwedRow[]) => {
+  const view = world.game.view;
+  if (!view?.nightOver || !rows.some(r => r.kind === "purchase")) return;
+  const seats = Object.values(view.seats).reduce((sum, seat) => sum + seat.dollars, 0);
+  let due = (view.totalDollars - seats - view.potDollars) / config.game.stackValue;
+  if (!Number.isSafeInteger(due) || due < 0) return;
+  for (const t of world.things.list) {
+    if (t.kind === "stack" && t.data.owedKind === "purchase" && t.data.spot === "gone") due--;
+  }
+  for (const row of rows) {
+    if (row.kind !== "purchase") continue;
+    row.stacks = Math.min(row.stacks, Math.max(0, due));
+    due -= row.stacks;
+  }
+};
+
 /** One tick of the owed money: see the head of this file. Called before the tick's stamps are written (stampMen). */
 export const stepOwed = (world: World, tick: number, clock: ClockNumbers) => {
   const things = world.things;
   const rows = things.owed;
   if (!rows || rows.length === 0) return;
+  settlePrices(world, rows);
   const busy = new Set<ManName>();
   for (const row of rows) {
     if (row.stacks <= 0) continue;
