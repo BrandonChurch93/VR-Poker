@@ -35,6 +35,11 @@ const EGG_OUT: Vec3 = [0, 0, 1];
 const finiteEgg = (q: Quat, half: Vec3): boolean =>
   Number.isFinite(q[0]) && Number.isFinite(q[1]) && Number.isFinite(q[2]) && Number.isFinite(q[3]) && half[0] > 0 && half[1] > 0 && half[2] > 0 && Number.isFinite(half[0] + half[1] + half[2]);
 
+/** The catch-up's step made shorter (system, B8337): this share of the catch-up's own, so that what keeps it out again has room. */
+const CATCH_UP_SHORTER = 0.98;
+/** What the catch-up's step is held under its bar by, metres: the wrist is written in rounded numbers (math.ts, tidy). */
+const CATCH_UP_ROOM_M = 1e-6;
+
 /** Pushes a wrist place out of every solid, given the hand's points relative to the wrist. Returns the new place and whether it moved. */
 export const keepOut = (
   wrist: Vec3,
@@ -132,7 +137,7 @@ const SHOULDER_UP = 0.35;
 const CHEST_FRONT = 0.5;
 /**
  * WHICH MAN AND WHICH PART OF HIM HOLDS A HAND BACK (the lead's B2816, 2). The table's port gives each man as two
- * balls (table-port.ts, solids: "<man>.head", 0.13 m round his eyes, and "<man>.body", 0.22 m, 0.35 m under them).
+ * solids (table-port.ts, solids: "<man>.head", his head as drawn, and "<man>.body", 0.22 m, 0.35 m under his eyes).
  * `by` is the ball that pushed the hand farthest this tick and the middle of the hand's point it pushed; the part
  * is read from where that point stands on the ball, the man's front being the way from him to the table's middle:
  *   head ball: over CROWN_UP "hair" (his crown, whether or not hair grows on it); else on his front half "face";
@@ -752,7 +757,12 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
     const curWristP = finiteBounded3(st.wrist?.p) ? st.wrist.p : m.real.p;
     const gap = sub(m.real.p, curWristP);
     const most = T.catchUpMetresPerSecond / hz;
-    const toward = m.blocked || m.lag > most ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
+    // AND ITS LAST STEP BACK (B8337): a tick behind by the catch-up's step or less it stood on the real hand at once,
+    // by what it was behind and the real hand's own step together (MEASURED 66.5 mm in a tick at a script's 19.9,
+    // out of Donnie's head). While the real hand's own step is under the catch-up's, that step too is the catch-up's
+    // at the most; a real hand that goes faster than the catch-up is stood on at once, as before.
+    const behind = m.blocked || m.lag > most || (m.lag > 0 && len(gap) > most && dist(m.real.p, was.real.p) < most);
+    const toward = behind ? add(curWristP, scale(norm(gap), Math.min(len(gap), most))) : m.real.p;
     let kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
     // THE FINGERS CLOSE ON A THING NO FASTER THAN KEEPS THE SOLID HAND'S RISE TO CLOSE_RISE_M A TICK (the lead's
     // B1382, 7: 5 mm a tick on the hand that takes a stack it can reach). MEASURED before this, a stack on the felt
@@ -781,6 +791,18 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
       st.curl = at(lo);
       offsets = offsetsOf(st.curl);
       kept = keepOut(toward, offsets, layout.feltY, layout.tableRadius, solids, rail);
+    }
+    // ON ITS WAY BACK THE SOLID HAND'S OWN STEP IS THE CATCH-UP'S AT THE MOST (the lead's B8337, Dec 16, 2026). The
+    // step toward the real hand is the catch-up's, and where that end is in a man it is put out of him on top of it.
+    // MEASURED before this on the night's own tick, a fan carried at 20 mm a tick through the middle of a drawn head:
+    // 50.3 mm in a tick round Vince's and 51.2 mm round Donnie's, with the catch-up at 50.0. Now a step over it is
+    // made shorter along its own line and kept out again, three times at the most: the hand is in no solid after it.
+    if (toward !== m.real.p) {
+      for (let again = 0; again < 3; again++) {
+        const went = dist(kept.p, curWristP);
+        if (went <= most - CATCH_UP_ROOM_M) break;
+        kept = keepOut(add(curWristP, scale(sub(kept.p, curWristP), (CATCH_UP_SHORTER * most) / went)), offsets, layout.feltY, layout.tableRadius, solids, rail);
+      }
     }
     st.wrist = { p: tidy3(kept.p), q: tidyQ(m.real.q) };
     m.lag = tidy(dist(kept.p, m.real.p));
