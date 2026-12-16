@@ -66,8 +66,34 @@ const lean = (rad: number): Quat => [Math.sin(rad / 2), 0, 0, Math.cos(rad / 2)]
 /** The ticks, after `from`, on which the table says the thing landed or hit with a speed. */
 const comesDownAfter = (n: Night, id: string, from: number): number[] => n.whats.filter((w) => w.id === id && w.tick > from && (w.what === "landed" || w.what === "hit") && w.speed > 0).map((w) => w.tick);
 
+/**
+ * THE WHOLE ONE A MAN TOSSES BACK (the lead's B8537 and B8544, Dec 16, 2026; src/sound/things.ts, TOSSED_BACK;
+ * tests/sound.tossedback.test.ts holds the rule). A glass or the house's bottle that broke is cleared by the table
+ * and comes back whole from the nearest man's hand (`came_back`); on the first tick it is at rest at its place it
+ * is heard set down, once. This file held "nothing else" of a broken thing before that ruling and stepped past the
+ * coming back: it now holds that the one row after the break is that set-down and no other, that the table said
+ * `came_back` of the thing before it, that every landing of what was left of the broken one lies before the
+ * coming back and is silent, and that the thing is whole and on the table at that tick.
+ */
+const tossedBack = (n: Night, id: string, smashTick: number, setDown: string): { back: number; down: number } => {
+  const back = n.whats.filter((w) => w.id === id && w.what === "came_back" && w.tick > smashTick).map((w) => w.tick);
+  expect(back.length, `the table's came_back rows of ${id} after its break`).toBe(1);
+  const rows = n.world.sound.events.filter((e: SoundEvent) => !e.id.startsWith("bed.") && e.tick > smashTick);
+  expect(rows.map((e: SoundEvent) => `${e.action} ${e.id}`), `the sound's rows after the break of ${id}`).toEqual([`play ${setDown}`]);
+  const down = rows[0]!.tick;
+  expect(down).toBeGreaterThan(back[0]!);
+  // within the shop's own time for a thing to be back at its place, and a tick for the sound's step
+  expect(down - back[0]!).toBeLessThanOrEqual(Math.round(config.shop.returnSeconds * config.clock.tickHz) + 1);
+  // what was left of the broken one came down before the table cleared it: all of that is silent
+  for (const t of comesDownAfter(n, id, smashTick)) expect(t, `a landing of what is left of ${id}`).toBeLessThan(back[0]!);
+  const thing = thingById(n.things, id)!;
+  expect(thing.data?.broken === true, `${id} is whole again`).toBe(false);
+  expect(thing.where).toBe("table");
+  return { back: back[0]!, down };
+};
+
 describe("a glass or a bottle the table breaks is heard once, as its break", () => {
-  it("the player's glass let fall to the floor: glass.smash on the tick the table says it, and nothing else of the glass, though what is left of it comes down again", () => {
+  it("the player's glass let fall to the floor: glass.smash on the tick the table says it, and nothing else of the broken glass, though what is left of it comes down again; the whole one a man tosses back is set down once (B8537)", () => {
     const n = night();
     n.step(5);
     const glass = thingById(n.things, "glass.You")!;
@@ -76,14 +102,15 @@ describe("a glass or a bottle the table breaks is heard once, as its break", () 
     n.step(400);
     const smash = n.cues("glass.smash");
     expect(smash.map((s) => s.id)).toEqual(["glass.You"]);
-    expect(n.heard()).toEqual([`${smash[0]!.tick} play glass.smash`]);
+    const whole = tossedBack(n, "glass.You", smash[0]!.tick, "glass.down_felt");
+    expect(n.heard()).toEqual([`${smash[0]!.tick} play glass.smash`, `${whole.down} play glass.down_felt`]);
     const again = comesDownAfter(n, "glass.You", smash[0]!.tick);
     expect(again.length, "landings of the broken glass after the break (each was a glass.bounce before it was held silent)").toBeGreaterThan(0);
     expect([...unheardActivities(n.world)]).toEqual([]);
-    console.log(`MEASURED the glass on the floor: glass.smash on tick ${smash[0]!.tick}; what is left came down again on ticks ${again.join(", ")}, silent; the sound's rows: ${n.heard().join("; ")}`);
+    console.log(`MEASURED the glass on the floor: glass.smash on tick ${smash[0]!.tick}; what is left came down again on ticks ${again.join(", ")}, silent; the table's came_back on tick ${whole.back}, the whole glass set down on tick ${whole.down}; the sound's rows: ${n.heard().join("; ")}`);
   });
 
-  it("the player's glass brought down on the felt at 5 m/s: glass.smash, and no glass set down when what is left of it comes to rest", () => {
+  it("the player's glass brought down on the felt at 5 m/s: glass.smash, and no glass set down when what is left of it comes to rest; the whole one a man tosses back is set down once (B8537)", () => {
     const n = night();
     n.step(5);
     const glass = thingById(n.things, "glass.You")!;
@@ -92,13 +119,14 @@ describe("a glass or a bottle the table breaks is heard once, as its break", () 
     n.step(400);
     const smash = n.cues("glass.smash");
     expect(smash.length).toBe(1);
-    expect(n.heard()).toEqual([`${smash[0]!.tick} play glass.smash`]);
+    const whole = tossedBack(n, "glass.You", smash[0]!.tick, "glass.down_felt");
+    expect(n.heard()).toEqual([`${smash[0]!.tick} play glass.smash`, `${whole.down} play glass.down_felt`]);
     const again = comesDownAfter(n, "glass.You", smash[0]!.tick);
     expect(again.length, "landings of the broken glass after the break").toBeGreaterThan(0);
-    console.log(`MEASURED the glass on the felt at 5 m/s: glass.smash on tick ${smash[0]!.tick}; came down again on ticks ${again.join(", ")}, silent`);
+    console.log(`MEASURED the glass on the felt at 5 m/s: glass.smash on tick ${smash[0]!.tick}; came down again on ticks ${again.join(", ")}, silent; came_back on tick ${whole.back}, the whole glass set down on tick ${whole.down}`);
   });
 
-  it("the whiskey bottle thrown at the wall at 6 m/s: bottle.smash once; a bought beer let fall to the floor: beer.smash once; the table says no bottle.smash of a beer", () => {
+  it("the whiskey bottle thrown at the wall at 6 m/s: bottle.smash once, and the whole one a man tosses back set down once (B8537); a bought beer let fall to the floor: beer.smash once and nothing after (a bought one stays broken); the table says no bottle.smash of a beer", () => {
     const b = night();
     b.step(5);
     const bottle = thingById(b.things, "whiskey_bottle")!;
@@ -107,7 +135,8 @@ describe("a glass or a bottle the table breaks is heard once, as its break", () 
     b.step(400);
     const smash = b.cues("bottle.smash");
     expect(smash.map((s) => s.id)).toEqual(["whiskey_bottle"]);
-    expect(b.heard()).toEqual([`${smash[0]!.tick} play bottle.smash`]);
+    const whole = tossedBack(b, "whiskey_bottle", smash[0]!.tick, "bottle.down");
+    expect(b.heard()).toEqual([`${smash[0]!.tick} play bottle.smash`, `${whole.down} play bottle.down`]);
     expect([...unheardActivities(b.world)]).toEqual([]);
     const c = night();
     c.step(5);
@@ -118,7 +147,7 @@ describe("a glass or a bottle the table breaks is heard once, as its break", () 
     expect(beerSmash.map((s) => s.id)).toEqual(["bought.3"]);
     expect(c.cues("bottle.smash")).toEqual([]);
     expect(c.heard()).toEqual([`${beerSmash[0]!.tick} play beer.smash`]);
-    console.log(`MEASURED the whiskey bottle at the wall: bottle.smash on tick ${smash[0]!.tick}, came down again on ticks ${comesDownAfter(b, "whiskey_bottle", smash[0]!.tick).join(", ") || "none"}, silent; the bought beer on the floor: beer.smash on tick ${beerSmash[0]!.tick}`);
+    console.log(`MEASURED the whiskey bottle at the wall: bottle.smash on tick ${smash[0]!.tick}, came down again on ticks ${comesDownAfter(b, "whiskey_bottle", smash[0]!.tick).join(", ") || "none"}, silent, came_back on tick ${whole.back}, the whole bottle set down on tick ${whole.down}; the bought beer on the floor: beer.smash on tick ${beerSmash[0]!.tick}`);
   });
 });
 
