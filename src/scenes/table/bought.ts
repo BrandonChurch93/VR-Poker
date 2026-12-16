@@ -13,6 +13,9 @@
 //   world.shop.usedUp the ids of the things used up this tick with nothing made of them (a launched rocket):
 //                     one of them that `gone` sends away leaves the hand that holds it too. Absent or empty
 //                     on every tick but that one (the shop's word of Dec 8, 2026).
+//   world.shop.taken  the ids of the bought things a man takes and keeps this tick: each is let go by the hand
+//                     that holds it and set away, alone of its order; `back` brings it back. Absent on every
+//                     tick but that one (the shop's word of Dec 15, 2026, 10:38 PM MT).
 //   world.shop.back   the bought things given back this tick, each `{ id, p, v }`: one that is away is set in
 //                     the air at `p` with the speed `v` (a ball a man caught and throws back). Absent on
 //                     every tick but that one (the shop's word of Dec 15, 2026).
@@ -155,6 +158,8 @@ interface ShopFeed {
   made?: readonly MadeRow[];
   /** The ids of the things used up on this tick (the shop's word of Dec 8, 2026; see `stepBought`). */
   usedUp?: readonly string[];
+  /** The ids of the bought things a man takes and keeps on this tick, out of a hand or not (the shop's word of Dec 15, 2026; see `stepBought`). */
+  taken?: readonly string[];
   /** The things given back on this tick, each with the place and the speed it comes back with (see `stepBought`). */
   back?: readonly BackRow[];
   /** The shop's fixed view on this tick: the felt bared, and bought things made at rest at their rows' places (see `stepBought`). */
@@ -564,6 +569,23 @@ export const stepBought = (world: World, tick: number, clock: ClockNumbers): voi
     if (typeof id !== "string") continue;
     const t = things.list.find((x) => x && x.id === id);
     if (!t || t.where === "away" || t.heldBy !== null || typeof t.data?.bought !== "string") continue;
+    t.where = "away";
+    t.v = [0, 0, 0];
+    t.w = [0, 0, 0];
+    if (t.data.path) t.data.path = false;
+    wake(t);
+  }
+  // A BOUGHT THING A MAN TAKES OUT OF THE PLAYER'S HAND AND KEEPS (the shop's builder's ask, Dec 15, 2026, 10:38 PM
+  // MT, by the lead's B8161; kit/13: "Vince takes the thing out of the player's hand and keeps it until the hand
+  // is over"). `world.shop.taken` is read as `usedUp` is, for one tick: each bought thing named that is not away
+  // is let go by the hand that holds it and set away, in a hand or not; its order's other things stay, and its
+  // order is not `gone`, so `world.shop.back` brings it back as it brings the ball.
+  const taken: readonly string[] = Array.isArray(feed.taken) ? feed.taken : NONE;
+  for (const id of taken) {
+    if (typeof id !== "string") continue;
+    const t = things.list.find((x) => x && x.id === id);
+    if (!t || t.where === "away" || typeof t.data?.bought !== "string") continue;
+    t.heldBy = null;
     t.where = "away";
     t.v = [0, 0, 0];
     t.w = [0, 0, 0];
