@@ -46,18 +46,16 @@ describe("Sal's push of the pot by who won it", () => {
     for (let v = 0; v < 3; v += 1) expect(def.seconds(["Donnie"], { unit: "sal", variant: v })).toBe(def.seconds(["Donnie"]));
   });
 
-  it("plays the file's performance of that number, and the knock plays the file's one; the show of his cards waits and says why", async () => {
+  it("plays the file's performance of that number, and the knock plays the file's one, and the show of his cards plays the file's one", async () => {
     const seated = await seatThree("rough", false);
     try {
       const names = new Set((seated.men.Sal as unknown as { clips: ReadonlyMap<string, unknown> }).clips.keys());
       for (let v = 0; v < 3; v += 1) expect(playedFor(PUSH, v, names)).toMatchObject({ kind: "PLAYS", name: clipOf(v) });
       for (let v = 0; v < ACTIONS["knock"]!.variants; v += 1) expect(playedFor("knock", v, names)).toMatchObject({ kind: "PLAYS", name: "sal.action.check.1" });
-      for (let v = 0; v < ACTIONS["show his cards"]!.variants; v += 1) {
-        const p = playedFor("show his cards", v, names);
-        expect(p.kind).toBe("UNKNOWN");
-        expect(p.name).toBeNull();
-        expect(p.why).toContain(NOT_YET["show his cards"]!);
-      }
+      // RESTATED Dec 16, 2026 (the lead's B8305): the show waited here (UNKNOWN, with NOT_YET's word). It plays the
+      // file's one now, by rule 4b, as the knock does; tests/men.salshowplays.test.ts reads it in a night.
+      expect(Object.keys(NOT_YET)).toEqual([]);
+      for (let v = 0; v < ACTIONS["show his cards"]!.variants; v += 1) expect(playedFor("show his cards", v, names)).toMatchObject({ kind: "PLAYS", name: "sal.action.show-his-cards.1" });
       const drawn = (seconds as unknown as { drawn: Record<string, Record<string, (number | null)[]>> }).drawn["sal"]!;
       expect(drawn[PUSH]).toHaveLength(1);
       const picked = (seconds as unknown as { drawnByArgs: Record<string, Record<string, (number | null)[]>> }).drawnByArgs["sal"]!;
@@ -65,7 +63,10 @@ describe("Sal's push of the pot by who won it", () => {
       const file = seconds as unknown as { steps: Record<string, number>; stepHz: number };
       for (let v = 0; v < 3; v += 1) expect(picked[PUSH]![v]).toBeCloseTo(file.steps[clipOf(v)]! / file.stepHz, 5);
       expect(drawn["knock"]!.every((x) => typeof x === "number" && x > 0)).toBe(true);
-      expect(drawn["show his cards"]).toEqual([null, null, null]);
+      // RESTATED Dec 16, 2026 (B8305): null, null, null while the show waited. The tool writes the file's whole length
+      // for a performance that plays (45 steps over 15); the game's 18 steps cut what is drawn (played.ts, SKIPPED_STEPS).
+      for (const x of drawn["show his cards"]!) expect(x).toBeCloseTo(file.steps["sal.action.show-his-cards.1"]! / file.stepHz, 5);
+      expect(drawn["show his cards"]).toHaveLength(ACTIONS["show his cards"]!.variants);
     } finally {
       seated.leave();
     }

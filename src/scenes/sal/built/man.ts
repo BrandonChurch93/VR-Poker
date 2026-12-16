@@ -26,7 +26,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import handSkin from "./handskin.json";
 import puffSteps from "./puff.json";
-import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
+import { actFor, drawnStepOf, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -1099,7 +1099,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // (a slice made by hand, an old take) is read by the rule above.
     const given = b.span !== undefined && Number.isFinite(b.span) && b.span > 0 ? b.span : Math.max(atTick + k - b.since, Math.round(0.9 * clock.tickHz) - 2);
     const kEff = stepTicksOf(prevName, given, k);
-    const rawStep = Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff);
+    const rawStep = drawnStepOf(prevName, Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff));
     const step = Number.isFinite(rawStep) ? Math.max(0, Math.min(maxStep, rawStep)) : 0;
     return { name: prevName, step, as: "PLAYS" };
   };

@@ -1762,8 +1762,10 @@ export const layFanOnItsWay = (things: ThingsSlice, seat: SeatName, faceUp: bool
  * SAL'S SHOW WAITS FOR HIS HAND (the men's ask, Dec 15, 2026: his performance "sal.action.show-his-cards.1" lays
  * his cards at its step 25 of 45, and the table laid them on the game's hand_shown, so played he would lift and
  * turn an empty hand). `layStep` is the puppet step of "show his cards" at which his cards lie face up in his
- * row, or null: the table lays them on hand_shown, as it did. It is null until the men play the performance:
- * the men's commit that plays it sets the number (src/scenes/sal/built: the step is theirs).
+ * row, or null: the table lays them on hand_shown, as it did. It was null until the performance was played;
+ * the commit that plays it (Dec 16, 2026, the lead's B8305) set the number: 16, the puppet step on which his body
+ * draws the file's step 25 (src/scenes/sal/built/played.ts, SHOW_LAY_STEP; tests/men.salshowplays.test.ts holds
+ * the two equal).
  * With a number: on hand_shown his fan stays in his left hold (`holdSalShow` marks its cards, `data.showFrom`),
  * and `stepSalShow` lays it face up FAN_WAY_TICKS ticks before the tick of that step, so the way down is over
  * on the tick before it (the way takes no step of its own on the tick his body steps: `stepFanWays`). It is
@@ -1773,7 +1775,7 @@ export const layFanOnItsWay = (things: ThingsSlice, seat: SeatName, faceUp: bool
  * is waited through to its end: the men lengthen it as it plays. A card that is no longer in his fan (gathered, on a path, in a hand) waits
  * for nothing.
  */
-export const SAL_SHOW: { layStep: number | null } = { layStep: null };
+export const SAL_SHOW: { layStep: number | null } = { layStep: 16 };
 /** hand_shown for Sal with his whole hand in his fan and a step set: his cards wait for his hand. True when they wait. */
 export const holdSalShow = (things: ThingsSlice, tick: number): boolean => {
   if (SAL_SHOW.layStep === null) return false;

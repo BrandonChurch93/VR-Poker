@@ -15,6 +15,7 @@ import {
   actFor,
   HOME_PERFORMANCE,
   playedFor,
+  drawnStepOf,
   stepTicksOf,
   tellFor,
   type CigarStepsRow,
@@ -181,7 +182,7 @@ export const planAt = (
         ? b.span
         : Math.max(atTick + k - b.since, Math.round(0.9 * clock.tickHz) - 2);
     const kEff = stepTicksOf(prevName, given, k);
-    const rawStep = Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff);
+    const rawStep = drawnStepOf(prevName, Math.floor((Math.floor((atTick - b.since) / k) * k) / kEff));
     const step = Number.isFinite(rawStep)
       ? Math.max(0, Math.min(maxStep, rawStep))
       : 0;
