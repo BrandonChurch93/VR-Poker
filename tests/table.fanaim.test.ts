@@ -52,15 +52,19 @@ import { headPlanAt, headTurnAt } from "../src/scenes/sal/built/headdrawn";
 import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
 import { SAL } from "../src/scenes/sal/character";
 import { HAND, SEAT_NAMES, system as tableSystem } from "../src/scenes/table";
+import { eyesOf } from "../src/scenes/table/layout";
 import { cardOfThing, cardsAt, dealHands, holdPoseOf, pickUpRow, spotOf } from "../src/scenes/table/cards";
 import donnieTable from "../src/scenes/table/fanhold.donnie.json";
 import salTable from "../src/scenes/table/fanhold.sal.json";
 import { ownDrawnAt as donnieDrawnAt } from "../src/scenes/donnie/built/played";
 import { kindOf } from "../src/scenes/table/kinds";
 import { ownDrawnAt as vinceDrawnAt } from "../src/scenes/vince/built/played";
-import { fanAimIn, manFanHold, manFanPlayed, type FanAim, type FanHoldTable } from "../src/scenes/table/fanhold";
+import { HEAD_SUM as DONNIE_SUM } from "../src/scenes/donnie/built/headdrawn";
+import { HEAD_SUM as VINCE_SUM } from "../src/scenes/vince/built/headdrawn";
+import { GLASS_EASE_STEPS, REST_RISE_M, REST_RISE_RAMP_M } from "../src/scenes/sal/built/man";
+import { SAL_GLASS_EASE_STEPS, SAL_REST_RISE_M, SAL_REST_RISE_RAMP_M, TRUNK_YAW_LAID, fanAimIn, manFanHold, manFanPlayed, type FanAim, type FanHoldTable } from "../src/scenes/table/fanhold";
 import vinceTable from "../src/scenes/table/fanhold.vince.json";
-import { sayGrabbed } from "../src/scenes/table/queries";
+import { reachOf, sayGrabbed } from "../src/scenes/table/queries";
 import { builtVince, builtState as builtVinceState } from "../src/scenes/vince/built";
 import { joinVince } from "../src/scenes/vince/built/man";
 import { VINCE } from "../src/scenes/vince/character";
@@ -84,19 +88,25 @@ type Tier = "rough" | "film";
  * THE BARS, millimetres, from the card as drawn to where the port has it; `within` the least share of card
  * ticks inside the hand's grab radius (HAND.grabRadiusM) of the drawn card; `told` the least share of the
  * sampled closings on his drawn fan that name a card of his, each of five places alone: the middle of his first,
- * middle and last card (`told`) and the outer corner of his first and last (`corner`). What is drawn and not in the port: Vince's
- * and Donnie's breath and look's turn, a reach that solves an arm after the clip, Sal's lean to serve. The measured numbers are in the
- * test's own print and in the commit.
+ * middle and last card (`told`) and the outer corner of his first and last (`corner`); `very` the least share
+ * of those closings that name the card under the palm as the picture alone has it (`underPalm`), at the first
+ * card and the two corners 1, at the middle and the last card this. What is drawn and not in the port: Vince's
+ * shoulders' yaw as his sum gives it (TRUNK_YAW_LAID), a reach that solves an arm after the clip, Sal's lean to
+ * serve. The measured numbers are in the test's own print and in the commit.
  */
-const BARS: Record<Man, { median: number; p99: number; within: number; told: number; corner: number }> = {
-  Vince: { median: 4, p99: 6, within: 0.999, told: 1, corner: 1 },
-  // Donnie: the turn of his shoulders to a man he looks at is not in the port (about 40 mm; the test prints the
-  // card ticks by what he does): at an outer corner another thing stands nearer on 1 closing of 138 (seed 1987,
-  // his own stack beside his row) and on 3 of 148 (seed 3).
-  Donnie: { median: 6, p99: 45, within: 0.999, told: 1, corner: 0.97 },
-  // Sal: with the turn of his trunk laid (his headdrawn.ts, `trunkTurnAt`). Without it: median 11.0, 99% 73.6,
-  // 94.03% inside (seed 1987), under these bars' reach: the turn taken out fails them.
-  Sal: { median: 9, p99: 30, within: 0.999, told: 1, corner: 1 },
+const BARS: Record<Man, { median: number; p99: number; within: number; told: number; corner: number; very: number }> = {
+  // Vince: his breath laid and no yaw. MEASURED: median 0.0, 99% 0.1, most 0.8 mm (seed 1987); the card under
+  // the palm named on every closing of both seeds. With the yaw of his sum laid: 99% 24.5, most 27.6 mm.
+  Vince: { median: 0.5, p99: 1, within: 0.999, told: 1, corner: 1, very: 1 },
+  // Donnie: the turn of his shoulders and his breath laid (men's headsum.ts, `trunkAt`). MEASURED: median 0.1,
+  // 99% 4.4 and 7.1, most 14.7 and 15.2 mm; the card under the palm at the middle 136 of 138 and 146 of 148, at
+  // the last 136 of 138 and 145 of 148. Without the turn: median 4.3, 99% 40.9, 4 corner closings told his stack.
+  Donnie: { median: 1, p99: 9, within: 0.999, told: 1, corner: 1, very: 0.97 },
+  // Sal: the turn of his trunk (his headdrawn.ts, `trunkTurnAt`) and the rise of his left hand over the rail
+  // laid. MEASURED: median 0.0, 99% 15.5 and 24.7, most 51.8 and 26.2 mm; the card under the palm at the middle
+  // 123 of 135 and 148 of 164, at the last 123 of 135 and 149 of 164. Without the rise: median 7.5, the card
+  // under the palm at the middle 2 of 135 and 3 of 164. Without the turn: median 11.0, 99% 73.6.
+  Sal: { median: 1, p99: 28, within: 0.999, told: 1, corner: 1, very: 0.88 },
 };
 const TICKS_OF: Record<Tier, number> = { rough: TICKS, film: TICKS };
 const YAW_DEG = [2, 4, 6, 8, 10, Infinity];
@@ -105,6 +115,40 @@ const SHOTS = ["first", "middle", "last", "outer corner of the first", "outer co
 const CARD_SIZE = kindOf("card").size;
 /** A card tick the port stands farther than this from the picture is counted by what he does (the leftover). */
 const FAR_M = 0.02;
+/** A card as the picture draws it: its middle and its own axes (x across it, y through it, z along it). */
+type Sheet = { c: Vec3; x: Vec3; y: Vec3; z: Vec3 };
+const unit3 = (v: Vec3): Vec3 => {
+  const l = Math.hypot(v[0], v[1], v[2]) || 1;
+  return [v[0] / l, v[1] / l, v[2] / l];
+};
+const dot3 = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** How far `at` is from the drawn card: off its rectangle in its own plane (0: over it), and from the card. */
+const sheetFar = (sh: Sheet, at: Vec3): { flat: number; all: number } => {
+  const d: Vec3 = [at[0] - sh.c[0], at[1] - sh.c[1], at[2] - sh.c[2]];
+  const flat = Math.hypot(Math.max(0, Math.abs(dot3(d, sh.x)) - CARD_SIZE[0] / 2), Math.max(0, Math.abs(dot3(d, sh.z)) - CARD_SIZE[2] / 2));
+  return { flat, all: Math.hypot(flat, Math.max(0, Math.abs(dot3(d, sh.y)) - CARD_SIZE[1] / 2)) };
+};
+/**
+ * THE CARD UNDER THE PALM, FROM THE PICTURE ALONE (the lead's B8372): of the drawn cards the point is over (to
+ * `slackM` of its edge: a point on a card's very corner is over it), the one in front as the hand comes, its
+ * sheet the nearest the wrist; over none, the nearest sheet. The index in his fan, or -1.
+ */
+const underPalm = (sheets: readonly (Sheet | null)[], at: Vec3, wrist: Vec3, slackM = 1e-6): number => {
+  let best = -1;
+  let bestOver = false;
+  let bestKey = Infinity;
+  sheets.forEach((sh, i) => {
+    if (!sh) return;
+    const f = sheetFar(sh, at);
+    const over = f.flat <= slackM;
+    const key = over ? Math.abs(dot3(sh.y, [wrist[0] - sh.c[0], wrist[1] - sh.c[1], wrist[2] - sh.c[2]])) : f.all;
+    if ((bestOver && !over) || (bestOver === over && key >= bestKey)) return;
+    best = i;
+    bestOver = over;
+    bestKey = key;
+  });
+  return best;
+};
 
 describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286, B8309)", () => {
   for (const [tier, seed] of [["rough", SEED], ["film", SEED_2]] as const) {
@@ -135,18 +179,27 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
         expect(Object.keys(tables[man].clips).sort(), `${man}: the performances of the table`).toEqual([...files[man].keys()].sort());
         for (const [name, clip] of files[man]) expect(tables[man].clips[name]!.length, `${man} ${name}: steps`).toBe(clip.steps);
       }
-      for (const man of MEN) for (const rows of [[tables[man].home], ...Object.values(tables[man].clips)]) for (const row of rows) expect(row.length === (man === "Sal" ? 3 : 7) && row.every(Number.isFinite), `${man}: a row of ${man === "Sal" ? "three" : "seven"} numbers`).toBe(true);
+      for (const man of MEN) for (const rows of [[tables[man].home], ...Object.values(tables[man].clips)]) for (const row of rows) expect(row.length === (man === "Sal" ? 6 : 7) && row.every(Number.isFinite), `${man}: a row of ${man === "Sal" ? "six numbers (his hold's place, his wrist's place)" : "seven numbers"}`).toBe(true);
 
       // 1. THE NIGHT.
       const night = startNight({ preset: "hand.deal", seed, autoplay: true });
       const world: World = night.engine.world;
       const m = new THREE.Matrix4();
-      type Shot = { tried: number; told: number; very: number; his: number; missed: string[] };
+      type Shot = { tried: number; told: number; very: number; blocked: number; falsely: number; none: number; missed: string[]; other: string[] };
       type Got = { port: number[]; own: number[]; lower: number[]; shots: Record<(typeof SHOTS)[number], Shot>; contactFar: number; oldTried: number; oldNamedACard: number; far: Map<string, { n: number; most: number }> };
-      const got = Object.fromEntries(MEN.map((man) => [man, { port: [], own: [], lower: [], shots: Object.fromEntries(SHOTS.map((k) => [k, { tried: 0, told: 0, very: 0, his: 0, missed: [] }])), contactFar: 0, oldTried: 0, oldNamedACard: 0, far: new Map() }])) as unknown as Record<Man, Got>;
+      const got = Object.fromEntries(MEN.map((man) => [man, { port: [], own: [], lower: [], shots: Object.fromEntries(SHOTS.map((k) => [k, { tried: 0, told: 0, very: 0, blocked: 0, falsely: 0, none: 0, missed: [], other: [] }])), contactFar: 0, oldTried: 0, oldNamedACard: 0, far: new Map() }])) as unknown as Record<Man, Got>;
       const stateOf = (t: Thing): string => JSON.stringify([t.p, t.q, t.where, t.heldBy, t.data]);
       // Sal: the port's distance from the picture by how far the face player turns his shoulders on the tick.
       const byYaw: { n: number; sum: number }[] = YAW_DEG.map(() => ({ n: 0, sum: 0 }));
+      // THE FACES THE PLAYER MAY NOT SEE (the lead's B8383): every card of a man's as it is drawn, on every tick
+      // the game has not turned it up (`faceUp`, `toFaceUp`, Sal's `showFrom`): the cosine between its face
+      // (its own +y as drawn) and the line from its middle to the seated player's eyes. Over 0: its face is on
+      // the player's side. By where the card is (its spot; on a path: the deal, the draw, a fold).
+      const youEyes = eyesOf("You");
+      const faces = new Map<string, { n: number; toward: number; most: number; first: string }>();
+      // Vince, Donnie: the same by the yaw his head's sum gives, with the port's choice (TRUNK_YAW_LAID) and with
+      // the other one (the port's place taken round his chest by the yaw, or back by it).
+      const byYawOf = { Vince: YAW_DEG.map(() => ({ n: 0, sum: 0, other: 0 })), Donnie: YAW_DEG.map(() => ({ n: 0, sum: 0, other: 0 })) };
       // (the card as it is drawn is as wide as the table's card along its own x and as long along its own z: what
       // the corners of a drawn card are counted from)
       let sized = false;
@@ -161,6 +214,27 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
         tableSystem.draw!(world, f);
         cards.updateWorldMatrix(true, false);
         const rows = cards.userData.rows as string[];
+        rows.forEach((id, r) => {
+          const t = world.things.list.find((x) => x.id === id);
+          if (!t || t.kind !== "card" || !MEN.includes(t.data.seat as Man) || t.where === "away") return;
+          if (t.data.faceUp === true || t.data.toFaceUp === true || typeof t.data.showFrom === "number") return;
+          cards.getMatrixAt(r, m);
+          m.premultiply(cards.matrixWorld);
+          const e = m.elements;
+          const up = Math.hypot(e[4]!, e[5]!, e[6]!);
+          if (!(up > 1e-6)) return;
+          const to = unit3([youEyes[0] - e[12]!, youEyes[1] - e[13]!, youEyes[2] - e[14]!]);
+          const cos = (e[4]! * to[0] + e[5]! * to[1] + e[6]! * to[2]) / up;
+          const key = `${String(t.data.seat)}, ${t.heldBy !== null ? "in a hand of the player's" : `${String(t.data.spot)}${t.data.path ? " on a path" : ""}`}`;
+          const row = faces.get(key) ?? { n: 0, toward: 0, most: -1, first: "" };
+          row.n += 1;
+          if (cos > 0) {
+            row.toward += 1;
+            if (!row.first) row.first = `tick ${world.tick} ${t.id} (${world.men[t.data.seat as Man].action})`;
+          }
+          row.most = Math.max(row.most, cos);
+          faces.set(key, row);
+        });
         const aim = fanAimIn(world, world.tick);
         const yawDeg = fans[2]!.length > 0 ? (Math.abs(headTurnAt(world as never, world.tick, config)[3]) * 180) / Math.PI : 0;
         MEN.forEach((man, mi) => {
@@ -168,9 +242,11 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
           if (fan.length === 0) return;
           const g = got[man];
           const share = Math.min(manFanPlayed(man, world.men[man], world.tick) ?? 1, fan[0]!.data.fanUp === undefined ? 1 : 0);
+          const trunk = man === "Sal" ? null : (man === "Vince" ? VINCE_SUM : DONNIE_SUM).trunkAt(world as never, world.tick, config);
           const drawnAt: (Vec3 | null)[] = fan.map(() => null);
           // (two corners of the card as it is drawn, on the end its pose calls up: half its width along its own x, half its length against its own z)
           const cornersAt: ([Vec3, Vec3] | null)[] = fan.map(() => null);
+          const sheetsAt: (Sheet | null)[] = fan.map(() => null);
           fan.forEach((t, ci) => {
             const r = rows.indexOf(t.id);
             if (r < 0) return;
@@ -181,6 +257,17 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
             expect(ported, `${man} ${t.id} tick ${world.tick}: the port has a place for a card of his fan`).not.toBeNull();
             const d = far(ported!, drawn);
             g.port.push(d);
+            if (trunk && share >= 1) {
+              // (the other choice: the yaw laid where the port leaves it, taken off where the port lays it)
+              const turn = TRUNK_YAW_LAID[man as "Vince" | "Donnie"] ? -trunk.yaw : trunk.yaw;
+              const x = ported![0] - trunk.chest[0];
+              const z = ported![2] - trunk.chest[2];
+              const other: Vec3 = [trunk.chest[0] + x * Math.cos(turn) + z * Math.sin(turn), ported![1], trunk.chest[2] - x * Math.sin(turn) + z * Math.cos(turn)];
+              const row = byYawOf[man as "Vince" | "Donnie"][YAW_DEG.findIndex((hi) => (Math.abs(trunk.yaw) * 180) / Math.PI < hi)]!;
+              row.n += 1;
+              row.sum += d;
+              row.other += far(other, drawn);
+            }
             if (man === "Sal") {
               const row = byYaw[YAW_DEG.findIndex((hi) => yawDeg < hi)]!;
               row.n += 1;
@@ -207,6 +294,8 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
             const zs = Math.hypot(e[8]!, e[9]!, e[10]!) || 1;
             const corner = (side: number): Vec3 => [0, 1, 2].map((c) => drawn[c]! + (side * (CARD_SIZE[0] / 2) * e[c]!) / xs - ((CARD_SIZE[2] / 2) * e[8 + c]!) / zs) as unknown as Vec3;
             cornersAt[ci] = [corner(-1), corner(1)];
+            // (the card as drawn: its middle and its own three axes, a unit long)
+            sheetsAt[ci] = { c: drawn, x: [e[0]! / xs, e[1]! / xs, e[2]! / xs], y: unit3([e[4]!, e[5]!, e[6]!]), z: [e[8]! / zs, e[9]! / zs, e[10]! / zs] };
             if (!sized) {
               cards.geometry.computeBoundingBox();
               const box = cards.geometry.boundingBox!;
@@ -236,16 +325,28 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
               const sh = g.shots[shot];
               sh.tried += 1;
               const named = told.length === 1 ? world.things.list.find((t) => t.id === told[0]!.id) : undefined;
+              const doing = `${world.men[man].action}, ${share >= 1 ? "in his hand" : share <= 0 ? "laid down" : "on the way"}`;
               if (named && (told[0]!.what as string) === "grabbed" && told[0]!.on === man && named.data.seat === man && named.kind === "card") {
                 sh.told += 1;
-                if (named === fan[ci]) sh.very += 1;
+                // The card under the palm, read from the picture alone, against the card named.
+                const seen = underPalm(sheetsAt, at, wristFor(at).p);
+                if (named === fan[seen]) sh.very += 1;
+                else if (sh.other.length < 4) sh.other.push(`tick ${world.tick} (${doing}): named his card ${fan.indexOf(named) + 1} of ${fan.length}, under the palm his card ${seen + 1}; the port ${mm(far(aim(fan[seen]!)!, drawnAt[seen]!))} mm from that card as drawn`);
                 // The point of contact is the port's place of the card named, and no place of the world's card.
                 expect(far(told[0]!.at, aim(named)!), `${man} tick ${world.tick}: the row's place against the port's place of ${named.id}`).toBeLessThan(1e-9);
                 if (!shot.startsWith("outer")) g.contactFar = Math.max(g.contactFar, far(told[0]!.at, at));
               } else {
-                // NOT A CARD OF HIS: nothing told, or another thing (a thing of his own that stands nearer the grip point is still told on him).
-                if (told.length === 1 && told[0]!.on === man) sh.his += 1;
-                sh.missed.push(`tick ${world.tick} (${world.men[man].action}, ${share >= 1 ? "in his hand" : share <= 0 ? "laid down" : "on the way"}, the port's place of the card ${mm(far(aim(fan[ci]!)!, drawnAt[ci]!))} mm from the drawn card, ${told.length ? `told ${told.map((h) => `${h.id} on ${String(h.on)}`).join(" ")}` : "nothing told"})`);
+                // NO CARD OF HIS (B8372: "for misses distinguish blocking from false priority"). The grip point
+                // is on a card as drawn. BLOCKED: the thing told holds the point in its own solid (its reach 0),
+                // or is nearer it than the nearest drawn card. FALSE PRIORITY: it is not, and was told before
+                // the card. NOTHING TOLD: no thing of a man's within the hand's reach of the point.
+                const nearest = Math.min(...sheetsAt.map((x) => (x ? sheetFar(x, at).all : Infinity)));
+                const reach = named ? reachOf(named, at) : Infinity;
+                const kind = told.length === 0 ? "NOTHING TOLD" : named && (reach <= 1e-9 || reach < nearest) ? "BLOCKED" : "FALSE PRIORITY";
+                if (kind === "BLOCKED") sh.blocked += 1;
+                else if (kind === "FALSE PRIORITY") sh.falsely += 1;
+                else sh.none += 1;
+                sh.missed.push(`tick ${world.tick} (${doing}): ${kind}${told.length ? `, told ${told.map((h) => `${h.id} on ${String(h.on)}`).join(" ")}, ${mm(reach)} mm from the grip point` : ""}; the nearest drawn card ${mm(nearest)} mm from it, the port's place of the card ${mm(far(aim(fan[ci]!)!, drawnAt[ci]!))} mm from the picture's`);
               }
             }
             const card = fan[mid]!;
@@ -271,13 +372,19 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
           `${man}: ${g.port.length} card ticks; drawn card to the PORT's place median ${mm(at(port, 0.5))}, 99% ${mm(at(port, 0.99))}, most ${mm(port[port.length - 1]!)} mm, ${(within(port) * 100).toFixed(2)}% inside ${mm(HAND.grabRadiusM)} mm; ` +
             `of them laid down or on the way ${lower.length}${lower.length ? `: median ${mm(at(lower, 0.5))}, most ${mm(lower[lower.length - 1]!)} mm` : ""}; ` +
             `to the WORLD's own place median ${mm(at(own, 0.5))}, 99% ${mm(at(own, 0.99))} mm, ${(within(own) * 100).toFixed(2)}% inside; ` +
-            `true contact, a closing at the drawn card: ${SHOTS.map((k) => `${k}: a card of his told ${g.shots[k].told} of ${g.shots[k].tried} (the very card ${g.shots[k].very}; another thing of his ${g.shots[k].his})`).join(", ")}; the row's place at the most ${mm(g.contactFar)} mm from the grip point (the three at a card's middle); ` +
-            `NO CARD OF HIS TOLD: ${SHOTS.flatMap((k) => g.shots[k].missed.map((m) => `${k} ${m}`)).join("; ") || "none"}; ` +
+            `true contact, a closing on the drawn fan: ${SHOTS.map((k) => `${k}: a card of his told ${g.shots[k].told} of ${g.shots[k].tried}, the card under the palm ${g.shots[k].very}`).join("; ")}; the row's place at the most ${mm(g.contactFar)} mm from the grip point (the three at a card's middle); ` +
+            `NO CARD OF HIS TOLD: blocked ${SHOTS.reduce((n, k) => n + g.shots[k].blocked, 0)}, false priority ${SHOTS.reduce((n, k) => n + g.shots[k].falsely, 0)}, nothing told ${SHOTS.reduce((n, k) => n + g.shots[k].none, 0)}${SHOTS.flatMap((k) => g.shots[k].missed.map((x) => `; ${k} ${x}`)).join("")}; ` +
+            `ANOTHER CARD OF HIS THAN THE ONE UNDER THE PALM: ${SHOTS.reduce((n, k) => n + g.shots[k].told - g.shots[k].very, 0)}${SHOTS.flatMap((k) => g.shots[k].other.slice(0, 2).map((x) => `; ${k} ${x}`)).join("")}; ` +
             `the old place: a card named ${g.oldNamedACard} of ${g.oldTried}; ` +
             `card ticks farther than ${mm(FAR_M)} mm, by what he does: ${[...g.far].sort((a, b) => b[1].n - a[1].n).slice(0, 8).map(([key, row]) => `${key}: ${row.n} (most ${mm(row.most)})`).join("; ") || "none"}`,
         );
       }
+      lines.push(`THE FACES OF THE MEN'S CARDS AGAINST THE SEATED PLAYER'S EYES, as drawn, where the game has not turned the card up (card ticks; of them with the face on the player's side; the greatest cosine of the face to the line to his eyes, and the angle): ${[...faces.entries()].sort().map(([k, row]) => `${k}: ${row.n}, ${row.toward}, ${row.most.toFixed(3)} (${((Math.acos(Math.max(-1, Math.min(1, row.most))) * 180) / Math.PI).toFixed(1)} degrees)${row.first ? `, first ${row.first}` : ""}`).join("; ")}`);
+      // No face of a man's card is on the seated player's side where the game has not turned it up.
+      expect(faces.size, "cards of the men's drawn and read").toBeGreaterThanOrEqual(6);
+      for (const [k, row] of faces) expect([k, row.toward, row.first], `${k}: card ticks with the face on the player's side`).toEqual([k, 0, ""]);
       lines.push(`Sal, the port's distance from the picture by the turn of his shoulders the face player asks (in the port: trunkTurnAt): ${byYaw.map((row, i) => `${i === 0 ? 0 : YAW_DEG[i - 1]} to ${YAW_DEG[i] === Infinity ? "more" : YAW_DEG[i]} degrees: ${row.n} card ticks${row.n ? `, mean ${mm(row.sum / row.n)} mm` : ""}`).join("; ")}`);
+      for (const man of ["Vince", "Donnie"] as const) lines.push(`${man}, his fan in his hand, by the yaw his head's sum gives for his shoulders (the port ${TRUNK_YAW_LAID[man] ? "lays it" : "leaves it and lays his breath alone"}), mean mm from the picture with the port's choice and with the other: ${byYawOf[man].map((row, i) => `${i === 0 ? 0 : YAW_DEG[i - 1]} to ${YAW_DEG[i] === Infinity ? "more" : YAW_DEG[i]} degrees: ${row.n} card ticks${row.n ? `, ${mm(row.sum / row.n)} and ${mm(row.other / row.n)}` : ""}`).join("; ")}`);
       console.log(`MEASURED, hand.deal seed ${seed}, ${TICKS_OF[tier]} ticks, ${tier} tier, every tick with a man's fan drawn:\n  ${lines.join("\n  ")}`);
       for (const man of MEN) {
         const g = got[man];
@@ -288,12 +395,18 @@ describe("a hand closes on a man's fan of cards where it is drawn (B8264, B8286,
         for (const k of SHOTS) {
           expect(g.shots[k].tried, `${man}: closings tried, ${k}`).toBeGreaterThan(20);
           expect(g.shots[k].told / g.shots[k].tried, `${man}: share of closings on his drawn fan that name a card of his, ${k}`).toBeGreaterThanOrEqual(k.startsWith("outer") ? BARS[man].corner : BARS[man].told);
+          expect(g.shots[k].very / g.shots[k].tried, `${man}: share of closings that name the card under the palm, ${k}`).toBeGreaterThanOrEqual(k === "middle" || k === "last" ? BARS[man].very : 1);
+          expect([g.shots[k].blocked, g.shots[k].falsely, g.shots[k].none], `${man}, ${k}: closings blocked by a nearer thing, told another thing first, told nothing`).toEqual([0, 0, 0]);
         }
         expect(g.oldTried, `${man}: closings at the old place tried`).toBeGreaterThan(20);
         expect(g.oldNamedACard, `${man}: closings at the old place that name a card`).toBe(0);
       }
     }, 900000);
   }
+
+  it("the rise of Sal's left hand over the rail: the port's numbers are his drawer's own", () => {
+    expect([SAL_REST_RISE_M, SAL_REST_RISE_RAMP_M, SAL_GLASS_EASE_STEPS]).toEqual([REST_RISE_M, REST_RISE_RAMP_M, GLASS_EASE_STEPS]);
+  });
 
   it("no body and no picture: the table's own step tells a closing at the port's place and none at the old place; with no men in the world, or a hand the port has no row for, it tells one at the card's own place; the pointer's place of the card is the table's; the hands hold nothing; no card moves or changes", () => {
     const lines: string[] = [];

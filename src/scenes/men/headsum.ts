@@ -178,7 +178,21 @@ type Over = { turns: readonly Q[]; size: number };
 const LAUGH_TURNS: ReadonlySet<string> = new Set(["spine_1", "spine_2", "chest"]);
 type Entered = { step: number; before: Drawn; from: Drawn };
 
+/**
+ * THE TURN OF HIS TRUNK THE SUM LAYS (the lead's B8372, Dec 16, 2026, for the table's port of his held cards,
+ * src/scenes/table/fanhold.ts): what `at` turns and lifts his head by about `chest`, given out, since the bone
+ * carries both his arms as well. `chest`: its place in the room, metres. `yaw`: radians about the room's up, the
+ * shoulders' yaw of his face as the sum holds and eases it. `riseM`: metres up, his breath. Not in it: a laugh
+ * laid over, Donnie's bend, a lean at the counter.
+ */
+export interface TrunkTurn {
+  chest: Vec3;
+  yaw: number;
+  riseM: number;
+}
 export interface HeadSum {
+  /** The turn of his trunk `at` lays on `tick` (`at` answers what it did). */
+  trunkAt(world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o?: HeadSumOptions): TrunkTurn;
   /** His head as drawn on `tick`, from the world as it stands. */
   at(world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o?: HeadSumOptions): HeadSummed;
   /** His head as drawn on the tick after `tick`, from the state of `tick` (what a system that steps before the men reads on its step to that tick). */
@@ -311,7 +325,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
     return size < 0 ? qBack(q) : q;
   };
 
-  const at = (world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}, posed?: Readonly<Drawn>, said?: { name: string; step: number; laugh: number }): HeadSummed => {
+  const at = (world: Readonly<FaceWorld>, tick: number, c: ShowcaseConfig, o: HeadSumOptions = {}, posed?: Readonly<Drawn>, said?: { name: string; step: number; laugh: number; trunk?: TrunkTurn }): HeadSummed => {
     const s = world.men[man];
     const clock = clockNumbers(c);
     const k = clock.tickHz / clock.puppetStepHz;
@@ -542,6 +556,7 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       said.laugh = overs.length > 0 ? overs[overs.length - 1]!.size : 0;
     }
     const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct, overs);
+    if (said) said.trunk = { chest: toRoom(laid.C), yaw: face.shoulders.yaw, riseM: idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct };
     const bend = man === "Donnie" ? bendAt(s, tick, k) : 0;
     const base = qMul(seatTurn, end.Wm);
     const lean = counterLean(s, tick, k);
@@ -569,6 +584,11 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       return at(world, tick + 1, c, o, over ? drawnAt(book, s, tick, clock.tickHz / clock.puppetStepHz, names) : undefined);
     },
     size,
+    trunkAt: (world, tick, c, o) => {
+      const said: { name: string; step: number; laugh: number; trunk?: TrunkTurn } = { name: "", step: 0, laugh: 0 };
+      at(world, tick, c, o, undefined, said);
+      return said.trunk!;
+    },
     laidAt: (world, tick, c, o) => {
       const said = { name: "", step: 0, laugh: 0 };
       at(world, tick, c, o, undefined, said);
