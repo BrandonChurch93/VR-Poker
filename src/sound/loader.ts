@@ -262,6 +262,10 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   // The player's chair as he gets up from the table (stepLeft, the same file; the game's `player_left`): it waits on
   // the player as a loose thing does, and is due at a night's end, so it does not go ahead of the lines.
   "chair.scrape",
+  // The air going back into a bottle as it starts to fill a glass, and a glass run over (stepActivities, the same
+  // file): the table says both as actions with a thing (src/scenes/table/pour.ts; cues pour.own, pour.for, pour.overfill).
+  "pour.glug",
+  "pour.overflow",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 

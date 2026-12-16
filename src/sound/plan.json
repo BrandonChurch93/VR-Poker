@@ -49,28 +49,6 @@
    "why": "the row says \"the bottle mouth and the glass\""
   },
   {
-   "id": "pour.glug",
-   "thing": "the bottle neck",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the bottle neck",
-   "holds": "bottle",
-   "why": "the row says \"the bottle neck\""
-  },
-  {
-   "id": "pour.overflow",
-   "thing": "the glass and the felt",
-   "mark": "RULED",
-   "ruling": "B234",
-   "unit": "table",
-   "phase": 4,
-   "says": "the glass and the felt",
-   "holds": "felt",
-   "why": "the row says \"the glass and the felt\""
-  },
-  {
    "id": "beer.cap",
    "thing": "the beer bottle and the opener",
    "mark": "RULED",
