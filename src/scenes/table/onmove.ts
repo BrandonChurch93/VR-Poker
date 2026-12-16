@@ -30,7 +30,34 @@ const fin = (v: unknown, fallback = 0): number => {
 const turnOnWay = (d: number, turns: number): number => (turns !== 0 || Math.abs(d) <= Math.PI + 1e-9 ? d : d - Math.PI * 2 * Math.round(d / (Math.PI * 2)));
 
 /** The landing place of a stamped thing: its way's end while the world still moves it, where it lies once it has landed. */
-const landingOf = (list: readonly Thing[], t: Thing): Vec3 => (t.data.path ? pathAt(list, t, pathEnd(t)).p : [t.p[0], t.p[1], t.p[2]]);
+const landingOf = (list: readonly Thing[], t: Thing): Vec3 => {
+  if (!t.data.path) return [t.p[0], t.p[1], t.p[2]];
+  const end = pathEnd(t);
+  // THE STACKS OF ONE CHANGE THAT THE WORLD LAYS BEFORE THIS ONE LIE UNDER ITS LANDING FROM THE FIRST (the lead's
+  // B8845 and B8894, Dec 16, 2026: "landed order consistent arrival after pot fall"). The way's end is on what
+  // lies there NOW (cards.ts, pathAt): a stack of the same change whose way ends sooner (or on the same tick,
+  // earlier in the world's list: `stepPaths` lays it first) does not lie yet, and this one was drawn landed in
+  // it until the world laid that one. MEASURED with the men's split release (b2a4028e8b) joined:
+  // tests/table.awardride BYHANDS=1 SEED=2, stack.You.17 and stack.You.19, one way's end, 0 apart, one whole in
+  // the other on +43; wrist_guide_builder's B8839 "5 pot, 0 player": stack.You.15 landed on tick 73 at 743 mm,
+  // 12 mm from stack.You.18 which the world lays on 74, then 749 mm on it (laid 76). Now the end is read as the
+  // world will read it: with each such stack lying at its own landing. The world's own rule decides what is
+  // under what (`pileAt`); nothing of the order is made up here. Things.ts has the same for a seat's pile
+  // (`aheadOnPile`); the pot's stacks of a change are these.
+  if (t.kind === "stack" && t.data.mvKind === "change_out") {
+    const at = list.indexOf(t);
+    const laid = new Map<Thing, Thing>();
+    list.forEach((g, i) => {
+      if (!g || g === t || g.kind !== "stack" || g.data.path !== true || g.data.mvKind !== "change_out" || g.data.mvSeat !== t.data.mvSeat || g.data.mvFirst !== t.data.mvFirst) return;
+      const ends = pathEnd(g);
+      if (!(ends < end || (ends === end && i < at))) return;
+      const p = landingOf(list, g);
+      laid.set(g, { ...g, p, v: [0, 0, 0], where: "table", data: { ...g.data, path: false } });
+    });
+    if (laid.size > 0) return pathAt(list.map((g) => laid.get(g) ?? g), t, end).p;
+  }
+  return pathAt(list, t, end).p;
+};
 
 /**
  * A thing on a move, with the steps of the hand: null when it has no stamp, the player holds it, or no steps
@@ -1104,26 +1131,6 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
       if (late && up > 0) return { p: at.p, q, part: at.part, hidden: false, lift: up };
     } else if (late && worldDone) return null;
   }
-  // TWO OF ONE CHANGE WHOSE WAYS ACROSS END ON ONE TICK OVER ONE PLACE (the lead's B8845: the hand lets the pot's
-  // stacks go on one tick, and they go as many ticks). Each waits a tick for the world to lay it, drawn where
-  // its way ends: on what lies there NOW (cards.ts, pathAt), and the other does not lie yet. MEASURED before,
-  // the men's b2a4028e8b joined (tests/table.awardride, BYHANDS=1 SEED=2, the roll broken on 47668, four of the
-  // pot's let go on +36): stack.You.17 and stack.You.19 drawn at one place on +43, one whole in the other
-  // (6.0 mm deep, 0 apart), 1 tick. The world lays them in the order of its list, a later one of the change on
-  // an earlier (a lower nth): so one that waits is drawn on every lower one of its change that waits at the SAME
-  // place (`SAME_PLACE_M`) for the SAME tick of the world. No wider: one whose way ends on another tick, or
-  // beside it, is laid by the world in another order (MEASURED with the wider rule, wrist_guide_builder's
-  // B8839 "5 pot, 0 player": stack.You.18, 12 mm from stack.You.15 and laid 2 ticks before it, was drawn on it:
-  // "no arrival", RED). Two that wait beside one another on other ticks are NOT mended here.
-  if (at.part === "landed" && !worldDone && t.kind === "stack" && move.kind === "change_out" && !bare) {
-    const seen = memo ?? new Map<string, DrawnOnMove | null>();
-    for (const under of changeMatesUnder(list, t)) {
-      if (under.data.path !== true || pathEnd(under) !== pathEnd(t)) continue;
-      const was = drawnSeen(world, under, tick, seen);
-      if (!was || was.part !== "landed" || was.hidden) continue;
-      if (hyp2(was.p[0] - at.p[0], was.p[2] - at.p[2]) <= SAME_PLACE_M) at.p[1] = Math.max(at.p[1], was.p[1] + halfOf(under) + halfOf(t));
-    }
-  }
   if (onWay && at.p[1] > flat) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - flat };
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
@@ -1133,8 +1140,6 @@ const CHANGE_DOWN_M = 1e-6;
 /** A stack of a change that left the pillar for the pot, on a tick from the end of its way across to `CHANGE_DOWN_LATE_SECONDS` after. */
 const comesDownLate = (t: Readonly<Thing>, move: Readonly<HandMove>, tick: number, lands: number): boolean =>
   t.kind === "stack" && move.kind === "change_out" && t.data.spot !== "pile" && tick - lands <= Math.ceil(CHANGE_DOWN_LATE_SECONDS * config.clock.tickHz);
-/** How near two landings are one place, metres. */
-const SAME_PLACE_M = 0.001;
 /** The longest whole step of a stack of a change that comes down from over its mates: under `OVER.stepM`. */
 export const CHANGE_FALL = { stepM: 0.05 } as const;
 /** A thing as it is drawn on a tick, read once in one reading (`seen`). */
