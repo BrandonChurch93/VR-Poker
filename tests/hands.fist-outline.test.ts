@@ -49,7 +49,7 @@ const shapeOf = (kind: string) => {
 /**
  * How far a point, in the kind's own frame, is outside the kind's own outline (below 0: inside): a box of its three
  * sizes, or a round of its across and its height. This file's own reckoning.
- * (A round's across is the lesser of its across and its deep, as the table's port reads it (plainRadius). The twelve
+ * (A round's across is the lesser of its across and its deep, as the table's port reads it (plainRadius). The
  * kinds of the fist that are round are as deep as across; the roll, 66 x 54 x 54 mm, is read as a round of 54, which
  * is the reading its own grip holds it by.)
  */
@@ -83,8 +83,9 @@ const FIST = Object.keys(KINDS)
 const WRAPPED = ["beer_bottle", "glass", "roll", "whiskey_bottle"];
 
 describe("the generic fist: which things it holds", () => {
-  it("twelve kinds of the table are held in the generic fist, and every one of them by its own outline", () => {
-    expect(FIST).toEqual(["ashtray", "ball", "beer_case", "boombox", "camera", "cigar_box", "clippers", "extinguisher", "firecrackers", "hairspray", "peanut_bowl", "tonic"]);
+  // (the peanut bowl was the twelfth until Dec 16, 2026: it is held by its rim now, a hold of its own, the lead's B8045; tests/hands.bowl-rim.test.ts)
+  it("eleven kinds of the table are held in the generic fist, and every one of them by its own outline", () => {
+    expect(FIST).toEqual(["ashtray", "ball", "beer_case", "boombox", "camera", "cigar_box", "clippers", "extinguisher", "firecrackers", "hairspray", "tonic"]);
     for (const kind of [...FIST, ...WRAPPED]) expect(isFistOutlined(shapeOf(kind))).toBe(true);
     // a box whose across and deep differ is held by its box; every other by its round, which is the kind's own
     for (const kind of FIST) {
@@ -251,7 +252,7 @@ const nightTake = (kind: string, side: Side) => {
   return seen;
 };
 describe("the page's own night: the table's own things the generic fist holds", () => {
-  for (const kind of ["ashtray", "cigar_box", "peanut_bowl", "beer_case"])
+  for (const kind of ["ashtray", "cigar_box", "beer_case"])
     it(`night.later, seed 1987, the table's own ${kind}: a scripted take, a look and a second's hold, each hand: in the fist, the whole skin out of its own outline to 0.1 mm at every tick it is held, the thumb's pad within hands.checks.thumbSeatMm of it, the grip in within the blend's ticks`, () => {
       for (const side of SIDES) {
         const seen = nightTake(kind, side);
