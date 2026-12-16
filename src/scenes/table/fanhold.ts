@@ -376,6 +376,12 @@ export const fanAimOf = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
     const row = seatOf(seat);
     const i = row ? row.fan.indexOf(t as Thing) : -1;
     if (!row || i < 0) return null;
+    // A CARD SAL GIVES UP IN HIS OWN EXCHANGE is in his left hand until it lets it go, whatever his play says of
+    // his fan, and is the card of the whole fan it was (salswap.ts, `holdSalSwap`; draw.ts, `givesUp`). MEASURED
+    // before, night.first, seeds 2 and 1987: on the first one or two ticks of "dealer draws" the port laid such a
+    // card on the way down to his row, 30 to 61.5 mm from the card drawn in his hand.
+    const d = t.data;
+    if (seat === "Sal" && typeof d.swapFrom === "number" && typeof d.fanI === "number" && typeof d.fanN === "number" && d.fanN >= 1) return fanCardPose(row.hold, d.fanI, d.fanN);
     const share = Math.min(row.played, fanUpOf(t as Thing));
     const inHand = fanCardPose(row.hold, i, row.fan.length);
     if (share >= 1) return inHand;
