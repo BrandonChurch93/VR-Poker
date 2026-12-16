@@ -612,3 +612,8 @@ MEASURED on prior lead/gameplay 32846850970d: men.salfine 2 failed of 3 (as on J
 MEASURED V4: table.rollsplit 8 passed (was 4 failed); guard 4 failed of 13 (:426). V5 (mates read turned as they lie): guard 3 failed, B8886 passes.
 MEASURED: men.salfine earliest bad 57a868d94128 (Sal's ante on tick 1135 inside the test's window); sent to men.
 MEASURED: game.endsbyhands 1 failed of 14 on 61dca3191 (hand 1 bet tick 3030); night_exit has it (B9103, B9107).
+
+## 1:07 PM Dec 16: B9102/B9116 scratch (not pushed): V5 57e2fda44a8d, V6 184575ee4e16 (new test file), M5 611e445d3e3e, M6 462f84765d3b on 61dca3191
+MEASURED M5 (61dca3191 + 3 joins + the 615766890 hunk + my 4 files): table.rollsplit 8 passed, guard 13 passed, rollbreak 6, men.rollbreak 9, rollbreakhome 3, rollqueue 8, brokenroll 1, handsteps 17.
+MEASURED new tests/table.changelands.test.ts: 2 failed of 3 on 4095d25fe573, 3 passed on V5.
+MEASURED B9116 on 61dca3191: build:play exit 0, strict hostcheck 14 of 14; film room shader test 1 passed, least memory free 2,863 MB.
