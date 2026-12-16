@@ -44,8 +44,9 @@
 //   lighter.close ("the lid snaps shut"): on the tick the shop's row turns false, at the lighter that burned,
 //     unless the extinguisher is blasting on that tick (world.shop.blast with no end yet): the blast puts the
 //     flame out and shuts no lid.
-// NOT HERE: lighter.open ("the lid flips open": the world has no tick for the lid ahead of the flame; the
-// lighter is drawn with its lid open) and lighter.miss (every working of it lights it).
+// NOT HERE, AND HEARD BELOW AS ACTIONS THE SHOP SAYS (ACTIVITY_SOUNDS): lighter.open ("the lid flips open", said on
+// the tick the flame comes up) and lighter.miss ("the wheel is struck and it does not catch": a flick while the
+// extinguisher blasts, the one working of it that does not light; no chance is in it; Dec 16, 2026).
 //
 // MEASURED in Node with the table's own step (tests/sound.things.test.ts). How any of it sounds, and a
 // headset: UNKNOWN.
