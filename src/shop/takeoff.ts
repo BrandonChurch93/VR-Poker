@@ -117,6 +117,15 @@ export interface TakeOffAsk<T extends TakeOffThing = TakeOffThing> {
    * False: nothing is named. Not given: taken as true.
    */
   readonly covered?: boolean;
+  /**
+   * `covered` is false only because an ante the game has called, and the player has not put in, is counted out of
+   * his dollars: the dollars on the table are at or over the price on this tick (the lead's B8832, B8838: "the
+   * money on the felt, not the unposted ante, is spendable ... prefer collecting before an irreversible cap
+   * removal over guessing whether an ante will arrive"). Nothing is named for such an order; on the tick a thing
+   * would be named the step answers "price", and the shop asks the price first. Paid for, the order is covered
+   * and a thing is named for it as for any; refused, it leaves with nothing gone. Not given: taken as false.
+   */
+  readonly coveredButForAnte?: boolean;
   /** A serve is under way (the price being taken, the reach, the slide). */
   readonly serveRuns: boolean;
   /** The serve's gate: no level-1 line spoken, Sal not dealing, the night not over. */
@@ -216,7 +225,7 @@ export const takeOffsNeeded = <T extends TakeOffThing>(things: readonly T[], cap
   takeOffSet(things, cap, capWithout).length;
 
 /** What a tick's step did, for the tests and the counts. */
-export type TakeOffStep = "none" | "named" | "runs" | "taken_by_player" | "order_left" | "called_off" | "done" | "gave_up";
+export type TakeOffStep = "none" | "named" | "runs" | "taken_by_player" | "order_left" | "called_off" | "done" | "gave_up" | "price";
 
 /**
  * One tick of the take-off. Called before the serve's step of the same tick: on the tick the field goes to null
@@ -269,7 +278,7 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
   if (ask.serveRuns || !ask.gateOpen) return "none";
   if (tick < state.notBefore || state.gaveUpFor === first.orderId) return "none";
   // An order he cannot pay for on this tick sends nothing off the felt (B1077, 1).
-  if (ask.covered === false) return "none";
+  if (ask.covered === false && ask.coveredButForAnte !== true) return "none";
   // The room must be one take-offs can make (B1029, 3): with the things of `takeOffSet` gone the cap no longer
   // waits. If even every thing the table says yes for does not make it, nothing leaves the felt.
   const set = takeOffSet(takeOffChoices(ask.list, ask.mayTakeOff), ask.cap, ask.capWithout);
@@ -278,6 +287,10 @@ export const stepTakeOff = <T extends TakeOffThing>(state: TakeOffState, ask: Ta
   // The last of them must be away before the guard's limit on this order, or the order would be dropped with
   // things gone: each one before the last takes restTicks and the next is named on the tick after.
   if (tick + (needed - 1) * (TAKE_OFF.restTicks + 1) + TAKE_OFF.awayTicks >= first.orderedAtTick + (first.behindTicks ?? 0) + ask.limitTicks) return "none";
+  // A thing would be named now, but a called ante may yet take the dollars: the price first (`coveredButForAnte`).
+  // MEASURED before this (Dec 16, 2026, tests/shop.takeoff-table row (6): a player who never puts in his ante, 50
+  // dollars, a boombox at 50, the room full): nothing was named and the guard dropped the order, no dollar asked.
+  if (ask.covered === false) return "price";
   // The oldest of them is named; the cap is asked anew for the next when this one is done.
   const thing = set[0];
   state.field = { thing: thing.id, since: tick };
