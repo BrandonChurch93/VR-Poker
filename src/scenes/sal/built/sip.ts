@@ -796,6 +796,9 @@ export const makeSipRig = (
     out.set(0, own.rest[1] - 0.004, own.rest[2] + 0.025).applyMatrix4(own.home.matrixWorld);
   };
 
+  /** The glass's fill as read for the step of the sip being drawn (see `apply`). */
+  let fillRead: { name: string; step: number; fill: number } | null = null;
+
   return {
     apply(world, now, quietShapes) {
       if (now.as !== "PLAYS" || !upper || !fore || !hand) return false;
@@ -810,7 +813,12 @@ export const makeSipRig = (
       if (!glass || glass.where !== "table" || glass.data.on !== "felt") return false;
       const rawFill = Number(glass.data?.fill);
       const fill = Number.isFinite(rawFill) ? rawFill : START_FILL.glass;
-      const theta = sipTiltForFill(fill);
+      // The fill is read once for a step of the sip, on the first tick the step is drawn: the world lowers it
+      // one tick after his whole step (MEASURED night.first seed 2: data.fill changes on tick 5005, "sip" since
+      // 4888, his body's step on 5004; his left hold went 2.21 mm on that one tick, tests/scene.sal.body-wholestep).
+      // His tilt answers the new fill on his next step.
+      if (!fillRead || fillRead.name !== now.name || fillRead.step !== now.step) fillRead = { name: now.name, step: now.step, fill };
+      const theta = sipTiltForFill(fillRead.fill);
 
       // Gentle natural head tilt-back for low fills (theta > 40 deg) so the nose clears the upper rim.
       const headBack = Math.max(0, (theta - 0.70) * 0.45) * w;

@@ -17,7 +17,7 @@ import { HAND_ANSWER_M, handAnswerOf, handAnswerSteps, handSharesAt, type HandAn
 import { seatThree } from "../src/scenes/men/nightwrists.tool";
 import donnieSeconds from "../src/scenes/donnie/built/seconds.json";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
-import { bodyAnswerOf, respond } from "../src/scenes/sal/puppet/respond";
+import { bodyAnswerOf, lineAnswers, respond, standsStill } from "../src/scenes/sal/puppet/respond";
 import vinceSeconds from "../src/scenes/vince/built/seconds.json";
 import { readTheList } from "../src/sound/testing/listread";
 
@@ -28,7 +28,7 @@ const TABLE_Y = config.seat.tableHeightM;
 const YOU = frameOf("You", config);
 /** One event of each move for each man, and one with no made move (the base move alone). */
 const CASES: Record<"Vince" | "Donnie", Record<HandMove | "base", string>> = {
-  Vince: { cover: "use.lighter.flame.vince", hair: "hands.hair.vince", guard: "hands.jacket.vince", catch: "use.ball.catch.vince", duck: "hands.throw.vince", base: "use.darts.hit.vince" },
+  Vince: { cover: "use.lighter.flame.vince", hair: "hands.hair.vince", guard: "hands.jacket.vince", catch: "use.ball.catch.vince", duck: "hands.throw.vince", base: "hands.cutter.vince" },
   Donnie: { cover: "use.extinguisher.blast.donnie", hair: "use.clippers.mullet.donnie", guard: "hands.grab.chain.donnie", catch: "use.ball.catch.donnie", duck: "hands.throw.donnie", base: "hands.pat.donnie" },
 };
 
@@ -39,8 +39,16 @@ describe("the made answers of Vince's and Donnie's right hand", () => {
       const by: Record<string, string[]> = {};
       for (const e of his) {
         const a = handAnswerOf(e.event);
+        const said = respond({ kind: "thing_done", name: e.event, man, tick: 100, hand: 1 } as never, man, { seatsIn: [] } as never);
+        // Where Vince "has not moved" (B8183) and where the line's own act answers (the peanut, Vince's dart; B8182, B8203) nothing is
+        // started, so no hand move is laid whatever the table holds for the event's name.
+        if (standsStill(man, e.event, man) || lineAnswers(e.event)) {
+          (by[standsStill(man, e.event, man) ? "still" : "the line's act"] ??= []).push(e.event.replace(`.${man.toLowerCase()}`, ""));
+          expect(said.some((r) => r.action !== undefined), e.event).toBe(false);
+          continue;
+        }
         (by[a ? a.move + (a.at ? `@${a.at}` : "") : "base alone"] ??= []).push(e.event.replace(`.${man.toLowerCase()}`, ""));
-        expect(respond({ kind: "thing_done", name: e.event, man, tick: 100, hand: 1 } as never, man, { seatsIn: [] } as never), e.event).toEqual([{ action: bodyAnswerOf(e.event), args: [e.event], look: "You" }]);
+        expect(said, e.event).toEqual([{ action: bodyAnswerOf(e.event), args: [e.event], look: "You" }]);
       }
       console.log(`STATED (${man}, ${his.length} events): ${Object.entries(by).map(([move, list]) => `${move} ${list.length}: ${list.join(", ")}`).join(" | ")}`);
       for (const move of ["cover", "hair", "catch", "duck"]) expect(by[move]?.length ?? 0, `${man} ${move}`).toBeGreaterThan(0);
