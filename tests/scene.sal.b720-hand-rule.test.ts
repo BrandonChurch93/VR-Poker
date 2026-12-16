@@ -16,7 +16,8 @@ import { createRandom } from "../src/core/random";
 import { system } from "../src/scenes/table";
 import { HAND } from "../src/scenes/table/queries";
 import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
-import { rollBreakInHand, rollBreakStepsOf, rollBreakTicks } from "../src/scenes/sal/built/rollbreak";
+import { rollBreakHomeArgs, rollBreakInHand, rollBreakStepsOf, rollBreakTicks } from "../src/scenes/sal/built/rollbreak";
+import { FINE } from "../src/scenes/sal/built/fine";
 import { breakRoll, moneyOf, moneySpotOf, potOf, pushToPot, worthOf } from "../src/scenes/table/money";
 import { startNight } from "../src/capture/worldtake";
 import { frameOf } from "../src/scenes/sal/puppet/pose";
@@ -193,9 +194,13 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     sal?.dispose?.();
   });
 
-  const recordChange = (world: World, thing: Thing, seen: Map<string, MoveRead>) => {
+  // B9242. A break he stands for (args[0] "roll") is the ordinary audit's on every tick, not only the first: the
+  // ordinary path below stores it under this same key, and a record found here was taken for a seated push on
+  // the next tick ("wrong seated stamp"). `keepStood` false is the reader as it was, for the control case alone.
+  const recordChange = (world: World, thing: Thing, seen: Map<string, MoveRead>, keepStood = true) => {
     const key = "change_out|" + thing.id + "|" + thing.data.mvFirst + "|" + thing.data.mvSince;
     let c = seen.get(key);
+    if (keepStood && c && c.mv.args?.[0] === "roll") return false;
     if (!c) {
       const on = stepsOnMove(world.things.list, thing);
       const mv = on?.move ?? moveOf(thing, [...thing.p]);
@@ -306,6 +311,29 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     expect(overStepBarTicks, `${label}: flight ticks > 60 mm`).toBe(0);
   };
 
+  // One tick's read of Sal's moves, as the nights below are read (B9242: also the made stood break's reader).
+  const readTick = (world: World, seen: Map<string, MoveRead>, lastSig: Map<string, string>, keepStood = true): void => {
+    for (const thing of world.things.list) {
+      const d = thing.data;
+      if (!d || d.mvSeat !== "Sal" || typeof d.mvSince !== "number") continue;
+      if (d.mvKind === "change_out" && recordChange(world, thing, seen, keepStood)) continue;
+      const sig = `${d.mvKind}|${d.mvSince}|${d.mvActionSince ?? ""}|${d.mvCutAt ?? ""}`;
+      if (lastSig.get(thing.id) === sig) continue;
+      lastSig.set(thing.id, sig);
+      const to: Vec3 = [
+        typeof d.toX === "number" ? d.toX : thing.p[0],
+        typeof d.toY === "number" ? d.toY : thing.p[1],
+        typeof d.toZ === "number" ? d.toZ : thing.p[2],
+      ];
+      const mv = moveOf(thing, to);
+      if (!mv) continue;
+      const key = `${mv.kind}|${mv.thing}|${mv.first}|${mv.actionSince}`;
+      const prev = seen.get(key);
+      if (prev && prev.mv.cutAt === mv.cutAt) continue;
+      seen.set(key, { mv, steps: handStepsOf(mv) });
+    }
+  };
+
   const stepRange = (
     n: ReturnType<typeof startNight>,
     lastSig: Map<string, string>,
@@ -316,25 +344,7 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     const seen = new Map<string, MoveRead>();
     for (let t = startTick; t < endTick; t++) {
       n.engine.step(1);
-      for (const thing of world.things.list) {
-        const d = thing.data;
-        if (!d || d.mvSeat !== "Sal" || typeof d.mvSince !== "number") continue;
-        if (d.mvKind === "change_out" && recordChange(world, thing, seen)) continue;
-        const sig = `${d.mvKind}|${d.mvSince}|${d.mvActionSince ?? ""}|${d.mvCutAt ?? ""}`;
-        if (lastSig.get(thing.id) === sig) continue;
-        lastSig.set(thing.id, sig);
-        const to: Vec3 = [
-          typeof d.toX === "number" ? d.toX : thing.p[0],
-          typeof d.toY === "number" ? d.toY : thing.p[1],
-          typeof d.toZ === "number" ? d.toZ : thing.p[2],
-        ];
-        const mv = moveOf(thing, to);
-        if (!mv) continue;
-        const key = `${mv.kind}|${mv.thing}|${mv.first}|${mv.actionSince}`;
-        const prev = seen.get(key);
-        if (prev && prev.mv.cutAt === mv.cutAt) continue;
-        seen.set(key, { mv, steps: handStepsOf(mv) });
-      }
+      readTick(world, seen, lastSig);
       if ((world.game.view as { nightOver?: boolean }).nightOver) break;
     }
     return seen;
@@ -499,6 +509,79 @@ describe.skipIf(!builtOnDisk("rough"))("B720: Sal hand rule — no overrun slide
     reject(f => { f.at(-1)!.restingAt = null; }, "no target contact");
     reject(f => { f.at(-1)!.restingAt![1] += 0.006; }, "no target contact");
     reject(f => { f.pop(); }, "no arrival");
+  });
+
+  // B9242. A break he stands for, in a made table: the roll at the player's place, out of his seated reach, his
+  // "break a roll" with the arguments his standing body is laid by (built/rollbreak.ts, rollBreakHomeArgs), read
+  // by the nights' own reader on every tick.
+  const makeStoodBreak = (keepStood: boolean) => {
+    forgetNoSteps();
+    const w = emptyWorld(config, config.seed);
+    const ctx = { config, clock, random: createRandom(config.seed) };
+    system.init(w, ctx);
+    const step = () => {
+      const tick = w.tick;
+      system.step(w, stillInputs(tick, config), tick, ctx);
+      w.tick = tick + 1;
+    };
+    while (w.tick < 30) step();
+    for (const t of moneyOf(w.things, "You")) if (t.kind === "stack") {
+      t.owner = null;
+      t.data.spot = "gone";
+      t.where = "away";
+    }
+    const roll = moneyOf(w.things, "You").find(t => t.kind === "roll")!;
+    roll.p = [-0.165, roll.p[1], 0.292];
+    const first = w.tick, since = first + 3, until = since + FINE.rollTicks;
+    const stacks = breakRoll(w.things, "You", first, clock);
+    expect(stacks).toHaveLength(worth);
+    const fr = frameOf("Sal", config);
+    const args = rollBreakHomeArgs(w.things, { at: [fr.seat[0], fr.seat[1], fr.seat[2]], forward: [fr.f[0], 0, fr.f[2]] });
+    expect(args?.[0]).toBe("roll");
+    const seen = new Map<string, MoveRead>();
+    const lastSig = new Map<string, string>();
+    while (w.tick < until + 200) {
+      if (w.tick === since || w.tick === until) Object.assign(w.men.Sal, {
+        action: w.tick === since ? "break a roll" : "idle", variant: 0, actionSince: w.tick,
+        actionUntil: w.tick === since ? until : until + 600, args: w.tick === since ? args : [], queue: [],
+      });
+      step();
+      readTick(w, seen, lastSig, keepStood);
+    }
+    return seen;
+  };
+
+  it("B9242 a break he stands for is never read as a seated push, on its first tick or after; a seated push still is", () => {
+    const count = (list: MoveRead[]) => ({
+      records: list.length,
+      stood: list.filter(r => r.mv.args?.[0] === "roll").length,
+      withGiver: list.filter(r => r.steps).length,
+      readAsSeated: list.filter(r => r.frames).length,
+      wrongSeatedStamp: list.filter(r => r.frames && faults(r).includes("wrong seated stamp")).length,
+    });
+    // THE CONTROL, the reader as it was: every stack of the stood break is taken for a seated push from its second tick.
+    const changeOf = (seen: Map<string, MoveRead>) => [...seen.values()].filter(r => r.mv.kind === "change_out");
+    const before = count(changeOf(makeStoodBreak(false)));
+    console.log(`B9242 stood break, the reader as it was: ${JSON.stringify(before)}`);
+    expect(before).toEqual({ records: worth, stood: worth, withGiver: worth, readAsSeated: worth, wrongSeatedStamp: worth });
+    // The reader now: the same break, the same records and givers, none read as a seated push.
+    const stoodSeen = makeStoodBreak(true);
+    const after = count(changeOf(stoodSeen));
+    console.log(`B9242 stood break, the reader now: ${JSON.stringify(after)}`);
+    expect(after).toEqual({ records: worth, stood: worth, withGiver: worth, readAsSeated: 0, wrongSeatedStamp: 0 });
+    // Roll and change are the ordinary audit's records (no frames of a seated push on any), under its own bars in
+    // the nights below. NOT asked here: that audit of this made break (MEASURED Dec 16: 18 ticks of the roll moving
+    // after its let go with no hand, men_builder's open row).
+    expect([...stoodSeen.values()].map(r => r.mv.kind).sort()).toEqual([...Array(worth).fill("change_out"), "roll_in"]);
+    expect([...stoodSeen.values()].filter(r => r.frames)).toEqual([]);
+    // The seated push is read as it was: every stack with its frames, proved by the same bars.
+    const seated = [...makeBreak(false, 3).values()];
+    const seatedCount = count(seated);
+    console.log(`B9242 seated break: ${JSON.stringify(seatedCount)}; group faults ${checkGroup(seated).length}`);
+    expect(seatedCount).toEqual({ records: worth, stood: 0, withGiver: worth, readAsSeated: worth, wrongSeatedStamp: 0 });
+    expect(checkGroup(seated)).toEqual([]);
+    // And a seated record is not let go by the guard: a stood stamp on it is still a fault of the seated bars.
+    expect(faults({ ...seated[0]!, mv: { ...seated[0]!.mv, args: ["roll"] } })).toContain("wrong seated stamp");
   });
 
   it("hand.whole seed 2: 0 touch > cutAt, 0 discard noSteps, 0 unhanded/over-60mm ticks", () => {
