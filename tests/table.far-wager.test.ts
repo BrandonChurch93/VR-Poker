@@ -9,11 +9,15 @@ import { emptyWorld, type Thing, type Vec3 } from "../src/core/world";
 import { mouseHands } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { isPastLineOf, isPastTheLine, moneyOf, potOf, takeWhereItLies, worthOf } from "../src/scenes/table/money";
-import { makeThing } from "../src/scenes/table/things";
+import { halfOf, makeThing } from "../src/scenes/table/things";
+import { registerHandSteps, STEPS } from "../src/scenes/table/handsteps";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { footprintOf, gapBetween } from "../src/scenes/table/landing";
+import { slideBackStepsOf } from "../src/scenes/sal/built/slideback";
 
 const past = (t: Thing) => isPastLineOf("You", [t.p[0], t.p[2]]);
 const ids = (ts: readonly Thing[]) => ts.map(t => t.id).sort();
-const play = (seed: number) => {
+const play = (seed: number, watchReturn = false) => {
   const { systems } = makeSystems({ playerByHands: true });
   const engine = createEngine({ seed, systems, mode: "live", autoplay: false });
   const w = engine.world;
@@ -22,10 +26,43 @@ const play = (seed: number) => {
   const mine = () => moneyOf(w.things, "You");
   const pushes: string[][] = [];
   const positions = new Map<string, Vec3>();
+  const returned = new Set<string>();
+  // Follow the visible piece rather than the solver alone. It can be home
+  // in the world while Sal's hand is still on it. Include that first frame
+  // where there is no drawing override, not just the last airborne frame.
+  const tracks = new Map<string, { last: Vec3; rides: number; goes: number; over: number; landed: boolean }>();
+  const seeReturn = (t: Thing) => {
+    const tick = w.tick - 1;
+    let path = tracks.get(t.id);
+    if (!path) {
+      const from = positions.get(t.id);
+      if (!from || !returned.has(t.id)) return;
+      path = { last: from, rides: 0, goes: 0, over: 0, landed: false };
+      tracks.set(t.id, path);
+    }
+    if (path.landed) return;
+    const drawn = drawnOnMove(w, t, tick);
+    const shown = drawn ? { ...t, p: drawn.p, q: drawn.q } : t;
+    expect(drawn?.hidden).not.toBe(true);
+    expect(Math.hypot(...shown.p.map((v, i) => v - path.last[i])), t.id + " at " + tick).toBeLessThanOrEqual(STEPS.stepMostM + 1e-8);
+    path.last = [...shown.p];
+    if (drawn?.part === "rides") path.rides++;
+    if (drawn?.part === "goes") path.goes++;
+    const roll = w.things.list.find(o => o.id === "roll.Vince.0")!;
+    if (!gapBetween(footprintOf(shown), footprintOf(roll))) {
+      path.over++;
+      expect(shown.p[1] - halfOf(shown), t.id + " over Vince at " + tick).toBeGreaterThanOrEqual(roll.p[1] + halfOf(roll) - 1e-8);
+    }
+    path.landed = !drawn && !t.data.path;
+  };
   const moves: string[] = [];
   const step = (ticks: number, until = () => false) => {
     for (let n = 0; n < ticks; n++) {
       engine.step(1);
+      for (const t of w.things.list) {
+        if (t.data.path && t.data.mvKind === "take_back") returned.add(t.id);
+        if (watchReturn && returned.has(t.id)) seeReturn(t);
+      }
       if (w.hands.moves.some(m => m.do === "push_stacks")) {
         const read = tablePort.pastTheLine(w).money;
         // Table processing follows on the NEXT tick. Compare against the
@@ -53,14 +90,14 @@ const play = (seed: number) => {
     step(ticks);
   };
   const lay = (where: string, j: number) => {
-    const t = mine().filter(t => t.kind === (where === "roll" ? "roll" : "stack") &&
+    const t = mine().filter(t => t.kind === (where === "roll" || where === "ringRoll" ? "roll" : "stack") &&
       !past(t) && !t.data.path && t.where === "table").sort((a, b) => b.p[1] - a.p[1] || a.p[0] - b.p[0])[0];
     move(t.p, j ? 7 : 16);
     mouse.push(w.tick, { type: "down" });
     step(90, () => !!t.heldBy);
     expect(t.heldBy).toBeTruthy();
     step(12);
-    const far = where !== "ring";
+    const far = where !== "ring" && where !== "ringRoll";
     move([far ? -.25 + j * .045 : (j - 1) * .065, config.seat.tableHeightM, far ? -.12 : .074], 55);
     mouse.push(w.tick, { type: "up" });
     step(42, () => !t.heldBy);
@@ -69,7 +106,7 @@ const play = (seed: number) => {
     expect(isPastTheLine([t.p[0], t.p[2]])).toBe(!far);
     return t;
   };
-  const push = (action: string, ...places: ("ring" | "far" | "roll")[]) => {
+  const push = (action: string, ...places: ("ring" | "far" | "roll" | "ringRoll")[]) => {
     const already = mine().filter(past);
     const before = mine();
     const oldPot = potOf(w.things);
@@ -101,15 +138,14 @@ const play = (seed: number) => {
     expect(new Set(ids(all)).size).toBe(all.length);
     // A roll too big for the move stays whole: loose stacks pay instead.
     // Otherwise every stack paid must have come from this exact offer.
-    const roll = places.includes("roll");
+    const roll = places.includes("roll") || places.includes("ringRoll");
     expect(taken.every(t => t.kind === "stack")).toBe(true);
-    for (const t of taken) expect(offered.includes(t), t.id).toBe(!roll);
+    const fromOffer = Math.min(paid, offered.filter(t => t.kind === "stack").length);
+    expect(taken.filter(t => offered.includes(t))).toHaveLength(fromOffer);
     const extra = offered.filter(t => !taken.includes(t));
-    expect(worthOf(extra)).toBe(roll ? offeredWorth : offeredWorth - paid);
-    // The dealer's physical return is separate. The whole excess may
-    // stay where laid or return intact, but no paid piece is readable.
-    expect(ids(mine().filter(past))).toEqual(ids(extra.filter(past)));
-    expect(tablePort.pastTheLine(w).money.map(m => m.id).sort()).toEqual(ids(extra.filter(past)));
+    expect(worthOf(extra)).toBe(offeredWorth - fromOffer);
+    expect(mine().filter(past)).toEqual([]);
+    expect(tablePort.pastTheLine(w).money).toEqual([]);
     for (const t of offered) {
       const p = positions.get(t.id)!;
       if (taken.includes(t)) {
@@ -117,7 +153,14 @@ const play = (seed: number) => {
         expect(past(t)).toBe(true);
       } else {
         expect([t.owner, t.data.spot, t.where, t.heldBy]).toEqual(["You", "pile", "table", null]);
-        expect(isPastTheLine([p[0], p[2]])).toBe(false);
+        expect(returned.has(t.id), t.id).toBe(true);
+        expect(past(t), t.id).toBe(false);
+        if (watchReturn) {
+          const path = tracks.get(t.id)!;
+          expect(path.landed).toBe(true);
+          expect(path.goes).toBeGreaterThan(0);
+          expect(path.last).toEqual(t.p);
+        }
       }
       expect(t.data.path).not.toBe(true);
       if (past(t)) expect(Math.hypot(t.p[0] - p[0], t.p[2] - p[2]), t.id).toBeLessThan(.001);
@@ -131,7 +174,7 @@ const play = (seed: number) => {
   };
   turn();
   step(30);
-  return { turn, push, knock() {
+  return { turn, push, tracks, positions, knock() {
     mouse.push(w.tick, { type: "key", code: "Space", down: true });
     step(3);
     mouse.push(w.tick, { type: "key", code: "Space", down: false });
@@ -161,6 +204,22 @@ it("only extends the player's line to settled cash, never reusing a paid stack",
   expect(takeWhereItLies(things, "Donnie", 1)).toBe(0);
   expect(things.list.slice(0, -1)).toEqual(excluded);
 });
+
+it.each([
+  ["ring", "ring"], ["far", "far"], ["ring", "far"], ["far", "ring"],
+] as const)("returns the surplus ante: %s then %s", (a, b) => {
+  const p = play(5);
+  p.push("ante", a, b);
+  p.turn();
+  p.push("call", "ring");
+}, 60000);
+
+it.each(["roll", "ringRoll"] as const)("returns the whole surplus ante: %s", where => {
+  const p = play(5);
+  p.push("ante", where);
+  p.turn();
+  p.push("call", "ring");
+}, 60000);
 
 it("takes the actual far ante and far call", () => {
   const p = play(5);
@@ -197,11 +256,32 @@ it("keeps the old ring order on an overpaid raise", () => {
   p.push("raise", "ring", "ring", "far");
 }, 60000);
 
-it("takes two of three far stacks and leaves the third his", () => {
-  const p = play(5);
-  p.push("ante", "ring");
-  p.turn();
-  p.push("raise", "far", "far", "far");
+it("takes the two lower far stacks and slides the top one over Vince's roll", () => {
+  const unregister = registerHandSteps("Sal", slideBackStepsOf);
+  try {
+    const p = play(5, true);
+    p.push("ante", "ring");
+    p.turn();
+    p.push("raise", "far", "far", "far");
+    expect([...p.tracks.keys()]).toEqual(["stack.You.10"]);
+    const path = p.tracks.get("stack.You.10")!;
+    expect(path.rides).toBeGreaterThan(0);
+    expect(path.over).toBeGreaterThan(0);
+    for (const id of ["stack.You.12", "stack.You.13"])
+      expect(p.positions.get(id)![1]).toBeLessThan(p.positions.get("stack.You.10")![1]);
+  } finally { unregister(); }
+}, 60000);
+
+it("returns the surplus stack and roll of a mixed ante all the way home, even without a dealer action", () => {
+  const unregister = registerHandSteps("Sal", slideBackStepsOf);
+  try {
+    const p = play(5, true);
+    p.push("ante", "ring", "far", "ringRoll");
+    expect(p.tracks.size).toBe(2);
+    for (const path of p.tracks.values()) expect(path.rides).toBe(0);
+    p.turn();
+    p.push("call", "ring");
+  } finally { unregister(); }
 }, 60000);
 
 it("does not take an oversized far roll when two stacks are due", () => {

@@ -599,10 +599,14 @@ export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kind
  * under its middle: by the middle's rule two pot stacks whose outlines cross and whose middles lie outside one
  * another lay at one height through one another (MEASURED on 0e33b7f5 by tests/table.pilesapart, night.first
  * seed 2: 152 pairs at rest in one another), which is why the pot was four squared piles. By this rule a pot
- * stack laid anywhere over others lies ON them, whatever order they land in. Only a pair of pot stacks is
- * read so; every other pair is read by the middle as before.
+ * stack laid anywhere over others lies ON them, whatever order they land in. A player's incoming stack
+ * also rests on the full outline of a pot stack before the wager commits. Otherwise the two can sleep
+ * inside each other for the entire settle window, then the old ante jumps on top of the new one when
+ * only its ownership changes (seed 5, stack.Vince.14). This does not make the offered stack pot money.
  */
 const isPotStack = (t: Thing): boolean => t.kind === "stack" && t.data !== undefined && t.data.spot === "pot";
+const playerStack = (t: Thing): boolean => t.kind === "stack" && t.owner === "You" && t.data?.spot === "pile" && !t.data.path;
+const landsOnPot = (t: Thing, x: number, z: number): boolean => isPotStack(t) || (playerStack(t) && pastLine(t, x, z));
 /** Two pot stacks' outlines can meet when their middles are this near along x and along z (a stack's corner is 74.1 mm from its middle). */
 const POT_FAR = 0.149;
 /** The turn a pot stack is asked about: on a way, the turn it will lie at (its way's end is what `pathAt` asks of). */
@@ -855,7 +859,8 @@ const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): read
   // Read anew about this place (the one walk of the whole list; counted as one).
   PILE_TALLY.walks++;
   PILE_TALLY.things += list.length;
-  const most = (isPotStack(self) ? POT_FAR : FAR) + NEAR_REACH_M + 1e-9;
+  // The prediction may cross the line inside this cached neighbourhood.
+  const most = (isPotStack(self) || playerStack(self) ? POT_FAR : FAR) + NEAR_REACH_M + 1e-9;
   nearX = x;
   nearZ = z;
   nearList.length = 0;
@@ -875,7 +880,7 @@ const nearTo = (list: readonly Thing[], self: Thing, x: number, z: number): read
  */
 const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
   PILE_TALLY.walks++;
-  const selfPot = isPotStack(self);
+  const selfPot = landsOnPot(self, x, z);
   const selfOut = selfPot || isRowCard(self);
   const yawNow = selfOut ? lyingYawOf(self) : 0;
   if (x === askedX && z === askedZ && yawNow === askedYaw) {
@@ -933,7 +938,7 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
   let top = -Infinity;
   let selfAt = -1;
   const here = y !== NOT_THERE_YET;
-  const selfPot = isPotStack(self);
+  const selfPot = landsOnPot(self, x, z);
   const selfOut = selfPot || isRowCard(self);
   pileThing = undefined;
   for (let i = 0; i < list.length; i++) {
@@ -3194,7 +3199,8 @@ export const stepFreeThings = (things: ThingsSlice, clock: ClockNumbers, tick?: 
       }
       if (known) {
         let near = false;
-        for (let c = 0; c < changedN && !near; c += 2) near = Math.abs(t.p[0] - changedAt[c]) <= FAR && Math.abs(t.p[2] - changedAt[c + 1]) <= FAR;
+        const radius = landsOnPot(t, t.p[0], t.p[2]) ? POT_FAR : FAR;
+        for (let c = 0; c < changedN && !near; c += 2) near = Math.abs(t.p[0] - changedAt[c]) <= radius && Math.abs(t.p[2] - changedAt[c + 1]) <= radius;
         if (!near) continue;
       }
       if (Math.abs(baseY(t) - halfOf(t) - restOf(list, t)) > 1e-6 || !heldUpStill(list, t)) wake(t);

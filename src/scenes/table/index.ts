@@ -141,6 +141,12 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       const there = e.seat === "You" ? takeWhereItLies(things, "You", e.stacks) : 0;
       const how: HandMoveKind = e.kind === "ante_paid" ? "ante" : e.move === "raise" ? "raise" : e.move === "call" ? "call" : "bet";
       if (there < e.stacks) pushToPot(things, e.seat, e.stacks - there, tick, clock, e.seat === "You" ? undefined : { seat: e.seat, kind: how });
+      // Unlike a bet, ante_paid does not report the excess. Only what
+      // remains of his settled push is his to get back (a roll, whole).
+      if (e.kind === "ante_paid" && e.seat === "You") {
+        const excess = pastTheLine(things, "You").stacks;
+        if (excess > 0) backWhereItLies(things, "You", excess, tick, clock, { ...byOf("You", "take_back"), to: "You" });
+      }
       if (e.kind === "move" && e.stacksSlidBack > 0) {
         // What the player pushed beyond the round's amount still lies past the line and is his: that goes back
         // under the dealer's name. The pot took what the game took and no more, so nothing of the pot's goes to

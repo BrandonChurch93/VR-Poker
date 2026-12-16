@@ -49,6 +49,8 @@ export interface HandMove {
    * it out. (Asked for by the men's builder, Dec 5, 2026: how far the hand's way in is hangs on the highest.)
    */
   top?: Vec3;
+  /** Shared rise of a far return whose push crosses a standing roll. */
+  returnLift?: number;
   /**
    * THE GROUP OF A RETURN (the lead's B8528 and B8534, Dec 16, 2026: "For multi-stack return make one real bundle
    * under the hand if reachable ... All stacks must have a physical cause"; "For disjoint stacks consider a short
@@ -257,7 +259,7 @@ const asked = new Map<string, HandSteps | null>();
 // Everything of a move a giver may read but `cutAt` (it must answer the same after a cut): two moves of two
 // nights played in one process that share a thing, a tick and an action's start are still two moves when
 // his action, its variant or the places differ (the lead's B844, 1).
-const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}`;
+const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.returnLift ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}`;
 /** A new night begins (the table's `init`): no answer of the night before is kept. The givers stay. */
 export const forgetSteps = () => {
   asked.clear();
@@ -303,6 +305,7 @@ const goTicks = (a: Vec3, b: Vec3, least = 1, firstStepM: number = STEPS.goFirst
  * `goLeastFirstStepM` at the least. A thing that goes on from a hand has no such way left on it.
  */
 const firstStepOf = (move: Readonly<HandMove>, steps: HandSteps, leaves: number): number =>
+  move.returnLift && leaves < steps.touch ? 0.024 :
   leaves < steps.touch && typeof move.ride === "number" && move.ride > 0 ? Math.max(STEPS.goLeastFirstStepM, STEPS.goFirstStepM - move.ride) : STEPS.goFirstStepM;
 /** Where it is `n` ticks into such a way of `ticks` ticks. `power` is the slowing's: 2 for a slide of its own length (`goPower`). */
 const goAt = (a: Vec3, b: Vec3, n: number, ticks: number, power = 2): Vec3 => {
@@ -393,6 +396,13 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
   const p = goAt(at, move.to, n, ticks, power);
   // A stack of a return of several that his hand let go: its height is told apart from its flat way.
   if (cut === null && move.kind === "take_back" && move.group !== undefined && move.group.length > 1 && leaves >= steps.touch) p[1] = groupGoHeight(move, steps, at, n, ticks, power);
+  if (move.returnLift) {
+    // The hand has already raised its piece. An interrupted or unstaffed
+    // return takes a shorter first stride, with room to rise on that stride.
+    // Do not drop as soon as the hand opens: the roll can still be below.
+    const high = move.from[1] + move.returnLift;
+    p[1] = Math.max(p[1], Math.min(high, at[1] + n * 0.042, move.to[1] + (ticks - n) * STEPS.groupHeightStepM));
+  }
   return { p, part: "goes" };
 };
 
@@ -427,7 +437,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -842,6 +852,7 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     ...(typeof d.mvArgs === "string" ? { args: argsOf(d.mvArgs) } : {}),
     cutAt: typeof d.mvCut === "number" ? d.mvCut : null,
     ...(typeof d.mvRide === "number" && d.mvRide > 0 ? { ride: d.mvRide } : {}),
+    ...(typeof d.mvReturnLift === "number" && d.mvReturnLift > 0 ? { returnLift: d.mvReturnLift } : {}),
     ...(d.mvFromHand === true || d.mvKind === "top_up" ? { fromHand: true as const } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) ? { group: groupOf(d.mvGroup)! } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) && typeof d.mvGroupX === "number" && typeof d.mvGroupZ === "number" ? { groupTo: [d.mvGroupX, d.mvGroupZ] as const } : {}),

@@ -800,8 +800,11 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
   const offered = moneyOf(things, seat).filter(t => t.where === "table" && t.heldBy === null);
   const ring = (t: Thing) => isPastTheLine([t.p[0], t.p[2]]);
   const lying = offered.filter(ring);
-  if (seat === "You") for (const t of offered) {
-    if (!t.data.path && t.asleep && !ring(t) && isPastLineOf(seat, [t.p[0], t.p[2]])) lying.push(t);
+  if (seat === "You") {
+    // A surplus comes off the top, not out from under a stack the pot just
+    // took. Keep the original list order for pieces at the same height.
+    const far = offered.filter(t => !t.data.path && t.asleep && !ring(t) && isPastLineOf(seat, [t.p[0], t.p[2]]));
+    lying.push(...far.sort((a, b) => a.p[1] - b.p[1]));
   }
   for (const t of lying) {
     if (left <= 0) break;
@@ -836,7 +839,11 @@ export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
     // Not one that is going back already (as `takeWhereItLies`): it keeps its stamp and its dealer's gesture.
     // MEASURED before, tests/table.extraspend, a made step: one more stack laid there and one sent back: a stack of
     // the first extra was stamped again and the stack laid stayed past the line.
-    .filter((t) => t.where === "table" && t.heldBy === null && isPastTheLine([t.p[0], t.p[2]]) && !(t.data.path === true && t.data.mvKind === "take_back"))
+    .filter((t) => {
+      if (t.where !== "table" || t.heldBy !== null || (t.data.path === true && t.data.mvKind === "take_back")) return false;
+      const at: Flat = [t.p[0], t.p[2]];
+      return isPastTheLine(at) || (seat === "You" && t.asleep && !t.data.path && isPastLineOf(seat, at));
+    })
     .sort((a, b) => stacksWorth(b) - stacksWorth(a) || b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1));
   return sendBack(things, seat, lying, stacks, tick, clock, by);
 };
@@ -914,6 +921,27 @@ const sendBack = (things: ThingsSlice, seat: SeatName, lying: readonly Thing[], 
     });
   }
   // The highest goes first, as the pot's pieces do (`potTo`).
+  // A wager laid beyond the ring can be across another seat's roll. A
+  // flat push already reaches the roll before the dealer lets go. Plan
+  // one common lift for this gesture, from the undisturbed table; don't
+  // re-plan when the physical path settles ahead of the drawn hand.
+  let lift = 0;
+  if (seat === "You" && by?.kind === "take_back") for (const { t, to } of sends) {
+    const [x, y, z] = t.p;
+    if (isPastTheLine([x, z])) continue;
+    const dx = to[0] - x, dz = to[1] - z;
+    const len = hyp2(dx, dz);
+    if (len < 1e-6) continue;
+    const [w, h, l] = kindOf(t.kind).size;
+    const reach = hyp2(w, l) / 2 + ROLL.size[0] / 2 + 0.01;
+    for (const other of things.list) {
+      if (other.kind !== "roll" || other.where !== "table" || other.heldBy !== null || other.data.path || went.includes(other)) continue;
+      const vx = other.p[0] - x, vz = other.p[2] - z;
+      const along = Math.max(0, Math.min(len, 0.16, (vx * dx + vz * dz) / len));
+      if (hyp2(vx - along * dx / len, vz - along * dz / len) > reach) continue;
+      lift = Math.max(lift, other.p[1] + (ROLL.size[1] + h) / 2 + 0.006 - y);
+    }
+  }
   const byHeight = sends.map((s, i) => ({ s, i })).sort((a, b) => b.s.t.p[1] - a.s.t.p[1] || a.i - b.i);
   byHeight.forEach(({ s }, k) => startPath(s.t, s.to, s.q, tick, clock, { delayTicks: k * 3, ...(by ? { by: { ...by, nth: k, of: 0 } } : {}) }));
   // And of two of one pile that come to one pile the one that lay lower lands first (a stack is laid on what
@@ -929,7 +957,10 @@ const sendBack = (things: ThingsSlice, seat: SeatName, lying: readonly Thing[], 
       last.set(pile, endOf(s.t));
     }
   }
-  if (by) for (const t of went) t.data.mvOf = went.length;
+  if (by) for (const t of went) {
+    t.data.mvOf = went.length;
+    if (lift > 0) t.data.mvReturnLift = Math.min(lift, 0.08);
+  }
   if (by) stampTop(went);
   return stacks - left;
 };

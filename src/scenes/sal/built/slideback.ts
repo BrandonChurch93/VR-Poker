@@ -88,6 +88,7 @@ export interface SlideBack {
   to: Vec3;
   /** The way his hand pushes them, flat, a unit: the same for every stack of the move (`slideBackRoad`). Absent (a plan made by hand): toward `to`. */
   road?: readonly [number, number];
+  returnLift?: number;
   side: ServeSide;
   /** How many things go. */
   count: number;
@@ -143,7 +144,7 @@ export const slideBackIn = (things: readonly Thing[] | undefined, tick: number):
   const touch = given >= least && given <= letGo ? given : slideBackTouch(since, letGo);
   const to: Vec3 = asked ? [asked.move.to[0], asked.move.to[1], asked.move.to[2]] : [top.p[0], top.p[1], top.p[2]];
   const half = kindOf(top.kind).size[1] * 0.5;
-  const b: SlideBack = { since, until, touch, letGo: Math.max(touch, letGo), top: [from[0], from[1] + half, from[2]], to, road: slideBackRoad(from, seatIn(d.mvArgs), to), side: from[0] < 0 ? "R" : "L", count };
+  const b: SlideBack = { since, until, touch, letGo: Math.max(touch, letGo), top: [from[0], from[1] + half, from[2]], to, road: slideBackRoad(from, seatIn(d.mvArgs), to), side: from[0] < 0 ? "R" : "L", count, returnLift: num(d.mvReturnLift) || 0 };
   return tick < slideBackEnd(b) ? b : null;
 };
 
@@ -200,11 +201,13 @@ export const slideBackHoldOn = (b: Readonly<Pick<SlideBack, "top" | "road"> & Pa
 };
 
 /** Where the hold is on a tick from the touch on: on the stacks, then along their road by `slideBackWayAt`. */
-export const slideBackHoldAt = (b: Readonly<Pick<SlideBack, "top" | "road" | "touch" | "letGo"> & Partial<Pick<SlideBack, "to">>>, tick: number): Vec3 => {
+export const slideBackHoldAt = (b: Readonly<Pick<SlideBack, "top" | "road" | "touch" | "letGo" | "returnLift"> & Partial<Pick<SlideBack, "to">>>, tick: number): Vec3 => {
   const on = slideBackHoldOn(b);
   const [rx, rz] = roadOf(b);
   const way = slideBackWayAt(b.touch, b.letGo, tick);
-  return [on[0] + rx * way, on[1], on[2] + rz * way];
+  const up = smooth((tick - b.touch) / Math.max(1, (b.letGo - b.touch) * 0.6));
+  const down = smooth((tick - b.letGo) / SLIDE_BACK.followTicks);
+  return [on[0] + rx * way, on[1] + (b.returnLift ?? 0) * up * (1 - down), on[2] + rz * way];
 };
 
 /**
@@ -226,7 +229,7 @@ export const slideBackStepsOf = (move: Readonly<HandMove>): HandSteps | null => 
   if (touch > letGo) return null;
   const seat = typeof move.args?.[0] === "string" ? move.args[0] : null;
   const half = kindOf(move.thingKind).size[1] * 0.5;
-  const b = { top: [highest[0], highest[1] + half, highest[2]] as Vec3, road: slideBackRoad(highest, seat, move.to), touch, letGo };
+  const b = { top: [highest[0], highest[1] + half, highest[2]] as Vec3, road: slideBackRoad(highest, seat, move.to), touch, letGo, returnLift: move.returnLift };
   return { touch, letGo, holdAt: (tick: number) => slideBackHoldAt(b, Math.min(Math.max(tick, touch), letGo)) };
 };
 
