@@ -1,0 +1,162 @@
+// VINCE'S HAND ON HIS OWN BOWL AT E4.08 (the lead's B8144 and B8227, Dec 15, 2026: "make his real hand meet this
+// bowl before giving it"). The script: "Here." flat, quiet, a gift; he slides the peanut bowl over to you.
+//
+// The bowl is the table's (src/scenes/table/vincebowl.ts, the first table's builder): it is made below the rim
+// at his right on the first tick of the line, comes up, is carried and pushed to a clear place at the player's
+// left, or held out to him where none is clear, and taken back if he does not take it. Its clock is the
+// table's alone. This file lays his right arm on it:
+//   - from the tick the bowl is made his wrist goes from where his body's pose has it to the bowl's rim, over
+//     `riseSteps` of his body's whole steps (eased);
+//   - while the table says his hand is on it (`vinceBowlInHand`) the middle of his palm is asked to stand on
+//     the table's palm point (`vinceBowlPalmAt`: on the rim, on the side away from where it goes) on EVERY
+//     tick: the bowl goes on every tick and his hand goes with it, as Sal's does with what he serves;
+//   - from the tick his hand is off it (the table's letGoTick; the end of the way back; `givenTick` where the
+//     table writes one) the wrist goes back to his body's pose over `fallSteps` whole steps.
+//   - A MOVE OF THE POKER TAKES HIS HAND (the lead's B8154: "no hand ... should steal a bet"): while his action
+//     is one the game ordered, the wrist goes back to that action's own pose over `fallSteps` from its first
+//     step, and comes to the bowl again over `returnSteps` from the last tick of the move (slower: what he does
+//     after a move, his lean back, moves his arm as well; MEASURED at 6 steps: 61.8 mm in a tick, over the bar). The bowl
+//     is then where the table has it, with no hand on it: that is told by `to` under 1 while `inHand` is true.
+// A closed form of the world and the tick but for one number: the last tick a move of the game had his hand,
+// kept by the world (a WeakMap, as ./still.ts keeps its own). A world drawn from a later tick alone reads the
+// action before his present one instead.
+// It moves no thing and writes nothing in the world. The game's state is not read.
+import * as THREE from "three";
+import type { ShowcaseConfig } from "../../core/config";
+import type { World } from "../../core/world";
+import { solveArm } from "../men/reach";
+import { ACTIONS } from "../sal/puppet/actions";
+import { vinceBowlInHand, vinceBowlPalmAt, vinceBowlWay } from "../table/vincebowl";
+
+export const BOWL_HAND = {
+  /** His body's whole steps the hand takes to the bowl and back from it. */
+  riseSteps: 6,
+  fallSteps: 6,
+  /** His body's whole steps the hand takes back to the bowl after a move of the game. */
+  returnSteps: 10,
+  /** The middle of his palm is asked to stand this far over the rim's top. */
+  palmOverM: 0.012,
+  /** The most of his arm's length the wrist is asked to (the elbow never locks). */
+  armMost: 0.985,
+} as const;
+
+export interface BowlHanded {
+  /** 0 to 1: how much of the way from his pose's wrist to the bowl. */
+  to: number;
+  /** The table says his hand is on it on this tick. */
+  inHand: boolean;
+  /** The table's palm point and where the middle of his palm stands, room, metres; and how far apart, metres. */
+  asked: [number, number, number];
+  palm: [number, number, number];
+  off: number;
+}
+
+const ease = (t: number): number => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+const UP = new THREE.Vector3(0, 1, 0);
+
+/** The tick his hand is off the bowl for good, or null while it is on it or not known. */
+export const bowlHandOffTick = (world: Readonly<World>, tick: number): number | null => {
+  const way = vinceBowlWay(world as World);
+  if (!way) return null;
+  const given = (way as { givenTick?: number }).givenTick;
+  if (typeof given === "number" && Number.isFinite(given)) return given;
+  if (way.back) {
+    const end = way.restTick + (way.downTick - way.madeTick);
+    return tick >= end ? end : null;
+  }
+  if (way.held) return null;
+  return tick >= way.letGoTick ? way.letGoTick : null;
+};
+
+/** How much of the way to the bowl his hand is on a tick: up from the tick it is made, whole while it is in his hand, down after. */
+export const bowlHandShareAt = (world: Readonly<World>, tick: number, k: number): number => {
+  const way = vinceBowlWay(world as World);
+  if (!way || tick < way.madeTick) return 0;
+  const up = ease((Math.floor((tick - way.madeTick) / k) + 1) / BOWL_HAND.riseSteps);
+  if (vinceBowlInHand(world as World, tick)) return up;
+  const off = bowlHandOffTick(world, tick);
+  if (off === null) return 0;
+  return Math.min(up, 1 - ease((Math.floor((tick - off) / k) + 1) / BOWL_HAND.fallSteps));
+};
+
+const lastGame = new WeakMap<object, number>();
+
+/** The share his hand keeps of the way while the game has it: 1 where the game has not. */
+export const bowlHandGameShare = (world: Readonly<World>, tick: number, k: number): number => {
+  const man = world.men?.Vince as { action: string; actionSince: number; before?: { action: string } | null } | undefined;
+  if (!man) return 1;
+  if (ACTIONS[man.action]?.kind === "game") {
+    lastGame.set(world, tick);
+    return 1 - ease((Math.floor((tick - man.actionSince) / k) + 1) / BOWL_HAND.fallSteps);
+  }
+  const last = lastGame.get(world);
+  if (last !== undefined && last < tick) return ease((Math.floor((tick - last - 1) / k) + 1) / BOWL_HAND.returnSteps);
+  if (man.before && ACTIONS[man.before.action]?.kind === "game") return ease((Math.floor((tick - man.actionSince) / k) + 1) / BOWL_HAND.returnSteps);
+  return 1;
+};
+
+export const makeBowlHand = (root: THREE.Object3D, c: ShowcaseConfig): { apply(world: Readonly<World>, tick: number): BowlHanded | null } => {
+  const bone = (name: string): THREE.Object3D | null => {
+    let found: THREE.Object3D | null = null;
+    root.traverse((o) => {
+      if (!found && (o as THREE.Bone).isBone && o.name === name) found = o;
+    });
+    return found;
+  };
+  const upper = bone("upper_arm_R"), fore = bone("forearm_R"), hand = bone("hand_R"), finger = bone("middle_1_R");
+  const k = Math.max(1, Math.round(c.clock.tickHz / c.clock.puppetStepHz));
+  const _w = new THREE.Vector3(), _f = new THREE.Vector3(), _s = new THREE.Vector3(), _e = new THREE.Vector3(), _a = new THREE.Vector3(), _u = new THREE.Vector3(), _want = new THREE.Vector3(), _p = new THREE.Vector3();
+  const _q = new THREE.Quaternion(), _now = new THREE.Quaternion(), _parent = new THREE.Quaternion(), _turn = new THREE.Quaternion(), _local = new THREE.Quaternion();
+  const turnInRoom = (b: THREE.Object3D, q: THREE.Quaternion): void => {
+    b.getWorldQuaternion(_now);
+    if (b.parent) b.parent.getWorldQuaternion(_parent);
+    else _parent.identity();
+    b.quaternion.copy(_parent.invert()).multiply(_turn.copy(q).multiply(_now));
+    b.updateMatrixWorld(true);
+  };
+  const apply = (world: Readonly<World>, tick: number): BowlHanded | null => {
+    if (!upper || !fore || !hand || !finger) return null;
+    const way = vinceBowlWay(world as World);
+    if (!way || way.hand !== "right") return null;
+    const to = bowlHandShareAt(world, tick, k) * bowlHandGameShare(world, tick, k);
+    if (!(to > 0)) return null;
+    const inHand = vinceBowlInHand(world as World, tick);
+    // Where the palm is asked: the table's point on this tick; once his hand is off it, where it was on the tick it left.
+    const off = bowlHandOffTick(world, tick);
+    const at = vinceBowlPalmAt(world as World, inHand || off === null ? tick : Math.min(tick, off));
+    if (!at) return null;
+    root.updateMatrixWorld(true);
+    // The way it goes, level: his fingers lie over the bowl along it.
+    _u.set(way.rest[0] - way.from[0], 0, way.rest[2] - way.from[2]);
+    if (_u.lengthSq() < 1e-12) _u.set(1, 0, 0);
+    _u.normalize();
+    _want.copy(_u).addScaledVector(UP, -0.25).normalize();
+    // The hand as the pose has it, and how far the middle of the palm is from the wrist.
+    hand.getWorldPosition(_w);
+    finger.getWorldPosition(_f);
+    const half = _f.distanceTo(_w) / 2;
+    // The wrist that puts the palm's middle over the rim, by the share.
+    _a.set(at[0], at[1] + BOWL_HAND.palmOverM, at[2]).addScaledVector(_want, -half);
+    _w.lerp(_a, to);
+    upper.getWorldPosition(_s);
+    fore.getWorldPosition(_e);
+    const most = (_e.distanceTo(_s) + hand.getWorldPosition(_p).distanceTo(_e)) * BOWL_HAND.armMost;
+    if (_w.distanceTo(_s) > most) _w.sub(_s).setLength(most).add(_s);
+    _local.copy(hand.quaternion);
+    hand.getWorldQuaternion(_q);
+    solveArm(upper, fore, hand, _w, _q);
+    // The hand hangs on the forearm as the pose had it, then its fingers are turned along the bowl's way.
+    hand.quaternion.copy(_local);
+    hand.updateMatrixWorld(true);
+    hand.getWorldPosition(_p);
+    finger.getWorldPosition(_f).sub(_p).normalize();
+    turnInRoom(hand, _q.identity().slerp(new THREE.Quaternion().setFromUnitVectors(_f, _want), ease(to * 2 - 1)));
+    root.updateMatrixWorld(true);
+    hand.getWorldPosition(_p);
+    finger.getWorldPosition(_f);
+    _p.add(_f).multiplyScalar(0.5);
+    const asked: [number, number, number] = [at[0], at[1] + BOWL_HAND.palmOverM, at[2]];
+    return { to, inHand, asked, palm: [_p.x, _p.y, _p.z], off: Math.hypot(_p.x - asked[0], _p.y - asked[1], _p.z - asked[2]) };
+  };
+  return { apply };
+};
