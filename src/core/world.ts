@@ -162,6 +162,34 @@ export interface ThingHappening {
   restTick?: number;
   draw?: boolean;
 }
+/** One debt of the player's shown on the felt: see ThingsSlice.owed. Plain data. */
+export interface OwedRow {
+  /** Its number in the night, from 1. */
+  n: number;
+  /** Who the game gave the money to, and the man whose hand takes it (`to`, or the dealer for the house). */
+  to: "house" | "Sal" | "Vince" | "Donnie";
+  hand: "Sal" | "Vince" | "Donnie";
+  kind: "fine" | "purchase";
+  /** The spend's own name (the game's `money_spent.what`). */
+  what: string;
+  /** How many stacks are still to be taken, and the tick the game said it. */
+  stacks: number;
+  since: number;
+  /**
+   * The stack his hand is to take: the top of a pile of the player's as it lies now, its middle, and how many
+   * go in one take (a column from that top down). Only the oldest row of a hand has one; null while no stack
+   * of the player's lies free to be taken.
+   */
+  aim: { thing: string; at: Vec3; of: number } | null;
+  /** His take, from the first tick of his action for it to its touch: the action's start, the ticks his giver answered, his hold's place at the touch, the stacks. */
+  take: { since: number; touch: number; letGo: number; hold: Vec3; things: string[] } | null;
+  /** The start of the last action of his that was used for a take, done or not (one action is one take). */
+  usedAct: number;
+  /** How many takes were done, and how many actions of his came to nothing (no hand at the stack). */
+  takes: number;
+  noHand: number;
+}
+
 export interface ThingsSlice {
   list: Thing[];
   /** Counts used to make new ids, by kind. */
@@ -196,6 +224,13 @@ export interface ThingsSlice {
     /** On the way back: the tick it is over `origin` again (level from `backFrom`), and the tick it is down at `origin`; it stands there to `awayTick`. Null before. */
     backOverTick: number | null; backDownTick: number | null;
   };
+  /**
+   * MONEY THE GAME HAS TAKEN FROM THE PLAYER THAT STILL LIES IN HIS PILE (src/scenes/table/owed.ts; the lead's
+   * B8259 and B8265, Dec 16, 2026): Sal's fine and the house's price. The game's count is the owner of the
+   * amount; a row is what the felt still shows too much of at the player's seat, until the man's own hand takes
+   * it. The oldest first. Absent or empty: nothing owed. (Added by table_builder_twenty.)
+   */
+  owed?: OwedRow[];
   /** Where each hand's knuckles were a tick ago and what it held, for knocks, pushes and the speed of a throw. (Added by table_builder.) */
   handWas: Record<HandSide, { p: Vec3; holds: string | null; byGrip?: boolean; knockTick?: number; /** The hand's velocity in each of its last few ticks, newest last: what a throw is read from. (Added by table_builder_twenty, ruling B356.) */ moved?: Vec3[] }>;
   /**
