@@ -251,6 +251,11 @@ export class ShopEngine {
    * and the newest rocket bought tonight is the one.
    */
   private rocketNamed: string | null = null;
+  /**
+   * The launch (its tick) whose rocket was already said spent: use.bottle_rocket.spent is said once for one launch,
+   * by the flight's end (src/shop/system.ts) or by a press, whichever comes first (the lead's B8059).
+   */
+  private rocketSpentFor: number | null = null;
   /** The darts asked of the table on this tick, and the darts that stuck on it (src/shop/stuck.ts): written by syncWorld, then emptied. */
   private readonly dartsAsk: string[] = [];
   private readonly dartsNew: StuckDart[] = [];
@@ -651,6 +656,11 @@ export class ShopEngine {
         };
       }
     }
+    if (action.item === "bottle_rocket" && action.kind === "spent") {
+      const launched = this.recovery.room.rocketLaunchedAtTick;
+      if (launched !== null && this.rocketSpentFor === launched) return { effect: { events: [], sounds: [], notes: ["rocket_already_said_spent"], blocked: true }, resolutions: [] };
+      this.rocketSpentFor = launched;
+    }
     const effect = applyItemUseAction(this.recovery, action, tick, heldItem, this.config);
     if (effect.blocked !== true) this.noteWhatTheUseMakes(action, heldItem);
     // A launch that names its thing (the hands'; B6023 (3)) is said for that thing; one that names none, for the newest bought.
@@ -986,6 +996,7 @@ export class ShopEngine {
     this.rocketShown = null;
     this.rocketLookedTick = null;
     this.rocketNamed = null;
+    this.rocketSpentFor = null;
     this.blastShown = null;
   }
 

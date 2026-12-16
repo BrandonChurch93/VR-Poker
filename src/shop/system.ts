@@ -31,9 +31,9 @@ import {
 import { createShopEngine, type ShopEngine } from "./engine";
 import * as tableScene from "../scenes/table";
 import { handsOfPress, HANDS_PRESS, IN_THE_ROOM_FROM_THE_START, SHOP_GAGS, USE_PRESS, useOfPress, type GagStep } from "./gags";
-import { crackersLanded, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
+import { crackersLanded, cutterHeard, grabsHeard, newNoiseMemory, newWorkMemory, noisesHeard, peanutsEatenCount, peanutsInGlassHeard, poursHeard, strikesHeard, throwsHeard, touchesHeard, worksHeard } from "./hears";
 import type { ItemUseAction } from "./items";
-import { rocketLiesOnTheFelt } from "./rocket";
+import { rocketLiesOnTheFelt, shopRocketOf } from "./rocket";
 import { askCatch, CATCH, newStickMemory, STICK, sticksStep } from "./stuck";
 import { askBallCatch, ballCatchHand, ballHitAt, ballStep, newBallMemory, type FeltKinds } from "./ballback";
 import { SHOW_PRESS, showFeedOf, shownThings } from "./showrows";
@@ -705,9 +705,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           note("touch", act);
           engine.handOnMan(act);
         }
-        // A hand of the player's that took hold of a man's own glass.
+        // A hand of the player's that took hold of a man's own glass, of his cards or of his money.
         for (const act of grabsHeard(world, safeTick, engine.config.clock.tickHz, workMemory)) {
           note("grab", act);
+          engine.handOnMan(act);
+        }
+        // The table's cigar cutter held to a man's finger, cigar or toothpick.
+        for (const act of cutterHeard(world, safeTick, engine.config.clock.tickHz, workMemory)) {
+          note("touch", act);
           engine.handOnMan(act);
         }
         // What the hand that holds a thing did with it: the index finger closed on it anew, or it came to a man.
@@ -776,6 +781,14 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
       if (!gate.nightOver) {
         for (const c of balls.caught) giveUse(engine, { item: "ball", kind: "throw_at_man", man: c.man as ManName, freeHandInReach: true });
         for (const c of balls.missed) giveUse(engine, { item: "ball", kind: "throw_at_man", man: c.man as ManName });
+      }
+
+      // THE ROCKET HAS POPPED AND COME TO REST (script/shop_events.json, use.bottle_rocket.spent; the lead's B8059): on
+      // the tick the flight the shop said ends (world.shop.rocket.until, src/shop/rocket.ts) the use is given, once
+      // for one launch (the engine keeps which). Before this only a press said it.
+      const flown = gate.nightOver ? null : shopRocketOf(world);
+      if (flown !== null && safeTick === flown.until) {
+        giveUse(engine, { item: "bottle_rocket", kind: "spent" });
       }
 
       // The table's count is taken on every tick, said or not: a peanut eaten once the night is over is never said.
