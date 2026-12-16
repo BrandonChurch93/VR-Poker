@@ -502,3 +502,5 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 - agent/b8627-game = c443e92284: men 12ef6b86b6 (merged with base 1847d7440a named, commit c799e3e79), 8de6f3042e, sound 4c97393a79, light fix f9ba6b6a54 as a file (7318f0eba4), reader keys 15fcaad61b12. tsc 0. MEASURED.
 - Build exit 0 and mouse visitor exit 0 on 7318f0eba4 (/dev/shm/b8022/visitor). Area tests in /dev/shm/b8022/int2/A.txt.
 - endsbyhands probe: /dev/shm/b8022/zz.ends.probe.ts, log ends.call.log.
+
+## 7:27 AM Dec 16: fallback line e251d46d49; 35 area files, 33 exit 0; men.salpot 3 of 4 (lead), game.endsbyhands 8 of 14 (mine, causes traced, patch next). MEASURED.
