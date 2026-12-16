@@ -11,12 +11,15 @@
 // table stood up to 45.1 mm off his body's hold on six steps of `sal.answer.use.ball.hit.sal.1` that way (the
 // answer he plays when the player's ball hits him; no autoplayed night has one).
 //
+// A second row holds fanhold.sallay.json (what Sal's drawer lays over the port's mix on the first steps of a deal
+// of the draw) against the same tool's own making, the same way.
+//
 // One row: the six files, to the letter, against what the tool makes from the bodies seated now. Where one
 // differs, the performances and the furthest any number of theirs moved are named. The remedy is to run the
 // tool (`npx tsx src/scenes/table/fanhold.tool.ts`), never to edit a table or this row.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { fanholdFiles, makeFanholdTables, type Made } from "../src/scenes/table/fanhold.tool";
+import { fanholdFiles, makeFanholdTables, makeSalLay, salLayFile, type Made } from "../src/scenes/table/fanhold.tool";
 
 type Table = { home: number[]; clips: Record<string, number[][]> };
 
@@ -65,5 +68,32 @@ describe("the port's made tables against the bodies' files", () => {
     }
     console.log(`MEASURED the port's tables against the tool's: ${said.join("; ")}${off.length > 0 ? `; NOT THE SAME: ${off.join(" | ")}` : ""}`);
     expect(off, "tables that are not what the tool makes (run npx tsx src/scenes/table/fanhold.tool.ts)").toEqual([]);
+  }, 240_000);
+
+  // What his drawer lays over the port's mix on the first steps of a deal of the draw (fanhold.sallay.json): made
+  // by the same tool from his drawer's own draw of each deal his game can order, and held here the same way.
+  it("Sal's lay rows are, to the letter, what the tool makes from his drawer now", async () => {
+    type Lay = { base: [string, number]; rows: Record<string, number[]> };
+    const made = await makeSalLay();
+    const now = readFileSync(salLayFile(), "utf8");
+    const t = JSON.parse(made) as Lay;
+    const keys = Object.keys(t.rows);
+    expect(keys.length, "rows made").toBeGreaterThanOrEqual(13);
+    const off: string[] = [];
+    if (now !== made) {
+      const had = (JSON.parse(now) as Lay).rows;
+      for (const key of [...new Set([...keys, ...Object.keys(had)])].sort()) {
+        const a = had[key];
+        const b = t.rows[key];
+        if (!a) { off.push(`${key} is not in the file`); continue; }
+        if (!b) { off.push(`${key} is not made`); continue; }
+        let most = a.length === b.length ? 0 : Infinity;
+        for (let i = 0; i < Math.min(a.length, b.length); i += 1) most = Math.max(most, Math.abs(a[i]! - b[i]!));
+        if (most > 0) off.push(`${key} ${most}`);
+      }
+      if (off.length === 0) off.push("the same numbers, other text");
+    }
+    console.log(`MEASURED Sal's lay rows against the tool's: ${keys.length} rows${off.length > 0 ? `; NOT THE SAME: ${off.join(" | ")}` : ", the same"}`);
+    expect(off, "rows that are not what the tool makes (run npx tsx src/scenes/table/fanhold.tool.ts)").toEqual([]);
   }, 240_000);
 });

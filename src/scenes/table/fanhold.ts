@@ -54,6 +54,7 @@ import { TABLE } from "./layout";
 import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rowCardPose, salFanHoldAt, salFanUp, salShowFanHoldAt, showSinceOf, showTurnShare, spotOf } from "./cards";
 import donnieTable from "./fanhold.donnie.json";
 import salArmTable from "./fanhold.salarm.json";
+import salLayTable from "./fanhold.sallay.json";
 import salTable from "./fanhold.sal.json";
 import salTurnTable from "./fanhold.salturn.json";
 import vinceTable from "./fanhold.vince.json";
@@ -218,7 +219,7 @@ const qSlerp = (a: Readonly<Q4>, b: Readonly<Q4>, t: number): Q4 => {
   return qUnit(a[0] * sa + x * sb, a[1] * sa + y * sb, a[2] * sa + z * sb, a[3] * sa + w * sb);
 };
 type PlanPose = Readonly<{ name: string; step: number; stroke?: unknown }>;
-type PlanMix = Readonly<{ now: PlanPose; base?: PlanPose | null; chain: readonly Readonly<{ pose: PlanPose; weight: number }>[]; homeStraight?: boolean; glassClear?: Readonly<{ weight: number; eased?: number }> | null }>;
+type PlanMix = Readonly<{ now: PlanPose; base?: PlanPose | null; chain: readonly Readonly<{ pose: PlanPose; weight: number }>[]; carryingCutSip?: boolean; homeStraight?: boolean; glassClear?: Readonly<{ weight: number; eased?: number }> | null }>;
 /** The turns of the nodes that turn on a pose of his plan (a cut sip's own step on its walk home may be a fraction: his drawer poses between the two steps, bone by bone). */
 const salArmTurns = (p: PlanPose): Q4[] | null => {
   if (!SAL_ARM) return null;
@@ -528,6 +529,91 @@ const salGlassCleared = (arm: SalArm, clear: Readonly<{ weight: number; eased?: 
 };
 
 /** Where the turn of his trunk carries a place of his arm (his headdrawn.ts, `trunkTurnAt`: round his chest by the shoulders' yaw, up by his breath); the place itself with no world, or one his trunk cannot be read from. */
+/**
+ * WHAT SAL'S DRAWER LAYS OVER THE MIX ON THE FIRST STEPS OF A DEAL OF THE DRAW
+ * (fanhold.sallay.json; the lead's B9167: "sample a deterministic transform from the actual rig at build time on
+ * those beats. Don't feed live drawer state back into logic"; B9190: "including actual base,chain, no separate
+ * truth table fitted to two nights").
+ *
+ * On those steps his drawer does more to his left arm than mix two poses: the deal's pose is its stroke's (his
+ * man.ts, `poseStroke`: the arm re-timed between the performance's first step and its pick), the mix is read
+ * once more at its half with the lift of his fingers out of the felt and the guard of his glass, what they move
+ * his wrist there is laid on by a bell of the newest pose's share, and both guards run again on what is left.
+ * They probe his posed fingers; the port has no fingers. MEASURED before (tests/table.salfan.test.ts, real
+ * nights of seeds 2 and 5): the card under the palm named on 558 of 816 and 596 of 828 closings on his cards on
+ * their way down. MEASURED at his body (the rows): 7.4 mm of it on step 0, 29.6 on step 1, 51 to 56 on step 2,
+ * 68 to 129 on step 3, the same to every seat on steps 0 and 1.
+ *
+ * So src/scenes/table/fanhold.tool.ts seats his body, gives his drawer his state of each such deal (each seat
+ * and count his game can order, out of his home pose) and writes how far the drawer's own hold, wrist and
+ * hold's turn stand from THE PORT'S OWN MIX OF THE SAME PLAN (`salArmMixAt`), before the turn of his trunk and
+ * the rise over the rail (`salPoseFromRoom`). The port lays a row on its mix of the poses his plan really has
+ * there, whatever is under the deal's pose and however many are in the mix: the base and the chain are the
+ * live plan's, the row is the transform. It is laid where the newest pose of the mix is the deal's own on that
+ * step (with its stroke's seat) by the share the row was made with, and neither a cut sip is carried nor his
+ * glass cleared (those the port reads itself). Any other plan: the mix as before.
+ * Out of his home pose a row gives the drawer's own hold back to the tenth of a millimetre. Out of another pose
+ * it is a reading: how far it then stands from his drawer is measured by the tool over his game's own list of
+ * actions (`npx tsx src/scenes/table/fanhold.tool.ts --spread`) and on real nights by tests/table.salfan.test.ts.
+ */
+type SalLay = { hold: Vec3; wrist: Vec3; turn: Quat };
+type SalLayTable = { base: [string, number]; rows: Record<string, number[]> };
+const SAL_LAY = salLayTable as unknown as SalLayTable;
+/** How a row of fanhold.sallay.json is named: the deal's performance, its stroke's seat ("-" with no stroke) and its step. */
+export const salLayKey = (name: string, seat: string | null, step: number): string => `${name}|${seat ?? "-"}|${step}`;
+/** The port's own mix of a plan's poses, before anything is laid over it: what the tool makes the rows from. */
+export const salArmMixAt = (plan: PlanMix): SalLay | null => {
+  const arm = salArmAt(plan, true);
+  return arm ? { hold: arm.hold, wrist: arm.wrist, turn: arm.turn } : null;
+};
+const salLayAt = (plan: PlanMix, arm: SalArm): SalArm | null => {
+  const base = plan.base;
+  if (!base || base.stroke || plan.chain.length < 1 || plan.glassClear || plan.carryingCutSip) return null;
+  const seg = plan.chain[0]!;
+  if (seg.pose.name !== plan.now.name || seg.pose.step !== plan.now.step) return null;
+  const seat = (plan.now.stroke as { route?: { seat?: unknown } } | undefined)?.route?.seat;
+  const row = SAL_LAY.rows[salLayKey(plan.now.name, typeof seat === "string" ? seat : null, plan.now.step)];
+  if (!row || row.length !== 11 || !row.every(Number.isFinite) || !(Math.abs(row[0]! - seg.weight) < 1e-5)) return null;
+  return {
+    ...arm,
+    hold: [arm.hold[0] + row[1]! / 1000, arm.hold[1] + row[2]! / 1000, arm.hold[2] + row[3]! / 1000],
+    wrist: [arm.wrist[0] + row[4]! / 1000, arm.wrist[1] + row[5]! / 1000, arm.wrist[2] + row[6]! / 1000],
+    turn: qMul([row[7]!, row[8]!, row[9]!, row[10]!], arm.turn as Q4) as Quat,
+  };
+};
+/** For the tool's spread: the port's mix of a plan with its row laid over it, or null where the port lays none. */
+export const salLaidAt = (plan: PlanMix): SalLay | null => {
+  const arm = salArmAt(plan, true);
+  const laid = arm ? salLayAt(plan, arm) : null;
+  return laid ? { hold: laid.hold, wrist: laid.wrist, turn: laid.turn } : null;
+};
+/**
+ * For src/scenes/table/fanhold.tool.ts: what `salHoldLAt` and `salHoldTurnAt` lay AFTER the pose, undone. His
+ * hold, his left wrist and the hold's turn as they stand in the room on a tick, back to where the pose alone
+ * has them: the rise of his hand over the rail taken off (by where his wrist stands in the room, as it is laid),
+ * then the turn of his trunk and his breath. Null where his trunk cannot be read. Not for a step of a sip (the
+ * rise has a share of its own there).
+ */
+export const salPoseFromRoom = (world: unknown, tick: number, hold: Readonly<Vec3>, wrist: Readonly<Vec3>, turn: Readonly<Quat>): SalLay | null => {
+  let trunk: TrunkTurn;
+  try {
+    trunk = trunkTurnAt(world as HeadDrawnWorld, tick, config);
+  } catch {
+    return null;
+  }
+  if (![trunk.yaw, trunk.riseM, ...trunk.chest].every(Number.isFinite)) return null;
+  const riseM = SAL_REST_RISE_M * smooth01((Math.hypot(wrist[0], wrist[2]) - TABLE.feltRadius) / SAL_REST_RISE_RAMP_M);
+  const cos = Math.cos(trunk.yaw);
+  const sin = Math.sin(trunk.yaw);
+  const back = (p: Readonly<Vec3>): Vec3 => {
+    const x = p[0] - trunk.chest[0];
+    const z = p[2] - trunk.chest[2];
+    return [trunk.chest[0] + x * cos - z * sin, p[1] - riseM - trunk.riseM, trunk.chest[2] + x * sin + z * cos];
+  };
+  const h = -Math.sin(trunk.yaw / 2);
+  const w = Math.cos(trunk.yaw / 2);
+  return { hold: back(hold), wrist: back(wrist), turn: [h * turn[2] + w * turn[0], h * turn[3] + w * turn[1], w * turn[2] - h * turn[0], w * turn[3] - h * turn[1]] };
+};
 const salTrunkPlace = (world: unknown, tick: number): ((p: Vec3) => Vec3) => {
   if (!world) return (p) => p;
   try {
@@ -591,7 +677,10 @@ const salHoldLAt = (table: FanHoldTable, state: Readonly<ManState>, tick: number
     }
   }
   // (with a mix: the bones mixed as his drawer mixes them, `salArmAt`; else the pose's own row)
-  const arm = salArmAt(plan, held);
+  // (a fan of his in his hand on the first steps of a deal of the draw out of his home pose: his hold as his
+  // drawer itself draws it there, `salLayAt`; nothing is mixed then)
+  const mixed = salArmAt(plan, held);
+  const arm = (held && mixed ? salLayAt(plan, mixed) : null) ?? mixed;
   const hold: Vec3 = arm ? arm.hold : [v[0]! / 1000, v[1]! / 1000, v[2]! / 1000];
   // (his left wrist with it, where the table holds it: the bone his drawer asks for the hand's rise)
   const wrist: Vec3 | null = arm ? arm.wrist : v.length >= 6 ? [v[3]! / 1000, v[4]! / 1000, v[5]! / 1000] : null;
@@ -656,9 +745,12 @@ const salHoldTurnAt = (table: FanHoldTable, state: Readonly<ManState>, tick: num
   const mixed: Quat = [v[0]! / l, v[1]! / l, v[2]! / l, v[3]! / l];
   // (with a mix: the hold's turn from the bones mixed as his drawer mixes them, `salArmAt`, on the table's side
   // of the turn's two numberings)
-  const arm = salArmAt(plan, held);
-  const side = arm && arm.turn[0] * mixed[0] + arm.turn[1] * mixed[1] + arm.turn[2] * mixed[2] + arm.turn[3] * mixed[3] < 0 ? -1 : 1;
-  const q: Quat = arm ? [side * arm.turn[0], side * arm.turn[1], side * arm.turn[2], side * arm.turn[3]] : mixed;
+  // (a deal of the draw's first steps out of his home pose: the turn his drawer itself gives his hold, `salLayAt`)
+  const armMixed = salArmAt(plan, held);
+  const arm = (held && armMixed ? salLayAt(plan, armMixed) : null) ?? armMixed;
+  const laid = arm;
+  const side = laid && laid.turn[0] * mixed[0] + laid.turn[1] * mixed[1] + laid.turn[2] * mixed[2] + laid.turn[3] * mixed[3] < 0 ? -1 : 1;
+  const q: Quat = laid ? [side * laid.turn[0], side * laid.turn[1], side * laid.turn[2], side * laid.turn[3]] : mixed;
   if (!world) return q;
   try {
     const trunk: TrunkTurn = trunkTurnAt(world as HeadDrawnWorld, tick, config);

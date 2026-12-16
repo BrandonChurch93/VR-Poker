@@ -11,8 +11,14 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import * as THREE from "three";
-import { seatThree } from "../men/nightwrists.tool";
-import { HOME_PERFORMANCE as SAL_HOME } from "../sal/built/played";
+import { freshWorld, seatThree } from "../men/nightwrists.tool";
+import { HOME_PERFORMANCE as SAL_HOME, PART_OF } from "../sal/built/played";
+import { headPlanAt } from "../sal/built/headdrawn";
+import { DRAW_PICK, DRAW_SELF, DRAW_TO, type Draw } from "../sal/draw";
+import { config } from "../../core/config";
+import type { ManState, World } from "../../core/world";
+import { FAN_WAY_TICKS } from "./cards";
+import { salArmMixAt, salLaidAt, salLayKey, salPoseFromRoom } from "./fanhold";
 import { repoPath } from "../sal/built/testing";
 import { readTheList } from "../../sound/testing/listread";
 
@@ -177,7 +183,238 @@ export const makeFanholdTables = async (): Promise<Made> => {
   return out;
 };
 
+/**
+ * fanhold.sallay.json (fanhold.ts, `salLayAt`): SAL'S LEFT HOLD ON THE FIRST STEPS OF A DEAL OF THE DRAW OUT OF
+ * HIS HOME POSE, AS HIS DRAWER ITSELF DRAWS IT (the lead's B9167, B9190). Not a pose of the file: his drawer's
+ * own `drawAt`, with the mix out of the pose under it, the stroke, the lift of his fingers out of the felt and
+ * the guard of his glass, on his body seated in a room at its first tick (his glass standing at its place).
+ *
+ * WHAT IS DRAWN: every deal his game can order (src/scenes/sal/draw.ts, DRAW_TO and DRAW_SELF: each seat and
+ * count but a deal of no card, which has no stroke), begun out of his idle at its home pose, on each step his
+ * fan can be on its way down in: it stands on the deal's first tick and goes FAN_WAY_TICKS ticks (cards.ts,
+ * `salFanUp`), so the steps 0 to FAN_WAY_TICKS / the ticks of a step, 3. No night is read; the set is the
+ * game's own list.
+ * NOT MADE: later steps. MEASURED Dec 16, 2026: on step 5 (the pick) the same deal drawn at two ticks stands
+ * 7.1 mm apart in y (809.6 and 816.7); the cause is UNKNOWN, and no fan is in his hand there.
+ * THE KEY IS HIS PLAN: the tool asks his plan of each state it makes (his headdrawn.ts, `headPlanAt`) and
+ * throws unless it is the home pose under one pose, the deal's own on that step. Two deals that have the same
+ * key (the same performance, stroke's seat and step) must be drawn the same; a count that is not is named.
+ * BEFORE HIS TRUNK: what stands in the room is taken back through the turn of his trunk, his breath and the rise
+ * over the rail as the port lays them (fanhold.ts, `salPoseFromRoom`); each deal is drawn at two ticks (another
+ * breath) and the two must agree, or the tool throws.
+ * A row: the share of the mix, the hold x y z, his wrist x y z (millimetres, to a tenth), the hold's turn x y z w.
+ */
+const SAL_LAY_FILE = repoPath("src", "scenes", "table", "fanhold.sallay.json");
+export const salLayFile = (): string => SAL_LAY_FILE;
+/** How far two drawings of one row may stand apart: millimetres, and of a turn's numbers. */
+const SAL_LAY_SAME = { mm: 0.25, turn: 0.002 } as const;
+/** What he did before a deal the tool draws: the action, its variant and the steps it had run. */
+export type SalWas = Readonly<{ action: string; variant: number; steps: number }>;
+/** Out of his home pose: his idle, long begun. */
+const SAL_WAS_HOME: SalWas = { action: "idle", variant: 0, steps: 40 };
+type SalLayPose = { hold: number[]; wrist: number[]; turn: number[] };
+/** His body seated in a fresh room, and one deal of the draw drawn on it by his own drawer. */
+const salLayRig = async () => {
+  await readTheList();
+  const seated = await seatThree("rough", false);
+  const sal = seated.men.Sal as unknown as { root: THREE.Object3D; body: { holds: { L: THREE.Object3D } }; drawAt(world: World, tick: number): unknown };
+  const hold = sal.body.holds.L;
+  const wrist = sal.root.getObjectByName("hand_L");
+  if (!wrist) {
+    seated.leave();
+    throw new Error("Sal: no bone hand_L");
+  }
+  const world = freshWorld(config.seed);
+  const k = config.clock.tickHz / config.clock.puppetStepHz;
+  const first = structuredClone(world.men.Sal) as ManState;
+  const p = new THREE.Vector3();
+  const w = new THREE.Vector3();
+  const q = new THREE.Quaternion();
+  /** One deal on one step, begun at `since` after `was`: his plan there and his hold as drawn, before his trunk. */
+  const drawn = (action: "deal the draw" | "dealer draws", variant: number, route: Draw, step: number, since: number, was: SalWas) => {
+    const what = `${action} to ${route.seat}, ${route.count}, step ${step}`;
+    const home = was === SAL_WAS_HOME;
+    // (his idle keeps the ticks it was given; another action cut by the deal keeps none: his plan's own rule)
+    const before = { action: was.action, variant: was.variant, since: since - was.steps * k, line: null, lineSince: 0, ...(home ? { span: 16 } : {}) };
+    const state = {
+      ...structuredClone(first),
+      action,
+      variant,
+      args: action === "dealer draws" ? [route.count] : [route.seat, route.count],
+      actionSince: since,
+      busyUntil: since + 20 * k,
+      actionUntil: since + 20 * k,
+      cut: !home,
+      cutOf: home ? null : { action: was.action, variant: was.variant, since: before.since, line: null, lineSince: 0 },
+      carried: [],
+      before,
+      befores: [before],
+      beforesLong: [before],
+      cards: "held",
+    } as unknown as ManState;
+    const tick = since + step * k;
+    const plan = headPlanAt(state, tick, config);
+    (world.men as unknown as Record<string, ManState>).Sal = state;
+    (world as unknown as { tick: number }).tick = tick;
+    sal.drawAt(world, tick);
+    sal.root.updateMatrixWorld(true);
+    hold.getWorldPosition(p);
+    wrist.getWorldPosition(w);
+    hold.getWorldQuaternion(q);
+    const pose = salPoseFromRoom(world, tick, [p.x, p.y, p.z], [w.x, w.y, w.z], [q.x, q.y, q.z, q.w]);
+    if (!pose) throw new Error(`${what}: his trunk cannot be read`);
+    return { what, plan, pose: pose as SalLayPose };
+  };
+  return { k, drawn, leave: (): void => seated.leave() };
+};
+export const makeSalLay = async (): Promise<string> => {
+  const rig = await salLayRig();
+  try {
+    const k = rig.k;
+    const rows: Record<string, number[]> = {};
+    const madeBy: Record<string, string> = {};
+    const r1 = (v: number): number => Math.round(v * 10000) / 10;
+    const r5 = (v: number): number => Math.round(v * 100000) / 100000;
+    /** One deal on one step out of his home pose, begun at `since`: the row's key and its numbers. */
+    const drawn = (action: "deal the draw" | "dealer draws", variant: number, route: Draw, step: number, since: number): { key: string; row: number[] } => {
+      const { what, plan, pose } = rig.drawn(action, variant, route, step, since, SAL_WAS_HOME);
+      const base = plan.base;
+      const seg = plan.chain[0];
+      if (!base || base.name !== SAL_HOME || base.step !== 0 || base.stroke || plan.chain.length !== 1 || !seg || seg.pose.name !== plan.now.name || seg.pose.step !== plan.now.step || plan.now.name !== route.name || plan.now.step !== step || plan.carryingCutSip || plan.glassClear)
+        throw new Error(`${what}: his plan is not his home pose under the deal's own: now ${plan.now.name} ${plan.now.step}, base ${base ? `${base.name} ${base.step}` : "none"}, ${plan.chain.length} over it`);
+      // (what his drawer lays over the port's own mix of the same plan: the places apart, and the turn that
+      // takes the mix's turn to the drawn one)
+      const mix = salArmMixAt(plan);
+      if (!mix) throw new Error(`${what}: the port has no mix of this plan`);
+      const a = pose.turn;
+      const b = mix.turn;
+      // a * conj(b)
+      const over = [
+        -a[3] * b[0] + a[0] * b[3] - a[1] * b[2] + a[2] * b[1],
+        -a[3] * b[1] + a[1] * b[3] - a[2] * b[0] + a[0] * b[2],
+        -a[3] * b[2] + a[2] * b[3] - a[0] * b[1] + a[1] * b[0],
+        a[3] * b[3] + a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+      ];
+      const side = over[3]! < 0 ? -1 : 1;
+      return {
+        key: salLayKey(plan.now.name, plan.now.stroke ? plan.now.stroke.route.seat : null, step),
+        row: [Math.round(seg.weight * 1e6) / 1e6, ...pose.hold.map((v, i) => r1(v - mix.hold[i]!)), ...pose.wrist.map((v, i) => r1(v - mix.wrist[i]!)), ...over.map((v) => r5(side * v))],
+      };
+    };
+    // (his fan stands on the tick he starts the deal and then goes FAN_WAY_TICKS ticks down: cards.ts, `salFanUp`)
+    const lastStep = Math.floor(FAN_WAY_TICKS / k);
+    if (!(lastStep <= DRAW_PICK)) throw new Error(`a fan's way down (${FAN_WAY_TICKS} ticks) goes on past the deal's pick (step ${DRAW_PICK})`);
+    const apart = (a: number[], b: number[]): string | null => {
+      for (let i = 0; i < a.length; i += 1) {
+        const most = i === 0 ? 1e-6 : i < 7 ? SAL_LAY_SAME.mm : SAL_LAY_SAME.turn;
+        if (!(Math.abs(a[i]! - b[i]!) <= most)) return `number ${i}: ${a[i]} and ${b[i]}`;
+      }
+      return null;
+    };
+    for (const [action, routes] of [["deal the draw", DRAW_TO], ["dealer draws", DRAW_SELF]] as const) {
+      routes.forEach((route, variant) => {
+        // (a deal of no card plays another performance and has no stroke: the port mixes it as before)
+        if (!(route.count > 0)) return;
+        for (let step = 0; step <= lastStep; step += 1) {
+          const what = `${action} to ${route.seat}, ${route.count}, step ${step}`;
+          const one = drawn(action, variant, route, step, 400 * k);
+          const other = drawn(action, variant, route, step, 1337 * k);
+          const breath = apart(one.row, other.row);
+          if (one.key !== other.key || breath) throw new Error(`${what}: drawn at two ticks it is not the same (${breath ?? "another key"})`);
+          const had = rows[one.key];
+          if (had) {
+            const differs = apart(had, one.row);
+            if (differs) throw new Error(`${what}: not as ${madeBy[one.key]} with the same key ${one.key} (${differs})`);
+            continue;
+          }
+          rows[one.key] = one.row;
+          madeBy[one.key] = what;
+        }
+      });
+    }
+    const head = `{\n  "//": "Made by src/scenes/table/fanhold.tool.ts; not typed by hand. Sal's left hold on the first steps of a deal of the draw out of his home pose, as his drawer itself draws it (the mix, the stroke and its guards), before the turn of his trunk and the rise over the rail. base: the pose under the mix. rows: the deal's performance | its stroke's seat (- with none) | its step: the share of the mix, the hold x y z and his wrist x y z in millimetres, the hold's turn x y z w.",\n  "base": ${JSON.stringify([SAL_HOME, 0])},\n  "rows": {\n`;
+    return head + Object.keys(rows).sort().map((key) => `    ${JSON.stringify(key)}: ${JSON.stringify(rows[key])}`).join(",\n") + "\n  }\n}\n";
+  } finally {
+    rig.leave();
+  }
+};
+/** The steps of an action a deal of the spread cuts it after. */
+const SAL_SPREAD_STEPS = [3, 8, 16, 28] as const;
+/**
+ * THE SPREAD (the lead's B9190: "including actual base,chain"). The rows are made out of his home pose and the
+ * port lays them on its own mix of whatever poses his plan has there (fanhold.ts, `salLayAt`). This is how far
+ * that stands from his drawer where the deal cuts ANOTHER action: every action of his game's own list
+ * (played.ts, PART_OF) but the two deals of the draw, the variants 0 to 3, cut after 3, 8, 16 and 28 of its
+ * steps, under a deal to each seat on each step the rows are made for. No night is read. One line an action:
+ * the deals drawn, on how many the port lays a row, the furthest its hold then stands from the drawn one, and
+ * the furthest the mix alone stands on the same deals. Printed and held to no bar:
+ *   npx tsx src/scenes/table/fanhold.tool.ts --spread
+ */
+export const salLaySpread = async (): Promise<string[]> => {
+  const rig = await salLayRig();
+  try {
+    const k = rig.k;
+    const lastStep = Math.floor(FAN_WAY_TICKS / k);
+    const deals: [("deal the draw" | "dealer draws"), number, Draw][] = [];
+    for (const [action, routes] of [["deal the draw", DRAW_TO], ["dealer draws", DRAW_SELF]] as const) {
+      const seen = new Set<string>();
+      routes.forEach((route, variant) => {
+        if (!(route.count > 0) || seen.has(route.seat)) return;
+        seen.add(route.seat);
+        deals.push([action, variant, route]);
+      });
+    }
+    const far = (a: number[], b: Readonly<number[]>): number => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!) * 1000;
+    const lines: string[] = [];
+    for (const action of Object.keys(PART_OF).filter((a) => a !== "deal the draw" && a !== "dealer draws").sort()) {
+      const bases = new Set<string>();
+      let draws = 0;
+      let laidOn = 0;
+      let noMix = 0;
+      let most = 0;
+      let mostAt = "";
+      let mixMost = 0;
+      for (let variant = 0; variant < 4; variant += 1) {
+        for (const steps of SAL_SPREAD_STEPS) {
+          for (const [deal, dealVariant, route] of deals) {
+            for (let step = 0; step <= lastStep; step += 1) {
+              const { what, plan, pose } = rig.drawn(deal, dealVariant, route, step, 400 * k, { action, variant, steps });
+              const sig = `${plan.base ? `${plan.base.name}@${plan.base.step}` : "-"}|${plan.chain.map((c) => `${c.pose.name}@${c.pose.step}`).join(">")}|${route.seat}`;
+              if (bases.has(sig)) continue;
+              bases.add(sig);
+              draws += 1;
+              const mix = salArmMixAt(plan);
+              if (!mix) {
+                noMix += 1;
+                continue;
+              }
+              const laid = salLaidAt(plan);
+              const mixFar = far(pose.hold, mix.hold);
+              if (!laid) continue;
+              laidOn += 1;
+              if (mixFar > mixMost) mixMost = mixFar;
+              const d = far(pose.hold, laid.hold);
+              if (d > most) {
+                most = d;
+                mostAt = `${what} after ${steps} steps of variant ${variant} (under it ${plan.base ? `${plan.base.name} ${plan.base.step}` : "nothing"})`;
+              }
+            }
+          }
+        }
+      }
+      lines.push(`${action}: ${draws} deals drawn, a row laid on ${laidOn}${noMix > 0 ? `, no mix of the port's on ${noMix}` : ""}; with the row the hold most ${most.toFixed(1)} mm from the drawn one${mostAt ? ` (${mostAt})` : ""}; the mix alone most ${mixMost.toFixed(1)} mm`);
+    }
+    return lines;
+  } finally {
+    rig.leave();
+  }
+};
+
 const main = async (): Promise<void> => {
+  if (process.argv.includes("--spread")) {
+    for (const line of await salLaySpread()) console.log(line);
+    return;
+  }
   const made = await makeFanholdTables();
   const check = process.argv.includes("--check");
   let differs = 0;
@@ -193,6 +430,16 @@ const main = async (): Promise<void> => {
       const t = JSON.parse(text) as { home: number[]; clips: Record<string, number[][]> };
       console.log(`${man}: wrote ${file}, ${text.length} bytes, ${Object.keys(t.clips).length} performances; home ${JSON.stringify(t.home)}`);
     }
+  }
+  const lay = await makeSalLay();
+  if (check) {
+    let now = "";
+    try { now = readFileSync(SAL_LAY_FILE, "utf8"); } catch { now = ""; }
+    if (now !== lay) differs += 1;
+    console.log(`Sal's lay: ${SAL_LAY_FILE} ${now === lay ? "is what the tool makes" : "DIFFERS from what the tool makes"}`);
+  } else {
+    writeFileSync(SAL_LAY_FILE, lay);
+    console.log(`Sal's lay: wrote ${SAL_LAY_FILE}, ${lay.length} bytes, ${Object.keys((JSON.parse(lay) as { rows: object }).rows).length} rows`);
   }
   if (differs > 0) process.exit(1);
 };

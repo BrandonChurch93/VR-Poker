@@ -26,10 +26,16 @@
 //     257 of 315 and 362 of 420; in his hand, seed 5, another thing named on 40 of 17,740 (121.8 mm, tick 29752).
 //     With the port's own reading of that walk home (fanhold.ts, `salGlassCleared` and the straight carry, over
 //     the two fields the men's plan.ts tells: `glassClear`, `homeStraight`) both are at all four bars.
-// NOT HELD HERE:
-//   "lay", the very card: 552 of 816 and 596 of 828 (0.676, 0.720), all on steps 0 to 3 of "deal the draw" and
-//     "dealer draws" (tests/table.fanlay.test.ts prints them by step): his drawer's guards after the mix of two
-//     poses, which the port does not read yet. Printed, not asserted; no bar is made for it.
+//   "lay", the very card, was not at its bar on 898b92eaa015: 558 of 816 and 596 of 828 (0.684, 0.720), all on
+//     steps 0 to 3 of "deal the draw" and "dealer draws": his drawer lays more on his left arm there than the mix
+//     of two poses (the stroke, and its guards by a bell of the share), up to 129 mm of it at his hold. With what his drawer
+//     lays over the port's own mix, made from his body by src/scenes/table/fanhold.tool.ts
+//     (fanhold.sallay.json; fanhold.ts, `salLayAt`), it is at all four bars: 814 of 816 and 818 of 828 (0.998,
+//     0.988), the port 2.6 and 8.0 mm from the card as drawn at the most.
+// LEFT (MEASURED, not at a bar's cost): seed 5 ticks 6157 to 6159 and 14049 to 14051, "deal the draw" to Donnie
+//   of 3 cards, step 0: the port 8.0, 6.8 and 5.6 mm from the card as drawn (-5.5, 1.5, -5.5 mm), the same on
+//   both deals, one out of his home pose and one out of his tell; 10 of the 135 closings of that step name the
+//   card beside. The cause is UNKNOWN.
 //
 // A headset: UNKNOWN.
 import { dirname, join } from "node:path";
@@ -160,7 +166,7 @@ const HELD_TO: Record<Phase, readonly Bar[]> = {
   pickup: ["told", "within", "p99", "very"],
   held: ["told", "within", "p99", "very"],
   discard: ["told", "within", "p99", "very"],
-  lay: ["told", "within", "p99"],
+  lay: ["told", "within", "p99", "very"],
   retake: ["told", "within", "p99", "very"],
   show: ["told", "within", "p99", "very"],
   "show laid": ["told", "within", "p99", "very"],
