@@ -295,7 +295,9 @@ export const realTablePort = (): TablePort => {
     shape: (world, id) => {
       if (id === FAN_ID) return fanShape(world);
       const t = world.things.list.find((x) => x.id === id);
-      return t && t.where !== "away" && t.where !== "man" ? seenShapeOf(world, t) : null;
+      // A roll the game has broken is no hand's to keep either: a hand that held it at the break lets it go on its
+      // next step, no ghost in the hand while the roll goes to the dealer (isBrokenRoll; the lead's B8733, B8758).
+      return t && t.where !== "away" && t.where !== "man" && !isBrokenRoll(t) ? seenShapeOf(world, t) : null;
     },
     near: (world, point, reach, hand) =>
       grabbableBy(world, hand)
