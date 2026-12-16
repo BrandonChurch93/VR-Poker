@@ -122,8 +122,13 @@ const readOf = (seed: number): Promise<Read> => {
 
 /** What the line reads before the mend, by seed: the whole asks a sum and the most in one sum (the row's title carries them). */
 const WAS: Record<number, string> = {
-  2: "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum, 20 at the most",
-  1987: "Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most",
+  // BOTH STRINGS WRITTEN ANEW (the lead's B8045, Dec 15, 2026): "Vince 4.65 a sum, 10 at the most; Donnie 5.80 a sum,
+  // 20 at the most" stood for seed 2 and "Vince 4.96 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most" for
+  // 1987. THE MOVER: the dealer's push begins on `pot_pushed` and no longer on `pot_ended` (respond.ts), so the hand
+  // ends when his push ends and every later tick of the night moves. MEASURED 9:46 PM MT: seed 2, 992 sums a man,
+  // the whole face asked 4,694 times for Vince and 5,908 for Donnie; seed 1987, 943 sums, 4,428 and 5,484.
+  2: "Vince 4.73 a sum, 8 at the most; Donnie 5.96 a sum, 20 at the most",
+  1987: "Vince 4.70 a sum, 12 at the most; Donnie 5.82 a sum, 20 at the most",
 };
 const said = (x: Read): string => MEN.map((who) => `${who} ${(x.whole[who]! / Math.max(1, x.sums[who]!)).toFixed(2)} a sum, ${x.most[who]} at the most`).join("; ");
 

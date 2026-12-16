@@ -21,6 +21,7 @@ import { serveAfterOf, servedThingOf } from "../built/serve";
 import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, sameAnswerGoing } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import { HOMING_STEPS, type Character } from "./character";
+import { forgetRest, keepRest, keptRest } from "./rides";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
@@ -359,6 +360,12 @@ export interface ManSystemOptions {
    */
   businessMayBegin?: (action: string, s: Readonly<ManState>, T: number, world: Readonly<World>, ctx: Ctx) => boolean;
   /**
+   * WHERE HIS OWN THINGS ARE (the lead's B8064, Dec 15, 2026; src/scenes/men/own.ts): given by a man whose built
+   * body has a toothpick, a chain or a jacket, it answers their places in room metres for what is drawn of him
+   * on puppet step T, and the step writes them in his slice's `own` on every puppet step. Left out: no `own`.
+   */
+  own?: (s: Readonly<ManState>, T: number, k: number) => { toothpick?: Vec3; chain?: Vec3; jacket?: Vec3 };
+  /**
    * AN ACTION PLAYED WHOLE WITH NOTHING ELSE MOVED (`ridesForTest` above; Dec 15, 2026). Given by a man whose
    * body has a performance longer than the seconds an action is given: the puppet steps of the performance
    * drawn for the action on his slice, null for an action that ends where it always ended. Where the action
@@ -437,7 +444,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
   /** True only while the block "THE BODY'S LAUGH BY THE ROW'S BEATS" begins a run of the laugh (read in `start`). */
   let byBeats = false;
   /** The rest a turn of his rides on (`ridesForTest` above), and, within one step of his, the turn his slice named when the step began. */
-  const restMem = new WeakMap<World, { rest: RideSet; action: string; since: number }>();
+  // The rest itself is kept by his slice in rides.ts, where api.ts reads it too.
   let riding: RideSet | null = null;
   const start = (s: ManState, rawName: string, args: (string | number)[], T: number, world: World, ctx: Ctx, k: number, ticks?: number): void => {
     // The row he asked of the talk on this very step, for the laugh that begins with it (the record below).
@@ -487,7 +494,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const { action, variant, args: rode, actionSince, actionUntil, before: was, befores, beforesLong, lineAtStart, lineSinceAtStart } = riding;
       putSet(s, { action, variant, args: rode, actionSince, actionUntil, before: was, befores, beforesLong, lineAtStart, lineSinceAtStart });
       riding = null;
-      restMem.delete(world);
+      forgetRest(s);
     }
     // The action that was cut, for a drawer that plays whole performances (the built man): it finds the pose he
     // was in from this and `actionSince`, and keeps no history of its own (B237).
@@ -631,7 +638,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     return m;
   };
   const init = (world: World, ctx: Ctx): void => {
-    restMem.delete(world);
+    forgetRest(world.men?.[me]);
     riding = null;
     laughMem.set(world, { lastLaughRow: null, pendingLaugh: false, laughsThisNight: 0, lastLaughRowAt: new Map(), seenScriptedStarts: new Set() });
     const s = world.men[me];
@@ -647,6 +654,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     const wait = ctx.random.stream(`${ch.unit}.business`);
     s.nextBusinessAt = ticksOf(wait.range(ch.businessSeconds[0] * 0.3, ch.businessSeconds[1] * 0.6), ctx);
     if (writesPlaces) places(s, 0, world, ctx);
+    if (options.own) (s as ManState & { own?: unknown }).own = options.own(s, 0, k);
   };
 
   const step = (world: World, _inputs: Inputs, tick: number, ctx: Ctx): void => {
@@ -712,11 +720,11 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // goes on is put aside for this step, and the step reads the rest.
     riding = null;
     {
-      const kept = restMem.get(world);
-      if (kept && (kept.action !== s.action || kept.since !== s.actionSince)) restMem.delete(world);
+      const kept = keptRest(s);
+      if (kept && (kept.action !== s.action || kept.since !== s.actionSince)) forgetRest(s);
       else if (kept && T >= s.actionUntil) {
         putSet(s, kept.rest);
-        restMem.delete(world);
+        forgetRest(s);
       } else if (kept) {
         riding = takeSet(s);
         putSet(s, kept.rest);
@@ -947,7 +955,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const tail = whole > T ? { ...takeSet(s), actionUntil: whole } : null;
       start(s, "idle", [], T, world, ctx, k);
       if (tail !== null && s.action === "idle") {
-        restMem.set(world, { rest: takeSet(s), action: String(tail.action), since: Number(tail.actionSince) });
+        keepRest(s, takeSet(s), String(tail.action), Number(tail.actionSince));
         riding = tail;
       }
     }
@@ -1073,6 +1081,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // His places are written while he acts and while he settles after; a man who only idles keeps the ones
     // of his settled pose (his idle life moves them no more than IDLE_PLACES_WITHIN_M), so a night nobody draws is cheap to step.
     if (writesPlaces && (s.action !== "idle" || T - s.actionSince <= ticksOf(PLACES_SETTLE_SECONDS, ctx) || s.head === undefined)) places(s, T, world, ctx);
+    // His own things' places for what is drawn of him on this step (the option `own`).
+    if (options.own) (s as ManState & { own?: unknown }).own = options.own(s, T, k);
     // He rides his rest (`ridesForTest` above). Nothing of his began on this step: the turn he was in goes on.
     // Else a turn asked for on this step begins, in his rest alone: nothing of his going, nothing of the
     // game's waiting on him. His rest is kept as it stands, and what the game reads of him (`busyUntil`, the
@@ -1087,7 +1097,7 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       start(s, asked.action, asked.args ?? [], T, world, ctx, k);
       s.busyUntil = busy;
       if (engine !== undefined) (s as { engineUntil?: number }).engineUntil = engine;
-      if (safeActionOf(s.action).inRest && s.actionSince === T) restMem.set(world, { rest, action: s.action, since: T });
+      if (safeActionOf(s.action).inRest && s.actionSince === T) keepRest(s, rest, s.action, T);
     }
   };
 

@@ -8,6 +8,7 @@
 //   5. the shoulders by face.shoulders.yaw and the chest by face.breath, on top of the performance
 // The pose is a function of world.men.Sal, the seed and the tick alone: it changes only on a puppet step
 // (the face on its own step), so frames may be drawn in any order and twice.
+import { markPainter } from "../../men/marks";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { ShopServe, Thing } from "../../../core/world";
@@ -1327,12 +1328,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const LAUGH_ACTS: ReadonlySet<string> = new Set(Object.entries(ACT_OF_LINE).filter(([, action]) => action === "laugh").map(([line]) => `sal.act.${line}.1`));
   const isLaughClip = (name: string): boolean => name.startsWith(LAUGH_CLIPS) || LAUGH_ACTS.has(name);
   let laughOverBody: LaughOverBody | null | undefined = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
+  const marks = markPainter(root, "Sal");
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawOptions = {}): Shown => {
     if (disposed) return DISPOSED_SHOWN;
     const safeTick = Number.isFinite(tick) ? Math.max(-1_000_000, Math.min(1_000_000_000, tick)) : 0;
     const faceShift = safeTick > MAX_FACE_TICK ? Math.floor(safeTick / MAX_FACE_TICK) * MAX_FACE_TICK : 0;
     const faceTick = Math.max(0, safeTick - faceShift);
     const safeWorld = sanitizeWorld(world);
+    // What the shop's things have left on him (frost, soot, wet): laid on his materials, nothing else read or moved.
+    marks.paint(world as never, tick, c);
     // His face's row (src/scenes/men/facerow.ts; the lead's B2279 (2)): taken up on the tick his step first reads
     // it, up to 3 ticks before his body's puppet step. `safeWorld` stays his body's; only the face player reads this.
     const rowWorld = faceRowWorld(safeWorld, "Sal");

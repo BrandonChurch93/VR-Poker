@@ -1,6 +1,7 @@
 // THE BUILT DONNIE, JOINED: his body GLB (with skeleton, seated/table actions, and Phase 4 clean clay
 // stand-in head mounted on `donnie_head_mount`), posed deterministically for any tick.
 // Three.js with no browser-only drawing so both the app and Node tests run it directly.
+import { markPainter } from "../../men/marks";
 import { lookTickBefore, makeReach, type Reach, type Reached, type ThingsOf } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
@@ -260,9 +261,12 @@ export const joinDonnie = (options: JoinDonnieOptions): BuiltDonnie => {
   // any draw, and a step's turns the first time a draw lays that step (src/scenes/men/laughover.ts).
   const laughOverBody: LaughOverBody | null = makeLaughOver({ root, bones }, pose, new Map([...clips].filter(([n]) => isLaughClip(n)).map(([n, cl]) => [n, cl.steps])), { name: HOME_PERFORMANCE, step: 0 });
 
+  const marks = markPainter(root, "Donnie");
   const drawAt = (world: Readonly<FaceWorld>, tick: number, o: DrawDonnieOptions = {}): ShownDonnie => {
     const s = world.men.Donnie;
     const rowWorld = faceRowWorld(world, "Donnie");
+    // What the shop's things have left on him (frost, soot, wet): laid on his materials, nothing else read or moved.
+    marks.paint(world as never, tick, c);
     const order: string[] = [];
     const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
 

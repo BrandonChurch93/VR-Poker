@@ -2,6 +2,7 @@
 // head hung on `vince_head_mount` with the faces' reader driving its shapes, its eyes and the turn of `neck` and
 // `head` (the lead's ruling B480). Joined without a head (a test of the body alone), the body's stand-in ovoid stays.
 // three.js and no drawing: both browser and Node tests run it.
+import { markPainter } from "../../men/marks";
 import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
 import * as THREE from "three";
 import { clockNumbers, type ShowcaseConfig, type Tier } from "../../../core/config";
@@ -265,9 +266,12 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
   // His hand kept out of the table on the steps of a clip whose file has it in it (src/scenes/men/tableguard.ts; B8024 (4)(i)).
   const guard = makeGuard({ root, bones }, clips);
 
+  const marks = markPainter(root, "Vince");
   const drawAt = (world: Readonly<World>, tick: number, o: DrawOptions = {}): Shown => {
     const s = world.men.Vince;
     const rowWorld = faceRowWorld(world, "Vince");
+    // What the shop's things have left on him (frost, soot, wet): laid on his materials, nothing else read or moved.
+    marks.paint(world as never, tick, c);
     const order: string[] = [];
     const now: Now = o.play ? { name: o.play.name, step: o.play.step, as: "PLAYS" } : performanceAt(s, tick, k, names);
 
