@@ -249,3 +249,7 @@
 
 ## 6:54 PM Dec 15: n40 run
 - MEASURED: n40 6f608b00b99e: files 124, exit 0 121; tests passed 779, failed 5, skipped 0, todo 0, expected fail 30; red files so far: men.pacestep scene.donnie.mouth-inside scene.sal.b2701-iris-lower-arc.browser 
+
+## 7:11 PM Dec 15: n40 run
+- MEASURED: n40 6f608b00b99e: files 152, exit 0 147; tests passed 943, failed 7, skipped 0, todo 0, expected fail 32; red files so far: men.pacestep scene.donnie.mouth-inside scene.sal.b2701-iris-lower-arc.browser scene.sal.eyewhite-film.browser scene.sal.lip-rim 
+- MEASURED: scene.sal.eyewhite-film.browser timed out at 180 s beside a worker; to run alone. scene.sal.b2701-iris-lower-arc.browser 2 failed by its own counts; to run on the top.
