@@ -365,3 +365,9 @@
 - A9.13, MEASURED on the stage tree with the change, seed 1, rough: show his cards plays sal.action.show-his-cards.1 steps 0 to 13 then 23 to 26 in the game's own 18 steps; cards at his left hold to +54, flat in his row +65; pot_ended still +90.
 - MEASURED: at the lay his hold is 193 mm from the nearest card; right wrist 104 mm at +126 in lean back is there before the change too (lead d72d9e47cc11).
 - Correction: mail (2023) said 1:04 AM; the clock read 1:00 AM. A headset: UNKNOWN.
+
+## 1:23 AM Dec 16: A9.13 committed on the stage tree (34441c2ae44e, not pushed until two baselines are read); B5.01 read as drawn
+- A9.13 check copy on lead c6cb36aeb53c: 7 test files pass (32 tests, 5 todo), tsc 0 lines. Stage tree: the same 5 files pass.
+- With the change on the stage tree: men.wrists60 3 of 6 red (Vince, Donnie; ante, call, idle steps) and men.headturn 1 red (3 pins moved, none over 0.30 rad). Both are running now at the parent c584f27a1338 to tell whose they are. UNKNOWN until read.
+- B5.01 as drawn, seed 1, rough, lead c6cb36aeb53c: the three extra stacks lie 620 mm from Sal's right hold; his action runs +3 to +55 (13 steps of sal.action.push-the-pot.1); his hold comes no nearer than 236 mm; the stacks then go alone to the player's pile, at rest +69.
+- The lead's B8321, B8326: H1.14 is Vince's hair, eyes off the player, after A12.04; lead's tip fetched (one ref) for check copies. A headset: UNKNOWN.
