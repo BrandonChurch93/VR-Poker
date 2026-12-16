@@ -439,3 +439,8 @@
 - MEASURED on 60f96dcea, seed 1987 rough, his first draw (tick 6437, three cards): his giver names a carry in his left hand from deck_pick to deck_hold; the cards lie in his row and are then carried 20 ticks about 200 mm from his left hold before they go to the pile. No hand of his comes within 150 mm of his row in "dealer draws".
 - In work (not offered yet): src/scenes/sal/built/discard.ts (new) and a 4-line hook in sal/built/handsteps.ts section 7; tests/men.saldiscard.test.ts. The 47-step swap-cards.1 is NOT played: his draw is 20 steps and its clock is the lead's.
 - The lead's B8505/B8517: no register change from me; Donnie's contact audit and the knock audit after this.
+
+## 4:57 AM Dec 16: Sal's discards, first try withdrawn, second in test
+- MEASURED on C, both tiers, seeds 1987 (24,200 ticks) and 2 (13,200), his 5 draws, 12 cards, as the page draws: with C's carry 240 carry ticks, 238 over 60 mm from his nearer hold (most 227.3 mm), 11 of 12 cards down after his first fresh card left.
+- First try (go on the tick his draw begins): 338.7 mm in one tick (1987, card.24@23813): the table takes a card with a hand's steps to be down at the touch. Second try (down in 12 ticks): tests/table.fansteps whole night seed 2 red, 41 steps of his cards over 30 degrees a tick. Both withdrawn.
+- Third, in test: down by the same tick as C (deck_pick, step 5), then to the pile at once, no carry. OPEN either way: his nearer hold is 219.6 to 264.6 mm from the card when it goes.
