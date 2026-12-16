@@ -10,7 +10,7 @@ import { orderChoice } from "../scenes/table/bought";
 import { BOUGHT } from "../scenes/table/kinds";
 import { placeOf } from "../sound/places";
 import { TUNING } from "../sound/tuning";
-import { capCallWhy, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS, standingOrders } from "./cap";
+import { capCallWhy, SHOP_FELT_ONLY, SHOP_FULL_PLATE_SECONDS, SHOP_WAIT_LIMIT_SECONDS, standingOrders } from "./cap";
 import { createTakeOffState, stepTakeOff, TAKE_OFF, type MayTakeOff, type TakeOffState, type TakeOffStep } from "./takeoff";
 import { plateOf, type ShopPlate } from "./plate";
 import type { HeardNoise } from "./hears";
@@ -348,7 +348,7 @@ export class ShopEngine {
   /** The cap's answer on a list: the room's, or the room's less some things (the take-off asks what its things gone would leave). */
   private capOn(list: readonly Thing[] | null, itemId: ShopItemId, headHoldsNothing = false): ReturnType<ServeCap> {
     if (!list) return { go: [], waits: false };
-    return capCallWhy(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, (gone) => {
+    const comesByFloor = (gone: readonly string[]): boolean => {
       // The table's choice is a search of the floor: asked again only when a thing has moved, come or gone.
       let sum = 0;
       let count = 0;
@@ -367,7 +367,12 @@ export class ShopEngine {
       if (this.capAsked.size >= 32) this.capAsked.clear();
       this.capAsked.set(key, byFloor);
       return byFloor;
-    });
+    };
+    const call = capCallWhy(standingOrders(list, this.roomHead, !headHoldsNothing), BOUGHT[itemId]?.count ?? 1, comesByFloor);
+    // An order that comes on the felt or not at all (cap.ts, SHOP_FELT_ONLY; B9051): the table's place for it is
+    // the floor, so it waits as for the cap's room, and nothing goes for it.
+    if (!call.waits && SHOP_FELT_ONLY.has(itemId) && comesByFloor(call.go)) return { go: [], waits: true };
+    return call;
   }
   private readonly capAsked = new Map<string, boolean>();
   /**
@@ -1696,7 +1701,9 @@ export class ShopEngine {
       gateOpen: !gate.level1TalkActive && !gate.salDealing && !gate.nightOver,
       limitTicks: secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, this.config),
       list: this.roomThings,
-      mayTakeOff: this.mayTakeOff,
+      // No standing thing of its own kind is taken off for an order that comes on the felt or not at all (B9051:
+      // a bowl with peanuts in it is not replaced by Sal's hand).
+      mayTakeOff: this.mayTakeOff !== null && next !== null && SHOP_FELT_ONLY.has(next.itemId) ? ((mayTakeOff, kind) => (list: readonly Thing[], thing: Thing) => thing.kind !== kind && mayTakeOff(list, thing))(this.mayTakeOff, BOUGHT[next.itemId]?.kind) : this.mayTakeOff,
       // B1470 (2a): asked only while a thing is named for this order and Sal has not touched it.
       roomWithoutIt: running !== null && next !== null && next.orderId === this.takeOff.forOrder && this.tick - running.since < TAKE_OFF.touchTicks && !this.capOf(next.itemId).waits,
     });

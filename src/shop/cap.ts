@@ -68,6 +68,18 @@ export const SHOP_CAP = {
   floorOrders: 3,
 } as const;
 
+/**
+ * THE ORDERS THAT COME ON THE FELT OR NOT AT ALL (the lead's B9035 and B9051, Dec 16, 2026). A bowl of peanuts is
+ * eaten from where it stands: by the floor the player takes the bowl, not a peanut. When the table's choice of a
+ * place for such an order is the floor (no listed place is clear: MEASURED, night.first seed 2, a second bowl
+ * pressed with the first standing: all 6 places blocked, no point of the player's half of the felt clear for a
+ * 0.128 m disc), the order waits as an order waits for the cap's room: unpaid, under the table, ORDERED on the
+ * card; it comes on the felt on the first tick a place is clear, and on the guard's clock it leaves with
+ * TABLE'S FULL, nothing taken (above). No standing thing of the same kind is taken off for it (engine.ts): a
+ * bowl with peanuts in it is not replaced.
+ */
+export const SHOP_FELT_ONLY: ReadonlySet<string> = new Set(["peanuts"]);
+
 /** What the rule reads of a thing: the table's own row. */
 export interface CapThing {
   readonly id: string;
