@@ -12,7 +12,8 @@ import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Thing, type Vec3, type World } from "../src/core/world";
 import { handsSystem } from "../src/hands";
 import { tablePort } from "../src/hands/table-port";
-import { HAND, gripPointOf, system } from "../src/scenes/table";
+import { HAND, gripPointOf, makeThing, system } from "../src/scenes/table";
+import { letFly } from "../src/scenes/table/things";
 import { PEANUT, mouthOf, peanutsOf } from "../src/scenes/table/peanut";
 
 const clock = clockNumbers();
@@ -243,6 +244,30 @@ describe("a peanut is a thing (B2817, 3)", () => {
       }
     }
     console.log(`MEASURED a peanut let go at rest 0.2 m over the middle of a man's glass, and 0.1 m beside:\n  ${lines.join("\n  ")}`);
+  });
+
+  it("a quarter dropped in a man's glass (the lead's B8161, the shop's ask): a landed row names the quarter and the glass, the glass counts it in data.quarters and no peanut, it has not moved, the quarter is away; let fall 0.1 m beside, no row names the glass and the quarter lies there", () => {
+    const lines: string[] = [];
+    for (const man of ["Sal", "Vince", "Donnie"] as const) {
+      for (const beside of [0, 0.1]) {
+        const n = night();
+        n.step(2);
+        const glass = thing(n, `glass.${man}`);
+        const was: Vec3 = [glass.p[0], glass.p[1], glass.p[2]];
+        const q = makeThing(n.world.things, "quarter", [glass.p[0] + beside, glass.p[1] + 0.2, glass.p[2]], { id: "bought.9.1", owner: "You", where: "air", data: { bought: "bought.9" } });
+        letFly(q, [0, 0, 0]);
+        n.rows.length = 0;
+        n.step(Math.round(2 * clock.tickHz));
+        const inGlass = n.rows.filter((r) => r.id === q.id && r.what === "landed" && r.on === glass.id);
+        lines.push(`${man}, ${beside === 0 ? "over the glass" : "0.1 m beside it"}: rows of the quarter ${n.rows.filter((r) => r.id === q.id).map((r) => `${r.what} on ${r.on}`).join(", ") || "none"}; the quarter ${q.where}; the glass counts ${String(glass.data.quarters ?? 0)}, moved ${(far(glass.p, was) * 1000).toFixed(1)} mm`);
+        expect(inGlass.length, `landed rows that name ${glass.id}`).toBe(beside === 0 ? 1 : 0);
+        expect(q.where === "away", "the quarter is away").toBe(beside === 0);
+        expect(glass.data.quarters ?? 0, "quarters the glass counts").toBe(beside === 0 ? 1 : 0);
+        expect(glass.data.peanuts ?? 0, "peanuts the glass counts").toBe(0);
+        expect(far(glass.p, was), "how far the glass moved, metres").toBeLessThan(0.001);
+      }
+    }
+    console.log(`MEASURED a quarter let fall from rest 0.2 m over the middle of a man's glass, and 0.1 m beside:\n  ${lines.join("\n  ")}`);
   });
 
   it(`eaten: a peanut in the player's hand brought to his mouth is away and counted; one held ${NOT_AT_MOUTH_M} m from his mouth is still in the hand`, () => {

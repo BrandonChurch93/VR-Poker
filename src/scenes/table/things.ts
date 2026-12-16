@@ -206,15 +206,57 @@ const ALCOVE_Z = shell.zBack - shell.wallThick - door.alcoveDepth;
 const DOOR_X0 = door.x - door.width / 2;
 const DOOR_X1 = door.x + door.width / 2;
 /** The highest top of a big thing of the room under a place, not over `under` (the same slack as movePiece's "the top there is higher"); 0 where there is none. */
-const bigTopAt = (x: number, z: number, under: number): number => {
+const bigTopAt = (x: number, z: number, under: number, r?: number, half?: number): number => {
+  let best = 0;
   for (let i = 0; i < BIG.length; i++) {
     const s = BIG[i];
     if (x < s.min[0] || x > s.max[0] || z < s.min[2] || z > s.max[2] || s.max[1] > under + SIM.eps) continue;
     // (The room's own rule; its slack is a thousandth of a millimetre, ours a tenth of that.)
     const y = restUnder([x, under + SIM.eps - 1e-6, z]).y;
-    return y > 0 ? y : 0;
+    best = y > 0 ? y : 0;
+    break;
   }
-  return 0;
+  // HELD ON AN EDGE (see heldOnEdge): the top its rim is over, where it cannot be put out of that thing's side.
+  if (r !== undefined) {
+    for (let i = 0; i < BIG.length; i++) {
+      const s = BIG[i];
+      if (s.max[1] > under + SIM.eps || s.max[1] <= best) continue;
+      if (heldOnEdge(s, x, z, r, half ?? r)) best = s.max[1];
+    }
+  }
+  return best;
+};
+/**
+ * HELD ON AN EDGE (Dec 15, 2026; MEASURED by tests/table.sim on the first try at the room's shell: a card that
+ * came down in the 42 mm between the keg behind Vince and the crates beside it was put out of the keg's side
+ * INTO the crate's, and back, and stood in one of them for three ticks). A thing over a big thing's top with
+ * its rim over the top's edge and its middle beside it is put out of that side as it comes down (roomSide).
+ * Where it cannot be, because another big thing that rises over that top, or the room's shell, stands where
+ * it would be put, it does not come down past the top: it lies on it by its rim, against the other. So a
+ * thing too wide for a gap lies across it and a thing that fits falls in. True for such a place.
+ */
+const heldOnEdge = (s: (typeof BIG)[number], x: number, z: number, r: number, half: number): boolean => {
+  const qx = x < s.min[0] ? s.min[0] : x > s.max[0] ? s.max[0] : x;
+  const qz = z < s.min[2] ? s.min[2] : z > s.max[2] ? s.max[2] : z;
+  const ex = x - qx;
+  const ez = z - qz;
+  const d = hyp2(ex, ez);
+  if (!(d > 1e-9) || d >= r) return false;
+  // Where it would be put: out of the side, its rim at the edge.
+  const cx = qx + (ex / d) * r;
+  const cz = qz + (ez / d) * r;
+  if (cx - r < ROOM.x0 || cx + r > ROOM.x1 || cz - r < ROOM.z0 || cz + r > ROOM.z1) {
+    const stop = stopAtSolids([cx, s.max[1] + r, cz], r);
+    if (hyp2(stop.p[0] - cx, stop.p[2] - cz) > 1e-6) return true;
+  }
+  for (let i = 0; i < BIG.length; i++) {
+    const b = BIG[i];
+    if (b === s || !(b.max[1] > s.max[1] + SIM.eps) || !(b.min[1] < s.max[1] + 2 * half - SIM.eps)) continue;
+    const bx = cx < b.min[0] ? b.min[0] : cx > b.max[0] ? b.max[0] : cx;
+    const bz = cz < b.min[2] ? b.min[2] : cz > b.max[2] ? b.max[2] : cz;
+    if (hyp2(cx - bx, cz - bz) < r - 1e-6) return true;
+  }
+  return false;
 };
 /** The ceiling over a place: the room's, the doorway's head under the back wall, the alcove's behind it. */
 const ceilingAt = (z: number, r: number): number => (z - r >= ROOM.z0 ? ROOM.ceiling : z + r > ROOM.z0 - shell.wallThick ? door.height : door.alcoveHigh);
@@ -261,6 +303,8 @@ const roomSide = (x: number, z: number, r: number, under: number, half: number, 
         if (nx >= s.min[0] && nx <= s.max[0] && nz >= s.min[2] && nz <= s.max[2]) continue;
         const over = lo - s.max[1];
         if (!(dy < 0) || over >= 2 * r) continue;
+        // (Held on that edge where it cannot be put out of the side: it comes down ON the top, groundAt.)
+        if (heldOnEdge(s, nx, nz, r, half)) continue;
         if (over > 0) reach = r - over / 2;
       }
       const qx = nx < s.min[0] ? s.min[0] : nx > s.max[0] ? s.max[0] : nx;
@@ -295,22 +339,22 @@ const roomSide = (x: number, z: number, r: number, under: number, half: number, 
   return true;
 };
 /** The top of whatever solid lies under a place seen from above; with `under` given, a big thing of the room's too (see THE ROOM'S OWN SOLIDS). */
-export const groundAt = (x: number, z: number, under?: number): Ground => {
+export const groundAt = (x: number, z: number, under?: number, r?: number, half?: number): Ground => {
   const d = hyp2(x, z);
   if (d <= TABLE.feltRadius) return { y: TABLE.feltY, name: "felt" };
   if (d <= TABLE.radius) return { y: TABLE.feltY + TABLE.railRise, name: "rail" };
   if (inBox(SIDE_TABLE, x, z)) return { y: SIDE_TABLE.top, name: "side table" };
   if (inBox(CRATE, x, z)) return { y: CRATE.top, name: "crate" };
-  return { y: under === undefined ? 0 : bigTopAt(x, z, under), name: "floor" };
+  return { y: under === undefined ? 0 : bigTopAt(x, z, under, r, half), name: "floor" };
 };
 /** groundAt's height alone, with nothing made: for the pile rule, which asks on every tick for every thing near a move, and for letgo.ts's standingFor, which asks for every flat thing on the table. */
-export const groundYAt = (x: number, z: number, under?: number): number => {
+export const groundYAt = (x: number, z: number, under?: number, r?: number, half?: number): number => {
   const d = hyp2(x, z);
   if (d <= TABLE.feltRadius) return TABLE.feltY;
   if (d <= TABLE.radius) return TABLE.feltY + TABLE.railRise;
   if (inBox(SIDE_TABLE, x, z)) return SIDE_TABLE.top;
   if (inBox(CRATE, x, z)) return CRATE.top;
-  return under === undefined ? 0 : bigTopAt(x, z, under);
+  return under === undefined ? 0 : bigTopAt(x, z, under, r, half);
 };
 export const MEN_SOLIDS = (["Sal", "Vince", "Donnie"] as const).map((name) => ({ name, x: SEATS[name].at[0], z: SEATS[name].at[1], r: SEATS[name].solidRadius }));
 
@@ -842,7 +886,7 @@ const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: 
     top = gTop;
     pileThing = g;
   }
-  return Math.max(0, top - groundYAt(x, z, top));
+  return Math.max(0, top - groundYAt(x, z, top, radiusOf(self), halfOf(self)));
 };
 const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, z: number): number => {
   if (nearOf !== null && self === nearOf && list === nearFrom && Number.isFinite(x) && Number.isFinite(z)) return pileAhead(list, self, x, y, z);
@@ -888,7 +932,7 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
     }
     if (holdsUnder(self, selfPot, g, x, z, kind)) { top = gTop; pileThing = g; }
   }
-  return Math.max(0, top - groundYAt(x, z, top));
+  return Math.max(0, top - groundYAt(x, z, top, radiusOf(self), halfOf(self)));
 };
 /** Lays every flat thing at rest again by the rule, lowest first, until nothing moves: for a table that was set by hand. */
 export const settlePiles = (things: ThingsSlice): void => {
@@ -903,7 +947,7 @@ export const settlePiles = (things: ThingsSlice): void => {
   }
 };
 /** The height a thing's underside rests at, where it is now, with no card under it read (the step's own number). */
-const restOf = (list: readonly Thing[], t: Thing): number => groundYAt(t.p[0], t.p[2], t.p[1] - halfOf(t)) + pileUnder(list, t);
+const restOf = (list: readonly Thing[], t: Thing): number => groundYAt(t.p[0], t.p[2], t.p[1] - halfOf(t), radiusOf(t), halfOf(t)) + pileUnder(list, t);
 /** The height a thing's underside rests at, where it is now: with what a low card under it holds it up by (`liftOverCard`). */
 export const supportOf = (list: readonly Thing[], t: Thing): number => restOf(list, t) + upOf(t);
 
@@ -1654,7 +1698,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
   }
 
   // Up and down: never lower than the top under its middle.
-  let ground = groundAt(x, z, under);
+  let ground = groundAt(x, z, under, r, half);
   let top = ground.y;
   if (under < top - SIM.eps) {
     // The top there is higher than it is: it may not go there. It stays where it was, seen from above.
@@ -1662,7 +1706,7 @@ const movePiece = (things: ThingsSlice, t: Thing, dx: number, dy: number, dz: nu
     z = pz;
     t.v[0] = 0;
     t.v[2] = 0;
-    ground = groundAt(x, z, under);
+    ground = groundAt(x, z, under, r, half);
     top = ground.y;
   }
   t.p[0] = x;
@@ -2243,7 +2287,7 @@ const heldUpStill = (list: readonly Thing[], t: Thing): boolean => {
   if (now === 0) {
     const pile = pileUnder(list, t);
     const g = pileThing;
-    if (g && pile > 0 && Math.abs(under - (groundYAt(t.p[0], t.p[2], under) + pile)) <= SIM.eps) now = upOf(g);
+    if (g && pile > 0 && Math.abs(under - (groundYAt(t.p[0], t.p[2], under, radiusOf(t), halfOf(t)) + pile)) <= SIM.eps) now = upOf(g);
   }
   return Math.abs(now - up) <= 1e-9;
 };
@@ -2259,7 +2303,7 @@ const liftOverCard = (list: readonly Thing[], stepped: readonly Thing[]): void =
     if (up === 0 && deep < 32) {
       const pile = pileUnder(list, t);
       const g = pileThing;
-      if (g && pile > 0 && Math.abs(t.p[1] - halfOf(t) - (groundYAt(t.p[0], t.p[2], t.p[1] - halfOf(t)) + pile)) <= SIM.eps) up = stepped.includes(g) ? liftOf(g, deep + 1) : upOf(g);
+      if (g && pile > 0 && Math.abs(t.p[1] - halfOf(t) - (groundYAt(t.p[0], t.p[2], t.p[1] - halfOf(t), radiusOf(t), halfOf(t)) + pile)) <= SIM.eps) up = stepped.includes(g) ? liftOf(g, deep + 1) : upOf(g);
     }
     found.set(t, up);
     return up;
