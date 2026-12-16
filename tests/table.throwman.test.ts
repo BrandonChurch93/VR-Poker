@@ -10,7 +10,7 @@ import { describe, expect, it } from "vitest";
 import { clockNumbers, config } from "../src/core/config";
 import { createRandom } from "../src/core/random";
 import { emptyWorld, stillInputs, type Ctx, type Quat, type Thing, type Vec3, type World } from "../src/core/world";
-import { FAN_ID, HAND, SEATS, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, kindOf, makeThing, spotOf, system } from "../src/scenes/table";
+import { FAN_ID, HAND, ROOM, SEATS, SEAT_NAMES, TABLE, cardOfThing, dealHands, deckCards, kindOf, makeThing, spotOf, system } from "../src/scenes/table";
 import type { Card, SeatName } from "../src/game/events";
 import { halfOf, headsOf, keepOut, letFly, radiusOf } from "../src/scenes/table/things";
 import { qAxis, qMul } from "../src/scenes/table/kinds";
@@ -315,6 +315,10 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
       const x0 = SEAT[0] + ix * 0.07;
       const z0 = SEAT[1] + iz * 0.07;
       const t = makeThing(world.things, kind, [x0, 2.0, z0], { id: "fall.1", owner: "You" });
+      // RESTATED Dec 15, 2026 (the lead's B8140: the walls are the room's own shell, the left wall 0.44 m behind
+      // Vince's seat's axis; the stand-in's stood 1.14 m behind it). A place where the thing would be made with
+      // its rim in the left wall is no place to let it fall from: left out, and so not counted in `falls`.
+      if (x0 - radiusOf(t) < ROOM.x0 + 0.001) continue;
       letFly(t, [0, 0, 0]);
       falls++;
       const r = radiusOf(t);
@@ -544,6 +548,23 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
   // "Behind": not where `keepOut` alone puts it for the hand's place on that tick (where it was put before the
   // going round). "Clear": the hand's own place is in no solid on that tick.
   /** The camera is taken over the felt and carried through the middle of the drawn head (or through `via`) and `past` on, `speed` a tick, then 60 ticks at rest. */
+  /**
+   * RESTATED Dec 15, 2026 (the lead's B8140: the walls are the room's own shell). The hand goes on past him no
+   * farther than where what it holds would have its rim (`clear` from its middle) at a wall: the left wall is
+   * 0.44 m behind Vince's seat's axis, so "1.0 m on past" his head was a hand 0.56 m inside the wall, and the
+   * thing, kept in the room, was that far from the hand by the wall's doing and not his head's. Before, with the
+   * stand-in's wall 1.14 m behind him, the whole 1.0 m was in the room.
+   */
+  const pastInRoom = (from: Vec3, via: Vec3, past: number, clear: number): number => {
+    const len = far3(from, via);
+    let most = past;
+    for (const [k, lo, hi] of [[0, ROOM.x0 + clear, ROOM.x1 - clear], [2, ROOM.z0 + clear, ROOM.z1 - clear]] as const) {
+      const way = (via[k] - from[k]) / len;
+      if (way < -1e-9) most = Math.min(most, Math.max(0, (lo - via[k]) / way));
+      if (way > 1e-9) most = Math.min(most, Math.max(0, (hi - via[k]) / way));
+    }
+    return most;
+  };
   const carriedPast = (d: Drawn, speed: number, past: number, via: Vec3 = d.p) => {
     const kind = "camera";
     const world: World = emptyWorld(config, config.seed);
@@ -568,6 +589,7 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     };
     const from = OVER_FELT;
     const len = far3(from, via);
+    past = pastInRoom(from, via, past, radiusOf(t) + 0.01);
     const to: Vec3 = [via[0] + ((via[0] - from[0]) * past) / len, via[1] + ((via[1] - from[1]) * past) / len, via[2] + ((via[2] - from[2]) * past) / len];
     hand(from);
     world.hands.right.pinch = 1;
@@ -808,6 +830,8 @@ describe("a man's head is his drawn head (B2948, B2950 (2))", () => {
     const sat = cards.map((t): Vec3 => [t.p[0] - from[0], t.p[1] - from[1], t.p[2] - from[2]]);
     const mid = Math.floor(cards.length / 2);
     const len = far3(from, via);
+    // (RESTATED Dec 15, 2026, as carriedPast is: see `pastInRoom`. The fan's rim: its farthest card's, from the hand.)
+    past = pastInRoom(from, via, past, Math.max(...sat.map((off, k) => Math.hypot(off[0], off[2]) + radiusOf(cards[k]))) + 0.01);
     const to: Vec3 = [via[0] + ((via[0] - from[0]) * past) / len, via[1] + ((via[1] - from[1]) * past) / len, via[2] + ((via[2] - from[2]) * past) / len];
     const n = Math.max(1, Math.ceil(far3(from, to) / speed));
     const inv: Quat = [-d.q[0], -d.q[1], -d.q[2], d.q[3]];

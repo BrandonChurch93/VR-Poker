@@ -42,6 +42,7 @@ import {
   thingById,
   undersideOf,
 } from "../src/scenes/table";
+import { door, shell } from "../src/scenes/room/layout";
 
 const clock = clockNumbers();
 
@@ -82,7 +83,12 @@ const scanWorldViolations = (world: World, label: string, out: string[], limit =
 
     const r = radiusOf(t);
     const half = halfOf(t);
-    if (t.p[0] < ROOM.x0 - 1e-4 || t.p[0] > ROOM.x1 + 1e-4 || t.p[2] < ROOM.z0 - 1e-4 || t.p[2] > ROOM.z1 + 1e-4 || t.p[1] + half > ROOM.ceiling + 1e-4 || t.p[1] - half < -1e-4) {
+    // RESTATED Dec 15, 2026 (the lead's B8140: the table's walls are the room's own shell). The room's air is
+    // ROOM's box and, through the beads in the back wall, the doorway and the alcove behind it (the room's
+    // layout.ts: "things thrown through the beads stay in it"): a thing there is in the room. Before: the box alone.
+    const outOfBox = t.p[0] < ROOM.x0 - 1e-4 || t.p[0] > ROOM.x1 + 1e-4 || t.p[2] < ROOM.z0 - 1e-4 || t.p[2] > ROOM.z1 + 1e-4 || t.p[1] + half > ROOM.ceiling + 1e-4;
+    const behindBeads = t.p[2] < ROOM.z0 && t.p[2] >= ROOM.z0 - shell.wallThick - door.alcoveDepth - 1e-4 && t.p[0] >= door.x - door.width / 2 - 1e-4 && t.p[0] <= door.x + door.width / 2 + door.alcoveWiderRight + 1e-4 && t.p[1] + half <= door.alcoveHigh + 1e-4;
+    if ((outOfBox && !behindBeads) || t.p[1] - half < -1e-4) {
       out.push(`${label}: ${t.id} out of room bounds at [${t.p.map((n) => n.toFixed(4)).join(", ")}]`);
       if (out.length >= limit) return;
     }

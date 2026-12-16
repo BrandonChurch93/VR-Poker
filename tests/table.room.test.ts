@@ -88,7 +88,9 @@ describe("the table's walls are the room's shell (B8140)", () => {
     expect(deepest - r, "never past the alcove's back").toBeGreaterThan(back - 1e-6);
     const hit = n.rows.find((h) => h.id === t.id && h.what === "hit" && h.on === "wall");
     expect(hit, "a hit row on the alcove's back").toBeDefined();
-    expect(Math.abs(hit!.at[2] - r - back) * 1000).toBeLessThan(1);
+    expect((deepest - r - back) * 1000, "its rim off the alcove's back at its deepest, mm").toBeLessThan(1);
+    // (The row's place stays in the room's box, clampInRoom: what happens behind the beads is said at the back wall's face.)
+    expect(hit!.at[2]).toBe(shell.zBack);
     expect(n.inside).toEqual([]);
     expect(t.asleep && t.where === "floor").toBe(true);
     console.log(`MEASURED the beads: deepest z ${deepest.toFixed(3)} (the alcove's back ${back.toFixed(2)}), hit on tick ${hit!.tick} at ${hit!.speed.toFixed(2)} m/s; lies at (${t.p.map((x) => x.toFixed(3)).join(", ")})`);

@@ -68,16 +68,15 @@ export const SIM = {
   letGoSpeed: 3.3,
 } as const;
 
-/** Clamps a 3D point to finite coordinates inside the room bounds (`ROOM`, and the alcove behind the beads), for safe spatial audio & event placement. */
+/** Clamps a 3D point to finite coordinates inside the room bounds (`ROOM`), for safe spatial audio & event placement. */
 export const clampInRoom = (at: Vec3): Vec3 => {
   const rx = Array.isArray(at) ? at[0] : NaN;
   const ry = Array.isArray(at) ? at[1] : NaN;
   const rz = Array.isArray(at) ? at[2] : NaN;
   const x = Number.isFinite(rx) ? Math.min(ROOM.x1, Math.max(ROOM.x0, rx)) : (rx === Infinity ? ROOM.x1 : rx === -Infinity ? ROOM.x0 : 0);
   const y = Number.isFinite(ry) ? Math.min(ROOM.ceiling, Math.max(0, ry)) : (ry === Infinity ? ROOM.ceiling : ry === -Infinity ? 0 : TABLE.feltY);
-  // (Behind the beads the room goes on to the alcove's back: a thing that lands there is said there.)
-  const back = x >= DOOR_X0 && x <= DOOR_X1 + door.alcoveWiderRight ? ALCOVE_Z : ROOM.z0;
-  const z = Number.isFinite(rz) ? Math.min(ROOM.z1, Math.max(back, rz)) : (rz === Infinity ? ROOM.z1 : rz === -Infinity ? ROOM.z0 : 0);
+  // (What a thing does in the doorway or behind the beads is said at the back wall's own face: the row's place stays in the room's box.)
+  const z = Number.isFinite(rz) ? Math.min(ROOM.z1, Math.max(ROOM.z0, rz)) : (rz === Infinity ? ROOM.z1 : rz === -Infinity ? ROOM.z0 : 0);
   return [x, y, z];
 };
 
@@ -1036,6 +1035,11 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
       x = Math.min(ROOM.x1 - radius, Math.max(ROOM.x0 + radius, x));
       z = Math.min(ROOM.z1 - radius, Math.max(ROOM.z0 + radius, z));
     }
+  }
+  // Nor in a big thing of the room's (a man's hand that carries a thing past his kegs; a hand given a place of no number): out of its side.
+  if (roomSide(x, z, radius, y - half, half, 0)) {
+    x = ROOM_OUT[0];
+    z = ROOM_OUT[1];
   }
   const cx = x;
   const cz = z;
