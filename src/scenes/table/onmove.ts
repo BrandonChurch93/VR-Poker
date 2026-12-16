@@ -1064,8 +1064,17 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<str
   // tests/table.rollbreak case 2, stack.You.19 at +55: 82.0 mm from the tick before (the bar is 60). So what it
   // was held up by is given back over the ticks after, no more in a tick than leaves its whole step under
   // `OVER.stepM` (`CHANGE_FALL`). Read tick by tick from its let go: a way of some 16 ticks, once a roll.
-  if (at.part === "goes" && t.kind === "stack" && move.kind === "change_out" && !bare) {
-    const mates = changeMatesUnder(list, t);
+  // THE STACKS OF A PUSH OUT OF A MAN'S OWN BREAK ARE A PILLAR IN HIS GRIP TOO (the lead's B9080, Dec 16, 2026: "clear
+  // the live 21 post-release pair-ticks at 32349-55 ... No threshold changes"). He lets the push's stacks go on one
+  // tick from one place, the lying one the lowest (nth 0) and the ones out of his roll over it, and each went on at
+  // the height its own way asks. MEASURED before (the wrist's builder's rows, night.first seed 2, his 04e8d43407 on
+  // b39cfc87c3, Vince's raise let go on tick 32348, both tiers): 21 stack-pair ticks one in another on 32349 to
+  // 32355 among stack.Vince.1, .15, .16, .17 (on 32349 .16 at 757.8 mm and .17 at 762.9 mm, 5.1 mm apart, 6.0 mm
+  // thick); in a made world with a made-up giver (tests/table.ownbreak) 9. The same rule as the change's, for the
+  // lower ones of its own push (`ownPushMatesUnder`), and the fall of `CHANGE_FALL` for all of them (none goes to a pile).
+  const ownPush = t.kind === "stack" && typeof t.data.mvOwn === "number" && move.kind !== "change_out" && move.kind !== "roll_in";
+  if (at.part === "goes" && t.kind === "stack" && (move.kind === "change_out" || ownPush) && !bare) {
+    const mates = ownPush ? ownPushMatesUnder(list, t) : changeMatesUnder(list, t);
     if (mates.length > 0) {
       const seen = memo ?? new Map<string, DrawnOnMove | null>();
       const size = kindOf(t.kind).size;
@@ -1127,6 +1136,21 @@ const changeMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =
         g !== t &&
         g.kind === "stack" &&
         g.data.mvKind === "change_out" &&
+        g.data.mvSeat === t.data.mvSeat &&
+        g.data.mvFirst === t.data.mvFirst &&
+        Number(g.data.mvNth) < Number(t.data.mvNth),
+    )
+    .sort((a2, b2) => Number(a2.data.mvNth) - Number(b2.data.mvNth));
+/** The stacks of the same push out of a man's own break (handsteps.ts, `ownBreak`) that were lower than `t` in his grip (a lower nth), lowest first. */
+const ownPushMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =>
+  list
+    .filter(
+      (g) =>
+        !!g &&
+        g !== t &&
+        g.kind === "stack" &&
+        g.data.mvOwn === t.data.mvOwn &&
+        g.data.mvKind === t.data.mvKind &&
         g.data.mvSeat === t.data.mvSeat &&
         g.data.mvFirst === t.data.mvFirst &&
         Number(g.data.mvNth) < Number(t.data.mvNth),
