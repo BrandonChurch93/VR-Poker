@@ -846,7 +846,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       readPushPairs();
       pushNow.length = 0;
       const gs = [...pushPairs.values()];
-      const bad = gs.filter((g) => g.after > 0 || g.grip > 0 || g.before > 0);
+      // (The pushes with stacks off the rail are printed first, with or without pairs; then the others with pairs.)
+      const bad = [...gs.filter((g) => g.rail.size > 0), ...gs.filter((g) => g.rail.size === 0 && (g.after > 0 || g.grip > 0 || g.before > 0))];
       for (const g of bad.slice(0, SAY)) console.log(`AWARDRIDE PUSH PAIRS ${g.man} ${g.kind} sent ${g.sent}: stacks ${g.ids.size}, off the rail ${g.rail.size}; first let go ${g.letGo < 0 ? "-" : `+${g.letGo - g.sent}`}; stack-pair ticks one in another: before a touch ${g.before}, both in his grip ${g.grip}, FROM THE LET GO ON ${g.after}${g.after ? ` (+${g.afterFirst - g.sent} to +${g.afterLast - g.sent}, most ${g.deepMm.toFixed(1)} mm deep): ${g.say.join("; ")}` : ""}`);
       const sum = (f: (g: (typeof gs)[number]) => number) => gs.reduce((n, g) => n + f(g), 0);
       console.log(`AWARDRIDE PUSH PAIRS (DIAGNOSTIC, printed only, not asked): pushes read ${gs.length}, with stacks off the rail ${gs.filter((g) => g.rail.size > 0).length}; stack-pair ticks read ${sum((g) => g.read)}; one in another: before a touch ${sum((g) => g.before)}, both in his grip ${sum((g) => g.grip)}, from the let go on ${sum((g) => g.after)} in ${gs.filter((g) => g.after > 0).length} pushes (of them with stacks off the rail ${gs.filter((g) => g.after > 0 && g.rail.size > 0).length})`);
