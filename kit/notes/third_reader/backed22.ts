@@ -250,11 +250,11 @@ const main = async () => {
     return { above, mouth, top, name };
   };
 
-  type Stat = { kind: Kind; begunIn: Record<string, number>; ticks: number; soloTicks: number; onDiffers: number; offStillMoves: number; zeroNotOff: number; zeroDiffers: number; over: number; mouth: number; notAlone: number; peak: number; shape: string; byHand: boolean };
+  type Stat = { kind: Kind; begunIn: Record<string, number>; ticks: number; soloTicks: number; onDiffers: number; offStillMoves: number; zeroNotOff: number; zeroDiffers: number; over: number; mouth: number; notAlone: number; faceDiffers: number; actNamed: number; actOther: number; actNone: number; actOffNamed: number; peak: number; shape: string; byHand: boolean };
   const played: Record<string, Stat> = {};
   const handMade: Record<string, Stat> = {};
   let stats = played;
-  const stat = (id: string, kind: Kind): Stat => (stats[id] ??= { kind, begunIn: {}, ticks: 0, soloTicks: 0, onDiffers: 0, offStillMoves: 0, zeroNotOff: 0, zeroDiffers: 0, over: 0, mouth: 0, notAlone: 0, peak: 0, shape: "", byHand: false });
+  const stat = (id: string, kind: Kind): Stat => (stats[id] ??= { kind, begunIn: {}, ticks: 0, soloTicks: 0, onDiffers: 0, offStillMoves: 0, zeroNotOff: 0, zeroDiffers: 0, over: 0, mouth: 0, notAlone: 0, faceDiffers: 0, actNamed: 0, actOther: 0, actNone: 0, actOffNamed: 0, peak: 0, shape: "", byHand: false });
   const last: Record<string, number> = {};
   let aloneChecks = 0;
   const measure = (world: any, tick: number, run: string, byHand = false): void => {
@@ -298,6 +298,14 @@ const main = async () => {
         for (const y of on) if (y.id !== x.id && y.kind !== x.kind && !same(y.out, offOn.find((z) => z.id === y.id)?.out)) st.notAlone++;
         const d = diff(all, off, man);
         if (d.above || (x.kind === "body" && !same(x.out, mine?.out))) st.onDiffers++;
+        // The face the page draws (faceAt, the men's own call): its shapes above the mouth with the file and
+        // without, and the one id its `act` names (src/faces/face.ts: the seven, then a witness, then a body
+        // act; the others' curves are still added). With the file off the face must not name it.
+        if (d.above) st.faceDiffers++;
+        if (all.act?.id === x.id) st.actNamed++;
+        else if (all.act) st.actOther++;
+        else if (x.out) st.actNone++;
+        if (off.act?.id === x.id) st.actOffNamed++;
         if (x.kind !== "body" && d.mouth) st.mouth++;
         if (d.top > st.peak) (st.peak = d.top), (st.shape = d.name);
         hold({ zero: x.id });
@@ -365,7 +373,7 @@ const main = async () => {
 
   // ---- the answer, by id
   const cues: Record<string, string[]> = { natural: [], "natural, the player waited for": [], "a real hit made by scripted hands": [], "by hand": [], none: [] };
-  const rows: string[] = ["id\tman\tkind\tcue\tbegun on plain nights\tbegun with the player waited for\tbegun under scripted hands\tloaded from\theld at the button\theld when the later share is refused\tthe drawer's own object\tfile held\tbegun\tticks on\talone on\tALL differs from OFF\tmoves with its file OFF\tZERO differs from OFF\tALL differs from ZERO\tover the file\tmouth\tnot alone\tpeak\tshape\tworld\tfile-backed\twhy not"];
+  const rows: string[] = ["id\tman\tkind\tcue\tbegun on plain nights\tbegun with the player waited for\tbegun under scripted hands\tloaded from\theld at the button\theld when the later share is refused\tthe drawer's own object\tfile held\tbegun\tticks on\talone on\tALL differs from OFF\tmoves with its file OFF\tZERO differs from OFF\tALL differs from ZERO\tover the file\tmouth\tnot alone\tpeak\tshape\tworld\tfile-backed\twhy not\tface differs above the mouth\tFace.act names it\tFace.act names another\tFace.act names none\tFace.act names it with its file OFF"];
   const answer: Record<string, any> = {};
   const notBacked: string[] = [];
   for (const id of ALL22) {
@@ -382,6 +390,9 @@ const main = async () => {
     if (!st || st.ticks === 0) why.push(kindOf(id) === "body" && !bodyActAt ? "no selector in the tree names it (no bodyActAt found)" : "its selector named it on no tick of any world");
     if (st && st.ticks > 0) {
       if (held[id] && st.onDiffers === 0) why.push("on no tick does ALL differ from OFF");
+      if (held[id] && st.faceDiffers === 0) why.push("on no tick does the drawn face differ above the mouth between ALL and OFF");
+      if (st.actNone > 0) why.push(`the face names no act on ${st.actNone} ticks its selector answered`);
+      if (st.actOffNamed > 0) why.push(`the face names it on ${st.actOffNamed} ticks with its file OFF`);
       if (st.offStillMoves > 0) why.push(`it moves on ${st.offStillMoves} ticks with no file of its own held`);
       if (st.zeroNotOff > 0) why.push(`ZERO differs from OFF on ${st.zeroNotOff} ticks: something is added that is not the file's`);
       if (held[id] && st.zeroDiffers === 0) why.push("on no tick does ALL differ from ZERO");
@@ -402,7 +413,7 @@ const main = async () => {
     const ok = why.length === 0;
     if (!ok && ASKED.includes(id)) notBacked.push(id);
     answer[id] = { man: manOf(id), kind: kindOf(id), cue, begunOnPlainNights: natural, begunWithThePlayerWaitedFor: idleBegun, begunUnderScriptedHands: scripted, whereBegun, file: facts[id], loadedFrom: whereOf(id), theDrawersOwnObject: drawn[id], held: !!held[id], fileBacked: ok, whyNot: why, byHand: st?.byHand ?? false, ...(st ?? {}) };
-    rows.push([id, manOf(id), kindOf(id), cue, natural, idleBegun, scripted, whereOf(id), route.button.held.includes(id) ? "yes" : "no", route.refused.held.includes(id) ? "yes" : "no", drawn[id] ? "yes" : "no", held[id] ? "yes" : "no", begun, st?.ticks ?? 0, st?.soloTicks ?? 0, st?.onDiffers ?? 0, st?.offStillMoves ?? 0, st?.zeroNotOff ?? 0, st?.zeroDiffers ?? 0, st?.over ?? 0, st?.mouth ?? 0, st?.notAlone ?? 0, (st?.peak ?? 0).toFixed(4), st?.shape ?? "", st?.byHand ? "marker by hand" : st && st.ticks ? "played" : "", ok ? "yes" : "no", why.join("; ")].join("\t"));
+    rows.push([id, manOf(id), kindOf(id), cue, natural, idleBegun, scripted, whereOf(id), route.button.held.includes(id) ? "yes" : "no", route.refused.held.includes(id) ? "yes" : "no", drawn[id] ? "yes" : "no", held[id] ? "yes" : "no", begun, st?.ticks ?? 0, st?.soloTicks ?? 0, st?.onDiffers ?? 0, st?.offStillMoves ?? 0, st?.zeroNotOff ?? 0, st?.zeroDiffers ?? 0, st?.over ?? 0, st?.mouth ?? 0, st?.notAlone ?? 0, (st?.peak ?? 0).toFixed(4), st?.shape ?? "", st?.byHand ? "marker by hand" : st && st.ticks ? "played" : "", ok ? "yes" : "no", why.join("; "), st?.faceDiffers ?? 0, st?.actNamed ?? 0, st?.actOther ?? 0, st?.actNone ?? 0, st?.actOffNamed ?? 0].join("\t"));
   }
   writeFileSync(join(OUT, "backed22.tsv"), rows.join("\n") + "\n");
   const record = { commit: commitOf(), asked: ASKED, worlds: WORLDS, cueOfRun, route, cues, markersByHand: handMade, runs, byHandAt, bodyActAt: bodyFrom || null, allActs: table ? table.length : null, tableWrong, held: Object.keys(held), byHand, aloneChecks, notBacked, answer };

@@ -47,6 +47,12 @@ describe("the 22 unspoken performances, each alone, by turning just its file off
     expect(a.ticks).toBeGreaterThan(0);
     expect(a.onDiffers).toBeGreaterThan(0);
     expect(a.zeroDiffers).toBeGreaterThan(0);
+    // The face the page draws (faceAt): it differs above the mouth with the file, its `act` names the id on a
+    // tick of the game, never names nothing while the selector answers, and never names it with the file off.
+    expect(a.faceDiffers).toBeGreaterThan(0);
+    expect(a.actNamed).toBeGreaterThan(0);
+    expect(a.actNone).toBe(0);
+    expect(a.actOffNamed).toBe(0);
     expect(a.offStillMoves).toBe(0);
     expect(a.zeroNotOff).toBe(0);
     expect(a.over).toBe(0);

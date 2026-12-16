@@ -53,8 +53,9 @@ for (const id of IDS) { const d = proof.answer[id].file?.aboveDigest; if (d) (tw
 const giveLine = lineOf("src/faces/store.ts", "giveActFile(perf)");
 const soundRows = register.rows.filter((r) => r.unit === "sound" && IDS.some((id) => r.id.endsWith(`.${id}`)));
 const entries = {};
-const table = ["row\tstate now\tstate the proof allows\tcue\tbegun\tticks ALL differs from OFF\tfirst named in src/faces by\tfile unchanged since the last entry\twhy not"];
+const table = ["row\tstate now\tstate the proof allows\tcue\tbegun\tticks ALL differs from OFF\tfirst named in src/faces by\tfile unchanged since the last entry\twhy not\tordinary use\tbegun on plain nights\tFace.act names it\tFace.act names another"];
 const touched = [];
+const ordinaryOf = {};
 for (const id of IDS) {
   const a = proof.answer[id];
   const unit = String(a.man ?? "").toLowerCase();
@@ -80,10 +81,18 @@ for (const id of IDS) {
   const fileWords = `(a) The file: public/faces/${id}.json, blob ${f.blob}${f.trackedBlob === f.blob ? " as tracked at the commit" : ", NOT shown tracked at the commit"}, ${f.bytes} bytes, ${f.frames} frames, silent ${f.silent}; above the mouth it moves ${moves || "nothing"}.`
     + (unchanged === true ? ` Its bytes are those of the entry before this one (${String(last.commit).slice(0, 10)}): the file is not new.` : unchanged === false ? ` Its bytes are not those of the entry before this one (${String(last.commit).slice(0, 10)}).` : "")
     + (twin.length ? ` Its track above the mouth is the same, value for value, as that of ${twin.join(", ")}.` : "");
+  const ordinary = (a.begunOnPlainNights ?? 0) > 0 ? `it began ${a.begunOnPlainNights} times on plain nights (the made-up player playing every hand, nothing else set)`
+    : (a.begunWithThePlayerWaitedFor ?? 0) > 0 ? `NO PLAIN NIGHT BEGAN IT; it began ${a.begunWithThePlayerWaitedFor} times on nights where the made-up player was stopped and started (the cue is the game's, the stopping is the script's)`
+    : (a.begunUnderScriptedHands ?? 0) > 0 ? `NO PLAIN NIGHT BEGAN IT; it began ${a.begunUnderScriptedHands} times under hands this script moved (the hit is the game's)` : "NONE: no run of the game began it";
   const reachWords = `(b) The page: ${a.held ? `src/faces/store.ts:${giveLine} gives it to the registry from ${a.loadedFrom} (route ${proof.route.route}; at the button ${proof.route.button.held.includes(id) ? "held" : "not yet held"})` : "the registry does not hold it"}; `
     + `its selector is ${SELECTOR[a.kind]}${first ? `, and src/faces first names the id in ${first.slice(0, 10)}` : ""}. `
     + `Cue: ${a.cue}${(a.whereBegun ?? []).length ? ` (${a.whereBegun.join("; ")})` : ""}. `
-    + `Of ${a.ticks ?? 0} ticks on, the face with every file held differs above the mouth from the face with just this file off on ${a.onDiffers ?? 0}${a.peak ? ` (most ${Number(a.peak).toFixed(3)}, ${a.shape})` : ""}; with its file off it still moves on ${a.offStillMoves ?? 0}; with its curves at nothing the face differs from the file off on ${a.zeroNotOff ?? 0}; over the file's own most on ${a.over ?? 0}; the mouth differs on ${a.mouth ?? 0}; turning it off changed another on ${a.notAlone ?? 0}.`;
+    + `Of ${a.ticks ?? 0} ticks on, the face with every file held differs above the mouth from the face with just this file off on ${a.onDiffers ?? 0}${a.peak ? ` (most ${Number(a.peak).toFixed(3)}, ${a.shape})` : ""}; with its file off it still moves on ${a.offStillMoves ?? 0}; with its curves at nothing the face differs from the file off on ${a.zeroNotOff ?? 0}; over the file's own most on ${a.over ?? 0}; the mouth differs on ${a.mouth ?? 0}; turning it off changed another on ${a.notAlone ?? 0}.`
+    + (a.actNamed == null ? "" : ` The face the page draws (faceAt, as the men's own call) differs above the mouth on ${a.faceDiffers}; its act names this id on ${a.actNamed} ticks, another id on ${a.actOther} (a row before it in the order on the same tick; its curves are still added), none on ${a.actNone}, and this id with the file off on ${a.actOffNamed}.`)
+    + ` Removal: just this file off, in the same world on the same tick (the registry emptied, every other file given back), and again with its curves at nothing. Ordinary use: ${ordinary}.`;
+  const plain = a.begunOnPlainNights ?? 0, waited = a.begunWithThePlayerWaitedFor ?? 0, hands = a.begunUnderScriptedHands ?? 0;
+  const ordinaryUse = plain > 0 ? "a plain night" : waited > 0 ? "NOT ON A PLAIN NIGHT: only with the player waited for" : hands > 0 ? "NOT ON A PLAIN NIGHT: only under scripted hands" : "NONE";
+  ordinaryOf[id] = { ordinaryUse, begunOnPlainNights: plain, begunWithThePlayerWaitedFor: waited, begunUnderScriptedHands: hands };
   const limits = "Not in this proof: there is no sound of it and the file's mouth is played by nothing (the sound rows are other rows and are not read here); pixels, a browser and a headset are UNKNOWN.";
   const note = built
     ? `Played, not spoken: built as a part of its own (B9155), by two proofs, both by script (B8034 (2)). ${fileWords} ${reachWords} ${limits}`
@@ -91,12 +100,12 @@ for (const id of IDS) {
   const entry = { state: built ? "built" : "stand-in", at, by: `${BY} on the lead's rulings B8034 (2) and B9155, by kit/notes/third_reader/history22.mjs from the record of kit/notes/third_reader/backed22.ts`, commit, note };
   entries[row.id] = { stateNow: row.state, entry };
   touched.push(row.id);
-  table.push([row.id, row.state, entry.state, a.cue, (a.whereBegun ?? []).join("; "), a.onDiffers ?? 0, first ? first.slice(0, 10) : "", unchanged === null ? "unknown" : unchanged ? "yes" : "no", built ? "" : why.join("; ")].join("\t"));
+  table.push([row.id, row.state, entry.state, a.cue, (a.whereBegun ?? []).join("; "), a.onDiffers ?? 0, first ? first.slice(0, 10) : "", unchanged === null ? "unknown" : unchanged ? "yes" : "no", built ? "" : why.join("; "), ordinaryUse, plain, a.actNamed ?? "", a.actOther ?? ""].join("\t"));
 }
 if (touched.length !== 22 || touched.some((id) => id.startsWith("sound."))) stop("the rows are not the 22 performance rows");
 
 mkdirSync(OUT, { recursive: true });
-const record = { at, commit, proof: PROOF, register: REGISTER, route: proof.route.route, worlds: proof.worlds ?? null, soundRowsOfTheseIdsLeftAlone: soundRows.map((r) => r.id), built: touched.filter((id) => entries[id].entry.state === "built"), standIn: touched.filter((id) => entries[id].entry.state !== "built"), entries };
+const record = { at, commit, proof: PROOF, register: REGISTER, route: proof.route.route, worlds: proof.worlds ?? null, soundRowsOfTheseIdsLeftAlone: soundRows.map((r) => r.id), built: touched.filter((id) => entries[id].entry.state === "built"), standIn: touched.filter((id) => entries[id].entry.state !== "built"), noPlainNight: IDS.filter((id) => ordinaryOf[id].begunOnPlainNights === 0), ordinaryOf, entries };
 writeFileSync(join(OUT, "entries.json"), JSON.stringify(record, null, 1) + "\n");
 writeFileSync(join(OUT, "entries.tsv"), table.join("\n") + "\n");
 if (COPY) {
@@ -107,6 +116,7 @@ if (COPY) {
   writeFileSync(join(OUT, "PARTS.proposed.json"), JSON.stringify(copy, null, 1) + "\n");
 }
 console.log(table.join("\n"));
+console.log(`[history22] no plain night began: ${record.noPlainNight.map((id) => `${id} (${ordinaryOf[id].ordinaryUse.replace("NOT ON A PLAIN NIGHT: ", "")})`).join("; ") || "none"}`);
 console.log(`[history22] at ${at}; commit ${commit}; route ${proof.route.route}; the proof allows built for ${record.built.length} of 22: ${record.built.map((x) => x.split(".").slice(-2).join(".")).join(" ") || "none"}`);
 console.log(`[history22] stand-in ${record.standIn.length}: ${record.standIn.map((x) => x.split(".").slice(-2).join(".")).join(" ") || "none"}`);
 console.log(`[history22] voice rows of these ids in unit sound, not read for change and not written: ${soundRows.length}; no other sound row is looked at; the register was not written${COPY ? `; a copy with the entries is ${join(OUT, "PARTS.proposed.json")}` : ""}`);
