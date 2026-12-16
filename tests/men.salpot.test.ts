@@ -124,34 +124,60 @@ describe("Sal's push of the pot by who won it", () => {
     }
   });
 
-  it("in a night, every push is the one for its winner, and no other draw of the night moves by it (seed 1987, to tick 25,000)", async () => {
+  // THE PUSH BEGINS WHEN THE GAME PUSHES THE POT (the lead's B8045, Dec 15, 2026: "dealer pushes to player and
+  // others on pot_pushed not pot_ended"). Before, he pushed on pot_ended and the game's own push waited for his
+  // hands to be done, so the money moved with no hand on it; this row then held the pushes and his shows of cards
+  // on the ticks of 68b03b990. The night's ticks after its first pot are other ticks now (the push no longer
+  // stands between pot_ended and pot_pushed), so the row holds what the ruling asks instead, on every pot.
+  it("in a night, every push is the one for its winner and begins within a puppet step of pot_pushed, never on pot_ended; the hand does not end under it (seed 1987, to tick 25,000)", async () => {
     await readTheList();
     const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
     const w = night.engine.world as World;
     let last = -1;
-    const pushes: { tick: number; to: string; variant: number; ticks: number }[] = [];
+    const pushes: { tick: number; to: string; variant: number; ticks: number; busy: number }[] = [];
     const shows: [number, number][] = [];
+    const pots: { ended: number; pushed: number; to: readonly string[]; handEnded: number }[] = [];
     for (let i = 0; i < 25_000 && !w.game.over; i += 1) {
       night.engine.step(1);
+      for (const e of w.game.happenings) {
+        if (e.kind === "pot_ended") pots.push({ ended: w.tick, pushed: -1, to: [], handEnded: -1 });
+        const pot = pots[pots.length - 1];
+        if (e.kind === "pot_pushed" && pot) { pot.pushed = w.tick; pot.to = e.to; }
+        if (e.kind === "hand_ended" && pot && pot.handEnded < 0) pot.handEnded = w.tick;
+      }
       const s = w.men.Sal;
       if (s.actionSince === last) continue;
       last = s.actionSince;
       if (s.action === PUSH) {
-        pushes.push({ tick: s.actionSince, to: String(s.args[0] ?? ""), variant: s.variant, ticks: s.actionUntil - s.actionSince });
+        pushes.push({ tick: s.actionSince, to: String(s.args[0] ?? ""), variant: s.variant, ticks: s.actionUntil - s.actionSince, busy: s.busyUntil ?? -1 });
         expect(s.variant, `the push of tick ${s.actionSince} to ${JSON.stringify(s.args)}`).toBe(want(s.args));
       }
       if (s.action === "show his cards") shows.push([s.actionSince, s.variant]);
     }
-    console.log(`MEASURED: ${pushes.length} pushes to tick ${w.tick}: ${pushes.map((x) => `${x.tick} to ${x.to} #${x.variant} (${x.ticks} ticks)`).join(", ")}. His shows: ${shows.map(([t, v]) => `${t} #${v}`).join(", ")}.`);
+    console.log(`MEASURED: ${pushes.length} pushes to tick ${w.tick}: ${pushes.map((x) => `${x.tick} to ${x.to} #${x.variant} (${x.ticks} ticks)`).join(", ")}. His shows: ${shows.map(([t, v]) => `${t} #${v}`).join(", ")}. Pots: ${pots.map((x) => `ended ${x.ended}, pushed ${x.pushed} to ${x.to.join("+")}, hand ended ${x.handEnded}`).join("; ")}.`);
     expect(pushes.some((x) => x.variant === 1)).toBe(true);
     expect(pushes.some((x) => x.variant === 2)).toBe(true);
-    // MEASURED on 68b03b990, before the pick (the same seed, the list read): his shows of cards, drawn from his
-    // variant stream, at these ticks with these variants; pushes lie between them. They stand as they stood.
-    expect(shows).toEqual([[8104, 2], [11772, 1], [24228, 2]]);
-    // And the pushes begin on the ticks they began on, as long as they were.
-    expect(pushes.filter((x) => x.tick === 11864 || x.tick === 19696)).toEqual([
-      { tick: 11864, to: "Donnie", variant: 1, ticks: 136 },
-      { tick: 19696, to: "Vince", variant: 2, ticks: 136 },
-    ]);
+    // His first show of cards comes before the night's first pot: it stands on the tick and with the variant it
+    // had on 68b03b990.
+    expect(shows[0]).toEqual([8104, 2]);
+    const whole = pots.filter((x) => x.pushed >= 0 && x.handEnded >= 0);
+    expect(whole.length).toBeGreaterThanOrEqual(3);
+    for (const pot of whole) {
+      const his = pushes.filter((x) => x.tick >= pot.ended && x.tick < pot.handEnded);
+      if (pot.to.includes("Sal")) {
+        // His own pot: he pulls it in, and pushes nothing.
+        expect(his, `the pot pushed at ${pot.pushed}`).toEqual([]);
+        continue;
+      }
+      // One push a pot, to the winner, begun on pot_pushed's tick or within a puppet step of it; none before it.
+      expect(his.length, `the pot pushed at ${pot.pushed}`).toBe(1);
+      expect(his[0]!.tick).toBeGreaterThanOrEqual(pot.pushed);
+      expect(his[0]!.tick - pot.pushed).toBeLessThan(k);
+      expect(his[0]!.to).toBe(pot.to.includes("You") ? "You" : pot.to[0]);
+      // The game's end of the hand waits for his hands: it does not come while he is busy with the push.
+      expect(pot.handEnded).toBeGreaterThanOrEqual(his[0]!.busy);
+    }
+    // No push stands outside a pot of the game's.
+    expect(pushes.filter((x) => !pots.some((pot) => x.tick >= pot.pushed && pot.pushed >= 0 && x.tick - pot.pushed < k))).toEqual([]);
   });
 });
