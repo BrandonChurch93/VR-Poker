@@ -34,6 +34,7 @@ import { BREATH_ACT_CHEST_M, BREATH_ACT_DIP_RAD, breathActAt } from "./breathact
 import { drawnAt, enteredAt, enteredBeforeAt, lateOfStartAt, SHOULDERS_BAND_MOST_RAD, shouldersBandAt, type Book, type Drawn } from "./drawn";
 import { faceRowWorld } from "./facerow";
 import { bendAt, bentPoint } from "./dip";
+import { lossAt, lossPoint, LOSS_TURNS } from "../donnie/loss";
 import { counterLean, leaned } from "./counter";
 import lips from "./lips.measured.json";
 import { lateDrawn, type LateTable, type LateWorld } from "./latestep";
@@ -189,6 +190,8 @@ export interface TrunkTurn {
   chest: Vec3;
   yaw: number;
   riseM: number;
+  /** Donnie's turned chest frame solely for the two touch points of a shown loss. */
+  lossChest?: { p: Vec3; q: Q };
 }
 export interface HeadSum {
   /** The turn of his trunk `at` lays on `tick` (`at` answers what it did). */
@@ -552,17 +555,38 @@ export const makeHeadSum = (spec: HeadSpec): HeadSum => {
       said.step = drawn.step;
       said.laugh = overs.length > 0 ? overs[overs.length - 1]!.size : 0;
     }
-    const end = standOver(laid, face, idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct, overs);
-    if (said) said.trunk = { chest: toRoom(laid.C), yaw: face.shoulders.yaw, riseM: idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct };
+    const riseM = idle.breathM * breath * (1 - Math.min(1, off)) + BREATH_ACT_CHEST_M * breathAct;
+    const end = standOver(laid, face, riseM, overs);
+    if (said) said.trunk = { chest: toRoom(laid.C), yaw: face.shoulders.yaw, riseM };
     const bend = man === "Donnie" ? bendAt(s, tick, k) : 0;
     const base = qMul(seatTurn, end.Wm);
     const lean = counterLean(s, tick, k);
-    const folded = bend ? qMul(qAbout([1, 0, 0], bend), base) : base;
+    // F1.41 after live shoulders, before Donnie's duck or counter. Carry
+    // the two hinges with the pose, including a laugh laid over a cut.
+    const down = man === "Donnie" ? lossAt(s, tick, k) : 0;
+    let neck: Vec3 | undefined, chestAt: Vec3 | undefined, lower = base;
+    if (down) {
+      const yaw = qAbout(UP, face.shoulders.yaw);
+      const shoulder = qMul(yaw, laid.Wc);
+      const plain = stand(laid, face, riseM);
+      const extra = qMul(end.Wm, qBack(plain.Wm));
+      const C = add(end.M, qTurn(extra, sub(add(laid.C, [0, riseM, 0]), plain.M)));
+      chestAt = toRoom(C);
+      neck = toRoom(add(C, qTurn(qMul(extra, shoulder), NECK_AT)));
+      if (said?.trunk) {
+        const p = lossPoint(chestAt, down, chestAt);
+        const q = qMul(qAbout([0, 0, 1], down * (LOSS_TURNS[0] + LOSS_TURNS[1])), qMul(seatTurn, qMul(extra, shoulder)));
+        said.trunk.lossChest = lean ? { p: leaned(p, lean), q: qMul(lean.q, q) } : { p, q };
+      }
+      lower = qMul(qAbout([0, 0, 1], down * (LOSS_TURNS[0] + LOSS_TURNS[1] + LOSS_TURNS[2])), base);
+    }
+    const folded = bend ? qMul(qAbout([1, 0, 0], bend), lower) : lower;
     const q = lean ? qMul(lean.q, folded) : folded;
     const n = Math.hypot(q[0], q[1], q[2], q[3]) || 1;
     const p = toRoom(add(end.M, qTurn(end.Wm, MIDDLE))), mouth = toRoom(add(end.M, qTurn(end.Wm, LIPS)));
     const move = (v: Vec3) => {
-      const b = bend ? bentPoint(v, bend) : v;
+      const l = chestAt ? lossPoint(v, down, chestAt, neck) : v;
+      const b = bend ? bentPoint(l, bend) : l;
       return lean ? leaned(b, lean) : b;
     };
     return { p: move(p), mouth: move(mouth),

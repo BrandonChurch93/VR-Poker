@@ -3,6 +3,7 @@
 // The men never guess: an action of the game starts because the game said so, on the tick it said so.
 import { config, type ShowcaseConfig } from "../../../core/config";
 import type { GameEvent, GameEventKind, ManName, SeatName } from "../../../game/events";
+import { LOSS_ARG } from "../../donnie/loss";
 import { ANSWER_WAITS, FINE_ANSWER, answers, TURN_TO_MAN, TURN_TO_PLAYER } from "./actions";
 
 /** One thing a man does about a happening. `must`: an action of the game, it cuts what he is doing. */
@@ -172,8 +173,10 @@ export const RESPONSES: { [K in GameEventKind]: Answer<K> } = {
   // on it. Now pot_ended is the news of who won for every man alike, the dealer too, and on pot_pushed, the tick
   // the table starts the money, the dealer pushes it to whoever won (to himself: he pulls it in, as any winner
   // does). The game's end of the hand waits while he is busy, as it waits on any step of his.
-  pot_ended: (e, me) => {
+  pot_ended: (e, me, _t, c) => {
     if (e.winners.includes(me)) return [{ action: "laugh" }];
+    if (me === "Donnie" && me !== dealer(c) && e.endedBy === "showdown" && e.lostAtTheEnd.includes(me))
+      return [{ action: "lean back", args: [LOSS_ARG], look: e.winners[0] ?? "pot" }];
     return e.lostAtTheEnd.includes(me) ? [{ action: "lean back", look: e.winners[0] ?? "pot" }] : lookAt(e.winners[0] ?? "pot");
   },
   player_showed_after_win: () => lookAt("You"),
