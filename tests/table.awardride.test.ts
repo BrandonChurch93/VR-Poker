@@ -773,7 +773,17 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       if (r.kind === "roll_in" && free.length > 0) out.push(`drawn going on ${free.length} ticks after the let go`);
       return out;
     };
-    const rollNotWhole = rollRows.map((r) => ({ r, lacks: rollLacks(r) })).filter((x) => x.lacks.length > 0);
+    // A SEND GIVEN UP AFTER A MISS IS NOT A PIECE THAT WENT (the lead's B8982: "After a miss require release, settle,
+    // re-stamp for a fresh reach"). The same piece is then stamped again with a later tick, and this listing has two rows
+    // of it. The earlier row is left out of the count ONLY when the piece was drawn neither in a grip nor going on in it
+    // (it lay, or stayed in the player's hand, the whole of that send); with one such tick it is asked as ever. The later
+    // row is asked as ever. MEASURED before (EVADE=150 HOLDROLL, seed 1987, the men's fe976b3e1e joined): "12 pieces,
+    // 6 whole, 6 not whole", the six being the send of 6145 that no hand took.
+    const resent = (r: Row): boolean =>
+      rollRows.some((o) => o !== r && o.id === r.id && o.kind === r.kind && o.sent > r.sent) && (r.grip ?? []).every((x) => x.part !== "rides" && x.part !== "goes");
+    const givenUp = rollRows.filter(resent);
+    for (const r of givenUp) console.log(`AWARDRIDE ROLL SEND GIVEN UP ${r.id} ${r.kind} sent ${r.sent}: sent again ${rollRows.filter((o) => o.id === r.id && o.kind === r.kind && o.sent > r.sent).map((o) => o.sent).join(", ")}; in a grip 0 ticks, going on 0 ticks in this send`);
+    const rollNotWhole = rollRows.filter((r) => !resent(r)).map((r) => ({ r, lacks: rollLacks(r) })).filter((x) => x.lacks.length > 0);
     for (const r of rollRows) {
       const g = r.grip ?? [];
       const held = g.filter((x) => x.part === "rides");
@@ -781,7 +791,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       const mostOf = (xs: number[]) => (xs.length ? Math.max(...xs).toFixed(1) : "-");
       console.log(`AWARDRIDE ROLL PIECE ${r.id} ${r.kind} sent ${r.sent}: from (${(r.from[0]! * 1000).toFixed(0)}, ${(r.from[2]! * 1000).toFixed(0)}) mm, ${(Math.hypot(r.from[0]! - SEAT_SPOTS.Sal.at[0], r.from[2]! - SEAT_SPOTS.Sal.at[1]) * 1000).toFixed(0)} mm from the dealer's seat; stamp written ${r.stampKnown === undefined ? "-" : `+${r.stampKnown - r.sent}`}${r.stampAlone ? " ALONE (he did not begin the action)" : ` with his action since +${Number(r.stampSince) - r.sent}`}; steps ${r.steps}, touch ${r.touch < 0 ? "-" : `+${r.touch - r.sent}`}, let go ${r.letGo < 0 ? "-" : `+${r.letGo - r.sent}`}, cut ${r.cut === undefined ? "no" : `+${r.cut - r.sent}`}; in the grip ${held.length} ticks, bone most ${mostOf(held.map((x) => x.boneMm))} mm, hold most ${mostOf(held.map((x) => x.holdMm))} mm, carried ${held.length >= 2 ? (dist(held[0]!.at, held.at(-1)!.at) * 1000).toFixed(1) : "-"} mm, longest step in it ${mostOf(held.map((x) => x.stepMm))} mm; going on ${free.length} ticks, longest step ${mostOf(free.map((x) => x.stepMm))} mm; rest +${r.rest - r.sent} owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`);
     }
-    console.log(`AWARDRIDE ROLL WHOLE: pieces of a roll the dealer breaks ${rollRows.length}; with a real grip and release ${rollRows.length - rollNotWhole.length}; not whole ${rollNotWhole.length}`);
+    console.log(`AWARDRIDE ROLL WHOLE: sends of the pieces of a roll the dealer breaks ${rollRows.length}; given up untouched and sent again ${givenUp.length}; with a real grip and release ${rollRows.length - givenUp.length - rollNotWhole.length}; not whole ${rollNotWhole.length}`);
     for (const x of rollNotWhole.slice(0, SAY)) console.log(`AWARDRIDE ROLL NOT WHOLE ${x.r.id} ${x.r.kind} sent ${x.r.sent}: ${x.lacks.join("; ")}`);
     const noHand: string[] = [];
     for (const b of broke) {
