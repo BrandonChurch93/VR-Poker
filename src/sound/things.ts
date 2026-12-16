@@ -702,6 +702,14 @@ export const ACTIVITY_SOUNDS: readonly ActivitySound[] = [
   // take that comes to nothing is silent. The landing in his pile is the table's own money landing.
   { cue: "money.fine", id: "money.handle" },
   { cue: "money.price", id: "money.handle" },
+  // The player's own hand takes a stack off the pot (the table's src/scenes/table/acts.ts, sayTaken: one row a taking,
+  // on the tick the hand has it, at the stack; the lead's B8537, Dec 16, 2026: "coverage of visible actions with
+  // available recordings"). The list's words again: "a stack picked up", "the bills in a hand". Two hands that take
+  // two stacks within `once` are one sound. The keys taken off the pot are "keys picked up" (KEYS_HAND): stepTaken
+  // has sounded them on this tick, before this is read, and `once` (KEYS_HAND's own) holds the two to one. A roll
+  // taken has no line: the list has a roll "set down or tossed in" and none taken up; it is counted unheard.
+  { cue: "pot.take", kinds: ["stack"], id: "money.handle", once: 0.5 },
+  { cue: "pot.take", kinds: ["keys"], id: "keys.handle", once: 1.5 },
 ];
 
 /**
