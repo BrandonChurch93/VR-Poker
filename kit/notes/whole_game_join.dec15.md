@@ -289,3 +289,7 @@
 ## 9:27 PM Dec 15: stage2 run
 - MEASURED: stage2 8bed43f24188: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
 - B8045 stage tip 8bed43f24188 on scratch/joiner-stage: + first table heap 4b910b37a5d1, lead edf502d71a90, sound a1520fe1d2cf, second table 9224e90e63ca; tsc 0, build 0
+
+## 9:42 PM Dec 15: stage3 run
+- MEASURED: stage3 72b62091351e: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
+- stage-next 72b62091351e: + heads rows 43f55e23, shop 5c11823f, gates ee91b202, second table 4fda9f5a, hands c75d0cdb; tsc 0, build 0; RED scene.sal.body-wholestep 7 of 27 on 8bed43f2 (men push the pot), shop.nomoney 8 of 32
