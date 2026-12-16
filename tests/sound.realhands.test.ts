@@ -8,12 +8,15 @@
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
-import type { Inputs, InputSource, SoundEvent, Thing, World } from "../src/core/world";
+import type { Inputs, InputSource, Quat, SoundEvent, Thing, World } from "../src/core/world";
 import { scriptedHands } from "../src/hands/sources/scripted";
 import { tablePort } from "../src/hands/table-port";
 import { lampPlaces } from "../src/scenes/room/room";
+import { capPointOf } from "../src/scenes/table/beer";
+import { mouthOf } from "../src/scenes/table/peanut";
+import { mouthPointOf, rimOf } from "../src/scenes/table/pour";
 import { gripPointOf } from "../src/scenes/table/queries";
-import { KEYS_HAND } from "../src/sound/things";
+import { DICE_SHAKE, KEYS_HAND, POUR } from "../src/sound/things";
 
 interface Said { tick: number; what: string; cue: string; id: string; on: string; speed: number }
 interface Rest { tick: number; on: string; where: string }
@@ -38,6 +41,8 @@ const nightByHands = (press: string | null = null, preset = "night.later", seed 
   let legs: Leg[] = [];
   let legsFrom = 0;
   let legsStart: [number, number, number] | null = null;
+  /** A hand led by what it sees (the wrist's place and turn written on the hands' own inputs, tick by tick), or none. */
+  let driver: ((inputs: Inputs, w: Readonly<World>) => void) | null = null;
   night.setSource({
     name: "scripted",
     gripBlend: 1,
@@ -65,6 +70,7 @@ const nightByHands = (press: string | null = null, preset = "night.later", seed 
           hand.holds = null;
         }
       }
+      driver?.(inputs, w);
       n++;
       return inputs;
     },
@@ -103,7 +109,8 @@ const nightByHands = (press: string | null = null, preset = "night.later", seed 
     const g = gripPointOf(wrist);
     return [at[0] - (g[0] - wrist.p[0]), at[1] - (g[1] - wrist.p[1]), at[2] - (g[2] - wrist.p[2])];
   };
-  return { night, world, hands, play, lead, wristFor, hz: night.engine.ctx.clock.tickHz };
+  const drive = (f: ((inputs: Inputs, w: Readonly<World>) => void) | null) => void (driver = f);
+  return { night, world, hands, play, lead, drive, wristFor, hz: night.engine.ctx.clock.tickHz };
 };
 
 /** 120 ticks in, the script is given and `ticks` ticks are played. */
@@ -428,5 +435,206 @@ describe("the things' sounds by the player's real hands, in the whole game (nigh
     const keys = world.sound.events.filter((e) => e.action === "play" && e.id.startsWith("keys."));
     expect(keys.map((e) => `${e.id} ${e.source}`)).toEqual(["keys.drop seat:You"]);
     console.log(`MEASURED: keys.drop at seat:You tick ${keys[0]!.tick}, the night at tick ${world.tick}`);
+  }, 240000);
+});
+
+// ---- MORE OF THE PLAYER'S OWN, BY A HAND THAT TURNS AND IS LED BY WHAT IT HOLDS (the lead's B8609, Dec 16, 2026:
+// "Continue free wiring and tests"; his B8418). The same joined game and the same scripted hands. What is new: the
+// wrist's turn is written too (a bottle is leant by turning the hand), and a hand is led tick by tick to where the
+// thing in it must be (its mouth over a glass, the opener at a cap, a peanut at the player's mouth), by no more than
+// 20 mm a tick. Nothing of the table's is written: the table's own step says every row, the sound listens.
+const qmul = (a: Quat, b: Quat): Quat => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+/** A turn of `rad` about the room's z (the way across the player): a bottle upright in the hand leans to his side. */
+const leanZ = (rad: number): Quat => [0, 0, Math.sin(rad / 2), Math.cos(rad / 2)];
+const STEP_MOST_M = 0.02;
+type V3 = [number, number, number];
+/** One step of a wrist at `p` that brings the point `now` (of the thing in the hand) toward `to`, by no more than STEP_MOST_M. */
+const toward = (p: V3, now: readonly number[], to: readonly number[]): V3 => {
+  const d: V3 = [to[0]! - now[0]!, to[1]! - now[1]!, to[2]! - now[2]!];
+  const len = Math.hypot(d[0], d[1], d[2]);
+  const k = len > STEP_MOST_M ? STEP_MOST_M / len : 1;
+  return [p[0] + d[0] * k, p[1] + d[1] * k, p[2] + d[2] * k];
+};
+const closedOn = (inputs: Inputs, side: "left" | "right", p: V3, q?: Quat) => {
+  const hand = inputs.hands[side];
+  hand.wrist = { p: [p[0], p[1], p[2]], q: q ?? hand.wrist.q };
+  hand.curl = [1, 1, 1, 1, 1];
+  hand.pinch = 1;
+};
+
+/**
+ * The whiskey bottle taken by the right hand, carried upright till its mouth is high over the glass, leant to
+ * `leanDeg` over `leanTicks` ticks while the mouth comes down to 100 mm over the rim, held so `heldTicks`, stood up
+ * again over 40 and held 120 more. Returns the table's rows, this file's sounds, every pour row of the log and the
+ * ticks drink left the bottle's mouth.
+ */
+const pourByHand = (glassId: string, heldTicks: number, leanDeg = -95, leanTicks = 50) => {
+  const n = nightByHands();
+  n.play(120);
+  n.hands.add([{ do: "take", hand: "right", thing: "whiskey_bottle" }]);
+  n.play(150);
+  expect(n.world.hands.right.holds).toBe("whiskey_bottle");
+  const bottle = n.world.things.list.find((t: Thing) => t.id === "whiskey_bottle")!;
+  const glass = n.world.things.list.find((t: Thing) => t.id === glassId)!;
+  const q0 = [...n.world.hands.right.wrist.q] as Quat;
+  let p = [...n.world.hands.right.wrist.p] as V3;
+  let share = 0;
+  const HIGH_M = 0.4;
+  const LOW_M = 0.1;
+  n.drive((inputs, w) => {
+    const rim = rimOf(glass);
+    const b = w.things.list.find((t) => t.id === "whiskey_bottle") as Thing;
+    p = toward(p, mouthPointOf(b), [rim[0], rim[1] + HIGH_M + (LOW_M - HIGH_M) * share, rim[2]]);
+    closedOn(inputs, "right", p, qmul(leanZ(((leanDeg * Math.PI) / 180) * share), q0));
+  });
+  const from = n.world.sound.events.length;
+  const said: Said[] = [];
+  const heard: SoundEvent[] = [];
+  const ran: number[] = [];
+  const go = (ticks: number, to: number) => {
+    const was = share;
+    for (let i = 0; i < ticks; i++) {
+      share = was + (to - was) * ((i + 1) / ticks);
+      const tick = n.world.tick;
+      const a = n.play(1);
+      said.push(...a.said);
+      heard.push(...a.heard);
+      if (bottle.data.pourTick === tick) ran.push(tick);
+    }
+  };
+  go(70, 0);
+  go(leanTicks, 1);
+  go(heldTicks, 1);
+  go(40, 0);
+  go(120, 0);
+  const pours = n.world.sound.events.slice(from).filter((e: SoundEvent) => e.id.startsWith("pour.")).map((e: SoundEvent) => `${e.tick} ${e.action} ${e.id}`);
+  const cues = said.filter((x) => x.what === "activity" && x.id === "whiskey_bottle").map((x) => `${x.tick} ${x.cue} on ${x.on}`);
+  return { n, said, heard, ran, pours, cues, bottle, glass, hz: n.hz };
+};
+
+describe("more of the player's own by his real hands: the pour, the shell, the dice in the fist, the cap", () => {
+  it("the bottle leant over his own glass by the hand's turn, and over Sal's: pour.stream from the first tick drink leaves the mouth, pour.glug once on the table's pour.own or pour.for, pour.overflow once on its pour.overfill, pour.end when it is stood up; nothing else of the bottle or a glass", () => {
+    for (const [glassId, cue, on] of [["glass.You", "pour.own", "You"], ["glass.Sal", "pour.for", "Sal"]] as const) {
+      const a = pourByHand(glassId, 200);
+      const first = a.ran[0]!;
+      const last = a.ran[a.ran.length - 1]!;
+      const stop = last + Math.round(POUR.holdSeconds * a.hz);
+      console.log(`MEASURED (${glassId}): the table said ${a.cues.join("; ")}; drink left the mouth on ${a.ran.length} ticks, ${first} to ${last}; the sound wrote ${a.pours.join("; ")}; beside them ${told(a.heard.filter((e) => !e.id.startsWith("pour."))) || "nothing"}`);
+      expect(a.cues).toEqual([expect.stringMatching(new RegExp(`^\\d+ ${cue.replace(".", "\\.")} on ${on}$`)), expect.stringMatching(new RegExp(`^\\d+ pour\\.overfill on ${on}$`))]);
+      const said = (c: string) => a.said.filter((x) => x.what === "activity" && x.cue === c)[0]!.tick;
+      expect(a.ran.length, "ticks drink left the mouth, running").toBe(last - first + 1);
+      expect(a.pours).toEqual([`${first} play pour.stream`, `${said(cue)} play pour.glug`, `${said("pour.overfill")} play pour.overflow`, `${stop} stop pour.stream`, `${stop} play pour.end`]);
+      // a clean hand: the bottle met nothing, no glass was touched or set down, no short pour was said
+      expect(a.heard.filter((e) => !e.id.startsWith("pour.")).map((e) => e.id)).toEqual([]);
+      expect(a.n.world.hands.right.holds).toBe("whiskey_bottle");
+    }
+  }, 240000);
+
+  it("a short pour by the hand (leant and stood up again at once): pour.short once, on the tick of the table's row; the stream stops on that tick and no pour.end and no pour.glug stand beside it", () => {
+    for (const held of [6, 14]) {
+      const a = pourByHand("glass.You", held);
+      console.log(`MEASURED (held leant ${held} ticks): the table said ${a.cues.join("; ")}; drink left the mouth on ${a.ran.length} ticks, ${a.ran[0]} to ${a.ran[a.ran.length - 1]}; into the glass ${Number(a.bottle.data.pourL).toFixed(4)} l; the sound wrote ${a.pours.join("; ")}`);
+      expect(a.cues).toEqual([expect.stringMatching(/^\d+ pour\.short on You$/)]);
+      const short = a.said.filter((x) => x.what === "activity" && x.cue === "pour.short")[0]!.tick;
+      expect(a.pours).toEqual([`${a.ran[0]} play pour.stream`, `${short} stop pour.stream`, `${short} play pour.short`]);
+      expect(a.heard.filter((e) => !e.id.startsWith("pour.")).map((e) => e.id)).toEqual([]);
+    }
+  }, 240000);
+
+  it("a peanut out of the bowl brought to his mouth: peanut.crack once on the table's crack, then peanut.crunch once on its eaten row", () => {
+    const n = nightByHands();
+    n.play(120);
+    const bowl = n.world.things.list.find((t: Thing) => t.kind === "peanut_bowl")!;
+    const to = n.wristFor("right", [bowl.p[0], bowl.p[1] + 0.02, bowl.p[2]]);
+    const above: [number, number, number] = [to[0], to[1] + 0.25, to[2]];
+    n.lead([{ side: "right", to: above, ticks: 25 }, { side: "right", to, ticks: 25 }, { side: "right", to, ticks: 40, close: true }, { side: "right", to: above, ticks: 25 }]);
+    const a = n.play(200);
+    const peanut = n.world.things.list.find((t: Thing) => t.kind === "peanut" && t.where !== "away");
+    expect(peanut, "no peanut was made").toBeDefined();
+    n.hands.add([{ do: "take", hand: "left", thing: peanut!.id }]);
+    n.play(180);
+    expect(n.world.hands.left.holds).toBe(peanut!.id);
+    let p = [...n.world.hands.left.wrist.p] as V3;
+    n.drive((inputs, w) => {
+      const t = w.things.list.find((x) => x.id === peanut!.id) as Thing | undefined;
+      if (t && t.heldBy === "left") p = toward(p, t.p, mouthOf(w));
+      closedOn(inputs, "left", p);
+    });
+    const b = n.play(240);
+    const crack = b.said.filter((s) => s.what === "activity" && s.cue === "peanut.crack" && s.id === peanut!.id);
+    const eaten = b.said.filter((s) => s.what === "eaten" && s.id === peanut!.id);
+    console.log(`MEASURED: peanut ${peanut!.id} out of the bowl (heard ${told(a.heard)}); the table said the crack on tick ${crack[0]?.tick} and eaten on tick ${eaten[0]?.tick}; heard ${told(b.heard)}`);
+    expect(crack.length).toBe(1);
+    expect(eaten.length).toBe(1);
+    expect(crack[0]!.tick).toBeLessThan(eaten[0]!.tick);
+    expect(b.heard.map((e) => `${e.tick} ${e.id}`)).toEqual([`${crack[0]!.tick} peanut.crack`, `${eaten[0]!.tick} peanut.crunch`]);
+  }, 180000);
+
+  it("the dice taken and shaken in the closed hand: dice.shake once the die has turned back at speed (DICE_SHAKE), not again within its rest, and none from a hand that carries them slowly", () => {
+    const n = nightByHands();
+    n.play(120);
+    n.hands.add([{ do: "take", hand: "right", thing: "dice.0" }]);
+    n.play(150);
+    expect(n.world.hands.right.holds).toBe("dice.0");
+    const p0 = [...n.world.hands.right.wrist.p] as V3;
+    const up: V3 = [p0[0], p0[1] + 0.2, p0[2]];
+    // carried slowly up: 200 mm over 60 ticks, 0.2 m/s
+    n.lead([{ side: "right", to: up, ticks: 60, close: true }]);
+    const slow = n.play(60);
+    expect(of(slow.heard, "dice.shake")).toEqual([]);
+    // shaken: 120 mm to and fro, 6 ticks each way (1.2 m/s), 2 s of it
+    const fro: V3 = [up[0] + 0.12, up[1], up[2]];
+    const legs: Leg[] = [];
+    for (let i = 0; i < 20; i++) legs.push({ side: "right", to: i % 2 === 0 ? fro : up, ticks: 6, close: true });
+    n.lead(legs);
+    const start = n.world.tick;
+    const a = n.play(120);
+    const rows = of(a.heard, "dice.shake").map((e) => e.tick);
+    console.log(`MEASURED: dice.0 in the right hand, shaken from tick ${start} (each way 6 ticks, ${((0.12 / 6) * n.hz).toFixed(1)} m/s): dice.shake on ${rows.join(", ")}; all heard ${told(a.heard)}`);
+    expect(n.world.hands.right.holds).toBe("dice.0");
+    expect(rows.length).toBeGreaterThanOrEqual(1);
+    // The first: no sooner than two turns back of this shake (the turn from the way the die was last carried at speed
+    // counts as one, MEASURED: the row on the second turn back), and inside the window.
+    expect(rows[0]! - start).toBeGreaterThanOrEqual((DICE_SHAKE.turns - 1) * 6);
+    expect(rows[0]! - start).toBeLessThanOrEqual(Math.round(DICE_SHAKE.windowSeconds * n.hz) + 12);
+    for (let i = 1; i < rows.length; i++) expect(rows[i]! - rows[i - 1]!).toBeGreaterThanOrEqual(Math.round(DICE_SHAKE.restSeconds * n.hz));
+    expect(a.heard.map((e) => e.id).filter((id) => id !== "dice.shake")).toEqual([]);
+  }, 180000);
+
+  it("a beer from the case in one hand, the opener in the other brought to its cap: beer.cap once, on the tick of the table's beer.pop, at the cap", () => {
+    const n = nightByHands();
+    n.play(120);
+    const crate = n.world.things.list.find((t: Thing) => t.kind === "beer_case")!;
+    const to = n.wristFor("left", [crate.p[0], crate.p[1] + 0.12, crate.p[2]]);
+    const above: [number, number, number] = [to[0], to[1] + 0.25, to[2]];
+    n.lead([{ side: "left", to: above, ticks: 30 }, { side: "left", to, ticks: 30 }, { side: "left", to, ticks: 40, close: true }, { side: "left", to: above, ticks: 30, close: true }]);
+    n.play(200);
+    const beer = n.world.things.list.find((t: Thing) => t.kind === "beer_bottle" && t.where !== "away");
+    expect(beer, "the case gave no beer").toBeDefined();
+    n.hands.add([{ do: "take", hand: "left", thing: beer!.id }]);
+    n.play(180);
+    expect(n.world.hands.left.holds).toBe(beer!.id);
+    expect(beer!.data.sealed).toBe(true);
+    const opener = n.world.things.list.find((t: Thing) => t.kind === "bottle_opener")!;
+    n.hands.add([{ do: "take", hand: "right", thing: opener.id }]);
+    const taking = n.play(200);
+    expect(n.world.hands.right.holds).toBe(opener.id);
+    expect(of(taking.heard, "beer.cap")).toEqual([]);
+    let p = [...n.world.hands.right.wrist.p] as V3;
+    n.drive((inputs, w) => {
+      const o = w.things.list.find((x) => x.id === opener.id) as Thing;
+      const b = w.things.list.find((x) => x.id === beer!.id) as Thing;
+      p = toward(p, o.p, capPointOf(b));
+      closedOn(inputs, "right", p);
+    });
+    const a = n.play(240);
+    const pop = a.said.filter((s) => s.what === "activity" && s.cue === "beer.pop" && s.id === beer!.id);
+    const rows = of(a.heard, "beer.cap");
+    console.log(`MEASURED: beer ${beer!.id} in the left hand, opener ${opener.id} in the right brought to its cap: the table said beer.pop on tick ${pop[0]?.tick}; heard ${told(a.heard)}; the table's rows ${a.said.filter((s) => s.what !== "landed" || !s.id.startsWith("stack.")).map((s) => `${s.tick} ${s.what}${s.cue ? ":" + s.cue : ""} ${s.id} on ${s.on}`).join("; ")}`);
+    expect(pop.length).toBe(1);
+    expect(rows.map((e) => e.tick)).toEqual([pop[0]!.tick]);
+    expect(beer!.data.sealed).toBe(false);
+    const cap = capPointOf(beer!);
+    expect(Math.hypot(rows[0]!.at![0] - cap[0], rows[0]!.at![1] - cap[1], rows[0]!.at![2] - cap[2])).toBeLessThan(0.3);
   }, 240000);
 });
