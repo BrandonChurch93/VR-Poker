@@ -19,10 +19,11 @@
 // game's tick (its spot is "gone" from then), so no count and no owner changes by this.
 import type { Thing } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
-import type { SeatName } from "../../game/events";
+import type { ManName, SeatName } from "../../game/events";
 import { holdPointOf, pathEnd, startPath } from "./cards";
 import { config } from "../../core/config";
-import { handStepsOf, landingTickOf, moveOf, unstampMove } from "./handsteps";
+import { ROLL_WAIT_MOST_SECONDS, handStepsOf, landingTickOf, moveOf, unstampMove } from "./handsteps";
+import { rollInWaitTicks } from "./money";
 import { qLying } from "./kinds";
 import { stepsOnMove } from "./onmove";
 
@@ -81,20 +82,66 @@ export const HAND_OFF_M = 0.03;
  *     any broken roll's does: it is drawn riding the dealer's hand from the touch and is away after the let go.
  *   - He holds it on that tick somewhere else: no handoff (`handOffMissed`, the tick), the stamp is taken off, it
  *     stays in his hand. So too where no hand comes for it (no man built, written alone, his giver has no steps).
- *   - He has let it go himself (his own release, index.ts): it goes to the dealer's hold alone from where it is
- *     on the next tick, with no stamp, and is away at the end, as a roll broken in his hand went before.
+ *   - He has let it go himself (his own release, index.ts), before that touch or after a miss: it falls and comes
+ *     to lie as anything he lets go does (the let-go and the strays rules; no hand can take it anew). See below.
  * No amount, owner, order or tick of the game is touched: the roll is no money of his from the break's tick
  * (its spot is "gone"), its change is the dealer's move as ever, and no hand can take the roll anew.
+ *
+ * AFTER A MISS THE ROLL IS NEVER SENT ALONE: HE MUST LET IT GO, IT COMES TO LIE, AND IT IS STAMPED ANEW FOR A FRESH
+ * REACH OF THE DEALER'S (the lead's B8982, Dec 16, 2026: "a real handoff still allowed on contact, never force the
+ * roll out of a moving grip. After a miss require release, settle, re-stamp for a fresh reach, no lone flight ...
+ * keep the payout tied to that break, never delay the game itself, debit twice, or let a spent roll be read as
+ * value. Keep the 600 bound").
+ * MEASURED before (tests/table.awardride EVADE=150 HOLDROLL=1, mouse, seed 1987, break on tick 6144): he carried
+ * the roll 140.5 mm off between +30 and +50; no handoff on +122; the change lay in his piles from +333 while he
+ * still held the roll it was the change of; he let go on +448 and the roll went to the dealer's hold alone.
+ * NOW:
+ *   - A MISS is the dealer's touch tick with the roll elsewhere, or his own let go before any handoff
+ *     (`handOffMissed`, the tick). The roll's stamp is taken off. If no stack of that break's change is in the
+ *     dealer's hand's grip or on its way yet, the change is HELD BACK in his hand, not out (`mvHold`, the break's
+ *     tick; handsteps.ts, stampMen): what was written of his action on those stacks is taken off, as on a piece
+ *     that waits in his queue. If one is, none is held and the change comes with that action as it does.
+ *   - Once the roll lies at rest on the table, nobody holding it (`handOffAgain`, the tick): it is stamped
+ *     "roll_in" anew from where it lies and waits there for a fresh "break a roll" of his, as a roll broken where
+ *     it lay does; the held change is stamped from the same tick, so one action of his takes the roll and brings
+ *     the one change. They wait for it whether or not it stands in his queue yet (`mvAgain`).
+ *   - THE LIMITS, so that nothing waits for ever: the held change no later than `ROLL_WAIT_MOST_SECONDS` from the
+ *     BREAK (`mvBound`), the roll that lies no later than that from its new stamp; past them the piece is written
+ *     alone and goes with no hand, as the queue rule's limit has it (`mvWaitOut`). A player who never lets the roll
+ *     go keeps it in his hand: a roll that is no money and that no count reads.
  */
 export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: ClockNumbers): void => {
   for (const t of list) {
     const d = t?.data;
     if (!d || t.kind !== "roll" || typeof d.handOff !== "number" || t.where === "away") continue;
-    const hold = holdPointOf((typeof d.mvSeat === "string" ? d.mvSeat : config.game.dealer) as SeatName);
+    const by = typeof d.handOffBy === "string" ? (d.handOffBy as ManName) : null;
+    const hold = holdPointOf((by ?? config.game.dealer) as SeatName);
     if (t.heldBy === null) {
+      if (typeof d.handOffLetGo !== "number") {
+        d.handOffLetGo = tick;
+        if (typeof d.handOffMissed !== "number") missed(list, t, tick, clock);
+      }
+      // It lies: at rest on the table, on no way (what he let go may fall, be sent home, come back from the floor).
+      if (t.where !== "table" || d.path === true || t.asleep !== true) continue;
+      const broke = d.handOff;
       delete d.handOff;
-      d.handOffLetGo = tick;
-      startPath(t, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away" });
+      d.handOffAgain = tick;
+      if (!by) {
+        // No dealer's hand it could be for (a seat that breaks its own): it goes as a roll with no stamp does.
+        startPath(t, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away" });
+        continue;
+      }
+      const wait = rollInWaitTicks(clock);
+      startPath(t, [hold[0], hold[2]], qLying(0), tick, clock, { then: "away", delayTicks: wait, by: { seat: by, kind: "roll_in", nth: 0, of: 1 } });
+      t.data.mvAgain = true;
+      t.data.brokeAt = broke;
+      for (const c of list) {
+        if (!c?.data || c.kind !== "stack" || c.data.mvHold !== broke || c.data.mvSeat !== by) continue;
+        delete c.data.mvHold;
+        c.data.mvFirst = tick;
+        c.data.mvAgain = true;
+        c.data.pathT0 = tick + wait + Number(c.data.mvNth) * CHANGE_APART_TICKS;
+      }
       continue;
     }
     if (typeof d.mvSeat !== "string" || typeof d.handOffMissed === "number") continue;
@@ -110,9 +157,8 @@ export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: Cl
     if (!move || !steps || tick < steps.touch) continue;
     const far = Math.hypot(t.p[0] - move.from[0], t.p[1] - move.from[1], t.p[2] - move.from[2]);
     if (far > HAND_OFF_M || !(steps.letGo < Number.MAX_SAFE_INTEGER) || tick >= steps.letGo) {
-      d.handOffMissed = tick;
       d.handOffMissedM = far;
-      unstampMove(t);
+      missed(list, t, tick, clock);
       continue;
     }
     const stamp = Object.fromEntries(Object.entries(d).filter(([key]) => key.startsWith("mv")));
@@ -122,6 +168,37 @@ export const handOffHeldRolls = (list: readonly Thing[], tick: number, clock: Cl
     t.data.handOffAt = tick;
     const on = stepsOnMove(list, t);
     endAtLetGo(t, tick, on && on.alone !== true ? on.steps.letGo : steps.letGo, pathEnd(t) - Number(t.data.pathT0));
+  }
+};
+
+/** How many ticks apart the world's ways of a change's stacks begin (money.ts, bringStacks: 1 + n * 4). */
+const CHANGE_APART_TICKS = 4;
+/** What stampMen writes of his action on a piece: taken off a stack that is held back, so that it waits anew. */
+const WRITTEN_KEYS = ["mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvWaitOut"] as const;
+
+/** A miss (above): the roll's stamp is taken off, and its change is held back in the dealer's hand if none of it is out yet. */
+const missed = (list: readonly Thing[], roll: Thing, tick: number, clock: ClockNumbers): void => {
+  const d = roll.data;
+  const broke = Number(d.handOff);
+  const seat = d.mvSeat;
+  d.handOffMissed = tick;
+  unstampMove(roll);
+  if (typeof seat !== "string") return;
+  const change = list.filter((c) => c?.data && c.kind === "stack" && c.data.mvKind === "change_out" && c.data.mvSeat === seat && c.data.brokeAt === broke);
+  const notOut = (c: Thing): boolean => {
+    if (c.where !== "man" || c.data.path !== true || !(Number(c.data.pathT0) > tick)) return false;
+    if (typeof c.data.mvSince !== "number") return true;
+    if (c.data.mvAlone === true) return false;
+    const on = stepsOnMove(list, c);
+    return !!on && on.alone !== true && on.steps.touch > tick;
+  };
+  if (change.length === 0 || !change.every(notOut)) return;
+  const bound = broke + Math.round(ROLL_WAIT_MOST_SECONDS * clock.tickHz);
+  for (const c of change) {
+    for (const key of WRITTEN_KEYS) delete c.data[key];
+    c.data.mvHold = broke;
+    c.data.mvBound = bound;
+    c.data.pathT0 = tick + 2 + Number(c.data.mvNth) * CHANGE_APART_TICKS;
   }
 };
 
