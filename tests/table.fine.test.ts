@@ -432,4 +432,69 @@ describe("money the game took from the player is taken out of his pile by a man'
     expect(offMost).toBeLessThanOrEqual(2);
     expect(felt()).toBe(game() + owed());
   });
+  it("the ante cuts in: a fine raised 4 to 90 ticks before the player's next ante is taken once or stays owed, no stack is lost or moved twice, and the felt is the game's count plus what is owed", () => {
+    // Where the player's next ante falls with no fine at all (the same night, the same fist before).
+    const anteOf = (slapAt: number | null) => {
+      const { engine, w, shop } = start();
+      takeAway.push(registerHandSteps("Sal", madeUp()));
+      const felt = () => stacksOf(w.things, "You").length;
+      const game = () => w.game.view!.player.looseStacks;
+      const owed = () => owedStacksOf(w.things);
+      const all = () => w.things.list.filter((t) => t && t.kind === "stack" && t.where !== "away").length;
+      shop.handOnMan({ kind: "fist", man: "Sal" });
+      engine.step(secondsToTicks(config.talk.betweenCausesSeconds) + 2);
+      let ended = -1, ante = -1, spent = -1, gameSpent = -1, act = -1, slapped = -1;
+      const takes: { tick: number; things: string[]; left: number; spent: number }[] = [];
+      const seen: string[] = [];
+      let wrong = 0, run = 0, longest = 0;
+      const stacks0 = all();
+      const salBefore = { felt: 0, game: 0 };
+      let noHand = 0;
+      for (let i = 0; i < 20000; i++) {
+        if (slapAt !== null && slapped < 0 && w.tick >= slapAt) {
+          salBefore.felt = stacksOf(w.things, "Sal").length;
+          salBefore.game = w.game.view!.seats.Sal.stacks;
+          shop.handOnMan({ kind: "slap", man: "Sal" });
+          slapped = w.tick;
+        }
+        engine.step(1);
+        const tick = w.tick - 1;
+        for (const h of w.game.happenings) {
+          if (h.kind === "hand_ended" && ended < 0) ended = h.tick;
+          if (h.kind === "ante_paid" && ended >= 0 && ante < 0 && (h as unknown as { seat?: string }).seat === "You") ante = h.tick;
+          if (h.kind === "money_spent" && h.what === "fine" && gameSpent < 0) (gameSpent = h.tick), (spent = tick);
+          if (spent >= 0 && tick - spent < 120 && (h.kind === "ante_paid" || h.kind === "hand_started" || h.kind === "deal_started" || h.kind === "ante_called" || h.kind === "move")) seen.push(`${h.kind}${(h as unknown as { seat?: string }).seat ? ":" + (h as unknown as { seat?: string }).seat : ""}+${h.tick - gameSpent}`);
+        }
+        if (spent >= 0 && act < 0 && w.men.Sal.action === "take the money" && w.men.Sal.actionSince >= spent) act = w.men.Sal.actionSince;
+        if (w.things.owedTaken && w.things.owedTaken.tick === tick) takes.push({ tick, things: w.things.owedTaken.things.slice(), left: w.things.owedTaken.left, spent: w.things.owedTaken.spent });
+        for (const r of w.things.owed ?? []) noHand = Math.max(noHand, r.noHand);
+        if (spent >= 0 && tick > spent) {
+          if (felt() !== game() + owed()) (wrong += 1), (run += 1), (longest = Math.max(longest, run));
+          else run = 0;
+        }
+        if (slapAt === null && ante >= 0) break;
+        if (spent >= 0 && tick - spent >= 900) break;
+      }
+      return { ended, ante, slapped, spent, gameSpent, act, takes, seen, wrong, longest, noHand, owed: owed(), felt: felt(), game: game(), stacks0, stacks1: all(), sal: { before: salBefore, felt: stacksOf(w.things, "Sal").length, game: w.game.view!.seats.Sal.stacks } };
+    };
+    const dry = anteOf(null);
+    expect(dry.ante, "the player's ante after the hand's end").toBeGreaterThan(dry.ended);
+    console.log(`ante: with no fine the hand ended on tick ${dry.ended} and the player's next ante was paid on tick ${dry.ante}`);
+    for (const before of [90, 60, 40, 30, 24, 16, 8, 4]) {
+      const r = anteOf(dry.ante - before);
+      const took = r.takes.reduce((n, t) => n + t.things.length, 0);
+      console.log(
+        `ante: slap ${before} ticks before the ante (tick ${r.slapped}): money_spent game tick ${r.gameSpent} (the table saw it on ${r.spent}); his action since ${r.act < 0 ? "none" : "+" + (r.act - r.gameSpent)}; ` +
+          `takes ${JSON.stringify(r.takes.map((t) => [t.tick - r.gameSpent, t.things, t.left]))}; refused tries ${r.noHand}; owed at the end ${r.owed}; felt ${r.felt} = game ${r.game} + owed ${r.owed}; ticks unequal ${r.wrong} (longest run ${r.longest}); ` +
+          `stacks on the table ${r.stacks0} -> ${r.stacks1}; Sal felt ${r.sal.before.felt} -> ${r.sal.felt}, game ${r.sal.before.game} -> ${r.sal.game}; the game then: ${r.seen.slice(0, 8).join(", ")}`,
+      );
+      expect(r.gameSpent, "the fine was charged").toBeGreaterThan(0);
+      // Taken once in full, or still owed in full: never both, never twice.
+      expect(took + r.owed).toBe(1);
+      expect(r.takes.length).toBeLessThanOrEqual(1);
+      for (const t of r.takes) expect(t.spent).toBe(r.gameSpent);
+      expect(r.felt).toBe(r.game + r.owed);
+      expect(r.longest, "the longest run of ticks with the felt not the game's count plus what is owed").toBeLessThanOrEqual(1);
+    }
+  });
 });
