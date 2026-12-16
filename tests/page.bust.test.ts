@@ -10,7 +10,10 @@ import { launch } from "../tools/lib/browser.mjs";
 // @ts-expect-error JS helper shared with the tools
 import { freePort } from "../tools/lib/page.mjs";
 
-type Live = Window & { vrPoker: { ready: Promise<unknown>; seated(): boolean; state(): World; step(n: number): World; mouseAt(p: [number, number, number]): [number, number] } };
+type Live = Window & {
+  vrPoker: { ready: Promise<unknown>; seated(): boolean; state(): World; step(n: number): World; mouseAt(p: [number, number, number]): [number, number] };
+  record(w: World): void; events: string[]; writes: number;
+};
 let server: ViteDevServer;
 let port: number;
 beforeAll(async () => {
@@ -35,6 +38,7 @@ const next = (page: Page, until: "decision" | "settlement" | "end" = "decision")
     const api = (window as unknown as Live).vrPoker;
     for (let i = 0; i < 8000; i++) {
       const w = api.step(1);
+      (window as unknown as Live).record(w);
       const { view, pending, over } = w.game;
       if (!view || w.hands.autoplay || !api.seated() || w.mode !== "live") throw Error("Lost the player's live seat");
       if (over || (until !== "end" && view.nightOver) || (until === "decision" && pending?.actor === "You")) {
@@ -48,10 +52,16 @@ const next = (page: Page, until: "decision" | "settlement" | "end" = "decision")
     throw Error("No " + until + " within 8000 ticks");
   }, until);
 
-const aim = async (page: Page, target: "keys" | [number, number]) => {
+const aim = async (page: Page, target: "keys" | "card" | "stack" | [number, number]) => {
   const point = await page.evaluate(({ target, felt }) => {
     const api = (window as unknown as Live).vrPoker;
-    const [x, y] = api.mouseAt(target === "keys" ? api.state().things.list.find(t => t.kind === "keys")!.p : [target[0], felt, target[1]]);
+    const things = api.state().things.list;
+    const row = things.filter(t => t.kind === "card" && t.owner === "You" && t.data.spot === "row");
+    const [x, y] = api.mouseAt(target === "keys" ? things.find(t => t.kind === "keys")!.p
+      : target === "card" ? row[Math.floor(row.length / 2)]!.p
+      : target === "stack" ? things.filter(t => t.kind === "stack" && t.owner === "You" && t.where === "table" && t.data.spot === "pile")
+        .sort((a, b) => b.p[1] - a.p[1] || b.p[0] - a.p[0])[0]!.p
+      : [target[0], felt, target[1]]);
     const box = document.querySelector("#view")!.getBoundingClientRect();
     const u = box.left + (1 + x) * box.width / 2;
     const v = box.top + (1 - y) * box.height / 2;
@@ -68,12 +78,14 @@ const watchKeys = (page: Page, ticks: number) => page.evaluate((ticks) => {
   let tookKeys = false;
   for (let i = 0; i < ticks; i++) {
     w = api.step(1);
+    (window as unknown as Live).record(w);
     if (w.hands.autoplay || !api.seated()) throw Error("Lost human control");
     if (w.hands.moves.some(m => m.do === "stake_keys")) stakes++;
     if (w.hands.left.holds === "keys" || w.hands.right.holds === "keys") tookKeys = true;
   }
   const k = w.things.list.find(t => t.kind === "keys")!;
   return { tick: w.tick, held: k.heldBy, tookKeys, asleep: k.asleep, radius: Math.hypot(k.p[0], k.p[2]), stakes,
+    grips: [w.hands.left.holds, w.hands.right.holds], pot: w.game.view!.potDollars,
     stage: w.game.view!.stage, keys: w.game.view!.player.hasKeys, pending: w.hands.reading.some(m => m.input.do === "stake_keys") };
 }, ticks);
 
@@ -105,16 +117,42 @@ const play = async (seed: number, choice: (page: Page, offerTick: number) => Pro
   const { page, close, consoleLines }: { page: Page; close(): Promise<void>; consoleLines: string[] } = await launch({ frameLimit: true });
   try {
     page.setDefaultTimeout(120_000);
+    await page.addInitScript(() => {
+      const live = window as unknown as Live;
+      const set = Storage.prototype.setItem;
+      live.writes = 0;
+      Storage.prototype.setItem = function (k: string, v: string) {
+        set.call(this, k, v);
+        if (this === localStorage && k === "vr-poker.memory") live.writes++;
+      };
+      live.events = [];
+      let total = 800, night = 1;
+      live.record = w => {
+        const view = w.game.view!;
+        if (night !== view.nightNumber) { night = view.nightNumber; total = 800; }
+        for (const e of w.game.happenings) {
+          if (e.kind === "man_tops_up") {
+            total += e.dollars;
+            live.events.push(e.man + " adds " + e.dollars);
+          } else if (e.kind === "ante_paid" && night === 2 && e.seat === "You") live.events.push("ante " + e.dollars);
+          else if (e.kind === "keys_matched") live.events.push(e.man + " matches " + e.dollars);
+          else if (e.kind.startsWith("keys_") || e.kind === "night_ended" || e.kind === "move_refused") live.events.push(e.kind);
+        }
+        if (view.totalDollars !== total) throw Error("Money changed without a top-up at " + w.tick);
+      };
+    });
     await page.goto(`http://127.0.0.1:${port}/?seed=${seed}&w=384&h=216`);
     await page.waitForFunction(() => (window as unknown as Live).vrPoker?.ready);
     await page.evaluate(() => (window as unknown as Live).vrPoker.ready);
     await sit(page);
-    // Both seeds lose two hands betting and raising, keeping all five, then showing.
-    for (const hand of [1, 2]) {
+    // The tie seed runs out on its third hand. All three seeds keep all five cards.
+    const hands = seed === 38139 ? ["bdbbs", "bbdbbs", "ds"] : ["bbdbbs", "bbdbbs"];
+    for (const [index, keys] of hands.entries()) {
+      const hand = index + 1;
       const ante = await next(page);
-      expect(ante).toMatchObject({ hand, what: "ante", bank: hand === 1 ? 200 : 100, keys: true, nights: 0 });
+      expect(ante).toMatchObject({ hand, what: "ante", bank: seed === 38139 ? [200, 110, 10][index] : hand === 1 ? 200 : 100, keys: true, nights: 0 });
       await page.keyboard.press("a");
-      for (const key of "bbdbbs") {
+      for (const key of keys) {
         const at = await next(page);
         expect(at).toMatchObject({ hand, what: key === "b" ? "turn" : key === "d" ? "draw" : "show", keysHand: false });
         if (secondShow && hand === 2 && key === "s") await secondShow(page);
@@ -122,7 +160,7 @@ const play = async (seed: number, choice: (page: Page, offerTick: number) => Pro
       }
     }
     const offer = await next(page);
-    expect(offer).toMatchObject({ hand: 3, what: "stake_keys", keysHand: true, bank: 0, keys: true, over: false, nights: 0 });
+    expect(offer).toMatchObject({ hand: hands.length + 1, what: "stake_keys", keysHand: true, bank: 0, keys: true, over: false, nights: 0 });
     await choice(page, offer.tick);
     expect(consoleLines.filter((line) => /^(pageerror|error):/.test(line))).toEqual([]);
   } finally {
@@ -131,6 +169,71 @@ const play = async (seed: number, choice: (page: Page, offerTick: number) => Pro
 };
 
 describe("a natural bust at the desktop table", () => {
+  it("stakes on a second drop, survives a tie, loses once and pays the next night's ante by hand", async () => {
+    await play(38139, async page => {
+      await aim(page, "keys");
+      await watchKeys(page, 20);
+      await page.mouse.down();
+      expect(await watchKeys(page, 92)).toMatchObject({ held: "left", stakes: 0 });
+      await aim(page, [-0.29, 0.33]);
+      await watchKeys(page, 60);
+      await page.mouse.up();
+      expect(await watchKeys(page, 160)).toMatchObject({ stage: "keys_offer", held: null, keys: true, stakes: 0, pending: false });
+      await carryKeys(page);
+      expect(await watchKeys(page, 75)).toMatchObject({ held: "left", keys: true, stakes: 0, pending: false });
+      await page.mouse.up();
+      expect(await watchKeys(page, 198)).toMatchObject({ held: null, keys: false, stakes: 1 });
+      for (let deal = 0; deal < 2; deal++) {
+        expect(await next(page)).toMatchObject({ hand: 4, what: "draw", keysHand: true, keys: false, bank: 0 });
+        expect(await pressKeys(page)).toMatchObject({ held: null, tookKeys: false, keys: false, stakes: 0, pot: 150 });
+        await page.keyboard.press("Space");
+        await watchKeys(page, 120);
+        expect(await next(page)).toMatchObject({ hand: 4, what: "show", keysHand: true, keys: false });
+        await aim(page, "card");
+        await watchKeys(page, 20);
+        await page.mouse.down();
+        expect((await watchKeys(page, 92)).grips).toContain("fan.You");
+        await page.keyboard.press("f");
+        await watchKeys(page, 80);
+        await page.keyboard.press("f");
+        await watchKeys(page, 135);
+        await page.mouse.up();
+        await watchKeys(page, 100);
+      }
+      expect(await next(page)).toMatchObject({ reason: "lost_keys_hand", keys: false, over: false, bank: 0, nights: 1, bust: true });
+      expect(await next(page, "end")).toMatchObject({ reason: "lost_keys_hand", over: true, nights: 1 });
+      await page.waitForFunction(() => !(window as unknown as Live).vrPoker.seated() && document.body.dataset.page === "first");
+      await sit(page);
+      const fresh = await page.evaluate(() => {
+        const { vrPoker, events, writes } = window as unknown as Live;
+        const w = vrPoker.state();
+        return { night: w.game.view!.nightNumber, grips: [w.hands.left.holds, w.hands.right.holds],
+          keys: w.things.list.filter(t => t.kind === "keys").map(t => [t.id, t.where, t.heldBy]),
+          held: w.things.list.filter(t => t.heldBy === "left" || t.heldBy === "right").map(t => t.id),
+          saved: JSON.parse(localStorage.getItem("vr-poker.memory")!).nightsPlayed, writes, events };
+      });
+      expect(fresh).toEqual({ night: 2, grips: [null, null], keys: [["keys", "table", null]], held: [], saved: 1, writes: 1,
+        events: ["keys_offered", "keys_staked", "Donnie matches 50", "Vince matches 50", "Sal matches 50",
+          "keys_hand_tied", "keys_lost", "night_ended"] });
+      expect(await next(page)).toMatchObject({ hand: 1, what: "ante", bank: 200, keys: true, nights: 1 });
+      await aim(page, "stack");
+      await watchKeys(page, 20);
+      await page.mouse.down();
+      expect((await watchKeys(page, 92)).grips.some(Boolean)).toBe(true);
+      await aim(page, [0, 0.1]);
+      await watchKeys(page, 135);
+      await page.mouse.up();
+      await watchKeys(page, 160);
+      expect(await next(page)).toMatchObject({ hand: 1, what: "turn", bank: 190, keys: true, nights: 1, over: false });
+      expect(await pressKeys(page)).toMatchObject({ tookKeys: true, keys: true, stakes: 0 });
+      expect(await page.evaluate(() => {
+        const { writes, events, vrPoker } = window as unknown as Live;
+        const w = vrPoker.state();
+        return { writes, events, count: w.things.list.filter(t => t.kind === "keys").length, bank: w.game.view!.seats.You.dollars };
+      })).toEqual({ writes: 1, events: [...fresh.events, "ante 10"], count: 1, bank: 190 });
+    });
+  }, 300_000);
+
   it("a mouse drop before Sal's offer is not a stake; a fresh release during it is", async () => {
     // B8966, seed 5: up at 16042, free at 16070, asleep by 16088, offer 16113.
     // Before the fix the page staked at 16147 without another input.
@@ -196,6 +299,7 @@ describe("a natural bust at the desktop table", () => {
         let staked = 0;
         for (let tick = 0; tick < 150; tick++) {
           const w = api.step(1);
+          (window as unknown as Live).record(w);
           const keys = w.things.list.filter(t => t.kind === "keys");
           if (w.hands.autoplay || keys.length !== 1 || w.game.view!.player.hasKeys) throw Error("Not one human stake");
           if (w.game.happenings.some(e => e.kind === "keys_staked")) staked++;
@@ -211,6 +315,9 @@ describe("a natural bust at the desktop table", () => {
       await page.mouse.up();
       expect(await watchKeys(page, 180)).toMatchObject({ held: null, tookKeys: false, stakes: 0, keys: false });
       expect(await next(page)).toMatchObject({ hand: 3, what: "draw", keysHand: true, keys: false, bank: 0 });
+      const matches = await page.evaluate(() => (window as unknown as Live).events);
+      expect(matches).toEqual(["keys_offered", "keys_staked", "Donnie matches 50", "Vince matches 50",
+        ...(side === "left" ? ["Sal adds 200"] : []), "Sal matches 50"]);
       expect(await page.evaluate(() => (window as unknown as Live).vrPoker.state().things.list.find(t => t.kind === "keys")!.p)).toEqual(handoff.p);
       expect(await pressKeys(page)).toMatchObject({ held: null, tookKeys: false, keys: false, stakes: 0 });
       if (side === "right") {
