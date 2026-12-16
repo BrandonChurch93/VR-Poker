@@ -40,7 +40,7 @@ const sum = (list: Thing[]) => list.reduce((a, t) => a + stacksWorth(t), 0);
 const tableOf = (world: World) => ({ seats: SEATS.map((s) => sum(moneyOf(world.things, s))), pot: sum(potOf(world.things)) });
 const gameOf = (world: World) => ({ seats: SEATS.map((s) => world.game.view!.seats[s].stacks), pot: world.game.view!.potStacks });
 
-const bones = guardBones("C10.05", K);
+const bones = guardBones("C10.05", K, "Vince", "cash");
 const thrown = (() => {
   const { n, world, hands } = night();
   n.engine.step(30);
@@ -163,7 +163,7 @@ describe("C10.05: a stack of the player's thrown at Vince by the hands", () => {
   });
 });
 
-describe("C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's right index pad is for the stack he caught", () => {
+describe("C10.05, the arm (src/scenes/men/cashplay.ts): where Vince's left index pad is for the stack he caught", () => {
   test("no arm before the stack is his; from that tick the hand comes onto the stack's top within the in steps and stays on it while the stack waits in his hand", () => {
     const spendAt = thrown.spends[0].at + 1;
     const first = thrown.arm[0];

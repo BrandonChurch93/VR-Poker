@@ -1,174 +1,338 @@
-// Single test-driven runtime route on D (d436a9f3b) for all 57 remaining Donnie & Vince
-// act / answer.use stand-in IDs. Scratch test only; zero edits to parts/PARTS.json or src/.
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+// Frozen on 56e29789c. Marking an entry built must never remove its test.
+// A shop preset proves a response to a dispatched event, not the player's ability
+// to make every hit. For ownership changes and guards, use the table's real objects.
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { Vector3 } from "three";
 import { startNight } from "../src/capture/worldtake";
-import { clockNumbers } from "../src/core/config";
-import { noTurn, type Vec3 } from "../src/core/world";
-import { bendAt } from "../src/scenes/men/dip";
+import { clockNumbers, config } from "../src/core/config";
+import { noTurn, type Vec3, type World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { leftCashPoseAt } from "../src/scenes/men/cashhold";
+import { bendAt, FOLD } from "../src/scenes/men/dip";
 import { gestureAt } from "../src/scenes/men/gesture";
-import { handAnswerOf } from "../src/scenes/men/handanswer";
-import { linePoseAt } from "../src/scenes/men/lineplay";
+import { jacketReachShare } from "../src/scenes/men/jacketreach";
+import { linePoseAt, type LinePose } from "../src/scenes/men/lineplay";
+import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
 import { directionFor, eyesOnly } from "../src/scenes/men/physicals";
-import { bodyAnswerOf, lineAnswers, standsStill } from "../src/scenes/sal/puppet/respond";
+import { ACTIONS } from "../src/scenes/sal/puppet/actions";
 import { hold, makeThing, release } from "../src/scenes/table";
+import { isPastTheLine, moneyOf } from "../src/scenes/table/money";
+import { drawnOnMove } from "../src/scenes/table/onmove";
 import { PEANUT_REPLY, peanutsOf } from "../src/scenes/table/peanut";
-import { SHOP_GAGS } from "../src/shop/gags";
+import { halfOf } from "../src/scenes/table/things";
+import { vinceHeldStill } from "../src/scenes/vince/still";
 import { readTheList } from "../src/sound/testing/listread";
 
 const k = clockNumbers().tickHz / clockNumbers().puppetStepHz;
 const NIGHT = { preset: "night.later", seed: 1987, autoplay: false } as const;
+type Man = "Donnie" | "Vince";
+let seated: SeatedMen;
 
-interface PartRow {
-  id: string;
-  state: string;
+function draw(w: World, man: Man) {
+  const shown = seated.men[man].drawAt(w, w.tick) as { order: string[]; now?: { name: string; step: number } };
+  expect(shown.order).toContain("applyBody");
+  expect(shown.order).toContain("applyFace");
+  return shown;
 }
-
-const ALL_57: readonly { id: string; man: "Donnie" | "Vince"; kind: "act" | "answer"; trigger: string }[] = (() => {
-  const raw = JSON.parse(readFileSync(join(__dirname, "..", "parts", "PARTS.json"), "utf8")) as { rows: PartRow[] };
-  return raw.rows
-    .filter(
-      (p) =>
-        p.state === "stand-in" &&
-        (p.id.startsWith("donnie.act.") ||
-          p.id.startsWith("donnie.answer.") ||
-          p.id.startsWith("vince.act.") ||
-          p.id.startsWith("vince.answer.")),
-    )
-    .map((p) => {
-      const man: "Donnie" | "Vince" = p.id.startsWith("donnie.") ? "Donnie" : "Vince";
-      const isAct = p.id.includes(".act.");
-      const trigger = p.id.replace(/^(donnie|vince)\.(act|answer)\./, "");
-      return { id: p.id, man, kind: isAct ? "act" : "answer", trigger };
-    });
-})();
-
-const runtimeProbe = (entry: (typeof ALL_57)[number]) => {
-  const gag = entry.kind === "answer" ? entry.trigger : entry.trigger === "H1.14" ? "hands.hair.vince" : null;
-  const line = entry.kind === "act" && entry.trigger === "A12.04" ? "A12.04" : null;
-  const baseNight = gag === "hands.grab.cards.vince" ? { ...NIGHT, preset: "hand.bet" as const } : NIGHT;
-  const { engine } = startNight(gag ? { ...baseNight, gag } : line ? { ...baseNight, line } : { ...baseNight });
-  const w = engine.world;
-  const s = w.men[entry.man];
-
-  const dirId = gag ? directionFor(gag) : entry.trigger;
-  const expectedBody = gag ? bodyAnswerOf(gag) : null;
-  const handMove = gag ? handAnswerOf(gag)?.move ?? null : null;
-  const still = gag ? standsStill(entry.man, gag, entry.man) : false;
-  const genericLine = gag ? lineAnswers(gag) : false;
-  const eyes = dirId ? eyesOnly(dirId) : false;
-
-  const gagSeconds = gag ? SHOP_GAGS[gag]?.seconds ?? 12 : 12;
-  const ticks = Math.max(800, Math.ceil((gagSeconds + 4) * clockNumbers().tickHz));
-  let thingFiredTick = -1;
-  let lineSpokeTick = -1;
-  let dirGestureFired = false;
-  let bodyActionFired = false;
-  let dipFired = false;
-  let lookedAtYou = false;
-  const gagActions = new Set<string>();
-  const gagGestures = new Set<string>();
-
-  for (let t = 0; t < ticks; ++t) {
-    engine.step(1);
-    const now = w.tick;
-    if (gag && thingFiredTick < 0 && w.game.happenings.some((h) => h.kind === "thing_done" && h.name === gag)) {
-      thingFiredTick = now;
-    }
-    if (line && lineSpokeTick < 0 && (s.lineId === line || w.talk.started.some((l) => l.lineId === line))) {
-      lineSpokeTick = now;
-    }
-    const active = gag ? thingFiredTick >= 0 : lineSpokeTick >= 0;
-    if (active) {
-      if (s.action && s.action !== "idle" && s.action !== "ante") gagActions.add(s.action);
-      if (expectedBody && s.action === expectedBody) bodyActionFired = true;
-      if (bendAt(s, now, k) !== 0) dipFired = true;
-      if (s.lookAt === "You" || s.lookAt === "your-hand") lookedAtYou = true;
-      const g = gestureAt(s, now, k);
-      if (g?.id) {
-        gagGestures.add(g.id);
-        if (dirId && g.id === dirId) dirGestureFired = true;
-      }
-    }
-  }
-
-  let route: "distinct-motion" | "eyes-only" | "vince-still" | "generic-line" | "no-response";
-  if (still) route = "vince-still";
-  else if (dirGestureFired || bodyActionFired || dipFired || (line === "A12.04" && lineSpokeTick >= 0)) route = "distinct-motion";
-  else if (genericLine) route = "generic-line";
-  else if (eyes && lookedAtYou) route = "eyes-only";
-  else route = "no-response";
-
-  return {
-    id: entry.id,
-    man: entry.man,
-    trigger: entry.trigger,
-    thingFiredTick,
-    lineSpokeTick,
-    route,
-    dirId,
-    handMove,
-    expectedBody,
-    dirGestureFired,
-    bodyActionFired,
-    lookedAtYou,
-    gestures: [...gagGestures],
-    actions: [...gagActions],
-  };
+// Independent expected identifiers, not a lookup in the implementation.
+const routes: Record<string, string> = {
+  "vince.act.A12.04": "A12.04",
+  "vince.act.H1.14": "H1.14",
+  "vince.answer.use.lighter.flame.vince": "C9.04",
+  "donnie.answer.use.lighter.flame.donnie": "heat.donnie",
+  "vince.answer.use.ball.hit.vince": "bounce.vince",
+  "donnie.answer.use.ball.hit.donnie": "bounce.donnie",
+  "vince.answer.use.quarters.hit.vince": "change.vince",
+  "vince.answer.use.camera.shot.vince": "G3.15",
+  "donnie.answer.use.camera.shot.donnie": "G3.16",
+  "vince.answer.use.hairspray.spray.vince": "spray.vince",
+  "donnie.answer.use.hairspray.spray.donnie": "G4.03",
+  "vince.answer.use.hairspray.fire.vince": "G4.09",
+  "donnie.answer.use.hairspray.fire.donnie": "G4.10",
+  "vince.answer.use.firecrackers.single.vince": "pop.vince",
+  "donnie.answer.use.firecrackers.single.donnie": "pop.donnie",
+  "vince.answer.use.extinguisher.blast.vince": "G4.23",
+  "donnie.answer.use.extinguisher.blast.donnie": "G4.24",
+  "donnie.answer.use.clippers.mullet.donnie": "G5.03",
+  "donnie.answer.use.clippers.mustache.donnie": "G5.05",
+  "vince.answer.use.clippers.hair.vince": "G5.06",
+  "vince.answer.use.clippers.skin.vince": "cheek.vince",
+  "donnie.answer.use.clippers.skin.donnie": "cheek.donnie",
+  "donnie.answer.use.tonic.grow.donnie": "G5.11",
+  "vince.answer.use.tonic.grow.vince": "G5.12",
+  "donnie.answer.use.tonic.nothing.donnie": "G5.16",
+  "vince.answer.use.tonic.nothing.vince": "G5.17",
+  "vince.answer.hands.slap.vince": "H1.02",
+  "donnie.answer.hands.slap.donnie": "H1.03",
+  "vince.answer.hands.fist.vince": "H1.05",
+  "donnie.answer.hands.fist.donnie": "H1.06",
+  "vince.answer.hands.pat.vince": "H1.08",
+  "donnie.answer.hands.pat.donnie": "H1.09",
+  "vince.answer.hands.drink.vince": "H1.11",
+  "donnie.answer.hands.drink.donnie": "H1.12",
+  "donnie.answer.hands.hair.donnie": "H1.13",
+  "vince.answer.hands.hair.vince": "H1.14",
+  "vince.answer.hands.jacket.vince": "C14.07",
+  "vince.answer.hands.peanut.vince": "C6.10",
+  "donnie.answer.hands.peanut.donnie": "C6.11",
+  "vince.answer.hands.cards.vince": "cards.vince",
+  "donnie.answer.hands.cards.donnie": "cards.donnie",
+  "vince.answer.hands.cash.vince": "C10.05",
+  "donnie.answer.hands.cash.donnie": "hands.cash.donnie",
+  "vince.answer.hands.throw.vince": "brush.vince",
+  "donnie.answer.hands.throw.donnie": "brush.donnie",
+  "vince.answer.hands.cutter.vince": "away.vince",
+  "donnie.answer.hands.cutter.donnie": "away.donnie",
+  "vince.answer.hands.grab.toothpick.vince": "toothpick.vince",
+  "donnie.answer.hands.grab.chain.donnie": "H1.17",
+  "vince.answer.hands.grab.glass.vince": "glass.vince",
+  "donnie.answer.hands.grab.glass.donnie": "glass.donnie",
+  "vince.answer.hands.grab.cards.vince": "B8.01",
+  "donnie.answer.hands.grab.cards.donnie": "B8.06",
+  "vince.answer.hands.grab.money.vince": "B9.07",
+  "donnie.answer.hands.grab.money.donnie": "B9.11",
+  "vince.answer.temper.vince.2": "H2.04",
+  "donnie.answer.temper.donnie.2": "H2.06",
 };
 
-describe("B8586 single runtime route across all 57 remaining Donnie and Vince stand-in IDs", () => {
-  beforeAll(async () => {
-    await readTheList();
-  }, 90_000);
+function atTable(man: Man, event: string, lead = 30) {
+  const grab = /^hands\.grab\.(cards|money|glass)\./.exec(event)?.[1];
+  const cash = event.startsWith("hands.cash.");
+  if (!grab && !cash) return startNight({ ...NIGHT, gag: event });
+  const n = startNight(NIGHT);
+  const w = n.engine.world;
+  const hands = scriptedHands(config, tablePort, n.engine.ctx.random);
+  n.setSource(hands);
+  n.engine.step(lead);
+  if (cash) {
+    const [x, , z] = tablePort.layout(w).menEyes[man];
+    hands.add([{ do: "take", hand: "left", thing: "stack.You.14" },
+      { do: "toss", hand: "left", toward: [x, z] }, { do: "rest", hand: "left" }]);
+    return n;
+  }
+  if (grab === "cards") {
+    w.hands.autoplay = true;
+    for (let i = 0; i < 3000; ++i) {
+      const dealt = w.things.list.filter(t => t.kind === "card" && t.owner !== null && t.where !== "away");
+      if (dealt.length >= 20 && dealt.every(c => c.where === "table" && c.asleep)) break;
+      n.engine.step(1);
+    }
+    w.hands.autoplay = false;
+  }
+  const candidates = grab === "money" ? moneyOf(w.things, man)
+    .filter(t => t.kind === "stack" && !isPastTheLine([t.p[0], t.p[2]]))
+    .sort((a,b) => b.p[1] - a.p[1] || a.id.localeCompare(b.id)) :
+    w.things.list.filter(t => grab === "cards" ?
+      t.kind === "card" && t.owner === man && t.where === "table" && t.asleep : t.id === "glass." + man);
+  if (grab === "cards") expect(candidates).toHaveLength(5);
+  const thing = candidates[grab === "cards" ? 2 : 0]!;
+  expect(thing, event).toBeDefined();
+  hands.add([{ do: "take", hand: "left", thing: thing.id }, { do: "rest", hand: "left" }]);
+  return n;
+}
 
-  it("runs all 57 IDs through startNight and classifies real runtime routing", () => {
-    expect(ALL_57.length).toBe(57);
-    const rows = ALL_57.map(runtimeProbe);
+const eyeTargets: Record<string, string[]> = {
+  "H1.08": ["your-hand", "You"], "G4.03": ["You", "show-left"],
+  "G5.06": ["show-right"], "H1.14": ["cards"],
+};
+const stillLines = new Set(["G4.09", "G4.23", "H1.02", "H1.11"]);
+const twoHands = new Set(["G3.16", "G4.24", "G5.03", "G5.05", "G5.11", "H1.13"]);
 
-    const byRoute = rows.reduce<Record<string, typeof rows>>((acc, r) => {
-      (acc[r.route] ??= []).push(r);
-      return acc;
-    }, {});
+function fullPose(p: LinePose | null, id: string) {
+  expect(p?.id).toBe(id);
+  expect(!!p!.L).toBe(twoHands.has(id));
+  for (const arm of [p!.R, p!.L]) if (arm) {
+    expect([...arm.at, ...arm.along, arm.share].every(Number.isFinite)).toBe(true);
+    expect(arm.share).toBeGreaterThan(0);
+    expect(Math.hypot(...arm.along)).toBeGreaterThan(0);
+  }
+}
 
-    console.log(
-      "MEASURED 57-ID runtime summary on D: " +
-        Object.entries(byRoute)
-          .map(([k, v]) => `${k}=${v.length}`)
-          .join(", "),
-    );
-    for (const r of rows) {
-      if (r.route !== "distinct-motion") {
-        console.log(
-          `  [${r.route}] ${r.id} (fired=${r.thingFiredTick >= 0 ? r.thingFiredTick : r.lineSpokeTick} dir=${r.dirId ?? "-"} gesture=${r.dirGestureFired} body=${r.bodyActionFired} look=${r.lookedAtYou})`,
-        );
+function answer(man: Man, event: string, id: string, lead = 30) {
+  const { engine } = atTable(man, event, lead);
+  const w = engine.world, s = w.men[man];
+  const still = stillLines.has(id), cash = event.startsWith("hands.cash."), duck = id === "H1.06";
+  if (!still && !cash && !duck && id !== "H1.05") expect(directionFor(event)).toBe(id);
+  let receipt = -1, stamp = -1, first = -1, peak = -1, home = -1, said = -1, end = -1;
+  let last = "", away = false, back = false, spends = 0, held = false, hit = false;
+  let contacts = 0, withAnte = 0;
+  const targets: string[] = [];
+  for (let i = 0; i < 2600; ++i) {
+    engine.step(1);
+    const tick = w.tick;
+    for (const h of w.game.happenings) {
+      if (h.kind === "thing_done" && h.name === event && h.man === man && receipt < 0) {
+        receipt = tick;
+        stamp = h.happenedTick ?? h.tick;
+        last = s.action + "@" + s.actionSince;
+      }
+      if (cash && h.kind === "money_spent") {
+        expect([h.to, h.stacks]).toEqual([man, 1]);
+        ++spends;
       }
     }
-
-    for (const r of rows) {
-      if (r.id.includes(".answer.")) expect(r.thingFiredTick, r.id).toBeGreaterThanOrEqual(0);
+    if (cash && w.things.happened.some(h => h.id === "stack.You.14" && h.what === "hit" && h.on === man)) hit = true;
+    if (receipt < 0) continue;
+    const row = w.talk.started.find(l => l.lineId === id && l.speaker === man);
+    if (row) { said = tick; end = row.endTick; }
+    if (still) {
+      if (end > 0 && tick >= end) { home = tick; break; }
+      if (!held && vinceHeldStill(w, tick)) {
+        held = true;
+        expect(draw(w, man).order).not.toContain("line");
+      }
+      const action = s.action + "@" + s.actionSince;
+      if (action !== last) expect(ACTIONS[s.action]?.kind === "game" || s.action === "idle", action).toBe(true);
+      last = action;
+      if (s.gesture?.event === event) throw new Error("unwanted gesture at " + tick);
+      continue;
     }
+    const g = gestureAt(s, tick, k);
+    const p = cash ? leftCashPoseAt(w, man, tick, k) : null;
+    const active = cash ? p?.id === id : duck ? s.dip?.id === id && s.dip.since != null : g?.id === id;
+    if (!active) {
+      if (first >= 0 && home < 0) {
+        home = tick;
+        expect(linePoseAt(w, man, tick, k)?.id).not.toBe(id);
+        if (duck) expect(bendAt(s, tick, k)).toBe(0);
+      }
+      if (home >= 0 && ((id !== "H1.14" && id !== "C10.05") || said >= 0)) break;
+      continue;
+    }
+    if (first < 0) {
+      first = tick;
+      if (!duck && !cash && id !== "H1.05") {
+        expect(s.gesture?.event).toBe(event);
+        expect(s.gesture?.cue).toBe(stamp);
+      }
+    }
+    if (s.lookAt && targets.at(-1) !== s.lookAt) targets.push(s.lookAt);
+    const share = cash ? p!.R.share : duck ? bendAt(s, tick, k) / FOLD : g!.share;
+    if (cash && (tick - first) % k === 0) {
+      const { order } = draw(w, man);
+      expect(order).toContain("cash");
+      expect(order).not.toContain("line");
+      if (s.action === "ante" && order.includes("reach")) ++withAnte;
+      if (share === 1) {
+        const stack = w.things.list.find(t => t.id === "stack.You.14")!;
+        expect([stack.owner, stack.data.keptBy]).toEqual([man, man]);
+        const tip = seated.men[man].root.getObjectByName("index_3_L")!.getWorldPosition(new Vector3());
+        const top = new Vector3(stack.p[0], stack.p[1] + halfOf(stack), stack.p[2]);
+        expect(tip.distanceTo(top), man + " index at " + tick).toBeLessThan(0.001);
+        ++contacts;
+      }
+    }
+    if (share > 0 && share < 1) {
+      if (peak < 0) away = true;
+      else back = true;
+    }
+    if (share !== 1 || peak >= 0) continue;
+    peak = tick;
+    const { order } = draw(w, man);
+    if (duck) {
+      expect(bendAt(s, tick, k)).toBeCloseTo(-1.704, 6);
+      expect(order).toContain("dip");
+    } else if (eyesOnly(id)) expect(linePoseAt(w, man, tick, k)).toBeNull();
+    else if (cash) fullPose(p, id);
+    else {
+      fullPose(linePoseAt(w, man, tick, k), id);
+      expect(order, event + " at " + tick).toContain("line");
+    }
+  }
+  const ticks = JSON.stringify({ event, id, stamp, receipt, first, peak, home, said, end, contacts, withAnte });
+  expect(receipt, ticks).toBeGreaterThan(0);
+  expect(stamp, ticks).toBeGreaterThanOrEqual(0);
+  if (still) {
+    expect(held, ticks).toBe(true);
+    expect(said, ticks).toBeGreaterThanOrEqual(receipt);
+    expect(home, ticks).toBeGreaterThan(said);
+    expect(home, ticks).toBe(end);
+  } else {
+    expect(first, ticks).toBeGreaterThanOrEqual(stamp);
+    expect(peak, ticks).toBeGreaterThan(first);
+    expect(home, ticks).toBeGreaterThan(peak);
+    expect([away, back], ticks).toEqual([true, true]);
+    if (eyeTargets[id]) expect(targets, ticks).toEqual(eyeTargets[id]);
+    if (id === "H1.14" || id === "C10.05") expect(said, ticks).toBeGreaterThanOrEqual(receipt);
+    if (cash) {
+      expect([hit, spends], ticks).toEqual([true, 1]);
+      expect(contacts, ticks).toBeGreaterThan(10);
+      if (lead === 30) expect(withAnte, ticks).toBeGreaterThan(0);
+    }
+  }
+  console.log("MEASURED response", ticks);
+}
 
-    // Verify the previously untested cash answer reaches runtime motion.
-    const donnieCash = rows.find((r) => r.id === "donnie.answer.hands.cash.donnie");
-    expect(donnieCash?.thingFiredTick).toBeGreaterThanOrEqual(0);
-    expect(donnieCash?.route).toBe("distinct-motion");
+describe("Two acts and 55 answers at the table", () => {
+  beforeAll(async () => {
+    await readTheList();
+    // Registers the same hand givers as the page. Without them a test sees
+    // the world flight only and can never prove the stack rides his palm.
+    seated = await seatThree("rough");
+  }, 90_000);
+  afterAll(() => seated?.leave());
+  it("keeps all 57 IDs even after the parts register changes", () => {
+    expect(Object.keys(routes)).toHaveLength(57);
+    expect(Object.keys(routes).filter(id => id.includes(".answer."))).toHaveLength(55);
+    expect(routes["vince.act.H1.14"]).toBe(routes["vince.answer.hands.hair.vince"]);
+    expect(routes["vince.answer.hands.peanut.vince"]).toBe("C6.10");
+    expect(routes["donnie.answer.hands.peanut.donnie"]).toBe("C6.11");
+  });
+  // The separate peanut tests below follow the actual thrown object. The
+  // H1.14 test requires BOTH the timed stroke and the spoken act.
+  for (const [part, id] of Object.entries(routes)) {
+    if (part.includes(".act.") || part.includes(".hands.peanut.")) continue;
+    const event = part.split(".answer.")[1]!;
+    it(part + " -> " + id, () => answer(part.startsWith("vince.") ? "Vince" : "Donnie", event, id), 60_000);
+  }
+  it("Donnie also catches money thrown during the later opening", () =>
+    answer("Donnie", "hands.cash.donnie", "hands.cash.donnie", 560), 60_000);
+  it("Vince also catches money after his own ante", () =>
+    answer("Vince", "hands.cash.vince", "C10.05", 560), 60_000);
 
-    // Verify the exact measured runtime split on D (zero silent unrouted surprises):
-    // 50 distinct-motion (including donnie.answer.hands.fist.donnie via dip.ts and donnie.answer.hands.cash.donnie),
-    // 4 intentional vince-still, 2 generic-line (peanut.donnie, peanut.vince),
-    // and 1 (vince.answer.hands.grab.cards.vince) that needs real hand-to-card contact (tests/men.fist-grabcard.test.ts).
-    expect((byRoute["vince-still"] ?? []).length).toBe(4);
-    expect((byRoute["generic-line"] ?? []).map((r) => r.id).sort()).toEqual([
-      "donnie.answer.hands.peanut.donnie",
-      "vince.answer.hands.peanut.vince",
-    ]);
-    expect((byRoute["no-response"] ?? []).map((r) => r.id)).toEqual([
-      "vince.answer.hands.grab.cards.vince",
-    ]);
-    expect((byRoute["distinct-motion"] ?? []).length).toBe(50);
-  }, 180_000);
+  it("vince.act.A12.04 comes from the first real top up, with the money carried out of his jacket", () => {
+    const { engine } = startNight({ preset: "night.first", seed: 1987, autoplay: true });
+    const w: World = engine.world;
+    let paid = -1, spoke = -1, began = -1, touched = -1, released = -1, finished = -1;
+    const clip = "vince.action.top-up-his-money.1";
+    for (let i = 0; i < 140_000 && !w.game.over; ++i) {
+      engine.step(1);
+      if (paid < 0) {
+        const event = w.game.happenings.find(e => e.kind === "man_tops_up" && e.man === "Vince");
+        if (!event || event.kind !== "man_tops_up") continue;
+        expect(event.firstTonight).toBe(true);
+        paid = w.tick;
+      }
+      const s = w.men.Vince;
+      if (w.talk.started.some(l => l.lineId === routes["vince.act.A12.04"] && l.speaker === "Vince")) spoke = w.tick;
+      if (s.action === "top up") {
+        began = s.actionSince;
+        const step = (w.tick - began) / k;
+        if (step === 9) {
+          const shown = draw(w, "Vince");
+          expect([shown.now?.name, shown.now?.step]).toEqual([clip, step]);
+          expect(shown.order).toContain("reach");
+          const wad = w.things.list.filter(t => t.kind === "stack" && t.data.mvSeat === "Vince" &&
+            Number(t.data.mvFirst) >= paid && t.data.mvKind === "top_up");
+          expect(wad.length).toBeGreaterThan(0);
+          expect(wad.every(t => drawnOnMove(w, t, w.tick)?.part === "rides")).toBe(true);
+          expect(jacketReachShare(clip, step)).toBe(1);
+          touched = w.tick;
+        }
+        if (step === 13 && jacketReachShare(clip, step) === 0) released = w.tick;
+      } else if (began >= 0) { finished = w.tick; break; }
+      if (w.tick - paid > 180) break;
+    }
+    expect(paid).toBeGreaterThan(0);
+    expect(began).toBeGreaterThanOrEqual(paid);
+    expect(spoke).toBeGreaterThanOrEqual(began);
+    expect(spoke).toBeLessThan(finished);
+    expect(touched).toBeGreaterThan(began);
+    expect(released).toBeGreaterThan(touched);
+    expect(finished).toBeGreaterThan(released);
+    console.log("MEASURED A12.04", { paid, spoke, began, touched, released, finished });
+  }, 240_000);
 
   it("B8615 real peanut release into Donnie proves C6.11 body/played return throw to the felt", () => {
     const night = startNight({ preset: "night.later", seed: 1987 });

@@ -3,7 +3,8 @@
 //
 // What the table does (src/scenes/table/cashkept.ts, keepThrownCash): on the game's spend the thrown stack is the
 // man's, at his hold point; it waits there, then leaves for his own pile and lands inside shop.returnSeconds.
-// What this file gives: where his right hand's index pad is for that, as a LinePose.
+// This file supplies a single index target in LinePose.R. The receiver's
+// drawer chooses the available hand; Vince and Donnie can still ante with R.
 // The hand comes onto the stack's top from the tick it is his, stays on it while it waits, lets it go on the
 // tick it leaves, and goes back. A pose has no memory: every reading is from the thing's own data and the tick.
 // It moves no thing, starts no move and sets no busy tick. Which pose wins over which is lineplay's.

@@ -16,9 +16,8 @@
 import type * as THREE from "three";
 
 import type { ManState, ThingsSlice } from "../../../core/world";
-import { cashPoseAt } from "../../men/cashplay";
-import { handFree } from "../../men/gesture";
-import { arm, type LinePose } from "../../men/lineplay";
+import { leftCashPoseAt, makeLeftCashHold } from "../../men/cashhold";
+import type { LinePose } from "../../men/lineplay";
 
 /** The thing done to him that this is for. */
 export const CASH_EVENT = "hands.cash.donnie";
@@ -29,19 +28,8 @@ interface CashWorld {
 }
 
 /** The place of his left index pad for the stack he caught, or null: nothing caught, his hand back, or his left hand has something. */
-export const donnieCashPoseAt = (world: CashWorld, tick: number, k: number): LinePose | null => {
-  if (!handFree(world.men.Donnie as ManState, "L")) return null;
-  const pose = cashPoseAt(world, "Donnie", tick, k);
-  return pose && pose.R.share > 0 ? pose : null;
-};
+export const donnieCashPoseAt = (world: CashWorld, tick: number, k: number): LinePose | null =>
+  leftCashPoseAt(world, "Donnie", tick, k);
 
 /** Lays that place on his left arm. True where it did. */
-export const makeCashHold = (root: THREE.Object3D, k: number) => {
-  const L = arm(root, "L");
-  return (world: CashWorld, tick: number): boolean => {
-    const pose = donnieCashPoseAt(world, tick, k);
-    if (!pose || !L) return false;
-    L(pose.R);
-    return true;
-  };
-};
+export const makeCashHold = (root: THREE.Object3D, k: number) => makeLeftCashHold(root, "Donnie", k);

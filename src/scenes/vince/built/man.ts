@@ -6,6 +6,7 @@ import { makeBowlHand, type BowlHanded } from "../bowlhand";
 import { makeHandAnswer, type HandAnswered } from "../../men/handanswer";
 import { markPainter } from "../../men/marks";
 import { makeLinePlay } from "../../men/lineplay";
+import { makeLeftCashHold } from "../../men/cashhold";
 import { makeCounter } from "../../men/counterdraw";
 import { lookTickBefore, makeReach, type Reach, type Reached } from "../../men/reach";
 import * as THREE from "three";
@@ -277,6 +278,7 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
 
   const marks = markPainter(root, "Vince");
   const linePlay = makeLinePlay(root, "Vince", k);
+  const cashHold = makeLeftCashHold(root, "Vince", k);
   const counter = makeCounter(root, k);
   // His right hand's own answer to a thing done to him (src/scenes/men/handanswer.ts; the lead's B8089).
   const handAnswer = makeHandAnswer(root, "Vince", c);
@@ -730,7 +732,11 @@ export const joinVince = (options: JoinOptions): BuiltVince => {
     // His own bowl at E4.08: his right hand on it while the table has it in his hand (../bowlhand.ts; B8227).
     const bowl: BowlHanded | null = o.play ? null : bowlHand.apply(world, tick);
     if (bowl) order.push("bowl");
-    else if (!o.play && !reached && !off) {
+    // At the first ante a stack thrown at him is still at his hold point.
+    // The right arm keeps its reach. Never take his fan to make the catch.
+    const cashHeld = !bowl && !o.play && !off && !sips.has(drawn.name) && cashHold(world, tick);
+    if (cashHeld) order.push("cash");
+    else if (!bowl && !o.play && !reached && !off) {
       // Blend the catch from the gesture he is actually finishing. Dropping
       // the pose at the last syllable snapped his wrist back to the rail.
       if (!sips.has(drawn.name) && linePlay(world, tick, !!answered)) order.push("line");
