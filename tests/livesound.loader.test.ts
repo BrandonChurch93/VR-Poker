@@ -185,7 +185,7 @@ describe("the order of loading", () => {
     const ofAThing = ["src/sound/things.ts", "src/sound/peanut.ts", "src/sound/peanutman.ts"];
     const looseThing = table.filter((r) => r.plays.some((p) => ofAThing.includes(p.file)) && r.plays.every((p) => ofAThing.includes(p.file) || p.file.startsWith("src/shop/"))).map((r) => r.id);
     expect([...looseThing].sort()).toEqual([...PLAYED_BY_A_LOOSE_THING].sort());
-    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(31); // 29 until the table said the pour (pour.glug, pour.overflow; stepActivities), 28 until the chair as the player gets up (stepLeft), 19 until the lighter's wheel (stepLighter), 20 until a peanut on a man, 22 until the lighter's flame and lid shut, 24 until the pour, the ranking card and the dice shaken, Dec 15, 2026
+    expect(PLAYED_BY_A_LOOSE_THING.length).toBe(37); // 31 until the tables said the breaks, the cap, the shell and the short pour (glass.smash, bottle.smash, beer.smash, beer.cap, peanut.crack, pour.short; stepActivities), 29 until the table said the pour (pour.glug, pour.overflow; stepActivities), 28 until the chair as the player gets up (stepLeft), 19 until the lighter's wheel (stepLighter), 20 until a peanut on a man, 22 until the lighter's flame and lid shut, 24 until the pour, the ranking card and the dice shaken, Dec 15, 2026
     for (const id of PLAYED_BY_A_LOOSE_THING) {
       expect(planned.has(id), id).toBe(false);
       expect(PLAYED_AHEAD, id).not.toContain(id);

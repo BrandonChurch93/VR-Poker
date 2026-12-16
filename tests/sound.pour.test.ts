@@ -79,11 +79,10 @@ describe("the four are on the list, have left the plan and wait with what a loos
       expect(PLAYED_AHEAD, id).not.toContain(id);
     }
     expect(SOUND.get("pour.stream")?.loop).toBe(true);
-    // What the table has no row for stays planned: a short pour. Until the table said the pour as an action with a
-    // thing (src/scenes/table/pour.ts; Dec 15, 2026) pour.glug and pour.overflow stood here too: they are played now
-    // (stepActivities; tests/sound.activity.test.ts).
-    expect(plan.entries.some((e) => e.id === "pour.short")).toBe(true);
-    for (const id of ["pour.glug", "pour.overflow"]) expect(plan.entries.some((e) => e.id === id), id).toBe(false);
+    // Until the table said the pour as an action with a thing (src/scenes/table/pour.ts; Dec 15, 2026) pour.glug,
+    // pour.overflow and, later that day, pour.short stood in the plan: they are played now (stepActivities;
+    // tests/sound.activity.test.ts, tests/sound.breaksays.test.ts).
+    for (const id of ["pour.glug", "pour.overflow", "pour.short"]) expect(plan.entries.some((e) => e.id === id), id).toBe(false);
   });
 });
 

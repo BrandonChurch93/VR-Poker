@@ -266,6 +266,15 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   // file): the table says both as actions with a thing (src/scenes/table/pour.ts; cues pour.own, pour.for, pour.overfill).
   "pour.glug",
   "pour.overflow",
+  // What the tables say of a thing as an action (stepActivities again; Dec 15, 2026): a glass, the whiskey bottle or
+  // a beer broken (src/scenes/table/things.ts), a beer's cap off (src/scenes/table/beer.ts), a shell cracked
+  // (src/scenes/table/crack.ts), a short pour (src/scenes/table/pour.ts).
+  "glass.smash",
+  "bottle.smash",
+  "beer.smash",
+  "beer.cap",
+  "peanut.crack",
+  "pour.short",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 
