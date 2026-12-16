@@ -70,6 +70,8 @@ interface Hand extends HandPose {
   /** How far the held thing is tipped now, radians, and whether the key that tips it is down (poses.ts, USE). */
   tip: number;
   tipping: boolean;
+  /** The glass the pointer was on when the key that tips went down: what the held vessel is poured into. */
+  pourInto: string | null;
   /** The button came up while the hand was still taking the thing. */
   upWaiting: boolean;
   /** Where the thing in the hand lay when the hand was sent for it. */
@@ -296,7 +298,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   const MAX_VALID_TICK = 1e9;
   const isValidTick = (tick: number): boolean => Number.isFinite(tick) && tick >= 0 && tick <= MAX_VALID_TICK;
   const queue: { tick: number; event: MouseEvent }[] = [];
-  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, tip: 0, tipping: false, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
+  const hand = (side: HandSide): Hand => ({ ...restPose(side, c), holds: null, mode: "free", line: [], lineTick: 0, from: null, stay: null, lift: 0, turn: 0, tip: 0, tipping: false, pourInto: null, upWaiting: false, tookAt: null, follow: 0, carried: 999, stroke: null, sendTo: null, named: null, sendTurn: 0, sendAbout: null, ways: null, still: 0, calls: null });
   // The eyes turn about the line to the middle of the table. Where the view straight ahead is given, they
   // start turned up from that line to it; the drag's limits stay about the line to the table.
   const toTable = norm(sub([0, feltY, 0.12], headAt));
@@ -478,6 +480,23 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     }
     return [next[0] + to[0] - now[0], next[1], next[2] + to[2] - now[2]];
   };
+  /**
+   * THE POUR INTO A GLASS. The table's stream falls straight down from the lowest point of the vessel's mouth, and a
+   * glass takes it within its own mouth's radius of the middle of its rim (src/scenes/table/pour.ts): so the vessel is
+   * carried up beside the glass until its foot is over the rim (`over`), then across with its mouth over the middle
+   * of the rim, and leans only once it stands there (`ready`). Null when the hand pours into no glass.
+   */
+  const pourOver = (world: Readonly<World>, h: Hand): { at: Vec3; midY: number; over: boolean; ready: boolean } | null => {
+    // (a vessel turned to him or to the men is at his mouth or held out: it is poured into nothing)
+    const shape = h.pourInto !== null && TURNS[h.turn] !== "you" && TURNS[h.turn] !== "men" ? held(world, h) : null;
+    const glass = shape && h.pourInto !== null ? port.shape(world, h.pourInto) : null;
+    if (!shape || !glass || world.hands.left.holds === glass.id || world.hands.right.holds === glass.id) return null;
+    const rim = add(glass.p, rot(glass.q, [0, glass.halfHeight, 0]));
+    const midY = Math.max(feltY + shape.halfHeight + 0.03 + h.lift, rim[1] + POUR_OVER_M + shape.halfHeight);
+    const over = h.tip > 1e-6 || shape.p[1] - shape.halfHeight >= rim[1] + POUR_OVER_M / 2;
+    const ready = over && Math.hypot(shape.p[0] - rim[0], shape.p[2] - rim[2]) <= POUR_NEAR_M;
+    return { at: [rim[0], rim[1], rim[2]], midY, over, ready };
+  };
   const carry = (world: Readonly<World>, side: HandSide, h: Hand, onFelt = false, over: Vec3 | null = null): HandPose | null => {
     const shape = held(world, h);
     if (!shape) return null;
@@ -491,6 +510,13 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     const asked = over ?? h.sendTo ?? aim();
     // (the pointer's own place, not the table's answer nor a place over the felt, is kept out of what stands)
     const a = !onFelt && over === null && h.sendTo == null ? clearOfStanding(world, shape, asked, y - shape.halfHeight) : asked;
+    // tipped into a glass (the pointer was on it when the key went down): up beside it first, then its mouth over
+    // the middle of that glass's rim, however far the pointer has gone since
+    const into = !onFelt && over === null && h.sendTo == null && !shape.flat ? pourOver(world, h) : null;
+    if (into) {
+      if (!into.over) return carryPose(side, c, shape, [a[0], into.midY, a[2]], turn);
+      return pourPose(side, c, shape, into.at, into.midY + shape.halfHeight, h.tip);
+    }
     // tipped over the place the pointer is on (the key, poses.ts USE): what it leans past falls there
     if (!onFelt && h.tip > 1e-6 && !shape.flat) return pourPose(side, c, shape, a, y + shape.halfHeight, h.tip);
     const pose = carryPose(side, c, shape, [a[0], y, a[2]], turn);
@@ -743,6 +769,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
   /** How far over a standing thing's grasp the hand comes before it comes down, above the thing's half height, and the arc of its way there, metres. */
   const OVER_STANDING_M = 0.08;
   const OVER_LIFT_M = 0.05;
+  /** A vessel poured into a glass is carried with its foot this far over that glass's rim, and leans once its middle is within POUR_NEAR_M of the rim's across the felt. */
+  const POUR_OVER_M = 0.03;
+  const POUR_NEAR_M = 0.012;
   /** A thing on the table that is not flat and whose half height is this or more is come down on from over it, metres. */
   const FROM_OVER_M = 0.02;
   /** A flat thing whose underside is this far or more over the felt lies on another thing; the least the hand comes over its grasp for it, metres. */
@@ -1515,7 +1544,12 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       else if (what === "lift") lift(side, N.wheelMetresPerNotch);
       else if (what === "lower") lift(side, -N.wheelMetresPerNotch);
       else if (what === "tip") {
-        if (h.holds !== null) h.tipping = true;
+        if (h.holds !== null) {
+          h.tipping = true;
+          // on a glass (not the one in the hand): the vessel's mouth goes over that glass's rim (carry, pourOver)
+          const under = pointed(world, side);
+          h.pourInto = under && under.kind === "glass" && under.id !== world.hands.left.holds && under.id !== world.hands.right.holds ? under.id : null;
+        }
       } else if (what === "lean") {
         // toward the thing the pointer is on, or the place on the felt it points at; kept while the key is down
         if (s.leanTo === null) s.leanTo = pointed(world, s.active)?.p ?? aim();
@@ -1909,7 +1943,9 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
         // the tip of the held thing follows its key: up while it is down and the hand carries, back when it is not
         const h = s[side];
         if (h.holds === null) h.tipping = false;
-        const to = h.tipping && h.mode === "carry" ? USE.mostRad : 0;
+        if (!h.tipping && h.tip <= 1e-6) h.pourInto = null;
+        // (poured into a glass, the vessel does not begin to lean before its mouth is over that glass)
+        const to = h.tipping && h.mode === "carry" && (h.tip > 1e-6 || pourOver(world, h)?.ready !== false) ? USE.mostRad : 0;
         h.tip = tidy(h.tip + clamp(to - h.tip, -USE.radPerSecond / hz, USE.radPerSecond / hz));
       }
       move(world, "left");
