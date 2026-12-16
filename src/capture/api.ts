@@ -18,6 +18,7 @@ import { stillInputs, type InputSource, type Inputs, type Mode, type World, type
 import { headsetSource, type HeadsetSource } from "../core/headset";
 import { useHeadsetGrade } from "../core/headsetgrade";
 import { mouseHands, tablePort, type MouseEvent, type MouseHands } from "../hands";
+import { bodyLeftTake, bodyWithTakeHead } from "./takebody";
 import { startHeadsetSession, type HeadsetSession } from "./headset";
 import { lensForEyes } from "./focus";
 import type { Card } from "../game/events";
@@ -269,13 +270,19 @@ export const createStage = (o: StageOptions) => {
     preset = night.preset;
     seed = night.seed;
     worldTake = null;
+    bodyLeftTake();
     remembered = false;
     pressed.length = 0;
   };
   if (isGamePreset(preset)) startGame(preset, o.seedNamed === false && o.mode === "capture" ? null : seed);
   /** The world to draw at a tick: read from the loaded take, or the engine's own. Null on the test scene. */
   const gameAt = (tick: number): { world: World; sceneTick: number } | null => {
-    if (worldTake) return { world: worldAt(worldTake, Math.floor(tick)), sceneTick: worldTake.startTick + tick };
+    if (worldTake) {
+      const world = worldAt(worldTake, Math.floor(tick));
+      // the drawn shoulders go with the take's head, as they do with the mouse's lean at the page (./takebody.ts)
+      bodyWithTakeHead(world, config);
+      return { world, sceneTick: worldTake.startTick + tick };
+    }
     if (night && !take) return { world: night.engine.world, sceneTick: night.engine.world.tick };
     return null;
   };
@@ -787,6 +794,7 @@ export const createStage = (o: StageOptions) => {
       frameIndex = 0;
       if (isWorldTake(given)) {
         // A take of the game: every frame is read from it and from nothing else.
+        bodyLeftTake();
         worldTake = parseWorldTake(JSON.stringify(given));
         take = null;
         await ready;
@@ -794,6 +802,7 @@ export const createStage = (o: StageOptions) => {
         return { preset: worldTake.preset, seed: worldTake.seed, ticks: worldTake.ticks, frames: framesOf(worldTake.ticks) };
       }
       worldTake = null;
+      bodyLeftTake();
       take = parseTake(JSON.stringify(given));
       await ready;
       await useSet(setOf(tier));
@@ -853,6 +862,7 @@ export const createStage = (o: StageOptions) => {
       stepped = true;
       take = null;
       worldTake = null;
+      bodyLeftTake();
       const n = Math.max(0, Math.floor(ticks));
       if (night) return night.engine.step(n);
       for (let i = 0; i < n; i++) sim.step();
@@ -864,6 +874,7 @@ export const createStage = (o: StageOptions) => {
       if (Number.isInteger(newSeed) && (newSeed as number) >= 0) seed = newSeed as number;
       take = null;
       worldTake = null;
+      bodyLeftTake();
       const wanted = newPreset && (presets[newPreset] || isGamePreset(newPreset)) ? newPreset : preset;
       if (isGamePreset(wanted)) {
         startGame(wanted, Number.isInteger(newSeed) || !gamePresets[wanted].seed || wanted === preset ? seed : null);
