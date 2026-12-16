@@ -41,6 +41,10 @@ export const stepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove;
   if (!t.data || typeof t.data.mvSeat !== "string" || t.heldBy !== null) return null;
   const move = moveOf(t, landingOf(list, t));
   if (!move) return null;
+  // Alone from its very first tick: the hand that held it in his fan let it go on that tick (salswap.ts, `letGo`;
+  // a stamp the men write alone is known later than its first tick, handsteps.ts `stampMen`). No hand is still
+  // to come to it: no giver is asked, and it is not a move that a hand's steps are missing for.
+  if (t.data.mvAlone === true && Number(t.data.mvKnown) <= move.first) return null;
   const steps = handStepsOf(move, t.data.mvAlone !== true);
   if (steps) return { move, steps };
   const alone = hasGiver(move.seat) ? aloneSteps(move, aloneAt(t, move)) : null;
