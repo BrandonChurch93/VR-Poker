@@ -141,6 +141,42 @@ describe("the shop's fixed view of all it sells (world.shop.show)", () => {
     expect(Math.hypot(box!.p[0] - P[0], box!.p[1] - P[1], box!.p[2] - P[2]) * 1000, "the boombox from its place 600 ticks on, mm").toBeLessThan(0.5);
   }, 120_000);
 
+  it("a row that names each thing's own place (at, the shop's word of 6:27 PM MT) has each thing there: three darts 32 mm apart on from p; an at of another count, or with a place that is no three finite numbers, is not read and p is the order's middle", () => {
+    const n = night();
+    n.step(3);
+    const y = restY("darts");
+    const P: Vec3 = [-0.1, y, 0.2];
+    const AT: Vec3[] = [[-0.1, y, 0.2], [-0.068, y, 0.2], [-0.036, y, 0.2]];
+    (n.world.shop as Word).show = {
+      bare: true,
+      rows: [
+        { uid: "bought.914", item: "darts", kind: "dart", p: P, yaw: 0, at: AT },
+        { uid: "bought.915", item: "darts", p: [0.2, y, 0.2], yaw: 0, at: AT.slice(0, 2) },
+        { uid: "bought.916", item: "darts", p: [0.2, y, -0.2], yaw: 0, at: [AT[0], [0, Number.NaN, 0], AT[2]] },
+      ],
+    };
+    n.step(1);
+    const of = (uid: string) => boughtIds(uid, 3).map((id) => n.world.things.list.find((t) => t.id === id)!);
+    const named = of("bought.914");
+    expect(named.map((t) => t?.kind)).toEqual(["dart", "dart", "dart"]);
+    named.forEach((t, k) => {
+      expect(t.p).toEqual(AT[k]);
+      expect(t.p).not.toBe(AT[k]);
+      // Its step is from the three's own middle, the second dart.
+      expect(Math.abs(Number(t.data.stepX) - (AT[k]![0] - AT[1]![0])) * 1000).toBeLessThan(0.001);
+      expect(Number(t.data.stepZ)).toBe(0);
+    });
+    for (const [uid, x, z] of [["bought.915", 0.2, 0.2], ["bought.916", 0.2, -0.2]] as [string, number, number][]) {
+      const three = of(uid);
+      expect(three.every(Boolean), uid).toBe(true);
+      three.forEach((t, k) => {
+        const step = memberStep("darts", k, 0);
+        expect(Math.abs(t.p[0] - (x + step[0])) * 1000, `${uid} ${k} x, mm`).toBeLessThan(0.001);
+        expect(Math.abs(t.p[2] - (z + step[1])) * 1000, `${uid} ${k} z, mm`).toBeLessThan(0.001);
+      });
+    }
+  });
+
   it("a row is not read when its uid has things already, its item is not sold, or its place or turn is no finite number; a good row beside them is read, and is not made twice", () => {
     const n = night();
     n.step(3);
