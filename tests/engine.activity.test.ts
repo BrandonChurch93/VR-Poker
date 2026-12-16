@@ -5,11 +5,16 @@ import { describe, expect, it } from "vitest";
 import { config } from "../src/core/config";
 import { createEngine } from "../src/core/engine";
 import { makeSystems } from "../src/core/systems";
-import { stillInputs, type Pose, type System, type Thing, type ThingHappening, type Vec3, type World } from "../src/core/world";
-import type { GameEvent, ThingDone } from "../src/game/events";
+import { stillInputs, type Pose, type SpokenLine, type System, type Thing, type ThingHappening, type Vec3, type World } from "../src/core/world";
+import { staringBack, watchingBrow } from "../src/core/stare";
+import { faceAt } from "../src/faces";
+import type { GameEvent, ManName, ThingDone } from "../src/game/events";
 import { norm, qNorm, sub } from "../src/hands/math";
+import { faceRowWorld } from "../src/scenes/men/facerow";
 import { lampPlaces, neonAt } from "../src/scenes/room/room";
 import { HAND } from "../src/scenes/table/queries";
+import { readTheList } from "../src/sound/testing/listread";
+import { SEAT } from "./faces.helpers";
 
 type Sample = (w: World, tick: number) => void;
 const hz = config.clock.tickHz;
@@ -20,6 +25,14 @@ const sight = (p: Vec3, target: Vec3): Pose => {
 const at = (kind: ThingHappening["what"], id: string, on: string, cue?: string): ThingHappening =>
   ({ what: kind, id, at: [0, 0.8, 0], speed: 0, on, cue });
 const observed = (cue: string, on = "You", id = "glass.You") => at("activity", id, on, cue);
+const watch = (man: ManName): Sample => (s) => {
+  const m = s.men[man], head = m.headDrawn;
+  s.hands.head = sight(s.hands.head.p, head?.next?.p ?? head?.p ?? m.head!);
+};
+const liveFace = (w: World, man: ManName) => faceAt({
+  world: faceRowWorld(w, man), tick: w.tick, man, config, seat: SEAT,
+  performance: null, lastPerformance: null, stepped: true,
+});
 const scene = (returning = false) => {
   const set = makeSystems({ playerByHands: true });
   let sample: Sample | undefined;
@@ -35,23 +48,21 @@ const scene = (returning = false) => {
   const w = engine.world;
   const events: GameEvent[] = [];
   const said: (string | null)[] = [];
+  const lines: SpokenLine[] = [];
   const step = (n = 1, contact?: Sample, buttons: string[] = []) => {
     sample = contact;
     presses = buttons;
     for (let i = 0; i < n; i++) {
       engine.step(1);
       events.push(...w.game.happenings);
-      for (const line of w.talk.started) said.push(line.momentId);
+      for (const line of w.talk.started) { said.push(line.momentId); lines.push({ ...line }); }
     }
   };
   const send = (...rows: ThingHappening[]) => step(1, (s) => s.things.happened.push(...rows));
   const things = () => events.filter((e): e is ThingDone => e.kind === "thing_done");
   const named = (name: string) => things().filter((e) => e.name === name);
-  const face: Sample = (s) => {
-    const head = s.men.Sal.headDrawn;
-    s.hands.head = sight(s.hands.head.p, head?.next?.p ?? head?.p ?? s.men.Sal.head!);
-  };
-  return { set, w, events, step, send, things, named, said, face };
+  const rows = (id: string) => lines.filter(l => l.lineId === id);
+  return { set, w, events, step, send, things, named, said, face: watch("Sal"), rows, lines };
 };
 
 describe("physical outcomes reach the other seats once, on the game clock", () => {
@@ -237,4 +248,114 @@ describe("physical outcomes reach the other seats once, on the game clock", () =
     expect(n.named("look.pink_light")).toHaveLength(1);
     expect(n.named("lean.back")).toHaveLength(1);
   });
+});
+
+describe("the player's view, actual timers and the answering faces", () => {
+  const hold = Math.round(config.game.stareSeconds * hz);
+  const puppet = hz / config.clock.puppetStepHz;
+  const vince = watch("Vince");
+  it("a glance lifts only one brow without buying an answer; leaving and coming back starts over", () => {
+    const a = scene(true), b = scene(true);
+    a.step(3 * hz);
+    const from = a.w.tick;
+    a.step(Math.round(config.talk.lookWithinSeconds * hz), vince);
+    const m = a.w.men.Vince;
+    expect(m.watched).toEqual({ since: from, completed: 0 });
+    expect(watchingBrow(m, a.w.tick, config)).toBe(0);
+    a.step(hz, vince);
+    const raised = liveFace(a.w, "Vince");
+    const plain = liveFace({ ...a.w, men: { ...a.w.men, Vince: { ...m, watched: undefined } } }, "Vince");
+    expect(raised.shapes.browOuterUpLeft).toBeGreaterThan(plain.shapes.browOuterUpLeft ?? 0);
+    expect(raised.shapes.browOuterUpRight).toEqual(plain.shapes.browOuterUpRight);
+    expect(raised.shapes.jawOpen).toEqual(plain.shapes.jawOpen);
+    expect(raised.blink).toBe(plain.blink);
+    expect(b.w.men.Vince.watched).toBeUndefined();
+    a.step(1, watch("Donnie"));
+    expect(watchingBrow(m, a.w.tick, config)).toBe(0);
+    expect(a.w.men.Donnie.watched?.since).toBe(a.w.tick - 1);
+    a.step(hold - 1, vince);
+    a.step(2 * hz);
+    expect(a.rows("C11.06")).toEqual([]);
+    expect(m.watched).toEqual({ since: null, completed: 0 });
+  }, 60000);
+
+  it("Vince waits for five seconds, holds his second look beyond his line and releases it, never stealing a bet", async () => {
+    await readTheList();
+    const n = scene(true), m = n.w.men.Vince;
+    n.step(3 * hz);
+    const t = n.w.tick;
+    n.step(hold, vince);
+    expect(n.rows("C11.06")).toEqual([]);
+    n.step(6 * hz, vince);
+    expect(n.rows("C11.06")).toHaveLength(1);
+    expect(n.rows("C11.06")[0].startTick - t).toBeGreaterThanOrEqual(hold);
+    n.step(3 * hz);
+    expect(m.watched).toEqual({ since: null, completed: 1 });
+    const second = n.w.tick;
+    n.step(2 * puppet, vince);
+    m.inbox.push({ action: "push a bet", must: true });
+    n.step(puppet, vince);
+    expect(m.action).toBe("push a bet");
+    expect(m.lookAt).toBe("pot");
+    let watched = 0, after = 0;
+    for (let i = 0; i < 14 * hz; i++) {
+      n.step(1, vince);
+      if (n.w.tick % puppet || m.action === "push a bet" || n.w.tick < second + 3 * hz) continue;
+      expect(m.lookAt).toBe("You");
+      expect(liveFace(n.w, "Vince").blink).toBe(0);
+      watched++;
+      if (n.rows("C11.08")[0]?.endTick < n.w.tick) after++;
+    }
+    expect(watched).toBeGreaterThan(8 * config.clock.puppetStepHz);
+    expect(n.rows("C11.08")).toHaveLength(1);
+    expect(n.rows("C11.08")[0].startTick - second).toBeGreaterThanOrEqual(hold);
+    expect(after).toBeGreaterThan(config.clock.puppetStepHz);
+    n.step(puppet);
+    expect(m.watched).toEqual({ since: null, completed: 2 });
+    expect(staringBack("Vince", m, n.w.tick, config)).toBe(false);
+    expect(n.named("stare.start")).toHaveLength(2);
+    expect(n.named("stare.end")).toHaveLength(2);
+    console.log("Vince, two actual looks", [t, second], n.lines.filter(l => l.momentId === "C11.m02"), { watched, after });
+  }, 90000);
+
+  it("Sal stares through the long silence, then blinks first on his last answer", async () => {
+    await readTheList();
+    const n = scene(true), m = n.w.men.Sal;
+    n.step(3 * hz);
+    n.step(hold + 6 * hz, n.face);
+    n.step(3 * hz);
+    let inGap = 0, shut = 0;
+    for (let i = 0; i < hold + 14 * hz; i++) {
+      n.step(1, n.face);
+      if (n.w.tick % puppet) continue;
+      const challenge = n.rows("C11.04")[0];
+      if (challenge && n.w.tick >= challenge.endTick && !n.rows("C11.05").length) {
+        expect(m.lookAt).toBe("You");
+        expect(liveFace(n.w, "Sal").blink).toBe(0);
+        inGap++;
+      }
+      if (m.lineId === "C11.05" && liveFace(n.w, "Sal").blink === 1) shut++;
+    }
+    expect(n.lines.filter(l => l.momentId === "C11.m01").map(l => l.lineId)).toEqual(["C11.01", "C11.04", "C11.05"]);
+    expect(inGap).toBeGreaterThanOrEqual(config.talk.gapSeconds["long pause"] * config.clock.puppetStepHz - 1);
+    expect(shut).toBeGreaterThan(0);
+    expect(staringBack("Sal", m, n.w.tick, config)).toBe(false);
+    console.log("Sal, second stare", n.lines.filter(l => l.momentId === "C11.m01"), { inGap, shut });
+  }, 90000);
+
+  it("Donnie's actual head, not his seat, yields one C11.10 after a continuous five seconds", async () => {
+    await readTheList();
+    const n = scene(true), donnie = watch("Donnie");
+    n.step(3 * hz);
+    n.step(hold - 1, donnie);
+    n.step(hz);
+    expect(n.rows("C11.10")).toEqual([]);
+    const start = n.w.tick;
+    n.step(hold + 7 * hz, donnie);
+    n.step();
+    expect(n.named("stare.start").map(e => e.man)).toEqual(["Donnie", "Donnie"]);
+    expect(n.named("stare.end").map(e => e.man)).toEqual(["Donnie", "Donnie"]);
+    expect(n.rows("C11.10")).toHaveLength(1);
+    expect(n.rows("C11.10")[0].startTick - start).toBeGreaterThanOrEqual(hold);
+  }, 60000);
 });

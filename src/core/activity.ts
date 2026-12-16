@@ -35,7 +35,7 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
   function table(world: World, tick: number, give: Give): void {
     for (const h of world.things.happened) {
       if (h.what === "tipped" || (h.what === "left_table" && h.on === "floor")) {
-        const t = world.things.list.find((item) => item.id === h.id);
+        const t = world.things.list.find((item) => item?.id === h.id);
         if (h.what === "tipped") {
           if (t?.kind === "glass") give("glass.over", manOf(t.owner));
         } else if (t?.kind === "die") {
@@ -58,9 +58,11 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
         case "pot.take": give("money.take.pot"); break;
         case "glass.up": case "pour.overfill": give(h.cue, man); break;
         case "sip": case "drink.bottle": case "pour.own": case "bottle.pickup":
-        case "beer.take": case "beer.struggle": case "beer.pop": give(h.cue); break;
+        case "beer.take": case "beer.struggle": case "beer.pop":
+          give(h.cue);
+          break;
         case "die.rest": {
-          const die = world.things.list.find((item) => item.id === h.id);
+          const die = world.things.list.find((item) => item?.id === h.id);
           if (!die || die.kind !== "die" || die.where !== "table" || die.heldBy !== null || die.data.restTick !== tick) break;
           const { face, throwTick, pair } = die.data;
           if (typeof face !== "number" || !Number.isInteger(face) || face < 1 || face > 6 ||
@@ -74,7 +76,7 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
             rolls.set(key, { tick: throwTick, id: die.id, face, done: !paired });
           } else if (paired && first.tick === throwTick && first.id !== die.id && !first.done) {
             first.done = true;
-            const other = world.things.list.find((t) => t.id === first.id && t.kind === "die");
+            const other = world.things.list.find((t) => t?.id === first.id && t.kind === "die");
             if (other && atRest(other, pair, throwTick, first.face) && first.face + face === 7) give("dice.seven");
           }
           break;
@@ -112,7 +114,7 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
       };
       table(world, tick, give);
       if (hand.presses.includes("watch.help") && world.ui.helpPressedAt !== tick - 1 && !world.ui.helpOpen) give("watch.help");
-      const held = world.things.list.some((t) => t.kind === "ranking_card" && t.where === "hand" &&
+      const held = world.things.list.some((t) => t?.kind === "ranking_card" && t.where === "hand" &&
         t.heldBy !== null && hand[t.heldBy].holds === t.id);
       if (held && !ranking) give("ranking_card.pickup");
       ranking = held;
@@ -171,7 +173,7 @@ export const activityReader = (activeTeller: () => ManName | null): System => {
       if (pink === 2 * hz) give("look.pink_light");
       let neighbour: ManName | null = null;
       for (const t of world.things.list) {
-        if (t.kind !== "card" || (t.owner !== "Vince" && t.owner !== "Donnie") ||
+        if (t?.kind !== "card" || (t.owner !== "Vince" && t.owner !== "Donnie") ||
             (t.where !== "table" && t.where !== "man") || t.data.path) continue;
         if (dist(eye, t.p) <= 0.45 && faces(t.p, AT_CARDS)) { neighbour = t.owner; break; }
       }
