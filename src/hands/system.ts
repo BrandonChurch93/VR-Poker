@@ -231,6 +231,10 @@ const finiteBounded3 = (v: Vec3 | undefined): v is Vec3 =>
   Math.abs(v[1]) <= 1e6 &&
   Math.abs(v[2]) <= 1e6;
 
+/** How far under an aimed can's round its two end balls are kept (handColliderOffsets), metres. */
+const AIMED_FLOOR_SLACK_M = 0.0005;
+/** The small ball at the lowest point of each end's rim of an aimed can, metres. */
+const AIMED_RIM_BALL_M = 0.005;
 const handColliderOffsets = (
   side: HandSide,
   q: Pose["q"],
@@ -252,6 +256,27 @@ const handColliderOffsets = (
   }
   if (heldShape && thingInHand) {
     offsets.push({ d: rot(q, thingInHand.p), r: heldShape.flat ? heldShape.halfHeight : Math.min(heldShape.radius, heldShape.halfHeight) });
+    // THE HAND'S FLOOR FOR AN AIMED CAN (the lead's B8425; gates' find on 550921fe2: a led wrist turned the
+    // extinguisher's body 14 mm into the felt). The one ball at its middle does not reach the ends of a tall thing
+    // that is turned in the hand, so a spray can and the extinguisher (grips.ts, isAimed) carry more: a ball of the
+    // round at each end of its axis (for a man's head and the walls), and a small one at the lowest point of each
+    // end's rim (for the felt, which is flat: the round's own lowest point, exactly). The wrist is then kept where
+    // the whole body is out of them, for every source. Half a millimetre under the round, so a can standing on
+    // the felt is not pushed as it is taken.
+    if (isAimed(heldShape) && heldShape.halfHeight > heldShape.radius) {
+      const mid = rot(q, thingInHand.p);
+      const axis = rot(q, rot(thingInHand.q, [0, 1, 0]));
+      const along = scale(axis, heldShape.halfHeight - heldShape.radius);
+      const r = heldShape.radius - AIMED_FLOOR_SLACK_M;
+      offsets.push({ d: add(mid, along), r }, { d: sub(mid, along), r });
+      // down, less its part along the axis: the way to the lowest point of a rim
+      const down: Vec3 = [axis[1] * axis[0], axis[1] * axis[1] - 1, axis[1] * axis[2]];
+      const out = len(down) > 1e-6 ? scale(norm(down), heldShape.radius) : ([0, 0, 0] as Vec3);
+      for (const end of [1, -1]) {
+        const rim = add(add(mid, scale(axis, end * heldShape.halfHeight)), out);
+        offsets.push({ d: [rim[0], rim[1] + AIMED_RIM_BALL_M, rim[2]], r: AIMED_RIM_BALL_M - AIMED_FLOOR_SLACK_M });
+      }
+    }
   }
   return offsets;
 };
