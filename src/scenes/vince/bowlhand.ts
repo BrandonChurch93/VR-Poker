@@ -17,8 +17,10 @@
 //     step, and comes to the bowl again over `returnSteps` from the last tick of the move (slower: what he does
 //     after a move, his lean back, moves his arm as well; MEASURED at 6 steps: 61.8 mm in a tick, over the bar). The bowl
 //     is then where the table has it, with no hand on it: that is told by `to` under 1 while `inHand` is true.
-// A closed form of the world and the tick but for one number: the last tick a move of the game had his hand,
-// kept by the world (a WeakMap, as ./still.ts keeps its own). A world drawn from a later tick alone reads the
+//   - TAKEN OUT OF HIS HAND by the player (the table then has no tick of it): the hand goes home from the tick
+//     after the last one the table had it in his hand, from where his palm was asked on that tick.
+// A closed form of the world and the tick but for two things kept by the world (a WeakMap, as ./still.ts keeps
+// its own): the last tick a move of the game had his hand, and the last tick and place the bowl was in it. A world drawn from a later tick alone reads the
 // action before his present one instead.
 // It moves no thing and writes nothing in the world. The game's state is not read.
 import * as THREE from "three";
@@ -74,12 +76,14 @@ export const bowlHandShareAt = (world: Readonly<World>, tick: number, k: number)
   if (!way || tick < way.madeTick) return 0;
   const up = ease((Math.floor((tick - way.madeTick) / k) + 1) / BOWL_HAND.riseSteps);
   if (vinceBowlInHand(world as World, tick)) return up;
-  const off = bowlHandOffTick(world, tick);
+  const kept = lastIn.get(world);
+  const off = bowlHandOffTick(world, tick) ?? (kept && kept.tick < tick ? kept.tick + 1 : null);
   if (off === null) return 0;
   return Math.min(up, 1 - ease((Math.floor((tick - off) / k) + 1) / BOWL_HAND.fallSteps));
 };
 
 const lastGame = new WeakMap<object, number>();
+const lastIn = new WeakMap<object, { tick: number; at: [number, number, number] }>();
 
 /** The share his hand keeps of the way while the game has it: 1 where the game has not. */
 export const bowlHandGameShare = (world: Readonly<World>, tick: number, k: number): number => {
@@ -123,8 +127,10 @@ export const makeBowlHand = (root: THREE.Object3D, c: ShowcaseConfig): { apply(w
     const inHand = vinceBowlInHand(world as World, tick);
     // Where the palm is asked: the table's point on this tick; once his hand is off it, where it was on the tick it left.
     const off = bowlHandOffTick(world, tick);
-    const at = vinceBowlPalmAt(world as World, inHand || off === null ? tick : Math.min(tick, off));
+    const kept = lastIn.get(world);
+    const at = inHand ? vinceBowlPalmAt(world as World, tick) : off !== null ? vinceBowlPalmAt(world as World, Math.min(tick, off)) ?? kept?.at ?? null : kept?.at ?? null;
     if (!at) return null;
+    if (inHand) lastIn.set(world, { tick, at: [at[0], at[1], at[2]] });
     root.updateMatrixWorld(true);
     // The way it goes, level: his fingers lie over the bowl along it.
     _u.set(way.rest[0] - way.from[0], 0, way.rest[2] - way.from[2]);
