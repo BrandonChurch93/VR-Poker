@@ -17,13 +17,19 @@
 //   2. a card let go lying as the man's row lies, his yaw named or left out: the same turn to the last digit
 //      for the three men (every fold, discard and gather before this);
 //   3. let go at any yaw (every 5 degrees round): the most is printed and is 30 at the most.
+//   4. BETWEEN TWO TICKS TOO (the lead's B8752: "does not reverse direction or hide a 360-degree turn at any
+//      interpolated frame"): the same ways read at 16 places a tick. About its own normal a card turns the short
+//      turn and the path's own and no more (no whole turn hidden between two ticks); what it turns back is the
+//      path's own turn at the most; its face's normal never swings back from the pile's; over any one tick's
+//      time, begun at any of the 16 places, it turns 30 degrees at the most;
+//   5. TODO, not a pass: the same let go at every 5 degrees round (see the note at the row).
 // Ticks and turns are asserted; nothing is timed. MEASURED in Node; nothing here is read in a headset
 // (Headset: UNKNOWN).
 import { describe, expect, it } from "vitest";
 import type { Pose, Quat, Vec3 } from "../src/core/world";
 import type { SeatName } from "../src/game/events";
 import { FAN_WAY_TICKS, WAY_TURN_DEGREES, fanCardPose, holdPointOf, rideWayPose, rowCardPose, salFanHoldAt } from "../src/scenes/table/cards";
-import { qLying, qMul, yawOf } from "../src/scenes/table/kinds";
+import { qLying, qMul, qTurn, yawOf } from "../src/scenes/table/kinds";
 
 const BAR_DEG = 30;
 const deg = (r: number): number => (r * 180) / Math.PI;
@@ -46,6 +52,45 @@ const rideTurns = (inHand: Pose, hand: Vec3, lying: Quat, fromYaw: number, toYaw
     was = q;
   }
   return turns;
+};
+/** Places read in a tick's time (row 4). */
+const SUB = 16;
+/**
+ * The same way read at SUB places a tick: `twist` what the card turns about its own normal in all (degrees, signed),
+ * `back` what of that is against the whole, `window` the most it turns in any one tick's time, `swingBack` the most
+ * its normal goes back from the path's (degrees), `jump` the most between two places.
+ */
+const rideFine = (inHand: Pose, hand: Vec3, lying: Quat, fromYaw: number, toYaw: number): { twist: number; back: number; window: number; swingBack: number; jump: number } => {
+  const steps: number[] = [];
+  const twists: number[] = [];
+  let was = inHand.q;
+  let swingBack = 0;
+  let off = Infinity;
+  const N = FAN_WAY_TICKS * SUB;
+  for (let k = 1; k <= N; k++) {
+    const yaw = fromYaw + ((toYaw - fromYaw) * k) / N;
+    const base: Pose = { p: [hand[0], hand[1] - (0.01 * k) / SUB, hand[2]], q: qLying(yaw, false) };
+    const share = 1 - k / N;
+    const q = share > 0 ? rideWayPose(base, inHand, hand, share, lying, false, null, fromYaw).q : base.q;
+    const d = qMul(q, [-was[0], -was[1], -was[2], was[3]]);
+    const sn = Math.hypot(d[0], d[1], d[2]);
+    const ang = 2 * Math.atan2(sn, Math.abs(d[3])) * (d[3] < 0 ? -1 : 1);
+    const n = qTurn(was, [0, 1, 0]);
+    twists.push(sn > 1e-15 ? deg(((d[0] * n[0] + d[1] * n[1] + d[2] * n[2]) / sn) * ang) : 0);
+    steps.push(Math.abs(deg(ang)));
+    // How far its normal is from the path's (a card lying face down: the same normal at every yaw).
+    const nb = qTurn(base.q, [0, 1, 0]);
+    const nq = qTurn(q, [0, 1, 0]);
+    const from = deg(Math.acos(Math.max(-1, Math.min(1, nq[0] * nb[0] + nq[1] * nb[1] + nq[2] * nb[2]))));
+    if (from > off) swingBack = Math.max(swingBack, from - off);
+    off = Math.min(off, from);
+    was = q;
+  }
+  const twist = twists.reduce((a, b) => a + b, 0);
+  const back = twists.reduce((a, b) => a + (Math.sign(b) === -Math.sign(twist) ? Math.abs(b) : 0), 0);
+  let window = 0;
+  for (let i = 0; i + SUB <= steps.length; i++) window = Math.max(window, steps.slice(i, i + SUB).reduce((a, b) => a + b, 0));
+  return { twist, back, window, swingBack, jump: Math.max(...steps) };
 };
 const salHands = (): { hand: Vec3; cards: Pose[] }[] => {
   const at = holdPointOf("Sal");
@@ -123,4 +168,41 @@ describe("a card that leaves a hand onto a path goes round as the path started (
     console.log(`MEASURED Sal's five let go at every 5 degrees round, the pile -30, 0 and 25 on from there: the most turn in a tick ${most.toFixed(1)} degrees (${at})`);
     expect(over.slice(0, 12), `ticks over ${BAR_DEG} degrees (${over.length})`).toEqual([]);
   });
+
+  it("4. between two ticks too, Sal's five let go at yaw 0: about its own normal the short turn and the path's and no more, nothing turned back but the path's own, the normal never back, 30 degrees in any one tick's time", () => {
+    const lying = rowCardPose("Sal", 0, false).q;
+    let mostTwist = 0;
+    let mostBack = 0;
+    let mostWindow = 0;
+    let mostSwingBack = 0;
+    let mostJump = 0;
+    const bad: string[] = [];
+    for (const { hand, cards } of salHands()) {
+      for (const [i, inHand] of cards.entries()) {
+        for (const to of [-17, 25, -30]) {
+          const r = rideFine(inHand, hand, lying, 0, rad(to));
+          mostTwist = Math.max(mostTwist, Math.abs(r.twist));
+          mostBack = Math.max(mostBack, r.back);
+          mostWindow = Math.max(mostWindow, r.window);
+          mostSwingBack = Math.max(mostSwingBack, r.swingBack);
+          mostJump = Math.max(mostJump, r.jump);
+          if (Math.abs(r.twist) > 90 || r.back > Math.abs(to) + 0.5 || r.window > BAR_DEG || r.swingBack > 0.01) bad.push(`card ${i} to ${to}: about its normal ${r.twist.toFixed(1)}, back ${r.back.toFixed(2)}, a tick's time ${r.window.toFixed(1)}, normal back ${r.swingBack.toFixed(3)}`);
+        }
+      }
+    }
+    console.log(`MEASURED Sal's five let go at yaw 0, read at ${SUB} places a tick (${FAN_WAY_TICKS * SUB} places a way): about its own normal ${mostTwist.toFixed(1)} degrees in all at the most (a whole turn is 360), ${mostBack.toFixed(2)} of it turned back at the most; in any one tick's time ${mostWindow.toFixed(1)} degrees at the most; between two places ${mostJump.toFixed(2)}; its normal back from the pile's ${mostSwingBack.toFixed(4)} degrees at the most`);
+    expect(bad, "ways with a whole turn, a turn back past the path's own, over the bar in a tick's time, or a normal that swings back").toEqual([]);
+  });
+
+  // NOT A PASS. Row 4's reading for a card let go at every 5 degrees round (the first place of his hand, the
+  // pile -30, 0 and 25 on from there within the way's 12 ticks), MEASURED Dec 16, 2026: out of it on 64 of
+  // 1,080 ways, none of them at yaw 0. No whole turn about the normal anywhere (294.5 degrees at the most, let
+  // go at -100) and nothing turned back past the path's own, but over 30 degrees in one tick's time on 41 ways
+  // (to 41.5) and the face's normal back from the pile's on 43 (to 17.0 degrees). 4 of the 64 are a card let go
+  // as his ROW lies (yaw 180), the same 4 before this file's commit: `qWayTurn` picks the ticks of the swing
+  // from the turn about the normal that is left, and that turn changes as the path turns under the card.
+  // Before the commit the same reading was out on 165 ways, 54 of them 330 degrees or more about the normal,
+  // 6 at yaw 0. On whole ticks row 3 holds (29.9), and the nights as drawn are held by
+  // tests/table.fansteps.test.ts. Not mended here (the lead's B8752: "no tune-up passes"); reported.
+  it.todo("5. between two ticks too, let go at any yaw round with the path turning under the card: 30 degrees in any one tick's time and the normal never back (out of it on 64 of 1,080 ways: to 41.5 degrees, the normal to 17.0 back)");
 });
