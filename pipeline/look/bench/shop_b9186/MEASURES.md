@@ -88,3 +88,32 @@ MEASURED, found on the way and not changed:
 STATED (read in the code, not run): the watch up, or no way onto the key inside the reach's bound: no press.
 src/shop/AGAINST-KIT13.md:82 and src/shop/PARTS-LIST.md:73 still say no key of the boombox moves; they are dated
 readings (Dec 4) and were left as they are.
+
+## 2:50 PM MT, Dec 16: B9229 received; the hands against the boombox AS DRAWN, at ad630be4, before any change
+
+How it is measured (probe, not committed yet): the boombox's model as the shop draws it on the thing (rough tier,
+716 triangles, fitted as src/shop/draw3d.ts fits it: box 0.45 x 0.298 x 0.164 m) where the hand has it
+(`moreOf(world)[side].thing`); the hands' own files (public/models/hands, rough tier) posed by the unit's poser at
+the wrist, curls and pinch the world has on that tick; every point of the hand asked whether it is inside a solid
+of the model (six ways out, backs met less fronts met; inside when four ways agree) and how far from its surface.
+
+MEASURED, night.later seed 1987, the mouse alone, hand's clay only (skin), carried and at rest / plain T / Shift+T:
+
+| carried by | resting other hand, points of skin inside (deepest) | the same through plain T | through Shift and T, most |
+|---|---|---|---|
+| right, leaned | 605 (35.1 mm), little finger and palm | 605, all 80 ticks | 884 at tick 41 (thumb, palm, middle) |
+| right, sat back | 0 | 0 | 169 at tick 39 (5.6 mm; thumb's pad 113, thumb's root 29, middle 25, palm 2), 20 ticks |
+| left, leaned | 4853 of 6723 (66.1 mm), every group | 4853 | 4853 (at rest again) |
+| left, sat back | 710 (11.5 mm), little finger, palm, thumb's root | 710 | 710 (at rest again) |
+
+- The carrying hand's skin: 0 points inside in all four, at rest, through plain T and through Shift and T.
+- With the cuff and the watch counted too (every point of the hand's one mesh): the resting hand 1558 / 0 / 6559 /
+  1858 points inside; the carrying RIGHT hand has 24 (leaned) and 62 (sat back) points of its own cuff inside the
+  model, 7.5 and 9.4 mm deep; the carrying left hand 0.
+- So plain T adds nothing of its own; what lingers is the resting hand standing in the carried boombox (it was so
+  before B9186), and the pressing hand's thumb and middle finger dip into the model for about 20 ticks of a press.
+- The resting hand tried at places about its rest (its height and turn kept): a place with no point inside lies
+  0.10 m to its own side (right carrying, leaned), 0.25 m (left carrying, sat back) and 0.40 m, or 0.30 m with
+  0.10 m toward the seat (left carrying, leaned), each on the arm.
+
+Not yet done: the fix; the watch and too-far stops as rows; latched and taken-again (regrip) cases.
