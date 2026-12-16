@@ -173,8 +173,12 @@ export const FAN_UP = {
  * of sight 22.1 degrees below the level (22.5 before), its face 25.5 degrees off square to the eyes (24.7 before), and
  * the whole card is inside the seat's picture looking straight ahead (room.v1: from 0.01 to 0.75 of the way down
  * from the middle to the bottom edge). Lower, the card's bottom leaves that picture: at 30 degrees it is past the edge.
+ * Dec 16, 2026: the read cards' own hold (grips.ts, RANKING_CARD_HOLD, B8224) stands the card further out in the
+ * hand, and with the wrist where it was (out 0.023, above 0.231, z 0.701) the card's middle was 0.3076 m from the
+ * eyes, past the 0.30 allowed (tests/ui.ranking.held.test.ts). The wrist is brought 17 mm nearer along the same line
+ * of sight: the middle is 0.2904 m away, 21.5 degrees below the level as before, the tilt unchanged.
  */
-export const RANK_READ = { out: 0.023, above: 0.231, z: 0.701, tiltDeg: 47 };
+export const RANK_READ = { out: 0.021, above: 0.237, z: 0.717, tiltDeg: 47 };
 /**
  * The watch raised to read (ruling B935, 2): the left wrist's place from the eyes, metres, and the back of the hand's
  * tilt toward the lamp overhead, degrees. The wrist is 0.280 m from the eyes and the dial 0.262 m (0.26 to 0.28
