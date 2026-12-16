@@ -478,7 +478,9 @@ const page: Page = {
     }
     api.sit();
     const w = api.state() as World;
-    return { seed: w.seed, nightNumber: (w.talk?.memory.nightsPlayed ?? 0) + 1, sessionRefused: refused };
+    // When resuming a farewell, talk.memory already counts this night.
+    const nightNumber = w.game.view?.nightNumber ?? (w.talk?.memory.nightsPlayed ?? 0) + 1;
+    return { seed: w.seed, nightNumber, sessionRefused: refused };
   },
   onSessionEnd(listener) {
     sessionEnded.push(listener);

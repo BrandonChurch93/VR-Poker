@@ -28,6 +28,7 @@ interface Look {
   presenting: boolean;
   nightOver: boolean;
   over: boolean;
+  nightNumber: number | undefined;
   nights: number;
   stored: number | null;
   sets: number;
@@ -57,6 +58,7 @@ const look = (page: BrowserPage): Promise<Look> =>
       presenting: h.presenting,
       nightOver: !!w.game.view?.nightOver,
       over: w.game.over,
+      nightNumber: w.game.view?.nightNumber,
       nights: w.talk.memory.nightsPlayed,
       stored: text ? JSON.parse(text).nightsPlayed : null,
       sets: (window as unknown as Visitor).__sets,
@@ -86,7 +88,7 @@ export const sitInSession = async (page: BrowserPage, label: string): Promise<Lo
   }
   const now = await look(page);
   if (!(await placed())) throw new Error(`${label}: not seated in a session after ${pumps} pumped frames: ${JSON.stringify(now)}`);
-  console.log(`MEASURED ${label}: seated in a session after ${pumps} pumped frames, tick ${now.tick}, night ${now.nights + 1}`);
+  console.log(`MEASURED ${label}: seated in a session after ${pumps} pumped frames, tick ${now.tick}, night ${now.nightNumber}`);
   return now;
 };
 /** Frames are pumped until the session is off, the player has stood up and the page shows "Sit down"; then the ticks stand still. */
