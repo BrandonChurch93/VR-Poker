@@ -413,7 +413,7 @@ describe("the tool, on a made-up tree", () => {
     expect(playedText(half)).toContain(`## The rows that say UNKNOWN\n\n${two.id}\n`);
   });
 
-  it("B234, the file: all 4 entries are RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's", () => {
+  it("B234, the file: the 1 entry left is RULED by B234 (peanut.head, ruled by B267 on the manager's call M60, is played and left the plan), the three of the street left the plan when the room played them, and the counts in PLAYED.md are the tool's", () => {
     const plan = readPlan();
     const t = playedTable(gameRows(), readTree(), readPapers(), plan);
     expect(t.faults).toEqual([]);
@@ -462,8 +462,16 @@ describe("the tool, on a made-up tree", () => {
     // 10 until the tables said the breaks, the cap, the shell and the short pour (src/scenes/table/things.ts, beer.ts,
     // crack.ts, pour.ts; the lead's B8126), Dec 15, 2026: glass.smash, bottle.smash, beer.smash, beer.cap, peanut.crack
     // and pour.short left the plan. What stays: the shop's three (lighter.open, cigar.cut, cigar.light) and lighter.miss.
-    expect(plan.entries.length).toBe(4);
-    expect(plan.entries.map((e: { id: string }) => e.id).sort()).toEqual(["cigar.cut", "cigar.light", "lighter.miss", "lighter.open"]);
+    // 4 until the shop said the player's cigar cut and lit and the lighter's lid opened (src/shop/cigar.ts,
+    // src/shop/engine.ts; the shop's 3f2f50467933, the lead's B8127), Dec 15, 2026: cigar.cut, cigar.light and
+    // lighter.open left the plan. What stays: lighter.miss, open by the lead's B8126 until a real failed strike is possible.
+    expect(plan.entries.map((e: { id: string }) => e.id)).toEqual(["lighter.miss"]);
+    for (const id of ["cigar.cut", "cigar.light", "lighter.open"]) {
+      expect(plan.entries.some((e: { id: string }) => e.id === id), id).toBe(false);
+      const row = t.rows.find((r: { id: string }) => r.id === id);
+      expect([...new Set(row.plays.map((p: { file: string }) => p.file))], id).toEqual(["src/sound/things.ts"]);
+      expect(row.plays.every((p: { how: string }) => p.how.includes("src/shop/")), `${id}: a file of the shop's says its cue`).toBe(true);
+    }
     for (const id of ["glass.smash", "bottle.smash", "beer.smash", "beer.cap", "peanut.crack", "pour.short"]) {
       expect(plan.entries.some((e: { id: string }) => e.id === id), id).toBe(false);
       const row = t.rows.find((r: { id: string }) => r.id === id);
@@ -526,21 +534,22 @@ describe("the tool, on a made-up tree", () => {
     }
     expect(holdsWhere("walls", "room", plan)).toMatchObject({ from: "kit" });
     expect(at("peanut.head")).toBeUndefined(); // it was { units: ["sal", "vince", "donnie"], phase: { sal: 3, vince: 4, donnie: 4 } } until it was played
-    for (const id of ["cigar.cut", "cigar.light"]) expect(at(id), id).toMatchObject({ unit: "table", phase: 4 });
+    for (const id of ["cigar.cut", "cigar.light"]) expect(at(id), id).toBeUndefined(); // each was { unit: "table", phase: 4 } until the shop said it
+    expect(at("lighter.miss")).toMatchObject({ unit: "table", phase: 4 });
     // felt.brush was here ({ unit: "hands", phase: 4 }, the lead's words of B234) until it was played, Dec 15, 2026.
     // The lead's own words stand in the entries he gave words for, and in each one's cell (ten until peanut.crunch
     // was played, Dec 15, 2026: his words for it were "`table`, phase 4, as proposed (the peanut is the table's; the kit's
     // table names no mouth)"; the table says the peanut eaten as a row of world.things.happened, his B2860 (3), and the
     // sound system writes the sound from that row).
     const worded = plan.entries.filter((e: { lead?: string }) => e.lead).map((e: { id: string }) => e.id).sort();
-    expect(worded).toEqual(["cigar.cut", "cigar.light"]); // and the three of the street, until the room played them
+    expect(worded).toEqual([]); // cigar.cut and cigar.light until the shop said them, and the three of the street until the room played them
     for (const id of worded) expect(tableRows.find((r) => r[0] === id)![7], id).toContain("The lead's words (B234): ");
     // The counts: every planned row is counted once by phase, and once for each unit it names.
     const c = planCounts(t);
-    expect(c).toMatchObject({ entries: 4, ruled: 4, proposed: 0, unknown: 0 });
-    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(4);
+    expect(c).toMatchObject({ entries: 1, ruled: 1, proposed: 0, unknown: 0 });
+    expect(c.byPhase.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(1);
     expect(c.byUnit.reduce((a: number, [, n]: [string, number]) => a + n, 0)).toBe(plan.entries.reduce((a: number, e: unknown) => a + unitsOf(e).length, 0));
-    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 4.`);
+    expect(file).toContain(`Rows played today: ${t.played.length}. Rows planned: 1.`);
     expect(t.played.length + c.ruled).toBe(89);
     expect(file).toContain("PROPOSED: 0. UNKNOWN unit: 0. Faults of the plan: 0.");
   });

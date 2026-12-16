@@ -275,6 +275,11 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   "beer.cap",
   "peanut.crack",
   "pour.short",
+  // What the shop says of the player's cigar and his lighter as an action (stepActivities; Dec 15, 2026): the cigar
+  // cut and lit (src/shop/cigar.ts), the lighter's lid opened (src/shop/engine.ts).
+  "cigar.cut",
+  "cigar.light",
+  "lighter.open",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 

@@ -249,6 +249,9 @@ describe("built is \"the page reaches it\": the tool counts a line as a play onl
     expect(byKind.played).toEqual(["pour.glug", "pour.overflow"]);
     const notATable = playedTable(rows, [["src/sound/things.ts", things], ["src/scenes/table/b.ts", 'const rescue = "pour.own";\nconst CUES = "pour.own";\nconst MY_CUE_X = "pour.own";\nconst aB_CUE = "pour.own";\n']]);
     expect(notATable.played).toEqual([]);
+    // The shop's own writer of the row called with the cue first says it (ShopEngine.activity); a call of another name does not.
+    const called = playedTable(rows, [["src/sound/things.ts", things], ["src/shop/e.ts", 'this.activity("pour.own", t.id, t.p);\nsayActivity("pour.overfill");\nmyactivity("pour.overfill");\n']]);
+    expect(called.played).toEqual(["pour.glug"]);
     // The caller without the list is a road that went missing, not a silence.
     expect(activityRoad([["src/sound/things.ts", "stepActivities(world, ctx);"]], new Set(["pour.glug"])).broken).toBe(true);
     expect(playedTable(rows, [["src/sound/things.ts", "const x = stepActivities(world, ctx);"]]).missingRoads.map((m: { file: string }) => m.file)).toContain("src/sound/things.ts");
