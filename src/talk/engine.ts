@@ -220,6 +220,8 @@ export interface Talk {
   vinceSawCards(): boolean;
   /** Is anything of level 1 or 2 waiting or being said? */
   busy(): boolean;
+  /** Read only. A shop act waits for its own voice, never for unrelated talk or a silent direction. */
+  shopMomentPending(event: string, tick: number): boolean;
   /** What to keep for the next night. */
   memory(): TalkMemory;
   /** Moments that were set off and gave no line, and why. Emptied by the call. */
@@ -328,6 +330,7 @@ export const createTalk = (options: TalkOptions): Talk => {
   let sirenLog: SirenRecord[] = [];
   let sips: number[] = [];
   let lastCauseOfMan = new Map<string, number>();
+  const useCauses = new Map<string, number>();
   let lastTriedCalm = -1;
   let antePaid = false;
   /** The player's keys are past the line (keys.in) and the hand for them is not yet decided (B1454, 5). */
@@ -370,6 +373,7 @@ export const createTalk = (options: TalkOptions): Talk => {
     sirenLog = [];
     sips = [];
     lastCauseOfMan = new Map();
+    useCauses.clear();
     timers = [];
     queue.length = 0;
     unders.length = 0;
@@ -1402,10 +1406,20 @@ export const createTalk = (options: TalkOptions): Talk => {
   const causeFor = (h: Happening): number => {
     // The act and the answer of a man who has had enough are one cause (addendum 001, section 5, item 7).
     const man = h.kind.startsWith("temper.") ? h.kind.split(".")[1] : null;
+    if (man && h.answerTo) {
+      const key = h.answerTo.event + "@" + h.answerTo.tick;
+      const original = useCauses.get(key);
+      useCauses.delete(key);
+      // No row for the original act: it had no speaking cause, so do not borrow a bystander's.
+      return original ?? ++causeN;
+    }
     if (man && lastCauseOfMan.has(man)) return lastCauseOfMan.get(man) as number;
     const cause = ++causeN;
     const about = h.kind.split(".").pop() as string;
-    if (/^(buy|use|hands)\./.test(h.kind) && ["sal", "vince", "donnie"].includes(about)) lastCauseOfMan.set(about, cause);
+    if (/^(buy|use|hands)\./.test(h.kind) && ["sal", "vince", "donnie"].includes(about)) {
+      lastCauseOfMan.set(about, cause);
+      if (h.happenedTick !== undefined) useCauses.set(h.kind + "@" + h.happenedTick, cause);
+    }
     return cause;
   };
 
@@ -1581,6 +1595,12 @@ export const createTalk = (options: TalkOptions): Talk => {
     nextLineTick,
     vinceSawCards: () => vinceSaw,
     busy: () => queue.some((p) => p.level <= 2) || liveVoices().some((v) => v.level <= 2),
+    shopMomentPending: (event, tick) => {
+      const own = (p: Play) => p.event === event && p.raised === tick;
+      return queue.some(p => own(p) && p.items.some((item, i) => i >= p.idx && !item.actOnly))
+        || unders.some(u => own(u.play) && !u.item.actOnly)
+        || liveVoices().some(v => own(v.play));
+    },
     memory: () => ({
       nightsPlayed: Math.max(memoryIn.nightsPlayed, nightNumber),
       lastNightBust: bust,

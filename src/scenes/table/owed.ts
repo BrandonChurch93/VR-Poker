@@ -1,0 +1,276 @@
+// MONEY THE GAME TOOK FROM THE PLAYER IS TAKEN OUT OF HIS PILE BY A MAN'S HAND (the lead's B8259 and B8265,
+// Dec 16, 2026: "no slide without giver, reselect eligible top on availability, don't steal held cash or
+// card. No lost debt or second move even if a wager, break, top-up, cleanup or another spend intervenes.
+// Preserve gameplay ledger as owner of amount, only display follows"; "no slide alone ... Maintain table
+// totals always").
+//
+// BEFORE (MEASURED on stage 2a63d7962f, night.first, seed 1987, a probe): Sal's fine (`money_spent` to Sal,
+// what "fine", 1 stack) and a house price (`money_spent` to "house") moved nothing on the felt; the game had
+// the player at 13 and then 11 loose stacks, the felt showed 14 and 13. Only money thrown at a man was shown
+// (cashkept.ts).
+//
+// NOW. The game's count owns the amount; the felt follows by a hand and by nothing else.
+//   oweOf       on the game's `money_spent`: one row in `world.things.owed` for a spend to a man (kind "fine") or
+//               to the house (kind "purchase", the dealer's hand). Money thrown at a man is cashkept.ts's and
+//               gets no row, so no spend is taken off the felt twice. Nothing moves.
+//   stepOwed    each tick, before the tick's stamps:
+//     the AIM   of the oldest row of each hand: the top of a pile of the player's that lies free (in his pile, on
+//               the table, in no hand, on no way, not past his line, nothing on it), the nearest to that man's
+//               seat, kept while it stays free and chosen anew when it does not. The men's scene reads it for
+//               his reach, long before his action.
+//     the TAKE  when the man begins an action of TAKE_ACTIONS (handsteps.ts) after the row was written, his
+//               scene's giver is asked once for his hand's steps at the aim. Only with an answer whose hold at
+//               the touch is at the stack (STEPS.touchMostM) is a take kept, and only ON THE TICK OF THAT TOUCH,
+//               with him still in that action and a free stack still there (the aimed one, or the one that lay
+//               under it), do the stacks change seats: a column from that top down, his from that tick, each on
+//               its way to his pile (a fine) or out of the game by his hand (a price), stamped as his move so
+//               they are drawn in his hold from that tick (onmove.ts). The row is counted down there, once,
+//               and the transfer is said once, on that tick only: one row of `happened` (what "activity", cue
+//               "money.fine" or "money.price", id the top stack, at where it lay, on the man) and
+//               `world.things.owedTaken` (the lead's B8272); each stack keeps what it paid (data.owedRow,
+//               owedKind, owedSpent: the game's tick of the spend, owedTick: this tick).
+//     ELSE      no giver, no answer, a hold that is not at the stack, an action cut before the touch, no free
+//               stack: nothing moves, nothing changes seats, the row stays whole and waits for his next action.
+// A stack the player holds, one in the pot or past his line, one on a way (a roll's stacks coming, a wager
+// going) is never taken; the debt waits for one that lies free. One action of his is one take.
+import type { ClockNumbers } from "../../core/tick";
+import type { ManState, OwedRow, Thing, ThingsSlice, Vec3, World } from "../../core/world";
+import type { ManName } from "../../game/events";
+import { config } from "../../core/config";
+import { holdPointOf, startPath } from "./cards";
+import { thrownCashOf } from "./cashkept";
+import { STEPS, TAKE_ACTIONS, handStepsOf, stampTop, type HandMove, type HandMoveKind } from "./handsteps";
+import { hyp2, hyp3 } from "./hyp";
+import { kindOf, qLying } from "./kinds";
+import { footprintOf, gapBetween } from "./landing";
+import { SEATS, TABLE } from "./layout";
+import { isPastTheLine, moneyOf, nextPilePlace } from "./money";
+import { halfOf } from "./things";
+
+export const OWED = {
+  /** The most stacks his hand takes in one take: a column no higher than this. */
+  columnMost: 5,
+  /** Two stacks of one column lie this near one over the other, across and in height past a stack's own. */
+  columnAcrossM: 0.012,
+  columnHighM: 0.002,
+  /** A stack counts as lying under this speed, metres a second. */
+  restSpeed: 1e-3,
+} as const;
+
+const isMan = (v: unknown): v is ManName => v === "Sal" || v === "Vince" || v === "Donnie";
+const STACK_HIGH = kindOf("stack").size[1];
+
+/**
+ * The game's `money_spent`, shown: a row for a fine or a price. Returns the row, or null: money thrown at a
+ * man (cashkept.ts shows that one), or no spend that can be shown.
+ */
+export const oweOf = (things: ThingsSlice, e: { readonly to: unknown; readonly stacks: number; readonly what: unknown; readonly tick?: number }, tick: number): OwedRow | null => {
+  if (thrownCashOf(e.what) !== null) return null;
+  if (!Number.isInteger(e.stacks) || e.stacks <= 0) return null;
+  if (e.to !== "house" && !isMan(e.to)) return null;
+  const rows = things.owed ?? (things.owed = []);
+  const made = Number(things.made.owed ?? 0) + 1;
+  things.made.owed = made;
+  const row: OwedRow = {
+    n: made,
+    to: e.to,
+    hand: e.to === "house" ? (config.game.dealer as ManName) : e.to,
+    kind: e.to === "house" ? "purchase" : "fine",
+    what: typeof e.what === "string" ? e.what : "",
+    stacks: e.stacks,
+    since: tick,
+    spent: typeof e.tick === "number" && Number.isFinite(e.tick) ? e.tick : tick - 1,
+    aim: null,
+    take: null,
+    usedAct: -1,
+    takes: 0,
+    noHand: 0,
+  };
+  rows.push(row);
+  return row;
+};
+
+/** How many stacks the felt still shows too many of at the player's seat: what is owed and not taken yet. */
+export const owedStacksOf = (things: Readonly<ThingsSlice>): number => (things.owed ?? []).reduce((sum, r) => sum + Math.max(0, r.stacks), 0);
+
+/** A stack of the player's pile that lies where a hand may take it. Not: what is on it. */
+const liesFree = (t: Thing): boolean =>
+  t.kind === "stack" &&
+  t.where === "table" &&
+  t.heldBy === null &&
+  t.data.path !== true &&
+  typeof t.data.takeSince !== "number" &&
+  !("goN" in t.data) && !("homeN" in t.data) &&
+  hyp3(t.v[0], t.v[1], t.v[2]) < OWED.restSpeed &&
+  !isPastTheLine([t.p[0], t.p[2]]);
+
+/** Does anything lie on `t`: a thing on the table whose underside is at its top or higher and whose outline is over its own? */
+const covered = (list: readonly Thing[], t: Thing): boolean => {
+  const top = t.p[1] + halfOf(t) - 1e-4;
+  let own: ReturnType<typeof footprintOf> | null = null;
+  for (const g of list) {
+    if (!g || g === t || g.where !== "table" || g.kind === "table") continue;
+    if (!(g.p[1] - halfOf(g) >= top) || g.p[1] - halfOf(g) > top + 0.05) continue;
+    if (hyp2(g.p[0] - t.p[0], g.p[2] - t.p[2]) > 0.3) continue;
+    own ??= footprintOf(t);
+    const theirs = footprintOf(g);
+    if (theirs.length > 0 && gapBetween(own, theirs) <= 0) return true;
+  }
+  return false;
+};
+
+/** The free tops of the player's piles. */
+export const freeTopsOf = (things: ThingsSlice): Thing[] => {
+  const mine = moneyOf(things, "You").filter(liesFree);
+  return mine.filter((t) => !covered(things.list, t));
+};
+
+/** The column from a free top down: the free stacks that lie one under the other, the top first, `most` at the most. */
+const columnFrom = (things: ThingsSlice, top: Thing, most: number): Thing[] => {
+  const out = [top];
+  const mine = moneyOf(things, "You").filter((t) => t !== top && liesFree(t));
+  while (out.length < most) {
+    const last = out[out.length - 1]!;
+    const under = mine.find((t) => !out.includes(t) && Math.abs(last.p[1] - t.p[1] - STACK_HIGH) <= OWED.columnHighM && hyp2(t.p[0] - last.p[0], t.p[2] - last.p[2]) <= OWED.columnAcrossM);
+    if (!under) break;
+    out.push(under);
+  }
+  return out;
+};
+
+const most = (row: OwedRow): number => Math.max(1, Math.min(row.stacks, OWED.columnMost));
+
+/** The aim of a row: the one it has while that stack is still a free top, else the free top nearest the man's seat. */
+const aimOf = (things: ThingsSlice, row: OwedRow): OwedRow["aim"] => {
+  const tops = freeTopsOf(things);
+  if (tops.length === 0) return null;
+  let top = row.aim ? tops.find((t) => t.id === row.aim!.thing) : undefined;
+  if (!top) {
+    const seat = SEATS[row.hand].at;
+    const far = (t: Thing) => hyp2(t.p[0] - seat[0], t.p[2] - seat[1]);
+    top = tops.slice().sort((a, b) => far(a) - far(b) || (a.id < b.id ? -1 : 1))[0]!;
+  }
+  return { thing: top.id, at: [top.p[0], top.p[1], top.p[2]], of: columnFrom(things, top, most(row)).length };
+};
+
+/** Where a taken stack goes, as the move says it: the next place of his pile (a fine), his hold (a price: out of the game there). */
+const landingOf = (things: ThingsSlice, row: OwedRow, n: number): { pile: number; at: [number, number]; yaw: number; y: number } => {
+  if (row.to === "house") {
+    const hold = holdPointOf(row.hand);
+    return { pile: -1, at: [hold[0], hold[2]], yaw: 0, y: hold[1] };
+  }
+  const place = nextPilePlace(things, row.to, n);
+  const there = moneyOf(things, row.to).filter((t) => t.kind === "stack" && t.data.pile === place.pile && t.data.path !== true).length;
+  return { ...place, y: TABLE.feltY + STACK_HIGH * (there + 0.5) };
+};
+
+const noTake = (row: OwedRow, since: number) => {
+  row.take = null;
+  row.usedAct = since;
+  row.noHand += 1;
+};
+
+/** His action for a take begins: his giver is asked once, with the move as the stamp will say it but for its first tick. */
+const beginTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState>, tick: number) => {
+  const aim = row.aim!;
+  const top = things.list.find((t) => t && t.id === aim.thing);
+  if (!top) return;
+  const column = columnFrom(things, top, most(row));
+  const to = landingOf(things, row, 0);
+  const move: HandMove = {
+    seat: row.hand,
+    kind: row.kind,
+    thing: top.id,
+    thingKind: "stack",
+    first: man.actionSince,
+    nth: 0,
+    of: column.length,
+    from: [aim.at[0], aim.at[1], aim.at[2]],
+    to: [to.at[0], to.y, to.at[1]],
+    top: [aim.at[0], aim.at[1], aim.at[2]],
+    action: man.action,
+    variant: man.variant,
+    actionSince: man.actionSince,
+    ...(typeof man.actionUntil === "number" ? { actionUntil: man.actionUntil } : {}),
+    ...(Array.isArray(man.args) ? { args: man.args.slice() } : {}),
+    cutAt: null,
+  };
+  const steps = handStepsOf(move);
+  if (!steps || steps.touch < tick) return noTake(row, man.actionSince);
+  const hold = steps.holdAt(steps.touch);
+  if (!(hyp3(hold[0] - aim.at[0], hold[1] - aim.at[1], hold[2] - aim.at[2]) <= STEPS.touchMostM)) return noTake(row, man.actionSince);
+  row.take = { since: man.actionSince, touch: steps.touch, letGo: steps.letGo, hold: [hold[0], hold[1], hold[2]], things: column.map((t) => t.id) };
+  row.usedAct = man.actionSince;
+};
+
+/** The tick of his touch: the stacks change seats and begin their ways, or nothing does. */
+const doTake = (things: ThingsSlice, row: OwedRow, man: Readonly<ManState> | undefined, tick: number, clock: ClockNumbers) => {
+  const take = row.take!;
+  const aim = row.aim;
+  if (!man || man.actionSince !== take.since || tick > take.touch || !aim) return noTake(row, take.since);
+  // The aimed stack if it still lies free with nothing on it; else the free top his hold is at (the one that lay under it).
+  const tops = freeTopsOf(things);
+  const near = (t: Thing) => hyp3(t.p[0] - take.hold[0], t.p[1] - take.hold[1], t.p[2] - take.hold[2]);
+  const top = tops.find((t) => t.id === aim.thing && near(t) <= STEPS.touchMostM) ?? tops.filter((t) => near(t) <= STEPS.touchMostM).sort((a, b) => near(a) - near(b) || (a.id < b.id ? -1 : 1))[0];
+  if (!top) return noTake(row, take.since);
+  const column = columnFrom(things, top, Math.min(most(row), take.things.length));
+  const kind: HandMoveKind = row.kind;
+  column.forEach((t, k) => {
+    const to = landingOf(things, row, k);
+    if (row.to === "house") {
+      t.data.spot = "gone";
+      startPath(t, to.at, qLying(0), tick, clock, { delayTicks: k * 3, then: "away", by: { seat: row.hand, kind, nth: k, of: column.length } });
+    } else {
+      t.owner = row.to;
+      t.data.pile = to.pile;
+      startPath(t, to.at, qLying(to.yaw), tick, clock, { delayTicks: k * 3, by: { seat: row.hand, kind, nth: k, of: column.length } });
+    }
+    // What it paid, kept on the stack: the row, fine or price, the game's tick of the spend, the tick it was taken.
+    t.data.owedRow = row.n;
+    t.data.owedKind = row.kind;
+    t.data.owedSpent = row.spent;
+    t.data.owedTick = tick;
+  });
+  stampTop(column);
+  row.stacks -= column.length;
+  // THE TRANSFER, SAID ONCE, ON THIS TICK ONLY (the lead's B8272): one row of `happened` for the sound and the
+  // record of the take for whoever reads the tick.
+  const lay: Vec3 = [Number(top.data.mvFx), Number(top.data.mvFy), Number(top.data.mvFz)];
+  things.happened.push({ what: "activity", cue: row.kind === "fine" ? "money.fine" : "money.price", id: top.id, at: lay, speed: 0, on: row.hand });
+  things.owedTaken = { tick, n: row.n, kind: row.kind, to: row.to, hand: row.hand, what: row.what, spent: row.spent, things: column.map((t) => t.id), at: [lay[0], lay[1], lay[2]], left: row.stacks };
+  row.takes += 1;
+  row.take = null;
+  row.aim = null;
+};
+
+/** One tick of the owed money: see the head of this file. Called before the tick's stamps are written (stampMen). */
+export const stepOwed = (world: World, tick: number, clock: ClockNumbers) => {
+  const things = world.things;
+  const rows = things.owed;
+  if (!rows || rows.length === 0) return;
+  const busy = new Set<ManName>();
+  for (const row of rows) {
+    if (row.stacks <= 0) continue;
+    // Only the oldest row of a hand is served: one action of his is one take.
+    if (busy.has(row.hand)) {
+      row.aim = null;
+      row.take = null;
+      continue;
+    }
+    busy.add(row.hand);
+    const man = world.men?.[row.hand] as Readonly<ManState> | undefined;
+    if (row.take) {
+      // From his action's first tick to the touch the aim is as he was told it.
+      if (!man || man.actionSince !== take0(row)) noTake(row, take0(row));
+      else if (tick >= row.take.touch) {
+        doTake(things, row, man, tick, clock);
+        if (row.stacks <= 0) for (const other of rows) if (other.hand === row.hand) other.usedAct = Math.max(other.usedAct, row.usedAct);
+      }
+      continue;
+    }
+    row.aim = aimOf(things, row);
+    if (row.aim && man && TAKE_ACTIONS.includes(man.action) && man.actionSince >= row.since && man.actionSince > row.usedAct) beginTake(things, row, man, tick);
+  }
+  if (rows.some((r) => r.stacks <= 0)) things.owed = rows.filter((r) => r.stacks > 0);
+};
+const take0 = (row: OwedRow): number => row.take!.since;

@@ -35,6 +35,7 @@ import { carryMate, dieLetGo, dieMateNear, mateToLetGo, stepDice, takeMateAlong 
 import { stepTakenOff } from "./takeoff";
 import { stepPeanutReplies, stepPeanuts } from "./peanut";
 import { keepThrownCash } from "./cashkept";
+import { oweOf, stepOwed } from "./owed";
 import { stepBeers } from "./beer";
 import { stepCracks } from "./crack";
 import { soundMoneyLanded } from "./moneydrop";
@@ -207,6 +208,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "money_spent":
       // Money thrown at a man that the game took as his (the lead's B8217; cashkept.ts): any other spend is not shown here.
       keepThrownCash(things, e, tick, clock);
+      oweOf(things, e, tick);
       break;
     case "move_refused":
       // The roll or the keys he put past his line and the game did not take (B1370, 1) go home by the slide
@@ -350,6 +352,8 @@ export const system: System = {
     world.things.shownEarly = undefined;
     world.things.waitingDeal = null;
     delete world.things.peanutActs;
+    delete world.things.owed;
+    delete world.things.owedTaken;
     setTable(world.things);
     // A new night: no hand's steps of the night before are kept (handsteps.ts; the lead's B844, 1).
     forgetSteps();
@@ -391,6 +395,8 @@ export const system: System = {
     stepVinceBowl(world, safeTick, clock);
     // The thing the shop named for Sal to take off the table by hand (takeoff.ts; B930, 2): his from the touch, before the hands of this tick.
     stepTakenOff(things, world.shop?.takeOff, safeTick);
+    // A booked amount moves only on the collector's verified contact.
+    stepOwed(world, safeTick, clock);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
 

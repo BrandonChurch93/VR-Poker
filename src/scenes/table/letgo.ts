@@ -51,6 +51,7 @@ import { GO_WAY_KEYS, HOME_WAY, startHomeWay } from "./cards";
 import { isPastLineOf } from "./money";
 import { unstampMove } from "./handsteps";
 import { hyp2, hyp3 } from "./hyp";
+import { rollTossedAt } from "./rolltoss";
 
 export const LET_GO = {
   /** The shares of the hand's speed tried, in order: the first that keeps the thing on the felt and off every standing thing is taken. */
@@ -2152,6 +2153,14 @@ export const letGo = (things: ThingsSlice, t: Thing, v: Vec3, w: Vec3, home: Hom
   t.data.letGo = true;
   t.data.letGoTries = 0;
   if ("letGoRule" in t.data) delete t.data.letGoRule;
+  // THE PLAYER'S ROLL TOSSED AT A MAN FLIES (the lead's B8263, Dec 16, 2026; rolltoss.ts, the joiner's): the caller
+  // lets it fly (queries.ts, release, dropFree). It stays a let-go thing, so it goes no faster than SIM.letGoSpeed
+  // and, come to lie, is under stepLetGoRest; and it is marked as the game's refused roll is (sendRefusedHome), so
+  // one that hit no man and lies past the player's line is sent home and is never his bet. Any other let-go: below.
+  if (rollTossedAt(t, v) !== null) {
+    t.data.letGoRefused = true;
+    return false;
+  }
   if (t.kind === "glass") {
     glassDown(things, t, heads);
     return true;

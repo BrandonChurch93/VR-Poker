@@ -18,6 +18,7 @@ import { laughSpanOf, laughStepOf, laughWaits } from "../../men/laughs";
 import { heldLookPoint } from "../../men/lookbound";
 import { answeringLook, lineLookOf, linePointOf, reactionLook } from "../../men/lineacts";
 import { stepGesture } from "../../men/gesture";
+import { stepCounter } from "../../men/counter";
 import { noteDip, stepDip } from "../../men/dip";
 import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf } from "../../men/saidto";
 import { cardsOf, handOf } from "../../table/cards";
@@ -1120,7 +1121,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
 
     // ---- his idle business, when nothing of the game is his to do ----
     if (s.dip) stepDip(s, T, k);
-    if (s.action === "idle" && !contest && !s.dip && T >= s.nextBusinessAt) {
+    stepCounter(world, me, T, k);
+    if (s.action === "idle" && !contest && !s.dip && !s.counter && T >= s.nextBusinessAt) {
       const stream = ctx.random.stream(`${ch.unit}.business`);
       const hisTurn = view?.turn === me;
       const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;

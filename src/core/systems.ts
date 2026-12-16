@@ -46,7 +46,10 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // read by the talk in a capture alone (src/talk/system.ts).
   // `soundingSpan`: given by a test alone, in place of the sound's own.
   const { playerByHands, picks, config: _config, soundingSpan, ...rest } = setup;
-  const shop = shopSystem({ config: setup.config ?? showcase });
+  const shop = shopSystem({
+    config: setup.config ?? showcase,
+    shopMomentPending: (event, tick): boolean => talk.talk()?.talk.shopMomentPending(event, tick) ?? false,
+  });
   // One unified flag (voice file AND face file both in), read by both talk and sound player (B2250 (3)).
   pageSound.setExtraLineReady(isFaceLineReady);
   const talk = talkJoin({

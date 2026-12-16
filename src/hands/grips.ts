@@ -748,7 +748,7 @@ export const READ_CARD_HOLDS: Readonly<Record<string, { hold: typeof HOUSE_CARD_
 // can be. The thing turns into the grip by the shortest way its own shape allows (turnInto), so a die keeps the face
 // it showed as nearly as it can.
 /** The core grips authored this way: the table's kind (and the bench's "dice"), the grip's name in config hands.coreGrips, and the thing's own shape (a plate: a box whose across and deep differ, held by its two wide faces). */
-export const PAD_GRIPS: Readonly<Record<string, { core?: string; body: "disc" | "box" | "plate"; holds?: readonly (readonly [number, number])[]; boxes?: readonly (readonly [at: Vec3, half: Vec3])[]; frame?: Quat; turns?: Readonly<Record<HandSide, readonly [from: number, to: number]>> }>> = {
+export const PAD_GRIPS: Readonly<Record<string, { core?: string; body: "disc" | "box" | "plate"; holds?: readonly (readonly [number, number])[]; boxes?: readonly (readonly [at: Vec3, half: Vec3])[]; lathe?: readonly (readonly [r: number, y: number])[]; frame?: Quat; turns?: Readonly<Record<HandSide, readonly [from: number, to: number]>> }>> = {
   peanut: { core: "peanut", body: "disc" },
   die: { core: "dice", body: "box" },
   dice: { core: "dice", body: "box" },
@@ -799,6 +799,42 @@ export const PAD_GRIPS: Readonly<Record<string, { core?: string; body: "disc" | 
     holds: [[-0.7, 0], [-0.7, 0.3], [-0.7, 0.5], [-0.5, 0], [-0.5, 0.3], [-0.5, 0.5], [0.5, 0], [0.5, 0.3], [0.5, 0.5], [0.7, 0], [0.7, 0.3], [0.7, 0.5]],
     turns: { right: [200, 300], left: [60, 150] },
   },
+  // THE HANDLE OF THE LAMP'S PULL CORD (config hands.coreGrips, "lamp chain"; the lead's B8045 and his mail of Dec 15,
+  // 2026, 11:57 PM MT). No thing of the table: the room hangs it and reads the hand (src/scenes/room/room.ts), and
+  // the hands show this grip on it (system.ts, the chain in the hand). `lathe`: the handle's own outline, turned about
+  // its own y, as the room builds it (src/scenes/room/surfaces.ts, buildPullCordGeometry: a tapered cone 60 mm tall,
+  // 23 mm across near its foot, 7.6 mm at its top; then the cord, 3.1 mm with a twist of 0.14 of that, written here
+  // 0.25 m up from the handle's middle); tests/hands.lamp-chain.test.ts holds it to the room's own geometry in both
+  // tiers. The skin is measured against that outline. The pads hold it by two opposite sides at its middle, where it
+  // is 17.1 mm across: `boxes` is the pads' box there, in a frame whose y is the handle's own x and whose z is its
+  // own y (`frame`). `turns`: the one turn about the line from pad to pad at which the cord rises in the hand's own
+  // plane, past its thumb's side, the same in both hands mirrored (MEASURED by the search: the skin 0.03 mm in the
+  // outline from 85 to 105 degrees in the right hand, 1.42 mm at 80).
+  lamp_chain: {
+    core: "lamp chain",
+    body: "plate",
+    frame: [-0.5, -0.5, -0.5, 0.5],
+    boxes: [[[0, 0, 0], [0.00856, 0.00856, 0.03]]],
+    lathe: [[0, -0.03], [0.0085, -0.03], [0.0115, -0.0252], [0.0102, -0.0108], [0.0072, 0.009], [0.0046, 0.0252], [0.0038, 0.03], [0.0036, 0.03], [0.0036, 0.25], [0, 0.25]],
+    holds: [[0, 0]],
+    turns: { right: [90, 90], left: [270, 270] },
+  },
+};
+/** The handle of the lamp's pull cord as the hands hold it: no thing of the table, so its shape is written here (PAD_GRIPS.lamp_chain has its outline). */
+export const LAMP_CHAIN_HANDLE = { kind: "lamp_chain", radius: 0.0115, halfHeight: 0.03, flat: false } as const;
+/** How far a point at `r` from the axis and `y` along it is outside a shape turned about its own y (a closed outline of [r, y] corners; negative: inside). */
+export const outsideLathe = (outline: readonly (readonly [number, number])[], r: number, y: number): number => {
+  let least = Infinity, inside = false;
+  for (let i = 0; i < outline.length; i++) {
+    const a = outline[i]!, b = outline[(i + 1) % outline.length]!;
+    if ((a[1] > y) !== (b[1] > y) && r < a[0] + ((y - a[1]) / (b[1] - a[1])) * (b[0] - a[0])) inside = !inside;
+    // (the side that lies on the axis is no skin of the thing)
+    if (a[0] === 0 && b[0] === 0) continue;
+    const ex = b[0] - a[0], ey = b[1] - a[1];
+    const t = Math.max(0, Math.min(1, ((r - a[0]) * ex + (y - a[1]) * ey) / (ex * ex + ey * ey || 1)));
+    least = Math.min(least, Math.hypot(r - a[0] - t * ex, y - a[1] - t * ey));
+  }
+  return inside ? -least : least;
 };
 /** A thing of PAD_GRIPS in the hand, as the frame its grip is written in stands there: the thing's own turn, or for a kind with a `frame` that turn carried into it. */
 const inPadFrame = (kind: string, q: Quat): Quat => {
@@ -842,6 +878,13 @@ type PadShape = Pick<ThingShape, "kind" | "radius" | "halfHeight" | "boxHalf"> &
 export const padHalf = (shape: PadShape): Vec3 => padSpec(shape)!.boxes?.[0]![1] ?? (padSpec(shape)!.body === "plate" && bodyBox(shape) ? bodyBox(shape)! : [shape.radius, shape.halfHeight, shape.radius]);
 const outsidePadded = (shape: PadShape, d: Vec3): number => {
   if (padSpec(shape)!.body === "disc") return outsideRound(d, shape.radius, shape.halfHeight);
+  const lathe = padSpec(shape)!.lathe;
+  if (lathe) {
+    // (the outline is written in the thing's own frame; `d` is in the frame the pads' box is written in)
+    const frame = padSpec(shape)!.frame;
+    const own = frame ? rot(frame, d) : d;
+    return outsideLathe(lathe, Math.hypot(own[0], own[2]), own[1]);
+  }
   const boxes = padSpec(shape)!.boxes;
   if (boxes) {
     // the nearest of the model's boxes
@@ -1049,6 +1092,8 @@ export const PINCH_FOUND: Readonly<Record<string, { half: Vec3; right: PadHold; 
   firecracker: { half: [0.004, 0.004, 0.02], right: [0.6, 0.74, 50, 0, -0.3], left: [0.6, 0.74, 130, 0, 0.3] },
   quarters: { half: [0.035, 0.01215, 0.01215], right: [0.6, 0.555, 175, 0, 0], left: [0.6, 0.555, 5, 0, 0] },
 };
+/** The hold the search finds for the handle of the lamp's pull cord, written out as PAD_FOUND is; tests/hands.lamp-chain.test.ts holds it to the search's own answer. */
+export const LAMP_CHAIN_FOUND: { half: Vec3; right: PadHold; left: PadHold } = { half: [0.00856, 0.00856, 0.03], right: [0.6, 0.625, 90, 0, 0], left: [0.6, 0.625, 270, 0, 0] };
 const sameHalf = (a: Vec3, b: Vec3) => Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9 && Math.abs(a[2] - b[2]) < 1e-9;
 const padded = new Map<string, Grip | null>();
 /** The grip between the pads of a thing of PAD_GRIPS; null where no pair of curls holds a thing this thick. Kept once made. */
@@ -1057,7 +1102,7 @@ const padGripOf = (side: HandSide, shape: PadShape): Grip | null => {
   const key = `${side}|${shape.kind}|${half[0]}|${half[1]}|${half[2]}`;
   const have = padded.get(key);
   if (have !== undefined) return have;
-  const found = PAD_FOUND[shape.kind] ?? PINCH_FOUND[shape.kind];
+  const found = PAD_FOUND[shape.kind] ?? PINCH_FOUND[shape.kind] ?? (shape.kind === LAMP_CHAIN_HANDLE.kind ? LAMP_CHAIN_FOUND : undefined);
   const hold = found && sameHalf(found.half, half) ? found[side] : padSearch(side, shape);
   const best = hold ? padAt(side, shape, hold) : null;
   if (!best) {
@@ -1069,6 +1114,8 @@ const padGripOf = (side: HandSide, shape: PadShape): Grip | null => {
   padded.set(key, grip);
   return grip;
 };
+/** THE LAMP'S CHAIN IN THE HAND (config hands.coreGrips, "lamp chain"): the handle of the pull cord between the pad of the thumb and the pad of the forefinger, the cord rising past the thumb's side. `thingInHand`: the handle's middle and its own turn (its y up the cord) in the hand's frame. */
+export const chainGripFor = (side: HandSide): Grip => padGripOf(side, LAMP_CHAIN_HANDLE)!;
 // no pair of curls holds a thing this thick between the pads: the generic grip, flagged as the stand-in it is
 const padGrip = (side: HandSide, shape: ThingShape): Grip => padGripOf(side, shape) ?? genericGripFor(side, shape);
 

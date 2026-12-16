@@ -53,6 +53,9 @@ const byTheTable = (root: THREE.Object3D, id: string): number => {
     if (many.isInstancedMesh && Array.isArray(many.userData.rows)) {
       for (let i = 0; i < many.count; i++) if (many.userData.rows[i] === id || many.userData.rows[i] === `${id} liquid`) n++;
     } else if ((o as THREE.Mesh).isMesh && o.name === id) n++;
+    // The table's lighter with its hinged lid (src/scenes/table/lighterdraw.ts, B8141; in the tree since Dec 15,
+    // 2026): one shown slot of the group `table.thing.lighter.hinged` for each lighter, named by userData.thingId.
+    else if (o.parent?.name === "table.thing.lighter.hinged" && o.userData.thingId === id) n++;
   });
   return n;
 };

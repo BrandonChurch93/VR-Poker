@@ -100,6 +100,7 @@ export interface Happening {
    * and `Said.setOffTick` names it. Left out, the thing happened on `tick`.
    */
   happenedTick?: number;
+  answerTo?: { readonly event: string; readonly tick: number };
   kind: TableKind | ShopKind;
   who?: Seat;
   man?: Man;

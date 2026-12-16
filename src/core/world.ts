@@ -9,6 +9,11 @@ import type { ClockNumbers } from "./tick";
 import type { Card, GameEvent, ManName, SeatName, TableView } from "../game/events";
 import type { PlayerInput, Step } from "../game/game";
 import { emptyHandsMore, type HandsMore } from "../hands/state";
+import type { ShopReturn } from "../shop/returns";
+import type { VinceKept } from "../shop/vincekeeps";
+import type { CoinCount, CoinReach, CoinsTaken } from "../shop/coins";
+import type { BallHeld } from "../shop/ballback";
+import type { DartHeld } from "../shop/stuck";
 
 export const WORLD_VERSION = 1;
 
@@ -164,7 +169,41 @@ export interface ThingHappening {
   restTick?: number;
   draw?: boolean;
 }
+/** One debt of the player's shown on the felt: see ThingsSlice.owed. Plain data. */
+export interface OwedRow {
+  /** Its number in the night, from 1. */
+  n: number;
+  /** Who the game gave the money to, and the man whose hand takes it (`to`, or the dealer for the house). */
+  to: "house" | "Sal" | "Vince" | "Donnie";
+  hand: "Sal" | "Vince" | "Donnie";
+  kind: "fine" | "purchase";
+  /** The spend's own name (the game's `money_spent.what`). */
+  what: string;
+  /** Stacks left, tick the table received the spend, and the game's original spend tick. */
+  stacks: number;
+  since: number;
+  spent: number;
+  /**
+   * The stack his hand is to take: the top of a pile of the player's as it lies now, its middle, and how many
+   * go in one take (a column from that top down). Only the oldest row of a hand has one; null while no stack
+   * of the player's lies free to be taken.
+   */
+  aim: { thing: string; at: Vec3; of: number } | null;
+  /** His take, from the first tick of his action for it to its touch: the action's start, the ticks his giver answered, his hold's place at the touch, the stacks. */
+  take: { since: number; touch: number; letGo: number; hold: Vec3; things: string[] } | null;
+  /** The start of the last action of his that was used for a take, done or not (one action is one take). */
+  usedAct: number;
+  /** How many takes were done, and how many actions of his came to nothing (no hand at the stack). */
+  takes: number;
+  noHand: number;
+}
+
 export interface ThingsSlice {
+  /** Game debits still physically at the player's seat, in issue order. */
+  owed?: OwedRow[];
+  /** Most recent transfer, not a promise. Only current when tick is this step;
+   * spent matches money_spent.tick and left is the uncollected balance. */
+  owedTaken?: { tick: number; n: number; kind: OwedRow["kind"]; to: OwedRow["to"]; hand: OwedRow["hand"]; what: string; spent: number; things: string[]; at: Vec3; left: number };
   /** The held peanut and fingertip for each return. The fingertip stays at the
    * release for the hand's recovery, while the thing itself flies freely. */
   peanutActs?: { man: "Donnie" | "Vince"; id: string; since: number; from: Vec3; at: Vec3; released: boolean }[];
@@ -298,6 +337,9 @@ export interface ManState {
   /** A direction can wait behind a deal, wager or guard. Only the system starts its body clock.
    * cue identifies the performance, since its first free step. A finished row cannot start twice. */
   gesture?: { id: string; cue: number; until: number; since?: number; done?: boolean };
+  /** The last step of his temper, including the trip back to rest after contact.
+   * Lives on the man so a seek never needs the drawer's previous frame. */
+  counter?: (ShopReturn & { side: "L" | "R" }) | VinceKept;
   /** Donnie's duck starts at a physical cue, even with a muted or queued line. */
   dip?: { id: "H1.06" | "G4.16" | "G4.18"; cue: number; since?: number };
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
@@ -716,6 +758,8 @@ export interface ShopSpend {
   stacks: number;
   to: "house" | ManName;
   what: string;
+  /** How many of his whole rolls are handed over as that money (a roll thrown at a man, B8263); `stacks` is their worth. */
+  rolls?: number;
 }
 /**
  * A price the shop holds (the lead's ruling B1379, 1): taken by the house for a thing not yet handed over. `uid` is
@@ -826,6 +870,14 @@ export interface ShopCardFace {
 
 /** world.shop, owned by src/shop (Phase 6). */
 export interface ShopSlice {
+  coinReach?: CoinReach;
+  coinCount?: CoinCount;
+  coinsTaken?: CoinsTaken[];
+  ballHeld?: BallHeld[];
+  dartHeld?: DartHeld[];
+  returns?: ShopReturn[];
+  kept?: VinceKept[];
+  taken?: string[];
   /** A physical answer to consume before the next free step. A null id means
    * Donnie was given something other than a peanut, so he supplies his own. */
   peanutReplies?: { man: "Donnie" | "Vince"; thing: string | null; tick: number }[];

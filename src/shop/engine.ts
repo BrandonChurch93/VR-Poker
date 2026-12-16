@@ -110,17 +110,23 @@ import {
   type HouseCardTile,
 } from "./menu";
 import {
+  answerLastStep,
+  answeredEvent,
   coolTempersOnHandEnd,
   createTemperState,
   isReachTowardVince,
   resetTemperForNewNight,
   resolveTemperEvent,
+  type AnswerBackAct,
   type HeldItemContext,
+  type LastStep,
   type TemperResolution,
   type TemperState,
 } from "./temper";
 
 export interface ShopEngineOptions {
+  /** Only the joined game can observe a scheduled line and a man's actual contact. */
+  readonly deferAnswer?: (step: LastStep) => void;
   readonly config?: ShowcaseConfig;
   /** Initial player wallet (defaults to 10 loose stacks + 2 rolls = $200 non-pot, $0 pot). */
   readonly wallet?: Partial<PlayerWallet>;
@@ -198,6 +204,7 @@ export const QUARTERS_OUT_OF_A_ROLL = 40;
 export const CRACKERS_ON_A_STRING = 14;
 
 export class ShopEngine {
+  private readonly deferAnswer?: (step: LastStep) => void;
   readonly config: ShowcaseConfig;
   tick: number;
   readonly wallet: PlayerWallet;
@@ -363,6 +370,7 @@ export class ShopEngine {
   private readonly capAsked = new Map<string, boolean>();
 
   constructor(options: ShopEngineOptions = {}) {
+    this.deferAnswer = options.deferAnswer;
     this.config = options.config ?? config;
     this.tick = sanitizeTick(options.startTick, 0);
     this.lastValidTick = this.tick;
@@ -714,11 +722,12 @@ export class ShopEngine {
     // The string lit kicks what lies near it (src/shop/jolt.ts); the lighter's lid opened is said to the sound
     // (the lead's B8127: `lighter.open` on the tick the flame comes up). Both from where the thing held is.
     if (effect.blocked !== true && action.item === "firecrackers" && action.kind === "light_string") this.joltOfTick(stringJolt(this.placeOfBought(heldItem?.uid ?? null)?.p ?? null));
-    if (!litBefore && this.recovery.room.lighterLit === true) {
+    const miss = effect.notes.includes("lighter_missed");
+    if (miss || (!litBefore && this.recovery.room.lighterLit === true)) {
       // The lighter the flame is on: the bought one, else the one the use names, else one a hand holds (the table's
       // own lighter, id "lighter", lies there from the start and is no order: the sound's builder's measure, Dec 15, 2026).
       const lighter = this.placeOfBought(heldItem?.uid ?? null) ?? this.placeOfLighter(typeof namedThing === "string" ? namedThing : null);
-      if (lighter !== null) this.activity("lighter.open", lighter.id, lighter.p);
+      if (lighter !== null) this.activity(miss ? "lighter.miss" : "lighter.open", lighter.id, lighter.p);
     }
     // A launch that names its thing (the hands'; B6023 (3)) is said for that thing; one that names none, for the newest bought.
     if (effect.blocked !== true && action.item === "bottle_rocket" && action.kind === "launch") this.rocketNamed = typeof namedThing === "string" && namedThing !== "" ? namedThing : null;
@@ -1652,7 +1661,7 @@ export class ShopEngine {
    * line on tick 17,502 with the player's dollars at 0 and no event, because a press on a struck Buy had raised
    * `buy.short` 72 ticks before (tick 17,430; the gap is 90 ticks).
    */
-  private recordShopEvent(eventName: string, anOrderLeaves = false): RaisedShopEvent | null {
+  private recordShopEvent(eventName: string, anOrderLeaves = false, answerTo?: RaisedShopEvent["answerTo"]): RaisedShopEvent | null {
     const tick = this.ensureValidTick();
     if (eventName === "buy.short") {
       const debounceTicks = secondsToTicks(this.config.talk.betweenCausesSeconds, this.config);
@@ -1664,6 +1673,7 @@ export class ShopEngine {
     const row = typeof eventName === "string" ? SHOP_EVENT_BY_NAME.get(eventName) : undefined;
     if (!row) return null;
     const entry: RaisedShopEvent = {
+      ...(answerTo ? { answerTo } : {}),
       event: row.event,
       tick,
       man: (row.man as ManName | null) ?? null,
@@ -1672,6 +1682,32 @@ export class ShopEngine {
     };
     this.raisedEvents.push(entry);
     return entry;
+  }
+
+  /** The original use has already been counted. Emit only its physical consequences. */
+  beginAnswer(step: LastStep): AnswerBackAct {
+    const { answerBack, spend } = answerLastStep(this.temper, this.wallet, step, this.config);
+    this.performAnswer(answerBack);
+    if (spend) this.pendingSpends.push(spend);
+    return answerBack;
+  }
+
+  finishAnswer(step: LastStep): void {
+    this.recordShopEvent(answeredEvent(this.temper, step.man), false, { event: step.event, tick: step.tick });
+  }
+
+  private performAnswer(act: AnswerBackAct) {
+    const how = act.kind === "donnie_return_slap" ? "slap" : act.kind === "donnie_return_pat" ? "pat" : null;
+    if (how !== null) {
+      const since = this.ensureValidTick();
+      this.returns.push({ man: "Donnie", how, at: null, since, impactTick: since + RETURNS.impactTicks });
+      this.returnsChanged = true;
+    } else if (act.kind === "vince_take_item") {
+      const loose = this.buying.looseItems.find(l => l.uid === act.itemUid);
+      if (loose) loose.confiscatedByVince = true;
+      if (loose && !this.vinceTook.includes(act.itemUid)) this.vinceTook.push(act.itemUid);
+    }
+    return how;
   }
 
   private resolveEffectEvents(effect: ActionEffect): TemperResolution[] {
@@ -1685,6 +1721,7 @@ export class ShopEngine {
         {
           heldItem: item.heldItem,
           momentNeedsTrue: item.momentNeedsTrue,
+          deferAnswer: this.deferAnswer,
         },
         this.config,
       );
@@ -1698,21 +1735,10 @@ export class ShopEngine {
       }
       if (!res.debounced) {
         // Donnie gives a bare hand back (src/shop/returns.ts): a row from this tick, the sound when it lands.
-        const how = res.answerBack.kind === "donnie_return_slap" ? "slap" : res.answerBack.kind === "donnie_return_pat" ? "pat" : null;
-        if (how !== null) {
-          const since = this.ensureValidTick();
-          this.returns.push({ man: "Donnie", how, at: null, since, impactTick: since + RETURNS.impactTicks });
-          this.returnsChanged = true;
-        }
+        const how = this.performAnswer(res.answerBack);
         for (const s of res.sounds) if (how === null || s.id !== RETURN_SOUND[how].id || s.source !== RETURN_SOUND[how].source) this.sounds.push(s);
         for (const ev of res.raisedEvents) this.recordShopEvent(ev);
         if (res.spend) this.pendingSpends.push(res.spend);
-        if (res.answerBack.kind === "vince_take_item") {
-          const takenUid = res.answerBack.itemUid;
-          const loose = this.buying.looseItems.find((l) => l.uid === takenUid);
-          if (loose) loose.confiscatedByVince = true;
-          if (loose && !this.vinceTook.includes(takenUid)) this.vinceTook.push(takenUid);
-        }
       }
     }
     return resolutions;
