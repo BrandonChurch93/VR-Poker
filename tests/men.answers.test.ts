@@ -28,6 +28,8 @@ const DRAWN = (seconds as unknown as { drawn: Record<string, Record<string, (num
 const EVENTS = (JSON.parse(readFileSync(join(__dirname, "..", "script", "shop_events.json"), "utf8")) as { events: { event: string; man: string | null }[] }).events;
 const clipOf = (event: string): string => `sal.answer.${event}.1`;
 const thing = (name: string, man: "Sal" | "Vince" | "Donnie" | null) => ({ kind: "thing_done", name, man, tick: 100, hand: 1 }) as never;
+/** The things whose moment has a line of his 2 s on whose act is to sit still: that act takes over the answer's last steps. */
+const ACT_AFTER: Readonly<Record<string, string>> = { "use.hairspray.fire.sal": "act G4.08", "use.extinguisher.blast.sal": "act G4.22" };
 const told = { seatsIn: ["You", "Donnie", "Vince", "Sal"] } as never;
 
 describe("Sal's answers to what the player does to him", () => {
@@ -158,22 +160,31 @@ describe("Sal's answers to what the player does to him", () => {
     const seated = await seatThree("rough", false);
     try {
       let reads = 0, deepest = Infinity;
+      const taken: string[] = [];
       for (const [preset, at] of [["night.first", 60], ["hand.before-draw", 40]] as const) {
         for (const event of ANSWER_EVENTS) {
           const r = readAnswer(seated, event, preset, 1987, at);
           const where = `${event} in ${preset}`;
           expect(r.startsAfter, where).toBeGreaterThan(0);
           expect(r.startsAfter, where).toBeLessThanOrEqual(k + 1);
-          expect(r.cutBy, where).toBeNull();
           expect(r.ticks, where).toBe(STEPS[clipOf(event)]! * k);
-          // The tick it starts on and its last are read too: every tick but the last is drawn as the answer.
-          expect(r.drawn, where).toBeGreaterThanOrEqual(r.ticks - 1);
+          if (r.cutBy === null) {
+            // The tick it starts on and its last are read too: every tick but the last is drawn as the answer.
+            expect(r.drawn, where).toBeGreaterThanOrEqual(r.ticks - 1);
+          } else {
+            // Two things are followed, 2 s on, by a line of his whose act is to sit still (G4.08 sooty, G4.22
+            // frosted: tests/men.acts.test.ts): that act takes over the answer's last steps home. Nothing else cuts one.
+            expect(r.cutBy, where).toBe(ACT_AFTER[event]);
+            expect(r.ticks - r.drawn, where).toBeLessThanOrEqual(5 * k);
+            taken.push(`${event} by "${r.cutBy}" ${r.ticks - r.drawn} ticks before its end`);
+          }
           expect(r.underL + r.underR, where).toBe(0);
           reads += r.reads;
           deepest = Math.min(deepest, r.deepestMm);
         }
       }
-      console.log(`MEASURED (rough, seed 1987): ${ANSWER_EVENTS.length} answers in 2 settings, ${reads} ticks drawn, 0 with a hand under the top; the lowest point of a hand ${deepest.toFixed(1)} mm over it.`);
+      expect(taken.length).toBeLessThanOrEqual(Object.keys(ACT_AFTER).length);
+      console.log(`MEASURED (rough, seed 1987): ${ANSWER_EVENTS.length} answers in 2 settings, ${reads} ticks drawn, 0 with a hand under the top; the lowest point of a hand ${deepest.toFixed(1)} mm over it. Taken over by the act of the line that follows: ${taken.join("; ") || "none"}.`);
     } finally {
       seated.leave();
     }

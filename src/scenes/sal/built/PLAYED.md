@@ -10,7 +10,7 @@ puppet has one of an action and the file has several, it is not ruled which: the
 plays until it is ruled (the lead, Dec 2, 2026). Anything else is UNKNOWN (no word says which) or NONE (nothing
 to play): he then holds the home pose, step 0 of `sal.action.idle-at-the-table.1`. Nothing is guessed.
 
-Counts: 185 rows of the game: 119 PLAYS (6 of them the live layer, no performance), 22 UNKNOWN (15 of them play number 1 until ruled), 44 NONE. 143 performances in the file: 79 played, 3 played as number 1 of a row not ruled, 9 built and never started (the other numbers of those rows), 6 with no word which row plays them, 46 that no code starts today.
+Counts: 198 rows of the game: 145 PLAYS (6 of them the live layer, no performance), 22 UNKNOWN (15 of them play number 1 until ruled), 31 NONE. 143 performances in the file: 92 played, 3 played as number 1 of a row not ruled, 9 built and never started (the other numbers of those rows), 6 with no word which row plays them, 33 that no code starts today.
 
 The length: a performance is played one step of the file each puppet step, from the action's first tick.
 If the puppet's action is shorter, the performance is cut where the action ends; if longer, its last step holds.
@@ -130,6 +130,19 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | action drum the rail #0 | UNKNOWN | `sal.action.idle-at-the-table.1` | 44 | 2.93 | 1.20 | idle: a puff on the cigar: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md) | not ruled which: the puppet has 1 of it, the file has 6 of sal.action.idle-at-the-table. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled |
 | action eat a peanut #0 | UNKNOWN | `sal.action.idle-at-the-table.1` | 44 | 2.93 | 1.80 | idle: a puff on the cigar: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md) | not ruled which: the puppet has 1 of it, the file has 6 of sal.action.idle-at-the-table. Looked for a word that names which, in src/scenes/sal/parts.ts, in src/scenes/sal/puppet/actions.ts and in the performances' own words in the body's record: found none. Number 1 plays until it is ruled |
 | action serve #0 | NONE |  |  |  | 4.00 |  | parts.ts names no part for this action |
+| action act E2.01 #0 | PLAYS | `sal.act.E2.01.1` | 33 | 2.20 | 2.20 | he points at the line: his right forefinger out towards the bet line, two jabs | variant 0 is named: sal.act.E2.01.1 |
+| action act A11.07 #0 | PLAYS | `sal.act.A11.07.1` | 30 | 2.00 | 2.00 | he sits back, slow, and holds (the body's part only: which man called is the game's, and where he looks is aimed live) | variant 0 is named: sal.act.A11.07.1 |
+| action act C2.09 #0 | PLAYS | `sal.act.C2.09.1` | 43 | 2.87 | 2.87 | while you pour: his right hand beckons twice, palm up, then goes flat, palm down, at his last word | variant 0 is named: sal.act.C2.09.1 |
+| action act C6.02 #0 | PLAYS | `sal.act.C6.02.1` | 26 | 1.73 | 1.73 | he sits up, his shoulders rise and his right hand opens palm up over the table, held (the row names no move of the body; this is the smallest that carries its how: defensive) | variant 0 is named: sal.act.C6.02.1 |
+| action act C11.01 #0 | PLAYS | `sal.act.C11.01.1` | 24 | 1.60 | 1.60 | after 5 seconds: a short lean toward the player, held (where he looks is aimed live) | variant 0 is named: sal.act.C11.01.1 |
+| action act C11.04 #0 | PLAYS | `sal.act.C11.04.1` | 40 | 2.67 | 2.67 | he stares back: he leans in over the table and holds, long (the stare is the face's) | variant 0 is named: sal.act.C11.04.1 |
+| action act C11.05 #0 | PLAYS | `sal.act.C11.05.1` | 28 | 1.87 | 1.87 | he blinks first: he drops back in his chair and holds (the blink is the face's) | variant 0 is named: sal.act.C11.05.1 |
+| action act D1.58 #0 | PLAYS | `sal.act.D1.58.1` | 29 | 1.93 | 1.93 | to the man on his right, mouth full: his chest turns to him and his right hand opens palm up over the table (the chewing is the face's) | variant 0 is named: sal.act.D1.58.1 |
+| action act G4.08 #0 | PLAYS | `sal.act.G4.08.1` | 27 | 1.80 | 1.80 | sooty: he does not move (the soot and the cigar's glow are the skin's and the room's; a hold in the home pose) | variant 0 is named: sal.act.G4.08.1 |
+| action act G4.22 #0 | PLAYS | `sal.act.G4.22.1` | 27 | 1.80 | 1.80 | frosted white: he does not move (the frost and the cigar gone out are the skin's and the room's; a hold in the home pose) | variant 0 is named: sal.act.G4.22.1 |
+| action act G5.04 #0 | PLAYS | `sal.act.G5.04.1` | 30 | 2.00 | 2.00 | wiping his eyes: the flat of his right hand goes across in front of his eyes and back | variant 0 is named: sal.act.G5.04.1 |
+| action act G5.15 #0 | PLAYS | `sal.act.G5.15.1` | 21 | 1.40 | 1.40 | he tosses his hair back first: the body's share is a quick small lean back with the shoulders up; the toss of the head is the face player's | variant 0 is named: sal.act.G5.15.1 |
+| action act C8.02 #0 | PLAYS | `sal.act.C8.02.1` | 29 | 1.93 | 1.93 | in the dark: he leans over the table and his right hand shoots out to the near edge of the pot and stays there (his hand does not reach over the pile, as in E5.04; the pile is not moved by it) | variant 0 is named: sal.act.C8.02.1 |
 | look look at the player #0 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:377); faceAt reads them (src/faces/live.ts:605) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:2171, applyFace (the eyes) src/scenes/sal/built/man.ts:2412, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:2447, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:2456. The puppet's way of turning (variant 0) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
 | look look at the player #1 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:377); faceAt reads them (src/faces/live.ts:605) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:2171, applyFace (the eyes) src/scenes/sal/built/man.ts:2412, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:2447, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:2456. The puppet's way of turning (variant 1) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
 | look look at the player #2 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:377); faceAt reads them (src/faces/live.ts:605) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:2171, applyFace (the eyes) src/scenes/sal/built/man.ts:2412, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:2447, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:2456. The puppet's way of turning (variant 2) changes nothing on the built man. The file has 3 of sal.action.look-at-the-player, each a move of the trunk of its own: no code starts one today |
@@ -137,40 +150,40 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | look look at another man #1 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:377); faceAt reads them (src/faces/live.ts:605) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:2171, applyFace (the eyes) src/scenes/sal/built/man.ts:2412, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:2447, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:2456. The puppet's way of turning (variant 1) changes nothing on the built man. The file has 3 of sal.action.look-at-another-man, each a move of the trunk of its own: no code starts one today |
 | look look at another man #2 | PLAYS |  |  |  |  |  | the live layer, no performance. A look is not an action of the puppet: it writes lookPoint, lookFromPoint and lookSince (src/scenes/sal/puppet/system.ts:377); faceAt reads them (src/faces/live.ts:605) and gives the head's and the eyes' turn; the built man lays them on each frame: faceAt src/scenes/sal/built/man.ts:2171, applyFace (the eyes) src/scenes/sal/built/man.ts:2412, applyBody (the bones neck and head) src/scenes/sal/built/man.ts:2447, and face.shoulders.yaw on the bone chest src/scenes/sal/built/man.ts:2456. The puppet's way of turning (variant 2) changes nothing on the built man. The file has 3 of sal.action.look-at-another-man, each a move of the trunk of its own: no code starts one today |
 | tell sal_puffs_faster | UNKNOWN |  |  |  |  |  | a tell starts no action. The kit's word (kit/02-SUBJECT.md:51): "He puffs faster when he is bluffing". In the code it is the word sal_puffs_faster in world.men.Sal.tells (src/game/game.ts:1239), which makes his business come sooner (src/scenes/sal/puppet/system.ts:986, src/scenes/sal/character.ts:16) and the face's puff beats shorter (src/faces/CONTRACT.md:153). The file has 1 of sal.action.his-tell. Performances whose own words have "bluff" or "tell": sal.action.idle-at-the-table.4: "idle: a long deep puff on the cigar (kit/14-FACES.md: "puffs are a face and chest action"): he sits up as he draws, his chest and both shoulders rise high and hold, then he lets it out forward and low; his hands stay at home and the cigar stays in his mouth (the puff itself is the face's). Slower than his tell (kit/02-SUBJECT.md: "He puffs faster when he is bluffing")"; sal.action.idle-at-the-table.5: "idle: two slow puffs with a turn (kit/14-FACES.md: "puffs are a face and chest action"; "One cigar in the corner of his mouth"): his trunk turns a little and his right shoulder rises with each draw, a long one and a shorter one; his hands stay at home and the cigar stays in his mouth (the puff itself is the face's). Each draw is held 8 steps or more; in his tell a draw is held 2 (kit/02-SUBJECT.md: "He puffs faster when he is bluffing")"; sal.action.his-tell.1: "his tell (he puffs faster when he is bluffing): the body's share is the small rise of his shoulders with each of four quick puffs; the puff itself is the face's". Looked for a line of code that starts sal.action.his-tell: found none, so no code starts it today |
-| act A9.13 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act A11.07 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act B5.01 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act C2.09 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act C6.02 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act C6.20 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act C8.02 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act C8.04 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
+| act A9.13 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act A11.07 | PLAYS | `sal.act.A11.07.1` | 30 | 2.00 |  | he sits back, slow, and holds (the body's part only: which man called is the game's, and where he looks is aimed live) | parts.ts, ACTS: the line starts "act A11.07" when he is free; that action then plays the act's own performance |
+| act B5.01 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act C2.09 | PLAYS | `sal.act.C2.09.1` | 43 | 2.87 |  | while you pour: his right hand beckons twice, palm up, then goes flat, palm down, at his last word | parts.ts, ACTS: the line starts "act C2.09" when he is free; that action then plays the act's own performance |
+| act C6.02 | PLAYS | `sal.act.C6.02.1` | 26 | 1.73 |  | he sits up, his shoulders rise and his right hand opens palm up over the table, held (the row names no move of the body; this is the smallest that carries its how: defensive) | parts.ts, ACTS: the line starts "act C6.02" when he is free; that action then plays the act's own performance |
+| act C6.20 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act C8.02 | PLAYS | `sal.act.C8.02.1` | 29 | 1.93 |  | in the dark: he leans over the table and his right hand shoots out to the near edge of the pot and stays there (his hand does not reach over the pile, as in E5.04; the pile is not moved by it) | parts.ts, ACTS: the line starts "act C8.02" when he is free; that action then plays the act's own performance |
+| act C8.04 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
 | act C9.03 | PLAYS | `sal.act.C9.03.1` | 30 | 2.00 |  | he leans in | parts.ts, ACTS: the line starts "lean in" when he is free; that action then plays the act's own performance |
-| act C11.01 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act C11.04 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act C11.05 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act D1.20 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act D1.58 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
+| act C11.01 | PLAYS | `sal.act.C11.01.1` | 24 | 1.60 |  | after 5 seconds: a short lean toward the player, held (where he looks is aimed live) | parts.ts, ACTS: the line starts "act C11.01" when he is free; that action then plays the act's own performance |
+| act C11.04 | PLAYS | `sal.act.C11.04.1` | 40 | 2.67 |  | he stares back: he leans in over the table and holds, long (the stare is the face's) | parts.ts, ACTS: the line starts "act C11.04" when he is free; that action then plays the act's own performance |
+| act C11.05 | PLAYS | `sal.act.C11.05.1` | 28 | 1.87 |  | he blinks first: he drops back in his chair and holds (the blink is the face's) | parts.ts, ACTS: the line starts "act C11.05" when he is free; that action then plays the act's own performance |
+| act D1.20 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act D1.58 | PLAYS | `sal.act.D1.58.1` | 29 | 1.93 |  | to the man on his right, mouth full: his chest turns to him and his right hand opens palm up over the table (the chewing is the face's) | parts.ts, ACTS: the line starts "act D1.58" when he is free; that action then plays the act's own performance |
 | act D2.10 | PLAYS | `sal.act.D2.10.1` | 44 | 2.93 |  | a big laugh first: thrown back and rocking, then over the table and a slap (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) | parts.ts, ACTS: the line starts "laugh" when he is free; that action then plays the act's own performance |
 | act D2.34 | PLAYS | `sal.act.D2.34.1` | 33 | 2.20 |  | leaning in: a quick lean over the table, held long | parts.ts, ACTS: the line starts "lean in" when he is free; that action then plays the act's own performance |
 | act D2.38 | PLAYS | `sal.act.D2.38.1` | 40 | 2.67 |  | laughing: rocks over the table four times (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) | parts.ts, ACTS: the line starts "laugh" when he is free; that action then plays the act's own performance |
-| act E2.01 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act E5.04 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
+| act E2.01 | PLAYS | `sal.act.E2.01.1` | 33 | 2.20 |  | he points at the line: his right forefinger out towards the bet line, two jabs | parts.ts, ACTS: the line starts "act E2.01" when he is free; that action then plays the act's own performance |
+| act E5.04 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
 | act E8.06 | PLAYS | `sal.act.E8.06.1` | 32 | 2.13 |  | he puffs: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md; the row asks no hand at his face) | parts.ts, ACTS: the line starts "puff his cigar" when he is free; that action then plays the act's own performance |
-| act G3.04 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act G3.14 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act G4.08 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act G4.22 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act G5.04 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act G5.07 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act G5.13 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act G5.15 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
+| act G3.04 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act G3.14 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act G4.08 | PLAYS | `sal.act.G4.08.1` | 27 | 1.80 |  | sooty: he does not move (the soot and the cigar's glow are the skin's and the room's; a hold in the home pose) | parts.ts, ACTS: the line starts "act G4.08" when he is free; that action then plays the act's own performance |
+| act G4.22 | PLAYS | `sal.act.G4.22.1` | 27 | 1.80 |  | frosted white: he does not move (the frost and the cigar gone out are the skin's and the room's; a hold in the home pose) | parts.ts, ACTS: the line starts "act G4.22" when he is free; that action then plays the act's own performance |
+| act G5.04 | PLAYS | `sal.act.G5.04.1` | 30 | 2.00 |  | wiping his eyes: the flat of his right hand goes across in front of his eyes and back | parts.ts, ACTS: the line starts "act G5.04" when he is free; that action then plays the act's own performance |
+| act G5.07 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act G5.13 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act G5.15 | PLAYS | `sal.act.G5.15.1` | 21 | 1.40 |  | he tosses his hair back first: the body's share is a quick small lean back with the shoulders up; the toss of the head is the face player's | parts.ts, ACTS: the line starts "act G5.15" when he is free; that action then plays the act's own performance |
 | act H1.04 | PLAYS | `sal.act.H1.04.1` | 27 | 1.80 |  | he leans back out of reach, and holds: back and to his own left, turned from the fist, shoulders up, his right hand off the table and open | parts.ts, ACTS: the line starts "lean back" when he is free; that action then plays the act's own performance |
-| act H1.10 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act H1.15 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act H1.16 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act H2.02 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
-| act H2.03 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one) |
+| act H1.10 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act H1.15 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act H1.16 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act H2.02 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
+| act H2.03 | NONE |  |  |  |  |  | the puppet starts no action for this line (parts.ts, ACTS, does not name it) |
 | answer use.lighter.flame.sal | NONE |  |  |  |  |  | the puppet starts no action for this answer. It waits: the moment's line C9.03 starts "lean in" and that plays the same move (sal.act.C9.03.1); started here too he would lean in twice |
 | answer use.darts.hit.sal | PLAYS | `sal.answer.use.darts.hit.sal.1` | 27 | 1.80 |  | he catches the dart in front of his chest (the act of line G3.04, 'he catches it': the same move) | respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place 0); that action plays the answer's own performance |
 | answer use.ball.head.sal | PLAYS | `sal.answer.use.ball.head.sal.1` | 28 | 1.87 |  | the ball off his head: he ducks at once, shoulders up, then his right hand goes up round the outside to the top of his head, holds there, and comes back (kit/13-SHOP.md, section 6: 'The man flinches at once'; the line G3.09 that follows names no move) | respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place 1); that action plays the answer's own performance |
@@ -286,33 +299,33 @@ If the puppet's action is shorter, the performance is cut where the action ends;
 | `sal.action.push-the-pot.2` | 38 | action push the pot #1 | in his mouth | to the man on his left: his right hand stands at the pile's edge on the side away from that man and sweeps it to his left |
 | `sal.action.push-the-pot.3` | 38 | action push the pot #2 | in his mouth | to the man on his right: his left hand stands at the pile's edge on the side away from that man and sweeps it to his right |
 | `sal.act.A9.13.1` | 30 | NEVER: no code starts it today | in his mouth | laying them down: lifts the fan and lays it on the felt |
-| `sal.act.A11.07.1` | 30 | NEVER: no code starts it today | in his mouth | he sits back, slow, and holds (the body's part only: which man called is the game's, and where he looks is aimed live) |
+| `sal.act.A11.07.1` | 30 | action act A11.07 #0; act A11.07 | in his mouth | he sits back, slow, and holds (the body's part only: which man called is the game's, and where he looks is aimed live) |
 | `sal.act.B5.01.1` | 28 | NEVER: no code starts it today | in his mouth | he slides the extra back: his right hand, flat on the felt, slides a card away from him |
-| `sal.act.C2.09.1` | 43 | NEVER: no code starts it today | in his mouth | while you pour: his right hand beckons twice, palm up, then goes flat, palm down, at his last word |
-| `sal.act.C6.02.1` | 26 | NEVER: no code starts it today | in his mouth | he sits up, his shoulders rise and his right hand opens palm up over the table, held (the row names no move of the body; this is the smallest that carries its how: defensive) |
+| `sal.act.C2.09.1` | 43 | action act C2.09 #0; act C2.09 | in his mouth | while you pour: his right hand beckons twice, palm up, then goes flat, palm down, at his last word |
+| `sal.act.C6.02.1` | 26 | action act C6.02 #0; act C6.02 | in his mouth | he sits up, his shoulders rise and his right hand opens palm up over the table, held (the row names no move of the body; this is the smallest that carries its how: defensive) |
 | `sal.act.C6.20.1` | 57 | NEVER: no code starts it today | in his mouth | studying the glass: his left hand lifts the glass and turns it, sets it down; his right hand stays on the table (the row asks no hand at his face) |
-| `sal.act.C8.02.1` | 29 | NEVER: no code starts it today | in his mouth | in the dark: he leans over the table and his right hand shoots out to the near edge of the pot and stays there (his hand does not reach over the pile, as in E5.04; the pile is not moved by it) |
+| `sal.act.C8.02.1` | 29 | action act C8.02 #0; act C8.02 | in his mouth | in the dark: he leans over the table and his right hand shoots out to the near edge of the pot and stays there (his hand does not reach over the pile, as in E5.04; the pile is not moved by it) |
 | `sal.act.C8.04.1` | 28 | NEVER: no code starts it today | in his mouth | Donnie is frozen with a hand over the pot: his trunk turns to the man on his right and holds |
 | `sal.act.C9.03.1` | 30 | act C9.03 | in his mouth | he leans in |
-| `sal.act.C11.01.1` | 24 | NEVER: no code starts it today | in his mouth | after 5 seconds: a short lean toward the player, held (where he looks is aimed live) |
-| `sal.act.C11.04.1` | 40 | NEVER: no code starts it today | in his mouth | he stares back: he leans in over the table and holds, long (the stare is the face's) |
-| `sal.act.C11.05.1` | 28 | NEVER: no code starts it today | in his mouth | he blinks first: he drops back in his chair and holds (the blink is the face's) |
+| `sal.act.C11.01.1` | 24 | action act C11.01 #0; act C11.01 | in his mouth | after 5 seconds: a short lean toward the player, held (where he looks is aimed live) |
+| `sal.act.C11.04.1` | 40 | action act C11.04 #0; act C11.04 | in his mouth | he stares back: he leans in over the table and holds, long (the stare is the face's) |
+| `sal.act.C11.05.1` | 28 | action act C11.05 #0; act C11.05 | in his mouth | he blinks first: he drops back in his chair and holds (the blink is the face's) |
 | `sal.act.D1.20.1` | 23 | NEVER: no code starts it today | in his mouth | Sal and Vince trade a look first: his trunk turns to the man on his left, holds, comes back |
-| `sal.act.D1.58.1` | 29 | NEVER: no code starts it today | in his mouth | to the man on his right, mouth full: his chest turns to him and his right hand opens palm up over the table (the chewing is the face's) |
+| `sal.act.D1.58.1` | 29 | action act D1.58 #0; act D1.58 | in his mouth | to the man on his right, mouth full: his chest turns to him and his right hand opens palm up over the table (the chewing is the face's) |
 | `sal.act.D2.10.1` | 44 | act D2.10 | in his mouth | a big laugh first: thrown back and rocking, then over the table and a slap (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) |
 | `sal.act.D2.34.1` | 33 | act D2.34 | in his mouth | leaning in: a quick lean over the table, held long |
 | `sal.act.D2.38.1` | 40 | act D2.38 | in his mouth | laughing: rocks over the table four times (no shoulder pulse of its own: the scene adds the beat, body.json laughBeat) |
-| `sal.act.E2.01.1` | 33 | NEVER: no code starts it today | in his mouth | he points at the line: his right forefinger out towards the bet line, two jabs |
+| `sal.act.E2.01.1` | 33 | action act E2.01 #0; act E2.01 | in his mouth | he points at the line: his right forefinger out towards the bet line, two jabs |
 | `sal.act.E5.04.1` | 30 | NEVER: no code starts it today | in his mouth | he covers the pot with both arms: both arms out, the hands at the near side of the pot, held (his hands do not reach past the pile) |
 | `sal.act.E8.06.1` | 32 | act E8.06 | in his mouth | he puffs: his chest and shoulders rise and fall, his hands stay at home (the puff itself is the face's, kit/14-FACES.md; the row asks no hand at his face) |
 | `sal.act.G3.04.1` | 27 | NEVER: no code starts it today | in his mouth | he catches it: his right hand goes up open in front of his chest, under his chin's line, closes and comes down in front of him |
 | `sal.act.G3.14.1` | 34 | NEVER: no code starts it today | in his mouth | he turns the other way: his chest turns to his left, then to his right and holds (the head's own turn is the head builder's) |
-| `sal.act.G4.08.1` | 27 | NEVER: no code starts it today | in his mouth | sooty: he does not move (the soot and the cigar's glow are the skin's and the room's; a hold in the home pose) |
-| `sal.act.G4.22.1` | 27 | NEVER: no code starts it today | in his mouth | frosted white: he does not move (the frost and the cigar gone out are the skin's and the room's; a hold in the home pose) |
-| `sal.act.G5.04.1` | 30 | NEVER: no code starts it today | in his mouth | wiping his eyes: the flat of his right hand goes across in front of his eyes and back |
+| `sal.act.G4.08.1` | 27 | action act G4.08 #0; act G4.08 | in his mouth | sooty: he does not move (the soot and the cigar's glow are the skin's and the room's; a hold in the home pose) |
+| `sal.act.G4.22.1` | 27 | action act G4.22 #0; act G4.22 | in his mouth | frosted white: he does not move (the frost and the cigar gone out are the skin's and the room's; a hold in the home pose) |
+| `sal.act.G5.04.1` | 30 | action act G5.04 #0; act G5.04 | in his mouth | wiping his eyes: the flat of his right hand goes across in front of his eyes and back |
 | `sal.act.G5.07.1` | 26 | NEVER: no code starts it today | in his mouth | a hand goes to the side of his head: his right hand goes up round the outside and stands flat beside his head, held |
 | `sal.act.G5.13.1` | 32 | NEVER: no code starts it today | in his mouth | both hands go up to it: both hands go up round the outside of his head and stand open at the two sides of its top |
-| `sal.act.G5.15.1` | 21 | NEVER: no code starts it today | in his mouth | he tosses his hair back first: the body's share is a quick small lean back with the shoulders up; the toss of the head is the face player's |
+| `sal.act.G5.15.1` | 21 | action act G5.15 #0; act G5.15 | in his mouth | he tosses his hair back first: the body's share is a quick small lean back with the shoulders up; the toss of the head is the face player's |
 | `sal.act.H1.04.1` | 27 | act H1.04 | in his mouth | he leans back out of reach, and holds: back and to his own left, turned from the fist, shoulders up, his right hand off the table and open |
 | `sal.act.H1.10.1` | 33 | NEVER: no code starts it today | in his mouth | dripping, he has not moved: a hold in the home pose |
 | `sal.act.H1.15.1` | 31 | NEVER: no code starts it today | in his mouth | both hands shielding it (the hair, by the row's when and text): both hands go up round the outside of his head and stand open at the two sides of its top, he pulls back a little |
@@ -407,7 +420,7 @@ not thereby the same thing.
 
 ## D. Built and never started
 
-### No code starts it today: 46
+### No code starts it today: 33
 
 - `sal.trial.draw.take-the-deck-up.1`: no code starts it today
 - `sal.trial.draw.one-card-to-you.1`: no code starts it today
@@ -424,28 +437,15 @@ not thereby the same thing.
 - `sal.action.ante.3`: no code starts it today
 - `sal.action.match-the-keys.1`: no code starts it today
 - `sal.act.A9.13.1`: no code starts it today
-- `sal.act.A11.07.1`: no code starts it today
 - `sal.act.B5.01.1`: no code starts it today
-- `sal.act.C2.09.1`: no code starts it today
-- `sal.act.C6.02.1`: no code starts it today
 - `sal.act.C6.20.1`: no code starts it today
-- `sal.act.C8.02.1`: no code starts it today
 - `sal.act.C8.04.1`: no code starts it today
-- `sal.act.C11.01.1`: no code starts it today
-- `sal.act.C11.04.1`: no code starts it today
-- `sal.act.C11.05.1`: no code starts it today
 - `sal.act.D1.20.1`: no code starts it today
-- `sal.act.D1.58.1`: no code starts it today
-- `sal.act.E2.01.1`: no code starts it today
 - `sal.act.E5.04.1`: no code starts it today
 - `sal.act.G3.04.1`: no code starts it today
 - `sal.act.G3.14.1`: no code starts it today
-- `sal.act.G4.08.1`: no code starts it today
-- `sal.act.G4.22.1`: no code starts it today
-- `sal.act.G5.04.1`: no code starts it today
 - `sal.act.G5.07.1`: no code starts it today
 - `sal.act.G5.13.1`: no code starts it today
-- `sal.act.G5.15.1`: no code starts it today
 - `sal.act.H1.10.1`: no code starts it today
 - `sal.act.H1.15.1`: no code starts it today
 - `sal.act.H1.16.1`: no code starts it today
@@ -477,7 +477,7 @@ not thereby the same thing.
 - `sal.action.swap-cards.1`: flagged with "ask for cards" (parts.ts): the puppet has one action for the ask and the swap
 - `sal.action.his-tell.1`: flagged when a tell shows (parts.ts, tell)
 
-All three: 61 of 143 performances are started by no code today.
+All three: 48 of 143 performances are started by no code today.
 
 ## F. The lengths: the file's performance against the puppet's action
 
@@ -535,7 +535,7 @@ performance are in seconds.json beside this file, for the puppet to read (the le
 | action pull in the pot #1 | `sal.action.pull-in-the-pot.2` | 2.87 | 1.80 | cut 1.07 s before its end |
 | action pull in the pot #2 | `sal.action.pull-in-the-pot.3` | 2.93 | 1.80 | cut 1.13 s before its end |
 
-### Kind `react`: 36 of 36 rows differ
+### Kind `react`: 36 of 49 rows differ
 
 | Row of the game | Performance | Seconds in the file | Seconds of the puppet's action | Today |
 | --- | --- | --- | --- | --- |

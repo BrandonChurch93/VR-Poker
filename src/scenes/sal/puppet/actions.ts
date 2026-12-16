@@ -115,6 +115,16 @@ export const sameAnswerGoing = (action: string, variant: number, asked: string, 
 /** True where the man named has an answer of his own to the thing done to him, by the seconds of his built body. */
 export const answers = (man: string, event: string): boolean => unitOfEvent(event) === man.toLowerCase() && answerSeconds(event) !== null;
 
+/**
+ * Sal's lines whose act is a performance of its own in his body file (`sal.act.<line>.1`) and no action of the
+ * table: each has an action of its own, "act <line>", a reaction as long as that performance, started by the
+ * line (src/scenes/sal/parts.ts, ACTS) when he is free. The acts that are an action of the table (a laugh, a
+ * lean in, a puff) stay as they were.
+ */
+export const ACT_LINES: readonly string[] = ["E2.01", "A11.07", "C2.09", "C6.02", "C11.01", "C11.04", "C11.05", "D1.58", "G4.08", "G4.22", "G5.04", "G5.15", "C8.02"];
+/** The action that is the act of one of ACT_LINES. */
+export const actActionOf = (line: string): string => `act ${line}`;
+
 export interface ActionDef {
   /** game: the game's own happening, it cuts whatever he is doing. react: only when he is free. business: his idle business. */
   kind: ActionKind;
@@ -852,8 +862,15 @@ const STAND_IN_ACTIONS: Readonly<Record<string, ActionDef>> = {
  * The action table. An action he picks on his own takes the seconds of the performance drawn for it, when the
  * caller says whose it is and which variant (ActionDef.seconds); every other action is the row above unchanged.
  */
+/** The acts of ACT_LINES: the seconds are those of the act's performance; the keys are the stand-in's, a small lean in. */
+const ACT_ACTIONS: Readonly<Record<string, ActionDef>> = Object.fromEntries(
+  ACT_LINES.map((line): [string, ActionDef] => [
+    actActionOf(line),
+    { kind: "react", seconds: () => drawnSeconds("sal", actActionOf(line), 0) ?? 1, variants: 1, keys: (_v, _a, ch) => [{ at: 0.3, lean: 0.12 * ch.gesture, brow: 0.3 }, { at: 0.8, lean: 0.06 * ch.gesture }] },
+  ]),
+);
 export const ACTIONS: Readonly<Record<string, ActionDef>> = Object.fromEntries(
-  Object.entries(STAND_IN_ACTIONS).map(([name, def]): [string, ActionDef] => [
+  Object.entries({ ...STAND_IN_ACTIONS, ...ACT_ACTIONS }).map(([name, def]): [string, ActionDef] => [
     name,
     def.kind !== "business" ? def : { ...def, seconds: (args, drawn) => (drawn ? drawnSeconds(drawn.unit, name, drawn.variant) : null) ?? def.seconds(args) },
   ]),

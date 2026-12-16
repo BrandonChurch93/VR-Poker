@@ -89,7 +89,7 @@ export const gameRows = (input: TableInput): GameRow[] => {
     const name = `${id}.1`;
     if (action && names.has(name)) rows.push({ id: `act ${line}`, kind: "PLAYS", name, why: `parts.ts, ACTS: the line starts "${action}" when he is free; that action then plays the act's own performance` });
     else if (action) rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: `parts.ts, ACTS, starts "${action}", and the file holds no ${name}` });
-    else rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: "the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one)" });
+    else rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: "the puppet starts no action for this line (parts.ts, ACTS, does not name it)" });
   }
   for (const id of input.answers) {
     const event = id.slice("sal.answer.".length);

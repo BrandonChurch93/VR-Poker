@@ -28,6 +28,38 @@ const topUnder = (x: number, z: number): number | null => {
   return r < TABLE.feltRadius ? TABLE.feltY : r < TABLE.radius ? TABLE.feltY + TABLE.railRise : null;
 };
 
+/** The points of a man's skin that his hand and finger joints carry most, by side. */
+export interface HandPoint { s: THREE.SkinnedMesh; i: number; side: Side }
+export const handPointsOf = (root: THREE.Object3D): HandPoint[] => {
+  const points: HandPoint[] = [];
+  root.traverse((o) => {
+    const s = o as THREE.SkinnedMesh;
+    if (!s.isSkinnedMesh) return;
+    const si = s.geometry.getAttribute("skinIndex"), sw = s.geometry.getAttribute("skinWeight");
+    for (let i = 0; i < s.geometry.getAttribute("position").count; i++) {
+      let best = 0;
+      for (let k = 1; k < 4; k++) if (sw.getComponent(i, k) > sw.getComponent(i, best)) best = k;
+      const mt = HAND_JOINT.exec(s.skeleton.bones[si.getComponent(i, best)]?.name ?? "");
+      if (mt) points.push({ s, i, side: mt[3] as Side });
+    }
+  });
+  return points;
+};
+/** The lowest point of each hand over the table's top as the man is drawn now, mm (under 0: under the top; Infinity: no point inside the table's edge). */
+export const handsOverTop = (root: THREE.Object3D, points: readonly HandPoint[]): Record<Side, number> => {
+  const v = new THREE.Vector3();
+  root.updateMatrixWorld(true);
+  const seen = new Set<THREE.Skeleton>();
+  const low: Record<Side, number> = { L: Infinity, R: Infinity };
+  for (const q of points) {
+    if (!seen.has(q.s.skeleton)) { q.s.skeleton.update(); seen.add(q.s.skeleton); }
+    q.s.getVertexPosition(q.i, v).applyMatrix4(q.s.matrixWorld);
+    const top = topUnder(v.x, v.z);
+    if (top !== null) low[q.side] = Math.min(low[q.side], (v.y - top) * 1000);
+  }
+  return low;
+};
+
 export interface AnswerRead {
   event: string; preset: string; at: number;
   /** Ticks from the thing to the start of "answer"; -1 where he did not start it. */
@@ -45,22 +77,10 @@ export const readAnswer = (seated: SeatedMen, event: string, preset: string, see
   const night = startNight({ preset, seed, mode: "capture", autoplay: false, script: [{ tick: at, moves: [{ do: "thing", name: event, man: "Sal" }] }] as never });
   const world = night.engine.world as World;
   const sal = seated.men.Sal;
-  const points: { s: THREE.SkinnedMesh; i: number; side: Side }[] = [];
-  sal.root.traverse((o) => {
-    const s = o as THREE.SkinnedMesh;
-    if (!s.isSkinnedMesh) return;
-    const si = s.geometry.getAttribute("skinIndex"), sw = s.geometry.getAttribute("skinWeight");
-    for (let i = 0; i < s.geometry.getAttribute("position").count; i++) {
-      let best = 0;
-      for (let k = 1; k < 4; k++) if (sw.getComponent(i, k) > sw.getComponent(i, best)) best = k;
-      const mt = HAND_JOINT.exec(s.skeleton.bones[si.getComponent(i, best)]?.name ?? "");
-      if (mt) points.push({ s, i, side: mt[3] as Side });
-    }
-  });
+  const points = handPointsOf(sal.root);
   const start = world.tick;
   const out: AnswerRead = { event, preset, at, startsAfter: -1, ticks: 0, drawn: 0, reads: 0, underL: 0, underR: 0, deepestMm: Infinity, cutBy: null };
   const name = `sal.answer.${event}.1`;
-  const v = new THREE.Vector3();
   let since = -1, until = -1;
   for (let n = 0; n < at + more; n++) {
     night.engine.step(1);
@@ -71,15 +91,7 @@ export const readAnswer = (seated: SeatedMen, event: string, preset: string, see
     if (s.action !== "answer") { out.cutBy = s.action; break; }
     const shown = sal.drawAt(world, world.tick) as unknown as { drawn?: { name?: string | null }; now?: { name?: string | null } };
     if ((shown.drawn?.name ?? shown.now?.name) === name) out.drawn++;
-    sal.root.updateMatrixWorld(true);
-    const seen = new Set<THREE.Skeleton>();
-    const low: Record<Side, number> = { L: Infinity, R: Infinity };
-    for (const q of points) {
-      if (!seen.has(q.s.skeleton)) { q.s.skeleton.update(); seen.add(q.s.skeleton); }
-      q.s.getVertexPosition(q.i, v).applyMatrix4(q.s.matrixWorld);
-      const top = topUnder(v.x, v.z);
-      if (top !== null) low[q.side] = Math.min(low[q.side], (v.y - top) * 1000);
-    }
+    const low = handsOverTop(sal.root, points);
     out.reads++;
     if (low.L < -UNDER_MM) out.underL++;
     if (low.R < -UNDER_MM) out.underR++;

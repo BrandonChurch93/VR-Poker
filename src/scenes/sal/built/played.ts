@@ -16,7 +16,7 @@
 //      the home pose, the first step of HOME_PERFORMANCE. Nothing is guessed in between.
 import type { ManState } from "../../../core/world";
 import { laughOnBeats } from "../../men/laughs";
-import { ACTIONS, ANSWER_EVENTS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
+import { ACTIONS, ACT_LINES, actActionOf, ANSWER_EVENTS, LOOK_ACTIONS, LOOK_VARIANTS } from "../puppet/actions";
 
 /** The puppet's action -> the part id, as src/scenes/sal/parts.ts has it (tests/scene.sal.played.test.ts holds the two equal). */
 export const PART_OF: Readonly<Record<string, string>> = {
@@ -70,6 +70,19 @@ export const ACT_OF_LINE: Readonly<Record<string, string>> = {
   "D2.38": "laugh",
   "E8.06": "puff his cigar",
   "H1.04": "lean back",
+  "E2.01": "act E2.01",
+  "A11.07": "act A11.07",
+  "C2.09": "act C2.09",
+  "C6.02": "act C6.02",
+  "C11.01": "act C11.01",
+  "C11.04": "act C11.04",
+  "C11.05": "act C11.05",
+  "D1.58": "act D1.58",
+  "G4.08": "act G4.08",
+  "G4.22": "act G4.22",
+  "G5.04": "act G5.04",
+  "G5.15": "act G5.15",
+  "C8.02": "act C8.02",
 };
 
 /**
@@ -87,6 +100,8 @@ export const VARIANT_PERFORMANCES: Readonly<Record<string, readonly string[]>> =
   ],
   // His answer to a thing done to him: variant v is the thing ANSWER_EVENTS[v] (puppet/actions.ts).
   answer: ANSWER_EVENTS.map((event) => `sal.answer.${event}.1`),
+  // The act of a line that is no action of the table (puppet/actions.ts, ACT_LINES): its own performance.
+  ...Object.fromEntries(ACT_LINES.map((line) => [actActionOf(line), [`sal.act.${line}.1`]])),
 };
 
 /**
