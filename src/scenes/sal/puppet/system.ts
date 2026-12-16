@@ -1255,7 +1255,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
               }
             }
           }
-        } else if (musts.length === 0 && free && !(standsOver(s) && T < s.actionUntil)) {
+        } else if (musts.length === 0 && free && !(standsOver(s) && T < s.actionUntil) && !(s.action === ROLL_BREAK_ACTION && T < s.actionUntil)) {
+          // (A roll break is whole before a serve begins: `free` was read before this step began it. MEASURED
+          // without, mouse night 1987 with the roll in the player's hand, the table's builder's HOLDROLL: "break a
+          // roll" and "serve" began on the one step 6148, the serve stood, the five stacks of change went alone.)
           start(s, "serve", [shopServe.uid, shopServe.phase], T, world, ctx, k);
         }
       } else if (s.action === "serve") {
