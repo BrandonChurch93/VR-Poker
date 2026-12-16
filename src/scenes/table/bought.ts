@@ -300,7 +300,50 @@ export const orderChoice = (list: readonly Thing[], item: string): { landing: La
   const kind = orderKind(item);
   if (!kind) return null;
   const choice = firstClear(list, kind, servePlacesOf(item), (at) => serveStart(kind, serveSide(at[0])));
+  if (choice.landing && item in KEEPS_A_PLACE_FOR) {
+    const other = keepsAPlace(list, item, kind, choice.landing, choice.tried);
+    if (other) return other;
+  }
   return { landing: choice.landing ?? floorLanding(kind, list), tried: choice.tried };
+};
+
+/**
+ * THE LIGHTER LEAVES THE BOWL ITS PLACE (the lead's B9113, Dec 16, 2026). MEASURED (night.first seed 1987, a
+ * lighter bought, then a bowl of peanuts): the lighter rests at (0.23, 0.13), within 2 cm of three of the bowl's
+ * six listed places; the room's own keys, whiskey bottle and ashtray, with the men's stacks, cover the other
+ * three; no other point inside the reach line is clear for the bowl (a 1 cm grid, 2,831 points, 0 by
+ * `firstClear`'s own test), so the bowl came by the floor, beside the chair and out of sight. The other order
+ * (bowl first) puts both on the felt.
+ *
+ * The rule, for the orders named here and no others: when the order's first clear place ALONE would take the
+ * other order's last clear listed place (it has one as the world lies, and none with this order resting at
+ * that place), the order takes the first later place of its own list that is clear and leaves the other one.
+ * If it has no such place, or the other order has no clear place anyway, nothing changes. Asked of the things
+ * of this tick and of nothing else, as `orderChoice` is.
+ */
+export const KEEPS_A_PLACE_FOR: Readonly<Record<string, string>> = { lighter: "peanuts" };
+const keepsAPlace = (list: readonly Thing[], item: string, kind: Kind, first: Landing, tried: number): { landing: Landing; tried: number } | null => {
+  const forItem = KEEPS_A_PLACE_FOR[item];
+  const forKind = orderKind(forItem);
+  const row = BOUGHT[item];
+  if (!forKind || !row || row.count !== 1) return null;
+  const forPlaces = servePlacesOf(forItem);
+  const forFrom = (at: Flat): Vec3 => serveStart(forKind, serveSide(at[0]));
+  const hasPlace = (things: readonly Thing[]): boolean => firstClear(things, forKind, forPlaces, forFrom).landing !== null;
+  if (!hasPlace(list)) return null;
+  // This order at rest at a landing: a thing in no list, read by the search and by nothing else.
+  const resting = (l: Landing): Thing => {
+    const t: Thing = { id: `${item}.asked`, kind: row.kind, p: [l.at[0], TABLE.feltY, l.at[1]], q: landingQ(l.yaw), v: [0, 0, 0], w: [0, 0, 0], asleep: true, heldBy: null, where: "table", owner: "You", data: { rest: 0, on: "felt" } };
+    t.p[1] = TABLE.feltY + halfOf(t);
+    return t;
+  };
+  if (hasPlace([...list, resting(first)])) return null;
+  const places = servePlacesOf(item);
+  for (let n = tried; n < places.length; n++) {
+    const next = firstClear(list, kind, [places[n]], (at) => serveStart(kind, serveSide(at[0]))).landing;
+    if (next && hasPlace([...list, resting(next)])) return { landing: next, tried: n + 1 };
+  }
+  return null;
 };
 
 /**
