@@ -72,6 +72,7 @@ function remember(s: ManState, id: string, cue: number) {
  * A new hit supersedes a waiting glance, never a bet, grab or guard. */
 export function notePeanut(s: ManState, e: ThingDone, hit: ShopSlice["peanutHit"], tick: number, k: number): boolean {
   if (!hit || e.man !== "Vince" || e.name !== "hands.peanut.vince" || e.happenedTick !== hit.tick) return false;
+  if (s.replies) delete s.replies.late;
   const id = hit.count === 1 ? "C6.07" : hit.count === 2 ? "C6.09" : "C6.10";
   const r = remember(s, id, hit.tick);
   if (!r) return true;
@@ -84,6 +85,7 @@ export function notePeanut(s: ManState, e: ThingDone, hit: ShopSlice["peanutHit"
 
 export function notePhysical(s: ManState, man: ManName, e: ThingDone, tick: number, k: number, returning = false) {
   if (e.man !== man) return;
+  if (s.replies?.late && (s.replies.late.event !== e.name || s.replies.late.cue !== e.happenedTick)) delete s.replies.late;
   if (man === "Sal") {
     // The answer is drawn by Sal's normal action path. His words can come
     // much later. A direct game event has its own tick in place of a shop stamp.
@@ -104,6 +106,9 @@ export function notePhysical(s: ManState, man: ManName, e: ThingDone, tick: numb
   const already = r.waiting.find(row => row.event === e.name);
   if (already) { already.cue = cue; already.until = tick + 96 * k; }
   else r.waiting.push({ id, event: e.name, cue, until: tick + 96 * k });
+  if (man === "Vince" && e.hand > 0 && (id === "G3.15" || id === "G5.17")) {
+    r.late = { event: e.name, id, cue, hand: e.hand, expired: false };
+  }
 }
 
 // No random idle business halfway through a known reaction. Poker and

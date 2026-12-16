@@ -366,6 +366,8 @@ export interface ManState {
     /** Previous stamps of the same reply, while its first words can still be queued. */
     previous?: { id: string; cue: number }[];
     waiting: { event: string; id: string; cue: number; until: number; thing?: string }[];
+    /** One unstarted direction can meet its own late words, never another hand or a later touch. */
+    late?: { event: string; id: string; cue: number; hand: number; expired: boolean };
   };
   /** The last step of his temper, including the trip back to rest after contact.
    * Lives on the man so a seek never needs the drawer's previous frame. */

@@ -96,8 +96,14 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
   const s = world.men[man];
   const id = s.lineId;
   const waiting = s.replies?.waiting;
+  const late = s.replies?.late;
   if (waiting?.length) {
-    for (let i = waiting.length - 1; i >= 0; --i) if (tick >= waiting[i]!.until) waiting.splice(i, 1);
+    for (let i = waiting.length - 1; i >= 0; --i) {
+      const row = waiting[i]!;
+      if (tick < row.until) continue;
+      if (late && row.event === late.event && row.cue === late.cue) late.expired = true;
+      waiting.splice(i, 1);
+    }
     if (waiting.length && (!s.gesture || s.gesture.done ||
         (!s.gesture.event && s.gesture.id !== "H1.05" && s.gesture.since == null))) {
       s.gesture = waiting.shift()!;
@@ -110,6 +116,24 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
         l.lineId === id && l.startTick === s.lineSince)?.setOffTick) &&
       !(s.gesture?.id === "H1.05" && tick < s.gesture.until)) {
     s.gesture = { id, cue: s.lineSince, until: s.lineUntil };
+  }
+  // A receipt is not a stroke. In night.later 1987 during the draw the print (3222)
+  // and the temple (3249) each expired before Vince had room. The words themselves
+  // arrived in a free window. Spend the receipt once on their first step, through
+  // exactly the same booking check as a fresh touch. Never delay a bet or a line.
+  let retry = false;
+  if (late && s.replies) {
+    if (man !== "Vince" || world.game.view?.handNumber !== late.hand || world.game.view.stage === "none" ||
+        world.game.view.stage === "over" || world.game.over || s.replies.seen[late.id] !== late.cue) delete s.replies.late;
+    else if (late.expired && id === late.id && s.lineSince <= tick && tick <= s.lineSince + k &&
+        world.talk.speaking.some(l => l.speaker === man && l.lineId === id && l.startTick === s.lineSince &&
+          l.setOffTick === late.cue && l.cutTick === null && tick < l.endTick)) {
+      delete s.replies.late;
+      if (!s.gesture && !waiting?.length) {
+        s.gesture = { id, event: late.event, cue: late.cue, until: s.lineUntil };
+        retry = true;
+      }
+    }
   }
   const g = s.gesture;
   if (!g) return;
@@ -134,5 +158,9 @@ export function stepGesture(world: Readonly<World>, man: ManName, tick: number, 
       }
     } else if (!free) g.done = true;
   }
-  if ((g.event && g.done) || (tick >= g.until && (g.done || g.since == null))) delete s.gesture;
+  if (late && s.replies?.late === late && g.event === late.event && g.cue === late.cue) {
+    if (g.since != null || g.done) delete s.replies.late;
+    else if (tick >= g.until) late.expired = true;
+  }
+  if ((retry && g.since == null) || (g.event && g.done) || (tick >= g.until && (g.done || g.since == null))) delete s.gesture;
 }
