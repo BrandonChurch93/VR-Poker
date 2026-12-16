@@ -661,6 +661,8 @@ export interface UiSlice {
   captionsOn: boolean;
   captions: Caption[];
   helpOpen: boolean;
+  /** Last tick with the help button down. Continuous contact is one press. */
+  helpPressedAt?: number;
   /** The name of the player's hand under the fan, shown while the help is open; null when not shown. */
   handName: string | null;
   watchUp: boolean;

@@ -15,6 +15,7 @@ import { soundingSpanOf } from "../sound/book";
 import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
 import { madeUpPlayerByName } from "./standins/moves";
+import { activityReader } from "./activity";
 import { talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
 import { config as showcase, type ShowcaseConfig } from "./config";
 import type { System } from "./world";
@@ -66,6 +67,9 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
     // 1 to 9 and 1987 each give the night on paper, event for event (996 to 2,013 events a night).
     movesSystem(tablePort),
     ...(playerByHands ? [] : [madeUpPlayerByName()]),
+    // Read the physical outcomes of this tick, not the intentions that began a gesture.
+    // Like shop.gives, append only after the move reader has cleared last tick's moves.
+    activityReader(() => talk.talk()?.talk.activeTeller() ?? null),
     // The shop's events of the tick before, given to the game as the player's `thing` (the lead's ruling B381,
     // point 3): the game says `thing_done`, and the men's scenes and the talk hear it there. Its slot is the
     // game's and it stands before the game: after every system of the slot "moves", which it leaves as it was.

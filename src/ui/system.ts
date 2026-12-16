@@ -959,7 +959,10 @@ const step = (world: World, inputs: Inputs, tick: number, ctx: Ctx): void => {
   // The watch: one press opens the help, the next closes it.
   const presses = world.hands.presses;
   const foldSt = helpFoldStateOf(world);
-  if (presses.includes(PRESS_HELP)) {
+  const down = presses.includes(PRESS_HELP);
+  const tapped = down && u.helpPressedAt !== tick - 1;
+  if (down) u.helpPressedAt = tick;
+  if (tapped) {
     u.helpOpen = !u.helpOpen;
     u.helpSince = tick;
     if (u.helpOpen) {

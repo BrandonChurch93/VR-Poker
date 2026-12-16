@@ -1,0 +1,240 @@
+// Actual engine order and talk. Inject only the named physical observations after
+// the hands and table have stepped. The independent table tests exercise the
+// contacts themselves; this test follows their result into the game and story.
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { createEngine } from "../src/core/engine";
+import { makeSystems } from "../src/core/systems";
+import { stillInputs, type Pose, type System, type Thing, type ThingHappening, type Vec3, type World } from "../src/core/world";
+import type { GameEvent, ThingDone } from "../src/game/events";
+import { norm, qNorm, sub } from "../src/hands/math";
+import { lampPlaces, neonAt } from "../src/scenes/room/room";
+import { HAND } from "../src/scenes/table/queries";
+
+type Sample = (w: World, tick: number) => void;
+const hz = config.clock.tickHz;
+const sight = (p: Vec3, target: Vec3): Pose => {
+  const [x, y, z] = norm(sub(target, p));
+  return { p, q: z === 1 ? [0, 1, 0, 0] : qNorm([y, -x, 0, 1 - z]) };
+};
+const at = (kind: ThingHappening["what"], id: string, on: string, cue?: string): ThingHappening =>
+  ({ what: kind, id, at: [0, 0.8, 0], speed: 0, on, cue });
+const observed = (cue: string, on = "You", id = "glass.You") => at("activity", id, on, cue);
+const scene = (returning = false) => {
+  const set = makeSystems({ playerByHands: true });
+  let sample: Sample | undefined;
+  let presses: string[] = [];
+  const probe: System = { name: "test.contacts", slot: "moves", init() {}, step(w, _i, t) { sample?.(w, t); } };
+  const engine = createEngine({
+    seed: 1987, mode: "capture", systems: [...set.systems, probe],
+    // The first night's uninterrupted teaching exchange has priority over
+    // optional remarks. Exercise those answers at the returning player's table.
+    before(w) { if (returning) w.talk.memory.nightsPlayed = 1; },
+    source: { name: "scripted", at: (tick) => ({ ...stillInputs(tick, config), presses }) },
+  });
+  const w = engine.world;
+  const events: GameEvent[] = [];
+  const said: (string | null)[] = [];
+  const step = (n = 1, contact?: Sample, buttons: string[] = []) => {
+    sample = contact;
+    presses = buttons;
+    for (let i = 0; i < n; i++) {
+      engine.step(1);
+      events.push(...w.game.happenings);
+      for (const line of w.talk.started) said.push(line.momentId);
+    }
+  };
+  const send = (...rows: ThingHappening[]) => step(1, (s) => s.things.happened.push(...rows));
+  const things = () => events.filter((e): e is ThingDone => e.kind === "thing_done");
+  const named = (name: string) => things().filter((e) => e.name === name);
+  const face: Sample = (s) => {
+    const head = s.men.Sal.headDrawn;
+    s.hands.head = sight(s.hands.head.p, head?.next?.p ?? head?.p ?? s.men.Sal.head!);
+  };
+  return { set, w, events, step, send, things, named, said, face };
+};
+
+describe("physical outcomes reach the other seats once, on the game clock", () => {
+  it("leaves a neutral player alone; only a pour reaching a man changes his tell", () => {
+    const n = scene();
+    n.step(6 * hz);
+    expect(n.things()).toEqual([]);
+    n.send(observed("pour.for", "felt"), observed("pour.own"), observed("pour.overfill", "Sal"));
+    expect(n.w.game.view!.seats.Vince.plainTellHandsLeft).toBe(0);
+    expect(n.w.game.view!.seats.Sal.plainTellHandsLeft).toBe(0);
+    n.send(observed("pour.for", "Vince"), observed("pour.for", "Vince"));
+    expect(n.events.filter((e) => e.kind === "drink_poured_for")).toMatchObject([
+      { man: "Vince", plainForHands: config.game.pourTellHands },
+    ]);
+    expect(n.w.game.view!.seats.Vince.plainTellHandsLeft).toBe(config.game.pourTellHands);
+    expect(n.named("pour.for")).toEqual([]);
+    expect(n.named("pour.own")).toHaveLength(1);
+    expect(n.named("pour.overfill")).toMatchObject([{ man: "Sal" }]);
+    expect(n.set.talk.talk()!.unknownNames).toEqual([]);
+  });
+
+  it("does not duplicate shop reactions, contact noises, or a sound-only event", () => {
+    const n = scene();
+    n.send(observed("lighter.flick"), observed("beer.drink"), observed("glass.clink"),
+      observed("peanut.eat"), observed("cigar.light"), at("knock", "felt", "You"));
+    expect(n.things()).toEqual([]);
+    n.send(observed("pot.take"), observed("pot.take"), at("tipped", "glass.Donnie", "felt"));
+    expect(n.named("money.take.pot")).toHaveLength(1);
+    expect(n.named("glass.over")).toMatchObject([{ man: "Donnie" }]);
+    n.step(1, (s) => {
+      const [mine, theirs] = s.things.list.filter((t) => t.kind === "card");
+      mine.owner = "You";
+      theirs.owner = "Donnie";
+      s.things.happened.push(at("left_table", theirs.id, "floor"), at("left_table", mine.id, "wall"));
+    });
+    expect(n.named("cards.floor")).toEqual([]);
+    n.step(1, (s) => {
+      const card = s.things.list.find((t) => t.kind === "card")!;
+      card.owner = "You";
+      s.things.happened.push(at("left_table", card.id, "floor"));
+    });
+    expect(n.named("cards.floor")).toHaveLength(1);
+  });
+
+  it("joins two settled faces only for distinct dice from the same pair and throw", () => {
+    const n = scene();
+    n.step();
+    const [a, b] = n.w.things.list.filter((t) => t.kind === "die");
+    const extra = (id: string): Thing => ({ ...structuredClone(a), id, where: "away" });
+    const c = extra("extra.1"), d = extra("extra.2");
+    n.w.things.list.push(c, d);
+    const land = (die: Thing, pair: string, thrown: number, face: number, floor = false) => n.step(1, (s, tick) => {
+      die.where = floor ? "floor" : "table";
+      die.heldBy = null;
+      Object.assign(die.data, { pair, throwTick: thrown, restTick: tick, face });
+      s.things.happened.push(observed("die.rest", floor ? "floor" : "felt", die.id));
+    });
+    land(a, "dice", 0, 3);
+    land(c, "made.7", 0, 4);
+    land(a, "dice", 0, 3);
+    expect(n.named("dice.seven")).toEqual([]);
+    land(b, "dice", 0, 4);
+    land(d, "made.7", 0, 3);
+    land(d, "made.7", 0, 3);
+    expect(n.named("dice.roll")).toHaveLength(2);
+    expect(n.named("dice.seven")).toHaveLength(2);
+    land(a, "dice", 5, 5);
+    land(b, "dice", 6, 2);
+    land(a, "dice", 7, 9);
+    land(b, "dice", 7, 1, true);
+    land(a, "dice", 9, 6);
+    n.step(1, (s) => { a.where = "floor"; s.things.happened.push(at("left_table", a.id, "floor")); });
+    land(b, "dice", 9, 1);
+    expect(n.named("dice.roll")).toHaveLength(5);
+    expect(n.named("dice.seven")).toHaveLength(2);
+    expect(n.named("dice.off_table")).toHaveLength(1);
+  });
+
+  it("holds help open through a long press, speaks on opening only and resets on a new night", () => {
+    const n = scene(true);
+    n.step(3 * hz);
+    n.step(20, undefined, ["watch.help"]);
+    expect(n.w.ui.helpOpen).toBe(true);
+    n.step();
+    n.step(5, undefined, ["watch.help"]);
+    expect(n.w.ui.helpOpen).toBe(false);
+    expect(n.named("watch.help")).toHaveLength(1);
+    n.step(6 * hz);
+    expect(n.said).toContain("B11.m02");
+    n.step(2, undefined, ["watch.help"]);
+    expect(n.named("watch.help")).toHaveLength(2);
+    const other = scene();
+    other.step(1, undefined, ["watch.help"]);
+    expect(other.w.ui.helpOpen).toBe(true);
+    expect(other.named("watch.help")).toHaveLength(1);
+  });
+
+  it("requires actual possession of the ranking card, not a hand reaching for it", () => {
+    const n = scene();
+    const take: Sample = (s) => {
+      const card = s.things.list.find((t) => t.kind === "ranking_card")!;
+      card.where = "hand";
+      card.heldBy = "right";
+      s.hands.right.holds = card.id;
+    };
+    n.step(1, (s) => { s.hands.right.holds = "ranking_card"; });
+    expect(n.named("ranking_card.pickup")).toEqual([]);
+    n.step(16, take);
+    expect(n.named("ranking_card.pickup")).toHaveLength(1);
+    n.step(1, (s) => { s.hands.right.holds = null; });
+    n.step(3, take);
+    expect(n.named("ranking_card.pickup")).toHaveLength(2);
+  });
+
+  it("observes the lamp switch, not the request, and keeps the original time of a successful pull", () => {
+    const n = scene();
+    n.step(2);
+    const reach: Sample = (s) => {
+      const p = lampPlaces(s.room).handle;
+      s.hands.right.wrist = { p: sub(p, HAND.gripOffset), q: [0, 0, 0, 1] };
+    };
+    n.step(5, reach);
+    expect(n.named("lamp.reach")).toHaveLength(1);
+    const t = n.w.tick;
+    n.step(2, undefined, ["lamp.chain"]);
+    n.step();
+    expect(n.w.room.lamp.pulls).toBe(1);
+    expect(n.w.room.lamp.on).toBe(false);
+    expect(n.named("lamp.out")).toMatchObject([{ happenedTick: t }]);
+    expect(n.named("lamp.on")).toEqual([]);
+    n.step(2 * hz);
+    n.step(1, undefined, ["lamp.chain"]);
+    n.step();
+    expect(n.named("lamp.on")).toHaveLength(1);
+  });
+
+  it("cancels a stare when the player looks back at the table; sustained eye contact sets off real dialogue", () => {
+    const n = scene(true);
+    const hold = config.game.stareSeconds * hz;
+    n.step(3 * hz);
+    n.step(hold - 15, n.face);
+    n.step(2 * hz);
+    expect(n.named("stare.start")).toMatchObject([{ man: "Sal" }]);
+    expect(n.named("stare.end")).toMatchObject([{ man: "Sal" }]);
+    expect(n.said).not.toContain("C11.m01");
+    n.step(hold + 5 * hz, n.face);
+    expect(n.named("stare.start")).toHaveLength(2);
+    expect(n.said).toContain("C11.m01");
+  });
+
+  it("requires a continuous half second aimed at the neighbour's actual cards, and a new lean after leaving", () => {
+    const n = scene();
+    const lean: Sample = (s) => {
+      const card = s.things.list.find((t) => t.kind === "card")!;
+      card.owner = "Vince";
+      card.where = "man";
+      card.p = [-0.5, 1, 0.05];
+      s.hands.head = sight([-0.45, 1.1, 0.3], card.p);
+    };
+    n.step(hz / 2 - 1, lean);
+    n.step();
+    n.step(hz / 2 - 1, lean);
+    expect(n.named("lean.cards")).toEqual([]);
+    n.step(hz, lean);
+    expect(n.named("lean.cards")).toMatchObject([{ man: "Vince" }]);
+    n.step();
+    n.step(hz / 2, lean);
+    expect(n.named("lean.cards")).toHaveLength(2);
+  });
+
+  it("looks toward a lit sign for two seconds and leans away for one, without per-frame repeats", () => {
+    const n = scene();
+    const look: Sample = (s) => {
+      s.room.neon.on = true;
+      s.hands.head = sight([0, config.seat.eyeHeightM, config.seat.tableDiameterM / 2 + 0.7], neonAt);
+    };
+    n.step(hz - 1, look);
+    expect(n.named("lean.back")).toEqual([]);
+    n.step(hz, look);
+    expect(n.named("lean.back")).toHaveLength(1);
+    expect(n.named("look.pink_light")).toEqual([]);
+    n.step(hz, look);
+    expect(n.named("look.pink_light")).toHaveLength(1);
+    expect(n.named("lean.back")).toHaveLength(1);
+  });
+});
