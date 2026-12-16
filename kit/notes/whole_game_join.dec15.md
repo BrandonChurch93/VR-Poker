@@ -593,3 +593,7 @@ A headset: UNKNOWN. Nothing is called MET.
 - PUSHED: agent/whole-game-split-on-e96f14ac6 214d6d240ea6 (68 + men A/B 2612feb1cf + wrist 6fe3c2963c); trial-52 4095d25fe573; trial-d2fb45 2ff0e65ea80a. Supported line unmoved.
 - MEASURED: 1987/27400 passes with B; guard seed-2 night red at 64140-64156 isolated to B (A alone passes); rollsplit 4 failed of 8 on 52, 68, 68+B. Sent to men, wrist, twenty.
 - B9012 books check (new file, not committed yet): pile - owed rows + to-come-back = game on every tick, 4 cases seed 1987, 0 open ticks.
+
+## 12:08 PM Dec 16: B9042 scratch join
+J1 e69c2ab55f0a = lead/gameplay 32846850970d + night exit fcf8146cee41 (no conflict; owed.ts + tests/table.exit-refund only). J2 95afa8e846b0 = J1 + tests/table.owedbooks (new file). tsc 0. Unpushed scratch.
+Focused runs started on J2 and on 32846850970d for the before row. B withdrawn by men; books check sent to lead (2083).
