@@ -252,13 +252,17 @@ const broughtToHead = (shape: Pick<ThingShape, "kind">): boolean => isBrought(sh
  * pointer on a man, the hand throws one at him by a stroke inside the arm (THROW, below). The pointer on no man it
  * is laid as it was. A PEANUT TOO (the lead's B8591): its bowl is out of the seat's picture until he looks (a drag
  * on empty space); taken out of it and thrown, the shop hears hands.peanut.<man> (tests/hands.mouse-peanut.test.ts).
- * NOT HERE, not measured by the mouse: a loose quarter (the roll is not cracked by the mouse yet).
+ * A LOOSE QUARTER TOO, out of the roll cracked on the rail (STRIKE, below; tests/hands.mouse-roll.test.ts).
+ * AND A GLASS (the lead's B8612, "Sal's pour"; B8064, "a thrown drink can hit a man, splash"): Sal is not poured on
+ * within the arm and the lean (the bottle 0.458 m from his head at the nearest, the shop's bar 0.4). Thrown at
+ * him the table says the hit and the drink on him; at Vince and Donnie the table does not let a glass fly
+ * (src/scenes/table/letgo.ts) and it is stood on the felt with its drink (tests/hands.mouse-drink.test.ts).
  */
 /** The blow of a held roll on the rail (struckOnRail, below): lifted `upM` in `upS`, down in `downTicks` gaining speed, its underside `overM` over the rail's top, back in `backS`; the roll at least `inM` inside the leather's two edges. */
 export const STRIKE = { upM: 0.09, upS: 0.15, downTicks: 8, overM: 0.001, backS: 0.15, inM: 0.012 } as const;
 /** The things that are struck on the rail by T. */
 export const STRUCK_KINDS: readonly string[] = ["quarters"];
-export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut", "quarter"];
+export const THROWN_KINDS: readonly string[] = ["firecracker", "dart", "ball", "die", "peanut", "quarter", "glass"];
 export const isThrown = (shape: Pick<ThingShape, "kind">): boolean => THROWN_KINDS.includes(shape.kind);
 // THE BOUND'S FLAG is BOUND.on (../reach.ts), OFF unless asked: `?handsBound=1`, VRPOKER_HANDS_BOUND=1, or set by a
 // test. Off, the things the game means for the player reach and are carried as they were (below), and only the
