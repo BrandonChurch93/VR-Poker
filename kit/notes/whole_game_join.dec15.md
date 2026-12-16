@@ -512,3 +512,10 @@ Donnie: donnie/built/cashhold.ts (left hand has the caught stack), 4 lines in do
 - MEASURED on 324f61eeda: hands.mouse-flame 7 of 7, hands.take-from-past 1 of 1, game.endsbyhands 14 of 14 (hand 3 tick 14954 still "call 2, slid back 4").
 - MEASURED Vince as drawn with efa3f5afb, 27,000 ticks, seeds 2, 1, 1987, 7, 3: longest straight way 372.6 to 372.7 mm, 0 calls at 470 mm or over, 0 in his glass.
 - MEASURED swap window, seed 2: "dealer draws" 6336-6416 off, 6336-6628 on (212 ticks longer); cards_swapped and the next line unmoved.
+
+## 8:06 AM Dec 16: cigar joined, men's B5.01 staged, swap probe read
+(The entry before this was written at 7:49 AM; its heading says 7:53 by mistake.)
+- agent/b8661-game = 58720006296f (lead c82a48522d + reader 736f7e4586, 0 conflicts). MEASURED on it: hands.mouse-cigar 2 of 2, hands.mouse-flame 7 of 7, hands.mouse 18 of 18.
+- Batch C on 414d5ba93 MEASURED: salshow 6/6, salshowturn 7 + 3 todo, salshowplays 7 + 2 todo, endsbyhands 14/14, salpot 4/4, headset.b8662 2/2, b8649 2/2, nightend 8/8, 57-runtime 3/3, wiring 5/5, guard 3/3; shop.stream 10 of 11 (row 5 red).
+- Staged, not pushed: c14 1c945950421c = tip + men 44302cbb2d and 7029749f6d (0 conflicts). Donnie head eb557772 held as side join c13, never pushed.
+- Swap, MEASURED seed 2 with the real drawer: no hand within 56 mm of a discard after +1; right hold is 226-350 mm from the discards the whole action. Window design dropped (lead refused 212 ticks).
