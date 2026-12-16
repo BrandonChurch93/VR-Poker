@@ -427,7 +427,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -625,7 +625,48 @@ export const BACK_WAIT_MOST_SECONDS = BACK_WAIT_SECONDS + 336 / 60;
 const backGestureIs = (action: string, args: readonly (string | number)[] | undefined, dealer: string, to: string): boolean =>
   to === dealer ? action === "take stacks back" : action === "slide stacks back" && (args === undefined || args.length === 0 || args[0] === to);
 
+/**
+ * A ROLL THE DEALER BREAKS WAITS FOR HIS "break a roll" WHILE THAT ACTION IS STILL TO COME (the lead's B8788, Dec 16,
+ * 2026: "coordinate queue-aware deferral with shop & men as required; prefer letting it finish later over
+ * delivering before payment ... cancellation, repeated orders, no double charge or loss, no forever wait").
+ *
+ * BEFORE (MEASURED, tests/table.awardride MOUSEBUY, seed 1987, four buys by the mouse; the men's 1f38c6a544 joined):
+ * the game breaks the roll at the player's place on tick 6144 for a price; the dealer is in "serve" from +4 for 240
+ * ticks; the stamps of the roll and its five stacks were written ALONE at +4 and never again; 0 of 6 with a hand.
+ *
+ * NOW. A piece of a broken roll ("roll_in", "change_out") whose action he has not begun after `waitTicks` waits on
+ * for as long as "break a roll" stands in what he has still to do (his `queue`, `inbox` or `awaits`, as they are
+ * on each tick), and no longer than ROLL_WAIT_MOST_SECONDS from its stamp. While it waits it is marked
+ * (`mvQueued`, the tick) and rollways.ts keeps its world's way from beginning: the roll lies where it lay, a
+ * roll no hand can take (money.ts, isBrokenRoll), the stacks are in his hand, not out. The game's tick, the
+ * counts and the owners are the break's own, as ever: nothing is made or taken by the wait.
+ *   - He begins it: written at once with his action, as on the tick it began after the break.
+ *   - It is no longer to come (cancelled, dropped) or the limit is reached: written ALONE on that tick, as before
+ *     at `waitTicks`; at the limit with the action still to come, `mvWaitOut` says so. The roll goes away, the
+ *     stacks come: nothing is lost and nothing waits for ever.
+ *   - TWO ROLLS BROKEN ONE AFTER THE OTHER: one "break a roll" is one roll's. Of the rolls that wait the one broken
+ *     first takes the action he begins; an action that a roll's pieces were written with is not another roll's.
+ * The limit, STATED not measured: what he may be in when the break comes, a serve of 240 ticks or a take of 300
+ * (the shop's and the men's builders'), and one more before his "break a roll": 600 ticks.
+ */
+export const ROLL_WAIT_MOST_SECONDS = 10;
+const isRollPiece = (t: Readonly<Thing>): boolean => t.data.mvKind === "roll_in" || t.data.mvKind === "change_out";
+/** The break a piece is of: the tick the roll was broken (money.ts, breakRoll), kept through a new way of the piece. */
+const breakOf = (t: Readonly<Thing>): number => (typeof t.data.brokeAt === "number" ? t.data.brokeAt : Number(t.data.mvFirst));
+/** Whether "break a roll" is among what the man has still to do. */
+export const rollActionToCome = (man: Readonly<ManState>): boolean =>
+  [man.queue, man.inbox, man.awaits].some((l) => Array.isArray(l) && l.some((q) => q?.action === ROLL_ACTION));
+
 export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<ManName, ManState>>>, tick: number, tickHz: number, waitTicks: number) => {
+  // The rolls that wait and the actions that rolls were written with, as they are before this tick's stamps.
+  const rollOldest = new Map<string, number>();
+  const rollTook = new Map<string, number>();
+  for (const t of list) {
+    if (!t || !t.data || typeof t.data.mvSeat !== "string" || !isRollPiece(t)) continue;
+    const seat = t.data.mvSeat;
+    if (typeof t.data.mvSince !== "number") rollOldest.set(seat, Math.min(rollOldest.get(seat) ?? Infinity, breakOf(t)));
+    else if (t.data.mvAlone !== true) rollTook.set(`${seat}|${t.data.mvSince}`, breakOf(t));
+  }
   for (const t of list) {
     if (!t || !t.data || typeof t.data.mvSeat !== "string") continue;
     const first = Number(t.data.mvFirst);
@@ -665,8 +706,20 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
         // The move's own action, whatever he does. He is doing it (whenever it began): its variant and its
         // start are written at once. He is not: the stamp waits `waitTicks` for him to begin it, and then is
         // written with no hand at it (`mvAlone`): no giver is asked, and the thing goes alone.
-        const doing = named.his.includes(man.action) && (named.fresh !== true || man.actionSince >= first - 1);
+        const roll = isRollPiece(t);
+        const seat = t.data.mvSeat as string;
+        const mine = !roll || (breakOf(t) === rollOldest.get(seat) && (rollTook.get(`${seat}|${man.actionSince}`) ?? breakOf(t)) === breakOf(t));
+        const doing = named.his.includes(man.action) && (named.fresh !== true || man.actionSince >= first - 1) && mine;
         if (!doing && tick - first < waitTicks) continue;
+        if (!doing && roll) {
+          // His "break a roll" is still to come: the piece waits (above, ROLL_WAIT_MOST_SECONDS).
+          const toCome = rollActionToCome(man);
+          if (toCome && tick - first < Math.round(ROLL_WAIT_MOST_SECONDS * tickHz)) {
+            t.data.mvQueued = tick;
+            continue;
+          }
+          if (toCome) t.data.mvWaitOut = tick;
+        }
         t.data.mvAction = doing && named.own?.includes(man.action) ? man.action : named.name;
         t.data.mvVariant = doing ? man.variant : 0;
         t.data.mvSince = doing ? man.actionSince : first;
