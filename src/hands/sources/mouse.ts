@@ -582,6 +582,19 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       // the one the pointer is most squarely on (the cards of a fan overlap); then the nearer one
       if (!best || off < best.off - 1e-9 || (Math.abs(off - best.off) <= 1e-9 && (t < best.t - 1e-9 || (Math.abs(t - best.t) <= 1e-9 && shape.id < best.shape.id)))) best = { shape, t, off };
     }
+    // From the seat a small thing behind an empty bowl can be closer to this
+    // ray than the bowl's center. A press through the opening cannot name a
+    // thing below the rim beyond its wall. Keep direct presses beside it.
+    if (best && best.shape.where === "table" && best.shape.kind !== "peanut_bowl" && d[1] < -1e-6 && port.emptyBowlAt) {
+      const picked = best.shape;
+      for (const bowl of everything(world)) {
+        if (bowl.kind !== "peanut_bowl" || bowl.where !== "table") continue;
+        const rim = bowl.p[1] + bowl.halfHeight;
+        if (picked.p[1] + picked.halfHeight >= rim || best.t <= (rim - headAt[1]) / d[1]) continue;
+        if (Math.hypot(picked.p[0] - bowl.p[0], picked.p[2] - bowl.p[2]) <= bowl.radius) continue;
+        if (nutPointed(world, side, bowl) && port.emptyBowlAt(world, bowl.p, side) === bowl.id) return bowl;
+      }
+    }
     // A STACK OF HIS THAT LIES UNDER ANOTHER IS NOT TAKEN OUT FROM UNDER IT: THE PRESS TAKES THE TOP STACK OF THAT PILE
     // (the lead's B4120 and B4132, Dec 8, 2026; the table's row tests/table.mousepress.test.ts and the hands' row
     // tests/hands.mouse-pile.test.ts). The pointer is most squarely on the stack whose middle it is nearest, a lower
@@ -1383,14 +1396,20 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
     return { ...g, p: wristFor(g.q, PUSH.grip, shape.p), pinch: 0, curl: CURLS.open };
   };
   // ---- a peanut out of the bowl (the lead's B8199: "click the contents for a nut; rim for bowl") ----
-  /** Whether the pointer is on what is IN the bowl: its ray crosses the plane of the rim within NUT.inM of the bowl's axis, the bowl standing free. */
-  const nutPointed = (shape: ThingShape): boolean => {
-    if ((shape.kind !== "peanut_bowl" && shape.kind !== "beer_case") || shape.where !== "table" || !port.openingAt) return false;
+  /** Whether the pointer is on what is IN the bowl: its ray crosses the plane of the rim within NUT.inM of the bowl's axis. */
+  const nutPointed = (world: Readonly<World>, side: HandSide, shape: ThingShape): boolean => {
+    if ((shape.kind !== "peanut_bowl" && shape.kind !== "beer_case") || !port.openingAt) return false;
     const d = ray();
     if (Math.abs(d[1]) < 1e-6) return false;
     const t = (shape.p[1] + shape.halfHeight - headAt[1]) / d[1];
     if (t <= 0) return false;
-    if (shape.kind === "peanut_bowl") return Math.hypot(headAt[0] + d[0] * t - shape.p[0], headAt[2] + d[2] * t - shape.p[2]) <= NUT.inM;
+    if (shape.kind === "peanut_bowl") {
+      if (Math.hypot(headAt[0] + d[0] * t - shape.p[0], headAt[2] + d[2] * t - shape.p[2]) > NUT.inM) return false;
+      // Vince holds his offer in the air. Only the table can say it has an open top;
+      // a loose bowl in flight must still be caught as a whole.
+      return shape.where === "table" || (shape.where === "air" && port.openingAt(world, inPose(side, shape, true), side) === shape.id);
+    }
+    if (shape.where !== "table") return false;
     // A BEER OUT OF THE CASE (BEER_OUT): the ray meets the open top of the case, `inM` inside its outline
     const on = rot(qConj(shape.q), sub(add(headAt, scale(d, t)), shape.p));
     const half = shape.boxHalf ?? [shape.radius, shape.halfHeight, shape.radius];
@@ -2358,7 +2377,7 @@ export const mouseHands = (c: ShowcaseConfig, port: TablePort, options: MouseOpt
       } else if (mans && (!shape || dist(headAt, mans.p) < dist(headAt, shape.p))) {
         if (atEase(side) && dist(touchPose(side, mans).p, shoulderNow(side, c)) <= ARM_FULL_M) touch(side, mans);
       } else if (!shape) s.looking = true;
-      else if (nutPointed(shape)) {
+      else if (nutPointed(world, side, shape)) {
         // what is in the bowl, not the bowl: one peanut, where the arm of the leaned shoulder reaches into it; past it nothing is done
         if (atEase(side) && dist(inPose(side, shape, true).p, shoulderNow(side, c)) <= ARM_FULL_M && port.openingAt!(world, inPose(side, shape, true), side) === shape.id) nut(side, shape);
       }

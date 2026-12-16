@@ -11,6 +11,7 @@ import { clockNumbers, config } from "../src/core/config";
 import { STAND_IN_MARK, markStandIn } from "../src/core/parts";
 import { emptyWorld, type Ctx, type FrameInfo, type Stage } from "../src/core/world";
 import { KINDS, START_FILL, TABLE, kindOf, makeThing, setPictureT, system } from "../src/scenes/table";
+import { buildShopScene } from "../src/shop/draw3d";
 import { BUILT_PARTS, FLAGGED_PARTS, GLASS_LOOK, WHISKEY_FIT, WHISKEY_LOOK, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } from "../src/scenes/table/draw";
 
 const FRAME = { diagnostic: "none" } as FrameInfo;
@@ -89,6 +90,93 @@ describe("the table's built parts", () => {
   });
 
   for (const tier of ["film", "rough"] as const) {
+    it(`[${tier}] the same loaded bowl for all three, a complete authored nut per debit, no second shop copy`, async () => {
+      aBrowser((url, file) => {
+        if (!url.includes("table_props.")) return;
+        const bowl = file.scene.getObjectByName("tablethingpeanut-bowl")!;
+        expect(bowl.position.toArray()).toEqual([0, 0, 0]);
+        expect(bowl.quaternion.toArray()).toEqual([0, 0, 0, 1]);
+        expect(bowl.scale.toArray()).toEqual([1, 1, 1]);
+      });
+      const { stage, ctx, root } = stageOf(tier);
+      await buildTable(stage, ctx);
+      vi.stubGlobal("window", { location: { search: "" } });
+      const shop = buildShopScene(stage, ctx, { createCanvas: () => null });
+      const world = emptyWorld(config, 2);
+      const side = makeThing(world.things, "peanut_bowl", [0.816, 0.8, 0.896], { id: "peanut_bowl" });
+      const offer = makeThing(world.things, "peanut_bowl", [0.16, 0.85, 0.19], { id: "bowl.Vince", where: "air", data: { peanutsLeft: 1 } });
+      const bought = makeThing(world.things, "peanut_bowl", [0.22, 0.765, 0.13], { id: "bought.1", data: { bought: "bought.1", item: "peanuts" } });
+      const draw = () => {
+        system.draw!(world, FRAME);
+        shop.draw(world, FRAME, { open: false, pickedUpTonight: false, category: "Buy it again", view: "grid", selectedItemId: null, hoveredItemId: null }, 500);
+      };
+      draw();
+      const mesh = root.getObjectByName("every peanut_bowl") as THREE.InstancedMesh;
+      expect(mesh.userData.rows).toEqual([side.id, offer.id, bought.id]);
+      expect(mesh.count).toBe(3);
+      expect(shop.activePropsGroup.children).toHaveLength(0);
+      const g = mesh.geometry;
+      const p = g.getAttribute("position");
+      const cuts = () => g.getAttribute("bowlVertexCount") as THREE.InstancedBufferAttribute;
+      const full = config.shop.peanutsPerBowl;
+      const hull = tier === "film" ? 319 : 209;
+      const nut = tier === "film" ? 91 : 63;
+      expect(p.count).toBe(hull + nut * full);
+      const indices = g.index!.array;
+      // The first block is a centred, 128 x 50 mm vessel. No triangle
+      // straddles two blocks, so a cutoff never leaves a torn shell.
+      let start = 0;
+      for (let i = 0; i <= full; i++) {
+        const lo = i === 0 ? 0 : hull + nut * (i - 1);
+        const hi = hull + nut * i;
+        const count = i === 0 ? (tier === "film" ? 448 : 288) : (tier === "film" ? 120 : 80);
+        const vertices = new Set(indices.slice(start, start + 3 * count));
+        start += 3 * count;
+        expect(vertices.size).toBe(hi - lo);
+        expect([Math.min(...vertices), Math.max(...vertices)]).toEqual([lo, hi - 1]);
+        const box = new THREE.Box3();
+        for (const v of vertices) box.expandByPoint(new THREE.Vector3().fromBufferAttribute(p, v));
+        if (!i) {
+          expect(box.getCenter(new THREE.Vector3()).length()).toBeLessThan(1e-6);
+          expect(box.max.x).toBeCloseTo(0.064, 6);
+          expect(box.max.y).toBeCloseTo(0.025, 6);
+        } else {
+          expect(box.getSize(new THREE.Vector3()).length()).toBeLessThan(0.045);
+        }
+      }
+      expect(start).toBe(indices.length);
+      for (let left = full; left >= 0; left--) {
+        bought.data.peanutsLeft = left;
+        draw();
+        expect(Array.from(cuts().array.slice(0, 3))).toEqual([p.count, hull + nut, hull + nut * left]);
+      }
+      const last = cuts().version;
+      draw();
+      expect(cuts().version).toBe(last);
+      offer.where = "away";
+      delete bought.data.peanutsLeft;
+      draw();
+      expect(mesh.userData.rows).toEqual([side.id, bought.id]);
+      expect(cuts().getX(1)).toBe(p.count);
+      for (let i = 0; i < 10; i++) makeThing(world.things, "peanut_bowl", [0, 1, 0], { data: { peanutsLeft: i } });
+      draw();
+      expect(mesh.count).toBe(12);
+      expect(cuts().getX(11)).toBe(hull + 9 * nut);
+      const materials = [mesh.material, mesh.customDepthMaterial!, mesh.customDistanceMaterial!].flat();
+      expect(materials).toHaveLength(3);
+      const programs = [THREE.ShaderLib.standard, THREE.ShaderLib.depth, THREE.ShaderLib.distance];
+      materials.forEach((mat, i) => {
+        const shader = { vertexShader: programs[i].vertexShader };
+        mat.onBeforeCompile(shader as never, null as never);
+        expect(shader.vertexShader).toContain("float(gl_VertexID) >= bowlVertexCount");
+      });
+      const disposed = materials.map(mat => vi.spyOn(mat, "dispose"));
+      shop.dispose();
+      disposeTable();
+      for (const spy of disposed) expect(spy).toHaveBeenCalledOnce();
+      expect(root.userData.tableDrawsPeanutBowls).toBeUndefined();
+    });
+
     it(`[${tier}] in a browser, with the two files loaded, flag nothing: only the parts that are not built are marked`, async () => {
       aBrowser();
       const { stage, ctx, root } = stageOf(tier);

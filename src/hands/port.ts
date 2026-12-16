@@ -119,6 +119,8 @@ export interface TablePort {
    * peanut at the grip point instead. A port that does not say: no thing has an opening.
    */
   openingAt?(world: Readonly<World>, wrist: Pose, side: HandSide): string | null;
+  /** Id of the depleted bowl at a wrist's grip point or a loose nut's center, including a bowl in the other hand. */
+  emptyBowlAt?(world: Readonly<World>, at: Pose | Vec3, side: HandSide): string | null;
   /**
    * THE PRINTED FACE A FINGERTIP PRESSES (the lead's B8224: the visitor reads the house card and picks a price while
    * he holds it): the middle of the face as the shop has it, its turn (+y out of the print, +x across it), half its

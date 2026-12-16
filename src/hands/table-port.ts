@@ -488,6 +488,10 @@ export const realTablePort = (): TablePort => {
       // bowl; a closing on its wall or rim from outside takes the bowl out of his hand as any closing does.
       return table.beerCaseAt(world.things, at)?.id ?? table.offeredBowlAt(world.things, at)?.id ?? null;
     },
+    emptyBowlAt: (world, at, side) => {
+      const bowl = table.peanutBowlAt(world.things, Array.isArray(at) ? at : gripPointOf(at), side);
+      return bowl?.data.peanutsLeft === 0 ? bowl.id : null;
+    },
     aimOf: (world, id) => {
       const t = world.things.list.find((x) => x.id === id);
       const end = t ? workingEnd({ ...t, p: [0, 0, 0], q: [0, 0, 0, 1] }) : null;

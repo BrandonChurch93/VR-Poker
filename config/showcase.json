@@ -1294,6 +1294,7 @@
     },
     "fineStacks": 1,
     "dartsPerBuy": 3,
+    "peanutsPerBowl": 30,
     "maxLooseOfAKind": 9,
     "printsKept": 6,
     "returnSeconds": 3,

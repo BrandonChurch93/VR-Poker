@@ -19,6 +19,7 @@ import { levelLiquidOf, levelLiquidRoom } from "./level";
 import { makePourDraw } from "./pourdraw";
 import { makeLighterDraw } from "./lighterdraw";
 import { isBrokenVessel, makeBrokenDraw } from "./brokendraw";
+import { peanutsLeft } from "./peanut";
 import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
@@ -226,6 +227,24 @@ const DEFAULT_ROOM: Readonly<Record<string, number>> = {
   beer_bottle: 16,
 };
 const defaultRoomFor = (kindName: string): number => DEFAULT_ROOM[kindName] ?? 8;
+
+// table.thing.peanut-bowl: one indexed mesh, vessel first, then disjoint nuts
+// in layers, top pair last (both shipped layouts checked in table.built).
+// One cutoff per instance. A hidden nut's complete triangles collapse to a
+// point, in both the colour and shadow passes. No model edits or extra draws.
+const cutBowl = <M extends THREE.Material>(mat: M): M => {
+  const before = mat.onBeforeCompile;
+  const key = mat.customProgramCacheKey();
+  mat.onBeforeCompile = function (shader, renderer) {
+    before.call(this, shader, renderer);
+    const marker = "#include <begin_vertex>";
+    if (!shader.vertexShader.includes(marker)) throw new Error("peanut bowl: missing begin_vertex");
+    shader.vertexShader = "attribute float bowlVertexCount;\n" + shader.vertexShader.replace(marker,
+      marker + "\nif (float(gl_VertexID) >= bowlVertexCount) transformed = vec3(0.0);");
+  };
+  mat.customProgramCacheKey = () => key + "/bowl-contents";
+  return mat;
+};
 
 /**
  * A card's box with three runs of triangles in place of six: its four edges (one material) in one run,
@@ -1636,6 +1655,33 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       inst.mesh.visible = false;
     }
   }
+  const bowls = many.get(kindShape("peanut_bowl"))!.mesh;
+  const vessel = stage.tier === "film" ? 319 : 209;
+  const nut = stage.tier === "film" ? 91 : 63;
+  const shells = (bowls.geometry.getAttribute("position").count - vessel) / nut;
+  // No browser or a plain test shape: the shop retains its own model.
+  const sharedBowls = Boolean(glb) && Number.isInteger(shells) && shells > 0;
+  const bowlRows = (size: number) => new THREE.InstancedBufferAttribute(new Float32Array(size), 1).setUsage(THREE.DynamicDrawUsage);
+  let bowlCuts: THREE.InstancedBufferAttribute | undefined;
+  if (sharedBowls) {
+    bowlCuts = bowlRows(bowls.instanceMatrix.count);
+    bowls.geometry.setAttribute("bowlVertexCount", bowlCuts);
+    for (const mat of [bowls.material].flat()) cutBowl(mat);
+    bowls.customDepthMaterial = trackMaterial(cutBowl(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })));
+    bowls.customDistanceMaterial = trackMaterial(cutBowl(new THREE.MeshDistanceMaterial()));
+  }
+  const putBowl = (row: number, t: Thing): void => {
+    if (!bowlCuts) return;
+    if (row >= bowlCuts.count) {
+      const grown = bowlRows(bowls.instanceMatrix.count);
+      grown.array.set(bowlCuts.array);
+      bowls.geometry.setAttribute("bowlVertexCount", bowlCuts = grown);
+    }
+    const cut = vessel + nut * Math.max(0, Math.min(shells, peanutsLeft(t, ctx.config.shop.peanutsPerBowl)));
+    if (bowlCuts.getX(row) === cut) return;
+    bowlCuts.setX(row, cut);
+    bowlCuts.needsUpdate = true;
+  };
   const liquidInstances = manyOf(
     "every liquid",
     "liquid",
@@ -2018,7 +2064,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     if (oneCaster && glb) casterMembers.push(glb.tableScene);
     for (const t of list) {
       if (!t || typeof t !== "object" || t.where === "away" || !hasKind(t.kind)) continue;
-      if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0) continue;
+      if (shopDrawsBought && typeof t.data?.bought === "string" && t.data.bought.length > 0 && !(sharedBowls && t.kind === "peanut_bowl")) continue;
       // What a use of a bought thing made (bought.ts, WHAT A USE MAKES: a loose quarter, a print, one cracker)
       // carries `data.made` and no `data.bought`; it is the shop's to draw as well. The same words as madeRowOf
       // in src/shop/things.ts.
@@ -2060,6 +2106,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const m = many.get(kindShape(t.kind)) ?? manyOf(kindShape(t.kind), t.kind, roomFor(t.kind), () => geometryOf(t.kind), () => materialOf(t.kind), kindOf(t.kind).part);
         const row = m.put(pos, quat);
         (m.mesh.userData.rows as string[])[row] = t.id ?? "";
+        if (t.kind === "peanut_bowl") putBowl(row, t);
         if (t.kind === "card") {
           const rawIdx = Number(t.data?.index ?? 0);
           const cardIdx = Number.isFinite(rawIdx) ? ((Math.trunc(rawIdx) % 52) + 52) % 52 : 0;
@@ -2221,6 +2268,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
   const disposeMount = (): void => {
     if (disposed) return;
     disposed = true;
+    if (sharedBowls) delete stage.root.userData.tableDrawsPeanutBowls;
     if (activeDispose === disposeMount) {
       activeDispose = null;
       setDrawer(null);
@@ -2244,6 +2292,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     plains.clear();
   };
   root.userData.dispose = disposeMount;
+  if (sharedBowls) stage.root.userData.tableDrawsPeanutBowls = true;
   activeDispose = disposeMount;
 };
 

@@ -14,6 +14,7 @@
 //   EATEN: a peanut in the player's hand that comes within `mouthM` of his mouth is away; it is counted
 //     (`world.things.made["peanut.eaten"]`) and the thing keeps the tick (`data.eaten`).
 //   NO MORE THAN `most` lie about: one more made, and the oldest lying free is away.
+import { config } from "../../core/config";
 import { HAND_SIDES, type HandState, type Thing, type ThingsSlice, type Vec3, type World } from "../../core/world";
 import type { ClockNumbers } from "../../core/tick";
 import { handsTuning } from "../../hands/tuning";
@@ -201,8 +202,13 @@ export const stepPeanutReplies = (world: World, tick: number, clock: ClockNumber
 /** Whether the hand was closed on the tick before is kept in the world, beside the counts (`made`): 1 closed, 0 open. */
 const closedKey = (side: string): string => `peanut.closed.${side}`;
 
+/** A fresh bowl (or one in an earlier take) is full. The opening stays an
+ * opening even when empty: closing inside it must not grab the rim instead. */
+export const peanutsLeft = (bowl: Readonly<Thing>, full = config.shop.peanutsPerBowl): number =>
+  typeof bowl.data.peanutsLeft === "number" ? bowl.data.peanutsLeft : full;
+
 /** One tick of the peanuts, after the hands and the free things of the tick. */
-export const stepPeanuts = (world: World, tick: number): void => {
+export const stepPeanuts = (world: World, tick: number, full = config.shop.peanutsPerBowl): void => {
   const things = world.things;
   // MADE: an empty hand that closes in a bowl.
   for (const side of HAND_SIDES) {
@@ -224,9 +230,14 @@ export const stepPeanuts = (world: World, tick: number): void => {
     if (!at.every(Number.isFinite)) continue;
     const bowl = peanutBowlAt(things, at, side);
     if (!bowl) continue;
+    const left = peanutsLeft(bowl, full);
+    if (left <= 0) continue;
     // No more than `most` lie about: the oldest that is in no hand goes.
     if (!roomForOne(things)) continue;
     const t = makeThing(things, "peanut", at, { owner: "You", where: "air", data: { from: bowl.id, madeAt: tick } });
+    // One nut has left this bowl. A later grip, drop or re-grab of that same
+    // thing costs nothing; the other hand sees this debit on this very tick.
+    bowl.data.peanutsLeft = left - 1;
     wake(t);
   }
   let mouth: Vec3 | null = null;

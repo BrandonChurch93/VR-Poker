@@ -18,6 +18,7 @@ import { GRIP_TO_WRIST, controllerHands } from "../src/hands/sources/controllers
 import { NUT, mouseHands, mouseKeys, type MouseDo } from "../src/hands/sources/mouse";
 import { tablePort } from "../src/hands/table-port";
 import { HAND } from "../src/scenes/table/queries";
+import { makeThing } from "../src/scenes/table";
 
 const hz = config.clock.tickHz;
 const code = (what: MouseDo) => mouseKeys.keys.find((k) => k.do === what)!.codes[0];
@@ -34,7 +35,7 @@ const start = () => {
   return { engine, world, bowl, was, nuts, kindOf, eaten };
 };
 
-const byMouse = (aim: "contents" | "rim", lean: boolean) => {
+const byMouse = (aim: "contents" | "rim", lean: boolean, behind?: "peanut" | "die") => {
   const n = start();
   const { engine, world, bowl } = n;
   const mouse = mouseHands(config, tablePort);
@@ -89,6 +90,12 @@ const byMouse = (aim: "contents" | "rim", lean: boolean) => {
     move(sc[0], sc[1], 10);
     engine.step(20);
   }
+  if (behind) {
+    bowl.data.peanutsLeft = 0;
+    // On the side table beyond the far wall, below the rim. Its projected
+    // center is closer to the ray than the bowl's center under the opening.
+    makeThing(world.things, behind, [bowl.p[0] + 0.076, bowl.p[1] - (behind === "peanut" ? 0.019 : 0.017), bowl.p[2]], { where: "table", id: "behind.bowl" });
+  }
   mouse.push(world.tick, { type: "down" });
   let tookAt = -1;
   let took: string | null = null;
@@ -103,6 +110,13 @@ const byMouse = (aim: "contents" | "rim", lean: boolean) => {
 };
 
 describe("a peanut or the bowl, by the real mouse hands", () => {
+  for (const kind of ["peanut", "die"] as const) it(`a center press cannot pick the ${kind} behind the empty bowl`, () => {
+    const r = byMouse("contents", true, kind);
+    expect(r.took).toBeNull();
+    expect(r.bowl.data.peanutsLeft).toBe(0);
+    expect(r.world.things.list.find(t => t.id === "behind.bowl")?.where).toBe("table");
+  });
+
   it("E held, a press on what is in the bowl: one peanut in the hand, the bowl where it stood; F and it is eaten", () => {
     const r = byMouse("contents", true);
     const movedMm = dist(r.bowl.p, r.was) * 1000;

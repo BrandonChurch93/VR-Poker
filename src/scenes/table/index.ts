@@ -59,7 +59,7 @@ export * from "./landing";
 export * from "./bought";
 export * from "./letgo";
 export * from "./beer";
-export { offeredBowlAt } from "./peanut";
+export { offeredBowlAt, peanutBowlAt } from "./peanut";
 export * from "./vincebowl";
 export * from "./ahead";
 export * from "./takeoff";
@@ -533,7 +533,7 @@ export const system: System = {
     // A peanut in his hand is cracked once on its way to his mouth, before it is eaten (crack.ts; B8124).
     stepCracks(world, safeTick);
     // Peanuts: one made when an empty hand closes in a bowl; eaten at the mouth; in a glass (peanut.ts; B2817, 3).
-    stepPeanuts(world, safeTick);
+    stepPeanuts(world, safeTick, ctx.config.shop.peanutsPerBowl);
     stepBeers(world, safeTick, clock);
     // Money that landed on the felt on this tick sounds, once a landing (moneydrop.ts; B3282, B3724 (3)).
     soundMoneyLanded(world, ctx);

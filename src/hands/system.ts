@@ -570,6 +570,11 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
         // wrist of this tick, and holds if either is in: MEASURED before this, a hand coming down the bowl's axis
         // took the bowl on the first tick the table read its grip point in the opening, 20 of 56 closings.)
         const opening = wants === "" ? (port.openingAt?.(world, clay, side) ?? port.openingAt?.(world, nextReal, side) ?? null) : null;
+        // After the last nut, do not fill this close window with a nearby bottle
+        // instead. A real loose peanut in this opening (including the last one)
+        // is still in play, but the fingertip reach must not cross the wall.
+        const emptyBowl = wants === "" && (opening !== null || otherHolds !== null)
+          && (port.emptyBowlAt?.(world, clay, side) || port.emptyBowlAt?.(world, nextReal, side));
         const cands = port.near(world, pinchAt, 0.2, side).filter((s) => {
           if (!finiteBounded3(s.p) || !Number.isFinite(s.radius) || !Number.isFinite(s.halfHeight)) return false;
           if (otherHolds !== null && s.id === otherHolds) return false;
@@ -585,6 +590,7 @@ export const handsSystem = (port: TablePort, options: HandsOptions = {}): HandsS
           // A tracked whole fist reads a pinch too: it is told by its index tip in at the palm (PINCH_INDEX_OUT_M).
           if (wants === "" && s.where === "hand" && s.kind === "card" && (inPinch < T.grabPinch || indexInAtPalm(side, input))) return false;
           if (opening !== null && (s.id === opening || tick === m.closedAt)) return false;
+          if (emptyBowl && (s.kind !== "peanut" || port.emptyBowlAt?.(world, s.p, side) !== emptyBowl)) return false;
           // a thing this hand asked back by the table's slide is taken where its way ends, not as it passes
           if (m.slide && s.id === m.slide.id && tick <= m.slide.until) return false;
           const whole = gripOf(side, s).name === "fist";

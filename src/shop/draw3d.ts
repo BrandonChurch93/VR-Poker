@@ -2537,6 +2537,13 @@ export const buildShopScene = (
     lastThings = Array.isArray(world.things?.list) ? world.things.list : [];
     lastServe = world.shop?.serve ?? null;
     const list = drawnThings(lastThings);
+    // The table's loaded bowl draws the real contents, including for purchases.
+    // Leave menu pictures, shop-only mounts and show-only rows alone.
+    if (stage.root.userData.tableDrawsPeanutBowls === true) {
+      let kept = 0;
+      for (const t of list) if (t.kind !== "peanut_bowl") list[kept++] = t;
+      list.length = kept;
+    }
     // A launched rocket is drawn on its path, not where its row in world.things still lies (src/shop/rocket.ts).
     placeRocketInList(list, shopRocketOf(world), world.tick, lastThings);
     // A stuck dart is drawn where it stuck, by the shop's word alone (src/shop/stuck.ts).
