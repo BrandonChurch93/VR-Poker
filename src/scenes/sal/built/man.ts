@@ -36,6 +36,7 @@ import { backHoldAt } from "./back";
 import { DEAL_REACH_STEP_MOST_M, DEAL_RIDE_OUT_STEPS, dealCollarTurn, dealReachShare, dealRideHeld, dealRideShare, dealRideWindow, isDealRideClip } from "./dealride";
 import { makePayArm, payHoldAt } from "./pay";
 import { makeFineRig } from "./finerig";
+import { rapAt, rapBlocked, rapTurn, rapWrist } from "./nudge";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { SLIDE_BACK, slideBackIn, slideBackLeanAt, slideBackMendAt, slideBackPlanAt } from "./slideback";
 import { rollBreakIn, rollBreakLeanAt, rollBreakMendAt, rollBreakPlanAt, rollBreakSquareAt } from "./rollbreak";
@@ -499,6 +500,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   options.body.traverse((o) => void ((o as THREE.Bone).isBone && bones.push(o)));
   const rest = bones.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
   const clips = clipsOf(options.body, options.animations, clock.puppetStepHz);
+  const rapCurl = clips.get("sal.action.check.1")?.tracks
+    .filter(t => t.to === "quaternion" && /^(index|middle|ring|little|thumb).*_R$/.test(t.node.name))
+    .map(t => ({ node: t.node, turn: new THREE.Quaternion().fromArray(t.values, 4 * keyAt(t.times, 7.25 / clock.puppetStepHz)) }));
   const names: ReadonlySet<string> = new Set(clips.keys());
   const head = options.head;
   const cigar = options.cigar ?? CIGAR;
@@ -3348,6 +3352,21 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       for (let i = 0; i < collarYieldMeshes.length; i++) {
         const entry = collarYieldMeshes[i]!;
         entry.mesh.morphTargetInfluences![entry.index] = yieldW;
+      }
+    }
+    // A nudge has no whole-body clip. Keep the live look and the fan hand;
+    // a delivery, pour or other occupied hand always has first call.
+    if (!play && !servePlan && !fineStep && !carryingCutSip && (!cutSipEase || cutSipEase.weight > 0.9) && !dealKeys && !inHandNow && rapCurl?.length) {
+      const rap = rapAt(s, safeTick, k);
+      const arm = reachArms[1]!;
+      if (rap && arm.hand && arm.fore && !rapBlocked((safeWorld as { things?: { list?: readonly Thing[] } }).things?.list)) {
+        for (const finger of rapCurl) finger.node.quaternion.slerp(finger.turn, rap.weight);
+        arm.hand.getWorldPosition(arm.at).lerp(rapWrist, rap.weight);
+        arm.at.y += rap.lift;
+        reachWrist(arm, arm.at);
+        arm.hand.quaternion.slerp(arm.fore.getWorldQuaternion(_parent).invert().multiply(rapTurn), rap.weight);
+        arm.hand.updateWorldMatrix(false, true);
+        wristGuard.apply();
       }
     }
     // The deck rides his left hold while he deals (./dealride.ts; the lead's B8585): his left arm alone is held
