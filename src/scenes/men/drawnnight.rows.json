@@ -1,7 +1,7 @@
 {
  "note": "MEASURED by src/scenes/men/drawnnight.tool.ts: for each whole night, the ticks on which each man's own drawAt drew each performance of his body's file (the three built men seated, rough files, the page's clock with the list read). Each list is in the order of `nights`. Made by the tool, not by hand.",
- "commit": "4518e48a294b6b104f068ac52d42932b087fa455",
- "at": "Dec 15, 2026, 2:34 AM MT",
+ "commit": "a31d80f79461ba131ad88341b070a6751443e2d7",
+ "at": "Dec 15, 2026, 7:45 PM MT",
  "nights": [
   {
    "preset": "night.first",
@@ -30,6 +30,24 @@
  ],
  "drawn": {
   "Sal": {
+   "sal.act.A11.07.1": [
+    100,
+    100,
+    0,
+    100
+   ],
+   "sal.act.C2.09.1": [
+    172,
+    0,
+    0,
+    172
+   ],
+   "sal.act.D1.58.1": [
+    116,
+    108,
+    0,
+    116
+   ],
    "sal.act.D2.10.1": [
     0,
     96,
@@ -47,6 +65,12 @@
     0,
     0,
     60
+   ],
+   "sal.act.E2.01.1": [
+    132,
+    132,
+    132,
+    0
    ],
    "sal.action.call-the-ante.1": [
     552,
@@ -71,6 +95,12 @@
     364,
     156,
     388
+   ],
+   "sal.action.check.1": [
+    80,
+    0,
+    80,
+    80
    ],
    "sal.action.deal-the-draw.1": [
     5276,
@@ -114,23 +144,29 @@
     144,
     120
    ],
+   "sal.action.his-tell.1": [
+    1020,
+    1176,
+    2032,
+    1172
+   ],
    "sal.action.idle-at-the-table.1": [
-    85681,
-    70434,
-    51000,
-    81473
+    84837,
+    69898,
+    50076,
+    80809
    ],
    "sal.action.idle-at-the-table.4": [
-    2612,
-    3088,
-    1460,
-    2020
+    1964,
+    2560,
+    596,
+    1464
    ],
    "sal.action.idle-at-the-table.5": [
-    1696,
-    1804,
-    1344,
-    1996
+    1568,
+    1352,
+    888,
+    1576
    ],
    "sal.action.laugh.1": [
     380,
@@ -223,10 +259,22 @@
     336
    ],
    "sal.action.push-the-pot.1": [
-    2944,
-    2448,
-    1632,
-    2944
+    1732,
+    952,
+    680,
+    1732
+   ],
+   "sal.action.push-the-pot.2": [
+    1076,
+    1088,
+    544,
+    1076
+   ],
+   "sal.action.push-the-pot.3": [
+    136,
+    408,
+    408,
+    136
    ],
    "sal.action.raise.1": [
     112,
@@ -350,11 +398,17 @@
     116,
     580
    ],
+   "vince.action.his-tell.1": [
+    252,
+    252,
+    84,
+    216
+   ],
    "vince.action.idle-at-the-table.1": [
-    107657,
-    89246,
-    64051,
-    104581
+    105973,
+    87494,
+    63467,
+    102925
    ],
    "vince.action.lean-back.1": [
     1920,
@@ -433,6 +487,12 @@
     688,
     0,
     216
+   ],
+   "vince.action.swap-cards.1": [
+    1432,
+    1500,
+    500,
+    1440
    ],
    "vince.action.top-up-his-money.1": [
     48,
@@ -520,11 +580,17 @@
     92,
     92
    ],
+   "donnie.action.his-tell.1": [
+    416,
+    308,
+    276,
+    296
+   ],
    "donnie.action.idle-at-the-table.1": [
-    94315,
-    77146,
-    55471,
-    89293
+    93899,
+    76838,
+    55195,
+    88997
    ],
    "donnie.action.idle-at-the-table.2": [
     3394,
@@ -698,6 +764,30 @@
  },
  "actions": {
   "Sal": {
+   "act A11.07": [
+    100,
+    100,
+    0,
+    100
+   ],
+   "act C2.09": [
+    172,
+    0,
+    0,
+    172
+   ],
+   "act D1.58": [
+    116,
+    116,
+    0,
+    116
+   ],
+   "act E2.01": [
+    132,
+    132,
+    132,
+    0
+   ],
    "ante": [
     1168,
     884,
@@ -765,10 +855,10 @@
     0
    ],
    "idle": [
-    76065,
-    61582,
-    45071,
-    73097
+    75717,
+    61334,
+    44939,
+    72709
    ],
    "knock": [
     80,
@@ -819,8 +909,8 @@
     0
    ],
    "puff his cigar": [
-    5376,
-    6632,
+    5448,
+    6532,
     4276,
     5156
    ],
@@ -873,7 +963,7 @@
     2880
    ],
    "square the deck": [
-    3004,
+    2760,
     1756,
     1052,
     1744

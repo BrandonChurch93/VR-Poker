@@ -136,8 +136,18 @@ const ARMS = (name: string, step: number): readonly number[] | null => {
   if (!own) ARMS_HELD.set(key, (own = row.map((x) => x / arms.parts)));
   return own;
 };
+/**
+ * His tell (kit/02-SUBJECT.md: "He cannot stop grinning with good cards"): the word the game puts on his slice
+ * while it shows, and the file's one performance of it for his body (he cannot sit still: his left hand comes up
+ * off the felt twice). Drawn inside his rest (`BOOK.tell`).
+ */
+export const TELL_WORD = "donnie_grins";
+export const TELL = "donnie.action.his-tell.1";
 export const BOOK: Book = {
   home: HOME_PERFORMANCE,
+  // HIS TELL (the register's row donnie.action.his-tell; the lead's B8028): the puppet has no action for it. It is
+  // drawn once a showing of the word, inside his rest (src/scenes/men/drawn.ts, `Book.tell`).
+  ...(CLIP_STEPS[TELL] !== undefined ? { tell: { word: TELL_WORD, plays: TELL } } : {}),
   nameOf: (start, k, names) =>
     actFor({ action: start.action, actionSince: start.since, lineId: start.line, lineSince: start.lineSince, lastLineId: start.line }, k, names) ??
     playedFor(start.action, start.variant, names).name,

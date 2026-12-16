@@ -207,9 +207,11 @@ export const PLACES: Place[] = [
     key: 4, id: "money.You", name: "Player's money (banded stacks, one roll)", colour: "amber", at: [-0.29, 0.335], on: "felt", seat: "You", madeBy: "table", inT: true,
     read: "two banded stacks, middles at pixels (608, 977.5) and (633, 1012.5), the second turned 15 degrees; one roll at pixel (675, 968); each stack 0.134 by 0.063 m as drawn (Pass 10: nudged inward within layoutToleranceM so neither stack pile clips the padded leather rail and the roll stays clear of ashtray and stacks)",
     parts: [
-      { kind: "stack", at: [-0.32, 0.298], yaw: 0 },
+      // PILES_APART (see there): as read from T, [-0.32, 0.298], [-0.27, 0.344] and the roll [-0.172, 0.292].
+      // THE SECOND AT T'S OWN SPOT AND TURN, THE FIRST ALONGSIDE IT (see PILES_APART, the player's row).
+      { kind: "stack", at: [-0.3276, 0.2859], yaw: deg(15) },
       { kind: "stack", at: [-0.27, 0.344], yaw: deg(15) },
-      { kind: "roll", at: [-0.172, 0.292], yaw: 0 },
+      { kind: "roll", at: [-0.165, 0.292], yaw: 0 },
     ],
   },
   {
@@ -268,8 +270,9 @@ export const PLACES: Place[] = [
     key: 14, id: "money.Sal", name: "Boss's money", colour: "white", at: [-0.245, -0.3], on: "felt", seat: "Sal", madeBy: "table", inT: true,
     read: "two banded stacks, middles at pixels (635.5, 619) and (661.5, 654), the second turned 14 degrees; one roll at pixel (703, 609.5)",
     parts: [
-      { kind: "stack", at: [-0.276, -0.323], yaw: 0 },
-      { kind: "stack", at: [-0.23, -0.26], yaw: deg(14) },
+      // PILES_APART (see there): as read from T, [-0.276, -0.323] and [-0.23, -0.26].
+      { kind: "stack", at: [-0.276, -0.3285], yaw: 0 },
+      { kind: "stack", at: [-0.23, -0.252], yaw: deg(14) },
       { kind: "roll", at: [-0.155, -0.34], yaw: 0 },
     ],
   },
@@ -287,9 +290,11 @@ export const PLACES: Place[] = [
     key: 17, id: "money.Vince", name: "Slick older man's money", colour: "amber", at: [-0.36, 0.045], on: "felt", seat: "Vince", madeBy: "table", inT: true,
     read: "two banded stacks standing lengthways, middles at pixels (568.5, 815) and (594, 850), the second turned 15 degrees; one roll at pixel (636, 805); the place is the end of the number's leader, between the two stacks",
     parts: [
-      { kind: "stack", at: [-0.395, 0.026], yaw: deg(90) },
-      { kind: "stack", at: [-0.35, 0.088], yaw: deg(105) },
-      { kind: "roll", at: [-0.275, 0.008], yaw: 0 },
+      // PILES_APART (see there): as read from T, [-0.395, 0.026], [-0.35, 0.088] and the roll [-0.275, 0.008].
+      // The men's resting pads (tests/men.resthands) stand 4 mm outside both, where [-0.416, 0.026] left 1 mm.
+      { kind: "stack", at: [-0.4115, 0.0305], yaw: deg(90) },
+      { kind: "stack", at: [-0.325, 0.088], yaw: deg(105) },
+      { kind: "roll", at: [-0.2655, 0.008], yaw: 0 },
     ],
   },
   {
@@ -301,9 +306,20 @@ export const PLACES: Place[] = [
     key: 19, id: "money.Donnie", name: "The kid's money", colour: "amber", at: [0.377, 0.02], on: "felt", seat: "Donnie", madeBy: "table", inT: true,
     read: "two banded stacks standing lengthways, middles at pixels (983, 804.5) and (1008.5, 840), the second turned 14 degrees; one roll at pixel (1050, 794); the place is the end of the number's leader. MEASURED: the roll alone lies 3 cm outside the dashed line; the group's place is inside it",
     parts: [
-      { kind: "stack", at: [0.343, 0.007], yaw: deg(90) },
-      { kind: "stack", at: [0.388, 0.07], yaw: deg(104) },
-      { kind: "roll", at: [0.462, -0.012], yaw: 0 },
+      // PILES_APART (see there): as read from T, [0.343, 0.007] and [0.388, 0.07], the second turned 14 degrees;
+      // the roll is T's. Lengthways as in T and on T's side of his cards, the two side by side. What bounds
+      // them: his resting left hand's pads (tests/men.resthands, B1005 (1)) begin at x 0.45, and the second pile
+      // at [0.429, 0.084] stood 17.7 mm under them (here 9 mm outside, so its turn is 6 degrees); his thrown
+      // cards cross x 0.32 to 0.41 at z -0.11 to 0.03, 84 to 240 mm up (MEASURED, night.later seed 1987, tick
+      // 62395: a pile 27 high at [0.343, -0.0335] had his cards fly through it), so both begin at z 0.007; the
+      // bottle is 9 mm off. The roll: see PILES_APART (a roll is a box from above), 7 mm from T's on Sal's side.
+      // THE BOWL'S ROOM (Dec 15, 2026): with the first pile at [0.324, 0.074] and the second at [0.406, 0.084]
+      // turned 6 degrees, the peanut bowl Sal serves had 6.4 mm of room at (0.21, 0.13), against the die, where
+      // LANDING.clearM asks 10 (tests/table.landing, red). So the first lies 9.5 mm toward his seat and the
+      // second 1 mm, turned 3 degrees to stay off his pads: the bowl lands at (0.22, 0.13) with 12.7 mm.
+      { kind: "stack", at: [0.3335, 0.074], yaw: deg(90) },
+      { kind: "stack", at: [0.407, 0.084], yaw: deg(93) },
+      { kind: "roll", at: [0.462, -0.019], yaw: 0 },
     ],
   },
   {
@@ -389,6 +405,35 @@ export const rowPlace = (name: SeatName, slot: number): Flat => {
   return [r.at[0] + (slot - 2) * r.step[0], r.at[1] + (slot - 2) * r.step[1]];
 };
 
+/**
+ * PILES_APART (the lead's B8025 item 4 (i), Dec 15, 2026: no pile or stack stands in another, at any seat).
+ * T is a plan from above and draws at each seat the second stack over a part of the first: as read from T
+ * the two outlines meet at every seat (the least move that parts them: the player 21.9 mm, Sal 6.0, Vince
+ * 34.3, Donnie 33.3), and two piles of flat stacks laid there stood in one another (MEASURED,
+ * tests/table.pilesapart, night.first seed 2: 112 pairs of one seat's stacks at rest, from tick 1). So each
+ * seat's two stack spots are laid apart, 7 mm between the outlines, by the least moves that keep the stacks
+ * and the roll clear of the felt's edge, the keys, the ashtray, the roll, the player's cards and the men's
+ * rows, and the group's middle inside seat.layoutToleranceM of T's place (tests/table.layout). Found by search,
+ * not by eye: the player's first pile 17.6 mm and second 17.3, his roll 11.2; Sal's 5.5 and 8.0; Vince's 21.0
+ * and 20.5, his roll 3.0; Donnie's second 43.2, his roll 15.5. The turns are T's. Headset: UNKNOWN.
+ * A ROLL IS A BOX FROM ABOVE (Dec 15, 2026). It lies on its side, 66 mm long and 54 across: that search read it
+ * as a round of 33 mm, which leaves its four corners out, and with the piles moved off the men's resting hands
+ * Donnie's second pile lay 0.9 mm in his roll's corner (tests/table.audit, red: 2.9 mm with that stack's
+ * scatter; with the worst of a pile's scatter and turn: Donnie's 3.9 mm in, Vince's 3.9, the player's 2.8,
+ * Sal's 9.0 clear). So the three rolls lie 5 to 7 mm on: the player's at x -0.1558, Vince's at x -0.2655,
+ * Donnie's at z -0.019; each then 2 mm or more clear of its seat's piles at the worst of their scatter
+ * (tests/table.pilesapart, the roll's row).
+ * THE PLAYER'S ROW AGAIN (Dec 15, 2026). The spots of that search, [-0.3313, 0.2845] and [-0.2555, 0.3535]
+ * turned 15 degrees, left the first pile 8.0 mm from the keys (T: 21.6) and the second 7.5 mm from his first
+ * card and 42.1 mm from the deal's straight way to it (T: 23.9 and 57.8). MEASURED: keys let go by the hand 6 mm
+ * off their home were laid 9 mm away, a wrist 0.7106 m from its shoulder against 0.71 (tests/hands.mouse-reach,
+ * red); a card dealt or gathered beside that pile rose 104 to 106 mm over it (the second builder's measure,
+ * night.first seed 2). With the first pile at T's turn of 0 no two spots keep T's room at the keys, the card,
+ * the way and the felt's edge and stand 7 mm apart (searched by spot and turn: no place). So the second pile is
+ * at T's own spot and turn, and the first lies alongside it at the same turn, 8.0 mm off, 14.3 mm from T's
+ * spot: keys 22.6 mm, card 23.9, the way 57.8, the edge 7.0, the roll 9.0 at 7 mm from T's (was 16.2).
+ * What is given up: the first pile's turn (T: 0, here 15). Headset: UNKNOWN.
+ */
 /** Where a seat's money lies: the two stack spots and the roll spot of its place in T. */
 export const moneySpots = (name: SeatName): { stacks: PartSpot[]; roll: PartSpot } => {
   const parts = placeOf(`money.${name}`).parts;

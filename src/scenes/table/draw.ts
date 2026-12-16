@@ -204,6 +204,8 @@ const cloneGroupZeroAlloc = (src: THREE.Group): THREE.Group => {
   return cloneNode(src) as THREE.Group;
 };
 
+/** How thick a loose bill is drawn, metres: a sheet thinner than a millimetre is drawn a millimetre thick (geometryOf). */
+const BILL_DRAWN_M = 0.001;
 /** Pre-allocated instance capacities per prop kind so draw() never grows buffers mid-game. */
 const DEFAULT_ROOM: Readonly<Record<string, number>> = {
   card: 52,
@@ -280,6 +282,7 @@ export const BUILT_PARTS: ReadonlySet<string> = new Set([
   "table.side-table",
   "table.side-crate",
   "table.thing.cards",
+  "table.thing.banded-stack",
   "table.thing.roll",
   "table.thing.whiskey-glass",
   "table.thing.whiskey-bottle",
@@ -324,7 +327,6 @@ export const SHOP_DRAWN_PARTS: ReadonlySet<string> = SHOP_DRAWS;
  * written out in its own call: the parts check reads the source for them.
  */
 const FLAG: Record<string, (stage: Stage, o: THREE.Object3D) => void> = {
-  "table.thing.banded-stack": (s, o) => s.standIn("table.thing.banded-stack", o),
   "shop.item.darts": shopDrawsIt("shop.item.darts"),
   // The bought things that are not a second copy of a thing of the table (the lead's ruling, Dec 4, 2026,
   // 4:27 PM MT): the shop's builder writes their rows in kinds.ts; a thing of such a kind draws as its
@@ -1104,6 +1106,21 @@ const loadTableGlbs = async (tier: Stage["tier"]): Promise<LoadedTableAssets | n
         props.set(kindName, { group: grp });
       }
     }
+    // A LOOSE BILL IS ONE SHEET OF THE BANDED STACK'S OWN MODEL (Dec 15, 2026; the lead's B8030: "where the real
+    // thing is in the game, take the call out so that the real thing is what loads"). The stack's model is in both
+    // props files (node table.thing.banded-stack) and is what a stack draws; the kind `bill` is of the same part
+    // and had no model, so its plain box was flagged as that part's stand-in on every page. It is drawn from the
+    // stack's shape, pressed to the millimetre a sheet is drawn at, in the stack's own paper. NOT A BILL OF ITS
+    // OWN: the band's print is on the sheet as it is on the stack. No thing of the kind `bill` is made anywhere
+    // under src/ today (searched Dec 15, 2026: kinds.ts has the row, draw() keeps room for 64, nothing makes one),
+    // so no player sees this sheet until something does.
+    const stackProp = props.get("stack");
+    if (stackProp?.geometry && stackProp.material && !props.has("bill")) {
+      const sheet = stackProp.geometry.clone();
+      sheet.scale(1, BILL_DRAWN_M / KINDS.stack.size[1], 1);
+      ensureBounds(sheet);
+      props.set("bill", { geometry: sheet, material: stackProp.material });
+    }
     // Dispose temporary source geometries/materials (and any unreferenced textures) from propsGltf.scene.
     propsGltf.scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh) {
@@ -1855,7 +1872,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           if (onMove?.hidden) continue;
           const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : holdL;
           const open = t.data.toFaceUp === true;
-          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), rowCardPose(name, 0, open).q, open));
+          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), rowCardPose(name, 0, open).q, open, list));
         }
       }
       if (fan.length === 0) return;
@@ -1888,7 +1905,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         // the five cards on their way down from it).
         const laid = was && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < frame.tick ? t.data.fanAt : null;
         const turnedAs = laid === null ? inHand.q : fanCardPose(fanAt(holdLThen(name, man, laid)), Number(t.data.fanI), Number(t.data.fanN)).q;
-        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true));
+        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true, list));
       });
     };
     carryFan("Sal", builtSal as HeldBody | null, () => salFanUp(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
@@ -1968,6 +1985,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // A thing on a man's move stands, rides at his hold and goes on, by his scene's steps (B528, B572; onmove.ts).
       const onMove = salPropPoses.has(t.id) || !frame || !Number.isFinite(frame.tick) ? null : drawnOnMove(world, t, frame.tick);
       if (onMove?.hidden) continue;
+      // A stack still in a man's hand as the world has it (made where "man", its way not begun: a top up, a roll
+      // broken) is not out yet. With no hand's steps to draw it by it is not drawn: before, it was drawn hanging
+      // at his hold point, 1 to 77 ticks, each of a top up's 20 in the one place (the lead's B8025 item 4 (ii)).
+      if (!onMove && !salPropPoses.has(t.id) && t.kind === "stack" && t.where === "man") continue;
       // A card the game turns face up where it lies in a man's row is drawn on its turn (cards.ts, `showTurnOf`).
       const override = salPropPoses.get(t.id) ?? onMove ?? (t.kind === "card" ? showTurnOf(t) : null);
       const pos = sanitizeDrawPos(override ? override.p : t.p);

@@ -292,8 +292,11 @@ describe("each of the eighteen things, bought, taken in the hand and thrown at V
   };
   // Met with the hands' 64e26756 (a scripted take of a thing that stands), on the join 0d0d8acf: the two rows passed
   // under their marks there (MEASURED Dec 7, 2026, 3:06 PM MT) and the marks are struck, the rows as they were.
+  // THE BALL (Dec 15, 2026): this toss reaches Vince within reach of a free hand of his, so he catches it
+  // (src/shop/ballback.ts; kit/addenda/001-shop-lines.md) and the shop raises use.ball.catch.vince where it raised
+  // use.ball.hit.vince before; the ball that bounces off a man is read at Sal (tests/shop.ballback.test.ts, row 7).
   const metWithTheHands: readonly [string, string][] = [
-    ["ball", "use.ball.hit.vince"],
+    ["ball", "use.ball.catch.vince"],
     ["camera", "hands.throw.vince"],
   ];
   it.each(metWithTheHands)("%s: the shop raises %s", isHeard);
@@ -1586,5 +1589,68 @@ describe("a peanut by hands (the talk's rows C6.m01 peanut.eat and C6.m05 peanut
     expect(got.tableRows, got.said).toEqual(["eaten on You"]);
     expect(got.counted, got.said).toBe(1);
     expect(got.where, got.said).toBe("away");
+  });
+});
+
+describe("ONE ACTUAL FLICK (the lead's B8051, Dec 15, 2026; script C9.m01, \"You flick it\"; src/talk/tuning.ts: \"the lighter is lit in the player's hand\"): the hand that holds a lighter closes the index finger on it", () => {
+  /** The left hand takes `thing`, closes the index finger on it twice, lets the flame stand, and drops it. */
+  const flicked = (press: string | null, pick: (w: World, before: Set<string>) => string | null) => {
+    const n = nightByHands(press);
+    const { night, world, hands } = n;
+    const before = new Set(world.things.list.map((t) => t.id));
+    let id: string | null = null;
+    for (let i = 0; i < 2400 && id === null; i++) {
+      night.engine.step(1);
+      id = pick(world, before);
+    }
+    expect(id, "no lighter to take in 2,400 ticks").not.toBeNull();
+    night.engine.step(120);
+    const eventsBefore = night.set.shop.dispatchedEvents().length;
+    const told: { tick: number; man: string }[] = [];
+    const lit: number[] = [];
+    let was = world.shop.lighterLit === true;
+    const run = (ticks: number) => {
+      let held = 0;
+      for (let i = 0; i < ticks; i++) {
+        night.engine.step(1);
+        if (world.hands.left.holds === id) held++;
+        const now = world.shop.lighterLit === true;
+        if (now && !was) lit.push(world.tick - 1);
+        was = now;
+        for (const h of world.game.happenings) {
+          const row = h as unknown as { kind: string; name?: string; man?: string | null };
+          if (row.kind === "thing_done" && row.name === "lighter.flick") told.push({ tick: world.tick - 1, man: String(row.man) });
+        }
+      }
+      return held;
+    };
+    hands.add([{ do: "take", hand: "left", thing: id! }]);
+    const taken = run(150);
+    n.leadAndWork("left", world.hands.left.wrist.p, 2, 60);
+    const held = run(120);
+    const litAfterWork = world.shop.lighterLit === true;
+    hands.add([{ do: "drop", hand: "left" }, { do: "rest", hand: "left" }]);
+    run(240);
+    const events = night.set.shop.dispatchedEvents().slice(eventsBefore).filter((e) => e.event === "lighter.flick");
+    const said = `the left hand held ${id} ${taken} of 150 ticks at the take and ${held} of 120 while it worked; lit on ticks ${lit.join(", ") || "none"}; the shop gave lighter.flick ${events.length} time(s), raised on ${events.map((e) => e.raisedTick).join(", ") || "none"}; the game's thing_done named lighter.flick: ${told.map((t) => `@${t.tick} man ${t.man}`).join(", ") || "none"}`;
+    return { world, lit, told, events, litAfterWork, said };
+  };
+
+  it.each([
+    ["the table's own lighter", null, (w: World) => (w.things.list.find((t) => t.id === "lighter" && t.asleep) ? "lighter" : null)],
+    ["a bought lighter", "shop.buy:lighter", (w: World, before: Set<string>) => w.things.list.find((t) => !before.has(t.id) && t.kind === "lighter" && t.asleep)?.id ?? null],
+  ] as const)("%s: lit once (world.shop.lighterLit turns true on one tick), the talk's own name lighter.flick is raised once on that tick, of no man, and the game says it once as thing_done; the second closing of the same flick and the letting go raise no second one", (_name, press, pick) => {
+    const got = flicked(press, pick as (w: World, before: Set<string>) => string | null);
+    console.log(`MEASURED ${got.said}`);
+    expect(got.lit.length, got.said).toBe(1);
+    expect(got.litAfterWork, got.said).toBe(true);
+    expect(got.events.length, got.said).toBe(1);
+    expect(got.events[0]!.raisedTick, got.said).toBe(got.lit[0]);
+    expect(got.events[0]!.man, got.said).toBeNull();
+    expect(got.told.length, got.said).toBe(1);
+    expect(got.told[0]!.man, got.said).toBe("null");
+    expect(got.told[0]!.tick, got.said).toBeGreaterThan(got.lit[0]!);
+    // Let go of, the lid shuts: the flame is out.
+    expect(got.world.shop.lighterLit, got.said).toBe(false);
   });
 });

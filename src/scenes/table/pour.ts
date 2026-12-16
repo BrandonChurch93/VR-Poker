@@ -1,0 +1,223 @@
+// THE POUR (the lead's B8051 and B8053, Dec 15, 2026): what a glass or a bottle loses by its lean (glass.ts,
+// `stepLiquids`) leaves it through its mouth as a stream, and the stream fills the glass it falls into.
+//
+//   THE NECK. `stepLiquids` keeps its rule: a vessel's `data.fill` is at once the most its shape holds at its
+//     lean, and a "spill" row says what went. What went is not on the felt on that tick: it stands behind the
+//     mouth (`data.neck`, litres) and leaves no faster than the mouth lets it (`POUR.flowLps`). A vessel stood
+//     up again takes back what has not left, up to what it holds at its new lean. So the player ends a pour by
+//     standing the bottle up, and a bottle thrown level pours for seconds, not in one tick.
+//   THE STREAM falls straight down from the lowest point of the mouth (`mouthPointOf`).
+//   INTO A GLASS: the stream that comes down inside the mouth of a glass that stands or is held upright
+//     (leaning no more than `POUR.takesTiltRad`, not broken) fills it, litre for litre. A glass that is full
+//     takes no more: the rest runs over (`data.overAt` on the glass) and lands wet at the glass's foot.
+//   WET: where a stream or what ran over lands on the felt, the rail, a side table, the crate or the floor, the
+//     source says where and when (`data.wetX`, `wetY`, `wetZ`, `wetTick`) and how much since the landing began
+//     (`wetL`).
+//   THE ROWS (src/core/CONTRACT.md, "An action with a thing"): one `{what:"activity"}` a pour, on the tick
+//     `POUR.saidAtL` litres have gone into one glass from a vessel in the player's hand: `pour.own` (the glass
+//     is the player's or no man's) or `pour.for` (`on` the man whose glass it is); and one `pour.overfill` a
+//     pour, on the tick that glass first runs over. A pour is over when the vessel has let nothing go for
+//     `POUR.gapSeconds` or the stream goes into another glass.
+//   AT THE PLAYER'S MOUTH: what leaves a vessel in his hand while its mouth is within `POUR.atMouthM` of his
+//     own (`mouthOf`, peanut.ts) is drunk: nothing falls, nothing is wet. One row a visit to his mouth, on the
+//     first tick drink goes in: `sip` (a glass), `drink.bottle` (the whiskey bottle), `beer.drink` (a beer),
+//     `on` "You", `at` his mouth. A visit is over when the vessel's mouth has been away from his for
+//     `POUR.visitSeconds` (`data.mouthTick`, kept by drinks.ts on every tick it is there); leant further
+//     without leaving, it is the same sip. An empty vessel at his mouth says nothing.
+//
+// WHAT THIS DOES NOT DO: nothing is thrown on a man (the shop reads the "spill" rows for that, as before); a
+// stream is stopped by nothing but a glass's mouth and the ground; a sealed beer (`data.sealed === true`) and
+// a broken vessel (`data.broken === true`), both written by the table's first builder, lose and take nothing.
+// Headset: UNKNOWN.
+import type { Thing, ThingsSlice, Vec3, World } from "../../core/world";
+import { hasKind, kindOf, qTurn, qUnit } from "./kinds";
+import { hyp2, hyp3 } from "./hyp";
+import { holdsLiquid, mostFillAt, tiltOf } from "./glass";
+import { clampInRoom, groundAt } from "./things";
+import { mouthOf } from "./peanut";
+
+export const POUR = {
+  /** What each holds when `data.fill` is 1, litres. */
+  litres: { glass: 0.24, whiskey_bottle: 0.75, beer_bottle: 0.355 } as Record<string, number>,
+  /** The most that leaves through its mouth, litres a second. */
+  flowLps: { glass: 0.3, whiskey_bottle: 0.06, beer_bottle: 0.05 } as Record<string, number>,
+  /** The open mouth's radius, metres: where its stream begins, and for a glass what it takes a stream within. */
+  mouthM: { glass: 0.033, whiskey_bottle: 0.011, beer_bottle: 0.009 } as Record<string, number>,
+  /** A glass leaning no more than this takes a stream, radians. */
+  takesTiltRad: 0.6,
+  /** A mouth this far under a glass's rim still pours into it (the neck dipped in), metres. */
+  dipM: 0.03,
+  /** A pour is named when this much has gone into the glass, litres (one fluid ounce). */
+  saidAtL: 0.03,
+  /** A vessel that let nothing go for this long begins a new pour, seconds. */
+  gapSeconds: 1,
+  /** The mouth of a vessel in the player's hand this near his own: what leaves it is drunk, metres. */
+  atMouthM: 0.09,
+  /** Away from his mouth for this long: the next is a new sip, seconds. */
+  visitSeconds: 0.5,
+} as const;
+const CUE_AT_MOUTH: Record<string, string> = { glass: "sip", whiskey_bottle: "drink.bottle", beer_bottle: "beer.drink" };
+
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+const num = (v: unknown): number => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+export const litresOf = (kind: string): number => POUR.litres[kind] ?? 0.24;
+/** Does it pour and take drink now? Not a sealed beer, not a broken vessel, not a thing put away. */
+export const isOpen = (t: Thing): boolean => holdsLiquid(t) && t.where !== "away" && t.data.sealed !== true && t.data.broken !== true;
+
+/** What `stepLiquids` took from `t` by its lean (a share of its fill) stands behind its mouth. */
+export const lostByLean = (t: Thing, share: number): void => {
+  if (!(share > 0) || !hasKind(t.kind)) return;
+  t.data.neck = num(t.data.neck) + share * litresOf(t.kind);
+};
+
+/** The lowest point of the vessel's mouth, room space: where its stream begins. */
+export const mouthPointOf = (t: Thing, out: Vec3 = [0, 0, 0]): Vec3 => {
+  const kind = kindOf(t.kind);
+  const a = qTurn(qUnit(t.q), [0, 1, 0]);
+  const half = kind.size[1] / 2;
+  const r = POUR.mouthM[t.kind] ?? kind.size[0] / 2;
+  // The way down in the plane of the mouth: the room's down less its part along the vessel's axis.
+  let dx = a[0] * a[1];
+  let dy = a[1] * a[1] - 1;
+  let dz = a[2] * a[1];
+  const n = hyp3(dx, dy, dz);
+  if (n > 1e-6) {
+    dx /= n;
+    dy /= n;
+    dz /= n;
+  } else dx = dy = dz = 0;
+  out[0] = t.p[0] + a[0] * half + dx * r;
+  out[1] = t.p[1] + a[1] * half + dy * r;
+  out[2] = t.p[2] + a[2] * half + dz * r;
+  return out;
+};
+
+/** The middle of a glass's rim, room space. */
+export const rimOf = (g: Thing, out: Vec3 = [0, 0, 0]): Vec3 => {
+  const a = qTurn(qUnit(g.q), [0, 1, 0]);
+  const half = kindOf(g.kind).size[1] / 2;
+  out[0] = g.p[0] + a[0] * half;
+  out[1] = g.p[1] + a[1] * half;
+  out[2] = g.p[2] + a[2] * half;
+  return out;
+};
+
+const rimAt: Vec3 = [0, 0, 0];
+/** The glass a stream from `m` falls into: the one with the highest rim under it whose mouth it comes down inside; or null. */
+export const glassUnder = (list: readonly Thing[], from: Thing, m: Readonly<Vec3>): Thing | null => {
+  let best: Thing | null = null;
+  let bestY = -Infinity;
+  for (const g of list) {
+    if (g === from || g.kind !== "glass" || !isOpen(g) || g.where === "man") continue;
+    if (hyp2(g.p[0] - m[0], g.p[2] - m[2]) > 0.2) continue;
+    if (tiltOf(g) > POUR.takesTiltRad) continue;
+    rimOf(g, rimAt);
+    if (m[1] < rimAt[1] - POUR.dipM || rimAt[1] <= bestY) continue;
+    if (hyp2(rimAt[0] - m[0], rimAt[2] - m[2]) > POUR.mouthM.glass!) continue;
+    best = g;
+    bestY = rimAt[1];
+  }
+  return best;
+};
+
+/** Whose glass it is, as a row's `on`: the man, "You" for the player's, the thing's id for a glass of no one. */
+export const glassOn = (g: Thing): string => (g.owner === null || g.owner === undefined ? g.id : g.owner);
+const isMan = (name: string): boolean => (MEN as readonly string[]).includes(name);
+
+const mouthAt: Vec3 = [0, 0, 0];
+/** Where the source's drink lands wet: said on the source. */
+const landsWet = (from: Thing, x: number, z: number, litres: number, tick: number, gapTicks: number): void => {
+  const ground = groundAt(x, z);
+  const fresh = tick - num(from.data.wetTick) > gapTicks || typeof from.data.wetTick !== "number";
+  from.data.wetX = x;
+  from.data.wetY = ground.y;
+  from.data.wetZ = z;
+  from.data.wetL = (fresh ? 0 : num(from.data.wetL)) + litres;
+  from.data.wetTick = tick;
+  from.data.wetOn = ground.name;
+};
+
+/**
+ * One tick of every vessel with drink behind its mouth. `world`, when given, is read for the player's head
+ * alone: what leaves a vessel in his hand at his mouth is drunk, and then nothing falls.
+ */
+export const stepPours = (things: ThingsSlice, tick: number, tickHz: number, world?: Readonly<World>): void => {
+  const gapTicks = Math.round(POUR.gapSeconds * tickHz);
+  const visitTicks = Math.round(POUR.visitSeconds * tickHz);
+  let his: Vec3 | null = null;
+  for (const t of things.list) {
+    const had = t.data?.neck;
+    if (typeof had !== "number" || !(had > 0)) continue;
+    if (!isOpen(t)) {
+      t.data.neck = 0;
+      continue;
+    }
+    const size = litresOf(t.kind);
+    // Stood up again: what has not left goes back, up to what the vessel holds at this lean.
+    const whole = num(t.data.fill) + had / size;
+    const holds = Math.min(whole, mostFillAt(t, tiltOf(t)));
+    if (holds > num(t.data.fill)) t.data.fill = holds;
+    let neck = (whole - num(t.data.fill)) * size;
+    if (!(neck > 1e-12)) {
+      t.data.neck = 0;
+      continue;
+    }
+    const flow = POUR.flowLps[t.kind] ?? 0.3;
+    const out = Math.min(neck, flow / tickHz);
+    neck -= out;
+    t.data.neck = neck > 1e-12 ? neck : 0;
+    t.data.pourTick = tick;
+    mouthPointOf(t, mouthAt);
+    if (world && t.heldBy !== null) {
+      his ??= mouthOf(world);
+      if (his.every(Number.isFinite) && hyp3(mouthAt[0] - his[0], mouthAt[1] - his[1], mouthAt[2] - his[2]) <= POUR.atMouthM) {
+        // The same visit while its mouth has not been away from his for the visit's gap (drinks.ts keeps `mouthTick`).
+        const fresh = typeof t.data.mouthTick !== "number" || typeof t.data.sipTick !== "number" || tick - t.data.mouthTick > visitTicks;
+        t.data.sipL = (fresh ? 0 : num(t.data.sipL)) + out;
+        t.data.sipTick = tick;
+        t.data.mouthTick = tick;
+        if (fresh) things.happened.push({ what: "activity", cue: CUE_AT_MOUTH[t.kind] ?? "sip", id: t.id, at: clampInRoom(his), speed: out * tickHz, on: "You" });
+        continue;
+      }
+    }
+    const g = glassUnder(things.list, t, mouthAt);
+    if (g === null) {
+      landsWet(t, mouthAt[0], mouthAt[2], out, tick, gapTicks);
+      continue;
+    }
+    // A new pour: another glass, or nothing has gone into one for the gap.
+    if (t.data.pourTo !== g.id || tick - num(t.data.pourInTick) > gapTicks) {
+      t.data.pourTo = g.id;
+      t.data.pourL = 0;
+      t.data.pourSaid = false;
+      t.data.overSaid = false;
+    }
+    t.data.pourInTick = tick;
+    const glassSize = litresOf(g.kind);
+    const was = num(g.data.fill);
+    const room = Math.max(0, (1 - was) * glassSize);
+    const into = Math.min(out, room);
+    if (into > 0) {
+      // What the glass now holds is named by what filled an empty one.
+      if (was <= 0.02) g.data.drink = t.kind === "beer_bottle" ? "beer" : t.kind === "glass" ? String(t.data.drink ?? "whiskey") : "whiskey";
+      g.data.fill = Math.min(1, was + into / glassSize);
+      t.data.pourL = num(t.data.pourL) + into;
+    }
+    const byHand = t.heldBy !== null;
+    const on = glassOn(g);
+    const speed = flow;
+    if (byHand && t.data.pourSaid !== true && num(t.data.pourL) >= POUR.saidAtL) {
+      t.data.pourSaid = true;
+      things.happened.push({ what: "activity", cue: isMan(on) ? "pour.for" : "pour.own", id: t.id, at: clampInRoom(rimOf(g)), speed, on });
+    }
+    const over = out - into;
+    if (over > 1e-12) {
+      g.data.overAt = tick;
+      landsWet(t, g.p[0], g.p[2], over, tick, gapTicks);
+      if (byHand && t.data.overSaid !== true) {
+        t.data.overSaid = true;
+        things.happened.push({ what: "activity", cue: "pour.overfill", id: t.id, at: clampInRoom(rimOf(g)), speed, on });
+      }
+    }
+  }
+};

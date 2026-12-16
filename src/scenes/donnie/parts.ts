@@ -70,7 +70,9 @@ export const DONNIE_FLAGS: Flags = {
   shapes: NOOP,
   action: (name) => void ACTION[name]?.(),
   look: (at) => void (at === "player" ? standIn("donnie.action.look-at-the-player") : standIn("donnie.action.look-at-another-man")),
-  tell: () => void standIn("donnie.action.his-tell"),
+  // His tell is built: his body draws its performance inside his rest when the word shows (./built/played.ts,
+  // BOOK.tell; src/scenes/men/drawn.ts). No flag.
+  tell: NOOP,
 };
 
 /** The names of the action table that have a part of his, built or still flagged. */

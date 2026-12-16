@@ -1,8 +1,8 @@
 // THE TABLE FROM THE GAME TO THE BODY'S FILE AND BACK, as text. Made by `npm run sal:played`
 // (played.tool.ts) and never by hand; tests/scene.sal.played.test.ts holds that every row is in it once.
 // No file is read here: the tool and the test hand in what they read.
-import { ACTIONS } from "../puppet/actions";
-import { ACT_OF_LINE, countOf, LOOKS, PART_OF, playedFor, SIDE_PARTS, type CigarStepsRow } from "./played";
+import { ACTIONS, ANSWER_WAITS, answerVariant } from "../puppet/actions";
+import { ACT_OF_LINE, countOf, LOOKS, PART_OF, playedFor, POT_TO, SIDE_PARTS, TELL_ACTION, TELL_PERFORMANCE, type CigarStepsRow } from "./played";
 
 export interface TableInput {
   /** Every performance name of the body's file, in the file's order, with its steps. */
@@ -18,7 +18,7 @@ export interface TableInput {
   where: Record<string, string>;
 }
 export interface GameRow {
-  /** One per thing the puppet's system can make him do: "action <name> #<variant>", "look <name> #<n>", "tell", "act <line>", "answer <id>". */
+  /** One per thing the puppet's system can make him do: "action <name> #<variant>", "pot to <whom>", "look <name> #<n>", "tell", "act <line>", "answer <id>". */
   id: string;
   kind: "PLAYS" | "NONE" | "UNKNOWN";
   name: string | null;
@@ -65,6 +65,8 @@ export const gameRows = (input: TableInput): GameRow[] => {
   for (const [action, def] of Object.entries(ACTIONS)) {
     for (let v = 0; v < def.variants; v++) rows.push({ id: `action ${action} #${v}`, ...playedFor(action, v, names) });
   }
+  // The pot's other two (actions.ts, byArgs): no variant of the puppet's, picked by whom the pot goes to.
+  for (let v = 1; v < POT_TO.length; v++) rows.push({ id: `pot to ${POT_TO[v]}`, ...playedFor("push the pot", v, names) });
   for (const look of LOOKS.actions) {
     const part = look === "look at the player" ? "sal.action.look-at-the-player" : "sal.action.look-at-another-man";
     for (let v = 0; v < LOOKS.variants; v++) {
@@ -79,9 +81,9 @@ export const gameRows = (input: TableInput): GameRow[] => {
   const tellWords = input.performances.filter((p) => /\bbluff|\btell\b/i.test(p.what ?? ""));
   rows.push({
     id: "tell sal_puffs_faster",
-    kind: "UNKNOWN",
-    name: null,
-    why: `a tell starts no action. The kit's word (${w("kitTell")}): "He puffs faster when he is bluffing". In the code it is the word sal_puffs_faster in world.men.Sal.tells (${w("gameTell")}), which makes his business come sooner (${w("puppetTell")}, ${w("characterTell")}) and the face's puff beats shorter (${w("contractTell")}). The file has ${countOf("sal.action.his-tell", names)} of sal.action.his-tell. Performances whose own words have "bluff" or "tell": ${tellWords.length === 0 ? "none" : tellWords.map((p) => `${p.name}: "${p.what}"`).join("; ")}. Looked for a line of code that starts sal.action.his-tell: found none, so no code starts it today`,
+    kind: names.has(TELL_PERFORMANCE) ? "PLAYS" : "UNKNOWN",
+    name: names.has(TELL_PERFORMANCE) ? TELL_PERFORMANCE : null,
+    why: `a tell starts no action of its own. The kit's word (${w("kitTell")}): "He puffs faster when he is bluffing". In the code it is the word sal_puffs_faster in world.men.Sal.tells (${w("gameTell")}), which makes his business come sooner (${w("puppetTell")}, ${w("characterTell")}) and lays the tell's mix on his face (${w("contractTell")}). A "${TELL_ACTION}" he begins while the word shows plays the tell's own performance in place of the puff's (played.ts, rule 3b, tellFor): four quick puffs in the action's two seconds, and his face and the ember are told its four beats (puff.json; man.ts, puffTold). The file has ${countOf("sal.action.his-tell", names)} of sal.action.his-tell. Performances whose own words have "bluff" or "tell": ${tellWords.length === 0 ? "none" : tellWords.map((p) => `${p.name}: "${p.what}"`).join("; ")}`,
   });
   for (const id of input.acts) {
     const line = id.slice("sal.act.".length);
@@ -89,10 +91,16 @@ export const gameRows = (input: TableInput): GameRow[] => {
     const name = `${id}.1`;
     if (action && names.has(name)) rows.push({ id: `act ${line}`, kind: "PLAYS", name, why: `parts.ts, ACTS: the line starts "${action}" when he is free; that action then plays the act's own performance` });
     else if (action) rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: `parts.ts, ACTS, starts "${action}", and the file holds no ${name}` });
-    else rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: "the puppet starts no action for this line (parts.ts, ACTS, names six lines; this is not one)" });
+    else rows.push({ id: `act ${line}`, kind: "NONE", name: null, why: "the puppet starts no action for this line (parts.ts, ACTS, does not name it)" });
   }
   for (const id of input.answers) {
-    rows.push({ id: `answer ${id.slice("sal.answer.".length)}`, kind: "NONE", name: null, why: "the puppet starts no action for an answer: respond.ts answers thing_done with a look, drink_poured_for with \"sip\", money_spent with \"take the money\"" });
+    const event = id.slice("sal.answer.".length);
+    const name = `${id}.1`;
+    const v = answerVariant(event);
+    if (v >= 0 && names.has(name)) rows.push({ id: `answer ${event}`, kind: "PLAYS", name, why: `respond.ts: thing_done with this name starts "answer" when he is free (actions.ts, ANSWER_EVENTS, place ${v}); that action plays the answer's own performance` });
+    else if (v >= 0) rows.push({ id: `answer ${event}`, kind: "NONE", name: null, why: `respond.ts starts "answer" for it, and the file holds no ${name}` });
+    else if (ANSWER_WAITS[event]) rows.push({ id: `answer ${event}`, kind: "NONE", name: null, why: `the puppet starts no action for this answer. It waits: ${ANSWER_WAITS[event]}` });
+    else rows.push({ id: `answer ${event}`, kind: "NONE", name: null, why: "the puppet starts no action for this answer: respond.ts answers the thing with a look (actions.ts, ANSWER_EVENTS, does not name it)" });
   }
   return rows;
 };
@@ -139,7 +147,8 @@ export const tableText = (input: TableInput): string => {
   const state = (k: FileRow["state"]) => files.filter((f) => f.state === k);
   const stepsOf = new Map(input.performances.map((p) => [p.name, p.steps]));
   const whatOf = new Map(input.performances.map((p) => [p.name, p.what ?? ""]));
-  const nameOfRow = (id: string): string => id.replace(/^(action|look|act|answer|tell) /, "").replace(/ #\d+$/, "");
+  const nameOfRow = (id: string): string => (id.startsWith("pot to ") ? "push the pot" : id.replace(/^(action|look|act|answer|tell) /, "").replace(/ #\d+$/, ""));
+  const ofAnAction = (id: string): boolean => id.startsWith("action ") || id.startsWith("pot to ");
   const out: string[] = [];
   out.push("# What plays what: the game and Sal's body file");
   out.push("");
@@ -166,7 +175,7 @@ export const tableText = (input: TableInput): string => {
   out.push("| --- | --- | --- | --- | --- | --- | --- | --- |");
   for (const r of rows) {
     const steps = r.name ? stepsOf.get(r.name) : undefined;
-    const action = r.id.startsWith("action ") ? r.id.slice(7).replace(/ #\d+$/, "") : null;
+    const action = ofAnAction(r.id) ? nameOfRow(r.id) : null;
     out.push(
       `| ${cell(r.id)} | ${r.kind} | ${r.name ? `\`${r.name}\`` : ""} | ${steps ?? ""} | ${steps ? (steps / input.stepHz).toFixed(2) : ""} | ${action ? secondsOf(action) : ""} | ${r.name ? cell(whatOf.get(r.name) ?? "") : ""} | ${cell(r.why)} |`,
     );
@@ -227,7 +236,7 @@ export const tableText = (input: TableInput): string => {
   out.push("performance are in seconds.json beside this file, for the puppet to read (the lead, B191: not done yet).");
   out.push("");
   for (const kind of ["game", "react", "business", "rest"]) {
-    const these = rows.filter((r) => r.name !== null && r.id.startsWith("action ") && ACTIONS[nameOfRow(r.id)]?.kind === kind);
+    const these = rows.filter((r) => r.name !== null && ofAnAction(r.id) && ACTIONS[nameOfRow(r.id)]?.kind === kind);
     const lines: string[] = [];
     for (const r of these) {
       const steps = stepsOf.get(r.name!);

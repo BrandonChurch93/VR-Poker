@@ -34,11 +34,29 @@ export const diskFacts = (cfg = config()) => {
   return facts;
 };
 
-/** What the page is told at build time: no file contents, only names and hashes. */
+/**
+ * The register's own totals of stand-ins (parts/PARTS.json), for the page's report of what is still a stand-in
+ * (B8065): the count of rows, the stand-in rows of each unit and their ids. Counted from the file at build time,
+ * never written by hand; null where the file is not there. `parts` is given by a test.
+ */
+export const registerFacts = (parts = readIf("parts", "PARTS.json")) => {
+  if (!parts || !Array.isArray(parts.rows)) return null;
+  const byUnit = {};
+  const ids = [];
+  for (const row of parts.rows) {
+    if (row.state !== "stand-in") continue;
+    byUnit[row.unit] = (byUnit[row.unit] ?? 0) + 1;
+    ids.push(row.id);
+  }
+  return { rows: parts.rows.length, standIn: ids.length, byUnit, ids: ids.sort() };
+};
+
+/** What the page is told at build time: no file contents, only names, hashes and the register's totals. */
 export const pageFacts = (cfg = config()) => ({
   files: existingFiles(cfg),
   commit: git("rev-parse", "--short", "HEAD") || "no-commit",
   configSha256: sha256File(at("config", "showcase.json")),
   lookSha256: existsSync(at(cfg.look.file)) ? sha256File(at(cfg.look.file)) : "",
   sdk: readJson("node_modules", "@iwsdk", "core", "package.json").version,
+  register: registerFacts(),
 });

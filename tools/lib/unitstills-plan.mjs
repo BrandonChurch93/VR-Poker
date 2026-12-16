@@ -5,6 +5,12 @@
 export const FIXED_TEST_VIEWS = { sal: "sal.seat", room: "room.v1", table: "table.top", hands: "hands.seat", vince: "vince.seat", donnie: "donnie.seat", shop: "shop.things" };
 /** The picture each fixed test view sits beside in the kit's table of stills; `shop` has none ("all of `shop`"). */
 export const BESIDE = { sal: "V1", room: "V1", table: "T", hands: "H5", vince: "V3", donnie: "V2", shop: null };
+/**
+ * The moment a unit's still is taken at, where the tool's own (--preset, --frame) would not show the unit:
+ * the shop's things stand in their rows from tick 2 of the preset `show.things` and Sal's first line comes
+ * after tick 12, so frame 4 (the shop's builder, Dec 15, 2026). A unit not named here takes the tool's.
+ */
+export const MOMENT_OF = { shop: { preset: "show.things", frame: 4 } };
 /** <Unit> of export.files.unitStill, as the Phase 7 gate reads the kept names. */
 export const UNIT_NAMES = { sal: "Sal", room: "The Room", table: "The Table", hands: "The Hands", vince: "Vince", donnie: "Donnie", shop: "The Shop" };
 
@@ -19,7 +25,7 @@ const sizeInName = (file) => {
  * "The size of a still is read from the file of the approved picture it sits beside. A still with no picture
  * beside it is made at `formats.seatStill`."
  */
-export const unitStillPlan = (cfg, { sizeOf = null, only = null } = {}) => {
+export const unitStillPlan = (cfg, { sizeOf = null, only = null, preset = "hand.before-draw", frame = 0 } = {}) => {
   const units = Object.keys(cfg.units).filter((u) => !only || only.includes(u));
   const unknown = (only || []).filter((u) => !cfg.units[u]);
   if (unknown.length) throw new Error(`No unit is named ${unknown.join(", ")}. The units are ${Object.keys(cfg.units).join(", ")}.`);
@@ -31,7 +37,8 @@ export const unitStillPlan = (cfg, { sizeOf = null, only = null } = {}) => {
     if (key && !(cfg.units[unit].keys || []).includes(key)) throw new Error(`${key} is not one of the keys of the unit ${unit} in config/showcase.json.`);
     const size = key ? (sizeOf ? sizeOf(key) : null) || sizeInName(cfg.keys[key].file) : cfg.formats.seatStill;
     if (!size || !(size.width > 0) || !(size.height > 0)) throw new Error(`The size of the still of ${unit} could not be read.`);
-    return { unit, view, key, name: UNIT_NAMES[unit] ?? unit, format: `${size.width}x${size.height}`, alone: !key };
+    const own = MOMENT_OF[unit] ?? null;
+    return { unit, view, key, name: UNIT_NAMES[unit] ?? unit, format: `${size.width}x${size.height}`, alone: !key, preset: own ? own.preset : preset, frame: own ? own.frame : Number(frame) };
   });
 };
 

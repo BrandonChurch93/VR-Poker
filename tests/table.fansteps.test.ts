@@ -91,7 +91,7 @@ import { SAL } from "../src/scenes/sal/character";
 import { system as tableSystem } from "../src/scenes/table";
 import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, SEAT_HEAD_PLACES, faceToSeat } from "../src/scenes/men/holds";
 import { readTheList } from "../src/sound/testing/listread";
-import { FAN_WAY_TICKS, SHOW_TURN_TICKS, rowCardPose, showTurnPose, wayFromOf, wayShareOf } from "../src/scenes/table/cards";
+import { FAN_WAY_TICKS, SHOW_TURN_TICKS, heldUpOver, rowCardPose, showTurnPose, wayFromOf, wayShareOf } from "../src/scenes/table/cards";
 import { kindOf, qTurn } from "../src/scenes/table/kinds";
 import { eyesOf } from "../src/scenes/table/layout";
 import { drawnOnMove } from "../src/scenes/table/onmove";
@@ -520,6 +520,10 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
   // so it is the same on every tick of the way, however the hand goes meanwhile. MEASURED before, on the
   // list-read night of seed 2 with the holds' 08a649a8 and Sal's c77db17f merged: card.37 stepped 60.5 mm at
   // tick 45264, six ticks out of Vince's fan, 11/17 of his left hold's step of 31.6 mm in it.
+  // FROM THE LEAD'S B8040 (3), Dec 15, 2026 such a card is held up over what stands under it (cards.ts,
+  // `heldUpOver`: a glass, a pile), in height alone. So the offset is asked across (x, z) on every tick as
+  // before, and in height too on every tick the card is drawn higher than it is held up to, on that tick and
+  // the one before (it is on its own way there). The ticks of each kind are counted and printed.
   it("a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none", async () => {
     await readTheList();
     const scene = await sceneOf();
@@ -540,7 +544,13 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       const world: World = drawn.engine.world;
       // Per card and leaving tick: the offset of the built hand that is drawn (what is drawn less the path's
       // place, over the share of the way that is left), and the hold's place, on the tick before.
-      const was = new Map<string, { offset: THREE.Vector3; hold: THREE.Vector3 }>();
+      const was = new Map<string, { offset: THREE.Vector3; hold: THREE.Vector3; held: boolean }>();
+      const turn = new THREE.Quaternion();
+      const seat = new THREE.Vector3();
+      const size = new THREE.Vector3();
+      const whole = new THREE.Matrix4();
+      let readWhole = 0;
+      const leavingsWhole = new Set<string>();
       const leavings = new Set<string>();
       const men = new Set<string>();
       let read = 0;
@@ -552,7 +562,7 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
       for (let i = 0; i < 20000 && !world.game.over; i++) {
         drawn.engine.step(1);
         const rows = placesAt(world);
-        const now = new Map<string, { offset: THREE.Vector3; hold: THREE.Vector3 }>();
+        const now = new Map<string, { offset: THREE.Vector3; hold: THREE.Vector3; held: boolean }>();
         for (const t of world.things.list) {
           if (t.kind !== "card" || t.where === "away") continue;
           const from = wayFromOf(t);
@@ -566,13 +576,21 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
           const key = `${t.id}|${from.at}`;
           const offset = new THREE.Vector3((row[12]! - base[0]) / share, (row[13]! - base[1]) / share, (row[14]! - base[2]) / share);
           const hold = holds[from.seat as Man].getWorldPosition(new THREE.Vector3());
-          now.set(key, { offset, hold });
+          // Held up over a thing on this tick: drawn no higher than the things there hold it up to.
+          whole.fromArray(row).decompose(seat, turn, size);
+          const held = row[13]! <= heldUpOver(row[12]!, row[14]!, [turn.x, turn.y, turn.z, turn.w], world.things.list) + 1e-6;
+          now.set(key, { offset, hold, held });
           const b = was.get(key);
           if (b) {
             read += 1;
             leavings.add(key);
             men.add(from.seat);
-            const d = offset.distanceTo(b.offset);
+            const across = held || b.held;
+            if (!across) {
+              readWhole += 1;
+              leavingsWhole.add(key);
+            }
+            const d = across ? Math.hypot(offset.x - b.offset.x, offset.z - b.offset.z) : offset.distanceTo(b.offset);
             if (d > offsetMost) {
               offsetMost = d;
               offsetMostAt = `${t.id} at tick ${world.tick}, out of ${from.seat}'s fan since tick ${from.at}`;
@@ -589,9 +607,10 @@ describe("a card of a man goes between his row and his hand over ticks (B528, B7
         for (const [k, v] of now) was.set(k, v);
       }
       console.log(
-        `MEASURED rough, seed ${SEED}, the first ${world.tick} ticks drawn at every tick: ${leavings.size} cards that left a fan on a path (${[...men].sort().join(", ")}), ${read} ticks of them read: the drawn hand's offset changed ${(offsetMost * 1000).toFixed(3)} mm in a tick at the most (${offsetMostAt}); the man's left hold itself went ${(holdMost * 1000).toFixed(1)} mm in a tick at the most meanwhile (${holdMostAt})`,
+        `MEASURED rough, seed ${SEED}, the first ${world.tick} ticks drawn at every tick: ${leavings.size} cards that left a fan on a path (${[...men].sort().join(", ")}), ${read} ticks of them read (${readWhole} in height too, of ${leavingsWhole.size} cards; the others across alone, the card held up over a thing): the drawn hand's offset changed ${(offsetMost * 1000).toFixed(3)} mm in a tick at the most (${offsetMostAt}); the man's left hold itself went ${(holdMost * 1000).toFixed(1)} mm in a tick at the most meanwhile (${holdMostAt})`,
       );
       expect(leavings.size, "cards that left a fan on a path").toBeGreaterThan(10);
+      expect(leavingsWhole.size, "of them, cards read in height too on some tick").toBeGreaterThan(10);
       expect(holdMost, "the hold itself went in a tick while a card was on its way from it").toBeGreaterThan(0.02);
       expect(offsetMost, `the drawn hand's offset changed in a tick: ${offsetMostAt}`).toBeLessThan(0.0005);
       // The same night stepped with nothing drawn, and drawn at those ticks alone (B818, 3).

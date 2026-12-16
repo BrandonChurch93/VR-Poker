@@ -1,0 +1,53 @@
+{
+ "what": "caption-night",
+ "commit": "73a18e35",
+ "mode": "capture",
+ "timed": "the list read",
+ "listRead": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+ "switchedOff": false,
+ "tickHz": 60,
+ "ceilingTicks": 7500,
+ "nights": [
+  {
+   "seed": 1989,
+   "mode": "capture",
+   "timed": "the list read",
+   "linesTimed": 635,
+   "switchedOff": false,
+   "ended": false,
+   "ticks": 7500,
+   "onAtStart": true,
+   "linesSaid": 37,
+   "linesDrawn": 37,
+   "neverDrawn": [],
+   "captionTicks": 4636,
+   "drawnTicks": 4636,
+   "faceBoxTicks": 32,
+   "cardsBoxTicks": 59,
+   "faults": {
+    "over the player's cards": {
+     "ticks": 59,
+     "first": {
+      "tick": 7325,
+      "lineId": "E2.04"
+     },
+     "deepestDegrees": 7.03
+    }
+   },
+   "lateTicks": 1,
+   "earlyTicks": 0,
+   "staysTicks": 0,
+   "leavesEarlyTicks": 0,
+   "outOfStep": {
+    "late": {
+     "lineId": "E1.01",
+     "tick": 7
+    }
+   },
+   "wallSeconds": 5,
+   "threw": null,
+   "ok": false,
+   "line": "FAIL  seed 1989, capture, the list read: the night did NOT end in 7,500 ticks; captions on at the start; 37 of 37 lines said had a drawn caption; 4,636 of 4,636 caption-ticks drawn (0 with no free place); over the player's cards in 59 ticks (first at tick 7325, E2.04; by at most 7.0 degrees); measures, not faults: over the rectangle of a man's whole face box, corners and all, in 32 ticks; over the one box around all the player's cards, air and all, in 59 ticks; against the voice (owed from the tick the line's first word starts in its file) or the silent timing: on at most 1 ticks late (E1.01, tick 7) and 0 early, off at most 0 ticks after the end and 0 before it"
+  }
+ ]
+}

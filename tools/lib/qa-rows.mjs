@@ -13,7 +13,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSy
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { emulatorEvidence, CONTROLLERS_LACK, SEAT_LACK } from "./qa-emulator.mjs";
-import { pageEvidence, rowOf, PAGE_ROWS, MODES_LACK, SLOW_LACK } from "./qa-page.mjs";
+import { pageEvidence, rowOf, PAGE_ROWS, MODES_LACK, SLOW_LACK, COMFORT_LACK } from "./qa-page.mjs";
 import { visitorEvidence, CLIP_LACK, STATE_LACK } from "./qa-visitor.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -45,7 +45,7 @@ export const ROWS = [
   { n: 18, path: "The review menu", gate: [/README\.md` lists every review parameter/, /every event it names plays from an address/], tests: ["tests/engine.test.ts"], lacks: ["each README example opened in a browser, and a bad value's console note read there"] },
   { n: 19, path: "`?mode=probe` and `?mode=face`", gate: [], tests: ["tests/ui.faceview.test.ts"], lacks: [MODES_LACK] },
   { n: 20, path: "Loading", gate: [], tests: ["tests/page.defer-load.test.ts", "tests/livesound.loader.test.ts", "tests/talk.startreading.test.ts"], lacks: [SLOW_LACK] },
-  { n: 21, path: "Comfort", gate: [/game in a real headset/], tests: [], lacks: ["frame runs of the fireball, the flare and the lamp", "a check that nothing moves the player or the horizon"] },
+  { n: 21, path: "Comfort", gate: [/game in a real headset/], tests: [], lacks: [COMFORT_LACK] },
   { n: 22, path: "Words", gate: [], tests: ["tests/ui.words3d.test.ts", "tests/ui.lettering.test.ts"], lacks: ["a sheet of frames from a whole night", "the reading test of row 13"] },
 ];
 

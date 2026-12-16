@@ -66,7 +66,7 @@ const ROWS: [string, number, number][] = [
 
 describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
   it(
-    "with the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead), and the hands' own step takes over 2.0 ms on no tick of a carry past the bound: the mouse's hand sending a stack and the keys, and the made-up player on seeds 1987, 2, 5 and 9",
+    "with the bound's flag on, no tick calls the table's play of a thing let go (restOf, letGoAhead) and none calls the port's freePlace from the hands, on a carry past the bound (the milliseconds are printed, B8045): the mouse's hand sending a stack and the keys, and the made-up player on seeds 1987, 2, 5 and 9",
     { timeout: 600_000 },
     async () => {
       const read = await readTheList();
@@ -427,21 +427,15 @@ describe("the last stroke and the table's play (the lead's B1732, 3)", () => {
           "runs in which the hands call the port's freePlace on a tick",
         )
         .toEqual([]);
-      for (const c of callRows)
-        for (const by of c.by)
-          expect
-            .soft(
-              by.least,
-              `the port's ${c.name}: its worst single call inside a tick, the least of ${READS} reads (${by.each.map(f2).join(", ")}), ms (${by.run})`,
-            )
-            .toBeLessThanOrEqual(TICK_MS);
-      for (const s of reads)
-        expect
-          .soft(
-            least(s.reads.map((r) => r.own)),
-            `${s.run}: the hands' own step, its worst tick, the least of ${READS} reads (${s.reads.map((r) => `${f2(r.own)} at tick ${r.ownTick}`).join(", ")}), ms`,
-          )
-          .toBeLessThanOrEqual(TICK_MS);
+      // WALL TIME BINDS NOTHING HERE (the lead's B8045, Dec 15, 2026: "Eliminate wall-time pass/fail from
+      // stroke-calls, retain per-tick functional assertions"; kit/05-ARCHITECTURE.md, Tests: a test asserts by
+      // ticks, seconds are printed as measures). What still binds, on every tick: no call of the table's play of a
+      // thing let go, and no call of the port's freePlace from the hands. The milliseconds are printed as measures.
+      const overCalls = callRows.flatMap((c) => c.by.filter((by) => by.least > TICK_MS).map((by) => `${c.name} ${f2(by.least)} ms (${by.run})`));
+      const overOwn = reads.filter((s) => least(s.reads.map((r) => r.own)) > TICK_MS).map((s) => `${s.run} ${f2(least(s.reads.map((r) => r.own)))} ms`);
+      console.log(
+        `[stroke-calls] measures over ${TICK_MS} ms, the least of ${READS} reads (printed, binds nothing; B8045): calls of the port: ${overCalls.join(", ") || "none"}; the hands' own step: ${overOwn.join(", ") || "none"}`,
+      );
     },
   );
 });

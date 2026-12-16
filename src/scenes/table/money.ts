@@ -10,11 +10,12 @@ import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
 import { footprintOf, gapBetween } from "./landing";
-import { kindOf, qLying } from "./kinds";
-import { isLow, layAt, makeThing } from "./things";
+import { kindOf, qLying, yawOf } from "./kinds";
+import { isLow, layAt, makeThing, stacksMeet } from "./things";
 import { holdPointOf, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
+import { HEAP, HEAP_PLACES, HEAP_SEARCH, KEYS_PLACE, NO_KEYS_PLACE, inHeapRoom, rankingCardOutline, restsOn, searchedPlace, stackOutline, type HeapPiece } from "./potheap";
 
 const game = config.game;
 
@@ -29,6 +30,17 @@ export const moneySpotOf = (t: Thing): MoneySpot => t.data.spot as MoneySpot;
 export const moneyOf = (things: ThingsSlice, seat: SeatName): Thing[] => things.list.filter((t) => isMoney(t) && t.owner === seat && moneySpotOf(t) === "pile");
 export const potOf = (things: ThingsSlice): Thing[] => things.list.filter((t) => isMoney(t) && moneySpotOf(t) === "pot");
 export const worthOf = (list: readonly Thing[]): number => list.reduce((sum, t) => sum + stacksWorth(t), 0);
+
+/**
+ * The order a heap is taken apart in: a piece comes before every piece it lies on. One on its way lies on all
+ * that lie, a later one on an earlier; of those that lie, the higher first. Fewer than all the pot's pieces
+ * chosen in this order leave none over a gap. MEASURED before it, night.first seed 5: the one stack slid back
+ * at tick 48064 was the floor's, chosen by its id, and three lay on over its place, the lowest 6 mm up.
+ */
+export const fromTheTop = (a: Thing, b: Thing): number => {
+  const lands = (t: Thing): number => (t.data.path === true ? Number(t.data.pathT0) + Number(t.data.pathFly) + Number(t.data.pathSlide) : -1);
+  return lands(b) - lands(a) || b.p[1] - a.p[1];
+};
 
 /** True when a place is past the line: nearer the table's centre than the stitched ring. The same rule for every seat. */
 export const isPastTheLine = (at: Flat): boolean => hyp2(at[0], at[1]) < LINE.radius;
@@ -48,8 +60,12 @@ export const isPastLineOf = (seat: SeatName, at: Flat): boolean => {
 
 const STACK = kindOf("stack");
 const ROLL = kindOf("roll");
-/** How far from a pile's own spot the next stack may lie, so a pile looks set down by a hand and not ruled. */
-const PILE_SCATTER_M = 0.004;
+/**
+ * How far from a pile's own spot the next stack may lie, any way, so a pile looks set down by a hand and not
+ * ruled. 3 mm in a round (Dec 15, 2026; before, 4 mm each way, 5.7 at the corners): the player's two piles
+ * have 7 mm of room about them between his keys, his cards, his roll and the felt's edge (layout.ts).
+ */
+const PILE_SCATTER_M = 0.003;
 
 /** The spot of a seat's pile where the next stack goes: the lower of T's two. */
 const nextPile = (things: ThingsSlice, seat: SeatName): number => {
@@ -75,10 +91,58 @@ const nextPile = (things: ThingsSlice, seat: SeatName): number => {
 const HALF_TURN: Record<SeatName, number> = { You: Math.PI, Sal: 0, Vince: 0, Donnie: 0 };
 /** The turn of a seat's pile as its stacks are laid: T's turn of the spot and the half turn above. Given in two places: the piles here, and a stack's home (queries.ts, homeOf). */
 export const pileTurnOf = (seat: SeatName, pile: number): number => moneySpots(seat).stacks[pile].yaw + HALF_TURN[seat];
+/** The four corners of a stack lying at a spot, seen from above (the kind's box, turned as `qLying` turns it). */
+const cornersAt = (at: Flat, yaw: number): Flat[] => {
+  const c = Math.cos(yaw);
+  const s = Math.sin(yaw);
+  const hx = STACK.size[0] / 2;
+  const hz = STACK.size[2] / 2;
+  return [[hx, hz], [hx, -hz], [-hx, -hz], [-hx, hz]].map(([x, z]) => [at[0] + x * c + z * s, at[1] - x * s + z * c] as Flat);
+};
+/**
+ * THE WAY A SEAT'S TWO PILES ARE APART (the lead's B8025 item 4 (i), Dec 15, 2026: no pile stands in another).
+ * Of the four sides of the two spots' outlines, the one across which the two lie furthest apart: its way out,
+ * from pile 0 to pile 1, and the gap across it, metres (under 0: the spots' outlines meet). A stack's scatter
+ * about its spot never goes against this way (`pileAt`), so the piles are never nearer than the spots are,
+ * but for the stack's own small turn. MEASURED before, T's spots as read (tests/table.pilesapart, night.first
+ * seed 2): 112 pairs of stacks of one seat at rest in one another, at every seat, from the first tick on.
+ */
+export const pilesApart = (seat: SeatName): { way: Flat; gapM: number } => {
+  const spots = moneySpots(seat).stacks;
+  const a = cornersAt(spots[0].at, spots[0].yaw);
+  const b = cornersAt(spots[1].at, spots[1].yaw);
+  let best: { way: Flat; gapM: number } = { way: [0, 0], gapM: -Infinity };
+  for (const poly of [a, b]) {
+    for (let i = 0; i < 2; i++) {
+      const ex = poly[i + 1][0] - poly[i][0];
+      const ez = poly[i + 1][1] - poly[i][1];
+      const len = hyp2(ex, ez);
+      for (const sign of [1, -1]) {
+        const way: Flat = [(sign * ez) / len, (-sign * ex) / len];
+        const gapM = Math.min(...b.map((p) => p[0] * way[0] + p[1] * way[1])) - Math.max(...a.map((p) => p[0] * way[0] + p[1] * way[1]));
+        if (gapM > best.gapM) best = { way, gapM };
+      }
+    }
+  }
+  return best;
+};
 const pileAt = (seat: SeatName, pile: number, n: number): { at: Flat; yaw: number } => {
   const spot = moneySpots(seat).stacks[pile];
-  const dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
-  const dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
+  let dx = (valueAt(config.seed, pile, n, 1) - 0.5) * 2 * PILE_SCATTER_M;
+  let dz = (valueAt(config.seed, pile, n, 2) - 0.5) * 2 * PILE_SCATTER_M;
+  // No further than PILE_SCATTER_M any way (a round scatter, not a square one: the corners were 5.7 mm out).
+  const out = hyp2(dx, dz);
+  if (out > PILE_SCATTER_M) {
+    dx *= PILE_SCATTER_M / out;
+    dz *= PILE_SCATTER_M / out;
+  }
+  // The scatter never goes towards the seat's other pile: its part along the piles' parting way is turned round.
+  const { way } = pilesApart(seat);
+  const along = (dx * way[0] + dz * way[1]) * (pile === 0 ? 1 : -1);
+  if (along > 0) {
+    dx -= 2 * along * way[0] * (pile === 0 ? 1 : -1);
+    dz -= 2 * along * way[1] * (pile === 0 ? 1 : -1);
+  }
   return { at: [spot.at[0] + dx, spot.at[1] + dz], yaw: pileTurnOf(seat, pile) + (valueAt(config.seed, pile, n, 3) - 0.5) * 0.08 };
 };
 
@@ -105,11 +169,17 @@ export const makeMoney = (things: ThingsSlice, seat: SeatName, stacks: number, r
   }
 };
 
-/** Where the n-th thing in the pot lies: a loose heap inside T's pale disc, the same from the same seed. */
+/**
+ * THE POT'S PLACES ARE THE HEAP'S ROW (the lead's B8037 item 4, Dec 15, 2026; potheap.ts has the rules and
+ * pot-heap.json the row). Before (B8025 item 4 (i)) the pot was four squared piles round the middle, a piece
+ * on what lay under its MIDDLE: 0 pairs in one another, and the lead on the picture: "four squared piles read
+ * tidier than T, whose pot is a loose heap". Now a pot stack rests on the highest pot stack its OUTLINE lies
+ * over (things.ts, `stacksMeet`), so the n-th piece may lie anywhere across the ones before it: the n-th place
+ * of the row, the same on every night; after the row's last place the first again, on top.
+ */
 export const potPlace = (n: number): { at: Flat; yaw: number } => {
-  const angle = n * 2.399963 + valueAt(config.seed, n, 11) * 0.6;
-  const radius = Math.min(LINE.potDiscRadius - STACK.size[2] / 2, 0.018 * Math.sqrt(n));
-  return { at: [Math.cos(angle) * radius, Math.sin(angle) * radius], yaw: valueAt(config.seed, n, 12) * Math.PI * 2 };
+  const place = HEAP_PLACES[Math.max(0, Math.floor(Number.isFinite(n) ? n : 0)) % HEAP_PLACES.length]!;
+  return { at: [place.at[0], place.at[1]], yaw: place.yaw };
 };
 
 /** New stacks for a seat, brought into the world through its own hand (a man pulls out more money; Sal breaks a roll). */
@@ -159,8 +229,6 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
 
 /** A piece of the pot lies at a heap place, or is on its way to one, when it is this near the place across the felt. */
 const HEAP_AT_M = 1e-6;
-/** How many heap places past the n-th are read for a free one. */
-const HEAP_TRIES = 96;
 /**
  * THE HEAP PLACE A PIECE GOES TO (the lead's B1829 (1), Dec 6, 2026: "toPot and potPlace take heap places that
  * are free of what lies in the player's ring"). The n-th place of the heap (potPlace), as before, when what the
@@ -195,11 +263,15 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
   const notTheHeaps: Flat[][] = [];
   const lows: Flat[][] = [];
   const heapAt: Flat[] = [];
-  let places: Flat[] | null = null;
-  const placeOfHeap = (x: number, z: number): boolean => {
-    if (!places) places = Array.from({ length: n + HEAP_TRIES + 1 }, (_, k) => potPlace(k).at);
-    return places.some((at) => hyp2(x - at[0], z - at[1]) <= HEAP_AT_M);
-  };
+  // The stacks of the heap as the pot's rule reads them (potheap.ts): those that lie, as they lie; then those
+  // on their way, each at its way's end over what is there before it.
+  const lying: HeapPiece[] = [];
+  const coming: Thing[] = [];
+  const stackHigh = kindOf("stack").size[1];
+  /** Things of the heap that are no stack and lie in the stacks' room (not the keys at their own place). */
+  let others = 0;
+  const atKeysPlace = (x: number, z: number): boolean => hyp2(x - KEYS_PLACE.at[0], z - KEYS_PLACE.at[1]) <= HEAP_AT_M;
+  const placeOfHeap = (x: number, z: number): boolean => HEAP_PLACES.some((place) => hyp2(x - place.at[0], z - place.at[1]) <= HEAP_AT_M);
   for (const g of things.list) {
     if (!g || g === t || g.kind === "card" || g.heldBy !== null) continue;
     // The ranking card and the house card lie flat and low: no place is taken where the piece would lie nearer
@@ -211,18 +283,33 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
     const ofPot = isMoney(g) && moneySpotOf(g) === "pot";
     // on its way (in the air or on the felt): a piece of the heap holds the place it goes to
     if (g.data.path === true) {
-      if (ofPot && Number.isFinite(Number(g.data.toX)) && Number.isFinite(Number(g.data.toZ))) heapAt.push([Number(g.data.toX), Number(g.data.toZ)]);
+      if (ofPot && Number.isFinite(Number(g.data.toX)) && Number.isFinite(Number(g.data.toZ))) {
+        heapAt.push([Number(g.data.toX), Number(g.data.toZ)]);
+        if (g.kind === "stack") coming.push(g);
+        else if (t.kind === "stack") {
+          notTheHeaps.push(footprintOf({ ...g, p: [Number(g.data.toX), g.p[1], Number(g.data.toZ)], q: qLying(Number.isFinite(Number(g.data.toYaw)) ? Number(g.data.toYaw) : 0) }));
+          if (!atKeysPlace(Number(g.data.toX), Number(g.data.toZ))) others++;
+        }
+      }
       continue;
     }
     if (g.where !== "table") continue;
-    if (ofPot && placeOfHeap(g.p[0], g.p[2])) {
+    if (ofPot && (placeOfHeap(g.p[0], g.p[2]) || hyp2(g.p[0] - Number(g.data.heapX), g.p[2] - Number(g.data.heapZ)) <= HEAP_AT_M)) {
       heapAt.push([g.p[0], g.p[2]]);
+      // what is in the heap and is no stack (a roll, loose bills, the keys with no place of their own): a stack is laid clear of it
+      if (g.kind !== "stack" && t.kind === "stack") {
+        notTheHeaps.push(footprintOf(g));
+        if (!atKeysPlace(g.p[0], g.p[2])) others++;
+      }
+      if (g.kind === "stack") {
+        const bottom = g.p[1] - stackHigh / 2 - TABLE.feltY;
+        lying.push({ poly: footprintOf(g), at: [g.p[0], g.p[2]], yaw: yawOf(g.q), bottom, top: bottom + stackHigh });
+      }
       continue;
     }
     const outline = footprintOf(g);
     if (isPastTheLine([g.p[0], g.p[2]]) || outline.some((c) => isPastTheLine(c))) notTheHeaps.push(outline);
   }
-  if (notTheHeaps.length === 0 && lows.length === 0) return first;
   const outlineAt = (place: { at: Flat; yaw: number }): Flat[] => footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
   const offTheCards = (outline: Flat[]): boolean => {
     for (const other of lows) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
@@ -233,29 +320,155 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
     for (const other of notTheHeaps) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
     return offTheCards(outline);
   };
+  // THE KEYS STAKED HAVE A PLACE OF THEIR OWN (B8037 item 4): the floor's fourth quarter (potheap.ts). No stack's
+  // place of the row comes near it, so the heap is laid as it is with the keys there or not. Before, the keys
+  // took the heap's n-th place and their outline barred most of the places after it. Not free (a thing of the
+  // player's lies there, or a stack of the pot lies or lands in its round): a heap place as before.
+  if (t.kind === "keys" && KEYS_PLACE.kept && free(KEYS_PLACE)) {
+    const round = outlineAt(KEYS_PLACE);
+    let clear = true;
+    for (const g of lying) if (gapBetween(round, g.poly) <= 0) clear = false;
+    for (const g of coming) if (gapBetween(round, stackOutline([Number(g.data.toX), Number(g.data.toZ)], Number.isFinite(Number(g.data.toYaw)) ? Number(g.data.toYaw) : 0)) <= 0) clear = false;
+    if (clear) return { at: [KEYS_PLACE.at[0], KEYS_PLACE.at[1]], yaw: KEYS_PLACE.yaw };
+  }
   // A place a piece went on to is held: the next piece's n-th place may be that one.
   const held = (place: { at: Flat }): boolean => heapAt.some((at) => hyp2(place.at[0] - at[0], place.at[1] - at[1]) <= HEAP_AT_M);
-  if (!held(first) && free(first)) return first;
-  for (let k = n + 1; k <= n + HEAP_TRIES; k++) {
-    const place = potPlace(k);
-    if (!held(place) && free(place)) return place;
+  // A STACK IS SENT WHERE IT WILL REST WELL ON WHAT IS THERE (potheap.ts, `restsOn`: on the felt clear of every
+  // piece, or carried by the pieces right under it, its middle over one). With the row laid in its order that
+  // is the n-th place; it is some other when a piece went on past a thing of the player's, or the pot was
+  // pulled apart in part and filled again: the pot's rule alone would then lay a piece on a corner.
+  const pieces: HeapPiece[] = lying;
+  if (t.kind === "stack") {
+    coming.sort((a, b) => Number(a.data.pathT0) + Number(a.data.pathFly) + Number(a.data.pathSlide) - (Number(b.data.pathT0) + Number(b.data.pathFly) + Number(b.data.pathSlide)));
+    for (const g of coming) {
+      const at: Flat = [Number(g.data.toX), Number(g.data.toZ)];
+      const yaw = Number.isFinite(Number(g.data.toYaw)) ? Number(g.data.toYaw) : 0;
+      const poly = stackOutline(at, yaw);
+      const bottom = restsOn(poly, at, pieces).bottom;
+      pieces.push({ poly, at, yaw, bottom, top: bottom + stackHigh });
+    }
+  }
+  /** How high over the felt a stack laid at the place would rest; Infinity where it would not rest well. */
+  const restsAt = (place: { at: Flat; yaw: number }): number => {
+    if (t.kind !== "stack") return 0;
+    const rests = restsOn(stackOutline(place.at, place.yaw), place.at, pieces);
+    return rests.ok ? rests.bottom : Infinity;
+  };
+  const restsWell = (place: { at: Flat; yaw: number }): boolean => restsAt(place) < Infinity;
+  const count = HEAP_PLACES.length;
+  if (t.kind === "stack") {
+    // THE ROW WHOLE, OR LOOSE PILES. While the heap's stacks are the row's first pieces and no more, the next
+    // takes the row's next place: the made heap, each piece across those under it. Where that place does not
+    // serve, and from then on (a thing of the player's lies in the ring; the pot was pulled apart in part and
+    // filled again), a stack takes THE LOWEST of: the felt where it is free in the heap's room, and squarely
+    // on a piece that has none over it. MEASURED with the row's next free place instead (tests/table.potfree,
+    // a stack of the player's at (0, 0.09) barring 23 of the 48 places): the men's 15 stacks stood on 14
+    // levels, one tower, each across the one under it; a piece laid across covers its neighbours' tops and
+    // every piece after it goes on it.
+    const m = pieces.length;
+    const per: number[] = [];
+    for (let i = 0; i < count; i++) per.push(0);
+    let whole = others === 0;
+    for (const g of pieces) {
+      const i = HEAP_PLACES.findIndex((place) => hyp2(g.at[0] - place.at[0], g.at[1] - place.at[1]) <= HEAP_AT_M);
+      if (i < 0) whole = false;
+      else per[i]!++;
+    }
+    for (let i = 0; i < count && whole; i++) if (per[i] !== Math.floor(m / count) + (i < m % count ? 1 : 0)) whole = false;
+    const next = HEAP_PLACES[m % count]!;
+    if (whole && free(next) && restsWell(next)) return next;
+    let lowest: { at: Flat; yaw: number } | null = null;
+    let lowestAt = Infinity;
+    const card = rankingCardOutline();
+    // The keys' own place is kept clear by the MADE row. Off the row a stack may lie in that quarter: the keys
+    // are staked on an empty pot, and where they lie they bar the place themselves (`free`). MEASURED with the
+    // quarter kept from the search too (tests/table.potfree, his stack at (0.11, 0.045)): 15 stacks, one tower.
+    // the felt: the row's own places first (each a place and a turn of the made heap), then places looked for
+    for (let j = 0; j < count + HEAP_SEARCH.samples && lowestAt > HEAP.sameM; j++) {
+      const place = j < count ? HEAP_PLACES[j]! : searchedPlace(j - count);
+      if (!inHeapRoom(stackOutline(place.at, place.yaw), place.at, card, NO_KEYS_PLACE) || !free(place)) continue;
+      if (restsAt(place) > HEAP.sameM) continue;
+      lowest = place;
+      lowestAt = 0;
+    }
+    // squarely on a piece: the lowest such
+    for (const g of pieces) {
+      if (g.top >= lowestAt - HEAP.sameM) continue;
+      const place = { at: g.at, yaw: g.yaw };
+      if (!free(place)) continue;
+      const bottom = restsAt(place);
+      if (bottom < lowestAt - HEAP.sameM) {
+        lowest = place;
+        lowestAt = bottom;
+      }
+    }
+    if (lowest) return lowest;
+  }
+  if (!held(first) && free(first) && restsWell(first)) return first;
+  // The next place of the row after the n-th that is free, that no piece holds and where it rests well; when
+  // every place is held (the row is full), the first held one it rests well on.
+  for (let k = 1; k < count; k++) {
+    const place = potPlace(n + k);
+    if (!held(place) && free(place) && restsWell(place)) return place;
+  }
+  for (let k = 0; k < count; k++) {
+    const place = k === 0 ? first : potPlace(n + k);
+    if (free(place) && restsWell(place)) return place;
   }
   // None is free of what the heap did not lay: the first that no piece holds and that is clear of the two cards.
-  for (let k = n; k <= n + HEAP_TRIES; k++) {
-    const place = k === n ? first : potPlace(k);
+  for (let k = 0; k < count; k++) {
+    const place = k === 0 ? first : potPlace(n + k);
+    if (!held(place) && offTheCards(outlineAt(place)) && restsWell(place)) return place;
+  }
+  for (let k = 0; k < count; k++) {
+    const place = k === 0 ? first : potPlace(n + k);
     if (!held(place) && offTheCards(outlineAt(place))) return place;
   }
   return first;
+};
+
+/**
+ * THE HEAP IS LAID IN THE ORDER IT IS SENT (the table's first builder, Dec 15, 2026, for the lead's B8037 item
+ * 4). How many ticks later a stack's way to the pot must end so that every pot stack on its way whose outline,
+ * where it will lie, meets its own has landed before it: those were sent before it and the row lays it ON
+ * them. Without it a stack sent later may land first: one that slides the whole way (the last of a pile) takes
+ * 96 ticks a metre, one thrown 30 ticks up to 470 mm, and the stacks of one bet start 3 ticks apart. MEASURED
+ * without, the men's 45 stacks of tests/table.potheap: the row's piece 39 landed before piece 38, lay on a
+ * corner (0.07 of it carried), and 38 then landed on it, two levels up.
+ */
+export const lateForTheHeap = (things: ThingsSlice, t: Thing): number => {
+  if (t.kind !== "stack" || t.data.path !== true) return 0;
+  const end = Number(t.data.pathT0) + Number(t.data.pathFly) + Number(t.data.pathSlide);
+  if (!Number.isFinite(end)) return 0;
+  let late = 0;
+  for (const g of things.list) {
+    if (!g || g === t || g.kind !== "stack" || g.data.path !== true || g.data.spot !== "pot" || g.heldBy !== null) continue;
+    const gEnd = Number(g.data.pathT0) + Number(g.data.pathFly) + Number(g.data.pathSlide);
+    if (!Number.isFinite(gEnd) || gEnd < end - late) continue;
+    if (!stacksMeet(Number(t.data.toX), Number(t.data.toZ), Number(t.data.toYaw), Number(g.data.toX), Number(g.data.toZ), Number(g.data.toYaw))) continue;
+    late = Math.max(late, gEnd + 1 - end);
+  }
+  return late;
 };
 
 /** One piece of money becomes the pot's and goes to its place in the middle. */
 export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0, by?: MoveBy) => {
   const n = potOf(things).length;
   const place = freePotPlace(things, t, n);
+  const was = t.where;
+  // where the heap sent it: lying there it is a piece of the heap, one the next may rest on (`freePotPlace`)
+  t.data.heapX = place.at[0];
+  t.data.heapZ = place.at[1];
   t.data.spot = "pot";
   t.data.pile = -1;
   t.owner = null;
   startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true, delayTicks, ...(by ? { by } : {}) });
+  // The heap is laid in the order it is sent (`lateForTheHeap`): the same way, started that many ticks later.
+  const late = lateForTheHeap(things, t);
+  if (late > 0) {
+    t.where = was;
+    startPath(t, place.at, qLying(place.yaw), tick, clock, { slideOnly: true, delayTicks: delayTicks + late, ...(by ? { by } : {}) });
+  }
 };
 
 /** Money of the player's that lies past the line becomes the pot's where it lies (the game has taken the move). */
@@ -281,8 +494,8 @@ export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick:
   const went: Thing[] = [];
   // Where each chosen piece goes; they are sent after the loop, the highest first (see there).
   const sends: { t: Thing; to: [number, number]; q: Quat }[] = [];
-  // Rolls first while they fit, then stacks: the nearest to the seat first, so the heap is pulled apart from his side.
-  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || (a.id < b.id ? -1 : 1));
+  // Rolls first while they fit, then stacks from the heap's top down (`fromTheTop`): none is taken from under one that stays.
+  const pot = potOf(things).sort((a, b) => stacksWorth(b) - stacksWorth(a) || fromTheTop(a, b) || (a.id < b.id ? -1 : 1));
   for (const t of pot) {
     const worth = stacksWorth(t);
     if (worth > left) continue;
