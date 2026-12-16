@@ -12,7 +12,7 @@ import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { hyp2, hyp3 } from "./hyp";
 import { kindOf, qLying } from "./kinds";
-import { groundAt, halfOf, tipped } from "./things";
+import { groundAt, halfOf, stacksMeet, tipped } from "./things";
 import type { ManName } from "../../game/events";
 import { STEPS, aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
@@ -61,6 +61,12 @@ const aloneAt = (t: Readonly<Thing>, move: Readonly<HandMove>): number => {
   const known = Number(t.data.mvKnown);
   if (!(known > move.first) || (t.kind !== "stack" && t.kind !== "roll")) return known;
   const starts = fin(t.data.pathT0, 0);
+  // A broken roll's piece that waited for his action in his queue (handsteps.ts, `mvQueued`) had its world's way
+  // put off a tick for every tick it waited (rollways.ts, holdRollWaysWhileQueued): `starts - move.first` holds
+  // the whole wait, and added to `known` it drew the piece standing for as long again after the world sent it
+  // (MEASURED, tests/table.rollqueue 8, CONSTRUCTED: cancelled +100, the world's roll away +143, drawn standing
+  // at the player's place to +201 and then gone with no way drawn). It goes alone from the world's own start.
+  if (typeof t.data.mvQueued === "number") return Math.max(known, starts);
   return starts > move.first ? known + (starts - move.first) : known;
 };
 
@@ -909,7 +915,7 @@ const overLyingCards = (list: readonly Thing[], t: Thing, p: Vec3, q: Quat): num
   }
   return need;
 };
-const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove | null => {
+const onMoveOf = (world: Readonly<World>, t: Thing, tick: number, memo?: Map<string, DrawnOnMove | null>, bare = false): DrawnOnMove | null => {
   const list = world.things.list;
   // His action for the move is not written yet (a puppet step at most): at a seat with a giver the thing waits where it lay.
   const waits = t.heldBy === null ? waitingForHisAction(t) : null;
@@ -1009,17 +1015,102 @@ const onMoveOf = (world: Readonly<World>, t: Thing, tick: number): DrawnOnMove |
   // three were drawn at 777.0 mm, stack.You.10 and stack.You.11 0 to 1 mm apart for 4 ticks, one whole in the
   // other (6.0 mm deep), stack.You.13 12 and 23 mm from each for 2. Now, while its outline is over the stack
   // it lay on (`pileMateUnder`, as that one is drawn on the tick), it is no lower than on its top.
+  // AND OVER A LOWER ONE OF ITS PILE THAT IT COMES TO LIE ON (the men's builder's run of 8:04 AM MT Dec 16, his
+  // 44302cbb2d joined; mine on the join, BYHANDS=1 SEED=2, the extra sent 11619): the pile was You.10, You.11, a
+  // stack the pot took, You.9; You.9 lay on none of the two below it that came back, so only You.11 was asked;
+  // it lands on You.10, 4 mm from it, and was drawn 0.6 mm in it for 1 tick while both went (+62). Now every
+  // lower stack of its pile whose landing its own landing lies over is asked as the one it lay on is.
   if (onWay && t.kind === "stack" && move.kind === "take_back") {
-    const under = pileMateUnder(list, t);
-    const was = under ? drawnOnMove(world, under, tick) : null;
-    if (under) {
+    for (const under of pileMatesUnder(list, t)) {
+      const was = drawnOnMove(world, under, tick);
       const g: Readonly<Thing> = was ? { ...under, p: was.p, q: was.q } : under;
       if (meets(at.p[0], at.p[2], yawOnWay, g, 0, kindOf(t.kind).size)) at.p[1] = Math.max(at.p[1], g.p[1] + halfOf(under) + halfOf(t));
+    }
+  }
+  // THE CHANGE OF A ROLL STAYS A PILLAR WHILE ITS STACKS ARE OVER ONE ANOTHER (the lead's B8748, Dec 16, 2026: "line
+  // up the final physical handover on the pushed roll"). The stacks of one change leave the dealer's hand on one
+  // tick from one place, a pillar in his grip (nth 0 the lowest), and each went on at the height its own way
+  // asks: from one place they asked the same. MEASURED before, with the men's 889fdf2a9f joined
+  // (tests/table.awardride, BYHANDS=1 SEED=5, the roll broken on tick 21476, his let go +46): stack.You.16 and
+  // stack.You.18 were drawn 0 mm apart, one whole in the other (6.0 mm deep), from +48 to +60; stack.You.15 and
+  // stack.You.17 1 to 4 mm apart, 6.0 mm deep, +48 to +58; 14 ticks in all; tests/table.rollbreak case 2 with a
+  // made giver: 34 stack-pair ticks. Now one that goes on is no lower than on the top of every lower one of its
+  // change (a lower nth) whose outline it is over on that tick, as that one is drawn. Two that land on one pile
+  // land in that order (bringStacks: a later one is made higher), so none is drawn through another to land.
+  // THE ONE THAT LEAVES THE PILLAR FOR THE POT (the top one: money.ts, a bet out of the change takes the top) comes
+  // down sooner than the four under it, which go on over it to the player's piles. Held over them only while it
+  // is over them it fell to its own way in one tick when it had parted from them: MEASURED,
+  // tests/table.rollbreak case 2, stack.You.19 at +55: 82.0 mm from the tick before (the bar is 60). So what it
+  // was held up by is given back over the ticks after, no more in a tick than leaves its whole step under
+  // `OVER.stepM` (`CHANGE_FALL`). Read tick by tick from its let go: a way of some 16 ticks, once a roll.
+  if (at.part === "goes" && t.kind === "stack" && move.kind === "change_out" && !bare) {
+    const mates = changeMatesUnder(list, t);
+    if (mates.length > 0) {
+      const seen = memo ?? new Map<string, DrawnOnMove | null>();
+      const size = kindOf(t.kind).size;
+      const upBy = (p: Vec3, yaw: number, k: number): number => {
+        let up = 0;
+        for (const under of mates) {
+          const was = drawnSeen(world, under, k, seen);
+          if (was && was.hidden) continue;
+          const g: Readonly<Thing> = was ? { ...under, p: was.p, q: was.q } : under;
+          if (meets(p[0], p[2], yaw, g, 0, size)) up = Math.max(up, g.p[1] + halfOf(under) + halfOf(t) - p[1]);
+        }
+        return up;
+      };
+      let up = upBy(at.p, yawOnWay, tick);
+      if (t.data.spot !== "pile") {
+        // What it was held up by on the ticks before, less what it may have come down since.
+        let held = 0;
+        let before: Vec3 | null = null;
+        for (let k = hadIt + 1; k <= tick; k++) {
+          const own = k === tick ? { p: at.p, yaw: yawOnWay } : bareAt(world, t, k, seen);
+          if (!own) { held = 0; before = null; continue; }
+          const across = before ? hyp2(own.p[0] - before[0], own.p[2] - before[2]) : 0;
+          const down = before ? Math.max(0, before[1] - own.p[1]) : 0;
+          const give = across < CHANGE_FALL.stepM ? Math.max(0, Math.sqrt(CHANGE_FALL.stepM * CHANGE_FALL.stepM - across * across) - down) : 0;
+          held = Math.max(k === tick ? up : upBy(own.p, own.yaw, k), held - give);
+          before = [own.p[0], own.p[1], own.p[2]];
+        }
+        up = Math.max(up, held);
+      }
+      if (up > 0) at.p[1] += up;
     }
   }
   if (onWay && at.p[1] > flat) return { p: at.p, q, part: at.part, hidden: false, lift: at.p[1] - flat };
   return { p: at.p, q, part: at.part, hidden: notOutYet(t) && at.part === "stands" };
 };
+/** The longest whole step of a stack of a change that comes down from over its mates: under `OVER.stepM`. */
+export const CHANGE_FALL = { stepM: 0.05 } as const;
+/** A thing as it is drawn on a tick, read once in one reading (`seen`). */
+const drawnSeen = (world: Readonly<World>, g: Thing, k: number, seen: Map<string, DrawnOnMove | null>): DrawnOnMove | null => {
+  const key = `${g.id}@${k}`;
+  const had = seen.get(key);
+  if (had !== undefined) return had;
+  const d = onMoveOf(world, g, k, seen) ?? aloneOver(world, g, k);
+  seen.set(key, d);
+  return d;
+};
+/** A stack of a change on tick `k` as its own way has it, not yet held over its mates; null when it does not go on then. */
+const bareAt = (world: Readonly<World>, t: Thing, k: number, seen: Map<string, DrawnOnMove | null>): { p: Vec3; yaw: number } | null => {
+  const d = onMoveOf(world, t, k, seen, true);
+  if (!d || d.part !== "goes" || d.hidden) return null;
+  return { p: d.p, yaw: Math.atan2(-2 * (d.q[0] * d.q[2] - d.q[1] * d.q[3]), 1 - 2 * (d.q[1] * d.q[1] + d.q[2] * d.q[2])) };
+};
+/** The stacks of the same roll's change that were lower than `t` in the dealer's grip (a lower nth), lowest first. */
+const changeMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] =>
+  list
+    .filter(
+      (g) =>
+        !!g &&
+        g !== t &&
+        g.kind === "stack" &&
+        g.data.mvKind === "change_out" &&
+        g.data.mvSeat === t.data.mvSeat &&
+        g.data.mvFirst === t.data.mvFirst &&
+        Number(g.data.mvNth) < Number(t.data.mvNth),
+    )
+    .sort((a2, b2) => Number(a2.data.mvNth) - Number(b2.data.mvNth));
 /** Stacks of one return that lay in one pile: the same man's, the same send, the same place on the felt. */
 const pileMates = (t: Readonly<Thing>, g: Readonly<Thing>): boolean =>
   g !== t &&
@@ -1030,6 +1121,23 @@ const pileMates = (t: Readonly<Thing>, g: Readonly<Thing>): boolean =>
   g.data.mvFirst === t.data.mvFirst &&
   Math.abs(Number(g.data.mvFx) - Number(t.data.mvFx)) < 1e-3 &&
   Math.abs(Number(g.data.mvFz) - Number(t.data.mvFz)) < 1e-3;
+/**
+ * The stacks of its pile that `t` is drawn over on its way back: the one it lay on (`pileMateUnder`), and every
+ * other that lay lower in that pile and that it comes to lie over where they land (their landings' outlines meet).
+ */
+const pileMatesUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing[] => {
+  const direct = pileMateUnder(list, t);
+  if (!direct) return [];
+  const out: Thing[] = [direct];
+  const tx = fin(t.data.toX, t.p[0]);
+  const tz = fin(t.data.toZ, t.p[2]);
+  const tyaw = fin(t.data.toYaw, 0);
+  for (const g of list) {
+    if (!g || g === direct || !pileMates(t, g) || !(Number(g.data.mvFy) < Number(t.data.mvFy) - 1e-6)) continue;
+    if (stacksMeet(tx, tz, tyaw, fin(g.data.toX, g.p[0]), fin(g.data.toZ, g.p[2]), fin(g.data.toYaw, 0))) out.push(g);
+  }
+  return out;
+};
 /** The stack `t` lay on in the pile it goes back from: the highest of its pile mates that lay lower. */
 const pileMateUnder = (list: readonly Thing[], t: Readonly<Thing>): Thing | null => {
   let best: Thing | null = null;

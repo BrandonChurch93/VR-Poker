@@ -14,7 +14,7 @@ import { footprintOf, gapBetween, shapeAt } from "./landing";
 import { kindOf, qAxis, qLying, qMul, qTurn, qUnit, yawOf, type Kind } from "./kinds";
 import { BOWL_SEAT, HAND_FLAT, SIM, type HeadsSaid, clampInRoom, clampVelocity, groundAt, halfOf, HELD_AT_AXIS, HELD_ROUND, heldRound, inItsSeat, nearItsSeat, isFlat, isFree, keepOut, letFly, pileAt, radiusOf, sanitizeEventSpeed, sanitizeSpin, thingById, tipOver, wake } from "./things";
 import { FAN, cardsOf, dropHomeWay, fanCardPose, holdPointOf, homeWayTicks, isCard, pathEnd, pinchOut, poseFan, spotOf, startHomeWay, startPath } from "./cards";
-import { dollarsWorth, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
+import { dollarsWorth, isBrokenRoll, isMoney, isPastLineOf, moneyOf, moneySpotOf, pileTurnOf, potPlace, stacksWorth } from "./money";
 import { moneySpots, pileSpots } from "./layout";
 import { dieSnap } from "./dieface";
 import { SHORT_UNREAD, forgetLetGo, freeBesideStanding, isLetGoThing, letGo, letGoShortAt, sendTo, standingFor } from "./letgo";
@@ -152,6 +152,8 @@ export const grabbable = (things: ThingsSlice, point: Vec3, radius: number = HAN
     if (typeof t.data.takeSince === "number") continue;
     // A broken glass or bottle is no thing to take (things.ts, breakOn; B8053).
     if (t.data.broken === true) continue;
+    // A roll the game has broken is the dealer's from that tick (money.ts, isBrokenRoll; B8733).
+    if (isBrokenRoll(t)) continue;
     const distance = reachTo(t, point);
     if (distance > radius) continue;
     // His row, lying or on its way down from his hand to lie (B1271, 2), is taken as one fan. A card dealt to it, still flying, is not.
@@ -284,7 +286,7 @@ export const hold = (things: ThingsSlice, id: string, side: HandSide, grip: Pose
     return poseFan(things, "You", grip, side).length > 0;
   }
   const t = thingById(things, id);
-  if (!t || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number") return false;
+  if (!t || t.where === "away" || t.where === "man" || typeof t.data.takeSince === "number" || isBrokenRoll(t)) return false;
   if (isCard(t)) {
     if (spotOf(t) === "fan") pinchOut(things, id);
     else if (spotOf(t) === "row" || spotOf(t) === "flying") t.data.spot = "loose";
