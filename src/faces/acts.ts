@@ -40,8 +40,8 @@
 //         the tick a showdown's pot ends (pending push_pot), when a man other than Vince showed two pair or
 //         better and lost, and Vince did not win it.
 //   F1.41 Donnie, "a groan with his head on the table": the 1.2 s from the tick a showdown's pot ends, when he
-//         showed his cards and lost. His face alone: his body leans back as it did; no head goes to the table
-//         (that body is NOT BUILT).
+//         showed his cards and lost. This is his face alone. The one physical reaction belongs to pot_ended
+//         (scenes/donnie/loss.ts); the file never starts or restarts it.
 //   F1.42 Donnie, "a gasp": the 1.2 s from the tick a thrown or dropped thing hits him
 //         (world.men.Donnie.startledAt, written by the men's step). HIT AGAIN IN IT (the lead's B8567): the
 //         gasp he is in is not begun again from nothing. Every hit the world still knows has its own 1.2 s

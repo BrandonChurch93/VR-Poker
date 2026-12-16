@@ -3,6 +3,7 @@
 // The clock lives on the man, never on a renderer or a sound player.
 import type { ManState, Vec3 } from "../../core/world";
 import { gestureFree, stroke } from "./gesture";
+import { LOSS_ARG, lossAt } from "../donnie/loss";
 
 const spans = {
   "H1.06": [12, 4, 14],
@@ -23,7 +24,11 @@ export function stepDip(s: ManState, tick: number, k: number) {
   if (!dip) return;
   if (dip.since == null) {
     if (tick - dip.cue > 32 * k) delete s.dip;
-    else if (gestureFree(s, tick) && !s.args?.length) dip.since = tick;
+    // A physical cue takes priority. Its face and flinch happen immediately;
+    // only its sideways fold waits for the interrupted bend to be upright.
+    // The original cue tick and expiry are retained, including a queued duck.
+    else if (gestureFree(s, tick) && (!s.args?.length || (s.action === "lean back" && s.args[0] === LOSS_ARG)) &&
+        !lossAt(s, tick, k)) dip.since = tick;
     return;
   }
   const [down, low, up] = spans[dip.id];

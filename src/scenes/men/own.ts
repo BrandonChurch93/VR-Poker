@@ -15,6 +15,8 @@
 import type { ManState, Vec3 } from "../../core/world";
 import type { Drawn } from "./drawn";
 import { bendAt, bentPoint } from "./dip";
+import { add, rot } from "../../hands/math";
+import type { TrunkTurn } from "./headsum";
 import { counterLean, leaned } from "./counter";
 
 export type OwnName = "toothpick" | "chain" | "jacket";
@@ -60,6 +62,16 @@ export const ownAt = (table: OwnTable, drawn: Readonly<Drawn>): Own => {
   });
   return out;
 };
+
+/** During the bend read the fixed points in the live chest frame. The
+ * ordinary table lists the clip alone, before any breath, turn or bend. */
+export function lossOwn(own: Own, table: OwnTable, { lossChest }: TrunkTurn) {
+  if (!lossChest) return;
+  for (const key of ["chain", "jacket"] as const) {
+    const fixed = table.fixed[key];
+    if (fixed?.bone === "chest") own[key] = add(lossChest.p, rot(lossChest.q, fixed.at));
+  }
+}
 
 /** What the puppet is given (src/scenes/sal/puppet/system.ts, the option `own`). */
 export const ownGiver =

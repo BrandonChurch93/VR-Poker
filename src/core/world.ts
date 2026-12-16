@@ -380,6 +380,8 @@ export interface ManState {
   coinFrom?: { at: Vec3; share: number };
   /** Donnie's duck starts at a physical cue, even with a muted or queued line. */
   dip?: { id: "H1.06" | "G4.16" | "G4.18"; cue: number; since?: number };
+  /** Donnie's silent showdown loss. Absent on old takes. A cut starts a return, never a second bend. */
+  showdownLoss?: { since: number; short: boolean; left?: number };
   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
   action: string;
   variant: number;
