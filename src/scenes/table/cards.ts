@@ -1956,7 +1956,8 @@ export const salFanUp = (sal: SalCardActionState | null | undefined, tick: numbe
 
 /** The fan is laid down as a row again at the seat's own places, face down or face up, by rule. */
 export const layFanDown = (things: ThingsSlice, seat: SeatName, faceUp: boolean) => {
-  const cards = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "fan").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+  // A card Sal gives up in his own exchange stays in his left hand until it lets it go (salswap.ts; the lead's B8546).
+  const cards = cardsOf(things).filter((t) => t.data.seat === seat && spotOf(t) === "fan" && typeof t.data.swapFrom !== "number").sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
   for (const t of cards) {
     const at = rowPlace(seat, Number(t.data.slot));
     t.data.spot = "row";

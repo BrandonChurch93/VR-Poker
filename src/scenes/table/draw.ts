@@ -1904,7 +1904,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       if (fan.length === 0) return;
       const now = (): HeldNow => nowOf(man);
       const played = fan.some(inFan) ? byPlay(now) : 1;
-      const shares = fan.map((t) => (inFan(t) ? Math.min(played, fanUpOf(t)) : fanUpOf(t)));
+      // A card Sal gives up in his own exchange is in his left hand until it lets it go, whatever his play says of his fan (salswap.ts; the lead's B8546).
+      const givesUp = (t: Thing): boolean => inFan(t) && typeof t.data.swapFrom === "number" && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
+      const shares = fan.map((t) => (givesUp(t) ? 1 : inFan(t) ? Math.min(played, fanUpOf(t)) : fanUpOf(t)));
       // In the row: a card of the fan at its slot's place face down, a card of the row at its slot's place, turned
       // as it lies (the world's own place of a card on its way is on the way too: `stepFanWays`).
       const lying = (t: Thing): Pose => (inFan(t) ? rowCardPose(name, Number(t.data.slot), false) : { p: rowCardPose(name, Number(t.data.slot), t.data.faceUp === true).p, q: t.q });
@@ -1921,7 +1923,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         // row and his hand (a share under 1) reads 0, as a card that lies in his row does.
         if (shares[i]! >= 1) manHeldSeat.set(t.id, seatCode);
         // A card on its way down is the card of the fan it was when it was laid (cards.ts, layFanOnItsWay).
-        const was = !inFan(t) && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
+        const was = givesUp(t) || (!inFan(t) && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1);
         const inHand = was ? fanCardPose(hold, Number(t.data.fanI), Number(t.data.fanN)) : fanCardPose(hold, i, fan.length);
         // A CARD GOING DOWN TURNS FROM THE HAND AS IT STOOD ON THE TICK IT WAS LAID (the lead's B1084 (1), as
         // B960 (2) has it for a card that leaves on a path): its place is still on the line to his hand of
@@ -1929,7 +1931,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         // seeds 2, 5 and 9: 28, 58 and 100 steps of Vince's cards over 30 degrees in a tick, the most 90.6, all
         // in "show his cards" on the tick his body steps (his hand turns over in one step of his clip with
         // the five cards on their way down from it).
-        const laid = was && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < frame.tick ? t.data.fanAt : null;
+        const laid = was && !givesUp(t) && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < frame.tick ? t.data.fanAt : null;
         const turnedAs = laid === null ? inHand.q : fanCardPose(fanAt(holdLThen(name, man, laid), laid, t), Number(t.data.fanI), Number(t.data.fanN)).q;
         salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true, list));
       });
