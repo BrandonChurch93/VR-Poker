@@ -14,7 +14,7 @@ import type { Card, GameEvent, ManName, SeatName } from "../../game/events";
 import { indexOf } from "../../game/cards";
 import { config, type ShowcaseConfig } from "../../core/config";
 import { SIM, clampVelocity, headsOf, sanitizeSpin, stepFreeThings } from "./things";
-import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
+import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, dealHands, discard, gatherCards, handOf, holdPoseOf, holdSalShow, layFanOnItsWay, leavesOf, salLaysCardsDown, showRowOnItsWay, stepSalShow, spotOf, stepFanWays, takeRowUp, stepPaths, type CardLeave, type DealRecordRow } from "./cards";
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
@@ -157,6 +157,8 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
     case "hand_shown":
       // His cards go down face up in his row. The player's are left alone while a hand of his holds them.
       if (cardsAt(things, "fan", e.seat).every((t) => t.heldBy === null)) {
+        // Sal's fan waits in his hold for the step of his show that lays it, where the men have named one (cards.ts, SAL_SHOW).
+        if (e.seat === "Sal" && holdSalShow(things, tick)) break;
         // His row still on its way down from his hand (cards.ts, startHomeWay) comes to lie face up.
         showRowOnItsWay(things, e.seat);
         const turned: Thing[] = [];
@@ -356,6 +358,7 @@ export const system: System = {
     }
     for (let i = from; i < world.game.happenings.length; i++) show(world, world.game.happenings[i]!, safeTick, clock);
     dealWaiting(world, safeTick, clock);
+    stepSalShow(things, world.men?.Sal, safeTick, clock.tickHz / clock.puppetStepHz);
     syncSalFan(world, safeTick);
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
