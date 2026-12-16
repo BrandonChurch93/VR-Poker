@@ -2,8 +2,8 @@
  "man": "donnie",
  "tier": "film",
  "in": "donnie-head.film.glb",
- "inSha256": "b9e3116c64f4bff56611283c867b5ae1df07eefdb3fd5d19ad14fe0d4f46676c",
- "inFromCommit": "5703f13535d435a81281043f0b835b5f0770336e",
+ "inSha256": "8810f1e55b6c7f921d8f0ca374db1c588bbb10ed784bc0ae5d75b0066c6b79b3",
+ "inFromCommit": "629840cd35d80ad776de26e6c39ba5701515b6d5",
  "liningByRows": {
   "rows": [
    [

@@ -2,8 +2,8 @@
  "man": "donnie",
  "tier": "rough",
  "in": "donnie-head.rough.glb",
- "inSha256": "cbe8554cb3a092c7ec4e1e3ad4e9602dbdcc02e7ea855a7e34f62bea3f145566",
- "inFromCommit": "5703f13535d435a81281043f0b835b5f0770336e",
+ "inSha256": "8c5a42189a3edbea058d1eac4db719cc6fd84393a36858fa1e4619c6fef54ec4",
+ "inFromCommit": "629840cd35d80ad776de26e6c39ba5701515b6d5",
  "liningByRows": {
   "rows": [
    [
