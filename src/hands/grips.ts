@@ -42,8 +42,6 @@ export interface Grip {
    * level hold pushed the player's stack 34 mm (right) and 43 mm (left) across the felt before it held it.
    */
   takeAt?: Vec3;
-  /** A card that is read (FLAT_GRIPS, `scoop`): a hand that chooses its own way takes it palm up where it lies face up. */
-  scoop?: true;
   /** The generic pinch of a flat thing held level (flatGripOf, the generic level hold): the engine brings it into the hold as it does a flat thing in a level hold of its own. */
   level?: true;
   /** A grip between the pads (padGrip): the point of the thing, in its own frame, that sits between the two pads; left out: its middle. */
@@ -680,6 +678,51 @@ export const CARD_LOOSE: Record<HandSide, { coming: number; held: number }> = {
   right: { coming: 0.6, held: 0.9 },
 };
 
+/**
+ * THE HOUSE CARD IN THE HAND (the lead's B1347, 4: "Thumb on the near face, fingers on the far face"). The generic
+ * pinch laid the card's plate under both tips and tucked the last three fingers through it: MEASURED on the clay,
+ * the middle finger 18.8 mm and the ring 10.1 mm through to the face's side, the thumb's pad 1.2 mm, and 36 to 41
+ * (rough) and 434 to 473 (film) points of the skin between the card's two faces.
+ * Here the card (190 x 1 x 125 mm) stands by the middle of its near long edge, `edge` in the hand's frame (the same
+ * for both hands: it is on the hand's middle line), running up along the fingers, its far end tipped `tiltDeg` off the
+ * fingers toward the way the palm looks; its face looks the way the palm looks, as every flat thing's does. The
+ * thumb's pad lies on the face about 15 mm in from the edge and the four fingers lie along the back.
+ * The curls are reckoned by pipeline/look/bench/hands_tools/card_fit.ts (--fit 1 --edge -0.070 --y -0.019 --tilt 6
+ * --gap 0.3): the thumb closed up from below and each finger down from above until its skin is 0.3 mm off the card on
+ * both tiers and both hands (the deeper of the two hands' thumb and the opener of their fingers are taken).
+ * MEASURED with them: 0 points between the faces and no finger through, both tiers, both hands; the skin nearest the
+ * card, mm: the thumb's pad 0.33 to 0.46 off the face; index 0.31 to 0.43, middle 0.37 to 0.38, ring 0.25 to 0.26,
+ * little 0.30 to 0.52 off the back; the palm 2.1 to 2.4 behind it; no point of the thumb's root over the card.
+ * tests/hands.house-card.test.ts holds it to that at the hold and through a carry.
+ */
+export const HOUSE_CARD_HOLD: { edge: Vec3; tiltDeg: number; halfLongM: number; curl: FiveFingers } = {
+  edge: [0, -0.019, -0.07],
+  tiltDeg: 6,
+  halfLongM: 0.0625,
+  curl: [0.463, 0.124, 0.112, 0.125, 0.187],
+};
+/**
+ * THE RANKING CARD IN THE SAME HOLD (the lead's B8045: the two read cards "share a physically valid pinch where apt";
+ * B8224, Dec 15, 2026: the face of a held card is read, so the fingers and the palm are behind it and only the
+ * thumb's pad is on it). The card (105 x 0.8 x 145.4 mm) stands by the middle of its near short edge at the same
+ * `edge` and tilt as the house card. The curls are card_fit.ts's (--kind ranking_card --fit 1 --edge -0.070
+ * --y -0.019 --tilt 6 --gap 0.3), the opener of the two hands' for each finger. MEASURED with the fit: 0 points
+ * between the faces, no finger through, both tiers, both hands; the thumb's pad 0.67 to 0.75 mm off the face and up
+ * to 22.9 mm in from the edge; the four fingers 0.68 to 0.96 mm off the back; the palm 2.6 to 2.9 mm behind it.
+ * tests/hands.read-cards.test.ts holds both cards to it.
+ */
+export const RANKING_CARD_HOLD: typeof HOUSE_CARD_HOLD = {
+  edge: [0, -0.019, -0.07],
+  tiltDeg: 6,
+  halfLongM: 0.0727,
+  curl: [0.461, 0.125, 0.113, 0.125, 0.188],
+};
+/** The cards that are read in the hand, each held by its near edge: the thumb on its face, the fingers on its back. */
+export const READ_CARD_HOLDS: Readonly<Record<string, { hold: typeof HOUSE_CARD_HOLD; core: string }>> = {
+  house_card: { hold: HOUSE_CARD_HOLD, core: "house card" },
+  ranking_card: { hold: RANKING_CARD_HOLD, core: "ranking card" },
+};
+
 // ---- the pads of the thumb and the forefinger on a small thing (the peanut, a die) ----
 // The thing is held by two opposite faces (its own +y and -y: a peanut's two ends, two faces of a die) between the pad
 // of the thumb and the pad of the forefinger, its middle half way between the two tips; the last three fingers stay
@@ -1041,28 +1084,12 @@ const padGrip = (side: HandSide, shape: ThingShape): Grip => padGripOf(side, sha
 // tests/hands.keys-grip.test.ts), both hands, both turns, at this place and turn: the thumb's skin 2.31 mm at most
 // under the nearest part, the forefinger's 1.77 mm over one and the middle finger's 1.49, and no skin in any part
 // (under the fingers, at 22.5 mm across and a turn of 40 degrees: 1.74, 0.66 and 0.80 mm).
-//
-// THE HOUSE CARD AND THE RANKING CARD SHARE THIS HOLD (the lead's B8045, Dec 15, 2026: "individual playing card, house card and
-// ranking/help card must have real pick/use/release gestures, share a physically valid pinch where apt; use kit core
-// grips"): a card lies level under the four fingers and the thumb's pad closes under it by its edge, as the stack's.
-// It is not turned over in the fingers (flatTurnInto): before this each was turned face to the palm on its way in
-// (MEASURED Dec 15: 10.37 to 11.83 mm of skin through the house card and the ranking card). `at` is the answer of the level search (levelSearch; for the ranking card
-// the same search run to 170 mm along the hand, its grid stopping short of a card 145 mm long): all four fingers on
-// the card and the thumb's tip 1.7 to 1.8 mm in from its edge, both hands. `sheet`: the card's half sizes at the
-// table's own size (src/scenes/table/kinds.ts), for a shape that brings no rectangle of its own.
-// `takeAt`: where the hand comes to the card as it lies and lays it, the place the generic pinch had it at before, so
-// that every source reaches as far with it as it did. `scoop`: a card that lies face up is read, so the hands that
-// choose their own way (the script's, the mouse's) take it palm up, the fingers under its near edge and the thumb
-// on its face (sources/scripted.ts, sources/mouse.ts); a hand that closes on it palm down holds it print to the
-// fingers and it is not turned over.
-export const FLAT_GRIPS: Readonly<Record<string, { core: string; at: Vec3; yawDeg: number; box?: { half: Vec3; midY: number; takeLowerM: number }; sheet?: Vec3; scoop?: boolean; press?: [number, number] }>> = {
+export const FLAT_GRIPS: Readonly<Record<string, { core: string; at: Vec3; yawDeg: number; box?: { half: Vec3; midY: number; takeLowerM: number } }>> = {
   stack: { core: "banded stack", at: [0.0275, -0.015, -0.11], yawDeg: 25 },
   keys: { core: "car keys", at: [0.009, -0.015, -0.068], yawDeg: 70, box: { half: [0.0504, 0.0027, 0.0311], midY: -0.0013, takeLowerM: 0.008 } },
-  ranking_card: { core: "ranking card", at: [-0.008, -0.018, -0.14], yawDeg: 25, sheet: [0.0525, 0.0004, 0.0727], scoop: true, press: [0.0008, 0] },
-  house_card: { core: "house card", at: [0.015, -0.0195, -0.14], yawDeg: 25, sheet: [0.095, 0.0005, 0.0625], scoop: true, press: [0.0009, 0] },
 };
 type FlatShape = Pick<ThingShape, "kind" | "radius" | "halfHeight" | "flat" | "flatHalf">;
-export const isFlatCore = (shape: Pick<ThingShape, "kind" | "flat" | "flatHalf">): boolean => (shape.kind in FLAT_GRIPS && (FLAT_GRIPS[shape.kind]!.box !== undefined || FLAT_GRIPS[shape.kind]!.sheet !== undefined || (shape.flat === true && shape.flatHalf !== undefined))) || isLevelGeneric(shape);
+export const isFlatCore = (shape: Pick<ThingShape, "kind" | "flat" | "flatHalf">): boolean => (shape.kind in FLAT_GRIPS && (FLAT_GRIPS[shape.kind]!.box !== undefined || (shape.flat === true && shape.flatHalf !== undefined))) || isLevelGeneric(shape);
 // THE GENERIC PINCH HOLDS A FLAT THING LEVEL, as the stack's own hold does: the fingers lying on its top and the
 // thumb closed under it (kit/03-METHOD.md, The hands: "hands.genericGrips with the thing held firmly and nothing
 // passing through"). Before this the plate lay under both tips at the pinch point, face to the palm, and the last
@@ -1106,7 +1133,7 @@ const LEVEL_ALONG_M = Array.from({ length: 37 }, (_, i) => (60 + 2 * i) / 1000);
 /** The furthest the thumb's pad may stand off the under face of a thing held level, and a finger's skin off the round within a disc, metres. */
 export const LEVEL_PAD_M = 0.0005;
 /** The half sizes of a flat thing's box in its own frame. */
-export const flatBox = (shape: FlatShape): Vec3 => FLAT_GRIPS[shape.kind]?.box?.half ?? (shape.flatHalf ? [shape.flatHalf[0], shape.halfHeight, shape.flatHalf[1]] : FLAT_GRIPS[shape.kind]!.sheet!);
+export const flatBox = (shape: FlatShape): Vec3 => FLAT_GRIPS[shape.kind]?.box?.half ?? [shape.flatHalf![0], shape.halfHeight, shape.flatHalf![1]];
 /** How far the middle of a flat thing's box is over the thing's own middle, along its own up, metres. */
 export const flatMidY = (shape: Pick<ThingShape, "kind">): number => FLAT_GRIPS[shape.kind]?.box?.midY ?? 0;
 /** How deep the skin of one finger (0 the thumb, 1 to 4), along its whole length, is in a flat thing's box held at `thing` in the hand's frame, metres (0 or less: clear); `where`: the point of the skin nearest it or deepest in it, in the thing's frame. */
@@ -1239,15 +1266,9 @@ const flatGripOf = (side: HandSide, shape: FlatShape): Grip | null => {
   const { curl, under, onTop, open } = flatHoldAt(side, shape, thing);
   let made: Grip | null = null;
   if (under && onTop >= 3 && open) {
-    if (own.press) {
-      // the hand's own skin lies inside the round fingers this is reckoned by: the four fingers close that much further onto its top, the thumb that much further up to its under face
-      const down: Pose = { p: [thing.p[0], thing.p[1] - own.press[0], thing.p[2]], q: thing.q };
-      const up: Pose = { p: [thing.p[0], thing.p[1] + own.press[1], thing.p[2]], q: thing.q };
-      for (let f = 0; f < 5; f++) if (curl[f]! < 1) curl[f] = closeOnFlatOne(side, f, f === 0 ? up : down, shape);
-    }
     const tip = thumbChain(side, curl[0])[3];
     // the thumb's seat: the point of the thing's under face over the thumb's tip
-    made = { name: own.box ? "fist" : "pinch", twoStage: true, thingInHand: thing, curl, pinch: 0, thumbSeat: [tip[0], thing.p[1] + flatMidY(shape) - half[1], tip[2]], reach: "over", core: own.core, ...(own.scoop ? { scoop: true as const } : {}) };
+    made = { name: own.box ? "fist" : "pinch", twoStage: true, thingInHand: thing, curl, pinch: 0, thumbSeat: [tip[0], thing.p[1] + flatMidY(shape) - half[1], tip[2]], reach: "over", core: own.core };
   }
   flats.set(key, made);
   return made;
@@ -1281,16 +1302,6 @@ export const flatTurnInto = (from: Quat, to: Quat, upKept = false): Quat => {
  */
 export const carriedAt = (grip: Grip): Vec3 => grip.takeAt ?? grip.thingInHand.p;
 const flatTaken = new Map<string, Grip>();
-/**
- * Where a card lies in the hand as the hand comes to it on the felt and as it is laid: the place each was held at
- * before it had the level hold (the house card by the middle of its near long edge 70 mm along the hand and 19 mm
- * under it, tipped 6 degrees; the ranking card by its bottom margin, 0.88 of its radius past the pinch point, B397 a),
- * so that the mouse's hand and the script's reach as far with a card as they did.
- */
-const CARD_TAKE: Readonly<Record<string, (side: HandSide, shape: Pick<ThingShape, "radius">) => Vec3>> = {
-  house_card: () => add([0, -0.019, -0.07], rot(qAxis([1, 0, 0], (-6 * Math.PI) / 180), [0, 0, -0.0625])),
-  ranking_card: (side, shape) => add(pinchPointLocal(side), [0, 0, -shape.radius * 0.88]),
-};
 /** Where a flat thing lies in the hand as the pinch takes it from the felt and lays it: its near edge at the pinch point, 0.6 of its radius out past the fingertips. */
 const flatTakeAt = (side: HandSide, shape: Pick<ThingShape, "radius">): Vec3 => add(pinchPointLocal(side), [0, 0, -shape.radius * 0.6]);
 /**
@@ -1371,9 +1382,7 @@ export const gripFor = (side: HandSide, shape: ThingShape): Grip => {
       // 90 mm under the open hand, how far they were pushed before they were held, right and left: at the generic
       // grip's height 5.7 and 12.4 mm, 4 mm lower and 8 mm lower 0.0)
       const own = FLAT_GRIPS[shape.kind]?.box;
-      // (a card: where the generic pinch had it before its own hold, CARD_TAKE)
-      const card = CARD_TAKE[shape.kind]?.(side, shape);
-      flatTaken.set(key, (taken = { ...flat, takeAt: own ? [flat.thingInHand.p[0], low[1] - own.takeLowerM, flat.thingInHand.p[2]] : card ?? low }));
+      flatTaken.set(key, (taken = { ...flat, takeAt: own ? [flat.thingInHand.p[0], low[1] - own.takeLowerM, flat.thingInHand.p[2]] : low }));
     }
     return taken;
   }
@@ -1488,6 +1497,27 @@ const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Gri
         thumbSeat: add(thTip, scale(axis, HAND.tipRadius)),
       };
     }
+    const read = READ_CARD_HOLDS[shape.kind];
+    if (read) {
+      // A CARD THAT IS READ, IN ITS OWN GRIP (the lead's B1347, 4; the shop's finding of the middle finger through
+      // the card; B8224). It stands in the hand by its near edge: thumb on its face, the four fingers on its back.
+      const own = read.hold;
+      const q: Quat = qMul(qAxis([1, 0, 0], (-own.tiltDeg * Math.PI) / 180), qAxis([0, 0, 1], Math.PI));
+      const held = add(own.edge, rot(q, [0, 0, -own.halfLongM]));
+      const tip = thumbChain(side, own.curl[0])[3];
+      const face = rot(q, [0, 1, 0]);
+      return {
+        name,
+        twoStage: true,
+        thingInHand: { p: held, q },
+        curl: own.curl,
+        pinch: 0,
+        reach: "over",
+        core: read.core,
+        // the thumb's seat: the point of the card's face under the thumb's tip
+        thumbSeat: sub(tip, scale(face, dot(sub(tip, held), face))),
+      };
+    }
     if (isLevelGeneric(shape)) {
       // a flat thing: held level, the fingers on its top and the thumb under it (flatGripOf); taken and laid where the pinch came to it before (flatTakeAt)
       const flat = flatGripOf(side, shape);
@@ -1501,7 +1531,9 @@ const genericGripMade = (side: HandSide, shape: ThingShape, name: GripName): Gri
     }
     const centre = pinchPointLocal(side);
     // A flat thing is held by its near edge, reaching out past the fingertips. A round one sits between the two tips.
-    const held: Vec3 = shape.flat ? add(centre, [0, 0, -body.radius * 0.6]) : centre;
+    // Ranking card is gripped in its dedicated bottom margin (B397a) so no hand name or pip is covered.
+    const edgeShare = shape.kind === "ranking_card" ? 0.88 : 0.6;
+    const held: Vec3 = shape.flat ? add(centre, [0, 0, -body.radius * edgeShare]) : centre;
     const thumb = closeOnto((c) => thumbChain(side, c)[3], 0, PINCH.thumb, held, body);
     const index = closeOnto((c) => fingerChain(side, 1, c)[3], 0, PINCH.index, held, body);
     // the other three fingers tuck back out of the way, and stop on the thing if they meet it
