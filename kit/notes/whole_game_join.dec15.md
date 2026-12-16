@@ -577,3 +577,9 @@ MEASURED: agent/whole-game-join-on-55793101d = e96f14ac6d76 (233f17dd3ce1 + 86bf
 MEASURED on the held split-release child 5326f5d86fcd: b720-hand-rule 13 of 13, headsteps 2 of 2, table.rollsplit 1 failed of 3 (47 vs 46).
 NOT VALID: men.storyphysical and table.fanaim on 233f17dd3ce1 (my lane overlapped a checkout; three lanes ran about a minute). Rerun owed.
 A headset: UNKNOWN. Nothing is called MET.
+
+## 11:26 AM Dec 16: placer join pushed apart
+MEASURED: agent/whole-game-placer-on-e96f14ac6 = 9e79267e3d1a (e96f14ac6 + 2fffe5439cfd); caption measure seeds 1987, 1988, 1989 same records; caption places over four nights same sha256 on both trees; tsc 0.
+MEASURED: ui.placer-budget seed 2 is red in 1 of 3 runs on e96f14ac6 and 2 of 3 on the join (wall time); no bar touched.
+MEASURED on e96f14ac6d76: men.storyphysical 11, table.fanaim 4 passed. Split release still held.
+A headset: UNKNOWN. Nothing is called MET.
