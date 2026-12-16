@@ -44,6 +44,7 @@ export interface ShopMemorySnapshot {
   readonly boomboxPlaying: boolean;
   readonly tapeDoorOpen: boolean;
   readonly tapeDoorMovedAtTick: number | null;
+  readonly tapeDoorOpenAtMove: number;
   readonly tapeEndsAtTick: number | null;
   readonly hair: {
     readonly salBald: boolean;
@@ -136,6 +137,7 @@ export const defaultShopMemory = (c: ShowcaseConfig = defaultConfig): ShopMemory
   boomboxPlaying: false,
   tapeDoorOpen: false,
   tapeDoorMovedAtTick: null,
+  tapeDoorOpenAtMove: 0,
   tapeEndsAtTick: null,
   hair: {
     salBald: true,
@@ -227,6 +229,11 @@ export const sanitizeShopMemory = (
   const tapeDoorOpen = !boomboxPlaying && raw.tapeDoorOpen === true;
   const moved = raw.tapeDoorMovedAtTick, end = raw.tapeEndsAtTick;
   const tapeDoorMovedAtTick = isValidTick(moved) && Number.isInteger(moved) && moved <= tick ? moved : null;
+  // Where the door stood when it began that move, 0 to 1. A save without it (or with a bad one) had a whole
+  // swing: an open door came from shut, a shut one from full open. With no move kept it is not read at all.
+  const from = raw.tapeDoorOpenAtMove;
+  const tapeDoorOpenAtMove = tapeDoorMovedAtTick === null ? 0
+    : typeof from === "number" && from >= 0 && from <= 1 ? from : tapeDoorOpen ? 0 : 1;
   const latestEnd = tick + 1 + Math.round(c.music.tape.seconds * c.clock.tickHz);
   const tapeEndsAtTick = boomboxPlaying && isValidTick(end) && Number.isInteger(end)
     && end > tick && end <= latestEnd ? end : null;
@@ -262,6 +269,7 @@ export const sanitizeShopMemory = (
     boomboxPlaying,
     tapeDoorOpen,
     tapeDoorMovedAtTick,
+    tapeDoorOpenAtMove,
     tapeEndsAtTick,
     hair,
     nextOrderSeq,

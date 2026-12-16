@@ -124,7 +124,7 @@ const loadCounted = async (without?: string): Promise<Counted> => {
 type Inside = any;
 
 /** The parts of world.shop that syncWorld writes and that stay from tick to tick (not the three lists of one tick). */
-const PARTS = ["cardOpen", "card", "bought", "orders", "held", "full", "short", "takeOff", "temper", "vinceDodging", "boomboxPlaying", "flare", "marks", "hair", "lighterLit", "blast", "flashTick", "bangTick", "prints", "serve"] as const;
+const PARTS = ["cardOpen", "card", "bought", "orders", "held", "full", "short", "takeOff", "temper", "vinceDodging", "boomboxPlaying", "tapeDoorOpen", "tapeDoorMovedAtTick", "tapeDoorOpenAtMove", "flare", "marks", "hair", "lighterLit", "blast", "flashTick", "bangTick", "prints", "serve"] as const;
 type Part = (typeof PARTS)[number];
 
 /**
@@ -156,6 +156,7 @@ const asItStood = (e: Inside): Pick<ShopSlice, Part> => {
     boomboxPlaying: e.recovery.room.boomboxPlaying,
     tapeDoorOpen: e.recovery.room.tapeDoorOpen,
     tapeDoorMovedAtTick: e.recovery.room.tapeDoorMovedAtTick,
+    tapeDoorOpenAtMove: e.recovery.room.tapeDoorOpenAtMove,
     flare: e.flareShown ? { ...e.flareShown } : null,
     marks,
     hair: { salBald: hair.salBald, salSidesCut: hair.salSidesCut, salNewHairCut: hair.salNewHairCut, donnieMulletCut: hair.donnieMulletCut, donnieMustacheWhole: hair.donnieMustacheWhole, vinceHairCut: hair.vinceHairCut },

@@ -1210,6 +1210,7 @@ export class ShopEngine {
         boomboxPlaying: this.recovery.room.boomboxPlaying,
         tapeDoorOpen: this.recovery.room.tapeDoorOpen,
         tapeDoorMovedAtTick: this.recovery.room.tapeDoorMovedAtTick,
+        tapeDoorOpenAtMove: this.recovery.room.tapeDoorOpenAtMove,
         tapeEndsAtTick: this.recovery.room.tapeEndsAtTick,
         hair: {
           salBald: this.recovery.hair.salBald,
@@ -1308,6 +1309,7 @@ export class ShopEngine {
     this.recovery.room.radioDucked = snap.boomboxPlaying;
     this.recovery.room.tapeDoorOpen = snap.tapeDoorOpen;
     this.recovery.room.tapeDoorMovedAtTick = snap.tapeDoorMovedAtTick;
+    this.recovery.room.tapeDoorOpenAtMove = snap.tapeDoorOpenAtMove;
     this.recovery.room.tapeEndsAtTick = snap.tapeEndsAtTick;
     this.recovery.hair.salBald = snap.hair.salBald;
     this.recovery.hair.donnieMustacheWhole = snap.hair.donnieMustacheWhole;
@@ -1528,6 +1530,7 @@ export class ShopEngine {
     shop.boomboxPlaying = this.recovery.room.boomboxPlaying;
     shop.tapeDoorOpen = this.recovery.room.tapeDoorOpen;
     shop.tapeDoorMovedAtTick = this.recovery.room.tapeDoorMovedAtTick;
+    shop.tapeDoorOpenAtMove = this.recovery.room.tapeDoorOpenAtMove;
     const litUntil = this.recovery.room.flareLitUntilTick;
     if (litUntil !== null && litUntil > this.tick) {
       // Struck again while it burns, it only burns longer.
