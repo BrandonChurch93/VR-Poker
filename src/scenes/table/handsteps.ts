@@ -109,6 +109,14 @@ export interface HandMove {
   ownBreak?: number;
   /** With `ownBreak`, on every piece of it: where the roll lay when it was broken, in the room, metres. */
   ownRoll?: Vec3;
+  /**
+   * With `ownBreak`, on every piece of it (the roll, its change, the push's stacks out of the roll and the push's
+   * stacks that lie): how many stacks of his lay in his piles on the break's tick (`OwnBreakShape.lying`), so a
+   * giver can tell two breaks of one action and one size of push apart (the wrist's builder, Dec 16, 2026: "both 4
+   * total ... identical roll input cannot distinguish 1 vs 3"). The table reads it nowhere: no way, tick, count
+   * or owner follows it.
+   */
+  ownLying?: number;
   /** His action as world.men had it on `first`: its name, its variant and the tick it began. The giver finds its clip by these. */
   action: string;
   variant: number;
@@ -282,7 +290,7 @@ const asked = new Map<string, HandSteps | null>();
 // Everything of a move a giver may read but `cutAt` (it must answer the same after a cut): two moves of two
 // nights played in one process that share a thing, a tick and an action's start are still two moves when
 // his action, its variant or the places differ (the lead's B844, 1).
-const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.returnLift ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}|${m.ownBreak ?? ""}|${(m.ownRoll ?? []).join(",")}`;
+const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.returnLift ?? 0}|${m.actionUntil ?? ""}|${m.args ? m.args.join(",") : ""}|${m.ownBreak ?? ""}|${(m.ownRoll ?? []).join(",")}|${m.ownLying ?? ""}`;
 /** A new night begins (the table's `init`): no answer of the night before is kept. The givers stay. */
 export const forgetSteps = () => {
   asked.clear();
@@ -472,7 +480,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued", "mvHold", "mvBound", "mvAgain"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ", "mvOwnLying", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvLandsAt", "mvAlone", "mvRide", "mvReturnLift", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut", "mvQueued", "mvHold", "mvBound", "mvAgain"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -521,7 +529,7 @@ export const keepStampThrough = (t: Thing, change: () => void): void => {
   t.data.mvFx = t.p[0];
   t.data.mvFy = t.p[1];
   t.data.mvFz = t.p[2];
-  for (const key of ["mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ"]) delete t.data[key];
+  for (const key of ["mvOwn", "mvOwnX", "mvOwnY", "mvOwnZ", "mvOwnLying"]) delete t.data[key];
 };
 
 /**
@@ -975,6 +983,7 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     ...(typeof d.mvReturnLift === "number" && d.mvReturnLift > 0 ? { returnLift: d.mvReturnLift } : {}),
     ...(d.mvFromHand === true || d.mvKind === "top_up" ? { fromHand: true as const } : {}),
     ...(typeof d.mvOwn === "number" ? { ownBreak: d.mvOwn, ownRoll: [Number(d.mvOwnX), Number(d.mvOwnY), Number(d.mvOwnZ)] as Vec3 } : {}),
+    ...(typeof d.mvOwn === "number" && typeof d.mvOwnLying === "number" ? { ownLying: d.mvOwnLying } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) ? { group: groupOf(d.mvGroup)! } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) && typeof d.mvGroupX === "number" && typeof d.mvGroupZ === "number" ? { groupTo: [d.mvGroupX, d.mvGroupZ] as const } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) && typeof d.mvGroupLands === "string" && landsOf(d.mvGroupLands)?.length === groupOf(d.mvGroup)!.length ? { groupLands: landsOf(d.mvGroupLands)! } : {}),
