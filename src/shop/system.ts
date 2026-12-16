@@ -692,12 +692,8 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
     },
     step(world: World, inputs: Inputs, tick: number): void {
       // Sync live player money from the game's real table pile every tick (kit/13-SHOP.md:39-40).
-      if (world.game.view) {
-        const synced = walletFromView(world.game.view, engine.config);
-        engine.wallet.looseStacks = sanitizeWalletCount(synced.looseStacks, 0);
-        engine.wallet.rolls = sanitizeWalletCount(synced.rolls, 0);
-        engine.wallet.potDollars = sanitizeNonNegFinite(synced.potDollars, 0);
-      }
+      // A fine asked of the game on the step before is no longer held apart (B8563; src/shop/engine.ts, mirrorWallet).
+      engine.mirrorWallet(world.game.view ? walletFromView(world.game.view, engine.config) : null);
 
       // Sync engine tick before lifecycle hooks so onNewNight / onShuffleStart stamp the current tick.
       // Reject corrupt ticks (NaN / +/-Infinity / negative / > MAX_SAFE_TICK) so engine state recovers on the next valid tick.
