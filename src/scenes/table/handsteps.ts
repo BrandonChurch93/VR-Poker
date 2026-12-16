@@ -65,6 +65,13 @@ export interface HandMove {
    */
   groupTo?: readonly [number, number];
   /**
+   * With `group`: the place on the felt (x, z) each stack of the group lands, in the group's order, the same
+   * frozen list on every stack of it (`stampGroup` writes it where it is told each stack's landing). A hand that
+   * still has a stack of the return keeps it `STEPS.groupApartM` in the flat from every one of them: a stack let
+   * go before lies or lands there. (Agreed with the men's builder, Dec 16, 2026, 6:31 AM MT; the lead's B8594.)
+   */
+  groupLands?: readonly (readonly [number, number])[];
+  /**
    * How much of a way from a man's hand the thing gives up in a tick while it goes, metres (a card that left
    * his fan onto a path: cards.ts, `rideOn` writes `mvRide`), or absent. A thing that goes alone from where it
    * lay goes that much slower, so the two together are no longer in a tick than the go alone is.
@@ -420,7 +427,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvTo", "mvGroup", "mvGroupX", "mvGroupZ", "mvGroupLands", "mvCarry", "mvSeenN", "mvSeenSince", "mvWaitOut"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -503,6 +510,9 @@ export const stampGroup = (things: readonly Thing[], to?: readonly [number, numb
     if (mine.length === 0) continue;
     const text = mine.length >= 2 ? JSON.stringify(mine.map((t) => [Number(t.data.mvFx), Number(t.data.mvFy), Number(t.data.mvFz)])) : null;
     const lands = typeof to === "function" ? to(mine[0]!) : c === 0 ? to : undefined;
+    // Where each of them lands (told a stack's landing only): every one, or none is written.
+    const each = typeof to === "function" && text !== null ? mine.map((t) => to(t)) : [];
+    const landsText = each.length === mine.length && each.every((l) => l !== undefined && Number.isFinite(l[0]) && Number.isFinite(l[1])) ? JSON.stringify(each.map((l) => [l![0], l![1]])) : null;
     for (const t of mine) {
       if (carries > 1) {
         t.data.mvCarry = c;
@@ -517,6 +527,7 @@ export const stampGroup = (things: readonly Thing[], to?: readonly [number, numb
         t.data.mvGroupX = lands[0];
         t.data.mvGroupZ = lands[1];
       }
+      if (landsText !== null) t.data.mvGroupLands = landsText;
     }
   }
 };
@@ -724,6 +735,25 @@ const groupOf = (text: string): readonly Vec3[] | null => {
   return list.length >= 2 ? list : null;
 };
 
+const LANDS_READ = new Map<string, readonly (readonly [number, number])[]>();
+/** The landings of a group as the stamp holds them (`mvGroupLands`, JSON text), or null: the same frozen list for the same text. */
+const landsOf = (text: string): readonly (readonly [number, number])[] | null => {
+  let list = LANDS_READ.get(text);
+  if (!list) {
+    let read: unknown = [];
+    try {
+      read = JSON.parse(text);
+    } catch {
+      read = [];
+    }
+    const places = Array.isArray(read) ? read.filter((a): a is [number, number] => Array.isArray(a) && a.length === 2 && a.every((x) => typeof x === "number" && Number.isFinite(x))) : [];
+    list = Object.freeze(places.map((a) => Object.freeze([a[0], a[1]] as const)));
+    if (LANDS_READ.size >= 64) LANDS_READ.clear();
+    LANDS_READ.set(text, list);
+  }
+  return list.length >= 2 ? list : null;
+};
+
 /** The move a thing carries, with its landing place `to`, or null: no stamp, or one whose man's action is not written yet. */
 export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
   const d = t.data;
@@ -751,5 +781,6 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     ...(d.mvFromHand === true || d.mvKind === "top_up" ? { fromHand: true as const } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) ? { group: groupOf(d.mvGroup)! } : {}),
     ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) && typeof d.mvGroupX === "number" && typeof d.mvGroupZ === "number" ? { groupTo: [d.mvGroupX, d.mvGroupZ] as const } : {}),
+    ...(typeof d.mvGroup === "string" && groupOf(d.mvGroup) && typeof d.mvGroupLands === "string" && landsOf(d.mvGroupLands)?.length === groupOf(d.mvGroup)!.length ? { groupLands: landsOf(d.mvGroupLands)! } : {}),
   };
 };

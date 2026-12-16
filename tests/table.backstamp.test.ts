@@ -169,6 +169,35 @@ describe("a stack that comes back is written to the dealer's gesture to its own 
     stampGroup(seven, landOf);
     expect(seven.slice(5).map((t) => [t.data.mvCarry, JSON.parse(String(t.data.mvGroup)), t.data.mvGroupX])).toEqual([5, 6].map(() => [1, [[0.05, 0.779, -0.05], [0.06, 0.773, -0.05]], 0.305]));
   });
+  // WHERE EACH LANDS (the lead's B8594; agreed with the men's builder, Dec 16, 2026, 6:31 AM MT): a hand that still
+  // has a stack of the return keeps it clear of the places the others land, so each stack carries them all.
+  it("the landings of a group: told each stack's landing, every stack's move gives the same frozen list of them in the group's order, a carry its own; told one place only, or one stack, none; it goes with the stamp", () => {
+    const seven = some(7, "Donnie", 9000);
+    stampGroup(seven, landOf);
+    expect(moveOf(seven[0]!, [0.3, 0.773, 0.07]), "no move before his gesture is written").toBe(null);
+    stampMen(seven, sal("slide stacks back", ["Donnie", 5], 9001, [{ action: "slide stacks back", args: ["Donnie", 2], ticks: 68 }], 116), 9001, clock.tickHz, WAIT);
+    const first = seven.slice(0, 5).map((t) => moveOf(t, [0.3, 0.773, 0.07])!);
+    for (const m of first) {
+      expect(m.groupLands, `${m.thing}: where each of its carry lands, in the order they go`).toEqual([0, 1, 2, 3, 4].map((n) => [0.3 + n * 0.001, 0.07]));
+      expect(m.groupLands, `${m.thing}: the same list on each`).toBe(first[0]!.groupLands);
+      expect(m.groupLands!.length, `${m.thing}: one for each place of the group`).toBe(m.group!.length);
+      expect(Object.isFrozen(m.groupLands) && m.groupLands!.every((p) => Object.isFrozen(p)), `${m.thing}: no giver writes in it`).toBe(true);
+      expect(m.groupLands![0], `${m.thing}: the first's is the group's landing`).toEqual(m.groupTo);
+    }
+    // The second carry's two are stamped to the second gesture: their own two landings.
+    expect(seven.slice(5).map((t) => JSON.parse(String(t.data.mvGroupLands))), "the second carry: its own two").toEqual([5, 6].map(() => [[0.305, 0.07], [0.306, 0.07]]));
+    // Told one place for the group only: no list (the hand has the first's landing alone, `groupTo`).
+    const three = some(3, "Vince", 9000);
+    stampGroup(three, [0.332, 0.073]);
+    expect(three.map((t) => "mvGroupLands" in t.data), "one place told").toEqual([false, false, false]);
+    // One stack: none.
+    const one = some(1, "Vince", 9000);
+    stampGroup(one, landOf);
+    expect("mvGroupLands" in one[0]!.data, "a return of one").toBe(false);
+    // Its next way is nobody's: the list goes with the stamp.
+    unstampMove(seven[0]!);
+    expect("mvGroupLands" in seven[0]!.data, "after the stamp is taken off").toBe(false);
+  });
   it("six to Donnie, two to Vince, four to himself on one tick (the longest legal return): each stack is written on the first tick of its own gesture, none before, none at the limit; his own four wait 236 ticks", () => {
     const first = 9000;
     const donnie = some(6, "Donnie", first);

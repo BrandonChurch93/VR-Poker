@@ -121,6 +121,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       : startNight({ preset: process.env.PRESET ?? "night.first", seed, mode: "capture", autoplay: true } as never).engine;
     const world = engine.world as World;
     const rows = new Map<string, Row>();
+    const landsOn = new Map<string, { has: boolean; own: boolean }>();
     const backAt = new Map<number, { id: string; sent: number; part: string; at: Vec3; to: Vec3 }[]>();
     const v = new THREE.Vector3();
     const drew: Partial<Record<Man, number>> = {};
@@ -261,6 +262,13 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             let row = backAt.get(shown);
             if (!row) backAt.set(shown, (row = []));
             row.push({ id: r.id, sent: r.sent, part: d.part, at, to: [t.p[0], t.p[1], t.p[2]] });
+            // Its group's landings on its move (`groupLands`): there, and its own among them where it lies in the end.
+            const g = sm?.move.group;
+            if (g && !landsOn.has(r.id)) {
+              const n = g.findIndex((p) => dist(p, sm!.move.from) < 1e-6);
+              const l = sm!.move.groupLands;
+              landsOn.set(r.id, { has: l !== undefined && l.length === g.length, own: l !== undefined && n >= 0 && Math.hypot(l[n]![0] - t.p[0], l[n]![1] - t.p[2]) < 1e-6 });
+            }
           }
           r.last = at;
           drawnNow.set(r.id, at);
@@ -364,6 +372,9 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           if (mm < (least.get(x.sent)?.mm ?? Infinity)) least.set(x.sent, { mm, what: `${x.id.replace("stack.", "")} +${tick - x.sent} from where ${id.replace("stack.", "")} lands` });
         }
       }
+      const ls = [...landsOn.values()];
+      console.log(`AWARDRIDE LANDS: stacks that come back with others under one hand ${ls.length}; with every landing of the group on the move ${ls.filter((x) => x.has).length}; its own landing the one it lies on in the end ${ls.filter((x) => x.own).length}`);
+      expect(ls.filter((x) => !x.has || !x.own).length, "a stack of a group without its group's landings, or with another's as its own").toBe(0);
       for (const [sent, l] of least) console.log(`AWARDRIDE NEAR A LANDING sent ${sent}: a stack under his hand is ${l.mm.toFixed(0)} mm in the flat at the least from a landing place of its return (${l.what})`);
     }
     const fin = (xs: number[]) => xs.filter((x) => Number.isFinite(x));
