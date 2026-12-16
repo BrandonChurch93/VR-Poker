@@ -69,7 +69,9 @@ import { getHouseCardLayout } from "../src/shop/card";
 import { cardPointOfUv, cardPoseOfWorld, cardStateOfWorld } from "../src/shop/touch";
 import { seatThree, type SeatedMen } from "../src/scenes/men/nightwrists.tool";
 import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
-import { ROLL_WAIT_MOST_SECONDS, STEPS, hasGiver, registerHandSteps, waitingForHisAction } from "../src/scenes/table/handsteps";
+import { ROLL_WAIT_MOST_SECONDS, STEPS, hasGiver, registerHandSteps, registerRollReach, waitingForHisAction } from "../src/scenes/table/handsteps";
+import { rollBreakReachAt } from "../src/scenes/sal/built/rollbreak";
+import { frameOf } from "../src/scenes/sal/puppet/pose";
 import { heldBackLacks, ownLacks, routesOf, type Held } from "./table.rollroutes";
 import { moneyOf, moneySpotOf, potOf, stacksWorth, worthOf } from "../src/scenes/table/money";
 import { owedStacksOf } from "../src/scenes/table/owed";
@@ -123,6 +125,11 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     await readTheList();
     const seated: SeatedMen = await seatThree("rough");
     const offSal = registerSalHandSteps(seated.men.Sal as never, config);
+    // THE DEALER'S READING OF HIS REACH OF A ROLL BY PLACE (the lead's B9355; the men's builder's `rollBreakReachAt`, fd6c75aa16,
+    // 4:54 PM MT Dec 16, 2026: his own registration of it follows the table's commit). Registered here for the night with
+    // a hand that holds the roll (HOLDHAND) only, as his scene will: seat = frameOf("Sal"). REACH_OFF=1: none registered
+    // (the table as before this rule; with LAY_AT out of his reach that run MUST be red: the change never comes).
+    const offReach = process.env.HOLDHAND && process.env.REACH_OFF !== "1" ? registerRollReach("Sal", (things, lay) => rollBreakReachAt(things, lay, { at: frameOf("Sal").seat, forward: frameOf("Sal").f })) : () => {};
     const handBones = {} as Record<Man, THREE.Object3D[]>;
     for (const m of MENS) {
       const all: THREE.Object3D[] = [];
@@ -162,7 +169,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // the game, the shop or the table is written: the fold is a move of his, the orders are presses, the rest are
     // his hands. No tick and no seed is written here.
     const HOLDHAND = process.env.HOLDHAND ?? "";
-    const holdHand = { phase: "before" as "before" | "folded" | "taking" | "buying" | "broken" | "held" | "ended" | "ante" | "laying" | "laid", foldTick: -1, tookTick: -1, presses: [] as number[], spentSeen: 0, nextPress: -1, broke: -1, lookAt: -1, lookTick: -1, handEnded: -1, nextAnte: -1, nextAnteKind: "", layTick: -1, laidTick: -1, from: null as [number, number] | null, roll: "", heldAtEnd: "", heldAtAnte: "", lines: [] as string[] };
+    const holdHand = { phase: "before" as "before" | "folded" | "taking" | "buying" | "broken" | "held" | "ended" | "ante" | "laying" | "laid", foldTick: -1, tookTick: -1, presses: [] as number[], spentSeen: 0, nextPress: -1, broke: -1, lookAt: -1, lookTick: -1, handEnded: -1, nextAnte: -1, nextAnteKind: "", layTick: -1, laidTick: -1, from: null as [number, number] | null, roll: "", heldAtEnd: "", heldAtAnte: "", lines: [] as string[], back: { marked: -1, left: -1, lay: -1, again: -1, ticks: 0, inHand: 0, stepMost: 0, at: null as Vec3 | null, rule: "" } };
     const byHandsHold = (): ReturnType<typeof createEngine> => {
       const e = createEngine({ seed, systems: makeSystems({ playerByHands: true }).systems });
       const w = e.world as World;
@@ -222,6 +229,23 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             else { H.phase = "laid"; say("THE LEFT HAND NO LONGER HOLDS THE ROLL"); }
           }
           if (H.phase === "laying" && w.hands.left.holds !== H.roll) { H.laidTick = tick; H.phase = "laid"; say("the left hand let the roll go"); }
+          // THE ROLL'S WAY BACK FROM OUT OF THE DEALER'S REACH (the lead's B9355; rollways.ts `handOffBack`, letgo.ts
+          // `sendBrokenRollBack`): read, never written. Each of its ticks is said once.
+          if (H.phase === "laid") {
+            const r = w.things.list.find((t) => t && t.id === H.roll);
+            const mm = (t: Thing) => `(${(t.p[0] * 1000).toFixed(0)}, ${(t.p[2] * 1000).toFixed(0)}) mm, ${((t.p[1] - TABLE_AT.feltY) * 1000).toFixed(1)} mm over the felt`;
+            if (r && H.back.marked < 0 && typeof r.data.handOffBack === "number") { H.back.marked = tick; say(`the table marks the roll out of the dealer's reach at ${mm(r)}; held by ${String(r.heldBy)}`); }
+            if (r && H.back.marked >= 0 && H.back.left < 0 && r.data.path) { H.back.left = tick; H.back.rule = String(r.data.letGoRule); say(`the roll leaves for its place, where ${r.where}, rule "${H.back.rule}"`); }
+            if (r && H.back.left >= 0 && H.back.lay < 0 && !r.data.path && r.where === "table" && r.asleep) { H.back.lay = tick; say(`the roll lies again at ${mm(r)}`); }
+            if (r && H.back.left >= 0 && H.back.lay < 0) {
+              H.back.ticks++;
+              if (r.heldBy !== null) H.back.inHand++;
+              const last = H.back.at;
+              if (last) H.back.stepMost = Math.max(H.back.stepMost, Math.hypot(r.p[0] - last[0], r.p[1] - last[1], r.p[2] - last[2]));
+              H.back.at = [r.p[0], r.p[1], r.p[2]];
+            }
+            if (r && H.back.again < 0 && typeof r.data.handOffAgain === "number") { H.back.again = tick; say(`the roll is stamped anew at ${mm(r)}`); }
+          }
           const inputs = ph.at(tick, world2);
           if (H.phase === "buying" && tick >= H.nextPress && H.spentSeen === H.presses.length && H.presses.length < Number(process.env.HOLD_BUYS ?? 8)) {
             inputs.presses.push(`shop.buy:${HOLDHAND}`);
@@ -904,6 +928,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
       }
     }
     offSal();
+    offReach();
     seated.leave();
     const shared = pots.filter((p) => p.to.length > 1);
     for (const s of Object.keys(open)) { const o = open[s]; if (o) off.push({ seat: s, from: o.from, to: world.tick - 1, table: o.table, game: o.game }); }
