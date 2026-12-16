@@ -371,3 +371,9 @@
 - With the change on the stage tree: men.wrists60 3 of 6 red (Vince, Donnie; ante, call, idle steps) and men.headturn 1 red (3 pins moved, none over 0.30 rad). Both are running now at the parent c584f27a1338 to tell whose they are. UNKNOWN until read.
 - B5.01 as drawn, seed 1, rough, lead c6cb36aeb53c: the three extra stacks lie 620 mm from Sal's right hold; his action runs +3 to +55 (13 steps of sal.action.push-the-pot.1); his hold comes no nearer than 236 mm; the stacks then go alone to the player's pile, at rest +69.
 - The lead's B8321, B8326: H1.14 is Vince's hair, eyes off the player, after A12.04; lead's tip fetched (one ref) for check copies. A headset: UNKNOWN.
+
+## 1:32 AM Dec 16: A9.13 told to the lead (2025); B5.01 in design
+- Lead B8345: he takes A9.13 (34441c2ae44e) into his join. Held-fan movement: asked table twentyone to own it.
+- B5.01 MEASURED seed 1: Sal is in a sip (right hold at [103,1073,-451]) when the over-push comes; wrists bar is 60 mm per tick.
+- Men offer a1d1becd3d00 (agent/men-sal-take) HELD: touches man.ts 1c stage and headdrawn; my B5.01 hunk must sit beside it.
+- Shop offer 6a0409df HELD.
