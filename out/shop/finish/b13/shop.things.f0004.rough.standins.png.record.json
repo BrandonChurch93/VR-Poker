@@ -1,7 +1,7 @@
 {
-  "made": "Dec 15, 2026, 6:33 PM MT",
+  "made": "Dec 15, 2026, 6:56 PM MT",
   "agent": "lead",
-  "commit": "e47defdb+changes",
+  "commit": "3eee0c07+changes",
   "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
   "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
   "browser": "Google Chrome for Testing 159.0.8154.6",
@@ -16,7 +16,7 @@
   "what": "still",
   "view": "shop.things",
   "frame": 4,
-  "preset": "shop.things",
+  "preset": "show.things",
   "seed": 1987,
   "tier": "rough",
   "samples": 4,
@@ -26,9 +26,9 @@
     "name": "seatStill"
   },
   "diagnostic": "standins",
-  "takeSha256": "3b170144ef35dd9e295231948c13cb869a74ca77d872044c2722cfcddd97f7fa",
-  "loadSeconds": 4.840884851,
-  "drawSeconds": 12.174138977,
+  "takeSha256": "4473f059ed325fb24282a66f14da734c819da0fb37e8b65b85ada807b183a6d6",
+  "loadSeconds": 5.104495448,
+  "drawSeconds": 12.068532066,
   "stats": {
     "calls": 65,
     "triangles": 147082,
