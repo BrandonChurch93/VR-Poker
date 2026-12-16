@@ -70,7 +70,19 @@ export const plainRow = (row) => ({
   key: row.key ?? null,
   offsetTicks: row.offsetTicks ?? 0,
   fadeTicks: row.fadeTicks ?? 0,
+  // A line the talk started silent (its voice or face file was not loaded at its start, the lead's B2264): the
+  // mark is kept so that the mix passes the row over as the page's player does. Absent on every other row.
+  ...(row.silent === true ? { silent: true } : {}),
 });
+
+/**
+ * Why a line the talk started silent is not in the mix (the lead's B8637, Dec 16, 2026; M40 (b), the mixer follows
+ * the page). The page's player passes such a row over before anything else (src/sound/player.ts, `play`): no file
+ * is started, the key keeps what it had, and with no voice sounding the plain sounds are not turned down for it.
+ */
+export const SAID_SILENT = "the talk started this line silent (its voice or face file was not loaded at its start): the page's player passes the row over, and so does the mix";
+/** Is this the row of a line the talk started silent? The page's own test (src/sound/player.ts: `row.kind === "line" && row.silent`). */
+export const saidSilent = (row) => row.kind === "line" && row.silent === true;
 
 // ---- Loudness (ITU-R BS.1770-4) at 48 kHz ----
 const SHELF = { b: [1.53512485958697, -2.69169618940638, 1.19839281085285], a: [-1.69065929318241, 0.73248077421585] };
@@ -420,12 +432,15 @@ export const classOf = (row, bedIds = new Set()) => (row.kind === "line" ? "voic
 
 /**
  * The playing sounds of a log: every `play` with where it ends and how its gain and place change.
- * Returns { voices, notes }. A `stop` or `set` whose key names nothing playing is a note, never a failure.
+ * Returns { voices, notes, silent }. A `stop` or `set` whose key names nothing playing is a note, never a failure.
+ * `silent`: the `play` rows of lines the talk started silent (saidSilent), in the log's order. Such a row is no
+ * playing sound: it ends nothing on its key and gives no span to the turn under a voice, as on the page.
  */
 export const voicesOf = (events, ticks) => {
   const rows = events.map(plainRow).map((r, i) => ({ ...r, order: i })).sort((a, b) => a.tick - b.tick || a.order - b.order);
   const voices = [];
   const notes = [];
+  const silent = [];
   const playing = new Map();
   for (const r of rows) {
     // A row before tick 0 began before the stretch being mixed (a take of the game starts inside a night):
@@ -435,6 +450,10 @@ export const voicesOf = (events, ticks) => {
       continue;
     }
     if (r.action === "play") {
+      if (saidSilent(r)) {
+        silent.push(r);
+        continue;
+      }
       if (r.key && playing.has(r.key)) playing.get(r.key).endTick = r.tick;
       const v = { row: r, startTick: r.tick, endTick: null, fadeOutTicks: 0, changes: [{ tick: r.tick, gain: r.gain, at: r.at }] };
       voices.push(v);
@@ -455,7 +474,7 @@ export const voicesOf = (events, ticks) => {
       }
     } else notes.push({ tick: r.tick, id: r.id, note: `action ${r.action} is not play, stop or set; left out` });
   }
-  return { voices, notes };
+  return { voices, notes, silent };
 };
 
 const gainDb = (dbValue) => 10 ** (dbValue / 20);
@@ -560,12 +579,14 @@ export const renderMix = ({ events, ticks, tickHz, mix, load, listener = () => [
   const lines = [];
   const ownTops = new Map();
   let turnedRows = 0;
-  const { voices, notes } = voicesOf(events, ticks);
+  const { voices, notes, silent: saidSilentRows } = voicesOf(events, ticks);
   const edge = Math.max(1, Math.round(OWN.edgeFadeSeconds * RATE));
   // The least fall of a sound whose key is stopped or taken again, and the least rise of a loop: the page's number where it is handed in.
   const least = leastFadeSeconds === null ? edge : Math.max(edge, Math.round(leastFadeSeconds * RATE));
   const played = [];
   const skipped = [];
+  // A line said silent is skipped whole, with its own reason: its file is never asked for (it may well be there).
+  for (const r of saidSilentRows) skipped.push({ tick: r.tick, id: r.id, kind: r.kind, take: r.take, why: SAID_SILENT });
   const levels = new Map();
   for (const v of voices) {
     const r = v.row;
