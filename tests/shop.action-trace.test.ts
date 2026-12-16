@@ -297,32 +297,22 @@ describe("an action trace: the hand on Vince's and Donnie's glasses (the lead's 
     }
     return out;
   };
-  /** The scripted take asked so that the hand closes, while he drinks, on the place of the world's glass. */
-  const closingOnThePlace = async (man: "Vince" | "Donnie") => {
-    const s = (await firstSips())[man];
+  /** The wrist of a real take of his glass where it stands, on the tick the hand closes: its place from the glass and its turn. */
+  const gripOf = (man: "Vince" | "Donnie"): { off: number[]; q: number[] } => {
     const n = nightOf();
-    n.night.engine.step(s.farTick - 85 - n.world.tick);
+    n.night.engine.step(30);
     n.hands.add([{ do: "take", hand: "left", thing: `glass.${man}` }, { do: "rest", hand: "left" }] as ScriptStep[]);
-    return { s, got: watch(n, 300, man) };
-  };
-
-  // THE FIRST DIFFERENCE (B8302): THE EFFECT IS IN THE WRONG PLACE WHILE HE DRINKS. Not a timing of the test and not a
-  // missing answer: the hold is heard where the glass is not drawn and is not heard where it is. The carried place is
-  // known to the draw alone (his bones); nothing in the world says it, so neither the table's sayGrabbed nor the shop
-  // can read it. Marked it.fails, each row as it should be: struck when the carried glass has a place in the world.
-  it.fails.each(["Vince", "Donnie"] as const)("(6) while %s drinks, a hand that closes on the empty felt where his glass stood is no hold of his glass", async (man) => {
-    const { s, got } = await closingOnThePlace(man);
+    const got = watch(n, 300, man);
     const c = got.closed[0]!;
-    console.log(`MEASURED ${man} drinking: the hand closes on tick ${c.tick} (he does "${c.action}"; the glass is drawn off its place from ${s.from} to ${s.to}), its wrist ${dist(c.wrist, s.place).toFixed(3)} m from the place of glass.${man}; the table says: ${got.rows.join(", ") || "nothing"}; the shop sends: ${got.events.join(", ") || "nothing"}`);
-    expect(c.tick >= s.from && c.tick <= s.to && c.action === "sip", "the hand closed while the glass is drawn in his hand").toBe(true);
-    expect(got.events.filter((e) => e.startsWith("hands.grab.glass."))).toEqual([]);
-  }, 240000);
-
-  it.fails.each(["Vince", "Donnie"] as const)("(7) while %s drinks, a hand that closes on the glass where it is drawn in his hand is heard as hands.grab.glass.<man>", async (man) => {
-    const { s, got: onPlace } = await closingOnThePlace(man);
-    // The same grip as the take's, carried to where the glass is drawn at its farthest: the wrist's offset from the glass and its turn.
-    const c0 = onPlace.closed[0]!;
-    const to = [0, 1, 2].map((k) => s.farAt[k]! + (c0.wrist[k]! - s.place[k]!));
+    const g = n.world.things.list.find((x) => x.id === `glass.${man}`)!.p;
+    return { off: [0, 1, 2].map((k) => c.wrist[k]! - g[k]!), q: c.q };
+  };
+  /** The left hand goes, while he drinks, to `aimed` with the take's own grip, closes there on the tick the glass is farthest from its rest, and goes back. */
+  const closingAt = async (man: "Vince" | "Donnie", where: "felt" | "hand") => {
+    const s = (await firstSips())[man];
+    const g = gripOf(man);
+    const aimed = where === "felt" ? s.place : s.farAt;
+    const to = [0, 1, 2].map((k) => aimed[k]! + g.off[k]!);
     const n = nightOf();
     n.night.engine.step(s.farTick - 62 - n.world.tick);
     const start = n.world.tick, from = [...n.world.hands.left.wrist.p], q0 = [...n.world.hands.left.wrist.q];
@@ -335,15 +325,34 @@ describe("an action trace: the hand on Vince's and Donnie's glasses (the lead's 
         const u = Math.min(1, Math.max(0, (tick - start) / 60)), back = Math.min(1, Math.max(0, (tick - (start + 100)) / 60));
         const share = u * u * (3 - 2 * u) * (1 - back);
         const closed = tick >= start + 62 && tick < start + 90;
-        const left = { ...i.hands.left, wrist: { p: from.map((x, k) => x + (to[k]! - x) * share), q: share > 0.5 ? c0.q : q0 }, pinch: closed ? 1 : 0, curl: closed ? [1, 1, 1, 1, 1] : [0, 0, 0, 0, 0], joints: null, holds: undefined };
+        const left = { ...i.hands.left, wrist: { p: from.map((x, k) => x + (to[k]! - x) * share), q: share > 0.5 ? g.q : q0 }, pinch: closed ? 1 : 0, curl: closed ? [1, 1, 1, 1, 1] : [0, 0, 0, 0, 0], joints: null, holds: undefined };
         return { ...i, hands: { ...i.hands, left } } as unknown as Inputs;
       },
     } as unknown as InputSource);
-    const got = watch(n, 300, man);
+    return { s, got: watch(n, 300, man) };
+  };
+
+  // THE FIRST DIFFERENCE (B8302) WAS: THE EFFECT IS IN THE WRONG PLACE WHILE HE DRINKS. The hold was heard where the
+  // glass is not drawn and was not heard where it is: the carried place was known to the draw alone (his bones).
+  // Rows (6) and (7) were marked it.fails, each as it should be, until the carried glass had a place the world can
+  // read (src/scenes/table/glasshold.ts, B8358); they are plain rows now, and tests/shop.glass-anchor.test.ts holds
+  // the same for the three men, both tiers and the glass put down again.
+  it.each(["Vince", "Donnie"] as const)("(6) while %s drinks, a hand that closes on the empty felt where his glass stood is no hold of his glass", async (man) => {
+    const { s, got } = await closingAt(man, "felt");
+    const c = got.closed[0]!;
+    console.log(`MEASURED ${man} drinking: the hand closes on tick ${c.tick} (he does "${c.action}"; the glass is drawn off its place from ${s.from} to ${s.to}), its wrist ${dist(c.wrist, s.place).toFixed(3)} m from the place of glass.${man}; the table says: ${got.rows.join(", ") || "nothing"}; the shop sends: ${got.events.join(", ") || "nothing"}`);
+    expect(c.tick >= s.from && c.tick <= s.to && c.action === "sip", "the hand closed while the glass is drawn in his hand").toBe(true);
+    expect(got.rows.filter((r) => r.startsWith(`glass.${man} `))).toEqual([]);
+    expect(got.events.filter((e) => e.startsWith("hands.grab.glass."))).toEqual([]);
+  }, 240000);
+
+  it.each(["Vince", "Donnie"] as const)("(7) while %s drinks, a hand that closes on the glass where it is drawn in his hand is heard as hands.grab.glass.<man>, and as nothing else of a hand on him", async (man) => {
+    const { s, got } = await closingAt(man, "hand");
     const c = got.closed[0];
     console.log(`MEASURED ${man} drinking: the hand goes to where his glass is drawn on tick ${s.farTick} (${mm(s.farAt)}) and closes on tick ${c?.tick ?? -1} (he does "${c?.action ?? "?"}"), its wrist ${c ? dist(c.wrist, s.farAt).toFixed(3) : "?"} m from that place; the table says: ${got.rows.join(", ") || "nothing"}; the shop sends: ${got.events.join(", ") || "nothing"}`);
     expect(c, "the hand closes").toBeDefined();
-    expect(got.events.filter((e) => e.startsWith("hands.grab.glass."))).toEqual([`hands.grab.glass.${man.toLowerCase()}@${c!.tick}`]);
+    expect(got.rows).toEqual([`glass.${man} on ${man}@${c!.tick}`]);
+    expect(got.events.filter((e) => e.startsWith("hands."))).toEqual([`hands.grab.glass.${man.toLowerCase()}@${c!.tick}`]);
   }, 240000);
 });
 
