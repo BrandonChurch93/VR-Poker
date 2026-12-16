@@ -360,7 +360,16 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   //     on the felt piles, 300 mm off); the 20 stacks he and Donnie paid from the rail on their left, 70.3 to
   //     222.8 mm. The player's own push is as before. No count, no owner and no tick is changed by this.
   const waits = toppingUp(things, seat, tick);
-  const rank = (t: Thing): number => (owedOn(t) ? 4 : pulled.includes(t) ? 2 : onItsWay(t) ? (waits ? 0 : 3) : 1);
+  // A STACK IN A HAND IS TAKEN AFTER EVERY OTHER THAT CAN PAY (the lead's B9045, Dec 16, 2026: "push stealing the
+  // player's held cash ... prefer freely payable nonheld stack"; B8259: "don't steal held cash"). Until this a held
+  // stack counted as one "on its way" (`onItsWay`), so among those the highest went first, and a stack carried in a
+  // hand is the highest. MEASURED before (tests/table.heldpush, a made world, the hand through the table's input):
+  // with the change of a roll of his on its way and a stack in his left hand, a push of 1 took the held stack out
+  // of his hand (548 mm from his grip, the pot's) and left all the change. Now it ranks after the lying ones, the
+  // pulled ones and the ones on a way (and is not the first while a top up is under way), before only the one
+  // already owed to another push. OPEN, as before: with nothing else of his to pay, the held one is still taken
+  // (the game has taken the amount). No count, owner of another piece, tick or order of the rest is changed.
+  const rank = (t: Thing): number => (owedOn(t) ? 4 : t.heldBy !== null ? 3.5 : pulled.includes(t) ? 2 : onItsWay(t) ? (waits ? 0 : 3) : 1);
   const all = loose();
   const placeOf = (t: Thing): number => (seat === "You" ? 0 : Math.max(0, Number(t.data.pile ?? 0) - 1));
   const lying = all.filter((t) => rank(t) === 1);
