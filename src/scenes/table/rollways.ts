@@ -106,8 +106,10 @@ export const HAND_OFF_M = 0.03;
  *     "roll_in" anew from where it lies and waits there for a fresh "break a roll" of his, as a roll broken where
  *     it lay does; the held change is stamped from the same tick, so one action of his takes the roll and brings
  *     the one change. They wait for it whether or not it stands in his queue yet (`mvAgain`).
- *   - THE LIMITS, so that nothing waits for ever: the held change no later than `ROLL_WAIT_MOST_SECONDS` from the
- *     BREAK (`mvBound`) while the roll is not stamped anew; the roll that lies, and from then its change with it
+ *   - THE LIMITS: the held change no later than `ROLL_WAIT_MOST_SECONDS` from the BREAK (`mvBound`) where its
+ *     roll is no longer the one left in the player's hand; while it is (in his hand, or let go and not lying
+ *     yet) the change stays held past that limit and never goes on its own (the lead's B9302; handsteps.ts,
+ *     stampMen); the roll that lies, and from then its change with it
  *     (B9197), no later than that from the new stamp; past them the piece is written
  *     alone and goes with no hand, as the queue rule's limit has it (`mvWaitOut`). A player who never lets the roll
  *     go keeps it in his hand: a roll that is no money and that no count reads.
