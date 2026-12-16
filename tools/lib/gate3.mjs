@@ -186,11 +186,39 @@ export const namedLine = (tests, pattern, where = "") => {
 
 /** One core grip's line from the record of tools/lib/gate-hands.ts. */
 export const gripLine = (record, grip) => {
-  const g = (record?.grips || []).find((x) => x.grip === grip);
+  const g = Array.isArray(record?.grips) && record.grips.find((x) => x?.grip === grip);
   if (!g) return r3(NONE, "tools/lib/gate-hands.ts gave no row for this grip");
-  if (!g.measured) return r3(NONE, short(g.why.join("; "), 300));
-  if (!g.pass) return r3(FAIL, short(g.why.join("; "), 300));
+  const why = Array.isArray(g.why) ? short(g.why.join("; "), 300) : "";
+  if (g.measured !== true) return r3(NONE, why || "not measured");
+  if (g.pass !== true || why) return r3(FAIL, why || "the grip did not pass");
   const n = g.numbers || {};
+  const { hands: { checks }, clock: { tickHz } } = config();
+  // Penetration and depth below the felt are signed: negative is clearance.
+  // Gaps, offsets and travel, in contrast, are measured distances.
+  const within = (x, hi) => Number.isFinite(x) && x <= hi;
+  const distance = (x, hi) => within(x, hi) && x >= 0;
+  if (!Number.isInteger(n.ticksHeld) || n.ticksHeld < 1 || !Number.isInteger(n.blendTicks) || n.blendTicks < 1 ||
+      n.blendTicks > Math.min(n.ticksHeld, Math.round(tickHz * checks.blendInSeconds)) ||
+      !within(n.deepestMm, checks.skinDeepMm) || !distance(n.thumbFromSeatMm, checks.thumbSeatMm) ||
+      !distance(n.restFromAimMm, checks.returnToleranceMm))
+    return r3(FAIL, "missing or out-of-bounds hold, contact, closing time or return");
+  if (grip === "lamp chain" || grip === "card fan") {
+    if (n.heldIn !== grip || !Number.isInteger(n.ticks) || n.ticks <= n.ticksHeld ||
+        ![n.handsClearMm, n.headClearMm].every(x => Number.isFinite(x) && x > 0) || !within(n.underFeltMm, 0.001))
+      return r3(FAIL, "missing or failed clearance on the way in, during the hold or on the way back");
+  }
+  if (grip === "lamp chain") {
+    if (n.pulls !== 1 || n.pending !== "unchanged" || n.released !== true || n.ticksHeld <= n.blendTicks ||
+        !Number.isFinite(n.pullMm) || n.pullMm <= 0 || !distance(n.indexGapMm, 1) || !distance(n.thumbFromSeatMm, 1) || !distance(n.gripErrorMm, 0.5))
+      return r3(FAIL, "missing the measured handle pull, release or unchanged poker decision");
+    return r3(PASS, `held the handle ${n.ticksHeld} ticks; deepest ${n.deepestMm} mm, thumb and index gaps ${n.thumbFromSeatMm} and ${n.indexGapMm} mm, closed by tick ${n.blendTicks}; one pull of ${n.pullMm} mm, ${n.restFromAimMm} mm extension after release, poker decision unchanged`);
+  }
+  if (grip === "card fan") {
+    if (n.cardsReturned !== 5 || !Number.isInteger(n.ticksRaised) || n.ticksRaised < tickHz || n.ticksRaised > n.ticksHeld ||
+        n.cardsMeasured !== 5 * n.ticksHeld || !distance(n.padGapMm, checks.thumbSeatMm) || !distance(n.seatGapMm, checks.thumbSeatMm) ||
+        !distance(n.lagAfterMm, checks.returnToleranceMm)) return r3(FAIL, "missing a measurement for the five held or returned cards");
+    return r3(PASS, `held five cards for ${n.ticksHeld} ticks, raised for ${n.ticksRaised}; deepest ${n.deepestMm} mm, thumb ${n.thumbFromSeatMm} mm from its seat, closed by tick ${n.blendTicks}; five back in their own places within ${n.restFromAimMm} mm`);
+  }
   return r3(PASS, `held ${n.ticksHeld} ticks in its core grip; deepest ${n.deepestMm} mm, thumb ${n.thumbFromSeatMm} mm from its seat, in over ${n.blendTicks} ticks, put down ${n.restFromAimMm} mm from the aim`);
 };
 

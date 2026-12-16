@@ -3,7 +3,8 @@
 // test, at every tick and never by sampling: for each grip, a scripted reach, grab, use and put-down passes
 // `hands.checks`"; kit/07-QUALITY-BAR.md, Machine checks, `npm run hands`: "Each grip in `hands.coreGrips`
 // passes `hands.checks` at every tick, once the thing it holds is built").
-// For each name in config.hands.coreGrips: the thing it holds is put on the hands' bench (src/hands/bench.ts),
+// The fan and the lamp are measured in their own systems (grip-routes.ts). For each other name in
+// config.hands.coreGrips: the thing it holds is put on the hands' bench (src/hands/bench.ts),
 // a scripted hand takes it, uses it (look) and puts it down, and at EVERY tick the bench's own measures are
 // read against config.hands.checks, as tests/hands.grips.test.ts reads them for the generic grips. A core grip
 // passes only when the hand held the thing in THAT grip: a thing held in a generic grip (config.hands.
@@ -19,10 +20,11 @@ import { scriptedHands, type ScriptStep } from "../../src/hands/sources/scripted
 import { genericGripFor, gripFor } from "../../src/hands/grips";
 import { moreOf } from "../../src/hands/system";
 import { KINDS, plainRadius, type Kind } from "../../src/scenes/table/kinds";
+import { measureChain, measureFan } from "./grip-routes";
 
 /**
  * The thing each core grip holds, by its kind in src/scenes/table/kinds.ts. "fan": the player's dealt row, taken up as
- * a fan. null: no thing of the table carries it, so this bench cannot measure it.
+ * a fan. "lamp_chain": the handle in the room, not a thing on the table.
  */
 export const THINGS: Record<string, string | null> = {
   "card fan": "fan",
@@ -37,7 +39,7 @@ export const THINGS: Record<string, string | null> = {
   peanut: "peanut",
   dice: "die",
   "car keys": "keys",
-  "lamp chain": null, // hangs from the lamp: it is not a thing of the table, and no tool here pulls it
+  "lamp chain": "lamp_chain",
   "ranking card": "ranking_card",
   "house card": "house_card",
   cigar: "cigar",
@@ -56,7 +58,7 @@ export interface GripResult {
   measured: boolean;
   pass: boolean;
   why: string[];
-  numbers: Record<string, number | string | null>;
+  numbers: Record<string, number | string | boolean | null>;
 }
 
 
@@ -76,10 +78,10 @@ export const measureGrip = (grip: string): GripResult => {
   const why: string[] = [];
   const numbers: GripResult["numbers"] = {};
   try {
+    if (kind === "fan") return measureFan();
+    if (kind === "lamp_chain") return measureChain();
     const bench = handsBench({ seed: SEED });
-    const fan = kind === "fan";
-    if (fan) bench.table.dealRow(bench.world);
-    const thing = fan ? { id: "fan.You" } : bench.table.put(bench.world, kind, FROM[0], FROM[1]);
+    const thing = bench.table.put(bench.world, kind, FROM[0], FROM[1]);
     const script: ScriptStep[] = [
       { do: "take", hand: "right", thing: thing.id },
       { do: "look", hand: "right" },
@@ -93,8 +95,8 @@ export const measureGrip = (grip: string): GripResult => {
     // own few sizes and a 20 mm stand-in for the rest; hands.checks read on a stand-in are not a measure of the thing.
     const first = bench.table.port.shape(bench.world, thing.id);
     const real = KINDS[kind];
-    const sizeTrue = !fan && !!first && !!real && isTablesOwn(first, real);
-    numbers.benchSize = fan ? "the bench's stand-in disc for a fan" : !first ? "none" : `${(first.radius * 2000).toFixed(0)} x ${(first.halfHeight * 2000).toFixed(1)} mm${sizeTrue ? ", the table's own" : real ? `, not the table's ${(asThePortReads(real).radius * 2000).toFixed(0)} x ${(asThePortReads(real).halfHeight * 2000).toFixed(1)} mm as its port reads it` : ", and the table has no such kind"}`;
+    const sizeTrue = !!first && !!real && isTablesOwn(first, real);
+    numbers.benchSize = !first ? "none" : `${(first.radius * 2000).toFixed(0)} x ${(first.halfHeight * 2000).toFixed(1)} mm${sizeTrue ? ", the table's own" : real ? `, not the table's ${(asThePortReads(real).radius * 2000).toFixed(0)} x ${(asThePortReads(real).halfHeight * 2000).toFixed(1)} mm as its port reads it` : ", and the table has no such kind"}`;
     const seen = { deepest: -Infinity, thumb: 0, blendTicks: 0, grabbedAt: -1, hands: Infinity, head: Infinity, under: -Infinity, held: 0 };
     const grips = new Set<string>();
     let ticks = 0;
@@ -122,9 +124,8 @@ export const measureGrip = (grip: string): GripResult => {
     }
     for (let i = 0; i < 30; i++) bench.tick();
     const lagAfter = moreOf(bench.world).right.lag;
-    // a fan is put down as its cards: the first of them stands for where it came to rest
-    const t = bench.world.things.list.find((x) => x.id === thing.id) ?? (fan ? bench.world.things.list.find((x) => x.kind === "card" && x.where === "table") : undefined);
-    const restMm = t && !fan ? Math.hypot(t.p[0] - TO[0], t.p[2] - TO[1]) * 1000 : null;
+    const t = bench.world.things.list.find((x) => x.id === thing.id);
+    const restMm = t ? Math.hypot(t.p[0] - TO[0], t.p[2] - TO[1]) * 1000 : null;
     Object.assign(numbers, {
       ticks,
       ticksHeld: seen.held,

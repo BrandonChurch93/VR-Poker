@@ -1076,7 +1076,7 @@ export const headTopOnLeg = (headsSaid: HeadsSaid, ax: number, ay: number, az: n
  * his axis is not held (its ticks behind and its end are as they were).
  */
 export const HELD_AT_AXIS = { nearAxisM: 0.01, stillStepM: 0.015 } as const;
-export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsSaid = NO_HEADS_SAID, now?: Readonly<Vec3>): Vec3 => {
+export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsSaid = NO_HEADS_SAID, now?: Readonly<Vec3>, groundHalf = half): Vec3 => {
   const heads = headSolidsOf(headsSaid);
   const px = Array.isArray(p) ? p[0] : NaN;
   const py = Array.isArray(p) ? p[1] : NaN;
@@ -1136,9 +1136,11 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
   const cx = x;
   const cz = z;
   const ground = groundAt(x, z);
-  if (y - half < ground.y) {
-    const deep = ground.y - (y - half);
-    if (ground.name === "floor" || deep <= SIM.dipM) y = ground.y + half;
+  // A card laid flat needs only its own thickness above the felt. Keep the full clearance for
+  // room and head traversal: the hand can turn that same card upright while passing a man.
+  if (y - groundHalf < ground.y) {
+    const deep = ground.y - (y - groundHalf);
+    if (ground.name === "floor" || deep <= SIM.dipM) y = ground.y + groundHalf;
     else if (ground.name === "felt" || ground.name === "rail") {
       const d = hyp2(x, z);
       const nx = d > 1e-9 ? x / d : 0;
@@ -1146,8 +1148,8 @@ export const keepOut = (p: Vec3, half: number, radius: number, headsSaid: HeadsS
       x = nx * (TABLE.radius + radius + 1e-6);
       z = nz * (TABLE.radius + radius + 1e-6);
       // Outside the table it may still be over a side spot or in a man: then it lies on the table's top after all.
-      if (insideASolid([x, y, z], half, radius, heads) !== null) { x = cx; z = cz; y = ground.y + half; }
-    } else y = ground.y + half;
+      if (insideASolid([x, y, z], half, radius, heads) !== null) { x = cx; z = cz; y = ground.y + groundHalf; }
+    } else y = ground.y + groundHalf;
   }
   return [x, y, z];
 };

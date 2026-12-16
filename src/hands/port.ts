@@ -27,6 +27,8 @@ export interface ThingShape {
   count?: number;
   /** The fan: the turn from one card to the next, radians, as the table draws it (a port that does not say: a man's fan's, 0.2). */
   step?: number;
+  /** Corners of the cards of a fan in its plate frame. The wrist clears the table with them, not just the plate's middle. */
+  floorCorners?: readonly Vec3[];
   /** Where it is now, as world.things says. */
   where: string;
   /** Whose it is, as world.things says (a seat's name, "pot", null). A port that does not say: nobody's. */

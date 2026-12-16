@@ -32,6 +32,10 @@ export const spotOf = (t: Thing): CardSpot => t.data.spot as CardSpot;
 
 const THICK = kindOf("card").size[1];
 const CARD_LONG = kindOf("card").size[2];
+const CARD_WIDE = kindOf("card").size[0];
+/** The half extent of the card along the room's up, not half its length regardless of tilt. */
+export const cardHalfUp = (q: Quat): number =>
+  Math.abs(qTurn(q, [CARD_WIDE / 2, 0, 0])[1]) + Math.abs(qTurn(q, [0, THICK / 2, 0])[1]) + Math.abs(qTurn(q, [0, 0, CARD_LONG / 2])[1]);
 const deckAt = placeOf("deck").at;
 const discardsAt = placeOf("discards");
 
@@ -598,6 +602,7 @@ export const faceOf = (t: Thing): Vec3 => qTurn(t.q, [0, 1, 0]);
 const FAN_OUT_TRIES = 6;
 /** Where each card sits by the hand before it is kept out: three numbers a card, grown once and kept. */
 const FAN_SAT: number[] = [];
+const FAN_HALF_UP: number[] = [];
 const FAN_AT: Vec3 = [0, 0, 0];
 /** poseFan's going round (written in place): where the fan's middle card was on the tick before, where it is put now, and each card from the middle card. */
 const FAN_WAS: Vec3 = [0, 0, 0];
@@ -612,6 +617,7 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
     FAN_SAT[3 * i] = pose.p[0];
     FAN_SAT[3 * i + 1] = pose.p[1];
     FAN_SAT[3 * i + 2] = pose.p[2];
+    FAN_HALF_UP[i] = seat === "You" ? cardHalfUp(pose.q) : CARD_LONG / 2;
     t.q = pose.q;
     t.v = [0, 0, 0];
     t.w = [0, 0, 0];
@@ -620,8 +626,8 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
     t.where = seat === "You" ? "hand" : "man";
     t.data.faceUp = false;
   });
-  // A card in a fan stands on its edge: it is as tall as it is long. It stays out of every solid; with the men's
-  // drawn heads handed on a man is his head over his shoulders, and the fan is moved whole.
+  // The player also holds the fan flat. The table uses each card's projected height; for the men and
+  // the way round a head keep the standing clearance. The whole fan moves together as before.
   const tries = heads === undefined ? 1 : FAN_OUT_TRIES;
   // THE FAN GOES ROUND HIS HEAD, NOT THROUGH IT (the lead's B3289 (6), Dec 8, 2026), as a held thing does
   // (queries.ts, carry; things.ts, heldRound). Put out at the nearest side of where the hand is, the fan was
@@ -660,7 +666,7 @@ export const poseFan = (things: ThingsSlice, seat: SeatName, hold: Pose, heldBy:
         FAN_AT[0] = FAN_SAT[3 * i] + sx;
         FAN_AT[1] = FAN_SAT[3 * i + 1] + sy;
         FAN_AT[2] = FAN_SAT[3 * i + 2] + sz;
-        const out = keepOut(FAN_AT, CARD_LONG / 2, CARD_LONG / 2, heads);
+        const out = keepOut(FAN_AT, CARD_LONG / 2, CARD_LONG / 2, heads, undefined, FAN_HALF_UP[i]);
         const dx = out[0] - FAN_AT[0];
         const dy = out[1] - FAN_AT[1];
         const dz = out[2] - FAN_AT[2];
@@ -1379,7 +1385,6 @@ const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: r
  * (`data.showUp`, ticks gone; moved by `stepFanWays`), so the drawer keeps nothing (B818, 3).
  */
 export const SHOW_TURN_TICKS = 7;
-const CARD_WIDE = kindOf("card").size[0];
 /**
  * Which way round a seat's row turns at the show (the lead's B1193 (1), Dec 5, 2026): the way that brings the
  * cards' faces round on the player's side, so the player sees faces coming up, not backs. +1 or -1 times the
