@@ -14,17 +14,21 @@
 // The first deals inside the two nights below are read by the same lines as the draw and are right today.
 //
 // THIS FILE IS RED UNTIL THE RUNTIME IS MENDED: MEASURED on 638c02e656, 2 failed of 2. It changes no runtime file.
+// PROVED BY ACTION, NOT BY THE BUG APPEARING (the lead's B9308): a row does not ask that a deal be caught behind
+// the take. On a tree where the shop's ticks moved, or where the game waits for the dealer's hands, no deal may be
+// queued behind a take at all (MEASURED by whole_game_joiner on its scratch, seed 1: 0 ticks); the row then still
+// reads every dealt card by what Sal is doing, and passes or fails on that alone.
 //
 // WHAT IT READS, in each night to the tick given, with the three men seated as on the page and Sal's own giver
 // registered (registerSalHandSteps, as src/scenes/sal/built/index.ts does): every card the table stamps as dealt by
 // Sal ("deal": the first deal, the draw, his own draw). For each: the action the stamp is written with; whether it
 // has a hand's steps; and what Sal is doing on the tick the card first leaves the place it lay in.
-// It asks: (1) the case the row is named for arose (read from Sal himself, not from the stamp: a deal waits in his
-// queue or inbox while he is in "take the money"); (2) every dealt card is written with a dealing action; (3) every
-// dealt card has a hand's steps; (4) no dealt card leaves its place while he is in another action.
-// No tick, count or balance is pinned; the ticks in the logs are MEASURE lines. A mend that lets the card wait for
-// his "deal the draw" and one that makes the take give way to the deal both pass (2) to (4); if the take gives way
-// before the deal is ever queued, line (1) no longer reads the case and must be read again, not dropped.
+// It asks: (1) the row holds what it is for: Sal took a price at least once, and at least one card was dealt after
+// his first take began; (2) every dealt card is written with a dealing action; (3) every dealt card has a hand's
+// steps; (4) no dealt card leaves its place while he is in another action.
+// No tick, count or balance is pinned; the ticks in the logs are MEASURE lines, and so is the count of ticks a deal
+// waited in his queue or inbox behind a take (the bug's own sign; 0 is a fair reading). A mend that lets the card
+// wait for his "deal the draw", one that makes the take give way and one that holds the game's deal all pass.
 // NOT READ HERE: his drawn hand at the card, the card's way in the air, sound. A headset: UNKNOWN.
 import { beforeAll, describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -48,12 +52,15 @@ const read = (seed: number, script: { tick: number; presses: string[] }[], toTic
   const night = startNight({ preset: "night.later", seed, mode: "capture", autoplay: true, script } as never);
   const w = night.engine.world as World;
   const cards = new Map<string, Card>();
-  /** Ticks on which a deal waits in his queue or inbox while he takes a price, and the first of them. */
+  /** Ticks on which a deal waits in his queue or inbox while he takes a price, and the first of them. Measured only. */
   let waits = 0, waitFirst = -1;
+  /** Each take of a price, by the tick it began on. */
+  const takes = new Set<number>();
   while (w.tick < toTick) {
     night.engine.step(1);
     const sal = w.men.Sal;
     const tick = w.tick;
+    if (sal.action === TAKE) takes.add(sal.actionSince);
     if (sal.action === TAKE && [...sal.queue, ...sal.inbox].some((q) => typeof q?.action === "string" && DEALS.includes(q.action))) {
       waits++;
       if (waitFirst < 0) waitFirst = tick;
@@ -74,12 +81,12 @@ const read = (seed: number, script: { tick: number; presses: string[] }[], toTic
       if (c.leftAt < 0 && Math.hypot(t.p[0] - c.from[0]!, t.p[1] - c.from[1]!, t.p[2] - c.from[2]!) > LEFT_M) { c.leftAt = tick; c.salThen = `${sal.action}@${sal.actionSince}`; }
     }
   }
-  return { cards: [...cards.values()], waits, waitFirst };
+  return { cards: [...cards.values()], waits, waitFirst, takes: [...takes].sort((a, b) => a - b) };
 };
 
 const NIGHTS = [
-  { name: "seed 2, five things bought: Donnie's one draw card inside the take of the fifth price", seed: 2, script: [buy("ball", 104), buy("darts", 830), buy("dice", 1556), buy("peanuts", 2282), buy("beer", 3008)], to: 3720 },
-  { name: "seed 1, five things bought: three draw cards inside the take of the fifth price", seed: 1, script: [buy("ball", 67), buy("darts", 780), buy("dice", 1493), buy("peanuts", 2206), buy("beer", 2919)], to: 3900 },
+  { name: "seed 2, five things bought", seed: 2, script: [buy("ball", 104), buy("darts", 830), buy("dice", 1556), buy("peanuts", 2282), buy("beer", 3008)], to: 3720 },
+  { name: "seed 1, five things bought", seed: 1, script: [buy("ball", 67), buy("darts", 780), buy("dice", 1493), buy("peanuts", 2206), buy("beer", 2919)], to: 3900 },
 ];
 
 describe("a dealt card is dealt by Sal's hand, also while he takes a price", () => {
@@ -98,12 +105,13 @@ describe("a dealt card is dealt by Sal's hand, also while he takes a price", () 
       const wrong = written.filter((c) => !DEALS.includes(c.action));
       const handless = written.filter((c) => !c.steps);
       const early = got.cards.filter((c) => c.leftAt >= 0 && !DEALS.includes(c.salThen.split("@")[0]!));
+      const afterTake = written.filter((c) => got.takes.length > 0 && c.first > got.takes[0]!);
       const groups = new Map<string, number>();
       for (const c of written) { const k = `${c.first} "${c.action}"`; groups.set(k, (groups.get(k) ?? 0) + 1); }
-      console.log(`MEASURED ${n.name}, to tick ${n.to}: cards stamped as dealt by Sal ${written.length} (${[...groups].map(([k, v]) => `${v} of tick ${k}`).join(", ")}); a deal waited in his queue or inbox while he took a price on ${got.waits} ticks, first ${got.waitFirst}; written with another action ${wrong.length}; with no hand's steps ${handless.length}; left their place while he was in another action ${early.length}`);
+      console.log(`MEASURED ${n.name}, to tick ${n.to}: cards stamped as dealt by Sal ${written.length} (${[...groups].map(([k, v]) => `${v} of tick ${k}`).join(", ")}); his takes of a price began on ${got.takes.join(", ") || "none"}; cards dealt after the first of them ${afterTake.length}; a deal waited in his queue or inbox while he took a price on ${got.waits} ticks, first ${got.waitFirst}; written with another action ${wrong.length}; with no hand's steps ${handless.length}; left their place while he was in another action ${early.length}`);
       for (const c of [...new Set([...wrong, ...handless, ...early])]) console.log(`MEASURED   ${said(c)}`);
-      expect(written.length, "cards stamped as dealt by Sal").toBeGreaterThan(0);
-      expect(got.waits, "the case arose: a deal waited behind his take of a price").toBeGreaterThan(0);
+      expect(got.takes.length, "Sal took a price in this night").toBeGreaterThan(0);
+      expect(afterTake.length, "cards dealt by Sal after his first take of a price began").toBeGreaterThan(0);
       expect(wrong.map(said), "dealt cards written with an action that is not a deal").toEqual([]);
       expect(handless.map(said), "dealt cards with no hand's steps").toEqual([]);
       expect(early.map(said), "dealt cards that left their place while he was in another action").toEqual([]);
