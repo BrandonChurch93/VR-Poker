@@ -22,7 +22,7 @@ import type { World } from "../src/core/world";
 import { MOMENT } from "../src/talk/data";
 import { SIREN_MOMENT, SIREN_SOUND, TUNING } from "../src/talk/tuning";
 import { SIREN_LINES, sirenNight, sirenSpanOfTheList, wordsOfSirens, type SirenNight } from "../src/capture/testing/sirens";
-import * as room from "../src/scenes/room";
+import { STREET, streetOff } from "../src/scenes/room";
 
 const hz = config.clock.tickHz;
 const SEEDS = [2, 3, 1987] as const;
@@ -92,13 +92,6 @@ const STREET_ON: Record<number, { chain: string; lastTick: number; lines: number
   3: { chain: "e717324755d08cc6", lastTick: 96453, lines: 527, sirens: [[21857, 21929, 5, true], [64899, 64971, 13, false]] },
   1987: { chain: "bb9ca9c57a656d0f", lastTick: 113921, lines: 661, sirens: [[28326, 38108, 8, true], [74895, 74967, 15, false]] },
 };
-/**
- * Does the room of this tree have a street? Read by name off the room's index, as src/capture/testing/sirens.ts
- * reads `streetOff`: the street reaches the join in a lay of its own (c4161835a), after this file. Until it is
- * there the row below holds the standing readings, since a night no room asks a siren of has none; from then on
- * it holds the pins above. When the street is on main this switch and the row's first half go.
- */
-const HAS_STREET = typeof (room as unknown as { sirenHands?: unknown }).sirenHands === "function";
 const TWO_A_NIGHT = "two a night (minutes 7 and 14)";
 const HARD = "one every 24 s from second 30";
 const SCHEDULES: Record<string, number[]> = {
@@ -129,8 +122,10 @@ describe("the siren and the table: kit/addenda/014", () => {
     for (const seed of SEEDS) {
       const n = sirenNight(seed, [], span, false);
       expect(n.sirens.length).toBe(0);
-      expect(n.lastTick, `seed ${seed}, last tick`).toBe(STANDING[seed].lastTick);
-      expect(n.chain.slice(0, 16), `seed ${seed}, the chained hash`).toBe(STANDING[seed].chain);
+      expect(n.played).toEqual([]);
+      expect(n.moved).toEqual([]);
+      expect.soft(n.lastTick, `seed ${seed}, last tick`).toBe(STANDING[seed].lastTick);
+      expect.soft(n.chain.slice(0, 16), `seed ${seed}, the chained hash`).toBe(STANDING[seed].chain);
       expect(n.lines.filter((l) => SIREN_LINES.includes(l.lineId)).length, `seed ${seed}: D1.m15 is never said without a siren`).toBe(0);
       console.log(`MEASURED no siren due, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading; D1.m15's lines said 0 times`);
     }
@@ -142,7 +137,7 @@ describe("the siren and the table: kit/addenda/014", () => {
       const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true, soundingSpan: (id) => (id === SIREN_SOUND ? span : null) });
       const world = night.engine.world as World;
       // The join's line: the room's own street off, as `sirenNight` does it when its fourth argument is false.
-      (room as unknown as { streetOff?: (world: World) => void }).streetOff?.(world);
+      streetOff(world);
       let both = createHash("sha256").update(String(seed)).digest("hex");
       let game = both;
       while (!world.game.over && world.tick < 400_000) {
@@ -152,9 +147,9 @@ describe("the siren and the table: kit/addenda/014", () => {
         game = createHash("sha256").update(game).update(g).digest("hex");
       }
       // It is the same night as the row above reads: the same last tick and the same chain of both.
-      expect(world.tick, `seed ${seed}, last tick`).toBe(STANDING[seed].lastTick);
-      expect(both.slice(0, 16), `seed ${seed}, the chain of both, as the row above reads it`).toBe(STANDING[seed].chain);
-      expect(game.slice(0, 16), `seed ${seed}, the chain of world.game alone`).toBe(GAME_ALONE[seed]);
+      expect.soft(world.tick, `seed ${seed}, last tick`).toBe(STANDING[seed].lastTick);
+      expect.soft(both.slice(0, 16), `seed ${seed}, the chain of both, as the row above reads it`).toBe(STANDING[seed].chain);
+      expect.soft(game.slice(0, 16), `seed ${seed}, the chain of world.game alone`).toBe(GAME_ALONE[seed]);
       console.log(`MEASURED no siren due, seed ${seed}: chained sha256 of world.game alone ${game.slice(0, 16)}…`);
     }
   });
@@ -163,13 +158,15 @@ describe("the siren and the table: kit/addenda/014", () => {
     for (const seed of SEEDS) {
       const n = sirenNight(seed, [], span);
       const sirens = n.sirens.map((s) => [s.dueTick, s.startTick, s.hand, s.saidTick !== null]);
-      if (!HAS_STREET) {
-        // No street in this tree's room: nothing asks for a siren, and the night is the standing one.
-        expect({ chain: n.chain.slice(0, 16), lastTick: n.lastTick, sirens }, `seed ${seed}, a room with no street`).toEqual({ ...STANDING[seed], sirens: [] });
-        console.log(`MEASURED the room has no street in this tree, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading, no siren`);
-        continue;
+      expect(n.sirens.length).toBeGreaterThan(0);
+      expect(n.played, `seed ${seed}: one audible start on the very tick each quiet begins`).toEqual(n.sirens.map(s => s.startTick));
+      const pans: number[] = [];
+      for (const s of n.sirens) {
+        const end = Math.min(s.startTick + Math.round(span!.seconds * hz), n.lastTick + 1);
+        for (let t = s.startTick + STREET.moveEveryTicks; t < end; t += STREET.moveEveryTicks) pans.push(t);
       }
-      expect({ chain: n.chain.slice(0, 16), lastTick: n.lastTick, lines: n.lines.length, sirens }, `seed ${seed}, the street on (it moves with any engine mend)`).toEqual(STREET_ON[seed]);
+      expect(n.moved, `seed ${seed}: the pass keeps moving through the file's tail`).toEqual(pans);
+      expect.soft({ chain: n.chain.slice(0, 16), lastTick: n.lastTick, lines: n.lines.length, sirens }, `seed ${seed}, the street on (it moves with any engine mend)`).toEqual(STREET_ON[seed]);
       // The room's siren sets D1.m15 off in the middle of the night alone, and no line is being said where one starts.
       for (const s of n.sirens) expect(s.setOff, `seed ${seed}: the siren of hand ${s.hand} (${s.phase})`).toBe(s.phase === "middle");
       expect(n.saidAtStart, `seed ${seed}: lines being said on the tick a siren starts`).toEqual(n.sirens.map(() => []));

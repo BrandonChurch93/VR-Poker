@@ -4,7 +4,7 @@
 import { gameSystem, type GameSetup } from "../game/system";
 import { handsSystem, movesSystem, tablePort } from "../hands";
 import { system as donnie } from "../scenes/donnie";
-import { system as room } from "../scenes/room";
+import { streetDoor, system as room } from "../scenes/room";
 import { system as sal } from "../scenes/sal";
 import { soundPlaces } from "../scenes/sal/puppet/rest";
 import { showsSystem as tableShows, system as things } from "../scenes/table";
@@ -16,7 +16,7 @@ import { shopSystem, type ShopSystem } from "../shop";
 import { system as ui } from "../ui/system";
 import { madeUpPlayerByName } from "./standins/moves";
 import { activityReader } from "./activity";
-import { talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
+import { sirenDue, sirensOf, talkJoin, type TalkJoin, type TalkJoinOptions, type TalkPicks } from "../talk";
 import { config as showcase, type ShowcaseConfig } from "./config";
 import type { System } from "./world";
 
@@ -36,6 +36,10 @@ export const makeSystems = (setup: Omit<GameSetup, "hook"> & { playerByHands?: b
   // same in every mode (the page, a take, the tests): the built man's pinned mouth where one is pinned, else
   // the stand-in's mouth at rest (src/scenes/sal/puppet/rest.ts). A place is written into the sound's log.
   setPlaces(soundPlaces(setup.config ?? showcase));
+  // The game advances its talk hook before the room steps. This lets the
+  // room play each siren on the very tick the table falls quiet. These two
+  // lookups are keyed by world, not by the last night to be constructed.
+  streetDoor({ sirenDue, sirensOf });
   // The talk times a line by its voice file where the sound has one, and in live play waits for a line's
   // file to be loaded; in a capture it never asks whether one is loaded (src/talk).
   // `picks`: the rows of a review piece, given by the preset review.hand alone (src/capture/worldtake.ts) and
