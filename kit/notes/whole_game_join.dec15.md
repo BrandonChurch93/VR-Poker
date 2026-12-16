@@ -333,3 +333,8 @@
 ## 11:52 PM Dec 15: RUN run
 - MEASURED: RUN 7740e2d2be148ae2e56d2952cba96c9554a7a48f: files , exit 0 0; tests passed 0, failed 0, skipped 0, todo 0, expected fail 0; red files so far: none
 - stage pushed 11:52 PM; cashplay 4b8710085936, guardplay 7740e2d2be14; mail (2017)
+
+## 12:05 AM Dec 16: E5.04
+- MEASURED: stage 0d615922cb38 = 2a63d7962fdb + tests/men.storylamp (3 pass, 3 todo): lamp.out at 31, lamp.reach at 1501, E5.04 said by Sal at 1501; reach alone: not said; money the game's through the line.
+- MEASURED: naming the act (patch kept, not on the stage) starts "act E5.04" 1504 to 1624 and turns tests/scene.sal.all-clips red: the fan 80 to 86 mm from his glass (floor 130) at steps 0, 21 to 27; 97 mm over the felt at step 3 (floor 100). The clip is his body builder's.
+- MEASURED: tests/men.rowswhole red the same on 2a63d7962fdb without it (seed 2 ends 67201, pin 67059): a whole-night pin, the lead's.
