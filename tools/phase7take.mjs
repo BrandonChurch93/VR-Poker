@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// node tools/phase7take.mjs [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check] [--no-lean]
+// node tools/phase7take.mjs [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check] [--no-lean] [--silent-lengths]
 //
 // B8245: Separate reproducible Phase 7 whole-hand take using existing tools, shipped sound and banter,
 // real player hands, and several gags from a single seated night — with ZERO manufactured events
@@ -12,6 +12,14 @@
 // 1.508 m; the arm is 0.56 m. Now the body leans by the game's own rule (tools/lib/handwork.mjs), both wrists are
 // measured against their shoulders on every tick of the take, and a tick past the arm is a fault. --no-lean is
 // the negative case kept on purpose: the head stays over the seat.
+//
+// THE PAGE'S NIGHT (the lead's B8650, Dec 16, 2026). The tool reads the sound's list before startNight
+// (src/sound/testing/listread.ts, readTheList), as the page does before a night in a capture, so a line lasts its
+// voice file's length. MEASURED before, on the take 7459c589 of 60f96dcea (seed 1987): no list was read, 0 of 40
+// lines lasted their files' lengths, and the mix laid A6.23 (0.8 s) wholly under E2.05, whose world end stood
+// 79 ticks before its file's. Now every started line is measured against its file, and a take whose lines are
+// timed from no file, or a line whose world length is not its file's, is a fault. --silent-lengths is the
+// negative case kept on purpose: no list is read and the take says FAIL.
 //
 // Sequence inside one seated night (hand.whole):
 //   1. Pre-ante real-hand Gag 1: a hand takes the room's lighter, flicks it (lighter.flick), puts it down.
@@ -36,7 +44,7 @@ import { HANDWORK, handwork, reachFaultsOf } from "./lib/handwork.mjs";
 import { mixTake, roadsOf } from "./mix.mjs";
 
 export const USAGE =
-  "Usage: node tools/phase7take.mjs [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check] [--no-lean]";
+  "Usage: node tools/phase7take.mjs [--seed n] [--out FILE.take.json] [--no-write] [--no-sound-check] [--no-lean] [--silent-lengths]";
 
 const PRESET = "hand.whole";
 const DISTURBING = [
@@ -160,6 +168,38 @@ const makeHandsController = ({ config, tablePort, random, scriptedHands, cardHan
   return { source, scripted, useScript, useCardBuy, workFinger, leadWrist, letGo, led: () => (own ? own.side : null), ledTicks: () => (own ? n - own.from : 0), lastIn: () => lastIn };
 };
 
+/**
+ * How the take's lines were timed (B8650). `rows` are the lines the talk started inside the take
+ * ({ id, what, tick, worldTicks }), `secondsOf` the sound's own length of a line's voice file (undefined: none),
+ * `read` what the list's reader said of the night. A line with a file must last that file's ticks, by the talk's
+ * own rounding (src/talk/engine.ts, `ticks`): the mix lays the whole file from the line's start.
+ */
+export const lineTimingOf = (rows, secondsOf, hz, read) => {
+  const out = { timed: read.timed, listRead: read.said, rows: rows.length, withFile: 0, fromFiles: 0, offFile: [], noFile: [] };
+  for (const r of rows) {
+    const seconds = secondsOf(r.id);
+    if (seconds === undefined) {
+      out.noFile.push(r.id);
+      continue;
+    }
+    out.withFile += 1;
+    const fileTicks = Math.max(1, Math.round(seconds * hz));
+    if (r.worldTicks === fileTicks) out.fromFiles += 1;
+    else out.offFile.push({ id: r.id, tick: r.tick, worldTicks: r.worldTicks, fileTicks });
+  }
+  return out;
+};
+
+/** The faults of a take's line timing: no list read, lines timed from no file, a line off its file's length. */
+export const lineTimingFaultsOf = (lt) => {
+  if (!lt) return ["how the take's lines were timed was not measured"];
+  const out = [];
+  if (lt.timed !== "the list read") out.push(`the night was made with ${lt.timed}: the sound's list was not read before startNight, so no line lasts its voice file's length`);
+  if (lt.rows > 0 && lt.fromFiles === 0) out.push(`0 of the take's ${lt.rows} started lines last their voice files' lengths: the mix would lay every file over ticks the world gave to something else`);
+  for (const o of lt.offFile) out.push(`${o.id} (take tick ${o.tick}) lasts ${o.worldTicks} ticks in the world and its voice file ${o.fileTicks}: the mix would lay the file ${o.fileTicks - o.worldTicks} ticks off the line's end`);
+  return out;
+};
+
 /** Pure validator for Phase 7 real-player-hand whole-hand take measures. */
 export const phase7FaultsOf = (m) => {
   const out = [];
@@ -211,6 +251,8 @@ export const phase7FaultsOf = (m) => {
   if (!m.bought.includes("extinguisher")) out.push("extinguisher was not bought via real fingertip tap");
   if (m.salFrostUntil === null) out.push("Sal.frostUntil was not set by extinguisher blast");
   if (m.lines < 20) out.push(`only ${m.lines} banter lines said (expected >= 20)`);
+  // B8650: the page's night, every line with a voice file as long as that file
+  out.push(...lineTimingFaultsOf(m.lineTiming));
 
   // Length & sound
   if (m.seconds < PHASE7_MIN_SECONDS || m.seconds > PHASE7_MAX_SECONDS) {
@@ -228,8 +270,9 @@ export const phase7FaultsOf = (m) => {
 /**
  * Builds the take. `lean` false is the negative case (the head stays over the seat). `stopBeforeHand` ends the
  * build after the two gags before the ante (for a quick row of the gags alone: such a take is no whole hand).
+ * `list` false is the other negative case (B8650): the sound's list is not read, every line lasts its silent length.
  */
-export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = true, stopBeforeHand = false } = {}) => {
+export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = true, stopBeforeHand = false, list = true } = {}) => {
   const t0 = Date.now();
   const { startNight, TAKE_SLICES } = await fromSrc("capture", "worldtake.ts");
   const { clockNumbers, config } = await fromSrc("core", "config.ts");
@@ -239,8 +282,12 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   const { gripPointOf } = await fromSrc("scenes/table", "queries.ts");
   const { halfOf } = await fromSrc("scenes/table", "things.ts");
   const { mouthOf } = await fromSrc("scenes/table", "peanut.ts");
+  const { readTheList, silentLengths } = await fromSrc("sound/testing", "listread.ts");
+  const { sound } = await fromSrc("sound", "index.ts");
   const hw = await handwork({ lean });
   const meter = hw.meter();
+  // B8650: before startNight, as the page before a night in a capture. Read once a process, it stays read.
+  const listRead = list ? await readTheList() : silentLengths();
 
   const useSeed = seed ?? config.seed;
   const clock = clockNumbers(config);
@@ -266,6 +313,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
   const last = {};
   const soundCount = [];
   const disturbances = [];
+  const startedLines = [];
   const saidBefore = world.talk.said;
   const eventsBefore = set.shop.dispatchedEvents().length;
 
@@ -301,6 +349,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     const n = world.sound.events.length;
     if (!soundCount.length || soundCount[soundCount.length - 1][1] !== n) soundCount.push([tick, n]);
     if (tick > 0) {
+      for (const s of world.talk.started) startedLines.push({ id: s.lineId, what: s.what, tick, worldTicks: s.endTick - s.startTick });
       for (const e of world.game.happenings) {
         if (DISTURBING.includes(e.kind)) disturbances.push({ tick, what: e.kind });
         if (handEndedAt === null) {
@@ -548,6 +597,7 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
     item,
     reach: { ...meter.measures(), pokerLeanBy: !lean ? "nobody" : hw.scriptLeans ? "the game's own script" : "the tool, by the game's rule" },
     lines: world.talk.said - saidBefore,
+    lineTiming: lineTimingOf(startedLines, (id) => sound.lineSeconds(id), hz, listRead),
     pressesGiven: 0,
     playGagCalls: 0,
     refusedPresses: set.shop.refusedPresses().length,
@@ -562,14 +612,14 @@ export const buildPhase7Take = async ({ seed = null, checkSound = true, lean = t
 };
 
 export const run = async (argv) => {
-  const o = parse(argv, { valued: ["seed", "out"], switches: ["no-write", "no-sound-check", "no-lean"] });
+  const o = parse(argv, { valued: ["seed", "out"], switches: ["no-write", "no-sound-check", "no-lean", "silent-lengths"] });
   if (o._.length) throw new UsageError(`Unknown word ${o._[0]}.`);
   const { config } = await fromSrc("core", "config.ts");
   const seed = o.seed === undefined ? config.seed : whole(o.seed, "seed");
   const checkSound = !o["no-sound-check"];
   const writeOut = !o["no-write"];
 
-  const { take, measures: m } = await buildPhase7Take({ seed, checkSound, lean: !o["no-lean"] });
+  const { take, measures: m } = await buildPhase7Take({ seed, checkSound, lean: !o["no-lean"], list: !o["silent-lengths"] });
   let outPath = null;
   let takeSha256 = null;
   let bytes = null;
@@ -599,7 +649,7 @@ export const run = async (argv) => {
   console.log(
     `${status} phase7.wholehand (s${seed}): ${m.seconds}s (${m.ticks} ticks), handEnd=${(m.handEndedAt / m.tickHz).toFixed(1)}s, ` +
       `poker[ante=${m.poker.antePaid},deal=${m.poker.dealDone},rounds=${m.poker.bettingRounds},moves=${m.poker.moves},swap=${m.poker.cardsSwapped},show=${m.poker.handShown},pot=${m.poker.potPushed}], ` +
-      `handMoves=${m.handSliceChanges}, lines=${m.lines}, presses=0, gags=[${m.events.join(", ")}], Sal.frostUntil=${m.salFrostUntil}, ${sc}, ` +
+      `handMoves=${m.handSliceChanges}, lines=${m.lines} (${m.lineTiming.timed}: ${m.lineTiming.fromFiles} of ${m.lineTiming.rows} started last their files' lengths, ${m.lineTiming.noFile.length} with no file), presses=0, gags=[${m.events.join(", ")}], Sal.frostUntil=${m.salFrostUntil}, ${sc}, ` +
       `reach of the arm ${m.reach.armM} m: left ${m.reach.left.mostM} m (tick ${m.reach.left.tick}), right ${m.reach.right.mostM} m (tick ${m.reach.right.tick}), ticks past it ${m.reach.left.ticksPastArm} and ${m.reach.right.ticksPastArm}, lean ${m.reach.lean ? `${m.reach.eyesMovedM} m at the most` : "off"}, the poker hand's lean by ${m.reach.pokerLeanBy}, ` +
       `peanut eaten at tick ${m.gags.peanut?.eatenTick ?? "never"}, extinguisher: wrist turn ${m.item.turnDeg ?? "?"} degrees, ${m.item.lowestByShapeMm ?? "?"} mm over the felt at its lowest, ${m.item.notHeldTicks} ticks not held, ` +
       `elapsed=${m.elapsedSec}s, rss=${m.rssMb}MB` +

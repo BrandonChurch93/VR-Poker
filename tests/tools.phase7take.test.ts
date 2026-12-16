@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { parseWorldTake, worldAt } from "../src/capture/worldtake";
 // @ts-expect-error plain JavaScript helper command
-import { PHASE7_REQUIRED_GAGS, buildPhase7Take, phase7FaultsOf } from "../tools/phase7take.mjs";
+import { PHASE7_REQUIRED_GAGS, buildPhase7Take, lineTimingFaultsOf, lineTimingOf, phase7FaultsOf } from "../tools/phase7take.mjs";
 // @ts-expect-error plain JavaScript helper command
 import { handwork } from "../tools/lib/handwork.mjs";
 
@@ -35,6 +35,7 @@ const goodMeasures = (over: Record<string, unknown> = {}) => ({
   events: ["lighter.flick", "peanut.eat", "buy.card", "buy.extinguisher", "use.extinguisher.blast.sal"],
   salFrostUntil: 9800,
   lines: 39,
+  lineTiming: { timed: "the list read", listRead: "THE LIST READ", rows: 40, withFile: 40, fromFiles: 40, offFile: [], noFile: [] },
   pressesGiven: 0,
   playGagCalls: 0,
   refusedPresses: 0,
@@ -97,6 +98,38 @@ describe("Phase 7 real-player-hand whole-hand take (tools/phase7take.mjs)", () =
     expect(phase7FaultsOf(goodMeasures({ item: { ...good.item, closings: [{ ...good.item.closings[0], eyesOffDeg: 48.2 }] } })).join()).toMatch(/eyes 48.2 degrees off Sal's head/);
     expect(phase7FaultsOf(goodMeasures({ events: good.events.filter((e: string) => e !== "peanut.eat") })).join()).toMatch(/peanut.eat was not raised/);
   });
+
+  it("B8650: a take whose lines are timed from no file, or a line off its file's length, is a fault", () => {
+    const read = { timed: "the list read", said: "THE LIST READ" };
+    const silent = { timed: "silent lengths", said: "SILENT LENGTHS" };
+    // MEASURED on the take 7459c589 (seed 1987, no list read): E2.05 lasted its 59 letters' 236 ticks and its
+    // file is 5.25 s = 315 ticks; A6.23 lasted 72 and its file is 0.8 s = 48: it lay wholly under E2.05's file.
+    const rows = [{ id: "E2.05", what: "line", tick: 5402, worldTicks: 236 }, { id: "A6.23", what: "line", tick: 5650, worldTicks: 72 }];
+    const seconds: Record<string, number> = { "E2.05": 5.25, "A6.23": 0.8 };
+    const asMade = lineTimingOf(rows, () => undefined, 60, silent);
+    expect(asMade).toMatchObject({ timed: "silent lengths", rows: 2, withFile: 0, fromFiles: 0, noFile: ["E2.05", "A6.23"] });
+    expect(lineTimingFaultsOf(asMade).join()).toMatch(/made with silent lengths/);
+    expect(lineTimingFaultsOf(asMade).join()).toMatch(/0 of the take's 2 started lines/);
+    // the same world lengths held against the files: each line is named with both lengths
+    const held = lineTimingOf(rows, (id: string) => seconds[id], 60, read);
+    expect(held.offFile).toEqual([{ id: "E2.05", tick: 5402, worldTicks: 236, fileTicks: 315 }, { id: "A6.23", tick: 5650, worldTicks: 72, fileTicks: 48 }]);
+    expect(lineTimingFaultsOf(held).join()).toMatch(/E2\.05 \(take tick 5402\) lasts 236 ticks in the world and its voice file 315/);
+    // the page's night: each as long as its file; a line with no voice file yet is counted apart and is no fault
+    const page = lineTimingOf([{ ...rows[0]!, worldTicks: 315 }, { ...rows[1]!, worldTicks: 48 }, { id: "F1.17", what: "line", tick: 9, worldTicks: 120 }], (id: string) => seconds[id], 60, read);
+    expect(page).toMatchObject({ rows: 3, withFile: 2, fromFiles: 2, offFile: [], noFile: ["F1.17"] });
+    expect(lineTimingFaultsOf(page)).toEqual([]);
+    expect(lineTimingFaultsOf(undefined).join()).toMatch(/was not measured/);
+    expect(phase7FaultsOf(goodMeasures({ lineTiming: asMade })).length).toBe(2);
+    expect(phase7FaultsOf(goodMeasures({ lineTiming: undefined })).join()).toMatch(/was not measured/);
+  });
+
+  it("B8650, the negative case: with no list read (list: false) the take says so and is a fault", async () => {
+    // first of the rows that make a night: the list, once read in a process, stays read (src/sound/testing/listread.ts)
+    const { measures } = await buildPhase7Take({ seed: 1987, checkSound: false, stopBeforeHand: true, list: false });
+    expect(measures.lineTiming.timed).toBe("silent lengths");
+    expect(measures.lineTiming.fromFiles).toBe(0);
+    expect(measures.faults.some((x: string) => x.includes("made with silent lengths"))).toBe(true);
+  }, 60_000);
 
   it("a head the game gives is left as given, and the tool's lean goes on from it", async () => {
     const hw = await handwork({ lean: true });
@@ -176,6 +209,14 @@ describe("Phase 7 real-player-hand whole-hand take (tools/phase7take.mjs)", () =
     if (hasStream) expect(measures.salFrostUntil).not.toBeNull();
     else expect(measures.salFrostUntil).toBeNull();
     expect(measures.lines).toBeGreaterThanOrEqual(20);
+    // B8650: the page's night. The list is read before startNight and every started line that has a voice file
+    // lasts that file's ticks (MEASURED on seed 1987: 40 of 40; before, with no list read, 0 of 40).
+    expect(measures.lineTiming.timed).toBe("the list read");
+    expect(measures.lineTiming.rows).toBeGreaterThanOrEqual(20);
+    expect(measures.lineTiming.offFile).toEqual([]);
+    expect(measures.lineTiming.fromFiles).toBe(measures.lineTiming.withFile);
+    expect(measures.lineTiming.fromFiles).toBeGreaterThan(0);
+    console.log(`phase7 take, seed 1987: ${measures.seconds} s (${measures.ticks} ticks), ${measures.lineTiming.fromFiles} of ${measures.lineTiming.rows} started lines last their files' lengths, ${measures.lineTiming.noFile.length} with no file`);
     expect(measures.soundCheck).not.toBeNull();
     expect(measures.soundCheck.missing).toBe(0);
     expect(measures.soundCheck.used).toBeGreaterThan(0);
