@@ -189,6 +189,29 @@ export const backMoreTicks = (args: readonly (string | number)[], k: number): nu
   const n = args[args.length - 1];
   return typeof n === "number" && Number.isFinite(n) && n > 1 ? 4 * k * (Math.min(BACK_MOST, Math.floor(n)) - 1) : 0;
 };
+/**
+ * THE CARRY AFTER A CUT SIP (the lead's B8521, B8528: "repair the sip ... paths without changing game stakes,
+ * timers or dropping poker", "no overlap with sip"). A return of money that begins while his sip is going cuts
+ * it, and his hands walk home with the glass and the cigar (`homing`; the drawer's walk): his right hand has
+ * the cigar at his mouth and cannot be at the pot. So he rests for the steps the walk has left, the carry waits
+ * first in his queue (the table's stamp finds it there and the stacks wait where they lie), and it begins on
+ * the step the walk is over, from his rest as any carry does. The game waits as it does for the carry
+ * (`busyUntil`). The count is the walk's own from the cut's step (`ch.homing.walk`: the body's record; left
+ * out, the ceiling `steps`): the state's, not a measure of what was drawn.
+ * MEASURED before it, night.first seed 26, stack.You.12 to Donnie sent 21381, his sip 21160 cut on 21384: the
+ * nearest bone of his hand 205.5 mm from the stack in the carry, his wrist 131.5 mm in the tick 21396.
+ */
+const backLeadTicks = (s: Readonly<ManState>, T: number, k: number, homing: Character["homing"]): number => {
+  if (!homing) return 0;
+  const stepsFrom = (action: string, variant: number, since: number, cutAt: number): number =>
+    homing.walk ? Math.min(homing.steps, Math.max(0, homing.walk(action, variant, Math.floor((cutAt - k - since) / k)))) : homing.steps;
+  const named = (s as ManState & { homing?: Homing | null }).homing ?? null;
+  const cutsNow = homing.actions.includes(s.action) && s.actionSince < T && T < s.actionUntil;
+  const walkEnd = cutsNow
+    ? T + stepsFrom(s.action, s.variant, s.actionSince, T) * k
+    : named && Number.isFinite(named.cutAt) ? named.cutAt + stepsFrom(named.action, named.variant, named.since, named.cutAt) * k : -Infinity;
+  return walkEnd > T ? Math.ceil((walkEnd - T) / k) * k : 0;
+};
 const carriesBack = (action: string, args: readonly (string | number)[]): boolean => action === "take stacks back" || (action === "slide stacks back" && args[1] !== "extra");
 
 const waitsAsAnswer = (action: string, args: readonly (string | number)[]): boolean =>
@@ -987,14 +1010,31 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
         s.queue = [...(inTake ? s.queue.filter((q) => !waitsAsAnswer(q.action, q.args)) : s.queue), ...run];
       } else {
         const all = keeps ? [...s.queue, ...run] : run;
-        s.queue = all.slice(1);
-        start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
+        const lead = carry(all[0]) ? backLeadTicks(s, T, k, ch.homing) : 0;
+        if (lead > 0) {
+          // THE CARRY AFTER A CUT SIP (`backLeadTicks`): he rests while his hands walk home, the run waits.
+          s.queue = all;
+          if (s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
+          s.actionUntil = T + lead;
+          s.busyUntil = T + lead + k;
+        } else {
+          s.queue = all.slice(1);
+          start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
+        }
       }
       if (cards) s.cards = cards;
     } else if (T >= orderedUntil(s) && s.queue.length > 0 && !pushWaits(s, world, T)) {
       const next = s.queue[0];
-      s.queue = s.queue.slice(1);
-      start(s, next.action, next.args, T, world, ctx, k, next.ticks);
+      const lead = me === "Sal" && carriesBack(next.action, next.args) ? backLeadTicks(s, T, k, ch.homing) : 0;
+      if (lead > 0) {
+        // THE CARRY AFTER A CUT SIP (`backLeadTicks`): a walk home still going when its turn comes.
+        if (s.action !== "idle") start(s, "idle", [], T, world, ctx, k);
+        s.actionUntil = T + lead;
+        s.busyUntil = T + lead + k;
+      } else {
+        s.queue = s.queue.slice(1);
+        start(s, next.action, next.args, T, world, ctx, k, next.ticks);
+      }
       if (cards) s.cards = cards;
     } else if (free && may?.action && !(T < s.actionUntil && sameAnswerGoing(s.action, s.variant, may.action, may.args ?? [])) && !(me === "Sal" && (s.action === "serve" || (s.action === TAKE_ACTION && T < s.actionUntil)))) {
       // (A reaction does not begin in a serve: it began, and the serve began again from its first step on the
@@ -1289,7 +1329,9 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
     // ---- his idle business, when nothing of the game is his to do ----
     if (s.dip) stepDip(s, T, k);
     stepCounter(world, me, T, k);
-    if (s.action === "idle" && !contest && !s.dip && !s.counter && !hasPhysical(s) && T >= s.nextBusinessAt) {
+    // (A carry that waits in his queue behind his rest, `backLeadTicks`: no business of his begins before it.)
+    const carryWaits = me === "Sal" && s.queue.length > 0 && carriesBack(s.queue[0].action, s.queue[0].args);
+    if (s.action === "idle" && !carryWaits && !contest && !s.dip && !s.counter && !hasPhysical(s) && T >= s.nextBusinessAt) {
       const stream = ctx.random.stream(`${ch.unit}.business`);
       const hisTurn = view?.turn === me;
       const dealing = view !== null && view !== undefined && (view.stage === "deal" || view.stage === "pot") && ctx.config.game.dealer === me;
