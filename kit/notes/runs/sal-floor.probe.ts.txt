@@ -1,0 +1,62 @@
+import { writeFileSync } from "node:fs";
+import { it, vi } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { ManState, World } from "../src/core/world";
+import { performanceAt } from "../src/scenes/sal/built/played";
+import builtSeconds from "../src/scenes/sal/built/seconds.json";
+import { gagNames, presetOfGag } from "../src/shop/gags";
+import { readTheList } from "../src/sound/testing/listread";
+vi.setConfig({ testTimeout: 1_500_000 });
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const STEPS = builtSeconds.steps as Record<string, number>;
+const names = new Set(Object.keys(STEPS));
+interface Run { name: string; from: number; to: number; first: number; last: number; action: string; args: string }
+const readNight = (preset: string, seed: number | undefined, ticks: number, auto: boolean) => {
+  const night = startNight({ preset, ...(seed === undefined ? {} : { seed }), ...(auto ? { mode: "capture", autoplay: true } : {}) } as never);
+  const world = night.engine.world as World;
+  const runs: Run[] = [], lines: string[] = [], starts: string[] = [], done: string[] = [];
+  let run: Run | null = null, since = -1, line: string | null = null;
+  for (let n = 0; n < ticks; n++) {
+    night.engine.step(1);
+    const tick = world.tick, s = world.men.Sal as ManState;
+    for (const e of world.game.happenings as unknown as { kind: string; name?: string; lineId?: string; line?: { lineId: string; speaker: string } }[]) {
+      if (e.kind === "thing_done") done.push(`${tick}:${String(e.name)}`);
+    }
+    if (s.actionSince !== since && s.action !== "idle") { since = s.actionSince; starts.push(`${s.action}${JSON.stringify(s.args ?? [])}@${s.actionSince}-${s.actionUntil}`); }
+    if (s.lineId !== line) { line = s.lineId; if (line) lines.push(`${line}@${s.lineSince}`); }
+    const now = performanceAt(s, tick, K, names);
+    if (now.as !== "PLAYS") { run = null; continue; }
+    if (!run || run.name !== now.name || run.from !== s.actionSince) { run = { name: now.name, from: s.actionSince, to: tick, first: now.step, last: now.step, action: s.action, args: JSON.stringify(s.args ?? []) }; runs.push(run); }
+    run.to = tick; run.last = Math.max(run.last, now.step);
+  }
+  return { runs, lines, starts, done };
+};
+it("Sal's floor matrix", async () => {
+  await readTheList();
+  const out: string[] = [];
+  // A. the four actions, in nights as played.
+  const WANT = /^sal\.action\.(deal-the-draw|call-the-ante|show-his-cards|swap-cards)\./;
+  for (const seed of [1987, 2]) {
+    const r = readNight("night.first", seed, Number(process.env.NIGHT ?? 30000), true);
+    const by = new Map<string, { runs: number; whole: number; ticks: number; lastMost: number }>();
+    for (const x of r.runs) if (WANT.test(x.name)) {
+      const b = by.get(x.name) ?? { runs: 0, whole: 0, ticks: 0, lastMost: 0 };
+      b.runs++; b.ticks += x.to - x.from + 1; b.lastMost = Math.max(b.lastMost, x.last); if (x.last >= STEPS[x.name]! - 1) b.whole++;
+      by.set(x.name, b);
+    }
+    for (const [name, b] of [...by].sort()) out.push(`A night.first seed ${seed}: ${name} (file ${STEPS[name]} steps): ${b.runs} runs, ${b.whole} to the file's last step, ${b.ticks} ticks, highest step drawn ${b.lastMost}`);
+    for (const n of ["sal.action.swap-cards.1"]) if (!by.has(n)) out.push(`A night.first seed ${seed}: ${n}: 0 runs`);
+  }
+  // B. the acts and answers, in the gags' nights.
+  const gags = gagNames().filter((g) => /sal|fist|cash|lighter|temper|hair|cigar|tonic|fine/.test(g));
+  out.push(`B gags read: ${gags.join(" ")}`);
+  for (const gag of gags) {
+    let r;
+    try { r = readNight(presetOfGag(gag), undefined, 2400, false); } catch (e) { out.push(`B ${gag}: NOT STARTED ${String(e).slice(0, 80)}`); continue; }
+    const runs = r.runs.filter((x) => /sal\.(act|answer)\./.test(x.name) || WANT.test(x.name)).map((x) => `${x.name.replace(/^sal\./, "")}[${x.action}${x.args}] ${x.from}-${x.to} steps ${x.first}-${x.last}/${STEPS[x.name]! - 1}`);
+    out.push(`B ${gag}: done ${r.done.slice(0, 6).join(" ")} | starts ${r.starts.slice(0, 10).join(" ")} | lines ${r.lines.slice(0, 10).join(" ")} | plays ${runs.slice(0, 8).join("; ")}`);
+  }
+  writeFileSync(process.env.OUT ?? "/dev/shm/b8022/floor.txt", out.join("\n") + "\n");
+  console.log(`MEASURED rows written: ${out.length}`);
+});

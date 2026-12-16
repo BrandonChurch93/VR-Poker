@@ -473,3 +473,9 @@
 - Second round (reh2.sh) at cc0486fc7: seed 26, the happenings of seeds 26 and 5 against aa396eafd and D, the four addresses, shop.guard on D.
 - B8580 read: Sal floor evidence for the 15 rows not built (4 actions, 7 acts, 4 answers), no register edits by me.
 - Sal's exchange (branch scratch/whole-game-salswap, not pushed): sal/swap.ts, table/salswap.ts and hooks written, tsc 0, not yet run. A headset: UNKNOWN.
+
+## 6:10 AM Dec 16: Sal's floor for the 15 rows not built (B8580), rehearsal merges 079c35c5a and 70948f65f made
+- kit/notes/sal-floor.dec16.md: each row, what the game path does on cc0486fc7 and the counterexamples; rows in kit/notes/runs/sal-floor-on-cc0486fc7.txt; the probe in kit/notes/runs/sal-floor.probe.ts.txt.
+- MEASURED at cc0486fc7: awardride seed 26 passes (18 s), seeds 5 and 11 pass; men.salback 4 + 4 (seed 26); the four addresses 4 of 4 play (gate-plays); shop.buying-fair 8; shop.wiring 1 of 5 red (2 on D); shop.guard 1 of 2 red ("orders the guard dropped: expected 0 to be greater than 0"; D's baseline not read yet); seed 26 showdown_started at 7625, 15562, 21568.
+- Made, local until tsc reads 0: 079c35c5a = merge of the table's a30a7a96f5; 70948f65f = merge of the shop's fine wallet ce75b6c769. Third round of checks waits on the second.
+- Sal's exchange: 7660e3813 on scratch/whole-game-salswap (local, in work, not offered). A headset: UNKNOWN.
