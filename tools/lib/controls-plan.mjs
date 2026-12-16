@@ -92,6 +92,45 @@ export const ACTS = [
     },
   },
   {
+    // The hands' c834d3a5b402 and 6b87d21d036f (B8122): E held leans toward what the mouse points at, F brings a held
+    // bottle to the mouth, T held tips it. First a press with no lean, to say whether the lean was needed.
+    name: "lean-bottle",
+    control: "a press on the whiskey bottle from the seat; then E held, a press on it, E let go; F turns it to the mouth, T held tips it; F back, E held, put it back",
+    wanted: ["bottle.pickup", "drink.bottle", "lean.in"],
+    async run(hand) {
+      const was = await hand.thing("whiskey_bottle");
+      if (!was) return { thing: "whiskey_bottle", took: false, why: "the bottle is not on the table" };
+      const dist = (a, b) => Math.round(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * 1000) / 1000;
+      const seat = (await hand.look()).headAt;
+      const plain = await hand.grab("whiskey_bottle");
+      await hand.letGo();
+      if (plain.took) await hand.putAt(was.p[0], was.p[2]);
+      await hand.to("whiskey_bottle", 0.4);
+      const leaned = await hand.keyDown("KeyE", hand.ticksOf(1.2));
+      const g = await hand.grab("whiskey_bottle");
+      const back = await hand.keyUp("KeyE", hand.ticksOf(1.5));
+      const says = { tookFromTheSeat: plain.took, leanedM: dist(seat, leaned.headAt), satBackWithinM: dist(seat, back.headAt) };
+      if (!g.took) {
+        await hand.letGo();
+        return { thing: "whiskey_bottle", took: false, holds: g.holds, says };
+      }
+      const held = await hand.thing("whiskey_bottle");
+      await hand.key("KeyF");
+      await hand.step(hand.ticksOf(1));
+      const mouth = await hand.thing("whiskey_bottle");
+      const head = (await hand.look()).headAt;
+      await hand.keyDown("KeyT", hand.ticksOf(1.5));
+      const tipped = await hand.thing("whiskey_bottle");
+      await hand.keyUp("KeyT", hand.ticksOf(0.6));
+      for (let i = 0; i < 3; i++) await hand.key("KeyF");
+      await hand.keyDown("KeyE", hand.ticksOf(1.2));
+      await hand.putAt(was.p[0], was.p[2]);
+      await hand.keyUp("KeyE", hand.ticksOf(1.5));
+      const after = await hand.thing("whiskey_bottle");
+      return { thing: "whiskey_bottle", took: true, roseM: rise(was, held), says: { ...says, bottleFromHeadAtMouthM: dist(mouth.p, head), movedWhileTHeldM: dist(mouth.p, tipped.p), putBackWithinM: after ? dist(after.p, was.p) : null } };
+    },
+  },
+  {
     name: "dice",
     control: "press on a die, move fast toward the middle of the table and let go while moving",
     wanted: ["dice.roll", "dice.*"],
@@ -192,6 +231,7 @@ export const linesOf = (row) => {
         : `a press on ${row.thing} did not take it${row.why ? ` (${row.why})` : ""}`;
   return [
     `${row.name}: ${row.control}. Ticks ${row.fromTick} to ${row.toTick}. MEASURED: ${took}.`,
+    ...(row.says ? [`  measures: ${Object.entries(row.says).map(([k, v]) => `${k} ${v}`).join(", ")}`] : []),
     `  the table said: ${names(h.things, (r) => `${r.what} ${r.id}${r.on ? ` on ${r.on}` : ""}`) || "nothing"}`,
     `  the game heard of the player: ${names(h.game.filter((r) => !NOT_THE_PLAYERS.includes(r.kind)), (r) => [r.kind, r.name, r.man].filter(Boolean).join(" ")) || "nothing"}`,
     `  the hands' reader: ${names([...h.moves.map((m) => `move ${m.do ?? m.kind ?? JSON.stringify(m)}`), ...h.presses.map((p) => `press ${p.press}`)], (x) => x) || "nothing"}`,
