@@ -141,7 +141,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
             const b = nearBone(r.man, at, tick);
             r.boneMm = b.mm;
             r.boneAt = b.name;
-            if (r.kind === "pot") { const p = pots.find((x) => x.ids.includes(r.id)); if (p) { p.nearMm = Math.min(p.nearMm, b.mm); p.farMm = Math.max(p.farMm, b.mm); } }
+            if (r.kind === "pot") { const p = pots.filter((x) => x.tick <= r.sent && x.ids.includes(r.id)).at(-1); if (p) { p.nearMm = Math.min(p.nearMm, b.mm); p.farMm = Math.max(p.farMm, b.mm); } }
           }
           if (d && d.part === "rides") {
             r.rideTicks++;
