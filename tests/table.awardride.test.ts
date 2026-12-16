@@ -67,7 +67,7 @@ const isMan = (x: unknown): x is Man => x === "Sal" || x === "Vince" || x === "D
 const BONE_MOST_M = 0.06;
 /** Ticks from pot_pushed by which every piece of the pot lies at rest (tests/table.potpushed: LANDED_BY). */
 const LANDED = 240;
-type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number }[]; cut?: number };
+type Row = { id: string; man: Man; kind: string; first: number; sent: number; steps: "none" | "alone" | "hand"; from: Vec3; fromYaw: number; left: number; touch: number; letGo: number; holdMm: number; boneMm: number; boneAt: string; rideTicks: number; rideBoneMm: number; rideBoneTick: number; stepMm: number; stepTick: number; rest: number; last: Vec3 | null; back?: string; toSeat?: string; act?: string; actArgs?: string; restOwner?: string; restSpot?: string; grip?: { tick: number; part: string; boneMm: number; holdMm: number; stepMm: number }[]; cut?: number };
 /** The stacked first deal of a tied hand: the seats of `tied` hold ace to ten in other suits, the others eight high; the rest in a fixed made order. */
 const tiedDeck = (tied: readonly string[]): Card[] => givenDeck(Object.fromEntries(tied.map((seat) => [seat, "top"])));
 /** The hands a made deal may give a seat (GIVE): ace to ten; a pair of sevens; eight high. */
@@ -193,6 +193,8 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           if (t.data.mvKind === "pot" && pot && tick <= pot.tick + 1) { pot.stamped += stacksWorth(t); pot.ids.push(t.id); }
         }
         const made = rows.get(key);
+        if (made?.back && typeof t.data.mvTo === "string") made.toSeat = t.data.mvTo;
+        if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") { made.act = String(t.data.mvAction); made.actArgs = typeof t.data.mvArgs === "string" ? t.data.mvArgs : "[]"; }
         if (made?.back && !made.back.includes("STAMPED") && typeof t.data.mvKnown === "number") made.back += `; STAMPED +${Number(t.data.mvKnown) - made.sent}: action "${String(t.data.mvAction)}" variant ${String(t.data.mvVariant)} since ${String(t.data.mvSince)} until ${String(t.data.mvUntil)}, alone ${String(t.data.mvAlone)}, cut ${String(t.data.mvCut)}`;
       }
       drawnNow.clear();
@@ -235,7 +237,7 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
           }
         }
         const lies = t.where === "table" && t.data.path !== true && tick > r.sent + 1;
-        if (lies && (!sm || sm.alone || (shown > sm.steps.touch && (!d || d.part === "landed")))) r.rest = shown;
+        if (lies && (!sm || sm.alone || (shown > sm.steps.touch && (!d || d.part === "landed")))) { r.rest = shown; r.restOwner = String(t.owner); r.restSpot = String(moneySpotOf(t)); }
       }
       // On the tick a stack is first drawn off the place it lay: what is drawn lying right over that place.
       for (const r of rows.values()) {
@@ -330,6 +332,15 @@ describe("the pot's award, the ride of every stack a hand moves, and the counts 
     // tick, the men's 89fa03aaa3 joined: "slide stacks back" lasted 24 ticks, the touch was at +46; 4 of 4 stacks had
     // steps and none was ever in the grip). How near the bones are in the grip is printed (GRIP), not asked here yet.
     expect(mustHand.filter((r) => r.steps === "hand" && r.rideTicks === 0).map(say), "stacks that come back, and pieces of a shared pot, whose hand's action ended before its touch").toEqual([]);
+    // EACH TO ITS OWN SEAT, BY THE GESTURE TO THAT SEAT (the lead's B8483: "each take_back stamped to its real
+    // destination ... must not attach all stacks to the first ... proper recipients"). A stack that comes back with a
+    // hand's steps rides the dealer's gesture to the seat it goes to ("take stacks back" to himself, "slide stacks
+    // back" with that seat first in its args to another), and comes to rest that seat's.
+    const backs = all.filter((r) => r.kind === "take_back" && r.toSeat !== undefined);
+    const itsGesture = (r: Row) => (r.toSeat === r.man ? r.act === "take stacks back" : r.act === "slide stacks back" && (JSON.parse(r.actArgs ?? "[]") as unknown[])[0] === r.toSeat);
+    for (const r of backs) console.log(`AWARDRIDE TO ${r.id} sent ${r.sent}: goes to ${String(r.toSeat)}; stamped "${String(r.act)}" ${String(r.actArgs)}: ${itsGesture(r) ? "ITS OWN" : "ANOTHER'S"}; at rest +${r.rest - r.sent} owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`);
+    expect(backs.filter((r) => r.steps === "hand" && !itsGesture(r)).map((r) => `${r.id} sent ${r.sent} to ${String(r.toSeat)}: "${String(r.act)}" ${String(r.actArgs)}`), "stacks that come back on a gesture that is not to their seat").toEqual([]);
+    expect(backs.filter((r) => r.restOwner !== undefined && (r.restOwner !== r.toSeat || r.restSpot === "pot")).map((r) => `${r.id} sent ${r.sent} to ${String(r.toSeat)}: owner ${String(r.restOwner)}, spot ${String(r.restSpot)}`), "stacks that come back and do not rest with the seat they were for").toEqual([]);
     expect(under.filter((u) => u.kind === "pot" || u.kind === "take_back").map((u) => u.line), "stacks of the pot drawn leaving from under one still drawn lying").toEqual([]);
     expect(pots.flatMap((p) => p.bad.map((b) => `${p.tick} ${b}`)), "pieces of a pot not at rest in a winner's pile").toEqual([]);
     // THE COUNTS, every tick.

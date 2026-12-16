@@ -1,0 +1,90 @@
+// A STACK THAT COMES BACK IS WRITTEN TO THE DEALER'S GESTURE TO ITS OWN SEAT (the lead's B8483, Dec 16, 2026: "each
+// take_back stamped to its real destination in table/handsteps.ts stampMen; the two distinct full 52-tick gestures
+// must not attach all stacks to the first").
+// The game can give stacks back to two seats on one tick (the player all in for less: every man who put in more
+// gets his extra back). The dealer answers each with a gesture of its own, one after the other: "slide stacks back"
+// to another seat (that seat first in its args), "take stacks back" to himself (src/scenes/sal/puppet/respond.ts).
+// BEFORE (MEASURED on cdfa544d27 with the men's 00212607b1 joined, night.first seed 5 with hand 4's first deal made,
+// tests/table.awardride GIVE=Sal=top,You=pair TIE_HAND=4): tick 26670, three stacks to Donnie and one to Sal; all
+// four were written +2 with "slide stacks back" (to Donnie), the one that is Sal's own with it.
+// AFTER: the one that is Sal's is written +26 with "take stacks back" (the same run); seed 26 as played, tick 21381,
+// one to Donnie +3 "slide stacks back", one to Sal +27 "take stacks back".
+// Made things and made men: the stamp alone. Asserted by ticks. Nothing here is read in a headset (Headset: UNKNOWN).
+import { describe, expect, it } from "vitest";
+import { clockNumbers } from "../src/core/config";
+import type { Thing } from "../src/core/world";
+import { BACK_WAIT_SECONDS, stampMen, stampMove } from "../src/scenes/table/handsteps";
+
+const clock = clockNumbers();
+const WAIT = 4;
+const aStack = (id: string): Thing => ({ id, kind: "stack", p: [0.02, 0.773, 0.05], q: [0, 0, 0, 1], v: [0, 0, 0], w: [0, 0, 0], where: "table", heldBy: null, owner: null, asleep: false, data: {} }) as unknown as Thing;
+type Order = { action: string; args: (string | number)[]; ticks: number };
+const sal = (action: string, args: (string | number)[], actionSince: number, queue: Order[] = [], ticks = 52) =>
+  ({ Sal: { action, variant: 0, actionSince, actionUntil: actionSince + ticks, args, queue } }) as never;
+const back = (id: string, to: string, tick: number, nth = 0): Thing => {
+  const t = aStack(id);
+  stampMove(t, { seat: "Sal", kind: "take_back", nth, of: 0, to }, tick);
+  return t;
+};
+const written = (t: Thing) => [t.data.mvAction, t.data.mvArgs, t.data.mvSince, t.data.mvUntil, t.data.mvKnown];
+
+describe("a stack that comes back is written to the dealer's gesture to its own seat", () => {
+  it("two seats on one tick, one of them the dealer: each to its own gesture, the second when he begins it", () => {
+    const d = back("stack.Donnie.7", "Donnie", 7000);
+    const s = back("stack.You.7", "Sal", 7000, 1);
+    expect([d.data.mvTo, s.data.mvTo]).toEqual(["Donnie", "Sal"]);
+    // He is still at what he did before: both wait.
+    stampMen([d, s], sal("sip", [], 6900, [], 300), 7001, clock.tickHz, WAIT);
+    expect([d.data.mvSince, s.data.mvSince]).toEqual([undefined, undefined]);
+    // His first gesture begins, the second waits in his queue.
+    const first = sal("slide stacks back", ["Donnie"], 7002, [{ action: "take stacks back", args: [], ticks: 52 }]);
+    for (let tick = 7002; tick < 7054; tick++) stampMen([d, s], first, tick, clock.tickHz, WAIT);
+    expect(written(d)).toEqual(["slide stacks back", '["Donnie"]', 7002, 7054, 7002]);
+    expect([s.data.mvSince, s.data.mvAction, s.data.mvAlone]).toEqual([undefined, undefined, undefined]);
+    // His second begins: the stack that is his own is written to it, with its own start and end.
+    stampMen([d, s], sal("take stacks back", [], 7054), 7054, clock.tickHz, WAIT);
+    expect(written(s)).toEqual(["take stacks back", "[]", 7054, 7106, 7054]);
+    // The first is cut by the second as any move is by his next action; the second is not.
+    expect([d.data.mvCut, s.data.mvCut]).toEqual([7054, null]);
+  });
+  it("two other seats on one tick: the same gesture twice, told apart by the seat in its args", () => {
+    const v = back("stack.Vince.3", "Vince", 9000);
+    const d = back("stack.Donnie.4", "Donnie", 9000, 1);
+    const first = sal("slide stacks back", ["Vince"], 9001, [{ action: "slide stacks back", args: ["Donnie"], ticks: 52 }]);
+    for (let tick = 9001; tick < 9053; tick++) stampMen([v, d], first, tick, clock.tickHz, WAIT);
+    expect(written(v)).toEqual(["slide stacks back", '["Vince"]', 9001, 9053, 9001]);
+    expect(d.data.mvSince).toBe(undefined);
+    stampMen([v, d], sal("slide stacks back", ["Donnie"], 9053), 9053, clock.tickHz, WAIT);
+    expect(written(d)).toEqual(["slide stacks back", '["Donnie"]', 9053, 9105, 9053]);
+  });
+  it("no gesture of his for it, doing or waiting: written after the usual wait with what he does, as before", () => {
+    const t = back("stack.Vince.9", "Vince", 3000);
+    const other = sal("sip", [], 2900, [], 300);
+    for (let tick = 3000; tick < 3000 + WAIT; tick++) stampMen([t], other, tick, clock.tickHz, WAIT);
+    expect(t.data.mvSince).toBe(undefined);
+    stampMen([t], other, 3000 + WAIT, clock.tickHz, WAIT);
+    expect(written(t)).toEqual(["sip", "[]", 2900, 3200, 3000 + WAIT]);
+  });
+  it("its gesture waits in his queue and never begins: the stack waits BACK_WAIT_SECONDS at most, then is written with what he does", () => {
+    const t = back("stack.You.2", "Sal", 5000);
+    const stuck = sal("top up", [], 4990, [{ action: "take stacks back", args: [], ticks: 52 }], 600);
+    const most = BACK_WAIT_SECONDS * clock.tickHz;
+    for (let tick = 5000; tick < 5000 + most; tick++) stampMen([t], stuck, tick, clock.tickHz, WAIT);
+    expect(t.data.mvSince).toBe(undefined);
+    stampMen([t], stuck, 5000 + most, clock.tickHz, WAIT);
+    expect([t.data.mvAction, t.data.mvSince, t.data.mvKnown]).toEqual(["top up", 4990, 5000 + most]);
+  });
+  it("a gesture of the same name to another seat is not its own: to Donnie does not ride a slide to the player", () => {
+    const t = back("stack.Donnie.1", "Donnie", 6000);
+    const toYou = sal("slide stacks back", ["You"], 6001, [{ action: "slide stacks back", args: ["Donnie"], ticks: 52 }]);
+    for (let tick = 6001; tick < 6053; tick++) stampMen([t], toYou, tick, clock.tickHz, WAIT);
+    expect(t.data.mvSince).toBe(undefined);
+  });
+  it("a stack taken back with no seat written (a man's own kept cash): written with his action at once, as before", () => {
+    const t = aStack("stack.Vince.5");
+    stampMove(t, { seat: "Sal", kind: "take_back", nth: 0, of: 1 }, 4000);
+    expect("mvTo" in t.data).toBe(false);
+    stampMen([t], sal("slide stacks back", ["Donnie"], 4000, [{ action: "take stacks back", args: [], ticks: 52 }]), 4000, clock.tickHz, WAIT);
+    expect(written(t)).toEqual(["slide stacks back", '["Donnie"]', 4000, 4052, 4000]);
+  });
+});

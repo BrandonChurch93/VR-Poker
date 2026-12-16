@@ -141,8 +141,8 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
         // What the player pushed beyond the round's amount still lies past the line and is his: that goes back
         // under the dealer's name. The pot took what the game took and no more, so nothing of the pot's goes to
         // him (before: the pot gave him the count again; his money on the table stood that much over the game's).
-        if (e.seat === "You") backWhereItLies(things, "You", e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
-        else potTo(things, e.seat, e.stacksSlidBack, tick, clock, byOf(e.seat, "take_back"));
+        if (e.seat === "You") backWhereItLies(things, "You", e.stacksSlidBack, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
+        else potTo(things, e.seat, e.stacksSlidBack, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
       }
       break;
     }
@@ -150,7 +150,7 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
       pushToPot(things, e.man, e.stacks, tick, clock, { seat: e.man, kind: "call" });
       break;
     case "stacks_returned":
-      potTo(things, e.seat, e.stacks, tick, clock, byOf(e.seat, "take_back"));
+      potTo(things, e.seat, e.stacks, tick, clock, { ...byOf(e.seat, "take_back"), to: e.seat });
       break;
     case "roll_broken":
       breakRoll(things, "You", tick, clock);

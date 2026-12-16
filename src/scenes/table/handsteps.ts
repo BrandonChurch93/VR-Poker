@@ -356,12 +356,14 @@ export interface MoveBy {
   kind: HandMoveKind;
   nth: number;
   of: number;
+  /** A stack that comes back ("take_back"): the seat it goes to. `stampMen` waits for the dealer's gesture to THAT seat. */
+  to?: string;
 }
 
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvUntil", "mvArgs", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvTo"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -381,6 +383,7 @@ export const stampMove = (t: Thing, by: MoveBy, tick: number) => {
   t.data.mvFy = t.p[1];
   t.data.mvFz = t.p[2];
   t.data.mvFace = t.data.faceUp === true;
+  if (typeof by.to === "string") t.data.mvTo = by.to;
   // A stack that is not on the table yet (he pulls out more money for this move: money.ts, pushToPot and
   // bringStacks make it at his hand's place, in the air): it is not drawn standing there (B844, 2).
   if (t.kind === "stack" && t.where === "man") t.data.mvFromHand = true;
@@ -448,6 +451,24 @@ const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]
  * An older stamp gets the tick on which he first did another action (`mvCut`); one older than
  * `STAMP_KEPT_SECONDS` is taken off.
  */
+/**
+ * TUNING. A stack that comes back waits this long at most, where it lay, for the dealer to begin the gesture that
+ * is its own while that gesture is his next (`BACK_ACTIONS`). In seconds: three gestures one after another.
+ */
+export const BACK_WAIT_SECONDS = 3;
+
+/**
+ * THE DEALER'S GESTURE FOR A STACK THAT COMES BACK, BY THE SEAT IT GOES TO (the lead's B8483, Dec 16, 2026: "each
+ * take_back stamped to its real destination ... the two distinct full 52-tick gestures must not attach all stacks
+ * to the first"). To himself: "take stacks back". To another seat: "slide stacks back" with that seat as its first
+ * arg (src/scenes/sal/puppet/respond.ts, stacks_returned; the men's builder's).
+ * MEASURED before this, night.first of seed 5 with hand 4's first deal made (tests/table.awardride, GIVE), the men's
+ * 89fa03aaa3 joined: on tick 26670 three stacks come back to Donnie and one to Sal; he plays "slide stacks back"
+ * to Donnie and then "take stacks back"; all four were stamped with the first, the one that is his own with it.
+ */
+const backGestureIs = (action: string, args: readonly (string | number)[] | undefined, dealer: string, to: string): boolean =>
+  to === dealer ? action === "take stacks back" : action === "slide stacks back" && (args === undefined || args.length === 0 || args[0] === to);
+
 export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<ManName, ManState>>>, tick: number, tickHz: number, waitTicks: number) => {
   for (const t of list) {
     if (!t || !t.data || typeof t.data.mvSeat !== "string") continue;
@@ -459,6 +480,18 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
     const man = men[t.data.mvSeat as ManName];
     if (!man) continue;
     if (typeof t.data.mvSince !== "number") {
+      // A stack that comes back, with its seat written: his gesture to that seat is its action. He is doing it:
+      // written at once, below, as any move is. He is not, and it waits in his queue behind another of the same
+      // tick's (or he has not begun any yet): the stack waits where it lay. Neither: written as before.
+      if (t.data.mvKind === "take_back" && typeof t.data.mvTo === "string") {
+        const to = t.data.mvTo;
+        const dealer = t.data.mvSeat as string;
+        const doing = backGestureIs(man.action, man.args, dealer, to) && man.actionSince >= first - 1;
+        if (!doing) {
+          const queued = Array.isArray(man.queue) && man.queue.some((q) => backGestureIs(q.action, q.args, dealer, to));
+          if ((queued && tick - first < BACK_WAIT_SECONDS * tickHz) || tick - first < waitTicks) continue;
+        }
+      }
       const named = NAMED[t.data.mvKind as HandMoveKind];
       if (named) {
         // The move's own action, whatever he does. He is doing it (whenever it began): its variant and its

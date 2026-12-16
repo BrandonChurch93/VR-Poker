@@ -754,7 +754,7 @@ export const takeWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
  * his loose stacks, no roll broken) is still his whole and still lies past the line: it goes back whole
  * (MEASURED before, seed 1, after the draw: the roll lay past his line 300 ticks on and for the rest of the hand).
  */
-export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): number => {
+export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind" | "to">): number => {
   let left = stacks;
   let n = 0;
   const went: Thing[] = [];
@@ -799,7 +799,7 @@ export const backWhereItLies = (things: ThingsSlice, seat: SeatName, stacks: num
 };
 
 /** `stacks` worth of the pot goes to a seat's piles (the pot pushed to the winner, or stacks slid back). */
-export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): number => {
+export const potTo = (things: ThingsSlice, seat: SeatName, stacks: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind" | "to">): number => {
   let left = stacks;
   let n = 0;
   // The stamp's count is of the pieces that go, known only when all are chosen: written after the loop.
