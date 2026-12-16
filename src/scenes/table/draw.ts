@@ -18,6 +18,7 @@ import { heldBy, mayCarryGlass, sipHomeTicks, type GlassRow, type HeldBody, type
 import { levelLiquidOf, levelLiquidRoom } from "./level";
 import { makePourDraw } from "./pourdraw";
 import { makeLighterDraw } from "./lighterdraw";
+import { isBrokenVessel, makeBrokenDraw } from "./brokendraw";
 import { FAR, makeOneCaster } from "./farcast";
 import { rankingCardTexture } from "../../ui/words3d";
 import { forInstances, instancesOf, type Instances } from "../../core/instances";
@@ -1693,6 +1694,9 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     receiveShadow: Boolean(glb),
   });
   root.add(lighterDraw.group);
+  // Deterministic broken glass / whiskey / beer smash clusters driven by data.broken === true (brokendraw.ts; B8141 / B8163).
+  const brokenDraw = makeBrokenDraw({ receiveShadow: Boolean(glb) });
+  root.add(brokenDraw.group);
   // A stream that pours, what runs over a full glass and the wet places (pourdraw.ts; the lead's B8072): the liquid's own material.
   const poured = makePourDraw(carriedMaterial);
   trackGeometry(poured.mesh.geometry);
@@ -1804,6 +1808,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     carriedLiquid.visible = false;
     carriedGeometry.setDrawRange(0, 0);
     lighterDraw.begin();
+    brokenDraw.begin();
     (carriedLiquid.userData.rows as string[]).length = 0;
     (carriedLiquid.userData.levels as unknown[]).length = 0;
     for (const m of many.values()) {
@@ -2020,6 +2025,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         lighterDraw.put(t, pos, quat);
         continue;
       }
+      if (isBrokenVessel(t)) {
+        brokenDraw.put(t, pos, quat, frame.tick);
+        continue;
+      }
       if (isAlone(t.kind)) {
         const obj = shapeOf(t);
         obj.visible = true;
@@ -2185,6 +2194,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       carriedLiquid.visible = true;
     }
     lighterDraw.end();
+    brokenDraw.end();
     poured.draw(world?.things, frame.tick);
   });
 
@@ -2198,6 +2208,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
     root.removeFromParent();
     oneCaster?.mesh.removeFromParent();
     lighterDraw.dispose();
+    brokenDraw.dispose();
     for (const im of ownedInstancedMeshes) im.dispose();
     for (const g of ownedGeometries) g.dispose();
     for (const m of ownedMaterials) m.dispose();
