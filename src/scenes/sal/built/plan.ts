@@ -108,6 +108,14 @@ export interface Plan {
    * 1 at his mouth). Null where it is not on that way.
    */
   cigarGlide: { hand: "L" | "R"; from: Now; weight: number } | null;
+  /**
+   * What the drawer gives `sipRig.clearGlassOnRelease` on this tick (man.ts, the three branches after the sip is
+   * applied, in their order): the weight and, where there is one, the eased share. Null where he makes no such
+   * call. (The drawer makes none under a serve's or a roll break's plan either: that is not known here.)
+   */
+  glassClear: { weight: number; eased?: number } | null;
+  /** Whether the mix carries his wrists straight home from a cut sip named by a state (man.ts `homeFromSip`, with a mix). */
+  homeStraight: boolean;
 }
 
 export const planAt = (
@@ -600,7 +608,18 @@ export const planAt = (
       }
     }
   }
-  void carriedClear;
+  const glassRowNow = now.as === "PLAYS" ? SIP_GLASS_WINDOWS[now.name] : undefined;
+  const glassClear: Plan["glassClear"] =
+    cutSipEase && (!cutSipEase.alone || cutSipEase.eased !== undefined)
+      ? cutSipEase.eased !== undefined
+        ? { weight: cutSipEase.weight, eased: cutSipEase.eased }
+        : { weight: cutSipEase.weight }
+      : carryingCutSip && carriedClear > 0
+        ? { weight: 0, eased: carriedClear }
+        : carryingCutSip && s.action === "fold" && glassRowNow && (now.step <= glassRowNow.grab || now.step >= glassRowNow.back)
+          ? { weight: 0 }
+          : null;
+  const homeStraight = Number.isFinite(homingCutAt) && !!cutSipEase && !!blendBase && blendChain.length > 0;
   void mixTopElapsed;
   void mixTopSteps;
   void blendBaseAction;
@@ -612,5 +631,7 @@ export const planAt = (
     chain: blendChain,
     cigar: cigarGlide ? cigarGlide.hand : want,
     cigarGlide,
+    glassClear,
+    homeStraight,
   };
 };
