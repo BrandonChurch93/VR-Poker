@@ -12,6 +12,7 @@ import { config as defaultConfig, type ShowcaseConfig } from "../core/config";
 import type { Ctx, FrameInfo, Inputs, Stage, System, Vec3, World } from "../core/world";
 import type { ManName, TableView } from "../game/events";
 import { MOMENT } from "../talk/data";
+import { priceRoomOf } from "../scenes/table/owed";
 import type { PlayerWallet, ServeGate } from "./buying";
 import {
   itemsInCategory,
@@ -247,6 +248,21 @@ export const computeServeGate = (world: Readonly<World>, c: ShowcaseConfig = def
     deferSpendToGame: true,
     gameMoneySpent,
     gameSpendRefused,
+    // His hand and the order (B9290): the uid his body's "serve" is for, or null in any other action; absent with
+    // no body stepped at his seat (the table's own test of it: src/scenes/table/index.ts, dealWaiting). And the
+    // ticks to a step of the game's that has its tick: any seat's, his hand answers most of them.
+    ...(sal.from.length > 0 ? { salServes: sal.action === "serve" && typeof sal.args[0] === "string" ? sal.args[0] : null } : {}),
+    // A step that stands past its tick for longer than his body takes to follow is held by something that has no
+    // tick (the talk): no date (MEASURED, night.first seed 1987: start_hand due behind the opening talk held a
+    // beer under the table 1,532 ticks and more).
+    gameStepDueInTicks: next !== null && world.tick - world.game.waitingSince < SAL_BODY_FOLLOWS_TICKS ? 0 : next !== null && typeof dueTick === "number" && world.tick - dueTick < SAL_BODY_FOLLOWS_TICKS ? Math.max(0, dueTick - world.tick) : null,
+    handTakes: {
+      owed: (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.stacks > 0 && row.aim !== null),
+      room: priceRoomOf(world.things, "Sal") > 0,
+      priceOwed: (world.things.owed ?? []).some((row) => row.hand === "Sal" && row.kind === "purchase" && row.stacks > 0),
+      busy: (sal.busyUntil !== null && world.tick < sal.busyUntil) || salBreaksARoll,
+      rollBroken: world.game.happenings.some((h) => h.kind === "roll_broken"),
+    },
   };
 };
 

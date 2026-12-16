@@ -64,6 +64,16 @@ export interface PendingServe {
   clockTick: number;
   /** Set when the price was asked before the room was made (ServeGate.priceBeforeRoomFor): the tick it first waited for room. */
   roomWaitSinceTick?: number;
+  /**
+   * THE PRICE BEFORE THE REACH (B9264): the tick the game took the price while the dealer's hand could come to it
+   * (`ServeGate.handTakes`). The order stays `taking_payment`, paid, until his hand has taken the stacks; absent
+   * for an order whose reach began on the debit's own tick, as it always did where no hand takes a price.
+   */
+  priceDueSince?: number;
+  /** A roll was broken for this price: the change has yet to lie free for his hand (B9264). */
+  changeDue?: boolean;
+  /** The ticks its slide was held at the reach's end for a dated step of the game's (`SERVE_STEP_HOLD_MOST_TICKS`); absent when none. */
+  stepHeldTicks?: number;
 }
 
 /** The guard's clock of an order on a tick (B993, 3; B1650, 4): the ticks since its press, less those it stood behind or Sal was kept from it. */
@@ -146,7 +156,45 @@ export interface ServeGate {
    * before a step of his comes due, are gaps, and he serves in them as before.
    */
   readonly tableWaitsOnSal?: boolean;
+  /**
+   * THE DEALER'S HAND TAKES THE PRICE BEFORE HE REACHES UNDER (the lead's B9264 and B9278, Dec 16, 2026;
+   * kit/13-SHOP.md, section 4: "Sal reaches over and takes them, breaks a roll and gives change when he has to,
+   * reaches under his side of the table ... and slides the thing across"). Absent: no hand takes a price (a shop
+   * stepped alone), and the reach begins on the debit's tick. BEFORE (MEASURED, night.first seed 1987, hairspray
+   * pressed on 3940): debit 3942, slide 4091 to 4170, his take begun 4236, his touch 4356, after the thing lay.
+   *   owed        money owed to his hand has a stack lying free for it (the table's aim, src/scenes/table/owed.ts).
+   *   room        a stack lies free that his next touch could take for a NEW price (the table's priceRoomOf).
+   *   busy        his body is in an action the game waits for, or in his break of a roll, to its own end.
+   *   rollBroken  the game broke a roll on this tick: change is on its way to the player's pile.
+   */
+  readonly handTakes?: { readonly owed: boolean; readonly room: boolean; readonly busy: boolean; readonly rollBroken: boolean; /** A price owed the dealer has stacks not yet taken, lying or not (B9348). */ readonly priceOwed?: boolean };
+  /**
+   * HIS HAND AND THIS ORDER (the lead's B9290, Dec 16, 2026: "pair real serve action to order, refuse to make
+   * progress without the matching hand"). The uid of the order his body's "serve" is for (the men's own action
+   * and its first arg, read, never written; his inbox is not read), or null while his body is in any other
+   * action. Absent: no body steps at his seat (a shop stepped alone), and the serve runs on its clock as before.
+   * While it is not this order's uid the reach under the table does not go on (`SERVE_HAND_COMES_TICKS`,
+   * `SERVE_REGRIP_TICKS`), so no thing comes out with no hand on it. A slide once begun is never held.
+   */
+  readonly salServes?: string | null;
+  /**
+   * The ticks to the game's next step that already has its tick (0: due now, or one was taken within the last few
+   * ticks and his body has yet to begin what it ordered); null or absent: none is dated. The slide does not begin
+   * in front of a step it cannot end before (the men's puppet lets a step of the game's cut "serve" on any tick):
+   * the thing stays under the table, his hand on it, and comes out after the step. A step with no tick yet (the
+   * player's own) holds nothing, nor does one that stands past its tick (held by the talk: it has no date), and
+   * all the holds of one order are `SERVE_STEP_HOLD_MOST_TICKS` at the most: then it slides and the game waits
+   * for the slide (src/game/dealerhands.ts), so no order stands under the table for good.
+   */
+  readonly gameStepDueInTicks?: number | null;
 }
+
+/** The ticks his body has to begin "serve" from the tick a reach begins (his body steps every 4th tick; 4, MEASURED: reach 4244, his "serve" 4248). */
+export const SERVE_HAND_COMES_TICKS = 4;
+/** What is left of the reach when his hand comes back to it: the men's own ease into a serve (src/scenes/sal/built/serve.ts, SERVE_LEAN_EASE_TICKS). */
+export const SERVE_REGRIP_TICKS = 16;
+/** The most ticks one order's slide is held at the reach's end for dated steps of the game's: 4 s of ticks. */
+export const SERVE_STEP_HOLD_MOST_TICKS = 240;
 
 export interface ServeStepOutput {
   readonly sounds: ShopSoundHook[];
@@ -419,6 +467,7 @@ export const settleTakingPayment = (
   tick: number,
   gate: ServeGate,
   cap?: ServeCap,
+  c: ShowcaseConfig = config,
 ): SettlePaymentOutput => {
   const safeTick = sanitizeTick(tick, 0);
   const sounds: ShopSoundHook[] = [];
@@ -430,20 +479,11 @@ export const settleTakingPayment = (
   const takingIdx = buying.queue.findIndex((o) => o.phase === "taking_payment");
   if (takingIdx >= 0) {
     const taking = buying.queue[takingIdx];
-    const confirmed = (gate.gameMoneySpent ?? []).some(
+    const confirmed = !taking.paid && (gate.gameMoneySpent ?? []).some(
       (h) => h.to === "house" && h.what === taking.itemId && h.stacks === taking.paidStacks,
     );
-    if (confirmed && gate.nightOver) {
-      // The price was taken on the very tick the night ended. It is checked before the night's end, so that it is
-      // never forfeited: the order is paid, no reach begins, and it is given back below with the others (B1345, 2).
-      taking.paid = true;
-    } else if (confirmed) {
-      // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
-      // What goes to make room is named now, as the reach begins, and not when the money was asked for: a spend
-      // `game` refuses sends nothing away. The cap was asked before the money was (stepServeQueue) and is asked
-      // again here; if on this tick it lets nothing go (the head turned back as the money was taken), the order
-      // is `waiting`, paid, Sal in his rest, and its reach begins when room is made.
-      taking.paid = true;
+    // Its reach, as it always began: the cap asked again, room made, `shop.under`.
+    const beginReach = (): void => {
       const call = cap ? cap(taking.itemId) : { go: [], waits: false };
       taking.phaseSinceTick = safeTick;
       if (call.waits) {
@@ -456,6 +496,40 @@ export const settleTakingPayment = (
         taking.phase = "reaching_under";
         sounds.push({ id: "shop.under", tick: safeTick, source: "Sal" });
       }
+    };
+    if (taking.paid) {
+      // THE PRICE BEFORE THE REACH (B9264). Paid, and his hand has yet to take the stacks: no reach. It waits by the
+      // table's state, never by a count alone: while his body is in a take or a break (no serve in either, B8526,
+      // B9278: an empty row is not a free dealer), while any stack of a price is not yet his (B9348: lying, on its
+      // way as change, or kept from him in the player's hand with a spent roll; no count ends this wait, and no
+      // thing is served with its price not collected), while other money owed him lies free for his hand (for
+      // SHOP_WAIT_LIMIT_SECONDS at the most), and then as any order begins: at a gap, the table's step first.
+      // Nothing is asked twice; a night that ends here gives the price back below (it is `paid`), once.
+      const h = gate.handTakes;
+      const since = taking.priceDueSince ?? safeTick;
+      const priceLeft = h?.priceOwed === true;
+      if (taking.changeDue && (h?.owed || priceLeft)) taking.changeDue = false;
+      const comes = h !== undefined && (priceLeft || taking.changeDue === true || (h.owed && safeTick - since < secondsToTicks(SHOP_WAIT_LIMIT_SECONDS, c)));
+      const kept = h?.busy === true || comes || gate.tableWaitsOnSal === true || gate.level1TalkActive === true || gate.salDealing === true;
+      if (!gate.nightOver && safeTick > since && !kept) beginReach();
+    } else if (confirmed && gate.nightOver) {
+      // The price was taken on the very tick the night ended. It is checked before the night's end, so that it is
+      // never forfeited: the order is paid, no reach begins, and it is given back below with the others (B1345, 2).
+      taking.paid = true;
+    } else if (confirmed) {
+      // Game took the stacks (`kit/13-SHOP.md:37`): now Sal reaches under.
+      // What goes to make room is named now, as the reach begins, and not when the money was asked for: a spend
+      // `game` refuses sends nothing away. The cap was asked before the money was (stepServeQueue) and is asked
+      // again here; if on this tick it lets nothing go (the head turned back as the money was taken), the order
+      // is `waiting`, paid, Sal in his rest, and its reach begins when room is made.
+      taking.paid = true;
+      const h = gate.handTakes;
+      if (h && (h.owed || h.room || h.rollBroken)) {
+        // His hand can come to this price, or change is on its way: it is taken before the reach (above, from the
+        // next tick: the table sees the spend then).
+        taking.priceDueSince = safeTick;
+        if (h.rollBroken) taking.changeDue = true;
+      } else beginReach();
     } else if (gate.nightOver) {
       // Night ended before `game` could take the stacks (`src/game/system.ts:119`):
       // dropped below with all other unpaid orders without raising `buy.short`.
@@ -524,7 +598,7 @@ export const stepServeQueue = (
     wallet.rolls = sanitizeWalletCount(wallet.rolls, 0);
     wallet.potDollars = sanitizeNonNegFinite(wallet.potDollars, 0);
   }
-  const settled = settleTakingPayment(buying, safeTick, gate, cap);
+  const settled = settleTakingPayment(buying, safeTick, gate, cap, c);
   const sounds: ShopSoundHook[] = [...settled.sounds];
   const events: string[] = [...settled.events];
   // The orders that leave for want of dollars on this tick (B1537, 3): each has its `buy.short` in `events`.
@@ -673,7 +747,19 @@ export const stepServeQueue = (
   }
 
   if (active) {
-    if (active.phase === "reaching_under" && safeTick - active.phaseSinceTick >= reachTicks) {
+    const reached = safeTick - active.phaseSinceTick;
+    const handAway = gate.salServes !== undefined && gate.salServes !== active.uid;
+    if (active.phase === "reaching_under" && handAway && reached > SERVE_HAND_COMES_TICKS) {
+      // His hand is not at this order (B9290): the reach's clock does not count this tick, and stays at least a
+      // re-grip from its end, so that the slide begins with his hand back under the table. The order is paid and
+      // stays the one in hand; the night's end gives its price back as it does for any reach.
+      active.phaseSinceTick = safeTick - Math.max(0, Math.min(reached - 1, reachTicks - SERVE_REGRIP_TICKS - 1));
+    } else if (active.phase === "reaching_under" && reached >= reachTicks && typeof gate.gameStepDueInTicks === "number" && gate.gameStepDueInTicks <= slideTicks && (active.stepHeldTicks ?? 0) < SERVE_STEP_HOLD_MOST_TICKS) {
+      // A step of the game's is dated before the slide could end: the thing waits under the table, one tick from
+      // the reach's end, his hand on it. Counted, so that step after step holds no order for good.
+      active.phaseSinceTick = safeTick - (reachTicks - 1);
+      active.stepHeldTicks = (active.stepHeldTicks ?? 0) + 1;
+    } else if (active.phase === "reaching_under" && reached >= reachTicks) {
       // The reach runs its own length: the cap was asked before it began (B851, 1).
       active.phase = "sliding";
       active.phaseSinceTick = safeTick;
