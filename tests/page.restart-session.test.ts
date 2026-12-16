@@ -6,9 +6,14 @@
 // THE EMULATOR IS NOT A HEADSET: what a real Quest 3 does stays UNKNOWN.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Page as BrowserPage } from "playwright-core";
+import { STORAGE_KEY } from "../src/core/storage";
 import { FAREWELL_CAP_TICKS, openVisitor, sessionOff, sitInSession } from "./page.session.helpers";
 
 const SEED = 1987;
+// Session loss is not pagehide. Compare the actual saved record, not just the
+// number of calls to setItem, including when this test runs after another night.
+const saved = (page: BrowserPage) => page.evaluate(key => localStorage.getItem(key), STORAGE_KEY);
+
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /**
  * Plays on, one tick and one frame of the session at a time, to the first tick that `until` names (the leaving read
@@ -58,7 +63,7 @@ describe("the night's end in a session of the WebXR emulator (Quest 3 profile; t
 
   it("left by the watch: the session stays on through the farewell, the night is kept once at its end, then the session ends; Sit down again is a fresh night in a new session", async () => {
     const first = await sitInSession(page, "night 1");
-    expect(first).toMatchObject({ seed: SEED, nights: 0, over: false, nightOver: false, sets: 0, stored: null });
+    expect(first).toMatchObject({ seed: SEED, nightNumber: 1, nights: 0, over: false, nightOver: false, sets: 0, stored: null });
     const warm = await page.evaluate(() => (window as any).vrPokerEmulator.play(40));
     expect(warm.frames).toBe(40);
 
@@ -82,7 +87,7 @@ describe("the night's end in a session of the WebXR emulator (Quest 3 profile; t
 
     // Sit down again: a fresh night (the same seed, named in the address), its count one more, in a new session.
     const second = await sitInSession(page, "night 2");
-    expect(second).toMatchObject({ seed: SEED, nights: 1, over: false, nightOver: false, sets: 1, stored: 1 });
+    expect(second).toMatchObject({ seed: SEED, nightNumber: 2, nights: 1, over: false, nightOver: false, sets: 1, stored: 1 });
     expect(second.tick).toBeLessThan(farewell.from);
     const more = await page.evaluate(() => (window as any).vrPokerEmulator.play(20));
     expect(more.frames).toBe(20);
@@ -102,6 +107,8 @@ describe("the night's end in a session of the WebXR emulator (Quest 3 profile; t
     const sat = await sitInSession(page, "the night in progress");
     expect(sat.over).toBe(false);
     await page.evaluate(() => (window as any).vrPokerEmulator.play(20));
+    const before = await saved(page);
+    expect(sat.nightNumber).toBe(sat.nights + 1);
     await page.evaluate(() => (window as any).vrPoker.press("watch.leave"));
     // To the leaving and 5 ticks into the farewell.
     const left = await playTo(page, "nightOver", 600, 5);
@@ -114,22 +121,26 @@ describe("the night's end in a session of the WebXR emulator (Quest 3 profile; t
     const quit = page.evaluate(() => (window as any).vrPokerEmulator.quit().then(() => true));
     const lost = await sessionOff(page, "the session lost in the farewell");
     expect(await quit).toBe(true);
-    expect(lost).toMatchObject({ over: false, nightOver: true, sets: sat.sets, nights: sat.nights, stopped: true });
+    // The result is settled in talk.memory as soon as nightOver is true.
+    // Only the end of the farewell should commit it to storage in this session.
+    const settled = { seed: sat.seed, nightNumber: sat.nightNumber, nights: sat.nights + 1, over: false, nightOver: true, sets: sat.sets, stored: sat.stored };
+    expect(lost).toMatchObject({ ...settled, tick: left.to, stopped: true });
+    expect(await saved(page)).toBe(before);
     expect(lost.sit).toEqual({ shown: true, disabled: false });
 
     // Sit down: the same night, from its tick, still in its farewell.
     const back = await sitInSession(page, "back in the farewell");
-    expect(back).toMatchObject({ seed: sat.seed, nights: sat.nights, over: false, nightOver: true, sets: sat.sets });
-    expect(back.tick).toBeGreaterThanOrEqual(lost.tick);
+    expect(back).toMatchObject({ ...settled, tick: lost.tick });
+    expect(await saved(page)).toBe(before);
     const rest = await playTo(page, "over", FAREWELL_CAP_TICKS);
     console.log(`MEASURED the emulator, not a headset: the rest of a farewell after the session was lost: ${JSON.stringify(rest)}`);
-    expect(rest.from).toBeGreaterThanOrEqual(lost.tick);
+    expect(rest.from).toBe(lost.tick);
     expect(rest.overAt).toBeGreaterThan(rest.from);
     expect(rest.frames).toBe(rest.ticks);
     expect(rest.early).toBe(0);
     expect(rest.setsAfter - rest.setsBefore).toBe(1);
     const ended = await sessionOff(page, "after the rest of the farewell");
-    expect(ended).toMatchObject({ over: true, sets: sat.sets + 1, stored: sat.nights + 1, stopped: true });
+    expect(ended).toMatchObject({ over: true, nightNumber: sat.nightNumber, sets: sat.sets + 1, nights: sat.nights + 1, stored: sat.nights + 1, stopped: true });
     expect(consoleLines.slice(linesBefore).filter((line) => /^(error|pageerror|warning)/.test(line))).toEqual([]);
   }, 900_000);
 });
