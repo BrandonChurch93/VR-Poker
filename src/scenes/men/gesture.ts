@@ -78,7 +78,10 @@ export function coinStepAt(shop: Readonly<World["shop"]>, tick: number, k: numbe
 }
 
 export function gestureAt(s: ManState, tick: number, k: number) {
-  const g = s.gesture;
+  return gestureStep(s.gesture, tick, k);
+}
+
+export function gestureStep(g: Pick<NonNullable<ManState["gesture"]>, "id" | "since" | "done"> | undefined, tick: number, k: number) {
   if (!g || g.done || g.since == null || tick < g.since || !spans[g.id]) return null;
   const [rise, hold, fall] = spans[g.id]!;
   const step = Math.floor((tick - g.since) / k);

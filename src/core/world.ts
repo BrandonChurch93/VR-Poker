@@ -213,7 +213,12 @@ export interface ThingsSlice {
   owedTakes?: NonNullable<ThingsSlice["owedTaken"]>[];
   /** The held peanut and fingertip for each return. The fingertip stays at the
    * release for the hand's recovery, while the thing itself flies freely. */
-  peanutActs?: { man: "Donnie" | "Vince"; id: string; since: number; from: Vec3; at: Vec3; released: boolean }[];
+  peanutActs?: {
+    man: "Donnie" | "Vince"; id: string; since: number; from: Vec3; at: Vec3; released: boolean;
+    /** The hand may already be raised. Keep its interrupted pose clock, not
+     * a new event or a cached bone from a previous draw. */
+    prior?: { id: string; since: number };
+  }[];
   list: Thing[];
   /** Counts used to make new ids, by kind. */
   made: Record<string, number>;

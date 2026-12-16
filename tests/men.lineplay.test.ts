@@ -200,6 +200,7 @@ describe("hands that belong to an object or to a spoken line", () => {
           let previous: THREE.Vector3 | undefined;
           const steps: string[] = [];
           let saved: World | undefined, held: THREE.Vector3 | undefined;
+          let approach: { world: World; wrist: THREE.Vector3 } | undefined;
           for (let n = 0; n < 52 + (PEANUT_REPLY[man] + PEANUT_REPLY.recover) * k; ++n) {
             e.step(1);
             const w = e.world;
@@ -214,6 +215,11 @@ describe("hands that belong to an object or to a spoken line", () => {
               continue;
             }
             const stage = Math.floor((w.tick - a.since) / k);
+            if (man === "Vince" && stage === 3 && !approach) {
+              expect(a.prior?.id).toBe("H2.04");
+              expect(p?.leadIn?.share).toBeGreaterThan(0);
+              approach = { world: structuredClone(w), wrist };
+            }
             const tip = finger(m.root);
             const error = tip.distanceTo(new THREE.Vector3(...a.at));
             if (man === "Vince" && stage === PEANUT_REPLY.Vince && a.released && mouthGap === Infinity) {
@@ -223,6 +229,7 @@ describe("hands that belong to an object or to a spoken line", () => {
             }
             if ((w.tick - a.since) % k === 0) steps.push([stage, w.men[man].action, p?.id ?? "-", drawn.order.includes("line") ? Math.round(error * 1000) : "off"].join(":"));
             if (stage >= PEANUT_REPLY.meet && stage <= PEANUT_REPLY[man]) {
+              expect(p?.leadIn).toBeUndefined();
               if (man === "Vince") expect(w.men.Vince.lookAt).toBe("cards");
               if (drawn.order.includes("line")) touch++;
               worst = Math.max(worst, error);
@@ -237,6 +244,11 @@ describe("hands that belong to an object or to a spoken line", () => {
           expect(worst).toBeLessThan(0.012);
           expect(away).toBeGreaterThan(8);
           expect(free).toBeGreaterThan(12);
+          if (man === "Vince") {
+            expect(approach).toBeDefined();
+            m.drawAt(approach!.world, approach!.world.tick);
+            expect(point(seated.bones[man].R).distanceTo(approach!.wrist)).toBeLessThan(0.00001);
+          }
           expect(saved).toBeDefined();
           const was = JSON.stringify(saved);
           m.drawAt(saved!, saved!.tick);

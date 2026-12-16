@@ -16,7 +16,7 @@ import { headDrawnAt as donnieAt } from "../donnie/built/headdrawn";
 import { LINE, TABLE } from "../table/layout";
 import { potOf } from "../table/money";
 import { PEANUT_REPLY, peanutMeet } from "../table/peanut";
-import { coinStepAt, coverOf, gestureAt, gestureFree, handFree, stroke } from "./gesture";
+import { coinStepAt, coverOf, gestureAt, gestureFree, gestureStep, handFree, stroke } from "./gesture";
 import { FAN_WAY_TICKS, fanUpOf } from "../table/cards";
 import { cashPoseAt } from "./cashplay";
 import { guardPoseAt } from "./guardplay";
@@ -36,6 +36,8 @@ export interface LinePose {
   step: number;
   R: Place;
   L?: Place;
+  /** Solve this wrist first, then interpolate to R instead of starting from rest. */
+  leadIn?: Place;
 }
 
 const ease = (v: number) => v <= 0 ? 0 : v >= 1 ? 1 : v * v * (3 - 2 * v);
@@ -91,6 +93,19 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
       const t = ease((step - PEANUT_REPLY.meet) / (end - PEANUT_REPLY.meet));
       const along: Vec3 = man === "Vince" ? [-0.34, 0.95, -0.43 - 0.27 * t] : [-0.58, 0.9 - 0.96 * t, 0.23 + 0.59 * t];
       const at = step < PEANUT_REPLY.meet ? peanutMeet(man) : a.at;
+      // The actor drops his old gesture on the next simulation tick. Start
+      // the reach at its last pose even when seeking straight to mid-catch.
+      // At contact only the real peanut owns the hand, including on release.
+      if (step < PEANUT_REPLY.meet && a.prior) {
+        const prior = spoken(world, man, tick, k, gestureStep(a.prior, a.since, k));
+        if (prior) {
+          if (!step) return prior;
+          return {
+            id: man === "Vince" ? "C6.10" : "C6.11", step, R: place(at, along, share, 0.035), leadIn: prior.R,
+            ...(prior.L ? { L: { ...prior.L, share: prior.L.share * (1 - share) } } : {}),
+          };
+        }
+      }
       if (share > 0) return { id: man === "Vince" ? "C6.10" : "C6.11", step, R: place(at, along, share, 0.035) };
     }
   }
@@ -123,9 +138,9 @@ function following(world: Readonly<BodyWorld>, man: ManName, tick: number, k: nu
 }
 
 // No pose starts in the middle because somebody was betting on the first word.
-function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number): LinePose | null {
+function spoken(world: Readonly<BodyWorld>, man: ManName, tick: number, k: number,
+  act = gestureAt(world.men[man], tick, k)): LinePose | null {
   const s = world.men[man];
-  const act = gestureAt(s, tick, k);
   if (!act || act.share <= 0) return null;
   const { id, step, rise, share } = act;
   const beat = Math.max(0, Math.min(act.hold, step - rise));
@@ -336,6 +351,7 @@ export function makeLinePlay(root: THREE.Object3D, man: ManName, k: number) {
   return (world: Readonly<BodyWorld>, tick: number, answering = false): LinePose | null => {
     const now = linePoseAt(world, man, tick, k, answering);
     if (!now || !R) return null;
+    if (now.leadIn) R(now.leadIn);
     if (now.R.share > 0) R(now.R);
     if (now.L && L) L(now.L);
     return now;
