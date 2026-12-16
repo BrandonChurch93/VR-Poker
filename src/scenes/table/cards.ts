@@ -1090,9 +1090,10 @@ export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readon
  * `gradeMPerM`: how the way goes on up past a thing on its way to its higher end. `overEndMPerM`: how much
  * higher than its higher end the way may be over a thing, for each metre the thing's reach is from that end.
  * `turns`: at how many even places of the way the card's turn is read. `reads`: at how many places of a
- * thing's reach the card's outline is asked against the thing's.
+ * thing's reach the card's outline is asked against the thing's. `liftMPerM`: a way too long for its ticks is
+ * lifted this much at the most for each metre of length it has to spare (see where the way is drawn tight).
  */
-export const FAN_OVER = { clearM: 0.004, nearM: 0.012, sideMPerM: 3, stepM: 0.056, mostM: 0.14, places: 24, gradeMPerM: 0.05, overEndMPerM: 1, turns: 32, reads: 12 } as const;
+export const FAN_OVER = { clearM: 0.004, nearM: 0.012, sideMPerM: 3, stepM: 0.056, mostM: 0.14, places: 24, gradeMPerM: 0.05, overEndMPerM: 1, turns: 32, reads: 12, liftMPerM: 3 } as const;
 const CARD_OUT_M = hyp2(kindOf("card").size[0], kindOf("card").size[2]) / 2;
 /** Half the height a card takes up in the room when it is turned by `q`: nothing lying flat, half its length on end. */
 const cardDip = (q: Quat): number => {
@@ -1316,13 +1317,55 @@ const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: r
     }
     return up;
   };
-  /** Lays the way out with `k` of the height and says how long it is: up at the row, along, down at the hand. */
-  const lay = (k: number): number => {
+  /**
+   * The laid way drawn tight: at each place that is read, the height of the shortest line over all the
+   * laid heights (a string pulled tight over them from the first place to the last). Nowhere lower than
+   * the laid way, nowhere higher than its highest place, and with no way down where the laid way has none.
+   */
+  const tight: number[] = new Array(most).fill(0);
+  const corner: number[] = new Array(most).fill(0);
+  const pullTight = (): void => {
+    const n = at.length;
+    let c = 0;
+    for (let i = 0; i < n; i++) {
+      // A corner under the line from the corner before it to this place is not one.
+      while (c >= 2) {
+        const o = corner[c - 2]!;
+        const a = corner[c - 1]!;
+        if ((at[a]! - at[o]!) * (high[i]! - high[o]!) - (high[a]! - high[o]!) * (at[i]! - at[o]!) >= 0) c -= 1;
+        else break;
+      }
+      // Two places at one distance: the higher is the corner.
+      if (c >= 1 && !(at[i]! > at[corner[c - 1]!]!)) {
+        if (high[i]! > high[corner[c - 1]!]!) corner[c - 1] = i;
+        continue;
+      }
+      corner[c++] = i;
+    }
+    let j = 0;
+    for (let i = 0; i < n; i++) {
+      while (j + 1 < c - 1 && at[corner[j + 1]!]! < at[i]!) j += 1;
+      const o = corner[j]!;
+      const e = corner[Math.min(c - 1, j + 1)]!;
+      const run = at[e]! - at[o]!;
+      const line = run > 0 ? high[o]! + ((high[e]! - high[o]!) * Math.min(1, Math.max(0, (at[i]! - at[o]!) / run))) : Math.max(high[o]!, high[e]!);
+      tight[i] = Math.max(high[i]!, line);
+    }
+  };
+  /**
+   * Lays the way out with `k` of the height and says how long it is: up at the row, along, down at the hand.
+   * `taut` (0 to 1): how much of the way from the laid way to the same way drawn tight (`pullTight`) it is.
+   */
+  const lay = (k: number, taut = 0): number => {
     for (let i = 0; i < at.length; i++) high[i] = lineAt(at[i]!) + raisedAt(i, k);
     // Never down on the way to the higher end: past a thing it goes on up, `gradeMPerM`, until the straight line is as high.
     const on = (was: number, wasAt: number, now: number, nowAt: number): number => (was > lineAt(wasAt) + 1e-9 ? Math.max(now, Math.min(cap, was + FAN_OVER.gradeMPerM * Math.abs(nowAt - wasAt))) : now);
     if (dy >= 0) for (let i = 1; i < at.length; i++) high[i] = on(high[i - 1]!, at[i - 1]!, high[i]!, at[i]!);
     else for (let i = at.length - 2; i >= 0; i--) high[i] = on(high[i + 1]!, at[i + 1]!, high[i]!, at[i]!);
+    if (taut > 0) {
+      pullTight();
+      for (let i = 0; i < at.length; i++) high[i] = high[i]! + (tight[i]! - high[i]!) * Math.min(1, taut);
+    }
     let was = 0;
     let wasY = y0;
     let sum = 0;
@@ -1373,17 +1416,55 @@ const fanWayOver = (row: Pose, inHand: Pose, s: number, open: boolean, things: r
   const straight = hyp2(across, dy);
   const room = Math.max(straight, FAN_OVER.stepM * WAY_TURN_STEPS);
   let k = 1;
+  let taut = 0;
   let whole = lay(1);
   if (whole > room) {
-    let lo = 0;
-    let hi = 1;
-    for (let i = 0; i < 14; i++) {
-      const mid = (lo + hi) / 2;
-      if (lay(mid) > room) hi = mid;
-      else lo = mid;
+    // A WAY TOO LONG FOR ITS TICKS IS DRAWN TIGHT BEFORE IT IS LOWERED (the lead's B8598, Dec 16, 2026: "a card
+    // passing 1.7 mm into Sal's glass in rough seed 2 first 27000"). MEASURED on 60f96dceacf8, the night of
+    // seed 2 as drawn, tick 26232: Sal's card.17 on its way down from his hand as it sets off for his glass,
+    // the straight way 497.0 mm of the 504 a hand's nine steps allow; the way laid over his glass was longer,
+    // so 0.6871 of the height was taken (0.9202 the tick before, his hand 8 mm higher) and the card was 1.7 mm
+    // in the glass. The laid way goes up beside a thing by `sideMPerM` and on by `gradeMPerM`: the same heights
+    // with a string pulled tight over them are a shorter way that is nowhere lower (`pullTight`).
+    //   - `low`: the share of the height the laid way has room for, as before. No way is lower than that.
+    //   - `asked`: the way is lifted `liftMPerM` metres at the most for each metre of length it has to spare:
+    //     the whole height where that is as much as its lift, that share of it where it is less. So the
+    //     height goes out evenly as the room does. Drawn quite tight a way over a low thing costs next to no
+    //     length, and with all of its height to the last of its room it fell the whole of it in a millimetre
+    //     of the hand (MEASURED with that, the hand taken across 1 mm at a time, tests/table.fanclear row 3:
+    //     5.54 mm of the card for 1 mm of the hand; with this 2.38, before any of it 2.58).
+    //   - The way is drawn as much tighter as it is too long with that height; if it is too long drawn quite
+    //     tight, height is taken off it, to `low` at the least.
+    // A way that was whole is as it was: none of this is come to.
+    const lowOf = (tight: number, from: number, to: number): number => {
+      let lo = from;
+      let hi = to;
+      for (let i = 0; i < 14; i++) {
+        const mid = (lo + hi) / 2;
+        if (lay(mid, tight) > room) hi = mid;
+        else lo = mid;
+      }
+      return lo;
+    };
+    let lift = 0;
+    for (let i = 0; i < at.length; i++) lift = Math.max(lift, high[i]! - lineAt(at[i]!));
+    const low = lowOf(0, 0, 1);
+    const asked = Math.max(low, Math.min(1, lift > 0 ? (FAN_OVER.liftMPerM * (room - straight)) / lift : 0));
+    if (!(asked > low)) k = low;
+    else if (lay(asked, 1) > room) {
+      taut = 1;
+      k = lowOf(1, low, asked);
+    } else {
+      k = asked;
+      // Between the laid way and the tight one the length is never more than the even share of the two
+      // (a way that is the mean of two ways is no longer than the mean of their lengths): so the even share
+      // that would be just short enough is short enough, and it goes evenly with the room, with no bend
+      // where the way is all but tight.
+      const laid = lay(k, 0);
+      const tightest = lay(k, 1);
+      taut = laid > tightest ? Math.min(1, Math.max(0, (laid - room) / (laid - tightest))) : 1;
     }
-    k = lo;
-    whole = lay(k);
+    whole = lay(k, taut);
   }
   if (!(k > 0) || !(whole > straight + 1e-9)) return null;
   // `s` of the laid way, gone along at one speed.
