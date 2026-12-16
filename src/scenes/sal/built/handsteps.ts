@@ -12,6 +12,7 @@ import { registerHandSteps, type HandMove, type HandSteps, type StepsGiver } fro
 import type { BuiltSal } from "./man";
 import { HOME_PERFORMANCE, playedFor, stepTicksOf } from "./played";
 import { makeSalFineGiver } from "./fine";
+import { payStepsOf } from "./pay";
 
 export { makeSalFineGiver };
 import recordData from "./record.seated.film.json";
@@ -282,7 +283,8 @@ export const makeSalHandStepsGiver = (tracks: ReadonlyMap<string, BakedTrack>, c
       );
       if (letGoStep < touchStep) return null;
       const squeezeTicks = clipName === "sal.action.call.2" ? Math.max(1, Math.round(0.9 * clk.tickHz) - 2) : undefined;
-      return makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks);
+      // His hold is over the stack he takes up, where it lies (./pay.ts; the lead's B8339).
+      return payStepsOf(makeSteps(track, "R", move, touchStep, letGoStep, squeezeTicks), move);
     }
 
     // 5. FOLD ("fold")

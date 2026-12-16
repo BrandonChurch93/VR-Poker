@@ -30,6 +30,7 @@ import puffSteps from "./puff.json";
 import { actFor, drawnStepOf, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, tellFor, TELL_PERFORMANCE, type CigarStepsRow, type Now, type TellSlice } from "./played";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { FINE_PIVOTS, fineOn, fineRoom, fineStepAt, type FineStep } from "./fine";
+import { makePayArm, payHoldAt } from "./pay";
 import { makeFineRig } from "./finerig";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -517,6 +518,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const serveRig = makeServeRig(root, body);
   // His take of money owed (./fine.ts, ./finerig.ts): he stands, leans over the felt, and his right hand takes it.
   const fineRig = makeFineRig(root, body.holds.R);
+  const payArm = makePayArm(root);
   const _fineSeat = new THREE.Vector3();
   const _fineZ = new THREE.Vector3();
   const takeOffTracker = makeTakeOffTracker();
@@ -1757,6 +1759,9 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     const restRightNow = now.name.includes(".idle-at-the-table.") ? 1 : restRightWeightAt(now.name, now.step);
     let salStacksTopY = 0;
     const touchesMoney = s.action === "push a bet" || s.action === "pull in the pot" || s.action === "lose";
+    // The payment his hand is on, if any (./pay.ts; his ante, call and raise as his bet): asked once a draw, by
+    // his body's last whole step. While it is, the lift reads a way's share as his body steps, as below.
+    const payNow = payArm ? payHoldAt((safeWorld as { things?: { list?: readonly Thing[] } }).things?.list, safeTick - sinceBodyStep(safeTick, s.actionSince, k), k) : null;
     // His money on a way to or from his place (the lead's B2905 (A); moneyway.ts): the lift reads a thing that is
     // coming from the tick its path begins, at the place it will stand, and one that left where it stood, each by
     // its share of the path's ticks. With none on a way the top is the standing money's, as it was.
@@ -1785,7 +1790,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         for (const m of drawnLanded) standingTop = Math.max(standingTop, m.p[1]! + moneyTopOver(m.kind));
         liftFrom = liftFrom.filter((m) => !drawnLanded.some((x) => x.id === m.id));
       }
-      const liftWay = touchesMoney && liftFrom.length > 0 ? liftFrom.map((m) => ({ ...m, share: moneyShareByStep(m, liftStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) })) : liftFrom;
+      const liftWay = (touchesMoney || payNow) && liftFrom.length > 0 ? liftFrom.map((m) => ({ ...m, share: moneyShareByStep(m, liftStep, m.end - sinceBodyStep(m.end, s.actionSince, k)) })) : liftFrom;
       salStacksTopY = moneyTopWithWay(standingTop, liftWay, feltY);
       salMoneyShare = moneyLiftShare(standingTop, liftWay, feltY);
       // With none standing the share is laid on once, by the lift, not twice: the top is handed over whole.
@@ -2680,6 +2685,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         riseLeft(riseM);
       }
     }
+    // His hand to the money he pays with (./pay.ts; the lead's B8339): the right arm alone, at its own length,
+    // on his body's whole steps: with his chest still the step's own (his arms ride the live chest from the next
+    // lines on, as they did), and BEFORE the clear of his standing money, which has the last word.
+    let payIds: readonly string[] | null = null;
+    if (!play && !servePlan && !fineStep && payArm && payNow) {
+      payArm(payNow);
+      payIds = payNow.ids;
+    }
     if (stepRead) {
       // The live face again: his chest as the live face has it (his arms ride it) and the live shapes on his head.
       chest.quaternion.copy(_chestLiveQ);
@@ -2698,7 +2711,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       // And the stacks of his that leave from anywhere else on the table (the pot's heap under his arm while he
       // pushes or pulls it; B8075; moneyway.ts, `hisStacksLeavingElsewhere`): read where they stood, by the same share.
       const elsewhere = hisStacksLeavingElsewhere((safeWorld as { things?: { list?: readonly Thing[] } }).things?.list, safeTick);
-      const allWay = elsewhere.length === 0 ? moneyWay : moneyWay.length === 0 ? elsewhere : [...moneyWay, ...elsewhere];
+      const everyWay = elsewhere.length === 0 ? moneyWay : moneyWay.length === 0 ? elsewhere : [...moneyWay, ...elsewhere];
+      // Not the stacks of the payment his hand is on (./pay.ts): the table draws them under his hand by his hand's
+      // steps, and where the world has them on their way meanwhile is no place his arm has to keep clear of.
+      const allWay = payIds && everyWay.length > 0 ? everyWay.filter((m) => !payIds!.includes(m.id)) : everyWay;
       // A thing the world has taken off the table since his last whole step stands for his arm until his next
       // (moneyway.ts, `stoodOnLastStep`): the clear is asked with it standing where it stood.
       let stood: MoneyOnWay[] | null = null;
