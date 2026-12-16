@@ -454,3 +454,8 @@
 - MEASURED: tests/men.storyjacket on C 60f96dce, one worker: 20 of 20, 163.8 s; excerpt kit/notes/runs/storyjacket-on-60f96dce.txt (sent to the lead, 2037).
 - B8546: Sal's whole exchange is mine, base D d436a9f3b. Plan sent to table twentyone: one action still ("dealer draws"), its first steps his file swap-cards.1 (pick 11, lay 18, pick 25, lay 31), then the draw's 20; the table part in a new file table/salswap.ts with two hooks in table/index.ts. STATED, nothing built yet.
 - B8551: reading sal/puppet/system.ts line 1262 (his own business) against line 1029 (his take). Probe next.
+
+## 5:37 AM Dec 16: B8551, the price before his own business, patch on D
+- kit/notes/patches/owedfirst-on-lead-d436a9f3.patch (190 lines, sha256 651c98b98f02d74a): src/scenes/sal/puppet/owedfirst.ts (new), sal/puppet/system.ts (import + one condition at his business's start), tests/men.owedfirst.test.ts (new).
+- MEASURED on D d436a9f3b, 125 gag nights of 2,400 ticks, no body: as played 86 of 86 nights with a row the same starts with the rule on and off (1,365 starts, 94 takes), 0 businesses ahead of a price. With his business due every step: 2 begun ahead of a price with the rule off (puff his cigar, buy.short@1804 and use.clippers.newhair.sal@1272), 0 with it on; takes 93 off, 94 on; none later, 2 sooner (276 ticks at the most).
+- MEASURED trial copy, D + table one's 025ddaa5eae7 + this: men.owedfirst, table.pricebatch, table.fine, men.salfine, men.salballtake, sound.finetaken, shop.laststep, shop.buying-fair, shop.take pass; shop.wiring 2 of 5 red, the same 2 rows red on clean D.
