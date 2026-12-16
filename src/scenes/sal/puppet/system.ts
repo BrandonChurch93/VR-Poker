@@ -40,6 +40,7 @@ import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, 
 import { lateWhy, limitOf, noteDrawn, within, type Timer } from "./limit";
 import { seatedHead } from "./rest";
 import { BACK_MOST, respond, type Response } from "./respond";
+import { priceWaitsFor } from "./owedfirst";
 import { tidy3 } from "./vec";
 
 /** What takes away the steps given for a take with no body drawn (below, "WITH NO BODY DRAWN"); null when none are given. */
@@ -1301,7 +1302,8 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
           roll -= weights[i];
           if (roll < 0) break;
         }
-        if (pick && (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx))) start(s, pick.action, [], T, world, ctx, k);
+        // A price his hand can reach goes before a business of his own (./owedfirst.ts; the lead's B8551).
+        if (pick && !priceWaitsFor(world, me, ctx.config) && (!options.businessMayBegin || options.businessMayBegin(pick.action, s, T, world, ctx))) start(s, pick.action, [], T, world, ctx, k);
       }
       const quick = s.tells.includes("sal_puffs_faster") && me === "Sal" ? 0.4 : 1;
       s.nextBusinessAt = Math.max(T, s.actionUntil) + ticksOf(stream.range(ch.businessSeconds[0], ch.businessSeconds[1]) * quick, ctx);
