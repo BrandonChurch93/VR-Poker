@@ -13,7 +13,7 @@
 // the roll, 0.55 at his own money, the release at 0.82 before the player), D = the action's ticks:
 //
 //   since .. grab       his hold goes from where his body has it to the roll where it lies, his hooked fingers
-//                       at its near side (THE REACH, below); his trunk leans as far as the place asks. A roll
+//                       over it (THE REACH, below); his trunk leans as far as the place asks. A roll
 //                       his arm does not reach has no steps: it goes alone, and his hand goes for the change
 //   grab .. money       the roll is in his hand (the table has it ride his hold) and goes `inTowardMoneyM`
 //                       toward his own money, over the felt; on the last tick of it the roll goes out of the game
@@ -33,7 +33,7 @@ import type { Thing, Vec3 } from "../../../core/world";
 import { kindOf } from "../../table/kinds";
 import type { HandMove, HandSteps } from "../../table/handsteps";
 import { SEAT_NAMES, TABLE, placeOf } from "../../table/layout";
-import type { ServePlan } from "./serve";
+import { MAX_LEAN_RAD, type ServePlan } from "./serve";
 import { SLIDE_BACK, slideBackEnd, slideBackShare, type SlideBack, type SlidingMan } from "./slideback";
 
 export const ROLL_BREAK_ACTION = "break a roll";
@@ -48,24 +48,30 @@ export const ROLL_BREAK = {
   moneyAt: 0.55,
   releaseAt: 0.82,
   /**
-   * His right shoulder as he sits in his home pose (he has no part for the action), in the room. MEASURED seed 5,
-   * tick 21480, the rough body: his upper arm's root at -333, 1007, -870 mm.
+   * His right shoulder as he sits in his home pose (he has no part for the action), his chest not turned, in
+   * the room. MEASURED seed 4, tick 28464, the rough body: his upper arm's root at -335, 1008, -815 mm (seed 5,
+   * tick 21480, his chest turned 9 degrees by his look at Vince: -333, 1007, -870 mm).
    */
-  restShoulder: [-0.333, 1.007, -0.87] as Vec3,
+  restShoulder: [-0.335, 1.008, -0.815] as Vec3,
   /**
-   * THE REACH. MEASURED before this (seed 5 by hands, the roll past the line at -115, 40 mm, the hold asked ON
-   * the roll): at the grab his arm was at full stretch (544 of 545 mm, his trunk leaned 19.9 degrees) and the
-   * drawn hold stood 106 mm short of the place asked, at -147, 808, -72 mm; his fingertips were at the near side
-   * of the roll (the middle finger's last bone 28.7 mm from its middle). So the hold is not asked on the roll:
-   * it stands `gripBeforeM` short of the roll's middle on the line from his shoulder, `gripOverM` over it, where
-   * his hooked fingers have the roll's near side. A roll whose hold so placed is over `reachMostM` from that
-   * shoulder is not reached: no steps are given for it (the table then has it go alone and says so).
+   * THE REACH. His hand comes down over the roll: the hold (the cup of his palm, MEASURED 20 to 38 mm under the
+   * bones of his palm) stands `gripBeforeM` short of the roll's middle on the line from his shoulder and
+   * `gripOverM` over it, so his knuckles are over its far side and his fingers go down behind it. MEASURED
+   * before this (889fdf2a9f, seed 5 by hands, the roll past the line at -115, 40 mm): the hold was asked 125 mm
+   * from the roll's middle, his fingertips at its near side, because his arm reached no further: the look he
+   * was in (at Vince) had his chest turned 9 to 17 degrees from the roll and his right shoulder about 100 mm
+   * back (the drawer now turns that out for the reach, ./man.ts). A roll whose hold is over `reachMostM` from
+   * his shoulder at rest is not reached: no steps are given for it (the table then has it go alone and says
+   * so). MEASURED, his trunk leaned all the rig allows (27 degrees), his arm not stretched: the roll at
+   * -115, 91 mm (0.940 m) is reached with 30 of his arm's 545 mm to spare; the player's own rolls where they
+   * lie at home (-165, 292 mm: 1.124 m) are not.
    */
-  gripBeforeM: 0.12,
-  gripOverM: 0.035,
-  reachMostM: 0.85,
-  /** The furthest place before the player his fingers have the change at, flat: the hold stands `gripBeforeM` short of it (MEASURED seeds 1, 2, 5 by hands: the extra and the roll lay there, at -115, 40 mm). */
+  gripBeforeM: 0.02,
+  gripOverM: 0.008,
+  reachMostM: 0.95,
+  /** The furthest place before the player his fingers have the change at, flat: the hold stands `outBeforeM` short of it (MEASURED seeds 1, 2, 5 by hands: the extra and the roll lay there, at -115, 40 mm). */
   outAt: [-0.115, 0.04] as readonly [number, number],
+  outBeforeM: 0.12,
   /** With the roll in his hand the hold goes this far toward his own money, and this high over the felt. */
   inTowardMoneyM: 0.15,
   carryOverFeltM: 0.08,
@@ -86,8 +92,27 @@ export const ROLL_BREAK = {
    */
   outClearM: 0.001,
   holdLeastOverFeltM: 0.085,
-  /** His trunk's lean: all of the slide back's most at `leanSpanM` past his palm's reach and this (the rig brings his shoulder that far by itself). */
-  shoulderForwardM: 0.03,
+  /**
+   * HIS TRUNK'S LEAN is what the hold's place asks on the tick and no more: the least lean, up to the rig's most,
+   * that brings his shoulder within `holdReachM` of the hold. MEASURED on the rough body (seed 4, tick 28480):
+   * his trunk leans about spine_1 at y 513, z -859 mm (`leanPivot`); with his arm out the rig brings his
+   * shoulder 30 mm in and 135 mm forward by his collarbone (`collarM`); at full stretch (544 of 545 mm to the
+   * wrist) the hold stands 599 mm from his shoulder. MEASURED with more lean than that (the slide back's rule,
+   * the same lean on every tick): with his shoulder near the hold his arm is bent (shoulder to wrist 365 to
+   * 450 mm) and the hold stepped 61 to 112 mm in a tick.
+   */
+  /**
+   * THE REACH'S PACE. The hold goes the way to the roll at an even pace: it gathers it over the first
+   * `reachRampShare` of the reach and loses it over the last, so its most in a tick is 1.25 of the mean and not
+   * the 1.5 of an ease in and out. MEASURED with the slide back's ease (the plan's share, and the rig's own
+   * weight of the arm on top of it), the roll 570 to 620 mm from where his hand lay: 61 to 71 mm in a tick on
+   * 3 ticks of the reach. `reachArcM`: the hold comes over the roll from above, this high at the middle of the way.
+   */
+  reachRampShare: 0.2,
+  reachArcM: 0.03,
+  leanPivot: [0.513, -0.859] as readonly [number, number],
+  collarM: [0.03, 0.135] as readonly [number, number],
+  holdReachM: 0.585,
 } as const;
 
 /** One roll break, as the stamps on its things say it. A slide back's ticks and side, and its own. */
@@ -157,7 +182,7 @@ const OUT_LINE = rollBreakArmLine(ROLL_BREAK.outAt[0], ROLL_BREAK.outAt[1]);
 export const rollBreakHoldOut = (of: number): Vec3 => {
   const n = Math.max(1, Math.trunc(Number.isFinite(of) ? of : 1));
   const y = Math.max(TABLE.feltY + ROLL_BREAK.holdLeastOverFeltM, TABLE.feltY + ROLL_BREAK.outClearM + n * STACK_HIGH + ROLL_BREAK.pillarTopUnderM);
-  return [ROLL_BREAK.outAt[0] - OUT_LINE[0] * ROLL_BREAK.gripBeforeM, y, ROLL_BREAK.outAt[1] - OUT_LINE[1] * ROLL_BREAK.gripBeforeM];
+  return [ROLL_BREAK.outAt[0] - OUT_LINE[0] * ROLL_BREAK.outBeforeM, y, ROLL_BREAK.outAt[1] - OUT_LINE[1] * ROLL_BREAK.outBeforeM];
 };
 
 /** Where the hold has the roll go in: `inTowardMoneyM` from the out place toward his own money, `carryOverFeltM` over the felt. */
@@ -296,16 +321,62 @@ export const rollBreakIn = (things: readonly Thing[] | undefined, tick: number):
   return tick < slideBackEnd(b) ? b : null;
 };
 
-/** The lean of his trunk for the roll break, radians: what the further of the roll and the out place asks of his shoulder, by the plan's share (the slide back's rule). */
-export const rollBreakLeanAt = (b: Readonly<RollBreak> | null, tick: number, shoulder: Record<"L" | "R", Vec3>, palmReachM: number, man?: Readonly<SlidingMan> | null): number => {
+/** How far the hold at `at` is from his shoulder `sh` (at rest, side `side`) with his trunk leaned `rad` and his arm out. */
+const leanedReach = (sh: Readonly<Vec3>, side: "L" | "R", at: Readonly<Vec3>, rad: number): number => {
+  const [py, pz] = ROLL_BREAK.leanPivot;
+  const c = Math.cos(rad);
+  const n = Math.sin(rad);
+  const x = sh[0] + (side === "R" ? ROLL_BREAK.collarM[0] : -ROLL_BREAK.collarM[0]);
+  const y = py + (sh[1] - py) * c - (sh[2] - pz) * n;
+  const z = pz + (sh[1] - py) * n + (sh[2] - pz) * c + ROLL_BREAK.collarM[1];
+  return Math.hypot(at[0] - x, at[1] - y, at[2] - z);
+};
+
+/** The least lean, radians, 0 to the rig's most, with which the hold at `at` is within `holdReachM` of his shoulder. A closed form: 24 halvings. */
+export const rollBreakLeanFor = (sh: Readonly<Vec3>, side: "L" | "R", at: Readonly<Vec3>): number => {
+  if (!(leanedReach(sh, side, at, 0) > ROLL_BREAK.holdReachM)) return 0;
+  if (leanedReach(sh, side, at, MAX_LEAN_RAD) >= ROLL_BREAK.holdReachM) return MAX_LEAN_RAD;
+  let lo = 0;
+  let hi = MAX_LEAN_RAD;
+  for (let i = 0; i < 24; i++) {
+    const mid = (lo + hi) / 2;
+    if (leanedReach(sh, side, at, mid) > ROLL_BREAK.holdReachM) lo = mid;
+    else hi = mid;
+  }
+  return hi;
+};
+
+/** The lean of his trunk for the roll break, radians: what the hold's place of the tick asks of his shoulder (the roll's until the grab, the let go's after it), by the plan's share. */
+export const rollBreakLeanAt = (b: Readonly<RollBreak> | null, tick: number, shoulder: Record<"L" | "R", Vec3>, _palmReachM: number, man?: Readonly<SlidingMan> | null): number => {
   if (!b) return 0;
   const share = slideBackShare(b, tick, man);
   if (share <= 0) return 0;
-  const sh = shoulder[b.side];
-  let d = 0;
-  for (const at of [rollBreakHoldAt(b, b.touch), rollBreakHoldAt(b, b.letGo)]) d = Math.max(d, Math.hypot(at[0] - sh[0], at[1] - sh[1], at[2] - sh[2]));
-  return clamp((d - palmReachM - ROLL_BREAK.shoulderForwardM) / SLIDE_BACK.leanSpanM, 0, 1) * SLIDE_BACK.leanMostRad * share;
+  return rollBreakLeanFor(shoulder[b.side], b.side, rollBreakHoldAt(b, clamp(tick, b.touch, b.letGo))) * share;
 };
+
+/**
+ * How much of a turn of his chest AWAY from the arm that is out is taken off on a tick, 0 to 1: the plan's share.
+ * The look's turn of his shoulders is the faces'; one that takes the reaching shoulder back from the roll is
+ * eased out over the reach and in again on the way home (./man.ts lays it on his eyes, as his sip's hold does).
+ */
+export const rollBreakSquareAt = (b: Readonly<RollBreak> | null, tick: number, man?: Readonly<SlidingMan> | null): number => (b ? slideBackShare(b, tick, man) : 0);
+
+/** How much of the way to the roll the hold has gone at `u` of the reach, 0 to 1: an even pace, gathered and lost over `reachRampShare` at each end. */
+export const rollBreakReachWay = (u: number): number => {
+  const x = clamp(u, 0, 1);
+  const r = ROLL_BREAK.reachRampShare;
+  const most = 1 / (1 - r);
+  if (x < r) return (most * x * x) / (2 * r);
+  if (x > 1 - r) return 1 - (most * (1 - x) * (1 - x)) / (2 * r);
+  return most * (x - r / 2);
+};
+
+/**
+ * How much of what the hold misses is mended on a tick, 0 to 1 (./man.ts asks the rig again with the target
+ * moved by the miss): none until the arm's weight is whole (a third of the plan's share), all at the grab.
+ * The slide back's comes in over a third of the share; MEASURED so here: 10 mm more in a tick at +8.
+ */
+export const rollBreakMendAt = (b: Readonly<RollBreak> | null, tick: number, man?: Readonly<SlidingMan> | null): number => (b ? smooth((slideBackShare(b, tick, man) - 1 / 3) * 1.5) : 0);
 
 /**
  * The plan for his arm on a tick (his serve's rig lays it, as the slide back's). `holdNow` is where his body has
@@ -318,9 +389,19 @@ export const rollBreakPlanAt = (b: Readonly<RollBreak> | null, tick: number, hol
   if (share <= 0) return null;
   const at = rollBreakHoldAt(b, tick);
   const from = holdNow[b.side];
-  // On the reach the hold comes over the roll from above: a low arc, gone at the grab.
-  const arc = tick < b.touch ? 0.03 * Math.sin(Math.PI * share) : 0;
-  const target: Vec3 = [from[0] + (at[0] - from[0]) * share, from[1] + (at[1] - from[1]) * share + arc, from[2] + (at[2] - from[2]) * share];
   const armWeight = smooth(clamp(share * 3, 0, 1));
+  let target: Vec3;
+  if (tick < b.touch) {
+    // THE REACH: the hold is at `rollBreakReachWay` of the way, over a low arc. The rig lays the hold at
+    // `armWeight` of the way from where his body has it to the target it is given, so the target is asked that
+    // much further: the hold comes out on the way itself.
+    const u = (tick - b.since) / Math.max(1, b.touch - b.since);
+    const way = rollBreakReachWay(u);
+    const arc = ROLL_BREAK.reachArcM * Math.sin(Math.PI * clamp(u, 0, 1));
+    const k = armWeight > 1e-4 ? 1 / armWeight : 0;
+    target = [from[0] + (at[0] - from[0]) * way * k, from[1] + ((at[1] - from[1]) * way + arc) * k, from[2] + (at[2] - from[2]) * way * k];
+  } else {
+    target = [from[0] + (at[0] - from[0]) * share, from[1] + (at[1] - from[1]) * share, from[2] + (at[2] - from[2]) * share];
+  }
   return { phase: "sliding", side: b.side, target, armWeight, leanRad, carrying: false, underTable: false };
 };
