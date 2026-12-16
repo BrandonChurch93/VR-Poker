@@ -49,10 +49,15 @@ export const liquidOf = (t: Thing): { fill: number; tilt: number; topY: number; 
   // The middle of the liquid's top lies on the glass's own axis, `fill` of the way up it.
   return { fill, tilt: tiltOf(t), topY: py + axis[1] * tall * (fill - 0.5), up: [0, 1, 0] };
 };
-/** Every glass and bottle: what it leans past, it loses. Says "spill" with how much went. */
-export const stepLiquids = (things: ThingsSlice): void => {
+/**
+ * Every glass and bottle: what it leans past, it loses. Says "spill" with how much went. `lost`, when given,
+ * is told the same (the thing and the share of its fill that went): the pour takes it from there (pour.ts).
+ * A beer with its cap on (`data.sealed === true`) and a broken vessel (`data.broken === true`) lose nothing here.
+ */
+export const stepLiquids = (things: ThingsSlice, lost?: (t: Thing, share: number) => void): void => {
   for (const t of things.list) {
     if (!holdsLiquid(t) || t.where === "away") continue;
+    if (t.data.sealed === true || t.data.broken === true) continue;
     const raw = Number(t.data.fill);
     const fill = sanitizeFill(raw);
     if (fill !== raw || Number.isNaN(raw)) t.data.fill = fill;
@@ -61,6 +66,7 @@ export const stepLiquids = (things: ThingsSlice): void => {
     if (most < fill - 1e-9) {
       things.happened.push({ what: "spill", id: t.id, at: clampInRoom(t.p), speed: fill - most, on: String(t.data.on ?? "felt") });
       t.data.fill = most;
+      lost?.(t, fill - most);
     }
   }
 };

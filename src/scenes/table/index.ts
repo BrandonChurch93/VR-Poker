@@ -26,6 +26,7 @@ import { handsTuning } from "../../hands/tuning";
 import { setTable } from "./setup";
 import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
+import { lostByLean, stepPours } from "./pour";
 import { stepBought } from "./bought";
 import { stepTakenOff } from "./takeoff";
 import { stepPeanuts } from "./peanut";
@@ -40,6 +41,7 @@ export * from "./money";
 export * from "./queries";
 export * from "./setup";
 export * from "./glass";
+export * from "./pour";
 export * from "./landing";
 export * from "./bought";
 export * from "./letgo";
@@ -428,7 +430,9 @@ export const system: System = {
     soundMoneyLanded(world, ctx);
 
     // 5. Liquids and strays.
-    stepLiquids(things);
+    stepLiquids(things, lostByLean);
+    // What a vessel lost by its lean pours from its mouth: into a glass under it, or wet where it lands (pour.ts; B8051).
+    stepPours(things, safeTick, clock.tickHz);
     bringBackStrays(things, safeTick, clock);
   },
 
