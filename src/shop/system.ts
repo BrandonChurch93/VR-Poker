@@ -716,7 +716,12 @@ export const shopSystem = (options: ShopSystemOptions = {}): ShopSystem => {
           const named = heard.item === "bottle_rocket" && heard.kind === "launch" && typeof heard.thing === "string" ? heard.thing : null;
           const use: ItemUseAction = named === null ? heard : { item: "bottle_rocket", kind: "launch" };
           note("work", use);
-          if (usableNow(engine, use.item)) giveUse(engine, use, named);
+          if (usableNow(engine, use.item)) {
+            giveUse(engine, use, named);
+            // ONE ACTUAL FLICK (the lead's B8051): the hand that holds a lighter lit it on this tick. The talk's own
+            // name `lighter.flick` (C9.m01) is raised once, as `peanut.eat` is, and goes to the game by the giver.
+            if (use.item === "lighter" && use.kind === "flick" && engine.raiseTableName("lighter.flick")) byHands.push({ tick: safeTick, by: "work", what: "lighter.flick" });
+          }
         }
         // A roll of quarters the hand brought down on the table's rail: the table's own row "struck" on "rail".
         // The roll that was struck is the one cracked (its order's id), where it is loose and Vince has not taken it.
