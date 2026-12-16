@@ -28,6 +28,7 @@ import { setTable } from "./setup";
 import { warmFreePlace } from "./warm";
 import { stepLiquids } from "./glass";
 import { carriedGlassesIn } from "./glasshold";
+import { forgetRowOwed, rowWaitsForGlass, stepRowsOwedUp } from "./rowwait";
 import { lostByLean, stepPours } from "./pour";
 import { stepDrinks } from "./drinks";
 import { stepBought } from "./bought";
@@ -194,13 +195,16 @@ const show = (world: World, e: GameEvent, tick: number, clock: Clock) => {
         // Sal's own exchange: the cards he gives up stay in his left hand until it lets them go (salswap.ts; the lead's B8546).
         const held = e.seat === "Sal" && !!view && holdSalSwap(things, new Set(view.seats.Sal.cards.map((c) => cardId(indexOf(c)))), tick);
         if (e.seat !== "You" && cardsAt(things, "fan", e.seat).length > 0) layFanOnItsWay(things, e.seat, false, tick);
+        // He has changed cards from a row that waited for his glass: the row lies after an exchange, as any does.
+        if (e.seat !== "You") forgetRowOwed(things, e.seat);
         if (held) keepSalSwapFan(things);
         matchHand(world, e.seat, tick, clock);
       }
       break;
     case "turn_started":
       // A man looks at his cards when his turn comes: his row comes up as a fan. (A snap for now: his reach is the men's units' acting.)
-      if (e.seat !== "You" && cardsAt(things, "row", e.seat).some((t) => !t.data.path)) takeRowUp(things, e.seat);
+      // Not through the glass in his hand: his row waits for it, and goes up on the first tick after (rowwait.ts; the lead's B9312).
+      if (e.seat !== "You" && cardsAt(things, "row", e.seat).some((t) => !t.data.path) && !rowWaitsForGlass(things, world, e.seat, tick)) takeRowUp(things, e.seat);
       break;
     case "player_showed_after_win":
     case "hand_shown": {
@@ -433,6 +437,8 @@ export const system: System = {
     syncSalFan(world, safeTick);
     // Answer a closing hand on the table clock, a lean on the line alone.
     stepFaceDownLines(things, world.talk?.speaking, safeTick, world.game.happenings, world.men?.Vince);
+    // A row that waited for its man's glass goes up on the first tick his hand is free of it (rowwait.ts; the lead's B9312).
+    stepRowsOwedUp(things, world, world.game.view, safeTick);
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).
     stepBought(world, safeTick, clock);
