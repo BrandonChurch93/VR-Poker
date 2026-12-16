@@ -140,6 +140,8 @@ export interface WatchMore {
 export interface ReaderMore {
   /** Stack units of the player's past the line that the game has already been told of. */
   toldStacks: number;
+  /** Already told but not lying settled this tick. Not a withdrawal while money is busy. */
+  unsettledStacks?: number;
   /** Card ids past the line, and the keys, already told. */
   toldCards: string[];
   toldKeys: boolean;

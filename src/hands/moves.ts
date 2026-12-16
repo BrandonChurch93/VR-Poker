@@ -71,6 +71,8 @@ export const movesSystem = (port: TablePort): System => {
       // sleeps past his line went 2, 0, 1, what was told came down to 0, and the one left was read as a new push
       // of 1 at tick 5259, which the game refused (out of turn). What sleeps is counted only once all of it sleeps.
       if (!busy && units < r.toldStacks) r.toldStacks = units;
+      if (units < r.toldStacks) r.unsettledStacks = r.toldStacks - units;
+      else if (r.unsettledStacks !== undefined) delete r.unsettledStacks;
       if (seen !== r.seenStacks || busy || r.stacksSince < 0) r.stacksSince = tick;
       r.seenStacks = seen;
       const fresh = units - r.toldStacks;

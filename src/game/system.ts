@@ -139,6 +139,10 @@ export const gameSystem = (setup: GameSetup = {}): System & { night(): Night | n
           physicalShort = now;
           seenStep = -1; // refresh even on a quiet tick, before the next input is read
         }
+        // A shortcut may arrive while a formerly offered stack is back
+        // in hand. Keep its credit pending, but do not spend it twice.
+        const settled = now - (world.hands.more.reader.unsettledStacks ?? 0);
+        night.game.shortInMotion(Math.max(0, physicalShort - settled));
         // B1379 (1): what the shop wrote that it holds on the tick before is told to the game before its step, so
         // that a night that ends in this step (a leave among the moves, or any other end) gives it back itself.
         const held = Array.isArray(world.shop.held) ? world.shop.held : [];

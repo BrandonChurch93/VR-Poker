@@ -206,6 +206,7 @@ export class Game {
   private allIn = false;
   private allInBefore = false;
   private pastLine = 0;
+  private unsettledShort = 0;
   private hasKeys = true;
   private keysInMiddle = false;
   private seenBy: ManName[] = [];
@@ -342,11 +343,18 @@ export class Game {
     return counted;
   }
 
+  /** The physical share temporarily missing from the felt. A simultaneous
+   * named push can still pay in full, but cannot cash that share in. */
+  shortInMotion(stacks: number): void {
+    this.unsettledShort = Number.isInteger(stacks) && stacks > 0 ? Math.min(this.pastLine, stacks) : 0;
+  }
+
   /** The hands withdrew this much of a short offer before it was paid.
    * Not a move or a refund: no money, turn, event or clock changes. */
   withdrawShortOffer(stacks: number): boolean {
     if (this.next?.actor !== "You" || !Number.isInteger(stacks) || stacks <= 0 || stacks > this.pastLine) return false;
     this.pastLine -= stacks;
+    this.unsettledShort = Math.min(this.pastLine, this.unsettledShort);
     this.version++; // invalidate the cached public count even on a quiet tick
     return true;
   }
@@ -436,7 +444,7 @@ export class Game {
     this.shownList = [];
     this.result = null;
     this.allIn = false;
-    this.pastLine = 0;
+    this.returnPastLine();
     this.seenBy = [];
     this.showedAfterWin = false;
   }
@@ -667,7 +675,7 @@ export class Game {
     this.turnStartedTick = null;
     if (name === "You") {
       this.betOnPlayerFirstTime = false;
-      this.pastLine = 0;
+      this.returnPastLine();
     }
     this.lastMove = { tick: this.tick, seat: name, move, stacks, why: extra.why };
     this.emit({
@@ -1047,13 +1055,12 @@ export class Game {
   private playerAntes(pushed: number): boolean {
     const you = this.seats.You;
     if (!Number.isInteger(pushed) || pushed <= 0) return this.refuse({ do: "push_stacks", stacks: pushed }, "not_now");
-    const total = Math.min(this.pastLine + pushed, you.stacks);
+    const total = Math.min(this.pastLine - this.unsettledShort + pushed, you.stacks);
     const ante = Math.min(this.n.anteStacks, you.stacks);
     if (total < ante) {
-      this.pastLine = total;
-      return this.refuse({ do: "push_stacks", stacks: pushed }, "too_few");
+      return this.tooFew({ do: "push_stacks", stacks: pushed }, total);
     }
-    this.pastLine = 0;
+    this.returnPastLine();
     this.pay(you, ante);
     you.anted = true;
     you.inHand = true;
@@ -1082,7 +1089,7 @@ export class Game {
     if (input.do !== "push_stacks") return this.refuse(input, "not_now");
     if (!Number.isInteger(input.stacks) || input.stacks <= 0) return this.refuse(input, "not_now");
     // What crossed the line is counted when the move commits; stacks already lying there count too.
-    const total = Math.min(this.pastLine + input.stacks, you.stacks);
+    const total = Math.min(this.pastLine - this.unsettledShort + input.stacks, you.stacks);
     const raiseOpen = toCall > 0 && round.raises < this.n.maxRaisesPerRound;
     const most = toCall === 0 ? round.bet : raiseOpen ? toCall + round.bet : toCall;
     if (total >= you.stacks && you.stacks <= most) {
@@ -1102,7 +1109,8 @@ export class Game {
   }
 
   private tooFew(input: PlayerInput, total: number): false {
-    this.pastLine = total;
+    // Do not bank a conflicting shortcut for later or withdraw money in motion.
+    if (this.unsettledShort === 0) this.pastLine = total;
     return this.refuse(input, "too_few");
   }
 
@@ -1148,6 +1156,7 @@ export class Game {
 
   private returnPastLine(): void {
     this.pastLine = 0;
+    this.unsettledShort = 0;
   }
 
   /** Leaving by the watch. In the middle of a hand his cards are folded and what is in the middle stays there. */
@@ -1161,7 +1170,7 @@ export class Game {
       you.folded = true;
       you.bluffing = false;
     }
-    this.pastLine = 0;
+    this.returnPastLine();
     // B1379 (1): inside the leave, before player_left is said, so that the money he leaves with has it.
     const back = this.giveBackHeld();
     this.emit({ kind: "player_left", dollars: this.dollars(you.stacks), midHand, ...(back > 0 ? { givenBack: this.dollars(back) } : {}) });
