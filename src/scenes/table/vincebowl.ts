@@ -320,22 +320,27 @@ export const stepVinceBowl = (world: World, tick: number, clock: ClockNumbers): 
   if (!way) {
     // E4.08 reserves exactly one bowl. Keep it offstage (not on a path or in reach)
     // while the right hand walks a real glass home. The reservation survives a seek.
+    const line = vinceBowlLine(world, tick);
     let bowl = thingById(things, VINCE_BOWL.id);
     if (!bowl) {
-      const line = vinceBowlLine(world, tick);
       if (!line || gameHasHisHand(world)) return;
       bowl = makeThing(things, VINCE_BOWL.kind, vinceBowlOrigin(), {
         id: VINCE_BOWL.id, q: landingQ(0), owner: null, where: "away",
-        data: { vinceBowl: true, waitLine: line.startTick, waitSince: tick },
+        data: { vinceBowl: true, waitLine: line.startTick, waitEnd: line.endTick, waitSince: tick },
       });
     }
-    const { waitLine, waitSince } = bowl.data;
-    if (typeof waitLine !== "number" || typeof waitSince !== "number") return;
+    const { waitLine, waitSince, waitEnd } = bowl.data;
+    if (typeof waitLine !== "number" || typeof waitSince !== "number" || typeof waitEnd !== "number") return;
     const carrying = carriedGlassOf(world, thingById(things, GLASS_ID.Vince), tick);
-    const cancel = world.game?.over || world.game?.happenings?.some(h => h.kind === "player_left" || h.kind === "night_ended")
+    // Only the original live utterance may start the reach. Even an unusually
+    // long line must leave time for the full carry before the offer expires.
+    // On cancellation the one offstage id remains, without a retry stamp.
+    const cancel = line?.startTick !== waitLine || tick >= waitEnd || tick - waitSince >= ticksOf(VINCE_BOWL.holdSeconds, clock)
+      || world.game?.over || world.game?.happenings?.some(h => h.kind === "player_left" || h.kind === "night_ended")
       || gameHasHisHand(world) || ((carrying || tick > waitSince) && dealStarts(world));
     if (!cancel && carrying) return;
     delete bowl.data.waitLine;
+    delete bowl.data.waitEnd;
     delete bowl.data.waitSince;
     if (cancel) return;
     start(world, waitLine, waitSince, bowl, tick, clock);
