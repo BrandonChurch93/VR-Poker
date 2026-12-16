@@ -17,6 +17,7 @@ import { speakingOnStep } from "./steptalk";
 import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
 import { faceAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
+import { applyHair, shopHairOf } from "../../../faces/hair";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
 import { SAL } from "../character";
@@ -2449,6 +2450,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       own.mouthExtraClipWeight = now.as === "PLAYS" ? mouthExtraWeight(now.step, cigar[now.name]) : 1;
     }
     applyFace(head, face);
+    applyHair(head, shopHairOf(world)); // the shop's clippers and tonic (src/faces/hair.ts); writes only when a flag of his changed
     if (own && own.heldBy === null) {
       if (!own.mouthExtraTurnZRad) {
         if (!own.rideM) own.node.position.set(own.rest[0], own.rest[1], own.rest[2]);
