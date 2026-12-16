@@ -167,8 +167,9 @@ export const PLAYED_AHEAD: readonly string[] = [
   // first drumming of a night comes about a minute in (seed 3: tick 3,492; seed 1987: tick 3,756).
   "table.fingertap",
   // Four more on a mark of a man's action (MARK_SOUNDS of src/sound/system.ts, Dec 15, 2026): last, so no file
-  // before them moves. Sal knocks his ash off within the first minutes of a night.
-  "cigar.ash",
+  // before them moves. Three since Dec 16, 2026: cigar.ash left the men's marks (the lead's B8468: the drawn body
+  // taps no ash there) and is a loose thing's now (PLAYED_BY_A_LOOSE_THING below); its three files go back to their
+  // place by rank, and each file that stood after them here is asked for three files sooner.
   "money.jacket",
   "money.handle",
   "keys.handle",
@@ -283,6 +284,8 @@ export const PLAYED_BY_A_LOOSE_THING: readonly string[] = [
   // The lighter flicked in the extinguisher's blast (Dec 16, 2026; src/shop/items.ts and the lead's line of
   // src/shop/engine.ts; tests/sound.lightermiss.test.ts).
   "lighter.miss",
+  // The player's own lit cigar pressed out in the ashtray (Dec 16, 2026; stepCigarOut of src/sound/things.ts).
+  "cigar.ash",
 ];
 const playedAhead: ReadonlySet<string> = new Set(PLAYED_AHEAD);
 

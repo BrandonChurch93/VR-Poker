@@ -33,7 +33,7 @@ import puffSteps from "../scenes/sal/built/puff.json";
 import { config as showcase } from "../core/config";
 import { SOUND } from "./book";
 import { takeDealt } from "./deal";
-import { HAND_KNOCK, handKnockHeard, KEYS_HAND, keysDownHeard, stepActivities, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
+import { HAND_KNOCK, handKnockHeard, KEYS_HAND, keysDownHeard, stepActivities, stepCigarOut, stepLeft, stepLighter, stepPour, stepTaken, stepThings, type ThingSound } from "./things";
 import { stepBrush } from "./brush";
 import { stepPeanutsOnMen } from "./peanutman";
 import { stepWatch } from "./watch";
@@ -357,8 +357,12 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // (ACTIVITY_SOUNDS, src/sound/things.ts): once a take, and not at all when no stack moved. This row sounds only on a
   // table that says no such thing, and goes when no such table is left.
   { action: "take the money", mark: "grab", id: "money.handle", unlessOwedKept: true },
-  // "puff his cigar", its second variant alone has a `knock`: "taken out and the ash knocked off to the side". The list: "ash tapped".
-  { action: "puff his cigar", mark: "knock", id: "cigar.ash" },
+  // NO ASH ON "puff his cigar" (the lead's B8468, Dec 16, 2026: "remove the false ash-tap sound unless the actually
+  // selected body clip has a visible ash tap at that mark"). The puppet's third way has a `knock` ("taken out and the
+  // ash knocked off to the side"), but the built man plays sal.action.idle-at-the-table.5 for it and his tell's own
+  // performance beside it, and neither holds the pose `ash_tap` (src/scenes/sal/built/record.seated.film.json; the
+  // one performance that does, idle-at-the-table.2, no action starts): heard and not seen. The row stood here until
+  // then. tests/sound.ashseen.test.ts reads the record and goes red the day a played performance taps the ash.
   // TWO AT A POINT OF THE ACTION, Dec 15, 2026 (the same call): these two actions carry no mark where the list's
   // `when` falls, so each row names a point of the action's length. The men's state is read, as `actionMarks` reads it.
   // "lean back" (1.5 s): the lean is in full at its key 0.3 or 0.25. The list: "the man's chair; a man leans back or
@@ -421,6 +425,20 @@ export const MARK_SOUNDS: readonly MarkSound[] = [
   // his third way (two slow puffs) once more, his tell three times more. Each piece plays whole; they overlap.
   ...(VARIANT_PERFORMANCES[TELL_ACTION] ?? []).flatMap((name, variant) => laterDrawsOf(name).map((step): MarkSound => ({ action: TELL_ACTION, step, variant, tell: false, id: "cigar.draw", man: "Sal" }))),
   ...laterDrawsOf(TELL_PERFORMANCE).map((step): MarkSound => ({ action: TELL_ACTION, step, tell: true, id: "cigar.draw", man: "Sal" })),
+  // A MAN'S CLOTH WHERE HIS DRAWN BODY MOVES, Dec 16, 2026 (the lead's B8489: "existing recorded effects that can cover
+  // missing reactions faithfully"; B8468: only where "the actually selected body clip" shows it). Judged by the body
+  // the page draws, not by the puppet's keys (tests/sound.clothseen.test.ts reads the bodies' own files).
+  // Donnie's two fidgets play performances of their own (src/scenes/donnie/built/played.ts, BUSINESS_OF): fixing his
+  // hair his right wrist goes 261 mm up to his head, at its most on step 8 of 21; playing with his chain it goes 64 mm
+  // to his chest, on step 4 of 19. "Donnie's jacket", "Donnie moves". The cloth starts as the arm starts, at 0.1.
+  { action: "fix his hair", at: 0.1, id: "cloth.satin", man: "Donnie" },
+  { action: "play with his chain", at: 0.1, id: "cloth.satin", man: "Donnie" },
+  // Sal's body turns to the seat whose turn begins (src/scenes/sal/built/played.ts, TURN_MAN_HOW and TURN_PLAYER_HOW:
+  // "he turns his chest to the man on his left", "he leans in across the table", ...): each of the six performances
+  // leaves home for its pose by step 5 of 34 to 38. "Sal's suit", "Sal moves". The cloth starts as he starts, at 0.05.
+  // The tap of his third way to the player and the flat hand of his second have no recording: silent.
+  { action: "turn to a man", at: 0.05, id: "cloth.wool", man: "Sal" },
+  { action: "turn to the player", at: 0.05, id: "cloth.wool", man: "Sal" },
 ];
 
 /** The sounds the men's marks make on this very tick: which row, at whose seat, how hard. Pure. */
@@ -506,6 +524,8 @@ export const createSoundSystem = (options: SoundSystemOptions = {}): System => (
     }
     // The lighter struck (the same file): the shop's one row of its flame, read on every tick.
     stepLighter(world, ctx);
+    // The player's lit cigar pressed out in the ashtray (the same file): the shop's state of it, read on every tick.
+    stepCigarOut(world, ctx);
     stepWatch(world, ctx);
     // The player's sleeve on the felt (src/sound/brush.ts): read from his wrists on every tick.
     stepBrush(world, ctx);

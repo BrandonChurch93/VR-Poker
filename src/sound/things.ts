@@ -51,6 +51,7 @@
 // MEASURED in Node with the table's own step (tests/sound.things.test.ts). How any of it sounds, and a
 // headset: UNKNOWN.
 import type { Ctx, SoundEvent, Thing, ThingHappening, Vec3, World } from "../core/world";
+import { CIGAR, cigarEndsOf } from "../shop/cigar";
 import { isSounding, quiet, sounding } from "./log";
 
 export interface ThingSound {
@@ -358,6 +359,43 @@ export const stepLighter = (world: World, ctx: Ctx): SoundEvent | null => {
     if (!blasting) sounding(world, ctx, { id: "lighter.close", source: flameWasAt.get(log) ?? "seat:You" });
   }
   return struck;
+};
+
+// ---- the player's cigar put out in the ashtray ----
+
+/** The player's cigar that was lit at the last step (its thing's id), by the log the row is written in. */
+const cigarWasLit = new WeakMap<object, string | null>();
+
+/** The row of the list: source "the ashtray", "ash tapped into the glass ashtray", "one short, soft, dry, papery hiss as the ash crumbles and sifts down". */
+export const CIGAR_OUT_ID = "cigar.ash";
+
+/**
+ * THE PLAYER'S LIT CIGAR PRESSED OUT IN THE ASHTRAY (the lead's B8468, Dec 16, 2026: "keep all genuine ashtray
+ * events"; the sound builder's call that this is one, his to rule). The shop puts the cigar out where its lit foot
+ * comes within CIGAR.ashtrayM of an ashtray's middle (src/shop/cigar.ts, OUT) and says no cue for it. The sound
+ * listens: world.shop.cigar was lit at the last step and is not now, and by the shop's own measure (its `cigarEndsOf`
+ * and its number, read and not copied) the foot is at an ashtray: the ash is in the glass, one row of cigar.ash at
+ * that ashtray. Put out by the extinguisher's blast, or gone while lit (dropped out of the world): no row of this.
+ * Called once a tick by the sound system, after the shop has stepped. Returns the row it wrote, or null.
+ */
+export const stepCigarOut = (world: World, ctx: Ctx): SoundEvent | null => {
+  const log = world.sound.events;
+  const now = world.shop?.cigar;
+  const lit = now && now.lit === true && typeof now.thing === "string" ? now.thing : null;
+  const was = cigarWasLit.get(log) ?? null;
+  if (lit !== was) cigarWasLit.set(log, lit);
+  if (was === null || lit !== null) return null;
+  const blast = world.shop?.blast;
+  if (blast && blast.until === null) return null;
+  const list = world.things?.list;
+  if (!Array.isArray(list)) return null;
+  const cigar = list.find((t) => t && t.id === was && t.where !== "away");
+  const ends = cigar ? cigarEndsOf(world, cigar) : null;
+  if (ends === null) return null;
+  const place = (t: Thing): t is Thing & { p: Vec3 } => Array.isArray(t.p) && t.p.length >= 3 && Number.isFinite(t.p[0]) && Number.isFinite(t.p[1]) && Number.isFinite(t.p[2]);
+  const tray = list.find((t) => t && t.kind === "ashtray" && t.where !== "away" && place(t) && Math.hypot(t.p[0] - ends.foot[0], t.p[1] - ends.foot[1], t.p[2] - ends.foot[2]) <= CIGAR.ashtrayM);
+  if (!tray || !place(tray)) return null;
+  return sounding(world, ctx, { id: CIGAR_OUT_ID, at: [tray.p[0], tray.p[1], tray.p[2]] }) ?? null;
 };
 
 // ---- the pour ----

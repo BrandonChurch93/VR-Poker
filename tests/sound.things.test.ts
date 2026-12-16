@@ -314,8 +314,9 @@ describe("a loose thing sounds where it lands (src/sound/things.ts)", () => {
     // "spill" rows and the things the player's hands hold (`stepPour`, `stepTaken`; tests/sound.pour.test.ts). The player's
     // chair as he gets up is read from the game's `player_left` (`stepLeft`; tests/sound.activity.test.ts).
     // The breaks, the cap, the shell and the short pour are the tables' actions (`stepActivities`; tests/sound.breaksays.test.ts).
+    // The ash is read from the shop's state of the player's cigar (`stepCigarOut`; tests/sound.cigarsays.test.ts; Dec 16, 2026).
     for (const id of PLAYED_BY_A_LOOSE_THING) {
-      expect(IDS.has(id) || ["peanut.bowl", "lighter.strike", "lighter.flame", "lighter.close", "peanut.head", "peanut.leather", "pour.stream", "pour.end", "card.ranking", "dice.shake", "chair.scrape", "pour.glug", "pour.overflow", "glass.smash", "bottle.smash", "beer.smash", "beer.cap", "peanut.crack", "pour.short", "cigar.cut", "cigar.light", "lighter.open", "lighter.miss"].includes(id), id).toBe(true);
+      expect(IDS.has(id) || ["peanut.bowl", "lighter.strike", "lighter.flame", "lighter.close", "peanut.head", "peanut.leather", "pour.stream", "pour.end", "card.ranking", "dice.shake", "chair.scrape", "pour.glug", "pour.overflow", "glass.smash", "bottle.smash", "beer.smash", "beer.cap", "peanut.crack", "pour.short", "cigar.cut", "cigar.light", "lighter.open", "lighter.miss", "cigar.ash"].includes(id), id).toBe(true);
       expect(PLAYED_AHEAD, id).not.toContain(id);
       expect(loadRank(id, "sound").ahead, id).toBeUndefined();
     }

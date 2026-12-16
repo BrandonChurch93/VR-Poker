@@ -30,7 +30,7 @@ const FIVE = [
 
 describe("five more actions of the men and the keys matched", () => {
   it("by the rule: the five rows stand last in MARK_SOUNDS, each on a sound of the list; a man's stacks against the keys are money pushed at his seat", () => {
-    expect(MARK_SOUNDS.slice(18, 23)).toEqual(FIVE); // the cigar drawn on again stands after them (tests/sound.telldraws.test.ts)
+    expect(MARK_SOUNDS.slice(17, 22)).toEqual(FIVE); // the cigar drawn on again stands after them (tests/sound.telldraws.test.ts)
     for (const man of ["Sal", "Vince", "Donnie"]) {
       const s = soundOfHappening({ kind: "keys_matched", man, stacks: 2, dollars: 200 } as never);
       expect(s).toMatchObject({ id: "money.push", source: `seat:${man}` });
