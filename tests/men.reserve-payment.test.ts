@@ -243,3 +243,97 @@ const checkPayments = async (who: "Donnie" | "Vince", seed: number, rows: readon
 it("Donnie: both reserve piles, wrist and physical grip through release", () => checkPayments("Donnie", 3, donnie), 300_000);
 it("Donnie: both reserve piles, grip and landing on film", () => checkPayments("Donnie", 3, donnie, "film"), 300_000);
 it("Vince: both reserve piles, wrist and physical grip through release", () => checkPayments("Vince", 93, vince), 300_000);
+
+// B9039. One physical sweep, not two bets. In particular the lowest
+// three cannot ride at the first touch, or vanish inside the upper three.
+const layers = ["stack.Sal.12", "stack.Vince.13", "stack.Vince.12", "stack.Donnie.11", "stack.You.8", "stack.You.11"];
+for (const tier of ["rough", "film"] as const) it("Vince: separate right rail layers on the six-stack raise, " + tier, async () => {
+  const seated = await seatMen(tier);
+  try {
+    await readTheList();
+    const { engine } = startNight({ preset: "night.first", mode: "capture", seed: 1987, autoplay: true });
+    const w = engine.world as World;
+    const man = seated.men.Vince, wrist = man.root.getObjectByName("hand_R")!;
+    const skin = skinOf(man.root);
+    const last = new Map<string, THREE.Vector3>(), landed = new Set<string>(), stride = new Map<string, number>();
+    const history: THREE.Vector3[] = [];
+    let post = 0;
+    while (w.tick < 61304 && !w.game.over) {
+      engine.step(1);
+      const t = w.tick;
+      if (t < 61184) continue;
+      const at = tier + " " + t;
+      const drawn = man.drawAt(w, t) as { now: { name: string; step: number; as: string }; drawn: { step: number } };
+      man.root.updateMatrixWorld(true);
+      const hand = wrist.getWorldPosition(new THREE.Vector3());
+      if (history.length >= 4) {
+        expect(hand.distanceTo(history.at(-1)!), at).toBeLessThanOrEqual(0.060);
+        expect(hand.distanceTo(history.at(-4)!), at).toBeLessThanOrEqual(0.060);
+        if (t % 4 && t < 61300) expect(hand.distanceTo(history.at(-1)!), at).toBeLessThan(1e-6);
+      }
+      history.push(hand);
+      if (t < 61189 || landed.size === 6) continue;
+      const all = w.things.list.filter(o => o.kind === "stack" && o.data.mvSeat === "Vince" && o.data.mvSince === 61188);
+      expect(all.length, at).toBe(6);
+      const pads = t >= 61204 && t <= 61256 ? skin() : [];
+      const boxes: Box[] = [];
+      for (const [i, id] of layers.entries()) {
+        const o = all.find(o => o.id === id)!;
+        const on = stepsOnMove(w.things.list, o)!;
+        const d = drawnOnMove(w, o, t);
+        const center = new THREE.Vector3(...(d?.p ?? o.p)), turn = new THREE.Quaternion(...(d?.q ?? o.q));
+        const box = { id, center, turn };
+        for (const earlier of boxes) if (overlap(box, earlier)) {
+          if (t <= 61256) throw Error(at + " overlapping " + id + " and " + earlier.id);
+          post++;
+        }
+        boxes.push(box);
+        const prev = last.get(id);
+        if (prev) {
+          expect(center.distanceTo(prev), at).toBeLessThanOrEqual(0.060);
+          if (t === 61256) stride.set(id, center.distanceTo(prev));
+          if (t === 61257) expect(center.distanceTo(prev), at).toBeLessThanOrEqual(stride.get(id)!);
+        }
+        last.set(id, center);
+        const take = i < 3 ? 61204 : 61212;
+        expect(o.data.mvNth, at).toBe(i);
+        expect(on.alone, at).toBeFalsy();
+        expect([on.steps.touch, on.steps.letGo], at).toEqual([take, 61256]);
+        if (t <= 61256) expect(d?.hidden, at).toBe(false);
+        if (t < take) {
+          expect(d?.part, at).toBe("stands");
+          expect(center.distanceTo(new THREE.Vector3(...on.move.from)), at).toBeLessThan(1e-8);
+        } else if (t <= 61256) {
+          if (t === take) expect(drawn.drawn.step, at).toBe(i < 3 ? 3 : 5);
+          expect(d?.part, at).toBe("rides");
+          expect(center.distanceTo(new THREE.Vector3(...on.steps.holdAt(t))), at).toBeLessThanOrEqual(0.03);
+          const pad = Math.min(...pads.map(v => v.distanceTo(center)));
+          if (t === take) console.log(tier, "rail touch", id, t, pad);
+          expect(pad, at).toBeLessThanOrEqual(0.03);
+          if (i % 3 === 0) {
+            const inverse = turn.clone().invert();
+            const local = pads.map(v => v.clone().sub(center).applyQuaternion(inverse));
+            const over = local.filter(v => Math.abs(v.x) <= width / 2 && Math.abs(v.z) <= depth / 2);
+            expect(Math.min(...over.map(v => v.y)) - height / 2, at).toBeCloseTo(REACH.clearM, 5);
+          } else expect(boxes[i - 1]!.center.y - center.y, at).toBeCloseTo(height, 7);
+          if (t === 61256) {
+            expect(center.clone().sub(prev!).dot(new THREE.Vector3(...on.move.to).sub(center)), at).toBeGreaterThan(0);
+            if (i % 3 === 2) expect(center.y - height / 2, at).toBeCloseTo(TABLE.feltY, 7);
+          }
+        } else if (!d || d.part === "landed") {
+          expect(center.distanceTo(new THREE.Vector3(...on.move.to)), at).toBeLessThan(1e-6);
+          landed.add(id);
+        }
+      }
+      if (t <= 61256) for (const other of w.things.list) {
+        if (other.kind !== "stack" || other.where === "away" || layers.includes(other.id)) continue;
+        const d = drawnOnMove(w, other, t);
+        if (d?.hidden) continue;
+        const b = { id: other.id, center: new THREE.Vector3(...(d?.p ?? other.p)), turn: new THREE.Quaternion(...(d?.q ?? other.q)) };
+        for (const a of boxes) if (a.center.distanceTo(b.center) < 0.16 && overlap(a, b)) throw Error(at + " " + a.id + " crossed " + b.id);
+      }
+    }
+    expect(landed.size).toBe(6);
+    console.log(tier, "Vince 61188 after-release overlapping pair-ticks", post);
+  } finally { seated.leave(); }
+}, 300_000);
