@@ -239,7 +239,12 @@ export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName,
 
 /** A roll is broken into stacks: the roll goes to the dealer's hand and out of the game, the stacks come from it. */
 export const breakRoll = (things: ThingsSlice, seat: SeatName, tick: number, clock: ClockNumbers): Thing[] => {
-  const roll = moneyOf(things, seat).find((t) => t.kind === "roll");
+  const rolls = moneyOf(things, seat).filter((t) => t.kind === "roll");
+  // WHICH ROLL OF THE PLAYER'S (the game says only that one is broken): one that lies past his line (the one he
+  // pushed) before one that lies at his place, and either before one in his hand or on a way (the lead's B8259:
+  // "don't steal held cash"); with none that lies, the first, as before. Before: the first made, wherever it was.
+  const lies = (t: Thing): boolean => t.where === "table" && t.heldBy === null && t.data.path !== true;
+  const roll = seat === "You" ? (rolls.find((t) => lies(t) && isPastLineOf(seat, [t.p[0], t.p[2]])) ?? rolls.find(lies) ?? rolls[0]) : rolls[0];
   if (!roll) return [];
   const worth = stacksWorth(roll);
   roll.data.spot = "gone";

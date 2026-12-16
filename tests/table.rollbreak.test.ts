@@ -46,7 +46,7 @@ const GRAB = Math.round(0.3 * LEN);
 const SWAP = Math.round(0.55 * LEN);
 const RELEASE = Math.round(0.82 * LEN);
 const HAND: Vec3 = [0.1, 0.9, -0.45];
-/** The made-up giver: the roll from the grab to the swap, each stack from the swap to the release, a pillar by `nth`, the hold going 60 mm toward the roll's place. */
+/** The made-up giver: the roll from the grab to the swap, each stack from the swap to the release, a pillar by `nth` (nth 0 the lowest), the hold going 60 mm toward the roll's place. */
 const inTheBreak: StepsGiver = (move) => {
   if (move.action !== ROLL_ACTION) return null;
   if (move.kind === "roll_in") {
@@ -57,7 +57,7 @@ const inTheBreak: StepsGiver = (move) => {
   if (move.kind !== "change_out" || move.fromHand !== true) return null;
   const touch = move.actionSince + SWAP;
   const letGo = move.actionSince + RELEASE;
-  return { touch, letGo, holdAt: (t) => { const u = Math.min(1, Math.max(0, (t - touch) / (letGo - touch))); return [HAND[0], HAND[1] + 0.008 * (move.of - 1 - move.nth), HAND[2] + 0.06 * u]; } };
+  return { touch, letGo, holdAt: (t) => { const u = Math.min(1, Math.max(0, (t - touch) / (letGo - touch))); return [HAND[0], HAND[1] + 0.006 * move.nth, HAND[2] + 0.06 * u]; } };
 };
 
 const night = () => {
@@ -204,5 +204,51 @@ describe("a roll of the player's that the game breaks is the dealer's hand's mov
     expect(roll.where).toBe("away");
     expect(off).toBe(0);
     expect(made.filter((t) => t.where === "table" && t.data.path !== true && t.owner === "You").length).toBe(WORTH);
+  });
+
+  it("4. which roll: the one that lies past the player's line before one at his place, and not one in his hand; with none that lies, the first", () => {
+    const two = () => {
+      const n = night();
+      const first = n.roll;
+      const made = n.world.things.made["roll.You"] ?? 0;
+      n.world.things.made["roll.You"] = made + 1;
+      const second: Thing = { ...first, id: `roll.You.${made}`, p: [first.p[0] + 0.08, first.p[1], first.p[2]], q: [...first.q] as Thing["q"], data: { ...first.data } };
+      n.world.things.list.push(second);
+      return { ...n, first, second };
+    };
+    const home: Vec3 = [-0.165, 0, 0.292];
+    // a. the first at his place, the second past his line: the second.
+    {
+      const { world, first, second, now, counts } = two();
+      first.p = [home[0], first.p[1], home[2]];
+      const before = counts();
+      breakRoll(world.things, "You", now(), clock);
+      expect([moneySpotOf(first), moneySpotOf(second)]).toEqual(["pile", "gone"]);
+      expect(counts()).toEqual(before);
+    }
+    // b. the first in the player's hand, the second at his place: the second; the held one is not touched.
+    {
+      const { world, first, second, now, counts } = two();
+      first.heldBy = "right";
+      first.where = "hand";
+      second.p = [home[0], second.p[1], home[2]];
+      const at: Vec3 = [first.p[0], first.p[1], first.p[2]];
+      const before = counts();
+      breakRoll(world.things, "You", now(), clock);
+      expect([moneySpotOf(first), moneySpotOf(second), first.heldBy, first.data.path === true, far(first.p, at)]).toEqual(["pile", "gone", "right", false, 0]);
+      expect(counts()).toEqual(before);
+    }
+    // c. both in his hands: the first, as before (the game's count must hold).
+    {
+      const { world, first, second, now, counts } = two();
+      first.heldBy = "right";
+      first.where = "hand";
+      second.heldBy = "left";
+      second.where = "hand";
+      const before = counts();
+      breakRoll(world.things, "You", now(), clock);
+      expect([moneySpotOf(first), moneySpotOf(second)]).toEqual(["gone", "pile"]);
+      expect(counts()).toEqual(before);
+    }
   });
 });
