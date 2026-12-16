@@ -5,7 +5,8 @@
 // (a slap, a pat, a dart, the clippers...) and no code started one: the puppet answered `thing_done` with a look.
 // Now: a thing named in ANSWER_EVENTS starts the puppet's action "answer" when he is free, as any reaction; its
 // variant is the thing's place in that list (no stream is read) and its length the performance's own. Four
-// things wait and say why (ANSWER_WAITS). Vince and Donnie have no such performances: a look, as before.
+// things wait and say why (ANSWER_WAITS). Vince and Donnie have no such performances: they lean back or turn to
+// the player with what their files hold (the lead's B8047; tests/men.bodyanswers.test.ts).
 //
 // The rows read ticks, steps and names only; seconds are printed, never asserted against a wall clock.
 import { readFileSync } from "node:fs";
@@ -71,7 +72,7 @@ describe("Sal's answers to what the player does to him", () => {
     expect(playedFor("answer", ANSWER_EVENTS.length, new Set(Object.keys(STEPS))).name).toBeNull();
   });
 
-  it("is what he does about a thing done to him; a thing that waits, a thing done to no man and a thing done to Vince or Donnie get a look, as before", () => {
+  it("is what he does about a thing done to him; a thing that waits and a thing done to no man get a look, as before; Vince and Donnie have no answer in their files (their body move: tests/men.bodyanswers.test.ts)", () => {
     for (const event of ANSWER_EVENTS) {
       expect(answers("Sal", event), event).toBe(true);
       expect(respond(thing(event, "Sal"), "Sal", told), event).toEqual([{ action: "answer", args: [event], look: "You" }]);
@@ -84,7 +85,8 @@ describe("Sal's answers to what the player does to him", () => {
     for (const [man, key] of [["Vince", "vince"], ["Donnie", "donnie"]] as const) {
       for (const e of EVENTS.filter((x) => x.man === man)) {
         expect(answers(man, e.event), e.event).toBe(false);
-        expect(respond(thing(e.event, man), man, told), e.event).toEqual([{ look: "You" }]);
+        // No "answer" is started for him: his file holds none (the lead's B8047: he moves with what it does hold).
+        expect(respond(thing(e.event, man), man, told).some((r) => r.action === "answer"), e.event).toBe(false);
       }
       expect(answers(man, `hands.slap.${key}`)).toBe(false);
     }
