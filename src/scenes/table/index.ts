@@ -18,7 +18,7 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
-import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
+import { backWhereItLies, breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, stepPotWaits, takeWhereItLies, toPot } from "./money";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
@@ -395,7 +395,10 @@ export const system: System = {
     stepVinceBowl(world, safeTick, clock);
     // The thing the shop named for Sal to take off the table by hand (takeoff.ts; B930, 2): his from the touch, before the hands of this tick.
     stepTakenOff(things, world.shop?.takeOff, safeTick);
-    // A booked amount moves only on the collector's verified contact.
+    // A push that waited for its seat's top up to be over goes to the pot (money.ts; B8233).
+    stepPotWaits(things, safeTick, clock);
+    // A booked amount moves only on the collector's verified contact. Stacks
+    // already on the way to the pot cannot also pay for an order or fine.
     stepOwed(world, safeTick, clock);
     // Whose hand moves what began its way on this tick, and what his action was (B528): handsteps.ts.
     stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz);
